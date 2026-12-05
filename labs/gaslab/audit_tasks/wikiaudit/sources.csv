@@ -37,3 +37,5 @@ S038,https://www.hotrod.com/reviews/wideband-o2-sensor-accuracy-lambda-test,How 
 S039,https://apextechnation.com/articles/p0131-code,P0131 Code: O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1),Apex Tech Nation,TRADE,sources/S039.md,2026-11-16
 S040,https://emsgas.com/wp-content/uploads/2023/12/MOTOR_022010_05.pdf,Driveability Corner: Exhaust Gas Analyzer Lambda Diagnostics (February 2010),MOTOR Magazine (Mark Warren / EMS Gas),TRADE,sources/S040.md,2026-11-16
 S041,https://www.dmv.de.gov/VehicleServices/inspections/pdfs/dtc_list.pdf,ON-Board Diagnostic Trouble Codes (DTCs),Delaware Division of Motor Vehicles,PRIMARY_REGULATOR,sources/S041.md,2026-11-16
+S042,https://ww2.arb.ca.gov/clean-truck-check-board-diagnostic-obd-readiness-criteria,Clean Truck Check - On-Board Diagnostic (OBD) Readiness Criteria,California Air Resources Board (CARB),PRIMARY_REGULATOR,sources/S042.md,2026-12-05
+S043,https://obd-cable.com/ground-offset-ecu-misdiagnosis-guide/,"Ground Offset: The Two-Thousand-Five-Hundred-Dollar ECU Replacement You Didn't Need",OBD Cable (obd-cable.com),TRADE,sources/S043.md,2026-12-05
