@@ -1,0 +1,305 @@
+cand_id,file,line,sha,auto,text
+C0001,wiki/00_index.md,6,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0002,wiki/00_index.md,15,f57e418080,,`vinlab/` to carry a `# source:` / `# wiki:` citation. A repo scan finds **28** such
+C0003,wiki/00_index.md,34,93f507de33,,| `decoder.py` VIN charset / checksum | SAE J853 §4.1.2; NHTSA 49 CFR Part 565; ISO 3780 | external standards | standards body (referenced) |
+C0004,wiki/00_index.md,35,05d0e369a9,NON_DOMAIN,| `decoder.py` valid VIN chars | `VINlookup.md §1` | source doc | VINLab docset |
+C0005,wiki/00_index.md,36,6014fd659b,,"| `decoder.py` petrol-only keyword guard | ""H1 petrol-only"" `_NON_PETROL_KEYWORDS` | **this wiki** (`10_decode_scope_rules.md`) | **VINLab-owned** |"
+C0006,wiki/00_index.md,37,9de3d38503,NON_DOMAIN,| `decoder.py` euro_norm normalisation | `SEMANTIC_CONTRACT.md §6.4` | contract | COMLab contract |
+C0007,wiki/00_index.md,38,239582fb5f,NON_DOMAIN,| `decoder.py` engine-resolution heuristics | `T-FX-5` full-run analysis; `T-VL-7` | task records | **VINLab-owned** (promote to wiki) |
+C0008,wiki/00_index.md,39,75780367a2,NON_DOMAIN,| `models.py` resolved_horizon (euro→horizon) | `lld §6.4` / `SEMANTIC_CONTRACT.md §6.4` | contract + `LLD_VINLab.md` | COMLab contract |
+C0009,wiki/00_index.md,40,3c7f731af9,,| `models.py` / `stress_rpm.py` stress-idle RPM tiers | `OBD_VOCABULARY.md §3.2`; `PATH_FORWARD.md` Risk 2; `T-VL-4` | `OBD_VOCABULARY.md` (shared) | OBDLab/shared (referenced) |
+C0010,wiki/00_index.md,41,a21ecef516,,| `models.py` rated_rpm | `DBS/docs/vehicles_petrol_specimens.csv` `P14_rated_rpm` | DBS dataset | DBS (referenced) |
+C0011,wiki/00_index.md,42,e05c94c7a8,,"| `models.py` / `switches.py` O2 sensor type + year rule | `O2_MODEL_STRATEGY.md §3, §9.1`; `OBD_VOCABULARY.md §4.3`; `SEMANTIC_CONTRACT.md §6.3` | `O2_MODEL_STRATEGY.md` + contract | shared/contract (referenced) |"
+C0012,wiki/00_index.md,43,1f5d654e69,NON_DOMAIN,| `cylinder_heuristic.py` config vocabulary | `T-VL-7` success criteria | task record | **VINLab-owned** (promote to wiki) |
+C0013,wiki/00_index.md,47,8ee03e42b1,,"> home (standards, contract, `OBD_VOCABULARY.md`, `O2_MODEL_STRATEGY.md`, DBS), keep citing"
+C0014,wiki/00_index.md,55,b49032d425,NON_DOMAIN,notes. Each is now authored as a canonical citation target (2026-06-12):
+C0015,wiki/00_index.md,57,e1f01812e1,NON_DOMAIN,"- `10_decode_scope_rules.md` ✅ — petrol-only keyword guard (`_NON_PETROL_KEYWORDS`), the"
+C0016,wiki/00_index.md,58,4a3f5862eb,,"17-char length rule, charset/checksum gates + the 3 bypass paths, model-year scope"
+C0017,wiki/00_index.md,59,37e7db3439,,"**[1990, 2010]**, the year-passthrough set `{0, U, Z}`, and the out-of-scope exceptions."
+C0018,wiki/00_index.md,60,770f271699,,"- `11_engine_resolution.md` ✅ — WMI + low-volume rule, year resolution (`L` is 1990),"
+C0019,wiki/00_index.md,61,7c56bed688,,two-path engine resolution (VDS `vin[3:8]` → `BRAND_VDS`; legacy pos-8 `vin[7]` →
+C0020,wiki/00_index.md,62,66c4ce6870,,"`BRAND_POS8`), the `T-FX-5` OPSI / Mexican-Mazda finding (`3MZ/3MD/3MV`), and the"
+C0021,wiki/00_index.md,63,1472c73aa1,NON_DOMAIN,cylinder heuristic displacement-band fallback (`T-VL-7`).
+C0022,wiki/00_index.md,64,5013c69dd7,NON_DOMAIN,- `12_brand_cylinder_rules.md` ✅ — the per-brand engine-code → cylinder rules as shipped
+C0023,wiki/00_index.md,68,eecd3d8dcd,,"tiers, euro→horizon, O2 type, CoC chemistry) are referenced to their homes, never copied —"
+C0024,wiki/00_index.md,69,fc1f7f4d16,,a leak check across pages 10–12 confirms zero such values appear.
+C0025,wiki/00_index.md,73,b641617d1d,,"`SEMANTIC_CONTRACT.md §4.1/§6.x` (schema, euro→horizon, air-metering, O2),"
+C0026,wiki/00_index.md,74,01a88f2cd1,,"`OBD_VOCABULARY.md §3.2/§4.3` (stress-idle RPM tiers, O2 type), `O2_MODEL_STRATEGY.md`"
+C0027,wiki/00_index.md,75,8d375ca576,,"(downstream-O2 role), the NHTSA/SAE/ISO VIN standards, and the DBS specimen CSV. VINLab"
+C0028,wiki/00_index.md,80,09934bf230,,`VinDNA` = **16 core + 13 CoC** fields. `rated_rpm` is emitted (T-DNA-3); the `emissions`
+C0029,wiki/00_index.md,81,5654b9217f,NON_DOMAIN,"block is formalized (T-DNA-4: `has_catalyst`/`egr_equipped` nested, `secondary_air_equipped`"
+C0030,wiki/00_index.md,82,deeeebc849,NON_DOMAIN,"dropped); `model` is **kept-empty** (T-DNA-5, no field); `fuel_type`/`altitude_band` are"
+C0031,wiki/00_index.md,88,e3dd0ef191,NON_DOMAIN,**VINWIKI-00-INDEX** DESCRIBES **VINWIKI-10-DECODE_SCOPE_RULES**
+C0032,wiki/00_index.md,89,ac39423bd4,NON_DOMAIN,**VINWIKI-00-INDEX** DESCRIBES **VINWIKI-11-IDENTITY_RESOLUTION**
+C0033,wiki/00_index.md,90,94af7a8d05,NON_DOMAIN,**VINWIKI-00-INDEX** DESCRIBES **VINWIKI-12-BRAND_CYLINDER_RULES**
+C0034,wiki/00_index.md,91,a79a9ed6b4,NON_DOMAIN,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **VINWIKI-10-DECODE_SCOPE_RULES**
+C0035,wiki/00_index.md,92,67118285ef,NON_DOMAIN,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **VINWIKI-11-IDENTITY_RESOLUTION**
+C0036,wiki/00_index.md,100,2be118acbf,NON_DOMAIN,- **VINWIKI-00-INDEX** - Authoritative citation and provenance index for the VINLab wiki corpus. Consumer: `Vault/tasks/T-VIN-VAULT_build_vinlab_vault.md`.
+C0037,wiki/00_index.md,101,aefaf36dd0,NON_DOMAIN,- **VINWIKI-10-DECODE_SCOPE_RULES** - Canonical VINLab-owned decode gates and petrol-only guard. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
+C0038,wiki/00_index.md,102,777d1b989e,NON_DOMAIN,"- **VINWIKI-11-IDENTITY_RESOLUTION** - Canonical WMI, year, engine, OPSI, and cylinder fallback logic. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`."
+C0039,wiki/00_index.md,103,8309a96baf,NON_DOMAIN,- **VINWIKI-12-BRAND_CYLINDER_RULES** - Canonical shipped per-brand cylinder heuristics. Consumer: `vinlab.overlay.cylinder_heuristic.infer_cylinder`.
+C0040,wiki/00_index.md,104,d1698e4e40,,- **VinDNA.rated_rpm** - Optional VIN output field sourced from DBS P14 and projected into OBDLab. Consumer: `wired.composition._build_obd_dna_view` -> `ObdLabDnaView.rated_rpm` -> `PIDIngestionValidator._check_dna_rpm`.
+C0041,wiki/10_decode_scope_rules.md,16,911b6a5a4c,NON_DOMAIN,"source: ""labs/vinlab/wiki/10_decode_scope_rules.md"""
+C0042,wiki/10_decode_scope_rules.md,19,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0043,wiki/10_decode_scope_rules.md,27,d4272ab694,,"- ""decoder.py — _NON_PETROL_KEYWORDS (H1 petrol-only guard)"""
+C0044,wiki/10_decode_scope_rules.md,28,7c6ce53c71,,"- ""decoder.py — model-year scope [1990, 2010] (H2)"""
+C0045,wiki/10_decode_scope_rules.md,29,2d24878fa9,,"- ""decoder.py — _YEAR_PASSTHROUGH {0, U, Z}"""
+C0046,wiki/10_decode_scope_rules.md,30,4172d896bb,NON_DOMAIN,"related_pages: [00_index, 11_engine_resolution, 12_brand_cylinder_rules]"
+C0047,wiki/10_decode_scope_rules.md,33,fdf97e556b,NON_DOMAIN,# 10. Decode Scope Rules
+C0048,wiki/10_decode_scope_rules.md,40,c0d2598c19,,"> an **external standard** (SAE J853, NHTSA 49 CFR Part 565, ISO 3780) this page"
+C0049,wiki/10_decode_scope_rules.md,52,8471bde341,,"[1] pre-clean         strip().upper();  I→1, O→0          (SAE J853 §4.1.2 — referenced)"
+C0050,wiki/10_decode_scope_rules.md,53,19df3a5fe2,,[2] length gate       len != 17        → ChassisNumberError
+C0051,wiki/10_decode_scope_rules.md,54,2e6f3c7e69,,[3] charset gate      _VIN_PATTERN fail → VINDecodeError
+C0052,wiki/10_decode_scope_rules.md,55,eb9a18b49c,,[4] checksum gate     invalid          → VINDecodeError   (3 bypass paths below)
+C0053,wiki/10_decode_scope_rules.md,56,ac213a4cc7,,… WMI / year / engine resolution (page 11) …
+C0054,wiki/10_decode_scope_rules.md,57,1689c6a77a,,[H1] petrol gate      non-petrol fuel  → VINDecodeError
+C0055,wiki/10_decode_scope_rules.md,58,3f7685370e,,"[H2] year gate        year ∉ [1990,2010] → VINDecodeError"
+C0056,wiki/10_decode_scope_rules.md,63,4447a04c31,,## 10.1 Length gate — exactly 17 characters {#RULE_LENGTH}
+C0057,wiki/10_decode_scope_rules.md,65,5bd87929d2,,A valid VIN is exactly 17 characters. A wrong-length input is treated as a likely
+C0058,wiki/10_decode_scope_rules.md,72,78f5e69e8a,,"len(vin) != 17  →  ChassisNumberError(""Input is not a 17-character VIN …"")"
+C0059,wiki/10_decode_scope_rules.md,75,99ca1bef95,,`# source: decoder.py — len(vin) != 17 guard; ChassisNumberError docstring`
+C0060,wiki/10_decode_scope_rules.md,77,517207a032,NON_DOMAIN,## 10.2 Character-set gate {#RULE_CHARSET}
+C0061,wiki/10_decode_scope_rules.md,79,bfab2c4380,,After pre-cleaning (which substitutes the visually ambiguous `I → 1` and `O → 0`
+C0062,wiki/10_decode_scope_rules.md,80,b4df9bb3ad,,"per SAE J853), the VIN must match the canonical VIN alphabet — uppercase letters"
+C0063,wiki/10_decode_scope_rules.md,84,420dbec567,,_VIN_PATTERN = ^[A-HJ-NPR-Z0-9]{17}$        # decoder.py
+C0064,wiki/10_decode_scope_rules.md,88,b75bdcdd2e,,machine-checkable form of the SAE J853 exclusion rule; the standard is the external
+C0065,wiki/10_decode_scope_rules.md,91,bb7e113a45,,`# source: decoder.py — _VIN_PATTERN; SAE J853 character-exclusion rule (referenced)`
+C0066,wiki/10_decode_scope_rules.md,93,f2c5c68e9c,NON_DOMAIN,## 10.3 Checksum gate and its three bypass paths {#RULE_CHECKSUM}
+C0067,wiki/10_decode_scope_rules.md,95,fcbb6d2561,,"The North-American check-digit algorithm (NHTSA modulo-11, 49 CFR Part 565) is an"
+C0068,wiki/10_decode_scope_rules.md,104,da7c95b474,,"| 1 | Non-NA region, or non-NHTSA WMI | `vin[0] ∉ {1, 2, 3, 4, 5}` (ISO 3780 region; T-VINA-7b), **or** manufacturer country ∈ European set ∪ {Japan, South Korea, India} | ISO 3780 — the check digit is never mandatory outside the US/CA/MX market. The region test does not depend on `wmi.csv` text (blank for 1,562 WMIs). The country test keeps NA plants of European and Asian makers (4JG, 5UX, 3VW) that build to the maker's scheme | ISO 3780 (referenced) + `wmi.csv` |"
+C0069,wiki/10_decode_scope_rules.md,105,b097537a39,,"| 2 | OPSI corrupt prefix | `vin[:3] ∈ {3MZ, 3MD, 3MV}` | T-FX-5 finding — 1,866 Mexican-Mazda VINs in the Slovenian DMV data carry a corrupt position-9 digit | **page 11 (`#RULE_OPSI`)** — VINLab-owned |"
+C0070,wiki/10_decode_scope_rules.md,106,b3ed93cfac,,"| 3 | Legacy dummy pos-9 | `vin[8] ∉ ""123456789X""` | 1990s European vehicles used `Z` / `0` as a dummy check character; NA-built cars sold in Europe carry `0` too (293 registry VINs: 3HG 134, 1C4 116, 1HG 43; T-VINA-7b survey) | `VINlookup.md §1` |"
+C0071,wiki/10_decode_scope_rules.md,108,06b68a904c,,"When **none** of the three apply, the standard modulo-11 computation runs and a"
+C0072,wiki/10_decode_scope_rules.md,109,afab5b4475,,mismatch raises `VINDecodeError`. The OPSI corrupt-prefix detail (the `3MZ/3MD/3MV`
+C0073,wiki/10_decode_scope_rules.md,111,9a5721d768,,and is documented in full on page 11 so the data-source story lives next to the
+C0074,wiki/10_decode_scope_rules.md,116,ff6bfc678a,,## 10.4 Petrol-only guard (H1) {#RULE_PETROL}
+C0075,wiki/10_decode_scope_rules.md,118,f6c0be4a07,,4DApp v2 is **petrol-only**. VINLab enforces this with a keyword scan against the
+C0076,wiki/10_decode_scope_rules.md,126,2862e39d55,,"""DIESEL"", ""LPG"", ""CNG"", ""E85"", ""HYBRID"", ""ELECTRIC"", ""EV"","
+C0077,wiki/10_decode_scope_rules.md,133,c9a24fb0f5,,"twice in the pipeline: once on the CSV fuel field (step H1, before the `vref.db`"
+C0078,wiki/10_decode_scope_rules.md,137,1e6690b0d1,,`# source: decoder.py — _NON_PETROL_KEYWORDS; _is_non_petrol() (H1 guard)`
+C0079,wiki/10_decode_scope_rules.md,139,1e5adf580b,,"## 10.5 Model-year scope guard (H2) — [1990, 2010] {#RULE_YEAR_BOUND}"
+C0080,wiki/10_decode_scope_rules.md,141,53f515c96e,,VINLab supports model years **1990 through 2010 inclusive**. When a year is
+C0081,wiki/10_decode_scope_rules.md,142,b32a6adef4,,"resolved (see page 11 for *how*), a value outside that closed window raises"
+C0082,wiki/10_decode_scope_rules.md,143,1f2cb737a5,,"`VINDecodeError(""Year out of supported scope 1990-2010"")`."
+C0083,wiki/10_decode_scope_rules.md,146,80486c1bee,,"if model_year is not None and not _YEAR_MIN <= model_year <= _YEAR_MAX:     # 1990, 2010"
+C0084,wiki/10_decode_scope_rules.md,150,2d009aa95d,,The window is the project scope (`repo/labs/comlab/wiki/04_horizon_eras.md:54`:
+C0085,wiki/10_decode_scope_rules.md,151,42aabb1c7d,,"petrol 1990–2010, Euro 1–5), not a VINLab-owned choice. Note the guard fires only"
+C0086,wiki/10_decode_scope_rules.md,155,0b0e3a5149,,"`# source: decoder.py — H2 year-bound guard [1990, 2010]; labs/comlab/wiki/04_horizon_eras.md:54`"
+C0087,wiki/10_decode_scope_rules.md,157,4565f80119,NON_DOMAIN,## 10.6 Year passthrough — unknown is not an error {#RULE_YEAR_PASSTHROUGH}
+C0088,wiki/10_decode_scope_rules.md,159,326e35d8df,,"Three position-10 characters are treated as **placeholders, not years**: when"
+C0089,wiki/10_decode_scope_rules.md,160,c422a3abe0,,"`vin[9]` is one of these, the decoder returns `model_year = None` (and no"
+C0090,wiki/10_decode_scope_rules.md,164,5e86d823f6,,"_YEAR_PASSTHROUGH = frozenset({""0"", ""U"", ""Z""})        # decoder.py"
+C0091,wiki/10_decode_scope_rules.md,167,4d5431d46a,,"`U` and `Z` are excluded from the SAE J853 year alphabet, and `0` is unused;"
+C0092,wiki/10_decode_scope_rules.md,169,d1c1058cde,,"*unknown* (`None`, allowed) from *out-of-scope* (a real year outside 1990–2010,"
+C0093,wiki/10_decode_scope_rules.md,170,0fa1c28011,NON_DOMAIN,rejected by §10.5) is deliberate — it keeps a decodable VIN with an unstamped year
+C0094,wiki/10_decode_scope_rules.md,172,768183ffa4,,confidence grade is page-04 / VIN_VOCABULARY territory; this page only owns the
+C0095,wiki/10_decode_scope_rules.md,175,eee949a278,,"`# source: decoder.py — _YEAR_PASSTHROUGH {0, U, Z}`"
+C0096,wiki/10_decode_scope_rules.md,177,805e08255d,,A Mercedes-Benz or smart VIN (`_TYPE_CODE_WMIS`) whose positions 4-9 are digits
+C0097,wiki/10_decode_scope_rules.md,178,cbfaa549f3,,"carries the numeric type code there and, at position 10, a code that is not a model year, so the"
+C0098,wiki/10_decode_scope_rules.md,179,3c5f8816b3,,decoder returns `model_year = None`. The North American form (letters at 4-9)
+C0099,wiki/10_decode_scope_rules.md,182,9552bc79ed,,"The set also holds the Mercedes-Benz WMIs `VSA`, `WDF`, `WMX`, `4JG` and `VDB`. In the Slovenian registry their"
+C0100,wiki/10_decode_scope_rules.md,183,4cde2aba1b,,"digit-form VINs carry ""1"" at position 10 (VSA 443 of 443, WDF 4536 of 4541, WMX 25 of 26, 4JG 2 of 2, VDB 1 of 1)."
+C0101,wiki/10_decode_scope_rules.md,184,9fdf726e0b,,"Most were first registered outside 2000-2002 (VSA 286 of 443, WDF 4458 of 4536), which the model year 2001 cannot"
+C0102,wiki/10_decode_scope_rules.md,185,66e7538f27,,"explain. A VIN registered in 2000-2002 stays ambiguous, and the decoder returns `model_year = None` for it too."
+C0103,wiki/10_decode_scope_rules.md,187,44bb1b478b,,`# source: decoder.py — _TYPE_CODE_WMIS; C:/4DApp/recheck/T-VINA-2/measure3.py; C:/4DApp/recheck/T-VINA-17/registry.py`
+C0104,wiki/10_decode_scope_rules.md,189,43c007a30f,NON_DOMAIN,## 10.7 Exception taxonomy (what each gate raises) {#RULE_EXCEPTIONS}
+C0105,wiki/10_decode_scope_rules.md,193,ca1644ca85,,"| Length ≠ 17 | `ChassisNumberError` | Probably a pre-VIN chassis/frame number, not a VIN |"
+C0106,wiki/10_decode_scope_rules.md,196,e41a640d44,,| WMI miss | `VINDecodeError` | Manufacturer prefix not in `wmi.csv` (page 11) |
+C0107,wiki/10_decode_scope_rules.md,197,d52c9032c0,,| Non-petrol fuel | `VINDecodeError` | Fuel out of scope (H1) |
+C0108,wiki/10_decode_scope_rules.md,198,163e04678c,,"| Year out of [1990, 2010] | `VINDecodeError` | Model year out of supported scope (H2) |"
+C0109,wiki/10_decode_scope_rules.md,206,bf1587acfa,NON_DOMAIN,## 10.8 Era from model year when the euro norm is unknown {#RULE_ERA_FROM_YEAR}
+C0110,wiki/10_decode_scope_rules.md,213,68f21ba5a6,NON_DOMAIN,"euro value, so its horizon fallback applies (LLD § 9). `euro_emission_category`"
+C0111,wiki/10_decode_scope_rules.md,214,d54a7ef6a1,,"stays `EURO_1`: the contract enum has no unknown value, and COMLab reads"
+C0112,wiki/10_decode_scope_rules.md,219,0545adabc2,,1990–2000      → HORIZON_LEGACY
+C0113,wiki/10_decode_scope_rules.md,220,de511c72f3,,2001–2010      → HORIZON_ADAPTIVE
+C0114,wiki/10_decode_scope_rules.md,221,7976847176,,2011 and later → HORIZON_MODERN
+C0115,wiki/10_decode_scope_rules.md,225,c75c89a69d,NON_DOMAIN,The bands settle the overlapping edges of `repo/labs/comlab/wiki/04_horizon_eras.md`
+C0116,wiki/10_decode_scope_rules.md,226,afe4641fd3,,"(LEGACY ""pre-1997 → ~2001"", ADAPTIVE ""~2001–2011""):"
+C0117,wiki/10_decode_scope_rules.md,228,aaede2407e,,- **2001 is ADAPTIVE.** Euro 3 is compulsory for new petrol passenger cars
+C0118,wiki/10_decode_scope_rules.md,229,76d8913f83,,registered from 2001-01-01 (Directive 98/69/EC). This is the general EU
+C0119,wiki/10_decode_scope_rules.md,230,8bec9af94b,,"deadline. The directive gives a later date to passenger cars above 2,500 kg."
+C0120,wiki/10_decode_scope_rules.md,231,7e6f86eff7,,- **2011 is MODERN.** Euro 5 is compulsory for new passenger cars registered from
+C0121,wiki/10_decode_scope_rules.md,232,6e8a6240f7,,2011-01-01 (Regulation (EC) No 715/2007). This is the general EU deadline.
+C0122,wiki/10_decode_scope_rules.md,233,6fa7268a3c,,Article 10(3) gives vehicles designed for specific social needs until 2012.
+C0123,wiki/10_decode_scope_rules.md,235,fe0a8f6343,,"2001 and 2011 are the decoder's heuristic edges, not the legal date for every"
+C0124,wiki/10_decode_scope_rules.md,236,9e6b895abf,,vehicle. A model year is not a registration date. A car of model year 2001 can be
+C0125,wiki/10_decode_scope_rules.md,237,3235e9e63d,,"registered in 2000, and one of model year 2010 in 2011, so each edge carries a"
+C0126,wiki/10_decode_scope_rules.md,238,086254e788,,1-year fuzz.
+C0127,wiki/10_decode_scope_rules.md,241,6e15c2f3fb,,H2 guard (§10.5) caps a decoded year at 2010. A recognised euro5 or later on the
+C0128,wiki/10_decode_scope_rules.md,242,546b6892fb,NON_DOMAIN,"applied row still gives MODERN (`euro_to_horizon`, contract §6.4)."
+C0129,wiki/10_decode_scope_rules.md,248,92195e28fe,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN length gate**
+C0130,wiki/10_decode_scope_rules.md,249,1988fe807b,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN charset gate**
+C0131,wiki/10_decode_scope_rules.md,250,29d4e328f5,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN checksum gate**
+C0132,wiki/10_decode_scope_rules.md,251,566c6bcbea,,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **H1 petrol-only guard**
+C0133,wiki/10_decode_scope_rules.md,252,b0110cbf9d,,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **H2 model-year scope guard**
+C0134,wiki/10_decode_scope_rules.md,257,308f16121a,,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **H1 petrol-only guard**
+C0135,wiki/10_decode_scope_rules.md,258,c2b2f1cdf5,,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **H2 model-year scope guard**
+C0136,wiki/10_decode_scope_rules.md,259,a1826c247f,,**labs/vinlab/tests/unit/test_decoder.py::TestH1PetrolOnly.test_is_non_petrol_detects_diesel** VERIFIES **vinlab.decoder._is_non_petrol**
+C0137,wiki/10_decode_scope_rules.md,260,554cd98656,,**labs/vinlab/tests/unit/test_decoder.py::TestH2YearBounds.test_year_below_1990_raises** VERIFIES **H2 model-year scope guard**
+C0138,wiki/10_decode_scope_rules.md,264,aab6a92ba3,,- **VIN length gate** - Exactly-17-character VIN requirement. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
+C0139,wiki/10_decode_scope_rules.md,265,a4a8fdd87b,,- **VIN charset gate** - `_VIN_PATTERN` and SAE J853 character exclusion enforcement. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
+C0140,wiki/10_decode_scope_rules.md,266,1932cf7b25,,- **VIN checksum gate** - NHTSA modulo-11 validation plus the three documented bypass paths. Consumer: `vinlab.decoder.validate_vin_checksum`.
+C0141,wiki/10_decode_scope_rules.md,267,d86ae3e82e,,- **H1 petrol-only guard** - Non-petrol keyword rejection across CSV and `vref.db` fuel fields. Consumer: `vinlab.decoder._is_non_petrol`.
+C0142,wiki/10_decode_scope_rules.md,269,9ab0366ab3,,- **H2 model-year scope guard** - Inclusive 1990-2010 model-year bound. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
+C0143,wiki/10_decode_scope_rules.md,270,2dd1cd0668,,"- **_YEAR_PASSTHROUGH** - `{0, U, Z}` unknown-year passthrough set. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
+C0144,wiki/10_decode_scope_rules.md,271,f38c63c737,,"- **_TYPE_CODE_WMIS** - `{WDB, WDC, WDD, WME, W1K, W1N, VSA, WDF, WMX, 4JG, VDB}` Mercedes-Benz/smart WMIs whose numeric type code at positions 4-9 means position 10 is not a year. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
+C0145,wiki/11_engine_resolution.md,25,ff59be973a,NON_DOMAIN,"source: ""labs/vinlab/wiki/11_engine_resolution.md"""
+C0146,wiki/11_engine_resolution.md,28,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0147,wiki/11_engine_resolution.md,29,0576df8ae5,,"companion_docset: ""docs/ (HLD §5–6, DLD); VINlookup.md; decypher.md"""
+C0148,wiki/11_engine_resolution.md,37,0c56950f3b,NON_DOMAIN,"- ""decoder.py — _OPSI_CHECKSUM_CORRUPT_PREFIXES (T-FX-5 finding)"""
+C0149,wiki/11_engine_resolution.md,38,9a80fd7173,,"- ""decoder.py — two-path engine key construction (BRAND_VDS / BRAND_POS8)"""
+C0150,wiki/11_engine_resolution.md,39,cfe8dcd8df,NON_DOMAIN,"- ""cylinder_heuristic.py — displacement-band fallback table (T-VL-7)"""
+C0151,wiki/11_engine_resolution.md,40,30a6c77698,NON_DOMAIN,"related_pages: [00_index, 10_decode_scope_rules, 12_brand_cylinder_rules]"
+C0152,wiki/11_engine_resolution.md,43,ac28a6da96,NON_DOMAIN,"# 11. Identity Resolution — WMI, Year, Engine, Cylinder Fallback"
+C0153,wiki/11_engine_resolution.md,48,ac112b88a4,NON_DOMAIN,> **OPSI corrupt-prefix finding** (T-FX-5) and the **cylinder-count fallback**
+C0154,wiki/11_engine_resolution.md,49,8c0448686e,NON_DOMAIN,> (T-VL-7). The `make`/displacement *values* come from baked reference data
+C0155,wiki/11_engine_resolution.md,54,b628c5df82,NON_DOMAIN,## 11.1 WMI resolution (`_resolve_wmi`) {#RULE_WMI}
+C0156,wiki/11_engine_resolution.md,56,a6584acc22,,The World Manufacturer Identifier normally occupies VIN positions 1–3. SAE J853's
+C0157,wiki/11_engine_resolution.md,57,ce9b6aacb9,,"**low-volume rule** — manufacturers building fewer than 500 units/year, signalled"
+C0158,wiki/11_engine_resolution.md,58,7ec9de3465,,by `vin[2] == '9'` — relocates the manufacturer code to positions 12–13. So the
+C0159,wiki/11_engine_resolution.md,59,dd90e177bc,,"resolver builds the extended 6-character key **first**, then falls back to the"
+C0160,wiki/11_engine_resolution.md,60,2f9fe6a6a6,,standard 3-character key:
+C0161,wiki/11_engine_resolution.md,63,957fcdad66,,if vin[2] == '9':  try  vin[0:3] + vin[11:14]   (6-char extended key)
+C0162,wiki/11_engine_resolution.md,64,4fca8e28b0,,else / on miss:    try  vin[0:3]                (3-char standard key)
+C0163,wiki/11_engine_resolution.md,69,8ed48733ae,NON_DOMAIN,"`era_hint` column (not read by the year rule, §11.2). The `country` value also"
+C0164,wiki/11_engine_resolution.md,70,28bfd17a45,,"feeds the non-NHTSA checksum bypass (page 10, §10.3 path 1)."
+C0165,wiki/11_engine_resolution.md,72,a612110765,,`# source: decoder.py — _resolve_wmi; SAE J853 low-volume rule (vin[2]=='9')`
+C0166,wiki/11_engine_resolution.md,74,0b22595e2d,NON_DOMAIN,## 11.2 Year resolution and the `L` collision (`_resolve_year`) {#RULE_YEAR}
+C0167,wiki/11_engine_resolution.md,76,6e107526b9,,Position 10 (`vin[9]`) encodes the model year via `years.csv`
+C0168,wiki/11_engine_resolution.md,77,15cfedfe03,,"(`year_code → calendar_year`, with an `era_bucket` of `ERA_1` / `ERA_3`). Three"
+C0169,wiki/11_engine_resolution.md,78,5457b8686e,,characters are passthrough placeholders returning `None` — owned by page 10
+C0170,wiki/11_engine_resolution.md,81,3fa5bdc264,,"Within the supported 1990–2010 window each year code has one year, and `L` is"
+C0171,wiki/11_engine_resolution.md,82,57ff27a4e1,NON_DOMAIN,1990. The decoder takes the one candidate inside the window; a code with none
+C0172,wiki/11_engine_resolution.md,83,110a96df52,,"(`B`–`K` are 2011–2019) returns its first candidate, which the H2 scope guard on"
+C0173,wiki/11_engine_resolution.md,84,d2175bdc8d,,page 10 (§10.5) refuses.
+C0174,wiki/11_engine_resolution.md,86,3c109483df,,`# source: decoder.py — _resolve_year; scope 1990–2010 (labs/comlab/wiki/04_horizon_eras.md:54)`
+C0175,wiki/11_engine_resolution.md,88,f3216b982a,NON_DOMAIN,## 11.3 OPSI corrupt-prefix finding (T-FX-5) {#RULE_OPSI}
+C0176,wiki/11_engine_resolution.md,90,bc7e7746af,,"This is the genuinely VINLab-owned piece behind checksum bypass path 2 (page 10,"
+C0177,wiki/11_engine_resolution.md,91,ace13c93be,,"§10.3). The Slovenian DMV registration export (OPSI open-data) contains **1,866"
+C0178,wiki/11_engine_resolution.md,92,838054be54,,Mexican-built Mazda VINs whose position-9 check digit is corrupt** in the source
+C0179,wiki/11_engine_resolution.md,98,0928e7b768,,"_OPSI_CHECKSUM_CORRUPT_PREFIXES = frozenset({""3MZ"", ""3MD"", ""3MV""})   # decoder.py"
+C0180,wiki/11_engine_resolution.md,105,4c88181f04,NON_DOMAIN,rationale no longer lives only in the T-FX-5 task record.
+C0181,wiki/11_engine_resolution.md,107,062eac0c8c,,"`# source: decoder.py — _OPSI_CHECKSUM_CORRUPT_PREFIXES; T-FX-5 full-run analysis (1,866 VINs)`"
+C0182,wiki/11_engine_resolution.md,109,4e7412f302,NON_DOMAIN,## 11.4 Two-path engine resolution (`_resolve_engine`) {#RULE_ENGINE}
+C0183,wiki/11_engine_resolution.md,116,a4aaddbd58,,"Path A (modern):  key = f""{BRAND}_{vin[3:8]}""   → vds_full_index   (5-char VDS)"
+C0184,wiki/11_engine_resolution.md,117,c985b5bfc7,,"Path B (legacy):  key = f""{BRAND}_{vin[7]}""      → vds_pos8_index   (single pos-8 char)"
+C0185,wiki/11_engine_resolution.md,118,a6e07531a7,,"neither matches   → None  (engine not in CSV → confidence NONE, page 04)"
+C0186,wiki/11_engine_resolution.md,121,8d28484f13,,Path A is the modern 5-character VDS (`vin[3:8]`); Path B is the legacy
+C0187,wiki/11_engine_resolution.md,122,6251525e88,,single-character position-8 fallback (`vin[7]`) for older vehicles whose VDS
+C0188,wiki/11_engine_resolution.md,124,7e42176a95,,"`pos_8_only` row (0 of 12,987 rows; F-C6-10)**, so in production every lookup is Path A"
+C0189,wiki/11_engine_resolution.md,126,ee426241e0,,"fixture rows, until a source for per-brand position-8 engine letters is found. A `None` result is **not** an exception — the"
+C0190,wiki/11_engine_resolution.md,130,b4cd45736f,,`# source: decoder.py — _resolve_engine; BRAND_VDS / BRAND_POS8 key construction`
+C0191,wiki/11_engine_resolution.md,132,f2d19a091b,NON_DOMAIN,"## 11.5 Cylinder-count fallback (`infer_cylinder`, T-VL-7) {#RULE_CYLINDER_FALLBACK}"
+C0192,wiki/11_engine_resolution.md,134,34fdba3f3d,,A **last-resort runtime fallback** that fires *only* when `cylinder_count == 0`
+C0193,wiki/11_engine_resolution.md,135,6ae89b4198,,"after both the CSV and `vref.db` lookups. Callers gate on `cylinder_count == 0`, so"
+C0194,wiki/11_engine_resolution.md,141,5aa75c708c,,"on page 12), then falls back to a displacement-only band table when the brand is"
+C0195,wiki/11_engine_resolution.md,143,5114014f49,NON_DOMAIN,numbers (T-VL-7) and live here canonically:
+C0196,wiki/11_engine_resolution.md,147,a432840dff,,| `disp <= 0` | 0 (unresolved) | — | `unresolved` |
+C0197,wiki/11_engine_resolution.md,148,ef35b796e6,,| `0 < disp <= 1.2` | 3 | `I3` | `disp_fallback` |
+C0198,wiki/11_engine_resolution.md,149,e91c6005d6,,| `1.2 < disp <= 2.5` | 4 | `I4` | `disp_fallback` |
+C0199,wiki/11_engine_resolution.md,150,6ed3ee3feb,,| `2.5 < disp <= 3.5` | 6 | `V6` | `disp_fallback` |
+C0200,wiki/11_engine_resolution.md,151,f75d9e4a07,,| `3.5 < disp <= 5.0` | 8 | `V8` | `disp_fallback` |
+C0201,wiki/11_engine_resolution.md,152,ca5b3d1bf0,,| `disp > 5.0` | 12 | `V12` | `disp_fallback` |
+C0202,wiki/11_engine_resolution.md,154,085a6df71b,,"The config vocabulary the hint may emit is a fixed set (`I3, I4, I5, I6, V6, V8,"
+C0203,wiki/11_engine_resolution.md,155,1f697f1f0b,,"V10, V12, BOXER_4, BOXER_6, ROTARY, W12`); it is carried as auxiliary data, not"
+C0204,wiki/11_engine_resolution.md,157,9c8db29992,,a brand rule promotes it to `TURBOCHARGED` (page 12).
+C0205,wiki/11_engine_resolution.md,162,37fcd28029,,"brand in dispatch     → brand rule (page 12), else _displacement_fallback(disp)"
+C0206,wiki/11_engine_resolution.md,166,8a5a1a66a3,NON_DOMAIN,`# source: cylinder_heuristic.py — _displacement_fallback bands; _CONFIG_VOCAB; T-VL-7 task spec`
+C0207,wiki/11_engine_resolution.md,168,3b5744cd8d,NON_DOMAIN,## 11.6 Why these three corrections live together
+C0208,wiki/11_engine_resolution.md,172,da3aea4efa,,textbook VINs. The standards (page 10) define the ideal; this page records the
+C0209,wiki/11_engine_resolution.md,175,46464235f2,,`count == 0` fallback) so it can never silently expand into a general override of
+C0210,wiki/11_engine_resolution.md,180,45d01e0d1a,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **WMI resolution**
+C0211,wiki/11_engine_resolution.md,181,8010a542bc,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **year resolution**
+C0212,wiki/11_engine_resolution.md,182,64e4b8accb,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **OPSI corrupt-prefix finding**
+C0213,wiki/11_engine_resolution.md,183,ddb2a48854,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **two-path engine resolution**
+C0214,wiki/11_engine_resolution.md,184,0213c74445,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **cylinder-count fallback**
+C0215,wiki/11_engine_resolution.md,202,a0153c0f0b,,"- **year resolution** - Position-10 model-year decoding, `L` as 1990, and unknown passthrough. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
+C0216,wiki/11_engine_resolution.md,203,91ab5252b1,,"- **OPSI corrupt-prefix finding** - Closed `{3MZ, 3MD, 3MV}` checksum-bypass finding. Consumer: `vinlab.decoder.validate_vin_checksum`."
+C0217,wiki/11_engine_resolution.md,204,b96e0086f8,,"- **two-path engine resolution** - `BRAND_VDS` first, legacy `BRAND_POS8` fallback. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_engine`."
+C0218,wiki/11_engine_resolution.md,207,5c4bdddc0c,,- **VinDNA.rated_rpm** - DBS P14 rated-RPM output. Consumer: `wired.composition._build_obd_dna_view` -> `ObdLabDnaView.rated_rpm` -> `PIDIngestionValidator._check_dna_rpm`.
+C0219,wiki/12_brand_cylinder_rules.md,14,383e82954c,NON_DOMAIN,"source: ""labs/vinlab/wiki/12_brand_cylinder_rules.md"""
+C0220,wiki/12_brand_cylinder_rules.md,17,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0221,wiki/12_brand_cylinder_rules.md,18,549bec0555,NON_DOMAIN,"companion_docset: ""decypher.md (raw research source); T-VL-7 task spec"""
+C0222,wiki/12_brand_cylinder_rules.md,25,550e57ead3,NON_DOMAIN,"related_pages: [00_index, 11_engine_resolution]"
+C0223,wiki/12_brand_cylinder_rules.md,28,a61c45a9fb,NON_DOMAIN,# 12. Brand Cylinder Rules
+C0224,wiki/12_brand_cylinder_rules.md,31,aab4daff87,,"> that the cylinder fallback (page 11, §11.5) dispatches to. The research draft"
+C0225,wiki/12_brand_cylinder_rules.md,38,ba2793b892,,**Scope reminder.** Every rule here fires **only** when `cylinder_count == 0` after
+C0226,wiki/12_brand_cylinder_rules.md,39,40772c3408,,CSV and `vref.db` lookups (page 11) — it never overrides authoritative data. A
+C0227,wiki/12_brand_cylinder_rules.md,41,ab8e14c13b,,displacement-band table on page 11. Induction defaults to `NATURALLY_ASPIRATED`
+C0228,wiki/12_brand_cylinder_rules.md,44,e1b716c537,NON_DOMAIN,## 12.1 Brand dispatch table {#RULE_DISPATCH}
+C0229,wiki/12_brand_cylinder_rules.md,51,e92d138b24,NON_DOMAIN,| `BMW` | §12.2 |
+C0230,wiki/12_brand_cylinder_rules.md,52,a7f199c989,NON_DOMAIN,"| `HYUNDAI`, `KIA` | §12.3 |"
+C0231,wiki/12_brand_cylinder_rules.md,53,2525c76c2c,NON_DOMAIN,| `HONDA` | §12.4 |
+C0232,wiki/12_brand_cylinder_rules.md,54,61ee063c67,NON_DOMAIN,| `TOYOTA` | §12.5 |
+C0233,wiki/12_brand_cylinder_rules.md,55,c7d2b5fb5e,NON_DOMAIN,| `VOLVO` | §12.6 |
+C0234,wiki/12_brand_cylinder_rules.md,56,52196271b5,NON_DOMAIN,"| `MERCEDES`, `MERCEDES-BENZ`, `MERCEDES BENZ` | §12.7 |"
+C0235,wiki/12_brand_cylinder_rules.md,57,5d4bc6e104,NON_DOMAIN,"| `VOLKSWAGEN`, `AUDI`, `SKODA`, `SEAT` | §12.8 |"
+C0236,wiki/12_brand_cylinder_rules.md,58,9cccf67418,NON_DOMAIN,| `NISSAN` | §12.9 |
+C0237,wiki/12_brand_cylinder_rules.md,59,1db8094a5b,NON_DOMAIN,| `MITSUBISHI` | §12.10 |
+C0238,wiki/12_brand_cylinder_rules.md,60,483c22cba6,NON_DOMAIN,| `MAZDA` | §12.11 |
+C0239,wiki/12_brand_cylinder_rules.md,61,80df2e7bbc,NON_DOMAIN,| `SUBARU` | §12.12 |
+C0240,wiki/12_brand_cylinder_rules.md,62,3e9bcd2bed,NON_DOMAIN,"| `RENAULT`, `DACIA` | §12.13 |"
+C0241,wiki/12_brand_cylinder_rules.md,63,b9ef92e897,NON_DOMAIN,"| `PEUGEOT`, `CITROEN` | §12.14 |"
+C0242,wiki/12_brand_cylinder_rules.md,67,efa1c2ea66,NON_DOMAIN,## 12.2 BMW {#RULE_BMW}
+C0243,wiki/12_brand_cylinder_rules.md,74,fb807aa432,,| 2 | 4 | `I4` |
+C0244,wiki/12_brand_cylinder_rules.md,75,e96eee3a93,,| 4 | 4 | `I4` |
+C0245,wiki/12_brand_cylinder_rules.md,76,f325f6ab6c,,| 5 | 6 | `I6` |
+C0246,wiki/12_brand_cylinder_rules.md,77,da7690f537,,"| 6, 7 | 8 | `V8` |"
+C0247,wiki/12_brand_cylinder_rules.md,78,27c6fd80bd,,| 8 | 12 | `V12` |
+C0248,wiki/12_brand_cylinder_rules.md,79,9d3e16f595,,| 3 or other | displacement fallback | — |
+C0249,wiki/12_brand_cylinder_rules.md,81,5a73035637,,"For numeric-first codes (`code[1]` and `code[2]` are digits), displacement is the"
+C0250,wiki/12_brand_cylinder_rules.md,82,3cff0b4652,,signal: `disp <= 2.0 → I4`; `disp >= 4.0 → V8`; otherwise `I6`.
+C0251,wiki/12_brand_cylinder_rules.md,84,f75e414a92,,"**BMW turbo families** (induction → `TURBOCHARGED`): `N54`, `N55`, `B58`, `S55`,"
+C0252,wiki/12_brand_cylinder_rules.md,85,15f5b10105,,`S63`. Any `I3` config is also treated as turbo (modern small-displacement engines
+C0253,wiki/12_brand_cylinder_rules.md,90,e53c55cda5,NON_DOMAIN,## 12.3 Hyundai / Kia {#RULE_HYUNDAI_KIA}
+C0254,wiki/12_brand_cylinder_rules.md,93,cc6582b7fd,,"`{3, 4, 6, 8}` → `I{count}`. Otherwise displacement fallback. Induction `NA`."
+C0255,wiki/12_brand_cylinder_rules.md,97,23f52be245,NON_DOMAIN,## 12.4 Honda {#RULE_HONDA}
+C0256,wiki/12_brand_cylinder_rules.md,99,39f3ae25e6,,J-series checked first: `J\d…` with `disp >= 3.0 → V6`. The generic Honda I4 family
+C0257,wiki/12_brand_cylinder_rules.md,100,51d2262d52,,"is the prefix set `D, B, F, K, R, J, L` (`[DBFKRJL]\d…`) → `I4`. Induction `NA`."
+C0258,wiki/12_brand_cylinder_rules.md,104,c123c8fcfb,NON_DOMAIN,## 12.5 Toyota {#RULE_TOYOTA}
+C0259,wiki/12_brand_cylinder_rules.md,111,8e9d4465f2,,"| `_TOYOTA_I4` | `AZ, NR, NZ, ZZ, QR, AR` | 4 | `I4` |"
+C0260,wiki/12_brand_cylinder_rules.md,112,e23a4893af,,"| `_TOYOTA_V6` | `GR, VZ, JZ, MZ` | 6 | `V6` |"
+C0261,wiki/12_brand_cylinder_rules.md,113,2f61e11b51,,| `_TOYOTA_V8` | `UZ` | 8 | `V8` |
+C0262,wiki/12_brand_cylinder_rules.md,117,48ecead4fd,,"`# source: cylinder_heuristic.py — _infer_toyota, _TOYOTA_I4/V6/V8`"
+C0263,wiki/12_brand_cylinder_rules.md,119,dfb5c1660d,NON_DOMAIN,## 12.6 Volvo {#RULE_VOLVO}
+C0264,wiki/12_brand_cylinder_rules.md,121,8c54e6ed41,,Codes match `B(\d)…`; the digit after `B` is the cylinder count (valid `3–8`).
+C0265,wiki/12_brand_cylinder_rules.md,122,fff72396dd,,"Config is `I5` for 5, `I6` for 6, else `I{count}`. A **`T` suffix** on the code"
+C0266,wiki/12_brand_cylinder_rules.md,127,79cabf1d11,NON_DOMAIN,## 12.7 Mercedes-Benz {#RULE_MERCEDES}
+C0267,wiki/12_brand_cylinder_rules.md,129,f617df0b8b,,Codes match `M\d{3}` and are looked up in the engine-family table:
+C0268,wiki/12_brand_cylinder_rules.md,133,12430a4c27,,| `M111` | 4 | `I4` | | `M113` | 8 | `V8` |
+C0269,wiki/12_brand_cylinder_rules.md,134,600b81a154,,| `M271` | 4 | `I4` | | `M273` | 8 | `V8` |
+C0270,wiki/12_brand_cylinder_rules.md,135,72953a048d,,| `M166` | 4 | `I4` | | `M278` | 8 | `V8` |
+C0271,wiki/12_brand_cylinder_rules.md,136,d27b060b22,,| `M112` | 6 | `V6` | | `M104` | 6 | `I6` |
+C0272,wiki/12_brand_cylinder_rules.md,137,cab965c43f,,| `M272` | 6 | `V6` | | `M275` | 12 | `V12` |
+C0273,wiki/12_brand_cylinder_rules.md,138,9ed3b0583a,,| `M276` | 6 | `V6` | | `M279` | 12 | `V12` |
+C0274,wiki/12_brand_cylinder_rules.md,139,4c7685d05e,,| | | | | `M137` | 12 | `V12` |
+C0275,wiki/12_brand_cylinder_rules.md,145,6da68449e1,NON_DOMAIN,## 12.8 Volkswagen / Audi / Škoda / Seat {#RULE_VW_AUDI}
+C0276,wiki/12_brand_cylinder_rules.md,148,17866e9f4c,,fallback** (page 11 bands) with brand-aware induction applied on top (`I3` → turbo).
+C0277,wiki/12_brand_cylinder_rules.md,149,e1c3609c76,NON_DOMAIN,"This is a deliberate choice from the T-VL-7 notes, not a gap."
+C0278,wiki/12_brand_cylinder_rules.md,153,7306669a89,NON_DOMAIN,## 12.9 Nissan {#RULE_NISSAN}
+C0279,wiki/12_brand_cylinder_rules.md,159,8fbff554b9,,"| `_NISSAN_I4` | `GA, CA, CR, QG, SR, HR, MR` | 4 | `I4` | `NA` |"
+C0280,wiki/12_brand_cylinder_rules.md,160,01b8a97b27,,"| `_NISSAN_V6` | `VQ, VK` | 6 | `V6` | `NA` |"
+C0281,wiki/12_brand_cylinder_rules.md,161,9e4d778146,,| `_NISSAN_TURBO_I4` | `TB` | 4 | `I4` | `TURBOCHARGED` |
+C0282,wiki/12_brand_cylinder_rules.md,167,e8e649e99b,NON_DOMAIN,## 12.10 Mitsubishi {#RULE_MITSUBISHI}
+C0283,wiki/12_brand_cylinder_rules.md,169,74070ff52c,,"The **leading digit** is the cylinder count (`4G…` → 4, `6G…` → 6): `3, 4 → I{n}`;"
+C0284,wiki/12_brand_cylinder_rules.md,170,1fab3c4cce,,`6 → V6`; `8 → V8`. No match → displacement fallback. Induction `NA`.
+C0285,wiki/12_brand_cylinder_rules.md,174,561cbffcb9,NON_DOMAIN,## 12.11 Mazda {#RULE_MAZDA}
+C0286,wiki/12_brand_cylinder_rules.md,176,14c7979c33,,"Prefix `[BFKP]\d…` → `I4`, induction `NA`. Otherwise displacement fallback."
+C0287,wiki/12_brand_cylinder_rules.md,180,6b00fb047a,NON_DOMAIN,## 12.12 Subaru {#RULE_SUBARU}
+C0288,wiki/12_brand_cylinder_rules.md,186,4ed31c0ac7,,"| `_SUBARU_BOXER_4` | `EJ, FA, FB, EE` | 4 | `BOXER_4` |"
+C0289,wiki/12_brand_cylinder_rules.md,187,ffca090d4b,,| `_SUBARU_BOXER_6` | `EZ` | 6 | `BOXER_6` |
+C0290,wiki/12_brand_cylinder_rules.md,191,3f64048acc,,"`# source: cylinder_heuristic.py — _infer_subaru, _SUBARU_BOXER_4/6`"
+C0291,wiki/12_brand_cylinder_rules.md,193,dd51d3de8b,NON_DOMAIN,## 12.13 Renault / Dacia {#RULE_RENAULT}
+C0292,wiki/12_brand_cylinder_rules.md,199,5066c6ae20,,"| `_RENAULT_I4` | `K4M, H4M, K9K, F4R, F4P, K4J` | 4 | `I4` |"
+C0293,wiki/12_brand_cylinder_rules.md,200,40ca6ba177,,"| `_RENAULT_I3` | `H5F, D4F, H4Bt` | 3 | `I3` |"
+C0294,wiki/12_brand_cylinder_rules.md,204,b602af3505,,"`# source: cylinder_heuristic.py — _infer_renault, _RENAULT_I4/I3`"
+C0295,wiki/12_brand_cylinder_rules.md,206,63f8f76e90,NON_DOMAIN,## 12.14 PSA (Peugeot / Citroën) {#RULE_PSA}
+C0296,wiki/12_brand_cylinder_rules.md,208,46d4b44242,,"Two prefix patterns both resolve to `I4`: legacy `[EX][USW]…` (e.g. `XU`, `ES`,"
+C0297,wiki/12_brand_cylinder_rules.md,214,9365676d00,NON_DOMAIN,## 12.15 Lineage note — decypher.md vs shipped code {#RULE_LINEAGE}
+C0298,wiki/12_brand_cylinder_rules.md,216,6e415281b5,,"`decypher.md` is an exploratory research draft generated against a 1,630-row engine"
+C0299,wiki/12_brand_cylinder_rules.md,224,c7f3e07406,,"(page 10, §10.4) and the cylinder hint carries a `source` tag, not a confidence."
+C0300,wiki/12_brand_cylinder_rules.md,234,6e46738086,NON_DOMAIN,**VINWIKI-12-BRAND_CYLINDER_RULES** DESCRIBES **_BRAND_DISPATCH**
+C0301,wiki/12_brand_cylinder_rules.md,251,acc45a8147,NON_DOMAIN,**decypher.md** LINEAGE_ONLY_FOR **VINWIKI-12-BRAND_CYLINDER_RULES**
+C0302,wiki/12_brand_cylinder_rules.md,259,a34982d710,,- **Honda cylinder rule** - J-series V6 and generic Honda I4 inference. Consumer: `vinlab.overlay.cylinder_heuristic._infer_honda`.
+C0303,wiki/12_brand_cylinder_rules.md,266,6262bf0af8,,- **Mazda cylinder rule** - Mazda prefix I4 inference. Consumer: `vinlab.overlay.cylinder_heuristic._infer_mazda`.
+C0304,wiki/12_brand_cylinder_rules.md,267,7d4e487d4c,,- **Subaru cylinder rule** - Boxer 4/6 family sets. Consumer: `vinlab.overlay.cylinder_heuristic._infer_subaru`.
