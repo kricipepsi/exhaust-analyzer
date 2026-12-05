@@ -53,35 +53,35 @@ RK0065,labs/obdlab/obdlab/core/ve_engine.py,143,seconds per minute conversion,60
 RK0066,labs/obdlab/obdlab/core/ve_engine.py,143,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,CODE_ONLY,no wiki claim; grep -i '4-stroke' and grep -i 'rev/cycle' across OW/W/CW/TW/NW/SW/VW
 RK0067,labs/obdlab/obdlab/core/ve_engine.py,148,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,INTERNAL,fallback default intake air temperature (25.0 °C) when IAT sensor is missing
 RK0068,labs/obdlab/obdlab/core/ve_engine.py,175,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,INTERNAL,fallback default intake air temperature (25.0 °C) when IAT sensor is missing
-RK0069,labs/obdlab/obdlab/core/ve_engine.py,179,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,,,,RULE,no wiki link
-RK0070,labs/obdlab/obdlab/core/ve_engine.py,179,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,RULE,no wiki link
-RK0071,labs/obdlab/obdlab/core/ve_engine.py,182,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,RULE,no wiki link
-RK0072,labs/obdlab/obdlab/core/ve_engine.py,205,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,,,,RULE,no wiki link
-RK0073,labs/obdlab/obdlab/core/ve_engine.py,205,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,RULE,no wiki link
-RK0076,labs/obdlab/obdlab/core/ve_engine.py,209,percentage multiplier,100.0,%,ratio to VE% scaling,,,,RULE,no wiki link
+RK0069,labs/obdlab/obdlab/core/ve_engine.py,179,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,,,,CODE_ONLY,no wiki claim states seconds per minute conversion (60.0 s/min); grep -i 'seconds per minute' and grep -i 'rev/s' across OW/W/CW/TW/NW/SW/VW
+RK0070,labs/obdlab/obdlab/core/ve_engine.py,179,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,CODE_ONLY,no wiki claim states 4-stroke engine revolutions per cycle (2.0 rev/cycle); grep -i '4-stroke' and grep -i 'rev/cycle' across OW/W/CW/TW/NW/SW/VW
+RK0071,labs/obdlab/obdlab/core/ve_engine.py,182,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,INTERNAL,fallback default ambient intake air temperature (25.0 °C) when IAT sensor is missing in VE calculation
+RK0072,labs/obdlab/obdlab/core/ve_engine.py,205,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,,,,CODE_ONLY,no wiki claim states seconds per minute conversion (60.0 s/min); grep -i 'seconds per minute' and grep -i 'rev/s' across OW/W/CW/TW/NW/SW/VW
+RK0073,labs/obdlab/obdlab/core/ve_engine.py,205,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,CODE_ONLY,no wiki claim states 4-stroke engine revolutions per cycle (2.0 rev/cycle); grep -i '4-stroke' and grep -i 'rev/cycle' across OW/W/CW/TW/NW/SW/VW
+RK0076,labs/obdlab/obdlab/core/ve_engine.py,209,percentage multiplier,100.0,%,ratio to VE% scaling,,,,CODE_ONLY,no wiki claim states ratio-to-VE% percentage multiplier (100.0); grep -i 'percentage multiplier' and grep -i 'ratio to VE' across OW/W/CW/TW/NW/SW/VW
 RK0077,labs/obdlab/obdlab/schemas/payload.py,38,engine_rpm valid range,0 - 8000,rpm,schema bounds,W0066,0–8000,,MATCH,
-RK0078,labs/obdlab/obdlab/schemas/payload.py,41,coolant_temp_c valid range,-40 - 140,°C,schema bounds,,,,RULE,no wiki link
-RK0079,labs/obdlab/obdlab/schemas/payload.py,44,calculated_engine_load_pct valid range,0 - 100,%,schema bounds,,,,RULE,no wiki link
-RK0080,labs/obdlab/obdlab/schemas/payload.py,47,mass_airflow_gps valid range,0 - 655.35,g/s,schema bounds,,,,RULE,no wiki link
-RK0081,labs/obdlab/obdlab/schemas/payload.py,50,manifold_vacuum_kpa valid range,0 - 255,kPa,schema bounds,,,,RULE,no wiki link
-RK0082,labs/obdlab/obdlab/schemas/payload.py,53,shrtft1 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0083,labs/obdlab/obdlab/schemas/payload.py,57,longft1 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0084,labs/obdlab/obdlab/schemas/payload.py,60,shrtft2 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0085,labs/obdlab/obdlab/schemas/payload.py,63,longft2 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0086,labs/obdlab/obdlab/schemas/payload.py,75,normalized_obd_lambda valid range,0.7 - 1.3,-,schema bounds,,,,RULE,no wiki link
-RK0087,labs/obdlab/obdlab/schemas/payload.py,81,ve_pct schema bounds,0.0 - 200.0,%,schema bounds,,,,RULE,no wiki link; suspect: OBDLab_KG_Wiki.md §6.4 rejects VE above 100% rather than 200%; cf. CK0189 and COMLab 0-100%
-RK0088,labs/obdlab/obdlab/schemas/payload.py,106,intake_air_temp_c schema bounds,-40 - 140,°C,schema bounds,,,,RULE,"no wiki link; suspect: OBDLab_KG_Wiki.md §3.1 specifies -40 to 80°C for intake_air_temp_c (cf. CK0186); T-AUD-23c: covered by the T-AUD-23b wide-input-bounds ruling (PARTLY, no fix)"
-RK0089,labs/obdlab/obdlab/schemas/payload.py,109,throttle_pos_pct valid range,0 - 100,%,schema bounds,,,,RULE,no wiki link
-RK0090,labs/obdlab/obdlab/schemas/payload.py,112,default control module voltage,14.0,V,schema field default,,,,RULE,no wiki link
-RK0091,labs/obdlab/obdlab/schemas/payload.py,112,control_module_voltage_v valid range,0 - 18,V,schema bounds,,,,RULE,no wiki link
-RK0172,labs/obdlab/obdlab/config/obd_translation_rules.yaml,9,COLD_OPEN_LOOP_INVALID ECT ceiling,75.0,°C,coolant_temp_c < 75.0,,,,RULE,no wiki link
+RK0078,labs/obdlab/obdlab/schemas/payload.py,41,coolant_temp_c valid range,-40 - 140,°C,schema bounds,OW0015,−40–140,,MATCH,coolant_temp_c valid range (-40 to 140 °C) for physical_sensor_bounds / schema bounds (OW0015)
+RK0079,labs/obdlab/obdlab/schemas/payload.py,44,calculated_engine_load_pct valid range,0 - 100,%,schema bounds,OW0046,0–100,,MATCH,calculated_engine_load_pct valid range (0–100 %) for OBDLivePayload range / schema bounds (OW0046)
+RK0080,labs/obdlab/obdlab/schemas/payload.py,47,mass_airflow_gps valid range,0 - 655.35,g/s,schema bounds,OW0017,0–655.35,,MATCH,mass_airflow_gps valid range (0–655.35 g/s) for physical_sensor_bounds / schema bounds (OW0017)
+RK0081,labs/obdlab/obdlab/schemas/payload.py,50,manifold_vacuum_kpa valid range,0 - 255,kPa,schema bounds,OW0018,0–255,,MATCH,manifold_vacuum_kpa valid range (0–255 kPa) for physical_sensor_bounds / schema bounds (OW0018)
+RK0082,labs/obdlab/obdlab/schemas/payload.py,53,shrtft1 schema bounds,-100.0 - 99.22,%,raw schema range,OW0019,−100.0–+99.22,,MATCH,"shrtft1 schema bounds (-100.0–99.22 %, Bank 1); suspect was for earlier -127–127 before T-AUD-24a, code is now -100.0–99.22 % matching OW0019"
+RK0083,labs/obdlab/obdlab/schemas/payload.py,57,longft1 schema bounds,-100.0 - 99.22,%,raw schema range,OW0020,−100.0–+99.22,,MATCH,"longft1 schema bounds (-100.0–99.22 %, Bank 1); suspect was for earlier -127–127 before T-AUD-24a, code is now -100.0–99.22 % matching OW0020"
+RK0084,labs/obdlab/obdlab/schemas/payload.py,60,shrtft2 schema bounds,-100.0 - 99.22,%,raw schema range,OW0021,−100.0–+99.22,,MATCH,"shrtft2 schema bounds (-100.0–99.22 %, Bank 2); suspect was for earlier -127–127 before T-AUD-24a, code is now -100.0–99.22 % matching OW0021"
+RK0085,labs/obdlab/obdlab/schemas/payload.py,63,longft2 schema bounds,-100.0 - 99.22,%,raw schema range,OW0022,−100.0–+99.22,,MATCH,"longft2 schema bounds (-100.0–99.22 %, Bank 2); suspect was for earlier -127–127 before T-AUD-24a, code is now -100.0–99.22 % matching OW0022"
+RK0086,labs/obdlab/obdlab/schemas/payload.py,75,normalized_obd_lambda valid range,0.7 - 1.3,-,schema bounds,CW0081,0.7–1.3,,MATCH,normalized_obd_lambda valid range (0.7–1.3) for unified lambda payload range (OW0055 -> CW0081)
+RK0087,labs/obdlab/obdlab/schemas/payload.py,81,ve_pct schema bounds,0.0 - 200.0,%,schema bounds,CW0082,0–100,,MISMATCH,Code sets ve_pct schema bounds to 0.0–200.0% whereas CW0082 specifies 0–100% for the volumetric efficiency payload range.
+RK0088,labs/obdlab/obdlab/schemas/payload.py,106,intake_air_temp_c schema bounds,-40 - 140,°C,schema bounds,OW0023,−40–80,,MISMATCH,Code sets intake_air_temp_c schema bounds to -40–140 °C whereas OW0023 specifies −40–80 °C for physical_sensor_bounds.
+RK0089,labs/obdlab/obdlab/schemas/payload.py,109,throttle_pos_pct valid range,0 - 100,%,schema bounds,OW0024,0–100,,MATCH,throttle_pos_pct valid range (0–100 %) for physical_sensor_bounds / schema bounds (OW0024)
+RK0090,labs/obdlab/obdlab/schemas/payload.py,112,default control module voltage,14.0,V,schema field default,,,,INTERNAL,schema field default control module voltage (14.0 V) when voltage is omitted
+RK0091,labs/obdlab/obdlab/schemas/payload.py,112,control_module_voltage_v valid range,0 - 18,V,schema bounds,OW0025,0–18,,MATCH,control_module_voltage_v valid range (0–18 V) for physical_sensor_bounds / schema bounds (OW0025)
+RK0172,labs/obdlab/obdlab/config/obd_translation_rules.yaml,9,COLD_OPEN_LOOP_INVALID ECT ceiling,75.0,°C,coolant_temp_c < 75.0,CW0185,75,,MATCH,COLD_OPEN_LOOP_INVALID ECT ceiling (75.0 °C) for closed-loop diagnostics / YAML bucketing rule (OW0108 -> CW0185)
 RK0174,labs/obdlab/obdlab/config/obd_translation_rules.yaml,16,STABILIZED_IDLE RPM band,650 - 900,rpm,warm idle RPM window,W0116,650 – 900,,MATCH,
-RK0175,labs/obdlab/obdlab/config/obd_translation_rules.yaml,19,STABILIZED_IDLE load ceiling,30.0,%,calculated_engine_load_pct < 30.0,,,,RULE,no wiki link
+RK0175,labs/obdlab/obdlab/config/obd_translation_rules.yaml,19,STABILIZED_IDLE load ceiling,30.0,%,calculated_engine_load_pct < 30.0,W1280,< 30,,MATCH,"STABILIZED_IDLE engine load ceiling (< 30 %) for warm idle, closed loop / YAML bucketing rule (OW0104 -> W1280)"
 RK0176,labs/obdlab/obdlab/config/obd_translation_rules.yaml,25,REGULATORY_HIGH_IDLE RPM band,2200 - 2800,rpm,high-idle RPM window,W0118,2200 – 2800,,MATCH,
-RK0177,labs/obdlab/obdlab/config/obd_translation_rules.yaml,28,REGULATORY_HIGH_IDLE load band,15.0 - 40.0,%,calculated_engine_load_pct band,,,,RULE,no wiki link
-RK0178,labs/obdlab/obdlab/config/obd_translation_rules.yaml,36,STRESS_IDLE edge tolerance,10,%,target RPM +/- 10%,,,,RULE,no wiki link
-RK0179,labs/obdlab/obdlab/config/obd_translation_rules.yaml,39,STRESS_IDLE load band,10.0 - 60.0,%,calculated_engine_load_pct band,,,,RULE,no wiki link
-RK0181,labs/obdlab/obdlab/config/physical_sensor_bounds.json,5,engine_rpm,0,rpm,plausible min,,,,RULE,no wiki link
+RK0177,labs/obdlab/obdlab/config/obd_translation_rules.yaml,28,REGULATORY_HIGH_IDLE load band,15.0 - 40.0,%,calculated_engine_load_pct band,W1282,15 – 40,,MATCH,REGULATORY_HIGH_IDLE engine load band (15–40 %) for two-speed idle test (OW0100 -> W1282)
+RK0178,labs/obdlab/obdlab/config/obd_translation_rules.yaml,36,STRESS_IDLE edge tolerance,10,%,target RPM +/- 10%,OW0105,10,,MATCH,STRESS_IDLE RPM tolerance (10 %) under YAML bucketing rule (OW0105)
+RK0179,labs/obdlab/obdlab/config/obd_translation_rules.yaml,39,STRESS_IDLE load band,10.0 - 60.0,%,calculated_engine_load_pct band,OW0106,"10.0, 60.0",,MATCH,STRESS_IDLE engine load YAML range (10.0–60.0 %) under YAML bucketing rule BETWEEN (OW0106)
+RK0181,labs/obdlab/obdlab/config/physical_sensor_bounds.json,5,engine_rpm,0,rpm,plausible min,OW0014,0–8000,,MATCH,lower end of engine_rpm sensor bound (0–8000 rpm) for physical_sensor_bounds (OW0014)
 RK0182,labs/obdlab/obdlab/config/physical_sensor_bounds.json,6,engine_rpm,8000,rpm,plausible max,,,,RULE,no wiki link
 RK0183,labs/obdlab/obdlab/config/physical_sensor_bounds.json,10,coolant_temp_c,-40.0,°C,plausible min,,,,RULE,no wiki link
 RK0184,labs/obdlab/obdlab/config/physical_sensor_bounds.json,11,coolant_temp_c,140.0,°C,plausible max,,,,RULE,no wiki link
