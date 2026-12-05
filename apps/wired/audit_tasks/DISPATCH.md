@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-32` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | labaudit dtclab wiki register |
+| `T-AUD-35` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | labaudit obdlab wiki register |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-32` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the DTCLab wiki (`labs/dtclab/wiki/*.md`, 13 files) are a claim register, `apps/wired/audit_tasks/labaudit/dtclab_wiki_claims.csv`, and each figure another lab's wiki also states is tie
-  `repo\apps\wired\audit_tasks/T-AUD-32_labaudit_dtclab_wiki_register(2).md`
+**`T-AUD-35` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the OBDLab wiki (`labs/obdlab/wiki/*.md`, 1 files) are a claim register, `apps/wired/audit_tasks/labaudit/obdlab_wiki_claims.csv`, and each figure another lab's wiki also states is tied
+  `repo\apps\wired\audit_tasks/T-AUD-35_labaudit_obdlab_wiki_register(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-32
+- **2/5** — 1: T-AUD-35
