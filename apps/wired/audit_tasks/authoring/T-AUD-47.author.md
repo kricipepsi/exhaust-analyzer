@@ -33,4 +33,8 @@ T-AUD-47: rule 186 COMLab code-vs-wiki rows (slice 2 of 7).
 cold read 2026-12-05: skipped, plan-gated (tier 2, spec cut from an accepted row, no contradiction grep hit).
 
 ### Correction history ###
-(none)
+- 2026-12-05 correction 1 (review of run 1): gates passed (931/0, 0/186/CK0287/CK0495) and 8 of 8 MATCH samples held,
+  but 21 of 43 gas-quantity CODE_ONLY rows have a same-gas same-fault root claim with another value (MISMATCH).
+  Cause: R3's CODE_ONLY did not require a fault-name search of the condition column. Fix: R3 CODE_ONLY sharpened,
+  R5 re-checks CODE_ONLY/INTERNAL rows with the 21 as a lead. Lost alternative: Cowork re-rules the 21 inline;
+  the lead list is not anchoring here (Cowork's detector, not a verdict).

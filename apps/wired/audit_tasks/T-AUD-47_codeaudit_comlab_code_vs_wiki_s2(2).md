@@ -67,10 +67,21 @@ a final verdict against the wiki registers. Cowork's draft (P1) left the P2 rows
     CW0375). The `note` of every MATCH names the wiki claim's quantity and condition.
   - `MISMATCH`: a wiki claim states this quantity and condition with a different value. `wiki_value` is the wiki's
     value; `note` names the difference in one sentence. Do not judge which side is right.
-  - `CODE_ONLY`: no wiki claim states the quantity. `note` lists the two `grep` patterns you ran.
+  - `CODE_ONLY`: no wiki claim states the quantity. `note` lists the two `grep` patterns you ran. When the
+    condition names a fault (`IGNITION_MISFIRE`, `POA_SIGNATURE`, ...), one pattern is that fault name, run on the
+    `condition` column of every register, the GASLab register `claims.csv` first: its fault signatures state the
+    gas values per fault. A root claim there for the same gas and fault with another value makes the row `MISMATCH`.
+    A wide `idle baseline` or `gate-halted` envelope (e.g. `0 – 20000`) is not a fault signature.
   - `INTERNAL`: an `INTERNAL_PARAMETER` claim (validation bound, design value) with no wiki claim; `note` says what it
     bounds.
   A `suspect:` row is MATCH only if the suspect text is wrong; then `note` says why.
+- **R5** (correction 1, 2026-12-05) The first run's rulings are in place. Its `CODE_ONLY` rows did not search the
+  fault names. Re-check every slice row that is `CODE_ONLY` or `INTERNAL` and was `RULE` in the draft against R3 as
+  now written. Cowork's review found 21 such rows with a same-gas same-fault GASLab or COMLab root claim: CK0309
+  CK0347 CK0348 CK0352 CK0355 CK0358 CK0407 CK0420 CK0428 CK0453 CK0455 CK0456 CK0457 CK0460 CK0461 CK0483 CK0484
+  CK0485 CK0486 CK0487 CK0488 (e.g. CK0309 NOx < 80 vs W0420 IGNITION_MISFIRE NOx < 50). Rule each on its own; the
+  list is not complete. Where the wiki states the fault at two rpm points, compare with the one the rule's condition
+  names, or say in `note` that the rule names none. The note's table gains a column `rechecked` (kept / changed).
 - **R4** CSV is UTF-8, `\n` line ends, the header unchanged. Write it with Python's `csv` module, not by hand.
 
 ### First action ###
