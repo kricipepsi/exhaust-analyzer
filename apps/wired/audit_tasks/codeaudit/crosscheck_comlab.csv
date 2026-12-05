@@ -1,202 +1,202 @@
 claim_id,file,line,quantity,code_value,unit,condition,wiki_claim,wiki_value,closing_status,verdict,note
-CK0002,labs/comlab/comlab/analytics/delta_engine.py,166,vacuum leak ΔTrim,≤ -10.0,%,"low idle → stress idle, MAF closed-loop",,,,RULE,no wiki link
-CK0003,labs/comlab/comlab/analytics/delta_engine.py,167,fuel starvation / MAF under-report ΔTrim,≥ +10.0,%,low idle → stress idle,,,,RULE,no wiki link
-CK0004,labs/comlab/comlab/analytics/delta_engine.py,168,exhaust backpressure ΔTrim,≤ -10.0,%,low idle → stress idle,,,,RULE,no wiki link
-CK0005,labs/comlab/comlab/analytics/delta_engine.py,169,vacuum leak total trim,≥ +15.0,%,low idle,,,,RULE,no wiki link
-CK0006,labs/comlab/comlab/analytics/delta_engine.py,170,fuel starvation total trim,≤ +5.0,%,low idle,,,,RULE,no wiki link
-CK0007,labs/comlab/comlab/analytics/delta_engine.py,171,MAF under-report total trim,≤ +8.0,%,low idle,,,,RULE,no wiki link
-CK0008,labs/comlab/comlab/analytics/delta_engine.py,172,exhaust backpressure total trim,≤ -12.0,%,stress idle,,,,RULE,no wiki link
-CK0009,labs/comlab/comlab/analytics/delta_engine.py,173,exhaust backpressure total trim (≈ 0 band),|trim| ≤ 5.0,%,low idle,,,,RULE,no wiki link
-CK0010,labs/comlab/comlab/analytics/delta_engine.py,176,worn rings ΔHC,≥ +100,ppm,low idle → 2500 rpm,,,,RULE,no wiki link
-CK0011,labs/comlab/comlab/analytics/delta_engine.py,177,worn valve seals ΔHC,≤ -50,ppm,low idle → 2500 rpm,,,,RULE,no wiki link
-CK0012,labs/comlab/comlab/analytics/delta_engine.py,178,flat cam elevated O2,≥ 2.5,% vol,"2500 rpm, flat camshaft lobe",,,,RULE,no wiki link; suspect: code 2.0 but its own comment says O2 ≥ ~2.5 and Vault/labs/obdlab/wiki/delta-relations/07 row GAS-FC-001 gives O2 2.50 at 2500 rpm; T-AUD-23c: fix row T-AUD-24i; RESOLVED T-AUD-24i
-CK0013,labs/comlab/comlab/analytics/delta_engine.py,179,EGR stuck closed ΔNOx,≥ +800,ppm,low idle → 2500 rpm,,,,RULE,no wiki link
-CK0014,labs/comlab/comlab/analytics/delta_engine.py,180,rich-fault attenuation Δλ,≥ +0.05,-,low idle → 2500 rpm,,,,RULE,no wiki link
-CK0015,labs/comlab/comlab/analytics/delta_engine.py,183,post-turbo boost leak STFT,≈ -20.0,%,"forced induction, under boost",,,,RULE,no wiki link
-CK0016,labs/comlab/comlab/analytics/delta_engine.py,186,vsum valid sample lower edge,≥ 14.0,% vol,5-gas sample validity,,,,RULE,no wiki link
-CK0017,labs/comlab/comlab/analytics/delta_engine.py,187,vsum valid sample upper edge,≤ 18.0,% vol,5-gas sample validity,,,,RULE,no wiki link
-CK0018,labs/comlab/comlab/analytics/delta_engine.py,188,dilution fail CO+CO2,≤ 6.0,% vol,5-gas sample validity,,,,RULE,no wiki link
-CK0019,labs/comlab/comlab/analytics/delta_engine.py,191,two-point delta primary confidence,0.92,-,Δ-matched fault family,,,,RULE,no wiki link
-CK0020,labs/comlab/comlab/analytics/delta_engine.py,192,ungated architecture confidence cap,0.70,-,air-metering architecture unknown,,,,RULE,no wiki link
-CK0024,labs/comlab/comlab/analytics/delta_engine.py,374,ppm per % vol,10000.0,ppm per % vol,unit conversion,,,,RULE,no wiki link
-CK0025,labs/comlab/comlab/analytics/delta_engine.py,375,ppm per % vol,10000.0,ppm per % vol,unit conversion,,,,RULE,no wiki link
-CK0027,labs/comlab/comlab/analytics/power_loss_analytics.py,38,power loss CRITICAL band,≥ 20.0,%,severity mapping,,,,RULE,no wiki link
-CK0028,labs/comlab/comlab/analytics/power_loss_analytics.py,39,power loss WARNING band,≥ 10.0,%,severity mapping,,,,RULE,no wiki link
-CK0029,labs/comlab/comlab/analytics/power_loss_analytics.py,42,ignition pathway O2 floor,> 2.0,% vol,misfire power-loss pathway,,,,RULE,no wiki link
-CK0030,labs/comlab/comlab/analytics/power_loss_analytics.py,43,lean pathway lambda floor,> 1.05,-,misfire power-loss pathway,,,,RULE,no wiki link
-CK0031,labs/comlab/comlab/analytics/power_loss_analytics.py,44,misfire O2 factor,4.5,-,ignition power-loss formula,,,,RULE,no wiki link
-CK0032,labs/comlab/comlab/analytics/power_loss_analytics.py,45,misfire HC factor,1.2,-,ignition power-loss formula,,,,RULE,no wiki link
-CK0033,labs/comlab/comlab/analytics/power_loss_analytics.py,46,rich partial-burn CO factor,6.0,-,rich power-loss formula,,,,RULE,no wiki link
-CK0034,labs/comlab/comlab/analytics/power_loss_analytics.py,47,rich partial-burn HC factor,0.8,-,rich power-loss formula,,,,RULE,no wiki link
-CK0035,labs/comlab/comlab/analytics/power_loss_analytics.py,48,ppm per % vol,10000.0,ppm per % vol,unit conversion,,,,RULE,no wiki link
-CK0036,labs/comlab/comlab/analytics/power_loss_analytics.py,49,dilution reference cylinder count,4.0,count,power-loss dilution term,,,,RULE,no wiki link
-CK0039,labs/comlab/comlab/analytics/power_loss_analytics.py,56,engine-out CO baseline,0.65,% vol,pre-cat lambda ≤ 1.000,,,,RULE,no wiki link
-CK0040,labs/comlab/comlab/analytics/power_loss_analytics.py,57,engine-out CO baseline,0.15,% vol,pre-cat lambda > 1.000,,,,RULE,no wiki link
-CK0041,labs/comlab/comlab/analytics/power_loss_analytics.py,58,engine-out HC baseline,250.0,ppm,catalyst health index,,,,RULE,no wiki link
-CK0042,labs/comlab/comlab/analytics/power_loss_analytics.py,59,CO conversion weight,0.70,-,catalyst health index,,,,RULE,no wiki link
-CK0043,labs/comlab/comlab/analytics/power_loss_analytics.py,60,HC conversion weight,0.30,-,catalyst health index,,,,RULE,no wiki link
+CK0002,labs/comlab/comlab/analytics/delta_engine.py,166,vacuum leak ΔTrim,≤ -10.0,%,"low idle → stress idle, MAF closed-loop",CW0429,≤ −10,,MATCH,vacuum leak delta STFT (idle to high idle)
+CK0003,labs/comlab/comlab/analytics/delta_engine.py,167,fuel starvation / MAF under-report ΔTrim,≥ +10.0,%,low idle → stress idle,CW0431,≥ +10,,MATCH,fuel starvation delta STFT (idle to high idle)
+CK0004,labs/comlab/comlab/analytics/delta_engine.py,168,exhaust backpressure ΔTrim,≤ -10.0,%,low idle → stress idle,CW0435,≤ −10,,MATCH,exhaust backpressure delta STFT (idle to high idle)
+CK0005,labs/comlab/comlab/analytics/delta_engine.py,169,vacuum leak total trim,≥ +15.0,%,low idle,CW0430,+15 … +25,,MATCH,vacuum leak idle STFT (low idle); code value 15.0 is lower end of wiki range +15 … +25 %
+CK0006,labs/comlab/comlab/analytics/delta_engine.py,170,fuel starvation total trim,≤ +5.0,%,low idle,CW0432,0 … +5,,MATCH,fuel starvation idle STFT (low idle); code value 5.0 is upper end of wiki range 0 … +5 %
+CK0007,labs/comlab/comlab/analytics/delta_engine.py,171,MAF under-report total trim,≤ +8.0,%,low idle,CW0434,0 … +8,,MATCH,MAF under-report idle STFT (low idle); code value 8.0 is upper end of wiki range 0 … +8 %
+CK0008,labs/comlab/comlab/analytics/delta_engine.py,172,exhaust backpressure total trim,≤ -12.0,%,stress idle,CW0436,≤ −12,,MATCH,exhaust backpressure elevated delta STFT (elevated rpm)
+CK0009,labs/comlab/comlab/analytics/delta_engine.py,173,exhaust backpressure total trim (≈ 0 band),|trim| ≤ 5.0,%,low idle,CW0437,≈ 0,,MISMATCH,wiki CW0437 states exhaust backpressure idle STFT is ≈ 0 %; code uses |trim| ≤ 5.0 % tolerance
+CK0010,labs/comlab/comlab/analytics/delta_engine.py,176,worn rings ΔHC,≥ +100,ppm,low idle → 2500 rpm,CW0438,≥ +100,,MATCH,"worn piston rings delta HC (WORN_PISTON_RINGS, idle to 2500 rpm)"
+CK0011,labs/comlab/comlab/analytics/delta_engine.py,177,worn valve seals ΔHC,≤ -50,ppm,low idle → 2500 rpm,CW0441,≤ −50,,MATCH,"worn valve seals delta HC (WORN_VALVE_SEALS, idle to 2500 rpm)"
+CK0012,labs/comlab/comlab/analytics/delta_engine.py,178,flat cam elevated O2,≥ 2.5,% vol,"2500 rpm, flat camshaft lobe",CW0444,≥ ~2.5,,MATCH,"O2 (FLAT_CAMSHAFT); suspect was for earlier 2.0; code is now 2.5 (RESOLVED T-AUD-24i), matching CW0444"
+CK0013,labs/comlab/comlab/analytics/delta_engine.py,179,EGR stuck closed ΔNOx,≥ +800,ppm,low idle → 2500 rpm,CW0445,≥ +800,,MATCH,"EGR stuck-closed delta NOx (EGR_STUCK_CLOSED, idle to 2500 rpm)"
+CK0014,labs/comlab/comlab/analytics/delta_engine.py,180,rich-fault attenuation Δλ,≥ +0.05,-,low idle → 2500 rpm,CW0448,≥ +0.05,,MATCH,"rich attenuating delta lambda (RICH_MIXTURE, idle to 2500 rpm)"
+CK0015,labs/comlab/comlab/analytics/delta_engine.py,183,post-turbo boost leak STFT,≈ -20.0,%,"forced induction, under boost",CW0424,≈ −20,,MATCH,forced-induction post-turbo leak delta trim (under boost)
+CK0016,labs/comlab/comlab/analytics/delta_engine.py,186,vsum valid sample lower edge,≥ 14.0,% vol,5-gas sample validity,W0292,14–18,,MATCH,triangle sum non-halting window (running-engine sample); code value 14.0 is lower end of wiki range 14–18 % vol
+CK0017,labs/comlab/comlab/analytics/delta_engine.py,187,vsum valid sample upper edge,≤ 18.0,% vol,5-gas sample validity,W0292,14–18,,MATCH,triangle sum non-halting window (running-engine sample); code value 18.0 is upper end of wiki range 14–18 % vol
+CK0018,labs/comlab/comlab/analytics/delta_engine.py,188,dilution fail CO+CO2,≤ 6.0,% vol,5-gas sample validity,W0287,> 6,,MATCH,dilution gate CO+CO2 (undiluted sample); code dilution gate ≤ 6.0 % vol is the complement of wiki W0287 undiluted > 6 % vol
+CK0019,labs/comlab/comlab/analytics/delta_engine.py,191,two-point delta primary confidence,0.92,-,Δ-matched fault family,CW0452,0.92,,MATCH,two-point delta primary-axis confidence (delta-relations/01)
+CK0020,labs/comlab/comlab/analytics/delta_engine.py,192,ungated architecture confidence cap,0.70,-,air-metering architecture unknown,CW0453,0.70,,MATCH,architecture-unknown confidence cap (delta-relations/06)
+CK0024,labs/comlab/comlab/analytics/delta_engine.py,374,ppm per % vol,10000.0,ppm per % vol,unit conversion,,,,CODE_ONLY,unit conversion 10000.0 ppm per % vol; grep '10000|10 000' and 'ppm per %' find no wiki claim
+CK0025,labs/comlab/comlab/analytics/delta_engine.py,375,ppm per % vol,10000.0,ppm per % vol,unit conversion,,,,CODE_ONLY,unit conversion 10000.0 ppm per % vol; grep '10000|10 000' and 'ppm per %' find no wiki claim
+CK0027,labs/comlab/comlab/analytics/power_loss_analytics.py,38,power loss CRITICAL band,≥ 20.0,%,severity mapping,,,,CODE_ONLY,power loss CRITICAL band ≥ 20.0 %; grep 'power.*loss' and 'CRITICAL.*20' find no wiki claim
+CK0028,labs/comlab/comlab/analytics/power_loss_analytics.py,39,power loss WARNING band,≥ 10.0,%,severity mapping,,,,CODE_ONLY,power loss WARNING band ≥ 10.0 %; grep 'power.*loss' and 'WARNING.*10' find no wiki claim
+CK0029,labs/comlab/comlab/analytics/power_loss_analytics.py,42,ignition pathway O2 floor,> 2.0,% vol,misfire power-loss pathway,,,,CODE_ONLY,ignition pathway O2 floor > 2.0 % vol; grep 'misfire.*O2' and 'ignition.*2\.0' find no wiki claim
+CK0030,labs/comlab/comlab/analytics/power_loss_analytics.py,43,lean pathway lambda floor,> 1.05,-,misfire power-loss pathway,,,,CODE_ONLY,lean pathway lambda floor > 1.05; grep 'misfire.*lambda' and 'lean.*1\.05' find no wiki claim
+CK0031,labs/comlab/comlab/analytics/power_loss_analytics.py,44,misfire O2 factor,4.5,-,ignition power-loss formula,,,,INTERNAL,internal misfire O2 factor 4.5 in ignition power-loss formula
+CK0032,labs/comlab/comlab/analytics/power_loss_analytics.py,45,misfire HC factor,1.2,-,ignition power-loss formula,,,,INTERNAL,internal misfire HC factor 1.2 in ignition power-loss formula
+CK0033,labs/comlab/comlab/analytics/power_loss_analytics.py,46,rich partial-burn CO factor,6.0,-,rich power-loss formula,,,,INTERNAL,internal rich partial-burn CO factor 6.0 in rich power-loss formula
+CK0034,labs/comlab/comlab/analytics/power_loss_analytics.py,47,rich partial-burn HC factor,0.8,-,rich power-loss formula,,,,INTERNAL,internal rich partial-burn HC factor 0.8 in rich power-loss formula
+CK0035,labs/comlab/comlab/analytics/power_loss_analytics.py,48,ppm per % vol,10000.0,ppm per % vol,unit conversion,,,,CODE_ONLY,unit conversion 10000.0 ppm per % vol; grep '10000|10 000' and 'ppm per %' find no wiki claim
+CK0036,labs/comlab/comlab/analytics/power_loss_analytics.py,49,dilution reference cylinder count,4.0,count,power-loss dilution term,,,,INTERNAL,internal dilution reference cylinder count 4.0 in power-loss formula
+CK0039,labs/comlab/comlab/analytics/power_loss_analytics.py,56,engine-out CO baseline,0.65,% vol,pre-cat lambda ≤ 1.000,,,,CODE_ONLY,engine-out CO baseline 0.65 % vol (lambda ≤ 1.000); grep 'engine-out' and '0\.65.*CO' find no wiki claim
+CK0040,labs/comlab/comlab/analytics/power_loss_analytics.py,57,engine-out CO baseline,0.15,% vol,pre-cat lambda > 1.000,,,,CODE_ONLY,engine-out CO baseline 0.15 % vol (lambda > 1.000); grep 'engine-out' and '0\.15.*CO' find no wiki claim
+CK0041,labs/comlab/comlab/analytics/power_loss_analytics.py,58,engine-out HC baseline,250.0,ppm,catalyst health index,,,,CODE_ONLY,engine-out HC baseline 250.0 ppm; grep 'engine-out' and '250.*HC' find no wiki claim
+CK0042,labs/comlab/comlab/analytics/power_loss_analytics.py,59,CO conversion weight,0.70,-,catalyst health index,,,,INTERNAL,internal CO conversion weight 0.70 in catalyst health index
+CK0043,labs/comlab/comlab/analytics/power_loss_analytics.py,60,HC conversion weight,0.30,-,catalyst health index,,,,INTERNAL,internal HC conversion weight 0.30 in catalyst health index
 CK0044,labs/comlab/comlab/analytics/power_loss_analytics.py,61,lambda at chemical balance,1.000,-,stoichiometric,W0079,1.000,,MATCH,
-CK0045,labs/comlab/comlab/analytics/power_loss_analytics.py,62,narrowband O2 stoich window low,0.4,V,narrowband zirconia sensor,,,,RULE,no wiki link
-CK0046,labs/comlab/comlab/analytics/power_loss_analytics.py,63,narrowband O2 stoich window high,0.5,V,narrowband zirconia sensor,,,,RULE,no wiki link
-CK0047,labs/comlab/comlab/analytics/power_loss_analytics.py,64,rich lambda outside stoich window,0.950,-,narrowband voltage → lambda mapping,,,,RULE,no wiki link
-CK0048,labs/comlab/comlab/analytics/power_loss_analytics.py,143,pre-cat lambda default,1.000,-,caller passes no pre-cat lambda,,,,RULE,no wiki link
-CK0050,labs/comlab/comlab/core/ecu_hardware_checker.py,12,"ECU-lie temperature floor (IAT, ECT)",≤ -40.0,°C,ECU hardware lie AND-gate,,,,RULE,no wiki link
-CK0051,labs/comlab/comlab/core/ecu_hardware_checker.py,13,ECU-lie throttle rail,≥ 100.0,%,ECU hardware lie AND-gate,,,,RULE,no wiki link
-CK0052,labs/comlab/comlab/core/ecu_hardware_checker.py,14,railed total trim,|Δ| ≥ 25.0,%,ECU hardware lie AND-gate,,,,RULE,no wiki link
-CK0053,labs/comlab/comlab/core/ecu_hardware_checker.py,15,bank-symmetry bound per_bank_trim_delta,≤ 5.0,%,bank-to-bank trim difference,,,,RULE,no wiki link
-CK0054,labs/comlab/comlab/core/ecu_hardware_checker.py,16,ECU hardware verdict confidence,0.80,-,ECU hardware lie fires,,,,RULE,no wiki link
-CK0056,labs/comlab/comlab/core/fault_atlas_router.py,78,HIGH_ASSURANCE / routing confidence floor,0.70,-,winner_score,,,,RULE,"no wiki link; suspect: used as the HIGH_ASSURANCE boundary (fault_atlas_router.py route(), winner_score >= MIN_CONFIDENCE_THRESHOLD); 09_calibration_confidence.md §CONCEPT_CONF_TIER puts HIGH_ASSURANCE at posterior ≳ 0.80, as does lab_pipeline_aggregator _TIER_HIGH_MIN 0.80 (CK0124); LLD §6.4 states no value; T-AUD-23c: defensible or too small, no fix"
-CK0057,labs/comlab/comlab/core/fault_atlas_router.py,81,abstain floor,0.80,-,winner_score,,,,RULE,no wiki link
-CK0058,labs/comlab/comlab/core/fault_atlas_router.py,82,abstain margin,0.02,-,top1 - top2 of a different family,,,,RULE,no wiki link
-CK0059,labs/comlab/comlab/core/fault_atlas_router.py,83,float-noise epsilon,1e-9,-,score band edge,,,,RULE,no wiki link
-CK0060,labs/comlab/comlab/core/fault_atlas_router.py,84,open-loop trim confidence cap,0.60,-,trim evidence in open loop,,,,RULE,no wiki link
-CK0061,labs/comlab/comlab/core/fault_atlas_router.py,86,score ceiling,1.0,-,rule score clamp,,,,RULE,no wiki link
-CK0062,labs/comlab/comlab/core/fault_atlas_router.py,87,evidence promotion confidence,0.80,-,evidence promotes a rule,,,,RULE,no wiki link
-CK0063,labs/comlab/comlab/core/fault_atlas_router.py,88,evidence demotion cap,0.60,-,evidence demotes a rule,,,,RULE,no wiki link
-CK0064,labs/comlab/comlab/core/fault_atlas_router.py,89,incomplete oxidation cap,0.90,-,supported by evidence,,,,RULE,no wiki link
-CK0065,labs/comlab/comlab/core/fault_atlas_router.py,90,incomplete oxidation cap,0.75,-,unsupported by evidence,,,,RULE,no wiki link
-CK0066,labs/comlab/comlab/core/fault_atlas_router.py,92,bank-symmetry bound per_bank_trim_delta,5.0,%,bank-to-bank trim difference,,,,RULE,no wiki link
-CK0068,labs/comlab/comlab/core/fault_atlas_router.py,98,bank asymmetry verdict confidence,0.80,-,bank asymmetry fires,,,,RULE,no wiki link
-CK0069,labs/comlab/comlab/core/fault_atlas_router.py,100,bank asymmetry confidence cap,0.50,-,legacy era,,,,RULE,no wiki link
-CK0070,labs/comlab/comlab/core/fault_atlas_router.py,103,railed total trim,25.0,%,ECU hardware lie AND-gate,,,,RULE,no wiki link
-CK0071,labs/comlab/comlab/core/fault_atlas_router.py,104,ECU fuse verdict confidence,0.80,-,ecu_fault fuse fires,,,,RULE,no wiki link
-CK0072,labs/comlab/comlab/core/fault_atlas_router.py,105,lambda_chem rich bound,< 0.97,-,GAS lambda vs O2 offset check,,,,RULE,no wiki link
-CK0073,labs/comlab/comlab/core/fault_atlas_router.py,106,lambda_chem lean bound,> 1.03,-,GAS lambda vs O2 offset check,,,,RULE,no wiki link
-CK0074,labs/comlab/comlab/core/fault_atlas_router.py,107,O2 offset verdict confidence,0.80,-,wideband offset promotion,,,,RULE,no wiki link
-CK0075,labs/comlab/comlab/core/fault_atlas_router.py,108,VE evidence verdict confidence,0.80,-,VE gate fires,,,,RULE,no wiki link
-CK0076,labs/comlab/comlab/core/fault_atlas_router.py,125,no-start verdict confidence,0.80,-,no-start routing,,,,RULE,no wiki link
-CK0077,labs/comlab/comlab/core/fault_atlas_router.py,130,misfire false-lean total trim,> 15.0,%,with one cylinder's misfire count escalating,,,,RULE,no wiki link
-CK0078,labs/comlab/comlab/core/fault_atlas_router.py,131,single-cylinder misfire dominance ratio,0.70,-,misfire localisation,,,,RULE,no wiki link
-CK0079,labs/comlab/comlab/core/fault_atlas_router.py,132,MAF non-linearity calibration drift,≥ 5.0,%,two-point |sensor_error_delta|,,,,RULE,no wiki link
-CK0080,labs/comlab/comlab/core/fault_atlas_router.py,133,MAF non-linearity component fault,> 12.0,%,two-point |sensor_error_delta|,,,,RULE,no wiki link
-CK0081,labs/comlab/comlab/core/fault_atlas_router.py,134,LTFT cell lean bound,> 5.0,%,load-cell LTFT distribution,,,,RULE,no wiki link
-CK0082,labs/comlab/comlab/core/fault_atlas_router.py,135,standard sea-level barometric pressure,101.325,kPa,standard atmosphere,,,,RULE,no wiki link
-CK0083,labs/comlab/comlab/core/fault_atlas_router.py,136,default deviation tolerance ratio,0.10,-,rule tolerance absent,,,,RULE,no wiki link
-CK0085,labs/comlab/comlab/core/fault_atlas_router.py,208,bonus_on_dtc_match bound,0.0 – 1.0,-,registry rule schema,,,,RULE,"no wiki link; suspect: COMLab_LLD.md §8.1 global_fault_registry schema caps bonus_on_dtc_match at maximum 0.5; code allows 1.0; T-AUD-23c: defensible or too small, no fix"
-CK0089,labs/comlab/comlab/core/fault_atlas_router.py,632,max symptom-prior weight,0.65,-,symptom prior with context modifier,,,,RULE,no wiki link
-CK0092,labs/comlab/comlab/core/fault_atlas_router.py,713,max symptom-prior weight,0.65,-,symptom prior with context modifier,,,,RULE,no wiki link
-CK0101,labs/comlab/comlab/core/fault_atlas_router.py,1842,differential siblings cap,5,count,per verdict,,,,RULE,no wiki link
-CK0103,labs/comlab/comlab/core/fault_atlas_router.py,1870,differential siblings cap,5,count,per verdict,,,,RULE,no wiki link
-CK0104,labs/comlab/comlab/core/fault_atlas_router.py,1925,differential siblings cap,5,count,per verdict,,,,RULE,no wiki link
-CK0121,labs/comlab/comlab/core/lab_pipeline_aggregator.py,75,display headline length cap,140,characters,DiagnosticVerdict.display_headline,,,,RULE,no wiki link
-CK0122,labs/comlab/comlab/core/lab_pipeline_aggregator.py,76,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,RULE,no wiki link
-CK0123,labs/comlab/comlab/core/lab_pipeline_aggregator.py,77,override path confidence score,0.5,-,override path (nominal),,,,RULE,no wiki link
-CK0124,labs/comlab/comlab/core/lab_pipeline_aggregator.py,78,HIGH_ASSURANCE tier lower edge,0.80,-,calibrated posterior,,,,RULE,no wiki link
-CK0125,labs/comlab/comlab/core/lab_pipeline_aggregator.py,79,DEGRADED_ASSURANCE tier lower edge,0.50,-,calibrated posterior,,,,RULE,no wiki link
-CK0127,labs/comlab/comlab/core/lab_pipeline_aggregator.py,81,override path catalyst efficiency stub,100.0,%,stubbed override path,,,,RULE,no wiki link
-CK0128,labs/comlab/comlab/core/lab_pipeline_aggregator.py,82,default lambda tolerance,0.05,-,mask has no lambda_tolerance,,,,RULE,no wiki link
-CK0129,labs/comlab/comlab/core/lab_pipeline_aggregator.py,83,engine-warmed remediation gate ECT,75,°C,remediation message,,,,RULE,no wiki link; suspect: 02_lab_input_contract.md §2 states no temperature (engine_warmed is a bool); OBDLab_KG_Wiki.md §9 warm gate is coolant_temp_c ≥ 70 and integration_shim _FF_WARM_ECT_C is 70.0 (CK0236); T-AUD-23c: covered by T-AUD-17 (cold cutoff 70 vs 75)
-CK0136,labs/comlab/comlab/core/perception_contradiction.py,47,control-module rail low boundary,< 12.0,V,engine running,,,,RULE,no wiki link
-CK0137,labs/comlab/comlab/core/perception_contradiction.py,48,control-module rail high boundary,> 15.0,V,engine running,,,,RULE,no wiki link
-CK0139,labs/comlab/comlab/core/perception_contradiction.py,50,lambda truth filter low,0.90,-,perception vs truth,,,,RULE,no wiki link
-CK0140,labs/comlab/comlab/core/perception_contradiction.py,51,lambda truth filter high,1.10,-,perception vs truth,,,,RULE,no wiki link
-CK0141,labs/comlab/comlab/core/perception_contradiction.py,52,compensated-rich stoich window low,0.95,-,"lambda_chem, leaking injector",,,,RULE,no wiki link
-CK0142,labs/comlab/comlab/core/perception_contradiction.py,53,compensated-rich stoich window high,1.05,-,"lambda_chem, leaking injector",,,,RULE,no wiki link
-CK0143,labs/comlab/comlab/core/perception_contradiction.py,54,compensated-rich railed trim,≤ -15.0,%,"leaking injector, ECU pulling fuel",,,,RULE,no wiki link
-CK0144,labs/comlab/comlab/core/perception_contradiction.py,55,compensated-rich base confidence,0.75,-,3 gates pass,,,,RULE,no wiki link
-CK0145,labs/comlab/comlab/core/perception_contradiction.py,56,compensated-rich confirmed confidence,0.90,-,perception axis confirms,,,,RULE,no wiki link
-CK0151,labs/comlab/comlab/schemas/ingestion.py,90,VIN length,17,characters,ISO 3779 VIN,,,,RULE,no wiki link
-CK0152,labs/comlab/comlab/schemas/ingestion.py,93,model year range,1980 – 2099,year,VehicleDNA input validation,,,,RULE,no wiki link
-CK0153,labs/comlab/comlab/schemas/ingestion.py,94,engine displacement range,0 – 10.0,L,VehicleDNA input validation,,,,RULE,no wiki link
-CK0154,labs/comlab/comlab/schemas/ingestion.py,95,cylinder count range,2 – 12,count,VehicleDNA input validation,,,,RULE,no wiki link
-CK0155,labs/comlab/comlab/schemas/ingestion.py,103,stress idle rpm target range,2800 – 5000,rpm,VehicleDNA input validation,,,,RULE,no wiki link
-CK0156,labs/comlab/comlab/schemas/ingestion.py,104,rated rpm range,1500 – 12000,rpm,VehicleDNA input validation,,,,RULE,no wiki link
-CK0157,labs/comlab/comlab/schemas/ingestion.py,153,VIN length,17,characters,ISO 3779 VIN,,,,RULE,no wiki link
-CK0158,labs/comlab/comlab/schemas/ingestion.py,155,cylinder count range,2 – 12,count,VehicleDNA input validation,,,,RULE,no wiki link
+CK0045,labs/comlab/comlab/analytics/power_loss_analytics.py,62,narrowband O2 stoich window low,0.4,V,narrowband zirconia sensor,OW0134,0.10 – 0.40,,MATCH,narrowband O2 lean voltage band (LEAN_STATE); code value 0.4 V is upper edge of narrowband lean band 0.10–0.40 V
+CK0046,labs/comlab/comlab/analytics/power_loss_analytics.py,63,narrowband O2 stoich window high,0.5,V,narrowband zirconia sensor,OW0138,0.50,,MATCH,narrowband O2 stoich voltage (STOICHIOMETRIC)
+CK0047,labs/comlab/comlab/analytics/power_loss_analytics.py,64,rich lambda outside stoich window,0.950,-,narrowband voltage → lambda mapping,OW0143,≈ 0.95,,MATCH,narrowband O2 rich mapped lambda (RICH_STATE)
+CK0048,labs/comlab/comlab/analytics/power_loss_analytics.py,143,pre-cat lambda default,1.000,-,caller passes no pre-cat lambda,,,,INTERNAL,default pre-cat lambda 1.000 when caller passes no pre-cat lambda
+CK0050,labs/comlab/comlab/core/ecu_hardware_checker.py,12,"ECU-lie temperature floor (IAT, ECT)",≤ -40.0,°C,ECU hardware lie AND-gate,CW0106,≤ −40,,MATCH,intake_air_temp_c sensor floor (open-circuit sentinel)
+CK0051,labs/comlab/comlab/core/ecu_hardware_checker.py,13,ECU-lie throttle rail,≥ 100.0,%,ECU hardware lie AND-gate,CW0108,≥ 100,,MATCH,throttle_pos_pct rail (rail with no corresponding load)
+CK0052,labs/comlab/comlab/core/ecu_hardware_checker.py,14,railed total trim,|Δ| ≥ 25.0,%,ECU hardware lie AND-gate,CW0089,>±25,,MATCH,fuel trim adaptation saturated (ERR-EF-001)
+CK0053,labs/comlab/comlab/core/ecu_hardware_checker.py,15,bank-symmetry bound per_bank_trim_delta,≤ 5.0,%,bank-to-bank trim difference,CW0110,≤ ±5,,MATCH,per_bank_trim_delta symmetry bound (bank-symmetric global fault); code value 5.0 is positive magnitude of wiki ≤ ±5 %
+CK0054,labs/comlab/comlab/core/ecu_hardware_checker.py,16,ECU hardware verdict confidence,0.80,-,ECU hardware lie fires,,,,INTERNAL,design confidence assigned when ECU hardware lie fires
+CK0056,labs/comlab/comlab/core/fault_atlas_router.py,78,HIGH_ASSURANCE / routing confidence floor,0.70,-,winner_score,CW0375,≳ 0.80,,MISMATCH,wiki CW0375 puts HIGH_ASSURANCE posterior floor at ≳ 0.80; code MIN_CONFIDENCE_THRESHOLD is 0.70 (LLD §6.4)
+CK0057,labs/comlab/comlab/core/fault_atlas_router.py,81,abstain floor,0.80,-,winner_score,CW0378,0.80,,MATCH,ABSTAIN_FLOOR (winner score floor)
+CK0058,labs/comlab/comlab/core/fault_atlas_router.py,82,abstain margin,0.02,-,top1 - top2 of a different family,CW0379,0.02,,MATCH,ABSTAIN_MARGIN (cross-family margin)
+CK0059,labs/comlab/comlab/core/fault_atlas_router.py,83,float-noise epsilon,1e-9,-,score band edge,,,,INTERNAL,internal float-noise epsilon 1e-9 at score band edge
+CK0060,labs/comlab/comlab/core/fault_atlas_router.py,84,open-loop trim confidence cap,0.60,-,trim evidence in open loop,,,,INTERNAL,internal open-loop trim confidence cap 0.60 below routing floor
+CK0061,labs/comlab/comlab/core/fault_atlas_router.py,86,score ceiling,1.0,-,rule score clamp,,,,INTERNAL,internal rule score clamp ceiling 1.0
+CK0062,labs/comlab/comlab/core/fault_atlas_router.py,87,evidence promotion confidence,0.80,-,evidence promotes a rule,,,,INTERNAL,design confidence assigned when evidence promotes a rule
+CK0063,labs/comlab/comlab/core/fault_atlas_router.py,88,evidence demotion cap,0.60,-,evidence demotes a rule,,,,INTERNAL,internal evidence demotion confidence cap 0.60
+CK0064,labs/comlab/comlab/core/fault_atlas_router.py,89,incomplete oxidation cap,0.90,-,supported by evidence,,,,INTERNAL,internal incomplete oxidation supported confidence cap 0.90
+CK0065,labs/comlab/comlab/core/fault_atlas_router.py,90,incomplete oxidation cap,0.75,-,unsupported by evidence,,,,INTERNAL,internal incomplete oxidation unsupported confidence cap 0.75
+CK0066,labs/comlab/comlab/core/fault_atlas_router.py,92,bank-symmetry bound per_bank_trim_delta,5.0,%,bank-to-bank trim difference,CW0110,≤ ±5,,MATCH,per_bank_trim_delta symmetry bound (bank-symmetric global fault); code value 5.0 is positive magnitude of wiki ≤ ±5 %
+CK0068,labs/comlab/comlab/core/fault_atlas_router.py,98,bank asymmetry verdict confidence,0.80,-,bank asymmetry fires,,,,INTERNAL,design confidence assigned when bank asymmetry fires
+CK0069,labs/comlab/comlab/core/fault_atlas_router.py,100,bank asymmetry confidence cap,0.50,-,legacy era,,,,INTERNAL,caps bank-asymmetry verdict confidence at 0.50 in legacy era
+CK0070,labs/comlab/comlab/core/fault_atlas_router.py,103,railed total trim,25.0,%,ECU hardware lie AND-gate,CW0089,>±25,,MATCH,fuel trim adaptation saturated (ERR-EF-001)
+CK0071,labs/comlab/comlab/core/fault_atlas_router.py,104,ECU fuse verdict confidence,0.80,-,ecu_fault fuse fires,,,,INTERNAL,design confidence assigned when ecu_fault fuse fires
+CK0072,labs/comlab/comlab/core/fault_atlas_router.py,105,lambda_chem rich bound,< 0.97,-,GAS lambda vs O2 offset check,W0112,< 0.97,,MATCH,catalyst CO/HC breakthrough lambda (three-way catalyst)
+CK0073,labs/comlab/comlab/core/fault_atlas_router.py,106,lambda_chem lean bound,> 1.03,-,GAS lambda vs O2 offset check,W0111,> 1.03,,MATCH,catalyst NOx breakthrough lambda (three-way catalyst)
+CK0074,labs/comlab/comlab/core/fault_atlas_router.py,107,O2 offset verdict confidence,0.80,-,wideband offset promotion,,,,INTERNAL,design confidence assigned on wideband O2 offset promotion
+CK0075,labs/comlab/comlab/core/fault_atlas_router.py,108,VE evidence verdict confidence,0.80,-,VE gate fires,,,,INTERNAL,design confidence assigned when VE gate fires
+CK0076,labs/comlab/comlab/core/fault_atlas_router.py,125,no-start verdict confidence,0.80,-,no-start routing,,,,INTERNAL,design confidence assigned for no-start routing
+CK0077,labs/comlab/comlab/core/fault_atlas_router.py,130,misfire false-lean total trim,> 15.0,%,with one cylinder's misfire count escalating,CW0104,> +15,,MATCH,positive trim threshold for single-cylinder misfire (one cylinder count escalating)
+CK0078,labs/comlab/comlab/core/fault_atlas_router.py,131,single-cylinder misfire dominance ratio,0.70,-,misfire localisation,,,,CODE_ONLY,single-cylinder misfire dominance ratio 0.70; grep 'dominance' and '0\.70.*misfire' find no wiki claim
+CK0079,labs/comlab/comlab/core/fault_atlas_router.py,132,MAF non-linearity calibration drift,≥ 5.0,%,two-point |sensor_error_delta|,CW0093,5–12,,MATCH,MAF under-read fouled/dirty band (ERR-LC-002); code value 5.0 is lower end of wiki MAF fouled/dirty band 5–12 %
+CK0080,labs/comlab/comlab/core/fault_atlas_router.py,133,MAF non-linearity component fault,> 12.0,%,two-point |sensor_error_delta|,CW0094,> 12–15,,MATCH,MAF under-read component fault (P0101 range/performance); code value 12.0 is lower end of wiki MAF component fault > 12–15 %
+CK0081,labs/comlab/comlab/core/fault_atlas_router.py,134,LTFT cell lean bound,> 5.0,%,load-cell LTFT distribution,CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); code value 5.0 is upper end of wiki healthy trim authority band ±0–5 %"
+CK0082,labs/comlab/comlab/core/fault_atlas_router.py,135,standard sea-level barometric pressure,101.325,kPa,standard atmosphere,,,,CODE_ONLY,standard sea-level barometric pressure 101.325 kPa; grep '101\.3' and 'sea.level' find no wiki claim
+CK0083,labs/comlab/comlab/core/fault_atlas_router.py,136,default deviation tolerance ratio,0.10,-,rule tolerance absent,,,,INTERNAL,internal default deviation tolerance ratio 0.10 when rule tolerance is absent
+CK0085,labs/comlab/comlab/core/fault_atlas_router.py,208,bonus_on_dtc_match bound,0.0 – 1.0,-,registry rule schema,,,,INTERNAL,bounds RegistryRow bonus_on_dtc_match to 0.0–1.0 (LLD §8.1 caps at 0.5)
+CK0089,labs/comlab/comlab/core/fault_atlas_router.py,632,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0092,labs/comlab/comlab/core/fault_atlas_router.py,713,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0101,labs/comlab/comlab/core/fault_atlas_router.py,1842,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0103,labs/comlab/comlab/core/fault_atlas_router.py,1870,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0104,labs/comlab/comlab/core/fault_atlas_router.py,1925,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0121,labs/comlab/comlab/core/lab_pipeline_aggregator.py,75,display headline length cap,140,characters,DiagnosticVerdict.display_headline,,,,INTERNAL,bounds DiagnosticVerdict.display_headline to 140 characters
+CK0122,labs/comlab/comlab/core/lab_pipeline_aggregator.py,76,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,INTERNAL,bounds mechanical_failure_mode to 280 characters
+CK0123,labs/comlab/comlab/core/lab_pipeline_aggregator.py,77,override path confidence score,0.5,-,override path (nominal),,,,INTERNAL,internal nominal override path confidence score 0.5
+CK0124,labs/comlab/comlab/core/lab_pipeline_aggregator.py,78,HIGH_ASSURANCE tier lower edge,0.80,-,calibrated posterior,CW0375,≳ 0.80,,MATCH,HIGH_ASSURANCE posterior floor (calibrated posterior)
+CK0125,labs/comlab/comlab/core/lab_pipeline_aggregator.py,79,DEGRADED_ASSURANCE tier lower edge,0.50,-,calibrated posterior,CW0376,0.50–0.80,,MATCH,DEGRADED_ASSURANCE posterior band (calibrated posterior); code value 0.50 is lower bound of wiki DEGRADED_ASSURANCE band 0.50–0.80
+CK0127,labs/comlab/comlab/core/lab_pipeline_aggregator.py,81,override path catalyst efficiency stub,100.0,%,stubbed override path,,,,INTERNAL,internal stubbed override path catalyst efficiency 100.0 %
+CK0128,labs/comlab/comlab/core/lab_pipeline_aggregator.py,82,default lambda tolerance,0.05,-,mask has no lambda_tolerance,,,,INTERNAL,internal fallback lambda tolerance 0.05 when mask has no lambda_tolerance
+CK0129,labs/comlab/comlab/core/lab_pipeline_aggregator.py,83,engine-warmed remediation gate ECT,75,°C,remediation message,CW0184,70,,MISMATCH,wiki CW0184 sets warmed threshold at 70 °C (while CW0185 lists 75 °C); code uses 75 °C (T-AUD-17)
+CK0136,labs/comlab/comlab/core/perception_contradiction.py,47,control-module rail low boundary,< 12.0,V,engine running,CW0097,< 12.0,,MATCH,battery voltage low threshold (charging/ground fault)
+CK0137,labs/comlab/comlab/core/perception_contradiction.py,48,control-module rail high boundary,> 15.0,V,engine running,CW0099,> 15.0,,MATCH,battery voltage high threshold (over-charging)
+CK0139,labs/comlab/comlab/core/perception_contradiction.py,50,lambda truth filter low,0.90,-,perception vs truth,,,,CODE_ONLY,lambda truth filter low 0.90; grep 'truth.*filter' and '0\.90.*1\.10' find no wiki claim
+CK0140,labs/comlab/comlab/core/perception_contradiction.py,51,lambda truth filter high,1.10,-,perception vs truth,,,,CODE_ONLY,lambda truth filter high 1.10; grep 'truth.*filter' and '0\.90.*1\.10' find no wiki claim
+CK0141,labs/comlab/comlab/core/perception_contradiction.py,52,compensated-rich stoich window low,0.95,-,"lambda_chem, leaking injector",,,,CODE_ONLY,compensated-rich stoich window low 0.95; grep 'compensated.rich' and '0\.95.*1\.05' find no wiki claim
+CK0142,labs/comlab/comlab/core/perception_contradiction.py,53,compensated-rich stoich window high,1.05,-,"lambda_chem, leaking injector",,,,CODE_ONLY,compensated-rich stoich window high 1.05; grep 'compensated.rich' and '0\.95.*1\.05' find no wiki claim
+CK0143,labs/comlab/comlab/core/perception_contradiction.py,54,compensated-rich railed trim,≤ -15.0,%,"leaking injector, ECU pulling fuel",,,,CODE_ONLY,compensated-rich railed trim ≤ -15.0 %; grep 'compensated.rich' and 'leaking.*injector' find no wiki claim
+CK0144,labs/comlab/comlab/core/perception_contradiction.py,55,compensated-rich base confidence,0.75,-,3 gates pass,,,,INTERNAL,internal compensated-rich base confidence 0.75 when 3 gates pass
+CK0145,labs/comlab/comlab/core/perception_contradiction.py,56,compensated-rich confirmed confidence,0.90,-,perception axis confirms,,,,INTERNAL,internal compensated-rich confirmed confidence 0.90 when perception axis confirms
+CK0151,labs/comlab/comlab/schemas/ingestion.py,90,VIN length,17,characters,ISO 3779 VIN,VW0008,17,,MATCH,VIN length (SAE J853 / NHTSA 49 CFR Part 565)
+CK0152,labs/comlab/comlab/schemas/ingestion.py,93,model year range,1980 – 2099,year,VehicleDNA input validation,,,,INTERNAL,bounds VehicleDNA.model_year to 1980–2099
+CK0153,labs/comlab/comlab/schemas/ingestion.py,94,engine displacement range,0 – 10.0,L,VehicleDNA input validation,,,,INTERNAL,bounds VehicleDNA.engine_displacement_liters to 0–10.0 L
+CK0154,labs/comlab/comlab/schemas/ingestion.py,95,cylinder count range,2 – 12,count,VehicleDNA input validation,,,,INTERNAL,bounds VehicleDNA.cylinder_count to 2–12
+CK0155,labs/comlab/comlab/schemas/ingestion.py,103,stress idle rpm target range,2800 – 5000,rpm,VehicleDNA input validation,CW0127,2800–5000,,MATCH,stress_idle_rpm_target envelope (STRESS_IDLE delta point)
+CK0156,labs/comlab/comlab/schemas/ingestion.py,104,rated rpm range,1500 – 12000,rpm,VehicleDNA input validation,,,,INTERNAL,bounds VehicleDNA.rated_rpm to 1500–12000 rpm
+CK0157,labs/comlab/comlab/schemas/ingestion.py,153,VIN length,17,characters,ISO 3779 VIN,VW0008,17,,MATCH,VIN length (SAE J853 / NHTSA 49 CFR Part 565)
+CK0158,labs/comlab/comlab/schemas/ingestion.py,155,cylinder count range,2 – 12,count,VehicleDNA input validation,,,,INTERNAL,bounds DNALabPayload.cylinder_count to 2–12
 CK0159,labs/comlab/comlab/schemas/ingestion.py,183,analyser CO measurement range,0.0 – 15.0,% vol,GasLabPayload gas_co bound,W0061,0–15,,MATCH,
-CK0160,labs/comlab/comlab/schemas/ingestion.py,184,analyser HC measurement range,0 – 20000,ppm,GasLabPayload gas_hc bound,W0060,0–20 000,,RULE,numbers differ from the wiki value
+CK0160,labs/comlab/comlab/schemas/ingestion.py,184,analyser HC measurement range,0 – 20000,ppm,GasLabPayload gas_hc bound,W0060,0–20 000,,MATCH,analyser HC measurement range (analyser envelope assumed by GASLab); wiki W0060 uses space thousands separator 0–20 000
 CK0161,labs/comlab/comlab/schemas/ingestion.py,185,analyser CO2 measurement range,0.0 – 22.0,% vol,GasLabPayload gas_co2 bound,W0062,0–22,,MATCH,
 CK0162,labs/comlab/comlab/schemas/ingestion.py,186,analyser O2 measurement range,0.0 – 22.0,% vol,GasLabPayload gas_o2 bound,W0063,0–22,,MATCH,
-CK0163,labs/comlab/comlab/schemas/ingestion.py,187,analyser NOx measurement range,0 – 5000,ppm,GasLabPayload gas_nox bound,W0064,0–5 000,,RULE,numbers differ from the wiki value
+CK0163,labs/comlab/comlab/schemas/ingestion.py,187,analyser NOx measurement range,0 – 5000,ppm,GasLabPayload gas_nox bound,W0064,0–5 000,,MATCH,analyser NOx measurement range (analyser envelope assumed by GASLab); wiki W0064 uses space thousands separator 0–5 000
 CK0164,labs/comlab/comlab/schemas/ingestion.py,188,lambda_chem envelope,0.5 – 2.5,-,GasLabPayload lambda_chem bound,W1191,0.5 – 2.5,,MATCH,
 CK0165,labs/comlab/comlab/schemas/ingestion.py,191,lambda_measured envelope,0.5 – 2.0,-,GasLabPayload lambda_measured bound,W1377,0.5 – 2.0,,MATCH,
-CK0166,labs/comlab/comlab/schemas/ingestion.py,195,analyser HC measurement range,0 – 20000,ppm,GasLabPayload high_idle_hc bound,W0060,0–20 000,,RULE,numbers differ from the wiki value
+CK0166,labs/comlab/comlab/schemas/ingestion.py,195,analyser HC measurement range,0 – 20000,ppm,GasLabPayload high_idle_hc bound,W0060,0–20 000,,MATCH,analyser HC measurement range (analyser envelope assumed by GASLab); wiki W0060 uses space thousands separator 0–20 000
 CK0167,labs/comlab/comlab/schemas/ingestion.py,198,analyser CO measurement range,0.0 – 15.0,% vol,GasLabPayload high_idle_co bound,W0061,0–15,,MATCH,
 CK0168,labs/comlab/comlab/schemas/ingestion.py,202,lambda_chem envelope,0.5 – 2.5,-,GasLabPayload high_idle_lambda bound,W1191,0.5 – 2.5,,MATCH,
-CK0173,labs/comlab/comlab/schemas/ingestion.py,220,O2 sensor voltage range,0.0 – 1.5,V,freeze-frame narrowband O2 voltage,,,,RULE,no wiki link
-CK0174,labs/comlab/comlab/schemas/ingestion.py,223,O2 sensor voltage range,0.0 – 1.5,V,freeze-frame narrowband O2 voltage,,,,RULE,no wiki link
-CK0179,labs/comlab/comlab/schemas/ingestion.py,351,total trim correction bound,-200.0 – 198.44,%,OBDLiveDataPayload input validation,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -254.0 – 254.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0180,labs/comlab/comlab/schemas/ingestion.py,368,control-module voltage range,0.0 – 18.0,V,OBDLiveDataPayload input validation,,,,RULE,no wiki link
-CK0181,labs/comlab/comlab/schemas/ingestion.py,377,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0182,labs/comlab/comlab/schemas/ingestion.py,380,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0183,labs/comlab/comlab/schemas/ingestion.py,383,MAF range,0.0 – 655.35,g/s,SAE J1979 PID $10 range,,,,RULE,no wiki link
-CK0184,labs/comlab/comlab/schemas/ingestion.py,386,manifold absolute pressure range,0.0 – 255.0,kPa,SAE J1979 PID $0B range,,,,RULE,no wiki link
-CK0185,labs/comlab/comlab/schemas/ingestion.py,389,coolant temperature range,-40.0 – 140.0,°C,OBDLiveDataPayload input validation,,,,RULE,no wiki link
-CK0186,labs/comlab/comlab/schemas/ingestion.py,392,intake air temperature range,-40.0 – 140.0,°C,OBDLiveDataPayload input validation,,,,RULE,no wiki link
-CK0188,labs/comlab/comlab/schemas/ingestion.py,400,ECU perceived lambda range,0.7 – 1.3,-,normalized_obd_lambda input validation,,,,RULE,no wiki link
-CK0189,labs/comlab/comlab/schemas/ingestion.py,402,volumetric efficiency range,0.0 – 200.0,%,OBDLiveDataPayload input validation,,,,RULE,"no wiki link; suspect: OBDLab_KG_Wiki.md §6.4 states no VE above 100 % (only the VE < 50 %, < 65 % and > 85 % bands); 02_lab_input_contract.md §2 and COMLab_LLD.md §3.2 give ve_pct 0 – 100"
-CK0191,labs/comlab/comlab/schemas/ingestion.py,416,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0192,labs/comlab/comlab/schemas/ingestion.py,417,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0193,labs/comlab/comlab/schemas/ingestion.py,418,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0194,labs/comlab/comlab/schemas/ingestion.py,419,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0201,labs/comlab/comlab/schemas/ingestion.py,436,control-module voltage range,0.0 – 18.0,V,OBDLiveDataPayload input validation,,,,RULE,no wiki link
-CK0203,labs/comlab/comlab/schemas/ingestion.py,442,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0204,labs/comlab/comlab/schemas/ingestion.py,444,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0208,labs/comlab/comlab/schemas/ingestion.py,499,total trim correction bound,-200.0 – 198.44,%,OBDLiveDataPayload input validation,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -254.0 – 254.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0209,labs/comlab/comlab/schemas/ingestion.py,500,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0210,labs/comlab/comlab/schemas/ingestion.py,501,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0 – 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-CK0211,labs/comlab/comlab/schemas/ingestion.py,504,analyser HC measurement range,0 – 20000,ppm,SecondOperatingPointFrame gas_hc bound,W0060,0–20 000,,RULE,numbers differ from the wiki value
+CK0173,labs/comlab/comlab/schemas/ingestion.py,220,O2 sensor voltage range,0.0 – 1.5,V,freeze-frame narrowband O2 voltage,,,,CODE_ONLY,freeze-frame narrowband O2 voltage bound 0.0–1.5 V; grep '0\.0.*1\.5' and 'narrowband.*1\.5' find no wiki claim
+CK0174,labs/comlab/comlab/schemas/ingestion.py,223,O2 sensor voltage range,0.0 – 1.5,V,freeze-frame narrowband O2 voltage,,,,CODE_ONLY,freeze-frame downstream O2 voltage bound 0.0–1.5 V; grep '0\.0.*1\.5' and 'narrowband.*1\.5' find no wiki claim
+CK0179,labs/comlab/comlab/schemas/ingestion.py,351,total trim correction bound,-200.0 – 198.44,%,OBDLiveDataPayload input validation,CW0079,−200…+200,,MISMATCH,wiki CW0079 states −200…+200 %; code uses exact SAE J1979 two-PID sum -200.0–198.44 % (T-AUD-24a)
+CK0180,labs/comlab/comlab/schemas/ingestion.py,368,control-module voltage range,0.0 – 18.0,V,OBDLiveDataPayload input validation,OW0025,0–18,,MATCH,control_module_voltage_v sensor bound (physical_sensor_bounds)
+CK0181,labs/comlab/comlab/schemas/ingestion.py,377,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0019,−100.0–+99.22,,MATCH,"shrtft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0019"
+CK0182,labs/comlab/comlab/schemas/ingestion.py,380,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0020,−100.0–+99.22,,MATCH,"longft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0020"
+CK0183,labs/comlab/comlab/schemas/ingestion.py,383,MAF range,0.0 – 655.35,g/s,SAE J1979 PID $10 range,OW0017,0–655.35,,MATCH,mass_airflow_gps sensor bound (physical_sensor_bounds)
+CK0184,labs/comlab/comlab/schemas/ingestion.py,386,manifold absolute pressure range,0.0 – 255.0,kPa,SAE J1979 PID $0B range,OW0018,0–255,,MATCH,"manifold_vacuum_kpa sensor bound (physical_sensor_bounds, absolute pressure)"
+CK0185,labs/comlab/comlab/schemas/ingestion.py,389,coolant temperature range,-40.0 – 140.0,°C,OBDLiveDataPayload input validation,OW0015,−40–140,,MATCH,coolant_temp_c sensor bound (physical_sensor_bounds)
+CK0186,labs/comlab/comlab/schemas/ingestion.py,392,intake air temperature range,-40.0 – 140.0,°C,OBDLiveDataPayload input validation,OW0023,−40–80,,MISMATCH,wiki OW0023 bounds intake_air_temp_c to −40–80 °C; code allows -40.0–140.0 °C
+CK0188,labs/comlab/comlab/schemas/ingestion.py,400,ECU perceived lambda range,0.7 – 1.3,-,normalized_obd_lambda input validation,CW0081,0.7–1.3,,MATCH,"normalized_obd_lambda envelope (ECU perceived lambda, payload range)"
+CK0189,labs/comlab/comlab/schemas/ingestion.py,402,volumetric efficiency range,0.0 – 200.0,%,OBDLiveDataPayload input validation,CW0082,0–100,,MISMATCH,wiki CW0082 bounds ve_pct to 0–100 %; code allows 0.0–200.0 %
+CK0191,labs/comlab/comlab/schemas/ingestion.py,416,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0019,−100.0–+99.22,,MATCH,"shrtft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0019"
+CK0192,labs/comlab/comlab/schemas/ingestion.py,417,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0020,−100.0–+99.22,,MATCH,"longft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0020"
+CK0193,labs/comlab/comlab/schemas/ingestion.py,418,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0019,−100.0–+99.22,,MATCH,"shrtft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0019"
+CK0194,labs/comlab/comlab/schemas/ingestion.py,419,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0020,−100.0–+99.22,,MATCH,"longft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0020"
+CK0201,labs/comlab/comlab/schemas/ingestion.py,436,control-module voltage range,0.0 – 18.0,V,OBDLiveDataPayload input validation,OW0025,0–18,,MATCH,control_module_voltage_v sensor bound (physical_sensor_bounds)
+CK0203,labs/comlab/comlab/schemas/ingestion.py,442,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0019,−100.0–+99.22,,MATCH,"shrtft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0019"
+CK0204,labs/comlab/comlab/schemas/ingestion.py,444,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0020,−100.0–+99.22,,MATCH,"longft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0020"
+CK0208,labs/comlab/comlab/schemas/ingestion.py,499,total trim correction bound,-200.0 – 198.44,%,OBDLiveDataPayload input validation,CW0079,−200…+200,,MISMATCH,wiki CW0079 states −200…+200 %; code uses exact SAE J1979 two-PID sum -200.0–198.44 % (T-AUD-24a)
+CK0209,labs/comlab/comlab/schemas/ingestion.py,500,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0019,−100.0–+99.22,,MATCH,"shrtft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0019"
+CK0210,labs/comlab/comlab/schemas/ingestion.py,501,fuel trim schema bound,-100.0 – 99.22,%,one STFT or LTFT channel,OW0020,−100.0–+99.22,,MATCH,"longft1 sensor bound (physical_sensor_bounds, Bank 1); suspect was for earlier -127–127; code is now -100.0–99.22 % (T-AUD-24a), matching OW0020"
+CK0211,labs/comlab/comlab/schemas/ingestion.py,504,analyser HC measurement range,0 – 20000,ppm,SecondOperatingPointFrame gas_hc bound,W0060,0–20 000,,MATCH,analyser HC measurement range (analyser envelope assumed by GASLab); wiki W0060 uses space thousands separator 0–20 000
 CK0212,labs/comlab/comlab/schemas/ingestion.py,505,analyser CO measurement range,0.0 – 15.0,% vol,SecondOperatingPointFrame gas_co bound,W0061,0–15,,MATCH,
 CK0213,labs/comlab/comlab/schemas/ingestion.py,506,analyser CO2 measurement range,0.0 – 22.0,% vol,SecondOperatingPointFrame gas_co2 bound,W0062,0–22,,MATCH,
 CK0214,labs/comlab/comlab/schemas/ingestion.py,507,analyser O2 measurement range,0.0 – 22.0,% vol,SecondOperatingPointFrame gas_o2 bound,W0063,0–22,,MATCH,
-CK0215,labs/comlab/comlab/schemas/ingestion.py,508,analyser NOx measurement range,0 – 5000,ppm,SecondOperatingPointFrame gas_nox bound,W0064,0–5 000,,RULE,numbers differ from the wiki value
+CK0215,labs/comlab/comlab/schemas/ingestion.py,508,analyser NOx measurement range,0 – 5000,ppm,SecondOperatingPointFrame gas_nox bound,W0064,0–5 000,,MATCH,analyser NOx measurement range (analyser envelope assumed by GASLab); wiki W0064 uses space thousands separator 0–5 000
 CK0216,labs/comlab/comlab/schemas/ingestion.py,509,lambda_chem envelope,0.5 – 2.5,-,SecondOperatingPointFrame lambda_chem bound,W1191,0.5 – 2.5,,MATCH,
-CK0218,labs/comlab/comlab/schemas/ingestion.py,517,O2 sensor voltage range,0.0 – 1.5,V,freeze-frame narrowband O2 voltage,,,,RULE,no wiki link
-CK0219,labs/comlab/comlab/schemas/kg.py,54,impacted subsystems count,1 – 8,count,KG node,,,,RULE,no wiki link
-CK0220,labs/comlab/comlab/schemas/kg.py,55,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,RULE,no wiki link
-CK0221,labs/comlab/comlab/schemas/kg.py,56,remediation steps count,1 – 8,count,ui_remediation_steps,,,,RULE,no wiki link
-CK0222,labs/comlab/comlab/schemas/kg.py,57,differential siblings cap,5,count,per verdict,,,,RULE,no wiki link
-CK0224,labs/comlab/comlab/schemas/response.py,101,display headline length cap,140,characters,DiagnosticVerdict.display_headline,,,,RULE,no wiki link
-CK0226,labs/comlab/comlab/schemas/response.py,104,differential siblings cap,5,count,per verdict,,,,RULE,no wiki link
-CK0227,labs/comlab/comlab/schemas/response.py,118,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,RULE,no wiki link
-CK0228,labs/comlab/comlab/schemas/response.py,119,remediation steps count,1 – 8,count,ui_remediation_steps,,,,RULE,no wiki link
-CK0231,labs/comlab/registry/integration_shim.py,131,DEFINITIVE evidence tier bonus,0.10,-,registry v2 score accumulation,,,,RULE,no wiki link
-CK0232,labs/comlab/registry/integration_shim.py,132,SUGGESTIVE evidence tier bonus,0.05,-,registry v2 score accumulation,,,,RULE,no wiki link
-CK0233,labs/comlab/registry/integration_shim.py,136,evidence tie-break score band,0.05,-,registry v2 ranking,,,,RULE,no wiki link
-CK0234,labs/comlab/registry/integration_shim.py,137,float-noise epsilon,1e-9,-,score band edge,,,,RULE,no wiki link
-CK0235,labs/comlab/registry/integration_shim.py,141,score ceiling,1.0,-,rule score clamp,,,,RULE,no wiki link
-CK0236,labs/comlab/registry/integration_shim.py,381,warm-engine ECT gate,70.0,°C,freeze-frame trims trusted,,,,RULE,no wiki link
-CK0237,labs/comlab/registry/integration_shim.py,668,DLC signal-ground drop,> 0.20,V,lean-bias electrical reference fault,,,,RULE,no wiki link
-CK0238,labs/comlab/registry/integration_shim.py,669,KOEO MAP minus baro delta,≥ 5.0,kPa,rich-bias electrical reference fault,,,,RULE,no wiki link
-CK0240,labs/comlab/registry/integration_shim.py,674,module voltage under load,< 12.0,V,control reference fault,,,,RULE,no wiki link
-CK0241,labs/comlab/registry/integration_shim.py,701,Mode 06 O2 response margin,≤ 10.0,%,O2 lazy or biased,,,,RULE,no wiki link
-CK0242,labs/comlab/registry/integration_shim.py,706,MAF actual vs calculated airflow delta,≤ -15.0,%,"idle, MAF under-read",,,,RULE,no wiki link
-CK0243,labs/comlab/registry/integration_shim.py,707,MAF actual vs calculated airflow delta,≤ -15.0,%,"2500 rpm, MAF under-read",,,,RULE,no wiki link
-CK0244,labs/comlab/registry/integration_shim.py,733,total fuel trim,≥ 15.0,%,"idle, vacuum leak trim pattern",,,,RULE,no wiki link
-CK0245,labs/comlab/registry/integration_shim.py,733,total fuel trim,≤ 10.0,%,"2500 rpm, vacuum leak trim pattern",,,,RULE,no wiki link
-CK0246,labs/comlab/registry/integration_shim.py,733,trim drop idle minus 2500 rpm,≥ 15.0,%,vacuum leak trim pattern,,,,RULE,no wiki link
-CK0247,labs/comlab/registry/integration_shim.py,738,port vs direct injection rail pressure split,< 1000.0,kPa,fuel delivery shortfall,,,,RULE,no wiki link
-CK0248,labs/comlab/registry/integration_shim.py,739,fuel rail pressure drop,< 280.0,kPa,port injection under load,,,,RULE,no wiki link
-CK0249,labs/comlab/registry/integration_shim.py,739,fuel rail pressure drop,< 12000.0,kPa,direct injection under load,,,,RULE,no wiki link
-CK0250,labs/comlab/registry/integration_shim.py,740,wideband lambda at WOT,> 1.05,-,fuel delivery shortfall,,,,RULE,no wiki link
-CK0251,labs/comlab/registry/integration_shim.py,746,calculated load at WOT,< 80.0,%,MAF under-read with positive load trim,,,,RULE,no wiki link
-CK0253,labs/comlab/registry/integration_shim.py,774,CO2 default when absent,15.0,% vol,"C4 signal state, CO2 column absent",,,,RULE,"no wiki link; suspect: an absent CO2 is filled with a healthy 15.0 % instead of abstaining, so the co2 < 12.0 leak test cannot fire on a missing reading; T-AUD-23c: defensible or too small, no fix"
-CK0257,labs/comlab/registry/integration_shim.py,779,ΔSTFT,≤ -8.0,%,C4 leak detection,,,,RULE,no wiki link
-CK0258,labs/comlab/registry/integration_shim.py,779,CO2,< 12.0,% vol,C4 leak detection,,,,RULE,no wiki link
-CK0259,labs/comlab/registry/integration_shim.py,779,elevated O2,> 2.5,% vol,C4 leak detection,,,,RULE,no wiki link
-CK0260,labs/comlab/registry/integration_shim.py,783,downstream O2 voltage,> 0.7,V,C4 O2 bias check,,,,RULE,no wiki link
-CK0261,labs/comlab/registry/integration_shim.py,783,propane enrichment trim response,> -15.0,%,C4 O2 bias check,,,,RULE,no wiki link
-CK0262,labs/comlab/registry/integration_shim.py,784,downstream O2 voltage,≤ 0.4,V,C4 persistent lean,,,,RULE,no wiki link
-CK0263,labs/comlab/registry/integration_shim.py,784,propane enrichment trim response,≤ -15.0,%,C4 persistent lean,,,,RULE,no wiki link
-CK0265,labs/comlab/registry/integration_shim.py,828,Mode 06 catalyst margin,≥ 10.0,%,C9 health confirmation,,,,RULE,no wiki link
-CK0266,labs/comlab/registry/integration_shim.py,830,warm-up cycles since clear,≥ 5,count,C9 health confirmation,,,,RULE,no wiki link
-CK0267,labs/comlab/registry/integration_shim.py,832,distance since clear,≥ 200.0,mi,C9 health confirmation,,,,RULE,no wiki link
-CK0268,labs/comlab/registry/integration_shim.py,834,|STFT|,≤ 5.0,%,"idle, C9 health confirmation",,,,RULE,no wiki link
-CK0269,labs/comlab/registry/integration_shim.py,836,|LTFT|,≤ 7.0,%,"idle, C9 health confirmation",,,,RULE,no wiki link
-CK0270,labs/comlab/registry/integration_shim.py,838,|STFT|,≤ 5.0,%,"2500 rpm, C9 health confirmation",,,,RULE,no wiki link
-CK0271,labs/comlab/registry/integration_shim.py,840,|LTFT|,≤ 7.0,%,"2500 rpm, C9 health confirmation",,,,RULE,no wiki link
-CK0272,labs/comlab/registry/integration_shim.py,845,trim delta idle to 2500 rpm,≤ 5.0,%,"C9 health confirmation, stable trims",,,,RULE,no wiki link
-CK0273,labs/comlab/registry/integration_shim.py,877,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0274,labs/comlab/registry/integration_shim.py,902,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0275,labs/comlab/registry/integration_shim.py,913,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0276,labs/comlab/registry/integration_shim.py,920,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0277,labs/comlab/registry/integration_shim.py,927,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0278,labs/comlab/registry/integration_shim.py,937,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0279,labs/comlab/registry/integration_shim.py,949,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0283,labs/comlab/registry/integration_shim.py,958,idle trim (rich),≤ -10.0,%,C2 rich vs catalyst,,,,RULE,no wiki link
-CK0284,labs/comlab/registry/integration_shim.py,959,catalyst index ratio,> 0.20,-,C2 catalyst failure,,,,RULE,no wiki link
-CK0285,labs/comlab/registry/integration_shim.py,959,decel CO,> 0.8,% vol,C2 catalyst failure,,,,RULE,no wiki link
-CK0286,labs/comlab/registry/integration_shim.py,972,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
+CK0218,labs/comlab/comlab/schemas/ingestion.py,517,O2 sensor voltage range,0.0 – 1.5,V,freeze-frame narrowband O2 voltage,,,,CODE_ONLY,SecondOperatingPointFrame o2_voltage_bias_v bound 0.0–1.5 V; grep '0\.0.*1\.5' and 'narrowband.*1\.5' find no wiki claim
+CK0219,labs/comlab/comlab/schemas/kg.py,54,impacted subsystems count,1 – 8,count,KG node,,,,INTERNAL,bounds KGNode.impacted_subsystems to 1–8 items
+CK0220,labs/comlab/comlab/schemas/kg.py,55,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,INTERNAL,bounds KGNode.mechanical_failure_mode to 280 characters
+CK0221,labs/comlab/comlab/schemas/kg.py,56,remediation steps count,1 – 8,count,ui_remediation_steps,,,,INTERNAL,bounds KGNode.ui_remediation_steps to 1–8 items
+CK0222,labs/comlab/comlab/schemas/kg.py,57,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0224,labs/comlab/comlab/schemas/response.py,101,display headline length cap,140,characters,DiagnosticVerdict.display_headline,,,,INTERNAL,bounds DiagnosticVerdict.display_headline to 140 characters
+CK0226,labs/comlab/comlab/schemas/response.py,104,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0227,labs/comlab/comlab/schemas/response.py,118,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,INTERNAL,bounds FaultEnrichment.mechanical_failure_mode to 280 characters
+CK0228,labs/comlab/comlab/schemas/response.py,119,remediation steps count,1 – 8,count,ui_remediation_steps,,,,INTERNAL,bounds FaultEnrichment.ui_remediation_steps to 1–8 items
+CK0231,labs/comlab/registry/integration_shim.py,131,DEFINITIVE evidence tier bonus,0.10,-,registry v2 score accumulation,,,,INTERNAL,internal DEFINITIVE evidence tier bonus 0.10 in registry v2 score accumulation
+CK0232,labs/comlab/registry/integration_shim.py,132,SUGGESTIVE evidence tier bonus,0.05,-,registry v2 score accumulation,,,,INTERNAL,internal SUGGESTIVE evidence tier bonus 0.05 in registry v2 score accumulation
+CK0233,labs/comlab/registry/integration_shim.py,136,evidence tie-break score band,0.05,-,registry v2 ranking,,,,INTERNAL,internal evidence tie-break score band 0.05 in registry v2 ranking
+CK0234,labs/comlab/registry/integration_shim.py,137,float-noise epsilon,1e-9,-,score band edge,,,,INTERNAL,internal float-noise epsilon 1e-9 at score band edge
+CK0235,labs/comlab/registry/integration_shim.py,141,score ceiling,1.0,-,rule score clamp,,,,INTERNAL,internal rule score clamp ceiling 1.0
+CK0236,labs/comlab/registry/integration_shim.py,381,warm-engine ECT gate,70.0,°C,freeze-frame trims trusted,CW0184,70,,MATCH,warmed threshold trim analytics (vocabulary.py ENGINE_COLD)
+CK0237,labs/comlab/registry/integration_shim.py,668,DLC signal-ground drop,> 0.20,V,lean-bias electrical reference fault,,,,CODE_ONLY,DLC signal-ground drop > 0.20 V; grep 'ground.*drop' and '0\.20.*V' find no wiki claim
+CK0238,labs/comlab/registry/integration_shim.py,669,KOEO MAP minus baro delta,≥ 5.0,kPa,rich-bias electrical reference fault,,,,CODE_ONLY,KOEO MAP minus baro delta ≥ 5.0 kPa; grep 'KOEO' and 'baro.*delta' find no wiki claim
+CK0240,labs/comlab/registry/integration_shim.py,674,module voltage under load,< 12.0,V,control reference fault,CW0097,< 12.0,,MATCH,battery voltage low threshold (charging/ground fault)
+CK0241,labs/comlab/registry/integration_shim.py,701,Mode 06 O2 response margin,≤ 10.0,%,O2 lazy or biased,,,,CODE_ONLY,Mode 06 O2 response margin ≤ 10.0 %; grep 'mode.?06.*margin' and 'O2.*10\.0' find no wiki claim
+CK0242,labs/comlab/registry/integration_shim.py,706,MAF actual vs calculated airflow delta,≤ -15.0,%,"idle, MAF under-read",CW0094,> 12–15,,MATCH,MAF under-read component fault (P0101 range/performance); code value -15.0 % (15 % underread) is upper end of wiki MAF component fault > 12–15 %
+CK0243,labs/comlab/registry/integration_shim.py,707,MAF actual vs calculated airflow delta,≤ -15.0,%,"2500 rpm, MAF under-read",CW0094,> 12–15,,MATCH,MAF under-read component fault (P0101 range/performance); code value -15.0 % (15 % underread) is upper end of wiki MAF component fault > 12–15 %
+CK0244,labs/comlab/registry/integration_shim.py,733,total fuel trim,≥ 15.0,%,"idle, vacuum leak trim pattern",CW0430,+15 … +25,,MATCH,vacuum leak idle STFT (low idle); code value 15.0 % is lower end of wiki vacuum leak idle STFT +15 … +25 %
+CK0245,labs/comlab/registry/integration_shim.py,733,total fuel trim,≤ 10.0,%,"2500 rpm, vacuum leak trim pattern",,,,CODE_ONLY,"grep: ""vacuum leak.*10"", ""2500.*trim"""
+CK0246,labs/comlab/registry/integration_shim.py,733,trim drop idle minus 2500 rpm,≥ 15.0,%,vacuum leak trim pattern,,,,CODE_ONLY,vacuum leak trim drop idle minus 2500 rpm ≥ 15.0 %; grep 'trim.*drop' and 'vacuum.*15' find no wiki claim
+CK0247,labs/comlab/registry/integration_shim.py,738,port vs direct injection rail pressure split,< 1000.0,kPa,fuel delivery shortfall,,,,INTERNAL,internal port vs direct injection rail pressure split at 1000.0 kPa
+CK0248,labs/comlab/registry/integration_shim.py,739,fuel rail pressure drop,< 280.0,kPa,port injection under load,,,,CODE_ONLY,port injection fuel rail pressure drop < 280.0 kPa; grep 'rail.*pressure' and '280.*kPa' find no wiki claim
+CK0249,labs/comlab/registry/integration_shim.py,739,fuel rail pressure drop,< 12000.0,kPa,direct injection under load,,,,CODE_ONLY,direct injection fuel rail pressure drop < 12000.0 kPa; grep 'rail.*pressure' and '12000.*kPa' find no wiki claim
+CK0250,labs/comlab/registry/integration_shim.py,740,wideband lambda at WOT,> 1.05,-,fuel delivery shortfall,,,,CODE_ONLY,wideband lambda at WOT > 1.05; grep 'WOT' and '1\.05' find no wiki claim
+CK0251,labs/comlab/registry/integration_shim.py,746,calculated load at WOT,< 80.0,%,MAF under-read with positive load trim,,,,CODE_ONLY,calculated load at WOT < 80.0 %; grep 'WOT' and 'load.*80' find no wiki claim
+CK0253,labs/comlab/registry/integration_shim.py,774,CO2 default when absent,15.0,% vol,"C4 signal state, CO2 column absent",,,,INTERNAL,internal default CO2 15.0 % vol when CO2 column is absent in C4 signal state
+CK0257,labs/comlab/registry/integration_shim.py,779,ΔSTFT,≤ -8.0,%,C4 leak detection,,,,CODE_ONLY,C4 leak detection ΔSTFT ≤ -8.0 %; grep 'delta.*STFT' and '-8\.0' find no wiki claim
+CK0258,labs/comlab/registry/integration_shim.py,779,CO2,< 12.0,% vol,C4 leak detection,,,,CODE_ONLY,"grep: ""C4.*leak"", ""CO2.*12"""
+CK0259,labs/comlab/registry/integration_shim.py,779,elevated O2,> 2.5,% vol,C4 leak detection,,,,CODE_ONLY,"grep: ""C4.*leak"", ""O2.*2\.5"""
+CK0260,labs/comlab/registry/integration_shim.py,783,downstream O2 voltage,> 0.7,V,C4 O2 bias check,OW0300,0.7–0.9,,MATCH,"narrowband O2 biased high voltage (O2_SENSOR_BIASED_HIGH, SI); code value 0.7 V is lower end of wiki O2 biased high range 0.7–0.9 V"
+CK0261,labs/comlab/registry/integration_shim.py,783,propane enrichment trim response,> -15.0,%,C4 O2 bias check,,,,CODE_ONLY,C4 O2 bias check propane enrichment trim > -15.0 %; grep 'propane' and 'enrichment' find no wiki claim
+CK0262,labs/comlab/registry/integration_shim.py,784,downstream O2 voltage,≤ 0.4,V,C4 persistent lean,OW0134,0.10 – 0.40,,MATCH,narrowband O2 lean voltage band (LEAN_STATE); code value 0.4 V is upper end of wiki narrowband lean band 0.10–0.40 V
+CK0263,labs/comlab/registry/integration_shim.py,784,propane enrichment trim response,≤ -15.0,%,C4 persistent lean,,,,CODE_ONLY,C4 persistent lean propane enrichment trim ≤ -15.0 %; grep 'propane' and 'enrichment' find no wiki claim
+CK0265,labs/comlab/registry/integration_shim.py,828,Mode 06 catalyst margin,≥ 10.0,%,C9 health confirmation,,,,CODE_ONLY,C9 Mode 06 catalyst margin ≥ 10.0 %; grep 'mode.?06.*margin' and 'catalyst.*10' find no wiki claim
+CK0266,labs/comlab/registry/integration_shim.py,830,warm-up cycles since clear,≥ 5,count,C9 health confirmation,,,,CODE_ONLY,C9 warm-up cycles since clear ≥ 5; grep 'warm.up.*5' and 'warmup.*5' find no wiki claim
+CK0267,labs/comlab/registry/integration_shim.py,832,distance since clear,≥ 200.0,mi,C9 health confirmation,,,,CODE_ONLY,C9 distance since clear ≥ 200.0 mi; grep '200\.0.*mi' and 'distance.*clear' find no wiki claim
+CK0268,labs/comlab/registry/integration_shim.py,834,|STFT|,≤ 5.0,%,"idle, C9 health confirmation",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); code value 5.0 is upper end of wiki healthy trim authority band ±0–5 %"
+CK0269,labs/comlab/registry/integration_shim.py,836,|LTFT|,≤ 7.0,%,"idle, C9 health confirmation",,,,CODE_ONLY,C9 idle |LTFT| ≤ 7.0 %; grep 'LTFT.*7' and '7\.0.*%' find no wiki claim
+CK0270,labs/comlab/registry/integration_shim.py,838,|STFT|,≤ 5.0,%,"2500 rpm, C9 health confirmation",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); code value 5.0 is upper end of wiki healthy trim authority band ±0–5 %"
+CK0271,labs/comlab/registry/integration_shim.py,840,|LTFT|,≤ 7.0,%,"2500 rpm, C9 health confirmation",,,,CODE_ONLY,C9 2500 rpm |LTFT| ≤ 7.0 %; grep 'LTFT.*7' and '7\.0.*%' find no wiki claim
+CK0272,labs/comlab/registry/integration_shim.py,845,trim delta idle to 2500 rpm,≤ 5.0,%,"C9 health confirmation, stable trims",,,,CODE_ONLY,C9 trim delta idle to 2500 rpm ≤ 5.0 %; grep 'C9' and 'trim.*delta.*5' find no wiki claim
+CK0273,labs/comlab/registry/integration_shim.py,877,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
+CK0274,labs/comlab/registry/integration_shim.py,902,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
+CK0275,labs/comlab/registry/integration_shim.py,913,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
+CK0276,labs/comlab/registry/integration_shim.py,920,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
+CK0277,labs/comlab/registry/integration_shim.py,927,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
+CK0278,labs/comlab/registry/integration_shim.py,937,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
+CK0279,labs/comlab/registry/integration_shim.py,949,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
+CK0283,labs/comlab/registry/integration_shim.py,958,idle trim (rich),≤ -10.0,%,C2 rich vs catalyst,,,,CODE_ONLY,C2 rich idle trim ≤ -10.0 %; grep 'C2' and 'TRUE_RICH' find no wiki claim
+CK0284,labs/comlab/registry/integration_shim.py,959,catalyst index ratio,> 0.20,-,C2 catalyst failure,,,,CODE_ONLY,C2 catalyst index ratio > 0.20; grep 'catalyst.*index' and '0\.20' find no wiki claim
+CK0285,labs/comlab/registry/integration_shim.py,959,decel CO,> 0.8,% vol,C2 catalyst failure,,,,CODE_ONLY,C2 decel CO > 0.8 % vol; grep 'decel.*CO' and 'C2' find no wiki claim
+CK0286,labs/comlab/registry/integration_shim.py,972,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
 CK0287,labs/comlab/registry/integration_shim.py,978,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
 CK0292,labs/comlab/registry/integration_shim.py,1347,HIGH_ASSURANCE / routing confidence floor,0.70,-,winner_score,,,,RULE,"no wiki link; suspect: as CK0056: 09_calibration_confidence.md §CONCEPT_CONF_TIER puts HIGH_ASSURANCE at posterior ≳ 0.80; the cited router line is L78/L2389, not L874; T-AUD-23c: defensible or too small, no fix"
 CK0295,labs/comlab/registry/schema_v2.py,238,rule base_weight default,0.70,-,registry v2 rule schema,,,,RULE,no wiki link

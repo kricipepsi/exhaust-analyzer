@@ -60,14 +60,20 @@ a final verdict against the wiki registers. Cowork's draft (P1) left the P2 rows
   `C:/4DApp/external_research/wiki_claims_closing.csv` names that claim with a `FIX_` status, its `closing_value` is
   the wiki value. Read that file; do not edit it.
 - **R3** Verdicts:
-  - `MATCH`: a wiki claim states the code value, or the code value is one end or one element of the wiki value
-    (say which in `note`).
+  - `MATCH`: a wiki claim of the **same quantity under the same condition** (the same fault, mode, test or
+    channel) states the code value, or the code value is one end or one element of that wiki value (say which in
+    `note`). An equal number on another quantity or condition is not a MATCH: another fault's O2 band, a posterior
+    floor for a fixed confidence (review of the first run, 2026-12-05: CK0259 → CW0444 FLAT_CAMSHAFT, CK0076 →
+    CW0375). The `note` of every MATCH names the wiki claim's quantity and condition.
   - `MISMATCH`: a wiki claim states this quantity and condition with a different value. `wiki_value` is the wiki's
     value; `note` names the difference in one sentence. Do not judge which side is right.
   - `CODE_ONLY`: no wiki claim states the quantity. `note` lists the two `grep` patterns you ran.
   - `INTERNAL`: an `INTERNAL_PARAMETER` claim (validation bound, design value) with no wiki claim; `note` says what it
     bounds.
   A `suspect:` row is MATCH only if the suspect text is wrong; then `note` says why.
+- **R5** (correction 1, 2026-12-05) The first run's rulings are in place. Re-check every slice row that is `MATCH`
+  and was `RULE` in the draft against R3 as now written; re-rule each that fails (`INTERNAL`, `CODE_ONLY` or a
+  correct link) and give each kept MATCH the R3 note. The note's table gains a column `rechecked` (kept / changed).
 - **R4** CSV is UTF-8, `\n` line ends, the header unchanged. Write it with Python's `csv` module, not by hand.
 
 ### First action ###
