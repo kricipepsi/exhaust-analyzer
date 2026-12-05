@@ -1,0 +1,28 @@
+claim_id,file,line,quantity,code_value,unit,condition,wiki_claim,wiki_value,closing_status,verdict,note
+RK0092,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,freeze-frame warmup coolant threshold,< 60,°C,ff_ect_warmup flag,,,,RULE,no wiki link
+RK0093,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,extreme cold ambient threshold,< -10,°C,cold ambient freeze-frame flag,,,,RULE,no wiki link
+RK0094,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,lug/high-load freeze-frame load threshold,> 70,%,with RPM < 1500,,,,RULE,no wiki link
+RK0095,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,lug/high-load freeze-frame RPM ceiling,< 1500,rpm,with load > 70%,,,,RULE,no wiki link
+RK0096,labs/dtclab/dtclab/core/freeze_frame_extractor.py,149,IAT vs ECT thermal-skew divergence,> 30,°C,|IAT - ECT| > 30°C at key-on RPM == 0,,,,RULE,no wiki link
+RK0097,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,cranking/stall freeze-frame RPM ceiling,<= 180,rpm,key-on cranking context,,,,RULE,no wiki link
+RK0098,labs/dtclab/dtclab/core/historical_context_classifier.py,27,cold-start coolant threshold,< 60,°C,historical context cold start,,,,RULE,no wiki link
+RK0099,labs/dtclab/dtclab/core/historical_context_classifier.py,30,idle context RPM ceiling,< 1000,rpm,with load < 25%,,,,RULE,no wiki link
+RK0100,labs/dtclab/dtclab/core/historical_context_classifier.py,30,idle context load ceiling,< 25,%,with RPM < 1000,,,,RULE,no wiki link
+RK0101,labs/dtclab/dtclab/core/historical_context_classifier.py,33,high-load context RPM floor,> 2000,rpm,with load > 45%,,,,RULE,no wiki link
+RK0102,labs/dtclab/dtclab/core/historical_context_classifier.py,33,high-load context load floor,> 45,%,with RPM > 2000,,,,RULE,no wiki link
+RK0103,labs/dtclab/dtclab/core/mode06_evaluator.py,49,Mode $06 marginal pass margin threshold,<= 15,%,margin <= 15% of span flagged marginal,,,,RULE,no wiki link
+RK0105,labs/dtclab/dtclab/ranking.py,75,DNA confirmation high factor,1.0,-,gate holds; full confidence,,,,RULE,no wiki link
+RK0106,labs/dtclab/dtclab/ranking.py,76,DNA confirmation partial factor,0.7,-,partial DNA confidence downgrade,,,,RULE,no wiki link
+RK0107,labs/dtclab/dtclab/ranking.py,77,DNA confirmation none factor,0.5,-,pure DTC pattern without DNA,,,,RULE,no wiki link
+RK0108,labs/dtclab/dtclab/ranking.py,166,ungated DTC family DNA factor,1.0,-,no gate on DTC family,,,,RULE,no wiki link
+RK0110,labs/dtclab/dtclab/ranking.py,365,normalized DTC ranking confidence range,0.0 - 1.0,-,confidence clamp bounds,,,,RULE,no wiki link
+RK0111,labs/dtclab/dtclab/schemas/freeze_frame.py,29,calculated_load_pct valid range,0 - 100,%,freeze-frame schema bounds,,,,RULE,no wiki link
+RK0112,labs/dtclab/dtclab/schemas/freeze_frame.py,59,throttle_pos_pct valid range,0 - 100,%,freeze-frame schema bounds,,,,RULE,no wiki link
+RK0113,labs/dtclab/dtclab/schemas/vocabulary.py,112,confirmed DTC status weight,1.0,-,Mode $03 two-drive-cycle confirmation,,,,RULE,no wiki link
+RK0114,labs/dtclab/dtclab/schemas/vocabulary.py,113,permanent DTC status weight,1.0,-,Mode $0A emissions-critical confirmed,,,,RULE,no wiki link
+RK0115,labs/dtclab/dtclab/schemas/vocabulary.py,114,pending DTC status weight,0.5,-,Mode $07 single failure,,,,RULE,no wiki link
+RK0116,labs/dtclab/dtclab/schemas/vocabulary.py,115,Mode $06 critical fail status weight,0.7,-,test failed,,,,RULE,no wiki link
+RK0117,labs/dtclab/dtclab/schemas/vocabulary.py,116,Mode $06 marginal status weight,0.4,-,approaching test limit,,,,RULE,no wiki link
+RK0118,labs/dtclab/dtclab/schemas/vocabulary.py,117,Mode $06 passed status weight,0.0,-,no fault contribution,,,,RULE,no wiki link
+RK0128,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,11,EVAP leak test orifice nominal diameter,0.040,in,MID $31 EVAP small leak test,,,,RULE,no wiki link
+RK0129,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,12,EVAP leak test orifice nominal diameter,0.020,in,MID $32 EVAP very small leak test,,,,RULE,no wiki link

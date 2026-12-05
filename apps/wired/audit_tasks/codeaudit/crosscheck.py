@@ -4,7 +4,8 @@ Draft:  python -I crosscheck.py draft --code claims_gaslab.csv --wiki <wiki clai
                                       [--closing <closing.csv>] --out crosscheck_gaslab.csv
 Check:  python -I crosscheck.py check --code claims_gaslab.csv --wiki <wiki claims.csv> [...] --sheet crosscheck_gaslab.csv
 
---wiki takes one or more claim registers (the GASLab wiki W, a lab register CW/TW/OW/...); their ids must not
+--prefix keeps only the code claims whose file starts with that path (one lab of claims_rest.csv); same_as
+chains still resolve through the whole claims file. --wiki takes one or more claim registers (the GASLab wiki W, a lab register CW/TW/OW/...); their ids must not
 collide. draft writes one row per domain code claim (class != NON_DOMAIN), in claims order. A code claim whose
 same_as names an earlier code claim takes that claim's link (T-AUD-30). It follows the same_as chain through the
 wiki registers to its root; when a closing register names a claim on the chain, that claim's
@@ -59,12 +60,12 @@ def chain_root(wid: str, wiki: dict[str, dict[str, str]], closing: dict[str, dic
     return (seen[-1] if seen else ""), None
 
 
-def draft(code: list[dict[str, str]], wiki: dict[str, dict[str, str]], closing: dict[str, dict[str, str]]
-          ) -> list[dict[str, str]]:
+def draft(code: list[dict[str, str]], wiki: dict[str, dict[str, str]], closing: dict[str, dict[str, str]],
+          prefix: str = "") -> list[dict[str, str]]:
     rows = []
     by_id = {c["claim_id"]: c for c in code}
     for c in code:
-        if c["class"] == "NON_DOMAIN":
+        if c["class"] == "NON_DOMAIN" or not c["file"].startswith(prefix):
             continue
         row = {k: "" for k in FIELDS}
         row.update(claim_id=c["claim_id"], file=c["file"], line=c["line"], quantity=c["quantity"],
@@ -100,9 +101,10 @@ def draft(code: list[dict[str, str]], wiki: dict[str, dict[str, str]], closing: 
     return rows
 
 
-def check(code: list[dict[str, str]], wiki: dict[str, dict[str, str]], sheet: list[dict[str, str]]) -> list[str]:
+def check(code: list[dict[str, str]], wiki: dict[str, dict[str, str]], sheet: list[dict[str, str]],
+          prefix: str = "") -> list[str]:
     errors = []
-    want = [c["claim_id"] for c in code if c["class"] != "NON_DOMAIN"]
+    want = [c["claim_id"] for c in code if c["class"] != "NON_DOMAIN" and c["file"].startswith(prefix)]
     got = [r.get("claim_id", "") for r in sheet]
     if got != want:
         dup = [k for k, n in Counter(got).items() if n > 1]
@@ -135,6 +137,7 @@ def main() -> int:
     ap.add_argument("--closing", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--sheet", type=Path)
+    ap.add_argument("--prefix", default="", help="only code claims whose file starts with this path (T-AUD-33)")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     code = read(a.code)
@@ -149,7 +152,7 @@ def main() -> int:
         if a.out is None:
             ap.error("draft needs --out")
         closing = {c["claim_id"]: c for c in read(a.closing)} if a.closing else {}
-        rows = draft(code, wiki, closing)
+        rows = draft(code, wiki, closing, a.prefix)
         with a.out.open("w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
             w.writeheader()
@@ -159,7 +162,7 @@ def main() -> int:
     if a.sheet is None:
         ap.error("check needs --sheet")
     sheet = read(a.sheet)
-    errors = check(code, wiki, sheet)
+    errors = check(code, wiki, sheet, a.prefix)
     for e in errors:
         print(e)
     if errors:
