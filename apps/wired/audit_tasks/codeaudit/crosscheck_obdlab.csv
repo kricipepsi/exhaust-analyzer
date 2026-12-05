@@ -1,0 +1,109 @@
+claim_id,file,line,quantity,code_value,unit,condition,wiki_claim,wiki_value,closing_status,verdict,note
+RK0001,labs/obdlab/obdlab/core/analytics_preconditions.py,35,coolant temperature warm threshold,70,°C,analytics preconditions minimum ECT,,,,RULE,no wiki link
+RK0002,labs/obdlab/obdlab/core/analytics_preconditions.py,38,wide-open throttle threshold,90,%,throttle position >= 90% suppresses analytics,,,,RULE,no wiki link
+RK0003,labs/obdlab/obdlab/core/maf_linearity.py,7,specific gas constant of dry air,0.287,kJ/(kg*K),dry air R,,,,RULE,no wiki link
+RK0004,labs/obdlab/obdlab/core/maf_linearity.py,8,4-stroke theoretical MAF conversion factor,120.0,(s/min)*(strokes/cycle),2 strokes/rev * 60 s/min = 120,,,,RULE,no wiki link
+RK0005,labs/obdlab/obdlab/core/maf_linearity.py,9,Celsius to Kelvin offset,273.15,K,T(K) = T(°C) + 273.15,,,,RULE,no wiki link
+RK0006,labs/obdlab/obdlab/core/maf_linearity.py,10,percentage multiplier,100.0,%,fraction to percent scaling,,,,RULE,no wiki link
+RK0013,labs/obdlab/obdlab/core/o2_normalizer.py,30,narrowband O2 lean zone upper voltage,0.40,V,upper bound of LEAN_STATE,,,,RULE,no wiki link
+RK0014,labs/obdlab/obdlab/core/o2_normalizer.py,31,narrowband O2 stoich zone upper voltage,0.50,V,upper bound of STOICHIOMETRIC_CENTER,,,,RULE,no wiki link; suspect: OBDLab_KG_Wiki.md §11.1 puts STOICHIOMETRIC_CENTER at 0.41-0.59 V and RICH_STATE at 0.60-0.90 V; code uses 0.50 V upper bound (cf. CK0046)
+RK0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,narrowband O2 minimum valid voltage,0.10,V,minimum valid narrowband O2 voltage,,,,RULE,no wiki link
+RK0016,labs/obdlab/obdlab/core/o2_normalizer.py,33,narrowband O2 maximum valid voltage,0.90,V,maximum valid narrowband O2 voltage,,,,RULE,no wiki link
+RK0017,labs/obdlab/obdlab/core/o2_normalizer.py,36,narrowband O2 lean surrogate lambda,1.05,-,0.10-0.40 V zone mapping,,,,RULE,no wiki link
+RK0018,labs/obdlab/obdlab/core/o2_normalizer.py,37,narrowband O2 stoich surrogate lambda,1.00,-,stoichiometric center zone mapping,W0079,1.000,,MATCH,
+RK0019,labs/obdlab/obdlab/core/o2_normalizer.py,38,narrowband O2 rich surrogate lambda,0.95,-,RICH_STATE zone mapping,,,,RULE,no wiki link
+RK0020,labs/obdlab/obdlab/core/o2_normalizer.py,41,minimum plausible wideband lambda,0.7,-,valid lambda clamp minimum,,,,RULE,no wiki link
+RK0021,labs/obdlab/obdlab/core/o2_normalizer.py,42,maximum plausible wideband lambda,1.3,-,valid lambda clamp maximum,,,,RULE,no wiki link
+RK0022,labs/obdlab/obdlab/core/o2_normalizer.py,46,stoichiometric lambda target,1.0,-,wideband biased-offset reference,W0079,1.000,,MATCH,
+RK0023,labs/obdlab/obdlab/core/o2_normalizer.py,49,wideband lambda biased-offset threshold,0.05,-,steady-state |lambda - 1.0| > 0.05,,,,RULE,no wiki link
+RK0024,labs/obdlab/obdlab/core/pid_ingestion_validator.py,20,Fahrenheit freezing-point offset,32.0,°F,(°F - 32) * 5 / 9,,,,RULE,no wiki link
+RK0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,20,Fahrenheit to Celsius degree ratio,5.0 / 9.0,°C/°F,(°F - 32) * 5 / 9,,,,RULE,no wiki link
+RK0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,psi to kPa conversion factor,6.895,kPa/psi,pressure unit conversion,,,,RULE,no wiki link
+RK0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,inHg to kPa conversion factor,3.386,kPa/inHg,vacuum/pressure unit conversion,,,,RULE,no wiki link
+RK0028,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,lb/min to g/s conversion factor,7.559,(g/s)/(lb/min),mass airflow unit conversion,,,,RULE,no wiki link
+RK0029,labs/obdlab/obdlab/core/pid_ingestion_validator.py,26,DNA redline RPM headroom multiplier,1.05,-,5% headroom above DNA redline,,,,RULE,no wiki link
+RK0030,labs/obdlab/obdlab/core/pid_ingestion_validator.py,99,long-term fuel trim rail bounds,-100.0 - 99.22,%,LTFT rail check,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0031,labs/obdlab/obdlab/core/semantic_consistency_checker.py,18,fuel trim safety rail minimum,-100.0,%,STFT/LTFT semantic checker min,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0032,labs/obdlab/obdlab/core/semantic_consistency_checker.py,19,fuel trim safety rail maximum,99.22,%,STFT/LTFT semantic checker max,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0033,labs/obdlab/obdlab/core/semantic_consistency_checker.py,21,thermal gate cold coolant cutoff,75,°C,ECT < 75°C freezes VE/trim analytics,,,,RULE,no wiki link
+RK0034,labs/obdlab/obdlab/core/semantic_consistency_checker.py,22,closed-loop expected coolant threshold,80,°C,Physics_Gate_2 closed-loop ECT >= 80°C,,,,RULE,no wiki link
+RK0035,labs/obdlab/obdlab/core/semantic_consistency_checker.py,23,moving vehicle speed cutoff,10,km/h,Physics_Gate_1 VSS > 10 km/h while RPM < 400,,,,RULE,no wiki link
+RK0036,labs/obdlab/obdlab/core/semantic_consistency_checker.py,24,stalled engine RPM cutoff,400,rpm,Physics_Gate_1 RPM < 400 while VSS > 10,,,,RULE,no wiki link
+RK0044,labs/obdlab/obdlab/core/sensor_signal_translator.py,256,default ambient intake air temperature,25.0,°C,fallback IAT when sensor missing,,,,RULE,no wiki link
+RK0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,258,default control module voltage,14.0,V,fallback charging voltage when missing,,,,RULE,no wiki link
+RK0047,labs/obdlab/obdlab/core/state_bucketing.py,128,default bucket edge tolerance,10,%,STRESS_IDLE condition tolerance,,,,RULE,no wiki link
+RK0048,labs/obdlab/obdlab/core/state_bucketing.py,129,percentage to fraction divisor,100.0,%,tolerance percentage scaling,,,,RULE,no wiki link
+RK0049,labs/obdlab/obdlab/core/ve_engine.py,27,molar mass of dry air,28.97,g/mol,ideal gas VE/MAF calculation,,,,RULE,no wiki link
+RK0050,labs/obdlab/obdlab/core/ve_engine.py,29,universal gas constant,8.314,J/(mol*K),ideal gas law R,,,,RULE,no wiki link
+RK0051,labs/obdlab/obdlab/core/ve_engine.py,31,Celsius to Kelvin offset,273.15,K,T(K) = T(°C) + 273.15,,,,RULE,no wiki link
+RK0052,labs/obdlab/obdlab/core/ve_engine.py,36,target VE fraction at MAP_ONLY STABILIZED_IDLE,0.65,-,expected VE fraction,,,,RULE,no wiki link
+RK0053,labs/obdlab/obdlab/core/ve_engine.py,37,target VE fraction at MAP_ONLY REGULATORY_HIGH_IDLE,0.80,-,expected VE fraction,,,,RULE,no wiki link
+RK0054,labs/obdlab/obdlab/core/ve_engine.py,38,target VE fraction at MAP_ONLY STRESS_IDLE,0.80,-,expected VE fraction,,,,RULE,no wiki link
+RK0055,labs/obdlab/obdlab/core/ve_engine.py,40,target VE fraction at MAF_ONLY STABILIZED_IDLE,0.70,-,expected VE fraction,,,,RULE,no wiki link
+RK0056,labs/obdlab/obdlab/core/ve_engine.py,41,target VE fraction at MAF_ONLY REGULATORY_HIGH_IDLE,0.82,-,expected VE fraction,,,,RULE,no wiki link
+RK0057,labs/obdlab/obdlab/core/ve_engine.py,42,target VE fraction at MAF_ONLY STRESS_IDLE,0.82,-,expected VE fraction,,,,RULE,no wiki link
+RK0058,labs/obdlab/obdlab/core/ve_engine.py,46,idle VE collapse cutoff,50.0,%,VE% < 50% triggers FAULT_VE_IDLE_COLLAPSE,,,,RULE,no wiki link
+RK0059,labs/obdlab/obdlab/core/ve_engine.py,47,idle VE collapse MAP floor,45.0,kPa,MAP > 45 kPa required for collapse trigger,,,,RULE,no wiki link
+RK0060,labs/obdlab/obdlab/core/ve_engine.py,48,MAF contamination VE cutoff,65.0,%,VE% < 65% triggers FAULT_MAF_CONTAMINATION,,,,RULE,no wiki link
+RK0061,labs/obdlab/obdlab/core/ve_engine.py,49,MAF contamination trim cutoff,15.0,%,total fuel trim > +15% with VE < 65%,,,,RULE,no wiki link
+RK0062,labs/obdlab/obdlab/core/ve_engine.py,50,VE sensor skew threshold,90.0,%,VE% above which FAULT_VE_SENSOR_SKEW triggers,,,,RULE,"no wiki link; suspect: OBDLab_KG_Wiki.md §6.4 and §10.3 specify > 85% for FAULT_VE_SENSOR_SKEW; 90.0% comes from §4 Physics_Gate_3; T-AUD-24g: S019 90 % is a WOT figure, this cutoff is idle-only; verdict PARTLY, no fix"
+RK0063,labs/obdlab/obdlab/core/ve_engine.py,114,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,RULE,no wiki link
+RK0064,labs/obdlab/obdlab/core/ve_engine.py,140,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,RULE,no wiki link
+RK0065,labs/obdlab/obdlab/core/ve_engine.py,143,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,,,,RULE,no wiki link
+RK0066,labs/obdlab/obdlab/core/ve_engine.py,143,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,RULE,no wiki link
+RK0067,labs/obdlab/obdlab/core/ve_engine.py,148,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,RULE,no wiki link
+RK0068,labs/obdlab/obdlab/core/ve_engine.py,175,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,RULE,no wiki link
+RK0069,labs/obdlab/obdlab/core/ve_engine.py,179,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,,,,RULE,no wiki link
+RK0070,labs/obdlab/obdlab/core/ve_engine.py,179,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,RULE,no wiki link
+RK0071,labs/obdlab/obdlab/core/ve_engine.py,182,default ambient intake air temperature,25.0,°C,fallback IAT when missing,,,,RULE,no wiki link
+RK0072,labs/obdlab/obdlab/core/ve_engine.py,205,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,,,,RULE,no wiki link
+RK0073,labs/obdlab/obdlab/core/ve_engine.py,205,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,,,,RULE,no wiki link
+RK0076,labs/obdlab/obdlab/core/ve_engine.py,209,percentage multiplier,100.0,%,ratio to VE% scaling,,,,RULE,no wiki link
+RK0077,labs/obdlab/obdlab/schemas/payload.py,38,engine_rpm valid range,0 - 8000,rpm,schema bounds,W0066,0–8000,,MATCH,
+RK0078,labs/obdlab/obdlab/schemas/payload.py,41,coolant_temp_c valid range,-40 - 140,°C,schema bounds,,,,RULE,no wiki link
+RK0079,labs/obdlab/obdlab/schemas/payload.py,44,calculated_engine_load_pct valid range,0 - 100,%,schema bounds,,,,RULE,no wiki link
+RK0080,labs/obdlab/obdlab/schemas/payload.py,47,mass_airflow_gps valid range,0 - 655.35,g/s,schema bounds,,,,RULE,no wiki link
+RK0081,labs/obdlab/obdlab/schemas/payload.py,50,manifold_vacuum_kpa valid range,0 - 255,kPa,schema bounds,,,,RULE,no wiki link
+RK0082,labs/obdlab/obdlab/schemas/payload.py,53,shrtft1 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0083,labs/obdlab/obdlab/schemas/payload.py,57,longft1 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0084,labs/obdlab/obdlab/schemas/payload.py,60,shrtft2 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0085,labs/obdlab/obdlab/schemas/payload.py,63,longft2 schema bounds,-100.0 - 99.22,%,raw schema range,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0086,labs/obdlab/obdlab/schemas/payload.py,75,normalized_obd_lambda valid range,0.7 - 1.3,-,schema bounds,,,,RULE,no wiki link
+RK0087,labs/obdlab/obdlab/schemas/payload.py,81,ve_pct schema bounds,0.0 - 200.0,%,schema bounds,,,,RULE,no wiki link; suspect: OBDLab_KG_Wiki.md §6.4 rejects VE above 100% rather than 200%; cf. CK0189 and COMLab 0-100%
+RK0088,labs/obdlab/obdlab/schemas/payload.py,106,intake_air_temp_c schema bounds,-40 - 140,°C,schema bounds,,,,RULE,"no wiki link; suspect: OBDLab_KG_Wiki.md §3.1 specifies -40 to 80°C for intake_air_temp_c (cf. CK0186); T-AUD-23c: covered by the T-AUD-23b wide-input-bounds ruling (PARTLY, no fix)"
+RK0089,labs/obdlab/obdlab/schemas/payload.py,109,throttle_pos_pct valid range,0 - 100,%,schema bounds,,,,RULE,no wiki link
+RK0090,labs/obdlab/obdlab/schemas/payload.py,112,default control module voltage,14.0,V,schema field default,,,,RULE,no wiki link
+RK0091,labs/obdlab/obdlab/schemas/payload.py,112,control_module_voltage_v valid range,0 - 18,V,schema bounds,,,,RULE,no wiki link
+RK0172,labs/obdlab/obdlab/config/obd_translation_rules.yaml,9,COLD_OPEN_LOOP_INVALID ECT ceiling,75.0,°C,coolant_temp_c < 75.0,,,,RULE,no wiki link
+RK0174,labs/obdlab/obdlab/config/obd_translation_rules.yaml,16,STABILIZED_IDLE RPM band,650 - 900,rpm,warm idle RPM window,W0116,650 – 900,,MATCH,
+RK0175,labs/obdlab/obdlab/config/obd_translation_rules.yaml,19,STABILIZED_IDLE load ceiling,30.0,%,calculated_engine_load_pct < 30.0,,,,RULE,no wiki link
+RK0176,labs/obdlab/obdlab/config/obd_translation_rules.yaml,25,REGULATORY_HIGH_IDLE RPM band,2200 - 2800,rpm,high-idle RPM window,W0118,2200 – 2800,,MATCH,
+RK0177,labs/obdlab/obdlab/config/obd_translation_rules.yaml,28,REGULATORY_HIGH_IDLE load band,15.0 - 40.0,%,calculated_engine_load_pct band,,,,RULE,no wiki link
+RK0178,labs/obdlab/obdlab/config/obd_translation_rules.yaml,36,STRESS_IDLE edge tolerance,10,%,target RPM +/- 10%,,,,RULE,no wiki link
+RK0179,labs/obdlab/obdlab/config/obd_translation_rules.yaml,39,STRESS_IDLE load band,10.0 - 60.0,%,calculated_engine_load_pct band,,,,RULE,no wiki link
+RK0181,labs/obdlab/obdlab/config/physical_sensor_bounds.json,5,engine_rpm,0,rpm,plausible min,,,,RULE,no wiki link
+RK0182,labs/obdlab/obdlab/config/physical_sensor_bounds.json,6,engine_rpm,8000,rpm,plausible max,,,,RULE,no wiki link
+RK0183,labs/obdlab/obdlab/config/physical_sensor_bounds.json,10,coolant_temp_c,-40.0,°C,plausible min,,,,RULE,no wiki link
+RK0184,labs/obdlab/obdlab/config/physical_sensor_bounds.json,11,coolant_temp_c,140.0,°C,plausible max,,,,RULE,no wiki link
+RK0185,labs/obdlab/obdlab/config/physical_sensor_bounds.json,15,calculated_engine_load_pct,0.0,%,plausible min,,,,RULE,no wiki link
+RK0186,labs/obdlab/obdlab/config/physical_sensor_bounds.json,16,calculated_engine_load_pct,100.0,%,plausible max,,,,RULE,no wiki link
+RK0187,labs/obdlab/obdlab/config/physical_sensor_bounds.json,20,mass_airflow_gps,0.0,g/s,plausible min,,,,RULE,no wiki link
+RK0188,labs/obdlab/obdlab/config/physical_sensor_bounds.json,21,mass_airflow_gps,655.35,g/s,plausible max,,,,RULE,no wiki link
+RK0189,labs/obdlab/obdlab/config/physical_sensor_bounds.json,25,manifold_vacuum_kpa,0.0,kPa,plausible min,,,,RULE,no wiki link
+RK0190,labs/obdlab/obdlab/config/physical_sensor_bounds.json,26,manifold_vacuum_kpa,255.0,kPa,plausible max,,,,RULE,no wiki link
+RK0191,labs/obdlab/obdlab/config/physical_sensor_bounds.json,30,shrtft1,-100.0,%,plausible min,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0192,labs/obdlab/obdlab/config/physical_sensor_bounds.json,31,shrtft1,99.22,%,plausible max,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0193,labs/obdlab/obdlab/config/physical_sensor_bounds.json,33,shrtft1 SAE J1979 nominal range,-100 - 99.22,%,note on OBD nominal vs rail sentinel,,,,RULE,no wiki link
+RK0194,labs/obdlab/obdlab/config/physical_sensor_bounds.json,36,longft1,-100.0,%,plausible min,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0195,labs/obdlab/obdlab/config/physical_sensor_bounds.json,37,longft1,99.22,%,plausible max,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0196,labs/obdlab/obdlab/config/physical_sensor_bounds.json,39,longft1 SAE J1979 nominal range,-100 - 99.22,%,note on OBD nominal vs rail sentinel,,,,RULE,no wiki link
+RK0197,labs/obdlab/obdlab/config/physical_sensor_bounds.json,42,shrtft2,-100.0,%,plausible min,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0198,labs/obdlab/obdlab/config/physical_sensor_bounds.json,43,shrtft2,99.22,%,plausible max,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0200,labs/obdlab/obdlab/config/physical_sensor_bounds.json,48,longft2,-100.0,%,plausible min,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was -127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0201,labs/obdlab/obdlab/config/physical_sensor_bounds.json,49,longft2,99.22,%,plausible max,,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24a (was 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0203,labs/obdlab/obdlab/config/physical_sensor_bounds.json,54,intake_air_temp_c,-40.0,°C,plausible min,,,,RULE,no wiki link
+RK0204,labs/obdlab/obdlab/config/physical_sensor_bounds.json,55,intake_air_temp_c,140.0,°C,plausible max,,,,RULE,no wiki link; suspect: OBDLab_KG_Wiki.md §3.1 specifies 80°C max for intake_air_temp_c; 140.0°C matches coolant max (cf. CK0186)
+RK0205,labs/obdlab/obdlab/config/physical_sensor_bounds.json,59,throttle_pos_pct,0.0,%,plausible min,,,,RULE,no wiki link
+RK0206,labs/obdlab/obdlab/config/physical_sensor_bounds.json,60,throttle_pos_pct,100.0,%,plausible max,,,,RULE,no wiki link
+RK0207,labs/obdlab/obdlab/config/physical_sensor_bounds.json,64,control_module_voltage_v,0.0,V,plausible min,,,,RULE,no wiki link
+RK0208,labs/obdlab/obdlab/config/physical_sensor_bounds.json,65,control_module_voltage_v,18.0,V,plausible max,,,,RULE,no wiki link
