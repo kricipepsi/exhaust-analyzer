@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-38` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | labaudit dnalab wiki register |
+| `T-AUD-40` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | labaudit symptomlab wiki register |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-38` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the DNALab wiki (`labs/dnalab/wiki/*.md`, 10 files) are a claim register, `apps/wired/audit_tasks/labaudit/dnalab_wiki_claims.csv`, and each figure another lab's wiki also states is tie
-  `repo\apps\wired\audit_tasks/T-AUD-38_labaudit_dnalab_wiki_register(2).md`
+**`T-AUD-40` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the SymptomLab wiki (`labs/symptomlab/wiki/*.md`, 5 files) are a claim register, `apps/wired/audit_tasks/labaudit/symptomlab_wiki_claims.csv`, and each figure another lab's wiki also st
+  `repo\apps\wired\audit_tasks/T-AUD-40_labaudit_symptomlab_wiki_register(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-38
+- **2/5** — 1: T-AUD-40
