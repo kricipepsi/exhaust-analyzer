@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-24e` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 15 min | fix no fault gas window |
+| `T-AUD-27` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | codeaudit gaslab code vs wiki |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-24e` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The no-fault rules accept a gas sample as healthy only inside sourced healthy values: NF-001 CO at most the legal idle limit, NF-001 O2 at most a working catalyst's balanced ceiling, NF-002 NOx at mos
-  `repo\apps\wired\audit_tasks/T-AUD-24e_fix_no_fault_gas_window(2).md`
+**`T-AUD-27` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every GASLab code claim in `apps/wired/audit_tasks/codeaudit/crosscheck_gaslab.csv` carries a final verdict against the GASLab wiki register.
+  `repo\apps\wired\audit_tasks/T-AUD-27_codeaudit_gaslab_code_vs_wiki(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-24e
+- **2/5** — 1: T-AUD-27
