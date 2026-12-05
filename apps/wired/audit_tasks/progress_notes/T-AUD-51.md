@@ -250,3 +250,10 @@ CK1330
 - `wiki_value` is the register value, or the closing value when the claim has a `FIX_` status (filled by the script): W1128 (FIX_SOURCED 250–300 °C). No other cited claim has a `FIX_` status.
 - Every MATCH names the wiki quantity and condition and which end or element matches. Every MISMATCH names the difference in one sentence. Every CODE_ONLY lists two grep patterns, plus "on condition" where the first pattern is a fault name run on the `condition` column.
 - No findings.
+
+## Time
+| phase | start | end | minutes | context at end |
+|---|---|---|---|---|
+| first action → finish line (one session, plan: NONE) | 2026-12-05T21:11:59Z | 2026-12-05T21:24:39Z | 12 | ABSENT (no context meter exposed to the session) |
+
+Minutes computed with `date -u` arithmetic (`$(( (e-s)/60 ))` = 12); stop rule 50 min not reached.
