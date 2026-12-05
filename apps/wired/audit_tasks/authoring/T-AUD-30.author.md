@@ -44,4 +44,7 @@ T-AUD-30: rule 186 COMLab code-vs-wiki rows (slice 1 of 7).
 cold read 2026-12-05: skipped, plan-gated (tier 2, new spec, no contradiction grep hit).
 
 ### Correction history ###
-(none)
+- 2026-12-05 correction 1 (review of run 1): gates passed (1117/0, 0/186/CK0002/CK0286), but 2 of 6 sampled MATCH rows
+  matched an equal number on another quantity or condition (CK0259 → CW0444, CK0076 → CW0375). Cause: R3's MATCH
+  bullet did not repeat R2's 'same quantity under the same condition'. Fix: R3 sharpened, R5 re-checks all 90 MATCH
+  rows in place. Lost alternative: Cowork re-rules the 90 inline (context cost) or accepts with a known false-MATCH rate.
