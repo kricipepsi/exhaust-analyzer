@@ -75,6 +75,10 @@ and P6, and step 2 printing `0`, the P2 count, `RK0092`, `RK0129`.
   - `INTERNAL`: an `INTERNAL_PARAMETER` claim (validation bound, design value) with no wiki claim; `note` says what it
     bounds.
   A `suspect:` row is MATCH only if the suspect text is wrong; then `note` says why.
+- **R5** (correction 1, 2026-12-05) The first run's rulings are committed (`fdfaaf4`). Review found RK0093 (extreme
+  cold ambient `< -10` °C) linked to TW0137 (severe ignition timing retard `< -10`): another quantity, so not a
+  MATCH under R3. Re-rule RK0093 by R2-R3, and re-check every other MATCH row against R3 (same quantity and
+  condition, not only the same number). Step 2 still counts against `8605564`.
 - **R4** CSV is UTF-8, `\n` line ends, the header unchanged. Write it with Python's `csv` module, not by hand.
 
 ### First action ###
