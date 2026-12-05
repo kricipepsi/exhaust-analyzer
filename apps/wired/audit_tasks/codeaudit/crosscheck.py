@@ -1,11 +1,13 @@
 """T-AUD-27..46: cross-check code claims against a wiki claim register (Cowork tool).
 
-Draft:  python -I crosscheck.py draft --code claims_gaslab.csv --wiki <wiki claims.csv> [--closing <closing.csv>]
-                                      --out crosscheck_gaslab.csv
-Check:  python -I crosscheck.py check --code claims_gaslab.csv --wiki <wiki claims.csv> --sheet crosscheck_gaslab.csv
+Draft:  python -I crosscheck.py draft --code claims_gaslab.csv --wiki <wiki claims.csv> [<more registers> ...]
+                                      [--closing <closing.csv>] --out crosscheck_gaslab.csv
+Check:  python -I crosscheck.py check --code claims_gaslab.csv --wiki <wiki claims.csv> [...] --sheet crosscheck_gaslab.csv
 
-draft writes one row per domain code claim (class != NON_DOMAIN), in claims order. It follows the claim's same_as
-chain through the wiki register to its root; when a closing register names a claim on the chain, that claim's
+--wiki takes one or more claim registers (the GASLab wiki W, a lab register CW/TW/OW/...); their ids must not
+collide. draft writes one row per domain code claim (class != NON_DOMAIN), in claims order. A code claim whose
+same_as names an earlier code claim takes that claim's link (T-AUD-30). It follows the same_as chain through the
+wiki registers to its root; when a closing register names a claim on the chain, that claim's
 status and closing value replace the wiki value. Verdicts it can decide:
   MATCH     the code value's numbers equal the (closing) wiki value's numbers, or are a subset of them (one element
             of a list, one end of a range; the note says so)
@@ -53,16 +55,14 @@ def chain_root(wid: str, wiki: dict[str, dict[str, str]], closing: dict[str, dic
         seen.append(wid)
         if wid in closing:
             return wid, closing[wid]
-        nxt = wiki[wid].get("same_as", "").split(";")[0].strip()
-        if not nxt.startswith("W"):
-            break
-        wid = nxt
+        wid = wiki[wid].get("same_as", "").split(";")[0].strip()
     return (seen[-1] if seen else ""), None
 
 
 def draft(code: list[dict[str, str]], wiki: dict[str, dict[str, str]], closing: dict[str, dict[str, str]]
           ) -> list[dict[str, str]]:
     rows = []
+    by_id = {c["claim_id"]: c for c in code}
     for c in code:
         if c["class"] == "NON_DOMAIN":
             continue
@@ -70,7 +70,11 @@ def draft(code: list[dict[str, str]], wiki: dict[str, dict[str, str]], closing: 
         row.update(claim_id=c["claim_id"], file=c["file"], line=c["line"], quantity=c["quantity"],
                    code_value=c["value"], unit=c["unit"], condition=c["condition"])
         link = c.get("same_as", "").split(";")[0].strip()
-        if not link.startswith("W"):
+        seen: set[str] = set()
+        while link in by_id and link not in seen:  # an earlier code claim: take its link
+            seen.add(link)
+            link = by_id[link].get("same_as", "").split(";")[0].strip()
+        if link not in wiki:
             sus = c.get("suspect", "").strip()
             row.update(verdict="RULE", note="no wiki link" + (f"; suspect: {sus}" if sus else ""))
             rows.append(row)
@@ -127,14 +131,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=["draft", "check"])
     ap.add_argument("--code", type=Path, required=True)
-    ap.add_argument("--wiki", type=Path, required=True)
+    ap.add_argument("--wiki", type=Path, nargs="+", required=True)
     ap.add_argument("--closing", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--sheet", type=Path)
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     code = read(a.code)
-    wiki = {w["claim_id"]: w for w in read(a.wiki)}
+    wiki: dict[str, dict[str, str]] = {}
+    for p in a.wiki:
+        for w in read(p):
+            if w["claim_id"] in wiki:
+                print(f"ERROR claim_id {w['claim_id']} is in more than one --wiki register")
+                return 1
+            wiki[w["claim_id"]] = w
     if a.mode == "draft":
         if a.out is None:
             ap.error("draft needs --out")
