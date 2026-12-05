@@ -197,192 +197,192 @@ CK0283,labs/comlab/registry/integration_shim.py,958,idle trim (rich),≤ -10.0,%
 CK0284,labs/comlab/registry/integration_shim.py,959,catalyst index ratio,> 0.20,-,C2 catalyst failure,,,,CODE_ONLY,C2 catalyst index ratio > 0.20; grep 'catalyst.*index' and '0\.20' find no wiki claim
 CK0285,labs/comlab/registry/integration_shim.py,959,decel CO,> 0.8,% vol,C2 catalyst failure,,,,CODE_ONLY,C2 decel CO > 0.8 % vol; grep 'decel.*CO' and 'C2' find no wiki claim
 CK0286,labs/comlab/registry/integration_shim.py,972,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scenario state score boost 0.10 when decisive scenario state matches rule
-CK0287,labs/comlab/registry/integration_shim.py,978,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,RULE,no wiki link
-CK0292,labs/comlab/registry/integration_shim.py,1347,HIGH_ASSURANCE / routing confidence floor,0.70,-,winner_score,,,,RULE,"no wiki link; suspect: as CK0056: 09_calibration_confidence.md §CONCEPT_CONF_TIER puts HIGH_ASSURANCE at posterior ≳ 0.80; the cited router line is L78/L2389, not L874; T-AUD-23c: defensible or too small, no fix"
-CK0295,labs/comlab/registry/schema_v2.py,238,rule base_weight default,0.70,-,registry v2 rule schema,,,,RULE,no wiki link
-CK0303,labs/comlab/registry/rules/cam_timing.json,18,rule base_weight,0.8,score,CT-001,,,,RULE,no wiki link
-CK0304,labs/comlab/registry/rules/cam_timing.json,31,NOx,< 80,ppm,CT-002 VVT_FAILURE (low NOx),,,,RULE,no wiki link
-CK0305,labs/comlab/registry/rules/cam_timing.json,31,NOx,> 800,ppm,"lean_condition, as the CT-002 discriminator",,,,RULE,no wiki link
-CK0306,labs/comlab/registry/rules/cam_timing.json,31,stft,> 2.0,%,"CT-002 VVT_FAILURE, SUGGESTIVE (phaser lag)",,,,RULE,no wiki link
-CK0307,labs/comlab/registry/rules/cam_timing.json,48,stft_b1,≥ 2.0,%,"CT-002 VVT_FAILURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0308,labs/comlab/registry/rules/cam_timing.json,65,rule base_weight,0.8,score,CT-002,,,,RULE,no wiki link
-CK0309,labs/comlab/registry/rules/cam_timing.json,96,nox,< 80.0,ppm,"CT-003 IGNITION_MISFIRE, SUGGESTIVE",,,,RULE,no wiki link
-CK0310,labs/comlab/registry/rules/cam_timing.json,104,stft_b1,≥ 2.0,%,"CT-003 IGNITION_MISFIRE, SUGGESTIVE",,,,RULE,no wiki link
-CK0311,labs/comlab/registry/rules/cam_timing.json,121,rule base_weight,0.75,score,CT-003,,,,RULE,no wiki link
-CK0312,labs/comlab/registry/rules/cam_timing.json,123,rule confidence_ceiling,0.85,score,CT-003,,,,RULE,no wiki link
-CK0313,labs/comlab/registry/rules/cam_timing.json,136,stft_b1,< -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE (advance / knock)",,,,RULE,no wiki link
-CK0314,labs/comlab/registry/rules/cam_timing.json,136,ltft_b1,< -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE (advance / knock)",,,,RULE,no wiki link
-CK0315,labs/comlab/registry/rules/cam_timing.json,136,v1 GAS_ONLY confidence,0.55,score,v1 ERR-CT-004,,,,RULE,no wiki link
-CK0316,labs/comlab/registry/rules/cam_timing.json,148,stft_b1,≤ -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0317,labs/comlab/registry/rules/cam_timing.json,156,ltft_b1,≤ -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0318,labs/comlab/registry/rules/cam_timing.json,173,rule base_weight,0.75,score,CT-004,,,,RULE,no wiki link
-CK0319,labs/comlab/registry/rules/cam_timing.json,175,rule confidence_ceiling,0.85,score,CT-004,,,,RULE,no wiki link
-CK0320,labs/comlab/registry/rules/cam_timing.json,188,VVT_HISTORY DTC range,P0010-P0023,DTC,CT-005 gate,,,,RULE,"no wiki link; suspect: three rule descriptions give three VVT_HISTORY ranges (CT-005 P0010-P0023, CT-006 P0011-P0024, MW-006 P0010-P0025); by my knowledge the SAE J2012 camshaft actuator/timing codes run P0010-P0025; T-AUD-23c: defensible or too small, no fix"
-CK0321,labs/comlab/registry/rules/cam_timing.json,188,stft_b1 in_range,-5 – 5,%,"CT-005, SUGGESTIVE (trims near zero)",,,,RULE,no wiki link
-CK0322,labs/comlab/registry/rules/cam_timing.json,188,ltft_b1 in_range,-5 – 5,%,"CT-005, SUGGESTIVE (trims near zero)",,,,RULE,no wiki link
-CK0323,labs/comlab/registry/rules/cam_timing.json,194,stft_b1 in_range lower edge,-5.0,%,"CT-005, SUGGESTIVE",,,,RULE,no wiki link
-CK0324,labs/comlab/registry/rules/cam_timing.json,195,stft_b1 in_range upper edge,5.0,%,"CT-005, SUGGESTIVE",,,,RULE,no wiki link
-CK0325,labs/comlab/registry/rules/cam_timing.json,203,ltft_b1 in_range lower edge,-5.0,%,"CT-005, SUGGESTIVE",,,,RULE,no wiki link
-CK0326,labs/comlab/registry/rules/cam_timing.json,204,ltft_b1 in_range upper edge,5.0,%,"CT-005, SUGGESTIVE",,,,RULE,no wiki link
-CK0327,labs/comlab/registry/rules/cam_timing.json,235,rule base_weight,0.7,score,CT-005,,,,RULE,no wiki link
-CK0328,labs/comlab/registry/rules/cam_timing.json,237,rule confidence_ceiling,0.85,score,CT-005,,,,RULE,no wiki link
-CK0329,labs/comlab/registry/rules/cam_timing.json,249,VVT_HISTORY DTC range,P0011-P0024,DTC,CT-006 gate,,,,RULE,"no wiki link; suspect: three rule descriptions give three VVT_HISTORY ranges (CT-005 P0010-P0023, CT-006 P0011-P0024, MW-006 P0010-P0025); by my knowledge the SAE J2012 camshaft actuator/timing codes run P0010-P0025; T-AUD-23c: defensible or too small, no fix"
-CK0330,labs/comlab/registry/rules/cam_timing.json,275,rule base_weight,0.7,score,CT-006,,,,RULE,no wiki link
-CK0331,labs/comlab/registry/rules/cam_timing.json,277,rule confidence_ceiling,0.85,score,CT-006,,,,RULE,no wiki link
-CK0332,labs/comlab/registry/rules/cam_timing.json,312,hc,≥ 180.0,ppm,"CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0333,labs/comlab/registry/rules/cam_timing.json,320,co2,< 13.0,% vol,"CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0334,labs/comlab/registry/rules/cam_timing.json,328,nox,< 80.0,ppm,"CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0335,labs/comlab/registry/rules/cam_timing.json,345,rule base_weight,0.8,score,CT-007,,,,RULE,no wiki link
-CK0336,labs/comlab/registry/rules/cam_timing.json,377,hc in_range lower edge,250.0,ppm,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,RULE,no wiki link
-CK0337,labs/comlab/registry/rules/cam_timing.json,378,hc in_range upper edge,300.0,ppm,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,RULE,no wiki link
-CK0338,labs/comlab/registry/rules/cam_timing.json,386,co2 in_range lower edge,12.5,% vol,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,RULE,no wiki link
-CK0339,labs/comlab/registry/rules/cam_timing.json,387,co2 in_range upper edge,13.0,% vol,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,RULE,no wiki link
-CK0340,labs/comlab/registry/rules/cam_timing.json,395,o2 in_range lower edge,1.5,% vol,"CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,RULE,no wiki link
-CK0341,labs/comlab/registry/rules/cam_timing.json,396,o2 in_range upper edge,2.0,% vol,"CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,RULE,no wiki link
-CK0342,labs/comlab/registry/rules/cam_timing.json,404,nox,< 40.0,ppm,"CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,RULE,no wiki link
-CK0343,labs/comlab/registry/rules/cam_timing.json,428,rule base_weight,0.8,score,CT-008,,,,RULE,no wiki link
-CK0344,labs/comlab/registry/rules/cam_timing.json,452,rule base_weight,0.9,score,CT-009,,,,RULE,no wiki link
-CK0345,labs/comlab/registry/rules/cam_timing.json,465,HC,250-600,ppm,"CAM_TIMING_ADVANCED, idle",W0725,250–600,,RULE,numbers differ from the wiki value
-CK0346,labs/comlab/registry/rules/cam_timing.json,475,rule base_weight,0.9,score,CT-010,,,,RULE,no wiki link
-CK0347,labs/comlab/registry/rules/catalyst_failure.json,20,nox,≥ 250.0,ppm,"CF-001 CATALYST_OVERWHELMED, SUGGESTIVE",,,,RULE,no wiki link
-CK0348,labs/comlab/registry/rules/catalyst_failure.json,28,co2,≤ 14.0,% vol,"CF-001 CATALYST_OVERWHELMED, SUGGESTIVE",,,,RULE,no wiki link
-CK0349,labs/comlab/registry/rules/catalyst_failure.json,45,rule base_weight,0.851,score,CF-001,,,,RULE,no wiki link
-CK0351,labs/comlab/registry/rules/catalyst_failure.json,74,longft1,≥ 10.0,%,"CF-002 NORMAL_OPERATION, SUGGESTIVE",,,,RULE,no wiki link
-CK0352,labs/comlab/registry/rules/catalyst_failure.json,82,hc,< 50.0,ppm,"CF-002 NORMAL_OPERATION, SUGGESTIVE",,,,RULE,no wiki link; suspect: RESOLVED T-AUD-24j
-CK0353,labs/comlab/registry/rules/catalyst_failure.json,99,rule base_weight,0.701,score,CF-002,,,,RULE,no wiki link
-CK0354,labs/comlab/registry/rules/catalyst_failure.json,101,rule confidence_ceiling,0.8,score,CF-002,,,,RULE,no wiki link
-CK0355,labs/comlab/registry/rules/catalyst_failure.json,132,co2,≤ 11.0,% vol,"CF-003 CATALYST_OVERWHELMED, SUGGESTIVE",,,,RULE,no wiki link
-CK0356,labs/comlab/registry/rules/catalyst_failure.json,140,o2,≥ 4.0,% vol,"CF-003 CATALYST_OVERWHELMED, SUGGESTIVE",,,,RULE,no wiki link
-CK0357,labs/comlab/registry/rules/catalyst_failure.json,157,rule base_weight,0.8,score,CF-003,,,,RULE,no wiki link
-CK0358,labs/comlab/registry/rules/catalyst_failure.json,187,co2,≥ 13.0,% vol,"CF-004 CATALYST_NOT_LIGHTING_OFF, SUGGESTIVE",,,,RULE,no wiki link
-CK0359,labs/comlab/registry/rules/catalyst_failure.json,204,rule base_weight,0.7,score,CF-004,,,,RULE,no wiki link
-CK0360,labs/comlab/registry/rules/catalyst_failure.json,206,rule confidence_ceiling,0.8,score,CF-004,,,,RULE,no wiki link
-CK0362,labs/comlab/registry/rules/catalyst_failure.json,236,nox,≥ 150.0,ppm,"CF-005, SUGGESTIVE",,,,RULE,no wiki link
-CK0363,labs/comlab/registry/rules/catalyst_failure.json,253,rule base_weight,0.6,score,CF-005,,,,RULE,no wiki link
-CK0364,labs/comlab/registry/rules/catalyst_failure.json,255,rule confidence_ceiling,0.75,score,CF-005,,,,RULE,no wiki link
-CK0365,labs/comlab/registry/rules/catalyst_failure.json,282,obd_lambda,≤ 0.1,-,"CF-006 CATALYST_OVERWHELMED, SUGGESTIVE",,,,RULE,no wiki link
-CK0366,labs/comlab/registry/rules/catalyst_failure.json,299,rule base_weight,0.75,score,CF-006,,,,RULE,no wiki link
-CK0367,labs/comlab/registry/rules/catalyst_failure.json,329,hc,≥ 150.0,ppm,"CF-007, SUGGESTIVE",,,,RULE,no wiki link
-CK0368,labs/comlab/registry/rules/catalyst_failure.json,346,rule base_weight,0.6,score,CF-007,,,,RULE,no wiki link
-CK0369,labs/comlab/registry/rules/catalyst_failure.json,348,rule confidence_ceiling,0.75,score,CF-007,,,,RULE,no wiki link
-CK0370,labs/comlab/registry/rules/charging_system.json,22,rule base_weight,0.75,score,CS-001,,,,RULE,no wiki link
-CK0371,labs/comlab/registry/rules/charging_system.json,24,rule confidence_ceiling,0.85,score,CS-001,,,,RULE,no wiki link
-CK0374,labs/comlab/registry/rules/charging_system.json,64,rule base_weight,0.7,score,CS-002,,,,RULE,no wiki link
-CK0375,labs/comlab/registry/rules/charging_system.json,66,rule confidence_ceiling,0.75,score,CS-002,,,,RULE,no wiki link
-CK0377,labs/comlab/registry/rules/ecu_fault.json,14,lambda_perception_delta,> 0.02,-,"EF-001, DEFINITIVE",,,,RULE,no wiki link
-CK0378,labs/comlab/registry/rules/ecu_fault.json,22,longft1,≥ 14.0,%,"EF-001, GATING",,,,RULE,no wiki link
-CK0379,labs/comlab/registry/rules/ecu_fault.json,30,shrtft1,≥ 20.0,%,"EF-001, GATING",,,,RULE,no wiki link
-CK0380,labs/comlab/registry/rules/ecu_fault.json,46,rule base_weight,0.8,score,EF-001,,,,RULE,no wiki link
-CK0381,labs/comlab/registry/rules/ecu_fault.json,48,rule confidence_ceiling,0.9,score,EF-001,,,,RULE,no wiki link
-CK0382,labs/comlab/registry/rules/ecu_fault.json,74,lambda_perception_delta,< -0.02,-,"EF-002, DEFINITIVE",,,,RULE,no wiki link
-CK0383,labs/comlab/registry/rules/ecu_fault.json,82,longft1,≤ -10.0,%,"EF-002, GATING",,,,RULE,no wiki link
-CK0384,labs/comlab/registry/rules/ecu_fault.json,90,shrtft1,≤ -15.0,%,"EF-002, GATING",,,,RULE,no wiki link
-CK0385,labs/comlab/registry/rules/ecu_fault.json,106,rule base_weight,0.8,score,EF-002,,,,RULE,no wiki link
-CK0386,labs/comlab/registry/rules/ecu_fault.json,108,rule confidence_ceiling,0.9,score,EF-002,,,,RULE,no wiki link
-CK0387,labs/comlab/registry/rules/ecu_fault.json,129,lambda_perception_delta,> 0.03,-,"EF-003, DEFINITIVE",,,,RULE,no wiki link
-CK0388,labs/comlab/registry/rules/ecu_fault.json,137,lambda_perception_delta,< -0.03,-,"EF-003, DEFINITIVE",,,,RULE,no wiki link
-CK0389,labs/comlab/registry/rules/ecu_fault.json,145,longft1 in_range lower edge,-5.0,%,"EF-003, GATING",,,,RULE,no wiki link
-CK0390,labs/comlab/registry/rules/ecu_fault.json,146,longft1 in_range upper edge,5.0,%,"EF-003, GATING",,,,RULE,no wiki link
-CK0391,labs/comlab/registry/rules/ecu_fault.json,154,shrtft1 in_range lower edge,-5.0,%,"EF-003, GATING",,,,RULE,no wiki link
-CK0392,labs/comlab/registry/rules/ecu_fault.json,155,shrtft1 in_range upper edge,5.0,%,"EF-003, GATING",,,,RULE,no wiki link
-CK0393,labs/comlab/registry/rules/ecu_fault.json,177,rule base_weight,0.75,score,EF-003,,,,RULE,no wiki link
-CK0394,labs/comlab/registry/rules/ecu_fault.json,179,rule confidence_ceiling,0.85,score,EF-003,,,,RULE,no wiki link
-CK0395,labs/comlab/registry/rules/ecu_fault.json,208,ECU internal DTC range,P0600-P0699,DTC,EF-004 ECU_INTERNAL_HISTORY gate,,,,RULE,no wiki link
-CK0396,labs/comlab/registry/rules/ecu_fault.json,227,rule base_weight,0.85,score,EF-004,,,,RULE,no wiki link
-CK0397,labs/comlab/registry/rules/ecu_fault.json,242,triangle valid band CO+CO2+O2,14 – 16,% vol,EF-005 SAMPLE_INVALID gate (outside = unphysical),,,,RULE,"no wiki link; suspect: GAS_VOCABULARY §10.6 calls only < 14 and ≥ 18 sample-invalid; 16–18 is EXTERNAL_O2_SUSPECT (W1327), not unphysical; T-AUD-23c: defensible or too small, no fix"
-CK0398,labs/comlab/registry/rules/ecu_fault.json,263,rule base_weight,0.7,score,EF-005,,,,RULE,no wiki link
-CK0399,labs/comlab/registry/rules/ecu_fault.json,265,rule confidence_ceiling,0.8,score,EF-005,,,,RULE,no wiki link
-CK0401,labs/comlab/registry/rules/exhaust_leak.json,20,longft1,≥ 8.0,%,"EL-001 EXHAUST_AIR_LEAK, SUGGESTIVE",,,,RULE,no wiki link
-CK0402,labs/comlab/registry/rules/exhaust_leak.json,37,rule base_weight,0.851,score,EL-001,,,,RULE,no wiki link
-CK0403,labs/comlab/registry/rules/exhaust_leak.json,65,o2_downstream,< 0.45,V,"EL-002 EXHAUST_AIR_LEAK, SUGGESTIVE",,,,RULE,"no wiki link; suspect: RESOLVED T-COMA-32 (was ≥ 0.45, the rich side; now lt 0.45 = lean, OBD_VOCABULARY §12.1); the description says the downstream O2 reads lean (excess oxygen); a narrowband reading ≥ 0.45 V is the rich side of the ~0.45 V stoichiometric centre (OBD_VOCABULARY §12.1)"
-CK0404,labs/comlab/registry/rules/exhaust_leak.json,82,rule base_weight,0.75,score,EL-002,,,,RULE,no wiki link
-CK0405,labs/comlab/registry/rules/exhaust_leak.json,84,rule confidence_ceiling,0.85,score,EL-002,,,,RULE,no wiki link
-CK0406,labs/comlab/registry/rules/exhaust_leak.json,109,hc,≥ 200.0,ppm,"EL-003 EXHAUST_AIR_LEAK, SUGGESTIVE",,,,RULE,no wiki link
-CK0407,labs/comlab/registry/rules/exhaust_leak.json,117,o2,≥ 3.0,% vol,"EL-003 EXHAUST_AIR_LEAK, SUGGESTIVE",,,,RULE,no wiki link
-CK0408,labs/comlab/registry/rules/exhaust_leak.json,123,rule base_weight,0.65,score,EL-003,,,,RULE,no wiki link
-CK0409,labs/comlab/registry/rules/exhaust_leak.json,125,rule confidence_ceiling,0.8,score,EL-003,,,,RULE,no wiki link
-CK0410,labs/comlab/registry/rules/ignition_fault.json,20,shrtft1,≥ 5.0,%,"IF-001 IGNITION_MISFIRE, SUGGESTIVE",,,,RULE,no wiki link
-CK0411,labs/comlab/registry/rules/ignition_fault.json,43,rule base_weight,0.85,score,IF-001,,,,RULE,no wiki link
-CK0412,labs/comlab/registry/rules/ignition_fault.json,57,knock-sensor DTC range,P0324–P0334,DTC,IF-002 gate,,,,RULE,no wiki link
-CK0413,labs/comlab/registry/rules/ignition_fault.json,57,rule base_weight,0.86,score,IF-002,,,,RULE,no wiki link
-CK0414,labs/comlab/registry/rules/ignition_fault.json,57,IF-002 raw score,1.01,score,POA_SIGNATURE cases (0.86 + 0.10 + 0.05),,,,RULE,no wiki link
-CK0415,labs/comlab/registry/rules/ignition_fault.json,57,score ceiling,1.0,-,rule score clamp,,,,RULE,no wiki link
-CK0416,labs/comlab/registry/rules/ignition_fault.json,57,DEFINITIVE evidence bonus,0.10,score,rule score,,,,RULE,no wiki link
-CK0417,labs/comlab/registry/rules/ignition_fault.json,57,SUGGESTIVE evidence bonus,0.05,score,rule score,,,,RULE,no wiki link
-CK0418,labs/comlab/registry/rules/ignition_fault.json,57,IF-002 score,0.91,score,SAMPLE_INVALID / chemistry-None cases (0.86 + 0.05),,,,RULE,no wiki link
-CK0419,labs/comlab/registry/rules/ignition_fault.json,57,CF-001 score,0.90,score,IF-002 consumer cases,,,,RULE,no wiki link
-CK0420,labs/comlab/registry/rules/ignition_fault.json,69,hc,≥ 200.0,ppm,"IF-002 POA_SIGNATURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0421,labs/comlab/registry/rules/ignition_fault.json,95,rule base_weight,0.86,score,IF-002,,,,RULE,no wiki link
-CK0422,labs/comlab/registry/rules/ignition_fault.json,110,rule base_weight,0.42,score,IF-003,,,,RULE,no wiki link
-CK0423,labs/comlab/registry/rules/ignition_fault.json,110,IF-003 score,0.57,score,POA_SIGNATURE cases (0.42 + 0.10 + 0.05),,,,RULE,no wiki link
-CK0424,labs/comlab/registry/rules/ignition_fault.json,110,DEFINITIVE evidence bonus,0.10,score,rule score,,,,RULE,no wiki link
-CK0425,labs/comlab/registry/rules/ignition_fault.json,110,SUGGESTIVE evidence bonus,0.05,score,rule score,,,,RULE,no wiki link
-CK0426,labs/comlab/registry/rules/ignition_fault.json,110,CF-001 score,0.90,score,case_036 current winner,,,,RULE,no wiki link
-CK0427,labs/comlab/registry/rules/ignition_fault.json,110,IF-003 base_weight cannibalisation limit,> 0.75,score,IF-003 on POA_SIGNATURE cases,,,,RULE,no wiki link
-CK0428,labs/comlab/registry/rules/ignition_fault.json,122,hc,≥ 200.0,ppm,"IF-003 POA_SIGNATURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0429,labs/comlab/registry/rules/ignition_fault.json,129,rule base_weight,0.42,score,IF-003,,,,RULE,no wiki link
-CK0430,labs/comlab/registry/rules/ignition_fault.json,131,rule confidence_ceiling,0.60,score,IF-003,,,,RULE,no wiki link
-CK0431,labs/comlab/registry/rules/ignition_fault.json,153,rule base_weight,0.9,score,IF-004,,,,RULE,no wiki link
-CK0432,labs/comlab/registry/rules/invalid_input.json,8,CO2 ceiling,~16,% vol,gasoline stoichiometric combustion,,,,RULE,no wiki link; suspect: the wiki gives the petrol CO2 ceiling as ~15.5 % (W0194); my knowledge is about 15.5 % dry for petrol
-CK0433,labs/comlab/registry/rules/invalid_input.json,14,co2,> 16.0,% vol,"II-001, GATING",,,,RULE,no wiki link
-CK0434,labs/comlab/registry/rules/invalid_input.json,21,rule base_weight,0.95,score,II-001,,,,RULE,no wiki link
-CK0435,labs/comlab/registry/rules/invalid_input.json,23,rule confidence_ceiling,0.95,score,II-001,,,,RULE,no wiki link
-CK0436,labs/comlab/registry/rules/invalid_input.json,43,o2,> 18.0,% vol,"II-002, GATING",,,,RULE,no wiki link
-CK0437,labs/comlab/registry/rules/invalid_input.json,51,co2,< 5.0,% vol,"II-002, GATING",,,,RULE,no wiki link
-CK0438,labs/comlab/registry/rules/invalid_input.json,58,rule base_weight,0.95,score,II-002,,,,RULE,no wiki link
-CK0439,labs/comlab/registry/rules/invalid_input.json,60,rule confidence_ceiling,0.95,score,II-002,,,,RULE,no wiki link
-CK0440,labs/comlab/registry/rules/lean_condition.json,8,lambda_chem (Brettschneider),≥ 1.05,-,LC-001 classic lean condition,,,,RULE,no wiki link; suspect: the wiki gives LEAN_MIXTURE as λ > 1.05 (W0416); 1.03 – 1.07 is the vocabulary's BORDERLINE_LEAN band (W1242); T-AUD-23c: fix row T-AUD-24i; RESOLVED T-AUD-24i
-CK0441,labs/comlab/registry/rules/lean_condition.json,20,longft1,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0442,labs/comlab/registry/rules/lean_condition.json,28,shrtft1,≥ 5.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0443,labs/comlab/registry/rules/lean_condition.json,45,rule base_weight,0.85,score,LC-001,,,,RULE,no wiki link
-CK0444,labs/comlab/registry/rules/lean_condition.json,82,longft1,≥ 3.0,%,"LC-002 LEAN_MIXTURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0445,labs/comlab/registry/rules/lean_condition.json,90,map_kpa,> 50.0,kPa,"LC-002 LEAN_MIXTURE, SUGGESTIVE",,,,RULE,no wiki link; suspect: RESOLVED T-AUD-24j
-CK0446,labs/comlab/registry/rules/lean_condition.json,96,rule base_weight,0.91,score,LC-002,,,,RULE,no wiki link
-CK0447,labs/comlab/registry/rules/lean_condition.json,123,maf,< 3.5,g/s,"LC-003 LEAN_MIXTURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0448,labs/comlab/registry/rules/lean_condition.json,131,longft1,≥ 8.0,%,"LC-003 LEAN_MIXTURE, SUGGESTIVE",,,,RULE,no wiki link
-CK0449,labs/comlab/registry/rules/lean_condition.json,148,rule base_weight,0.75,score,LC-003,,,,RULE,no wiki link
-CK0450,labs/comlab/registry/rules/lean_condition.json,174,rule base_weight,0.9,score,LC-004,,,,RULE,no wiki link
-CK0451,labs/comlab/registry/rules/lean_condition.json,197,rule base_weight,0.9,score,LC-005,,,,RULE,no wiki link
-CK0452,labs/comlab/registry/rules/mechanical_wear.json,8,shrtft1 in_range (removed),-10 – 10,%,v1 ERR-MW-003,,,,RULE,no wiki link
-CK0453,labs/comlab/registry/rules/mechanical_wear.json,8,hc,> 200,ppm,"MW-001 WORN_PISTON_RINGS, DEFINITIVE",,,,RULE,no wiki link
-CK0454,labs/comlab/registry/rules/mechanical_wear.json,8,hc,> 200,ppm,"misfire, SUGGESTIVE",,,,RULE,no wiki link
-CK0455,labs/comlab/registry/rules/mechanical_wear.json,20,hc,≥ 200.0,ppm,"MW-001 WORN_PISTON_RINGS, DEFINITIVE",,,,RULE,no wiki link
-CK0456,labs/comlab/registry/rules/mechanical_wear.json,28,co2,< 13.0,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",,,,RULE,no wiki link
-CK0457,labs/comlab/registry/rules/mechanical_wear.json,36,o2,≥ 1.5,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",,,,RULE,no wiki link
-CK0458,labs/comlab/registry/rules/mechanical_wear.json,43,rule base_weight,0.8,score,MW-001,,,,RULE,no wiki link
-CK0459,labs/comlab/registry/rules/mechanical_wear.json,58,v1 GAS_ONLY confidence,0.70,score,v1 ERR-MW-004,,,,RULE,no wiki link
-CK0460,labs/comlab/registry/rules/mechanical_wear.json,70,hc,≥ 200.0,ppm,"MW-002 WORN_VALVE_SEALS, DEFINITIVE",,,,RULE,no wiki link
-CK0461,labs/comlab/registry/rules/mechanical_wear.json,78,co2,< 13.0,% vol,"MW-002 WORN_VALVE_SEALS, SUGGESTIVE",,,,RULE,no wiki link
-CK0462,labs/comlab/registry/rules/mechanical_wear.json,85,rule base_weight,0.85,score,MW-002,,,,RULE,no wiki link
-CK0463,labs/comlab/registry/rules/mechanical_wear.json,87,rule confidence_ceiling,0.95,score,MW-002,,,,RULE,no wiki link
-CK0464,labs/comlab/registry/rules/mechanical_wear.json,98,ect_c,> 95.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",,,,RULE,no wiki link
-CK0465,labs/comlab/registry/rules/mechanical_wear.json,98,ect_c,> 90.0,°C,v1 ERR-MW-002,,,,RULE,no wiki link
-CK0466,labs/comlab/registry/rules/mechanical_wear.json,110,ect_c,> 95.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",,,,RULE,no wiki link
-CK0467,labs/comlab/registry/rules/mechanical_wear.json,117,rule base_weight,0.9,score,MW-003,,,,RULE,no wiki link
-CK0468,labs/comlab/registry/rules/mechanical_wear.json,133,CO2,< 12,% vol,MW-004 WORN_ENGINE,,,,RULE,no wiki link
-CK0469,labs/comlab/registry/rules/mechanical_wear.json,133,map_kpa,< 30.0,kPa,"MW-004 WORN_ENGINE, SUGGESTIVE (idle)",,,,RULE,"no wiki link; suspect: RESOLVED T-COMA-32 (map_kpa < 30.0 row removed; weak-vacuum MAP floor unverified); low compression gives weak manifold vacuum, that is a higher absolute MAP; a MAP below 30 kPa is strong vacuum"
-CK0471,labs/comlab/registry/rules/mechanical_wear.json,148,rule base_weight,0.8,score,MW-004,,,,RULE,no wiki link
-CK0472,labs/comlab/registry/rules/mechanical_wear.json,162,rpm,> 400,rpm,"MW-005 running-engine gate, GATING",,,,RULE,no wiki link; suspect: RESOLVED T-AUD-24o
-CK0473,labs/comlab/registry/rules/mechanical_wear.json,174,rpm,> 400,rpm,"MW-005 INCOMPLETE_COMBUSTION, GATING",,,,RULE,no wiki link; suspect: RESOLVED T-AUD-24o
-CK0474,labs/comlab/registry/rules/mechanical_wear.json,182,co2,< 13.0,% vol,"MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,RULE,no wiki link
-CK0475,labs/comlab/registry/rules/mechanical_wear.json,190,o2,≥ 1.5,% vol,"MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,RULE,no wiki link
-CK0476,labs/comlab/registry/rules/mechanical_wear.json,198,hc,≥ 200.0,ppm,"MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,RULE,no wiki link
-CK0477,labs/comlab/registry/rules/mechanical_wear.json,205,rule base_weight,0.75,score,MW-005,,,,RULE,no wiki link
-CK0478,labs/comlab/registry/rules/mechanical_wear.json,207,rule confidence_ceiling,0.85,score,MW-005,,,,RULE,no wiki link
-CK0479,labs/comlab/registry/rules/mechanical_wear.json,220,VVT_HISTORY DTC range,P0010-P0025,DTC,MW-006 none_present gate,,,,RULE,no wiki link
-CK0480,labs/comlab/registry/rules/mechanical_wear.json,254,rule base_weight,0.7,score,MW-006,,,,RULE,no wiki link
-CK0481,labs/comlab/registry/rules/mechanical_wear.json,256,rule confidence_ceiling,0.85,score,MW-006,,,,RULE,no wiki link
-CK0482,labs/comlab/registry/rules/mechanical_wear.json,269,misfire DTC range,P0300-P0312,DTC,"MW-007 none_present gate, DEFINITIVE",,,,RULE,"no wiki link; suspect: RESOLVED T-AUD-24c (was P0300-P0304; SAE J2012 cylinder misfire P0301-P0312, T-AUD-23a verdict CK0482)"
-CK0483,labs/comlab/registry/rules/mechanical_wear.json,269,hc,> 200,ppm,"MW-007 IGNITION_MISFIRE, DEFINITIVE",,,,RULE,no wiki link
-CK0484,labs/comlab/registry/rules/mechanical_wear.json,269,o2,< 4.0,% vol,"MW-007 IGNITION_MISFIRE, GATING",,,,RULE,no wiki link
-CK0485,labs/comlab/registry/rules/mechanical_wear.json,281,hc,≥ 200.0,ppm,"MW-007 IGNITION_MISFIRE, DEFINITIVE",,,,RULE,no wiki link
-CK0486,labs/comlab/registry/rules/mechanical_wear.json,289,co2,< 13.0,% vol,"MW-007 IGNITION_MISFIRE, SUGGESTIVE",,,,RULE,no wiki link
-CK0487,labs/comlab/registry/rules/mechanical_wear.json,297,nox,< 80.0,ppm,"MW-007 IGNITION_MISFIRE, SUGGESTIVE",,,,RULE,no wiki link
-CK0488,labs/comlab/registry/rules/mechanical_wear.json,305,o2,< 4.0,% vol,"MW-007 IGNITION_MISFIRE, GATING",,,,RULE,no wiki link
-CK0489,labs/comlab/registry/rules/mechanical_wear.json,333,rule base_weight,0.8,score,MW-007,,,,RULE,no wiki link
-CK0491,labs/comlab/registry/rules/mechanical_wear.json,359,hc,≥ 500.0,ppm,"MW-008 POA_SIGNATURE, DEFINITIVE",,,,RULE,no wiki link
-CK0493,labs/comlab/registry/rules/mechanical_wear.json,367,high_idle_hc,< 250.0,ppm,"MW-008 POA_SIGNATURE, GATING",,,,RULE,no wiki link
-CK0495,labs/comlab/registry/rules/mechanical_wear.json,375,lambda_chem,< 0.94,-,"MW-008 POA_SIGNATURE, SUGGESTIVE",,,,RULE,no wiki link
+CK0287,labs/comlab/registry/integration_shim.py,978,scenario state score boost,0.10,-,decisive scenario state matches the rule,,,,INTERNAL,internal scoring parameter scenario state score boost (0.10) for decisive scenario state matches the rule in integration_shim.py
+CK0292,labs/comlab/registry/integration_shim.py,1347,HIGH_ASSURANCE / routing confidence floor,0.70,-,winner_score,CW0375,≳ 0.80,,MISMATCH,wiki CW0375 puts HIGH_ASSURANCE posterior floor at ≳ 0.80; code HIGH_ASSURANCE threshold in integration_shim.py is 0.70
+CK0295,labs/comlab/registry/schema_v2.py,238,rule base_weight default,0.70,-,registry v2 rule schema,,,,INTERNAL,internal scoring parameter rule base_weight default (0.70) for registry v2 rule schema in schema_v2.py
+CK0303,labs/comlab/registry/rules/cam_timing.json,18,rule base_weight,0.8,score,CT-001,,,,INTERNAL,bounds base_weight (0.8) for CT-001 in cam_timing.json
+CK0304,labs/comlab/registry/rules/cam_timing.json,31,NOx,< 80,ppm,CT-002 VVT_FAILURE (low NOx),,,,CODE_ONLY,"no wiki claim for NOx (< 80 ppm, CT-002 VVT_FAILURE (low NOx)); grep: 'VVT_FAILURE', 'NOx.*80'"
+CK0305,labs/comlab/registry/rules/cam_timing.json,31,NOx,> 800,ppm,"lean_condition, as the CT-002 discriminator",,,,CODE_ONLY,"no wiki claim for NOx (> 800 ppm, lean_condition, as the CT-002 discriminator); grep: 'lean_condition', 'NOx.*800'"
+CK0306,labs/comlab/registry/rules/cam_timing.json,31,stft,> 2.0,%,"CT-002 VVT_FAILURE, SUGGESTIVE (phaser lag)",,,,CODE_ONLY,"no wiki claim for stft (> 2.0 %, CT-002 VVT_FAILURE, SUGGESTIVE (phaser lag)); grep: 'VVT_FAILURE', 'stft.*2.0'"
+CK0307,labs/comlab/registry/rules/cam_timing.json,48,stft_b1,≥ 2.0,%,"CT-002 VVT_FAILURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for stft_b1 (≥ 2.0 %, CT-002 VVT_FAILURE, SUGGESTIVE); grep: 'VVT_FAILURE', 'stft_b1.*2.0'"
+CK0308,labs/comlab/registry/rules/cam_timing.json,65,rule base_weight,0.8,score,CT-002,,,,INTERNAL,bounds base_weight (0.8) for CT-002 in cam_timing.json
+CK0309,labs/comlab/registry/rules/cam_timing.json,96,nox,< 80.0,ppm,"CT-003 IGNITION_MISFIRE, SUGGESTIVE",W0420,< 50,,MISMATCH,"Code requires NOx < 80.0 ppm for CT-003 IGNITION_MISFIRE, whereas W0420 states NOx < 50 ppm."
+CK0310,labs/comlab/registry/rules/cam_timing.json,104,stft_b1,≥ 2.0,%,"CT-003 IGNITION_MISFIRE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for stft_b1 (≥ 2.0 %, CT-003 IGNITION_MISFIRE, SUGGESTIVE); grep: 'IGNITION_MISFIRE', 'stft_b1.*2.0'"
+CK0311,labs/comlab/registry/rules/cam_timing.json,121,rule base_weight,0.75,score,CT-003,,,,INTERNAL,bounds base_weight (0.75) for CT-003 in cam_timing.json
+CK0312,labs/comlab/registry/rules/cam_timing.json,123,rule confidence_ceiling,0.85,score,CT-003,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule CT-003 in cam_timing.json
+CK0313,labs/comlab/registry/rules/cam_timing.json,136,stft_b1,< -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE (advance / knock)",,,,CODE_ONLY,"no wiki claim for stft_b1 (< -5.0 %, CT-004 VVT_FAILURE, SUGGESTIVE (advance / knock)); grep: 'VVT_FAILURE', 'stft_b1.*-5.0'"
+CK0314,labs/comlab/registry/rules/cam_timing.json,136,ltft_b1,< -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE (advance / knock)",,,,CODE_ONLY,"no wiki claim for ltft_b1 (< -5.0 %, CT-004 VVT_FAILURE, SUGGESTIVE (advance / knock)); grep: 'VVT_FAILURE', 'ltft_b1.*-5.0'"
+CK0315,labs/comlab/registry/rules/cam_timing.json,136,v1 GAS_ONLY confidence,0.55,score,v1 ERR-CT-004,,,,INTERNAL,internal scoring parameter v1 GAS_ONLY confidence (0.55) for v1 ERR-CT-004 in cam_timing.json
+CK0316,labs/comlab/registry/rules/cam_timing.json,148,stft_b1,≤ -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for stft_b1 (≤ -5.0 %, CT-004 VVT_FAILURE, SUGGESTIVE); grep: 'VVT_FAILURE', 'stft_b1.*-5.0'"
+CK0317,labs/comlab/registry/rules/cam_timing.json,156,ltft_b1,≤ -5.0,%,"CT-004 VVT_FAILURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for ltft_b1 (≤ -5.0 %, CT-004 VVT_FAILURE, SUGGESTIVE); grep: 'VVT_FAILURE', 'ltft_b1.*-5.0'"
+CK0318,labs/comlab/registry/rules/cam_timing.json,173,rule base_weight,0.75,score,CT-004,,,,INTERNAL,bounds base_weight (0.75) for CT-004 in cam_timing.json
+CK0319,labs/comlab/registry/rules/cam_timing.json,175,rule confidence_ceiling,0.85,score,CT-004,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule CT-004 in cam_timing.json
+CK0320,labs/comlab/registry/rules/cam_timing.json,188,VVT_HISTORY DTC range,P0010-P0023,DTC,CT-005 gate,,,,CODE_ONLY,"no wiki claim for VVT_HISTORY DTC range (P0010-P0023 DTC, CT-005 gate); grep: 'CT-005', 'VVT_HISTORY.*P0010-P0023'"
+CK0321,labs/comlab/registry/rules/cam_timing.json,188,stft_b1 in_range,-5 – 5,%,"CT-005, SUGGESTIVE (trims near zero)",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); CT-005 stft_b1 near-zero band -5 to 5 % matches wiki ±0–5 %"
+CK0322,labs/comlab/registry/rules/cam_timing.json,188,ltft_b1 in_range,-5 – 5,%,"CT-005, SUGGESTIVE (trims near zero)",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); CT-005 ltft_b1 near-zero band -5 to 5 % matches wiki ±0–5 %"
+CK0323,labs/comlab/registry/rules/cam_timing.json,194,stft_b1 in_range lower edge,-5.0,%,"CT-005, SUGGESTIVE",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); CT-005 stft_b1 lower edge -5.0 % is lower end of wiki ±0–5 %"
+CK0324,labs/comlab/registry/rules/cam_timing.json,195,stft_b1 in_range upper edge,5.0,%,"CT-005, SUGGESTIVE",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); CT-005 stft_b1 upper edge 5.0 % is upper end of wiki ±0–5 %"
+CK0325,labs/comlab/registry/rules/cam_timing.json,203,ltft_b1 in_range lower edge,-5.0,%,"CT-005, SUGGESTIVE",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); CT-005 ltft_b1 lower edge -5.0 % is lower end of wiki ±0–5 %"
+CK0326,labs/comlab/registry/rules/cam_timing.json,204,ltft_b1 in_range upper edge,5.0,%,"CT-005, SUGGESTIVE",CW0086,±0–5,,MATCH,"fuel trim within authority band (closed-loop, healthy); CT-005 ltft_b1 upper edge 5.0 % is upper end of wiki ±0–5 %"
+CK0327,labs/comlab/registry/rules/cam_timing.json,235,rule base_weight,0.7,score,CT-005,,,,INTERNAL,bounds base_weight (0.7) for CT-005 in cam_timing.json
+CK0328,labs/comlab/registry/rules/cam_timing.json,237,rule confidence_ceiling,0.85,score,CT-005,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule CT-005 in cam_timing.json
+CK0329,labs/comlab/registry/rules/cam_timing.json,249,VVT_HISTORY DTC range,P0011-P0024,DTC,CT-006 gate,,,,CODE_ONLY,"no wiki claim for VVT_HISTORY DTC range (P0011-P0024 DTC, CT-006 gate); grep: 'CT-006', 'VVT_HISTORY.*P0011-P0024'"
+CK0330,labs/comlab/registry/rules/cam_timing.json,275,rule base_weight,0.7,score,CT-006,,,,INTERNAL,bounds base_weight (0.7) for CT-006 in cam_timing.json
+CK0331,labs/comlab/registry/rules/cam_timing.json,277,rule confidence_ceiling,0.85,score,CT-006,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule CT-006 in cam_timing.json
+CK0332,labs/comlab/registry/rules/cam_timing.json,312,hc,≥ 180.0,ppm,"CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for hc (≥ 180.0 ppm, CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'hc.*180.0'"
+CK0333,labs/comlab/registry/rules/cam_timing.json,320,co2,< 13.0,% vol,"CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for co2 (< 13.0 % vol, CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'co2.*13.0'"
+CK0334,labs/comlab/registry/rules/cam_timing.json,328,nox,< 80.0,ppm,"CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for nox (< 80.0 ppm, CT-007 INCOMPLETE_COMBUSTION/SAMPLE_INVALID/VVT_FAILURE, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'nox.*80.0'"
+CK0335,labs/comlab/registry/rules/cam_timing.json,345,rule base_weight,0.8,score,CT-007,,,,INTERNAL,bounds base_weight (0.8) for CT-007 in cam_timing.json
+CK0336,labs/comlab/registry/rules/cam_timing.json,377,hc in_range lower edge,250.0,ppm,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for hc in_range lower edge (250.0 ppm, CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE); grep: 'INCOMPLETE_COMBUSTION', 'hc.*250.0'"
+CK0337,labs/comlab/registry/rules/cam_timing.json,378,hc in_range upper edge,300.0,ppm,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for hc in_range upper edge (300.0 ppm, CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE); grep: 'INCOMPLETE_COMBUSTION', 'hc.*300.0'"
+CK0338,labs/comlab/registry/rules/cam_timing.json,386,co2 in_range lower edge,12.5,% vol,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for co2 in_range lower edge (12.5 % vol, CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE); grep: 'INCOMPLETE_COMBUSTION', 'co2.*12.5'"
+CK0339,labs/comlab/registry/rules/cam_timing.json,387,co2 in_range upper edge,13.0,% vol,"CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for co2 in_range upper edge (13.0 % vol, CT-008 INCOMPLETE_COMBUSTION, DEFINITIVE); grep: 'INCOMPLETE_COMBUSTION', 'co2.*13.0'"
+CK0340,labs/comlab/registry/rules/cam_timing.json,395,o2 in_range lower edge,1.5,% vol,"CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for o2 in_range lower edge (1.5 % vol, CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'o2.*1.5'"
+CK0341,labs/comlab/registry/rules/cam_timing.json,396,o2 in_range upper edge,2.0,% vol,"CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for o2 in_range upper edge (2.0 % vol, CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'o2.*2.0'"
+CK0342,labs/comlab/registry/rules/cam_timing.json,404,nox,< 40.0,ppm,"CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for nox (< 40.0 ppm, CT-008 INCOMPLETE_COMBUSTION, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'nox.*40.0'"
+CK0343,labs/comlab/registry/rules/cam_timing.json,428,rule base_weight,0.8,score,CT-008,,,,INTERNAL,bounds base_weight (0.8) for CT-008 in cam_timing.json
+CK0344,labs/comlab/registry/rules/cam_timing.json,452,rule base_weight,0.9,score,CT-009,,,,INTERNAL,bounds base_weight (0.9) for CT-009 in cam_timing.json
+CK0345,labs/comlab/registry/rules/cam_timing.json,465,HC,250-600,ppm,"CAM_TIMING_ADVANCED, idle",W0725,250–600,,MATCH,HC 250–600 ppm for CAM_TIMING_ADVANCED at idle (wiki W0725; code uses ASCII hyphen)
+CK0346,labs/comlab/registry/rules/cam_timing.json,475,rule base_weight,0.9,score,CT-010,,,,INTERNAL,bounds base_weight (0.9) for CT-010 in cam_timing.json
+CK0347,labs/comlab/registry/rules/catalyst_failure.json,20,nox,≥ 250.0,ppm,"CF-001 CATALYST_OVERWHELMED, SUGGESTIVE",W0448,> 500,,MISMATCH,"Code requires NOx >= 250.0 ppm for CF-001 CATALYST_OVERWHELMED, whereas W0448 states NOx > 500 ppm."
+CK0348,labs/comlab/registry/rules/catalyst_failure.json,28,co2,≤ 14.0,% vol,"CF-001 CATALYST_OVERWHELMED, SUGGESTIVE",W0447,< 12,,MISMATCH,"Code requires CO2 <= 14.0 % vol for CF-001 CATALYST_OVERWHELMED, whereas W0447 states CO2 < 12 % vol."
+CK0349,labs/comlab/registry/rules/catalyst_failure.json,45,rule base_weight,0.851,score,CF-001,,,,INTERNAL,bounds base_weight (0.851) for CF-001 in catalyst_failure.json
+CK0351,labs/comlab/registry/rules/catalyst_failure.json,74,longft1,≥ 10.0,%,"CF-002 NORMAL_OPERATION, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for longft1 (≥ 10.0 %, CF-002 NORMAL_OPERATION, SUGGESTIVE); grep: 'NORMAL_OPERATION', 'longft1.*10.0'"
+CK0352,labs/comlab/registry/rules/catalyst_failure.json,82,hc,< 50.0,ppm,"CF-002 NORMAL_OPERATION, SUGGESTIVE",W0402,0–35,,MISMATCH,"Code requires HC < 50.0 ppm for CF-002 NORMAL_OPERATION, whereas W0402 states 0-35 ppm at ideal idle."
+CK0353,labs/comlab/registry/rules/catalyst_failure.json,99,rule base_weight,0.701,score,CF-002,,,,INTERNAL,bounds base_weight (0.701) for CF-002 in catalyst_failure.json
+CK0354,labs/comlab/registry/rules/catalyst_failure.json,101,rule confidence_ceiling,0.8,score,CF-002,,,,INTERNAL,bounds confidence_ceiling (0.8) for solo-survivor rule CF-002 in catalyst_failure.json
+CK0355,labs/comlab/registry/rules/catalyst_failure.json,132,co2,≤ 11.0,% vol,"CF-003 CATALYST_OVERWHELMED, SUGGESTIVE",W0447,< 12,,MISMATCH,"Code requires CO2 <= 11.0 % vol for CF-003 CATALYST_OVERWHELMED, whereas W0447 states CO2 < 12 % vol."
+CK0356,labs/comlab/registry/rules/catalyst_failure.json,140,o2,≥ 4.0,% vol,"CF-003 CATALYST_OVERWHELMED, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for o2 (≥ 4.0 % vol, CF-003 CATALYST_OVERWHELMED, SUGGESTIVE); grep: 'CATALYST_OVERWHELMED', 'o2.*4.0'"
+CK0357,labs/comlab/registry/rules/catalyst_failure.json,157,rule base_weight,0.8,score,CF-003,,,,INTERNAL,bounds base_weight (0.8) for CF-003 in catalyst_failure.json
+CK0358,labs/comlab/registry/rules/catalyst_failure.json,187,co2,≥ 13.0,% vol,"CF-004 CATALYST_NOT_LIGHTING_OFF, SUGGESTIVE",W0442,13.5–14.5,,MISMATCH,"Code requires CO2 >= 13.0 % vol for CF-004 CATALYST_NOT_LIGHTING_OFF, whereas W0442 states 13.5-14.5 % vol."
+CK0359,labs/comlab/registry/rules/catalyst_failure.json,204,rule base_weight,0.7,score,CF-004,,,,INTERNAL,bounds base_weight (0.7) for CF-004 in catalyst_failure.json
+CK0360,labs/comlab/registry/rules/catalyst_failure.json,206,rule confidence_ceiling,0.8,score,CF-004,,,,INTERNAL,bounds confidence_ceiling (0.8) for solo-survivor rule CF-004 in catalyst_failure.json
+CK0362,labs/comlab/registry/rules/catalyst_failure.json,236,nox,≥ 150.0,ppm,"CF-005, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for nox (≥ 150.0 ppm, CF-005, SUGGESTIVE); grep: 'CF-005', 'nox.*150.0'"
+CK0363,labs/comlab/registry/rules/catalyst_failure.json,253,rule base_weight,0.6,score,CF-005,,,,INTERNAL,bounds base_weight (0.6) for CF-005 in catalyst_failure.json
+CK0364,labs/comlab/registry/rules/catalyst_failure.json,255,rule confidence_ceiling,0.75,score,CF-005,,,,INTERNAL,bounds confidence_ceiling (0.75) for solo-survivor rule CF-005 in catalyst_failure.json
+CK0365,labs/comlab/registry/rules/catalyst_failure.json,282,obd_lambda,≤ 0.1,-,"CF-006 CATALYST_OVERWHELMED, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for obd_lambda (≤ 0.1 -, CF-006 CATALYST_OVERWHELMED, SUGGESTIVE); grep: 'CATALYST_OVERWHELMED', 'obd_lambda.*0.1'"
+CK0366,labs/comlab/registry/rules/catalyst_failure.json,299,rule base_weight,0.75,score,CF-006,,,,INTERNAL,bounds base_weight (0.75) for CF-006 in catalyst_failure.json
+CK0367,labs/comlab/registry/rules/catalyst_failure.json,329,hc,≥ 150.0,ppm,"CF-007, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for hc (≥ 150.0 ppm, CF-007, SUGGESTIVE); grep: 'CF-007', 'hc.*150.0'"
+CK0368,labs/comlab/registry/rules/catalyst_failure.json,346,rule base_weight,0.6,score,CF-007,,,,INTERNAL,bounds base_weight (0.6) for CF-007 in catalyst_failure.json
+CK0369,labs/comlab/registry/rules/catalyst_failure.json,348,rule confidence_ceiling,0.75,score,CF-007,,,,INTERNAL,bounds confidence_ceiling (0.75) for solo-survivor rule CF-007 in catalyst_failure.json
+CK0370,labs/comlab/registry/rules/charging_system.json,22,rule base_weight,0.75,score,CS-001,,,,INTERNAL,bounds base_weight (0.75) for CS-001 in charging_system.json
+CK0371,labs/comlab/registry/rules/charging_system.json,24,rule confidence_ceiling,0.85,score,CS-001,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule CS-001 in charging_system.json
+CK0374,labs/comlab/registry/rules/charging_system.json,64,rule base_weight,0.7,score,CS-002,,,,INTERNAL,bounds base_weight (0.7) for CS-002 in charging_system.json
+CK0375,labs/comlab/registry/rules/charging_system.json,66,rule confidence_ceiling,0.75,score,CS-002,,,,INTERNAL,bounds confidence_ceiling (0.75) for solo-survivor rule CS-002 in charging_system.json
+CK0377,labs/comlab/registry/rules/ecu_fault.json,14,lambda_perception_delta,> 0.02,-,"EF-001, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for lambda_perception_delta (> 0.02 -, EF-001, DEFINITIVE); grep: 'EF-001', 'lambda_perception_delta.*0.02'"
+CK0378,labs/comlab/registry/rules/ecu_fault.json,22,longft1,≥ 14.0,%,"EF-001, GATING",,,,CODE_ONLY,"no wiki claim for longft1 (≥ 14.0 %, EF-001, GATING); grep: 'EF-001', 'longft1.*14.0'"
+CK0379,labs/comlab/registry/rules/ecu_fault.json,30,shrtft1,≥ 20.0,%,"EF-001, GATING",,,,CODE_ONLY,"no wiki claim for shrtft1 (≥ 20.0 %, EF-001, GATING); grep: 'EF-001', 'shrtft1.*20.0'"
+CK0380,labs/comlab/registry/rules/ecu_fault.json,46,rule base_weight,0.8,score,EF-001,,,,INTERNAL,bounds base_weight (0.8) for EF-001 in ecu_fault.json
+CK0381,labs/comlab/registry/rules/ecu_fault.json,48,rule confidence_ceiling,0.9,score,EF-001,,,,INTERNAL,bounds confidence_ceiling (0.9) for solo-survivor rule EF-001 in ecu_fault.json
+CK0382,labs/comlab/registry/rules/ecu_fault.json,74,lambda_perception_delta,< -0.02,-,"EF-002, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for lambda_perception_delta (< -0.02 -, EF-002, DEFINITIVE); grep: 'EF-002', 'lambda_perception_delta.*-0.02'"
+CK0383,labs/comlab/registry/rules/ecu_fault.json,82,longft1,≤ -10.0,%,"EF-002, GATING",,,,CODE_ONLY,"no wiki claim for longft1 (≤ -10.0 %, EF-002, GATING); grep: 'EF-002', 'longft1.*-10.0'"
+CK0384,labs/comlab/registry/rules/ecu_fault.json,90,shrtft1,≤ -15.0,%,"EF-002, GATING",,,,CODE_ONLY,"no wiki claim for shrtft1 (≤ -15.0 %, EF-002, GATING); grep: 'EF-002', 'shrtft1.*-15.0'"
+CK0385,labs/comlab/registry/rules/ecu_fault.json,106,rule base_weight,0.8,score,EF-002,,,,INTERNAL,bounds base_weight (0.8) for EF-002 in ecu_fault.json
+CK0386,labs/comlab/registry/rules/ecu_fault.json,108,rule confidence_ceiling,0.9,score,EF-002,,,,INTERNAL,bounds confidence_ceiling (0.9) for solo-survivor rule EF-002 in ecu_fault.json
+CK0387,labs/comlab/registry/rules/ecu_fault.json,129,lambda_perception_delta,> 0.03,-,"EF-003, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for lambda_perception_delta (> 0.03 -, EF-003, DEFINITIVE); grep: 'EF-003', 'lambda_perception_delta.*0.03'"
+CK0388,labs/comlab/registry/rules/ecu_fault.json,137,lambda_perception_delta,< -0.03,-,"EF-003, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for lambda_perception_delta (< -0.03 -, EF-003, DEFINITIVE); grep: 'EF-003', 'lambda_perception_delta.*-0.03'"
+CK0389,labs/comlab/registry/rules/ecu_fault.json,145,longft1 in_range lower edge,-5.0,%,"EF-003, GATING",,,,CODE_ONLY,"no wiki claim for longft1 in_range lower edge (-5.0 %, EF-003, GATING); grep: 'EF-003', 'longft1.*-5.0'"
+CK0390,labs/comlab/registry/rules/ecu_fault.json,146,longft1 in_range upper edge,5.0,%,"EF-003, GATING",,,,CODE_ONLY,"no wiki claim for longft1 in_range upper edge (5.0 %, EF-003, GATING); grep: 'EF-003', 'longft1.*5.0'"
+CK0391,labs/comlab/registry/rules/ecu_fault.json,154,shrtft1 in_range lower edge,-5.0,%,"EF-003, GATING",,,,CODE_ONLY,"no wiki claim for shrtft1 in_range lower edge (-5.0 %, EF-003, GATING); grep: 'EF-003', 'shrtft1.*-5.0'"
+CK0392,labs/comlab/registry/rules/ecu_fault.json,155,shrtft1 in_range upper edge,5.0,%,"EF-003, GATING",,,,CODE_ONLY,"no wiki claim for shrtft1 in_range upper edge (5.0 %, EF-003, GATING); grep: 'EF-003', 'shrtft1.*5.0'"
+CK0393,labs/comlab/registry/rules/ecu_fault.json,177,rule base_weight,0.75,score,EF-003,,,,INTERNAL,bounds base_weight (0.75) for EF-003 in ecu_fault.json
+CK0394,labs/comlab/registry/rules/ecu_fault.json,179,rule confidence_ceiling,0.85,score,EF-003,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule EF-003 in ecu_fault.json
+CK0395,labs/comlab/registry/rules/ecu_fault.json,208,ECU internal DTC range,P0600-P0699,DTC,EF-004 ECU_INTERNAL_HISTORY gate,,,,CODE_ONLY,"no wiki claim for ECU internal DTC range (P0600-P0699 DTC, EF-004 ECU_INTERNAL_HISTORY gate); grep: 'ECU_INTERNAL_HISTORY', 'ECU.*P0600-P0699'"
+CK0396,labs/comlab/registry/rules/ecu_fault.json,227,rule base_weight,0.85,score,EF-004,,,,INTERNAL,bounds base_weight (0.85) for EF-004 in ecu_fault.json
+CK0397,labs/comlab/registry/rules/ecu_fault.json,242,triangle valid band CO+CO2+O2,14 – 16,% vol,EF-005 SAMPLE_INVALID gate (outside = unphysical),W0449,"[14, 18]",,MISMATCH,"wiki W0449 defines SAMPLE_INVALID as triangle sum outside [14, 18] % vol; EF-005 description states outside 14–16 % vol"
+CK0398,labs/comlab/registry/rules/ecu_fault.json,263,rule base_weight,0.7,score,EF-005,,,,INTERNAL,bounds base_weight (0.7) for EF-005 in ecu_fault.json
+CK0399,labs/comlab/registry/rules/ecu_fault.json,265,rule confidence_ceiling,0.8,score,EF-005,,,,INTERNAL,bounds confidence_ceiling (0.8) for solo-survivor rule EF-005 in ecu_fault.json
+CK0401,labs/comlab/registry/rules/exhaust_leak.json,20,longft1,≥ 8.0,%,"EL-001 EXHAUST_AIR_LEAK, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for longft1 (≥ 8.0 %, EL-001 EXHAUST_AIR_LEAK, SUGGESTIVE); grep: 'EXHAUST_AIR_LEAK', 'longft1.*8.0'"
+CK0402,labs/comlab/registry/rules/exhaust_leak.json,37,rule base_weight,0.851,score,EL-001,,,,INTERNAL,bounds base_weight (0.851) for EL-001 in exhaust_leak.json
+CK0403,labs/comlab/registry/rules/exhaust_leak.json,65,o2_downstream,< 0.45,V,"EL-002 EXHAUST_AIR_LEAK, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for o2_downstream (< 0.45 V, EL-002 EXHAUST_AIR_LEAK, SUGGESTIVE); grep: 'EXHAUST_AIR_LEAK', 'o2_downstream.*0.45'"
+CK0404,labs/comlab/registry/rules/exhaust_leak.json,82,rule base_weight,0.75,score,EL-002,,,,INTERNAL,bounds base_weight (0.75) for EL-002 in exhaust_leak.json
+CK0405,labs/comlab/registry/rules/exhaust_leak.json,84,rule confidence_ceiling,0.85,score,EL-002,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule EL-002 in exhaust_leak.json
+CK0406,labs/comlab/registry/rules/exhaust_leak.json,109,hc,≥ 200.0,ppm,"EL-003 EXHAUST_AIR_LEAK, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for hc (≥ 200.0 ppm, EL-003 EXHAUST_AIR_LEAK, SUGGESTIVE); grep: 'EXHAUST_AIR_LEAK', 'hc.*200.0'"
+CK0407,labs/comlab/registry/rules/exhaust_leak.json,117,o2,≥ 3.0,% vol,"EL-003 EXHAUST_AIR_LEAK, SUGGESTIVE",W0435,> 2,,MISMATCH,"Code requires O2 >= 3.0 % vol for EL-003 EXHAUST_AIR_LEAK, whereas W0435 states O2 > 2 % vol."
+CK0408,labs/comlab/registry/rules/exhaust_leak.json,123,rule base_weight,0.65,score,EL-003,,,,INTERNAL,bounds base_weight (0.65) for EL-003 in exhaust_leak.json
+CK0409,labs/comlab/registry/rules/exhaust_leak.json,125,rule confidence_ceiling,0.8,score,EL-003,,,,INTERNAL,bounds confidence_ceiling (0.8) for solo-survivor rule EL-003 in exhaust_leak.json
+CK0410,labs/comlab/registry/rules/ignition_fault.json,20,shrtft1,≥ 5.0,%,"IF-001 IGNITION_MISFIRE, SUGGESTIVE",CW0103,> +5,,MATCH,positive trim threshold for misfire discrimination; IF-001 IGNITION_MISFIRE shrtft1 ≥ 5.0 % matches wiki CW0103 > +5 %
+CK0411,labs/comlab/registry/rules/ignition_fault.json,43,rule base_weight,0.85,score,IF-001,,,,INTERNAL,bounds base_weight (0.85) for IF-001 in ignition_fault.json
+CK0412,labs/comlab/registry/rules/ignition_fault.json,57,knock-sensor DTC range,P0324–P0334,DTC,IF-002 gate,,,,CODE_ONLY,"no wiki claim for knock-sensor DTC range (P0324–P0334 DTC, IF-002 gate); grep: 'IF-002', 'knock-sensor.*P0324–P0334'"
+CK0413,labs/comlab/registry/rules/ignition_fault.json,57,rule base_weight,0.86,score,IF-002,,,,INTERNAL,bounds base_weight (0.86) for IF-002 in ignition_fault.json
+CK0414,labs/comlab/registry/rules/ignition_fault.json,57,IF-002 raw score,1.01,score,POA_SIGNATURE cases (0.86 + 0.10 + 0.05),,,,INTERNAL,internal scoring parameter IF-002 raw score (1.01) for POA_SIGNATURE cases (0.86 + 0.10 + 0.05) in ignition_fault.json
+CK0415,labs/comlab/registry/rules/ignition_fault.json,57,score ceiling,1.0,-,rule score clamp,,,,INTERNAL,internal scoring parameter score ceiling (1.0) for rule score clamp in ignition_fault.json
+CK0416,labs/comlab/registry/rules/ignition_fault.json,57,DEFINITIVE evidence bonus,0.10,score,rule score,,,,INTERNAL,internal scoring parameter DEFINITIVE evidence bonus (0.10) for rule score in ignition_fault.json
+CK0417,labs/comlab/registry/rules/ignition_fault.json,57,SUGGESTIVE evidence bonus,0.05,score,rule score,,,,INTERNAL,internal scoring parameter SUGGESTIVE evidence bonus (0.05) for rule score in ignition_fault.json
+CK0418,labs/comlab/registry/rules/ignition_fault.json,57,IF-002 score,0.91,score,SAMPLE_INVALID / chemistry-None cases (0.86 + 0.05),,,,INTERNAL,internal scoring parameter IF-002 score (0.91) for SAMPLE_INVALID / chemistry-None cases (0.86 + 0.05) in ignition_fault.json
+CK0419,labs/comlab/registry/rules/ignition_fault.json,57,CF-001 score,0.90,score,IF-002 consumer cases,,,,INTERNAL,internal scoring parameter CF-001 score (0.90) for IF-002 consumer cases in ignition_fault.json
+CK0420,labs/comlab/registry/rules/ignition_fault.json,69,hc,≥ 200.0,ppm,"IF-002 POA_SIGNATURE, SUGGESTIVE",CW0255,> 800,,MISMATCH,"Code requires HC >= 200.0 ppm for IF-002 POA_SIGNATURE, whereas CW0255 states HC > 800 ppm."
+CK0421,labs/comlab/registry/rules/ignition_fault.json,95,rule base_weight,0.86,score,IF-002,,,,INTERNAL,bounds base_weight (0.86) for IF-002 in ignition_fault.json
+CK0422,labs/comlab/registry/rules/ignition_fault.json,110,rule base_weight,0.42,score,IF-003,,,,INTERNAL,bounds base_weight (0.42) for IF-003 in ignition_fault.json
+CK0423,labs/comlab/registry/rules/ignition_fault.json,110,IF-003 score,0.57,score,POA_SIGNATURE cases (0.42 + 0.10 + 0.05),,,,INTERNAL,internal scoring parameter IF-003 score (0.57) for POA_SIGNATURE cases (0.42 + 0.10 + 0.05) in ignition_fault.json
+CK0424,labs/comlab/registry/rules/ignition_fault.json,110,DEFINITIVE evidence bonus,0.10,score,rule score,,,,INTERNAL,internal scoring parameter DEFINITIVE evidence bonus (0.10) for rule score in ignition_fault.json
+CK0425,labs/comlab/registry/rules/ignition_fault.json,110,SUGGESTIVE evidence bonus,0.05,score,rule score,,,,INTERNAL,internal scoring parameter SUGGESTIVE evidence bonus (0.05) for rule score in ignition_fault.json
+CK0426,labs/comlab/registry/rules/ignition_fault.json,110,CF-001 score,0.90,score,case_036 current winner,,,,INTERNAL,internal scoring parameter CF-001 score (0.90) for case_036 current winner in ignition_fault.json
+CK0427,labs/comlab/registry/rules/ignition_fault.json,110,IF-003 base_weight cannibalisation limit,> 0.75,score,IF-003 on POA_SIGNATURE cases,,,,INTERNAL,internal scoring parameter IF-003 base_weight cannibalisation limit (> 0.75) for IF-003 on POA_SIGNATURE cases in ignition_fault.json
+CK0428,labs/comlab/registry/rules/ignition_fault.json,122,hc,≥ 200.0,ppm,"IF-003 POA_SIGNATURE, SUGGESTIVE",CW0255,> 800,,MISMATCH,"Code requires HC >= 200.0 ppm for IF-003 POA_SIGNATURE, whereas CW0255 states HC > 800 ppm."
+CK0429,labs/comlab/registry/rules/ignition_fault.json,129,rule base_weight,0.42,score,IF-003,,,,INTERNAL,bounds base_weight (0.42) for IF-003 in ignition_fault.json
+CK0430,labs/comlab/registry/rules/ignition_fault.json,131,rule confidence_ceiling,0.60,score,IF-003,,,,INTERNAL,bounds confidence_ceiling (0.60) for solo-survivor rule IF-003 in ignition_fault.json
+CK0431,labs/comlab/registry/rules/ignition_fault.json,153,rule base_weight,0.9,score,IF-004,,,,INTERNAL,bounds base_weight (0.9) for IF-004 in ignition_fault.json
+CK0432,labs/comlab/registry/rules/invalid_input.json,8,CO2 ceiling,~16,% vol,gasoline stoichiometric combustion,W0194,~15.5,,MISMATCH,wiki W0194 puts petrol complete-combustion CO2 ceiling at ~15.5 % vol; II-001 description states ~16 % vol
+CK0433,labs/comlab/registry/rules/invalid_input.json,14,co2,> 16.0,% vol,"II-001, GATING",W0194,~15.5,,MISMATCH,wiki W0194 puts petrol complete-combustion CO2 ceiling at ~15.5 % vol; II-001 gate uses co2 > 16.0 % vol
+CK0434,labs/comlab/registry/rules/invalid_input.json,21,rule base_weight,0.95,score,II-001,,,,INTERNAL,bounds base_weight (0.95) for II-001 in invalid_input.json
+CK0435,labs/comlab/registry/rules/invalid_input.json,23,rule confidence_ceiling,0.95,score,II-001,,,,INTERNAL,bounds confidence_ceiling (0.95) for solo-survivor rule II-001 in invalid_input.json
+CK0436,labs/comlab/registry/rules/invalid_input.json,43,o2,> 18.0,% vol,"II-002, GATING",,,,CODE_ONLY,"no wiki claim for o2 (> 18.0 % vol, II-002, GATING); grep: 'II-002', 'o2.*18.0'"
+CK0437,labs/comlab/registry/rules/invalid_input.json,51,co2,< 5.0,% vol,"II-002, GATING",,,,CODE_ONLY,"no wiki claim for co2 (< 5.0 % vol, II-002, GATING); grep: 'II-002', 'co2.*5.0'"
+CK0438,labs/comlab/registry/rules/invalid_input.json,58,rule base_weight,0.95,score,II-002,,,,INTERNAL,bounds base_weight (0.95) for II-002 in invalid_input.json
+CK0439,labs/comlab/registry/rules/invalid_input.json,60,rule confidence_ceiling,0.95,score,II-002,,,,INTERNAL,bounds confidence_ceiling (0.95) for solo-survivor rule II-002 in invalid_input.json
+CK0440,labs/comlab/registry/rules/lean_condition.json,8,lambda_chem (Brettschneider),≥ 1.05,-,LC-001 classic lean condition,W0416,> 1.05,,MISMATCH,wiki W0416 defines LEAN_MIXTURE as λ > 1.05; LC-001 description states Brettschneider λ ≥ 1.05
+CK0441,labs/comlab/registry/rules/lean_condition.json,20,longft1,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for longft1 (≥ 10.0 %, LC-001 LEAN_MIXTURE, SUGGESTIVE); grep: 'LEAN_MIXTURE', 'longft1.*10.0'"
+CK0442,labs/comlab/registry/rules/lean_condition.json,28,shrtft1,≥ 5.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",OW0239,> +10,,MISMATCH,"Code requires shrtft1 >= 5.0 % for LC-001 LEAN_MIXTURE, whereas OW0239 states STFT > +10 %."
+CK0443,labs/comlab/registry/rules/lean_condition.json,45,rule base_weight,0.85,score,LC-001,,,,INTERNAL,bounds base_weight (0.85) for LC-001 in lean_condition.json
+CK0444,labs/comlab/registry/rules/lean_condition.json,82,longft1,≥ 3.0,%,"LC-002 LEAN_MIXTURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for longft1 (≥ 3.0 %, LC-002 LEAN_MIXTURE, SUGGESTIVE); grep: 'LEAN_MIXTURE', 'longft1.*3.0'"
+CK0445,labs/comlab/registry/rules/lean_condition.json,90,map_kpa,> 50.0,kPa,"LC-002 LEAN_MIXTURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for map_kpa (> 50.0 kPa, LC-002 LEAN_MIXTURE, SUGGESTIVE); grep: 'LEAN_MIXTURE', 'map_kpa.*50.0'"
+CK0446,labs/comlab/registry/rules/lean_condition.json,96,rule base_weight,0.91,score,LC-002,,,,INTERNAL,bounds base_weight (0.91) for LC-002 in lean_condition.json
+CK0447,labs/comlab/registry/rules/lean_condition.json,123,maf,< 3.5,g/s,"LC-003 LEAN_MIXTURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for maf (< 3.5 g/s, LC-003 LEAN_MIXTURE, SUGGESTIVE); grep: 'LEAN_MIXTURE', 'maf.*3.5'"
+CK0448,labs/comlab/registry/rules/lean_condition.json,131,longft1,≥ 8.0,%,"LC-003 LEAN_MIXTURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for longft1 (≥ 8.0 %, LC-003 LEAN_MIXTURE, SUGGESTIVE); grep: 'LEAN_MIXTURE', 'longft1.*8.0'"
+CK0449,labs/comlab/registry/rules/lean_condition.json,148,rule base_weight,0.75,score,LC-003,,,,INTERNAL,bounds base_weight (0.75) for LC-003 in lean_condition.json
+CK0450,labs/comlab/registry/rules/lean_condition.json,174,rule base_weight,0.9,score,LC-004,,,,INTERNAL,bounds base_weight (0.9) for LC-004 in lean_condition.json
+CK0451,labs/comlab/registry/rules/lean_condition.json,197,rule base_weight,0.9,score,LC-005,,,,INTERNAL,bounds base_weight (0.9) for LC-005 in lean_condition.json
+CK0452,labs/comlab/registry/rules/mechanical_wear.json,8,shrtft1 in_range (removed),-10 – 10,%,v1 ERR-MW-003,,,,CODE_ONLY,"no wiki claim for shrtft1 in_range (removed) (-10 – 10 %, v1 ERR-MW-003); grep: 'v1', 'shrtft1.*-10'"
+CK0453,labs/comlab/registry/rules/mechanical_wear.json,8,hc,> 200,ppm,"MW-001 WORN_PISTON_RINGS, DEFINITIVE",W0587,100–150,,MISMATCH,"Code requires HC > 200 ppm for MW-001 WORN_PISTON_RINGS (rule names no RPM point), whereas W0587 states 100-150 ppm at idle and W0592 states > 300 ppm at 2500 rpm."
+CK0454,labs/comlab/registry/rules/mechanical_wear.json,8,hc,> 200,ppm,"misfire, SUGGESTIVE",W0417,> 1000,,MISMATCH,"Code cites misfire HC > 200 ppm in MW-001 description, whereas W0417 states HC > 1000 ppm for IGNITION_MISFIRE."
+CK0455,labs/comlab/registry/rules/mechanical_wear.json,20,hc,≥ 200.0,ppm,"MW-001 WORN_PISTON_RINGS, DEFINITIVE",W0587,100–150,,MISMATCH,"Code requires HC >= 200.0 ppm for MW-001 WORN_PISTON_RINGS (rule names no RPM point), whereas W0587 states 100-150 ppm at idle and W0592 states > 300 ppm at 2500 rpm."
+CK0456,labs/comlab/registry/rules/mechanical_wear.json,28,co2,< 13.0,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",W0588,~14,,MISMATCH,"Code requires CO2 < 13.0 % vol for MW-001 WORN_PISTON_RINGS (rule names no RPM point), whereas W0588 states ~14 % vol at idle and W0594 states 12.5-13.5 % vol at 2500 rpm."
+CK0457,labs/comlab/registry/rules/mechanical_wear.json,36,o2,≥ 1.5,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",W0589,< 0.5,,MISMATCH,"Code requires O2 >= 1.5 % vol for MW-001 WORN_PISTON_RINGS (rule names no RPM point), whereas W0589 states < 0.5 % vol at idle and W0595 states < 0.7 % vol at 2500 rpm."
+CK0458,labs/comlab/registry/rules/mechanical_wear.json,43,rule base_weight,0.8,score,MW-001,,,,INTERNAL,bounds base_weight (0.8) for MW-001 in mechanical_wear.json
+CK0459,labs/comlab/registry/rules/mechanical_wear.json,58,v1 GAS_ONLY confidence,0.70,score,v1 ERR-MW-004,,,,INTERNAL,internal scoring parameter v1 GAS_ONLY confidence (0.70) for v1 ERR-MW-004 in mechanical_wear.json
+CK0460,labs/comlab/registry/rules/mechanical_wear.json,70,hc,≥ 200.0,ppm,"MW-002 WORN_VALVE_SEALS, DEFINITIVE",W0573,300–500,,MISMATCH,"Code requires HC >= 200.0 ppm for MW-002 WORN_VALVE_SEALS (rule names no RPM point), whereas W0573 states 300-500 ppm at idle and W0579 states <= 35 ppm at 2500 rpm."
+CK0461,labs/comlab/registry/rules/mechanical_wear.json,78,co2,< 13.0,% vol,"MW-002 WORN_VALVE_SEALS, SUGGESTIVE",W0575,12.5–13.5,,MISMATCH,"Code requires CO2 < 13.0 % vol for MW-002 WORN_VALVE_SEALS (rule names no RPM point), whereas W0575 states 12.5-13.5 % vol at idle and W0581 states 14.5-15.5 % vol at 2500 rpm."
+CK0462,labs/comlab/registry/rules/mechanical_wear.json,85,rule base_weight,0.85,score,MW-002,,,,INTERNAL,bounds base_weight (0.85) for MW-002 in mechanical_wear.json
+CK0463,labs/comlab/registry/rules/mechanical_wear.json,87,rule confidence_ceiling,0.95,score,MW-002,,,,INTERNAL,bounds confidence_ceiling (0.95) for solo-survivor rule MW-002 in mechanical_wear.json
+CK0464,labs/comlab/registry/rules/mechanical_wear.json,98,ect_c,> 95.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for ect_c (> 95.0 °C, MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE); grep: 'COOLANT_LEAK_INTERNAL', 'ect_c.*95.0'"
+CK0465,labs/comlab/registry/rules/mechanical_wear.json,98,ect_c,> 90.0,°C,v1 ERR-MW-002,,,,CODE_ONLY,"no wiki claim for ect_c (> 90.0 °C, v1 ERR-MW-002); grep: 'v1', 'ect_c.*90.0'"
+CK0466,labs/comlab/registry/rules/mechanical_wear.json,110,ect_c,> 95.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for ect_c (> 95.0 °C, MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE); grep: 'COOLANT_LEAK_INTERNAL', 'ect_c.*95.0'"
+CK0467,labs/comlab/registry/rules/mechanical_wear.json,117,rule base_weight,0.9,score,MW-003,,,,INTERNAL,bounds base_weight (0.9) for MW-003 in mechanical_wear.json
+CK0468,labs/comlab/registry/rules/mechanical_wear.json,133,CO2,< 12,% vol,MW-004 WORN_ENGINE,W0488,11–13,,MISMATCH,wiki W0488 states CO2 11–13 % vol for WORN_ENGINE; MW-004 description states CO2 < 12 % vol
+CK0469,labs/comlab/registry/rules/mechanical_wear.json,133,map_kpa,< 30.0,kPa,"MW-004 WORN_ENGINE, SUGGESTIVE (idle)",,,,CODE_ONLY,"no wiki claim for map_kpa (< 30.0 kPa, MW-004 WORN_ENGINE, SUGGESTIVE (idle)); grep: 'WORN_ENGINE', 'map_kpa.*30.0'"
+CK0471,labs/comlab/registry/rules/mechanical_wear.json,148,rule base_weight,0.8,score,MW-004,,,,INTERNAL,bounds base_weight (0.8) for MW-004 in mechanical_wear.json
+CK0472,labs/comlab/registry/rules/mechanical_wear.json,162,rpm,> 400,rpm,"MW-005 running-engine gate, GATING",,,,CODE_ONLY,"no wiki claim for rpm (> 400 rpm, MW-005 running-engine gate, GATING); grep: 'MW-005', 'rpm.*400'"
+CK0473,labs/comlab/registry/rules/mechanical_wear.json,174,rpm,> 400,rpm,"MW-005 INCOMPLETE_COMBUSTION, GATING",,,,CODE_ONLY,"no wiki claim for rpm (> 400 rpm, MW-005 INCOMPLETE_COMBUSTION, GATING); grep: 'INCOMPLETE_COMBUSTION', 'rpm.*400'"
+CK0474,labs/comlab/registry/rules/mechanical_wear.json,182,co2,< 13.0,% vol,"MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for co2 (< 13.0 % vol, MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'co2.*13.0'"
+CK0475,labs/comlab/registry/rules/mechanical_wear.json,190,o2,≥ 1.5,% vol,"MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for o2 (≥ 1.5 % vol, MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'o2.*1.5'"
+CK0476,labs/comlab/registry/rules/mechanical_wear.json,198,hc,≥ 200.0,ppm,"MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for hc (≥ 200.0 ppm, MW-005 INCOMPLETE_COMBUSTION, SUGGESTIVE); grep: 'INCOMPLETE_COMBUSTION', 'hc.*200.0'"
+CK0477,labs/comlab/registry/rules/mechanical_wear.json,205,rule base_weight,0.75,score,MW-005,,,,INTERNAL,bounds base_weight (0.75) for MW-005 in mechanical_wear.json
+CK0478,labs/comlab/registry/rules/mechanical_wear.json,207,rule confidence_ceiling,0.85,score,MW-005,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule MW-005 in mechanical_wear.json
+CK0479,labs/comlab/registry/rules/mechanical_wear.json,220,VVT_HISTORY DTC range,P0010-P0025,DTC,MW-006 none_present gate,,,,CODE_ONLY,"no wiki claim for VVT_HISTORY DTC range (P0010-P0025 DTC, MW-006 none_present gate); grep: 'MW-006', 'VVT_HISTORY.*P0010-P0025'"
+CK0480,labs/comlab/registry/rules/mechanical_wear.json,254,rule base_weight,0.7,score,MW-006,,,,INTERNAL,bounds base_weight (0.7) for MW-006 in mechanical_wear.json
+CK0481,labs/comlab/registry/rules/mechanical_wear.json,256,rule confidence_ceiling,0.85,score,MW-006,,,,INTERNAL,bounds confidence_ceiling (0.85) for solo-survivor rule MW-006 in mechanical_wear.json
+CK0482,labs/comlab/registry/rules/mechanical_wear.json,269,misfire DTC range,P0300-P0312,DTC,"MW-007 none_present gate, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for misfire DTC range (P0300-P0312 DTC, MW-007 none_present gate, DEFINITIVE); grep: 'MW-007', 'misfire.*P0300-P0312'"
+CK0483,labs/comlab/registry/rules/mechanical_wear.json,269,hc,> 200,ppm,"MW-007 IGNITION_MISFIRE, DEFINITIVE",W0417,> 1000,,MISMATCH,"Code requires HC > 200 ppm for MW-007 IGNITION_MISFIRE, whereas W0417 states HC > 1000 ppm."
+CK0484,labs/comlab/registry/rules/mechanical_wear.json,269,o2,< 4.0,% vol,"MW-007 IGNITION_MISFIRE, GATING",W0419,> 3.0,,MISMATCH,"Code requires O2 < 4.0 % vol for MW-007 IGNITION_MISFIRE, whereas W0419 states O2 > 3.0 % vol."
+CK0485,labs/comlab/registry/rules/mechanical_wear.json,281,hc,≥ 200.0,ppm,"MW-007 IGNITION_MISFIRE, DEFINITIVE",W0417,> 1000,,MISMATCH,"Code requires HC >= 200.0 ppm for MW-007 IGNITION_MISFIRE, whereas W0417 states HC > 1000 ppm."
+CK0486,labs/comlab/registry/rules/mechanical_wear.json,289,co2,< 13.0,% vol,"MW-007 IGNITION_MISFIRE, SUGGESTIVE",W0418,< 10,,MISMATCH,"Code requires CO2 < 13.0 % vol for MW-007 IGNITION_MISFIRE, whereas W0418 states CO2 < 10 % vol."
+CK0487,labs/comlab/registry/rules/mechanical_wear.json,297,nox,< 80.0,ppm,"MW-007 IGNITION_MISFIRE, SUGGESTIVE",W0420,< 50,,MISMATCH,"Code requires NOx < 80.0 ppm for MW-007 IGNITION_MISFIRE, whereas W0420 states NOx < 50 ppm."
+CK0488,labs/comlab/registry/rules/mechanical_wear.json,305,o2,< 4.0,% vol,"MW-007 IGNITION_MISFIRE, GATING",W0419,> 3.0,,MISMATCH,"Code requires O2 < 4.0 % vol for MW-007 IGNITION_MISFIRE, whereas W0419 states O2 > 3.0 % vol."
+CK0489,labs/comlab/registry/rules/mechanical_wear.json,333,rule base_weight,0.8,score,MW-007,,,,INTERNAL,bounds base_weight (0.8) for MW-007 in mechanical_wear.json
+CK0491,labs/comlab/registry/rules/mechanical_wear.json,359,hc,≥ 500.0,ppm,"MW-008 POA_SIGNATURE, DEFINITIVE",W0600,> 500,,MATCH,HC > 500 ppm for POA severe oil burning; MW-008 POA_SIGNATURE hc ≥ 500.0 ppm matches wiki W0600
+CK0493,labs/comlab/registry/rules/mechanical_wear.json,367,high_idle_hc,< 250.0,ppm,"MW-008 POA_SIGNATURE, GATING",,,,CODE_ONLY,"no wiki claim for high_idle_hc (< 250.0 ppm, MW-008 POA_SIGNATURE, GATING); grep: 'POA_SIGNATURE', 'high_idle_hc.*250.0'"
+CK0495,labs/comlab/registry/rules/mechanical_wear.json,375,lambda_chem,< 0.94,-,"MW-008 POA_SIGNATURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for lambda_chem (< 0.94 -, MW-008 POA_SIGNATURE, SUGGESTIVE); grep: 'POA_SIGNATURE', 'lambda_chem.*0.94'"
 CK0497,labs/comlab/registry/rules/mechanical_wear.json,382,rule base_weight,0.82,score,MW-008,,,,RULE,no wiki link
 CK0500,labs/comlab/registry/rules/mechanical_wear.json,407,hc,≥ 500.0,ppm,"MW-009 POA_SIGNATURE, DEFINITIVE",,,,RULE,no wiki link
 CK0502,labs/comlab/registry/rules/mechanical_wear.json,415,co,< 0.15,% vol,"MW-009 POA_SIGNATURE, DEFINITIVE",,,,RULE,no wiki link
