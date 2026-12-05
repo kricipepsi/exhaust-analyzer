@@ -16,15 +16,10 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-30` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | codeaudit comlab code vs wiki s1 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-30` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every COMLab code claim from `CK0002` to `CK0286` in `apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` carries a final verdict against the wiki registers.
-  `repo\apps\wired\audit_tasks/T-AUD-30_codeaudit_comlab_code_vs_wiki_s1(2).md`
-
 ## Distribution
 
-- **2/5** — 1: T-AUD-30
