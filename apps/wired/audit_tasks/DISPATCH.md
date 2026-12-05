@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-27` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | codeaudit gaslab code vs wiki |
+| `T-AUD-28` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | labaudit gaslab docs register |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-27` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every GASLab code claim in `apps/wired/audit_tasks/codeaudit/crosscheck_gaslab.csv` carries a final verdict against the GASLab wiki register.
-  `repo\apps\wired\audit_tasks/T-AUD-27_codeaudit_gaslab_code_vs_wiki(2).md`
+**`T-AUD-28` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the six GASLab design documents (`labs/gaslab/docs/{PRD,HLD,LLD,DLD,BDD,ADR}_GASLab.md`) are a claim register, `apps/wired/audit_tasks/labaudit/gaslab_docs_claims.csv`, and each claim i
+  `repo\apps\wired\audit_tasks/T-AUD-28_labaudit_gaslab_docs_register(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-27
+- **2/5** — 1: T-AUD-28
