@@ -83,6 +83,8 @@ Gate blocks go in `progress_notes/<ID>.md`. Cells stay under 120 characters and 
 | T-AUD-136 | (inline, Cowork; tier 2) | pending | T-AUD-103 | 2026-12-06 | — | Docs G19 (T-AUD-103): `fault_atlas_router.py:208` bonus_on_dtc_match `le=1.0` -> `le=0.5` (LLD §8.1; registry max 0.3); test pins the cap; second review |
 | T-AUD-137 | (inline, Cowork; sourcing) | pending | T-AUD-103 | 2026-12-06 | — | Docs G21 sourcing (T-AUD-103): firecrawl primary sources for DISPUTE TW0020 (DTC confirmation 2 vs 3 drive cycles, CD0744) and DISPUTE W1128 (catalyst light-off ~400 vs 250-300 °C, CD1038); wrong side per value |
 | T-AUD-138 | (inline, Cowork) | pending | T-AUD-103 | 2026-12-06 | — | Docs G20 (T-AUD-103): era / model-year bounds in 8 doc claims (CD0130 CD0622 CD0630 CD0687 CD0906 CD0983-0985); waits on the operator's era-bounds ruling (asked 2026-12-06) |
+| T-AUD-139 | (inline, Cowork; tier 1) | pending | T-AUD-137 | 2026-12-06 | — | Docs G21 fix, W1128 (T-AUD-137): gaslab wiki light-off ~400 °C -> about 250-300 °C (50 % conversion), ~400 °C optimum operating |
+| T-AUD-140 | (inline, Cowork; sourcing) | pending | T-AUD-137 | 2026-12-06 | — | Docs G21 sourcing, TW0020 (split from T-AUD-137): EU EOBD MIL/confirmation cycle count (UNECE R83 Annex 11 or 98/69/EC Annex XI), firecrawl primary; then rule TW0020/TW0065/TW0072 (3) vs doc CD0744 (2) for the Euro 1-5 scope |
 
 **Status values:** `pending` · `in_progress` · `done` · `blocked` · `deferred` · `superseded`
 **Score** (column 6, checked by `ops/gen_dispatch.py`): the routing score `N/5`, the same `N` as the file name's `(N)`.

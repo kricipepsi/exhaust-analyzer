@@ -99,7 +99,7 @@ Per the v2 decision, the new oil-burn field cases (q4) are **mapped onto existin
 - **Exhaust Gas Triangle** — CO + CO₂ + O₂ ≈ 14–16 % in valid samples.
 - **GasLabDnaView** — Slim DNA projection consumed by GASLab.
 - **Healthy-catalyst masking / "filter of truth"** — A lit, high-OSC catalyst can scrub a rich or HC-heavy feed so the downstream 5-gas sample looks clean; tailpipe gas cannot exonerate the engine alone (→ CONCEPT_HEALTHY_CAT_MASKING).
-- **Light-off** — Catalyst surface reaching self-sustaining reaction temperature (~400 °C).
+- **Light-off** — Catalyst surface reaching self-sustaining reaction temperature: about 250-300 °C (50 % HC conversion); about 400 °C is the optimum operating temperature (T-AUD-137 sources).
 - **Masking rule** — Override naming ignition misfire when HC + O₂ are high but NOₓ is low.
 - **Modified Brettschneider** — HC carbon-mass-corrected form (factor 12 vs 6); noted for future calibration.
 - **NDIR** — Non-dispersive infrared sensing; used for HC, CO, CO₂.
