@@ -47,7 +47,7 @@ _CUTOFF_VE_COLLAPSE = 50.0     # wiki: §6.4 — VE% below which idle VE collaps
 _CUTOFF_MAP_COLLAPSE = 45.0    # wiki: BP §2 — MAP must be > 45 kPa for collapse trigger
 _CUTOFF_VE_CONTAMINATION = 65.0  # wiki: §6.4 — VE% below which MAF contamination triggers
 _CUTOFF_TFT_CONTAMINATION = 15.0  # wiki: §6.4 — TFT > 15% for MAF contamination
-_CUTOFF_VE_SKEW = 90.0         # wiki: §6.4 — VE% above which sensor skew triggers
+_CUTOFF_VE_SKEW = 85.0         # wiki: §6.4 (T-AUD-96) — VE% above which sensor skew triggers
 
 # wiki: §10.2 — branches that do not use MAF sensor
 _MAP_ONLY_STRATEGIES = frozenset({AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY.value})
@@ -228,7 +228,7 @@ class VEEngine:
 
         FAULT_VE_IDLE_COLLAPSE:  ve < 50 AND bucket=STABILIZED_IDLE AND MAP > 45 kPa
         FAULT_MAF_CONTAMINATION: ve < 65 AND bucket∈{STRESS_IDLE, REGULATORY_HIGH_IDLE} AND TFT > 15
-        FAULT_VE_SENSOR_SKEW:    ve > 90 AND bucket=STABILIZED_IDLE AND induction=NATURALLY_ASPIRATED
+        FAULT_VE_SENSOR_SKEW:    ve > 85 AND bucket=STABILIZED_IDLE AND induction=NATURALLY_ASPIRATED
         UNKNOWN:                 insufficient inputs (handled by callers returning UNKNOWN)
         VALID:                   otherwise
         """

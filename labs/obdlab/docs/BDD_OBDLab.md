@@ -150,7 +150,7 @@ Feature: VE confidence depends on the air-metering hardware
     Then maf_status = VIRTUAL_EMULATION and ve_validity = UNKNOWN
 
   Scenario: NA engine over-reading VE at idle flags sensor skew
-    Given a naturally-aspirated engine at STABILIZED_IDLE with VE above 90%
+    Given a naturally-aspirated engine at STABILIZED_IDLE with VE above 85%
     When VE is classified
     Then ve_validity = FAULT_VE_SENSOR_SKEW
 

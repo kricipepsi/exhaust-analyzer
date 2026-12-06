@@ -41,7 +41,7 @@ class VEValidity(StrEnum):
     VALID                    = "VALID"                    # wiki: §6.4 — VE within expected range
     FAULT_VE_IDLE_COLLAPSE   = "FAULT_VE_IDLE_COLLAPSE"   # wiki: §6.4 — VE < 50% at STABILIZED_IDLE
     FAULT_MAF_CONTAMINATION  = "FAULT_MAF_CONTAMINATION"  # wiki: §6.4 — VE < 65% at STRESS_IDLE + positive TFT
-    FAULT_VE_SENSOR_SKEW     = "FAULT_VE_SENSOR_SKEW"     # wiki: §6.4 — VE > 90% at idle on NA engine
+    FAULT_VE_SENSOR_SKEW     = "FAULT_VE_SENSOR_SKEW"     # wiki: §6.4 — VE > 85% at idle on NA engine
     UNKNOWN                  = "UNKNOWN"                  # wiki: §6.4 — insufficient inputs to compute
 
 
