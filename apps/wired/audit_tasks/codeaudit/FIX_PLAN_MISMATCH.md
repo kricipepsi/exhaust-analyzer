@@ -19,6 +19,33 @@ firecrawl at a primary source.
   sourced bounds and picks the value (the fix row then edits every location). G1a's fix row T-AUD-61 starts with that
   ruling, bounded by `sourcing/G1a.csv` notes and `recheck/.firecrawl/aud60`. Lost: sourcing every group (credits
   and rows spent on values no page states).
+- **Pair classification (2026-12-06, T-LOOP-35 session).** The T-AUD-60 rule applied by the triage's
+  `wiki_class`: `DIAGNOSTIC_THRESHOLD` and `INTERNAL_PARAMETER` are ruled (a design value inside sourced or
+  cited bounds); `TYPICAL_RANGE` and `PHYSICAL_CONSTANT` are sourced. A ruling-only group's first row becomes
+  a Cowork ruling row (inline; firecrawl only for a bound no row has sourced). A mixed group's sourcing row
+  reads only its sourced pairs; its fix row starts with the ruling for the rest (the T-AUD-61 pattern).
+  Lost: one class per group (would source 25 threshold pairs no page states, or rule 15 typical values
+  pages do state).
+
+  | group | first row | sourced | ruled |
+  |---|---|---|---|
+  | G1b | T-AUD-62 sourcing (mixed) | P018 P019 | P020 |
+  | G2 | T-AUD-64 sourcing | P026 P027 P034 P035 P036 | - |
+  | G3 | T-AUD-66 sourcing | P048 P062 P063 | - |
+  | G4a | T-AUD-68 sourcing (mixed) | P045 P046 | P050 P100 |
+  | G4b | T-AUD-70 sourcing (mixed) | P047 P049 | P079 P080 P081 |
+  | G4c | T-AUD-72 ruling | - | P040 P041 P042 |
+  | G5a | T-AUD-74 ruling | - | P003 P004 P054 |
+  | G5b | T-AUD-76 ruling | - | P024 P025 P088 |
+  | G5c | T-AUD-78 ruling | - | P095 P096 P099 P102 |
+  | G6 | T-AUD-80 ruling | - | P064 P065 P086 |
+  | G7 | T-AUD-82 sourcing | P037 P038 P044 | - |
+  | G8 | T-AUD-84 ruling | - | P087 P089 P094 P097 P098 |
+  | G9 | T-AUD-86 ruling | - | P055 P056 |
+  | G10 | T-AUD-88 sourcing (mixed) | P051 | P002 P014 P085 |
+  | G11 | T-AUD-90 sourcing (mixed) | P005 | P009 P012 |
+  | G13 | T-AUD-92 ruling | - | P103 P104 P105 |
+
 - **Order:** groups that decide a verdict or gate (G1-G6) before display-text groups; ROUND batch last.
 - **OBDLab additions (T-AUD-59, 2026-12-06).** The OBDLab sheet (T-AUD-36/56/57/58) has 5 MISMATCH rows. RK0014
   → P106 (G1a). RK0062 → P107 (new group G15). RK0087 is a second code copy of P002; RK0088 and RK0204 are code
