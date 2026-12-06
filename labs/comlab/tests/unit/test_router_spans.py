@@ -597,4 +597,4 @@ def test_v2_route_emits_prune_span_with_rule_pruned_events(
         assert "failed_gating_key" in ev_attrs
         reasons.add(ev_attrs["prune_reason"])
     # REG-V2 has no horizon gate — only the chemistry / missing_evidence vocab.
-    assert reasons <= {"chemistry", "missing_evidence"}
+    assert reasons <= {"chemistry", "missing_evidence", "override"}  # T-AUD-111

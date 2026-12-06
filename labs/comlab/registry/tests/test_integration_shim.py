@@ -973,7 +973,7 @@ def test_diagnostics_pruned_plus_scored_covers_real_corpus() -> None:
     assert pruned_ids
     # Every pruned entry carries the analyser's required keys with non-empty values.
     for entry in diagnostics["pruned_rules"]:
-        assert entry["prune_reason"] in {"chemistry", "missing_evidence"}
+        assert entry["prune_reason"] in {"chemistry", "missing_evidence", "override"}  # T-AUD-111
         assert entry["failed_gating_key"]
 
 

@@ -162,8 +162,9 @@ _NON_STARTER_NO_RULE_REMEDIATION: str = (
 # Jaeger analyser already consumes (fault_atlas_router.py:343-394 → prune_reason
 # in {"horizon", "chemistry", "missing_evidence"}; consumer:
 # 4DLabWired/_jaeger/analyse_failure_modes.py:_prune_event_buckets and
-# extract_blueprint.py:_rule_pruned_events). REG-V2 has no horizon gate, so only
-# "chemistry" and "missing_evidence" are emitted. "gas_lab_state" matches the v1
+# extract_blueprint.py:_rule_pruned_events). REG-V2 has no horizon gate; it emits
+# "chemistry" and "missing_evidence", plus "family_gate", "hardware_gate" and (T-AUD-111)
+# "override" defined below. "gas_lab_state" matches the v1
 # failed_gating_key for chemistry so the analyser buckets v1/v2 prunes alike.
 _PRUNE_REASON_CHEMISTRY: str = "chemistry"  # consumer: analyse_failure_modes._prune_event_buckets
 _PRUNE_REASON_MISSING_EVIDENCE: str = "missing_evidence"  # consumer: analyse_failure_modes._prune_event_buckets
@@ -1468,15 +1469,14 @@ class RegistryV2Router:
                 # test. None from it here means the rule fires on its own rows and a
                 # C2-C9 override branch suppressed it (T-AUD-111).
                 attribution = _prune_attribution(rule, obs) or (_PRUNE_REASON_OVERRIDE, _GATING_KEY_SIGNAL_PACK)
-                if attribution is not None:
-                    prune_reason, failed_gating_key = attribution
-                    pruned_rules.append(
-                        {
-                            "rule_id": rule.rule_id,
-                            "prune_reason": prune_reason,
-                            "failed_gating_key": failed_gating_key,
-                        }
-                    )
+                prune_reason, failed_gating_key = attribution
+                pruned_rules.append(
+                    {
+                        "rule_id": rule.rule_id,
+                        "prune_reason": prune_reason,
+                        "failed_gating_key": failed_gating_key,
+                    }
+                )
         winner = _apply_competition(scored, obs)
         ranked = _rank_with_evidence_tiebreak(scored, obs)
         diagnostics = {
