@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-33` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | codeaudit dtclab code vs wiki |
+| `T-AUD-110` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 20 min | override dtc gating |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-33` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every dtclab code claim in `apps/wired/audit_tasks/codeaudit/crosscheck_dtclab.csv` carries a final verdict against the wiki registers.
-  `repo\apps\wired\audit_tasks/T-AUD-33_codeaudit_dtclab_code_vs_wiki(2).md`
+**`T-AUD-110` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A C2-C9 override in `_score_rule` never fires a rule whose GATING DTC row fails.
+  `repo\apps\wired\audit_tasks/T-AUD-110_override_dtc_gating(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-33
+- **3/5** — 1: T-AUD-110
