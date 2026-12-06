@@ -414,3 +414,35 @@ def test_bank2_omitted_defaults_to_one_bank_raises_on_non_null_longft2():
         })
 
 
+
+
+# ======================================================================
+# T-AUD-112 — alternate-unit keys are checked before conversion
+# ======================================================================
+
+ALTERNATE_KEYS = ["coolant_temp_f", "manifold_vacuum_psi", "manifold_vacuum_inhg", "mass_airflow_lbmin"]
+
+
+@pytest.mark.parametrize("value", [True, False, "12", [1.0], float("nan"), float("inf"), 10**309])
+@pytest.mark.parametrize("key", ALTERNATE_KEYS)
+def test_alternate_unit_rejects_non_numeric(key, value):
+    """T-AUD-112: a bool converted to an in-bounds float; str/list raised TypeError, 10**309 OverflowError."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match=key.rsplit("_", 1)[0]):
+        validator.validate_and_convert({key: value})
+
+
+@pytest.mark.parametrize("key", ALTERNATE_KEYS)
+def test_alternate_unit_none_is_absent(key):
+    """T-AUD-112: None on an alternate key means absent, as None on a canonical key (it raised TypeError)."""
+    validator = _make_validator()
+    result = validator.validate_and_convert({key: None})
+    assert key not in result
+    assert all(result.get(k) is None for k in ("coolant_temp_c", "manifold_vacuum_kpa", "mass_airflow_gps"))
+
+
+def test_bound_huge_int_is_validation_error():
+    """T-AUD-112: math.isfinite(10**309) raised OverflowError after T-AUD-109; a huge int is out of bounds."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="engine_rpm"):
+        validator.validate_and_convert({"engine_rpm": 10**309})

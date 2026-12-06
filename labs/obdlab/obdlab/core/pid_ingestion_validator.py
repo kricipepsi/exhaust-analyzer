@@ -27,6 +27,19 @@ _UNIT_CONVERSIONS = {
 _DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
 
 
+def _require_finite_number(field: str, value: object) -> None:
+    """Raise PIDValidationError unless value is a finite int or float.
+
+    bool is not a measurement (T-AUD-109). NaN fails every bound comparison, so it
+    must be rejected here (T-AUD-109). An int is always finite: math.isfinite on a
+    huge int raises OverflowError, so only a float is tested (T-AUD-112).
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise PIDValidationError(f"{field}: expected numeric, got {type(value).__name__}")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise PIDValidationError(f"{field}: expected a finite value, got {value}")
+
+
 class PIDIngestionValidator:
     """Validates manually-entered OBD-II PIDs against physical sensor bounds.
 
@@ -196,8 +209,13 @@ class PIDIngestionValidator:
                 if key.endswith(alt_suffix):
                     canon_key = key[: -len(alt_suffix)] + canon_suffix
                     # Only convert if the canonical field is not already present
-                    if canon_key not in inputs:
-                        result[canon_key] = convert_fn(value)
+                    # None means absent, as on a canonical key (T-AUD-112)
+                    if canon_key not in inputs and value is not None:
+                        _require_finite_number(key, value)
+                        try:
+                            result[canon_key] = convert_fn(value)
+                        except OverflowError as exc:  # int too large for float (T-AUD-112)
+                            raise PIDValidationError(f"{key}: value too large to convert") from exc
                     # Drop the alternate — canonical form is the output
                     matched = True
                     break
@@ -228,12 +246,7 @@ class PIDIngestionValidator:
             if field in ("shrtft2", "longft2") and number_of_banks != 2:
                 continue
 
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                raise PIDValidationError(
-                    f"{field}: expected numeric, got {type(value).__name__}"
-                )
-            if not math.isfinite(value):  # NaN fails both bound comparisons (T-AUD-109)
-                raise PIDValidationError(f"{field}: expected a finite value, got {value}")
+            _require_finite_number(field, value)
 
             if value < bound["min"] or value > bound["max"]:
                 raise PIDValidationError(
