@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-68` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 15 min | codeaudit fixplan g4a sourcing |
+| `T-AUD-77` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 20 min | codeaudit fixplan g5b rich trim gates |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-68` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For the two sourced G4a pairs (tailpipe HC of a warm engine with a working catalyst at idle: P045 and P046 of `codeaudit/mismatch_triage.csv`), the sourcing sheet `codeaudit/sourcing/G4a.csv` says wha
-  `repo\apps\wired\audit_tasks/T-AUD-68_codeaudit_fixplan_g4a_sourcing(2).md`
+**`T-AUD-77` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The v1 `obd_live_pids` LTFT gates of three rich faults in `labs/comlab/comlab/config/global_fault_registry.json` follow ruling T-AUD-76: ERR-RM-003 `longft1 <= -10.0`, ERR-RM-004 `longft1 <= -10.0`, E
+  `repo\apps\wired\audit_tasks/T-AUD-77_codeaudit_fixplan_g5b_rich_trim_gates(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-68
+- **3/5** — 1: T-AUD-77
