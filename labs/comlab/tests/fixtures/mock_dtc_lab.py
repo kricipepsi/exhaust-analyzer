@@ -210,11 +210,11 @@ def p0300_mechanical_wear() -> dict:
 
 
 def p0016_cam_timing_retard() -> dict:
-    """P0016 + MIL on + manifold_pressure_kpa=25 → ERR-CT-001 (cam_timing)."""
+    """P0016 + MIL on + manifold_pressure_kpa=60 → ERR-CT-001 (cam_timing; 12 inHg, T-AUD-83)."""
     payload = no_codes()
     payload["active_mil"] = True
     payload["confirmed_dtcs"] = ["P0016"]
     payload["routing_tags"] = ["VVT_HISTORY"]
-    payload["freeze_frame"] = _ff(map_kpa=25.0)
+    payload["freeze_frame"] = _ff(map_kpa=60.0)
     return payload
 

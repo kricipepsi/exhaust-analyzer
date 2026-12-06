@@ -739,8 +739,8 @@
         "gas_lab_state": "INCOMPLETE_COMBUSTION",
         "obd_live_pids": {
           "map_kpa": {
-            "operator": "LESS_THAN",
-            "value": 30.0
+            "operator": "GREATER_THAN",
+            "value": 40.0
           }
         },
         "dtc_lab_status": {
@@ -808,8 +808,8 @@
         "gas_lab_state": "CAM_TIMING_RETARDED_MAP",
         "obd_live_pids": {
           "map_kpa": {
-            "operator": "LESS_THAN",
-            "value": 30.0
+            "operator": "GREATER_THAN",
+            "value": 40.0
           }
         },
         "dtc_lab_status": {

@@ -189,7 +189,7 @@ def test_e2e_mechanical_wear_head_gasket():
 
 @pytest.mark.e2e
 def test_e2e_cam_timing_chain_stretch():
-    """CAM_TIMING_RETARDED_MAP + P0016 + manifold_pressure_kpa=25 → ERR-CT-001 (cam_timing).
+    """CAM_TIMING_RETARDED_MAP + P0016 + manifold_pressure_kpa=60 → ERR-CT-001 (cam_timing).
 
     Registry triage works.  XFAIL: FaultFamilyLit doesn't include
     "cam_timing" (T-P6-5b-2).
