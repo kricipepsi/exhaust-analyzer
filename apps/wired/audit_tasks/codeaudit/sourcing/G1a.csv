@@ -1,0 +1,7 @@
+pair_id,sourced_value,unit,condition,url,quote,source_file,verdict,note
+P015,,,,,,,UNSOURCED,Missing narrowband O2 stuck-rich diagnostic threshold (> 0.85 V vs > 0.7 V for STUCK_RICH / ERR-SF-002); DENSO/Fluke/AA1Car only state 0.1-0.9 V normal swing or 1 V stuck illustration and Autotechnician uses 0.8 V as a test example.
+P016,,,,,,,UNSOURCED,Missing narrowband O2 stuck-rich diagnostic threshold (> 0.85 V vs > 0.80 V for STUCK_RICH / SF-003); DENSO/Fluke/AA1Car only state 0.1-0.9 V normal swing or 1 V stuck illustration and Autotechnician uses 0.8 V as a test example.
+P017,,,,,,,UNSOURCED,Missing narrowband O2 stuck-rich gating threshold (> 0.85 V vs >= 0.8 V for STUCK_RICH / SF-003 GATING); DENSO/Fluke/AA1Car only state 0.1-0.9 V normal swing or 1 V stuck illustration and Autotechnician uses 0.8 V as a test example.
+P021,,,,,,,UNSOURCED,Missing narrowband O2 biased-low lean voltage threshold (< 0.4 V vs <= 0.35 V for O2_SENSOR_BIASED_LOW / SF-002 DEFINITIVE); sources only state general lean readings (~0.1-0.2 V) or 0.45 V stoich pivot.
+P022,,,,,,,UNSOURCED,Missing narrowband O2 biased-high rich voltage threshold (> 0.6 V vs >= 0.55 V for O2_SENSOR_BIASED_HIGH / SF-001 DEFINITIVE); sources only state general rich readings (~0.8-0.9 V) or 0.45 V stoich pivot.
+P106,,,,,,,UNSOURCED,Missing narrowband O2 stoich rich-side voltage band (0.51-0.59 V) and stoich zone upper bound (0.50 V) for lambda 1.00 vs 0.95; Fluke/AA1Car only state ~0.45 V stoichiometric pivot and Autotechnician states 450-500 mV ECM bias voltage.
