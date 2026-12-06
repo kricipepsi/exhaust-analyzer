@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-64` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeaudit fixplan g2 sourcing |
+| `T-AUD-66` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeaudit fixplan g3 sourcing |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-64` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For the five G2 pairs (downstream O2 voltage: P026 P027 P034 P035 P036 of `codeaudit/mismatch_triage.csv`), the sourcing sheet `codeaudit/sourcing/G2.csv` says what the fetched sources state for the q
-  `repo\apps\wired\audit_tasks/T-AUD-64_codeaudit_fixplan_g2_sourcing(2).md`
+**`T-AUD-66` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For the three G3 pairs (no-fault gates at warm idle with a working catalyst: tailpipe CO P048, NOx P062 P063 of `codeaudit/mismatch_triage.csv`), the sourcing sheet `codeaudit/sourcing/G3.csv` says wh
+  `repo\apps\wired\audit_tasks/T-AUD-66_codeaudit_fixplan_g3_sourcing(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-64
+- **2/5** — 1: T-AUD-66
