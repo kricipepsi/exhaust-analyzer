@@ -170,6 +170,8 @@ _PRUNE_REASON_MISSING_EVIDENCE: str = "missing_evidence"  # consumer: analyse_fa
 _GATING_KEY_CHEMISTRY: str = "gas_lab_state"  # wiki: matches v1 chemistry prune key (L392)
 _GATING_KEY_NO_EVIDENCE: str = "no_evidence_satisfied"  # firing-predicate (b) failure
 _GATING_KEY_WEAK_SUPPORT: str = "weak_support_only"  # T-COMA-6: strict support failed on NORMAL_OPERATION
+_PRUNE_REASON_OVERRIDE: str = "override"  # T-AUD-111: a C2-C9 branch of _score_rule suppressed a firing rule
+_GATING_KEY_SIGNAL_PACK: str = "signal_pack_precedence"  # T-AUD-111
 # T-COMA-1: the non_starter family gate prunes every other family for a will_not_start session.
 _PRUNE_REASON_FAMILY_GATE: str = "family_gate"  # consumer: fault_atlas_router.py route() phase.prune span
 _GATING_KEY_WILL_NOT_START: str = "engine_state:will_not_start"  # wiki: 07 RULE_LAB_SUPPRESSION
@@ -1073,10 +1075,11 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
 def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
     """Attribute *why* a rule did not fire — telemetry only (FT-3).
 
-    Returns ``None`` when the rule fires (``_score_rule`` would return a score),
-    or ``(prune_reason, failed_gating_key)`` when it is pruned. The predicate
-    below is the exact complement of ``_score_rule``'s firing test, so the two
-    can never disagree about whether a rule fired:
+    Returns ``None`` when the rule fires on its own rows (``_score_rule_raw`` would
+    return a score), or ``(prune_reason, failed_gating_key)`` when it is pruned. The
+    predicate below is the exact complement of ``_score_rule_raw``'s firing test. A
+    C2-C9 override in ``_score_rule`` can still suppress a rule this returns None for;
+    the caller attributes that as ``override`` (T-AUD-111):
 
       - A GATING chemistry row fails  → ("chemistry", "gas_lab_state")
       - A GATING OBD row fails        → ("missing_evidence", "obd:<pid>")
@@ -1461,9 +1464,10 @@ class RegistryV2Router:
                 scored.append((rule, s))
             else:
                 # FT-3: attribute the prune reason for trace-only telemetry.
-                # _prune_attribution is the complement of _score_rule's firing
-                # test, so a None score here always yields an attribution.
-                attribution = _prune_attribution(rule, obs)
+                # _prune_attribution is the complement of _score_rule_raw's firing
+                # test. None from it here means the rule fires on its own rows and a
+                # C2-C9 override branch suppressed it (T-AUD-111).
+                attribution = _prune_attribution(rule, obs) or (_PRUNE_REASON_OVERRIDE, _GATING_KEY_SIGNAL_PACK)
                 if attribution is not None:
                     prune_reason, failed_gating_key = attribution
                     pruned_rules.append(
