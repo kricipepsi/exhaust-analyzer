@@ -875,7 +875,7 @@
       "preconditions": {
         "vvt_equipped": true
       },
-      "ui_diagnostic_string": "VVT phaser locked in full-retard position \u2014 lock pin seized or debris overrides return spring. Engine flat and gutless below 3500 RPM, wakes up above 4000 RPM. HC 1000-3000 ppm with mild rich lambda. P0014/P0024 DTCs set.",
+      "ui_diagnostic_string": "VVT phaser locked in full-retard position \u2014 lock pin seized or debris overrides return spring. Engine flat and gutless below 3500 RPM, wakes up above 4000 RPM. HC 400-1200 ppm with rich lambda (0.75-0.88). P0014/P0024 DTCs set.",
       "cross_domain_matrix": {
         "gas_lab_state": "CAM_TIMING_RETARDED_MAP",
         "obd_live_pids": {

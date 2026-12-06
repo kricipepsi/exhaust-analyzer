@@ -186,7 +186,7 @@
         "Valve Stem Seal and Guide Assembly",
         "Crankcase Ventilation (PCV) System"
       ],
-      "mechanical_failure_mode": "Oil consumption from mechanical engine wear producing POA_SIGNATURE chemistry: HC normal to moderately elevated (150-500 ppm), CO low (< 0.5%), lambda near 1.0. Oil enters the combustion chamber past worn rings, valve guides, or seals. Blue-white exhaust smoke is the confirmin...",
+      "mechanical_failure_mode": "Oil consumption from mechanical engine wear producing POA_SIGNATURE chemistry: HC high (> 500 ppm), CO low (< 0.5%), lambda near 1.0. Oil enters the combustion chamber past worn rings, valve guides, or seals. Blue-white exhaust smoke is the confirmin...",
       "ui_remediation_steps": [
         "Confirm oil consumption: check the oil level and service history. Consumption > 1 L per 1000 km is significant mechanical wear. Blue-white exhaust smoke confirms oil burning.",
         "Cold-start observation: a puff of blue smoke that clears within 2-5 seconds points to valve stem seals. Smoke that persists or worsens under load points to piston rings.",
