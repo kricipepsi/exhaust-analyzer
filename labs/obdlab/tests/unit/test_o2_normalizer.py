@@ -64,8 +64,12 @@ def test_narrowband_zone_midpoints(normalizer, volts, expected_lambda):
     (0.10, 1.05),   # wiki: §11.1 — lower bound of LEAN_STATE
     (0.40, 1.05),   # wiki: §11.1 — upper bound of LEAN_STATE
     (0.41, 1.00),   # wiki: §11.1 — lower bound of STOICHIOMETRIC_CENTER
-    (0.50, 1.00),   # wiki: §11.1 — upper bound of STOICHIOMETRIC_CENTER
-    (0.51, 0.95),   # wiki: §11.1 — lower bound of RICH_STATE
+    (0.405, 1.00),  # 0.005 V PID step between LEAN_STATE and STOICH_APPROACH: centre zone
+    (0.50, 1.00),   # wiki: §11.1 — STOICHIOMETRIC
+    (0.51, 1.00),   # wiki: §11.1 — lower bound of STOICH_RICH_SIDE (T-AUD-104)
+    (0.59, 1.00),   # wiki: §11.1 — upper bound of STOICH_RICH_SIDE (T-AUD-104)
+    (0.595, 1.00),  # 0.005 V PID step between STOICH_RICH_SIDE and RICH_STATE: centre zone (T-AUD-104)
+    (0.60, 0.95),   # wiki: §11.1 — lower bound of RICH_STATE (T-AUD-104)
     (0.90, 0.95),   # wiki: §11.1 — upper bound of RICH_STATE
 ])
 def test_narrowband_zone_boundaries(normalizer, volts, expected_lambda):
@@ -226,9 +230,11 @@ def test_wb_nb_sim_zone_midpoints(normalizer, volts, expected_lambda):
     (0.10, 1.05),   # wiki: §11.3 — lower bound of LEAN_STATE
     (0.40, 1.05),   # wiki: §11.3 — upper bound of LEAN_STATE
     (0.41, 1.00),   # wiki: §11.3 — lower bound of STOICHIOMETRIC_CENTER
-    (0.50, 1.00),   # wiki: §11.3 — upper bound of STOICHIOMETRIC_CENTER
-    (0.51, 0.95),   # wiki: §11.3 — lower bound of RICH_STATE
-    (0.90, 0.95),   # wiki: §11.3 — upper bound of RICH_STATE
+    (0.50, 1.00),   # wiki: §11.3 → §11.1 — STOICHIOMETRIC
+    (0.59, 1.00),   # wiki: §11.3 → §11.1 — upper bound of STOICH_RICH_SIDE (T-AUD-104)
+    (0.595, 1.00),  # 0.005 V PID step below RICH_STATE: centre zone (T-AUD-104)
+    (0.60, 0.95),   # wiki: §11.3 → §11.1 — lower bound of RICH_STATE (T-AUD-104)
+    (0.90, 0.95),   # wiki: §11.3 → §11.1 — upper bound of RICH_STATE
 ])
 def test_wb_nb_sim_zone_boundaries(normalizer, volts, expected_lambda):
     """Zone boundaries map to correct lambda with WIDEBAND_NB_SIM mode."""
