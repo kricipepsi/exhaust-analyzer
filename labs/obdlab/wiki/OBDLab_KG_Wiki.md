@@ -1046,7 +1046,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 
 | PID | SI | StI | Reasoning |
 |---|---|---|---|
-| MAP | Lower vacuum (45 kPa vs 30) | Lower throughout | Poor volumetric efficiency |
+| MAP | Lower vacuum (about 54–74 kPa, 8–14 inHg, vs 27–40) | Lower throughout | Poor volumetric efficiency |
 | Misfire counters | Random or multiple cylinders | Worse | Valves opening at wrong time |
 | Wideband λ | Normal or slightly lean | Normal | Not a mixture issue |
 | STFT | Slightly positive | Positive | ECU compensates for incomplete burn |

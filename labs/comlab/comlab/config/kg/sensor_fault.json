@@ -86,7 +86,7 @@
       "mechanical_failure_mode": "MAP sensor internal reference pressure cell shifts from calibration, reporting a biased manifold pressure that corrupts the speed-density fuel calculation and produces a sustained lean or rich mixture depending on drift direction.",
       "ui_remediation_steps": [
         "With ignition on, engine off: MAP sensor should read close to barometric pressure (typically 100\u2013103 kPa at sea level). Any reading more than 3 kPa off is suspect.",
-        "With engine at warm idle: MAP should read 30\u201350 kPa (naturally aspirated idle vacuum). A reading significantly higher or lower at known-good idle conditions confirms drift.",
+        "With engine at warm idle: MAP should read about 27\u201340 kPa at sea level (18\u201322 inHg naturally aspirated idle vacuum). A reading significantly higher or lower at known-good idle conditions confirms drift.",
         "Compare MAP reading to expected vacuum on the fuel trim graph \u2014 if the MAP is high (under-reading vacuum) when trims are positive, a lean bias from the MAP is confirmed.",
         "Replace the MAP sensor.",
         "After replacement, re-verify key-on reading and idle vacuum reading against known-good values.",
