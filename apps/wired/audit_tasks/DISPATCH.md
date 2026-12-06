@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-110` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 20 min | override dtc gating |
+| `T-AUD-62` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 15 min | codeaudit fixplan g1b sourcing |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-110` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A C2-C9 override in `_score_rule` never fires a rule whose GATING DTC row fails.
-  `repo\apps\wired\audit_tasks/T-AUD-110_override_dtc_gating(3).md`
+**`T-AUD-62` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For the two sourced G1b pairs (healthy narrowband O2 switching frequency: P018 and P019 of `codeaudit/mismatch_triage.csv`), the sourcing sheet `codeaudit/sourcing/G1b.csv` says what the fetched sourc
+  `repo\apps\wired\audit_tasks/T-AUD-62_codeaudit_fixplan_g1b_sourcing(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-110
+- **2/5** — 1: T-AUD-62
