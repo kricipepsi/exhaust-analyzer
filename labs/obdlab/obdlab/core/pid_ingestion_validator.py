@@ -72,6 +72,7 @@ class PIDIngestionValidator:
         bank-2 null contract breach.
         """
         sanitized = self._apply_unit_conversions(raw_user_inputs)
+        self._validate_number_of_banks(sanitized)
         self._validate_bounds(sanitized)
         self._check_dna_rpm(sanitized, dna_view)
         self._enforce_bank2_contract(sanitized)
@@ -79,6 +80,20 @@ class PIDIngestionValidator:
         self._validate_per_cylinder_misfire_counts(raw_user_inputs, sanitized)
         self._validate_ltft_cell_vector(raw_user_inputs, sanitized)
         return sanitized
+
+    def _validate_number_of_banks(self, sanitized: dict) -> None:
+        """number_of_banks is int 1 or 2; None means absent (default 1) (T-AUD-114).
+
+        Any other value skipped the bank-2 bounds (!= 2) and the bank-1 null contract (!= 1).
+        """
+        if "number_of_banks" not in sanitized:
+            return
+        banks = sanitized["number_of_banks"]
+        if banks is None:
+            sanitized["number_of_banks"] = 1
+            return
+        if _is_bool(banks) or not isinstance(banks, int) or banks not in (1, 2):
+            raise PIDValidationError(f"number_of_banks: expected int 1 or 2, got {banks!r}")
 
     def _validate_ltft_cell_vector(self, raw_user_inputs: dict, sanitized: dict) -> None:
         """Validate and ferry ltft_cell_vector.

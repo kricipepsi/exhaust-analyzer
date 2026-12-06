@@ -500,3 +500,33 @@ def test_ltft_and_misfire_finite_values_unchanged():
     })
     assert result["ltft_cell_vector"] == {0: 5.5, 3: -2.0}
     assert result["per_cylinder_misfire_counts"] == {1: 4, 2: 0}
+
+
+# ======================================================================
+# T-AUD-114 — number_of_banks is int 1 or 2
+# ======================================================================
+
+@pytest.mark.parametrize("banks", [0, 3, -1, "2", 2.0, True, float("nan"), [2]])
+def test_number_of_banks_rejects_other_values(banks):
+    """T-AUD-114: any value but 1/2 skipped the bank-2 bounds (!= 2) and the bank-1 null contract (!= 1)."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="number_of_banks: expected"):
+        validator.validate_and_convert({"number_of_banks": banks, "shrtft2": float("nan")})
+
+
+@pytest.mark.parametrize("inputs", [{}, {"number_of_banks": None}])
+def test_number_of_banks_absent_or_none_is_one(inputs):
+    """T-AUD-114: absent or None means one bank (the documented default); the bank-1 null contract applies."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="shrtft2"):
+        validator.validate_and_convert({**inputs, "shrtft2": 1.0})
+
+
+@pytest.mark.parametrize("banks", [1, 2])
+def test_number_of_banks_valid_values_unchanged(banks):
+    """T-AUD-114: 1 and 2 pass and stay in the output unchanged."""
+    validator = _make_validator()
+    inputs = {"number_of_banks": banks}
+    if banks == 2:
+        inputs.update(shrtft2=1.0, longft2=-2.0)
+    assert validator.validate_and_convert(inputs)["number_of_banks"] == banks
