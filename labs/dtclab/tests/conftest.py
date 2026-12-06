@@ -142,9 +142,9 @@ def classify_context_oracle(
     """Mirror of classify_historical_context per DTC_VOCABULARY.md §9."""
     if coolant_temp_c < 60:  # wiki: §9 — cold-start priority first
         return HistoricalFaultContext.COLD_START_TRANSIT_FAULT
-    if engine_rpm < 1000 and calculated_load_pct < 25:  # wiki: §9
+    if engine_rpm < 1000 and calculated_load_pct < 30:  # wiki: §9
         return HistoricalFaultContext.HISTORICAL_IDLE_FAULT
-    if engine_rpm > 2000 and calculated_load_pct > 45:  # wiki: §9
+    if engine_rpm > 2000 and calculated_load_pct > 70:  # wiki: §9
         return HistoricalFaultContext.HISTORICAL_LOAD_FAULT
     return HistoricalFaultContext.UNKNOWN
 

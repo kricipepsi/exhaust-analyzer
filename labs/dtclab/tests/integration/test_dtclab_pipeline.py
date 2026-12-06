@@ -276,7 +276,7 @@ def test_pipeline_historical_context_load():
     ff = _raw_freeze_frame()
     ff["coolant_temp_c"] = 90.0
     ff["engine_rpm"] = 3500
-    ff["calculated_load_pct"] = 65.0
+    ff["calculated_load_pct"] = 75.0
 
     payload = sanitizer.sanitize(
         raw_dtcs=_raw_dtcs_empty(),

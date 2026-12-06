@@ -329,8 +329,8 @@ class HistoricalFaultContext(StrEnum):
     Source: OBD_VOCABULARY.md §14.
     """
 
-    HISTORICAL_IDLE_FAULT = "HISTORICAL_IDLE_FAULT"  # ff_engine_speed < 1000 AND ff_calculated_load < 25.0
-    HISTORICAL_LOAD_FAULT = "HISTORICAL_LOAD_FAULT"  # ff_engine_speed > 2000 AND ff_calculated_load > 45.0
+    HISTORICAL_IDLE_FAULT = "HISTORICAL_IDLE_FAULT"  # ff_engine_speed < 1000 AND ff_calculated_load < 30.0
+    HISTORICAL_LOAD_FAULT = "HISTORICAL_LOAD_FAULT"  # ff_engine_speed > 2000 AND ff_calculated_load > 70.0
     COLD_START_TRANSIT_FAULT = "COLD_START_TRANSIT_FAULT"  # ff_coolant_temp < 60 °C
     UNKNOWN = "UNKNOWN"  # freeze-frame data insufficient for classification
 

@@ -142,11 +142,11 @@ def _derive_load_high_low_rpm(load_pct: float, rpm: int) -> bool:
 def _derive_iat_ect_bias(
     iat_c: float, ect_c: float, rpm: int
 ) -> bool:
-    """ff_iat_ect_biased: IAT/ECT delta > 30 °C at zero RPM.
+    """ff_iat_ect_biased: IAT − ECT > 30 °C (signed) at zero RPM; ECT above IAT after a hot soak is normal.
 
     wiki: DTC_VOCABULARY.md §12.3
     """
-    return abs(iat_c - ect_c) > 30 and rpm == 0  # wiki: §12.3
+    return (iat_c - ect_c) > 30 and rpm == 0  # wiki: §12.3; TW0135 signed (T-AUD-92)
 
 
 def _derive_fuel_spark_cut_at_crank(

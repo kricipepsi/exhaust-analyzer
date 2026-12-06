@@ -231,7 +231,7 @@ MID_KEY_PATTERN: str = r"^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$"
      ff_open_loop_at_fault        ← fuel_system_status in (OL, OL_FAULT, OL_DRIVE)
      ff_load_high_at_low_rpm      ← calculated_load_pct > 70 AND engine_rpm < 1500
      ff_ect_warmup                ← coolant_temp_c < 60
-     ff_iat_ect_biased            ← abs(iat - ect) > 30 AND engine_rpm == 0
+     ff_iat_ect_biased            ← (iat - ect) > 30 AND engine_rpm == 0
      ff_timing_retard_severe      ← ignition_advance_deg < -10
      ff_codes_cleared_invalidated ← bool(codes_cleared)
 4. Return FreezeFrameRecord with flags populated
@@ -258,8 +258,8 @@ and appends if not already present.
 
 ```
 Priority 1: coolant_temp_c < 60                               → COLD_START_TRANSIT_FAULT
-Priority 2: engine_rpm < 1000 AND calculated_load_pct < 25    → HISTORICAL_IDLE_FAULT
-Priority 3: engine_rpm > 2000 AND calculated_load_pct > 45    → HISTORICAL_LOAD_FAULT
+Priority 2: engine_rpm < 1000 AND calculated_load_pct < 30    → HISTORICAL_IDLE_FAULT
+Priority 3: engine_rpm > 2000 AND calculated_load_pct > 70    → HISTORICAL_LOAD_FAULT
 Default:                                                        → UNKNOWN
 ```
 

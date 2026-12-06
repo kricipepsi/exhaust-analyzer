@@ -96,8 +96,8 @@ class HistoricalFaultContext(StrEnum):
     Source: DTC_VOCABULARY.md §9.
     """
 
-    HISTORICAL_IDLE_FAULT = "HISTORICAL_IDLE_FAULT"  # wiki: §9 — RPM < 1000, load < 25%
-    HISTORICAL_LOAD_FAULT = "HISTORICAL_LOAD_FAULT"  # wiki: §9 — RPM > 2000, load > 45%
+    HISTORICAL_IDLE_FAULT = "HISTORICAL_IDLE_FAULT"  # wiki: §9 — RPM < 1000, load < 30%
+    HISTORICAL_LOAD_FAULT = "HISTORICAL_LOAD_FAULT"  # wiki: §9 — RPM > 2000, load > 70%
     COLD_START_TRANSIT_FAULT = "COLD_START_TRANSIT_FAULT"  # wiki: §9 — ECT < 60°C (priority first)
     UNKNOWN = "UNKNOWN"  # wiki: §9 — none of the above
 

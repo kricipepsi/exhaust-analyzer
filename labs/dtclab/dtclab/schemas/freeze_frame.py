@@ -84,7 +84,7 @@ class FreezeFrameRecord(BaseModel):
     # wiki: §12.3 — coolant_temp_c < 60
 
     ff_iat_ect_biased: bool = False
-    # wiki: §12.3 — |intake_air_temp_c − coolant_temp_c| > 30 AND engine_rpm == 0
+    # wiki: §12.3 — intake_air_temp_c − coolant_temp_c > 30 (signed) AND engine_rpm == 0
 
     ff_timing_retard_severe: bool = False
     # wiki: §12.3 — ignition_advance_deg < −10

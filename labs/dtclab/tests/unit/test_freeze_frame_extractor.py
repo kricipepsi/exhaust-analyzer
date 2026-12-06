@@ -204,11 +204,12 @@ class TestFlagIATEctBiased:
         )
         assert ff.ff_iat_ect_biased is True
 
-    def test_ect_higher_than_iat_delta_triggers(self):
+    def test_ect_higher_than_iat_does_not_trigger(self):
+        # T-AUD-92 (TW0135): signed IAT - ECT; ECT above IAT after a hot soak is normal
         ff = extract_freeze_frame(
-            _valid_raw(intake_air_temp_c=10.0, coolant_temp_c=45.0, engine_rpm=0)
+            _valid_raw(intake_air_temp_c=40.0, coolant_temp_c=88.0, engine_rpm=0)
         )
-        assert ff.ff_iat_ect_biased is True
+        assert ff.ff_iat_ect_biased is False
 
     def test_rpm_not_zero_suppresses(self):
         ff = extract_freeze_frame(

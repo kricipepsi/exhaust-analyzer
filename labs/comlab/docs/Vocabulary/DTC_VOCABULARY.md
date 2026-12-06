@@ -250,8 +250,8 @@ Trigger conditions (priority order: cold-start first, then idle, then load, else
 | Value | Trigger condition |
 |---|---|
 | `COLD_START_TRANSIT_FAULT` | `coolant_temp_c < 60°C` |
-| `HISTORICAL_IDLE_FAULT` | `engine_rpm < 1000` AND `calculated_load_pct < 25` |
-| `HISTORICAL_LOAD_FAULT` | `engine_rpm > 2000` AND `calculated_load_pct > 45` |
+| `HISTORICAL_IDLE_FAULT` | `engine_rpm < 1000` AND `calculated_load_pct < 30` |
+| `HISTORICAL_LOAD_FAULT` | `engine_rpm > 2000` AND `calculated_load_pct > 70` |
 | `UNKNOWN` | none of the above |
 
 This enum is **absent from the older COMLab vocab** — adopted here as DTCLab-owned per architect decision 2026-05-19.
@@ -347,7 +347,7 @@ Computed by `freeze_frame_extractor.py` from the mandatory PIDs:
 | `ff_open_loop_at_fault` | `fuel_system_status ∈ {OL, OL_FAULT, OL_DRIVE}` |
 | `ff_load_high_at_low_rpm` | `calculated_load_pct > 70` AND `engine_rpm < 1500` |
 | `ff_ect_warmup` | `coolant_temp_c < 60` |
-| `ff_iat_ect_biased` | `|intake_air_temp_c − coolant_temp_c| > 30` AND `engine_rpm == 0` |
+| `ff_iat_ect_biased` | `intake_air_temp_c − coolant_temp_c > 30` (signed) AND `engine_rpm == 0` |
 | `ff_timing_retard_severe` | `ignition_advance_deg < −10` |
 | `ff_codes_cleared_invalidated` | `codes_cleared` (from session context) |
 | `ff_fuel_spark_cut_at_crank` | `fuel_system_status == OL_FAULT` AND `vehicle_speed_kmh == 0` AND `engine_rpm <= 180` |

@@ -31,7 +31,7 @@
     "chemical_state": null
   },
   "expected_routing_tags": ["MISFIRE_HISTORY", "LEAN_HISTORY", "CYLINDER_FLUID_MISFIRE"],
-  "expected_hfc": "HISTORICAL_LOAD_FAULT",
+  "expected_hfc": "UNKNOWN",
   "expected_flags": {
     "ff_open_loop_at_fault": false,
     "ff_ect_warmup": false,
