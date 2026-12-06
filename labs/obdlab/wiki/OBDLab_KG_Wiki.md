@@ -111,7 +111,7 @@ Values outside these bounds raise `ValueError` and block all downstream processi
 | `longft1` | −100.0 | +99.22 | % | Bank 1 |
 | `shrtft2` | −100.0 | +99.22 | % | Only validated when `number_of_banks == 2` |
 | `longft2` | −100.0 | +99.22 | % | Only validated when `number_of_banks == 2` |
-| `intake_air_temp_c` | −40 | 80 | °C | |
+| `intake_air_temp_c` | −40 | 140 | °C | heat-soaked idle and non-intercooled turbo read above 80 |
 | `throttle_pos_pct` | 0 | 100 | % | |
 | `control_module_voltage_v` | 0 | 18 | V | |
 

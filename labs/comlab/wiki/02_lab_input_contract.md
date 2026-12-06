@@ -96,7 +96,7 @@ after `chemical_state`.
 | `total_trim_correction_delta_b2` | float % | −200…+200 | bank-2 twin; `_b1`/`_b2` asymmetry → `T-COMV2-BANK-FUSE-1` |
 | `lambda_perception_delta` | float | — | OBD λ-perception vs reality half; → `T-COMV2-ECU-FUSE-1` |
 | `normalized_obd_lambda` | float | 0.7–1.3 | ECU's perceived λ; compare to GAS `lambda_chem` |
-| `ve_pct` / `ve_validity` | float % / Enum | 0–100 | volumetric efficiency + trust flag; → `T-COMV2-VE-GATE-1` |
+| `ve_pct` / `ve_validity` | float % / Enum | 0–200 (boosted engines and steam overshoot read above 100) | volumetric efficiency + trust flag; → `T-COMV2-VE-GATE-1` |
 | `rpm_state_bucket` | Enum: STABILIZED_IDLE / REGULATORY_HIGH_IDLE / STRESS_IDLE / COLD_OPEN_LOOP_INVALID | — | which RPM context the trims apply to; the two-point key |
 | `trim_analytics_gate` | Enum (9 values) | — | whether trim data is reliable (VALID / ENGINE_COLD / OPEN_LOOP / …) |
 | `fuel_system_status` | Enum: CL / OL / OL_DRIVE / OL_FAULT | — | closed/open-loop; → `T-COMV2-FUELSYS-GATE-1` |
