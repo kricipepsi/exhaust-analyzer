@@ -257,8 +257,11 @@
         "gas_lab_state": "POA_SIGNATURE",
         "obd_live_pids": {
           "longft1": {
-            "operator": "GREATER_THAN_OR_EQUAL",
-            "value": -10.0
+            "operator": "IN_RANGE",
+            "value": [
+              -10.0,
+              10.0
+            ]
           }
         },
         "dtc_lab_status": {
@@ -668,7 +671,7 @@
           "shrtft1": {
             "operator": "IN_RANGE",
             "value": [
-              -10.0,
+              -25.0,
               10.0
             ]
           }
@@ -876,9 +879,9 @@
       "cross_domain_matrix": {
         "gas_lab_state": "CAM_TIMING_RETARDED_MAP",
         "obd_live_pids": {
-          "shrtft1": {
-            "operator": "GREATER_THAN",
-            "value": 5.0
+          "longft1": {
+            "operator": "LESS_THAN_OR_EQUAL",
+            "value": -10.0
           }
         },
         "dtc_lab_status": {
