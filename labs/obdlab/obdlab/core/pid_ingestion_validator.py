@@ -213,9 +213,12 @@ class PIDIngestionValidator:
                     if canon_key not in inputs and value is not None:
                         _require_finite_number(key, value)
                         try:
-                            result[canon_key] = convert_fn(value)
+                            converted = convert_fn(value)
                         except OverflowError as exc:  # int too large for float (T-AUD-112)
                             raise PIDValidationError(f"{key}: value too large to convert") from exc
+                        if not math.isfinite(converted):  # 1e308 * 6.895 is inf (T-AUD-112 review F1)
+                            raise PIDValidationError(f"{key}: value too large to convert")
+                        result[canon_key] = converted
                     # Drop the alternate — canonical form is the output
                     matched = True
                     break

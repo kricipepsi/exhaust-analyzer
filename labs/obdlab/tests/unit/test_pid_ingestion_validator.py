@@ -423,12 +423,15 @@ def test_bank2_omitted_defaults_to_one_bank_raises_on_non_null_longft2():
 ALTERNATE_KEYS = ["coolant_temp_f", "manifold_vacuum_psi", "manifold_vacuum_inhg", "mass_airflow_lbmin"]
 
 
-@pytest.mark.parametrize("value", [True, False, "12", [1.0], float("nan"), float("inf"), 10**309])
+@pytest.mark.parametrize(
+    "value",
+    [True, False, "12", [1.0], float("nan"), float("inf"), float("-inf"), 10**309, -(10**309), 1e308, -1e308],
+)
 @pytest.mark.parametrize("key", ALTERNATE_KEYS)
 def test_alternate_unit_rejects_non_numeric(key, value):
-    """T-AUD-112: a bool converted to an in-bounds float; str/list raised TypeError, 10**309 OverflowError."""
+    """T-AUD-112: a bool converted to an in-bounds float; str/list raised TypeError, 10**309 OverflowError, 1e308 became inf (review F1)."""
     validator = _make_validator()
-    with pytest.raises(PIDValidationError, match=key.rsplit("_", 1)[0]):
+    with pytest.raises(PIDValidationError, match=key):
         validator.validate_and_convert({key: value})
 
 
