@@ -62,7 +62,7 @@
       "mechanical_failure_mode": "Degraded or failed MAF sensor electronics produce a consistently low airflow signal that does not correspond to actual airflow, causing the ECU to under-fuel and generating a persistent lean condition with associated DTCs.",
       "ui_remediation_steps": [
         "Compare the MAF reading (g/s) on the scan tool to the expected value for the engine's idle RPM and displacement \u2014 typical warm-idle MAF is about 1 g/s per litre of displacement (about 2 g/s for a 2.0 L engine).",
-        "Check MAF signal plausibility: if the MAF reads low at idle AND the engine is running lean (trim > +15 %), suspect MAF hardware failure.",
+        "Check MAF signal plausibility: if the MAF reads low at idle with trim only 0 to +8 % that rises by +10 % or more under load, suspect MAF under-report (hardware or contamination).",
         "Try cleaning the MAF element with dedicated MAF cleaner first \u2014 if contamination is the cause, trim will recover (see ERR-LC-002).",
         "If cleaning does not restore correct readings, replace the MAF sensor.",
         "After replacement, verify g/s reading matches expected for the engine size and trim returns to \u00b15 %.",
@@ -133,7 +133,7 @@
       ],
       "mechanical_failure_mode": "Contaminated downstream O2 sensor produces a signal pattern that mimics a failed catalyst \u2014 switching where it should be flat \u2014 triggering false P0420/P0430 catalyst efficiency DTCs when the catalyst is mechanically intact.",
       "ui_remediation_steps": [
-        "Verify catalyst efficiency test conditions: coolant temp > 80 \u00b0C, no misfire DTCs, no fuel trim beyond \u00b110 %. If any precondition is broken, fix it first and retest \u2014 false P0420 is common when fuel trim is skewed.",
+        "Verify catalyst efficiency test conditions: coolant temp \u2265 70 \u00b0C, no misfire DTCs, no fuel trim beyond \u00b110 %. If any precondition is broken, fix it first and retest \u2014 false P0420 is common when fuel trim is skewed.",
         "Compare upstream vs downstream O2 sensor waveforms in live data. A healthy catalyst: downstream is nearly flat (< 0.5 Hz switching). A contaminated downstream sensor: switching at nearly the same frequency as the upstream sensor.",
         "Inspect downstream O2 sensor connector and bung for moisture, oil residue, or coolant seepage \u2014 these are the common contamination routes.",
         "Substitute a known-good downstream sensor (or a new one) and retest \u2014 if P0420 does not return over one complete drive cycle, the original sensor was the fault.",

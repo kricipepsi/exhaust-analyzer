@@ -64,7 +64,7 @@
       ],
       "mechanical_failure_mode": "ECM internal processor integrity self-check failure \u2014 watchdog timeout, ROM checksum mismatch, KAM corruption, or internal memory fault. ECU self-reports P0606 when its self-test detects a hardware-level fault in the processor or memory subsystem.",
       "ui_remediation_steps": [
-        "Verify battery voltage is stable \u2014 check charging system output (13.5\u201314.5 V at 2000 RPM) and battery resting voltage (\u2265 12.4 V). A failing alternator or weak battery can cause intermittent ECU voltage dropout that triggers phantom P0606.",
+        "Verify battery voltage is stable \u2014 check charging system output (13.5\u201314.8 V at 2000 RPM; above 15.0 V suspect the regulator) and battery resting voltage (\u2265 12.4 V). A failing alternator or weak battery can cause intermittent ECU voltage dropout that triggers phantom P0606.",
         "Check for companion DTCs \u2014 P0562 (system voltage low), P0563 (system voltage high), P0641 (5V reference open), P0642 (5V reference low), or P0643 (5V reference high) suggest the root cause is power-supply, not the ECU itself.",
         "Inspect ECU ground points and harness connectors for corrosion, loose terminals, or water ingress. A poor ground or intermittent connection can mimic an internal ECU fault.",
         "Clear DTCs and re-test under the same operating conditions. If P0606 returns immediately with no companion power-supply DTCs, the ECU internal fault is genuine.",
