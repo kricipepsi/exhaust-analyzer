@@ -84,7 +84,7 @@ q2.json
 ### Context ###
 - G1a pairs: the COMLab rule rows for stuck and biased narrowband sensors (`registry/rules/sensor_fault.json`,
   `config/global_fault_registry.json`, `config/kg/sensor_fault.json`) and the OBDLab zone boundary
-  (`labs/obdlab/obdlab/core/o2_normalizer.py:31`), against the OBDLab wiki §11-§12 values (OW0079, OW0140, OW0154, OW0156).
+  (`repo/labs/obdlab/obdlab/core/o2_normalizer.py:31`), against the OBDLab wiki §11-§12 values (OW0079, OW0140, OW0154, OW0156).
 - A wrong verdict makes the fix row edit a correct value; `UNSOURCED` costs only a later fetch.
 
 ### Preconditions ###
