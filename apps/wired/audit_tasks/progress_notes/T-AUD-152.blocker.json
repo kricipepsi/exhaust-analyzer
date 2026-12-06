@@ -1,0 +1,32 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-152",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-152_v1_retire_tests_prior_tag(2).md",
+  "date": "2026-12-07",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 defines the conversion as dropping use_v2_registry=False (or setting USE_V2_REGISTRY=1); the step-1 checker also fails a kept SHARED test whose parameter is named `router`, so an R2-only conversion of the module fixture cannot reach SLICE OK.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-152_v1_retire_tests_prior_tag(2).md:52",
+      "task_says": "Convert = build the v2 path instead of v1: drop `use_v2_registry=False` (the default is v2), or set `USE_V2_REGISTRY` to `\"1\"`; change no assert.",
+      "tree_says": "apps/wired/audit_tasks/codeaudit/v1_slice_check.py:6 \"the v1 switch or it takes the v1 module fixture `router` (converted tests use `router_v2`).\"; :61 \"if \"router\" in args:\"",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -I ../../apps/wired/audit_tasks/codeaudit/v1_slice_check.py T-AUD-152 | grep -v ^deleted   # at commit 6998d270",
+      "settling_output": "ERROR tests/unit/test_symptom_prior.py::test_prior_table_loaded (SHARED): takes the v1 fixture `router` [x6 SHARED tests]\nSLICE FAIL T-AUD-152 6 error(s)",
+      "severity": "soft",
+      "chosen_interpretation": "Followed the checker's stated convention: renamed the converted module fixture `router` to `router_v2` in both files and replaced the name in the 6 SHARED tests (parameter and body references). Assert values and semantics are unchanged; only the identifier changed. Separate commit a4cbde18, so Cowork can revert it alone.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Deleted 21 V1_ONLY tests, converted both router fixtures to v2 (commit 6998d270)",
+    "Renamed the converted fixture to router_v2 (commit a4cbde18); step 1 SLICE OK deleted 21 kept 6; step 3 574 passed"
+  ],
+  "not_done": [],
+  "cheats_declined": ["Did not edit v1_slice_check.py or v1_test_slices.md (Cowork's files)"],
+  "dispatch_rounds_spent": 1
+}
