@@ -19,10 +19,10 @@ Cowork; `Plan: NONE` (every value set by ruling R1; the rehearsal is the plan). 
 ### Gate rehearsal ###
 | step | state | evidence |
 |---|---|---|
-| 1 | RAN | registry 510 passed 5 skipped; comlab 614 passed |
-| 2 | RAN | wired 193 passed; new test 4 passed (4 failed on the base) |
-| 3 | RAN | changed 0 of 314; accuracy 224 (before 224) |
-| 4 | RAN | patch saved from the rehearsal diff |
+| step 1 | RAN | registry 510 passed 5 skipped; comlab 614 passed |
+| step 2 | RAN | wired 193 passed; new test 4 passed (4 failed on the base) |
+| step 3 | RAN | changed 0 of 314; accuracy 224 (before 224) |
+| step 4 | RAN | patch saved from the rehearsal diff |
 
 ### Exclusivity ###
 No other implementer runs.
