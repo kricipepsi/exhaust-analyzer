@@ -45,7 +45,7 @@ from comlab.schemas.vocabulary import (
 
 
 @pytest.fixture(scope="module")
-def router(registry_path) -> FaultAtlasRouter:
+def router_v2(registry_path) -> FaultAtlasRouter:
     kg = FaultAtlasKG()
     analytics = PowerLossAnalytics()
     return FaultAtlasRouter(str(registry_path), kg, analytics)
@@ -146,22 +146,22 @@ def _make_request(
 # ---------------------------------------------------------------------------
 
 
-def test_prior_table_loaded(router: FaultAtlasRouter) -> None:
+def test_prior_table_loaded(router_v2: FaultAtlasRouter) -> None:
     """Prior table is loaded from symptom_prior.yaml."""
-    assert len(router._prior_table) >= 3
-    assert router._prior_weight == pytest.approx(0.10)
-    assert "running_rough" in router._prior_table
-    assert router._prior_table["running_rough"]["family"] == "misfire"
+    assert len(router_v2._prior_table) >= 3
+    assert router_v2._prior_weight == pytest.approx(0.10)
+    assert "running_rough" in router_v2._prior_table
+    assert router_v2._prior_table["running_rough"]["family"] == "misfire"
 
 
-def test_hard_start_cold_prior(router: FaultAtlasRouter) -> None:
+def test_hard_start_cold_prior(router_v2: FaultAtlasRouter) -> None:
     """hard_start_cold → rich_mixture prior is loaded and correct."""
-    assert router._prior_table["hard_start_cold"]["family"] == "rich_mixture"
+    assert router_v2._prior_table["hard_start_cold"]["family"] == "rich_mixture"
 
 
-def test_non_starter_prior(router: FaultAtlasRouter) -> None:
+def test_non_starter_prior(router_v2: FaultAtlasRouter) -> None:
     """non_starter → non_starter prior is loaded and correct."""
-    assert router._prior_table["non_starter"]["family"] == "non_starter"
+    assert router_v2._prior_table["non_starter"]["family"] == "non_starter"
 
 
 # ---------------------------------------------------------------------------
