@@ -190,15 +190,15 @@
         "HORIZON_ADAPTIVE",
         "HORIZON_MODERN"
       ],
-      "ui_diagnostic_string": "Catalyst has lost all conversion \u2014 oxidation and reduction both failed. Tailpipe HC exceeds 250 ppm with-cat, CO above 1.5 %, CO2 below 13 %, post-cat O2 flat at reference voltage.",
+      "ui_diagnostic_string": "Catalyst has lost all conversion \u2014 oxidation and reduction both failed. Tailpipe HC exceeds 250 ppm with-cat, CO above 1.5 %, CO2 below 13 %, post-cat O2 mirrors the upstream switching (0.1-0.9 V).",
       "cross_domain_matrix": {
         "gas_lab_state": "CATALYST_OVERWHELMED",
         "obd_live_pids": {
           "o2_b1s2_v": {
             "operator": "IN_RANGE",
             "value": [
-              0.4,
-              0.5
+              0.1,
+              0.9
             ]
           }
         },
