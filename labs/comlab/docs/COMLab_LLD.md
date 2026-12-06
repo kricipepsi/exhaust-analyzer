@@ -402,7 +402,7 @@ flags, incl. `ff_fuel_spark_cut_at_crank` for the no-start branch) and
 > - `GasLabPayload` adds `gas_co2`/`gas_nox` and six optional `high_idle_*`
 >   channels (R3b PID resolver). `chemical_state` is the canonical
 >   `ChemicalSignature` label set (an opaque string at this boundary).
-> - `OBDLiveDataPayload` widened `total_trim_correction_delta` to **[-254, 254]**
+> - `OBDLiveDataPayload` bounds `total_trim_correction_delta` to **[-200, 198.44]**
 >   (railed STFT+LTFT), and added `total_trim_correction_delta_b2`,
 >   `lambda_perception_delta`, `per_bank_trim_delta`, `per_cylinder_misfire_counts`,
 >   `ltft_cell_vector`, `control_module_voltage_v` (VPWR pre-check), `w_theo`/

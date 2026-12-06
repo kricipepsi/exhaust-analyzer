@@ -225,7 +225,7 @@ Defined in `COMLab/comlab/schemas/ingestion.py` (Pydantic). Each owned by its re
 // OBDLivePayload — owned by OBDLab (11-field computed payload per T-FX-1)
 {
   "engine_warmed": true,
-  "total_trim_correction_delta": -35.0,    // STFT+LTFT aggregated; range −254..+254 %
+  "total_trim_correction_delta": -35.0,    // STFT+LTFT aggregated; range −200..+198.44 % (J1979)
   "normalized_obd_lambda": 0.85,           // float | None — Optional for no-OBD fallback (T-FX-7)
   "ve_pct": 72.5,                          // volumetric efficiency %
   "ve_validity": "VALID",                  // VEValidity enum
