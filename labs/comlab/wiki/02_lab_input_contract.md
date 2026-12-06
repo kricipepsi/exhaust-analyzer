@@ -100,7 +100,7 @@ after `chemical_state`.
 | `rpm_state_bucket` | Enum: STABILIZED_IDLE / REGULATORY_HIGH_IDLE / STRESS_IDLE / COLD_OPEN_LOOP_INVALID | — | which RPM context the trims apply to; the two-point key |
 | `trim_analytics_gate` | Enum (9 values) | — | whether trim data is reliable (VALID / ENGINE_COLD / OPEN_LOOP / …) |
 | `fuel_system_status` | Enum: CL / OL / OL_DRIVE / OL_FAULT | — | closed/open-loop; → `T-COMV2-FUELSYS-GATE-1` |
-| `o2_failure_mode` | Enum (7 values incl. WIDEBAND_OFFSET_CANDIDATE) | — | O₂ behaviour; → `T-COMV2-O2OFFSET-1` |
+| `o2_failure_mode` | Enum (4 values: NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE) | — | O₂ behaviour; → `T-COMV2-O2OFFSET-1` |
 | `maf_status` / `map_status` | Enum (4 values) | — | sensor health + calibration flag |
 | `per_bank_trim_delta` | float \| None | — | per-bank asymmetry (None on single-bank) → `T-COMV2-BANK-FUSE-1` |
 | `per_cylinder_misfire_counts` | list[int] | — | misfire localiser → `T-COMV2-MISFIRE-LOC-1` |
