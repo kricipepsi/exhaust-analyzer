@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-79` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 20 min | codeaudit fixplan g5c trim gates |
+| `T-AUD-82` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 15 min | codeaudit fixplan g7 sourcing |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-79` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — Three v1 `obd_live_pids` trim gates in `labs/comlab/comlab/config/global_fault_registry.json` follow ruling T-AUD-78: ERR-MW-003 (WORN_PISTON_RINGS) `shrtft1` IN_RANGE `[-25.0, 10.0]`; ERR-CT-003 (CAM
-  `repo\apps\wired\audit_tasks/T-AUD-79_codeaudit_fixplan_g5c_trim_gates(3).md`
+**`T-AUD-82` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For the three G7 pairs (warm-idle intake manifold pressure of a healthy engine, a worn engine and an engine with wrong valve timing: P037, P038 and P044 of `codeaudit/mismatch_triage.csv`), the sourci
+  `repo\apps\wired\audit_tasks/T-AUD-82_codeaudit_fixplan_g7_sourcing(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-79
+- **2/5** — 1: T-AUD-82
