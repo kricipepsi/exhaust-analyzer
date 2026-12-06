@@ -1172,7 +1172,7 @@
         "obd_live_pids": {
           "longft1": {
             "operator": "LESS_THAN_OR_EQUAL",
-            "value": -15.0
+            "value": -10.0
           }
         },
         "dtc_lab_status": {
@@ -1202,7 +1202,7 @@
         "obd_live_pids": {
           "longft1": {
             "operator": "LESS_THAN_OR_EQUAL",
-            "value": -12.0
+            "value": -10.0
           }
         },
         "dtc_lab_status": {
@@ -1267,7 +1267,7 @@
         "obd_live_pids": {
           "longft1": {
             "operator": "LESS_THAN_OR_EQUAL",
-            "value": -20.0
+            "value": -23.0
           }
         },
         "dtc_lab_status": {
