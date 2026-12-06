@@ -172,7 +172,7 @@
         "MAP Sensor 5V Reference and Signal Circuit",
         "Closed-Loop Fuel Trim Control"
       ],
-      "mechanical_failure_mode": "ECU injector-driver leakage or MAP sensor 5V-reference over-voltage causing systematic rich bias. The ECU perceives a leaner mixture than actual, adding fuel until the engine runs truly rich (lambda < 0.98). Gas analyser confirms rich chemistry while ECU data shows positive fu...",
+      "mechanical_failure_mode": "ECU injector-driver leakage or MAP sensor 5V-reference over-voltage causing systematic rich bias. The ECU perceives a leaner mixture than actual, adding fuel until the engine runs truly rich (lambda < 0.97). Gas analyser confirms rich chemistry while ECU data shows positive fu...",
       "ui_remediation_steps": [
         "Scope the injector control signal at a convenient injector connector: look for a clean square-wave with correct pulse width at idle (typically 2-5 ms). A stuck-on signal (constant 12V) or erratic pulse width confirms driver fault.",
         "Measure the MAP sensor 5V reference at the MAP sensor connector: should be 5.00 +/- 0.10 V. Above 5.20 V causes the sensor to read higher than actual manifold pressure, which the ECU interprets as higher load, triggering more fuel.",

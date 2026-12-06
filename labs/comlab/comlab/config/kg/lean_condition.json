@@ -194,7 +194,7 @@
         "Camshaft-to-Crankshaft Phasing",
         "Timing Chain / Belt and Tensioner Assembly"
       ],
-      "mechanical_failure_mode": "Retarded ignition or cam timing producing lean-perceived gas chemistry. Late combustion reduces peak cylinder pressure and temperature, leaving unreacted oxygen in the exhaust that the gas analyser reads as excess air (lambda > 1.02). The engine is not truly lean \u2014 combustion ...",
+      "mechanical_failure_mode": "Retarded ignition or cam timing producing lean-perceived gas chemistry. Late combustion reduces peak cylinder pressure and temperature, leaving unreacted oxygen in the exhaust that the gas analyser reads as excess air (lambda ≤ 1.03). The engine is not truly lean \u2014 combustion ...",
       "ui_remediation_steps": [
         "Check base ignition timing with a timing light on cylinder 1 \u2014 compare to the manufacturer specification at warm idle. Retarded timing > 5 degrees from specification confirms the timing is late.",
         "Verify cam/crank correlation: rotate the engine to TDC on cylinder 1 and confirm that the camshaft timing marks align with the crankshaft timing mark. A misalignment of even one tooth retards all valve events.",
