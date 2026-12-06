@@ -205,7 +205,7 @@ class CrossDomainMatrix(BaseModel):
 class ConfidenceScoring(BaseModel):
     """Confidence scoring parameters for one registry rule."""
     base_weight: float = Field(ge=0.0, le=1.0)  # lld: §8.1
-    bonus_on_dtc_match: float = Field(ge=0.0, le=1.0)  # lld: §8.1
+    bonus_on_dtc_match: float = Field(ge=0.0, le=0.5)  # lld: §8.1 cap 0.5 (T-AUD-136)
 
 
 class RegistryRow(BaseModel):
