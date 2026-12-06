@@ -625,6 +625,27 @@ def test_triage_loop_egr_valve_legacy(router: FaultAtlasRouter) -> None:
     assert verdict["winner"].fault_id == "ERR-E1-M032"
 
 
+
+@pytest.mark.parametrize(
+    ("downstream_v", "expected"),
+    [(0.30, "ERR-CF-004"), (0.59, "ERR-CF-004"), (0.60, "ERR-CF-001"), (0.70, "ERR-CF-001")],
+)
+def test_triage_loop_catalyst_downstream_o2_boundary(
+    router: FaultAtlasRouter, downstream_v: float, expected: str
+) -> None:
+    """T-AUD-116/141: dead cat (ERR-CF-004, 0.1-0.9 V mirror) below 0.6 V; ERR-CF-001 from 0.6 V inclusive (wiki 0.6-0.8)."""
+    req = _make_request(
+        chemical_state="CATALYST_OVERWHELMED",
+        confirmed_dtcs=["P0420"],
+        active_mil=True,
+        obd_o2_downstream=downstream_v,
+        manifold_pressure_kpa=50.0,
+        calculated_load_pct=40.0,
+    )
+    verdict = router.execute_triage_loop(_sanitized(req))
+    assert verdict["winner"] is not None
+    assert verdict["winner"].fault_id == expected
+
 def test_triage_loop_hpfp_seal_leak_modern(router: FaultAtlasRouter) -> None:
     """T-FX-PURGE-2: MODERN-only ERR-E3-F501 stripped — no winner expected."""
     req = _make_request(

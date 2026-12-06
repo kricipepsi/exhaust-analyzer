@@ -90,7 +90,7 @@
         "gas_lab_state": "CATALYST_OVERWHELMED",
         "obd_live_pids": {
           "o2_b1s2_v": {
-            "operator": "GREATER_THAN",
+            "operator": "GREATER_THAN_OR_EQUAL",
             "value": 0.6
           }
         },
