@@ -1349,9 +1349,9 @@ def _translate_to_output(
             "actionable_remediation": "See diagnostic verdict for next steps.",
             "differential_siblings": [],
         }
-        # convention: HIGH_ASSURANCE threshold mirrors v1 fault_atlas_router.py L874 (>= 0.70)
+        # T-AUD-94: HIGH_ASSURANCE at >= 0.80 (wiki CW0375, = ABSTAIN_FLOOR); v1 MIN_CONFIDENCE_THRESHOLD 0.70 is a v1 routing floor
         severity = _NO_FAULT_SEVERITY if no_fault_winner else "WARNING_DEGRADED_PERFORMANCE"
-        confidence_rating = "HIGH_ASSURANCE" if clamped_score >= 0.70 else "DEGRADED_ASSURANCE"
+        confidence_rating = "HIGH_ASSURANCE" if clamped_score >= 0.80 else "DEGRADED_ASSURANCE"  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR
         verdict_aliases = {
             "fault_id": rule.rule_id,
             "ui_diagnostic_string": rule.description[:140],
