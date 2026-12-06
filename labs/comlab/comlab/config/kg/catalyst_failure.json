@@ -36,7 +36,7 @@
         "Pre-Catalyst O2 Sensor",
         "Ignition System (misfire root cause)"
       ],
-      "mechanical_failure_mode": "Sustained misfire (> 1 % of combustion events) or persistent rich mixture dumps raw fuel into the catalyst, where exothermic reaction raises substrate temperature above 1000 \u00b0C. The ceramic honeycomb melts, collapses, and creates high exhaust backpressure.",
+      "mechanical_failure_mode": "Sustained Type A (catalyst-damaging) misfire or persistent rich mixture dumps raw fuel into the catalyst, where exothermic reaction raises substrate temperature above 1000 \u00b0C. The ceramic honeycomb melts, collapses, and creates high exhaust backpressure.",
       "ui_remediation_steps": [
         "Inspect catalyst housing for external discolouration (blue/purple heat staining) \u2014 confirms overheat event.",
         "Perform backpressure test at idle and 2500 RPM: idle < 1.5 psi, 2500 RPM < 3.0 psi. Above 3.0 psi at 2500 RPM = confirmed substrate restriction.",
@@ -212,7 +212,7 @@
       "ui_remediation_steps": [
         "Pre-cat vs post-cat gas comparison: take a gas sample before the catalyst (via an exhaust port or pre-cat probe port) and compare to the tailpipe sample. Pre-cat stoichiometric + post-cat lean = dead catalyst.",
         "Mode 06 catalyst monitor data: review the catalyst monitor test results (typically TID $01-$09, CID $01-$99). A passing catalyst has OSC well above the fail threshold; a marginal or failed catalyst is near or below the threshold.",
-        "Catalyst temperature test with an infrared thermometer: measure the inlet and outlet temperature of the catalyst at 2500 RPM. A healthy catalyst has an outlet 30-100 C hotter than the inlet (exothermic reaction). Equal or cooler outlet = no reaction = dead catalyst.",
+        "Catalyst temperature test with an infrared thermometer: measure the inlet and outlet temperature of the catalyst at 2500 RPM. A healthy catalyst has an outlet at least about 20 C hotter than the inlet (exothermic reaction; a modern engine may show only this much, an older one more); a rise of 110 C or more means overheating. Equal or cooler outlet = no reaction = dead catalyst.",
         "Rule out feed-gas faults before condemning the catalyst: a rich misfire, leaking injector, or stuck-open EVAP purge will kill a healthy catalyst within weeks. Fix the feed-gas fault first, then re-test the catalyst.",
         "If the catalyst is confirmed dead: replace the catalytic converter and both O2 sensors (pre- and post-cat). A new catalyst with old sensors inherits any sensor drift that contributed to the original failure.",
         "Verify repair: post-cat O2 switching stabilised (flat line near 0.6-0.7 V at steady cruise), Mode 06 catalyst monitor passes, tailpipe emissions within specification."
