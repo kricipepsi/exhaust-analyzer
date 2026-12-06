@@ -54,13 +54,13 @@ step 1 printing nothing and step 2 printing `5`.
 
 ### First action ###
 ```bash
-cd C:/4DApp/repo && git branch --show-current && git status --porcelain && rg -c "3rd consecutive driving cycle|3-cycle confirm|3 confirm / 3 heal|3/3/40" labs/dtclab/wiki | sort
+cd C:/4DApp/repo && git branch --show-current && git status --porcelain && rg -c "3rd consecutive driving cycle|3-cycle confirm|3 confirm / 3 heal|3/3/40" labs/dtclab/wiki | tr '\\' / | sort
 ```
 ```
 fix/T-AUD-156
-labs/dtclab/wiki\00_INDEX.md:1
-labs/dtclab/wiki\01_dtc_state_lifecycle.md:3
-labs/dtclab/wiki\11_proposals_register.md:1
+labs/dtclab/wiki/00_INDEX.md:1
+labs/dtclab/wiki/01_dtc_state_lifecycle.md:3
+labs/dtclab/wiki/11_proposals_register.md:1
 ```
 `git status --porcelain` prints nothing. Other counts are a stop.
 

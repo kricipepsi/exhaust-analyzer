@@ -36,4 +36,4 @@ T-AUD-156: DTCLab wiki DTC confirm count 3 -> 2 cycles (EU R83 Annex 11); heal 3
 cold read 2026-12-06: skipped, plan-gated (tier 1, exact text).
 
 ### Correction history ###
-(none)
+- 2026-12-07 (Cowork, before dispatch): First action rg output piped through `tr '\\' /`; expected paths now use `/`. Reason: ready item 8 dry-runs every First action fence as a command; the Windows `wiki\00_INDEX.md` line tripped bash_guard's escaped-word rule (false positive), which blocks the launch.
