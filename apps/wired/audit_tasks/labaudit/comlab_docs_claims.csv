@@ -1036,7 +1036,7 @@ CD1034,C1576,docs/Vocabulary/OBD_VOCABULARY.md,425,,,,,NON_DOMAIN,,
 CD1035,C1578,docs/Vocabulary/OBD_VOCABULARY.md,430,lambda mismatch threshold,≥ 0.08,-,perception_contradiction,DIAGNOSTIC_THRESHOLD,W0326,
 CD1036,C1579,docs/Vocabulary/OBD_VOCABULARY.md,431,rear-to-front O2 cross-count failure ratio,≥ 0.5,ratio,suspect catalyst,DIAGNOSTIC_THRESHOLD,OW0193,
 CD1037,C1582,docs/Vocabulary/OBD_VOCABULARY.md,441,catalyst lambda window,0.97 – 1.03,-,three-way catalyst,LEGAL_LIMIT,W0908,
-CD1038,C1583,docs/Vocabulary/OBD_VOCABULARY.md,442,catalyst light-off temperature,~250 – 300,°C,three-way catalyst,PHYSICAL_CONSTANT,W1128,
+CD1038,C1583,docs/Vocabulary/OBD_VOCABULARY.md,442,catalyst light-off temperature,~250 – 300,°C,three-way catalyst,PHYSICAL_CONSTANT,,differs from W1128 (~400)
 CD1039,C1584,docs/Vocabulary/OBD_VOCABULARY.md,443,sustained misfire rate,> 1,%,catalyst thermal damage,DIAGNOSTIC_THRESHOLD,CK1077,
 CD1040,C1586,docs/Vocabulary/OBD_VOCABULARY.md,449,P0420 monitor valid ECT floor,≥ 70,°C,catalyst test precondition,DIAGNOSTIC_THRESHOLD,CW0184,
 CD1041,C1587,docs/Vocabulary/OBD_VOCABULARY.md,450,P0420 monitor steady RPM band,2000 – 3000,rpm,catalyst test precondition,TYPICAL_RANGE,TW0332,
