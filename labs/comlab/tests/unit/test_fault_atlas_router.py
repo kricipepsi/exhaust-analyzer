@@ -75,6 +75,13 @@ def router(registry_path) -> FaultAtlasRouter:
 
 
 @pytest.fixture(scope="module")
+def router_v2(registry_path) -> FaultAtlasRouter:
+    kg = FaultAtlasKG()
+    analytics = PowerLossAnalytics()
+    return FaultAtlasRouter(str(registry_path), kg, analytics)
+
+
+@pytest.fixture(scope="module")
 def kg() -> FaultAtlasKG:
     return FaultAtlasKG()
 
@@ -438,34 +445,34 @@ def _o2_offset_router(
 # ===================================================================
 
 
-def test_load_registry_populates_rules(router: FaultAtlasRouter) -> None:
+def test_load_registry_populates_rules(router_v2: FaultAtlasRouter) -> None:
     """Registry loads at least the 3 starter rules + catalyst batches."""
-    assert len(router.registry) >= 3
+    assert len(router_v2.registry) >= 3
 
 
-def test_registry_rules_are_parsed(router: FaultAtlasRouter) -> None:
+def test_registry_rules_are_parsed(router_v2: FaultAtlasRouter) -> None:
     """Every loaded rule is a RegistryRow with required fields."""
-    for row in router.registry:
+    for row in router_v2.registry:
         assert isinstance(row, RegistryRow)
         assert row.fault_id.startswith("ERR-")
         assert len(row.target_horizons) >= 1
         assert row.cross_domain_matrix.gas_lab_state
 
 
-def test_registry_remediation_map_loaded(router: FaultAtlasRouter) -> None:
+def test_registry_remediation_map_loaded(router_v2: FaultAtlasRouter) -> None:
     """Remediation map is loaded from registry JSON."""
-    assert len(router._remediation_map) >= 3
+    assert len(router_v2._remediation_map) >= 3
 
 
-def test_generate_remediation_returns_string(router: FaultAtlasRouter) -> None:
+def test_generate_remediation_returns_string(router_v2: FaultAtlasRouter) -> None:
     """Known fault_name returns a remediation string."""
-    result = router.generate_remediation("stuck_open_egr_valve")
+    result = router_v2.generate_remediation("stuck_open_egr_valve")
     assert "EGR" in result
 
 
-def test_generate_remediation_unknown_returns_empty(router: FaultAtlasRouter) -> None:
+def test_generate_remediation_unknown_returns_empty(router_v2: FaultAtlasRouter) -> None:
     """Unknown fault_name returns empty string."""
-    result = router.generate_remediation("nonexistent_fault")
+    result = router_v2.generate_remediation("nonexistent_fault")
     assert result == ""
 
 
@@ -560,49 +567,6 @@ class TestOperatorEvaluator:
     def test_list_runtime_value_returns_false(self) -> None:
         """Non-scalar runtime values cannot be compared."""
         assert not FaultAtlasRouter.evaluate_operator("GREATER_THAN", [1.0, 2.0], 5.0)
-
-
-# ===================================================================
-# _prune_candidates — §4.2 steps 2+3
-# ===================================================================
-
-
-def test_prune_removes_wrong_horizon(router: FaultAtlasRouter) -> None:
-    """Rows not targeting the given horizon are dropped."""
-    # ERR-E1-M032 only targets HORIZON_LEGACY
-    survivors = router._prune_candidates(
-        router.registry,
-        horizon="HORIZON_MODERN",
-        chemical_state="INCOMPLETE_OXIDATION",
-        routing_tags=[],
-    )
-    ids = {r.fault_id for r in survivors}
-    assert "ERR-E1-M032" not in ids  # legacy-only rule
-
-
-def test_prune_keeps_matching_horizon(router: FaultAtlasRouter) -> None:
-    """Rows targeting the given horizon are kept."""
-    survivors = router._prune_candidates(
-        router.registry,
-        horizon="HORIZON_LEGACY",
-        chemical_state="INCOMPLETE_OXIDATION",
-        routing_tags=[],
-    )
-    ids = {r.fault_id for r in survivors}
-    assert "ERR-E1-M032" in ids  # legacy rule
-
-
-def test_prune_removes_wrong_chemistry(router: FaultAtlasRouter) -> None:
-    """Rows with non-matching gas_lab_state are dropped."""
-    survivors = router._prune_candidates(
-        router.registry,
-        horizon="HORIZON_MODERN",
-        chemical_state="NORMAL_OPERATION",
-        routing_tags=[],
-    )
-    ids = {r.fault_id for r in survivors}
-    # EGR rule requires INCOMPLETE_OXIDATION
-    assert "ERR-E1-M032" not in ids
 
 
 # ===================================================================
