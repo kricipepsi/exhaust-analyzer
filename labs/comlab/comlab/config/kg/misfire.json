@@ -66,7 +66,7 @@
         "Replace all spark plugs simultaneously \u2014 if one is eroded, the others are typically near end of life.",
         "Use OEM-specified replacement plugs (heat range and electrode type matter; avoid substituting iridium for copper without checking coil compatibility).",
         "Check ignition coil secondary voltage capacity \u2014 an aged coil may not produce enough peak voltage to fire a correctly-gapped new plug if the coil is also degraded.",
-        "Verify: misfire DTCs should clear and HC should return to < 100 ppm after one drive cycle."
+        "Verify: misfire DTCs should clear and HC should return to < 50 ppm after one drive cycle."
       ],
       "differential_siblings": [
         "ERR-MF-002",

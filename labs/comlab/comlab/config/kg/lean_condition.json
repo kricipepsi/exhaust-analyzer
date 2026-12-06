@@ -225,7 +225,7 @@
         "If coil and plug are ruled out: check the fuel injector for the affected cylinder. A noid light confirms the ECU is commanding injection. Measure injector resistance (typically 12-16 ohm) \u2014 an open circuit confirms a dead injector.",
         "If ignition and fuel are ruled out: perform a compression test. A single low cylinder points to a mechanical fault (valve, ring, head gasket) on that cylinder.",
         "Once the root cause of the misfire is identified and repaired, the lean-appearing gas signature will resolve \u2014 the analyser was seeing unreacted oxygen from the dead cylinder, not a true lean mixture.",
-        "Verify repair: all cylinders contributing equally (cylinder-balance test), Mode 06 misfire counts at zero, gas analyser shows stoichiometric lambda, HC within normal range (< 100 ppm)."
+        "Verify repair: all cylinders contributing equally (cylinder-balance test), Mode 06 misfire counts at zero, gas analyser shows stoichiometric lambda, HC within normal range (< 50 ppm)."
       ],
       "differential_siblings": [
         "ERR-MF-001",

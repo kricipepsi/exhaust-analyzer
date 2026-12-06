@@ -91,7 +91,7 @@
         "IR temperature test: outlet weld-ring temperature \u2264 inlet temperature confirms no conversion is occurring.",
         "Check for catalyst poisoning source (oil consumption, coolant leak, RTV silicone) \u2014 identify and repair the poisoning source before replacing the converter.",
         "Replace the catalytic converter. Replace post-cat O2 sensor if contaminated.",
-        "Verify repair: tailpipe HC \u2264 50 ppm, CO \u2264 0.5 %, CO2 \u2265 14.5 % at 2500 RPM. Catalyst monitor completes clean."
+        "Verify repair: tailpipe HC \u2264 50 ppm, CO \u2264 0.2 %, CO2 \u2265 14.5 % at 2500 RPM. Catalyst monitor completes clean."
       ],
       "differential_siblings": [
         "ERR-CF-001",
@@ -190,7 +190,7 @@
         "Check for a P0420/P0430 DTC \u2014 the OBD monitor sets this code when the post-cat O2 switching ratio approaches 1:1, indicating the catalyst OSC has dropped below the fail threshold.",
         "Rule out the post-cat O2 sensor as the cause: a lazy or biased post-cat sensor can produce the same switching pattern as a dead catalyst. Swap the post-cat sensor with a known-good sensor or test the sensor response on a gas bench.",
         "If the catalyst is confirmed dead and the feed-gas fault is corrected: replace the catalytic converter and both O2 sensors. A catalyst that has seen raw fuel may have a melted or collapsed substrate \u2014 inspect the old catalyst face with a borescope.",
-        "Verify repair: post-cat O2 flat at ~0.6-0.7 V, tailpipe HC < 50 ppm, CO < 0.5%, lambda at stoichiometric, Mode 06 catalyst monitor passes."
+        "Verify repair: post-cat O2 flat at ~0.6-0.7 V, tailpipe HC < 50 ppm, CO < 0.3%, lambda at stoichiometric, Mode 06 catalyst monitor passes."
       ],
       "differential_siblings": [
         "ERR-CF-001",

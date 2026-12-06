@@ -93,7 +93,7 @@
         "Compression test: typically normal across all cylinders. This is the key discriminator vs worn rings \u2014 valve seals leak oil without leaking compression pressure.",
         "Leak-down test: air escapes from the intake or exhaust port (not the crankcase), confirming the valve is the leak path. However, this identifies valve seat leakage, not seal leakage \u2014 combined with the smoke pattern, the diagnosis is complete.",
         "If only valve stem seals are confirmed: the repair is a cylinder-head-on job \u2014 replace all valve stem seals as a set (intake and exhaust). Inspect valve guides for excessive clearance while the seals are off. Worn guides will destroy new seals within weeks.",
-        "Verify repair: no blue smoke on cold start, no smoke on snap-throttle, HC at idle within normal range (< 100 ppm). Catalytic converter not poisoned \u2014 if oil consumption was prolonged, check cat efficiency."
+        "Verify repair: no blue smoke on cold start, no smoke on snap-throttle, HC at idle within normal range (< 50 ppm). Catalytic converter not poisoned \u2014 if oil consumption was prolonged, check cat efficiency."
       ],
       "differential_siblings": [
         "ERR-MW-003",

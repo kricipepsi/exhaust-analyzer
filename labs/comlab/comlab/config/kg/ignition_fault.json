@@ -92,7 +92,7 @@
         "Inspect the ignition relay socket for signs of overheating (melted plastic, discoloured terminals) \u2014 high resistance at the relay contacts generates heat and accelerates oxidation.",
         "Check the coil ground circuit: measure resistance between the coil ground terminal and battery negative \u2014 should be < 0.5 ohm. Clean ground points if high resistance is found.",
         "If all supply-side checks pass, test the ignition coil itself with an adjustable spark tester \u2014 spark should jump a 20 mm gap with a bright blue-white arc. Weak orange spark that fails at > 10 mm confirms coil degradation.",
-        "Verify repair: coil supply voltage within 0.5 V of battery voltage under load, Mode 06 misfire counts at zero, HC within normal range (< 100 ppm) at idle."
+        "Verify repair: coil supply voltage within 0.5 V of battery voltage under load, Mode 06 misfire counts at zero, HC within normal range (< 50 ppm) at idle."
       ],
       "differential_siblings": [
         "ERR-IF-002",

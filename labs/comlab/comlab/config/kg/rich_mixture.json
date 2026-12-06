@@ -18,7 +18,7 @@
         "Perform a cylinder-contribution test (cut each cylinder and monitor HC change) to localise the worst guide(s).",
         "Remove cylinder head; measure valve-to-guide oil clearance against OEM specification.",
         "Replace valve stem seals. Replace valve guides if clearance exceeds OEM tolerance.",
-        "Verify repair: retest HC at idle and confirm drop below 120 ppm."
+        "Verify repair: retest HC at idle and confirm drop below 50 ppm."
       ],
       "differential_siblings": [
         "ERR-RM-002",
@@ -291,7 +291,7 @@
         "If spark is present: check fuel delivery to the dead cylinder with a noid light during cranking. A flashing noid light confirms the ECU is commanding injection. Measure injector resistance or swap with a known-good injector.",
         "If both spark and fuel are confirmed: perform a compression test. A cylinder that has spark and fuel but does not fire has a mechanical fault \u2014 zero compression from a holed piston, stuck valve, or severe head-gasket breach.",
         "Once the root cause of the misfire is corrected, the rich-appearing gas signature resolves \u2014 the analyser was seeing unburned fuel from the dead cylinder, not a true rich mixture.",
-        "Verify repair: all cylinders firing, Mode 06 misfire counts at zero, HC below 100 ppm at idle, lambda at stoichiometric, no fuel smell in the exhaust."
+        "Verify repair: all cylinders firing, Mode 06 misfire counts at zero, HC below 50 ppm at idle, lambda at stoichiometric, no fuel smell in the exhaust."
       ],
       "differential_siblings": [
         "ERR-MF-001",
