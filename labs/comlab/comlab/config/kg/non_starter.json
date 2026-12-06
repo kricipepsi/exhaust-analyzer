@@ -14,7 +14,7 @@
       ],
       "mechanical_failure_mode": "Weak spark (coil degradation, fouled plugs, low cranking voltage) or poor fuel atomisation \u2014 marginal combustion never sustains. Gas: HC moderate (300 ppm), CO low (0.02 %), CO2 depressed (5-8 %), O2 high, lambda lean. Intermittent firing not enough to reach idle.",
       "ui_remediation_steps": [
-        "Check battery voltage during cranking \u2014 below 10.0 V starves the ignition coils and injectors of operating voltage. Charge or replace battery before further diagnosis.",
+        "Check battery voltage during cranking \u2014 below 9.6 V starves the ignition coils and injectors of operating voltage. Charge or replace battery before further diagnosis.",
         "Remove and inspect all spark plugs \u2014 look for wet fouling (fuel present, no spark), carbon fouling (weak spark can't ionise gap), or gap erosion beyond spec. Replace plugs if any are marginal.",
         "Test ignition coil secondary with an adjustable spark tester \u2014 spark should jump a 20 mm gap with a bright blue-white arc. Weak orange spark that fails at >10 mm = marginal coil.",
         "Verify fuel pressure under load during cranking \u2014 marginal pump may produce KOEO pressure but collapse during extended cranking. Pressure should hold within 10 % of spec throughout cranking.",
@@ -105,7 +105,7 @@
       ],
       "mechanical_failure_mode": "Marginal spark energy allows intermittent combustion during cranking but the engine never sustains idle. Each firing event is too weak to accelerate the crankshaft enough for the next cylinder to fire. Gas shows moderate HC (200-800 ppm), depressed CO2 (5-8 %), high O2...",
       "ui_remediation_steps": [
-        "Check battery voltage during cranking \u2014 below 10.0 V starves both ignition coils and injectors of operating voltage. Charge or replace the battery before further diagnosis.",
+        "Check battery voltage during cranking \u2014 below 9.6 V starves both ignition coils and injectors of operating voltage. Charge or replace the battery before further diagnosis.",
         "Remove and inspect all spark plugs \u2014 look for wet fouling (fuel present but no spark), carbon fouling (weak spark cannot ionise the gap), or gap erosion beyond specification.",
         "Test ignition coil secondary with an adjustable spark tester \u2014 spark should jump a 20 mm gap with a bright blue-white arc. Weak orange spark that fails at > 10 mm confirms marginal coil output.",
         "Verify fuel pressure holds during extended cranking \u2014 a marginal fuel pump may produce KOEO pressure but collapse under load. Pressure should stay within 10% of specification throughout cranking.",

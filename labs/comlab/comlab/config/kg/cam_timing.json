@@ -18,7 +18,7 @@
         "Vacuum gauge at warm idle: steady but abnormally low (10-15 inHg). Engine idles rough and lacks power under load. Snap-throttle: vacuum plunges sluggishly and fails to rebound above baseline.",
         "Inspect timing chain tensioner: remove timing cover and check whether tensioner plunger is at full extension with no remaining take-up range.",
         "Replace timing chain/belt, tensioner, guides, and cam/crank sprockets as a complete kit. Re-time engine to manufacturer specification.",
-        "Verify repair: compression restored to 120-180 psi across all cylinders, vacuum gauge steady 17-22 inHg at warm idle, engine idles smoothly, power restored. Perform CASE relearn if required."
+        "Verify repair: compression restored to 120-180 psi across all cylinders, vacuum gauge steady 18-22 inHg at warm idle, engine idles smoothly, power restored. Perform CASE relearn if required."
       ],
       "differential_siblings": [
         "ERR-CT-003",
@@ -164,7 +164,7 @@
         "Inspect the timing belt for missing teeth (stripped at the crank sprocket) or the timing chain tensioner for catastrophic failure (broken tensioner, guide rail fragments in the oil pan). A failed tensioner allows the chain to skip teeth during engine deceleration.",
         "If the engine is an interference design and timing has jumped: perform a leak-down test before replacing the timing components. A cylinder with > 50% leakage past the intake or exhaust valves confirms valve-to-piston contact \u2014 the cylinder head must be removed and valves replaced.",
         "If valves are confirmed undamaged: replace the timing belt/chain, tensioner, idlers/guides, and water pump (if timing-belt-driven) as a complete kit. Re-time the engine precisely to the manufacturer specification.",
-        "Verify repair: cam timing marks perfectly aligned at TDC, compression even across all cylinders within 10%, vacuum gauge 17-22 inHg steady at idle, engine runs smoothly throughout the RPM range."
+        "Verify repair: cam timing marks perfectly aligned at TDC, compression even across all cylinders within 10%, vacuum gauge 18-22 inHg steady at idle, engine runs smoothly throughout the RPM range."
       ],
       "differential_siblings": [
         "ERR-CT-001",
@@ -186,10 +186,10 @@
       "ui_remediation_steps": [
         "Verify cam timing mechanically at TDC: rotate the engine to TDC on cylinder 1 (compression stroke) and confirm that the camshaft timing marks align exactly with the crankshaft timing mark. Even half a tooth of misalignment confirms timing error.",
         "Inspect the timing chain tensioner: remove the tensioner and measure the plunger extension. A fully extended or near-fully extended plunger confirms the chain has stretched beyond the tensioner's compensation range.",
-        "Vacuum gauge at warm idle: a steady but abnormally low reading (10-15 inHg vs 17-22 inHg normal) with the needle steady (not fluctuating) is characteristic of retarded valve timing \u2014 consistent across all cylinders.",
+        "Vacuum gauge at warm idle: a steady but abnormally low reading (10-15 inHg vs 18-22 inHg normal) with the needle steady (not fluctuating) is characteristic of retarded valve timing \u2014 consistent across all cylinders.",
         "Check cam/crank correlation with a scan tool: many vehicles report cam/crank phase angle as a PID. Values outside the manufacturer specification (typically +/- 5 degrees) confirm timing error before any mechanical disassembly.",
         "Replace the timing chain or belt, tensioner, guides, and both cam and crank sprockets as a complete kit. A new chain on worn sprockets will wear prematurely. Re-time the engine to the manufacturer specification.",
-        "Verify repair: cam timing marks aligned at TDC, cam/crank correlation PID within specification, vacuum gauge 17-22 inHg at warm idle, gas analyser shows normal combustion chemistry, engine power restored."
+        "Verify repair: cam timing marks aligned at TDC, cam/crank correlation PID within specification, vacuum gauge 18-22 inHg at warm idle, gas analyser shows normal combustion chemistry, engine power restored."
       ],
       "differential_siblings": [
         "ERR-CT-001",

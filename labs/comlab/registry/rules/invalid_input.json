@@ -5,7 +5,7 @@
     {
       "rule_id": "II-001",
       "fault_family": "invalid_input",
-      "description": "CO2 over physical maximum \u2014 exceeds the ~16% theoretical ceiling for gasoline stoichiometric combustion; physically impossible, therefore input data is invalid",
+      "description": "CO2 over physical maximum \u2014 exceeds 16 % (theory about 14.7 % for petrol; analysers read up to about 16 % at a healthy idle); physically impossible, therefore input data is invalid",
       "chemistry_evidence": [],
       "obd_evidence": [
         {

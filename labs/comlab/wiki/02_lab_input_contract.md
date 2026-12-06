@@ -92,7 +92,7 @@ after `chemical_state`.
 | Field | Type | Range | Diagnostic meaning |
 |---|---|---|---|
 | `engine_warmed` | bool | — | Stage-A Gate 2 (`→ GATE_ENGINE_WARMED`) |
-| `total_trim_correction_delta` | float % | −200…+200 | shrtft1+longft1; + = ECU adding fuel (lean), − = pulling fuel (rich) |
+| `total_trim_correction_delta` | float % | −200…+198.4 (SAE J1979: each trim PID tops out at +99.2 %) | shrtft1+longft1; + = ECU adding fuel (lean), − = pulling fuel (rich) |
 | `total_trim_correction_delta_b2` | float % | −200…+200 | bank-2 twin; `_b1`/`_b2` asymmetry → `T-COMV2-BANK-FUSE-1` |
 | `lambda_perception_delta` | float | — | OBD λ-perception vs reality half; → `T-COMV2-ECU-FUSE-1` |
 | `normalized_obd_lambda` | float | 0.7–1.3 | ECU's perceived λ; compare to GAS `lambda_chem` |

@@ -201,7 +201,7 @@
         "Vacuum gauge at warm idle: a steady but low reading (10-15 inHg) with minimal needle fluctuation is characteristic of retarded valve timing \u2014 the intake valve closes late, reducing the effective compression stroke.",
         "Inspect the timing chain/belt, tensioner, and guides: a stretched chain shows as a tensioner plunger extended beyond its normal range. A worn belt tensioner allows the belt to flap under load.",
         "Replace the timing chain/belt, tensioner, guides, and cam/crank sprockets as a complete kit. Re-time the engine to the manufacturer specification after replacement.",
-        "Verify repair: timing marks aligned at TDC, vacuum gauge reads 17-22 inHg at warm idle, gas analyser shows stoichiometric lambda, engine idles smoothly and power is restored under load."
+        "Verify repair: timing marks aligned at TDC, vacuum gauge reads 18-22 inHg at warm idle, gas analyser shows stoichiometric lambda, engine idles smoothly and power is restored under load."
       ],
       "differential_siblings": [
         "ERR-CT-001",
@@ -218,7 +218,7 @@
         "Fuel Injector Spray Pattern and Flow Rate",
         "Cylinder Compression Sealing"
       ],
-      "mechanical_failure_mode": "Ignition misfire producing a lean-appearing gas signature. A cylinder that does not fire leaves the intake charge (air + fuel) unreacted \u2014 the oxygen passes through to the exhaust analyser, creating a lean reading (elevated O2, lambda > 1.02) that mimics a lean-mixture fault. ...",
+      "mechanical_failure_mode": "Ignition misfire producing a lean-appearing gas signature. A cylinder that does not fire leaves the intake charge (air + fuel) unreacted \u2014 the oxygen passes through to the exhaust analyser, creating a lean reading (elevated O2, lambda \u2265 1.0) that mimics a lean-mixture fault. ...",
       "ui_remediation_steps": [
         "Identify the misfiring cylinder: use Mode 06 misfire counts or a cylinder-balance test (disable one injector at a time and observe the RPM drop \u2014 the dead cylinder shows no RPM change).",
         "Swap the ignition coil from the misfiring cylinder to a known-good cylinder \u2014 if the misfire moves, the coil is faulty. If the misfire stays, swap the spark plug next.",

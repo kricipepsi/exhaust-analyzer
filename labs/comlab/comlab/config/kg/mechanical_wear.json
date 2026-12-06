@@ -18,7 +18,7 @@
         "Vacuum gauge at warm idle: a regular low-to-high swing that matches half engine speed confirms the two affected cylinders are fighting each other through the breach.",
         "Block test (chemical) on the cooling system: if positive, the gasket has also breached into a coolant passage \u2014 replace the head gasket immediately to prevent hydrolock.",
         "Remove the cylinder head. Inspect the gasket fire ring for a burned-through or crushed section between the two low cylinders. Check the head and block deck for flatness \u2014 resurface if beyond specification.",
-        "Replace the head gasket with a new MLS or composite gasket per the manufacturer's specification. Torque the head bolts in the correct sequence and to the correct angle specification. Verify repair: compression even across all cylinders, vacuum gauge steady at 17\u201322 inHg."
+        "Replace the head gasket with a new MLS or composite gasket per the manufacturer's specification. Torque the head bolts in the correct sequence and to the correct angle specification. Verify repair: compression even across all cylinders, vacuum gauge steady at 18\u201322 inHg."
       ],
       "differential_siblings": [
         "ERR-MW-002",
@@ -115,9 +115,9 @@
         "Compression test all cylinders dry: if all read uniformly low (e.g. 60\u201380 psi vs 120\u2013180 psi expected), the fault is global \u2014 rings, timing, or a severely overheated engine. Individual low cylinders would point to specific failures.",
         "Wet compression test on 2\u20133 representative cylinders: if wet readings rise significantly, rings are the cause of the global low compression. If wet readings do NOT rise, suspect valve timing (jumped belt/chain) or camshaft wear.",
         "Check cam timing: rotate the engine to TDC on cylinder 1 and verify that the camshaft timing marks align with the crank timing mark. A jumped timing belt or stretched chain retards cam timing globally, reducing compression across all cylinders.",
-        "Vacuum gauge at warm idle: a steady but abnormally low reading (10\u201315 inHg instead of 17\u201322 inHg) confirms globally reduced volumetric efficiency from late valve timing or widespread ring wear.",
+        "Vacuum gauge at warm idle: a steady but abnormally low reading (10\u201315 inHg instead of 18\u201322 inHg) confirms globally reduced volumetric efficiency from late valve timing or widespread ring wear.",
         "If timing is correct and rings are confirmed worn: the engine requires a full rebuild (rings, hone, possibly oversize pistons, bearings). This is an engine-out major repair.",
-        "Verify repair: compression 120\u2013180 psi across all cylinders within 10 %, vacuum gauge steady 17\u201322 inHg at warm idle, engine idles smoothly, power restored under load."
+        "Verify repair: compression 120\u2013180 psi across all cylinders within 10 %, vacuum gauge steady 18\u201322 inHg at warm idle, engine idles smoothly, power restored under load."
       ],
       "differential_siblings": [
         "ERR-MW-003",
