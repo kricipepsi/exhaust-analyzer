@@ -12,7 +12,8 @@ ERR-NS-004 route on that state, so only their texts disagree.
 - P056 ERR-NS-004 example vector "CO2 depressed (4 %), O2 high (16 %), lambda lean (1.35)" (`kg/non_starter.json`).
   Choice: "CO2 depressed (5-8 %)"; O2 and lambda keep their words but lose the numbers ("O2 high", "lambda lean"):
   a crank sample is the burned gas diluted by unburned air, so O2 falls as CO2 rises, and no fetched source gives
-  the O2 or lambda at CO2 5-8 %. The same applies to the ERR-NS-002 text "high O2 (12-18%)" -> "high O2". Lost: new
+  the O2 or lambda at CO2 5-8 %. The same applies to the ERR-NS-002/004 texts "O2 high (12-18 %)" and "lambda lean (1.20-1.50)" (amended by
+  T-AUD-87 when the registry copies were found). Lost: new
   O2/lambda numbers from a dilution estimate (unsourced).
 - T-AUD-87 (the fix) finds every copy by grep for "3-6%", "(4 %)", "12-18%" in the ERR-NS-002/004 entries; the KG
   `mechanical_failure_mode` cap is 280 characters.

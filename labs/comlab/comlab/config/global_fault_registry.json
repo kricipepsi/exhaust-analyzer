@@ -960,7 +960,7 @@
         "HORIZON_ADAPTIVE",
         "HORIZON_MODERN"
       ],
-      "ui_diagnostic_string": "Weak spark or marginal fuel delivery \u2014 intermittent firing during cranking never sustains. HC moderate (200-800 ppm), CO2 depressed (3-6 %), O2 high (12-18 %), lambda lean (1.20-1.50).",
+      "ui_diagnostic_string": "Weak spark or marginal fuel delivery \u2014 intermittent firing during cranking never sustains. HC moderate (200-800 ppm), CO2 depressed (5-8 %), O2 high, lambda lean.",
       "cross_domain_matrix": {
         "gas_lab_state": "INCOMPLETE_COMBUSTION",
         "obd_live_pids": {},
@@ -2313,7 +2313,7 @@
         "HORIZON_LEGACY",
         "HORIZON_ADAPTIVE"
       ],
-      "ui_diagnostic_string": "Marginal spark energy allows intermittent firing during cranking but never sustains combustion. HC moderate (200-800 ppm), CO2 depressed (3-6%), O2 high (12-18%), lambda lean (1.20-1.50). Check battery voltage during cranking, coil primary supply, and spark-plug condition. Weak spark often from low cranking voltage or coil degradation.",
+      "ui_diagnostic_string": "Marginal spark energy allows intermittent firing during cranking but never sustains combustion. HC moderate (200-800 ppm), CO2 depressed (5-8 %), O2 high, lambda lean. Check battery voltage during cranking, coil primary supply, and spark-plug condition. Weak spark often from low cranking voltage or coil degradation.",
       "cross_domain_matrix": {
         "gas_lab_state": "INCOMPLETE_COMBUSTION",
         "obd_live_pids": {},
