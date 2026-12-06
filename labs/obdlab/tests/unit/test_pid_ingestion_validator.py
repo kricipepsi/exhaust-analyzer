@@ -471,12 +471,24 @@ def test_misfire_counts_rejects_non_finite_or_bool(count):
         validator.validate_and_convert({"per_cylinder_misfire_counts": {1: count}})
 
 
+@pytest.mark.parametrize("key", [True, False, float("inf"), float("-inf")])
 @pytest.mark.parametrize("field", ["ltft_cell_vector", "per_cylinder_misfire_counts"])
-def test_entry_key_rejects_bool(field):
-    """T-AUD-113: a bool key became index 1 (True) or 0 (False)."""
+def test_entry_key_rejects_bool_or_inf(field, key):
+    """T-AUD-113: a bool key became index 1 or 0; int(inf) raised OverflowError (review F2)."""
     validator = _make_validator()
     with pytest.raises(PIDValidationError, match=field):
-        validator.validate_and_convert({field: {True: 1}})
+        validator.validate_and_convert({field: {key: 1}})
+
+
+@pytest.mark.parametrize("where", ["key", "value"])
+@pytest.mark.parametrize("field", ["ltft_cell_vector", "per_cylinder_misfire_counts"])
+def test_entry_rejects_numpy_bool(field, where):
+    """T-AUD-113 review F1: numpy.bool_ is not a bool subclass and converted to 1/0."""
+    np = pytest.importorskip("numpy")
+    validator = _make_validator()
+    entry = {np.bool_(True): 1} if where == "key" else {1: np.bool_(True)}
+    with pytest.raises(PIDValidationError, match=field):
+        validator.validate_and_convert({field: entry})
 
 
 def test_ltft_and_misfire_finite_values_unchanged():

@@ -27,6 +27,15 @@ _UNIT_CONVERSIONS = {
 _DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
 
 
+def _is_bool(value: object) -> bool:
+    """True for bool and numpy.bool_ (not a bool subclass; obdlab does not import numpy) (T-AUD-113).
+
+    numpy 1.x names the type bool_, numpy 2.x names it bool.
+    """
+    kind = type(value)
+    return isinstance(value, bool) or (kind.__module__ == "numpy" and kind.__name__ in ("bool", "bool_"))
+
+
 def _require_finite_number(field: str, value: object) -> None:
     """Raise PIDValidationError unless value is a finite int or float.
 
@@ -91,11 +100,11 @@ class PIDIngestionValidator:
 
         sanitized_vector = {}
         for cell, ltft in vector.items():
-            if isinstance(cell, bool) or isinstance(ltft, bool):  # bool is not an index or a trim (T-AUD-113)
+            if _is_bool(cell) or _is_bool(ltft):  # bool is not an index or a trim (T-AUD-113)
                 raise PIDValidationError(f"ltft_cell_vector: bool in cell {cell}: {ltft}")
             try:
                 cell_idx = int(cell)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:  # int(inf) (T-AUD-113)
                 raise PIDValidationError(
                     f"ltft_cell_vector: cell key must be integer, got {cell}"
                 ) from exc
@@ -145,11 +154,11 @@ class PIDIngestionValidator:
 
         sanitized_counts = {}
         for cyl, count in counts.items():
-            if isinstance(cyl, bool) or isinstance(count, bool):  # bool is not an index or a count (T-AUD-113)
+            if _is_bool(cyl) or _is_bool(count):  # bool is not an index or a count (T-AUD-113)
                 raise PIDValidationError(f"per_cylinder_misfire_counts: bool in cylinder {cyl}: {count}")
             try:
                 cyl_idx = int(cyl)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:  # int(inf) (T-AUD-113)
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: cylinder key must be integer, got {cyl}"
                 ) from exc
