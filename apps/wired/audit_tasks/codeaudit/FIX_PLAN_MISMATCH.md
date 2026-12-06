@@ -85,3 +85,21 @@ cites wiki §6.4 (> 85 %), and the COMLab vocabulary also says 85 %. G14 is one 
 2026-12-05: one batch), no sourcing row: each pair's tolerance is already cited.
 
 Estimate: 17 sourcing rows + 20 fix rows = 37 rows (tiers 2-3), with the OBDLab additions.
+
+## COMLab docs suspects (T-AUD-103, Windows Cowork, 2026-12-06)
+
+The 34 `suspect` rows of `labaudit/comlab_docs_claims.csv`, triaged in `codeaudit/docs_suspect_triage.csv`
+(class, fix side, group, rationale). Enum sizes measured from code on 2026-12-06: DTCRoutingTag 17 (dtclab and
+comlab), O2FailureMode 4, UpstreamO2Type 5, FaultFamily 12, FaultFamilyLit 16; registry max bonus_on_dtc_match 0.3.
+
+| group | subject | claims | side | row |
+|---|---|---|---|---|
+| G16 | Doc enum counts (UpstreamO2Type 4 -> 5; DTCRoutingTag 19 -> 17) | CD0148 CD0224 CD0281 | DOC | T-AUD-133 |
+| G17 | Wiki enum counts (TW0051 DTCRoutingTag 18 -> 17; CW0084 O2FailureMode 7 -> 4) | CD0225 CD0714 CD0715 CD0732 CD0741 CD1277 CD0905 CD1227 CD1298 | WIKI | T-AUD-134 |
+| G18 | Doc trim envelope ±254 -> −200…+198.4 | CD0279 CD1224 | DOC | T-AUD-135 |
+| G19 | bonus_on_dtc_match schema cap le=1.0 -> 0.5 (LLD §8.1) | CD0230 CD0354 | CODE | T-AUD-136 |
+| G20 | Era / model-year bounds | CD0130 CD0622 CD0630 CD0687 CD0906 CD0983 CD0984 CD0985 | operator ruling owed | T-AUD-138 |
+| G21 | Sourcing: DTC confirmation trips (DISPUTE TW0020), catalyst light-off (DISPUTE W1128) | CD0744 CD1038 | SOURCE | T-AUD-137 |
+
+Closed without a fix: covered by T-AUD-89 (CD0223 CD0958) and T-AUD-95 (CD0920 CD0956); NOT_SAME CD0228; ROUND
+CD0679 CD1062 CD1073.
