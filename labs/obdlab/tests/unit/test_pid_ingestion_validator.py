@@ -86,6 +86,15 @@ def test_bound_above_max(field, min_ok, max_ok, below_min, above_max):
         validator.validate_and_convert({field: above_max, "number_of_banks": 2})
 
 
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), True, False])
+@pytest.mark.parametrize("field", [case[0] for case in BOUNDARY_CASES])
+def test_bound_rejects_non_finite_or_bool(field, value):
+    """T-AUD-109: NaN fails both bound comparisons and passed; bool passed as int. Neither is a measurement."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match=field):
+        validator.validate_and_convert({field: value, "number_of_banks": 2})
+
+
 # Bank-2 bound validation gated on number_of_banks
 def test_bank2_validated_when_two_banks():
     validator = _make_validator()

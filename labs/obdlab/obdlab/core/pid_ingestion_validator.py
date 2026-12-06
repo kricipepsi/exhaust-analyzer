@@ -7,6 +7,7 @@ Bank-2 null contract per OBDLab_KG_Wiki.md §3.1.
 
 import json
 import logging
+import math
 from pathlib import Path
 
 from obdlab.core.exceptions import PIDValidationError
@@ -227,10 +228,12 @@ class PIDIngestionValidator:
             if field in ("shrtft2", "longft2") and number_of_banks != 2:
                 continue
 
-            if not isinstance(value, (int, float)):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise PIDValidationError(
                     f"{field}: expected numeric, got {type(value).__name__}"
                 )
+            if not math.isfinite(value):  # NaN fails both bound comparisons (T-AUD-109)
+                raise PIDValidationError(f"{field}: expected a finite value, got {value}")
 
             if value < bound["min"] or value > bound["max"]:
                 raise PIDValidationError(
