@@ -218,7 +218,7 @@ class FreezeFramePIDs(BaseModel):
     freeze_frame_engine_rpm: int = Field(0, ge=0)
     o2_voltage: float | None = Field(
         default=None, ge=0.0, le=1.5
-    )  # consumer: SF-001/002/003/007; freeze-frame b1s1 O2 voltage, not OBDLiveDataPayload analytics
+    )  # consumer: SF-001/002/003/007/009; freeze-frame b1s1 O2 voltage, not OBDLiveDataPayload analytics
     o2_downstream: float | None = Field(
         default=None, ge=0.0, le=1.5
     )  # consumer: SF-006; freeze-frame downstream O2 voltage, not OBDLiveDataPayload analytics

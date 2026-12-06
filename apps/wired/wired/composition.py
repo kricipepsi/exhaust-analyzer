@@ -614,7 +614,7 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
         # maf_status/map_status: not mirrored, no reader (F-C4-5, T-AUD-4p)
         freeze_frame_pids=freeze_frame,
-        # consumer: fault_atlas_router SF-001/002/003/006/007 O2-voltage evidence
+        # consumer: fault_atlas_router SF-001/002/003/006/007/009 O2-voltage evidence
         mode06_catalyst_margin_pct=_raw_obd_value(obd_inputs, "mode06_catalyst_margin_pct"),
         catalyst_index_ratio=_raw_obd_value(obd_inputs, "catalyst_index_ratio"),
         stft_idle_pct=_raw_obd_value(obd_inputs, "stft_idle_pct"),
