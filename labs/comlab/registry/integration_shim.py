@@ -850,6 +850,21 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
 
+def _override_boost(rule: Rule, obs: _Observation) -> float | None:
+    """Return the C2-C9 override score: the raw score + 0.10, clamped at 1.0.
+
+    The override never fires a rule whose GATING DTC row fails (T-AUD-110): a code that must be present or absent
+    is a hard exclusion, such as the O2 circuit DTC on SF-001/SF-002 (T-AUD-108). Chemistry and OBD GATING rows
+    stay overridable: the signal-pack state is newer evidence than those rows. When the rule's own rows do not
+    make it fire, the boost starts at ``base_weight``.
+    """
+    if any(ev.tier == EvidenceTier.GATING and not _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence):
+        return None
+    raw_score = _score_rule_raw(rule, obs)
+    score_to_boost = raw_score if raw_score is not None else rule.base_weight
+    return min(score_to_boost + 0.10, 1.0)
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
     c9_state = _health_confirmation_state(obs)
@@ -874,9 +889,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
     if c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT:
         if rule.rule_id in ["EF-001", "EF-002", "EF-003"]:
-            raw_score = _score_rule_raw(rule, obs)
-            score_to_boost = raw_score if raw_score is not None else rule.base_weight
-            return min(score_to_boost + 0.10, 1.0)
+            return _override_boost(rule, obs)
         # C3 precedence prunes sensor faults unless decisive sensor dynamic evidence exists
         if rule.rule_id in ["SF-001", "SF-002"] and not c6_decisive:
             return None
@@ -899,9 +912,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     if c5_active_decisive:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
         if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]:
-            raw_score = _score_rule_raw(rule, obs)
-            score_to_boost = raw_score if raw_score is not None else rule.base_weight
-            return min(score_to_boost + 0.10, 1.0)
+            return _override_boost(rule, obs)
         # Suppress discordant C4 boosts (LEAK and PERSIST_BIAS rules) under C5 precedence
         if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
             return None
@@ -910,23 +921,17 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         # C5 is NOT decisive, but C4 is decisive.
         if c4_state == C4SignalState.LEAK:
             if rule.rule_id in ["EL-001", "EL-003"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["LC-001", "LC-002", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_LEAN:
             if rule.rule_id in ["LC-001", "LC-002"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_BIAS:
             if rule.rule_id in ["SF-001", "SF-002", "SF-008"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "LC-001", "LC-002"]:
                 return None
 
@@ -934,9 +939,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     if not c5_active_decisive and not c4_active_decisive:
         if c6_decisive:
             if rule.rule_id in ["SF-005", "SF-008", "SF-001", "SF-002"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["NF-001", "NF-002"]:
                 return None
 
@@ -946,9 +949,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             c3_active = c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT
             if c3_active or c6_decisive or c4_decisive:
                 return None
-            raw_score = _score_rule_raw(rule, obs)
-            score_to_boost = raw_score if raw_score is not None else rule.base_weight
-            return min(score_to_boost + 0.10, 1.0)
+            return _override_boost(rule, obs)
 
     c2_stft_idle = obs.obd_pids.get("stft_idle_pct")
     if c2_stft_idle is not None:
@@ -969,15 +970,11 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
         if rule.rule_id in ["RM-001", "RM-003", "RM-004"]:
             if c2_state == "TRUE_RICH":
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             return None
         if rule.rule_id in ["CF-001", "CF-002", "CF-006", "CF-007"]:
             if c2_state == "LOW_OSC_OR_HIGH_INDEX":
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             return None
 
     return _score_rule_raw(rule, obs)
