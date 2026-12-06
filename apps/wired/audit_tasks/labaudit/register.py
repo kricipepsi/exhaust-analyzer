@@ -31,6 +31,9 @@ SETS: dict[tuple[str, str], list[str]] = {
     + sorted(p.relative_to(REPO / "labs/comlab").as_posix() for p in (REPO / "labs/comlab/docs/adr").glob("ADR-*.md"))
     + ["docs/CROSS_LAB_DEPENDENCIES.md"]
     + [f"docs/Vocabulary/{v}.md" for v in ("DTC_VOCABULARY", "OBD_VOCABULARY", "SEMANTIC_CONTRACT")],
+    # T-AUD-34: DTCLab design docs and its vocabulary (not docs/audits/, which are reports).
+    ("dtclab", "docs"): [f"docs/{d}_DTCLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
+    + ["docs/DTC_VOCABULARY.md"],
 }
 PREFIX = {("gaslab", "docs"): "GD", ("comlab", "wiki"): "CW", ("comlab", "docs"): "CD", ("dtclab", "wiki"): "TW",
           ("dtclab", "docs"): "TD", ("obdlab", "wiki"): "OW", ("obdlab", "docs"): "OD", ("dnalab", "wiki"): "NW",
