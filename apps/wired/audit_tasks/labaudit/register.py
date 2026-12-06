@@ -1,7 +1,8 @@
 """T-AUD-28..46: claim registers for each lab's wiki and docs (Cowork tool).
 
 Extract:  python -I register.py extract --lab comlab --set wiki
-Check:    python -I register.py check   --lab comlab --set wiki
+Check:    python -I register.py check   --lab comlab --set wiki [--first C0001 --last C0418]  (a slice: coverage
+          is required only for candidates in the range; drift and claim checks cover every row)
 
 extract writes <lab>_<set>_candidates.csv beside this file: one row per line holding a digit, with auto=NON_DOMAIN when
 every digit is a section number, id, date, version or list marker. check checks <lab>_<set>_claims.csv against it:
@@ -25,6 +26,11 @@ REPO = HERE.parents[3]
 # Files per (lab, set), relative to repo/labs/<lab>. A row adds its own set here before it extracts.
 SETS: dict[tuple[str, str], list[str]] = {
     ("gaslab", "docs"): [f"docs/{d}_GASLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")],
+    # T-AUD-31: design docs, ADRs (not the README index), the cross-lab page and COMLab's vocabulary copies.
+    ("comlab", "docs"): [f"docs/COMLab_{d}.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD")]
+    + sorted(p.relative_to(REPO / "labs/comlab").as_posix() for p in (REPO / "labs/comlab/docs/adr").glob("ADR-*.md"))
+    + ["docs/CROSS_LAB_DEPENDENCIES.md"]
+    + [f"docs/Vocabulary/{v}.md" for v in ("DTC_VOCABULARY", "OBD_VOCABULARY", "SEMANTIC_CONTRACT")],
 }
 PREFIX = {("gaslab", "docs"): "GD", ("comlab", "wiki"): "CW", ("comlab", "docs"): "CD", ("dtclab", "wiki"): "TW",
           ("dtclab", "docs"): "TD", ("obdlab", "wiki"): "OW", ("obdlab", "docs"): "OD", ("dnalab", "wiki"): "NW",
@@ -98,7 +104,7 @@ def known_ids(own: Path) -> set[str]:
     return ids
 
 
-def check(lab: str, kind: str) -> int:
+def check(lab: str, kind: str, first: str | None = None, last: str | None = None) -> int:
     root = REPO / "labs" / lab
     prefix = PREFIX[(lab, kind)]
     errors: list[str] = []
@@ -155,7 +161,8 @@ def check(lab: str, kind: str) -> int:
                     errors.append(f"ERROR {cid}: same_as points into its own line")
             elif s not in others:
                 errors.append(f"ERROR {cid}: same_as {s} is not a claim_id of any register")
-    for c in cands.values():
+    in_range = [c for c in cands.values() if (first or "") <= c["cand_id"] <= (last or "C~")]
+    for c in in_range:
         if not c["auto"] and c["cand_id"] not in covered:
             errors.append(f"ERROR uncovered {c['cand_id']} {c['file']}:{c['line']}")
     for e in errors:
@@ -164,10 +171,11 @@ def check(lab: str, kind: str) -> int:
         print(f"CLAIMS FAIL {len(errors)} error(s)")
         return 1
     cls = Counter(r["class"] for r in claims)
-    todo = sum(1 for c in cands.values() if not c["auto"])
+    todo = sum(1 for c in in_range if not c["auto"])
     print("classes " + " ".join(f"{k}={cls[k]}" for k in sorted(cls)))
     print(f"suspect {sum(1 for r in claims if r['suspect'].strip())}")
-    print(f"CLAIMS OK {lab}/{kind} candidates {todo} covered claims {len(claims)}")
+    rng = f" range {first or 'C0001'}-{last or 'end'}" if first or last else ""
+    print(f"CLAIMS OK {lab}/{kind}{rng} candidates {todo} covered claims {len(claims)}")
     return 0
 
 
@@ -176,11 +184,13 @@ def main() -> int:
     ap.add_argument("mode", choices=["extract", "check"])
     ap.add_argument("--lab", required=True)
     ap.add_argument("--set", dest="kind", choices=["wiki", "docs"], required=True)
+    ap.add_argument("--first", help="check: first cand_id whose coverage is required (a slice)")
+    ap.add_argument("--last", help="check: last cand_id whose coverage is required (a slice)")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     if (a.lab, a.kind) not in PREFIX:
         ap.error(f"no prefix for {a.lab}/{a.kind}: add it to PREFIX (and to SETS for docs)")
-    return extract(a.lab, a.kind) if a.mode == "extract" else check(a.lab, a.kind)
+    return extract(a.lab, a.kind) if a.mode == "extract" else check(a.lab, a.kind, a.first, a.last)
 
 
 if __name__ == "__main__":
