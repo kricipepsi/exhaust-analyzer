@@ -11,6 +11,14 @@ firecrawl at a primary source.
   fix row then edits only what the sourcing row settled, in every copy of the value (`locations`). Lost: one row
   that measures and commits (the pack's disclose-from-commit split).
 - **Strict split** (operator 2026-12-05): one group = one subject, 2-9 pairs.
+- **Design thresholds get a ruling row, not a sourcing row (T-AUD-60, 2026-12-06).** G1a sourcing found all 6 pairs
+  UNSOURCED: DENSO, Fluke, autotechnician and aa1car state only general behaviour (0.1-0.9 V swing, ~0.45 V pivot,
+  450-500 mV bias, stuck at 0 or 1 V), never a stuck/biased trip threshold. Such a value is a design choice inside
+  the sourced bounds. So: before a group's sourcing row, Cowork classifies its pairs. A legal limit, a PID encoding or
+  a physical constant gets a sourcing row; a diagnostic trip threshold gets one Cowork ruling row that cites the
+  sourced bounds and picks the value (the fix row then edits every location). G1a's fix row T-AUD-61 starts with that
+  ruling, bounded by `sourcing/G1a.csv` notes and `recheck/.firecrawl/aud60`. Lost: sourcing every group (credits
+  and rows spent on values no page states).
 - **Order:** groups that decide a verdict or gate (G1-G6) before display-text groups; ROUND batch last.
 - **OBDLab additions (T-AUD-59, 2026-12-06).** The OBDLab sheet (T-AUD-36/56/57/58) has 5 MISMATCH rows. RK0014
   → P106 (G1a). RK0062 → P107 (new group G15). RK0087 is a second code copy of P002; RK0088 and RK0204 are code
