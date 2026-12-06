@@ -409,7 +409,7 @@ flags, incl. `ff_fuel_spark_cut_at_crank` for the no-start branch) and
 >   `sensor_error_delta` (MAF linearity), `intake_air_temp_c`/`throttle_pos_pct`
 >   (ECU-hardware checker), and `fuel_system_status`. Every field names its
 >   consumer in a comment.
-> - `DTCLabPayload.routing_tags` is the 19-value `DTCRoutingTag` set. **`SAI_HISTORY`
+> - `DTCLabPayload.routing_tags` is the 17-value `DTCRoutingTag` set. **`SAI_HISTORY`
 >   is not present** — secondary-air is out of scope (deferred Euro 6+ perk).
 > - `OrchestratorInboundRequest` adds the optional `second_operating_point`
 >   (`SecondOperatingPointFrame`) consumed by `delta_engine` (§7.1), plus

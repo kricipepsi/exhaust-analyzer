@@ -305,7 +305,7 @@ This pipeline is the HLD-level expansion of
    per the fault's `fallback_strategy` → confidence score
    (`base_weight + bonus_on_dtc_match`, capped at 1.0).
 6. **Polymorphic O₂ math** via `vin_dna.emissions.upstream_o2_type`
-   (4-value enum incl. `WIDEBAND_NB_SIM` per T-FX-4); polymorphic VE
+   (5-value enum incl. `WIDEBAND_NB_SIM` per T-FX-4 and `NONE`); polymorphic VE
    math via `vin_dna.air_metering_strategy` per the canonical mapping
    in `SEMANTIC_CONTRACT.md` §6.2 / §6.3.
 7. **Catalyst-damage-imminent override.** If
