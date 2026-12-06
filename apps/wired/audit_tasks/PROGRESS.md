@@ -192,7 +192,7 @@ Gate blocks go in `progress_notes/<ID>.md`. Cells stay under 120 characters and 
 | T-AUD-94 | (not authored) | pending | T-AUD-93 | 2026-12-06 | — | Fix plan G12 ruling: HIGH_ASSURANCE posterior floor (P011), design value, Cowork ruling, no sourcing row |
 | T-AUD-95 | (not authored) | pending | T-AUD-94 | 2026-12-06 | — | Fix plan G14 align: ROUND batch (P001 P013 P039 P043 P052 P059 P060 P061 P068 P075), one align row, tolerances cited |
 | T-AUD-96 | (not authored) | pending | T-AUD-95 | 2026-12-06 | — | Fix plan G15 ruling + fix: OBDLab VE sensor skew threshold 90 -> wiki §6.4 85 % (P107), design value, no sourcing row |
-| T-AUD-97 | (not authored) | pending | T-AUD-31 | 2026-12-06 | — | COMLab docs ↔ wiki slice 2 of 7: `comlab_docs_claims.csv` rows for C0419-C0733 (LLD, 165 lines). Split from T-AUD-31 (strict split) |
+| T-AUD-97 | `repo/apps/wired/audit_tasks/T-AUD-97_labaudit_comlab_docs_register_s2(2).md` | pending | T-AUD-31 | 2026-12-06 | — | COMLab docs ↔ wiki slice 2 of 7: `comlab_docs_claims.csv` rows for C0419-C0733 (LLD, 165 lines). Split from T-AUD-31 (strict split) |
 | T-AUD-98 | (not authored) | pending | T-AUD-97 | 2026-12-06 | — | COMLab docs ↔ wiki slice 3 of 7: `comlab_docs_claims.csv` rows for C0734-C1006 (DLD, 169 lines). Split from T-AUD-31 (strict split) |
 | T-AUD-99 | (not authored) | pending | T-AUD-98 | 2026-12-06 | — | COMLab docs ↔ wiki slice 4 of 7: `comlab_docs_claims.csv` rows for C1007-C1168 (BDD, ADRs, cross-lab page, 94 lines). Split from T-AUD-31 (strict split) |
 | T-AUD-100 | (not authored) | pending | T-AUD-99 | 2026-12-06 | — | COMLab docs ↔ wiki slice 5 of 7: `comlab_docs_claims.csv` rows for C1169-C1428 (DTC_VOCABULARY copy, 204 lines). Split from T-AUD-31 (strict split) |
