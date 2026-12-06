@@ -11,9 +11,9 @@
         "Long-Term Fuel Trim (LTFT)",
         "Closed-Loop Fuel Authority"
       ],
-      "mechanical_failure_mode": "Fuel trim adaptation has reached its authority limit (typically \u00b125%) in one direction and is holding at the rail \u2014 the ECU can no longer correct the mixture error, confirming a root-cause fault of sufficient magnitude to exceed the trim system's correction range.",
+      "mechanical_failure_mode": "Fuel trim adaptation has reached its authority limit (OEM-specific, \u00b125 to \u00b135 %) in one direction and is holding at the rail \u2014 the ECU can no longer correct the mixture error, confirming a root-cause fault of sufficient magnitude to exceed the trim system's correction range.",
       "ui_remediation_steps": [
-        "Record the trim direction: positive saturation (STFT/LTFT pegged at +20 to +25 %) means a lean root cause \u2014 look for vacuum leak, fuel starvation, MAF under-read, injector clog. Negative saturation (pegged at \u221220 to \u221225 %) means a rich root cause \u2014 look for fuel pressure excess, leaking injector, ECT sensor bias, EVAP purge stuck open.",
+        "Record the trim direction: positive saturation (STFT/LTFT pegged beyond +25 %, at the OEM rail) means a lean root cause \u2014 look for vacuum leak, fuel starvation, MAF under-read, injector clog. Negative saturation (pegged beyond \u221225 %, at the OEM rail) means a rich root cause \u2014 look for fuel pressure excess, leaking injector, ECT sensor bias, EVAP purge stuck open.",
         "ERR-EF-001 is a secondary fault \u2014 it does not replace the root-cause diagnosis; it tells you the correction system is exhausted. Always chase the primary fault first.",
         "Check whether trim saturation is bank-specific (STFT1/LTFT1 vs STFT2/LTFT2). Bank-specific saturation points to an injector, coil, or cylinder-specific fault. Global saturation (both banks equal) points to a global air or fuel pressure fault.",
         "With the root cause corrected, clear adaptive fuel maps and allow one full warm drive cycle for trim to relearn. Trim should return within \u00b110 % if the fix was complete.",
