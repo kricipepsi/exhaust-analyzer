@@ -88,10 +88,11 @@ def test_sensor_fault_o2_fixed_voltage_via_routing_tag():
 
 @pytest.mark.e2e
 def test_sensor_fault_o2_lazy_via_perception_biased_high():
-    """ERR-SF-001 fires via O2_SENSOR_BIASED_HIGH perception flag.
+    """ERR-SF-001 fires on an OBD-lean perception (bias verdict O2_SENSOR_BIASED_LOW since T-COMA-15;
+    the test and mock names keep the pre-T-COMA-15 label).
 
     OBD lambda (1.12) reads significantly higher than GASLab truth (1.00) —
-    the sensor is biased high, reading falsely lean. No O2 circuit DTC present
+    the sensor reads falsely lean (O2 voltage biased low, T-AUD-106). No O2 circuit DTC present
     (sensor still switches, just too slowly → lazy, not dead).
     """
     request = _make_request(
@@ -116,10 +117,11 @@ def test_sensor_fault_o2_lazy_via_perception_biased_high():
 
 @pytest.mark.e2e
 def test_sensor_fault_o2_lazy_via_perception_biased_low():
-    """ERR-SF-001 fires via O2_SENSOR_BIASED_LOW perception flag.
+    """ERR-SF-001 fires on an OBD-rich perception (bias verdict O2_SENSOR_BIASED_HIGH since T-COMA-15;
+    the test and mock names keep the pre-T-COMA-15 label).
 
     OBD lambda (0.88) reads significantly lower than GASLab truth (1.00) —
-    the sensor is biased low, reading falsely rich. No circuit DTC present.
+    the sensor reads falsely rich (O2 voltage biased high, T-AUD-106). No circuit DTC present.
     """
     request = _make_request(
         obd_payload=mock_obd_lab.sensor_biased_low(),

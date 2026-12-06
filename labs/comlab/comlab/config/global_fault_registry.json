@@ -1569,7 +1569,7 @@
         "HORIZON_ADAPTIVE",
         "HORIZON_MODERN"
       ],
-      "ui_diagnostic_string": "Upstream O2 sensor responding sluggishly \u2014 ECU over-corrects fuel trim because delayed feedback causes oscillation. Gas analyser lambda_chem is near-stoichiometric ground truth but OBD lambda perception is biased high (sensor reads falsely lean). No circuit DTC \u2014 sensor still switches, just too slowly.",
+      "ui_diagnostic_string": "Upstream O2 sensor responding sluggishly \u2014 ECU under-fuels because delayed feedback causes oscillation. Gas analyser lambda_chem is near-stoichiometric ground truth but the O2 voltage is biased high (sensor reads falsely rich). No circuit DTC \u2014 sensor still switches, just too slowly.",
       "cross_domain_matrix": {
         "gas_lab_state": "NORMAL_OPERATION",
         "obd_live_pids": {},
@@ -1593,7 +1593,7 @@
         "HORIZON_ADAPTIVE",
         "HORIZON_MODERN"
       ],
-      "ui_diagnostic_string": "Upstream O2 sensor responding sluggishly \u2014 ECU under-fuels because delayed feedback causes oscillation. Gas analyser lambda_chem is near-stoichiometric ground truth but OBD lambda perception is biased low (sensor reads falsely rich). No circuit DTC \u2014 sensor still switches, just too slowly.",
+      "ui_diagnostic_string": "Upstream O2 sensor responding sluggishly \u2014 ECU over-fuels because delayed feedback causes oscillation. Gas analyser lambda_chem is near-stoichiometric ground truth but the O2 voltage is biased low (sensor reads falsely lean). No circuit DTC \u2014 sensor still switches, just too slowly.",
       "cross_domain_matrix": {
         "gas_lab_state": "NORMAL_OPERATION",
         "obd_live_pids": {},
