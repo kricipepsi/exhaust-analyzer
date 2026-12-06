@@ -650,7 +650,7 @@ To align human-facing documentation with the production implementation, the five
 
 | Case ID | Failure Mode | Live Registry Rule ID | Live Diagnostic Logic |
 |---|---|---|---|
-| **P_NEW_09** | Worn piston rings | `MW-001` | Gated on `WORN_PISTON_RINGS` chemical state; `hc >= 200.0` (definitive), `co2 < 13.0` (suggestive), `o2 >= 1.5` (suggestive) |
+| **P_NEW_09** | Worn piston rings | `MW-001` | Gated on `WORN_PISTON_RINGS` chemical state; `hc >= 200.0` (definitive), `co2 < 13.0` (suggestive), `o2 <= 0.5` (suggestive) |
 | **P_NEW_10** | Degraded valve stem seals | `MW-002` | Gated on `WORN_VALVE_SEALS` chemical state; `hc >= 200.0` (definitive), `co2 < 13.0` (suggestive) |
 | **P_NEW_12** | Blown head gasket (oil breach) | `MW-003` | Gated on `COOLANT_LEAK_INTERNAL` chemical state; `ect_c > 95.0` (suggestive) |
 | **P_NEW_11** | Faulty PCV (stuck open) | `MW-008` | Gated on `POA_SIGNATURE` chemical state; `hc >= 500.0` (definitive), `high_idle_hc < 250.0` (gating), `lambda_chem < 0.94` (suggestive rich shift at idle) |

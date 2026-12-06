@@ -11,7 +11,7 @@ def test_rings_routes_to_mw001() -> None:
             "sample_validity": "VALID",
             "gas_hc": 380,
             "gas_co2": 12.0,
-            "gas_o2": 2.0,
+            "gas_o2": 0.3,
         },
         "dtc_lab_output": {"confirmed_dtcs": []},
     }

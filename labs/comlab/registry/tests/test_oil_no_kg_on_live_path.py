@@ -51,7 +51,7 @@ def test_live_route_does_not_load_comlab_kg(monkeypatch: Any) -> None:
                 "sample_validity": "VALID",
                 "gas_hc": 380,
                 "gas_co2": 12.0,
-                "gas_o2": 2.0,
+                "gas_o2": 0.3,
             },
             "dtc_lab_output": {"confirmed_dtcs": []},
         }

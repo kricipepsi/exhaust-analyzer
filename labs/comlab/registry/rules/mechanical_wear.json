@@ -32,8 +32,8 @@
         },
         {
           "pid": "o2",
-          "operator": "ge",
-          "value": 1.5,
+          "operator": "le",
+          "value": 0.5,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
