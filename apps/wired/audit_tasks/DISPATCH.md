@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-77` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 20 min | codeaudit fixplan g5b rich trim gates |
+| `T-AUD-79` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 20 min | codeaudit fixplan g5c trim gates |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-77` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The v1 `obd_live_pids` LTFT gates of three rich faults in `labs/comlab/comlab/config/global_fault_registry.json` follow ruling T-AUD-76: ERR-RM-003 `longft1 <= -10.0`, ERR-RM-004 `longft1 <= -10.0`, E
-  `repo\apps\wired\audit_tasks/T-AUD-77_codeaudit_fixplan_g5b_rich_trim_gates(3).md`
+**`T-AUD-79` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — Three v1 `obd_live_pids` trim gates in `labs/comlab/comlab/config/global_fault_registry.json` follow ruling T-AUD-78: ERR-MW-003 (WORN_PISTON_RINGS) `shrtft1` IN_RANGE `[-25.0, 10.0]`; ERR-CT-003 (CAM
+  `repo\apps\wired\audit_tasks/T-AUD-79_codeaudit_fixplan_g5c_trim_gates(3).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-77
+- **3/5** — 1: T-AUD-79
