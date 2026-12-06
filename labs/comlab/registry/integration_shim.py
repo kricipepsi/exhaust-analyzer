@@ -27,7 +27,9 @@ Evaluation algorithm (6 steps, per REG-V2-INTEGRATE spec §Context)
    carry no GATING; the literal spec reading would have made them fire on
    every input including empty payloads. Option 1 (chosen): require positive
    evidence to fire. Increments at step 2 are unchanged. See
-   ``REG-V2-INTEGRATE-SPEC-PATCH`` follow-up.
+   ``REG-V2-INTEGRATE-SPEC-PATCH`` follow-up. A satisfied ``none_present`` DTC
+   row is absence, not positive evidence: it gates and scores but does not
+   count for (b) (T-AUD-108; MW-006 fired on an empty payload).
 
 2. **Score accumulation (per firing rule).** Start at ``base_weight``.
    For each satisfied ``DEFINITIVE`` entry across the three evidence lists,
@@ -1015,7 +1017,7 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
 
     Firing predicate (per algorithm step 1, clarified):
       (a) every GATING evidence row is satisfied, AND
-      (b) at least one evidence row of any tier is satisfied.
+      (b) at least one evidence row of any tier is satisfied (a none_present DTC row does not count, T-AUD-108).
 
     Score = base_weight
           + 0.10 per satisfied non-GATING DEFINITIVE
@@ -1052,7 +1054,9 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
     for dtc_ev in rule.dtc_evidence:
         satisfied = _check_dtc_evidence(dtc_ev, obs)
         if satisfied:
-            any_satisfied = True
+            # An absent code is not evidence for the fault: a satisfied none_present row gates and scores, but
+            # does not by itself make the rule fire (T-AUD-108; MW-006 fired on an empty payload).
+            any_satisfied = any_satisfied or dtc_ev.strategy != "none_present"
             if dtc_ev.tier == EvidenceTier.DEFINITIVE:
                 score += _TIER_BONUS_DEFINITIVE
             elif dtc_ev.tier == EvidenceTier.SUGGESTIVE:
@@ -1082,7 +1086,7 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
       - A GATING DTC row fails        → ("missing_evidence", "dtc:<strategy>")
         (first unsatisfied GATING row wins, evaluated chemistry→OBD→DTC, the
          same order as ``_gating_passes``)
-      - GATING passes but no evidence row of any tier is satisfied
+      - GATING passes but no evidence row of any tier is satisfied (a none_present DTC row does not count)
                                       → ("missing_evidence", "no_evidence_satisfied")
 
     This recomputes the evidence checks rather than threading state out of
@@ -1103,7 +1107,9 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
     any_satisfied = (
         any(_check_chemistry_evidence(ev, obs) for ev in rule.chemistry_evidence)
         or any(_check_obd_evidence(ev, obs) for ev in rule.obd_evidence)
-        or any(_check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence)
+        or any(
+            ev.strategy != "none_present" and _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence
+        )  # T-AUD-108
     )
     if not any_satisfied:
         return (_PRUNE_REASON_MISSING_EVIDENCE, _GATING_KEY_NO_EVIDENCE)

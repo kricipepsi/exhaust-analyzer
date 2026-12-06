@@ -31,6 +31,17 @@
           "wiki_ref": "OBD_VOCABULARY \u00a712.1"
         }
       ],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0131",
+            "P0132"
+          ],
+          "strategy": "none_present",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
+        }
+      ],
       "base_weight": 0.85,
       "competition_group": "sensor_fault",
       "perception_flag": "O2_SENSOR_BIASED_HIGH",
@@ -74,6 +85,17 @@
           "tier": "DEFINITIVE",
           "units": "V",
           "wiki_ref": "OBD_VOCABULARY \u00a712.1"
+        }
+      ],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0131",
+            "P0132"
+          ],
+          "strategy": "none_present",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
       ],
       "base_weight": 0.85,
