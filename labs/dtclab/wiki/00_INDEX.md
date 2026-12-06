@@ -66,7 +66,7 @@ Read in order for a full pass; jump directly when you need one rule.
 
 | Chunk | Title | Covers (v1 §) | v2 additions |
 |---|---|---|---|
-| `01_dtc_state_lifecycle.md` | DTC state lifecycle & monitor readiness | §1 | DTC-state authoritative pin (3/3/40 cycles); readiness/monitor-status trust gate **[PROPOSAL]**; one-trip/two-trip maturation + corpus skew |
+| `01_dtc_state_lifecycle.md` | DTC state lifecycle & monitor readiness | §1 | DTC-state authoritative pin (2/3/40 cycles); readiness/monitor-status trust gate **[PROPOSAL]**; one-trip/two-trip maturation + corpus skew |
 | `02_freeze_frame_validity.md` | Freeze-frame validity gates & interpretation | §2, §3, §4 | Mandated freeze-frame parameter-set pin |
 | `03_fuel_trim_grammar.md` | Fuel-trim formulas, patterns, healing | §5, §12 | — |
 | `04_mode06_monitors.md` | Mode `$06` as pre-DTC early warning | §6 | MID/TID early-warning reference |

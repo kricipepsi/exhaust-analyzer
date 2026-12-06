@@ -30,7 +30,7 @@ citations, not new contract fields.
 
 | # | Pin | Chunk | Existing consumer it refines |
 |---|---|---|---|
-| Pin-1 | DTC-state cycle counts: PENDING immediate → CONFIRMED on **3rd consecutive driving cycle** → MIL heals after **3 clean cycles** → erase after **≥ 40 warm-up cycles** | `01` | `DTC_VOCABULARY.md §16` — confidence weights per `DTCState` |
+| Pin-1 | DTC-state cycle counts: PENDING immediate → CONFIRMED on **2nd consecutive driving cycle** → MIL heals after **3 clean cycles** → erase after **≥ 40 warm-up cycles** | `01` | `DTC_VOCABULARY.md §16` — confidence weights per `DTCState` |
 | Pin-2 | Warm-up cycle = coolant **+22°C from start AND ≥ 70°C** | `01`, `02` | ECT validity gate (`02`); ≥ 75°C 4DLab read-floor sits above it |
 | Pin-3 | Mandated freeze-frame parameter set (Denton §5.4.4) | `02` | `DTC_VOCABULARY.md §12.1` — 12 mandatory FF PIDs |
 | Pin-4 | Monitor fault threshold = **1.5 × emission limit** (catalyst/misfire/O₂) | `04` | Mode `$06` marginal-result reading (`Mode06MonitorState`) |
