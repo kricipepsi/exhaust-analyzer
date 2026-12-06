@@ -9,17 +9,34 @@ import pathlib
 LAB = pathlib.Path(__file__).resolve().parent.parent
 KG = LAB / "comlab" / "config" / "kg"
 RULES = LAB / "registry" / "rules"
+EN_DASH = chr(0x2013)
 
 
 def _rule(name: str, rule_id: str) -> dict:
     return next(r for r in json.loads((RULES / name).read_text(encoding="utf-8"))["rules"] if r["rule_id"] == rule_id)
 
 
+def _strings(node: object) -> list[str]:
+    if isinstance(node, str):
+        return [node]
+    if isinstance(node, dict):
+        return [t for v in node.values() for t in _strings(v)]
+    if isinstance(node, list):
+        return [t for v in node for t in _strings(v)]
+    return []
+
+
+def _decoded(path: pathlib.Path) -> str:
+    """Every string value of a JSON file, decoded (so a stored \\u2013 escape reads as the dash itself)."""
+    return " | ".join(_strings(json.loads(path.read_text(encoding="utf-8")))).replace(EN_DASH, "-")
+
+
 def test_kg_texts_aligned() -> None:
-    kg = "".join((KG / f).read_text(encoding="utf-8") for f in ("cam_timing.json", "lean_condition.json", "mechanical_wear.json", "non_starter.json"))
-    assert "17-22 inHg" not in kg and "17\u201322 inHg" not in kg
+    names = ("cam_timing.json", "lean_condition.json", "mechanical_wear.json", "non_starter.json")
+    kg = " | ".join(_decoded(KG / f) for f in names)
+    assert "17-22 inHg" not in kg and "18-22 inHg" in kg
     assert "below 10.0 V starves" not in kg and "lambda > 1.02)" not in kg
-    assert "below 10.0 V starves" not in (LAB / "comlab" / "config" / "global_fault_registry.json").read_text(encoding="utf-8")
+    assert "below 10.0 V starves" not in _decoded(LAB / "comlab" / "config" / "global_fault_registry.json")
 
 
 def test_rules_aligned() -> None:
