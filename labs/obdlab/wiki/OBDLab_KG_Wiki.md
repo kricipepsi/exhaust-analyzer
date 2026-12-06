@@ -734,7 +734,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 | LTFT | −10 to +10% | Same | Stable long-term map |
 | Wideband λ | 0.97–1.03 | 0.97–1.03 | Stoichiometric |
 | O₂ (narrowband) | 0.1–0.9 V switching, ~1 Hz (> 0.5 Hz) | 0.1–0.9 V switching, 2–5 Hz (MPI) | Healthy oscillation |
-| Downstream O₂ | Flat (0.4–0.6 V) | Flat | Catalyst buffering |
+| Downstream O₂ | Flat, ~0.6–0.7 V | Flat | Catalyst buffering |
 | MAP | 25–35 kPa | 40–60 kPa | Normal vacuum / load |
 
 *Without DTC: All parameters nominal.*
