@@ -76,7 +76,7 @@ Gate blocks go in `progress_notes/<ID>.md`. Cells stay under 120 characters and 
 | T-AUD-129 | (not authored) | pending | T-AUD-128 | 2026-12-06 | — | GASLab test-point bands (`gaslab/contracts.py` STRESS_IDLE/HIGH_IDLE, ontology, docs) to `IDLE_RPM_SOLUTION.md`; drop 2200-2600 / 2200-2800 / 3500-4500. Tier 3; waits on T-AUD-127. |
 | T-AUD-130 | (not authored) | pending | T-AUD-129 | 2026-12-06 | — | COMLab test-point bounds (`comlab/schemas/ingestion.py` stress bound 2800-5000, vocabulary, symptom/delta engine bands) to `IDLE_RPM_SOLUTION.md`. Tier 3; waits on T-AUD-127. |
 | T-AUD-131 | (not authored) | pending | T-AUD-130 | 2026-12-06 | — | Idle-RPM docs and wiki texts of all labs: one band per test point per `IDLE_RPM_SOLUTION.md`; remove the cold/fast-idle 1000-1200 state from both `OBD_VOCABULARY.md` (app measures warm only). Tier 1-2; after T-AUD-128..130. |
-| T-AUD-132 | (inline, Cowork; no task file) | pending | T-AUD-94 | 2026-12-06 | — | Fix plan G12 fix (split from T-AUD-94): v2 HIGH_ASSURANCE label `integration_shim.py` `>= 0.70` -> `>= 0.80` (P011); pin test; second review |
+| T-AUD-132 | (inline, Cowork; no task file) | done | T-AUD-94 | 2026-12-06 | — | **ACCEPT 2026-12-06, score 90, t=12/1 — `repo/apps/wired/audit_tasks/progress_notes/T-AUD-132.md`.** Fix plan G12 fix (split from T-AUD-94): v2 HIGH_ASSURANCE label `integration_shim.py` `>= 0.70` -> `>= 0.80` (P011); pin test; second review |
 
 **Status values:** `pending` · `in_progress` · `done` · `blocked` · `deferred` · `superseded`
 **Score** (column 6, checked by `ops/gen_dispatch.py`): the routing score `N/5`, the same `N` as the file name's `(N)`.
