@@ -1541,7 +1541,7 @@
         "HORIZON_ADAPTIVE",
         "HORIZON_MODERN"
       ],
-      "ui_diagnostic_string": "Upstream O2 sensor element is dead \u2014 output voltage is fixed (stuck rich > 0.7 V or stuck lean < 0.2 V) with no switching. Circuit DTC (P0131/P0132/P0134) confirms electrical failure. Gas analyser lambda_chem may be near-normal while ECU perception is pegged.",
+      "ui_diagnostic_string": "Upstream O2 sensor element is dead \u2014 output voltage is fixed (stuck rich > 0.85 V or stuck lean < 0.2 V) with no switching. Circuit DTC (P0131/P0132/P0134) confirms electrical failure. Gas analyser lambda_chem may be near-normal while ECU perception is pegged.",
       "cross_domain_matrix": {
         "gas_lab_state": "NORMAL_OPERATION",
         "obd_live_pids": {},
@@ -2875,6 +2875,6 @@
     "low_compression_mechanical_misfire": "Perform dry compression test on all cylinders \u2014 any below 80% OEM spec or 689 kPa (100 psi) confirms. Perform wet test: if compression rises, ring seal is cause; if unchanged, valve seating is cause. Perform leak-down test to confirm and locate leak. Mechanical repair required.",
     "gdi_intake_valve_carbon_buildup": "Perform borescope inspection of intake ports and valve heads \u2014 heavy black carbon deposits confirm diagnosis. Perform walnut shell media blasting through intake ports with intake valves closed. Consider adding catch can to crankcase breather circuit. Document cleaning interval (60 000-100 000 km on GDI platforms).",
     "upstream_o2_sensor_lazy_response": "Observe upstream O2 sensor switching frequency on a scan tool \u2014 healthy sensor switches > 0.5 Hz at warm idle; lazy sensor < 0.25 Hz. Check O2 heater circuit resistance. Note: gas analyser lambda_chem is ground truth \u2014 if near 1.0 but sensor signal is not switching normally, sensor is suspect. Replace the upstream O2 sensor and verify switching frequency returns to > 0.5 Hz.",
-    "upstream_o2_sensor_fixed_voltage": "Observe upstream O2 sensor voltage in scan tool live data \u2014 stuck-rich > 0.7 V indefinitely; stuck-lean < 0.2 V indefinitely. Verify with gas analyser: if lambda_chem is normal but sensor reads stuck, sensor is confirmed dead. Check O2 heater circuit resistance. Replace the upstream O2 sensor. After replacement, verify sensor begins switching within 30 seconds of engine start."
+    "upstream_o2_sensor_fixed_voltage": "Observe upstream O2 sensor voltage in scan tool live data \u2014 stuck-rich > 0.85 V indefinitely; stuck-lean < 0.2 V indefinitely. Verify with gas analyser: if lambda_chem is normal but sensor reads stuck, sensor is confirmed dead. Check O2 heater circuit resistance. Replace the upstream O2 sensor. After replacement, verify sensor begins switching within 30 seconds of engine start."
   }
 }

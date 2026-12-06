@@ -37,7 +37,7 @@
       ],
       "mechanical_failure_mode": "Dead upstream O2 sensor element locks at a fixed output voltage, forcing the ECU into an erroneous fixed-mixture belief and either opening the loop or driving extreme trim adaptation in one direction continuously.",
       "ui_remediation_steps": [
-        "Observe the upstream O2 sensor voltage in scan tool live data \u2014 a stuck-rich sensor reads > 0.7 V indefinitely; a stuck-lean sensor reads < 0.2 V indefinitely. No switching occurs.",
+        "Observe the upstream O2 sensor voltage in scan tool live data \u2014 a stuck-rich sensor reads > 0.85 V indefinitely; a stuck-lean sensor reads < 0.2 V indefinitely. No switching occurs.",
         "Verify with the gas analyser: if lambda_chem is normal but the sensor reads stuck, the sensor is confirmed dead.",
         "Check O2 sensor heater circuit \u2014 a failed heater that never brings the sensor to operating temperature (> 300 \u00b0C) causes a stuck near-zero voltage from a cold element (cold O2 sensor = lean voltage).",
         "Replace the upstream O2 sensor.",
