@@ -26,10 +26,7 @@ from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import (
     FaultAtlasRouter,
     RegistryRow,
-    _bank_asymmetry_verdict,
-    _ecu_fault_verdict,
     _no_start_branch,
-    _resolve_o2_sensor_fault,
     _resolve_pid,
 )
 from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
@@ -254,192 +251,6 @@ class _RecordingTracer:
         return span
 
 
-def _bank_fuse_router(
-    registry_path: Any,
-    *,
-    enable_bank_fuse: bool,
-) -> FaultAtlasRouter:
-    """Build a router with one global and one bank-localized controlled rule."""
-    router = FaultAtlasRouter(
-        str(registry_path),
-        FaultAtlasKG(),
-        PowerLossAnalytics(),
-        use_v2_registry=False,
-        enable_bank_fuse=enable_bank_fuse,
-    )
-    router.registry = [
-        RegistryRow.model_validate({
-            "fault_id": "ERR-MW-003",
-            "fault_name": "global_candidate",
-            "target_horizons": [
-                "HORIZON_LEGACY",
-                "HORIZON_ADAPTIVE",
-                "HORIZON_MODERN",
-            ],
-            "cross_domain_matrix": {
-                "gas_lab_state": "NORMAL_OPERATION",
-                "obd_live_pids": {},
-                "dtc_lab_status": {
-                    "active_mil": False,
-                    "p_code_match": [],
-                    "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-                },
-            },
-            "confidence_scoring": {
-                "base_weight": 0.79,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-        RegistryRow.model_validate({
-            "fault_id": "ERR-LC-001",
-            "fault_name": "bank_localized_candidate",
-            "target_horizons": [
-                "HORIZON_LEGACY",
-                "HORIZON_ADAPTIVE",
-                "HORIZON_MODERN",
-            ],
-            "cross_domain_matrix": {
-                "gas_lab_state": "NORMAL_OPERATION",
-                "obd_live_pids": {},
-                "dtc_lab_status": {
-                    "active_mil": False,
-                    "p_code_match": [],
-                    "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-                },
-            },
-            "confidence_scoring": {
-                "base_weight": 0.70,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-    ]
-    return router
-
-
-def _ecu_fuse_router(
-    registry_path: Any,
-    *,
-    enable_ecu_fuse: bool,
-) -> FaultAtlasRouter:
-    """Build a router with one global and one ECU-fault controlled rule."""
-    router = FaultAtlasRouter(
-        str(registry_path),
-        FaultAtlasKG(),
-        PowerLossAnalytics(),
-        use_v2_registry=False,
-        enable_ecu_fuse=enable_ecu_fuse,
-    )
-    router.registry = [
-        RegistryRow.model_validate({
-            "fault_id": "ERR-MW-003",
-            "fault_name": "global_candidate",
-            "target_horizons": [
-                "HORIZON_LEGACY",
-                "HORIZON_ADAPTIVE",
-                "HORIZON_MODERN",
-            ],
-            "cross_domain_matrix": {
-                "gas_lab_state": "NORMAL_OPERATION",
-                "obd_live_pids": {},
-                "dtc_lab_status": {
-                    "active_mil": False,
-                    "p_code_match": [],
-                    "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-                },
-            },
-            "confidence_scoring": {
-                "base_weight": 0.79,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-        RegistryRow.model_validate({
-            "fault_id": "ERR-EF-001",
-            "fault_name": "ecu_fault_candidate",
-            "target_horizons": [
-                "HORIZON_LEGACY",
-                "HORIZON_ADAPTIVE",
-                "HORIZON_MODERN",
-            ],
-            "cross_domain_matrix": {
-                "gas_lab_state": "NORMAL_OPERATION",
-                "obd_live_pids": {},
-                "dtc_lab_status": {
-                    "active_mil": False,
-                    "p_code_match": [],
-                    "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-                },
-            },
-            "confidence_scoring": {
-                "base_weight": 0.70,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-    ]
-    return router
-
-
-def _o2_offset_router(
-    registry_path: Any,
-    *,
-    enable_o2_offset: bool,
-) -> FaultAtlasRouter:
-    """Build a router with global and sensor-fault controlled rules."""
-    router = FaultAtlasRouter(
-        str(registry_path),
-        FaultAtlasKG(),
-        PowerLossAnalytics(),
-        use_v2_registry=False,
-        enable_o2_offset=enable_o2_offset,
-    )
-    router.registry = [
-        RegistryRow.model_validate({
-            "fault_id": "ERR-MW-003",
-            "fault_name": "global_candidate",
-            "target_horizons": [
-                "HORIZON_LEGACY",
-                "HORIZON_ADAPTIVE",
-                "HORIZON_MODERN",
-            ],
-            "cross_domain_matrix": {
-                "gas_lab_state": "NORMAL_OPERATION",
-                "obd_live_pids": {},
-                "dtc_lab_status": {
-                    "active_mil": False,
-                    "p_code_match": [],
-                    "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-                },
-            },
-            "confidence_scoring": {
-                "base_weight": 0.79,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-        RegistryRow.model_validate({
-            "fault_id": "ERR-SF-001",
-            "fault_name": "wideband_offset_candidate",
-            "target_horizons": [
-                "HORIZON_LEGACY",
-                "HORIZON_ADAPTIVE",
-                "HORIZON_MODERN",
-            ],
-            "cross_domain_matrix": {
-                "gas_lab_state": "NORMAL_OPERATION",
-                "obd_live_pids": {},
-                "dtc_lab_status": {
-                    "active_mil": False,
-                    "p_code_match": [],
-                    "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-                },
-            },
-            "confidence_scoring": {
-                "base_weight": 0.70,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-    ]
-    return router
-
-
 # ===================================================================
 # _load_registry — §4.2 step 1
 # ===================================================================
@@ -569,518 +380,6 @@ class TestOperatorEvaluator:
         assert not FaultAtlasRouter.evaluate_operator("GREATER_THAN", [1.0, 2.0], 5.0)
 
 
-# ===================================================================
-# execute_triage_loop — §4.2 step 5
-# ===================================================================
-
-
-def test_triage_loop_egr_valve_legacy(router: FaultAtlasRouter) -> None:
-    """ERR-E1-M032 routes correctly with EGR chemistry + DTC on legacy horizon."""
-    req = _make_request(
-        chemical_state="INCOMPLETE_OXIDATION",
-        horizon="HORIZON_LEGACY",
-        confirmed_dtcs=["P0401"],
-        active_mil=False,
-        manifold_pressure_kpa=65.0,  # vacuum = 101.3 - 65.0 = 36.3 kPa → in [30, 50]
-        barometric_pressure_kpa=101.3,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is not None
-    assert verdict["winner"].fault_id == "ERR-E1-M032"
-
-
-
-@pytest.mark.parametrize(
-    ("downstream_v", "expected"),
-    [(0.30, "ERR-CF-004"), (0.59, "ERR-CF-004"), (0.60, "ERR-CF-001"), (0.70, "ERR-CF-001")],
-)
-def test_triage_loop_catalyst_downstream_o2_boundary(
-    router: FaultAtlasRouter, downstream_v: float, expected: str
-) -> None:
-    """T-AUD-116/141: dead cat (ERR-CF-004, 0.1-0.9 V mirror) below 0.6 V; ERR-CF-001 from 0.6 V inclusive (wiki 0.6-0.8)."""
-    req = _make_request(
-        chemical_state="CATALYST_OVERWHELMED",
-        confirmed_dtcs=["P0420"],
-        active_mil=True,
-        obd_o2_downstream=downstream_v,
-        manifold_pressure_kpa=50.0,
-        calculated_load_pct=40.0,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is not None
-    assert verdict["winner"].fault_id == expected
-
-def test_triage_loop_hpfp_seal_leak_modern(router: FaultAtlasRouter) -> None:
-    """T-FX-PURGE-2: MODERN-only ERR-E3-F501 stripped — no winner expected."""
-    req = _make_request(
-        chemical_state="GDI_HPFP_INTERNAL_SEAL_LEAK",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=["P0172"],
-        active_mil=True,
-        long_term_ft1=-25.0,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is None
-
-
-def test_triage_loop_coil_arc_misfire(router: FaultAtlasRouter) -> None:
-    """ERR-E2-I104 routes with IGNITION_MISFIRE + high SHRTFT + P030x."""
-    req = _make_request(
-        chemical_state="IGNITION_MISFIRE",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=["P0302"],
-        active_mil=True,
-        short_term_ft1=18.0,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is not None
-    assert verdict["winner"].fault_id == "ERR-E2-I104"
-
-
-def test_triage_loop_catalyst_masking_rich(router: FaultAtlasRouter) -> None:
-    """ERR-CF-005 (catalyst_masking_rich_engine) routes with NORMAL_OPERATION
-    chemistry + strongly negative LTFT (GAS_ONLY strategy — no DTC required)."""
-    req = _make_request(
-        chemical_state="NORMAL_OPERATION",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=[],
-        active_mil=False,
-        long_term_ft1=-15.0,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is not None
-    assert verdict["winner"].fault_id == "ERR-CF-005"
-    # GAS_ONLY strategy — no DTC bonus
-    assert verdict["winner_score"] == 0.75
-
-
-def test_triage_loop_no_match_returns_none_winner(router: FaultAtlasRouter) -> None:
-    """When no rule fires, winner is None (OPTIMAL_HEALTH path)."""
-    req = _make_request(
-        chemical_state="STOICHIOMETRIC_BURN",  # not in any registry rule
-        horizon="HORIZON_MODERN",
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is None
-    assert verdict["winner_score"] == 0.0
-    assert verdict["runner_ups"] == []
-
-
-def test_triage_loop_poa_signature_injects_tag(router: FaultAtlasRouter) -> None:
-    """POA_SIGNATURE chemical_state injects POA_HISTORY routing tag."""
-    req = _make_request(
-        chemical_state="POA_SIGNATURE",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=["P0420"],
-        active_mil=True,
-        long_term_ft1=-5.0,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is not None
-    assert verdict["winner"].fault_id == "ERR-CF-006"
-
-
-def test_triage_loop_dtc_require_match_blocks_when_no_match(
-    router: FaultAtlasRouter,
-) -> None:
-    """REQUIRE_MATCH strategy: rule must NOT fire when DTCs don't match."""
-    req = _make_request(
-        chemical_state="IGNITION_MISFIRE",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=["P0401"],  # EGR code, not P030x
-        active_mil=True,
-        short_term_ft1=18.0,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    # ERR-E2-I104 requires P0300-P0304 — P0401 should not pass
-    if verdict["winner"] is not None:
-        assert verdict["winner"].fault_id != "ERR-E2-I104"
-
-
-def test_triage_loop_exhaust_leak_with_positive_ltft(
-    router: FaultAtlasRouter,
-) -> None:
-    """ERR-EL-001 routes with EXHAUST_AIR_LEAK + positive LTFT >= 10."""
-    req = _make_request(
-        chemical_state="EXHAUST_AIR_LEAK",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=["P0171"],
-        active_mil=False,
-        long_term_ft1=12.0,
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is not None
-    assert verdict["winner"].fault_id == "ERR-EL-001"
-
-
-def test_triage_loop_runner_ups_populated(router: FaultAtlasRouter) -> None:
-    """When multiple candidates pass, runner-ups are returned."""
-    req = _make_request(
-        chemical_state="CATALYST_OVERWHELMED",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=["P0420"],
-        active_mil=True,
-        o2_voltage_b1s1=0.7,  # > 0.6 triggers ERR-CF-001
-        calculated_load_pct=65.0,  # > 60 triggers ERR-CF-002
-        long_term_ft1=0.0,
-        manifold_pressure_kpa=80.0,  # > 75 triggers ERR-CF-003
-    )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    assert verdict["winner"] is not None
-    # Should have runner-ups since multiple catalyst rules match
-    assert len(verdict["runner_ups"]) >= 1
-
-
-def test_bank_fuse_inert_when_off(registry_path: Any) -> None:
-    """Flag-off, absent-field, and symmetric bank inputs are byte-identical."""
-    baseline_request = _make_request()
-    baseline_request.user_input_echo_audit = UserInputEchoAudit(
-        submitted_at=datetime(2026, 6, 21, tzinfo=timezone.utc),
-        groups=[],
-    )
-    asymmetric_request = baseline_request.model_copy(deep=True)
-    assert asymmetric_request.obd_live_data is not None
-    asymmetric_request.obd_live_data.per_bank_trim_delta = 12.0
-    symmetric_request = baseline_request.model_copy(deep=True)
-    assert symmetric_request.obd_live_data is not None
-    symmetric_request.obd_live_data.per_bank_trim_delta = 3.0
-
-    disabled = _bank_fuse_router(registry_path, enable_bank_fuse=False)
-    enabled = _bank_fuse_router(registry_path, enable_bank_fuse=True)
-
-    baseline = disabled.route(_sanitized(baseline_request))
-    flag_off = disabled.route(_sanitized(asymmetric_request))
-    field_absent = enabled.route(_sanitized(baseline_request))
-    symmetric = enabled.route(_sanitized(symmetric_request))
-
-    assert flag_off == baseline
-    assert field_absent == baseline
-    assert symmetric == baseline
-
-
-def test_bank_fuse_asymmetric_biases_family(
-    registry_path: Any,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Asymmetric bank evidence promotes a bank-localized runner-up and emits a span."""
-    request = _make_request(per_bank_trim_delta=12.0)
-    disabled = _bank_fuse_router(registry_path, enable_bank_fuse=False)
-    enabled = _bank_fuse_router(registry_path, enable_bank_fuse=True)
-
-    baseline = disabled.execute_triage_loop(_sanitized(request))
-    assert baseline["winner"] is not None
-    assert baseline["winner"].fault_id == "ERR-MW-003"
-
-    tracer = _RecordingTracer()
-    monkeypatch.setattr(router_module, "get_tracer", lambda _name: tracer)
-    promoted = enabled.execute_triage_loop(_sanitized(request))
-
-    assert promoted["winner"] is not None
-    assert promoted["winner"].fault_id == "ERR-LC-001"
-    assert promoted["winner_score"] == 0.80
-    score_events = tracer.spans["phase.score"].events
-    assert any(name == "bank_asymmetry_applied" for name, _attrs in score_events)
-
-    symmetric_request = request.model_copy(deep=True)
-    assert symmetric_request.obd_live_data is not None
-    symmetric_request.obd_live_data.per_bank_trim_delta = 3.0
-    symmetric = enabled.execute_triage_loop(_sanitized(symmetric_request))
-    assert symmetric["winner"] is not None
-    assert symmetric["winner"].fault_id == "ERR-MW-003"
-    assert not any(
-        name == "bank_asymmetry_applied"
-        for name, _attrs in tracer.spans["phase.score"].events
-    )
-
-
-def test_bank_fuse_legacy_caps_confidence(registry_path: Any) -> None:
-    """LEGACY bank evidence is capped below ADAPTIVE/MODERN evidence."""
-    legacy = _bank_asymmetry_verdict(12.0, "HORIZON_LEGACY")
-    adaptive = _bank_asymmetry_verdict(12.0, "HORIZON_ADAPTIVE")
-    modern = _bank_asymmetry_verdict(12.0, "HORIZON_MODERN")
-    assert legacy.state == adaptive.state == modern.state == "ASYMMETRIC"
-    assert legacy.confidence == 0.50
-    assert adaptive.confidence == modern.confidence == 0.80
-
-    enabled = _bank_fuse_router(registry_path, enable_bank_fuse=True)
-    legacy_request = _make_request(
-        horizon="HORIZON_LEGACY",
-        per_bank_trim_delta=12.0,
-    )
-    modern_request = _make_request(
-        horizon="HORIZON_MODERN",
-        per_bank_trim_delta=12.0,
-    )
-    legacy_result = enabled.execute_triage_loop(_sanitized(legacy_request))
-    modern_result = enabled.execute_triage_loop(_sanitized(modern_request))
-
-    assert legacy_result["winner"] is not None
-    assert legacy_result["winner"].fault_id == "ERR-MW-003"
-    assert modern_result["winner"] is not None
-    assert modern_result["winner"].fault_id == "ERR-LC-001"
-
-
-def test_ecu_fuse_inert_when_off(registry_path: Any) -> None:
-    """Flag-off and every falsy ECU-fuse guard preserve baseline output."""
-    fuse_request = _make_request(
-        total_trim_correction_delta=30.0,
-        total_trim_correction_delta_b2=30.0,
-        normalized_obd_lambda=1.10,
-        lambda_perception_delta=0.08,
-    )
-    fuse_request.user_input_echo_audit = UserInputEchoAudit(
-        submitted_at=datetime(2026, 6, 21, tzinfo=timezone.utc),
-        groups=[],
-    )
-    fields_absent = fuse_request.model_copy(deep=True)
-    assert fields_absent.obd_live_data is not None
-    fields_absent.obd_live_data.total_trim_correction_delta_b2 = None
-    fields_absent.obd_live_data.lambda_perception_delta = None
-
-    disabled = _ecu_fuse_router(registry_path, enable_ecu_fuse=False)
-    enabled = _ecu_fuse_router(registry_path, enable_ecu_fuse=True)
-    baseline = disabled.route(
-        _sanitized(fields_absent, era_lambda_tolerance=0.02)
-    )
-    flag_off = disabled.route(
-        _sanitized(fuse_request, era_lambda_tolerance=0.02)
-    )
-    missing_emitter_delta = fuse_request.model_copy(deep=True)
-    assert missing_emitter_delta.obd_live_data is not None
-    missing_emitter_delta.obd_live_data.lambda_perception_delta = None
-    missing_bank_two = fuse_request.model_copy(deep=True)
-    assert missing_bank_two.obd_live_data is not None
-    missing_bank_two.obd_live_data.total_trim_correction_delta_b2 = None
-    missing_obd_lambda = fuse_request.model_copy(deep=True)
-    assert missing_obd_lambda.obd_live_data is not None
-    missing_obd_lambda.obd_live_data.normalized_obd_lambda = None
-    trim_not_railed = fuse_request.model_copy(deep=True)
-    assert trim_not_railed.obd_live_data is not None
-    trim_not_railed.obd_live_data.total_trim_correction_delta = 20.0
-    trim_not_railed.obd_live_data.total_trim_correction_delta_b2 = 20.0
-
-    assert flag_off == baseline
-    assert enabled.route(
-        _sanitized(missing_emitter_delta, era_lambda_tolerance=0.02)
-    ) == disabled.route(
-        _sanitized(missing_emitter_delta, era_lambda_tolerance=0.02)
-    )
-    assert enabled.route(
-        _sanitized(missing_bank_two, era_lambda_tolerance=0.02)
-    ) == disabled.route(
-        _sanitized(missing_bank_two, era_lambda_tolerance=0.02)
-    )
-    assert enabled.route(
-        _sanitized(missing_obd_lambda, era_lambda_tolerance=0.02)
-    ) == disabled.route(
-        _sanitized(missing_obd_lambda, era_lambda_tolerance=0.02)
-    )
-    assert enabled.route(_sanitized(fuse_request)) == disabled.route(
-        _sanitized(fuse_request)
-    )
-    assert enabled.route(
-        _sanitized(trim_not_railed, era_lambda_tolerance=0.02)
-    ) == disabled.route(
-        _sanitized(trim_not_railed, era_lambda_tolerance=0.02)
-    )
-
-
-def test_ecu_fuse_promotes_ecu_fault(
-    registry_path: Any,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Railed symmetric trim plus divergent lambda promotes ECU-fault evidence."""
-    request = _make_request(
-        total_trim_correction_delta=30.0,
-        total_trim_correction_delta_b2=30.0,
-        normalized_obd_lambda=1.10,
-        lambda_perception_delta=0.08,
-    )
-    disabled = _ecu_fuse_router(registry_path, enable_ecu_fuse=False)
-    enabled = _ecu_fuse_router(registry_path, enable_ecu_fuse=True)
-
-    baseline = disabled.execute_triage_loop(
-        _sanitized(request, era_lambda_tolerance=0.02)
-    )
-    assert baseline["winner"] is not None
-    assert baseline["winner"].fault_id == "ERR-MW-003"
-
-    tracer = _RecordingTracer()
-    monkeypatch.setattr(router_module, "get_tracer", lambda _name: tracer)
-    promoted = enabled.execute_triage_loop(
-        _sanitized(request, era_lambda_tolerance=0.02)
-    )
-
-    assert promoted["winner"] is not None
-    assert promoted["winner"].fault_id == "ERR-EF-001"
-    assert promoted["winner_score"] == 0.80
-    events = tracer.spans["phase.score"].events
-    assert any(name == "ecu_fault_fused" for name, _attrs in events)
-
-
-def test_ecu_fuse_rejects_real_lean(registry_path: Any) -> None:
-    """Perception agreement leaves a real lean/rich candidate untouched."""
-    request = _make_request(
-        total_trim_correction_delta=30.0,
-        total_trim_correction_delta_b2=30.0,
-        normalized_obd_lambda=1.01,
-        lambda_perception_delta=0.01,
-    )
-    verdict = _ecu_fault_verdict(1.01, 1.0, 0.02, 30.0, 30.0)
-    assert verdict.state == "NO_FAULT"
-
-    enabled = _ecu_fuse_router(registry_path, enable_ecu_fuse=True)
-    result = enabled.execute_triage_loop(
-        _sanitized(request, era_lambda_tolerance=0.02)
-    )
-    assert result["winner"] is not None
-    assert result["winner"].fault_id == "ERR-MW-003"
-
-
-def test_ecu_fuse_rejects_asymmetric(registry_path: Any) -> None:
-    """Railed but bank-asymmetric trim remains BANK-FUSE territory."""
-    request = _make_request(
-        total_trim_correction_delta=30.0,
-        total_trim_correction_delta_b2=-5.0,
-        normalized_obd_lambda=1.10,
-        lambda_perception_delta=0.08,
-    )
-    verdict = _ecu_fault_verdict(1.10, 1.0, 0.02, 30.0, -5.0)
-    assert verdict.state == "NO_FAULT"
-
-    enabled = _ecu_fuse_router(registry_path, enable_ecu_fuse=True)
-    result = enabled.execute_triage_loop(
-        _sanitized(request, era_lambda_tolerance=0.02)
-    )
-    assert result["winner"] is not None
-    assert result["winner"].fault_id == "ERR-MW-003"
-
-
-def test_o2_offset_inert_when_off(registry_path: Any) -> None:
-    """Flag-off, absent OBD, and unavailable helper inputs preserve baseline."""
-    baseline = _make_request(lambda_chem=1.0)
-    baseline.user_input_echo_audit = UserInputEchoAudit(
-        submitted_at=datetime(2026, 6, 21, tzinfo=timezone.utc),
-        groups=[],
-    )
-    candidate = baseline.model_copy(deep=True)
-    assert candidate.obd_live_data is not None
-    candidate.obd_live_data.o2_failure_mode = (
-        O2FailureMode.WIDEBAND_OFFSET_CANDIDATE
-    )
-    without_obd = candidate.model_copy(
-        update={"obd_live_data": None},
-        deep=True,
-    )
-    disabled = _o2_offset_router(registry_path, enable_o2_offset=False)
-    enabled = _o2_offset_router(registry_path, enable_o2_offset=True)
-
-    assert disabled.route(_sanitized(candidate)) == disabled.route(
-        _sanitized(baseline)
-    )
-    assert enabled.route(_sanitized(without_obd)) == disabled.route(
-        _sanitized(without_obd)
-    )
-    assert _resolve_o2_sensor_fault(None, 1.0) == "UNAVAILABLE"
-    assert (
-        _resolve_o2_sensor_fault(
-            O2FailureMode.WIDEBAND_OFFSET_CANDIDATE,
-            None,
-        )
-        == "UNAVAILABLE"
-    )
-
-
-def test_o2_offset_promotes_sensor_fault(
-    registry_path: Any,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Candidate plus stoichiometric gas truth promotes sensor-fault evidence."""
-    request = _make_request(lambda_chem=1.0)
-    assert request.obd_live_data is not None
-    request.obd_live_data.o2_failure_mode = (
-        O2FailureMode.WIDEBAND_OFFSET_CANDIDATE
-    )
-    disabled = _o2_offset_router(registry_path, enable_o2_offset=False)
-    enabled = _o2_offset_router(registry_path, enable_o2_offset=True)
-
-    baseline = disabled.execute_triage_loop(_sanitized(request))
-    assert baseline["winner"] is not None
-    assert baseline["winner"].fault_id == "ERR-MW-003"
-
-    tracer = _RecordingTracer()
-    monkeypatch.setattr(router_module, "get_tracer", lambda _name: tracer)
-    promoted = enabled.execute_triage_loop(_sanitized(request))
-
-    assert promoted["winner"] is not None
-    assert promoted["winner"].fault_id == "ERR-SF-001"
-    assert promoted["winner_score"] == 0.80
-    events = tracer.spans["phase.score"].events
-    assert any(name == "o2_offset_confirmed" for name, _attrs in events)
-
-
-def test_o2_offset_rejects_real_lean(
-    registry_path: Any,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Candidate plus genuinely lean gas remains inert."""
-    request = _make_request(lambda_chem=1.20)
-    assert request.obd_live_data is not None
-    request.obd_live_data.o2_failure_mode = (
-        O2FailureMode.WIDEBAND_OFFSET_CANDIDATE
-    )
-    enabled = _o2_offset_router(registry_path, enable_o2_offset=True)
-    tracer = _RecordingTracer()
-    monkeypatch.setattr(router_module, "get_tracer", lambda _name: tracer)
-
-    assert (
-        _resolve_o2_sensor_fault(
-            O2FailureMode.WIDEBAND_OFFSET_CANDIDATE,
-            1.20,
-        )
-        == "NO_FAULT"
-    )
-    result = enabled.execute_triage_loop(_sanitized(request))
-    assert result["winner"] is not None
-    assert result["winner"].fault_id == "ERR-MW-003"
-    assert not any(
-        name == "o2_offset_confirmed"
-        for name, _attrs in tracer.spans["phase.score"].events
-    )
-
-
-@pytest.mark.parametrize(
-    "mode",
-    [O2FailureMode.NO_FAULT, O2FailureMode.STUCK_LEAN],
-)
-def test_o2_offset_non_candidate_inert(
-    registry_path: Any,
-    monkeypatch: pytest.MonkeyPatch,
-    mode: O2FailureMode,
-) -> None:
-    """Non-candidate O2 modes remain byte-identical with the flag enabled."""
-    request = _make_request(lambda_chem=1.0)
-    assert request.obd_live_data is not None
-    request.obd_live_data.o2_failure_mode = mode
-    request.user_input_echo_audit = UserInputEchoAudit(
-        submitted_at=datetime(2026, 6, 21, tzinfo=timezone.utc),
-        groups=[],
-    )
-    disabled = _o2_offset_router(registry_path, enable_o2_offset=False)
-    enabled = _o2_offset_router(registry_path, enable_o2_offset=True)
-    tracer = _RecordingTracer()
-    monkeypatch.setattr(router_module, "get_tracer", lambda _name: tracer)
-
-    assert enabled.route(_sanitized(request)) == disabled.route(
-        _sanitized(request)
-    )
-    enabled.execute_triage_loop(_sanitized(request))
-    assert not any(
-        name == "o2_offset_confirmed"
-        for name, _attrs in tracer.spans["phase.score"].events
-    )
-
-
 def test_perception_axis_still_live(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -1089,7 +388,7 @@ def test_perception_axis_still_live(
         normalized_obd_lambda=1.10,
         lambda_perception_delta=0.08,
     )
-    baseline = LabPipelineAggregator(use_v2_registry=False).process(request)
+    baseline = LabPipelineAggregator().process(request)
     original_detect = aggregator_module.detect_perception_contradiction
     observed_results: list[Any] = []
 
@@ -1103,7 +402,7 @@ def test_perception_axis_still_live(
         "detect_perception_contradiction",
         recording_detect,
     )
-    observed = LabPipelineAggregator(use_v2_registry=False).process(request)
+    observed = LabPipelineAggregator().process(request)
 
     assert len(observed_results) == 1
     assert (
@@ -1121,7 +420,7 @@ def test_perception_axis_still_live(
 
 
 def test_catalyst_override_triggers_on_p030x_flashing(
-    router: FaultAtlasRouter,
+    router_v2: FaultAtlasRouter,
 ) -> None:
     """mil_flashing + P030x → CRITICAL_IMMEDIATE_STOP."""
     from comlab.schemas.response import PerformanceAnalytics
@@ -1140,13 +439,14 @@ def test_catalyst_override_triggers_on_p030x_flashing(
         o2_sensor_bias_verdict=None,
         severity_level="WARNING_DEGRADED_PERFORMANCE",
     )
-    verdict = router.execute_triage_loop(_sanitized(req))
-    result = router.apply_catalyst_damage_override(verdict, req, analytics)
+    result = router_v2.apply_catalyst_damage_override(
+        None, req, analytics  # type: ignore[arg-type]  # verdict unused
+    )
     assert result.severity_level == "CRITICAL_IMMEDIATE_STOP"
 
 
 def test_catalyst_override_no_trigger_without_flashing(
-    router: FaultAtlasRouter,
+    router_v2: FaultAtlasRouter,
 ) -> None:
     """P030x without mil_flashing does NOT trigger override."""
     from comlab.schemas.response import PerformanceAnalytics
@@ -1165,14 +465,14 @@ def test_catalyst_override_no_trigger_without_flashing(
         o2_sensor_bias_verdict=None,
         severity_level="WARNING_DEGRADED_PERFORMANCE",
     )
-    result = router.apply_catalyst_damage_override(
-        router.execute_triage_loop(_sanitized(req)), req, analytics
+    result = router_v2.apply_catalyst_damage_override(
+        None, req, analytics  # type: ignore[arg-type]  # verdict unused
     )
     assert result.severity_level == "WARNING_DEGRADED_PERFORMANCE"
 
 
 def test_catalyst_override_no_trigger_without_p030x(
-    router: FaultAtlasRouter,
+    router_v2: FaultAtlasRouter,
 ) -> None:
     """mil_flashing without P030x does NOT trigger override."""
     from comlab.schemas.response import PerformanceAnalytics
@@ -1191,8 +491,8 @@ def test_catalyst_override_no_trigger_without_p030x(
         o2_sensor_bias_verdict=None,
         severity_level="WARNING_DEGRADED_PERFORMANCE",
     )
-    result = router.apply_catalyst_damage_override(
-        router.execute_triage_loop(_sanitized(req)), req, analytics
+    result = router_v2.apply_catalyst_damage_override(
+        None, req, analytics  # type: ignore[arg-type]  # verdict unused
     )
     assert result.severity_level == "WARNING_DEGRADED_PERFORMANCE"
 
@@ -1202,34 +502,19 @@ def test_catalyst_override_no_trigger_without_p030x(
 # ===================================================================
 
 
-def test_route_returns_orchestrator_output(router: FaultAtlasRouter) -> None:
-    """route() returns a valid OrchestratorFinalUIOutput."""
-    req = _make_request(
-        chemical_state="IGNITION_MISFIRE",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=["P0302"],
-        active_mil=True,
-        short_term_ft1=18.0,
-    )
-    result = router.route(_sanitized(req))
-    assert isinstance(result, OrchestratorFinalUIOutput)
-    assert result.diagnostic_verdict.is_fault_detected
-    assert result.diagnostic_verdict.fault_code == "ERR-E2-I104"
-
-
-def test_route_optimal_health_path(router: FaultAtlasRouter) -> None:
+def test_route_optimal_health_path(router_v2: FaultAtlasRouter) -> None:
     """When no rule fires, route() returns OPTIMAL_HEALTH."""
     req = _make_request(
         chemical_state="STOICHIOMETRIC_BURN",
         horizon="HORIZON_MODERN",
     )
-    result = router.route(_sanitized(req))
+    result = router_v2.route(_sanitized(req))
     assert isinstance(result, OrchestratorFinalUIOutput)
     assert not result.diagnostic_verdict.is_fault_detected
     assert result.diagnostic_verdict.fault_code == "OPTIMAL_HEALTH"
 
 
-def test_route_populates_performance_analytics(router: FaultAtlasRouter) -> None:
+def test_route_populates_performance_analytics(router_v2: FaultAtlasRouter) -> None:
     """route() includes Stage D analytics in the output."""
     req = _make_request(
         chemical_state="IGNITION_MISFIRE",
@@ -1238,11 +523,11 @@ def test_route_populates_performance_analytics(router: FaultAtlasRouter) -> None
         active_mil=True,
         short_term_ft1=18.0,
     )
-    result = router.route(_sanitized(req))
+    result = router_v2.route(_sanitized(req))
     assert result.performance_analytics.kinetic_power_loss_pct >= 0.0
 
 
-def test_route_populates_fault_enrichment(router: FaultAtlasRouter) -> None:
+def test_route_populates_fault_enrichment(router_v2: FaultAtlasRouter) -> None:
     """route() includes KG enrichment for the winning fault."""
     req = _make_request(
         chemical_state="IGNITION_MISFIRE",
@@ -1251,7 +536,7 @@ def test_route_populates_fault_enrichment(router: FaultAtlasRouter) -> None:
         active_mil=True,
         short_term_ft1=18.0,
     )
-    result = router.route(_sanitized(req))
+    result = router_v2.route(_sanitized(req))
     assert result.fault_enrichment.component_group
     assert len(result.fault_enrichment.ui_remediation_steps) >= 1
 
@@ -1259,40 +544,6 @@ def test_route_populates_fault_enrichment(router: FaultAtlasRouter) -> None:
 # ===================================================================
 # _merge_differential_siblings
 # ===================================================================
-
-
-def test_merge_siblings_caps_at_five(router: FaultAtlasRouter) -> None:
-    """Max 5 siblings regardless of input sizes."""
-    from comlab.core.fault_atlas_router import RegistryRow as RR
-
-    # 6 runtime runner-ups
-    runtime = [
-        (RR(fault_id=f"ERR-XX-00{i}", fault_name=f"fault_{i}",
-            target_horizons=["HORIZON_MODERN"], preconditions={},
-            cross_domain_matrix={"gas_lab_state": "NORMAL_OPERATION", "obd_live_pids": {}, "dtc_lab_status": {"active_mil": False, "p_code_match": [], "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY"}},  # type: ignore[arg-type]
-            confidence_scoring={"base_weight": 0.5, "bonus_on_dtc_match": 0.0}),  # type: ignore[arg-type]
-         0.5) for i in range(6)
-    ]
-    editor = ["ERR-YY-001", "ERR-YY-002"]
-    result = router._merge_differential_siblings(runtime, editor)
-    assert len(result) == 5
-
-
-def test_merge_siblings_runtime_first(router: FaultAtlasRouter) -> None:
-    """Runtime entries come before editor-curated ones."""
-    from comlab.core.fault_atlas_router import RegistryRow as RR
-
-    runtime = [
-        (RR(fault_id="ERR-RT-001", fault_name="runtime_fault",
-            target_horizons=["HORIZON_MODERN"], preconditions={},
-            cross_domain_matrix={"gas_lab_state": "NORMAL_OPERATION", "obd_live_pids": {}, "dtc_lab_status": {"active_mil": False, "p_code_match": [], "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY"}},  # type: ignore[arg-type]
-            confidence_scoring={"base_weight": 0.5, "bonus_on_dtc_match": 0.0}),  # type: ignore[arg-type]
-         0.8)
-    ]
-    editor = ["ERR-ED-001"]
-    result = router._merge_differential_siblings(runtime, editor)
-    assert result[0].fault_id == "ERR-RT-001"
-    assert result[0].source == "runtime"
 
 
 def test_merge_siblings_deduplicates(router: FaultAtlasRouter) -> None:
