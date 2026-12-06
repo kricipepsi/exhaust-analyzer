@@ -1,0 +1,218 @@
+cand_id,file,line,sha,auto,text
+C0001,docs/PRD_DNALab.md,9,38945cf190,NON_DOMAIN,"- ""comlab: labs/comlab/comlab/core/horizon_context_injector.py from_vehicle_dna (VehicleDNA.vin_dna read) (T-DNA-7)"""
+C0002,docs/PRD_DNALab.md,17,89ed16507c,,**Version:** 2.1
+C0003,docs/PRD_DNALab.md,18,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0004,docs/PRD_DNALab.md,19,24b9389aa8,NON_DOMAIN,"**Scope:** Petrol-only, v2 — DNA assembly module (VehicleDNA composer)"
+C0005,docs/PRD_DNALab.md,23,1bc535ba51,,## Section 1 — Summary
+C0006,docs/PRD_DNALab.md,32,fa55082589,NON_DOMAIN,schema is governed by `SEMANTIC_CONTRACT.md §4.3`.
+C0007,docs/PRD_DNALab.md,41,0f8f96d9cc,,## Section 2 — Contacts
+C0008,docs/PRD_DNALab.md,49,d57e18933e,,| 4DApp Engineering Lead | Architecture | Signal/noise rule; schema versioning; one-way in-family import boundary |
+C0009,docs/PRD_DNALab.md,53,6f88ce23ac,,## Section 3 — Background
+C0010,docs/PRD_DNALab.md,55,58b7365661,,**Context.** The 4D engine wants the symptom/identity prior as a single packet: the
+C0011,docs/PRD_DNALab.md,62,ab0c8f8579,NON_DOMAIN,"(T-RM-2-DNA), there needs to be exactly one place that knows how to call both and join"
+C0012,docs/PRD_DNALab.md,63,9ddc2fbb2d,NON_DOMAIN,"their outputs under the §4.3 contract. DNALab is that place — a thin, deterministic"
+C0013,docs/PRD_DNALab.md,74,977d78b510,,## Section 4 — Objective
+C0014,docs/PRD_DNALab.md,84,f0506489ea,,"- **KR1:** `build_vehicle_dna(vin, triage)` returns a `VehicleDNA` composing a valid"
+C0015,docs/PRD_DNALab.md,86,8a13616762,,"- **KR2:** Missing triage keys (`tier_1`, `tier_2`, `occurs_during`, `engine_state`, `load_state`)"
+C0016,docs/PRD_DNALab.md,88,06aa1de800,,- **KR3:** A `VehicleDNA` round-trips: `from_json_payload(to_json_payload(x))` reconstructs
+C0017,docs/PRD_DNALab.md,90,db52aed7c2,,"- **KR4:** Every payload carries a `session_id` (`DNA_TX_…`), an ISO-8601 UTC"
+C0018,docs/PRD_DNALab.md,92,3204f43622,,- **KR5:** `from_json_payload` raises on a `schema_version` mismatch (no silent
+C0019,docs/PRD_DNALab.md,94,cf41dfa961,,"- **KR6:** Only in-family imports (`vinlab`, `symptomlab`); no COMLab import."
+C0020,docs/PRD_DNALab.md,98,0ae3cd0bc2,,## Section 5 — Market Segment
+C0021,docs/PRD_DNALab.md,106,22c5ad4bc4,,## Section 6 — Value Proposition
+C0022,docs/PRD_DNALab.md,116,cf7110e9a8,NON_DOMAIN,"surface (`§4.3`) is exactly five top-level keys, and the version field lets COMLab"
+C0023,docs/PRD_DNALab.md,121,864fc86cf7,,## Section 7 — Solution
+C0024,docs/PRD_DNALab.md,123,2b0a978629,,### Key Features (all P0)
+C0025,docs/PRD_DNALab.md,125,bcec19cc96,,"- P0: **Composition** — `build_vehicle_dna(vin, triage)` calls `vinlab.decode(vin)` and"
+C0026,docs/PRD_DNALab.md,128,ac3650f9d1,,"- P0: **Triage pre-validation** — required keys (`tier_1`, `tier_2`, `occurs_during`,"
+C0027,docs/PRD_DNALab.md,130,13bef3e928,,"- P0: **Session metadata** — `session_id = DNA_TX_<10 hex, upper>`; `timestamp` ISO-8601"
+C0028,docs/PRD_DNALab.md,132,c54b8a44cd,,- P0: **JSON round-trip** — `to_json_payload()` / `from_json_payload()` delegate to each
+C0029,docs/PRD_DNALab.md,134,70105edf4b,,- P0: **Version guard** — `from_json_payload` raises `ValueError` on a `schema_version`
+C0030,docs/PRD_DNALab.md,139,5af86ac2be,,"- Python 3.14. Package `dnalab`, standalone `pyproject.toml`. Imports `vinlab` +"
+C0031,docs/PRD_DNALab.md,144,ded80ee53f,,"### `VehicleDNA` fields (5, contract §4.3)"
+C0032,docs/PRD_DNALab.md,148,cf9825066b,,| 1 | `session_id` | `str` | `DNA_TX_<10 hex upper>` (auto if not supplied) |
+C0033,docs/PRD_DNALab.md,149,6cdabaea03,,| 2 | `timestamp` | `str` | ISO-8601 UTC `YYYY-MM-DDTHH:MM:SSZ` |
+C0034,docs/PRD_DNALab.md,150,c5bf5acc76,,"| 3 | `schema_version` | `str` | `SCHEMA_VERSION` (currently `""1.2""`) |"
+C0035,docs/PRD_DNALab.md,151,ed0f3de749,,| 4 | `vin_dna` | `VinDNA` | Part A (from VINLab) |
+C0036,docs/PRD_DNALab.md,152,5dcdfeb68f,,| 5 | `symptom_dna` | `SymptomDNA` | Part B (from SymptomLab) |
+C0037,docs/PRD_DNALab.md,159,830e4c6461,NON_DOMAIN,| `VehicleDNA` shape is contract-owned (`§4.3`) | five top-level keys; `from_json_payload` raises on mismatch |
+C0038,docs/PRD_DNALab.md,160,35425b12b0,,| Version moves in lockstep with producer field changes | `SCHEMA_VERSION` bumps were the T-DNA-7 (→1.1) and T-DNA-10 (→1.2) coordinating tasks |
+C0039,docs/PRD_DNALab.md,164,382c4253a7,,## Section 8 — Release
+C0040,docs/PRD_DNALab.md,166,28e7ab2db7,NON_DOMAIN,### v2 Scope
+C0041,docs/PRD_DNALab.md,169,244f578c6c,,"version guard, at `SCHEMA_VERSION = ""1.2""`."
+C0042,docs/PRD_DNALab.md,173,41cd4b2afe,NON_DOMAIN,- **T-DNA-7 — schema-version bump + round-trip (done).** Bumped `SCHEMA_VERSION`
+C0043,docs/PRD_DNALab.md,174,310dc7978c,,`1.0 → 1.1`; `to_json_payload`/`from_json_payload` round-trip every new field landed
+C0044,docs/PRD_DNALab.md,180,bb5ae53725,NON_DOMAIN,- **T-DNA-10 — `engine_state` wire-value rename (done).** `will_not_start` replaced the
+C0045,docs/PRD_DNALab.md,181,8f1be933bb,,legacy `won_not_start` across both ends; `SCHEMA_VERSION` bumped `1.1 → 1.2`.
+C0046,docs/PRD_DNALab.md,186,165d4cbde9,,"The live symptom catalog now holds **21** pairs (ADR-0008), so the `len == 21` invariant"
+C0047,docs/PRD_DNALab.md,193,408ff139a8,NON_DOMAIN,— decided and tested under T-DNA-7; `from_json_payload` raises `ValueError` on any
+C0048,docs/PRD_DNALab.md,198,07d845f2f5,,1. KR1–KR6 hold.
+C0049,docs/PRD_DNALab.md,199,f08ffdf653,NON_DOMAIN,2. Composition + round-trip pass for a full `VehicleDNA`.
+C0050,docs/PRD_DNALab.md,200,3dcfd265aa,NON_DOMAIN,3. Missing triage keys fail fast; version mismatch is rejected.
+C0051,docs/PRD_DNALab.md,201,8d70488ba4,NON_DOMAIN,4. Only in-family imports.
+C0052,docs/HLD_DNALab.md,16,c94fd8b948,NON_DOMAIN,# HLD — DNALab (v2)
+C0053,docs/HLD_DNALab.md,18,48edbe7505,NON_DOMAIN,**PRD Baseline:** PRD_DNALab v2.0
+C0054,docs/HLD_DNALab.md,19,89ed16507c,,**Version:** 2.1
+C0055,docs/HLD_DNALab.md,20,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0056,docs/HLD_DNALab.md,22,c9d8c160bf,NON_DOMAIN,> **Audit note (2026-06-11; refreshed 2026-06-12):** grounded in the live `dnalab/`
+C0057,docs/HLD_DNALab.md,24,be1b0e2588,,"> thin. The schema bump is landed: `SCHEMA_VERSION = ""1.2""` (T-DNA-7 → 1.1, T-DNA-10 →"
+C0058,docs/HLD_DNALab.md,25,02045f66a3,,"> 1.2), `load_state` flows through `build_vehicle_dna`, and the upstream fields round-trip."
+C0059,docs/HLD_DNALab.md,29,9f3219460c,NON_DOMAIN,## 1. Responsibility
+C0060,docs/HLD_DNALab.md,36,9d60e295b0,NON_DOMAIN,`SEMANTIC_CONTRACT.md §4.3`.
+C0061,docs/HLD_DNALab.md,43,6726ba6fcf,NON_DOMAIN,## 2. Architecture Position
+C0062,docs/HLD_DNALab.md,50,5cc0e0616c,,│  [1] check required triage keys      else SymptomValidationError (before decode)
+C0063,docs/HLD_DNALab.md,51,2cf5ea0e82,,│  [2] vinlab.decode(vin)              → VinDNA        (Part A)   — may raise VINDecodeError
+C0064,docs/HLD_DNALab.md,52,69b25ca902,,│  [3] symptomlab.resolve(5 keys)      → SymptomDNA    (Part B)   — may raise SymptomValidationError
+C0065,docs/HLD_DNALab.md,53,616ea58434,,"│  [4] VehicleDNA.new(vin_dna, symptom_dna)"
+C0066,docs/HLD_DNALab.md,66,a2d9af7f20,NON_DOMAIN,## 3. Composition Flow (`build_vehicle_dna`)
+C0067,docs/HLD_DNALab.md,70,143edf740c,,"required = (""tier_1"", ""tier_2"", ""occurs_during"", ""engine_state"", ""load_state"")"
+C0068,docs/HLD_DNALab.md,75,e50d2ca689,,"tier_1=triage[""tier_1""], tier_2=triage[""tier_2""],"
+C0069,docs/HLD_DNALab.md,84,1a53ba3fab,NON_DOMAIN,`SymptomDNA`); the current assembly does not forward it (see §8).
+C0070,docs/HLD_DNALab.md,88,98c10b0512,NON_DOMAIN,## 4. `VehicleDNA` Envelope (`VehicleDNA.new`)
+C0071,docs/HLD_DNALab.md,92,3632abe359,,"session_id = session_id or  ""DNA_TX_"" + uuid4().hex[:10].upper()"
+C0072,docs/HLD_DNALab.md,97,521509e83b,NON_DOMAIN,"Five top-level keys (`§4.3`): `session_id`, `timestamp`, `schema_version`, `vin_dna`,"
+C0073,docs/HLD_DNALab.md,98,c47759c44d,,"`symptom_dna`. The dataclass is frozen. `SCHEMA_VERSION` is currently `""1.2""` (T-DNA-7"
+C0074,docs/HLD_DNALab.md,99,456d22f35f,,bumped 1.0→1.1 for the new round-tripped fields; T-DNA-10 bumped 1.1→1.2 for the
+C0075,docs/HLD_DNALab.md,104,3ff6b01212,NON_DOMAIN,## 5. Serialization & Version Guard
+C0076,docs/HLD_DNALab.md,128,f9d9f61459,NON_DOMAIN,## 6. Downstream Integration Point (consumer)
+C0077,docs/HLD_DNALab.md,133,601893b9d2,,"| `schema_version` | COMLab distinguishes the current `1.2` payload (new fields + renamed `engine_state` value) from legacy `1.0`/`1.1` | landed (T-DNA-7 → 1.1, T-DNA-10 → 1.2) |"
+C0078,docs/HLD_DNALab.md,135,5904e28ea0,NON_DOMAIN,> **Cross-lab note:** COMLab mirrors `VehicleDNA` and reconciles up to the §4.3 contract.
+C0079,docs/HLD_DNALab.md,140,1400808f0e,NON_DOMAIN,## 7. Non-Functional Requirements
+C0080,docs/HLD_DNALab.md,144,f1419c858d,,| Top-level contract keys | exactly 5 (`§4.3`) |
+C0081,docs/HLD_DNALab.md,153,36e42aa2a1,NON_DOMAIN,## 8. Known Gaps / Accepted Behaviour
+C0082,docs/HLD_DNALab.md,157,c8466a5df4,,"| T-DNA-7 | `SCHEMA_VERSION` bumped `1.0 → 1.1`; new upstream fields (`load_state`, `rated_rpm`, formalized CoC) round-trip via each producer's `to_json`/`from_json`; `load_state` is now a required `build_vehicle_dna` triage key passed through to `resolve()` | Done |"
+C0083,docs/HLD_DNALab.md,159,8e2d2381af,NON_DOMAIN,| Legacy-payload path | `from_json_payload` rejects any non-matching version (no upgrade-on-read); decided under T-DNA-7 | Decided (reject-with-message) |
+C0084,docs/HLD_DNALab.md,160,ec69d6380c,,"| Transitive block | `build_vehicle_dna` → `symptomlab.resolve` → `SymptomValidator(len==21)` — the live catalog is 21 pairs (ADR-0008), so the validator constructs cleanly | Resolved (T-DNA-8) |"
+C0085,docs/LLD_DNALab.md,20,5f5a3ddcab,NON_DOMAIN,# LLD — DNALab (v2)
+C0086,docs/LLD_DNALab.md,22,48edbe7505,NON_DOMAIN,**PRD Baseline:** PRD_DNALab v2.0
+C0087,docs/LLD_DNALab.md,23,8de52d8fb1,NON_DOMAIN,**HLD / DLD Reference:** HLD_DNALab v2.1 / DLD_DNALab v2.1
+C0088,docs/LLD_DNALab.md,24,89ed16507c,,**Version:** 2.1
+C0089,docs/LLD_DNALab.md,25,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0090,docs/LLD_DNALab.md,32,5fb4a2baea,NON_DOMAIN,## 1. Schema Version (`models.py`)
+C0091,docs/LLD_DNALab.md,35,e38f76e5f1,,"SCHEMA_VERSION = ""1.2""          # source: SEMANTIC_CONTRACT.md §4.3"
+C0092,docs/LLD_DNALab.md,39,6b6824ebc3,,`schema_version` differs (`ValueError`). T-DNA-7 bumped this `1.0 → 1.1` once upstream
+C0093,docs/LLD_DNALab.md,40,5f486494e5,,field tasks landed; T-DNA-10 bumped it `1.1 → 1.2` for the `engine_state` wire-value
+C0094,docs/LLD_DNALab.md,45,3d1e1b7ab7,NON_DOMAIN,## 2. Session-ID Format (`models.py::VehicleDNA.new`)
+C0095,docs/LLD_DNALab.md,48,b0f2d90dae,,"session_id = session_id or f""DNA_TX_{uuid.uuid4().hex[:10].upper()}"""
+C0096,docs/LLD_DNALab.md,51,36bf107969,,"`DNA_TX_` prefix + the first 10 hex characters of a UUID4, upper-cased. A caller-supplied"
+C0097,docs/LLD_DNALab.md,56,79b620cd81,NON_DOMAIN,## 3. Timestamp Format (`models.py::VehicleDNA.new`)
+C0098,docs/LLD_DNALab.md,62,942db958b7,,"ISO-8601 UTC, second precision, literal `Z` suffix. Tested against"
+C0099,docs/LLD_DNALab.md,63,b99f28f3a3,,`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$`.
+C0100,docs/LLD_DNALab.md,67,67c5cc5f68,NON_DOMAIN,## 4. Top-Level Key Set (`models.py::to_json_payload`)
+C0101,docs/LLD_DNALab.md,73,7a5bc457b7,NON_DOMAIN,Exactly five snake_case keys (`§4.3`). `vin_dna` / `symptom_dna` are produced by each
+C0102,docs/LLD_DNALab.md,78,1e037a6f31,NON_DOMAIN,## 5. Required Triage Keys (`assembly.py`)
+C0103,docs/LLD_DNALab.md,81,0581968070,,"required = (""tier_1"", ""tier_2"", ""occurs_during"", ""engine_state"", ""load_state"")"
+C0104,docs/LLD_DNALab.md,84,ddac125cbc,NON_DOMAIN,Checked before the VIN decode. `load_state` joined the required set in T-DNA-7 (and is
+C0105,docs/LLD_DNALab.md,90,683f12ed0a,NON_DOMAIN,## 6. Enum-Coercion Path (delegated)
+C0106,docs/LLD_DNALab.md,98,67e997272f,NON_DOMAIN,## 7. Forbidden Patterns (DNALab-specific)
+C0107,docs/DLD_DNALab.md,12,b03f483cb3,,"- ""comlab: labs/comlab/comlab/core/lab_pipeline_aggregator.py check_schema_version (request.metadata.schema_version vs MIN_SUPPORTED_SCHEMA_VERSION; ERR-ABORT-005)"""
+C0108,docs/DLD_DNALab.md,21,5208120306,NON_DOMAIN,# DLD — DNALab (v2)
+C0109,docs/DLD_DNALab.md,23,48edbe7505,NON_DOMAIN,**PRD Baseline:** PRD_DNALab v2.0
+C0110,docs/DLD_DNALab.md,24,4b55acaa69,NON_DOMAIN,**HLD Reference:** HLD_DNALab v2.1
+C0111,docs/DLD_DNALab.md,25,89ed16507c,,**Version:** 2.1
+C0112,docs/DLD_DNALab.md,26,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0113,docs/DLD_DNALab.md,28,42abd6e070,,"> Grounded in the live `dnalab/` package as of 2026-06-12 (`SCHEMA_VERSION = ""1.2""`,"
+C0114,docs/DLD_DNALab.md,33,32bbaa8860,NON_DOMAIN,## 1. Module Map
+C0115,docs/DLD_DNALab.md,51,40fcf030d1,NON_DOMAIN,## 2. `models.py` — `VehicleDNA` (frozen dataclass)
+C0116,docs/DLD_DNALab.md,53,7d9797ae0e,NON_DOMAIN,Schema governed by `SEMANTIC_CONTRACT.md §4.3`. Five top-level keys (snake_case).
+C0117,docs/DLD_DNALab.md,57,32f416884d,,| 1 | `session_id` | `str` | `DNA_TX_<10 hex upper>` |
+C0118,docs/DLD_DNALab.md,58,a0b1ee4199,,| 2 | `timestamp` | `str` | ISO-8601 UTC `%Y-%m-%dT%H:%M:%SZ` |
+C0119,docs/DLD_DNALab.md,59,ea480a2066,,| 3 | `schema_version` | `str` | module constant `SCHEMA_VERSION` |
+C0120,docs/DLD_DNALab.md,60,de2c2befe7,,| 4 | `vin_dna` | `VinDNA` | Part A |
+C0121,docs/DLD_DNALab.md,61,f79999f9ab,,| 5 | `symptom_dna` | `SymptomDNA` | Part B |
+C0122,docs/DLD_DNALab.md,63,a23ab393f1,,"`SCHEMA_VERSION = ""1.2""` (module-level). T-DNA-7 bumped it `1.0 → 1.1` (new round-tripped fields); T-DNA-10 bumped it `1.1 → 1.2` (the `engine_state` wire-value rename)."
+C0123,docs/DLD_DNALab.md,69,a0a23d5608,,"| `new(vin_dna, symptom_dna, *, session_id=None, timestamp=None, schema_version=SCHEMA_VERSION)` | generates `session_id` (`DNA_TX_` + `uuid4().hex[:10].upper()`) and `timestamp` (`now(UTC)`) when not supplied |"
+C0124,docs/DLD_DNALab.md,76,33eadab213,NON_DOMAIN,## 3. `models.py` — `from_json_payload` contract
+C0125,docs/DLD_DNALab.md,99,2b9a3486a4,NON_DOMAIN,## 4. `assembly.py` — `build_vehicle_dna`
+C0126,docs/DLD_DNALab.md,107,ae585e0e99,,"| required-key check | `(""tier_1"", ""tier_2"", ""occurs_during"", ""engine_state"", ""load_state"")`; any missing → `SymptomValidationError` |"
+C0127,docs/DLD_DNALab.md,109,de862b6034,,"| Part B | `symptomlab.resolve(tier_1, tier_2, occurs_during=…, engine_state=…, load_state=…)` (imported as `_resolve_symptom`) — may raise `SymptomValidationError` |"
+C0128,docs/DLD_DNALab.md,119,ff4c07c336,NON_DOMAIN,"## 5. Exceptions (propagated, not defined here)"
+C0129,docs/DLD_DNALab.md,132,4112367adb,NON_DOMAIN,## 6. Test Coverage (current)
+C0130,docs/DLD_DNALab.md,141,3095ae4cad,,"`test_assembly.py` asserts the five top-level keys, `schema_version == ""1.2""`, the VinDNA"
+C0131,docs/DLD_DNALab.md,142,811e7c2892,,"required-key superset, the SymptomDNA exact-4-key set, round-trip equality, session-id"
+C0132,docs/DLD_DNALab.md,143,27bbfe752e,,"prefix `DNA_TX_`, ISO-8601 UTC timestamp, and exception propagation for invalid VIN /"
+C0133,docs/DLD_DNALab.md,146,8230dd5607,,"> The `sample_triage` fixture uses `tier_2 = ""black_smoke""` — a pair present in the live"
+C0134,docs/DLD_DNALab.md,147,8ecc96996f,,> 21-pair catalog — and supplies `load_state` (a required triage key since T-DNA-7).
+C0135,docs/DLD_DNALab.md,148,3c31bcc32a,,> `SymptomValidator` construction now passes the `len == 21` invariant (ADR-0008; catalog reconciled
+C0136,docs/DLD_DNALab.md,149,668ed0477b,NON_DOMAIN,"> by T-DNA-8), so these tests build the validator cleanly."
+C0137,docs/DLD_DNALab.md,153,7407ed1fb6,NON_DOMAIN,## 7. Related docs (granular ADRs)
+C0138,docs/DLD_DNALab.md,155,88aea9c052,,"The lab also carries per-decision records under `adr/` (0001 naming-contract,"
+C0139,docs/DLD_DNALab.md,156,1ee469f66a,,"0002 dnalab-only-importer, 0003 string-typed-enum-fields, 0004 enum-typed-fields) and a"
+C0140,docs/BDD_DNALab.md,1,17dc78afd5,NON_DOMAIN,# BDD — DNALab (v2)
+C0141,docs/BDD_DNALab.md,4,f8b0dac8d7,NON_DOMAIN,**Reference:** HLD_DNALab v2.1 / DLD_DNALab v2.1 / LLD_DNALab v2.1
+C0142,docs/BDD_DNALab.md,5,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0143,docs/BDD_DNALab.md,22,e780e616b1,,"Given a decodable VIN and a triage with tier_1, tier_2, occurs_during, engine_state, load_state"
+C0144,docs/BDD_DNALab.md,26,3d70811be2,,And its symptom_dna.tier_1_primary_symptom equals the triage tier_1
+C0145,docs/BDD_DNALab.md,29,7d4d37fbc6,,And timestamp matches ISO-8601 UTC (YYYY-MM-DDTHH:MM:SSZ)
+C0146,docs/BDD_DNALab.md,30,6d5588edac,,And schema_version = 1.2
+C0147,docs/BDD_DNALab.md,41,701ef9a7c8,NON_DOMAIN,Scenario: Top-level keys are the §4.3 set
+C0148,docs/BDD_DNALab.md,54,c7bae37656,,"Then the keys are exactly {tier_1_primary_symptom, tier_2_subfield_filter,"
+C0149,docs/BDD_DNALab.md,71,7b5240ac0f,,And vin_dna.vin and symptom_dna.tier_1_primary_symptom are preserved
+C0150,docs/BDD_DNALab.md,108,b079f99bd0,,Given a triage dict with only tier_1
+C0151,docs/BDD_DNALab.md,138,fa322f63bd,,*Maps to:* import-direction audit (`adr/0002-dnalab-only-importer.md`).
+C0152,docs/ADR_DNALab.md,1,dd80d3abd6,NON_DOMAIN,# Architecture Decision Records — DNALab (v2)
+C0153,docs/ADR_DNALab.md,5,2d2d01ed48,NON_DOMAIN,"**Date compiled:** 2026-06-11; refreshed 2026-06-12 (schema bump landed, `SCHEMA_VERSION"
+C0154,docs/ADR_DNALab.md,6,ef4ba6e1d1,,"= ""1.2""`) — consolidates the lab-level decisions; granular records remain under"
+C0155,docs/ADR_DNALab.md,7,0ba7b1f870,,`adr/` (0001–0004).
+C0156,docs/ADR_DNALab.md,14,d317b71bb3,NON_DOMAIN,"| ADR-0001 | DNALab composes; it does not decode, validate, or route | Accepted |"
+C0157,docs/ADR_DNALab.md,15,78670bd0f9,NON_DOMAIN,| ADR-0002 | DNALab is the only in-family importer (`dnalab → vinlab + symptomlab`) | Accepted |
+C0158,docs/ADR_DNALab.md,16,efaaf45b12,NON_DOMAIN,| ADR-0003 | Versioned envelope with a hard mismatch guard | Accepted |
+C0159,docs/ADR_DNALab.md,17,2fd314d924,NON_DOMAIN,| ADR-0004 | Delegate serialization to each producer model | Accepted |
+C0160,docs/ADR_DNALab.md,18,2dc075ad98,NON_DOMAIN,| ADR-0005 | Validate triage-key presence before the VIN decode | Accepted |
+C0161,docs/ADR_DNALab.md,19,43f3d4f7a8,NON_DOMAIN,| ADR-0006 | Auto-stamp session identity (`DNA_TX_…` + UTC timestamp) | Accepted |
+C0162,docs/ADR_DNALab.md,20,e7fba88694,NON_DOMAIN,"| ADR-0007 | One coordinating schema-bump task, run last (T-DNA-7) | Accepted |"
+C0163,docs/ADR_DNALab.md,24,841ab01aea,NON_DOMAIN,"## ADR-0001: DNALab composes; it does not decode, validate, or route"
+C0164,docs/ADR_DNALab.md,26,fd2dc6c143,,**Status:** Accepted (architecture; `adr/0002-dnalab-only-importer.md`)
+C0165,docs/ADR_DNALab.md,31,7910521ce2,NON_DOMAIN,independent labs. Something must join them under the §4.3 contract. That joiner could
+C0166,docs/ADR_DNALab.md,49,28ab79de9a,NON_DOMAIN,1. **Compose in COMLab or the UI.** Rejected: scatters composition and the version
+C0167,docs/ADR_DNALab.md,51,c927ea9e53,NON_DOMAIN,2. **A fat umbrella that also validates/routes.** Rejected: duplicates VINLab/SymptomLab/
+C0168,docs/ADR_DNALab.md,56,32c81deb02,NON_DOMAIN,## ADR-0002: DNALab is the only in-family importer
+C0169,docs/ADR_DNALab.md,58,f05b2d2a68,,**Status:** Accepted (`adr/0002-dnalab-only-importer.md`)
+C0170,docs/ADR_DNALab.md,80,3ce636facc,NON_DOMAIN,1. **No imports at all (compose via JSON only).** Rejected: would force the UI to call
+C0171,docs/ADR_DNALab.md,82,cddf84d18a,NON_DOMAIN,2. **Bidirectional imports.** Rejected: reintroduces cycles.
+C0172,docs/ADR_DNALab.md,86,960d81b91e,NON_DOMAIN,## ADR-0003: Versioned envelope with a hard mismatch guard
+C0173,docs/ADR_DNALab.md,88,c944f13141,NON_DOMAIN,**Status:** Accepted (contract §4.3)
+C0174,docs/ADR_DNALab.md,92,88dde522ce,,`VehicleDNA` will gain fields as the producers evolve (T-DNA-2/3/4/6). COMLab must be
+C0175,docs/ADR_DNALab.md,98,8208d90f84,,"`VehicleDNA` carries `schema_version` (currently `""1.2""`). `from_json_payload` raises"
+C0176,docs/ADR_DNALab.md,100,1cd8d28a72,,"lockstep with producer shape changes (ADR-0007): T-DNA-7 took it `1.0 → 1.1`, T-DNA-10"
+C0177,docs/ADR_DNALab.md,101,eb6df7c5fc,,took it `1.1 → 1.2`.
+C0178,docs/ADR_DNALab.md,111,1dd1ed317d,NON_DOMAIN,1. **No version field.** Rejected: COMLab cannot distinguish generations.
+C0179,docs/ADR_DNALab.md,112,82c01e7fc5,NON_DOMAIN,2. **Best-effort load across versions.** Rejected: silent shape mismatches corrupt the
+C0180,docs/ADR_DNALab.md,117,cb2694313f,NON_DOMAIN,## ADR-0004: Delegate serialization to each producer model
+C0181,docs/ADR_DNALab.md,119,d518b34824,,**Status:** Accepted (`adr/0003`/`0004`; models API)
+C0182,docs/ADR_DNALab.md,142,3123489320,NON_DOMAIN,1. **Flatten everything in the umbrella.** Rejected: duplicates and drifts field
+C0183,docs/ADR_DNALab.md,144,97d47ef81e,NON_DOMAIN,2. **A shared serializer utility.** Rejected: re-couples the labs.
+C0184,docs/ADR_DNALab.md,148,0e8ea3a5ad,NON_DOMAIN,## ADR-0005: Validate triage-key presence before the VIN decode
+C0185,docs/ADR_DNALab.md,160,885c2a3aac,,"Check the five required triage keys (`tier_1`, `tier_2`, `occurs_during`, `engine_state`, `load_state`)"
+C0186,docs/ADR_DNALab.md,172,419fd4bc57,NON_DOMAIN,"1. **Decode first, validate triage later.** Rejected: wastes the decode and obscures the"
+C0187,docs/ADR_DNALab.md,174,5d9bf9f331,NON_DOMAIN,2. **Let `symptomlab.resolve` raise on the missing kwargs.** Rejected: the explicit
+C0188,docs/ADR_DNALab.md,179,83f8dec414,NON_DOMAIN,## ADR-0006: Auto-stamp session identity
+C0189,docs/ADR_DNALab.md,190,a0e3e0704f,,`VehicleDNA.new` auto-generates `session_id = DNA_TX_<10 hex upper>` and an ISO-8601 UTC
+C0190,docs/ADR_DNALab.md,198,d8ee5b3431,,"- **Neutral:** the id is a UUID4 slice (10 hex) — collision-safe for session scope, not a"
+C0191,docs/ADR_DNALab.md,203,6ca99cd117,NON_DOMAIN,1. **Require callers to supply identity.** Rejected: invites omission/format drift.
+C0192,docs/ADR_DNALab.md,204,f1e4567c94,,2. **Full UUID string.** Rejected: the 10-hex `DNA_TX_` form is human-legible and
+C0193,docs/ADR_DNALab.md,209,6bed3d7610,NON_DOMAIN,"## ADR-0007: One coordinating schema-bump task, run last (T-DNA-7)"
+C0194,docs/ADR_DNALab.md,221,217f3744be,,"A single coordinating task (**T-DNA-7**, blocked by T-DNA-1/2/3/4/6) bumps"
+C0195,docs/ADR_DNALab.md,222,37aef6d335,,"`SCHEMA_VERSION` `1.0 → 1.1` **once**, round-trips every field the upstream tasks actually"
+C0196,docs/ADR_DNALab.md,226,044b142c90,,> **Outcome (landed):** T-DNA-7 shipped the `1.0 → 1.1` bump; the round-trip covers
+C0197,docs/ADR_DNALab.md,228,c4ef3c2861,NON_DOMAIN,"> (COMLab-E), so it is **not** in the round-trip. A later, separate change (**T-DNA-10**,"
+C0198,docs/ADR_DNALab.md,229,0c20e26cb9,,> the `engine_state` wire-value rename) took the version `1.1 → 1.2` under the same
+C0199,docs/ADR_DNALab.md,235,1610c086cd,,payloads; COMLab sees a coherent version (now `1.2`).
+C0200,docs/ADR_DNALab.md,241,68113f9313,NON_DOMAIN,"1. **Bump per field-adding task.** Rejected: repeated contract churn, partial generations."
+C0201,docs/ADR_DNALab.md,242,0d6e7b134f,NON_DOMAIN,2. **Never version; add fields silently.** Rejected: breaks the mismatch guard (ADR-0003)
+C0202,docs/ADR_DNALab.md,249,c7dc1efc42,NON_DOMAIN,- `SEMANTIC_CONTRACT.md §4.3` — `VehicleDNA` schema + `schema_version`.
+C0203,docs/ADR_DNALab.md,250,f44a2b636d,,- `adr/0001`–`0004` — granular naming/import/enum decisions.
+C0204,docs/ADR_DNALab.md,251,4c6c23e873,,- `docs/audits/AUDIT_2026-06-11_dna_vin_rework_and_dna10_answerability.md` — rework audit.
+C0205,docs/ADR_DNALab.md,252,8dbe056eb1,NON_DOMAIN,- `tasks/PROGRESS.md` — DNA-family ledger (T-DNA-7 coordinating task).
+C0206,docs/DNA_VOCABULARY.md,16,0ac185c268,NON_DOMAIN,# DNA_VOCABULARY — DNALab (v2)
+C0207,docs/DNA_VOCABULARY.md,18,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0208,docs/DNA_VOCABULARY.md,19,e82ffe1754,NON_DOMAIN,**Source of truth:** `SEMANTIC_CONTRACT.md §4.3`.
+C0209,docs/DNA_VOCABULARY.md,28,941ab515a4,NON_DOMAIN,"## 1. `VehicleDNA` top-level keys (JSON contract surface, §4.3)"
+C0210,docs/DNA_VOCABULARY.md,42,ac79b3fc7f,NON_DOMAIN,## 2. Version token
+C0211,docs/DNA_VOCABULARY.md,46,d61c2fc453,,"| `SCHEMA_VERSION` | `""1.2""` | module constant in `dnalab/models.py`; `from_json_payload` rejects any other value |"
+C0212,docs/DNA_VOCABULARY.md,48,0b97d5988b,,T-DNA-7 bumped this `1.0 → 1.1` once the upstream field-adding tasks landed; T-DNA-10 bumped it `1.1 → 1.2` for the `engine_state` wire-value rename (`won_not_start` → `will_not_start`).
+C0213,docs/DNA_VOCABULARY.md,52,44aa4d90c6,NON_DOMAIN,## 3. Session-identity format
+C0214,docs/DNA_VOCABULARY.md,56,9fecdbae7d,,| `session_id` | `DNA_TX_` + 10 upper-hex chars (`uuid4().hex[:10].upper()`) | `DNA_TX_8849201AB3` |
+C0215,docs/DNA_VOCABULARY.md,57,8167f89f29,,"| `timestamp` | ISO-8601 UTC, second precision | `2026-06-11T09:10:00Z` |"
+C0216,docs/DNA_VOCABULARY.md,64,d46e02f660,NON_DOMAIN,## 4. Forbidden / retired tokens
+C0217,docs/DNA_VOCABULARY.md,72,6d407dde68,NON_DOMAIN,"| `load_state` (via `symptom_dna`) / `rated_rpm` (via `vin_dna`) | **present** since the T-DNA-7 round-trip — owned by the producers, never re-declared in `dnalab/` |"

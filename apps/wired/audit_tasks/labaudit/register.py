@@ -34,6 +34,13 @@ SETS: dict[tuple[str, str], list[str]] = {
     # T-AUD-34: DTCLab design docs and its vocabulary (not docs/audits/, which are reports).
     ("dtclab", "docs"): [f"docs/{d}_DTCLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
     + ["docs/DTC_VOCABULARY.md"],
+    # T-AUD-37/39/41: the design docs and the vocabulary of OBDLab, DNALab and SymptomLab.
+    ("obdlab", "docs"): [f"docs/{d}_OBDLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
+    + ["docs/OBD_VOCABULARY.md"],
+    ("dnalab", "docs"): [f"docs/{d}_DNALab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
+    + ["docs/DNA_VOCABULARY.md"],
+    ("symptomlab", "docs"): [f"docs/{d}_SymptomLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
+    + ["docs/SYMPTOM_VOCABULARY.md"],
 }
 PREFIX = {("gaslab", "docs"): "GD", ("comlab", "wiki"): "CW", ("comlab", "docs"): "CD", ("dtclab", "wiki"): "TW",
           ("dtclab", "docs"): "TD", ("obdlab", "wiki"): "OW", ("obdlab", "docs"): "OD", ("dnalab", "wiki"): "NW",
