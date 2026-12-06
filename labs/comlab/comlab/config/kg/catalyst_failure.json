@@ -84,7 +84,7 @@
         "Tailpipe Emissions Compliance",
         "Post-Catalyst O2 Sensor"
       ],
-      "mechanical_failure_mode": "Catalyst has lost all conversion capability \u2014 oxidation (CO/HC \u2192 CO2/H2O) and reduction (NOx \u2192 N2) both fail. Tailpipe HC exceeds 100 ppm with-cat, CO above 0.5 %, and NOx breaks through. Post-cat O2 signal mirrors the upstream switching (0.1-0.9 V).",
+      "mechanical_failure_mode": "Catalyst has lost all conversion \u2014 oxidation (CO/HC \u2192 CO2/H2O) and reduction (NOx \u2192 N2) both fail. Tailpipe with-cat at both idle and 2500 RPM: HC > 100 ppm, CO > 0.5 %, CO2 < 13.5 %, O2 > 0.5 %; NOx breaks through. Post-cat O2 mirrors the upstream switching (0.1-0.9 V).",
       "ui_remediation_steps": [
         "Confirm dead cat with tailpipe gas analyser: with-cat HC > 100 ppm, CO > 0.5 %, CO2 < 13.5 %, O2 > 0.5 % at both idle and 2500 RPM. Compare to reference values in master_catalyst_guide.md \u00a77.",
         "Verify the problem is the catalyst, not feed-gas: check pre-cat emissions are within normal range (CO ~0.6 %, HC ~100 ppm). If pre-cat is also out of range, the engine is the root cause.",
