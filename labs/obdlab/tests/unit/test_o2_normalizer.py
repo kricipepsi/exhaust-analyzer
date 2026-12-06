@@ -204,6 +204,19 @@ def test_wideband_non_numeric_raises(normalizer):
         normalizer.normalize(pids, dna)
 
 
+@pytest.mark.parametrize(("sensor", "pid"), [
+    (O2SensorType.NARROWBAND_0_TO_1V, "pid_oxygen_sensor_volts"),
+    (O2SensorType.WIDEBAND_NB_SIM, "pid_oxygen_sensor_volts"),
+    (O2SensorType.WIDEBAND_LINEAR, "pid_wideband_equivalence_ratio"),
+])
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), True, False])
+def test_non_finite_or_bool_raises(normalizer, sensor, pid, value):
+    """T-AUD-107: NaN fails every comparison and fell through to the rich zone (NO_FAULT); inf and bool clamped to a
+    fault. A non-finite or bool reading is not a measurement: it raises PIDValidationError."""
+    with pytest.raises(PIDValidationError):
+        normalizer.normalize({pid: value}, _dna_view(sensor))
+
+
 # ==================================================================
 # Wideband-in-NB-simulation — zone midpoint tests §11.3
 # ==================================================================

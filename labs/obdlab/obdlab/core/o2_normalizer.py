@@ -10,6 +10,7 @@ Source: OBDLab_KG_Wiki.md §11, §6.3.
 """
 
 import logging
+import math
 from typing import Any
 
 from obdlab.core.analytics_preconditions import (
@@ -114,10 +115,12 @@ class O2Normalizer:
                 "pid_oxygen_sensor_volts missing for NARROWBAND_0_TO_1V branch"
             )
 
-        if not isinstance(volts, (int, float)):
+        if isinstance(volts, bool) or not isinstance(volts, (int, float)):
             raise PIDValidationError(
                 f"pid_oxygen_sensor_volts must be numeric, got {type(volts).__name__}"
             )
+        if not math.isfinite(volts):  # NaN fails every zone comparison (T-AUD-107)
+            raise PIDValidationError(f"pid_oxygen_sensor_volts must be finite, got {volts}")
 
         if volts < _ZONE_MIN_VOLTAGE:
             logger.info(
@@ -157,10 +160,12 @@ class O2Normalizer:
                 "pid_wideband_equivalence_ratio missing for WIDEBAND_LINEAR branch"
             )
 
-        if not isinstance(ratio, (int, float)):
+        if isinstance(ratio, bool) or not isinstance(ratio, (int, float)):
             raise PIDValidationError(
                 f"pid_wideband_equivalence_ratio must be numeric, got {type(ratio).__name__}"
             )
+        if not math.isfinite(ratio):  # NaN fails every zone comparison (T-AUD-107)
+            raise PIDValidationError(f"pid_wideband_equivalence_ratio must be finite, got {ratio}")
 
         if ratio < _LAMBDA_MIN:
             logger.info(
@@ -212,10 +217,12 @@ class O2Normalizer:
                 "pid_oxygen_sensor_volts missing for WIDEBAND_NB_SIM branch"
             )
 
-        if not isinstance(volts, (int, float)):
+        if isinstance(volts, bool) or not isinstance(volts, (int, float)):
             raise PIDValidationError(
                 f"pid_oxygen_sensor_volts must be numeric, got {type(volts).__name__}"
             )
+        if not math.isfinite(volts):  # NaN fails every zone comparison (T-AUD-107)
+            raise PIDValidationError(f"pid_oxygen_sensor_volts must be finite, got {volts}")
 
         if volts < _ZONE_MIN_VOLTAGE:
             logger.info(
