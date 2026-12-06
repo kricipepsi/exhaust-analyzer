@@ -1,0 +1,3 @@
+pair_id,sourced_value,unit,condition,url,quote,source_file,verdict,note
+P047,,,,,,,UNSOURCED,"No result in recheck/.firecrawl/aud70 (q1: IM/93 test procedures, Utah DEQ, Speeduino FB, cartalk, motor.com; q2: aa1car, YouTube, cartalk, Smog Tech Institute, Quizlet) states a pre-catalyst HC value for a healthy warm engine at idle; q1 states only engine-out NOx (2000-4000 ppm no EGR) and tailpipe readings."
+P049,,,,,,,UNSOURCED,"No result in recheck/.firecrawl/aud70 (q1: IM/93 test procedures, Utah DEQ, Speeduino FB, cartalk, motor.com; q2: aa1car, YouTube, cartalk, Smog Tech Institute, Quizlet) states a pre-catalyst CO value for a healthy warm engine at idle; q1 states only engine-out NOx (2000-4000 ppm no EGR) and tailpipe readings."
