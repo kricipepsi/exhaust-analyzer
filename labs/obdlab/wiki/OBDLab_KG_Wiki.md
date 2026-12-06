@@ -480,7 +480,7 @@ Narrowband numerical thresholds for pattern matching (see `OBD_VOCABULARY.md §1
 |---|---|---|
 | Stoichiometric centre | ~0.45 V | Drift = `WRONG_CENTERLINE` bias |
 | Cross-counts at StI | ≥ 8 per 10 s | < 8 = `SLUGGISH` |
-| Switching frequency (MPI) | 2–5 Hz | < 0.5 Hz = `SLUGGISH` / `DEAD` |
+| Switching frequency (MPI) | 2–5 Hz at StI (source: 2500 RPM); ~1 Hz, > 0.5 Hz at SI (warm idle) | < 0.5 Hz at StI, < 0.25 Hz at SI = `SLUGGISH` / `DEAD` |
 | Rise time | < 100 ms | > 100 ms = `SLUGGISH` |
 
 ### 11.2 Wideband passthrough (WIDEBAND_PASSTHROUGH)
@@ -733,7 +733,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 | STFT | −5 to +5% | −5 to +5% | Well-adapted |
 | LTFT | −10 to +10% | Same | Stable long-term map |
 | Wideband λ | 0.97–1.03 | 0.97–1.03 | Stoichiometric |
-| O₂ (narrowband) | 0.1–0.9 V switching, 2–5 Hz | Active switching | Healthy oscillation |
+| O₂ (narrowband) | 0.1–0.9 V switching, ~1 Hz (> 0.5 Hz) | 0.1–0.9 V switching, 2–5 Hz (MPI) | Healthy oscillation |
 | Downstream O₂ | Flat (0.4–0.6 V) | Flat | Catalyst buffering |
 | MAP | 25–35 kPa | 40–60 kPa | Normal vacuum / load |
 
