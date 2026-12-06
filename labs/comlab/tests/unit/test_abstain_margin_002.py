@@ -8,8 +8,8 @@ from typing import Any
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_kg import FaultAtlasKG
-from comlab.core.fault_atlas_router import ABSTAIN_MARGIN, FaultAtlasRouter
-from tests.unit.test_abstain_family_margin import MockKGNode, _mock_v2_output, _registry_row
+from comlab.core.fault_atlas_router import FaultAtlasRouter
+from tests.unit.test_abstain_family_margin import _mock_v2_output
 from tests.unit.test_fault_atlas_router import _make_request, _sanitized
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[4]  # repo root (labs/comlab/tests/unit/<file>); was /agent_workspace (T-COMA-4)
@@ -18,48 +18,6 @@ if APPS_WIRED not in sys.path:
     sys.path.insert(0, APPS_WIRED)
 
 from fl_tasks.score_v3_yardstick import summarize  # type: ignore  # noqa: E402
-
-
-def test_v1_family_aware_margin_002_boundary(monkeypatch: Any, registry_path: Path) -> None:
-    """V1 path abstains at a different-family margin <= 0.02 and not above it."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False)
-    winner = _registry_row("ERR-CF-001", "catalyst_efficiency_below_threshold")
-    same_family_runner_up = _registry_row("ERR-CF-002", "catalyst_efficiency_limit")
-    different_family_runner_up = _registry_row("ERR-IGN-001", "ignition_misfire")
-    nodes = {
-        "ERR-CF-001": MockKGNode("catalyst_failure"),
-        "ERR-CF-002": MockKGNode("catalyst_failure"),
-        "ERR-IGN-001": MockKGNode("ignition_fault"),
-    }
-    monkeypatch.setattr(router._kg, "resolve", lambda fault_id: nodes[fault_id])
-    req = _make_request()
-
-    monkeypatch.setattr(
-        router,
-        "execute_triage_loop",
-        lambda sanitized: {
-            "winner": winner,
-            "winner_score": 0.82,
-            "runner_ups": [(same_family_runner_up, 0.81), (different_family_runner_up, 0.80)],
-        },
-    )
-    boundary = router.route(_sanitized(req))
-    assert ABSTAIN_MARGIN == 0.02
-    assert boundary.diagnostic_verdict.abstained is True
-    assert boundary.diagnostic_verdict.abstain_reason == "margin"
-
-    monkeypatch.setattr(
-        router,
-        "execute_triage_loop",
-        lambda sanitized: {
-            "winner": winner,
-            "winner_score": 0.82,
-            "runner_ups": [(same_family_runner_up, 0.81), (different_family_runner_up, 0.799)],
-        },
-    )
-    above_boundary = router.route(_sanitized(req))
-    assert above_boundary.diagnostic_verdict.abstained is False
-    assert above_boundary.diagnostic_verdict.abstain_reason is None
 
 
 def test_v2_family_aware_margin_002_boundary(monkeypatch: Any, registry_path: Path) -> None:

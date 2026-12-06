@@ -2,134 +2,18 @@
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any
 from uuid import uuid4
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_kg import FaultAtlasKG
-from comlab.core.fault_atlas_router import FaultAtlasRouter, RegistryRow
+from comlab.core.fault_atlas_router import FaultAtlasRouter
 from tests.unit.test_fault_atlas_router import _make_request, _sanitized
-
-
-def _registry_row(fault_id: str, fault_name: str) -> RegistryRow:
-    """Build a minimal v1 registry row for routing tests."""
-    return RegistryRow(
-        fault_id=fault_id,
-        fault_name=fault_name,
-        target_horizons=["HORIZON_MODERN"],
-        preconditions={},
-        cross_domain_matrix=cast(
-            Any,
-            {
-                "gas_lab_state": "NORMAL_OPERATION",
-                "obd_live_pids": {},
-                "dtc_lab_status": {
-                    "active_mil": False,
-                    "p_code_match": [],
-                    "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-                },
-            },
-        ),
-        confidence_scoring=cast(
-            Any,
-            {"base_weight": 0.5, "bonus_on_dtc_match": 0.0},
-        ),
-    )
 
 
 # ---------------------------------------------------------------------------
 # V1 Path Tests
 # ---------------------------------------------------------------------------
-
-
-def test_v1_abstain_floor(monkeypatch, registry_path):
-    """V1 path: winner_score < 0.80 abstains with 'floor'."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False)
-    
-    row = _registry_row("ERR-CF-001", "catalyst_efficiency_below_threshold")
-    mock_triage = {
-        "winner": row,
-        "winner_score": 0.75,
-        "runner_ups": []
-    }
-    monkeypatch.setattr(router, "execute_triage_loop", lambda sanitized: mock_triage)
-    
-    req = _make_request()
-    res = router.route(_sanitized(req))
-    
-    assert res.diagnostic_verdict.is_fault_detected is True
-    assert res.diagnostic_verdict.abstained is True
-    assert res.diagnostic_verdict.abstain_reason == "floor"
-    assert res.diagnostic_verdict.fault_code == "ERR-CF-001"
-
-
-def test_v1_abstain_margin(monkeypatch, registry_path):
-    """V1 path: winner_score - top2_score <= ABSTAIN_MARGIN (0.02, T-V3-3D) abstains with 'margin'."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False)
-    
-    row1 = _registry_row("ERR-CF-001", "catalyst_efficiency_below_threshold")
-    row2 = _registry_row("ERR-IGN-001", "ignition_misfire")
-    
-    # winner_score = 0.85, top2_score = 0.84 (diff = 0.01 <= ABSTAIN_MARGIN 0.02)
-    mock_triage = {
-        "winner": row1,
-        "winner_score": 0.85,
-        "runner_ups": [(row2, 0.84)]
-    }
-    monkeypatch.setattr(router, "execute_triage_loop", lambda sanitized: mock_triage)
-    
-    req = _make_request()
-    res = router.route(_sanitized(req))
-    
-    assert res.diagnostic_verdict.is_fault_detected is True
-    assert res.diagnostic_verdict.abstained is True
-    assert res.diagnostic_verdict.abstain_reason == "margin"
-    # Verify top-3 surface is intact
-    assert res.diagnostic_verdict.fault_code == "ERR-CF-001"
-    assert len(res.diagnostic_verdict.differential_siblings) >= 1
-    assert any(sib.fault_id == "ERR-IGN-001" for sib in res.diagnostic_verdict.differential_siblings)
-
-
-def test_v1_no_abstain(monkeypatch, registry_path):
-    """V1 path: winner_score >= 0.80 and margin > ABSTAIN_MARGIN (0.02) does not abstain."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False)
-    
-    row1 = _registry_row("ERR-CF-001", "catalyst_efficiency_below_threshold")
-    row2 = _registry_row("ERR-IGN-001", "ignition_misfire")
-    
-    # winner_score = 0.85, top2_score = 0.75 (diff = 0.10 > ABSTAIN_MARGIN 0.02)
-    mock_triage = {
-        "winner": row1,
-        "winner_score": 0.85,
-        "runner_ups": [(row2, 0.75)]
-    }
-    monkeypatch.setattr(router, "execute_triage_loop", lambda sanitized: mock_triage)
-    
-    req = _make_request()
-    res = router.route(_sanitized(req))
-    
-    assert res.diagnostic_verdict.is_fault_detected is True
-    assert res.diagnostic_verdict.abstained is False
-    assert res.diagnostic_verdict.abstain_reason is None
-
-
-def test_v1_healthy_no_abstain(monkeypatch, registry_path):
-    """V1 path: no fault detected does not abstain."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False)
-    
-    mock_triage = {
-        "winner": None,
-        "winner_score": 0.0,
-        "runner_ups": []
-    }
-    monkeypatch.setattr(router, "execute_triage_loop", lambda sanitized: mock_triage)
-    
-    req = _make_request()
-    res = router.route(_sanitized(req))
-    
-    assert res.diagnostic_verdict.is_fault_detected is False
-    assert res.diagnostic_verdict.abstained is False
-    assert res.diagnostic_verdict.abstain_reason is None
 
 
 # ---------------------------------------------------------------------------

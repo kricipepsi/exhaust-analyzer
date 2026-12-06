@@ -16,7 +16,7 @@ from comlab.core.fault_atlas_router import FaultAtlasRouter
 @pytest.fixture(scope="module")
 def rows(registry_path):
     router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False
+        str(registry_path), FaultAtlasKG(), PowerLossAnalytics()
     )
     # The v1 registry repeats some fault_ids with another gas state (ERR-CT-003 also under VVT_FAILURE): key by both.
     return {

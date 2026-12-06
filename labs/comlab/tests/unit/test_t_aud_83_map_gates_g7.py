@@ -18,7 +18,7 @@ STATE = {"ERR-MW-005": "INCOMPLETE_COMBUSTION", "ERR-CT-001": "CAM_TIMING_RETARD
 @pytest.fixture(scope="module")
 def rows(registry_path):
     router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False
+        str(registry_path), FaultAtlasKG(), PowerLossAnalytics()
     )
     return {
         (r.fault_id, r.cross_domain_matrix.gas_lab_state): r for r in router.registry

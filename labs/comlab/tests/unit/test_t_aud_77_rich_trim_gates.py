@@ -16,7 +16,7 @@ from comlab.core.fault_atlas_router import FaultAtlasRouter
 @pytest.fixture(scope="module")
 def rows(registry_path):
     router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), use_v2_registry=False
+        str(registry_path), FaultAtlasKG(), PowerLossAnalytics()
     )
     return {r.fault_id: r for r in router.registry}
 
