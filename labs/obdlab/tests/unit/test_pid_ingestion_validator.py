@@ -449,3 +449,42 @@ def test_bound_huge_int_is_validation_error():
     validator = _make_validator()
     with pytest.raises(PIDValidationError, match="engine_rpm"):
         validator.validate_and_convert({"engine_rpm": 10**309})
+
+
+# ======================================================================
+# T-AUD-113 — ltft_cell_vector and per_cylinder_misfire_counts entries
+# ======================================================================
+
+@pytest.mark.parametrize("ltft", [float("nan"), float("inf"), float("-inf"), True, False, 10**309])
+def test_ltft_cell_vector_rejects_non_finite_or_bool(ltft):
+    """T-AUD-113: NaN failed both range comparisons and passed; bool passed as 1.0/0.0; 10**309 OverflowError."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="ltft_cell_vector"):
+        validator.validate_and_convert({"ltft_cell_vector": {0: ltft}})
+
+
+@pytest.mark.parametrize("count", [True, False, float("inf"), float("-inf"), float("nan")])
+def test_misfire_counts_rejects_non_finite_or_bool(count):
+    """T-AUD-113: bool passed as 1/0; int(inf) raised OverflowError, not PIDValidationError."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="per_cylinder_misfire_counts"):
+        validator.validate_and_convert({"per_cylinder_misfire_counts": {1: count}})
+
+
+@pytest.mark.parametrize("field", ["ltft_cell_vector", "per_cylinder_misfire_counts"])
+def test_entry_key_rejects_bool(field):
+    """T-AUD-113: a bool key became index 1 (True) or 0 (False)."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match=field):
+        validator.validate_and_convert({field: {True: 1}})
+
+
+def test_ltft_and_misfire_finite_values_unchanged():
+    """T-AUD-113: finite numbers and numeric strings still pass and convert as before."""
+    validator = _make_validator()
+    result = validator.validate_and_convert({
+        "ltft_cell_vector": {"0": "5.5", 3: -2},
+        "per_cylinder_misfire_counts": {"1": "4", 2: 0},
+    })
+    assert result["ltft_cell_vector"] == {0: 5.5, 3: -2.0}
+    assert result["per_cylinder_misfire_counts"] == {1: 4, 2: 0}

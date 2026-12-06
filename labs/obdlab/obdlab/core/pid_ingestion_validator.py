@@ -91,6 +91,8 @@ class PIDIngestionValidator:
 
         sanitized_vector = {}
         for cell, ltft in vector.items():
+            if isinstance(cell, bool) or isinstance(ltft, bool):  # bool is not an index or a trim (T-AUD-113)
+                raise PIDValidationError(f"ltft_cell_vector: bool in cell {cell}: {ltft}")
             try:
                 cell_idx = int(cell)
             except (ValueError, TypeError) as exc:
@@ -100,10 +102,14 @@ class PIDIngestionValidator:
 
             try:
                 ltft_val = float(ltft)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:
                 raise PIDValidationError(
                     f"ltft_cell_vector: LTFT for cell {cell} must be numeric, got {ltft}"
                 ) from exc
+            if not math.isfinite(ltft_val):  # NaN fails both range comparisons (T-AUD-113)
+                raise PIDValidationError(
+                    f"ltft_cell_vector: LTFT for cell {cell} must be finite, got {ltft_val}"
+                )
 
             if cell_idx < 0:  # wiki: research/chunks/fuel-trim/13
                 raise PIDValidationError(
@@ -139,6 +145,8 @@ class PIDIngestionValidator:
 
         sanitized_counts = {}
         for cyl, count in counts.items():
+            if isinstance(cyl, bool) or isinstance(count, bool):  # bool is not an index or a count (T-AUD-113)
+                raise PIDValidationError(f"per_cylinder_misfire_counts: bool in cylinder {cyl}: {count}")
             try:
                 cyl_idx = int(cyl)
             except (ValueError, TypeError) as exc:
@@ -148,7 +156,7 @@ class PIDIngestionValidator:
 
             try:
                 cnt_val = int(count)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:  # int(inf) is OverflowError (T-AUD-113)
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: misfire count for cylinder {cyl} must be integer, got {count}"
                 ) from exc
