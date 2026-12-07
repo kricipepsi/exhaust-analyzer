@@ -73,6 +73,10 @@ the deleted v1 code used. Done is step 1 printing `LEFT 0`, the suites at P2, an
   `# Remediation lookup`. In `tests/unit/test_fault_atlas_router.py` delete the banner `# _resolve_pid` with its two
   `# ===…` lines. Keep every banner that still heads code (`# FaultAtlasRouter`, `# §4.2 step 7 — catalyst-damage
   override`, …) and the docstrings.
+- **R6 Correction 1** (2026-12-07, hand-back B18: `MIN_CONFIDENCE_THRESHOLD` has no reader in the router, but the
+  fixture `_threshold_relaxed` in `tests/unit/test_router_spans.py` patches it with raising=True). Delete the fixture
+  `_threshold_relaxed` whole, its parameter `_threshold_relaxed: None,` in `in_memory_exporter`, and then the
+  constant with its comment block (R2). This replaces "Change no test" in R4 for this one file.
 
 ### First action ###
 ```bash
@@ -113,6 +117,7 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/comlab/comlab/core/fault_atlas_router.py` (MODIFY)
 - `repo/labs/comlab/comlab/core/lab_pipeline_aggregator.py` (MODIFY)
 - `repo/labs/comlab/tests/unit/test_fault_atlas_router.py` (MODIFY)
+- `repo/labs/comlab/tests/unit/test_router_spans.py` (MODIFY, R6)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-167.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-167.md` (CREATE)
 - `C:/4DApp/recheck/T-AUD-167/after.json` (CREATE, run-time write of step 4)
