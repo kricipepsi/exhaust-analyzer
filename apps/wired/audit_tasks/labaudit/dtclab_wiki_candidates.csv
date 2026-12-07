@@ -26,7 +26,7 @@ C0024,wiki/00_INDEX.md,57,fd90eb97fa,,but sit outside the L1–L5 idle-centric i
 C0025,wiki/00_INDEX.md,59,7ffe0d5b72,,"shift-strategy or gear-ratio inference. (Source: DtcDoc.md ""Cluster 6/7"".)"
 C0026,wiki/00_INDEX.md,63,8331df29ef,NON_DOMAIN,## 1. Chunk map
 C0027,wiki/00_INDEX.md,67,80932b721e,NON_DOMAIN,| Chunk | Title | Covers (v1 §) | v2 additions |
-C0028,wiki/00_INDEX.md,69,748fd3555e,,| `01_dtc_state_lifecycle.md` | DTC state lifecycle & monitor readiness | §1 | DTC-state authoritative pin (3/3/40 cycles); readiness/monitor-status trust gate **[PROPOSAL]**; one-trip/two-trip maturation + corpus skew |
+C0028,wiki/00_INDEX.md,69,7818776139,,| `01_dtc_state_lifecycle.md` | DTC state lifecycle & monitor readiness | §1 | DTC-state authoritative pin (2/3/40 cycles); readiness/monitor-status trust gate **[PROPOSAL]**; one-trip/two-trip maturation + corpus skew |
 C0029,wiki/00_INDEX.md,70,ea0942ff66,NON_DOMAIN,"| `02_freeze_frame_validity.md` | Freeze-frame validity gates & interpretation | §2, §3, §4 | Mandated freeze-frame parameter-set pin |"
 C0030,wiki/00_INDEX.md,71,0c4e796df1,NON_DOMAIN,"| `03_fuel_trim_grammar.md` | Fuel-trim formulas, patterns, healing | §5, §12 | — |"
 C0031,wiki/00_INDEX.md,72,b6c712243d,,| `04_mode06_monitors.md` | Mode `$06` as pre-DTC early warning | §6 | MID/TID early-warning reference |
@@ -72,7 +72,7 @@ C0070,wiki/00_INDEX.md,158,6010e19a53,NON_DOMAIN,**DTC_WIKI v1.0** SUPERSEDED_BY
 C0071,wiki/00_INDEX.md,159,32e4d4c15d,NON_DOMAIN,**DTC_VOCABULARY.md** COMPANION_TO **DTC_WIKI v2.0**
 C0072,wiki/00_INDEX.md,165,b7476f7f72,,- **DTCWIKI-00-INDEX** — Authoritative index & reading map for the DTCLab v2 wiki corpus (13 chunks). Consumer: `T-DTC-GRAPH-AST`.
 C0073,wiki/00_INDEX.md,166,792c0cadc9,NON_DOMAIN,"- **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, and COMLab."
-C0074,wiki/00_INDEX.md,168,6266c51605,,"- **DTCRoutingTag** — 18-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`."
+C0074,wiki/00_INDEX.md,168,9494658c7b,,"- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`."
 C0075,wiki/01_dtc_state_lifecycle.md,16,52bea9c875,NON_DOMAIN,"source: ""labs/dtclab/wiki/01_dtc_state_lifecycle.md"""
 C0076,wiki/01_dtc_state_lifecycle.md,18,425f736ec9,NON_DOMAIN,# 01 — DTC state lifecycle & monitor readiness
 C0077,wiki/01_dtc_state_lifecycle.md,20,7d21219db0,,"Anchors: `DTC_VOCABULARY.md §6` (`DTCState`), `§7` (`Mode06MonitorState`),"
@@ -91,16 +91,16 @@ C0089,wiki/01_dtc_state_lifecycle.md,73,fd8de030c7,NON_DOMAIN,**not** add a new 
 C0090,wiki/01_dtc_state_lifecycle.md,75,2a0b0c278c,,"`obdlab/research/AdvAutomotiveFaultDiagnosis_ANALYSIS.md` §A1 / §D, citing"
 C0091,wiki/01_dtc_state_lifecycle.md,76,274f0674d3,NON_DOMAIN,Denton §5.4.4.
 C0092,wiki/01_dtc_state_lifecycle.md,80,1bcd8fbbbc,,"| Failure detected | immediately, MIL **not** lit | `PENDING` (Mode `$07`) |"
-C0093,wiki/01_dtc_state_lifecycle.md,81,21f242f5f5,,"| Failure recurs | on the **3rd consecutive driving cycle** | `CONFIRMED` (Mode `$03`), MIL lit |"
+C0093,wiki/01_dtc_state_lifecycle.md,81,15dba66195,,"| Failure recurs | on the **2nd consecutive driving cycle** | `CONFIRMED` (Mode `$03`), MIL lit |"
 C0094,wiki/01_dtc_state_lifecycle.md,82,01b13f0a1d,,"| Monitor passes | **3 subsequent clean driving cycles** | MIL heals (code retained, not erased) |"
 C0095,wiki/01_dtc_state_lifecycle.md,83,03d2e2bbd4,,| No recurrence | **≥ 40 warm-up cycles** | code / distance / freeze-frame **erased** |
 C0096,wiki/01_dtc_state_lifecycle.md,85,2c7e00acc2,,A **warm-up cycle** is defined as coolant rising **≥ +22°C from start AND
 C0097,wiki/01_dtc_state_lifecycle.md,86,fceaf59bc6,,reaching ≥ 70°C** (Denton; reconciled against 4DLab's ≥ 75°C operating-read
 C0098,wiki/01_dtc_state_lifecycle.md,87,6fa78b9ef6,,"floor, which sits safely above the 70°C warm-up minimum). This is distinct from"
-C0099,wiki/01_dtc_state_lifecycle.md,88,7706aefbc0,,a **driving cycle** (the engine-run-to-shutoff unit used for the 3-cycle confirm
+C0099,wiki/01_dtc_state_lifecycle.md,88,c9ac85d459,,a **driving cycle** (the engine-run-to-shutoff unit used for the 2-cycle confirm
 C0100,wiki/01_dtc_state_lifecycle.md,89,8bfc7eabb5,,and 3-cycle heal counts).
 C0101,wiki/01_dtc_state_lifecycle.md,91,89baa28411,,"**Cross-book reconciliation:** the cardiagnosis corpus said ""~40 restarts"";"
-C0102,wiki/01_dtc_state_lifecycle.md,92,fb5a5b1e6f,,Denton's three-number model (3 confirm / 3 heal / ≥ 40 warm-up erase) supersedes
+C0102,wiki/01_dtc_state_lifecycle.md,92,61d73863f8,,"the three-number model (2 confirm / 3 heal / ≥ 40 warm-up erase; confirm count per UNECE R83 Annex 11 §3.5.2, Denton's 3 corrected T-AUD-156) supersedes"
 C0103,wiki/01_dtc_state_lifecycle.md,95,fb6539b333,,**Routing implication:** a `PERMANENT` (`$0A`) code that survived a clear but has
 C0104,wiki/01_dtc_state_lifecycle.md,102,4070581f65,NON_DOMAIN,## 1.3 Monitor readiness / status trust gate **[PROPOSAL]**
 C0105,wiki/01_dtc_state_lifecycle.md,104,3d5cafe916,NON_DOMAIN,> **Signal/noise:** v2-new. Consumer named below; full disposition in
@@ -389,7 +389,7 @@ C0387,wiki/07_catalyst_egr_evap.md,46,805a714fe8,,model (`T-OBDV2-3`); the chemi
 C0388,wiki/07_catalyst_egr_evap.md,48,9741e16562,,**Mode `$06` early warning:** MID `$21` (Bank 1 catalyst) TID `$81` (OSC test). A
 C0389,wiki/07_catalyst_egr_evap.md,49,443f09a9fc,,value near the minimum limit indicates a degrading catalyst before P0420 confirms.
 C0390,wiki/07_catalyst_egr_evap.md,55,c37a33ccdb,,| Idle backpressure | < 1.5 psi | ≥ 1.5 psi |
-C0391,wiki/07_catalyst_egr_evap.md,56,0577923bfd,,| 2500 RPM backpressure | < 3.0 psi | ≥ 3.0 psi |
+C0391,wiki/07_catalyst_egr_evap.md,56,f6fe8944cb,,| 2500 RPM backpressure | ≤ 1.5 psi | > 1.5 psi |
 C0392,wiki/07_catalyst_egr_evap.md,57,018817b8ce,,| Snap-throttle peak | ≤ 5 psi | > 5 psi |
 C0393,wiki/07_catalyst_egr_evap.md,58,4d43c83e6f,,| IR delta (outlet − inlet) | ≥ 20°C | < 20°C |
 C0394,wiki/07_catalyst_egr_evap.md,62,c3b13298c9,,## 7.2 EGR valve malfunction — P0400 – P0409
@@ -577,7 +577,7 @@ C0575,wiki/11_proposals_register.md,20,def4cdf76a,,"| P-DTC-1 | `misfire_severit
 C0576,wiki/11_proposals_register.md,21,c5a70fa4f9,,| P-DTC-2 | `monitor_status` map (per-monitor `READY`/`NOT_READY`) + `readiness_reset_suspected` bool | `01` | COMLab confidence-weighting: fault-atlas demotes monitor-derived evidence where `monitor_status == NOT_READY`; raises a session caveat on `readiness_reset_suspected`. OBDLab `analytics_preconditions` family (`T-OBDV2-6`). Absorbs cardiagnosis EVAP-readiness B3. | **PROPOSAL** |
 C0577,wiki/11_proposals_register.md,22,0175a7641a,,| P-DTC-3 | `fmem_suspected` bool (FMEM/limp-home perception-trust) | `10` | OBDLab perception-trust / `analytics_preconditions` → COMLab demotes PID-derived evidence whose source sensor is `fmem_suspected`. | **PROPOSAL (weak)** — viable only if FMEM state is detectable from available PIDs/DTCs; else DEFER |
 C0578,wiki/11_proposals_register.md,26,c438c6b28b,NON_DOMAIN,## 11.2 Authoritative pins (refine an existing consumer — no new field)
-C0579,wiki/11_proposals_register.md,33,49fdfee9b5,,| Pin-1 | DTC-state cycle counts: PENDING immediate → CONFIRMED on **3rd consecutive driving cycle** → MIL heals after **3 clean cycles** → erase after **≥ 40 warm-up cycles** | `01` | `DTC_VOCABULARY.md §16` — confidence weights per `DTCState` |
+C0579,wiki/11_proposals_register.md,33,d58b80bedd,,| Pin-1 | DTC-state cycle counts: PENDING immediate → CONFIRMED on **2nd consecutive driving cycle** → MIL heals after **3 clean cycles** → erase after **≥ 40 warm-up cycles** | `01` | `DTC_VOCABULARY.md §16` — confidence weights per `DTCState` |
 C0580,wiki/11_proposals_register.md,34,85705c8341,,"| Pin-2 | Warm-up cycle = coolant **+22°C from start AND ≥ 70°C** | `01`, `02` | ECT validity gate (`02`); ≥ 75°C 4DLab read-floor sits above it |"
 C0581,wiki/11_proposals_register.md,35,476df622e5,,| Pin-3 | Mandated freeze-frame parameter set (Denton §5.4.4) | `02` | `DTC_VOCABULARY.md §12.1` — 12 mandatory FF PIDs |
 C0582,wiki/11_proposals_register.md,36,e11de94f7a,,| Pin-4 | Monitor fault threshold = **1.5 × emission limit** (catalyst/misfire/O₂) | `04` | Mode `$06` marginal-result reading (`Mode06MonitorState`) |
