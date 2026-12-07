@@ -45,7 +45,7 @@ def test_decode_uses_mini_data_dir_without_packaged_data(mini_data_dir: Path) ->
     assert dna.induction_type == "NATURALLY_ASPIRATED"
     assert dna.euro_emission_category == "EURO_4"
     assert dna.resolved_horizon == "HORIZON_ADAPTIVE"
-    assert dna.stress_idle_rpm_target == 3500  # characterization: adaptive fallback branch.
+    assert dna.stress_idle_rpm_target == 3750  # characterization: D4F seed row noise_rpm 3750.
     assert dna.emissions.upstream_o2_type == "WIDEBAND_AFR"
     assert dna.air_metering_strategy == "MAF_ONLY"
     assert dna.rated_rpm == 5500  # source: mini_data/seed.sql D4F row.
