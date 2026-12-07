@@ -113,7 +113,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 ### FAULT_WORN_ENGINE — generalised mechanical wear {#FAULT_WORN_ENGINE}
 - **chemical_state:** `WORN_ENGINE` · **dna_gate:** none · **match_class:** CATCH_ALL (mechanical-wear fallback)
-- **gas_vector:** HC slight–moderate increase (150–300 ppm) | CO slight increase | CO₂ slight decrease (11–13 %) | O₂ **slight increase (1–2 %)** | NOₓ no change/slight decrease | λ ≈ 1.0–1.03
+- **gas_vector:** HC slight–moderate increase (150–300 ppm) | CO slight increase | CO₂ slight decrease (11–14.4 %, below the healthy 14.5–16 %; < 12 % = combustion problem — T-AUD-157, sourcing S04) | O₂ **slight increase (1–2 %)** | NOₓ no change/slight decrease | λ ≈ 1.0–1.03
 - **discriminator:** worn rings/valve seals reduce compression and efficiency across all cylinders. **No RPM cleanup** (rules out valve seals) and **no high-idle spike** (rules out isolated piston-ring blow-by) — flat, lazy, inefficient at both speeds. Distinguish from oil burning by absence of λ mismatch / cat poisoning; from misfire by absence of a large O₂ spike. Routing detail → FAULT_POA_SIGNATURE discriminator (GASWIKI-06A).
 
 ## Graph relations (explicit)
