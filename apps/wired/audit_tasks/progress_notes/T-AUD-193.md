@@ -27,3 +27,11 @@ the U.2 noise speed, which already has its own field `noise_rpm`. Branch `fix/T-
 phase | minutes
 ---|---
 inline rename + verify | 6
+
+## Second review (Codex gpt-6.2-sol, `recheck/codex/T-AUD-193_review.md`: APPROVE WITH CORRECTIONS) — Cowork rulings
+- M1 (`from_json` drops the old key): not upheld. `VinDNA.from_json` has no production caller (its only caller,
+  `VehicleDNA.from_json`, is called by tests only; grep `from_json` outside tests), and no stored payload names the
+  old key. Cost if wrong: a pre-rename JSON round trip loses one CoC reference value that no consumer reads
+  (T-DNA-4: no live consumer of the field).
+- M2 (decode against a pre-rename vref.db): not upheld. vref.db is tracked and ships in the same commit as the code;
+  `build_vref_db.py` writes the new column name.
