@@ -205,8 +205,8 @@ No match → displacement fallback. Induction `NA`.
 
 ## 12.14 PSA (Peugeot / Citroën) {#RULE_PSA}
 
-Two prefix patterns both resolve to `I4`: legacy `[EX][USW]…` (e.g. `XU`, `ES`,
-`EW`) and modern `[EP][FWS]…` (EP/EW families). Otherwise displacement fallback.
+`ES…` (ES9/ESX, the PSA 3.0 L V6) → `V6`, checked first; legacy `[EX][USW]…` (`XU`, `EW`) and modern `[EP][FWS]…` → `I4`.
+The modern pattern covers the EP/EW families. Otherwise displacement fallback.
 Induction `NA`.
 
 `# source: cylinder_heuristic.py — _infer_psa`

@@ -370,7 +370,7 @@ C0368,docs/DLD_VINLab.md,244,941b556ef4,,| Nissan | family-prefix sets (I4/V6/tu
 C0369,docs/DLD_VINLab.md,246,3b689df0b2,,| Mazda | `[BFKP]n` → I4 |
 C0370,docs/DLD_VINLab.md,247,72aeadb958,,| Subaru | `EJ/FA/FB/EE` → BOXER_4; `EZ` → BOXER_6 |
 C0371,docs/DLD_VINLab.md,248,3fa23ab033,,| Renault/Dacia | family table (I4/I3) |
-C0372,docs/DLD_VINLab.md,249,3eeb8452ca,,| PSA (Peugeot/Citroen) | `XU/ES/EW` → I4 |
+C0372,docs/DLD_VINLab.md,249,ebc74d9755,,| PSA (Peugeot/Citroen) | `ES` → V6 (checked first); `XU/EW` → I4 |
 C0373,docs/DLD_VINLab.md,252,9ad167588b,,"Displacement fallback bands (`_displacement_fallback`): ≤1.2 → I3, ≤2.5 → I4, ≤3.5 →"
 C0374,docs/DLD_VINLab.md,253,c0be1e8e4f,,"V6, ≤5.0 → V8, >5.0 → V12. Config vocabulary `_CONFIG_VOCAB` (I3/I4/I5/I6/V6/V8/V10/V12/"
 C0375,docs/DLD_VINLab.md,254,3b6e053138,,BOXER_4/BOXER_6/ROTARY/W12) is aux data — `config` is **not** stored on `VinDNA`; it
