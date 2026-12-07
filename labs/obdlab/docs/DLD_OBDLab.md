@@ -129,7 +129,7 @@ the `ObdEmissionsView` sub-model — all pruned (PURGE-2) for lack of a live
 consumer. They left the v1.0 view contract; the `ObdEmissionsView` class itself is still defined in
 `schemas/dna_view.py` and exported, and nothing reads it (T-AUD-17).
 
-### `ObdLabDnaView` (7 fields)
+### `ObdLabDnaView` (9 fields)
 
 | Field | Type | Purpose |
 |-------|------|---------|
@@ -140,6 +140,8 @@ consumer. They left the v1.0 view contract; the `ObdEmissionsView` class itself 
 | `upstream_o2_type` | `O2SensorType` | O2 normalisation path |
 | `induction_type` | `InductionType` | `FAULT_VE_SENSOR_SKEW` classifier |
 | `confidence` | `VinConfidence` | three-branch DNA-RPM gate |
+| `idle_rpm_low` | `int \| None` | VINLab curb idle |
+| `idle_rpm_high` | `int \| None` | VINLab high idle |
 
 `None` at the call boundary is permitted and treated as `confidence == NONE`
 (static bounds only, `DUAL_MAF_MAP_CROSSCHECK` + `NARROWBAND_0_TO_1V` defaults).

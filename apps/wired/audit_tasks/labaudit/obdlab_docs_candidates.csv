@@ -3,7 +3,7 @@ C0001,docs/PRD_OBDLab.md,15,8f762e7272,,**Version:** 2.0
 C0002,docs/PRD_OBDLab.md,16,44f993fb07,NON_DOMAIN,**Date:** 2026-06-10
 C0003,docs/PRD_OBDLab.md,17,4758a8883a,NON_DOMAIN,"**Scope:** Petrol-only, v2 — OBD live-PID analytics module (revive-as-emitter rework)"
 C0004,docs/PRD_OBDLab.md,21,1bc535ba51,,## Section 1 — Summary
-C0005,docs/PRD_OBDLab.md,23,d699bb510f,,"OBDLab is the **electronic-perception channel** of the 4D petrol diagnostic pipeline (the L5 live-PID layer). It accepts a raw dict of OBD-II PIDs plus a typed vehicle DNA view (`ObdLabDnaView`, 7 fields), runs a 7-step pipeline (PID ingestion → RPM bucketing → semantic consistency → VE computation → O2 normalisation → trim aggregation → analytics gating), and emits a 31-field `OBDLivePayload` that represents the **ECU's perception** of engine state. COMLab compares this perception against GASLab's chemistry ground truth."
+C0005,docs/PRD_OBDLab.md,23,332c9dbb1b,,"OBDLab is the **electronic-perception channel** of the 4D petrol diagnostic pipeline (the L5 live-PID layer). It accepts a raw dict of OBD-II PIDs plus a typed vehicle DNA view (`ObdLabDnaView`, 9 fields), runs a 7-step pipeline (PID ingestion → RPM bucketing → semantic consistency → VE computation → O2 normalisation → trim aggregation → analytics gating), and emits a 31-field `OBDLivePayload` that represents the **ECU's perception** of engine state. COMLab compares this perception against GASLab's chemistry ground truth."
 C0006,docs/PRD_OBDLab.md,25,30241441ff,,"The v2 rework (T-OBDV2-0 through T-OBDV2-11, 2026-06-08–10) revived OBDLab as a **pure emitter** after determining the >95% NO_FAULT result that prompted the quarantine review was a PID-less-corpus artefact, not a code defect. OBDLab emits its own channels — trims, normalised lambda, VE, perception deltas, sensor provenance — and does **not** produce fault-family verdicts. That cross-referencing and final root-cause verdict is COMLab's job (see `HLD_OBDLab.md` §1, §7)."
 C0007,docs/PRD_OBDLab.md,31,0f8f96d9cc,,## Section 2 — Contacts
 C0008,docs/PRD_OBDLab.md,35,98948c09f4,,"| OBDLab Owner | Module Owner | PID ingestion, VE engine, O2 normaliser, trim analytics gate, MAF linearity |"
@@ -74,7 +74,7 @@ C0072,docs/PRD_OBDLab.md,140,402ce51ce9,,"| 28 | `per_cylinder_misfire_counts` |
 C0073,docs/PRD_OBDLab.md,141,fdf3b500ea,,"| 29 | `ltft_cell_vector` | `dict[int,float]\|None` | — | research/chunks/fuel-trim/13 |"
 C0074,docs/PRD_OBDLab.md,142,21cb616df9,,| 30 | `w_theo` | `float\|None` | — | research/chunks/pids-protocol/05 — speed-density theoretical airflow (g/s) |
 C0075,docs/PRD_OBDLab.md,143,4f3aed4b71,,| 31 | `sensor_error_delta` | `float\|None` | — | research/chunks/pids-protocol/05 — two-point non-linearity delta (%) |
-C0076,docs/PRD_OBDLab.md,145,95c13c66e7,,### DNA view fields (7)
+C0076,docs/PRD_OBDLab.md,145,15a312ecfb,,### DNA view fields (9)
 C0077,docs/PRD_OBDLab.md,149,7b91a3a60b,,| 1 | `engine_displacement_liters` | `float\|None` | KG_Wiki §10 — for VE formula |
 C0078,docs/PRD_OBDLab.md,150,26d7927c88,,| 2 | `rated_rpm` | `int\|None` | KG_Wiki §3.1 — DNA-relative RPM ceiling |
 C0079,docs/PRD_OBDLab.md,151,257fe03b1d,,| 3 | `stress_idle_rpm_target` | `int\|None` | OBD_VOCABULARY §3.2 — per-vehicle stress RPM |
@@ -82,51 +82,51 @@ C0080,docs/PRD_OBDLab.md,152,dcf16f5abd,,| 4 | `air_metering_strategy` | `AirMet
 C0081,docs/PRD_OBDLab.md,153,c05f6b327b,,| 5 | `upstream_o2_type` | `O2SensorType` | KG_Wiki §11 — O2 normalisation switch |
 C0082,docs/PRD_OBDLab.md,154,abd44ced9b,,| 6 | `induction_type` | `InductionType` | KG_Wiki §4 — NA/turbo |
 C0083,docs/PRD_OBDLab.md,155,f91871492c,,| 7 | `confidence` | `VinConfidence` | NewArchProposal §3.3 — three-branch gate |
-C0084,docs/PRD_OBDLab.md,157,2723f4f59c,,### Vocabulary — 8 StrEnums (DLD §2)
-C0085,docs/PRD_OBDLab.md,162,9516e023a0,,"| `O2NormalizationMode` | NARROWBAND_VOLTAGE_TO_LAMBDA, WIDEBAND_PASSTHROUGH, WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA, O2_CHANNEL_FAULT |"
-C0086,docs/PRD_OBDLab.md,164,9190621ea8,,"| `TrimAnalyticsGate` | VALID, ENGINE_COLD, OPEN_LOOP, O2_FAULT_ACTIVE, CKP_CMP_FAULT_ACTIVE, CODES_RECENTLY_CLEARED, WOT_ACTIVE, DFCO_ACTIVE, SEMANTIC_ERROR |"
-C0087,docs/PRD_OBDLab.md,167,282fc001d4,NON_DOMAIN,"| `FuelSystemStatus` | CL, OL, OL_DRIVE, OL_FAULT (mirrored from DTC_VOCABULARY §8) |"
-C0088,docs/PRD_OBDLab.md,168,042f1cbd41,,"| `O2FailureMode` | NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE |"
-C0089,docs/PRD_OBDLab.md,170,5bb8325610,,### Physical sensor bounds — 12 fields (LLD §2)
-C0090,docs/PRD_OBDLab.md,174,26562f3a38,,| `engine_rpm` | 0 | 8000 | RPM | wiki: §3.1 |
-C0091,docs/PRD_OBDLab.md,175,716602ba93,,| `coolant_temp_c` | −40.0 | 140.0 | °C | wiki: §3.1 |
-C0092,docs/PRD_OBDLab.md,176,e89fc16f58,,| `calculated_engine_load_pct` | 0.0 | 100.0 | % | wiki: §3.1 |
-C0093,docs/PRD_OBDLab.md,177,551a36448c,,| `mass_airflow_gps` | 0.0 | 655.35 | g/s | wiki: §3.1 |
-C0094,docs/PRD_OBDLab.md,178,8705482de1,,| `manifold_vacuum_kpa` | 0.0 | 255.0 | kPa | wiki: §3.1 |
-C0095,docs/PRD_OBDLab.md,179,3dc160c5f3,,"| `shrtft1` | −100.0 | 99.22 | % | SAE J1979 PID 06 (ADR-0006 amendment, T-AUD-24a; amends T-W-6) |"
-C0096,docs/PRD_OBDLab.md,180,073b35f310,,"| `longft1` | −100.0 | 99.22 | % | SAE J1979 PID 07 (ADR-0006 amendment, T-AUD-24a; amends T-W-6) |"
-C0097,docs/PRD_OBDLab.md,181,4aac76eeb7,,"| `shrtft2` | −100.0 | 99.22 | % | only validated when `number_of_banks == 2` (ADR-0006 amendment, T-AUD-24a) |"
-C0098,docs/PRD_OBDLab.md,182,399eeef78b,,"| `longft2` | −100.0 | 99.22 | % | only validated when `number_of_banks == 2` (ADR-0006 amendment, T-AUD-24a) |"
-C0099,docs/PRD_OBDLab.md,183,727a37bf0e,,| `intake_air_temp_c` | −40.0 | 140.0 | °C | wiki: §3.1 |
-C0100,docs/PRD_OBDLab.md,184,7a69ae39af,,| `throttle_pos_pct` | 0.0 | 100.0 | % | wiki: §3.1 |
-C0101,docs/PRD_OBDLab.md,185,fb472a4b5f,,| `control_module_voltage_v` | 0.0 | 18.0 | V | wiki: §3.1 / ecu-diagnosis/09 |
-C0102,docs/PRD_OBDLab.md,187,934fa52c15,,"**Rail-value rationale (ADR-0006 amendment, T-AUD-24a; amends T-W-6):** trim bounds follow SAE J1979 PIDs `06`–`09` (`(A-128)*100/128 = [−100.0, 99.22] %`) because a railed trim reads at those limits and is itself a *sensor-fault signal* consumed by COMLab trim-evidence scoring; see `ADR_OBDLab.md` ADR-0006 Amendment (T-AUD-24a)."
-C0103,docs/PRD_OBDLab.md,189,434d0f9974,NON_DOMAIN,### Physical constants (LLD §1)
-C0104,docs/PRD_OBDLab.md,193,8bacddca24,,| MM_AIR | 28.97 | g/mol | §10.1 — molar mass dry air |
-C0105,docs/PRD_OBDLab.md,194,f2568c9dc9,,| R_GAS | 8.314 | J/(mol·K) | §10.1 — universal gas constant |
-C0106,docs/PRD_OBDLab.md,195,4ebb734dd2,,| K_OFFSET | 273.15 | — | §10.1 — °C → K offset |
-C0107,docs/PRD_OBDLab.md,196,679e9c05d7,,| R (MAF linearity) | 0.287 | kJ/(kg·K) | research/chunks/pids-protocol/05 — specific gas constant air |
-C0108,docs/PRD_OBDLab.md,197,960f3e6950,,| CONSTANT_120 | 120.0 | — | research/chunks/pids-protocol/05 — 4-stroke/60s factor |
-C0109,docs/PRD_OBDLab.md,203,c1deaf7ee1,,| `physical_sensor_bounds.json` is the single source of truth for PID bounds (12 fields) | `test_sensor_bounds.py` drift guard vs `OBDLab_KG_Wiki.md §3.1` |
-C0110,docs/PRD_OBDLab.md,205,09b48df809,,| `O2_CHANNEL_FAULT` is a formal 4th member of `O2NormalizationMode` (sentinel for out-of-range O2 input) | Guarded by `test_vocabulary.py` enum-vs-wiki drift check |
-C0111,docs/PRD_OBDLab.md,206,f54454865b,,| `O2FailureMode` carries exactly 4 values (NO_FAULT/STUCK_LEAN/STUCK_RICH/WIDEBAND_OFFSET_CANDIDATE); no pruned v1 member (SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT) survives | `test_vocabulary.py` codebase scan |
-C0112,docs/PRD_OBDLab.md,207,c2d0e76b9d,,"| Cold engine defaults (`lambda=None`, `trim_delta=0.0`) are COMLab-acceptable (T-AUD-17) | COMLab must treat `analytics_frozen=True` as a signal to skip trim analysis |"
-C0113,docs/PRD_OBDLab.md,208,52ac152b1e,,| OBD-rail trim bounds (−100 … +99.22 %) capture sensor-fault signalling that narrower nominal bounds would discard | COMLab trim-evidence scoring consumes railed-trim signal |
-C0114,docs/PRD_OBDLab.md,209,dcc5bcb435,,"| `WIDEBAND_OFFSET_CANDIDATE` is a proposal flag, never a verdict | COMLab `T-COMV2-O2OFFSET-1` (Stage 4) is the named consumer |"
-C0115,docs/PRD_OBDLab.md,213,382c4253a7,,## Section 8 — Release
-C0116,docs/PRD_OBDLab.md,215,28e7ab2db7,NON_DOMAIN,### v2 Scope
-C0117,docs/PRD_OBDLab.md,217,4ff137ac48,,"All P0 features above. The v2 rework (T-OBDV2-0 through T-OBDV2-11) revived OBDLab as a pure emitter, expanded the payload from 21 to 31 fields, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, added FuelSystemStatus tracking, widened trim bounds to the OBD rail, removed Physics Gate 3, added MAF linearity monitoring, and established the guarded-emitters pattern for forward-registered COMLab consumers (HLD §7)."
-C0118,docs/PRD_OBDLab.md,219,d3b50b99ca,,### Explicitly Deferred (v3 / COMLab Stage 4)
-C0119,docs/PRD_OBDLab.md,221,a02d7d0180,,"- `dna_view=None` fallback displacement for VE (currently returns `VEValidity.UNKNOWN`, `ve_pct=0.0`)."
-C0120,docs/PRD_OBDLab.md,222,d84b69d4a4,,- Descriptive names for regression fixtures (currently `case_01`–`case_06`).
-C0121,docs/PRD_OBDLab.md,224,e1ea693ea0,,- PID 0x44 `commanded_equivalence_ratio` λ-range bound (currently numeric check only; FU-ECU-2).
-C0122,docs/PRD_OBDLab.md,228,443e38e327,,1. KR1–KR6 all pass in CI.
-C0123,docs/PRD_OBDLab.md,229,e5c4e966fe,,2. All regression fixtures produce structurally valid `OBDLivePayload` (31 fields).
-C0124,docs/PRD_OBDLab.md,230,243b5e2771,NON_DOMAIN,3. `HIGH_IDLE_LOAD` scan finds zero occurrences in `obdlab/`.
-C0125,docs/PRD_OBDLab.md,231,cf3f594183,,4. `O2FailureMode` scan finds zero occurrences of SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT in `obdlab/`.
-C0126,docs/PRD_OBDLab.md,232,5ad75746cd,NON_DOMAIN,5. No cross-lab Python imports (import-isolation audit).
-C0127,docs/PRD_OBDLab.md,233,2986c61a66,,6. `physical_sensor_bounds.json` 12-field drift guard passes.
-C0128,docs/PRD_OBDLab.md,234,d40c86f3b3,,7. Every payload field has a named consumer (live or forward-registered S4) per HLD §7.
+C0084,docs/PRD_OBDLab.md,159,2723f4f59c,,### Vocabulary — 8 StrEnums (DLD §2)
+C0085,docs/PRD_OBDLab.md,164,9516e023a0,,"| `O2NormalizationMode` | NARROWBAND_VOLTAGE_TO_LAMBDA, WIDEBAND_PASSTHROUGH, WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA, O2_CHANNEL_FAULT |"
+C0086,docs/PRD_OBDLab.md,166,9190621ea8,,"| `TrimAnalyticsGate` | VALID, ENGINE_COLD, OPEN_LOOP, O2_FAULT_ACTIVE, CKP_CMP_FAULT_ACTIVE, CODES_RECENTLY_CLEARED, WOT_ACTIVE, DFCO_ACTIVE, SEMANTIC_ERROR |"
+C0087,docs/PRD_OBDLab.md,169,282fc001d4,NON_DOMAIN,"| `FuelSystemStatus` | CL, OL, OL_DRIVE, OL_FAULT (mirrored from DTC_VOCABULARY §8) |"
+C0088,docs/PRD_OBDLab.md,170,042f1cbd41,,"| `O2FailureMode` | NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE |"
+C0089,docs/PRD_OBDLab.md,172,5bb8325610,,### Physical sensor bounds — 12 fields (LLD §2)
+C0090,docs/PRD_OBDLab.md,176,26562f3a38,,| `engine_rpm` | 0 | 8000 | RPM | wiki: §3.1 |
+C0091,docs/PRD_OBDLab.md,177,716602ba93,,| `coolant_temp_c` | −40.0 | 140.0 | °C | wiki: §3.1 |
+C0092,docs/PRD_OBDLab.md,178,e89fc16f58,,| `calculated_engine_load_pct` | 0.0 | 100.0 | % | wiki: §3.1 |
+C0093,docs/PRD_OBDLab.md,179,551a36448c,,| `mass_airflow_gps` | 0.0 | 655.35 | g/s | wiki: §3.1 |
+C0094,docs/PRD_OBDLab.md,180,8705482de1,,| `manifold_vacuum_kpa` | 0.0 | 255.0 | kPa | wiki: §3.1 |
+C0095,docs/PRD_OBDLab.md,181,3dc160c5f3,,"| `shrtft1` | −100.0 | 99.22 | % | SAE J1979 PID 06 (ADR-0006 amendment, T-AUD-24a; amends T-W-6) |"
+C0096,docs/PRD_OBDLab.md,182,073b35f310,,"| `longft1` | −100.0 | 99.22 | % | SAE J1979 PID 07 (ADR-0006 amendment, T-AUD-24a; amends T-W-6) |"
+C0097,docs/PRD_OBDLab.md,183,4aac76eeb7,,"| `shrtft2` | −100.0 | 99.22 | % | only validated when `number_of_banks == 2` (ADR-0006 amendment, T-AUD-24a) |"
+C0098,docs/PRD_OBDLab.md,184,399eeef78b,,"| `longft2` | −100.0 | 99.22 | % | only validated when `number_of_banks == 2` (ADR-0006 amendment, T-AUD-24a) |"
+C0099,docs/PRD_OBDLab.md,185,727a37bf0e,,| `intake_air_temp_c` | −40.0 | 140.0 | °C | wiki: §3.1 |
+C0100,docs/PRD_OBDLab.md,186,7a69ae39af,,| `throttle_pos_pct` | 0.0 | 100.0 | % | wiki: §3.1 |
+C0101,docs/PRD_OBDLab.md,187,fb472a4b5f,,| `control_module_voltage_v` | 0.0 | 18.0 | V | wiki: §3.1 / ecu-diagnosis/09 |
+C0102,docs/PRD_OBDLab.md,189,934fa52c15,,"**Rail-value rationale (ADR-0006 amendment, T-AUD-24a; amends T-W-6):** trim bounds follow SAE J1979 PIDs `06`–`09` (`(A-128)*100/128 = [−100.0, 99.22] %`) because a railed trim reads at those limits and is itself a *sensor-fault signal* consumed by COMLab trim-evidence scoring; see `ADR_OBDLab.md` ADR-0006 Amendment (T-AUD-24a)."
+C0103,docs/PRD_OBDLab.md,191,434d0f9974,NON_DOMAIN,### Physical constants (LLD §1)
+C0104,docs/PRD_OBDLab.md,195,8bacddca24,,| MM_AIR | 28.97 | g/mol | §10.1 — molar mass dry air |
+C0105,docs/PRD_OBDLab.md,196,f2568c9dc9,,| R_GAS | 8.314 | J/(mol·K) | §10.1 — universal gas constant |
+C0106,docs/PRD_OBDLab.md,197,4ebb734dd2,,| K_OFFSET | 273.15 | — | §10.1 — °C → K offset |
+C0107,docs/PRD_OBDLab.md,198,679e9c05d7,,| R (MAF linearity) | 0.287 | kJ/(kg·K) | research/chunks/pids-protocol/05 — specific gas constant air |
+C0108,docs/PRD_OBDLab.md,199,960f3e6950,,| CONSTANT_120 | 120.0 | — | research/chunks/pids-protocol/05 — 4-stroke/60s factor |
+C0109,docs/PRD_OBDLab.md,205,c1deaf7ee1,,| `physical_sensor_bounds.json` is the single source of truth for PID bounds (12 fields) | `test_sensor_bounds.py` drift guard vs `OBDLab_KG_Wiki.md §3.1` |
+C0110,docs/PRD_OBDLab.md,207,09b48df809,,| `O2_CHANNEL_FAULT` is a formal 4th member of `O2NormalizationMode` (sentinel for out-of-range O2 input) | Guarded by `test_vocabulary.py` enum-vs-wiki drift check |
+C0111,docs/PRD_OBDLab.md,208,f54454865b,,| `O2FailureMode` carries exactly 4 values (NO_FAULT/STUCK_LEAN/STUCK_RICH/WIDEBAND_OFFSET_CANDIDATE); no pruned v1 member (SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT) survives | `test_vocabulary.py` codebase scan |
+C0112,docs/PRD_OBDLab.md,209,c2d0e76b9d,,"| Cold engine defaults (`lambda=None`, `trim_delta=0.0`) are COMLab-acceptable (T-AUD-17) | COMLab must treat `analytics_frozen=True` as a signal to skip trim analysis |"
+C0113,docs/PRD_OBDLab.md,210,52ac152b1e,,| OBD-rail trim bounds (−100 … +99.22 %) capture sensor-fault signalling that narrower nominal bounds would discard | COMLab trim-evidence scoring consumes railed-trim signal |
+C0114,docs/PRD_OBDLab.md,211,dcc5bcb435,,"| `WIDEBAND_OFFSET_CANDIDATE` is a proposal flag, never a verdict | COMLab `T-COMV2-O2OFFSET-1` (Stage 4) is the named consumer |"
+C0115,docs/PRD_OBDLab.md,215,382c4253a7,,## Section 8 — Release
+C0116,docs/PRD_OBDLab.md,217,28e7ab2db7,NON_DOMAIN,### v2 Scope
+C0117,docs/PRD_OBDLab.md,219,4ff137ac48,,"All P0 features above. The v2 rework (T-OBDV2-0 through T-OBDV2-11) revived OBDLab as a pure emitter, expanded the payload from 21 to 31 fields, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, added FuelSystemStatus tracking, widened trim bounds to the OBD rail, removed Physics Gate 3, added MAF linearity monitoring, and established the guarded-emitters pattern for forward-registered COMLab consumers (HLD §7)."
+C0118,docs/PRD_OBDLab.md,221,d3b50b99ca,,### Explicitly Deferred (v3 / COMLab Stage 4)
+C0119,docs/PRD_OBDLab.md,223,a02d7d0180,,"- `dna_view=None` fallback displacement for VE (currently returns `VEValidity.UNKNOWN`, `ve_pct=0.0`)."
+C0120,docs/PRD_OBDLab.md,224,d84b69d4a4,,- Descriptive names for regression fixtures (currently `case_01`–`case_06`).
+C0121,docs/PRD_OBDLab.md,226,e1ea693ea0,,- PID 0x44 `commanded_equivalence_ratio` λ-range bound (currently numeric check only; FU-ECU-2).
+C0122,docs/PRD_OBDLab.md,230,443e38e327,,1. KR1–KR6 all pass in CI.
+C0123,docs/PRD_OBDLab.md,231,e5c4e966fe,,2. All regression fixtures produce structurally valid `OBDLivePayload` (31 fields).
+C0124,docs/PRD_OBDLab.md,232,243b5e2771,NON_DOMAIN,3. `HIGH_IDLE_LOAD` scan finds zero occurrences in `obdlab/`.
+C0125,docs/PRD_OBDLab.md,233,cf3f594183,,4. `O2FailureMode` scan finds zero occurrences of SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT in `obdlab/`.
+C0126,docs/PRD_OBDLab.md,234,5ad75746cd,NON_DOMAIN,5. No cross-lab Python imports (import-isolation audit).
+C0127,docs/PRD_OBDLab.md,235,2986c61a66,,6. `physical_sensor_bounds.json` 12-field drift guard passes.
+C0128,docs/PRD_OBDLab.md,236,d40c86f3b3,,7. Every payload field has a named consumer (live or forward-registered S4) per HLD §7.
 C0129,docs/HLD_OBDLab.md,14,65586c2503,NON_DOMAIN,# HLD — OBDLab (v2)
 C0130,docs/HLD_OBDLab.md,16,2198d50452,NON_DOMAIN,**PRD Baseline:** PRD_OBDLab v1.0
 C0131,docs/HLD_OBDLab.md,17,8f762e7272,,**Version:** 2.0
@@ -421,102 +421,102 @@ C0419,docs/DLD_OBDLab.md,127,6c5794bf5a,NON_DOMAIN,"**Removed from v1.0:** `Euro
 C0420,docs/DLD_OBDLab.md,128,174987e7d8,,the `ObdEmissionsView` sub-model — all pruned (PURGE-2) for lack of a live
 C0421,docs/DLD_OBDLab.md,129,09a542bdba,NON_DOMAIN,consumer. They left the v1.0 view contract; the `ObdEmissionsView` class itself is still defined in
 C0422,docs/DLD_OBDLab.md,130,b9187cc6ca,NON_DOMAIN,"`schemas/dna_view.py` and exported, and nothing reads it (T-AUD-17)."
-C0423,docs/DLD_OBDLab.md,132,ef97d97194,,### `ObdLabDnaView` (7 fields)
+C0423,docs/DLD_OBDLab.md,132,1a775f73d7,,### `ObdLabDnaView` (9 fields)
 C0424,docs/DLD_OBDLab.md,140,19be9f6790,,| `upstream_o2_type` | `O2SensorType` | O2 normalisation path |
-C0425,docs/DLD_OBDLab.md,145,26c7b090f1,,"(static bounds only, `DUAL_MAF_MAP_CROSSCHECK` + `NARROWBAND_0_TO_1V` defaults)."
-C0426,docs/DLD_OBDLab.md,146,132015fcdd,,"**Removed from v1.0:** `cylinder_count` (ARCH-2), `emissions` + `resolved_horizon`"
-C0427,docs/DLD_OBDLab.md,147,b3cbb81b9c,,(PURGE-2).
-C0428,docs/DLD_OBDLab.md,151,afab77a853,,## 4. `schemas/payload.py` — `OBDLivePayload` (31 fields)
-C0429,docs/DLD_OBDLab.md,159,9c45ef9b73,,| 1 | `engine_warmed` | `bool` | | COMLab analytics-applicability context |
-C0430,docs/DLD_OBDLab.md,160,8880f85237,,| 2 | `rpm_state_bucket` | `RpmStateBucket` | | Fault routing context |
-C0431,docs/DLD_OBDLab.md,161,cecf4c4c4c,,"| 3 | `engine_rpm` | `int` | `[0, 8000]` | Context |"
-C0432,docs/DLD_OBDLab.md,162,41ae990c7d,,"| 4 | `coolant_temp_c` | `float` | `[-40, 140]` | Context |"
-C0433,docs/DLD_OBDLab.md,163,70f54a4d61,,"| 5 | `calculated_engine_load_pct` | `float` | `[0, 100]` | Context |"
-C0434,docs/DLD_OBDLab.md,164,86b4bc9ab6,,"| 6 | `mass_airflow_gps` | `float \| None` | `[0, 655.35]` | VE / MAF-linearity |"
-C0435,docs/DLD_OBDLab.md,165,fac4783a8e,,"| 7 | `manifold_vacuum_kpa` | `float \| None` | `[0, 255]` | VE / MAF-linearity |"
-C0436,docs/DLD_OBDLab.md,166,70e7df1570,,"| 8 | `shrtft1` | `float` | `[-100, 99.22]` | Trim analytics |"
-C0437,docs/DLD_OBDLab.md,167,4a8f10cc21,,"| 9 | `longft1` | `float` | `[-100, 99.22]` | Trim analytics |"
-C0438,docs/DLD_OBDLab.md,168,bdf959b24b,,"| 10 | `shrtft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |"
-C0439,docs/DLD_OBDLab.md,169,798c5a028c,,"| 11 | `longft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |"
-C0440,docs/DLD_OBDLab.md,170,574a5ab947,,| 12 | `total_trim_correction_delta` | `float` | `= shrtft1 + longft1` | delta_Healing |
-C0441,docs/DLD_OBDLab.md,171,bb324853ec,,| 13 | `total_trim_correction_delta_b2` | `float \| None` | `= shrtft2 + longft2` | delta_Healing bank 2 |
-C0442,docs/DLD_OBDLab.md,172,c36e14b31b,,| 14 | `per_bank_trim_delta` | `float \| None` | `= B1 − B2` | `T-COMV2-BANK-FUSE-1` (S4) |
-C0443,docs/DLD_OBDLab.md,173,76a7d1665e,,"| 15 | `normalized_obd_lambda` | `float \| None` | `[0.7, 1.3]`; `None` while frozen | Lambda delta vs GASLab |"
-C0444,docs/DLD_OBDLab.md,174,92ff03ab84,,| 16 | `lambda_perception_delta` | `float \| None` | `= λ − commanded_λ` | `T-COMV2-ECU-FUSE-1` (S4) |
-C0445,docs/DLD_OBDLab.md,175,2abde00bd5,,"| 17 | `ve_pct` | `float` | `[0.0, 200.0]` | `T-COMV2-VE-GATE-1` (S4) |"
-C0446,docs/DLD_OBDLab.md,176,24d4fd70e3,,| 18 | `ve_validity` | `VEValidity` | | `T-COMV2-VE-GATE-1` (S4) |
-C0447,docs/DLD_OBDLab.md,177,62198e1126,,| 19 | `trim_analytics_gate` | `TrimAnalyticsGate` | | COMLab confidence path |
-C0448,docs/DLD_OBDLab.md,178,134a5dc2b2,,| 20 | `maf_status` | `NodeMAFStatus` | | COMLab evidence weighting |
-C0449,docs/DLD_OBDLab.md,179,12a9173cca,,| 21 | `map_status` | `NodeMAPStatus` | | COMLab evidence weighting |
-C0450,docs/DLD_OBDLab.md,180,2a3227d127,,| 22 | `o2_failure_mode` | `O2FailureMode` | | `T-COMV2-O2OFFSET-1` (S4) |
-C0451,docs/DLD_OBDLab.md,181,2b7c9f5c0a,,| 23 | `fuel_system_status` | `FuelSystemStatus` | | live precond/semantic; `T-COMV2-FUELSYS-GATE-1` |
-C0452,docs/DLD_OBDLab.md,182,f55343ac67,,| 24 | `freeze_frame_pids` | `dict` | default `{}` | ferried from DTCLab |
-C0453,docs/DLD_OBDLab.md,183,5400a557ec,,"| 25 | `intake_air_temp_c` | `float` | `[-40, 140]` | live in `ve_engine`; `T-COMV2-ECU-HW-1` |"
-C0454,docs/DLD_OBDLab.md,184,8b4c7429c8,,"| 26 | `throttle_pos_pct` | `float` | `[0, 100]` | `T-COMV2-ECU-HW-1` (S4) |"
-C0455,docs/DLD_OBDLab.md,185,2f7aed5fcb,,"| 27 | `control_module_voltage_v` | `float` | `[0, 18]`, default `14.0` | `T-COMV2-VPWR-GATE-1` (S4) |"
-C0456,docs/DLD_OBDLab.md,186,c9d9ee78b1,,"| 28 | `per_cylinder_misfire_counts` | `dict[int, int] \| None` | cyl ≥ 1, count ≥ 0 | `T-COMV2-MISFIRE-LOC-1` (S4) |"
-C0457,docs/DLD_OBDLab.md,187,e1be8e4baa,,"| 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-100, 99.22]` | `T-COMV2-LTFT-CELL-1` (S4) |"
-C0458,docs/DLD_OBDLab.md,188,ea712f12fd,,| 30 | `w_theo` | `float \| None` | g/s | `T-COMV2-MAF-LIN-1` (S4) |
-C0459,docs/DLD_OBDLab.md,189,c983ceb15f,,| 31 | `sensor_error_delta` | `float \| None` | % | `T-COMV2-MAF-LIN-1` (S4) |
-C0460,docs/DLD_OBDLab.md,191,f421e92dfe,,"Translator fill defaults when the input is absent (T-AUD-17): `intake_air_temp_c` `25.0`, `throttle_pos_pct`, `calculated_engine_load_pct`, `shrtft1` and `longft1` `0.0`, `control_module_voltage_v` `14.0`."
-C0461,docs/DLD_OBDLab.md,193,51fcfe0475,,> **Removed from v1.0:** `o2_channel_fault` (the fault signal is now carried by
-C0462,docs/DLD_OBDLab.md,194,c8e4377913,,"> `o2_failure_mode` + `O2NormalizationMode.O2_CHANNEL_FAULT`). Fields 14, 16–18,"
-C0463,docs/DLD_OBDLab.md,195,9f2cb7df36,,"> 22, 25–31 are post-revive additions (T-OBDV2-* / FIX-*)."
-C0464,docs/DLD_OBDLab.md,199,39eccaaa13,NON_DOMAIN,## 5. `core/exceptions.py`
-C0465,docs/DLD_OBDLab.md,202,b0e828903a,,class ObdLabError(Exception): ...                       # unified root (FIX-5)
-C0466,docs/DLD_OBDLab.md,207,3d98da14c9,NON_DOMAIN,**Changed from v1.0:** the hierarchy was reparented from stdlib bases
-C0467,docs/DLD_OBDLab.md,213,3059fd88b2,NON_DOMAIN,## 6. `core/pid_ingestion_validator.py` — `PIDIngestionValidator`
-C0468,docs/DLD_OBDLab.md,220,af58f53743,NON_DOMAIN,"1. _apply_unit_conversions   _f→_c, _psi→_kpa, _inhg→_kpa, _lbmin→_gps"
-C0469,docs/DLD_OBDLab.md,222,daabe88464,,2. _validate_bounds          12 fields; bank-2 fields only when number_of_banks==2;
-C0470,docs/DLD_OBDLab.md,224,5a7b6aca74,,3. _check_dna_rpm            HIGH: engine_rpm > rated_rpm×1.05 → error;
-C0471,docs/DLD_OBDLab.md,226,9aec3151f4,,4. _enforce_bank2_contract   number_of_banks==1 AND (shrtft2 or longft2) not None → error
-C0472,docs/DLD_OBDLab.md,227,59ffe9ce6d,NON_DOMAIN,5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; default CL when absent
-C0473,docs/DLD_OBDLab.md,228,f3a1ff80c3,,"6. _validate_per_cylinder_misfire_counts dict[int≥1, int≥0] or None"
-C0474,docs/DLD_OBDLab.md,229,70155b8a89,,"7. _validate_ltft_cell_vector            dict[int≥0, float∈[-100, 99.22]] or None"
-C0475,docs/DLD_OBDLab.md,234,50d27bb0c7,NON_DOMAIN,## 7. `core/state_bucketing.py`
-C0476,docs/DLD_OBDLab.md,239,948441afa0,,"Operators: `LESS_THAN`, `BETWEEN`, `APPROXIMATELY` (`tolerance_pct`, default 10)."
-C0477,docs/DLD_OBDLab.md,241,34624d769b,NON_DOMAIN,`STRESS_IDLE` rule. Called **before** the semantic checker (F-O7).
-C0478,docs/DLD_OBDLab.md,245,bd10fcda52,NON_DOMAIN,## 8. `core/semantic_consistency_checker.py` — `SemanticConsistencyChecker`
-C0479,docs/DLD_OBDLab.md,252,4348a61cc0,,| Thermal | `ECT < 75` | override bucket → `COLD_OPEN_LOOP_INVALID`; `engine_warmed=False` |
-C0480,docs/DLD_OBDLab.md,253,43967a3062,,| Physics_Gate_1 | `VSS > 10 AND RPM < 400` | `SemanticConsistencyError` |
-C0481,docs/DLD_OBDLab.md,254,d45f944f74,,| Physics_Gate_2 | `ECT ≥ 80 AND fuel_status == OL` | `SemanticConsistencyError` |
-C0482,docs/DLD_OBDLab.md,255,6ec53eeda1,,"| Physics_Gate_4 | trim outside `[-100, 99.22]` | `SemanticConsistencyError` |"
-C0483,docs/DLD_OBDLab.md,256,34fc2317eb,,| Closed-loop | `ECT ≥ 75 AND fuel_status != CL` | `trim_analytics_suspect=True` (non-blocking) |
-C0484,docs/DLD_OBDLab.md,258,d427922643,,`gates_passed` lists the 3 physics gates that passed; the orchestrator derives
-C0485,docs/DLD_OBDLab.md,259,450b0c9fb8,,`semantic_gates_passed = (len(gates_passed) == 3)`. **Physics_Gate_3 (the NA VE
-C0486,docs/DLD_OBDLab.md,260,69c0fcb612,,ceiling) was removed (FIX-1 Option B)** — its intent is now carried by
-C0487,docs/DLD_OBDLab.md,265,930647814b,NON_DOMAIN,## 9. `core/ve_engine.py` — `VEEngine`
-C0488,docs/DLD_OBDLab.md,268,f439c51bcf,NON_DOMAIN,Branches on `air_metering_strategy` (see HLD §4). `_classify_validity` applies
-C0489,docs/DLD_OBDLab.md,269,89cdfa8b6f,NON_DOMAIN,three fault triggers (thresholds in LLD §7); single-sensor branches return
-C0490,docs/DLD_OBDLab.md,271,bceadffe5a,NON_DOMAIN,"emulation targets. Constants `MM_AIR`, `R_GAS`, `K_OFFSET` per LLD §1."
-C0491,docs/DLD_OBDLab.md,275,12e069b347,,## 10. `core/o2_normalizer.py` — `O2Normalizer`
-C0492,docs/DLD_OBDLab.md,277,d9815e2d80,,"`normalize(pids, dna_view) → (lambda, O2NormalizationMode, O2FailureMode)`."
-C0493,docs/DLD_OBDLab.md,278,bcfe6e4cff,,Branches on `upstream_o2_type` (see HLD §5). The wideband branch additionally
-C0494,docs/DLD_OBDLab.md,280,03c955911f,,and `|ratio − 1.0| > 0.05`. Reuses `ECT_WARM_THRESHOLD` and
-C0495,docs/DLD_OBDLab.md,285,59591f81f3,NON_DOMAIN,## 11. `core/trim_vector_aggregator.py` — `TrimVectorAggregator`
-C0496,docs/DLD_OBDLab.md,287,346352c806,,"`aggregate(sanitized_pids) → (bank1_tft, bank2_tft|None, per_bank_trim_delta|None)`."
-C0497,docs/DLD_OBDLab.md,290,655762fd73,,bank1 = shrtft1 + longft1                    (always; None → PIDValidationError)
-C0498,docs/DLD_OBDLab.md,291,56812c29b4,,"if number_of_banks != 2: return (bank1, None, None)"
-C0499,docs/DLD_OBDLab.md,292,753cb1d949,,shrtft2/longft2 None when banks==2 → PIDValidationError
-C0500,docs/DLD_OBDLab.md,293,2b58150a35,,bank2 = shrtft2 + longft2
-C0501,docs/DLD_OBDLab.md,294,c29596a44e,,per_bank_trim_delta = bank1 − bank2
-C0502,docs/DLD_OBDLab.md,297,98a78499c3,,Bank-2 contract and `per_bank_trim_delta` are the bank-asymmetry channel
-C0503,docs/DLD_OBDLab.md,298,8042ebcc52,NON_DOMAIN,(T-OBDV2-BANK-ASYM-1).
-C0504,docs/DLD_OBDLab.md,302,585171d3f8,NON_DOMAIN,## 12. `core/maf_linearity.py`
-C0505,docs/DLD_OBDLab.md,306,9f88c2950a,,theoretical airflow `(η·V·P·RPM)/(120·R·T_K)`.
-C0506,docs/DLD_OBDLab.md,312,f50ef2e031,,emit only once both bands are present (T-OBDV2-10 / FIX-3 — accumulator threads
-C0507,docs/DLD_OBDLab.md,317,9f672aab97,NON_DOMAIN,## 13. `core/analytics_preconditions.py` — `AnalyticsPreconditions`
-C0508,docs/DLD_OBDLab.md,319,bdbf485455,,"`evaluate(sanitized_pids, semantic_gates_passed) → TrimAnalyticsGate`. 8 gates,"
-C0509,docs/DLD_OBDLab.md,320,9d68934d0f,,"priority order (HLD §6). Constants: `O2_FAULT_DTCS` (32 codes, P0130–P0161),"
-C0510,docs/DLD_OBDLab.md,321,126bb47601,,"`CKP_CMP_FAULT_DTCS` ({P0335, P0340}), `ECT_WARM_THRESHOLD = 70`,"
-C0511,docs/DLD_OBDLab.md,322,d04608d552,,`WOT_THROTTLE_THRESHOLD = 90`. DTC checks are opaque set intersection — no regex.
-C0512,docs/DLD_OBDLab.md,326,75aa02f965,NON_DOMAIN,## 14. `core/sensor_signal_translator.py` — `SensorSignalTranslator`
-C0513,docs/DLD_OBDLab.md,329,4545e80996,,"→ OBDLivePayload`. Wires steps [1]–[7] (HLD §3), applies the thermal"
-C0514,docs/DLD_OBDLab.md,331,d08296f01a,,"`sensor_error_delta`), and assembles the 31-field payload. `LinearityAccumulator`"
-C0515,docs/DLD_OBDLab.md,336,d4545f6727,NON_DOMAIN,## 15. Test Coverage (current)
-C0516,docs/DLD_OBDLab.md,340,01c5b0257b,,"| Unit — per module | `test_payload`, `test_dna_view`, `test_vocabulary`, `test_sensor_bounds`, `test_pid_ingestion_validator`, `test_semantic_consistency_checker`, `test_state`*, `test_ve_engine`, `test_o2_normalizer`, `test_trim_vector_aggregator`, `test_maf_linearity`, `test_analytics_preconditions`, `test_sensor_signal_translator` |"
-C0517,docs/DLD_OBDLab.md,347,6785bfb356,,"Latest inner loop (T-KG-OBD-2-PREP): ruff + pyright clean, `pytest` 384 passed /"
-C0518,docs/DLD_OBDLab.md,348,1a9f523af6,,6 skipped.
+C0425,docs/DLD_OBDLab.md,147,26c7b090f1,,"(static bounds only, `DUAL_MAF_MAP_CROSSCHECK` + `NARROWBAND_0_TO_1V` defaults)."
+C0426,docs/DLD_OBDLab.md,148,132015fcdd,,"**Removed from v1.0:** `cylinder_count` (ARCH-2), `emissions` + `resolved_horizon`"
+C0427,docs/DLD_OBDLab.md,149,b3cbb81b9c,,(PURGE-2).
+C0428,docs/DLD_OBDLab.md,153,afab77a853,,## 4. `schemas/payload.py` — `OBDLivePayload` (31 fields)
+C0429,docs/DLD_OBDLab.md,161,9c45ef9b73,,| 1 | `engine_warmed` | `bool` | | COMLab analytics-applicability context |
+C0430,docs/DLD_OBDLab.md,162,8880f85237,,| 2 | `rpm_state_bucket` | `RpmStateBucket` | | Fault routing context |
+C0431,docs/DLD_OBDLab.md,163,cecf4c4c4c,,"| 3 | `engine_rpm` | `int` | `[0, 8000]` | Context |"
+C0432,docs/DLD_OBDLab.md,164,41ae990c7d,,"| 4 | `coolant_temp_c` | `float` | `[-40, 140]` | Context |"
+C0433,docs/DLD_OBDLab.md,165,70f54a4d61,,"| 5 | `calculated_engine_load_pct` | `float` | `[0, 100]` | Context |"
+C0434,docs/DLD_OBDLab.md,166,86b4bc9ab6,,"| 6 | `mass_airflow_gps` | `float \| None` | `[0, 655.35]` | VE / MAF-linearity |"
+C0435,docs/DLD_OBDLab.md,167,fac4783a8e,,"| 7 | `manifold_vacuum_kpa` | `float \| None` | `[0, 255]` | VE / MAF-linearity |"
+C0436,docs/DLD_OBDLab.md,168,70e7df1570,,"| 8 | `shrtft1` | `float` | `[-100, 99.22]` | Trim analytics |"
+C0437,docs/DLD_OBDLab.md,169,4a8f10cc21,,"| 9 | `longft1` | `float` | `[-100, 99.22]` | Trim analytics |"
+C0438,docs/DLD_OBDLab.md,170,bdf959b24b,,"| 10 | `shrtft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |"
+C0439,docs/DLD_OBDLab.md,171,798c5a028c,,"| 11 | `longft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |"
+C0440,docs/DLD_OBDLab.md,172,574a5ab947,,| 12 | `total_trim_correction_delta` | `float` | `= shrtft1 + longft1` | delta_Healing |
+C0441,docs/DLD_OBDLab.md,173,bb324853ec,,| 13 | `total_trim_correction_delta_b2` | `float \| None` | `= shrtft2 + longft2` | delta_Healing bank 2 |
+C0442,docs/DLD_OBDLab.md,174,c36e14b31b,,| 14 | `per_bank_trim_delta` | `float \| None` | `= B1 − B2` | `T-COMV2-BANK-FUSE-1` (S4) |
+C0443,docs/DLD_OBDLab.md,175,76a7d1665e,,"| 15 | `normalized_obd_lambda` | `float \| None` | `[0.7, 1.3]`; `None` while frozen | Lambda delta vs GASLab |"
+C0444,docs/DLD_OBDLab.md,176,92ff03ab84,,| 16 | `lambda_perception_delta` | `float \| None` | `= λ − commanded_λ` | `T-COMV2-ECU-FUSE-1` (S4) |
+C0445,docs/DLD_OBDLab.md,177,2abde00bd5,,"| 17 | `ve_pct` | `float` | `[0.0, 200.0]` | `T-COMV2-VE-GATE-1` (S4) |"
+C0446,docs/DLD_OBDLab.md,178,24d4fd70e3,,| 18 | `ve_validity` | `VEValidity` | | `T-COMV2-VE-GATE-1` (S4) |
+C0447,docs/DLD_OBDLab.md,179,62198e1126,,| 19 | `trim_analytics_gate` | `TrimAnalyticsGate` | | COMLab confidence path |
+C0448,docs/DLD_OBDLab.md,180,134a5dc2b2,,| 20 | `maf_status` | `NodeMAFStatus` | | COMLab evidence weighting |
+C0449,docs/DLD_OBDLab.md,181,12a9173cca,,| 21 | `map_status` | `NodeMAPStatus` | | COMLab evidence weighting |
+C0450,docs/DLD_OBDLab.md,182,2a3227d127,,| 22 | `o2_failure_mode` | `O2FailureMode` | | `T-COMV2-O2OFFSET-1` (S4) |
+C0451,docs/DLD_OBDLab.md,183,2b7c9f5c0a,,| 23 | `fuel_system_status` | `FuelSystemStatus` | | live precond/semantic; `T-COMV2-FUELSYS-GATE-1` |
+C0452,docs/DLD_OBDLab.md,184,f55343ac67,,| 24 | `freeze_frame_pids` | `dict` | default `{}` | ferried from DTCLab |
+C0453,docs/DLD_OBDLab.md,185,5400a557ec,,"| 25 | `intake_air_temp_c` | `float` | `[-40, 140]` | live in `ve_engine`; `T-COMV2-ECU-HW-1` |"
+C0454,docs/DLD_OBDLab.md,186,8b4c7429c8,,"| 26 | `throttle_pos_pct` | `float` | `[0, 100]` | `T-COMV2-ECU-HW-1` (S4) |"
+C0455,docs/DLD_OBDLab.md,187,2f7aed5fcb,,"| 27 | `control_module_voltage_v` | `float` | `[0, 18]`, default `14.0` | `T-COMV2-VPWR-GATE-1` (S4) |"
+C0456,docs/DLD_OBDLab.md,188,c9d9ee78b1,,"| 28 | `per_cylinder_misfire_counts` | `dict[int, int] \| None` | cyl ≥ 1, count ≥ 0 | `T-COMV2-MISFIRE-LOC-1` (S4) |"
+C0457,docs/DLD_OBDLab.md,189,e1be8e4baa,,"| 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-100, 99.22]` | `T-COMV2-LTFT-CELL-1` (S4) |"
+C0458,docs/DLD_OBDLab.md,190,ea712f12fd,,| 30 | `w_theo` | `float \| None` | g/s | `T-COMV2-MAF-LIN-1` (S4) |
+C0459,docs/DLD_OBDLab.md,191,c983ceb15f,,| 31 | `sensor_error_delta` | `float \| None` | % | `T-COMV2-MAF-LIN-1` (S4) |
+C0460,docs/DLD_OBDLab.md,193,f421e92dfe,,"Translator fill defaults when the input is absent (T-AUD-17): `intake_air_temp_c` `25.0`, `throttle_pos_pct`, `calculated_engine_load_pct`, `shrtft1` and `longft1` `0.0`, `control_module_voltage_v` `14.0`."
+C0461,docs/DLD_OBDLab.md,195,51fcfe0475,,> **Removed from v1.0:** `o2_channel_fault` (the fault signal is now carried by
+C0462,docs/DLD_OBDLab.md,196,c8e4377913,,"> `o2_failure_mode` + `O2NormalizationMode.O2_CHANNEL_FAULT`). Fields 14, 16–18,"
+C0463,docs/DLD_OBDLab.md,197,9f2cb7df36,,"> 22, 25–31 are post-revive additions (T-OBDV2-* / FIX-*)."
+C0464,docs/DLD_OBDLab.md,201,39eccaaa13,NON_DOMAIN,## 5. `core/exceptions.py`
+C0465,docs/DLD_OBDLab.md,204,b0e828903a,,class ObdLabError(Exception): ...                       # unified root (FIX-5)
+C0466,docs/DLD_OBDLab.md,209,3d98da14c9,NON_DOMAIN,**Changed from v1.0:** the hierarchy was reparented from stdlib bases
+C0467,docs/DLD_OBDLab.md,215,3059fd88b2,NON_DOMAIN,## 6. `core/pid_ingestion_validator.py` — `PIDIngestionValidator`
+C0468,docs/DLD_OBDLab.md,222,af58f53743,NON_DOMAIN,"1. _apply_unit_conversions   _f→_c, _psi→_kpa, _inhg→_kpa, _lbmin→_gps"
+C0469,docs/DLD_OBDLab.md,224,daabe88464,,2. _validate_bounds          12 fields; bank-2 fields only when number_of_banks==2;
+C0470,docs/DLD_OBDLab.md,226,5a7b6aca74,,3. _check_dna_rpm            HIGH: engine_rpm > rated_rpm×1.05 → error;
+C0471,docs/DLD_OBDLab.md,228,9aec3151f4,,4. _enforce_bank2_contract   number_of_banks==1 AND (shrtft2 or longft2) not None → error
+C0472,docs/DLD_OBDLab.md,229,59ffe9ce6d,NON_DOMAIN,5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; default CL when absent
+C0473,docs/DLD_OBDLab.md,230,f3a1ff80c3,,"6. _validate_per_cylinder_misfire_counts dict[int≥1, int≥0] or None"
+C0474,docs/DLD_OBDLab.md,231,70155b8a89,,"7. _validate_ltft_cell_vector            dict[int≥0, float∈[-100, 99.22]] or None"
+C0475,docs/DLD_OBDLab.md,236,50d27bb0c7,NON_DOMAIN,## 7. `core/state_bucketing.py`
+C0476,docs/DLD_OBDLab.md,241,948441afa0,,"Operators: `LESS_THAN`, `BETWEEN`, `APPROXIMATELY` (`tolerance_pct`, default 10)."
+C0477,docs/DLD_OBDLab.md,243,34624d769b,NON_DOMAIN,`STRESS_IDLE` rule. Called **before** the semantic checker (F-O7).
+C0478,docs/DLD_OBDLab.md,247,bd10fcda52,NON_DOMAIN,## 8. `core/semantic_consistency_checker.py` — `SemanticConsistencyChecker`
+C0479,docs/DLD_OBDLab.md,254,4348a61cc0,,| Thermal | `ECT < 75` | override bucket → `COLD_OPEN_LOOP_INVALID`; `engine_warmed=False` |
+C0480,docs/DLD_OBDLab.md,255,43967a3062,,| Physics_Gate_1 | `VSS > 10 AND RPM < 400` | `SemanticConsistencyError` |
+C0481,docs/DLD_OBDLab.md,256,d45f944f74,,| Physics_Gate_2 | `ECT ≥ 80 AND fuel_status == OL` | `SemanticConsistencyError` |
+C0482,docs/DLD_OBDLab.md,257,6ec53eeda1,,"| Physics_Gate_4 | trim outside `[-100, 99.22]` | `SemanticConsistencyError` |"
+C0483,docs/DLD_OBDLab.md,258,34fc2317eb,,| Closed-loop | `ECT ≥ 75 AND fuel_status != CL` | `trim_analytics_suspect=True` (non-blocking) |
+C0484,docs/DLD_OBDLab.md,260,d427922643,,`gates_passed` lists the 3 physics gates that passed; the orchestrator derives
+C0485,docs/DLD_OBDLab.md,261,450b0c9fb8,,`semantic_gates_passed = (len(gates_passed) == 3)`. **Physics_Gate_3 (the NA VE
+C0486,docs/DLD_OBDLab.md,262,69c0fcb612,,ceiling) was removed (FIX-1 Option B)** — its intent is now carried by
+C0487,docs/DLD_OBDLab.md,267,930647814b,NON_DOMAIN,## 9. `core/ve_engine.py` — `VEEngine`
+C0488,docs/DLD_OBDLab.md,270,f439c51bcf,NON_DOMAIN,Branches on `air_metering_strategy` (see HLD §4). `_classify_validity` applies
+C0489,docs/DLD_OBDLab.md,271,89cdfa8b6f,NON_DOMAIN,three fault triggers (thresholds in LLD §7); single-sensor branches return
+C0490,docs/DLD_OBDLab.md,273,bceadffe5a,NON_DOMAIN,"emulation targets. Constants `MM_AIR`, `R_GAS`, `K_OFFSET` per LLD §1."
+C0491,docs/DLD_OBDLab.md,277,12e069b347,,## 10. `core/o2_normalizer.py` — `O2Normalizer`
+C0492,docs/DLD_OBDLab.md,279,d9815e2d80,,"`normalize(pids, dna_view) → (lambda, O2NormalizationMode, O2FailureMode)`."
+C0493,docs/DLD_OBDLab.md,280,bcfe6e4cff,,Branches on `upstream_o2_type` (see HLD §5). The wideband branch additionally
+C0494,docs/DLD_OBDLab.md,282,03c955911f,,and `|ratio − 1.0| > 0.05`. Reuses `ECT_WARM_THRESHOLD` and
+C0495,docs/DLD_OBDLab.md,287,59591f81f3,NON_DOMAIN,## 11. `core/trim_vector_aggregator.py` — `TrimVectorAggregator`
+C0496,docs/DLD_OBDLab.md,289,346352c806,,"`aggregate(sanitized_pids) → (bank1_tft, bank2_tft|None, per_bank_trim_delta|None)`."
+C0497,docs/DLD_OBDLab.md,292,655762fd73,,bank1 = shrtft1 + longft1                    (always; None → PIDValidationError)
+C0498,docs/DLD_OBDLab.md,293,56812c29b4,,"if number_of_banks != 2: return (bank1, None, None)"
+C0499,docs/DLD_OBDLab.md,294,753cb1d949,,shrtft2/longft2 None when banks==2 → PIDValidationError
+C0500,docs/DLD_OBDLab.md,295,2b58150a35,,bank2 = shrtft2 + longft2
+C0501,docs/DLD_OBDLab.md,296,c29596a44e,,per_bank_trim_delta = bank1 − bank2
+C0502,docs/DLD_OBDLab.md,299,98a78499c3,,Bank-2 contract and `per_bank_trim_delta` are the bank-asymmetry channel
+C0503,docs/DLD_OBDLab.md,300,8042ebcc52,NON_DOMAIN,(T-OBDV2-BANK-ASYM-1).
+C0504,docs/DLD_OBDLab.md,304,585171d3f8,NON_DOMAIN,## 12. `core/maf_linearity.py`
+C0505,docs/DLD_OBDLab.md,308,9f88c2950a,,theoretical airflow `(η·V·P·RPM)/(120·R·T_K)`.
+C0506,docs/DLD_OBDLab.md,314,f50ef2e031,,emit only once both bands are present (T-OBDV2-10 / FIX-3 — accumulator threads
+C0507,docs/DLD_OBDLab.md,319,9f672aab97,NON_DOMAIN,## 13. `core/analytics_preconditions.py` — `AnalyticsPreconditions`
+C0508,docs/DLD_OBDLab.md,321,bdbf485455,,"`evaluate(sanitized_pids, semantic_gates_passed) → TrimAnalyticsGate`. 8 gates,"
+C0509,docs/DLD_OBDLab.md,322,9d68934d0f,,"priority order (HLD §6). Constants: `O2_FAULT_DTCS` (32 codes, P0130–P0161),"
+C0510,docs/DLD_OBDLab.md,323,126bb47601,,"`CKP_CMP_FAULT_DTCS` ({P0335, P0340}), `ECT_WARM_THRESHOLD = 70`,"
+C0511,docs/DLD_OBDLab.md,324,d04608d552,,`WOT_THROTTLE_THRESHOLD = 90`. DTC checks are opaque set intersection — no regex.
+C0512,docs/DLD_OBDLab.md,328,75aa02f965,NON_DOMAIN,## 14. `core/sensor_signal_translator.py` — `SensorSignalTranslator`
+C0513,docs/DLD_OBDLab.md,331,4545e80996,,"→ OBDLivePayload`. Wires steps [1]–[7] (HLD §3), applies the thermal"
+C0514,docs/DLD_OBDLab.md,333,d08296f01a,,"`sensor_error_delta`), and assembles the 31-field payload. `LinearityAccumulator`"
+C0515,docs/DLD_OBDLab.md,338,d4545f6727,NON_DOMAIN,## 15. Test Coverage (current)
+C0516,docs/DLD_OBDLab.md,342,01c5b0257b,,"| Unit — per module | `test_payload`, `test_dna_view`, `test_vocabulary`, `test_sensor_bounds`, `test_pid_ingestion_validator`, `test_semantic_consistency_checker`, `test_state`*, `test_ve_engine`, `test_o2_normalizer`, `test_trim_vector_aggregator`, `test_maf_linearity`, `test_analytics_preconditions`, `test_sensor_signal_translator` |"
+C0517,docs/DLD_OBDLab.md,349,6785bfb356,,"Latest inner loop (T-KG-OBD-2-PREP): ruff + pyright clean, `pytest` 384 passed /"
+C0518,docs/DLD_OBDLab.md,350,1a9f523af6,,6 skipped.
 C0519,docs/BDD_OBDLab.md,1,b95cf26985,NON_DOMAIN,# BDD — OBDLab (v2)
 C0520,docs/BDD_OBDLab.md,4,82fcff6fcd,NON_DOMAIN,**Reference:** HLD_OBDLab v2.0 / DLD_OBDLab v2.0 / LLD_OBDLab v2.0
 C0521,docs/BDD_OBDLab.md,5,44f993fb07,NON_DOMAIN,**Date:** 2026-06-10

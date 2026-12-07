@@ -20,7 +20,7 @@ source: "labs/obdlab/docs/PRD_OBDLab.md"
 
 ## Section 1 — Summary
 
-OBDLab is the **electronic-perception channel** of the 4D petrol diagnostic pipeline (the L5 live-PID layer). It accepts a raw dict of OBD-II PIDs plus a typed vehicle DNA view (`ObdLabDnaView`, 7 fields), runs a 7-step pipeline (PID ingestion → RPM bucketing → semantic consistency → VE computation → O2 normalisation → trim aggregation → analytics gating), and emits a 31-field `OBDLivePayload` that represents the **ECU's perception** of engine state. COMLab compares this perception against GASLab's chemistry ground truth.
+OBDLab is the **electronic-perception channel** of the 4D petrol diagnostic pipeline (the L5 live-PID layer). It accepts a raw dict of OBD-II PIDs plus a typed vehicle DNA view (`ObdLabDnaView`, 9 fields), runs a 7-step pipeline (PID ingestion → RPM bucketing → semantic consistency → VE computation → O2 normalisation → trim aggregation → analytics gating), and emits a 31-field `OBDLivePayload` that represents the **ECU's perception** of engine state. COMLab compares this perception against GASLab's chemistry ground truth.
 
 The v2 rework (T-OBDV2-0 through T-OBDV2-11, 2026-06-08–10) revived OBDLab as a **pure emitter** after determining the >95% NO_FAULT result that prompted the quarantine review was a PID-less-corpus artefact, not a code defect. OBDLab emits its own channels — trims, normalised lambda, VE, perception deltas, sensor provenance — and does **not** produce fault-family verdicts. That cross-referencing and final root-cause verdict is COMLab's job (see `HLD_OBDLab.md` §1, §7).
 
@@ -142,7 +142,7 @@ Truth-vs-Perception framing unchanged: the ECU is **perception**; GASLab Brettsc
 | 30 | `w_theo` | `float\|None` | — | research/chunks/pids-protocol/05 — speed-density theoretical airflow (g/s) |
 | 31 | `sensor_error_delta` | `float\|None` | — | research/chunks/pids-protocol/05 — two-point non-linearity delta (%) |
 
-### DNA view fields (7)
+### DNA view fields (9)
 
 | # | Field | Type | wiki citation |
 |---|-------|------|---------------|
@@ -153,6 +153,8 @@ Truth-vs-Perception framing unchanged: the ECU is **perception**; GASLab Brettsc
 | 5 | `upstream_o2_type` | `O2SensorType` | KG_Wiki §11 — O2 normalisation switch |
 | 6 | `induction_type` | `InductionType` | KG_Wiki §4 — NA/turbo |
 | 7 | `confidence` | `VinConfidence` | NewArchProposal §3.3 — three-branch gate |
+| 8 | `idle_rpm_low` | `int\|None` | VINLab curb idle (OPSI V10) |
+| 9 | `idle_rpm_high` | `int\|None` | VINLab high idle (OPSI V11) |
 
 ### Vocabulary — 8 StrEnums (DLD §2)
 

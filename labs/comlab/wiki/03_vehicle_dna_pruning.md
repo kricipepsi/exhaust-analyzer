@@ -57,15 +57,15 @@ evaluation from depending on the whole DNA blob.
 ```
 VehicleDNA (full)
    ├─► GasLabDnaView   (15 fields) → fuel-chemistry context
-   ├─► ObdLabDnaView   (10 fields) → trim & sensor context
+   ├─► ObdLabDnaView   (9 fields) → trim & sensor context
    └─► DtcLabDnaView   (11 fields) → routing & code context
 ```
 
 - **GasLabDnaView** — displacement, cylinder count, banks, euro category, fuel delivery,
   induction, upstream O₂ type, secondary-air, catalyst, EGR, target λ (v1.1.2), CO idle limits,
   confidence, resolved horizon.
-- **ObdLabDnaView** — displacement, cylinder count, rated RPM, `stress_idle_rpm_target`, air
-  metering strategy, upstream O₂ type, induction, EGR, resolved horizon, confidence.
+- **ObdLabDnaView** — displacement, rated RPM, `idle_rpm_low`, `idle_rpm_high`, `stress_idle_rpm_target`, air
+  metering strategy, upstream O₂ type, induction, confidence.
 - **DtcLabDnaView** — make, model, model year, euro category, air metering strategy, resolved
   horizon, particulate filter, catalyst, EGR, secondary-air, confidence.
 

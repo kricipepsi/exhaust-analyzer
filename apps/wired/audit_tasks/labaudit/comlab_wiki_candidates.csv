@@ -237,7 +237,7 @@ C0236,wiki/03_vehicle_dna_pruning.md,42,ce73caa68d,NON_DOMAIN,source: labs/comla
 C0237,wiki/03_vehicle_dna_pruning.md,49,70a1578225,NON_DOMAIN,"never modifies it and never re-derives the horizon from the VIN string** (forbidden, HLD §3)."
 C0238,wiki/03_vehicle_dna_pruning.md,53,dbd4d3b7e2,,"At Stage-A step 6, COMLab projects the full `VehicleDNA` into three slim, read-only views — each"
 C0239,wiki/03_vehicle_dna_pruning.md,59,e521c7ee08,,├─► GasLabDnaView   (15 fields) → fuel-chemistry context
-C0240,wiki/03_vehicle_dna_pruning.md,60,2893d3397d,,├─► ObdLabDnaView   (10 fields) → trim & sensor context
+C0240,wiki/03_vehicle_dna_pruning.md,60,e33fe812e1,,├─► ObdLabDnaView   (9 fields) → trim & sensor context
 C0241,wiki/03_vehicle_dna_pruning.md,61,e64e4643fb,,└─► DtcLabDnaView   (11 fields) → routing & code context
 C0242,wiki/03_vehicle_dna_pruning.md,65,aebc16c109,NON_DOMAIN,"induction, upstream O₂ type, secondary-air, catalyst, EGR, target λ (v1.1.2), CO idle limits,"
 C0243,wiki/03_vehicle_dna_pruning.md,75,bfbc378dee,,pruned in Stage-B Pass 2 **before** any operator scoring. This is pure candidate elimination —
