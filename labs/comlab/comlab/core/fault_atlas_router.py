@@ -14,7 +14,7 @@ import logging
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Literal, TypedDict, cast
+from typing import Any, Literal, TypedDict, cast
 
 import yaml
 
@@ -27,12 +27,8 @@ from comlab.core.perception_contradiction import CompensatedRichResult
 from comlab.schemas.ingestion import OrchestratorInboundRequest
 from comlab.schemas.kg import KGNode
 from comlab.schemas.response import (
-    DiagnosticVerdict,
     DifferentialSiblingOut,
-    ExecutionMeta,
-    FaultEnrichment,
     FaultFamilyLit,
-    LabRoutingDirectiveOut,
     OrchestratorFinalUIOutput,
     PerformanceAnalytics,
 )
@@ -41,16 +37,12 @@ from comlab.schemas.vocabulary import (
     DTCRoutingTag,
     FuelSystemStatus,
     Horizon,
-    LabRoutingDirectiveReason,
     Mode06MonitorState,
     O2FailureMode,
     VEValidity,
 )
 
 from comlab.observability._tracer import get_tracer
-
-if TYPE_CHECKING:
-    from comlab.schemas.ingestion import UserInputEchoAudit
 
 logger = logging.getLogger(__name__)
 
@@ -607,7 +599,6 @@ class FaultAtlasRouter:
         registry_path: str | Path,
         kg: FaultAtlasKG,  # lld: §6.4 — injected KG resolver
         analytics: PowerLossAnalytics,  # lld: §6.4 — injected Stage D
-        use_v2_registry: bool = True,  # consumer: router v1/v2 path gate (:742)
         enable_delta: bool = False,  # consumer: Phase 5 delta rank input (T-COMV2-DELTA-1D)
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
         enable_bank_fuse: bool = False,  # consumer: Phase 5 bank-asymmetry evidence
@@ -636,7 +627,6 @@ class FaultAtlasRouter:
         self._load_prior_table()
         self._load_discriminator_table()
         self._load_taxonomy_backbone()
-        self._use_v2_registry: bool = use_v2_registry
         self._enable_delta: bool = enable_delta
         self._enable_delta_v2: bool = enable_delta_v2
         self._enable_bank_fuse: bool = enable_bank_fuse
@@ -1961,456 +1951,237 @@ class FaultAtlasRouter:
     # ------------------------------------------------------------------
 
     def route(self, sanitized: dict[str, Any]) -> OrchestratorFinalUIOutput:
-        """End-to-end Stage B → E entry point (lld: §6.4).
+        """Stage B → E entry point: delegate to the v2 registry shim (lld: §6.4)."""
+        from comlab.analytics.delta_engine import DeltaEngine
+        from registry.integration_shim import (
+            NON_STARTER_NO_RULE_CODE as _V2_NS_NO_RULE,
+            render_ranked_rule as _v2_render_ranked_rule,
+            route_case_with_diagnostics as _v2_route_case_with_diagnostics,
+        )
 
-        1. execute_triage_loop → winner + runner-ups
-        2. KG resolve → FaultEnrichment
-        3. Analytics compute → PerformanceAnalytics
-        4. Catalyst-damage override
-        5. Assemble OrchestratorFinalUIOutput
-        """
-        # REG-V2-INTEGRATE: v2 path — delegate to the registry shim.
-        # Lazy import keeps the v1 default path free of any registry
-        # dependency. The shim returns a plain dict; we reconstruct
-        # ``OrchestratorFinalUIOutput`` here to preserve the COMLab API
-        # while keeping the registry's COMLab-import firewall intact.
-        if self._use_v2_registry:
-            from comlab.analytics.delta_engine import DeltaEngine
-            from registry.integration_shim import (
-                NON_STARTER_NO_RULE_CODE as _V2_NS_NO_RULE,
-                render_ranked_rule as _v2_render_ranked_rule,
-                route_case_with_diagnostics as _v2_route_case_with_diagnostics,
+        v2_output, diagnostics = _v2_route_case_with_diagnostics(sanitized)
+        scored_rules = diagnostics.get("scored_rules", [])
+        pruned_rules = diagnostics.get("pruned_rules", [])
+        # Symptom dna may arrive via OrchestratorInboundRequest or raw dict
+        _req = sanitized.get("request")
+        _symptom_dna: dict = (
+            _req.symptom_dna
+            if _req is not None and hasattr(_req, "symptom_dna")
+            else sanitized.get("symptom_dna", {})
+        )
+        # FT-3: replay the shim's pre-scoring prune attributions as a
+        # phase.prune span, mirroring the v1 rule_pruned event contract so
+        # 4DLabWired/_jaeger/analyse_failure_modes.py:_prune_event_buckets
+        # (and extract_blueprint.py:_rule_pruned_events) can bucket the
+        # REG-V2 pruned cases. Telemetry only — no verdict effect.
+        with get_tracer(__name__).start_as_current_span("phase.prune") as prune_span:
+            prune_span.set_attribute(
+                "router.candidates_in", len(scored_rules) + len(pruned_rules)
             )
-
-            v2_output, diagnostics = _v2_route_case_with_diagnostics(sanitized)
-            scored_rules = diagnostics.get("scored_rules", [])
-            pruned_rules = diagnostics.get("pruned_rules", [])
-            # Symptom dna may arrive via OrchestratorInboundRequest or raw dict
-            _req = sanitized.get("request")
-            _symptom_dna: dict = (
-                _req.symptom_dna
-                if _req is not None and hasattr(_req, "symptom_dna")
-                else sanitized.get("symptom_dna", {})
-            )
-            # FT-3: replay the shim's pre-scoring prune attributions as a
-            # phase.prune span, mirroring the v1 rule_pruned event contract so
-            # 4DLabWired/_jaeger/analyse_failure_modes.py:_prune_event_buckets
-            # (and extract_blueprint.py:_rule_pruned_events) can bucket the
-            # REG-V2 pruned cases. Telemetry only — no verdict effect.
-            with get_tracer(__name__).start_as_current_span("phase.prune") as prune_span:
-                prune_span.set_attribute(
-                    "router.candidates_in", len(scored_rules) + len(pruned_rules)
-                )
-                prune_span.set_attribute("router.candidates_out", len(scored_rules))
-                for pruned in pruned_rules:
-                    prune_span.add_event("rule_pruned", {
-                        "rule_id": str(pruned.get("rule_id", "")),
-                        "prune_reason": str(pruned.get("prune_reason", "")),
-                        "failed_gating_key": str(pruned.get("failed_gating_key", "")),
-                    })
-            with get_tracer(__name__).start_as_current_span("phase.rank") as rank_span:
-                rank_span.set_attribute("router.candidates_in", len(scored_rules))
-                for rule in scored_rules:
-                    rank_span.add_event("rule_scored", {
-                        "rule_id": str(rule.get("rule_id", "")),
-                        "score": float(rule.get("score", 0.0)),
-                    })
-                winner_rule_id = str(diagnostics.get("winner_rule_id", "__NONE__"))
-                winner_score = (
-                    float(scored_rules[0].get("score", 0.0))
-                    if scored_rules and winner_rule_id != "__NONE__"
-                    else 0.0
-                )
-                rank_span.set_attribute("router.threshold_miss", False)
-                rank_span.set_attribute("router.winner_id", winner_rule_id)
-                rank_span.set_attribute("router.winner_score", winner_score)
-                rank_span.set_attribute(
-                    "router.candidates_out", 0 if winner_rule_id == "__NONE__" else 1
-                )
-                if rank_span.is_recording():
-                    _set_expected_rule_attrs(rank_span, scored_rules)
-
-            # Symptom prior (T-FX-DNA-3) — v2 path: apply bounded additive
-            # prior to scored rules and adjust winner confidence_score.
-            csv_symptom_v2 = _symptom_dna.get("_csv_primary_symptom", "")
-            if csv_symptom_v2 and csv_symptom_v2 in self._prior_table:
-                target_family = self._prior_table[csv_symptom_v2]["family"]
-                # Calculate applied weight with load_state modifier if enable_ctxmod is True
-                weight = self._prior_weight
-                if self._enable_ctxmod:
-                    # wiki: 10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR line64 (CTXMOD consumes load_state as context modifier, caps at 65 % trust) + config/proposals/entries.yaml COMLab-B (max_symptom_prior_weight 0.65)
-                    load_state = _symptom_dna.get("environmental_conditions", {}).get("load_state")
-                    if load_state:
-                        symptom_info = self._prior_table[csv_symptom_v2]
-                        multiplier = 1.0
-                        if isinstance(symptom_info, dict) and "modifiers" in symptom_info:
-                            multiplier = float(symptom_info["modifiers"].get(load_state, 1.0))
-                        weight *= multiplier
-                logger.warning(
-                    "symptom_prior v2: applying prior to %s family (weight=%.2f, "
-                    "symptom=%s, candidates=%d)",
-                    target_family,
-                    weight,
-                    csv_symptom_v2,
-                    len(scored_rules),
-                )
-                for i, rule in enumerate(scored_rules):
-                    if rule.get("fault_family") == target_family:
-                        old_score = float(rule.get("score", 0.0))
-                        boosted = old_score + weight
-                        if self._enable_ctxmod:
-                            # Ceiling is unconditional once symptom-prior is in play, but never drags down score below pre-boost score
-                            boosted = min(boosted, max(old_score, self._max_symptom_prior_weight))
-                        else:
-                            boosted = min(boosted, 1.0)
-                        scored_rules[i]["score"] = boosted
-                        logger.warning(
-                            "symptom_prior v2: boosted %s score %.3f → %.3f",
-                            rule.get("rule_id", "?"),
-                            old_score,
-                            boosted,
-                        )
-                # Re-sort by score descending
-                scored_rules.sort(
-                    key=lambda r: float(r.get("score", 0.0)), reverse=True
-                )
-                # Update winner_score in output if top rule is the winner
-                if scored_rules and v2_output.get("diagnostic_verdict", {}).get(
-                    "is_fault_detected"
-                ):
-                    new_top_score = _reported_fault_score(scored_rules, v2_output["diagnostic_verdict"])
-                    new_top = scored_rules[0]
-                    v2_output["diagnostic_verdict"]["confidence_score"] = new_top_score
-                    v2_output["diagnostic_verdict"]["confidence"] = new_top_score  # alias
-                    logger.warning(
-                        "symptom_prior v2: new winner=%s score=%.3f family=%s",
-                        new_top.get("rule_id", "?"),
-                        new_top_score,
-                        new_top.get("fault_family", "?"),
-                    )
-            else:
-                logger.warning(
-                    "symptom_prior v2: skipped — symptom=%r in_table=%s table_size=%d weight=%.2f",
-                    csv_symptom_v2,
-                    csv_symptom_v2 in self._prior_table if csv_symptom_v2 else "N/A (empty)",
-                    len(self._prior_table),
-                    self._prior_weight,
-                )
-
-            # Routing-tag discriminator (T-FX-REG-3) — v2 path.
-            # Apply bounded additive lift for each routing_tag whose mapped
-            # family appears in scored_rules.
-            _v2_routing_tags: list[str] = []
-            if (
-                _req is not None
-                and hasattr(_req, "dtc_lab_output")
-                and _req.dtc_lab_output is not None
-            ):
-                _v2_routing_tags = _req.dtc_lab_output.routing_tags
-            lift_families = _discriminator_families(_v2_routing_tags, self._discriminator_table)
-            for i, rule in enumerate(scored_rules):
-                if rule.get("fault_family") in lift_families:
-                    old_score = float(rule.get("score", 0.0))
-                    boosted = min(old_score + self._discriminator_weight, 1.0)
-                    scored_rules[i]["score"] = boosted
-            # Re-sort after discriminator
-            if _v2_routing_tags:
-                scored_rules.sort(
-                    key=lambda r: float(r.get("score", 0.0)), reverse=True
-                )
-                if scored_rules and v2_output.get("diagnostic_verdict", {}).get(
-                    "is_fault_detected"
-                ):
-                    new_top_score = _reported_fault_score(scored_rules, v2_output["diagnostic_verdict"])
-                    v2_output["diagnostic_verdict"]["confidence_score"] = new_top_score
-                    v2_output["diagnostic_verdict"]["confidence"] = new_top_score
-
-            # Two-point delta signature (T-COMV2-DELTA-2) — production-default
-            # v2 scored_rules re-rank. The independent default-off flag contains
-            # blast radius; DeltaEngine owns all band/architecture/validity gates.
-            if self._enable_delta_v2:
-                request: OrchestratorInboundRequest = sanitized["request"]
-                delta_signature = DeltaEngine.compute_delta_signature(request)
-                delta_applied = False
-                for rule in scored_rules:
-                    old_score = float(rule.get("score", 0.0))
-                    boosted, applied = DeltaEngine.apply_rank_score(
-                        old_score,
-                        str(rule.get("fault_family", "")),
-                        delta_signature,
-                    )
-                    if applied:
-                        rule["score"] = boosted
-                        delta_applied = True
-                if delta_applied:
-                    scored_rules.sort(
-                        key=lambda r: float(r.get("score", 0.0)), reverse=True
-                    )
-                    top_rule = scored_rules[0]
-                    v2_output = _v2_render_ranked_rule(
-                        sanitized,
-                        str(top_rule.get("rule_id", "")),
-                        float(top_rule.get("score", 0.0)),
-                    )
-
-            verdict_dict = v2_output.get("diagnostic_verdict", {})
-            is_fault = verdict_dict.get("is_fault_detected", False)
-            winner_score = float(verdict_dict.get("confidence_score", 0.0))
-            winner_rule_id = str(verdict_dict.get("fault_code", ""))
-
-            winner_family = verdict_dict.get("fault_family")
-            top2_score = None
+            prune_span.set_attribute("router.candidates_out", len(scored_rules))
+            for pruned in pruned_rules:
+                prune_span.add_event("rule_pruned", {
+                    "rule_id": str(pruned.get("rule_id", "")),
+                    "prune_reason": str(pruned.get("prune_reason", "")),
+                    "failed_gating_key": str(pruned.get("failed_gating_key", "")),
+                })
+        with get_tracer(__name__).start_as_current_span("phase.rank") as rank_span:
+            rank_span.set_attribute("router.candidates_in", len(scored_rules))
             for rule in scored_rules:
-                r_id = str(rule.get("rule_id", ""))
-                if r_id and r_id != winner_rule_id:
-                    rule_family = rule.get("fault_family")
-                    if rule_family != winner_family:
-                        top2_score = float(rule.get("score", 0.0))
-                        break
-
-            abstained = False
-            abstain_reason = None
-            if winner_rule_id == _V2_NS_NO_RULE:
-                # T-COMA-1: no non_starter rule matches a will_not_start session.
-                abstained = True
-                abstain_reason = "no_rule"
-            elif not scored_rules:
-                # T-COMA-6 (F-C1-1): no rule fired, not even NF-001/NF-002, so the evidence does not certify a
-                # healthy car: keep the no-fault verdict and abstain.
-                abstained = True
-                abstain_reason = "no_rule"
-            elif is_fault:
-                if winner_score < ABSTAIN_FLOOR:
-                    abstained = True
-                    abstain_reason = "floor"
-                elif top2_score is not None and _within_abstain_margin(winner_score, top2_score):
-                    abstained = True
-                    abstain_reason = "margin"
-
-            verdict_dict["abstained"] = abstained
-            verdict_dict["abstain_reason"] = abstain_reason
-
-            if is_fault:
-                verdict_dict["differential_siblings"] = self._build_v2_differential_siblings(
-                    scored_rules,
-                    winner_rule_id,
-                )
-
-            # F-C1-4 (T-COMA-7): the catalyst-damage override (wiki 07 §RULE_CAT_OVERRIDE, ADR-0010) runs on top of
-            # any verdict on this path too; it reads only the request's DTC block.
-            v2_result = OrchestratorFinalUIOutput(**v2_output)
-            if isinstance(_req, OrchestratorInboundRequest):
-                v2_result = v2_result.model_copy(
-                    update={
-                        "performance_analytics": self.apply_catalyst_damage_override(
-                            None, _req, v2_result.performance_analytics  # type: ignore[arg-type]  # verdict unused
-                        )
-                    }
-                )
-            return v2_result
-
-        request: OrchestratorInboundRequest = sanitized["request"]
-        if self._enable_delta and "delta_signature" not in sanitized:
-            from comlab.analytics.delta_engine import DeltaEngine
-
-            sanitized["delta_signature"] = DeltaEngine.compute_delta_signature(
-                request
+                rank_span.add_event("rule_scored", {
+                    "rule_id": str(rule.get("rule_id", "")),
+                    "score": float(rule.get("score", 0.0)),
+                })
+            winner_rule_id = str(diagnostics.get("winner_rule_id", "__NONE__"))
+            winner_score = (
+                float(scored_rules[0].get("score", 0.0))
+                if scored_rules and winner_rule_id != "__NONE__"
+                else 0.0
             )
+            rank_span.set_attribute("router.threshold_miss", False)
+            rank_span.set_attribute("router.winner_id", winner_rule_id)
+            rank_span.set_attribute("router.winner_score", winner_score)
+            rank_span.set_attribute(
+                "router.candidates_out", 0 if winner_rule_id == "__NONE__" else 1
+            )
+            if rank_span.is_recording():
+                _set_expected_rule_attrs(rank_span, scored_rules)
 
-        # Step 1 — triage
-        verdict = self.execute_triage_loop(sanitized)
-
-        winner = verdict["winner"]
-        winner_score = verdict["winner_score"]
-        runner_ups = verdict["runner_ups"]
-
-        horizon_str: str = sanitized.get("horizon_ctx") or request.metadata.resolved_horizon
-        degradation_mode: str = sanitized.get("degradation_mode", "FULL_FUSION")
-
-        # Step 2 — KG enrichment (Stage C)
-        if winner is not None:
-            try:
-                kg_node = self._kg.resolve(winner.fault_id)
-            except KeyError:
-                # Winner fault_id not in KG — use sentinel enrichment
-                kg_node = None
+        # Symptom prior (T-FX-DNA-3) — v2 path: apply bounded additive
+        # prior to scored rules and adjust winner confidence_score.
+        csv_symptom_v2 = _symptom_dna.get("_csv_primary_symptom", "")
+        if csv_symptom_v2 and csv_symptom_v2 in self._prior_table:
+            target_family = self._prior_table[csv_symptom_v2]["family"]
+            # Calculate applied weight with load_state modifier if enable_ctxmod is True
+            weight = self._prior_weight
+            if self._enable_ctxmod:
+                # wiki: 10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR line64 (CTXMOD consumes load_state as context modifier, caps at 65 % trust) + config/proposals/entries.yaml COMLab-B (max_symptom_prior_weight 0.65)
+                load_state = _symptom_dna.get("environmental_conditions", {}).get("load_state")
+                if load_state:
+                    symptom_info = self._prior_table[csv_symptom_v2]
+                    multiplier = 1.0
+                    if isinstance(symptom_info, dict) and "modifiers" in symptom_info:
+                        multiplier = float(symptom_info["modifiers"].get(load_state, 1.0))
+                    weight *= multiplier
+            logger.warning(
+                "symptom_prior v2: applying prior to %s family (weight=%.2f, "
+                "symptom=%s, candidates=%d)",
+                target_family,
+                weight,
+                csv_symptom_v2,
+                len(scored_rules),
+            )
+            for i, rule in enumerate(scored_rules):
+                if rule.get("fault_family") == target_family:
+                    old_score = float(rule.get("score", 0.0))
+                    boosted = old_score + weight
+                    if self._enable_ctxmod:
+                        # Ceiling is unconditional once symptom-prior is in play, but never drags down score below pre-boost score
+                        boosted = min(boosted, max(old_score, self._max_symptom_prior_weight))
+                    else:
+                        boosted = min(boosted, 1.0)
+                    scored_rules[i]["score"] = boosted
+                    logger.warning(
+                        "symptom_prior v2: boosted %s score %.3f → %.3f",
+                        rule.get("rule_id", "?"),
+                        old_score,
+                        boosted,
+                    )
+            # Re-sort by score descending
+            scored_rules.sort(
+                key=lambda r: float(r.get("score", 0.0)), reverse=True
+            )
+            # Update winner_score in output if top rule is the winner
+            if scored_rules and v2_output.get("diagnostic_verdict", {}).get(
+                "is_fault_detected"
+            ):
+                new_top_score = _reported_fault_score(scored_rules, v2_output["diagnostic_verdict"])
+                new_top = scored_rules[0]
+                v2_output["diagnostic_verdict"]["confidence_score"] = new_top_score
+                v2_output["diagnostic_verdict"]["confidence"] = new_top_score  # alias
+                logger.warning(
+                    "symptom_prior v2: new winner=%s score=%.3f family=%s",
+                    new_top.get("rule_id", "?"),
+                    new_top_score,
+                    new_top.get("fault_family", "?"),
+                )
         else:
-            kg_node = None
-
-        # Step 3 — analytics (Stage D)
-        cylinder_count = request.metadata.cylinder_count
-        dtc_output = request.dtc_lab_output
-        downstream_o2 = (
-            dtc_output is not None
-            and dtc_output.freeze_frame.o2_voltage_b1s1 is not None
-        )
-        analytics_result = self._analytics.compute(
-            request=request,
-            cylinder_count=cylinder_count,
-            downstream_o2_present=downstream_o2,
-            has_catalyst=request.has_catalyst,
-        )
-
-        # Step 4 — catalyst-damage override
-        analytics_result = self.apply_catalyst_damage_override(
-            verdict, request, analytics_result
-        )
-
-        # Step 5 — assemble output
-        if winner is not None:
-            fault_id = winner.fault_id
-            fault_name = winner.fault_name or winner.fault_id
-            fault_family = kg_node.fault_family if kg_node else "no_fault"  # lld: §3.4
-
-            display_headline = winner.ui_diagnostic_string or fault_name
-            remediation = (
-                "\n".join(kg_node.ui_remediation_steps)
-                if kg_node and kg_node.ui_remediation_steps
-                else self.generate_remediation(fault_name)
+            logger.warning(
+                "symptom_prior v2: skipped — symptom=%r in_table=%s table_size=%d weight=%.2f",
+                csv_symptom_v2,
+                csv_symptom_v2 in self._prior_table if csv_symptom_v2 else "N/A (empty)",
+                len(self._prior_table),
+                self._prior_weight,
             )
 
-            # Merge differential siblings
-            editor_siblings = kg_node.differential_siblings if kg_node else []
-            diff_siblings = self._merge_differential_siblings(
-                runner_ups, editor_siblings
+        # Routing-tag discriminator (T-FX-REG-3) — v2 path.
+        # Apply bounded additive lift for each routing_tag whose mapped
+        # family appears in scored_rules.
+        _v2_routing_tags: list[str] = []
+        if (
+            _req is not None
+            and hasattr(_req, "dtc_lab_output")
+            and _req.dtc_lab_output is not None
+        ):
+            _v2_routing_tags = _req.dtc_lab_output.routing_tags
+        lift_families = _discriminator_families(_v2_routing_tags, self._discriminator_table)
+        for i, rule in enumerate(scored_rules):
+            if rule.get("fault_family") in lift_families:
+                old_score = float(rule.get("score", 0.0))
+                boosted = min(old_score + self._discriminator_weight, 1.0)
+                scored_rules[i]["score"] = boosted
+        # Re-sort after discriminator
+        if _v2_routing_tags:
+            scored_rules.sort(
+                key=lambda r: float(r.get("score", 0.0)), reverse=True
             )
+            if scored_rules and v2_output.get("diagnostic_verdict", {}).get(
+                "is_fault_detected"
+            ):
+                new_top_score = _reported_fault_score(scored_rules, v2_output["diagnostic_verdict"])
+                v2_output["diagnostic_verdict"]["confidence_score"] = new_top_score
+                v2_output["diagnostic_verdict"]["confidence"] = new_top_score
 
-            # Build FaultEnrichment from KG node
-            if kg_node:
-                enrichment = FaultEnrichment(
-                    component_group=kg_node.component_group,
-                    impacted_subsystems=kg_node.impacted_subsystems,
-                    mechanical_failure_mode=kg_node.mechanical_failure_mode,
-                    ui_remediation_steps=kg_node.ui_remediation_steps,
-                    editor_severity_hint=kg_node.editor_severity_hint,
+        # Two-point delta signature (T-COMV2-DELTA-2) — production-default
+        # v2 scored_rules re-rank. The independent default-off flag contains
+        # blast radius; DeltaEngine owns all band/architecture/validity gates.
+        if self._enable_delta_v2:
+            request: OrchestratorInboundRequest = sanitized["request"]
+            delta_signature = DeltaEngine.compute_delta_signature(request)
+            delta_applied = False
+            for rule in scored_rules:
+                old_score = float(rule.get("score", 0.0))
+                boosted, applied = DeltaEngine.apply_rank_score(
+                    old_score,
+                    str(rule.get("fault_family", "")),
+                    delta_signature,
                 )
-            else:
-                enrichment = FaultEnrichment(
-                    component_group="unknown",
-                    impacted_subsystems=[],
-                    mechanical_failure_mode="KG node not found for resolved fault_id",
-                    ui_remediation_steps=["Manual inspection recommended"],
-                    editor_severity_hint=None,
+                if applied:
+                    rule["score"] = boosted
+                    delta_applied = True
+            if delta_applied:
+                scored_rules.sort(
+                    key=lambda r: float(r.get("score", 0.0)), reverse=True
+                )
+                top_rule = scored_rules[0]
+                v2_output = _v2_render_ranked_rule(
+                    sanitized,
+                    str(top_rule.get("rule_id", "")),
+                    float(top_rule.get("score", 0.0)),
                 )
 
-            is_fault = True
-        else:
-            # OPTIMAL_HEALTH / no-match path
-            fault_id = "OPTIMAL_HEALTH"  # lld: §6.4 sentinel
-            fault_name = "no_fault_detected"
-            fault_family = "no_fault"  # lld: §3.1
+        verdict_dict = v2_output.get("diagnostic_verdict", {})
+        is_fault = verdict_dict.get("is_fault_detected", False)
+        winner_score = float(verdict_dict.get("confidence_score", 0.0))
+        winner_rule_id = str(verdict_dict.get("fault_code", ""))
 
-            # Try KG sentinel node
-            try:
-                kg_node = self._kg.resolve("OPTIMAL_HEALTH")
-                enrichment = FaultEnrichment(
-                    component_group=kg_node.component_group,
-                    impacted_subsystems=kg_node.impacted_subsystems,
-                    mechanical_failure_mode=kg_node.mechanical_failure_mode,
-                    ui_remediation_steps=kg_node.ui_remediation_steps,
-                    editor_severity_hint=kg_node.editor_severity_hint,
-                )
-                display_headline = kg_node.mechanical_failure_mode
-                remediation = "\n".join(kg_node.ui_remediation_steps)
-            except KeyError:
-                enrichment = FaultEnrichment(
-                    component_group="engine",
-                    impacted_subsystems=[],
-                    mechanical_failure_mode="No fault detected — all diagnostics within specification",
-                    ui_remediation_steps=["Continue routine maintenance"],
-                    editor_severity_hint=None,
-                )
-                display_headline = "No fault detected"
-                remediation = "No repair action required."
-
-            diff_siblings = []
-            is_fault = False
+        winner_family = verdict_dict.get("fault_family")
+        top2_score = None
+        for rule in scored_rules:
+            r_id = str(rule.get("rule_id", ""))
+            if r_id and r_id != winner_rule_id:
+                rule_family = rule.get("fault_family")
+                if rule_family != winner_family:
+                    top2_score = float(rule.get("score", 0.0))
+                    break
 
         abstained = False
         abstain_reason = None
-        if is_fault:
+        if winner_rule_id == _V2_NS_NO_RULE:
+            # T-COMA-1: no non_starter rule matches a will_not_start session.
+            abstained = True
+            abstain_reason = "no_rule"
+        elif not scored_rules:
+            # T-COMA-6 (F-C1-1): no rule fired, not even NF-001/NF-002, so the evidence does not certify a
+            # healthy car: keep the no-fault verdict and abstain.
+            abstained = True
+            abstain_reason = "no_rule"
+        elif is_fault:
             if winner_score < ABSTAIN_FLOOR:
                 abstained = True
                 abstain_reason = "floor"
-            else:
-                different_family_runner_up_score = None
-                for row, score_val in runner_ups:
-                    try:
-                        runner_family = self._kg.resolve(row.fault_id).fault_family
-                    except KeyError:
-                        runner_family = "no_fault"
-                    if runner_family != fault_family:
-                        different_family_runner_up_score = score_val
-                        break
-                if different_family_runner_up_score is not None and _within_abstain_margin(
-                    winner_score, different_family_runner_up_score
-                ):
-                    abstained = True
-                    abstain_reason = "margin"
+            elif top2_score is not None and _within_abstain_margin(winner_score, top2_score):
+                abstained = True
+                abstain_reason = "margin"
 
-        verdict_obj = DiagnosticVerdict(
-            is_fault_detected=is_fault,
-            fault_code=fault_id,
-            fault_name=fault_name,
-            fault_family=fault_family,  # type: ignore[arg-type]
-            display_headline=display_headline[:140],
-            confidence_score=winner_score,
-            actionable_remediation=remediation,
-            differential_siblings=diff_siblings,
-            abstained=abstained,
-            abstain_reason=abstain_reason,
-        )
+        verdict_dict["abstained"] = abstained
+        verdict_dict["abstain_reason"] = abstain_reason
 
-        # ExecutionMeta — assembled from sanitized payload context (lld: §6.4)
-        directive = sanitized.get("routing_directive")
-        if directive is not None:
-            reasons_out: list[LabRoutingDirectiveReason] = list(
-                getattr(directive, "reasons", [])
+        if is_fault:
+            verdict_dict["differential_siblings"] = self._build_v2_differential_siblings(
+                scored_rules,
+                winner_rule_id,
             )
-            lab_routing = LabRoutingDirectiveOut(
-                suppress_gaslab=bool(getattr(directive, "suppress_gaslab", False)),
-                suppress_obd_live_pids=bool(getattr(directive, "suppress_obd_live_pids", False)),
-                suppress_mode06_ui=bool(getattr(directive, "suppress_mode06_ui", False)),
-                cold_start_mode=bool(getattr(directive, "cold_start_mode", False)),
-                reasons=reasons_out,
+
+        # F-C1-4 (T-COMA-7): the catalyst-damage override (wiki 07 §RULE_CAT_OVERRIDE, ADR-0010) runs on top of
+        # any verdict on this path too; it reads only the request's DTC block.
+        v2_result = OrchestratorFinalUIOutput(**v2_output)
+        if isinstance(_req, OrchestratorInboundRequest):
+            v2_result = v2_result.model_copy(
+                update={
+                    "performance_analytics": self.apply_catalyst_damage_override(
+                        None, _req, v2_result.performance_analytics  # type: ignore[arg-type]  # verdict unused
+                    )
+                }
             )
-        else:
-            lab_routing = LabRoutingDirectiveOut(
-                suppress_gaslab=False,
-                suppress_obd_live_pids=False,
-                suppress_mode06_ui=False,
-                cold_start_mode=False,
-                reasons=[],
-            )
-        exec_meta = ExecutionMeta(
-            resolved_horizon=horizon_str,  # type: ignore[arg-type]
-            degradation_mode=degradation_mode,  # type: ignore[arg-type]
-            processing_confidence_rating=(
-                "HIGH_ASSURANCE"
-                if winner_score >= MIN_CONFIDENCE_THRESHOLD
-                else "DEGRADED_ASSURANCE"
-            ),
-            vin_confidence=request.metadata.vin_confidence.value,  # type: ignore[arg-type]
-            lab_routing_directive=lab_routing,  # type: ignore[arg-type]
-        )
-
-        return OrchestratorFinalUIOutput(
-            session_id=request.metadata.session_id,
-            execution_meta=exec_meta,
-            diagnostic_verdict=verdict_obj,
-            performance_analytics=analytics_result,
-            fault_enrichment=enrichment,
-            user_input_echo_audit=request.user_input_echo_audit or _sentinel_echo_audit(),
-        )
-
-
-def _sentinel_echo_audit() -> UserInputEchoAudit:
-    """Return a minimal sentinel UserInputEchoAudit when none provided."""
-    from datetime import datetime, timezone
-
-    from comlab.schemas.ingestion import UserInputEchoAudit
-
-    return UserInputEchoAudit(
-        submitted_at=datetime.now(timezone.utc),
-        groups=[],
-    )
+        return v2_result

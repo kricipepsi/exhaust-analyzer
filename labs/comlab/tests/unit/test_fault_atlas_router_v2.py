@@ -1,19 +1,6 @@
 """Env-var dispatch tests for ``FaultAtlasRouter`` (REG-V2-INTEGRATE).
 
-These tests verify the feature-flag plumbing — the ``USE_V2_REGISTRY``
-environment variable is read **once at router instantiation** and only the
-literal string ``"1"`` activates the v2 delegate. Anything else
-(``"0"``, ``""``, ``"true"``, ``"yes"``, unset) keeps the v1 default path
-alive.
-
-The shim itself is unit-tested in
-``registry/tests/test_integration_shim.py``; here we only assert that the
-router *calls* (or does not call) the shim's ``route_case`` based on the
-env var. We patch ``registry.integration_shim.route_case`` (the module
-attribute), not the router — the router's ``route()`` uses a lazy
-``from registry.integration_shim import route_case as _v2_route_case``
-which re-resolves the symbol on each call, so patching the module
-attribute reaches the call.
+These tests verify that ``FaultAtlasRouter.route()`` delegates to the v2 registry shim.
 """
 
 from __future__ import annotations
@@ -89,7 +76,7 @@ def _v2_stub_output() -> dict[str, Any]:
 
 
 def test_v2_when_explicit_true(registry_path) -> None:
-    """``use_v2_registry=True`` → router's ``route()`` delegates to the shim.
+    """Router's ``route()`` delegates to the shim.
 
     Patch ``registry.integration_shim.route_case`` to a stub returning a
     valid ``OrchestratorFinalUIOutput``-shaped dict; assert the stub is
@@ -101,9 +88,7 @@ def test_v2_when_explicit_true(registry_path) -> None:
 
     router = FaultAtlasRouter(
         str(registry_path), FaultAtlasKG(), PowerLossAnalytics(),
-        use_v2_registry=True,
     )
-    assert router._use_v2_registry is True
 
     stub_payload: dict[str, Any] = {"sentinel": "v2-payload"}
 
@@ -121,15 +106,3 @@ def test_v2_when_explicit_true(registry_path) -> None:
     # from the shim's dict.
     assert isinstance(result, OrchestratorFinalUIOutput)
     assert result.diagnostic_verdict.fault_code == "TEST-V2-STUB"
-
-
-def test_default_is_v2(registry_path) -> None:
-    """Default (no arg) selects REG-V2 (True)."""
-    from comlab.core.fault_atlas_router import FaultAtlasRouter
-    from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
-
-    router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(),
-    )
-    assert router._use_v2_registry is True

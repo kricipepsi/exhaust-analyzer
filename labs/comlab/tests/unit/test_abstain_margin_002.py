@@ -26,7 +26,6 @@ def test_v2_family_aware_margin_002_boundary(monkeypatch: Any, registry_path: Pa
         str(registry_path),
         FaultAtlasKG(),
         PowerLossAnalytics(),
-        use_v2_registry=True,
         enable_delta_v2=False,
     )
     mock_out = _mock_v2_output(True, "ERR-CF-001", 0.82)

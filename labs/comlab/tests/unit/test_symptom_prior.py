@@ -173,7 +173,7 @@ def test_ctxmod_v2_path(registry_path) -> None:
     """Verify context modifiers and cap on the v2 path."""
     kg = FaultAtlasKG()
     analytics = PowerLossAnalytics()
-    router_on = FaultAtlasRouter(str(registry_path), kg, analytics, use_v2_registry=True, enable_ctxmod=True)
+    router_on = FaultAtlasRouter(str(registry_path), kg, analytics, enable_ctxmod=True)
 
     req_idle = _make_request(
         chemical_state="VVT_FAILURE",

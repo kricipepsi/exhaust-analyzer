@@ -68,7 +68,6 @@ def _request(*, with_second_point: bool) -> OrchestratorInboundRequest:
 
 def _v2_aggregator(*, enable_delta_v2: bool) -> LabPipelineAggregator:
     return LabPipelineAggregator(
-        use_v2_registry=True,
         enable_delta_v2=enable_delta_v2,
     )
 

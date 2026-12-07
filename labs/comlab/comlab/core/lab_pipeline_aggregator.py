@@ -22,7 +22,6 @@ Status: v0.2 — Stage C KG enrichment wired (T-P4-2).
 from __future__ import annotations
 
 import logging
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -107,7 +106,6 @@ class LabPipelineAggregator:
         kg_dir: str | Path | None = None,
         masks_yaml_path: str | Path | None = None,
         registry_path: str | Path | None = None,
-        use_v2_registry: bool | None = None,  # consumer: FaultAtlasRouter v1/v2 path gate
         enable_delta: bool = False,  # consumer: FaultAtlasRouter Phase 5 delta input
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
@@ -116,13 +114,7 @@ class LabPipelineAggregator:
         """Create aggregator with KG loader, horizon injector, and fault router.
 
         All paths default to ``comlab/config/`` subdirectories when None.
-
-        *use_v2_registry* (None = resolve from ``USE_V2_REGISTRY`` env var,
-        defaulting to True / REG-V2) is the single default-resolution point
-        for the registry-selection env var (T-W-ARCH-6).
         """
-        if use_v2_registry is None:
-            use_v2_registry = os.environ.get("USE_V2_REGISTRY", "1") == "1"
         self._enable_vpwr_gate: bool = enable_vpwr_gate
         self._enable_fatal_gates: bool = enable_fatal_gates
         self._kg = FaultAtlasKG(kg_dir if kg_dir is not None else _DEFAULT_KG_DIR)
@@ -134,7 +126,6 @@ class LabPipelineAggregator:
             registry_path if registry_path is not None else _DEFAULT_REGISTRY_PATH,
             self._kg,
             self._analytics,
-            use_v2_registry=use_v2_registry,
             enable_delta=enable_delta,
             enable_delta_v2=enable_delta_v2,
         )

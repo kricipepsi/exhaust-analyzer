@@ -134,7 +134,6 @@ def test_v2_route_emits_rank_span_with_expected_rule_tags(
         str(registry_path),
         FaultAtlasKG(),
         PowerLossAnalytics(),
-        use_v2_registry=True,
     )
     payload = {
         "gas_lab_output": {
@@ -208,7 +207,6 @@ def test_v2_route_emits_prune_span_with_rule_pruned_events(
         str(registry_path),
         FaultAtlasKG(),
         PowerLossAnalytics(),
-        use_v2_registry=True,
     )
     # RICH_MIXTURE chemistry: rich rules fire; lean/misfire/etc. GATING rules
     # are pruned. Guarantees a non-empty prune bucket alongside a non-empty
