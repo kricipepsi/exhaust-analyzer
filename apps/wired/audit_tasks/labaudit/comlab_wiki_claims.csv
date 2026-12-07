@@ -80,7 +80,7 @@ CW0078,C0138,wiki/02_lab_input_contract.md,91,,,,,NON_DOMAIN,,
 CW0079,C0139,wiki/02_lab_input_contract.md,92,total_trim_correction_delta envelope,−200…+198.4,%,OBD payload range,INTERNAL_PARAMETER,,RESOLVED wiki line now −200…+198.4 (T-AUD-89); re-valued T-AUD-166
 CW0080,C0140,wiki/02_lab_input_contract.md,93,total_trim_correction_delta_b2 envelope,−200…+200,%,"OBD payload range, bank 2",INTERNAL_PARAMETER,CW0079,
 CW0081,C0142,wiki/02_lab_input_contract.md,95,normalized_obd_lambda envelope,0.7–1.3,-,"ECU perceived lambda, payload range",INTERNAL_PARAMETER,,
-CW0082,C0143,wiki/02_lab_input_contract.md,96,ve_pct envelope,0–100,%,volumetric efficiency payload range,INTERNAL_PARAMETER,,
+CW0082,C0143,wiki/02_lab_input_contract.md,96,ve_pct envelope,0–200,%,volumetric efficiency payload range,INTERNAL_PARAMETER,,RESOLVED wiki line now 0–200 (T-AUD-89); re-valued T-AUD-231
 CW0083,C0144,wiki/02_lab_input_contract.md,98,trim_analytics_gate enum size,9,count,OBDLab contract,INTERNAL_PARAMETER,,
 CW0084,C0146,wiki/02_lab_input_contract.md,100,o2_failure_mode enum size,4,count,OBDLab contract,INTERNAL_PARAMETER,,RESOLVED T-AUD-186/188 (was 7)
 CW0085,C0147,wiki/02_lab_input_contract.md,101,maf_status / map_status enum size,4,count,OBDLab contract,INTERNAL_PARAMETER,,
@@ -136,7 +136,7 @@ CW0135,C0234,wiki/03_vehicle_dna_pruning.md,35,,,,,NON_DOMAIN,,
 CW0136,C0235,wiki/03_vehicle_dna_pruning.md,37,,,,,NON_DOMAIN,,
 CW0137,C0238,wiki/03_vehicle_dna_pruning.md,53,,,,,NON_DOMAIN,,
 CW0138,C0239,wiki/03_vehicle_dna_pruning.md,59,GasLabDnaView field count,15,count,Stage-A projection,INTERNAL_PARAMETER,,
-CW0139,C0240,wiki/03_vehicle_dna_pruning.md,60,ObdLabDnaView field count,10,count,Stage-A projection,INTERNAL_PARAMETER,,
+CW0139,C0240,wiki/03_vehicle_dna_pruning.md,60,ObdLabDnaView field count,9,count,Stage-A projection,INTERNAL_PARAMETER,,"RESOLVED wiki edit T-AUD-231: 9 fields (code ObdLabDnaView.model_fields), was 10"
 CW0140,C0241,wiki/03_vehicle_dna_pruning.md,61,DtcLabDnaView field count,11,count,Stage-A projection,INTERNAL_PARAMETER,,
 CW0141,C0243,wiki/03_vehicle_dna_pruning.md,75,,,,,NON_DOMAIN,,
 CW0142,C0244,wiki/03_vehicle_dna_pruning.md,80,,,,,NON_DOMAIN,,

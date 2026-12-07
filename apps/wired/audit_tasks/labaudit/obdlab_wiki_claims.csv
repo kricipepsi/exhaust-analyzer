@@ -21,7 +21,7 @@ OW0019,C0033,wiki/OBDLab_KG_Wiki.md,110,shrtft1 sensor bound,−100.0–+99.22,%
 OW0020,C0034,wiki/OBDLab_KG_Wiki.md,111,longft1 sensor bound,−100.0–+99.22,%,"physical_sensor_bounds, Bank 1",INTERNAL_PARAMETER,,
 OW0021,C0035,wiki/OBDLab_KG_Wiki.md,112,shrtft2 sensor bound,−100.0–+99.22,%,"physical_sensor_bounds, Bank 2",INTERNAL_PARAMETER,,
 OW0022,C0036,wiki/OBDLab_KG_Wiki.md,113,longft2 sensor bound,−100.0–+99.22,%,"physical_sensor_bounds, Bank 2",INTERNAL_PARAMETER,,
-OW0023,C0037,wiki/OBDLab_KG_Wiki.md,114,intake_air_temp_c sensor bound,−40–80,°C,physical_sensor_bounds,INTERNAL_PARAMETER,,
+OW0023,C0037,wiki/OBDLab_KG_Wiki.md,114,intake_air_temp_c sensor bound,−40–140,°C,physical_sensor_bounds,INTERNAL_PARAMETER,,RESOLVED wiki line now −40 | 140 (T-AUD-89); re-valued T-AUD-231
 OW0024,C0038,wiki/OBDLab_KG_Wiki.md,115,throttle_pos_pct sensor bound,0–100,%,physical_sensor_bounds,INTERNAL_PARAMETER,,
 OW0025,C0039,wiki/OBDLab_KG_Wiki.md,116,control_module_voltage_v sensor bound,0–18,V,physical_sensor_bounds,INTERNAL_PARAMETER,,
 OW0026,C0040,wiki/OBDLab_KG_Wiki.md,119,,,,,NON_DOMAIN,,
