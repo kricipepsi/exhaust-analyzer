@@ -23,3 +23,6 @@ Branch `fix/T-AUD-150` from `fix/T-AUD-173`. Commit 45c4c06f.
 
 ## Time
 14:35-14:55 CET (t=20/1).
+
+## Correction 1 (Codex gpt-6.2-sol, APPROVE WITH CORRECTIONS)
+All 4 Low upheld (claims beyond the evidence): 4p module docstring; ingestion "never changed a verdict" sentence removed; delta_engine boost wording; capture tool "default invocation fails". wired 193, comlab 376, ruff clean.
