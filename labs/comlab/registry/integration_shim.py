@@ -958,11 +958,10 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     if c2_stft_idle is not None:
         c2_ltft_idle = obs.obd_pids.get("ltft_idle_pct") or 0.0
         c2_index = obs.obd_pids.get("catalyst_index_ratio") or 0.0
-        c2_decel_co = obs.obd_pids.get("decel_co_pct") or 0.0
 
         c2_idle_trim = c2_stft_idle + c2_ltft_idle
         is_rich = c2_idle_trim <= -10.0
-        is_cat_fail = (c2_index > 0.20) or (c2_decel_co > 0.8)
+        is_cat_fail = c2_index > 0.20
 
         if is_rich:
             c2_state = "TRUE_RICH"
