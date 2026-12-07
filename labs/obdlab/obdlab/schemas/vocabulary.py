@@ -16,6 +16,7 @@ class RpmStateBucket(StrEnum):
     STABILIZED_IDLE         = "STABILIZED_IDLE"         # wiki: §6.1 — idle_rpm_low ±10% per vehicle, else default 650–900 RPM, load <30%
     REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"    # wiki: §6.1 — idle_rpm_high ±10% per vehicle (floor ≥2000), else default 2500–3000 RPM, 2-speed idle test
     STRESS_IDLE             = "STRESS_IDLE"             # wiki: §6.1 — VIN-derived 3000–4500 RPM, clinical no-load
+    OFF_TEST_POINT          = "OFF_TEST_POINT"          # warm, RPM matches no test point — idle- and band-specific analytics abstain
     COLD_OPEN_LOOP_INVALID  = "COLD_OPEN_LOOP_INVALID"  # wiki: §6.1 / §4.1 — ECT < 75°C, freeze all analytics
 
 
