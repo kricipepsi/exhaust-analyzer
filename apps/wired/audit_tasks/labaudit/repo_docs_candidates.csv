@@ -1,0 +1,1014 @@
+cand_id,file,line,sha,auto,text
+C0001,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,1,8ec8e29a24,NON_DOMAIN,# Pre-COMLab audit — 2026-06-16
+C0002,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,3,9584e47ca5,,"**Scope:** every issue found in the labs before the COMLab (Stage 4) rework, per"
+C0003,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,4,9286785e8e,,"`HANDOFF_2026-06-16.md`. **Coverage-first** — every finding listed, including low-severity"
+C0004,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,8,659047bae8,,**Method:** gates run with the repo's own toolchain — `ruff 0.15.17` (matches the repo's
+C0005,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,9,34897e55bd,,"`.ruff_cache`), `pyright 1.1.410`, `pytest` on **Python 3.14** via the existing `.sandbox-py`"
+C0006,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,10,042c0841c8,,interpreter (the labs require `>=3.11`). Labs editable-installed. Working tree cross-checked
+C0007,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,11,75fb8bd37c,,"against committed `HEAD` blobs, plus a repo-wide `py_compile` scan (834 `.py` files)."
+C0008,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,19,e8cdc80db6,,"| GASLab | clean | 0/0/0 | **208 passed**, 2 skipped |"
+C0009,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,20,23b7ca33a3,,"| OBDLab | clean | 0/0/0 | **388 passed**, 2 skipped |"
+C0010,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,21,a4df1b6c18,,| DTCLab | clean | 0/0/0 | **590 passed** |
+C0011,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,34,bce5d4898d,,"- **Apparent DTCLab corruption** — 4 files (`vocabulary.py`, `mode06_evaluator.py`,"
+C0012,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,37,6a658b0476,,and the full gate passed (590 tests). The sandbox mount had been serving partially-synced copies.
+C0013,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,41,f3850866f3,,`4DLab automation <bot@4dlab.local>`.
+C0014,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,54,faf8b21ce3,,"| **F-01** | **COMLab hard-depends on an out-of-tree `registry` package + the split-registry is still unreconciled.** `tests/unit/test_fault_atlas_router_v2.py::{test_v1_when_explicit_false,test_v2_when_explicit_true}` fail with `ModuleNotFoundError: No module named 'registry'` (they patch `registry.integration_shim.route_case_with_diagnostics`). No `registry/` dir exists in `C:\Workspace` — it lives in the parent 4DLab root, so these likely pass in the full env. But COMLab's Stage-4 rework lists ""consolidate the two split registries"" as a deliverable, and the dependency is real and external. Verify resolution in the real venv before Stage 4. *(345 passed / 12 skipped / 2 failed in isolation; other skips are missing `opentelemetry`/`jsonschema` sandbox deps and intentional harness skips.)* | **High** the dependency is out-of-tree; **Medium** it's a real failing test vs env gap | **Medium** |"
+C0015,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,55,3d23c32504,,"| **F-02** | **Almost the entire workspace is uncommitted.** `HEAD` tracks only **12 files, all in `labs/dtclab/`**; `git status` shows **87 untracked entries** — all of GASLab, OBDLab, COMLab, every root doc, and the other labs. This follows the ""commit by explicit path"" rule, but it means the ""green"" emitter labs (Stages 1–3) have **no committed baseline** to revert to if the Stage-4 COMLab rework disturbs shared files. Consider a checkpoint commit of the settled emitters before starting. | **High** | **Medium** (by-design, but a real safety gap) |"
+C0016,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,56,462f5b15cb,,"| **F-03** | **Un-ignored clutter.** `.sandbox-py/` (local 3.14 interpreter) and `labs/vinlab/mysql_data/` (a live MySQL data dir incl. `#innodb_redo`) are **not** in `.gitignore` — both appear in `git status` untracked and would be swept up by a careless `git add -A`. Stray harness leftovers at repo root: `success.log` (""AGENT EXECUTION SUCCESSFUL…"") and `task.sh`. | **High** | **Low** |"
+C0017,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,57,8a2c15a7fd,,"| **F-04** | Root `ROADMAP.md` stale — OBDLab row (L28) still reads `T-OBDV2-0 pending` and the stage table shows OBDLab/DTCLab not-done, though both are complete. Handoff already says ""trust per-lab ledgers."" | **High** | **Low** |"
+C0018,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,58,b98442376e,,| **F-05** | `labs/dtclab/README.md` L11 still reads `Status: scaffold placeholder` though the lab is built + green. | **High** | **Low** |
+C0019,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,59,1ced1765d5,,"| **F-06** | `dtclab/core/routing_tag_mapper.py:7` docstring says ""17 tags"" while the surface is 18 (`schemas/vocabulary.py:19` and `family_map.py:3` already say 18). Owned by unstarted `T-DTC-COMMENT-FIX`. | **Medium** | **Low** |"
+C0020,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,60,f4c994237d,,| **F-07** | OBDLab `pytest` emits a `PytestRemovedIn10Warning` — a class-scoped fixture defined as an instance method in `tests/regression/test_obdlab_regression.py`. Passes today; breaks under pytest 10. | **High** | **Low** |
+C0021,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,61,4f79a5a7b4,,"| **F-08** | **DNALab's `pyright` gate is not clean** — 5 errors in `models.py`/`assembly.py`, all from the *sanctioned* `dnalab → vinlab + symptomlab` imports being unresolvable to the type-checker (`Import ""vinlab.models""/""symptomlab.models"" could not be resolved`; `resolve`/`decode` ""unknown import symbol""). Runtime is fine (27 tests pass), so this is type-checker-only — but it means DNALab can't show 0/0/0 like the emitter labs. Likely a missing `py.typed` / `__all__` export marker on vinlab + symptomlab, or an accepted cross-lab-typing gap. | **Medium** | **Low** |"
+C0022,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,67,e4eb6b9f76,,"| **R-01** | Handoff's ""first repair task"" — the `ln`-corrupted forward-reg IDs in `comlab/tasks/PROGRESS.md` + `config/proposals/{proposals,entries}.yaml` — **could not be reproduced.** IDs are correct (`EP-DTC-NOSTART-1`, `T-COMV2-NOSTART-1`, `T-DTCV2-NOSTART-1`), and the producer ref `mode06_evaluator.py:evaluate_monitor` matches the real function. Looks already fixed; close the item. | **High** | **Info** |"
+C0023,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,68,126e3dca7d,,| **R-02** | Handoff's open git item — **no author identity** — now reads `4DLab automation <bot@4dlab.local>`. Verify it's the intended identity; otherwise resolved. | **High** | **Info** |
+C0024,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,74,86ab0a6952,,- **GASLab / OBDLab / DTCLab** — full gate per the table above; DTCLab `import` + 590 tests OK.
+C0025,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,75,65dea7d483,,"- **VINLab** — `ruff` clean · `pyright` 0/0/0 · `pytest` **184 passed, 8 skipped**."
+C0026,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,76,49b8d46152,,- **SymptomLab** — `ruff` clean · `pyright` 0/0/0 · `pytest` **63 passed**.
+C0027,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,77,43a3176a34,,- **DNALab** — `ruff` clean · `pytest` **27 passed** (pyright: see F-08).
+C0028,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,78,716fe6ee65,NON_DOMAIN,- **COMLab** — `ruff` clean (tests: F-01). **semantic** — `ruff` clean (no Python package).
+C0029,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,81,42178fc004,,(`DNA_TASKS_START_HERE.md:14`). GASLab/OBDLab/DTCLab/COMLab import no sibling lab.
+C0030,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,82,90d509aa1e,,- **Repo-wide `py_compile`** (834 files) — only the 6 *intentional* skill-eval fixtures under
+C0031,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,83,ef8acd32ea,,`planning/skill_eval/trials/` (e.g. `task_05_bug_fix`) fail; no production code does.
+C0032,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,85,801bda56eb,,the extractor **and** declared on `FreezeFrameRecord` (L95); `MONITOR_ABORTED` is emitted;
+C0033,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,86,0265ed1f35,NON_DOMAIN,`comlab/comlab/core/fault_atlas_router.py` exists; the COMLab readers (`T-COMV2-*`) are
+C0034,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,87,41c95a2cf5,,"forward-registered and correctly still `pending (S4)`. The documented ""emit-S2 / consume-S4"""
+C0035,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,95,8bc0b69642,,"- **`semantic` lab** — 2 ledger tasks remain open (`T-SEM-4`/`T-SEM-5`, authored not done);"
+C0036,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,1,c1690a46af,,"# Crank-up readiness — 4DLabV2 Linux migration (2026-06-27, session 2)"
+C0037,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,4,b6ed1baff0,,"(`LINUX_MINT_MIGRATION_PROPOSAL.md` Part 4 + `HANDOFF_2026-06-26_linux_migration.md` §10),"
+C0038,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,7,a1e94376e6,,**Bottom line:** the environment is ready to crank up GASLab (Stage 1). Everything verifiable
+C0039,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,13,ed2029879c,,| # | Item (from §10 / Part 4) | Status | Evidence |
+C0040,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,15,15d8887c2b,,| 1 | `/agent_workspace` = 4DLabV2; parent infra recipe obtained | ✅ | adapted in-mount as `4DLab_CLAUDE.md` |
+C0041,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,16,70b5e1275f,,| 2 | rebuild/skip dirs gone; graphs intact; parent `graphify-out/` not rebuilt | ✅ | no Windows venvs/caches; per-lab graphs present |
+C0042,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,17,4f8909087c,,| 3 | `AGENTS.md` capitalised; no stale `agents.md` refs | ✅ | 1 hit = intentional doc-text in `CLAUDE.md:28` |
+C0043,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,18,cb50c1030a,,| 4 | shared venv built; inner loop green | ✅ | `.venv-wired` on host py3.14.6; gaslab ruff clean · pyright 0 · 208 passed |
+C0044,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,19,e1f4614630,,"| 5 | graphs queryable without rebuild | ✅ | `graph_health.py` → all labs structurally sound, 0 dangling |"
+C0045,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,20,4a50e7fd45,,"| 6 | launchers wire per-coder profile + `mnemopi` | ✅ (cfg) | `run-codex.sh`/`run-agy.sh` +x, syntax-ok, export `VIRTUAL_ENV`; profiles set `modelRoles` + `mnemopi` |"
+C0046,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,21,61126a409f,,| 7 | each coder `agent.db` resolves a model | ⏳ YOU | needs `/login` per profile |
+C0047,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,22,eb45cc9784,,| 8 | coder self-reports role/boundaries (Codex ≠ Agy) | ⏳ YOU | needs `/login`; identities + lane-guard already in place |
+C0048,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,23,29f4c93ef8,,| 9 | `.env` ignored; no secrets committed | ✅ | `.env`/`**/.env` added to `.gitignore`; secret scan clean |
+C0049,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,24,37a1a894c1,,| 10 | 204 pre-migration changes accounted for | ✅ | committed by owner as `c5034a3` WIP checkpoint |
+C0050,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,25,855b97a415,,| 11 | case-sensitivity (rename + `core.ignorecase false`) | ✅ | `AGENTS.md` rename; `git config core.ignorecase=false` |
+C0051,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,26,ee1a7e76d5,,| 12 | line endings LF; no CRLF | ✅ | `ls-files --eol` = `i/lf w/lf`; no CRLF blobs |
+C0052,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,27,cc6ce96825,,| 13 | parent-`4DLab` decision made; off-mount refs marked | ✅ | D1 child-only; bootstrap table marks `[off-mount]` rows |
+C0053,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,31,3ae9618bc4,,- **Git migrated + set up.** `.git` placed from the Desktop backup; branch `master` @ `c5034a3`;
+C0054,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,33,b9524553ef,,"Stat-cache/mode phantom (627 false ""modified"") cleared. **Working tree = the migration delta"
+C0055,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,34,997a5e74d7,,"(16 edits + `agents.md→AGENTS.md` rename + ~90 new files), uncommitted — yours to commit by explicit path.**"
+C0056,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,39,7e8070e1e3,,"- **Python setup verified vs `pythonagents.md`.** Method matches (uv + 3.14 + venv + editable + venv-python,"
+C0057,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,41,89051b3aa2,,(was pointing at non-existent `.venv`) → `cd /agent_workspace` now yields Python 3.14.6; added the
+C0058,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,44,ce96505416,,"omp only scans conventional dirs, but the 56 repo skills live in `_skills/`/`_<lab>_skills/`."
+C0059,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,48,71418948b1,,"all COM_VAULT-referenced skills (`4dlab-vault`, `eval-code-graph`, prep skills, registry trio, …) resolve."
+C0060,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,52,a819aa8a78,NON_DOMAIN,1. **`/login` each coder** (one-time): `omp --profile codex` → ChatGPT/Codex Pro; `omp --profile agy` →
+C0061,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,53,1a98c32dd6,,Google/Gemini Pro. Then the coder self-report (DoD #7/#8) can be confirmed. I can't authenticate for you.
+C0062,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,54,cbc0e74ae4,NON_DOMAIN,"2. **Commit the migration delta** — by explicit path, per the git ritual (I did not commit)."
+C0063,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,55,867e151731,NON_DOMAIN,3. **`WINDOWS_RESIDUE_FOLLOWUPS.md`** — coder fixes for `vinlab/tools/*.py` hardcoded paths (needs the
+C0064,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,56,03c90fa6b6,,"Linux data location), the registry bootstrap rewrite (when brought on-mount), and `.ps1` → `.sh`."
+C0065,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,57,5bdb11a8d3,,"4. **Optional hygiene:** the lean copy landed the tree mode **777** (world-writable). Functional, and"
+C0066,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,58,aef9ad0119,,"`core.fileMode=false` keeps it out of commits, but consider `find /agent_workspace -type f -not -path '*/.git/*' -exec chmod 644 {} +` then restore `+x` on `*.sh`."
+C0067,docs/Brain/CRANK_UP_READINESS_2026-06-27.md,59,61045aa368,NON_DOMAIN,5. **deepseek + claude coders:** deferred per your call — add later via the `run-<name>.sh` + `.agent/coders/<name>/` pattern (shared venv already exists).
+C0068,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,1,91636928b9,NON_DOMAIN,# The graph / graphify riddle — settled (2026-06-12)
+C0069,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,2,a547c43ab1,,> **[2026-06-28] Inventory below is a stale 06-12 Windows scan — see `GRAPH_AUDIT_2026-06-28.md`
+C0070,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,21,625924c1b4,NON_DOMAIN,## Graph nomenclature — CANON (strict; added 2026-06-28)
+C0071,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,24,9f396094ed,NON_DOMAIN,1. **Obsidian graph view** — the live picture Obsidian draws from `[[wikilinks]]`. Human-facing.
+C0072,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,26,bd1d2ac228,NON_DOMAIN,2. **graphify index** (`graph.json`) — the machine index agents *query*. Built two ways:
+C0073,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,29,50cdd7a939,,- **LLM Pass-3** — semantic inference. Costs tokens + needs a backend. Edges = `INFERRED`.
+C0074,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,35,14fde9c46c,,"| `v2_code`  | offline AST       | free, no key | `graphify update` |"
+C0075,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,36,39a2a11a2e,,"| `v2_tests` | offline AST       | free, no key | `graphify update` |"
+C0076,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,37,3d83398f23,,"| `v2_docs`  | offline structure | free, no key (after doc-prep, edges come back EXTRACTED) | `graphify update` |"
+C0077,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,38,b67e66fc30,,| `v2_wiki`  | LLM Pass-3        | tokens + backend | `graphify extract --backend <name>` |
+C0078,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,44,d41586fc29,,"Evidence (live scan 2026-06-28): registry & obdlab `v2_docs` are 100% EXTRACTED / 0 INFERRED (offline,"
+C0079,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,45,f74f194129,,"verdict GOOD). The strongest LLM tier, obdlab `v2_wiki`, is only ~17% INFERRED (84/494 edges). So the"
+C0080,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,48,e5536c7de6,NON_DOMAIN,## 1. What must be graphed (with `graphify`)
+C0081,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,51,2565ee1f6e,,"`labs/<lab>/graph/`. The intended set is four tiers per lab — `v2_code`, `v2_tests`,"
+C0082,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,52,7101e4ee7f,,"`v2_wiki`, `v2_docs` — plus the frozen whole-repo index."
+C0083,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,58,1afc0ba626,,"| gaslab | v1_baseline, v2_current, v2_code, v2_tests, v2_docs | code + tests built; wiki/docs LLM pass **waived by owner** |"
+C0084,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,59,fa7677faae,,"| obdlab | v1_baseline, v2_current, v2_code, v2_tests, v2_wiki, v2_docs, v2_docs_llm | most complete |"
+C0085,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,60,8637e1c36e,,"| dtclab | v1_baseline, v2_current, v2_code, v2_tests, v2_docs | code + tests built |"
+C0086,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,61,5695ca627b,,"| comlab | v1_baseline, v2_current | code/tests tiers **not** built |"
+C0087,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,62,b91aa2995b,,"| dnalab | v1_baseline, v2_current | code/tests tiers **not** built |"
+C0088,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,63,178bc8059c,,"| vinlab | v1_baseline, v2_current | code/tests tiers **not** built |"
+C0089,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,64,194e20f195,,"| symptomlab | v1_baseline, v2_current | code/tests tiers **not** built |"
+C0090,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,65,f880f8fcc7,,"| **root** | `graphify-out/graph.json` | whole-repo, ~43k ids, 39 MB — **canonical and FROZEN** |"
+C0091,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,71,5d1ebe363f,NON_DOMAIN,## 2. Why there are no graphs in the Vault — and why that is correct
+C0092,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,77,bb9a8b7949,,Duplicating a 39 MB `graph.json` into the Vault would be dead weight that goes stale.
+C0093,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,87,2cb08ef184,NON_DOMAIN,## 3. Why coding agents constantly try to graphify without need
+C0094,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,91,bb5d370078,NON_DOMAIN,"1. **The word ""graph"" is overloaded.** Skills, tasks, and rules all say ""graph,"" so an"
+C0095,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,93,1451f78217,,"2. **Seven skills live in `_skills/graph/`** (`4dlab-code-prep`, `4dlab-wiki-prep`,"
+C0096,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,94,81ae7ad140,,"`4dlab-doc-prep`, `4dlab-graphify-run`, `4dlab-graph` (deprecated), `4dlab-vault`,"
+C0097,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,97,c484c76eee,,"3. **`AGENTS.md` rule #1 says ""Query the graph before you grep.""** Agents misread *query*"
+C0098,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,99,c58156538d,,"4. **Many task files are named `*_graphify_*`** (e.g. `T-GAS-GRAPH-AST`, `T-KG-OBD-1..3`),"
+C0099,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,101,4c3eb2b90d,,5. **The deprecated `4dlab-graph` skill once had a `build` operation** that re-ran
+C0100,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,107,d84ebb3386,NON_DOMAIN,## 4. Where graphify is mentioned in the docs (the source of the instruction)
+C0101,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,109,43bedf316e,,"- `4DLab/CLAUDE.md` (root) — *""Never re-run the full graphify extraction unless explicitly"
+C0102,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,111,dae8c3b07b,,"- `4DLabV2/AGENTS.md` — rule #1: *""Query the graph before you grep … Do not re-run the"
+C0103,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,113,c1ae19c14c,,- `4DLabV2/.graphifyignore` — exclude list for graphify runs.
+C0104,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,114,4a98749b7f,,- `4DLabV2/_skills/graph/` — 7 graphify-related skills (the main trigger source).
+C0105,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,115,4c9e5540df,,"- `4DLabV2/Vault/tasks/GAS_VAULT_TASKS_START_HERE.md`, `DTC_VAULT_TASKS_START_HERE.md`"
+C0106,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,117,8324290cca,,- `4DLabV2/labs/obdlab/GRAPHIFY_CODE_INGESTION_FORMATTING.md` and `T-KG-OBD-1..3`.
+C0107,docs/Brain/GRAPH_VS_GRAPHIFY_SETTLED.md,120,f3539b400e,NON_DOMAIN,"## 5. The rule to keep, in one line"
+C0108,docs/Brain/HANDOFF_2026-06-06.md,1,8963f96657,,# 4DLabV2 migration — session handoff (2026-06-06)
+C0109,docs/Brain/HANDOFF_2026-06-06.md,6,429fd01e0b,,## What happened — v2 workflow relocated into `4DLab/4DLabV2/`
+C0110,docs/Brain/HANDOFF_2026-06-06.md,12,6bd3d30cf7,,"- GASLab v2 **brain** → `planning/sprints/stage1_gaslab/` (`PROGRESS.md` ledger, `START_HERE.md`,"
+C0111,docs/Brain/HANDOFF_2026-06-06.md,13,a962293247,,"`tasks/`, `studies/`); roadmap → `ROADMAP.md`; audit → `docs/reference/audit_2026-06-03/`."
+C0112,docs/Brain/HANDOFF_2026-06-06.md,15,edfd24e184,,install repointed); v1 `GASLab/` → `ARCHIVE/legacy_gaslab_v1/` (T-MIG-4).
+C0113,docs/Brain/HANDOFF_2026-06-06.md,16,3a81738681,,"- Lab scaffolds (born-inside, fork per stage): `labs/{gaslab,obdlab,dtclab,comlab,dnalab}` + `4dlabwired_v2/`."
+C0114,docs/Brain/HANDOFF_2026-06-06.md,17,1e2c875ea3,,- Legacy `v2/` → `ARCHIVE/legacy_v2/` (kills the `v2/` vs `4DLabV2` collision); 16 stale root docs →
+C0115,docs/Brain/HANDOFF_2026-06-06.md,18,8b8a65dbb6,,`ARCHIVE/root_docs_2026-06/`.
+C0116,docs/Brain/HANDOFF_2026-06-06.md,20,246dd9aea4,NON_DOMAIN,**Ratified (Q-A..Q-D):** v1 is sunset (archive each v1 lab once its v2 is built+green); v2 labs born
+C0117,docs/Brain/HANDOFF_2026-06-06.md,21,4c211282c0,,inside `labs/`; FX pack kept OUT (stays at `4DLab` root); consumer repoint + registry reconcile deferred
+C0118,docs/Brain/HANDOFF_2026-06-06.md,22,09acd72ccd,,to Stage 4 (COMLab). T-GV2-14 bank-asymmetry VOID in GASLab → re-homed to OBDLabV2.
+C0119,docs/Brain/HANDOFF_2026-06-06.md,25,86b830dbe7,,"- **Phases done:** 0 (freeze), 3 (brain), 4 (GASLab fork + v1 archive), 5 (archive sweep), 6 (husk"
+C0120,docs/Brain/HANDOFF_2026-06-06.md,27,20e32849ab,NON_DOMAIN,"- **Open:** `T-MIG-5` **blocked on F-9** — suite-runner SAI drift fixed, but the gate is still RED on"
+C0121,docs/Brain/HANDOFF_2026-06-06.md,28,7679a1be1b,,stale v2 expected-states; F-9 = refresh the corpus to the 34-value timing taxonomy (TestSuite-owned).
+C0122,docs/Brain/HANDOFF_2026-06-06.md,29,de4b3409a1,,- **Next roadmap stage:** OBDLab (Stage 2) in `labs/obdlab`.
+C0123,docs/Brain/HANDOFF_2026-06-06.md,32,96b593599f,,- **Bootstrap:** GASLab v2 = `4DLabV2/planning/sprints/stage1_gaslab/START_HERE.md` (root `CLAUDE.md`
+C0124,docs/Brain/HANDOFF_2026-06-06.md,33,c3bdb62cc9,,table updated). Stage-1 ledger has no runnable rows — that's correct (stage complete bar F-9).
+C0125,docs/Brain/HANDOFF_2026-06-06.md,34,ccb291bf0f,,- **Python on Windows:** activate the venv each PowerShell session — `.\.venv-wired\Scripts\Activate.ps1`
+C0126,docs/Brain/HANDOFF_2026-06-06.md,35,bbfdd14a55,,"— and `python -m pip install -e "".\4DLabV2\labs\gaslab[dev]""` so `ruff`/`pyright`/`pytest` are present."
+C0127,docs/Brain/HANDOFF_2026-06-06.md,36,5b8dc6f29c,,That's separate from the bash-sandbox Python 3.14.
+C0128,docs/Brain/HANDOFF_2026-06-16.md,1,a0eade82d4,,# 4DLabV2 — Session handoff (updated 2026-06-16) · coding-task focus
+C0129,docs/Brain/HANDOFF_2026-06-16.md,4,d9d6c96b72,,**DTCLab Stage 3 is closed** — `T-DTCV2-NOSTART-1` + its follow-up `T-DTCV2-NOSTART-1-FIX` are both done
+C0130,docs/Brain/HANDOFF_2026-06-16.md,5,3e04ec307c,,"and committed (`240f3c5`, `ed0b727`). GASLab / OBDLab / DTCLab all green. **Next stage: the COMLab rework"
+C0131,docs/Brain/HANDOFF_2026-06-16.md,6,5be162ad60,,(Stage 4 — the last lab). Not started; it needs architect specs before any coding.** One git housekeeping
+C0132,docs/Brain/HANDOFF_2026-06-16.md,10,86030fe294,,"GASLab ✅ · OBDLab ✅ · **DTCLab ✅ (just closed)** · **COMLab ⏳ Stage 4 — LAST, not yet reworked.**"
+C0133,docs/Brain/HANDOFF_2026-06-16.md,14,5172330d04,,- **`T-DTCV2-NOSTART-1`** (`240f3c5`): `Mode06MonitorState.MONITOR_ABORTED` + `monitor_incomplete` gate
+C0134,docs/Brain/HANDOFF_2026-06-16.md,17,595fee46e6,,- **`T-DTCV2-NOSTART-1-FIX`** (`ed0b727`): declared `ff_fuel_spark_cut_at_crank` as a real §12.3 field on
+C0135,docs/Brain/HANDOFF_2026-06-16.md,24,b6c3c31a33,,## ▶ Next: COMLab rework (Stage 4 — the last lab)
+C0136,docs/Brain/HANDOFF_2026-06-16.md,29,d674173c05,NON_DOMAIN,channel: `T-COMV2-NOSTART-1` reads `MONITOR_ABORTED` + `FreezeFrameRecord.ff_fuel_spark_cut_at_crank`
+C0137,docs/Brain/HANDOFF_2026-06-16.md,32,90d7c25443,NON_DOMAIN,- **First repair task:** the forward-reg IDs are corrupted to `ln` (should be `T-COMV2-NOSTART-1` /
+C0138,docs/Brain/HANDOFF_2026-06-16.md,33,9ef0f2e0ad,,"`EP-DTC-NOSTART-1`) in `labs/comlab/tasks/PROGRESS.md` + `comlab/config/proposals/{proposals,entries}.yaml`."
+C0139,docs/Brain/HANDOFF_2026-06-16.md,38,d22da0dfad,,"commits used ad-hoc ones (`240f3c5` = `Codex <codex@openai.com>`, `ed0b727` = `Codex <codex@localhost>`)."
+C0140,docs/Brain/HANDOFF_2026-06-16.md,42,8dc669af1d,,"git config user.name  ""<name>""          # repo default (owner identity, or ""4DLab automation"")"
+C0141,docs/Brain/HANDOFF_2026-06-16.md,47,6c617cb146,,"`git -c user.name=""Codex"" -c user.email=""codex@4dlab.local"" commit ...`."
+C0142,docs/Brain/HANDOFF_2026-06-16.md,59,b1c698768b,,"- 3 stale docstring counts (17/19 → 18): `vocabulary.py:19`, `family_map.py:3`,"
+C0143,docs/Brain/HANDOFF_2026-06-16.md,60,161f64fb74,,`routing_tag_mapper.py:7` — owned by unstarted `T-DTC-COMMENT-FIX`.
+C0144,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,4,7649c517c8,NON_DOMAIN,"**From:** Cowork on the Windows machine, 2026-06-26."
+C0145,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,10,06db443326,NON_DOMAIN,## 0. Read-me-first (how to use this handoff)
+C0146,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,19,e712829489,NON_DOMAIN,"- **Confirm the §4 decisions with the user before any destructive step** (deleting dirs, rebuilding"
+C0147,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,23,6e40618a7a,NON_DOMAIN,- Work top-to-bottom; the steps are ordered by dependency. Tick the §10 gates as you go.
+C0148,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,27,d7f957085b,NON_DOMAIN,## 1. Context & decisions already made
+C0149,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,29,6871ae95cc,,We are moving a Python diagnostic-engine monorepo (**4DLab / 4DLabV2**) off a flaky Windows box onto
+C0150,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,40,aa6b055bf3,,| Workspace root on Linux | `/agent_workspace` = **`4DLabV2` contents only** (D1 resolved; full `4DLab` stays on-hand off-mount) |
+C0151,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,51,8e0ce7c0e1,,"(""isolating profiles""). Full detail in the proposal §2.4–2.6."
+C0152,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,55,1652aa3117,NON_DOMAIN,"## 2. Pre-migration AUDIT SNAPSHOT (captured on Windows, 2026-06-26)"
+C0153,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,59,181c0414fe,,"- **Git:** branch `master`; last commit `4f6407a` (""T-WV2-3: env-gated OTel spans…""); **no remote"
+C0154,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,60,70786bb98a,,"configured**; **204 uncommitted changes** in the working tree (modifications **and deletions**, incl."
+C0155,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,61,6f8fb05427,,"`M AGENTS.md`, `M ROADMAP.md`, and deleted `labs/comlab/docs/wiki/*VOCABULARY*.md`). **3128 tracked files.**"
+C0156,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,64,830192871c,,- **Python:** target **3.14.6** (Windows venv `home = C:\Python314`). Linux needs `python3.14` installed.
+C0157,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,65,7856fa02c9,,"- **Editable-install targets (8):** `apps/wiredV2`, `labs/{comlab,dnalab,dtclab,gaslab,obdlab,symptomlab,vinlab}`."
+C0158,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,67,881e251f8c,NON_DOMAIN,- **`.gitignore` does NOT yet ignore `.env`** → must add a pattern before any per-coder `.env` is created (§6 Step F).
+C0159,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,68,6c0391a008,,- **Parent dependency (critical):** `C:\Workspace` is the **`4DLabV2` child**. Canon references a parent:
+C0160,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,69,240c759b87,,"`CLAUDE.md` → ""venv/sandbox inherited from the parent `4DLab` root … single source of truth is"
+C0161,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,70,bfdbb5e5df,,"`4DLab\CLAUDE.md`""; `AGENTS.md` → `4DLab/graphify-out/` canonical graph and `../v2-restructure/…`;"
+C0162,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,71,87f5138dad,,"`START_HERE.md` → `../v2-restructure/V2_WORKSPACE_STRUCTURE_PROPOSAL.md`, `../v2-restructure/EXECUTION_LOG.md`."
+C0163,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,72,e88709e19d,,- **D1 resolved (2026-06-26):** mount **only `4DLabV2`** at `/agent_workspace`; the rest of the parent
+C0164,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,73,056ce22eb2,,"`4DLab/` (UI, `v2-restructure/`, canonical `graphify-out/`, parent `CLAUDE.md`) stays **off-mount,"
+C0165,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,74,0a5b2dcfd1,NON_DOMAIN,on-hand** — keeps Cowork's mount small to avoid truncation. Consequence: `../v2-restructure/` and
+C0166,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,80,37ddf836bf,NON_DOMAIN,## 3. ⚠ MIGRATION-METHOD CORRECTION (supersedes proposal §1.1)
+C0167,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,82,14f028a801,,The proposal recommended migrating by `git clone`. **Do NOT do that here.** With **204 uncommitted
+C0168,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,86,827414b2e9,NON_DOMAIN,"- **Place the raw copy** at the target path (§6 Step B), keep its `.git` and working tree intact."
+C0169,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,87,114ae4efbc,NON_DOMAIN,"- After placing, **delete only the rebuild/skip dirs** that rode along (§6 Step C)."
+C0170,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,88,8aa8ab9a1d,,- Do **not** run `git add --renormalize` blindly — it would touch the 204 pending files. Line endings are
+C0171,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,93,5e4b1fc736,NON_DOMAIN,## 4. Decisions to CONFIRM with the user before building
+C0172,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,95,85261d3b2b,,**D1 — RESOLVED (2026-06-26): child-only.** `/agent_workspace` = the **`4DLabV2` contents directly**
+C0173,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,96,1a45566870,,"(the current `C:\Workspace`). The full `4DLab` parent is kept **on-hand, off-mount** to keep Cowork's"
+C0174,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,97,90a3591c1c,,mounted folder small. What this requires of you on Linux: the parent **`4DLab/CLAUDE.md`** (venv/sandbox/git
+C0175,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,99,0742e63117,NON_DOMAIN,"the one-file copy, see §8) before rebuilding the env. Leave the in-repo `../v2-restructure/` and"
+C0176,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,102,e0abe3b93f,,**D2 — Confirm raw-copy method (§3).** Confirm there is no remote to clone from and that the USB working
+C0177,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,103,5b014ce441,,"tree is authoritative, so we preserve the 204 uncommitted changes."
+C0178,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,105,b99eb3e2c6,,**D3 — omp rules-file format** (still unknown): pick `.cursor/rules/*.mdc` or `.clinerules` for the
+C0179,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,110,c44a0498a9,,## 5. Target layout on Linux (D1 = child-only)
+C0180,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,113,3ed954eb2f,,"/agent_workspace/                     # = the current C:\Workspace (4DLabV2 contents), flat"
+C0181,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,114,b592f464a9,NON_DOMAIN,├── CLAUDE.md                         # architect entrypoint (reframe per proposal §2.3-A)
+C0182,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,116,5a6e5ff5eb,NON_DOMAIN,"├── CLAUDE.local.md                   # NEW, git-ignored: machine-specific paths (proposal §5.3)"
+C0183,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,118,fe2d2176fe,NON_DOMAIN,├── labs/<lab>/tasks/lessons.md       # NEW: per-lab self-improvement loop (proposal §5.3)
+C0184,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,119,134845a38c,,"├── labs/<lab>/graph/v2_current/      # per-lab graphs (tracked; query, never rebuild)"
+C0185,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,120,ba6401d727,NON_DOMAIN,├── .agent/                           # thin identity+assignment plane (proposal §2.2)
+C0186,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,126,fe2efe5adf,,"**Off-mount, on-hand** (rest of the parent `4DLab/`): parent `4DLab/CLAUDE.md` (infra recipe — bring this"
+C0187,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,127,2d4692ef62,,"one file, §8), `4DLab/v2-restructure/`, canonical `4DLab/graphify-out/`, the UI and other parent files."
+C0188,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,132,fae56b90b0,NON_DOMAIN,## 6. Runbook (ordered)
+C0189,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,136,8e72e554ca,,"VM and runs Claude Code directly on the host. Install its deps (Node 18+, Electron, `@electron/asar`,"
+C0190,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,137,d7528fc9f6,,"p7zip, bubblewrap), run `./install.sh` (creates the `/sessions` symlink — sudo once), then"
+C0191,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,146,2e57ce86eb,,- Install Python **3.14.6** (pyenv/uv/deadsnakes) → `python3.14 --version`.
+C0192,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,149,99d4a9deb8,,"**Step B — Place the workspace (raw copy, §3).** Copy the USB tree to the target from **D1**. Keep `.git`"
+C0193,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,160,9303d61cf8,,"- `git mv AGENTS.md AGENTS.md` — **note `AGENTS.md` is among the 204 modified**, so do this *after* the"
+C0194,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,163,cac003faea,,"- `git status` should remain sane (≈204 pending + the rename). If CRLF appears, stop and ask before renormalising."
+C0195,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,165,ed5152f75b,,**Step E — Rebuild Python env** (authoritative recipe is the parent `4DLab/CLAUDE.md` — get that one file
+C0196,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,166,f11084d828,NON_DOMAIN,"from the user, §8/§9; the below is the reconstructed build):"
+C0197,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,169,1148e661ec,,python3.14 -m venv .sandbox-py
+C0198,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,170,3a6d0b1a1d,,python3.14 -m venv .venv-wired && source .venv-wired/bin/activate
+C0199,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,171,66f4b34ac9,,pip install -e apps/wiredV2 -e labs/comlab -e labs/dnalab -e labs/dtclab \
+C0200,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,174,603136e2ee,NON_DOMAIN,(If the user captured `pip freeze` on Windows — see §8 — install from that lock first for identical pins.)
+C0201,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,176,7c354dbdd0,,**Step F — Configure the two omp coders** (full detail proposal §2.4–2.6). Essentials:
+C0202,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,179,3ffbed86db,NON_DOMAIN,`tools.discoveryMode: explicit`) — copy the YAML from proposal §2.6.
+C0203,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,190,9af7355a44,NON_DOMAIN,"**Step G — Create role files** (bodies in proposal §2.3): architect `CLAUDE.md` (`@AGENTS.md`),"
+C0204,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,193,3d2aec8f54,,**Step H — Apply the Part-5 refinements** (proposal Part 5): tag the five rules `[invariant]` vs
+C0205,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,196,3bbf4205cc,,lean (~30–50 lines). Put the coder behavioural contract (Karpathy four rules + harness loop + **iteration
+C0206,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,199,7944318619,NON_DOMAIN,**Step I — Verify (§10).**
+C0207,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,203,6fe5b38ba7,NON_DOMAIN,## 7. File bodies
+C0208,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,205,b22413bafc,NON_DOMAIN,"Do not retype them here — they live in **`LINUX_MINT_MIGRATION_PROPOSAL.md` §2.3 (role files), §2.6"
+C0209,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,206,0be042bb38,,"(config.yml/.env), Part 5 (refinements)**. That file is on the USB. If it is missing, ask the user for it"
+C0210,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,211,cde1422f25,NON_DOMAIN,## 8. Pre-migration tasks for the HUMAN to do NOW (still on Windows)
+C0211,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,215,ffe7388a9a,,"1. **Copy `C:\Workspace` (4DLabV2) → `/agent_workspace`** (D1 = child-only, to keep Cowork's mount small)."
+C0212,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,216,27f5a8f6f1,,"Keep the **full `4DLab` parent on-hand** (USB/drive, *not* mounted) for the UI and anything else. **Also"
+C0213,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,217,61d2a988d6,,bring the single file `..\4DLab\CLAUDE.md`** (the venv/sandbox/git infra recipe) and have it ready to
+C0214,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,218,da82c37a87,,paste to me on Linux — it's the authoritative build recipe and won't be on the mount. `4DLab/v2-restructure/`
+C0215,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,219,5a4517fbe8,,"and the canonical `4DLab/graphify-out/` stay off-mount, fetched only if a task needs them. **(Highest priority.)**"
+C0216,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,220,939be66d64,,"2. **Commit the 204 uncommitted changes** as a restore checkpoint — there is **no remote**, so the working"
+C0217,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,223,3fb4c5dddf,NON_DOMAIN,"3. *(Optional, for identical deps)* From the Windows `.venv-wired`, run"
+C0218,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,224,4dcb6746fd,,`pip freeze > 4DLabV2/_migration/windows-pins.txt` so Linux can rebuild the exact versions.
+C0219,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,225,1ecdc6f68a,,4. Note Python **3.14.6** is required on Mint.
+C0220,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,229,203324ec25,NON_DOMAIN,## 9. Open items / unknowns
+C0221,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,231,ae0581554e,,"- **D2/D3** above (raw-copy confirm, omp rules format). **D1 resolved = child-only.**"
+C0222,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,232,2388cdbd0f,,- **Parent `4DLab/CLAUDE.md` is needed** for the authoritative venv/sandbox/git recipe and is off-mount —
+C0223,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,235,9bc6465520,,built (the parent `4DLab/CLAUDE.md` should say).
+C0224,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,240,d38b155223,NON_DOMAIN,## 10. Definition of done (new environment)
+C0225,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,242,7d306631f8,,- [ ] `/agent_workspace` = 4DLabV2 contents; parent `4DLab/CLAUDE.md` recipe obtained (on-hand/pasted).
+C0226,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,246,6e0046eab4,,`ruff check .` → `pyright <pkg>/` → `.sandbox-py/bin/python3.14 -m pytest -x -q`.
+C0227,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,247,e5b93d0c79,,- [ ] Graphs queryable without rebuild (`python3 scripts/graph_health.py <lab>`).
+C0228,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,253,5a7530185b,,- [ ] The 204 pre-migration changes are accounted for (committed or intentionally preserved).
+C0229,docs/Brain/HANDOFF_2026-06-27_migration_state.md,1,2495cda808,,# HANDOFF — 4DLabV2 Linux migration: state at 2026-06-27 (resume next session)
+C0230,docs/Brain/HANDOFF_2026-06-27_migration_state.md,4,8016d71d11,,"**From:** Cowork, 2026-06-26 → 27. **Prior runbook:** `HANDOFF_2026-06-26_linux_migration.md` +"
+C0231,docs/Brain/HANDOFF_2026-06-27_migration_state.md,9,9c8d7f83e9,NON_DOMAIN,## 0. TL;DR
+C0232,docs/Brain/HANDOFF_2026-06-27_migration_state.md,11,68b5f535d4,,"The 4DLabV2 working tree is placed at `/agent_workspace` (lean), the config/canon is adapted to Linux,"
+C0233,docs/Brain/HANDOFF_2026-06-27_migration_state.md,13,c813ce9868,,"verified. **Three things block the finish, all needing you:** (1) `/login` each coder profile,"
+C0234,docs/Brain/HANDOFF_2026-06-27_migration_state.md,14,22db16d295,,"(2) drop the parent `4DLab/CLAUDE.md` so the shared venv can be built, (3) bring the real `.git`."
+C0235,docs/Brain/HANDOFF_2026-06-27_migration_state.md,19,4c50cc46c6,,"## 0a. UPDATE — 2026-06-27 (session 2): venv built, parent CLAUDE.md adapted in-mount"
+C0236,docs/Brain/HANDOFF_2026-06-27_migration_state.md,24,24a03dc91f,,- **#14 shared venv — BUILT and verified.** `/agent_workspace/.venv-wired` created with `uv` on the
+C0237,docs/Brain/HANDOFF_2026-06-27_migration_state.md,25,5d87f06378,,host's permanent `python3.14` (3.14.6); its interpreter **symlinks to** the host uv install — it *is*
+C0238,docs/Brain/HANDOFF_2026-06-27_migration_state.md,26,c0f8015358,,"the already-set environment the owner asked to reuse, not a copy. All 8 packages installed editable"
+C0239,docs/Brain/HANDOFF_2026-06-27_migration_state.md,27,f99d5fa33e,,(`comlab dnalab dtclab gaslab obdlab symptomlab vinlab wiredv2`) + `pytest pytest-cov ruff pyright
+C0240,docs/Brain/HANDOFF_2026-06-27_migration_state.md,28,3ef2d26a84,,"jsonschema`. Verified: **gaslab inner loop green** (ruff clean · pyright 0 errors · 208 passed),"
+C0241,docs/Brain/HANDOFF_2026-06-27_migration_state.md,29,f7f318eac2,,"comlab collects 513 tests, 987+ tests discoverable."
+C0242,docs/Brain/HANDOFF_2026-06-27_migration_state.md,33,fd72700be2,,- **Parent `4DLab/CLAUDE.md` — adapted to Linux and brought in-mount** as
+C0243,docs/Brain/HANDOFF_2026-06-27_migration_state.md,34,860b000f5a,,**`/agent_workspace/4DLab_CLAUDE.md`** (Windows `.venv-wired`/sandbox sections replaced with the
+C0244,docs/Brain/HANDOFF_2026-06-27_migration_state.md,37,1fb0817bb1,,"now resolve: `CLAUDE.md` (infra), `AGENTS.md` line 29 (""Progress the app forward"") and line 46 (infra)."
+C0245,docs/Brain/HANDOFF_2026-06-27_migration_state.md,46,af134ad743,,"""pydantic missing-import"" errors. (Captured in `4DLab_CLAUDE.md` → Python environment.)"
+C0246,docs/Brain/HANDOFF_2026-06-27_migration_state.md,50,ba68481f58,,- **obdlab 4 pre-existing failures.** `labs/obdlab/tests/unit/test_dna_view.py::test_dna_enum_values_in_wiki`
+C0247,docs/Brain/HANDOFF_2026-06-27_migration_state.md,51,acc2cf6523,,"(anchors 1–3 + one more) fail on an enum-vs-wiki **data mismatch** — tests import and run fine, so it's a"
+C0248,docs/Brain/HANDOFF_2026-06-27_migration_state.md,52,7872c3fff1,,"content/code issue for a coder, **not** an env problem. 384 obdlab tests pass."
+C0249,docs/Brain/HANDOFF_2026-06-27_migration_state.md,53,e5bbe8e666,,- **Cross-tree pytest artifact.** Collecting `labs` + `apps` together throws ~39 duplicate-test-basename
+C0250,docs/Brain/HANDOFF_2026-06-27_migration_state.md,56,90b9c394fd,,"**Still on you (unchanged):** (1) `/login` each coder profile (`omp --profile codex|agy` → `/login`),"
+C0251,docs/Brain/HANDOFF_2026-06-27_migration_state.md,57,77f6a9e44a,,(2) bring the real `.git` (you're deferring this until you provide the data).
+C0252,docs/Brain/HANDOFF_2026-06-27_migration_state.md,61,b56290d1c0,NON_DOMAIN,## 1. Environment facts (verified this session)
+C0253,docs/Brain/HANDOFF_2026-06-27_migration_state.md,65,840ea6058c,,"- **Workspace:** `/agent_workspace` = 4DLabV2 **child-only**, lean **552 MB** (24k files)."
+C0254,docs/Brain/HANDOFF_2026-06-27_migration_state.md,68,9109e763e4,,- **Python:** `python3.14` = **3.14.6** (uv) at `/home/m/.local/bin/python3.14`. Bare interpreter has
+C0255,docs/Brain/HANDOFF_2026-06-27_migration_state.md,70,dc4a280c34,,- **omp:** **16.1.19** at `/home/m/.local/bin/omp`. Default agent dir `/home/m/.omp/agent` (already logged
+C0256,docs/Brain/HANDOFF_2026-06-27_migration_state.md,72,50e821df32,,"- **Coder models available in catalog:** `gpt-5.5` (provider `openai-codex`),"
+C0257,docs/Brain/HANDOFF_2026-06-27_migration_state.md,73,7c216a6a88,,`gemini-3.5-flash` (provider `google-antigravity`).
+C0258,docs/Brain/HANDOFF_2026-06-27_migration_state.md,77,3a3e826be7,NON_DOMAIN,## 2. Done & verified  (§10 Definition-of-Done items that pass now)
+C0259,docs/Brain/HANDOFF_2026-06-27_migration_state.md,79,10c266db0b,,- [x] `/agent_workspace` = 4DLabV2 contents; lean mount; caches/`graphify-out`/`ARCHIVE`/Windows cruft/
+C0260,docs/Brain/HANDOFF_2026-06-27_migration_state.md,80,441d52c54b,,dead Windows venvs excluded or removed; **per-lab graphs intact** (105 graph dirs).
+C0261,docs/Brain/HANDOFF_2026-06-27_migration_state.md,81,bc819174a4,,- [x] `AGENTS.md` at root (capitalised); **0 stale lowercase `agents.md` refs** (the single remaining hit
+C0262,docs/Brain/HANDOFF_2026-06-27_migration_state.md,85,0463975053,,"- [x] Line endings normalised to **LF** across 1,432 files."
+C0263,docs/Brain/HANDOFF_2026-06-27_migration_state.md,88,5220e0863d,,- [x] **Lane separation (D3) enforced** via omp **TTSR** rules in `.omp/rules/` — `lane-guard-no-graphify`
+C0264,docs/Brain/HANDOFF_2026-06-27_migration_state.md,90,ce8c714bcf,,"- [x] Coder profiles isolated + pinned: **Codex → `openai-codex/gpt-5.5`**,"
+C0265,docs/Brain/HANDOFF_2026-06-27_migration_state.md,91,db354134bc,,"**Agy → `google-antigravity/gemini-3.5-flash`**, both `memory.backend: mnemopi`."
+C0266,docs/Brain/HANDOFF_2026-06-27_migration_state.md,93,2be76ea76b,,- [x] **Graphs queryable without rebuild** — all 7 labs have `v2_current/graph.json`; obdlab health check
+C0267,docs/Brain/HANDOFF_2026-06-27_migration_state.md,94,b1fcdb55f2,,"passed (1245 nodes, 1664 links, 0 dangling)."
+C0268,docs/Brain/HANDOFF_2026-06-27_migration_state.md,103,288d28b602,NON_DOMAIN,## 3. Decisions locked this session
+C0269,docs/Brain/HANDOFF_2026-06-27_migration_state.md,107,68ce85da53,,| D1 | **Child-only** mount; lean. `labs/vinlab/mysql_data` (482 MB) and top-level `ARCHIVE/` (641 MB) **excluded** — fetch from the Desktop copy if needed. |
+C0270,docs/Brain/HANDOFF_2026-06-27_migration_state.md,108,fae39a9fe6,,| Git | **No git now.** You will bring the real `.git` for 4DLab (and the UI) later. No `git init` was run (would clash with the incoming repo). |
+C0271,docs/Brain/HANDOFF_2026-06-27_migration_state.md,109,1a1c2dd35b,,| D3 | Lane-guard = omp **TTSR** rules (`.omp/rules/*.md`) + hard boundaries in each coder's identity file. Architect vs coder separation is the priority and is enforced. |
+C0272,docs/Brain/HANDOFF_2026-06-27_migration_state.md,110,c9ca3bfae8,,| Config | `tools.discoveryMode: explicit` (from proposal §2.6) is **invalid** in omp 16.1.19 (valid: `auto\|off\|mcp-only\|all`) — left at `auto`. Profiles use the **native `--profile`** flag (supersedes `PI_CODING_AGENT_DIR`). `memory.backend: mnemopi` set per profile. |
+C0273,docs/Brain/HANDOFF_2026-06-27_migration_state.md,111,5027a566f5,,"| Models | Codex = `gpt-5.5`, Agy = `gemini-3.5-flash`, both via **Pro subscription, no API keys**. |"
+C0274,docs/Brain/HANDOFF_2026-06-27_migration_state.md,112,29ad153f4c,,"| Refs | **Replace-all** lowercase `agents.md` → `AGENTS.md` (27 files), incl. the migration docs — *note:* `HANDOFF_2026-06-26…` and `LINUX_MINT_MIGRATION_PROPOSAL.md` now read oddly where they narrate the rename. Restore those two from the Desktop copy if you want the original wording. |"
+C0275,docs/Brain/HANDOFF_2026-06-27_migration_state.md,113,eeb4fcc7a9,,"| Windows residue | ~85 files still contain PowerShell/`C:\` command examples → **leave for now, fix per-file** as labs are worked (boot canon is already Linux-correct). |"
+C0276,docs/Brain/HANDOFF_2026-06-27_migration_state.md,117,ef7626d174,NON_DOMAIN,## 4. Artifacts created / changed this session
+C0277,docs/Brain/HANDOFF_2026-06-27_migration_state.md,129,4d9474cd0f,,"**Bulk edits:** renamed `agents.md`→`AGENTS.md`; de-staled 27 files; CRLF→LF on 1,432 files; removed"
+C0278,docs/Brain/HANDOFF_2026-06-27_migration_state.md,130,5f1d5b5d4d,,3 dead Windows venvs (265 MB) + stray `app/`/`.venv`.
+C0279,docs/Brain/HANDOFF_2026-06-27_migration_state.md,134,dd49caddd1,NON_DOMAIN,## 5. Action items for YOU (ordered — these unblock the rest)
+C0280,docs/Brain/HANDOFF_2026-06-27_migration_state.md,136,a8994f87d3,NON_DOMAIN,1. **Authenticate the coders (one-time each):**
+C0281,docs/Brain/HANDOFF_2026-06-27_migration_state.md,137,45f0dc642e,,- `omp --profile codex` → `/login` → ChatGPT/Codex Pro (for `gpt-5.5`).
+C0282,docs/Brain/HANDOFF_2026-06-27_migration_state.md,138,4585314d6d,,- `omp --profile agy`   → `/login` → Google/Gemini Pro (for `gemini-3.5-flash`).
+C0283,docs/Brain/HANDOFF_2026-06-27_migration_state.md,140,82602b9b2d,,2. **Drop the parent `4DLab/CLAUDE.md`** into `/agent_workspace` (or paste it). It's the authoritative
+C0284,docs/Brain/HANDOFF_2026-06-27_migration_state.md,142,14bf67f3cd,,3. **Bring the real `.git`** for 4DLab (and the UI) when ready → restores history/rollback.
+C0285,docs/Brain/HANDOFF_2026-06-27_migration_state.md,146,a2130c20a8,NON_DOMAIN,## 6. Remaining tasks (the to-do)
+C0286,docs/Brain/HANDOFF_2026-06-27_migration_state.md,148,5d255e7a6a,,"- **#14 — Build the shared venv** (after action item #2). Reconstructed recipe (handoff §6 Step E),"
+C0287,docs/Brain/HANDOFF_2026-06-27_migration_state.md,152,7ad77e04a0,,python3.14 -m venv .sandbox-py
+C0288,docs/Brain/HANDOFF_2026-06-27_migration_state.md,153,656df5dbda,,python3.14 -m venv .venv-wired && source .venv-wired/bin/activate
+C0289,docs/Brain/HANDOFF_2026-06-27_migration_state.md,154,2b6c731df3,,pip install -e apps/wiredV2 -e labs/comlab -e labs/dnalab -e labs/dtclab \
+C0290,docs/Brain/HANDOFF_2026-06-27_migration_state.md,158,6dff50686e,,"- **#15 — Finish verification** once venv + logins exist: inner loop green, and each coder correctly"
+C0291,docs/Brain/HANDOFF_2026-06-27_migration_state.md,160,2cdb5ad890,,- **#16 — Windows-command residue:** ~85 files with PowerShell/`C:\` examples; fix per-file as labs are picked up.
+C0292,docs/Brain/HANDOFF_2026-06-27_migration_state.md,161,ec13824987,,"- **#10 — Git:** add a Linux `.gitignore` (with `.env`), `core.ignorecase false`, once the real `.git` lands."
+C0293,docs/Brain/HANDOFF_2026-06-27_migration_state.md,167,dc67a5b88e,NON_DOMAIN,## 7. How to resume next session (quick start)
+C0294,docs/Brain/HANDOFF_2026-06-27_migration_state.md,169,63d650fb80,NON_DOMAIN,1. Boot order is unchanged: `START_HERE.md` → `ROADMAP.md` → active lab `wiki/`+`graph/` →
+C0295,docs/Brain/HANDOFF_2026-06-27_migration_state.md,171,7362fb99bc,,2. If the parent `4DLab/CLAUDE.md` is now present → build the venv (§6 #14) → run §6 #15 verification.
+C0296,docs/Brain/HANDOFF_2026-06-27_migration_state.md,172,269c71acba,NON_DOMAIN,3. To restore anything excluded from the mount:
+C0297,docs/Brain/HANDOFF_2026-06-27_migration_state.md,177,717e2cb42c,NON_DOMAIN,"4. Assign a coder by writing a pointer in `.agent/assignments.md` (e.g. `Codex → T-OBDV2-7`), one task per coder."
+C0298,docs/Brain/HANDOFF_2026-06-27_migration_state.md,181,230dda3bbe,NON_DOMAIN,## 8. Notes / watch-outs
+C0299,docs/Brain/HANDOFF_2026-06-27_migration_state.md,185,e1d6f776f0,,"- Secrets: per-coder `.env` (if any) goes in each omp **profile** agent dir, `chmod 600` — never in"
+C0300,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,3,00ecac6e8c,NON_DOMAIN,"**Date:** 2026-06-26 · **Author:** Cowork (architect) · **Status:** proposal, for review"
+C0301,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,15,9db840811f,NON_DOMAIN,1. **omp does not use `CODEX_HOME`.** That env var belongs to OpenAI Codex. omp keeps its per-machine
+C0302,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,20,7fe2f8ece4,NON_DOMAIN,identity pointer. Not `CODEX_HOME`. (Confirmed against omp.sh/docs — see §2.4/§2.6.)
+C0303,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,21,c65a7d91df,NON_DOMAIN,"2. **`MEMORY.md` in omp is an *engine-managed* file, not a repo file you hand-write.** With"
+C0304,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,26,f24b5d32c4,NON_DOMAIN,(§2.5/§2.6); don't assume a repo `MEMORY.md` feeds the agent.
+C0305,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,27,cba95c7c94,NON_DOMAIN,3. **`AGENTS.md` (lowercase) will silently stop loading on Linux.** Linux is case-sensitive; omp and
+C0306,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,29,d2ec9ec5e6,NON_DOMAIN,accident. Rename it (§1.4) or the coders boot with *no shared rules*.
+C0307,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,37,1c8ebadb6c,,## Part 1 — Linux folder structure & what to copy vs. rebuild
+C0308,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,39,a5ed6a6fee,NON_DOMAIN,"### 1.1 Migrate with **git**, not a raw file copy"
+C0309,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,57,c6baa67b1d,,`dos2unix` afterward.
+C0310,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,63,87500082f7,,git bundle create 4dlab.bundle --all
+C0311,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,67,6d5ecd8747,,git clone /path/to/4dlab.bundle /agent_workspace && cd /agent_workspace
+C0312,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,71,0aac004530,NON_DOMAIN,"### 1.2 Untracked-but-wanted data (copy separately, with rsync)"
+C0313,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,82,87f0d4c33e,,"Per-lab **graphs** (`labs/<lab>/graph/v2_current/`) are under `labs/` and tracked, so they arrive with"
+C0314,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,86,09f830e876,NON_DOMAIN,### 1.3 Copy / Rebuild / Skip — the decision table
+C0315,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,93,29aac9ac45,,| `.sandbox-py/` (Python 3.14) | **Rebuild** | Windows layout; on Linux it's `bin/python3.14` |
+C0316,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,98,3e1e0f42ce,NON_DOMAIN,### 1.4 The four Linux gotchas (Windows let these slide)
+C0317,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,100,831aa57354,NON_DOMAIN,1. **Case sensitivity.** Rename the router so omp/Codex find it:
+C0318,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,107,a0989f06c6,NON_DOMAIN,2. **Line endings.** Covered by `.gitattributes` *if you migrate via git*. If anything looks CRLF:
+C0319,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,109,6fa9319794,NON_DOMAIN,3. **Exec bits.** Shell/Python entry scripts need `+x`: `chmod +x scripts/*.py task.sh _skills/**/*.sh`
+C0320,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,111,ced3faaf89,NON_DOMAIN,"4. **`CLAUDE.md` ""Environment Rules"" flips.** Today it says *""treat all files as case-insensitive to"
+C0321,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,113,6172fd2deb,,"""case-sensitive; `AGENTS.md` is exact."" (Small edit; flagged, not done — Part 1 is yours to run.)"
+C0322,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,115,4450ddafe4,,### 1.5 ⚠ Confirm the **parent `4DLab`** dependency before you clone
+C0323,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,118,6f0e74c113,,"`4DLab` root**, and it references `../v2-restructure/`. That means **`C:\Workspace` is the `4DLabV2`"
+C0324,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,120,b649cd6486,NON_DOMAIN,parent's venv recipe and the `v2-restructure` execution log.
+C0325,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,122,8769a4b57a,,**Resolved (2026-06-26): child-only.** `/agent_workspace` = the **`4DLabV2` contents only** (keeps
+C0326,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,123,9afa7b48c5,,"Cowork's mount small to avoid truncation). The full `4DLab` parent stays **on-hand, off-mount**. Bring the"
+C0327,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,124,277f49c2fe,,single file `4DLab/CLAUDE.md` (the venv/sandbox/git infra recipe) so the Linux build is reproducible;
+C0328,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,125,7e2472011c,,`4DLab/v2-restructure/` and the canonical `4DLab/graphify-out/` are fetched from the on-hand copy only if a
+C0329,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,128,9ffe0de60e,,### 1.6 Rebuild infra (Python 3.14 sandbox + wired venv)
+C0330,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,130,c640a755a3,,"Per your memory (`4dlab-python-314-only`): run python/pytest via `.sandbox-py/bin/python3.14`, never"
+C0331,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,131,4273eb93f1,,system 3.10. On Linux:
+C0332,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,134,47386e8ee6,,"cd /agent_workspace                       # = the 4DLabV2 contents (D1 resolved, §1.5)"
+C0333,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,135,e229d38882,,python3.14 -m venv .sandbox-py            # install 3.14 first if Mint lacks it (deadsnakes/pyenv/uv)
+C0334,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,136,86003f5460,,python3.14 -m venv .venv-wired
+C0335,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,138,8155a87b07,,# editable-install each lab so ruff/pyright/pytest resolve (exact list per parent 4DLab/CLAUDE.md)
+C0336,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,143,0b13dbc46e,,`.sandbox-py/bin/python3.14 -m pytest -x -q`.
+C0337,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,147,4bfdbb1535,,## Part 2 — Configuring Codex & Agy (the actual ask)
+C0338,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,152,4530b105cc,NON_DOMAIN,### 2.1 Who loads which file
+C0339,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,156,ac7df6c054,NON_DOMAIN,| **Architect** | Cowork (this app) | `/agent_workspace/CLAUDE.md` + `/home/m/.claude` memory | §2.3 file **A** |
+C0340,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,157,6fcd49d456,NON_DOMAIN,"| **Codex** (coder) | omp | `/agent_workspace/AGENTS.md` (shared, root) | launch pointer → §2.3 file **C** + lane rule **F** |"
+C0341,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,158,12729562fb,NON_DOMAIN,"| **Agy** (coder) | omp | `/agent_workspace/AGENTS.md` (shared, root) | launch pointer → §2.3 file **D** + lane rule **F** |"
+C0342,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,162,9666603abb,NON_DOMAIN,"is injected at launch (§2.4), never baked into the root file."
+C0343,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,164,31f5b7d48a,NON_DOMAIN,### 2.2 Reconcile `setup.md`'s `.agent/` plane with your `labs/<lab>/tasks/` canon
+C0344,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,185,d8067ea8d7,NON_DOMAIN,"└── assignments.md              #     manager writes ""Codex → T-OBDV2-7"" here (pointers, not specs)"
+C0345,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,190,321f06f91a,NON_DOMAIN,### 2.3 The files (copy-paste bodies)
+C0346,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,198,bf0044f265,,# CLAUDE.md — 4DLab architect entrypoint (Cowork)
+C0347,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,206,297af0b655,NON_DOMAIN,1. START_HERE.md → ROADMAP.md (stage order: GASLab → OBDLab → DTCLab → COMLab last).
+C0348,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,207,523105a84a,NON_DOMAIN,2. The active lab's wiki/ + graph/ (query the graph; never rebuild it).
+C0349,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,208,ec14bc71cc,NON_DOMAIN,3. The lab ledger `labs/<lab>/tasks/PROGRESS.md` — first `pending` row is next runnable.
+C0350,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,214,27a40d3177,NON_DOMAIN,- Record the assignment as a pointer in `.agent/assignments.md` (e.g. `Codex → T-OBDV2-7`).
+C0351,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,228,04542b38a3,,"(1) rename the file to `AGENTS.md`, and (2) append this short block so omp coders know their lane:"
+C0352,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,264,289298aeb1,NON_DOMAIN,"1. Read shared AGENTS.md, then this file."
+C0353,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,265,6b4957d38f,NON_DOMAIN,2. Read your assignment + the task spec it points to.
+C0354,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,266,615331f741,NON_DOMAIN,3. Inner loop: ruff → pyright → pytest. Fill both gate blocks. Flip the ledger. Stop.
+C0355,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,303,02310acc4d,NON_DOMAIN,### 2.4 Launch so identities don't mix (the `CODEX_HOME` replacement)
+C0356,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,309,111af102a9,,**Lever 1 — `PI_CODING_AGENT_DIR`: a separate agent dir per coder.** This is omp's documented
+C0357,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,328,8750acf59d,,Confirm the resulting dir with `omp config path` after first launch. Put each command in a 2-line
+C0358,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,331,1d75f22c8f,,"**Lever 2 — the launch identity pointer (the `-p` line above).** Since omp has no per-config ""system"
+C0359,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,341,e53a9dc0a4,NON_DOMAIN,"### 2.5 Memory — pick a backend, keep the layers separate"
+C0360,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,355,4f86ddc4ff,NON_DOMAIN,"`PI_CODING_AGENT_DIR` from §2.4 each coder automatically gets its **own** bank; without it, both coders"
+C0361,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,362,532939b907,,| Architect memory | Cowork | `/home/m/.claude/…` (auto index) | Cowork (your `4dlab-*` facts) |
+C0362,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,370,7f7a51bbb1,NON_DOMAIN,### 2.6 Per-coder `config.yml` (drop in each agent dir)
+C0363,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,379,993b9c8850,,default: anthropic/claude-sonnet-4-5     # your normal coding model
+C0364,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,380,63c4af2cbb,,smol:    anthropic/claude-haiku-4-5      # cheap subagent fan-out
+C0365,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,381,621907d6c0,,plan:    anthropic/claude-opus-4-6:high  # plan-mode planner
+C0366,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,390,f79283c706,,"`~/.omp/.env` → `~/.env`. Keep provider keys per-coder in the agent-dir `.env`, `chmod 600`, and add"
+C0367,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,394,b41d775a54,,"# /home/m/.omp-codex/agent/.env   (chmod 600, never committed)"
+C0368,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,399,85f4dd5456,,"`PI_NO_PTY=1` (if the bash PTY misbehaves on Mint), `PI_TASK_MAX_OUTPUT_LINES` (cap subagent output)."
+C0369,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,403,4271ee7843,,## Part 3 — Reaching Medium articles behind the paywall
+C0370,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,414,a7d2f11fe5,NON_DOMAIN,"1. **Claude-in-Chrome extension (recommended).** With you logged into Medium in Chrome, I drive the"
+C0371,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,417,96a39343ec,NON_DOMAIN,"2. **Save logged-in → drop in workspace.** Open the article while logged in, *Print → Save as PDF* (or"
+C0372,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,421,ed89945d94,NON_DOMAIN,"3. **Paste the text.** Quickest for a single article; you copy, I work from it."
+C0373,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,422,18dbafb9b1,NON_DOMAIN,"4. **firecrawl, properly set up.** `npm i -g firecrawl-cli`, `firecrawl login --browser`, then pass your"
+C0374,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,426,b0d5332fe8,,"For one-off reading of your own subscribed articles, option **1** or **2** is the clean path."
+C0375,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,430,c008064142,,## Part 5 — Field-report ideas worth adopting (from the Medium reading)
+C0376,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,435,0a18dc7a85,,4DLab canon; a few things are genuinely new for us.
+C0377,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,437,6b01995d09,NON_DOMAIN,### 5.1 The separation model → map each layer to a file (and stop duplicating)
+C0378,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,458,f2a38a6f33,NON_DOMAIN,### 5.2 The coder behavioral contract (put this in Codex/Agy identity files)
+C0379,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,463,48f360e78e,NON_DOMAIN,"1. **Think before coding** — state assumptions, surface both readings, push back if simpler exists = our"
+C0380,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,465,8aaf032e1b,NON_DOMAIN,2. **Simplicity / surgical / minimal impact** — touch only what the task needs.
+C0381,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,466,aecc4739a7,NON_DOMAIN,"3. **Goal-driven, verifiable end state, then loop** build→check→fix until the harness passes. Our harness"
+C0382,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,469,6f25361882,NON_DOMAIN,"4. **Never mark done on ""looks correct""** — prove it (""would a staff engineer approve?"") = our two gate"
+C0383,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,475,c6e4782e83,,"change, `/review` (reviewer subagents, P0–P3 verdict) before flipping the ledger, `/commit` for atomic"
+C0384,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,478,1ab0168522,NON_DOMAIN,### 5.3 Memory — adopt two concrete patterns
+C0385,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,487,7b1de67715,,the 200-line/25KB index discipline is exactly how the Cowork architect memory at `/home/m/.claude`
+C0386,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,490,ec10d5a655,NON_DOMAIN,"### 5.4 Wiki/Vault (Karpathy's ""LLM-maintained wiki"") → tighten the schema"
+C0387,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,498,a508f62c09,NON_DOMAIN,### 5.5 The skeptic's counterpoint (from the comments — keep us honest)
+C0388,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,503,0f3c3a0930,,and our signal/noise rule: **keep `AGENTS.md`/`CLAUDE.md` lean (~30–50 lines of project rules)**; don't
+C0389,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,510,d9f300f565,,## Part 4 — Verification checklist (don't trust the migration until these pass)
+C0390,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,521,6e0046eab4,,`ruff check .` → `pyright <pkg>/` → `.sandbox-py/bin/python3.14 -m pytest -x -q`.
+C0391,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,522,f62b3bfe7d,,- [ ] Graphs queryable without rebuild: `python3 scripts/graph_health.py <lab>` (or your equivalent).
+C0392,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,524,d93fdeaf76,,- [ ] Parent-`4DLab` decision (§1.5) made and paths rewritten accordingly.
+C0393,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,528,5cdb9ec287,,1. **§1.5** — does `/agent_workspace` map to the parent `4DLab` or the `4DLabV2` child? (Changes every path table.)
+C0394,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,529,cdc6be7ec4,NON_DOMAIN,"2. **Rule-file format (the only remaining unknown).** omp discovers ""rule files"" from the cwd, but the"
+C0395,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,533,00f0d8916d,NON_DOMAIN,ready lane-guard. Until then the AGENTS.md hard-boundaries (§2.3 **C**/**D**) are the guardrail.
+C0396,docs/Brain/LINUX_MINT_MIGRATION_PROPOSAL.md,539,75d5187cfc,,project's own `AGENTS.md` and README on github.com/can1357/oh-my-pi.
+C0397,docs/Brain/MIGRATION_MANIFEST.md,1,cb211d903f,,# 4DLabV2 — Migration Manifest (Phase-1 deliverable)
+C0398,docs/Brain/MIGRATION_MANIFEST.md,3,bdf0bfb2f7,NON_DOMAIN,**Date:** 2026-06-05 · **Author:** architect · **Companion to:** `MIGRATION_STRATEGY.md`
+C0399,docs/Brain/MIGRATION_MANIFEST.md,4,053d1a6236,,**Role:** the **single source of truth** for every old→new path and every reference rewrite. Phase 3–6
+C0400,docs/Brain/MIGRATION_MANIFEST.md,7,983b313121,,All paths are relative to the repo root `4DLab/` unless absolute. The new home is `4DLab/4DLabV2/`.
+C0401,docs/Brain/MIGRATION_MANIFEST.md,11,7926365e4b,NON_DOMAIN,"1. **Copy, don't move.** `copy old → new`, run the §F grep gate, **then** delete the old. Never"
+C0402,docs/Brain/MIGRATION_MANIFEST.md,12,527bfe3086,,in-place `mv` — the source is the rollback until the gate is green (RISK R6).
+C0403,docs/Brain/MIGRATION_MANIFEST.md,13,3e9d5f0637,,"2. **One phase = one session** (Phase 3 brain, Phase 4 code, Phase 5 archive, Phase 6 verify)."
+C0404,docs/Brain/MIGRATION_MANIFEST.md,14,abc64702d6,NON_DOMAIN,3. **Rewrite rule for migrated docs:** add this line to the top of each migrated ledger/task once —
+C0405,docs/Brain/MIGRATION_MANIFEST.md,15,632987e31e,,"*""Paths in this file are relative to the `4DLab/` repo root.""* — then apply §C so every link is"
+C0406,docs/Brain/MIGRATION_MANIFEST.md,17,06c86dc3e9,,4. Do **not** start until Phase 0 freeze gate is met (ledger has zero `in_progress`; T-GV2-15 done;
+C0407,docs/Brain/MIGRATION_MANIFEST.md,18,959b9ec089,NON_DOMAIN,T-GV2-14 dispositioned).
+C0408,docs/Brain/MIGRATION_MANIFEST.md,26,40b9afcafd,,"| 0 freeze | **DONE** 2026-06-05 | T-GV2-14 `void`, T-GV2-15 `done`; ledger has no pending/in_progress/blocked. |"
+C0409,docs/Brain/MIGRATION_MANIFEST.md,27,df6bd12ebb,,"| 3 brain relocation | **DONE** 2026-06-05 | 40 GASLabV2 docs + audit + ROADMAP + SEQUENCING → `4DLabV2/`; refs rewritten in `CLAUDE.md`, PROPOSAL, `GRAPH_REPORT.md`, `T-TH-14`; sources deleted; **token gate PASS**. Empty `GASLabV2/` husk remains (file lock; `rmdir` later — git ignores empty dirs). |"
+C0410,docs/Brain/MIGRATION_MANIFEST.md,28,94f595104e,,"| 5 archive sweep | **DONE** 2026-06-05 | legacy `v2/` → `ARCHIVE/legacy_v2/` (1,972 files — collision killed); 16 superseded root docs → `ARCHIVE/root_docs_2026-06/`; `ARCHIVE/README.md` banner added. |"
+C0411,docs/Brain/MIGRATION_MANIFEST.md,29,25907fb900,,"| 4 code fork | **DONE** | `T-MIG-4`. Fork is canonical at `4DLabV2/labs/gaslab`; `GASLab/` archived to `ARCHIVE/legacy_gaslab_v1/`; `ARCHIVE/README.md` banner added. Post-archive gate green: ruff clean, pyright 0 errors, 207 GAS passed, import resolves to fork, `test_composition.py` 48 passed, content byte-identical. `docs/wiki/{GAS_VOCABULARY,GAS_WIKI}.md` copied (real files, needed by `test_validators.py`). Suite-runner SAI staleness carved to `T-MIG-5`. |"
+C0412,docs/Brain/MIGRATION_MANIFEST.md,30,7ef7ca92c0,,"| 4b follow-up | **DONE** 2026-06-06 | `T-MIG-5`: SAI drift fixed, and expected-state corpus refreshed to the v2 timing taxonomy and specificity rules under F-9. All four suite CSVs run 100% green (passes: with-DNA 48/48, basic 51/51, high-idle with-DNA 48/48, high-idle basic 48/48). |"
+C0413,docs/Brain/MIGRATION_MANIFEST.md,31,d44965b9a7,,| 6 verify + commit | **DONE** 2026-06-06 | bootstrap row updated; token gate PASS; T-MIG-4 fork/archive verification complete; memory MEMORY.md pointer/body refresh complete. |
+C0414,docs/Brain/MIGRATION_MANIFEST.md,33,1cd46e10a2,,"## A0. Born-inside lab scaffold (created 2026-06-05, Q-C — already on disk)"
+C0415,docs/Brain/MIGRATION_MANIFEST.md,36,25fdee88dc,,as README placeholders; code forks in per stage (D1 / Q-A — v1 lab archived once its v2 is green).
+C0416,docs/Brain/MIGRATION_MANIFEST.md,38,856452a8cd,NON_DOMAIN,| Folder | Stage | v1 source to fork → then archive |
+C0417,docs/Brain/MIGRATION_MANIFEST.md,40,d19e10ac09,,| `4DLabV2/labs/gaslab/` | 1 | `GASLab/gaslab/` |
+C0418,docs/Brain/MIGRATION_MANIFEST.md,41,080352c4e3,,| `4DLabV2/labs/obdlab/` | 2 | `OBDLab/` (hosts re-homed bank-asymmetry; T-GV2-14 voided in GASLab) |
+C0419,docs/Brain/MIGRATION_MANIFEST.md,42,9819416c14,,| `4DLabV2/labs/dtclab/` | 3 | `DTCLab/` |
+C0420,docs/Brain/MIGRATION_MANIFEST.md,43,c41033f815,,| `4DLabV2/labs/comlab/` | 4 (last) | `COMLab/` + `registry/` |
+C0421,docs/Brain/MIGRATION_MANIFEST.md,44,6cca76e225,,| `4DLabV2/labs/dnalab/` | feeds Stage-4 prior | `DNALab/` (+ VINLab) |
+C0422,docs/Brain/MIGRATION_MANIFEST.md,45,8b128f4330,,| `4DLabV2/4dlabwired_v2/` | per-lab | `4DLabWired/` |
+C0423,docs/Brain/MIGRATION_MANIFEST.md,47,8be7ec2054,,"Decisions backing this: `DECISIONS.md` (Q-A..Q-D, D1–D5). FX pack stays at root (Q-D)."
+C0424,docs/Brain/MIGRATION_MANIFEST.md,49,f8c0ff60cd,,## A. Directory-level moves (the bulk — Phase 3)
+C0425,docs/Brain/MIGRATION_MANIFEST.md,55,2d5798cde7,,| A1 | `GASLabV2/gaslabv2_tasks/` (24 files incl. `progress_notes/`) | `4DLabV2/planning/sprints/stage1_gaslab/tasks/` |
+C0426,docs/Brain/MIGRATION_MANIFEST.md,56,5af78d80e8,,| A2 | `GASLabV2/gaslabv2_tasks/progress_notes/` (16 files + `.gitkeep`) | `4DLabV2/planning/sprints/stage1_gaslab/tasks/progress_notes/` |
+C0427,docs/Brain/MIGRATION_MANIFEST.md,57,ce6fd2ed7c,,| A3 | `audit_2026-06-03/` (1 file) | `4DLabV2/docs/reference/audit_2026-06-03/` |
+C0428,docs/Brain/MIGRATION_MANIFEST.md,59,a57a05e2cb,,A2 is a child of A1 — moving A1 carries it; listed for the grep gate's sake.
+C0429,docs/Brain/MIGRATION_MANIFEST.md,63,80b7f544ce,,## B. File-level moves (renames that don't follow a dir rule — Phase 3)
+C0430,docs/Brain/MIGRATION_MANIFEST.md,67,7e618850cd,,| B1 | `V2_ROADMAP.md` | `4DLabV2/ROADMAP.md` |
+C0431,docs/Brain/MIGRATION_MANIFEST.md,68,f2dfd5344b,,| B2 | `GASLabV2/GASLABV2_START_HERE.md` | `4DLabV2/planning/sprints/stage1_gaslab/START_HERE.md` |
+C0432,docs/Brain/MIGRATION_MANIFEST.md,69,b995767fda,,| B3 | `GASLabV2/GASLABV2_PROGRESS.md` | `4DLabV2/planning/sprints/stage1_gaslab/PROGRESS.md` |
+C0433,docs/Brain/MIGRATION_MANIFEST.md,70,0aa456ef4f,,| B4 | `GASLabV2/lastsess.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/lastsess.md` |
+C0434,docs/Brain/MIGRATION_MANIFEST.md,71,098fa993ce,,| B5 | `GASLabV2/EcuGasSignature.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/EcuGasSignature.md` |
+C0435,docs/Brain/MIGRATION_MANIFEST.md,72,2c7092b799,,| B6 | `GASLabV2/STUDY_ecu_fault_gas_signatures_merge.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/STUDY_ecu_fault_gas_signatures_merge.md` |
+C0436,docs/Brain/MIGRATION_MANIFEST.md,73,de12915ad3,,| B7 | `GASLabV2/PreviousSequence.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/PreviousSequence.md` |
+C0437,docs/Brain/MIGRATION_MANIFEST.md,74,37a457b9dc,,| B8 | `SEQUENCING_gaslabv2_harness.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/SEQUENCING_gaslabv2_harness.md` |
+C0438,docs/Brain/MIGRATION_MANIFEST.md,76,19b0ffebb7,,"After A1–A3 + B1–B8, the `GASLabV2/` directory is empty → delete it."
+C0439,docs/Brain/MIGRATION_MANIFEST.md,80,bfd1e5c410,,## C. Reference rewrites (Phase 3 for docs; the find→replace contract)
+C0440,docs/Brain/MIGRATION_MANIFEST.md,82,284898ba34,,Apply these **token → replacement** substitutions across the referrers in C.2. Match every string
+C0441,docs/Brain/MIGRATION_MANIFEST.md,83,d32197d31f,,"form: bare (`GASLabV2/…`), `./`-prefixed, and `4DLab/`-prefixed."
+C0442,docs/Brain/MIGRATION_MANIFEST.md,85,52fdd595fe,,### C.1 Substitution table (inbound — pointers *into* the moved files)
+C0443,docs/Brain/MIGRATION_MANIFEST.md,89,aac7a10fb6,,| `V2_ROADMAP.md` | `4DLabV2/ROADMAP.md` |
+C0444,docs/Brain/MIGRATION_MANIFEST.md,90,6e8b5cc424,,| `audit_2026-06-03/` | `4DLabV2/docs/reference/audit_2026-06-03/` |
+C0445,docs/Brain/MIGRATION_MANIFEST.md,91,df3a19aea5,,| `GASLabV2/GASLABV2_START_HERE.md` | `4DLabV2/planning/sprints/stage1_gaslab/START_HERE.md` |
+C0446,docs/Brain/MIGRATION_MANIFEST.md,92,757e3128ef,,| `GASLabV2/GASLABV2_PROGRESS.md` | `4DLabV2/planning/sprints/stage1_gaslab/PROGRESS.md` |
+C0447,docs/Brain/MIGRATION_MANIFEST.md,93,4a900c8b21,,| `GASLabV2/gaslabv2_tasks/` | `4DLabV2/planning/sprints/stage1_gaslab/tasks/` |
+C0448,docs/Brain/MIGRATION_MANIFEST.md,94,793959a5d4,,| `GASLabV2/STUDY_…` / `lastsess.md` / `EcuGasSignature.md` / `PreviousSequence.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/…` |
+C0449,docs/Brain/MIGRATION_MANIFEST.md,95,5809d2c9dd,,| `SEQUENCING_gaslabv2_harness.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/SEQUENCING_gaslabv2_harness.md` |
+C0450,docs/Brain/MIGRATION_MANIFEST.md,96,60c50d1650,,"| bare folder token `GASLabV2` (prose, e.g. ""the GASLabV2 pack"") | `4DLabV2 / stage1_gaslab` (prose; no path semantics) |"
+C0451,docs/Brain/MIGRATION_MANIFEST.md,98,ddcec86766,,### C.2 Referrers to rewrite (measured — every authored file that hits a moving token)
+C0452,docs/Brain/MIGRATION_MANIFEST.md,102,9fb53d9f09,,| C-1 | `CLAUDE.md` (root) | bootstrap-table row → `GASLabV2/GASLABV2_START_HERE.md` + 6 prose mentions | rewrite the **one** bootstrap row to B2's new path; rewrite prose mentions |
+C0453,docs/Brain/MIGRATION_MANIFEST.md,103,500f05186d,,| C-2 | `docs/GASLab/v2_prep/PROPOSAL_GASLabV2_InOut_and_Rebuild.md` | inbound → GASLabV2 | apply C.1 |
+C0454,docs/Brain/MIGRATION_MANIFEST.md,104,4e46073c6f,,| C-3 | `graphify-out/GRAPH_REPORT.md` | inbound → GASLabV2 (authored prose only) | apply C.1 to prose; **do not** touch the `.json` cache (§E) |
+C0455,docs/Brain/MIGRATION_MANIFEST.md,105,abdc902e00,,| C-4 | `TestSuite/harness/harness_tasks/T-TH-14_dual_rpm_faultbox_extension.md` | inbound → GASLabV2 | apply C.1 |
+C0456,docs/Brain/MIGRATION_MANIFEST.md,106,9d6b75ea39,,"| C-5 | **migrated** `ROADMAP.md` (was `V2_ROADMAP.md`) | → `audit_2026-06-03/`, `GASLabV2/GASLABV2_PROGRESS.md`, `GASLabV2/GASLABV2_START_HERE.md` | apply C.1 **and** C.3 (it also points outward) |"
+C0457,docs/Brain/MIGRATION_MANIFEST.md,107,e4b1a8049d,,"| C-6 | **migrated** `stage1_gaslab/PROGRESS.md` + all `tasks/*.md` + `studies/*.md` | outbound → `GASLab/gaslab/*.py`, `docs/GASLab/wikiNEW/`, `4DLabWired/`, `registry/`, `comlab/`, `TestSuite/harness/`, plus self-refs to sibling task files | apply **C.3** (outbound) + self-refs become `tasks/…`/`studies/…` relative |"
+C0458,docs/Brain/MIGRATION_MANIFEST.md,108,64bc0d96c6,,| C-7 | Memory: `…/memory/MEMORY.md` + `project_gaslabv2_wiki_canonical.md` (+ any sibling with a path body) | path mentions in bodies | apply C.1; `[[slug]]` links unchanged (resolve by slug) |
+C0459,docs/Brain/MIGRATION_MANIFEST.md,110,5bbe96783f,,"### C.3 Outbound-anchor rule (retained substrate — Phase 3 for docs, Phase 4 for forked code)"
+C0460,docs/Brain/MIGRATION_MANIFEST.md,113,cb86fa5c5c,NON_DOMAIN,"written **root-relative** (the once-at-top note in §""How to execute"" §3 makes this unambiguous). These"
+C0461,docs/Brain/MIGRATION_MANIFEST.md,115,ab0462ea71,,"`docs/GASLab/wikiNEW/` (D3 — canonical, link in place), `GASLab/gaslab/*.py` (until D1 fork lands in"
+C0462,docs/Brain/MIGRATION_MANIFEST.md,116,f96d1416fc,,"Phase 4), `4DLabWired/`, `registry/`, `comlab/`, `TestSuite/harness/`, `graphify-out/`."
+C0463,docs/Brain/MIGRATION_MANIFEST.md,117,266eed6857,,"**After the Phase-4 fork** (D1), references in migrated docs that point at GASLab *v2 code* repoint"
+C0464,docs/Brain/MIGRATION_MANIFEST.md,118,2d04898631,,from `GASLab/gaslab/…` → `4DLabV2/labs/gaslab/…`; the live consumer repoint (`4DLabWired`/`registry`/
+C0465,docs/Brain/MIGRATION_MANIFEST.md,119,b97b6ebe77,,`COMLab`) is **not** here — it is parked into Stage-4 (D2 / FU-1 / FU-4 / T-GV2-2).
+C0466,docs/Brain/MIGRATION_MANIFEST.md,123,89829c23b9,,## D. Archive moves (Phase 5)
+C0467,docs/Brain/MIGRATION_MANIFEST.md,127,f601ac9f36,,"| D1 | `v2/` (1,972 files) | `ARCHIVE/legacy_v2/` | kills the `v2/` vs `4DLabV2` collision (RISK R1) |"
+C0468,docs/Brain/MIGRATION_MANIFEST.md,128,85ec41a8a0,,"| D2 | `v6/` (if present) | `ARCHIVE/legacy_v6/` | legacy, do-not-import |"
+C0469,docs/Brain/MIGRATION_MANIFEST.md,129,bc0dd2d2e8,,| D3 | superseded root docs † | `ARCHIVE/root_docs_2026-06/` | de-clutter root |
+C0470,docs/Brain/MIGRATION_MANIFEST.md,130,25f5f7abfb,,"| D4 | add banner to `ARCHIVE/README.md` | — | ""legacy_v2 ≠ 4DLabV2 (the live v2 workspace)"" |"
+C0471,docs/Brain/MIGRATION_MANIFEST.md,132,e60ad0681a,,"† D3 set: `HANDOFF_2026-05-22_wiring_gate.md`, `HANDOFF_2026-05-23_o2map_session.md`,"
+C0472,docs/Brain/MIGRATION_MANIFEST.md,133,86b4798fe5,,"`BUILD_OUT_PLAN_2026-05-22.md`, `NewArchProposal.md`, `NewArchProposal_ImplementationPlan.md`,"
+C0473,docs/Brain/MIGRATION_MANIFEST.md,134,d274961e53,,"`GasLabIteration.md`, `4DLab_Codebase_Analysis.md`, `CROSS_APP_DIAGNOSTIC_COMPARISON.md`,"
+C0474,docs/Brain/MIGRATION_MANIFEST.md,138,29c2b9ba95,NON_DOMAIN,"link first, or re-classify the doc as essential (§6 of the strategy)."
+C0475,docs/Brain/MIGRATION_MANIFEST.md,146,69ba439ebd,,"| `graphify-out/graph.json`, `manifest.json`, `cache/ast/*.json` (~44 files) | derived index; **never re-run graphify**; re-align only via the instructed `T-GV2-KG` re-extraction (strategy §5.4) |"
+C0476,docs/Brain/MIGRATION_MANIFEST.md,147,0d8f365265,,"| `4DLabWired/wired/composition.py`, `registry/schema_v2.py`, `comlab/schemas/*` | couple via the GASLab **contract/types**, not the `GASLabV2` path token (no `.py`/config references it — verified). Repoint at Stage-4, not now |"
+C0477,docs/Brain/MIGRATION_MANIFEST.md,148,b23380222b,,"| `.venv-wired/`, `.sandbox-py/` | live at `4DLab` root, above `4DLabV2`; move leaves them intact |"
+C0478,docs/Brain/MIGRATION_MANIFEST.md,149,5546bfd9aa,,"| `docs/GASLab/wikiNEW/` | canonical single source of truth (D3) — link, never copy |"
+C0479,docs/Brain/MIGRATION_MANIFEST.md,155,3ae50dfbf4,,Run from `4DLab/` root.
+C0480,docs/Brain/MIGRATION_MANIFEST.md,157,7a0cfeb1a5,,**After Phase 3 (brain moved + inbound rewrites):**
+C0481,docs/Brain/MIGRATION_MANIFEST.md,160,32cb0ac19a,,grep -rl 'GASLabV2\|V2_ROADMAP\|audit_2026-06-03' --include=*.md . | grep -v '/4DLabV2/\|/ARCHIVE/'
+C0482,docs/Brain/MIGRATION_MANIFEST.md,162,40461b0fa1,,ls GASLabV2 2>/dev/null   # expect: not found (dir deleted)
+C0483,docs/Brain/MIGRATION_MANIFEST.md,164,328a12b996,,"**After Phase 4 (code fork):** inner loop green on `4DLabV2/labs/gaslab` (`ruff`→`pyright`→`pytest -x -q`,"
+C0484,docs/Brain/MIGRATION_MANIFEST.md,165,29dc9ec825,,the 204-GAS suite); no new cross-lab import introduced.
+C0485,docs/Brain/MIGRATION_MANIFEST.md,166,340de7ae9f,,**After Phase 5 (archive):** `ls v2 v6 2>/dev/null` → not found; root `.md` count dropped by the D3 set.
+C0486,docs/Brain/MIGRATION_MANIFEST.md,167,67e069798a,,**After Phase 6:** root `CLAUDE.md` bootstrap row reaches the new `START_HERE`; `MEMORY.md` pointers
+C0487,docs/Brain/MIGRATION_MANIFEST.md,174,e108b63be8,,"The Phase-1 grep found these authored referrers — all are covered above: `CLAUDE.md` (C-1),"
+C0488,docs/Brain/MIGRATION_MANIFEST.md,175,660b1cf833,,"`PROPOSAL_GASLabV2_InOut_and_Rebuild.md` (C-2), `GRAPH_REPORT.md` (C-3), `T-TH-14…md` (C-4),"
+C0489,docs/Brain/MIGRATION_MANIFEST.md,176,c9bf11b716,,"`V2_ROADMAP.md` (C-5/B1), `SEQUENCING_gaslabv2_harness.md` (C-5 rule/B8), all `GASLabV2/*` internal"
+C0490,docs/Brain/MIGRATION_MANIFEST.md,177,3ab10984bc,,"(A1/A2/B2–B7/C-6), memory (C-7). The graphify `.json` hits are the only non-authored referrers and are"
+C0491,docs/Brain/MIGRATION_STRATEGY.md,1,82d895f4bb,,# 4DLabV2 — Migration Strategy (architect spec)
+C0492,docs/Brain/MIGRATION_STRATEGY.md,3,4dbfde7ef8,,"**Date:** 2026-06-05 · **Author:** architect · **Status:** proposal, awaiting owner ratification of decisions D1–D5"
+C0493,docs/Brain/MIGRATION_STRATEGY.md,4,33482b6bc2,,"**Goal:** relocate the **v2 workflow** out of the cluttered `4DLab/` root into a clean,"
+C0494,docs/Brain/MIGRATION_STRATEGY.md,5,914f352187,,self-contained `4DLab/4DLabV2/` workspace shaped by `docs/StructProp.md` (Architect-Builder / 12x.ai
+C0495,docs/Brain/MIGRATION_STRATEGY.md,12,605d4cddba,,"> session, per the one-task rule). Nothing in `4DLab/` is moved by writing this file."
+C0496,docs/Brain/MIGRATION_STRATEGY.md,16,6f89766a03,NON_DOMAIN,## 1. What the recon found (the facts the plan is built on)
+C0497,docs/Brain/MIGRATION_STRATEGY.md,20,94c0b519fa,NON_DOMAIN,- **The v2 footprint is small and tractable.** The *new* v2 workflow is essentially three things:
+C0498,docs/Brain/MIGRATION_STRATEGY.md,21,6059408742,,"`V2_ROADMAP.md` (the navigation spine), `GASLabV2/` (40 files), and `audit_2026-06-03/` (the"
+C0499,docs/Brain/MIGRATION_STRATEGY.md,22,9d1f36d668,,"source-of-truth audit). Only **3** `.md` files reference `V2_ROADMAP`, **14** reference `GASLabV2`,"
+C0500,docs/Brain/MIGRATION_STRATEGY.md,23,bd9ed095e5,,**1** references `audit_2026-06-03`. The reference web that breaks on a move is *enumerable*.
+C0501,docs/Brain/MIGRATION_STRATEGY.md,24,5e2ee4b03f,,"- **`GASLabV2/` is 100% documents** — 39 `.md` + 1 `.gitkeep`, **zero `.py`**. It is a"
+C0502,docs/Brain/MIGRATION_STRATEGY.md,25,b07d04e2f5,NON_DOMAIN,spec/ledger/study *overlay*. The actual v2 **code** changes land in-place inside the **shared v1
+C0503,docs/Brain/MIGRATION_STRATEGY.md,28,0b785522ff,,"a package that `4DLabWired`, `registry`, `COMLab`, and the harness all still consume."
+C0504,docs/Brain/MIGRATION_STRATEGY.md,29,4c842ca007,NON_DOMAIN,- **References break in BOTH directions.** Inbound: docs that point *into* the v2 work. Outbound: v2
+C0505,docs/Brain/MIGRATION_STRATEGY.md,31,00e17f5cb9,,"(canonical wiki), `4DLabWired/wired/composition.py`, `registry/schema_v2.py`, `comlab/schemas/*`,"
+C0506,docs/Brain/MIGRATION_STRATEGY.md,33,cec55685eb,,"- **Naming-collision hazard.** Legacy `v2/` (1,972 files, explicitly *do-not-import* per root"
+C0507,docs/Brain/MIGRATION_STRATEGY.md,34,da79ba3483,,"`CLAUDE.md`) sits at the root right beside the new `4DLabV2/`. ""v2"" now means two opposite things."
+C0508,docs/Brain/MIGRATION_STRATEGY.md,36,85c2cb2a4d,,- **The ledger is at a clean cutover boundary.** Stage-1 GASLab is essentially all `done`. Only
+C0509,docs/Brain/MIGRATION_STRATEGY.md,37,7eda8a7c49,NON_DOMAIN,"**T-GV2-15** is `pending`/runnable and **T-GV2-14** is `blocked` (owner decision needed). **T-GV2-2,"
+C0510,docs/Brain/MIGRATION_STRATEGY.md,38,5153a463b4,,"FU-1, FU-2, FU-4** are deliberately deferred to the Stage-4 COMLab reconciliation — they carry their"
+C0511,docs/Brain/MIGRATION_STRATEGY.md,43,cfef03f8d4,,## 2. Owner decisions to ratify before Phase 0 (D1–D5)
+C0512,docs/Brain/MIGRATION_STRATEGY.md,49,c3842cb169,,"| **D1** | How to disentangle the v2 **code** from the live v1 `GASLab/` package | (a) **fork-and-freeze**: copy `GASLab/gaslab` → `4DLabV2/labs/gaslab` as the new canonical, freeze the v1 copy · (b) **move-and-rewire**: physically move `GASLab/` and repoint every consumer now | **(a) fork-and-freeze** — lowest immediate breakage, gives a clean v2 home, and matches ""archive the old"" |"
+C0513,docs/Brain/MIGRATION_STRATEGY.md,50,246e030b48,,"| **D2** | When to repoint live consumers (`wired`, `registry`, `COMLab`) at the forked code | (a) at the **Stage-4 COMLab** boundary · (b) immediately during the move | **(a) Stage-4** — that is exactly where FU-1/FU-4/T-GV2-2 already reconcile these consumers; doing it now duplicates that work against a moving target |"
+C0514,docs/Brain/MIGRATION_STRATEGY.md,51,dbd9d487ae,,"| **D3** | The canonical wiki `docs/GASLab/wikiNEW/` | (a) **link in place** (stays at root, v2 docs point to it) · (b) copy into `4DLabV2/docs/reference/` | **(a) link in place** — copying forks the *single source of truth*; never duplicate canon |"
+C0515,docs/Brain/MIGRATION_STRATEGY.md,52,e0ab7b4962,,| **D4** | Legacy `v2/` (and `v6/`) | (a) **move to `ARCHIVE/legacy_v2/`** · (b) leave with a banner | **(a) archive** — kills the `v2/` vs `4DLabV2` collision outright; highest de-mess value |
+C0516,docs/Brain/MIGRATION_STRATEGY.md,53,0549fe80bd,,"| **D5** | The FX cross-lab pack (`FX_START_HERE.md` / `FX_PROGRESS.md`) and v1 labs | in v2 scope, or stays at root until v1 sunset? | **Stays at root** for now — out of the v2 brain; revisit at v1 sunset (see Q-A) |"
+C0517,docs/Brain/MIGRATION_STRATEGY.md,57,d79d94e1e2,,## 3. Target structure for `4DLabV2/`
+C0518,docs/Brain/MIGRATION_STRATEGY.md,61,e644de0445,,"4DLab conventions (`*_START_HERE.md`, `*_tasks/` ledgers, `progress_notes/`, the signal/noise rule)."
+C0519,docs/Brain/MIGRATION_STRATEGY.md,64,3ba31cc4a6,,4DLabV2/
+C0520,docs/Brain/MIGRATION_STRATEGY.md,66,4a93e0c3bf,NON_DOMAIN,├── README.md                 # human overview of the v2 workspace
+C0521,docs/Brain/MIGRATION_STRATEGY.md,67,50286af418,,"├── CLAUDE.md                 # THIN adapter: defers infra (sandbox-python, .venv-wired, git ritual) to root 4DLab/CLAUDE.md; v2-specific rules only"
+C0522,docs/Brain/MIGRATION_STRATEGY.md,68,ab2766da17,,├── V2_START_HERE.md          # bootstrap (4DLab convention) → reads ROADMAP + the active stage ledger
+C0523,docs/Brain/MIGRATION_STRATEGY.md,69,fe519aecf2,,├── ROADMAP.md                # ← migrated V2_ROADMAP.md (the navigation spine)
+C0524,docs/Brain/MIGRATION_STRATEGY.md,70,9ca53afe80,,├── DECISIONS.md              # architectural/business decision log (seed: §2 D1–D5)
+C0525,docs/Brain/MIGRATION_STRATEGY.md,71,d5f067e69c,,"├── DOMAIN.md                 # petrol-only diagnostic domain: L1–L5 pipeline, Brettschneider-truth-vs-ECU-perception"
+C0526,docs/Brain/MIGRATION_STRATEGY.md,72,e7ec920ded,NON_DOMAIN,├── RISKS.md                  # known traps (seed: §7)
+C0527,docs/Brain/MIGRATION_STRATEGY.md,73,37ae0dc526,,├── QUESTIONS.md              # open research-gate questions (seed: roadmap RQ#1–5 + Q-A..Q-D)
+C0528,docs/Brain/MIGRATION_STRATEGY.md,76,6652868007,,"│   ├── data_model.md         # ChemicalSignature 34-surface, DNA views, contracts"
+C0529,docs/Brain/MIGRATION_STRATEGY.md,79,5ce9316b53,,│       └── audit_2026-06-03/ # ← migrated audit (source of truth); wikiNEW stays linked in place (D3)
+C0530,docs/Brain/MIGRATION_STRATEGY.md,80,0d2dab961a,,"├── planning/                 # StructProp /planning — ""sprints"" == 4DLab ""stages"""
+C0531,docs/Brain/MIGRATION_STRATEGY.md,82,91b25bbf7c,,│       └── stage1_gaslab/
+C0532,docs/Brain/MIGRATION_STRATEGY.md,83,3fb1af3ce0,,│           ├── START_HERE.md  # ← migrated GASLABV2_START_HERE.md
+C0533,docs/Brain/MIGRATION_STRATEGY.md,84,c707ddd616,,│           ├── PROGRESS.md    # ← migrated GASLABV2_PROGRESS.md (the ledger)
+C0534,docs/Brain/MIGRATION_STRATEGY.md,85,3f7c3d77f1,,│           ├── tasks/         # ← migrated gaslabv2_tasks/  (task files == StructProp requirements+blueprint+acceptance+handoff)
+C0535,docs/Brain/MIGRATION_STRATEGY.md,87,a96ee05b66,,"│           └── studies/       # ← STUDY_*.md, lastsess.md, SEQUENCING_gaslabv2_harness.md"
+C0536,docs/Brain/MIGRATION_STRATEGY.md,88,7c981a3e53,,│       └── stage2_obdlab/ … stage3_dtclab/ … stage4_comlab_registry/   # born here as each stage starts
+C0537,docs/Brain/MIGRATION_STRATEGY.md,89,fcbc97f4a6,NON_DOMAIN,"├── labs/                     # v2 SOURCE CODE (FolderStruct: one flat package per lab, __all__, absolute imports)"
+C0538,docs/Brain/MIGRATION_STRATEGY.md,90,e37094beb0,,│   ├── gaslab/               # Stage 1 — fork of v1 GASLab/gaslab (D1); v1 archived once green (Q-A)
+C0539,docs/Brain/MIGRATION_STRATEGY.md,91,474557e1a8,,│   ├── obdlab/               # Stage 2 — fork of v1 OBDLab; hosts re-homed bank-asymmetry (T-GV2-14 void)
+C0540,docs/Brain/MIGRATION_STRATEGY.md,92,c20342625b,,│   ├── dtclab/               # Stage 3 — fork of v1 DTCLab (#1 leverage)
+C0541,docs/Brain/MIGRATION_STRATEGY.md,93,b78839e0ac,,│   ├── comlab/               # Stage 4 (last) — fork of v1 COMLab + registry; deferred repoints land here
+C0542,docs/Brain/MIGRATION_STRATEGY.md,96,51d7b64dce,,"├── 4dlabwired_v2/            # composition + UI + harness — composes OVER labs (mirrors types, no imports)"
+C0543,docs/Brain/MIGRATION_STRATEGY.md,99,eae16b93e0,,"> **Born inside (Q-C, 2026-06-05):** all lab folders + `4dlabwired_v2/` are scaffolded now with README"
+C0544,docs/Brain/MIGRATION_STRATEGY.md,101,7312d8defb,,> in per the stage sequence (gaslab → obdlab → dtclab → comlab; dnalab feeds Stage-4).
+C0545,docs/Brain/MIGRATION_STRATEGY.md,104,45e99f97da,,"Mapping of StructProp names → 4DLab reality, so nothing is invented twice: *sprint* = *stage*; the"
+C0546,docs/Brain/MIGRATION_STRATEGY.md,106,2a7dfa6132,,**task file** per the GASLabV2 authoring model; *meetings* = the `progress_notes/` + study files.
+C0547,docs/Brain/MIGRATION_STRATEGY.md,110,ca4a389460,NON_DOMAIN,## 4. Cutover sequencing (one phase = one coder session)
+C0548,docs/Brain/MIGRATION_STRATEGY.md,112,44f60cc744,,"**Phase 0 — Freeze gate (coder sessions, BEFORE any move).** This is the ""finish the coder tasks"
+C0549,docs/Brain/MIGRATION_STRATEGY.md,115,be0adb1c53,NON_DOMAIN,1. Finish **T-GV2-15** (closes FU-CYL; ratify its (a)/(b) flag first).
+C0550,docs/Brain/MIGRATION_STRATEGY.md,116,22b99df74d,NON_DOMAIN,2. Resolve **T-GV2-14** disposition — either unblock it with a named consumer or formally park it as
+C0551,docs/Brain/MIGRATION_STRATEGY.md,118,6c3d4c38c1,,"3. Confirm `T-GV2-2`, `FU-1`, `FU-2`, `FU-4` remain `deferred` (Stage-4) — they migrate as-is."
+C0552,docs/Brain/MIGRATION_STRATEGY.md,121,4f4d4f2e45,,"**Phase 1 — Author the two manifests + scaffold spec (architect).** Additive, moves nothing."
+C0553,docs/Brain/MIGRATION_STRATEGY.md,122,718b9597be,NON_DOMAIN,- `MIGRATION_MANIFEST.md` = the **path map** (§5) — single source of truth for every old→new path.
+C0554,docs/Brain/MIGRATION_STRATEGY.md,123,04f9a8acc8,NON_DOMAIN,- `CLASSIFICATION.md` = the **migrate / keep / archive** verdict per item (§6 policy + starter table).
+C0555,docs/Brain/MIGRATION_STRATEGY.md,124,906b406a9c,NON_DOMAIN,- Seed the brain docs (agents/README/CLAUDE/DECISIONS/DOMAIN/RISKS/QUESTIONS) from §2/§3/§7.
+C0556,docs/Brain/MIGRATION_STRATEGY.md,126,4c8420cd22,,**Phase 2 — Create the empty scaffold (coder).** Make the `4DLabV2/` tree and drop in the seed brain
+C0557,docs/Brain/MIGRATION_STRATEGY.md,129,3e31d8cdec,,"**Phase 3 — Relocate the v2 brain (coder).** Copy the v2 *documents* (ROADMAP, audit, GASLabV2 ledger"
+C0558,docs/Brain/MIGRATION_STRATEGY.md,130,0cef98f2be,NON_DOMAIN,"+ tasks + studies) to their new homes per the manifest, then **rewrite inbound references** (§5)."
+C0559,docs/Brain/MIGRATION_STRATEGY.md,133,fe8fb94c10,,"**Phase 4 — Disentangle the v2 code (coder).** Per D1, fork `GASLab/gaslab` → `4DLabV2/labs/gaslab`"
+C0560,docs/Brain/MIGRATION_STRATEGY.md,136,c781ba3f75,,"that is scheduled into the Stage-4 COMLab reconciliation (D2), where FU-1/FU-4/T-GV2-2 already live."
+C0561,docs/Brain/MIGRATION_STRATEGY.md,139,0c0516646f,,**Phase 5 — Archive sweep (coder).** Move legacy `v2/` (and `v6/` if present) → `ARCHIVE/legacy_v2/`
+C0562,docs/Brain/MIGRATION_STRATEGY.md,140,324558d602,,"to kill the naming collision (D4), and superseded root docs → `ARCHIVE/root_docs_2026-06/` (§6). Add a"
+C0563,docs/Brain/MIGRATION_STRATEGY.md,141,2538012c5b,,one-line banner to `ARCHIVE/README.md` so no future session mistakes archived-v2 for `4DLabV2`.
+C0564,docs/Brain/MIGRATION_STRATEGY.md,143,09c5d55054,,**Phase 6 — Verification gate + cutover commit (coder).** §8. Update the root `CLAUDE.md` bootstrap
+C0565,docs/Brain/MIGRATION_STRATEGY.md,149,70606c3fec,NON_DOMAIN,"## 5. Reference handling — the core concern, solved"
+C0566,docs/Brain/MIGRATION_STRATEGY.md,154,b3532c0a8b,NON_DOMAIN,### 5.1 Path map (old → new) — the rewrite source of truth
+C0567,docs/Brain/MIGRATION_STRATEGY.md,156,cb3df2baa2,,| Old (under `4DLab/`) | New |
+C0568,docs/Brain/MIGRATION_STRATEGY.md,158,aac7a10fb6,,| `V2_ROADMAP.md` | `4DLabV2/ROADMAP.md` |
+C0569,docs/Brain/MIGRATION_STRATEGY.md,159,6e8b5cc424,,| `audit_2026-06-03/` | `4DLabV2/docs/reference/audit_2026-06-03/` |
+C0570,docs/Brain/MIGRATION_STRATEGY.md,160,df3a19aea5,,| `GASLabV2/GASLABV2_START_HERE.md` | `4DLabV2/planning/sprints/stage1_gaslab/START_HERE.md` |
+C0571,docs/Brain/MIGRATION_STRATEGY.md,161,757e3128ef,,| `GASLabV2/GASLABV2_PROGRESS.md` | `4DLabV2/planning/sprints/stage1_gaslab/PROGRESS.md` |
+C0572,docs/Brain/MIGRATION_STRATEGY.md,162,645de0fee8,,| `GASLabV2/gaslabv2_tasks/` (+ `progress_notes/`) | `4DLabV2/planning/sprints/stage1_gaslab/tasks/` |
+C0573,docs/Brain/MIGRATION_STRATEGY.md,163,dbb8a6fb90,,"| `GASLabV2/STUDY_*.md`, `GASLabV2/lastsess.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/` |"
+C0574,docs/Brain/MIGRATION_STRATEGY.md,164,5809d2c9dd,,| `SEQUENCING_gaslabv2_harness.md` | `4DLabV2/planning/sprints/stage1_gaslab/studies/SEQUENCING_gaslabv2_harness.md` |
+C0575,docs/Brain/MIGRATION_STRATEGY.md,165,364ef1fc24,,"| `GASLab/gaslab/` (v2 code, D1) | `4DLabV2/labs/gaslab/` |"
+C0576,docs/Brain/MIGRATION_STRATEGY.md,166,1705fc759e,,| `docs/GASLab/wikiNEW/` (D3) | **stays in place** — outbound refs rewrite to this retained path |
+C0577,docs/Brain/MIGRATION_STRATEGY.md,168,89905289a9,NON_DOMAIN,### 5.2 Documents to rewrite (measured inventory)
+C0578,docs/Brain/MIGRATION_STRATEGY.md,172,6a5c13db59,,| `CLAUDE.md` (root) | bootstrap-table row + 6 `GASLabV2` mentions | rewrite the one bootstrap row → new `START_HERE`; rewrite mentions |
+C0579,docs/Brain/MIGRATION_STRATEGY.md,173,98932bf25c,,| `docs/GASLab/v2_prep/PROPOSAL_GASLabV2_InOut_and_Rebuild.md` | inbound → GASLabV2 | rewrite to new paths |
+C0580,docs/Brain/MIGRATION_STRATEGY.md,174,62c6c74ae3,,| `graphify-out/GRAPH_REPORT.md` | inbound → GASLabV2 (authored `.md`) | rewrite the prose refs |
+C0581,docs/Brain/MIGRATION_STRATEGY.md,175,ec2b529c3a,,"| `graphify-out/graph.json`, `manifest.json`, `cache/ast/*.json` (~44 files) | **derived index**, not authored — embeds old file paths | **do not edit, do not re-run graphify** — see §5.4 |"
+C0582,docs/Brain/MIGRATION_STRATEGY.md,176,bb18c47dc2,,| `TestSuite/harness/harness_tasks/T-TH-14_dual_rpm_faultbox_extension.md` | inbound → GASLabV2 | rewrite to new paths |
+C0583,docs/Brain/MIGRATION_STRATEGY.md,177,f87d70d9b9,,"| `GASLabV2/*` (all 39, incl. PROGRESS, task files, studies, START_HERE) | **outbound** → `GASLab/gaslab`, `wikiNEW`, `4DLabWired`, `registry`, `comlab`, `TestSuite/harness` | rewrite outbound targets to retained stable paths |"
+C0584,docs/Brain/MIGRATION_STRATEGY.md,178,020bcbce4e,,| `docs/GASLab/wikiNEW/GAS_WIKI.md` | possible back-ref to GASLabV2 | rewrite only if it points at moved paths; wiki itself stays |
+C0585,docs/Brain/MIGRATION_STRATEGY.md,179,e408ef188d,,| Memory: `MEMORY.md` + `project_gaslabv2_wiki_canonical.md` (+ siblings) | path mentions in bodies | update pointers/bodies in Phase 6 |
+C0586,docs/Brain/MIGRATION_STRATEGY.md,180,7ea337d532,,"| Code consumers: `4DLabWired/wired/composition.py`, `registry/schema_v2.py`, `comlab/schemas/*` | reference the GASLab **contract**, not GASLabV2 docs | **untouched in the doc move**; repoint only at Stage-4 (D2) |"
+C0587,docs/Brain/MIGRATION_STRATEGY.md,182,3a21d599b7,NON_DOMAIN,### 5.3 Rewrite mechanics
+C0588,docs/Brain/MIGRATION_STRATEGY.md,184,c7cb1696db,,"- **Match every string form** of each token, not just the canonical one: `GASLabV2`, `./GASLabV2`,"
+C0589,docs/Brain/MIGRATION_STRATEGY.md,185,8bd70f2d66,,"`4DLab/GASLabV2`, the bare filename `V2_ROADMAP.md`, `audit_2026-06-03`. The grep gate (§8) enforces"
+C0590,docs/Brain/MIGRATION_STRATEGY.md,190,bed77adee0,,- **Things that do NOT need rewriting** (verified): the sandbox-Python cache `…/mnt/4DLab/.sandbox-py`
+C0591,docs/Brain/MIGRATION_STRATEGY.md,191,23d63ef191,,"and `.venv-wired` both live at the `4DLab` root, *above* `4DLabV2`, so the move leaves them intact;"
+C0592,docs/Brain/MIGRATION_STRATEGY.md,193,f750fb069c,,or config file references the `GASLabV2` token (verified) — code consumers couple via the GASLab
+C0593,docs/Brain/MIGRATION_STRATEGY.md,196,9efeea701c,NON_DOMAIN,### 5.4 Special case — `graphify-out/` (the canonical graph + AST cache)
+C0594,docs/Brain/MIGRATION_STRATEGY.md,198,2b9c8ee381,,"The graph index embeds old file paths in `graph.json`, `manifest.json`, and ~44 content-addressed"
+C0595,docs/Brain/MIGRATION_STRATEGY.md,202,a19a2f8e74,NON_DOMAIN,"the pre-move layout until a future, explicitly-instructed single re-extraction (the `T-GV2-KG`"
+C0596,docs/Brain/MIGRATION_STRATEGY.md,203,85e87af9ad,NON_DOMAIN,optional row) re-aligns it. The §8 grep gate is `.md`-scoped precisely so it does not flag — or tempt
+C0597,docs/Brain/MIGRATION_STRATEGY.md,208,ad116f5b7a,NON_DOMAIN,## 6. Essential-vs-archive policy
+C0598,docs/Brain/MIGRATION_STRATEGY.md,210,e7bd921fe6,NON_DOMAIN,"**Rule:** an item *migrates* only if it is part of the live v2 workflow (a brain doc, an active ledger"
+C0599,docs/Brain/MIGRATION_STRATEGY.md,211,4481371089,NON_DOMAIN,"or task, a study a future session will read, or v2 code). It *stays at root* if it is shared infra"
+C0600,docs/Brain/MIGRATION_STRATEGY.md,212,30b8279fbd,NON_DOMAIN,"that v1 still needs. Otherwise it is *non-essential* → `ARCHIVE/`. ""Might be useful later"" is not a"
+C0601,docs/Brain/MIGRATION_STRATEGY.md,215,f74244e769,,"| Verdict | Items (starter — finalize in `CLASSIFICATION.md`, Phase 1) |"
+C0602,docs/Brain/MIGRATION_STRATEGY.md,217,d03966e313,,"| **Migrate → 4DLabV2** | `V2_ROADMAP.md`, `audit_2026-06-03/`, `GASLabV2/*`, `SEQUENCING_gaslabv2_harness.md`, forked `GASLab/gaslab` (D1) |"
+C0603,docs/Brain/MIGRATION_STRATEGY.md,218,598a626c48,,"| **Keep at root** | `CLAUDE.md`, `WINDOWS_SETUP_ONCE.md`, `settings*.json`, `.venv-wired`, `.sandbox-py`, `docs/GASLab/wikiNEW/` (D3), active v1 labs, `FX_*` (D5), `graphify-out/` |"
+C0604,docs/Brain/MIGRATION_STRATEGY.md,219,b8d1ceccaf,,"| **Archive → `ARCHIVE/legacy_v2/`** | `v2/` (1,972 files), `v6/` if present |"
+C0605,docs/Brain/MIGRATION_STRATEGY.md,220,7499401c6e,,"| **Archive → `ARCHIVE/root_docs_2026-06/`** | `HANDOFF_2026-05-22_*`, `HANDOFF_2026-05-23_*`, `BUILD_OUT_PLAN_2026-05-22.md`, `NewArchProposal.md`, `NewArchProposal_ImplementationPlan.md`, `GasLabIteration.md`, `4DLab_Codebase_Analysis.md`, `CROSS_APP_DIAGNOSTIC_COMPARISON.md`, `casesextra_extraction_report.md`, `data_flow_report.md`, `recc.md`, `MDskillProposal.md`, `TaskRoadmap.md`, `AGENT_SETUP_GUIDE.md`, `COWORK_RULE_CODING_BOOTSTRAP.md`, `Osensorguide.md` |"
+C0606,docs/Brain/MIGRATION_STRATEGY.md,228,a36a2e5c53,NON_DOMAIN,## 7. Risks (seed for `RISKS.md`)
+C0607,docs/Brain/MIGRATION_STRATEGY.md,232,ede6892c27,,| R1 | `v2/` vs `4DLabV2` collision → edits/imports hit the wrong tree | Archive legacy `v2/` (D4); banner in `ARCHIVE/README.md` |
+C0608,docs/Brain/MIGRATION_STRATEGY.md,233,bce7e80d18,,| R2 | Outbound refs (v2 docs → live v1 code) break silently — inbound-only grep misses them | Grep **both** directions; manifest lists outbound targets explicitly (§5.2) |
+C0609,docs/Brain/MIGRATION_STRATEGY.md,234,a9ecffea08,,| R3 | Forking `GASLab/` makes two divergent copies; future edits to the wrong one | Freeze the v1 copy read-only + banner; the only canonical is `4DLabV2/labs/gaslab` |
+C0610,docs/Brain/MIGRATION_STRATEGY.md,235,dc7fdfa129,,"| R4 | Moving mid-task leaves a stale ledger across the cutover | Phase-0 freeze gate: zero `in_progress`, both gates clean |"
+C0611,docs/Brain/MIGRATION_STRATEGY.md,236,1efc8c2a33,,| R5 | Memory `[[links]]`/path bodies go stale | Update `MEMORY.md` + `project_*` bodies in Phase 6 |
+C0612,docs/Brain/MIGRATION_STRATEGY.md,237,2351dbed1a,,| R6 | `mv` mid-flight loses data | copy → grep-gate → remove; never in-place move |
+C0613,docs/Brain/MIGRATION_STRATEGY.md,241,beefde91c3,,## 8. Verification gate (Phase 6 — must be clean before the cutover commit)
+C0614,docs/Brain/MIGRATION_STRATEGY.md,243,fc253c65b4,,1. **Stale-token grep gate:** `grep -rl 'GASLabV2\|V2_ROADMAP\|audit_2026-06-03' --include=*.md` over
+C0615,docs/Brain/MIGRATION_STRATEGY.md,244,a7e616e5e6,,*active* dirs returns **only** the new `4DLabV2/` locations (ARCHIVE copies are allowed). Zero
+C0616,docs/Brain/MIGRATION_STRATEGY.md,246,3be2f3cbd2,NON_DOMAIN,2. **Outbound link-check:** every rewritten outbound target in the migrated v2 docs resolves to a file
+C0617,docs/Brain/MIGRATION_STRATEGY.md,248,92a11ade30,,3. **Inner loop on the forked code** (`ruff` → `pyright` → `pytest -x -q` on `4DLabV2/labs/gaslab`) —
+C0618,docs/Brain/MIGRATION_STRATEGY.md,249,b11b2649a3,,the GASLab suite that was green pre-move (204 GAS) is green post-fork.
+C0619,docs/Brain/MIGRATION_STRATEGY.md,250,6ae1e67a84,NON_DOMAIN,4. **Bootstrap reachability:** root `CLAUDE.md` table row points at the new `START_HERE`; a fresh
+C0620,docs/Brain/MIGRATION_STRATEGY.md,252,5a40af8ae9,NON_DOMAIN,"5. **No-orphan / signal-noise unchanged:** the move adds no schema field, so every existing field keeps"
+C0621,docs/Brain/MIGRATION_STRATEGY.md,254,c11b61fa27,NON_DOMAIN,6. **Rollback = git** (the undo button per `CLAUDE.md`): each phase commit is a restore point; the copy
+C0622,docs/Brain/MIGRATION_STRATEGY.md,259,5c20a18647,NON_DOMAIN,## 9. Open questions (seed for `QUESTIONS.md`)
+C0623,docs/Brain/MIGRATION_STRATEGY.md,261,46ca5fddf7,NON_DOMAIN,"- **Q-A:** Is v1 being **sunset** entirely (then v1 labs eventually archive too, and the GASLab fork is"
+C0624,docs/Brain/MIGRATION_STRATEGY.md,262,f6023d3674,,"permanent), or kept running in parallel (fork is a long-lived divergence)? Governs D1's end-state."
+C0625,docs/Brain/MIGRATION_STRATEGY.md,263,676941c94d,NON_DOMAIN,"- **Q-B:** T-GV2-14 disposition — unblock with a named consumer, or park as `blocked (owner)`?"
+C0626,docs/Brain/MIGRATION_STRATEGY.md,264,af3cb5f6d7,,- **Q-C:** Are OBDLabV2 / DTCLabV2 / COMLabV2 **born inside** `4DLabV2/labs` from day one of their
+C0627,docs/Brain/MIGRATION_STRATEGY.md,266,137c556a26,,"- **Q-D:** FX cross-lab pack scope (D5) — in the v2 brain, or root until v1 sunset?"
+C0628,docs/Brain/MIGRATION_STRATEGY.md,270,30c1a32609,NON_DOMAIN,"## 10. Unplanned follow-ups (off-scope; logged, not actioned)"
+C0629,docs/Brain/MIGRATION_STRATEGY.md,274,3d921cdc4e,,"| FU-MIG-1 | Workspace has **2,207 `.md`** files; a broader doc-hygiene pass (beyond v2) would further de-clutter — but it is out of this migration's scope | open — separate effort |"
+C0630,docs/Brain/MIGRATION_STRATEGY.md,275,60857427d5,,| FU-MIG-2 | `4DLabWired` / `registry` / `COMLab` consumer repoint to the forked GASLab is parked into the **Stage-4** reconciliation alongside FU-1/FU-4/T-GV2-2 (D2) | open — Stage-4 |
+C0631,docs/Brain/ObsidianProp.md,1,35eb089d05,,## Agent Onboarding Guide: Graph-Aware Monorepository Architecture## 📂 1. Physical Directory Architecture
+C0632,docs/Brain/ObsidianProp.md,2,a9fc3c0874,,"This workspace structure integrates your four source analytics engines (obdlab, dtclab, comlab, gaslab) and the structural orchestrator module into a single shared file context (DLD_OBDLab... pp. 1-2, COMLab_DLD... p. 12). The AI agent mounts the Vault Root directly, establishing a common operational envelope across code segments, test matrices, and structural wikis (COMLab_DLD... pp. 1, 10)."
+C0633,docs/Brain/ObsidianProp.md,13,64ac289640,,│   ├── obdlab/                    # Module 1: Diagnostic telemetry ingest
+C0634,docs/Brain/ObsidianProp.md,16,949ac68284,,│   ├── dtclab/                    # Module 2: Trouble code diagnostics
+C0635,docs/Brain/ObsidianProp.md,17,07e78aaae9,,│   ├── comlab/                    # Module 3: Central data fusion core
+C0636,docs/Brain/ObsidianProp.md,20,28e2e3059c,,│   └── gaslab/                    # Module 4: Exhaust gas analytics
+C0637,docs/Brain/ObsidianProp.md,28,d43ee0104a,,## 🏷️ 2. Metadata & Monorepo Linking Rules
+C0638,docs/Brain/ObsidianProp.md,29,7a9d159f0f,,"Because your workspace uses terminal grep commands for file discovery, you must enforce rigid frontmatter schemas to avoid missing cross-module trace connections (obsid.pdf p. 26). Every documentation file must state its exact relationships at the absolute top of the page."
+C0639,docs/Brain/ObsidianProp.md,36,46e1600e9b,,"When modeling properties across domain boundaries—such as the ObdLabDnaView data model being transformed by COMLab into a SanitizedPayload entry—utilize exact file tracking paths (DLD_OBDLab... p. 2, COMLab_DLD... pp. 2, 4):"
+C0640,docs/Brain/ObsidianProp.md,41,3710a7531e,NON_DOMAIN,## Implementation Rules- Data structures coming from `obdlab` must parse using `pydantic v2` bounds.- Missing telemetry properties trigger immediate fail-fast error events.
+C0641,docs/Brain/ObsidianProp.md,44,d9455ac012,,## 🛠️ 3. Project-Aware Command Skills
+C0642,docs/Brain/ObsidianProp.md,45,c071ca09f0,,"These configuration templates allow the agent to track system dependencies using local terminal scripts without encountering cross-module memory limits (obsid.pdf pp. 17, 26). Place these markdown files in ~/.claude/commands/ (obsid.pdf pp. 17, 20)."
+C0643,docs/Brain/ObsidianProp.md,52,cfa73bcb07,,## Execution Sequence1. Locate module documentation entries:
+C0644,docs/Brain/ObsidianProp.md,54,afc42b2539,,"grep -rnwl ""module: {{args.[0]}}"" Knowledge-Graph/"
+C0645,docs/Brain/ObsidianProp.md,56,cceb8259af,,"2. Extract targeted execution fields (`implements`, `consumers`) from the frontmatter headers.3. Check code tracking properties for cross-module runtime imports:"
+C0646,docs/Brain/ObsidianProp.md,58,5353fc56d2,,"grep -rn --include=""*.py"" ""import {{args.[0]}}"" Application/"
+C0647,docs/Brain/ObsidianProp.md,59,8e4431eecf,,"```4. Output a summary mapping file paths, interface consumers, and current validation coverage."
+C0648,docs/Brain/ObsidianProp.md,62,065f945b3d,,"This command maps exact dependencies before code changes occur, preventing errors when fields or enums are modified (DLD_OBDLab... p. 1, COMLab_DLD... p. 11)."
+C0649,docs/Brain/ObsidianProp.md,67,b464013295,,## Execution Sequence1. Search the `Knowledge-Graph/` directory for the code path to find its documentation node.
+C0650,docs/Brain/ObsidianProp.md,68,0befb945d4,NON_DOMAIN,2. Read the `consumers` array from the frontmatter to locate dependent modules.
+C0651,docs/Brain/ObsidianProp.md,69,327c520cea,NON_DOMAIN,"3. Check for structural dependencies across modules (e.g., changes to `obdlab` schemas affecting `comlab`):"
+C0652,docs/Brain/ObsidianProp.md,72,e7b0956a92,,"```4. Provide an itemized risk evaluation covering serialization updates, CI script modifications, and wiki drift targets."
+C0653,docs/Brain/ObsidianProp.md,75,a9a46a9799,,## 📝 4. The Monorepo Manifest Core (CLAUDE.md)
+C0654,docs/Brain/ObsidianProp.md,76,9d9df9d28b,,"This permanent reference file acts as the agent's central onboarding document (obsid.pdf pp. 4, 14). It configures the agent's baseline understanding of project layouts and architecture limits (obsid.pdf pp. 4, 16)."
+C0655,docs/Brain/ObsidianProp.md,79,01e5d9789e,,# Monorepo Memory Profile: 4DApp Diagnostic Analytics Engine## System Layout & Domains- **Orchestrator:** Coordinates data pipelines through stateless operations.- **OBDLab:** Telemetry ingest engine bounded by physical sensor check ranges.- **DTCLab:** Resolves and validates diagnostic trouble code sets.- **COMLab:** Central knowledge graph engine utilizing explicit rule definitions.- **GASLab:** Evaluates gas emission characteristics and engine conditions.
+C0656,docs/Brain/ObsidianProp.md,80,356ca16aa3,,## Core Operational Constraints- **Zero Runtime State:** Modules must operate as pure functions.- **Memory Boundaries:** Combined configuration assets must not exceed 2.5 MB on disk.- **Performance Budget:** End-to-end processing must run under 250 ms at p95.
+C0657,docs/Brain/ObsidianProp.md,81,0b3b1112f5,,## Automation Development Steps1. Make code modifications inside target `Application/<module>` paths.2. Add comprehensive boundary tests to the matching component test suites.3. Run local build validations to ensure consistency across configuration arrays:
+C0658,docs/Brain/ObsidianProp.md,85,256e29c0cf,NON_DOMAIN,4. Document updated workflows in the corresponding `Knowledge-Graph/` directories.
+C0659,docs/Brain/ObsidianProp.md,88,4c87727f5d,,## 📋 5. Everyday Operational Checklist
+C0660,docs/Brain/ObsidianProp.md,89,b646e88658,,"To maintain workspace clarity, ensure the agent follows this sequence during feature development cycles (obsid.pdf pp. 15, 18):"
+C0661,docs/Brain/ObsidianProp.md,92,1030053fa3,,│ 1. SESSION RE-ANCHORING                                │
+C0662,docs/Brain/ObsidianProp.md,99,80b5adbb23,,│ 2. SCHEMA TRACING                                      │
+C0663,docs/Brain/ObsidianProp.md,106,3ccc6290c4,,│ 3. CHANGE SIMULATION                                   │
+C0664,docs/Brain/ObsidianProp.md,113,c5d1db4f1d,,│ 4. LOCAL QUALITY GATE                                  │
+C0665,docs/Brain/ObsidianProp.md,120,1ad1e51bb6,,│ 5. CONTEXT ARCHIVING                                   │
+C0666,docs/Brain/ObsidianProp.md,126,73625052b4,,"1. Session Alignment (/resume): Restores permanent project parameter rules and active priorities from CLAUDE.md (obsid.pdf pp. 14, 18)."
+C0667,docs/Brain/ObsidianProp.md,127,a7b58a6530,,2. Schema Tracing (/graph-find): Uses path grep sweeps to trace current component connections across code files and wikis (obsid.pdf p. 26).
+C0668,docs/Brain/ObsidianProp.md,128,b70b189b20,,"3. Change Simulation (/check-impact): Reviews integration points to check for compilation breaks or validation issues in sibling modules (DLD_OBDLab... p. 1, COMLab_DLD... p. 11)."
+C0669,docs/Brain/ObsidianProp.md,129,d42be784ea,,"4. Local Quality Gate: Runs local validation checks to test memory usage, verify syntax formatting, and run regression test cases (COMLab_DLD... p. 11)."
+C0670,docs/Brain/ObsidianProp.md,130,015414e72e,,"5. Context Archiving (/compress): Updates project memory documents, outlines resolution steps, and cleans the session state before closure (obsid.pdf pp. 15, 18)."
+C0671,docs/Brain/QUESTIONS.md,1,3b6c2ce66e,,# 4DLabV2 — Open questions
+C0672,docs/Brain/QUESTIONS.md,3,dbadf2f2dd,,- **Inherited T-MIG-5** — suite-runner gate blocked on **F-9** (corpus refresh to the 34-value timing
+C0673,docs/Brain/QUESTIONS.md,5,6905d355b0,,"- **D-V2-4b (deferred)** — add a cross-lab COMLab-fusion graph for blast-radius across the fusion seam,"
+C0674,docs/Brain/QUESTIONS.md,6,f87ec755ee,,when Stage 4 needs it.
+C0675,docs/Brain/QUESTIONS.md,7,4257504563,,"- **Phase-0 EVALUATE items** — final keep/archive call on `diag/`, `patch/`, `purge/`, `library/`,"
+C0676,docs/Brain/QUESTIONS.md,8,bb870d17a7,,`exhaust-analyzer-main/` (123-node KG schema). Default KEEP until decided.
+C0677,docs/Brain/RISKS.md,1,0db3b2dfd2,,# 4DLabV2 — Risks (seed)
+C0678,docs/Brain/RISKS.md,5,65311620de,,"| R1 | ""v2"" name collision (legacy `v2/` archived vs `4DLabV2/`) | rebuild in place (D-V2-1a); banner in `ARCHIVE/README.md`; grep-gate the token |"
+C0679,docs/Brain/RISKS.md,6,d25a057e20,,| R2 | Outbound ref breaks on a lab move (lab doc → retained substrate) | grep both directions; `MANIFEST.md` lists outbound targets; Phase-6 link-check |
+C0680,docs/Brain/RISKS.md,7,e7129c8f45,,| R3 | Per-lab graphs drift | Stop-hook refresh on `v2_current/`; `v1_baseline/` frozen read-only |
+C0681,docs/Brain/RISKS.md,8,8b6ad58367,,| R4 | A `*Simple` variant holds an active ledger | grep each as target before archiving; nothing archived while a live path points at it |
+C0682,docs/Brain/RISKS.md,9,1b967bd021,,"| R5 | ""while I'm here"" code change during a structural move | move adds no field, changes no logic; discoveries → proposal §12, not the diff |"
+C0683,docs/Brain/RISKS.md,10,ebda3703f5,,| R6 | Root `graphify-out/` re-run by mistake | out of scope; per-lab graphs additive; reaffirmed in `AGENTS.md` |
+C0684,docs/Brain/TESTSUITE_MIGRATION_MAP.md,3,31b90c1788,NON_DOMAIN,**Date:** 2026-06-07 · **Author:** architect · **Scope:** disposition of root `TestSuite/`
+C0685,docs/Brain/TESTSUITE_MIGRATION_MAP.md,4,dc06ce33f5,,(and the two stray copies at repo root) for the 4DLabV2 layout.
+C0686,docs/Brain/TESTSUITE_MIGRATION_MAP.md,5,ec3e5af566,,Paths are relative to the `4DLab/` repo root.
+C0687,docs/Brain/TESTSUITE_MIGRATION_MAP.md,7,fe68186cfd,NON_DOMAIN,"> **Governing principle (owner, 2026-06-07):** the old per-module suites were not"
+C0688,docs/Brain/TESTSUITE_MIGRATION_MAP.md,14,4c3e410af4,NON_DOMAIN,> The replacement test capability already exists in v2:
+C0689,docs/Brain/TESTSUITE_MIGRATION_MAP.md,20,b885d2f62e,NON_DOMAIN,"## 0. Who reads what today (grounded in code, not docs)"
+C0690,docs/Brain/TESTSUITE_MIGRATION_MAP.md,24,681467422d,,| `apps/wired/harness/run_cases.py` (wired integration) | `apps/wired/harness/data/cases_petrol_master_v6.csv` | completed path rewrite; smoke_cases.csv documented as missing |
+C0691,docs/Brain/TESTSUITE_MIGRATION_MAP.md,25,eee7e32d2b,,"| `4DLabV2/harness/` (generative, GASLab pilot) | `gaslab_suite_with_dna.csv` (root) | **stale dependency** — reads a DON'T-COPY file; sever via T-TH-10/11 before retiring it |"
+C0692,docs/Brain/TESTSUITE_MIGRATION_MAP.md,30,ef774b34c7,NON_DOMAIN,"## 1. KEEP — diagnostic truth / reference (migrate, do not archive)"
+C0693,docs/Brain/TESTSUITE_MIGRATION_MAP.md,35,bd705883ea,NON_DOMAIN,| Item (under `TestSuite/`) | What it is | Proposed v2 home |
+C0694,docs/Brain/TESTSUITE_MIGRATION_MAP.md,37,5d0f7a429e,,"| `cases_petrol_master_v6.csv` | **canonical** master corpus; the wired integration oracle | wired data dir, e.g. `apps/wired/harness/data/` (path then rewritten in `run_cases.py`) |"
+C0695,docs/Brain/TESTSUITE_MIGRATION_MAP.md,38,88b4d95c17,,| `automotive.db` (~17 MB) | source vehicle DB behind the corpus | shared data/reference (decide: `4DLabV2/docs/reference/` or keep at root) |
+C0696,docs/Brain/TESTSUITE_MIGRATION_MAP.md,39,33c337e7ea,,"| `High Idle Gas Readings for Faults.md` / `.txt`, `HighIdle.md`, `HighIdle1.md` | reference gas-reading truth (high-idle L2) | GASLab studies/reference under `labs/gaslab/` |"
+C0697,docs/Brain/TESTSUITE_MIGRATION_MAP.md,42,d736e5a0a5,,"| `DTC/DTC_WIKI.md`, `DTC_VOCABULARY.md`, `DtcDoc_prepped.md`, `DtcDoc2_prepped.md`, `DTCLabProp.md` | DTC reference + vocab to author DTCLab's descriptor | `labs/dtclab/` wiki/reference |"
+C0698,docs/Brain/TESTSUITE_MIGRATION_MAP.md,49,9ba9145cec,NON_DOMAIN,## 2. DO NOT COPY — old per-module test tooling (retire → ARCHIVE)
+C0699,docs/Brain/TESTSUITE_MIGRATION_MAP.md,63,4e55f0f7e6,NON_DOMAIN,"| `tasks/T-GAS-*.md`, `T-CUR-1_*.md` (+ `tasks/progress_notes/`) | old suite-build task ledger |"
+C0700,docs/Brain/TESTSUITE_MIGRATION_MAP.md,65,9bca75e123,,"| `docs/TestProcedure.md`, `test2.md`, `testmd.md` | old procedure docs |"
+C0701,docs/Brain/TESTSUITE_MIGRATION_MAP.md,66,83ecc97c0f,,"| `setup_env.ps1`, `_sanity_emit_span.py`, `pyrightconfig.json`, `20260524-204630/`, `.venv*` dirs | suite scaffolding/output |"
+C0702,docs/Brain/TESTSUITE_MIGRATION_MAP.md,68,ade9e3607a,,Disposition: move the whole lot to `ARCHIVE/legacy_testsuite_2026-06/` with a
+C0703,docs/Brain/TESTSUITE_MIGRATION_MAP.md,69,ffd857216d,,README banner (matches the Phase-5 archive pattern in `MIGRATION_MANIFEST.md`).
+C0704,docs/Brain/TESTSUITE_MIGRATION_MAP.md,73,dc9b965bb7,NON_DOMAIN,## 3. ADJUDICATE — not obviously keep or kill
+C0705,docs/Brain/TESTSUITE_MIGRATION_MAP.md,77,e69713f7b2,,"| `cases_petrol_master_v6_backup_2026-06-02.csv`, `…_06-04.csv`, `…csv.ft0_backup` | drop (git is the history) or keep one as a labelled snapshot? |"
+C0706,docs/Brain/TESTSUITE_MIGRATION_MAP.md,78,70954d45bb,,| `cases_petrol_era_v1.csv` | superseded by v6 → archive? |
+C0707,docs/Brain/TESTSUITE_MIGRATION_MAP.md,81,d2347e11ea,NON_DOMAIN,| `PER_MODULE_TESTSUITE_DESIGN_SPEC.md` | **still cited** by `harness/HARNESS_START_HERE.md` (§5 GASLab). Cannot blind-archive — either keep as live spec or rehome + rewrite the citation. |
+C0708,docs/Brain/TESTSUITE_MIGRATION_MAP.md,86,fda012d347,NON_DOMAIN,## 4. Loose ends any move must close (grounded in §0)
+C0709,docs/Brain/TESTSUITE_MIGRATION_MAP.md,88,1831bde2b1,,1. **Sever the generative-harness → stale-CSV link.** `4DLabV2/harness/` reads
+C0710,docs/Brain/TESTSUITE_MIGRATION_MAP.md,89,aba3525f81,,`gaslab_suite_with_dna.csv` (a §2 retire item). T-TH-10/11 rebuild a
+C0711,docs/Brain/TESTSUITE_MIGRATION_MAP.md,91,015d1ab9c2,NON_DOMAIN,2. **Fix the dead ontology ref.** [Closed] Corrected relative path resolutions in `test_ontology.py` and `test_validators.py` under the relocated `unit/` directory to resolve to `labs/gaslab/gaslab/data/gas_lab_ontology.yaml`.
+C0712,docs/Brain/TESTSUITE_MIGRATION_MAP.md,92,f0f6ba20d5,,3. **Rewrite the master path on move.** [Closed] Rewritten to point to `apps/wired/harness/data/cases_petrol_master_v6.csv` in `run_cases.py` and `smoke_cases.csv` documented as missing.
+C0713,docs/Brain/TESTSUITE_MIGRATION_MAP.md,93,0af93211c1,NON_DOMAIN,4. **Don't blind-archive `PER_MODULE_TESTSUITE_DESIGN_SPEC.md`** (§3) — the
+C0714,docs/Brain/TESTSUITE_MIGRATION_MAP.md,98,6cc3ce716b,NON_DOMAIN,## 5. Net picture
+C0715,docs/Brain/TESTSUITE_MIGRATION_MAP.md,101,d92e395360,NON_DOMAIN,KEEP (truth)                         RETIRE (tooling)              NEW capability (already in v2)
+C0716,docs/Brain/TESTSUITE_MIGRATION_MAP.md,103,bc1e978ff7,,cases_petrol_master_v6.csv  ───┐     *_suite_runner.py            apps/wired/harness/      (integration)
+C0717,docs/Brain/TESTSUITE_MIGRATION_MAP.md,105,b5177ae302,,High-Idle gas readings         ├──>  _build_*/_scratch_*.py        + 4DLabV2/harness/ engine
+C0718,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,1,60f504d2d9,NON_DOMAIN,# Windows-residue follow-ups (after the 2026-06-27 purge)
+C0719,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,3,bfc657893b,NON_DOMAIN,The active canon/config/skill purge is **complete** as of 2026-06-28 (see the sections
+C0720,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,4,57009ee922,,"below — registry bootstrap, graph-prep + coding-bootstrap skills, vinlab tools, the wiredV2"
+C0721,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,5,d574ec2b7a,,"`.ps1`, and the low residual `4DLabV2/` doc refs are all done; several were already fixed and"
+C0722,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,7,70b9361989,,crank-up:** (1) the **owner** decides the Linux location of the external `vehicle-data/` /
+C0723,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,9,7dd5d6aad0,,already env-var-driven); (2) the systemic `4DLabV2/` doc-prefix is fixed **per-lab as each lab
+C0724,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,14,34ba5dcb30,,- `labs/vinlab/settings.json` — removed the dead PowerShell statusLine (`statusline.ps1`).
+C0725,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,15,ae157ffa00,,- `labs/comlab/tasks/DELTA_PICKUP_START_HERE.md` — venv activation → shared `/agent_workspace/.venv-wired` (bash); system-python note 3.10→3.12.
+C0726,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,17,a8ba87560d,,"- **Registry bootstrap fully de-Windowsed 2026-06-28** (Cowork architect, registry now on-mount under `labs/comlab/registry/`): `REGISTRY_START_HERE.md` (full rewrite — PowerShell→bash, `C:\…`→in-mount, sandbox-python→shared `/agent_workspace/.venv-wired` 3.14, host-only git→explicit-path bash ritual; STALE banner removed); `_registry_skills/_INDEX.md` (paths + `Python 3.12 only`→3.14 + vault-pack skill rows); `_registry_skills/registry-python/SKILL.md` (description path, workspace-root line, file-path tree, PowerShell activation block → Linux/bash); `REGISTRY_PROGRESS.md` (header `Tasks dir:` → `labs/comlab/registry/docs/registry_tasks/`)."
+C0727,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,19,2ded1f6c1a,NON_DOMAIN,## ~~Needs a CODER (live code — hardcoded Windows paths)~~ — DONE 2026-06-28
+C0728,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,20,0a03eb1afd,NON_DOMAIN,The vinlab tools were **already env-var-driven** when re-checked 2026-06-28 (this list was
+C0729,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,24,e647282958,,two cosmetic comments were de-Windowsed this pass (`apps/wiredV2/run_case.py:28`
+C0730,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,25,70a62f103b,,`# C:\Workspace`→`# repo root (/agent_workspace)`; `labs/vinlab/tests/conftest.py:48`
+C0731,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,35,f3976f9a2f,NON_DOMAIN,"**DONE 2026-06-28** (see ""Fixed this pass"" above). The registry workstream is now on-mount under"
+C0732,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,37,d576f97da5,,"- ~~`apps/wiredV2/wiredv2/_jaeger/setup_env_wired.ps1`~~ — **DONE** (re-checked 2026-06-28,"
+C0733,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,38,939117a8b2,,"already migrated): the `.ps1` is gone, `setup_env_wired.sh` is in place, and"
+C0734,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,41,f008bf6a56,,"## Stale `4DLabV2/` path prefix (layout migration — systemic, ~116 docs)"
+C0735,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,42,ece4cf9862,,Old docs prefix in-repo paths with `4DLabV2/` (e.g. `4DLabV2/labs/comlab`). The child `4DLabV2/`
+C0736,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,43,d4f6b049fb,,"is now the mount root `/agent_workspace`, so there is **no** `4DLabV2/` subdir — these paths dangle"
+C0737,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,44,f04b73ecfe,,"if followed literally. Distribution: obdlab 61, gaslab 21, dnalab 10, root 8, semantic 6, symptomlab 4,"
+C0738,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,45,28dded7957,,"dtclab 3, vinlab 2, comlab 1."
+C0739,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,50,fbe2fca315,,`s#4DLabV2/##` would also rewrite history and prose mentions — don't.
+C0740,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,52,e0eaa6c237,NON_DOMAIN,## Skills — env residue (checked 2026-06-27)
+C0741,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,54,8280e6910c,,"`comlab-vault-prep`, and `_comlab_skills/_INDEX.md` set `PY=../../.sandbox-py/bin/python3.14` →"
+C0742,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,55,cb4b7a45b9,,repointed to the shared venv `/agent_workspace/.venv-wired/bin/python`. `4dlab-graphify-run`
+C0743,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,56,92e88dba31,,(`cd 4DLabV2/labs/<lab>`) and `4dlab-vault` (`4DLabV2/Vault/`) de-prefixed. **No `.sandbox-py`
+C0744,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,58,ef5bc17fe9,NON_DOMAIN,"- **FIXED — graph prep skills' Windows `Base root` line (2026-06-28, Cowork architect):**"
+C0745,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,59,00cecabca8,,`_skills/graph/4dlab-code-prep/SKILL.md` and `_skills/graph/4dlab-doc-prep/SKILL.md` `Base root:`
+C0746,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,60,4a19b855c8,,"→ `/agent_workspace`. (`4dlab-graphify-run` was fixed earlier; `4dlab-graph/SKILL.md:49,53` left"
+C0747,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,62,9cd245bae1,NON_DOMAIN,"- **FIXED — `coding-bootstrap` (2026-06-28, Cowork architect):** no `C:\` links remained on re-check;"
+C0748,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,63,2617a492c9,,"the residue was Windows-backslash worked-example paths (`v2\_v2_skills\`, `HFX\_hfx_skills\`,"
+C0749,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,64,b4ddce800f,,"`4DLab\COMLab\…`) in `SKILL.md` + `reference/skill-bundle-creation.md`, and one ""PowerShell"" word in"
+C0750,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,65,728b106e60,NON_DOMAIN,"`templates/start_here.md`. All converted to forward slashes / bash; off-mount examples (`v2/`, `HFX/`)"
+C0751,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,69,b6b97374c9,,"- **FIXED — residual `4DLabV2/` (2026-06-28):** `_skills/graph/SKILLS_TEST_TASK.md`,"
+C0752,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,70,f9ecdb9992,NON_DOMAIN,"`_skills/graph/T-GFXSKILL-2_…md`, and `_skills/coding-bootstrap/SKILL.md` worked-example line"
+C0753,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,71,2ec6f79c2c,,de-prefixed. (`planning/test_rollout/tasks/T-TST-5_…md` re-checked — no `4DLabV2/` present.)
+C0754,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,74,87a2ead3ef,,"- **Frozen graph data** — ~1070 KG `*.json`, `graph.html`, `graph/**/cache/`, `GRAPH_REPORT.md`,"
+C0755,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,76,8f3a24821c,,"- **Historical records** — `progress_notes/*.md`, old `HANDOFF_2026-06-06/16`, `AUDIT_*`, `handoff9.md`:"
+C0756,docs/Brain/WINDOWS_RESIDUE_FOLLOWUPS.md,79,20e105ae71,,"`TESTSUITE_MIGRATION_MAP.md`, `WIREDV2_PROGRESS.md` issue note, `CHANGE_v2.1_timing_taxonomy.md`."
+C0757,docs/Brain/cowork_project/INSTRUCTIONS.md,5,9fdb135beb,,**this body of work (4DLabV2)**. Keep it non-conflicting with global; if the two ever
+C0758,docs/Brain/cowork_project/INSTRUCTIONS.md,26,5bf18d02de,,"`CLAUDE.md` (architect entry) · `AGENTS.md` (the five rules) · `4DLab_CLAUDE.md` (infra,"
+C0759,docs/Brain/cowork_project/INSTRUCTIONS.md,37,0102e5bb21,,- **Gloss coding jargon inline** for the non-coder owner — a 3–10 word plain-language
+C0760,docs/Brain/cowork_project/INSTRUCTIONS.md,46,51fa2014df,,`4DLab_CLAUDE.md` §Git.
+C0761,docs/Brain/cowork_project/memory/CONTEXT.md,8,870ae62ef4,,**4DLabV2** — the v2 production rebuild of the **4D petrol diagnostic engine** (petrol only;
+C0762,docs/Brain/cowork_project/memory/CONTEXT.md,9,1ffb4622f1,NON_DOMAIN,no diesel in v1). Workspace root is `/agent_workspace`. Layout is **flat and lab-isolated**:
+C0763,docs/Brain/cowork_project/memory/CONTEXT.md,13,d62cce9bae,,"Five layers, in order: **L1** idle gas → **L2** high-idle gas → **L3** DTCs → **L4** freeze"
+C0764,docs/Brain/cowork_project/memory/CONTEXT.md,14,e3108f3b8d,,frame → **L5** live PIDs. Governing principle — **Truth-vs-Perception:** gas chemistry
+C0765,docs/Brain/cowork_project/memory/CONTEXT.md,18,aa31600113,,- **gaslab** — exhaust-gas chemistry emitter (Stage 1).
+C0766,docs/Brain/cowork_project/memory/CONTEXT.md,19,3eadbebc5b,,- **obdlab** — OBD trim / sensor signal emitter (Stage 2).
+C0767,docs/Brain/cowork_project/memory/CONTEXT.md,20,760290fac6,,- **dtclab** — diagnostic trouble codes; the audit's #1 leverage point (Stage 3).
+C0768,docs/Brain/cowork_project/memory/CONTEXT.md,21,5c465b517a,,"- **comlab** — the prune→rank→fuse spine; consumes every upstream channel (Stage 4, **last**)."
+C0769,docs/Brain/cowork_project/memory/CONTEXT.md,43,cbe17922a1,,"- `4DLab_CLAUDE.md` — infra (Python env, inner loop, git ritual) + load-bearing principles."
+C0770,docs/Brain/cowork_project/memory/CONTEXT.md,51,cf2c176794,,- **Python 3.14.6** (uv-managed) at `/home/m/.local/bin/python3.14` — always invoke
+C0771,docs/Brain/cowork_project/memory/CONTEXT.md,52,6748793a15,,`python3.14` explicitly. Shared venv (isolated Python): `/agent_workspace/.venv-wired`
+C0772,docs/Brain/cowork_project/memory/MEMORY.md,14,2be5293357,NON_DOMAIN,"- **Distill, don't dump.** ""T-GV2-14 voided from GASLab — gas can't see per-bank signal"""
+C0773,docs/Brain/cowork_project/memory/MEMORY.md,16,5a6a43d91c,NON_DOMAIN,"- **Convert relative dates to absolute.** ""last week"" rots; `2026-06-28` doesn't."
+C0774,docs/Brain/cowork_project/memory/MEMORY.md,20,bf3abeea48,NON_DOMAIN,- **v1 is sunset; fork-and-freeze is permanent** — each v1 lab is copied into
+C0775,docs/Brain/cowork_project/memory/MEMORY.md,21,802aadef0d,NON_DOMAIN,`labs/<lab>` and the v1 original archived once the v2 lab is built and green.
+C0776,docs/Brain/cowork_project/memory/MEMORY.md,22,3d0fd7f6c7,NON_DOMAIN,*Why:* v2 reworks the non-working v1 engine; it does not preserve it.
+C0777,docs/Brain/cowork_project/memory/MEMORY.md,23,96d3ed93a5,NON_DOMAIN,"- **Bank-asymmetry (`T-GV2-14`) voided from GASLab, re-homed to OBDLab.** *Why:* a single"
+C0778,docs/Brain/cowork_project/memory/MEMORY.md,26,e4b4857ae2,,- **`apps/wired` uses type-mirror isolation (D-V2-9).** *Why:* labs stay decoupled — wired
+C0779,docs/Brain/cowork_project/memory/MEMORY.md,29,319ed793ad,,- **All `*Simple/` lab variants archived (D-V2-10).** *Why:* dead experiments; only `wired`
+C0780,docs/Brain/cowork_project/memory/MEMORY.md,33,3bf1be484a,,"- **Stages 1–3 done:** GASLab, OBDLab, DTCLab complete. **COMLab is Stage 4 and runs LAST**,"
+C0781,docs/Brain/cowork_project/memory/MEMORY.md,36,8d325c7b2c,,"- **The engine is ranking-bound at ~51.2%, not coverage-bound.** *Why it matters:* gains come"
+C0782,docs/Brain/cowork_project/memory/MEMORY.md,38,ff44b547fb,,rules or weight-tuning — weight nudging hits a ~45% reshuffle ceiling.
+C0783,docs/Brain/cowork_project/memory/MEMORY.md,39,622a09a66d,,- **Graph tooling is up (`T-COM-GRAPH-AST` done 2026-06-28).** pkg `graphifyy 0.8.36` installed in
+C0784,docs/Brain/cowork_project/memory/MEMORY.md,40,8641cda28a,,"`.venv-wired`; COMLab `graph/{v2_code,v2_tests}` built and healthy; `v1_baseline` untouched."
+C0785,docs/Brain/cowork_project/memory/MEMORY.md,44,7f7d078775,NON_DOMAIN,## Open loops (as of 2026-06-29 — source: `.agent/assignments.md`)
+C0786,docs/Brain/cowork_project/memory/MEMORY.md,45,204ab0167b,NON_DOMAIN,- **Active coder assignment:** Codex → `T-VLIVE-3c` (dtclab map drift fix — `power_loss`
+C0787,docs/Brain/cowork_project/memory/MEMORY.md,46,749ee9150d,,orphan ×8 + perception mislabel). Spec: `apps/vault/audit/T-VLIVE-3c_...md`.
+C0788,docs/Brain/cowork_project/memory/MEMORY.md,49,0e90087cb5,NON_DOMAIN,- **Next COMLab coder task:** `T-COM-PATHS-1`.
+C0789,docs/Brain/cowork_project/memory/MEMORY.md,50,4afe76750e,NON_DOMAIN,- **Wired app:** `T-WIRE-1` blocked until gaslab `T-GV2-2` is `done`. Vault-live pilot
+C0790,docs/Brain/cowork_project/memory/MEMORY.md,51,5347468f3f,NON_DOMAIN,`T-VLIVE-1` runnable.
+C0791,docs/Brain/cowork_project/memory/MEMORY.md,52,794b513b17,,- **Windows residue:** ~85 files still carry PowerShell/`C:\` command examples; boot canon is
+C0792,docs/Brain/links.md,1,a447da630a,,https://medium.com/artificial-intel-ligence-playground/teaching-your-agent-mastering-context-with-agents-md-573f50eb596f
+C0793,docs/Brain/links.md,3,617919cc94,,https://blog.stackademic.com/claude-md-agents-md-cursor-rules-and-skills-which-layer-should-hold-what-7ca63abc030f
+C0794,docs/Brain/links.md,5,3207f677c8,,https://uxplanet.org/memory-md-for-claude-code-projects-93bc99e0551f
+C0795,docs/Brain/links.md,7,633708df88,,https://levelup.gitconnected.com/claude-code-memory-md-everything-you-need-to-know-how-to-get-started-8ac99e161153
+C0796,docs/Brain/links.md,9,ffd71aae39,,https://www.towardsdeeplearning.com/i-built-a-monster-claude-md-and-my-coding-agent-got-scary-good-31f7fc24df7f
+C0797,docs/Brain/links.md,11,d859d3d64f,,https://levelup.gitconnected.com/level-up-your-claude-code-with-this-claude-md-374521f1e1ab
+C0798,docs/Brain/links.md,13,2623ed4388,,https://medium.com/@evgeni.n.rusev/how-i-built-my-second-brain-with-obsidian-claude-code-9fb54b7665ca
+C0799,docs/Brain/setup.md,38,43fe51ab22,,"`AGENTS.md` is the standard project instruction file for coding agents. OpenAI Codex reads `AGENTS.md` before work starts, first from its Codex home directory, then from the project path down to the current working directory. Files closer to the current directory appear later and override earlier guidance. ([OpenAI Developers][1])"
+C0800,docs/Brain/setup.md,40,b4a9b5f2ad,,"`CLAUDE.md` is for Claude/Claude Code, not Codex. Claude Code explicitly reads `CLAUDE.md`, not `AGENTS.md`; if you want Claude to also see the shared coding-agent rules, the official pattern is to import `AGENTS.md` from inside `CLAUDE.md`. ([Claude][2])"
+C0801,docs/Brain/setup.md,42,1459028cb5,,"`MEMORY.md` should **not** be treated as a universal magic file. Claude’s auto-memory stores `MEMORY.md` under `~/.claude/projects/<project>/memory/`, where it acts as an index and is machine-local. ([Claude][2]) For your harness, use `.agent/*/MEMORY.md` as **manual role memory** and explicitly tell each agent to read/write only its own memory file."
+C0802,docs/Brain/setup.md,94,e1e1580fa8,NON_DOMAIN,1. Read assigned task from `.agent/tasks/<agent>/`.
+C0803,docs/Brain/setup.md,95,ccb08dafed,NON_DOMAIN,2. Implement the smallest correct change.
+C0804,docs/Brain/setup.md,96,b472da00c8,NON_DOMAIN,3. Run relevant tests or explain why tests are unavailable.
+C0805,docs/Brain/setup.md,97,9684d03c2e,NON_DOMAIN,4. Write a completion report.
+C0806,docs/Brain/setup.md,98,66bd654df2,NON_DOMAIN,5. Do not mark your own work architecturally accepted; Rele reviews.
+C0807,docs/Brain/setup.md,130,7c19df2c2f,NON_DOMAIN,1. Read `.agent/rele/ROLE.md`.
+C0808,docs/Brain/setup.md,131,60dedf63b2,NON_DOMAIN,2. Read `.agent/rele/MEMORY.md`.
+C0809,docs/Brain/setup.md,132,9a2ca0277e,NON_DOMAIN,3. Inspect `.agent/tasks/` and `.agent/reports/`.
+C0810,docs/Brain/setup.md,133,a6d61e4ff2,NON_DOMAIN,4. Continue orchestration from the current workspace state.
+C0811,docs/Brain/setup.md,187,f199dfe1b0,NON_DOMAIN,1. Read `/agent_workspace/AGENTS.md`.
+C0812,docs/Brain/setup.md,188,45620b0f9f,NON_DOMAIN,2. Read your own `MEMORY.md`.
+C0813,docs/Brain/setup.md,189,6b855e75e8,NON_DOMAIN,3. List pending files in `.agent/tasks/codex/`.
+C0814,docs/Brain/setup.md,190,ea8048751f,NON_DOMAIN,4. Work on exactly one assigned task.
+C0815,docs/Brain/setup.md,191,eff6c0c13a,NON_DOMAIN,5. Write a report to `.agent/reports/codex/`.
+C0816,docs/Brain/setup.md,219,f199dfe1b0,NON_DOMAIN,1. Read `/agent_workspace/AGENTS.md`.
+C0817,docs/Brain/setup.md,220,45620b0f9f,NON_DOMAIN,2. Read your own `MEMORY.md`.
+C0818,docs/Brain/setup.md,221,18922f4868,NON_DOMAIN,3. List pending files in `.agent/tasks/agy/`.
+C0819,docs/Brain/setup.md,222,ea8048751f,NON_DOMAIN,4. Work on exactly one assigned task.
+C0820,docs/Brain/setup.md,223,3a249091c8,NON_DOMAIN,5. Write a report to `.agent/reports/agy/`.
+C0821,docs/Brain/setup.md,275,e3bb326feb,,"This works because Codex reads global instructions from `CODEX_HOME`, defaulting to `~/.codex`, before project instructions. ([OpenAI Developers][1])"
+C0822,docs/Brain/setup.md,310,2155057f6b,,"[1]: https://developers.openai.com/codex/guides/agents-md ""Custom instructions with AGENTS.md – Codex | OpenAI Developers"""
+C0823,docs/Brain/setup.md,311,1fa3671a89,,"[2]: https://code.claude.com/docs/en/memory ""How Claude remembers your project - Claude Code Docs"""
+C0824,docs/DeltaScript.md,3,3827671fc6,,"Without analyzing the dynamic transitions (deltas) of the engine between low idle and high idle ($2500\text{ RPM}$), the central brain is forced to diagnose complex driveability issues using static, single-point snapshots. This static approach makes it incredibly difficult to distinguish between physically distinct faults that present identical static values."
+C0825,docs/DeltaScript.md,9,0663485ff6,NON_DOMAIN,### 1. The Diagnostic Value: Why Delta Cross-Referencing is Critical
+C0826,docs/DeltaScript.md,24,c91352fa31,,A vehicle presenting with highly positive fuel trims at low idle could have a vacuum leak (Case 1) or a failing fuel pump (Case 2).
+C0827,docs/DeltaScript.md,29,858237b5cf,,"$$\Delta\text{Trim} < 0 \quad \left(\text{e.g., drops from } +40\% \text{ to } +5\%\right)$$"
+C0828,docs/DeltaScript.md,32,6c0b9711b1,,$$\Delta\lambda_{\text{chem}} \approx 0 \quad \left(\text{remains stabilized near } 1.0\right)$$
+C0829,docs/DeltaScript.md,38,849ca452f7,,"$$\Delta\text{Trim} > 0 \quad \left(\text{e.g., climbs from } +5\% \text{ to } +50\%\right)$$"
+C0830,docs/DeltaScript.md,41,b10c984384,,"$$\Delta\lambda_{\text{chem}} > 0 \quad \left(\text{exhaust gas chemistry shifts sharply lean, } \lambda > 1.15\right)$$"
+C0831,docs/DeltaScript.md,49,526a2c8633,,"If OBDLab reports a normal stoichiometric lambda ($\lambda_{\text{obd}} \approx 1.0$) but GASLab reports a falling chemical lambda ($\lambda_{\text{chem}} < 0.95$), calculating the delta between the two reveals an oxygen sensor that has drifted in its stoichiometric reference."
+C0832,docs/DeltaScript.md,60,9c33822591,NON_DOMAIN,### 2. Architectural Blueprint under the Strict Isolation Contract
+C0833,docs/DeltaScript.md,64,06797579e8,,#### Phase 1: Streamlit UI (`app.py`) Input Collection
+C0834,docs/DeltaScript.md,68,8f4e7d82b3,,"1. **Low Idle Dataset:** (Gas PIDs, OBD trims, MAP/MAF, and O2 voltages at $\approx 750\text{ RPM}$)."
+C0835,docs/DeltaScript.md,69,39e3b6b314,,"2. **High Idle Dataset:** (Gas PIDs, OBD trims, MAP/MAF, and O2 voltages at $\approx 2500\text{ RPM}$)."
+C0836,docs/DeltaScript.md,71,ce1bea634b,,#### Phase 2: Dual-Frame Orchestration in `wired/composition.py`
+C0837,docs/DeltaScript.md,90,b84139f45f,,#### Phase 3: Centralized Delta Processing in COMLab
+C0838,docs/DeltaScript.md,98,3b5d6820a1,,# 1. Fuel Trim Delta [1]
+C0839,docs/DeltaScript.md,103,0279fdc679,NON_DOMAIN,# 2. Chemical Stoichiometry Delta
+C0840,docs/DeltaScript.md,108,83737613e0,NON_DOMAIN,# 3. Volumetric Efficiency / Airflow Delta
+C0841,docs/DeltaScript.md,109,cad5584b6e,,"maf_low = request.low_idle.obd.ve_pct if request.low_idle.obd.maf_status == ""VALID"" else 0.0"
+C0842,docs/DeltaScript.md,110,52eb8d259f,,"maf_high = request.high_idle.obd.ve_pct if request.high_idle.obd.maf_status == ""VALID"" else 0.0"
+C0843,docs/DeltaScript.md,123,02031d2b0a,NON_DOMAIN,### 3. Impact on the Diagnostics Decision Tree
+C0844,docs/DeltaScript.md,129,64bbcbcd28,,| $\Delta\text{Trim} \ll 0$ AND $\Delta\text{Lambda}_{\text{chem}} \approx 0$ | Air leak bypassing the throttle body decreases in significance as engine throughput increases.
+C0845,docs/DeltaScript.md,131,576c642341,,| **Intake Vacuum Leak** (Case 1 / Case 19)
+C0846,docs/DeltaScript.md,134,8a9a8431ec,,| $\Delta\text{Trim} \gg 0$ AND $\Delta\text{Lambda}_{\text{chem}} > 0$ (Lean) | Inability of fuel delivery system to supply the required volume under high-RPM demand.
+C0847,docs/DeltaScript.md,136,f31ac6843b,,| **Fuel Pressure Drop / Restricted Filter** (Case 2)
+C0848,docs/DeltaScript.md,139,a353dbef4f,,| $\Delta\text{Trim} > 0$ AND $\Delta\text{Airflow}_{\text{efficiency}} < 0$ | MAF sensor under-reporting actual airflow as mass flow rates increase. | **Degraded / Dirty MAF Sensor** (Case 3)
+C0849,docs/DeltaScript.md,142,0a658d60f6,,| $\Delta\text{Lambda}_{\text{chem}} > 0$ (Lean) AND $\Delta\text{Trim} \approx 0$ | The PCM is blind to a physical lean condition occurring strictly at high idle.
+C0850,docs/DeltaScript.md,144,c471654f3b,,| **Biased / Lazy Upstream O2 Sensor** (Case 18)
+C0851,docs/mdprompt.md,4,d2d481be2c,,"- Start with YAML frontmatter: title, domain, concepts (5), toc."
+C0852,docs/mdprompt.md,5,883035eb05,,"- Exactly one H1. Headings max 3 levels (#, ##, ###), no skipped levels."
+C0853,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,1,db184df5b5,,# 4DLab — Full Capability Audit & External-Research Question Pack
+C0854,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,3,3d2bc1678d,NON_DOMAIN,**Date:** 2026-06-03
+C0855,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,5,ecfeddeae2,,**Purpose:** Diagnose the ~50% engine-capability ceiling and hand the user a
+C0856,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,6,6d54b1f64b,,focused list of **10 questions per lab that the codebase cannot answer** — the
+C0857,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,9,3cdf9d145c,NON_DOMAIN,"**Why now:** the last FX campaign (`T-FX-WIRE-1`, 2026-06-02) confirmed the"
+C0858,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,10,6e59e6b3ed,,engine is stuck at **51.2%** despite a full coverage + discriminator push. The
+C0859,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,17,f12fea8d16,,"`registry/CORPUS_AUDIT.md`, `patch/TRIM_RESEARCH_2026-05-31.md`,"
+C0860,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,18,1a3028145b,,"`fx_tasks/O2_MODEL_STRATEGY.md`, `FX_PROGRESS.md` + the `fx_tasks/` ledger,"
+C0861,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,19,3b996347c9,,"and the four per-lab audit reports (`GASLAB_AUDIT_2026-05-19.md`,"
+C0862,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,25,eed2f36706,,"## Part 1 — The ceiling, diagnosed"
+C0863,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,27,020e6f0f14,NON_DOMAIN,### 1.1 Where capability actually leaks
+C0864,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,29,763d648914,,"Accuracy has moved 32.4% → 51.6% → 51.2% across the patch and DNA/REG campaigns,"
+C0865,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,35,40a9795731,,| **PRUNED / never-surfaced** | correct family never enters the candidate set | ~44 (was 54; mostly closed by REG-2) | **coverage** — a knowledge problem (no rule maps the evidence to the family) |
+C0866,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,36,438d4c1b01,,| **OUTRANKED** | correct rule is present but loses the score | ~82–90 | **discrimination** — a scoring + evidence problem |
+C0867,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,37,24f8addb1e,,| **data-gap (STOP)** | the discriminating signal is absent from the data | ~27 (ecu_fault) | **measurement** — no code change can recover it |
+C0868,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,39,8bcfed9f8a,NON_DOMAIN,### 1.2 The four systemic culprits (ranked)
+C0869,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,41,eb12d09baf,,"**Culprit 1 — The ranking problem is now the whole game, and it is data-starved.**"
+C0870,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,42,0f54b247ca,,REG-2 added 24 coverage rules and rescued 37/44 PRUNED cases; accuracy did **not**
+C0871,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,45,2071cf2c18,,"but starved*: **64 of 90 outranked cases carry no DTC at all** (`T-FX-REG-3`), and"
+C0872,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,46,93a8444924,,the symptom prior fires on only ~47/281 cases.
+C0873,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,51,3f88d24fcd,,"conditions the ECU has no monitor for), and large swathes of the 1990–2010 fleet"
+C0874,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,56,e159cef56e,,(`T-FX-WIRE-2` premeasure): porting all stranded rules yields **+4 cases (52.7%)**;
+C0875,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,60,d5b399b557,,"**Culprit 2 — The perception-vs-truth signal, the original architectural thesis,"
+C0876,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,61,da0392993d,,is not measurable from the available data.** 27 `ecu_fault` cases are marked
+C0877,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,64,5f725fad0e,,"divergence, and OBDLab emits only `o2_failure_mode = NO_FAULT` across all of them."
+C0878,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,65,e155405cdd,,"OBDLab is effectively **dead on this corpus** (>95% NO_FAULT, VE pinned). The"
+C0879,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,67,22409b3a90,,"(App 4 `resolve_conflicts` = −5), so the architecture pivoted to ""prior, not"
+C0880,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,70,cd7f8e566c,,"**Culprit 3 — The corpus is synthetic, partly hand-filled, and may not carry"
+C0881,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,71,f69a18d908,,enough signal to reach 85%.** `TRIM_RESEARCH` documents fabricated/!uncertain
+C0882,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,72,a2866a47d9,,"trim values, ±127 sentinels of unclear meaning, blank `ect` masking, and a"
+C0883,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,73,f1414d60be,,dead-literal bug (`DUAL_BANK` vs `dual`) that dropped *every* bank-2 trim. The
+C0884,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,74,0bfd1e4c4c,,`TIMING_RETARDED` chemistry state — the single most common GASLab emission (~64
+C0885,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,75,0d3ae62655,,"cases, ~25%) — historically had **zero** matching rules and maps to **7"
+C0886,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,80,5db5adfa41,,**Culprit 4 — Many fault families are chemically/electronically indistinguishable
+C0887,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,85,ca315d3641,,"it provably regresses neighbours (`FT-8`, the ""scoring tightening is a smell"""
+C0888,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,88,31fac0dcdf,NON_DOMAIN,### 1.3 The one-sentence diagnosis
+C0889,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,97,564dae45a4,,## Part 2 — fx_tasks ledger analysis (requested)
+C0890,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,99,2ff68b49e1,,The `fx_tasks/` ledger is ~60 tasks. They fall into five waves; the pattern of
+C0891,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,102,a4748655ef,,"**Wave A — Schema/contract gap-closure (T-FX-1..8, T-FX-9..11).** Typed the"
+C0892,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,109,073493a4e2,,**Wave B — Documentation drift audits/syncs (T-DOC-1..17).** A very large
+C0893,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,114,81913664bb,,**Wave C — Git/monorepo flatten (T-GIT-1..8).** Infrastructure. No accuracy
+C0894,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,118,fddb66c6ff,,**Wave D — DNA absorption (T-FX-DNA-1..6).** C2 (per-vehicle CoC targets into
+C0895,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,119,ff36ab0b97,,"GASLab), C3 (surface resolved horizon), C1 (bounded symptom prior). *Effect:*"
+C0896,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,120,1f320ad54b,,"49.8% → **51.2% (+1.4pp)**. Crucially, `T-FX-DNA-6` found the **CoC band only"
+C0897,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,122,5a6260d984,,calibration can help. The symptom prior fires on only ~47 cases at weight 0.10
+C0898,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,123,2e0d0889c8,,"with **0 false-positive delta** — helpful but tiny, because corpus symptom density"
+C0899,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,124,85a0f13c44,,was 17.8% (enriched to 31.7% in `T-FX-DNA-5`).
+C0900,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,128,a92b26405e,,- `T-FX-PURGE-1/2/4/5`: removed MODERN (>2010) noise families/rules. Re-measure:
+C0901,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,129,cd48b78c8f,,"**51.2%, 0 delta** — the denoise did not regress in-scope but also didn't lift"
+C0902,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,131,8861a95dd5,,"- `T-FX-REG-2`: +24 coverage rules, 37/44 PRUNED rescued → **still 51.2%.**"
+C0903,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,132,462987fea9,,- `T-FX-REG-3`: routing-tag rank discriminator → **0 false-positive delta;
+C0904,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,133,41bc07ac7e,,"OUTRANKED bucket ""data-limited (64/90 no DTCs).""**"
+C0905,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,134,d5c2e4a3f0,,"- `T-FX-REG-4`: re-measure → **0 delta, bottleneck shifted PRUNED→OUTRANKED.**"
+C0906,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,135,511a6e08fd,,"- `T-FX-REG-5`: crossed 100 rules → **still 51.2%** (""rules stranded in"
+C0907,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,137,8f3b57f561,,- `T-FX-WIRE-1`: honest full composite run → **51.2% (0.0pp)**; diagnosis: REG-2/5
+C0908,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,138,9a5f6ff7e0,,"rules are **stranded on the COMLab-internal registry, not the harness REG-V2"
+C0909,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,140,477bc5876a,,- `T-FX-WIRE-2` (pending): porting the stranded rules measures **+4 cases →
+C0910,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,141,2baee22d21,,"52.7%**, and the gain is again **OUTRANKED-bound**. Conclusion in the ledger:"
+C0911,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,145,d831773baf,NON_DOMAIN,"1. **Every accuracy gain to date came from new evidence channels (DNA), never"
+C0912,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,146,709b860117,,"from rules, docs, or plumbing.** The +1.4pp from DNA absorption is the only"
+C0913,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,147,a1495ffe14,,real movement; everything since is ≤ +4 cases.
+C0914,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,148,c24f6bfa82,,2. **There is an architecture split** — rules live in two places (REG-V2 shim vs
+C0915,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,149,6b26ab49ca,,"COMLab-internal `global_fault_registry`), which is why ""100 rules"" didn't show"
+C0916,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,150,06ac9ea13c,NON_DOMAIN,up in the harness. Consolidation (`T-FX-WIRE-2`) is the honest next step but
+C0917,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,151,0c51fa7959,,caps at ~52.7%.
+C0918,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,152,148bd0068d,NON_DOMAIN,3. **The ledger has independently arrived at the same wall this audit describes:**
+C0919,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,156,f942bd8b68,NON_DOMAIN,4. **Unresolved real contract gaps still sit in the deferred table:** `T-FX-12`
+C0920,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,157,2db87e5403,,"(COMLab O2 enum missing `WIDEBAND_NB_SIM`), `T-FX-13` (COMLab DTC regex"
+C0921,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,163,4c511daa59,,## Part 3 — Research questions per lab
+C0922,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,168,d0752d7de6,,51%.
+C0923,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,173,0a9ba3f3f1,,common chemistry state maps to 7 families; several families emit no distinct
+C0924,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,176,12f9ef28f8,,1. **What 5-gas idle signature actually separates `TIMING_RETARDED` into its
+C0925,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,178,f880ff66fd,,"ecu, mechanical_wear)? This single state is ~25% of the corpus and is the"
+C0926,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,180,50a48bb50f,,2. **How reliable is Brettschneider λ from a standard 5-gas analyzer as
+C0927,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,184,7f345e7afe,NON_DOMAIN,"3. **What is the genuine gas signature of a pre-cat exhaust air leak** (low CO,"
+C0928,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,186,10aa76eafc,,"error** before the triangle validity gate `CO+CO₂+O₂ ∈ [14,18]` rejects it?"
+C0929,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,187,42d2384552,,7/9 exhaust_leak cases die here. *(PRUNED)*
+C0930,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,188,c453b036a4,NON_DOMAIN,4. **What measurable idle-gas differences distinguish worn piston rings vs worn
+C0931,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,190,5c5f71bd46,,mechanical_wear (0/11) emits no distinct chemistry today. *(PRUNED/OUTRANKED)*
+C0932,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,191,f99629f83e,NON_DOMAIN,"5. **Do per-engine CoC idle targets (CO, HC, target λ, idle RPM) for the"
+C0933,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,192,12e0018906,,"1990–2010 petrol fleet actually exist and discriminate**, or are factory idle"
+C0934,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,193,4df371af67,NON_DOMAIN,specs too coarse/uniform to sharpen lean/rich classification? (`T-FX-DNA-6`
+C0935,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,195,9d7ff64576,NON_DOMAIN,"6. **Empirically, how often and by how much does tailpipe chemistry diverge from"
+C0936,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,198,77d3a0655c,,7. **What idle (and idle-vs-2500rpm) gas signature uniquely identifies cam/valve
+C0937,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,201,7b2528145f,,"8. **How much do fuel formulation (E5/E10, winter blend) and altitude shift idle"
+C0938,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,204,f23253ca76,NON_DOMAIN,"9. **Is gas chemistry informative at all for ignition_fault, non_starter, and"
+C0939,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,207,b2e526000c,NON_DOMAIN,"10. **Can a single warm-idle snapshot diagnose catalyst_failure**, or does"
+C0940,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,209,581f69ede4,,single-point corpus doesn't capture? catalyst_failure is 11/22. *(measurement)*
+C0941,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,213,59a2d6cc59,,State: structurally sound but **dead on this corpus** (>95% NO_FAULT). The
+C0942,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,217,c64c91f49f,NON_DOMAIN,1. **Can `ecu_fault` (ECU wrong about mixture) be separated from a genuine
+C0943,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,219,0503016b59,,PID combination does it? 27 cases are currently unrecoverable. *(data-gap)*
+C0944,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,220,612ca52556,NON_DOMAIN,2. **What are realistic STFT/LTFT magnitudes and signs per fault family at warm
+C0945,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,221,37748f2199,,idle on 1990–2010 petrol engines?** 16 corpus cases need researched trims and
+C0946,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,223,d7682a0774,,"3. **Do real STFT/LTFT PIDs ever reach ±100/±127, or is that a sentinel"
+C0947,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,225,9c825c29a8,,tool? (`case_025/026` ambiguity.) *(corpus realism)*
+C0948,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,226,0b1f97bdf6,NON_DOMAIN,4. **Which model years/OBD protocols actually report a usable λ / commanded-λ
+C0949,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,229,cf0816473e,NON_DOMAIN,"5. **For single-air-sensor engines (MAP-only or MAF-only), is any valid VE"
+C0950,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,233,504bb1ed39,,"6. **How much of the 1990–2010 fleet supports fuel trims and Mode $06**, and how"
+C0951,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,234,5b9f1c697d,,"trustworthy are those values pre-2001? If coverage is thin, OBD discriminators"
+C0952,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,236,07c96c2323,NON_DOMAIN,7. **What downstream-O₂ behavior actually indicates a secondary-trim loop is
+C0953,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,239,2286c4d41f,,8. **Which Mode $06 monitor IDs / on-board test results discriminate catalyst /
+C0954,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,242,51fe7e93f2,NON_DOMAIN,"9. **What scan-tool-exposed O₂ metrics (switch rate, amplitude, response time)"
+C0955,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,244,08ac551ac3,,is 10/24. *(OUTRANKED)*
+C0956,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,245,aeb11c36a8,NON_DOMAIN,"10. **Will the actual product ever capture live PIDs in its workflow** — i.e.,"
+C0957,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,254,38fbb343d2,,"1. **Across the 1990–2010 petrol fleet, what fraction of real fault cases present"
+C0958,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,255,45c2f25889,,a stored DTC at diagnosis time?** 64/90 outranked cases have none — if no-DTC
+C0959,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,257,ad20e57ce5,,2. **What is the empirical P-code→family mapping strength?** Does P0171 reliably
+C0960,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,261,f4727f4970,,3. **Which manufacturer-specific (P1xxx) codes carry discriminating power the
+C0961,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,263,578066f581,NON_DOMAIN,"4. **Which freeze-frame parameters most improve family discrimination** (load,"
+C0962,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,266,10890325dd,,5. **How should DTC state (pending $07 / confirmed $03 / permanent $0A) weight
+C0963,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,268,2d8b12b79f,NON_DOMAIN,6. **How should multi-DTC patterns be read as a combined signature** (e.g.
+C0964,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,269,d34000ef6e,,"P0300+P030x, or P0171+P0174) rather than independent tags? *(OUTRANKED)*"
+C0965,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,270,e84971b18c,,"7. **Are GPF / Euro-6d hex-tailed codes (P244A) even in scope for 1990–2010**, or"
+C0966,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,271,b34eae81e4,NON_DOMAIN,are they dead weight inherited from a wider-scope era? (Ties to the `T-FX-13`
+C0967,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,273,a5751e8cd5,,8. **Can cylinder-specific misfire codes (P0301–P0308) plus their pattern/count
+C0968,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,276,f41be326d8,NON_DOMAIN,9. **How do one-trip vs two-trip monitor maturation and clearing behaviors bias
+C0969,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,279,b88acba4a3,NON_DOMAIN,"10. **What domain heuristic do professional techs use to pick the ""primary"" code**"
+C0970,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,285,cf5ddb1391,,State: this is where OUTRANKED happens. Weight tuning hits a ~45% reshuffling
+C0971,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,289,01e788a57e,,"1. **Can a hand-tuned, additive weight-based prune→rank exceed ~55% on this"
+C0972,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,293,a249c3ee11,NON_DOMAIN,2. **What is the Bayes-optimal accuracy ceiling given the corpus's actual signal
+C0973,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,296,a084a6940e,NON_DOMAIN,3. **Is there a principled scoring formulation that uses contradiction as a
+C0974,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,298,382eba8f68,,net-negative (App 4 −5)? *(architecture)*
+C0975,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,299,1aa1551d58,NON_DOMAIN,4. **Would calibrated likelihood / Bayesian fusion of the independent channels
+C0976,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,300,3d1b21784d,,"(gas, DTC, symptom, OBD) beat additive weights** without re-creating the App-1"
+C0977,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,302,81de65a4e3,NON_DOMAIN,"5. **What confidence calibration makes ""DEFINITIVE"" vs ""suggestive"" tiers reflect"
+C0978,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,306,94d3cd95ef,NON_DOMAIN,6. **For families sharing a signature (misfire vs mechanical_wear; lean vs vacuum
+C0979,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,309,779ad79339,,7. **Should the engine output a top-2/top-3 differential instead of forcing one
+C0980,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,312,6e4d34db42,NON_DOMAIN,8. **What magnitude should an operator-symptom prior carry** so it rescues the
+C0981,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,315,5aad57897a,NON_DOMAIN,9. **What is the precision/recall tradeoff of loosening the prune gate** (it
+C0982,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,316,d1f07fc2ea,,sometimes drops the correct rule; candidates_out as low as 6) on this corpus?
+C0983,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,318,d75d300b5f,,10. **Is the fault-family taxonomy well-posed — are the 13–16 families mutually
+C0984,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,325,755c356a08,,"symptom density, PARTIAL VIN confidence, ~62–65% CoC fill, empty `model`."
+C0985,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,327,c8c65235ed,NON_DOMAIN,1. **How predictive is a user-reported primary symptom of the true fault
+C0986,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,330,525b35e582,,2. **What is realistic VIN-decode resolution for 1990–2010 vehicles** — can VIN
+C0987,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,334,0d62d73357,NON_DOMAIN,3. **Do accessible per-engine-code CoC / type-approval idle datasets exist for
+C0988,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,335,7ebe6ca359,,"this fleet, and how complete?** Currently ~62–65% filled from CSV medians — is"
+C0989,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,337,83a4b4e94a,NON_DOMAIN,4. **Which vehicle-identity attributes actually interact with the diagnosis**
+C0990,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,340,8ad9c2bd60,NON_DOMAIN,"5. **What structured-symptom vocabulary do professional techs actually use**, and"
+C0991,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,341,6d022205d2,,is the current 18-pair tier_1/tier_2 catalog complete and correctly mapped to
+C0992,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,343,5173d98af6,NON_DOMAIN,"6. **How should environmental context (cold/hot, occurs-during, engine-state)"
+C0993,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,346,01612cac74,NON_DOMAIN,"7. **How prevalent are non-VIN-decodable aftermarket mods (de-cat, aftermarket WB"
+C0994,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,349,df3a4d3d57,NON_DOMAIN,"8. **Does finer identity (`model`, engine variant) actually matter for"
+C0995,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,352,50a926553a,NON_DOMAIN,9. **What is the real-world rate of false/misleading operator symptom reports**
+C0996,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,354,da902f45fe,NON_DOMAIN,10. **Does labeled symptom→confirmed-fault data exist (e.g. repair-order
+C0997,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,360,6f5710de9e,,## Part 4 — Where to point research first (highest leverage)
+C0998,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,365,763adec711,,1. **DTC presence reality (DTCLab Q1) + P-code→family mapping strength
+C0999,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,366,c132f05de4,,(DTCLab Q2).** The single biggest discriminator is starved; if no-DTC is the
+C1000,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,368,9b4a0c396a,,"2. **`TIMING_RETARDED` family-separation chemistry (GASLab Q1).** One state, 25%"
+C1001,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,369,122799e462,,"of the corpus, 7 families — the largest concentrated discrimination gap."
+C1002,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,370,a35a9b6648,,3. **Whether ecu_fault is separable from real mixture faults at all (OBDLab Q1 +
+C1003,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,371,52088e44f5,,GASLab Q6).** This decides if the 27 `data-gap` cases are recoverable or should
+C1004,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,373,944b2fcf72,,4. **The Bayes-optimal ceiling on the current corpus (COMLab Q2) and whether the
+C1005,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,374,7bde6d9cd8,,taxonomy is well-posed (COMLab Q10).** These tell you whether 85% is even
+C1006,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,376,1c679035b3,,5. **Operator-symptom predictiveness (DNALab Q1).** The cheapest independent
+C1007,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,382,fc51b61d9e,,"well-posedness, DTC presence rate) are really asking *""is 85% achievable with"
+C1008,docs/researchprompt.md,1,c6782aedd6,,1) Access and read the contents of the first attached markdown file to understand the background context.
+C1009,docs/researchprompt.md,2,b3cd5f2ad0,,(2) Identify and list the specific questions from the second attached markdown file.
+C1010,docs/researchprompt.md,3,226ec5bc09,,(3) Analyze the relationship between the context and the questions to determine what external information is required.
+C1011,docs/researchprompt.md,4,896c3c40fc,,"(4) Conduct web searches for each question to find the most accurate, relevant, and up-to-date information."
+C1012,docs/researchprompt.md,5,9b58334454,,(5) Verify and cross-reference the web search results with the provided context to ensure consistency.
+C1013,docs/researchprompt.md,6,e12a6f464d,,"(6) Formulate detailed answers for each question, integrating both the provided context and the researched information."

@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-194` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab off test point |
+| `T-AUD-46` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | labaudit repo docs register s1 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-194` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A warm OBD reading whose RPM matches no test point is classified `OFF_TEST_POINT`, not curb idle, and reaches COMLab as `OFF_TEST_POINT`; a reading at a test-point RPM keeps its test point even when i
-  `repo\apps\wired\audit_tasks/T-AUD-194_obdlab_off_test_point(2).md`
+**`T-AUD-46` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the first seven repo `docs/` files (candidates C0001-C0299 of `labaudit/repo_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/repo_docs_claims.csv`,
+  `repo\apps\wired\audit_tasks/T-AUD-46_labaudit_repo_docs_register_s1(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-194
+- **2/5** — 1: T-AUD-46
