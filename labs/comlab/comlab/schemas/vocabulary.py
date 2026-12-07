@@ -201,7 +201,7 @@ class DownstreamTrimRole(StrEnum):
 class EngineStateBucket(StrEnum):
     """Engine operating regime — coarse RPM × load bucket used to gate analytics.
 
-    OBDLab classifies each sample into one of these four buckets before running
+    OBDLab classifies each sample into one of these five buckets before running
     trim, lambda, or VE analytics. ``COLD_OPEN_LOOP_INVALID`` freezes all trim
     analytics regardless of RPM (ECT < 75 °C precondition not met).
 
@@ -212,6 +212,7 @@ class EngineStateBucket(StrEnum):
     REGULATORY_HIGH_IDLE = "REGULATORY_HIGH_IDLE"      # vehicle high idle ±10 % (else 2500-3000 RPM, never <2000), 15-40% load — two-speed idle test point
     STRESS_IDLE = "STRESS_IDLE"                        # VIN stress_idle_rpm_target ±10 %, 40-60% load — clinical load test
     COLD_OPEN_LOOP_INVALID = "COLD_OPEN_LOOP_INVALID"  # ECT < 75 °C — trim analytics frozen
+    OFF_TEST_POINT = "OFF_TEST_POINT"                  # warm, RPM matches no test point above — idle- and band-specific analytics abstain (T-AUD-197)
 
 
 class FaultFamily(StrEnum):
