@@ -1,63 +1,63 @@
 claim_id,file,line,quantity,code_value,unit,condition,wiki_claim,wiki_value,closing_status,verdict,note
-VK0001,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,52,displacement fallback I3 upper bound,1.2,L,disp <= 1.2 L,,,,RULE,no wiki link
-VK0002,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,displacement fallback I3 cylinder count,3,cylinders,0 < disp <= 1.2 L (I3),,,,RULE,no wiki link
-VK0003,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,54,displacement fallback I4 upper bound,2.5,L,1.2 < disp <= 2.5 L,,,,RULE,no wiki link
-VK0004,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,55,displacement fallback I4 cylinder count,4,cylinders,1.2 < disp <= 2.5 L (I4),,,,RULE,no wiki link
-VK0005,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,56,displacement fallback V6 upper bound,3.5,L,2.5 < disp <= 3.5 L,,,,RULE,no wiki link
-VK0006,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,57,displacement fallback V6 cylinder count,6,cylinders,2.5 < disp <= 3.5 L (V6),,,,RULE,no wiki link
-VK0007,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,58,displacement fallback V8 upper bound,5.0,L,3.5 < disp <= 5.0 L,,,,RULE,no wiki link
-VK0008,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,59,displacement fallback V8 cylinder count,8,cylinders,3.5 < disp <= 5.0 L (V8),,,,RULE,no wiki link
-VK0009,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,61,displacement fallback V12 cylinder count,12,cylinders,disp > 5.0 L (V12),,,,RULE,no wiki link
-VK0010,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,120,BMW engine-code cylinder count,4,cylinders,BMW [NBMS]XX with tens digit 2 (I4),,,,RULE,no wiki link
-VK0011,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,121,BMW engine-code tens digit for I4,4,-,BMW [NBMS]XX pattern tens == 4,,,,RULE,no wiki link
-VK0012,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,122,BMW engine-code cylinder count,4,cylinders,BMW [NBMS]XX with tens digit 4 (I4),,,,RULE,no wiki link
-VK0013,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,123,BMW engine-code tens digit for I6,5,-,BMW [NBMS]XX pattern tens == 5,,,,RULE,no wiki link
-VK0014,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,124,BMW engine-code cylinder count,6,cylinders,BMW [NBMS]XX with tens digit 5 (I6),,,,RULE,no wiki link
-VK0015,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,125,BMW engine-code tens digits for V8,"6, 7",-,"BMW [NBMS]XX pattern tens in (6, 7)",,,,RULE,no wiki link
-VK0016,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,126,BMW engine-code cylinder count,8,cylinders,BMW [NBMS]XX with tens digit 6 or 7 (V8),,,,RULE,no wiki link
-VK0017,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,127,BMW engine-code tens digit for V12,8,-,BMW [NBMS]XX pattern tens == 8,,,,RULE,no wiki link
-VK0018,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,128,BMW engine-code cylinder count,12,cylinders,BMW [NBMS]XX with tens digit 8 (V12),,,,RULE,no wiki link
-VK0020,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,135,BMW numeric-code I4 displacement upper bound,2.0,L,BMW numeric-first code disp <= 2.0 L,,,,RULE,no wiki link
-VK0021,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,136,BMW numeric-code I4 cylinder count,4,cylinders,BMW numeric-first code disp <= 2.0 L (I4),,,,RULE,no wiki link
-VK0022,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,137,BMW numeric-code V8 displacement lower bound,4.0,L,BMW numeric-first code disp >= 4.0 L,,,,RULE,no wiki link
-VK0023,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,138,BMW numeric-code V8 cylinder count,8,cylinders,BMW numeric-first code disp >= 4.0 L (V8),,,,RULE,no wiki link
-VK0024,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,139,BMW numeric-code I6 cylinder count,6,cylinders,BMW numeric-first code 2.0 < disp < 4.0 L (I6),,,,RULE,no wiki link; suspect: decypher.md §BMW Simplified BMW rule checks 20 vs 25/26 prefix for 2.0 < disp < 2.5 and comment L133 says >=2.5 -> I6; code returns I6 for all 2.0 < disp < 4.0
-VK0025,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,149,Hyundai/Kia valid G-prefix cylinder counts,"3, 4, 6, 8",cylinders,Hyundai/Kia G<cyl> engine code,,,,RULE,no wiki link
-VK0026,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,157,Honda J-series V6 displacement lower bound,3.0,L,Honda J-series code with disp >= 3.0 L,,,,RULE,no wiki link
-VK0027,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,158,Honda J-series V6 cylinder count,6,cylinders,Honda J-series code with disp >= 3.0 L (V6),,,,RULE,no wiki link
-VK0028,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,161,Honda generic I4 cylinder count,4,cylinders,Honda [DBFKRJL]\d engine code (I4),,,,RULE,no wiki link
-VK0029,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,177,Toyota I4 family cylinder count,4,cylinders,Toyota _TOYOTA_I4 family (AZ/NR/NZ/ZZ/QR/AR),,,,RULE,no wiki link
-VK0030,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,179,Toyota V6 family cylinder count,6,cylinders,Toyota _TOYOTA_V6 family (GR/VZ/JZ/MZ),,,,RULE,no wiki link
-VK0031,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,181,Toyota V8 family cylinder count,8,cylinders,Toyota _TOYOTA_V8 family (UZ),,,,RULE,no wiki link
-VK0032,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,190,Volvo B-prefix valid cylinder count range,3 - 8,cylinders,Volvo B<cyl> engine code,,,,RULE,no wiki link
-VK0033,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,192,Volvo inline-5 cylinder count,5,cylinders,Volvo B5... engine code (I5),,,,RULE,no wiki link
-VK0034,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,194,Volvo inline-6 cylinder count,6,cylinders,Volvo B6... engine code (I6),,,,RULE,no wiki link
-VK0035,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,204,Mercedes M111 cylinder count,4,cylinders,Mercedes M111 (I4),,,,RULE,no wiki link
-VK0036,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,205,Mercedes M271 cylinder count,4,cylinders,Mercedes M271 (I4),,,,RULE,no wiki link
-VK0037,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,206,Mercedes M166 cylinder count,4,cylinders,Mercedes M166 (I4),,,,RULE,no wiki link
-VK0038,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,207,Mercedes M112 cylinder count,6,cylinders,Mercedes M112 (V6),,,,RULE,no wiki link
-VK0039,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,208,Mercedes M272 cylinder count,6,cylinders,Mercedes M272 (V6),,,,RULE,no wiki link
-VK0040,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,209,Mercedes M276 cylinder count,6,cylinders,Mercedes M276 (V6),,,,RULE,no wiki link
-VK0041,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,210,Mercedes M113 cylinder count,8,cylinders,Mercedes M113 (V8),,,,RULE,no wiki link
-VK0042,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,211,Mercedes M273 cylinder count,8,cylinders,Mercedes M273 (V8),,,,RULE,no wiki link
-VK0043,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,212,Mercedes M278 cylinder count,8,cylinders,Mercedes M278 (V8),,,,RULE,no wiki link
-VK0044,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,213,Mercedes M104 cylinder count,6,cylinders,Mercedes M104 (I6),,,,RULE,no wiki link
-VK0045,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,214,Mercedes M275 cylinder count,12,cylinders,Mercedes M275 (V12),,,,RULE,no wiki link
-VK0046,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,215,Mercedes M279 cylinder count,12,cylinders,Mercedes M279 (V12),,,,RULE,no wiki link
-VK0047,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,216,Mercedes M137 cylinder count,12,cylinders,Mercedes M137 (V12),,,,RULE,no wiki link
-VK0048,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,257,Nissan I4 family cylinder count,4,cylinders,Nissan _NISSAN_I4 prefix (GA/CA/CR/QG/SR/HR/MR),,,,RULE,no wiki link
-VK0049,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,259,Nissan V6 family cylinder count,6,cylinders,Nissan _NISSAN_V6 prefix (VQ/VK),,,,RULE,no wiki link
-VK0050,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,261,Nissan turbo I4 family cylinder count,4,cylinders,Nissan _NISSAN_TURBO_I4 prefix (TB),,,,RULE,no wiki link
-VK0051,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,270,Mitsubishi inline cylinder counts,"3, 4",cylinders,Mitsubishi leading digit 3 or 4 (I3/I4),,,,RULE,no wiki link
-VK0052,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,272,Mitsubishi V-engine cylinder counts,"6, 8",cylinders,Mitsubishi leading digit 6 or 8 (V6/V8),,,,RULE,no wiki link
-VK0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,273,Mitsubishi V6/V8 config cylinder mapping,"6, 8",cylinders,Mitsubishi cyl == 6 -> V6 else V8,,,,RULE,no wiki link
-VK0054,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,282,Mazda I4 prefix cylinder count,4,cylinders,Mazda [BFKP]\d engine code (I4),,,,RULE,no wiki link
-VK0055,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,297,Subaru Boxer-4 family cylinder count,4,cylinders,Subaru _SUBARU_BOXER_4 prefix (EJ/FA/FB/EE),,,,RULE,no wiki link
-VK0056,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,299,Subaru Boxer-6 family cylinder count,6,cylinders,Subaru _SUBARU_BOXER_6 prefix (EZ),,,,RULE,no wiki link
-VK0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,313,Renault/Dacia I4 family cylinder count,4,cylinders,Renault/Dacia _RENAULT_I4 family (K4M/H4M/K9K/F4R/F4P/K4J),,,,RULE,no wiki link
-VK0058,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,315,Renault/Dacia I3 family cylinder count,3,cylinders,Renault/Dacia _RENAULT_I3 family (H5F/D4F/H4Bt),,,,RULE,no wiki link
-VK0059,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,323,PSA legacy prefix cylinder count,4,cylinders,PSA [EX][USW] prefix (I4),,,,RULE,"no wiki link; suspect: decypher.md §Peugeot / Citroen lists ES9 / ESX as 6-cyl V6 (2.9-3.0 L), not I4; regex [EX][USW] matches ES as I4"
-VK0060,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,327,PSA modern prefix cylinder count,4,cylinders,PSA [EP][FWS] prefix (I4),,,,RULE,no wiki link
+VK0001,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,52,displacement fallback I3 upper bound,1.2,L,disp <= 1.2 L,VW0161,0 – 1.2,,MATCH,"VW0161: displacement fallback I3 band (0 – 1.2 L), upper bound; cond: cylinder_heuristic, 0 < disp <= 1.2"
+VK0002,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,displacement fallback I3 cylinder count,3,cylinders,0 < disp <= 1.2 L (I3),VW0162,3,,MATCH,VW0162: displacement fallback I3 cylinders (3); cond: 0 < disp <= 1.2
+VK0003,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,54,displacement fallback I4 upper bound,2.5,L,1.2 < disp <= 2.5 L,VW0163,1.2 – 2.5,,MATCH,"VW0163: displacement fallback I4 band (1.2 – 2.5 L), upper bound; cond: cylinder_heuristic, 1.2 < disp <= 2.5"
+VK0004,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,55,displacement fallback I4 cylinder count,4,cylinders,1.2 < disp <= 2.5 L (I4),VW0164,4,,MATCH,VW0164: displacement fallback I4 cylinders (4); cond: 1.2 < disp <= 2.5
+VK0005,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,56,displacement fallback V6 upper bound,3.5,L,2.5 < disp <= 3.5 L,VW0165,2.5 – 3.5,,MATCH,"VW0165: displacement fallback V6 band (2.5 – 3.5 L), upper bound; cond: cylinder_heuristic, 2.5 < disp <= 3.5"
+VK0006,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,57,displacement fallback V6 cylinder count,6,cylinders,2.5 < disp <= 3.5 L (V6),VW0166,6,,MATCH,VW0166: displacement fallback V6 cylinders (6); cond: 2.5 < disp <= 3.5
+VK0007,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,58,displacement fallback V8 upper bound,5.0,L,3.5 < disp <= 5.0 L,VW0167,3.5 – 5.0,,MATCH,"VW0167: displacement fallback V8 band (3.5 – 5.0 L), upper bound; cond: cylinder_heuristic, 3.5 < disp <= 5.0"
+VK0008,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,59,displacement fallback V8 cylinder count,8,cylinders,3.5 < disp <= 5.0 L (V8),VW0168,8,,MATCH,VW0168: displacement fallback V8 cylinders (8); cond: 3.5 < disp <= 5.0
+VK0009,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,61,displacement fallback V12 cylinder count,12,cylinders,disp > 5.0 L (V12),VW0170,12,,MATCH,VW0170: displacement fallback V12 cylinders (12); cond: disp > 5.0
+VK0010,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,120,BMW engine-code cylinder count,4,cylinders,BMW [NBMS]XX with tens digit 2 (I4),VW0185,4,,MATCH,"VW0185: BMW code[1]=2 cylinder count (4); cond: BMW cylinder rule, I4"
+VK0011,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,121,BMW engine-code tens digit for I4,4,-,BMW [NBMS]XX pattern tens == 4,,,,CODE_ONLY,"no wiki claim for tens-digit selector; grep: ""tens"", ""BMW code\[1\]"""
+VK0012,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,122,BMW engine-code cylinder count,4,cylinders,BMW [NBMS]XX with tens digit 4 (I4),VW0186,4,,MATCH,"VW0186: BMW code[1]=4 cylinder count (4); cond: BMW cylinder rule, I4"
+VK0013,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,123,BMW engine-code tens digit for I6,5,-,BMW [NBMS]XX pattern tens == 5,,,,CODE_ONLY,"no wiki claim for tens-digit selector; grep: ""tens"", ""BMW code\[1\]"""
+VK0014,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,124,BMW engine-code cylinder count,6,cylinders,BMW [NBMS]XX with tens digit 5 (I6),VW0187,6,,MATCH,"VW0187: BMW code[1]=5 cylinder count (6); cond: BMW cylinder rule, I6"
+VK0015,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,125,BMW engine-code tens digits for V8,"6, 7",-,"BMW [NBMS]XX pattern tens in (6, 7)",,,,CODE_ONLY,"no wiki claim for tens-digit selector; grep: ""tens"", ""BMW code\[1\]"""
+VK0016,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,126,BMW engine-code cylinder count,8,cylinders,BMW [NBMS]XX with tens digit 6 or 7 (V8),VW0188,8,,MATCH,"VW0188: BMW code[1]=6/7 cylinder count (8); cond: BMW cylinder rule, V8"
+VK0017,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,127,BMW engine-code tens digit for V12,8,-,BMW [NBMS]XX pattern tens == 8,,,,CODE_ONLY,"no wiki claim for tens-digit selector; grep: ""tens"", ""BMW code\[1\]"""
+VK0018,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,128,BMW engine-code cylinder count,12,cylinders,BMW [NBMS]XX with tens digit 8 (V12),VW0189,12,,MATCH,"VW0189: BMW code[1]=8 cylinder count (12); cond: BMW cylinder rule, V12"
+VK0020,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,135,BMW numeric-code I4 displacement upper bound,2.0,L,BMW numeric-first code disp <= 2.0 L,VW0192,<= 2.0,,MATCH,VW0192: BMW numeric-first I4 displacement ceiling (<= 2.0 L); cond: BMW cylinder rule
+VK0021,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,136,BMW numeric-code I4 cylinder count,4,cylinders,BMW numeric-first code disp <= 2.0 L (I4),,,,CODE_ONLY,"no wiki claim for numeric-first I4 cylinder count; grep: ""numeric-first"", ""BMW.*I4"""
+VK0022,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,137,BMW numeric-code V8 displacement lower bound,4.0,L,BMW numeric-first code disp >= 4.0 L,VW0193,>= 4.0,,MATCH,VW0193: BMW numeric-first V8 displacement floor (>= 4.0 L); cond: BMW cylinder rule
+VK0023,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,138,BMW numeric-code V8 cylinder count,8,cylinders,BMW numeric-first code disp >= 4.0 L (V8),,,,CODE_ONLY,"no wiki claim for numeric-first V8 cylinder count; grep: ""numeric-first"", ""BMW.*V8"""
+VK0024,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,139,BMW numeric-code I6 cylinder count,6,cylinders,BMW numeric-first code 2.0 < disp < 4.0 L (I6),,,,CODE_ONLY,"no wiki claim for numeric-first I6 cylinder count; grep: ""numeric-first"", ""BMW.*I6""; suspect: decypher.md §BMW Simplified BMW rule checks 20 vs 25/26 prefix for 2.0 < disp < 2.5 and comment L133 says >=2.5 -> I6; code returns I6 for all 2.0 < disp < 4.0"
+VK0025,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,149,Hyundai/Kia valid G-prefix cylinder counts,"3, 4, 6, 8",cylinders,Hyundai/Kia G<cyl> engine code,VW0196,"3, 4, 6, 8",,MATCH,"VW0196: Ford/Opel valid cylinder counts (3, 4, 6, 8), cond: code digit (mislabeled in VW register; wiki/12_brand_cylinder_rules.md:93 is §12.3 Hyundai/Kia G-prefix)"
+VK0026,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,157,Honda J-series V6 displacement lower bound,3.0,L,Honda J-series code with disp >= 3.0 L,VW0197,>= 3.0,,MATCH,VW0197: Honda J-series V6 displacement floor (>= 3.0 L); cond: Honda J-series
+VK0027,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,158,Honda J-series V6 cylinder count,6,cylinders,Honda J-series code with disp >= 3.0 L (V6),,,,CODE_ONLY,"no wiki claim for Honda J-series V6 cylinder count; grep: ""Honda.*V6"", ""J-series"""
+VK0028,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,161,Honda generic I4 cylinder count,4,cylinders,Honda [DBFKRJL]\d engine code (I4),,,,CODE_ONLY,"no wiki claim for Honda generic I4 cylinder count; grep: ""Honda.*I4"", ""DBFKRJL"""
+VK0029,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,177,Toyota I4 family cylinder count,4,cylinders,Toyota _TOYOTA_I4 family (AZ/NR/NZ/ZZ/QR/AR),VW0199,4,,MATCH,VW0199: Toyota I4 cylinder count (4); cond: AZ/NR/NZ/ZZ/QR/AR
+VK0030,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,179,Toyota V6 family cylinder count,6,cylinders,Toyota _TOYOTA_V6 family (GR/VZ/JZ/MZ),VW0200,6,,MATCH,VW0200: Toyota V6 cylinder count (6); cond: GR/VZ/JZ/MZ
+VK0031,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,181,Toyota V8 family cylinder count,8,cylinders,Toyota _TOYOTA_V8 family (UZ),VW0201,8,,MATCH,VW0201: Toyota V8 cylinder count (8); cond: UZ
+VK0032,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,190,Volvo B-prefix valid cylinder count range,3 - 8,cylinders,Volvo B<cyl> engine code,VW0203,3–8,,MATCH,VW0203: Volvo B-series valid cylinder counts (3–8); cond: B(\d)
+VK0033,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,192,Volvo inline-5 cylinder count,5,cylinders,Volvo B5... engine code (I5),VW0204,5,,MATCH,VW0204: Volvo I5 cylinder count (5); cond: B5...
+VK0034,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,194,Volvo inline-6 cylinder count,6,cylinders,Volvo B6... engine code (I6),VW0205,6,,MATCH,VW0205: Volvo I6 cylinder count (6); cond: B6...
+VK0035,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,204,Mercedes M111 cylinder count,4,cylinders,Mercedes M111 (I4),VW0207,4,,MATCH,"VW0207: Mercedes M111 cylinder count (4); cond: M111, I4"
+VK0036,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,205,Mercedes M271 cylinder count,4,cylinders,Mercedes M271 (I4),VW0209,4,,MATCH,"VW0209: Mercedes M271 cylinder count (4); cond: M271, I4"
+VK0037,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,206,Mercedes M166 cylinder count,4,cylinders,Mercedes M166 (I4),VW0211,4,,MATCH,"VW0211: Mercedes M166 cylinder count (4); cond: M166, I4"
+VK0038,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,207,Mercedes M112 cylinder count,6,cylinders,Mercedes M112 (V6),VW0213,6,,MATCH,"VW0213: Mercedes M112 cylinder count (6); cond: M112, V6"
+VK0039,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,208,Mercedes M272 cylinder count,6,cylinders,Mercedes M272 (V6),VW0215,6,,MATCH,"VW0215: Mercedes M272 cylinder count (6); cond: M272, V6"
+VK0040,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,209,Mercedes M276 cylinder count,6,cylinders,Mercedes M276 (V6),VW0217,6,,MATCH,"VW0217: Mercedes M276 cylinder count (6); cond: M276, V6"
+VK0041,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,210,Mercedes M113 cylinder count,8,cylinders,Mercedes M113 (V8),VW0208,8,,MATCH,"VW0208: Mercedes M113 cylinder count (8); cond: M113, V8"
+VK0042,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,211,Mercedes M273 cylinder count,8,cylinders,Mercedes M273 (V8),VW0210,8,,MATCH,"VW0210: Mercedes M273 cylinder count (8); cond: M273, V8"
+VK0043,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,212,Mercedes M278 cylinder count,8,cylinders,Mercedes M278 (V8),VW0212,8,,MATCH,"VW0212: Mercedes M278 cylinder count (8); cond: M278, V8"
+VK0044,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,213,Mercedes M104 cylinder count,6,cylinders,Mercedes M104 (I6),VW0214,6,,MATCH,"VW0214: Mercedes M104 cylinder count (6); cond: M104, I6"
+VK0045,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,214,Mercedes M275 cylinder count,12,cylinders,Mercedes M275 (V12),VW0216,12,,MATCH,"VW0216: Mercedes M275 cylinder count (12); cond: M275, V12"
+VK0046,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,215,Mercedes M279 cylinder count,12,cylinders,Mercedes M279 (V12),VW0218,12,,MATCH,"VW0218: Mercedes M279 cylinder count (12); cond: M279, V12"
+VK0047,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,216,Mercedes M137 cylinder count,12,cylinders,Mercedes M137 (V12),VW0219,12,,MATCH,"VW0219: Mercedes M137 cylinder count (12); cond: M137, V12"
+VK0048,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,257,Nissan I4 family cylinder count,4,cylinders,Nissan _NISSAN_I4 prefix (GA/CA/CR/QG/SR/HR/MR),VW0221,4,,MATCH,VW0221: Nissan I4 cylinder count (4); cond: GA/CA/CR/QG/SR/HR/MR
+VK0049,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,259,Nissan V6 family cylinder count,6,cylinders,Nissan _NISSAN_V6 prefix (VQ/VK),VW0222,6,,MATCH,VW0222: Nissan V6 cylinder count (6); cond: VQ/VK
+VK0050,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,261,Nissan turbo I4 family cylinder count,4,cylinders,Nissan _NISSAN_TURBO_I4 prefix (TB),VW0223,4,,MATCH,VW0223: Nissan turbo I4 cylinder count (4); cond: TB
+VK0051,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,270,Mitsubishi inline cylinder counts,"3, 4",cylinders,Mitsubishi leading digit 3 or 4 (I3/I4),VW0224,"3, 4",,MATCH,"VW0224: Mitsubishi I3/I4 cylinder counts (3, 4); cond: leading digit 3 or 4"
+VK0052,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,272,Mitsubishi V-engine cylinder counts,"6, 8",cylinders,Mitsubishi leading digit 6 or 8 (V6/V8),VW0225,6,,MATCH,"VW0225: Mitsubishi V6 cylinder count (6), cond: leading digit 6; paired with VW0226 (V8, 8) for 6, 8"
+VK0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,273,Mitsubishi V6/V8 config cylinder mapping,"6, 8",cylinders,Mitsubishi cyl == 6 -> V6 else V8,VW0225,6,,MATCH,"VW0225: Mitsubishi V6 cylinder count (6), cond: leading digit 6; paired with VW0226 (V8, 8) for 6, 8"
+VK0054,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,282,Mazda I4 prefix cylinder count,4,cylinders,Mazda [BFKP]\d engine code (I4),,,,CODE_ONLY,"no wiki claim for Mazda I4 cylinder count; grep: ""Mazda.*cylinder"", ""BFKP"""
+VK0055,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,297,Subaru Boxer-4 family cylinder count,4,cylinders,Subaru _SUBARU_BOXER_4 prefix (EJ/FA/FB/EE),VW0228,4,,MATCH,VW0228: Subaru Boxer 4 cylinder count (4); cond: EJ/FA/FB/EE
+VK0056,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,299,Subaru Boxer-6 family cylinder count,6,cylinders,Subaru _SUBARU_BOXER_6 prefix (EZ),VW0229,6,,MATCH,VW0229: Subaru Boxer 6 cylinder count (6); cond: EZ
+VK0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,313,Renault/Dacia I4 family cylinder count,4,cylinders,Renault/Dacia _RENAULT_I4 family (K4M/H4M/K9K/F4R/F4P/K4J),VW0231,4,,MATCH,VW0231: Renault I4 cylinder count (4); cond: K4M/H4M/K9K/F4R/F4P/K4J
+VK0058,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,315,Renault/Dacia I3 family cylinder count,3,cylinders,Renault/Dacia _RENAULT_I3 family (H5F/D4F/H4Bt),VW0232,3,,MATCH,VW0232: Renault I3 cylinder count (3); cond: H5F/D4F/H4Bt
+VK0059,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,323,PSA legacy prefix cylinder count,4,cylinders,PSA [EX][USW] prefix (I4),,,,CODE_ONLY,"no wiki claim for PSA legacy prefix cylinder count; grep: ""PSA"", ""Peugeot|Citroen""; suspect: decypher.md §Peugeot / Citroen lists ES9 / ESX as 6-cyl V6 (2.9-3.0 L), not I4; regex [EX][USW] matches ES as I4"
+VK0060,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,327,PSA modern prefix cylinder count,4,cylinders,PSA [EP][FWS] prefix (I4),,,,CODE_ONLY,"no wiki claim for PSA modern prefix cylinder count; grep: ""PSA"", ""EP.*FWS"""
 VK0061,labs/vinlab/vinlab/decoder.py,60,VIN checksum transliteration values A-H,"1, 2, 3, 4, 5, 6, 7, 8",-,49 CFR 565 transliteration table A-H,,,,RULE,no wiki link
 VK0062,labs/vinlab/vinlab/decoder.py,61,VIN checksum transliteration values J-R,"1, 2, 3, 4, 5, 7, 9",-,"49 CFR 565 transliteration table J-R (I, O, Q omitted)",,,,RULE,no wiki link
 VK0063,labs/vinlab/vinlab/decoder.py,62,VIN checksum transliteration values S-Z,"2, 3, 4, 5, 6, 7, 8, 9",-,49 CFR 565 transliteration table S-Z,,,,RULE,no wiki link
