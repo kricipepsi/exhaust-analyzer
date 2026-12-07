@@ -149,7 +149,7 @@ dict; `to_json()` is its JSON string); `from_json(payload: dict)` is the inverse
 | 10 | `emissions` | `Emissions` | factory |
 | 11 | `euro_emission_category` | `EuroEmissionCategory` | `EURO_1` |
 | 12 | `resolved_horizon` | `Horizon` | `MODERN` |
-| 13 | `stress_idle_rpm_target` | `int` | `3000` |
+| 13 | `stress_idle_rpm_target` | `int` | `3750` |
 | 14 | `rated_rpm` | `int \| None` | `None` (source `P14_rated_rpm`, T-DNA-3) |
 | 15 | `confidence` | `VinConfidence` | `NONE` |
 | 16 | `air_metering_strategy` | `AirMeteringStrategy` | `MAP_ONLY_SPEED_DENSITY` |

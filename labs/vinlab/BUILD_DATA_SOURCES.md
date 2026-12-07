@@ -28,7 +28,7 @@ Each field maps to one primary source + up to two fallbacks. "Derived" fields ar
 | 9 | `induction_type` | `str` | TecDoc `ChargeType` | YAML | — | `tools/build_vref_db.py` | Contract §8 values: `NATURALLY_ASPIRATED`, `TURBOCHARGED`, `SUPERCHARGED` |
 | 10 | `fuel_delivery_type` | `str` | TecDoc `FuelMixture` | YAML | vPIC | `tools/build_vref_db.py` | Contract §8 values: `GDI`, `PORT_INJECTION`, `CARBURETOR` |
 | 11 | `euro_emission_category` | `str` | petrol CSV `euro_label` | TecDoc `EmissionNorm` | YAML | `tools/build_vref_db.py` | Contract §8 values: `EURO_1` through `EURO_7` |
-| 12 | `stress_idle_rpm_target` | `int` | Overlay rules (`vinlab/overlay/stress_rpm.py`) | — | — | — | Derived from engine code + emission tier + induction type at decode time |
+| 12 | `stress_idle_rpm_target` | `int` | Overlay rules (`vinlab/overlay/stress_rpm.py`) | — | — | — | Derived at decode time from the vref row: vref `noise_rpm` (U.2) if 2800-5000, else UNECE R51 from `rated_rpm`, else 3750 |
 | 13 | `confidence` | `str` | Computed internally by decoder | — | — | — | Contract §8 values: `HIGH`, `PARTIAL`, `NONE` |
 
 ### A.2 Air metering architecture (nested)
@@ -77,7 +77,7 @@ Size: 50K+ Slovenian-market petrol VINs with full CoC measurements and registrat
 | `P11_displacement_cc` | Engine displacement (cc) | `engine_displacement_liters` (primary) |
 | `P13_fuel` | Fuel type label | Petrol-only filter gate |
 | `P13_fuel_code` | Fuel type code | Petrol-only filter gate |
-| `P14_rated_rpm` | Rated engine speed (RPM) | `stress_idle_rpm_target` reference |
+| `P14_rated_rpm` | Rated engine speed (RPM) | `stress_idle_rpm_target` input (R51 rule) |
 | `P15_engine_code` | Engine code string | Join key to YAML / TecDoc |
 | `U1_noise_stationary_dBA` | Stationary noise level | Not used in VinDNA (consumed by GASLab) |
 | `U2_noise_rpm` | RPM at noise measurement | Not used in VinDNA |
@@ -295,7 +295,7 @@ Build scripts (`tools/build_vref_db.py`, `tools/build_vds_map.py`) implement pre
 The following fields have a single definitive source and cannot experience cross-source conflict:
 
 - `vin` — caller input
-- `stress_idle_rpm_target` — overlay rules only (derived post-decode)
+- `stress_idle_rpm_target` — derived post-decode from `noise_rpm` / `rated_rpm` (overlay `stress_rpm.py`)
 - `confidence` — decoder internal computation
 - `primary_load_calculation` — derived from MAF/MAP booleans
 - `air_metering_strategy` — derived from MAF/MAP booleans

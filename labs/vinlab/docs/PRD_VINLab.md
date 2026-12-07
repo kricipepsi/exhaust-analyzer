@@ -196,7 +196,7 @@ rather than failing when reference data is incomplete.
 | 10 | `emissions` | `Emissions` | `vref.db` + year rule | §4.1 |
 | 11 | `euro_emission_category` | `EuroEmissionCategory` | `vref.db euro_norm` | §4.1, §6.4 |
 | 12 | `resolved_horizon` | `Horizon` | `euro_to_horizon()` | §4.1, §6.4 |
-| 13 | `stress_idle_rpm_target` | `int` | `stress_idle_rpm()` | §4.1, §6.5 |
+| 13 | `stress_idle_rpm_target` | `int` | `stress_idle_rpm(noise_rpm, rated_rpm)`: vref `noise_rpm` (U.2) if 2800-5000, else UNECE R51 from `rated_rpm`, else 3750 | §4.1, §6.5 |
 | 14 | `rated_rpm` | `int \| None` | `vehicles_petrol_specimens.csv` `P14_rated_rpm` (T-DNA-3) | §4.1, §6.5 |
 | 15 | `confidence` | `VinConfidence` | decode flags | §4.1 |
 | 16 | `air_metering_strategy` | `AirMeteringStrategy` | classifier | §6.2 |
