@@ -58,62 +58,62 @@ VK0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,313,Renault/Dacia I4 fam
 VK0058,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,315,Renault/Dacia I3 family cylinder count,3,cylinders,Renault/Dacia _RENAULT_I3 family (H5F/D4F/H4Bt),VW0232,3,,MATCH,VW0232: Renault I3 cylinder count (3); cond: H5F/D4F/H4Bt
 VK0059,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,323,PSA legacy prefix cylinder count,4,cylinders,PSA [EX][USW] prefix (I4),,,,CODE_ONLY,"no wiki claim for PSA legacy prefix cylinder count; grep: ""PSA"", ""Peugeot|Citroen""; suspect: decypher.md §Peugeot / Citroen lists ES9 / ESX as 6-cyl V6 (2.9-3.0 L), not I4; regex [EX][USW] matches ES as I4"
 VK0060,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,327,PSA modern prefix cylinder count,4,cylinders,PSA [EP][FWS] prefix (I4),,,,CODE_ONLY,"no wiki claim for PSA modern prefix cylinder count; grep: ""PSA"", ""EP.*FWS"""
-VK0061,labs/vinlab/vinlab/decoder.py,60,VIN checksum transliteration values A-H,"1, 2, 3, 4, 5, 6, 7, 8",-,49 CFR 565 transliteration table A-H,,,,RULE,no wiki link
-VK0062,labs/vinlab/vinlab/decoder.py,61,VIN checksum transliteration values J-R,"1, 2, 3, 4, 5, 7, 9",-,"49 CFR 565 transliteration table J-R (I, O, Q omitted)",,,,RULE,no wiki link
-VK0063,labs/vinlab/vinlab/decoder.py,62,VIN checksum transliteration values S-Z,"2, 3, 4, 5, 6, 7, 8, 9",-,49 CFR 565 transliteration table S-Z,,,,RULE,no wiki link
-VK0064,labs/vinlab/vinlab/decoder.py,65,VIN checksum position weights,"8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2",-,49 CFR 565 positions 1-17 (pos 9 check digit = 0),,,,RULE,no wiki link
+VK0061,labs/vinlab/vinlab/decoder.py,60,VIN checksum transliteration values A-H,"1, 2, 3, 4, 5, 6, 7, 8",-,49 CFR 565 transliteration table A-H,,,,CODE_ONLY,"no wiki claim states VIN checksum transliteration table; grep: ""transliterat"", ""49 CFR Part 565"""
+VK0062,labs/vinlab/vinlab/decoder.py,61,VIN checksum transliteration values J-R,"1, 2, 3, 4, 5, 7, 9",-,"49 CFR 565 transliteration table J-R (I, O, Q omitted)",,,,CODE_ONLY,"no wiki claim states VIN checksum transliteration table; grep: ""transliterat"", ""49 CFR Part 565"""
+VK0063,labs/vinlab/vinlab/decoder.py,62,VIN checksum transliteration values S-Z,"2, 3, 4, 5, 6, 7, 8, 9",-,49 CFR 565 transliteration table S-Z,,,,CODE_ONLY,"no wiki claim states VIN checksum transliteration table; grep: ""transliterat"", ""49 CFR Part 565"""
+VK0064,labs/vinlab/vinlab/decoder.py,65,VIN checksum position weights,"8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2",-,49 CFR 565 positions 1-17 (pos 9 check digit = 0),,,,CODE_ONLY,"no wiki claim states VIN checksum position weights; grep: ""position weight"", ""checksum"""
 VK0065,labs/vinlab/vinlab/decoder.py,136,operating envelope model years,1990–2010,year,"petrol, Euro 1–5",W0001,1990–2010,KEEP,MATCH,
-VK0066,labs/vinlab/vinlab/decoder.py,163,VDS engine-map weak majority_share floor,0.50,-,majority_share < 0.50 rejects engine_row,,,,RULE,no wiki link
-VK0068,labs/vinlab/vinlab/decoder.py,378,cubic centimetres to litres divisor,1000.0,cm3/L,disp_cc / 1000.0,,,,RULE,no wiki link
-VK0069,labs/vinlab/vinlab/decoder.py,407,fallback model year when model_year is None,2000,year,derive_upstream_o2_type when vref.db row present and model_year is None,,,,RULE,no wiki link
-VK0070,labs/vinlab/vinlab/decoder.py,411,downstream O2 sensor presence model-year threshold,>= 1996,year,model_year is not None (vref.db row present),,,,RULE,no wiki link
-VK0071,labs/vinlab/vinlab/decoder.py,449,fallback model year when model_year is None,2000,year,derive_upstream_o2_type when vref.db row absent and model_year is None,,,,RULE,no wiki link
-VK0072,labs/vinlab/vinlab/decoder.py,452,downstream O2 sensor presence model-year threshold,>= 1996,year,model_year is not None (vref.db row absent),,,,RULE,no wiki link
-VK0073,labs/vinlab/vinlab/decoder.py,585,standard VIN character length,17,characters,ISO 3779 / 49 CFR 565,,,,RULE,no wiki link
-VK0074,labs/vinlab/vinlab/decoder.py,796,VIN checksum modulo divisor,11,-,49 CFR 565 modulo-11 check digit,,,,RULE,no wiki link
-VK0075,labs/vinlab/vinlab/decoder.py,797,VIN checksum remainder for check digit X,10,-,remainder == 10 maps to check digit X,,,,RULE,no wiki link
-VK0076,labs/vinlab/vinlab/decoder.py,839,VDS engine-map ambiguity majority_share threshold,< 0.70,-,Path A 5-char VDS match flags vds_engine_ambiguous,,,,RULE,no wiki link
-VK0077,labs/vinlab/vinlab/decoder.py,856,VDS engine-map ambiguity majority_share threshold,< 0.70,-,Path B pos-8 fallback flags vds_engine_ambiguous,,,,RULE,no wiki link
-VK0079,labs/vinlab/vinlab/models.py,215,default stress-idle RPM target,3750,rpm,VinDNA.stress_idle_rpm_target default,,,,RULE,no wiki link
-VK0080,labs/vinlab/vinlab/overlay/horizon.py,33,HORIZON_LEGACY model year band,1990 - 2000,year,euro_emission_category unknown,,,,RULE,no wiki link
-VK0081,labs/vinlab/vinlab/overlay/horizon.py,35,HORIZON_ADAPTIVE model year band,2001 - 2010,year,euro_emission_category unknown,,,,RULE,no wiki link
-VK0082,labs/vinlab/vinlab/overlay/stress_rpm.py,11,stress-idle RPM target minimum,2800,rpm,"bounded [STRESS_MIN, STRESS_MAX]",,,,RULE,no wiki link
-VK0083,labs/vinlab/vinlab/overlay/stress_rpm.py,12,stress-idle RPM target maximum,5000,rpm,"bounded [STRESS_MIN, STRESS_MAX]",,,,RULE,no wiki link
-VK0084,labs/vinlab/vinlab/overlay/stress_rpm.py,14,default stress-idle RPM target,3750,rpm,fallback when noise_rpm and rated_rpm unavailable or out of bounds,,,,RULE,no wiki link
-VK0085,labs/vinlab/vinlab/overlay/stress_rpm.py,30,UNECE R51 low-rated-RPM branch upper bound,<= 5000,rpm,rated_rpm <= 5000 uses 0.75 * rated_rpm,,,,RULE,no wiki link
-VK0086,labs/vinlab/vinlab/overlay/stress_rpm.py,31,UNECE R51 stationary noise target multiplier (low rated RPM),0.75,-,rated_rpm <= 5000,,,,RULE,no wiki link
-VK0087,labs/vinlab/vinlab/overlay/stress_rpm.py,32,UNECE R51 mid-rated-RPM branch upper bound,< 7500,rpm,5000 < rated_rpm < 7500 uses 3750 rpm,,,,RULE,no wiki link
-VK0088,labs/vinlab/vinlab/overlay/stress_rpm.py,33,UNECE R51 stationary noise target fixed RPM,3750,rpm,5000 < rated_rpm < 7500,,,,RULE,no wiki link
-VK0089,labs/vinlab/vinlab/overlay/stress_rpm.py,35,UNECE R51 stationary noise target multiplier (high rated RPM),0.5,-,rated_rpm >= 7500,,,,RULE,no wiki link
-VK0090,labs/vinlab/vinlab/overlay/switches.py,27,wideband upstream O2 sensor model-year threshold,>= 2001,year,"fuel_delivery in {GDI, PORT_INJECTION} and no explicit o2_type_hint",,,,RULE,no wiki link; suspect: OBD_VOCABULARY.md §4.3 only defines O2SensorType enum values and does not state a 2001 wideband transition; labs/comlab/wiki/04_horizon_eras.md §HORIZON_ADAPTIVE puts narrowband upstream O2 as primary feedback for ~2001-2011 (Euro 3-4) and wideband O2 at Euro 5-6 (~2011+)
-VK0091,labs/vinlab/vinlab/data/years.csv,2,model year of VIN year code L,1990,year,ERA_1,,,,RULE,no wiki link
-VK0092,labs/vinlab/vinlab/data/years.csv,3,model year of VIN year code M,1991,year,ERA_1,,,,RULE,no wiki link
-VK0093,labs/vinlab/vinlab/data/years.csv,4,model year of VIN year code N,1992,year,ERA_1,,,,RULE,no wiki link
-VK0094,labs/vinlab/vinlab/data/years.csv,5,model year of VIN year code P,1993,year,ERA_1,,,,RULE,no wiki link
-VK0095,labs/vinlab/vinlab/data/years.csv,6,model year of VIN year code R,1994,year,ERA_1,,,,RULE,no wiki link
-VK0096,labs/vinlab/vinlab/data/years.csv,7,model year of VIN year code S,1995,year,ERA_1,,,,RULE,no wiki link
-VK0097,labs/vinlab/vinlab/data/years.csv,8,model year of VIN year code T,1996,year,ERA_1,,,,RULE,no wiki link
-VK0098,labs/vinlab/vinlab/data/years.csv,9,model year of VIN year code V,1997,year,ERA_1,,,,RULE,no wiki link
-VK0099,labs/vinlab/vinlab/data/years.csv,10,model year of VIN year code W,1998,year,ERA_1,,,,RULE,no wiki link
-VK0100,labs/vinlab/vinlab/data/years.csv,11,model year of VIN year code X,1999,year,ERA_1,,,,RULE,no wiki link
-VK0101,labs/vinlab/vinlab/data/years.csv,12,model year of VIN year code Y,2000,year,ERA_1,,,,RULE,no wiki link
-VK0102,labs/vinlab/vinlab/data/years.csv,13,model year of VIN year code 1,2001,year,ERA_2,,,,RULE,no wiki link
-VK0103,labs/vinlab/vinlab/data/years.csv,14,model year of VIN year code 2,2002,year,ERA_2,,,,RULE,no wiki link
-VK0104,labs/vinlab/vinlab/data/years.csv,15,model year of VIN year code 3,2003,year,ERA_2,,,,RULE,no wiki link
-VK0105,labs/vinlab/vinlab/data/years.csv,16,model year of VIN year code 4,2004,year,ERA_2,,,,RULE,no wiki link
-VK0106,labs/vinlab/vinlab/data/years.csv,17,model year of VIN year code 5,2005,year,ERA_2,,,,RULE,no wiki link
-VK0107,labs/vinlab/vinlab/data/years.csv,18,model year of VIN year code 6,2006,year,ERA_2,,,,RULE,no wiki link
-VK0108,labs/vinlab/vinlab/data/years.csv,19,model year of VIN year code 7,2007,year,ERA_2,,,,RULE,no wiki link
-VK0109,labs/vinlab/vinlab/data/years.csv,20,model year of VIN year code 8,2008,year,ERA_2,,,,RULE,no wiki link
-VK0110,labs/vinlab/vinlab/data/years.csv,21,model year of VIN year code 9,2009,year,ERA_2,,,,RULE,no wiki link
-VK0111,labs/vinlab/vinlab/data/years.csv,22,model year of VIN year code A,2010,year,ERA_2,,,,RULE,no wiki link
-VK0112,labs/vinlab/vinlab/data/years.csv,23,model year of VIN year code B,2011,year,ERA_3,,,,RULE,no wiki link
-VK0113,labs/vinlab/vinlab/data/years.csv,24,model year of VIN year code C,2012,year,ERA_3,,,,RULE,no wiki link
-VK0114,labs/vinlab/vinlab/data/years.csv,25,model year of VIN year code D,2013,year,ERA_3,,,,RULE,no wiki link
-VK0115,labs/vinlab/vinlab/data/years.csv,26,model year of VIN year code E,2014,year,ERA_3,,,,RULE,no wiki link
-VK0116,labs/vinlab/vinlab/data/years.csv,27,model year of VIN year code F,2015,year,ERA_3,,,,RULE,no wiki link
-VK0117,labs/vinlab/vinlab/data/years.csv,28,model year of VIN year code G,2016,year,ERA_3,,,,RULE,no wiki link
-VK0118,labs/vinlab/vinlab/data/years.csv,29,model year of VIN year code H,2017,year,ERA_3,,,,RULE,no wiki link
-VK0119,labs/vinlab/vinlab/data/years.csv,30,model year of VIN year code J,2018,year,ERA_3,,,,RULE,no wiki link
-VK0120,labs/vinlab/vinlab/data/years.csv,31,model year of VIN year code K,2019,year,ERA_3,,,,RULE,no wiki link
-VK0121,labs/vinlab/vinlab/data/years.csv,32,model year of VIN year code L,2020,year,ERA_3,,,,RULE,no wiki link
+VK0066,labs/vinlab/vinlab/decoder.py,163,VDS engine-map weak majority_share floor,0.50,-,majority_share < 0.50 rejects engine_row,,,,INTERNAL,internal VDS engine-map rejection floor on majority_share (< 0.50); no wiki claim
+VK0068,labs/vinlab/vinlab/decoder.py,378,cubic centimetres to litres divisor,1000.0,cm3/L,disp_cc / 1000.0,,,,CODE_ONLY,"unit conversion constant (1000.0 cm3/L); no wiki claim states cm3-to-L divisor; grep: ""centimet"", ""cm3"""
+VK0069,labs/vinlab/vinlab/decoder.py,407,fallback model year when model_year is None,2000,year,derive_upstream_o2_type when vref.db row present and model_year is None,,,,INTERNAL,internal fallback model year (2000) when model_year is None (vref.db row present); no wiki claim
+VK0070,labs/vinlab/vinlab/decoder.py,411,downstream O2 sensor presence model-year threshold,>= 1996,year,model_year is not None (vref.db row present),,,,CODE_ONLY,"no wiki claim states downstream O2 sensor presence >= 1996; grep: ""downstream O2"", ""1996"""
+VK0071,labs/vinlab/vinlab/decoder.py,449,fallback model year when model_year is None,2000,year,derive_upstream_o2_type when vref.db row absent and model_year is None,,,,INTERNAL,internal fallback model year (2000) when model_year is None (vref.db row absent); no wiki claim
+VK0072,labs/vinlab/vinlab/decoder.py,452,downstream O2 sensor presence model-year threshold,>= 1996,year,model_year is not None (vref.db row absent),,,,CODE_ONLY,"no wiki claim states downstream O2 sensor presence >= 1996; grep: ""downstream O2"", ""1996"""
+VK0073,labs/vinlab/vinlab/decoder.py,585,standard VIN character length,17,characters,ISO 3779 / 49 CFR 565,VW0008,17,,MATCH,VW0008: VIN length (17 char); cond: SAE J853 / NHTSA 49 CFR Part 565
+VK0074,labs/vinlab/vinlab/decoder.py,796,VIN checksum modulo divisor,11,-,49 CFR 565 modulo-11 check digit,VW0041,11,,MATCH,"VW0041: VIN check-digit modulus (11); cond: 49 CFR Part 565, North America"
+VK0075,labs/vinlab/vinlab/decoder.py,797,VIN checksum remainder for check digit X,10,-,remainder == 10 maps to check digit X,,,,CODE_ONLY,"no wiki claim states VIN checksum remainder 10 -> X; grep: ""remainder"", ""check digit X"""
+VK0076,labs/vinlab/vinlab/decoder.py,839,VDS engine-map ambiguity majority_share threshold,< 0.70,-,Path A 5-char VDS match flags vds_engine_ambiguous,,,,INTERNAL,"internal VDS engine-map ambiguity threshold on majority_share (< 0.70, Path A); no wiki claim"
+VK0077,labs/vinlab/vinlab/decoder.py,856,VDS engine-map ambiguity majority_share threshold,< 0.70,-,Path B pos-8 fallback flags vds_engine_ambiguous,,,,INTERNAL,"internal VDS engine-map ambiguity threshold on majority_share (< 0.70, Path B); no wiki claim"
+VK0079,labs/vinlab/vinlab/models.py,215,default stress-idle RPM target,3750,rpm,VinDNA.stress_idle_rpm_target default,,,,INTERNAL,internal VinDNA.stress_idle_rpm_target dataclass default (3750 rpm); no wiki claim
+VK0080,labs/vinlab/vinlab/overlay/horizon.py,33,HORIZON_LEGACY model year band,1990 - 2000,year,euro_emission_category unknown,VW0094,1990–2000,,MATCH,"VW0094: HORIZON_LEGACY model years (1990–2000); cond: unknown euro, _year_to_horizon"
+VK0081,labs/vinlab/vinlab/overlay/horizon.py,35,HORIZON_ADAPTIVE model year band,2001 - 2010,year,euro_emission_category unknown,VW0095,2001–2010,,MATCH,"VW0095: HORIZON_ADAPTIVE model years (2001–2010); cond: unknown euro, _year_to_horizon"
+VK0082,labs/vinlab/vinlab/overlay/stress_rpm.py,11,stress-idle RPM target minimum,2800,rpm,"bounded [STRESS_MIN, STRESS_MAX]",CW0127,2800–5000,,MATCH,"CW0127: stress_idle_rpm_target envelope (2800–5000 rpm), lower bound; cond: STRESS_IDLE delta point"
+VK0083,labs/vinlab/vinlab/overlay/stress_rpm.py,12,stress-idle RPM target maximum,5000,rpm,"bounded [STRESS_MIN, STRESS_MAX]",CW0127,2800–5000,,MATCH,"CW0127: stress_idle_rpm_target envelope (2800–5000 rpm), upper bound; cond: STRESS_IDLE delta point"
+VK0084,labs/vinlab/vinlab/overlay/stress_rpm.py,14,default stress-idle RPM target,3750,rpm,fallback when noise_rpm and rated_rpm unavailable or out of bounds,,,,INTERNAL,internal STRESS_DEFAULT fallback (3750 rpm) when noise_rpm and rated_rpm unavailable or out of bounds; no wiki claim
+VK0085,labs/vinlab/vinlab/overlay/stress_rpm.py,30,UNECE R51 low-rated-RPM branch upper bound,<= 5000,rpm,rated_rpm <= 5000 uses 0.75 * rated_rpm,,,,CODE_ONLY,"no wiki claim states UNECE R51 low-rated-RPM branch upper bound <= 5000; grep: ""UNECE"", ""R51"""
+VK0086,labs/vinlab/vinlab/overlay/stress_rpm.py,31,UNECE R51 stationary noise target multiplier (low rated RPM),0.75,-,rated_rpm <= 5000,,,,CODE_ONLY,"no wiki claim states UNECE R51 stationary noise multiplier 0.75; grep: ""UNECE"", ""0.75"""
+VK0087,labs/vinlab/vinlab/overlay/stress_rpm.py,32,UNECE R51 mid-rated-RPM branch upper bound,< 7500,rpm,5000 < rated_rpm < 7500 uses 3750 rpm,,,,CODE_ONLY,"no wiki claim states UNECE R51 mid-rated-RPM branch upper bound < 7500; grep: ""UNECE"", ""7500"""
+VK0088,labs/vinlab/vinlab/overlay/stress_rpm.py,33,UNECE R51 stationary noise target fixed RPM,3750,rpm,5000 < rated_rpm < 7500,CW0422,~3750,,MATCH,CW0422: stress-idle reading speed (~3750 rpm); cond: ECE R51 / ISO 5130
+VK0089,labs/vinlab/vinlab/overlay/stress_rpm.py,35,UNECE R51 stationary noise target multiplier (high rated RPM),0.5,-,rated_rpm >= 7500,,,,CODE_ONLY,"no wiki claim states UNECE R51 stationary noise multiplier 0.5; grep: ""UNECE"", ""R51"""
+VK0090,labs/vinlab/vinlab/overlay/switches.py,27,wideband upstream O2 sensor model-year threshold,>= 2001,year,"fuel_delivery in {GDI, PORT_INJECTION} and no explicit o2_type_hint",CW0163,~2011,,MISMATCH,"code switches to wideband upstream O2 at >= 2001, whereas CW0163 / comlab 04_horizon_eras.md puts wideband O2 at HORIZON_MODERN (Euro 5-6, ~2011+) and narrowband at HORIZON_ADAPTIVE (~2001-2011); OBD_VOCABULARY.md §4.3 states no 2001 transition"
+VK0091,labs/vinlab/vinlab/data/years.csv,2,model year of VIN year code L,1990,year,ERA_1,VW0010,1990,,MATCH,"VW0010: VIN year code L (1990); cond: SAE J853, pos 10"
+VK0092,labs/vinlab/vinlab/data/years.csv,3,model year of VIN year code M,1991,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code M = 1991; grep: ""year code"", ""pos 10"""
+VK0093,labs/vinlab/vinlab/data/years.csv,4,model year of VIN year code N,1992,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code N = 1992; grep: ""year code"", ""pos 10"""
+VK0094,labs/vinlab/vinlab/data/years.csv,5,model year of VIN year code P,1993,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code P = 1993; grep: ""year code"", ""pos 10"""
+VK0095,labs/vinlab/vinlab/data/years.csv,6,model year of VIN year code R,1994,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code R = 1994; grep: ""year code"", ""pos 10"""
+VK0096,labs/vinlab/vinlab/data/years.csv,7,model year of VIN year code S,1995,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code S = 1995; grep: ""year code"", ""pos 10"""
+VK0097,labs/vinlab/vinlab/data/years.csv,8,model year of VIN year code T,1996,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code T = 1996; grep: ""year code"", ""pos 10"""
+VK0098,labs/vinlab/vinlab/data/years.csv,9,model year of VIN year code V,1997,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code V = 1997; grep: ""year code"", ""pos 10"""
+VK0099,labs/vinlab/vinlab/data/years.csv,10,model year of VIN year code W,1998,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code W = 1998; grep: ""year code"", ""pos 10"""
+VK0100,labs/vinlab/vinlab/data/years.csv,11,model year of VIN year code X,1999,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code X = 1999; grep: ""year code"", ""pos 10"""
+VK0101,labs/vinlab/vinlab/data/years.csv,12,model year of VIN year code Y,2000,year,ERA_1,,,,CODE_ONLY,"no wiki claim states VIN year code Y = 2000; grep: ""year code"", ""pos 10"""
+VK0102,labs/vinlab/vinlab/data/years.csv,13,model year of VIN year code 1,2001,year,ERA_2,VW0086,2001,,MATCH,VW0086: decoded pos-10 year 1 (2001); cond: SAE J853
+VK0103,labs/vinlab/vinlab/data/years.csv,14,model year of VIN year code 2,2002,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 2 = 2002; grep: ""year code"", ""pos 10"""
+VK0104,labs/vinlab/vinlab/data/years.csv,15,model year of VIN year code 3,2003,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 3 = 2003; grep: ""year code"", ""pos 10"""
+VK0105,labs/vinlab/vinlab/data/years.csv,16,model year of VIN year code 4,2004,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 4 = 2004; grep: ""year code"", ""pos 10"""
+VK0106,labs/vinlab/vinlab/data/years.csv,17,model year of VIN year code 5,2005,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 5 = 2005; grep: ""year code"", ""pos 10"""
+VK0107,labs/vinlab/vinlab/data/years.csv,18,model year of VIN year code 6,2006,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 6 = 2006; grep: ""year code"", ""pos 10"""
+VK0108,labs/vinlab/vinlab/data/years.csv,19,model year of VIN year code 7,2007,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 7 = 2007; grep: ""year code"", ""pos 10"""
+VK0109,labs/vinlab/vinlab/data/years.csv,20,model year of VIN year code 8,2008,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 8 = 2008; grep: ""year code"", ""pos 10"""
+VK0110,labs/vinlab/vinlab/data/years.csv,21,model year of VIN year code 9,2009,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code 9 = 2009; grep: ""year code"", ""pos 10"""
+VK0111,labs/vinlab/vinlab/data/years.csv,22,model year of VIN year code A,2010,year,ERA_2,,,,CODE_ONLY,"no wiki claim states VIN year code A = 2010; grep: ""year code"", ""pos 10"""
+VK0112,labs/vinlab/vinlab/data/years.csv,23,model year of VIN year code B,2011,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code B = 2011; cond: SAE J853, pos 10"
+VK0113,labs/vinlab/vinlab/data/years.csv,24,model year of VIN year code C,2012,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code C = 2012; cond: SAE J853, pos 10"
+VK0114,labs/vinlab/vinlab/data/years.csv,25,model year of VIN year code D,2013,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code D = 2013; cond: SAE J853, pos 10"
+VK0115,labs/vinlab/vinlab/data/years.csv,26,model year of VIN year code E,2014,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code E = 2014; cond: SAE J853, pos 10"
+VK0116,labs/vinlab/vinlab/data/years.csv,27,model year of VIN year code F,2015,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code F = 2015; cond: SAE J853, pos 10"
+VK0117,labs/vinlab/vinlab/data/years.csv,28,model year of VIN year code G,2016,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code G = 2016; cond: SAE J853, pos 10"
+VK0118,labs/vinlab/vinlab/data/years.csv,29,model year of VIN year code H,2017,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code H = 2017; cond: SAE J853, pos 10"
+VK0119,labs/vinlab/vinlab/data/years.csv,30,model year of VIN year code J,2018,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code J = 2018; cond: SAE J853, pos 10"
+VK0120,labs/vinlab/vinlab/data/years.csv,31,model year of VIN year code K,2019,year,ERA_3,VW0139,2011–2019,,MATCH,"VW0139: VIN year codes B–K (2011–2019), code K = 2019; cond: SAE J853, pos 10"
+VK0121,labs/vinlab/vinlab/data/years.csv,32,model year of VIN year code L,2020,year,ERA_3,,,,CODE_ONLY,"no wiki claim states VIN year code L = 2020 (VW0139 covers B–K 2011–2019); grep: ""year code"", ""pos 10"""
