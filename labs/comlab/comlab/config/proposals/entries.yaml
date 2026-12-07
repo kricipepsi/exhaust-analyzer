@@ -154,7 +154,7 @@
 
 - id: "COMLab-OIL-KG"
   family: "fault-atlas-kg-proposal"
-  consumer: "comlab/comlab/core/fault_atlas_kg.py:FaultAtlasKG.resolve -> comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter"
+  consumer: "comlab/tests/unit/test_oil_consumption_kg.py:test_t_oil_3_proposal_registers_new_oil_fault_families"  # T-AUD-172: v1 FaultAtlasKG retired; future consumer U-OIL-KG-1
   iso_sae_citation: "SAE J1635 Cold Start Driveability"
   status: "proposed"
   owning_ledger: "planning/oil_consumption T-OIL-3"

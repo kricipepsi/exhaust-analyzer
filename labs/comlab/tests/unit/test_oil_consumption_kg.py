@@ -4,7 +4,6 @@ from pathlib import Path
 
 import yaml
 
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 
 
 EXPECTED_OIL_NODES = {
@@ -35,17 +34,6 @@ EXPECTED_NEW_FAMILIES = {
     "Engine Mechanical (PCV/Crankcase)",
     "Engine Mechanical (Turbo Oil Seal)",
 }
-
-
-def test_t_oil_3_fault_nodes_resolve_from_kg() -> None:
-    kg = FaultAtlasKG()
-
-    for fault_id, expected in EXPECTED_OIL_NODES.items():
-        node = kg.resolve(fault_id)
-        assert node.fault_family == "mechanical_wear"
-        assert node.fault_name == expected["fault_name"]
-        assert node.component_group == expected["component_group"]
-        assert node.ui_remediation_steps
 
 
 def test_t_oil_3_proposal_registers_new_oil_fault_families() -> None:
