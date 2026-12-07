@@ -72,7 +72,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 | State | HC | CO | CO₂ | O₂ | NOₓ | λ | Fuel trims |
 |---|---|---|---|---|---|---|---|
-| Idle | 100–150 ppm | near normal | normal (~14 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % |
+| Idle | 100–150 ppm | near normal | normal (~14 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % (within ±10 %) |
 | 2500 RPM | **> 300 ppm** | **0.5–1.0 %** | drops (12.5–13.5 %) | < 0.7 % | normal | **< 0.99 (rich)** | **≤ −12 %** |
 | Δ direction | **↑ spikes, stays elevated** | ↑ | ↓ | unchanged | unchanged | →rich | **↓ ECU cuts fuel hard** |
 

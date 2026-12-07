@@ -6,7 +6,7 @@ version: v2.0
 date: 2026-06-20
 status: authoritative
 summary: 'The operational walk from inbound request to UI output: fatal gates, prune
-  order, additive scoring, catalyst override, KG enrichment, power-loss analytics,
+  order, additive scoring, catalyst override, enrichment, power-loss analytics,
   degradation modes, and symptom-driven lab suppression. This additive path is retained
   as the SINGLE_POINT degradation mode under the rework.'
 entities_defined:
@@ -31,7 +31,7 @@ sources:
 - COMLab_LLD.md §6
 - lab_pipeline_aggregator.py
 - fault_atlas_router.py
-- fault_atlas_kg.py
+- fault_atlas_kg.py (deleted in T-AUD-172, ADR-0012)
 - power_loss_analytics.py
 node_type: wiki
 lab: comlab
@@ -40,7 +40,6 @@ subsystem: pipeline-orchestration
 implements:
 - labs/comlab/comlab/core/lab_pipeline_aggregator.py
 - labs/comlab/comlab/core/fault_atlas_router.py
-- labs/comlab/comlab/core/fault_atlas_kg.py
 - labs/comlab/comlab/analytics/power_loss_analytics.py
 consumers:
 - 'comlab: labs/comlab/comlab/core/lab_pipeline_aggregator.py Stage A-D orchestration'
@@ -51,7 +50,6 @@ drift_guards:
 - labs/comlab/tests/unit/test_lab_pipeline_aggregator.py
 - labs/comlab/tests/unit/test_fatal_gate_wiring.py
 - labs/comlab/tests/unit/test_power_loss_analytics.py
-- labs/comlab/tests/e2e/test_diagnostic_engine.py
 tags:
 - comlab
 - pipeline-orchestration
@@ -70,8 +68,8 @@ behaves exactly as described here. This path is the `SINGLE_POINT` degradation m
 OrchestratorInboundRequest
    ▼
 Stage A  lab_pipeline_aggregator.py   → SanitizedPayload   (or FATAL_INCOMPLETE)
-Stage B  fault_atlas_router.py        → TriageVerdict (winner + runner-ups)
-Stage C  fault_atlas_kg.py            → FaultEnrichment
+Stage B  fault_atlas_router.py        → v2 registry shim: winner + runner-ups + FaultEnrichment
+Stage C  (retired: the v2 shim fills FaultEnrichment, ADR-0012)
 Stage D  power_loss_analytics.py      → OrchestratorFinalUIOutput
    ▼
 UI
@@ -137,8 +135,8 @@ is hitting the catalyst, which can destroy it within minutes. Fires on top of an
 
 ## Stage C — KG enrichment {#STAGE_C}
 
-`fault_id → KGNode` lookup against the frozen `comlab/config/kg/*.json`; assembles
-`FaultEnrichment`. Always safe to display even when Stage-B confidence is low (the uncertainty is
+Retired (ADR-0012): the v1 `fault_id → KGNode` lookup against `comlab/config/kg/*.json` is deleted. The v2
+registry shim (`registry/integration_shim.py`) fills `fault_enrichment` from the winning rule. Always safe to display even when Stage-B confidence is low (the uncertainty is
 in scoring, not enrichment).
 
 ## Stage D — power-loss analytics {#STAGE_D}
@@ -180,19 +178,19 @@ abstained with reason `no_rule` (T-COMA-1).
 **STAGE_A** PRODUCES **SanitizedPayload** OR **FATAL_INCOMPLETE**
 **STAGE_B** PRODUCES **TriageVerdict** VIA **prune passes → RULE_SCORING**
 **RULE_SCORING tie-break** IS **the additive ceiling** REPLACED_BY **FUSE_CONFLICT_AWARE (COMWIKI-08)**
-**STAGE_C** ENRICHES_VIA **frozen comlab/config/kg/*.json**
+**STAGE_C** ENRICHES_VIA **registry/integration_shim.py** (v2; the v1 config/kg is deleted)
 **STAGE_D** QUANTIFIES_SEVERITY (does not decide)
 **this additive path** RETAINED_AS **SINGLE_POINT degradation mode** (byte-identical, regression-locked)
 **STAGE_A** IMPLEMENTED-BY **comlab/core/lab_pipeline_aggregator.py**
 **STAGE_B** IMPLEMENTED-BY **comlab/core/fault_atlas_router.py**
-**STAGE_C** IMPLEMENTED-BY **comlab/core/fault_atlas_kg.py**
+**STAGE_C** IMPLEMENTED-BY **registry/integration_shim.py**
 **STAGE_D** IMPLEMENTED-BY **comlab/analytics/power_loss_analytics.py**
 
 ## Core Entities
 
 - **STAGE_A** — Input validation, lab suppression, and DNA projection phase. Consumer: `comlab/core/lab_pipeline_aggregator.py`.
 - **STAGE_B** — Candidate fault pruning and operator scoring phase. Consumer: `comlab/core/lab_pipeline_aggregator.py`.
-- **STAGE_C** — Knowledge graph enrichment lookup phase. Consumer: `comlab/core/lab_pipeline_aggregator.py and comlab/core/fault_atlas_kg.py`.
+- **STAGE_C** — Knowledge graph enrichment lookup phase. Consumer: `comlab/core/lab_pipeline_aggregator.py and registry/integration_shim.py`.
 - **STAGE_D** — Power-loss and severity analytics phase. Consumer: `comlab/core/lab_pipeline_aggregator.py and comlab/analytics/power_loss_analytics.py`.
 - **GATE_GAS_SAMPLE** — Abort check for exhaust gas chemical validity. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-001)`.
 - **GATE_ENGINE_WARMED** — Abort check verifying closed-loop coolant temperature. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-002)`.

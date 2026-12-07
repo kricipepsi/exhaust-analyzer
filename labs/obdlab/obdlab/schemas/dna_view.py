@@ -65,6 +65,8 @@ class ObdLabDnaView(BaseModel):
     engine_displacement_liters: float | None = Field(default=None)  # wiki: OBDLab_KG_Wiki.md §10 — for VE formula
     rated_rpm: int | None = Field(default=None)                     # wiki: OBDLab_KG_Wiki.md §3.1 — DNA-relative RPM ceiling
 
+    idle_rpm_low: int | None = Field(default=None)                  # VINLab idle_rpm_low = OPSI V10 curb idle
+    idle_rpm_high: int | None = Field(default=None)                 # VINLab idle_rpm_high = OPSI V11 high idle
     stress_idle_rpm_target: int | None = Field(default=None)        # wiki: OBD_VOCABULARY.md §3.2 — per-vehicle stress RPM
     air_metering_strategy: AirMeteringStrategy # wiki: OBDLab_KG_Wiki.md §6.2 — VE routing switch
     upstream_o2_type: O2SensorType             # wiki: OBDLab_KG_Wiki.md §11 — O2 normalization switch

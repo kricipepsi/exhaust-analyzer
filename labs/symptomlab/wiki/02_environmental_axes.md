@@ -144,7 +144,7 @@ This note owns the **axis vocabulary** the validator enforces. It does **not** o
 the engine's re-weighting behaviour. How a given `load_state` or `occurs_during`
 value promotes or demotes a candidate family — and the cap on how far a single
 report may move the result — is COMLab-owned, registered as proposal **COMLab-B**
-(consumer `FaultAtlasRouter.execute_triage_loop`). Adding a promotion weight here
+(consumer `FaultAtlasRouter.route()` with `enable_ctxmod`; the v1 `execute_triage_loop` is deleted). Adding a promotion weight here
 would have no SymptomLab consumer and would be noise.
 
 # source: labs/comlab/comlab/config/proposals/entries.yaml (COMLab-B)
@@ -172,4 +172,4 @@ would have no SymptomLab consumer and would be noise.
 - **EngineState** (StrEnum, live) — CONSUMED_BY **SymptomValidator.validate**, **EnvironmentalConditions** (symptomlab/symptomlab/models.py)
 - **LoadState** (StrEnum, live) — CONSUMED_BY **SymptomValidator.validate**, **EnvironmentalConditions** (symptomlab/symptomlab/models.py)
 - **EnvironmentalConditions** (dataclass, live) — CONSUMED_BY **SymptomDNA** (symptomlab/symptomlab/models.py)
-- **COMLab-B** (proposal) — CONSUMED_BY **FaultAtlasRouter.execute_triage_loop** (labs/comlab/comlab/config/proposals/entries.yaml)
+- **COMLab-B** (proposal) — CONSUMED_BY **FaultAtlasRouter.route() (enable_ctxmod)** (labs/comlab/comlab/config/proposals/entries.yaml)

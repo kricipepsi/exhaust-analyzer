@@ -196,13 +196,13 @@ rather than failing when reference data is incomplete.
 | 10 | `emissions` | `Emissions` | `vref.db` + year rule | §4.1 |
 | 11 | `euro_emission_category` | `EuroEmissionCategory` | `vref.db euro_norm` | §4.1, §6.4 |
 | 12 | `resolved_horizon` | `Horizon` | `euro_to_horizon()` | §4.1, §6.4 |
-| 13 | `stress_idle_rpm_target` | `int` | `stress_idle_rpm()` | §4.1, §6.5 |
+| 13 | `stress_idle_rpm_target` | `int` | `stress_idle_rpm(noise_rpm, rated_rpm)`: vref `noise_rpm` (U.2) if 2800-5000, else UNECE R51 from `rated_rpm`, else 3750 | §4.1, §6.5 |
 | 14 | `rated_rpm` | `int \| None` | `vehicles_petrol_specimens.csv` `P14_rated_rpm` (T-DNA-3) | §4.1, §6.5 |
 | 15 | `confidence` | `VinConfidence` | decode flags | §4.1 |
 | 16 | `air_metering_strategy` | `AirMeteringStrategy` | classifier | §6.2 |
 | 17–29 | CoC overlay (13 fields) | `float\|int \| None` | `vref.db` per engine code | (see §8 note) |
 
-The 13 CoC overlay fields are `target_lambda_v112`, `target_rpm_u2`, `idle_rpm_low`,
+The 13 CoC overlay fields are `target_lambda_v112`, `idle_rpm_high`, `idle_rpm_low`,
 `co_low_idle`, `co_high_idle`, `co_type_approval`, `hc_type_approval`,
 `nox_type_approval`, `hc_nox_type_approval`, `co2_type_approval`,
 `noise_stationary_dba`, `noise_rpm`, `noise_driving_dba`.

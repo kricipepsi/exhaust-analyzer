@@ -134,7 +134,7 @@
         {
           "pid": "co2",
           "operator": "ge",
-          "value": 14.6,
+          "value": 14.5,
           "tier": "GATING",
           "units": "%",
           "wiki_ref": "master_gas_guide \u00a72"

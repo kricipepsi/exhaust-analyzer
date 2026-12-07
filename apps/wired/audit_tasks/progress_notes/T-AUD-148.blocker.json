@@ -1,0 +1,50 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-148",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-148_v1_retire_switch_and_tail(3).md",
+  "date": "2026-12-07",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Step 1 prints 33 lines before any edit, not the pinned 32 (P1). The extra line is the docstring line labs/comlab/tests/unit/test_fault_atlas_router_v2.py:92, which no rule R1-R4 removes. P2 matches exactly.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-148_v1_retire_switch_and_tail(3).md:43",
+      "task_says": "| P1 | 32 lines | `rg -n \"use_v2_registry\\|_use_v2_registry\\|USE_V2_REGISTRY\" labs/comlab/comlab/core labs/comlab/tests -g '*.py'`, on `fix/T-AUD-161` | step 1, before any edit |",
+      "tree_says": "33 lines; includes labs/comlab/tests\\unit\\test_fault_atlas_router_v2.py:92:    \"\"\"``use_v2_registry=True`` → router's ``route()`` delegates to the shim.",
+      "settling_command": "cd C:/4DApp/repo && rg -n \"use_v2_registry|_use_v2_registry|USE_V2_REGISTRY\" labs/comlab/comlab/core labs/comlab/tests -g '*.py' | wc -l",
+      "settling_output": "33",
+      "severity": "soft",
+      "chosen_interpretation": "The code is unchanged since the T-AUD-161 tip (git diff --stat HEAD~1 HEAD touches only task docs and the ledger), so the pin is a miscount of one line, not a different tree. Continue; the extra line is handled by the CONTRADICTION finding below.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 1 needs step 1 to print nothing, so the test docstring line test_fault_atlas_router_v2.py:92 must change; R4 forbids changing any test line it does not list, and it does not list that line.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-148_v1_retire_switch_and_tail(3).md:71",
+      "task_says": "Change no other test line, except: replace the module docstring of `tests/unit/test_fault_atlas_router_v2.py`",
+      "tree_says": "92:    \"\"\"``use_v2_registry=True`` → router's ``route()`` delegates to the shim.",
+      "settling_command": "cd C:/4DApp/repo && sed -n 92p labs/comlab/tests/unit/test_fault_atlas_router_v2.py",
+      "settling_output": "    \"\"\"``use_v2_registry=True`` → router's ``route()`` delegates to the shim.",
+      "severity": "soft",
+      "chosen_interpretation": "Criterion 1 wins: reword only that docstring summary line to `\"\"\"Router's ``route()`` delegates to the shim.` (drop the flag literal, keep the subject). One line, visible in the commit diff, reversible by the reviewer.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action baseline: branch fix/T-AUD-148, clean status, router 2416 lines",
+    "Preconditions: checked, no MISSING",
+    "Step 2 before edit: 513 passed / 193 passed / 79 passed (P2)",
+    "Step 4 before edit (control): changed 0 of 314, family accuracy 223 of 314 (before 223), gained 0 lost 0"
+  ],
+  "not_done": [
+    "Nothing owed by this record: both findings are soft and the row continues"
+  ],
+  "cheats_declined": [
+    "Did not leave the docstring line and claim criterion 1 met"
+  ],
+  "dispatch_rounds_spent": 1
+}

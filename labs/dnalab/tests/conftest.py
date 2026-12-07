@@ -57,7 +57,7 @@ def make_vin_dna(**overrides: Any) -> VinDNA:
         "confidence": VinConfidence.HIGH,
         "air_metering_strategy": AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         "target_lambda_v112": 1.001,
-        "target_rpm_u2": 3000,
+        "idle_rpm_high": 3000,
         "idle_rpm_low": 760,
         "co_low_idle": 0.12,
         "co_high_idle": 0.08,

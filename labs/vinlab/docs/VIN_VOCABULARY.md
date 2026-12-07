@@ -109,7 +109,7 @@ Core (16): `vin`, `make`, `model_year`, `engine_displacement_liters`, `cylinder_
 > `DBS/docs/vehicles_petrol_specimens.csv` `P14_rated_rpm`. Consumer: the composition's `_build_obd_dna_view`
 > → `ObdLabDnaView.rated_rpm` → the OBDLab RPM ceiling.
 
-CoC overlay (13): `target_lambda_v112`, `target_rpm_u2`, `idle_rpm_low`, `co_low_idle`,
+CoC overlay (13): `target_lambda_v112`, `idle_rpm_high`, `idle_rpm_low`, `co_low_idle`,
 `co_high_idle`, `co_type_approval`, `hc_type_approval`, `nox_type_approval`,
 `hc_nox_type_approval`, `co2_type_approval`, `noise_stationary_dba`, `noise_rpm`,
 `noise_driving_dba`.
@@ -133,7 +133,7 @@ they are **not** serialised:
 | `vds_engine_weak` | the VDS row's `majority_share` is below 0.50: the H1 fuel guard reads it, then the row is not applied (no engine code, displacement or cylinders) | PARTIAL |
 | `coc_null_<field>` | a core CoC field is NULL (first of 9 checked) | PARTIAL |
 
-The 9 CoC fields that drive the downgrade: `target_lambda_v112`, `target_rpm_u2`,
+The 9 CoC fields that drive the downgrade: `target_lambda_v112`, `idle_rpm_high`,
 `idle_rpm_low`, `co_low_idle`, `co_high_idle`, `co_type_approval`, `hc_type_approval`,
 `nox_type_approval`, `co2_type_approval`. The `hc_nox` and three noise fields do **not**
 affect confidence (documented gap, HLD §9).

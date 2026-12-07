@@ -239,7 +239,7 @@
     {
       "rule_id": "EF-005",
       "fault_family": "ecu_fault",
-      "description": "SAMPLE_INVALID with ECU fault: GASLab's triangle-gate rejects the sample as unphysical (CO+CO2+O2 outside [14,16]), typically because the ECU fault has corrupted sensor data or caused a measurement anomaly. SAMPLE_INVALID chemistry gates this rule \u2014 it only evaluates when GASLab emits SAMPLE_INVALID. When the triangle fails AND ECU-fault-indicative DTCs are present (P0171/P0172 fuel trim codes or P0606 ECU internal), the unphysical gas reading is attributed to ECU control failure rather than an analyser problem. Covers the ~2 SAMPLE_INVALID ecu_fault cases identified in the chemistry coverage matrix",
+      "description": "SAMPLE_INVALID with ECU fault: GASLab's triangle-gate rejects the sample as unphysical (CO+CO2+O2 outside [14,18], or a sampling-leak sum in (16,18] with fuel trim <= 8 %), typically because the ECU fault has corrupted sensor data or caused a measurement anomaly. SAMPLE_INVALID chemistry gates this rule \u2014 it only evaluates when GASLab emits SAMPLE_INVALID. When the triangle fails AND ECU-fault-indicative DTCs are present (P0171/P0172 fuel trim codes or P0606 ECU internal), the unphysical gas reading is attributed to ECU control failure rather than an analyser problem. Covers the ~2 SAMPLE_INVALID ecu_fault cases identified in the chemistry coverage matrix",
       "chemistry_evidence": [
         {
           "state": "SAMPLE_INVALID",

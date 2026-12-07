@@ -33,9 +33,9 @@
   "noise_stationary_dba": null,
   "nox_type_approval": null,
   "number_of_banks": 1,
-  "stress_idle_rpm_target": 3500,
+  "stress_idle_rpm_target": 3750,
   "target_lambda_v112": null,
-  "target_rpm_u2": null,
+  "idle_rpm_high": null,
   "vin": "VF1BB0FCF23935016",
   "rated_rpm": null
 }

@@ -64,8 +64,12 @@ def test_narrowband_zone_midpoints(normalizer, volts, expected_lambda):
     (0.10, 1.05),   # wiki: §11.1 — lower bound of LEAN_STATE
     (0.40, 1.05),   # wiki: §11.1 — upper bound of LEAN_STATE
     (0.41, 1.00),   # wiki: §11.1 — lower bound of STOICHIOMETRIC_CENTER
-    (0.50, 1.00),   # wiki: §11.1 — upper bound of STOICHIOMETRIC_CENTER
-    (0.51, 0.95),   # wiki: §11.1 — lower bound of RICH_STATE
+    (0.405, 1.00),  # 0.005 V PID step between LEAN_STATE and STOICH_APPROACH: centre zone
+    (0.50, 1.00),   # wiki: §11.1 — STOICHIOMETRIC
+    (0.51, 1.00),   # wiki: §11.1 — lower bound of STOICH_RICH_SIDE (T-AUD-104)
+    (0.59, 1.00),   # wiki: §11.1 — upper bound of STOICH_RICH_SIDE (T-AUD-104)
+    (0.595, 1.00),  # 0.005 V PID step between STOICH_RICH_SIDE and RICH_STATE: centre zone (T-AUD-104)
+    (0.60, 0.95),   # wiki: §11.1 — lower bound of RICH_STATE (T-AUD-104)
     (0.90, 0.95),   # wiki: §11.1 — upper bound of RICH_STATE
 ])
 def test_narrowband_zone_boundaries(normalizer, volts, expected_lambda):
@@ -200,6 +204,19 @@ def test_wideband_non_numeric_raises(normalizer):
         normalizer.normalize(pids, dna)
 
 
+@pytest.mark.parametrize(("sensor", "pid"), [
+    (O2SensorType.NARROWBAND_0_TO_1V, "pid_oxygen_sensor_volts"),
+    (O2SensorType.WIDEBAND_NB_SIM, "pid_oxygen_sensor_volts"),
+    (O2SensorType.WIDEBAND_LINEAR, "pid_wideband_equivalence_ratio"),
+])
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), True, False])
+def test_non_finite_or_bool_raises(normalizer, sensor, pid, value):
+    """T-AUD-107: NaN fails every comparison and fell through to the rich zone (NO_FAULT); inf and bool clamped to a
+    fault. A non-finite or bool reading is not a measurement: it raises PIDValidationError."""
+    with pytest.raises(PIDValidationError):
+        normalizer.normalize({pid: value}, _dna_view(sensor))
+
+
 # ==================================================================
 # Wideband-in-NB-simulation — zone midpoint tests §11.3
 # ==================================================================
@@ -226,9 +243,11 @@ def test_wb_nb_sim_zone_midpoints(normalizer, volts, expected_lambda):
     (0.10, 1.05),   # wiki: §11.3 — lower bound of LEAN_STATE
     (0.40, 1.05),   # wiki: §11.3 — upper bound of LEAN_STATE
     (0.41, 1.00),   # wiki: §11.3 — lower bound of STOICHIOMETRIC_CENTER
-    (0.50, 1.00),   # wiki: §11.3 — upper bound of STOICHIOMETRIC_CENTER
-    (0.51, 0.95),   # wiki: §11.3 — lower bound of RICH_STATE
-    (0.90, 0.95),   # wiki: §11.3 — upper bound of RICH_STATE
+    (0.50, 1.00),   # wiki: §11.3 → §11.1 — STOICHIOMETRIC
+    (0.59, 1.00),   # wiki: §11.3 → §11.1 — upper bound of STOICH_RICH_SIDE (T-AUD-104)
+    (0.595, 1.00),  # 0.005 V PID step below RICH_STATE: centre zone (T-AUD-104)
+    (0.60, 0.95),   # wiki: §11.3 → §11.1 — lower bound of RICH_STATE (T-AUD-104)
+    (0.90, 0.95),   # wiki: §11.3 → §11.1 — upper bound of RICH_STATE
 ])
 def test_wb_nb_sim_zone_boundaries(normalizer, volts, expected_lambda):
     """Zone boundaries map to correct lambda with WIDEBAND_NB_SIM mode."""

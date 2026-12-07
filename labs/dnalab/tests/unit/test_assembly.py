@@ -24,7 +24,7 @@ VIN_DNA_REQUIRED_KEYS = {
     "air_metering_architecture", "air_metering_strategy",
     "emissions", "euro_emission_category", "resolved_horizon",
     "stress_idle_rpm_target", "rated_rpm", "confidence",
-    "target_lambda_v112", "target_rpm_u2", "idle_rpm_low",
+    "target_lambda_v112", "idle_rpm_high", "idle_rpm_low",
     "co_low_idle", "co_high_idle", "co_type_approval",
     "hc_type_approval", "nox_type_approval", "hc_nox_type_approval",
     "co2_type_approval", "noise_stationary_dba", "noise_rpm",

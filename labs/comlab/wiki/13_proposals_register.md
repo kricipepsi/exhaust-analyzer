@@ -8,7 +8,7 @@ status: authoritative
 summary: "The consolidated signal/noise register for COMLab v2: every new field/fault/flag this wiki introduces, its named consumer + code path, its proposal ID, and lifecycle status. Mirrors comlab/config/proposals/ and the tasks/PROGRESS.md fusion-consumer rows."
 entities_defined: [CONCEPT_PROPOSAL_REGISTER, CONCEPT_GRADUATION]
 related_chunks: [COMWIKI-02, COMWIKI-08, COMWIKI-10, COMWIKI-11]
-sources: [comlab/config/proposals/{README,proposals,entries}.yaml, tasks/PROGRESS.md, AGENTS.md rule 4]
+sources: ["comlab/config/proposals/{README,proposals,entries}.yaml", tasks/PROGRESS.md, AGENTS.md rule 4]
 ---
 
 # Proposals Register — signal/noise consumers & code paths
@@ -51,12 +51,17 @@ trace to `v2-restructure/CROSS_LAB_DEPENDENCIES.md`.
 | T-COMV2-CTXMOD-1 | SymptomLab `load_state` (cap 65 % trust) | `symptom_router.py` / `fault_atlas_router.py` | DEP-13 · `COMLab-B` |
 | T-COMV2-DELTA-1 | two-point frames → `delta_signature` (ΔTrim/Δgas/ΔO₂) | `analytics/delta_engine.py` → `fault_atlas_router.py` Phase 5 | `COMLab-DELTA` (closes OBDLab FU-2) |
 
+**T-AUD-186/188 (2026-12-07):** COMLab removed its mirror of every OBD field above except `fuel_system_status`,
+`coolant_temp_c` and `control_module_voltage_v` (no v2 reader), and deleted `ecu_hardware_checker.py`; the
+`_resolve_o2_sensor_fault` method went in T-AUD-163. These consumers stay proposed; one that graduates re-adds
+its field. The proposal registers now name `FaultAtlasRouter.route` (T-AUD-185/188).
+
 ## B. COMLab-owned EP-* proposals (in `proposals.yaml`)
 
 | ID | Family | Consumer (code path) | Status |
 |---|---|---|---|
 | `EP-COM-05` | cross-cutting | `perception_contradiction.py:detect` (semantic-coherence) | proposed |
-| `EP-COM-04` | P06XX | `ecu_hardware_checker.py:ECUHardwareChecker` | proposed |
+| `EP-COM-04` | P06XX | `fault_atlas_router.py:FaultAtlasRouter.route` (checker deleted, T-AUD-188) | proposed |
 | `EP-COM-06` | cross-cutting | `fault_atlas_router.py:FaultAtlasRouter._discriminator_table` (signature matrix) | proposed |
 | `EP-COM-15` | cross-cutting | `tests/integration/test_truth_perception.py:test_cases` (truth-perception corpus) | proposed |
 | `COMLab-A` | symptom-prior-routing | `fault_atlas_router.py:FaultAtlasRouter` (tier_1/tier_2 → fault-family keys) | proposed |

@@ -8,7 +8,7 @@ status: authoritative
 scope: "petrol 1990–2010 (Euro 1–5), manually-entered 5-gas + OBD-II PIDs + DTCs + VIN/symptom DNA; the prune→rank→fuse decision spine"
 entities_defined: []
 related_chunks: [COMWIKI-01, COMWIKI-02, COMWIKI-03, COMWIKI-04, COMWIKI-05, COMWIKI-06, COMWIKI-07, COMWIKI-08, COMWIKI-09, COMWIKI-10, COMWIKI-11, COMWIKI-12, COMWIKI-13, COMWIKI-14]
-companion: "global_fault_registry.json + comlab/config/kg/*.json (frozen) + OBD_VOCABULARY.md"
+companion: "registry/rules/*.json + OBD_VOCABULARY.md"
 sources: [COMLab v1 wiki (ARCHIVE 2026-06-20), REWORK_PLAN_COMLab.md, AUDIT_ANSWERS_COMLab.md, AUDIT_PART1_CEILING_RESEARCH.md, OPEN_LEVERS_COMLab.md, "research packs A/B/C/D/E", tasks/PROGRESS.md]
 ---
 
@@ -72,7 +72,7 @@ Every chunk is an independently retrievable unit. To make extraction determinist
 | COMWIKI-02 | `02_lab_input_contract.md` | every field consumed from GAS/OBD/DTC/DNA + symptom; provenance flags | CONCEPT_GAS_INPUT, CONCEPT_OBD_INPUT, CONCEPT_DTC_INPUT, CONCEPT_DNA_INPUT, CONCEPT_PROVENANCE |
 | COMWIKI-03 | `03_vehicle_dna_pruning.md` | VehicleDNA → 3 LabDnaViews; hardware-flag gating; polymorphic VE/O₂ math | CONCEPT_LABDNAVIEW, RULE_HW_PRUNE, CONCEPT_VE_POLYMORPH, CONCEPT_O2_POLYMORPH |
 | COMWIKI-04 | `04_horizon_eras.md` | LEGACY/ADAPTIVE/MODERN profiles, masks, era assignment | CONCEPT_LEGACY, CONCEPT_ADAPTIVE, CONCEPT_MODERN, RULE_HORIZON_PRUNE |
-| COMWIKI-05 | `05_fault_taxonomy.md` | 30 nodes / 12 families; gas-state routing; trim grammar | the 30 FAULT_* nodes + family concepts |
+| COMWIKI-05 | `05_fault_taxonomy.md` | 16 v2 families (v1 30-node table and gas routing retired); trim grammar | family concepts; v1 FAULT_* nodes as history |
 | COMWIKI-06 | `06_fault_atlas_families.md` | per-family diagnostic context, discriminators, the colliding-pair set | family CONCEPT_* + collision rules |
 | COMWIKI-07 | `07_pipeline_stages.md` | Stage A→B→C→D pipeline; fatal gates; prune/score order; catalyst override | STAGE_A..D, GATE_*, RULE_SCORING, RULE_CAT_OVERRIDE |
 | COMWIKI-08 | `08_scoring_to_fusion_rework.md` | R2: additive ceiling → conflict-aware late fusion; the 13 evidence consumers | FUSE_CONFLICT_AWARE, FUSE_INV_VARIANCE, FUSE_CONTRADICTION, the T-COMV2-* consumers |
@@ -96,15 +96,15 @@ reference layers cited throughout.
 Every field, enum value, or flag this wiki introduces as **new** must name an **existing or
 co-shipped consumer** — the COMLab analytics or fault-atlas code path that reads it — and the
 code path. v2-new tokens are tagged **[PROPOSAL]** inline and consolidated in
-`COMWIKI-13`. A **[PROPOSAL]** token is *not yet* in the live `global_fault_registry.json` /
+`COMWIKI-13`. A **[PROPOSAL]** token is *not yet* in the live `registry/rules/*.json` /
 config; it ships only when its task spec is authored and the consumer code path lands, and it
-must be registered in `comlab/config/proposals/` — never silently in the live KG/registry.
+must be registered in `comlab/config/proposals/` — never silently in the live registry.
 "Future use" is not a consumer; but "not in v1" is **not** a reason to defer — default new
 improvements to a proposal that ships its consumer in the same change (`AGENTS.md` rule 4).
 
 ## Frozen-graph note
 
-The KG JSON under `comlab/config/kg/*.json` is **frozen**. This wiki is queried as domain
+The v1 KG JSON under `comlab/config/kg/*.json` is deleted (T-AUD-173, ADR-0012). This wiki is queried as domain
 truth; it does **not** trigger a graph rebuild. Do not run `graphify` to "refresh" the KG from
 these chunks — the KG pre-step is **SKIP** unless a task is an explicit `T-KG-*` lane
 (root `CLAUDE.md` hard prohibition). The v1 per-fault source docs were archived, not deleted;
@@ -140,13 +140,12 @@ EPA/BAR two-speed-idle test, ECE R51 / ISO 5130 (stress idle), SAE J1635 (cold-s
 **COMWIKI-00-INDEX** DESCRIBES reading order **01 → 02 → 03 → 04 → 05/06 → 07 → 08 → 09 → 10 → 11 → 12 → 13 → 14**
 **COMLab v1 wiki (80 loose files)** SUPERSEDED_BY **COM_WIKI v2.0 chunk corpus**
 **COMLab v1 wiki** RETIRED_TO **ARCHIVE/2026-06-20_comlab_wiki_v1**
-**global_fault_registry.json** COMPANION_TO **COM_WIKI v2.0**
-**comlab/config/kg/*.json** FROZEN_SOURCE_FOR **COM_WIKI v2.0 §05/§06**
+**registry/rules/*.json** COMPANION_TO **COM_WIKI v2.0**
+**comlab/config/kg/*.json** (deleted, ADR-0012) WAS FROZEN_SOURCE_FOR **COM_WIKI v2.0 §05/§06**
 **GASLabPayload / OBDLiveDataPayload / DTCLabPayload / VehicleDNA** CONSUMED_BY **COMLab.schemas.ingestion**
 
 ## Core Entities
 
 - **COMWIKI-00-INDEX** — authoritative index & ingestion manifest for the COMLab v2 wiki corpus (15 chunks). Consumer: KG ingestion / human navigation.
-- **global_fault_registry.json** — flat cross-domain fault registry (the rule surface). Consumer: `comlab/core/fault_atlas_router.py`.
-- **comlab/config/kg/*.json** — frozen per-node KG enrichment (Stage C). Consumer: `comlab/core/fault_atlas_kg.py`.
+- **registry/rules/*.json** — v2 per-family rule registry (the rule surface; the v1 `global_fault_registry.json` and `config/kg/` are deleted, ADR-0012). Consumer: `registry/integration_shim.py`.
 - **COMLab v1 wiki (ARCHIVE)** — retired loose-file wiki. Do not cite; cite chunk + anchor.

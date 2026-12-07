@@ -1,0 +1,334 @@
+cand_id,file,line,sha,auto,text
+C0001,docs/PRD_SymptomLab.md,17,89ed16507c,,**Version:** 2.1
+C0002,docs/PRD_SymptomLab.md,18,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0003,docs/PRD_SymptomLab.md,19,fef97e0f63,NON_DOMAIN,"**Scope:** Petrol-only, v2 — operator-symptom triage module (Part B DNA producer)"
+C0004,docs/PRD_SymptomLab.md,23,1bc535ba51,,## Section 1 — Summary
+C0005,docs/PRD_SymptomLab.md,25,57144a5fb8,,SymptomLab is the **operator-symptom channel** of the 4D petrol diagnostic pipeline. It
+C0006,docs/PRD_SymptomLab.md,30,69360083bc,,"point is `symptomlab.resolve(tier_1, tier_2, *, occurs_during, engine_state, load_state,"
+C0007,docs/PRD_SymptomLab.md,36,29292ece35,NON_DOMAIN,"`SEMANTIC_CONTRACT.md §4.2` — exactly four fields, no routing."
+C0008,docs/PRD_SymptomLab.md,46,0f8f96d9cc,,## Section 2 — Contacts
+C0009,docs/PRD_SymptomLab.md,50,4a3e2f078a,,"| SymptomLab Owner | Module Owner | Catalog curation, the 21-pair invariant, environmental enums, validation |"
+C0010,docs/PRD_SymptomLab.md,51,f6f8d16661,,| COMLab Team | Integration Consumer | Mirrors `SymptomDNA`; routes tier_1/tier_2 to fault families in `fault_atlas_router` (the symptom prior); applies context modifiers; enforces the 65% trust ceiling |
+C0011,docs/PRD_SymptomLab.md,53,a360074eed,,"| 4DApp Engineering Lead | Architecture | Signal/noise rule; ""prior, not override""; open-vocabulary-via-YAML decision |"
+C0012,docs/PRD_SymptomLab.md,57,6f88ce23ac,,## Section 3 — Background
+C0013,docs/PRD_SymptomLab.md,61,d9bb5006ad,,**two-tier menu**: Tier 1 is the primary observation; Tier 2 is a dynamic filtering
+C0014,docs/PRD_SymptomLab.md,67,9c38621c0d,,**Why now.** The symptom/identity channel is the cheapest independent prior in the 4D
+C0015,docs/PRD_SymptomLab.md,73,89ff92b7eb,NON_DOMAIN,"**What recently became possible (v2 sibling split, T-RM-2-DNA, 2026-06-06).** SymptomLab"
+C0016,docs/PRD_SymptomLab.md,74,24da22d91e,NON_DOMAIN,forked from v1 `DNALab/SymptomLab/` into an **independent module** with its own
+C0017,docs/PRD_SymptomLab.md,78,e7cf7024da,NON_DOMAIN,(T-DNA-1) reworked the pairs to remove dimensional overlap with the environmental axes.
+C0018,docs/PRD_SymptomLab.md,82,977d78b510,,## Section 4 — Objective
+C0019,docs/PRD_SymptomLab.md,92,1f627f8995,,- **KR1:** `resolve()` returns a 4-field `SymptomDNA` for every legal triage selection
+C0020,docs/PRD_SymptomLab.md,93,2f97eeef24,NON_DOMAIN,(contract §4.2).
+C0021,docs/PRD_SymptomLab.md,94,622e0a5d9c,,"- **KR2:** The catalog holds **exactly 21** `(tier_1, tier_2)` pairs (7 × 3); the"
+C0022,docs/PRD_SymptomLab.md,96,e4a08155f9,,- **KR3:** Out-of-catalog pairs and out-of-vocabulary environmental values raise
+C0023,docs/PRD_SymptomLab.md,98,7971830504,,"- **KR4:** Tier vocabulary is YAML-driven, not a code enum. The catalog size is fixed at"
+C0024,docs/PRD_SymptomLab.md,99,da7a41063a,,21 pairs (ADR-0008): adding a pair also changes the count check in
+C0025,docs/PRD_SymptomLab.md,101,60484708a2,,- **KR5:** `SymptomDNA` carries **no** routing fields (routing lives in COMLab).
+C0026,docs/PRD_SymptomLab.md,102,2a09510bfb,,- **KR6:** Zero cross-lab Python imports (DNA-family boundary; COMLab mirrors the type).
+C0027,docs/PRD_SymptomLab.md,106,0ae3cd0bc2,,## Section 5 — Market Segment
+C0028,docs/PRD_SymptomLab.md,115,22c5ad4bc4,,## Section 6 — Value Proposition
+C0029,docs/PRD_SymptomLab.md,125,87f97413fe,,"*prior input*, and the architecture forbids it from becoming an override. The 21-pair"
+C0030,docs/PRD_SymptomLab.md,130,864fc86cf7,,## Section 7 — Solution
+C0031,docs/PRD_SymptomLab.md,132,2b0a978629,,### Key Features (all P0)
+C0032,docs/PRD_SymptomLab.md,134,8e181c8ec2,,"- P0: **Two-tier triage validation** — `(tier_1, tier_2)` must be one of the 21 catalog"
+C0033,docs/PRD_SymptomLab.md,135,6f1c64f4df,,"pairs, else `SymptomValidationError` listing the valid `tier_2` values for that"
+C0034,docs/PRD_SymptomLab.md,136,53ccf8d2dd,,`tier_1` (or the valid `tier_1` values).
+C0035,docs/PRD_SymptomLab.md,137,28a47c5dee,,- P0: **21-pair invariant** — the validator raises on construction if the catalog does
+C0036,docs/PRD_SymptomLab.md,138,dfb658d43b,,not define exactly 21 pairs.
+C0037,docs/PRD_SymptomLab.md,139,c934233860,,"- P0: **Environmental typing** — `occurs_during` → `OccursDuring`, `engine_state` →"
+C0038,docs/PRD_SymptomLab.md,142,9075b353ca,,"- P0: **Open tier vocabulary** — tier strings are `str`, validated by YAML, not enums."
+C0039,docs/PRD_SymptomLab.md,143,2d122878f2,,"- P0: **`SymptomDNA` output** — 4 fields, `to_json()` / `from_json()`; `from_json()`"
+C0040,docs/PRD_SymptomLab.md,144,317e2bf7d1,,validates enum membership + presence only (not the 21-pair invariant — that is
+C0041,docs/PRD_SymptomLab.md,146,c3ff866a7c,,- P0: **Routing-free** — no `suppress_modes` / `target_backend_equation` / prior numbers.
+C0042,docs/PRD_SymptomLab.md,150,7009858432,,"- Python 3.14 + PyYAML. Package `symptomlab`, standalone `pyproject.toml`."
+C0043,docs/PRD_SymptomLab.md,156,01427d369f,,"### `SymptomDNA` fields (4, contract §4.2)"
+C0044,docs/PRD_SymptomLab.md,160,5a9ecb13e8,,| 1 | `tier_1_primary_symptom` | `str` | open vocabulary (YAML catalog) |
+C0045,docs/PRD_SymptomLab.md,161,4bf6fea90a,,| 2 | `tier_2_subfield_filter` | `str` | open vocabulary (YAML catalog) |
+C0046,docs/PRD_SymptomLab.md,162,6fdaa7e4ee,,| 3 | `environmental_conditions` | `EnvironmentalConditions` | `occurs_during` + `engine_state` + `load_state` |
+C0047,docs/PRD_SymptomLab.md,163,903b57fc0b,,| 4 | `free_text_notes` | `str \| None` | optional operator note (default `None`) |
+C0048,docs/PRD_SymptomLab.md,169,bd4503e0e5,,| The catalog is exactly 21 pairs (7 tier_1 × 3 tier_2) | `SymptomValidator.__init__` raises `ValueError` if `len != 21` |
+C0049,docs/PRD_SymptomLab.md,171,59c765811a,NON_DOMAIN,| Routing is COMLab-owned | `SymptomDNA` has no routing fields (`DNALab_TO_COMLab_FLOW.md §4`) |
+C0050,docs/PRD_SymptomLab.md,172,b9bfa6ab83,,"| The symptom signal is a prior, never an override | enforced downstream in COMLab (65% trust ceiling, COMLab-B) |"
+C0051,docs/PRD_SymptomLab.md,176,382c4253a7,,## Section 8 — Release
+C0052,docs/PRD_SymptomLab.md,178,28e7ab2db7,NON_DOMAIN,### v2 Scope
+C0053,docs/PRD_SymptomLab.md,180,897fc2982a,,"All P0 features above, post sibling-split (T-RM-2-DNA) with the YAML-driven catalog and"
+C0054,docs/PRD_SymptomLab.md,185,0c3bc94574,NON_DOMAIN,- **T-DNA-1 / T-DNA-8 — revised symptom catalog (`done`).** The catalog was reworked to
+C0055,docs/PRD_SymptomLab.md,186,7e40423831,NON_DOMAIN,"remove dimensional overlap with the environmental axes, then reconciled (T-DNA-8):"
+C0056,docs/PRD_SymptomLab.md,188,008009ea2b,,The live `allowed_combinations.yaml` satisfies the 21-pair invariant.
+C0057,docs/PRD_SymptomLab.md,189,adc9824803,NON_DOMAIN,"- **T-DNA-2 — `load_state` environmental axis (`done`, shipped).** A third axis"
+C0058,docs/PRD_SymptomLab.md,191,b8eee8327e,,J2944) separating static air-metering faults from transient load failures. It is part
+C0059,docs/PRD_SymptomLab.md,193,8ab82574c3,,context-modifier prior (forward-registered COMLab-B / `T-COMV2-CTXMOD-1`) + the 65%
+C0060,docs/PRD_SymptomLab.md,195,4f5460062f,NON_DOMAIN,- **T-DNA-10 — `engine_state` wire value rename (`done`).** `will_not_start` replaced the
+C0061,docs/PRD_SymptomLab.md,196,f2c749f79d,,legacy `won_not_start`; the umbrella `schema_version` moved 1.1→1.2.
+C0062,docs/PRD_SymptomLab.md,202,44ce7f8ab1,,- **T-DNA-9 — `oil_consumption` symptom.** In the catalog as the 7th tier_1
+C0063,docs/PRD_SymptomLab.md,203,90feab5b6f,,(`data/allowed_combinations.yaml`); ADR-0008 raised the invariant to 21 pairs.
+C0064,docs/PRD_SymptomLab.md,207,07d845f2f5,,1. KR1–KR6 hold.
+C0065,docs/PRD_SymptomLab.md,208,86678aa49b,,2. The catalog loads at exactly 21 pairs and every legal pair resolves.
+C0066,docs/PRD_SymptomLab.md,209,3f8f252ea7,NON_DOMAIN,3. Every illegal pair / out-of-vocabulary environmental value raises
+C0067,docs/PRD_SymptomLab.md,211,9a49efc95e,NON_DOMAIN,4. No routing fields on `SymptomDNA`; no cross-lab Python imports.
+C0068,docs/HLD_SymptomLab.md,17,ba337a4aaf,NON_DOMAIN,# HLD — SymptomLab (v2)
+C0069,docs/HLD_SymptomLab.md,19,528bb16488,NON_DOMAIN,**PRD Baseline:** PRD_SymptomLab v2.0
+C0070,docs/HLD_SymptomLab.md,20,89ed16507c,,**Version:** 2.1
+C0071,docs/HLD_SymptomLab.md,21,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0072,docs/HLD_SymptomLab.md,23,3e9fe5b1bd,NON_DOMAIN,> **Refresh note (2026-06-12):** updated to the landed state of the DNA-family pack.
+C0073,docs/HLD_SymptomLab.md,24,f9db50fdb3,,"> The 21-pair catalog (T-DNA-1/T-DNA-8), the `load_state` third axis (T-DNA-2), and the"
+C0074,docs/HLD_SymptomLab.md,25,80d626202d,NON_DOMAIN,> `will_not_start` engine-state wire value (T-DNA-10) are now shipped; the earlier
+C0075,docs/HLD_SymptomLab.md,26,9a416f36f4,,"> 17-pair ""known gap"" is closed. Fields, enums, and the catalog invariant are transcribed"
+C0076,docs/HLD_SymptomLab.md,31,9f3219460c,NON_DOMAIN,## 1. Responsibility
+C0077,docs/HLD_SymptomLab.md,33,57144a5fb8,,SymptomLab is the **operator-symptom channel** of the 4D petrol diagnostic pipeline. It
+C0078,docs/HLD_SymptomLab.md,37,dbad130b59,NON_DOMAIN,fault families. `SymptomDNA`'s schema is governed by `SEMANTIC_CONTRACT.md §4.2` (exactly
+C0079,docs/HLD_SymptomLab.md,44,6726ba6fcf,NON_DOMAIN,## 2. Architecture Position
+C0080,docs/HLD_SymptomLab.md,48,db2f0e0117,,"│  (tier_1, tier_2, occurs_during, engine_state, load_state, free_text_notes?)"
+C0081,docs/HLD_SymptomLab.md,58,0839a5bcc5,,"│  [1] (tier_1, tier_2) ∈ 21-pair catalog?   else SymptomValidationError(valid options)"
+C0082,docs/HLD_SymptomLab.md,59,97edc06b41,,│  [2] OccursDuring(occurs_during)            else SymptomValidationError
+C0083,docs/HLD_SymptomLab.md,60,411af4d025,,│  [3] EngineState(engine_state)              else SymptomValidationError
+C0084,docs/HLD_SymptomLab.md,61,c8bc779e1b,,│  [4] LoadState(load_state)                  else SymptomValidationError
+C0085,docs/HLD_SymptomLab.md,63,c612fa68a8,,"SymptomDNA  (4 fields: tier_1, tier_2, environmental_conditions, free_text_notes;"
+C0086,docs/HLD_SymptomLab.md,64,e583d273ac,,environmental_conditions now carries 3 axes)
+C0087,docs/HLD_SymptomLab.md,67,77cdfe171c,,COMLab mirrors SymptomDNA and routes tier_1/tier_2 → fault families (the prior).
+C0088,docs/HLD_SymptomLab.md,74,191bbe3fd9,NON_DOMAIN,## 3. Internal Flow (validate)
+C0089,docs/HLD_SymptomLab.md,79,3642da68cb,,"self._allowed = {(t1, t2) for t1, [t2...] in doc[""combinations""]}"
+C0090,docs/HLD_SymptomLab.md,80,e2eadf5eb1,,assert len(self._allowed) == 21  else ValueError   # hard invariant
+C0091,docs/HLD_SymptomLab.md,82,8a3c66aabc,,"validate(tier_1, tier_2, occurs_during, engine_state, load_state, free_text_notes=None):"
+C0092,docs/HLD_SymptomLab.md,83,76012fc27b,,"if (tier_1, tier_2) not in self._allowed:"
+C0093,docs/HLD_SymptomLab.md,84,691faee806,,list valid tier_2 for tier_1 (or valid tier_1 values) → SymptomValidationError
+C0094,docs/HLD_SymptomLab.md,88,ce46ef4819,,"return SymptomDNA(tier_1, tier_2, EnvironmentalConditions(occ, eng, load), free_text_notes)"
+C0095,docs/HLD_SymptomLab.md,91,5997899c79,,The 21-pair invariant is enforced at **construction**: a catalog of any other size fails
+C0096,docs/HLD_SymptomLab.md,96,047b4c6103,NON_DOMAIN,## 4. The Catalog (`data/allowed_combinations.yaml`)
+C0097,docs/HLD_SymptomLab.md,98,ee7fd78dd3,,The catalog is the curated symptom vocabulary: 7 `tier_1` categories × 3 `tier_2`
+C0098,docs/HLD_SymptomLab.md,99,8aee9e0f88,,"sub-filters = 21 pairs. It is **data, not code** — tier strings are open vocabulary"
+C0099,docs/HLD_SymptomLab.md,102,bc86161e01,NON_DOMAIN,`§4.2` declares these strings the enum source.
+C0100,docs/HLD_SymptomLab.md,104,d6aabdee59,,"Shipped (revised, T-DNA-1 / reconciled T-DNA-8) 7 × 3 catalog:"
+C0101,docs/HLD_SymptomLab.md,106,9c0f309719,,| tier_1 | tier_2 (3 each) |
+C0102,docs/HLD_SymptomLab.md,116,d82275e954,,The rework removed tier_2 values that duplicated the `occurs_during` axis
+C0103,docs/HLD_SymptomLab.md,121,94a71cc6e0,,"> **Live-file note:** the shipped file matches this table exactly — 21 pairs, with"
+C0104,docs/HLD_SymptomLab.md,123,e440dd7a15,,> by T-DNA-8). The validator's `len == 21` invariant passes at construction.
+C0105,docs/HLD_SymptomLab.md,127,1ef3bca419,NON_DOMAIN,## 5. Environmental Context
+C0106,docs/HLD_SymptomLab.md,140,ab219c2786,NON_DOMAIN,"The third axis, `load_state` (mechanical load), is **shipped** (T-DNA-2); it separates"
+C0107,docs/HLD_SymptomLab.md,142,ca5f3893c1,,context-modifier prior with a 65% trust ceiling (forward-registered as COMLab-B).
+C0108,docs/HLD_SymptomLab.md,146,7218aaae19,NON_DOMAIN,## 6. Downstream Integration Points (consumers)
+C0109,docs/HLD_SymptomLab.md,150,964df72165,,| `tier_1_primary_symptom` / `tier_2_subfield_filter` | COMLab `fault_atlas_router` symptom→family prior | proposal COMLab-A (T-DNA-1) |
+C0110,docs/HLD_SymptomLab.md,152,4840a3a5de,,| `environmental_conditions.load_state` | COMLab context-modifier prior + 65% trust ceiling | shipped (T-DNA-2); consumer forward-registered COMLab-B / `T-COMV2-CTXMOD-1` (Stage 4) |
+C0111,docs/HLD_SymptomLab.md,161,1400808f0e,NON_DOMAIN,## 7. Non-Functional Requirements
+C0112,docs/HLD_SymptomLab.md,165,2768b33a25,,"| Catalog size | exactly 21 `(tier_1, tier_2)` pairs (enforced at construction) |"
+C0113,docs/HLD_SymptomLab.md,166,635b26000d,,| Routing fields on `SymptomDNA` | 0 (routing is COMLab's) |
+C0114,docs/HLD_SymptomLab.md,167,10e527bf71,,| Import isolation | 0 cross-lab Python imports (one-way: `dnalab → symptomlab`) |
+C0115,docs/HLD_SymptomLab.md,173,8e59eede47,NON_DOMAIN,## 8. Error Behaviour
+C0116,docs/HLD_SymptomLab.md,177,19d419d70b,,| Catalog `len != 21` at load | `ValueError` (construction fails) |
+C0117,docs/HLD_SymptomLab.md,178,054eab2a88,,"| `(tier_1, tier_2)` not in catalog | `SymptomValidationError` listing valid options |"
+C0118,docs/HLD_SymptomLab.md,185,ee2433d722,NON_DOMAIN,## 9. Known Gaps / Accepted Behaviour
+C0119,docs/HLD_SymptomLab.md,189,280be43d48,,"| `from_json` scope | `SymptomDNA.from_json()` validates enum membership + presence only, **not** the 21-pair invariant — callers building from user input must use `resolve()` | Accepted (documented) |"
+C0120,docs/HLD_SymptomLab.md,191,0ebdf4db01,,"| `oil_consumption` symptom | Owner-requested 7th-symptom candidate, mapping to worn rings / valve-stem seals / turbo seal / PCV. Needs a catalog-cap disposition (new tier_1 → raise invariant to 21, vs new tier_2) and a named COMLab-A consumer extension. | In the catalog — 7th tier_1 (ADR-0008, 21 pairs) |"
+C0121,docs/LLD_SymptomLab.md,25,a635d40988,NON_DOMAIN,# LLD — SymptomLab (v2)
+C0122,docs/LLD_SymptomLab.md,27,528bb16488,NON_DOMAIN,**PRD Baseline:** PRD_SymptomLab v2.0
+C0123,docs/LLD_SymptomLab.md,28,bcbdee5a05,NON_DOMAIN,**HLD / DLD Reference:** HLD_SymptomLab v2.1 / DLD_SymptomLab v2.1
+C0124,docs/LLD_SymptomLab.md,29,89ed16507c,,**Version:** 2.1
+C0125,docs/LLD_SymptomLab.md,30,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0126,docs/LLD_SymptomLab.md,37,58d062dad5,,## 1. The 21-Pair Invariant (`validator.py`)
+C0127,docs/LLD_SymptomLab.md,40,8bf32c3fb4,,if len(self._allowed) != 21:                # source: SEMANTIC_CONTRACT.md §4.2
+C0128,docs/LLD_SymptomLab.md,42,8630852e39,,"f""allowed_combinations.yaml must define exactly 21 pairs, got {len(...)}"""
+C0129,docs/LLD_SymptomLab.md,46,e929e68f93,,"`21 = 7 tier_1 × 3 tier_2`. The invariant is checked at **construction**, so a malformed"
+C0130,docs/LLD_SymptomLab.md,52,2c643ce10b,NON_DOMAIN,## 2. Pair-Set Construction (`validator.py`)
+C0131,docs/LLD_SymptomLab.md,56,96fef2ea55,,"(tier_1, tier_2)"
+C0132,docs/LLD_SymptomLab.md,57,896b356c2b,,"for tier_1, tier_2_list in doc[""combinations""].items()"
+C0133,docs/LLD_SymptomLab.md,58,f3ed4c8037,,for tier_2 in tier_2_list
+C0134,docs/LLD_SymptomLab.md,62,14ce5ca9c6,,"A `set` of `(str, str)` tuples — membership test is O(1). Order in the YAML is"
+C0135,docs/LLD_SymptomLab.md,63,b136faf04b,,irrelevant; duplicates would silently collapse (and then fail the `== 21` count).
+C0136,docs/LLD_SymptomLab.md,67,8b6ec7895a,NON_DOMAIN,## 3. Environmental Enum Coercion (`validator.py`)
+C0137,docs/LLD_SymptomLab.md,83,4c89c29fb8,NON_DOMAIN,## 4. Error-Message Construction (`validator.py`)
+C0138,docs/LLD_SymptomLab.md,85,e114e38ee5,,"When `(tier_1, tier_2)` is rejected, the message is built to be actionable:"
+C0139,docs/LLD_SymptomLab.md,88,94d0977981,,"valid_tier_2s = sorted(t2 for (t1, t2) in self._allowed if t1 == tier_1)"
+C0140,docs/LLD_SymptomLab.md,89,48f88e0d1d,,if valid_tier_2s:
+C0141,docs/LLD_SymptomLab.md,90,0efb5196e0,,"msg = f""Unknown (tier_1={tier_1!r}, tier_2={tier_2!r}). Valid tier_2 for {tier_1!r}: {valid_tier_2s}"""
+C0142,docs/LLD_SymptomLab.md,92,8fea7d6a09,,"tier_1s = sorted({t1 for (t1, _) in self._allowed})"
+C0143,docs/LLD_SymptomLab.md,93,f93031bae7,,"msg = f""Unknown tier_1={tier_1!r}. Valid tier_1 values: {tier_1s}"""
+C0144,docs/LLD_SymptomLab.md,101,4f4334d79a,NON_DOMAIN,## 5. Serialization (`models.py`)
+C0145,docs/LLD_SymptomLab.md,107,026809360d,,"""tier_1_primary_symptom"": ...,"
+C0146,docs/LLD_SymptomLab.md,108,f1e1454633,,"""tier_2_subfield_filter"": ...,"
+C0147,docs/LLD_SymptomLab.md,123,5954dc7229,NON_DOMAIN,## 6. Catalog Literals (`data/allowed_combinations.yaml`)
+C0148,docs/LLD_SymptomLab.md,125,d1bb9d3163,,"The 21 catalog pairs (7 tier_1 and 21 tier_2 strings) — these are the only ""literals"" that matter, and they are data:"
+C0149,docs/LLD_SymptomLab.md,128,92a4fe5943,,"tier_1 (7):  vehicle_starting_issues, rough_idle_shudder, lack_of_power_hesitation,"
+C0150,docs/LLD_SymptomLab.md,131,4496d81634,,"tier_2 (3 each): see HLD §4; oil_consumption = blue_smoke_on_cold_start_clears,"
+C0151,docs/LLD_SymptomLab.md,135,c48f596fe6,,> **Live-file state:** `visible_exhaust_smoke` ships with 3 entries
+C0152,docs/LLD_SymptomLab.md,136,5a39434382,,"> (`black_smoke`, `blue_oily_smell`, `white_sweet_smell`) — the catalog totals 21 pairs, satisfying §1"
+C0153,docs/LLD_SymptomLab.md,137,39199bc50e,NON_DOMAIN,> (reconciled by T-DNA-8).
+C0154,docs/LLD_SymptomLab.md,141,3a1cf9622a,NON_DOMAIN,## 7. Forbidden Patterns (SymptomLab-specific)
+C0155,docs/LLD_SymptomLab.md,147,4ec71460d1,NON_DOMAIN,"| Routing fields (`suppress_modes`, `target_backend_equation`, prior numbers) on `SymptomDNA` | routing is COMLab-owned (contract §4.2) |"
+C0156,docs/LLD_SymptomLab.md,148,3db3e37a87,,| A catalog of any size other than 21 | construction-time `ValueError` invariant |
+C0157,docs/DLD_SymptomLab.md,25,ad110bdb76,NON_DOMAIN,# DLD — SymptomLab (v2)
+C0158,docs/DLD_SymptomLab.md,27,528bb16488,NON_DOMAIN,**PRD Baseline:** PRD_SymptomLab v2.0
+C0159,docs/DLD_SymptomLab.md,28,4778c1d6b1,NON_DOMAIN,**HLD Reference:** HLD_SymptomLab v2.1
+C0160,docs/DLD_SymptomLab.md,29,89ed16507c,,**Version:** 2.1
+C0161,docs/DLD_SymptomLab.md,30,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0162,docs/DLD_SymptomLab.md,32,eb0b030fc5,,"> Grounded in the live `symptomlab/` package as of 2026-06-12 — 21-pair catalog,"
+C0163,docs/DLD_SymptomLab.md,37,32bbaa8860,NON_DOMAIN,## 1. Module Map
+C0164,docs/DLD_SymptomLab.md,43,def3598b0d,,"├── validator.py       ← SymptomValidator (loads catalog, enforces 21-pair invariant, validate())"
+C0165,docs/DLD_SymptomLab.md,45,7cda5adc84,,"└── allowed_combinations.yaml  ← the 21-pair curated catalog (data, not code)"
+C0166,docs/DLD_SymptomLab.md,52,c910e3b2f3,,## 2. `models.py` — Enums (3 StrEnums)
+C0167,docs/DLD_SymptomLab.md,55,39c2b575de,NON_DOMAIN,**not** an enum — see §4.
+C0168,docs/DLD_SymptomLab.md,63,30fedf9b29,NON_DOMAIN,> Note the `WONT_START` member's wire value is the literal `will_not_start` (T-DNA-10
+C0169,docs/DLD_SymptomLab.md,64,8bac11e3b4,,> renamed it from the legacy `won_not_start`; the umbrella `schema_version` moved 1.1→1.2).
+C0170,docs/DLD_SymptomLab.md,68,3599468b2b,NON_DOMAIN,## 3. `models.py` — Dataclasses
+C0171,docs/DLD_SymptomLab.md,81,bb506322d2,,### `SymptomDNA` (frozen) — the 4-field Part B payload (contract §4.2)
+C0172,docs/DLD_SymptomLab.md,85,917aa4bb6e,,| 1 | `tier_1_primary_symptom` | `str` | — (required) |
+C0173,docs/DLD_SymptomLab.md,86,4b589838fc,,| 2 | `tier_2_subfield_filter` | `str` | — (required) |
+C0174,docs/DLD_SymptomLab.md,87,08eb508fd7,,| 3 | `environmental_conditions` | `EnvironmentalConditions` | — (required) |
+C0175,docs/DLD_SymptomLab.md,88,088926747c,,| 4 | `free_text_notes` | `str \| None` | `None` |
+C0176,docs/DLD_SymptomLab.md,98,6eadd9458d,,- Does **not** check the 21-pair catalog invariant — that is `SymptomValidator.validate()`
+C0177,docs/DLD_SymptomLab.md,104,0493815277,,"`tier_1` / `tier_2` are `str`, **not** `StrEnum`, by deliberate design: they are open"
+C0178,docs/DLD_SymptomLab.md,110,74ad99f7ef,NON_DOMAIN,## 4. `validator.py` — `SymptomValidator`
+C0179,docs/DLD_SymptomLab.md,116,96fef2ea55,,"(tier_1, tier_2)"
+C0180,docs/DLD_SymptomLab.md,117,896b356c2b,,"for tier_1, tier_2_list in doc[""combinations""].items()"
+C0181,docs/DLD_SymptomLab.md,118,f3ed4c8037,,for tier_2 in tier_2_list
+C0182,docs/DLD_SymptomLab.md,120,2a8458e39c,,if len(self._allowed) != 21:                # SEMANTIC_CONTRACT §4.2 hard invariant
+C0183,docs/DLD_SymptomLab.md,121,7ef81104f9,,"raise ValueError(""must define exactly 21 pairs, got N"")"
+C0184,docs/DLD_SymptomLab.md,124,ed16fe8a24,,"**`validate(tier_1, tier_2, occurs_during, engine_state, load_state, free_text_notes=None) →"
+C0185,docs/DLD_SymptomLab.md,127,91d56c34a7,,0. If `tier_1` or `tier_2` is not a `str` → `SymptomValidationError`.
+C0186,docs/DLD_SymptomLab.md,128,28886aa80a,,"1. If `(tier_1, tier_2)` not allowed → `SymptomValidationError`. The message lists the"
+C0187,docs/DLD_SymptomLab.md,129,1018d93224,,"valid `tier_2` values for that `tier_1` when the `tier_1` is known, otherwise lists"
+C0188,docs/DLD_SymptomLab.md,130,68f20354fa,,"the valid `tier_1` values — an actionable error, not a bare rejection."
+C0189,docs/DLD_SymptomLab.md,131,b42bda2187,NON_DOMAIN,2. `OccursDuring(occurs_during)` / `EngineState(engine_state)` / `LoadState(load_state)`;
+C0190,docs/DLD_SymptomLab.md,133,deeda78aad,,"3. Returns `SymptomDNA(tier_1, tier_2, EnvironmentalConditions(occ, eng, load), free_text_notes)`."
+C0191,docs/DLD_SymptomLab.md,137,7c29461c98,NON_DOMAIN,## 5. `__init__.py` — public surface
+C0192,docs/DLD_SymptomLab.md,140,bddecddf64,,"resolve(tier_1, tier_2, *, occurs_during, engine_state, load_state,"
+C0193,docs/DLD_SymptomLab.md,152,53a7022cb5,NON_DOMAIN,## 6. `data/allowed_combinations.yaml`
+C0194,docs/DLD_SymptomLab.md,154,792491be5c,,"Structure: `combinations: {tier_1: [tier_2, ...]}`. Source: `VehicleDNA.md` triage"
+C0195,docs/DLD_SymptomLab.md,155,56757243b8,NON_DOMAIN,diagram; contract §4.2. Routing is **not** here (it lives in COMLab per
+C0196,docs/DLD_SymptomLab.md,156,383817e67d,NON_DOMAIN,`DNALab_TO_COMLab_FLOW.md §4`).
+C0197,docs/DLD_SymptomLab.md,158,c32c53c28f,,"Revised catalog = 21 pairs (HLD §4), shipped. **Live state:** 21 pairs —"
+C0198,docs/DLD_SymptomLab.md,160,81c6de07a9,NON_DOMAIN,"T-DNA-8: `white_sweet_smell` added, legacy `blue_oily` renamed to `blue_oily_smell`). The"
+C0199,docs/DLD_SymptomLab.md,161,620ccb4304,,construction-time `len == 21` invariant passes.
+C0200,docs/DLD_SymptomLab.md,165,8a86d1b92d,NON_DOMAIN,## 7. Error Types
+C0201,docs/DLD_SymptomLab.md,170,6e9ade48af,,| `ValueError` | — | catalog `len != 21` at construction (invariant breach) |
+C0202,docs/DLD_SymptomLab.md,174,3d7df1bfb0,NON_DOMAIN,## 8. Test Coverage (current)
+C0203,docs/DLD_SymptomLab.md,184,0ab6c26484,,> `graph/v1_baseline` vs `graph/v2_current` are frozen verified artefacts — no code
+C0204,docs/BDD_SymptomLab.md,1,5e57fa2f79,NON_DOMAIN,# BDD — SymptomLab (v2)
+C0205,docs/BDD_SymptomLab.md,4,be48c6d4be,NON_DOMAIN,**Reference:** HLD_SymptomLab v2.1 / DLD_SymptomLab v2.1 / LLD_SymptomLab v2.1
+C0206,docs/BDD_SymptomLab.md,5,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0207,docs/BDD_SymptomLab.md,11,e2497ded79,,Ubiquitous language: *resolve* = run `symptomlab.resolve()`; *catalog* = the 21-pair
+C0208,docs/BDD_SymptomLab.md,20,c28b1c4e65,,Feature: A legal triage selection resolves to a 4-field SymptomDNA
+C0209,docs/BDD_SymptomLab.md,23,0b483fa14c,,Given tier_1 = rough_idle_shudder and tier_2 = surging_hunting_idle
+C0210,docs/BDD_SymptomLab.md,41,bd0b899442,,Scenario: An unknown tier_2 lists the valid sub-filters
+C0211,docs/BDD_SymptomLab.md,42,63afc4ba99,,Given tier_1 = visible_exhaust_smoke and tier_2 = green_smoke
+C0212,docs/BDD_SymptomLab.md,45,1629c15ac8,,And the message lists the valid tier_2 values for visible_exhaust_smoke
+C0213,docs/BDD_SymptomLab.md,47,0e1d8b9975,,Scenario: An unknown tier_1 lists the valid categories
+C0214,docs/BDD_SymptomLab.md,48,3b402fc89e,,Given tier_1 = nonexistent_symptom and tier_2 = anything
+C0215,docs/BDD_SymptomLab.md,51,9cd446f8b7,,And the message lists the seven valid tier_1 values
+C0216,docs/BDD_SymptomLab.md,80,9196d2cd53,,## Feature: The 21-pair invariant
+C0217,docs/BDD_SymptomLab.md,83,214779f8a5,,Feature: The catalog must define exactly 21 pairs
+C0218,docs/BDD_SymptomLab.md,86,38a5014d25,,Given an allowed_combinations.yaml that does not define exactly 21 pairs
+C0219,docs/BDD_SymptomLab.md,90,8acbb314b3,,Scenario: The shipped catalog is the curated 7x3 set
+C0220,docs/BDD_SymptomLab.md,93,fce4f0c8ce,,"Then it loads exactly 21 (tier_1, tier_2) pairs"
+C0221,docs/BDD_SymptomLab.md,97,1d0f84f7af,,"> **Live state:** the shipped `allowed_combinations.yaml` defines exactly **21** pairs,"
+C0222,docs/BDD_SymptomLab.md,99,64af096ec9,NON_DOMAIN,> (reconciled by T-DNA-8). Both scenarios above pass against the live file.
+C0223,docs/BDD_SymptomLab.md,114,053c237c26,,Given a JSON payload without tier_2_subfield_filter
+C0224,docs/BDD_SymptomLab.md,124,1c6bc8e402,,"Given a JSON payload whose (tier_1, tier_2) is not a catalog pair but is structurally valid"
+C0225,docs/BDD_SymptomLab.md,158,c661d3610b,,| 21-pair invariant / drift | `test_drift_guard.py` |
+C0226,docs/ADR_SymptomLab.md,1,aa6259f4d6,NON_DOMAIN,# Architecture Decision Records — SymptomLab (v2)
+C0227,docs/ADR_SymptomLab.md,5,0c992c6c2a,NON_DOMAIN,**Date compiled:** 2026-06-11; refreshed 2026-06-12 — back-filled from the sibling-split
+C0228,docs/ADR_SymptomLab.md,6,71555237bc,NON_DOMAIN,"rework (T-RM-2-DNA) and the revised-catalog tasks (T-DNA-1 / reconciled T-DNA-8), with the"
+C0229,docs/ADR_SymptomLab.md,7,17361acf06,NON_DOMAIN,`load_state` axis (T-DNA-2) and `will_not_start` rename (T-DNA-10) landed.
+C0230,docs/ADR_SymptomLab.md,14,fa1b8f6ea2,NON_DOMAIN,"| ADR-0001 | SymptomLab produces a prior input, never a routing verdict | Accepted |"
+C0231,docs/ADR_SymptomLab.md,15,9b41eef14f,NON_DOMAIN,"| ADR-0002 | Tier vocabulary is open (YAML-validated), not a hard-coded enum | Accepted |"
+C0232,docs/ADR_SymptomLab.md,16,58e0d8117e,,| ADR-0003 | Enforce exactly 18 catalog pairs at construction | Superseded by ADR-0008 |
+C0233,docs/ADR_SymptomLab.md,17,95b37323fb,NON_DOMAIN,| ADR-0004 | Environmental axes are typed enums; tiers are not | Accepted |
+C0234,docs/ADR_SymptomLab.md,18,536ff961ee,NON_DOMAIN,| ADR-0005 | SymptomLab is a sibling module with no cross-lab imports | Accepted |
+C0235,docs/ADR_SymptomLab.md,19,564a10f2b8,NON_DOMAIN,| ADR-0006 | `from_json` validates structure only; `resolve()` owns the catalog invariant | Accepted |
+C0236,docs/ADR_SymptomLab.md,20,2f1f07b672,NON_DOMAIN,| ADR-0007 | Rework the catalog to remove overlap with the environmental axes | Accepted |
+C0237,docs/ADR_SymptomLab.md,21,044e572ae7,,| ADR-0008 | The catalog is 21 pairs (7 tier_1 × 3 tier_2) | Accepted |
+C0238,docs/ADR_SymptomLab.md,25,09cd7dcee8,NON_DOMAIN,"## ADR-0001: SymptomLab produces a prior input, never a routing verdict"
+C0239,docs/ADR_SymptomLab.md,27,abbe92676e,NON_DOMAIN,**Status:** Accepted (architecture constraint; `DNALab_TO_COMLab_FLOW.md §4`)
+C0240,docs/ADR_SymptomLab.md,32,c0e4179774,,fallible (research bounds the misleading-report rate near 35%). If SymptomLab emitted
+C0241,docs/ADR_SymptomLab.md,38,1bcfc0ddcb,NON_DOMAIN,`SymptomDNA` carries **only** the four contract §4.2 fields and **no** routing. All
+C0242,docs/ADR_SymptomLab.md,40,5751a83100,,"COMLab, where the signal is applied as a **prior** under a trust ceiling (COMLab-B, 65%)."
+C0243,docs/ADR_SymptomLab.md,52,c59fd2ece8,NON_DOMAIN,1. **Emit routing/suppression hints with the symptom.** Rejected: couples the lab to
+C0244,docs/ADR_SymptomLab.md,54,85930b968a,NON_DOMAIN,2. **Emit a tentative fault verdict.** Rejected: that is COMLab's verdict surface.
+C0245,docs/ADR_SymptomLab.md,58,05701c8315,NON_DOMAIN,"## ADR-0002: Tier vocabulary is open (YAML-validated), not a hard-coded enum"
+C0246,docs/ADR_SymptomLab.md,60,59830b0b80,NON_DOMAIN,"**Status:** Accepted (sibling split, T-RM-2-DNA)"
+C0247,docs/ADR_SymptomLab.md,69,6135167f41,,"`tier_1_primary_symptom` and `tier_2_subfield_filter` are typed `str`, validated at"
+C0248,docs/ADR_SymptomLab.md,72,07187128d9,,"`SymptomValidator.__init__` (ADR-0008 fixes the catalog at 21 pairs; T-AUD-12). The two **environmental** axes, being a small closed set,"
+C0249,docs/ADR_SymptomLab.md,73,ee03620d63,NON_DOMAIN,remain typed enums (ADR-0004).
+C0250,docs/ADR_SymptomLab.md,84,c96f1ba9ab,NON_DOMAIN,1. **`StrEnum` tiers.** Rejected: turns every vocabulary change into a code change.
+C0251,docs/ADR_SymptomLab.md,85,099884e10a,NON_DOMAIN,"2. **No validation (free strings).** Rejected: COMLab's routing map needs a fixed,"
+C0252,docs/ADR_SymptomLab.md,90,486a668f7b,,## ADR-0003: Enforce exactly 18 catalog pairs at construction
+C0253,docs/ADR_SymptomLab.md,92,7fb923fa8d,NON_DOMAIN,**Status:** Accepted (contract §4.2)
+C0254,docs/ADR_SymptomLab.md,96,952c7ed5a5,,"COMLab's symptom→family routing map is keyed by `(tier_1, tier_2)`. If the catalog could"
+C0255,docs/ADR_SymptomLab.md,102,1f31475083,,`SymptomValidator.__init__` raises `ValueError` unless the catalog defines **exactly 18**
+C0256,docs/ADR_SymptomLab.md,103,f2d23f0d80,,"pairs (6 × 3). The check runs at construction, before any triage is validated."
+C0257,docs/ADR_SymptomLab.md,107,db3a7ac2a2,,"- **Positive:** the routing surface is a fixed, fully-tested 18-key set; accidental"
+C0258,docs/ADR_SymptomLab.md,110,4deb3b13d2,,mid-pack when the live file briefly sat at 17 pairs; T-DNA-8 reconciled it to 18 and the
+C0259,docs/ADR_SymptomLab.md,116,ec76191a29,NON_DOMAIN,"1. **Accept any catalog size.** Rejected: unbounded, untestable routing surface."
+C0260,docs/ADR_SymptomLab.md,117,c6df28ad91,NON_DOMAIN,2. **Warn instead of raise.** Rejected: a wrong-size catalog would reach production.
+C0261,docs/ADR_SymptomLab.md,121,819b4723a8,NON_DOMAIN,## ADR-0004: Environmental axes are typed enums; tiers are not
+C0262,docs/ADR_SymptomLab.md,123,c6546f7d27,NON_DOMAIN,**Status:** Accepted (contract §4.2 / §8)
+C0263,docs/ADR_SymptomLab.md,129,b3378e574e,NON_DOMAIN,is open and growing (ADR-0002).
+C0264,docs/ADR_SymptomLab.md,145,c76224e206,NON_DOMAIN,"1. **All strings, all YAML-validated.** Rejected: loses compile-time/type clarity for a"
+C0265,docs/ADR_SymptomLab.md,147,60c83a98a4,NON_DOMAIN,2. **All enums.** Rejected: re-couples the open tier vocabulary to code.
+C0266,docs/ADR_SymptomLab.md,151,b17cef5522,NON_DOMAIN,## ADR-0005: SymptomLab is a sibling module with no cross-lab imports
+C0267,docs/ADR_SymptomLab.md,153,69fc75f3e0,NON_DOMAIN,**Status:** Accepted (2026-06-06 — T-RM-2-DNA)
+C0268,docs/ADR_SymptomLab.md,157,4881b63d39,NON_DOMAIN,"In v1, SymptomLab lived inside `DNALab/SymptomLab/`. The v2 DNA family is three"
+C0269,docs/ADR_SymptomLab.md,174,1da8b3b2a7,NON_DOMAIN,"1. **Keep it nested in DNALab.** Rejected: couples versioning, blurs the boundary."
+C0270,docs/ADR_SymptomLab.md,175,9b18490c2b,NON_DOMAIN,2. **Import COMLab's mirror type.** Rejected: violates isolation.
+C0271,docs/ADR_SymptomLab.md,179,65afc4bc58,NON_DOMAIN,## ADR-0006: `from_json` validates structure only; `resolve()` owns the catalog invariant
+C0272,docs/ADR_SymptomLab.md,192,82ed562bd7,,The 21-pair catalog invariant (ADR-0008) is enforced by `SymptomValidator.validate()` / `resolve()`.
+C0273,docs/ADR_SymptomLab.md,205,023690c8c2,NON_DOMAIN,1. **Run the catalog check in `from_json` too.** Rejected: couples the model to the YAML
+C0274,docs/ADR_SymptomLab.md,207,decc283cc2,NON_DOMAIN,2. **Drop `from_json` validation entirely.** Rejected: structural/enum errors must still
+C0275,docs/ADR_SymptomLab.md,212,f6d8c0391e,NON_DOMAIN,## ADR-0007: Rework the catalog to remove overlap with the environmental axes
+C0276,docs/ADR_SymptomLab.md,214,ea09216823,NON_DOMAIN,**Status:** Accepted (T-DNA-1 — research-revised catalog)
+C0277,docs/ADR_SymptomLab.md,218,fb186c2315,,The legacy 18-pair catalog had tier_2 values that duplicated other axes:
+C0278,docs/ADR_SymptomLab.md,220,5ba1f1ef2e,NON_DOMAIN,"/ `right_after_fillup` duplicated the load axis (now shipped as `load_state`, T-DNA-2)."
+C0279,docs/ADR_SymptomLab.md,225,252bc07ab4,,Replace the overlapping tier_2 values with discriminating ones and fill gaps (surging
+C0280,docs/ADR_SymptomLab.md,227,dea46a3f1a,,exactly 18 pairs. Two tier_1 categories were renamed
+C0281,docs/ADR_SymptomLab.md,234,550a3781a2,,- **Positive:** each tier_2 carries independent signal; the environmental axes own the
+C0282,docs/ADR_SymptomLab.md,237,ced774a408,,catalog edit was completed by T-DNA-8 (now 18/18); the invariant passes.
+C0283,docs/ADR_SymptomLab.md,241,37aaa65c1e,NON_DOMAIN,1. **Keep the legacy catalog.** Rejected: dimensional overlap corrupts the prior.
+C0284,docs/ADR_SymptomLab.md,242,f27ba2c4fe,,2. **Expand beyond 18 pairs.** Rejected: breaks the fixed-surface invariant (ADR-0003).
+C0285,docs/ADR_SymptomLab.md,246,8b41ec7b05,,## ADR-0008: The catalog is 21 pairs (7 tier_1 × 3 tier_2)
+C0286,docs/ADR_SymptomLab.md,248,968aa3eb82,NON_DOMAIN,**Status:** Accepted (supersedes ADR-0003)
+C0287,docs/ADR_SymptomLab.md,252,44c3dfb0ab,,"The live oil-consumption build added a seventh `tier_1` category, `oil_consumption`, with"
+C0288,docs/ADR_SymptomLab.md,253,31b448695e,,three `tier_2` sub-filters (`wiki/04_catalog_changelog.md` §4.4). That took the catalog
+C0289,docs/ADR_SymptomLab.md,254,ccb4dfaf4f,,from six categories (18 pairs) to seven (21 pairs). `allowed_combinations.yaml` and the
+C0290,docs/ADR_SymptomLab.md,255,1b9deda2f3,,validator's construction check already enforce 21; ADR-0003 still recorded 18.
+C0291,docs/ADR_SymptomLab.md,259,4e627a09e4,,`SymptomValidator.__init__` raises `ValueError` unless the catalog defines **exactly 21**
+C0292,docs/ADR_SymptomLab.md,260,f8e8204d9c,,"`(tier_1, tier_2)` pairs (7 × 3). The check runs at construction, before any triage is"
+C0293,docs/ADR_SymptomLab.md,262,1ddef35ed4,NON_DOMAIN,unchanged from ADR-0003.
+C0294,docs/ADR_SymptomLab.md,266,8b45828b78,,"- **Positive:** the routing surface stays a fixed, fully-tested key set, now 21 keys."
+C0295,docs/ADR_SymptomLab.md,268,a8f5e07cac,,"- ADR-0003's size (18 pairs, 6 × 3) no longer holds. ADR-0007's alternative 2 (""expand beyond 18"
+C0296,docs/ADR_SymptomLab.md,274,b1be85fd15,NON_DOMAIN,1. **Edit ADR-0003 in place.** Rejected: an accepted ADR is immutable.
+C0297,docs/ADR_SymptomLab.md,275,f49124f75a,,2. **Keep 18 and hold `oil_consumption` outside the catalog.** Rejected: the shipped
+C0298,docs/ADR_SymptomLab.md,276,39b00a4557,,catalog and the validator already enforce 21.
+C0299,docs/ADR_SymptomLab.md,282,c935a99038,NON_DOMAIN,"- `SEMANTIC_CONTRACT.md §4.2, §8` — `SymptomDNA` schema and environmental vocabulary."
+C0300,docs/ADR_SymptomLab.md,284,701eaaf2fa,NON_DOMAIN,- `DNALab_TO_COMLab_FLOW.md §4` — routing is COMLab-owned.
+C0301,docs/ADR_SymptomLab.md,286,7aa49efc99,,"`load_state` (T-DNA-1, T-DNA-2) and the 65% trust ceiling."
+C0302,docs/SYMPTOM_VOCABULARY.md,20,e5473825cc,NON_DOMAIN,# SYMPTOM_VOCABULARY — SymptomLab (v2)
+C0303,docs/SYMPTOM_VOCABULARY.md,22,1d123c80ef,NON_DOMAIN,**Date:** 2026-06-12
+C0304,docs/SYMPTOM_VOCABULARY.md,23,0e26a78a5c,NON_DOMAIN,"**Source of truth:** `SEMANTIC_CONTRACT.md §4.2, §8`; `VehicleDNA.md` triage diagram."
+C0305,docs/SYMPTOM_VOCABULARY.md,32,f57588556f,,"## 1. Tier vocabulary — the 21-pair catalog (open, YAML-validated)"
+C0306,docs/SYMPTOM_VOCABULARY.md,34,2573b12efe,,Curated in `data/allowed_combinations.yaml`. 7 `tier_1` × 3 `tier_2` = 21 pairs. These
+C0307,docs/SYMPTOM_VOCABULARY.md,37,48c817f965,,| `tier_1` (primary symptom) | `tier_2` (sub-filter) |
+C0308,docs/SYMPTOM_VOCABULARY.md,47,5a17d8308b,,> **Live-file state (T-DNA-1 / T-DNA-8):** the shipped catalog matches this table — 21
+C0309,docs/SYMPTOM_VOCABULARY.md,49,2fa9833f26,NON_DOMAIN,> T-DNA-8 added `white_sweet_smell` and renamed the legacy `blue_oily` to
+C0310,docs/SYMPTOM_VOCABULARY.md,50,cbac9aadc5,,> `blue_oily_smell`. The 21-pair invariant passes.
+C0311,docs/SYMPTOM_VOCABULARY.md,52,db69464ea0,,### Renamed `tier_1` categories (T-DNA-1)
+C0312,docs/SYMPTOM_VOCABULARY.md,58,7e84228d44,,### Dropped legacy `tier_2` values (dimensional overlap)
+C0313,docs/SYMPTOM_VOCABULARY.md,65,43aff704d8,NON_DOMAIN,## 2. Environmental vocabulary — closed `StrEnum`s
+C0314,docs/SYMPTOM_VOCABULARY.md,82,afaf9867e3,NON_DOMAIN,> T-DNA-10 renamed the `WONT_START` wire value from the legacy `won_not_start` to
+C0315,docs/SYMPTOM_VOCABULARY.md,83,eda54228da,,"> `will_not_start` (both ends), bumping the umbrella `schema_version` 1.1→1.2."
+C0316,docs/SYMPTOM_VOCABULARY.md,85,aac03ff356,NON_DOMAIN,"### `LoadState` — third axis (`models.py`, shipped T-DNA-2)"
+C0317,docs/SYMPTOM_VOCABULARY.md,93,d409cd285c,,Source SAE J2944. Consumer: COMLab context-modifier prior (forward-registered COMLab-B /
+C0318,docs/SYMPTOM_VOCABULARY.md,94,43f8df38ca,,`T-COMV2-CTXMOD-1`) + the 65% symptom trust-ceiling cap.
+C0319,docs/SYMPTOM_VOCABULARY.md,98,0983879cd8,NON_DOMAIN,"## 3. `SymptomDNA` keys (JSON contract surface, §4.2)"
+C0320,docs/SYMPTOM_VOCABULARY.md,100,e72fb8dec6,,"`tier_1_primary_symptom` (str), `tier_2_subfield_filter` (str),"
+C0321,docs/SYMPTOM_VOCABULARY.md,106,d46e02f660,NON_DOMAIN,## 4. Forbidden / retired tokens
+C0322,docs/SYMPTOM_VOCABULARY.md,110,7b1c1192e9,NON_DOMAIN,"| `suppress_modes`, `prioritize_modes`, `target_backend_equation`, `ui_input_fields` | forbidden on `SymptomDNA` — routing is COMLab-owned (§4.2) |"
+C0323,docs/SYMPTOM_VOCABULARY.md,111,d735a4b629,,| `StrEnum` for `tier_1`/`tier_2` | forbidden — tiers are open YAML-validated `str` (ADR-0002) |
+C0324,docs/SYMPTOM_VOCABULARY.md,112,50d8c77c1e,,| legacy overlapping tier_2 values (§1) | retired by T-DNA-1 |
+C0325,docs/SYMPTOM_VOCABULARY.md,113,18c5ac7568,,| legacy `blue_oily` (tier_2) | retired — renamed to `blue_oily_smell` (T-DNA-8) |
+C0326,docs/SYMPTOM_VOCABULARY.md,114,e29406da41,NON_DOMAIN,| legacy `won_not_start` (engine_state wire value) | retired — renamed to `will_not_start` (T-DNA-10) |
+C0327,docs/SYMPTOM_VOCABULARY.md,116,33dcec1528,,| catalog size ≠ 21 | forbidden — construction-time invariant |
+C0328,docs/SYMPTOM_VOCABULARY.md,120,4728e7201d,NON_DOMAIN,## 5. Proposed Oil-Consumption Symptom Vocabulary (Proposals Registry)
+C0329,docs/SYMPTOM_VOCABULARY.md,122,7c6306332e,,The three oil-burning symptom-triage pairs are part of the live 21-pair catalog. Their routing into fault families is registered as **proposals only** in the proposals registry:
+C0330,docs/SYMPTOM_VOCABULARY.md,124,e57b3014f8,,| Proposed `tier_1` | Proposed `tier_2` | Target Fault / Live Registry Rule ID | Future Consumer |
+C0331,docs/SYMPTOM_VOCABULARY.md,126,4f4bc72ef1,,| `oil_consumption` | `blue_smoke_on_cold_start_clears` | Valve stem seals (`MW-002`) | U-OIL-KG-1 (v2 KG enrichment) |
+C0332,docs/SYMPTOM_VOCABULARY.md,127,fbfbfe0fab,,| `oil_consumption` | `blue_smoke_under_acceleration` | Piston rings (`MW-001`) / Turbo seals (`MW-009`) | T-OIL-R5 (turbo rule) + U-OIL-KG-1 |
+C0333,docs/SYMPTOM_VOCABULARY.md,128,ce57e35fc6,,| `oil_consumption` | `oil_loss_no_visible_smoke` | Stuck-open PCV (`MW-008`) | T-OIL-R4 (PCV rule) + U-OIL-KG-1 |

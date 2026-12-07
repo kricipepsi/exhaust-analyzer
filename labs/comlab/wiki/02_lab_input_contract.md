@@ -39,9 +39,6 @@ implements:
 consumers:
 - 'comlab: labs/comlab/comlab/core/fault_atlas_router.py chemical_state / total_trim_correction_delta
   / confirmed_dtcs routing'
-- 'comlab: labs/comlab/comlab/core/ecu_hardware_checker.py OBD-rail evidence
-  (intake_air_temp_c / coolant_temp_c / throttle_pos_pct / total_trim_correction_delta
-  / per_bank_trim_delta)'
 - 'comlab: labs/comlab/comlab/core/symptom_router.py route_symptom engine_state
   suppression'
 drift_guards:
@@ -92,21 +89,21 @@ after `chemical_state`.
 | Field | Type | Range | Diagnostic meaning |
 |---|---|---|---|
 | `engine_warmed` | bool | — | Stage-A Gate 2 (`→ GATE_ENGINE_WARMED`) |
-| `total_trim_correction_delta` | float % | −200…+200 | shrtft1+longft1; + = ECU adding fuel (lean), − = pulling fuel (rich) |
-| `total_trim_correction_delta_b2` | float % | −200…+200 | bank-2 twin; `_b1`/`_b2` asymmetry → `T-COMV2-BANK-FUSE-1` |
-| `lambda_perception_delta` | float | — | OBD λ-perception vs reality half; → `T-COMV2-ECU-FUSE-1` |
+| `total_trim_correction_delta` | float % | −200…+198.4 (SAE J1979: each trim PID tops out at +99.2 %) | shrtft1+longft1; + = ECU adding fuel (lean), − = pulling fuel (rich) |
+| `total_trim_correction_delta_b2` | float % | −200…+200 | bank-2 twin; `_b1`/`_b2` asymmetry → `T-COMV2-BANK-FUSE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+| `lambda_perception_delta` | float | — | OBD λ-perception vs reality half; → `T-COMV2-ECU-FUSE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
 | `normalized_obd_lambda` | float | 0.7–1.3 | ECU's perceived λ; compare to GAS `lambda_chem` |
-| `ve_pct` / `ve_validity` | float % / Enum | 0–100 | volumetric efficiency + trust flag; → `T-COMV2-VE-GATE-1` |
+| `ve_pct` / `ve_validity` | float % / Enum | 0–200 (boosted engines and steam overshoot read above 100) | volumetric efficiency + trust flag; → `T-COMV2-VE-GATE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
 | `rpm_state_bucket` | Enum: STABILIZED_IDLE / REGULATORY_HIGH_IDLE / STRESS_IDLE / COLD_OPEN_LOOP_INVALID | — | which RPM context the trims apply to; the two-point key |
 | `trim_analytics_gate` | Enum (9 values) | — | whether trim data is reliable (VALID / ENGINE_COLD / OPEN_LOOP / …) |
 | `fuel_system_status` | Enum: CL / OL / OL_DRIVE / OL_FAULT | — | closed/open-loop; → `T-COMV2-FUELSYS-GATE-1` |
-| `o2_failure_mode` | Enum (7 values incl. WIDEBAND_OFFSET_CANDIDATE) | — | O₂ behaviour; → `T-COMV2-O2OFFSET-1` |
+| `o2_failure_mode` | Enum (4 values: NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE) | — | O₂ behaviour; → `T-COMV2-O2OFFSET-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
 | `maf_status` / `map_status` | Enum (4 values) | — | sensor health + calibration flag |
-| `per_bank_trim_delta` | float \| None | — | per-bank asymmetry (None on single-bank) → `T-COMV2-BANK-FUSE-1` |
-| `per_cylinder_misfire_counts` | list[int] | — | misfire localiser → `T-COMV2-MISFIRE-LOC-1` |
-| `w_theo` / `sensor_error_delta` | float | — | MAF linearity → `T-COMV2-MAF-LIN-1` |
-| `ltft_cell_vector` | list[float] | — | load-cell LTFT classification → `T-COMV2-LTFT-CELL-1` |
-| `intake_air_temp_c` / `throttle_pos_pct` / `coolant_temp_c` | float | — | ECU-hardware-lie signature → `T-COMV2-ECU-HW-1` |
+| `per_bank_trim_delta` | float \| None | — | per-bank asymmetry (None on single-bank) → `T-COMV2-BANK-FUSE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+| `per_cylinder_misfire_counts` | list[int] | — | misfire localiser → `T-COMV2-MISFIRE-LOC-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+| `w_theo` / `sensor_error_delta` | float | — | MAF linearity → `T-COMV2-MAF-LIN-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+| `ltft_cell_vector` | list[float] | — | load-cell LTFT classification → `T-COMV2-LTFT-CELL-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+| `intake_air_temp_c` / `throttle_pos_pct` / `coolant_temp_c` | float | — | ECU-hardware-lie signature → `T-COMV2-ECU-HW-1` — `intake_air_temp_c`/`throttle_pos_pct` *removed from COMLab (T-AUD-188)*; `coolant_temp_c` stays (SF-006) |
 | `control_module_voltage_v` | float | — | rail health pre-check → `T-COMV2-VPWR-GATE-1` |
 | `freeze_frame_pids` | optional | — | snapshot at fault moment (single, async) |
 
@@ -124,7 +121,7 @@ adaptation saturated (`ERR-EF-001`); `< −23 %` unmetered-fuel intrusion (`ERR-
 > are the COMLab-local truth for the OBD analytic fields; the OBDLab research chunk is recorded
 > only as **provenance of record**, not a runtime dependency. (Added 2026-06-21.)
 
-### MAF linearity ladder — `w_theo` + `sensor_error_delta` → `T-COMV2-MAF-LIN-1`
+### MAF linearity ladder — `w_theo` + `sensor_error_delta` → `T-COMV2-MAF-LIN-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
 
 `sensor_error_delta` is the two-point non-linearity % deviation vs theoretical airflow `w_theo`
 (`ΔSensor_error = |Sensor_2500 − W_theo_2500| − |Sensor_750 − W_theo_750|`).
@@ -150,7 +147,7 @@ keeps a dirty-but-connected MAF from being mis-routed into. *Provenance:* `obdla
 fault; `> +2.5 V` ⇒ over-charging (feeds the alternator-AC-ripple node, `EP-FA-05`, deferred).
 *Provenance:* `obdlab/research/chunks/ecu-diagnosis/09_control-module-voltage.md`.
 
-### LTFT load-cell distribution — `ltft_cell_vector` → `T-COMV2-LTFT-CELL-1`
+### LTFT load-cell distribution — `ltft_cell_vector` → `T-COMV2-LTFT-CELL-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
 
 The PCM learns a matrix of LTFT cells indexed by load × RPM. The **distribution** of lean
 (`> +5 %`, per §2 authority bands) discriminates cause:
@@ -164,7 +161,7 @@ The finer **idle-only vs part-throttle-only** split needs an OEM cell-index → 
 map (the cell index encodes operating context, OEM-specific — GMH example only), which the emitter
 does not yet supply; it is **deferred**, not inferred. *Provenance:* `obdlab/research/chunks/fuel-trim/13_ltft-load-cell-matrix.md`.
 
-### Misfire localisation — `per_cylinder_misfire_counts` → `T-COMV2-MISFIRE-LOC-1`
+### Misfire localisation — `per_cylinder_misfire_counts` → `T-COMV2-MISFIRE-LOC-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
 
 A misfire pumps fresh O₂ past the upstream sensor → a **false-lean** positive trim, so counts are
 read **together with** `total_trim_correction_delta`:
@@ -177,7 +174,7 @@ read **together with** `total_trim_correction_delta`:
 Per-cylinder counts are portable on CAN (≈2008+); pre-CAN MID/TID are per-OEM, so an absent dict
 is the legacy-inert case. *Provenance:* `obdlab/research/chunks/fuel-trim/17_per-cylinder-misfire-counts.md`.
 
-### ECU-hardware digital-lie signature — `intake_air_temp_c` + `throttle_pos_pct` + `coolant_temp_c` → `T-COMV2-ECU-HW-1`
+### ECU-hardware digital-lie signature — `intake_air_temp_c` + `throttle_pos_pct` + `coolant_temp_c` → `T-COMV2-ECU-HW-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
 
 A failed/stuck ECU or a chewed sensor harness produces a **physically impossible but internally
 coherent** reading — the diagnostic tell is that several independent sensors rail to their floor/ceiling
@@ -269,14 +266,14 @@ and eval discipline.
 ## Graph relations (explicit)
 
 **GasLabPayload / OBDLiveDataPayload / DTCLabPayload / VehicleDNA / SymptomDNA** CONSUMED_BY **COMLab.schemas.ingestion**
-**chemical_state** IS **primary route key** INTO **global_fault_registry.json**
+**chemical_state** IS **primary route key** INTO **registry/rules/*.json** (v2)
 **total_trim_correction_delta** IS **strongest secondary signal**
 **reading_high / high_idle_\*** ENABLE **TEST_TWO_POINT (COMWIKI-11)**
 **CONCEPT_PROVENANCE** ENABLES **GATE_DATA (COMWIKI-12)** · **[PROPOSAL]**
 **chemical_state** CONSUMED-BY **comlab/core/fault_atlas_router.py**
 **total_trim_correction_delta** CONSUMED-BY **comlab/core/fault_atlas_router.py**
 **confirmed_dtcs** CONSUMED-BY **comlab/core/fault_atlas_router.py**
-**vin_dna** CONSUMED-BY **comlab/core/ecu_hardware_checker.py**
+**vin_dna** CONSUMED-BY **comlab/core/ecu_hardware_checker.py** (deleted in T-AUD-188)
 **engine_state** CONSUMED-BY **comlab/core/lab_pipeline_aggregator.py**
 
 ## Core Entities

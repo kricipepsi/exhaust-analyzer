@@ -63,7 +63,7 @@ report** (REWORK_PLAN §2).
 | **M1** | histogram `winner_score − correct_rule_score` over OUTRANKED | whether **any** bounded discriminator (≤0.10) can work; if most gaps > 0.10, **stop weight-tuning** — only re-architecture or new signal helps. **Highest-value single experiment.** |
 | **M2** | count `degradation_mode` (FULL_FUSION vs GAS_DOMINANT) | whether the ceiling is gas-bound (then OBD-side fusion can't move it) |
 | **M3** | count valid payloads silently rejected at Stage-A (O₂ enum gap, DTC hex/decimal regex) | free recall recoverable before any rework |
-| **F1** | consolidate the two registries (REG-V2 shim ↔ `global_fault_registry`) | known **+4 cases → 52.7 %** earned gain; unblocks the harness |
+| **F1** | consolidate the two registries (REG-V2 shim ↔ `global_fault_registry`) | known **+4 cases → 52.7 %** earned gain; unblocks the harness. Done: the v1 registry is deleted (T-AUD-171, ADR-0012) |
 | **F3** | reconcile dual engine-warmed thresholds (70 °C vs 75 °C — `COMWIKI-04`) | removes inconsistent gating |
 
 ### GATE_DATA {#GATE_DATA}

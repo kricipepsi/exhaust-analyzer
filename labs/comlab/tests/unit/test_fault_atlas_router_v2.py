@@ -1,19 +1,6 @@
 """Env-var dispatch tests for ``FaultAtlasRouter`` (REG-V2-INTEGRATE).
 
-These tests verify the feature-flag plumbing — the ``USE_V2_REGISTRY``
-environment variable is read **once at router instantiation** and only the
-literal string ``"1"`` activates the v2 delegate. Anything else
-(``"0"``, ``""``, ``"true"``, ``"yes"``, unset) keeps the v1 default path
-alive.
-
-The shim itself is unit-tested in
-``registry/tests/test_integration_shim.py``; here we only assert that the
-router *calls* (or does not call) the shim's ``route_case`` based on the
-env var. We patch ``registry.integration_shim.route_case`` (the module
-attribute), not the router — the router's ``route()`` uses a lazy
-``from registry.integration_shim import route_case as _v2_route_case``
-which re-resolves the symbol on each call, so patching the module
-attribute reaches the call.
+These tests verify that ``FaultAtlasRouter.route()`` delegates to the v2 registry shim.
 """
 
 from __future__ import annotations
@@ -21,26 +8,15 @@ from __future__ import annotations
 from typing import Any
 from unittest.mock import patch
 
-from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
-from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.schemas.response import OrchestratorFinalUIOutput
 
 # Reuse the canonical v1 request builders from the sibling unit-test module
 # (same package) rather than duplicating the ~80-line payload here.
-from tests.unit.test_fault_atlas_router import _make_request, _sanitized
 
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-
-
-def _build_router(registry_path) -> FaultAtlasRouter:
-    """Construct a router against the canonical v1 registry."""
-    kg = FaultAtlasKG()
-    analytics = PowerLossAnalytics()
-    return FaultAtlasRouter(str(registry_path), kg, analytics)
 
 
 def _v2_stub_output() -> dict[str, Any]:
@@ -99,37 +75,8 @@ def _v2_stub_output() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def test_v1_when_explicit_false(registry_path) -> None:
-    """``use_v2_registry=False`` → router stays on v1 path.
-
-    Patching the shim's ``route_case`` with a side-effect-tracker; on the v1
-    path the patched stub MUST NOT be called.
-    """
-    from comlab.core.fault_atlas_router import FaultAtlasRouter
-    from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
-
-    router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(),
-        use_v2_registry=False,
-    )
-    assert router._use_v2_registry is False
-
-    # Drive a real v1 route() and assert the shim is NEVER reached. This is
-    # the load-bearing guarantee: with the flag unset, the registry shim must
-    # not be invoked at all (the v1 path has zero registry dependency).
-    req = _make_request(chemical_state="NORMAL_OPERATION", horizon="HORIZON_MODERN")
-    with patch("registry.integration_shim.route_case") as mock_shim:
-        mock_shim.return_value = _v2_stub_output()
-        result = router.route(_sanitized(req))
-
-    assert mock_shim.call_count == 0, "v1 path must not call the v2 shim"
-    # And it still produces a valid v1 output object.
-    assert isinstance(result, OrchestratorFinalUIOutput)
-
-
-def test_v2_when_explicit_true(registry_path) -> None:
-    """``use_v2_registry=True`` → router's ``route()`` delegates to the shim.
+def test_v2_when_explicit_true() -> None:
+    """Router's ``route()`` delegates to the shim.
 
     Patch ``registry.integration_shim.route_case`` to a stub returning a
     valid ``OrchestratorFinalUIOutput``-shaped dict; assert the stub is
@@ -137,13 +84,10 @@ def test_v2_when_explicit_true(registry_path) -> None:
     """
     from comlab.core.fault_atlas_router import FaultAtlasRouter
     from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
 
     router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(),
-        use_v2_registry=True,
+        PowerLossAnalytics(),
     )
-    assert router._use_v2_registry is True
 
     stub_payload: dict[str, Any] = {"sentinel": "v2-payload"}
 
@@ -161,28 +105,3 @@ def test_v2_when_explicit_true(registry_path) -> None:
     # from the shim's dict.
     assert isinstance(result, OrchestratorFinalUIOutput)
     assert result.diagnostic_verdict.fault_code == "TEST-V2-STUB"
-
-
-def test_explicit_false_selects_v1(registry_path) -> None:
-    """Explicit ``use_v2_registry=False`` selects legacy."""
-    from comlab.core.fault_atlas_router import FaultAtlasRouter
-    from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
-
-    router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(),
-        use_v2_registry=False,
-    )
-    assert router._use_v2_registry is False
-
-
-def test_default_is_v2(registry_path) -> None:
-    """Default (no arg) selects REG-V2 (True)."""
-    from comlab.core.fault_atlas_router import FaultAtlasRouter
-    from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
-
-    router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(),
-    )
-    assert router._use_v2_registry is True

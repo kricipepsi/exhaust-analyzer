@@ -2,53 +2,30 @@
 
 from __future__ import annotations
 
-from vinlab.models import Horizon
 from vinlab.overlay.stress_rpm import stress_idle_rpm
 
 
-def test_euro1_naturally_aspirated_uses_legacy_baseline(make_stress_profile) -> None:
-    profile = make_stress_profile(euro="EURO_1", horizon=Horizon.LEGACY)
-
-    result = stress_idle_rpm(**profile)
-
-    assert result == 3000  # characterization: stress_rpm table source comments.
+def test_u2_noise_rpm_in_band_wins() -> None:
+    assert stress_idle_rpm(noise_rpm=4500, rated_rpm=None) == 4500
 
 
-def test_euro2_small_naturally_aspirated_uses_small_displacement_target(make_stress_profile) -> None:
-    profile = make_stress_profile(euro="EURO_2", displacement=1.8)
-
-    result = stress_idle_rpm(**profile)
-
-    assert result == 3500  # characterization: stress_rpm table source comments.
+def test_u2_below_band_falls_back_to_r51_from_rated_rpm() -> None:
+    # U.2 below [2800, 5000] skips step 1 and takes R51 from 6000 (5000 < rated < 7500 -> 3750).
+    assert stress_idle_rpm(noise_rpm=2500, rated_rpm=6000) == 3750
 
 
-def test_euro4_large_naturally_aspirated_uses_large_displacement_target(make_stress_profile) -> None:
-    profile = make_stress_profile(euro="EURO_4", displacement=2.0)
-
-    result = stress_idle_rpm(**profile)
-
-    assert result == 4000  # characterization: stress_rpm table source comments.
+def test_r51_low_rated_speed_uses_three_quarters() -> None:
+    assert stress_idle_rpm(noise_rpm=None, rated_rpm=4000) == 3000
 
 
-def test_euro5_turbo_uses_boost_target(make_stress_profile) -> None:
-    profile = make_stress_profile(euro="EURO_5", induction="TURBOCHARGED")
-
-    result = stress_idle_rpm(**profile)
-
-    assert result == 4000  # characterization: stress_rpm table source comments.
+def test_r51_high_rated_speed_uses_half() -> None:
+    assert stress_idle_rpm(noise_rpm=None, rated_rpm=8000) == 4000
 
 
-def test_euro6_gdi_uses_high_pressure_fuel_target(make_stress_profile) -> None:
-    profile = make_stress_profile(euro="EURO_6", fuel_delivery="GDI")
-
-    result = stress_idle_rpm(**profile)
-
-    assert result == 4500  # characterization: stress_rpm table source comments.
+def test_r51_below_band_falls_back_to_default() -> None:
+    # R51 for rated_rpm=3000 is round(0.75 * 3000) = 2250, which is below STRESS_MIN (2800).
+    assert stress_idle_rpm(noise_rpm=None, rated_rpm=3000) == 3750
 
 
-def test_unrecognised_euro_falls_back_to_horizon(make_stress_profile) -> None:
-    modern_profile = make_stress_profile(euro="EURO_UNKNOWN", horizon=Horizon.MODERN)
-
-    result = stress_idle_rpm(**modern_profile)
-
-    assert result == 4000  # characterization: horizon fallback branch.
+def test_missing_both_returns_default() -> None:
+    assert stress_idle_rpm(noise_rpm=None, rated_rpm=None) == 3750

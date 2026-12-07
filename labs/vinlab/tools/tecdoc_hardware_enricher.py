@@ -159,7 +159,7 @@ def insert_engine_row(
             o2_type, induction_type, fuel_delivery_type, valvetrain_type,
             displacement_cc, euro_norm, era_bucket,
             my_start, my_end,
-            target_lambda_v112, target_rpm_u2, idle_rpm_low,
+            target_lambda_v112, idle_rpm_high, idle_rpm_low,
             co_low_idle, co_high_idle, co_type_approval,
             hc_type_approval, nox_type_approval, hc_nox_type_approval,
             co2_type_approval, noise_stationary_dba, noise_rpm, noise_driving_dba

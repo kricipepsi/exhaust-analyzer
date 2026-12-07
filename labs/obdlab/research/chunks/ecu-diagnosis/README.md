@@ -5,8 +5,7 @@ module: "obd_live_lab"
 subsystem: "ecu-hardware"
 implements:
   - "labs/obdlab/obdlab/core/semantic_consistency_checker.py"
-consumers:
-  - "comlab: labs/comlab/comlab/core/ecu_hardware_checker.py — ECU driver/rail fault checks"
+consumers: []  # the COMLab ECU-hardware checker was deleted in T-AUD-188
 drift_guards:
   - "labs/obdlab/tests/unit/test_semantic_consistency_checker.py"
 tags: [obdlab, finished, wiki]

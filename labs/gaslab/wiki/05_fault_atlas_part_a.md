@@ -41,7 +41,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 ### FAULT_RICH_MIXTURE — too much fuel {#FAULT_RICH_MIXTURE}
 - **chemical_state:** `RICH_MIXTURE` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector:** HC normal–moderate | CO **> 1.5 %** | CO₂ < 13 % | O₂ **< 0.5 %** | NOₓ very low | λ **< 0.95**
+- **gas_vector:** HC normal–moderate | CO **> 1.5 %** | CO₂ < 13 % | O₂ **< 0.5 %** | NOₓ very low | λ **< 0.97**
 - **discriminator:** triangle valid; CO and O₂ in pure seesaw (→ RULE_SEESAW). Causes: high fuel pressure, leaking injectors, dirty MAF over-reading, choke stuck closed, EVAP purge fault, faulty ECT.
 
 ### FAULT_LEAN_MIXTURE — too much air {#FAULT_LEAN_MIXTURE}
@@ -86,7 +86,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 ### FAULT_SAMPLE_INVALID — analyser cannot diagnose {#FAULT_SAMPLE_INVALID}
 - **chemical_state:** `SAMPLE_INVALID` · **dna_gate:** none · **match_class:** DEFINITIVE (via → GATE_TRIANGLE)
-- **discriminator:** triangle sum outside [14, 18]. Probe not seated, exhaust leak, analyser drift, water condensation, or ambient air. The only value where `sample_validity = INVALID`. Refuse to diagnose; instruct re-prime.
+- **discriminator:** triangle sum outside [14, 18]. Probe not seated, exhaust leak, analyser drift, water condensation, or ambient air. `sample_validity = INVALID` here, and also in (16, 18] when the sampling-leak signature holds with fuel trim ≤ 8 % (GAS_WIKI §4.4). Refuse to diagnose; instruct re-prime.
 
 ### FAULT_TIMING_OVER_ADVANCED — Over-Advanced Ignition Timing (spark firing too early) {#FAULT_TIMING_OVER_ADVANCED}
 - **chemical_state:** `TIMING_OVER_ADVANCED` · **dna_gate:** none · **match_class:** SPECIFIC

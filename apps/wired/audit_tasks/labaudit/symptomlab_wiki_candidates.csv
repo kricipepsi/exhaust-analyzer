@@ -1,0 +1,176 @@
+cand_id,file,line,sha,auto,text
+C0001,wiki/00_index.md,2,1329be0fcd,NON_DOMAIN,chunk_id: SYMWIKI-00
+C0002,wiki/00_index.md,10,0829e3cece,,"- ""vault: Vault/_bases/modules.base (routing index over SYMWIKI-01..04 framed notes)"""
+C0003,wiki/00_index.md,13,af225e7292,NON_DOMAIN,"source: ""labs/symptomlab/wiki/00_index.md"""
+C0004,wiki/00_index.md,15,14b00bf991,NON_DOMAIN,version: v2.0
+C0005,wiki/00_index.md,18,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0006,wiki/00_index.md,21,a027eb4600,NON_DOMAIN,"related_chunks: [SYMWIKI-01, SYMWIKI-02, SYMWIKI-03, SYMWIKI-04]"
+C0007,wiki/00_index.md,29,0e7a9746fe,,"feed the `v2_wiki` graph tier. They mirror live code (`allowed_combinations.yaml`,"
+C0008,wiki/00_index.md,36,36bf4b20c4,,| SYMWIKI-01 | `01_symptom_catalog.md` | The two-tier symptom catalog — 7 Tier-1 × 3 Tier-2 = **21 allowed pairs** — and the candidate fault family each pair points at. Prose mirror of `allowed_combinations.yaml`. |
+C0009,wiki/00_index.md,37,1ed9225b71,NON_DOMAIN,"| SYMWIKI-02 | `02_environmental_axes.md` | The three context axes (`occurs_during`, `engine_state`, `load_state`) and the physical derivation of `load_state`. Prose mirror of the `models.py` `StrEnum`s. |"
+C0010,wiki/00_index.md,38,69bc926374,NON_DOMAIN,"| SYMWIKI-03 | `03_symptom_dna_payload.md` | The four-field, routing-free `SymptomDNA` Part-B payload contract. |"
+C0011,wiki/00_index.md,39,79789a4806,NON_DOMAIN,| SYMWIKI-04 | `04_catalog_changelog.md` | The legacy→revised catalog changelog (KEEP/REWORD/DROP/ADD) — provenance for the catalog's shape. |
+C0012,wiki/00_index.md,43,289c56ca29,,"- **21-pair symptom catalog** — `data/allowed_combinations.yaml`, 7 `tier_1` × 3"
+C0013,wiki/00_index.md,44,a6facd739e,,`tier_2`. The `len == 21` invariant is enforced at validator construction
+C0014,wiki/00_index.md,45,f54475aa79,,(`validator.py:SymptomValidator`). `oil_consumption` is the seventh Tier-1
+C0015,wiki/00_index.md,61,904dcea51f,,"- **COMLab-A** — `(tier_1, tier_2)` → fault-family routing."
+C0016,wiki/00_index.md,63,3b019f60b7,,- **COMLab-F** — per-Tier-1 weighting bands and measured category frequencies.
+C0017,wiki/00_index.md,79,e67292bdc4,,vocabulary they key off is authored as the live corpus (SYMWIKI-01..04).
+C0018,wiki/01_symptom_catalog.md,2,9ad7d702b0,NON_DOMAIN,chunk_id: SYMWIKI-01
+C0019,wiki/01_symptom_catalog.md,3,bc746c4d46,,"title: ""The Two-Tier Symptom Catalog (21 Pairs)"""
+C0020,wiki/01_symptom_catalog.md,12,5d1970409e,,"- ""symptomlab: labs/symptomlab/symptomlab/validator.py SymptomValidator.validate (21-pair catalog enforcement)"""
+C0021,wiki/01_symptom_catalog.md,18,07874ab436,NON_DOMAIN,"source: ""labs/symptomlab/wiki/01_symptom_catalog.md"""
+C0022,wiki/01_symptom_catalog.md,20,14b00bf991,NON_DOMAIN,version: v2.0
+C0023,wiki/01_symptom_catalog.md,21,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0024,wiki/01_symptom_catalog.md,24,ae15365311,,"summary: ""The canonical (tier_1, tier_2) driveability symptom catalog: 7 primary categories x 3 sub-filters = 21 allowed pairs. Prose mirror of allowed_combinations.yaml. Carries vocabulary only; the quantitative routing weights live in COMLab proposal COMLab-A."""
+C0025,wiki/01_symptom_catalog.md,25,2798ff2930,NON_DOMAIN,"related_chunks: [SYMWIKI-00, SYMWIKI-02, SYMWIKI-03, SYMWIKI-04]"
+C0026,wiki/01_symptom_catalog.md,35,ba21a4a240,NON_DOMAIN,# 1. The Two-Tier Symptom Catalog
+C0027,wiki/01_symptom_catalog.md,39,7c9a98203e,,> Tier-1 primary symptoms and their three Tier-2 sub-filters each — and names the
+C0028,wiki/01_symptom_catalog.md,42,4850a0ee31,NON_DOMAIN,"> these families live in the COMLab proposals registry (see §1.4), never here."
+C0029,wiki/01_symptom_catalog.md,44,5edf7136be,NON_DOMAIN,## 1.1 What this catalog is {#CONCEPT_CATALOG}
+C0030,wiki/01_symptom_catalog.md,49,f228b5491f,,- **Tier 1 — primary symptom.** A distinct physical sensation a non-expert driver
+C0031,wiki/01_symptom_catalog.md,51,889209cad5,,- **Tier 2 — sub-filter.** The specific operational character of that sensation
+C0032,wiki/01_symptom_catalog.md,54,3339de29b7,,"Exactly one (tier_1, tier_2) pair is chosen per report. The catalog admits **21"
+C0033,wiki/01_symptom_catalog.md,55,6157ecb161,,"pairs** — 7 Tier-1 categories, each with 3 Tier-2 sub-filters. This is the"
+C0034,wiki/01_symptom_catalog.md,56,aa89d0d84f,,structural invariant the validator enforces at construction (`len == 21`); any
+C0035,wiki/01_symptom_catalog.md,60,df1440d94c,,driver sensation ──► [ Tier 1 : primary symptom ]
+C0036,wiki/01_symptom_catalog.md,61,f7cb53686a,,└──► [ Tier 2 : sub-filter ]  ──► one allowed pair
+C0037,wiki/01_symptom_catalog.md,68,5e0bd2d5c5,,"# source: labs/symptomlab/symptomlab/validator.py (SymptomValidator, len == 21 invariant)"
+C0038,wiki/01_symptom_catalog.md,70,340f60903b,,## 1.2 The 21 allowed pairs {#CONCEPT_CATALOG_PAIRS}
+C0039,wiki/01_symptom_catalog.md,74,55472dc330,NON_DOMAIN,strongly* — the strength weighting is COMLab-owned (§1.4).
+C0040,wiki/01_symptom_catalog.md,76,9ad89675c9,,### Tier 1 — `vehicle_starting_issues`
+C0041,wiki/01_symptom_catalog.md,78,3d4a760220,,| Tier 2 sub-filter | Candidate fault family | One-line rationale |
+C0042,wiki/01_symptom_catalog.md,84,d811cb2d43,,### Tier 1 — `rough_idle_shudder`
+C0043,wiki/01_symptom_catalog.md,86,3d4a760220,,| Tier 2 sub-filter | Candidate fault family | One-line rationale |
+C0044,wiki/01_symptom_catalog.md,92,686a642e63,,### Tier 1 — `lack_of_power_hesitation`
+C0045,wiki/01_symptom_catalog.md,94,3d4a760220,,| Tier 2 sub-filter | Candidate fault family | One-line rationale |
+C0046,wiki/01_symptom_catalog.md,100,ffd9e062f7,,### Tier 1 — `poor_economy_fuel_odor_sound`
+C0047,wiki/01_symptom_catalog.md,102,3d4a760220,,| Tier 2 sub-filter | Candidate fault family | One-line rationale |
+C0048,wiki/01_symptom_catalog.md,108,73bf313d1c,,### Tier 1 — `engine_dies_or_stalls`
+C0049,wiki/01_symptom_catalog.md,110,3d4a760220,,| Tier 2 sub-filter | Candidate fault family | One-line rationale |
+C0050,wiki/01_symptom_catalog.md,116,16f40bd69c,,### Tier 1 — `visible_exhaust_smoke`
+C0051,wiki/01_symptom_catalog.md,118,3d4a760220,,| Tier 2 sub-filter | Candidate fault family | One-line rationale |
+C0052,wiki/01_symptom_catalog.md,124,930da64cc7,,### Tier 1 — `oil_consumption`
+C0053,wiki/01_symptom_catalog.md,126,c181d884d7,,"`oil_consumption` is the seventh Tier-1 category, added by the live oil-consumption"
+C0054,wiki/01_symptom_catalog.md,127,2ae0721a9c,NON_DOMAIN,build (see SYMWIKI-04 changelog). Its routing into named fault families is
+C0055,wiki/01_symptom_catalog.md,130,3d4a760220,,| Tier 2 sub-filter | Candidate fault family | One-line rationale |
+C0056,wiki/01_symptom_catalog.md,136,ddfe939dd4,,# source: https://www.sae.org/standards/j1635_200210-sae-cold-start-driveability-procedure
+C0057,wiki/01_symptom_catalog.md,137,bc97ef2e43,,# source: https://www.sae.org/standards/j1635_199808-sae-cold-start-driveability-procedure
+C0058,wiki/01_symptom_catalog.md,138,04bc9fe155,,# source: https://static.nhtsa.gov/odi/inv/2010/INRD-PE10019-48742.pdf
+C0059,wiki/01_symptom_catalog.md,139,fd43667fe1,,# source: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101EUTV.TXT
+C0060,wiki/01_symptom_catalog.md,140,db30b76c1d,,# source: https://www.dinmedia.de/en/standard/sae-j-2944/365090629
+C0061,wiki/01_symptom_catalog.md,142,1c15caf5ef,NON_DOMAIN,## 1.3 Why the catalog is shaped this way {#CONCEPT_CATALOG_DESIGN}
+C0062,wiki/01_symptom_catalog.md,145,523b9a3f3f,NON_DOMAIN,*environmental context* axes (SYMWIKI-02). The legacy catalog folded temperature
+C0063,wiki/01_symptom_catalog.md,146,f9919ba408,,"states (e.g. `cold_engine_only`, `hot_engine_only`) into Tier 2, which collided"
+C0064,wiki/01_symptom_catalog.md,150,e30fd99e03,NON_DOMAIN,"hesitation, backfire). The full move-by-move history is SYMWIKI-04."
+C0065,wiki/01_symptom_catalog.md,154,2a25a3b7a0,NON_DOMAIN,## 1.4 Where the numbers live (deliberately not here) {#CONCEPT_CATALOG_SPLIT}
+C0066,wiki/01_symptom_catalog.md,160,6fa73441c6,,- the per-Tier-1 weighting bands (how strongly each family is favoured) →
+C0067,wiki/01_symptom_catalog.md,164,2f747c9f45,,"- the (tier_1, tier_2) → fault-family routing weights →"
+C0068,wiki/01_symptom_catalog.md,176,77602da4ed,,"(21 pairs, families)          COMLab-B  context modifiers + report-trust cap"
+C0069,wiki/01_symptom_catalog.md,222,7472234bc2,,**COMLab-F** DESCRIBES **tier_1_weighting_bands**
+C0070,wiki/01_symptom_catalog.md,224,c8aa95b080,,**cold_engine_only** IS_NOT a **Tier-2 sub-filter** (DROPPED — redundant with OccursDuring)
+C0071,wiki/01_symptom_catalog.md,225,80f92ed0b6,,**hot_engine_only** IS_NOT a **Tier-2 sub-filter** (DROPPED — redundant with OccursDuring)
+C0072,wiki/01_symptom_catalog.md,226,46cf825ae1,,**only_high_rpm_highway** IS_NOT a **Tier-2 sub-filter** (DROPPED — captured by LoadState)
+C0073,wiki/01_symptom_catalog.md,227,bc6c678c7f,,**right_after_fillup** IS_NOT a **Tier-2 sub-filter** (DROPPED — EVAP overlap)
+C0074,wiki/01_symptom_catalog.md,228,24a809eccb,,**only_when_hot** IS_NOT a **Tier-2 sub-filter** (DROPPED — redundant with OccursDuring)
+C0075,wiki/01_symptom_catalog.md,233,596e2dc018,,"- **vehicle_starting_issues** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0076,wiki/01_symptom_catalog.md,234,f57f87a885,,"- **rough_idle_shudder** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0077,wiki/01_symptom_catalog.md,235,c18bb40fb1,,"- **lack_of_power_hesitation** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0078,wiki/01_symptom_catalog.md,236,d30bc08e33,,"- **poor_economy_fuel_odor_sound** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0079,wiki/01_symptom_catalog.md,237,8f547e7bd8,,"- **engine_dies_or_stalls** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0080,wiki/01_symptom_catalog.md,238,3b49b52210,,"- **visible_exhaust_smoke** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0081,wiki/01_symptom_catalog.md,239,7ac4e8ae3a,,"- **oil_consumption** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0082,wiki/02_environmental_axes.md,2,0f1556bf64,NON_DOMAIN,chunk_id: SYMWIKI-02
+C0083,wiki/02_environmental_axes.md,17,ba52a24013,NON_DOMAIN,"source: ""labs/symptomlab/wiki/02_environmental_axes.md"""
+C0084,wiki/02_environmental_axes.md,19,14b00bf991,NON_DOMAIN,version: v2.0
+C0085,wiki/02_environmental_axes.md,20,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0086,wiki/02_environmental_axes.md,24,bb75488f0c,NON_DOMAIN,"related_chunks: [SYMWIKI-00, SYMWIKI-01, SYMWIKI-03]"
+C0087,wiki/02_environmental_axes.md,35,e6c20f4daa,NON_DOMAIN,# 2. The Three Environmental Context Axes
+C0088,wiki/02_environmental_axes.md,37,a411bfb6c6,NON_DOMAIN,> **Chunk summary.** Every report carries the symptom pair (SYMWIKI-01) **and**
+C0089,wiki/02_environmental_axes.md,44,bba1841a9e,NON_DOMAIN,## 2.1 Why context is a separate axis {#CONCEPT_AXES_ROLE}
+C0090,wiki/02_environmental_axes.md,53,ce111a4f85,,├─ tier_1 / tier_2          (the sensation — SYMWIKI-01)
+C0091,wiki/02_environmental_axes.md,65,bc630cc7ae,NON_DOMAIN,## 2.2 `occurs_during` — temporal / thermal trigger {#CONCEPT_AXIS_OCCURS_DURING}
+C0092,wiki/02_environmental_axes.md,81,8df34d7ccb,NON_DOMAIN,states drive is COMLab-owned — see §2.5.
+C0093,wiki/02_environmental_axes.md,85,2e1cb3afe4,NON_DOMAIN,## 2.3 `engine_state` — running mode {#CONCEPT_AXIS_ENGINE_STATE}
+C0094,wiki/02_environmental_axes.md,100,75d9226029,NON_DOMAIN,## 2.4 `load_state` — mechanical load axis {#CONCEPT_AXIS_LOAD_STATE}
+C0095,wiki/02_environmental_axes.md,116,7ed7bb528a,,"engines of the operating envelope (1990–2010, Euro 1 – Euro 5), manifold vacuum"
+C0096,wiki/02_environmental_axes.md,120,5dcf63ae93,,Vacuum  ∝  1 / (throttle valve opening)
+C0097,wiki/02_environmental_axes.md,135,89b75c3f41,,the two thermal/temporal axes cannot. The axis is supported by SAE J2944
+C0098,wiki/02_environmental_axes.md,138,fd43667fe1,,# source: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101EUTV.TXT
+C0099,wiki/02_environmental_axes.md,139,db30b76c1d,,# source: https://www.dinmedia.de/en/standard/sae-j-2944/365090629
+C0100,wiki/02_environmental_axes.md,141,7ab394736d,NON_DOMAIN,## 2.5 What this note does NOT own {#CONCEPT_AXES_SPLIT}
+C0101,wiki/02_environmental_axes.md,165,dd75ad56a6,,**LoadState** DISAMBIGUATED_BY **manifold_vacuum_regime** (vacuum ∝ 1/throttle opening)
+C0102,wiki/02_environmental_axes.md,166,e0d286b75f,,**occurs_during** IS_ORTHOGONAL_TO **symptom_catalog** (temperature states removed from Tier-2 into separate axis)
+C0103,wiki/03_symptom_dna_payload.md,2,df2a41a5f2,NON_DOMAIN,chunk_id: SYMWIKI-03
+C0104,wiki/03_symptom_dna_payload.md,18,a12eab4426,NON_DOMAIN,"source: ""labs/symptomlab/wiki/03_symptom_dna_payload.md"""
+C0105,wiki/03_symptom_dna_payload.md,20,14b00bf991,NON_DOMAIN,version: v2.0
+C0106,wiki/03_symptom_dna_payload.md,21,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0107,wiki/03_symptom_dna_payload.md,25,103c1ad04a,NON_DOMAIN,"related_chunks: [SYMWIKI-00, SYMWIKI-01, SYMWIKI-02]"
+C0108,wiki/03_symptom_dna_payload.md,32,0936640352,NON_DOMAIN,"- ""SEMANTIC_CONTRACT.md §4.2"""
+C0109,wiki/03_symptom_dna_payload.md,35,d6c240fb02,NON_DOMAIN,# 3. The SymptomDNA Part-B Payload Contract
+C0110,wiki/03_symptom_dna_payload.md,42,9cb6415a2e,NON_DOMAIN,## 3.1 The four fields {#CONCEPT_PAYLOAD_FIELDS}
+C0111,wiki/03_symptom_dna_payload.md,46,50ca078496,,"| `tier_1_primary_symptom` | `str` | The Tier-1 category id (open vocabulary, validated against the catalog — SYMWIKI-01). |"
+C0112,wiki/03_symptom_dna_payload.md,47,e9b2faf9a2,,"| `tier_2_subfield_filter` | `str` | The Tier-2 sub-filter id, validated as a pair with `tier_1`. |"
+C0113,wiki/03_symptom_dna_payload.md,48,f94d5394d6,NON_DOMAIN,"| `environmental_conditions` | `EnvironmentalConditions` | The three context axes (SYMWIKI-02): `occurs_during`, `engine_state`, `load_state`. |"
+C0114,wiki/03_symptom_dna_payload.md,54,4a367a3758,NON_DOMAIN,"fixed, closed set (SYMWIKI-02)."
+C0115,wiki/03_symptom_dna_payload.md,58,cb6555ed2d,NON_DOMAIN,## 3.2 The JSON boundary {#CONCEPT_PAYLOAD_JSON}
+C0116,wiki/03_symptom_dna_payload.md,61,7ecf58c859,NON_DOMAIN,§4.2; `from_json()` deserialises an already-validated payload at the JSON boundary.
+C0117,wiki/03_symptom_dna_payload.md,65,26762d4d22,,"""tier_1_primary_symptom"": ""rough_idle_shudder"","
+C0118,wiki/03_symptom_dna_payload.md,66,9efe2b7453,,"""tier_2_subfield_filter"": ""surging_hunting_idle"","
+C0119,wiki/03_symptom_dna_payload.md,79,025ebe0723,,"raw user input ──► SymptomValidator.validate()  ──► checks the (tier_1, tier_2)"
+C0120,wiki/03_symptom_dna_payload.md,80,aba236d50c,,pair IS in the 21-pair catalog
+C0121,wiki/03_symptom_dna_payload.md,95,ae2c9a8855,NON_DOMAIN,## 3.3 Why there are no routing fields {#CONCEPT_PAYLOAD_ROUTING_FREE}
+C0122,wiki/03_symptom_dna_payload.md,100,85ae980508,NON_DOMAIN,"(per DNALab_TO_COMLab_FLOW.md §4). SymptomLab's job ends at producing a clean,"
+C0123,wiki/03_symptom_dna_payload.md,111,207b13ca20,,"**SymptomDNA** HAS_FIELD **tier_1_primary_symptom**, **tier_2_subfield_filter**, **environmental_conditions**, **free_text_notes**"
+C0124,wiki/03_symptom_dna_payload.md,114,0373c99b50,NON_DOMAIN,**SymptomDNA.to_json_payload** SERIALIZES **SymptomDNA** (contract §4.2 shape)
+C0125,wiki/03_symptom_dna_payload.md,118,50352f94de,,**tier_1_primary_symptom** VALIDATED_AGAINST **allowed_combinations.yaml** (via SymptomValidator.validate)
+C0126,wiki/03_symptom_dna_payload.md,119,36a7df823f,,**tier_2_subfield_filter** VALIDATED_AGAINST **allowed_combinations.yaml** (via SymptomValidator.validate)
+C0127,wiki/04_catalog_changelog.md,2,39dc9623d1,NON_DOMAIN,chunk_id: SYMWIKI-04
+C0128,wiki/04_catalog_changelog.md,11,309bda5d9d,,"- ""symptomlab: labs/symptomlab/symptomlab/validator.py SymptomValidator (provenance for the live 21-pair invariant)"""
+C0129,wiki/04_catalog_changelog.md,15,8cf3be777b,NON_DOMAIN,"source: ""labs/symptomlab/wiki/04_catalog_changelog.md"""
+C0130,wiki/04_catalog_changelog.md,17,14b00bf991,NON_DOMAIN,version: v2.0
+C0131,wiki/04_catalog_changelog.md,18,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0132,wiki/04_catalog_changelog.md,21,0df0932b78,,"summary: ""The move-by-move lineage of the symptom catalog: which legacy symptom/sub-filters were kept, reworded, dropped, or added, and why. Provenance for the shape of the live 21-pair catalog. Carries reasons + sources only; no weighting or chemistry numbers."""
+C0133,wiki/04_catalog_changelog.md,22,103c1ad04a,NON_DOMAIN,"related_chunks: [SYMWIKI-00, SYMWIKI-01, SYMWIKI-02]"
+C0134,wiki/04_catalog_changelog.md,31,0efff28dbc,NON_DOMAIN,# 4. Catalog Changelog — Legacy to Revised
+C0135,wiki/04_catalog_changelog.md,33,ce11abe070,NON_DOMAIN,> **Chunk summary.** This note records *why* the live catalog (SYMWIKI-01) has the
+C0136,wiki/04_catalog_changelog.md,38,fb63b440c2,NON_DOMAIN,## 4.1 The two design moves {#CONCEPT_CHANGELOG_DESIGN}
+C0137,wiki/04_catalog_changelog.md,42,c860dcfd81,,1. **Remove dimensional overlap.** Legacy Tier-2 sub-filters that encoded
+C0138,wiki/04_catalog_changelog.md,45,629a8b857c,,symptom-to-family weighting. They were dropped from Tier 2 and left to the axis.
+C0139,wiki/04_catalog_changelog.md,46,eca25871e5,NON_DOMAIN,2. **Add SAE-defined predictive complaints.** The legacy catalog lacked several
+C0140,wiki/04_catalog_changelog.md,53,604a6ca8cc,,──► [add load_state axis] ──► [add oil_consumption Tier-1] ──► live 21-pair catalog
+C0141,wiki/04_catalog_changelog.md,58,3ff60aa37c,NON_DOMAIN,## 4.2 Symptom / sub-filter changelog {#CONCEPT_CHANGELOG_TABLE}
+C0142,wiki/04_catalog_changelog.md,62,86a86f5849,,| `vehicle_wont_start` | KEEP | `vehicle_starting_issues` | Preserves the primary starting complaint as the Tier-1 category. |
+C0143,wiki/04_catalog_changelog.md,72,12f0e029d2,,| `only_high_rpm_highway` | DROP | — | Better captured by the new `load_state` axis; simplifies Tier 2. |
+C0144,wiki/04_catalog_changelog.md,89,e70f0db583,NON_DOMAIN,## 4.3 Axis change {#CONCEPT_CHANGELOG_AXIS}
+C0145,wiki/04_catalog_changelog.md,93,d3b8185703,NON_DOMAIN,"| Add a third context axis | ADD | `load_state` (`idle`, `steady_cruise`, `transient_acceleration`, `coasting_deceleration`) | Separates static air-metering faults from transient load faults; manifold vacuum behaves inversely to throttle opening (SYMWIKI-02). |"
+C0146,wiki/04_catalog_changelog.md,95,db30b76c1d,,# source: https://www.dinmedia.de/en/standard/sae-j-2944/365090629
+C0147,wiki/04_catalog_changelog.md,96,fd43667fe1,,# source: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101EUTV.TXT
+C0148,wiki/04_catalog_changelog.md,98,34f76cbf71,,## 4.4 `oil_consumption` Tier-1 addition {#CONCEPT_CHANGELOG_OIL}
+C0149,wiki/04_catalog_changelog.md,100,90f44c6b21,,"The seventh Tier-1 category was added by the live oil-consumption build, taking the"
+C0150,wiki/04_catalog_changelog.md,101,c07cc79306,,catalog from six categories (18 pairs) to seven (21 pairs). Its three sub-filters
+C0151,wiki/04_catalog_changelog.md,113,bc97ef2e43,,# source: https://www.sae.org/standards/j1635_199808-sae-cold-start-driveability-procedure
+C0152,wiki/04_catalog_changelog.md,114,04bc9fe155,,# source: https://static.nhtsa.gov/odi/inv/2010/INRD-PE10019-48742.pdf
+C0153,wiki/04_catalog_changelog.md,117,49148f6a9f,NON_DOMAIN,## 4.5 Source-quality note {#CONCEPT_CHANGELOG_SOURCES}
+C0154,wiki/04_catalog_changelog.md,121,0c407f067e,,"J1635 (cold-start driveability), SAE J2944 (driving-performance measures), the EPA"
+C0155,wiki/04_catalog_changelog.md,122,c90f0f727c,,"light-duty driveability investigation, and the NHTSA PE10-019 defects"
+C0156,wiki/04_catalog_changelog.md,131,5d8113ade8,,**legacy_symptom_catalog** PREDECESSOR_OF **revised_21_pair_catalog**
+C0157,wiki/04_catalog_changelog.md,136,c8aa95b080,,**cold_engine_only** IS_NOT a **Tier-2 sub-filter** (DROPPED — redundant with OccursDuring)
+C0158,wiki/04_catalog_changelog.md,137,80f92ed0b6,,**hot_engine_only** IS_NOT a **Tier-2 sub-filter** (DROPPED — redundant with OccursDuring)
+C0159,wiki/04_catalog_changelog.md,139,e55d2d8d64,,**surging_hunting_idle** IS a **Tier-2 sub-filter** (ADDED — vacuum leak / idle-control mapping)
+C0160,wiki/04_catalog_changelog.md,140,ce3f9363d6,,**stalls_on_cold_start** IS a **Tier-2 sub-filter** (ADDED — cold manifold leak / thermal sensor mapping)
+C0161,wiki/04_catalog_changelog.md,142,46cf825ae1,,**only_high_rpm_highway** IS_NOT a **Tier-2 sub-filter** (DROPPED — captured by LoadState)
+C0162,wiki/04_catalog_changelog.md,144,940e89a781,,**hesitation_throttle_tip_in** IS a **Tier-2 sub-filter** (ADDED — transient fuelling / TPS mapping)
+C0163,wiki/04_catalog_changelog.md,147,bc6c678c7f,,**right_after_fillup** IS_NOT a **Tier-2 sub-filter** (DROPPED — EVAP overlap)
+C0164,wiki/04_catalog_changelog.md,148,9b714cd17c,,**knock_pinging_under_load** IS a **Tier-2 sub-filter** (ADDED — EGR / advanced timing mapping)
+C0165,wiki/04_catalog_changelog.md,151,24a809eccb,,**only_when_hot** IS_NOT a **Tier-2 sub-filter** (DROPPED — redundant with OccursDuring)
+C0166,wiki/04_catalog_changelog.md,152,ea95da6c6f,,**backfire_loud_pop** IS a **Tier-2 sub-filter** (ADDED — mistimed spark / misaligned valves mapping)
+C0167,wiki/04_catalog_changelog.md,157,e4116b1df8,,"**oil_consumption** ADDED as **seventh Tier-1 category** (blue_smoke_on_cold_start_clears, blue_smoke_under_acceleration, oil_loss_no_visible_smoke)"
+C0168,wiki/04_catalog_changelog.md,158,ee17b96200,,**SAE_J1635** SOURCED **cold_start_driveability** (standard cold-start procedure)
+C0169,wiki/04_catalog_changelog.md,159,37063eebd7,,**SAE_J2944** SOURCED **driving_performance_measures** (operational definitions)
+C0170,wiki/04_catalog_changelog.md,161,e8fa87603c,,**NHTSA_PE10_019** SOURCED **defects_investigation** (manufacturer defect patterns)
+C0171,wiki/04_catalog_changelog.md,167,c733d80bc3,,- **legacy_symptom_catalog** (historical) — PREDECESSOR_OF **revised_21_pair_catalog**
+C0172,wiki/04_catalog_changelog.md,168,0a1f455a21,,- **revised_21_pair_catalog** (live) — CONSUMED_BY **SymptomValidator** (symptomlab/symptomlab/validator.py)
+C0173,wiki/04_catalog_changelog.md,170,7ac4e8ae3a,,"- **oil_consumption** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
+C0174,wiki/04_catalog_changelog.md,173,1fa234eefd,,- **SAE J1635** (standard) — SOURCED **cold-start driveability complaints**
+C0175,wiki/04_catalog_changelog.md,174,8f5bd957c9,,- **SAE J2944** (standard) — SOURCED **driving-performance measures**

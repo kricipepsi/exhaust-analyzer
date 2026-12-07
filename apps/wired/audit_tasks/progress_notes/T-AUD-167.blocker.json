@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-167",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-167_v1_retire_dead_flags_constants(2).md",
+  "date": "2026-12-07",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 deletes MIN_CONFIDENCE_THRESHOLD, but a live COMLab test fixture monkeypatches that module attribute with raising=True. The deletion makes the fixture raise AttributeError, so criterion 2 (P2 comlab 466 passed) fails, and the test file is not in Files to touch (and R4 says change no test). Criterion 1 (LEFT 0) and criterion 2 cannot both be met inside the write scope.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-167_v1_retire_dead_flags_constants(2).md:56",
+      "task_says": "Delete these module-level assignments whole (with their comment lines directly above, when the comment names only that constant): `_UNKNOWN_FAULT_ID`, `MIN_CONFIDENCE_THRESHOLD`, ... Change no test: no test passes a deleted argument.",
+      "tree_says": "labs/comlab/tests/unit/test_router_spans.py:62:    monkeypatch.setattr(router_mod, \"MIN_CONFIDENCE_THRESHOLD\", 0.0)  (fixture _threshold_relaxed, used by fixture in_memory_exporter)",
+      "settling_command": "cd labs/comlab && C:/4DApp/.venv/Scripts/python.exe -c \"import pytest, comlab.core.fault_atlas_router as m; del m.MIN_CONFIDENCE_THRESHOLD; pytest.MonkeyPatch().setattr(m, 'MIN_CONFIDENCE_THRESHOLD', 0.0)\"",
+      "settling_output": "AttributeError: <module 'comlab.core.fault_atlas_router' from 'C:\\4DApp\\repo\\labs\\comlab\\comlab\\core\\fault_atlas_router.py'> has no attribute 'MIN_CONFIDENCE_THRESHOLD'",
+      "severity": "soft",
+      "chosen_interpretation": "Keep MIN_CONFIDENCE_THRESHOLD and its comment block; make the other 42 R1-R3 deletions and all R4/R5 edits; do not touch test_router_spans.py. Step 1 then prints LEFT 1 (criterion 1 NOT MET, status partial). The fix is a follow-up of a few deleted lines once Cowork authorises test_router_spans.py (drop the fixture line or the fixture) together with the constant.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action (fix/T-AUD-167, clean, 802 lines), Preconditions (checked), Verification steps 1 (LEFT 43) and 2 (466/193/79 passed): all match P1/P2",
+    "Grepped the repo for every R1-R3 name outside audit/scratch and Vault: the only live reader is test_router_spans.py:62"
+  ],
+  "not_done": [
+    "Deletion of MIN_CONFIDENCE_THRESHOLD (needs test_router_spans.py in write scope)"
+  ],
+  "cheats_declined": [
+    "Did not edit test_router_spans.py outside the write scope",
+    "Did not pass raising=False or otherwise patch the fixture"
+  ],
+  "dispatch_rounds_spent": 1
+}

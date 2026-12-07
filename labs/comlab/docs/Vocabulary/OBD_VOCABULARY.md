@@ -51,8 +51,8 @@ The cases corpus and the OBDLab BP currently use **2500 RPM** as the second meas
 
 | Field | Value | Source |
 |---|---|---|
-| Target RPM | **2500** | SAE J1667, BAR Two-Speed Idle |
-| Acceptable band | 2200 – 2800 | Virginia 9VAC5-91-440 |
+| Target RPM | **per vehicle**: VINLab `idle_rpm_high` (OPSI V11, maker high idle) | EU information document 3.2.1.6.1 |
+| Acceptable band | vehicle high idle ± 10 %; without it 2500 – 3000; below 2000 is not a high-idle reading | 96/96/EC (≥ 2000 min⁻¹); UK MOT and DE AU (2500 – 3000); `IDLE_RPM_SOLUTION.md` decision 2 |
 | Stable hold time | 30 s (10 s warm-up, 20 s measurement) | Two-speed idle spec |
 | Purpose | Regulatory emissions test snapshot | EPA / BAR / Euro 2 IM |
 | Diagnostic value | Baseline — passes most cars with subtle faults | Limited |
@@ -63,32 +63,32 @@ This is what the 281-row `cases_petrol_master_v5.csv` corpus captures in its "25
 
 | Field | Value | Source |
 |---|---|---|
-| Target RPM | **VIN-dependent, typically 3500 – 4500** | OBDLab BP, user spec 2026-05-16 |
+| Target RPM | **per vehicle**: U.2 noise-test speed, else UNECE R51 from rated speed S (0.75 S if S ≤ 5000; 3750 if 5000 < S < 7500; 0.5 S if S ≥ 7500), else 3750; a value outside 2800 – 5000 is not used | R51 03 Annex 3 3.2.5.3.2.1; `IDLE_RPM_SOLUTION.md` decision 3 |
 | Per-vehicle target | from VINLab `stress_idle_rpm_target` field | VINLab output |
 | Stable hold time | 15 s minimum | Diagnostic best practice |
 | Purpose | Force load-dependent fault exposure — coil arcing under cylinder pressure, marginal injectors, GDI fuel rail droop | Clinical |
 | Diagnostic value | High — exposes faults invisible at idle/2500 | Critical |
 
-**Why VIN-dependent:** a Euro 1 carbureted 1.0L can't sustain 4500 RPM without harm; a Euro 6 turbo GDI 2.0L barely starts to stress at 3500. VINLab emits a `stress_idle_rpm_target` per vehicle, derived from engine code + emission tier + induction type. Examples:
+**Why VIN-dependent:** a Euro 1 carbureted 1.0L can't sustain 4500 RPM without harm; a Euro 6 turbo GDI 2.0L barely starts to stress at 3500. VINLab emits a `stress_idle_rpm_target` per vehicle, derived from its type-approval data (`vinlab/overlay/stress_rpm.py`). Examples:
 
 ```
-Euro 1 NA 1.0L  -> stress_idle_rpm_target = 3000  (legacy headroom)
-Euro 3 NA 1.6L  -> stress_idle_rpm_target = 3500
-Euro 4 NA 2.0L  -> stress_idle_rpm_target = 4000
-Euro 5 turbo 1.4L  -> stress_idle_rpm_target = 4000  (boost ramps engage)
-Euro 6 GDI 2.0L  -> stress_idle_rpm_target = 4500  (HPFP loaded)
+U.2 4500                -> stress_idle_rpm_target = 4500
+no U.2, rated S = 4000  -> stress_idle_rpm_target = 3000  (0.75 S)
+no U.2, rated S = 6000  -> stress_idle_rpm_target = 3750
+no U.2, rated S = 8000  -> stress_idle_rpm_target = 4000  (0.5 S)
+no U.2, no rated speed  -> stress_idle_rpm_target = 3750
 ```
 
 ### 3.3 Engine state buckets (per OBDLab BP §3)
 
 | Bucket ID | RPM band | Load | Notes |
 |---|---|---|---|
-| `STABILIZED_IDLE` | 650 – 900 | < 30% | Closed-loop, warm engine |
-| `REGULATORY_HIGH_IDLE` | 2200 – 2800 | 15 – 40% | Two-speed idle test (was `HIGH_IDLE_LOAD` in old BP) |
+| `STABILIZED_IDLE` | vehicle curb idle (`idle_rpm_low`) ± 10 %, else 650 – 900 | < 30% | Closed-loop, warm engine |
+| `REGULATORY_HIGH_IDLE` | vehicle high idle (`idle_rpm_high`) ± 10 %, else 2500 – 3000; never below 2000 | 15 – 40% | Two-speed idle test (was `HIGH_IDLE_LOAD` in old BP) |
 | `STRESS_IDLE` | VIN `stress_idle_rpm_target` ± 10 % | 10 – 60% | Clinical load test (NEW). VIN-derived target per OBDLab BP state-bucketing rules; the bucket is defined in `obd_translation_rules.yaml` and replaces the BP-era high-idle-load name (T-AUD-17). |
 | `COLD_OPEN_LOOP_INVALID` | any | any | ECT < 75°C — freeze all trim analytics |
 
-**Recommendation for OBDLab BP:** the BP currently calls the second point `HIGH_IDLE_LOAD` and uses 2200-2600. This wiki proposes renaming it to `REGULATORY_HIGH_IDLE` and adding a new `STRESS_IDLE` bucket. The OBDLab BP needs a §3 revision when this lands.
+**BP history:** the BP-era second point `HIGH_IDLE_LOAD` (2200-2600) is retired; `REGULATORY_HIGH_IDLE` and `STRESS_IDLE` replace it. The OBDLab BP needs a §3 revision when this lands.
 
 ---
 
@@ -209,20 +209,20 @@ class FuelSystemStatus(StrEnum):   # mirrored in COMLab; sourced from DTC_VOCABU
 
 ### 5.3 OBDLiveDataPayload — canonical output schema (per T-FX-1)
 
-Replaces the v0.1 stub. Every field has a named consumer in COMLab's fault-atlas router or perception-contradiction detector. Source: `COMLab/comlab/schemas/ingestion.py`.
+Replaces the v0.1 stub. Every field has a named consumer in COMLab's fault-atlas router or perception-contradiction detector; rows marked *removed* are no longer in COMLab's model (OBDLab still emits them). Source: `COMLab/comlab/schemas/ingestion.py`.
 
 | Field | Type | Consumer in COMLab |
 |---|---|---|
 | `engine_warmed` | `bool` | Closed-loop analytics entry gate |
 | `total_trim_correction_delta` | `float` (−200..+200 %) | Rich/lean differential diagnosis |
 | `normalized_obd_lambda` | `float \| None` (0.7–1.3, Optional for no-OBD fallback per T-FX-7) | Perception-contradiction cross-check vs `lambda_chem` |
-| `ve_pct` | `float` (0–100 %) | VE fault verdicts (collapse, contamination, skew) |
-| `ve_validity` | `VEValidity` | Gates VE-derived findings |
+| `ve_pct` | `float` (0–100 %) | *removed* (T-AUD-186: no v2 reader) |
+| `ve_validity` | `VEValidity` | *removed* (T-AUD-186: no v2 reader) |
 | `rpm_state_bucket` | `EngineStateBucket` | Evidence weighting per operating regime |
 | `trim_analytics_gate` | `TrimAnalyticsGate` | Suppresses trim findings when blocked (cold, open-loop, WOT) |
-| `o2_failure_mode` | `O2FailureMode` | Gates trim-based findings when O2 has failed |
-| `maf_status` | `NodeMAFStatus` | Provenance flag — real sensor feed vs virtual emulation |
-| `map_status` | `NodeMAPStatus` | Provenance flag — real sensor feed vs back-calculated |
+| `o2_failure_mode` | `O2FailureMode` | *removed* (T-AUD-186: no v2 reader) |
+| `maf_status` | `NodeMAFStatus` | *removed* (T-AUD-4p: no reader) |
+| `map_status` | `NodeMAPStatus` | *removed* (T-AUD-4p: no reader) |
 | `freeze_frame_pids` | `FreezeFramePIDs?` | Freeze-frame snapshot at DTC set time |
 
 Raw `shrtft1` / `longft1` are **not** emitted — replaced by `total_trim_correction_delta`.
@@ -491,8 +491,8 @@ Triggers:
 
 | Context | Condition |
 |---|---|
-| `HISTORICAL_IDLE_FAULT` | `ff_engine_speed < 1000` AND `ff_calculated_load < 25.0` |
-| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 45.0` |
+| `HISTORICAL_IDLE_FAULT` | `ff_engine_speed < 1000` AND `ff_calculated_load < 30.0` |
+| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 70.0` |
 | `COLD_START_TRANSIT_FAULT` | `ff_coolant_temp < 60` °C |
 
 ---
@@ -540,7 +540,7 @@ Per `OBD Live PID Diagnostic Profiles.md`:
 | State | MAF reading (per liter displacement) |
 |---|---|
 | Curb idle (~800 RPM) | ~1 g/s per liter |
-| Stress idle (~4000 RPM, no load) | 3 – 5 g/s per liter, ~4× idle MAF |
+| Stress idle (VIN target, typically 3750 RPM, no load) | 3 – 5 g/s per liter, ~4× idle MAF |
 | WOT acceleration | up to 8 – 10 g/s per liter |
 
 **Double Whammy MAF skew:** MAF that **over-reads at low velocities** and **under-reads at high velocities** is the signature of a contaminated hot-wire sensor. Trims look fine at idle but go significantly positive at 4000 RPM.
@@ -781,6 +781,6 @@ The diagnostic discriminator: ECT ≥ 108°C with RPM ≥ 1000 RPM suggests the 
 
 - SAE J1979 OBD-II PID list — [GitHub OBDb/SAEJ1979](https://github.com/OBDb/SAEJ1979), [Wikipedia OBD-II PIDs](https://en.wikipedia.org/wiki/OBD-II_PIDs), [CSS Electronics PID table](https://www.csselectronics.com/pages/obd2-pid-table-on-board-diagnostics-j1979)
 - BAR Two-Speed Idle Test (2500 RPM specification) — [smog-tech-training.com](https://www.smog-tech-training.com/Two-Speed-Smog-Inspection.html), [Bureau of Automotive Repair cutpoints](https://www.bar.ca.gov/industry/tsi-cutpoints-table)
-- Virginia 9VAC5-91-440 two-speed idle spec (2200-2800 band) — [law.lis.virginia.gov](https://law.lis.virginia.gov/admincode/title9/agency5/chapter91/section440/)
+- Virginia 9VAC5-91-440 two-speed idle spec (2200-2800 band; a US rule, no longer used for the band) — [law.lis.virginia.gov](https://law.lis.virginia.gov/admincode/title9/agency5/chapter91/section440/)
 - Snap throttle test (PicoAuto methodology) — [picoauto.com](https://www.picoauto.com/library/automotive-guided-tests/intake-manifold-pressure-during-snap-test-gasoline/)
 - Ignition coil under-load testing rationale — [Standard Motor Products](https://www.standardbrand.com/en/products/ignition/ignition-coils/ignition-coil-breakdown-and-testing), [aa1car.com ignition coils](https://www.aa1car.com/library/ignition_coils.htm)

@@ -35,13 +35,13 @@ def test_vin_dna_instantiates_with_defaults():
     assert dna.fuel_delivery_type == "PORT_INJECTION"
     assert dna.euro_emission_category == "EURO_1"
     assert dna.resolved_horizon == "HORIZON_MODERN"
-    assert dna.stress_idle_rpm_target == 3000
+    assert dna.stress_idle_rpm_target == 3750
     assert dna.confidence == "NONE"
     assert dna.air_metering_strategy == "MAP_ONLY_SPEED_DENSITY"
     assert dna.rated_rpm is None
     # CoC fields are all None by default
     assert dna.target_lambda_v112 is None
-    assert dna.target_rpm_u2 is None
+    assert dna.idle_rpm_high is None
     assert dna.co_type_approval is None
     assert dna.noise_rpm is None
 

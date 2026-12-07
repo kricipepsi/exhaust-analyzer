@@ -5,7 +5,7 @@ doc: COM_WIKI
 version: v2.0
 date: 2026-06-20
 status: authoritative
-summary: Per-family diagnostic context for all 12 families, the discriminator that
+summary: Per-family diagnostic context for the 12 v1 families (v2 has 16; T-AUD-184), the discriminator that
   separates members within a family, and the ≥4 non-mutually-exclusive colliding pairs
   that bound top-1 accuracy and motivate the differential + delta rework.
 entities_defined:
@@ -27,7 +27,7 @@ related_chunks:
 - COMWIKI-10
 - COMWIKI-11
 sources:
-- comlab/config/kg/*.json (frozen)
+- comlab/config/kg/*.json (frozen; deleted in T-AUD-173, ADR-0012)
 - AUDIT_ANSWERS_COMLab.md Q10
 - REWORK_PLAN_COMLab.md §1/§3.D
 node_type: wiki
@@ -35,16 +35,11 @@ lab: comlab
 module: comlab
 subsystem: fault-atlas-kg
 implements:
-- labs/comlab/comlab/core/fault_atlas_kg.py
-- labs/comlab/comlab/config/kg/rich_mixture.json
+- labs/comlab/registry/rules/rich_mixture.json
 consumers:
-- 'comlab: labs/comlab/comlab/core/fault_atlas_kg.py 12-family JSON loading'
 - 'comlab: labs/comlab/comlab/core/fault_atlas_router.py family routing'
 - 'comlab: labs/comlab/comlab/analytics/delta_engine.py collision-set -> delta motivation'
-drift_guards:
-- labs/comlab/tests/unit/test_fault_atlas_kg.py
-- labs/comlab/tests/unit/test_kg_schema.py
-- labs/comlab/tests/unit/test_kg_population.py
+drift_guards: []
 tags:
 - comlab
 - fault-atlas-kg
@@ -71,7 +66,7 @@ starvation vs EGR dilution vs pre-O₂ exhaust leak (false lean). This is the **
 family** — many members share `LEAN_MIXTURE` and a positive trim. KG: `lean_condition.json`.
 
 **misfire (7)** {#CONCEPT_FAM_MISFIRE} — combustion dropout. Discriminator: *ignition vs fuelling
-vs mechanical*, and *localised vs global* (the `per_cylinder_misfire_counts` localiser,
+vs mechanical*, and *localised vs global* (the proposed `per_cylinder_misfire_counts` localiser, a field COMLab removed in T-AUD-186,
 `T-COMV2-MISFIRE-LOC-1`). Spark (COP arc, gap erosion, primary winding) vs fuel (dead injector)
 vs compression (low-compression mechanical). KG: `misfire.json`.
 
@@ -139,7 +134,7 @@ anecdotal (`COMWIKI-10`, `COMWIKI-12`). A within-noise delta is **not** diagnost
 
 ## Graph relations (explicit)
 
-**12 families** DEFINED_IN **comlab/config/kg/*.json** (frozen) + **COMWIKI-05 taxonomy**
+**12 v1 families** DEFINED_IN **registry/rules/*.json** (v2 has 16 rule files: adds charging_system, overheating, vacuum_leak, invalid_input, which have no section here; the v1 `config/kg/` is deleted) + **COMWIKI-05 taxonomy**
 **RULE_COLLISION_SET** BOUNDS **top-1 accuracy** AND MOTIVATES **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
 **colliding pairs** SEPARATED_BY **TEST_TWO_POINT (COMWIKI-11)** WHERE Δ is informative
 **catalyst_failure, mechanical_wear, sensor_fault, ecu_fault, non_starter** ON **Δ abstain set (COMWIKI-11)**
@@ -147,16 +142,16 @@ anecdotal (`COMWIKI-10`, `COMWIKI-12`). A within-noise delta is **not** diagnost
 
 ## Core Entities
 
-- **CONCEPT_FAM_RICH** — Rich mixture diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (rich_mixture.json)`.
-- **CONCEPT_FAM_LEAN** — Lean condition diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (lean_condition.json)`.
-- **CONCEPT_FAM_MISFIRE** — Combustion dropout diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (misfire.json)`.
-- **CONCEPT_FAM_SENSOR** — Perception vs truth sensor fault diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (sensor_fault.json)`.
-- **CONCEPT_FAM_ECU** — Adaptation saturated / closed-loop disabled diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (ecu_fault.json)`.
-- **CONCEPT_FAM_CATALYST** — Catalyst failure diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (catalyst_failure.json)`.
-- **CONCEPT_FAM_EXHAUST_LEAK** — Pre-O₂ air ingress diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (exhaust_leak.json)`.
-- **CONCEPT_FAM_IGNITION** — Electrical coil/CKP fault diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (ignition_fault.json)`.
-- **CONCEPT_FAM_MECH_WEAR** — Mechanical wear / low compression diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (mechanical_wear.json)`.
-- **CONCEPT_FAM_CAM_TIMING** — Timing chain stretch / phaser diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (cam_timing.json)`.
-- **CONCEPT_FAM_NONSTART** — No-spark / no-fuel non-starter diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (non_starter.json)`.
-- **CONCEPT_FAM_NOFAULT** — Optimal health sentinel diagnostic family. Consumer: `comlab/core/fault_atlas_kg.py (no_fault.json)`.
+- **CONCEPT_FAM_RICH** — Rich mixture diagnostic family. Consumer: `registry/rules/rich_mixture.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_LEAN** — Lean condition diagnostic family. Consumer: `registry/rules/lean_condition.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_MISFIRE** — Combustion dropout diagnostic family. Consumer: `registry/rules/misfire.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_SENSOR** — Perception vs truth sensor fault diagnostic family. Consumer: `registry/rules/sensor_fault.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_ECU** — Adaptation saturated / closed-loop disabled diagnostic family. Consumer: `registry/rules/ecu_fault.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_CATALYST** — Catalyst failure diagnostic family. Consumer: `registry/rules/catalyst_failure.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_EXHAUST_LEAK** — Pre-O₂ air ingress diagnostic family. Consumer: `registry/rules/exhaust_leak.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_IGNITION** — Electrical coil/CKP fault diagnostic family. Consumer: `registry/rules/ignition_fault.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_MECH_WEAR** — Mechanical wear / low compression diagnostic family. Consumer: `registry/rules/mechanical_wear.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_CAM_TIMING** — Timing chain stretch / phaser diagnostic family. Consumer: `registry/rules/cam_timing.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_NONSTART** — No-spark / no-fuel non-starter diagnostic family. Consumer: `registry/rules/non_starter.json` (v2; the v1 KG file is deleted).
+- **CONCEPT_FAM_NOFAULT** — Optimal health sentinel diagnostic family. Consumer: `registry/rules/no_fault.json` (v2; the v1 KG file is deleted).
 - **RULE_COLLISION_SET** — Colliding fault pairs sharing the same single-point signatures. Consumer: `comlab/core/fault_atlas_router.py and comlab/analytics/delta_engine.py (motivates delta / differential)`.

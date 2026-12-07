@@ -45,7 +45,7 @@ def _make_full_payload() -> dict:
         air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         confidence=VinConfidence.HIGH,
         target_lambda_v112=1.0,
-        target_rpm_u2=2500,
+        idle_rpm_high=2500,
     )
     return dna.to_json_payload()
 
@@ -73,7 +73,7 @@ class TestVinDNAFromJsonRoundTrip:
         assert reconstituted.air_metering_strategy == payload["air_metering_strategy"]
         assert reconstituted.confidence == payload["confidence"]
         assert reconstituted.target_lambda_v112 == 1.0
-        assert reconstituted.target_rpm_u2 == 2500
+        assert reconstituted.idle_rpm_high == 2500
         assert reconstituted.air_metering_architecture.has_maf_sensor is True
         assert reconstituted.air_metering_architecture.has_map_sensor is True
         assert (
@@ -99,16 +99,16 @@ class TestVinDNAFromJsonRoundTrip:
         """CoC fields not in payload should remain None."""
         payload = _make_full_payload()
         del payload["target_lambda_v112"]
-        del payload["target_rpm_u2"]
+        del payload["idle_rpm_high"]
         reconstituted = VinDNA.from_json(payload)
         assert reconstituted.target_lambda_v112 is None
-        assert reconstituted.target_rpm_u2 is None
+        assert reconstituted.idle_rpm_high is None
 
     def test_optional_coc_fields_preserved_when_present(self):
         payload = _make_full_payload()
         reconstituted = VinDNA.from_json(payload)
         assert reconstituted.target_lambda_v112 == 1.0
-        assert reconstituted.target_rpm_u2 == 2500
+        assert reconstituted.idle_rpm_high == 2500
 
 
 class TestVinDNAFromJsonMissingRequired:

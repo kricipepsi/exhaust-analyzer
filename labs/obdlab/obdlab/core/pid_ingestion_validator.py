@@ -7,6 +7,7 @@ Bank-2 null contract per OBDLab_KG_Wiki.md §3.1.
 
 import json
 import logging
+import math
 from pathlib import Path
 
 from obdlab.core.exceptions import PIDValidationError
@@ -24,6 +25,28 @@ _UNIT_CONVERSIONS = {
 }
 
 _DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
+
+
+def _is_bool(value: object) -> bool:
+    """True for bool and numpy.bool_ (not a bool subclass; obdlab does not import numpy) (T-AUD-113).
+
+    numpy 1.x names the type bool_, numpy 2.x names it bool.
+    """
+    kind = type(value)
+    return isinstance(value, bool) or (kind.__module__ == "numpy" and kind.__name__ in ("bool", "bool_"))
+
+
+def _require_finite_number(field: str, value: object) -> None:
+    """Raise PIDValidationError unless value is a finite int or float.
+
+    bool is not a measurement (T-AUD-109). NaN fails every bound comparison, so it
+    must be rejected here (T-AUD-109). An int is always finite: math.isfinite on a
+    huge int raises OverflowError, so only a float is tested (T-AUD-112).
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise PIDValidationError(f"{field}: expected numeric, got {type(value).__name__}")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise PIDValidationError(f"{field}: expected a finite value, got {value}")
 
 
 class PIDIngestionValidator:
@@ -49,6 +72,7 @@ class PIDIngestionValidator:
         bank-2 null contract breach.
         """
         sanitized = self._apply_unit_conversions(raw_user_inputs)
+        self._validate_number_of_banks(sanitized)
         self._validate_bounds(sanitized)
         self._check_dna_rpm(sanitized, dna_view)
         self._enforce_bank2_contract(sanitized)
@@ -56,6 +80,20 @@ class PIDIngestionValidator:
         self._validate_per_cylinder_misfire_counts(raw_user_inputs, sanitized)
         self._validate_ltft_cell_vector(raw_user_inputs, sanitized)
         return sanitized
+
+    def _validate_number_of_banks(self, sanitized: dict) -> None:
+        """number_of_banks is int 1 or 2; None means absent (default 1) (T-AUD-114).
+
+        Any other value skipped the bank-2 bounds (!= 2) and the bank-1 null contract (!= 1).
+        """
+        if "number_of_banks" not in sanitized:
+            return
+        banks = sanitized["number_of_banks"]
+        if banks is None:
+            sanitized["number_of_banks"] = 1
+            return
+        if _is_bool(banks) or not isinstance(banks, int) or banks not in (1, 2):
+            raise PIDValidationError(f"number_of_banks: expected int 1 or 2, got {banks!r}")
 
     def _validate_ltft_cell_vector(self, raw_user_inputs: dict, sanitized: dict) -> None:
         """Validate and ferry ltft_cell_vector.
@@ -77,19 +115,25 @@ class PIDIngestionValidator:
 
         sanitized_vector = {}
         for cell, ltft in vector.items():
+            if _is_bool(cell) or _is_bool(ltft):  # bool is not an index or a trim (T-AUD-113)
+                raise PIDValidationError(f"ltft_cell_vector: bool in cell {cell}: {ltft}")
             try:
                 cell_idx = int(cell)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:  # int(inf) (T-AUD-113)
                 raise PIDValidationError(
                     f"ltft_cell_vector: cell key must be integer, got {cell}"
                 ) from exc
 
             try:
                 ltft_val = float(ltft)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:
                 raise PIDValidationError(
                     f"ltft_cell_vector: LTFT for cell {cell} must be numeric, got {ltft}"
                 ) from exc
+            if not math.isfinite(ltft_val):  # NaN fails both range comparisons (T-AUD-113)
+                raise PIDValidationError(
+                    f"ltft_cell_vector: LTFT for cell {cell} must be finite, got {ltft_val}"
+                )
 
             if cell_idx < 0:  # wiki: research/chunks/fuel-trim/13
                 raise PIDValidationError(
@@ -125,16 +169,18 @@ class PIDIngestionValidator:
 
         sanitized_counts = {}
         for cyl, count in counts.items():
+            if _is_bool(cyl) or _is_bool(count):  # bool is not an index or a count (T-AUD-113)
+                raise PIDValidationError(f"per_cylinder_misfire_counts: bool in cylinder {cyl}: {count}")
             try:
                 cyl_idx = int(cyl)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:  # int(inf) (T-AUD-113)
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: cylinder key must be integer, got {cyl}"
                 ) from exc
 
             try:
                 cnt_val = int(count)
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:  # int(inf) is OverflowError (T-AUD-113)
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: misfire count for cylinder {cyl} must be integer, got {count}"
                 ) from exc
@@ -195,8 +241,16 @@ class PIDIngestionValidator:
                 if key.endswith(alt_suffix):
                     canon_key = key[: -len(alt_suffix)] + canon_suffix
                     # Only convert if the canonical field is not already present
-                    if canon_key not in inputs:
-                        result[canon_key] = convert_fn(value)
+                    # None means absent, as on a canonical key (T-AUD-112)
+                    if canon_key not in inputs and value is not None:
+                        _require_finite_number(key, value)
+                        try:
+                            converted = convert_fn(value)
+                        except OverflowError as exc:  # int too large for float (T-AUD-112)
+                            raise PIDValidationError(f"{key}: value too large to convert") from exc
+                        if not math.isfinite(converted):  # 1e308 * 6.895 is inf (T-AUD-112 review F1)
+                            raise PIDValidationError(f"{key}: value too large to convert")
+                        result[canon_key] = converted
                     # Drop the alternate — canonical form is the output
                     matched = True
                     break
@@ -227,10 +281,7 @@ class PIDIngestionValidator:
             if field in ("shrtft2", "longft2") and number_of_banks != 2:
                 continue
 
-            if not isinstance(value, (int, float)):
-                raise PIDValidationError(
-                    f"{field}: expected numeric, got {type(value).__name__}"
-                )
+            _require_finite_number(field, value)
 
             if value < bound["min"] or value > bound["max"]:
                 raise PIDValidationError(

@@ -1,6 +1,6 @@
 # ADR-0006: Separate the rule registry from the Fault-Atlas KG
 
-**Status:** Accepted
+**Status:** Superseded by ADR-0012 (the KG and `global_fault_registry.json` are deleted)
 
 **Context.** Two distinct kinds of knowledge meet at the verdict: *evaluation
 rules* (which operators/thresholds/horizons make a fault fire) and *enrichment*

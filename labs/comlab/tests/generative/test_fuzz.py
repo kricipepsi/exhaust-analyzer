@@ -64,10 +64,6 @@ def _wrong_sample_enum(raw: dict[str, Any]) -> None:
     raw["gas_lab_output"]["sample_validity"] = "NOT_A_VALIDITY"
 
 
-def _wrong_o2_enum(raw: dict[str, Any]) -> None:
-    raw["obd_live_data"]["o2_failure_mode"] = "NOT_AN_O2_MODE"
-
-
 def _wrong_routing_enum(raw: dict[str, Any]) -> None:
     raw["dtc_lab_output"]["routing_tags"] = ["NOT_A_ROUTING_TAG"]
 
@@ -85,7 +81,6 @@ _FUZZ_CASES: list[tuple[str, Callable[[dict[str, Any]], None]]] = [
     ("sentinel_minus_127", _negative_sentinel),
     ("sentinel_999", _high_sentinel),
     ("wrong_sample_enum", _wrong_sample_enum),
-    ("wrong_o2_enum", _wrong_o2_enum),
     ("wrong_routing_enum", _wrong_routing_enum),
     ("bad_dtc_regex", _bad_dtc_regex),
 ]

@@ -67,7 +67,7 @@ Partial-oxidation product. CO exists only if combustion happened but ran out of 
 
 ## 3.3 CO₂ — Carbon dioxide (vol %) {#GAS_CO2}
 
-End product of *complete* combustion — the "north star" of efficiency. Anything that disturbs combustion drops CO₂ below its ~15.5 % ceiling. CO₂ forms a bell curve against λ, peaking at λ ≈ 1.000.
+End product of *complete* combustion — the "north star" of efficiency. Anything that disturbs combustion drops CO₂ below its ceiling: about 14.7 % in theory for petrol, while analysers read up to about 16 % at a healthy idle (MOTOR 5-Gas Analysis 1998; Walker five-gas chart). CO₂ forms a bell curve against λ, peaking at λ ≈ 1.000.
 
 **Sensor:** NDIR ~4.3 µm. Highly stable, primary efficiency reference.
 

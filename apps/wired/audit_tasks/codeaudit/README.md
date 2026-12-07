@@ -10,6 +10,8 @@ unverified until a primary source confirms it. Companion of the GASLab wiki regi
 | `candidates_<group>.csv` | the script | `cand_id, file, line, sha, auto, text`; `auto=NON_DOMAIN` for trivial literals (-1, 0, 1, 2), indices, `range`/`round` arguments. |
 | `check_code_claims.py` | Cowork | Checks `claims_<group>.csv`: coverage, line identity, class, fields, values in the line, `same_as`, encoding. |
 | `claims_<group>.csv` | inventory rows (T-AUD-22a gaslab, later comlab, rest) | One row per claim. |
+| `crosscheck.py` | Cowork | `draft` writes `crosscheck_<group>.csv` (code claim vs wiki claim, closing values first; MATCH, MISMATCH or RULE); `check` passes a sheet with no RULE left (T-AUD-27..46). |
+| `crosscheck_<group>.csv` | the draft, then a cross-check row | One row per domain code claim: `verdict` MATCH, MISMATCH, CODE_ONLY or INTERNAL, with a note. |
 
 Groups: `gaslab` = `labs/gaslab/gaslab/*.py` (the ontology is in the wiki register); `comlab` = COMLab code, config
 and registry rules; `rest` = OBDLab, DTCLab, DNALab, SymptomLab, `apps/wired`, `apps/ui`. VINLab is out (VIN work

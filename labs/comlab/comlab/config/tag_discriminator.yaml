@@ -20,7 +20,7 @@
 #   supplies the arch §4 "promote DTC routing_tags into the rank weight" lever.
 #
 # Source: REG_FAILURE_TRIAGE.md (2026-06-02).
-# Consumer: fault_atlas_router.execute_triage_loop Phase 5 (bounded additive).
+# Consumer: FaultAtlasRouter.route() via _discriminator_families (bounded additive; the v1 execute_triage_loop is deleted).
 # wiki: data_flow_report.md §3 (DTCLab routing_tags consumer)
 
 discriminator_weight: 0.10

@@ -7,9 +7,7 @@ from uuid import uuid4
 
 import pytest
 
-import comlab.core.fault_atlas_router as router_module
 import registry.integration_shim as registry_shim
-from comlab.core.fault_atlas_router import RegistryRow
 from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
 from comlab.schemas.ingestion import (
     OrchestratorInboundRequest,
@@ -68,55 +66,8 @@ def _request(*, with_second_point: bool) -> OrchestratorInboundRequest:
     return OrchestratorInboundRequest.model_validate(payload)
 
 
-def _controlled_registry() -> list[RegistryRow]:
-    """Static winner first; delta-target mechanical-wear rule second."""
-    common = {
-        "target_horizons": ["HORIZON_MODERN"],
-        "preconditions": {},
-        "cross_domain_matrix": {
-            "gas_lab_state": "NORMAL_OPERATION",
-            "obd_live_pids": {},
-            "dtc_lab_status": {
-                "active_mil": False,
-                "p_code_match": [],
-                "fallback_strategy": "PROCEED_ON_MATCH_OR_EMPTY",
-            },
-        },
-    }
-    return [
-        RegistryRow.model_validate({
-            **common,
-            "fault_id": "ERR-CF-001",
-            "fault_name": "catalyst_efficiency_below_threshold",
-            "confidence_scoring": {
-                "base_weight": 0.85,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-        RegistryRow.model_validate({
-            **common,
-            "fault_id": "ERR-MW-001",
-            "fault_name": "head_gasket_fire_ring_failure",
-            "confidence_scoring": {
-                "base_weight": 0.75,
-                "bonus_on_dtc_match": 0.0,
-            },
-        }),
-    ]
-
-
-def _aggregator(*, enable_delta: bool) -> LabPipelineAggregator:
-    agg = LabPipelineAggregator(
-        use_v2_registry=False,
-        enable_delta=enable_delta,
-    )
-    agg._router.registry = _controlled_registry()
-    return agg
-
-
 def _v2_aggregator(*, enable_delta_v2: bool) -> LabPipelineAggregator:
     return LabPipelineAggregator(
-        use_v2_registry=True,
         enable_delta_v2=enable_delta_v2,
     )
 
@@ -219,70 +170,6 @@ def _patch_v2_registry(
     return rendered
 
 
-class _RecordingSpan:
-    def __init__(self, events: list[str]) -> None:
-        self._events = events
-
-    def __enter__(self) -> _RecordingSpan:
-        return self
-
-    def __exit__(self, *args: object) -> None:
-        return None
-
-    def is_recording(self) -> bool:
-        return True
-
-    def set_attribute(self, _name: str, _value: object) -> None:
-        return None
-
-    def add_event(
-        self,
-        name: str,
-        _attributes: dict[str, object] | None = None,
-    ) -> None:
-        self._events.append(name)
-
-
-class _RecordingTracer:
-    def __init__(self, events: list[str]) -> None:
-        self._events = events
-
-    def start_as_current_span(self, _name: str) -> _RecordingSpan:
-        return _RecordingSpan(self._events)
-
-
-@pytest.mark.e2e
-def test_delta_single_point_regression() -> None:
-    """Flag-on remains byte-identical when no second frame exists."""
-    request = _request(with_second_point=False)
-
-    disabled = _aggregator(enable_delta=False).process(request)
-    enabled = _aggregator(enable_delta=True).process(request)
-
-    assert enabled.model_dump(mode="json") == disabled.model_dump(mode="json")
-
-
-@pytest.mark.e2e
-def test_delta_two_point_activation(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Trusted two-point evidence promotes the matching runner-up family."""
-    events: list[str] = []
-    monkeypatch.setattr(
-        router_module,
-        "get_tracer",
-        lambda _name: _RecordingTracer(events),
-    )
-    request = _request(with_second_point=True)
-
-    disabled = _aggregator(enable_delta=False).process(request)
-    enabled = _aggregator(enable_delta=True).process(request)
-
-    assert disabled.diagnostic_verdict.fault_code == "ERR-CF-001"
-    assert enabled.diagnostic_verdict.fault_code == "ERR-MW-001"
-    assert enabled.diagnostic_verdict.fault_family == "mechanical_wear"
-    assert enabled.diagnostic_verdict.confidence_score == pytest.approx(0.92)
-    assert "delta_signature_applied" in events
-
-
 @pytest.mark.e2e
 def test_delta_v2_flag_off_regression(monkeypatch: pytest.MonkeyPatch) -> None:
     """The v2 production-default path is unchanged while its own flag is off."""
@@ -294,23 +181,6 @@ def test_delta_v2_flag_off_regression(monkeypatch: pytest.MonkeyPatch) -> None:
     assert output.diagnostic_verdict.fault_code == "CF-001"
     assert output.diagnostic_verdict.confidence_score == pytest.approx(0.85)
     assert rendered == []
-
-
-@pytest.mark.e2e
-def test_delta_parity_v1_and_v2(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Both rank paths apply the same trusted two-point family promotion."""
-    rendered = _patch_v2_registry(monkeypatch)
-    request = _request(with_second_point=True)
-
-    v1 = _aggregator(enable_delta=True).process(request)
-    v2 = _v2_aggregator(enable_delta_v2=True).process(request)
-
-    assert v1.diagnostic_verdict.fault_family == "mechanical_wear"
-    assert v2.diagnostic_verdict.fault_family == v1.diagnostic_verdict.fault_family
-    assert v2.diagnostic_verdict.confidence_score == pytest.approx(
-        v1.diagnostic_verdict.confidence_score
-    )
-    assert rendered == ["MW-001"]
 
 
 @pytest.mark.e2e

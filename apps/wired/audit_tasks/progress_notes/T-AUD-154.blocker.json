@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-154",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-154_v1_retire_tests_router_2(2).md",
+  "date": "2026-12-07",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 defines the conversion as switching to the v2 path (here: module fixture router -> router_v2) with no other change; the 3 SHARED test_catalyst_override_* tests then pass on v2, so R2 says KEPT, but their bodies still call execute_triage_loop, which the step-1 checker counts as a v1 switch, so criterion 1 cannot print SLICE OK.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-154_v1_retire_tests_router_2(2).md:52",
+      "task_says": "Convert = build the v2 path instead of v1: drop `use_v2_registry=False` (the default is v2), or set `USE_V2_REGISTRY` to `\"1\"`; change no assert. Run the test. It passes → keep it (KEPT).",
+      "tree_says": "apps/wired/audit_tasks/codeaudit/v1_slice_check.py:14 V1 = re.compile(r\"use_v2_registry\\s*=\\s*False|USE_V2_REGISTRY.{0,4}0|execute_triage_loop\"); :58 if V1.search(src): why.append(\"body names the v1 switch\")",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/unit/test_fault_atlas_router.py -k 'perception_axis or catalyst_override or test_route_'   # after the fixture-only conversion, before commit 5214cede",
+      "settling_output": "FAILED tests/unit/test_fault_atlas_router.py::test_route_returns_orchestrator_output\n1 failed, 7 passed, 65 deselected in 0.73s  (the 3 catalyst_override tests passed on router_v2 while still calling router_v2.execute_triage_loop)",
+      "severity": "soft",
+      "chosen_interpretation": "Converted the 3 tests to router_v2 and passed None as the verdict argument, as the production v2 call does (labs/comlab/comlab/core/fault_atlas_router.py:2205-2206, 'verdict unused'); apply_catalyst_damage_override reads only the request and analytics. No assert changed. This keeps the only COMLab coverage of the catalyst override, which is live on v2. If Cowork rules the conversion too wide, the alternative is to delete the 3 tests (D 27, K 4) from commit 5214cede.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Deleted 23 V1_ONLY tests and the 3 helpers and 3 imports only they used; converted 8 SHARED tests; deleted test_route_returns_orchestrator_output (fails on v2); commit 5214cede",
+    "Step 1 SLICE OK T-AUD-154 deleted 24 kept 7; step 2 0; step 3 543 passed"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit v1_slice_check.py or v1_test_slices.md (Cowork's files)",
+    "Did not change an assert to keep test_route_returns_orchestrator_output"
+  ],
+  "dispatch_rounds_spent": 1
+}

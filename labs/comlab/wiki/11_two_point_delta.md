@@ -76,7 +76,7 @@ master table) — so the engine **abstains rather than guesses**. *Files:*
 | Vacuum leak | `≤ −10` | `+15 … +25` | delta-relations/02 |
 | Fuel starvation | `≥ +10` | `0 … +5` | delta-relations/03 |
 | MAF under-report | `≥ +10` | `0 … +8` | delta-relations/04 |
-| Exhaust backpressure | `≤ −10` (elevated `≤ −12`) | `≈ 0` at low idle | delta-relations/05 |
+| Exhaust backpressure | `≤ −10` (elevated `≤ −12`) | `≈ 0` at low idle (inside the healthy \|trim\| ≤ 5 band) | delta-relations/05 |
 
 ### Δgas profile thresholds (HC/NOx ppm · λ) {#CONCEPT_DELTA_BANDS_GAS}
 

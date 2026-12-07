@@ -32,7 +32,7 @@ A proposal moves through a three-stage lifecycle before becoming part of the act
 
 1. **proposed:** The proposal is extracted, has a named target consumer, and is registered in the proposals registry. No logic exists in the codebase yet.
 2. **pinned:** A code path has been implemented to parse, reference, or read the proposal's telemetry, meaning the consumer is now a live reader.
-3. **graduated:** The proposal passes the `T-SEM-4` conformance gate (validating citations and named consumers), is merged into the live `global_fault_registry.json`, and its status is marked `graduated` (or it is retired from the proposals registry).
+3. **graduated:** The proposal passes the `T-SEM-4` conformance gate (validating citations and named consumers), is merged into the live v2 rules (`registry/rules/*.json`), and its status is marked `graduated` (or it is retired from the proposals registry).
 
 ---
 

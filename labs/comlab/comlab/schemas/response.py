@@ -107,10 +107,9 @@ class DiagnosticVerdict(BaseModel):
 
 
 class FaultEnrichment(BaseModel):
-    """KG node values projected into the response payload.
+    """Fault description values projected into the response payload.
 
-    Consumer: PRD §5.2; populated by Stage C enrichment from
-    ``FaultAtlasKG.resolve()`` (T-P3-1).
+    Consumer: PRD §5.2; populated by ``FaultAtlasRouter.route()`` on the v2 path.
     """
 
     component_group: str  # lld: §3.3 FaultEnrichment.component_group
@@ -139,5 +138,5 @@ class OrchestratorFinalUIOutput(BaseModel):
     execution_meta: ExecutionMeta
     diagnostic_verdict: DiagnosticVerdict
     performance_analytics: PerformanceAnalytics
-    fault_enrichment: FaultEnrichment  # lld: §3.3 — Stage C KG enrichment
+    fault_enrichment: FaultEnrichment  # lld: §3.3 — set by FaultAtlasRouter.route()
     user_input_echo_audit: UserInputEchoAudit  # lld: §3.3 — pass-through from assembler

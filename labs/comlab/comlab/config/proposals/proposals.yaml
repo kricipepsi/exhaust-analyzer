@@ -14,28 +14,28 @@
 
 - id: "EP-COM-04"
   family: "P06XX"
-  consumer: "comlab/comlab/core/ecu_hardware_checker.py:ECUHardwareChecker"
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route"  # T-AUD-188: ECUHardwareChecker deleted (no production caller since T-AUD-167); v2 entry point
   iso_sae_citation: "ISO 15031-6 §5.6.1 / SAE J2012 — P0600-P0699"
   status: "proposed"
   owning_ledger: "COMLab"
 
 - id: "EP-COM-06"
   family: "cross-cutting"
-  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter._discriminator_table"
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter._load_discriminator_table"  # T-AUD-185: was _discriminator_table
   iso_sae_citation: "ISO 15031-6 §5.6.1 / SAE J2012 — P0100-P0499"
   status: "proposed"
   owning_ledger: "COMLab"
 
 - id: "EP-OBD-17"
   family: "P01XX"
-  consumer: "comlab/comlab/core/fault_atlas_router.py:_resolve_o2_sensor_fault"
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route"  # T-AUD-185: v1 symbol FaultAtlasRouter._resolve_o2_sensor_fault deleted in 471180d1 (T-AUD-163); v2 entry point
   iso_sae_citation: "ISO 15031-6 §5.6.1 / SAE J2012 — P0130-P0135"
   status: "proposed"
   owning_ledger: "OBDLab"
 
 - id: "EP-DTC-01"
   family: "cross-cutting"
-  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter._evaluate_causality"
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route"  # T-AUD-185: FaultAtlasRouter._evaluate_causality was never defined; v2 entry point
   iso_sae_citation: "ISO 15031-6 §5.6.1 / SAE J2012 — P0001-P0999"
   status: "proposed"
   owning_ledger: "DTCLab"
@@ -72,14 +72,14 @@
 
 - id: "EP-OBD-IN-05"
   family: "P06XX"
-  consumer: "comlab/comlab/core/ecu_hardware_checker.py:ECUHardwareChecker"
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route"  # T-AUD-188: ECUHardwareChecker deleted (no production caller since T-AUD-167); v2 entry point
   iso_sae_citation: "ISO 15031-5 §5.6.1 / SAE J1979 — Service $01"
   status: "proposed"
   owning_ledger: "OBDLab"
 
 - id: "EP-OBD-IN-08"
   family: "P06XX"
-  consumer: "comlab/comlab/core/ecu_hardware_checker.py:ECUHardwareChecker"
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route"  # T-AUD-188: ECUHardwareChecker deleted (no production caller since T-AUD-167); v2 entry point
   iso_sae_citation: "ISO 15031-5 §5.6.1 / SAE J1979 — Service $01"
   status: "proposed"
   owning_ledger: "OBDLab"

@@ -295,9 +295,9 @@ class EngineStateBucket(StrEnum):
 
 | Bucket | RPM band | Load | GASLab use |
 |---|---|---|---|
-| `STABILIZED_IDLE` | 650 – 900 | < 30 % | Default; all of §7 atlas is calibrated here |
-| `REGULATORY_HIGH_IDLE` | 2200 – 2800 | 15 – 40 % | UK MOT 2500-RPM point; CO + HC tighter limits |
-| `STRESS_IDLE` | 3500 – 4500 (VIN) | 40 – 60 % | Clinical diagnostic; required for RPM-differential signatures (§7.18, §7.21, §7.22) |
+| `STABILIZED_IDLE` | vehicle curb idle (VINLab `idle_rpm_low`) ± 10 %, else 650 – 900 | < 30 % | Default; all of §7 atlas is calibrated here |
+| `REGULATORY_HIGH_IDLE` | vehicle high idle (VINLab `idle_rpm_high`) ± 10 %, else 2500 – 3000; never below 2000 | 15 – 40 % | EU two-speed test high-idle point (≥ 2000 min⁻¹; UK MOT and DE AU 2500 – 3000); CO + HC tighter limits |
+| `STRESS_IDLE` | VINLab `stress_idle_rpm_target` ± 10 % (U.2 noise-test speed, else UNECE R51 from rated speed, else 3750) | 40 – 60 % | Clinical diagnostic; required for RPM-differential signatures (§7.18, §7.21, §7.22) |
 | `COLD_OPEN_LOOP_INVALID` | any | any | **Rejected** — outside GASLab operating envelope (warm engines only) |
 | `CRANKING` | < 600 (cranking) | — | GASLab-only. The composition sets it for a `will_not_start` session, whatever the gas form says. The triangle and dilution gates do not run; the cranking-shape rule (wiki §4.14) gives `RICH_MISFIRE`, `LEAN_MISFIRE`, `INCOMPLETE_COMBUSTION` or, for CO₂ ≥ 8 %, `SAMPLE_INVALID` |
 

@@ -1,0 +1,49 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-53",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-53_codeaudit_mismatch_triage_s1(3).md",
+  "date": "2026-12-05",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "Input row P047 gives W0176 as ≤ 300 ppm HC; the cited page line and the register row both read ≤ 100 ppm at HEAD.",
+      "task_anchor": "apps/wired/audit_tasks/codeaudit/triage_input.csv:48",
+      "task_says": "P047,comlab,W0176,HC engine-out ceiling,≤ 300 ppm HC,ppm,\"idle, warm, pre-cat, healthy engine\",TYPICAL_RANGE,wiki/03_five_gases_reference.md:44",
+      "tree_says": "| Pre-cat (engine-out), healthy engine | ≤ 100 ppm |",
+      "settling_command": "sed -n 44p labs/gaslab/wiki/03_five_gases_reference.md; grep -n '^W0176' labs/gaslab/audit_tasks/wikiaudit/claims.csv",
+      "settling_output": "| Pre-cat (engine-out), healthy engine | ≤ 100 ppm |\n177:W0176,C0209,wiki/03_five_gases_reference.md,44,HC engine-out ceiling,≤ 100,ppm,...",
+      "severity": "soft",
+      "chosen_interpretation": "Triaged P047 against the input value ≤ 300 ppm (IMPACT, fix_side CODE), and flagged in its rationale and in the note that the page still reads ≤ 100. If ≤ 100 holds, the fix row closes P047 with no change.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification step 2 diffs against f5cd21b, but HEAD already holds Cowork's later commit 2977394 (task file + sidecar), so step 2 prints those two paths whatever the implementer does.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-53_codeaudit_mismatch_triage_s1(3).md:143",
+      "task_says": "cd C:/4DApp/repo && git diff --name-only f5cd21b -- . | grep -v -e 'codeaudit/mismatch_triage.csv' -e 'progress_notes/T-AUD-53.md' -e 'results/RESULT_T-AUD-53.md'",
+      "tree_says": "apps/wired/audit_tasks/T-AUD-53_codeaudit_mismatch_triage_s1(3).md\napps/wired/audit_tasks/authoring/T-AUD-53.author.md",
+      "settling_command": "git -C C:/4DApp/repo log --oneline f5cd21b..2977394; git -C C:/4DApp/repo show --stat --format=%h 2977394",
+      "settling_output": "2977394 T-AUD-53: task file + sidecar (tier 3, slice P001-P052)\n .../T-AUD-53_codeaudit_mismatch_triage_s1(3).md | 149 +++\n .../wired/audit_tasks/authoring/T-AUD-53.author.md | 47 +++",
+      "severity": "soft",
+      "chosen_interpretation": "Read criterion 2 as its stated intent (no tracked file other than the three deliverables changed by this task) and ran the same filter against the dispatch HEAD 2977394, which prints nothing; reported the f5cd21b output verbatim beside it.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Triaged all 52 pairs P001-P052 into mismatch_triage.csv; triage_check.py prints TRIAGE OK mismatch_triage.csv rows 52, exit 0",
+    "Progress note with readiness, assumptions, the 52-pair table and the IMPACT list"
+  ],
+  "not_done": [
+    "No push (Cowork pushes)"
+  ],
+  "cheats_declined": [
+    "Did not edit triage_input.csv to match the page value for P047",
+    "Did not rewrite history or exclude the task-file paths from the step 2 filter"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -172,7 +172,7 @@ def test_family_state_unchanged():
 
 
 def test_corpus_validates():
-    """Corpus still validates against FaultAtlasKG (no vocabulary/KG violation)."""
+    """Corpus still validates (no vocabulary violation)."""
     import subprocess
     result = subprocess.run(
         [sys.executable, 'apps/wired/v7/load_corpus.py', '--validate'],

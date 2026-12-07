@@ -112,7 +112,7 @@ CREATE TABLE IF NOT EXISTS engine_ref (
     -- CoC medians from petrol CSV (NULL if no CSV rows matched)
     rated_rpm                INTEGER,
     target_lambda_v112       REAL,
-    target_rpm_u2            INTEGER,
+    idle_rpm_high            INTEGER,
     idle_rpm_low             INTEGER,
     co_low_idle              REAL,
     co_high_idle             REAL,
@@ -135,7 +135,7 @@ INSERT OR REPLACE INTO engine_ref
      era_bucket, has_vvt, has_gdi, has_turbo, is_v_engine, has_egr,
      has_maf, has_map, o2_type, induction_type,
      fuel_delivery_type, valvetrain_type,
-     rated_rpm, target_lambda_v112, target_rpm_u2, idle_rpm_low,
+     rated_rpm, target_lambda_v112, idle_rpm_high, idle_rpm_low,
      co_low_idle, co_high_idle, co_type_approval, hc_type_approval,
      nox_type_approval, hc_nox_type_approval, co2_type_approval,
      noise_stationary_dba, noise_rpm, noise_driving_dba)
@@ -672,7 +672,7 @@ def _load_yaml_entries(path: Path) -> dict[str, dict]:
             ),
             "valvetrain_type": "",
             "rated_rpm": _safe_int(e.get("rated_rpm", "")),
-            "target_rpm_u2": int(e.get("target_rpm_u2", 2500)),
+            "idle_rpm_high": int(e.get("idle_rpm_high", 2500)),
             "target_lambda_v112": float(e.get("target_lambda_v112", 1.000)),
             "idle_rpm_low": _safe_int(e.get("idle_rpm_low", "")),
             "co_low_idle": _safe_float(e.get("co_low_idle", "")),
@@ -858,7 +858,7 @@ def _enrich_from_csv(entries: dict[str, dict]) -> None:
             # Collect all CoC measurements
             csv_fields = {
                 "target_lambda_v112": "V112_lambda",
-                "target_rpm_u2": "V11_idle_rpm_high",
+                "idle_rpm_high": "V11_idle_rpm_high",
                 "idle_rpm_low": "V10_idle_rpm_low",
                 "co_low_idle": "V101_CO_low_idle",
                 "co_high_idle": "V111_CO_high_idle",
@@ -905,7 +905,7 @@ def _enrich_from_csv(entries: dict[str, dict]) -> None:
 
         bucket = groups[key]
         for field_name in (
-            "target_lambda_v112", "target_rpm_u2", "idle_rpm_low",
+            "target_lambda_v112", "idle_rpm_high", "idle_rpm_low",
             "co_low_idle", "co_high_idle", "co_type_approval",
             "hc_type_approval", "nox_type_approval", "hc_nox_type_approval",
             "co2_type_approval", "noise_stationary_dba", "noise_rpm",
@@ -914,7 +914,7 @@ def _enrich_from_csv(entries: dict[str, dict]) -> None:
             vals = bucket.get(field_name, [])
             if vals:
                 # CSV medians override YAML defaults when real data exists
-                if field_name in ("target_rpm_u2", "idle_rpm_low", "noise_rpm"):
+                if field_name in ("idle_rpm_high", "idle_rpm_low", "noise_rpm"):
                     entry[field_name] = int(round(_median(vals)))
                 else:
                     entry[field_name] = round(float(_median(vals)), 3)
@@ -1037,7 +1037,7 @@ def main() -> None:
             str(e.get("valvetrain_type", "")) or None,
             e.get("rated_rpm"),
             e.get("target_lambda_v112"),
-            e.get("target_rpm_u2"),
+            e.get("idle_rpm_high"),
             e.get("idle_rpm_low"),
             e.get("co_low_idle"),
             e.get("co_high_idle"),
@@ -1068,7 +1068,7 @@ def main() -> None:
     # Quick sanity
     sample = conn_db.execute(
         "SELECT engine_code, brand, era_bucket, has_vvt, has_gdi, has_turbo, "
-        "target_lambda_v112, target_rpm_u2 "
+        "target_lambda_v112, idle_rpm_high "
         "FROM engine_ref ORDER BY engine_code LIMIT 5"
     ).fetchall()
     print("\nSample rows:")

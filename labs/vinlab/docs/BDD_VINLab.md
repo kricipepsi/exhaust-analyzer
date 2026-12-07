@@ -189,10 +189,10 @@ Feature: Derived fields come from deterministic overlay rules
       | false| true | MAP_ONLY       | MAP_ONLY_SPEED_DENSITY   |
       | false| false| MAP_ONLY       | MAP_ONLY_SPEED_DENSITY   |
 
-  Scenario: Stress-idle RPM is targeted by era + induction + fuel
-    Given a EURO_1 naturally-aspirated engine
+  Scenario: Stress-idle RPM follows the type-approval data
+    Given a vref row with no noise_rpm and rated_rpm = 4000
     When the stress-idle RPM is derived
-    Then stress_idle_rpm_target = 3000
+    Then stress_idle_rpm_target = 3000 (UNECE R51: 0.75 x rated speed)
 
   Scenario: Cylinder count is inferred only when unresolved
     Given cylinder_count is still 0 after CSV and vref.db

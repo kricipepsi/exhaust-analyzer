@@ -165,7 +165,7 @@ fields):
 |---------|--------|----------------|
 | Air metering | `overlay/air_metering.py` | `(has_maf, has_map)` → `(primary_load_calculation, air_metering_strategy)` |
 | Horizon | `overlay/horizon.py` | `euro_emission_category` → `Horizon` |
-| Stress RPM | `overlay/stress_rpm.py` | `(euro, induction, fuel, displacement, horizon)` → `int` |
+| Stress RPM | `overlay/stress_rpm.py` | `(noise_rpm, rated_rpm)` → `int` (U.2, else R51, else 3750) |
 | Upstream O2 | `overlay/switches.py` | `(year, fuel_delivery, o2_hint)` → `UpstreamO2Type` |
 | Cylinder fallback | `overlay/cylinder_heuristic.py` | `(engine_code, displacement, brand)` → `CylinderHint` |
 

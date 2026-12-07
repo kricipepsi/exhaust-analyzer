@@ -33,7 +33,7 @@ sign-off" (§12) are all now resolved in code; §12 records the resolutions.
 - The Fault-Atlas KG ships as a **directory of 13 per-family JSON files** under
   `comlab/config/kg/` (plus `_kg_schema.json`), not a single file (resolves §12 Q2).
 - Three modules the v1.0 draft did not name are now load-bearing:
-  `core/perception_contradiction.py`, `core/ecu_hardware_checker.py`, and
+  `core/perception_contradiction.py`, `core/ecu_hardware_checker.py` (deleted in T-AUD-188), and
   `analytics/delta_engine.py` (the two-operating-point Δ engine feeding the
   router's Phase 5).
 - `execution_meta.lab_routing_directive` is **surfaced** in the outbound payload
@@ -58,7 +58,7 @@ sign-off" (§12) are all now resolved in code; §12 records the resolutions.
 **Non-goals of this HLD:**
 
 - File-level class signatures and method bodies — `COMLab_LLD.md`.
-- JSON schema files for `global_fault_registry.json` and the KG files — `COMLab_LLD.md` §8.
+- JSON schema files for the config files — `COMLab_LLD.md` §8.
 - Resource budgets, latency targets, deployment topology — `COMLab_DLD.md`.
 - Wizard screen flow, plausibility error copy, UI gating decisions — `COMLab_PRD.md`.
 
@@ -67,6 +67,11 @@ sign-off" (§12) are all now resolved in code; §12 records the resolutions.
 ## 0. Shipped-code deltas (T-AUD-18e)
 
 Parts of this document predate the shipped package. Where the text and this table disagree, the table states the code (measured by T-AUD-11g, re-checked on `fix/T-AUD-18d`). The behaviour decisions are T-AUD-3's; when it changes the code, it updates this table.
+
+**v1 path retired (T-AUD-163, T-AUD-171 to T-AUD-173).** The v1 triage loop, `global_fault_registry.json`, the
+Fault-Atlas KG (`fault_atlas_kg.py`, `schemas/kg.py`, `config/kg/`) and their tests are deleted. Stage B is
+`FaultAtlasRouter.route()`, which delegates to the v2 registry shim (`registry/integration_shim.py`); the shim
+also fills `fault_enrichment`. There is no Stage C. Sections marked RETIRED and the v1 steps of §4.2 stay as history.
 
 | HLD says | Shipped code |
 |---|---|
@@ -88,9 +93,9 @@ Parts of this document predate the shipped package. Where the text and this tabl
 COMLab is the **read-only fusion gate** at the terminal end of the 4DLab
 pipeline: it accepts pre-validated, DNA-aware JSON fragments from GASLab,
 OBDLab, and DTCLab (each of which already saw the `VehicleDNA` on the way in),
-runs a deterministic rule-engine triage scored against a flat fault registry,
-decorates the winning verdict with structured component metadata from a
-passive Fault-Atlas Knowledge Graph, and emits one
+runs a deterministic rule-engine triage scored against the v2 rule registry,
+decorates the winning verdict with structured component metadata from the
+winning rule (the v1 Knowledge Graph is retired, §0), and emits one
 `OrchestratorFinalUIOutput` JSON payload to the UI.
 
 **Scope (binding, per `wiki/04_horizon_eras.md`):** the engine targets **petrol
@@ -159,12 +164,10 @@ narrower, cleaner job.
                 │     stage A — pydantic + fatal gates +       │
                 │               DNA projection + routing       │
                 │               directive + degradation mode   │
-                │     stage B — fault atlas registry walk      │
+                │     stage B — v2 registry shim (§0)          │
                 │               (horizon + hardware + symptom  │
                 │                pruning, polymorphic O₂ math, │
                 │                catalyst-damage override)     │
-                │     stage C — fault-atlas KG enrichment      │
-                │               (NEW — §5)                     │
                 │     stage D — power-loss analytics           │
                 │                                              │
                 │   produces:                                  │
@@ -205,13 +208,13 @@ COMLab and belongs in a sibling lab or in DNALab.
 2. **Project** — none in COMLab. The assembler builds each lab's slim DNA
    view before it calls the lab (see §6).
 
-3. **Triage** — the flat `global_fault_registry.json` is walked, pruned by
+3. **Triage** — the v2 registry (`registry/integration_shim.py`) is walked, pruned by
    horizon + hardware + symptom, scored, and one winning fault is selected.
    This is the rule engine. It is deterministic, has no graph traversal at
    runtime, and never modifies any input.
 
-4. **Enrich and serialize** — the winning `fault_id` is looked up in the new
-   Fault-Atlas Knowledge Graph (§5) to attach structured repair metadata;
+4. **Enrich and serialize** — the v2 shim attaches the winning rule's
+   structured repair metadata (`fault_enrichment`, §5.2; the v1 KG lookup is retired, §0);
    power-loss analytics are computed; the assembled
    `OrchestratorFinalUIOutput` JSON is returned. This is the only outbound
    side of the COMLab boundary.
@@ -285,6 +288,9 @@ This pipeline is the HLD-level expansion of
 
 ### 4.2 Stage B — `fault_atlas_router.py` (the rule engine)
 
+v1 steps retired (§0): `route()` delegates loading, pruning and scoring to the v2 registry shim. The steps below
+record the v1 design.
+
 1. **Load registry.** `global_fault_registry.json` parsed once at boot;
    the hot path uses the cached list.
 2. **Prune by horizon.** Drop rows where
@@ -305,7 +311,7 @@ This pipeline is the HLD-level expansion of
    per the fault's `fallback_strategy` → confidence score
    (`base_weight + bonus_on_dtc_match`, capped at 1.0).
 6. **Polymorphic O₂ math** via `vin_dna.emissions.upstream_o2_type`
-   (4-value enum incl. `WIDEBAND_NB_SIM` per T-FX-4); polymorphic VE
+   (5-value enum incl. `WIDEBAND_NB_SIM` per T-FX-4 and `NONE`); polymorphic VE
    math via `vin_dna.air_metering_strategy` per the canonical mapping
    in `SEMANTIC_CONTRACT.md` §6.2 / §6.3.
 7. **Catalyst-damage-imminent override.** If
@@ -325,7 +331,7 @@ This pipeline is the HLD-level expansion of
    take their `fault_id`s, union with editor-curated KG siblings, dedupe, cap at
    5. They feed the runner-up panel in the UI.
 
-### 4.3 Stage C — `fault_atlas_kg.py` (NEW — Fault-Atlas Knowledge Graph)
+### 4.3 Stage C — `fault_atlas_kg.py` — RETIRED (deleted in T-AUD-172)
 
 1. **Lookup.** `fault_atlas_kg.resolve(winning_fault_id)` returns a
    `FaultEnrichment` dict (§5.2). The KG is loaded once at boot from
@@ -359,6 +365,9 @@ Pack the `OrchestratorFinalUIOutput` per §7.4. `session_id` and
 ---
 
 ## 5. The Fault-Atlas Knowledge Graph (KG) — the new piece
+
+The KG files and loader are retired (§0). The v2 shim fills `fault_enrichment`, so §5.2 still names the output
+fields; the KG parts of §5.1 and §5.3 are v1 history.
 
 This section is the architectural change `COMLabDesign.md` exists to
 introduce, distilled to what actually ships.
@@ -399,7 +408,7 @@ strikes any field without one.
 
 | Field | Type | Named consumer (code path) | Justification |
 |---|---|---|---|
-| `fault_id` | str | `fault_atlas_router.execute_triage_loop` (join key into KG) | Already exists in `global_fault_registry.json`; the join is the KG's purpose. |
+| `fault_id` | str | the v2 registry shim's winning rule (`registry/integration_shim.py`) | Was the v1 join key into the KG (retired, §0). |
 | `fault_name` | str | `response.diagnostic_verdict.fault_name` | Already in `OrchestratorFinalUIOutput`. KG is the authoritative source so registry rows do not duplicate the string. |
 | `fault_family` | enum (`FaultFamily`) | `response.diagnostic_verdict.fault_family` | Already in the response shape per `DNALab_TO_COMLab_FLOW.md` §5. KG owns the grouping. |
 | `component_group` | str | `response.fault_enrichment.component_group` → UI grouping chip | Lets UI group runner-up faults by physical assembly without parsing fault names. |
@@ -441,7 +450,7 @@ fault_name, confidence_score | null}` — `null` for editor-curated
 siblings that did not fire this session. An editor-curated sibling carries its `fault_id` as
 `fault_name` (the router sets `fault_name=sibling_id`, T-AUD-18a).
 
-### 5.4 The on-disk shape (HLD-level — LLD will finalise the JSON schema)
+### 5.4 The on-disk shape (HLD-level — LLD will finalise the JSON schema) — RETIRED (deleted in T-AUD-173)
 
 ```jsonc
 {
@@ -475,7 +484,7 @@ needs richer edges (e.g. `(fault) -[caused_by]-> (root_cause)`), the
 field set will grow under §10's change protocol — not before there is a
 consumer for it.
 
-### 5.5 Consistency contract with the rule registry
+### 5.5 Consistency contract with the rule registry — RETIRED (deleted in T-AUD-172)
 
 Every `fault_id` that appears in `global_fault_registry.json` MUST have
 a corresponding node in the `comlab/config/kg/` directory. Every `fault_id` in the
@@ -659,26 +668,22 @@ labs/comlab/
 │   ├── schemas/
 │   │   ├── ingestion.py        OrchestratorInboundRequest + producer mirrors
 │   │   ├── response.py         OrchestratorFinalUIOutput (§7.4)
-│   │   ├── vocabulary.py       locked enums (single cross-lab source of truth)
-│   │   └── kg.py               KGNode / KGFile types
+│   │   └── vocabulary.py       locked enums (single cross-lab source of truth)
 │   ├── core/
 │   │   ├── horizon_context_injector.py   reads resolved_horizon; no VIN parsing (§3)
 │   │   ├── symptom_router.py             SymptomDNA → LabRoutingDirective
 │   │   ├── lab_pipeline_aggregator.py    Stage A + pipeline entry (§4.1)
 │   │   ├── perception_contradiction.py   λ-truth vs λ-perception (§4.1 step 7)
-│   │   ├── ecu_hardware_checker.py        ECU digital-lie detector (DEP-9)
-│   │   ├── fault_atlas_router.py         Stage B 5-phase triage (§4.2)
-│   │   └── fault_atlas_kg.py             Stage C — KG loader + resolver (§5)
+│   │   ├── ecu_hardware_checker.py        ECU digital-lie detector (DEP-9) — deleted T-AUD-188
+│   │   └── fault_atlas_router.py         Stage B: delegates to the v2 registry shim (§4.2)
 │   ├── analytics/
 │   │   ├── power_loss_analytics.py       Stage D (§4.4)
-│   │   └── delta_engine.py               two-operating-point Δ engine → router Phase 5
+│   │   └── delta_engine.py               two-operating-point Δ engine → v2 scored-rule rank boost
 │   ├── observability/
 │   │   └── _tracer.py                    OpenTelemetry-or-no-op span tracer
 │   └── config/
-│       ├── global_fault_registry.json    rule rows (registry-only after KG split)
 │       ├── eras_sensitivity_masks.yaml   per-horizon threshold masks
-│       ├── symptom_prior.yaml  tag_discriminator.yaml  proposals/
-│       └── kg/                            13 per-family JSON files + _kg_schema.json (§5)
+│       └── symptom_prior.yaml  tag_discriminator.yaml  proposals/
 └── tests/                unit / e2e / integration / regression / generative
 ```
 
@@ -687,7 +692,7 @@ reader over the inbound `VehicleDNA` plus the `eras_sensitivity_masks.yaml`
 lookup — it does not parse the VIN or re-derive the horizon (the v1.0 rename to
 `horizon_resolver.py` was not taken; the name stays). The one sanctioned
 non-lab Python import is `registry.integration_shim` (`fault_atlas_router.py`
-~L1845), a one-way dependency on the repo-root `registry/`, not a cross-lab
+`route()`), a one-way dependency on the repo-root `registry/`, not a cross-lab
 import.
 
 ---
@@ -711,7 +716,7 @@ ambiguity.
    the rule engine, the catalyst calculation, or the KG node count
    bands depend on must have a comment citing the source wiki
    (`GAS_WIKI.md §X`, `OBD_VOCABULARY.md §Y`, etc.). The LLD will
-   enforce this in `global_fault_registry.json` rows and inside
+   enforce this in the registry rule files and inside
    `power_loss_analytics.py`.
 4. **No re-extraction of the canonical graph.** Each sibling lab's
    `graphify-out/graph.json` is authoritative and read-only. COMLab
@@ -742,7 +747,7 @@ because every JSON change here is a contract change. To summarise:
   JSON shape):** RFC document required, 7-day comment window, all
   producer labs sign off.
 
-The KG file (`fault_atlas_kg.json`) carries its own `schema_version`
+(Retired with the KG, §0.) The KG file (`fault_atlas_kg.json`) carried its own `schema_version`
 (starts at "1.0"). KG **content** edits (adding a node, fixing a
 remediation step, adjusting a `differential_siblings` list) are minor
 bumps to the KG file, not to the contract. KG **schema** edits
@@ -781,7 +786,7 @@ with the rest of 4DLab.
 
 The v1.0 draft's six sign-off questions are all now settled in the shipped
 package. Recorded here for traceability; the binding rationale for the
-architecturally significant ones lives in `docs/adr/`.
+architecturally significant ones lives in `docs/adr/`. Items 2 and 3 (the KG) were later retired (§0).
 
 1. **Differential siblings — runtime top-N / total cap.** Resolved: total cap
    **5** (`DiagnosticVerdict.differential_siblings` is `max_length=5`, KGNode

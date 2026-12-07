@@ -66,7 +66,7 @@ Read in order for a full pass; jump directly when you need one rule.
 
 | Chunk | Title | Covers (v1 §) | v2 additions |
 |---|---|---|---|
-| `01_dtc_state_lifecycle.md` | DTC state lifecycle & monitor readiness | §1 | DTC-state authoritative pin (3/3/40 cycles); readiness/monitor-status trust gate **[PROPOSAL]**; one-trip/two-trip maturation + corpus skew |
+| `01_dtc_state_lifecycle.md` | DTC state lifecycle & monitor readiness | §1 | DTC-state authoritative pin (2/3/40 cycles); readiness/monitor-status trust gate **[PROPOSAL]**; one-trip/two-trip maturation + corpus skew |
 | `02_freeze_frame_validity.md` | Freeze-frame validity gates & interpretation | §2, §3, §4 | Mandated freeze-frame parameter-set pin |
 | `03_fuel_trim_grammar.md` | Fuel-trim formulas, patterns, healing | §5, §12 | — |
 | `04_mode06_monitors.md` | Mode `$06` as pre-DTC early warning | §6 | MID/TID early-warning reference |
@@ -165,5 +165,5 @@ registry (`comlab/config/proposals/`), never silently in the live KG/registry.
 - **DTCWIKI-00-INDEX** — Authoritative index & reading map for the DTCLab v2 wiki corpus (13 chunks). Consumer: `T-DTC-GRAPH-AST`.
 - **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, and COMLab.
 - **DTCLabPayload** — Canonical output payload emitted by DTCLab to COMLab. Consumer: `dtclab/schemas/payload.py`, COMLab ingestion.
-- **DTCRoutingTag** — 18-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`.
+- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`.
 

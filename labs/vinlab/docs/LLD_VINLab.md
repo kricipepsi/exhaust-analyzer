@@ -167,8 +167,8 @@ EURO_5/6 & GDI                                       → 4500   # HPFP fully loa
 LEGACY → 3000 ; ADAPTIVE → 3500 ; MODERN/unknown → 4000
 ```
 
-`VinDNA.stress_idle_rpm_target` default is `3000` (Euro 1 NA 1.0 L baseline, contract
-§6.5).
+`VinDNA.stress_idle_rpm_target` default is `3750` (`STRESS_DEFAULT`, `IDLE_RPM_SOLUTION.md` decision 3). The decoder
+sets it with `stress_idle_rpm(noise_rpm, rated_rpm)`: vref `noise_rpm` (U.2) if 2800-5000, else UNECE R51 from `rated_rpm`, else 3750 (T-AUD-127).
 
 ---
 

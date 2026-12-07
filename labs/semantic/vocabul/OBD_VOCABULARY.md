@@ -507,8 +507,8 @@ Triggers:
 
 | Context | Condition |
 |---|---|
-| `HISTORICAL_IDLE_FAULT` | `ff_engine_speed < 1000` AND `ff_calculated_load < 25.0` |
-| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 45.0` |
+| `HISTORICAL_IDLE_FAULT` | `ff_engine_speed < 1000` AND `ff_calculated_load < 30.0` |
+| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 70.0` |
 | `COLD_START_TRANSIT_FAULT` | `ff_coolant_temp < 60` °C |
 
 ---

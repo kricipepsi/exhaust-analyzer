@@ -63,7 +63,7 @@ for tag, gate_name in GATED_TAGS.items():
 CONTEXT_AXIS: list[tuple[float, int, float, HistoricalFaultContext]] = [
     (25.0, 800, 20.0, HistoricalFaultContext.COLD_START_TRANSIT_FAULT),
     (90.0, 800, 20.0, HistoricalFaultContext.HISTORICAL_IDLE_FAULT),
-    (90.0, 2500, 65.0, HistoricalFaultContext.HISTORICAL_LOAD_FAULT),
+    (90.0, 2500, 75.0, HistoricalFaultContext.HISTORICAL_LOAD_FAULT),
     (90.0, 1500, 35.0, HistoricalFaultContext.UNKNOWN),
 ]
 

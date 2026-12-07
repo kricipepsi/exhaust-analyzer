@@ -26,11 +26,6 @@ def repo_root() -> Path:
 
 
 @pytest.fixture(scope="session")
-def registry_path(repo_root: Path) -> Path:
-    return repo_root / "comlab" / "config" / "global_fault_registry.json"
-
-
-@pytest.fixture(scope="session")
 def era_masks_path(repo_root: Path) -> Path:
     return repo_root / "comlab" / "config" / "eras_sensitivity_masks.yaml"
 

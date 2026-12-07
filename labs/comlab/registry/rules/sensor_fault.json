@@ -5,7 +5,7 @@
     {
       "rule_id": "SF-001",
       "fault_family": "sensor_fault",
-      "description": "Upstream O2 sensor slow/lazy response \u2014 biased high: gas analyser confirms stoichiometric chemistry (normal operation) while OBD lambda perception is biased high (sensor reads falsely rich, ECU under-fuels). Sensor still switches but cross-counts are sluggish. No circuit DTC \u2014 the sensor works, just too slowly. v1 ERR-SF-001 perception_flag path, v2 evidence-tier form",
+      "description": "Upstream O2 sensor slow/lazy response \u2014 biased high: gas analyser confirms stoichiometric chemistry (normal operation) while the O2 voltage is biased high (sensor reads falsely rich, so OBD lambda reads below GASLab lambda; ECU under-fuels). Sensor still switches but cross-counts are sluggish. No voltage-circuit DTC (P0131/P0132; P0134 no-activity stays compatible) \u2014 the sensor works, just too slowly. v1 ERR-SF-001 perception_flag path, v2 evidence-tier form",
       "chemistry_evidence": [
         {
           "state": "O2_SENSOR_BIASED_HIGH",
@@ -24,11 +24,22 @@
         },
         {
           "pid": "o2_voltage",
-          "operator": "ge",
-          "value": 0.55,
+          "operator": "gt",
+          "value": 0.6,
           "tier": "DEFINITIVE",
           "units": "V",
           "wiki_ref": "OBD_VOCABULARY \u00a712.1"
+        }
+      ],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0131",
+            "P0132"
+          ],
+          "strategy": "none_present",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
       ],
       "base_weight": 0.85,
@@ -50,7 +61,7 @@
     {
       "rule_id": "SF-002",
       "fault_family": "sensor_fault",
-      "description": "Upstream O2 sensor slow/lazy response \u2014 biased low: gas analyser confirms stoichiometric chemistry (normal operation) while OBD lambda perception is biased low (sensor reads falsely lean, ECU over-fuels). Sensor still switches but cross-counts are sluggish. v1 ERR-SF-001 second perception-flag variant, v2 evidence-tier form",
+      "description": "Upstream O2 sensor slow/lazy response \u2014 biased low: gas analyser confirms stoichiometric chemistry (normal operation) while the O2 voltage is biased low (sensor reads falsely lean, so OBD lambda reads above GASLab lambda; ECU over-fuels). Sensor still switches but cross-counts are sluggish. No voltage-circuit DTC (P0131/P0132; P0134 no-activity stays compatible). v1 ERR-SF-001 second perception-flag variant, v2 evidence-tier form",
       "chemistry_evidence": [
         {
           "state": "O2_SENSOR_BIASED_LOW",
@@ -69,11 +80,22 @@
         },
         {
           "pid": "o2_voltage",
-          "operator": "le",
-          "value": 0.35,
+          "operator": "lt",
+          "value": 0.4,
           "tier": "DEFINITIVE",
           "units": "V",
           "wiki_ref": "OBD_VOCABULARY \u00a712.1"
+        }
+      ],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0131",
+            "P0132"
+          ],
+          "strategy": "none_present",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
       ],
       "base_weight": 0.85,
@@ -93,7 +115,7 @@
     {
       "rule_id": "SF-003",
       "fault_family": "sensor_fault",
-      "description": "Upstream O2 sensor fixed voltage / dead element: sensor output is pegged with no switching. Circuit DTC (P0131/P0132/P0134) confirms electrical failure. Stuck lean (pegged < 0.20 V) or stuck rich (pegged > 0.80 V) \u2014 either condition gates the rule. v1 ERR-SF-002, v2 evidence-tier form",
+      "description": "Upstream O2 sensor stuck rich / dead element: sensor output is pegged high with no switching. Circuit DTC (P0132/P0134) confirms electrical failure. Gate: pegged > 0.85 V. Stuck lean is SF-009 (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",
@@ -120,16 +142,8 @@
         },
         {
           "pid": "o2_voltage",
-          "operator": "ge",
-          "value": 0.8,
-          "tier": "GATING",
-          "units": "V",
-          "wiki_ref": "OBD_VOCABULARY \u00a712.1"
-        },
-        {
-          "pid": "o2_voltage",
-          "operator": "le",
-          "value": 0.2,
+          "operator": "gt",
+          "value": 0.85,
           "tier": "GATING",
           "units": "V",
           "wiki_ref": "OBD_VOCABULARY \u00a712.1"
@@ -138,7 +152,6 @@
       "dtc_evidence": [
         {
           "dtc_codes": [
-            "P0131",
             "P0132",
             "P0134"
           ],
@@ -152,9 +165,7 @@
       "confidence_ceiling": 0.9,
       "precondition": "o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload",
       "passes_cases": [
-        "case_025",
-        "case_026",
-        "case_039"
+        "case_026"
       ],
       "source_wiki_refs": [
         "GAS_VOCABULARY \u00a73",
@@ -445,6 +456,67 @@
       "source_wiki_refs": [
         "T-FX-6 \u00a7PerceptionContradictionResult",
         "OBD_VOCABULARY \u00a710.3"
+      ]
+    },
+    {
+      "rule_id": "SF-009",
+      "fault_family": "sensor_fault",
+      "description": "Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
+      "chemistry_evidence": [
+        {
+          "state": "NORMAL_OPERATION",
+          "tier": "DEFINITIVE",
+          "wiki_ref": "GAS_VOCABULARY \u00a73"
+        }
+      ],
+      "obd_evidence": [
+        {
+          "pid": "lambda_perception_delta",
+          "operator": "gt",
+          "value": 0.05,
+          "tier": "SUGGESTIVE",
+          "units": "lambda",
+          "wiki_ref": "T-FX-6 \u00a7PerceptionContradictionResult"
+        },
+        {
+          "pid": "lambda_perception_delta",
+          "operator": "lt",
+          "value": -0.05,
+          "tier": "SUGGESTIVE",
+          "units": "lambda",
+          "wiki_ref": "T-FX-6 \u00a7PerceptionContradictionResult"
+        },
+        {
+          "pid": "o2_voltage",
+          "operator": "lt",
+          "value": 0.2,
+          "tier": "GATING",
+          "units": "V",
+          "wiki_ref": "OBD_VOCABULARY \u00a712.1"
+        }
+      ],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0131",
+            "P0134"
+          ],
+          "strategy": "any_match",
+          "tier": "SUGGESTIVE",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
+        }
+      ],
+      "base_weight": 0.82,
+      "competition_group": "sensor_fault",
+      "confidence_ceiling": 0.9,
+      "precondition": "o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload",
+      "passes_cases": [
+        "case_025"
+      ],
+      "source_wiki_refs": [
+        "GAS_VOCABULARY \u00a73",
+        "OBD_VOCABULARY \u00a712.1",
+        "DTC_VOCABULARY \u00a74"
       ]
     }
   ]

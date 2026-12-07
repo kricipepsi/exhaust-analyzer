@@ -218,7 +218,7 @@ stale). It is a **separate package** with its own bundle
 (`registry/docs/_registry_skills/`). When a task works inside `registry/` (rules,
 `schema_v2.py`, `integration_shim.py`), load the **registry** skills, not these —
 `registry/` keeps `manifest == rules/` glob (the `_EXPECTED_RULE_FILES` assertion)
-and the prod-default path is `USE_V2_REGISTRY=1`.
+and it is the only routing path (the `USE_V2_REGISTRY` switch and the v1 path are deleted, ADR-0012).
 
 ---
 

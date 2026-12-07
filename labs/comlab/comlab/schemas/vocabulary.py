@@ -208,9 +208,9 @@ class EngineStateBucket(StrEnum):
     Source: OBD_VOCABULARY.md §3.3.
     """
 
-    STABILIZED_IDLE = "STABILIZED_IDLE"                # 650-900 RPM, <30% load — closed-loop warm idle
-    REGULATORY_HIGH_IDLE = "REGULATORY_HIGH_IDLE"      # 2200-2800 RPM, 15-40% load — two-speed idle test point
-    STRESS_IDLE = "STRESS_IDLE"                        # 3500-4500 RPM (VIN-dependent), 40-60% load — clinical load test
+    STABILIZED_IDLE = "STABILIZED_IDLE"                # vehicle curb idle ±10 % (else 650-900 RPM), <30% load — closed-loop warm idle
+    REGULATORY_HIGH_IDLE = "REGULATORY_HIGH_IDLE"      # vehicle high idle ±10 % (else 2500-3000 RPM, never <2000), 15-40% load — two-speed idle test point
+    STRESS_IDLE = "STRESS_IDLE"                        # VIN stress_idle_rpm_target ±10 %, 40-60% load — clinical load test
     COLD_OPEN_LOOP_INVALID = "COLD_OPEN_LOOP_INVALID"  # ECT < 75 °C — trim analytics frozen
 
 
@@ -329,8 +329,8 @@ class HistoricalFaultContext(StrEnum):
     Source: OBD_VOCABULARY.md §14.
     """
 
-    HISTORICAL_IDLE_FAULT = "HISTORICAL_IDLE_FAULT"  # ff_engine_speed < 1000 AND ff_calculated_load < 25.0
-    HISTORICAL_LOAD_FAULT = "HISTORICAL_LOAD_FAULT"  # ff_engine_speed > 2000 AND ff_calculated_load > 45.0
+    HISTORICAL_IDLE_FAULT = "HISTORICAL_IDLE_FAULT"  # ff_engine_speed < 1000 AND ff_calculated_load < 30.0
+    HISTORICAL_LOAD_FAULT = "HISTORICAL_LOAD_FAULT"  # ff_engine_speed > 2000 AND ff_calculated_load > 70.0
     COLD_START_TRANSIT_FAULT = "COLD_START_TRANSIT_FAULT"  # ff_coolant_temp < 60 °C
     UNKNOWN = "UNKNOWN"  # freeze-frame data insufficient for classification
 

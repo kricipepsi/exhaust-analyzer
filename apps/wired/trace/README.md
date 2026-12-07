@@ -54,7 +54,7 @@ WIRED_OTEL=1
 PYTHONPATH=<apps/wired + seven lab paths + workspace root>
 ```
 
-It intentionally does not export `USE_V2_REGISTRY`: no live `apps/wired` source consumer reads that variable in the current tree.
+It does not export `USE_V2_REGISTRY`: the switch was deleted with the v1 path (T-AUD-148, ADR-0012), so nothing reads it.
 
 ## Sanity span
 

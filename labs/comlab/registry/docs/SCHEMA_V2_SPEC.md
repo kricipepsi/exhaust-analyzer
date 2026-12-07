@@ -9,7 +9,7 @@
 
 ## 1. What Changed from v1
 
-The v1 architecture (`COMLab/comlab/config/global_fault_registry.json`) gates every
+The v1 architecture (`COMLab/comlab/config/global_fault_registry.json`, deleted in T-AUD-171, ADR-0012) gated every
 rule on a single hard-coded `gas_lab_state` field. Only 11 of 32 GASLab chemistry
 states appear across 53 rules. The two most common chemistry signatures in failing
 traces — `TIMING_RETARDED` (64 curated cases) and `SAMPLE_INVALID` (17 cases) —

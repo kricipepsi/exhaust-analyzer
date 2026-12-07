@@ -1,6 +1,6 @@
 # ADR-0010: Deterministic 5-phase triage with a confidence floor and a catalyst-damage override
 
-**Status:** Accepted
+**Status:** Accepted; its host `execute_triage_loop` is deleted (ADR-0012)
 
 **Context.** Multiple registry rules can match one session, and the same input
 must always yield the same verdict (frozen models, reproducible diagnoses, CI

@@ -32,8 +32,8 @@
         },
         {
           "pid": "o2",
-          "operator": "ge",
-          "value": 1.5,
+          "operator": "le",
+          "value": 0.5,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
@@ -130,7 +130,7 @@
     {
       "rule_id": "MW-004",
       "fault_family": "mechanical_wear",
-      "description": "Low compression / worn engine (general wear): cylinder sealing failure from worn rings, scored bores, or burned valves produces WORN_ENGINE chemistry \u2014 severely depressed CO2 (<12%) from incomplete combustion. No OBD evidence: the former map_kpa < 30.0 kPa row tested strong vacuum, the opposite of weak cylinders (T-COMA-32); a weak-vacuum MAP floor needs a verified value. v1 ERR-MW-006 expanded with MAP evidence (v1 had no OBD constraints). INCOMPLETE_COMBUSTION is DEFINITIVE \u2014 mechanical_wear is the primary consumer of this chemistry; misfire has no INCOMPLETE_COMBUSTION rule (FT-10 differentiation). MW-005 competes",
+      "description": "Low compression / worn engine (general wear): cylinder sealing failure from worn rings, scored bores, or burned valves produces WORN_ENGINE chemistry \u2014 slightly low CO2 from incomplete combustion. No OBD evidence: the former map_kpa < 30.0 kPa row tested strong vacuum, the opposite of weak cylinders (T-COMA-32); a weak-vacuum MAP floor needs a verified value. v1 ERR-MW-006 expanded with MAP evidence (v1 had no OBD constraints). INCOMPLETE_COMBUSTION is DEFINITIVE \u2014 mechanical_wear is the primary consumer of this chemistry; misfire has no INCOMPLETE_COMBUSTION rule (FT-10 differentiation). MW-005 competes",
       "chemistry_evidence": [
         {
           "state": "WORN_ENGINE",

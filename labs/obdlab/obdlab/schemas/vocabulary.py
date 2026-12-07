@@ -13,8 +13,8 @@ class RpmStateBucket(StrEnum):
 
     Source: OBDLab_KG_Wiki.md §6.1, OBD_VOCABULARY.md §3.
     """
-    STABILIZED_IDLE         = "STABILIZED_IDLE"         # wiki: §6.1 — 650–900 RPM, load <30%
-    REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"    # wiki: §6.1 — 2200–2800 RPM, 2-speed idle test
+    STABILIZED_IDLE         = "STABILIZED_IDLE"         # wiki: §6.1 — idle_rpm_low ±10% per vehicle, else default 650–900 RPM, load <30%
+    REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"    # wiki: §6.1 — idle_rpm_high ±10% per vehicle (floor ≥2000), else default 2500–3000 RPM, 2-speed idle test
     STRESS_IDLE             = "STRESS_IDLE"             # wiki: §6.1 — VIN-derived 3000–4500 RPM, clinical no-load
     COLD_OPEN_LOOP_INVALID  = "COLD_OPEN_LOOP_INVALID"  # wiki: §6.1 / §4.1 — ECT < 75°C, freeze all analytics
 
@@ -41,7 +41,7 @@ class VEValidity(StrEnum):
     VALID                    = "VALID"                    # wiki: §6.4 — VE within expected range
     FAULT_VE_IDLE_COLLAPSE   = "FAULT_VE_IDLE_COLLAPSE"   # wiki: §6.4 — VE < 50% at STABILIZED_IDLE
     FAULT_MAF_CONTAMINATION  = "FAULT_MAF_CONTAMINATION"  # wiki: §6.4 — VE < 65% at STRESS_IDLE + positive TFT
-    FAULT_VE_SENSOR_SKEW     = "FAULT_VE_SENSOR_SKEW"     # wiki: §6.4 — VE > 90% at idle on NA engine
+    FAULT_VE_SENSOR_SKEW     = "FAULT_VE_SENSOR_SKEW"     # wiki: §6.4 — VE > 85% at idle on NA engine
     UNKNOWN                  = "UNKNOWN"                  # wiki: §6.4 — insufficient inputs to compute
 
 

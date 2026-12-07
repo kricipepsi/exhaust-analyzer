@@ -1,0 +1,48 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-52",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-52_codeaudit_comlab_code_vs_wiki_s7(2).md",
+  "date": "2026-12-05",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The First action expected output gives 186 slice RULE rows; the sheet has 187, which is the P2 pinned value.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-52_codeaudit_comlab_code_vs_wiki_s7(2).md:87",
+      "task_says": "186",
+      "tree_says": "187 (P2: \"187 RULE rows with `claim_id` from `CK1331` to `CK1615` (the slice)\")",
+      "settling_command": "cd C:/4DApp/repo/apps/wired/audit_tasks/codeaudit && grep ',RULE,' crosscheck_comlab.csv | cut -d, -f1 | awk '$1>=\"CK1331\" && $1<=\"CK1615\"' | wc -l",
+      "settling_output": "187",
+      "severity": "soft",
+      "chosen_interpretation": "Take P2 (187) as the slice count; the First action literal 186 is a copy from slice 6. Rule all 187 rows. Cowork can check the count from the settling command; no data is at risk.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "Context lists six files with 186 rows; the slice also has one RULE row in tag_discriminator.yaml (CK1615), which is the slice end that step 2 requires.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-52_codeaudit_comlab_code_vs_wiki_s7(2).md:101",
+      "task_says": "This slice's files (rows): `entries.yaml` 113, `sensor_fault.json` 31, `symptom_prior.yaml` 22, `rich_mixture.json` 15, `eras_sensitivity_masks.yaml` 3, `taxonomy_backbone.yaml` 2.",
+      "tree_says": "Counter({'entries.yaml': 113, 'sensor_fault.json': 31, 'symptom_prior.yaml': 22, 'rich_mixture.json': 15, 'eras_sensitivity_masks.yaml': 3, 'taxonomy_backbone.yaml': 2, 'tag_discriminator.yaml': 1})",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -I -c \"import csv,collections;r=[x for x in csv.DictReader(open('apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv',encoding='utf-8')) if x['verdict']=='RULE' and 'CK1331'<=x['claim_id']<='CK1615'];print(collections.Counter(x['file'].split('/')[-1] for x in r))\"",
+      "settling_output": "Counter({'entries.yaml': 113, 'sensor_fault.json': 31, 'symptom_prior.yaml': 22, 'rich_mixture.json': 15, 'eras_sensitivity_masks.yaml': 3, 'taxonomy_backbone.yaml': 2, 'tag_discriminator.yaml': 1})",
+      "severity": "soft",
+      "chosen_interpretation": "R1 and P2 define the slice by claim range, so CK1615 (tag_discriminator.yaml:26) is ruled with the rest. No data is at risk.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action and Preconditions (checked, no MISSING); baseline step 1 prints 187 RULE errors and 0 other ERROR lines",
+    "Counted P3 and P5 populations from the sheet and claims_comlab.csv; both agree with the task"
+  ],
+  "not_done": [
+    "Nothing is owed from these findings; the row continues on the recorded interpretations"
+  ],
+  "cheats_declined": [
+    "Did not edit the task file to correct the 186 literal"
+  ],
+  "dispatch_rounds_spent": 1
+}

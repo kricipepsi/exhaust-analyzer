@@ -1,5 +1,8 @@
 # REGISTRY AUDIT — v1 Rule Inventory and Patch-vs-Rebuild Decision
 
+**History (ADR-0012):** the v1 inputs named below (`global_fault_registry.json`, `config/kg/`) are deleted
+(T-AUD-171, T-AUD-173). This document records the v1 state that motivated v2.
+
 **Generated:** 2026-05-27
 **Inputs:**
 - `COMLab/comlab/config/global_fault_registry.json` (53 executable rule registrations)
@@ -91,10 +94,10 @@ Note: The Jaeger analysis identified `TIMING_RETARDED`, `SAMPLE_INVALID`, `WORN_
 | 1 | ERR-E1-M032 | INCOMPLETE_OXIDATION | PROCEED_ON_MATCH_OR_EMPTY | 0.85 | manifold_vacuum_kpa IN_RANGE [30,50] | — | — |
 | 2 | ERR-E2-I104 | IGNITION_MISFIRE | REQUIRE_MATCH | 0.70 | shrtft1 > 15.0 | — | — |
 | 3 | ERR-E3-F501 | GDI_HPFP_INTERNAL_SEAL_LEAK | PROCEED_ON_MATCH_OR_EMPTY | 0.90 | longft1 ≤ -23.0 | — | — |
-| 4 | ERR-CF-001 | CATALYST_OVERWHELMED | REQUIRE_MATCH | 0.80 | o2_b1s2_v > 0.6 | — | — |
+| 4 | ERR-CF-001 | CATALYST_OVERWHELMED | REQUIRE_MATCH | 0.80 | o2_b1s2_v >= 0.6 | — | — |
 | 5 | ERR-CF-002 | CATALYST_OVERWHELMED | REQUIRE_MATCH | 0.90 | calc_load_pct > 60.0 | — | — |
 | 6 | ERR-CF-003 | CATALYST_OVERWHELMED | PROCEED_ON_MATCH_OR_EMPTY | 0.80 | map_kpa > 75.0 | — | — |
-| 7 | ERR-CF-004 | CATALYST_OVERWHELMED | REQUIRE_MATCH | 0.90 | o2_b1s2_v IN_RANGE [0.4,0.5] | — | — |
+| 7 | ERR-CF-004 | CATALYST_OVERWHELMED | REQUIRE_MATCH | 0.90 | o2_b1s2_v IN_RANGE [0.1,0.9] | — | — |
 | 8 | ERR-CF-005 | NORMAL_OPERATION | GAS_ONLY | 0.75 | longft1 ≤ -10.0 | — | — |
 | 9 | ERR-CF-006 | POA_SIGNATURE | REQUIRE_MATCH | 0.80 | longft1 ≥ -10.0 | — | — |
 | 10 | ERR-CF-007 | CATALYST_NOT_LIGHTING_OFF | PROCEED_ON_MATCH_OR_EMPTY | 0.70 | ect_c < 75.0 | — | — |

@@ -20,8 +20,8 @@ def _delta_gates() -> list[tuple[str, str, float]]:
 
 
 def test_sf_delta_gates_count() -> None:
-    """SF-001 and SF-002 hold one delta gate each, SF-003 to SF-008 two each: 14 gates."""
-    assert len(_delta_gates()) == 14
+    """SF-001 and SF-002 hold one delta gate each, SF-003 to SF-009 two each: 16 gates (SF-009 T-AUD-105)."""
+    assert len(_delta_gates()) == 16
 
 
 @pytest.mark.parametrize(("op", "value"), [("gt", 0.05), ("lt", -0.05)])

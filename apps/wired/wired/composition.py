@@ -31,13 +31,10 @@ from comlab.schemas.ingestion import (
 )
 from comlab.schemas.response import OrchestratorFinalUIOutput
 from comlab.schemas.vocabulary import (
-    AirMeteringStrategy,
     DownstreamTrimRole,
     EngineStateBucket,
-    O2FailureMode,
     SampleValidity,
     TrimAnalyticsGate,
-    VEValidity,
     VinConfidence,
 )
 from dnalab import build_vehicle_dna
@@ -416,8 +413,6 @@ def _incomplete_input(
 
 def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
     """Build COMLab session metadata from VIN/DNA output."""
-    strategy_value = vin_dna.get("air_metering_strategy")
-    strategy = AirMeteringStrategy(strategy_value) if strategy_value else None
     vin_for_metadata = str(vin_dna.get("vin") or _FALLBACK_VIN)
     if len(vin_for_metadata) != 17:
         vin_for_metadata = _FALLBACK_VIN
@@ -429,8 +424,6 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
         cylinder_count=int(vin_dna.get("cylinder_count") or 4),
         schema_version="1.0",
         vin_confidence=VinConfidence(str(vin_dna.get("confidence", "NONE"))),
-        air_metering_strategy=strategy,
-        # consumer: fault_atlas_router.execute_triage_loop VE circularity gate
         fuel_delivery_type=vin_dna.get("fuel_delivery_type") or None,
         # consumer: registry/integration_shim.py::_hardware_gate (T-COMA-18, F-C1-6)
     )
@@ -568,53 +561,27 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: lab_pipeline_aggregator Stage A thermal gate
         total_trim_correction_delta=obd_payload.total_trim_correction_delta,
         # consumer: fault_atlas_router rich/lean differential diagnosis
-        total_trim_correction_delta_b2=obd_payload.total_trim_correction_delta_b2,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
-        lambda_perception_delta=obd_payload.lambda_perception_delta,
-        # consumer: fault_atlas_router ecu_fault fuse (T-COMV2-ECU-FUSE-1)
-        per_bank_trim_delta=obd_payload.per_bank_trim_delta,
-        # consumer: fault_atlas_router bank-asymmetry verdict (T-COMV2-BANK-FUSE-1)
-        per_cylinder_misfire_counts=obd_payload.per_cylinder_misfire_counts,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
-        ltft_cell_vector=obd_payload.ltft_cell_vector,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
         control_module_voltage_v=obd_payload.control_module_voltage_v,
         # consumer: perception_contradiction.detect VPWR gate (T-COMV2-VPWR-GATE-1)
-        w_theo=obd_payload.w_theo,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
-        sensor_error_delta=obd_payload.sensor_error_delta,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
         shrtft1=obd_payload.shrtft1,
         # consumer: fault_atlas_router SF-008 + EF-001/002/003 evidence
         longft1=obd_payload.longft1,
         # consumer: fault_atlas_router SF-008 + EF-001/002/003 evidence
         mass_airflow_gps=obd_payload.mass_airflow_gps,
         # consumer: fault_atlas_router SF-004 evidence
-        manifold_vacuum_kpa=obd_payload.manifold_vacuum_kpa,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
         coolant_temp_c=obd_payload.coolant_temp_c,
         # consumer: fault_atlas_router SF-006 evidence
-        intake_air_temp_c=obd_payload.intake_air_temp_c,
-        # consumer: ecu_hardware_checker.ECUHardwareChecker
-        throttle_pos_pct=obd_payload.throttle_pos_pct,
-        # consumer: ecu_hardware_checker.ECUHardwareChecker
         normalized_obd_lambda=obd_payload.normalized_obd_lambda,
         # consumer: perception_contradiction cross-check vs lambda_chem
-        ve_pct=obd_payload.ve_pct,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
-        ve_validity=VEValidity(_enum_value(obd_payload.ve_validity)),
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
         rpm_state_bucket=EngineStateBucket(_enum_value(obd_payload.rpm_state_bucket)),
         # consumer: fault_atlas_router evidence weighting per operating regime
         trim_analytics_gate=TrimAnalyticsGate(_enum_value(obd_payload.trim_analytics_gate)),
         # consumer: registry/integration_shim._resolve_single_source drops live trims when blocked
         fuel_system_status=_enum_value(obd_payload.fuel_system_status),
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
-        o2_failure_mode=O2FailureMode(_enum_value(obd_payload.o2_failure_mode)),
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: registry/integration_shim._open_loop (v2, T-COMA-13)
         # maf_status/map_status: not mirrored, no reader (F-C4-5, T-AUD-4p)
         freeze_frame_pids=freeze_frame,
-        # consumer: fault_atlas_router SF-001/002/003/006/007 O2-voltage evidence
+        # consumer: fault_atlas_router SF-001/002/003/006/007/009 O2-voltage evidence
         mode06_catalyst_margin_pct=_raw_obd_value(obd_inputs, "mode06_catalyst_margin_pct"),
         catalyst_index_ratio=_raw_obd_value(obd_inputs, "catalyst_index_ratio"),
         stft_idle_pct=_raw_obd_value(obd_inputs, "stft_idle_pct"),
@@ -690,6 +657,8 @@ def _build_obd_dna_view(vin_dna: dict[str, Any]) -> ObdLabDnaView:
         engine_displacement_liters=float(vin_dna.get("engine_displacement_liters") or 0.0)
         or None,
         rated_rpm=vin_dna.get("rated_rpm"),
+        idle_rpm_low=vin_dna.get("idle_rpm_low"),
+        idle_rpm_high=vin_dna.get("idle_rpm_high"),
         stress_idle_rpm_target=vin_dna.get("stress_idle_rpm_target"),
         air_metering_strategy=OBDAirMeteringStrategy(
             vin_dna.get("air_metering_strategy", "MAP_ONLY_SPEED_DENSITY")

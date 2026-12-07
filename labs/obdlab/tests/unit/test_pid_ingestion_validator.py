@@ -86,6 +86,15 @@ def test_bound_above_max(field, min_ok, max_ok, below_min, above_max):
         validator.validate_and_convert({field: above_max, "number_of_banks": 2})
 
 
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), True, False])
+@pytest.mark.parametrize("field", [case[0] for case in BOUNDARY_CASES])
+def test_bound_rejects_non_finite_or_bool(field, value):
+    """T-AUD-109: NaN fails both bound comparisons and passed; bool passed as int. Neither is a measurement."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match=field):
+        validator.validate_and_convert({field: value, "number_of_banks": 2})
+
+
 # Bank-2 bound validation gated on number_of_banks
 def test_bank2_validated_when_two_banks():
     validator = _make_validator()
@@ -405,3 +414,119 @@ def test_bank2_omitted_defaults_to_one_bank_raises_on_non_null_longft2():
         })
 
 
+
+
+# ======================================================================
+# T-AUD-112 — alternate-unit keys are checked before conversion
+# ======================================================================
+
+ALTERNATE_KEYS = ["coolant_temp_f", "manifold_vacuum_psi", "manifold_vacuum_inhg", "mass_airflow_lbmin"]
+
+
+@pytest.mark.parametrize(
+    "value",
+    [True, False, "12", [1.0], float("nan"), float("inf"), float("-inf"), 10**309, -(10**309), 1e308, -1e308],
+)
+@pytest.mark.parametrize("key", ALTERNATE_KEYS)
+def test_alternate_unit_rejects_non_numeric(key, value):
+    """T-AUD-112: a bool converted to an in-bounds float; str/list raised TypeError, 10**309 OverflowError, 1e308 became inf (review F1)."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match=key):
+        validator.validate_and_convert({key: value})
+
+
+@pytest.mark.parametrize("key", ALTERNATE_KEYS)
+def test_alternate_unit_none_is_absent(key):
+    """T-AUD-112: None on an alternate key means absent, as None on a canonical key (it raised TypeError)."""
+    validator = _make_validator()
+    result = validator.validate_and_convert({key: None})
+    assert key not in result
+    assert all(result.get(k) is None for k in ("coolant_temp_c", "manifold_vacuum_kpa", "mass_airflow_gps"))
+
+
+def test_bound_huge_int_is_validation_error():
+    """T-AUD-112: math.isfinite(10**309) raised OverflowError after T-AUD-109; a huge int is out of bounds."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="engine_rpm"):
+        validator.validate_and_convert({"engine_rpm": 10**309})
+
+
+# ======================================================================
+# T-AUD-113 — ltft_cell_vector and per_cylinder_misfire_counts entries
+# ======================================================================
+
+@pytest.mark.parametrize("ltft", [float("nan"), float("inf"), float("-inf"), True, False, 10**309])
+def test_ltft_cell_vector_rejects_non_finite_or_bool(ltft):
+    """T-AUD-113: NaN failed both range comparisons and passed; bool passed as 1.0/0.0; 10**309 OverflowError."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="ltft_cell_vector"):
+        validator.validate_and_convert({"ltft_cell_vector": {0: ltft}})
+
+
+@pytest.mark.parametrize("count", [True, False, float("inf"), float("-inf"), float("nan")])
+def test_misfire_counts_rejects_non_finite_or_bool(count):
+    """T-AUD-113: bool passed as 1/0; int(inf) raised OverflowError, not PIDValidationError."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="per_cylinder_misfire_counts"):
+        validator.validate_and_convert({"per_cylinder_misfire_counts": {1: count}})
+
+
+@pytest.mark.parametrize("key", [True, False, float("inf"), float("-inf")])
+@pytest.mark.parametrize("field", ["ltft_cell_vector", "per_cylinder_misfire_counts"])
+def test_entry_key_rejects_bool_or_inf(field, key):
+    """T-AUD-113: a bool key became index 1 or 0; int(inf) raised OverflowError (review F2)."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match=field):
+        validator.validate_and_convert({field: {key: 1}})
+
+
+@pytest.mark.parametrize("where", ["key", "value"])
+@pytest.mark.parametrize("field", ["ltft_cell_vector", "per_cylinder_misfire_counts"])
+def test_entry_rejects_numpy_bool(field, where):
+    """T-AUD-113 review F1: numpy.bool_ is not a bool subclass and converted to 1/0."""
+    np = pytest.importorskip("numpy")
+    validator = _make_validator()
+    entry = {np.bool_(True): 1} if where == "key" else {1: np.bool_(True)}
+    with pytest.raises(PIDValidationError, match=field):
+        validator.validate_and_convert({field: entry})
+
+
+def test_ltft_and_misfire_finite_values_unchanged():
+    """T-AUD-113: finite numbers and numeric strings still pass and convert as before."""
+    validator = _make_validator()
+    result = validator.validate_and_convert({
+        "ltft_cell_vector": {"0": "5.5", 3: -2},
+        "per_cylinder_misfire_counts": {"1": "4", 2: 0},
+    })
+    assert result["ltft_cell_vector"] == {0: 5.5, 3: -2.0}
+    assert result["per_cylinder_misfire_counts"] == {1: 4, 2: 0}
+
+
+# ======================================================================
+# T-AUD-114 — number_of_banks is int 1 or 2
+# ======================================================================
+
+@pytest.mark.parametrize("banks", [0, 3, -1, "2", 2.0, True, float("nan"), [2]])
+def test_number_of_banks_rejects_other_values(banks):
+    """T-AUD-114: any value but 1/2 skipped the bank-2 bounds (!= 2) and the bank-1 null contract (!= 1)."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="number_of_banks: expected"):
+        validator.validate_and_convert({"number_of_banks": banks, "shrtft2": float("nan")})
+
+
+@pytest.mark.parametrize("inputs", [{}, {"number_of_banks": None}])
+def test_number_of_banks_absent_or_none_is_one(inputs):
+    """T-AUD-114: absent or None means one bank (the documented default); the bank-1 null contract applies."""
+    validator = _make_validator()
+    with pytest.raises(PIDValidationError, match="shrtft2"):
+        validator.validate_and_convert({**inputs, "shrtft2": 1.0})
+
+
+@pytest.mark.parametrize("banks", [1, 2])
+def test_number_of_banks_valid_values_unchanged(banks):
+    """T-AUD-114: 1 and 2 pass and stay in the output unchanged."""
+    validator = _make_validator()
+    inputs = {"number_of_banks": banks}
+    if banks == 2:
+        inputs.update(shrtft2=1.0, longft2=-2.0)
+    assert validator.validate_and_convert(inputs)["number_of_banks"] == banks

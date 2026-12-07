@@ -1,5 +1,5 @@
 """Registry v2 integration shim — wires the 68-rule v2 registry into the
-COMLab fault-atlas router behind ``USE_V2_REGISTRY=1``.
+COMLab fault-atlas router (the only routing path since T-AUD-148 retired the switch).
 
 This module is the **first place v2's evaluation semantics are pinned down**.
 The 6-step algorithm below is the spec — all 13 REG-V2-AUTHOR-* tasks have
@@ -27,7 +27,9 @@ Evaluation algorithm (6 steps, per REG-V2-INTEGRATE spec §Context)
    carry no GATING; the literal spec reading would have made them fire on
    every input including empty payloads. Option 1 (chosen): require positive
    evidence to fire. Increments at step 2 are unchanged. See
-   ``REG-V2-INTEGRATE-SPEC-PATCH`` follow-up.
+   ``REG-V2-INTEGRATE-SPEC-PATCH`` follow-up. A satisfied ``none_present`` DTC
+   row is absence, not positive evidence: it gates and scores but does not
+   count for (b) (T-AUD-108; MW-006 fired on an empty payload).
 
 2. **Score accumulation (per firing rule).** Start at ``base_weight``.
    For each satisfied ``DEFINITIVE`` entry across the three evidence lists,
@@ -52,7 +54,7 @@ Evaluation algorithm (6 steps, per REG-V2-INTEGRATE spec §Context)
    score into the same ``OrchestratorFinalUIOutput`` shape v1 returns:
    ``fault_id = rule_id`` (e.g. ``"CS-002"``); ``fault_name = description``;
    ``ui_diagnostic_string = description``; ``confidence = clamped_score``;
-   perception/KG enrichment fields = passthrough defaults. On no-fire, return
+   perception enrichment fields = passthrough defaults. On no-fire, return
    the v1 no-fault sentinel: ``fault_code = "OPTIMAL_HEALTH"``,
    ``fault_family = "no_fault"``, ``severity_level = "OPTIMAL_HEALTH"``.
 
@@ -160,14 +162,17 @@ _NON_STARTER_NO_RULE_REMEDIATION: str = (
 # Jaeger analyser already consumes (fault_atlas_router.py:343-394 → prune_reason
 # in {"horizon", "chemistry", "missing_evidence"}; consumer:
 # 4DLabWired/_jaeger/analyse_failure_modes.py:_prune_event_buckets and
-# extract_blueprint.py:_rule_pruned_events). REG-V2 has no horizon gate, so only
-# "chemistry" and "missing_evidence" are emitted. "gas_lab_state" matches the v1
+# extract_blueprint.py:_rule_pruned_events). REG-V2 has no horizon gate; it emits
+# "chemistry" and "missing_evidence", plus "family_gate", "hardware_gate" and (T-AUD-111)
+# "override" defined below. "gas_lab_state" matches the v1
 # failed_gating_key for chemistry so the analyser buckets v1/v2 prunes alike.
 _PRUNE_REASON_CHEMISTRY: str = "chemistry"  # consumer: analyse_failure_modes._prune_event_buckets
 _PRUNE_REASON_MISSING_EVIDENCE: str = "missing_evidence"  # consumer: analyse_failure_modes._prune_event_buckets
 _GATING_KEY_CHEMISTRY: str = "gas_lab_state"  # wiki: matches v1 chemistry prune key (L392)
 _GATING_KEY_NO_EVIDENCE: str = "no_evidence_satisfied"  # firing-predicate (b) failure
 _GATING_KEY_WEAK_SUPPORT: str = "weak_support_only"  # T-COMA-6: strict support failed on NORMAL_OPERATION
+_PRUNE_REASON_OVERRIDE: str = "override"  # T-AUD-111: a C2-C9 branch of _score_rule suppressed a firing rule
+_GATING_KEY_SIGNAL_PACK: str = "signal_pack_precedence"  # T-AUD-111
 # T-COMA-1: the non_starter family gate prunes every other family for a will_not_start session.
 _PRUNE_REASON_FAMILY_GATE: str = "family_gate"  # consumer: fault_atlas_router.py route() phase.prune span
 _GATING_KEY_WILL_NOT_START: str = "engine_state:will_not_start"  # wiki: 07 RULE_LAB_SUPPRESSION
@@ -848,6 +853,21 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
 
+def _override_boost(rule: Rule, obs: _Observation) -> float | None:
+    """Return the C2-C9 override score: the raw score + 0.10, clamped at 1.0.
+
+    The override never fires a rule whose GATING DTC row fails (T-AUD-110): a code that must be present or absent
+    is a hard exclusion, such as the O2 circuit DTC on SF-001/SF-002 (T-AUD-108). Chemistry and OBD GATING rows
+    stay overridable: the signal-pack state is newer evidence than those rows. When the rule's own rows do not
+    make it fire, the boost starts at ``base_weight``.
+    """
+    if any(ev.tier == EvidenceTier.GATING and not _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence):
+        return None
+    raw_score = _score_rule_raw(rule, obs)
+    score_to_boost = raw_score if raw_score is not None else rule.base_weight
+    return min(score_to_boost + 0.10, 1.0)
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
     c9_state = _health_confirmation_state(obs)
@@ -872,9 +892,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
     if c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT:
         if rule.rule_id in ["EF-001", "EF-002", "EF-003"]:
-            raw_score = _score_rule_raw(rule, obs)
-            score_to_boost = raw_score if raw_score is not None else rule.base_weight
-            return min(score_to_boost + 0.10, 1.0)
+            return _override_boost(rule, obs)
         # C3 precedence prunes sensor faults unless decisive sensor dynamic evidence exists
         if rule.rule_id in ["SF-001", "SF-002"] and not c6_decisive:
             return None
@@ -897,9 +915,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     if c5_active_decisive:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
         if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]:
-            raw_score = _score_rule_raw(rule, obs)
-            score_to_boost = raw_score if raw_score is not None else rule.base_weight
-            return min(score_to_boost + 0.10, 1.0)
+            return _override_boost(rule, obs)
         # Suppress discordant C4 boosts (LEAK and PERSIST_BIAS rules) under C5 precedence
         if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
             return None
@@ -908,23 +924,17 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         # C5 is NOT decisive, but C4 is decisive.
         if c4_state == C4SignalState.LEAK:
             if rule.rule_id in ["EL-001", "EL-003"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["LC-001", "LC-002", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_LEAN:
             if rule.rule_id in ["LC-001", "LC-002"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_BIAS:
             if rule.rule_id in ["SF-001", "SF-002", "SF-008"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "LC-001", "LC-002"]:
                 return None
 
@@ -932,9 +942,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     if not c5_active_decisive and not c4_active_decisive:
         if c6_decisive:
             if rule.rule_id in ["SF-005", "SF-008", "SF-001", "SF-002"]:
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             if rule.rule_id in ["NF-001", "NF-002"]:
                 return None
 
@@ -944,9 +952,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             c3_active = c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT
             if c3_active or c6_decisive or c4_decisive:
                 return None
-            raw_score = _score_rule_raw(rule, obs)
-            score_to_boost = raw_score if raw_score is not None else rule.base_weight
-            return min(score_to_boost + 0.10, 1.0)
+            return _override_boost(rule, obs)
 
     c2_stft_idle = obs.obd_pids.get("stft_idle_pct")
     if c2_stft_idle is not None:
@@ -967,15 +973,11 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
         if rule.rule_id in ["RM-001", "RM-003", "RM-004"]:
             if c2_state == "TRUE_RICH":
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             return None
         if rule.rule_id in ["CF-001", "CF-002", "CF-006", "CF-007"]:
             if c2_state == "LOW_OSC_OR_HIGH_INDEX":
-                raw_score = _score_rule_raw(rule, obs)
-                score_to_boost = raw_score if raw_score is not None else rule.base_weight
-                return min(score_to_boost + 0.10, 1.0)
+                return _override_boost(rule, obs)
             return None
 
     return _score_rule_raw(rule, obs)
@@ -1015,7 +1017,7 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
 
     Firing predicate (per algorithm step 1, clarified):
       (a) every GATING evidence row is satisfied, AND
-      (b) at least one evidence row of any tier is satisfied.
+      (b) at least one evidence row of any tier is satisfied (a none_present DTC row does not count, T-AUD-108).
 
     Score = base_weight
           + 0.10 per satisfied non-GATING DEFINITIVE
@@ -1052,7 +1054,9 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
     for dtc_ev in rule.dtc_evidence:
         satisfied = _check_dtc_evidence(dtc_ev, obs)
         if satisfied:
-            any_satisfied = True
+            # An absent code is not evidence for the fault: a satisfied none_present row gates and scores, but
+            # does not by itself make the rule fire (T-AUD-108; MW-006 fired on an empty payload).
+            any_satisfied = any_satisfied or dtc_ev.strategy != "none_present"
             if dtc_ev.tier == EvidenceTier.DEFINITIVE:
                 score += _TIER_BONUS_DEFINITIVE
             elif dtc_ev.tier == EvidenceTier.SUGGESTIVE:
@@ -1072,17 +1076,18 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
 def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
     """Attribute *why* a rule did not fire — telemetry only (FT-3).
 
-    Returns ``None`` when the rule fires (``_score_rule`` would return a score),
-    or ``(prune_reason, failed_gating_key)`` when it is pruned. The predicate
-    below is the exact complement of ``_score_rule``'s firing test, so the two
-    can never disagree about whether a rule fired:
+    Returns ``None`` when the rule fires on its own rows (``_score_rule_raw`` would
+    return a score), or ``(prune_reason, failed_gating_key)`` when it is pruned. The
+    predicate below is the exact complement of ``_score_rule_raw``'s firing test. A
+    C2-C9 override in ``_score_rule`` can still suppress a rule this returns None for;
+    the caller attributes that as ``override`` (T-AUD-111):
 
       - A GATING chemistry row fails  → ("chemistry", "gas_lab_state")
       - A GATING OBD row fails        → ("missing_evidence", "obd:<pid>")
       - A GATING DTC row fails        → ("missing_evidence", "dtc:<strategy>")
         (first unsatisfied GATING row wins, evaluated chemistry→OBD→DTC, the
          same order as ``_gating_passes``)
-      - GATING passes but no evidence row of any tier is satisfied
+      - GATING passes but no evidence row of any tier is satisfied (a none_present DTC row does not count)
                                       → ("missing_evidence", "no_evidence_satisfied")
 
     This recomputes the evidence checks rather than threading state out of
@@ -1103,7 +1108,9 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
     any_satisfied = (
         any(_check_chemistry_evidence(ev, obs) for ev in rule.chemistry_evidence)
         or any(_check_obd_evidence(ev, obs) for ev in rule.obd_evidence)
-        or any(_check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence)
+        or any(
+            ev.strategy != "none_present" and _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence
+        )  # T-AUD-108
     )
     if not any_satisfied:
         return (_PRUNE_REASON_MISSING_EVIDENCE, _GATING_KEY_NO_EVIDENCE)
@@ -1342,9 +1349,9 @@ def _translate_to_output(
             "actionable_remediation": "See diagnostic verdict for next steps.",
             "differential_siblings": [],
         }
-        # convention: HIGH_ASSURANCE threshold mirrors v1 fault_atlas_router.py L874 (>= 0.70)
+        # T-AUD-94: HIGH_ASSURANCE at >= 0.80 (wiki CW0375, = ABSTAIN_FLOOR); v1 MIN_CONFIDENCE_THRESHOLD 0.70 is a v1 routing floor
         severity = _NO_FAULT_SEVERITY if no_fault_winner else "WARNING_DEGRADED_PERFORMANCE"
-        confidence_rating = "HIGH_ASSURANCE" if clamped_score >= 0.70 else "DEGRADED_ASSURANCE"
+        confidence_rating = "HIGH_ASSURANCE" if clamped_score >= 0.80 else "DEGRADED_ASSURANCE"  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR
         verdict_aliases = {
             "fault_id": rule.rule_id,
             "ui_diagnostic_string": rule.description[:140],
@@ -1458,18 +1465,18 @@ class RegistryV2Router:
                 scored.append((rule, s))
             else:
                 # FT-3: attribute the prune reason for trace-only telemetry.
-                # _prune_attribution is the complement of _score_rule's firing
-                # test, so a None score here always yields an attribution.
-                attribution = _prune_attribution(rule, obs)
-                if attribution is not None:
-                    prune_reason, failed_gating_key = attribution
-                    pruned_rules.append(
-                        {
-                            "rule_id": rule.rule_id,
-                            "prune_reason": prune_reason,
-                            "failed_gating_key": failed_gating_key,
-                        }
-                    )
+                # _prune_attribution is the complement of _score_rule_raw's firing
+                # test. None from it here means the rule fires on its own rows and a
+                # C2-C9 override branch suppressed it (T-AUD-111).
+                attribution = _prune_attribution(rule, obs) or (_PRUNE_REASON_OVERRIDE, _GATING_KEY_SIGNAL_PACK)
+                prune_reason, failed_gating_key = attribution
+                pruned_rules.append(
+                    {
+                        "rule_id": rule.rule_id,
+                        "prune_reason": prune_reason,
+                        "failed_gating_key": failed_gating_key,
+                    }
+                )
         winner = _apply_competition(scored, obs)
         ranked = _rank_with_evidence_tiebreak(scored, obs)
         diagnostics = {

@@ -40,7 +40,7 @@ class TestVehicleDNARoundTrip:
         assert v.confidence == "HIGH"
         assert v.rated_rpm == 6500
         assert v.target_lambda_v112 == 1.001
-        assert v.target_rpm_u2 == 3000
+        assert v.idle_rpm_high == 3000
         assert v.idle_rpm_low == 760
         assert v.co_low_idle == 0.12
         assert v.co_high_idle == 0.08

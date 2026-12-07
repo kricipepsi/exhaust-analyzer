@@ -159,7 +159,7 @@ classification, creating two code paths for one fact — and the gate raised
 ### Decision
 
 Remove Physics Gate 3 from `SemanticConsistencyChecker`. Carry its intent as
-`VEValidity.FAULT_VE_SENSOR_SKEW` in the VE engine (VE > 90 AND
+`VEValidity.FAULT_VE_SENSOR_SKEW` in the VE engine (VE > 85 AND
 `STABILIZED_IDLE` AND `NATURALLY_ASPIRATED`). The semantic checker now runs gates
 **1, 2, 4** only; `gates_passed` collects three.
 

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Capture v7 upstream GASLab/OBDLab evidence for the wired-FL pack."""
+"""Capture v7 upstream GASLab/OBDLab evidence for the wired-FL pack.
+
+Retired (T-AUD-150): its default registry (global_fault_registry.json, T-AUD-171) and run
+results are deleted, so its default invocation fails; kept as the record of the T-FL-2 report.
+"""
 
 from __future__ import annotations
 

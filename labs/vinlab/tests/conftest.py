@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from vinlab.models import Horizon
 from vinlab.decoder import RobustVINDecoder
 
 DATA_DIR = Path(__file__).parent.parent / "vinlab" / "data"
@@ -99,22 +98,6 @@ def make_mini_data_dir() -> Callable[[Path], Path]:
 @pytest.fixture
 def mini_data_dir(tmp_path: Path, make_mini_data_dir: Callable[[Path], Path]) -> Path:
     return make_mini_data_dir(tmp_path)
-
-
-@pytest.fixture
-def make_stress_profile() -> Callable[..., dict[str, Any]]:
-    def _builder(**overrides: object) -> dict[str, Any]:
-        profile: dict[str, Any] = {
-            "euro": "EURO_3",
-            "induction": "NATURALLY_ASPIRATED",
-            "fuel_delivery": "PORT_INJECTION",
-            "displacement": 1.6,
-            "horizon": Horizon.ADAPTIVE,
-        }
-        profile.update(overrides)
-        return profile
-
-    return _builder
 
 
 @pytest.fixture

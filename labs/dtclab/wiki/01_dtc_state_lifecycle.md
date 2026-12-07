@@ -78,19 +78,19 @@ Denton §5.4.4.
 | Transition | Cycle count | Resulting state |
 |---|---|---|
 | Failure detected | immediately, MIL **not** lit | `PENDING` (Mode `$07`) |
-| Failure recurs | on the **3rd consecutive driving cycle** | `CONFIRMED` (Mode `$03`), MIL lit |
+| Failure recurs | on the **2nd consecutive driving cycle** | `CONFIRMED` (Mode `$03`), MIL lit |
 | Monitor passes | **3 subsequent clean driving cycles** | MIL heals (code retained, not erased) |
 | No recurrence | **≥ 40 warm-up cycles** | code / distance / freeze-frame **erased** |
 
 A **warm-up cycle** is defined as coolant rising **≥ +22°C from start AND
 reaching ≥ 70°C** (Denton; reconciled against 4DLab's ≥ 75°C operating-read
 floor, which sits safely above the 70°C warm-up minimum). This is distinct from
-a **driving cycle** (the engine-run-to-shutoff unit used for the 3-cycle confirm
+a **driving cycle** (the engine-run-to-shutoff unit used for the 2-cycle confirm
 and 3-cycle heal counts).
 
 **Cross-book reconciliation:** the cardiagnosis corpus said "~40 restarts";
-Denton's three-number model (3 confirm / 3 heal / ≥ 40 warm-up erase) supersedes
-that vague figure. Use Denton's three numbers.
+the three-number model (2 confirm / 3 heal / ≥ 40 warm-up erase; confirm count per UNECE R83 Annex 11 §3.5.2, Denton's 3 corrected T-AUD-156) supersedes
+that vague figure. Use these three numbers.
 
 **Routing implication:** a `PERMANENT` (`$0A`) code that survived a clear but has
 not yet re-run its monitor is higher-confidence than a `CONFIRMED` code stored

@@ -9,10 +9,9 @@ cross-state Δ math is COMLab").
 When a case carries an optional ``second_operating_point`` frame, the engine
 differences it against the primary (low-idle) channels carried on the request and
 emits a typed :class:`DeltaSignature`. The signature is read by
-``fault_atlas_router.execute_triage_loop`` Phase 5 as a **primary** rank term: the
-delta-matched fault family is promoted above the base-weighted static signatures,
-which become the fallback (a new ``SINGLE_POINT`` degradation mode names the
-absent-second-frame path).
+``FaultAtlasRouter.route()`` (``enable_delta_v2``) as a rank boost on the v2 scored rules: a
+rule of the delta-matched fault family gets a higher score (``apply_rank_score``). With
+no second frame the signature is the ``SINGLE_POINT`` sentinel.
 
 Diagnostic order (mandatory — `delta-relations/06`):
     1. architecture gate FIRST — speed-density NULLs ΔTrim for a real leak;
@@ -159,7 +158,7 @@ class DeltaEngine:
     """
 
     # -- per-signal bands (SWEEP_MANIFEST §7 — do not silently mix) --
-    _TRIM_BAND = EngineStateBucket.STRESS_IDLE  # wiki: delta-relations/01 — ΔTrim @ 3500-4500
+    _TRIM_BAND = EngineStateBucket.STRESS_IDLE  # wiki: delta-relations/01 — ΔTrim @ STRESS_IDLE (VIN stress_idle_rpm_target ±10 %)
     _GAS_BAND = EngineStateBucket.REGULATORY_HIGH_IDLE  # wiki: delta-relations/07 — Δgas @ ~2500
 
     # -- ΔTrim profile thresholds (delta-relations/02-05; trims in %) --
@@ -393,7 +392,7 @@ class DeltaEngine:
         arch: ArchitectureGateVerdict,
     ) -> DeltaTrimResult:
         """ΔTrim = TotalTrim(elevated) − TotalTrim(low), architecture-gated."""
-        # Per-signal band: ΔTrim is only defined at STRESS_IDLE (3500-4500).
+        # Per-signal band: ΔTrim is only defined at STRESS_IDLE (VIN stress_idle_rpm_target ±10 %).
         if frame.rpm_state_bucket != DeltaEngine._TRIM_BAND:
             return DeltaTrimResult(profile="ABSTAIN")  # wiki: SWEEP_MANIFEST §7 — band mismatch
 

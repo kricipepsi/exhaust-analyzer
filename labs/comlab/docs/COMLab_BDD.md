@@ -213,8 +213,8 @@ Scenario: A solid MIL with the same misfire code does not force a stop
 
 ---
 
-## Feature: KG enrichment and registry consistency
-*Tests: `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py`, `e2e/test_kg_registry_consistency.py`*
+## Feature: KG enrichment and registry consistency — RETIRED (deleted in T-AUD-172 and T-AUD-173)
+*Tests: none; `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py` and `e2e/test_kg_registry_consistency.py` were deleted with the v1 KG. The v2 shim fills `fault_enrichment`.*
 
 ```gherkin
 Scenario: The winning fault is enriched from its KG node
@@ -287,6 +287,7 @@ Scenario: A delta frame measured at the wrong RPM bucket abstains
 
 ## Feature: Evidence gates suppress unreliable findings
 *Tests: `unit/test_ve_evidence_gate.py`, `unit/test_fuel_system_gate.py`, `unit/test_ltft_cell_classification.py`*
+*The VE scenario is RETIRED: `ve_validity` and its test were removed in T-AUD-186 (no v2 reader); kept as history.*
 
 ```gherkin
 Scenario: VE evidence is gated to valid cross-checks
@@ -307,7 +308,7 @@ Scenario: Trim analytics blocked upstream are not used
 
 ---
 
-## Feature: ECU hardware digital-lie detection
+## Feature: ECU hardware digital-lie detection — RETIRED (checker and test deleted in T-AUD-188; kept as history)
 *Tests: `unit/test_ecu_hardware_checker.py`*
 
 ```gherkin
@@ -327,7 +328,7 @@ Scenario: Plausible sensor values report no ECU hardware fault
 ---
 
 ## Feature: Degradation classification and graceful fallback
-*Tests: `e2e/test_diagnostic_engine.py`, `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*
+*Tests: `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*
 
 ```gherkin
 Scenario: All four labs reporting cleanly is full fusion

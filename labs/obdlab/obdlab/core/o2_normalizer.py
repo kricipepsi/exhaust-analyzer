@@ -10,6 +10,7 @@ Source: OBDLab_KG_Wiki.md §11, §6.3.
 """
 
 import logging
+import math
 from typing import Any
 
 from obdlab.core.analytics_preconditions import (
@@ -28,14 +29,14 @@ logger = logging.getLogger(__name__)
 
 # wiki: §11.1 — narrowband 3-zone voltage → lambda mapping
 _ZONE_LEAN_BOUNDARY   = 0.40   # wiki: §11.1 — upper bound of LEAN_STATE (V)
-_ZONE_STOICH_BOUNDARY = 0.50   # wiki: §11.1 — upper bound of STOICHIOMETRIC_CENTER (V)
+_ZONE_RICH_BOUNDARY   = 0.60   # wiki: §11.1 — lower bound of RICH_STATE (V); below it λ 1.00 (T-AUD-104)
 _ZONE_MIN_VOLTAGE     = 0.10   # wiki: §11.1 — minimum valid narrowband voltage
 _ZONE_MAX_VOLTAGE     = 0.90   # wiki: §11.1 — maximum valid narrowband voltage
 
 # wiki: §11.1 — narrowband zone output lambdas
 _LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
-_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.50 V
-_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.51–0.90 V
+_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.59 V
+_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.60–0.90 V
 
 # wiki: §5 — OBDLivePayload.normalized_obd_lambda field range
 _LAMBDA_MIN = 0.7   # wiki: §5
@@ -114,10 +115,12 @@ class O2Normalizer:
                 "pid_oxygen_sensor_volts missing for NARROWBAND_0_TO_1V branch"
             )
 
-        if not isinstance(volts, (int, float)):
+        if isinstance(volts, bool) or not isinstance(volts, (int, float)):
             raise PIDValidationError(
                 f"pid_oxygen_sensor_volts must be numeric, got {type(volts).__name__}"
             )
+        if not math.isfinite(volts):  # NaN fails every zone comparison (T-AUD-107)
+            raise PIDValidationError(f"pid_oxygen_sensor_volts must be finite, got {volts}")
 
         if volts < _ZONE_MIN_VOLTAGE:
             logger.info(
@@ -137,9 +140,9 @@ class O2Normalizer:
         # wiki: §11.1 — 5-zone mapping collapsed to 3 lambda outputs
         if volts <= _ZONE_LEAN_BOUNDARY:          # 0.10–0.40 V
             return (_LAMBDA_LEAN, O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA, O2FailureMode.NO_FAULT)
-        if volts <= _ZONE_STOICH_BOUNDARY:        # 0.41–0.50 V
+        if volts < _ZONE_RICH_BOUNDARY:           # 0.41–0.59 V
             return (_LAMBDA_STOICH, O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA, O2FailureMode.NO_FAULT)
-        # volts > 0.50, ≤ 0.90  (enforced by range check above)
+        # volts ≥ 0.60, ≤ 0.90  (enforced by range check above)
         return (_LAMBDA_RICH, O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA, O2FailureMode.NO_FAULT)
 
     # ------------------------------------------------------------------
@@ -157,10 +160,12 @@ class O2Normalizer:
                 "pid_wideband_equivalence_ratio missing for WIDEBAND_LINEAR branch"
             )
 
-        if not isinstance(ratio, (int, float)):
+        if isinstance(ratio, bool) or not isinstance(ratio, (int, float)):
             raise PIDValidationError(
                 f"pid_wideband_equivalence_ratio must be numeric, got {type(ratio).__name__}"
             )
+        if not math.isfinite(ratio):  # NaN fails every zone comparison (T-AUD-107)
+            raise PIDValidationError(f"pid_wideband_equivalence_ratio must be finite, got {ratio}")
 
         if ratio < _LAMBDA_MIN:
             logger.info(
@@ -212,10 +217,12 @@ class O2Normalizer:
                 "pid_oxygen_sensor_volts missing for WIDEBAND_NB_SIM branch"
             )
 
-        if not isinstance(volts, (int, float)):
+        if isinstance(volts, bool) or not isinstance(volts, (int, float)):
             raise PIDValidationError(
                 f"pid_oxygen_sensor_volts must be numeric, got {type(volts).__name__}"
             )
+        if not math.isfinite(volts):  # NaN fails every zone comparison (T-AUD-107)
+            raise PIDValidationError(f"pid_oxygen_sensor_volts must be finite, got {volts}")
 
         if volts < _ZONE_MIN_VOLTAGE:
             logger.info(
@@ -235,6 +242,6 @@ class O2Normalizer:
         # Same 3-zone voltage mapping as §11.1 — mode distinguishes WB-sim context
         if volts <= _ZONE_LEAN_BOUNDARY:
             return (_LAMBDA_LEAN, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA, O2FailureMode.NO_FAULT)
-        if volts <= _ZONE_STOICH_BOUNDARY:
+        if volts < _ZONE_RICH_BOUNDARY:
             return (_LAMBDA_STOICH, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA, O2FailureMode.NO_FAULT)
         return (_LAMBDA_RICH, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA, O2FailureMode.NO_FAULT)

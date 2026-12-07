@@ -1,0 +1,277 @@
+cand_id,file,line,sha,auto,text
+C0001,wiki/00_index.md,2,e2e6cd3691,NON_DOMAIN,chunk_id: DNAWIKI-00
+C0002,wiki/00_index.md,6,14b00bf991,NON_DOMAIN,version: v2.0
+C0003,wiki/00_index.md,9,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0004,wiki/00_index.md,12,4de9cdd344,NON_DOMAIN,"related_chunks: [DNAWIKI-10, DNAWIKI-11, DNAWIKI-12, DNAWIKI-13, DNAWIKI-90, DNAWIKI-91, DNAWIKI-92, DNAWIKI-93, DNAWIKI-94]"
+C0005,wiki/00_index.md,24,ed79940b7e,,"| **OWNED** | `10`–`13` | `role: reference-only`, `kg_ingestion: none` | The thin set of things DNALab genuinely owns — the envelope, versioning, assembly contract, session identity. Mirrors live code. **Carries zero measured numbers.** |"
+C0006,wiki/00_index.md,25,d2cb853327,,"| **RESEARCH** | `90`–`94` | `role: research-evidence`, `kg_ingestion: none` | The operator-symptom + VIN-identity *channel* evidence (how far either input can be trusted). Citation-backed empirical numbers that **route out to COMLab** — never live `dnalab/` citations. |"
+C0007,wiki/00_index.md,32,63c5c6b0a6,,the ISO-8601 timestamp format) appear — none need a wiki citation.
+C0008,wiki/00_index.md,43,2f1f4cf96b,,dnalab/wiki/9x  research ──findings + routes-to──▶  COMLab proposals/entries.yaml
+C0009,wiki/00_index.md,45,c7fac2ae60,,dnalab/wiki/1x  owned    ──mirrors
+C0010,wiki/00_index.md,50,12051ad365,NON_DOMAIN,**DNAWIKI-00** ROUTES_TO **DNAWIKI-10** (VehicleDNA envelope)
+C0011,wiki/00_index.md,51,d1e0ba815f,NON_DOMAIN,**DNAWIKI-00** ROUTES_TO **DNAWIKI-11** (schema versioning)
+C0012,wiki/00_index.md,52,47d2e5c950,NON_DOMAIN,**DNAWIKI-00** ROUTES_TO **DNAWIKI-12** (assembly contract)
+C0013,wiki/00_index.md,53,7fcc08e838,NON_DOMAIN,**DNAWIKI-00** ROUTES_TO **DNAWIKI-13** (session identity)
+C0014,wiki/00_index.md,54,7a0ebf129f,NON_DOMAIN,**DNAWIKI-00** ROUTES_TO **DNAWIKI-90** (research index)
+C0015,wiki/00_index.md,55,7b997e11e4,,**OWNED half (10–13)** MIRRORS **dnalab/ code** (live contract surface)
+C0016,wiki/00_index.md,56,b85ff13a2e,,"**RESEARCH half (90–94)** ROUTES_TO **COMLab proposals registry** (evidence trail, not live)"
+C0017,wiki/00_index.md,62,08d4d54024,NON_DOMAIN,- `DNAWIKI-00-INDEX` — routing index; CONSUMER: COMLab (via owned-half live consumers)
+C0018,wiki/00_index.md,63,8cd5d4ab3d,,- `OWNED half (10–13)` — live contract; CONSUMER: COMLab OrchestratorInboundRequest
+C0019,wiki/00_index.md,64,65d876354c,,- `RESEARCH half (90–94)` — evidence trail; CONSUMER: COMLab proposals registry (PROPOSAL)
+C0020,wiki/10_vehicle_dna_envelope.md,2,ecf70ec944,NON_DOMAIN,chunk_id: DNAWIKI-10
+C0021,wiki/10_vehicle_dna_envelope.md,17,7d131ac470,NON_DOMAIN,"source: ""labs/dnalab/wiki/10_vehicle_dna_envelope.md"""
+C0022,wiki/10_vehicle_dna_envelope.md,21,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0023,wiki/10_vehicle_dna_envelope.md,23,2a930873a8,NON_DOMAIN,"mirrors: ""dnalab/models.py (VehicleDNA); SEMANTIC_CONTRACT.md §4.3"""
+C0024,wiki/10_vehicle_dna_envelope.md,24,69806c67c1,NON_DOMAIN,"related_chunks: [DNAWIKI-00, DNAWIKI-11, DNAWIKI-12, DNAWIKI-13]"
+C0025,wiki/10_vehicle_dna_envelope.md,30,cb2494b240,NON_DOMAIN,`dnalab/models.py` and the §4.3 contract. It carries no measured numbers — only the
+C0026,wiki/10_vehicle_dna_envelope.md,36,d660299d57,NON_DOMAIN,It has **exactly five** snake_case top-level keys (`SEMANTIC_CONTRACT.md §4.3`):
+C0027,wiki/10_vehicle_dna_envelope.md,40,314f07cdf9,NON_DOMAIN,| `session_id` | `str` | DNALab — see `13_session_identity.md` |
+C0028,wiki/10_vehicle_dna_envelope.md,41,3625f97749,NON_DOMAIN,| `timestamp` | `str` | DNALab — see `13_session_identity.md` |
+C0029,wiki/10_vehicle_dna_envelope.md,42,ba18415af3,NON_DOMAIN,| `schema_version` | `str` | DNALab — see `11_schema_versioning.md` |
+C0030,wiki/10_vehicle_dna_envelope.md,43,3e2f96e391,NON_DOMAIN,| `vin_dna` | object | VINLab (`VinDNA`) — see `../../vinlab/wiki/00_index.md` |
+C0031,wiki/10_vehicle_dna_envelope.md,44,a231c49d28,NON_DOMAIN,| `symptom_dna` | object | SymptomLab (`SymptomDNA`) — see `../../symptomlab/wiki/00_index.md` |
+C0032,wiki/10_vehicle_dna_envelope.md,79,8e425b3949,NON_DOMAIN,"| a sixth top-level key | forbidden — exactly five, per §4.3 |"
+C0033,wiki/10_vehicle_dna_envelope.md,86,3adebf5d6b,NON_DOMAIN,the composition flow lives in `12_assembly_contract.md`.
+C0034,wiki/10_vehicle_dna_envelope.md,92,74562f00d3,NON_DOMAIN,**VehicleDNA** CONSUMED_BY **COMLab OrchestratorInboundRequest.vehicle_dna** (live — T-DNA-7)
+C0035,wiki/10_vehicle_dna_envelope.md,94,01c96815b0,,"**VehicleDNA.to_json_payload()** PRODUCES **5-key JSON contract** (session_id, timestamp, schema_version, vin_dna, symptom_dna)"
+C0036,wiki/10_vehicle_dna_envelope.md,95,35581940a6,,**VehicleDNA 5-key envelope** DEFINED_BY **SEMANTIC_CONTRACT.md §4.3**
+C0037,wiki/10_vehicle_dna_envelope.md,96,be21515ca4,,**VehicleDNA** VERIFIED_BY **dnalab/tests/unit/test_models.py** (10 tests: construction + serialization)
+C0038,wiki/10_vehicle_dna_envelope.md,97,991514cb9f,,**VehicleDNA** VERIFIED_BY **dnalab/tests/unit/test_vehicledna_roundtrip.py** (5 tests: full round-trip)
+C0039,wiki/10_vehicle_dna_envelope.md,101,0892899dcc,,**6th top-level key** IS_FORBIDDEN (exactly 5 keys per §4.3)
+C0040,wiki/10_vehicle_dna_envelope.md,105,3a319f9103,,"- `VehicleDNA` — frozen dataclass, 5-key envelope; CONSUMER: COMLab OrchestratorInboundRequest.vehicle_dna"
+C0041,wiki/10_vehicle_dna_envelope.md,109,b3aa0fdad0,NON_DOMAIN,- `SEMANTIC_CONTRACT.md §4.3` — governing schema spec
+C0042,wiki/11_schema_versioning.md,2,51207aa0f0,NON_DOMAIN,chunk_id: DNAWIKI-11
+C0043,wiki/11_schema_versioning.md,11,b03f483cb3,,"- ""comlab: labs/comlab/comlab/core/lab_pipeline_aggregator.py check_schema_version (request.metadata.schema_version vs MIN_SUPPORTED_SCHEMA_VERSION; ERR-ABORT-005)"""
+C0044,wiki/11_schema_versioning.md,15,5bce27d142,NON_DOMAIN,"source: ""labs/dnalab/wiki/11_schema_versioning.md"""
+C0045,wiki/11_schema_versioning.md,19,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0046,wiki/11_schema_versioning.md,22,48ff9ef7a8,NON_DOMAIN,"related_chunks: [DNAWIKI-00, DNAWIKI-10, DNAWIKI-12]"
+C0047,wiki/11_schema_versioning.md,34,c8f9b5c474,,"SCHEMA_VERSION = ""1.2""   # module constant in dnalab/models.py"
+C0048,wiki/11_schema_versioning.md,44,5850524d3d,,"| `1.0 → 1.1` | T-DNA-7 | New upstream fields began round-tripping: `load_state` (via `symptom_dna`), `rated_rpm` (via `vin_dna`), and the formalized CoC fields. DNALab added no field of its own — the producers did; the bump records that the joined payload now carries them. |"
+C0049,wiki/11_schema_versioning.md,45,5e96cbd449,,"| `1.1 → 1.2` | T-DNA-10 | The `engine_state` wire value was renamed (`won_not_start` → `will_not_start`). A value-level rename in a producer enum is still a wire-format change, so the umbrella version moved. |"
+C0050,wiki/11_schema_versioning.md,47,289b7b26be,,`SCHEMA_VERSION` is the single signal COMLab keys off to distinguish a current `1.2` payload
+C0051,wiki/11_schema_versioning.md,48,6f7881337d,,(new fields + renamed `engine_state` value) from a legacy `1.0`/`1.1` one.
+C0052,wiki/11_schema_versioning.md,68,7cf283eeb2,NON_DOMAIN,"- A **version mismatch** raises `ValueError` (decided under T-DNA-7: reject-with-message,"
+C0053,wiki/11_schema_versioning.md,80,749b15334a,NON_DOMAIN,evidence in `93_vin_decode_resolution.md`. **Nothing is decided here.*
+C0054,wiki/11_schema_versioning.md,85,da80544d6a,,"**SCHEMA_VERSION** DEFINED_IN **dnalab/models.py** (module constant, ""1.2"")"
+C0055,wiki/11_schema_versioning.md,86,36dcf57812,NON_DOMAIN,**SCHEMA_VERSION** CONSUMED_BY **COMLab schema-version gate** (OrchestratorInboundRequest ingestion — T-DNA-7)
+C0056,wiki/11_schema_versioning.md,89,1e67a89149,,"**SCHEMA_VERSION ""1.2""** RECORDS **wire-format change** (T-DNA-10: engine_state value rename)"
+C0057,wiki/11_schema_versioning.md,90,6bc81a1241,NON_DOMAIN,"**schema_version mismatch** RAISES **ValueError** (reject-with-message, not coerce — T-DNA-7)"
+C0058,wiki/11_schema_versioning.md,98,a7531587a5,,"- `SCHEMA_VERSION` — module constant ""1.2""; CONSUMER: COMLab schema-version gate"
+C0059,wiki/11_schema_versioning.md,101,90f9669fcb,NON_DOMAIN,- `T-DNA-7` / `T-DNA-10` — tasks that drove SCHEMA_VERSION bumps
+C0060,wiki/12_assembly_contract.md,2,1b0b7775bd,NON_DOMAIN,chunk_id: DNAWIKI-12
+C0061,wiki/12_assembly_contract.md,17,5fa29eb6b4,NON_DOMAIN,"source: ""labs/dnalab/wiki/12_assembly_contract.md"""
+C0062,wiki/12_assembly_contract.md,21,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0063,wiki/12_assembly_contract.md,24,cb86919cc4,NON_DOMAIN,"related_chunks: [DNAWIKI-00, DNAWIKI-10, DNAWIKI-13]"
+C0064,wiki/12_assembly_contract.md,38,83ad2119e2,,"- `vin` — a 17-char VIN string, passed **verbatim** to `vinlab.decode()`."
+C0065,wiki/12_assembly_contract.md,46,143edf740c,,"required = (""tier_1"", ""tier_2"", ""occurs_during"", ""engine_state"", ""load_state"")"
+C0066,wiki/12_assembly_contract.md,49,8ab04fea5e,,raise SymptomValidationError(...)     # [1] BEFORE any decode work
+C0067,wiki/12_assembly_contract.md,50,10eeeee38f,,physical    = vinlab.decode(vin)          # [2] VinDNA   (Part A) — may raise VINDecodeError
+C0068,wiki/12_assembly_contract.md,51,88f8c83b6f,,symptomatic = symptomlab.resolve(         # [3] SymptomDNA (Part B) — may raise SymptomValidationError
+C0069,wiki/12_assembly_contract.md,52,e50d2ca689,,"tier_1=triage[""tier_1""], tier_2=triage[""tier_2""],"
+C0070,wiki/12_assembly_contract.md,56,16af2ef781,,"return VehicleDNA.new(vin_dna=physical, symptom_dna=symptomatic)   # [4] stamp identity + join"
+C0071,wiki/12_assembly_contract.md,95,8b4f5f623e,,"**build_vehicle_dna()** VERIFIES **triage required keys** (tier_1, tier_2, occurs_during, engine_state, load_state)"
+C0072,wiki/12_assembly_contract.md,98,451097bde7,NON_DOMAIN,**engine_state** CONSUMED_BY **COMLab symptom_router.route_symptom()** (live — T-DNA-10)
+C0073,wiki/12_assembly_contract.md,103,72f03f3d60,,**build_vehicle_dna** VERIFIED_BY **dnalab/tests/unit/test_assembly.py** (11 tests)
+C0074,wiki/12_assembly_contract.md,110,5a504ecd79,,"- `triage required keys` — tier_1, tier_2, occurs_during, engine_state, load_state; CONSUMER: symptomlab.resolve()"
+C0075,wiki/13_session_identity.md,2,4b4750dc7d,NON_DOMAIN,chunk_id: DNAWIKI-13
+C0076,wiki/13_session_identity.md,16,98abf73a4b,NON_DOMAIN,"source: ""labs/dnalab/wiki/13_session_identity.md"""
+C0077,wiki/13_session_identity.md,20,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0078,wiki/13_session_identity.md,23,c7529d3169,NON_DOMAIN,"related_chunks: [DNAWIKI-00, DNAWIKI-10]"
+C0079,wiki/13_session_identity.md,35,9fecdbae7d,,| `session_id` | `DNA_TX_` + 10 upper-hex chars (`uuid4().hex[:10].upper()`) | `DNA_TX_8849201AB3` |
+C0080,wiki/13_session_identity.md,36,e3a0aa3516,,"| `timestamp` | ISO-8601 UTC, second precision (`%Y-%m-%dT%H:%M:%SZ`) | `2026-06-11T09:10:00Z` |"
+C0081,wiki/13_session_identity.md,43,ac8f201b65,,"sid = session_id or  ""DNA_TX_"" + uuid4().hex[:10].upper()"
+C0082,wiki/13_session_identity.md,63,ac0f2f40c7,,"**timestamp** CONSUMED_BY **COMLab session correlation** (ISO-8601 UTC, second precision)"
+C0083,wiki/13_session_identity.md,64,7b366b5975,,"**VehicleDNA.new()** PRODUCES **session_id** (DNA_TX_ + 10 upper-hex chars, auto-generated)"
+C0084,wiki/13_session_identity.md,66,5686a2278b,,**session_id FORMAT** IS **DNA_TX_<10-UPPER-HEX>** (uuid4().hex[:10].upper())
+C0085,wiki/13_session_identity.md,67,25b16fa427,,**timestamp FORMAT** IS **ISO-8601 UTC second-precision** (%Y-%m-%dT%H:%M:%SZ)
+C0086,wiki/13_session_identity.md,76,f0cce830ca,,- `session_id` — DNA_TX_<10-HEX> session identifier; CONSUMER: COMLab session correlation
+C0087,wiki/13_session_identity.md,77,7b40f4fa67,,- `timestamp` — ISO-8601 UTC timestamp; CONSUMER: COMLab session correlation
+C0088,wiki/90_research_index.md,2,fba344b624,NON_DOMAIN,chunk_id: DNAWIKI-90
+C0089,wiki/90_research_index.md,8,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0090,wiki/90_research_index.md,11,b820b35866,,"raw_inputs: ""../answersDNA.md ; ../DNA10.md"""
+C0091,wiki/90_research_index.md,12,7629c2d351,NON_DOMAIN,"related_chunks: [DNAWIKI-00, DNAWIKI-91, DNAWIKI-92, DNAWIKI-93, DNAWIKI-94]"
+C0092,wiki/90_research_index.md,19,56d651c3c7,,COMLab-owned: every figure on pages 91–94 carries a `# source:` and a `routes-to: COMLab-…`
+C0093,wiki/90_research_index.md,21,3dab68a49b,,"a finding. Raw inputs: `../answersDNA.md`, `../DNA10.md`."
+C0094,wiki/90_research_index.md,27,bde4544bab,,"(expert-rule baseline ≈ 50% accuracy; 30–70% of warranty returns are No-Trouble-Found), and"
+C0095,wiki/90_research_index.md,33,84ee49d899,,## The DNA10 questions → where each is answered
+C0096,wiki/90_research_index.md,35,3cf72f4e71,,| # | DNA10 question | Page | Status |
+C0097,wiki/90_research_index.md,37,f4aa18e104,,| Q1 | Operator-symptom predictiveness | `91` | answered (web) |
+C0098,wiki/90_research_index.md,38,cc7bb9a2d1,,| Q9 | False / misleading report rate (NTF) | `91` | answered (web) |
+C0099,wiki/90_research_index.md,39,c70d57c589,,| Q5 | Structured symptom vocabulary techs use | `92` | answered (web) |
+C0100,wiki/90_research_index.md,40,9a8449d3b3,,| Q6 | Symptom × context → fault | `92` | answered (web) |
+C0101,wiki/90_research_index.md,41,b086629f81,,| Q2 | VIN-decode resolution 1990–2010 | `93` | answered (web) |
+C0102,wiki/90_research_index.md,42,eabddbe9bd,,| Q3 | Per-engine reference-data (CoC) availability | `94` | answered (web) |
+C0103,wiki/90_research_index.md,43,3a92a836dc,,| Q7 | Aftermarket-mod prevalence | `94` | answered (web) |
+C0104,wiki/90_research_index.md,44,fec1ba9d8a,,| Q10 | Labeled symptom→fault datasets exist? | below + `91` | answered (web) |
+C0105,wiki/90_research_index.md,45,12d3fd7970,,"| Q4 | Which identity attributes change the diagnosis | `93`, `94` | partial — feeds full/basic decision |"
+C0106,wiki/90_research_index.md,46,44b4f2d9a0,,| Q8 | Does finer identity (`model`) matter | `93` | partial — `model` can stay empty |
+C0107,wiki/90_research_index.md,51,c50b723483,,91 predictiveness + NTF ─▶ COMLab-B  report-trust cap        (how hard to lean on the symptom prior)
+C0108,wiki/90_research_index.md,53,5d7a1ef3e5,,"92 vocabulary           ─▶ COMLab-A  (tier_1,tier_2) routing  (+ SymptomLab catalog mapping)"
+C0109,wiki/90_research_index.md,54,dddb9da320,,92 context              ─▶ COMLab-B  context modifiers
+C0110,wiki/90_research_index.md,55,0130785efe,,93 VIN-decode resolution─▶ VINLab    decode-confidence field  (+ deferred full/basic tier)
+C0111,wiki/90_research_index.md,57,9b198a2d29,,94 reference-data (CoC) ─▶ VINLab    CoC / rated_rpm fields
+C0112,wiki/90_research_index.md,58,b74527ad0f,,94 aftermarket mods     ─▶ COMLab    identity-trust cap       (known-unknown that lowers confidence)
+C0113,wiki/90_research_index.md,62,c7a25fff50,NON_DOMAIN,allowed under the v2-rework rule: the finding and the COMLab consumer that reads it ship
+C0114,wiki/90_research_index.md,69,e1c3578a5c,,"| Deep-SBM diagnostic model (Cognitran Ltd data) | peer-reviewed | 2020 | hand-crafted RMI rule-bases peak ≈ 50% accuracy; Deep-SBM maps 2,093 inputs → ~3,000 fault classes | free |"
+C0115,wiki/90_research_index.md,70,cc194e3d52,,| KG-LLM diagnostic framework (German OEM) | peer-reviewed | 2024 | dialogue-based framework reaches 77.3% accuracy (+46.1% over baseline LLM) | free |
+C0116,wiki/90_research_index.md,71,db82306844,,| G-OBD diagnostic assistant | peer-reviewed | 2024 | 89.3% accuracy vs certified-mechanic verdicts across 450 DTC instances | free |
+C0117,wiki/90_research_index.md,72,a2e82d478f,,| Symestic / MES diagnostics | industry | 2026 | NTF/RTOK rates 30–70% of returns; €50–€500 per false claim | free |
+C0118,wiki/90_research_index.md,73,89e0a22e3c,,"| Text-mining diagnostic study | peer-reviewed | 2015 | customer symptom logs ill-structured; ""engine"" has >20 spellings | free |"
+C0119,wiki/90_research_index.md,74,748daf62ef,,"| SAE J1930 / J2012 (ISO 15031-6) | standard | — | mandated terminology; >11,000 DTC definitions; P/C/B/U structure | standard |"
+C0120,wiki/90_research_index.md,75,9049a8f3b1,,| ISO 3779 / 4030 + NHTSA 49 CFR 565 | standard | — | 17-char VIN layout; modulo-11 check digit (NA) | standard |
+C0121,wiki/90_research_index.md,76,0206d0619f,,| Grokipedia Porsche VIN | industry | 2024 | RoW Porsche used `ZZZ` placeholders in VDS positions 4–6 | free |
+C0122,wiki/90_research_index.md,77,5e6ae0a6bc,,| EPA certification archives | dataset | 2026 | public CoC / test-result archives span MY 1979–2013 | free |
+C0123,wiki/90_research_index.md,78,c6ecf09bc1,,| EPA tampering surveys | government | 1984/1986/1989 | gasoline tampering 19–22% overall; catalyst removal 3–11%; O2 ~1% | free |
+C0124,wiki/90_research_index.md,79,12c4667e03,,| Dataintelo tuning-market analysis | industry | 2025 | petrol = 41.2% of $9.8B remap market; Europe 32.7% ($3.2B) | paid |
+C0125,wiki/90_research_index.md,80,43f8e512d7,,| SciencePG ECU-tuning study | peer-reviewed | 2026 | remap power gains up to 25% (turbo) / 15% (NA) | free |
+C0126,wiki/90_research_index.md,81,f406dd551d,,| TRUE / ICCT remote-sensing report | peer-reviewed | 2020 | oldest 11–14% of fleet emit ~50% of NO mass; cold-temp deterioration | free |
+C0127,wiki/90_research_index.md,82,375c0e3de1,,| Identifix / ALLDATA | industry | 2024 | leading commercial symptom→repair history datasets (paid) | paid |
+C0128,wiki/90_research_index.md,88,3258d7d632,,- No nationwide government survey isolating **tampering/remap rates for 1990–2010 petrol
+C0129,wiki/90_research_index.md,89,72d9dd5e5f,,passenger cars within the current (2020–2026) fleet** — modern surveys focus on diesel
+C0130,wiki/90_research_index.md,102,a8f0bd037e,,**91 predictiveness + NTF** ROUTES_TO **COMLab-B report-trust cap** (PROPOSAL — COMLab-B not live)
+C0131,wiki/90_research_index.md,103,c44801efe0,,**91 predictiveness + NTF** ROUTES_TO **COMLab-F symptom-prior weighting** (PROPOSAL — COMLab-F not live)
+C0132,wiki/90_research_index.md,104,82b588e968,,"**92 symptom vocabulary** ROUTES_TO **COMLab-A (tier_1,tier_2) routing** (PROPOSAL — COMLab-A not live)"
+C0133,wiki/90_research_index.md,105,422b086f9f,,**92 symptom vocabulary** ROUTES_TO **SymptomLab catalog mapping** (PROPOSAL)
+C0134,wiki/90_research_index.md,106,2ab3016e98,,**92 context modifiers** ROUTES_TO **COMLab-B context modifiers** (PROPOSAL)
+C0135,wiki/90_research_index.md,107,b90581c3b5,,**93 VIN-decode resolution** ROUTES_TO **VINLab decode-confidence field** (PROPOSAL — deferred full/basic tier)
+C0136,wiki/90_research_index.md,108,6b915b1fc7,,**93 VIN-decode resolution** ROUTES_TO **COMLab identity-channel trust** (PROPOSAL)
+C0137,wiki/90_research_index.md,109,1d083c34bd,,**94 reference-data (CoC)** ROUTES_TO **VINLab CoC / rated_rpm fields** (PROPOSAL)
+C0138,wiki/90_research_index.md,110,65d437a5a7,,**94 aftermarket mods** ROUTES_TO **COMLab identity-trust cap** (PROPOSAL)
+C0139,wiki/90_research_index.md,118,2a3c604b23,,"- `COMLab-A` — (tier_1,tier_2) symptom routing; STATUS: PROPOSAL (not live)"
+C0140,wiki/90_research_index.md,122,1a4df4106a,,- `Deep-SBM / Cognitran (2020)` — source for ~50% symptom→fault accuracy ceiling
+C0141,wiki/90_research_index.md,123,55c2d8e9b4,,- `TRUE / ICCT remote-sensing (2020)` — source for fleet-wide emissions deterioration data
+C0142,wiki/90_research_index.md,124,8e5c668526,,- `EPA certification archives` — source for CoC/test-result data MY 1979–2013
+C0143,wiki/91_operator_symptom_predictiveness.md,2,f7db1477a6,NON_DOMAIN,chunk_id: DNAWIKI-91
+C0144,wiki/91_operator_symptom_predictiveness.md,8,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0145,wiki/91_operator_symptom_predictiveness.md,11,791098f918,NON_DOMAIN,"raw_inputs: ""../answersDNA.md §1, §2, §8"""
+C0146,wiki/91_operator_symptom_predictiveness.md,12,a4fe26ddab,NON_DOMAIN,"related_chunks: [DNAWIKI-90, DNAWIKI-92]"
+C0147,wiki/91_operator_symptom_predictiveness.md,19,0773f25915,,"trail. (DNA10 Q1, Q9, Q10.)"
+C0148,wiki/91_operator_symptom_predictiveness.md,21,4364bf52cb,,## Finding 1 — raw reported symptoms are weak predictors
+C0149,wiki/91_operator_symptom_predictiveness.md,24,efc210a48a,,"# source: Deep-SBM / Cognitran Ltd evaluation (peer-reviewed, 2020)"
+C0150,wiki/91_operator_symptom_predictiveness.md,25,6b944a5cd7,,# finding: hand-crafted expert RMI rule-bases peak at ≈ 50% symptom→fault accuracy
+C0151,wiki/91_operator_symptom_predictiveness.md,27,75554d5c25,,"routes-to: COMLab-B report-trust cap          (a ~50% baseline is a prior, never an override)"
+C0152,wiki/91_operator_symptom_predictiveness.md,31,951f0dff49,,— tops out around **50%** accuracy. This is the honest ceiling for *unassisted* symptom
+C0153,wiki/91_operator_symptom_predictiveness.md,40,0038640b3c,,"| Traditional OEM RMI (symptom→fault rules) | manual symptom mapping | **≤ 50%** | Deep-SBM eval, 2020 |"
+C0154,wiki/91_operator_symptom_predictiveness.md,41,a907fe6b49,,"| KG-LLM framework | cleaned diagnostic dialogue | **77.3%** (+46.1% vs baseline LLM) | KG-LLM / German OEM, 2024 |"
+C0155,wiki/91_operator_symptom_predictiveness.md,42,ec98a849a8,,"| G-OBD assistant | OBD-II codes + live PIDs + history | **89.3%** vs certified mechanics (450 DTCs) | G-OBD, 2024 |"
+C0156,wiki/91_operator_symptom_predictiveness.md,43,d0811c7b75,,"| Deep-SBM | 2,093 structured features → ~3,000 fault classes | ""significant improvement over RMI"" | Deep-SBM, 2020 |"
+C0157,wiki/91_operator_symptom_predictiveness.md,50,76e82a1031,,**Read for COMLab:** the gap between ~50% (symptom alone) and ~89% (symptom + OBD/live data)
+C0158,wiki/91_operator_symptom_predictiveness.md,53,f1d8973d40,,## Finding 2 — the false / misleading report rate is large (NTF)
+C0159,wiki/91_operator_symptom_predictiveness.md,56,cc1979a2de,,"# source: Symestic / MES diagnostics (industry, 2026)"
+C0160,wiki/91_operator_symptom_predictiveness.md,57,ac50a46d56,,# finding: No-Trouble-Found / RTOK / CND rates run 30–70% of warranty returns;
+C0161,wiki/91_operator_symptom_predictiveness.md,58,9b3d521793,,#          €50–€500 cost per false claim
+C0162,wiki/91_operator_symptom_predictiveness.md,62,f21c546a32,,In **up to 70%** of triage cases the customer's self-reported symptom **cannot be
+C0163,wiki/91_operator_symptom_predictiveness.md,69,cb4df6c2e9,,"# source: text-mining diagnostic study (peer-reviewed, 2015)"
+C0164,wiki/91_operator_symptom_predictiveness.md,70,b434af810b,,"# finding: customer descriptions are ill-structured; the word ""engine"" had >20 spellings;"
+C0165,wiki/91_operator_symptom_predictiveness.md,72,bf9f1fcee9,,"routes-to: COMLab-A (tier_1,tier_2) routing   (why SymptomLab's CLOSED tier vocabulary exists)"
+C0166,wiki/91_operator_symptom_predictiveness.md,73,c3d45a7a8e,,routes-to: SymptomLab catalog mapping         (standardised pairs replace free text — see page 92)
+C0167,wiki/91_operator_symptom_predictiveness.md,79,a5a9f9e244,,## Finding 3 — labeled symptom→fault data is real but gated (Q10)
+C0168,wiki/91_operator_symptom_predictiveness.md,82,117d962c3a,,"# source: software-market reviews + diagnostic evaluations (industry/peer-reviewed, 2024)"
+C0169,wiki/91_operator_symptom_predictiveness.md,84,a0d2d6d3db,,"#          Identifix, ALLDATA, Cognitran (2,093 inputs / 3,000 faults), German-OEM dialogue set"
+C0170,wiki/91_operator_symptom_predictiveness.md,94,f1eac0f517,,The channel is cheap and independent but **noisy on two axes at once** — ~50% best-case
+C0171,wiki/91_operator_symptom_predictiveness.md,95,ff2cb1cff5,,mapping accuracy *and* 30–70% unverifiable reports. Both push the same way: COMLab should set
+C0172,wiki/91_operator_symptom_predictiveness.md,104,b9e23b0506,,**symptom→fault expert RMI accuracy** PEAKS_AT **~50%** (PROPOSAL — COMLab-F symptom-prior weighting; COMLab-F not live)
+C0173,wiki/91_operator_symptom_predictiveness.md,105,4c75c6768e,,**NTF/RTOK false-report rate** IS **30–70% of warranty returns** (PROPOSAL — COMLab-B report-trust cap; COMLab-B not live)
+C0174,wiki/91_operator_symptom_predictiveness.md,107,fc4c567cd7,,**symptom + OBD/gas fusion accuracy** REACHES **~89%** (G-OBD baseline) (PROPOSAL — COMLab fusion design evidence)
+C0175,wiki/91_operator_symptom_predictiveness.md,108,6aceb1baa4,,**symptom-alone vs fused gap** IS **~50% → ~89%** (PROPOSAL — quantifies how much to discount symptom prior)
+C0176,wiki/91_operator_symptom_predictiveness.md,118,0606e712d4,,- `~50% symptom→fault accuracy` — Deep-SBM / Cognitran (2020); consumer: COMLab-F
+C0177,wiki/91_operator_symptom_predictiveness.md,119,df1e92f3bc,,- `30–70% NTF rate` — Symestic / MES (2026); consumer: COMLab-B
+C0178,wiki/91_operator_symptom_predictiveness.md,120,eca5a7a394,,- `~89% fused accuracy` — G-OBD (2024); consumer: COMLab fusion design
+C0179,wiki/92_symptom_vocabulary_and_context.md,2,68c2f45c55,NON_DOMAIN,chunk_id: DNAWIKI-92
+C0180,wiki/92_symptom_vocabulary_and_context.md,8,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0181,wiki/92_symptom_vocabulary_and_context.md,10,64214f3587,,"consumer: ""COMLab-A (tier_1,tier_2) routing ; COMLab-B context modifiers ; SymptomLab catalog"""
+C0182,wiki/92_symptom_vocabulary_and_context.md,11,18c5b438a6,NON_DOMAIN,"raw_inputs: ""../answersDNA.md §3, §4"""
+C0183,wiki/92_symptom_vocabulary_and_context.md,12,03774ad75f,NON_DOMAIN,"related_chunks: [DNAWIKI-90, DNAWIKI-91]"
+C0184,wiki/92_symptom_vocabulary_and_context.md,18,e02f30a92c,,"real home is the COMLab proposals registry + the SymptomLab catalog. (DNA10 Q5, Q6.)"
+C0185,wiki/92_symptom_vocabulary_and_context.md,20,f5149fb76b,,## Part A — what standard symptom vocabulary professionals actually use (Q5)
+C0186,wiki/92_symptom_vocabulary_and_context.md,23,5e6b79a83a,,"SymptomLab's closed-catalog design (page 91, Finding 2)."
+C0187,wiki/92_symptom_vocabulary_and_context.md,26,0a00661a67,,"# source: SAE J1930 / J2012 (ISO 15031-6), standards"
+C0188,wiki/92_symptom_vocabulary_and_context.md,27,3737ad0740,,"# finding: J2012 defines >11,000 DTCs in a fixed P/C/B/U structure; J1930 mandates terminology"
+C0189,wiki/92_symptom_vocabulary_and_context.md,28,8c8fd504d1,,"routes-to: COMLab-A (tier_1,tier_2) → fault-family routing"
+C0190,wiki/92_symptom_vocabulary_and_context.md,34,43fe55ada1,,"| **SAE J1930 / ISO** | mandated terminology (CARB/EPA) | fixed acronyms — MAF, EGR, TWC, etc. |"
+C0191,wiki/92_symptom_vocabulary_and_context.md,35,57af350379,,"| **SAE J2012 / ISO 15031-6** | DTC architecture (>11,000 codes) | 1st char system: **P**owertrain / **C**hassis / **B**ody / **U** network · 2nd char: 0 generic / 1 manufacturer · 3rd char sub-system: 1–2 air-fuel, 3 ignition, 4 aux-emissions, 5 idle, 6 computer/outputs, 7–9 transmission |"
+C0192,wiki/92_symptom_vocabulary_and_context.md,39,02212fc812,,# scope-warning (carry verbatim): SAE J3016 is NOT a diagnostic/symptom standard — it defines
+C0193,wiki/92_symptom_vocabulary_and_context.md,40,53b63e8d81,,# driving-automation Levels 0–5 and is irrelevant to powertrain troubleshooting. Do not cite it.
+C0194,wiki/92_symptom_vocabulary_and_context.md,47,ab0c964d2d,,## Part B — how environmental context shifts the fault (Q6)
+C0195,wiki/92_symptom_vocabulary_and_context.md,50,3226064044,,fault probability. The specific failure modes the research cites come from **2019–2024
+C0196,wiki/92_symptom_vocabulary_and_context.md,51,6fdc01613c,,vehicles and are era-mismatched** to the 1990–2010 petrol scope — they are kept only as
+C0197,wiki/92_symptom_vocabulary_and_context.md,52,01478a694e,,"*structural analogies*, never as 1990–2010 facts."
+C0198,wiki/92_symptom_vocabulary_and_context.md,55,3fa6c8a31d,,"# source: GM TSBs 22-NA-224 / PIP5651G (industry, post-2012 — ERA MISMATCH, analogy only)"
+C0199,wiki/92_symptom_vocabulary_and_context.md,56,647bb426c0,,"# finding: low-idle (P0506) + underboost (P0299) + MAF (P0101) → disconnected CAC tube, not throttle body"
+C0200,wiki/92_symptom_vocabulary_and_context.md,61,a25a02560f,,"# source: GM TSB 21-NA-124 (industry, post-2012 — ERA MISMATCH, analogy only)"
+C0201,wiki/92_symptom_vocabulary_and_context.md,62,2eb264dbc5,,"# finding: EVAP small leak (P0442) + ""hard start after refuel"" → stuck-open purge solenoid over filler-cap seal"
+C0202,wiki/92_symptom_vocabulary_and_context.md,67,b8b7c2bc6a,,"# source: GM TSB 24-NA-124 (industry, post-2012 — ERA MISMATCH, analogy only)"
+C0203,wiki/92_symptom_vocabulary_and_context.md,68,9de572d4a2,,# finding: no-start/stall (P2534) + blown bay fuse → harness rub-through over ignition switch
+C0204,wiki/92_symptom_vocabulary_and_context.md,73,a1c40ecc4a,,"# source: TRUE / ICCT remote-sensing report (peer-reviewed, 2020; 60M+ samples)"
+C0205,wiki/92_symptom_vocabulary_and_context.md,74,0f538c0f06,,# finding: older petrol emissions deteriorate sharply with thermal context — NO can ~double near 30°F (-1.1°C)
+C0206,wiki/92_symptom_vocabulary_and_context.md,75,5fcfdced05,,routes-to: COMLab-B context modifiers (cold-start context raises catalyst / O2-performance fault priors)
+C0207,wiki/92_symptom_vocabulary_and_context.md,82,5186d37055,,their specific codes must **not** be hard-coded as 1990–2010 truth.
+C0208,wiki/92_symptom_vocabulary_and_context.md,94,fb8e95a269,,"**SAE J2012 / ISO 15031-6** DEFINES **>11,000 DTCs in P/C/B/U structure** (PROPOSAL — COMLab-A routing anchor; COMLab-A not live)"
+C0209,wiki/92_symptom_vocabulary_and_context.md,95,55427891f1,,**SAE J1930** MANDATES **standardized diagnostic terminology** (PROPOSAL — SymptomLab vocabulary external anchor)
+C0210,wiki/92_symptom_vocabulary_and_context.md,100,148d2cc1f4,,**thermal/cold-start context** RAISES **catalyst / O2-performance fault priors** (PROPOSAL — TRUE/ICCT fleet data; COMLab-B)
+C0211,wiki/92_symptom_vocabulary_and_context.md,101,ef4f13cb74,,**TSB examples (GM 22-NA-224 etc.)** ARE **era-mismatched structural analogies** (PROPOSAL — must NOT be hard-coded as 1990–2010 facts)
+C0212,wiki/92_symptom_vocabulary_and_context.md,102,d9db7364e6,,**SAE J3016** IS_NOT a diagnostic/symptom standard (driving-automation Levels 0–5; irrelevant to powertrain — scope warning)
+C0213,wiki/92_symptom_vocabulary_and_context.md,107,fde8737320,,"- `COMLab-A (tier_1,tier_2) routing` — symptom→fault-family routing; STATUS: PROPOSAL"
+C0214,wiki/92_symptom_vocabulary_and_context.md,110,711e4c4174,,- `SAE J2012 / ISO 15031-6` — DTC architecture standard; external anchor
+C0215,wiki/93_vin_decode_resolution.md,2,3d3497d97c,NON_DOMAIN,chunk_id: DNAWIKI-93
+C0216,wiki/93_vin_decode_resolution.md,3,92e3d715d8,,"title: ""VIN-decode resolution for 1990–2010 petrol cars"""
+C0217,wiki/93_vin_decode_resolution.md,8,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0218,wiki/93_vin_decode_resolution.md,11,e442368389,NON_DOMAIN,"raw_inputs: ""../answersDNA.md §5"""
+C0219,wiki/93_vin_decode_resolution.md,12,d06b0383e8,NON_DOMAIN,"related_chunks: [DNAWIKI-90, DNAWIKI-94]"
+C0220,wiki/93_vin_decode_resolution.md,15,6773c1a666,,# VIN-decode resolution for 1990–2010 petrol cars
+C0221,wiki/93_vin_decode_resolution.md,19,aaa71860e4,,"can be split into `full` | `basic`. (DNA10 Q2, and partly Q4/Q8.)"
+C0222,wiki/93_vin_decode_resolution.md,24,dd60100c61,,"# source: ISO 3779 / 4030 + NHTSA 49 CFR 565 (standards); Grokipedia Porsche VIN (industry, 2024)"
+C0223,wiki/93_vin_decode_resolution.md,25,f4bda6f2a6,,"# finding: VDS (positions 4–8) is engine-precise in North America but frequently a ""ZZZ"" placeholder in Europe/RoW"
+C0224,wiki/93_vin_decode_resolution.md,33,6db9384c7e,,| 1–3 | WMI | country + manufacturer + division — **100% reliable** | same — **100% reliable** |
+C0225,wiki/93_vin_decode_resolution.md,34,06445ceaf5,,"| 4–8 | VDS | model, body, restraint, **exact engine code** — highly detailed | **often `ZZZ` placeholder** — blind to engine/fuel/induction/emissions |"
+C0226,wiki/93_vin_decode_resolution.md,35,f10fe626f5,,| 9 | check digit | modulo-11 check digit (catches transcription errors) | generic filler — no check-digit security |
+C0227,wiki/93_vin_decode_resolution.md,36,e68a6cee82,,| 10 | model year | cyclic year code — reliable | reliable |
+C0228,wiki/93_vin_decode_resolution.md,37,4d2a27e883,,| 11 | plant | plant code | plant code |
+C0229,wiki/93_vin_decode_resolution.md,38,b5b614d9c8,,| 12–17 | serial | sequential serial | sequential serial |
+C0230,wiki/93_vin_decode_resolution.md,42,09a5794f8e,,Detailed VDS encoding was **not legally mandated outside North America** in the 1990–2010
+C0231,wiki/93_vin_decode_resolution.md,43,05ad4a0d66,,"era, so European makers (e.g. VW/Audi/Porsche) routinely filled VDS positions 4–6 with"
+C0232,wiki/93_vin_decode_resolution.md,61,5d1b496945,NON_DOMAIN,# source: answersDNA.md §5 (VECI-label dependence)
+C0233,wiki/93_vin_decode_resolution.md,62,955f9d13c0,,"# finding: even a fully-populated VDS cannot give exact heated-O2 count, EGR revision, or catalyst monolith weight"
+C0234,wiki/93_vin_decode_resolution.md,63,d2f938582a,,routes-to: VINLab CoC fields (these sub-attributes need CoC / VECI lookup — see page 94)
+C0235,wiki/93_vin_decode_resolution.md,70,b46797166a,,## Q8 corollary — `model` can stay empty
+C0236,wiki/93_vin_decode_resolution.md,83,87ebd4f713,,"2010**, so the `full`/`basic` rule cannot be derived from a clean per-model table — it must"
+C0237,wiki/93_vin_decode_resolution.md,91,0111dd1357,,**VIN VDS positions 4–8** ARE **engine-precise in North America** (PROPOSAL — VINLab decode-confidence field; deferred full/basic tier)
+C0238,wiki/93_vin_decode_resolution.md,92,c3f62cc1bc,,**VIN VDS positions 4–8** ARE **frequently ZZZ placeholder in Europe/RoW** (PROPOSAL — VINLab region-aware confidence)
+C0239,wiki/93_vin_decode_resolution.md,96,03be1ffc7b,,"**even full VDS** CANNOT resolve **heated-O2 count, EGR revision, catalyst monolith weight** (PROPOSAL — needs CoC/VECI lookup)"
+C0240,wiki/93_vin_decode_resolution.md,106,844611a9c8,,- `ZZZ placeholder` — European VDS positions 4–6 blind spot; consumer: VINLab
+C0241,wiki/94_reference_data_and_aftermarket.md,2,3873994a8e,NON_DOMAIN,chunk_id: DNAWIKI-94
+C0242,wiki/94_reference_data_and_aftermarket.md,8,62366e55a3,NON_DOMAIN,date: 2026-06-12
+C0243,wiki/94_reference_data_and_aftermarket.md,11,823c5036fb,NON_DOMAIN,"raw_inputs: ""../answersDNA.md §6, §7"""
+C0244,wiki/94_reference_data_and_aftermarket.md,12,a5bb94f003,NON_DOMAIN,"related_chunks: [DNAWIKI-90, DNAWIKI-93]"
+C0245,wiki/94_reference_data_and_aftermarket.md,18,9fb1170ca1,,"identity-trust cap. (DNA10 Q3, Q7.)"
+C0246,wiki/94_reference_data_and_aftermarket.md,20,4c5f067405,,## Part A — per-engine reference-data availability (Q3)
+C0247,wiki/94_reference_data_and_aftermarket.md,23,248d06b795,,"# source: EPA certification archives (dataset, 2026)"
+C0248,wiki/94_reference_data_and_aftermarket.md,24,a6d7d7bf1d,,# finding: public CoC / certified test-result archives span model years 1979–2013
+C0249,wiki/94_reference_data_and_aftermarket.md,28,fd7c937399,,"The EPA CoC archives are a **real, free, in-scope** source for the 1990–2010 fleet —"
+C0250,wiki/94_reference_data_and_aftermarket.md,30,eb83eb7807,,compliance. This is the canonical backing for VINLab's CoC fields (today ~62–65% filled from
+C0251,wiki/94_reference_data_and_aftermarket.md,31,cae36163fe,,CSV medians per DNA10 Q3).
+C0252,wiki/94_reference_data_and_aftermarket.md,53,cd788e66e8,,## Part B — aftermarket mods corrupt VIN assumptions (Q7)
+C0253,wiki/94_reference_data_and_aftermarket.md,55,89f23d82ec,,"A VIN describes the **factory** car. The 1990–2010 enthusiast fleet is heavily modified, and"
+C0254,wiki/94_reference_data_and_aftermarket.md,59,fd5804f132,,"# source: Dataintelo tuning-market analysis (industry, 2025)"
+C0255,wiki/94_reference_data_and_aftermarket.md,60,652b6b0482,,# finding: petrol = 41.2% of a $9.8B remap market; Europe = 32.7% ($3.2B) — mods are prevalent
+C0256,wiki/94_reference_data_and_aftermarket.md,65,69851c6beb,,"# source: EPA tampering surveys (government, 1984/1986/1989 — early-fleet baseline, in/near scope)"
+C0257,wiki/94_reference_data_and_aftermarket.md,66,cff76fbeb4,,# finding: overall gasoline tampering 19–22%; up to 1/3 show possible/definite tampering
+C0258,wiki/94_reference_data_and_aftermarket.md,74,ba7ed3a127,,| catalytic converter removal | 5–11% (lower where I/M active) | +475% HC / +425% CO | EPA survey |
+C0259,wiki/94_reference_data_and_aftermarket.md,75,97583afee9,,| air-pump deactivation | 8–11% | +200% HC / +800% CO | EPA survey |
+C0260,wiki/94_reference_data_and_aftermarket.md,76,a2da1acd3d,,| EGR tampering | 7–14% | +175% NOx | EPA survey |
+C0261,wiki/94_reference_data_and_aftermarket.md,77,33f839357e,,| O2 sensor disconnect/tamper | ~1% (rises with age) | +450% HC / +1200% CO | EPA survey |
+C0262,wiki/94_reference_data_and_aftermarket.md,80,3f3a0bb1f2,,"# source: SciencePG ECU-tuning study (peer-reviewed, 2026)"
+C0263,wiki/94_reference_data_and_aftermarket.md,81,36ff25c591,,"# finding: remaps add up to 25% power (turbo) / 15% (NA); post-2000 flashed via OBD-II, pre-2000 chip-swap"
+C0264,wiki/94_reference_data_and_aftermarket.md,88,9ff3837e15,,# finding: a de-cat + remap can make a tuned ECM SKIP the catalyst monitor — upstream & downstream O2
+C0265,wiki/94_reference_data_and_aftermarket.md,89,d0620803ad,,"#          mimic each other, P0420/P0421 never set, yet no functional catalyst is present"
+C0266,wiki/94_reference_data_and_aftermarket.md,101,5daae9651b,,No post-2020 remote-sensing survey isolates ECU-remap rates **specifically for 1990–2010
+C0267,wiki/94_reference_data_and_aftermarket.md,109,34c330d815,,"**EPA CoC archives (MY 1979–2013)** PROVIDE **free, public CoC / test-result data** (PROPOSAL — VINLab CoC/rated_rpm fill; not live)"
+C0268,wiki/94_reference_data_and_aftermarket.md,112,05ee76edc6,,**petrol remap market** IS **41.2% of $9.8B** (PROPOSAL — COMLab identity-trust cap; factory-spec-from-VIN is an assumption)
+C0269,wiki/94_reference_data_and_aftermarket.md,113,6ca0c472ff,,**gasoline tampering rate** IS **19–22% overall** (EPA surveys 1984–1989) (PROPOSAL — COMLab identity-trust cap discount)
+C0270,wiki/94_reference_data_and_aftermarket.md,114,1a1bec2e42,,**catalyst removal rate** IS **5–11%** (PROPOSAL — +475% HC / +425% CO emission impact)
+C0271,wiki/94_reference_data_and_aftermarket.md,115,9bc92a97c1,,**EGR tampering rate** IS **7–14%** (PROPOSAL — +175% NOx emission impact)
+C0272,wiki/94_reference_data_and_aftermarket.md,116,8304946dd5,,**remap power gains** ARE **up to 25% turbo / 15% NA** (PROPOSAL — remapped ECM behaviour ≠ factory map)
+C0273,wiki/94_reference_data_and_aftermarket.md,117,00c251977d,,"**de-cat + remap** CAN **skip catalyst monitor** (PROPOSAL — upstream & downstream O2 mimic each other, P0420/P0421 never set)"
+C0274,wiki/94_reference_data_and_aftermarket.md,120,cbb26dd44c,,"**no post-2020 remap survey for 1990–2010 petrol** IS_A **genuine gap** (QUESTION — tampering allowance is estimate band, not precise rate)"
+C0275,wiki/94_reference_data_and_aftermarket.md,126,c920b88920,,- `EPA certification archives` — free public CoC source MY 1979–2013
+C0276,wiki/94_reference_data_and_aftermarket.md,127,92a7cf6097,,- `EPA tampering surveys (1984–1989)` — gasoline tampering baseline evidence

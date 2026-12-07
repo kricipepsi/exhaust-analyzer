@@ -26,7 +26,7 @@ ledger-proven facts bound the additive paradigm:
 Pack A confirms hand-tuned additive weight engines have an **inherent ceiling** below
 calibrated/learned fusion on comparable noisy multi-class tasks. **Decision:** freeze the
 additive ranker as the **fallback (`SINGLE_POINT`) path only** and re-architect Stage-B Phase 5
-(`fault_atlas_router.execute_triage_loop`) from "highest additive score wins" to a **calibrated
+(`fault_atlas_router.execute_triage_loop`, deleted in T-AUD-163; the v2 path is `route()`) from "highest additive score wins" to a **calibrated
 fusion stage**. Do **not** invest further in `base_weight` tuning ("scoring tightening is a
 smell", `AUDIT §3`) — skip weight-tuning unless `OPEN_LEVERS M1` shows score-gaps < 0.10
 (`COMWIKI-12`). *Files:* `core/fault_atlas_router.py`, new fusion stage. [v2: A.Q1]
@@ -104,6 +104,10 @@ Stage-4 close). Full register with code paths + proposal IDs: `COMWIKI-13`.
 | `T-COMV2-LTFT-CELL-1` | OBD `ltft_cell_vector` | idle-only / part-throttle / global lean |
 | `T-COMV2-CTXMOD-1` | SymptomLab `load_state` | symptom-prior context modifier (cap 65 %) |
 | `T-COMV2-DELTA-1` | per-state two-point frames → `delta_signature` | the new primary-rank discriminator (`COMWIKI-11`) |
+
+**T-AUD-186/188 (2026-12-07):** COMLab removed its mirror of the OBD fields these consumers name, except
+`fuel_system_status`, `coolant_temp_c` and `control_module_voltage_v` (no v2 reader); a consumer that graduates
+re-adds its field.
 
 ## Graph relations (explicit)
 

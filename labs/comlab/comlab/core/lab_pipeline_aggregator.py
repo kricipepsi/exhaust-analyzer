@@ -15,20 +15,16 @@ Sub-components (per OrchestratorLabBP.md component tree, line 1396):
     - Fallback_Error_Execution_Tree     missing-data classification
     - Graceful_Degradation_Handler      mode flag + permissive-vs-strict rigor
     - Lab_Data_Synchronizer             final merge into a single runtime payload
-
-Status: v0.2 — Stage C KG enrichment wired (T-P4-2).
 """
 
 from __future__ import annotations
 
 import logging
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.core.horizon_context_injector import HorizonContextInjector
 from comlab.core.perception_contradiction import (
@@ -68,17 +64,12 @@ logger = logging.getLogger(__name__)
 
 # lld: §6.4 — default config paths relative to this file
 _PKG_ROOT = Path(__file__).parent.parent
-_DEFAULT_KG_DIR = _PKG_ROOT / "config" / "kg"
 _DEFAULT_MASKS_YAML = _PKG_ROOT / "config" / "eras_sensitivity_masks.yaml"
-_DEFAULT_REGISTRY_PATH = _PKG_ROOT / "config" / "global_fault_registry.json"
 _RICH_DTC_CODES: frozenset[str] = frozenset({"P0172", "P0175"})  # wiki: DTC_VOCABULARY §8
 _FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
 _FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
-_OVERRIDE_PATH_CONFIDENCE_SCORE = 0.5  # lld: §6.3 — nominal; Stage B refines
 _TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
 _TIER_DEGRADED_MIN = 0.50  # wiki: 09 §CONCEPT_CONF_TIER — DEGRADED_ASSURANCE 0.50-0.80 (T-COMA-21)
-_OVERRIDE_PATH_KINETIC_POWER_LOSS_PCT = 0.0  # lld: §6.4 — stubbed override path
-_OVERRIDE_PATH_CATALYST_EFFICIENCY_PCT = 100.0  # lld: §6.4 — stubbed override path
 _DEFAULT_LAMBDA_TOLERANCE = 0.05  # lld: §6.1 — mask fallback when lambda_tolerance absent
 _ENGINE_WARMED_REMEDIATION_TEMP_C = 75  # wiki: 02_lab_input_contract.md §2 — warmed gate
 
@@ -98,80 +89,28 @@ class AggregatorAbort(RuntimeError):
 
 class LabPipelineAggregator:
     """Sub-Components: Pydantic_Ingestion_Gatekeeper + Lab_Data_Synchronizer + ...
-
-    T-P4-2: Stage C KG enrichment wired into ``process()``.
     """
 
     def __init__(
         self,
-        kg_dir: str | Path | None = None,
         masks_yaml_path: str | Path | None = None,
-        registry_path: str | Path | None = None,
-        use_v2_registry: bool | None = None,  # consumer: FaultAtlasRouter v1/v2 path gate
-        enable_delta: bool = False,  # consumer: FaultAtlasRouter Phase 5 delta input
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
         enable_fatal_gates: bool = False,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
     ) -> None:
-        """Create aggregator with KG loader, horizon injector, and fault router.
+        """Create aggregator with horizon injector and fault router.
 
         All paths default to ``comlab/config/`` subdirectories when None.
-
-        *use_v2_registry* (None = resolve from ``USE_V2_REGISTRY`` env var,
-        defaulting to True / REG-V2) is the single default-resolution point
-        for the registry-selection env var (T-W-ARCH-6).
         """
-        if use_v2_registry is None:
-            use_v2_registry = os.environ.get("USE_V2_REGISTRY", "1") == "1"
         self._enable_vpwr_gate: bool = enable_vpwr_gate
         self._enable_fatal_gates: bool = enable_fatal_gates
-        self._kg = FaultAtlasKG(kg_dir if kg_dir is not None else _DEFAULT_KG_DIR)
         self._injector = HorizonContextInjector(
             masks_yaml_path if masks_yaml_path is not None else _DEFAULT_MASKS_YAML
         )
         self._analytics = PowerLossAnalytics()
         self._router = FaultAtlasRouter(
-            registry_path if registry_path is not None else _DEFAULT_REGISTRY_PATH,
-            self._kg,
             self._analytics,
-            use_v2_registry=use_v2_registry,
-            enable_delta=enable_delta,
             enable_delta_v2=enable_delta_v2,
-        )
-
-    # ------------------------------------------------------------------
-    # Stage C — KG enrichment  (lld: §6.3)
-    # ------------------------------------------------------------------
-
-    def _stage_c_enrich(self, fault_code: str) -> FaultEnrichment:
-        """Resolve *fault_code* via ``FaultAtlasKG`` and project into
-        ``FaultEnrichment``.
-
-        Degraded mode: if *fault_code* is unknown, log the error and return a
-        ``FaultEnrichment`` with empty strings and an error note.
-        """
-        try:
-            node = self._kg.resolve(fault_code)
-        except KeyError:
-            logger.error(
-                "Stage C: unknown fault_code %r — emitting degraded enrichment",
-                fault_code,
-            )
-            return FaultEnrichment(
-                component_group="",  # lld: §6.3 degraded
-                impacted_subsystems=[],  # lld: §6.3 degraded
-                mechanical_failure_mode="",  # lld: §6.3 degraded
-                ui_remediation_steps=[
-                    f"Unknown fault code: {fault_code}. Manual diagnosis required."
-                ],  # lld: §6.3 degraded
-                editor_severity_hint=None,
-            )
-        return FaultEnrichment(
-            component_group=node.component_group,  # lld: §6.3
-            impacted_subsystems=node.impacted_subsystems,  # lld: §6.3
-            mechanical_failure_mode=node.mechanical_failure_mode,  # lld: §6.3
-            ui_remediation_steps=node.ui_remediation_steps,  # lld: §6.3
-            editor_severity_hint=node.editor_severity_hint,  # lld: §6.3
         )
 
     # ------------------------------------------------------------------
@@ -442,15 +381,11 @@ class LabPipelineAggregator:
     def process(
         self,
         request: OrchestratorInboundRequest,
-        fault_code: str | None = None,
     ) -> OrchestratorFinalUIOutput:
         """Run the full pipeline on *request* and return the final UI payload.
 
         Stages: A (horizon context) → symptom routing → B (fault resolution)
-        → C (KG enrichment) → differential siblings → D (power loss, stubbed).
-
-        *fault_code* override is a test hook for when Stage B is not yet
-        implemented.  In production it is resolved by ``FaultAtlasRouter``.
+        → differential siblings → D (power loss, stubbed).
         """
         meta = request.metadata
 
@@ -533,7 +468,7 @@ class LabPipelineAggregator:
             directive = route_symptom(request.symptom_dna)
         degradation_mode: DegradationLit = self._map_degradation(directive, request)
 
-        # -- Build shared Stage A outputs (used by both paths) --
+        # -- Build Stage A outputs --
         reasons_out: list[LabRoutingDirectiveReason] = list(directive.reasons)
         reasons_out += self._gas_sample_reasons(request, directive)
         bias_verdict_value: str | None = (
@@ -543,96 +478,22 @@ class LabPipelineAggregator:
         )
 
         # -- Stage B→E: normal path — delegate to FaultAtlasRouter (lld: §6.4) --
-        if fault_code is None:
-            sanitized = self._build_sanitized_payload(
-                request, directive, horizon, degradation_mode
-            )
-            sanitized["compensated_rich_result"] = compensated_rich_result  # wiki: T-P6-6c
-            sanitized["perception_result"] = perception_result  # wiki: T-P6-11 — sensor_fault routing
-            sanitized["era_lambda_tolerance"] = era_tolerance
-            # consumer: fault_atlas_router ECU fuse — T-COMV2-ECU-FUSE-1
-            router_output = self._router.route(sanitized)
-
-            # Enrich execution_meta with aggregator Stage A data —
-            # the router produces a skeletal ExecutionMeta; replace with
-            # the aggregator's fully-resolved version (lld: §6.3)
-            exec_meta = ExecutionMeta(
-                resolved_horizon=horizon_lit,
-                degradation_mode=degradation_mode,
-                processing_confidence_rating=self._confidence_for(
-                    router_output.diagnostic_verdict, reasons_out, degradation_mode
-                ),
-                vin_confidence=request.metadata.vin_confidence.value,  # lld: §3.3; F-C1-9 (T-COMA-8): echoed
-                lab_routing_directive=LabRoutingDirectiveOut(
-                    suppress_gaslab=directive.suppress_gaslab,
-                    suppress_obd_live_pids=directive.suppress_obd_live_pids,
-                    suppress_mode06_ui=directive.suppress_mode06_ui,
-                    cold_start_mode=directive.cold_start_mode,
-                    reasons=reasons_out,
-                ),
-            )
-
-            # Merge perception data into router's performance analytics —
-            # the router owns kinetic/catalyst/severity; the aggregator
-            # owns lambda perception delta + O2 bias verdict (Stage A)
-            router_perf = router_output.performance_analytics
-            perf = PerformanceAnalytics(
-                kinetic_power_loss_pct=router_perf.kinetic_power_loss_pct,
-                catalyst_efficiency_index_pct=router_perf.catalyst_efficiency_index_pct,
-                lambda_perception_delta=perception_result.lambda_perception_delta,
-                o2_sensor_bias_verdict=bias_verdict_value,
-                severity_level=router_perf.severity_level,
-            )
-
-            echo = self._echo_pass_through(request)
-
-            return OrchestratorFinalUIOutput(
-                session_id=meta.session_id,
-                execution_meta=exec_meta,
-                diagnostic_verdict=router_output.diagnostic_verdict,
-                performance_analytics=perf,
-                fault_enrichment=router_output.fault_enrichment,
-                user_input_echo_audit=echo,
-            )
-
-        # -- fault_code override path (test hook) --
-        fc: str = fault_code  # type: ignore[assignment]
-
-        # -- Stage C: KG enrichment --
-        enrichment = self._stage_c_enrich(fc)
-
-        # -- KG node for verdict + differential siblings --
-        try:
-            kg_node = self._kg.resolve(fc)
-            siblings = self._router.build_differential_siblings(kg_node)
-            verdict_fault_name = kg_node.fault_name
-            verdict_fault_family = kg_node.fault_family
-        except KeyError:
-            siblings = []
-            verdict_fault_name = fc
-            verdict_fault_family = "no_fault"  # type: ignore[assignment]
-
-        is_fault = fc != "OPTIMAL_HEALTH"
-        verdict = DiagnosticVerdict(
-            is_fault_detected=is_fault,
-            fault_code=fc,
-            fault_name=verdict_fault_name,
-            fault_family=verdict_fault_family,  # type: ignore[arg-type]
-            display_headline=verdict_fault_name if is_fault else "No fault detected",
-            confidence_score=_OVERRIDE_PATH_CONFIDENCE_SCORE,
-            actionable_remediation=(
-                enrichment.ui_remediation_steps[0]
-                if enrichment.ui_remediation_steps
-                else ""
-            ),
-            differential_siblings=siblings,
+        sanitized = self._build_sanitized_payload(
+            request, directive, horizon, degradation_mode
         )
+        sanitized["compensated_rich_result"] = compensated_rich_result  # wiki: T-P6-6c
+        sanitized["perception_result"] = perception_result  # wiki: T-P6-11 — sensor_fault routing
+        router_output = self._router.route(sanitized)
 
-        # -- Execution meta --
-        execution_meta = ExecutionMeta(
+        # Enrich execution_meta with aggregator Stage A data —
+        # the router produces a skeletal ExecutionMeta; replace with
+        # the aggregator's fully-resolved version (lld: §6.3)
+        exec_meta = ExecutionMeta(
             resolved_horizon=horizon_lit,
             degradation_mode=degradation_mode,
-            processing_confidence_rating=self._confidence_for(verdict, reasons_out, degradation_mode),
+            processing_confidence_rating=self._confidence_for(
+                router_output.diagnostic_verdict, reasons_out, degradation_mode
+            ),
             vin_confidence=request.metadata.vin_confidence.value,  # lld: §3.3; F-C1-9 (T-COMA-8): echoed
             lab_routing_directive=LabRoutingDirectiveOut(
                 suppress_gaslab=directive.suppress_gaslab,
@@ -643,26 +504,26 @@ class LabPipelineAggregator:
             ),
         )
 
-        # -- Performance analytics (Stage D stubbed for override path) --
+        # Merge perception data into router's performance analytics —
+        # the router owns kinetic/catalyst/severity; the aggregator
+        # owns lambda perception delta + O2 bias verdict (Stage A)
+        router_perf = router_output.performance_analytics
         perf = PerformanceAnalytics(
-            kinetic_power_loss_pct=_OVERRIDE_PATH_KINETIC_POWER_LOSS_PCT,
-            catalyst_efficiency_index_pct=_OVERRIDE_PATH_CATALYST_EFFICIENCY_PCT,
+            kinetic_power_loss_pct=router_perf.kinetic_power_loss_pct,
+            catalyst_efficiency_index_pct=router_perf.catalyst_efficiency_index_pct,
             lambda_perception_delta=perception_result.lambda_perception_delta,
             o2_sensor_bias_verdict=bias_verdict_value,
-            severity_level=(  # type: ignore[arg-type]
-                "CRITICAL_IMMEDIATE_STOP" if is_fault else "OPTIMAL_HEALTH"
-            ),
+            severity_level=router_perf.severity_level,
         )
 
-        # -- Echo pass-through --
         echo = self._echo_pass_through(request)
 
         return OrchestratorFinalUIOutput(
             session_id=meta.session_id,
-            execution_meta=execution_meta,
-            diagnostic_verdict=verdict,
+            execution_meta=exec_meta,
+            diagnostic_verdict=router_output.diagnostic_verdict,
             performance_analytics=perf,
-            fault_enrichment=enrichment,
+            fault_enrichment=router_output.fault_enrichment,
             user_input_echo_audit=echo,
         )
 
