@@ -122,8 +122,9 @@ K0120,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,299,77a9ee1f97,,"return C
 K0121,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,311,e863b6e28c,NON_DOMAIN,family = m.group(1)
 K0122,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,313,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
 K0123,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,315,00d2c50938,,"return CylinderHint(3, ""I3"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0124,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,323,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0125,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,327,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0169,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,323,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0124,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,326,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0125,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,330,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
 K0126,labs/vinlab/vinlab/overlay/horizon.py,33,80c37af1d3,,if 1990 <= year <= 2000:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
 K0127,labs/vinlab/vinlab/overlay/horizon.py,35,9616cb5eda,,if 2001 <= year <= 2010:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
 K0128,labs/vinlab/vinlab/overlay/stress_rpm.py,11,3211ece16b,,STRESS_MIN = 2800
