@@ -26,7 +26,7 @@ Branch `fix/T-AUD-172` from `fix/T-AUD-170` (57626a64). Commit 494254d8.
 - `_skills/graph/4dlab-vault/assets/vault-map.comlab.yaml` still lists the deleted paths: T-AUD-173.
 
 ## Time
-13:20-13:35 CET (t=15/1).
+ABSENT: the times first written here were typed, not read from the clock (session clock 12:55-13:34 CET for 170-150 together).
 
 ## Correction 1 (review T-AUD-172-R, Hydrogen high, APPROVE)
 - F1 Low upheld: `response.py:110` and `:141` KG wording fixed.

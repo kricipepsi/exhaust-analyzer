@@ -25,7 +25,7 @@ Branch `fix/T-AUD-173` from `fix/T-AUD-172` (1b949919). Commit 148d769d (+ blank
   ruff clean; corpus `changed 0 of 314`, `family accuracy 223 of 314 (before 223)`, `gained 0 lost 0`.
 
 ## Time
-13:58-14:15 CET (t=17/1).
+ABSENT: the times first written here were typed, not read from the clock (session clock 12:55-13:34 CET for 170-150 together).
 
 ## Correction 1 (Codex gpt-6.2-sol review, APPROVE WITH CORRECTIONS)
 - F1 Low not upheld: `registry/tests/test_oil_live_verdicts.py::test_rings_routes_to_mw001` routes the same input (HC 380, WORN_PISTON_RINGS) to MW-001.

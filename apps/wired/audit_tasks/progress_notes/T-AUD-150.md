@@ -22,7 +22,7 @@ Branch `fix/T-AUD-150` from `fix/T-AUD-173`. Commit 45c4c06f.
   ui 79. Text only: no corpus run.
 
 ## Time
-14:35-14:55 CET (t=20/1).
+ABSENT: the times first written here were typed, not read from the clock (session clock 12:55-13:34 CET for 170-150 together).
 
 ## Correction 1 (Codex gpt-6.2-sol, APPROVE WITH CORRECTIONS)
 All 4 Low upheld (claims beyond the evidence): 4p module docstring; ingestion "never changed a verdict" sentence removed; delta_engine boost wording; capture tool "default invocation fails". wired 193, comlab 376, ruff clean.
