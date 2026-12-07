@@ -574,7 +574,7 @@ Per `NewArchProposal §3.2`: if DTCLab raises an ingestion error (malformed DTC,
 
 ### 17.4 DTC fallback strategies (COMLab-owned)
 
-Per OrchestratorLabBP §"global_fault_registry.json". These are COMLab fault-registry concepts — DTCLab does not own them, and they do not appear in the DTCLab canonical copy of this file. They are documented here because COMLab's `vocabulary.py` pins against this wiki.
+Per OrchestratorLabBP §"global_fault_registry.json" (that v1 file is deleted, T-AUD-171; ADR-0012). These are COMLab fault-registry concepts — DTCLab does not own them, and they do not appear in the DTCLab canonical copy of this file. They are documented here because COMLab's `vocabulary.py` pins against this wiki.
 
 ```python
 class DTCFallbackStrategy(StrEnum):

@@ -627,7 +627,7 @@ The current version is `schema_version: "1.3"` (2026-06-20) — the v2 fusion-sp
 | 9 | DTCLab payload exposes `mil_flashing` boolean separately from `active_mil` for catalyst-damage-imminent detection | DTCLab | done (T-FX-2) |
 | 10 | Bulk-rename remaining `COMLab` references → `COMLab` across all docs (cosmetic, do after v1.0 ships) | COMLab | deferred |
 | 11 | Reconcile dual engine-warmed thresholds (70 °C trim-analytics gate vs 75 °C `COLD_OPEN_LOOP_INVALID` bucket) to one consistent gate | COMLab (`OPEN_LEVERS F3`) | open (Phase 0) |
-| 12 | Consolidate the two registries (REG-V2 shim ↔ `global_fault_registry.json`) — known +4 cases → 52.7 % | COMLab (`OPEN_LEVERS F1`) | open (Phase 0) |
+| 12 | Consolidate the two registries (REG-V2 shim ↔ `global_fault_registry.json`) — known +4 cases → 52.7 % | COMLab (`OPEN_LEVERS F1`) | done: the v1 registry is deleted (T-AUD-171; ADR-0012) |
 | 13 | Reconcile `O2FailureMode` membership: v1 contract listed 4 values; OBDLab v2 emitter set differs — pin the authoritative set in `OBD_VOCABULARY.md` and mirror it | OBDLab + COMLab | open |
 | 14 | Add optional **provenance flags** companion (observed/derived/imputed/synthetic/manual-override/sentinel/out-of-range/saturated) to ingestion; consumer = eval harness + validity gates + calibrator | COMLab (`COMWIKI-02/12`) | open (proposal, ships with Gate-Data) |
 | 15 | Land the conflict-aware late-fusion stage + calibration layer + ranked-differential output; the 13 `T-COMV2-*` consumers become evidence inputs (not additive bumps) | COMLab (`COMWIKI-08/09/10`) | open (Stage 4) |

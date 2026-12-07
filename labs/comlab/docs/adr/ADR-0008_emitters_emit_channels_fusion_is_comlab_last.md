@@ -1,6 +1,6 @@
 # ADR-0008: Emitter labs emit channels, not verdicts; fault fusion is COMLab, built last
 
-**Status:** Accepted
+**Status:** Accepted; the `execute_triage_loop` gate flags it names are deleted (ADR-0012)
 
 **Context.** Many faults need evidence from more than one lab — an `ecu_fault`
 needs GAS truth + OBD perception delta; a bank-asymmetry verdict needs per-bank
