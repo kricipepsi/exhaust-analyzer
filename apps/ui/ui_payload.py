@@ -78,8 +78,6 @@ ADV_CAT_MARGIN_MIN = -1000.0
 ADV_CAT_MARGIN_MAX = 100.0
 ADV_CAT_INDEX_MIN = 0.0
 ADV_CAT_INDEX_MAX = 2.0
-ADV_DECEL_CO_MIN = 0.0
-ADV_DECEL_CO_MAX = 25.0
 ADV_DELTA_HC_MIN = 0
 ADV_DELTA_HC_MAX = 20000
 ADV_DELTA_CO_MIN = 0.0
@@ -525,12 +523,6 @@ FIELD_HELP: dict[str, FieldHelp] = {
         explanation="Long-term fuel trim deviation at 2500 RPM used to identify fuel delivery skew.",
         min_val=OBD_TRIM_MIN,
         max_val=OBD_TRIM_MAX,
-        unit="%"
-    ),
-    "decel_co_pct": FieldHelp(
-        explanation="Tailpipe carbon monoxide concentration during deceleration fuel cut-off.",
-        min_val=ADV_DECEL_CO_MIN,
-        max_val=ADV_DECEL_CO_MAX,
         unit="%"
     ),
     "pre_post_cat_hc_delta_ppm": FieldHelp(
@@ -1067,7 +1059,7 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             gas["block_test_passed"] = True
             
         # Advanced C2/C4 delta fields
-        for field in ("decel_co_pct", "pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"):
+        for field in ("pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"):
             val = widgets.get(field)
             if val is not None and str(val).strip() != "":
                 gas[field] = float(val)

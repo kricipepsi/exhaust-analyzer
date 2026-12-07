@@ -31,7 +31,7 @@ from ui_payload import (
     UPSTREAM_O2_WIDEBAND_LAMBDA_MIN, UPSTREAM_O2_WIDEBAND_LAMBDA_MAX,
     UPSTREAM_O2_WIDEBAND_AFR_MIN, UPSTREAM_O2_WIDEBAND_AFR_MAX,
     ADV_CAT_MARGIN_MIN, ADV_CAT_MARGIN_MAX, ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
-    ADV_DECEL_CO_MIN, ADV_DECEL_CO_MAX, ADV_DELTA_HC_MIN, ADV_DELTA_HC_MAX,
+    ADV_DELTA_HC_MIN, ADV_DELTA_HC_MAX,
     ADV_DELTA_CO_MIN, ADV_DELTA_CO_MAX, ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
     ADV_VOLTAGE_MIN, ADV_VOLTAGE_MAX, ADV_GND_DROP_MIN, ADV_GND_DROP_MAX,
     ADV_O2_MARGIN_MIN, ADV_O2_MARGIN_MAX, ADV_MAF_DELTA_MIN, ADV_MAF_DELTA_MAX,
@@ -103,7 +103,6 @@ adv_stft_idle_pct = None
 adv_ltft_idle_pct = None
 adv_stft_2500_pct = None
 adv_ltft_2500_pct = None
-adv_decel_co_pct = None
 adv_pre_post_cat_hc_delta_ppm = None
 adv_pre_post_cat_co_delta_pct = None
 adv_koeo_map_baro_delta_kpa = None
@@ -678,7 +677,6 @@ with col_main:
             with ac2_3:
                 adv_stft_idle_pct = st.number_input("stft_idle_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_idle_pct", help=FIELD_HELP["stft_idle_pct"].get_tooltip())
                 adv_ltft_2500_pct = st.number_input("ltft_2500_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_2500_pct", help=FIELD_HELP["ltft_2500_pct"].get_tooltip())
-                adv_decel_co_pct = st.number_input("decel_co_pct (%)", min_value=ADV_DECEL_CO_MIN, max_value=ADV_DECEL_CO_MAX, value=None, key="adv_decel_co_pct", help=FIELD_HELP["decel_co_pct"].get_tooltip())
                 
             # C3: ECU electrical
             st.markdown("#### ECU electrical — C3")
@@ -839,7 +837,6 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "ltft_idle_pct": adv_ltft_idle_pct,
         "stft_2500_pct": adv_stft_2500_pct,
         "ltft_2500_pct": adv_ltft_2500_pct,
-        "decel_co_pct": adv_decel_co_pct,
         "pre_post_cat_hc_delta_ppm": adv_pre_post_cat_hc_delta_ppm,
         "pre_post_cat_co_delta_pct": adv_pre_post_cat_co_delta_pct,
         "koeo_map_baro_delta_kpa": adv_koeo_map_baro_delta_kpa,
