@@ -338,8 +338,7 @@ class OBDLiveDataPayload(BaseModel):
       - trim_analytics_gate → registry/integration_shim._resolve_single_source drops live trims when blocked (v2)
       - total_trim_correction_delta_b2, per_cylinder_misfire_counts, ltft_cell_vector,
         w_theo, sensor_error_delta, manifold_vacuum_kpa, ve_pct, ve_validity,
-        fuel_system_status, o2_failure_mode → no reader since the v1 loop retirement. Their
-        v1 readers were default-off Phase-5 gates, so they never changed a verdict.
+        fuel_system_status, o2_failure_mode → no reader since the v1 loop retirement.
         Removal or v2 wiring: T-AUD-183.
       - intake_air_temp_c + throttle_pos_pct → ECU hardware-lie checker
     """

@@ -1,4 +1,4 @@
-"""T-AUD-4p (F-C4-5): no COMLab mirror field ships without a reader.
+"""T-AUD-4p (F-C4-5): COMLab mirror fields with no reader are dropped or labelled as unread.
 
 high_idle_co2/o2/nox and maf_status/map_status had no reader on any path; they are no
 longer mirrored. The ten former v1-only OBD fields lost their reader with the v1 loop

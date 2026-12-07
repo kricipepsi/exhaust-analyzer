@@ -9,10 +9,9 @@ cross-state Δ math is COMLab").
 When a case carries an optional ``second_operating_point`` frame, the engine
 differences it against the primary (low-idle) channels carried on the request and
 emits a typed :class:`DeltaSignature`. The signature is read by
-``FaultAtlasRouter.route()`` (``enable_delta_v2``) as a rank boost on the v2 scored rules: the
-delta-matched fault family is promoted above the base-weighted static signatures,
-which become the fallback (a new ``SINGLE_POINT`` degradation mode names the
-absent-second-frame path).
+``FaultAtlasRouter.route()`` (``enable_delta_v2``) as a rank boost on the v2 scored rules: a
+rule of the delta-matched fault family gets a higher score (``apply_rank_score``). With
+no second frame the signature is the ``SINGLE_POINT`` sentinel.
 
 Diagnostic order (mandatory — `delta-relations/06`):
     1. architecture gate FIRST — speed-density NULLs ΔTrim for a real leak;
