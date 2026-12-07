@@ -131,7 +131,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Verification ###
 In-scope gates (blocking). Run in Git Bash from `C:/4DApp/repo`.
 ```bash
-cd C:/4DApp/repo && export PYTHONDONTWRITEBYTECODE=1 && PY=C:/4DApp/.venv/Scripts/python.exe
+cd C:/4DApp/repo && W=$(cygpath -w "$PWD") && export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$W\labs\obdlab" && PY=C:/4DApp/.venv/Scripts/python.exe
 # 1.
 (cd labs/obdlab && timeout -k 5 200 $PY -m pytest -p no:cacheprovider -q | tail -1)
 # 2.
