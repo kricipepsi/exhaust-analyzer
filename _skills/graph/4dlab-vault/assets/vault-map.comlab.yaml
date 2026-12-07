@@ -153,11 +153,11 @@ frame:
   06_fault_atlas_families.md:
     node_type: wiki
     subsystem: fault-atlas-kg
-    implements:
+    implements: []
     consumers:
       - "comlab: labs/comlab/comlab/core/fault_atlas_router.py family routing"
       - "comlab: labs/comlab/comlab/analytics/delta_engine.py collision-set -> delta motivation"
-    drift_guards:
+    drift_guards: []
 
   07_pipeline_stages.md:
     node_type: wiki
