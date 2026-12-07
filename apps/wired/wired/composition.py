@@ -430,7 +430,7 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
         schema_version="1.0",
         vin_confidence=VinConfidence(str(vin_dna.get("confidence", "NONE"))),
         air_metering_strategy=strategy,
-        # consumer: fault_atlas_router.execute_triage_loop VE circularity gate
+        # consumer: none since the v1 loop retirement; removal or v2 wiring: T-AUD-183
         fuel_delivery_type=vin_dna.get("fuel_delivery_type") or None,
         # consumer: registry/integration_shim.py::_hardware_gate (T-COMA-18, F-C1-6)
     )
@@ -569,21 +569,21 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         total_trim_correction_delta=obd_payload.total_trim_correction_delta,
         # consumer: fault_atlas_router rich/lean differential diagnosis
         total_trim_correction_delta_b2=obd_payload.total_trim_correction_delta_b2,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         lambda_perception_delta=obd_payload.lambda_perception_delta,
         # consumer: fault_atlas_router ecu_fault fuse (T-COMV2-ECU-FUSE-1)
         per_bank_trim_delta=obd_payload.per_bank_trim_delta,
         # consumer: fault_atlas_router bank-asymmetry verdict (T-COMV2-BANK-FUSE-1)
         per_cylinder_misfire_counts=obd_payload.per_cylinder_misfire_counts,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         ltft_cell_vector=obd_payload.ltft_cell_vector,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         control_module_voltage_v=obd_payload.control_module_voltage_v,
         # consumer: perception_contradiction.detect VPWR gate (T-COMV2-VPWR-GATE-1)
         w_theo=obd_payload.w_theo,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         sensor_error_delta=obd_payload.sensor_error_delta,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         shrtft1=obd_payload.shrtft1,
         # consumer: fault_atlas_router SF-008 + EF-001/002/003 evidence
         longft1=obd_payload.longft1,
@@ -591,7 +591,7 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         mass_airflow_gps=obd_payload.mass_airflow_gps,
         # consumer: fault_atlas_router SF-004 evidence
         manifold_vacuum_kpa=obd_payload.manifold_vacuum_kpa,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         coolant_temp_c=obd_payload.coolant_temp_c,
         # consumer: fault_atlas_router SF-006 evidence
         intake_air_temp_c=obd_payload.intake_air_temp_c,
@@ -601,17 +601,17 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         normalized_obd_lambda=obd_payload.normalized_obd_lambda,
         # consumer: perception_contradiction cross-check vs lambda_chem
         ve_pct=obd_payload.ve_pct,
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         ve_validity=VEValidity(_enum_value(obd_payload.ve_validity)),
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         rpm_state_bucket=EngineStateBucket(_enum_value(obd_payload.rpm_state_bucket)),
         # consumer: fault_atlas_router evidence weighting per operating regime
         trim_analytics_gate=TrimAnalyticsGate(_enum_value(obd_payload.trim_analytics_gate)),
         # consumer: registry/integration_shim._resolve_single_source drops live trims when blocked
         fuel_system_status=_enum_value(obd_payload.fuel_system_status),
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         o2_failure_mode=O2FailureMode(_enum_value(obd_payload.o2_failure_mode)),
-        # consumer: v1 execute_triage_loop only (use_v2_registry=False); no reader on the default v2 path (F-C4-5)
+        # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183
         # maf_status/map_status: not mirrored, no reader (F-C4-5, T-AUD-4p)
         freeze_frame_pids=freeze_frame,
         # consumer: fault_atlas_router SF-001/002/003/006/007/009 O2-voltage evidence

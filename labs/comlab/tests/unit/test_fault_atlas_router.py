@@ -373,7 +373,7 @@ def test_route_populates_performance_analytics(router_v2: FaultAtlasRouter) -> N
 
 
 def test_route_populates_fault_enrichment(router_v2: FaultAtlasRouter) -> None:
-    """route() includes KG enrichment for the winning fault."""
+    """route() includes fault enrichment for the winning fault."""
     req = _make_request(
         chemical_state="IGNITION_MISFIRE",
         horizon="HORIZON_MODERN",

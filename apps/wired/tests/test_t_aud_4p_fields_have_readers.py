@@ -1,7 +1,8 @@
 """T-AUD-4p (F-C4-5): no COMLab mirror field ships without a reader.
 
 high_idle_co2/o2/nox and maf_status/map_status had no reader on any path; they are no
-longer mirrored. The ten v1-only OBD fields stay, labelled v1-only.
+longer mirrored. The ten former v1-only OBD fields lost their reader with the v1 loop
+(T-AUD-163); they stay until T-AUD-183, and the docstring says they have no reader (T-AUD-150).
 """
 
 from __future__ import annotations
@@ -38,11 +39,12 @@ def test_obd_mirror_drops_unread_provenance_fields() -> None:
     assert not set(DROPPED_OBD) & set(OBDLiveDataPayload.model_fields)
 
 
-def test_v1_only_fields_stay_and_docstring_says_so() -> None:
+def test_unread_obd_fields_stay_and_docstring_says_so() -> None:
     assert set(V1_ONLY) <= set(OBDLiveDataPayload.model_fields)
     doc = OBDLiveDataPayload.__doc__ or ""
     assert "Every field has a named consumer" not in doc
-    assert "v1 loop only" in doc
+    assert "no reader since the v1 loop retirement" in doc
+    assert "v1 loop only" not in doc
     for name in V1_ONLY:
         assert name in doc, name
 

@@ -9,7 +9,7 @@ cross-state Δ math is COMLab").
 When a case carries an optional ``second_operating_point`` frame, the engine
 differences it against the primary (low-idle) channels carried on the request and
 emits a typed :class:`DeltaSignature`. The signature is read by
-``fault_atlas_router.execute_triage_loop`` Phase 5 as a **primary** rank term: the
+``FaultAtlasRouter.route()`` (``enable_delta_v2``) as a rank boost on the v2 scored rules: the
 delta-matched fault family is promoted above the base-weighted static signatures,
 which become the fallback (a new ``SINGLE_POINT`` degradation mode names the
 absent-second-frame path).

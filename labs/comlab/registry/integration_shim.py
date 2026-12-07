@@ -1,5 +1,5 @@
 """Registry v2 integration shim — wires the 68-rule v2 registry into the
-COMLab fault-atlas router behind ``USE_V2_REGISTRY=1``.
+COMLab fault-atlas router (the only routing path since T-AUD-148 retired the switch).
 
 This module is the **first place v2's evaluation semantics are pinned down**.
 The 6-step algorithm below is the spec — all 13 REG-V2-AUTHOR-* tasks have
@@ -54,7 +54,7 @@ Evaluation algorithm (6 steps, per REG-V2-INTEGRATE spec §Context)
    score into the same ``OrchestratorFinalUIOutput`` shape v1 returns:
    ``fault_id = rule_id`` (e.g. ``"CS-002"``); ``fault_name = description``;
    ``ui_diagnostic_string = description``; ``confidence = clamped_score``;
-   perception/KG enrichment fields = passthrough defaults. On no-fire, return
+   perception enrichment fields = passthrough defaults. On no-fire, return
    the v1 no-fault sentinel: ``fault_code = "OPTIMAL_HEALTH"``,
    ``fault_family = "no_fault"``, ``severity_level = "OPTIMAL_HEALTH"``.
 

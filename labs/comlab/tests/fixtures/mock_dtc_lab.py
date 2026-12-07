@@ -116,7 +116,7 @@ def malformed_dtc() -> dict:
 
 # ---------------------------------------------------------------------------
 # Registry-rule-specific builders — each sets freeze_frame fields that
-# satisfy the OBD PID constraints in global_fault_registry.json.
+# satisfied the OBD PID constraints of the v1 registry (deleted in T-AUD-171).
 # ---------------------------------------------------------------------------
 
 
