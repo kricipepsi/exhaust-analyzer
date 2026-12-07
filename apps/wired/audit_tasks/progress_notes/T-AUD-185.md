@@ -22,3 +22,8 @@ Branch `fix/T-AUD-185` from `fix/T-AUD-184`.
 ## VERIFICATION GATE
 - test_vocabulary_sae_iso_conformance.py: 4 passed; with the yaml change stashed: 2 failed (both new checks).
 - comlab: 935 passed, 5 skipped; ruff clean; case_library.html restored.
+
+## Correction 1 (Codex gpt-6.2-sol: APPROVE WITH CORRECTIONS, `recheck/codex/T-AUD-185_review.md`)
+- MEDIUM upheld: a bare `ast.AnnAssign` (`x: T`) binds nothing; now only an annotated assignment with a value counts.
+- LOW rejected: tuple/starred assignment targets; no consumer uses one (minimum code, rule 3).
+- comlab 935 passed, 5 skipped after the correction; ruff clean.

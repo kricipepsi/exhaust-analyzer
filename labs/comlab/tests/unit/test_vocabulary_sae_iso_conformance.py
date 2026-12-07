@@ -285,7 +285,7 @@ def test_l2_dtc_conformance() -> None:
 def symbol_defined(file_path: Path, symbol: str) -> bool:
     """True when a dotted symbol ("Class.method" or "name") is defined in the Python file.
 
-    The first part is a module-level def, class or assignment target; each further part is a def, class or
+    The first part is a module-level def, class or assignment target (a bare annotation binds nothing); each further part is a def, class or
     assignment target directly inside the class named before it.
     """
     scope: list[ast.stmt] = ast.parse(file_path.read_text(encoding="utf-8")).body
@@ -295,7 +295,7 @@ def symbol_defined(file_path: Path, symbol: str) -> bool:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == part:
                 found = node
                 break
-            targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) and node.value is not None else []
             if any(isinstance(t, ast.Name) and t.id == part for t in targets):
                 found = node
                 break
