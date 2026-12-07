@@ -20,10 +20,9 @@ if APPS_WIRED not in sys.path:
 from fl_tasks.score_v3_yardstick import summarize  # type: ignore  # noqa: E402
 
 
-def test_v2_family_aware_margin_002_boundary(monkeypatch: Any, registry_path: Path) -> None:
+def test_v2_family_aware_margin_002_boundary(monkeypatch: Any) -> None:
     """V2 path abstains at a different-family margin <= 0.02 and not above it."""
     router = FaultAtlasRouter(
-        str(registry_path),
         FaultAtlasKG(),
         PowerLossAnalytics(),
         enable_delta_v2=False,

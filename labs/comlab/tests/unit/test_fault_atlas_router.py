@@ -19,10 +19,7 @@ import comlab.core.fault_atlas_router as router_module  # noqa: F401  # kept per
 import comlab.core.lab_pipeline_aggregator as aggregator_module
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_kg import FaultAtlasKG
-from comlab.core.fault_atlas_router import (
-    FaultAtlasRouter,
-    RegistryRow,
-)
+from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
 from comlab.schemas.ingestion import (
     DTCLabPayload,
@@ -57,10 +54,10 @@ from comlab.schemas.vocabulary import (
 
 
 @pytest.fixture(scope="module")
-def router_v2(registry_path) -> FaultAtlasRouter:
+def router_v2() -> FaultAtlasRouter:
     kg = FaultAtlasKG()
     analytics = PowerLossAnalytics()
-    return FaultAtlasRouter(str(registry_path), kg, analytics)
+    return FaultAtlasRouter(kg, analytics)
 
 
 @pytest.fixture(scope="module")
@@ -236,30 +233,6 @@ class _RecordingTracer:
         return span
 
 
-# ===================================================================
-# _load_registry — §4.2 step 1
-# ===================================================================
-
-
-def test_load_registry_populates_rules(router_v2: FaultAtlasRouter) -> None:
-    """Registry loads at least the 3 starter rules + catalyst batches."""
-    assert len(router_v2.registry) >= 3
-
-
-def test_registry_rules_are_parsed(router_v2: FaultAtlasRouter) -> None:
-    """Every loaded rule is a RegistryRow with required fields."""
-    for row in router_v2.registry:
-        assert isinstance(row, RegistryRow)
-        assert row.fault_id.startswith("ERR-")
-        assert len(row.target_horizons) >= 1
-        assert row.cross_domain_matrix.gas_lab_state
-
-
-def test_registry_remediation_map_loaded(router_v2: FaultAtlasRouter) -> None:
-    """Remediation map is loaded from registry JSON."""
-    assert len(router_v2._remediation_map) >= 3
-
-
 def test_perception_axis_still_live(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -320,7 +293,7 @@ def test_catalyst_override_triggers_on_p030x_flashing(
         severity_level="WARNING_DEGRADED_PERFORMANCE",
     )
     result = router_v2.apply_catalyst_damage_override(
-        None, req, analytics  # type: ignore[arg-type]  # verdict unused
+        req, analytics
     )
     assert result.severity_level == "CRITICAL_IMMEDIATE_STOP"
 
@@ -346,7 +319,7 @@ def test_catalyst_override_no_trigger_without_flashing(
         severity_level="WARNING_DEGRADED_PERFORMANCE",
     )
     result = router_v2.apply_catalyst_damage_override(
-        None, req, analytics  # type: ignore[arg-type]  # verdict unused
+        req, analytics
     )
     assert result.severity_level == "WARNING_DEGRADED_PERFORMANCE"
 
@@ -372,7 +345,7 @@ def test_catalyst_override_no_trigger_without_p030x(
         severity_level="WARNING_DEGRADED_PERFORMANCE",
     )
     result = router_v2.apply_catalyst_damage_override(
-        None, req, analytics  # type: ignore[arg-type]  # verdict unused
+        req, analytics
     )
     assert result.severity_level == "WARNING_DEGRADED_PERFORMANCE"
 
@@ -518,16 +491,6 @@ class TestModernFamiliesAbsentInScope:
         for fid in self._STRIPPED_FAULT_IDS:
             assert fid not in live_ids, (
                 f"{fid} found in registry — PURGE-2 should have stripped it"
-            )
-
-    def test_stripped_fault_ids_absent_from_live_router_registry(
-        self, router_v2: FaultAtlasRouter
-    ):
-        """The live legacy router registry does not contain stripped rules."""
-        live_ids = {r.fault_id for r in router_v2.registry}
-        for fid in self._STRIPPED_FAULT_IDS:
-            assert fid not in live_ids, (
-                f"{fid} found in live router registry — PURGE-2 stripped it from JSON"
             )
 
     def test_modern_only_fault_names_absent_from_registry(self, registry_path):

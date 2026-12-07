@@ -69,7 +69,6 @@ logger = logging.getLogger(__name__)
 _PKG_ROOT = Path(__file__).parent.parent
 _DEFAULT_KG_DIR = _PKG_ROOT / "config" / "kg"
 _DEFAULT_MASKS_YAML = _PKG_ROOT / "config" / "eras_sensitivity_masks.yaml"
-_DEFAULT_REGISTRY_PATH = _PKG_ROOT / "config" / "global_fault_registry.json"
 _RICH_DTC_CODES: frozenset[str] = frozenset({"P0172", "P0175"})  # wiki: DTC_VOCABULARY §8
 _FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
 _FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
@@ -105,7 +104,6 @@ class LabPipelineAggregator:
         self,
         kg_dir: str | Path | None = None,
         masks_yaml_path: str | Path | None = None,
-        registry_path: str | Path | None = None,
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
         enable_fatal_gates: bool = False,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
@@ -122,7 +120,6 @@ class LabPipelineAggregator:
         )
         self._analytics = PowerLossAnalytics()
         self._router = FaultAtlasRouter(
-            registry_path if registry_path is not None else _DEFAULT_REGISTRY_PATH,
             self._kg,
             self._analytics,
             enable_delta_v2=enable_delta_v2,

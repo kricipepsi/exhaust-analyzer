@@ -24,10 +24,10 @@ from comlab.schemas.vocabulary import DTCRoutingTag
 
 
 @pytest.fixture(scope="module")
-def router_v2(registry_path) -> FaultAtlasRouter:
+def router_v2() -> FaultAtlasRouter:
     kg = FaultAtlasKG()
     analytics = PowerLossAnalytics()
-    return FaultAtlasRouter(str(registry_path), kg, analytics)
+    return FaultAtlasRouter(kg, analytics)
 
 
 # ---------------------------------------------------------------------------

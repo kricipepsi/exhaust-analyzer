@@ -45,10 +45,10 @@ from comlab.schemas.vocabulary import (
 
 
 @pytest.fixture(scope="module")
-def router_v2(registry_path) -> FaultAtlasRouter:
+def router_v2() -> FaultAtlasRouter:
     kg = FaultAtlasKG()
     analytics = PowerLossAnalytics()
-    return FaultAtlasRouter(str(registry_path), kg, analytics)
+    return FaultAtlasRouter(kg, analytics)
 
 
 # ---------------------------------------------------------------------------
@@ -169,11 +169,11 @@ def test_non_starter_prior(router_v2: FaultAtlasRouter) -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_ctxmod_v2_path(registry_path) -> None:
+def test_ctxmod_v2_path() -> None:
     """Verify context modifiers and cap on the v2 path."""
     kg = FaultAtlasKG()
     analytics = PowerLossAnalytics()
-    router_on = FaultAtlasRouter(str(registry_path), kg, analytics, enable_ctxmod=True)
+    router_on = FaultAtlasRouter(kg, analytics, enable_ctxmod=True)
 
     req_idle = _make_request(
         chemical_state="VVT_FAILURE",

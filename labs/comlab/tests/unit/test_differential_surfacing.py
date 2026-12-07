@@ -2,26 +2,23 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from tests.unit.test_fault_atlas_router import _make_request, _sanitized
 
 
-def _router(registry_path: Any) -> FaultAtlasRouter:
+def _router() -> FaultAtlasRouter:
     """Build a router for differential sibling output assertions."""
     return FaultAtlasRouter(
-        str(registry_path),
         FaultAtlasKG(),
         PowerLossAnalytics(),
     )
 
 
-def test_v2_route_surfaces_ranked_differential_with_family(registry_path: Any) -> None:
+def test_v2_route_surfaces_ranked_differential_with_family() -> None:
     """The REG-v2 output path emits runtime siblings with fault_family populated."""
-    router = _router(registry_path)
+    router = _router()
     request = _make_request(
         chemical_state="LEAN_MIXTURE",
         gas_o2=5.0,
