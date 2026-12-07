@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-157` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | gaslab worn engine co2 |
+| `T-AUD-194` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab off test point |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-157` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — WORN_ENGINE no longer claims a healthy CO2 reading: its CO2 band ends below the NORMAL_OPERATION floor, and every GASLab test that pins WORN_ENGINE or the valve-seal route still passes with a reading
-  `repo\apps\wired\audit_tasks/T-AUD-157_gaslab_worn_engine_co2(3).md`
+**`T-AUD-194` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A warm OBD reading whose RPM matches no test point is classified `OFF_TEST_POINT`, not curb idle, and reaches COMLab as `OFF_TEST_POINT`; a reading at a test-point RPM keeps its test point even when i
+  `repo\apps\wired\audit_tasks/T-AUD-194_obdlab_off_test_point(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-157
+- **2/5** — 1: T-AUD-194
