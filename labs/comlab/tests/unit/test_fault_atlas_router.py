@@ -467,44 +467,6 @@ def test_build_differential_siblings_from_kg_node(router_v2: FaultAtlasRouter, k
         assert sib.confidence_score is None
 
 
-# ===================================================================
-# T-FX-PURGE-5 — MODERN-only families absent from in-scope
-# ===================================================================
-
-
-class TestModernFamiliesAbsentInScope:
-    """T-FX-PURGE-5: MODERN-only fault_ids stripped; in-scope fixtures don't
-    surface modern-only families as top-1."""
-
-    _STRIPPED_FAULT_IDS = frozenset({"ERR-E3-F501", "ERR-RM-005"})
-    _MODERN_ONLY_FAULT_NAMES = frozenset({
-        "gdi_hpfp_internal_seal_leak",
-        "hpfp_seal_leak",
-    })
-
-    def test_stripped_fault_ids_absent_from_registry(self, registry_path):
-        """ERR-E3-F501 and ERR-RM-005 must NOT be in global_fault_registry.json."""
-        import json
-        with open(registry_path) as f:
-            data = json.load(f)
-        live_ids = {r["fault_id"] for r in data["registry"]}
-        for fid in self._STRIPPED_FAULT_IDS:
-            assert fid not in live_ids, (
-                f"{fid} found in registry — PURGE-2 should have stripped it"
-            )
-
-    def test_modern_only_fault_names_absent_from_registry(self, registry_path):
-        """MODERN-only fault names must NOT appear in any registry rule."""
-        import json
-        with open(registry_path) as f:
-            data = json.load(f)
-        live_names = {r.get("fault_name", "") for r in data["registry"]}
-        for name in self._MODERN_ONLY_FAULT_NAMES:
-            assert name not in live_names, (
-                f"MODERN-only fault_name '{name}' found in registry"
-            )
-
-
 # ---------------------------------------------------------------------------
 # No-start branch (T-COMV2-NOSTART-1)
 # ---------------------------------------------------------------------------

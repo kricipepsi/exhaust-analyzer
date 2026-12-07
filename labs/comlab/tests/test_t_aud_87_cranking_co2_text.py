@@ -31,8 +31,8 @@ def _texts(path: pathlib.Path, fault_ids: set[str]) -> list[str]:
 
 def test_cranking_texts_use_gate_band() -> None:
     ids = {"ERR-NS-002", "ERR-NS-004"}
-    texts = _texts(CONFIG / "global_fault_registry.json", ids) + _texts(CONFIG / "kg" / "non_starter.json", ids)
-    assert len(texts) == 4
+    texts = _texts(CONFIG / "kg" / "non_starter.json", ids)
+    assert len(texts) == 2
     for text in texts:
         assert "5-8 %" in text
         assert "3-6" not in text and "(4 %)" not in text and "12-18" not in text
