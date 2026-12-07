@@ -108,7 +108,7 @@ _BOX_DEFS: list[dict[str, Any]] = [
     # --- §7.16 WORN_ENGINE (unreachable in v1 — audit AF-3) ---
     {
         "sig": "WORN_ENGINE",
-        "dims": {"gas_hc": (35, 300), "gas_co": (0.1, 1.0), "gas_co2": (13, 16), "gas_o2": (0, 0.3), "gas_nox": (0, 100)},
+        "dims": {"gas_hc": (35, 300), "gas_co": (0.1, 1.0), "gas_co2": (11, 14.4), "gas_o2": (0, 0.3), "gas_nox": (0, 100)},
         "src": "GAS_WIKI §7.16; GAS_VOCABULARY §10.1-10.5 (unreachable in v1 — audit AF-3)",
     },
     # --- §7.17 FLAT_CAMSHAFT ---

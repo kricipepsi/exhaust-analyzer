@@ -45,7 +45,8 @@ def compute_bucket(
       2. STABILIZED_IDLE — RPM ≈ idle_rpm_low ±10% (default 650–900), load < 30%
       3. REGULATORY_HIGH_IDLE — RPM ≈ idle_rpm_high ±10% (default 2500–3000) and ≥ 2000, load 15–40%  (§8.1)
       4. STRESS_IDLE — RPM ≈ stress_idle_rpm_target ±10%, load 10–60%
-      Default: STABILIZED_IDLE (fallback when no rule matches)
+      5. RPM-only pass — keep RPM test point when load is out of band
+      Default: OFF_TEST_POINT (fallback when no rule matches)
 
     Args:
         sanitized_pids: dict with engine_rpm, coolant_temp_c,
@@ -72,13 +73,23 @@ def compute_bucket(
         if _rule_matches(rule, sanitized_pids, dna_view):
             return RpmStateBucket(rule["bucket_id"])
 
+    # RPM-only pass — keep RPM test point when load is out of band
+    ordered_rules = sorted(priority_rules, key=lambda r: r["priority"]) + other_rules
+    for rule in ordered_rules:
+        rpm_conds = [c for c in rule["conditions"] if c["node"] == "engine_rpm"]
+        if rpm_conds and all(
+            _condition_matches(c, sanitized_pids, dna_view) for c in rpm_conds
+        ):
+            logger.info("bucket_load_out_of_band: %s", rule["bucket_id"])
+            return RpmStateBucket(rule["bucket_id"])
+
     # Fallback — wiki: §8
     logger.info(
         "bucket_fallback: no rule matched rpm=%s load=%s",
         sanitized_pids.get("engine_rpm"),
         sanitized_pids.get("calculated_engine_load_pct"),
     )
-    return RpmStateBucket.STABILIZED_IDLE
+    return RpmStateBucket.OFF_TEST_POINT
 
 
 def _rule_matches(

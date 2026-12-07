@@ -2,6 +2,8 @@
 
 import logging
 
+import pytest
+
 from obdlab.core.state_bucketing import compute_bucket
 from obdlab.schemas.dna_view import ObdLabDnaView
 from obdlab.schemas.vocabulary import RpmStateBucket
@@ -60,3 +62,28 @@ def test_high_idle_floor_blocks_below_2000_even_within_dna_band() -> None:
 def test_stress_idle_per_vehicle_dna_value() -> None:
     bucket = compute_bucket(_make_pids(3700), _make_view(stress_idle_rpm_target=3750))
     assert bucket == RpmStateBucket.STRESS_IDLE
+
+
+@pytest.mark.parametrize("rpm", [1500, 2400])
+def test_off_test_point_when_rpm_matches_no_band(rpm: int, caplog) -> None:
+    caplog.set_level(logging.INFO)
+    bucket = compute_bucket(_make_pids(rpm), None)
+    assert bucket == RpmStateBucket.OFF_TEST_POINT
+    assert "bucket_fallback" in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("rpm", "load", "expected"),
+    [
+        (800, 35.0, RpmStateBucket.STABILIZED_IDLE),
+        (2700, 50.0, RpmStateBucket.REGULATORY_HIGH_IDLE),
+    ],
+)
+def test_out_of_band_load_keeps_rpm_test_point(
+    rpm: int, load: float, expected: RpmStateBucket, caplog
+) -> None:
+    caplog.set_level(logging.INFO)
+    pids = {**_make_pids(rpm), "calculated_engine_load_pct": load}
+    bucket = compute_bucket(pids, None)
+    assert bucket == expected
+    assert "bucket_load_out_of_band" in caplog.text

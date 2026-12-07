@@ -3,11 +3,12 @@ from __future__ import annotations
 import copy
 
 from comlab.schemas.response import OrchestratorFinalUIOutput
+from comlab.schemas.vocabulary import EngineStateBucket
 from obdlab.schemas.dna_view import InductionType as ObdInductionType
 from obdlab.schemas.dna_view import O2SensorType
 
 from wired import composition
-from wired.composition import _run_gaslab, diagnose
+from wired.composition import _run_gaslab, _run_obdlab, diagnose
 
 
 def _minimal_raw_inputs() -> dict:
@@ -206,3 +207,20 @@ def test_obd_dna_view_carries_idle_speeds() -> None:
 
     assert view.idle_rpm_low == 700
     assert view.idle_rpm_high == 2500
+
+
+def test_off_test_point_reaches_comlab() -> None:
+    obd_inputs = {
+        "engine_rpm": 1500,
+        "coolant_temp_c": 90.0,
+        "calculated_engine_load_pct": 25.0,
+        "pid_oxygen_sensor_volts": 0.45,
+        "shrtft1": 0.0,
+        "longft1": 0.0,
+        "number_of_banks": 1,
+        "fuel_sys_status": "CL",
+    }
+
+    payload = _run_obdlab(obd_inputs, _minimal_vin_dna())
+
+    assert payload.rpm_state_bucket == EngineStateBucket.OFF_TEST_POINT

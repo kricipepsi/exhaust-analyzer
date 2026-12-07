@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-169` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | v1 retire fault code hook |
+| `T-AUD-194` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab off test point |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-169` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `LabPipelineAggregator.process()` has one path, the real router.
-  `repo\apps\wired\audit_tasks/T-AUD-169_v1_retire_fault_code_hook(2).md`
+**`T-AUD-194` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A warm OBD reading whose RPM matches no test point is classified `OFF_TEST_POINT`, not curb idle, and reaches COMLab as `OFF_TEST_POINT`; a reading at a test-point RPM keeps its test point even when i
+  `repo\apps\wired\audit_tasks/T-AUD-194_obdlab_off_test_point(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-169
+- **2/5** — 1: T-AUD-194

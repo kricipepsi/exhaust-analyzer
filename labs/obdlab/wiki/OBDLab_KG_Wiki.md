@@ -207,6 +207,7 @@ class RpmStateBucket(StrEnum):
     STABILIZED_IDLE         = "STABILIZED_IDLE"         # vehicle curb idle ±10 % (else 650–900 RPM), load < 30%
     REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"    # vehicle high idle ±10 % (else 2500–3000, never < 2000) — regulatory 2-speed idle test
     STRESS_IDLE             = "STRESS_IDLE"             # VIN stress_idle_rpm_target ±10 %, no-load clinical test
+    OFF_TEST_POINT          = "OFF_TEST_POINT"          # warm, RPM matches no test point — idle- and band-specific analytics abstain
     COLD_OPEN_LOOP_INVALID  = "COLD_OPEN_LOOP_INVALID"  # ECT < 75 °C — freeze all analytics
 ```
 
@@ -328,6 +329,7 @@ See `OBD_VOCABULARY.md §3.3` for the authoritative table.
 | `REGULATORY_HIGH_IDLE` | vehicle high idle ±10 %, else 2500–3000; never < 2000 | 15–40% | Regulatory baseline (cases corpus) |
 | `STRESS_IDLE` | VIN `stress_idle_rpm_target` ±10 % | 10–60% | Clinical load test — exposes load-dependent faults |
 | `COLD_OPEN_LOOP_INVALID` | any | any | All analytics frozen (§4.1) |
+| `OFF_TEST_POINT` | outside all three test-point RPM bands | any | Idle- and band-specific analytics abstain; trims and O2 still run |
 
 ### 8.2 YAML bucketing rules (`obd_translation_rules.yaml`)
 

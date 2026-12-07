@@ -87,6 +87,7 @@ no U.2, no rated speed  -> stress_idle_rpm_target = 3750
 | `REGULATORY_HIGH_IDLE` | vehicle high idle (`idle_rpm_high`) ± 10 %, else 2500 – 3000; never below 2000 | 15 – 40% | Two-speed idle test (was `HIGH_IDLE_LOAD` in old BP) |
 | `STRESS_IDLE` | VIN `stress_idle_rpm_target` ± 10 % | 10 – 60% | Clinical load test (NEW). VIN-derived target per OBDLab BP state-bucketing rules; the bucket is defined in `obd_translation_rules.yaml` and replaces the BP-era high-idle-load name (T-AUD-17). |
 | `COLD_OPEN_LOOP_INVALID` | any | any | ECT < 75°C — freeze all trim analytics |
+| `OFF_TEST_POINT` | outside all three test-point RPM bands | any | Idle- and band-specific analytics abstain; trims and O2 still run |
 
 **BP history:** the BP-era second point `HIGH_IDLE_LOAD` (2200-2600) is retired; `REGULATORY_HIGH_IDLE` and `STRESS_IDLE` replace it. The OBDLab BP needs a §3 revision when this lands.
 

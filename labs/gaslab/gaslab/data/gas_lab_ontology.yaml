@@ -291,7 +291,7 @@ faults:
     signature:
       hc:  { min: 35,  max: 300 }    # wiki: GAS_WIKI §7.16 — slight–moderate increase, vocab: GAS_VOCABULARY §10.1 minor_inefficiency
       co:  { min: 0.1, max: 1.0 }    # wiki: GAS_WIKI §7.16 — slight increase
-      co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.16 — slight decrease
+      co2: { min: 11.0, max: 14.4 }  # T-AUD-157: below NORMAL_OPERATION co2 min 14.5 (Walker: healthy idle 14.5-16 %); Smog Tech: combustion problem < 12 %
       o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.16 — slight decrease
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.16 — no change / slight decrease
       lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.16 — ≈ 1.0

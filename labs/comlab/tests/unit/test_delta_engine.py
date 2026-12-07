@@ -502,14 +502,21 @@ def test_gas_egr_stuck_closed() -> None:
 # ===========================================================================
 
 
-def test_trim_abstains_on_band_mismatch() -> None:
+@pytest.mark.parametrize(
+    ("bucket", "rpm"),
+    [
+        (EngineStateBucket.STABILIZED_IDLE, 750),  # neither band
+        (EngineStateBucket.OFF_TEST_POINT, 1500),  # no test point (T-AUD-197)
+    ],
+)
+def test_trim_abstains_on_band_mismatch(bucket: EngineStateBucket, rpm: int) -> None:
     """ΔTrim is only defined at STRESS_IDLE; a frame at any other band ABSTAINS
     rather than differencing against a baseline at a different RPM.
 
     # wiki: SWEEP_MANIFEST §7 (per-signal bands — no silent mixing)"""
     frame = SecondOperatingPointFrame(
-        rpm_state_bucket=EngineStateBucket.STABILIZED_IDLE,  # neither band
-        engine_rpm=750,
+        rpm_state_bucket=bucket,
+        engine_rpm=rpm,
         total_trim_correction_delta=20.0,
         **_na_arch(),
     )
