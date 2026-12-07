@@ -1,6 +1,6 @@
 ---
 chunk_id: COMWIKI-05
-title: Fault Taxonomy — 30 nodes, 12 families
+title: Fault Taxonomy — 16 v2 families (v1 30-node table retired)
 doc: COM_WIKI
 version: v2.0
 date: 2026-06-20
@@ -45,7 +45,7 @@ tags:
 source: labs/comlab/wiki/05_fault_taxonomy.md
 ---
 
-# Fault Taxonomy — 30 nodes, 12 families
+# Fault Taxonomy — 16 v2 families (v1 30-node table retired)
 
 This is the machine-readable taxonomy table for the KG nodes. Each row maps a `fault_id` to its
 diagnostic fingerprint. **v1 table (ADR-0012):** the `ERR-*` ids below were the keys of the v1
@@ -53,12 +53,32 @@ diagnostic fingerprint. **v1 table (ADR-0012):** the `ERR-*` ids below were the 
 `registry/rules/*.json` use other ids (for example `RM-004`); no v1 id appears there. The per-node prose that lived in the v1 `ERR-*.md` docs is archived
 (`ARCHIVE/2026-06-20_comlab_wiki_v1/`); cite a node as `COMWIKI-05 §FAULT_<id>`.
 
-**12 families:** 6 enumerated below with rows (`rich_mixture`, `lean_condition`, `misfire`,
-`sensor_fault`, `ecu_fault`, `no_fault`) + 6 defined in the registry / frozen KG and described in
-`COMWIKI-06` (`catalyst_failure`, `exhaust_leak`, `ignition_fault`, `mechanical_wear`,
-`cam_timing`, `non_starter`).
+**16 v2 families** (T-AUD-184): one rule file per family in `registry/rules/<family>.json`; that file is the
+machine-readable source, keyed by rule id, not by fault node. The v1 ids do not map one to one onto the v2 rules,
+so the v1 table below is not re-keyed.
 
-## Taxonomy table {#CONCEPT_TAXONOMY_TABLE}
+| Family | Rules | Rule ids |
+|---|---|---|
+| `cam_timing` | 10 | CT-001..CT-010 |
+| `catalyst_failure` | 7 | CF-001..CF-007 |
+| `charging_system` | 2 | CS-001..CS-002 |
+| `ecu_fault` | 5 | EF-001..EF-005 |
+| `exhaust_leak` | 3 | EL-001..EL-003 |
+| `ignition_fault` | 4 | IF-001..IF-004 |
+| `invalid_input` | 2 | II-001..II-002 |
+| `lean_condition` | 5 | LC-001..LC-005 |
+| `mechanical_wear` | 10 | MW-001..MW-010 |
+| `misfire` | 8 | MF-001..MF-008 |
+| `no_fault` | 2 | NF-001..NF-002 |
+| `non_starter` | 5 | NS-001..NS-005 |
+| `overheating` | 4 | OV-001..OV-004 |
+| `rich_mixture` | 6 | RM-001..RM-006 |
+| `sensor_fault` | 9 | SF-001..SF-009 |
+| `vacuum_leak` | 3 | VL-001..VL-003 |
+
+The v1 taxonomy had 12 families; v2 adds `charging_system`, `overheating`, `vacuum_leak` and `invalid_input`.
+
+## Taxonomy table {#CONCEPT_TAXONOMY_TABLE} — RETIRED (v1, kept as history)
 
 | Fault ID | Fault name | Family | Horizons | Gas chemical state | Trim direction | DTC pattern |
 |---|---|---|---|---|---|---|
@@ -103,7 +123,8 @@ diagnostic fingerprint. **v1 table (ADR-0012):** the `ERR-*` ids below were the 
 `chemical_state` is the primary routing signal. The full `ChemicalSignature` enum is **34-value**
 (GAS_VOCABULARY §21); the values consumed by the taxonomy:
 
-- **NORMAL_OPERATION** — λ 0.97–1.03, HC ≤ 50 ppm, CO ≤ 0.5 %, CO₂ ≥ 14.5 %
+- **NORMAL_OPERATION** — λ 0.97–1.03, HC 0–35 ppm, CO 0.1–0.3 %, CO₂ 14.5–16.0 % (GASLab `gas_lab_ontology.yaml`
+  NORMAL_OPERATION is the source; T-GASA-17: legal idle CO 0.3 %)
 - **RICH_MIXTURE** — λ < 0.97, CO > 1.5 %, HC elevated
 - **LEAN_MIXTURE** — λ > 1.03, O₂ > 1.5 %, CO ≈ 0
 - **IGNITION_MISFIRE** — HC > 300 ppm with λ ≈ 1.0, CO₂ depressed, O₂ elevated
@@ -113,7 +134,7 @@ diagnostic fingerprint. **v1 table (ADR-0012):** the `ERR-*` ids below were the 
 - **GDI_HPFP_INTERNAL_SEAL_LEAK** — CO very high (> 5 %), HC very high, λ ≪ 0.95
 - **INCOMPLETE_OXIDATION_DILUTION** — moderate HC, CO₂ elevated from recirculated exhaust, mild lean
 
-### Gas-state → fault routing map {#RULE_GAS_ROUTE}
+### Gas-state → fault routing map {#RULE_GAS_ROUTE} — RETIRED (v1 ids, kept as history)
 
 | chemical_state | faults that match |
 |---|---|
@@ -148,14 +169,14 @@ adding fuel (compensating lean); **negative** = pulling fuel (compensating rich)
 **one gas state → many faults** MOTIVATES **TEST_TWO_POINT (COMWIKI-11)**
 **registry/rules/*.json** IS **the machine-readable source** (v2; the v1 registry and KG files are deleted)
 **legacy v0.1 IDs** REMAPPED_BY **OPEN_LEVERS F1 (COMWIKI-12)**
-**ERR-RM-001** ROUTED-BY **rich_mixture**
+**ERR-RM-001** ROUTED-BY **rich_mixture** (v1 ids, retired)
 **ERR-LC-001** ROUTED-BY **lean_condition**
 **ERR-MF-001** ROUTED-BY **misfire**
 **ERR-SF-001** ROUTED-BY **sensor_fault**
 
 ## Core Entities
 
-- **CONCEPT_TAXONOMY_TABLE** — Mapping of fault_id to family, horizon, gas state, trim, and DTC fingerprint. Consumer: `comlab/core/fault_atlas_router.py`.
+- **CONCEPT_TAXONOMY_TABLE** — RETIRED v1 mapping of fault_id to family, horizon, gas state, trim, and DTC fingerprint. Consumer: `comlab/core/fault_atlas_router.py`.
 - **CONCEPT_GAS_STATES** — Chemical state definitions from GASLab used in the taxonomy. Consumer: `comlab/core/fault_atlas_router.py`.
-- **RULE_GAS_ROUTE** — Gas-state to candidate fault routing map. Consumer: `comlab/core/fault_atlas_router.py`.
+- **RULE_GAS_ROUTE** — RETIRED v1 gas-state to candidate fault routing map. Consumer: `comlab/core/fault_atlas_router.py`.
 - **RULE_TRIM_GRAMMAR** — Trim direction and magnitude limits used for secondary scoring. Consumer: `comlab/core/fault_atlas_router.py`.

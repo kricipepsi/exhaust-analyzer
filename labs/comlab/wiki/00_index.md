@@ -72,7 +72,7 @@ Every chunk is an independently retrievable unit. To make extraction determinist
 | COMWIKI-02 | `02_lab_input_contract.md` | every field consumed from GAS/OBD/DTC/DNA + symptom; provenance flags | CONCEPT_GAS_INPUT, CONCEPT_OBD_INPUT, CONCEPT_DTC_INPUT, CONCEPT_DNA_INPUT, CONCEPT_PROVENANCE |
 | COMWIKI-03 | `03_vehicle_dna_pruning.md` | VehicleDNA → 3 LabDnaViews; hardware-flag gating; polymorphic VE/O₂ math | CONCEPT_LABDNAVIEW, RULE_HW_PRUNE, CONCEPT_VE_POLYMORPH, CONCEPT_O2_POLYMORPH |
 | COMWIKI-04 | `04_horizon_eras.md` | LEGACY/ADAPTIVE/MODERN profiles, masks, era assignment | CONCEPT_LEGACY, CONCEPT_ADAPTIVE, CONCEPT_MODERN, RULE_HORIZON_PRUNE |
-| COMWIKI-05 | `05_fault_taxonomy.md` | 30 nodes / 12 families; gas-state routing; trim grammar | the 30 FAULT_* nodes + family concepts |
+| COMWIKI-05 | `05_fault_taxonomy.md` | 16 v2 families (v1 30-node table and gas routing retired); trim grammar | family concepts; v1 FAULT_* nodes as history |
 | COMWIKI-06 | `06_fault_atlas_families.md` | per-family diagnostic context, discriminators, the colliding-pair set | family CONCEPT_* + collision rules |
 | COMWIKI-07 | `07_pipeline_stages.md` | Stage A→B→C→D pipeline; fatal gates; prune/score order; catalyst override | STAGE_A..D, GATE_*, RULE_SCORING, RULE_CAT_OVERRIDE |
 | COMWIKI-08 | `08_scoring_to_fusion_rework.md` | R2: additive ceiling → conflict-aware late fusion; the 13 evidence consumers | FUSE_CONFLICT_AWARE, FUSE_INV_VARIANCE, FUSE_CONTRADICTION, the T-COMV2-* consumers |

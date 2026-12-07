@@ -5,7 +5,7 @@ doc: COM_WIKI
 version: v2.0
 date: 2026-06-20
 status: authoritative
-summary: Per-family diagnostic context for all 12 families, the discriminator that
+summary: Per-family diagnostic context for the 12 v1 families (v2 has 16; T-AUD-184), the discriminator that
   separates members within a family, and the ≥4 non-mutually-exclusive colliding pairs
   that bound top-1 accuracy and motivate the differential + delta rework.
 entities_defined:
@@ -134,7 +134,7 @@ anecdotal (`COMWIKI-10`, `COMWIKI-12`). A within-noise delta is **not** diagnost
 
 ## Graph relations (explicit)
 
-**12 families** DEFINED_IN **registry/rules/*.json** (v2; the v1 `config/kg/` is deleted) + **COMWIKI-05 taxonomy**
+**12 v1 families** DEFINED_IN **registry/rules/*.json** (v2 has 16 rule files: adds charging_system, overheating, vacuum_leak, invalid_input, which have no section here; the v1 `config/kg/` is deleted) + **COMWIKI-05 taxonomy**
 **RULE_COLLISION_SET** BOUNDS **top-1 accuracy** AND MOTIVATES **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
 **colliding pairs** SEPARATED_BY **TEST_TWO_POINT (COMWIKI-11)** WHERE Δ is informative
 **catalyst_failure, mechanical_wear, sensor_fault, ecu_fault, non_starter** ON **Δ abstain set (COMWIKI-11)**
