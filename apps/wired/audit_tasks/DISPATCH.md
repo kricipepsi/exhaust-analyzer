@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-149` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | v1 retire registry loader |
+| `T-AUD-171` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | v1 retire registry file |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-149` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `FaultAtlasRouter` no longer takes, loads or validates the v1 registry file, and the registry model classes are gone.
-  `repo\apps\wired\audit_tasks/T-AUD-149_v1_retire_registry_loader(2).md`
+**`T-AUD-171` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/comlab/config/global_fault_registry.json` is gone, and no COMLab or wired code or test reads it.
+  `repo\apps\wired\audit_tasks/T-AUD-171_v1_retire_registry_file(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-149
+- **2/5** — 1: T-AUD-171
