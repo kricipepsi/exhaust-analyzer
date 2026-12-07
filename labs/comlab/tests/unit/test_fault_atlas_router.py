@@ -402,7 +402,6 @@ def test_obd_live_data_payload_mirrors_named_obd_evidence() -> None:
         shrtft1=20.0,
         longft1=10.0,
         mass_airflow_gps=3.6,
-        manifold_vacuum_kpa=28.0,
         coolant_temp_c=59.0,
         freeze_frame_pids=FreezeFramePIDs(
             calculated_engine_load_pct=0.0,
@@ -415,7 +414,6 @@ def test_obd_live_data_payload_mirrors_named_obd_evidence() -> None:
     assert payload.shrtft1 == 20.0
     assert payload.longft1 == 10.0
     assert payload.mass_airflow_gps == 3.6
-    assert payload.manifold_vacuum_kpa == 28.0
     assert payload.coolant_temp_c == 59.0
     assert payload.freeze_frame_pids is not None
     assert payload.freeze_frame_pids.o2_voltage == 0.08

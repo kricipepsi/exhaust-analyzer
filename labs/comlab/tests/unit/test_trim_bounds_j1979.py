@@ -10,10 +10,8 @@ from pydantic import ValidationError
 from comlab.schemas.ingestion import (
     EngineStateBucket,
     OBDLiveDataPayload,
-    O2FailureMode,
     SecondOperatingPointFrame,
     TrimAnalyticsGate,
-    VEValidity,
 )
 
 
@@ -21,11 +19,8 @@ def _obd_kwargs(**overrides: Any) -> dict[str, Any]:
     base: dict[str, Any] = {
         "engine_warmed": True,
         "total_trim_correction_delta": 0.0,
-        "ve_pct": 75.0,
-        "ve_validity": VEValidity.VALID,
         "rpm_state_bucket": EngineStateBucket.STABILIZED_IDLE,
         "trim_analytics_gate": TrimAnalyticsGate.VALID,
-        "o2_failure_mode": O2FailureMode.NO_FAULT,
     }
     base.update(overrides)
     return base
