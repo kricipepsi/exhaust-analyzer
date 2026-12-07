@@ -561,8 +561,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: lab_pipeline_aggregator Stage A thermal gate
         total_trim_correction_delta=obd_payload.total_trim_correction_delta,
         # consumer: fault_atlas_router rich/lean differential diagnosis
-        per_bank_trim_delta=obd_payload.per_bank_trim_delta,
-        # consumer: ECUHardwareChecker only, which has no production caller since T-AUD-167; removal: T-AUD-188
         control_module_voltage_v=obd_payload.control_module_voltage_v,
         # consumer: perception_contradiction.detect VPWR gate (T-COMV2-VPWR-GATE-1)
         shrtft1=obd_payload.shrtft1,
@@ -573,10 +571,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: fault_atlas_router SF-004 evidence
         coolant_temp_c=obd_payload.coolant_temp_c,
         # consumer: fault_atlas_router SF-006 evidence
-        intake_air_temp_c=obd_payload.intake_air_temp_c,
-        # consumer: ecu_hardware_checker.ECUHardwareChecker
-        throttle_pos_pct=obd_payload.throttle_pos_pct,
-        # consumer: ecu_hardware_checker.ECUHardwareChecker
         normalized_obd_lambda=obd_payload.normalized_obd_lambda,
         # consumer: perception_contradiction cross-check vs lambda_chem
         rpm_state_bucket=EngineStateBucket(_enum_value(obd_payload.rpm_state_bucket)),

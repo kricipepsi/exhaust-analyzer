@@ -332,8 +332,6 @@ class OBDLiveDataPayload(BaseModel):
     only; the v1 loop (``execute_triage_loop``) was retired in T-AUD-163:
       - trim_analytics_gate → registry/integration_shim._resolve_single_source drops live trims when blocked (v2)
       - fuel_system_status → registry/integration_shim._open_loop; _resolve_single_source drops live trims when it reports open loop (v2, T-COMA-13)
-      - per_bank_trim_delta, intake_air_temp_c, throttle_pos_pct → ECUHardwareChecker, which has no production
-        caller since T-AUD-167 (only its test calls it). Removal: T-AUD-188.
     """
 
     engine_warmed: bool
@@ -341,8 +339,6 @@ class OBDLiveDataPayload(BaseModel):
     # SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; two railed trims
     # sum to [-200.0, 198.44] (T-AUD-24a, amends T-W-6). The consumer
     # (fault_atlas_router trim-evidence scoring) gates on railed-trim patterns.
-    per_bank_trim_delta: float | None = None
-    # consumer: ECUHardwareChecker only, which has no production caller since T-AUD-167; removal: T-AUD-188
     control_module_voltage_v: float | None = Field(
         default=None, ge=0.0, le=18.0  # wiki: 02_lab_input_contract.md §2a
     )  # consumer: perception_contradiction.detect — T-COMV2-VPWR-GATE-1
@@ -358,14 +354,6 @@ class OBDLiveDataPayload(BaseModel):
     coolant_temp_c: float | None = Field(
         default=None, ge=-40.0, le=140.0
     )  # OBDLab_KG_Wiki; consumer: SF-006
-    intake_air_temp_c: float | None = Field(
-        default=None, ge=-40.0, le=140.0
-    )  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-    # consumer: ECUHardwareChecker only, which has no production caller since T-AUD-167; removal: T-AUD-188
-    throttle_pos_pct: float | None = Field(
-        default=None, ge=0.0, le=100.0
-    )  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-    # consumer: ECUHardwareChecker only, which has no production caller since T-AUD-167; removal: T-AUD-188
     normalized_obd_lambda: float | None = Field(
         default=None, ge=0.7, le=1.3
     )  # lld: §3.2 — None when OBD channel absent (legacy/Euro 1-2 no-OBD sessions)
