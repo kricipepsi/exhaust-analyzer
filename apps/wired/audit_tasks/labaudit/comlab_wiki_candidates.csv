@@ -37,7 +37,7 @@ C0035,wiki/00_index.md,71,915b832d9a,NON_DOMAIN,"| COMWIKI-01 | `01_role_boundar
 C0036,wiki/00_index.md,72,bfeeb7903b,NON_DOMAIN,"| COMWIKI-02 | `02_lab_input_contract.md` | every field consumed from GAS/OBD/DTC/DNA + symptom; provenance flags | CONCEPT_GAS_INPUT, CONCEPT_OBD_INPUT, CONCEPT_DTC_INPUT, CONCEPT_DNA_INPUT, CONCEPT_PROVENANCE |"
 C0037,wiki/00_index.md,73,8f2277185e,,"| COMWIKI-03 | `03_vehicle_dna_pruning.md` | VehicleDNA → 3 LabDnaViews; hardware-flag gating; polymorphic VE/O₂ math | CONCEPT_LABDNAVIEW, RULE_HW_PRUNE, CONCEPT_VE_POLYMORPH, CONCEPT_O2_POLYMORPH |"
 C0038,wiki/00_index.md,74,4ad888e3af,NON_DOMAIN,"| COMWIKI-04 | `04_horizon_eras.md` | LEGACY/ADAPTIVE/MODERN profiles, masks, era assignment | CONCEPT_LEGACY, CONCEPT_ADAPTIVE, CONCEPT_MODERN, RULE_HORIZON_PRUNE |"
-C0039,wiki/00_index.md,75,04f9bdf673,,| COMWIKI-05 | `05_fault_taxonomy.md` | 30 nodes / 12 families; gas-state routing; trim grammar | the 30 FAULT_* nodes + family concepts |
+C0039,wiki/00_index.md,75,4e92ea4226,,| COMWIKI-05 | `05_fault_taxonomy.md` | 16 v2 families (v1 30-node table and gas routing retired); trim grammar | family concepts; v1 FAULT_* nodes as history |
 C0040,wiki/00_index.md,76,e8cdf0fd2e,NON_DOMAIN,"| COMWIKI-06 | `06_fault_atlas_families.md` | per-family diagnostic context, discriminators, the colliding-pair set | family CONCEPT_* + collision rules |"
 C0041,wiki/00_index.md,77,83dcfbb703,NON_DOMAIN,"| COMWIKI-07 | `07_pipeline_stages.md` | Stage A→B→C→D pipeline; fatal gates; prune/score order; catalyst override | STAGE_A..D, GATE_*, RULE_SCORING, RULE_CAT_OVERRIDE |"
 C0042,wiki/00_index.md,78,2d6dde0d28,,"| COMWIKI-08 | `08_scoring_to_fusion_rework.md` | R2: additive ceiling → conflict-aware late fusion; the 13 evidence consumers | FUSE_CONFLICT_AWARE, FUSE_INV_VARIANCE, FUSE_CONTRADICTION, the T-COMV2-* consumers |"
@@ -52,7 +52,7 @@ C0050,wiki/00_index.md,89,166156ec87,,surface (05 → 06) is the taxonomy and at
 C0051,wiki/00_index.md,90,969e5e1a2b,,"The rework (08 → 09 → 10 → 11 → 12) is what Stage 4 changes: fusion, calibration, differential,"
 C0052,wiki/00_index.md,91,e9a6a2e578,,"delta, and the data discipline that bounds all of it. The register (13) and sources (14) are"
 C0053,wiki/00_index.md,98,cfa631f138,NON_DOMAIN,code path. v2-new tokens are tagged **[PROPOSAL]** inline and consolidated in
-C0054,wiki/00_index.md,99,ae0d758e78,NON_DOMAIN,`COMWIKI-13`. A **[PROPOSAL]** token is *not yet* in the live `global_fault_registry.json` /
+C0054,wiki/00_index.md,99,677a8cfd67,NON_DOMAIN,`COMWIKI-13`. A **[PROPOSAL]** token is *not yet* in the live `registry/rules/*.json` /
 C0055,wiki/00_index.md,102,d8bbd7c32f,NON_DOMAIN,"""Future use"" is not a consumer; but ""not in v1"" is **not** a reason to defer — default new"
 C0056,wiki/00_index.md,103,84121d53ef,,improvements to a proposal that ships its consumer in the same change (`AGENTS.md` rule 4).
 C0057,wiki/00_index.md,110,e0c9ab69c2,NON_DOMAIN,"(root `CLAUDE.md` hard prohibition). The v1 per-fault source docs were archived, not deleted;"
@@ -70,10 +70,10 @@ C0068,wiki/00_index.md,139,f013bdbab1,NON_DOMAIN,**COMWIKI-00-INDEX** DESCRIBES 
 C0069,wiki/00_index.md,140,3be60dca94,,**COMWIKI-00-INDEX** DESCRIBES reading order **01 → 02 → 03 → 04 → 05/06 → 07 → 08 → 09 → 10 → 11 → 12 → 13 → 14**
 C0070,wiki/00_index.md,141,f524dbb647,,**COMLab v1 wiki (80 loose files)** SUPERSEDED_BY **COM_WIKI v2.0 chunk corpus**
 C0071,wiki/00_index.md,142,a2817662c8,,**COMLab v1 wiki** RETIRED_TO **ARCHIVE/2026-06-20_comlab_wiki_v1**
-C0072,wiki/00_index.md,143,67889d06c5,NON_DOMAIN,**global_fault_registry.json** COMPANION_TO **COM_WIKI v2.0**
-C0073,wiki/00_index.md,144,892e9060a6,NON_DOMAIN,**comlab/config/kg/*.json** FROZEN_SOURCE_FOR **COM_WIKI v2.0 §05/§06**
+C0072,wiki/00_index.md,143,b003960a95,NON_DOMAIN,**registry/rules/*.json** COMPANION_TO **COM_WIKI v2.0**
+C0073,wiki/00_index.md,144,f045cd2cc3,NON_DOMAIN,"**comlab/config/kg/*.json** (deleted, ADR-0012) WAS FROZEN_SOURCE_FOR **COM_WIKI v2.0 §05/§06**"
 C0074,wiki/00_index.md,149,0d1f055a94,,- **COMWIKI-00-INDEX** — authoritative index & ingestion manifest for the COMLab v2 wiki corpus (15 chunks). Consumer: KG ingestion / human navigation.
-C0075,wiki/00_index.md,152,25c4f96450,NON_DOMAIN,- **COMLab v1 wiki (ARCHIVE)** — retired loose-file wiki. Do not cite; cite chunk + anchor.
+C0075,wiki/00_index.md,151,25c4f96450,NON_DOMAIN,- **COMLab v1 wiki (ARCHIVE)** — retired loose-file wiki. Do not cite; cite chunk + anchor.
 C0076,wiki/01_role_boundaries_fusion_spine.md,2,67612c0b5f,NON_DOMAIN,chunk_id: COMWIKI-01
 C0077,wiki/01_role_boundaries_fusion_spine.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0078,wiki/01_role_boundaries_fusion_spine.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
@@ -119,107 +119,107 @@ C0117,wiki/02_lab_input_contract.md,25,7b50253f3e,NON_DOMAIN,- COMWIKI-12
 C0118,wiki/02_lab_input_contract.md,27,0124371e46,NON_DOMAIN,- COMLab_HLD.md §7
 C0119,wiki/02_lab_input_contract.md,28,36b759e60d,NON_DOMAIN,- SEMANTIC_CONTRACT.md §4–§5
 C0120,wiki/02_lab_input_contract.md,32,dd2e35a7e4,NON_DOMAIN,- REWORK_PLAN_COMLab.md §3.C
-C0121,wiki/02_lab_input_contract.md,55,b6024c1ade,NON_DOMAIN,source: labs/comlab/wiki/02_lab_input_contract.md
-C0122,wiki/02_lab_input_contract.md,61,9292649175,NON_DOMAIN,Stage B (`fault_atlas_router.py`). It is the surface the fusion stage (`COMWIKI-08`) draws its
-C0123,wiki/02_lab_input_contract.md,65,aec111b8bf,NON_DOMAIN,## 1. GASLab — `GasLabPayload` {#CONCEPT_GAS_INPUT}
-C0124,wiki/02_lab_input_contract.md,71,c36d4dc81a,,"| `chemical_state` | Enum (34 values, v2.1) | — | primary route key into the registry; see GAS_VOCABULARY §3/§21 |"
-C0125,wiki/02_lab_input_contract.md,72,799160927e,,"| `lambda_chem` | float | 0.5–2.5 | Brettschneider equivalence ratio; λ<0.97 rich, >1.03 lean. **Ground truth** for perception-vs-truth. |"
-C0126,wiki/02_lab_input_contract.md,73,6fed6483cb,,| `gas_hc` | int ppm | 0–20000 | unburned HC; >120 ppm at idle = misfire/oil trace |
-C0127,wiki/02_lab_input_contract.md,74,d11419d81d,,| `gas_co` | float % | 0–15 | CO; >1.5 % = rich |
-C0128,wiki/02_lab_input_contract.md,75,29029a4bc3,,| `gas_co2` | float % | 0–22 | combustion-efficiency proxy; <13 % = deficit |
-C0129,wiki/02_lab_input_contract.md,76,1a439db3ea,,| `gas_o2` | float % | 0–22 | free O₂; >4 % = severe lean or air leak |
-C0130,wiki/02_lab_input_contract.md,77,a7e1eada57,,| `gas_nox` | int ppm | 0–5000 | 5-gas only; >1000 ppm at idle = lean/EGR |
-C0131,wiki/02_lab_input_contract.md,78,d6aa90a37f,,| `lambda_measured` | float \| None | 0.5–2.0 | optional analyser λ; fallback when OBD λ absent (T-FX-7) |
-C0132,wiki/02_lab_input_contract.md,79,61b5683821,,| `sample_validity` | Enum: VALID / BORDERLINE / INVALID / EXTERNAL_O2_SUSPECT | — | Stage-A Gate 1 (`→ GATE_GAS_SAMPLE`) |
-C0133,wiki/02_lab_input_contract.md,80,792175e0a9,,| `reading_high` | `GasReading \| None` | — | **optional 2500-RPM frame** (T-GV2-4) — enables Δgas (`COMWIKI-11`) |
-C0134,wiki/02_lab_input_contract.md,81,b895b5f4ab,,"| `high_idle_{hc,co,co2,o2,nox,lambda}` | float \| None | — | the high-idle frame's per-gas values |"
-C0135,wiki/02_lab_input_contract.md,83,3f7db9e9db,,v2 note: GASLab's `ChemicalSignature` contract is **34-value** (the v2.1 timing-taxonomy split
-C0136,wiki/02_lab_input_contract.md,85,09af1cc86d,,"34 is `T-GV2-2`/`FU-1` (DEP-1, deferred to S4 — `tasks/PROGRESS.md`). [v2: GASWIKI-06B]"
-C0137,wiki/02_lab_input_contract.md,87,f2da3939c4,NON_DOMAIN,## 2. OBDLab — `OBDLiveDataPayload` {#CONCEPT_OBD_INPUT}
-C0138,wiki/02_lab_input_contract.md,94,192f4ab3bc,,| `engine_warmed` | bool | — | Stage-A Gate 2 (`→ GATE_ENGINE_WARMED`) |
-C0139,wiki/02_lab_input_contract.md,95,2811fb8322,,"| `total_trim_correction_delta` | float % | −200…+200 | shrtft1+longft1; + = ECU adding fuel (lean), − = pulling fuel (rich) |"
-C0140,wiki/02_lab_input_contract.md,96,58e7fc9cb7,,| `total_trim_correction_delta_b2` | float % | −200…+200 | bank-2 twin; `_b1`/`_b2` asymmetry → `T-COMV2-BANK-FUSE-1` |
-C0141,wiki/02_lab_input_contract.md,97,729ddddf7e,NON_DOMAIN,| `lambda_perception_delta` | float | — | OBD λ-perception vs reality half; → `T-COMV2-ECU-FUSE-1` |
-C0142,wiki/02_lab_input_contract.md,98,ffe70266e7,,| `normalized_obd_lambda` | float | 0.7–1.3 | ECU's perceived λ; compare to GAS `lambda_chem` |
-C0143,wiki/02_lab_input_contract.md,99,6037a0e758,,| `ve_pct` / `ve_validity` | float % / Enum | 0–100 | volumetric efficiency + trust flag; → `T-COMV2-VE-GATE-1` |
-C0144,wiki/02_lab_input_contract.md,101,dcc2910714,,| `trim_analytics_gate` | Enum (9 values) | — | whether trim data is reliable (VALID / ENGINE_COLD / OPEN_LOOP / …) |
-C0145,wiki/02_lab_input_contract.md,102,2d8bd1b120,NON_DOMAIN,| `fuel_system_status` | Enum: CL / OL / OL_DRIVE / OL_FAULT | — | closed/open-loop; → `T-COMV2-FUELSYS-GATE-1` |
-C0146,wiki/02_lab_input_contract.md,103,04198766f7,,| `o2_failure_mode` | Enum (7 values incl. WIDEBAND_OFFSET_CANDIDATE) | — | O₂ behaviour; → `T-COMV2-O2OFFSET-1` |
-C0147,wiki/02_lab_input_contract.md,104,7b84f05a1e,,| `maf_status` / `map_status` | Enum (4 values) | — | sensor health + calibration flag |
-C0148,wiki/02_lab_input_contract.md,105,fa2836785d,NON_DOMAIN,| `per_bank_trim_delta` | float \| None | — | per-bank asymmetry (None on single-bank) → `T-COMV2-BANK-FUSE-1` |
-C0149,wiki/02_lab_input_contract.md,106,e1a7c57881,NON_DOMAIN,| `per_cylinder_misfire_counts` | list[int] | — | misfire localiser → `T-COMV2-MISFIRE-LOC-1` |
-C0150,wiki/02_lab_input_contract.md,107,eb4670877b,NON_DOMAIN,| `w_theo` / `sensor_error_delta` | float | — | MAF linearity → `T-COMV2-MAF-LIN-1` |
-C0151,wiki/02_lab_input_contract.md,108,4f983eec41,NON_DOMAIN,| `ltft_cell_vector` | list[float] | — | load-cell LTFT classification → `T-COMV2-LTFT-CELL-1` |
-C0152,wiki/02_lab_input_contract.md,109,fe4a933963,NON_DOMAIN,| `intake_air_temp_c` / `throttle_pos_pct` / `coolant_temp_c` | float | — | ECU-hardware-lie signature → `T-COMV2-ECU-HW-1` |
-C0153,wiki/02_lab_input_contract.md,110,2d6fbb4f99,NON_DOMAIN,| `control_module_voltage_v` | float | — | rail health pre-check → `T-COMV2-VPWR-GATE-1` |
-C0154,wiki/02_lab_input_contract.md,114,55d75b94ac,,±0–5 % within authority; ±5–15 % compensating; ±15–25 % typical rule threshold; >±25 %
-C0155,wiki/02_lab_input_contract.md,115,084a0823a8,,adaptation saturated (`ERR-EF-001`); `< −23 %` unmetered-fuel intrusion (`ERR-RM-005`).
-C0156,wiki/02_lab_input_contract.md,117,6e4298521c,NON_DOMAIN,## 2a. OBD analytic-field consumer bands — COMLab-local {#CONCEPT_OBD_CONSUMER_BANDS}
-C0157,wiki/02_lab_input_contract.md,125,5b095015b5,NON_DOMAIN,"> only as **provenance of record**, not a runtime dependency. (Added 2026-06-21.)"
-C0158,wiki/02_lab_input_contract.md,127,d4fd594941,NON_DOMAIN,### MAF linearity ladder — `w_theo` + `sensor_error_delta` → `T-COMV2-MAF-LIN-1`
-C0159,wiki/02_lab_input_contract.md,130,2ca4c2e1d2,,(`ΔSensor_error = |Sensor_2500 − W_theo_2500| − |Sensor_750 − W_theo_750|`).
-C0160,wiki/02_lab_input_contract.md,134,03605f612f,,| Linear / healthy | `< 3–4 %` | uniform offset; LTFT absorbs it — no flag |
-C0161,wiki/02_lab_input_contract.md,135,3010cc129c,,| Calibration drift / dirty | `5–12 %` | dirty-but-connected MAF → `ERR-LC-002` |
-C0162,wiki/02_lab_input_contract.md,136,4ce424d91e,,| Component fault | `> 12–15 %` | severe non-linearity → `P0101` (range/performance) |
-C0163,wiki/02_lab_input_contract.md,138,7c1f72d57a,,An **open-circuit MAF** reads *no* signal and sets **`P0102`** — it is the contrast this ladder
-C0164,wiki/02_lab_input_contract.md,139,0956d85445,NON_DOMAIN,keeps a dirty-but-connected MAF from being mis-routed into. *Provenance:* `obdlab/research/chunks/pids-protocol/05_maf-linearity-theoretical-airflow.md`.
-C0165,wiki/02_lab_input_contract.md,141,82891a1bec,NON_DOMAIN,### Control-module rail bands — `control_module_voltage_v` → `T-COMV2-VPWR-GATE-1`
-C0166,wiki/02_lab_input_contract.md,145,9a9673887e,,| Healthy | `~13.5–14.7 V` running | clean reference |
-C0167,wiki/02_lab_input_contract.md,146,7f16cb553a,,| **Low** | `< 12.0 V` (esp. `< 11.5 V` with unstable trim) | charging/ground fault — flag **before** sensor-fault routing |
-C0168,wiki/02_lab_input_contract.md,147,5602879088,,| **High** | `> 15.0 V` (system `> 15.5 V`) | over-charging; AC ripple corrupts references |
-C0169,wiki/02_lab_input_contract.md,149,65c13645a4,,"ΔVPWR (low→high-idle sweep, future two-point): `< −1.0 V` under revs ⇒ alternator/regulator diode"
-C0170,wiki/02_lab_input_contract.md,150,950fd9bcae,,"fault; `> +2.5 V` ⇒ over-charging (feeds the alternator-AC-ripple node, `EP-FA-05`, deferred)."
-C0171,wiki/02_lab_input_contract.md,151,139a6b2a7e,NON_DOMAIN,*Provenance:* `obdlab/research/chunks/ecu-diagnosis/09_control-module-voltage.md`.
-C0172,wiki/02_lab_input_contract.md,153,01c93ab474,NON_DOMAIN,### LTFT load-cell distribution — `ltft_cell_vector` → `T-COMV2-LTFT-CELL-1`
-C0173,wiki/02_lab_input_contract.md,156,cde19ef214,,"(`> +5 %`, per §2 authority bands) discriminates cause:"
-C0174,wiki/02_lab_input_contract.md,158,d785a71748,NON_DOMAIN,| Distribution (COMLab v1) | Cause family |
-C0175,wiki/02_lab_input_contract.md,165,4155ee144c,NON_DOMAIN,"does not yet supply; it is **deferred**, not inferred. *Provenance:* `obdlab/research/chunks/fuel-trim/13_ltft-load-cell-matrix.md`."
-C0176,wiki/02_lab_input_contract.md,167,eb0f7e2481,NON_DOMAIN,### Misfire localisation — `per_cylinder_misfire_counts` → `T-COMV2-MISFIRE-LOC-1`
-C0177,wiki/02_lab_input_contract.md,174,e95ac4db46,,| Positive trim `> +15 %` + **one** cylinder's count escalating | `SINGLE_CYLINDER` — localised (coil / plug / leaking injector); not a fuelling mis-route |
-C0178,wiki/02_lab_input_contract.md,177,99aacd6ef3,,"Per-cylinder counts are portable on CAN (≈2008+); pre-CAN MID/TID are per-OEM, so an absent dict"
-C0179,wiki/02_lab_input_contract.md,178,e93668becd,NON_DOMAIN,is the legacy-inert case. *Provenance:* `obdlab/research/chunks/fuel-trim/17_per-cylinder-misfire-counts.md`.
-C0180,wiki/02_lab_input_contract.md,180,b739198269,NON_DOMAIN,### ECU-hardware digital-lie signature — `intake_air_temp_c` + `throttle_pos_pct` + `coolant_temp_c` → `T-COMV2-ECU-HW-1`
-C0181,wiki/02_lab_input_contract.md,188,ccc3f91b6d,,| `intake_air_temp_c` | `≤ −40 °C` | sensor floor / open-circuit |
-C0182,wiki/02_lab_input_contract.md,189,15c720310b,,| `coolant_temp_c` | `≤ −40 °C` | sensor floor / open-circuit (both temps at floor at once is the coherent lie) |
-C0183,wiki/02_lab_input_contract.md,190,ffd4900197,,| `throttle_pos_pct` | `≥ 100 %` | rail (with no corresponding load) |
-C0184,wiki/02_lab_input_contract.md,191,36942a3c71,,"| `total_trim_correction_delta` | `\|Δ\| ≥ 25 %` | saturated (`ERR-EF-001`, §2 line70) |"
-C0185,wiki/02_lab_input_contract.md,192,e52129671d,,"| `per_bank_trim_delta` | `None` or `\|Δ\| ≤ ±5 %` | **bank-symmetric** — global, not bank-local (asymmetric is `T-COMV2-BANK-FUSE-1`) |"
-C0186,wiki/02_lab_input_contract.md,194,d2aa88e14b,,"All conditions together → internal-ECU / wiring fault → route to the **`ecu_fault`** family (`ERR-EF-001`,"
-C0187,wiki/02_lab_input_contract.md,195,7ebcc3e13f,,`06_fault_atlas_families.md §CONCEPT_FAM_ECU`; P06XX). The point is to stop the engine reading the railed
-C0188,wiki/02_lab_input_contract.md,196,511ef47ee0,,trim as a real lean/rich verdict. *Provenance:* OBD Mode-04 reset behaviour; proposals `EP-COM-04` /
-C0189,wiki/02_lab_input_contract.md,197,20512259c2,,`EP-OBD-IN-08` / `EP-OBD-IN-05` (`13_proposals_register.md` §B).
-C0190,wiki/02_lab_input_contract.md,199,44d192cbcf,,"> The **bank-asymmetry** (`per_bank_trim_delta`, ±5 % bound) and **symptom-prior cap** (`load_state`,"
-C0191,wiki/02_lab_input_contract.md,200,16ed1b78bd,,> 65 % trust) bands are already COMLab-local — §2 authority bands + `04_horizon_eras.md §CONCEPT_LEGACY`
-C0192,wiki/02_lab_input_contract.md,201,c6c13b8d5b,NON_DOMAIN,"> for the former, `10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR` + `config/symptom_prior.yaml`"
-C0193,wiki/02_lab_input_contract.md,204,3e6b32dada,NON_DOMAIN,## 3. DTCLab — `DTCLabPayload` {#CONCEPT_DTC_INPUT}
-C0194,wiki/02_lab_input_contract.md,206,8699f2f78f,,Hard fault codes + the freeze-frame / Mode `$06` historical context.
-C0195,wiki/02_lab_input_contract.md,211,29c96577bb,,| `confirmed_dtcs` / `pending_dtcs` / `permanent_dtcs` | list[str] | codes matching `^[BCPU][0-3][0-9]{3}$` |
-C0196,wiki/02_lab_input_contract.md,214,1816e03587,,| `mode_06_monitors` | dict | per-monitor PENDING_FAIL / CRITICAL_FAIL; non-start branch → `T-COMV2-NOSTART-1` |
-C0197,wiki/02_lab_input_contract.md,221,832418b92e,,"priority frame** (may belong to a higher-priority DTC — check Mode `$02` PID `$02`), 1996+ only."
-C0198,wiki/02_lab_input_contract.md,222,a8b28479ac,NON_DOMAIN,[v2: REWORK_PLAN §8.3; consumer `T-COMV2-NOSTART-1` + fusion intermittent-fault branch] **[PROPOSAL]**
-C0199,wiki/02_lab_input_contract.md,224,82ce56731c,,## 4. DNALab — `VehicleDNA` → 3 `LabDnaViews` {#CONCEPT_DNA_INPUT}
-C0200,wiki/02_lab_input_contract.md,227,ed721bc7b5,NON_DOMAIN,re-derives the horizon from the VIN. Full pruning mechanics: `COMWIKI-03`.
-C0201,wiki/02_lab_input_contract.md,231,82302b1775,,| `resolved_horizon` | Enum: HORIZON_LEGACY / ADAPTIVE / MODERN | Pass 1 era prune (`COMWIKI-04`) |
-C0202,wiki/02_lab_input_contract.md,232,852470574c,,| `cylinder_count` / `number_of_banks` | int | power-loss math; bank-2 trim validity |
-C0203,wiki/02_lab_input_contract.md,233,d4930442bc,NON_DOMAIN,| `induction_type` | Enum: NA / TURBO / SUPERCHARGED | turbo-specific rules; delta sign inversion (`COMWIKI-11`) |
-C0204,wiki/02_lab_input_contract.md,234,7c76aeebdf,,"| `fuel_delivery_type` | Enum: GDI / PORT_INJECTION / CARBURETOR | gates GDI-only faults (`ERR-RM-005`, `ERR-MF-007`) |"
-C0205,wiki/02_lab_input_contract.md,235,5e91a0a847,NON_DOMAIN,| `air_metering_strategy` | Enum: MAF_ONLY / MAP_ONLY_SPEED_DENSITY / DUAL_MAF_MAP | polymorphic VE; **speed-density nulls ΔTrim** (`COMWIKI-11`) |
-C0206,wiki/02_lab_input_contract.md,237,1536751fe9,,| `egr_equipped` / `secondary_air_equipped` / `downstream_o2_present` | bool | gate `ERR-LC-005` / `ERR-LC-007` / `ERR-SF-006` + cat-eff calc |
-C0207,wiki/02_lab_input_contract.md,238,3f43c65114,,| `upstream_o2_type` | Enum (5 values) | polymorphic λ normalisation |
-C0208,wiki/02_lab_input_contract.md,240,d74e6e8f8f,,| `stress_idle_rpm_target` | int 2800–5000 | distinguishes STABILISED_IDLE from STRESS_IDLE; the elevated delta point |
-C0209,wiki/02_lab_input_contract.md,243,df8a163d06,NON_DOMAIN,## 5. SymptomDNA (top-level) {#CONCEPT_SYMPTOM_INPUT}
-C0210,wiki/02_lab_input_contract.md,246,cb6f9da04e,NON_DOMAIN,bounded symptom prior (`COMWIKI-10`).
-C0211,wiki/02_lab_input_contract.md,250,59f288e868,,| `tier_1_primary_symptom` / `tier_2_subfield_filter` | picker enums | symptom-prior routing keys (`COMLab-A` proposal mappings) |
-C0212,wiki/02_lab_input_contract.md,252,94446c014c,NON_DOMAIN,| `engine_state` | running / cranking / will_not_start | lab-suppression flags (`COMWIKI-07`) |
-C0213,wiki/02_lab_input_contract.md,253,0c6a17208e,NON_DOMAIN,| `environmental_conditions.load_state` | (DNA `T-DNA-2`) | symptom-prior context modifier; → `T-COMV2-CTXMOD-1` |
-C0214,wiki/02_lab_input_contract.md,255,422d735b68,NON_DOMAIN,## 6. Provenance flags — make synthetic/imputed values observable {#CONCEPT_PROVENANCE}
-C0215,wiki/02_lab_input_contract.md,257,e208acc45a,NON_DOMAIN,"**[PROPOSAL — v2, pack C]** Every non-observed input field carries a companion provenance flag"
-C0216,wiki/02_lab_input_contract.md,259,831f580f12,NON_DOMAIN,The rework's binding-constraint finding (`COMWIKI-12`) is that the corpus is partly synthetic
-C0217,wiki/02_lab_input_contract.md,260,3e1c8fc7f8,,"and contains ambiguous sentinels (±127, 999) that must **never** be collapsed into a numeric"
-C0218,wiki/02_lab_input_contract.md,267,adf8e23a53,NON_DOMAIN,"- *Status:* proposal — ships with its consumer in the same change (Gate-Data, `COMWIKI-12`)."
-C0219,wiki/02_lab_input_contract.md,274,3e56e85ec9,NON_DOMAIN,**reading_high / high_idle_\*** ENABLE **TEST_TWO_POINT (COMWIKI-11)**
-C0220,wiki/02_lab_input_contract.md,275,42dc37b826,NON_DOMAIN,**CONCEPT_PROVENANCE** ENABLES **GATE_DATA (COMWIKI-12)** · **[PROPOSAL]**
-C0221,wiki/02_lab_input_contract.md,287,49b2f891c1,,- **CONCEPT_DTC_INPUT** — Hard fault codes and Mode $06/freeze frame historical context. Consumer: `comlab/schemas/ingestion.py (DTCLabPayload)`.
+C0121,wiki/02_lab_input_contract.md,52,b6024c1ade,NON_DOMAIN,source: labs/comlab/wiki/02_lab_input_contract.md
+C0122,wiki/02_lab_input_contract.md,58,9292649175,NON_DOMAIN,Stage B (`fault_atlas_router.py`). It is the surface the fusion stage (`COMWIKI-08`) draws its
+C0123,wiki/02_lab_input_contract.md,62,aec111b8bf,NON_DOMAIN,## 1. GASLab — `GasLabPayload` {#CONCEPT_GAS_INPUT}
+C0124,wiki/02_lab_input_contract.md,68,c36d4dc81a,,"| `chemical_state` | Enum (34 values, v2.1) | — | primary route key into the registry; see GAS_VOCABULARY §3/§21 |"
+C0125,wiki/02_lab_input_contract.md,69,799160927e,,"| `lambda_chem` | float | 0.5–2.5 | Brettschneider equivalence ratio; λ<0.97 rich, >1.03 lean. **Ground truth** for perception-vs-truth. |"
+C0126,wiki/02_lab_input_contract.md,70,6fed6483cb,,| `gas_hc` | int ppm | 0–20000 | unburned HC; >120 ppm at idle = misfire/oil trace |
+C0127,wiki/02_lab_input_contract.md,71,d11419d81d,,| `gas_co` | float % | 0–15 | CO; >1.5 % = rich |
+C0128,wiki/02_lab_input_contract.md,72,29029a4bc3,,| `gas_co2` | float % | 0–22 | combustion-efficiency proxy; <13 % = deficit |
+C0129,wiki/02_lab_input_contract.md,73,1a439db3ea,,| `gas_o2` | float % | 0–22 | free O₂; >4 % = severe lean or air leak |
+C0130,wiki/02_lab_input_contract.md,74,a7e1eada57,,| `gas_nox` | int ppm | 0–5000 | 5-gas only; >1000 ppm at idle = lean/EGR |
+C0131,wiki/02_lab_input_contract.md,75,d6aa90a37f,,| `lambda_measured` | float \| None | 0.5–2.0 | optional analyser λ; fallback when OBD λ absent (T-FX-7) |
+C0132,wiki/02_lab_input_contract.md,76,61b5683821,,| `sample_validity` | Enum: VALID / BORDERLINE / INVALID / EXTERNAL_O2_SUSPECT | — | Stage-A Gate 1 (`→ GATE_GAS_SAMPLE`) |
+C0133,wiki/02_lab_input_contract.md,77,792175e0a9,,| `reading_high` | `GasReading \| None` | — | **optional 2500-RPM frame** (T-GV2-4) — enables Δgas (`COMWIKI-11`) |
+C0134,wiki/02_lab_input_contract.md,78,b895b5f4ab,,"| `high_idle_{hc,co,co2,o2,nox,lambda}` | float \| None | — | the high-idle frame's per-gas values |"
+C0135,wiki/02_lab_input_contract.md,80,3f7db9e9db,,v2 note: GASLab's `ChemicalSignature` contract is **34-value** (the v2.1 timing-taxonomy split
+C0136,wiki/02_lab_input_contract.md,82,09af1cc86d,,"34 is `T-GV2-2`/`FU-1` (DEP-1, deferred to S4 — `tasks/PROGRESS.md`). [v2: GASWIKI-06B]"
+C0137,wiki/02_lab_input_contract.md,84,f2da3939c4,NON_DOMAIN,## 2. OBDLab — `OBDLiveDataPayload` {#CONCEPT_OBD_INPUT}
+C0138,wiki/02_lab_input_contract.md,91,192f4ab3bc,,| `engine_warmed` | bool | — | Stage-A Gate 2 (`→ GATE_ENGINE_WARMED`) |
+C0139,wiki/02_lab_input_contract.md,92,8fdb8e2548,,"| `total_trim_correction_delta` | float % | −200…+198.4 (SAE J1979: each trim PID tops out at +99.2 %) | shrtft1+longft1; + = ECU adding fuel (lean), − = pulling fuel (rich) |"
+C0140,wiki/02_lab_input_contract.md,93,0e776ab6bc,,| `total_trim_correction_delta_b2` | float % | −200…+200 | bank-2 twin; `_b1`/`_b2` asymmetry → `T-COMV2-BANK-FUSE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+C0141,wiki/02_lab_input_contract.md,94,1dbc141021,NON_DOMAIN,| `lambda_perception_delta` | float | — | OBD λ-perception vs reality half; → `T-COMV2-ECU-FUSE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+C0142,wiki/02_lab_input_contract.md,95,ffe70266e7,,| `normalized_obd_lambda` | float | 0.7–1.3 | ECU's perceived λ; compare to GAS `lambda_chem` |
+C0143,wiki/02_lab_input_contract.md,96,b849c3fbc1,,| `ve_pct` / `ve_validity` | float % / Enum | 0–200 (boosted engines and steam overshoot read above 100) | volumetric efficiency + trust flag; → `T-COMV2-VE-GATE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+C0144,wiki/02_lab_input_contract.md,98,dcc2910714,,| `trim_analytics_gate` | Enum (9 values) | — | whether trim data is reliable (VALID / ENGINE_COLD / OPEN_LOOP / …) |
+C0145,wiki/02_lab_input_contract.md,99,2d8bd1b120,NON_DOMAIN,| `fuel_system_status` | Enum: CL / OL / OL_DRIVE / OL_FAULT | — | closed/open-loop; → `T-COMV2-FUELSYS-GATE-1` |
+C0146,wiki/02_lab_input_contract.md,100,30fd7d7660,,"| `o2_failure_mode` | Enum (4 values: NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE) | — | O₂ behaviour; → `T-COMV2-O2OFFSET-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |"
+C0147,wiki/02_lab_input_contract.md,101,7b84f05a1e,,| `maf_status` / `map_status` | Enum (4 values) | — | sensor health + calibration flag |
+C0148,wiki/02_lab_input_contract.md,102,b3bcf2425f,NON_DOMAIN,| `per_bank_trim_delta` | float \| None | — | per-bank asymmetry (None on single-bank) → `T-COMV2-BANK-FUSE-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+C0149,wiki/02_lab_input_contract.md,103,670b532b9b,NON_DOMAIN,| `per_cylinder_misfire_counts` | list[int] | — | misfire localiser → `T-COMV2-MISFIRE-LOC-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+C0150,wiki/02_lab_input_contract.md,104,aadad08661,NON_DOMAIN,| `w_theo` / `sensor_error_delta` | float | — | MAF linearity → `T-COMV2-MAF-LIN-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+C0151,wiki/02_lab_input_contract.md,105,aa829e3702,NON_DOMAIN,| `ltft_cell_vector` | list[float] | — | load-cell LTFT classification → `T-COMV2-LTFT-CELL-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
+C0152,wiki/02_lab_input_contract.md,106,ef88916f98,NON_DOMAIN,| `intake_air_temp_c` / `throttle_pos_pct` / `coolant_temp_c` | float | — | ECU-hardware-lie signature → `T-COMV2-ECU-HW-1` — `intake_air_temp_c`/`throttle_pos_pct` *removed from COMLab (T-AUD-188)*; `coolant_temp_c` stays (SF-006) |
+C0153,wiki/02_lab_input_contract.md,107,2d6fbb4f99,NON_DOMAIN,| `control_module_voltage_v` | float | — | rail health pre-check → `T-COMV2-VPWR-GATE-1` |
+C0154,wiki/02_lab_input_contract.md,111,55d75b94ac,,±0–5 % within authority; ±5–15 % compensating; ±15–25 % typical rule threshold; >±25 %
+C0155,wiki/02_lab_input_contract.md,112,084a0823a8,,adaptation saturated (`ERR-EF-001`); `< −23 %` unmetered-fuel intrusion (`ERR-RM-005`).
+C0156,wiki/02_lab_input_contract.md,114,6e4298521c,NON_DOMAIN,## 2a. OBD analytic-field consumer bands — COMLab-local {#CONCEPT_OBD_CONSUMER_BANDS}
+C0157,wiki/02_lab_input_contract.md,122,5b095015b5,NON_DOMAIN,"> only as **provenance of record**, not a runtime dependency. (Added 2026-06-21.)"
+C0158,wiki/02_lab_input_contract.md,124,36563fc8c9,NON_DOMAIN,### MAF linearity ladder — `w_theo` + `sensor_error_delta` → `T-COMV2-MAF-LIN-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
+C0159,wiki/02_lab_input_contract.md,127,2ca4c2e1d2,,(`ΔSensor_error = |Sensor_2500 − W_theo_2500| − |Sensor_750 − W_theo_750|`).
+C0160,wiki/02_lab_input_contract.md,131,03605f612f,,| Linear / healthy | `< 3–4 %` | uniform offset; LTFT absorbs it — no flag |
+C0161,wiki/02_lab_input_contract.md,132,3010cc129c,,| Calibration drift / dirty | `5–12 %` | dirty-but-connected MAF → `ERR-LC-002` |
+C0162,wiki/02_lab_input_contract.md,133,4ce424d91e,,| Component fault | `> 12–15 %` | severe non-linearity → `P0101` (range/performance) |
+C0163,wiki/02_lab_input_contract.md,135,7c1f72d57a,,An **open-circuit MAF** reads *no* signal and sets **`P0102`** — it is the contrast this ladder
+C0164,wiki/02_lab_input_contract.md,136,0956d85445,NON_DOMAIN,keeps a dirty-but-connected MAF from being mis-routed into. *Provenance:* `obdlab/research/chunks/pids-protocol/05_maf-linearity-theoretical-airflow.md`.
+C0165,wiki/02_lab_input_contract.md,138,82891a1bec,NON_DOMAIN,### Control-module rail bands — `control_module_voltage_v` → `T-COMV2-VPWR-GATE-1`
+C0166,wiki/02_lab_input_contract.md,142,9a9673887e,,| Healthy | `~13.5–14.7 V` running | clean reference |
+C0167,wiki/02_lab_input_contract.md,143,7f16cb553a,,| **Low** | `< 12.0 V` (esp. `< 11.5 V` with unstable trim) | charging/ground fault — flag **before** sensor-fault routing |
+C0168,wiki/02_lab_input_contract.md,144,5602879088,,| **High** | `> 15.0 V` (system `> 15.5 V`) | over-charging; AC ripple corrupts references |
+C0169,wiki/02_lab_input_contract.md,146,65c13645a4,,"ΔVPWR (low→high-idle sweep, future two-point): `< −1.0 V` under revs ⇒ alternator/regulator diode"
+C0170,wiki/02_lab_input_contract.md,147,950fd9bcae,,"fault; `> +2.5 V` ⇒ over-charging (feeds the alternator-AC-ripple node, `EP-FA-05`, deferred)."
+C0171,wiki/02_lab_input_contract.md,148,139a6b2a7e,NON_DOMAIN,*Provenance:* `obdlab/research/chunks/ecu-diagnosis/09_control-module-voltage.md`.
+C0172,wiki/02_lab_input_contract.md,150,7a2754913f,NON_DOMAIN,### LTFT load-cell distribution — `ltft_cell_vector` → `T-COMV2-LTFT-CELL-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
+C0173,wiki/02_lab_input_contract.md,153,cde19ef214,,"(`> +5 %`, per §2 authority bands) discriminates cause:"
+C0174,wiki/02_lab_input_contract.md,155,d785a71748,NON_DOMAIN,| Distribution (COMLab v1) | Cause family |
+C0175,wiki/02_lab_input_contract.md,162,4155ee144c,NON_DOMAIN,"does not yet supply; it is **deferred**, not inferred. *Provenance:* `obdlab/research/chunks/fuel-trim/13_ltft-load-cell-matrix.md`."
+C0176,wiki/02_lab_input_contract.md,164,e81070794e,NON_DOMAIN,### Misfire localisation — `per_cylinder_misfire_counts` → `T-COMV2-MISFIRE-LOC-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
+C0177,wiki/02_lab_input_contract.md,171,e95ac4db46,,| Positive trim `> +15 %` + **one** cylinder's count escalating | `SINGLE_CYLINDER` — localised (coil / plug / leaking injector); not a fuelling mis-route |
+C0178,wiki/02_lab_input_contract.md,174,99aacd6ef3,,"Per-cylinder counts are portable on CAN (≈2008+); pre-CAN MID/TID are per-OEM, so an absent dict"
+C0179,wiki/02_lab_input_contract.md,175,e93668becd,NON_DOMAIN,is the legacy-inert case. *Provenance:* `obdlab/research/chunks/fuel-trim/17_per-cylinder-misfire-counts.md`.
+C0180,wiki/02_lab_input_contract.md,177,cf2b9eda30,NON_DOMAIN,### ECU-hardware digital-lie signature — `intake_air_temp_c` + `throttle_pos_pct` + `coolant_temp_c` → `T-COMV2-ECU-HW-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
+C0181,wiki/02_lab_input_contract.md,185,ccc3f91b6d,,| `intake_air_temp_c` | `≤ −40 °C` | sensor floor / open-circuit |
+C0182,wiki/02_lab_input_contract.md,186,15c720310b,,| `coolant_temp_c` | `≤ −40 °C` | sensor floor / open-circuit (both temps at floor at once is the coherent lie) |
+C0183,wiki/02_lab_input_contract.md,187,ffd4900197,,| `throttle_pos_pct` | `≥ 100 %` | rail (with no corresponding load) |
+C0184,wiki/02_lab_input_contract.md,188,36942a3c71,,"| `total_trim_correction_delta` | `\|Δ\| ≥ 25 %` | saturated (`ERR-EF-001`, §2 line70) |"
+C0185,wiki/02_lab_input_contract.md,189,e52129671d,,"| `per_bank_trim_delta` | `None` or `\|Δ\| ≤ ±5 %` | **bank-symmetric** — global, not bank-local (asymmetric is `T-COMV2-BANK-FUSE-1`) |"
+C0186,wiki/02_lab_input_contract.md,191,d2aa88e14b,,"All conditions together → internal-ECU / wiring fault → route to the **`ecu_fault`** family (`ERR-EF-001`,"
+C0187,wiki/02_lab_input_contract.md,192,7ebcc3e13f,,`06_fault_atlas_families.md §CONCEPT_FAM_ECU`; P06XX). The point is to stop the engine reading the railed
+C0188,wiki/02_lab_input_contract.md,193,511ef47ee0,,trim as a real lean/rich verdict. *Provenance:* OBD Mode-04 reset behaviour; proposals `EP-COM-04` /
+C0189,wiki/02_lab_input_contract.md,194,20512259c2,,`EP-OBD-IN-08` / `EP-OBD-IN-05` (`13_proposals_register.md` §B).
+C0190,wiki/02_lab_input_contract.md,196,44d192cbcf,,"> The **bank-asymmetry** (`per_bank_trim_delta`, ±5 % bound) and **symptom-prior cap** (`load_state`,"
+C0191,wiki/02_lab_input_contract.md,197,16ed1b78bd,,> 65 % trust) bands are already COMLab-local — §2 authority bands + `04_horizon_eras.md §CONCEPT_LEGACY`
+C0192,wiki/02_lab_input_contract.md,198,c6c13b8d5b,NON_DOMAIN,"> for the former, `10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR` + `config/symptom_prior.yaml`"
+C0193,wiki/02_lab_input_contract.md,201,3e6b32dada,NON_DOMAIN,## 3. DTCLab — `DTCLabPayload` {#CONCEPT_DTC_INPUT}
+C0194,wiki/02_lab_input_contract.md,203,8699f2f78f,,Hard fault codes + the freeze-frame / Mode `$06` historical context.
+C0195,wiki/02_lab_input_contract.md,208,29c96577bb,,| `confirmed_dtcs` / `pending_dtcs` / `permanent_dtcs` | list[str] | codes matching `^[BCPU][0-3][0-9]{3}$` |
+C0196,wiki/02_lab_input_contract.md,211,1816e03587,,| `mode_06_monitors` | dict | per-monitor PENDING_FAIL / CRITICAL_FAIL; non-start branch → `T-COMV2-NOSTART-1` |
+C0197,wiki/02_lab_input_contract.md,218,832418b92e,,"priority frame** (may belong to a higher-priority DTC — check Mode `$02` PID `$02`), 1996+ only."
+C0198,wiki/02_lab_input_contract.md,219,a8b28479ac,NON_DOMAIN,[v2: REWORK_PLAN §8.3; consumer `T-COMV2-NOSTART-1` + fusion intermittent-fault branch] **[PROPOSAL]**
+C0199,wiki/02_lab_input_contract.md,221,82ce56731c,,## 4. DNALab — `VehicleDNA` → 3 `LabDnaViews` {#CONCEPT_DNA_INPUT}
+C0200,wiki/02_lab_input_contract.md,224,ed721bc7b5,NON_DOMAIN,re-derives the horizon from the VIN. Full pruning mechanics: `COMWIKI-03`.
+C0201,wiki/02_lab_input_contract.md,228,82302b1775,,| `resolved_horizon` | Enum: HORIZON_LEGACY / ADAPTIVE / MODERN | Pass 1 era prune (`COMWIKI-04`) |
+C0202,wiki/02_lab_input_contract.md,229,852470574c,,| `cylinder_count` / `number_of_banks` | int | power-loss math; bank-2 trim validity |
+C0203,wiki/02_lab_input_contract.md,230,d4930442bc,NON_DOMAIN,| `induction_type` | Enum: NA / TURBO / SUPERCHARGED | turbo-specific rules; delta sign inversion (`COMWIKI-11`) |
+C0204,wiki/02_lab_input_contract.md,231,7c76aeebdf,,"| `fuel_delivery_type` | Enum: GDI / PORT_INJECTION / CARBURETOR | gates GDI-only faults (`ERR-RM-005`, `ERR-MF-007`) |"
+C0205,wiki/02_lab_input_contract.md,232,5e91a0a847,NON_DOMAIN,| `air_metering_strategy` | Enum: MAF_ONLY / MAP_ONLY_SPEED_DENSITY / DUAL_MAF_MAP | polymorphic VE; **speed-density nulls ΔTrim** (`COMWIKI-11`) |
+C0206,wiki/02_lab_input_contract.md,234,1536751fe9,,| `egr_equipped` / `secondary_air_equipped` / `downstream_o2_present` | bool | gate `ERR-LC-005` / `ERR-LC-007` / `ERR-SF-006` + cat-eff calc |
+C0207,wiki/02_lab_input_contract.md,235,3f43c65114,,| `upstream_o2_type` | Enum (5 values) | polymorphic λ normalisation |
+C0208,wiki/02_lab_input_contract.md,237,d74e6e8f8f,,| `stress_idle_rpm_target` | int 2800–5000 | distinguishes STABILISED_IDLE from STRESS_IDLE; the elevated delta point |
+C0209,wiki/02_lab_input_contract.md,240,df8a163d06,NON_DOMAIN,## 5. SymptomDNA (top-level) {#CONCEPT_SYMPTOM_INPUT}
+C0210,wiki/02_lab_input_contract.md,243,cb6f9da04e,NON_DOMAIN,bounded symptom prior (`COMWIKI-10`).
+C0211,wiki/02_lab_input_contract.md,247,59f288e868,,| `tier_1_primary_symptom` / `tier_2_subfield_filter` | picker enums | symptom-prior routing keys (`COMLab-A` proposal mappings) |
+C0212,wiki/02_lab_input_contract.md,249,94446c014c,NON_DOMAIN,| `engine_state` | running / cranking / will_not_start | lab-suppression flags (`COMWIKI-07`) |
+C0213,wiki/02_lab_input_contract.md,250,0c6a17208e,NON_DOMAIN,| `environmental_conditions.load_state` | (DNA `T-DNA-2`) | symptom-prior context modifier; → `T-COMV2-CTXMOD-1` |
+C0214,wiki/02_lab_input_contract.md,252,422d735b68,NON_DOMAIN,## 6. Provenance flags — make synthetic/imputed values observable {#CONCEPT_PROVENANCE}
+C0215,wiki/02_lab_input_contract.md,254,e208acc45a,NON_DOMAIN,"**[PROPOSAL — v2, pack C]** Every non-observed input field carries a companion provenance flag"
+C0216,wiki/02_lab_input_contract.md,256,831f580f12,NON_DOMAIN,The rework's binding-constraint finding (`COMWIKI-12`) is that the corpus is partly synthetic
+C0217,wiki/02_lab_input_contract.md,257,3e1c8fc7f8,,"and contains ambiguous sentinels (±127, 999) that must **never** be collapsed into a numeric"
+C0218,wiki/02_lab_input_contract.md,264,adf8e23a53,NON_DOMAIN,"- *Status:* proposal — ships with its consumer in the same change (Gate-Data, `COMWIKI-12`)."
+C0219,wiki/02_lab_input_contract.md,271,3e56e85ec9,NON_DOMAIN,**reading_high / high_idle_\*** ENABLE **TEST_TWO_POINT (COMWIKI-11)**
+C0220,wiki/02_lab_input_contract.md,272,42dc37b826,NON_DOMAIN,**CONCEPT_PROVENANCE** ENABLES **GATE_DATA (COMWIKI-12)** · **[PROPOSAL]**
+C0221,wiki/02_lab_input_contract.md,284,49b2f891c1,,- **CONCEPT_DTC_INPUT** — Hard fault codes and Mode $06/freeze frame historical context. Consumer: `comlab/schemas/ingestion.py (DTCLabPayload)`.
 C0222,wiki/03_vehicle_dna_pruning.md,2,f05fdb31be,NON_DOMAIN,chunk_id: COMWIKI-03
 C0223,wiki/03_vehicle_dna_pruning.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0224,wiki/03_vehicle_dna_pruning.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
@@ -231,41 +231,40 @@ C0229,wiki/03_vehicle_dna_pruning.md,20,2e183065c8,NON_DOMAIN,- COMWIKI-07
 C0230,wiki/03_vehicle_dna_pruning.md,22,7d4a215688,NON_DOMAIN,- COMLab_HLD.md §6
 C0231,wiki/03_vehicle_dna_pruning.md,24,c3102ec8b0,NON_DOMAIN,- SEMANTIC_CONTRACT.md §3/§6
 C0232,wiki/03_vehicle_dna_pruning.md,25,884bb16e6a,NON_DOMAIN,- COMLab_LLD.md §6
-C0233,wiki/03_vehicle_dna_pruning.md,35,0712f6ace5,,"evidence (fault_atlas_router.py:1312, ecu_fault family)'"
-C0234,wiki/03_vehicle_dna_pruning.md,38,d2201bbdcc,,fatal gate (ERR-ABORT-004)'
-C0235,wiki/03_vehicle_dna_pruning.md,41,65ff7f7f33,,- labs/comlab/tests/unit/test_t_aud_4q_no_projector.py
-C0236,wiki/03_vehicle_dna_pruning.md,46,ce73caa68d,NON_DOMAIN,source: labs/comlab/wiki/03_vehicle_dna_pruning.md
-C0237,wiki/03_vehicle_dna_pruning.md,53,70a1578225,NON_DOMAIN,"never modifies it and never re-derives the horizon from the VIN string** (forbidden, HLD §3)."
-C0238,wiki/03_vehicle_dna_pruning.md,57,dbd4d3b7e2,,"At Stage-A step 6, COMLab projects the full `VehicleDNA` into three slim, read-only views — each"
-C0239,wiki/03_vehicle_dna_pruning.md,63,e521c7ee08,,├─► GasLabDnaView   (15 fields) → fuel-chemistry context
-C0240,wiki/03_vehicle_dna_pruning.md,64,2893d3397d,,├─► ObdLabDnaView   (10 fields) → trim & sensor context
-C0241,wiki/03_vehicle_dna_pruning.md,65,e64e4643fb,,└─► DtcLabDnaView   (11 fields) → routing & code context
-C0242,wiki/03_vehicle_dna_pruning.md,69,aebc16c109,NON_DOMAIN,"induction, upstream O₂ type, secondary-air, catalyst, EGR, target λ (v1.1.2), CO idle limits,"
-C0243,wiki/03_vehicle_dna_pruning.md,79,bfbc378dee,,pruned in Stage-B Pass 2 **before** any operator scoring. This is pure candidate elimination —
-C0244,wiki/03_vehicle_dna_pruning.md,84,8926152e46,,"└─ enables  ERR-RM-005 (HPFP seal leak), ERR-MF-007 (GDI intake carbon)"
-C0245,wiki/03_vehicle_dna_pruning.md,85,e5dc682a86,,└─ disables ERR-RM-007 (FPR diaphragm — vacuum-referenced FPR is port-injection only)
-C0246,wiki/03_vehicle_dna_pruning.md,86,3d9685e93b,,emissions.egr_equipped = true            └─ enables ERR-LC-005 (EGR stuck open)
-C0247,wiki/03_vehicle_dna_pruning.md,87,8ba2e051bd,,emissions.secondary_air_equipped = true  └─ enables ERR-LC-007 (SAI stuck on)
-C0248,wiki/03_vehicle_dna_pruning.md,88,1f1cc3df52,,emissions.downstream_o2_present = true   └─ enables ERR-SF-006 + Stage-D cat-efficiency calc
-C0249,wiki/03_vehicle_dna_pruning.md,89,7b6bb1416a,,"air_metering.has_maf_sensor = true       └─ enables ERR-LC-001, ERR-LC-002, ERR-SF-003"
-C0250,wiki/03_vehicle_dna_pruning.md,90,d3590e1414,,air_metering.has_map_sensor = true       └─ enables ERR-SF-004
-C0251,wiki/03_vehicle_dna_pruning.md,91,f2786d9a10,NON_DOMAIN,induction_type = TURBO/SUPERCHARGED      └─ boost-specific rules + Δ sign inversion (COMWIKI-11)
-C0252,wiki/03_vehicle_dna_pruning.md,98,8b5fd91b1f,NON_DOMAIN,(`COMWIKI-11` `RULE_DELTA_GATE`).
-C0253,wiki/03_vehicle_dna_pruning.md,104,93ea816d1e,,"| `DUAL_MAF_MAP_CROSSCHECK` | both, cross-checked | MAF↔MAP discrepancy is itself diagnostic; **only here is a VE fault independent evidence** (`T-COMV2-VE-GATE-1`, audit Q5) |"
-C0254,wiki/03_vehicle_dna_pruning.md,106,eb26b261df,NON_DOMAIN,## Polymorphic O₂ normalisation {#CONCEPT_O2_POLYMORPH}
-C0255,wiki/03_vehicle_dna_pruning.md,108,c08ad277ab,,`upstream_o2_type` selects the `normalized_obd_lambda` path used by perception-vs-truth rules:
-C0256,wiki/03_vehicle_dna_pruning.md,110,92758efa08,,| upstream_o2_type | normalisation | era |
-C0257,wiki/03_vehicle_dna_pruning.md,113,b1e41574b9,,| `WIDEBAND_AFR` | λ = AFR / 14.71 | MODERN |
-C0258,wiki/03_vehicle_dna_pruning.md,115,c178a86c3b,NON_DOMAIN,| `WIDEBAND_NB_SIM` | switching-pattern decode (T-FX-4) | some MODERN ECUs |
-C0259,wiki/03_vehicle_dna_pruning.md,119,28e5a425a2,,`lambda_chem` (ground truth). When they diverge beyond the era `lambda_tolerance` (0.10 LEGACY /
-C0260,wiki/03_vehicle_dna_pruning.md,120,ee7aa19cde,,"0.05 ADAPTIVE / 0.02 MODERN — `eras_sensitivity_masks.yaml`, `COMWIKI-04`), a sensor fault or"
-C0261,wiki/03_vehicle_dna_pruning.md,122,5f229acd1a,NON_DOMAIN,"this divergence into fusion **as a contradiction feature**, not a hard override (`COMWIKI-08`)."
-C0262,wiki/03_vehicle_dna_pruning.md,130,387ec21cdb,,| `NONE` | Stage-A abort (`ERR-ABORT-004`); no verdict |
-C0263,wiki/03_vehicle_dna_pruning.md,138,705fa03423,NON_DOMAIN,**RULE_HW_PRUNE** RUNS_BEFORE **RULE_SCORING (COMWIKI-07)**
-C0264,wiki/03_vehicle_dna_pruning.md,139,3eab44e3ff,NON_DOMAIN,**air_metering_strategy** SELECTS **CONCEPT_VE_POLYMORPH** AND GATES **RULE_DELTA_GATE (COMWIKI-11)**
-C0265,wiki/03_vehicle_dna_pruning.md,140,3da35d4166,,**upstream_o2_type** SELECTS **CONCEPT_O2_POLYMORPH**
-C0266,wiki/03_vehicle_dna_pruning.md,146,755dcf31b2,,- **RULE_HW_PRUNE** — Candidate fault elimination based on hardware-flag mismatch in DNA. Consumer: `comlab/core/ecu_hardware_checker.py (Stage B Pass 2)`.
-C0267,wiki/03_vehicle_dna_pruning.md,148,4e52befaa1,,- **CONCEPT_O2_POLYMORPH** — Upstream O₂ sensor normalization chosen by O₂ sensor type. Consumer: `comlab/core/ecu_hardware_checker.py`.
+C0234,wiki/03_vehicle_dna_pruning.md,35,d2201bbdcc,,fatal gate (ERR-ABORT-004)'
+C0235,wiki/03_vehicle_dna_pruning.md,37,65ff7f7f33,,- labs/comlab/tests/unit/test_t_aud_4q_no_projector.py
+C0236,wiki/03_vehicle_dna_pruning.md,42,ce73caa68d,NON_DOMAIN,source: labs/comlab/wiki/03_vehicle_dna_pruning.md
+C0237,wiki/03_vehicle_dna_pruning.md,49,70a1578225,NON_DOMAIN,"never modifies it and never re-derives the horizon from the VIN string** (forbidden, HLD §3)."
+C0238,wiki/03_vehicle_dna_pruning.md,53,dbd4d3b7e2,,"At Stage-A step 6, COMLab projects the full `VehicleDNA` into three slim, read-only views — each"
+C0239,wiki/03_vehicle_dna_pruning.md,59,e521c7ee08,,├─► GasLabDnaView   (15 fields) → fuel-chemistry context
+C0240,wiki/03_vehicle_dna_pruning.md,60,2893d3397d,,├─► ObdLabDnaView   (10 fields) → trim & sensor context
+C0241,wiki/03_vehicle_dna_pruning.md,61,e64e4643fb,,└─► DtcLabDnaView   (11 fields) → routing & code context
+C0242,wiki/03_vehicle_dna_pruning.md,65,aebc16c109,NON_DOMAIN,"induction, upstream O₂ type, secondary-air, catalyst, EGR, target λ (v1.1.2), CO idle limits,"
+C0243,wiki/03_vehicle_dna_pruning.md,75,bfbc378dee,,pruned in Stage-B Pass 2 **before** any operator scoring. This is pure candidate elimination —
+C0244,wiki/03_vehicle_dna_pruning.md,80,8926152e46,,"└─ enables  ERR-RM-005 (HPFP seal leak), ERR-MF-007 (GDI intake carbon)"
+C0245,wiki/03_vehicle_dna_pruning.md,81,e5dc682a86,,└─ disables ERR-RM-007 (FPR diaphragm — vacuum-referenced FPR is port-injection only)
+C0246,wiki/03_vehicle_dna_pruning.md,82,3d9685e93b,,emissions.egr_equipped = true            └─ enables ERR-LC-005 (EGR stuck open)
+C0247,wiki/03_vehicle_dna_pruning.md,83,8ba2e051bd,,emissions.secondary_air_equipped = true  └─ enables ERR-LC-007 (SAI stuck on)
+C0248,wiki/03_vehicle_dna_pruning.md,84,1f1cc3df52,,emissions.downstream_o2_present = true   └─ enables ERR-SF-006 + Stage-D cat-efficiency calc
+C0249,wiki/03_vehicle_dna_pruning.md,85,7b6bb1416a,,"air_metering.has_maf_sensor = true       └─ enables ERR-LC-001, ERR-LC-002, ERR-SF-003"
+C0250,wiki/03_vehicle_dna_pruning.md,86,d3590e1414,,air_metering.has_map_sensor = true       └─ enables ERR-SF-004
+C0251,wiki/03_vehicle_dna_pruning.md,87,f2786d9a10,NON_DOMAIN,induction_type = TURBO/SUPERCHARGED      └─ boost-specific rules + Δ sign inversion (COMWIKI-11)
+C0252,wiki/03_vehicle_dna_pruning.md,94,e6194b6d9d,NON_DOMAIN,(`COMWIKI-11` `RULE_DELTA_GATE`). COMLab no longer reads `ve_pct` (removed in T-AUD-186); the delta module
+C0253,wiki/03_vehicle_dna_pruning.md,101,93ea816d1e,,"| `DUAL_MAF_MAP_CROSSCHECK` | both, cross-checked | MAF↔MAP discrepancy is itself diagnostic; **only here is a VE fault independent evidence** (`T-COMV2-VE-GATE-1`, audit Q5) |"
+C0254,wiki/03_vehicle_dna_pruning.md,103,eb26b261df,NON_DOMAIN,## Polymorphic O₂ normalisation {#CONCEPT_O2_POLYMORPH}
+C0255,wiki/03_vehicle_dna_pruning.md,105,c08ad277ab,,`upstream_o2_type` selects the `normalized_obd_lambda` path used by perception-vs-truth rules:
+C0256,wiki/03_vehicle_dna_pruning.md,107,92758efa08,,| upstream_o2_type | normalisation | era |
+C0257,wiki/03_vehicle_dna_pruning.md,110,b1e41574b9,,| `WIDEBAND_AFR` | λ = AFR / 14.71 | MODERN |
+C0258,wiki/03_vehicle_dna_pruning.md,112,c178a86c3b,NON_DOMAIN,| `WIDEBAND_NB_SIM` | switching-pattern decode (T-FX-4) | some MODERN ECUs |
+C0259,wiki/03_vehicle_dna_pruning.md,116,28e5a425a2,,`lambda_chem` (ground truth). When they diverge beyond the era `lambda_tolerance` (0.10 LEGACY /
+C0260,wiki/03_vehicle_dna_pruning.md,117,ee7aa19cde,,"0.05 ADAPTIVE / 0.02 MODERN — `eras_sensitivity_masks.yaml`, `COMWIKI-04`), a sensor fault or"
+C0261,wiki/03_vehicle_dna_pruning.md,119,5f229acd1a,NON_DOMAIN,"this divergence into fusion **as a contradiction feature**, not a hard override (`COMWIKI-08`)."
+C0262,wiki/03_vehicle_dna_pruning.md,127,387ec21cdb,,| `NONE` | Stage-A abort (`ERR-ABORT-004`); no verdict |
+C0263,wiki/03_vehicle_dna_pruning.md,135,705fa03423,NON_DOMAIN,**RULE_HW_PRUNE** RUNS_BEFORE **RULE_SCORING (COMWIKI-07)**
+C0264,wiki/03_vehicle_dna_pruning.md,136,3eab44e3ff,NON_DOMAIN,**air_metering_strategy** SELECTS **CONCEPT_VE_POLYMORPH** AND GATES **RULE_DELTA_GATE (COMWIKI-11)**
+C0265,wiki/03_vehicle_dna_pruning.md,137,3da35d4166,,**upstream_o2_type** SELECTS **CONCEPT_O2_POLYMORPH**
+C0266,wiki/03_vehicle_dna_pruning.md,143,8cbd74ce08,,- **RULE_HW_PRUNE** — Candidate fault elimination based on hardware-flag mismatch in DNA. Consumer: none since T-AUD-188 (the ECU-hardware checker is deleted).
+C0267,wiki/03_vehicle_dna_pruning.md,145,9d07cb2954,,- **CONCEPT_O2_POLYMORPH** — Upstream O₂ sensor normalization chosen by O₂ sensor type. Consumer: none since T-AUD-188 (the ECU-hardware checker is deleted).
 C0268,wiki/04_horizon_eras.md,2,364306df0d,NON_DOMAIN,chunk_id: COMWIKI-04
 C0269,wiki/04_horizon_eras.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0270,wiki/04_horizon_eras.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
@@ -312,94 +311,93 @@ C0310,wiki/04_horizon_eras.md,124,05a2f751f6,,- **CONCEPT_LEGACY** — Pre-catal
 C0311,wiki/04_horizon_eras.md,125,78e90d142d,,- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
 C0312,wiki/04_horizon_eras.md,126,60bbd5b303,,- **CONCEPT_MODERN** — Euro 5–6 vehicle profile with wideband feedback and GDI. Consumer: `comlab/core/horizon_context_injector.py`.
 C0313,wiki/05_fault_taxonomy.md,2,852a6c6571,NON_DOMAIN,chunk_id: COMWIKI-05
-C0314,wiki/05_fault_taxonomy.md,3,400db5f3d8,,"title: Fault Taxonomy — 30 nodes, 12 families"
+C0314,wiki/05_fault_taxonomy.md,3,db7b3d4ec8,,title: Fault Taxonomy — 16 v2 families (v1 30-node table retired)
 C0315,wiki/05_fault_taxonomy.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0316,wiki/05_fault_taxonomy.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
 C0317,wiki/05_fault_taxonomy.md,16,0fb408d677,,"fault_nodes: 30 (ERR-RM-001..007, ERR-LC-001..007, ERR-MF-001..007, ERR-SF-001..006,"
-C0318,wiki/05_fault_taxonomy.md,17,20d84b6c30,,"ERR-EF-001..002, OPTIMAL_HEALTH) — per-node detail authoritative in the frozen comlab/config/kg/*.json;"
+C0318,wiki/05_fault_taxonomy.md,17,c6552eec52,,"ERR-EF-001..002, OPTIMAL_HEALTH) — per-node detail was in the v1 comlab/config/kg/*.json (deleted in T-AUD-173, ADR-0012);"
 C0319,wiki/05_fault_taxonomy.md,20,54347444cc,NON_DOMAIN,- COMWIKI-02
 C0320,wiki/05_fault_taxonomy.md,21,ce63e8718e,NON_DOMAIN,- COMWIKI-04
 C0321,wiki/05_fault_taxonomy.md,22,a1bcb53e46,NON_DOMAIN,- COMWIKI-06
 C0322,wiki/05_fault_taxonomy.md,23,2e183065c8,NON_DOMAIN,- COMWIKI-07
 C0323,wiki/05_fault_taxonomy.md,25,b5334d5f3a,NON_DOMAIN,- COMLab_HLD.md §5
 C0324,wiki/05_fault_taxonomy.md,26,96b67d82a3,NON_DOMAIN,- COMLab_LLD.md §8
-C0325,wiki/05_fault_taxonomy.md,43,2b8c2e0719,,- labs/comlab/tests/e2e/test_kg_registry_consistency.py
-C0326,wiki/05_fault_taxonomy.md,48,2f707d50f3,NON_DOMAIN,source: labs/comlab/wiki/05_fault_taxonomy.md
-C0327,wiki/05_fault_taxonomy.md,51,a606069726,,"# Fault Taxonomy — 30 nodes, 12 families"
-C0328,wiki/05_fault_taxonomy.md,56,b128530595,NON_DOMAIN,`comlab/config/kg/*.json`. The per-node prose that lived in the v1 `ERR-*.md` docs is archived
-C0329,wiki/05_fault_taxonomy.md,57,dd7f429a98,,(`ARCHIVE/2026-06-20_comlab_wiki_v1/`); cite a node as `COMWIKI-05 §FAULT_<id>`.
-C0330,wiki/05_fault_taxonomy.md,59,ad9227635c,,"**12 families:** 6 enumerated below with rows (`rich_mixture`, `lean_condition`, `misfire`,"
-C0331,wiki/05_fault_taxonomy.md,60,eef9c34bc5,,"`sensor_fault`, `ecu_fault`, `no_fault`) + 6 defined in the registry / frozen KG and described in"
-C0332,wiki/05_fault_taxonomy.md,61,379b8f7d0c,NON_DOMAIN,"`COMWIKI-06` (`catalyst_failure`, `exhaust_leak`, `ignition_fault`, `mechanical_wear`,"
-C0333,wiki/05_fault_taxonomy.md,68,423f58fa70,,"| ERR-RM-001 | worn_valve_stem_seals | rich_mixture | ALL | IGNITION_MISFIRE / POA_SIGNATURE | negative (LT) | P030X, P0420 |"
-C0334,wiki/05_fault_taxonomy.md,69,47d8c5e6da,,| ERR-RM-002 | worn_piston_rings | rich_mixture | ALL | POA_SIGNATURE | negative | P030X |
-C0335,wiki/05_fault_taxonomy.md,70,4a8252be4a,,"| ERR-RM-003 | leaking_fuel_injector | rich_mixture | ALL | RICH_MIXTURE | strongly negative | P0172, P0175 |"
-C0336,wiki/05_fault_taxonomy.md,71,d35842234c,,"| ERR-RM-004 | evap_purge_valve_stuck_open | rich_mixture | ADAPTIVE/MODERN | RICH_MIXTURE | strongly negative | P0441, P0172 |"
-C0337,wiki/05_fault_taxonomy.md,72,3a32563cd4,,"| ERR-RM-005 | gdi_hpfp_internal_seal_leak | rich_mixture | MODERN | GDI_HPFP_INTERNAL_SEAL_LEAK | ≤ −23 % | P0172, P2196 |"
-C0338,wiki/05_fault_taxonomy.md,73,80c27ac693,,| ERR-RM-006 | coolant_temp_sensor_bias_cold | rich_mixture | ALL | RICH_MIXTURE | negative | P0116–P0118 |
-C0339,wiki/05_fault_taxonomy.md,74,9ec388f0a7,,| ERR-RM-007 | fpr_diaphragm_rupture | rich_mixture | LEGACY/ADAPTIVE | RICH_MIXTURE | negative | P0172 |
-C0340,wiki/05_fault_taxonomy.md,75,e3606abdf3,,"| ERR-LC-001 | vacuum_leak_post_maf | lean_condition | ALL | LEAN_MIXTURE | positive | P0171, P0174 |"
-C0341,wiki/05_fault_taxonomy.md,76,9cddbcd586,,| ERR-LC-002 | maf_sensor_contaminated | lean_condition | ADAPTIVE/MODERN | LEAN_MIXTURE | positive | P0100–P0103 |
-C0342,wiki/05_fault_taxonomy.md,77,b042fc49d1,,"| ERR-LC-003 | fuel_pump_low_pressure | lean_condition | ALL | LEAN_MIXTURE (stress) | positive at stress | P0087, P0171 |"
-C0343,wiki/05_fault_taxonomy.md,78,a8156b101c,,| ERR-LC-004 | clogged_fuel_injector | lean_condition | ALL | LEAN_MIXTURE / LEAN_MISFIRE | positive (bank) | P0171 / P030X |
-C0344,wiki/05_fault_taxonomy.md,79,35f0e2a0e3,,"| ERR-LC-005 | egr_stuck_open | lean_condition | LEGACY | INCOMPLETE_OXIDATION | positive (compensate) | P0401, P0402 |"
-C0345,wiki/05_fault_taxonomy.md,80,7034bbc3f8,,| ERR-LC-006 | exhaust_leak_pre_upstream_o2 | lean_condition | ALL | EXHAUST_AIR_LEAK | positive | P0130–P0131 |
-C0346,wiki/05_fault_taxonomy.md,81,56863ae5ff,,| ERR-LC-007 | secondary_air_injection_stuck_on | lean_condition | ADAPTIVE/MODERN | LEAN_MIXTURE / EXHAUST_AIR_LEAK | positive | P0410 |
-C0347,wiki/05_fault_taxonomy.md,82,3b0066dbc0,,"| ERR-MF-001 | coil_on_plug_insulation_arc | misfire | ADAPTIVE/MODERN | IGNITION_MISFIRE | variable (+) | P0300, P030X |"
-C0348,wiki/05_fault_taxonomy.md,83,b5ad6b3620,,"| ERR-MF-002 | spark_plug_carbon_fouled | misfire | ALL | IGNITION_MISFIRE | variable | P0300, P030X |"
-C0349,wiki/05_fault_taxonomy.md,84,92f24e807e,,| ERR-MF-003 | spark_plug_gap_erosion | misfire | ALL | LEAN_MISFIRE | slightly + | P0300 intermittent |
-C0350,wiki/05_fault_taxonomy.md,85,f149cbffc8,,| ERR-MF-004 | ignition_coil_primary_winding_failure | misfire | ALL | IGNITION_MISFIRE | positive | P030X specific |
-C0351,wiki/05_fault_taxonomy.md,86,903319d34a,,"| ERR-MF-005 | dead_injector_cylinder_misfire | misfire | ALL | LEAN_MISFIRE | positive (lean bank) | P0201–P0208, P030X |"
-C0352,wiki/05_fault_taxonomy.md,87,aada57944c,,| ERR-MF-006 | low_compression_mechanical_misfire | misfire | ALL | IGNITION_MISFIRE / POA_SIGNATURE | variable | P030X |
-C0353,wiki/05_fault_taxonomy.md,88,995cc30267,,"| ERR-MF-007 | gdi_intake_valve_carbon_buildup | misfire | ADAPTIVE/MODERN | LEAN_MISFIRE | slightly + | P0300, P0171 |"
-C0354,wiki/05_fault_taxonomy.md,89,c1c3da273c,,"| ERR-SF-001 | upstream_o2_sensor_lazy_response | sensor_fault | ALL | (perception lag — gas reads true) | oscillating | P0133, P0153 |"
-C0355,wiki/05_fault_taxonomy.md,90,5f4b9cd46e,,"| ERR-SF-002 | upstream_o2_sensor_fixed_voltage | sensor_fault | ALL | (perception stuck — gas reads true) | pegged | P0130–P0132, P0136 |"
-C0356,wiki/05_fault_taxonomy.md,91,c8ccef1b33,,| ERR-SF-003 | maf_sensor_under_reading | sensor_fault | ADAPTIVE/MODERN | LEAN_MIXTURE | positive | P0100–P0103 |
-C0357,wiki/05_fault_taxonomy.md,92,4c912289f3,,| ERR-SF-004 | map_sensor_calibration_drift | sensor_fault | ALL | LEAN or RICH | + or − | P0105–P0108 |
-C0358,wiki/05_fault_taxonomy.md,93,040ad576b7,,| ERR-SF-005 | coolant_temp_sensor_stuck_cold | sensor_fault | ALL | RICH_MIXTURE | negative | P0116–P0118 |
-C0359,wiki/05_fault_taxonomy.md,94,60ec6c7491,,"| ERR-SF-006 | downstream_o2_sensor_contaminated | sensor_fault | ADAPTIVE/MODERN | (apparent cat failure) | normal | P0420, P0430 |"
-C0360,wiki/05_fault_taxonomy.md,95,f89229408f,,| ERR-EF-001 | fuel_trim_adaptation_saturated | ecu_fault | ALL | LEAN or RICH | at ±25 % limit | P0171/2/4/5 |
-C0361,wiki/05_fault_taxonomy.md,96,acc2ff31e5,,"| ERR-EF-002 | closed_loop_fuel_control_disabled | ecu_fault | ALL | (open-loop fixed enrichment) | not tracking | P0140, OL flag |"
-C0362,wiki/05_fault_taxonomy.md,97,9cdef0a55a,,| OPTIMAL_HEALTH | optimal_health | no_fault | ALL | NORMAL_OPERATION | within ±5 % | none |
-C0363,wiki/05_fault_taxonomy.md,99,7dbd85f3b0,NON_DOMAIN,> Registry note: `global_fault_registry.json` also retains three legacy v0.1 IDs
-C0364,wiki/05_fault_taxonomy.md,100,c721f6789e,,"> (`ERR-E1-M032`→`ERR-LC-005`, `ERR-E2-I104`→`ERR-MF-001`, `ERR-E3-F501`→`ERR-RM-005`). The"
-C0365,wiki/05_fault_taxonomy.md,101,93d5093456,,"> registry-consolidation task (`OPEN_LEVERS F1`, `COMWIKI-12`) folds the two split registries and"
-C0366,wiki/05_fault_taxonomy.md,102,e2825044c7,,> remaps these rows — a known **+4 cases → 52.7 %** earned gain.
-C0367,wiki/05_fault_taxonomy.md,106,1cce4e78a1,,`chemical_state` is the primary routing signal. The full `ChemicalSignature` enum is **34-value**
-C0368,wiki/05_fault_taxonomy.md,107,a0c3143b7b,NON_DOMAIN,(GAS_VOCABULARY §21); the values consumed by the taxonomy:
-C0369,wiki/05_fault_taxonomy.md,109,c62d2c0fd0,,"- **NORMAL_OPERATION** — λ 0.97–1.03, HC ≤ 50 ppm, CO ≤ 0.5 %, CO₂ ≥ 14.5 %"
-C0370,wiki/05_fault_taxonomy.md,110,581b87d667,,"- **RICH_MIXTURE** — λ < 0.97, CO > 1.5 %, HC elevated"
-C0371,wiki/05_fault_taxonomy.md,111,60ad1b01fb,,"- **LEAN_MIXTURE** — λ > 1.03, O₂ > 1.5 %, CO ≈ 0"
-C0372,wiki/05_fault_taxonomy.md,112,6f697559c1,,"- **IGNITION_MISFIRE** — HC > 300 ppm with λ ≈ 1.0, CO₂ depressed, O₂ elevated"
-C0373,wiki/05_fault_taxonomy.md,113,43fca989fb,,"- **LEAN_MISFIRE** — HC elevated, O₂ elevated, λ > 1.03"
-C0374,wiki/05_fault_taxonomy.md,114,9c70d15c72,,"- **POA_SIGNATURE** — HC very high (> 800 ppm), oil-burn, λ variable"
-C0375,wiki/05_fault_taxonomy.md,115,a6845098b0,,"- **EXHAUST_AIR_LEAK** — O₂ ≈ 20 %, λ > 1.30, CO₂ normal (false lean — dilution, not true lean)"
-C0376,wiki/05_fault_taxonomy.md,116,a2d6e5e93e,,"- **GDI_HPFP_INTERNAL_SEAL_LEAK** — CO very high (> 5 %), HC very high, λ ≪ 0.95"
-C0377,wiki/05_fault_taxonomy.md,124,e6ac0a090b,,"| RICH_MIXTURE | ERR-RM-003/004/006/007, ERR-SF-005 |"
-C0378,wiki/05_fault_taxonomy.md,125,96c9f27a0e,,"| LEAN_MIXTURE | ERR-LC-001/002/003/004/007, ERR-SF-003/004, ERR-EF-001 |"
-C0379,wiki/05_fault_taxonomy.md,126,3eaaca0b3c,,"| IGNITION_MISFIRE | ERR-RM-001, ERR-MF-001/002/004/006 |"
-C0380,wiki/05_fault_taxonomy.md,127,cb151797f2,,"| LEAN_MISFIRE | ERR-LC-004, ERR-MF-003/005/007 |"
-C0381,wiki/05_fault_taxonomy.md,128,efb0fef45f,,"| POA_SIGNATURE | ERR-RM-001/002, ERR-MF-006 |"
-C0382,wiki/05_fault_taxonomy.md,129,7c62800e05,,| GDI_HPFP_INTERNAL_SEAL_LEAK | ERR-RM-005 |
-C0383,wiki/05_fault_taxonomy.md,130,f9565e1bbc,,| EXHAUST_AIR_LEAK | ERR-LC-006/007 |
-C0384,wiki/05_fault_taxonomy.md,131,3073126bb3,,"| EGR_DILUTION / INCOMPLETE_OXIDATION | ERR-LC-005, ERR-MF-003/005/007 |"
-C0385,wiki/05_fault_taxonomy.md,134,d0cd9c2ba4,,`LEAN_MIXTURE` → 8 nodes). Single-snapshot chemistry cannot separate them — that is exactly the
-C0386,wiki/05_fault_taxonomy.md,135,f3bf614dd2,NON_DOMAIN,"collision set the two-point delta attacks (`COMWIKI-06`, `COMWIKI-11`)."
-C0387,wiki/05_fault_taxonomy.md,139,8410e428e9,,"`total_trim_correction_delta` (OBD-derived, replaces raw `shrtft1 + longft1`). **Positive** = ECU"
-C0388,wiki/05_fault_taxonomy.md,142,0c895d2212,,- ±0–5 % — within closed-loop authority; no fault implied
-C0389,wiki/05_fault_taxonomy.md,143,b572b5891b,,- ±5–15 % — actively compensating; borderline
-C0390,wiki/05_fault_taxonomy.md,144,2b8bd02532,,- ±15–25 % — strong fault signal; registry threshold for most rules
-C0391,wiki/05_fault_taxonomy.md,145,511ff27818,,- > ±25 % — adaptation saturated; `ERR-EF-001`
-C0392,wiki/05_fault_taxonomy.md,151,9340fde3bc,NON_DOMAIN,**one gas state → many faults** MOTIVATES **TEST_TWO_POINT (COMWIKI-11)**
-C0393,wiki/05_fault_taxonomy.md,153,65cf86c7dc,,**legacy v0.1 IDs** REMAPPED_BY **OPEN_LEVERS F1 (COMWIKI-12)**
-C0394,wiki/05_fault_taxonomy.md,154,c72c251e9f,,**ERR-RM-001** ROUTED-BY **rich_mixture**
-C0395,wiki/05_fault_taxonomy.md,155,ba3c33ae90,,**ERR-LC-001** ROUTED-BY **lean_condition**
-C0396,wiki/05_fault_taxonomy.md,156,f8dfb6b111,,**ERR-MF-001** ROUTED-BY **misfire**
-C0397,wiki/05_fault_taxonomy.md,157,7c455ff63d,,**ERR-SF-001** ROUTED-BY **sensor_fault**
+C0326,wiki/05_fault_taxonomy.md,45,2f707d50f3,NON_DOMAIN,source: labs/comlab/wiki/05_fault_taxonomy.md
+C0327,wiki/05_fault_taxonomy.md,48,d6e63a4ac2,,# Fault Taxonomy — 16 v2 families (v1 30-node table retired)
+C0328,wiki/05_fault_taxonomy.md,53,dbc03a9059,NON_DOMAIN,`registry/rules/*.json` use other ids (for example `RM-004`); no v1 id appears there. The per-node prose that lived in the v1 `ERR-*.md` docs is archived
+C0329,wiki/05_fault_taxonomy.md,54,dd7f429a98,,(`ARCHIVE/2026-06-20_comlab_wiki_v1/`); cite a node as `COMWIKI-05 §FAULT_<id>`.
+C0330,wiki/05_fault_taxonomy.md,56,b00a3b37d6,,**16 v2 families** (T-AUD-184): one rule file per family in `registry/rules/<family>.json`; that file is the
+C0331,wiki/05_fault_taxonomy.md,57,d241461804,,"machine-readable source, keyed by rule id, not by fault node. The v1 ids do not map one to one onto the v2 rules,"
+C0332,wiki/05_fault_taxonomy.md,58,6db351d441,NON_DOMAIN,so the v1 table below is not re-keyed.
+C0333,wiki/05_fault_taxonomy.md,85,423f58fa70,,"| ERR-RM-001 | worn_valve_stem_seals | rich_mixture | ALL | IGNITION_MISFIRE / POA_SIGNATURE | negative (LT) | P030X, P0420 |"
+C0334,wiki/05_fault_taxonomy.md,86,47d8c5e6da,,| ERR-RM-002 | worn_piston_rings | rich_mixture | ALL | POA_SIGNATURE | negative | P030X |
+C0335,wiki/05_fault_taxonomy.md,87,4a8252be4a,,"| ERR-RM-003 | leaking_fuel_injector | rich_mixture | ALL | RICH_MIXTURE | strongly negative | P0172, P0175 |"
+C0336,wiki/05_fault_taxonomy.md,88,d35842234c,,"| ERR-RM-004 | evap_purge_valve_stuck_open | rich_mixture | ADAPTIVE/MODERN | RICH_MIXTURE | strongly negative | P0441, P0172 |"
+C0337,wiki/05_fault_taxonomy.md,89,3a32563cd4,,"| ERR-RM-005 | gdi_hpfp_internal_seal_leak | rich_mixture | MODERN | GDI_HPFP_INTERNAL_SEAL_LEAK | ≤ −23 % | P0172, P2196 |"
+C0338,wiki/05_fault_taxonomy.md,90,80c27ac693,,| ERR-RM-006 | coolant_temp_sensor_bias_cold | rich_mixture | ALL | RICH_MIXTURE | negative | P0116–P0118 |
+C0339,wiki/05_fault_taxonomy.md,91,9ec388f0a7,,| ERR-RM-007 | fpr_diaphragm_rupture | rich_mixture | LEGACY/ADAPTIVE | RICH_MIXTURE | negative | P0172 |
+C0340,wiki/05_fault_taxonomy.md,92,e3606abdf3,,"| ERR-LC-001 | vacuum_leak_post_maf | lean_condition | ALL | LEAN_MIXTURE | positive | P0171, P0174 |"
+C0341,wiki/05_fault_taxonomy.md,93,9cddbcd586,,| ERR-LC-002 | maf_sensor_contaminated | lean_condition | ADAPTIVE/MODERN | LEAN_MIXTURE | positive | P0100–P0103 |
+C0342,wiki/05_fault_taxonomy.md,94,b042fc49d1,,"| ERR-LC-003 | fuel_pump_low_pressure | lean_condition | ALL | LEAN_MIXTURE (stress) | positive at stress | P0087, P0171 |"
+C0343,wiki/05_fault_taxonomy.md,95,a8156b101c,,| ERR-LC-004 | clogged_fuel_injector | lean_condition | ALL | LEAN_MIXTURE / LEAN_MISFIRE | positive (bank) | P0171 / P030X |
+C0344,wiki/05_fault_taxonomy.md,96,35f0e2a0e3,,"| ERR-LC-005 | egr_stuck_open | lean_condition | LEGACY | INCOMPLETE_OXIDATION | positive (compensate) | P0401, P0402 |"
+C0345,wiki/05_fault_taxonomy.md,97,7034bbc3f8,,| ERR-LC-006 | exhaust_leak_pre_upstream_o2 | lean_condition | ALL | EXHAUST_AIR_LEAK | positive | P0130–P0131 |
+C0346,wiki/05_fault_taxonomy.md,98,56863ae5ff,,| ERR-LC-007 | secondary_air_injection_stuck_on | lean_condition | ADAPTIVE/MODERN | LEAN_MIXTURE / EXHAUST_AIR_LEAK | positive | P0410 |
+C0347,wiki/05_fault_taxonomy.md,99,3b0066dbc0,,"| ERR-MF-001 | coil_on_plug_insulation_arc | misfire | ADAPTIVE/MODERN | IGNITION_MISFIRE | variable (+) | P0300, P030X |"
+C0348,wiki/05_fault_taxonomy.md,100,b5ad6b3620,,"| ERR-MF-002 | spark_plug_carbon_fouled | misfire | ALL | IGNITION_MISFIRE | variable | P0300, P030X |"
+C0349,wiki/05_fault_taxonomy.md,101,92f24e807e,,| ERR-MF-003 | spark_plug_gap_erosion | misfire | ALL | LEAN_MISFIRE | slightly + | P0300 intermittent |
+C0350,wiki/05_fault_taxonomy.md,102,f149cbffc8,,| ERR-MF-004 | ignition_coil_primary_winding_failure | misfire | ALL | IGNITION_MISFIRE | positive | P030X specific |
+C0351,wiki/05_fault_taxonomy.md,103,903319d34a,,"| ERR-MF-005 | dead_injector_cylinder_misfire | misfire | ALL | LEAN_MISFIRE | positive (lean bank) | P0201–P0208, P030X |"
+C0352,wiki/05_fault_taxonomy.md,104,aada57944c,,| ERR-MF-006 | low_compression_mechanical_misfire | misfire | ALL | IGNITION_MISFIRE / POA_SIGNATURE | variable | P030X |
+C0353,wiki/05_fault_taxonomy.md,105,995cc30267,,"| ERR-MF-007 | gdi_intake_valve_carbon_buildup | misfire | ADAPTIVE/MODERN | LEAN_MISFIRE | slightly + | P0300, P0171 |"
+C0354,wiki/05_fault_taxonomy.md,106,c1c3da273c,,"| ERR-SF-001 | upstream_o2_sensor_lazy_response | sensor_fault | ALL | (perception lag — gas reads true) | oscillating | P0133, P0153 |"
+C0355,wiki/05_fault_taxonomy.md,107,5f4b9cd46e,,"| ERR-SF-002 | upstream_o2_sensor_fixed_voltage | sensor_fault | ALL | (perception stuck — gas reads true) | pegged | P0130–P0132, P0136 |"
+C0356,wiki/05_fault_taxonomy.md,108,c8ccef1b33,,| ERR-SF-003 | maf_sensor_under_reading | sensor_fault | ADAPTIVE/MODERN | LEAN_MIXTURE | positive | P0100–P0103 |
+C0357,wiki/05_fault_taxonomy.md,109,4c912289f3,,| ERR-SF-004 | map_sensor_calibration_drift | sensor_fault | ALL | LEAN or RICH | + or − | P0105–P0108 |
+C0358,wiki/05_fault_taxonomy.md,110,040ad576b7,,| ERR-SF-005 | coolant_temp_sensor_stuck_cold | sensor_fault | ALL | RICH_MIXTURE | negative | P0116–P0118 |
+C0359,wiki/05_fault_taxonomy.md,111,60ec6c7491,,"| ERR-SF-006 | downstream_o2_sensor_contaminated | sensor_fault | ADAPTIVE/MODERN | (apparent cat failure) | normal | P0420, P0430 |"
+C0360,wiki/05_fault_taxonomy.md,112,f89229408f,,| ERR-EF-001 | fuel_trim_adaptation_saturated | ecu_fault | ALL | LEAN or RICH | at ±25 % limit | P0171/2/4/5 |
+C0361,wiki/05_fault_taxonomy.md,113,acc2ff31e5,,"| ERR-EF-002 | closed_loop_fuel_control_disabled | ecu_fault | ALL | (open-loop fixed enrichment) | not tracking | P0140, OL flag |"
+C0362,wiki/05_fault_taxonomy.md,114,9cdef0a55a,,| OPTIMAL_HEALTH | optimal_health | no_fault | ALL | NORMAL_OPERATION | within ±5 % | none |
+C0363,wiki/05_fault_taxonomy.md,116,2c1e7e2016,NON_DOMAIN,"> Registry note (v1; the file is deleted, T-AUD-171, so F1 is done): `global_fault_registry.json` retained three legacy v0.1 IDs"
+C0364,wiki/05_fault_taxonomy.md,117,c721f6789e,,"> (`ERR-E1-M032`→`ERR-LC-005`, `ERR-E2-I104`→`ERR-MF-001`, `ERR-E3-F501`→`ERR-RM-005`). The"
+C0365,wiki/05_fault_taxonomy.md,118,93d5093456,,"> registry-consolidation task (`OPEN_LEVERS F1`, `COMWIKI-12`) folds the two split registries and"
+C0366,wiki/05_fault_taxonomy.md,119,e2825044c7,,> remaps these rows — a known **+4 cases → 52.7 %** earned gain.
+C0367,wiki/05_fault_taxonomy.md,123,1cce4e78a1,,`chemical_state` is the primary routing signal. The full `ChemicalSignature` enum is **34-value**
+C0368,wiki/05_fault_taxonomy.md,124,a0c3143b7b,NON_DOMAIN,(GAS_VOCABULARY §21); the values consumed by the taxonomy:
+C0369,wiki/05_fault_taxonomy.md,126,094c6e7a74,,"- **NORMAL_OPERATION** — λ 0.97–1.03, HC 0–35 ppm, CO 0.1–0.3 %, CO₂ 14.5–16.0 % (GASLab `gas_lab_ontology.yaml`"
+C0370,wiki/05_fault_taxonomy.md,128,581b87d667,,"- **RICH_MIXTURE** — λ < 0.97, CO > 1.5 %, HC elevated"
+C0371,wiki/05_fault_taxonomy.md,129,60ad1b01fb,,"- **LEAN_MIXTURE** — λ > 1.03, O₂ > 1.5 %, CO ≈ 0"
+C0372,wiki/05_fault_taxonomy.md,130,6f697559c1,,"- **IGNITION_MISFIRE** — HC > 300 ppm with λ ≈ 1.0, CO₂ depressed, O₂ elevated"
+C0373,wiki/05_fault_taxonomy.md,131,43fca989fb,,"- **LEAN_MISFIRE** — HC elevated, O₂ elevated, λ > 1.03"
+C0374,wiki/05_fault_taxonomy.md,132,9c70d15c72,,"- **POA_SIGNATURE** — HC very high (> 800 ppm), oil-burn, λ variable"
+C0375,wiki/05_fault_taxonomy.md,133,a6845098b0,,"- **EXHAUST_AIR_LEAK** — O₂ ≈ 20 %, λ > 1.30, CO₂ normal (false lean — dilution, not true lean)"
+C0376,wiki/05_fault_taxonomy.md,134,a2d6e5e93e,,"- **GDI_HPFP_INTERNAL_SEAL_LEAK** — CO very high (> 5 %), HC very high, λ ≪ 0.95"
+C0377,wiki/05_fault_taxonomy.md,142,e6ac0a090b,,"| RICH_MIXTURE | ERR-RM-003/004/006/007, ERR-SF-005 |"
+C0378,wiki/05_fault_taxonomy.md,143,96c9f27a0e,,"| LEAN_MIXTURE | ERR-LC-001/002/003/004/007, ERR-SF-003/004, ERR-EF-001 |"
+C0379,wiki/05_fault_taxonomy.md,144,3eaaca0b3c,,"| IGNITION_MISFIRE | ERR-RM-001, ERR-MF-001/002/004/006 |"
+C0380,wiki/05_fault_taxonomy.md,145,cb151797f2,,"| LEAN_MISFIRE | ERR-LC-004, ERR-MF-003/005/007 |"
+C0381,wiki/05_fault_taxonomy.md,146,efb0fef45f,,"| POA_SIGNATURE | ERR-RM-001/002, ERR-MF-006 |"
+C0382,wiki/05_fault_taxonomy.md,147,7c62800e05,,| GDI_HPFP_INTERNAL_SEAL_LEAK | ERR-RM-005 |
+C0383,wiki/05_fault_taxonomy.md,148,f9565e1bbc,,| EXHAUST_AIR_LEAK | ERR-LC-006/007 |
+C0384,wiki/05_fault_taxonomy.md,149,3073126bb3,,"| EGR_DILUTION / INCOMPLETE_OXIDATION | ERR-LC-005, ERR-MF-003/005/007 |"
+C0385,wiki/05_fault_taxonomy.md,152,d0cd9c2ba4,,`LEAN_MIXTURE` → 8 nodes). Single-snapshot chemistry cannot separate them — that is exactly the
+C0386,wiki/05_fault_taxonomy.md,153,f3bf614dd2,NON_DOMAIN,"collision set the two-point delta attacks (`COMWIKI-06`, `COMWIKI-11`)."
+C0387,wiki/05_fault_taxonomy.md,157,8410e428e9,,"`total_trim_correction_delta` (OBD-derived, replaces raw `shrtft1 + longft1`). **Positive** = ECU"
+C0388,wiki/05_fault_taxonomy.md,160,0c895d2212,,- ±0–5 % — within closed-loop authority; no fault implied
+C0389,wiki/05_fault_taxonomy.md,161,b572b5891b,,- ±5–15 % — actively compensating; borderline
+C0390,wiki/05_fault_taxonomy.md,162,2b8bd02532,,- ±15–25 % — strong fault signal; registry threshold for most rules
+C0391,wiki/05_fault_taxonomy.md,163,511ff27818,,- > ±25 % — adaptation saturated; `ERR-EF-001`
+C0392,wiki/05_fault_taxonomy.md,169,9340fde3bc,NON_DOMAIN,**one gas state → many faults** MOTIVATES **TEST_TWO_POINT (COMWIKI-11)**
+C0393,wiki/05_fault_taxonomy.md,171,65cf86c7dc,,**legacy v0.1 IDs** REMAPPED_BY **OPEN_LEVERS F1 (COMWIKI-12)**
+C0394,wiki/05_fault_taxonomy.md,172,cee12c4a18,,"**ERR-RM-001** ROUTED-BY **rich_mixture** (v1 ids, retired)"
+C0395,wiki/05_fault_taxonomy.md,173,ba3c33ae90,,**ERR-LC-001** ROUTED-BY **lean_condition**
+C0396,wiki/05_fault_taxonomy.md,174,f8dfb6b111,,**ERR-MF-001** ROUTED-BY **misfire**
+C0397,wiki/05_fault_taxonomy.md,175,7c455ff63d,,**ERR-SF-001** ROUTED-BY **sensor_fault**
 C0398,wiki/06_fault_atlas_families.md,2,2424a1ea90,NON_DOMAIN,chunk_id: COMWIKI-06
 C0399,wiki/06_fault_atlas_families.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0400,wiki/06_fault_atlas_families.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
-C0401,wiki/06_fault_atlas_families.md,8,3e6b8fb3bc,,"summary: Per-family diagnostic context for all 12 families, the discriminator that"
+C0401,wiki/06_fault_atlas_families.md,8,d543f195f1,,"summary: Per-family diagnostic context for the 12 v1 families (v2 has 16; T-AUD-184), the discriminator that"
 C0402,wiki/06_fault_atlas_families.md,9,cea02e184b,,"separates members within a family, and the ≥4 non-mutually-exclusive colliding pairs"
 C0403,wiki/06_fault_atlas_families.md,10,4a869940a2,,that bound top-1 accuracy and motivate the differential + delta rework.
 C0404,wiki/06_fault_atlas_families.md,26,f6dcd3fde1,NON_DOMAIN,- COMWIKI-05
@@ -407,42 +405,41 @@ C0405,wiki/06_fault_atlas_families.md,27,d4b5b5536b,NON_DOMAIN,- COMWIKI-10
 C0406,wiki/06_fault_atlas_families.md,28,21e47987e2,NON_DOMAIN,- COMWIKI-11
 C0407,wiki/06_fault_atlas_families.md,31,0b2df72d43,,- AUDIT_ANSWERS_COMLab.md Q10
 C0408,wiki/06_fault_atlas_families.md,32,8a7341acf2,NON_DOMAIN,- REWORK_PLAN_COMLab.md §1/§3.D
-C0409,wiki/06_fault_atlas_families.md,41,246980f47d,,- 'comlab: labs/comlab/comlab/core/fault_atlas_kg.py 12-family JSON loading'
-C0410,wiki/06_fault_atlas_families.md,52,dba89c94c4,NON_DOMAIN,source: labs/comlab/wiki/06_fault_atlas_families.md
-C0411,wiki/06_fault_atlas_families.md,57,15e91525a8,NON_DOMAIN,The taxonomy table (`COMWIKI-05`) is the per-node fingerprint. This chunk is the **family-level
-C0412,wiki/06_fault_atlas_families.md,59,4481ad230a,,*collide* — the structural source of the top-1 ceiling.
-C0413,wiki/06_fault_atlas_families.md,63,b003190301,,**rich_mixture (7)** {#CONCEPT_FAM_RICH} — λ<0.97 / negative trim. Within-family discriminator:
-C0414,wiki/06_fault_atlas_families.md,68,362e5fa4c0,,**lean_condition (7)** {#CONCEPT_FAM_LEAN} — λ>1.03 / positive trim. Discriminator: *where the
-C0415,wiki/06_fault_atlas_families.md,73,1abfc67cd7,,**misfire (7)** {#CONCEPT_FAM_MISFIRE} — combustion dropout. Discriminator: *ignition vs fuelling
-C0416,wiki/06_fault_atlas_families.md,75,cafe1dd057,NON_DOMAIN,"`T-COMV2-MISFIRE-LOC-1`). Spark (COP arc, gap erosion, primary winding) vs fuel (dead injector)"
-C0417,wiki/06_fault_atlas_families.md,78,738a7ded6b,,**sensor_fault (6)** {#CONCEPT_FAM_SENSOR} — the *perception ≠ truth* family. The gas reads true
-C0418,wiki/06_fault_atlas_families.md,81,d871d24375,NON_DOMAIN,(`COMWIKI-03` O₂ polymorph + `perception_contradiction.py`). KG: `sensor_fault.json`.
-C0419,wiki/06_fault_atlas_families.md,83,7cfc0aeacc,,**ecu_fault (2)** {#CONCEPT_FAM_ECU} — adaptation saturated / closed-loop disabled. The
-C0420,wiki/06_fault_atlas_families.md,84,f243ed7191,,**irreducible-floor family**: the audit's provable ~9.6 % floor is 27 `ecu_fault` STOP cases
-C0421,wiki/06_fault_atlas_families.md,86,d1c917c9a1,NON_DOMAIN,"divergence at fusion, never gas-only (`COMWIKI-08`, `COMWIKI-12`). KG: `ecu_fault.json`."
-C0422,wiki/06_fault_atlas_families.md,90,e9d76b6919,,test** (idle vs 2500 RPM) separating weak/lazy from dead/poisoned (GASWIKI-07). **Δ-uninformative
-C0423,wiki/06_fault_atlas_families.md,91,5e28706c8b,NON_DOMAIN,for routing** — on the abstain set (`COMWIKI-11`). KG: `catalyst_failure.json`.
-C0424,wiki/06_fault_atlas_families.md,94,2334dd949f,,"(`EXHAUST_AIR_LEAK`: O₂≈20 %, λ>1.30, CO₂ normal). Discriminator vs true lean: CO₂ stays normal"
-C0425,wiki/06_fault_atlas_families.md,102,d3ece81b18,,multi-cylinder low compression. **No distinct single-snapshot chemistry** (0/11 separable in the
-C0426,wiki/06_fault_atlas_families.md,107,73356e47e7,NON_DOMAIN,sludge lag / solenoid fault. The v2.1 timing split (`CAM_TIMING_RETARDED_MAP` /
-C0427,wiki/06_fault_atlas_families.md,108,be98ae353f,,`CAM_TIMING_RETARDED_MAF` / `CAM_TIMING_ADVANCED`) addresses the **`TIMING_RETARDED` → ~7-family
-C0428,wiki/06_fault_atlas_families.md,109,597da74c08,,slice** (~25 % of the corpus) — the largest concentrated discrimination gap; local ceiling
-C0429,wiki/06_fault_atlas_families.md,110,671f09c63c,,≈ 1/7 ≈ 14 % absent new signal (`COMWIKI-12`). KG: `cam_timing.json`. [v2: GASWIKI-06B]
-C0430,wiki/06_fault_atlas_families.md,113,67d95cc3e1,,"Gas + OBD largely suppressed (`engine_state` routing, `COMWIKI-07`); decided from DTC Mode `$06`"
-C0431,wiki/06_fault_atlas_families.md,114,682a18a66e,NON_DOMAIN,+ freeze-frame cut-state (`T-COMV2-NOSTART-1`). KG: `non_starter.json`. [v2: REWORK_PLAN §8.3]
-C0432,wiki/06_fault_atlas_families.md,122,fb296b925a,,a forced top-1 must mislabel a fraction no matter the tuning (`AUDIT Q10`). These are the cases
-C0433,wiki/06_fault_atlas_families.md,123,37429f1e3f,,"the OUTRANKED bucket (~82–90 cases, the whole game) loses on, and the reason the rework makes the"
-C0434,wiki/06_fault_atlas_families.md,124,138c35c181,NON_DOMAIN,**ranked differential** the primary output (`COMWIKI-10`) and adds the **two-point delta** as the
-C0435,wiki/06_fault_atlas_families.md,125,c93db6d5ce,NON_DOMAIN,separating signal (`COMWIKI-11`).
-C0436,wiki/06_fault_atlas_families.md,131,8c689317c6,,"| `TIMING_RETARDED` → ~7 families | one timing state, ~25 % of corpus | RPM-differential matrix + air-metering split | delta + cam_timing split |"
-C0437,wiki/06_fault_atlas_families.md,136,5451c9cd98,,"with calibrated per-candidate confidence), not a hard top-1 verdict; flag low-support families as"
-C0438,wiki/06_fault_atlas_families.md,137,8127f4999f,NON_DOMAIN,"anecdotal (`COMWIKI-10`, `COMWIKI-12`). A within-noise delta is **not** diagnostic and abstains"
-C0439,wiki/06_fault_atlas_families.md,138,33f52975b5,NON_DOMAIN,(`COMWIKI-11`).
-C0440,wiki/06_fault_atlas_families.md,142,061a28419c,,**12 families** DEFINED_IN **comlab/config/kg/*.json** (frozen) + **COMWIKI-05 taxonomy**
-C0441,wiki/06_fault_atlas_families.md,143,aa54c885ad,,**RULE_COLLISION_SET** BOUNDS **top-1 accuracy** AND MOTIVATES **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
-C0442,wiki/06_fault_atlas_families.md,144,b4c85e949b,NON_DOMAIN,**colliding pairs** SEPARATED_BY **TEST_TWO_POINT (COMWIKI-11)** WHERE Δ is informative
-C0443,wiki/06_fault_atlas_families.md,145,5d144d8c47,NON_DOMAIN,"**catalyst_failure, mechanical_wear, sensor_fault, ecu_fault, non_starter** ON **Δ abstain set (COMWIKI-11)**"
-C0444,wiki/06_fault_atlas_families.md,146,84cd4f95b3,,**cam_timing split** ADDRESSES **TIMING_RETARDED slice** (~25 % corpus)
+C0410,wiki/06_fault_atlas_families.md,47,dba89c94c4,NON_DOMAIN,source: labs/comlab/wiki/06_fault_atlas_families.md
+C0411,wiki/06_fault_atlas_families.md,52,15e91525a8,NON_DOMAIN,The taxonomy table (`COMWIKI-05`) is the per-node fingerprint. This chunk is the **family-level
+C0412,wiki/06_fault_atlas_families.md,54,4481ad230a,,*collide* — the structural source of the top-1 ceiling.
+C0413,wiki/06_fault_atlas_families.md,58,b003190301,,**rich_mixture (7)** {#CONCEPT_FAM_RICH} — λ<0.97 / negative trim. Within-family discriminator:
+C0414,wiki/06_fault_atlas_families.md,63,362e5fa4c0,,**lean_condition (7)** {#CONCEPT_FAM_LEAN} — λ>1.03 / positive trim. Discriminator: *where the
+C0415,wiki/06_fault_atlas_families.md,68,1abfc67cd7,,**misfire (7)** {#CONCEPT_FAM_MISFIRE} — combustion dropout. Discriminator: *ignition vs fuelling
+C0416,wiki/06_fault_atlas_families.md,70,cafe1dd057,NON_DOMAIN,"`T-COMV2-MISFIRE-LOC-1`). Spark (COP arc, gap erosion, primary winding) vs fuel (dead injector)"
+C0417,wiki/06_fault_atlas_families.md,73,738a7ded6b,,**sensor_fault (6)** {#CONCEPT_FAM_SENSOR} — the *perception ≠ truth* family. The gas reads true
+C0418,wiki/06_fault_atlas_families.md,76,d871d24375,NON_DOMAIN,(`COMWIKI-03` O₂ polymorph + `perception_contradiction.py`). KG: `sensor_fault.json`.
+C0419,wiki/06_fault_atlas_families.md,78,7cfc0aeacc,,**ecu_fault (2)** {#CONCEPT_FAM_ECU} — adaptation saturated / closed-loop disabled. The
+C0420,wiki/06_fault_atlas_families.md,79,f243ed7191,,**irreducible-floor family**: the audit's provable ~9.6 % floor is 27 `ecu_fault` STOP cases
+C0421,wiki/06_fault_atlas_families.md,81,d1c917c9a1,NON_DOMAIN,"divergence at fusion, never gas-only (`COMWIKI-08`, `COMWIKI-12`). KG: `ecu_fault.json`."
+C0422,wiki/06_fault_atlas_families.md,85,e9d76b6919,,test** (idle vs 2500 RPM) separating weak/lazy from dead/poisoned (GASWIKI-07). **Δ-uninformative
+C0423,wiki/06_fault_atlas_families.md,86,5e28706c8b,NON_DOMAIN,for routing** — on the abstain set (`COMWIKI-11`). KG: `catalyst_failure.json`.
+C0424,wiki/06_fault_atlas_families.md,89,2334dd949f,,"(`EXHAUST_AIR_LEAK`: O₂≈20 %, λ>1.30, CO₂ normal). Discriminator vs true lean: CO₂ stays normal"
+C0425,wiki/06_fault_atlas_families.md,97,d3ece81b18,,multi-cylinder low compression. **No distinct single-snapshot chemistry** (0/11 separable in the
+C0426,wiki/06_fault_atlas_families.md,102,73356e47e7,NON_DOMAIN,sludge lag / solenoid fault. The v2.1 timing split (`CAM_TIMING_RETARDED_MAP` /
+C0427,wiki/06_fault_atlas_families.md,103,be98ae353f,,`CAM_TIMING_RETARDED_MAF` / `CAM_TIMING_ADVANCED`) addresses the **`TIMING_RETARDED` → ~7-family
+C0428,wiki/06_fault_atlas_families.md,104,597da74c08,,slice** (~25 % of the corpus) — the largest concentrated discrimination gap; local ceiling
+C0429,wiki/06_fault_atlas_families.md,105,671f09c63c,,≈ 1/7 ≈ 14 % absent new signal (`COMWIKI-12`). KG: `cam_timing.json`. [v2: GASWIKI-06B]
+C0430,wiki/06_fault_atlas_families.md,108,67d95cc3e1,,"Gas + OBD largely suppressed (`engine_state` routing, `COMWIKI-07`); decided from DTC Mode `$06`"
+C0431,wiki/06_fault_atlas_families.md,109,682a18a66e,NON_DOMAIN,+ freeze-frame cut-state (`T-COMV2-NOSTART-1`). KG: `non_starter.json`. [v2: REWORK_PLAN §8.3]
+C0432,wiki/06_fault_atlas_families.md,117,fb296b925a,,a forced top-1 must mislabel a fraction no matter the tuning (`AUDIT Q10`). These are the cases
+C0433,wiki/06_fault_atlas_families.md,118,37429f1e3f,,"the OUTRANKED bucket (~82–90 cases, the whole game) loses on, and the reason the rework makes the"
+C0434,wiki/06_fault_atlas_families.md,119,138c35c181,NON_DOMAIN,**ranked differential** the primary output (`COMWIKI-10`) and adds the **two-point delta** as the
+C0435,wiki/06_fault_atlas_families.md,120,c93db6d5ce,NON_DOMAIN,separating signal (`COMWIKI-11`).
+C0436,wiki/06_fault_atlas_families.md,126,8c689317c6,,"| `TIMING_RETARDED` → ~7 families | one timing state, ~25 % of corpus | RPM-differential matrix + air-metering split | delta + cam_timing split |"
+C0437,wiki/06_fault_atlas_families.md,131,5451c9cd98,,"with calibrated per-candidate confidence), not a hard top-1 verdict; flag low-support families as"
+C0438,wiki/06_fault_atlas_families.md,132,8127f4999f,NON_DOMAIN,"anecdotal (`COMWIKI-10`, `COMWIKI-12`). A within-noise delta is **not** diagnostic and abstains"
+C0439,wiki/06_fault_atlas_families.md,133,33f52975b5,NON_DOMAIN,(`COMWIKI-11`).
+C0440,wiki/06_fault_atlas_families.md,137,bef361873c,,"**12 v1 families** DEFINED_IN **registry/rules/*.json** (v2 has 16 rule files: adds charging_system, overheating, vacuum_leak, invalid_input, which have no section here; the v1 `config/kg/` is deleted) + **COMWIKI-05 taxonomy**"
+C0441,wiki/06_fault_atlas_families.md,138,aa54c885ad,,**RULE_COLLISION_SET** BOUNDS **top-1 accuracy** AND MOTIVATES **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
+C0442,wiki/06_fault_atlas_families.md,139,b4c85e949b,NON_DOMAIN,**colliding pairs** SEPARATED_BY **TEST_TWO_POINT (COMWIKI-11)** WHERE Δ is informative
+C0443,wiki/06_fault_atlas_families.md,140,5d144d8c47,NON_DOMAIN,"**catalyst_failure, mechanical_wear, sensor_fault, ecu_fault, non_starter** ON **Δ abstain set (COMWIKI-11)**"
+C0444,wiki/06_fault_atlas_families.md,141,84cd4f95b3,,**cam_timing split** ADDRESSES **TIMING_RETARDED slice** (~25 % corpus)
 C0445,wiki/07_pipeline_stages.md,2,a867a97310,NON_DOMAIN,chunk_id: COMWIKI-07
 C0446,wiki/07_pipeline_stages.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0447,wiki/07_pipeline_stages.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
@@ -452,40 +449,39 @@ C0450,wiki/07_pipeline_stages.md,27,f6dcd3fde1,NON_DOMAIN,- COMWIKI-05
 C0451,wiki/07_pipeline_stages.md,28,a55742a552,NON_DOMAIN,- COMWIKI-08
 C0452,wiki/07_pipeline_stages.md,30,f9af6e7bcc,NON_DOMAIN,- COMLab_HLD.md §4
 C0453,wiki/07_pipeline_stages.md,31,884bb16e6a,NON_DOMAIN,- COMLab_LLD.md §6
-C0454,wiki/07_pipeline_stages.md,48,3ff14891da,NON_DOMAIN,- 'wired (pending T-WIRE-1): apps/wired/wired/composition.py LabPipelineAggregator
-C0455,wiki/07_pipeline_stages.md,54,14dd26b294,,- labs/comlab/tests/e2e/test_diagnostic_engine.py
-C0456,wiki/07_pipeline_stages.md,59,20c8e77941,NON_DOMAIN,source: labs/comlab/wiki/07_pipeline_stages.md
-C0457,wiki/07_pipeline_stages.md,64,a938975f55,,This is COMLab's operational spine today. The rework (`COMWIKI-08`–`12`) is **additive and
-C0458,wiki/07_pipeline_stages.md,82,93ad2e811b,NON_DOMAIN,"Stage A validates, gates, projects DNA (`COMWIKI-03`), and assembles the sanitized payload. Three"
-C0459,wiki/07_pipeline_stages.md,86,a4c6da48c6,,- **GATE_GAS_SAMPLE (`ERR-ABORT-001`)** {#GATE_GAS_SAMPLE} — `sample_validity != VALID` (and not
-C0460,wiki/07_pipeline_stages.md,87,a8d4718aef,,BORDERLINE). The Rule-of-16 / exhaust-gas-triangle: `CO+CO₂+O₂` must fall ~14–18 %; outside =
-C0461,wiki/07_pipeline_stages.md,89,28364a5a60,NON_DOMAIN,(`will_not_start`). [GAS_WIKI §2]
-C0462,wiki/07_pipeline_stages.md,90,fbd10dd31b,,- **GATE_ENGINE_WARMED (`ERR-ABORT-002`)** {#GATE_ENGINE_WARMED} — `engine_warmed == false`.
-C0463,wiki/07_pipeline_stages.md,92,cd922b7778,,artifacts. (The 70 °C/75 °C reconciliation is `COMWIKI-04`/`F3`.) Suppressed when
-C0464,wiki/07_pipeline_stages.md,94,9b9e9843e1,,- **GATE_VIN (`ERR-ABORT-004`)** {#GATE_VIN} — `vin_dna.confidence == NONE`. Without hardware
-C0465,wiki/07_pipeline_stages.md,103,82edc3f307,,1. **Horizon prune** (Pass 1) — drop rows whose `target_horizons` excludes the resolved era
-C0466,wiki/07_pipeline_stages.md,104,249dbdbc2a,NON_DOMAIN,(`COMWIKI-04` `RULE_HORIZON_PRUNE`).
-C0467,wiki/07_pipeline_stages.md,105,f33e559fc0,,2. **Hardware prune** (Pass 2) — drop rows whose `preconditions` contradict the DNA flags
-C0468,wiki/07_pipeline_stages.md,106,906cfe99f3,NON_DOMAIN,(`COMWIKI-03` `RULE_HW_PRUNE`).
-C0469,wiki/07_pipeline_stages.md,107,1886e22d5c,,"3. **POA synthetic tag** (Pass 3) — if `chemical_state == POA_SIGNATURE`, inject"
-C0470,wiki/07_pipeline_stages.md,115,9c73e49800,NON_DOMAIN,1. **Gas-state match** — `chemical_state` must equal the row's `gas_lab_state` exactly.
-C0471,wiki/07_pipeline_stages.md,116,f2caedb8eb,NON_DOMAIN,2. **OBD operator checks** — each `obd_live_pids` clause evaluates a field with an operator
-C0472,wiki/07_pipeline_stages.md,118,a01cd80ae9,,3. **DTC clause** — per `fallback_strategy`: `REQUIRE_MATCH` (no DTC match → score 0);
-C0473,wiki/07_pipeline_stages.md,125,2cc6dc5cde,,> **This tie-break is the measured ceiling (R2).** A generic rule's higher `base_weight` beats
-C0474,wiki/07_pipeline_stages.md,126,9fdb0bbd55,,"> the correct specific rule, and the intended tie-breaker (the DTC routing tag, weight 0.10) is"
-C0475,wiki/07_pipeline_stages.md,127,d0a6051bad,,> *starved* — 64/90 OUTRANKED cases carry no DTC. Bounded-additive nudges have moved **0 pp**.
-C0476,wiki/07_pipeline_stages.md,129,adc52c0286,,> (`COMWIKI-08`). [v2: AUDIT Part 1 §1.1]
-C0477,wiki/07_pipeline_stages.md,133,0f342e197a,,If `mil_flashing == true` **and** any confirmed DTC matches `^P030[0-9]$` (cylinder-specific
-C0478,wiki/07_pipeline_stages.md,147,639eec7134,,"`catalyst_efficiency_index_pct` (only when `downstream_o2_present`), `severity_level`. Analytics"
-C0479,wiki/07_pipeline_stages.md,157,b325ad2d10,,above runs unchanged. The rework's seams are inert in this mode (`COMWIKI-08`/`11`).
-C0480,wiki/07_pipeline_stages.md,159,6ac0410ecf,,`OPEN_LEVERS M2` measures the `FULL_FUSION` vs `GAS_DOMINANT` split to decide whether the ceiling
-C0481,wiki/07_pipeline_stages.md,160,42be5a0841,NON_DOMAIN,is gas-bound (`COMWIKI-12`).
-C0482,wiki/07_pipeline_stages.md,166,416bccc13a,,| engine_state | suppress_gaslab | suppress_obd | suppress_mode06 | cold_start_mode |
-C0483,wiki/07_pipeline_stages.md,176,4656190a05,NON_DOMAIN,abstained with reason `no_rule` (T-COMA-1).
-C0484,wiki/07_pipeline_stages.md,182,d555bfe1db,NON_DOMAIN,**RULE_SCORING tie-break** IS **the additive ceiling** REPLACED_BY **FUSE_CONFLICT_AWARE (COMWIKI-08)**
-C0485,wiki/07_pipeline_stages.md,197,18cbda184d,,- **GATE_GAS_SAMPLE** — Abort check for exhaust gas chemical validity. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-001)`.
-C0486,wiki/07_pipeline_stages.md,198,ee21fff764,,- **GATE_ENGINE_WARMED** — Abort check verifying closed-loop coolant temperature. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-002)`.
-C0487,wiki/07_pipeline_stages.md,199,fc17b8bd10,,- **GATE_VIN** — Abort check verifying hardware architecture availability. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-004)`.
+C0454,wiki/07_pipeline_stages.md,47,3ff14891da,NON_DOMAIN,- 'wired (pending T-WIRE-1): apps/wired/wired/composition.py LabPipelineAggregator
+C0456,wiki/07_pipeline_stages.md,57,20c8e77941,NON_DOMAIN,source: labs/comlab/wiki/07_pipeline_stages.md
+C0457,wiki/07_pipeline_stages.md,62,a938975f55,,This is COMLab's operational spine today. The rework (`COMWIKI-08`–`12`) is **additive and
+C0458,wiki/07_pipeline_stages.md,80,93ad2e811b,NON_DOMAIN,"Stage A validates, gates, projects DNA (`COMWIKI-03`), and assembles the sanitized payload. Three"
+C0459,wiki/07_pipeline_stages.md,84,a4c6da48c6,,- **GATE_GAS_SAMPLE (`ERR-ABORT-001`)** {#GATE_GAS_SAMPLE} — `sample_validity != VALID` (and not
+C0460,wiki/07_pipeline_stages.md,85,a8d4718aef,,BORDERLINE). The Rule-of-16 / exhaust-gas-triangle: `CO+CO₂+O₂` must fall ~14–18 %; outside =
+C0461,wiki/07_pipeline_stages.md,87,28364a5a60,NON_DOMAIN,(`will_not_start`). [GAS_WIKI §2]
+C0462,wiki/07_pipeline_stages.md,88,fbd10dd31b,,- **GATE_ENGINE_WARMED (`ERR-ABORT-002`)** {#GATE_ENGINE_WARMED} — `engine_warmed == false`.
+C0463,wiki/07_pipeline_stages.md,90,cd922b7778,,artifacts. (The 70 °C/75 °C reconciliation is `COMWIKI-04`/`F3`.) Suppressed when
+C0464,wiki/07_pipeline_stages.md,92,9b9e9843e1,,- **GATE_VIN (`ERR-ABORT-004`)** {#GATE_VIN} — `vin_dna.confidence == NONE`. Without hardware
+C0465,wiki/07_pipeline_stages.md,101,82edc3f307,,1. **Horizon prune** (Pass 1) — drop rows whose `target_horizons` excludes the resolved era
+C0466,wiki/07_pipeline_stages.md,102,249dbdbc2a,NON_DOMAIN,(`COMWIKI-04` `RULE_HORIZON_PRUNE`).
+C0467,wiki/07_pipeline_stages.md,103,f33e559fc0,,2. **Hardware prune** (Pass 2) — drop rows whose `preconditions` contradict the DNA flags
+C0468,wiki/07_pipeline_stages.md,104,906cfe99f3,NON_DOMAIN,(`COMWIKI-03` `RULE_HW_PRUNE`).
+C0469,wiki/07_pipeline_stages.md,105,1886e22d5c,,"3. **POA synthetic tag** (Pass 3) — if `chemical_state == POA_SIGNATURE`, inject"
+C0470,wiki/07_pipeline_stages.md,113,9c73e49800,NON_DOMAIN,1. **Gas-state match** — `chemical_state` must equal the row's `gas_lab_state` exactly.
+C0471,wiki/07_pipeline_stages.md,114,f2caedb8eb,NON_DOMAIN,2. **OBD operator checks** — each `obd_live_pids` clause evaluates a field with an operator
+C0472,wiki/07_pipeline_stages.md,116,a01cd80ae9,,3. **DTC clause** — per `fallback_strategy`: `REQUIRE_MATCH` (no DTC match → score 0);
+C0473,wiki/07_pipeline_stages.md,123,2cc6dc5cde,,> **This tie-break is the measured ceiling (R2).** A generic rule's higher `base_weight` beats
+C0474,wiki/07_pipeline_stages.md,124,9fdb0bbd55,,"> the correct specific rule, and the intended tie-breaker (the DTC routing tag, weight 0.10) is"
+C0475,wiki/07_pipeline_stages.md,125,d0a6051bad,,> *starved* — 64/90 OUTRANKED cases carry no DTC. Bounded-additive nudges have moved **0 pp**.
+C0476,wiki/07_pipeline_stages.md,127,adc52c0286,,> (`COMWIKI-08`). [v2: AUDIT Part 1 §1.1]
+C0477,wiki/07_pipeline_stages.md,131,0f342e197a,,If `mil_flashing == true` **and** any confirmed DTC matches `^P030[0-9]$` (cylinder-specific
+C0478,wiki/07_pipeline_stages.md,145,639eec7134,,"`catalyst_efficiency_index_pct` (only when `downstream_o2_present`), `severity_level`. Analytics"
+C0479,wiki/07_pipeline_stages.md,155,b325ad2d10,,above runs unchanged. The rework's seams are inert in this mode (`COMWIKI-08`/`11`).
+C0480,wiki/07_pipeline_stages.md,157,6ac0410ecf,,`OPEN_LEVERS M2` measures the `FULL_FUSION` vs `GAS_DOMINANT` split to decide whether the ceiling
+C0481,wiki/07_pipeline_stages.md,158,42be5a0841,NON_DOMAIN,is gas-bound (`COMWIKI-12`).
+C0482,wiki/07_pipeline_stages.md,164,416bccc13a,,| engine_state | suppress_gaslab | suppress_obd | suppress_mode06 | cold_start_mode |
+C0483,wiki/07_pipeline_stages.md,174,4656190a05,NON_DOMAIN,abstained with reason `no_rule` (T-COMA-1).
+C0484,wiki/07_pipeline_stages.md,180,d555bfe1db,NON_DOMAIN,**RULE_SCORING tie-break** IS **the additive ceiling** REPLACED_BY **FUSE_CONFLICT_AWARE (COMWIKI-08)**
+C0485,wiki/07_pipeline_stages.md,195,18cbda184d,,- **GATE_GAS_SAMPLE** — Abort check for exhaust gas chemical validity. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-001)`.
+C0486,wiki/07_pipeline_stages.md,196,ee21fff764,,- **GATE_ENGINE_WARMED** — Abort check verifying closed-loop coolant temperature. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-002)`.
+C0487,wiki/07_pipeline_stages.md,197,fc17b8bd10,,- **GATE_VIN** — Abort check verifying hardware architecture availability. Consumer: `comlab/core/lab_pipeline_aggregator.py (ERR-ABORT-004)`.
 C0488,wiki/08_scoring_to_fusion_rework.md,2,4d58106652,NON_DOMAIN,chunk_id: COMWIKI-08
 C0489,wiki/08_scoring_to_fusion_rework.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0490,wiki/08_scoring_to_fusion_rework.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
@@ -540,12 +536,12 @@ C0538,wiki/08_scoring_to_fusion_rework.md,103,1c97a9cdab,,| `T-COMV2-MAF-LIN-1` 
 C0539,wiki/08_scoring_to_fusion_rework.md,104,1ed903d077,NON_DOMAIN,| `T-COMV2-LTFT-CELL-1` | OBD `ltft_cell_vector` | idle-only / part-throttle / global lean |
 C0540,wiki/08_scoring_to_fusion_rework.md,105,480cef6a82,,| `T-COMV2-CTXMOD-1` | SymptomLab `load_state` | symptom-prior context modifier (cap 65 %) |
 C0541,wiki/08_scoring_to_fusion_rework.md,106,1aa2006ad7,NON_DOMAIN,| `T-COMV2-DELTA-1` | per-state two-point frames → `delta_signature` | the new primary-rank discriminator (`COMWIKI-11`) |
-C0542,wiki/08_scoring_to_fusion_rework.md,110,bd9bec7a29,NON_DOMAIN,**RULE_SCORING (COMWIKI-07)** REPLACED_BY **FUSE_CONFLICT_AWARE**
-C0543,wiki/08_scoring_to_fusion_rework.md,111,c01d75f1cc,,**13 T-COMV2-\* consumers** ARE **CONCEPT_EVIDENCE_INPUTS** TO **FUSE_CONFLICT_AWARE** (not additive bumps)
-C0544,wiki/08_scoring_to_fusion_rework.md,114,02857bb983,,**FUSE_LOGODDS** PRECEDES **FUSE_DS_PCR5** (adopt DS only on high-conflict cases)
-C0545,wiki/08_scoring_to_fusion_rework.md,115,c0d6d08e7b,NON_DOMAIN,**fusion output** CALIBRATED_BY **COMWIKI-09** THEN **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
-C0546,wiki/08_scoring_to_fusion_rework.md,124,d761c51b47,,- **FUSE_DS_PCR5** — Dempster-Shafer Yager combiner for high-conflict scenarios. Consumer: `comlab/core/lab_pipeline_aggregator.py (proposed)`.
-C0547,wiki/08_scoring_to_fusion_rework.md,125,ac189eb0c6,,- **CONCEPT_EVIDENCE_INPUTS** — The 13 evidence signals mapped into conflict-aware fusion. Consumer: `comlab/core/lab_pipeline_aggregator.py (proposed)`.
+C0542,wiki/08_scoring_to_fusion_rework.md,114,bd9bec7a29,NON_DOMAIN,**RULE_SCORING (COMWIKI-07)** REPLACED_BY **FUSE_CONFLICT_AWARE**
+C0543,wiki/08_scoring_to_fusion_rework.md,115,c01d75f1cc,,**13 T-COMV2-\* consumers** ARE **CONCEPT_EVIDENCE_INPUTS** TO **FUSE_CONFLICT_AWARE** (not additive bumps)
+C0544,wiki/08_scoring_to_fusion_rework.md,118,02857bb983,,**FUSE_LOGODDS** PRECEDES **FUSE_DS_PCR5** (adopt DS only on high-conflict cases)
+C0545,wiki/08_scoring_to_fusion_rework.md,119,c0d6d08e7b,NON_DOMAIN,**fusion output** CALIBRATED_BY **COMWIKI-09** THEN **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
+C0546,wiki/08_scoring_to_fusion_rework.md,128,d761c51b47,,- **FUSE_DS_PCR5** — Dempster-Shafer Yager combiner for high-conflict scenarios. Consumer: `comlab/core/lab_pipeline_aggregator.py (proposed)`.
+C0547,wiki/08_scoring_to_fusion_rework.md,129,ac189eb0c6,,- **CONCEPT_EVIDENCE_INPUTS** — The 13 evidence signals mapped into conflict-aware fusion. Consumer: `comlab/core/lab_pipeline_aggregator.py (proposed)`.
 C0548,wiki/09_calibration_confidence.md,2,0966ffb7a1,NON_DOMAIN,chunk_id: COMWIKI-09
 C0549,wiki/09_calibration_confidence.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0550,wiki/09_calibration_confidence.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
@@ -653,7 +649,7 @@ C0651,wiki/11_two_point_delta.md,70,b860f9de5b,,"(~2500 RPM, *prov* /07)."
 C0652,wiki/11_two_point_delta.md,76,91c80444be,,| Vacuum leak | `≤ −10` | `+15 … +25` | delta-relations/02 |
 C0653,wiki/11_two_point_delta.md,77,925eecf019,,| Fuel starvation | `≥ +10` | `0 … +5` | delta-relations/03 |
 C0654,wiki/11_two_point_delta.md,78,11b17b18b9,,| MAF under-report | `≥ +10` | `0 … +8` | delta-relations/04 |
-C0655,wiki/11_two_point_delta.md,79,9394ca228b,,| Exhaust backpressure | `≤ −10` (elevated `≤ −12`) | `≈ 0` at low idle | delta-relations/05 |
+C0655,wiki/11_two_point_delta.md,79,3753ee6d3b,,| Exhaust backpressure | `≤ −10` (elevated `≤ −12`) | `≈ 0` at low idle (inside the healthy \|trim\| ≤ 5 band) | delta-relations/05 |
 C0656,wiki/11_two_point_delta.md,85,5d01c5a737,,| Worn piston rings | `ΔHC ≥ +100` (15→180) | delta-relations/07 |
 C0657,wiki/11_two_point_delta.md,86,954d8a903a,,| Worn valve seals | `ΔHC ≤ −50` (120→15) | delta-relations/07 |
 C0658,wiki/11_two_point_delta.md,87,2aafce00da,,| Flat cam (breathing misfire) | elevated `O₂ ≥ ~2.5` | delta-relations/07 |
@@ -723,7 +719,7 @@ C0721,wiki/12_corpus_eval_discipline.md,59,c71d2f5ded,NON_DOMAIN,report** (REWOR
 C0722,wiki/12_corpus_eval_discipline.md,63,0b08c333d5,,"| **M1** | histogram `winner_score − correct_rule_score` over OUTRANKED | whether **any** bounded discriminator (≤0.10) can work; if most gaps > 0.10, **stop weight-tuning** — only re-architecture or new signal helps. **Highest-value single experiment.** |"
 C0723,wiki/12_corpus_eval_discipline.md,64,328a8737b2,,| **M2** | count `degradation_mode` (FULL_FUSION vs GAS_DOMINANT) | whether the ceiling is gas-bound (then OBD-side fusion can't move it) |
 C0724,wiki/12_corpus_eval_discipline.md,65,92099319df,,"| **M3** | count valid payloads silently rejected at Stage-A (O₂ enum gap, DTC hex/decimal regex) | free recall recoverable before any rework |"
-C0725,wiki/12_corpus_eval_discipline.md,66,5c0becbcc3,,| **F1** | consolidate the two registries (REG-V2 shim ↔ `global_fault_registry`) | known **+4 cases → 52.7 %** earned gain; unblocks the harness |
+C0725,wiki/12_corpus_eval_discipline.md,66,5fe18ce8b3,,"| **F1** | consolidate the two registries (REG-V2 shim ↔ `global_fault_registry`) | known **+4 cases → 52.7 %** earned gain; unblocks the harness. Done: the v1 registry is deleted (T-AUD-171, ADR-0012) |"
 C0726,wiki/12_corpus_eval_discipline.md,67,a1ed30b550,,| **F3** | reconcile dual engine-warmed thresholds (70 °C vs 75 °C — `COMWIKI-04`) | removes inconsistent gating |
 C0727,wiki/12_corpus_eval_discipline.md,72,584eed26e9,NON_DOMAIN,(`COMWIKI-02` `CONCEPT_PROVENANCE`: observed / derived / imputed / synthetic / manual-override /
 C0728,wiki/12_corpus_eval_discipline.md,75,aba0f60c4c,NON_DOMAIN,"""data is the constraint"" hypothesis. Calibration (`COMWIKI-09`) and any accuracy claim depend on"
@@ -744,7 +740,7 @@ C0742,wiki/13_proposals_register.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0743,wiki/13_proposals_register.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
 C0744,wiki/13_proposals_register.md,8,3ac27617e2,NON_DOMAIN,"summary: ""The consolidated signal/noise register for COMLab v2: every new field/fault/flag this wiki introduces, its named consumer + code path, its proposal ID, and lifecycle status. Mirrors comlab/config/proposals/ and the tasks/PROGRESS.md fusion-consumer rows."""
 C0745,wiki/13_proposals_register.md,10,6546544802,NON_DOMAIN,"related_chunks: [COMWIKI-02, COMWIKI-08, COMWIKI-10, COMWIKI-11]"
-C0746,wiki/13_proposals_register.md,11,933445fd55,,"sources: [comlab/config/proposals/{README,proposals,entries}.yaml, tasks/PROGRESS.md, AGENTS.md rule 4]"
+C0746,wiki/13_proposals_register.md,11,3748d55db0,,"sources: [""comlab/config/proposals/{README,proposals,entries}.yaml"", tasks/PROGRESS.md, AGENTS.md rule 4]"
 C0747,wiki/13_proposals_register.md,16,b7b9c2a248,,"Per `AGENTS.md` rule 4, a new field/fault ships only with a **named consumer + code path**, and"
 C0748,wiki/13_proposals_register.md,17,5353c9cf50,NON_DOMAIN,"v2-new tokens are registered as **proposals** (in `comlab/config/proposals/`, never silently in"
 C0749,wiki/13_proposals_register.md,25,8ee3020362,NON_DOMAIN,"consumer named,            live reader exists in        passes T-SEM-4 gate,"
@@ -767,30 +763,30 @@ C0765,wiki/13_proposals_register.md,49,094242516a,,| T-COMV2-MAF-LIN-1 | OBD `w_
 C0766,wiki/13_proposals_register.md,50,c7cc710baf,,| T-COMV2-LTFT-CELL-1 | OBD `ltft_cell_vector` | `fault_atlas_router.py` | DEP-12 · `EP-OBD-12` |
 C0767,wiki/13_proposals_register.md,51,7da2d7d792,,| T-COMV2-CTXMOD-1 | SymptomLab `load_state` (cap 65 % trust) | `symptom_router.py` / `fault_atlas_router.py` | DEP-13 · `COMLab-B` |
 C0768,wiki/13_proposals_register.md,52,a3d3cd426a,,| T-COMV2-DELTA-1 | two-point frames → `delta_signature` (ΔTrim/Δgas/ΔO₂) | `analytics/delta_engine.py` → `fault_atlas_router.py` Phase 5 | `COMLab-DELTA` (closes OBDLab FU-2) |
-C0769,wiki/13_proposals_register.md,58,b76a554e8b,,| `EP-COM-05` | cross-cutting | `perception_contradiction.py:detect` (semantic-coherence) | proposed |
-C0770,wiki/13_proposals_register.md,59,7de232e914,,| `EP-COM-04` | P06XX | `ecu_hardware_checker.py:ECUHardwareChecker` | proposed |
-C0771,wiki/13_proposals_register.md,60,55df8c1a7e,,| `EP-COM-06` | cross-cutting | `fault_atlas_router.py:FaultAtlasRouter._discriminator_table` (signature matrix) | proposed |
-C0772,wiki/13_proposals_register.md,61,c32ee0174d,,| `EP-COM-15` | cross-cutting | `tests/integration/test_truth_perception.py:test_cases` (truth-perception corpus) | proposed |
-C0773,wiki/13_proposals_register.md,62,7adaaafe53,,| `COMLab-A` | symptom-prior-routing | `fault_atlas_router.py:FaultAtlasRouter` (tier_1/tier_2 → fault-family keys) | proposed |
-C0774,wiki/13_proposals_register.md,63,25f73e2de4,NON_DOMAIN,| `COMLab-B` | symptom-prior-routing | `T-COMV2-CTXMOD-1` (`load_state` context modifier) | proposed |
-C0775,wiki/13_proposals_register.md,64,12a1c81add,NON_DOMAIN,| `COMLab-DELTA` | cross-lab-delta | `analytics/delta_engine.py` (`T-COMV2-DELTA-1`) | proposed · Gate-Capture-gated |
-C0776,wiki/13_proposals_register.md,65,04ad0c99e7,,"| `COMLab-OIL-KG-NODES` | fault-atlas-kg | `proposals/entries.yaml` (5 oil-burn nodes, proposal-only) | proposed · live verdict stays MW-001..003 |"
-C0777,wiki/13_proposals_register.md,67,a246a4769c,NON_DOMAIN,## C. v2-new tokens introduced by this wiki
-C0778,wiki/13_proposals_register.md,73,5f67a4a967,NON_DOMAIN,| provenance flags (`COMWIKI-02` `CONCEPT_PROVENANCE`) | eval harness + Stage-A gates + calibration split | proposal · ships with Gate-Data |
-C0779,wiki/13_proposals_register.md,74,7f419c9bb2,,| freeze-frame as conditional evidence (`COMWIKI-02`) | `T-COMV2-NOSTART-1` + fusion intermittent-fault branch | proposal · `EP-DTC-NOSTART-1` |
-C0780,wiki/13_proposals_register.md,75,2e548f745f,NON_DOMAIN,"| `delta_signature` / Δ noise floors / abstain set (`COMWIKI-11`) | `analytics/delta_engine.py`, `tests/unit/test_delta_engine.py` | proposal · `COMLab-DELTA` |"
-C0781,wiki/13_proposals_register.md,76,cfb3067075,NON_DOMAIN,| posterior/LR confidence tiers (`COMWIKI-09`) | `schemas/vocabulary.py` tier defs + calibrator | proposal · ships with Gate-Data |
-C0782,wiki/13_proposals_register.md,77,a79a5c3d7f,NON_DOMAIN,| top-k differential as primary output (`COMWIKI-10`) | `schemas/response.py` `DifferentialSiblingOut` (already emitted) | pinned-on-build |
-C0783,wiki/13_proposals_register.md,81,5e08a7ed2e,,"`EP-DTC-02` (graduated, taxonomy backbone), `EP-DTC-01`, `EP-OBD-14`, plus the OBD input-field"
-C0784,wiki/13_proposals_register.md,84,271065f416,NON_DOMAIN,## High-risk index (from the engine proposal §9)
-C0785,wiki/13_proposals_register.md,88,d1e6dc880e,,"| HR-1 | sensor_fault component-vs-system | `EP-COM-05`, `EP-COM-04`, `EP-OBD-14`, `EP-OBD-17` |"
-C0786,wiki/13_proposals_register.md,89,0117687186,,"| HR-2 | lean/rich cross-layer drift | `EP-COM-05`, `EP-COM-03`, `EP-COM-15` |"
-C0787,wiki/13_proposals_register.md,90,a10aef549e,,"| HR-3 | VVT/cam_timing strategy separation | `EP-COM-06`, `EP-DTC-02` |"
-C0788,wiki/13_proposals_register.md,94,4f17e6e675,,**13 fusion consumers** REGISTERED_IN **tasks/PROGRESS.md** AS **named readers** (anti-orphan)
-C0789,wiki/13_proposals_register.md,96,0ddb4cbb8b,NON_DOMAIN,**CONCEPT_GRADUATION** proposed → pinned → graduated VIA **T-SEM-4 gate**
-C0790,wiki/13_proposals_register.md,97,d3b02e35a4,NON_DOMAIN,**provenance flags / posterior tiers / delta_signature** ARE **v2-new tokens** WITH **named consumers**
-C0791,wiki/13_proposals_register.md,101,01889fce2b,NON_DOMAIN,- **CONCEPT_PROPOSAL_REGISTER** — Register of v2-new proposal tokens and config definitions. Consumer: `comlab/config/proposals/ (proposed)`.
-C0792,wiki/13_proposals_register.md,102,a160be8ab8,NON_DOMAIN,- **CONCEPT_GRADUATION** — Proposed-to-graduated lifecycle gating via T-SEM-4. Consumer: `COMLab lifecycle`.
+C0769,wiki/13_proposals_register.md,63,b76a554e8b,,| `EP-COM-05` | cross-cutting | `perception_contradiction.py:detect` (semantic-coherence) | proposed |
+C0770,wiki/13_proposals_register.md,64,80bd7b7442,,"| `EP-COM-04` | P06XX | `fault_atlas_router.py:FaultAtlasRouter.route` (checker deleted, T-AUD-188) | proposed |"
+C0771,wiki/13_proposals_register.md,65,55df8c1a7e,,| `EP-COM-06` | cross-cutting | `fault_atlas_router.py:FaultAtlasRouter._discriminator_table` (signature matrix) | proposed |
+C0772,wiki/13_proposals_register.md,66,c32ee0174d,,| `EP-COM-15` | cross-cutting | `tests/integration/test_truth_perception.py:test_cases` (truth-perception corpus) | proposed |
+C0773,wiki/13_proposals_register.md,67,7adaaafe53,,| `COMLab-A` | symptom-prior-routing | `fault_atlas_router.py:FaultAtlasRouter` (tier_1/tier_2 → fault-family keys) | proposed |
+C0774,wiki/13_proposals_register.md,68,25f73e2de4,NON_DOMAIN,| `COMLab-B` | symptom-prior-routing | `T-COMV2-CTXMOD-1` (`load_state` context modifier) | proposed |
+C0775,wiki/13_proposals_register.md,69,12a1c81add,NON_DOMAIN,| `COMLab-DELTA` | cross-lab-delta | `analytics/delta_engine.py` (`T-COMV2-DELTA-1`) | proposed · Gate-Capture-gated |
+C0776,wiki/13_proposals_register.md,70,04ad0c99e7,,"| `COMLab-OIL-KG-NODES` | fault-atlas-kg | `proposals/entries.yaml` (5 oil-burn nodes, proposal-only) | proposed · live verdict stays MW-001..003 |"
+C0777,wiki/13_proposals_register.md,72,a246a4769c,NON_DOMAIN,## C. v2-new tokens introduced by this wiki
+C0778,wiki/13_proposals_register.md,78,5f67a4a967,NON_DOMAIN,| provenance flags (`COMWIKI-02` `CONCEPT_PROVENANCE`) | eval harness + Stage-A gates + calibration split | proposal · ships with Gate-Data |
+C0779,wiki/13_proposals_register.md,79,7f419c9bb2,,| freeze-frame as conditional evidence (`COMWIKI-02`) | `T-COMV2-NOSTART-1` + fusion intermittent-fault branch | proposal · `EP-DTC-NOSTART-1` |
+C0780,wiki/13_proposals_register.md,80,2e548f745f,NON_DOMAIN,"| `delta_signature` / Δ noise floors / abstain set (`COMWIKI-11`) | `analytics/delta_engine.py`, `tests/unit/test_delta_engine.py` | proposal · `COMLab-DELTA` |"
+C0781,wiki/13_proposals_register.md,81,cfb3067075,NON_DOMAIN,| posterior/LR confidence tiers (`COMWIKI-09`) | `schemas/vocabulary.py` tier defs + calibrator | proposal · ships with Gate-Data |
+C0782,wiki/13_proposals_register.md,82,a79a5c3d7f,NON_DOMAIN,| top-k differential as primary output (`COMWIKI-10`) | `schemas/response.py` `DifferentialSiblingOut` (already emitted) | pinned-on-build |
+C0783,wiki/13_proposals_register.md,86,5e08a7ed2e,,"`EP-DTC-02` (graduated, taxonomy backbone), `EP-DTC-01`, `EP-OBD-14`, plus the OBD input-field"
+C0784,wiki/13_proposals_register.md,89,271065f416,NON_DOMAIN,## High-risk index (from the engine proposal §9)
+C0785,wiki/13_proposals_register.md,93,d1e6dc880e,,"| HR-1 | sensor_fault component-vs-system | `EP-COM-05`, `EP-COM-04`, `EP-OBD-14`, `EP-OBD-17` |"
+C0786,wiki/13_proposals_register.md,94,0117687186,,"| HR-2 | lean/rich cross-layer drift | `EP-COM-05`, `EP-COM-03`, `EP-COM-15` |"
+C0787,wiki/13_proposals_register.md,95,a10aef549e,,"| HR-3 | VVT/cam_timing strategy separation | `EP-COM-06`, `EP-DTC-02` |"
+C0788,wiki/13_proposals_register.md,99,4f17e6e675,,**13 fusion consumers** REGISTERED_IN **tasks/PROGRESS.md** AS **named readers** (anti-orphan)
+C0789,wiki/13_proposals_register.md,101,0ddb4cbb8b,NON_DOMAIN,**CONCEPT_GRADUATION** proposed → pinned → graduated VIA **T-SEM-4 gate**
+C0790,wiki/13_proposals_register.md,102,d3b02e35a4,NON_DOMAIN,**provenance flags / posterior tiers / delta_signature** ARE **v2-new tokens** WITH **named consumers**
+C0791,wiki/13_proposals_register.md,106,01889fce2b,NON_DOMAIN,- **CONCEPT_PROPOSAL_REGISTER** — Register of v2-new proposal tokens and config definitions. Consumer: `comlab/config/proposals/ (proposed)`.
+C0792,wiki/13_proposals_register.md,107,a160be8ab8,NON_DOMAIN,- **CONCEPT_GRADUATION** — Proposed-to-graduated lifecycle gating via T-SEM-4. Consumer: `COMLab lifecycle`.
 C0793,wiki/14_sources_appendices.md,2,4e80077e13,NON_DOMAIN,chunk_id: COMWIKI-14
 C0794,wiki/14_sources_appendices.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0795,wiki/14_sources_appendices.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
