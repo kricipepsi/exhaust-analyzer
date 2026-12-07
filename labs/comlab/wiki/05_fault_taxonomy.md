@@ -14,7 +14,7 @@ entities_defined:
 - RULE_GAS_ROUTE
 - RULE_TRIM_GRAMMAR
 fault_nodes: 30 (ERR-RM-001..007, ERR-LC-001..007, ERR-MF-001..007, ERR-SF-001..006,
-  ERR-EF-001..002, OPTIMAL_HEALTH) — per-node detail authoritative in the frozen comlab/config/kg/*.json;
+  ERR-EF-001..002, OPTIMAL_HEALTH) — per-node detail was in the v1 comlab/config/kg/*.json (deleted in T-AUD-173, ADR-0012);
   this chunk is the taxonomy table over them
 related_chunks:
 - COMWIKI-02
@@ -25,22 +25,19 @@ sources:
 - COMLab_HLD.md §5
 - COMLab_LLD.md §8
 - vocabulary.py FaultFamily
-- global_fault_registry.json
-- comlab/config/kg/*.json (frozen)
+- global_fault_registry.json (deleted in T-AUD-171)
+- comlab/config/kg/*.json (frozen; deleted in T-AUD-173)
 node_type: wiki
 lab: comlab
 module: comlab
 subsystem: fault-taxonomy
 implements:
 - labs/comlab/comlab/core/fault_atlas_router.py
-- labs/comlab/comlab/config/global_fault_registry.json
 consumers:
 - 'comlab: labs/comlab/comlab/core/fault_atlas_router.py RULE_GAS_ROUTE / taxonomy-table
   routing'
-- 'comlab: labs/comlab/comlab/core/fault_atlas_kg.py fault_id enrichment'
 drift_guards:
 - labs/comlab/tests/unit/test_fault_atlas_router.py
-- labs/comlab/tests/e2e/test_kg_registry_consistency.py
 tags:
 - comlab
 - fault-taxonomy
@@ -51,9 +48,9 @@ source: labs/comlab/wiki/05_fault_taxonomy.md
 # Fault Taxonomy — 30 nodes, 12 families
 
 This is the machine-readable taxonomy table for the KG nodes. Each row maps a `fault_id` to its
-diagnostic fingerprint. The rule engine (Stage B) reads `cross_domain_matrix` values from
-`global_fault_registry.json`; the KG (Stage C) reads enrichment from the **frozen**
-`comlab/config/kg/*.json`. The per-node prose that lived in the v1 `ERR-*.md` docs is archived
+diagnostic fingerprint. **v1 table (ADR-0012):** the `ERR-*` ids below were the keys of the v1
+`global_fault_registry.json` and `comlab/config/kg/*.json`, both deleted (T-AUD-171, T-AUD-173). The v2 rules in
+`registry/rules/*.json` use other ids (for example `RM-004`); no v1 id appears there. The per-node prose that lived in the v1 `ERR-*.md` docs is archived
 (`ARCHIVE/2026-06-20_comlab_wiki_v1/`); cite a node as `COMWIKI-05 §FAULT_<id>`.
 
 **12 families:** 6 enumerated below with rows (`rich_mixture`, `lean_condition`, `misfire`,
@@ -96,7 +93,7 @@ diagnostic fingerprint. The rule engine (Stage B) reads `cross_domain_matrix` va
 | ERR-EF-002 | closed_loop_fuel_control_disabled | ecu_fault | ALL | (open-loop fixed enrichment) | not tracking | P0140, OL flag |
 | OPTIMAL_HEALTH | optimal_health | no_fault | ALL | NORMAL_OPERATION | within ±5 % | none |
 
-> Registry note: `global_fault_registry.json` also retains three legacy v0.1 IDs
+> Registry note (v1; the file is deleted, T-AUD-171, so F1 is done): `global_fault_registry.json` retained three legacy v0.1 IDs
 > (`ERR-E1-M032`→`ERR-LC-005`, `ERR-E2-I104`→`ERR-MF-001`, `ERR-E3-F501`→`ERR-RM-005`). The
 > registry-consolidation task (`OPEN_LEVERS F1`, `COMWIKI-12`) folds the two split registries and
 > remaps these rows — a known **+4 cases → 52.7 %** earned gain.
@@ -149,7 +146,7 @@ adding fuel (compensating lean); **negative** = pulling fuel (compensating rich)
 **CONCEPT_TAXONOMY_TABLE** MAPS **fault_id** TO **family/horizon/gas_state/trim/DTC fingerprint**
 **chemical_state** ROUTES_VIA **RULE_GAS_ROUTE** INTO **candidate fault set**
 **one gas state → many faults** MOTIVATES **TEST_TWO_POINT (COMWIKI-11)**
-**global_fault_registry.json + comlab/config/kg/*.json** ARE **the machine-readable source** (frozen)
+**registry/rules/*.json** IS **the machine-readable source** (v2; the v1 registry and KG files are deleted)
 **legacy v0.1 IDs** REMAPPED_BY **OPEN_LEVERS F1 (COMWIKI-12)**
 **ERR-RM-001** ROUTED-BY **rich_mixture**
 **ERR-LC-001** ROUTED-BY **lean_condition**
