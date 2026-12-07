@@ -211,8 +211,8 @@ class VinDNA:
     resolved_horizon: Horizon = Horizon.MODERN  # lld: §6.4 — DNALab-computed
 
     # -- Clinical RPM target (contract §4.1, §6.5) -------------------------
-    # source: OBD_VOCABULARY §3.2 — Euro 1 NA 1.0L baseline
-    stress_idle_rpm_target: int = 3000
+    # source: IDLE_RPM_SOLUTION.md decision 3 — STRESS_DEFAULT
+    stress_idle_rpm_target: int = 3750
     # source: DBS/docs/vehicles_petrol_specimens.csv P14_rated_rpm
     rated_rpm: int | None = None
 

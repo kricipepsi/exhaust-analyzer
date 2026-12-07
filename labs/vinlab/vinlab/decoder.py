@@ -717,13 +717,7 @@ class RobustVINDecoder:
             conf_flags.append("euro_unknown")
             # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8 — era from the model year; no year stays LEGACY
             horizon = _year_to_horizon(model_year) if model_year is not None else Horizon.LEGACY
-        _stress_idle_rpm_target = stress_idle_rpm(
-            euro=_euro_emission_category if euro_known else "",  # "" takes the horizon fallback (LLD § 9)
-            induction=_induction_type,
-            fuel_delivery=_fuel_delivery_type,
-            displacement=_engine_displacement_liters,
-            horizon=horizon,
-        )
+        _stress_idle_rpm_target = stress_idle_rpm(noise_rpm=_noise_rpm, rated_rpm=_rated_rpm)
 
         _confidence = self._compute_confidence(conf_flags)
 

@@ -1,53 +1,39 @@
-"""engine class -> stress_idle_rpm_target mapping.
+"""Per-vehicle stress_idle_rpm_target derivation.
 
-Per OBD_VOCABULARY.md §3.2: the clinically useful high-RPM measurement point
-is VIN-dependent. This module derives the per-vehicle target from emission
-category, induction type, fuel delivery, displacement, and horizon.
+Sources: IDLE_RPM_SOLUTION.md decision 3 and UNECE R51 03 Annex 3 3.2.5.3.2.1.
 """
 
 from __future__ import annotations
 
-from vinlab.models import Horizon
+__all__ = ["STRESS_DEFAULT", "STRESS_MAX", "STRESS_MIN", "stress_idle_rpm"]
 
-__all__ = ["stress_idle_rpm"]
+# source: labs/comlab/comlab/schemas/ingestion.py stress_idle_rpm_target Field(ge=2800, le=5000)
+STRESS_MIN = 2800
+STRESS_MAX = 5000
+# source: IDLE_RPM_SOLUTION.md decision 3
+STRESS_DEFAULT = 3750
 
-# source: OBD_VOCABULARY.md §3.2 stress_idle_rpm_target table
-# source: PATH_FORWARD.md Risk 2 update — peak-stress idle RPM correction
-# source: task T-VL-4 build scripts — Euro-era fallback tiers
 
+def stress_idle_rpm(noise_rpm: int | None, rated_rpm: int | None) -> int:
+    """Return the per-vehicle stress-idle RPM target bounded to [STRESS_MIN, STRESS_MAX].
 
-def stress_idle_rpm(
-    euro: str,
-    induction: str,
-    fuel_delivery: str,
-    displacement: float,
-    horizon: Horizon,
-) -> int:
-    """Return the stress-idle RPM target for a given vehicle profile.
-
-    Args:
-        euro: EuroEmissionCategory value (EURO_1 .. EURO_7).
-        induction: InductionType value.
-        fuel_delivery: FuelDeliveryType value.
-        displacement: Engine displacement in litres.
-        horizon: Resolved Horizon for fallback when euro is unknown.
+    Order:
+    1. U.2 stationary noise-test speed (``noise_rpm``) if inside [STRESS_MIN, STRESS_MAX].
+    2. UNECE R51 03 Annex 3 3.2.5.3.2.1 target from ``rated_rpm`` if inside [STRESS_MIN, STRESS_MAX].
+    3. ``STRESS_DEFAULT`` (3750).
     """
-    # Match table from T-VL-4 build rules + OBD_VOCABULARY.md §3.2
-    if euro == "EURO_1" and induction == "NATURALLY_ASPIRATED":
-        return 3000  # source: Euro 1 NA baseline — legacy headroom
-    if euro in ("EURO_2", "EURO_3") and induction == "NATURALLY_ASPIRATED" and displacement < 2.0:
-        return 3500  # source: Euro 2-3 NA small-displacement
-    if euro in ("EURO_3", "EURO_4") and induction == "NATURALLY_ASPIRATED" and displacement >= 2.0:
-        return 4000  # source: Euro 3-4 NA large-displacement
-    if euro in ("EURO_4", "EURO_5") and induction == "TURBOCHARGED":
-        return 4000  # source: Euro 4-5 turbo — boost ramps engage
-    if euro in ("EURO_5", "EURO_6") and fuel_delivery == "GDI":
-        return 4500  # source: Euro 5-6 GDI — HPFP fully loaded
+    if noise_rpm is not None and STRESS_MIN <= noise_rpm <= STRESS_MAX:
+        return noise_rpm
 
-    # Fallback by horizon when euro is absent or unrecognised
-    if horizon == Horizon.LEGACY:
-        return 3000
-    if horizon == Horizon.ADAPTIVE:
-        return 3500
-    # MODERN or unknown
-    return 4000
+    if rated_rpm is not None and rated_rpm > 0:
+        # source: UNECE R51 03 Annex 3 3.2.5.3.2.1
+        if rated_rpm <= 5000:
+            r51 = round(0.75 * rated_rpm)
+        elif rated_rpm < 7500:
+            r51 = 3750
+        else:
+            r51 = round(0.5 * rated_rpm)
+        if STRESS_MIN <= r51 <= STRESS_MAX:
+            return r51
+
+    return STRESS_DEFAULT

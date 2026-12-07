@@ -35,7 +35,7 @@ def test_vin_dna_instantiates_with_defaults():
     assert dna.fuel_delivery_type == "PORT_INJECTION"
     assert dna.euro_emission_category == "EURO_1"
     assert dna.resolved_horizon == "HORIZON_MODERN"
-    assert dna.stress_idle_rpm_target == 3000
+    assert dna.stress_idle_rpm_target == 3750
     assert dna.confidence == "NONE"
     assert dna.air_metering_strategy == "MAP_ONLY_SPEED_DENSITY"
     assert dna.rated_rpm is None

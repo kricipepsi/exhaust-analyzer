@@ -75,7 +75,7 @@ def test_no_row_2005_takes_adaptive_from_year(vref_copy, monkeypatch):
     dna, flags = _decode(vref_copy(), NO_ROW_2005_VIN, monkeypatch)
     assert dna.model_year == 2005
     assert dna.resolved_horizon == Horizon.ADAPTIVE
-    assert dna.stress_idle_rpm_target == 3500  # ADAPTIVE fallback, not the EURO_1 NA 3000
+    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
     assert dna.euro_emission_category == EuroEmissionCategory.EURO_1
     assert "euro_unknown" in flags
 
@@ -84,14 +84,14 @@ def test_no_row_1995_stays_legacy(vref_copy, monkeypatch):
     # PIN
     dna, _ = _decode(vref_copy(), NO_ROW_1995_VIN, monkeypatch)
     assert dna.resolved_horizon == Horizon.LEGACY
-    assert dna.stress_idle_rpm_target == 3000
+    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
 
 
 def test_no_year_no_row_stays_legacy_with_flag(vref_copy, monkeypatch):
     dna, flags = _decode(vref_copy(), NO_YEAR_VIN, monkeypatch)
     assert dna.model_year is None
     assert dna.resolved_horizon == Horizon.LEGACY
-    assert dna.stress_idle_rpm_target == 3000
+    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
     assert "euro_unknown" in flags
 
 
@@ -113,33 +113,37 @@ def test_euro5_row_stays_modern(vref_copy, monkeypatch):
     assert "euro_unknown" not in flags
 
 
-def test_euro4_row_keeps_euro_stress_rule(vref_copy):
-    # PIN: EURO_4 NA >= 2.0 L is 4000 by the euro rule; the ADAPTIVE fallback would give 3500
-    decoder = vref_copy("UPDATE engine_ref SET displacement_cc = 2000 WHERE engine_code = 'EJ20'")
+def test_stress_target_takes_vref_noise_rpm(vref_copy):
+    decoder = vref_copy("UPDATE engine_ref SET noise_rpm = 4500 WHERE engine_code = 'EJ20'")
     dna = decoder.decode_vin_payload(EURO4_VIN)
-    assert dna.engine_displacement_liters == 2.0
+    assert dna.stress_idle_rpm_target == 4500
+
+
+def test_stress_target_takes_r51_from_rated_rpm(vref_copy):
+    decoder = vref_copy("UPDATE engine_ref SET noise_rpm = NULL, rated_rpm = 8000 WHERE engine_code = 'EJ20'")
+    dna = decoder.decode_vin_payload(EURO4_VIN)
     assert dna.stress_idle_rpm_target == 4000
 
 
 @pytest.mark.parametrize(
-    ("euro_norm", "euro", "horizon", "stress", "flagged"),
+    ("euro_norm", "euro", "horizon", "flagged"),
     [
-        # recognised after strip() and lower(): the euro rule decides (EURO_4 NA >= 2.0 L)
-        (" EuRo 4 ", EuroEmissionCategory.EURO_4, Horizon.ADAPTIVE, 4000, False),
-        # blank: unknown, the 2003 model year decides and the stress RPM takes the ADAPTIVE fallback
-        ("", EuroEmissionCategory.EURO_1, Horizon.ADAPTIVE, 3500, True),
-        ("  ", EuroEmissionCategory.EURO_1, Horizon.ADAPTIVE, 3500, True),
+        # recognised after strip() and lower(): the euro rule decides the horizon
+        (" EuRo 4 ", EuroEmissionCategory.EURO_4, Horizon.ADAPTIVE, False),
+        # blank: unknown, the 2003 model year decides the horizon
+        ("", EuroEmissionCategory.EURO_1, Horizon.ADAPTIVE, True),
+        ("  ", EuroEmissionCategory.EURO_1, Horizon.ADAPTIVE, True),
     ],
     ids=["mixed_case_spaces", "empty", "whitespace"],
 )
-def test_euro_norm_is_matched_after_strip_and_lower(vref_copy, monkeypatch, euro_norm, euro, horizon, stress, flagged):
+def test_euro_norm_is_matched_after_strip_and_lower(vref_copy, monkeypatch, euro_norm, euro, horizon, flagged):
     decoder = vref_copy(
         "UPDATE engine_ref SET euro_norm = ?, displacement_cc = 2000 WHERE engine_code = 'EJ20'", (euro_norm,)
     )
     dna, flags = _decode(decoder, EURO4_VIN, monkeypatch)
     assert dna.euro_emission_category == euro
     assert dna.resolved_horizon == horizon
-    assert dna.stress_idle_rpm_target == stress
+    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
     assert ("euro_unknown" in flags) is flagged
 
 
@@ -158,7 +162,7 @@ def test_null_euro_row_takes_year(vref_copy, monkeypatch):
     dna, flags = _decode(decoder, F16D3_VIN, monkeypatch)
     assert dna.model_year == 2008
     assert dna.resolved_horizon == Horizon.ADAPTIVE
-    assert dna.stress_idle_rpm_target == 3500
+    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
     assert dna.euro_emission_category == EuroEmissionCategory.EURO_1
     assert "euro_unknown" in flags
 
@@ -179,7 +183,7 @@ def test_unrecognised_euro_string_is_unknown(vref_copy, monkeypatch):
     assert dna.model_year == 2008
     assert dna.resolved_horizon == Horizon.ADAPTIVE
     assert dna.euro_emission_category == EuroEmissionCategory.EURO_1
-    assert dna.stress_idle_rpm_target == 3500
+    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
     assert "euro_unknown" in flags
 
 
