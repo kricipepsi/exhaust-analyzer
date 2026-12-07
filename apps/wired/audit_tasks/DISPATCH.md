@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-171` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | v1 retire registry file |
+| `T-AUD-169` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | v1 retire fault code hook |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-171` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/comlab/config/global_fault_registry.json` is gone, and no COMLab or wired code or test reads it.
-  `repo\apps\wired\audit_tasks/T-AUD-171_v1_retire_registry_file(2).md`
+**`T-AUD-169` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `LabPipelineAggregator.process()` has one path, the real router.
+  `repo\apps\wired\audit_tasks/T-AUD-169_v1_retire_fault_code_hook(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-171
+- **2/5** — 1: T-AUD-169
