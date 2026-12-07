@@ -265,8 +265,27 @@ def test_psa_xu_family():
     assert hint.config == "I4"
 
 
+# T-AUD-213: PSA ES9 / ESX 3.0 L V6 family
 def test_psa_es_family():
     hint = infer_cylinder("ES9J4S", 3.0, "CITROEN")
+    assert hint.count == 6
+    assert hint.config == "V6"
+
+
+def test_psa_esx_v6():
+    hint = infer_cylinder("ESXK", 2.9, "PEUGEOT")
+    assert hint.count == 6
+    assert hint.config == "V6"
+
+
+def test_psa_ew_still_i4():
+    hint = infer_cylinder("EW10J4", 2.0, "PEUGEOT")
+    assert hint.count == 4
+    assert hint.config == "I4"
+
+
+def test_psa_ep_still_i4():
+    hint = infer_cylinder("EP6C", 1.6, "CITROEN")
     assert hint.count == 4
     assert hint.config == "I4"
 
