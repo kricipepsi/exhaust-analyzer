@@ -146,7 +146,7 @@ def row_to_raw_inputs(row: dict[str, str]) -> dict[str, Any]:
         if val:
             gas[f] = float(val)
 
-    for f in ("decel_co_pct", "pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"):
+    for f in ("pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"):
         val = row.get(f, "").strip()
         if val:
             gas[f] = float(val)
