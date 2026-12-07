@@ -8,7 +8,7 @@ Branch `fix/T-AUD-172` from `fix/T-AUD-170` (57626a64). Commit 494254d8.
   (no KG) moves verbatim to `tests/e2e/test_chemical_signature_surface.py`. Lost: keep the old file name for one class.
 - `entries.yaml` `COMLab-OIL-KG` consumer named `fault_atlas_kg.py:FaultAtlasKG.resolve`; the conformance test
   `test_vocabulary_sae_iso_conformance.py::test_proposals_registry_conformance` needs an existing file. Re-pointed to
-  its one reader, `test_oil_consumption_kg.py:test_t_oil_3_proposal_registers_new_oil_fault_families` (precedent
+  a reader, `test_oil_consumption_kg.py:test_t_oil_3_proposal_registers_new_oil_fault_families` (precedent
   `EP-COM-15` names a test). Lost: delete the entry (decides the oil_consumption ledger's U-OIL-KG-1 plan from here).
 - Stale docstrings fixed: `response.py` `FaultEnrichment` (now `FaultAtlasRouter.route()`), `test_oracle_repin.py`
   `test_corpus_validates` (load_corpus.py has no KG reader).
@@ -27,3 +27,7 @@ Branch `fix/T-AUD-172` from `fix/T-AUD-170` (57626a64). Commit 494254d8.
 
 ## Time
 13:20-13:35 CET (t=15/1).
+
+## Correction 1 (review T-AUD-172-R, Hydrogen high, APPROVE)
+- F1 Low upheld: `response.py:110` and `:141` KG wording fixed.
+- F2 Low upheld (note text): `registry/tests/test_oil_no_kg_on_live_path.py:82` also reads `COMLab-OIL-KG`; the consumer pointer stays valid.
