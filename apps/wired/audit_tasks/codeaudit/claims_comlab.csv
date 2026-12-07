@@ -159,14 +159,14 @@ CK0224,K0261,labs/comlab/comlab/schemas/response.py,101,display headline length 
 CK0225,K0262,labs/comlab/comlab/schemas/response.py,102,,,,,NON_DOMAIN,,,
 CK0226,K0263,labs/comlab/comlab/schemas/response.py,104,differential siblings cap,5,count,per verdict,INTERNAL_PARAMETER,lld: §3.3 Q1 ruling,CK0101,
 CK0227,K0264,labs/comlab/comlab/schemas/response.py,117,mechanical failure mode length cap,280,characters,mechanical_failure_mode,INTERNAL_PARAMETER,lld: §3.3 FaultEnrichment.mechanical_failure_mode,CK0122,
-CK0228,K0265,labs/comlab/comlab/schemas/response.py,118,remediation steps count,1 – 8,count,ui_remediation_steps,INTERNAL_PARAMETER,lld: §3.3 FaultEnrichment.ui_remediation_steps,CK0221,
+CK0228,K0265,labs/comlab/comlab/schemas/response.py,118,remediation steps count,1 – 8,count,ui_remediation_steps,INTERNAL_PARAMETER,lld: §3.3 FaultEnrichment.ui_remediation_steps,,
 CK0229,K0266,labs/comlab/comlab/schemas/response.py,127,,,,,NON_DOMAIN,,,
 CK0230,K0267,labs/comlab/comlab/schemas/response.py,128,,,,,NON_DOMAIN,,,
 CK0231,K0268,labs/comlab/registry/integration_shim.py,133,DEFINITIVE evidence tier bonus,0.10,-,registry v2 score accumulation,INTERNAL_PARAMETER,convention: REG-V2-INTEGRATE spec §Context step 2,,
 CK0232,K0269,labs/comlab/registry/integration_shim.py,134,SUGGESTIVE evidence tier bonus,0.05,-,registry v2 score accumulation,INTERNAL_PARAMETER,convention: REG-V2-INTEGRATE spec §Context step 2,,
 CK0233,K0270,labs/comlab/registry/integration_shim.py,138,evidence tie-break score band,0.05,-,registry v2 ranking,INTERNAL_PARAMETER,"Empirical, Jaeger run 20260530-132635 FT-1 rank-2 slice: non-zero winner-vs-expected gaps are 0.05; exact edge included to recover that observed bucket.",,
 CK0234,K0271,labs/comlab/registry/integration_shim.py,139,float-noise epsilon,1e-9,-,score band edge,INTERNAL_PARAMETER,convention: absorb binary float noise at band edge,CK0059,
-CK0235,K0272,labs/comlab/registry/integration_shim.py,143,score ceiling,1.0,-,rule score clamp,INTERNAL_PARAMETER,convention: clamp upper bound; no rule may exceed,CK0061,
+CK0235,K0272,labs/comlab/registry/integration_shim.py,143,score ceiling,1.0,-,rule score clamp,INTERNAL_PARAMETER,convention: clamp upper bound; no rule may exceed,,
 CK0236,K0273,labs/comlab/registry/integration_shim.py,385,warm-engine ECT gate,70.0,°C,freeze-frame trims trusted,DIAGNOSTIC_THRESHOLD,Equals OBDLab ECT_WARM_THRESHOLD (OBDLab_KG_Wiki §9); comlab does not import obdlab.,,
 CK0237,K0274,labs/comlab/registry/integration_shim.py,672,DLC signal-ground drop,> 0.20,V,lean-bias electrical reference fault,DIAGNOSTIC_THRESHOLD,,,
 CK0238,K0275,labs/comlab/registry/integration_shim.py,673,KOEO MAP minus baro delta,≥ 5.0,kPa,rich-bias electrical reference fault,DIAGNOSTIC_THRESHOLD,,,
@@ -208,12 +208,11 @@ CK0280,K0313,labs/comlab/registry/integration_shim.py,958,,,,,NON_DOMAIN,,,
 CK0281,K0314,labs/comlab/registry/integration_shim.py,959,,,,,NON_DOMAIN,,,
 CK0283,K0316,labs/comlab/registry/integration_shim.py,962,idle trim (rich),≤ -10.0,%,C2 rich vs catalyst,DIAGNOSTIC_THRESHOLD,,,
 CK0284,K0317,labs/comlab/registry/integration_shim.py,963,catalyst index ratio,> 0.20,-,C2 catalyst failure,DIAGNOSTIC_THRESHOLD,,,
-CK0285,K0317,labs/comlab/registry/integration_shim.py,963,decel CO,> 0.8,% vol,C2 catalyst failure,DIAGNOSTIC_THRESHOLD,,,
 CK0288,K0332,labs/comlab/registry/integration_shim.py,1300,,,,,NON_DOMAIN,,,
 CK0289,K0333,labs/comlab/registry/integration_shim.py,1309,,,,,NON_DOMAIN,,,
 CK0290,K0334,labs/comlab/registry/integration_shim.py,1320,,,,,NON_DOMAIN,,,
 CK0291,K0335,labs/comlab/registry/integration_shim.py,1332,,,,,NON_DOMAIN,,,
-CK0292,K0337,labs/comlab/registry/integration_shim.py,1352,HIGH_ASSURANCE / routing confidence floor,0.70,-,winner_score,INTERNAL_PARAMETER,convention: HIGH_ASSURANCE threshold mirrors v1 fault_atlas_router.py L874 (>= 0.70),CK0056,"as CK0056: 09_calibration_confidence.md §CONCEPT_CONF_TIER puts HIGH_ASSURANCE at posterior ≳ 0.80; the cited router line is L78/L2389, not L874; T-AUD-23c: defensible or too small, no fix"
+CK0292,K0337,labs/comlab/registry/integration_shim.py,1352,HIGH_ASSURANCE / routing confidence floor,0.80,-,winner_score,INTERNAL_PARAMETER,wiki: 09 CW0375 (T-AUD-94),,RESOLVED T-AUD-94 (was 0.70; CW0375 ≳ 0.80)
 CK0293,K0340,labs/comlab/registry/integration_shim.py,1372,,,,,NON_DOMAIN,,,
 CK0294,K0341,labs/comlab/registry/integration_shim.py,1374,,,,,NON_DOMAIN,,,
 CK0295,K0344,labs/comlab/registry/schema_v2.py,238,rule base_weight default,0.70,-,registry v2 rule schema,INTERNAL_PARAMETER,,,
@@ -336,7 +335,7 @@ CK0411,K2842,labs/comlab/registry/rules/ignition_fault.json,43,rule base_weight,
 CK0412,K2848,labs/comlab/registry/rules/ignition_fault.json,57,knock-sensor DTC range,P0324–P0334,DTC,IF-002 gate,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
 CK0413,K2848,labs/comlab/registry/rules/ignition_fault.json,57,rule base_weight,0.86,score,IF-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0414,K2848,labs/comlab/registry/rules/ignition_fault.json,57,IF-002 raw score,1.01,score,POA_SIGNATURE cases (0.86 + 0.10 + 0.05),INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0415,K2848,labs/comlab/registry/rules/ignition_fault.json,57,score ceiling,1.0,-,rule score clamp,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0061,
+CK0415,K2848,labs/comlab/registry/rules/ignition_fault.json,57,score ceiling,1.0,-,rule score clamp,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0235,
 CK0416,K2848,labs/comlab/registry/rules/ignition_fault.json,57,DEFINITIVE evidence bonus,0.10,score,rule score,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0417,K2848,labs/comlab/registry/rules/ignition_fault.json,57,SUGGESTIVE evidence bonus,0.05,score,rule score,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0418,K2848,labs/comlab/registry/rules/ignition_fault.json,57,IF-002 score,0.91,score,SAMPLE_INVALID / chemistry-None cases (0.86 + 0.05),INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
@@ -378,7 +377,7 @@ CK0453,K2981,labs/comlab/registry/rules/mechanical_wear.json,8,hc,> 200,ppm,"MW-
 CK0454,K2981,labs/comlab/registry/rules/mechanical_wear.json,8,hc,> 200,ppm,"misfire, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
 CK0455,K2983,labs/comlab/registry/rules/mechanical_wear.json,20,hc,≥ 200.0,ppm,"MW-001 WORN_PISTON_RINGS, DEFINITIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
 CK0456,K2986,labs/comlab/registry/rules/mechanical_wear.json,28,co2,< 13.0,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
-CK0457,K2989,labs/comlab/registry/rules/mechanical_wear.json,36,o2,≥ 1.5,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
+CK0457,K2989,labs/comlab/registry/rules/mechanical_wear.json,36,o2,≤ 0.5,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,RESOLVED (was ≥ 1.5; W0589 < 0.5)
 CK0458,K2991,labs/comlab/registry/rules/mechanical_wear.json,43,rule base_weight,0.8,score,MW-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0459,K2998,labs/comlab/registry/rules/mechanical_wear.json,58,v1 GAS_ONLY confidence,0.70,score,v1 ERR-MW-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0460,K3000,labs/comlab/registry/rules/mechanical_wear.json,70,hc,≥ 200.0,ppm,"MW-002 WORN_VALVE_SEALS, DEFINITIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
@@ -389,7 +388,6 @@ CK0464,K3010,labs/comlab/registry/rules/mechanical_wear.json,98,ect_c,> 95.0,°C
 CK0465,K3010,labs/comlab/registry/rules/mechanical_wear.json,98,ect_c,> 90.0,°C,v1 ERR-MW-002,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
 CK0466,K3012,labs/comlab/registry/rules/mechanical_wear.json,110,ect_c,> 95.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §8,CK0464,
 CK0467,K3014,labs/comlab/registry/rules/mechanical_wear.json,117,rule base_weight,0.9,score,MW-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0468,K3022,labs/comlab/registry/rules/mechanical_wear.json,133,CO2,< 12,% vol,MW-004 WORN_ENGINE,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
 CK0469,K3022,labs/comlab/registry/rules/mechanical_wear.json,133,map_kpa,< 30.0,kPa,"MW-004 WORN_ENGINE, SUGGESTIVE (idle)",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,"RESOLVED T-COMA-32 (map_kpa < 30.0 row removed; weak-vacuum MAP floor unverified); low compression gives weak manifold vacuum, that is a higher absolute MAP; a MAP below 30 kPa is strong vacuum"
 CK0471,K3027,labs/comlab/registry/rules/mechanical_wear.json,148,rule base_weight,0.8,score,MW-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0472,K3033,labs/comlab/registry/rules/mechanical_wear.json,162,rpm,> 400,rpm,"MW-005 running-engine gate, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
@@ -465,7 +463,7 @@ CK0541,K3325,labs/comlab/registry/rules/no_fault.json,89,rule base_weight,0.93,s
 CK0542,K3326,labs/comlab/registry/rules/no_fault.json,91,rule confidence_ceiling,0.93,score,NF-001,INTERNAL_PARAMETER,master_gas_guide §2,,
 CK0543,K3343,labs/comlab/registry/rules/no_fault.json,121,hc,≤ 30.0,ppm,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
 CK0544,K3345,labs/comlab/registry/rules/no_fault.json,129,co,≤ 0.05,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
-CK0545,K3348,labs/comlab/registry/rules/no_fault.json,137,co2,≥ 14.6,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
+CK0545,K3348,labs/comlab/registry/rules/no_fault.json,137,co2,≥ 14.5,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,RESOLVED (was ≥ 14.6; W0404 14.5–15.5)
 CK0546,K3351,labs/comlab/registry/rules/no_fault.json,145,o2,≤ 0.5,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
 CK0547,K3353,labs/comlab/registry/rules/no_fault.json,153,nox,50.0,ppm,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §8.5,,"RESOLVED T-AUD-24e (was 300.0; healthy idle NOx near 0, NF-001 cap 50 ppm, T-AUD-23b CK0547)"
 CK0548,K3355,labs/comlab/registry/rules/no_fault.json,161,obd_lambda in_range lower edge,0.97,-,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
@@ -547,18 +545,17 @@ CK0623,K3567,labs/comlab/registry/rules/rich_mixture.json,174,rule base_weight,0
 CK0624,K3574,labs/comlab/registry/rules/rich_mixture.json,199,rule base_weight,0.9,score,RM-005,INTERNAL_PARAMETER,GAS_WIKI §7.28,,
 CK0625,K3579,labs/comlab/registry/rules/rich_mixture.json,222,rule base_weight,0.9,score,RM-006,INTERNAL_PARAMETER,GAS_WIKI §7.19,,
 CK0626,K3587,labs/comlab/registry/rules/sensor_fault.json,20,lambda_perception_delta,< -0.05,-,"SF-001 O2_SENSOR_BIASED_HIGH, DEFINITIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
-CK0627,K3590,labs/comlab/registry/rules/sensor_fault.json,28,o2_voltage,≥ 0.55,V,"SF-001 O2_SENSOR_BIASED_HIGH, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,
+CK0627,K3590,labs/comlab/registry/rules/sensor_fault.json,28,o2_voltage,> 0.6,V,"SF-001 O2_SENSOR_BIASED_HIGH, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,RESOLVED (was ≥ 0.55; OW0156 > 0.6)
 CK0628,K3592,labs/comlab/registry/rules/sensor_fault.json,45,rule base_weight,0.85,score,SF-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0629,K3594,labs/comlab/registry/rules/sensor_fault.json,48,,,,,NON_DOMAIN,,,
 CK0630,K3606,labs/comlab/registry/rules/sensor_fault.json,76,lambda_perception_delta,> 0.05,-,"SF-002 O2_SENSOR_BIASED_LOW, DEFINITIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
-CK0631,K3609,labs/comlab/registry/rules/sensor_fault.json,84,o2_voltage,≤ 0.35,V,"SF-002 O2_SENSOR_BIASED_LOW, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,
+CK0631,K3609,labs/comlab/registry/rules/sensor_fault.json,84,o2_voltage,< 0.4,V,"SF-002 O2_SENSOR_BIASED_LOW, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,RESOLVED (was ≤ 0.35; OW0154 < 0.4)
 CK0632,K3611,labs/comlab/registry/rules/sensor_fault.json,101,rule base_weight,0.85,score,SF-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0633,K3613,labs/comlab/registry/rules/sensor_fault.json,104,,,,,NON_DOMAIN,,,
-CK0634,K3620,labs/comlab/registry/rules/sensor_fault.json,118,o2_voltage stuck lean,< 0.20,V,SF-003 pegged upstream O2,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
-CK0635,K3620,labs/comlab/registry/rules/sensor_fault.json,118,o2_voltage stuck rich,> 0.80,V,SF-003 pegged upstream O2,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,OBD_VOCABULARY §12.1 gives stuck rich as pinned > 0.85 V
+CK0635,K3620,labs/comlab/registry/rules/sensor_fault.json,118,o2_voltage stuck rich,> 0.85,V,SF-003 pegged upstream O2,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED (was > 0.80; OW0079 > 0.85)
 CK0636,K3622,labs/comlab/registry/rules/sensor_fault.json,130,lambda_perception_delta,> 0.05,-,"SF-003 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,
 CK0637,K3624,labs/comlab/registry/rules/sensor_fault.json,138,lambda_perception_delta,< -0.05,-,"SF-003 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,
-CK0638,K3627,labs/comlab/registry/rules/sensor_fault.json,146,o2_voltage,≥ 0.8,V,"SF-003 NORMAL_OPERATION, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,OBD_VOCABULARY §12.1 gives stuck rich as pinned > 0.85 V; the rule gates at ≥ 0.8
+CK0638,K3627,labs/comlab/registry/rules/sensor_fault.json,146,o2_voltage,> 0.85,V,"SF-003 NORMAL_OPERATION, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,RESOLVED (was ≥ 0.8; OW0079 > 0.85)
 CK0640,K3636,labs/comlab/registry/rules/sensor_fault.json,163,rule base_weight,0.82,score,SF-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0641,K3637,labs/comlab/registry/rules/sensor_fault.json,165,rule confidence_ceiling,0.9,score,SF-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0642,K3638,labs/comlab/registry/rules/sensor_fault.json,166,,,,,NON_DOMAIN,,,
