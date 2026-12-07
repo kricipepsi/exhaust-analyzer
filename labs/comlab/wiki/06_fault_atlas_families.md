@@ -66,7 +66,7 @@ starvation vs EGR dilution vs pre-O₂ exhaust leak (false lean). This is the **
 family** — many members share `LEAN_MIXTURE` and a positive trim. KG: `lean_condition.json`.
 
 **misfire (7)** {#CONCEPT_FAM_MISFIRE} — combustion dropout. Discriminator: *ignition vs fuelling
-vs mechanical*, and *localised vs global* (the `per_cylinder_misfire_counts` localiser,
+vs mechanical*, and *localised vs global* (the proposed `per_cylinder_misfire_counts` localiser, a field COMLab removed in T-AUD-186,
 `T-COMV2-MISFIRE-LOC-1`). Spark (COP arc, gap erosion, primary winding) vs fuel (dead injector)
 vs compression (low-compression mechanical). KG: `misfire.json`.
 

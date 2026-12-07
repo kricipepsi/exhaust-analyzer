@@ -28,16 +28,12 @@ lab: comlab
 module: comlab
 subsystem: hardware-pruning
 implements:
-- labs/comlab/comlab/core/ecu_hardware_checker.py
 - apps/wired/wired/composition.py
 consumers:
-- 'comlab: labs/comlab/comlab/core/ecu_hardware_checker.py ECU-hardware digital-lie
-  evidence (fault_atlas_router.py:1312, ecu_fault family)'
 - 'comlab: labs/comlab/comlab/analytics/delta_engine.py VE polymorph selection'
 - 'comlab: labs/comlab/comlab/core/lab_pipeline_aggregator.py vin_confidence==NONE
   fatal gate (ERR-ABORT-004)'
 drift_guards:
-- labs/comlab/tests/unit/test_ecu_hardware_checker.py
 - labs/comlab/tests/unit/test_t_aud_4q_no_projector.py
 tags:
 - comlab
@@ -95,7 +91,8 @@ induction_type = TURBO/SUPERCHARGED      └─ boost-specific rules + Δ sign i
 
 `air_metering_strategy` changes how `ve_pct` is computed and how COMLab evaluates VE-based
 operators. **This is the gate that the reworked delta module also branches on first**
-(`COMWIKI-11` `RULE_DELTA_GATE`).
+(`COMWIKI-11` `RULE_DELTA_GATE`). COMLab no longer reads `ve_pct` (removed in T-AUD-186); the delta module
+reads `air_metering_strategy` from its own frame.
 
 | Strategy | VE source | COMLab implication |
 |---|---|---|
@@ -142,8 +139,8 @@ display); the uncertainty is in Stage-B scoring, not the enrichment.
 
 ## Core Entities
 
-- **CONCEPT_LABDNAVIEW** — Projection of the full VehicleDNA into three slim, read-only views for each emitter lab. Consumer: `comlab/core/ecu_hardware_checker.py`.
-- **RULE_HW_PRUNE** — Candidate fault elimination based on hardware-flag mismatch in DNA. Consumer: `comlab/core/ecu_hardware_checker.py (Stage B Pass 2)`.
-- **CONCEPT_VE_POLYMORPH** — Polymorphic volumetric efficiency calculations selected by air metering strategy. Consumer: `comlab/core/ecu_hardware_checker.py and comlab/analytics/delta_engine.py`.
-- **CONCEPT_O2_POLYMORPH** — Upstream O₂ sensor normalization chosen by O₂ sensor type. Consumer: `comlab/core/ecu_hardware_checker.py`.
-- **CONCEPT_DNA_CONFIDENCE** — Confidence-based degradation logic (HIGH vs PARTIAL vs NONE). Consumer: `comlab/core/ecu_hardware_checker.py and comlab/core/lab_pipeline_aggregator.py`.
+- **CONCEPT_LABDNAVIEW** — Projection of the full VehicleDNA into three slim, read-only views for each emitter lab. Consumer: none since T-AUD-188 (the ECU-hardware checker is deleted).
+- **RULE_HW_PRUNE** — Candidate fault elimination based on hardware-flag mismatch in DNA. Consumer: none since T-AUD-188 (the ECU-hardware checker is deleted).
+- **CONCEPT_VE_POLYMORPH** — Polymorphic volumetric efficiency calculations selected by air metering strategy. Consumer: `comlab/analytics/delta_engine.py`.
+- **CONCEPT_O2_POLYMORPH** — Upstream O₂ sensor normalization chosen by O₂ sensor type. Consumer: none since T-AUD-188 (the ECU-hardware checker is deleted).
+- **CONCEPT_DNA_CONFIDENCE** — Confidence-based degradation logic (HIGH vs PARTIAL vs NONE). Consumer: `comlab/core/lab_pipeline_aggregator.py`.

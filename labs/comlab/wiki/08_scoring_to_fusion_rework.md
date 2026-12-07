@@ -105,6 +105,10 @@ Stage-4 close). Full register with code paths + proposal IDs: `COMWIKI-13`.
 | `T-COMV2-CTXMOD-1` | SymptomLab `load_state` | symptom-prior context modifier (cap 65 %) |
 | `T-COMV2-DELTA-1` | per-state two-point frames → `delta_signature` | the new primary-rank discriminator (`COMWIKI-11`) |
 
+**T-AUD-186/188 (2026-12-07):** COMLab removed its mirror of the OBD fields these consumers name, except
+`fuel_system_status`, `coolant_temp_c` and `control_module_voltage_v` (no v2 reader); a consumer that graduates
+re-adds its field.
+
 ## Graph relations (explicit)
 
 **RULE_SCORING (COMWIKI-07)** REPLACED_BY **FUSE_CONFLICT_AWARE**
