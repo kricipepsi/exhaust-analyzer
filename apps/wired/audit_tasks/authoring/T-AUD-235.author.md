@@ -19,8 +19,9 @@ Input: crosscheck sheets (a written list): comlab 41, obdlab 3, dtclab 1, vinlab
 ### Gate rehearsal ###
 | step | state | evidence |
 |---|---|---|
-| step 1 | RAN / DEFERRED | P1 before; after: each row's sheet values equal the registers and its note holds T-AUD-235 |
-| step 2 | RAN / DEFERRED | P3 before; fact 4: value edits leave the checks OK |
+Rehearsed 2026-12-08 on the clone `C:/4DApp/recheck/sim-repo` (1eb007b6) with `C:/4DApp/recheck/preauthor-20261207/sim_235.py` (sheet values set to the registers, verdict by numbers, note with T-AUD-235), `AUDIT_REPO` set to the clone.
+| step 1 | RAN / SIMULATED | before `RECHECK FAIL 15 of 15`; after `RECHECK OK 15` |
+| step 2 | RAN / SIMULATED | after `GATES OK 19` (crosscheck sheets OK) |
 
 ### Exclusivity ###
 Runs alone on `fix/T-AUD-235`, after T-AUD-166 and T-AUD-231.

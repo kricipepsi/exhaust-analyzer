@@ -22,9 +22,10 @@ Input: split from T-AUD-166 (gas references; "LLD:302 vs DLD:173 cold lambda"). 
 ### Gate rehearsal ###
 | step | state | evidence |
 |---|---|---|
-| step 1 | RAN / DEFERRED | P1 before; after: `TRIAGE OK 12` once 12 well-formed rows exist (the checker's rules are in its docstring) |
-| step 2 | RAN / DEFERRED | P1 before; after: each note holds `RULED TRIAGED:` → `RULED TRIAGED` per id |
-| step 3 | RAN / DEFERRED | P4 before; notes change no value or line, so the registers stay OK |
+Rehearsed 2026-12-08 on the clone `C:/4DApp/recheck/sim-repo` (1eb007b6; the app tree was not touched) with `C:/4DApp/recheck/preauthor-20261207/sim_234.py` (12 placeholder NOT_SAME rows + `RULED TRIAGED:` notes), `AUDIT_REPO` set to the clone.
+| step 1 | RAN / SIMULATED | before `TRIAGE FAIL errors 12`; after `TRIAGE OK 12` |
+| step 2 | RAN / SIMULATED | before `SLICE FAIL open 12 of 12`; after `SLICE OK 12` (TRIAGED keeps same_as) |
+| step 3 | RAN / SIMULATED | after `GATES OK 19` |
 
 ### Exclusivity ###
 Runs alone on `fix/T-AUD-234`, after T-AUD-233 (same claims CSV).
