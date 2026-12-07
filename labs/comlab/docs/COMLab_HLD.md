@@ -33,7 +33,7 @@ sign-off" (§12) are all now resolved in code; §12 records the resolutions.
 - The Fault-Atlas KG ships as a **directory of 13 per-family JSON files** under
   `comlab/config/kg/` (plus `_kg_schema.json`), not a single file (resolves §12 Q2).
 - Three modules the v1.0 draft did not name are now load-bearing:
-  `core/perception_contradiction.py`, `core/ecu_hardware_checker.py`, and
+  `core/perception_contradiction.py`, `core/ecu_hardware_checker.py` (deleted in T-AUD-188), and
   `analytics/delta_engine.py` (the two-operating-point Δ engine feeding the
   router's Phase 5).
 - `execution_meta.lab_routing_directive` is **surfaced** in the outbound payload
@@ -674,7 +674,7 @@ labs/comlab/
 │   │   ├── symptom_router.py             SymptomDNA → LabRoutingDirective
 │   │   ├── lab_pipeline_aggregator.py    Stage A + pipeline entry (§4.1)
 │   │   ├── perception_contradiction.py   λ-truth vs λ-perception (§4.1 step 7)
-│   │   ├── ecu_hardware_checker.py        ECU digital-lie detector (DEP-9)
+│   │   ├── ecu_hardware_checker.py        ECU digital-lie detector (DEP-9) — deleted T-AUD-188
 │   │   └── fault_atlas_router.py         Stage B: delegates to the v2 registry shim (§4.2)
 │   ├── analytics/
 │   │   ├── power_loss_analytics.py       Stage D (§4.4)

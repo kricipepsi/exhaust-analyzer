@@ -209,20 +209,20 @@ class FuelSystemStatus(StrEnum):   # mirrored in COMLab; sourced from DTC_VOCABU
 
 ### 5.3 OBDLiveDataPayload — canonical output schema (per T-FX-1)
 
-Replaces the v0.1 stub. Every field has a named consumer in COMLab's fault-atlas router or perception-contradiction detector. Source: `COMLab/comlab/schemas/ingestion.py`.
+Replaces the v0.1 stub. Every field has a named consumer in COMLab's fault-atlas router or perception-contradiction detector; rows marked *removed* are no longer in COMLab's model (OBDLab still emits them). Source: `COMLab/comlab/schemas/ingestion.py`.
 
 | Field | Type | Consumer in COMLab |
 |---|---|---|
 | `engine_warmed` | `bool` | Closed-loop analytics entry gate |
 | `total_trim_correction_delta` | `float` (−200..+200 %) | Rich/lean differential diagnosis |
 | `normalized_obd_lambda` | `float \| None` (0.7–1.3, Optional for no-OBD fallback per T-FX-7) | Perception-contradiction cross-check vs `lambda_chem` |
-| `ve_pct` | `float` (0–100 %) | VE fault verdicts (collapse, contamination, skew) |
-| `ve_validity` | `VEValidity` | Gates VE-derived findings |
+| `ve_pct` | `float` (0–100 %) | *removed* (T-AUD-186: no v2 reader) |
+| `ve_validity` | `VEValidity` | *removed* (T-AUD-186: no v2 reader) |
 | `rpm_state_bucket` | `EngineStateBucket` | Evidence weighting per operating regime |
 | `trim_analytics_gate` | `TrimAnalyticsGate` | Suppresses trim findings when blocked (cold, open-loop, WOT) |
-| `o2_failure_mode` | `O2FailureMode` | Gates trim-based findings when O2 has failed |
-| `maf_status` | `NodeMAFStatus` | Provenance flag — real sensor feed vs virtual emulation |
-| `map_status` | `NodeMAPStatus` | Provenance flag — real sensor feed vs back-calculated |
+| `o2_failure_mode` | `O2FailureMode` | *removed* (T-AUD-186: no v2 reader) |
+| `maf_status` | `NodeMAFStatus` | *removed* (T-AUD-4p: no reader) |
+| `map_status` | `NodeMAPStatus` | *removed* (T-AUD-4p: no reader) |
 | `freeze_frame_pids` | `FreezeFramePIDs?` | Freeze-frame snapshot at DTC set time |
 
 Raw `shrtft1` / `longft1` are **not** emitted — replaced by `total_trim_correction_delta`.

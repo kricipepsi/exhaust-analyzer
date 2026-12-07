@@ -287,6 +287,7 @@ Scenario: A delta frame measured at the wrong RPM bucket abstains
 
 ## Feature: Evidence gates suppress unreliable findings
 *Tests: `unit/test_ve_evidence_gate.py`, `unit/test_fuel_system_gate.py`, `unit/test_ltft_cell_classification.py`*
+*The VE scenario is RETIRED: `ve_validity` and its test were removed in T-AUD-186 (no v2 reader); kept as history.*
 
 ```gherkin
 Scenario: VE evidence is gated to valid cross-checks
@@ -307,7 +308,7 @@ Scenario: Trim analytics blocked upstream are not used
 
 ---
 
-## Feature: ECU hardware digital-lie detection
+## Feature: ECU hardware digital-lie detection — RETIRED (checker and test deleted in T-AUD-188; kept as history)
 *Tests: `unit/test_ecu_hardware_checker.py`*
 
 ```gherkin

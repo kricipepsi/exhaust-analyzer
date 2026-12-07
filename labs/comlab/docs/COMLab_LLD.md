@@ -6,7 +6,6 @@ subsystem: low-level-design
 implements:
 - labs/comlab/comlab/core/lab_pipeline_aggregator.py
 - labs/comlab/comlab/core/fault_atlas_router.py
-- labs/comlab/comlab/core/ecu_hardware_checker.py
 - labs/comlab/comlab/core/horizon_context_injector.py
 - labs/comlab/comlab/core/perception_contradiction.py
 - labs/comlab/comlab/core/symptom_router.py
@@ -24,7 +23,6 @@ consumers:
 drift_guards:
 - labs/comlab/tests/unit/test_lab_pipeline_aggregator.py
 - labs/comlab/tests/unit/test_fault_atlas_router.py
-- labs/comlab/tests/unit/test_ecu_hardware_checker.py
 - labs/comlab/tests/unit/test_horizon_context_injector.py
 - labs/comlab/tests/unit/test_perception_contradiction.py
 - labs/comlab/tests/unit/test_symptom_router.py
@@ -104,12 +102,12 @@ The sections marked RETIRED (§3.4, §6.5, §8.1, §8.2, §9.4) and the v1 parts
 |---|---|
 | §3 `OrchestratorInboundRequest.vehicle_dna: VehicleDNA` | `vehicle_dna: VehicleDNA | None = None`; a `metadata: SessionMetadata` block is required (`schemas/ingestion.py`) |
 | §3 `symptom_dna: SymptomDNA` | `symptom_dna: dict` (default `{}`); no `SymptomDNA` class exists |
-| §3 `ve_pct` `le=100.0` | `ve_pct: float = Field(..., ge=0.0, le=200.0)` |
+| §3 `ve_pct` `le=100.0` | `ve_pct: float = Field(..., ge=0.0, le=200.0)`; field removed from COMLab in T-AUD-186 (no v2 reader) |
 | §3 `routing_tags` is a 19-value set | `DTCRoutingTag` has 17 values (`schemas/vocabulary.py`) |
 | §3 `DiagnosticVerdict` | also carries the required `actionable_remediation: str`, and `abstained` and `abstain_reason` (`floor`, `margin` or `no_rule`), set from `ABSTAIN_FLOOR` (0.80) and `ABSTAIN_MARGIN` (`core/fault_atlas_router.py`) |
 | §3 `OrchestratorFinalUIOutput.schema_version` | no such field (`schemas/response.py`) |
 | §3 `DifferentialSiblingOut` | also carries `fault_family: FaultFamilyLit` (`schemas/response.py`) |
-| §6.7 `ECUHardwareVerdict.reason` | no such field: the dataclass holds `is_ecu_hardware_fault` and `confidence` (`core/ecu_hardware_checker.py`) |
+| §6.7 `ECUHardwareVerdict.reason` | no such field: the dataclass holds `is_ecu_hardware_fault` and `confidence` (`core/ecu_hardware_checker.py`); class deleted in T-AUD-188 |
 | §6.6 `PerceptionContradictionResult` | also carries `guard_suppressed: bool` and `qualifiers: tuple[str, ...]` (`core/perception_contradiction.py`) |
 | §3 `OrchestratorErrorOutput`, `ErrorBody` | neither class exists; aborts return a full output with a `fault_code` |
 | §5 `SanitizedPayload` TypedDict | no such type |
@@ -164,7 +162,7 @@ labs/comlab/
 │   │   ├── symptom_router.py                  §6.2 — SymptomDNA → LabRoutingDirective
 │   │   ├── lab_pipeline_aggregator.py         §6.3 — Stage A + pipeline entry
 │   │   ├── perception_contradiction.py        §6.6 — λ-truth vs λ-perception (NEW)
-│   │   ├── ecu_hardware_checker.py            §6.7 — ECU digital-lie detector (NEW)
+│   │   ├── ecu_hardware_checker.py            §6.7 — ECU digital-lie detector (NEW) — deleted T-AUD-188
 │   │   └── fault_atlas_router.py              §6.4 — Stage B 5-phase triage
 │   ├── analytics/
 │   │   ├── __init__.py
@@ -348,11 +346,11 @@ class OBDLiveDataPayload(BaseModel):
     engine_warmed:                bool
     total_trim_correction_delta:  float = Field(ge=-200.0, le=200.0)  # wiki: OBD_VOCABULARY §11
     normalized_obd_lambda:        float | None = Field(default=None, ge=0.7, le=1.3)  # wiki: OBD_VOCABULARY §13 — None when OBD channel absent (T-FX-7 no-OBD fallback)
-    ve_pct:                       float = Field(ge=0.0,  le=100.0)    # wiki: OBD_VOCABULARY §16
-    ve_validity:                  VEValidity
+    ve_pct:                       float = Field(ge=0.0,  le=100.0)    # wiki: OBD_VOCABULARY §16 — removed from COMLab in T-AUD-186 (no v2 reader)
+    ve_validity:                  VEValidity  # removed from COMLab in T-AUD-186 (no v2 reader)
     rpm_state_bucket:             EngineStateBucket
     trim_analytics_gate:          TrimAnalyticsGate
-    o2_failure_mode:              O2FailureMode
+    o2_failure_mode:              O2FailureMode  # removed from COMLab in T-AUD-186 (no v2 reader)
     maf_status:                   NodeMAFStatus
     map_status:                   NodeMAPStatus
     freeze_frame_pids:            Optional[FreezeFramePIDs] = None
@@ -393,6 +391,9 @@ flags, incl. `ff_fuel_spark_cut_at_crank` for the no-start branch) and
 >   `sensor_error_delta` (MAF linearity), `intake_air_temp_c`/`throttle_pos_pct`
 >   (ECU-hardware checker), and `fuel_system_status`. Every field names its
 >   consumer in a comment.
+> - T-AUD-186/187/188 (2026-12-07) removed again every field in that list except
+>   `control_module_voltage_v` and `fuel_system_status`: their only readers were the retired v1 loop and the
+>   deleted ECU-hardware checker. `SessionMetadata.air_metering_strategy` went too (T-AUD-187).
 > - `DTCLabPayload.routing_tags` is the 17-value `DTCRoutingTag` set. **`SAI_HISTORY`
 >   is not present** — secondary-air is out of scope (deferred Euro 6+ perk).
 > - `OrchestratorInboundRequest` adds the optional `second_operating_point`
@@ -886,7 +887,7 @@ weak evidence. The optional VPWR gate (`_VPWR_LOW_V=12.0` / `_VPWR_HIGH_V=15.0`)
 rules out a drifting rail before attributing bias (DEP-10). Outputs populate
 `PerformanceAnalytics.lambda_perception_delta` / `o2_sensor_bias_verdict`.
 
-### 6.7 `ecu_hardware_checker.py` — ECU digital-lie detector (as-built, DEP-9)
+### 6.7 `ecu_hardware_checker.py` — ECU digital-lie detector — RETIRED (deleted in T-AUD-188: no production caller since T-AUD-167; kept as history)
 
 ```python
 @dataclass(frozen=True)
