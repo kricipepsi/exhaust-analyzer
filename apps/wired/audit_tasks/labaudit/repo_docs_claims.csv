@@ -17,7 +17,7 @@ RD0015,C0016,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,56,,,,,NON_DOMAIN,,
 RD0016,C0017,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,57,,,,,NON_DOMAIN,,
 RD0017,C0018,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,58,,,,,NON_DOMAIN,,
 RD0018,C0019,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,59,DTCRoutingTag enum size,17,count,routing tag vocabulary (stale docstring),INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
-RD0019,C0019,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,59,DTCRoutingTag enum size,18,count,routing tag vocabulary,INTERNAL_PARAMETER,TW0051,
+RD0019,C0019,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,59,DTCRoutingTag enum size,18,count,routing tag vocabulary,INTERNAL_PARAMETER,,"RULED HISTORICAL: dated record (2026-06-16), true when written; not a live claim (T-AUD-228)"
 RD0020,C0020,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,60,,,,,NON_DOMAIN,,
 RD0021,C0021,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,61,,,,,NON_DOMAIN,,
 RD0022,C0022,docs/Brain/AUDIT_2026-06-16_pre_comlab.md,67,,,,,NON_DOMAIN,,
@@ -121,8 +121,8 @@ RD0119,C0139,docs/Brain/HANDOFF_2026-06-16.md,38,,,,,NON_DOMAIN,,
 RD0120,C0140,docs/Brain/HANDOFF_2026-06-16.md,42,,,,,NON_DOMAIN,,
 RD0121,C0141,docs/Brain/HANDOFF_2026-06-16.md,47,,,,,NON_DOMAIN,,
 RD0122,C0142,docs/Brain/HANDOFF_2026-06-16.md,59,DTCRoutingTag enum size,17,count,routing tag vocabulary (stale docstring),INTERNAL_PARAMETER,RD0018,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
-RD0123,C0142,docs/Brain/HANDOFF_2026-06-16.md,59,DTCRoutingTag enum size,19,count,routing tag vocabulary (stale docstring),INTERNAL_PARAMETER,,differs from TW0051 (18); TW0051 now 17 (T-AUD-162); still differs
-RD0124,C0142,docs/Brain/HANDOFF_2026-06-16.md,59,DTCRoutingTag enum size,18,count,routing tag vocabulary,INTERNAL_PARAMETER,TW0051,
+RD0123,C0142,docs/Brain/HANDOFF_2026-06-16.md,59,DTCRoutingTag enum size,19,count,routing tag vocabulary (stale docstring),INTERNAL_PARAMETER,,"differs from TW0051 (18); TW0051 now 17 (T-AUD-162); still differs; RULED HISTORICAL: dated record (2026-06-16), true when written; not a live claim (T-AUD-228)"
+RD0124,C0142,docs/Brain/HANDOFF_2026-06-16.md,59,DTCRoutingTag enum size,18,count,routing tag vocabulary,INTERNAL_PARAMETER,,"RULED HISTORICAL: dated record (2026-06-16), true when written; not a live claim (T-AUD-228)"
 RD0125,C0143,docs/Brain/HANDOFF_2026-06-16.md,60,,,,,NON_DOMAIN,,
 RD0126,C0149,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,29,,,,,NON_DOMAIN,,
 RD0127,C0150,docs/Brain/HANDOFF_2026-06-26_linux_migration.md,40,,,,,NON_DOMAIN,,
@@ -733,7 +733,7 @@ RD0731,C0974,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH
 RD0732,C0976,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,300,,,,,NON_DOMAIN,,
 RD0733,C0979,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,309,,,,,NON_DOMAIN,,
 RD0734,C0982,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,316,,,,,NON_DOMAIN,,
-RD0735,C0983,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,318,fault family count,13–16,count,COMLab taxonomy,INTERNAL_PARAMETER,,differs from CW0023 (12); CW0023 now 16 (T-AUD-222); still differs
+RD0735,C0983,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,318,fault family count,13–16,count,COMLab taxonomy,INTERNAL_PARAMETER,,"differs from CW0023 (12); CW0023 now 16 (T-AUD-222); still differs; RULED HISTORICAL: dated record (2026-06-03), true when written; not a live claim (T-AUD-228)"
 RD0736,C0984,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,325,,,,,NON_DOMAIN,,
 RD0737,C0986,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,330,,,,,NON_DOMAIN,,
 RD0738,C0988,docs/reference/audit_2026-06-03/4DLAB_CAPABILITY_AUDIT_AND_RESEARCH_QUESTIONS.md,335,,,,,NON_DOMAIN,,

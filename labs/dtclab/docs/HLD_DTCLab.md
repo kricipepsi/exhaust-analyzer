@@ -153,7 +153,7 @@ classify_top3(payload, dna_view=…)
 
 ## 5. Routing Tag Architecture
 
-18 `DTCRoutingTag` values map DTC families to COMLab fault-atlas nodes:
+17 `DTCRoutingTag` values map DTC families to COMLab fault-atlas nodes:
 
 ```
 LEAN_HISTORY               ← P0171, P0174, P0100–P0115, P0230–P0233

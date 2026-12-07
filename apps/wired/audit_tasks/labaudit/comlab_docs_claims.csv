@@ -219,7 +219,7 @@ CD0220,C0431,docs/COMLab_LLD.md,79,KG per-family JSON file count,13,count,comlab
 CD0221,C0432,docs/COMLab_LLD.md,81,differential siblings cap,5,count,per verdict,INTERNAL_PARAMETER,CD0004,
 CD0222,C0440,docs/COMLab_LLD.md,105,ve_pct upper bound,100.0,%,HLD §3,INTERNAL_PARAMETER,CW0082,
 CD0223,C0440,docs/COMLab_LLD.md,105,ve_pct range,0.0–200.0,%,OBDLiveDataPayload input validation,INTERNAL_PARAMETER,,differs from CW0082 (0–100)
-CD0224,C0441,docs/COMLab_LLD.md,106,DTCRoutingTag enum size,19,count,HLD §3,INTERNAL_PARAMETER,,differs from TW0051 (18); TW0051 now 17 (T-AUD-162); still differs
+CD0224,C0441,docs/COMLab_LLD.md,106,DTCRoutingTag enum size,19,count,HLD §3,INTERNAL_PARAMETER,,differs from TW0051 (18); TW0051 now 17 (T-AUD-162); still differs; RULED QUOTED: drift table quotes the stale 19; its right column states 17 (T-AUD-228)
 CD0225,C0441,docs/COMLab_LLD.md,106,DTCRoutingTag enum size,17,count,schemas/vocabulary.py,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 CD0226,C0442,docs/COMLab_LLD.md,107,ABSTAIN_FLOOR,0.80,-,winner score floor,INTERNAL_PARAMETER,CW0378,
 CD0232,C0461,docs/COMLab_LLD.md,118,,,,,NON_DOMAIN,,

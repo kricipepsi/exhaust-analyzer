@@ -36,7 +36,7 @@ TD0034,C0032,docs/PRD_DTCLab.md,89,,,,,NON_DOMAIN,,
 TD0035,C0033,docs/PRD_DTCLab.md,92,,,,,NON_DOMAIN,,
 TD0036,C0034,docs/PRD_DTCLab.md,98,,,,,NON_DOMAIN,,
 TD0037,C0035,docs/PRD_DTCLab.md,101,,,,,NON_DOMAIN,,
-TD0038,C0036,docs/PRD_DTCLab.md,102,DTCRoutingTag enum size,18,count,routing tag vocabulary,INTERNAL_PARAMETER,TW0051,
+TD0038,C0036,docs/PRD_DTCLab.md,102,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TW0051,"RESOLVED doc edit T-AUD-228: now 17, agrees with TW0051"
 TD0039,C0037,docs/PRD_DTCLab.md,103,,,,,NON_DOMAIN,,
 TD0040,C0038,docs/PRD_DTCLab.md,104,,,,,NON_DOMAIN,,
 TD0041,C0039,docs/PRD_DTCLab.md,112,,,,,NON_DOMAIN,,
@@ -138,7 +138,7 @@ TD0136,C0130,docs/HLD_DTCLab.md,148,pending DTC status weight,0.5,-,MatchType.IN
 TD0137,C0130,docs/HLD_DTCLab.md,148,Mode $06 critical fail status weight,0.7,-,MatchType.MONITOR_WEAK,INTERNAL_PARAMETER,TD0126,
 TD0138,C0130,docs/HLD_DTCLab.md,148,Mode $06 marginal status weight,0.4,-,MatchType.MONITOR_WEAK,INTERNAL_PARAMETER,TD0127,
 TD0139,C0131,docs/HLD_DTCLab.md,149,Mode $06 passed status weight,0.0,-,MatchType.MONITOR_PASS,INTERNAL_PARAMETER,TD0128,
-TD0140,C0134,docs/HLD_DTCLab.md,156,DTCRoutingTag enum size,18,count,routing tag vocabulary,INTERNAL_PARAMETER,TW0051,
+TD0140,C0134,docs/HLD_DTCLab.md,156,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TW0051,"RESOLVED doc edit T-AUD-228: now 17, agrees with TW0051"
 TD0141,C0135,docs/HLD_DTCLab.md,159,,,,,NON_DOMAIN,,
 TD0142,C0136,docs/HLD_DTCLab.md,160,,,,,NON_DOMAIN,,
 TD0143,C0137,docs/HLD_DTCLab.md,161,,,,,NON_DOMAIN,,
