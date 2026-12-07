@@ -10,7 +10,7 @@ description: >
   or any later field in the same shape). Captures the shared invariant so the six
   T-COMV2-*-{FUSE,GATE,LOC,CELL,LIN,CTXMOD} task files do not each re-derive it.
 origin: "authored 2026-06-21 (architect, Cowork) — pack: COMLab orphan-closers"
-updated: 2026-06-21 (initial build — gates the 6 orphan-closer consumer tasks)
+updated: 2026-12-07 (T-AUD-192 - the COMLab mirrors of most fields below were removed in T-AUD-186/188)
 ---
 
 # comlab-fusion-consumer — mirror an emitted field, wire its named reader, close the orphan
@@ -43,8 +43,13 @@ Load alongside the mandatory three (`comlab-python`, `comlab-verification-loop`,
 | `T-COMV2-CTXMOD-1` | `load_state` | `symptom_router.py` / `fault_atlas_router.py` |
 | `T-COMV2-FUELSYS-GATE-1` | `fuel_system_status` (OBD-live) | `fault_atlas_router.py` |
 | `T-COMV2-VE-GATE-1` | `ve_pct`/`ve_validity` + `air_metering_strategy` | `fault_atlas_router.py` |
-| `T-COMV2-ECU-HW-1` | `intake_air_temp_c`/`throttle_pos_pct` | `ecu_hardware_checker.py:ECUHardwareChecker` |
+| `T-COMV2-ECU-HW-1` | `intake_air_temp_c`/`throttle_pos_pct` | `ecu_hardware_checker.py:ECUHardwareChecker` (deleted in T-AUD-188) |
 | `T-COMV2-ECU-FUSE-1` | `lambda_perception_delta` + `total_trim_correction_delta_b2` | `fault_atlas_router.py` |
+
+**State 2026-12-07 (T-AUD-186/188):** the v1 loop that read these mirrors was retired (T-AUD-163). COMLab then
+removed its mirror of every OBD field in this table except `control_module_voltage_v` and `fuel_system_status`,
+and deleted `ecu_hardware_checker.py`. A task that revives one of these consumers first re-adds its field to
+`ingestion.py::OBDLiveDataPayload` and `wired/composition.py`, together with the v2 reader (ADR-0003).
 
 **Correction (2026-06-21):** an earlier note here said *not* to load the skill for
 `ECU-FUSE-1`/`VE-GATE-1`/`FUELSYS-GATE-1`/`ECU-HW-1` because "those fields already
