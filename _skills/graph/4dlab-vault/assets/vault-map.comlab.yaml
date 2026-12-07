@@ -38,7 +38,6 @@ frame:
     implements:
       - "labs/comlab/comlab/core/lab_pipeline_aggregator.py"
       - "labs/comlab/comlab/core/fault_atlas_router.py"
-      - "labs/comlab/comlab/core/fault_atlas_kg.py"
       - "labs/comlab/comlab/core/ecu_hardware_checker.py"
       - "labs/comlab/comlab/core/horizon_context_injector.py"
       - "labs/comlab/comlab/core/perception_contradiction.py"
@@ -50,7 +49,6 @@ frame:
       - "labs/comlab/comlab/schemas/response.py"
       - "labs/comlab/comlab/schemas/vocabulary.py"
       - "labs/comlab/comlab/schemas/lab_dna_views.py"
-      - "labs/comlab/comlab/schemas/kg.py"
     consumers:
       - "dld: labs/comlab/docs/COMLab_DLD.md"
       - "comlab: labs/comlab/comlab/core/lab_pipeline_aggregator.py five-phase pipeline implementation"
@@ -58,7 +56,6 @@ frame:
     drift_guards:
       - "labs/comlab/tests/unit/test_lab_pipeline_aggregator.py"
       - "labs/comlab/tests/unit/test_fault_atlas_router.py"
-      - "labs/comlab/tests/unit/test_fault_atlas_kg.py"
       - "labs/comlab/tests/unit/test_ecu_hardware_checker.py"
       - "labs/comlab/tests/unit/test_horizon_context_injector.py"
       - "labs/comlab/tests/unit/test_perception_contradiction.py"
@@ -75,7 +72,6 @@ frame:
     implements:
       - "labs/comlab/comlab/core/lab_pipeline_aggregator.py"
       - "labs/comlab/comlab/core/fault_atlas_router.py"
-      - "labs/comlab/comlab/core/fault_atlas_kg.py"
       - "labs/comlab/comlab/observability/_tracer.py"
       - "labs/comlab/comlab/analytics/power_loss_analytics.py"
       - "labs/comlab/comlab/schemas/ingestion.py"
@@ -149,28 +145,19 @@ frame:
     subsystem: fault-taxonomy
     implements:
       - "labs/comlab/comlab/core/fault_atlas_router.py"
-      - "labs/comlab/comlab/config/global_fault_registry.json"
     consumers:
       - "comlab: labs/comlab/comlab/core/fault_atlas_router.py RULE_GAS_ROUTE / taxonomy-table routing"
-      - "comlab: labs/comlab/comlab/core/fault_atlas_kg.py fault_id enrichment"
     drift_guards:
       - "labs/comlab/tests/unit/test_fault_atlas_router.py"
-      - "labs/comlab/tests/e2e/test_kg_registry_consistency.py"
 
   06_fault_atlas_families.md:
     node_type: wiki
     subsystem: fault-atlas-kg
     implements:
-      - "labs/comlab/comlab/core/fault_atlas_kg.py"
-      - "labs/comlab/comlab/config/kg/rich_mixture.json"
     consumers:
-      - "comlab: labs/comlab/comlab/core/fault_atlas_kg.py 12-family JSON loading"
       - "comlab: labs/comlab/comlab/core/fault_atlas_router.py family routing"
       - "comlab: labs/comlab/comlab/analytics/delta_engine.py collision-set -> delta motivation"
     drift_guards:
-      - "labs/comlab/tests/unit/test_fault_atlas_kg.py"
-      - "labs/comlab/tests/unit/test_kg_schema.py"
-      - "labs/comlab/tests/unit/test_kg_population.py"
 
   07_pipeline_stages.md:
     node_type: wiki
@@ -178,7 +165,6 @@ frame:
     implements:
       - "labs/comlab/comlab/core/lab_pipeline_aggregator.py"
       - "labs/comlab/comlab/core/fault_atlas_router.py"
-      - "labs/comlab/comlab/core/fault_atlas_kg.py"
       - "labs/comlab/comlab/analytics/power_loss_analytics.py"
     consumers:
       - "comlab: labs/comlab/comlab/core/lab_pipeline_aggregator.py Stage A-D orchestration"

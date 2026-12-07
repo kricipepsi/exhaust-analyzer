@@ -27,14 +27,10 @@ def test_o2_voltage_gate_follows_the_wiki_zone(rule_id, row):
 
 
 def test_stuck_rich_texts_say_085():
-    """NEW: the KG SF-002 text and the SF-003 description state the same 0.85 V as the gate."""
+    """NEW: the SF-003 description states the same 0.85 V as the gate (KG text retired in T-AUD-173)."""
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[3] / "labs/comlab"
-    texts = [
-        (root / "comlab/config/kg/sensor_fault.json").read_text(encoding="utf-8"),
-        (root / "registry/rules/sensor_fault.json").read_text(encoding="utf-8"),
-    ]
-    joined = "\n".join(texts)
-    assert "> 0.7 V" not in joined and "> 0.80 V" not in joined
-    assert joined.count("0.85 V") >= 2
+    text = (root / "registry/rules/sensor_fault.json").read_text(encoding="utf-8")
+    assert "> 0.7 V" not in text and "> 0.80 V" not in text
+    assert text.count("0.85 V") >= 1

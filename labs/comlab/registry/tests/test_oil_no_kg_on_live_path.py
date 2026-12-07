@@ -5,12 +5,10 @@ from typing import Any
 
 import yaml
 
-from registry.integration_shim import RegistryV2Router
 
 
 COMLAB_ROOT = Path(__file__).resolve().parents[2]
 COMLAB_PROPOSALS_DIR = COMLAB_ROOT / "comlab" / "config" / "proposals"
-COMLAB_KG_DIR = (COMLAB_ROOT / "comlab" / "config" / "kg").resolve()
 
 OIL_TIER2_MARKERS = {
     "blue_smoke_on_cold_start_clears",
@@ -29,39 +27,6 @@ def _future_consumer_mentions_task(value: object) -> bool:
     return isinstance(value, str) and any(
         task_id in value for task_id in FUTURE_CONSUMER_TASK_IDS
     )
-
-
-def test_live_route_does_not_load_comlab_kg(monkeypatch: Any) -> None:
-    opened_kg_paths: list[Path] = []
-    original_open = Path.open
-
-    def guarded_open(self: Path, *args: Any, **kwargs: Any) -> Any:
-        resolved = self.resolve()
-        if resolved.is_relative_to(COMLAB_KG_DIR):
-            opened_kg_paths.append(resolved)
-            raise AssertionError(f"live registry route opened COMLab KG: {resolved}")
-        return original_open(self, *args, **kwargs)
-
-    monkeypatch.setattr(Path, "open", guarded_open)
-
-    output, diagnostics = RegistryV2Router().route_case_with_diagnostics(
-        {
-            "gas_lab_output": {
-                "chemical_state": "WORN_PISTON_RINGS",
-                "sample_validity": "VALID",
-                "gas_hc": 380,
-                "gas_co2": 12.0,
-                "gas_o2": 0.3,
-            },
-            "dtc_lab_output": {"confirmed_dtcs": []},
-        }
-    )
-
-    verdict = output["diagnostic_verdict"]
-    assert verdict["fault_code"] == "MW-001"
-    assert verdict["fault_family"] == "mechanical_wear"
-    assert diagnostics["winner_rule_id"] == "MW-001"
-    assert opened_kg_paths == []
 
 
 def test_oil_proposals_have_future_consumer() -> None:
