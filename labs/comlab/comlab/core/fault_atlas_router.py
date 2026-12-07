@@ -2,7 +2,7 @@
 
 Implements the 5-phase triage walk per COMLab_LLD.md §6.4.
 Consumes SanitizedPayload from Stage A, resolves the winning fault_id,
-enriches from the KG, runs analytics, and assembles the final UI output.
+runs analytics, and assembles the final UI output.
 
 Source: COMLab_LLD.md §6.4.
 """
