@@ -16,68 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-147` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | v1 retire tests e2e |
-| `T-AUD-151` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | v1 retire tests unit small |
-| `T-AUD-152` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | v1 retire tests prior tag |
-| `T-AUD-153` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | v1 retire tests router 1 |
-| `T-AUD-154` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | v1 retire tests router 2 |
-| `T-AUD-155` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | v1 retire tests router 3 |
-| `T-AUD-158` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | symptomlab docs register s2 |
-| `T-AUD-159` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | obdlab docs register s2 |
-| `T-AUD-160` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | obdlab docs register s3 |
-| `T-AUD-161` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | obdlab docs register s4 |
-| `T-AUD-37` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | obdlab docs register s1 |
-| `T-AUD-39` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | dnalab docs register |
-| `T-AUD-41` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | symptomlab docs register s1 |
-| `T-AUD-156` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 10 min | dtclab wiki confirm two cycles |
+| `T-AUD-149` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | v1 retire registry loader |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-147` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — No test in the four COMLab e2e files of slice T-AUD-147 builds the v1 router any more: each listed test is deleted, or converted to the v2 path when R2 keeps it, and the COMLab suite stays green.
-  `repo\apps\wired\audit_tasks/T-AUD-147_v1_retire_tests_e2e(2).md`
-
-**`T-AUD-151` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — No test of slice T-AUD-151 (the 15 small unit files) builds the v1 router any more: each listed test is deleted, or converted to the v2 path when R2 keeps it, and the COMLab suite stays green.
-  `repo\apps\wired\audit_tasks/T-AUD-151_v1_retire_tests_unit_small(2).md`
-
-**`T-AUD-152` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — No test of slice T-AUD-152 (`test_symptom_prior.py` and `test_tag_discriminator.py`) builds the v1 router any more: each listed test is deleted, or converted to the v2 path when R2 keeps it, and the C
-  `repo\apps\wired\audit_tasks/T-AUD-152_v1_retire_tests_prior_tag(2).md`
-
-**`T-AUD-153` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — No test of slice T-AUD-153 (tests 1-31 of `test_fault_atlas_router.py`) builds the v1 router any more: each listed test is deleted, or converted to the v2 path when R2 keeps it, and the COMLab suite s
-  `repo\apps\wired\audit_tasks/T-AUD-153_v1_retire_tests_router_1(2).md`
-
-**`T-AUD-154` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — No test of slice T-AUD-154 (tests 32-62 of `test_fault_atlas_router.py`) builds the v1 router any more: each listed test is deleted, or converted to the v2 path when R2 keeps it, and the COMLab suite
-  `repo\apps\wired\audit_tasks/T-AUD-154_v1_retire_tests_router_2(2).md`
-
-**`T-AUD-155` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — No test of slice T-AUD-155 (tests 63-94 of `test_fault_atlas_router.py`, and the last v1 switch in the COMLab tests) builds the v1 router any more: each listed test is deleted, or converted to the v2
-  `repo\apps\wired\audit_tasks/T-AUD-155_v1_retire_tests_router_3(2).md`
-
-**`T-AUD-158` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the SymptomLab docs (candidates C0157-C0333 of `labaudit/symptomlab_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/symptomlab_docs_claims.csv`, and
-  `repo\apps\wired\audit_tasks/T-AUD-158_symptomlab_docs_register_s2(2).md`
-
-**`T-AUD-159` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the OBDLab docs (candidates C0241-C0518 of `labaudit/obdlab_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/obdlab_docs_claims.csv`, and each claim
-  `repo\apps\wired\audit_tasks/T-AUD-159_obdlab_docs_register_s2(2).md`
-
-**`T-AUD-160` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the OBDLab docs (candidates C0519-C0685 of `labaudit/obdlab_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/obdlab_docs_claims.csv`, and each claim
-  `repo\apps\wired\audit_tasks/T-AUD-160_obdlab_docs_register_s3(2).md`
-
-**`T-AUD-161` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the OBDLab docs (candidates C0686-C0978 of `labaudit/obdlab_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/obdlab_docs_claims.csv`, and each claim
-  `repo\apps\wired\audit_tasks/T-AUD-161_obdlab_docs_register_s4(2).md`
-
-**`T-AUD-37` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the OBDLab docs (candidates C0001-C0240 of `labaudit/obdlab_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/obdlab_docs_claims.csv`, and each claim
-  `repo\apps\wired\audit_tasks/T-AUD-37_obdlab_docs_register_s1(2).md`
-
-**`T-AUD-39` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the DNALab docs (candidates C0001-C0217 of `labaudit/dnalab_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/dnalab_docs_claims.csv`, and each claim
-  `repo\apps\wired\audit_tasks/T-AUD-39_dnalab_docs_register(2).md`
-
-**`T-AUD-41` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the SymptomLab docs (candidates C0001-C0156 of `labaudit/symptomlab_docs_candidates.csv`) are rows of a claim register, `apps/wired/audit_tasks/labaudit/symptomlab_docs_claims.csv`, and
-  `repo\apps\wired\audit_tasks/T-AUD-41_symptomlab_docs_register_s1(2).md`
-
-**`T-AUD-156` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The DTCLab wiki states the EU/US baseline for DTC confirmation: CONFIRMED (Mode `$03`, MIL lit) on the 2nd consecutive driving cycle, not the 3rd.
-  `repo\apps\wired\audit_tasks/T-AUD-156_dtclab_wiki_confirm_two_cycles(1).md`
+**`T-AUD-149` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `FaultAtlasRouter` no longer takes, loads or validates the v1 registry file, and the registry model classes are gone.
+  `repo\apps\wired\audit_tasks/T-AUD-149_v1_retire_registry_loader(2).md`
 
 ## Distribution
 
-- **2/5** — 13: T-AUD-147, T-AUD-151, T-AUD-152, T-AUD-153, T-AUD-154, T-AUD-155, T-AUD-158, T-AUD-159, T-AUD-160, T-AUD-161, T-AUD-37, T-AUD-39, T-AUD-41
-- **1/5** — 1: T-AUD-156
+- **2/5** — 1: T-AUD-149
