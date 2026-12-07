@@ -51,7 +51,7 @@ def iter_edge_probes() -> Iterator[GasReading]:
     # FLAT_CAMSHAFT — wiki: GAS_WIKI §7.17
     # Escapes NORMAL_OPERATION (hc > 35), TIMING_RETARDED (nox > 50),
     # and WORN_PISTON_RINGS (co2 < 14.5).  Lower specificity than
-    # WORN_ENGINE (204 vs 369) so FLAT_CAMSHAFT wins tie-break.
+    # WORN_ENGINE (204 vs 368) so FLAT_CAMSHAFT wins tie-break.
     yield GasReading(hc=50, co=0.25, co2=13.75, o2=0.25, nox=75)  # wiki: GAS_WIKI §7.17
 
     # VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — wiki: GAS_WIKI §7.19
@@ -60,10 +60,10 @@ def iter_edge_probes() -> Iterator[GasReading]:
     yield GasReading(hc=600, co=5.0, co2=9.0, o2=0.15, nox=25)  # wiki: GAS_WIKI §7.19
 
     # WORN_ENGINE — wiki: GAS_WIKI §7.16
-    # Escapes FLAT_CAMSHAFT (hc > 100), WORN_VALVE_SEALS (co2 > 14.5),
+    # Escapes FLAT_CAMSHAFT (hc > 100), WORN_VALVE_SEALS (hc > 250),
     # WORN_PISTON_RINGS (hc > 100), and TIMING_RETARDED (nox > 50).
-    # co kept low (0.25) to preserve lambda ≈ 1.0.
-    yield GasReading(hc=180, co=0.25, co2=14.8, o2=0.15, nox=65)  # wiki: GAS_WIKI §7.16
+    # co kept low (0.15) to preserve lambda ≈ 0.972 inside co2 11.0-14.4.
+    yield GasReading(hc=260, co=0.15, co2=14.0, o2=0.30, nox=65)  # wiki: GAS_WIKI §7.16
 
     # WORN_VALVE_SEALS — wiki: GAS_WIKI §7.21
     # Escapes FLAT_CAMSHAFT and WORN_PISTON_RINGS (hc > 100),

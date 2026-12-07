@@ -122,9 +122,11 @@ def test_t_p8_6_target_reachable(
         pytest.skip(f"{target} deferred — see T-P8-6 progress note")
 
     engine_state = EngineStateBucket.STABILIZED_IDLE
-    probe_readings = _probe_grid() + [
-        r for _, r in _fault_midpoint_readings(ontology)
-    ]
+    probe_readings = (
+        _probe_grid()
+        + [r for _, r in _fault_midpoint_readings(ontology)]
+        + [GasReading(hc=260, co=0.15, co2=14.0, o2=0.30, nox=65)]  # wiki: GAS_WIKI §7.16
+    )
 
     seen = False
     for reading in probe_readings:
@@ -194,6 +196,12 @@ def _collect_reachable(
     mask_probe = GasReading(hc=1200, co=0.5, co2=11.0, o2=4.0, nox=30)
     for dna in dna_variants:
         chem, _ = classify(mask_probe, dna, engine_state, ontology)
+        seen.add(chem.value)
+
+    # WORN_ENGINE edge probe (escapes WORN_VALVE_SEALS via hc > 250)
+    worn_probe = GasReading(hc=260, co=0.15, co2=14.0, o2=0.30, nox=65)  # wiki: GAS_WIKI §7.16
+    for dna in dna_variants:
+        chem, _ = classify(worn_probe, dna, engine_state, ontology)
         seen.add(chem.value)
 
     return seen
