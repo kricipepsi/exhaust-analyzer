@@ -368,14 +368,14 @@ EURO_5, EURO_6, EURO_7  -> HORIZON_MODERN
 
 ### 6.5 `stress_idle_rpm_target` — must be added to `VinDNA`
 
-Per `OBD_VOCABULARY.md` §3.2 and the user spec 2026-05-16: VINLab emits the per-vehicle stress-idle RPM target so OBDLab knows what high-RPM band to ask the technician to hold. Range 2800-5000. Examples:
+Per `OBD_VOCABULARY.md` §3.2 and the user spec 2026-05-16: VINLab emits the per-vehicle stress-idle RPM target so OBDLab knows what high-RPM band to ask the technician to hold. Range 2800-5000. Derivation (T-AUD-127, `vinlab/overlay/stress_rpm.py`): U.2 noise-test speed, else UNECE R51 from rated speed S, else 3750; a value outside 2800-5000 is not used. Examples:
 
 ```
-Euro 1 NA 1.0L         -> 3000
-Euro 3 NA 1.6L         -> 3500
-Euro 4 NA 2.0L         -> 4000
-Euro 5 turbo 1.4L      -> 4000
-Euro 6 GDI 2.0L        -> 4500
+U.2 4500                -> 4500
+no U.2, rated S = 4000  -> 3000  (0.75 S)
+no U.2, rated S = 6000  -> 3750
+no U.2, rated S = 8000  -> 4000  (0.5 S)
+no U.2, no rated speed  -> 3750
 ```
 
 ### 6.6 `session_id` — moved from "metadata" to `vehicle_dna`
