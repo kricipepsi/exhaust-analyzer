@@ -35,8 +35,6 @@ OBD_TRIM_MIN = -100.0
 OBD_TRIM_MAX = 99.22
 OBD_MAF_MIN = 0.0
 OBD_MAF_MAX = 655.35
-OBD_MAP_MIN = 0.0
-OBD_MAP_MAX = 255.0
 OBD_O2_DN_MIN = 0.0
 OBD_O2_DN_MAX = 1.5
 
@@ -311,12 +309,6 @@ FIELD_HELP: dict[str, FieldHelp] = {
         min_val=OBD_MAF_MIN,
         max_val=OBD_MAF_MAX,
         unit="g/s"
-    ),
-    "obd_manifold_vacuum_kpa": FieldHelp(
-        explanation="Manifold absolute pressure sensor reading indicating intake manifold pressure.",
-        min_val=OBD_MAP_MIN,
-        max_val=OBD_MAP_MAX,
-        unit="kPa"
     ),
     "obd_upstream_o2_val": FieldHelp(
         explanation="Upstream narrowband oxygen sensor voltage.",
@@ -1114,10 +1106,6 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             val = widgets.get("obd_mass_airflow_gps")
             if val is not None and str(val).strip() != "":
                 obd["mass_airflow_gps"] = float(val)
-        if widgets.get("active_has_map_sensor"):
-            val = widgets.get("obd_manifold_vacuum_kpa")
-            if val is not None and str(val).strip() != "":
-                obd["manifold_vacuum_kpa"] = float(val)
                 
         # Polymorphic Upstream O2
         o2_type = widgets.get("active_upstream_o2_type", "NARROWBAND")

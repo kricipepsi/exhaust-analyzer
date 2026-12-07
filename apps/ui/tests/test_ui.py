@@ -117,6 +117,23 @@ def test_widget_to_payload_roundtrip():
     assert payload["dtc"]["raw_freeze_frame"]["fuel_system_status"] == "CL"
 
 
+def test_map_input_is_not_sent() -> None:
+    """T-AUD-189: no reader uses MAP, so the payload never carries manifold_vacuum_kpa, even with a MAP sensor."""
+    widgets: dict[str, Any] = {
+        "vin": "",
+        "dna_module": False,
+        "gas_module": False,
+        "obd_module": True,
+        "dtc_module": False,
+        "active_has_map_sensor": True,
+        "obd_manifold_vacuum_kpa": 35.0,
+        "obd_engine_rpm": 850,
+    }
+    payload = build_diagnose_payload(widgets)
+
+    assert "manifold_vacuum_kpa" not in payload.get("obd", {})
+
+
 def test_e2e_mw002_fixture():
     """Verify that MW-002 fixture values mapped from UI return fault_code=MW-002."""
     widgets: dict[str, Any] = {
@@ -360,7 +377,7 @@ def test_field_help_numeric_bounds():
         GAS_CO_MIN, GAS_CO_MAX, GAS_CO2_MIN, GAS_CO2_MAX, GAS_HC_MIN, GAS_HC_MAX,
         GAS_O2_MIN, GAS_O2_MAX, GAS_NOX_MIN, GAS_NOX_MAX, GAS_LAMBDA_MIN, GAS_LAMBDA_MAX,
         OBD_RPM_MIN, OBD_RPM_MAX, OBD_ECT_MIN, OBD_ECT_MAX, OBD_LOAD_MIN, OBD_LOAD_MAX,
-        OBD_TRIM_MIN, OBD_TRIM_MAX, OBD_MAF_MIN, OBD_MAF_MAX, OBD_MAP_MIN, OBD_MAP_MAX,
+        OBD_TRIM_MIN, OBD_TRIM_MAX, OBD_MAF_MIN, OBD_MAF_MAX,
         OBD_O2_DN_MIN, OBD_O2_DN_MAX,
         FF_LOAD_MIN, FF_LOAD_MAX, FF_RPM_MIN, FF_RPM_MAX, FF_ECT_MIN, FF_ECT_MAX,
         FF_TRIM_MIN, FF_TRIM_MAX, FF_MAP_MIN, FF_MAP_MAX, FF_SPEED_MIN, FF_SPEED_MAX,
@@ -421,8 +438,6 @@ def test_field_help_numeric_bounds():
     assert FIELD_HELP["obd_longft2"].max_val == OBD_TRIM_MAX
     assert FIELD_HELP["obd_mass_airflow_gps"].min_val == OBD_MAF_MIN
     assert FIELD_HELP["obd_mass_airflow_gps"].max_val == OBD_MAF_MAX
-    assert FIELD_HELP["obd_manifold_vacuum_kpa"].min_val == OBD_MAP_MIN
-    assert FIELD_HELP["obd_manifold_vacuum_kpa"].max_val == OBD_MAP_MAX
     assert FIELD_HELP["obd_downstream_o2_v"].min_val == OBD_O2_DN_MIN
     assert FIELD_HELP["obd_downstream_o2_v"].max_val == OBD_O2_DN_MAX
 

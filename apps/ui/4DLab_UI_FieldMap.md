@@ -357,7 +357,7 @@ O₂ normalised by `o2_normalizer`, trims by `trim_vector_aggregator`).
 | STFT B2 (%) | number | −127–127 | **`number_of_banks == 2`** (indented) | `shrtft2` → `total_trim_correction_delta_b2` |
 | LTFT B2 (%) | number | −127–127 | **`number_of_banks == 2`** | `longft2` → `total_trim_correction_delta_b2` |
 | MAF (g/s) | number | 0–655.35 | **`has_maf_sensor`** | `mass_airflow_gps` → VE engine |
-| MAP / manifold vacuum (kPa) | number | 0–255 | **`has_map_sensor`** | `manifold_vacuum_kpa` → VE engine |
+| ~~MAP / manifold vacuum (kPa)~~ | removed (T-AUD-189) | — | — | no reader: OBDLab used it only for VE outputs, which COMLab no longer reads (T-AUD-186) |
 | Upstream O₂ — *label varies* | number | varies (below) | always (hidden if O₂ type NONE) | raw O₂ → `o2_normalizer` → `normalized_obd_lambda` (perception cross-check vs `lambda_chem`) |
 | Downstream O₂ S12 (V) | number | 0.0–1.5 | **`downstream_o2_present`** | post-cat O₂ |
 

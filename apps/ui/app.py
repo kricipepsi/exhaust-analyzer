@@ -20,7 +20,7 @@ from ui_payload import (
     GAS_CO_MIN, GAS_CO_MAX, GAS_CO2_MIN, GAS_CO2_MAX, GAS_HC_MIN, GAS_HC_MAX,
     GAS_O2_MIN, GAS_O2_MAX, GAS_NOX_MIN, GAS_NOX_MAX, GAS_LAMBDA_MIN, GAS_LAMBDA_MAX,
     OBD_RPM_MIN, OBD_RPM_MAX, OBD_ECT_MIN, OBD_ECT_MAX, OBD_LOAD_MIN, OBD_LOAD_MAX,
-    OBD_TRIM_MIN, OBD_TRIM_MAX, OBD_MAF_MIN, OBD_MAF_MAX, OBD_MAP_MIN, OBD_MAP_MAX,
+    OBD_TRIM_MIN, OBD_TRIM_MAX, OBD_MAF_MIN, OBD_MAF_MAX,
     OBD_O2_DN_MIN, OBD_O2_DN_MAX,
     FF_LOAD_MIN, FF_LOAD_MAX, FF_RPM_MIN, FF_RPM_MAX, FF_ECT_MIN, FF_ECT_MAX,
     FF_TRIM_MIN, FF_TRIM_MAX, FF_MAP_MIN, FF_MAP_MAX, FF_SPEED_MIN, FF_SPEED_MAX,
@@ -68,7 +68,6 @@ obd_low_ltft1 = None
 obd_low_stft2 = None
 obd_low_ltft2 = None
 obd_low_maf = None
-obd_low_map = None
 obd_low_o2_up = None
 obd_low_o2_dn = None
 obd_low_fss = ""
@@ -520,14 +519,6 @@ with col_main:
                 else:
                     obd_low_maf = None
                     
-                # Gated MAP
-                if active_has_map_sensor:
-                    pad, body = st.columns([0.06, 0.94])
-                    with body:
-                        obd_low_map = st.number_input("MAP (kPa)", min_value=OBD_MAP_MIN, max_value=OBD_MAP_MAX, value=None, step=1.0, key="obd_map", help=FIELD_HELP["obd_manifold_vacuum_kpa"].get_tooltip())
-                else:
-                    obd_low_map = None
-                    
             with oc4:
                 # Upstream O2 polymorphic input
                 obd_low_o2_up = None
@@ -804,7 +795,6 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "obd_shrtft2": obd_low_stft2,
         "obd_longft2": obd_low_ltft2,
         "obd_mass_airflow_gps": obd_low_maf,
-        "obd_manifold_vacuum_kpa": obd_low_map,
         "obd_upstream_o2_val": obd_low_o2_up,
         "obd_downstream_o2_v": obd_low_o2_dn,
         "obd_fuel_sys_status": obd_low_fss,
