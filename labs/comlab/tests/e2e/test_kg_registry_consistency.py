@@ -190,16 +190,8 @@ class TestFieldConstraints:
 # Audit 5 — ChemicalSignature validity guard (T-P6-9c)
 # ===================================================================
 
-# Parked dead values: option (a) decisions — GASLab enum extension needed.
-# Each entry maps a dead gas_lab_state string to the GASLab follow-up
-# task ID that will mint the corresponding ChemicalSignature value.
-# When a follow-up is completed, re-point the matching registry rules
-# to the new enum value and remove the entry from this allowlist.
-_PARKED_GAS_LAB_ALLOWLIST: dict[str, str] = {}
-
-
 class TestChemicalSignatureGuard:
-    """Every registry ``gas_lab_state`` is a valid ChemicalSignature or parked."""
+    """COMLab's ChemicalSignature mirror matches the GASLab surface."""
 
     def test_chemical_signature_matches_gaslab_34_value_surface(self) -> None:
         """T-GV2-2 parity: COMLab's ChemicalSignature mirror equals GASLab's
