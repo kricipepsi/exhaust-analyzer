@@ -10,16 +10,13 @@ CONFIG = Path(__file__).resolve().parents[1] / "comlab" / "config"
 
 
 def _cf004_texts() -> list[str]:
-    reg = json.loads((CONFIG / "global_fault_registry.json").read_text(encoding="utf-8"))
-    (row,) = [r for r in reg["registry"] if r["fault_id"] == "ERR-CF-004"]
     kg = json.loads((CONFIG / "kg" / "catalyst_failure.json").read_text(encoding="utf-8"))
-    return [row["ui_diagnostic_string"], json.dumps(kg, ensure_ascii=False)]
+    return [json.dumps(kg, ensure_ascii=False)]
 
 
 def test_cf004_texts_use_gaslab_dead_cat_thresholds() -> None:
-    ui, kg = _cf004_texts()
+    (kg,) = _cf004_texts()
     full = "with-cat at both idle and 2500 RPM: HC > 100 ppm, CO > 0.5 %, CO2 < 13.5 %, O2 > 0.5 %"
-    assert "Tailpipe " + full in ui
     assert "Tailpipe " + full + "; NOx breaks through." in kg
     assert "with-cat HC > 100 ppm, CO > 0.5 %, CO2 < 13.5 %, O2 > 0.5 % at both idle and 2500 RPM" in kg
 

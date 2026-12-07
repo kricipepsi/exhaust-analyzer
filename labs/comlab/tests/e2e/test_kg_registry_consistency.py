@@ -201,61 +201,6 @@ _PARKED_GAS_LAB_ALLOWLIST: dict[str, str] = {}
 class TestChemicalSignatureGuard:
     """Every registry ``gas_lab_state`` is a valid ChemicalSignature or parked."""
 
-    def test_all_registry_gas_lab_states_are_valid_chemical_signatures(
-        self,
-    ) -> None:
-        """Audit 5: registry gas_lab_state ∈ ChemicalSignature or parked.
-
-        Any value NOT in the enum and NOT in the parked allowlist is a
-        vocabulary drift — it has no matching GASLab emission and no
-        follow-up plan.
-        """
-        import json
-        from pathlib import Path
-
-        from comlab.schemas.vocabulary import ChemicalSignature
-
-        reg_path = (
-            Path(__file__).resolve().parent.parent.parent
-            / "comlab" / "config" / "global_fault_registry.json"
-        )
-        registry = json.loads(reg_path.read_text(encoding="utf-8"))["registry"]
-
-        valid = {m.value for m in ChemicalSignature}
-
-        unregistered: list[tuple[str, str]] = []
-        parked_no_followup: list[tuple[str, str]] = []
-
-        for rule in registry:
-            gsl: str = rule["cross_domain_matrix"]["gas_lab_state"]
-            fid: str = rule["fault_id"]
-
-            if gsl in valid:
-                continue
-
-            if gsl in _PARKED_GAS_LAB_ALLOWLIST:
-                fu_id = _PARKED_GAS_LAB_ALLOWLIST[gsl]
-                if not fu_id:
-                    parked_no_followup.append((fid, gsl))
-                continue
-
-            unregistered.append((fid, gsl))
-
-        failures: list[str] = []
-        if unregistered:
-            failures.append(
-                "Unregistered gas_lab_state values (not in ChemicalSignature"
-                " and not parked): "
-                + "; ".join(f"{fid}={val!r}" for fid, val in unregistered)
-            )
-        if parked_no_followup:
-            failures.append(
-                "Parked gas_lab_state values with missing/empty follow-up ID: "
-                + "; ".join(f"{fid}={val!r}" for fid, val in parked_no_followup)
-            )
-
-        assert not failures, "\n".join(failures)
-
     def test_chemical_signature_matches_gaslab_34_value_surface(self) -> None:
         """T-GV2-2 parity: COMLab's ChemicalSignature mirror equals GASLab's
         34-value surface — the three CAM_TIMING_* states present and

@@ -6,7 +6,6 @@ from typing import Any
 
 _COMLAB_ROOT = Path(__file__).resolve().parents[2]
 _MISFIRE_RULE_FILES = (
-    _COMLAB_ROOT / "comlab" / "config" / "global_fault_registry.json",
     _COMLAB_ROOT / "registry" / "rules" / "misfire.json",
     _COMLAB_ROOT / "registry" / "rules" / "mechanical_wear.json",
 )
@@ -33,7 +32,7 @@ def test_misfire_dtc_lists_extend_to_p0312() -> None:
         for dtc_list in found:
             matched_lists.append((path.name, dtc_list))
 
-    assert len(matched_lists) >= 15, f"Expected at least 15 misfire lists, found {len(matched_lists)}"
+    assert len(matched_lists) >= 7, f"Expected at least 7 misfire lists, found {len(matched_lists)}"
     for filename, dtc_list in matched_lists:
         missing = [code for code in _EXTENDED_CYLINDER_CODES if code not in dtc_list]
         assert not missing, f"{filename} list missing extended misfire codes: {missing}"

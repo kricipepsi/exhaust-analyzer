@@ -36,7 +36,6 @@ def test_kg_texts_aligned() -> None:
     kg = " | ".join(_decoded(KG / f) for f in names)
     assert "17-22 inHg" not in kg and "18-22 inHg" in kg
     assert "below 10.0 V starves" not in kg and "lambda > 1.02)" not in kg
-    assert "below 10.0 V starves" not in _decoded(LAB / "comlab" / "config" / "global_fault_registry.json")
 
 
 def test_rules_aligned() -> None:

@@ -1,4 +1,4 @@
-"""T-COMA-31: no string in global_fault_registry.json or config/kg/*.json is UTF-8 text that was decoded as cp1252 (mojibake such as 'â€”' for '—').
+"""T-COMA-31: no string in config/kg/*.json is UTF-8 text that was decoded as cp1252 (mojibake such as 'â€”' for '—').
 
 Found by the T-AUD-22c survey: 372 escape runs in global_fault_registry.json and 11 KG files. Fixed in place.
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 CONFIG = Path(__file__).resolve().parents[2] / "comlab" / "config"
-FILES = sorted([CONFIG / "global_fault_registry.json", *(CONFIG / "kg").glob("*.json")])
+FILES = sorted((CONFIG / "kg").glob("*.json"))
 
 
 def _mojibake(s: str) -> bool:
@@ -35,7 +35,7 @@ def _strings(node: object):
 
 
 def test_config_files_found() -> None:
-    assert len(FILES) == 15  # global_fault_registry.json + 14 KG files (T-COMA-31 review L3)
+    assert len(FILES) == 14  # the 14 KG files (T-COMA-31 review L3; registry file deleted in T-AUD-171)
 
 
 # Independent of the cp1252 round-trip (review M2): the raw text holds no escaped or literal mojibake lead bytes.
