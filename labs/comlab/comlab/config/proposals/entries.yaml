@@ -210,7 +210,7 @@
 
 - id: "COMLab-B"
   family: "symptom-context-modifier"
-  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.execute_triage_loop" # Reader: T-COMV2-CTXMOD-1
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route" # Reader: T-COMV2-CTXMOD-1 (enable_ctxmod; v1 execute_triage_loop deleted, T-AUD-163)
   iso_sae_citation: "SAE J1635 Cold Start Driveability"
   status: "proposed"
   owning_ledger: "DNA family T-DNA-2" # Producer: T-DNA-2
@@ -600,7 +600,7 @@
 
 - id: "COMLab-DELTA"
   family: "cross-lab-delta-proposal"
-  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.execute_triage_loop" # Reader: T-COMV2-DELTA-1D
+  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route" # Reader: T-COMV2-DELTA-1D (enable_delta_v2; v1 execute_triage_loop deleted, T-AUD-163)
   iso_sae_citation: "SAE J1635 / ISO 15031-6 §5.6 — two-speed-idle delta diagnosis"
   status: "proposed"
   owning_ledger: "COMLab T-COMV2-DELTA-1"
@@ -610,8 +610,8 @@
     When a case carries an optional second operating-point frame, COMLab's stateless
     comlab/analytics/delta_engine.py:DeltaEngine.compute_delta_signature differences it
     against the primary (low-idle) channels and emits a typed delta_signature (ΔTrim /
-    Δgas / ΔO₂). The signature is read by fault_atlas_router.execute_triage_loop Phase 5
-    behind the default-off enable_delta constructor gate (DELTA-1D); absent frame →
+    Δgas / ΔO₂). The signature is read by FaultAtlasRouter.route() as a rank boost on the v2
+    scored rules behind the default-off enable_delta_v2 constructor gate (T-COMV2-DELTA-2); absent frame →
     byte-identical single-point path. Per-signal bands are locked: ΔTrim @ STRESS_IDLE,
     Δgas/ΔO₂ @ REGULATORY_HIGH_IDLE, ABSTAIN on band mismatch; the air-metering /
     induction architecture gate runs first (MAP-only nulls ΔTrim, forced induction

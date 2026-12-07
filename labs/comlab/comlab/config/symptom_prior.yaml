@@ -14,7 +14,7 @@
 #   → misfire at 90% purity (42/281 cases).
 #
 # Source: P0 audit purity table (2026-06-02).
-# Consumer: fault_atlas_router.execute_triage_loop Phase 5 (bounded additive).
+# Consumer: FaultAtlasRouter.route() symptom prior (bounded additive; the v1 execute_triage_loop is deleted).
 # wiki: data_flow_report.md §5.3
 
 prior_weight: 0.10
