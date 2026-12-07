@@ -25,4 +25,4 @@ Branch `fix/T-AUD-175` from `fix/T-AUD-150` (52cf6a6e).
 - comlab 376 passed (test_t_aud_4q_no_projector reads the LLD); ruff clean. Text only: no corpus run.
 
 ## Time
-ABSENT: the session start was not read from the clock. Finished 14:27 CET.
+Branch reflog: cut 14:25:45, commit 14:27:56 CET (3 min, rounded up). Reading the handoff and survey came before the cut and is not counted.
