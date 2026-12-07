@@ -14,7 +14,6 @@ from uuid import uuid4
 import pytest
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.schemas.ingestion import (
     DTCLabPayload,
@@ -46,9 +45,7 @@ from comlab.schemas.vocabulary import (
 
 @pytest.fixture(scope="module")
 def router_v2() -> FaultAtlasRouter:
-    kg = FaultAtlasKG()
-    analytics = PowerLossAnalytics()
-    return FaultAtlasRouter(kg, analytics)
+    return FaultAtlasRouter(PowerLossAnalytics())
 
 
 # ---------------------------------------------------------------------------
@@ -171,9 +168,7 @@ def test_non_starter_prior(router_v2: FaultAtlasRouter) -> None:
 
 def test_ctxmod_v2_path() -> None:
     """Verify context modifiers and cap on the v2 path."""
-    kg = FaultAtlasKG()
-    analytics = PowerLossAnalytics()
-    router_on = FaultAtlasRouter(kg, analytics, enable_ctxmod=True)
+    router_on = FaultAtlasRouter(PowerLossAnalytics(), enable_ctxmod=True)
 
     req_idle = _make_request(
         chemical_state="VVT_FAILURE",

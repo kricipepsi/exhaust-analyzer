@@ -13,7 +13,6 @@ from __future__ import annotations
 import pytest
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.schemas.vocabulary import DTCRoutingTag
 
@@ -25,9 +24,7 @@ from comlab.schemas.vocabulary import DTCRoutingTag
 
 @pytest.fixture(scope="module")
 def router_v2() -> FaultAtlasRouter:
-    kg = FaultAtlasKG()
-    analytics = PowerLossAnalytics()
-    return FaultAtlasRouter(kg, analytics)
+    return FaultAtlasRouter(PowerLossAnalytics())
 
 
 # ---------------------------------------------------------------------------

@@ -15,8 +15,6 @@ Sub-components (per OrchestratorLabBP.md component tree, line 1396):
     - Fallback_Error_Execution_Tree     missing-data classification
     - Graceful_Degradation_Handler      mode flag + permissive-vs-strict rigor
     - Lab_Data_Synchronizer             final merge into a single runtime payload
-
-Status: v0.2 — Stage C KG enrichment wired (T-P4-2).
 """
 
 from __future__ import annotations
@@ -27,7 +25,6 @@ from pathlib import Path
 from typing import Any
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.core.horizon_context_injector import HorizonContextInjector
 from comlab.core.perception_contradiction import (
@@ -67,7 +64,6 @@ logger = logging.getLogger(__name__)
 
 # lld: §6.4 — default config paths relative to this file
 _PKG_ROOT = Path(__file__).parent.parent
-_DEFAULT_KG_DIR = _PKG_ROOT / "config" / "kg"
 _DEFAULT_MASKS_YAML = _PKG_ROOT / "config" / "eras_sensitivity_masks.yaml"
 _RICH_DTC_CODES: frozenset[str] = frozenset({"P0172", "P0175"})  # wiki: DTC_VOCABULARY §8
 _FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
@@ -93,31 +89,26 @@ class AggregatorAbort(RuntimeError):
 
 class LabPipelineAggregator:
     """Sub-Components: Pydantic_Ingestion_Gatekeeper + Lab_Data_Synchronizer + ...
-
-    T-P4-2: Stage C KG enrichment wired into ``process()``.
     """
 
     def __init__(
         self,
-        kg_dir: str | Path | None = None,
         masks_yaml_path: str | Path | None = None,
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
         enable_fatal_gates: bool = False,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
     ) -> None:
-        """Create aggregator with KG loader, horizon injector, and fault router.
+        """Create aggregator with horizon injector and fault router.
 
         All paths default to ``comlab/config/`` subdirectories when None.
         """
         self._enable_vpwr_gate: bool = enable_vpwr_gate
         self._enable_fatal_gates: bool = enable_fatal_gates
-        self._kg = FaultAtlasKG(kg_dir if kg_dir is not None else _DEFAULT_KG_DIR)
         self._injector = HorizonContextInjector(
             masks_yaml_path if masks_yaml_path is not None else _DEFAULT_MASKS_YAML
         )
         self._analytics = PowerLossAnalytics()
         self._router = FaultAtlasRouter(
-            self._kg,
             self._analytics,
             enable_delta_v2=enable_delta_v2,
         )
@@ -394,7 +385,7 @@ class LabPipelineAggregator:
         """Run the full pipeline on *request* and return the final UI payload.
 
         Stages: A (horizon context) → symptom routing → B (fault resolution)
-        → C (KG enrichment) → differential siblings → D (power loss, stubbed).
+        → differential siblings → D (power loss, stubbed).
         """
         meta = request.metadata
 

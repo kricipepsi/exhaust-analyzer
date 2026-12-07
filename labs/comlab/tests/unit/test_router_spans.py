@@ -118,11 +118,9 @@ def test_v2_route_emits_rank_span_with_expected_rule_tags(
     from opentelemetry import baggage, context
 
     from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
     from comlab.core.fault_atlas_router import FaultAtlasRouter
 
     router = FaultAtlasRouter(
-        FaultAtlasKG(),
         PowerLossAnalytics(),
     )
     payload = {
@@ -189,11 +187,9 @@ def test_v2_route_emits_prune_span_with_rule_pruned_events(
     pytest.importorskip("opentelemetry")
 
     from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
     from comlab.core.fault_atlas_router import FaultAtlasRouter
 
     router = FaultAtlasRouter(
-        FaultAtlasKG(),
         PowerLossAnalytics(),
     )
     # RICH_MIXTURE chemistry: rich rules fire; lean/misfire/etc. GATING rules

@@ -6,7 +6,6 @@ from typing import Any
 from uuid import uuid4
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from tests.unit.test_fault_atlas_router import _make_request, _sanitized
 
@@ -61,7 +60,7 @@ def _mock_v2_output(is_fault: bool, code: str, score: float) -> dict[str, Any]:
 
 def test_v2_family_aware_margin(monkeypatch):
     """V2 path: margin is computed against the first rule with a different family."""
-    router = FaultAtlasRouter(FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
+    router = FaultAtlasRouter(PowerLossAnalytics(), enable_delta_v2=False)
     
     mock_out = _mock_v2_output(True, "ERR-CF-001", 0.85)
     

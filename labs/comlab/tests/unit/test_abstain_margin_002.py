@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from tests.unit.test_abstain_family_margin import _mock_v2_output
 from tests.unit.test_fault_atlas_router import _make_request, _sanitized
@@ -23,7 +22,6 @@ from fl_tasks.score_v3_yardstick import summarize  # type: ignore  # noqa: E402
 def test_v2_family_aware_margin_002_boundary(monkeypatch: Any) -> None:
     """V2 path abstains at a different-family margin <= 0.02 and not above it."""
     router = FaultAtlasRouter(
-        FaultAtlasKG(),
         PowerLossAnalytics(),
         enable_delta_v2=False,
     )

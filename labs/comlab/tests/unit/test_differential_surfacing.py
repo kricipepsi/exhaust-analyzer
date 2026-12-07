@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from tests.unit.test_fault_atlas_router import _make_request, _sanitized
 
@@ -11,7 +10,6 @@ from tests.unit.test_fault_atlas_router import _make_request, _sanitized
 def _router() -> FaultAtlasRouter:
     """Build a router for differential sibling output assertions."""
     return FaultAtlasRouter(
-        FaultAtlasKG(),
         PowerLossAnalytics(),
     )
 

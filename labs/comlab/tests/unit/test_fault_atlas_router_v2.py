@@ -84,10 +84,9 @@ def test_v2_when_explicit_true() -> None:
     """
     from comlab.core.fault_atlas_router import FaultAtlasRouter
     from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-    from comlab.core.fault_atlas_kg import FaultAtlasKG
 
     router = FaultAtlasRouter(
-        FaultAtlasKG(), PowerLossAnalytics(),
+        PowerLossAnalytics(),
     )
 
     stub_payload: dict[str, Any] = {"sentinel": "v2-payload"}

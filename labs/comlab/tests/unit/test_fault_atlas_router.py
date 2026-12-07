@@ -18,7 +18,6 @@ import pytest
 import comlab.core.fault_atlas_router as router_module  # noqa: F401  # kept per T-AUD-155 R2a
 import comlab.core.lab_pipeline_aggregator as aggregator_module
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
 from comlab.schemas.ingestion import (
@@ -55,14 +54,7 @@ from comlab.schemas.vocabulary import (
 
 @pytest.fixture(scope="module")
 def router_v2() -> FaultAtlasRouter:
-    kg = FaultAtlasKG()
-    analytics = PowerLossAnalytics()
-    return FaultAtlasRouter(kg, analytics)
-
-
-@pytest.fixture(scope="module")
-def kg() -> FaultAtlasKG:
-    return FaultAtlasKG()
+    return FaultAtlasRouter(PowerLossAnalytics())
 
 
 # ---------------------------------------------------------------------------

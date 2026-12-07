@@ -17,7 +17,6 @@ from typing import Any, cast
 import yaml
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.schemas.ingestion import OrchestratorInboundRequest
 from comlab.schemas.response import (
     DifferentialSiblingOut,
@@ -119,17 +118,15 @@ def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str,
 class FaultAtlasRouter:
     """Stage B decision core. 5-phase triage walk per LLD §6.4.
 
-    Constructor accepts *(kg, analytics)* per §6.4.
+    Constructor accepts *analytics* per §6.4.
     """
 
     def __init__(
         self,
-        kg: FaultAtlasKG,  # lld: §6.4 — injected KG resolver
         analytics: PowerLossAnalytics,  # lld: §6.4 — injected Stage D
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
         enable_ctxmod: bool = False,  # consumer: Phase 5 load_state context modifier (T-COMV2-CTXMOD-1)
     ) -> None:
-        self._kg = kg  # lld: §6.4
         self._analytics = analytics  # lld: §6.4
         self._prior_table: dict[str, dict[str, Any]] = {}
         self._prior_weight: float = 0.0
