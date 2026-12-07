@@ -825,12 +825,12 @@ OD0823,C0885,docs/OBD_VOCABULARY.md,544,stress-idle reading speed,~3750,rpm,"str
 OD0824,C0885,docs/OBD_VOCABULARY.md,544,healthy MAF stress idle reading,3 – 5,g/s per L,"stress idle, no load",TYPICAL_RANGE,TW0239,
 OD0825,C0885,docs/OBD_VOCABULARY.md,544,MAF stress-to-idle ratio,~4×,×,stress idle vs curb idle,RULE_OF_THUMB,TW0240,
 OD0826,C0886,docs/OBD_VOCABULARY.md,545,healthy MAF WOT reading,up to 8 – 10,g/s per L,WOT acceleration,TYPICAL_RANGE,,
-OD0827,C0887,docs/OBD_VOCABULARY.md,547,MAF skew test speed,4000,rpm,"stress idle, contaminated MAF",RULE_OF_THUMB,OW0004,
+OD0827,C0887,docs/OBD_VOCABULARY.md,547,MAF skew test speed,4000,rpm,"stress idle, contaminated MAF",RULE_OF_THUMB,,"RULED NOT_SAME: MAF skew high-airflow test speed, not the stress-idle reading point (T-AUD-229)"
 OD0828,C0889,docs/OBD_VOCABULARY.md,553,ignition advance curb idle range,5 – 15,° BTDC,curb idle,TYPICAL_RANGE,TW0291,
 OD0829,C0890,docs/OBD_VOCABULARY.md,554,ignition advance stress idle range,25 – 40,° BTDC,"4000 rpm, no load",TYPICAL_RANGE,TW0292,
 OD0830,C0891,docs/OBD_VOCABULARY.md,555,ignition advance WOT range,30 – 35,° BTDC,"WOT, premium fuel",TYPICAL_RANGE,OW0356,
 OD0831,C0892,docs/OBD_VOCABULARY.md,556,knock retard active reduction,5 – 15,°,below baseline,TYPICAL_RANGE,OW0357,
-OD0832,C0893,docs/OBD_VOCABULARY.md,558,timing check speed,4000,rpm,"stress idle, knock check",RULE_OF_THUMB,OW0004,
+OD0832,C0893,docs/OBD_VOCABULARY.md,558,timing check speed,4000,rpm,"stress idle, knock check",RULE_OF_THUMB,,"RULED NOT_SAME: timing-advance check speed, not the stress-idle reading point (T-AUD-229)"
 OD0833,C0893,docs/OBD_VOCABULARY.md,558,knock retard active threshold,> 0,°,"detonation, PCM reacting",DIAGNOSTIC_THRESHOLD,OW0358,
 OD0834,C0895,docs/OBD_VOCABULARY.md,562,,,,,NON_DOMAIN,,
 OD0835,C0896,docs/OBD_VOCABULARY.md,564,triangle sum CO+CO2+O2 valid band,14 % and 18 %,%,SAMPLE_INVALID outside band,DIAGNOSTIC_THRESHOLD,W0449,
@@ -876,8 +876,8 @@ OD0874,C0937,docs/OBD_VOCABULARY.md,700,LEAN branch lambda threshold,> 1.02,-,"d
 OD0875,C0938,docs/OBD_VOCABULARY.md,701,RICH branch lambda threshold,< 0.98,-,"decision tree, trims negative",DIAGNOSTIC_THRESHOLD,,
 OD0876,C0939,docs/OBD_VOCABULARY.md,702,,,,,NON_DOMAIN,,
 OD0877,C0940,docs/OBD_VOCABULARY.md,705,,,,,NON_DOMAIN,,
-OD0878,C0941,docs/OBD_VOCABULARY.md,706,LEAN branch discrimination speed,4000,rpm,"trims drop toward normal, vacuum leak",RULE_OF_THUMB,OW0004,
-OD0879,C0942,docs/OBD_VOCABULARY.md,707,LEAN branch discrimination speed,4000,rpm,"trims worsen, fuel delivery",RULE_OF_THUMB,OW0004,
+OD0878,C0941,docs/OBD_VOCABULARY.md,706,LEAN branch discrimination speed,~3750,rpm,"trims drop toward normal, vacuum leak",RULE_OF_THUMB,OW0004,"RESOLVED doc edit T-AUD-229: now stress idle ~3750, agrees with OW0004"
+OD0879,C0942,docs/OBD_VOCABULARY.md,707,LEAN branch discrimination speed,~3750,rpm,"trims worsen, fuel delivery",RULE_OF_THUMB,OW0004,"RESOLVED doc edit T-AUD-229: now stress idle ~3750, agrees with OW0004"
 OD0880,C0943,docs/OBD_VOCABULARY.md,711,,,,,NON_DOMAIN,,
 OD0881,C0944,docs/OBD_VOCABULARY.md,713,LTFT pegged threshold,-25%,%,"RICH branch, unmetered fuel",DIAGNOSTIC_THRESHOLD,CW0089,
 OD0882,C0945,docs/OBD_VOCABULARY.md,714,,,,,NON_DOMAIN,,

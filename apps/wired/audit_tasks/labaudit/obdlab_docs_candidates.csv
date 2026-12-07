@@ -939,8 +939,8 @@ C0937,docs/OBD_VOCABULARY.md,700,39276a8368,,├─ STFT/LTFT positive AND lambd
 C0938,docs/OBD_VOCABULARY.md,701,61d58681e2,,├─ STFT/LTFT negative AND lambda < 0.98   -> RICH branch (Step 2B)
 C0939,docs/OBD_VOCABULARY.md,702,e940ff2666,,├─ Trims neutral AND lambda neutral       -> Misfire branch (Step 2C)
 C0940,docs/OBD_VOCABULARY.md,705,1b8b2ad32f,,Step 2A LEAN branch
-C0941,docs/OBD_VOCABULARY.md,706,27e08ab0df,,├─ Trims drop toward normal at 4000 RPM   -> vacuum leak
-C0942,docs/OBD_VOCABULARY.md,707,5504cd571c,,├─ Trims worsen at 4000 RPM               -> fuel delivery (pump/filter/regulator)
+C0941,docs/OBD_VOCABULARY.md,706,50e10af4d4,,├─ Trims drop toward normal at stress idle (~3750 RPM)   -> vacuum leak
+C0942,docs/OBD_VOCABULARY.md,707,7e67fcc4ba,,├─ Trims worsen at stress idle (~3750 RPM)               -> fuel delivery (pump/filter/regulator)
 C0943,docs/OBD_VOCABULARY.md,711,d5c787aff2,,Step 2B RICH branch
 C0944,docs/OBD_VOCABULARY.md,713,03413d8ddc,,├─ LTFT pegged at -25% AND chemistry rich  -> unmetered fuel intrusion (HPFP / regulator)
 C0945,docs/OBD_VOCABULARY.md,714,eeac3842dc,,├─ Stuck-rich post-cat O2                  -> evaporative HC source / canister

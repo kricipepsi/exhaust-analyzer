@@ -1053,13 +1053,13 @@ CD1091,C1628,docs/Vocabulary/OBD_VOCABULARY.md,544,stress-idle reading speed,~37
 CD1092,C1628,docs/Vocabulary/OBD_VOCABULARY.md,544,MAF per liter displacement,3 – 5,g/s per liter,"stress idle (~4000 RPM, no load)",TYPICAL_RANGE,,
 CD1093,C1628,docs/Vocabulary/OBD_VOCABULARY.md,544,MAF stress idle to idle ratio,~4,ratio,stress idle vs idle,RULE_OF_THUMB,,
 CD1094,C1629,docs/Vocabulary/OBD_VOCABULARY.md,545,MAF per liter displacement,8 – 10,g/s per liter,WOT acceleration,TYPICAL_RANGE,,
-CD1095,C1630,docs/Vocabulary/OBD_VOCABULARY.md,547,stress-idle reading speed,4000,rpm,MAF skew signature,INTERNAL_PARAMETER,OW0004,
+CD1095,C1630,docs/Vocabulary/OBD_VOCABULARY.md,547,stress-idle reading speed,4000,rpm,MAF skew signature,INTERNAL_PARAMETER,,"RULED NOT_SAME: MAF skew high-airflow test speed, not the stress-idle reading point (T-AUD-229)"
 CD1096,C1632,docs/Vocabulary/OBD_VOCABULARY.md,553,ignition advance curb idle range,5 – 15,deg BTDC,curb idle,TYPICAL_RANGE,TW0291,
-CD1097,C1633,docs/Vocabulary/OBD_VOCABULARY.md,554,stress-idle reading speed,4000,rpm,timing advance baseline,INTERNAL_PARAMETER,OW0004,
+CD1097,C1633,docs/Vocabulary/OBD_VOCABULARY.md,554,stress-idle reading speed,4000,rpm,timing advance baseline,INTERNAL_PARAMETER,,"RULED NOT_SAME: timing-advance reference speed, not the stress-idle reading point (T-AUD-229)"
 CD1098,C1633,docs/Vocabulary/OBD_VOCABULARY.md,554,ignition advance stress idle range,25 – 40,deg BTDC,"4000 RPM, no load",TYPICAL_RANGE,TW0292,
 CD1099,C1634,docs/Vocabulary/OBD_VOCABULARY.md,555,ignition advance WOT range,30 – 35,deg BTDC,"WOT, premium fuel",TYPICAL_RANGE,OW0356,
 CD1100,C1635,docs/Vocabulary/OBD_VOCABULARY.md,556,knock retard active reduction,5 – 15,deg,below baseline,TYPICAL_RANGE,OW0357,
-CD1101,C1636,docs/Vocabulary/OBD_VOCABULARY.md,558,stress-idle reading speed,4000,rpm,knock retard check,INTERNAL_PARAMETER,OW0004,
+CD1101,C1636,docs/Vocabulary/OBD_VOCABULARY.md,558,stress-idle reading speed,4000,rpm,knock retard check,INTERNAL_PARAMETER,,"RULED NOT_SAME: timing-advance check speed, not the stress-idle reading point (T-AUD-229)"
 CD1102,C1636,docs/Vocabulary/OBD_VOCABULARY.md,558,knock retard active threshold,> 0,deg,under load,DIAGNOSTIC_THRESHOLD,OW0358,
 CD1103,C1638,docs/Vocabulary/OBD_VOCABULARY.md,562,,,,,NON_DOMAIN,,
 CD1104,C1639,docs/Vocabulary/OBD_VOCABULARY.md,564,triangle sum CO+CO2+O2 valid band,14 % and 18,% vol,running-engine sample,DIAGNOSTIC_THRESHOLD,W0449,
@@ -1105,8 +1105,8 @@ CD1143,C1680,docs/Vocabulary/OBD_VOCABULARY.md,700,lambda lean branch threshold,
 CD1144,C1681,docs/Vocabulary/OBD_VOCABULARY.md,701,lambda rich branch threshold,< 0.98,-,Step 1 RICH branch,DIAGNOSTIC_THRESHOLD,,
 CD1145,C1682,docs/Vocabulary/OBD_VOCABULARY.md,702,,,,,NON_DOMAIN,,
 CD1146,C1683,docs/Vocabulary/OBD_VOCABULARY.md,705,,,,,NON_DOMAIN,,
-CD1147,C1684,docs/Vocabulary/OBD_VOCABULARY.md,706,stress-idle reading speed,4000,rpm,Step 2A LEAN branch,INTERNAL_PARAMETER,OW0004,
-CD1148,C1685,docs/Vocabulary/OBD_VOCABULARY.md,707,stress-idle reading speed,4000,rpm,Step 2A LEAN branch,INTERNAL_PARAMETER,OW0004,
+CD1147,C1684,docs/Vocabulary/OBD_VOCABULARY.md,706,stress-idle reading speed,~3750,rpm,Step 2A LEAN branch,INTERNAL_PARAMETER,OW0004,"RESOLVED doc edit T-AUD-229: now stress idle ~3750, agrees with OW0004"
+CD1148,C1685,docs/Vocabulary/OBD_VOCABULARY.md,707,stress-idle reading speed,~3750,rpm,Step 2A LEAN branch,INTERNAL_PARAMETER,OW0004,"RESOLVED doc edit T-AUD-229: now stress idle ~3750, agrees with OW0004"
 CD1149,C1686,docs/Vocabulary/OBD_VOCABULARY.md,711,,,,,NON_DOMAIN,,
 CD1150,C1687,docs/Vocabulary/OBD_VOCABULARY.md,713,fuel trim adaptation saturated,-25,%,Step 2B RICH branch,DIAGNOSTIC_THRESHOLD,CW0089,
 CD1151,C1688,docs/Vocabulary/OBD_VOCABULARY.md,714,,,,,NON_DOMAIN,,

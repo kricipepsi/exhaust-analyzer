@@ -703,8 +703,8 @@ Step 1  Trim + lambda branch
    └─ Trim direction vs lambda contradicts   -> Sensor bias / Perception fault
 
 Step 2A LEAN branch
-   ├─ Trims drop toward normal at 4000 RPM   -> vacuum leak
-   ├─ Trims worsen at 4000 RPM               -> fuel delivery (pump/filter/regulator)
+   ├─ Trims drop toward normal at stress idle (~3750 RPM)   -> vacuum leak
+   ├─ Trims worsen at stress idle (~3750 RPM)               -> fuel delivery (pump/filter/regulator)
    ├─ Single-bank asymmetry                  -> bank-specific intake/injector
    └─ Both banks, MAF reads low for RPM      -> MAF under-read (contaminated)
 
