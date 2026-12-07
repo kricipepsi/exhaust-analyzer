@@ -14,7 +14,7 @@ OD0012,C0012,docs/PRD_OBDLab.md,43,OBD-II mandatory model year,post-1996,year,"p
 OD0013,C0013,docs/PRD_OBDLab.md,45,payload fields added in v2,10,count,v2 rework,INTERNAL_PARAMETER,,
 OD0014,C0013,docs/PRD_OBDLab.md,45,OBDLivePayload field count,21,count,v1 payload,INTERNAL_PARAMETER,,
 OD0015,C0013,docs/PRD_OBDLab.md,45,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
-OD0016,C0013,docs/PRD_OBDLab.md,45,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22)
+OD0016,C0013,docs/PRD_OBDLab.md,45,fuel trim ingestion bound,−100 … +99.22,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
 OD0017,C0013,docs/PRD_OBDLab.md,45,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0018,C0014,docs/PRD_OBDLab.md,47,VE routing branch count,3,count,air_metering_strategy routing,INTERNAL_PARAMETER,,
 OD0019,C0015,docs/PRD_OBDLab.md,51,,,,,NON_DOMAIN,,
@@ -28,7 +28,7 @@ OD0026,C0022,docs/PRD_OBDLab.md,68,,,,,NON_DOMAIN,,
 OD0027,C0023,docs/PRD_OBDLab.md,70,,,,,NON_DOMAIN,,
 OD0028,C0024,docs/PRD_OBDLab.md,74,,,,,NON_DOMAIN,,
 OD0029,C0025,docs/PRD_OBDLab.md,76,,,,,NON_DOMAIN,,
-OD0030,C0026,docs/PRD_OBDLab.md,78,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,differs from OW0019 (−100.0–+99.22)
+OD0030,C0026,docs/PRD_OBDLab.md,78,fuel trim ingestion bound,−100 … +99.22,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
 OD0031,C0027,docs/PRD_OBDLab.md,79,VE routing branch count,3,count,air_metering_strategy routing,INTERNAL_PARAMETER,OD0018,
 OD0032,C0028,docs/PRD_OBDLab.md,83,,,,,NON_DOMAIN,,
 OD0033,C0029,docs/PRD_OBDLab.md,85,,,,,NON_DOMAIN,,
@@ -117,7 +117,7 @@ OD0115,C0109,docs/PRD_OBDLab.md,203,physical_sensor_bounds field count,12,count,
 OD0116,C0110,docs/PRD_OBDLab.md,205,O2NormalizationMode member count,4th,count,O2_CHANNEL_FAULT as 4th member,INTERNAL_PARAMETER,,
 OD0117,C0111,docs/PRD_OBDLab.md,206,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0118,C0112,docs/PRD_OBDLab.md,207,trim delta default,0.0,%,"cold engine, analytics frozen",INTERNAL_PARAMETER,,
-OD0119,C0113,docs/PRD_OBDLab.md,208,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,differs from OW0019 (−100.0–+99.22)
+OD0119,C0113,docs/PRD_OBDLab.md,208,fuel trim ingestion bound,−100 … +99.22,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
 OD0120,C0114,docs/PRD_OBDLab.md,209,,,,,NON_DOMAIN,,
 OD0121,C0115,docs/PRD_OBDLab.md,213,,,,,NON_DOMAIN,,
 OD0122,C0117,docs/PRD_OBDLab.md,217,OBDLivePayload field count,21,count,v1 payload,INTERNAL_PARAMETER,OD0014,
@@ -158,8 +158,8 @@ OD0156,C0162,docs/HLD_OBDLab.md,97,thermal gate coolant ceiling,< 75,°C,"COLD_O
 OD0157,C0163,docs/HLD_OBDLab.md,98,Physics_Gate_1 vehicle speed threshold,> 10,km/h,engine stalled check,DIAGNOSTIC_THRESHOLD,OW0033,
 OD0158,C0163,docs/HLD_OBDLab.md,98,Physics_Gate_1 engine speed threshold,< 400,rpm,vehicle moving check,DIAGNOSTIC_THRESHOLD,OW0034,
 OD0159,C0164,docs/HLD_OBDLab.md,99,Physics_Gate_2 coolant temp threshold,≥ 80,°C,open-loop fuel status contradiction,DIAGNOSTIC_THRESHOLD,OW0035,
-OD0160,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim lower bound,-127,%,trim safety limit,INTERNAL_PARAMETER,,differs from OW0038 (< −100)
-OD0161,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim upper bound,127,%,trim safety limit,INTERNAL_PARAMETER,,differs from OW0039 (> 99.22)
+OD0160,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim lower bound,-100,%,trim safety limit,INTERNAL_PARAMETER,,"differs from OW0038 (< −100); RESOLVED doc edit T-AUD-166: now -100, agrees with OW0038 (SAE J1979)"
+OD0161,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim upper bound,99.22,%,trim safety limit,INTERNAL_PARAMETER,,"differs from OW0039 (> 99.22); RESOLVED doc edit T-AUD-166: now 99.22, agrees with OW0039 (SAE J1979)"
 OD0162,C0166,docs/HLD_OBDLab.md,101,closed-loop sanity gate coolant floor,≥ 75,°C,non-closed-loop fault,DIAGNOSTIC_THRESHOLD,CW0185,
 OD0163,C0167,docs/HLD_OBDLab.md,102,,,,,NON_DOMAIN,,
 OD0164,C0168,docs/HLD_OBDLab.md,106,ve_pct frozen value,0.0,%,"analytics frozen, ve_validity UNKNOWN",INTERNAL_PARAMETER,,
@@ -420,10 +420,10 @@ OD0418,C0432,docs/DLD_OBDLab.md,162,coolant_temp_c valid range,"[-40, 140]",°C,
 OD0419,C0433,docs/DLD_OBDLab.md,163,calculated_engine_load_pct valid range,"[0, 100]",%,physical_sensor_bounds / payload range,INTERNAL_PARAMETER,OD0055,
 OD0420,C0434,docs/DLD_OBDLab.md,164,mass_airflow_gps valid range,"[0, 655.35]",g/s,physical_sensor_bounds / payload range,INTERNAL_PARAMETER,OD0056,
 OD0421,C0435,docs/DLD_OBDLab.md,165,manifold_vacuum_kpa valid range,"[0, 255]",kPa,physical_sensor_bounds / payload range,INTERNAL_PARAMETER,OD0057,
-OD0422,C0436,docs/DLD_OBDLab.md,166,shrtft1 valid range,"[-127, 127]",%,"OBDLivePayload range, Bank 1",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22)
-OD0423,C0437,docs/DLD_OBDLab.md,167,longft1 valid range,"[-127, 127]",%,"OBDLivePayload range, Bank 1",INTERNAL_PARAMETER,,differs from OW0020 (−100.0–+99.22)
-OD0424,C0438,docs/DLD_OBDLab.md,168,shrtft2 valid range,"[-127, 127]",%,"OBDLivePayload range, Bank 2",INTERNAL_PARAMETER,,differs from OW0021 (−100.0–+99.22)
-OD0425,C0439,docs/DLD_OBDLab.md,169,longft2 valid range,"[-127, 127]",%,"OBDLivePayload range, Bank 2",INTERNAL_PARAMETER,,differs from OW0022 (−100.0–+99.22)
+OD0422,C0436,docs/DLD_OBDLab.md,166,shrtft1 valid range,−100 … +99.22,%,"OBDLivePayload range, Bank 1",INTERNAL_PARAMETER,,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
+OD0423,C0437,docs/DLD_OBDLab.md,167,longft1 valid range,−100 … +99.22,%,"OBDLivePayload range, Bank 1",INTERNAL_PARAMETER,,"differs from OW0020 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0020 (SAE J1979)"
+OD0424,C0438,docs/DLD_OBDLab.md,168,shrtft2 valid range,−100 … +99.22,%,"OBDLivePayload range, Bank 2",INTERNAL_PARAMETER,,"differs from OW0021 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0021 (SAE J1979)"
+OD0425,C0439,docs/DLD_OBDLab.md,169,longft2 valid range,−100 … +99.22,%,"OBDLivePayload range, Bank 2",INTERNAL_PARAMETER,,"differs from OW0022 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0022 (SAE J1979)"
 OD0426,C0440,docs/DLD_OBDLab.md,170,,,,,NON_DOMAIN,,
 OD0427,C0441,docs/DLD_OBDLab.md,171,,,,,NON_DOMAIN,,
 OD0428,C0442,docs/DLD_OBDLab.md,172,,,,,NON_DOMAIN,,
@@ -444,7 +444,7 @@ OD0442,C0455,docs/DLD_OBDLab.md,185,control_module_voltage_v default,14.0,V,payl
 OD0443,C0456,docs/DLD_OBDLab.md,186,per_cylinder_misfire_counts cylinder key floor,≥ 1,count,per-cylinder misfire dict,INTERNAL_PARAMETER,,
 OD0444,C0456,docs/DLD_OBDLab.md,186,per_cylinder_misfire_counts count floor,≥ 0,count,per-cylinder misfire dict,INTERNAL_PARAMETER,,
 OD0445,C0457,docs/DLD_OBDLab.md,187,ltft_cell_vector cell index floor,≥ 0,count,LTFT cell vector,INTERNAL_PARAMETER,,
-OD0446,C0457,docs/DLD_OBDLab.md,187,ltft_cell_vector cell LTFT range,"[-127, 127]",%,LTFT cell vector,INTERNAL_PARAMETER,,differs from OW0020 (−100.0–+99.22)
+OD0446,C0457,docs/DLD_OBDLab.md,187,ltft_cell_vector cell LTFT range,−100 … +99.22,%,LTFT cell vector,INTERNAL_PARAMETER,,"differs from OW0020 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0020 (SAE J1979)"
 OD0447,C0458,docs/DLD_OBDLab.md,188,,,,,NON_DOMAIN,,
 OD0448,C0459,docs/DLD_OBDLab.md,189,,,,,NON_DOMAIN,,
 OD0449,C0460,docs/DLD_OBDLab.md,191,default intake air temperature,25.0,°C,translator fill when input absent,INTERNAL_PARAMETER,OD0236,
@@ -461,14 +461,14 @@ OD0459,C0471,docs/DLD_OBDLab.md,226,single-bank number_of_banks,==1,count,"bank-
 OD0460,C0473,docs/DLD_OBDLab.md,228,per_cylinder_misfire_counts cylinder key floor,≥1,count,per-cylinder misfire dict,INTERNAL_PARAMETER,OD0443,
 OD0461,C0473,docs/DLD_OBDLab.md,228,per_cylinder_misfire_counts count floor,≥0,count,per-cylinder misfire dict,INTERNAL_PARAMETER,OD0444,
 OD0462,C0474,docs/DLD_OBDLab.md,229,ltft_cell_vector cell index floor,≥0,count,LTFT cell vector,INTERNAL_PARAMETER,OD0445,
-OD0463,C0474,docs/DLD_OBDLab.md,229,ltft_cell_vector cell LTFT range,"[-127,127]",%,LTFT cell vector,INTERNAL_PARAMETER,OD0446,differs from OW0020 (−100.0–+99.22)
+OD0463,C0474,docs/DLD_OBDLab.md,229,ltft_cell_vector cell LTFT range,−100 … +99.22,%,LTFT cell vector,INTERNAL_PARAMETER,OD0446,"differs from OW0020 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0020 (SAE J1979)"
 OD0464,C0476,docs/DLD_OBDLab.md,239,default bucket edge tolerance,10,%,APPROXIMATELY operator tolerance_pct,INTERNAL_PARAMETER,RK0047,
 OD0465,C0479,docs/DLD_OBDLab.md,252,thermal gate coolant ceiling,< 75,°C,"COLD_OPEN_LOOP_INVALID override, analytics frozen",DIAGNOSTIC_THRESHOLD,OD0156,
 OD0466,C0480,docs/DLD_OBDLab.md,253,Physics_Gate_1 vehicle speed threshold,> 10,km/h,engine stalled check,DIAGNOSTIC_THRESHOLD,OD0157,
 OD0467,C0480,docs/DLD_OBDLab.md,253,Physics_Gate_1 engine speed threshold,< 400,rpm,vehicle moving check,DIAGNOSTIC_THRESHOLD,OD0158,
 OD0468,C0481,docs/DLD_OBDLab.md,254,Physics_Gate_2 coolant temp threshold,≥ 80,°C,open-loop fuel status contradiction,DIAGNOSTIC_THRESHOLD,OD0159,
-OD0469,C0482,docs/DLD_OBDLab.md,255,Physics_Gate_4 trim lower bound,-127,%,trim safety limit,INTERNAL_PARAMETER,OD0160,differs from OW0038 (< −100)
-OD0470,C0482,docs/DLD_OBDLab.md,255,Physics_Gate_4 trim upper bound,127,%,trim safety limit,INTERNAL_PARAMETER,OD0161,differs from OW0039 (> 99.22)
+OD0469,C0482,docs/DLD_OBDLab.md,255,Physics_Gate_4 trim lower bound,-100,%,trim safety limit,INTERNAL_PARAMETER,OD0160,"differs from OW0038 (< −100); RESOLVED doc edit T-AUD-166: now -100, agrees with OW0038 (SAE J1979)"
+OD0470,C0482,docs/DLD_OBDLab.md,255,Physics_Gate_4 trim upper bound,99.22,%,trim safety limit,INTERNAL_PARAMETER,OD0161,"differs from OW0039 (> 99.22); RESOLVED doc edit T-AUD-166: now 99.22, agrees with OW0039 (SAE J1979)"
 OD0471,C0483,docs/DLD_OBDLab.md,256,closed-loop sanity gate coolant floor,≥ 75,°C,non-closed-loop fault,DIAGNOSTIC_THRESHOLD,OD0162,
 OD0472,C0484,docs/DLD_OBDLab.md,258,semantic physics gate count,3,count,semantic_gates_passed,INTERNAL_PARAMETER,OD0358,
 OD0473,C0485,docs/DLD_OBDLab.md,259,semantic physics gate count,== 3,count,semantic_gates_passed,INTERNAL_PARAMETER,OD0358,
@@ -564,14 +564,14 @@ OD0562,C0573,docs/BDD_OBDLab.md,239,,,,,NON_DOMAIN,,
 OD0563,C0575,docs/BDD_OBDLab.md,245,,,,,NON_DOMAIN,,
 OD0564,C0577,docs/BDD_OBDLab.md,266,per_cylinder_misfire_counts cylinder key floor,1,count,per-cylinder misfire dict,INTERNAL_PARAMETER,OD0443,
 OD0565,C0578,docs/BDD_OBDLab.md,267,example invalid cylinder index,0,count,BDD per-cylinder misfire validation scenario,INTERNAL_PARAMETER,,
-OD0566,C0579,docs/BDD_OBDLab.md,271,ltft_cell_vector cell LTFT range,±127,%,LTFT cell vector,INTERNAL_PARAMETER,OD0446,differs from OW0020 (−100.0–+99.22)
+OD0566,C0579,docs/BDD_OBDLab.md,271,ltft_cell_vector cell LTFT range,−100 … +99.22,%,LTFT cell vector,INTERNAL_PARAMETER,OD0446,"differs from OW0020 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0020 (SAE J1979)"
 OD0567,C0580,docs/BDD_OBDLab.md,272,example out-of-range LTFT cell value,200,%,BDD LTFT cell vector validation scenario,INTERNAL_PARAMETER,,
 OD0568,C0581,docs/BDD_OBDLab.md,313,,,,,NON_DOMAIN,,
 OD0569,C0583,docs/ADR_OBDLab.md,3,,,,,NON_DOMAIN,,
 OD0570,C0585,docs/ADR_OBDLab.md,6,,,,,NON_DOMAIN,,
 OD0571,C0587,docs/ADR_OBDLab.md,16,,,,,NON_DOMAIN,,
 OD0572,C0589,docs/ADR_OBDLab.md,18,,,,,NON_DOMAIN,,
-OD0573,C0591,docs/ADR_OBDLab.md,20,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,differs from OW0019 (−100.0–+99.22)
+OD0573,C0591,docs/ADR_OBDLab.md,20,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
 OD0574,C0594,docs/ADR_OBDLab.md,23,,,,,NON_DOMAIN,,
 OD0575,C0597,docs/ADR_OBDLab.md,33,NO_FAULT share of v1 results,>95%,%,v1 run on PID-less corpus,INTERNAL_PARAMETER,OD0006,
 OD0576,C0598,docs/ADR_OBDLab.md,36,,,,,NON_DOMAIN,,
@@ -596,7 +596,7 @@ OD0594,C0632,docs/ADR_OBDLab.md,164,,,,,NON_DOMAIN,,
 OD0595,C0633,docs/ADR_OBDLab.md,173,semantic physics gate count,== 3,count,semantic_gates_passed,INTERNAL_PARAMETER,OD0358,
 OD0596,C0634,docs/ADR_OBDLab.md,177,,,,,NON_DOMAIN,,
 OD0597,C0638,docs/ADR_OBDLab.md,198,,,,,NON_DOMAIN,,
-OD0598,C0642,docs/ADR_OBDLab.md,219,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,differs from OW0019 (−100.0–+99.22)
+OD0598,C0642,docs/ADR_OBDLab.md,219,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
 OD0599,C0645,docs/ADR_OBDLab.md,225,SAE J1979 fuel trim decode offset,128,count,"PIDs 06–09, (A-128)*100/128",PHYSICAL_CONSTANT,OD0107,
 OD0600,C0645,docs/ADR_OBDLab.md,225,SAE J1979 fuel trim decode scale,100 / 128,%/count,"PIDs 06–09, (A-128)*100/128",PHYSICAL_CONSTANT,OD0108,
 OD0601,C0645,docs/ADR_OBDLab.md,225,SAE J1979 fuel trim raw byte range,0..255,count,PIDs 06–09 raw byte A,PHYSICAL_CONSTANT,,
@@ -609,13 +609,13 @@ OD0607,C0645,docs/ADR_OBDLab.md,225,total_trim_correction_delta bounds,"[-200.0,
 OD0608,C0645,docs/ADR_OBDLab.md,225,COMLab trim saturation gate,>= 25,%,"COMLab downstream consumers, |trim|",DIAGNOSTIC_THRESHOLD,CW0089,
 OD0609,C0645,docs/ADR_OBDLab.md,225,COMLab negative trim gate,-15,%,COMLab downstream consumers,DIAGNOSTIC_THRESHOLD,,
 OD0610,C0646,docs/ADR_OBDLab.md,229,fuel trim rail range,"[-100, 99.22]",%,OBD-nominal trim range,INTERNAL_PARAMETER,OW0019,
-OD0611,C0647,docs/ADR_OBDLab.md,230,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22)
-OD0612,C0648,docs/ADR_OBDLab.md,232,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,OD0611,differs from RK0031 (-100.0) and RK0032 (99.22)
-OD0613,C0649,docs/ADR_OBDLab.md,237,fuel trim ingestion bound,"[-127, 127]",%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,differs from OW0019 (−100.0–+99.22)
-OD0614,C0650,docs/ADR_OBDLab.md,244,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,differs from OW0019 (−100.0–+99.22)
+OD0611,C0647,docs/ADR_OBDLab.md,230,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0612,C0648,docs/ADR_OBDLab.md,232,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0613,C0649,docs/ADR_OBDLab.md,237,fuel trim ingestion bound,"[-127, 127]",%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0614,C0650,docs/ADR_OBDLab.md,244,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
 OD0615,C0651,docs/ADR_OBDLab.md,246,,,,,NON_DOMAIN,,
-OD0616,C0652,docs/ADR_OBDLab.md,250,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,OD0611,differs from RK0031 (-100.0) and RK0032 (99.22)
-OD0617,C0653,docs/ADR_OBDLab.md,252,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,OD0611,differs from RK0031 (-100.0) and RK0032 (99.22)
+OD0616,C0652,docs/ADR_OBDLab.md,250,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0617,C0653,docs/ADR_OBDLab.md,252,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
 OD0618,C0655,docs/ADR_OBDLab.md,259,,,,,NON_DOMAIN,,
 OD0619,C0657,docs/ADR_OBDLab.md,266,,,,,NON_DOMAIN,,
 OD0620,C0658,docs/ADR_OBDLab.md,273,,,,,NON_DOMAIN,,
@@ -650,9 +650,9 @@ OD0648,C0699,docs/OBD_VOCABULARY.md,32,coolant_temp_c PID range,-40 – 215,°C,
 OD0649,C0700,docs/OBD_VOCABULARY.md,33,calculated_engine_load_pct PID range,0 – 100,%,"ISO 15031-5 / SAE J1979 PID encoding range, 0104",PHYSICAL_CONSTANT,,
 OD0650,C0701,docs/OBD_VOCABULARY.md,34,mass_airflow_gps PID range,0 – 655.35,g/s,"ISO 15031-5 / SAE J1979 PID encoding range, 0110",PHYSICAL_CONSTANT,,
 OD0651,C0702,docs/OBD_VOCABULARY.md,35,manifold_vacuum_kpa PID range,0 – 255,kPa,"ISO 15031-5 / SAE J1979 PID encoding range, 010B",PHYSICAL_CONSTANT,,
-OD0652,C0703,docs/OBD_VOCABULARY.md,36,shrtft1 PID range,-127 – +127,%,"SAE J1979 PIDs 06–09 trim bounds, Bank 1 STFT",PHYSICAL_CONSTANT,,differs from OW0019 (−100.0–+99.22)
-OD0653,C0704,docs/OBD_VOCABULARY.md,37,longft1 PID range,-127 – +127,%,"SAE J1979 PIDs 06–09 trim bounds, Bank 1 LTFT",PHYSICAL_CONSTANT,,differs from OW0020 (−100.0–+99.22)
-OD0654,C0705,docs/OBD_VOCABULARY.md,38,total_trim_correction_delta range,-254 – +254,%,"STFT + LTFT virtual node, OBD payload range",INTERNAL_PARAMETER,,differs from CW0079 (−200…+200)
+OD0652,C0703,docs/OBD_VOCABULARY.md,36,shrtft1 PID range,−100 … +99.22,%,"SAE J1979 PIDs 06–09 trim bounds, Bank 1 STFT",PHYSICAL_CONSTANT,,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
+OD0653,C0704,docs/OBD_VOCABULARY.md,37,longft1 PID range,−100 … +99.22,%,"SAE J1979 PIDs 06–09 trim bounds, Bank 1 LTFT",PHYSICAL_CONSTANT,,"differs from OW0020 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0020 (SAE J1979)"
+OD0654,C0705,docs/OBD_VOCABULARY.md,38,total_trim_correction_delta range,-200 – +198.44,%,"STFT + LTFT virtual node, OBD payload range",INTERNAL_PARAMETER,,differs from CW0079 (−200…+200); RULED ROUND: now -200 – +198.44 (SAE J1979 exact); CW0079 wiki line rounds to +198.4 (T-AUD-166)
 OD0655,C0706,docs/OBD_VOCABULARY.md,40,,,,,NON_DOMAIN,,
 OD0656,C0707,docs/OBD_VOCABULARY.md,42,,,,,NON_DOMAIN,,
 OD0657,C0709,docs/OBD_VOCABULARY.md,48,second measurement point (high-idle reading speed),2500,rpm,cases corpus and OBDLab BP second point,INTERNAL_PARAMETER,W0121,
@@ -687,7 +687,7 @@ OD0685,C0738,docs/OBD_VOCABULARY.md,119,,,,,NON_DOMAIN,,
 OD0686,C0739,docs/OBD_VOCABULARY.md,122,,,,,NON_DOMAIN,,
 OD0687,C0740,docs/OBD_VOCABULARY.md,123,,,,,NON_DOMAIN,,
 OD0688,C0741,docs/OBD_VOCABULARY.md,129,,,,,NON_DOMAIN,,
-OD0689,C0745,docs/OBD_VOCABULARY.md,149,total_trim_correction_delta range,-254 – +254,%,"STFT + LTFT virtual node, OBD payload range",INTERNAL_PARAMETER,OD0654,differs from CW0079 (−200…+200)
+OD0689,C0745,docs/OBD_VOCABULARY.md,149,total_trim_correction_delta range,-200 – +198.44,%,"STFT + LTFT virtual node, OBD payload range",INTERNAL_PARAMETER,OD0654,"differs from CW0079 (−200…+200); RESOLVED doc edit T-AUD-166: now -200 – +198.44, agrees with OD0654 (SAE J1979)"
 OD0690,C0745,docs/OBD_VOCABULARY.md,149,fuel trim register saturation sentinel,±127,%,per-trim sentinel,INTERNAL_PARAMETER,CW0129,
 OD0691,C0746,docs/OBD_VOCABULARY.md,150,ve_pct valid range,0 – 200,%,OBDLivePayload range,INTERNAL_PARAMETER,OD0067,differs from CW0082 (0–100)
 OD0692,C0747,docs/OBD_VOCABULARY.md,151,normalized_obd_lambda envelope,0.7 – 1.3,-,unified lambda payload range,INTERNAL_PARAMETER,CW0081,

@@ -11,7 +11,7 @@ C0009,docs/PRD_OBDLab.md,36,2366366ed1,,"| COMLab Team | Integration Consumer | 
 C0010,docs/PRD_OBDLab.md,37,3f8ac4bbbe,,| 4DApp Engineering Lead | Architecture | Signal/noise rule; cross-lab JSON contract; emitter-vs-judge division of labor |
 C0011,docs/PRD_OBDLab.md,41,6f88ce23ac,,## Section 3 — Background
 C0012,docs/PRD_OBDLab.md,43,428f273953,,"**Context.** OBD-II (ISO 15031 / SAE J1979) standardises real-time engine sensor access for all post-1996 petrol vehicles. Fuel trims (`STFT`, `LTFT`), manifold pressure, mass airflow, coolant temperature, intake air temperature, throttle position, and control module voltage together describe how the ECU is managing the engine. These are the ECU's perception signals — they can be correct or wrong, but they are always present."
-C0013,docs/PRD_OBDLab.md,45,fd05c51417,,"**Why now.** The OBD standard is stable. The combination of `pydantic` v2 field validators and the `physical_sensor_bounds.json` drift guard means sensor boundaries can be enforced at ingestion and kept in sync with the wiki automatically. The v2 revive-as-emitter rework added 10 fields to the payload (21→31), widened trim bounds to the OBD rail (±127) to preserve sensor-fault signalling, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, and removed Physics Gate 3 (superseded by `FAULT_VE_SENSOR_SKEW` in the VE validity classifier)."
+C0013,docs/PRD_OBDLab.md,45,bd100690cf,,"**Why now.** The OBD standard is stable. The combination of `pydantic` v2 field validators and the `physical_sensor_bounds.json` drift guard means sensor boundaries can be enforced at ingestion and kept in sync with the wiki automatically. The v2 revive-as-emitter rework added 10 fields to the payload (21→31), widened trim bounds to the SAE J1979 rail (−100 … +99.22 %) to preserve sensor-fault signalling, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, and removed Physics Gate 3 (superseded by `FAULT_VE_SENSOR_SKEW` in the VE validity classifier)."
 C0014,docs/PRD_OBDLab.md,47,ca6184c0b5,,"**What recently became possible.** The 3-branch VE routing (dual MAF+MAP crosscheck, MAP-only speed-density, MAF-only) plus the DNA-first configuration model allows OBDLab to handle any petrol engine metering strategy without embedded lookup tables. MAF linearity monitoring (`w_theo`, `sensor_error_delta`) adds a two-point non-linearity check across idle and stress RPM bands. The guarded-emitters pattern (HLD §3) allows fields like `lambda_perception_delta` and `sensor_error_delta` to ship now with forward-registered COMLab consumers (HLD §7) without blocking on the Stage 4 COMLab rework."
 C0015,docs/PRD_OBDLab.md,51,977d78b510,,## Section 4 — Objective
 C0016,docs/PRD_OBDLab.md,59,0d3bff035e,,- **KR1:** OBDLab pipeline processes a warm-idle HIGH-confidence DNA payload in < 50 ms on reference hardware.
@@ -24,7 +24,7 @@ C0022,docs/PRD_OBDLab.md,68,0ae3cd0bc2,,## Section 5 — Market Segment
 C0023,docs/PRD_OBDLab.md,70,fd2a1d464c,,"**Advanced workshop technician (OBD-II user):** Professionals who connect an OBD scanner to a petrol vehicle and need the raw PID stream validated, converted to consistent units, and summarised into actionable fuel-trim and VE analytics — without manually computing VE or interpreting raw O2 voltage."
 C0024,docs/PRD_OBDLab.md,74,22c5ad4bc4,,## Section 6 — Value Proposition
 C0025,docs/PRD_OBDLab.md,76,9b9801a837,,"- **Jobs addressed:** PID validation, unit conversion, VE computation, O2 lambda normalisation, fuel-trim aggregation, trim analytics validity gating, O2 failure mode classification, MAF linearity monitoring, per-cylinder misfire counting."
-C0026,docs/PRD_OBDLab.md,78,8a3f1fbf8c,,"- **Pains relieved:** Eliminates manual unit conversion (°F, PSI, inHg, lb/min). Bank-2 null contract enforcement prevents silent downstream errors on single-bank engines. OBD-rail trim bounds (±127, per T-W-6) preserve sensor-fault signalling that narrower nominal bounds would discard."
+C0026,docs/PRD_OBDLab.md,78,e6be1c850d,,"- **Pains relieved:** Eliminates manual unit conversion (°F, PSI, inHg, lb/min). Bank-2 null contract enforcement prevents silent downstream errors on single-bank engines. OBD-rail trim bounds (−100 … +99.22 %, SAE J1979; T-AUD-24a amends T-W-6) preserve sensor-fault signalling that narrower nominal bounds would discard."
 C0027,docs/PRD_OBDLab.md,79,18388f2b5f,,"- **Competitive advantage:** 3-branch VE routing handles MAF-only, MAP-only, and dual-sensor strategies. O2 normalisation supports narrowband voltage, wideband linear, and wideband NB-sim sensors in one module. MAF linearity monitoring adds an independent sensor-health channel. The emitter-only stance means OBDLab ships evidence without coupling to COMLab's verdict logic."
 C0028,docs/PRD_OBDLab.md,83,864fc86cf7,,## Section 7 — Solution
 C0029,docs/PRD_OBDLab.md,85,2b0a978629,,### Key Features (all P0)
@@ -111,7 +111,7 @@ C0109,docs/PRD_OBDLab.md,203,c1deaf7ee1,,| `physical_sensor_bounds.json` is the 
 C0110,docs/PRD_OBDLab.md,205,09b48df809,,| `O2_CHANNEL_FAULT` is a formal 4th member of `O2NormalizationMode` (sentinel for out-of-range O2 input) | Guarded by `test_vocabulary.py` enum-vs-wiki drift check |
 C0111,docs/PRD_OBDLab.md,206,f54454865b,,| `O2FailureMode` carries exactly 4 values (NO_FAULT/STUCK_LEAN/STUCK_RICH/WIDEBAND_OFFSET_CANDIDATE); no pruned v1 member (SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT) survives | `test_vocabulary.py` codebase scan |
 C0112,docs/PRD_OBDLab.md,207,c2d0e76b9d,,"| Cold engine defaults (`lambda=None`, `trim_delta=0.0`) are COMLab-acceptable (T-AUD-17) | COMLab must treat `analytics_frozen=True` as a signal to skip trim analysis |"
-C0113,docs/PRD_OBDLab.md,208,cb424f5788,,| OBD-rail trim bounds (±127) capture sensor-fault signalling that narrower nominal bounds would discard | COMLab trim-evidence scoring consumes railed-trim signal |
+C0113,docs/PRD_OBDLab.md,208,52ac152b1e,,| OBD-rail trim bounds (−100 … +99.22 %) capture sensor-fault signalling that narrower nominal bounds would discard | COMLab trim-evidence scoring consumes railed-trim signal |
 C0114,docs/PRD_OBDLab.md,209,dcc5bcb435,,"| `WIDEBAND_OFFSET_CANDIDATE` is a proposal flag, never a verdict | COMLab `T-COMV2-O2OFFSET-1` (Stage 4) is the named consumer |"
 C0115,docs/PRD_OBDLab.md,213,382c4253a7,,## Section 8 — Release
 C0116,docs/PRD_OBDLab.md,215,28e7ab2db7,NON_DOMAIN,### v2 Scope
@@ -163,7 +163,7 @@ C0161,docs/HLD_OBDLab.md,96,0dad341ca7,,[3]  SemanticConsistencyChecker.evaluate
 C0162,docs/HLD_OBDLab.md,97,e0be8158a6,,"│  Thermal gate:    ECT < 75 → override bucket to COLD_OPEN_LOOP_INVALID, engine_warmed=False"
 C0163,docs/HLD_OBDLab.md,98,a56852058c,,│  Physics_Gate_1:  VSS > 10 AND RPM < 400 → SemanticConsistencyError
 C0164,docs/HLD_OBDLab.md,99,f61ee96cba,,│  Physics_Gate_2:  ECT ≥ 80 AND fuel_status == OL → SemanticConsistencyError
-C0165,docs/HLD_OBDLab.md,100,4c1ac0cf6e,,"│  Physics_Gate_4:  trim outside [-127, 127] → SemanticConsistencyError"
+C0165,docs/HLD_OBDLab.md,100,492078ae5a,,"│  Physics_Gate_4:  trim outside [-100, 99.22] → SemanticConsistencyError"
 C0166,docs/HLD_OBDLab.md,101,86f409ca28,,│  Closed-loop gate: ECT ≥ 75 AND fuel_status != CL → trim_analytics_suspect (non-blocking)
 C0167,docs/HLD_OBDLab.md,102,b4cc9d3c4a,,│  (Physics_Gate_3 was REMOVED — FIX-1 Option B; superseded by FAULT_VE_SENSOR_SKEW)
 C0168,docs/HLD_OBDLab.md,106,4a2942ba52,,"[4]  VEEngine.compute_ve            (frozen → ve_pct=0.0, ve_validity=UNKNOWN)"
@@ -434,10 +434,10 @@ C0432,docs/DLD_OBDLab.md,162,41ae990c7d,,"| 4 | `coolant_temp_c` | `float` | `[-
 C0433,docs/DLD_OBDLab.md,163,70f54a4d61,,"| 5 | `calculated_engine_load_pct` | `float` | `[0, 100]` | Context |"
 C0434,docs/DLD_OBDLab.md,164,86b4bc9ab6,,"| 6 | `mass_airflow_gps` | `float \| None` | `[0, 655.35]` | VE / MAF-linearity |"
 C0435,docs/DLD_OBDLab.md,165,fac4783a8e,,"| 7 | `manifold_vacuum_kpa` | `float \| None` | `[0, 255]` | VE / MAF-linearity |"
-C0436,docs/DLD_OBDLab.md,166,2bb34e9739,,"| 8 | `shrtft1` | `float` | `[-127, 127]` | Trim analytics |"
-C0437,docs/DLD_OBDLab.md,167,813361d4e0,,"| 9 | `longft1` | `float` | `[-127, 127]` | Trim analytics |"
-C0438,docs/DLD_OBDLab.md,168,8ceec244c0,,"| 10 | `shrtft2` | `float \| None` | `[-127, 127]` | Trim analytics bank 2 |"
-C0439,docs/DLD_OBDLab.md,169,648c5252f6,,"| 11 | `longft2` | `float \| None` | `[-127, 127]` | Trim analytics bank 2 |"
+C0436,docs/DLD_OBDLab.md,166,70e7df1570,,"| 8 | `shrtft1` | `float` | `[-100, 99.22]` | Trim analytics |"
+C0437,docs/DLD_OBDLab.md,167,4a8f10cc21,,"| 9 | `longft1` | `float` | `[-100, 99.22]` | Trim analytics |"
+C0438,docs/DLD_OBDLab.md,168,bdf959b24b,,"| 10 | `shrtft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |"
+C0439,docs/DLD_OBDLab.md,169,798c5a028c,,"| 11 | `longft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |"
 C0440,docs/DLD_OBDLab.md,170,574a5ab947,,| 12 | `total_trim_correction_delta` | `float` | `= shrtft1 + longft1` | delta_Healing |
 C0441,docs/DLD_OBDLab.md,171,bb324853ec,,| 13 | `total_trim_correction_delta_b2` | `float \| None` | `= shrtft2 + longft2` | delta_Healing bank 2 |
 C0442,docs/DLD_OBDLab.md,172,c36e14b31b,,| 14 | `per_bank_trim_delta` | `float \| None` | `= B1 − B2` | `T-COMV2-BANK-FUSE-1` (S4) |
@@ -455,7 +455,7 @@ C0453,docs/DLD_OBDLab.md,183,5400a557ec,,"| 25 | `intake_air_temp_c` | `float` |
 C0454,docs/DLD_OBDLab.md,184,8b4c7429c8,,"| 26 | `throttle_pos_pct` | `float` | `[0, 100]` | `T-COMV2-ECU-HW-1` (S4) |"
 C0455,docs/DLD_OBDLab.md,185,2f7aed5fcb,,"| 27 | `control_module_voltage_v` | `float` | `[0, 18]`, default `14.0` | `T-COMV2-VPWR-GATE-1` (S4) |"
 C0456,docs/DLD_OBDLab.md,186,c9d9ee78b1,,"| 28 | `per_cylinder_misfire_counts` | `dict[int, int] \| None` | cyl ≥ 1, count ≥ 0 | `T-COMV2-MISFIRE-LOC-1` (S4) |"
-C0457,docs/DLD_OBDLab.md,187,639dfe04e1,,"| 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-127, 127]` | `T-COMV2-LTFT-CELL-1` (S4) |"
+C0457,docs/DLD_OBDLab.md,187,e1be8e4baa,,"| 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-100, 99.22]` | `T-COMV2-LTFT-CELL-1` (S4) |"
 C0458,docs/DLD_OBDLab.md,188,ea712f12fd,,| 30 | `w_theo` | `float \| None` | g/s | `T-COMV2-MAF-LIN-1` (S4) |
 C0459,docs/DLD_OBDLab.md,189,c983ceb15f,,| 31 | `sensor_error_delta` | `float \| None` | % | `T-COMV2-MAF-LIN-1` (S4) |
 C0460,docs/DLD_OBDLab.md,191,f421e92dfe,,"Translator fill defaults when the input is absent (T-AUD-17): `intake_air_temp_c` `25.0`, `throttle_pos_pct`, `calculated_engine_load_pct`, `shrtft1` and `longft1` `0.0`, `control_module_voltage_v` `14.0`."
@@ -472,7 +472,7 @@ C0470,docs/DLD_OBDLab.md,224,5a7b6aca74,,3. _check_dna_rpm            HIGH: engi
 C0471,docs/DLD_OBDLab.md,226,9aec3151f4,,4. _enforce_bank2_contract   number_of_banks==1 AND (shrtft2 or longft2) not None → error
 C0472,docs/DLD_OBDLab.md,227,59ffe9ce6d,NON_DOMAIN,5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; default CL when absent
 C0473,docs/DLD_OBDLab.md,228,f3a1ff80c3,,"6. _validate_per_cylinder_misfire_counts dict[int≥1, int≥0] or None"
-C0474,docs/DLD_OBDLab.md,229,9a8ab06622,,"7. _validate_ltft_cell_vector            dict[int≥0, float∈[-127,127]] or None"
+C0474,docs/DLD_OBDLab.md,229,70155b8a89,,"7. _validate_ltft_cell_vector            dict[int≥0, float∈[-100, 99.22]] or None"
 C0475,docs/DLD_OBDLab.md,234,50d27bb0c7,NON_DOMAIN,## 7. `core/state_bucketing.py`
 C0476,docs/DLD_OBDLab.md,239,948441afa0,,"Operators: `LESS_THAN`, `BETWEEN`, `APPROXIMATELY` (`tolerance_pct`, default 10)."
 C0477,docs/DLD_OBDLab.md,241,34624d769b,NON_DOMAIN,`STRESS_IDLE` rule. Called **before** the semantic checker (F-O7).
@@ -480,7 +480,7 @@ C0478,docs/DLD_OBDLab.md,245,bd10fcda52,NON_DOMAIN,## 8. `core/semantic_consiste
 C0479,docs/DLD_OBDLab.md,252,4348a61cc0,,| Thermal | `ECT < 75` | override bucket → `COLD_OPEN_LOOP_INVALID`; `engine_warmed=False` |
 C0480,docs/DLD_OBDLab.md,253,43967a3062,,| Physics_Gate_1 | `VSS > 10 AND RPM < 400` | `SemanticConsistencyError` |
 C0481,docs/DLD_OBDLab.md,254,d45f944f74,,| Physics_Gate_2 | `ECT ≥ 80 AND fuel_status == OL` | `SemanticConsistencyError` |
-C0482,docs/DLD_OBDLab.md,255,1dcfd8156e,,"| Physics_Gate_4 | trim outside `[-127, 127]` | `SemanticConsistencyError` |"
+C0482,docs/DLD_OBDLab.md,255,6ec53eeda1,,"| Physics_Gate_4 | trim outside `[-100, 99.22]` | `SemanticConsistencyError` |"
 C0483,docs/DLD_OBDLab.md,256,34fc2317eb,,| Closed-loop | `ECT ≥ 75 AND fuel_status != CL` | `trim_analytics_suspect=True` (non-blocking) |
 C0484,docs/DLD_OBDLab.md,258,d427922643,,`gates_passed` lists the 3 physics gates that passed; the orchestrator derives
 C0485,docs/DLD_OBDLab.md,259,450b0c9fb8,,`semantic_gates_passed = (len(gates_passed) == 3)`. **Physics_Gate_3 (the NA VE
@@ -577,7 +577,7 @@ C0575,docs/BDD_OBDLab.md,245,b241593c93,,Given upstream_o2_type = NARROWBAND_0_T
 C0576,docs/BDD_OBDLab.md,253,3bc5cdf3e8,NON_DOMAIN,Then w_theo and sensor_error_delta are emitted (for COMLab T-COMV2-MAF-LIN-1)
 C0577,docs/BDD_OBDLab.md,266,c5d40ccaf2,,"Scenario: Per-cylinder misfire counts must be 1-indexed, non-negative"
 C0578,docs/BDD_OBDLab.md,267,a0eb342ea8,,Given per_cylinder_misfire_counts with a cylinder index of 0
-C0579,docs/BDD_OBDLab.md,271,067aba0c53,,Scenario: LTFT cell vector values must lie within ±127
+C0579,docs/BDD_OBDLab.md,271,06429fa06f,,Scenario: LTFT cell vector values must lie within −100 … +99.22
 C0580,docs/BDD_OBDLab.md,272,77e28589b3,,Given ltft_cell_vector with a cell value of 200
 C0581,docs/BDD_OBDLab.md,313,fafb6e2896,,| O2 normalisation | `test_o2_normalizer` |
 C0582,docs/ADR_OBDLab.md,1,2ab07eb9af,NON_DOMAIN,# Architecture Decision Records — OBDLab (v2)
@@ -701,9 +701,9 @@ C0699,docs/OBD_VOCABULARY.md,32,aea6fda277,,| `coolant_temp_c` | `0105` | `0105`
 C0700,docs/OBD_VOCABULARY.md,33,720f20c15e,,| `calculated_engine_load_pct` | `0104` | `0104` | Calculated engine load | % | 0 – 100 | ISO 15031-5 / J1979 |
 C0701,docs/OBD_VOCABULARY.md,34,12b77a4e1b,,| `mass_airflow_gps` | `0110` | `0110` | Mass airflow rate (MAF) | g/s | 0 – 655.35 | ISO 15031-5 / J1979 |
 C0702,docs/OBD_VOCABULARY.md,35,789ba6cb62,,| `manifold_vacuum_kpa` | `010B` | `010B` | Intake manifold absolute pressure (MAP) | kPa | 0 – 255 | ISO 15031-5 / J1979 |
-C0703,docs/OBD_VOCABULARY.md,36,7778cea569,,"| `shrtft1` | `0106` | `0106` | Short-term fuel trim, Bank 1 | % | -127 – +127 | ISO 15031-5 / J1979 |"
-C0704,docs/OBD_VOCABULARY.md,37,916726875e,,"| `longft1` | `0107` | `0107` | Long-term fuel trim, Bank 1 | % | -127 – +127 | ISO 15031-5 / J1979 |"
-C0705,docs/OBD_VOCABULARY.md,38,77ccc0ea99,,"| `total_trim_correction_delta` | (derived) | (derived) | STFT + LTFT, virtual node | % | -254 – +254 (no payload bound) | OBDLab BP §2 |"
+C0703,docs/OBD_VOCABULARY.md,36,2c2615595f,,"| `shrtft1` | `0106` | `0106` | Short-term fuel trim, Bank 1 | % | -100 – +99.22 | ISO 15031-5 / J1979 |"
+C0704,docs/OBD_VOCABULARY.md,37,dfa909efca,,"| `longft1` | `0107` | `0107` | Long-term fuel trim, Bank 1 | % | -100 – +99.22 | ISO 15031-5 / J1979 |"
+C0705,docs/OBD_VOCABULARY.md,38,1b1bfdf102,,"| `total_trim_correction_delta` | (derived) | (derived) | STFT + LTFT, virtual node | % | -200 – +198.44 (no payload bound) | OBDLab BP §2 |"
 C0706,docs/OBD_VOCABULARY.md,40,5438142008,,**Bank 2 (V engines):** `shrtft2` and `longft2` map to ISO 15031-5 / SAE J1979 PIDs `0108` and `0109` respectively. Same units and ranges.
 C0707,docs/OBD_VOCABULARY.md,42,f2bdec2bfb,,"**Naming convention rationale:** the short forms (`shrtft1`, `longft1`, `manifold_vacuum_kpa`) come from the OrchestratorLabBP and OBDLab BP, which agreed on a common style. They're descriptive enough that no decoder is needed, short enough to be ergonomic in code. The v6 module's even-shorter names (`stft_idle`, `ltft_idle`, `map_idle`) are retired."
 C0708,docs/OBD_VOCABULARY.md,46,590a32fe2d,NON_DOMAIN,## 3. Measurement RPM points — both legal and clinical
@@ -743,7 +743,7 @@ C0741,docs/OBD_VOCABULARY.md,129,e2dcdfa844,,WIDEBAND_NB_SIM reads pid_oxygen_se
 C0742,docs/OBD_VOCABULARY.md,131,77703c7bc7,NON_DOMAIN,COMLab TrimAnalyticsGate can apply the correct weight coefficient. Per BP §3.2.
 C0743,docs/OBD_VOCABULARY.md,133,06ece91c06,NON_DOMAIN,### 4.4 `stress_idle_rpm_target` (NEW per user spec 2026-05-16)
 C0744,docs/OBD_VOCABULARY.md,143,ff985214d1,NON_DOMAIN,## 5. Derived / virtual nodes
-C0745,docs/OBD_VOCABULARY.md,149,d3351a9ce8,,| `total_trim_correction_delta` | `shrtft1 + longft1` | -254 – +254 % | Widened per T-W-6 to accommodate ±127% per-trim sentinel doubled |
+C0745,docs/OBD_VOCABULARY.md,149,c0286b5877,,"| `total_trim_correction_delta` | `shrtft1 + longft1` | -200 – +198.44 % | SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 % doubled (T-AUD-24a, amends T-W-6's ±127 % sentinel) |"
 C0746,docs/OBD_VOCABULARY.md,150,16365b84ed,,"| `calculated_ve` | Ideal-gas air-loop equation (payload `ve_pct`) | 0 – 200 % | Volumetric Efficiency, OBDLab BP §1 |"
 C0747,docs/OBD_VOCABULARY.md,151,bc0839a1fb,,| `normalized_obd_lambda` | Per O2 sensor type | 0.7 – 1.3 | Bridges narrowband + wideband |
 C0748,docs/OBD_VOCABULARY.md,152,e4b1a47efb,,| `engine_warmed` | `coolant_temp_c >= 70` | bool | Gates all downstream analytics. ECT gates (T-AUD-17): `analytics_preconditions.py` treats the engine as warm at `coolant_temp_c >= 70` (`TrimAnalyticsGate.ENGINE_COLD` below it); the bucketing rule and the semantic thermal gate use 75 (`COLD_OPEN_LOOP_INVALID` below 75). Unifying them is T-AUD-21. |
