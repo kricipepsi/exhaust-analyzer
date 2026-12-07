@@ -484,7 +484,7 @@ class LabPipelineAggregator:
         sanitized["compensated_rich_result"] = compensated_rich_result  # wiki: T-P6-6c
         sanitized["perception_result"] = perception_result  # wiki: T-P6-11 — sensor_fault routing
         sanitized["era_lambda_tolerance"] = era_tolerance
-        # consumer: fault_atlas_router ECU fuse — T-COMV2-ECU-FUSE-1
+        # sanitized["era_lambda_tolerance"]: no reader since the v1 ECU fuse was deleted; removal: T-AUD-186
         router_output = self._router.route(sanitized)
 
         # Enrich execution_meta with aggregator Stage A data —

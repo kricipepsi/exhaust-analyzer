@@ -155,7 +155,7 @@ class SessionMetadata(BaseModel):
     cylinder_count: int = Field(..., ge=2, le=12)
     air_metering_strategy: AirMeteringStrategy | None = None
     # wiki: 02_lab_input_contract.md §4 CONCEPT_DNA_INPUT; consumer: none since the v1 loop
-    # retirement (its VE circularity gate); removal or v2 wiring: T-AUD-183.
+    # retirement (its VE circularity gate); removal: T-AUD-187 (ruling T-AUD-183).
     schema_version: str = Field(default="1.0", pattern=r"^\d+\.\d+$")  # lld: §6.3 — MIN_SUPPORTED_SCHEMA_VERSION gate
     vin_confidence: VinConfidence = Field(default=VinConfidence.HIGH)  # lld: §10 — ERR-ABORT-004 gate
     fuel_delivery_type: FuelDeliveryType | None = None
@@ -336,11 +336,13 @@ class OBDLiveDataPayload(BaseModel):
     Consumers (F-C4-5, T-AUD-4p). ``FaultAtlasRouter.route()`` runs the registry-v2 path
     only; the v1 loop (``execute_triage_loop``) was retired in T-AUD-163:
       - trim_analytics_gate → registry/integration_shim._resolve_single_source drops live trims when blocked (v2)
+      - fuel_system_status → registry/integration_shim._open_loop drops live trims in open loop (v2, T-COMA-13)
       - total_trim_correction_delta_b2, per_cylinder_misfire_counts, ltft_cell_vector,
         w_theo, sensor_error_delta, manifold_vacuum_kpa, ve_pct, ve_validity,
-        fuel_system_status, o2_failure_mode → no reader since the v1 loop retirement.
-        Removal or v2 wiring: T-AUD-183.
-      - intake_air_temp_c + throttle_pos_pct → ECU hardware-lie checker
+        o2_failure_mode, lambda_perception_delta → no reader since the v1 loop retirement.
+        Removal: T-AUD-186 (ruling T-AUD-183).
+      - per_bank_trim_delta, intake_air_temp_c, throttle_pos_pct → ECUHardwareChecker, which has no
+        caller since T-AUD-167. Removal: T-AUD-188.
     """
 
     engine_warmed: bool
@@ -349,26 +351,26 @@ class OBDLiveDataPayload(BaseModel):
     # sum to [-200.0, 198.44] (T-AUD-24a, amends T-W-6). The consumer
     # (fault_atlas_router trim-evidence scoring) gates on railed-trim patterns.
     total_trim_correction_delta_b2: float | None = None
-    # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — ecu_fault fuse (enable_ecu_fuse, off by default)
+    # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183) — ecu_fault fuse (enable_ecu_fuse, off by default)
     lambda_perception_delta: float | None = None
-    # consumer: fault_atlas_router ecu_fault fuse — T-COMV2-ECU-FUSE-1
+    # consumer: none since the v1 loop retirement (the ecu_fault fuse is deleted; perception_contradiction computes its own delta); removal: T-AUD-186
     per_bank_trim_delta: float | None = None
-    # consumer: fault_atlas_router bank-asymmetry verdict — T-COMV2-BANK-FUSE-1
+    # consumer: ECUHardwareChecker only, which has no caller since T-AUD-167; removal: T-AUD-188
     per_cylinder_misfire_counts: dict[int, int] | None = Field(
         default=None
-    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — misfire localiser (enable_misfire_loc, off by default)
+    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183) — misfire localiser (enable_misfire_loc, off by default)
     ltft_cell_vector: dict[int, float] | None = Field(
         default=None
-    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — load-cell LTFT classification (enable_ltft_cell, off by default)
+    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183) — load-cell LTFT classification (enable_ltft_cell, off by default)
     control_module_voltage_v: float | None = Field(
         default=None, ge=0.0, le=18.0  # wiki: 02_lab_input_contract.md §2a
     )  # consumer: perception_contradiction.detect — T-COMV2-VPWR-GATE-1
     w_theo: float | None = Field(
         default=None
-    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — span attribute router.w_theo only, no verdict effect (enable_maf_lin, off by default)
+    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183) — span attribute router.w_theo only, no verdict effect (enable_maf_lin, off by default)
     sensor_error_delta: float | None = Field(
         default=None
-    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — Phase 5 linearity ladder (enable_maf_lin, off by default)
+    )  # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183) — Phase 5 linearity ladder (enable_maf_lin, off by default)
     shrtft1: float | None = Field(
         default=None, ge=-100.0, le=99.22
     )  # SAE J1979 PID 06 (T-AUD-24a, amends T-W-6); consumer: SF-008, EF-001/002/003
@@ -387,24 +389,24 @@ class OBDLiveDataPayload(BaseModel):
     intake_air_temp_c: float | None = Field(
         default=None, ge=-40.0, le=140.0
     )  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-    # consumer: ecu_hardware_checker.ECUHardwareChecker — T-COMV2-ECU-HW-1
+    # consumer: ECUHardwareChecker only, which has no caller since T-AUD-167; removal: T-AUD-188
     throttle_pos_pct: float | None = Field(
         default=None, ge=0.0, le=100.0
     )  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-    # consumer: ecu_hardware_checker.ECUHardwareChecker — T-COMV2-ECU-HW-1
+    # consumer: ECUHardwareChecker only, which has no caller since T-AUD-167; removal: T-AUD-188
     normalized_obd_lambda: float | None = Field(
         default=None, ge=0.7, le=1.3
     )  # lld: §3.2 — None when OBD channel absent (legacy/Euro 1-2 no-OBD sessions)
     ve_pct: float = Field(..., ge=0.0, le=200.0)
     # wiki: OBDLab_KG_Wiki §6.4 — thermal-shock steam overshoot may exceed 100 %.
-    # consumer (ve_pct, ve_validity): none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — VE evidence gate (enable_ve_gate, off by default)
+    # consumer (ve_pct, ve_validity): none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183) — VE evidence gate (enable_ve_gate, off by default)
     ve_validity: VEValidity
     rpm_state_bucket: EngineStateBucket
     trim_analytics_gate: TrimAnalyticsGate
     fuel_system_status: FuelSystemStatus | None = None
-    # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — fuel-system closed-loop gate (enable_fuelsys_gate, off by default)
+    # consumer: registry/integration_shim._open_loop (v2, T-COMA-13); the v1 fuel-system gate (enable_fuelsys_gate) is deleted
     o2_failure_mode: O2FailureMode
-    # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal or v2 wiring: T-AUD-183 — sensor_fault promotion on WIDEBAND_OFFSET (enable_o2_offset, off by default)
+    # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183) — sensor_fault promotion on WIDEBAND_OFFSET (enable_o2_offset, off by default)
     # maf_status/map_status are not mirrored: no COMLab or registry reader (F-C4-5, T-AUD-4p).
     freeze_frame_pids: FreezeFramePIDs | None = None
     mode06_catalyst_margin_pct: float | None = Field(default=None)
