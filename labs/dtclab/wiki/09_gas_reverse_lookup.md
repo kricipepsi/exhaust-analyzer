@@ -6,7 +6,7 @@ subsystem: gas-perception-link
 implements:
   - "labs/dtclab/dtclab/schemas/vocabulary.py"
 consumers:
-  - "comlab: labs/comlab/comlab/core/fault_atlas_router.py POA_HISTORY injection in execute_triage_loop"
+  - "comlab: labs/comlab/comlab/core/fault_atlas_router.py POA_HISTORY injection in execute_triage_loop (deleted in T-AUD-163; no v2 rule or shim reads POA_HISTORY)"
 drift_guards:
   - "labs/dtclab/tests/unit/test_vocabulary.py"
 tags: [dtclab, wiki, gas-perception-link]

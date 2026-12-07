@@ -129,7 +129,7 @@ this divergence into fusion **as a contradiction feature**, not a hard override 
 | `PARTIAL` | best-guess defaults; `degradation_mode = GAS_DOMINANT`; verdict confidence-capped |
 | `NONE` | Stage-A abort (`ERR-ABORT-004`); no verdict |
 
-When confidence is `PARTIAL`, the Stage-C KG enrichment still runs (enrichment is always safe to
+When confidence is `PARTIAL`, the enrichment (`fault_enrichment`, filled by the v2 shim) is still built (enrichment is always safe to
 display); the uncertainty is in Stage-B scoring, not the enrichment.
 
 ## Graph relations (explicit)

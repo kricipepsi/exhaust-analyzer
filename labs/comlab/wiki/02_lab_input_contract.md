@@ -269,7 +269,7 @@ and eval discipline.
 ## Graph relations (explicit)
 
 **GasLabPayload / OBDLiveDataPayload / DTCLabPayload / VehicleDNA / SymptomDNA** CONSUMED_BY **COMLab.schemas.ingestion**
-**chemical_state** IS **primary route key** INTO **global_fault_registry.json**
+**chemical_state** IS **primary route key** INTO **registry/rules/*.json** (v2)
 **total_trim_correction_delta** IS **strongest secondary signal**
 **reading_high / high_idle_\*** ENABLE **TEST_TWO_POINT (COMWIKI-11)**
 **CONCEPT_PROVENANCE** ENABLES **GATE_DATA (COMWIKI-12)** · **[PROPOSAL]**

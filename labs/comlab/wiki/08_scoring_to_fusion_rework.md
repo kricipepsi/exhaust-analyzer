@@ -26,7 +26,7 @@ ledger-proven facts bound the additive paradigm:
 Pack A confirms hand-tuned additive weight engines have an **inherent ceiling** below
 calibrated/learned fusion on comparable noisy multi-class tasks. **Decision:** freeze the
 additive ranker as the **fallback (`SINGLE_POINT`) path only** and re-architect Stage-B Phase 5
-(`fault_atlas_router.execute_triage_loop`) from "highest additive score wins" to a **calibrated
+(`fault_atlas_router.execute_triage_loop`, deleted in T-AUD-163; the v2 path is `route()`) from "highest additive score wins" to a **calibrated
 fusion stage**. Do **not** invest further in `base_weight` tuning ("scoring tightening is a
 smell", `AUDIT §3`) — skip weight-tuning unless `OPEN_LEVERS M1` shows score-gaps < 0.10
 (`COMWIKI-12`). *Files:* `core/fault_atlas_router.py`, new fusion stage. [v2: A.Q1]
