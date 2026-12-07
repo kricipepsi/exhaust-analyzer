@@ -4,6 +4,7 @@ Verifies that:
 1. Every L1 PID row parsed from vocabul/OBD_VOCABULARY.md matches the J1979 CSV.
 2. Every L2 cited P-code in DTCRoutingTag comments resolves in SAE.md.
 3. Every comlab/config/proposals/ entries.yaml entry has a valid consumer and citation.
+4. Every consumer symbol named in entries.yaml or proposals.yaml (".py:Symbol") is defined in its file (T-AUD-185).
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ OBD_WIKI_PATH = SEMANTIC_DIR / "vocabul" / "OBD_VOCABULARY.md"
 CSV_PATH = SEMANTIC_DIR / "obd2-pid-table-service-01.csv"
 SAE_PATH = SEMANTIC_DIR / "SAE.md"
 ENTRIES_PATH = COMLAB_DIR / "comlab" / "config" / "proposals" / "entries.yaml"
+PROPOSALS_PATH = COMLAB_DIR / "comlab" / "config" / "proposals" / "proposals.yaml"
 
 
 def words_with_synonyms(s: str) -> set[str]:
@@ -280,6 +282,29 @@ def test_l2_dtc_conformance() -> None:
     assert checked > 0
 
 
+def symbol_defined(file_path: Path, symbol: str) -> bool:
+    """True when a dotted symbol ("Class.method" or "name") is defined in the Python file.
+
+    The first part is a module-level def, class or assignment target; each further part is a def, class or
+    assignment target directly inside the class named before it.
+    """
+    scope: list[ast.stmt] = ast.parse(file_path.read_text(encoding="utf-8")).body
+    for part in symbol.split("."):
+        found = None
+        for node in scope:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == part:
+                found = node
+                break
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
+            if any(isinstance(t, ast.Name) and t.id == part for t in targets):
+                found = node
+                break
+        if found is None:
+            return False
+        scope = found.body if isinstance(found, ast.ClassDef) else []
+    return True
+
+
 def test_proposals_registry_conformance() -> None:
     """Validate each proposal entry has a valid citation and an existing consumer class/function."""
     assert ENTRIES_PATH.exists()
@@ -299,9 +324,27 @@ def test_proposals_registry_conformance() -> None:
         file_path = LABS_DIR / file_path_str
         assert file_path.exists(), f"Registry entry {entry.get('id')} consumer file '{file_path_str}' does not exist"
         assert symbol.strip(), f"Registry entry {entry.get('id')} consumer symbol must be non-empty"
+        assert symbol_defined(file_path, symbol.strip()),             f"Registry entry {entry.get('id')} consumer symbol '{symbol.strip()}' is not defined in '{file_path_str}'"
 
         # Check citation
         has_citation = bool(entry.get("iso_sae_citation"))
         is_cross_cutting = entry.get("family") == "cross-cutting"
         assert has_citation or is_cross_cutting, \
             f"Registry entry {entry.get('id')} must have iso_sae_citation or be family: cross-cutting"
+
+
+def test_proposals_yaml_python_consumers_defined() -> None:
+    """Every proposals.yaml consumer of the form "<file>.py:<symbol>" names a symbol defined in that file."""
+    with open(PROPOSALS_PATH, encoding="utf-8") as f:
+        proposals = yaml.safe_load(f)
+    checked = 0
+    for entry in proposals:
+        consumer_val = entry.get("consumer") or ""
+        file_path_str, sep, symbol = consumer_val.partition(":")
+        if not sep or not file_path_str.endswith(".py"):
+            continue  # task ids and yaml consumers are not Python symbols
+        file_path = LABS_DIR / file_path_str
+        assert file_path.exists(), f"Proposal {entry.get('id')} consumer file '{file_path_str}' does not exist"
+        assert symbol_defined(file_path, symbol.strip()),             f"Proposal {entry.get('id')} consumer symbol '{symbol.strip()}' is not defined in '{file_path_str}'"
+        checked += 1
+    assert checked > 0
