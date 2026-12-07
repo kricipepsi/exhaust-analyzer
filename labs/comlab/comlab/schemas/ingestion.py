@@ -98,7 +98,7 @@ class VinDNA(BaseModel):
     air_metering_strategy: AirMeteringStrategy  # lld: §3.2
     emissions: EmissionsConfiguration  # lld: §3.2
     euro_emission_category: EuroEmissionCategory  # lld: §3.2
-    stress_idle_rpm_target: int = Field(ge=2800, le=5000)  # lld: §3.2
+    stress_idle_rpm_target: int = Field(ge=2800, le=5000)  # lld: §3.2; = VINLab stress_rpm STRESS_MIN/STRESS_MAX (T-AUD-127)
     rated_rpm: int | None = Field(default=None, ge=1500, le=12000)  # lld: §3.2
     confidence: VinConfidence  # lld: §3.2
     resolved_horizon: Horizon  # lld: §3.2 — pre-computed by DNALab per NewArchPlan §2
@@ -435,7 +435,7 @@ class SecondOperatingPointFrame(BaseModel):
 
     Per-signal bands (the frame carries its own ``rpm_state_bucket`` so each check can ABSTAIN on
     a band mismatch rather than differencing against a baseline measured at a different RPM):
-      - ΔTrim is validated against ``STRESS_IDLE`` (3500-4500).      # wiki: delta-relations/01
+      - ΔTrim is validated against ``STRESS_IDLE`` (VIN ``stress_idle_rpm_target`` ±10 %).      # wiki: delta-relations/01
       - Δgas / ΔO2 are validated against ``REGULATORY_HIGH_IDLE``.   # wiki: delta-relations/07
 
     Mirror-typed over the JSON boundary — no cross-lab imports. The emitters stay stateless and
@@ -444,7 +444,7 @@ class SecondOperatingPointFrame(BaseModel):
     Source: delta-relations/01-08; research/PROPOSAL_DeltaLab_cross_lab_delta_module.md.
     """
 
-    rpm_state_bucket: EngineStateBucket  # wiki: delta-relations/01 (ΔTrim @3500-4500) + /07 (Δgas @~2500)
+    rpm_state_bucket: EngineStateBucket  # wiki: delta-relations/01 (ΔTrim @STRESS_IDLE) + /07 (Δgas @~2500)
     engine_rpm: int = Field(..., ge=0)
 
     # -- ΔTrim channel (delta-relations/01-05); bounds mirror OBDLiveDataPayload --
