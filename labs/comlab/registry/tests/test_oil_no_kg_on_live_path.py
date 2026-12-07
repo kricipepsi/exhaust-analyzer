@@ -6,7 +6,6 @@ from typing import Any
 import yaml
 
 
-
 COMLAB_ROOT = Path(__file__).resolve().parents[2]
 COMLAB_PROPOSALS_DIR = COMLAB_ROOT / "comlab" / "config" / "proposals"
 
