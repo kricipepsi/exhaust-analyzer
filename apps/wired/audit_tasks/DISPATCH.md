@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-203` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | comlab drop decel co cat arm |
+| `T-AUD-204` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | ui drop decel co input |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-203` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — In COMLab's C2 catalyst gate, tailpipe CO during deceleration no longer marks the catalyst as failed: only `catalyst_index_ratio` above P3 does.
-  `repo\apps\wired\audit_tasks/T-AUD-203_comlab_drop_decel_co_cat_arm(2).md`
+**`T-AUD-204` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The Streamlit form no longer shows a `decel_co_pct` input, and `build_diagnose_payload` no longer copies a `decel_co_pct` widget value into `payload["gas"]`.
+  `repo\apps\wired\audit_tasks/T-AUD-204_ui_drop_decel_co_input(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-203
+- **2/5** — 1: T-AUD-204
