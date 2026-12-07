@@ -41,6 +41,9 @@ SETS: dict[tuple[str, str], list[str]] = {
     + ["docs/DNA_VOCABULARY.md"],
     ("symptomlab", "docs"): [f"docs/{d}_SymptomLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
     + ["docs/SYMPTOM_VOCABULARY.md"],
+    # T-AUD-45: VINLab design docs and vocabulary (not graph/ reports, ingest_ready/ chunk copies or research notes).
+    ("vinlab", "docs"): [f"docs/{d}_VINLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
+    + ["docs/VIN_VOCABULARY.md"],
     # T-AUD-46: the repo-level docs/ tree (relative to repo/, see lab_root).
     ("repo", "docs"): sorted(p.relative_to(REPO).as_posix() for p in (REPO / "docs").rglob("*.md")),
 }
