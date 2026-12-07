@@ -163,10 +163,10 @@ Pydantic `BaseModel`. The JSON contract surface emitted by
 | 5 | `calculated_engine_load_pct` | `float` | `[0, 100]` | Context |
 | 6 | `mass_airflow_gps` | `float \| None` | `[0, 655.35]` | VE / MAF-linearity |
 | 7 | `manifold_vacuum_kpa` | `float \| None` | `[0, 255]` | VE / MAF-linearity |
-| 8 | `shrtft1` | `float` | `[-127, 127]` | Trim analytics |
-| 9 | `longft1` | `float` | `[-127, 127]` | Trim analytics |
-| 10 | `shrtft2` | `float \| None` | `[-127, 127]` | Trim analytics bank 2 |
-| 11 | `longft2` | `float \| None` | `[-127, 127]` | Trim analytics bank 2 |
+| 8 | `shrtft1` | `float` | `[-100, 99.22]` | Trim analytics |
+| 9 | `longft1` | `float` | `[-100, 99.22]` | Trim analytics |
+| 10 | `shrtft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |
+| 11 | `longft2` | `float \| None` | `[-100, 99.22]` | Trim analytics bank 2 |
 | 12 | `total_trim_correction_delta` | `float` | `= shrtft1 + longft1` | delta_Healing |
 | 13 | `total_trim_correction_delta_b2` | `float \| None` | `= shrtft2 + longft2` | delta_Healing bank 2 |
 | 14 | `per_bank_trim_delta` | `float \| None` | `= B1 − B2` | `T-COMV2-BANK-FUSE-1` (S4) |
@@ -184,7 +184,7 @@ Pydantic `BaseModel`. The JSON contract surface emitted by
 | 26 | `throttle_pos_pct` | `float` | `[0, 100]` | `T-COMV2-ECU-HW-1` (S4) |
 | 27 | `control_module_voltage_v` | `float` | `[0, 18]`, default `14.0` | `T-COMV2-VPWR-GATE-1` (S4) |
 | 28 | `per_cylinder_misfire_counts` | `dict[int, int] \| None` | cyl ≥ 1, count ≥ 0 | `T-COMV2-MISFIRE-LOC-1` (S4) |
-| 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-127, 127]` | `T-COMV2-LTFT-CELL-1` (S4) |
+| 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-100, 99.22]` | `T-COMV2-LTFT-CELL-1` (S4) |
 | 30 | `w_theo` | `float \| None` | g/s | `T-COMV2-MAF-LIN-1` (S4) |
 | 31 | `sensor_error_delta` | `float \| None` | % | `T-COMV2-MAF-LIN-1` (S4) |
 
@@ -226,7 +226,7 @@ Constructor loads `config["bounds"]` from `physical_sensor_bounds.json`.
 4. _enforce_bank2_contract   number_of_banks==1 AND (shrtft2 or longft2) not None → error
 5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; default CL when absent
 6. _validate_per_cylinder_misfire_counts dict[int≥1, int≥0] or None
-7. _validate_ltft_cell_vector            dict[int≥0, float∈[-127,127]] or None
+7. _validate_ltft_cell_vector            dict[int≥0, float∈[-100, 99.22]] or None
 ```
 
 ---
@@ -252,7 +252,7 @@ Operators: `LESS_THAN`, `BETWEEN`, `APPROXIMATELY` (`tolerance_pct`, default 10)
 | Thermal | `ECT < 75` | override bucket → `COLD_OPEN_LOOP_INVALID`; `engine_warmed=False` |
 | Physics_Gate_1 | `VSS > 10 AND RPM < 400` | `SemanticConsistencyError` |
 | Physics_Gate_2 | `ECT ≥ 80 AND fuel_status == OL` | `SemanticConsistencyError` |
-| Physics_Gate_4 | trim outside `[-127, 127]` | `SemanticConsistencyError` |
+| Physics_Gate_4 | trim outside `[-100, 99.22]` | `SemanticConsistencyError` |
 | Closed-loop | `ECT ≥ 75 AND fuel_status != CL` | `trim_analytics_suspect=True` (non-blocking) |
 
 `gates_passed` lists the 3 physics gates that passed; the orchestrator derives

@@ -42,7 +42,7 @@ Truth-vs-Perception framing unchanged: the ECU is **perception**; GASLab Brettsc
 
 **Context.** OBD-II (ISO 15031 / SAE J1979) standardises real-time engine sensor access for all post-1996 petrol vehicles. Fuel trims (`STFT`, `LTFT`), manifold pressure, mass airflow, coolant temperature, intake air temperature, throttle position, and control module voltage together describe how the ECU is managing the engine. These are the ECU's perception signals — they can be correct or wrong, but they are always present.
 
-**Why now.** The OBD standard is stable. The combination of `pydantic` v2 field validators and the `physical_sensor_bounds.json` drift guard means sensor boundaries can be enforced at ingestion and kept in sync with the wiki automatically. The v2 revive-as-emitter rework added 10 fields to the payload (21→31), widened trim bounds to the OBD rail (±127) to preserve sensor-fault signalling, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, and removed Physics Gate 3 (superseded by `FAULT_VE_SENSOR_SKEW` in the VE validity classifier).
+**Why now.** The OBD standard is stable. The combination of `pydantic` v2 field validators and the `physical_sensor_bounds.json` drift guard means sensor boundaries can be enforced at ingestion and kept in sync with the wiki automatically. The v2 revive-as-emitter rework added 10 fields to the payload (21→31), widened trim bounds to the SAE J1979 rail (−100 … +99.22 %) to preserve sensor-fault signalling, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, and removed Physics Gate 3 (superseded by `FAULT_VE_SENSOR_SKEW` in the VE validity classifier).
 
 **What recently became possible.** The 3-branch VE routing (dual MAF+MAP crosscheck, MAP-only speed-density, MAF-only) plus the DNA-first configuration model allows OBDLab to handle any petrol engine metering strategy without embedded lookup tables. MAF linearity monitoring (`w_theo`, `sensor_error_delta`) adds a two-point non-linearity check across idle and stress RPM bands. The guarded-emitters pattern (HLD §3) allows fields like `lambda_perception_delta` and `sensor_error_delta` to ship now with forward-registered COMLab consumers (HLD §7) without blocking on the Stage 4 COMLab rework.
 
@@ -75,7 +75,7 @@ Truth-vs-Perception framing unchanged: the ECU is **perception**; GASLab Brettsc
 
 - **Jobs addressed:** PID validation, unit conversion, VE computation, O2 lambda normalisation, fuel-trim aggregation, trim analytics validity gating, O2 failure mode classification, MAF linearity monitoring, per-cylinder misfire counting.
 - **Gains created:** `total_trim_correction_delta` (STFT+LTFT) is computed and validated in one call. `ve_validity` (VEValidity enum) tells COMLab immediately whether VE is trustworthy. `per_bank_trim_delta` exposes bank-to-bank asymmetry. `lambda_perception_delta` quantifies ECU-vs-commanded deviation. `w_theo` and `sensor_error_delta` provide MAF linearity evidence from a two-point (idle + stress) accumulator. Cold-engine state is detected and frozen gracefully.
-- **Pains relieved:** Eliminates manual unit conversion (°F, PSI, inHg, lb/min). Bank-2 null contract enforcement prevents silent downstream errors on single-bank engines. OBD-rail trim bounds (±127, per T-W-6) preserve sensor-fault signalling that narrower nominal bounds would discard.
+- **Pains relieved:** Eliminates manual unit conversion (°F, PSI, inHg, lb/min). Bank-2 null contract enforcement prevents silent downstream errors on single-bank engines. OBD-rail trim bounds (−100 … +99.22 %, SAE J1979; T-AUD-24a amends T-W-6) preserve sensor-fault signalling that narrower nominal bounds would discard.
 - **Competitive advantage:** 3-branch VE routing handles MAF-only, MAP-only, and dual-sensor strategies. O2 normalisation supports narrowband voltage, wideband linear, and wideband NB-sim sensors in one module. MAF linearity monitoring adds an independent sensor-health channel. The emitter-only stance means OBDLab ships evidence without coupling to COMLab's verdict logic.
 
 ---
@@ -205,7 +205,7 @@ Truth-vs-Perception framing unchanged: the ECU is **perception**; GASLab Brettsc
 | `O2_CHANNEL_FAULT` is a formal 4th member of `O2NormalizationMode` (sentinel for out-of-range O2 input) | Guarded by `test_vocabulary.py` enum-vs-wiki drift check |
 | `O2FailureMode` carries exactly 4 values (NO_FAULT/STUCK_LEAN/STUCK_RICH/WIDEBAND_OFFSET_CANDIDATE); no pruned v1 member (SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT) survives | `test_vocabulary.py` codebase scan |
 | Cold engine defaults (`lambda=None`, `trim_delta=0.0`) are COMLab-acceptable (T-AUD-17) | COMLab must treat `analytics_frozen=True` as a signal to skip trim analysis |
-| OBD-rail trim bounds (±127) capture sensor-fault signalling that narrower nominal bounds would discard | COMLab trim-evidence scoring consumes railed-trim signal |
+| OBD-rail trim bounds (−100 … +99.22 %) capture sensor-fault signalling that narrower nominal bounds would discard | COMLab trim-evidence scoring consumes railed-trim signal |
 | `WIDEBAND_OFFSET_CANDIDATE` is a proposal flag, never a verdict | COMLab `T-COMV2-O2OFFSET-1` (Stage 4) is the named consumer |
 
 ---

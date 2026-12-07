@@ -77,7 +77,7 @@ CW0075,C0134,wiki/02_lab_input_contract.md,78,,,,,NON_DOMAIN,,
 CW0076,C0135,wiki/02_lab_input_contract.md,80,ChemicalSignature enum size,34,count,v2.1 contract,INTERNAL_PARAMETER,CW0057,
 CW0077,C0136,wiki/02_lab_input_contract.md,82,ChemicalSignature enum size,34,count,v2.1 contract,INTERNAL_PARAMETER,CW0057,
 CW0078,C0138,wiki/02_lab_input_contract.md,91,,,,,NON_DOMAIN,,
-CW0079,C0139,wiki/02_lab_input_contract.md,92,total_trim_correction_delta envelope,−200…+200,%,OBD payload range,INTERNAL_PARAMETER,,
+CW0079,C0139,wiki/02_lab_input_contract.md,92,total_trim_correction_delta envelope,−200…+198.4,%,OBD payload range,INTERNAL_PARAMETER,,RESOLVED wiki line now −200…+198.4 (T-AUD-89); re-valued T-AUD-166
 CW0080,C0140,wiki/02_lab_input_contract.md,93,total_trim_correction_delta_b2 envelope,−200…+200,%,"OBD payload range, bank 2",INTERNAL_PARAMETER,CW0079,
 CW0081,C0142,wiki/02_lab_input_contract.md,95,normalized_obd_lambda envelope,0.7–1.3,-,"ECU perceived lambda, payload range",INTERNAL_PARAMETER,,
 CW0082,C0143,wiki/02_lab_input_contract.md,96,ve_pct envelope,0–100,%,volumetric efficiency payload range,INTERNAL_PARAMETER,,

@@ -268,7 +268,7 @@ Feature: Optional dict channels are validated or passed through as null
     When the translator runs
     Then a PIDValidationError is raised
 
-  Scenario: LTFT cell vector values must lie within ±127
+  Scenario: LTFT cell vector values must lie within −100 … +99.22
     Given ltft_cell_vector with a cell value of 200
     When the translator runs
     Then a PIDValidationError is raised
