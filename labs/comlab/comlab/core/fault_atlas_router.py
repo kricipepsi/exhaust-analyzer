@@ -20,7 +20,6 @@ import yaml
 from pydantic import BaseModel, Field
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.ecu_hardware_checker import ECUHardwareChecker
 from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.schemas.ingestion import OrchestratorInboundRequest
 from comlab.schemas.kg import KGNode
@@ -29,9 +28,6 @@ from comlab.schemas.response import (
     FaultFamilyLit,
     OrchestratorFinalUIOutput,
     PerformanceAnalytics,
-)
-from comlab.schemas.vocabulary import (
-    VEValidity,
 )
 
 from comlab.observability._tracer import get_tracer
@@ -49,9 +45,6 @@ __all__ = [
     "TriageVerdict",
 ]
 
-# Sentinel fault_id returned when no rule fires (lld: §6.4)
-_UNKNOWN_FAULT_ID: str = "ERR-UNKNOWN-000"  # lld: §6.4 sentinel
-
 # P030x pattern for catalyst-damage override (lld: §6.4 step 7)
 _P030X_RE = re.compile(r"^P030[0-9]$")  # lld: §6.4 catalyst-damage DTC pattern; wiki 07 §RULE_CAT_OVERRIDE
 
@@ -65,59 +58,6 @@ MIN_CONFIDENCE_THRESHOLD: float = 0.70  # lld: §6.4
 ABSTAIN_FLOOR: float = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; winner_score below this -> abstain
 ABSTAIN_MARGIN: float = 0.02  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; top1 - top2 within this -> abstain
 _MARGIN_EPSILON: float = 1e-9  # T-COMA-12 (F-C1-19): absorb binary float noise, as the shim's _FLOAT_EPSILON
-_OPEN_LOOP_TRIM_CONFIDENCE_CAP = 0.60  # wiki: 08_scoring_to_fusion_rework.md §CONCEPT_EVIDENCE_INPUTS
-# below MIN_CONFIDENCE_THRESHOLD so open-loop trim evidence cannot win.
-_SCORE_CEILING = 1.0  # wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER
-_EVIDENCE_PROMOTION_CONFIDENCE = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER
-_EVIDENCE_DEMOTION_CAP = 0.60  # wiki: 08_scoring_to_fusion_rework.md §CONCEPT_EVIDENCE_INPUTS
-_INCOMPLETE_OXIDATION_SUPPORTED_CAP = 0.90  # wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER
-_INCOMPLETE_OXIDATION_UNSUPPORTED_CAP = 0.75  # wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER
-
-_BANK_ASYMMETRY_BOUND_PCT = 5.0
-# wiki: 08_scoring_to_fusion_rework.md §CONCEPT_EVIDENCE_INPUTS;
-# 02_lab_input_contract.md §2 authority bands.
-_NO_EVIDENCE_CONFIDENCE = 0.0
-# wiki: 08_scoring_to_fusion_rework.md §CONCEPT_EVIDENCE_INPUTS — unavailable
-# and symmetric inputs abstain rather than contribute evidence.
-_BANK_ASYMMETRY_CONFIDENCE = 0.80
-# wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER provisional high-assurance band.
-_BANK_ASYMMETRY_LEGACY_CONFIDENCE_CAP = 0.50
-# wiki: 04_horizon_eras.md §CONCEPT_LEGACY (trims unreliable/absent);
-# 09_calibration_confidence.md §CONCEPT_CONF_TIER degraded-assurance lower bound.
-_ECU_FUSE_RAILED_TRIM_PCT = 25.0  # wiki: 02_lab_input_contract.md §2 line 70
-_ECU_FUSE_CONFIDENCE = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER
-_O2_STOICH_LAMBDA_LO = 0.97  # wiki: 02_lab_input_contract.md §1 CONCEPT_GAS_INPUT
-_O2_STOICH_LAMBDA_HI = 1.03  # wiki: 02_lab_input_contract.md §1 CONCEPT_GAS_INPUT
-_O2_OFFSET_CONFIDENCE = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER
-_VE_EVIDENCE_CONFIDENCE = 0.80
-# wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER provisional
-# high-assurance band.
-_VE_TARGETS: dict[VEValidity, tuple[str, str]] = {
-    VEValidity.FAULT_VE_IDLE_COLLAPSE: ("ERR-LC-001", "lean_condition"),
-    VEValidity.FAULT_MAF_CONTAMINATION: ("ERR-LC-002", "lean_condition"),
-    VEValidity.FAULT_VE_SENSOR_SKEW: ("ERR-SF-008", "sensor_fault"),
-}
-# wiki: 06_fault_atlas_families.md §CONCEPT_FAM_LEAN / §CONCEPT_FAM_SENSOR;
-# 02_lab_input_contract.md §2 line 55 and §4 CONCEPT_DNA_INPUT.
-_BANK_LOCALIZED_FAMILIES = frozenset({
-    "lean_condition",
-    "rich_mixture",
-    "sensor_fault",
-})
-# wiki: 06_fault_atlas_families.md §CONCEPT_FAMILIES — one-bank vacuum leak,
-# injector, and O2 causes map to these three fault families.
-_NOSTART_CONFIDENCE = 0.80
-# wiki: 09_calibration_confidence.md §CONCEPT_CONF_TIER
-_NOSTART_SECURITY_NODES = frozenset({"ERR-NS-005"})
-_NOSTART_MECHANICAL_NODES = frozenset({"ERR-NS-001", "ERR-NS-002", "ERR-NS-003", "ERR-NS-004"})
-# wiki: 06_fault_atlas_families.md §CONCEPT_FAM_NONSTART + config/kg/non_starter.json
-_MISFIRE_FALSE_LEAN_TRIM_PCT = 15.0  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-_SINGLE_CYLINDER_DOMINANCE_RATIO = 0.70  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-_MAF_CALIBRATION_DRIFT_PCT = 5.0  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-_MAF_COMPONENT_FAULT_PCT = 12.0  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-_LTFT_CELL_LEAN_BOUND_PCT = 5.0  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-_STANDARD_SEA_LEVEL_BARO_KPA = 101.325  # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-_DEFAULT_DEVIATION_TOLERANCE_RATIO = 0.10  # wiki: 08_scoring_to_fusion_rework.md §CONCEPT_EVIDENCE_INPUTS
 
 # Symptom-prior config path (T-FX-DNA-3)
 _PKG_ROOT = Path(__file__).parent.parent
@@ -219,12 +159,6 @@ class TriageVerdict(TypedDict):
 
 
 # ---------------------------------------------------------------------------
-# PID resolver — maps registry PID names to runtime values on the request
-# ---------------------------------------------------------------------------
-
-# Each registry PID key resolves to a field on the freeze_frame or OBD data.
-# wiki: DTC_VOCABULARY §12 — freeze-frame PID inventory
-# ---------------------------------------------------------------------------
 # FaultAtlasRouter
 # ---------------------------------------------------------------------------
 
@@ -262,19 +196,8 @@ class FaultAtlasRouter:
         registry_path: str | Path,
         kg: FaultAtlasKG,  # lld: §6.4 — injected KG resolver
         analytics: PowerLossAnalytics,  # lld: §6.4 — injected Stage D
-        enable_delta: bool = False,  # consumer: Phase 5 delta rank input (T-COMV2-DELTA-1D)
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
-        enable_bank_fuse: bool = False,  # consumer: Phase 5 bank-asymmetry evidence
-        enable_misfire_loc: bool = False,  # consumer: Phase 5 misfire localiser evidence
-        enable_maf_lin: bool = False,  # consumer: Phase 5 MAF linearity ladder evidence
-        enable_ltft_cell: bool = False,  # consumer: Phase 5 load-cell LTFT classification
         enable_ctxmod: bool = False,  # consumer: Phase 5 load_state context modifier (T-COMV2-CTXMOD-1)
-        enable_ecu_fuse: bool = False,  # consumer: Phase 5 ecu_fault evidence
-        enable_ve_gate: bool = False,  # consumer: Phase 5 VE circularity evidence
-        enable_fuelsys_gate: bool = False,  # consumer: Phase 5 fuel-loop trim gate
-        enable_ecu_hw: bool = False,  # consumer: Phase 5 ECU hardware-lie evidence
-        enable_o2_offset: bool = False,  # consumer: Phase 5 wideband-offset evidence
-        enable_nostart: bool = False,  # consumer: Phase 5 no-start branch (T-COMV2-NOSTART-1)
     ) -> None:
         self.registry_path = Path(registry_path)
         self._kg = kg  # lld: §6.4
@@ -290,20 +213,8 @@ class FaultAtlasRouter:
         self._load_prior_table()
         self._load_discriminator_table()
         self._load_taxonomy_backbone()
-        self._enable_delta: bool = enable_delta
         self._enable_delta_v2: bool = enable_delta_v2
-        self._enable_bank_fuse: bool = enable_bank_fuse
-        self._enable_misfire_loc: bool = enable_misfire_loc
-        self._enable_maf_lin: bool = enable_maf_lin
-        self._enable_ltft_cell: bool = enable_ltft_cell
         self._enable_ctxmod: bool = enable_ctxmod
-        self._enable_ecu_fuse: bool = enable_ecu_fuse
-        self._enable_ve_gate: bool = enable_ve_gate
-        self._enable_fuelsys_gate: bool = enable_fuelsys_gate
-        self._enable_ecu_hw: bool = enable_ecu_hw
-        self._enable_o2_offset: bool = enable_o2_offset
-        self._enable_nostart: bool = enable_nostart
-        self._ecu_hw_checker = ECUHardwareChecker()
 
     # ------------------------------------------------------------------
     # §4.2 step 1 — registry loader
@@ -441,18 +352,6 @@ class FaultAtlasRouter:
         )
 
     # ------------------------------------------------------------------
-    # §4.2 step 6 — relational operator evaluator
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # §4.2 steps 2 + 3 + 4 — candidate pruning
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # §4.2 step 5 + scoring — triage walk
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
     # §4.2 step 7 — catalyst-damage override
     # ------------------------------------------------------------------
 
@@ -556,10 +455,6 @@ class FaultAtlasRouter:
             )
 
         return result
-
-    # ------------------------------------------------------------------
-    # Remediation lookup
-    # ------------------------------------------------------------------
 
     # ------------------------------------------------------------------
     # §4.4 → §4.5 — end-to-end route

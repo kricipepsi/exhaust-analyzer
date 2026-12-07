@@ -421,11 +421,6 @@ def test_route_populates_fault_enrichment(router_v2: FaultAtlasRouter) -> None:
     assert len(result.fault_enrichment.ui_remediation_steps) >= 1
 
 
-# ===================================================================
-# _resolve_pid
-# ===================================================================
-
-
 def test_obd_live_data_payload_mirrors_named_obd_evidence() -> None:
     """OBDLiveDataPayload carries the SF/EF evidence fields COMLab consumes."""
     payload = OBDLiveDataPayload(

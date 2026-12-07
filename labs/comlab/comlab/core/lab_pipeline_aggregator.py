@@ -106,7 +106,6 @@ class LabPipelineAggregator:
         kg_dir: str | Path | None = None,
         masks_yaml_path: str | Path | None = None,
         registry_path: str | Path | None = None,
-        enable_delta: bool = False,  # consumer: FaultAtlasRouter Phase 5 delta input
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
         enable_fatal_gates: bool = False,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
@@ -126,7 +125,6 @@ class LabPipelineAggregator:
             registry_path if registry_path is not None else _DEFAULT_REGISTRY_PATH,
             self._kg,
             self._analytics,
-            enable_delta=enable_delta,
             enable_delta_v2=enable_delta_v2,
         )
 
