@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-204` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | ui drop decel co input |
+| `T-AUD-205` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | pipeline drop decel co field |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-204` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The Streamlit form no longer shows a `decel_co_pct` input, and `build_diagnose_payload` no longer copies a `decel_co_pct` widget value into `payload["gas"]`.
-  `repo\apps\wired\audit_tasks/T-AUD-204_ui_drop_decel_co_input(2).md`
+**`T-AUD-205` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `decel_co_pct` is no longer a field of COMLab's `GasLabPayload`, no longer resolved as a PID, and no longer carried by the wired composition or the v7 corpus loader; a payload that still sends it stay
+  `repo\apps\wired\audit_tasks/T-AUD-205_pipeline_drop_decel_co_field(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-204
+- **2/5** — 1: T-AUD-205
