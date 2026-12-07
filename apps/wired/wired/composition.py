@@ -657,6 +657,8 @@ def _build_obd_dna_view(vin_dna: dict[str, Any]) -> ObdLabDnaView:
         engine_displacement_liters=float(vin_dna.get("engine_displacement_liters") or 0.0)
         or None,
         rated_rpm=vin_dna.get("rated_rpm"),
+        idle_rpm_low=vin_dna.get("idle_rpm_low"),
+        idle_rpm_high=vin_dna.get("idle_rpm_high"),
         stress_idle_rpm_target=vin_dna.get("stress_idle_rpm_target"),
         air_metering_strategy=OBDAirMeteringStrategy(
             vin_dna.get("air_metering_strategy", "MAP_ONLY_SPEED_DENSITY")

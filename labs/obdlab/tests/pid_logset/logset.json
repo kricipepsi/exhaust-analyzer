@@ -727,7 +727,7 @@
       "confidence": "HIGH"
     },
     "raw_pids": {
-      "engine_rpm": 2400,
+      "engine_rpm": 2700,
       "coolant_temp_c": 92.0,
       "calculated_engine_load_pct": 25.0,
       "mass_airflow_gps": 10.0,
