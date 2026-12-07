@@ -12,7 +12,7 @@
 
 > **Measurement convention used throughout this wiki:**
 > - **Stabilised Idle (SI):** 650–900 RPM, warm, closed-loop, no accessory load.
-> - **Stress Idle (StI):** VIN-derived RPM (~4000 RPM typical), steady no-load in-bay rev — emitted by VINLab as `stress_idle_rpm_target`. **Replaces "2500 RPM"** as the second measurement point used in earlier drafts. See `OBD_VOCABULARY.md §3.2`.
+> - **Stress Idle (StI):** VIN-derived RPM (typically 3750 RPM), steady no-load in-bay rev — emitted by VINLab as `stress_idle_rpm_target`. **Replaces "2500 RPM"** as the second measurement point used in earlier drafts. See `OBD_VOCABULARY.md §3.2`.
 
 ---
 
@@ -204,9 +204,9 @@ The JSON shape OBDLab emits to COMLab. Defined authoritatively in `SEMANTIC_CONT
 
 ```python
 class RpmStateBucket(StrEnum):
-    STABILIZED_IDLE         = "STABILIZED_IDLE"         # 650–900 RPM, load < 30%
-    REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"    # 2200–2800 RPM — regulatory 2-speed idle test
-    STRESS_IDLE             = "STRESS_IDLE"             # VIN-derived 3000–4500 RPM, no-load clinical test
+    STABILIZED_IDLE         = "STABILIZED_IDLE"         # vehicle curb idle ±10 % (else 650–900 RPM), load < 30%
+    REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"    # vehicle high idle ±10 % (else 2500–3000, never < 2000) — regulatory 2-speed idle test
+    STRESS_IDLE             = "STRESS_IDLE"             # VIN stress_idle_rpm_target ±10 %, no-load clinical test
     COLD_OPEN_LOOP_INVALID  = "COLD_OPEN_LOOP_INVALID"  # ECT < 75 °C — freeze all analytics
 ```
 
@@ -306,7 +306,7 @@ Maps names used across source documents to their canonical JSON field in `OBDLiv
 | `calculated_ve` | (internal only — not emitted) | OBD_VOCAB §5 | (derived) |
 | `current_engine_state_bucket` (old BP name) | `rpm_state_bucket` | SEMANTIC_CONTRACT §8 | — |
 | `HIGH_IDLE_LOAD` (superseded) | `REGULATORY_HIGH_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.1 | — |
-| stress idle / ~4000 RPM second measurement | `STRESS_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.2 | — |
+| stress idle / VIN-target second measurement | `STRESS_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.2 | — |
 | `air_metering_strategy` (OBDLab BP) | `air_metering_strategy` (in VinDNA) | OBD_VOCAB §4.2 | — |
 | `upstream_o2_sensor_type` (OBDLab BP) | `upstream_o2_type` (in VinDNA) | SEMANTIC_CONTRACT §6.3 | — |
 | `has_turbocharged_induction` (OBDLab BP) | `induction_type == "TURBOCHARGED"` (in VinDNA) | SEMANTIC_CONTRACT §8 | — |
@@ -324,9 +324,9 @@ See `OBD_VOCABULARY.md §3.3` for the authoritative table.
 
 | `rpm_state_bucket` | RPM band | Load | Analytics |
 |---|---|---|---|
-| `STABILIZED_IDLE` | 650–900 | < 30% | Full — primary diagnosis state |
-| `REGULATORY_HIGH_IDLE` | 2200–2800 | 15–40% | Regulatory baseline (cases corpus) |
-| `STRESS_IDLE` | VIN-derived 3000–4500 | 40–60% | Clinical load test — exposes load-dependent faults |
+| `STABILIZED_IDLE` | vehicle curb idle ±10 %, else 650–900 | < 30% | Full — primary diagnosis state |
+| `REGULATORY_HIGH_IDLE` | vehicle high idle ±10 %, else 2500–3000; never < 2000 | 15–40% | Regulatory baseline (cases corpus) |
+| `STRESS_IDLE` | VIN `stress_idle_rpm_target` ±10 % | 10–60% | Clinical load test — exposes load-dependent faults |
 | `COLD_OPEN_LOOP_INVALID` | any | any | All analytics frozen (§4.1) |
 
 ### 8.2 YAML bucketing rules (`obd_translation_rules.yaml`)
@@ -336,11 +336,27 @@ state_bucketing_rules:
   - bucket_id: "STABILIZED_IDLE"
     conditions:
       - node: "engine_rpm"
-        operator: "BETWEEN"
-        value: [650, 900]
+        operator: "APPROXIMATELY"
+        value: "idle_rpm_low"              # per-vehicle curb idle from VinDNA
+        tolerance_pct: 10
+        fallback: [650, 900]               # when the DNA has no curb idle
       - node: "calculated_engine_load_pct"
         operator: "LESS_THAN"
         value: 30.0
+
+  - bucket_id: "REGULATORY_HIGH_IDLE"
+    conditions:
+      - node: "engine_rpm"
+        operator: "APPROXIMATELY"
+        value: "idle_rpm_high"             # per-vehicle high idle from VinDNA
+        tolerance_pct: 10
+        fallback: [2500, 3000]
+      - node: "engine_rpm"
+        operator: "AT_LEAST"
+        value: 2000                        # EU floor: below it is not a high-idle reading
+      - node: "calculated_engine_load_pct"
+        operator: "BETWEEN"
+        value: [15.0, 40.0]
 
   - bucket_id: "STRESS_IDLE"
     conditions:
@@ -363,7 +379,7 @@ state_bucketing_rules:
 
 ### 8.3 `STRESS_IDLE` RPM per VIN
 
-`stress_idle_rpm_target` is emitted by VINLab and consumed by OBDLab. OBDLab uses it to define the `STRESS_IDLE` bucket window and to prompt the technician for the correct RPM to hold. See `OBD_VOCABULARY.md §3.2` for the per-Euro-tier example table.
+`stress_idle_rpm_target` is emitted by VINLab and consumed by OBDLab. OBDLab uses it to define the `STRESS_IDLE` bucket window and to prompt the technician for the correct RPM to hold. See `OBD_VOCABULARY.md §3.2` for the derivation (U.2, R51 from rated speed, 3750) and examples.
 
 ---
 
@@ -720,7 +736,7 @@ P0420 can set without genuine catalyst failure when: exhaust air leak upstream o
 
 ## Domain reference — 28 live fault profiles (from `OBD Live PID Diagnostic Profiles.md`)
 
-Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) to expected PID behaviour at SI (Stabilised Idle, 650–900 RPM) and StI (Stress Idle, VIN-derived ~4000 RPM).
+Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) to expected PID behaviour at SI (Stabilised Idle, vehicle curb idle, else 650–900 RPM) and StI (Stress Idle, VIN target, typically 3750 RPM).
 
 **Sign convention:** Positive STFT/LTFT = ECU adding fuel (engine running lean). Negative = ECU removing fuel (engine running rich). λ > 1.0 = lean; λ < 1.0 = rich.
 
@@ -1149,7 +1165,7 @@ Flame front burn rate is approximately constant. More crank-angle time is needed
 | State | Typical spark advance |
 |---|---|
 | Curb idle (~800 RPM) | 5–15° BTDC |
-| Stress idle (~4000 RPM, no load) | 25–40° BTDC |
+| Stress idle (VIN target, typically 3750 RPM, no load) | 25–40° BTDC |
 | WOT (premium fuel) | 30–35° BTDC |
 | **Knock retard active** | Baseline minus 5–15° |
 
@@ -1308,4 +1324,4 @@ Mode 06 MID `$A1–$A6+`: per-cylinder misfire accumulators. TID `$0B` = cumulat
 
 *Document version: 5.0 — Reformatted 2026-05-18 to COMLab vocabulary wiki standard*
 *Changes from v4.1: Added StrEnum declarations (§6), alias normalization table (§7), Physics Gate table (§4), explicit OBDLivePayload schema (§5), domain reference provenance headers. Content cross-referenced to OBD_VOCABULARY.md §11–21 rather than duplicated. 28 fault profiles retained in full.*
-*Stress Idle correction: second measurement point is VIN-derived stress idle RPM (~4000 RPM typical), not 2500 RPM.*
+*Stress Idle correction: second measurement point is VIN-derived stress idle RPM (typically 3750 RPM), not 2500 RPM.*
