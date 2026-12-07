@@ -151,9 +151,6 @@ class SessionMetadata(BaseModel):
     vin_dna_string: str = Field(..., min_length=17, max_length=17)
     resolved_horizon: str  # "HORIZON_LEGACY" | "HORIZON_ADAPTIVE" | "HORIZON_MODERN"
     cylinder_count: int = Field(..., ge=2, le=12)
-    air_metering_strategy: AirMeteringStrategy | None = None
-    # wiki: 02_lab_input_contract.md §4 CONCEPT_DNA_INPUT; consumer: none since the v1 loop
-    # retirement (its VE circularity gate); removal: T-AUD-187 (ruling T-AUD-183).
     schema_version: str = Field(default="1.0", pattern=r"^\d+\.\d+$")  # lld: §6.3 — MIN_SUPPORTED_SCHEMA_VERSION gate
     vin_confidence: VinConfidence = Field(default=VinConfidence.HIGH)  # lld: §10 — ERR-ABORT-004 gate
     fuel_delivery_type: FuelDeliveryType | None = None
@@ -561,7 +558,6 @@ class OrchestratorInboundRequest(BaseModel):
             vin_dna_string=vin.vin,
             resolved_horizon=vin.resolved_horizon.value,
             cylinder_count=vin.cylinder_count,
-            air_metering_strategy=vin.air_metering_strategy,
             schema_version=vd.schema_version,
             vin_confidence=vin.confidence,
         )

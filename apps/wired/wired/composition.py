@@ -31,7 +31,6 @@ from comlab.schemas.ingestion import (
 )
 from comlab.schemas.response import OrchestratorFinalUIOutput
 from comlab.schemas.vocabulary import (
-    AirMeteringStrategy,
     DownstreamTrimRole,
     EngineStateBucket,
     SampleValidity,
@@ -414,8 +413,6 @@ def _incomplete_input(
 
 def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
     """Build COMLab session metadata from VIN/DNA output."""
-    strategy_value = vin_dna.get("air_metering_strategy")
-    strategy = AirMeteringStrategy(strategy_value) if strategy_value else None
     vin_for_metadata = str(vin_dna.get("vin") or _FALLBACK_VIN)
     if len(vin_for_metadata) != 17:
         vin_for_metadata = _FALLBACK_VIN
@@ -427,8 +424,6 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
         cylinder_count=int(vin_dna.get("cylinder_count") or 4),
         schema_version="1.0",
         vin_confidence=VinConfidence(str(vin_dna.get("confidence", "NONE"))),
-        air_metering_strategy=strategy,
-        # consumer: none since the v1 loop retirement; removal: T-AUD-187 (ruling T-AUD-183)
         fuel_delivery_type=vin_dna.get("fuel_delivery_type") or None,
         # consumer: registry/integration_shim.py::_hardware_gate (T-COMA-18, F-C1-6)
     )

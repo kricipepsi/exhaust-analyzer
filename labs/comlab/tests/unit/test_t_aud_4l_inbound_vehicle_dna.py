@@ -43,7 +43,8 @@ def test_vehicle_dna_shape_derives_metadata() -> None:
     m = req.metadata
     assert (str(m.session_id), m.vin_dna_string, m.resolved_horizon, m.cylinder_count) == (
         SID, "WVWZZZ1JZXW000001", "HORIZON_ADAPTIVE", 4)
-    assert str(m.air_metering_strategy.value) == "MAF_ONLY"
+    assert "air_metering_strategy" not in type(m).model_fields  # removed in T-AUD-187 (no reader)
+    assert str(req.vehicle_dna.vin_dna.air_metering_strategy.value) == "MAF_ONLY"  # the VinDNA copy stays
     assert str(m.vin_confidence.value) == "HIGH" and m.schema_version == "1.0"
     assert req.vehicle_dna is not None and req.vehicle_dna.vin_dna.vin == m.vin_dna_string
 
