@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-200` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | labaudit repo docs register s2 |
+| `T-AUD-201` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | labaudit repo docs register s3 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-200` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in the three migration documents (candidates C0300-C0630 of `labaudit/repo_docs_candidates.csv`) are the next rows of a claim register, `apps/wired/audit_tasks/labaudit/repo_docs_claims.cs
-  `repo\apps\wired\audit_tasks/T-AUD-200_labaudit_repo_docs_register_s2(2).md`
+**`T-AUD-201` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The figures in twelve smaller repo `docs/` files (candidates C0631-C0852 of `labaudit/repo_docs_candidates.csv`) are the next rows of a claim register, `apps/wired/audit_tasks/labaudit/repo_docs_claim
+  `repo\apps\wired\audit_tasks/T-AUD-201_labaudit_repo_docs_register_s3(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-200
+- **2/5** — 1: T-AUD-201
