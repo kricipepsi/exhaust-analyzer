@@ -89,7 +89,6 @@ C0087,docs/COMLab_PRD.md,307,963b3cd577,NON_DOMAIN,### 5.3 Differential siblings
 C0088,docs/COMLab_PRD.md,309,cdfcd06494,,Sourced from `diagnostic_verdict.differential_siblings[]`. Up to **5
 C0089,docs/COMLab_PRD.md,310,c823b9d27e,,total slots** (HLD answer-set Q1):
 C0090,docs/COMLab_PRD.md,312,d1dc4a8295,,- Up to **5 runtime-derived** runner-ups (the next-highest scoring v2
-C0091,docs/COMLab_PRD.md,314,e1078ca29f,,`confidence_score`.
 C0092,docs/COMLab_PRD.md,320,f4ab2898bd,NON_DOMAIN,### 5.4 Performance analytics
 C0093,docs/COMLab_PRD.md,322,da58e8fded,,- `kinetic_power_loss_pct` as a circular gauge or bar (0–100 %).
 C0094,docs/COMLab_PRD.md,324,75db9c3748,,`vehicle_dna.vin_dna.emissions.downstream_o2_present == true`

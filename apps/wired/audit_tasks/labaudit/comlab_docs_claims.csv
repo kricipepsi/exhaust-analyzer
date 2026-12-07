@@ -64,8 +64,7 @@ CD0062,C0085,docs/COMLab_PRD.md,303,,,,,NON_DOMAIN,,
 CD0063,C0086,docs/COMLab_PRD.md,304,remediation steps count,1..8,count,ui_remediation_steps,INTERNAL_PARAMETER,,same_as CK0221 cut: claim dropped with deleted v1 code (T-AUD-211)
 CD0064,C0088,docs/COMLab_PRD.md,309,differential siblings cap,5,count,per verdict,INTERNAL_PARAMETER,CD0004,
 CD0065,C0089,docs/COMLab_PRD.md,310,,,,,NON_DOMAIN,,
-CD0066,C0090,docs/COMLab_PRD.md,312,runtime-derived differential siblings cap,3,count,Stage B step 8,INTERNAL_PARAMETER,,
-CD0067,C0091,docs/COMLab_PRD.md,314,editor-curated differential siblings cap,2,count,KG differential_siblings,INTERNAL_PARAMETER,,
+CD0066,C0090,docs/COMLab_PRD.md,312,runtime-derived differential siblings cap,5,count,Stage B step 8,INTERNAL_PARAMETER,,RESOLVED doc edit: up to 5 runtime-derived runner-ups (was 3)
 CD0068,C0093,docs/COMLab_PRD.md,322,kinetic_power_loss_pct range,0–100,%,Screen 6 gauge,INTERNAL_PARAMETER,,
 CD0069,C0094,docs/COMLab_PRD.md,324,,,,,NON_DOMAIN,,
 CD0070,C0095,docs/COMLab_PRD.md,329,,,,,NON_DOMAIN,,
@@ -269,9 +268,9 @@ CD0275,C0539,docs/COMLab_LLD.md,379,,,,,NON_DOMAIN,,
 CD0276,C0541,docs/COMLab_LLD.md,383,,,,,NON_DOMAIN,,
 CD0277,C0542,docs/COMLab_LLD.md,384,,,,,NON_DOMAIN,,
 CD0278,C0543,docs/COMLab_LLD.md,385,,,,,NON_DOMAIN,,
-CD0279,C0544,docs/COMLab_LLD.md,387,total_trim_correction_delta envelope,"-254, 254",%,OBDLiveDataPayload (widened),INTERNAL_PARAMETER,,differs from CW0079 (−200…+200)
+CD0279,C0544,docs/COMLab_LLD.md,387,total_trim_correction_delta envelope,"-200, 198.44",%,OBDLiveDataPayload (widened),INTERNAL_PARAMETER,,"differs from CW0079 (−200…+200); RESOLVED doc edit (OBDLiveDataPayload bounds) (was -254, 254)"
 CD0280,C0545,docs/COMLab_LLD.md,388,,,,,NON_DOMAIN,,
-CD0281,C0546,docs/COMLab_LLD.md,394,DTCRoutingTag enum size,19,count,DTCLabPayload.routing_tags,INTERNAL_PARAMETER,,differs from TW0051 (18)
+CD0281,C0546,docs/COMLab_LLD.md,394,,,,,NON_DOMAIN,,
 CD0282,C0547,docs/COMLab_LLD.md,398,,,,,NON_DOMAIN,,
 CD0283,C0551,docs/COMLab_LLD.md,426,,,,,NON_DOMAIN,,
 CD0284,C0553,docs/COMLab_LLD.md,430,,,,,NON_DOMAIN,,
@@ -403,8 +402,7 @@ CD0414,C0766,docs/COMLab_DLD.md,113,concurrent-session ceiling,50,count,v1 refer
 CD0415,C0767,docs/COMLab_DLD.md,117,total config size envelope,2.5,MB,on-disk hard limit,INTERNAL_PARAMETER,CD0205,
 CD0416,C0769,docs/COMLab_DLD.md,120,total config size envelope,2.5,MB,CI failure threshold,INTERNAL_PARAMETER,CD0205,
 CD0434,C0785,docs/COMLab_DLD.md,124,eras_sensitivity_masks.yaml disk budget,~ 0.03,MB,on-disk config envelope,INTERNAL_PARAMETER,,
-CD0435,C0786,docs/COMLab_DLD.md,126,expected total config disk budget,~ 2.78,MB,sum of config budgets,INTERNAL_PARAMETER,,
-CD0436,C0786,docs/COMLab_DLD.md,126,config disk budget headroom,0.22,MB,to 3.0 MB contract,INTERNAL_PARAMETER,,
+CD0435,C0786,docs/COMLab_DLD.md,126,measured total config disk size,"59,834",bytes,8 tracked files,INTERNAL_PARAMETER,,RESOLVED T-AUD-177 measured (was ~ 2.78)
 CD0441,C0792,docs/COMLab_DLD.md,134,,,,,NON_DOMAIN,,
 CD0442,C0794,docs/COMLab_DLD.md,140,COMLab latency budget,250,ms,p95 reference hardware,INTERNAL_PARAMETER,CD0086,
 CD0443,C0795,docs/COMLab_DLD.md,142,reference hardware x86-64 vCPU count,2,vCPU,at 2.4 GHz,INTERNAL_PARAMETER,,
@@ -736,9 +734,9 @@ CD0772,C1279,docs/Vocabulary/DTC_VOCABULARY.md,234,FuelSystemStatus enum size,4,
 CD0773,C1280,docs/Vocabulary/DTC_VOCABULARY.md,238,HistoricalFaultContext enum size,4,count,HistoricalFaultContext,INTERNAL_PARAMETER,,
 CD0774,C1281,docs/Vocabulary/DTC_VOCABULARY.md,252,ECT warm-up transition ceiling,< 60,°C,COLD_START_TRANSIT_FAULT,DIAGNOSTIC_THRESHOLD,TW0114,
 CD0775,C1282,docs/Vocabulary/DTC_VOCABULARY.md,253,HISTORICAL_IDLE_FAULT rpm ceiling,< 1000,rpm,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,,
-CD0776,C1282,docs/Vocabulary/DTC_VOCABULARY.md,253,HISTORICAL_IDLE_FAULT load ceiling,< 25,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,,
+CD0776,C1282,docs/Vocabulary/DTC_VOCABULARY.md,253,HISTORICAL_IDLE_FAULT load ceiling,< 30,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,,RESOLVED T-AUD-92 (was < 25)
 CD0777,C1283,docs/Vocabulary/DTC_VOCABULARY.md,254,HISTORICAL_LOAD_FAULT rpm floor,> 2000,rpm,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,,
-CD0778,C1283,docs/Vocabulary/DTC_VOCABULARY.md,254,HISTORICAL_LOAD_FAULT load floor,> 45,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,,
+CD0778,C1283,docs/Vocabulary/DTC_VOCABULARY.md,254,HISTORICAL_LOAD_FAULT load floor,> 70,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,,RESOLVED T-AUD-92 (was > 45)
 CD0779,C1286,docs/Vocabulary/DTC_VOCABULARY.md,268,,,,,NON_DOMAIN,,
 CD0780,C1289,docs/Vocabulary/DTC_VOCABULARY.md,292,,,,,NON_DOMAIN,,
 CD0781,C1290,docs/Vocabulary/DTC_VOCABULARY.md,299,,,,,NON_DOMAIN,,
@@ -884,27 +882,27 @@ CD0920,C1448,docs/Vocabulary/OBD_VOCABULARY.md,38,total_trim_correction_delta en
 CD0921,C1449,docs/Vocabulary/OBD_VOCABULARY.md,40,,,,,NON_DOMAIN,,
 CD0922,C1450,docs/Vocabulary/OBD_VOCABULARY.md,42,,,,,NON_DOMAIN,,
 CD0923,C1452,docs/Vocabulary/OBD_VOCABULARY.md,48,high-idle reading speed,2500,rpm,cases corpus and OBDLab BP,INTERNAL_PARAMETER,W0121,
-CD0924,C1454,docs/Vocabulary/OBD_VOCABULARY.md,54,REGULATORY_HIGH_IDLE target RPM,2500,rpm,"SAE J1667, BAR Two-Speed Idle",LEGAL_LIMIT,W0121,
-CD0925,C1455,docs/Vocabulary/OBD_VOCABULARY.md,55,REGULATORY_HIGH_IDLE rpm band,2200 – 2800,rpm,Virginia 9VAC5-91-440,LEGAL_LIMIT,W0118,
+CD0924,C1454,docs/Vocabulary/OBD_VOCABULARY.md,54,,,,,NON_DOMAIN,,
+CD0925,C1455,docs/Vocabulary/OBD_VOCABULARY.md,55,REGULATORY_HIGH_IDLE rpm band,2500 – 3000,rpm,fallback without a vehicle high idle; never < 2000,LEGAL_LIMIT,W0118,RESOLVED IDLE_RPM_SOLUTION decision 2 (was 2200 – 2800)
 CD0926,C1456,docs/Vocabulary/OBD_VOCABULARY.md,56,REGULATORY_HIGH_IDLE total hold time,30,s,Two-speed idle spec,LEGAL_LIMIT,,
 CD0927,C1456,docs/Vocabulary/OBD_VOCABULARY.md,56,REGULATORY_HIGH_IDLE warm-up time,10,s,Two-speed idle spec,LEGAL_LIMIT,,
 CD0928,C1456,docs/Vocabulary/OBD_VOCABULARY.md,56,REGULATORY_HIGH_IDLE measurement time,20,s,Two-speed idle spec,LEGAL_LIMIT,,
 CD0929,C1457,docs/Vocabulary/OBD_VOCABULARY.md,57,,,,,NON_DOMAIN,,
 CD0930,C1458,docs/Vocabulary/OBD_VOCABULARY.md,60,cases_petrol_master_v5.csv row count,281,count,test corpus,INTERNAL_PARAMETER,,
 CD0931,C1458,docs/Vocabulary/OBD_VOCABULARY.md,60,high-idle reading speed,2500,rpm,cases corpus,INTERNAL_PARAMETER,W0121,
-CD0932,C1460,docs/Vocabulary/OBD_VOCABULARY.md,66,STRESS_IDLE rpm band,3500 – 4500,rpm,"OBDLab BP, user spec",INTERNAL_PARAMETER,CW0427,
+CD0932,C1460,docs/Vocabulary/OBD_VOCABULARY.md,66,stress_idle_rpm_target accepted range,2800 – 5000,rpm,"OBDLab BP, user spec",INTERNAL_PARAMETER,CW0427,RESOLVED doc edit: values outside are not used (was 3500 – 4500)
 CD0933,C1461,docs/Vocabulary/OBD_VOCABULARY.md,68,STRESS_IDLE hold time,15,s,"minimum, diagnostic best practice",INTERNAL_PARAMETER,CW0466,
 CD0934,C1462,docs/Vocabulary/OBD_VOCABULARY.md,70,high-idle reading speed,2500,rpm,idle/2500 comparison,INTERNAL_PARAMETER,W0121,
 CD0935,C1463,docs/Vocabulary/OBD_VOCABULARY.md,72,example stress_idle_rpm_target (Euro 1),4500,rpm,Euro 1 carbureted 1.0L,INTERNAL_PARAMETER,,
 CD0936,C1463,docs/Vocabulary/OBD_VOCABULARY.md,72,example stress_idle_rpm_target (Euro 6),3500,rpm,Euro 6 turbo GDI 2.0L,INTERNAL_PARAMETER,,
-CD0937,C1464,docs/Vocabulary/OBD_VOCABULARY.md,75,example stress_idle_rpm_target,3000,rpm,Euro 1 NA 1.0L,INTERNAL_PARAMETER,,
-CD0938,C1465,docs/Vocabulary/OBD_VOCABULARY.md,76,example stress_idle_rpm_target,3500,rpm,Euro 3 NA 1.6L,INTERNAL_PARAMETER,,
-CD0939,C1466,docs/Vocabulary/OBD_VOCABULARY.md,77,example stress_idle_rpm_target,4000,rpm,Euro 4 NA 2.0L,INTERNAL_PARAMETER,,
-CD0940,C1467,docs/Vocabulary/OBD_VOCABULARY.md,78,example stress_idle_rpm_target,4000,rpm,Euro 5 turbo 1.4L,INTERNAL_PARAMETER,,
-CD0941,C1468,docs/Vocabulary/OBD_VOCABULARY.md,79,example stress_idle_rpm_target,4500,rpm,Euro 6 GDI 2.0L,INTERNAL_PARAMETER,,
+CD0937,C1464,docs/Vocabulary/OBD_VOCABULARY.md,75,example stress_idle_rpm_target,4500,rpm,U.2 noise-test speed 4500,INTERNAL_PARAMETER,,"RESOLVED doc edit, stress_rpm.py rule (was 3000)"
+CD0938,C1465,docs/Vocabulary/OBD_VOCABULARY.md,76,example stress_idle_rpm_target,3000,rpm,"no U.2, rated S 4000 → 0.75 S",INTERNAL_PARAMETER,,"RESOLVED doc edit, stress_rpm.py rule (was 3500)"
+CD0939,C1466,docs/Vocabulary/OBD_VOCABULARY.md,77,example stress_idle_rpm_target,3750,rpm,"no U.2, rated S 6000",INTERNAL_PARAMETER,,"RESOLVED doc edit, stress_rpm.py rule (was 4000)"
+CD0940,C1467,docs/Vocabulary/OBD_VOCABULARY.md,78,example stress_idle_rpm_target,4000,rpm,"no U.2, rated S 8000 → 0.5 S",INTERNAL_PARAMETER,,"RESOLVED doc edit, stress_rpm.py rule (was 4000)"
+CD0941,C1468,docs/Vocabulary/OBD_VOCABULARY.md,79,example stress_idle_rpm_target,3750,rpm,"no U.2, no rated speed (default)",INTERNAL_PARAMETER,,"RESOLVED doc edit, stress_rpm.py rule (was 4500)"
 CD0942,C1470,docs/Vocabulary/OBD_VOCABULARY.md,86,STABILIZED_IDLE rpm band,650 – 900,rpm,"closed-loop, warm engine",TYPICAL_RANGE,W0116,
 CD0943,C1470,docs/Vocabulary/OBD_VOCABULARY.md,86,STABILIZED_IDLE engine load,< 30,%,"closed-loop, warm engine",TYPICAL_RANGE,W1280,
-CD0944,C1471,docs/Vocabulary/OBD_VOCABULARY.md,87,REGULATORY_HIGH_IDLE rpm band,2200 – 2800,rpm,two-speed idle test,LEGAL_LIMIT,W0118,
+CD0944,C1471,docs/Vocabulary/OBD_VOCABULARY.md,87,REGULATORY_HIGH_IDLE rpm band,2500 – 3000,rpm,fallback without a vehicle high idle; never < 2000,LEGAL_LIMIT,W0118,RESOLVED IDLE_RPM_SOLUTION decision 2 (was 2200 – 2800)
 CD0945,C1471,docs/Vocabulary/OBD_VOCABULARY.md,87,REGULATORY_HIGH_IDLE engine load,15 – 40,%,two-speed idle test,TYPICAL_RANGE,W1282,
 CD0946,C1472,docs/Vocabulary/OBD_VOCABULARY.md,88,STRESS_IDLE RPM tolerance,± 10,%,around VIN stress_idle_rpm_target,INTERNAL_PARAMETER,OW0105,
 CD0947,C1472,docs/Vocabulary/OBD_VOCABULARY.md,88,STRESS_IDLE engine load range,10 – 60,%,clinical load test,INTERNAL_PARAMETER,OW0106,
@@ -1026,9 +1024,9 @@ CD1062,C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,CO2 post-cat,14.5 – 16,% vo
 CD1063,C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,CO2 without cat,12 – 14,% vol,without cat,TYPICAL_RANGE,,
 CD1064,C1602,docs/Vocabulary/OBD_VOCABULARY.md,475,NOx post-cat,< 100,ppm,with healthy cat,TYPICAL_RANGE,,
 CD1065,C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT rpm ceiling,< 1000,rpm,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0775,
-CD1066,C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT load ceiling,< 25.0,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0776,
+CD1066,C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT load ceiling,< 30.0,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0776,RESOLVED T-AUD-92 (was < 25.0)
 CD1067,C1605,docs/Vocabulary/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT rpm floor,> 2000,rpm,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0777,
-CD1068,C1605,docs/Vocabulary/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT load floor,> 45.0,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0778,
+CD1068,C1605,docs/Vocabulary/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT load floor,> 70.0,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0778,RESOLVED T-AUD-92 (was > 45.0)
 CD1069,C1606,docs/Vocabulary/OBD_VOCABULARY.md,497,ECT warm-up transition ceiling,< 60,°C,COLD_START_TRANSIT_FAULT,DIAGNOSTIC_THRESHOLD,TW0114,
 CD1070,C1608,docs/Vocabulary/OBD_VOCABULARY.md,507,CO healthy steady state,< 0.5,% vol,"steady state, stoichiometric",TYPICAL_RANGE,,
 CD1071,C1609,docs/Vocabulary/OBD_VOCABULARY.md,508,HC healthy steady state,< 35,ppm,"steady state, stoichiometric",TYPICAL_RANGE,W0855,
@@ -1051,7 +1049,7 @@ CD1087,C1624,docs/Vocabulary/OBD_VOCABULARY.md,534,,,,,NON_DOMAIN,,
 CD1088,C1625,docs/Vocabulary/OBD_VOCABULARY.md,535,,,,,NON_DOMAIN,,
 CD1089,C1627,docs/Vocabulary/OBD_VOCABULARY.md,543,curb idle RPM,~800,rpm,curb idle,TYPICAL_RANGE,TW0195,
 CD1090,C1627,docs/Vocabulary/OBD_VOCABULARY.md,543,MAF per liter displacement,~1,g/s per liter,curb idle (~800 RPM),TYPICAL_RANGE,,
-CD1091,C1628,docs/Vocabulary/OBD_VOCABULARY.md,544,stress-idle reading speed,~4000,rpm,"stress idle, no load",INTERNAL_PARAMETER,OW0004,
+CD1091,C1628,docs/Vocabulary/OBD_VOCABULARY.md,544,stress-idle reading speed,~3750,rpm,"stress idle, no load",INTERNAL_PARAMETER,OW0004,RESOLVED doc edit: VIN stress idle typically 3750 (was ~4000)
 CD1092,C1628,docs/Vocabulary/OBD_VOCABULARY.md,544,MAF per liter displacement,3 – 5,g/s per liter,"stress idle (~4000 RPM, no load)",TYPICAL_RANGE,,
 CD1093,C1628,docs/Vocabulary/OBD_VOCABULARY.md,544,MAF stress idle to idle ratio,~4,ratio,stress idle vs idle,RULE_OF_THUMB,,
 CD1094,C1629,docs/Vocabulary/OBD_VOCABULARY.md,545,MAF per liter displacement,8 – 10,g/s per liter,WOT acceleration,TYPICAL_RANGE,,
@@ -1184,7 +1182,7 @@ CD1220,C1783,docs/Vocabulary/SEMANTIC_CONTRACT.md,194,,,,,NON_DOMAIN,,
 CD1221,C1784,docs/Vocabulary/SEMANTIC_CONTRACT.md,195,,,,,NON_DOMAIN,,
 CD1222,C1785,docs/Vocabulary/SEMANTIC_CONTRACT.md,198,OBDLivePayload v1 core field count,11,count,T-FX-1,INTERNAL_PARAMETER,,
 CD1223,C1786,docs/Vocabulary/SEMANTIC_CONTRACT.md,201,example total_trim_correction_delta,-35.0,%,illustrative OBDLivePayload,INTERNAL_PARAMETER,OW0053,
-CD1224,C1786,docs/Vocabulary/SEMANTIC_CONTRACT.md,201,total_trim_correction_delta envelope,−254..+254,%,OBDLivePayload,INTERNAL_PARAMETER,,differs from CW0079 (−200…+200)
+CD1224,C1786,docs/Vocabulary/SEMANTIC_CONTRACT.md,201,total_trim_correction_delta envelope,−200..+198.44,%,OBDLivePayload,INTERNAL_PARAMETER,,differs from CW0079 (−200…+200); RESOLVED doc edit (J1979 range) (was −254..+254)
 CD1225,C1787,docs/Vocabulary/SEMANTIC_CONTRACT.md,202,example normalized_obd_lambda,0.85,-,illustrative OBDLivePayload,INTERNAL_PARAMETER,OW0054,
 CD1226,C1788,docs/Vocabulary/SEMANTIC_CONTRACT.md,203,example ve_pct,72.5,%,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
 CD1227,C1789,docs/Vocabulary/SEMANTIC_CONTRACT.md,207,O2FailureMode enum size,4,count,v1 contract,INTERNAL_PARAMETER,,differs from CW0084 (7)
@@ -1215,11 +1213,11 @@ CD1251,C1841,docs/Vocabulary/SEMANTIC_CONTRACT.md,364,,,,,NON_DOMAIN,,
 CD1252,C1842,docs/Vocabulary/SEMANTIC_CONTRACT.md,365,,,,,NON_DOMAIN,,
 CD1253,C1843,docs/Vocabulary/SEMANTIC_CONTRACT.md,366,,,,,NON_DOMAIN,,
 CD1254,C1845,docs/Vocabulary/SEMANTIC_CONTRACT.md,371,stress_idle_rpm_target envelope,2800-5000,rpm,STRESS_IDLE delta point,INTERNAL_PARAMETER,CW0127,
-CD1255,C1846,docs/Vocabulary/SEMANTIC_CONTRACT.md,374,example stress_idle_rpm_target,3000,rpm,Euro 1 NA 1.0L,INTERNAL_PARAMETER,CD0937,
-CD1256,C1847,docs/Vocabulary/SEMANTIC_CONTRACT.md,375,example stress_idle_rpm_target,3500,rpm,Euro 3 NA 1.6L,INTERNAL_PARAMETER,CD0938,
-CD1257,C1848,docs/Vocabulary/SEMANTIC_CONTRACT.md,376,example stress_idle_rpm_target,4000,rpm,Euro 4 NA 2.0L,INTERNAL_PARAMETER,CD0939,
-CD1258,C1849,docs/Vocabulary/SEMANTIC_CONTRACT.md,377,example stress_idle_rpm_target,4000,rpm,Euro 5 turbo 1.4L,INTERNAL_PARAMETER,CD0940,
-CD1259,C1850,docs/Vocabulary/SEMANTIC_CONTRACT.md,378,example stress_idle_rpm_target,4500,rpm,Euro 6 GDI 2.0L,INTERNAL_PARAMETER,CD0941,
+CD1255,C1846,docs/Vocabulary/SEMANTIC_CONTRACT.md,374,example stress_idle_rpm_target,4500,rpm,U.2 noise-test speed 4500,INTERNAL_PARAMETER,CD0937,"RESOLVED doc edit, stress_rpm.py rule (was 3000)"
+CD1256,C1847,docs/Vocabulary/SEMANTIC_CONTRACT.md,375,example stress_idle_rpm_target,3000,rpm,"no U.2, rated S 4000 → 0.75 S",INTERNAL_PARAMETER,CD0938,"RESOLVED doc edit, stress_rpm.py rule (was 3500)"
+CD1257,C1848,docs/Vocabulary/SEMANTIC_CONTRACT.md,376,example stress_idle_rpm_target,3750,rpm,"no U.2, rated S 6000",INTERNAL_PARAMETER,CD0939,"RESOLVED doc edit, stress_rpm.py rule (was 4000)"
+CD1258,C1849,docs/Vocabulary/SEMANTIC_CONTRACT.md,377,example stress_idle_rpm_target,4000,rpm,"no U.2, rated S 8000 → 0.5 S",INTERNAL_PARAMETER,CD0940,"RESOLVED doc edit, stress_rpm.py rule (was 4000)"
+CD1259,C1850,docs/Vocabulary/SEMANTIC_CONTRACT.md,378,example stress_idle_rpm_target,3750,rpm,"no U.2, no rated speed (default)",INTERNAL_PARAMETER,CD0941,"RESOLVED doc edit, stress_rpm.py rule (was 4500)"
 CD1260,C1852,docs/Vocabulary/SEMANTIC_CONTRACT.md,385,,,,,NON_DOMAIN,,
 CD1261,C1853,docs/Vocabulary/SEMANTIC_CONTRACT.md,389,,,,,NON_DOMAIN,,
 CD1262,C1855,docs/Vocabulary/SEMANTIC_CONTRACT.md,409,,,,,NON_DOMAIN,,
@@ -1265,7 +1263,7 @@ CD1301,C1908,docs/Vocabulary/SEMANTIC_CONTRACT.md,635,,,,,NON_DOMAIN,,
 CD1302,C1909,docs/Vocabulary/SEMANTIC_CONTRACT.md,637,,,,,NON_DOMAIN,,
 CD1303,C1912,docs/Vocabulary/SEMANTIC_CONTRACT.md,649,hc,>= 200.0,ppm,"MW-001 WORN_PISTON_RINGS, DEFINITIVE",DIAGNOSTIC_THRESHOLD,CK0455,
 CD1304,C1912,docs/Vocabulary/SEMANTIC_CONTRACT.md,649,co2,< 13.0,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,CK0456,
-CD1305,C1912,docs/Vocabulary/SEMANTIC_CONTRACT.md,649,o2,>= 1.5,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,CK0457,
+CD1305,C1912,docs/Vocabulary/SEMANTIC_CONTRACT.md,649,o2,<= 0.5,% vol,"MW-001 WORN_PISTON_RINGS, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,CK0457,"RESOLVED rule MW-001 edit (as CK0457, T-AUD-218) (was >= 1.5)"
 CD1306,C1913,docs/Vocabulary/SEMANTIC_CONTRACT.md,650,hc,>= 200.0,ppm,"MW-002 WORN_VALVE_SEALS, DEFINITIVE",DIAGNOSTIC_THRESHOLD,CK0460,
 CD1307,C1913,docs/Vocabulary/SEMANTIC_CONTRACT.md,650,co2,< 13.0,% vol,"MW-002 WORN_VALVE_SEALS, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,CK0461,
 CD1308,C1914,docs/Vocabulary/SEMANTIC_CONTRACT.md,651,ect_c,> 95.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,CK0464,
