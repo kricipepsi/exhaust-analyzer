@@ -9,15 +9,12 @@ Source: COMLab_LLD.md §6.4.
 
 from __future__ import annotations
 
-import json
 import logging
 import re
 from pathlib import Path
-from typing import Any, TypedDict, cast
+from typing import Any, cast
 
 import yaml
-
-from pydantic import BaseModel, Field
 
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_kg import FaultAtlasKG
@@ -35,14 +32,7 @@ from comlab.observability._tracer import get_tracer
 logger = logging.getLogger(__name__)
 
 __all__ = [
-    "ConfidenceScoring",
-    "CrossDomainMatrix",
-    "DTCLabStatusRule",
     "FaultAtlasRouter",
-    "OBDConstraint",
-    "RegistryFile",
-    "RegistryRow",
-    "TriageVerdict",
 ]
 
 # P030x pattern for catalyst-damage override (lld: §6.4 step 7)
@@ -100,58 +90,6 @@ def _set_expected_rule_attrs(
     span.set_attribute("router.expected_rule_rank", rank)
 
 
-class OBDConstraint(BaseModel):
-    """A single PID constraint within a registry rule's obd_live_pids block."""
-    operator: str
-    value: Any  # scalar or [low, high] for IN_RANGE
-
-
-class DTCLabStatusRule(BaseModel):
-    """DTC matching rule within a registry entry's cross_domain_matrix."""
-    active_mil: bool = False
-    p_code_match: list[str] = Field(default_factory=list)
-    fallback_strategy: str = "PROCEED_ON_MATCH_OR_EMPTY"  # lld: §8.1
-
-
-class CrossDomainMatrix(BaseModel):
-    """Cross-domain evidence matrix for one registry rule."""
-    gas_lab_state: str
-    obd_live_pids: dict[str, OBDConstraint] = Field(default_factory=dict)
-    dtc_lab_status: DTCLabStatusRule = Field(default_factory=DTCLabStatusRule)
-
-
-class ConfidenceScoring(BaseModel):
-    """Confidence scoring parameters for one registry rule."""
-    base_weight: float = Field(ge=0.0, le=1.0)  # lld: §8.1
-    bonus_on_dtc_match: float = Field(ge=0.0, le=0.5)  # lld: §8.1 cap 0.5 (T-AUD-136)
-
-
-class RegistryRow(BaseModel):
-    """One rule in the global fault registry. Validated at boot."""
-    fault_id: str
-    fault_name: str = ""  # lld: §8.1 — optional in some entries
-    target_horizons: list[str]
-    preconditions: dict[str, Any] = Field(default_factory=dict)
-    ui_diagnostic_string: str = ""
-    cross_domain_matrix: CrossDomainMatrix
-    confidence_scoring: ConfidenceScoring
-    fallback_strategy: str | None = None  # top-level fallback override
-    routing_tag: str | None = None  # lld: §8.1 — DTCRoutingTag value for tag-based matching
-    perception_flag: str | None = None  # lld: §8.1 — ChemicalSignature bias verdict for perception-based matching
-
-
-class RegistryFile(BaseModel):
-    """Top-level shape of global_fault_registry.json."""
-    registry: list[RegistryRow]
-
-
-class TriageVerdict(TypedDict):
-    """Internal result from execute_triage_loop → route()."""
-    winner: RegistryRow | None  # None → OPTIMAL_HEALTH sentinel
-    winner_score: float
-    runner_ups: list[tuple[RegistryRow, float]]  # at most 3 (HLD §4.2 step 8)
-
-
 # ---------------------------------------------------------------------------
 # FaultAtlasRouter
 # ---------------------------------------------------------------------------
@@ -182,66 +120,28 @@ def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str,
 class FaultAtlasRouter:
     """Stage B decision core. 5-phase triage walk per LLD §6.4.
 
-    Constructor accepts *(registry_path, kg, analytics)* per §6.4.
+    Constructor accepts *(kg, analytics)* per §6.4.
     """
 
     def __init__(
         self,
-        registry_path: str | Path,
         kg: FaultAtlasKG,  # lld: §6.4 — injected KG resolver
         analytics: PowerLossAnalytics,  # lld: §6.4 — injected Stage D
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
         enable_ctxmod: bool = False,  # consumer: Phase 5 load_state context modifier (T-COMV2-CTXMOD-1)
     ) -> None:
-        self.registry_path = Path(registry_path)
         self._kg = kg  # lld: §6.4
         self._analytics = analytics  # lld: §6.4
-        self.registry: list[RegistryRow] = []
-        self._remediation_map: dict[str, str] = {}
         self._prior_table: dict[str, dict[str, Any]] = {}
         self._prior_weight: float = 0.0
         self._max_symptom_prior_weight: float = 0.65
         self._discriminator_table: dict[str, dict[str, Any]] = {}
         self._discriminator_weight: float = 0.0
-        self._load_registry()
         self._load_prior_table()
         self._load_discriminator_table()
         self._load_taxonomy_backbone()
         self._enable_delta_v2: bool = enable_delta_v2
         self._enable_ctxmod: bool = enable_ctxmod
-
-    # ------------------------------------------------------------------
-    # §4.2 step 1 — registry loader
-    # ------------------------------------------------------------------
-
-    def _load_registry(self) -> None:
-        """Load + validate ``global_fault_registry.json`` at boot.
-
-        Raises ValueError on schema violation or empty registry.
-        """
-        raw = json.loads(self.registry_path.read_text(encoding="utf-8"))
-        try:
-            parsed = RegistryFile.model_validate(raw)
-        except Exception as exc:
-            raise ValueError(
-                f"Registry validation failed for {self.registry_path}: {exc}"
-            ) from exc
-
-        if not parsed.registry:
-            raise ValueError(f"Registry file {self.registry_path} has zero rules")
-
-        self.registry = parsed.registry
-
-        # Load remediation_map for generate_remediation fallback (lld: §6.4)
-        remediation_raw = raw.get("remediation_map", {})
-        if isinstance(remediation_raw, dict):
-            self._remediation_map = remediation_raw
-
-        logger.info(
-            "FaultAtlasRouter loaded %d registry rules from %s",
-            len(self.registry),
-            self.registry_path,
-        )
 
     def _load_prior_table(self) -> None:
         """Load symptom-prior config from YAML (T-FX-DNA-3).
@@ -351,7 +251,6 @@ class FaultAtlasRouter:
 
     def apply_catalyst_damage_override(
         self,
-        verdict: TriageVerdict,
         request: OrchestratorInboundRequest,
         analytics_result: PerformanceAnalytics,
     ) -> PerformanceAnalytics:
@@ -684,7 +583,7 @@ class FaultAtlasRouter:
             v2_result = v2_result.model_copy(
                 update={
                     "performance_analytics": self.apply_catalyst_damage_override(
-                        None, _req, v2_result.performance_analytics  # type: ignore[arg-type]  # verdict unused
+                        _req, v2_result.performance_analytics
                     )
                 }
             )

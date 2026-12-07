@@ -69,9 +69,9 @@ def _mock_v2_output(is_fault: bool, code: str, score: float) -> dict[str, Any]:
     }
 
 
-def test_v2_abstain_floor(monkeypatch, registry_path):
+def test_v2_abstain_floor(monkeypatch):
     """V2 path: winner_score < 0.80 abstains with 'floor'."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
+    router = FaultAtlasRouter(FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
     
     mock_out = _mock_v2_output(True, "ERR-CF-001", 0.75)
     mock_diagnostics = {
@@ -96,9 +96,9 @@ def test_v2_abstain_floor(monkeypatch, registry_path):
     assert res.diagnostic_verdict.fault_code == "ERR-CF-001"
 
 
-def test_v2_abstain_margin(monkeypatch, registry_path):
+def test_v2_abstain_margin(monkeypatch):
     """V2 path: margin <= ABSTAIN_MARGIN (0.02, T-V3-3D) abstains with 'margin'."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
+    router = FaultAtlasRouter(FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
     
     mock_out = _mock_v2_output(True, "ERR-CF-001", 0.85)
     mock_diagnostics = {
@@ -127,9 +127,9 @@ def test_v2_abstain_margin(monkeypatch, registry_path):
     assert any(sib.fault_id == "ERR-IGN-001" for sib in res.diagnostic_verdict.differential_siblings)
 
 
-def test_v2_no_abstain(monkeypatch, registry_path):
+def test_v2_no_abstain(monkeypatch):
     """V2 path: winner_score >= 0.80 and margin > ABSTAIN_MARGIN (0.02) does not abstain."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
+    router = FaultAtlasRouter(FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
     
     mock_out = _mock_v2_output(True, "ERR-CF-001", 0.85)
     mock_diagnostics = {
@@ -154,9 +154,9 @@ def test_v2_no_abstain(monkeypatch, registry_path):
     assert res.diagnostic_verdict.abstain_reason is None
 
 
-def test_v2_healthy_no_abstain(monkeypatch, registry_path):
+def test_v2_healthy_no_abstain(monkeypatch):
     """V2 path: no rule fired (not even NF-001/NF-002): no fault, abstained no_rule (T-COMA-6)."""
-    router = FaultAtlasRouter(str(registry_path), FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
+    router = FaultAtlasRouter(FaultAtlasKG(), PowerLossAnalytics(), enable_delta_v2=False)
     
     mock_out = _mock_v2_output(False, "OPTIMAL_HEALTH", 0.0)
     mock_diagnostics = {

@@ -111,7 +111,6 @@ def in_memory_exporter(
 
 def test_v2_route_emits_rank_span_with_expected_rule_tags(
     in_memory_exporter: Any,
-    registry_path: Any,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The REG-V2 route mirrors scored rules into phase.rank diagnostics."""
@@ -123,7 +122,6 @@ def test_v2_route_emits_rank_span_with_expected_rule_tags(
     from comlab.core.fault_atlas_router import FaultAtlasRouter
 
     router = FaultAtlasRouter(
-        str(registry_path),
         FaultAtlasKG(),
         PowerLossAnalytics(),
     )
@@ -183,7 +181,6 @@ def test_v2_route_emits_rank_span_with_expected_rule_tags(
 
 def test_v2_route_emits_prune_span_with_rule_pruned_events(
     in_memory_exporter: Any,
-    registry_path: Any,
 ) -> None:
     """FT-3. The REG-V2 route emits a phase.prune span replaying the shim's
     pre-scoring prune attributions as rule_pruned events, with the same keys the
@@ -196,7 +193,6 @@ def test_v2_route_emits_prune_span_with_rule_pruned_events(
     from comlab.core.fault_atlas_router import FaultAtlasRouter
 
     router = FaultAtlasRouter(
-        str(registry_path),
         FaultAtlasKG(),
         PowerLossAnalytics(),
     )

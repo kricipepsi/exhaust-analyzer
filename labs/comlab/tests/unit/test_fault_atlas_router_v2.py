@@ -75,7 +75,7 @@ def _v2_stub_output() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def test_v2_when_explicit_true(registry_path) -> None:
+def test_v2_when_explicit_true() -> None:
     """Router's ``route()`` delegates to the shim.
 
     Patch ``registry.integration_shim.route_case`` to a stub returning a
@@ -87,7 +87,7 @@ def test_v2_when_explicit_true(registry_path) -> None:
     from comlab.core.fault_atlas_kg import FaultAtlasKG
 
     router = FaultAtlasRouter(
-        str(registry_path), FaultAtlasKG(), PowerLossAnalytics(),
+        FaultAtlasKG(), PowerLossAnalytics(),
     )
 
     stub_payload: dict[str, Any] = {"sentinel": "v2-payload"}
