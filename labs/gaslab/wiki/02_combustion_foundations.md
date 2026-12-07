@@ -125,9 +125,9 @@ Every gas diagnosis has two axes: **Balance** (λ axis — was the O₂-to-combu
 
 | Bucket | RPM band | Where it comes from |
 |---|---|---|
-| `STABILIZED_IDLE` | 650 – 900 | warm idle, closed-loop, 60 s settle |
-| `REGULATORY_HIGH_IDLE` | 2200 – 2800 (commonly 2500) | SAE J1667 / BAR Two-Speed Idle |
-| `STRESS_IDLE` | 3500 – 4500, VIN-dependent | clinical diagnostic point |
+| `STABILIZED_IDLE` | vehicle curb idle ± 10 %, else 650 – 900 | warm idle, closed-loop, 60 s settle; curb idle is per vehicle (maker data), no regulation sets a band |
+| `REGULATORY_HIGH_IDLE` | vehicle high idle ± 10 %, else 2500 – 3000; never below 2000 | EU two-speed test second point (96/96/EC: ≥ 2000 min⁻¹); UK MOT and DE AU 2500 – 3000 |
+| `STRESS_IDLE` | vehicle `stress_idle_rpm_target` ± 10 % | app-internal no-load hold (no regulatory gas limits); target = U.2 noise-test speed, else UNECE R51 stationary-noise speed from rated speed, else 3750 |
 
 The bucket affects HC and NOₓ thresholds (turbulence improves the burn; cat heats up at higher RPM). Cold open-loop samples are **rejected** by the operating envelope — no cold-start enrichment fault class exists in v1/v2. The idle→2500 RPM transition is also the engine of the RPM-differential discriminators (oil-burn sub-modes, GDI carbon, timing) — see → TEST_RPM_SEPARATION_MATRIX (GASWIKI-08).
 
@@ -200,7 +200,7 @@ Do not turn this into a new numeric ratio threshold. The bands come from the exi
 **CONCEPT_CATALYST_WINDOW** GATED_BY **λ 0.995–1.005** (peak efficiency), **λ 0.98–1.02** (light-off)
 **CONCEPT_CATALYST_WINDOW** DESCRIBES **NOₓ breakthrough at λ > 1.03**, **CO/HC breakthrough at λ < 0.97**
 **CONCEPT_TWO_TRUTHS** DISAMBIGUATED_BY **Balance axis (λ)** and **Quality axis (HC + CO₂)**
-**CONCEPT_RPM_BUCKET** GATED_BY **STABILIZED_IDLE** (650–900), **REGULATORY_HIGH_IDLE** (2200–2800), **STRESS_IDLE** (3500–4500)
+**CONCEPT_RPM_BUCKET** GATED_BY **STABILIZED_IDLE** (vehicle curb idle, else 650–900), **REGULATORY_HIGH_IDLE** (vehicle high idle, else 2500–3000), **STRESS_IDLE** (vehicle `stress_idle_rpm_target`)
 **CONCEPT_RPM_BUCKET** CONSUMED_BY **engine_state_bucket** input field
 **CONCEPT_EURO_SCALING** CONSUMED_BY **euro_emission_category** from **GasLabDnaView**
 **CONCEPT_EURO_SCALING** SCALES **CO ceiling** and **HC ceiling** per Euro 1–5
