@@ -1,5 +1,8 @@
 # CHEMISTRY COVERAGE — GASLab State × Fault Family Matrix
 
+**History (ADR-0012):** the v1 inputs named below (`global_fault_registry.json`, `config/kg/`) are deleted
+(T-AUD-171, T-AUD-173). This document records the v1 state that motivated v2.
+
 **Generated:** 2026-05-27
 **Inputs:**
 - `registry/corpus_curated.csv` (252 cases, 16 fault families)

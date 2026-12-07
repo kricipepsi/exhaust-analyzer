@@ -122,7 +122,7 @@ lab's research path (not the COMLab wiki) fails the code-review cross-lab check.
 ### 3. Ship behind a default-off flag; keep single-point byte-identical
 
 New fusion capability is inert by default. Mirror the established pattern
-(`enable_delta` / `use_v2_registry`): an `enable_<x>: bool = False` constructor
+(`enable_delta_v2` / `enable_ctxmod`): an `enable_<x>: bool = False` constructor
 flag on the reader, optionally resolved from an env var. With the flag off — or
 the mirrored field absent — the existing path must be **byte-identical**. The
 regression test that proves this is mandatory; live activation is always a
@@ -151,15 +151,15 @@ flip the ledger.
 
 **Two reader shapes — know which one you have, or the field ends up dead:**
 
-- **Router reader** (`fault_atlas_router.execute_triage_loop` / `route`): the field flows in
+- **Router reader** (`fault_atlas_router.route`; the v1 `execute_triage_loop` is deleted): the field flows in
   via the **request object** (mirrored onto `OBDLiveDataPayload` or read off `request.symptom_dna`),
-  and the flag is a **router constructor arg** (`enable_<x>: bool = False`, mirroring `enable_delta`).
+  and the flag is a **router constructor arg** (`enable_<x>: bool = False`, mirroring `enable_delta_v2`).
   Self-contained: the read site is already a live method, and a test that constructs
   `FaultAtlasRouter(enable_<x>=True)` satisfies the gate. No aggregator change. (Pattern: BANK-FUSE.)
 - **Free-function reader** (`perception_contradiction.detect`, `symptom_router.route_symptom`): the
   function takes **explicit scalar args**, so its **production caller — `lab_pipeline_aggregator.py` —
   is in scope.** You must add the field + flag to the aggregator (`__init__` flag mirroring
-  `enable_delta`; pass the value at the call site) or the new param is dead and anti-orphan fails.
+  `enable_delta_v2`; pass the value at the call site) or the new param is dead and anti-orphan fails.
   (Lesson: VPWR-GATE — `detect()`'s only caller is `lab_pipeline_aggregator.py:317`.)
 
 When a field could be wired either way (e.g. a symptom-prior modifier), **prefer the router reader** —
