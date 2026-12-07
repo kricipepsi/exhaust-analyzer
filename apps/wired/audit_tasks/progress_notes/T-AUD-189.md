@@ -24,3 +24,7 @@ AssertionError). 4DLab_UI_FieldMap.md row marked removed.
 ## VERIFICATION GATE
 - ruff clean (3 files); ui 80 passed (79 + 1 new); AppTest run of app.py: 0 exceptions, the only MAP box left is
   the freeze-frame one.
+
+## Correction 1 (Codex gpt-6.2-sol: APPROVE WITH CORRECTIONS, `recheck/codex/T-AUD-189_review.md`)
+- L1 upheld: the new test used `payload.get("obd", {})`, which passes if the OBD section is dropped; it now asserts
+  `payload["obd"]["engine_rpm"] == 850` and checks `payload["obd"]`. ui 80 passed; ruff clean.

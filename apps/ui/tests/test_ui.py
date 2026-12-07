@@ -131,7 +131,8 @@ def test_map_input_is_not_sent() -> None:
     }
     payload = build_diagnose_payload(widgets)
 
-    assert "manifold_vacuum_kpa" not in payload.get("obd", {})
+    assert payload["obd"]["engine_rpm"] == 850
+    assert "manifold_vacuum_kpa" not in payload["obd"]
 
 
 def test_e2e_mw002_fixture():
