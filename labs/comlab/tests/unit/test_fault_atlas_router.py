@@ -451,22 +451,6 @@ def test_obd_live_trim_payload_rejects_obd_rail_overflow() -> None:
         )
 
 
-# ===================================================================
-# build_differential_siblings — already implemented, keep regression
-# ===================================================================
-
-
-def test_build_differential_siblings_from_kg_node(router_v2: FaultAtlasRouter, kg: FaultAtlasKG) -> None:
-    """Existing method still works with KG nodes."""
-    node = kg.resolve("ERR-RM-001")
-    result = router_v2.build_differential_siblings(node)
-    assert len(result) <= 5
-    for sib in result:
-        assert sib.source == "editor_curated"
-        assert sib.fault_family
-        assert sib.confidence_score is None
-
-
 # ---------------------------------------------------------------------------
 # No-start branch (T-COMV2-NOSTART-1)
 # ---------------------------------------------------------------------------

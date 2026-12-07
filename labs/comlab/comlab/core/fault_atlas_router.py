@@ -19,7 +19,6 @@ import yaml
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_kg import FaultAtlasKG
 from comlab.schemas.ingestion import OrchestratorInboundRequest
-from comlab.schemas.kg import KGNode
 from comlab.schemas.response import (
     DifferentialSiblingOut,
     FaultFamilyLit,
@@ -280,17 +279,6 @@ class FaultAtlasRouter:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def _resolve_output_fault_family(
-        kg: FaultAtlasKG,
-        fault_id: str,
-    ) -> FaultFamilyLit:
-        """Resolve an output fault family for a sibling payload."""
-        try:
-            return kg.resolve(fault_id).fault_family
-        except KeyError:
-            return "no_fault"
-
-    @staticmethod
     def _build_v2_differential_siblings(
         scored_rules: list[dict[str, Any]],
         winner_rule_id: str,
@@ -313,40 +301,6 @@ class FaultAtlasRouter:
                 source="runtime",
             )
             result.append(sibling.model_dump())
-        return result
-
-    def build_differential_siblings(
-        self,
-        kg_node: KGNode,
-        existing: list[DifferentialSiblingOut] | None = None,
-    ) -> list[DifferentialSiblingOut]:
-        """Build DifferentialSiblingOut entries from a KG node's
-        differential_siblings list.
-
-        Editor-curated siblings are appended after any *existing* runtime-scored
-        entries, capped at 5 total per LLD §3.3 Q1.
-        """
-        result: list[DifferentialSiblingOut] = list(existing or [])
-        cap: int = 5  # lld: §3.3 Q1 ruling
-
-        for sibling_id in kg_node.differential_siblings:
-            if len(result) >= cap:
-                break
-            if any(s.fault_id == sibling_id for s in result):
-                continue
-            result.append(
-                DifferentialSiblingOut(
-                    fault_id=sibling_id,  # lld: §3.3
-                    fault_name=sibling_id,  # lld: §3.3
-                    fault_family=self._resolve_output_fault_family(
-                        self._kg,
-                        sibling_id,
-                    ),
-                    confidence_score=None,  # lld: §3.3 — editor-curated = no runtime score
-                    source="editor_curated",  # lld: §3.3 — UI badge
-                )
-            )
-
         return result
 
     # ------------------------------------------------------------------

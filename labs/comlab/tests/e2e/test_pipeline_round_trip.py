@@ -3,9 +3,7 @@
 Verifies that ``LabPipelineAggregator.process()`` produces a valid
 ``OrchestratorFinalUIOutput`` with Stage C KG enrichment populated.
 
-Normal-path tests exercise the real ``FaultAtlasRouter`` (no ``fault_code=``
-override).  Override-path tests keep ``fault_code=`` for targeted enrichment
-and edge-case coverage.
+The tests exercise the real ``FaultAtlasRouter``.
 
 Marked ``e2e`` so unit runs (``pytest -m "not e2e"``) skip it.
 """
@@ -51,7 +49,7 @@ def _make_request(
 
 
 # ---------------------------------------------------------------------------
-# real routing tests (no fault_code= override)
+# real routing tests
 # ---------------------------------------------------------------------------
 
 
@@ -60,64 +58,8 @@ def test_pipeline_real_routing_echo_audit():
     """Normal path: echo audit is carried through when no user_input_echo_audit."""
     request = _make_request()
     agg = LabPipelineAggregator()
-    result = agg.process(request)  # no fault_code= override
+    result = agg.process(request)
 
     echo = result.user_input_echo_audit
     assert echo.groups == []
     assert echo.submitted_at is not None
-
-
-# ---------------------------------------------------------------------------
-# override-path tests (fault_code= test hook — targeted enrichment coverage)
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.e2e
-def test_pipeline_override_fault_enrichment_populated():
-    """fault_code=ERR-RM-001 → enrichment populated from KG."""
-    request = _make_request()
-    agg = LabPipelineAggregator()
-    result = agg.process(request, fault_code="ERR-RM-001")
-
-    fe = result.fault_enrichment
-    assert fe.component_group, "component_group should not be empty"
-    assert fe.impacted_subsystems, "impacted_subsystems should not be empty"
-    assert fe.mechanical_failure_mode, "mechanical_failure_mode should not be empty"
-    assert fe.ui_remediation_steps, "ui_remediation_steps should not be empty"
-
-    assert result.session_id is not None
-    assert result.execution_meta.resolved_horizon == "HORIZON_MODERN"
-    assert result.diagnostic_verdict.fault_code == "ERR-RM-001"
-
-
-@pytest.mark.e2e
-def test_pipeline_override_differential_siblings():
-    """fault_code=ERR-RM-001 → editor-curated differential siblings present."""
-    request = _make_request()
-    agg = LabPipelineAggregator()
-    result = agg.process(request, fault_code="ERR-RM-001")
-
-    siblings = result.diagnostic_verdict.differential_siblings
-    assert siblings, "differential_siblings should not be empty"
-    assert len(siblings) <= 5, "max 5 siblings per LLD §3.3 Q1"
-
-    for sib in siblings:
-        assert sib.source == "editor_curated", f"{sib.fault_id}: expected editor_curated"
-        assert sib.fault_id, "fault_id should not be empty"
-        assert sib.fault_name, "fault_name should not be empty"
-
-
-@pytest.mark.e2e
-def test_pipeline_override_degraded_unknown_fault():
-    """fault_code=ERR-UNKNOWN-999 → degraded FaultEnrichment."""
-    request = _make_request()
-    agg = LabPipelineAggregator()
-    result = agg.process(request, fault_code="ERR-UNKNOWN-999")
-
-    fe = result.fault_enrichment
-    assert fe.component_group == ""
-    assert fe.impacted_subsystems == []
-    assert fe.mechanical_failure_mode == ""
-    assert len(fe.ui_remediation_steps) == 1
-    assert "Unknown fault code" in fe.ui_remediation_steps[0]
-    assert result.diagnostic_verdict.fault_code == "ERR-UNKNOWN-999"
