@@ -49,7 +49,7 @@ _DEFAULT_TAXONOMY_PATH = _PKG_ROOT / "config" / "proposals" / "taxonomy_backbone
 
 
 # ---------------------------------------------------------------------------
-# Registry row models (lld: §8.1)
+# Trace-context and scoring helpers (the v1 registry row models of lld §8.1 are retired)
 # ---------------------------------------------------------------------------
 
 

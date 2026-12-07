@@ -6,7 +6,6 @@ subsystem: low-level-design
 implements:
 - labs/comlab/comlab/core/lab_pipeline_aggregator.py
 - labs/comlab/comlab/core/fault_atlas_router.py
-- labs/comlab/comlab/core/fault_atlas_kg.py
 - labs/comlab/comlab/core/ecu_hardware_checker.py
 - labs/comlab/comlab/core/horizon_context_injector.py
 - labs/comlab/comlab/core/perception_contradiction.py
@@ -16,7 +15,6 @@ implements:
 - labs/comlab/comlab/schemas/ingestion.py
 - labs/comlab/comlab/schemas/response.py
 - labs/comlab/comlab/schemas/vocabulary.py
-- labs/comlab/comlab/schemas/kg.py
 consumers:
 - 'dld: labs/comlab/docs/COMLab_DLD.md'
 - 'comlab: labs/comlab/comlab/core/lab_pipeline_aggregator.py five-phase pipeline
@@ -26,7 +24,6 @@ consumers:
 drift_guards:
 - labs/comlab/tests/unit/test_lab_pipeline_aggregator.py
 - labs/comlab/tests/unit/test_fault_atlas_router.py
-- labs/comlab/tests/unit/test_fault_atlas_kg.py
 - labs/comlab/tests/unit/test_ecu_hardware_checker.py
 - labs/comlab/tests/unit/test_horizon_context_injector.py
 - labs/comlab/tests/unit/test_perception_contradiction.py
@@ -34,7 +31,6 @@ drift_guards:
 - labs/comlab/tests/unit/test_delta_engine.py
 - labs/comlab/tests/unit/test_power_loss_analytics.py
 - labs/comlab/tests/unit/test_vocabulary.py
-- labs/comlab/tests/e2e/test_diagnostic_engine.py
 tags:
 - comlab
 - low-level-design
@@ -98,6 +94,12 @@ behaviour), `COMLab_DLD.md` (resource/ops), `docs/adr/` (decisions),
 The listings below predate parts of the shipped package. Where a listing and this table disagree, the table
 states the code (measured by T-AUD-11g, re-checked on `fix/T-AUD-18c`). Section numbers point at the listing.
 
+**v1 path retired (T-AUD-163, T-AUD-171 to T-AUD-173).** The v1 triage loop and its data are deleted:
+`execute_triage_loop`, `TriageVerdict`, `RegistryRow`, `FaultAtlasKG`, `schemas/kg.py`, `config/kg/`,
+`global_fault_registry.json` and their tests. `FaultAtlasRouter.route()` delegates to the v2 registry shim
+(`registry.integration_shim`); `enable_delta_v2` applies the delta engine as a rank boost on the v2 scored rules.
+The sections marked RETIRED (§3.4, §6.5, §8.1, §8.2, §9.4) and the v1 parts of §6.4 stay as history.
+
 | LLD listing says | Shipped code |
 |---|---|
 | §3 `OrchestratorInboundRequest.vehicle_dna: VehicleDNA` | `vehicle_dna: VehicleDNA | None = None`; a `metadata: SessionMetadata` block is required (`schemas/ingestion.py`) |
@@ -115,14 +117,6 @@ states the code (measured by T-AUD-11g, re-checked on `fix/T-AUD-18c`). Section 
 | §5 `LabPipelineAggregator.__init__(self, horizon_injector)` | seven optional keyword arguments; the aggregator builds its own injector |
 | §5 `check_schema_version(self, vehicle_dna: VehicleDNA)` | `check_schema_version(self, schema_version: str)` |
 | §5 `classify_degradation(...)` | no public method; the private `_map_degradation` does the mapping |
-| §6 `FaultAtlasKG.all_fault_ids`, `resolve_with_default`, `KGConsistencyError` | none exist (`core/fault_atlas_kg.py`) |
-| §6 a bad or duplicate KG node raises `KGConsistencyError` | the loader raises `ValueError` ("Schema validation failed for KG file") |
-| §6 each KG file is validated against `_kg_schema.json` | the loader skips `_kg_schema.json` and validates with the `KGFile` Pydantic model |
-| §6 twelve KG files for twelve `FaultFamily` values | `config/kg/` holds 13 family files (with `invalid_input.json`); `FaultFamilyLit` has 16 values |
-| §7 registry top-level `schema_version` | the file carries `version` `0.1.0` and a `remediation_map` key |
-| §7 `fallback_strategy` has three values | registry rows also hold `GAS_ONLY` and `REQUIRE_DTC` |
-| §7 `bonus_on_dtc_match` capped at 0.5 | `Field(ge=0.0, le=1.0)` (`RegistryRow`) |
-| §7 registry rows carry no `ui_diagnostic_string` | `RegistryRow` declares it and the rows use it |
 | §9 ERR-VIN-400 raised inside the VinDNA gate | no `ERR-VIN` code exists in the package |
 
 ## 1. Scope and non-goals
@@ -163,8 +157,7 @@ labs/comlab/
 │   │   ├── __init__.py
 │   │   ├── vocabulary.py                      §3.1 — enums (cross-lab source of truth)
 │   │   ├── ingestion.py                       §3.2 — OrchestratorInboundRequest + mirrors
-│   │   ├── response.py                        §3.3 — OrchestratorFinalUIOutput
-│   │   └── kg.py                              §3.4 — KGNode / KGFile
+│   │   └── response.py                        §3.3 — OrchestratorFinalUIOutput
 │   ├── core/
 │   │   ├── __init__.py
 │   │   ├── horizon_context_injector.py        §6.1 — reads resolved_horizon (no VIN parse)
@@ -172,8 +165,7 @@ labs/comlab/
 │   │   ├── lab_pipeline_aggregator.py         §6.3 — Stage A + pipeline entry
 │   │   ├── perception_contradiction.py        §6.6 — λ-truth vs λ-perception (NEW)
 │   │   ├── ecu_hardware_checker.py            §6.7 — ECU digital-lie detector (NEW)
-│   │   ├── fault_atlas_router.py              §6.4 — Stage B 5-phase triage
-│   │   └── fault_atlas_kg.py                  §6.5 — KG loader + resolver
+│   │   └── fault_atlas_router.py              §6.4 — Stage B 5-phase triage
 │   ├── analytics/
 │   │   ├── __init__.py
 │   │   ├── power_loss_analytics.py            §7   — Stage D
@@ -183,22 +175,14 @@ labs/comlab/
 │   │   └── _tracer.py                         §6.8 — OTel-or-no-op tracer (NEW)
 │   └── config/
 │       ├── eras_sensitivity_masks.yaml        per-horizon threshold masks
-│       ├── global_fault_registry.json         §8.1
 │       ├── symptom_prior.yaml  tag_discriminator.yaml
-│       ├── proposals/                          taxonomy_backbone.yaml + entries
-│       └── kg/                                §8.2 — 13 per-family files + _kg_schema.json
-│           ├── _kg_schema.json
-│           ├── lean_condition.json   rich_mixture.json    misfire.json
-│           ├── sensor_fault.json     ecu_fault.json       no_fault.json
-│           ├── catalyst_failure.json exhaust_leak.json    ignition_fault.json
-│           ├── mechanical_wear.json  cam_timing.json      non_starter.json
-│           └── invalid_input.json
+│       └── proposals/                          taxonomy_backbone.yaml + entries
 └── tests/
     ├── __init__.py  conftest.py
     ├── fixtures/    (mock_gas_lab, mock_obd_lab, mock_dtc_lab, descriptor)
     ├── unit/        §9.2 — per-module tests
-    ├── e2e/         §9.3 — test_kg_registry_consistency, test_pipeline_round_trip,
-    │                       test_error_codes, test_real_routing, test_diagnostic_engine,
+    ├── e2e/         §9.3 — test_pipeline_round_trip,
+    │                       test_error_codes, test_real_routing, test_chemical_signature_surface,
     │                       test_delta_router_wiring
     ├── integration/ test_truth_perception
     ├── regression/  test_comlab_regression
@@ -551,7 +535,7 @@ labels); it **carries it through** verbatim to the response. If the
 assembler omits it (e.g. in synthetic test fixtures), COMLab emits a
 sentinel value (`groups=[]`) so the response shape remains stable.
 
-### 3.4 `kg.py` — Fault-Atlas KG types (NEW)
+### 3.4 `kg.py` — Fault-Atlas KG types (RETIRED: deleted in T-AUD-172)
 
 New file. Hosts the Pydantic types that mirror the on-disk KG schema
 (§8.2).
@@ -742,6 +726,9 @@ class LabPipelineAggregator:
 
 ### 6.4 `fault_atlas_router.py` — Stage B completed
 
+v1 parts retired (§0): `TriageVerdict`, `execute_triage_loop`, the `kg` argument, `_merge_differential_siblings`
+and `route()` steps 1-2 are gone. `route()` now delegates to the v2 registry shim.
+
 ```python
 class TriageVerdict(TypedDict):
     """Internal — passed from execute_triage_loop into the serializer."""
@@ -820,7 +807,7 @@ class FaultAtlasRouter:
         ...
 ```
 
-### 6.5 `fault_atlas_kg.py` — NEW
+### 6.5 `fault_atlas_kg.py` — RETIRED (deleted in T-AUD-172)
 
 The KG loader and resolver promised in HLD §5.
 
@@ -990,13 +977,13 @@ Mandatory gates before any ΔTrim profile is applied: an **architecture gate**
 inverts ΔTrim sign) and a **validity gate** (`_validity_gate` — per-frame
 sample_validity, dilution, RPM-settled). Each band check ABSTAINs on an
 `rpm_state_bucket` mismatch rather than differencing across regimes. Wired into
-`fault_atlas_router.execute_triage_loop` Phase 5 via `enable_delta=True`.
+`FaultAtlasRouter.route()` as a rank boost on the v2 scored rules via `enable_delta_v2=True` (T-COMV2-DELTA-2).
 
 ---
 
 ## 8. Config schemas
 
-### 8.1 `global_fault_registry.json`
+### 8.1 `global_fault_registry.json` — RETIRED (deleted in T-AUD-171)
 
 JSON Schema (Draft-07) for the registry file. Validated at boot.
 
@@ -1085,7 +1072,7 @@ The registry rows **do not carry** `fault_name`, `component_group`,
 KG (§5.5 of HLD: strict separation). No `ui_diagnostic_string` either
 (it became `mechanical_failure_mode` in the KG node).
 
-### 8.2 `kg/_kg_schema.json` and per-family files (Q2 ruling)
+### 8.2 `kg/_kg_schema.json` and per-family files (Q2 ruling) — RETIRED (deleted in T-AUD-173)
 
 **Directory layout:**
 
@@ -1233,14 +1220,12 @@ tests/unit/
 ├── test_vocabulary.py                test enum stability (any reorder → break)
 ├── test_ingestion_schema.py          pydantic gate coverage; bad inputs raise
 ├── test_response_schema.py           output payload shape conformance
-├── test_kg_types.py                  KGNode/KGFile validation
 ├── test_horizon_context_injector.py  no VIN parsing; reads DNA fields
 ├── test_symptom_router.py            7+ routing tables verified
 ├── test_lab_pipeline_aggregator.py   each gate, each error code
 ├── test_fault_atlas_router.py        operator coverage, pruning, scoring,
 │                                     POA injection, catalyst-damage override,
 │                                     differential merging cap at 5
-├── test_fault_atlas_kg.py            loader, resolve, OPTIMAL_HEALTH sentinel
 └── test_power_loss_analytics.py      math against cited reference values
 ```
 
@@ -1248,7 +1233,7 @@ tests/unit/
 
 End-to-end pipeline tests using the fixtures in §9.1.
 
-### 9.4 `tests/e2e/test_kg_registry_consistency.py` (critical)
+### 9.4 `tests/e2e/test_kg_registry_consistency.py` — RETIRED (deleted in T-AUD-172)
 
 The most important test in the suite. Validates the KG/Registry
 contract at every commit.
