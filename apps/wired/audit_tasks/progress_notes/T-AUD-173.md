@@ -26,3 +26,8 @@ Branch `fix/T-AUD-173` from `fix/T-AUD-172` (1b949919). Commit 148d769d (+ blank
 
 ## Time
 13:58-14:15 CET (t=17/1).
+
+## Correction 1 (Codex gpt-6.2-sol review, APPROVE WITH CORRECTIONS)
+- F1 Low not upheld: `registry/tests/test_oil_live_verdicts.py::test_rings_routes_to_mw001` routes the same input (HC 380, WORN_PISTON_RINGS) to MW-001.
+- F2 Low upheld: test 61 now asserts `> 0.85 V` in the SF-003 description.
+- F3 Low upheld: `implements: []`, `drift_guards: []` for 06_fault_atlas_families.md.
