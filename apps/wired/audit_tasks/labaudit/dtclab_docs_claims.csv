@@ -1,7 +1,7 @@
 claim_id,cand_id,file,line,quantity,value,unit,condition,class,same_as,suspect
 TD0001,C0001,docs/PRD_DTCLab.md,16,,,,,NON_DOMAIN,,
 TD0002,C0003,docs/PRD_DTCLab.md,18,,,,,NON_DOMAIN,,
-TD0003,C0005,docs/PRD_DTCLab.md,21,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,,differs from TW0051 (18)
+TD0003,C0005,docs/PRD_DTCLab.md,21,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0004,C0005,docs/PRD_DTCLab.md,21,DNA-gated routing entry count,3,count,routing_tag_map.yaml,INTERNAL_PARAMETER,,
 TD0005,C0006,docs/PRD_DTCLab.md,22,Phase-2 scorer top-N fault family count,3,count,ranking.py classify_top3,INTERNAL_PARAMETER,,
 TD0006,C0007,docs/PRD_DTCLab.md,23,,,,,NON_DOMAIN,,
@@ -68,11 +68,11 @@ TD0066,C0061,docs/PRD_DTCLab.md,161,,,,,NON_DOMAIN,,
 TD0067,C0062,docs/PRD_DTCLab.md,162,,,,,NON_DOMAIN,,
 TD0068,C0064,docs/PRD_DTCLab.md,168,,,,,NON_DOMAIN,,
 TD0069,C0065,docs/PRD_DTCLab.md,175,,,,,NON_DOMAIN,,
-TD0070,C0067,docs/PRD_DTCLab.md,177,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0070,C0067,docs/PRD_DTCLab.md,177,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0071,C0068,docs/PRD_DTCLab.md,179,,,,,NON_DOMAIN,,
 TD0072,C0070,docs/HLD_DTCLab.md,18,,,,,NON_DOMAIN,,
 TD0073,C0073,docs/HLD_DTCLab.md,22,,,,,NON_DOMAIN,,
-TD0074,C0074,docs/HLD_DTCLab.md,23,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0074,C0074,docs/HLD_DTCLab.md,23,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0075,C0075,docs/HLD_DTCLab.md,25,DtcLabDnaView DNA-gating flag count,2,count,"has_catalyst, egr_equipped",INTERNAL_PARAMETER,,
 TD0076,C0075,docs/HLD_DTCLab.md,25,DNA-gated routing entry count,3,count,routing_tag_map.yaml,INTERNAL_PARAMETER,TD0004,
 TD0077,C0076,docs/HLD_DTCLab.md,26,,,,,NON_DOMAIN,,
@@ -86,7 +86,7 @@ TD0084,C0085,docs/HLD_DTCLab.md,54,mandatory freeze-frame PID count,12,count,Fre
 TD0085,C0085,docs/HLD_DTCLab.md,54,derived freeze-frame symptom flag count,6,count,freeze_frame_extractor,INTERNAL_PARAMETER,,differs from TD0046 (7)
 TD0086,C0086,docs/HLD_DTCLab.md,55,historical fault-context state count,4,count,historical_context_classifier,INTERNAL_PARAMETER,TD0047,
 TD0087,C0087,docs/HLD_DTCLab.md,56,,,,,NON_DOMAIN,,
-TD0088,C0088,docs/HLD_DTCLab.md,57,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0088,C0088,docs/HLD_DTCLab.md,57,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0089,C0089,docs/HLD_DTCLab.md,61,DTCLabPayload field count,9,count,Pydantic output model,INTERNAL_PARAMETER,TD0054,
 TD0090,C0090,docs/HLD_DTCLab.md,63,,,,,NON_DOMAIN,,
 TD0091,C0091,docs/HLD_DTCLab.md,66,,,,,NON_DOMAIN,,
@@ -276,7 +276,7 @@ TD0274,C0291,docs/DLD_DTCLab.md,25,,,,,NON_DOMAIN,,
 TD0275,C0292,docs/DLD_DTCLab.md,31,,,,,NON_DOMAIN,,
 TD0276,C0293,docs/DLD_DTCLab.md,33,,,,,NON_DOMAIN,,
 TD0277,C0296,docs/DLD_DTCLab.md,47,,,,,NON_DOMAIN,,
-TD0278,C0299,docs/DLD_DTCLab.md,51,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0278,C0299,docs/DLD_DTCLab.md,51,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0279,C0300,docs/DLD_DTCLab.md,52,DtcEmissionsView field count,2,count,DtcEmissionsView schema,INTERNAL_PARAMETER,,
 TD0280,C0301,docs/DLD_DTCLab.md,53,DNA-gated routing entry count,3,count,routing_tag_map.yaml,INTERNAL_PARAMETER,TD0004,
 TD0281,C0304,docs/DLD_DTCLab.md,63,,,,,NON_DOMAIN,,
@@ -286,7 +286,7 @@ TD0284,C0307,docs/DLD_DTCLab.md,70,,,,,NON_DOMAIN,,
 TD0285,C0308,docs/DLD_DTCLab.md,75,,,,,NON_DOMAIN,,
 TD0286,C0309,docs/DLD_DTCLab.md,79,,,,,NON_DOMAIN,,
 TD0287,C0310,docs/DLD_DTCLab.md,84,,,,,NON_DOMAIN,,
-TD0288,C0312,docs/DLD_DTCLab.md,94,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0288,C0312,docs/DLD_DTCLab.md,94,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0289,C0313,docs/DLD_DTCLab.md,95,,,,,NON_DOMAIN,,
 TD0290,C0314,docs/DLD_DTCLab.md,97,,,,,NON_DOMAIN,,
 TD0291,C0315,docs/DLD_DTCLab.md,104,,,,,NON_DOMAIN,,
@@ -499,7 +499,7 @@ TD0497,C0553,docs/ADR_DTCLab.md,201,SAI cold-start catalyst light-off temp,~260,
 TD0498,C0553,docs/ADR_DTCLab.md,201,operating-read coolant floor,≥ 75,°C,4DLab operating-read floor,DIAGNOSTIC_THRESHOLD,TW0070,
 TD0499,C0554,docs/ADR_DTCLab.md,202,,,,,NON_DOMAIN,,
 TD0500,C0555,docs/ADR_DTCLab.md,204,,,,,NON_DOMAIN,,
-TD0501,C0556,docs/ADR_DTCLab.md,205,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0501,C0556,docs/ADR_DTCLab.md,205,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0502,C0557,docs/ADR_DTCLab.md,206,DtcEmissionsView field count,2,count,DtcEmissionsView schema,INTERNAL_PARAMETER,TD0279,
 TD0503,C0557,docs/ADR_DTCLab.md,206,DNA-gated routing entry count,3,count,routing_tag_map.yaml,INTERNAL_PARAMETER,TD0004,
 TD0504,C0559,docs/ADR_DTCLab.md,210,,,,,NON_DOMAIN,,
@@ -541,8 +541,8 @@ TD0539,C0607,docs/DTC_VOCABULARY.md,91,,,,,NON_DOMAIN,,
 TD0540,C0608,docs/DTC_VOCABULARY.md,92,,,,,NON_DOMAIN,,
 TD0541,C0609,docs/DTC_VOCABULARY.md,93,,,,,NON_DOMAIN,,
 TD0542,C0610,docs/DTC_VOCABULARY.md,95,,,,,NON_DOMAIN,,
-TD0543,C0611,docs/DTC_VOCABULARY.md,99,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
-TD0544,C0612,docs/DTC_VOCABULARY.md,101,DTCRoutingTag enum size,17,count,routing tag vocabulary drift guard,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0543,C0611,docs/DTC_VOCABULARY.md,99,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
+TD0544,C0612,docs/DTC_VOCABULARY.md,101,DTCRoutingTag enum size,17,count,routing tag vocabulary drift guard,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0545,C0614,docs/DTC_VOCABULARY.md,112,,,,,NON_DOMAIN,,
 TD0546,C0615,docs/DTC_VOCABULARY.md,113,,,,,NON_DOMAIN,,
 TD0547,C0616,docs/DTC_VOCABULARY.md,114,,,,,NON_DOMAIN,,
@@ -559,7 +559,7 @@ TD0557,C0626,docs/DTC_VOCABULARY.md,126,,,,,NON_DOMAIN,,
 TD0558,C0627,docs/DTC_VOCABULARY.md,127,,,,,NON_DOMAIN,,
 TD0559,C0628,docs/DTC_VOCABULARY.md,128,,,,,NON_DOMAIN,,
 TD0560,C0629,docs/DTC_VOCABULARY.md,129,,,,,NON_DOMAIN,,
-TD0561,C0630,docs/DTC_VOCABULARY.md,132,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0561,C0630,docs/DTC_VOCABULARY.md,132,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0562,C0630,docs/DTC_VOCABULARY.md,132,DTCRoutingTag enum size (legacy COMLab),16,count,older COMLab vocab,INTERNAL_PARAMETER,,
 TD0563,C0630,docs/DTC_VOCABULARY.md,132,DTCRoutingTag enum size (forbidden v6),4,count,forbidden v6 shape,INTERNAL_PARAMETER,,
 TD0564,C0631,docs/DTC_VOCABULARY.md,134,lambda POA oil-burn signature,≈ 1.00,-,POA_HISTORY,DIAGNOSTIC_THRESHOLD,TW0434,
@@ -568,10 +568,10 @@ TD0566,C0640,docs/DTC_VOCABULARY.md,147,,,,,NON_DOMAIN,,
 TD0567,C0648,docs/DTC_VOCABULARY.md,156,,,,,NON_DOMAIN,,
 TD0568,C0649,docs/DTC_VOCABULARY.md,157,,,,,NON_DOMAIN,,
 TD0569,C0654,docs/DTC_VOCABULARY.md,167,,,,,NON_DOMAIN,,
-TD0570,C0655,docs/DTC_VOCABULARY.md,169,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,differs from TW0051 (18)
+TD0570,C0655,docs/DTC_VOCABULARY.md,169,DTCRoutingTag enum size,17,count,routing tag vocabulary,INTERNAL_PARAMETER,TD0003,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 TD0571,C0656,docs/DTC_VOCABULARY.md,173,DTCSeverityClass enum size,4,count,DTCSeverityClass,INTERNAL_PARAMETER,,
 TD0572,C0657,docs/DTC_VOCABULARY.md,175,,,,,NON_DOMAIN,,
-TD0573,C0658,docs/DTC_VOCABULARY.md,180,DTC confirmation threshold,2,consecutive drive cycles,Class B emission-relevant MIL,INTERNAL_PARAMETER,,differs from TW0020 (3)
+TD0573,C0658,docs/DTC_VOCABULARY.md,180,DTC confirmation threshold,2,consecutive drive cycles,Class B emission-relevant MIL,INTERNAL_PARAMETER,,"differs from TW0020 (3); RESOLVED: TW0020 now 2 (T-AUD-162), agrees"
 TD0574,C0659,docs/DTC_VOCABULARY.md,187,,,,,NON_DOMAIN,,
 TD0575,C0660,docs/DTC_VOCABULARY.md,188,,,,,NON_DOMAIN,,
 TD0576,C0661,docs/DTC_VOCABULARY.md,189,,,,,NON_DOMAIN,,

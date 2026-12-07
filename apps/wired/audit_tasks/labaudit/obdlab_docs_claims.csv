@@ -15,14 +15,14 @@ OD0013,C0013,docs/PRD_OBDLab.md,45,payload fields added in v2,10,count,v2 rework
 OD0014,C0013,docs/PRD_OBDLab.md,45,OBDLivePayload field count,21,count,v1 payload,INTERNAL_PARAMETER,,
 OD0015,C0013,docs/PRD_OBDLab.md,45,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
 OD0016,C0013,docs/PRD_OBDLab.md,45,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22)
-OD0017,C0013,docs/PRD_OBDLab.md,45,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,,differs from CW0084 (7)
+OD0017,C0013,docs/PRD_OBDLab.md,45,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0018,C0014,docs/PRD_OBDLab.md,47,VE routing branch count,3,count,air_metering_strategy routing,INTERNAL_PARAMETER,,
 OD0019,C0015,docs/PRD_OBDLab.md,51,,,,,NON_DOMAIN,,
 OD0020,C0016,docs/PRD_OBDLab.md,59,pipeline latency,< 50,ms,"warm idle, HIGH-confidence DNA, reference hardware",INTERNAL_PARAMETER,,
 OD0021,C0017,docs/PRD_OBDLab.md,60,,,,,NON_DOMAIN,,
 OD0022,C0018,docs/PRD_OBDLab.md,61,,,,,NON_DOMAIN,,
 OD0023,C0019,docs/PRD_OBDLab.md,62,physical_sensor_bounds field count,12,count,drift guard,INTERNAL_PARAMETER,,
-OD0024,C0020,docs/PRD_OBDLab.md,63,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,differs from CW0084 (7)
+OD0024,C0020,docs/PRD_OBDLab.md,63,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0025,C0021,docs/PRD_OBDLab.md,64,,,,,NON_DOMAIN,,
 OD0026,C0022,docs/PRD_OBDLab.md,68,,,,,NON_DOMAIN,,
 OD0027,C0023,docs/PRD_OBDLab.md,70,,,,,NON_DOMAIN,,
@@ -41,7 +41,7 @@ OD0039,C0035,docs/PRD_OBDLab.md,92,VE routing branch count,3,count,air_metering_
 OD0040,C0036,docs/PRD_OBDLab.md,93,O2 normalisation branch count,3,count,O2 normaliser,INTERNAL_PARAMETER,,
 OD0041,C0036,docs/PRD_OBDLab.md,93,narrowband voltage-to-lambda zone count,3,count,narrowband O2 normalisation,INTERNAL_PARAMETER,,
 OD0042,C0036,docs/PRD_OBDLab.md,93,normalized_obd_lambda valid range,"[0.7, 1.3]",-,OBDLivePayload range,INTERNAL_PARAMETER,CW0081,
-OD0043,C0037,docs/PRD_OBDLab.md,94,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,differs from CW0084 (7)
+OD0043,C0037,docs/PRD_OBDLab.md,94,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0044,C0038,docs/PRD_OBDLab.md,95,,,,,NON_DOMAIN,,
 OD0045,C0039,docs/PRD_OBDLab.md,96,,,,,NON_DOMAIN,,
 OD0046,C0040,docs/PRD_OBDLab.md,97,trim analytics gate condition count,8,count,priority gate,INTERNAL_PARAMETER,,
@@ -115,14 +115,14 @@ OD0113,C0107,docs/PRD_OBDLab.md,196,specific gas constant of dry air,0.287,kJ/(k
 OD0114,C0108,docs/PRD_OBDLab.md,197,4-stroke theoretical airflow factor,120.0,-,MAF linearity CONSTANT_120,PHYSICAL_CONSTANT,RK0004,
 OD0115,C0109,docs/PRD_OBDLab.md,203,physical_sensor_bounds field count,12,count,drift guard,INTERNAL_PARAMETER,OD0023,
 OD0116,C0110,docs/PRD_OBDLab.md,205,O2NormalizationMode member count,4th,count,O2_CHANNEL_FAULT as 4th member,INTERNAL_PARAMETER,,
-OD0117,C0111,docs/PRD_OBDLab.md,206,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,differs from CW0084 (7)
+OD0117,C0111,docs/PRD_OBDLab.md,206,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0118,C0112,docs/PRD_OBDLab.md,207,trim delta default,0.0,%,"cold engine, analytics frozen",INTERNAL_PARAMETER,,
 OD0119,C0113,docs/PRD_OBDLab.md,208,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,differs from OW0019 (−100.0–+99.22)
 OD0120,C0114,docs/PRD_OBDLab.md,209,,,,,NON_DOMAIN,,
 OD0121,C0115,docs/PRD_OBDLab.md,213,,,,,NON_DOMAIN,,
 OD0122,C0117,docs/PRD_OBDLab.md,217,OBDLivePayload field count,21,count,v1 payload,INTERNAL_PARAMETER,OD0014,
 OD0123,C0117,docs/PRD_OBDLab.md,217,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
-OD0124,C0117,docs/PRD_OBDLab.md,217,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,differs from CW0084 (7)
+OD0124,C0117,docs/PRD_OBDLab.md,217,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0125,C0118,docs/PRD_OBDLab.md,219,,,,,NON_DOMAIN,,
 OD0126,C0119,docs/PRD_OBDLab.md,221,ve_pct degraded-mode value,0.0,%,"dna_view=None, VEValidity.UNKNOWN",INTERNAL_PARAMETER,,
 OD0127,C0120,docs/PRD_OBDLab.md,222,,,,,NON_DOMAIN,,
@@ -199,7 +199,7 @@ OD0197,C0194,docs/HLD_OBDLab.md,171,,,,,NON_DOMAIN,,
 OD0198,C0195,docs/HLD_OBDLab.md,172,wideband offset-candidate lambda deviation,> 0.05,-,"warm, closed-loop, not WOT, not DFCO",DIAGNOSTIC_THRESHOLD,RK0023,
 OD0199,C0195,docs/HLD_OBDLab.md,172,stoichiometric lambda reference,1.0,-,wideband offset reference,PHYSICAL_CONSTANT,W0079,
 OD0200,C0196,docs/HLD_OBDLab.md,173,,,,,NON_DOMAIN,,
-OD0201,C0197,docs/HLD_OBDLab.md,176,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,differs from CW0084 (7)
+OD0201,C0197,docs/HLD_OBDLab.md,176,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0202,C0198,docs/HLD_OBDLab.md,178,,,,,NON_DOMAIN,,
 OD0203,C0199,docs/HLD_OBDLab.md,182,,,,,NON_DOMAIN,,
 OD0204,C0200,docs/HLD_OBDLab.md,186,trim analytics gate condition count,8,count,priority gate,INTERNAL_PARAMETER,OD0046,
@@ -402,7 +402,7 @@ OD0400,C0406,docs/DLD_OBDLab.md,96,,,,,NON_DOMAIN,,
 OD0401,C0407,docs/DLD_OBDLab.md,100,,,,,NON_DOMAIN,,
 OD0402,C0409,docs/DLD_OBDLab.md,103,,,,,NON_DOMAIN,,
 OD0403,C0410,docs/DLD_OBDLab.md,104,O2FailureMode value count,7,count,v1.0 taxonomy,INTERNAL_PARAMETER,,
-OD0404,C0410,docs/DLD_OBDLab.md,104,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,differs from CW0084 (7)
+OD0404,C0410,docs/DLD_OBDLab.md,104,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0405,C0411,docs/DLD_OBDLab.md,106,,,,,NON_DOMAIN,,
 OD0406,C0414,docs/DLD_OBDLab.md,118,ObdLabDnaView enum count,4,count,DLD §3 DNA view enums,INTERNAL_PARAMETER,,
 OD0407,C0416,docs/DLD_OBDLab.md,123,,,,,NON_DOMAIN,,
@@ -663,7 +663,7 @@ OD0661,C0713,docs/OBD_VOCABULARY.md,56,two-speed idle warm-up hold,10,s,"two-spe
 OD0662,C0713,docs/OBD_VOCABULARY.md,56,two-speed idle measurement window,20,s,"two-speed idle test, 2500 rpm",LEGAL_LIMIT,,
 OD0663,C0714,docs/OBD_VOCABULARY.md,57,,,,,NON_DOMAIN,,
 OD0664,C0715,docs/OBD_VOCABULARY.md,60,second measurement point (high-idle reading speed),2500,rpm,cases_petrol_master_v5 gas readings,INTERNAL_PARAMETER,OD0657,
-OD0665,C0717,docs/OBD_VOCABULARY.md,66,stress_idle_rpm_target accepted range,2800 – 5000,rpm,"STRESS_IDLE, VIN-dependent",INTERNAL_PARAMETER,,differs from OW0060 (3000–4500); RESOLVED doc edit: values outside are not used (was 3500 – 4500)
+OD0665,C0717,docs/OBD_VOCABULARY.md,66,stress_idle_rpm_target accepted range,2800 – 5000,rpm,"STRESS_IDLE, VIN-dependent",INTERNAL_PARAMETER,,"differs from OW0060 (3000–4500); RESOLVED doc edit: values outside are not used (was 3500 – 4500); OW0060 is now ± 10 % of the VIN target (T-AUD-223): a tolerance, not a band; comparison void"
 OD0666,C0718,docs/OBD_VOCABULARY.md,68,stress-idle stable hold time,15 s minimum,s,STRESS_IDLE measurement,RULE_OF_THUMB,,
 OD0667,C0719,docs/OBD_VOCABULARY.md,70,second measurement point (high-idle reading speed),2500,rpm,"regulatory point, faults invisible",INTERNAL_PARAMETER,OD0657,
 OD0668,C0720,docs/OBD_VOCABULARY.md,72,"sustainable rpm ceiling, Euro 1 carburetted 1.0L",below 4500,rpm,"stress idle, legacy engine",RULE_OF_THUMB,,

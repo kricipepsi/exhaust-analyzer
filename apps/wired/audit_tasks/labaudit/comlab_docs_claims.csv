@@ -219,8 +219,8 @@ CD0220,C0431,docs/COMLab_LLD.md,79,KG per-family JSON file count,13,count,comlab
 CD0221,C0432,docs/COMLab_LLD.md,81,differential siblings cap,5,count,per verdict,INTERNAL_PARAMETER,CD0004,
 CD0222,C0440,docs/COMLab_LLD.md,105,ve_pct upper bound,100.0,%,HLD §3,INTERNAL_PARAMETER,CW0082,
 CD0223,C0440,docs/COMLab_LLD.md,105,ve_pct range,0.0–200.0,%,OBDLiveDataPayload input validation,INTERNAL_PARAMETER,,differs from CW0082 (0–100)
-CD0224,C0441,docs/COMLab_LLD.md,106,DTCRoutingTag enum size,19,count,HLD §3,INTERNAL_PARAMETER,,differs from TW0051 (18)
-CD0225,C0441,docs/COMLab_LLD.md,106,DTCRoutingTag enum size,17,count,schemas/vocabulary.py,INTERNAL_PARAMETER,,differs from TW0051 (18)
+CD0224,C0441,docs/COMLab_LLD.md,106,DTCRoutingTag enum size,19,count,HLD §3,INTERNAL_PARAMETER,,differs from TW0051 (18); TW0051 now 17 (T-AUD-162); still differs
+CD0225,C0441,docs/COMLab_LLD.md,106,DTCRoutingTag enum size,17,count,schemas/vocabulary.py,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 CD0226,C0442,docs/COMLab_LLD.md,107,ABSTAIN_FLOOR,0.80,-,winner score floor,INTERNAL_PARAMETER,CW0378,
 CD0232,C0461,docs/COMLab_LLD.md,118,,,,,NON_DOMAIN,,
 CD0233,C0476,docs/COMLab_LLD.md,166,,,,,NON_DOMAIN,,
@@ -672,8 +672,8 @@ CD0710,C1203,docs/Vocabulary/DTC_VOCABULARY.md,74,,,,,NON_DOMAIN,,
 CD0711,C1204,docs/Vocabulary/DTC_VOCABULARY.md,75,,,,,NON_DOMAIN,,
 CD0712,C1205,docs/Vocabulary/DTC_VOCABULARY.md,76,,,,,NON_DOMAIN,,
 CD0713,C1206,docs/Vocabulary/DTC_VOCABULARY.md,78,,,,,NON_DOMAIN,,
-CD0714,C1207,docs/Vocabulary/DTC_VOCABULARY.md,82,DTCRoutingTag enum size,17,count,DTCRoutingTag,INTERNAL_PARAMETER,,differs from TW0051 (18)
-CD0715,C1208,docs/Vocabulary/DTC_VOCABULARY.md,84,DTCRoutingTag enum size,17,count,DTCRoutingTag drift guard block,INTERNAL_PARAMETER,,differs from TW0051 (18)
+CD0714,C1207,docs/Vocabulary/DTC_VOCABULARY.md,82,DTCRoutingTag enum size,17,count,DTCRoutingTag,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
+CD0715,C1208,docs/Vocabulary/DTC_VOCABULARY.md,84,DTCRoutingTag enum size,17,count,DTCRoutingTag drift guard block,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 CD0716,C1210,docs/Vocabulary/DTC_VOCABULARY.md,95,,,,,NON_DOMAIN,,
 CD0717,C1211,docs/Vocabulary/DTC_VOCABULARY.md,96,,,,,NON_DOMAIN,,
 CD0718,C1212,docs/Vocabulary/DTC_VOCABULARY.md,97,,,,,NON_DOMAIN,,
@@ -690,7 +690,7 @@ CD0728,C1222,docs/Vocabulary/DTC_VOCABULARY.md,109,,,,,NON_DOMAIN,,
 CD0729,C1223,docs/Vocabulary/DTC_VOCABULARY.md,110,,,,,NON_DOMAIN,,
 CD0730,C1224,docs/Vocabulary/DTC_VOCABULARY.md,111,,,,,NON_DOMAIN,,
 CD0731,C1225,docs/Vocabulary/DTC_VOCABULARY.md,112,,,,,NON_DOMAIN,,
-CD0732,C1226,docs/Vocabulary/DTC_VOCABULARY.md,115,DTCRoutingTag enum size,17,count,DTCRoutingTag,INTERNAL_PARAMETER,,differs from TW0051 (18)
+CD0732,C1226,docs/Vocabulary/DTC_VOCABULARY.md,115,DTCRoutingTag enum size,17,count,DTCRoutingTag,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 CD0733,C1226,docs/Vocabulary/DTC_VOCABULARY.md,115,DTCRoutingTag enum size (legacy COMLab),16,count,older COMLab vocab,INTERNAL_PARAMETER,,
 CD0734,C1226,docs/Vocabulary/DTC_VOCABULARY.md,115,DTCRoutingTag enum size (forbidden v6),4,count,forbidden v6 shape,INTERNAL_PARAMETER,,
 CD0735,C1227,docs/Vocabulary/DTC_VOCABULARY.md,117,lambda POA oil-burn signature,≈ 1.00,-,POA_HISTORY,DIAGNOSTIC_THRESHOLD,TW0434,
@@ -699,10 +699,10 @@ CD0737,C1236,docs/Vocabulary/DTC_VOCABULARY.md,130,,,,,NON_DOMAIN,,
 CD0738,C1244,docs/Vocabulary/DTC_VOCABULARY.md,139,,,,,NON_DOMAIN,,
 CD0739,C1245,docs/Vocabulary/DTC_VOCABULARY.md,140,,,,,NON_DOMAIN,,
 CD0740,C1250,docs/Vocabulary/DTC_VOCABULARY.md,150,,,,,NON_DOMAIN,,
-CD0741,C1251,docs/Vocabulary/DTC_VOCABULARY.md,152,DTCRoutingTag enum size,17,count,DTCRoutingTag,INTERNAL_PARAMETER,,differs from TW0051 (18)
+CD0741,C1251,docs/Vocabulary/DTC_VOCABULARY.md,152,DTCRoutingTag enum size,17,count,DTCRoutingTag,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 CD0742,C1252,docs/Vocabulary/DTC_VOCABULARY.md,156,DTCSeverityClass enum size,4,count,DTCSeverityClass,INTERNAL_PARAMETER,,
 CD0743,C1253,docs/Vocabulary/DTC_VOCABULARY.md,158,,,,,NON_DOMAIN,,
-CD0744,C1254,docs/Vocabulary/DTC_VOCABULARY.md,163,DTC confirmation threshold,2,consecutive drive cycles,Class B emission-relevant MIL,INTERNAL_PARAMETER,,differs from TW0020 (3)
+CD0744,C1254,docs/Vocabulary/DTC_VOCABULARY.md,163,DTC confirmation threshold,2,consecutive drive cycles,Class B emission-relevant MIL,INTERNAL_PARAMETER,,"differs from TW0020 (3); RESOLVED: TW0020 now 2 (T-AUD-162), agrees"
 CD0745,C1255,docs/Vocabulary/DTC_VOCABULARY.md,170,,,,,NON_DOMAIN,,
 CD0746,C1256,docs/Vocabulary/DTC_VOCABULARY.md,171,,,,,NON_DOMAIN,,
 CD0747,C1257,docs/Vocabulary/DTC_VOCABULARY.md,172,,,,,NON_DOMAIN,,
@@ -863,7 +863,7 @@ CD0901,C1427,docs/Vocabulary/DTC_VOCABULARY.md,616,,,,,NON_DOMAIN,,
 CD0902,C1428,docs/Vocabulary/DTC_VOCABULARY.md,617,,,,,NON_DOMAIN,,
 CD0903,C1429,docs/Vocabulary/OBD_VOCABULARY.md,3,,,,,NON_DOMAIN,,
 CD0904,C1431,docs/Vocabulary/OBD_VOCABULARY.md,6,ChemicalSignature enum size,34,count,§17 synced,INTERNAL_PARAMETER,W0006,
-CD0905,C1432,docs/Vocabulary/OBD_VOCABULARY.md,7,O2FailureMode enum size,4,count,§12.4 reconciled,INTERNAL_PARAMETER,,differs from CW0084 (7)
+CD0905,C1432,docs/Vocabulary/OBD_VOCABULARY.md,7,O2FailureMode enum size,4,count,§12.4 reconciled,INTERNAL_PARAMETER,,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 CD0906,C1433,docs/Vocabulary/OBD_VOCABULARY.md,9,operating envelope model years,1990-2020,year,"petrol, Euro 1–6/7",INTERNAL_PARAMETER,,differs from W0001 (1990–2010)
 CD0907,C1435,docs/Vocabulary/OBD_VOCABULARY.md,19,,,,,NON_DOMAIN,,
 CD0908,C1436,docs/Vocabulary/OBD_VOCABULARY.md,20,,,,,NON_DOMAIN,,
@@ -1185,7 +1185,7 @@ CD1223,C1786,docs/Vocabulary/SEMANTIC_CONTRACT.md,201,example total_trim_correct
 CD1224,C1786,docs/Vocabulary/SEMANTIC_CONTRACT.md,201,total_trim_correction_delta envelope,−200..+198.44,%,OBDLivePayload,INTERNAL_PARAMETER,,differs from CW0079 (−200…+200); RESOLVED doc edit (J1979 range) (was −254..+254)
 CD1225,C1787,docs/Vocabulary/SEMANTIC_CONTRACT.md,202,example normalized_obd_lambda,0.85,-,illustrative OBDLivePayload,INTERNAL_PARAMETER,OW0054,
 CD1226,C1788,docs/Vocabulary/SEMANTIC_CONTRACT.md,203,example ve_pct,72.5,%,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
-CD1227,C1789,docs/Vocabulary/SEMANTIC_CONTRACT.md,207,O2FailureMode enum size,4,count,v1 contract,INTERNAL_PARAMETER,,differs from CW0084 (7)
+CD1227,C1789,docs/Vocabulary/SEMANTIC_CONTRACT.md,207,O2FailureMode enum size,4,count,v1 contract,INTERNAL_PARAMETER,,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 CD1228,C1792,docs/Vocabulary/SEMANTIC_CONTRACT.md,212,,,,,NON_DOMAIN,,
 CD1229,C1793,docs/Vocabulary/SEMANTIC_CONTRACT.md,222,,,,,NON_DOMAIN,,
 CD1230,C1795,docs/Vocabulary/SEMANTIC_CONTRACT.md,226,,,,,NON_DOMAIN,,
@@ -1235,7 +1235,7 @@ CD1273,C1867,docs/Vocabulary/SEMANTIC_CONTRACT.md,486,,,,,NON_DOMAIN,,
 CD1274,C1868,docs/Vocabulary/SEMANTIC_CONTRACT.md,488,,,,,NON_DOMAIN,,
 CD1275,C1870,docs/Vocabulary/SEMANTIC_CONTRACT.md,504,,,,,NON_DOMAIN,,
 CD1276,C1874,docs/Vocabulary/SEMANTIC_CONTRACT.md,526,ChemicalSignature enum size,34,count,v2.1 contract,INTERNAL_PARAMETER,W0006,
-CD1277,C1875,docs/Vocabulary/SEMANTIC_CONTRACT.md,527,DTCRoutingTag enum size,17,count,DTC_VOCABULARY §4,INTERNAL_PARAMETER,,differs from TW0051 (18)
+CD1277,C1875,docs/Vocabulary/SEMANTIC_CONTRACT.md,527,DTCRoutingTag enum size,17,count,DTC_VOCABULARY §4,INTERNAL_PARAMETER,,"differs from TW0051 (18); RESOLVED: TW0051 now 17 (T-AUD-162), agrees"
 CD1278,C1879,docs/Vocabulary/SEMANTIC_CONTRACT.md,545,,,,,NON_DOMAIN,,
 CD1279,C1888,docs/Vocabulary/SEMANTIC_CONTRACT.md,606,,,,,NON_DOMAIN,,
 CD1280,C1889,docs/Vocabulary/SEMANTIC_CONTRACT.md,607,,,,,NON_DOMAIN,,
@@ -1256,7 +1256,7 @@ CD1294,C1903,docs/Vocabulary/SEMANTIC_CONTRACT.md,630,warmed threshold trim anal
 CD1295,C1903,docs/Vocabulary/SEMANTIC_CONTRACT.md,630,warmed threshold COMLab,75,°C,OPEN_LEVERS F3,DIAGNOSTIC_THRESHOLD,CW0185,
 CD1296,C1904,docs/Vocabulary/SEMANTIC_CONTRACT.md,631,registry consolidation earned gain,+4,count,OPEN_LEVERS F1,INTERNAL_PARAMETER,CW0240,
 CD1297,C1904,docs/Vocabulary/SEMANTIC_CONTRACT.md,631,post-F1 corpus accuracy,52.7,%,OPEN_LEVERS F1,INTERNAL_PARAMETER,CW0241,
-CD1298,C1905,docs/Vocabulary/SEMANTIC_CONTRACT.md,632,O2FailureMode enum size,4,count,v1 contract,INTERNAL_PARAMETER,,differs from CW0084 (7)
+CD1298,C1905,docs/Vocabulary/SEMANTIC_CONTRACT.md,632,O2FailureMode enum size,4,count,v1 contract,INTERNAL_PARAMETER,,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 CD1299,C1906,docs/Vocabulary/SEMANTIC_CONTRACT.md,633,,,,,NON_DOMAIN,,
 CD1300,C1907,docs/Vocabulary/SEMANTIC_CONTRACT.md,634,fusion evidence consumer count,13,count,T-COMV2-* consumers,INTERNAL_PARAMETER,CW0024,
 CD1301,C1908,docs/Vocabulary/SEMANTIC_CONTRACT.md,635,,,,,NON_DOMAIN,,
