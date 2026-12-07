@@ -1,6 +1,6 @@
 """T-AUD-22: check claims_<group>.csv against candidates_<group>.csv and the source files (Cowork tool).
 
-python -I check_code_claims.py --group gaslab|comlab|rest [--files GLOB ...]
+python -I check_code_claims.py --group gaslab|comlab|rest|vinlab [--files GLOB ...]
 --files limits the coverage check to candidates whose file matches a glob (one inventory slice); every claim row is
 still checked. With no --files the whole group must be covered.
 Exit 0 and a last line "CLAIMS OK ..." when every check passes; exit 1 and one "ERROR" line per defect otherwise.
@@ -25,7 +25,7 @@ CLASSES = {"LEGAL_LIMIT", "PHYSICAL_CONSTANT", "ANALYSER_SPEC", "TYPICAL_RANGE",
            "RULE_OF_THUMB", "INTERNAL_PARAMETER", "NON_DOMAIN"}
 FIELDS = ["claim_id", "cand_id", "file", "line", "quantity", "value", "unit", "condition", "class", "citation",
           "same_as", "suspect"]
-PREFIX = {"gaslab": "GK", "comlab": "CK", "rest": "RK"}
+PREFIX = {"gaslab": "GK", "comlab": "CK", "rest": "RK", "vinlab": "VK"}
 NUM_RE = re.compile(r"\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 # Files whose candidates need no claim row, with the reason (Cowork ruling, T-AUD-22h). A claim row on one is an error.
 OUT_OF_SCOPE = {
