@@ -490,7 +490,7 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
         # WORN_ENGINE: escape FLAT_CAMSHAFT + WORN_VALVE_SEALS (hc > 250).
         # hc=260 is above both.  wiki: GAS_WIKI §7.16
         "WORN_ENGINE": GasReading(
-            hc=260, co=0.3, co2=14.0, o2=0.2, nox=75,
+            hc=260, co=0.15, co2=14.0, o2=0.3, nox=75,
         ),
         # CAM_TIMING_RETARDED_MAF: escape masking rule (nox >= 50) and collision
         # rule (WVT priority 82 fires first).  wiki: GAS_WIKI §8.6

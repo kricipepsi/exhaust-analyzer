@@ -383,7 +383,7 @@ def test_mild_valve_seals_keep_verdict_when_2500_confirms(ontology: dict) -> Non
         (101, 0.20, 14.43, 0.06, 78),  # lowest idle HC that reaches the route (seeded scan, T-GASA-3)
         (250, 0.30, 14.00, 0.40, 50),  # wiki: GAS_WIKI §7.21 — v1 idle row top edge
         # Idle-only verdict is WORN_ENGINE; HC cleans up at 2500, so it is not a flat worn engine.
-        (258, 0.13, 14.87, 0.25, 9),  # wiki: GASWIKI-06A §6A.1 — routing precedence: sharp drop => valve seals
+        (258, 0.13, 14.4, 0.26, 9),  # wiki: GASWIKI-06A §6A.1 — routing precedence: sharp drop => valve seals
     ],
 )
 def test_valve_seal_route_band_edges_with_2500_cleanup(
