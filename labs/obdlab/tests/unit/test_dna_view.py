@@ -94,6 +94,7 @@ def test_dna_enum_values_in_wiki(anchor):
 def test_obd_lab_dna_view_fields():
     expected = {
         "engine_displacement_liters", "rated_rpm",
+        "idle_rpm_low", "idle_rpm_high",
         "stress_idle_rpm_target", "air_metering_strategy", "upstream_o2_type",
         "induction_type", "confidence",
     }

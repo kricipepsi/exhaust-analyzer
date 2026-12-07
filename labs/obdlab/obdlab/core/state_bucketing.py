@@ -22,6 +22,7 @@ _RULES_PATH = (
 
 _RULES = None
 _BUCKETING = None
+_DNA_FIELDS = ("stress_idle_rpm_target", "idle_rpm_low", "idle_rpm_high")
 
 
 def _load_rules() -> None:
@@ -41,15 +42,16 @@ def compute_bucket(
 
     Priority-ordered evaluation per §8.2:
       1. COLD_OPEN_LOOP_INVALID — ECT < 75 °C (priority 1)
-      2. STABILIZED_IDLE — RPM 650–900, load < 30%
-      3. REGULATORY_HIGH_IDLE — RPM 2200–2800, load 15–40%  (§8.1)
+      2. STABILIZED_IDLE — RPM ≈ idle_rpm_low ±10% (default 650–900), load < 30%
+      3. REGULATORY_HIGH_IDLE — RPM ≈ idle_rpm_high ±10% (default 2500–3000) and ≥ 2000, load 15–40%  (§8.1)
       4. STRESS_IDLE — RPM ≈ stress_idle_rpm_target ±10%, load 10–60%
       Default: STABILIZED_IDLE (fallback when no rule matches)
 
     Args:
         sanitized_pids: dict with engine_rpm, coolant_temp_c,
             calculated_engine_load_pct.
-        dna_view: typed DNA view (provides stress_idle_rpm_target).
+        dna_view: typed DNA view (provides idle_rpm_low, idle_rpm_high,
+            stress_idle_rpm_target).
 
     Returns:
         RpmStateBucket matching the first satisfied rule.
@@ -102,14 +104,13 @@ def _condition_matches(
     raw_value = cond["value"]
 
     # Resolve the value — may be a literal or a DNA-view field reference
-    if isinstance(raw_value, str) and raw_value in (
-        "stress_idle_rpm_target",
-    ):
-        if dna_view is None:
-            return False
-        value = getattr(dna_view, raw_value, None)
+    if isinstance(raw_value, str) and raw_value in _DNA_FIELDS:
+        value = getattr(dna_view, raw_value, None) if dna_view is not None else None
         if value is None:
-            return False
+            if "fallback" not in cond:
+                return False
+            operator = "BETWEEN"
+            value = cond["fallback"]
     else:
         value = raw_value
 
@@ -128,6 +129,9 @@ def _condition_matches(
         tolerance_pct = cond.get("tolerance_pct", 10)
         margin = value * (tolerance_pct / 100.0)
         return actual is not None and (value - margin) <= actual <= (value + margin)
+
+    if operator == "AT_LEAST":
+        return actual is not None and actual >= value
 
     logger.warning("unknown_bucketing_operator: %s", operator)
     return False

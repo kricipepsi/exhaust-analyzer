@@ -12,8 +12,10 @@ state_bucketing_rules:
   - bucket_id: "STABILIZED_IDLE"
     conditions:
       - node: "engine_rpm"
-        operator: "BETWEEN"
-        value: [650, 900]
+        operator: "APPROXIMATELY"
+        value: "idle_rpm_low"
+        tolerance_pct: 10
+        fallback: [650, 900]
       - node: "calculated_engine_load_pct"
         operator: "LESS_THAN"
         value: 30.0
@@ -21,12 +23,18 @@ state_bucketing_rules:
   - bucket_id: "REGULATORY_HIGH_IDLE"
     conditions:
       - node: "engine_rpm"
-        operator: "BETWEEN"
-        value: [2200, 2800]
+        operator: "APPROXIMATELY"
+        value: "idle_rpm_high"
+        tolerance_pct: 10
+        fallback: [2500, 3000]
+      - node: "engine_rpm"
+        operator: "AT_LEAST"
+        value: 2000
       - node: "calculated_engine_load_pct"
         operator: "BETWEEN"
         value: [15.0, 40.0]
     source_wiki: "OBDLab_KG_Wiki.md §8.1"
+    source: "IDLE_RPM_SOLUTION.md decision 2 (EU 2000 floor; default 2500-3000)"
 
   - bucket_id: "STRESS_IDLE"
     conditions:

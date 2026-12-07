@@ -195,3 +195,14 @@ def test_turbocharged_projects_unchanged() -> None:
     view = composition._build_obd_dna_view(vin_dna)
 
     assert view.induction_type == ObdInductionType.TURBOCHARGED
+
+
+def test_obd_dna_view_carries_idle_speeds() -> None:
+    vin_dna = _minimal_vin_dna()
+    vin_dna["idle_rpm_low"] = 700
+    vin_dna["idle_rpm_high"] = 2500
+
+    view = composition._build_obd_dna_view(vin_dna)
+
+    assert view.idle_rpm_low == 700
+    assert view.idle_rpm_high == 2500
