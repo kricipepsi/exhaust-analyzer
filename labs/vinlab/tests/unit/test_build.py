@@ -70,7 +70,7 @@ class TestVrefDb:
         assert row["o2_type"] == "NB"
         confidence_fields = (
             "target_lambda_v112",
-            "target_rpm_u2",
+            "idle_rpm_high",
             "idle_rpm_low",
             "co_low_idle",
             "co_high_idle",

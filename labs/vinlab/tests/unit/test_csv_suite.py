@@ -105,7 +105,7 @@ def test_csv_engine_extraction(decoder, csv_cases):
 # Fields checked and their vref.db column names:
 COC_DB_COLUMNS: list[tuple[str, str, type]] = [
     ("target_lambda_v112",  "target_lambda_v112",  float),
-    ("target_rpm_u2",       "target_rpm_u2",       int),
+    ("idle_rpm_high",       "idle_rpm_high",       int),
     ("idle_rpm_low",        "idle_rpm_low",        int),
     ("co_type_approval",    "co_type_approval",    float),
     ("hc_type_approval",    "hc_type_approval",    float),

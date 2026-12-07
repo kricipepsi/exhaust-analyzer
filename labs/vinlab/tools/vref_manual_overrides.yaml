@@ -8,7 +8,7 @@
 #   2006-2015 → ERA_CAN
 #   2016-2020 → ERA_MODERN
 #
-# target_rpm_u2: high-idle test RPM per manufacturer spec (default 2500)
+# idle_rpm_high: high-idle test RPM per manufacturer spec (default 2500)
 # target_lambda_v112: expected lambda at target RPM (default 1.000)
 # o2_type: "WB" = wideband, "NB" = narrowband
 
@@ -26,7 +26,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA211_1.4_TSI
@@ -41,7 +41,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA888_2.0_TSI_Gen2
@@ -56,7 +56,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA888_2.0_TSI_Gen3
@@ -71,7 +71,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA827_1.8_20V
@@ -86,7 +86,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA827_1.8_20V_TURBO
@@ -101,7 +101,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA390_3.2_VR6
@@ -116,7 +116,7 @@ engines:
     is_v_engine: true
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA288_2.0_TDI  # petrol-only guard: this is diesel, excluded
@@ -131,7 +131,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
     fuel_type: diesel
     note: excluded from vref.db — V2 is petrol-only
@@ -149,7 +149,7 @@ engines:
     is_v_engine: true
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EA825_4.0_TFSI
@@ -164,7 +164,7 @@ engines:
     is_v_engine: true
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── SEAT / SKODA (VW Group) ──────────────────────────────────────────
@@ -180,7 +180,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── BMW ───────────────────────────────────────────────────────────────
@@ -196,7 +196,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: M54B30
@@ -211,7 +211,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: N52B30
@@ -226,7 +226,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: N54B30
@@ -241,7 +241,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: N55B30
@@ -256,7 +256,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # T-VIN-VREF-1 — BMW N55B30A, sourced as N55B30 variant A.
@@ -276,7 +276,7 @@ engines:
     has_map: true
     o2_type: WB
     rated_rpm: 5800
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
     idle_rpm_low: 700
     co_low_idle: 0.3
@@ -298,7 +298,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # T-VIN-VREF-1 — BMW B48B20B, sourced as B48 2.0 petrol variant B.
@@ -318,7 +318,7 @@ engines:
     has_map: true
     o2_type: WB
     rated_rpm: 5200
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
     idle_rpm_low: 700
     co_low_idle: 0.3
@@ -340,7 +340,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: N46B20
@@ -355,7 +355,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Mercedes-Benz ─────────────────────────────────────────────────────
@@ -371,7 +371,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: M271_E18
@@ -386,7 +386,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: M272_E35
@@ -401,7 +401,7 @@ engines:
     is_v_engine: true
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: M274_E20
@@ -416,7 +416,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Toyota ────────────────────────────────────────────────────────────
@@ -432,7 +432,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: 1ZZ-FE
@@ -447,7 +447,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: 2ZZ-GE
@@ -462,7 +462,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: 1NZ-FE
@@ -477,7 +477,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: 2AR-FE
@@ -492,7 +492,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: 8AR-FTS
@@ -507,7 +507,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Honda ─────────────────────────────────────────────────────────────
@@ -523,7 +523,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: K20A2
@@ -538,7 +538,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: K24A2
@@ -553,7 +553,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: R18A2
@@ -568,7 +568,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: L15B7
@@ -583,7 +583,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Ford ──────────────────────────────────────────────────────────────
@@ -599,7 +599,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: Duratec_2.0
@@ -614,7 +614,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EcoBoost_1.0
@@ -629,7 +629,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EcoBoost_1.6
@@ -644,7 +644,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EcoBoost_2.0
@@ -659,7 +659,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Opel / Vauxhall (GM) ─────────────────────────────────────────────
@@ -675,7 +675,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: Z18XER
@@ -690,7 +690,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: A14NET
@@ -705,7 +705,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: B14XFT
@@ -720,7 +720,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── PSA (Peugeot / Citroen) ──────────────────────────────────────────
@@ -736,7 +736,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EW10J4S
@@ -751,7 +751,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: EP6CDT
@@ -766,7 +766,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # T-VIN-FIX-2 — Citroen DS3 THP 150/156, engine 5FR (EP6DT).
@@ -786,7 +786,7 @@ engines:
     has_map: true
     o2_type: NB
     rated_rpm: 6000
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
     idle_rpm_low: 700
     co_low_idle: 0.5
@@ -808,7 +808,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Renault ───────────────────────────────────────────────────────────
@@ -824,7 +824,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: F4R_2.0_16V
@@ -839,7 +839,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: H5Ft
@@ -854,7 +854,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Fiat / Alfa Romeo ────────────────────────────────────────────────
@@ -870,7 +870,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: MultiAir_1.4
@@ -885,7 +885,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: T-Jet_1.4
@@ -900,7 +900,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Volvo ─────────────────────────────────────────────────────────────
@@ -916,7 +916,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: B4204T11
@@ -931,7 +931,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Mazda ─────────────────────────────────────────────────────────────
@@ -947,7 +947,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: SkyActiv_G_2.0
@@ -962,7 +962,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Subaru ────────────────────────────────────────────────────────────
@@ -978,7 +978,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # T-VIN-VREF-1 — Subaru EJ20 2.0 petrol boxer, naturally aspirated tranche row.
@@ -998,7 +998,7 @@ engines:
     has_map: false
     o2_type: WB
     rated_rpm: 6000
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
     idle_rpm_low: 700
     co_low_idle: 0.3
@@ -1021,7 +1021,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: Theta_II_2.0_T-GDI
@@ -1036,7 +1036,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Nissan ────────────────────────────────────────────────────────────
@@ -1052,7 +1052,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: MR16DDT
@@ -1067,7 +1067,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Mitsubishi ────────────────────────────────────────────────────────
@@ -1083,7 +1083,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Suzuki ────────────────────────────────────────────────────────────
@@ -1099,7 +1099,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Jaguar / Land Rover ──────────────────────────────────────────────
@@ -1115,7 +1115,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Porsche ───────────────────────────────────────────────────────────
@@ -1131,7 +1131,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   # ── Edge / era-cover cases ───────────────────────────────────────────
@@ -1147,7 +1147,7 @@ engines:
     is_v_engine: false
     has_egr: false
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: Motronic_1.6_Eco
@@ -1162,7 +1162,7 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 
   - engine_code: M44B19
@@ -1177,5 +1177,5 @@ engines:
     is_v_engine: false
     has_egr: true
     o2_type: NB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000

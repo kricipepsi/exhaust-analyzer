@@ -36,6 +36,6 @@
   "resolved_horizon": "HORIZON_LEGACY",
   "stress_idle_rpm_target": 3750,
   "target_lambda_v112": null,
-  "target_rpm_u2": null,
+  "idle_rpm_high": null,
   "vin": "WBA4W9C5ZLYYYYYYY"
 }

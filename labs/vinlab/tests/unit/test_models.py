@@ -41,7 +41,7 @@ def test_vin_dna_instantiates_with_defaults():
     assert dna.rated_rpm is None
     # CoC fields are all None by default
     assert dna.target_lambda_v112 is None
-    assert dna.target_rpm_u2 is None
+    assert dna.idle_rpm_high is None
     assert dna.co_type_approval is None
     assert dna.noise_rpm is None
 

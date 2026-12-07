@@ -256,7 +256,7 @@ engines:
     has_egr: true
 
     o2_type: WB
-    target_rpm_u2: 2500
+    idle_rpm_high: 2500
     target_lambda_v112: 1.000
 ```
 

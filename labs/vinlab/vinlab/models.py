@@ -226,7 +226,7 @@ class VinDNA:
 
     # -- CoC empirical targets (from petrol CSV medians per engine_code) ---
     target_lambda_v112: float | None = None
-    target_rpm_u2: int | None = None
+    idle_rpm_high: int | None = None
     idle_rpm_low: int | None = None
     co_low_idle: float | None = None
     co_high_idle: float | None = None
@@ -299,7 +299,7 @@ class VinDNA:
             air_metering_strategy=AirMeteringStrategy(payload["air_metering_strategy"]),
             confidence=VinConfidence(payload["confidence"]),
             target_lambda_v112=payload.get("target_lambda_v112"),
-            target_rpm_u2=payload.get("target_rpm_u2"),
+            idle_rpm_high=payload.get("idle_rpm_high"),
             idle_rpm_low=payload.get("idle_rpm_low"),
             co_low_idle=payload.get("co_low_idle"),
             co_high_idle=payload.get("co_high_idle"),

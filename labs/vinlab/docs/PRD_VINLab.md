@@ -202,7 +202,7 @@ rather than failing when reference data is incomplete.
 | 16 | `air_metering_strategy` | `AirMeteringStrategy` | classifier | §6.2 |
 | 17–29 | CoC overlay (13 fields) | `float\|int \| None` | `vref.db` per engine code | (see §8 note) |
 
-The 13 CoC overlay fields are `target_lambda_v112`, `target_rpm_u2`, `idle_rpm_low`,
+The 13 CoC overlay fields are `target_lambda_v112`, `idle_rpm_high`, `idle_rpm_low`,
 `co_low_idle`, `co_high_idle`, `co_type_approval`, `hc_type_approval`,
 `nox_type_approval`, `hc_nox_type_approval`, `co2_type_approval`,
 `noise_stationary_dba`, `noise_rpm`, `noise_driving_dba`.

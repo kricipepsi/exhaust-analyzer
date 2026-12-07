@@ -34,7 +34,7 @@ MAP_HEADER = [
     "engine_configuration", "fuel_system_type", "majority_share",
 ]
 COC_COLUMNS = (
-    "rated_rpm", "target_lambda_v112", "target_rpm_u2", "idle_rpm_low", "co_low_idle", "co_high_idle",
+    "rated_rpm", "target_lambda_v112", "idle_rpm_high", "idle_rpm_low", "co_low_idle", "co_high_idle",
     "co_type_approval", "hc_type_approval", "nox_type_approval", "hc_nox_type_approval", "co2_type_approval",
     "noise_stationary_dba", "noise_rpm", "noise_driving_dba",
 )
@@ -49,7 +49,7 @@ CREATE TABLE engine_ref (
     is_v_engine INTEGER NOT NULL DEFAULT 0, has_egr INTEGER NOT NULL DEFAULT 0,
     has_maf INTEGER NOT NULL DEFAULT 0, has_map INTEGER NOT NULL DEFAULT 0,
     o2_type TEXT NOT NULL DEFAULT 'NB', induction_type TEXT, fuel_delivery_type TEXT, valvetrain_type TEXT,
-    target_lambda_v112 REAL, target_rpm_u2 INTEGER, idle_rpm_low INTEGER, co_low_idle REAL, co_high_idle REAL,
+    target_lambda_v112 REAL, idle_rpm_high INTEGER, idle_rpm_low INTEGER, co_low_idle REAL, co_high_idle REAL,
     co_type_approval REAL, hc_type_approval REAL, nox_type_approval REAL, hc_nox_type_approval REAL,
     co2_type_approval REAL, noise_stationary_dba REAL, noise_rpm INTEGER, noise_driving_dba REAL,
     rated_rpm integer
@@ -60,12 +60,12 @@ CREATE INDEX idx_engine_ref_brand ON engine_ref(brand, displacement_cc, euro_nor
 COPY_PRE_MERGE_ROWS = (
     "INSERT INTO engine_ref (engine_code, brand, displacement_cc, euro_norm, my_start, my_end, era_bucket, "
     "has_vvt, has_gdi, has_turbo, is_v_engine, has_egr, has_maf, has_map, o2_type, induction_type, "
-    "fuel_delivery_type, valvetrain_type, target_lambda_v112, target_rpm_u2, idle_rpm_low, co_low_idle, "
+    "fuel_delivery_type, valvetrain_type, target_lambda_v112, idle_rpm_high, idle_rpm_low, co_low_idle, "
     "co_high_idle, co_type_approval, hc_type_approval, nox_type_approval, hc_nox_type_approval, "
     "co2_type_approval, noise_stationary_dba, noise_rpm, noise_driving_dba, rated_rpm) "
     "SELECT engine_code, brand, displacement_cc, euro_norm, my_start, my_end, era_bucket, "
     "has_vvt, has_gdi, has_turbo, is_v_engine, has_egr, has_maf, has_map, o2_type, induction_type, "
-    "fuel_delivery_type, valvetrain_type, target_lambda_v112, target_rpm_u2, idle_rpm_low, co_low_idle, "
+    "fuel_delivery_type, valvetrain_type, target_lambda_v112, idle_rpm_high, idle_rpm_low, co_low_idle, "
     "co_high_idle, co_type_approval, hc_type_approval, nox_type_approval, hc_nox_type_approval, "
     "co2_type_approval, noise_stationary_dba, noise_rpm, noise_driving_dba, rated_rpm "
     "FROM shipped.engine_ref WHERE o2_type != ''"
@@ -75,7 +75,7 @@ PRE_MERGE_ROWS = 72
 ORIGINAL_ROWS_SQL = (
     "SELECT engine_code, brand, displacement_cc, euro_norm, my_start, my_end, era_bucket, has_vvt, has_gdi, "
     "has_turbo, is_v_engine, has_egr, has_maf, has_map, o2_type, induction_type, fuel_delivery_type, "
-    "valvetrain_type, rated_rpm, target_lambda_v112, target_rpm_u2, idle_rpm_low, co_low_idle, co_high_idle, "
+    "valvetrain_type, rated_rpm, target_lambda_v112, idle_rpm_high, idle_rpm_low, co_low_idle, co_high_idle, "
     "co_type_approval, hc_type_approval, nox_type_approval, hc_nox_type_approval, co2_type_approval, "
     "noise_stationary_dba, noise_rpm, noise_driving_dba FROM engine_ref WHERE o2_type != '' ORDER BY engine_code"
 )

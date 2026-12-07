@@ -357,7 +357,7 @@ class RobustVINDecoder:
 
         rated_rpm = None
         target_lambda_v112 = None
-        target_rpm_u2 = None
+        idle_rpm_high = None
         idle_rpm_low = None
         co_low_idle = None
         co_high_idle = None
@@ -415,7 +415,7 @@ class RobustVINDecoder:
             # --- CoC measurements --------------------------------------------
             rated_rpm = db_dict.get("rated_rpm")
             target_lambda_v112 = db_dict.get("target_lambda_v112")
-            target_rpm_u2 = db_dict.get("target_rpm_u2")
+            idle_rpm_high = db_dict.get("idle_rpm_high")
             idle_rpm_low = db_dict.get("idle_rpm_low")
             co_low_idle = db_dict.get("co_low_idle")
             co_high_idle = db_dict.get("co_high_idle")
@@ -430,7 +430,7 @@ class RobustVINDecoder:
 
             # check for NULL CoC fields — any NULL downgrades confidence
             coc_fields = (
-                "target_lambda_v112", "target_rpm_u2", "idle_rpm_low",
+                "target_lambda_v112", "idle_rpm_high", "idle_rpm_low",
                 "co_low_idle", "co_high_idle", "co_type_approval",
                 "hc_type_approval", "nox_type_approval", "co2_type_approval",
             )
@@ -462,7 +462,7 @@ class RobustVINDecoder:
             emissions,
             rated_rpm,
             target_lambda_v112,
-            target_rpm_u2,
+            idle_rpm_high,
             idle_rpm_low,
             co_low_idle,
             co_high_idle,
@@ -662,7 +662,7 @@ class RobustVINDecoder:
             _emissions,
             _rated_rpm,
             _target_lambda_v112,
-            _target_rpm_u2,
+            _idle_rpm_high,
             _idle_rpm_low,
             _co_low_idle,
             _co_high_idle,
@@ -739,7 +739,7 @@ class RobustVINDecoder:
             air_metering_strategy=_air_metering_strategy,
             rated_rpm=_rated_rpm,
             target_lambda_v112=_target_lambda_v112,
-            target_rpm_u2=_target_rpm_u2,
+            idle_rpm_high=_idle_rpm_high,
             idle_rpm_low=_idle_rpm_low,
             co_low_idle=_co_low_idle,
             co_high_idle=_co_high_idle,

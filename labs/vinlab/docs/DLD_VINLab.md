@@ -159,7 +159,7 @@ dict; `to_json()` is its JSON string); `from_json(payload: dict)` is the inverse
 | Field | Type | Consumer |
 |-------|------|----------|
 | `target_lambda_v112` | `float \| None` | GASLab lambda target (formalized T-DNA-4; projector path fix = COMLab-C) |
-| `target_rpm_u2` | `int \| None` | high-idle RPM reference |
+| `idle_rpm_high` | `int \| None` | high-idle RPM reference |
 | `idle_rpm_low` | `int \| None` | low-idle RPM reference |
 | `co_low_idle` | `float \| None` | GASLab CO low-idle threshold |
 | `co_high_idle` | `float \| None` | GASLab CO high-idle threshold |
