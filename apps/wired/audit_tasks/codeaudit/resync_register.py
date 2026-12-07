@@ -82,7 +82,8 @@ def main() -> int:
     for c in cands:
         f = c["file"]
         if f not in new_lines:
-            new_lines[f] = (root / f).read_text(encoding="utf-8").splitlines()
+            p = root / f  # a file deleted since --base reads as empty: all its candidates are GONE
+            new_lines[f] = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
         cur = new_lines[f]
         n = int(c["line"])
         if n <= len(cur) and sha(cur[n - 1]) == c["sha"]:
