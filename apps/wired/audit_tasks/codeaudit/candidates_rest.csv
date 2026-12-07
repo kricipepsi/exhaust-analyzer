@@ -730,9 +730,9 @@ K0734,labs/obdlab/obdlab/config/obd_translation_rules.yaml,1,fbeb095f9e,NON_DOMA
 K0735,labs/obdlab/obdlab/config/obd_translation_rules.yaml,2,6ae71b6713,NON_DOMAIN,"source_wiki: ""OBDLab_KG_Wiki.md §8.2"""
 K0736,labs/obdlab/obdlab/config/obd_translation_rules.yaml,9,95df9ed5f4,,value: 75.0
 K0737,labs/obdlab/obdlab/config/obd_translation_rules.yaml,10,57ea54d641,,priority: 1    # evaluated first regardless of RPM — wiki: §8.2
-K0738,labs/obdlab/obdlab/config/obd_translation_rules.yaml,16,7e964a983d,,"value: ""idle_rpm_low"""
+K0738,labs/obdlab/obdlab/config/obd_translation_rules.yaml,18,dc6b4ec37d,,"fallback: [650, 900]"
 K0739,labs/obdlab/obdlab/config/obd_translation_rules.yaml,21,b81cae93e7,,value: 30.0
-K0740,labs/obdlab/obdlab/config/obd_translation_rules.yaml,27,c8f4798c8a,,"value: ""idle_rpm_high"""
+K0740,labs/obdlab/obdlab/config/obd_translation_rules.yaml,29,4dcc0b35b8,,"fallback: [2500, 3000]"
 K0741,labs/obdlab/obdlab/config/obd_translation_rules.yaml,35,9d5ff33b71,,"value: [15.0, 40.0]"
 K0742,labs/obdlab/obdlab/config/obd_translation_rules.yaml,36,758f53e865,NON_DOMAIN,"source_wiki: ""OBDLab_KG_Wiki.md §8.1"""
 K0743,labs/obdlab/obdlab/config/obd_translation_rules.yaml,43,8104cf2a65,NON_DOMAIN,"value: ""stress_idle_rpm_target""    # per-vehicle value from VinDNA — wiki: §3.2"

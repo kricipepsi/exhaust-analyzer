@@ -12,7 +12,7 @@ RK0010,K0011,labs/obdlab/obdlab/core/maf_linearity.py,43,zero fallback stress li
 RK0011,K0012,labs/obdlab/obdlab/core/maf_linearity.py,47,zero theoretical idle airflow guard,,,,NON_DOMAIN,research/chunks/pids-protocol/05,,
 RK0012,K0013,labs/obdlab/obdlab/core/maf_linearity.py,48,zero fallback idle linearity error,,,,NON_DOMAIN,,,
 RK0013,K0014,labs/obdlab/obdlab/core/o2_normalizer.py,31,narrowband O2 lean zone upper voltage,0.40,V,upper bound of LEAN_STATE,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §11.1,,
-RK0014,K0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,narrowband O2 stoich zone upper voltage,0.50,V,upper bound of STOICHIOMETRIC_CENTER,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §11.1,,OBDLab_KG_Wiki.md §11.1 puts STOICHIOMETRIC_CENTER at 0.41-0.59 V and RICH_STATE at 0.60-0.90 V; code uses 0.50 V upper bound (cf. CK0046)
+RK0014,K0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,narrowband O2 rich zone lower voltage,0.60,V,lower bound of RICH_STATE; below it lambda 1.00,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §11.1,,RESOLVED T-AUD-104 (was 0.50 upper bound of STOICHIOMETRIC_CENTER; now 0.60 RICH_STATE lower bound = OW0142)
 RK0015,K0016,labs/obdlab/obdlab/core/o2_normalizer.py,33,narrowband O2 minimum valid voltage,0.10,V,minimum valid narrowband O2 voltage,ANALYSER_SPEC,OBDLab_KG_Wiki.md §11.1,,
 RK0016,K0017,labs/obdlab/obdlab/core/o2_normalizer.py,34,narrowband O2 maximum valid voltage,0.90,V,maximum valid narrowband O2 voltage,ANALYSER_SPEC,OBDLab_KG_Wiki.md §11.1,,
 RK0017,K0018,labs/obdlab/obdlab/core/o2_normalizer.py,37,narrowband O2 lean surrogate lambda,1.05,-,0.10-0.40 V zone mapping,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §11.1,,
@@ -60,7 +60,7 @@ RK0058,K0070,labs/obdlab/obdlab/core/ve_engine.py,46,idle VE collapse cutoff,50.
 RK0059,K0071,labs/obdlab/obdlab/core/ve_engine.py,47,idle VE collapse MAP floor,45.0,kPa,MAP > 45 kPa required for collapse trigger,DIAGNOSTIC_THRESHOLD,BP §2,,
 RK0060,K0072,labs/obdlab/obdlab/core/ve_engine.py,48,MAF contamination VE cutoff,65.0,%,VE% < 65% triggers FAULT_MAF_CONTAMINATION,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4; §10.3,,
 RK0061,K0073,labs/obdlab/obdlab/core/ve_engine.py,49,MAF contamination trim cutoff,15.0,%,total fuel trim > +15% with VE < 65%,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4; §10.3,,
-RK0062,K0074,labs/obdlab/obdlab/core/ve_engine.py,50,VE sensor skew threshold,90.0,%,VE% above which FAULT_VE_SENSOR_SKEW triggers,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4,,"OBDLab_KG_Wiki.md §6.4 and §10.3 specify > 85% for FAULT_VE_SENSOR_SKEW; 90.0% comes from §4 Physics_Gate_3; T-AUD-24g: S019 90 % is a WOT figure, this cutoff is idle-only; verdict PARTLY, no fix"
+RK0062,K0074,labs/obdlab/obdlab/core/ve_engine.py,50,VE sensor skew threshold,85.0,%,VE% above which FAULT_VE_SENSOR_SKEW triggers,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4,,RESOLVED T-AUD-96 (was 90.0; OW0071 > 85 %)
 RK0063,K0076,labs/obdlab/obdlab/core/ve_engine.py,114,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,,RK0044,
 RK0064,K0078,labs/obdlab/obdlab/core/ve_engine.py,140,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §10.1,RK0044,
 RK0065,K0079,labs/obdlab/obdlab/core/ve_engine.py,143,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §10.1,,
@@ -98,9 +98,9 @@ RK0096,K0106,labs/dtclab/dtclab/core/freeze_frame_extractor.py,149,IAT vs ECT th
 RK0097,K0108,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,cranking/stall freeze-frame RPM ceiling,<= 180,rpm,key-on cranking context,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §12.3,,
 RK0098,K0109,labs/dtclab/dtclab/core/historical_context_classifier.py,27,cold-start coolant threshold,< 60,°C,historical context cold start,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,
 RK0099,K0110,labs/dtclab/dtclab/core/historical_context_classifier.py,30,idle context RPM ceiling,< 1000,rpm,with load < 25%,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,
-RK0100,K0110,labs/dtclab/dtclab/core/historical_context_classifier.py,30,idle context load ceiling,< 25,%,with RPM < 1000,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,
+RK0100,K0110,labs/dtclab/dtclab/core/historical_context_classifier.py,30,idle context load ceiling,< 30,%,with RPM < 1000,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,RESOLVED T-AUD-92 (was < 25; TW0108 < 30)
 RK0101,K0111,labs/dtclab/dtclab/core/historical_context_classifier.py,33,high-load context RPM floor,> 2000,rpm,with load > 45%,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,
-RK0102,K0111,labs/dtclab/dtclab/core/historical_context_classifier.py,33,high-load context load floor,> 45,%,with RPM > 2000,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,
+RK0102,K0111,labs/dtclab/dtclab/core/historical_context_classifier.py,33,high-load context load floor,> 70,%,with RPM > 2000,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,RESOLVED T-AUD-92 (was > 45; TW0033 70)
 RK0103,K0113,labs/dtclab/dtclab/core/mode06_evaluator.py,49,Mode $06 marginal pass margin threshold,<= 15,%,margin <= 15% of span flagged marginal,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §7,,
 RK0104,K0114,labs/dtclab/dtclab/core/mode06_evaluator.py,66,LRU cache maxsize,,,,NON_DOMAIN,,,
 RK0105,K0116,labs/dtclab/dtclab/ranking.py,75,DNA confirmation high factor,1.0,-,gate holds; full confidence,INTERNAL_PARAMETER,DTC_VOCABULARY.md §14.2,,
@@ -172,9 +172,9 @@ RK0170,K0730,labs/dtclab/dtclab/config/routing_tag_map.yaml,151,DTC code regex p
 RK0171,K0732,labs/dtclab/dtclab/config/routing_tag_map.yaml,156,DTC code regex pattern P0641-P0643,,,,NON_DOMAIN,DTC_VOCABULARY.md §4.2; §15,,
 RK0172,K0736,labs/obdlab/obdlab/config/obd_translation_rules.yaml,9,COLD_OPEN_LOOP_INVALID ECT ceiling,75.0,°C,coolant_temp_c < 75.0,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,,
 RK0173,K0737,labs/obdlab/obdlab/config/obd_translation_rules.yaml,10,bucket evaluation priority,,,,NON_DOMAIN,OBDLab_KG_Wiki.md §8.2,,
-RK0174,K0738,labs/obdlab/obdlab/config/obd_translation_rules.yaml,16,STABILIZED_IDLE RPM band,650 - 900,rpm,warm idle RPM window,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,W0116,
+RK0174,K0738,labs/obdlab/obdlab/config/obd_translation_rules.yaml,18,STABILIZED_IDLE RPM band,650 - 900,rpm,fallback warm idle RPM window when the VINLab idle_rpm_low is absent,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,W0116,
 RK0175,K0739,labs/obdlab/obdlab/config/obd_translation_rules.yaml,21,STABILIZED_IDLE load ceiling,30.0,%,calculated_engine_load_pct < 30.0,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,,
-RK0176,K0740,labs/obdlab/obdlab/config/obd_translation_rules.yaml,27,REGULATORY_HIGH_IDLE RPM band,2200 - 2800,rpm,high-idle RPM window,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,W0118,
+RK0176,K0740,labs/obdlab/obdlab/config/obd_translation_rules.yaml,29,REGULATORY_HIGH_IDLE RPM band,2500 - 3000,rpm,fallback high-idle RPM window when the VINLab idle_rpm_high is absent,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,W0118,was 2200 - 2800 (= W0118); code follows IDLE_RPM_SOLUTION.md decision 2 (EU 2000 floor; default 2500-3000); W0118 is itself suspect (cites SAE J1667)
 RK0177,K0741,labs/obdlab/obdlab/config/obd_translation_rules.yaml,35,REGULATORY_HIGH_IDLE load band,15.0 - 40.0,%,calculated_engine_load_pct band,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,,
 RK0178,K0744,labs/obdlab/obdlab/config/obd_translation_rules.yaml,44,STRESS_IDLE edge tolerance,10,%,target RPM +/- 10%,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §8.2,RK0047,
 RK0179,K0745,labs/obdlab/obdlab/config/obd_translation_rules.yaml,47,STRESS_IDLE load band,10.0 - 60.0,%,calculated_engine_load_pct band,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §8.2,,
