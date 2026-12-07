@@ -305,7 +305,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "ltft_2500_pct": (("obd", "ltft_2500_pct"),),
     "catalyst_index_ratio": (("obd", "catalyst_index_ratio"),),
     "mode06_catalyst_margin_pct": (("obd", "mode06_catalyst_margin_pct"),),
-    "decel_co_pct": (("gas", "decel_co_pct"),),
     "pre_post_cat_hc_delta_ppm": (("gas", "pre_post_cat_hc_delta_ppm"),),
     "pre_post_cat_co_delta_pct": (("gas", "pre_post_cat_co_delta_pct"),),
     "lambda_perception_delta": (("perception", "lambda_perception_delta"),),  # wiki: PerceptionContradictionResult.lambda_perception_delta — OBD λ − GASLab λ (signed)
