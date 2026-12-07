@@ -75,6 +75,9 @@ T-AUD-149 no production code loads it. Done is step 1 printing `LEFT 0`, the sui
     and return `[json.dumps(kg, ensure_ascii=False)]`; in `test_cf004_texts_use_gaslab_dead_cat_thresholds`,
     `ui, kg = _cf004_texts()` becomes `(kg,) = _cf004_texts()` and the `in ui` assert line goes.
   - Change no other assert.
+- **R4 Correction 1** (2026-12-07, second review Low 2; Cowork inline). In `L/tests/e2e/test_kg_registry_consistency.py`
+  delete `_PARKED_GAS_LAB_ALLOWLIST` and its comment block (R2 deleted its only reader), and the class docstring of
+  `TestChemicalSignatureGuard` reads `COMLab's ChemicalSignature mirror matches the GASLab surface.`
 
 ### First action ###
 ```bash
