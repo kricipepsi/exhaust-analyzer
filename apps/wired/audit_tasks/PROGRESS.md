@@ -158,6 +158,7 @@ Gate blocks go in `progress_notes/<ID>.md`. Cells stay under 120 characters and 
 | T-AUD-212 | (not authored) | pending | T-AUD-211 | 2026-12-07 | — | Resync `codeaudit/claims_rest.csv` to the tree: `check_code_claims.py --group rest` gives `CLAIMS FAIL 267` (all drift: apps/ui 185, apps/wired 44, obdlab 35, dtclab 3); `resync_register.py --register rest-code`. Found by T-AUD-42 authoring 2026-12-07 |
 | T-AUD-213 | (not authored) | pending | — | 2026-12-07 | — | VINLab `_infer_psa` (overlay/cylinder_heuristic.py:320) regex `^[EX][USW]` sends PSA ES9/ESX (3.0 V6, decypher.md:61,68) to I4: wrong cylinder_count. Fix + test. Found VK0059 (T-AUD-42) |
 | T-AUD-214 | (not authored) | pending | — | 2026-12-07 | — | VINLab BMW numeric-code rule (cylinder_heuristic.py:134-139) returns I6 for all 2.0<disp<4.0; decypher.md:56 says 2.0-2.5 with `20` prefix → 4-cyl. Rule which side changes. Found VK0024 (T-AUD-42) |
+| T-AUD-215 | (not authored) | pending | — | 2026-12-07 | — | VINLab `upstream_o2` (overlay/switches.py:27): no vref hint + year>=2001 + GDI/port injection → WIDEBAND_AFR; cited OBD_VOCABULARY §4.3 states no year, COMLab wiki 04_horizon_eras.md:51-52 says narrowband ~2001-2011. DISPUTE 2026-12-07: research prompt, then fix. Found VK0090 (T-AUD-210) |
 
 **Status values:** `pending` · `in_progress` · `done` · `blocked` · `deferred` · `superseded`
 **Score** (column 6, checked by `ops/gen_dispatch.py`): the routing score `N/5`, the same `N` as the file name's `(N)`.
