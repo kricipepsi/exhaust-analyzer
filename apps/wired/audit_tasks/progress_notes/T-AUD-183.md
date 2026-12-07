@@ -31,3 +31,6 @@ real reader or the removal row; the v1 fuse names (ECU-FUSE, BANK-FUSE, ECU-HW) 
 
 ## Time
 Branch reflog: cut 14:43:03; commit time is in the git log.
+
+## Correction 1 (Codex gpt-6.2-sol, APPROVE WITH CORRECTIONS, `recheck/codex/T-AUD-183_review.md`)
+All upheld: M1 "no caller" -> "no production caller" (its test calls it); L1 docstring: _resolve_single_source drops trims when _open_loop reports open loop; L2 "off by default" suffixes -> "v1 flag, deleted". ruff clean; comlab and wired pass.

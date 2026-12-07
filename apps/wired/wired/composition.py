@@ -573,7 +573,7 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         lambda_perception_delta=obd_payload.lambda_perception_delta,
         # consumer: none since the v1 ecu_fault fuse was deleted; removal: T-AUD-186
         per_bank_trim_delta=obd_payload.per_bank_trim_delta,
-        # consumer: ECUHardwareChecker only, which has no caller since T-AUD-167; removal: T-AUD-188
+        # consumer: ECUHardwareChecker only, which has no production caller since T-AUD-167; removal: T-AUD-188
         per_cylinder_misfire_counts=obd_payload.per_cylinder_misfire_counts,
         # consumer: none since the v1 loop retirement (T-AUD-163; F-C4-5: no v2 reader); removal: T-AUD-186 (ruling T-AUD-183)
         ltft_cell_vector=obd_payload.ltft_cell_vector,
