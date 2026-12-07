@@ -477,7 +477,7 @@ class LabPipelineAggregator:
             directive = route_symptom(request.symptom_dna)
         degradation_mode: DegradationLit = self._map_degradation(directive, request)
 
-        # -- Build shared Stage A outputs (used by both paths) --
+        # -- Build Stage A outputs --
         reasons_out: list[LabRoutingDirectiveReason] = list(directive.reasons)
         reasons_out += self._gas_sample_reasons(request, directive)
         bias_verdict_value: str | None = (

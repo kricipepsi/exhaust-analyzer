@@ -1,7 +1,7 @@
 """End-to-end pipeline round-trip tests — T-P4-2 / T-P6-4.
 
 Verifies that ``LabPipelineAggregator.process()`` produces a valid
-``OrchestratorFinalUIOutput`` with Stage C KG enrichment populated.
+``OrchestratorFinalUIOutput`` through the real router.
 
 The tests exercise the real ``FaultAtlasRouter``.
 
