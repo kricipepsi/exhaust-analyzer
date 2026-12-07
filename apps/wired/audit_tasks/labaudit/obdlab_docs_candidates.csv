@@ -310,7 +310,7 @@ C0308,docs/LLD_OBDLab.md,169,56f5a31072,,_CUTOFF_VE_COLLAPSE       = 50.0  # VE%
 C0309,docs/LLD_OBDLab.md,170,62a5464742,,_CUTOFF_MAP_COLLAPSE      = 45.0  # MAP kPa — must exceed for collapse trigger (BP §2)
 C0310,docs/LLD_OBDLab.md,171,eb9e011a0a,,_CUTOFF_VE_CONTAMINATION  = 65.0  # VE% — MAF contamination floor
 C0311,docs/LLD_OBDLab.md,172,4c7e771c33,,_CUTOFF_TFT_CONTAMINATION = 15.0  # TFT% — contamination requires trim above this
-C0312,docs/LLD_OBDLab.md,173,04a9d1ff94,,_CUTOFF_VE_SKEW           = 90.0  # VE% — sensor skew ceiling
+C0312,docs/LLD_OBDLab.md,173,6f0fa8aa2c,,_CUTOFF_VE_SKEW           = 85.0  # VE% — sensor skew ceiling
 C0313,docs/LLD_OBDLab.md,177,ed9dd4fe7c,,FAULT_VE_IDLE_COLLAPSE:  bucket==STABILIZED_IDLE AND ve<50 AND map>45
 C0314,docs/LLD_OBDLab.md,178,e1f8b511dc,,"FAULT_MAF_CONTAMINATION: bucket∈{STRESS_IDLE, REGULATORY_HIGH_IDLE} AND ve<65 AND tft>15"
 C0315,docs/LLD_OBDLab.md,179,ea6f450a57,,FAULT_VE_SENSOR_SKEW:    bucket==STABILIZED_IDLE AND ve>85 AND induction==NATURALLY_ASPIRATED

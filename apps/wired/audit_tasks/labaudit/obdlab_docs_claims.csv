@@ -208,7 +208,7 @@ OD0206,C0202,docs/HLD_OBDLab.md,193,,,,,NON_DOMAIN,,
 OD0207,C0203,docs/HLD_OBDLab.md,194,,,,,NON_DOMAIN,,
 OD0208,C0204,docs/HLD_OBDLab.md,195,,,,,NON_DOMAIN,,
 OD0209,C0205,docs/HLD_OBDLab.md,196,CODES_RECENTLY_CLEARED drive-cycle gate,< 1,drive cycle,since codes cleared,DIAGNOSTIC_THRESHOLD,TW0171,
-OD0210,C0206,docs/HLD_OBDLab.md,197,WOT throttle gate for trim analytics,≥ 90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,,differs from TW0172 (< 80)
+OD0210,C0206,docs/HLD_OBDLab.md,197,WOT throttle gate for trim analytics,≥ 90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,,differs from TW0172 (< 80); RULED NOT_SAME: OBDLab live-trim WOT gate (code 90); TW0172 is DTCLab's freeze-frame trim-validity gate (T-AUD-233)
 OD0211,C0207,docs/HLD_OBDLab.md,198,,,,,NON_DOMAIN,,
 OD0212,C0208,docs/HLD_OBDLab.md,199,,,,,NON_DOMAIN,,
 OD0213,C0209,docs/HLD_OBDLab.md,203,O2_FAULT_DTCS code count,32,count,P0130–P0161,INTERNAL_PARAMETER,,
@@ -309,7 +309,7 @@ OD0307,C0308,docs/LLD_OBDLab.md,169,VE collapse fault threshold,50.0,%,STABILIZE
 OD0308,C0309,docs/LLD_OBDLab.md,170,VE collapse MAP floor,45.0,kPa,MAP must exceed for FAULT_VE_IDLE_COLLAPSE,DIAGNOSTIC_THRESHOLD,RK0059,
 OD0309,C0310,docs/LLD_OBDLab.md,171,VE MAF contamination threshold,65.0,%,STRESS_IDLE + positive TFT,DIAGNOSTIC_THRESHOLD,OW0070,
 OD0310,C0311,docs/LLD_OBDLab.md,172,TFT MAF contamination threshold,15.0,%,STRESS_IDLE + VE < 65%,DIAGNOSTIC_THRESHOLD,OW0126,
-OD0311,C0312,docs/LLD_OBDLab.md,173,VE sensor skew threshold,90.0,%,"idle, naturally aspirated",DIAGNOSTIC_THRESHOLD,,differs from OW0071 (> 85)
+OD0311,C0312,docs/LLD_OBDLab.md,173,VE sensor skew threshold,85.0,%,"idle, naturally aspirated",DIAGNOSTIC_THRESHOLD,,"differs from OW0071 (> 85); RESOLVED doc edit T-AUD-233: now 85.0, agrees with OW0071 and ve_engine.py _CUTOFF_VE_SKEW"
 OD0312,C0313,docs/LLD_OBDLab.md,177,VE collapse fault threshold,< 50,%,STABILIZED_IDLE,DIAGNOSTIC_THRESHOLD,OW0069,
 OD0313,C0313,docs/LLD_OBDLab.md,177,VE collapse MAP floor,> 45,kPa,MAP must exceed for FAULT_VE_IDLE_COLLAPSE,DIAGNOSTIC_THRESHOLD,OD0308,
 OD0314,C0314,docs/LLD_OBDLab.md,178,VE MAF contamination threshold,< 65,%,STRESS_IDLE or REGULATORY_HIGH_IDLE + positive TFT,DIAGNOSTIC_THRESHOLD,OW0070,
@@ -358,7 +358,7 @@ OD0356,C0347,docs/LLD_OBDLab.md,237,Physics_Gate_1 engine speed threshold,400,rp
 OD0357,C0348,docs/LLD_OBDLab.md,240,,,,,NON_DOMAIN,,
 OD0358,C0349,docs/LLD_OBDLab.md,241,semantic physics gate count,== 3,count,semantic_gates_passed,INTERNAL_PARAMETER,,
 OD0359,C0351,docs/LLD_OBDLab.md,251,ENGINE_COLD coolant ceiling,70,°C,trim analytics gate,DIAGNOSTIC_THRESHOLD,OD0205,
-OD0360,C0352,docs/LLD_OBDLab.md,252,WOT throttle gate for trim analytics,90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,OD0210,differs from TW0172 (< 80)
+OD0360,C0352,docs/LLD_OBDLab.md,252,WOT throttle gate for trim analytics,90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,OD0210,differs from TW0172 (< 80); RESOLVED T-AUD-233: agrees with OD0210 (OBDLab analytics_preconditions.py WOT_THROTTLE_THRESHOLD 90)
 OD0361,C0353,docs/LLD_OBDLab.md,256,O2_FAULT_DTCS code count,32,count,P0130–P0161,INTERNAL_PARAMETER,OD0213,
 OD0362,C0354,docs/LLD_OBDLab.md,257,,,,,NON_DOMAIN,,
 OD0363,C0355,docs/LLD_OBDLab.md,258,,,,,NON_DOMAIN,,
@@ -490,7 +490,7 @@ OD0488,C0506,docs/DLD_OBDLab.md,312,,,,,NON_DOMAIN,,
 OD0489,C0508,docs/DLD_OBDLab.md,319,trim analytics gate condition count,8,count,priority gate,INTERNAL_PARAMETER,OD0046,
 OD0490,C0509,docs/DLD_OBDLab.md,320,O2_FAULT_DTCS code count,32,count,P0130–P0161,INTERNAL_PARAMETER,OD0213,
 OD0491,C0510,docs/DLD_OBDLab.md,321,ENGINE_COLD coolant ceiling,70,°C,trim analytics gate,DIAGNOSTIC_THRESHOLD,OD0205,
-OD0492,C0511,docs/DLD_OBDLab.md,322,WOT throttle gate for trim analytics,90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,OD0210,differs from TW0172 (< 80)
+OD0492,C0511,docs/DLD_OBDLab.md,322,WOT throttle gate for trim analytics,90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,OD0210,differs from TW0172 (< 80); RESOLVED T-AUD-233: agrees with OD0210 (OBDLab analytics_preconditions.py WOT_THROTTLE_THRESHOLD 90)
 OD0493,C0513,docs/DLD_OBDLab.md,329,OBDLab pipeline step count,7,count,PID ingestion to analytics gating,INTERNAL_PARAMETER,OD0004,
 OD0494,C0514,docs/DLD_OBDLab.md,331,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
 OD0495,C0516,docs/DLD_OBDLab.md,340,,,,,NON_DOMAIN,,
@@ -559,7 +559,7 @@ OD0557,C0568,docs/BDD_OBDLab.md,220,ENGINE_COLD coolant ceiling,below 70,°C,tri
 OD0558,C0569,docs/BDD_OBDLab.md,222,,,,,NON_DOMAIN,,
 OD0559,C0570,docs/BDD_OBDLab.md,223,,,,,NON_DOMAIN,,
 OD0560,C0571,docs/BDD_OBDLab.md,224,CODES_RECENTLY_CLEARED drive-cycle gate,fewer than 1,drive cycle,since codes cleared,DIAGNOSTIC_THRESHOLD,TW0171,
-OD0561,C0572,docs/BDD_OBDLab.md,225,WOT throttle gate for trim analytics,at or above 90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,OD0210,differs from TW0172 (< 80)
+OD0561,C0572,docs/BDD_OBDLab.md,225,WOT throttle gate for trim analytics,at or above 90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,OD0210,differs from TW0172 (< 80); RESOLVED T-AUD-233: agrees with OD0210 (OBDLab analytics_preconditions.py WOT_THROTTLE_THRESHOLD 90)
 OD0562,C0573,docs/BDD_OBDLab.md,239,,,,,NON_DOMAIN,,
 OD0563,C0575,docs/BDD_OBDLab.md,245,,,,,NON_DOMAIN,,
 OD0564,C0577,docs/BDD_OBDLab.md,266,per_cylinder_misfire_counts cylinder key floor,1,count,per-cylinder misfire dict,INTERNAL_PARAMETER,OD0443,

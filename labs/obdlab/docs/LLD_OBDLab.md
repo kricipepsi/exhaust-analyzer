@@ -170,7 +170,7 @@ _CUTOFF_VE_COLLAPSE       = 50.0  # VE% — idle collapse floor
 _CUTOFF_MAP_COLLAPSE      = 45.0  # MAP kPa — must exceed for collapse trigger (BP §2)
 _CUTOFF_VE_CONTAMINATION  = 65.0  # VE% — MAF contamination floor
 _CUTOFF_TFT_CONTAMINATION = 15.0  # TFT% — contamination requires trim above this
-_CUTOFF_VE_SKEW           = 90.0  # VE% — sensor skew ceiling
+_CUTOFF_VE_SKEW           = 85.0  # VE% — sensor skew ceiling
 ```
 
 ```
