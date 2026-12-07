@@ -213,8 +213,8 @@ Scenario: A solid MIL with the same misfire code does not force a stop
 
 ---
 
-## Feature: KG enrichment and registry consistency
-*Tests: `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py`, `e2e/test_kg_registry_consistency.py`*
+## Feature: KG enrichment and registry consistency — RETIRED (deleted in T-AUD-172 and T-AUD-173)
+*Tests: none; `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py` and `e2e/test_kg_registry_consistency.py` were deleted with the v1 KG. The v2 shim fills `fault_enrichment`.*
 
 ```gherkin
 Scenario: The winning fault is enriched from its KG node
@@ -327,7 +327,7 @@ Scenario: Plausible sensor values report no ECU hardware fault
 ---
 
 ## Feature: Degradation classification and graceful fallback
-*Tests: `e2e/test_diagnostic_engine.py`, `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*
+*Tests: `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*
 
 ```gherkin
 Scenario: All four labs reporting cleanly is full fusion

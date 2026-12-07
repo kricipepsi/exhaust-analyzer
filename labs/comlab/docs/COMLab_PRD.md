@@ -309,14 +309,11 @@ Sourced from `fault_enrichment` in the payload (KG node values).
 Sourced from `diagnostic_verdict.differential_siblings[]`. Up to **5
 total slots** (HLD answer-set Q1):
 
-- Up to **3 runtime-derived** runner-ups (the next-highest scoring
-  rules from this session) — each shows `confidence_score`.
-- Up to **2 editor-curated** "commonly confused with" siblings from
-  the KG node's `differential_siblings` field — each shows
-  `confidence_score: null` (did not fire this session) and a small
-  "consider also" tag.
-- Click-through on any sibling shows that fault's KG enrichment block
-  (read-only modal). No re-running of the engine.
+- Up to **5 runtime-derived** runner-ups (the next-highest scoring v2
+  rules from this session, `_build_v2_differential_siblings`) — each shows
+  `confidence_score`.
+- No editor-curated siblings and no per-sibling KG enrichment block: both
+  came from the v1 Fault-Atlas KG, deleted in T-AUD-172.
 
 If the verdict is `OPTIMAL_HEALTH`, this panel is hidden.
 
@@ -481,7 +478,7 @@ operations dashboard:
 - `fault_id` (or `OPTIMAL_HEALTH` sentinel)
 - `confidence_score`
 - which fatal gate fired, if any (`error_code`)
-- which rules in `global_fault_registry.json` evaluated truthy (rule
+- which v2 registry rules (`registry/rules/`) evaluated truthy (rule
   IDs only — the audit is anonymous beyond the session ID)
 
 The audit record does not include the raw user inputs — only the
@@ -492,7 +489,7 @@ support workflows.)
 ### 8.2 No network requirement after launch
 
 COMLab itself does no outbound network calls during a session. All
-config (`global_fault_registry.json`, `config/kg/*.json`,
+config (the v2 rules in `registry/rules/`,
 `eras_sensitivity_masks.yaml`) is loaded at boot from local disk.
 This is a hard requirement: workshops with intermittent connectivity
 must be able to run sessions offline once the app is loaded. (The
@@ -589,7 +586,7 @@ architecture call.
    currently "no fault detected". Alternative: "no actionable fault
    detected — minor inefficiencies may still be present." Recommend:
    the longer copy if power_loss_pct > 5, the shorter otherwise.
-5. **Mode $06 monitor results on Screen 6** — KG enrichment does not
+5. **Mode $06 monitor results on Screen 6** — `fault_enrichment` does not
    surface these. Should the result page have a separate "Monitor
    Health" section pulled from `dtc_lab_output.mode_06_monitors`?
    Recommend: yes, but only when at least one monitor is in

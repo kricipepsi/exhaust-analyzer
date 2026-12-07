@@ -6,7 +6,6 @@ subsystem: detailed-design
 implements:
 - labs/comlab/comlab/core/lab_pipeline_aggregator.py
 - labs/comlab/comlab/core/fault_atlas_router.py
-- labs/comlab/comlab/core/fault_atlas_kg.py
 - labs/comlab/comlab/observability/_tracer.py
 - labs/comlab/comlab/analytics/power_loss_analytics.py
 - labs/comlab/comlab/schemas/ingestion.py
@@ -40,6 +39,11 @@ model, failure-mode recovery.
 `docs/ARCHIVE/COMLab_DLD_v1.0_2026-05-21.md`. Resource budgets and latency
 targets remain *commitments* (the operational envelope each release must hit),
 not measured facts; module/config/observability details are reconciled to code.
+
+**v1 path retired (T-AUD-163, T-AUD-171 to T-AUD-173).** The v1 triage loop, `global_fault_registry.json`,
+the Fault-Atlas KG (`fault_atlas_kg.py`, `config/kg/`) and their tests are deleted; Stage B delegates to the v2
+registry shim (`registry/integration_shim.py`) and there is no Stage C. Budgets, boot phases, log events and
+failure rows for those files are removed or marked v1 below; §9.2 is RETIRED.
 
 **Scope (binding, per `wiki/04_horizon_eras.md`):** petrol **1990–2010, Euro
 1–5**; post-2010 Euro 6+ tech (GPF/LSPI/SAI) out of scope.
@@ -85,8 +89,8 @@ Three runtime targets bind every release:
    hardware profile (§2.4). The PRD's user-facing 300 ms commitment
    (PRD §7.1) reserves 50 ms for transport and serialisation outside
    COMLab.
-2. **Combined config footprint ≤ 2.5 MB** on disk (`global_fault_registry.json`
-   + `comlab/config/kg/*.json` + `eras_sensitivity_masks.yaml`).
+2. **Combined config footprint ≤ 2.5 MB** on disk (the files under
+   `comlab/config/`).
 3. **Cold-boot time ≤ 1.5 s** from process start to ready-to-serve.
 
 A release that fails any of the three is a release blocker, not a
@@ -100,8 +104,6 @@ warning.
 
 | Asset | Loaded into | Approximate budget | Notes |
 |---|---|---|---|
-| `global_fault_registry.json` | `FaultAtlasRouter._registry` (`list[RegistryRow]`) | ≤ 800 KB | ~120 rule rows × ~6 KB each in the parsed Pydantic form |
-| `config/kg/*.json` (13 per-family files) | `FaultAtlasKG._nodes` (`dict[str, KGNode]`) | ≤ 2 MB | one file per fault family + `_kg_schema.json` |
 | `eras_sensitivity_masks.yaml` | `HorizonContextInjector._masks` (`dict[Horizon, dict]`) | ≤ 50 KB | 3 horizon entries |
 | Pydantic schema classes + cached validators | module-level singletons | ≤ 4 MB | One-time JIT cost, amortised over all sessions |
 | Per-session working dict | stack-allocated `SanitizedPayload` | ≤ 80 KB peak | Freed when response returns |
@@ -119,33 +121,10 @@ The build-validation script (§7) `du -b`-sums the contents of
 failure. Today's expected breakdown:
 
 ```
-comlab/config/global_fault_registry.json      ~ 0.75 MB budget (110,240 bytes measured, T-AUD-18c)
-comlab/config/kg/                              ~ 2.40 MB budget (*.json 191,093 bytes measured, T-AUD-18c)
-  ├── _kg_schema.json                          ~ 6 KB
-  ├── rich_mixture.json                        ~ 0.30 MB
-  ├── lean_condition.json                      ~ 0.25 MB
-  ├── misfire.json                             ~ 0.25 MB
-  ├── sensor_fault.json                        ~ 0.20 MB
-  ├── ecu_fault.json                           ~ 0.15 MB
-  ├── no_fault.json                            ~ 0.05 MB
-  ├── catalyst_failure.json                    ~ 0.20 MB
-  ├── exhaust_leak.json                        ~ 0.20 MB
-  ├── ignition_fault.json                      ~ 0.20 MB
-  ├── mechanical_wear.json                     ~ 0.20 MB
-  ├── cam_timing.json                          ~ 0.20 MB
-  └── non_starter.json                         ~ 0.20 MB
 comlab/config/eras_sensitivity_masks.yaml      ~ 0.03 MB
 ─────────────────────────────────────────────────────────
-                                         total ~ 2.78 MB  (0.22 MB headroom)
+                     total 59,834 bytes measured (8 tracked files, T-AUD-177)
 ```
-
-The 12 FaultFamily values (live code `vocabulary.py`) are: `lean_condition`,
-`rich_mixture`, `misfire`, `sensor_fault`, `ecu_fault`, `no_fault`,
-`catalyst_failure`, `exhaust_leak`, `ignition_fault`, `mechanical_wear`,
-`cam_timing`, `non_starter`.
-
-Headroom of 220 KB allows ~25 additional KG nodes before a contract
-bump to 3.0 MB is needed.
 
 ### 2.3 No persistent state
 
@@ -185,7 +164,6 @@ trades stage budgets is allowed if and only if the sum stays ≤ 250 ms.
 | DNA projection (A.6) | §4.1 step 6 + §6 | 10 ms | Three frozen-Pydantic model builds |
 | Sanitized assembly (A.7) | §4.1 step 7 | 5 ms | Pure dict merge |
 | Fault-atlas walk (Stage B) | §4.2 | 60 ms | Up to 120 rule rows × ≤ 5 operator clauses each |
-| KG resolve (Stage C) | §4.3 | 5 ms | O(1) dict lookup for winner + ≤ 5 sibling lookups |
 | Power-loss analytics (Stage D) | §4.4 | 15 ms | Pure math; no I/O |
 | Serializer (Stage E) | §4.5 | 25 ms | Pydantic model dump (orjson is not used, T-AUD-18c) |
 | **Slack** | | **80 ms** | Cushion for GC pauses, jitter, future stages |
@@ -205,6 +183,8 @@ p95 of any stage exceeds 110 % of its budget.
 ---
 
 ## 4. Boot sequence
+
+Phases 2b-2d and 3, and the `kg` argument in phase 4, describe the retired v1 files (top note).
 
 COMLab boots once per process. Boot is split into four phases; each
 phase is fail-fast — a missing file at phase 2 aborts the process
@@ -310,7 +290,6 @@ built deterministically.
 | Stage A.5 (degradation) | `stage_a_degradation.ok` | `stage_a_degradation.partial_dna` (when GAS_DOMINANT: GASLab or OBD suppressed, or no OBD live data; T-COMA-21) | — |
 | Stage A.6 (projection) | `stage_a_projection.ok` | — | `stage_a_projection.err_internal` |
 | Stage B (walk) | `stage_b_walk.ok` (with `rules_evaluated`, `rules_truthy`, `winner_fault_id`) | `stage_b_walk.no_winner` (no rule fired) | — |
-| Stage C (KG) | `stage_c_kg.ok` | — | `stage_c_kg.err_lookup_miss` (registry/KG drift at runtime — should never happen) |
 | Stage D (analytics) | `stage_d_analytics.ok` | `stage_d_analytics.catalyst_unavailable` | — |
 | Stage E (serialize) | `stage_e_serialize.ok` | — | `stage_e_serialize.err_response_invalid` |
 | End-to-end | `pipeline.ok` (with total_latency_ms, severity_level) | — | `pipeline.aborted` (with originating error_code) |
@@ -430,6 +409,8 @@ sole job of the `comlab-validate` CI workflow. **Not implemented (T-AUD-18c):** 
 script nor the workflow exists.
 
 ### 7.1 What the script enforces (in order — fail-fast)
+
+Steps 1-3 and 5 name the retired v1 registry and KG files (top note).
 
 1. **Repo layout.** All paths in `COMLab_LLD.md §2` exist; no
    unexpected extra files in `comlab/config/kg/`.
@@ -559,7 +540,7 @@ inbound `vehicle_dna.schema_version`. **Not implemented (T-AUD-18c):** `Orchestr
 has no `schema_version` field. The UI may use this to render
 a "your data uses an older schema" hint if it cares; COMLab does not.
 
-### 9.2 KG file `schema_version`
+### 9.2 KG file `schema_version` — RETIRED (deleted in T-AUD-173)
 
 Each `kg/*.json` carries its own `schema_version`. The build-validation
 script (§7 step 2) requires every file to declare the same value, and
@@ -629,11 +610,9 @@ exercise.
 | Failure | Detection | Recovery | Operator action |
 |---|---|---|---|
 | Config file missing at boot | Phase 2 of boot (§4) | Process exits non-zero (78) before serving | Restore file from VCS; restart |
-| KG/registry drift at boot | Phase 3 of boot (§4) | Process exits non-zero (78) | Fix the offending PR (CI should have caught it — investigate why §7 step 3 passed) |
 | Pydantic validation error mid-session | Stage A.1 | Per-session abort `ERR-CONTRACT-001`; pipeline.aborted log; next session unaffected | None — producer-lab regression. Page producer-lab owner if rate spikes. |
 | Producer payload field missing that v1 contract requires | Stage A.1 | Per-session abort with field path | Same as above. |
 | Registry walk evaluates 0 truthy rules | Stage B step 5 | `OPTIMAL_HEALTH` verdict returned; `stage_b_walk.no_winner` WARN | None — legitimate outcome. Investigate if rate spikes above the historical baseline. |
-| KG lookup miss at runtime (`ERR-stage_c_kg.err_lookup_miss`) | Stage C | Should never happen; protected by §7 step 3. If it does → per-session abort, page COMLab owner | Inspect the offending fault_id; verify CI caught the drift |
 | Analytics divide-by-zero / NaN | Stage D | Internal stage error caught; pipeline.aborted with internal error | Page COMLab owner; reproduce with the session_id from the log |
 | Response serialise failure | Stage E | Same as analytics — caught, internal error | Page COMLab owner |
 | Process OOM | host signal | Process killed; restarted by supervisor | Investigate RSS growth — may indicate a regression in §2.1 ceiling |
@@ -728,4 +707,4 @@ Tight, yes/no, to lock in before first production deploy.
 - `docs/Vocabulary/SEMANTIC_CONTRACT.md` §10 — change-protocol semver rules
   inherited in §12.
 - `wiki/04_horizon_eras.md` — binding scope (petrol 1990–2010, Euro 1–5).
-- The shipped `comlab/` package (esp. `observability/_tracer.py`, `config/kg/`).
+- The shipped `comlab/` package (esp. `observability/_tracer.py`).
