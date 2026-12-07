@@ -3,7 +3,7 @@ C0001,wiki/OBDLab_KG_Wiki.md,3,30a7893836,,"**Module:** `obd_live_lab` | **Versi
 C0002,wiki/OBDLab_KG_Wiki.md,9,ae39f45f98,NON_DOMAIN,- `COMLab/docs/wiki/SEMANTIC_CONTRACT.md §4.4` — `OBDLivePayload` JSON schema (canonical output contract)
 C0003,wiki/OBDLab_KG_Wiki.md,10,bf8d48d0a4,,"- `COMLab/docs/wiki/DTC_VOCABULARY.md` — DTC taxonomy, routing tags, Mode 06 structure"
 C0004,wiki/OBDLab_KG_Wiki.md,14,cc37e08874,,"> - **Stabilised Idle (SI):** 650–900 RPM, warm, closed-loop, no accessory load."
-C0005,wiki/OBDLab_KG_Wiki.md,15,d6fe79c882,,"> - **Stress Idle (StI):** VIN-derived RPM (~4000 RPM typical), steady no-load in-bay rev — emitted by VINLab as `stress_idle_rpm_target`. **Replaces ""2500 RPM""** as the second measurement point used in earlier drafts. See `OBD_VOCABULARY.md §3.2`."
+C0005,wiki/OBDLab_KG_Wiki.md,15,9ab1dc6f2d,,"> - **Stress Idle (StI):** VIN-derived RPM (typically 3750 RPM), steady no-load in-bay rev — emitted by VINLab as `stress_idle_rpm_target`. **Replaces ""2500 RPM""** as the second measurement point used in earlier drafts. See `OBD_VOCABULARY.md §3.2`."
 C0006,wiki/OBDLab_KG_Wiki.md,19,e5ac0f4f81,NON_DOMAIN,## 1. Standards anchored
 C0007,wiki/OBDLab_KG_Wiki.md,23,cf3ce92cfd,,"| **SAE J1979 / J1979DA** | OBD-II PID definitions, Mode 01/02 | PID canonical names, units, ranges |"
 C0008,wiki/OBDLab_KG_Wiki.md,24,36466c33fa,,| **SAE J2012 / J2012DA** | DTC structure and definitions | See `DTC_VOCABULARY.md` |
@@ -35,7 +35,7 @@ C0033,wiki/OBDLab_KG_Wiki.md,110,fa28177efa,,| `shrtft1` | −100.0 | +99.22 | %
 C0034,wiki/OBDLab_KG_Wiki.md,111,d7e567437a,,| `longft1` | −100.0 | +99.22 | % | Bank 1 |
 C0035,wiki/OBDLab_KG_Wiki.md,112,d1b2d8f9b3,,| `shrtft2` | −100.0 | +99.22 | % | Only validated when `number_of_banks == 2` |
 C0036,wiki/OBDLab_KG_Wiki.md,113,9bc9df0a27,,| `longft2` | −100.0 | +99.22 | % | Only validated when `number_of_banks == 2` |
-C0037,wiki/OBDLab_KG_Wiki.md,114,551df9c0ca,,| `intake_air_temp_c` | −40 | 80 | °C | |
+C0037,wiki/OBDLab_KG_Wiki.md,114,b1898253da,,| `intake_air_temp_c` | −40 | 140 | °C | heat-soaked idle and non-intercooled turbo read above 80 |
 C0038,wiki/OBDLab_KG_Wiki.md,115,c56617332b,,| `throttle_pos_pct` | 0 | 100 | % | |
 C0039,wiki/OBDLab_KG_Wiki.md,116,20f5718d21,,| `control_module_voltage_v` | 0 | 18 | V | |
 C0040,wiki/OBDLab_KG_Wiki.md,119,1d936bf7f4,,**Contract rule:** `shrtft2` and `longft2` must be `null` (not `0.0`) when `number_of_banks == 1`. Emitting `0.0` for absent bank fields is a `SEMANTIC_CONTRACT` violation.
@@ -73,332 +73,332 @@ C0071,wiki/OBDLab_KG_Wiki.md,186,b9e8378e21,NON_DOMAIN,"""freeze_frame_pids"": {
 C0072,wiki/OBDLab_KG_Wiki.md,196,e0ba6b9670,,| `o2_normalization_mode` | Internal O2NormalizationMode enum | Not exposed |
 C0073,wiki/OBDLab_KG_Wiki.md,201,e926455e31,NON_DOMAIN,## 6. OBDLab enum declarations
 C0074,wiki/OBDLab_KG_Wiki.md,203,549972d89c,NON_DOMAIN,### 6.1 RpmStateBucket — see `SEMANTIC_CONTRACT.md §8`
-C0075,wiki/OBDLab_KG_Wiki.md,207,36db4f41c8,,"STABILIZED_IDLE         = ""STABILIZED_IDLE""         # 650–900 RPM, load < 30%"
-C0076,wiki/OBDLab_KG_Wiki.md,208,e55b9eb36b,,"REGULATORY_HIGH_IDLE    = ""REGULATORY_HIGH_IDLE""    # 2200–2800 RPM — regulatory 2-speed idle test"
-C0077,wiki/OBDLab_KG_Wiki.md,209,1af86af268,,"STRESS_IDLE             = ""STRESS_IDLE""             # VIN-derived 3000–4500 RPM, no-load clinical test"
-C0078,wiki/OBDLab_KG_Wiki.md,210,4cb00b5c5d,,"COLD_OPEN_LOOP_INVALID  = ""COLD_OPEN_LOOP_INVALID""  # ECT < 75 °C — freeze all analytics"
-C0079,wiki/OBDLab_KG_Wiki.md,213,6e1da1d787,,"**History:** `REGULATORY_HIGH_IDLE` was `HIGH_IDLE_LOAD` in OBDLab BP early drafts. `STRESS_IDLE` is the new clinical measurement point superseding the old ""2500 RPM"" second measurement. See `OBD_VOCABULARY.md §3`."
-C0080,wiki/OBDLab_KG_Wiki.md,215,a7a25009db,NON_DOMAIN,### 6.2 VERoutingMode — OBDLab-internal
-C0081,wiki/OBDLab_KG_Wiki.md,224,9b9e21eb38,,Maps 1-to-1 to `AirMeteringStrategy` (`OBD_VOCABULARY.md §4.2`). `VERoutingMode` is the OBDLab-internal execution view; `AirMeteringStrategy` is the cross-lab vocabulary term. They always agree.
-C0082,wiki/OBDLab_KG_Wiki.md,226,eef9b50e61,,### 6.3 O2NormalizationMode — OBDLab-internal
-C0083,wiki/OBDLab_KG_Wiki.md,229,a6fb757f09,,class O2NormalizationMode(StrEnum):
-C0084,wiki/OBDLab_KG_Wiki.md,230,24bb7fc07d,,"NARROWBAND_VOLTAGE_TO_LAMBDA       = ""NARROWBAND_VOLTAGE_TO_LAMBDA""       # 0.1–0.9 V → lambda mapping"
-C0085,wiki/OBDLab_KG_Wiki.md,232,4f772cddd4,,"WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA  = ""WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA""  # WB sensor, NB sim output → 3-zone mapping"
-C0086,wiki/OBDLab_KG_Wiki.md,235,490e93e2ea,,Driven by `VinDNA.upstream_o2_type`. See §11.
-C0087,wiki/OBDLab_KG_Wiki.md,237,c7f455eac5,NON_DOMAIN,### 6.4 VEValidity — OBDLab-internal
-C0088,wiki/OBDLab_KG_Wiki.md,242,9ab6c613da,,"FAULT_VE_IDLE_COLLAPSE   = ""FAULT_VE_IDLE_COLLAPSE""   # VE < 50% at STABILIZED_IDLE"
-C0089,wiki/OBDLab_KG_Wiki.md,243,bbcd1820a6,,"FAULT_MAF_CONTAMINATION  = ""FAULT_MAF_CONTAMINATION""  # VE < 65% at STRESS_IDLE + positive TFT"
-C0090,wiki/OBDLab_KG_Wiki.md,244,9a6fc39158,,"FAULT_VE_SENSOR_SKEW     = ""FAULT_VE_SENSOR_SKEW""     # VE > 85% at idle on NA engine"
-C0091,wiki/OBDLab_KG_Wiki.md,248,b5829cd5de,NON_DOMAIN,### 6.5 TrimAnalyticsGate — OBDLab-internal
-C0092,wiki/OBDLab_KG_Wiki.md,253,0c2b5a838b,,"ENGINE_COLD             = ""ENGINE_COLD""             # coolant_temp_c < 70"
-C0093,wiki/OBDLab_KG_Wiki.md,255,15e454c15e,,"O2_FAULT_ACTIVE         = ""O2_FAULT_ACTIVE""         # active P0130–P0161"
-C0094,wiki/OBDLab_KG_Wiki.md,256,eb75d19baf,,"CKP_CMP_FAULT_ACTIVE    = ""CKP_CMP_FAULT_ACTIVE""    # active P0335 / P0340"
-C0095,wiki/OBDLab_KG_Wiki.md,257,33e288ae0c,,"CODES_RECENTLY_CLEARED  = ""CODES_RECENTLY_CLEARED""  # < 1 drive cycle since codes_cleared"
-C0096,wiki/OBDLab_KG_Wiki.md,260,994a2a0f01,NON_DOMAIN,"SEMANTIC_ERROR          = ""SEMANTIC_ERROR""          # Physics Gate violation (§4)"
-C0097,wiki/OBDLab_KG_Wiki.md,263,b8991946ac,NON_DOMAIN,### 6.6 NodeSensorStatus — OBDLab-internal
-C0098,wiki/OBDLab_KG_Wiki.md,275,c2d2bb8897,,### 6.7 O2FailureMode — OBDLab-internal
-C0099,wiki/OBDLab_KG_Wiki.md,278,086b3b4dd6,,class O2FailureMode(StrEnum):
-C0100,wiki/OBDLab_KG_Wiki.md,279,519a2c540e,,"STUCK_LEAN          = ""STUCK_LEAN""          # pinned < 0.2 V (narrowband)"
-C0101,wiki/OBDLab_KG_Wiki.md,280,25f2a5c588,,"STUCK_RICH          = ""STUCK_RICH""          # pinned > 0.85 V (narrowband)"
-C0102,wiki/OBDLab_KG_Wiki.md,281,59cdd9f6a4,,"SLUGGISH            = ""SLUGGISH""            # rise/fall time > 100 ms"
-C0103,wiki/OBDLab_KG_Wiki.md,283,94adcc2403,,"WRONG_CENTERLINE    = ""WRONG_CENTERLINE""    # bias drift from 0.45 V stoich centre"
-C0104,wiki/OBDLab_KG_Wiki.md,284,62c085c7d9,,"HEATER_FAULT        = ""HEATER_FAULT""        # heater resistance outside 4–14 Ω"
-C0105,wiki/OBDLab_KG_Wiki.md,289,cd94c92396,NON_DOMAIN,## 7. Alias normalization table
-C0106,wiki/OBDLab_KG_Wiki.md,293,f005647b1a,,| OBDLab BP / wiki alias | Canonical JSON field | Authority | SAE J1979 PID |
-C0107,wiki/OBDLab_KG_Wiki.md,295,33892b50a4,,| `pid_engine_speed` | `engine_rpm` | OBD_VOCAB §2 | `010C` |
-C0108,wiki/OBDLab_KG_Wiki.md,296,c37e232406,,| `pid_engine_coolant_temp` / ECT | `coolant_temp_c` | OBD_VOCAB §2 | `0105` |
-C0109,wiki/OBDLab_KG_Wiki.md,297,47a65e454a,,| `pid_engine_load` / Calculated Load | `calculated_engine_load_pct` | OBD_VOCAB §2 | `0104` |
-C0110,wiki/OBDLab_KG_Wiki.md,298,8a177d3731,,| `pid_mass_airflow` / MAF | `mass_airflow_gps` | OBD_VOCAB §2 | `0110` |
-C0111,wiki/OBDLab_KG_Wiki.md,299,3bf6188a8a,,| `pid_manifold_absolute_pressure` / MAP | `manifold_vacuum_kpa` | OBD_VOCAB §2 | `010B` |
-C0112,wiki/OBDLab_KG_Wiki.md,300,180acb3e1c,,| `pid_short_term_fuel_trim` / STFT | `shrtft1` (Bank 1) | OBD_VOCAB §2 | `0106` |
-C0113,wiki/OBDLab_KG_Wiki.md,301,369d4951bf,,| `pid_long_term_fuel_trim` / LTFT | `longft1` (Bank 1) | OBD_VOCAB §2 | `0107` |
-C0114,wiki/OBDLab_KG_Wiki.md,302,cc9b4c3ae7,,| STFT Bank 2 | `shrtft2` | OBD_VOCAB §2 | `0108` |
-C0115,wiki/OBDLab_KG_Wiki.md,303,dd8d994635,,| LTFT Bank 2 | `longft2` | OBD_VOCAB §2 | `0109` |
-C0116,wiki/OBDLab_KG_Wiki.md,304,cf066b3eeb,NON_DOMAIN,| `calculated_total_fuel_trim` / TFT | `total_trim_correction_delta` | OBD_VOCAB §2 | (derived) |
-C0117,wiki/OBDLab_KG_Wiki.md,305,c1000f74aa,NON_DOMAIN,| `resolved_obd_lambda` / `normalized_obd_lambda` | `normalized_obd_lambda` | OBD_VOCAB §5 | (derived) |
-C0118,wiki/OBDLab_KG_Wiki.md,306,be742dcf61,NON_DOMAIN,| `calculated_ve` | (internal only — not emitted) | OBD_VOCAB §5 | (derived) |
-C0119,wiki/OBDLab_KG_Wiki.md,307,d7f023e032,NON_DOMAIN,| `current_engine_state_bucket` (old BP name) | `rpm_state_bucket` | SEMANTIC_CONTRACT §8 | — |
-C0120,wiki/OBDLab_KG_Wiki.md,308,9c1d47efeb,NON_DOMAIN,| `HIGH_IDLE_LOAD` (superseded) | `REGULATORY_HIGH_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.1 | — |
-C0121,wiki/OBDLab_KG_Wiki.md,309,f00933ee2f,,| stress idle / ~4000 RPM second measurement | `STRESS_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.2 | — |
-C0122,wiki/OBDLab_KG_Wiki.md,310,fdf1227d66,NON_DOMAIN,| `air_metering_strategy` (OBDLab BP) | `air_metering_strategy` (in VinDNA) | OBD_VOCAB §4.2 | — |
-C0123,wiki/OBDLab_KG_Wiki.md,311,bf4291dfc8,,| `upstream_o2_sensor_type` (OBDLab BP) | `upstream_o2_type` (in VinDNA) | SEMANTIC_CONTRACT §6.3 | — |
-C0124,wiki/OBDLab_KG_Wiki.md,312,13f82223d5,NON_DOMAIN,"| `has_turbocharged_induction` (OBDLab BP) | `induction_type == ""TURBOCHARGED""` (in VinDNA) | SEMANTIC_CONTRACT §8 | — |"
-C0125,wiki/OBDLab_KG_Wiki.md,313,5094c7663c,NON_DOMAIN,| stress idle RPM target | `stress_idle_rpm_target` (in VinDNA) | OBD_VOCAB §4.4 | — |
-C0126,wiki/OBDLab_KG_Wiki.md,315,1efe4c5103,,"**Disambiguation:** `manifold_vacuum_kpa` is **absolute pressure in kPa**, not negative gauge pressure. Low kPa = high vacuum. Normal warm idle: 25–35 kPa (≈18–22"" Hg at sea level)."
-C0127,wiki/OBDLab_KG_Wiki.md,319,42640aa167,NON_DOMAIN,## 8. Engine state bucketing
-C0128,wiki/OBDLab_KG_Wiki.md,321,36911c6641,NON_DOMAIN,### 8.1 Bucket definitions
-C0129,wiki/OBDLab_KG_Wiki.md,323,6c0f0773ca,NON_DOMAIN,See `OBD_VOCABULARY.md §3.3` for the authoritative table.
-C0130,wiki/OBDLab_KG_Wiki.md,327,e3a6ae1730,,| `STABILIZED_IDLE` | 650–900 | < 30% | Full — primary diagnosis state |
-C0131,wiki/OBDLab_KG_Wiki.md,328,b51a5c6694,,| `REGULATORY_HIGH_IDLE` | 2200–2800 | 15–40% | Regulatory baseline (cases corpus) |
-C0132,wiki/OBDLab_KG_Wiki.md,329,781af8b600,,| `STRESS_IDLE` | VIN-derived 3000–4500 | 40–60% | Clinical load test — exposes load-dependent faults |
-C0133,wiki/OBDLab_KG_Wiki.md,330,d5e5cefbef,NON_DOMAIN,| `COLD_OPEN_LOOP_INVALID` | any | any | All analytics frozen (§4.1) |
-C0134,wiki/OBDLab_KG_Wiki.md,332,47abca563f,NON_DOMAIN,### 8.2 YAML bucketing rules (`obd_translation_rules.yaml`)
-C0135,wiki/OBDLab_KG_Wiki.md,340,dff914febe,,"value: [650, 900]"
-C0136,wiki/OBDLab_KG_Wiki.md,343,b81cae93e7,,value: 30.0
-C0137,wiki/OBDLab_KG_Wiki.md,350,c0e032350c,,tolerance_pct: 10
-C0138,wiki/OBDLab_KG_Wiki.md,353,0b60d4b56a,,"value: [10.0, 60.0]"
-C0139,wiki/OBDLab_KG_Wiki.md,354,5992435bca,,"notes: ""Supersedes former HIGH_IDLE_LOAD at 2200-2600 RPM"""
-C0140,wiki/OBDLab_KG_Wiki.md,360,95df9ed5f4,,value: 75.0
-C0141,wiki/OBDLab_KG_Wiki.md,361,542b63c721,,priority: 1    # evaluated first regardless of RPM
-C0142,wiki/OBDLab_KG_Wiki.md,364,f1f67b7b73,NON_DOMAIN,### 8.3 `STRESS_IDLE` RPM per VIN
-C0143,wiki/OBDLab_KG_Wiki.md,366,2264873bec,NON_DOMAIN,`stress_idle_rpm_target` is emitted by VINLab and consumed by OBDLab. OBDLab uses it to define the `STRESS_IDLE` bucket window and to prompt the technician for the correct RPM to hold. See `OBD_VOCABULARY.md §3.2` for the per-Euro-tier example table.
-C0144,wiki/OBDLab_KG_Wiki.md,370,44efcf7bc2,NON_DOMAIN,## 9. Analytics preconditions
-C0145,wiki/OBDLab_KG_Wiki.md,376,e75bbb4b86,,| Engine warm | `coolant_temp_c ≥ 70` | `ENGINE_COLD` |
-C0146,wiki/OBDLab_KG_Wiki.md,378,fed7bd5fe7,,| No O₂ fault | No active P0130–P0161 | `O2_FAULT_ACTIVE` |
-C0147,wiki/OBDLab_KG_Wiki.md,379,6ee392a5c5,,| No CKP/CMP fault | No active P0335 / P0340 | `CKP_CMP_FAULT_ACTIVE` |
-C0148,wiki/OBDLab_KG_Wiki.md,380,d9990ed1ba,,| Codes not recently cleared | ≥ 1 drive cycle since `codes_cleared` | `CODES_RECENTLY_CLEARED` |
-C0149,wiki/OBDLab_KG_Wiki.md,383,dc3facbc0d,,| Semantic gates pass | §4 Physics Gates 1–4 all pass | `SEMANTIC_ERROR` |
-C0150,wiki/OBDLab_KG_Wiki.md,387,09b31e79f3,NON_DOMAIN,## 10. VE computation
-C0151,wiki/OBDLab_KG_Wiki.md,389,03a0ed8d4c,NON_DOMAIN,### 10.1 Formula (Speed-Density Ideal Gas)
-C0152,wiki/OBDLab_KG_Wiki.md,392,fbc2b09ef1,,VE (%) = [MAF(g/s) × 28.97 × (IAT(°C) + 273.15)]
-C0153,wiki/OBDLab_KG_Wiki.md,393,c751457436,,──────────────────────────────────────────── × 100
-C0154,wiki/OBDLab_KG_Wiki.md,394,42ebfff4e6,,[MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 8.314]
-C0155,wiki/OBDLab_KG_Wiki.md,401,f3c9ef2c11,NON_DOMAIN,### 10.2 Polymorphic routing (by VERoutingMode)
-C0156,wiki/OBDLab_KG_Wiki.md,412,d301833127,NON_DOMAIN,formula (§10.1)    from MAP+RPM+Disp  from MAF+RPM+Disp
-C0157,wiki/OBDLab_KG_Wiki.md,420,0dbcbcc00e,,Emulated_MAF = (MAP × RPM × Displacement) / (2 × R × IAT_K) × (target_VE / 100)
-C0158,wiki/OBDLab_KG_Wiki.md,425,35e4ce5003,,Inferred_MAP = (MAF × R × IAT_K) / (RPM × Displacement / 2)
-C0159,wiki/OBDLab_KG_Wiki.md,428,1bb6cfaccf,NON_DOMAIN,### 10.3 VE validation triggers
-C0160,wiki/OBDLab_KG_Wiki.md,432,d4141ff047,,| `STABILIZED_IDLE` | 60–75% | `< 50%` → `FAULT_VE_IDLE_COLLAPSE` (structural exhaust restriction) | `> 85%` on NA engine → `FAULT_VE_SENSOR_SKEW` (calibration error) |
-C0161,wiki/OBDLab_KG_Wiki.md,433,2b9f27ad2e,,| `STRESS_IDLE` | 75–85% | `< 65%` AND TFT `> +15%` → `FAULT_MAF_CONTAMINATION` | `> 95%` → forced induction suspected |
-C0162,wiki/OBDLab_KG_Wiki.md,435,7c30696ec1,NON_DOMAIN,### 10.4 Sub-module YAML config
-C0163,wiki/OBDLab_KG_Wiki.md,438,8cd26b386f,,"version: ""3.1"""
-C0164,wiki/OBDLab_KG_Wiki.md,450,832360bb9b,,"formula: ""((MAF * 28.97 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 8.314)) * 100"""
-C0165,wiki/OBDLab_KG_Wiki.md,455,c88cb87253,NON_DOMAIN,## 11. O₂ Normalisation
-C0166,wiki/OBDLab_KG_Wiki.md,457,896405600e,NON_DOMAIN,§11.1 Narrowband → lambda (NARROWBAND_VOLTAGE_TO_LAMBDA)
-C0167,wiki/OBDLab_KG_Wiki.md,458,e431345e6a,NON_DOMAIN,§11.2 Wideband passthrough (WIDEBAND_PASSTHROUGH)
-C0168,wiki/OBDLab_KG_Wiki.md,459,72038021e0,NON_DOMAIN,§11.3 Wideband-NB-sim → lambda (WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)
-C0169,wiki/OBDLab_KG_Wiki.md,461,a7410a5b0f,,OBDLab outputs a single `normalized_obd_lambda` regardless of upstream sensor technology. Routing driven by `VinDNA.upstream_o2_type`.
-C0170,wiki/OBDLab_KG_Wiki.md,463,a56d415a06,NON_DOMAIN,### 11.1 Narrowband → lambda (NARROWBAND_VOLTAGE_TO_LAMBDA)
-C0171,wiki/OBDLab_KG_Wiki.md,466,a167c683ee,,Input: pid_o2_sensor_voltage_b1s1 (0.1 – 0.9 V)
-C0172,wiki/OBDLab_KG_Wiki.md,468,97f2e6695d,,Voltage 0.10 – 0.40 V  →  LEAN_STATE        →  normalized_obd_lambda ≈ 1.05
-C0173,wiki/OBDLab_KG_Wiki.md,469,f0c3395595,,Voltage 0.41 – 0.49 V  →  STOICH_APPROACH   →  normalized_obd_lambda = 1.00
-C0174,wiki/OBDLab_KG_Wiki.md,470,e3092191d6,,Voltage 0.50 V          →  STOICHIOMETRIC    →  normalized_obd_lambda = 1.00
-C0175,wiki/OBDLab_KG_Wiki.md,471,903fe00c1e,,Voltage 0.51 – 0.59 V  →  STOICH_RICH_SIDE  →  normalized_obd_lambda = 1.00
-C0176,wiki/OBDLab_KG_Wiki.md,472,d1436ccb9b,,Voltage 0.60 – 0.90 V  →  RICH_STATE        →  normalized_obd_lambda ≈ 0.95
-C0177,wiki/OBDLab_KG_Wiki.md,477,bce4d97c22,NON_DOMAIN,Narrowband numerical thresholds for pattern matching (see `OBD_VOCABULARY.md §12.1` for full table):
-C0178,wiki/OBDLab_KG_Wiki.md,481,d3be06ef45,,| Stoichiometric centre | ~0.45 V | Drift = `WRONG_CENTERLINE` bias |
-C0179,wiki/OBDLab_KG_Wiki.md,482,668ebe6efa,,| Cross-counts at StI | ≥ 8 per 10 s | < 8 = `SLUGGISH` |
-C0180,wiki/OBDLab_KG_Wiki.md,483,c4f67fcc0f,,| Switching frequency (MPI) | 2–5 Hz | < 0.5 Hz = `SLUGGISH` / `DEAD` |
-C0181,wiki/OBDLab_KG_Wiki.md,484,86992064da,,| Rise time | < 100 ms | > 100 ms = `SLUGGISH` |
-C0182,wiki/OBDLab_KG_Wiki.md,486,57a66dbbde,NON_DOMAIN,### 11.2 Wideband passthrough (WIDEBAND_PASSTHROUGH)
-C0183,wiki/OBDLab_KG_Wiki.md,497,7463509cd4,NON_DOMAIN,### 11.3 Wideband-in-NB-simulation (WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)
-C0184,wiki/OBDLab_KG_Wiki.md,500,b11104beb3,,Input: pid_oxygen_sensor_volts (0–1 V simulated NB signal from aftermarket WB controller)
-C0185,wiki/OBDLab_KG_Wiki.md,502,0fc536276c,,Transformation: 3-ZONE_VOLTAGE_TO_LAMBDA (same mapping as §11.1)
-C0186,wiki/OBDLab_KG_Wiki.md,503,d447c2cbf8,,— Physically a wideband sensor; ECU sees 0–1 V simulated NB signal
-C0187,wiki/OBDLab_KG_Wiki.md,507,b30b5306d2,,"Output: (lambda, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)"
-C0188,wiki/OBDLab_KG_Wiki.md,510,9229d38edd,NON_DOMAIN,### 11.4 Sensor bias detection rule
-C0189,wiki/OBDLab_KG_Wiki.md,514,5845abe925,,| Lean (< 0.4 V) | Rich (λ < 0.95) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
-C0190,wiki/OBDLab_KG_Wiki.md,515,83b9fab197,,| Rich (> 0.6 V) | Lean (λ > 1.05) | Narrowband biased HIGH — ECU pulls fuel on false-rich signal | `O2_SENSOR_BIASED_HIGH` |
-C0191,wiki/OBDLab_KG_Wiki.md,516,3ec0a7f9cf,,| Normal switching | `|obd_lambda − gas_lambda| ≥ 0.08` | `perception_contradiction` — suspect catalyst or probe | — |
-C0192,wiki/OBDLab_KG_Wiki.md,520,2e3ab7efae,NON_DOMAIN,## 12. Trim vector computation
-C0193,wiki/OBDLab_KG_Wiki.md,522,dfe580ab49,NON_DOMAIN,### 12.1 Total Fuel Trim (TFT)
-C0194,wiki/OBDLab_KG_Wiki.md,525,4bb0c01509,,total_trim_correction_delta    = shrtft1 + longft1    (Bank 1)
-C0195,wiki/OBDLab_KG_Wiki.md,526,7cf5186a6d,,total_trim_correction_delta_b2 = shrtft2 + longft2    (Bank 2 — V engines only)
-C0196,wiki/OBDLab_KG_Wiki.md,530,7dfabd704c,,- `±10%` total: healthy operating range
-C0197,wiki/OBDLab_KG_Wiki.md,531,a2237e2e78,,- `±25%`: ECU DTC trigger threshold (P0171 / P0172 / P0174 / P0175)
-C0198,wiki/OBDLab_KG_Wiki.md,532,0f7e4664a3,,- `±127%`: register saturation — any magnitude beyond ±25% is diagnostically floor/ceiling; the exact number is meaningless
-C0199,wiki/OBDLab_KG_Wiki.md,534,cfe281d826,NON_DOMAIN,### 12.2 STFT/LTFT delta rules
-C0200,wiki/OBDLab_KG_Wiki.md,536,b68c6db077,NON_DOMAIN,See `OBD_VOCABULARY.md §18` for the full canonical rules. Summary:
-C0201,wiki/OBDLab_KG_Wiki.md,543,8ac2609dbc,NON_DOMAIN,### 12.3 Bank comparison (V engines)
-C0202,wiki/OBDLab_KG_Wiki.md,545,a8c367c7ae,NON_DOMAIN,See `OBD_VOCABULARY.md §18.3`. Summary:
-C0203,wiki/OBDLab_KG_Wiki.md,551,11dea38e35,,"| Banks drift opposite directions | Sensor fault on ≥ 1 bank, or exhaust crossover/swap |"
-C0204,wiki/OBDLab_KG_Wiki.md,557,7a5ad18b53,NON_DOMAIN,"**Cross-reference:** `OBD_VOCABULARY.md §11` covers normal ranges, RPM-dependence decision tree, truth-vs-perception cross-check, and full precondition list. This section adds OBDLab-specific supplementary techniques."
-C0205,wiki/OBDLab_KG_Wiki.md,565,b07259a1da,,SI trim POSITIVE (> +10%)
-C0206,wiki/OBDLab_KG_Wiki.md,571,a43e25b0f3,,├─ Worsens at StI (> +25%)            → FUEL DELIVERY fault
-C0207,wiki/OBDLab_KG_Wiki.md,578,77f2e184b3,,SI trim NEGATIVE (< −10%)
-C0208,wiki/OBDLab_KG_Wiki.md,601,9f411634ff,,**Snap throttle O₂ test:** Rapid throttle snap → narrowband O₂ voltage should dive lean then snap rich. Delayed response (> 100 ms) = `SLUGGISH` sensor.
-C0209,wiki/OBDLab_KG_Wiki.md,605,5176be8130,,## Domain reference — O₂ sensor diagnostics (from `master_o2_sensor_guide.md`)
-C0210,wiki/OBDLab_KG_Wiki.md,607,0cde49908d,NON_DOMAIN,"**Cross-reference:** `OBD_VOCABULARY.md §12` covers numerical thresholds, wideband specs, and failure taxonomy. This section adds OBDLab-specific context."
-C0211,wiki/OBDLab_KG_Wiki.md,612,89b37f4e85,,"B1S1  =  Bank 1, upstream (pre-cat — primary feedback sensor)"
-C0212,wiki/OBDLab_KG_Wiki.md,613,d8659d2199,,"B1S2  =  Bank 1, downstream (post-cat — catalyst monitor)"
-C0213,wiki/OBDLab_KG_Wiki.md,614,fe48dee87c,,"B2S1  =  Bank 2, upstream"
-C0214,wiki/OBDLab_KG_Wiki.md,615,4f17ae8315,,"B2S2  =  Bank 2, downstream"
-C0215,wiki/OBDLab_KG_Wiki.md,620,d9b897f58c,,If rear (B1S2) cross-count rate ≥ 0.5 × front (B1S1) → suspect **catalyst failure** before the rear sensor. A healthy catalyst stores oxygen and suppresses rear switching. Vigorous rear switching = catalyst has lost OSC (oxygen storage capacity).
-C0216,wiki/OBDLab_KG_Wiki.md,626,09cf12a8a0,,| P0130–P0137 | B1S1 | Circuit / signal range |
-C0217,wiki/OBDLab_KG_Wiki.md,627,a3aae38dc5,,| P0138–P0145 | B1S2 | Circuit / signal range |
-C0218,wiki/OBDLab_KG_Wiki.md,628,f384d2de51,,| P0150–P0167 | B2S1 / B2S2 | Circuit / signal range |
-C0219,wiki/OBDLab_KG_Wiki.md,629,b9ab99208f,,| P0030 / P0036 / P0050 / P0056 | All | Heater control circuit |
-C0220,wiki/OBDLab_KG_Wiki.md,630,809c2c12a1,,| P2A00–P2A03 | B1S1–B2S2 | Wideband-specific AFR sensor fault |
-C0221,wiki/OBDLab_KG_Wiki.md,640,4216c27092,,| Lambda window for conversion | 0.97 – 1.03 |
-C0222,wiki/OBDLab_KG_Wiki.md,641,a42c3dad51,,| Light-off temperature | ~250 – 300 °C |
-C0223,wiki/OBDLab_KG_Wiki.md,642,ce46669661,,| Misfire damage threshold | > 1 % of combustion events |
-C0224,wiki/OBDLab_KG_Wiki.md,646,5614639bbb,,- ECT ≥ 70 °C — steady 2000–3000 RPM — closed loop
-C0225,wiki/OBDLab_KG_Wiki.md,647,3802c22dee,,- No active P0300–P0312 (misfires would damage the catalyst)
-C0226,wiki/OBDLab_KG_Wiki.md,648,11ecb0242b,,- No active P0171 / P0172 / P0174 / P0175 (mixture imbalance confounds reading)
-C0227,wiki/OBDLab_KG_Wiki.md,649,d54d7791c4,,- ≥ 1 drive cycle since `codes_cleared`
-C0228,wiki/OBDLab_KG_Wiki.md,651,ed009ea099,,> **Freeze-frame flag:** If freeze-frame ECT for P0420 < 70 °C → flag `dtc_set_outside_enable_window` and demote catalyst-failure candidate.
-C0229,wiki/OBDLab_KG_Wiki.md,653,a20022f792,,### P0420 diagnosis sequence
-C0230,wiki/OBDLab_KG_Wiki.md,656,98e6f4b33f,,Step 1  Confirm ECT ≥ 70 °C at DTC set time (freeze-frame ECT)
-C0231,wiki/OBDLab_KG_Wiki.md,657,e1de59f945,,Step 2  Check for active misfire or trim DTC — resolve primary fault first
-C0232,wiki/OBDLab_KG_Wiki.md,658,d310e16037,,Step 3  Live downstream O₂: flat/slow = catalyst working; active switching = catalyst dead
-C0233,wiki/OBDLab_KG_Wiki.md,659,604a17aaf0,,Step 4  Switching ratio: rear cross-count ≥ 0.5 × front → replace catalyst
-C0234,wiki/OBDLab_KG_Wiki.md,660,5dee4999eb,,Step 5  Check for exhaust air leak upstream of rear O₂ sensor (false lean signal)
-C0235,wiki/OBDLab_KG_Wiki.md,661,5ad221bb6a,,Step 6  Check for silicone or coolant contamination of rear O₂ sensor
-C0236,wiki/OBDLab_KG_Wiki.md,662,2c35ab9722,,Step 7  Check for aftermarket catalyst (genuine conversion but insufficient OSC for OBD monitor)
-C0237,wiki/OBDLab_KG_Wiki.md,665,6617c3499a,,### False P0420 cluster
-C0238,wiki/OBDLab_KG_Wiki.md,667,ca99787e67,,P0420 can set without genuine catalyst failure when: exhaust air leak upstream of B1S2 / silicone sensor contamination / aftermarket catalyst with low OSC / engine running rich (low O₂ throughput masks a dead catalyst — `Catalyst_Masking_Rich` pattern).
-C0239,wiki/OBDLab_KG_Wiki.md,673,c37a33ccdb,,| Idle backpressure | < 1.5 psi | ≥ 1.5 psi |
-C0240,wiki/OBDLab_KG_Wiki.md,674,0577923bfd,,| 2500 RPM backpressure | < 3.0 psi | ≥ 3.0 psi |
-C0241,wiki/OBDLab_KG_Wiki.md,675,d81961ef0b,,| Snap-throttle peak backpressure | ≤ 5 psi | > 5 psi |
-C0242,wiki/OBDLab_KG_Wiki.md,676,2d222cad5b,,| IR delta (outlet − inlet) | ≥ 20 °C | < 20 °C = not converting |
-C0243,wiki/OBDLab_KG_Wiki.md,682,ffc183004e,,"**Cross-reference:** `DTC_VOCABULARY.md` covers the full taxonomy, canonical regex, routing tags, freeze-frame fields, and Mode 06 structure. This section covers OBDLab-specific DTC handling rules only."
-C0244,wiki/OBDLab_KG_Wiki.md,686,4f58c0489a,,"- `P0xxx`, `P2xxx`, `P34xx–P39xx` → portable across vehicles; fully decoded"
-C0245,wiki/OBDLab_KG_Wiki.md,687,f2a34e9f56,,"- `P1xxx`, `P30xx–P33xx` → manufacturer-specific → flag `dtc_manufacturer_specific`, demote until make known"
-C0246,wiki/OBDLab_KG_Wiki.md,693,60aac1b11a,,"| **A — Emissions-critical** | MIL on immediately on first detection. Flashing MIL = catalyst damage imminent. | P0300–P0312, P0171/P0172/P0174/P0175 |"
-C0247,wiki/OBDLab_KG_Wiki.md,694,4adfbb4718,,"| **B — Emissions-related** | MIL on second consecutive failing drive cycle | P0420/P0430, EVAP family |"
-C0248,wiki/OBDLab_KG_Wiki.md,696,1b8d2444ba,,**Rule:** Flashing MIL during active misfire P030x → force `severity_level = CRITICAL_IMMEDIATE_STOP` regardless of confidence score.
-C0249,wiki/OBDLab_KG_Wiki.md,702,a02669c045,,| Mode $03 (confirmed stored) | Full weight |
-C0250,wiki/OBDLab_KG_Wiki.md,703,d627859a12,,"| Mode $07 (pending) | Half weight — surface as ""pending"" hint |"
-C0251,wiki/OBDLab_KG_Wiki.md,704,b4dceefc3d,,| Mode $0A (permanent) | Full weight — cannot be cleared by scan tool |
-C0252,wiki/OBDLab_KG_Wiki.md,705,6373d23bac,,| After `codes_cleared` | Demote trim-derived faults for ≥ 1 drive cycle |
-C0253,wiki/OBDLab_KG_Wiki.md,710,7a8f8fdba9,,- `ff_coolant_temp < 70` → fault set during warm-up → flag `dtc_set_during_warmup`.
-C0254,wiki/OBDLab_KG_Wiki.md,715,b4e6071de7,,- P0420 with no trim DTC and no misfire DTC = the **only** configuration where catalyst replacement is plausible.
-C0255,wiki/OBDLab_KG_Wiki.md,717,297ce59ead,,- Codes cleared + no DTCs: trims reset; cannot be interpreted for ≥ 1 drive cycle.
-C0256,wiki/OBDLab_KG_Wiki.md,721,ab2a04a3bd,,## Domain reference — 28 live fault profiles (from `OBD Live PID Diagnostic Profiles.md`)
-C0257,wiki/OBDLab_KG_Wiki.md,723,b072531778,,"Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) to expected PID behaviour at SI (Stabilised Idle, 650–900 RPM) and StI (Stress Idle, VIN-derived ~4000 RPM)."
-C0258,wiki/OBDLab_KG_Wiki.md,725,e802b0ce0a,,**Sign convention:** Positive STFT/LTFT = ECU adding fuel (engine running lean). Negative = ECU removing fuel (engine running rich). λ > 1.0 = lean; λ < 1.0 = rich.
-C0259,wiki/OBDLab_KG_Wiki.md,729,f0041f92ef,,### Profile 1 — `NORMAL_OPERATION`
-C0260,wiki/OBDLab_KG_Wiki.md,733,579af4c43b,,| STFT | −5 to +5% | −5 to +5% | Well-adapted |
-C0261,wiki/OBDLab_KG_Wiki.md,734,9bbfa6f090,,| LTFT | −10 to +10% | Same | Stable long-term map |
-C0262,wiki/OBDLab_KG_Wiki.md,735,1681ae8c5a,,| Wideband λ | 0.97–1.03 | 0.97–1.03 | Stoichiometric |
-C0263,wiki/OBDLab_KG_Wiki.md,736,62997f466c,,"| O₂ (narrowband) | 0.1–0.9 V switching, 2–5 Hz | Active switching | Healthy oscillation |"
-C0264,wiki/OBDLab_KG_Wiki.md,737,47b23a53a0,,| Downstream O₂ | Flat (0.4–0.6 V) | Flat | Catalyst buffering |
-C0265,wiki/OBDLab_KG_Wiki.md,738,2b96508a2d,,| MAP | 25–35 kPa | 40–60 kPa | Normal vacuum / load |
-C0266,wiki/OBDLab_KG_Wiki.md,744,a629555808,,### Profile 2 — `RICH_MIXTURE`
-C0267,wiki/OBDLab_KG_Wiki.md,748,8efc18ab4e,,| STFT | Negative (−10 to −25%) | Negative | ECU pulls fuel |
-C0268,wiki/OBDLab_KG_Wiki.md,750,25ae43a03d,,| Wideband λ | < 0.95 | < 0.95 | Actual rich |
-C0269,wiki/OBDLab_KG_Wiki.md,751,262e2f8fd5,,"| O₂ (narrowband) | Stuck high (0.7–0.9 V) | High | Excess fuel, low O₂ |"
-C0270,wiki/OBDLab_KG_Wiki.md,752,920be8b6be,,| Downstream O₂ | High (0.6–0.8 V) | High | Catalyst overwhelmed |
-C0271,wiki/OBDLab_KG_Wiki.md,759,338d0100da,,### Profile 3 — `LEAN_MIXTURE`
-C0272,wiki/OBDLab_KG_Wiki.md,763,6cc6fd3b9f,,"| STFT | Positive (> +10%) | Positive, may increase | Lean compensation |"
-C0273,wiki/OBDLab_KG_Wiki.md,765,76b4a47714,,"| O₂ (narrowband) | Low (0.1–0.3 V), slow switching | Low | Excess O₂ |"
-C0274,wiki/OBDLab_KG_Wiki.md,766,fc96a06a37,,| Wideband λ | > 1.05 | > 1.05 | Lean confirmed |
-C0275,wiki/OBDLab_KG_Wiki.md,767,ca013204bc,,| Downstream O₂ | Low (0.1–0.3 V) | Low | Lean exhaust |
-C0276,wiki/OBDLab_KG_Wiki.md,770,b0dd8798d1,,*Without DTC: Positive trims + lean wideband + low O₂ voltage. P0171 / P0174 probable.*
-C0277,wiki/OBDLab_KG_Wiki.md,774,a4a95198ff,,### Profile 4 — `IGNITION_MISFIRE`
-C0278,wiki/OBDLab_KG_Wiki.md,779,97f88d11ea,,| O₂ (narrowband) | Fluctuates lean (0.1–0.3 V avg) | Very lean (0.1 V) | Unburned O₂ from dead cylinder |
-C0279,wiki/OBDLab_KG_Wiki.md,780,a60e1db77a,,| Wideband λ | Lean spikes (> 1.10) but averages near stoich | Lean | Excess O₂ |
-C0280,wiki/OBDLab_KG_Wiki.md,781,bc8df8ae8e,,| STFT | Positive (ECU compensates) | Very positive (> +25%) | ECU trying to enrich |
-C0281,wiki/OBDLab_KG_Wiki.md,788,02f39156fc,,### Profile 5 — `LEAN_MISFIRE`
-C0282,wiki/OBDLab_KG_Wiki.md,793,55f88093ec,,| O₂ (narrowband) | Very low (0.05–0.2 V) | Stuck lean | Massive excess air |
-C0283,wiki/OBDLab_KG_Wiki.md,794,db94a136d6,,| Wideband λ | > 1.15 | > 1.15 | Extremely lean |
-C0284,wiki/OBDLab_KG_Wiki.md,795,72dd40c9e6,,| STFT | Max positive (> +25%) | Pegged positive | ECU out of compensation range |
-C0285,wiki/OBDLab_KG_Wiki.md,798,a2ee31f60a,,*Without DTC: Multiple misfires + extremely lean wideband + pegged positive trims. P0171 + P0300.*
-C0286,wiki/OBDLab_KG_Wiki.md,802,2b755e9edf,,### Profile 6 — `RICH_MISFIRE`
-C0287,wiki/OBDLab_KG_Wiki.md,807,da60bd29b1,,| O₂ (narrowband) | Stuck high (0.7–0.9 V) with lean spikes | Stuck high | Excess fuel + some O₂ from misfire |
-C0288,wiki/OBDLab_KG_Wiki.md,808,9e24f2bfa3,,| Wideband λ | Rich (< 0.92) but unstable | Very rich | Fuel excess |
-C0289,wiki/OBDLab_KG_Wiki.md,809,8faad0960c,,| STFT | Negative (−10 to −20%) | Negative | ECU pulls fuel |
-C0290,wiki/OBDLab_KG_Wiki.md,817,58c332c383,,### Profile 7 — `EXHAUST_AIR_LEAK`
-C0291,wiki/OBDLab_KG_Wiki.md,821,e614d96a56,,| STFT / LTFT | Near zero (±5%) | Near zero | Leak is downstream of O₂ sensor — ECU sees no error |
-C0292,wiki/OBDLab_KG_Wiki.md,822,538a15b6ab,,| O₂ (narrowband) | Normal switching (0.1–0.9 V) | Normal | Upstream sensor unaffected |
-C0293,wiki/OBDLab_KG_Wiki.md,823,cebd5b078b,,| Wideband λ | Shows lean (λ > 1.05) | Lean | Brettschneider equation sees extra O₂ |
-C0294,wiki/OBDLab_KG_Wiki.md,824,50dac78659,,| Downstream O₂ | Reads lean (0.1–0.3 V) | Lean | Air dilutes downstream sample |
-C0295,wiki/OBDLab_KG_Wiki.md,831,b1f87cb270,,### Profile 8 — `HIGH_COMBUSTION_TEMP` / `EGR_STUCK_CLOSED`
-C0296,wiki/OBDLab_KG_Wiki.md,836,4b63ab7676,,| Wideband λ | 0.99–1.01 | 0.99–1.01 | Stoichiometric |
-C0297,wiki/OBDLab_KG_Wiki.md,837,8c6f9f9d08,,| Knock retard | 0° | 3–8° retard | ECU detecting knock under load |
-C0298,wiki/OBDLab_KG_Wiki.md,838,0b48331def,,| EGR duty cycle | Commanded > 0% | No MAP change | EGR valve not opening |
-C0299,wiki/OBDLab_KG_Wiki.md,839,b46a3effd0,,| NOx (external) | < 100 ppm | > 1000 ppm | High combustion temperature |
-C0300,wiki/OBDLab_KG_Wiki.md,845,ee5843da68,,### Profile 9 — `CATALYST_NOT_LIGHTING_OFF`
-C0301,wiki/OBDLab_KG_Wiki.md,849,bd39b07da3,,| Downstream O₂ | Mirrors upstream (swings 0.1–0.9 V) | Still mirrors after 2+ min | No oxygen storage → dead catalyst |
-C0302,wiki/OBDLab_KG_Wiki.md,852,66e57e53db,,| Misfire counters | 0 | 0 | No misfire |
-C0303,wiki/OBDLab_KG_Wiki.md,853,33c357f6f3,,| ECT | Warm (85 °C) | Warm | Engine fully hot |
-C0304,wiki/OBDLab_KG_Wiki.md,855,3d28fbfe7e,,*Without DTC: Downstream O₂ switching like upstream (should be flat) + engine gases normal = failed catalyst. P0420 pending.*
-C0305,wiki/OBDLab_KG_Wiki.md,859,622ab01794,,### Profile 10 — `CATALYST_OVERWHELMED`
-C0306,wiki/OBDLab_KG_Wiki.md,872,185ade0db3,,### Profile 11 — `SAMPLE_INVALID`
-C0307,wiki/OBDLab_KG_Wiki.md,876,e7728c8a6f,,| Wideband λ | > 1.30 | Probe sampling ambient air |
-C0308,wiki/OBDLab_KG_Wiki.md,877,9cee2c24fa,,| O₂ (narrowband) | Stuck lean (0.0–0.1 V) | Sensor sees atmospheric O₂ |
-C0309,wiki/OBDLab_KG_Wiki.md,879,5c11819ee8,,"| Gas analyser | CO₂ ~0.04%, O₂ ~20.9% | Ambient air sample confirmed |"
-C0310,wiki/OBDLab_KG_Wiki.md,881,24b95bc000,,*Without DTC: Wideband reads extremely lean but fuel trims normal → probe not in exhaust stream. CO + CO₂ + O₂ outside 14–18%.*
-C0311,wiki/OBDLab_KG_Wiki.md,885,718a608bc1,,### Profile 12 — `TIMING_OVER_ADVANCED`
-C0312,wiki/OBDLab_KG_Wiki.md,889,f4a18802a8,,"| Timing advance | Normal (5–15°) | Much higher than spec (e.g., 50° vs 30°) | Over-advanced |"
-C0313,wiki/OBDLab_KG_Wiki.md,890,08dbc2b061,,| Knock retard | 0° | Active retard (5–10°) | ECU detecting knock |
-C0314,wiki/OBDLab_KG_Wiki.md,898,49b9f73888,,### Profile 13 — `TIMING_RETARDED`
-C0315,wiki/OBDLab_KG_Wiki.md,902,ec076b96df,,| Timing advance | Lower than normal (0–5° vs 10°) | Lower than spec (15° vs 35°) | Retarded |
-C0316,wiki/OBDLab_KG_Wiki.md,903,13276623f0,,| Knock retard | 0° | 0° | Not pinging |
-C0317,wiki/OBDLab_KG_Wiki.md,911,1b30ffb6fd,,### Profile 14 — `O2_SENSOR_BIASED_LOW`
-C0318,wiki/OBDLab_KG_Wiki.md,915,9b04b47c28,,| O₂ (narrowband) | Stays low (0.1–0.3 V) despite actual rich mixture | Same | Falsely reports lean |
-C0319,wiki/OBDLab_KG_Wiki.md,916,797bf91382,,| Wideband λ (separate) | Shows rich (λ < 0.95) | Rich | Truth is rich |
-C0320,wiki/OBDLab_KG_Wiki.md,919,fb37631fae,,| TFT | Combined > +15% | > +15% | Cross-check mismatch |
-C0321,wiki/OBDLab_KG_Wiki.md,925,28c7cfac35,,### Profile 15 — `O2_SENSOR_BIASED_HIGH`
-C0322,wiki/OBDLab_KG_Wiki.md,929,b9c5ebedfc,,| O₂ (narrowband) | Stays high (0.7–0.9 V) despite actual lean mixture | High | Falsely reports rich |
-C0323,wiki/OBDLab_KG_Wiki.md,930,476d8499ca,,| Wideband λ | Shows lean (λ > 1.05) | Lean | Truth is lean |
-C0324,wiki/OBDLab_KG_Wiki.md,933,1f3820aa57,,| TFT | < −10% | < −10% | Cross-check mismatch |
-C0325,wiki/OBDLab_KG_Wiki.md,939,b2c95af07c,,### Profile 16 — `WORN_ENGINE`
-C0326,wiki/OBDLab_KG_Wiki.md,944,4700a9f740,,| MAP | Slightly lower vacuum (35 kPa vs 30) | Lower than normal | Vacuum loss |
-C0327,wiki/OBDLab_KG_Wiki.md,952,3e9952b0c8,,### Profile 17 — `FLAT_CAMSHAFT`
-C0328,wiki/OBDLab_KG_Wiki.md,965,302a59ca89,,### Profile 18 — `GDI_INTAKE_VALVE_CARBON`
-C0329,wiki/OBDLab_KG_Wiki.md,969,9c5d64e0af,,| STFT | Positive (5–15%) at idle | Near 0% at stress idle | Carbon disrupts idle mixture; clears at higher airflow |
-C0330,wiki/OBDLab_KG_Wiki.md,972,8fe145ba9b,,| Wideband λ | Slightly lean (1.05) at idle | Normal (1.00) | Corrects at RPM |
-C0331,wiki/OBDLab_KG_Wiki.md,974,62b5191633,,*Without DTC: Idle misfire / lean trims that clear at stress idle in GDI engine. True lean (Profile 3) persists across the full RPM range.*
-C0332,wiki/OBDLab_KG_Wiki.md,978,651d4661ba,,### Profile 19 — `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE`
-C0333,wiki/OBDLab_KG_Wiki.md,982,5db61774a0,,| STFT | Very negative (−20 to −30%) | Very negative | ECU pulls fuel aggressively |
-C0334,wiki/OBDLab_KG_Wiki.md,984,2ca652d227,,| Wideband λ | Very rich (λ < 0.85) | Very rich | Unmetered fuel via vacuum hose |
-C0335,wiki/OBDLab_KG_Wiki.md,985,1294db953b,,| O₂ (narrowband) | Stuck high (0.8–0.9 V) | Stuck high | No oxygen |
-C0336,wiki/OBDLab_KG_Wiki.md,992,a052034424,,### Profile 20 — `GDI_HPFP_INTERNAL_SEAL_LEAK`
-C0337,wiki/OBDLab_KG_Wiki.md,996,f856d813b1,,| STFT | Very negative (−20 to −30%) | Very negative | Same pattern as FPR rupture |
-C0338,wiki/OBDLab_KG_Wiki.md,997,684eb6ba30,,| Wideband λ | Very rich (λ < 0.85) | Very rich | Unmetered fuel via PCV system |
-C0339,wiki/OBDLab_KG_Wiki.md,1001,22aa7bc3df,,*Without DTC: Same rich pattern as Profile 19 but no fuel at FPR vacuum hose. Check oil dipstick — fuel odour + overfull on GDI engine.*
-C0340,wiki/OBDLab_KG_Wiki.md,1005,4907e0a5c0,,### Profile 21 — `WORN_VALVE_SEALS`
-C0341,wiki/OBDLab_KG_Wiki.md,1010,b682bcedbf,,| STFT / LTFT | Slightly positive (3–8%) at idle | Near 0% at stress idle | Minor mixture effect |
-C0342,wiki/OBDLab_KG_Wiki.md,1018,e0ec5ef111,,### Profile 22 — `WORN_PISTON_RINGS`
-C0343,wiki/OBDLab_KG_Wiki.md,1022,231fe737b3,,| STFT | Near 0% at idle | Negative (−12% or more) at StI | PCV blow-by vapour causes rich condition at higher RPM |
-C0344,wiki/OBDLab_KG_Wiki.md,1024,51d0c78c48,,| Wideband λ | Normal at idle | Rich (λ < 0.98) at StI | Oil vapour + blow-by |
-C0345,wiki/OBDLab_KG_Wiki.md,1031,ea282c972f,,### Profile 23 — `POA_SIGNATURE`
-C0346,wiki/OBDLab_KG_Wiki.md,1045,28cc4b8e53,,### Profile 24 — `WRONG_VALVE_TIMING`
-C0347,wiki/OBDLab_KG_Wiki.md,1049,587959cba1,,| MAP | Lower vacuum (45 kPa vs 30) | Lower throughout | Poor volumetric efficiency |
-C0348,wiki/OBDLab_KG_Wiki.md,1053,d0669c9dd7,,| Cam/Crank correlation PID | Camshaft position offset > 5° | Same | Mechanical misalignment |
-C0349,wiki/OBDLab_KG_Wiki.md,1059,fe275d94a6,,### Profile 25 — `EGR_STUCK_CLOSED`
-C0350,wiki/OBDLab_KG_Wiki.md,1064,0b48331def,,| EGR duty cycle | Commanded > 0% | No MAP change | EGR valve not opening |
-C0351,wiki/OBDLab_KG_Wiki.md,1066,c5dbe96aa6,,| Knock retard | 0° | May show retard under load | No EGR cooling → higher combustion temp |
-C0352,wiki/OBDLab_KG_Wiki.md,1072,acc10c95ca,,### Profile 26 — `EGR_STUCK_OPEN`
-C0353,wiki/OBDLab_KG_Wiki.md,1076,bd433195f0,,| MAP | Higher than normal (50 kPa vs 30–35) | Returns to normal at StI | EGR dilutes charge at idle |
-C0354,wiki/OBDLab_KG_Wiki.md,1079,7288cea770,,| Wideband λ | Slightly lean (1.05) at idle | Normal | EGR displaces intake air |
-C0355,wiki/OBDLab_KG_Wiki.md,1085,1d0f947137,,### Profile 27 — `VVT_FAILURE`
-C0356,wiki/OBDLab_KG_Wiki.md,1098,b5ec666186,,### Profile 28 — `EVAP_CANISTER_SATURATED`
-C0357,wiki/OBDLab_KG_Wiki.md,1104,df6c65a0c2,,| Wideband λ | Momentary rich spikes (λ < 0.98) during purge | Loaded canister releasing fuel vapour |
-C0358,wiki/OBDLab_KG_Wiki.md,1111,c0a76b75d3,,## Domain reference — Advanced powertrain clusters (from `OBDadd1.md`)
-C0359,wiki/OBDLab_KG_Wiki.md,1113,d09484d7ea,,**Cross-reference:** `OBD_VOCABULARY.md §18` — trim delta rules. `OBD_VOCABULARY.md §21` — full diagnostic decision tree. This section supplements with powertrain cluster classification and 5-gas/OBD correlation.
-C0360,wiki/OBDLab_KG_Wiki.md,1115,6de025667a,NON_DOMAIN,### 5-gas / OBD correlation table
-C0361,wiki/OBDLab_KG_Wiki.md,1124,b4c55d1288,,| λ | < 1.0 | > 1.0 | ~1.0 average (cylinder-by-cylinder varies) |
-C0362,wiki/OBDLab_KG_Wiki.md,1132,6a07214aab,,| **Rich** | Negative | < 1.0 | Low | High | `rich_mixture` |
-C0363,wiki/OBDLab_KG_Wiki.md,1133,506d117aec,,| **Lean** | Positive | > 1.0 | High | Low | `lean_condition` |
-C0364,wiki/OBDLab_KG_Wiki.md,1134,37c06fe887,,| **Misfire** | Near 0% or erratic | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |
-C0365,wiki/OBDLab_KG_Wiki.md,1137,ede4576348,NON_DOMAIN,### Ghost Misfire rule (from `OBD_VOCABULARY.md §18.4`)
-C0366,wiki/OBDLab_KG_Wiki.md,1151,8674fb5047,,| Curb idle (~800 RPM) | 5–15° BTDC |
-C0367,wiki/OBDLab_KG_Wiki.md,1152,0e29562069,,"| Stress idle (~4000 RPM, no load) | 25–40° BTDC |"
-C0368,wiki/OBDLab_KG_Wiki.md,1153,9752e67168,,| WOT (premium fuel) | 30–35° BTDC |
-C0369,wiki/OBDLab_KG_Wiki.md,1154,cd1d73c209,,| **Knock retard active** | Baseline minus 5–15° |
-C0370,wiki/OBDLab_KG_Wiki.md,1156,d1a486aa0d,,"**Over-advance effects:** Detonation, piston crown damage, knock sensor activation, PCM retard. Signature: `knock_retard_deg > 0` at load with timing above spec."
-C0371,wiki/OBDLab_KG_Wiki.md,1164,8e197532a9,,| Ignition timing | When the spark fires (BTDC) | Scan tool `timing_advance_deg_btdc` PID (`010E`) |
-C0372,wiki/OBDLab_KG_Wiki.md,1173,a9105edd84,,"| < 0.75 ms | Lean mixture, low compression, or high plug lead resistance |"
-C0373,wiki/OBDLab_KG_Wiki.md,1174,02b2ea5e79,,"| > 2 ms | Rich mixture, fouled plug, or plug/lead short circuit |"
-C0374,wiki/OBDLab_KG_Wiki.md,1176,16604a2a4a,,| < 2 coil oscillations after firing line | Weak coil — likely to fail under cylinder pressure |
-C0375,wiki/OBDLab_KG_Wiki.md,1177,33282ffa26,,| ≥ 3 coil oscillations | Healthy coil |
-C0376,wiki/OBDLab_KG_Wiki.md,1197,78690f0b74,,"| 25–35 kPa | ~18–22"" Hg | Healthy engine at warm idle |"
-C0377,wiki/OBDLab_KG_Wiki.md,1198,035741024d,,"| 35–50 kPa | ~10–17"" Hg | Marginal — timing or restriction issue |"
-C0378,wiki/OBDLab_KG_Wiki.md,1199,d798c739ab,,"| > 50 kPa | < 10"" Hg | Significant restriction or major vacuum leak |"
-C0379,wiki/OBDLab_KG_Wiki.md,1200,185912e1e4,,"| ~100 kPa | ~0"" Hg | Engine off (atmospheric) or severe restriction |"
-C0380,wiki/OBDLab_KG_Wiki.md,1202,922881896b,,"**Altitude correction:** −1"" Hg per 1000 ft above sea level."
-C0381,wiki/OBDLab_KG_Wiki.md,1208,cd121c9559,,"| 18–22"" Hg steady | Healthy engine |"
-C0382,wiki/OBDLab_KG_Wiki.md,1209,2eba48aed9,,"| < 15"" Hg steady | Worn engine, exhaust restriction, or retarded timing |"
-C0383,wiki/OBDLab_KG_Wiki.md,1216,e66b927675,,Step 1  Warm idle
-C0384,wiki/OBDLab_KG_Wiki.md,1217,58f9999a35,,Step 2  Snap throttle to ~25% and release
-C0385,wiki/OBDLab_KG_Wiki.md,1218,cb6d937480,,"Step 3  Healthy:             MAP plunges to ~0"" Hg → rebounds 5""+ above idle on release"
-C0386,wiki/OBDLab_KG_Wiki.md,1227,e1deee477c,,| 20–30 | Normal — IAC controlling idle correctly |
-C0387,wiki/OBDLab_KG_Wiki.md,1228,d720bdf92a,,| < 10 (near 0) | Major vacuum leak — IAC closing to compensate for excess unmetered air |
-C0388,wiki/OBDLab_KG_Wiki.md,1229,7cf60b39df,,| > 50 | IAC open wide — engine needs more air than spec |
-C0389,wiki/OBDLab_KG_Wiki.md,1265,5e083b1d44,,"| **Random multi-cylinder (P0300)** | No cylinder pattern | Vacuum leak post-MAF, EGR, coil power supply, fuel pressure |"
-C0390,wiki/OBDLab_KG_Wiki.md,1273,1533cc50e7,,| P030x + P020x (same cylinder) | Bad injector |
-C0391,wiki/OBDLab_KG_Wiki.md,1274,83f843ed67,,| P030x + P035x (same cylinder) | Bad coil |
-C0392,wiki/OBDLab_KG_Wiki.md,1275,ddfc633097,,| P030x + P0401 | Carbon under EGR valve — clean or replace EGR |
-C0393,wiki/OBDLab_KG_Wiki.md,1276,88a4433ac0,,| P030x + P0171 / P0174 (lean) | Lean misfire — find air leak or fuel delivery fault |
-C0394,wiki/OBDLab_KG_Wiki.md,1277,79d52aad7b,,"| P0300 + no companion DTC | Common-mode fault — vacuum leak, fuel pressure, alternator ripple |"
-C0395,wiki/OBDLab_KG_Wiki.md,1286,8dc420cfc5,,"- ECT > 60 °C, RPM 600–6000, no fuel cut active"
-C0396,wiki/OBDLab_KG_Wiki.md,1288,e3ba16927a,,Mode 06 MID `$A1–$A6+`: per-cylinder misfire accumulators. TID `$0B` = cumulative misfire count. See `OBD_VOCABULARY.md §19`.
-C0397,wiki/OBDLab_KG_Wiki.md,1296,92a3424430,,| §2–12 (module core) | OBDlab.md (blueprint) | `OBDLab/bp/OBDlab.md` |
-C0398,wiki/OBDLab_KG_Wiki.md,1297,b1a31987d2,,| Fault profiles §1–28 | OBD Live PID Diagnostic Profiles.md | `OBDLab/wiki/` |
-C0399,wiki/OBDLab_KG_Wiki.md,1298,fbd582b254,,| Advanced clusters | OBDadd1.md | `OBDLab/wiki/` |
-C0400,wiki/OBDLab_KG_Wiki.md,1300,62d0811fe2,,| O₂ sensors (cross-ref) | master_o2_sensor_guide.md | `OBDLab/wiki/` |
-C0401,wiki/OBDLab_KG_Wiki.md,1309,3560cbecb3,,*Document version: 5.0 — Reformatted 2026-05-18 to COMLab vocabulary wiki standard*
-C0402,wiki/OBDLab_KG_Wiki.md,1310,032a69366f,,"*Changes from v4.1: Added StrEnum declarations (§6), alias normalization table (§7), Physics Gate table (§4), explicit OBDLivePayload schema (§5), domain reference provenance headers. Content cross-referenced to OBD_VOCABULARY.md §11–21 rather than duplicated. 28 fault profiles retained in full.*"
-C0403,wiki/OBDLab_KG_Wiki.md,1311,d5a5792669,,"*Stress Idle correction: second measurement point is VIN-derived stress idle RPM (~4000 RPM typical), not 2500 RPM.*"
+C0075,wiki/OBDLab_KG_Wiki.md,207,57e98ed3bb,,"STABILIZED_IDLE         = ""STABILIZED_IDLE""         # vehicle curb idle ±10 % (else 650–900 RPM), load < 30%"
+C0076,wiki/OBDLab_KG_Wiki.md,208,7982322bdc,,"REGULATORY_HIGH_IDLE    = ""REGULATORY_HIGH_IDLE""    # vehicle high idle ±10 % (else 2500–3000, never < 2000) — regulatory 2-speed idle test"
+C0077,wiki/OBDLab_KG_Wiki.md,209,9f26365006,,"STRESS_IDLE             = ""STRESS_IDLE""             # VIN stress_idle_rpm_target ±10 %, no-load clinical test"
+C0078,wiki/OBDLab_KG_Wiki.md,211,4cb00b5c5d,,"COLD_OPEN_LOOP_INVALID  = ""COLD_OPEN_LOOP_INVALID""  # ECT < 75 °C — freeze all analytics"
+C0079,wiki/OBDLab_KG_Wiki.md,214,6e1da1d787,,"**History:** `REGULATORY_HIGH_IDLE` was `HIGH_IDLE_LOAD` in OBDLab BP early drafts. `STRESS_IDLE` is the new clinical measurement point superseding the old ""2500 RPM"" second measurement. See `OBD_VOCABULARY.md §3`."
+C0080,wiki/OBDLab_KG_Wiki.md,216,a7a25009db,NON_DOMAIN,### 6.2 VERoutingMode — OBDLab-internal
+C0081,wiki/OBDLab_KG_Wiki.md,225,9b9e21eb38,,Maps 1-to-1 to `AirMeteringStrategy` (`OBD_VOCABULARY.md §4.2`). `VERoutingMode` is the OBDLab-internal execution view; `AirMeteringStrategy` is the cross-lab vocabulary term. They always agree.
+C0082,wiki/OBDLab_KG_Wiki.md,227,eef9b50e61,,### 6.3 O2NormalizationMode — OBDLab-internal
+C0083,wiki/OBDLab_KG_Wiki.md,230,a6fb757f09,,class O2NormalizationMode(StrEnum):
+C0084,wiki/OBDLab_KG_Wiki.md,231,24bb7fc07d,,"NARROWBAND_VOLTAGE_TO_LAMBDA       = ""NARROWBAND_VOLTAGE_TO_LAMBDA""       # 0.1–0.9 V → lambda mapping"
+C0085,wiki/OBDLab_KG_Wiki.md,233,4f772cddd4,,"WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA  = ""WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA""  # WB sensor, NB sim output → 3-zone mapping"
+C0086,wiki/OBDLab_KG_Wiki.md,236,490e93e2ea,,Driven by `VinDNA.upstream_o2_type`. See §11.
+C0087,wiki/OBDLab_KG_Wiki.md,238,c7f455eac5,NON_DOMAIN,### 6.4 VEValidity — OBDLab-internal
+C0088,wiki/OBDLab_KG_Wiki.md,243,9ab6c613da,,"FAULT_VE_IDLE_COLLAPSE   = ""FAULT_VE_IDLE_COLLAPSE""   # VE < 50% at STABILIZED_IDLE"
+C0089,wiki/OBDLab_KG_Wiki.md,244,bbcd1820a6,,"FAULT_MAF_CONTAMINATION  = ""FAULT_MAF_CONTAMINATION""  # VE < 65% at STRESS_IDLE + positive TFT"
+C0090,wiki/OBDLab_KG_Wiki.md,245,9a6fc39158,,"FAULT_VE_SENSOR_SKEW     = ""FAULT_VE_SENSOR_SKEW""     # VE > 85% at idle on NA engine"
+C0091,wiki/OBDLab_KG_Wiki.md,249,b5829cd5de,NON_DOMAIN,### 6.5 TrimAnalyticsGate — OBDLab-internal
+C0092,wiki/OBDLab_KG_Wiki.md,254,0c2b5a838b,,"ENGINE_COLD             = ""ENGINE_COLD""             # coolant_temp_c < 70"
+C0093,wiki/OBDLab_KG_Wiki.md,256,15e454c15e,,"O2_FAULT_ACTIVE         = ""O2_FAULT_ACTIVE""         # active P0130–P0161"
+C0094,wiki/OBDLab_KG_Wiki.md,257,eb75d19baf,,"CKP_CMP_FAULT_ACTIVE    = ""CKP_CMP_FAULT_ACTIVE""    # active P0335 / P0340"
+C0095,wiki/OBDLab_KG_Wiki.md,258,33e288ae0c,,"CODES_RECENTLY_CLEARED  = ""CODES_RECENTLY_CLEARED""  # < 1 drive cycle since codes_cleared"
+C0096,wiki/OBDLab_KG_Wiki.md,261,994a2a0f01,NON_DOMAIN,"SEMANTIC_ERROR          = ""SEMANTIC_ERROR""          # Physics Gate violation (§4)"
+C0097,wiki/OBDLab_KG_Wiki.md,264,b8991946ac,NON_DOMAIN,### 6.6 NodeSensorStatus — OBDLab-internal
+C0098,wiki/OBDLab_KG_Wiki.md,276,c2d2bb8897,,### 6.7 O2FailureMode — OBDLab-internal
+C0099,wiki/OBDLab_KG_Wiki.md,279,086b3b4dd6,,class O2FailureMode(StrEnum):
+C0100,wiki/OBDLab_KG_Wiki.md,280,519a2c540e,,"STUCK_LEAN          = ""STUCK_LEAN""          # pinned < 0.2 V (narrowband)"
+C0101,wiki/OBDLab_KG_Wiki.md,281,25f2a5c588,,"STUCK_RICH          = ""STUCK_RICH""          # pinned > 0.85 V (narrowband)"
+C0102,wiki/OBDLab_KG_Wiki.md,282,59cdd9f6a4,,"SLUGGISH            = ""SLUGGISH""            # rise/fall time > 100 ms"
+C0103,wiki/OBDLab_KG_Wiki.md,284,94adcc2403,,"WRONG_CENTERLINE    = ""WRONG_CENTERLINE""    # bias drift from 0.45 V stoich centre"
+C0104,wiki/OBDLab_KG_Wiki.md,285,62c085c7d9,,"HEATER_FAULT        = ""HEATER_FAULT""        # heater resistance outside 4–14 Ω"
+C0105,wiki/OBDLab_KG_Wiki.md,290,cd94c92396,NON_DOMAIN,## 7. Alias normalization table
+C0106,wiki/OBDLab_KG_Wiki.md,294,f005647b1a,,| OBDLab BP / wiki alias | Canonical JSON field | Authority | SAE J1979 PID |
+C0107,wiki/OBDLab_KG_Wiki.md,296,33892b50a4,,| `pid_engine_speed` | `engine_rpm` | OBD_VOCAB §2 | `010C` |
+C0108,wiki/OBDLab_KG_Wiki.md,297,c37e232406,,| `pid_engine_coolant_temp` / ECT | `coolant_temp_c` | OBD_VOCAB §2 | `0105` |
+C0109,wiki/OBDLab_KG_Wiki.md,298,47a65e454a,,| `pid_engine_load` / Calculated Load | `calculated_engine_load_pct` | OBD_VOCAB §2 | `0104` |
+C0110,wiki/OBDLab_KG_Wiki.md,299,8a177d3731,,| `pid_mass_airflow` / MAF | `mass_airflow_gps` | OBD_VOCAB §2 | `0110` |
+C0111,wiki/OBDLab_KG_Wiki.md,300,3bf6188a8a,,| `pid_manifold_absolute_pressure` / MAP | `manifold_vacuum_kpa` | OBD_VOCAB §2 | `010B` |
+C0112,wiki/OBDLab_KG_Wiki.md,301,180acb3e1c,,| `pid_short_term_fuel_trim` / STFT | `shrtft1` (Bank 1) | OBD_VOCAB §2 | `0106` |
+C0113,wiki/OBDLab_KG_Wiki.md,302,369d4951bf,,| `pid_long_term_fuel_trim` / LTFT | `longft1` (Bank 1) | OBD_VOCAB §2 | `0107` |
+C0114,wiki/OBDLab_KG_Wiki.md,303,cc9b4c3ae7,,| STFT Bank 2 | `shrtft2` | OBD_VOCAB §2 | `0108` |
+C0115,wiki/OBDLab_KG_Wiki.md,304,dd8d994635,,| LTFT Bank 2 | `longft2` | OBD_VOCAB §2 | `0109` |
+C0116,wiki/OBDLab_KG_Wiki.md,305,cf066b3eeb,NON_DOMAIN,| `calculated_total_fuel_trim` / TFT | `total_trim_correction_delta` | OBD_VOCAB §2 | (derived) |
+C0117,wiki/OBDLab_KG_Wiki.md,306,c1000f74aa,NON_DOMAIN,| `resolved_obd_lambda` / `normalized_obd_lambda` | `normalized_obd_lambda` | OBD_VOCAB §5 | (derived) |
+C0118,wiki/OBDLab_KG_Wiki.md,307,be742dcf61,NON_DOMAIN,| `calculated_ve` | (internal only — not emitted) | OBD_VOCAB §5 | (derived) |
+C0119,wiki/OBDLab_KG_Wiki.md,308,d7f023e032,NON_DOMAIN,| `current_engine_state_bucket` (old BP name) | `rpm_state_bucket` | SEMANTIC_CONTRACT §8 | — |
+C0120,wiki/OBDLab_KG_Wiki.md,309,9c1d47efeb,NON_DOMAIN,| `HIGH_IDLE_LOAD` (superseded) | `REGULATORY_HIGH_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.1 | — |
+C0121,wiki/OBDLab_KG_Wiki.md,310,a515723f42,,| stress idle / VIN-target second measurement | `STRESS_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.2 | — |
+C0122,wiki/OBDLab_KG_Wiki.md,311,fdf1227d66,NON_DOMAIN,| `air_metering_strategy` (OBDLab BP) | `air_metering_strategy` (in VinDNA) | OBD_VOCAB §4.2 | — |
+C0123,wiki/OBDLab_KG_Wiki.md,312,bf4291dfc8,,| `upstream_o2_sensor_type` (OBDLab BP) | `upstream_o2_type` (in VinDNA) | SEMANTIC_CONTRACT §6.3 | — |
+C0124,wiki/OBDLab_KG_Wiki.md,313,13f82223d5,NON_DOMAIN,"| `has_turbocharged_induction` (OBDLab BP) | `induction_type == ""TURBOCHARGED""` (in VinDNA) | SEMANTIC_CONTRACT §8 | — |"
+C0125,wiki/OBDLab_KG_Wiki.md,314,5094c7663c,NON_DOMAIN,| stress idle RPM target | `stress_idle_rpm_target` (in VinDNA) | OBD_VOCAB §4.4 | — |
+C0126,wiki/OBDLab_KG_Wiki.md,316,1efe4c5103,,"**Disambiguation:** `manifold_vacuum_kpa` is **absolute pressure in kPa**, not negative gauge pressure. Low kPa = high vacuum. Normal warm idle: 25–35 kPa (≈18–22"" Hg at sea level)."
+C0127,wiki/OBDLab_KG_Wiki.md,320,42640aa167,NON_DOMAIN,## 8. Engine state bucketing
+C0128,wiki/OBDLab_KG_Wiki.md,322,36911c6641,NON_DOMAIN,### 8.1 Bucket definitions
+C0129,wiki/OBDLab_KG_Wiki.md,324,6c0f0773ca,NON_DOMAIN,See `OBD_VOCABULARY.md §3.3` for the authoritative table.
+C0130,wiki/OBDLab_KG_Wiki.md,328,004185691f,,"| `STABILIZED_IDLE` | vehicle curb idle ±10 %, else 650–900 | < 30% | Full — primary diagnosis state |"
+C0131,wiki/OBDLab_KG_Wiki.md,329,d700bd2054,,"| `REGULATORY_HIGH_IDLE` | vehicle high idle ±10 %, else 2500–3000; never < 2000 | 15–40% | Regulatory baseline (cases corpus) |"
+C0132,wiki/OBDLab_KG_Wiki.md,330,c18a59666b,,| `STRESS_IDLE` | VIN `stress_idle_rpm_target` ±10 % | 10–60% | Clinical load test — exposes load-dependent faults |
+C0133,wiki/OBDLab_KG_Wiki.md,331,d5e5cefbef,NON_DOMAIN,| `COLD_OPEN_LOOP_INVALID` | any | any | All analytics frozen (§4.1) |
+C0134,wiki/OBDLab_KG_Wiki.md,334,47abca563f,NON_DOMAIN,### 8.2 YAML bucketing rules (`obd_translation_rules.yaml`)
+C0135,wiki/OBDLab_KG_Wiki.md,344,f96d874e08,,"fallback: [650, 900]               # when the DNA has no curb idle"
+C0136,wiki/OBDLab_KG_Wiki.md,347,b81cae93e7,,value: 30.0
+C0137,wiki/OBDLab_KG_Wiki.md,368,c0e032350c,,tolerance_pct: 10
+C0138,wiki/OBDLab_KG_Wiki.md,371,0b60d4b56a,,"value: [10.0, 60.0]"
+C0139,wiki/OBDLab_KG_Wiki.md,372,5992435bca,,"notes: ""Supersedes former HIGH_IDLE_LOAD at 2200-2600 RPM"""
+C0140,wiki/OBDLab_KG_Wiki.md,378,95df9ed5f4,,value: 75.0
+C0141,wiki/OBDLab_KG_Wiki.md,379,542b63c721,,priority: 1    # evaluated first regardless of RPM
+C0142,wiki/OBDLab_KG_Wiki.md,382,f1f67b7b73,NON_DOMAIN,### 8.3 `STRESS_IDLE` RPM per VIN
+C0143,wiki/OBDLab_KG_Wiki.md,384,daaec4dae6,NON_DOMAIN,"`stress_idle_rpm_target` is emitted by VINLab and consumed by OBDLab. OBDLab uses it to define the `STRESS_IDLE` bucket window and to prompt the technician for the correct RPM to hold. See `OBD_VOCABULARY.md §3.2` for the derivation (U.2, R51 from rated speed, 3750) and examples."
+C0144,wiki/OBDLab_KG_Wiki.md,388,44efcf7bc2,NON_DOMAIN,## 9. Analytics preconditions
+C0145,wiki/OBDLab_KG_Wiki.md,394,e75bbb4b86,,| Engine warm | `coolant_temp_c ≥ 70` | `ENGINE_COLD` |
+C0146,wiki/OBDLab_KG_Wiki.md,396,fed7bd5fe7,,| No O₂ fault | No active P0130–P0161 | `O2_FAULT_ACTIVE` |
+C0147,wiki/OBDLab_KG_Wiki.md,397,6ee392a5c5,,| No CKP/CMP fault | No active P0335 / P0340 | `CKP_CMP_FAULT_ACTIVE` |
+C0148,wiki/OBDLab_KG_Wiki.md,398,d9990ed1ba,,| Codes not recently cleared | ≥ 1 drive cycle since `codes_cleared` | `CODES_RECENTLY_CLEARED` |
+C0149,wiki/OBDLab_KG_Wiki.md,401,dc3facbc0d,,| Semantic gates pass | §4 Physics Gates 1–4 all pass | `SEMANTIC_ERROR` |
+C0150,wiki/OBDLab_KG_Wiki.md,405,09b31e79f3,NON_DOMAIN,## 10. VE computation
+C0151,wiki/OBDLab_KG_Wiki.md,407,03a0ed8d4c,NON_DOMAIN,### 10.1 Formula (Speed-Density Ideal Gas)
+C0152,wiki/OBDLab_KG_Wiki.md,410,fbc2b09ef1,,VE (%) = [MAF(g/s) × 28.97 × (IAT(°C) + 273.15)]
+C0153,wiki/OBDLab_KG_Wiki.md,411,c751457436,,──────────────────────────────────────────── × 100
+C0154,wiki/OBDLab_KG_Wiki.md,412,42ebfff4e6,,[MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 8.314]
+C0155,wiki/OBDLab_KG_Wiki.md,419,f3c9ef2c11,NON_DOMAIN,### 10.2 Polymorphic routing (by VERoutingMode)
+C0156,wiki/OBDLab_KG_Wiki.md,430,d301833127,NON_DOMAIN,formula (§10.1)    from MAP+RPM+Disp  from MAF+RPM+Disp
+C0157,wiki/OBDLab_KG_Wiki.md,438,0dbcbcc00e,,Emulated_MAF = (MAP × RPM × Displacement) / (2 × R × IAT_K) × (target_VE / 100)
+C0158,wiki/OBDLab_KG_Wiki.md,443,35e4ce5003,,Inferred_MAP = (MAF × R × IAT_K) / (RPM × Displacement / 2)
+C0159,wiki/OBDLab_KG_Wiki.md,446,1bb6cfaccf,NON_DOMAIN,### 10.3 VE validation triggers
+C0160,wiki/OBDLab_KG_Wiki.md,450,d4141ff047,,| `STABILIZED_IDLE` | 60–75% | `< 50%` → `FAULT_VE_IDLE_COLLAPSE` (structural exhaust restriction) | `> 85%` on NA engine → `FAULT_VE_SENSOR_SKEW` (calibration error) |
+C0161,wiki/OBDLab_KG_Wiki.md,451,2b9f27ad2e,,| `STRESS_IDLE` | 75–85% | `< 65%` AND TFT `> +15%` → `FAULT_MAF_CONTAMINATION` | `> 95%` → forced induction suspected |
+C0162,wiki/OBDLab_KG_Wiki.md,453,7c30696ec1,NON_DOMAIN,### 10.4 Sub-module YAML config
+C0163,wiki/OBDLab_KG_Wiki.md,456,8cd26b386f,,"version: ""3.1"""
+C0164,wiki/OBDLab_KG_Wiki.md,468,832360bb9b,,"formula: ""((MAF * 28.97 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 8.314)) * 100"""
+C0165,wiki/OBDLab_KG_Wiki.md,473,c88cb87253,NON_DOMAIN,## 11. O₂ Normalisation
+C0166,wiki/OBDLab_KG_Wiki.md,475,896405600e,NON_DOMAIN,§11.1 Narrowband → lambda (NARROWBAND_VOLTAGE_TO_LAMBDA)
+C0167,wiki/OBDLab_KG_Wiki.md,476,e431345e6a,NON_DOMAIN,§11.2 Wideband passthrough (WIDEBAND_PASSTHROUGH)
+C0168,wiki/OBDLab_KG_Wiki.md,477,72038021e0,NON_DOMAIN,§11.3 Wideband-NB-sim → lambda (WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)
+C0169,wiki/OBDLab_KG_Wiki.md,479,a7410a5b0f,,OBDLab outputs a single `normalized_obd_lambda` regardless of upstream sensor technology. Routing driven by `VinDNA.upstream_o2_type`.
+C0170,wiki/OBDLab_KG_Wiki.md,481,a56d415a06,NON_DOMAIN,### 11.1 Narrowband → lambda (NARROWBAND_VOLTAGE_TO_LAMBDA)
+C0171,wiki/OBDLab_KG_Wiki.md,484,a167c683ee,,Input: pid_o2_sensor_voltage_b1s1 (0.1 – 0.9 V)
+C0172,wiki/OBDLab_KG_Wiki.md,486,97f2e6695d,,Voltage 0.10 – 0.40 V  →  LEAN_STATE        →  normalized_obd_lambda ≈ 1.05
+C0173,wiki/OBDLab_KG_Wiki.md,487,f0c3395595,,Voltage 0.41 – 0.49 V  →  STOICH_APPROACH   →  normalized_obd_lambda = 1.00
+C0174,wiki/OBDLab_KG_Wiki.md,488,e3092191d6,,Voltage 0.50 V          →  STOICHIOMETRIC    →  normalized_obd_lambda = 1.00
+C0175,wiki/OBDLab_KG_Wiki.md,489,903fe00c1e,,Voltage 0.51 – 0.59 V  →  STOICH_RICH_SIDE  →  normalized_obd_lambda = 1.00
+C0176,wiki/OBDLab_KG_Wiki.md,490,d1436ccb9b,,Voltage 0.60 – 0.90 V  →  RICH_STATE        →  normalized_obd_lambda ≈ 0.95
+C0177,wiki/OBDLab_KG_Wiki.md,495,bce4d97c22,NON_DOMAIN,Narrowband numerical thresholds for pattern matching (see `OBD_VOCABULARY.md §12.1` for full table):
+C0178,wiki/OBDLab_KG_Wiki.md,499,d3be06ef45,,| Stoichiometric centre | ~0.45 V | Drift = `WRONG_CENTERLINE` bias |
+C0179,wiki/OBDLab_KG_Wiki.md,500,668ebe6efa,,| Cross-counts at StI | ≥ 8 per 10 s | < 8 = `SLUGGISH` |
+C0180,wiki/OBDLab_KG_Wiki.md,501,7a9339930b,,"| Switching frequency (MPI) | 2–5 Hz at StI (source: 2500 RPM); ~1 Hz, > 0.5 Hz at SI (warm idle) | < 0.5 Hz at StI, < 0.25 Hz at SI = `SLUGGISH` / `DEAD` |"
+C0181,wiki/OBDLab_KG_Wiki.md,502,86992064da,,| Rise time | < 100 ms | > 100 ms = `SLUGGISH` |
+C0182,wiki/OBDLab_KG_Wiki.md,504,57a66dbbde,NON_DOMAIN,### 11.2 Wideband passthrough (WIDEBAND_PASSTHROUGH)
+C0183,wiki/OBDLab_KG_Wiki.md,515,7463509cd4,NON_DOMAIN,### 11.3 Wideband-in-NB-simulation (WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)
+C0184,wiki/OBDLab_KG_Wiki.md,518,b11104beb3,,Input: pid_oxygen_sensor_volts (0–1 V simulated NB signal from aftermarket WB controller)
+C0185,wiki/OBDLab_KG_Wiki.md,520,0fc536276c,,Transformation: 3-ZONE_VOLTAGE_TO_LAMBDA (same mapping as §11.1)
+C0186,wiki/OBDLab_KG_Wiki.md,521,d447c2cbf8,,— Physically a wideband sensor; ECU sees 0–1 V simulated NB signal
+C0187,wiki/OBDLab_KG_Wiki.md,525,b30b5306d2,,"Output: (lambda, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)"
+C0188,wiki/OBDLab_KG_Wiki.md,528,9229d38edd,NON_DOMAIN,### 11.4 Sensor bias detection rule
+C0189,wiki/OBDLab_KG_Wiki.md,532,5845abe925,,| Lean (< 0.4 V) | Rich (λ < 0.95) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
+C0190,wiki/OBDLab_KG_Wiki.md,533,83b9fab197,,| Rich (> 0.6 V) | Lean (λ > 1.05) | Narrowband biased HIGH — ECU pulls fuel on false-rich signal | `O2_SENSOR_BIASED_HIGH` |
+C0191,wiki/OBDLab_KG_Wiki.md,534,3ec0a7f9cf,,| Normal switching | `|obd_lambda − gas_lambda| ≥ 0.08` | `perception_contradiction` — suspect catalyst or probe | — |
+C0192,wiki/OBDLab_KG_Wiki.md,538,2e3ab7efae,NON_DOMAIN,## 12. Trim vector computation
+C0193,wiki/OBDLab_KG_Wiki.md,540,dfe580ab49,NON_DOMAIN,### 12.1 Total Fuel Trim (TFT)
+C0194,wiki/OBDLab_KG_Wiki.md,543,4bb0c01509,,total_trim_correction_delta    = shrtft1 + longft1    (Bank 1)
+C0195,wiki/OBDLab_KG_Wiki.md,544,7cf5186a6d,,total_trim_correction_delta_b2 = shrtft2 + longft2    (Bank 2 — V engines only)
+C0196,wiki/OBDLab_KG_Wiki.md,548,7dfabd704c,,- `±10%` total: healthy operating range
+C0197,wiki/OBDLab_KG_Wiki.md,549,a2237e2e78,,- `±25%`: ECU DTC trigger threshold (P0171 / P0172 / P0174 / P0175)
+C0198,wiki/OBDLab_KG_Wiki.md,550,0f7e4664a3,,- `±127%`: register saturation — any magnitude beyond ±25% is diagnostically floor/ceiling; the exact number is meaningless
+C0199,wiki/OBDLab_KG_Wiki.md,552,cfe281d826,NON_DOMAIN,### 12.2 STFT/LTFT delta rules
+C0200,wiki/OBDLab_KG_Wiki.md,554,b68c6db077,NON_DOMAIN,See `OBD_VOCABULARY.md §18` for the full canonical rules. Summary:
+C0201,wiki/OBDLab_KG_Wiki.md,561,8ac2609dbc,NON_DOMAIN,### 12.3 Bank comparison (V engines)
+C0202,wiki/OBDLab_KG_Wiki.md,563,a8c367c7ae,NON_DOMAIN,See `OBD_VOCABULARY.md §18.3`. Summary:
+C0203,wiki/OBDLab_KG_Wiki.md,569,11dea38e35,,"| Banks drift opposite directions | Sensor fault on ≥ 1 bank, or exhaust crossover/swap |"
+C0204,wiki/OBDLab_KG_Wiki.md,575,7a5ad18b53,NON_DOMAIN,"**Cross-reference:** `OBD_VOCABULARY.md §11` covers normal ranges, RPM-dependence decision tree, truth-vs-perception cross-check, and full precondition list. This section adds OBDLab-specific supplementary techniques."
+C0205,wiki/OBDLab_KG_Wiki.md,583,b07259a1da,,SI trim POSITIVE (> +10%)
+C0206,wiki/OBDLab_KG_Wiki.md,589,a43e25b0f3,,├─ Worsens at StI (> +25%)            → FUEL DELIVERY fault
+C0207,wiki/OBDLab_KG_Wiki.md,596,77f2e184b3,,SI trim NEGATIVE (< −10%)
+C0208,wiki/OBDLab_KG_Wiki.md,619,9f411634ff,,**Snap throttle O₂ test:** Rapid throttle snap → narrowband O₂ voltage should dive lean then snap rich. Delayed response (> 100 ms) = `SLUGGISH` sensor.
+C0209,wiki/OBDLab_KG_Wiki.md,623,5176be8130,,## Domain reference — O₂ sensor diagnostics (from `master_o2_sensor_guide.md`)
+C0210,wiki/OBDLab_KG_Wiki.md,625,0cde49908d,NON_DOMAIN,"**Cross-reference:** `OBD_VOCABULARY.md §12` covers numerical thresholds, wideband specs, and failure taxonomy. This section adds OBDLab-specific context."
+C0211,wiki/OBDLab_KG_Wiki.md,630,89b37f4e85,,"B1S1  =  Bank 1, upstream (pre-cat — primary feedback sensor)"
+C0212,wiki/OBDLab_KG_Wiki.md,631,d8659d2199,,"B1S2  =  Bank 1, downstream (post-cat — catalyst monitor)"
+C0213,wiki/OBDLab_KG_Wiki.md,632,fe48dee87c,,"B2S1  =  Bank 2, upstream"
+C0214,wiki/OBDLab_KG_Wiki.md,633,4f17ae8315,,"B2S2  =  Bank 2, downstream"
+C0215,wiki/OBDLab_KG_Wiki.md,638,d9b897f58c,,If rear (B1S2) cross-count rate ≥ 0.5 × front (B1S1) → suspect **catalyst failure** before the rear sensor. A healthy catalyst stores oxygen and suppresses rear switching. Vigorous rear switching = catalyst has lost OSC (oxygen storage capacity).
+C0216,wiki/OBDLab_KG_Wiki.md,644,09cf12a8a0,,| P0130–P0137 | B1S1 | Circuit / signal range |
+C0217,wiki/OBDLab_KG_Wiki.md,645,a3aae38dc5,,| P0138–P0145 | B1S2 | Circuit / signal range |
+C0218,wiki/OBDLab_KG_Wiki.md,646,f384d2de51,,| P0150–P0167 | B2S1 / B2S2 | Circuit / signal range |
+C0219,wiki/OBDLab_KG_Wiki.md,647,b9ab99208f,,| P0030 / P0036 / P0050 / P0056 | All | Heater control circuit |
+C0220,wiki/OBDLab_KG_Wiki.md,648,809c2c12a1,,| P2A00–P2A03 | B1S1–B2S2 | Wideband-specific AFR sensor fault |
+C0221,wiki/OBDLab_KG_Wiki.md,658,4216c27092,,| Lambda window for conversion | 0.97 – 1.03 |
+C0222,wiki/OBDLab_KG_Wiki.md,659,a42c3dad51,,| Light-off temperature | ~250 – 300 °C |
+C0223,wiki/OBDLab_KG_Wiki.md,660,ce46669661,,| Misfire damage threshold | > 1 % of combustion events |
+C0224,wiki/OBDLab_KG_Wiki.md,664,5614639bbb,,- ECT ≥ 70 °C — steady 2000–3000 RPM — closed loop
+C0225,wiki/OBDLab_KG_Wiki.md,665,3802c22dee,,- No active P0300–P0312 (misfires would damage the catalyst)
+C0226,wiki/OBDLab_KG_Wiki.md,666,11ecb0242b,,- No active P0171 / P0172 / P0174 / P0175 (mixture imbalance confounds reading)
+C0227,wiki/OBDLab_KG_Wiki.md,667,d54d7791c4,,- ≥ 1 drive cycle since `codes_cleared`
+C0228,wiki/OBDLab_KG_Wiki.md,669,ed009ea099,,> **Freeze-frame flag:** If freeze-frame ECT for P0420 < 70 °C → flag `dtc_set_outside_enable_window` and demote catalyst-failure candidate.
+C0229,wiki/OBDLab_KG_Wiki.md,671,a20022f792,,### P0420 diagnosis sequence
+C0230,wiki/OBDLab_KG_Wiki.md,674,98e6f4b33f,,Step 1  Confirm ECT ≥ 70 °C at DTC set time (freeze-frame ECT)
+C0231,wiki/OBDLab_KG_Wiki.md,675,e1de59f945,,Step 2  Check for active misfire or trim DTC — resolve primary fault first
+C0232,wiki/OBDLab_KG_Wiki.md,676,d310e16037,,Step 3  Live downstream O₂: flat/slow = catalyst working; active switching = catalyst dead
+C0233,wiki/OBDLab_KG_Wiki.md,677,604a17aaf0,,Step 4  Switching ratio: rear cross-count ≥ 0.5 × front → replace catalyst
+C0234,wiki/OBDLab_KG_Wiki.md,678,5dee4999eb,,Step 5  Check for exhaust air leak upstream of rear O₂ sensor (false lean signal)
+C0235,wiki/OBDLab_KG_Wiki.md,679,5ad221bb6a,,Step 6  Check for silicone or coolant contamination of rear O₂ sensor
+C0236,wiki/OBDLab_KG_Wiki.md,680,2c35ab9722,,Step 7  Check for aftermarket catalyst (genuine conversion but insufficient OSC for OBD monitor)
+C0237,wiki/OBDLab_KG_Wiki.md,683,6617c3499a,,### False P0420 cluster
+C0238,wiki/OBDLab_KG_Wiki.md,685,ca99787e67,,P0420 can set without genuine catalyst failure when: exhaust air leak upstream of B1S2 / silicone sensor contamination / aftermarket catalyst with low OSC / engine running rich (low O₂ throughput masks a dead catalyst — `Catalyst_Masking_Rich` pattern).
+C0239,wiki/OBDLab_KG_Wiki.md,691,c37a33ccdb,,| Idle backpressure | < 1.5 psi | ≥ 1.5 psi |
+C0240,wiki/OBDLab_KG_Wiki.md,692,0577923bfd,,| 2500 RPM backpressure | < 3.0 psi | ≥ 3.0 psi |
+C0241,wiki/OBDLab_KG_Wiki.md,693,d81961ef0b,,| Snap-throttle peak backpressure | ≤ 5 psi | > 5 psi |
+C0242,wiki/OBDLab_KG_Wiki.md,694,2d222cad5b,,| IR delta (outlet − inlet) | ≥ 20 °C | < 20 °C = not converting |
+C0243,wiki/OBDLab_KG_Wiki.md,700,ffc183004e,,"**Cross-reference:** `DTC_VOCABULARY.md` covers the full taxonomy, canonical regex, routing tags, freeze-frame fields, and Mode 06 structure. This section covers OBDLab-specific DTC handling rules only."
+C0244,wiki/OBDLab_KG_Wiki.md,704,4f58c0489a,,"- `P0xxx`, `P2xxx`, `P34xx–P39xx` → portable across vehicles; fully decoded"
+C0245,wiki/OBDLab_KG_Wiki.md,705,f2a34e9f56,,"- `P1xxx`, `P30xx–P33xx` → manufacturer-specific → flag `dtc_manufacturer_specific`, demote until make known"
+C0246,wiki/OBDLab_KG_Wiki.md,711,60aac1b11a,,"| **A — Emissions-critical** | MIL on immediately on first detection. Flashing MIL = catalyst damage imminent. | P0300–P0312, P0171/P0172/P0174/P0175 |"
+C0247,wiki/OBDLab_KG_Wiki.md,712,4adfbb4718,,"| **B — Emissions-related** | MIL on second consecutive failing drive cycle | P0420/P0430, EVAP family |"
+C0248,wiki/OBDLab_KG_Wiki.md,714,1b8d2444ba,,**Rule:** Flashing MIL during active misfire P030x → force `severity_level = CRITICAL_IMMEDIATE_STOP` regardless of confidence score.
+C0249,wiki/OBDLab_KG_Wiki.md,720,a02669c045,,| Mode $03 (confirmed stored) | Full weight |
+C0250,wiki/OBDLab_KG_Wiki.md,721,d627859a12,,"| Mode $07 (pending) | Half weight — surface as ""pending"" hint |"
+C0251,wiki/OBDLab_KG_Wiki.md,722,b4dceefc3d,,| Mode $0A (permanent) | Full weight — cannot be cleared by scan tool |
+C0252,wiki/OBDLab_KG_Wiki.md,723,6373d23bac,,| After `codes_cleared` | Demote trim-derived faults for ≥ 1 drive cycle |
+C0253,wiki/OBDLab_KG_Wiki.md,728,7a8f8fdba9,,- `ff_coolant_temp < 70` → fault set during warm-up → flag `dtc_set_during_warmup`.
+C0254,wiki/OBDLab_KG_Wiki.md,733,b4e6071de7,,- P0420 with no trim DTC and no misfire DTC = the **only** configuration where catalyst replacement is plausible.
+C0255,wiki/OBDLab_KG_Wiki.md,735,297ce59ead,,- Codes cleared + no DTCs: trims reset; cannot be interpreted for ≥ 1 drive cycle.
+C0256,wiki/OBDLab_KG_Wiki.md,739,ab2a04a3bd,,## Domain reference — 28 live fault profiles (from `OBD Live PID Diagnostic Profiles.md`)
+C0257,wiki/OBDLab_KG_Wiki.md,741,cd0c34d406,,"Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) to expected PID behaviour at SI (Stabilised Idle, vehicle curb idle, else 650–900 RPM) and StI (Stress Idle, VIN target, typically 3750 RPM)."
+C0258,wiki/OBDLab_KG_Wiki.md,743,e802b0ce0a,,**Sign convention:** Positive STFT/LTFT = ECU adding fuel (engine running lean). Negative = ECU removing fuel (engine running rich). λ > 1.0 = lean; λ < 1.0 = rich.
+C0259,wiki/OBDLab_KG_Wiki.md,747,f0041f92ef,,### Profile 1 — `NORMAL_OPERATION`
+C0260,wiki/OBDLab_KG_Wiki.md,751,579af4c43b,,| STFT | −5 to +5% | −5 to +5% | Well-adapted |
+C0261,wiki/OBDLab_KG_Wiki.md,752,9bbfa6f090,,| LTFT | −10 to +10% | Same | Stable long-term map |
+C0262,wiki/OBDLab_KG_Wiki.md,753,1681ae8c5a,,| Wideband λ | 0.97–1.03 | 0.97–1.03 | Stoichiometric |
+C0263,wiki/OBDLab_KG_Wiki.md,754,b883016c8f,,"| O₂ (narrowband) | 0.1–0.9 V switching, ~1 Hz (> 0.5 Hz) | 0.1–0.9 V switching, 2–5 Hz (MPI) | Healthy oscillation |"
+C0264,wiki/OBDLab_KG_Wiki.md,755,c41827b6bf,,"| Downstream O₂ | Flat, ~0.6–0.7 V | Flat | Catalyst buffering |"
+C0265,wiki/OBDLab_KG_Wiki.md,756,2b96508a2d,,| MAP | 25–35 kPa | 40–60 kPa | Normal vacuum / load |
+C0266,wiki/OBDLab_KG_Wiki.md,762,a629555808,,### Profile 2 — `RICH_MIXTURE`
+C0267,wiki/OBDLab_KG_Wiki.md,766,8efc18ab4e,,| STFT | Negative (−10 to −25%) | Negative | ECU pulls fuel |
+C0268,wiki/OBDLab_KG_Wiki.md,768,25ae43a03d,,| Wideband λ | < 0.95 | < 0.95 | Actual rich |
+C0269,wiki/OBDLab_KG_Wiki.md,769,262e2f8fd5,,"| O₂ (narrowband) | Stuck high (0.7–0.9 V) | High | Excess fuel, low O₂ |"
+C0270,wiki/OBDLab_KG_Wiki.md,770,920be8b6be,,| Downstream O₂ | High (0.6–0.8 V) | High | Catalyst overwhelmed |
+C0271,wiki/OBDLab_KG_Wiki.md,777,338d0100da,,### Profile 3 — `LEAN_MIXTURE`
+C0272,wiki/OBDLab_KG_Wiki.md,781,6cc6fd3b9f,,"| STFT | Positive (> +10%) | Positive, may increase | Lean compensation |"
+C0273,wiki/OBDLab_KG_Wiki.md,783,76b4a47714,,"| O₂ (narrowband) | Low (0.1–0.3 V), slow switching | Low | Excess O₂ |"
+C0274,wiki/OBDLab_KG_Wiki.md,784,fc96a06a37,,| Wideband λ | > 1.05 | > 1.05 | Lean confirmed |
+C0275,wiki/OBDLab_KG_Wiki.md,785,ca013204bc,,| Downstream O₂ | Low (0.1–0.3 V) | Low | Lean exhaust |
+C0276,wiki/OBDLab_KG_Wiki.md,788,b0dd8798d1,,*Without DTC: Positive trims + lean wideband + low O₂ voltage. P0171 / P0174 probable.*
+C0277,wiki/OBDLab_KG_Wiki.md,792,a4a95198ff,,### Profile 4 — `IGNITION_MISFIRE`
+C0278,wiki/OBDLab_KG_Wiki.md,797,97f88d11ea,,| O₂ (narrowband) | Fluctuates lean (0.1–0.3 V avg) | Very lean (0.1 V) | Unburned O₂ from dead cylinder |
+C0279,wiki/OBDLab_KG_Wiki.md,798,a60e1db77a,,| Wideband λ | Lean spikes (> 1.10) but averages near stoich | Lean | Excess O₂ |
+C0280,wiki/OBDLab_KG_Wiki.md,799,bc8df8ae8e,,| STFT | Positive (ECU compensates) | Very positive (> +25%) | ECU trying to enrich |
+C0281,wiki/OBDLab_KG_Wiki.md,806,02f39156fc,,### Profile 5 — `LEAN_MISFIRE`
+C0282,wiki/OBDLab_KG_Wiki.md,811,55f88093ec,,| O₂ (narrowband) | Very low (0.05–0.2 V) | Stuck lean | Massive excess air |
+C0283,wiki/OBDLab_KG_Wiki.md,812,db94a136d6,,| Wideband λ | > 1.15 | > 1.15 | Extremely lean |
+C0284,wiki/OBDLab_KG_Wiki.md,813,72dd40c9e6,,| STFT | Max positive (> +25%) | Pegged positive | ECU out of compensation range |
+C0285,wiki/OBDLab_KG_Wiki.md,816,a2ee31f60a,,*Without DTC: Multiple misfires + extremely lean wideband + pegged positive trims. P0171 + P0300.*
+C0286,wiki/OBDLab_KG_Wiki.md,820,2b755e9edf,,### Profile 6 — `RICH_MISFIRE`
+C0287,wiki/OBDLab_KG_Wiki.md,825,da60bd29b1,,| O₂ (narrowband) | Stuck high (0.7–0.9 V) with lean spikes | Stuck high | Excess fuel + some O₂ from misfire |
+C0288,wiki/OBDLab_KG_Wiki.md,826,9e24f2bfa3,,| Wideband λ | Rich (< 0.92) but unstable | Very rich | Fuel excess |
+C0289,wiki/OBDLab_KG_Wiki.md,827,8faad0960c,,| STFT | Negative (−10 to −20%) | Negative | ECU pulls fuel |
+C0290,wiki/OBDLab_KG_Wiki.md,835,58c332c383,,### Profile 7 — `EXHAUST_AIR_LEAK`
+C0291,wiki/OBDLab_KG_Wiki.md,839,e614d96a56,,| STFT / LTFT | Near zero (±5%) | Near zero | Leak is downstream of O₂ sensor — ECU sees no error |
+C0292,wiki/OBDLab_KG_Wiki.md,840,538a15b6ab,,| O₂ (narrowband) | Normal switching (0.1–0.9 V) | Normal | Upstream sensor unaffected |
+C0293,wiki/OBDLab_KG_Wiki.md,841,cebd5b078b,,| Wideband λ | Shows lean (λ > 1.05) | Lean | Brettschneider equation sees extra O₂ |
+C0294,wiki/OBDLab_KG_Wiki.md,842,50dac78659,,| Downstream O₂ | Reads lean (0.1–0.3 V) | Lean | Air dilutes downstream sample |
+C0295,wiki/OBDLab_KG_Wiki.md,849,b1f87cb270,,### Profile 8 — `HIGH_COMBUSTION_TEMP` / `EGR_STUCK_CLOSED`
+C0296,wiki/OBDLab_KG_Wiki.md,854,4b63ab7676,,| Wideband λ | 0.99–1.01 | 0.99–1.01 | Stoichiometric |
+C0297,wiki/OBDLab_KG_Wiki.md,855,8c6f9f9d08,,| Knock retard | 0° | 3–8° retard | ECU detecting knock under load |
+C0298,wiki/OBDLab_KG_Wiki.md,856,0b48331def,,| EGR duty cycle | Commanded > 0% | No MAP change | EGR valve not opening |
+C0299,wiki/OBDLab_KG_Wiki.md,857,b46a3effd0,,| NOx (external) | < 100 ppm | > 1000 ppm | High combustion temperature |
+C0300,wiki/OBDLab_KG_Wiki.md,863,ee5843da68,,### Profile 9 — `CATALYST_NOT_LIGHTING_OFF`
+C0301,wiki/OBDLab_KG_Wiki.md,867,bd39b07da3,,| Downstream O₂ | Mirrors upstream (swings 0.1–0.9 V) | Still mirrors after 2+ min | No oxygen storage → dead catalyst |
+C0302,wiki/OBDLab_KG_Wiki.md,870,66e57e53db,,| Misfire counters | 0 | 0 | No misfire |
+C0303,wiki/OBDLab_KG_Wiki.md,871,33c357f6f3,,| ECT | Warm (85 °C) | Warm | Engine fully hot |
+C0304,wiki/OBDLab_KG_Wiki.md,873,3d28fbfe7e,,*Without DTC: Downstream O₂ switching like upstream (should be flat) + engine gases normal = failed catalyst. P0420 pending.*
+C0305,wiki/OBDLab_KG_Wiki.md,877,622ab01794,,### Profile 10 — `CATALYST_OVERWHELMED`
+C0306,wiki/OBDLab_KG_Wiki.md,890,185ade0db3,,### Profile 11 — `SAMPLE_INVALID`
+C0307,wiki/OBDLab_KG_Wiki.md,894,e7728c8a6f,,| Wideband λ | > 1.30 | Probe sampling ambient air |
+C0308,wiki/OBDLab_KG_Wiki.md,895,9cee2c24fa,,| O₂ (narrowband) | Stuck lean (0.0–0.1 V) | Sensor sees atmospheric O₂ |
+C0309,wiki/OBDLab_KG_Wiki.md,897,5c11819ee8,,"| Gas analyser | CO₂ ~0.04%, O₂ ~20.9% | Ambient air sample confirmed |"
+C0310,wiki/OBDLab_KG_Wiki.md,899,24b95bc000,,*Without DTC: Wideband reads extremely lean but fuel trims normal → probe not in exhaust stream. CO + CO₂ + O₂ outside 14–18%.*
+C0311,wiki/OBDLab_KG_Wiki.md,903,718a608bc1,,### Profile 12 — `TIMING_OVER_ADVANCED`
+C0312,wiki/OBDLab_KG_Wiki.md,907,f4a18802a8,,"| Timing advance | Normal (5–15°) | Much higher than spec (e.g., 50° vs 30°) | Over-advanced |"
+C0313,wiki/OBDLab_KG_Wiki.md,908,08dbc2b061,,| Knock retard | 0° | Active retard (5–10°) | ECU detecting knock |
+C0314,wiki/OBDLab_KG_Wiki.md,916,49b9f73888,,### Profile 13 — `TIMING_RETARDED`
+C0315,wiki/OBDLab_KG_Wiki.md,920,ec076b96df,,| Timing advance | Lower than normal (0–5° vs 10°) | Lower than spec (15° vs 35°) | Retarded |
+C0316,wiki/OBDLab_KG_Wiki.md,921,13276623f0,,| Knock retard | 0° | 0° | Not pinging |
+C0317,wiki/OBDLab_KG_Wiki.md,929,1b30ffb6fd,,### Profile 14 — `O2_SENSOR_BIASED_LOW`
+C0318,wiki/OBDLab_KG_Wiki.md,933,9b04b47c28,,| O₂ (narrowband) | Stays low (0.1–0.3 V) despite actual rich mixture | Same | Falsely reports lean |
+C0319,wiki/OBDLab_KG_Wiki.md,934,797bf91382,,| Wideband λ (separate) | Shows rich (λ < 0.95) | Rich | Truth is rich |
+C0320,wiki/OBDLab_KG_Wiki.md,937,fb37631fae,,| TFT | Combined > +15% | > +15% | Cross-check mismatch |
+C0321,wiki/OBDLab_KG_Wiki.md,943,28c7cfac35,,### Profile 15 — `O2_SENSOR_BIASED_HIGH`
+C0322,wiki/OBDLab_KG_Wiki.md,947,b9c5ebedfc,,| O₂ (narrowband) | Stays high (0.7–0.9 V) despite actual lean mixture | High | Falsely reports rich |
+C0323,wiki/OBDLab_KG_Wiki.md,948,476d8499ca,,| Wideband λ | Shows lean (λ > 1.05) | Lean | Truth is lean |
+C0324,wiki/OBDLab_KG_Wiki.md,951,1f3820aa57,,| TFT | < −10% | < −10% | Cross-check mismatch |
+C0325,wiki/OBDLab_KG_Wiki.md,957,b2c95af07c,,### Profile 16 — `WORN_ENGINE`
+C0326,wiki/OBDLab_KG_Wiki.md,962,4700a9f740,,| MAP | Slightly lower vacuum (35 kPa vs 30) | Lower than normal | Vacuum loss |
+C0327,wiki/OBDLab_KG_Wiki.md,970,3e9952b0c8,,### Profile 17 — `FLAT_CAMSHAFT`
+C0328,wiki/OBDLab_KG_Wiki.md,983,302a59ca89,,### Profile 18 — `GDI_INTAKE_VALVE_CARBON`
+C0329,wiki/OBDLab_KG_Wiki.md,987,9c5d64e0af,,| STFT | Positive (5–15%) at idle | Near 0% at stress idle | Carbon disrupts idle mixture; clears at higher airflow |
+C0330,wiki/OBDLab_KG_Wiki.md,990,8fe145ba9b,,| Wideband λ | Slightly lean (1.05) at idle | Normal (1.00) | Corrects at RPM |
+C0331,wiki/OBDLab_KG_Wiki.md,992,62b5191633,,*Without DTC: Idle misfire / lean trims that clear at stress idle in GDI engine. True lean (Profile 3) persists across the full RPM range.*
+C0332,wiki/OBDLab_KG_Wiki.md,996,651d4661ba,,### Profile 19 — `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE`
+C0333,wiki/OBDLab_KG_Wiki.md,1000,5db61774a0,,| STFT | Very negative (−20 to −30%) | Very negative | ECU pulls fuel aggressively |
+C0334,wiki/OBDLab_KG_Wiki.md,1002,2ca652d227,,| Wideband λ | Very rich (λ < 0.85) | Very rich | Unmetered fuel via vacuum hose |
+C0335,wiki/OBDLab_KG_Wiki.md,1003,1294db953b,,| O₂ (narrowband) | Stuck high (0.8–0.9 V) | Stuck high | No oxygen |
+C0336,wiki/OBDLab_KG_Wiki.md,1010,a052034424,,### Profile 20 — `GDI_HPFP_INTERNAL_SEAL_LEAK`
+C0337,wiki/OBDLab_KG_Wiki.md,1014,f856d813b1,,| STFT | Very negative (−20 to −30%) | Very negative | Same pattern as FPR rupture |
+C0338,wiki/OBDLab_KG_Wiki.md,1015,684eb6ba30,,| Wideband λ | Very rich (λ < 0.85) | Very rich | Unmetered fuel via PCV system |
+C0339,wiki/OBDLab_KG_Wiki.md,1019,22aa7bc3df,,*Without DTC: Same rich pattern as Profile 19 but no fuel at FPR vacuum hose. Check oil dipstick — fuel odour + overfull on GDI engine.*
+C0340,wiki/OBDLab_KG_Wiki.md,1023,4907e0a5c0,,### Profile 21 — `WORN_VALVE_SEALS`
+C0341,wiki/OBDLab_KG_Wiki.md,1028,b682bcedbf,,| STFT / LTFT | Slightly positive (3–8%) at idle | Near 0% at stress idle | Minor mixture effect |
+C0342,wiki/OBDLab_KG_Wiki.md,1036,e0ec5ef111,,### Profile 22 — `WORN_PISTON_RINGS`
+C0343,wiki/OBDLab_KG_Wiki.md,1040,231fe737b3,,| STFT | Near 0% at idle | Negative (−12% or more) at StI | PCV blow-by vapour causes rich condition at higher RPM |
+C0344,wiki/OBDLab_KG_Wiki.md,1042,51d0c78c48,,| Wideband λ | Normal at idle | Rich (λ < 0.98) at StI | Oil vapour + blow-by |
+C0345,wiki/OBDLab_KG_Wiki.md,1049,ea282c972f,,### Profile 23 — `POA_SIGNATURE`
+C0346,wiki/OBDLab_KG_Wiki.md,1063,28cc4b8e53,,### Profile 24 — `WRONG_VALVE_TIMING`
+C0347,wiki/OBDLab_KG_Wiki.md,1067,2438f07475,,"| MAP | Lower vacuum (about 54–74 kPa, 8–14 inHg, vs 27–40) | Lower throughout | Poor volumetric efficiency |"
+C0348,wiki/OBDLab_KG_Wiki.md,1071,d0669c9dd7,,| Cam/Crank correlation PID | Camshaft position offset > 5° | Same | Mechanical misalignment |
+C0349,wiki/OBDLab_KG_Wiki.md,1077,fe275d94a6,,### Profile 25 — `EGR_STUCK_CLOSED`
+C0350,wiki/OBDLab_KG_Wiki.md,1082,0b48331def,,| EGR duty cycle | Commanded > 0% | No MAP change | EGR valve not opening |
+C0351,wiki/OBDLab_KG_Wiki.md,1084,c5dbe96aa6,,| Knock retard | 0° | May show retard under load | No EGR cooling → higher combustion temp |
+C0352,wiki/OBDLab_KG_Wiki.md,1090,acc10c95ca,,### Profile 26 — `EGR_STUCK_OPEN`
+C0353,wiki/OBDLab_KG_Wiki.md,1094,bd433195f0,,| MAP | Higher than normal (50 kPa vs 30–35) | Returns to normal at StI | EGR dilutes charge at idle |
+C0354,wiki/OBDLab_KG_Wiki.md,1097,7288cea770,,| Wideband λ | Slightly lean (1.05) at idle | Normal | EGR displaces intake air |
+C0355,wiki/OBDLab_KG_Wiki.md,1103,1d0f947137,,### Profile 27 — `VVT_FAILURE`
+C0356,wiki/OBDLab_KG_Wiki.md,1116,b5ec666186,,### Profile 28 — `EVAP_CANISTER_SATURATED`
+C0357,wiki/OBDLab_KG_Wiki.md,1122,df6c65a0c2,,| Wideband λ | Momentary rich spikes (λ < 0.98) during purge | Loaded canister releasing fuel vapour |
+C0358,wiki/OBDLab_KG_Wiki.md,1129,c0a76b75d3,,## Domain reference — Advanced powertrain clusters (from `OBDadd1.md`)
+C0359,wiki/OBDLab_KG_Wiki.md,1131,d09484d7ea,,**Cross-reference:** `OBD_VOCABULARY.md §18` — trim delta rules. `OBD_VOCABULARY.md §21` — full diagnostic decision tree. This section supplements with powertrain cluster classification and 5-gas/OBD correlation.
+C0360,wiki/OBDLab_KG_Wiki.md,1133,6de025667a,NON_DOMAIN,### 5-gas / OBD correlation table
+C0361,wiki/OBDLab_KG_Wiki.md,1142,b4c55d1288,,| λ | < 1.0 | > 1.0 | ~1.0 average (cylinder-by-cylinder varies) |
+C0362,wiki/OBDLab_KG_Wiki.md,1150,6a07214aab,,| **Rich** | Negative | < 1.0 | Low | High | `rich_mixture` |
+C0363,wiki/OBDLab_KG_Wiki.md,1151,506d117aec,,| **Lean** | Positive | > 1.0 | High | Low | `lean_condition` |
+C0364,wiki/OBDLab_KG_Wiki.md,1152,37c06fe887,,| **Misfire** | Near 0% or erratic | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |
+C0365,wiki/OBDLab_KG_Wiki.md,1155,ede4576348,NON_DOMAIN,### Ghost Misfire rule (from `OBD_VOCABULARY.md §18.4`)
+C0366,wiki/OBDLab_KG_Wiki.md,1169,8674fb5047,,| Curb idle (~800 RPM) | 5–15° BTDC |
+C0367,wiki/OBDLab_KG_Wiki.md,1170,b9351b4030,,"| Stress idle (VIN target, typically 3750 RPM, no load) | 25–40° BTDC |"
+C0368,wiki/OBDLab_KG_Wiki.md,1171,9752e67168,,| WOT (premium fuel) | 30–35° BTDC |
+C0369,wiki/OBDLab_KG_Wiki.md,1172,cd1d73c209,,| **Knock retard active** | Baseline minus 5–15° |
+C0370,wiki/OBDLab_KG_Wiki.md,1174,d1a486aa0d,,"**Over-advance effects:** Detonation, piston crown damage, knock sensor activation, PCM retard. Signature: `knock_retard_deg > 0` at load with timing above spec."
+C0371,wiki/OBDLab_KG_Wiki.md,1182,8e197532a9,,| Ignition timing | When the spark fires (BTDC) | Scan tool `timing_advance_deg_btdc` PID (`010E`) |
+C0372,wiki/OBDLab_KG_Wiki.md,1191,a9105edd84,,"| < 0.75 ms | Lean mixture, low compression, or high plug lead resistance |"
+C0373,wiki/OBDLab_KG_Wiki.md,1192,02b2ea5e79,,"| > 2 ms | Rich mixture, fouled plug, or plug/lead short circuit |"
+C0374,wiki/OBDLab_KG_Wiki.md,1194,16604a2a4a,,| < 2 coil oscillations after firing line | Weak coil — likely to fail under cylinder pressure |
+C0375,wiki/OBDLab_KG_Wiki.md,1195,33282ffa26,,| ≥ 3 coil oscillations | Healthy coil |
+C0376,wiki/OBDLab_KG_Wiki.md,1215,78690f0b74,,"| 25–35 kPa | ~18–22"" Hg | Healthy engine at warm idle |"
+C0377,wiki/OBDLab_KG_Wiki.md,1216,035741024d,,"| 35–50 kPa | ~10–17"" Hg | Marginal — timing or restriction issue |"
+C0378,wiki/OBDLab_KG_Wiki.md,1217,d798c739ab,,"| > 50 kPa | < 10"" Hg | Significant restriction or major vacuum leak |"
+C0379,wiki/OBDLab_KG_Wiki.md,1218,185912e1e4,,"| ~100 kPa | ~0"" Hg | Engine off (atmospheric) or severe restriction |"
+C0380,wiki/OBDLab_KG_Wiki.md,1220,922881896b,,"**Altitude correction:** −1"" Hg per 1000 ft above sea level."
+C0381,wiki/OBDLab_KG_Wiki.md,1226,cd121c9559,,"| 18–22"" Hg steady | Healthy engine |"
+C0382,wiki/OBDLab_KG_Wiki.md,1227,2eba48aed9,,"| < 15"" Hg steady | Worn engine, exhaust restriction, or retarded timing |"
+C0383,wiki/OBDLab_KG_Wiki.md,1234,e66b927675,,Step 1  Warm idle
+C0384,wiki/OBDLab_KG_Wiki.md,1235,58f9999a35,,Step 2  Snap throttle to ~25% and release
+C0385,wiki/OBDLab_KG_Wiki.md,1236,cb6d937480,,"Step 3  Healthy:             MAP plunges to ~0"" Hg → rebounds 5""+ above idle on release"
+C0386,wiki/OBDLab_KG_Wiki.md,1245,e1deee477c,,| 20–30 | Normal — IAC controlling idle correctly |
+C0387,wiki/OBDLab_KG_Wiki.md,1246,d720bdf92a,,| < 10 (near 0) | Major vacuum leak — IAC closing to compensate for excess unmetered air |
+C0388,wiki/OBDLab_KG_Wiki.md,1247,7cf60b39df,,| > 50 | IAC open wide — engine needs more air than spec |
+C0389,wiki/OBDLab_KG_Wiki.md,1283,5e083b1d44,,"| **Random multi-cylinder (P0300)** | No cylinder pattern | Vacuum leak post-MAF, EGR, coil power supply, fuel pressure |"
+C0390,wiki/OBDLab_KG_Wiki.md,1291,1533cc50e7,,| P030x + P020x (same cylinder) | Bad injector |
+C0391,wiki/OBDLab_KG_Wiki.md,1292,83f843ed67,,| P030x + P035x (same cylinder) | Bad coil |
+C0392,wiki/OBDLab_KG_Wiki.md,1293,ddfc633097,,| P030x + P0401 | Carbon under EGR valve — clean or replace EGR |
+C0393,wiki/OBDLab_KG_Wiki.md,1294,88a4433ac0,,| P030x + P0171 / P0174 (lean) | Lean misfire — find air leak or fuel delivery fault |
+C0394,wiki/OBDLab_KG_Wiki.md,1295,79d52aad7b,,"| P0300 + no companion DTC | Common-mode fault — vacuum leak, fuel pressure, alternator ripple |"
+C0395,wiki/OBDLab_KG_Wiki.md,1304,8dc420cfc5,,"- ECT > 60 °C, RPM 600–6000, no fuel cut active"
+C0396,wiki/OBDLab_KG_Wiki.md,1306,e3ba16927a,,Mode 06 MID `$A1–$A6+`: per-cylinder misfire accumulators. TID `$0B` = cumulative misfire count. See `OBD_VOCABULARY.md §19`.
+C0397,wiki/OBDLab_KG_Wiki.md,1314,92a3424430,,| §2–12 (module core) | OBDlab.md (blueprint) | `OBDLab/bp/OBDlab.md` |
+C0398,wiki/OBDLab_KG_Wiki.md,1315,b1a31987d2,,| Fault profiles §1–28 | OBD Live PID Diagnostic Profiles.md | `OBDLab/wiki/` |
+C0399,wiki/OBDLab_KG_Wiki.md,1316,fbd582b254,,| Advanced clusters | OBDadd1.md | `OBDLab/wiki/` |
+C0400,wiki/OBDLab_KG_Wiki.md,1318,62d0811fe2,,| O₂ sensors (cross-ref) | master_o2_sensor_guide.md | `OBDLab/wiki/` |
+C0401,wiki/OBDLab_KG_Wiki.md,1327,3560cbecb3,,*Document version: 5.0 — Reformatted 2026-05-18 to COMLab vocabulary wiki standard*
+C0402,wiki/OBDLab_KG_Wiki.md,1328,032a69366f,,"*Changes from v4.1: Added StrEnum declarations (§6), alias normalization table (§7), Physics Gate table (§4), explicit OBDLivePayload schema (§5), domain reference provenance headers. Content cross-referenced to OBD_VOCABULARY.md §11–21 rather than duplicated. 28 fault profiles retained in full.*"
+C0403,wiki/OBDLab_KG_Wiki.md,1329,e61e92d30f,,"*Stress Idle correction: second measurement point is VIN-derived stress idle RPM (typically 3750 RPM), not 2500 RPM.*"
