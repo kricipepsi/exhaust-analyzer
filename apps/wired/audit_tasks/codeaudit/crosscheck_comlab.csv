@@ -272,8 +272,8 @@ CK0428,labs/comlab/registry/rules/ignition_fault.json,122,hc,≥ 200.0,ppm,"IF-0
 CK0429,labs/comlab/registry/rules/ignition_fault.json,129,rule base_weight,0.42,score,IF-003,,,,INTERNAL,bounds base_weight (0.42) for IF-003 in ignition_fault.json
 CK0430,labs/comlab/registry/rules/ignition_fault.json,131,rule confidence_ceiling,0.60,score,IF-003,,,,INTERNAL,bounds confidence_ceiling (0.60) for solo-survivor rule IF-003 in ignition_fault.json
 CK0431,labs/comlab/registry/rules/ignition_fault.json,153,rule base_weight,0.9,score,IF-004,,,,INTERNAL,bounds base_weight (0.9) for IF-004 in ignition_fault.json
-CK0432,labs/comlab/registry/rules/invalid_input.json,8,CO2 ceiling,~16,% vol,gasoline stoichiometric combustion,W0194,~15.5,,MISMATCH,wiki W0194 puts petrol complete-combustion CO2 ceiling at ~15.5 % vol; II-001 description states ~16 % vol
-CK0433,labs/comlab/registry/rules/invalid_input.json,14,co2,> 16.0,% vol,"II-001, GATING",W0194,~15.5,,MISMATCH,wiki W0194 puts petrol complete-combustion CO2 ceiling at ~15.5 % vol; II-001 gate uses co2 > 16.0 % vol
+CK0432,labs/comlab/registry/rules/invalid_input.json,8,CO2 ceiling,~16,% vol,gasoline stoichiometric combustion,W0194,~16,,MATCH,W0194 re-valued ~15.5 → ~16 to the wiki line (T-AUD-227)
+CK0433,labs/comlab/registry/rules/invalid_input.json,14,co2,> 16.0,% vol,"II-001, GATING",W0194,~16,,MATCH,"II-001 gate > 16.0 % is the W0194 ceiling (~16, analyser reading at a healthy idle); W0194 re-valued T-AUD-227"
 CK0434,labs/comlab/registry/rules/invalid_input.json,21,rule base_weight,0.95,score,II-001,,,,INTERNAL,bounds base_weight (0.95) for II-001 in invalid_input.json
 CK0435,labs/comlab/registry/rules/invalid_input.json,23,rule confidence_ceiling,0.95,score,II-001,,,,INTERNAL,bounds confidence_ceiling (0.95) for solo-survivor rule II-001 in invalid_input.json
 CK0436,labs/comlab/registry/rules/invalid_input.json,43,o2,> 18.0,% vol,"II-002, GATING",,,,CODE_ONLY,"no wiki claim for o2 (> 18.0 % vol, II-002, GATING); grep: 'II-002', 'o2.*18.0'"
@@ -430,7 +430,7 @@ CK0606,labs/comlab/registry/rules/overheating.json,127,ect_c,> 105.0,°C,"OV-004
 CK0607,labs/comlab/registry/rules/overheating.json,135,rpm,< 1000.0,rpm,"OV-004, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for rpm (< 1000.0 rpm, OV-004, SUGGESTIVE); grep: 'OVERHEAT', 'rpm.*1000'"
 CK0608,labs/comlab/registry/rules/overheating.json,141,rule base_weight,0.65,score,OV-004,,,,INTERNAL,rule/registry scoring parameter (rule base_weight = 0.65 score for OV-004)
 CK0609,labs/comlab/registry/rules/overheating.json,143,rule confidence_ceiling,0.7,score,OV-004,,,,INTERNAL,rule/registry scoring parameter (rule confidence_ceiling = 0.7 score for OV-004)
-CK0611,labs/comlab/registry/rules/rich_mixture.json,8,lambda_chem (Brettschneider),< 0.97,-,RM-001 classic rich mixture,W0411,< 0.95,,MISMATCH,"Code description for RM-001 states Brettschneider lambda < 0.97 for RICH_MIXTURE, whereas W0411 states < 0.95."
+CK0611,labs/comlab/registry/rules/rich_mixture.json,8,lambda_chem (Brettschneider),< 0.97,-,RM-001 classic rich mixture,W0411,< 0.97,,MATCH,W0411 re-valued < 0.95 → < 0.97 to the wiki line (T-AUD-227)
 CK0612,labs/comlab/registry/rules/rich_mixture.json,20,longft1,≤ -10.0,%,"RM-001 RICH_MIXTURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for longft1 (≤ -10.0 %, RM-001 RICH_MIXTURE, SUGGESTIVE); grep: 'RICH_MIXTURE', 'longft1.*-10\.0'"
 CK0613,labs/comlab/registry/rules/rich_mixture.json,28,shrtft1,≤ -5.0,%,"RM-001 RICH_MIXTURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for shrtft1 (≤ -5.0 %, RM-001 RICH_MIXTURE, SUGGESTIVE); grep: 'RICH_MIXTURE', 'shrtft1.*-5\.0'"
 CK0614,labs/comlab/registry/rules/rich_mixture.json,45,rule base_weight,0.9,score,RM-001,,,,INTERNAL,rule/registry scoring parameter (rule base_weight = 0.9 score for RM-001)

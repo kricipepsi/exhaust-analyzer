@@ -116,9 +116,9 @@ W0114,C0146,wiki/02_combustion_foundations.md,118,combustion efficiency tailpipe
 W0115,C0148,wiki/02_combustion_foundations.md,122,lambda under misfire,≈ 1.0,-,"misfire, no ECU trim",RULE_OF_THUMB,W0098,
 W0116,C0150,wiki/02_combustion_foundations.md,128,STABILIZED_IDLE rpm band,650 – 900,rpm,"warm idle, closed loop",TYPICAL_RANGE,,
 W0117,C0150,wiki/02_combustion_foundations.md,128,idle settle time before sampling,60,s,"warm idle, closed loop",RULE_OF_THUMB,,
-W0118,C0151,wiki/02_combustion_foundations.md,129,REGULATORY_HIGH_IDLE rpm band,2200 – 2800,rpm,two-speed idle test,LEGAL_LIMIT,,"the line cites SAE J1667, which is the diesel snap-acceleration smoke procedure, not a petrol two-speed idle; the band matches BAR TSI 2500 ± 300 rpm"
+W0118,C0151,wiki/02_combustion_foundations.md,129,REGULATORY_HIGH_IDLE rpm band,2500 – 3000,rpm,two-speed idle test,LEGAL_LIMIT,,"the line cites SAE J1667, which is the diesel snap-acceleration smoke procedure, not a petrol two-speed idle; the band matches BAR TSI 2500 ± 300 rpm; RESOLVED IDLE_RPM_SOLUTION decision 2 (fallback without a vehicle high idle; never < 2000) (was 2200 – 2800)"
 W0119,C0151,wiki/02_combustion_foundations.md,129,regulatory high idle nominal,2500,rpm,two-speed idle test,LEGAL_LIMIT,,
-W0120,C0152,wiki/02_combustion_foundations.md,130,STRESS_IDLE rpm band,3500 – 4500,rpm,"clinical diagnostic point, VIN-dependent",INTERNAL_PARAMETER,,
+W0120,C0152,wiki/02_combustion_foundations.md,130,STRESS_IDLE rpm tolerance around VIN target,± 10,%,"clinical diagnostic point, VIN-dependent",INTERNAL_PARAMETER,,RESOLVED band is now the VIN stress_idle_rpm_target ± 10 % (was 3500 – 4500)
 W0121,C0153,wiki/02_combustion_foundations.md,132,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,,
 W0122,C0155,wiki/02_combustion_foundations.md,136,,,,,NON_DOMAIN,,
 W0123,C0156,wiki/02_combustion_foundations.md,138,,,,,NON_DOMAIN,,
@@ -154,8 +154,7 @@ W0152,C0180,wiki/02_combustion_foundations.md,200,catalyst light-off lambda wind
 W0153,C0181,wiki/02_combustion_foundations.md,201,catalyst NOx breakthrough lambda,> 1.03,-,three-way catalyst,PHYSICAL_CONSTANT,W0111,
 W0154,C0181,wiki/02_combustion_foundations.md,201,catalyst CO/HC breakthrough lambda,< 0.97,-,three-way catalyst,PHYSICAL_CONSTANT,W0112,
 W0155,C0182,wiki/02_combustion_foundations.md,203,STABILIZED_IDLE rpm band,650–900,rpm,"warm idle, closed loop",TYPICAL_RANGE,W0116,
-W0156,C0182,wiki/02_combustion_foundations.md,203,REGULATORY_HIGH_IDLE rpm band,2200–2800,rpm,two-speed idle test,LEGAL_LIMIT,W0118,
-W0157,C0182,wiki/02_combustion_foundations.md,203,STRESS_IDLE rpm band,3500–4500,rpm,"clinical diagnostic point, VIN-dependent",INTERNAL_PARAMETER,W0120,
+W0156,C0182,wiki/02_combustion_foundations.md,203,REGULATORY_HIGH_IDLE rpm band,2500–3000,rpm,two-speed idle test,LEGAL_LIMIT,W0118,RESOLVED IDLE_RPM_SOLUTION decision 2 (fallback without a vehicle high idle; never < 2000) (was 2200–2800)
 W0158,C0183,wiki/02_combustion_foundations.md,206,,,,,NON_DOMAIN,,
 W0159,C0184,wiki/02_combustion_foundations.md,207,,,,,NON_DOMAIN,,
 W0160,C0185,wiki/02_combustion_foundations.md,212,O2 in pure rich over-fuelling,≈ 0,% vol,high CO,DIAGNOSTIC_THRESHOLD,W0149,
@@ -192,7 +191,7 @@ W0190,C0217,wiki/03_five_gases_reference.md,64,CO band clear rich,1.5–3,% vol,
 W0191,C0217,wiki/03_five_gases_reference.md,64,CO band very rich,> 3,% vol,"idle, warm",DIAGNOSTIC_THRESHOLD,,
 W0192,C0218,wiki/03_five_gases_reference.md,66,CO post-cat ceiling,< 0.3,% vol,"idle, warm, working cat",DIAGNOSTIC_THRESHOLD,,
 W0193,C0218,wiki/03_five_gases_reference.md,66,CO catalyst failing threshold,> 0.8,% vol,"idle, closed loop reported",DIAGNOSTIC_THRESHOLD,,
-W0194,C0220,wiki/03_five_gases_reference.md,70,CO2 ceiling,~15.5,% vol,"complete combustion, petrol",PHYSICAL_CONSTANT,,
+W0194,C0220,wiki/03_five_gases_reference.md,70,CO2 analyser reading ceiling at healthy idle,~16,% vol,"complete combustion, petrol",PHYSICAL_CONSTANT,,RESOLVED wiki edit: analysers read up to about 16 % at a healthy idle (was ~15.5)
 W0195,C0220,wiki/03_five_gases_reference.md,70,lambda at CO2 peak,≈ 1.000,-,CO2 bell curve,PHYSICAL_CONSTANT,,
 W0196,C0221,wiki/03_five_gases_reference.md,72,CO2 NDIR absorption band,~4.3,µm,CO2 molecule,PHYSICAL_CONSTANT,,
 W0197,C0222,wiki/03_five_gases_reference.md,78,CO2 tailpipe target,14.5 – 16.0,% vol,"idle, warm, working cat",TYPICAL_RANGE,,upper edge 16.0 % is above the ~15.5 % CO2 ceiling stated in the same file (W0194)
@@ -409,7 +408,7 @@ W0407,C0377,wiki/05_fault_atlas_part_a.md,39,lambda ideal idle,0.995–1.005,-,N
 W0408,C0378,wiki/05_fault_atlas_part_a.md,44,CO,> 1.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0409,C0378,wiki/05_fault_atlas_part_a.md,44,CO2,< 13,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0410,C0378,wiki/05_fault_atlas_part_a.md,44,O2,< 0.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,
-W0411,C0378,wiki/05_fault_atlas_part_a.md,44,lambda,< 0.95,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,
+W0411,C0378,wiki/05_fault_atlas_part_a.md,44,lambda,< 0.97,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,RESOLVED wiki edit (was < 0.95)
 W0412,C0379,wiki/05_fault_atlas_part_a.md,49,HC,< 300,ppm,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0413,C0379,wiki/05_fault_atlas_part_a.md,49,CO,< 0.1,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0414,C0379,wiki/05_fault_atlas_part_a.md,49,CO2,< 13,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
@@ -486,7 +485,7 @@ W0484,C0404,wiki/05_fault_atlas_part_a.md,110,,,,,NON_DOMAIN,,
 W0485,C0405,wiki/05_fault_atlas_part_a.md,111,lambda (chem),> 1.0,-,O2_SENSOR_BIASED_HIGH,DIAGNOSTIC_THRESHOLD,,
 W0486,C0406,wiki/05_fault_atlas_part_a.md,112,ECU vs tailpipe divergence,0.12–0.18,- (Δλ),wideband calibration-resistor damage,RULE_OF_THUMB,W0375,
 W0487,C0407,wiki/05_fault_atlas_part_a.md,116,HC,150–300,ppm,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,
-W0488,C0407,wiki/05_fault_atlas_part_a.md,116,CO2,11–13,% vol,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,
+W0488,C0407,wiki/05_fault_atlas_part_a.md,116,CO2,11–14.4,% vol,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,RESOLVED T-AUD-157 (sourcing S04) (was 11–13)
 W0489,C0407,wiki/05_fault_atlas_part_a.md,116,O2,1–2,% vol,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,
 W0490,C0407,wiki/05_fault_atlas_part_a.md,116,lambda,≈ 1.0–1.03,-,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,
 W0491,C0409,wiki/05_fault_atlas_part_a.md,123,CO,> 1.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0408,
@@ -1279,10 +1278,10 @@ W1277,C0994,docs/GAS_VOCABULARY.md,279,Brettschneider HC factor (standard),6,-,s
 W1278,C0994,docs/GAS_VOCABULARY.md,279,HC_FACTOR (ppm HC to vol % carbon term),0.0025,per ppm,GASLab lambda4 formula,PHYSICAL_CONSTANT,W0085,as W0085
 W1279,C0997,docs/GAS_VOCABULARY.md,298,STABILIZED_IDLE rpm band,650 – 900,rpm,"warm idle, closed loop",TYPICAL_RANGE,W0116,
 W1280,C0997,docs/GAS_VOCABULARY.md,298,STABILIZED_IDLE engine load,< 30,%,"warm idle, closed loop",TYPICAL_RANGE,,
-W1281,C0998,docs/GAS_VOCABULARY.md,299,REGULATORY_HIGH_IDLE rpm band,2200 – 2800,rpm,two-speed idle test,LEGAL_LIMIT,W0118,as W0118
+W1281,C0998,docs/GAS_VOCABULARY.md,299,REGULATORY_HIGH_IDLE rpm band,2500 – 3000,rpm,two-speed idle test,LEGAL_LIMIT,W0118,as W0118; RESOLVED IDLE_RPM_SOLUTION decision 2 (fallback without a vehicle high idle; never < 2000) (was 2200 – 2800)
 W1282,C0998,docs/GAS_VOCABULARY.md,299,REGULATORY_HIGH_IDLE engine load,15 – 40,%,two-speed idle test,TYPICAL_RANGE,,
 W1283,C0998,docs/GAS_VOCABULARY.md,299,regulatory high idle nominal,2500,rpm,two-speed idle test,LEGAL_LIMIT,W0119,
-W1284,C0999,docs/GAS_VOCABULARY.md,300,STRESS_IDLE rpm band,3500 – 4500,rpm,"clinical diagnostic point, VIN-dependent",INTERNAL_PARAMETER,W0120,
+W1284,C0999,docs/GAS_VOCABULARY.md,300,STRESS_IDLE rpm tolerance around VIN target,± 10,%,"clinical diagnostic point, VIN-dependent",INTERNAL_PARAMETER,W0120,RESOLVED band is now the VIN stress_idle_rpm_target ± 10 % (was 3500 – 4500)
 W1285,C0999,docs/GAS_VOCABULARY.md,300,STRESS_IDLE engine load,40 – 60,%,clinical diagnostic point,INTERNAL_PARAMETER,,
 W1286,C1000,docs/GAS_VOCABULARY.md,302,CRANKING rpm band,< 600,rpm,will_not_start session,INTERNAL_PARAMETER,,
 W1287,C1000,docs/GAS_VOCABULARY.md,302,cranking CO2 invalid,≥ 8,% vol,CRANKING bucket (will not start),DIAGNOSTIC_THRESHOLD,W0348,
@@ -1569,7 +1568,7 @@ W1567,C1377,gaslab/data/gas_lab_ontology.yaml,284,NOx,0 – 500,ppm,"O2_SENSOR_B
 W1568,C1378,gaslab/data/gas_lab_ontology.yaml,285,lambda (chem),1.0 – 2.5,-,O2_SENSOR_BIASED_HIGH,DIAGNOSTIC_THRESHOLD,W0485,
 W1569,C1381,gaslab/data/gas_lab_ontology.yaml,292,HC,35 – 300,ppm,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,the wiki gives HC 150–300 ppm for this fault (W0487)
 W1570,C1382,gaslab/data/gas_lab_ontology.yaml,293,CO,0.1 – 1.0,% vol,"WORN_ENGINE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1571,C1383,gaslab/data/gas_lab_ontology.yaml,294,CO2,13.0 – 16.0,% vol,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 11–13 % for this fault (W0488)
+W1571,C1383,gaslab/data/gas_lab_ontology.yaml,294,CO2,11.0 – 14.4,% vol,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 11–13 % for this fault (W0488); RESOLVED T-AUD-157 (was 13.0 – 16.0)
 W1572,C1384,gaslab/data/gas_lab_ontology.yaml,295,O2,0.0 – 0.3,% vol,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,the wiki gives O2 1–2 % for this fault (W0489)
 W1573,C1385,gaslab/data/gas_lab_ontology.yaml,296,NOx,0 – 100,ppm,"WORN_ENGINE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1574,C1386,gaslab/data/gas_lab_ontology.yaml,297,lambda,0.97 – 1.03,-,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,the wiki gives λ ≈ 1.0–1.03 for this fault (W0490)
