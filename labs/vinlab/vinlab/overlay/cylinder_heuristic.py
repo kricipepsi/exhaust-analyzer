@@ -317,7 +317,10 @@ def _infer_renault(code: str, disp: float) -> CylinderHint:
 
 
 def _infer_psa(code: str, disp: float) -> CylinderHint:
-    """PSA (Peugeot/Citroen): XU/ES/EW prefix → I4."""
+    """PSA (Peugeot/Citroen): ES prefix → V6; XU/EW and the modern prefixes → I4."""
+    # ES9 / ESX: PSA 3.0 L V6 (decypher.md:61,68; T-AUD-213). Checked first: both I4 patterns below match "ES".
+    if code.startswith("ES"):
+        return CylinderHint(6, "V6", "NATURALLY_ASPIRATED", "brand_rule")
     m = re.match(r"^([EX][USW])", code)
     if m:
         return CylinderHint(4, "I4", "NATURALLY_ASPIRATED", "brand_rule")
