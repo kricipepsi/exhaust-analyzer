@@ -36,3 +36,4 @@ T-AUD-157: WORN_ENGINE co2 11.0-14.4 (below healthy 14.5); plan names each test 
 cold read 2026-12-07: skipped, plan-gated (Plan REQUIRED; the plan review is the gate).
 
 ### Correction history ###
+- 2026-12-07: plan approved with B1 (one WORN_ENGINE probe in the reachability tests, not all edge probes) and B2 (descriptor.py co2 box); `corrections/T-AUD-157_plan_correction_20261207.md`; Codex plan review APPROVE WITH CORRECTIONS.
