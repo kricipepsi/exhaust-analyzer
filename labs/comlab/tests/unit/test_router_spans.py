@@ -55,13 +55,6 @@ def _otel_env_set(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OTEL_SERVICE_NAME", "test-comlab-router-spans")
 
 
-@pytest.fixture
-def _threshold_relaxed(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Set MIN_CONFIDENCE_THRESHOLD to 0.0 so rules always pass the gate."""
-    import comlab.core.fault_atlas_router as router_mod
-    monkeypatch.setattr(router_mod, "MIN_CONFIDENCE_THRESHOLD", 0.0)
-
-
 # ---------------------------------------------------------------------------
 # In-memory exporter setup — mirrors test_composition_spans.py pattern
 # ---------------------------------------------------------------------------
@@ -71,7 +64,6 @@ def _threshold_relaxed(monkeypatch: pytest.MonkeyPatch) -> None:
 def in_memory_exporter(
     _otel_env_set: None,
     _reset_tracer: Iterator[None],
-    _threshold_relaxed: None,
     monkeypatch: pytest.MonkeyPatch,
 ) -> Any:
     """Patch the COMLab tracer init to use SimpleSpanProcessor + InMemorySpanExporter.

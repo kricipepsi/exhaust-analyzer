@@ -48,12 +48,6 @@ __all__ = [
 # P030x pattern for catalyst-damage override (lld: §6.4 step 7)
 _P030X_RE = re.compile(r"^P030[0-9]$")  # lld: §6.4 catalyst-damage DTC pattern; wiki 07 §RULE_CAT_OVERRIDE
 
-# Minimum confidence threshold for fault verdict routing (lld: §6.4)
-# Values below this produce no_fault even when a rule matches — the evidence
-# is too weak to act on without corroborating data.  Same boundary used for
-# HIGH_ASSURANCE vs DEGRADED_ASSURANCE labeling at route() line ~810.
-MIN_CONFIDENCE_THRESHOLD: float = 0.70  # lld: §6.4
-
 # Abstain thresholds and their sources: wiki 09_calibration_confidence.md §CONCEPT_ABSTAIN (F-D1-12, T-COMA-16)
 ABSTAIN_FLOOR: float = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; winner_score below this -> abstain
 ABSTAIN_MARGIN: float = 0.02  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; top1 - top2 within this -> abstain
