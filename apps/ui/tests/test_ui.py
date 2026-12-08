@@ -247,7 +247,7 @@ def test_advanced_fields_mapping():
         "downstream_o2_v": 0.65,
         "propane_trim_shift_pct": 1.2,
         # Health confirm C9
-        "readiness_supported_complete_bool": "False",
+        "readiness_catalyst": "Not complete",
         "stored_dtc_count": 2,
         "pending_dtc_count": 1,
         "permanent_dtc_count": 0,

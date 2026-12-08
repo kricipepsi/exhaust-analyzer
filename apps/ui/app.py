@@ -21,6 +21,8 @@ from ui_payload import (
     validate_widgets,
     TIER1_UI_TO_INTERNAL,
     FIELD_HELP,
+    READINESS_MONITORS,
+    READINESS_STATES,
     GAS_CO_MIN, GAS_CO_MAX, GAS_CO2_MIN, GAS_CO2_MAX, GAS_HC_MIN, GAS_HC_MAX,
     GAS_O2_MIN, GAS_O2_MAX, GAS_NOX_MIN, GAS_NOX_MAX, GAS_LAMBDA_MIN, GAS_LAMBDA_MAX,
     OBD_RPM_MIN, OBD_RPM_MAX, OBD_ECT_MIN, OBD_ECT_MAX, OBD_LOAD_MIN, OBD_LOAD_MAX,
@@ -129,7 +131,7 @@ adv_co2_idle_pct = None
 adv_tailpipe_o2_elevation_pct = None
 adv_downstream_o2_v = None
 adv_propane_trim_shift_pct = None
-adv_readiness_supported_complete_bool = "—"
+adv_readiness: dict[str, str] = {}
 adv_stored_dtc_count = None
 adv_pending_dtc_count = None
 adv_permanent_dtc_count = None
@@ -736,7 +738,14 @@ with col_main:
             st.markdown("#### Health confirm — C9")
             ac9_1, ac9_2, ac9_3 = st.columns(3)
             with ac9_1:
-                adv_readiness_supported_complete_bool = st.selectbox("readiness_supported_complete_bool", options=["—", "True", "False"], index=0, key="adv_readiness_supported_complete_bool", help=FIELD_HELP["readiness_supported_complete_bool"].get_tooltip())
+                for rkey, rlabel in READINESS_MONITORS:
+                    adv_readiness[rkey] = st.selectbox(
+                        f"{rlabel} readiness (PID $01)",
+                        options=list(READINESS_STATES),
+                        index=0,
+                        key=f"adv_{rkey}",
+                        help=FIELD_HELP["readiness_monitor"].get_tooltip(),
+                    )
                 adv_permanent_dtc_count = st.number_input("permanent_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_permanent_dtc_count", help=FIELD_HELP["permanent_dtc_count"].get_tooltip())
                 adv_km_since_clear = st.number_input("km_since_clear (PID $31)", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key="adv_km_since_clear", help=FIELD_HELP["km_since_clear"].get_tooltip())
             with ac9_2:
@@ -868,7 +877,7 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "tailpipe_o2_elevation_pct": adv_tailpipe_o2_elevation_pct,
         "downstream_o2_v": adv_downstream_o2_v,
         "propane_trim_shift_pct": adv_propane_trim_shift_pct,
-        "readiness_supported_complete_bool": adv_readiness_supported_complete_bool,
+        **adv_readiness,
         "stored_dtc_count": adv_stored_dtc_count,
         "pending_dtc_count": adv_pending_dtc_count,
         "permanent_dtc_count": adv_permanent_dtc_count,

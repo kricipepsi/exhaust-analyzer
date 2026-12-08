@@ -131,6 +131,30 @@ class FieldHelp:
                 range_str += f" {self.unit}"
             return f"{self.explanation}\nRange: {range_str}"
 
+# The seven non-continuous petrol monitors of Mode $01 PID $01 (SAE J1979);
+# misfire, fuel system and components are left out because on a spark-ignition engine they always read complete.
+READINESS_MONITORS: tuple[tuple[str, str], ...] = (
+    ("readiness_catalyst", "Catalyst"),
+    ("readiness_heated_catalyst", "Heated catalyst"),
+    ("readiness_evap", "EVAP system"),
+    ("readiness_secondary_air", "Secondary air"),
+    ("readiness_o2_sensor", "O2 sensor"),
+    ("readiness_o2_heater", "O2 sensor heater"),
+    ("readiness_egr", "EGR system"),
+)
+READINESS_STATES: tuple[str, ...] = ("—", "Not supported", "Complete", "Not complete")
+
+
+def derive_readiness_supported_complete(widgets: dict[str, Any]) -> bool | None:
+    """Derive C9 readiness_supported_complete_bool from the seven PID $01 monitor selects."""
+    states = [widgets.get(key, "—") or "—" for key, _ in READINESS_MONITORS]
+    if any(s == "Not complete" for s in states):
+        return False
+    if "—" in states or "Complete" not in states:
+        return None
+    return True
+
+
 # T-AUD-261 (RULING_T-AUD-256, SAE J1979 Service $04): a clear erases the evidence this form asks for.
 CLEAR_DTC_WARNING = (
     "Read everything before you clear codes: a Mode $04 clear erases the readiness bits, the DTCs, the freeze frame, "
@@ -668,9 +692,9 @@ FIELD_HELP: dict[str, FieldHelp] = {
         max_val=ADV_MAF_DELTA_MAX,
         unit="%"
     ),
-    "readiness_supported_complete_bool": FieldHelp(
-        explanation="Indicates if all non-continuous emission monitors report complete.",
-        options=["—", "True", "False"]
+    "readiness_monitor": FieldHelp(
+        explanation="Mode $01 PID $01 readiness of one non-continuous monitor: not supported by this car, complete, or not complete. Leave — when not read.",
+        options=list(READINESS_STATES),
     ),
     "stored_dtc_count": FieldHelp(
         explanation="Count of stored diagnostic trouble codes in ECU memory.",
@@ -1183,12 +1207,15 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             obd["miles_since_clear"] = float(round(float(km) / KM_PER_MILE))
                 
         # Advanced booleans (selectbox maps to boolean/None)
-        for field in ("bidirectional_fuel_response_ok_bool", "readiness_supported_complete_bool"):
+        for field in ("bidirectional_fuel_response_ok_bool",):
             val_bool = widgets.get(field)
             if val_bool == "True":
                 obd[field] = True
             elif val_bool == "False":
                 obd[field] = False
+        readiness = derive_readiness_supported_complete(widgets)
+        if readiness is not None:
+            obd["readiness_supported_complete_bool"] = readiness
                 
     # Sent only when a live OBD value is typed: the bank count and the None bank-2 placeholders do not count.
     if any(value is not None for key, value in obd.items() if key != "number_of_banks"):
