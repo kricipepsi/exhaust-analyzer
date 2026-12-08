@@ -127,7 +127,7 @@ CD0126,C0204,docs/COMLab_HLD.md,102,operating envelope model years,1990–2010,y
 CD0127,C0205,docs/COMLab_HLD.md,103,,,,,NON_DOMAIN,,
 CD0128,C0206,docs/COMLab_HLD.md,107,operating envelope model years,1990–2010,year,"petrol, Euro 1–5",INTERNAL_PARAMETER,CD0002,
 CD0129,C0207,docs/COMLab_HLD.md,108,,,,,NON_DOMAIN,,
-CD0130,C0208,docs/COMLab_HLD.md,109,HORIZON_MODERN model_year_range,"2010, 2020",year,eras_sensitivity_masks.yaml,INTERNAL_PARAMETER,,differs from CW0163 (~2011)
+CD0130,C0208,docs/COMLab_HLD.md,109,HORIZON_MODERN model_year_range,"2011, 2020",year,eras_sensitivity_masks.yaml,INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CD0131,C0210,docs/COMLab_HLD.md,114,,,,,NON_DOMAIN,,
 CD0132,C0217,docs/COMLab_HLD.md,205,,,,,NON_DOMAIN,,
 CD0133,C0229,docs/COMLab_HLD.md,247,,,,,NON_DOMAIN,,
@@ -645,7 +645,7 @@ CD0683,C1167,docs/CROSS_LAB_DEPENDENCIES.md,34,REGULATORY_HIGH_IDLE rpm,~2500,rp
 CD0684,C1168,docs/CROSS_LAB_DEPENDENCIES.md,39,,,,,NON_DOMAIN,,
 CD0685,C1169,docs/Vocabulary/DTC_VOCABULARY.md,3,,,,,NON_DOMAIN,,
 CD0686,C1170,docs/Vocabulary/DTC_VOCABULARY.md,5,,,,,NON_DOMAIN,,
-CD0687,C1171,docs/Vocabulary/DTC_VOCABULARY.md,7,operating envelope model years,1990 – 2020,year,"petrol, Euro 1–6/7",INTERNAL_PARAMETER,,differs from W0001 (1990–2010)
+CD0687,C1171,docs/Vocabulary/DTC_VOCABULARY.md,7,operating envelope model years,1990 – 2010,year,"petrol, Euro 1–6/7",INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CD0688,C1172,docs/Vocabulary/DTC_VOCABULARY.md,11,,,,,NON_DOMAIN,,
 CD0689,C1173,docs/Vocabulary/DTC_VOCABULARY.md,12,,,,,NON_DOMAIN,,
 CD0690,C1174,docs/Vocabulary/DTC_VOCABULARY.md,13,,,,,NON_DOMAIN,,
@@ -864,7 +864,7 @@ CD0902,C1428,docs/Vocabulary/DTC_VOCABULARY.md,617,,,,,NON_DOMAIN,,
 CD0903,C1429,docs/Vocabulary/OBD_VOCABULARY.md,3,,,,,NON_DOMAIN,,
 CD0904,C1431,docs/Vocabulary/OBD_VOCABULARY.md,6,ChemicalSignature enum size,34,count,§17 synced,INTERNAL_PARAMETER,W0006,
 CD0905,C1432,docs/Vocabulary/OBD_VOCABULARY.md,7,O2FailureMode enum size,4,count,§12.4 reconciled,INTERNAL_PARAMETER,,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
-CD0906,C1433,docs/Vocabulary/OBD_VOCABULARY.md,9,operating envelope model years,1990-2020,year,"petrol, Euro 1–6/7",INTERNAL_PARAMETER,,differs from W0001 (1990–2010)
+CD0906,C1433,docs/Vocabulary/OBD_VOCABULARY.md,9,operating envelope model years,1990-2010,year,"petrol, Euro 1–6/7",INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CD0907,C1435,docs/Vocabulary/OBD_VOCABULARY.md,19,,,,,NON_DOMAIN,,
 CD0908,C1436,docs/Vocabulary/OBD_VOCABULARY.md,20,,,,,NON_DOMAIN,,
 CD0909,C1437,docs/Vocabulary/OBD_VOCABULARY.md,21,,,,,NON_DOMAIN,,
@@ -942,8 +942,8 @@ CD0980,C1520,docs/Vocabulary/OBD_VOCABULARY.md,248,optional freeze-frame field c
 CD0981,C1522,docs/Vocabulary/OBD_VOCABULARY.md,254,,,,,NON_DOMAIN,,
 CD0982,C1523,docs/Vocabulary/OBD_VOCABULARY.md,272,,,,,NON_DOMAIN,,
 CD0983,C1525,docs/Vocabulary/OBD_VOCABULARY.md,280,HORIZON_LEGACY model years,1990-2000,year,Euro 1-2,INTERNAL_PARAMETER,,differs from CW0161 (1997–2001)
-CD0984,C1526,docs/Vocabulary/OBD_VOCABULARY.md,281,HORIZON_ADAPTIVE model years,2000-2010,year,Euro 3-4,INTERNAL_PARAMETER,,differs from CW0162 (~2001–2011)
-CD0985,C1527,docs/Vocabulary/OBD_VOCABULARY.md,282,HORIZON_MODERN model years,2010-2020,year,Euro 5-6,INTERNAL_PARAMETER,,differs from CW0163 (~2011)
+CD0984,C1526,docs/Vocabulary/OBD_VOCABULARY.md,281,HORIZON_ADAPTIVE model years,2001-2010,year,Euro 3-4,INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
+CD0985,C1527,docs/Vocabulary/OBD_VOCABULARY.md,282,HORIZON_MODERN model years,2011+,year,Euro 5-6,INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CD0986,C1532,docs/Vocabulary/OBD_VOCABULARY.md,339,,,,,NON_DOMAIN,,
 CD0987,C1534,docs/Vocabulary/OBD_VOCABULARY.md,345,STFT healthy range,-5% to +5%,%,healthy idle,TYPICAL_RANGE,CW0086,
 CD0988,C1534,docs/Vocabulary/OBD_VOCABULARY.md,345,LTFT healthy range,-10% to +10%,%,healthy idle,TYPICAL_RANGE,TW0158,

@@ -204,8 +204,8 @@ C0203,docs/COMLab_HLD.md,101,8d3774f9ff,NON_DOMAIN,"**Scope (binding, per `wiki/
 C0204,docs/COMLab_HLD.md,102,41a8e5b08d,,"1990–2010, Euro 1–5**, across three horizon buckets (`HORIZON_LEGACY` Euro 1–2,"
 C0205,docs/COMLab_HLD.md,103,34154fc452,,"`HORIZON_ADAPTIVE` Euro 3–4, `HORIZON_MODERN` Euro 5). Post-2010 **Euro 6+**"
 C0206,docs/COMLab_HLD.md,107,d0ce72b47a,,1990–2010 window. `HORIZON_MODERN` remains a real era bucket (and the safe
-C0207,docs/COMLab_HLD.md,108,f7674c7d96,,"default). Its era mask in `config/eras_sensitivity_masks.yaml` still reads ""Euro 5 & 6"
-C0208,docs/COMLab_HLD.md,109,d16d59ec1a,,"vehicles (~2010-2020)"", `model_year_range: [2010, 2020]`; its rule pack is deactivated, so"
+C0207,docs/COMLab_HLD.md,108,c79e64902f,,"default). Its era mask in `config/eras_sensitivity_masks.yaml` reads ""Euro 5 & 6"
+C0208,docs/COMLab_HLD.md,109,0a6c72bc63,,"vehicles (~2011-2020)"", `model_year_range: [2011, 2020]` (a year fallback; T-AUD-138); its rule pack is deactivated, so"
 C0209,docs/COMLab_HLD.md,110,36e727dab4,NON_DOMAIN,MODERN vehicles get the default lab settings (T-AUD-18a).
 C0210,docs/COMLab_HLD.md,114,005e2cc9c9,,## 2. Where COMLab sits in 4DLab (post-horizontal-DNA flip)
 C0211,docs/COMLab_HLD.md,136,a276c71937,NON_DOMAIN,│   COMLab projector — see §6.1)                            │
@@ -1129,7 +1129,7 @@ C1167,docs/CROSS_LAB_DEPENDENCIES.md,34,9321680834,,"| **DEP-14** | `delta_signa
 C1168,docs/CROSS_LAB_DEPENDENCIES.md,39,ca87a13616,,Stages: S1 GASLab · S2 OBDLab · S3 DTCLab · S4 COMLab+registry (last). New rows are appended as later
 C1169,docs/Vocabulary/DTC_VOCABULARY.md,3,ed2445d1d7,,"**Purpose:** the authoritative vocabulary DTCLab uses internally and exposes to COMLab. Every enum, canonical DTC name, freeze-frame field, Mode $06 monitor key, confidence weight, and DNA-derived gate in the DTCLab codebase derives from this file."
 C1170,docs/Vocabulary/DTC_VOCABULARY.md,5,cd7be9f9af,,**Status:** v1.0 (2026-05-19). Replaces and supersedes `DTCLab/docs/_archive/master_wiki_v1_pre_split.md` (the prior monolithic `DTCLab_Master_Wiki.md`) and the older `COMLab/docs/wiki/DTC_VOCABULARY.md` v1.0 (2026-05-16) where they drift. Companion to `DTC_WIKI.md` — wiki is the reasoning grammar; this is the contract layer.
-C1171,docs/Vocabulary/DTC_VOCABULARY.md,7,72cdc7dc4a,,"**Scope:** petrol vehicles 1990 – 2020 (Euro 1 – Euro 6/7), manually entered diagnostic data, SAE J1979 OBD-II. DTC classes processed: `P` (powertrain). Classes `B`, `C`, `U` are recognised by the regex and pass the ingestion gate (`validate_dtc_list` returns every valid code); they are routed only when their DTCs appear in §13, otherwise they carry no tag."
+C1171,docs/Vocabulary/DTC_VOCABULARY.md,7,b653112634,,"**Scope:** petrol vehicles 1990 – 2010 (Euro 1 – Euro 5), manually entered diagnostic data, SAE J1979 OBD-II. DTC classes processed: `P` (powertrain). Classes `B`, `C`, `U` are recognised by the regex and pass the ingestion gate (`validate_dtc_list` returns every valid code); they are routed only when their DTCs appear in §13, otherwise they carry no tag."
 C1172,docs/Vocabulary/DTC_VOCABULARY.md,11,573c814f62,,"- `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` — boundary protocol; reserves the names `DTCLabPayload`, `DTCRoutingTag`, `Mode06MonitorState`."
 C1173,docs/Vocabulary/DTC_VOCABULARY.md,12,e06f3222d9,,- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` — DNA flow; reserves the `mil_flashing` + `P030x` → `CRITICAL_IMMEDIATE_STOP` catalyst-damage gate (§4.B.8).
 C1174,docs/Vocabulary/DTC_VOCABULARY.md,13,699f48f5d9,,- `4DLab/NewArchProposal_ImplementationPlan.md §4 Step 2` — `DtcLabDnaView` shape (see §14 below).
@@ -1391,7 +1391,7 @@ C1429,docs/Vocabulary/OBD_VOCABULARY.md,3,0682737210,,"**Purpose:** the authorit
 C1430,docs/Vocabulary/OBD_VOCABULARY.md,5,57a499bb4a,NON_DOMAIN,**Status:** v1.2 (2026-06-10). To be updated as the OBDLab BP and COMLab schemas evolve.
 C1431,docs/Vocabulary/OBD_VOCABULARY.md,6,dd38af6f92,,"**Changelog:** v1.3 (2026-11-07) — resynced with `labs/obdlab/docs/OBD_VOCABULARY.md` (T-AUD-18d). v1.2 (2026-07-07) — §17 synced 30→34 to the live code enum (FU-2 doc-sync, T-SHIP-4). v1.1 (2026-05-23) — added EGR_DILUTION_MISFIRE, INCOMPLETE_OXIDATION to ChemicalSignature enum (§17)."
 C1432,docs/Vocabulary/OBD_VOCABULARY.md,7,895ec5f963,,**Changelog:** v1.2 (2026-06-10) — reconciled §12.4 O2FailureMode (7→4) and §5.2 FuelSystemStatus to shipped obdlab code.
-C1433,docs/Vocabulary/OBD_VOCABULARY.md,9,0f26d02268,,"**Scope:** petrol vehicles 1990-2020 (Euro 1 through Euro 6/7), manually entered data — no live CAN/OBD streaming."
+C1433,docs/Vocabulary/OBD_VOCABULARY.md,9,cc64f9921c,,"**Scope:** petrol vehicles 1990-2010 (Euro 1 through Euro 5), manually entered data — no live CAN/OBD streaming."
 C1434,docs/Vocabulary/OBD_VOCABULARY.md,13,e5ac0f4f81,NON_DOMAIN,## 1. Standards anchored
 C1435,docs/Vocabulary/OBD_VOCABULARY.md,19,55513bc18c,,"| **ISO 15031-5 (≡ SAE J1979 / J1979DA)** | OBD-II PID definitions, Mode 01 / Mode 02 | Canonical PID identifiers, units, value ranges |"
 C1436,docs/Vocabulary/OBD_VOCABULARY.md,20,09f6399b9d,,| **ISO 15031-6 (≡ SAE J2012 / J2012DA)** | DTC code structure and definitions | See DTC_VOCABULARY.md |
@@ -1484,8 +1484,8 @@ C1522,docs/Vocabulary/OBD_VOCABULARY.md,254,be102c2b8a,,Per the `expected_top_fa
 C1523,docs/Vocabulary/OBD_VOCABULARY.md,272,2c29616824,,"Specific fault nodes (the `expected_top_fault` column) are documented per case in the cases corpus — examples: `Mechanical_Lean_Vacuum_Leak`, `Mechanical_Rich_Leaking_Injector`, `Mechanical_Misfire_Spark_Plug`, `ECU_Logic_Inversion_False_Lean`, `Lazy_O2_Sensor_Aging`."
 C1524,docs/Vocabulary/OBD_VOCABULARY.md,276,e2e54cb386,NON_DOMAIN,## 7. Architecture horizons
 C1525,docs/Vocabulary/OBD_VOCABULARY.md,280,7aa1c0657a,,"LEGACY   = ""HORIZON_LEGACY""    # Euro 1-2, 1990-2000"
-C1526,docs/Vocabulary/OBD_VOCABULARY.md,281,07cb8c0763,,"ADAPTIVE = ""HORIZON_ADAPTIVE""  # Euro 3-4, 2000-2010"
-C1527,docs/Vocabulary/OBD_VOCABULARY.md,282,06c5e0e5ef,,"MODERN   = ""HORIZON_MODERN""    # Euro 5-6, 2010-2020"
+C1526,docs/Vocabulary/OBD_VOCABULARY.md,281,b59db8fd33,,"ADAPTIVE = ""HORIZON_ADAPTIVE""  # Euro 3-4, 2001-2010"
+C1527,docs/Vocabulary/OBD_VOCABULARY.md,282,b81a1023cd,,"MODERN   = ""HORIZON_MODERN""    # Euro 5-6, 2011+ (year fallback; in scope only as Euro 5 to MY2010)"
 C1528,docs/Vocabulary/OBD_VOCABULARY.md,289,e04790f4f8,NON_DOMAIN,## 8. Confidence ratings
 C1529,docs/Vocabulary/OBD_VOCABULARY.md,311,951a62123a,NON_DOMAIN,## 9. Degradation modes (COMLab fallback tree)
 C1530,docs/Vocabulary/OBD_VOCABULARY.md,324,fa408c2e62,NON_DOMAIN,## 10. Severity levels (UI-facing)

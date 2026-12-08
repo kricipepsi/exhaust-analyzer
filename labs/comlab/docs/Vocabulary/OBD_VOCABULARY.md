@@ -6,7 +6,7 @@
 **Changelog:** v1.3 (2026-11-07) — resynced with `labs/obdlab/docs/OBD_VOCABULARY.md` (T-AUD-18d). v1.2 (2026-07-07) — §17 synced 30→34 to the live code enum (FU-2 doc-sync, T-SHIP-4). v1.1 (2026-05-23) — added EGR_DILUTION_MISFIRE, INCOMPLETE_OXIDATION to ChemicalSignature enum (§17).
 **Changelog:** v1.2 (2026-06-10) — reconciled §12.4 O2FailureMode (7→4) and §5.2 FuelSystemStatus to shipped obdlab code.
 
-**Scope:** petrol vehicles 1990-2020 (Euro 1 through Euro 6/7), manually entered data — no live CAN/OBD streaming.
+**Scope:** petrol vehicles 1990-2010 (Euro 1 through Euro 5), manually entered data — no live CAN/OBD streaming.
 
 ---
 
@@ -278,8 +278,8 @@ Specific fault nodes (the `expected_top_fault` column) are documented per case i
 ```python
 class Horizon(StrEnum):
     LEGACY   = "HORIZON_LEGACY"    # Euro 1-2, 1990-2000
-    ADAPTIVE = "HORIZON_ADAPTIVE"  # Euro 3-4, 2000-2010
-    MODERN   = "HORIZON_MODERN"    # Euro 5-6, 2010-2020
+    ADAPTIVE = "HORIZON_ADAPTIVE"  # Euro 3-4, 2001-2010
+    MODERN   = "HORIZON_MODERN"    # Euro 5-6, 2011+ (year fallback; in scope only as Euro 5 to MY2010)
 ```
 
 Mapped from `euro_emission_category` by VINLab. COMLab uses the horizon for fault registry pruning.

@@ -284,19 +284,19 @@ K0381,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,2,95e0bea716,NON_DOM
 K0382,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,10,e2324f3ca3,,"version: ""0.1.0"""
 K0383,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,15,a2fb12475e,NON_DOMAIN,"# Euro 1 & 2, 1990-2000. Distributors, mechanical pressure regulators,"
 K0384,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,17,9c53ea18cf,,"description: ""Euro 1 & 2 vehicles (~1990-2000)"""
-K0385,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,18,2d1bea81c0,,"model_year_range: [1990, 2000]"
+K0385,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,18,203bb7be04,,"model_year_range: [1990, 2000]  # year fallback only; the era follows the Euro class (vinlab overlay/horizon.py)"
 K0388,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,20,1f59efb264,,lambda_tolerance: 0.10
 K0389,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,21,929c875b0a,NON_DOMAIN,"rule_pack: ""era_1_mechanical_rules"""
-K0390,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,29,b9130c33ef,NON_DOMAIN,"# Euro 3 & 4, 2000-2010. COP, electronic throttle, early GDI, early VVT."
-K0391,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,30,7f8929dd3b,,"description: ""Euro 3 & 4 vehicles (~2000-2010)"""
-K0392,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,31,304d0ce81b,,"model_year_range: [2000, 2010]"
+K0390,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,29,5d8a1f9b1d,NON_DOMAIN,"# Euro 3 & 4, 2001-2010. COP, electronic throttle, early GDI, early VVT."
+K0391,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,30,036d3ebb2d,,"description: ""Euro 3 & 4 vehicles (~2001-2010)"""
+K0392,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,31,e3c88b3b28,,"model_year_range: [2001, 2010]  # year fallback only (T-AUD-138)"
 K0395,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,33,b36c063bfd,,lambda_tolerance: 0.05
 K0396,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,34,3087f65dd1,NON_DOMAIN,"rule_pack: ""era_2_electronic_overdrive_rules"""
 K0397,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,41,275433ffd7,NON_DOMAIN,"# Euro 5 & 6, 2010-2020. Downsized turbos, multi-stage GDI, thermal mgmt."
 K0398,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,42,d383a1b370,NON_DOMAIN,# T-FX-PURGE-2: rule_pack deactivated; MODERN-only activate_nodes stripped.
 K0399,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,43,cebebec0db,NON_DOMAIN,# MODERN vehicles route to default lab settings (per T-FX-PURGE-1).
-K0400,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,44,cb4221c2c6,,"description: ""Euro 5 & 6 vehicles (~2010-2020)"""
-K0401,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,45,d6a072d489,,"model_year_range: [2010, 2020]"
+K0400,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,44,4016e51d9d,,"description: ""Euro 5 & 6 vehicles (~2011-2020)"""
+K0401,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,45,ae2118a22b,,"model_year_range: [2011, 2020]  # year fallback only (T-AUD-138)"
 K0404,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,47,15096d607b,,lambda_tolerance: 0.02
 K1892,labs/comlab/comlab/config/proposals/entries.yaml,1,dd7ce40c97,NON_DOMAIN,"- id: ""EP-DTC-02"""
 K1893,labs/comlab/comlab/config/proposals/entries.yaml,4,c128028631,,"iso_sae_citation: ""ISO 15031-6 §5.6 / SAE J2012 — P00XX-P09XX"""

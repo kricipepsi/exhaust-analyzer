@@ -47,9 +47,9 @@ This is Stage-B Pass 1 — the first elimination, before hardware pruning.
 
 | Horizon | Euro | ~Years | Key tech | Dominant fuelling |
 |---|---|---|---|---|
-| `HORIZON_LEGACY` | Euro 1–2 | pre-1997 → ~2001 | simple/no lambda control, basic cat or none | carb → early port injection |
-| `HORIZON_ADAPTIVE` | Euro 3–4 | ~2001–2011 | narrowband O₂ closed-loop, OBD-II mandatory | multi-point port injection |
-| `HORIZON_MODERN` | Euro 5–6 | ~2011–present | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |
+| `HORIZON_LEGACY` | Euro 1–2 | 1990–2000 | simple/no lambda control, basic cat or none | carb → early port injection |
+| `HORIZON_ADAPTIVE` | Euro 3–4 | 2001–2010 | narrowband O₂ closed-loop, OBD-II mandatory | multi-point port injection |
+| `HORIZON_MODERN` | Euro 5–6 | 2011+ (in scope only as Euro 5 to MY2010) | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |
 
 > Scope reminder: the engine targets **petrol 1990–2010 (Euro 1–5)**. `HORIZON_MODERN` content
 > tied to post-2010 Euro 6+ tech (GPF inference, LSPI, secondary-air inference) is out of scope;
@@ -90,8 +90,8 @@ literal is era-scoped; numeric tolerances tighten with era.
 
 ```yaml
 HORIZON_LEGACY:   { lambda_tolerance: 0.10, routing_rigor: relaxed,  model_year_range: 1980–2001 }
-HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_range: 2001–2011 }
-HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–present }
+HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_range: 2001–2010 }
+HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–2020 }
 ```
 
 > **v2 reconciliation note.** Two "engine-warmed" thresholds coexist in the codebase — **70 °C**
