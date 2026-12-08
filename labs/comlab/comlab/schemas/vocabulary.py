@@ -83,8 +83,8 @@ class Horizon(StrEnum):
     """
 
     LEGACY = "HORIZON_LEGACY"      # Euro 1-2, 1990-2000 — pre-OBD-II / early OBD-II
-    ADAPTIVE = "HORIZON_ADAPTIVE"  # Euro 3-4, 2000-2010 — full OBD-II, narrowband O2
-    MODERN = "HORIZON_MODERN"      # Euro 5-6, 2010-2020 — wideband O2, GDI, GPF
+    ADAPTIVE = "HORIZON_ADAPTIVE"  # Euro 3-4, 2001-2010 — full OBD-II, narrowband O2
+    MODERN = "HORIZON_MODERN"      # Euro 5-6, 2011+ — wideband O2, GDI, GPF
 
 
 class EuroEmissionCategory(StrEnum):

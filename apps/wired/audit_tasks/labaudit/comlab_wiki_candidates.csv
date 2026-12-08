@@ -275,9 +275,9 @@ C0274,wiki/04_horizon_eras.md,21,9821e8c346,NON_DOMAIN,- COMLab_HLD.md §4.2
 C0275,wiki/04_horizon_eras.md,23,41f86f0b78,NON_DOMAIN,- SEMANTIC_CONTRACT.md §6.4
 C0276,wiki/04_horizon_eras.md,40,26933fe191,NON_DOMAIN,source: labs/comlab/wiki/04_horizon_eras.md
 C0277,wiki/04_horizon_eras.md,46,b61d6ecf2a,,"This is Stage-B Pass 1 — the first elimination, before hardware pruning."
-C0278,wiki/04_horizon_eras.md,50,34d2c37efe,,"| `HORIZON_LEGACY` | Euro 1–2 | pre-1997 → ~2001 | simple/no lambda control, basic cat or none | carb → early port injection |"
-C0279,wiki/04_horizon_eras.md,51,83e419c1d5,,"| `HORIZON_ADAPTIVE` | Euro 3–4 | ~2001–2011 | narrowband O₂ closed-loop, OBD-II mandatory | multi-point port injection |"
-C0280,wiki/04_horizon_eras.md,52,34ab0a8415,,"| `HORIZON_MODERN` | Euro 5–6 | ~2011–present | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |"
+C0278,wiki/04_horizon_eras.md,50,81e0810d06,,"| `HORIZON_LEGACY` | Euro 1–2 | 1990–2000 | simple/no lambda control, basic cat or none | carb → early port injection |"
+C0279,wiki/04_horizon_eras.md,51,d4d8da0a14,,"| `HORIZON_ADAPTIVE` | Euro 3–4 | 2001–2010 | narrowband O₂ closed-loop, OBD-II mandatory | multi-point port injection |"
+C0280,wiki/04_horizon_eras.md,52,29939e1131,,"| `HORIZON_MODERN` | Euro 5–6 | 2011+ (in scope only as Euro 5 to MY2010) | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |"
 C0281,wiki/04_horizon_eras.md,54,efa11123a9,,> Scope reminder: the engine targets **petrol 1990–2010 (Euro 1–5)**. `HORIZON_MODERN` content
 C0282,wiki/04_horizon_eras.md,55,08f6881ada,,"> tied to post-2010 Euro 6+ tech (GPF inference, LSPI, secondary-air inference) is out of scope;"
 C0283,wiki/04_horizon_eras.md,56,abc8642867,,> GDI / early-turbo are in scope only for vehicles sold within 1990–2010.
@@ -293,8 +293,8 @@ C0292,wiki/04_horizon_eras.md,82,fd32c41786,,"- GDI faults apply (`ERR-RM-005` H
 C0293,wiki/04_horizon_eras.md,83,85a1fd713f,,- Tighter thresholds: +12 % trim may set P0171 in MODERN where LEGACY would not; cat-efficiency
 C0294,wiki/04_horizon_eras.md,84,b1ea39479e,,(P0420/P0430) most sensitive.
 C0295,wiki/04_horizon_eras.md,92,0ecf0740b6,,"HORIZON_LEGACY:   { lambda_tolerance: 0.10, routing_rigor: relaxed,  model_year_range: 1980–2001 }"
-C0296,wiki/04_horizon_eras.md,93,998453510c,,"HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_range: 2001–2011 }"
-C0297,wiki/04_horizon_eras.md,94,2d5fdcc0c4,,"HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–present }"
+C0296,wiki/04_horizon_eras.md,93,ce89afe587,,"HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_range: 2001–2010 }"
+C0297,wiki/04_horizon_eras.md,94,f7a380f362,,"HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–2020 }"
 C0298,wiki/04_horizon_eras.md,97,0b962571e0,,"> **v2 reconciliation note.** Two ""engine-warmed"" thresholds coexist in the codebase — **70 °C**"
 C0299,wiki/04_horizon_eras.md,98,679e8d6227,,> gates trim analytics (`vocabulary.py` `ENGINE_COLD`) while **75 °C** defines the
 C0300,wiki/04_horizon_eras.md,100,47f2859cdf,,"> (`OPEN_LEVERS F3`, Phase-0 — `COMWIKI-12`). Until reconciled, both must be satisfied before"

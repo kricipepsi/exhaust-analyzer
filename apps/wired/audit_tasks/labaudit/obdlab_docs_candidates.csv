@@ -688,7 +688,7 @@ C0686,docs/OBD_VOCABULARY.md,3,0682737210,,"**Purpose:** the authoritative vocab
 C0687,docs/OBD_VOCABULARY.md,5,57a499bb4a,NON_DOMAIN,**Status:** v1.2 (2026-06-10). To be updated as the OBDLab BP and COMLab schemas evolve.
 C0688,docs/OBD_VOCABULARY.md,6,bca53d4fd6,NON_DOMAIN,"**Changelog:** v1.1 (2026-05-23) — added EGR_DILUTION_MISFIRE, INCOMPLETE_OXIDATION to ChemicalSignature enum (§17)."
 C0689,docs/OBD_VOCABULARY.md,7,895ec5f963,,**Changelog:** v1.2 (2026-06-10) — reconciled §12.4 O2FailureMode (7→4) and §5.2 FuelSystemStatus to shipped obdlab code.
-C0690,docs/OBD_VOCABULARY.md,9,0f26d02268,,"**Scope:** petrol vehicles 1990-2020 (Euro 1 through Euro 6/7), manually entered data — no live CAN/OBD streaming."
+C0690,docs/OBD_VOCABULARY.md,9,cc64f9921c,,"**Scope:** petrol vehicles 1990-2010 (Euro 1 through Euro 5), manually entered data — no live CAN/OBD streaming."
 C0691,docs/OBD_VOCABULARY.md,13,e5ac0f4f81,NON_DOMAIN,## 1. Standards anchored
 C0692,docs/OBD_VOCABULARY.md,19,55513bc18c,,"| **ISO 15031-5 (≡ SAE J1979 / J1979DA)** | OBD-II PID definitions, Mode 01 / Mode 02 | Canonical PID identifiers, units, value ranges |"
 C0693,docs/OBD_VOCABULARY.md,20,09f6399b9d,,| **ISO 15031-6 (≡ SAE J2012 / J2012DA)** | DTC code structure and definitions | See DTC_VOCABULARY.md |
@@ -781,8 +781,8 @@ C0779,docs/OBD_VOCABULARY.md,254,be102c2b8a,,Per the `expected_top_fault_family`
 C0780,docs/OBD_VOCABULARY.md,272,2c29616824,,"Specific fault nodes (the `expected_top_fault` column) are documented per case in the cases corpus — examples: `Mechanical_Lean_Vacuum_Leak`, `Mechanical_Rich_Leaking_Injector`, `Mechanical_Misfire_Spark_Plug`, `ECU_Logic_Inversion_False_Lean`, `Lazy_O2_Sensor_Aging`."
 C0781,docs/OBD_VOCABULARY.md,276,e2e54cb386,NON_DOMAIN,## 7. Architecture horizons
 C0782,docs/OBD_VOCABULARY.md,280,7aa1c0657a,,"LEGACY   = ""HORIZON_LEGACY""    # Euro 1-2, 1990-2000"
-C0783,docs/OBD_VOCABULARY.md,281,07cb8c0763,,"ADAPTIVE = ""HORIZON_ADAPTIVE""  # Euro 3-4, 2000-2010"
-C0784,docs/OBD_VOCABULARY.md,282,06c5e0e5ef,,"MODERN   = ""HORIZON_MODERN""    # Euro 5-6, 2010-2020"
+C0783,docs/OBD_VOCABULARY.md,281,b59db8fd33,,"ADAPTIVE = ""HORIZON_ADAPTIVE""  # Euro 3-4, 2001-2010"
+C0784,docs/OBD_VOCABULARY.md,282,b81a1023cd,,"MODERN   = ""HORIZON_MODERN""    # Euro 5-6, 2011+ (year fallback; in scope only as Euro 5 to MY2010)"
 C0785,docs/OBD_VOCABULARY.md,289,e04790f4f8,NON_DOMAIN,## 8. Confidence ratings
 C0786,docs/OBD_VOCABULARY.md,311,951a62123a,NON_DOMAIN,## 9. Degradation modes (COMLab fallback tree)
 C0787,docs/OBD_VOCABULARY.md,324,fa408c2e62,NON_DOMAIN,## 10. Severity levels (UI-facing)

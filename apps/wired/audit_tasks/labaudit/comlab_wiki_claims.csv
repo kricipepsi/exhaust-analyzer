@@ -158,9 +158,9 @@ CW0157,C0265,wiki/03_vehicle_dna_pruning.md,137,,,,,NON_DOMAIN,,
 CW0158,C0266,wiki/03_vehicle_dna_pruning.md,143,,,,,NON_DOMAIN,,
 CW0159,C0267,wiki/03_vehicle_dna_pruning.md,145,,,,,NON_DOMAIN,,
 CW0160,C0277,wiki/04_horizon_eras.md,46,,,,,NON_DOMAIN,,
-CW0161,C0278,wiki/04_horizon_eras.md,50,HORIZON_LEGACY model years,1997–2001,year,Euro 1–2,INTERNAL_PARAMETER,,
-CW0162,C0279,wiki/04_horizon_eras.md,51,HORIZON_ADAPTIVE model years,~2001–2011,year,Euro 3–4,INTERNAL_PARAMETER,,
-CW0163,C0280,wiki/04_horizon_eras.md,52,HORIZON_MODERN model year start,~2011,year,Euro 5–6,INTERNAL_PARAMETER,,
+CW0161,C0278,wiki/04_horizon_eras.md,50,HORIZON_LEGACY model years,1990–2000,year,Euro 1–2,INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
+CW0162,C0279,wiki/04_horizon_eras.md,51,HORIZON_ADAPTIVE model years,2001–2010,year,Euro 3–4,INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
+CW0163,C0280,wiki/04_horizon_eras.md,52,HORIZON_MODERN model year start,2011,year,Euro 5–6,INTERNAL_PARAMETER,,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CW0164,C0281,wiki/04_horizon_eras.md,54,operating envelope model years,1990–2010,year,"petrol, Euro 1–5",INTERNAL_PARAMETER,CW0001,
 CW0165,C0282,wiki/04_horizon_eras.md,55,,,,,NON_DOMAIN,,
 CW0166,C0283,wiki/04_horizon_eras.md,56,operating envelope model years,1990–2010,year,GDI / early-turbo scope,INTERNAL_PARAMETER,CW0001,
@@ -178,9 +178,9 @@ CW0177,C0294,wiki/04_horizon_eras.md,84,,,,,NON_DOMAIN,,
 CW0178,C0295,wiki/04_horizon_eras.md,92,lambda_tolerance HORIZON_LEGACY,0.10,-,era sensitivity mask,INTERNAL_PARAMETER,CW0153,
 CW0179,C0295,wiki/04_horizon_eras.md,92,HORIZON_LEGACY model_year_range,1980–2001,year,era config,INTERNAL_PARAMETER,,
 CW0180,C0296,wiki/04_horizon_eras.md,93,lambda_tolerance HORIZON_ADAPTIVE,0.05,-,era sensitivity mask,INTERNAL_PARAMETER,CW0154,
-CW0181,C0296,wiki/04_horizon_eras.md,93,HORIZON_ADAPTIVE model_year_range,2001–2011,year,era config,INTERNAL_PARAMETER,CW0162,
+CW0181,C0296,wiki/04_horizon_eras.md,93,HORIZON_ADAPTIVE model_year_range,2001–2010,year,era config,INTERNAL_PARAMETER,CW0162,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CW0182,C0297,wiki/04_horizon_eras.md,94,lambda_tolerance HORIZON_MODERN,0.02,-,era sensitivity mask,INTERNAL_PARAMETER,CW0155,
-CW0183,C0297,wiki/04_horizon_eras.md,94,HORIZON_MODERN model_year_range start,2011,year,era config,INTERNAL_PARAMETER,CW0163,
+CW0183,C0297,wiki/04_horizon_eras.md,94,HORIZON_MODERN model_year_range start,2011,year,era config,INTERNAL_PARAMETER,CW0163,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CW0184,C0298,wiki/04_horizon_eras.md,97,warmed threshold trim analytics,70,°C,vocabulary.py ENGINE_COLD,DIAGNOSTIC_THRESHOLD,,
 CW0185,C0299,wiki/04_horizon_eras.md,98,warmed threshold COMLab,75,°C,closed-loop diagnostics,DIAGNOSTIC_THRESHOLD,,
 CW0186,C0300,wiki/04_horizon_eras.md,100,,,,,NON_DOMAIN,,

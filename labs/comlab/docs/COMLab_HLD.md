@@ -105,8 +105,8 @@ technology — GPF/DPF inference, LSPI, secondary-air-injection (SAI) inference 
 is **out of scope** and is not represented in any schema, registry rule, or KG
 node. GDI and early turbocharging are in scope only for vehicles sold within the
 1990–2010 window. `HORIZON_MODERN` remains a real era bucket (and the safe
-default). Its era mask in `config/eras_sensitivity_masks.yaml` still reads "Euro 5 & 6
-vehicles (~2010-2020)", `model_year_range: [2010, 2020]`; its rule pack is deactivated, so
+default). Its era mask in `config/eras_sensitivity_masks.yaml` reads "Euro 5 & 6
+vehicles (~2011-2020)", `model_year_range: [2011, 2020]` (a year fallback; T-AUD-138); its rule pack is deactivated, so
 MODERN vehicles get the default lab settings (T-AUD-18a).
 
 ---
