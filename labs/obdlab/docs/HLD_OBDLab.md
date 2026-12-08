@@ -161,8 +161,8 @@ Three sensor types map to two code paths, producing one unified
 NARROWBAND_0_TO_1V   ─┐
 WIDEBAND_NB_SIM      ─┤→ 3-zone voltage→lambda (reads pid_oxygen_sensor_volts)
                        │    0.10–0.40 V → λ 1.05 (LEAN)
-                       │    0.41–0.50 V → λ 1.00 (STOICH)
-                       │    0.51–0.90 V → λ 0.95 (RICH)
+                       │    0.41–0.59 V → λ 1.00 (STOICH)
+                       │    0.60–0.90 V → λ 0.95 (RICH)
                        │    < 0.10 V → O2_CHANNEL_FAULT, clamp λ 1.05, STUCK_LEAN
                        │    > 0.90 V → O2_CHANNEL_FAULT, clamp λ 0.95, STUCK_RICH
 
