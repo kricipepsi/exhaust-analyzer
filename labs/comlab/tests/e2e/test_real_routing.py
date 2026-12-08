@@ -63,3 +63,47 @@ def test_vpwr_enabled_full_pipeline_suppresses_sensor_bias():
     ).process(request)
 
     assert result.performance_analytics.o2_sensor_bias_verdict is None
+
+
+@pytest.mark.e2e
+def test_vpwr_gate_on_low_rail_suppresses_sensor_fault_routing():
+    """Low rail with VPWR gate enabled suppresses SF-* routing."""
+    low_rail_payload = mock_obd_lab.sensor_biased_high()
+    low_rail_payload["control_module_voltage_v"] = 11.0
+    request = _make_request(obd_payload=low_rail_payload)
+
+    result = LabPipelineAggregator(
+        enable_vpwr_gate=True,
+    ).process(request)
+
+    assert not result.diagnostic_verdict.fault_code.startswith("SF-")
+
+
+@pytest.mark.e2e
+def test_vpwr_gate_off_low_rail_preserves_sf_routing():
+    """Low rail with VPWR gate disabled preserves baseline SF-002 routing."""
+    low_rail_payload = mock_obd_lab.sensor_biased_high()
+    low_rail_payload["control_module_voltage_v"] = 11.0
+    request = _make_request(obd_payload=low_rail_payload)
+
+    result = LabPipelineAggregator(
+        enable_vpwr_gate=False,
+    ).process(request)
+
+    assert result.diagnostic_verdict.fault_code == "SF-002"
+
+
+@pytest.mark.e2e
+def test_vpwr_gate_on_in_band_rail_matches_gate_off_routing():
+    """In-band rail (13.5 V) with VPWR gate enabled leaves routing unchanged."""
+    session_id = str(uuid4())
+    in_band_payload = mock_obd_lab.sensor_biased_high()
+    in_band_payload["control_module_voltage_v"] = 13.5
+    gate_off_request = _make_request(session_id=session_id, obd_payload=dict(in_band_payload))
+    gate_on_request = _make_request(session_id=session_id, obd_payload=dict(in_band_payload))
+
+    gate_off = LabPipelineAggregator(enable_vpwr_gate=False).process(gate_off_request)
+    gate_on = LabPipelineAggregator(enable_vpwr_gate=True).process(gate_on_request)
+
+    assert gate_on.diagnostic_verdict.fault_code == gate_off.diagnostic_verdict.fault_code
+
