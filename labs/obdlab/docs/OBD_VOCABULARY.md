@@ -471,7 +471,7 @@ Same gating envelope as fuel trim plus:
 | HC | ~250 ppm | < 35 ppm | 200 – 400 ppm |
 | O₂ | low | low (< 0.5 %) | low |
 | λ | varies | 0.995 – 1.005 | varies |
-| CO₂ | 13 – 14 % | 14.5 – 16 % | 12 – 14 % |
+| CO₂ | 13 – 14 % | 14.5 – 16 % | ≥ 13 % |
 | NO_x | high | < 100 ppm | high |
 
 ---
@@ -511,7 +511,7 @@ Reference values for a healthy stoichiometric engine at steady state. Used by Ga
 | NO_x | < 100 ppm |
 | λ | 0.995 – 1.005 |
 
-**PCM trim limit:** ECU saturates STFT/LTFT at approximately −15% to −25% before setting P0172/P0175.
+**PCM trim limit:** the PCM sets P0172/P0175 at about −25 % fuel trim; −15 % is a warning level.
 
 **Misfire signature math:** O₂ rise ≈ 21% atmospheric ÷ N cylinders. Example: one dead cylinder on a 4-cylinder engine produces O₂ ≈ 5.25 %.
 

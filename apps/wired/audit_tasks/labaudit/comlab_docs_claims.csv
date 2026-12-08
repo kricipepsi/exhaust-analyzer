@@ -1021,7 +1021,7 @@ CD1059,C1599,docs/Vocabulary/OBD_VOCABULARY.md,472,O2 post-cat,< 0.5,% vol,with 
 CD1060,C1600,docs/Vocabulary/OBD_VOCABULARY.md,473,lambda post-cat,0.995 – 1.005,-,with healthy cat,TYPICAL_RANGE,W0108,
 CD1061,C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,CO2 pre-cat,13 – 14,% vol,engine-out,TYPICAL_RANGE,,
 CD1062,C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,CO2 post-cat,14.5 – 16,% vol,with healthy cat,TYPICAL_RANGE,,differs from closing W0404 (14.5–15.5 % CO2)
-CD1063,C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,CO2 without cat,12 – 14,% vol,without cat,TYPICAL_RANGE,,
+CD1063,C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,CO2 without cat,≥ 13,% vol,without cat,TYPICAL_RANGE,,"RESOLVED T-AUD-250 (T-AUD-244: was 12 – 14; thesis 13-15.5 %, = W0199)"
 CD1064,C1602,docs/Vocabulary/OBD_VOCABULARY.md,475,NOx post-cat,< 100,ppm,with healthy cat,TYPICAL_RANGE,,
 CD1065,C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT rpm ceiling,< 1000,rpm,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0775,
 CD1066,C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT load ceiling,< 30.0,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0776,RESOLVED T-AUD-92 (was < 25.0)
@@ -1034,7 +1034,7 @@ CD1072,C1610,docs/Vocabulary/OBD_VOCABULARY.md,509,O2 healthy steady state,0.0 �
 CD1073,C1611,docs/Vocabulary/OBD_VOCABULARY.md,510,CO2 healthy steady state,14.5 – 16,% vol,"steady state, stoichiometric",TYPICAL_RANGE,,differs from closing W0404 (14.5–15.5 % CO2)
 CD1074,C1612,docs/Vocabulary/OBD_VOCABULARY.md,511,NOx healthy steady state,< 100,ppm,"steady state, stoichiometric",TYPICAL_RANGE,CD1064,
 CD1075,C1613,docs/Vocabulary/OBD_VOCABULARY.md,512,lambda healthy steady state,0.995 – 1.005,-,"steady state, stoichiometric",TYPICAL_RANGE,W0108,
-CD1076,C1614,docs/Vocabulary/OBD_VOCABULARY.md,514,fuel trim saturation rich limit,−15% to −25%,%,before P0172/P0175,DIAGNOSTIC_THRESHOLD,,
+CD1076,C1614,docs/Vocabulary/OBD_VOCABULARY.md,514,fuel trim saturation rich limit,−25,%,before P0172/P0175,DIAGNOSTIC_THRESHOLD,,"RESOLVED T-AUD-250 (T-AUD-244: was −15% to −25%; Ford OBDSM1201 −25 %, −15 % warning)"
 CD1077,C1615,docs/Vocabulary/OBD_VOCABULARY.md,516,O2 in ambient air,21,% vol,atmospheric,PHYSICAL_CONSTANT,W0204,
 CD1078,C1615,docs/Vocabulary/OBD_VOCABULARY.md,516,O2 rise one dead cylinder,≈ 5.25,% vol,4-cylinder,PHYSICAL_CONSTANT,W0217,
 CD1079,C1616,docs/Vocabulary/OBD_VOCABULARY.md,520,,,,,NON_DOMAIN,,

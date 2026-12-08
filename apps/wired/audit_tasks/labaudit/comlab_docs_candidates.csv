@@ -1559,7 +1559,7 @@ C1597,docs/Vocabulary/OBD_VOCABULARY.md,470,6fe1b0c4db,,| CO | ~0.65 % | < 0.10 
 C1598,docs/Vocabulary/OBD_VOCABULARY.md,471,fc735a4437,,| HC | ~250 ppm | < 35 ppm | 200 – 400 ppm |
 C1599,docs/Vocabulary/OBD_VOCABULARY.md,472,60c8ad3162,,| O₂ | low | low (< 0.5 %) | low |
 C1600,docs/Vocabulary/OBD_VOCABULARY.md,473,03bdbe5dc3,,| λ | varies | 0.995 – 1.005 | varies |
-C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,96534a68f6,,| CO₂ | 13 – 14 % | 14.5 – 16 % | 12 – 14 % |
+C1601,docs/Vocabulary/OBD_VOCABULARY.md,474,c652724712,,| CO₂ | 13 – 14 % | 14.5 – 16 % | ≥ 13 % |
 C1602,docs/Vocabulary/OBD_VOCABULARY.md,475,4bf7adb389,,| NO_x | high | < 100 ppm | high |
 C1603,docs/Vocabulary/OBD_VOCABULARY.md,479,a9b40a3c4c,NON_DOMAIN,## 14. Domain reference — Historical fault context (from `DTClab.md`)
 C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,ed3c39fcc8,,| `HISTORICAL_IDLE_FAULT` | `ff_engine_speed < 1000` AND `ff_calculated_load < 30.0` |
@@ -1572,7 +1572,7 @@ C1610,docs/Vocabulary/OBD_VOCABULARY.md,509,18cc3bfa7c,,| O₂ | 0.0 – 0.5 % |
 C1611,docs/Vocabulary/OBD_VOCABULARY.md,510,64098d2ae0,,| CO₂ | 14.5 – 16 % |
 C1612,docs/Vocabulary/OBD_VOCABULARY.md,511,b5d1462f20,,| NO_x | < 100 ppm |
 C1613,docs/Vocabulary/OBD_VOCABULARY.md,512,5653c96d72,,| λ | 0.995 – 1.005 |
-C1614,docs/Vocabulary/OBD_VOCABULARY.md,514,94521c3c6b,,**PCM trim limit:** ECU saturates STFT/LTFT at approximately −15% to −25% before setting P0172/P0175.
+C1614,docs/Vocabulary/OBD_VOCABULARY.md,514,6b5a873aa7,,**PCM trim limit:** the PCM sets P0172/P0175 at about −25 % fuel trim; −15 % is a warning level.
 C1615,docs/Vocabulary/OBD_VOCABULARY.md,516,7c6205b2c1,,**Misfire signature math:** O₂ rise ≈ 21% atmospheric ÷ N cylinders. Example: one dead cylinder on a 4-cylinder engine produces O₂ ≈ 5.25 %.
 C1616,docs/Vocabulary/OBD_VOCABULARY.md,520,5bec268373,,"## 16. Domain reference — extended PIDs and baselines (from `OBD Live PID Diagnostic Profiles.md`, `OBDadd1.md`)"
 C1617,docs/Vocabulary/OBD_VOCABULARY.md,522,cf0acc0d10,,### 16.1 Additional PIDs beyond the 8-PID minimalist schema
