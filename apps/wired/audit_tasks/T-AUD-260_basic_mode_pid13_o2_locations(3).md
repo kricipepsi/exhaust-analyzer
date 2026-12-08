@@ -31,7 +31,8 @@ logic that moves the basic-mode form gates and may add a hardware override in wi
 - **Runs real compute: NO.**
 - **Expected wall-clock: 35 min** (plan 10, build 25). Stop rule: at 55 min, write `## Time` and a partial RESULT
   that names the first step not done, then stop.
-- **Plan: REQUIRED.** Write the plan in the note and stop for approval before the first edit.
+- **Plan: APPROVED.** Approved 2026-12-08 with corrections C1-C5 below (Cowork + Codex plan review
+  `C:/4DApp/recheck/codex/T-AUD-260-plan_review.md`); one return at most.
 - **Overnight:** no.
 
 ### Goal ###
@@ -65,6 +66,13 @@ gates passing with the plan's new tests.
   `B1S2` in basic mode and finds the bank-2 trim fields and the downstream O2 field rendered; a payload test that the
   ticked case sends `number_of_banks` 2 to OBD and the R3 override; a wired test that the override reaches the GasLab
   DNA view; a test that a HIGH-decode widget set ignores the boxes. Each test names the mutant it kills in the note.
+
+### Plan corrections (bind the build) ###
+- **C1 One gate source.** `derive_pid13_o2_gates` reads only the four box keys and returns `(banks, downstream)`; it has no HIGH check. `app.py` calls it in the basic-mode branch of `# FALLBACK ATTR & GATES DETERMINATION` (the boxes render only there, as the plan says). `build_diagnose_payload` never re-derives from the boxes: it reads `active_number_of_banks` and `active_downstream_o2_present` as today, at both bank reads, and adds `overrides["number_of_banks"] = int(widgets.get("active_number_of_banks") or 1)` only when the decode is not HIGH (the existing condition `dna_module and use_decoded_dna and vin_confidence == "HIGH"` is false) and any `pid13_*` box is ticked. Payload tests build widgets as app.py does (with the `active_*` values the app would set).
+- **C2 Tests 12-13** change with C1: test 12 passes `active_number_of_banks=2`, `active_downstream_o2_present=True` plus the ticked boxes; test 13 passes the HIGH keys and ticked boxes and asserts no `number_of_banks` override.
+- **C3 Test 15** first asserts that `WVWZZZ1KZ6W000001` without the override gives the GasLab DNA view 1 bank, then 2 with it.
+- **C4 Test 9** also asserts the caption `O2 sensors present (Mode $01 PID $13)`, the four labels and the shared tooltip on the rendered boxes.
+- **C5 Step 1** runs as two invocations (`cd apps/ui && ... tests/test_t_aud_260_pid13_basic_mode.py`, then `cd apps/wired && ... tests/test_t_aud_260_bank_override.py`); its pass line is the two counts (13 and 3).
 
 ### First action ###
 ```bash
