@@ -647,6 +647,8 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
         miles_since_clear=_raw_obd_value(obd_inputs, "miles_since_clear"),
         # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
+        clear_counters_unsupported_bool=obd_inputs.get("clear_counters_unsupported_bool"),
+        # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
     )
 
 

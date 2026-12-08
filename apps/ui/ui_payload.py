@@ -753,6 +753,14 @@ FIELD_HELP: dict[str, FieldHelp] = {
         max_val=ADV_KM_SINCE_CLEAR_MAX,
         unit="km"
     ),
+    "clear_counters_unsupported": FieldHelp(
+        explanation=(
+            "Tick only if your scan tool shows that the car does not support PID $30 (warm-ups since clear) and "
+            "PID $31 (distance since clear). Many EU and pre-2005 cars do not. "
+            "Leave it unticked if you simply did not read them."
+        ),
+        options=["Checked", "Unchecked"]
+    ),
 
     # Non-widget internal logic control flags accessed from widgets dictionary
     "active_number_of_banks": FieldHelp(
@@ -1249,9 +1257,17 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
         readiness = derive_readiness_supported_complete(widgets)
         if readiness is not None:
             obd["readiness_supported_complete_bool"] = readiness
+        # T-AUD-266: the car lacks PIDs $30/$31; an unticked box sends nothing (C9 then needs the counters).
+        if widgets.get("clear_counters_unsupported"):
+            obd["clear_counters_unsupported_bool"] = True
                 
-    # Sent only when a live OBD value is typed: the bank count and the None bank-2 placeholders do not count.
-    if any(value is not None for key, value in obd.items() if key != "number_of_banks"):
+    # Sent only when a live OBD value is typed: the bank count, the None bank-2 placeholders and the
+    # PID $30/$31 support flag do not count.
+    if any(
+        value is not None
+        for key, value in obd.items()
+        if key not in ("number_of_banks", "clear_counters_unsupported_bool")
+    ):
         raw_inputs["obd"] = obd
 
     # 6. DTC

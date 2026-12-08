@@ -342,6 +342,7 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "mode06_min_margin_pct": (("obd", "mode06_min_margin_pct"),),
     "warmup_cycles_since_clear": (("obd", "warmup_cycles_since_clear"),),
     "miles_since_clear": (("obd", "miles_since_clear"),),
+    "clear_counters_unsupported_bool": (("obd", "clear_counters_unsupported_bool"),),
     # --- Live-first / freeze-frame fallback (mirrors fault_atlas_router._PID_SOURCES) ---
     # Consumers: EF-001/002/003 GATING, lean_condition, misfire, rich_mixture,
     # vacuum_leak, catalyst_failure, exhaust_leak
@@ -806,6 +807,7 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     mode06_margin = obs.obd_pids.get("mode06_min_margin_pct")
     warmup_cycles = obs.obd_pids.get("warmup_cycles_since_clear")
     miles = obs.obd_pids.get("miles_since_clear")
+    counters_unsupported = obs.obd_pids.get("clear_counters_unsupported_bool")
 
     if (
         readiness is None
@@ -822,6 +824,11 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     # warmup >= 5, miles >= 200.0, and trims must be healthy and stable.
     # The 5 / 200 counters are a heuristic (RULING_T-AUD-263): CARB uses them, OR-joined, for heavy-duty trucks only;
     # no light-duty rule sets them. AND is kept because it errs toward abstain.
+    # A car without PIDs $30/$31 (RULING_T-AUD-265) skips them only when the technician says so and both are empty;
+    # entered counter values always win over the flag.
+    counters_ok = (warmup_cycles is not None and warmup_cycles >= 5 and miles is not None and miles >= 200.0) or (
+        counters_unsupported in (True, 1.0) and warmup_cycles is None and miles is None
+    )
     stft_idle = obs.obd_pids.get("stft_idle_pct")
     ltft_idle = obs.obd_pids.get("ltft_idle_pct")
     stft_2500 = obs.obd_pids.get("stft_2500_pct")
@@ -834,10 +841,7 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
         and permanent_dtc == 0
         and mode06_margin is not None
         and mode06_margin >= 10.0
-        and warmup_cycles is not None
-        and warmup_cycles >= 5
-        and miles is not None
-        and miles >= 200.0
+        and counters_ok
         and stft_idle is not None
         and abs(stft_idle) <= 5.0
         and ltft_idle is not None
