@@ -155,11 +155,11 @@ C0153,wiki/02_combustion_foundations.md,132,d2346520e8,,"The bucket affects HC a
 C0154,wiki/02_combustion_foundations.md,134,dcfa586359,NON_DOMAIN,## 2.8 Euro-scaled thresholds {#CONCEPT_EURO_SCALING}
 C0155,wiki/02_combustion_foundations.md,136,ab56d38231,,"Numeric thresholds in the atlas are stated for a baseline Euro 4 vehicle with a working three-way cat. When DNA supplies `euro_emission_category` and per-vehicle CoC bounds, GASLab tightens or loosens:"
 C0156,wiki/02_combustion_foundations.md,138,b75c591131,,"| Euro | CO ceiling (idle, with cat) | HC ceiling (2500 RPM) | Source |"
-C0157,wiki/02_combustion_foundations.md,140,8a8ec9b8e3,,| EURO 1 | 4.5 % | — | type-approval limits |
+C0157,wiki/02_combustion_foundations.md,140,26ddda69e8,,"| EURO 1 | 0.5 % | — | DVSA in-service, natural idle, first used 1/8/95–31/8/02 (S009 Table 1) |"
 C0158,wiki/02_combustion_foundations.md,141,ab691f0399,,| EURO 2 | 0.5 % | 1200 ppm | type-approval limits |
 C0159,wiki/02_combustion_foundations.md,142,a0f3a0985f,,| EURO 3 | 0.3 % | 200 ppm | UK MOT |
-C0160,wiki/02_combustion_foundations.md,143,005237a717,,| EURO 4 | 0.2 % | 200 ppm | UK MOT |
-C0161,wiki/02_combustion_foundations.md,144,02d9cec864,,"| EURO 5 | 0.2 % | 200 ppm | type-approval (2009–2010, upper edge of scope) |"
+C0160,wiki/02_combustion_foundations.md,143,4714064797,,"| EURO 4 | 0.3 % | 200 ppm | DVSA in-service, natural idle, first used from 1/9/02 (S009 Table 1) |"
+C0161,wiki/02_combustion_foundations.md,144,0cf42fa758,,"| EURO 5 | 0.3 % | 200 ppm | DVSA in-service, natural idle, first used from 1/9/02 (S009 Table 1; 2009–2010, upper edge of scope) |"
 C0162,wiki/02_combustion_foundations.md,146,8d06e942c0,,When `confidence = HIGH` the per-vehicle CoC bounds override these defaults; see GASWIKI-10. (Euro 6/7 are out of the 1990–2010 scope and intentionally omitted.)
 C0163,wiki/02_combustion_foundations.md,148,ad3e3ab4d1,NON_DOMAIN,## 2.9 Fuel formulation and altitude {#CONCEPT_FUEL_ALTITUDE}
 C0164,wiki/02_combustion_foundations.md,150,b2667b6ef1,,`[v2: q9]` Fuel blend and altitude shift idle readings enough to cause lean/rich misclassification if ignored.

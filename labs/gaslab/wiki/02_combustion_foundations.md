@@ -137,11 +137,11 @@ Numeric thresholds in the atlas are stated for a baseline Euro 4 vehicle with a 
 
 | Euro | CO ceiling (idle, with cat) | HC ceiling (2500 RPM) | Source |
 |---|---|---|---|
-| EURO 1 | 4.5 % | — | type-approval limits |
+| EURO 1 | 0.5 % | — | DVSA in-service, natural idle, first used 1/8/95–31/8/02 (S009 Table 1) |
 | EURO 2 | 0.5 % | 1200 ppm | type-approval limits |
 | EURO 3 | 0.3 % | 200 ppm | UK MOT |
-| EURO 4 | 0.2 % | 200 ppm | UK MOT |
-| EURO 5 | 0.2 % | 200 ppm | type-approval (2009–2010, upper edge of scope) |
+| EURO 4 | 0.3 % | 200 ppm | DVSA in-service, natural idle, first used from 1/9/02 (S009 Table 1) |
+| EURO 5 | 0.3 % | 200 ppm | DVSA in-service, natural idle, first used from 1/9/02 (S009 Table 1; 2009–2010, upper edge of scope) |
 
 When `confidence = HIGH` the per-vehicle CoC bounds override these defaults; see GASWIKI-10. (Euro 6/7 are out of the 1990–2010 scope and intentionally omitted.)
 

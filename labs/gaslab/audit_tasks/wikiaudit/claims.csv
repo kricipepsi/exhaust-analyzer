@@ -122,14 +122,14 @@ W0120,C0152,wiki/02_combustion_foundations.md,130,STRESS_IDLE rpm tolerance arou
 W0121,C0153,wiki/02_combustion_foundations.md,132,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,,
 W0122,C0155,wiki/02_combustion_foundations.md,136,,,,,NON_DOMAIN,,
 W0123,C0156,wiki/02_combustion_foundations.md,138,,,,,NON_DOMAIN,,
-W0124,C0157,wiki/02_combustion_foundations.md,140,CO ceiling,4.5,% vol,"idle, with cat, Euro 1",LEGAL_LIMIT,,"type-approval limits are g/km drive-cycle values, not idle %; 4.5 % is the UK MOT idle limit for older non-cat cars, and the UK MOT limit for 1992+ cat cars at natural idle is 0.5 %"
+W0124,C0157,wiki/02_combustion_foundations.md,140,CO ceiling,0.5,% vol,"idle, with cat, Euro 1",LEGAL_LIMIT,,"type-approval limits are g/km drive-cycle values, not idle %; 4.5 % is the UK MOT idle limit for older non-cat cars, and the UK MOT limit for 1992+ cat cars at natural idle is 0.5 %; RESOLVED wiki edit T-AUD-247: now 0.5 % natural idle (first used 1/8/95–31/8/02), DVSA In Service Exhaust Emission Standards 19th ed. Table 1 (sources/S009.md:437-438)"
 W0125,C0158,wiki/02_combustion_foundations.md,141,CO ceiling,0.5,% vol,"idle, with cat, Euro 2",LEGAL_LIMIT,,
 W0126,C0158,wiki/02_combustion_foundations.md,141,HC ceiling,1200,ppm,"2500 rpm, Euro 2",LEGAL_LIMIT,,"UK MOT cat-car HC limit is 200 ppm; 1200 ppm matches the old non-cat idle HC limit; type-approval limits are g/km, not ppm"
 W0127,C0159,wiki/02_combustion_foundations.md,142,CO ceiling,0.3,% vol,"idle, with cat, Euro 3",LEGAL_LIMIT,,
 W0128,C0159,wiki/02_combustion_foundations.md,142,HC ceiling,200,ppm,"2500 rpm, Euro 3",LEGAL_LIMIT,,
-W0129,C0160,wiki/02_combustion_foundations.md,143,CO ceiling,0.2,% vol,"idle, with cat, Euro 4",LEGAL_LIMIT,,"the UK MOT limit for post-2002 cat cars is 0.3 % at natural idle and 0.2 % at fast idle, as wiki 11 §11.2.3 states (W1109, W1110); 0.2 % at idle looks like the fast-idle value"
+W0129,C0160,wiki/02_combustion_foundations.md,143,CO ceiling,0.3,% vol,"idle, with cat, Euro 4",LEGAL_LIMIT,,"the UK MOT limit for post-2002 cat cars is 0.3 % at natural idle and 0.2 % at fast idle, as wiki 11 §11.2.3 states (W1109, W1110); 0.2 % at idle looks like the fast-idle value; RESOLVED wiki edit T-AUD-247: now 0.3 % natural idle (first used from 1/9/02), DVSA In Service Exhaust Emission Standards 19th ed. Table 1 (sources/S009.md:437-438)"
 W0130,C0160,wiki/02_combustion_foundations.md,143,HC ceiling,200,ppm,"2500 rpm, Euro 4",LEGAL_LIMIT,,
-W0131,C0161,wiki/02_combustion_foundations.md,144,CO ceiling,0.2,% vol,"idle, with cat, Euro 5",LEGAL_LIMIT,,as W0129: wiki 11 §11.2.3 gives CO ≤ 0.30 % at idle (W1109); 0.2 % is the fast-idle limit
+W0131,C0161,wiki/02_combustion_foundations.md,144,CO ceiling,0.3,% vol,"idle, with cat, Euro 5",LEGAL_LIMIT,,"as W0129: wiki 11 §11.2.3 gives CO ≤ 0.30 % at idle (W1109); 0.2 % is the fast-idle limit; RESOLVED wiki edit T-AUD-247: now 0.3 % natural idle (first used from 1/9/02), DVSA In Service Exhaust Emission Standards 19th ed. Table 1 (sources/S009.md:437-438)"
 W0132,C0161,wiki/02_combustion_foundations.md,144,HC ceiling,200,ppm,"2500 rpm, Euro 5",LEGAL_LIMIT,,
 W0133,C0161,wiki/02_combustion_foundations.md,144,Euro 5 application years,2009–2010,year,type approval,LEGAL_LIMIT,,Euro 5 applied to new types from Sep 2009 and to all new cars from Jan 2011
 W0134,C0162,wiki/02_combustion_foundations.md,146,operating envelope model years,1990–2010,year,"petrol, Euro 1–5",INTERNAL_PARAMETER,W0001,
