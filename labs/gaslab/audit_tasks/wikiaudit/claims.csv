@@ -74,8 +74,8 @@ W0072,C0108,wiki/02_combustion_foundations.md,7,,,,,NON_DOMAIN,,
 W0073,C0110,wiki/02_combustion_foundations.md,10,,,,,NON_DOMAIN,,
 W0074,C0113,wiki/02_combustion_foundations.md,31,,,,,NON_DOMAIN,,
 W0075,C0115,wiki/02_combustion_foundations.md,38,octane combustion mole ratio C8H18 : O2 : CO2 : H2O,2 : 25 : 16 : 18,mol,complete combustion of iso-octane,PHYSICAL_CONSTANT,,
-W0076,C0116,wiki/02_combustion_foundations.md,48,thermal NO formation temperature,~2500,°F,combustion chamber,PHYSICAL_CONSTANT,,
-W0077,C0116,wiki/02_combustion_foundations.md,48,thermal NO formation temperature,~1370,°C,combustion chamber,PHYSICAL_CONSTANT,,
+W0076,C0116,wiki/02_combustion_foundations.md,48,thermal NO formation temperature,~1800,K,combustion chamber,PHYSICAL_CONSTANT,,re-synced at T-GASA-56 after the T-GASA-22/23 wiki edit (was ~2500 °F / ~1370 °C)
+W0077,C0116,wiki/02_combustion_foundations.md,48,thermal NO formation temperature,~1500,°C,combustion chamber,PHYSICAL_CONSTANT,,re-synced at T-GASA-56 after the T-GASA-22/23 wiki edit (was ~2500 °F / ~1370 °C)
 W0078,C0118,wiki/02_combustion_foundations.md,54,stoichiometric AFR,≈ 14.71 : 1,mass ratio,pump petrol,PHYSICAL_CONSTANT,,
 W0079,C0119,wiki/02_combustion_foundations.md,56,lambda at chemical balance,1.000,-,stoichiometric,PHYSICAL_CONSTANT,,
 W0080,C0120,wiki/02_combustion_foundations.md,57,lambda rich/lean boundary,< 1.000 rich; > 1.000 lean,-,any,PHYSICAL_CONSTANT,,
@@ -217,8 +217,8 @@ W0216,C0234,wiki/03_five_gases_reference.md,105,O2 rise per misfiring cylinder,�
 W0217,C0235,wiki/03_five_gases_reference.md,108,O2 rise one dead cylinder,≈ 5.25,% vol,4-cylinder,RULE_OF_THUMB,,
 W0218,C0235,wiki/03_five_gases_reference.md,108,O2 rise one dead cylinder,≈ 3.5,% vol,6-cylinder,RULE_OF_THUMB,,
 W0219,C0235,wiki/03_five_gases_reference.md,108,O2 rise one dead cylinder,≈ 2.6,% vol,8-cylinder,RULE_OF_THUMB,,
-W0220,C0237,wiki/03_five_gases_reference.md,114,thermal NO formation temperature,> ~2500,°F,combustion chamber,PHYSICAL_CONSTANT,,
-W0221,C0237,wiki/03_five_gases_reference.md,114,thermal NO formation temperature,~1370,°C,combustion chamber,PHYSICAL_CONSTANT,W0077,
+W0220,C0237,wiki/03_five_gases_reference.md,114,thermal NO formation temperature,above ~1800,K,combustion chamber,PHYSICAL_CONSTANT,,re-synced at T-GASA-56 after the T-GASA-22/23 wiki edit (was ~2500 °F / ~1370 °C)
+W0221,C0237,wiki/03_five_gases_reference.md,114,thermal NO formation temperature,~1500,°C,combustion chamber,PHYSICAL_CONSTANT,W0077,re-synced at T-GASA-56 after the T-GASA-22/23 wiki edit (was ~2500 °F / ~1370 °C)
 W0222,C0237,wiki/03_five_gases_reference.md,114,NOx at idle without load,≈ 0,ppm,"idle, no load",TYPICAL_RANGE,,
 W0223,C0238,wiki/03_five_gases_reference.md,122,NOx tailpipe normal,< 100,ppm,"idle, warm, healthy",TYPICAL_RANGE,,
 W0224,C0239,wiki/03_five_gases_reference.md,123,NOx band elevated,100 – 500,ppm,"idle, warm",DIAGNOSTIC_THRESHOLD,,
@@ -456,7 +456,7 @@ W0455,C0392,wiki/05_fault_atlas_part_a.md,93,lambda,1.01–1.04,-,"TIMING_OVER_A
 W0456,C0393,wiki/05_fault_atlas_part_a.md,94,NOx,> 1200,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 W0457,C0393,wiki/05_fault_atlas_part_a.md,94,lambda,≈ 1.0–1.06,-,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 W0458,C0394,wiki/05_fault_atlas_part_a.md,95,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
-W0459,C0394,wiki/05_fault_atlas_part_a.md,95,thermal NO formation temperature,~2500,°F,combustion chamber,PHYSICAL_CONSTANT,W0076,
+W0459,C0394,wiki/05_fault_atlas_part_a.md,95,thermal NO formation temperature,~1800,K,combustion chamber,PHYSICAL_CONSTANT,W0076,re-synced at T-GASA-56 after the T-GASA-22/23 wiki edit (was ~2500 °F / ~1370 °C)
 W0460,C0394,wiki/05_fault_atlas_part_a.md,95,lambda held by closed loop,≈ 1.0,-,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 W0461,C0395,wiki/05_fault_atlas_part_a.md,99,HC,300–800,ppm,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,,
 W0462,C0395,wiki/05_fault_atlas_part_a.md,99,CO,0.05–0.15,% vol,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,,
