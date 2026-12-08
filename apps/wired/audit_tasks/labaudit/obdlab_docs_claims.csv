@@ -375,7 +375,7 @@ OD0373,C0364,docs/LLD_OBDLab.md,279,Celsius to Kelvin offset,273.15,-,MAF linear
 OD0374,C0365,docs/LLD_OBDLab.md,283,percentage multiplier,100.0,%,sensor error delta to percent,PHYSICAL_CONSTANT,OD0179,
 OD0375,C0366,docs/LLD_OBDLab.md,286,MAF linearity zero-denominator return value,0.0,-,"ratio helper and delta term, zero denominator",INTERNAL_PARAMETER,,
 OD0376,C0368,docs/LLD_OBDLab.md,298,ve_pct frozen value,0.0,%,"analytics frozen, ve_validity UNKNOWN",INTERNAL_PARAMETER,OD0164,
-OD0377,C0369,docs/LLD_OBDLab.md,302,normalized_obd_lambda cold-engine default,1.0,-,"analytics frozen, COLD_OPEN_LOOP_INVALID",INTERNAL_PARAMETER,,
+OD0377,C0369,docs/LLD_OBDLab.md,302,normalized_obd_lambda cold-engine default,1.0,-,"analytics frozen, COLD_OPEN_LOOP_INVALID",INTERNAL_PARAMETER,,RULED TRIAGED: IMPACT DOC → G23 (T-AUD-234)
 OD0378,C0370,docs/LLD_OBDLab.md,303,,,,,NON_DOMAIN,,
 OD0379,C0371,docs/LLD_OBDLab.md,304,trim delta default,0.0,%,"cold engine, analytics frozen",INTERNAL_PARAMETER,OD0118,
 OD0380,C0372,docs/LLD_OBDLab.md,305,,,,,NON_DOMAIN,,
@@ -427,7 +427,7 @@ OD0425,C0439,docs/DLD_OBDLab.md,171,longft2 valid range,−100 … +99.22,%,"OBD
 OD0426,C0440,docs/DLD_OBDLab.md,172,,,,,NON_DOMAIN,,
 OD0427,C0441,docs/DLD_OBDLab.md,173,,,,,NON_DOMAIN,,
 OD0428,C0442,docs/DLD_OBDLab.md,174,,,,,NON_DOMAIN,,
-OD0429,C0443,docs/DLD_OBDLab.md,175,normalized_obd_lambda valid range,"[0.7, 1.3]",-,OBDLivePayload range,INTERNAL_PARAMETER,OD0042,
+OD0429,C0443,docs/DLD_OBDLab.md,175,normalized_obd_lambda valid range,"[0.7, 1.3]",-,OBDLivePayload range,INTERNAL_PARAMETER,OD0042,RULED TRIAGED: NOT_SAME - → G23 (T-AUD-234)
 OD0430,C0444,docs/DLD_OBDLab.md,176,,,,,NON_DOMAIN,,
 OD0431,C0445,docs/DLD_OBDLab.md,177,ve_pct valid range,"[0.0, 200.0]",%,OBDLivePayload range,INTERNAL_PARAMETER,OD0067,"differs from CW0082 (0–100); RESOLVED T-AUD-231: CW0082 re-valued to 0–200, agrees"
 OD0432,C0446,docs/DLD_OBDLab.md,178,,,,,NON_DOMAIN,,
@@ -783,30 +783,30 @@ OD0781,C0851,docs/OBD_VOCABULARY.md,463,exhaust backpressure healthy snap-thrott
 OD0782,C0851,docs/OBD_VOCABULARY.md,463,exhaust backpressure clogged snap-throttle floor,> 5,psi,snap-throttle,DIAGNOSTIC_THRESHOLD,TW0346,
 OD0783,C0852,docs/OBD_VOCABULARY.md,464,catalyst IR temperature delta healthy,≥ 20,°C,outlet minus inlet,DIAGNOSTIC_THRESHOLD,TW0347,
 OD0784,C0852,docs/OBD_VOCABULARY.md,464,catalyst IR temperature delta failing,< 20,°C,outlet minus inlet,DIAGNOSTIC_THRESHOLD,TW0348,
-OD0785,C0854,docs/OBD_VOCABULARY.md,470,CO engine-out,~0.65,%,"idle, warm, pre-cat",TYPICAL_RANGE,,differs from W0187 (up to 1.5)
-OD0786,C0854,docs/OBD_VOCABULARY.md,470,CO post-cat,< 0.10,%,"idle, warm, healthy cat",TYPICAL_RANGE,,differs from W0192 (< 0.3)
+OD0785,C0854,docs/OBD_VOCABULARY.md,470,CO engine-out,~0.65,%,"idle, warm, pre-cat",TYPICAL_RANGE,,differs from W0187 (up to 1.5); RULED TRIAGED: TIER NONE → G22 (T-AUD-234)
+OD0786,C0854,docs/OBD_VOCABULARY.md,470,CO post-cat,< 0.10,%,"idle, warm, healthy cat",TYPICAL_RANGE,,differs from W0192 (< 0.3); RULED TRIAGED: TIER NONE → G22 (T-AUD-234)
 OD0787,C0854,docs/OBD_VOCABULARY.md,470,CO without cat,1.0 – 2.0,%,"idle, warm, no cat",TYPICAL_RANGE,,
-OD0788,C0855,docs/OBD_VOCABULARY.md,471,HC engine-out,~250,ppm,"idle, warm, pre-cat",TYPICAL_RANGE,,differs from closing W0176 (≤ 300 ppm HC)
+OD0788,C0855,docs/OBD_VOCABULARY.md,471,HC engine-out,~250,ppm,"idle, warm, pre-cat",TYPICAL_RANGE,,differs from closing W0176 (≤ 300 ppm HC); RULED TRIAGED: TIER NONE → G22 (T-AUD-234)
 OD0789,C0855,docs/OBD_VOCABULARY.md,471,HC post-cat,< 35,ppm,"idle, warm, healthy cat",TYPICAL_RANGE,W0173,
 OD0790,C0855,docs/OBD_VOCABULARY.md,471,HC without cat,200 – 400,ppm,"idle, warm, no cat",TYPICAL_RANGE,,
-OD0791,C0856,docs/OBD_VOCABULARY.md,472,O2 post-cat,< 0.5,%,"idle, warm, healthy cat",TYPICAL_RANGE,,differs from W0206 (≤ 0.35)
+OD0791,C0856,docs/OBD_VOCABULARY.md,472,O2 post-cat,< 0.5,%,"idle, warm, healthy cat",TYPICAL_RANGE,,differs from W0206 (≤ 0.35); RULED TRIAGED: IMPACT SOURCE → G22 (T-AUD-234)
 OD0792,C0857,docs/OBD_VOCABULARY.md,473,lambda post-cat,0.995 – 1.005,-,"idle, warm, healthy cat",TYPICAL_RANGE,W1094,
 OD0793,C0858,docs/OBD_VOCABULARY.md,474,CO2 engine-out,13 – 14,%,"idle, warm, pre-cat",TYPICAL_RANGE,,
-OD0794,C0858,docs/OBD_VOCABULARY.md,474,CO2 post-cat,14.5 – 16,%,"idle, warm, healthy cat",TYPICAL_RANGE,,differs from closing W0197 (14.5–15.5 % CO2)
-OD0795,C0858,docs/OBD_VOCABULARY.md,474,CO2 without cat,12 – 14,%,"idle, warm, no cat",TYPICAL_RANGE,,differs from W0199 (≥ 13)
+OD0794,C0858,docs/OBD_VOCABULARY.md,474,CO2 post-cat,14.5 – 16,%,"idle, warm, healthy cat",TYPICAL_RANGE,,differs from closing W0197 (14.5–15.5 % CO2); RULED TRIAGED: ROUND - → G22 (T-AUD-234)
+OD0795,C0858,docs/OBD_VOCABULARY.md,474,CO2 without cat,12 – 14,%,"idle, warm, no cat",TYPICAL_RANGE,,differs from W0199 (≥ 13); RULED TRIAGED: IMPACT SOURCE → G22 (T-AUD-234)
 OD0796,C0859,docs/OBD_VOCABULARY.md,475,NOx post-cat,< 100,ppm,"idle, warm, healthy cat",TYPICAL_RANGE,W1091,
 OD0797,C0861,docs/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT freeze-frame engine speed ceiling,< 1000,rpm,freeze-frame context,DIAGNOSTIC_THRESHOLD,,
 OD0798,C0861,docs/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT freeze-frame load ceiling,< 25.0,%,freeze-frame context,DIAGNOSTIC_THRESHOLD,,
 OD0799,C0862,docs/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT freeze-frame engine speed floor,> 2000,rpm,freeze-frame context,DIAGNOSTIC_THRESHOLD,,
 OD0800,C0862,docs/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT freeze-frame load floor,> 45.0,%,freeze-frame context,DIAGNOSTIC_THRESHOLD,,
 OD0801,C0863,docs/OBD_VOCABULARY.md,497,ECT warm-up transition ceiling,< 60,°C,freeze-frame cold-start context,DIAGNOSTIC_THRESHOLD,TW0114,
-OD0802,C0865,docs/OBD_VOCABULARY.md,507,CO healthy tailpipe,< 0.5,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,,differs from W0192 (< 0.3)
+OD0802,C0865,docs/OBD_VOCABULARY.md,507,CO healthy tailpipe,< 0.5,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,,differs from W0192 (< 0.3); RULED TRIAGED: IMPACT DOC → G22 (T-AUD-234)
 OD0803,C0866,docs/OBD_VOCABULARY.md,508,HC healthy tailpipe,< 35,ppm,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,W0173,
-OD0804,C0867,docs/OBD_VOCABULARY.md,509,O2 healthy tailpipe,0.0 – 0.5,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,,differs from W1088 (0 – 0.35)
-OD0805,C0868,docs/OBD_VOCABULARY.md,510,CO2 healthy tailpipe,14.5 – 16,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,OD0794,differs from closing W0197 (14.5–15.5 % CO2)
+OD0804,C0867,docs/OBD_VOCABULARY.md,509,O2 healthy tailpipe,0.0 – 0.5,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,,differs from W1088 (0 – 0.35); RULED TRIAGED: IMPACT SOURCE → G22 (T-AUD-234)
+OD0805,C0868,docs/OBD_VOCABULARY.md,510,CO2 healthy tailpipe,14.5 – 16,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,OD0794,differs from closing W0197 (14.5–15.5 % CO2); RULED TRIAGED: ROUND - → G22 (T-AUD-234)
 OD0806,C0869,docs/OBD_VOCABULARY.md,511,NOx healthy tailpipe,< 100,ppm,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,W1091,
 OD0807,C0870,docs/OBD_VOCABULARY.md,512,lambda healthy tailpipe,0.995 – 1.005,-,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,W1094,
-OD0808,C0871,docs/OBD_VOCABULARY.md,514,PCM trim saturation limit before P0172/P0175,−15% to −25%,%,"rich, ECU trim limit",DIAGNOSTIC_THRESHOLD,,differs from CW0089 (>±25)
+OD0808,C0871,docs/OBD_VOCABULARY.md,514,PCM trim saturation limit before P0172/P0175,−15% to −25%,%,"rich, ECU trim limit",DIAGNOSTIC_THRESHOLD,,differs from CW0089 (>±25); RULED TRIAGED: IMPACT DOC → G23 (T-AUD-234)
 OD0809,C0872,docs/OBD_VOCABULARY.md,516,O2 rise per misfiring cylinder,≈ 21% ÷ N,%,one dead cylinder of N,RULE_OF_THUMB,W0054,
 OD0810,C0872,docs/OBD_VOCABULARY.md,516,O2 rise one dead cylinder,≈ 5.25,%,4-cylinder,RULE_OF_THUMB,W0217,
 OD0811,C0873,docs/OBD_VOCABULARY.md,520,,,,,NON_DOMAIN,,
