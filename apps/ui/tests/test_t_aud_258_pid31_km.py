@@ -36,6 +36,7 @@ def test_constant_and_help_are_km() -> None:
     assert KM_PER_MILE == 1.609344
     tip = FIELD_HELP["km_since_clear"].get_tooltip()
     assert "PID $31" in tip and "km" in tip
+    assert "1.609344" in tip
     assert "miles_since_clear" not in FIELD_HELP
 
 
@@ -44,3 +45,15 @@ def test_app_field_is_km() -> None:
     text = APP.read_text(encoding="utf-8")
     assert 'key="adv_km_since_clear"' in text and '"km_since_clear": adv_km_since_clear' in text
     assert "adv_miles_since_clear" not in text
+
+
+def test_rendered_field_is_0_to_65535_km_step_1() -> None:
+    """NEW: the rendered km field has the J1979 PID $31 bounds and whole-km steps."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    assert not at.exception
+    (field,) = [n for n in at.number_input if n.key == "adv_km_since_clear"]
+    assert (field.min, field.max, field.step) == (0, 65535, 1)
+    assert "km" in field.label

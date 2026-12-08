@@ -705,7 +705,7 @@ FIELD_HELP: dict[str, FieldHelp] = {
     "km_since_clear": FieldHelp(
         explanation=(
             "Distance driven since the DTC memory was cleared: Mode $01 PID $31, in km as SAE J1979 reports it. "
-            "If your scan tool shows miles, multiply by 1.609."
+            "If your scan tool shows miles, multiply by 1.609344 and round to whole km."
         ),
         min_val=ADV_KM_SINCE_CLEAR_MIN,
         max_val=ADV_KM_SINCE_CLEAR_MAX,
