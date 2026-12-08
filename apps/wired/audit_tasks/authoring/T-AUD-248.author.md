@@ -35,3 +35,4 @@ T-AUD-248: VPWR gate reaches v2 routing (sensor_fault family pruned on RAIL_OUT_
 cold read 2026-12-08: skipped, plan-gated (Plan REQUIRED; reviewed at the plan gate).
 
 ### Correction history ###
+- correction 1 (2026-12-08, at the plan gate, carried in the lane go prompt): P2 3 passed -> 5 passed; pytest -k matches the module name test_real_routing, so the 2 existing vpwr tests are selected (Cowork spec defect, verified with --collect-only). Codex plan review added C2 (step 2 first) and C3 (mutation by node id); all applied.

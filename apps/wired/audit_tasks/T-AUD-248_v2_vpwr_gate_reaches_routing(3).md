@@ -44,7 +44,7 @@ printing P3.
 | id | value | population | command |
 |---|---|---|---|
 | P1 | `373 passed` (COMLab `tests`); `585 passed, 5 skipped, 4 deselected` (registry tests, case library deselected) | the two suites at dispatch | step 2 before any edit |
-| P2 | `3 passed` | the three new tests of R4 | step 1 |
+| P2 | `5 passed` | the three new tests of R4 and the two existing vpwr tests (`-k` also matches the module name `test_real_routing`; correction 1, 2026-12-08) | step 1 |
 | P3 | `376 passed`; `585 passed, 5 skipped, 4 deselected` | the two suites after the edit | step 2 |
 | P4 | `SF-002` | `fault_code` of `mock_obd_lab.sensor_biased_high()` with `control_module_voltage_v` 11.0, gate off and gate on, before the edit (Cowork probe, `C:/4DApp/recheck/overnight/survey239.md`) | sidecar fact 1 |
 
@@ -135,7 +135,7 @@ timeout -k 5 60 C:/4DApp/.venv-loop/Scripts/ruff.exe check --no-cache labs/comla
 git status --porcelain
 ```
 Expected:
-- step 1: P2 (the R4 names make `-k "vpwr and routing"` select exactly the three new tests).
+- step 1: P2 (`-k "vpwr and routing"` selects the three new tests and the two existing vpwr tests; correction 1).
 - step 2: P3.
 - step 3: `All checks passed!`. Status lists only the note and the RESULT (after the commit).
 
