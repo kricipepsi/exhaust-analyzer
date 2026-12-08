@@ -44,6 +44,17 @@ def test_flag_does_not_bypass_readiness() -> None:
     assert _state(pids) == HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
 
+def test_flag_with_one_counter_abstains() -> None:
+    """NEW (correction 1; mutant: skip when either counter is empty): one entered counter needs the other."""
+    pids = _HEALTHY_NO_COUNTERS | _FLAG | {"warmup_cycles_since_clear": 5}
+    assert _state(pids) == HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+
+
+def test_flag_alone_is_no_c9_data() -> None:
+    """NEW (correction 1; mutant: the flag counts as C9 data): the flag alone gives no C9 state."""
+    assert _state(_FLAG) is None
+
+
 def test_flag_dispatches_from_obd() -> None:
     """NEW: the flag is read from the OBD payload."""
     assert _PID_DISPATCH["clear_counters_unsupported_bool"] == (("obd", "clear_counters_unsupported_bool"),)

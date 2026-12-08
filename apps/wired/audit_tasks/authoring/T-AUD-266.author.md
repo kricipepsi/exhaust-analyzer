@@ -36,3 +36,11 @@ T-AUD-266: "PIDs $30/$31 not supported" checkbox lets C9 confirm on readiness al
 
 ### Cold read ###
 cold read 2026-12-08: skipped, no trigger (a new row, not patched; contradiction grep run by authoring-checks).
+
+### Correction history ###
+- 2026-12-08 correction 1 (Cowork inline, after the Codex result review APPROVE WITH CORRECTIONS,
+  `C:/4DApp/recheck/codex/T-AUD-266_review.md`): 1 Medium and 1 Low upheld, both tests:
+  `test_flag_with_one_counter_abstains` (kills M4, the skip when either counter is empty) and
+  `test_flag_alone_is_no_c9_data` (kills M5, the flag counted as C9 data). Each mutant gives `1 failed, 6 passed`.
+  Not upheld: 1 Medium (a ticked box with no other OBD value is not sent). The gate returns None for the flag alone,
+  so the output is the same. After: shim 7 passed; COMLab 972 passed, 5 skipped.

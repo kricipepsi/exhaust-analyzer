@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-260` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | basic mode pid13 o2 locations |
+| `T-AUD-266` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | c9 counters unsupported |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-260` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — In basic mode (no HIGH VIN decode), the technician can tick which O2 sensors the car reports in Mode $01 PID $13 (bank 1/2, sensor 1/2).
-  `repo\apps\wired\audit_tasks/T-AUD-260_basic_mode_pid13_o2_locations(3).md`
+**`T-AUD-266` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A technician whose car does not report Mode $01 PIDs $30 and $31 can say so with one checkbox.
+  `repo\apps\wired\audit_tasks/T-AUD-266_c9_counters_unsupported(3).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-260
+- **3/5** — 1: T-AUD-266
