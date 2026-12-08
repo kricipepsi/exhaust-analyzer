@@ -39,3 +39,9 @@ T-AUD-259: 7 per-monitor readiness selects replace the one C9 bool; bool derived
 
 ### Cold read ###
 cold read 2026-12-08: skipped, plan-gated (Plan NONE, no contradiction grep hit).
+
+### Correction history ###
+- 2026-12-08 correction 1 (Cowork inline, after Codex gpt-6.2-sol review APPROVE WITH CORRECTIONS,
+  `C:/4DApp/recheck/codex/T-AUD-259_review.md`): Low upheld — no test showed that app.py forwards the selects to the
+  payload. Added `test_app_forwards_a_selection_to_the_payload` (AppTest, `validate_widgets` stubbed): it fails with
+  `**adv_readiness` dropped (`1 failed, 12 passed`). After: 13 passed; UI 117 passed; ruff clean.
