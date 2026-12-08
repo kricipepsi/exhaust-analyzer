@@ -246,7 +246,7 @@ table (`_BRAND_DISPATCH`) routes to per-manufacturer rules:
 | Mazda | `[BFKP]n` → I4 |
 | Subaru | `EJ/FA/FB/EE` → BOXER_4; `EZ` → BOXER_6 |
 | Renault/Dacia | family table (I4/I3) |
-| PSA (Peugeot/Citroen) | `XU/ES/EW` → I4 |
+| PSA (Peugeot/Citroen) | `ES` → V6 (checked first); `XU/EW` → I4 |
 | unknown brand | displacement-only fallback |
 
 Displacement fallback bands (`_displacement_fallback`): ≤1.2 → I3, ≤2.5 → I4, ≤3.5 →

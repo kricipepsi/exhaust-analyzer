@@ -497,7 +497,6 @@ def _run_gaslab(gas_inputs: dict[str, Any], vin_dna: dict[str, Any], cranking: b
         # high_idle_co2/o2/nox: not mirrored, no reader (F-C4-5, T-AUD-4p)
         high_idle_lambda=gas_payload.high_idle_lambda,
         # consumer: registry REG-V2 shim PID resolver -> MW-008/MW-009 high-idle lambda
-        decel_co_pct=float(gas_inputs["decel_co_pct"]) if gas_inputs.get("decel_co_pct") is not None and str(gas_inputs["decel_co_pct"]).strip() != "" else None,
         pre_post_cat_hc_delta_ppm=float(gas_inputs["pre_post_cat_hc_delta_ppm"]) if gas_inputs.get("pre_post_cat_hc_delta_ppm") is not None and str(gas_inputs["pre_post_cat_hc_delta_ppm"]).strip() != "" else None,
         pre_post_cat_co_delta_pct=float(gas_inputs["pre_post_cat_co_delta_pct"]) if gas_inputs.get("pre_post_cat_co_delta_pct") is not None and str(gas_inputs["pre_post_cat_co_delta_pct"]).strip() != "" else None,
     )

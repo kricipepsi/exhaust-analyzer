@@ -391,8 +391,8 @@ All of the following must hold; otherwise `AnalyticsPreconditions.evaluate` retu
 | Metric | Healthy range | Failure signature |
 |---|---|---|
 | Stoichiometric center | ~0.45 V (450 mV) | Drift = bias |
-| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.85 V |
-| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.20 V |
+| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.90 V |
+| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.10 V |
 | Cross-counts @ 2500 RPM | ≥ 8 per 10 s | < 8 = sluggish |
 | Switching frequency (MPI) | 2 – 5 Hz | < 0.5 Hz = slow/dying |
 | Switching frequency (TBI) | 2 – 3 Hz | < 0.5 Hz = slow/dying |
@@ -421,8 +421,8 @@ B2S2  = Bank 2 downstream
 ```python
 class O2FailureMode(StrEnum):
     NO_FAULT            = "NO_FAULT"            # wiki: §6.7 — healthy baseline, no fault detected
-    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.2 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.85 V (narrowband)
+    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.10 V (narrowband)
+    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.90 V (narrowband)
     WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
 ```
 
@@ -471,7 +471,7 @@ Same gating envelope as fuel trim plus:
 | HC | ~250 ppm | < 35 ppm | 200 – 400 ppm |
 | O₂ | low | low (< 0.5 %) | low |
 | λ | varies | 0.995 – 1.005 | varies |
-| CO₂ | 13 – 14 % | 14.5 – 16 % | 12 – 14 % |
+| CO₂ | 13 – 14 % | 14.5 – 16 % | ≥ 13 % |
 | NO_x | high | < 100 ppm | high |
 
 ---
@@ -504,14 +504,14 @@ Reference values for a healthy stoichiometric engine at steady state. Used by Ga
 
 | Gas | Healthy value |
 |---|---|
-| CO | < 0.5 % |
+| CO | < 0.3 % |
 | HC | < 35 ppm |
 | O₂ | 0.0 – 0.5 % |
 | CO₂ | 14.5 – 16 % |
 | NO_x | < 100 ppm |
 | λ | 0.995 – 1.005 |
 
-**PCM trim limit:** ECU saturates STFT/LTFT at approximately −15% to −25% before setting P0172/P0175.
+**PCM trim limit:** the PCM sets P0172/P0175 at about −25 % fuel trim; −15 % is a warning level.
 
 **Misfire signature math:** O₂ rise ≈ 21% atmospheric ÷ N cylinders. Example: one dead cylinder on a 4-cylinder engine produces O₂ ≈ 5.25 %.
 
@@ -703,8 +703,8 @@ Step 1  Trim + lambda branch
    └─ Trim direction vs lambda contradicts   -> Sensor bias / Perception fault
 
 Step 2A LEAN branch
-   ├─ Trims drop toward normal at 4000 RPM   -> vacuum leak
-   ├─ Trims worsen at 4000 RPM               -> fuel delivery (pump/filter/regulator)
+   ├─ Trims drop toward normal at stress idle (~3750 RPM)   -> vacuum leak
+   ├─ Trims worsen at stress idle (~3750 RPM)               -> fuel delivery (pump/filter/regulator)
    ├─ Single-bank asymmetry                  -> bank-specific intake/injector
    └─ Both banks, MAF reads low for RPM      -> MAF under-read (contaminated)
 

@@ -1,0 +1,170 @@
+cand_id,file,line,sha,auto,text
+K0001,labs/vinlab/vinlab/db/tecdoc_query.py,27,5265043573,NON_DOMAIN,@lru_cache(maxsize=1)
+K0002,labs/vinlab/vinlab/db/tecdoc_query.py,39,44a5e33644,NON_DOMAIN,actual = row[0]
+K0003,labs/vinlab/vinlab/decoder.py,60,d8d75eea42,,"""A"": 1, ""B"": 2, ""C"": 3, ""D"": 4, ""E"": 5, ""F"": 6, ""G"": 7, ""H"": 8,"
+K0004,labs/vinlab/vinlab/decoder.py,61,d37ca48b0a,,"""J"": 1, ""K"": 2, ""L"": 3, ""M"": 4, ""N"": 5, ""P"": 7, ""R"": 9,"
+K0005,labs/vinlab/vinlab/decoder.py,62,b6c833e40f,,"""S"": 2, ""T"": 3, ""U"": 4, ""V"": 5, ""W"": 6, ""X"": 7, ""Y"": 8, ""Z"": 9,"
+K0006,labs/vinlab/vinlab/decoder.py,65,6482740914,,"_WEIGHTS: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2)"
+K0007,labs/vinlab/vinlab/decoder.py,136,bf00e8cd49,,"_YEAR_MIN, _YEAR_MAX = 1990, 2010"
+K0008,labs/vinlab/vinlab/decoder.py,163,00dbc8e0cb,,_WEAK_SHARE_FLOOR = 0.50
+K0009,labs/vinlab/vinlab/decoder.py,274,e19196a43f,NON_DOMAIN,return vin[0] not in _NA_REGION_CODES
+K0010,labs/vinlab/vinlab/decoder.py,283,320e1128d0,NON_DOMAIN,"wmi_record = self.wmi_index.get(vin[:3], {})"
+K0011,labs/vinlab/vinlab/decoder.py,291,c68d9c4fcd,,displacement = 0.0
+K0012,labs/vinlab/vinlab/decoder.py,292,c30636806d,NON_DOMAIN,cylinder_count = 0
+K0013,labs/vinlab/vinlab/decoder.py,293,e694d04f2f,NON_DOMAIN,number_of_banks = 1
+K0014,labs/vinlab/vinlab/decoder.py,310,19c5e5c4d6,NON_DOMAIN,"if csv_config[:1] in (""V"", ""W"") or csv_config.startswith(""BOXER""):"
+K0015,labs/vinlab/vinlab/decoder.py,311,c5e9997780,NON_DOMAIN,number_of_banks = 2
+K0016,labs/vinlab/vinlab/decoder.py,377,126fcf3735,NON_DOMAIN,if disp_cc is not None and disp_cc > 0:
+K0017,labs/vinlab/vinlab/decoder.py,378,1e2d4f78cb,,displacement = disp_cc / 1000.0
+K0018,labs/vinlab/vinlab/decoder.py,397,d148347bb8,NON_DOMAIN,"banks = 2 if db_dict.get(""is_v_engine"") or csv_config.startswith(""BOXER"") else 1"
+K0019,labs/vinlab/vinlab/decoder.py,407,7b9df44112,,"model_year if model_year is not None else 2000,"
+K0020,labs/vinlab/vinlab/decoder.py,411,22801df041,,"downstream_o2_present=(model_year is not None and model_year >= 1996),  # source: OBD-II mandate"
+K0021,labs/vinlab/vinlab/decoder.py,449,7b9df44112,,"model_year if model_year is not None else 2000,"
+K0022,labs/vinlab/vinlab/decoder.py,452,22801df041,,"downstream_o2_present=(model_year is not None and model_year >= 1996),  # source: OBD-II mandate"
+K0023,labs/vinlab/vinlab/decoder.py,496,569c930b4e,NON_DOMAIN,if cylinder_count == 0:
+K0024,labs/vinlab/vinlab/decoder.py,503,40fa5a77e3,NON_DOMAIN,if hint.count > 0:
+K0025,labs/vinlab/vinlab/decoder.py,510,09802e7111,NON_DOMAIN,if number_of_banks == 1 and (
+K0026,labs/vinlab/vinlab/decoder.py,511,d98ab30ce9,NON_DOMAIN,"hint.config[:1] in (""V"", ""W"") or hint.config.startswith(""BOXER"")"
+K0027,labs/vinlab/vinlab/decoder.py,513,c5e9997780,NON_DOMAIN,number_of_banks = 2
+K0028,labs/vinlab/vinlab/decoder.py,585,50426a2b9c,,if len(vin) != 17:
+K0029,labs/vinlab/vinlab/decoder.py,691,4092cc82e4,NON_DOMAIN,"if isinstance(vref_cylinders, int) and vref_cylinders > 0:"
+K0030,labs/vinlab/vinlab/decoder.py,777,898de7c7d8,NON_DOMAIN,if vin[:3] in _OPSI_CHECKSUM_CORRUPT_PREFIXES:
+K0031,labs/vinlab/vinlab/decoder.py,785,b0ed83e34d,NON_DOMAIN,"if vin[8] not in ""123456789X"":"
+K0032,labs/vinlab/vinlab/decoder.py,788,089c6a310d,NON_DOMAIN,total = 0
+K0033,labs/vinlab/vinlab/decoder.py,793,60e39d4c90,NON_DOMAIN,"val = _TRANSLITERATION.get(char, 0)"
+K0034,labs/vinlab/vinlab/decoder.py,796,f7c900edc2,,remainder = total % 11
+K0035,labs/vinlab/vinlab/decoder.py,797,72e2938d21,,"expected = ""X"" if remainder == 10 else str(remainder)"
+K0036,labs/vinlab/vinlab/decoder.py,798,8e3fccdc68,NON_DOMAIN,return expected == vin[8]
+K0037,labs/vinlab/vinlab/decoder.py,824,29c17c3a7b,NON_DOMAIN,vds_slice = vin[3:8]
+K0038,labs/vinlab/vinlab/decoder.py,825,6c972cea4e,NON_DOMAIN,pos_8_char = vin[7]
+K0039,labs/vinlab/vinlab/decoder.py,839,a9d765e96e,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
+K0040,labs/vinlab/vinlab/decoder.py,856,aac7b805d2,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
+K0041,labs/vinlab/vinlab/decoder.py,872,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
+K0042,labs/vinlab/vinlab/decoder.py,873,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
+K0043,labs/vinlab/vinlab/decoder.py,878,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
+K0044,labs/vinlab/vinlab/decoder.py,898,438ba6edc2,NON_DOMAIN,year_char = vin[9]
+K0045,labs/vinlab/vinlab/decoder.py,901,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
+K0046,labs/vinlab/vinlab/decoder.py,908,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
+K0047,labs/vinlab/vinlab/models.py,193,9bdfefa849,,engine_displacement_liters: float = 0.0
+K0048,labs/vinlab/vinlab/models.py,194,b38f0550fe,NON_DOMAIN,cylinder_count: int = 0
+K0049,labs/vinlab/vinlab/models.py,195,8cf63861fa,NON_DOMAIN,number_of_banks: int = 1
+K0050,labs/vinlab/vinlab/models.py,215,3e0166b8c5,,stress_idle_rpm_target: int = 3750
+K0051,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,38,887e9cd7ff,NON_DOMAIN,count: int = 0
+K0052,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,50,883acdab00,NON_DOMAIN,if disp <= 0:
+K0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,52,56aeb07345,,if disp <= 1.2:
+K0054,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,7df823c1d3,,"return CylinderHint(count=3, config=""I3"", source=""disp_fallback"")"
+K0055,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,54,63bfe0b17a,,if disp <= 2.5:
+K0056,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,55,d6f16b96c8,,"return CylinderHint(count=4, config=""I4"", source=""disp_fallback"")"
+K0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,56,db6ab2b626,,if disp <= 3.5:
+K0058,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,57,876b74b88f,,"return CylinderHint(count=6, config=""V6"", source=""disp_fallback"")"
+K0059,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,58,76613b7ce4,,if disp <= 5.0:
+K0060,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,59,5a1f425721,,"return CylinderHint(count=8, config=""V8"", source=""disp_fallback"")"
+K0061,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,61,d4e550030e,,"return CylinderHint(count=12, config=""V12"", source=""disp_fallback"")"
+K0062,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,72,5122e1f78d,NON_DOMAIN,family = m.group(1) + m.group(2)
+K0063,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,96,f76fc606de,NON_DOMAIN,if base.count == 0:
+K0064,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,118,696120fca7,NON_DOMAIN,tens = int(m.group(2))
+K0065,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,119,bacf324018,NON_DOMAIN,if tens == 2:
+K0066,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,120,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
+K0067,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,121,0f4c31b6d7,,if tens == 4:
+K0068,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,122,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
+K0069,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,123,f55a0ff6f6,,if tens == 5:
+K0070,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,124,8ff1820bea,,"return CylinderHint(6, ""I6"", _induction(code, ""BMW"", ""I6""), ""brand_rule"")"
+K0071,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,125,22270773a0,,"if tens in (6, 7):"
+K0072,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,126,ef82f3c922,,"return CylinderHint(8, ""V8"", _induction(code, ""BMW"", ""V8""), ""brand_rule"")"
+K0073,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,127,5382f4b634,,if tens == 8:
+K0074,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,128,3b0641dfe5,,"return CylinderHint(12, ""V12"", _induction(code, ""BMW"", ""V12""), ""brand_rule"")"
+K0075,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,134,13b7289e64,,if len(code) >= 3 and code[1].isdigit() and code[2].isdigit():
+K0076,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,135,a777175cf6,,if disp <= 2.0:
+K0077,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,136,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
+K0078,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,137,e9eb164baa,,if disp >= 4.0:
+K0079,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,138,ef82f3c922,,"return CylinderHint(8, ""V8"", _induction(code, ""BMW"", ""V8""), ""brand_rule"")"
+K0080,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,139,61388720be,,"return CylinderHint(6, ""I6"", _induction(code, ""BMW"", ""I6""), ""brand_rule"")"
+K0081,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,148,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
+K0082,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,149,2017069263,,"if cyl in (3, 4, 6, 8):"
+K0083,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,157,213d8d67a6,,"if re.match(r""^J\d"", code) and disp >= 3.0:"
+K0084,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,158,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0085,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,161,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0086,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,175,fa2d3aaef3,NON_DOMAIN,"family = m.group(1).lstrip(""0123456789"")"
+K0087,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,177,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0088,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,179,e492e6d49c,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0089,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,181,4c71e3848e,,"return CylinderHint(8, ""V8"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0090,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,189,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
+K0091,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,190,3c56f0548c,,if 3 <= cyl <= 8:
+K0092,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,192,2e6e51a5e4,,if cyl == 5:
+K0093,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,194,b029607a1d,,elif cyl == 6:
+K0094,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,204,27d7955160,,"""M111"": (4, ""I4""),"
+K0095,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,205,e667436335,,"""M271"": (4, ""I4""),"
+K0096,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,206,2b533ba91c,,"""M166"": (4, ""I4""),"
+K0097,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,207,80e43656f3,,"""M112"": (6, ""V6""),"
+K0098,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,208,100d8b00f1,,"""M272"": (6, ""V6""),"
+K0099,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,209,2dc446d46c,,"""M276"": (6, ""V6""),"
+K0100,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,210,cba739f28d,,"""M113"": (8, ""V8""),"
+K0101,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,211,c7750aa523,,"""M273"": (8, ""V8""),"
+K0102,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,212,02290ac2b1,,"""M278"": (8, ""V8""),"
+K0103,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,213,e9f030fe72,,"""M104"": (6, ""I6""),"
+K0104,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,214,8a06edc6c2,,"""M275"": (12, ""V12""),"
+K0105,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,215,4bc2369e4a,,"""M279"": (12, ""V12""),"
+K0106,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,216,8bf0c52ed9,,"""M137"": (12, ""V12""),"
+K0107,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,224,e863b6e28c,NON_DOMAIN,family = m.group(1)
+K0108,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,238,f76fc606de,NON_DOMAIN,if base.count == 0:
+K0109,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,255,b13cfecfd3,NON_DOMAIN,prefix = m.group(1)
+K0110,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,257,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0111,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,259,e492e6d49c,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0112,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,261,f986870692,,"return CylinderHint(4, ""I4"", ""TURBOCHARGED"", ""brand_rule"")"
+K0113,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,269,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
+K0114,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,270,23e7ac1b7f,,"if cyl in (3, 4):"
+K0115,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,272,c2a5e1177f,,"if cyl in (6, 8):"
+K0116,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,273,fdd3c4ed1d,,"config = ""V6"" if cyl == 6 else ""V8"""
+K0117,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,282,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0118,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,295,b13cfecfd3,NON_DOMAIN,prefix = m.group(1)
+K0119,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,297,fba99cb2ee,,"return CylinderHint(4, ""BOXER_4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0120,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,299,77a9ee1f97,,"return CylinderHint(6, ""BOXER_6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0121,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,311,e863b6e28c,NON_DOMAIN,family = m.group(1)
+K0122,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,313,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0123,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,315,00d2c50938,,"return CylinderHint(3, ""I3"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0169,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,323,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0124,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,326,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0125,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,330,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0126,labs/vinlab/vinlab/overlay/horizon.py,33,80c37af1d3,,if 1990 <= year <= 2000:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
+K0127,labs/vinlab/vinlab/overlay/horizon.py,35,9616cb5eda,,if 2001 <= year <= 2010:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
+K0128,labs/vinlab/vinlab/overlay/stress_rpm.py,11,3211ece16b,,STRESS_MIN = 2800
+K0129,labs/vinlab/vinlab/overlay/stress_rpm.py,12,14b669705d,,STRESS_MAX = 5000
+K0130,labs/vinlab/vinlab/overlay/stress_rpm.py,14,bdfe11c7ea,,STRESS_DEFAULT = 3750
+K0131,labs/vinlab/vinlab/overlay/stress_rpm.py,28,cd8dd67ccf,NON_DOMAIN,if rated_rpm is not None and rated_rpm > 0:
+K0132,labs/vinlab/vinlab/overlay/stress_rpm.py,30,18e895eb1b,,if rated_rpm <= 5000:
+K0133,labs/vinlab/vinlab/overlay/stress_rpm.py,31,ddcbb57187,,r51 = round(0.75 * rated_rpm)
+K0134,labs/vinlab/vinlab/overlay/stress_rpm.py,32,697126ba2e,,elif rated_rpm < 7500:
+K0135,labs/vinlab/vinlab/overlay/stress_rpm.py,33,cb188f485e,,r51 = 3750
+K0136,labs/vinlab/vinlab/overlay/stress_rpm.py,35,1f3f33ec63,,r51 = round(0.5 * rated_rpm)
+K0137,labs/vinlab/vinlab/overlay/switches.py,27,ef5b0c0e40,,"if year >= 2001 and fuel_delivery in {""GDI"", ""PORT_INJECTION""}:"
+K0138,labs/vinlab/vinlab/data/years.csv,2,5df87cf5b8,,"L,1990,ERA_1"
+K0139,labs/vinlab/vinlab/data/years.csv,3,2ad2662ad8,,"M,1991,ERA_1"
+K0140,labs/vinlab/vinlab/data/years.csv,4,b059da14ff,,"N,1992,ERA_1"
+K0141,labs/vinlab/vinlab/data/years.csv,5,af9c544e9a,,"P,1993,ERA_1"
+K0142,labs/vinlab/vinlab/data/years.csv,6,7e1c6e08e6,,"R,1994,ERA_1"
+K0143,labs/vinlab/vinlab/data/years.csv,7,429c84b82d,,"S,1995,ERA_1"
+K0144,labs/vinlab/vinlab/data/years.csv,8,9cea0f48b0,,"T,1996,ERA_1"
+K0145,labs/vinlab/vinlab/data/years.csv,9,91c8925dfb,,"V,1997,ERA_1"
+K0146,labs/vinlab/vinlab/data/years.csv,10,274005cf92,,"W,1998,ERA_1"
+K0147,labs/vinlab/vinlab/data/years.csv,11,6f26167311,,"X,1999,ERA_1"
+K0148,labs/vinlab/vinlab/data/years.csv,12,056649473a,,"Y,2000,ERA_1"
+K0149,labs/vinlab/vinlab/data/years.csv,13,f36c09f352,,"1,2001,ERA_2"
+K0150,labs/vinlab/vinlab/data/years.csv,14,6856dd82ee,,"2,2002,ERA_2"
+K0151,labs/vinlab/vinlab/data/years.csv,15,9a26817439,,"3,2003,ERA_2"
+K0152,labs/vinlab/vinlab/data/years.csv,16,3aeb263f2c,,"4,2004,ERA_2"
+K0153,labs/vinlab/vinlab/data/years.csv,17,1cfd24990b,,"5,2005,ERA_2"
+K0154,labs/vinlab/vinlab/data/years.csv,18,a574ee3a0f,,"6,2006,ERA_2"
+K0155,labs/vinlab/vinlab/data/years.csv,19,fb08130349,,"7,2007,ERA_2"
+K0156,labs/vinlab/vinlab/data/years.csv,20,c1b540cfa3,,"8,2008,ERA_2"
+K0157,labs/vinlab/vinlab/data/years.csv,21,58cc495e06,,"9,2009,ERA_2"
+K0158,labs/vinlab/vinlab/data/years.csv,22,ee6c727e3f,,"A,2010,ERA_2"
+K0159,labs/vinlab/vinlab/data/years.csv,23,ad8c9771d2,,"B,2011,ERA_3"
+K0160,labs/vinlab/vinlab/data/years.csv,24,da023f4afe,,"C,2012,ERA_3"
+K0161,labs/vinlab/vinlab/data/years.csv,25,8ba806a894,,"D,2013,ERA_3"
+K0162,labs/vinlab/vinlab/data/years.csv,26,7b12324853,,"E,2014,ERA_3"
+K0163,labs/vinlab/vinlab/data/years.csv,27,8840b60c78,,"F,2015,ERA_3"
+K0164,labs/vinlab/vinlab/data/years.csv,28,905cb29718,,"G,2016,ERA_3"
+K0165,labs/vinlab/vinlab/data/years.csv,29,015b48b9cc,,"H,2017,ERA_3"
+K0166,labs/vinlab/vinlab/data/years.csv,30,9a1a80d0d4,,"J,2018,ERA_3"
+K0167,labs/vinlab/vinlab/data/years.csv,31,f3aa2cf2fb,,"K,2019,ERA_3"
+K0168,labs/vinlab/vinlab/data/years.csv,32,0c823f8219,,"L,2020,ERA_3"

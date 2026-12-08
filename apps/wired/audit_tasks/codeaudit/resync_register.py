@@ -1,6 +1,6 @@
 """T-AUD-22-RESYNC: re-key a line-keyed register after the audited files changed (Cowork tool).
 
-python -I resync_register.py --register gaslab-code|comlab-code|rest-code|wiki --base <git rev> [--apply]
+python -I resync_register.py --register gaslab-code|comlab-code|rest-code|vinlab-code|wiki|<lab>-wiki|<lab>-docs --base <git rev> [--apply]
 The register's candidates were keyed (line + sha of the line text) to the files as they were at --base. For each
 candidate whose line no longer matches, the old file (git show <base>:<file>) is diffed against the working file:
 - an unchanged line that moved gets its new line number (candidates and claims rows);
@@ -26,9 +26,16 @@ REGISTERS = {
     "gaslab-code": (REPO, HERE / "candidates_gaslab.csv", HERE / "claims_gaslab.csv"),
     "comlab-code": (REPO, HERE / "candidates_comlab.csv", HERE / "claims_comlab.csv"),
     "rest-code": (REPO, HERE / "candidates_rest.csv", HERE / "claims_rest.csv"),
+    "vinlab-code": (REPO, HERE / "candidates_vinlab.csv", HERE / "claims_vinlab.csv"),
     "wiki": (REPO / "labs" / "gaslab", REPO / "labs/gaslab/audit_tasks/wikiaudit/candidates.csv",
              REPO / "labs/gaslab/audit_tasks/wikiaudit/claims.csv"),
 }
+# The lab wiki/docs registers of labaudit/register.py: <lab>-<set>, files relative to labs/<lab> (repo docs: the repo).
+LABAUDIT = HERE.parent / "labaudit"
+for _cand in sorted(LABAUDIT.glob("*_candidates.csv")):
+    _lab, _set = _cand.name.removesuffix("_candidates.csv").rsplit("_", 1)
+    REGISTERS[f"{_lab}-{_set}"] = (REPO if _lab == "repo" else REPO / "labs" / _lab, _cand,
+                                   LABAUDIT / f"{_lab}_{_set}_claims.csv")
 
 
 def sha(s: str) -> str:
@@ -82,7 +89,8 @@ def main() -> int:
     for c in cands:
         f = c["file"]
         if f not in new_lines:
-            new_lines[f] = (root / f).read_text(encoding="utf-8").splitlines()
+            p = root / f  # a file deleted since --base reads as empty: all its candidates are GONE
+            new_lines[f] = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
         cur = new_lines[f]
         n = int(c["line"])
         if n <= len(cur) and sha(cur[n - 1]) == c["sha"]:

@@ -99,7 +99,7 @@ reference database.
 
 - **Jobs addressed:** DTC validation, freeze-frame extraction, historical-context classification,
   Mode $06 evaluation, routing-tag generation, fault-family candidate ranking.
-- **Gains created:** 18 routing tags automatically extracted; historical context adds a temporal
+- **Gains created:** 17 routing tags automatically extracted; historical context adds a temporal
   dimension; Mode $06 tri-state surfaces impending failures; freeze-frame symptom flags
   pre-annotate the snapshot; the Phase-2 scorer delivers ranked candidates ready for fusion.
 - **Pains relieved:** eliminates manual DTC-to-fault mapping; DNA-gated suppression removes false

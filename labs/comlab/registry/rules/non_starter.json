@@ -5,7 +5,7 @@
     {
       "rule_id": "NS-001",
       "fault_family": "non_starter",
-      "description": "LEAN_MISFIRE no-start: engine cranks but won't fire because insufficient or no fuel reaches the chamber. CO2 near-atmospheric (<5%) confirms no meaningful combustion occurred \u2014 the fuel either never arrived or never lit. Differentiated from misfire-family LEAN_MISFIRE by rpm < 400 and CO2 < 5% (running misfire cases have CO2 >= 10%). v1 had no equivalent LEAN_MISFIRE-gated rule for non_starter (ERR-NS-004 only gated on INCOMPLETE_COMBUSTION)",
+      "description": "LEAN_MISFIRE no-start: engine cranks but won't fire because insufficient or no fuel reaches the chamber. CO2 below 5% while cranking shows little or no combustion (air holds about 0.04% CO2; a no-spark no-start reads about 0.2%, a fuel-starved no-start about 3%) \u2014 too little fuel arrived, or it did not light. Differentiated from misfire-family LEAN_MISFIRE by rpm < 400 and CO2 < 5% (running misfire cases have CO2 >= 10%). v1 had no equivalent LEAN_MISFIRE-gated rule for non_starter (ERR-NS-004 only gated on INCOMPLETE_COMBUSTION)",
       "chemistry_evidence": [
         {
           "state": "LEAN_MISFIRE",
@@ -68,7 +68,7 @@
     {
       "rule_id": "NS-002",
       "fault_family": "non_starter",
-      "description": "RICH_MISFIRE no-start (flooded): extreme cold enrichment floods the engine \u2014 fuel dumps into the chamber but won't light. CO2 near-atmospheric (<5%) confirms no meaningful combustion. ECT < 10 degC as SUGGESTIVE (REAL-003 is extreme cold enrichment). Differentiated from misfire-family RICH_MISFIRE by rpm < 400 and CO2 < 5% (running rich-misfire cases have CO2 >= 8% because some combustion IS occurring). v1 had no RICH_MISFIRE-gated rule for non_starter",
+      "description": "RICH_MISFIRE no-start (flooded): extreme cold enrichment floods the engine \u2014 fuel dumps into the chamber but won't light. CO2 below 5% while cranking shows little or no combustion. ECT < 10 degC as SUGGESTIVE (REAL-003 is extreme cold enrichment). Differentiated from misfire-family RICH_MISFIRE by rpm < 400 and CO2 < 5% (running rich-misfire cases have CO2 >= 8% because some combustion IS occurring). v1 had no RICH_MISFIRE-gated rule for non_starter",
       "chemistry_evidence": [
         {
           "state": "RICH_MISFIRE",

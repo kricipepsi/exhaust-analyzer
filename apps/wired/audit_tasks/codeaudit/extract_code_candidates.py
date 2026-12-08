@@ -1,6 +1,6 @@
 """T-AUD-22: list the numeric literals of one lab group's production code and data files (Cowork tool).
 
-python -I extract_code_candidates.py --group gaslab|comlab|rest
+python -I extract_code_candidates.py --group gaslab|comlab|rest|vinlab
 Writes candidates_<group>.csv beside this file: one row per source line that holds a numeric literal.
 - .py files: literals found by ast (int/float constants). A line whose literals are all trivial (-1, 0, 1, 2), a
   subscript index, a range() argument or round()'s digits gets auto=NON_DOMAIN.
@@ -26,6 +26,8 @@ GROUPS = {
     "rest": {"py": ["labs/obdlab/obdlab", "labs/dtclab/dtclab", "labs/dnalab", "labs/symptomlab", "apps/wired/v7",
                     "apps/wired/wired", "apps/ui"],
              "data": ["labs/dtclab/dtclab/config", "labs/obdlab/obdlab", "labs/symptomlab"]},
+    # T-AUD-42: the runtime package; of its data only years.csv (wmi.csv and vds_engine_map.csv are lookup tables).
+    "vinlab": {"py": ["labs/vinlab/vinlab"], "data": ["labs/vinlab/vinlab/data/years.csv"]},
 }
 SKIP_PARTS = {"tests", "test", "audit_tasks", "tasks", "scratch", "graph", "docs", "wiki", "__pycache__", "research",
               "fl_tasks", "reports"}
@@ -84,7 +86,7 @@ def main() -> None:
             for n, trivial in py_rows(p):
                 add(rel.as_posix(), n, src[n - 1], trivial)
     for root in g["data"]:
-        for p in sorted((REPO / root).rglob("*")):
+        for p in [REPO / root] if (REPO / root).is_file() else sorted((REPO / root).rglob("*")):
             rel = p.relative_to(REPO)
             if p.suffix not in (".json", ".yaml", ".yml", ".csv") or skip(rel):
                 continue

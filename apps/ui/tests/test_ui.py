@@ -206,7 +206,7 @@ def test_e2e_abstain_case():
 
 
 def test_advanced_fields_mapping():
-    """Verify that all 36 advanced workshop signals are correctly mapped to the payload."""
+    """Verify that all 35 advanced workshop signals are correctly mapped to the payload."""
     widgets = {
         "vin": "WBA4W9C5ZLYYYYYYY",
         "dna_module": True,
@@ -261,7 +261,7 @@ def test_advanced_fields_mapping():
     # Verify Gas delta fields
     assert payload["gas"]["pre_post_cat_hc_delta_ppm"] == 90.0
     assert payload["gas"]["pre_post_cat_co_delta_pct"] == 0.8
-    assert payload["gas"]["decel_co_pct"] == 0.05
+    assert "decel_co_pct" not in payload["gas"]
 
     # Verify OBD advanced fields
     obd = payload["obd"]
@@ -304,9 +304,9 @@ def test_advanced_fields_mapping():
     assert obd["warmup_cycles_since_clear"] == 40.0
     assert obd["miles_since_clear"] == 320.0
 
-    # Verify there are 36 fields mapped
-    # 3 in gas + 31 in obd + 2 booleans (already in obd) = 3 in gas + 33 in obd = 36 total advanced columns
-    advanced_gas_keys = {"pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct", "decel_co_pct"}
+    # Verify there are 35 fields mapped
+    # 2 in gas + 31 in obd + 2 booleans (already in obd) = 2 in gas + 33 in obd = 35 total advanced columns
+    advanced_gas_keys = {"pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"}
     advanced_obd_keys = {
         "mode06_catalyst_margin_pct", "catalyst_index_ratio", "stft_idle_pct", "ltft_idle_pct", "stft_2500_pct", "ltft_2500_pct",
         "koeo_map_baro_delta_kpa", "module_voltage_loaded_v", "dlc_signal_ground_drop_v", "bidirectional_fuel_response_ok_bool",
@@ -317,12 +317,12 @@ def test_advanced_fields_mapping():
         "readiness_supported_complete_bool", "stored_dtc_count", "pending_dtc_count", "permanent_dtc_count",
         "mode06_min_margin_pct", "warmup_cycles_since_clear", "miles_since_clear"
     }
-    assert len(advanced_gas_keys) == 3
+    assert len(advanced_gas_keys) == 2
     assert len(advanced_obd_keys) == 33
     
     mapped_gas = [k for k in advanced_gas_keys if k in payload["gas"]]
     mapped_obd = [k for k in advanced_obd_keys if k in payload["obd"]]
-    assert len(mapped_gas) + len(mapped_obd) == 36
+    assert len(mapped_gas) + len(mapped_obd) == 35
 
 
 
@@ -386,7 +386,7 @@ def test_field_help_numeric_bounds():
         FF_THROTTLE_MIN, FF_THROTTLE_MAX, FF_O2_V_B1S1_MIN, FF_O2_V_B1S1_MAX,
         FF_RUNTIME_MIN, FF_RUNTIME_MAX, FF_FUEL_LEVEL_MIN, FF_FUEL_LEVEL_MAX,
         ADV_CAT_MARGIN_MIN, ADV_CAT_MARGIN_MAX, ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
-        ADV_DECEL_CO_MIN, ADV_DECEL_CO_MAX, ADV_DELTA_HC_MIN, ADV_DELTA_HC_MAX,
+        ADV_DELTA_HC_MIN, ADV_DELTA_HC_MAX,
         ADV_DELTA_CO_MIN, ADV_DELTA_CO_MAX, ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
         ADV_VOLTAGE_MIN, ADV_VOLTAGE_MAX, ADV_GND_DROP_MIN, ADV_GND_DROP_MAX,
         ADV_O2_MARGIN_MIN, ADV_O2_MARGIN_MAX, ADV_MAF_DELTA_MIN, ADV_MAF_DELTA_MAX,
@@ -495,8 +495,6 @@ def test_field_help_numeric_bounds():
     assert FIELD_HELP["stft_2500_pct"].max_val == OBD_TRIM_MAX
     assert FIELD_HELP["ltft_2500_pct"].min_val == OBD_TRIM_MIN
     assert FIELD_HELP["ltft_2500_pct"].max_val == OBD_TRIM_MAX
-    assert FIELD_HELP["decel_co_pct"].min_val == ADV_DECEL_CO_MIN
-    assert FIELD_HELP["decel_co_pct"].max_val == ADV_DECEL_CO_MAX
     assert FIELD_HELP["pre_post_cat_hc_delta_ppm"].min_val == ADV_DELTA_HC_MIN
     assert FIELD_HELP["pre_post_cat_hc_delta_ppm"].max_val == ADV_DELTA_HC_MAX
     assert FIELD_HELP["pre_post_cat_co_delta_pct"].min_val == ADV_DELTA_CO_MIN

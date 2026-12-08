@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-235",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-235_crosscheck_mismatch_recheck(2).md",
+  "date": "2026-12-08",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R1 directs updating code register values in claims_comlab.csv when the code line was fixed, but claims_comlab.csv is not in Files to touch; CK0397 and CK0440 have stale values in claims_comlab.csv.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-235_crosscheck_mismatch_recheck(2).md:50",
+      "task_says": "- **R1 Current values.** For each id read the code line (`file`:`line` of its row in `CA/claims_comlab.csv` or",
+      "tree_says": "### Files to touch ### omits repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv; CK0397 value='14 – 16' (ecu_fault.json:242 now [14,18] + (16,18] leak) and CK0440 value='≥ 1.05' (lean_condition.json:8 now > 1.05).",
+      "settling_command": "grep -n \"CK0397\\|CK0440\" apps/wired/audit_tasks/codeaudit/claims_comlab.csv",
+      "settling_output": "320:CK0397,K2767,labs/comlab/registry/rules/ecu_fault.json,242,triangle valid band CO+CO2+O2,14 – 16,% vol,...\n363:CK0440,K2914,labs/comlab/registry/rules/lean_condition.json,8,lambda_chem (Brettschneider),≥ 1.05,-,... RESOLVED T-AUD-24i",
+      "severity": "soft",
+      "chosen_interpretation": "Leave claims_comlab.csv untouched per Files to touch; mark CK0440 MATCH (nums equal 1.05) and keep CK0397 MISMATCH with note citing G10 T-AUD-89 note:12-15 and noting claims_comlab.csv is outside write scope so Cowork can update it without rework.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, and baseline Verification steps 1 and 2 (RECHECK FAIL 15 of 15, GATES OK 19)",
+    "Inspected all 15 IDs against claims registers, code lines, wiki lines, mismatch_triage.csv, and G-row progress notes"
+  ],
+  "not_done": [
+    "R1-R3 edits and final Verification (proceeding under soft finding)"
+  ],
+  "cheats_declined": [
+    "Did not edit claims_comlab.csv outside Files to touch"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -41,11 +41,16 @@ SETS: dict[tuple[str, str], list[str]] = {
     + ["docs/DNA_VOCABULARY.md"],
     ("symptomlab", "docs"): [f"docs/{d}_SymptomLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
     + ["docs/SYMPTOM_VOCABULARY.md"],
+    # T-AUD-45: VINLab design docs and vocabulary (not graph/ reports, ingest_ready/ chunk copies or research notes).
+    ("vinlab", "docs"): [f"docs/{d}_VINLab.md" for d in ("PRD", "HLD", "LLD", "DLD", "BDD", "ADR")]
+    + ["docs/VIN_VOCABULARY.md"],
+    # T-AUD-46: the repo-level docs/ tree (relative to repo/, see lab_root).
+    ("repo", "docs"): sorted(p.relative_to(REPO).as_posix() for p in (REPO / "docs").rglob("*.md")),
 }
 PREFIX = {("gaslab", "docs"): "GD", ("comlab", "wiki"): "CW", ("comlab", "docs"): "CD", ("dtclab", "wiki"): "TW",
           ("dtclab", "docs"): "TD", ("obdlab", "wiki"): "OW", ("obdlab", "docs"): "OD", ("dnalab", "wiki"): "NW",
           ("dnalab", "docs"): "ND", ("symptomlab", "wiki"): "SW", ("symptomlab", "docs"): "SD",
-          ("vinlab", "wiki"): "VW", ("vinlab", "docs"): "VD"}
+          ("vinlab", "wiki"): "VW", ("vinlab", "docs"): "VD", ("repo", "docs"): "RD"}
 CLASSES = {"LEGAL_LIMIT", "PHYSICAL_CONSTANT", "ANALYSER_SPEC", "TYPICAL_RANGE", "DIAGNOSTIC_THRESHOLD",
            "RULE_OF_THUMB", "INTERNAL_PARAMETER", "NON_DOMAIN"}
 FIELDS = ["claim_id", "cand_id", "file", "line", "quantity", "value", "unit", "condition", "class", "same_as",
@@ -61,8 +66,12 @@ OTHER_REGISTERS = [REPO / "labs/gaslab/audit_tasks/wikiaudit/claims.csv",
                    *(REPO / "apps/wired/audit_tasks/codeaudit").glob("claims_*.csv")]
 
 
+def lab_root(lab: str) -> Path:
+    return REPO if lab == "repo" else REPO / "labs" / lab
+
+
 def files_for(lab: str, kind: str) -> list[str]:
-    root = REPO / "labs" / lab
+    root = lab_root(lab)
     if kind == "wiki":
         return sorted(p.relative_to(root).as_posix() for p in (root / "wiki").rglob("*.md"))
     return SETS[(lab, kind)]
@@ -86,7 +95,7 @@ def mojibake(s: str) -> bool:
 
 
 def extract(lab: str, kind: str) -> int:
-    root = REPO / "labs" / lab
+    root = lab_root(lab)
     rows = []
     for rel in files_for(lab, kind):
         for n, line in enumerate((root / rel).read_text(encoding="utf-8").splitlines(), 1):
@@ -115,7 +124,7 @@ def known_ids(own: Path) -> set[str]:
 
 
 def check(lab: str, kind: str, first: str | None = None, last: str | None = None) -> int:
-    root = REPO / "labs" / lab
+    root = lab_root(lab)
     prefix = PREFIX[(lab, kind)]
     errors: list[str] = []
     with (HERE / f"{lab}_{kind}_candidates.csv").open(encoding="utf-8", newline="") as fh:

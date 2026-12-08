@@ -277,8 +277,8 @@ class NodeMAPStatus(StrEnum):
 
 ```python
 class O2FailureMode(StrEnum):
-    STUCK_LEAN          = "STUCK_LEAN"          # pinned < 0.2 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # pinned > 0.85 V (narrowband)
+    STUCK_LEAN          = "STUCK_LEAN"          # pinned < 0.10 V (narrowband)
+    STUCK_RICH          = "STUCK_RICH"          # pinned > 0.90 V (narrowband)
     SLUGGISH            = "SLUGGISH"            # rise/fall time > 100 ms
     DEAD                = "DEAD"                # no voltage activity
     WRONG_CENTERLINE    = "WRONG_CENTERLINE"    # bias drift from 0.45 V stoich centre

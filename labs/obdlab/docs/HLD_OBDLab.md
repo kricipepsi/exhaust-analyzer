@@ -97,7 +97,7 @@ raw_user_inputs + ObdLabDnaView (may be None) + LinearityAccumulator (optional)
        │  Thermal gate:    ECT < 75 → override bucket to COLD_OPEN_LOOP_INVALID, engine_warmed=False
        │  Physics_Gate_1:  VSS > 10 AND RPM < 400 → SemanticConsistencyError
        │  Physics_Gate_2:  ECT ≥ 80 AND fuel_status == OL → SemanticConsistencyError
-       │  Physics_Gate_4:  trim outside [-127, 127] → SemanticConsistencyError
+       │  Physics_Gate_4:  trim outside [-100, 99.22] → SemanticConsistencyError
        │  Closed-loop gate: ECT ≥ 75 AND fuel_status != CL → trim_analytics_suspect (non-blocking)
        │  (Physics_Gate_3 was REMOVED — FIX-1 Option B; superseded by FAULT_VE_SENSOR_SKEW)
        │
@@ -161,8 +161,8 @@ Three sensor types map to two code paths, producing one unified
 NARROWBAND_0_TO_1V   ─┐
 WIDEBAND_NB_SIM      ─┤→ 3-zone voltage→lambda (reads pid_oxygen_sensor_volts)
                        │    0.10–0.40 V → λ 1.05 (LEAN)
-                       │    0.41–0.50 V → λ 1.00 (STOICH)
-                       │    0.51–0.90 V → λ 0.95 (RICH)
+                       │    0.41–0.59 V → λ 1.00 (STOICH)
+                       │    0.60–0.90 V → λ 0.95 (RICH)
                        │    < 0.10 V → O2_CHANNEL_FAULT, clamp λ 1.05, STUCK_LEAN
                        │    > 0.90 V → O2_CHANNEL_FAULT, clamp λ 0.95, STUCK_RICH
 

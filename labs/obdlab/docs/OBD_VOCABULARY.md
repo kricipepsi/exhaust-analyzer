@@ -33,9 +33,9 @@ The OBDLab BP §2 specifies a "High-Density Node Inventory" of exactly 8 core PI
 | `calculated_engine_load_pct` | `0104` | `0104` | Calculated engine load | % | 0 – 100 | ISO 15031-5 / J1979 |
 | `mass_airflow_gps` | `0110` | `0110` | Mass airflow rate (MAF) | g/s | 0 – 655.35 | ISO 15031-5 / J1979 |
 | `manifold_vacuum_kpa` | `010B` | `010B` | Intake manifold absolute pressure (MAP) | kPa | 0 – 255 | ISO 15031-5 / J1979 |
-| `shrtft1` | `0106` | `0106` | Short-term fuel trim, Bank 1 | % | -127 – +127 | ISO 15031-5 / J1979 |
-| `longft1` | `0107` | `0107` | Long-term fuel trim, Bank 1 | % | -127 – +127 | ISO 15031-5 / J1979 |
-| `total_trim_correction_delta` | (derived) | (derived) | STFT + LTFT, virtual node | % | -254 – +254 (no payload bound) | OBDLab BP §2 |
+| `shrtft1` | `0106` | `0106` | Short-term fuel trim, Bank 1 | % | -100 – +99.22 | ISO 15031-5 / J1979 |
+| `longft1` | `0107` | `0107` | Long-term fuel trim, Bank 1 | % | -100 – +99.22 | ISO 15031-5 / J1979 |
+| `total_trim_correction_delta` | (derived) | (derived) | STFT + LTFT, virtual node | % | -200 – +198.44 (no payload bound) | OBDLab BP §2 |
 
 **Bank 2 (V engines):** `shrtft2` and `longft2` map to ISO 15031-5 / SAE J1979 PIDs `0108` and `0109` respectively. Same units and ranges.
 
@@ -146,7 +146,7 @@ These are not raw PIDs — they're calculated inside OBDLab and exposed to the O
 
 | Node | Formula | Range | Notes |
 |---|---|---|---|
-| `total_trim_correction_delta` | `shrtft1 + longft1` | -254 – +254 % | Widened per T-W-6 to accommodate ±127% per-trim sentinel doubled |
+| `total_trim_correction_delta` | `shrtft1 + longft1` | -200 – +198.44 % | SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 % doubled (T-AUD-24a, amends T-W-6's ±127 % sentinel) |
 | `calculated_ve` | Ideal-gas air-loop equation (payload `ve_pct`) | 0 – 200 % | Volumetric Efficiency, OBDLab BP §1 |
 | `normalized_obd_lambda` | Per O2 sensor type | 0.7 – 1.3 | Bridges narrowband + wideband |
 | `engine_warmed` | `coolant_temp_c >= 70` | bool | Gates all downstream analytics. ECT gates (T-AUD-17): `analytics_preconditions.py` treats the engine as warm at `coolant_temp_c >= 70` (`TrimAnalyticsGate.ENGINE_COLD` below it); the bucketing rule and the semantic thermal gate use 75 (`COLD_OPEN_LOOP_INVALID` below 75). Unifying them is T-AUD-21. |
@@ -391,8 +391,8 @@ All of the following must hold; otherwise `AnalyticsPreconditions.evaluate` retu
 | Metric | Healthy range | Failure signature |
 |---|---|---|
 | Stoichiometric center | ~0.45 V (450 mV) | Drift = bias |
-| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.85 V |
-| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.20 V |
+| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.90 V |
+| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.10 V |
 | Cross-counts @ 2500 RPM | ≥ 8 per 10 s | < 8 = sluggish |
 | Switching frequency (MPI) | 2 – 5 Hz | < 0.5 Hz = slow/dying |
 | Switching frequency (TBI) | 2 – 3 Hz | < 0.5 Hz = slow/dying |
@@ -421,8 +421,8 @@ B2S2  = Bank 2 downstream
 ```python
 class O2FailureMode(StrEnum):
     NO_FAULT            = "NO_FAULT"            # wiki: §6.7 — healthy baseline, no fault detected
-    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.2 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.85 V (narrowband)
+    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.10 V (narrowband)
+    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.90 V (narrowband)
     WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
 ```
 
@@ -471,7 +471,7 @@ Same gating envelope as fuel trim plus:
 | HC | ~250 ppm | < 35 ppm | 200 – 400 ppm |
 | O₂ | low | low (< 0.5 %) | low |
 | λ | varies | 0.995 – 1.005 | varies |
-| CO₂ | 13 – 14 % | 14.5 – 16 % | 12 – 14 % |
+| CO₂ | 13 – 14 % | 14.5 – 16 % | ≥ 13 % |
 | NO_x | high | < 100 ppm | high |
 
 ---
@@ -504,14 +504,14 @@ Reference values for a healthy stoichiometric engine at steady state. Used by Ga
 
 | Gas | Healthy value |
 |---|---|
-| CO | < 0.5 % |
+| CO | < 0.3 % |
 | HC | < 35 ppm |
 | O₂ | 0.0 – 0.5 % |
 | CO₂ | 14.5 – 16 % |
 | NO_x | < 100 ppm |
 | λ | 0.995 – 1.005 |
 
-**PCM trim limit:** ECU saturates STFT/LTFT at approximately −15% to −25% before setting P0172/P0175.
+**PCM trim limit:** the PCM sets P0172/P0175 at about −25 % fuel trim; −15 % is a warning level.
 
 **Misfire signature math:** O₂ rise ≈ 21% atmospheric ÷ N cylinders. Example: one dead cylinder on a 4-cylinder engine produces O₂ ≈ 5.25 %.
 
@@ -703,8 +703,8 @@ Step 1  Trim + lambda branch
    └─ Trim direction vs lambda contradicts   -> Sensor bias / Perception fault
 
 Step 2A LEAN branch
-   ├─ Trims drop toward normal at 4000 RPM   -> vacuum leak
-   ├─ Trims worsen at 4000 RPM               -> fuel delivery (pump/filter/regulator)
+   ├─ Trims drop toward normal at stress idle (~3750 RPM)   -> vacuum leak
+   ├─ Trims worsen at stress idle (~3750 RPM)               -> fuel delivery (pump/filter/regulator)
    ├─ Single-bank asymmetry                  -> bank-specific intake/injector
    └─ Both banks, MAF reads low for RPM      -> MAF under-read (contaminated)
 

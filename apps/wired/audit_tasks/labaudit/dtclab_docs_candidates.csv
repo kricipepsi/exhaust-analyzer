@@ -34,7 +34,7 @@ C0032,docs/PRD_DTCLab.md,89,0ae3cd0bc2,,## Section 5 — Market Segment
 C0033,docs/PRD_DTCLab.md,92,46626afe8b,,"freeze-frame data, and Mode $06 monitor results and need a tool that cross-references them, scores"
 C0034,docs/PRD_DTCLab.md,98,22c5ad4bc4,,## Section 6 — Value Proposition
 C0035,docs/PRD_DTCLab.md,101,8d93348ba0,,"Mode $06 evaluation, routing-tag generation, fault-family candidate ranking."
-C0036,docs/PRD_DTCLab.md,102,7b475d8d33,,- **Gains created:** 18 routing tags automatically extracted; historical context adds a temporal
+C0036,docs/PRD_DTCLab.md,102,6ffc235334,,- **Gains created:** 17 routing tags automatically extracted; historical context adds a temporal
 C0037,docs/PRD_DTCLab.md,103,aa4d5e2b46,,dimension; Mode $06 tri-state surfaces impending failures; freeze-frame symptom flags
 C0038,docs/PRD_DTCLab.md,104,2235b2b3be,,pre-annotate the snapshot; the Phase-2 scorer delivers ranked candidates ready for fusion.
 C0039,docs/PRD_DTCLab.md,112,864fc86cf7,,## Section 7 — Solution
@@ -132,7 +132,7 @@ C0130,docs/HLD_DTCLab.md,148,5658402511,,"`MatchType` evidence tiers: `DEFINITIV
 C0131,docs/HLD_DTCLab.md,149,be6a91bb0e,,`MONITOR_PASS` (0.0). The scorer adds **no new numeric literal** — every value is sourced from
 C0132,docs/HLD_DTCLab.md,150,cd8cb83da1,NON_DOMAIN,`DTC_CONFIDENCE_WEIGHTS` (§16) and the §14.2 DNA factors.
 C0133,docs/HLD_DTCLab.md,154,426dbb0b6d,NON_DOMAIN,## 5. Routing Tag Architecture
-C0134,docs/HLD_DTCLab.md,156,cf1bb1958e,,18 `DTCRoutingTag` values map DTC families to COMLab fault-atlas nodes:
+C0134,docs/HLD_DTCLab.md,156,d43a3e07b5,,17 `DTCRoutingTag` values map DTC families to COMLab fault-atlas nodes:
 C0135,docs/HLD_DTCLab.md,159,1fc91c678f,,"LEAN_HISTORY               ← P0171, P0174, P0100–P0115, P0230–P0233"
 C0136,docs/HLD_DTCLab.md,160,638915b21d,,"RICH_HISTORY               ← P0172, P0175"
 C0137,docs/HLD_DTCLab.md,161,b337ba124e,,"MISFIRE_HISTORY            ← P0300–P0312, P0335/P0340, P0351–P0358"

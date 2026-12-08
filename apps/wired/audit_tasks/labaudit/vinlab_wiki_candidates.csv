@@ -294,7 +294,7 @@ C0292,wiki/12_brand_cylinder_rules.md,199,5066c6ae20,,"| `_RENAULT_I4` | `K4M, H
 C0293,wiki/12_brand_cylinder_rules.md,200,40ca6ba177,,"| `_RENAULT_I3` | `H5F, D4F, H4Bt` | 3 | `I3` |"
 C0294,wiki/12_brand_cylinder_rules.md,204,b602af3505,,"`# source: cylinder_heuristic.py — _infer_renault, _RENAULT_I4/I3`"
 C0295,wiki/12_brand_cylinder_rules.md,206,63f8f76e90,NON_DOMAIN,## 12.14 PSA (Peugeot / Citroën) {#RULE_PSA}
-C0296,wiki/12_brand_cylinder_rules.md,208,46d4b44242,,"Two prefix patterns both resolve to `I4`: legacy `[EX][USW]…` (e.g. `XU`, `ES`,"
+C0296,wiki/12_brand_cylinder_rules.md,208,c0118d3cbe,,"`ES…` (ES9/ESX, the PSA 3.0 L V6) → `V6`, checked first; legacy `[EX][USW]…` (`XU`, `EW`) and modern `[EP][FWS]…` → `I4`."
 C0297,wiki/12_brand_cylinder_rules.md,214,9365676d00,NON_DOMAIN,## 12.15 Lineage note — decypher.md vs shipped code {#RULE_LINEAGE}
 C0298,wiki/12_brand_cylinder_rules.md,216,6e415281b5,,"`decypher.md` is an exploratory research draft generated against a 1,630-row engine"
 C0299,wiki/12_brand_cylinder_rules.md,224,c7f3e07406,,"(page 10, §10.4) and the cylinder hint carries a `source` tag, not a confidence."

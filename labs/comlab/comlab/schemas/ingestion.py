@@ -196,7 +196,7 @@ class GasLabPayload(BaseModel):
     high_idle_lambda: float | None = Field(
         default=None, ge=0.5, le=2.5
     )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
-    decel_co_pct: float | None = Field(default=None, ge=0.0)
+    # decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
     pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)
     pre_post_cat_co_delta_pct: float | None = Field(default=None, ge=0.0)
 
