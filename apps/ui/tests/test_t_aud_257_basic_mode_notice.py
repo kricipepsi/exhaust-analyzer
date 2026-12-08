@@ -42,12 +42,39 @@ def test_no_notice_for_full_mode() -> None:
     assert basic_mode_notice("HIGH") is None
 
 
-def test_app_wires_both_notices() -> None:
-    """NEW: app.py catches the subclass before the generic handler and shows the result notice."""
-    text = APP.read_text(encoding="utf-8")
-    sub = text.index("except YearOutOfScopeError:")
-    generic = text.index('st.warning("VIN decode unavailable')
-    assert sub < generic
-    assert "st.warning(OUT_OF_ERA_NOTICE)" in text
-    assert "basic_mode_notice(meta.vin_confidence)" in text
-    assert "1990-2010" in OUT_OF_ERA_NOTICE
+def _abort(vin_confidence: str):
+    """A finished (aborted) result whose meta carries *vin_confidence*; the meta block renders for it."""
+    from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
+    from comlab.schemas.ingestion import SessionMetadata
+
+    meta = SessionMetadata(session_id="6f1c8a3e-2b4d-4c1e-9f0a-1b2c3d4e5f60", vin_dna_string="WVWZZZ1JZ3W000001",
+                           resolved_horizon="HORIZON_MODERN", cylinder_count=4, vin_confidence=vin_confidence)
+    return LabPipelineAggregator().abort_incomplete(meta, "ERR-INPUT-001", "Gas readings are missing.")
+
+
+def test_app_names_out_of_era_and_stays_basic() -> None:
+    """NEW: a 2011 VIN shows the out-of-era warning, offers no decoded-DNA box and keeps the basic volts O2 field."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    at.text_input(key="vin_input").input("WVWZZZ1KZBW000001")
+    at.run()
+    assert not at.exception
+    assert OUT_OF_ERA_NOTICE in [str(w.value) for w in at.warning]
+    assert not [w for w in at.warning if "VIN decode unavailable" in str(w.value)]
+    assert not [c for c in at.checkbox if "Use this decoded DNA" in c.label]
+    assert [n.label for n in at.number_input if n.key == "obd_o2_up"] == ["Upstream O₂ (V)"]
+
+
+@pytest.mark.parametrize("confidence,shown", [("NONE", True), ("PARTIAL", True), ("HIGH", False)])
+def test_app_result_shows_basic_notice_unless_high(confidence: str, shown: bool) -> None:
+    """NEW: the result meta block shows the basic-mode notice for NONE and PARTIAL, not for HIGH."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.session_state["diagnose_result"] = _abort(confidence)
+    at.run()
+    assert not at.exception
+    notice = BASIC_MODE_RESULT_NOTICE.format(confidence=confidence)
+    assert (notice in [str(i.value) for i in at.info]) is shown
