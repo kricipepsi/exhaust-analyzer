@@ -369,3 +369,9 @@ def test_bmw_numeric_codes_match_tecdoc_extract():
         if (got := infer_cylinder(code, disp_l, "BMW").count) != expected
     ]
     assert len(mismatches) == 0, f"Mismatched BMW numeric codes: {', '.join(mismatches)}"
+
+
+def test_bmw_letter_prefixed_code_skips_numeric_rule():
+    # T-AUD-214 correction 1: only three leading digits take the third-digit rule.
+    hint = infer_cylinder("X24", 3.0, "BMW")
+    assert hint.source == "disp_fallback"

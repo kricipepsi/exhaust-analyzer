@@ -53,6 +53,8 @@ count from the code's third digit, not from displacement. Done is step 1 printin
   `(4, "I4")`, `(6, "I6")`, `(8, "V8")`; else → `_make_disp_hint_with_induction(disp, code, "BMW")`. Keep the
   `_induction(code, "BMW", <config>)` call and the source `"brand_rule"` as the branch has them today. Check `"12"`
   before the single digit (`5012A` is a V12).
+  The branch condition is `len(code) >= 3 and code[:3].isdigit()` (correction 1: three leading digits, as the Goal
+  says; a letter-prefixed code such as `X24` keeps the displacement fallback; test `test_bmw_letter_prefixed_code_skips_numeric_rule`).
 - **R2 Comments.** Replace the two comment lines of that branch with one comment that cites the measurement:
   `# BMW numeric type code: 3rd digit = cylinders, "12" in digits 3-4 = V12 (TecDoc 1Q2019 extract: 54 of 54; T-AUD-214)`.
   In the `_infer_bmw` docstring, replace the sentence `For numeric codes (leading digit), use simple tens-digit rule

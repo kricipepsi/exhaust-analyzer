@@ -40,3 +40,8 @@ T-AUD-214: BMW numeric codes take cylinders from the 3rd digit; extract 54/54 (w
 cold read 2026-12-08: skipped, plan-gated (Plan NONE, no contradiction grep hit).
 
 ### Correction history ###
+- 2026-12-08 correction 1 (Cowork inline, after Codex gpt-6.2-sol review APPROVE WITH CORRECTIONS,
+  `C:/4DApp/recheck/codex/T-AUD-214_review.md`): Medium upheld — the branch checked only characters 2-3, so `X24`
+  took the third-digit rule; condition now `code[:3].isdigit()`, test added (fails on the old condition: `1 failed,
+  51 passed`). Low not upheld — P4's population includes non-empty `displacement_cc`. After: 52 passed; VINLab 411
+  passed, 8 skipped; ruff clean. No second review of the delta: one condition tightened, its pre-state failure shown.

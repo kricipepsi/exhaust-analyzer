@@ -129,7 +129,7 @@ def _infer_bmw(code: str, disp: float) -> CylinderHint:
         return _make_disp_hint_with_induction(disp, code, "BMW")
 
     # BMW numeric type code: 3rd digit = cylinders, "12" in digits 3-4 = V12 (TecDoc 1Q2019 extract: 54 of 54; T-AUD-214)
-    if len(code) >= 3 and code[1].isdigit() and code[2].isdigit():
+    if len(code) >= 3 and code[:3].isdigit():
         if code[2:4] == "12":
             return CylinderHint(12, "V12", _induction(code, "BMW", "V12"), "brand_rule")
         if code[2] == "4":
