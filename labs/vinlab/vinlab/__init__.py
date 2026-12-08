@@ -1,7 +1,7 @@
 """VINLab — VIN decoder module.
 
 Decodes a 17-character VIN into a structured VinDNA dataclass.
-Petrol passenger vehicles, model years 1990-2020 only.
+Petrol passenger vehicles, model years 1990-2010 only (other years: YearOutOfScopeError).
 
 Runtime: zero MySQL, zero network. All data baked into vinlab/data/ at build time.
 
@@ -10,6 +10,7 @@ Public API:
     VinDNA              — the output dataclass
     VINDecodeError      — raised for out-of-scope or malformed VINs
     ChassisNumberError  — raised for wrong-length inputs (subclass of VINDecodeError)
+    YearOutOfScopeError — raised for a model year outside 1990-2010 (subclass of VINDecodeError)
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from vinlab.decoder import ChassisNumberError, RobustVINDecoder, VINDecodeError
+from vinlab.decoder import ChassisNumberError, RobustVINDecoder, VINDecodeError, YearOutOfScopeError
 from vinlab.models import VinDNA
 
 _DEFAULT_DATA_DIR = Path(__file__).parent / "data"
@@ -36,4 +37,4 @@ def decode(vin: str, *, data_dir: Path | None = None) -> VinDNA:
     return _get_decoder(data_dir).decode_vin_payload(vin)
 
 
-__all__ = ["ChassisNumberError", "decode", "VinDNA", "VINDecodeError"]
+__all__ = ["ChassisNumberError", "decode", "VinDNA", "VINDecodeError", "YearOutOfScopeError"]

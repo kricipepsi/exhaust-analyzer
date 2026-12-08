@@ -108,6 +108,10 @@ ADV_WARMUP_MIN = 0
 ADV_WARMUP_MAX = 255
 ADV_MILES_MIN = 0
 ADV_MILES_MAX = 65535
+# T-AUD-258: the form takes Mode $01 PID $31 in km (its SAE J1979 unit); the payload converts it to the internal miles.
+ADV_KM_SINCE_CLEAR_MIN = 0
+ADV_KM_SINCE_CLEAR_MAX = 65535
+KM_PER_MILE = 1.609344
 
 @dataclass
 class FieldHelp:
@@ -127,10 +131,61 @@ class FieldHelp:
                 range_str += f" {self.unit}"
             return f"{self.explanation}\nRange: {range_str}"
 
+# The seven non-continuous petrol monitors of Mode $01 PID $01 (SAE J1979);
+# misfire, fuel system and components are left out because on a spark-ignition engine they always read complete.
+READINESS_MONITORS: tuple[tuple[str, str], ...] = (
+    ("readiness_catalyst", "Catalyst"),
+    ("readiness_heated_catalyst", "Heated catalyst"),
+    ("readiness_evap", "EVAP system"),
+    ("readiness_secondary_air", "Secondary air"),
+    ("readiness_o2_sensor", "O2 sensor"),
+    ("readiness_o2_heater", "O2 sensor heater"),
+    ("readiness_egr", "EGR system"),
+)
+READINESS_STATES: tuple[str, ...] = ("—", "Not supported", "Complete", "Not complete")
+
+# R1/R2 (T-AUD-260): Mode $01 PID $13 O2 sensor presence checkboxes in basic mode (SAE J1979).
+PID13_SENSOR_KEYS: tuple[tuple[str, str], ...] = (
+    ("pid13_b1s1", "B1S1"),
+    ("pid13_b1s2", "B1S2"),
+    ("pid13_b2s1", "B2S1"),
+    ("pid13_b2s2", "B2S2"),
+)
+
+
+def derive_pid13_o2_gates(widgets: dict[str, Any]) -> tuple[int, bool]:
+    """Derive (number_of_banks, downstream_o2_present) from the four PID $13 checkboxes."""
+    b1s1, b1s2, b2s1, b2s2 = (bool(widgets.get(key)) for key, _ in PID13_SENSOR_KEYS)
+    if not (b1s1 or b1s2 or b2s1 or b2s2):
+        return (1, False)
+    banks = 2 if (b2s1 or b2s2) else 1
+    downstream = bool(b1s2 or b2s2)
+    return (banks, downstream)
+
+
+def derive_readiness_supported_complete(widgets: dict[str, Any]) -> bool | None:
+    """Derive C9 readiness_supported_complete_bool from the seven PID $01 monitor selects."""
+    states = [widgets.get(key, "—") or "—" for key, _ in READINESS_MONITORS]
+    if any(s == "Not complete" for s in states):
+        return False
+    if "—" in states or "Complete" not in states:
+        return None
+    return True
+
+
+# T-AUD-261 (RULING_T-AUD-256, SAE J1979 Service $04): a clear erases the evidence this form asks for.
+CLEAR_DTC_WARNING = (
+    "Read everything before you clear codes: a Mode $04 clear erases the readiness bits, the DTCs, the freeze frame, "
+    "the $05 and $06 test results and the distance and time counters (PIDs $21, $30, $31, $4D, $4E)."
+)
+
 FIELD_HELP: dict[str, FieldHelp] = {
     # Sidebar control fields
     "vin": FieldHelp(
-        explanation="Technician-entered 17-character VIN used to decode vehicle engine, equipment, and calibration priors.",
+        explanation=(
+            "Technician-entered 17-character VIN used to decode vehicle engine, equipment, and calibration priors. "
+            "A scan tool can also read it from the ECU: Mode $09 InfoType $02 (ignition on, engine off)."
+        ),
         min_val=17,
         max_val=17,
         unit="characters"
@@ -655,9 +710,9 @@ FIELD_HELP: dict[str, FieldHelp] = {
         max_val=ADV_MAF_DELTA_MAX,
         unit="%"
     ),
-    "readiness_supported_complete_bool": FieldHelp(
-        explanation="Indicates if all non-continuous emission monitors report complete.",
-        options=["—", "True", "False"]
+    "readiness_monitor": FieldHelp(
+        explanation="Mode $01 PID $01 readiness of one non-continuous monitor: not supported by this car, complete, or not complete. Leave — when not read.",
+        options=list(READINESS_STATES),
     ),
     "stored_dtc_count": FieldHelp(
         explanation="Count of stored diagnostic trouble codes in ECU memory.",
@@ -689,11 +744,14 @@ FIELD_HELP: dict[str, FieldHelp] = {
         max_val=ADV_WARMUP_MAX,
         unit="cycles"
     ),
-    "miles_since_clear": FieldHelp(
-        explanation="Vehicle distance traveled since DTC memory was cleared.",
-        min_val=ADV_MILES_MIN,
-        max_val=ADV_MILES_MAX,
-        unit="miles"
+    "km_since_clear": FieldHelp(
+        explanation=(
+            "Distance driven since the DTC memory was cleared: Mode $01 PID $31, in km as SAE J1979 reports it. "
+            "If your scan tool shows miles, multiply by 1.609344 and round to whole km."
+        ),
+        min_val=ADV_KM_SINCE_CLEAR_MIN,
+        max_val=ADV_KM_SINCE_CLEAR_MAX,
+        unit="km"
     ),
 
     # Non-widget internal logic control flags accessed from widgets dictionary
@@ -734,6 +792,13 @@ FIELD_HELP: dict[str, FieldHelp] = {
     "vin_confidence": FieldHelp(
         explanation="Decoding confidence tier of the supplied VIN.",
         options=["HIGH", "PARTIAL", "NONE"]
+    ),
+    "pid13_o2_present": FieldHelp(
+        explanation=(
+            "PID $13: bits 0-3 bank 1 sensors 1-4, bits 4-7 bank 2; "
+            "sensor 1 is before the catalyst, sensor 2 after it."
+        ),
+        options=["Checked", "Unchecked"],
     ),
 }
 
@@ -1012,20 +1077,28 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
         raw_inputs["triage"] = triage
 
     # 3. Overrides
-    overrides = {}
-    if widgets.get("dna_module") and widgets.get("use_decoded_dna") and widgets.get("vin_confidence") == "HIGH":
+    overrides: dict[str, Any] = {}
+    is_high_decode = bool(
+        widgets.get("dna_module")
+        and widgets.get("use_decoded_dna")
+        and widgets.get("vin_confidence") == "HIGH"
+    )
+    if is_high_decode:
         o2_override = widgets.get("override_upstream_o2_type")
         if o2_override == "Narrowband 0-1V (OEM)":
             overrides["upstream_o2_type"] = "NARROWBAND"
         elif o2_override == "Wideband NB-Sim (Aftermarket)":
             overrides["upstream_o2_type"] = "WIDEBAND_NB_SIM"
-            
+
         if widgets.get("override_de_cat"):
             overrides["de_cat"] = True
-            
-    elif widgets.get("active_upstream_o2_type") == "NARROWBAND":
-        # Basic mode (FieldMap §1.6): the labs read the O2 type the form was gated with, not a fresh decode.
-        overrides["upstream_o2_type"] = "NARROWBAND"
+
+    else:
+        if widgets.get("active_upstream_o2_type") == "NARROWBAND":
+            # Basic mode (FieldMap §1.6): the labs read the O2 type the form was gated with, not a fresh decode.
+            overrides["upstream_o2_type"] = "NARROWBAND"
+        if any(bool(widgets.get(key)) for key, _ in PID13_SENSOR_KEYS):
+            overrides["number_of_banks"] = int(widgets.get("active_number_of_banks") or 1)
     if overrides:
         raw_inputs["overrides"] = overrides
 
@@ -1157,19 +1230,25 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             "permanent_dtc_count",
             "mode06_min_margin_pct",
             "warmup_cycles_since_clear",
-            "miles_since_clear",
         ):
             val = widgets.get(field)
             if val is not None and str(val).strip() != "":
                 obd[field] = float(val)
+        # T-AUD-258: PID $31 comes in km; the labs keep the internal key in miles (C9 reset age >= 200 miles).
+        km = widgets.get("km_since_clear")
+        if km is not None and str(km).strip() != "":
+            obd["miles_since_clear"] = float(round(float(km) / KM_PER_MILE))
                 
         # Advanced booleans (selectbox maps to boolean/None)
-        for field in ("bidirectional_fuel_response_ok_bool", "readiness_supported_complete_bool"):
+        for field in ("bidirectional_fuel_response_ok_bool",):
             val_bool = widgets.get(field)
             if val_bool == "True":
                 obd[field] = True
             elif val_bool == "False":
                 obd[field] = False
+        readiness = derive_readiness_supported_complete(widgets)
+        if readiness is not None:
+            obd["readiness_supported_complete_bool"] = readiness
                 
     # Sent only when a live OBD value is typed: the bank count and the None bank-2 placeholders do not count.
     if any(value is not None for key, value in obd.items() if key != "number_of_banks"):
@@ -1345,3 +1424,22 @@ def routing_notices(directive: Any) -> list[str]:
 def horizon_meaning(horizon: str) -> str:
     """Return the era sentence for a resolved_horizon (PRD 5.7)."""
     return HORIZON_MEANING[horizon]
+
+
+# T-AUD-257 (operator ruling 2026-12-08): full mode needs a HIGH decode, which only a 1990-2010 car in the VIN + DNA
+# database can give; a PARTIAL or NONE decode and every car outside 1990-2010 run in basic mode.
+OUT_OF_ERA_NOTICE = (
+    "Model year outside 1990-2010: no engine data for this car. Basic mode: "
+    "basic diagnosis from the gas readings and generic OBD data only."
+)
+BASIC_MODE_RESULT_NOTICE = (
+    "Basic mode (VIN decode confidence {confidence}): engine data is incomplete or absent, "
+    "so this is a basic diagnosis that rests mainly on the gas readings and generic OBD data."
+)
+
+
+def basic_mode_notice(vin_confidence: str) -> str | None:
+    """Return the result notice for a basic-mode run, or None for a full-mode (HIGH decode) run."""
+    if vin_confidence == "HIGH":
+        return None
+    return BASIC_MODE_RESULT_NOTICE.format(confidence=vin_confidence)

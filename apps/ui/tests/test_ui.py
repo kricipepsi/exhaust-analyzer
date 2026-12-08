@@ -247,13 +247,13 @@ def test_advanced_fields_mapping():
         "downstream_o2_v": 0.65,
         "propane_trim_shift_pct": 1.2,
         # Health confirm C9
-        "readiness_supported_complete_bool": "False",
+        "readiness_catalyst": "Not complete",
         "stored_dtc_count": 2,
         "pending_dtc_count": 1,
         "permanent_dtc_count": 0,
         "mode06_min_margin_pct": 18.5,
         "warmup_cycles_since_clear": 40,
-        "miles_since_clear": 320,
+        "km_since_clear": 515,  # T-AUD-258: 515 km = 320 miles
     }
 
     payload = build_diagnose_payload(widgets)
@@ -393,7 +393,7 @@ def test_field_help_numeric_bounds():
         ADV_MAF_GPS_MIN, ADV_MAF_GPS_MAX, ADV_PRESSURE_MIN, ADV_PRESSURE_MAX,
         ADV_LAMBDA_WOT_MIN, ADV_LAMBDA_WOT_MAX, ADV_CO2_MIN, ADV_CO2_MAX,
         ADV_O2_ELEV_MIN, ADV_O2_ELEV_MAX, ADV_DTC_COUNT_MIN, ADV_DTC_COUNT_MAX,
-        ADV_WARMUP_MIN, ADV_WARMUP_MAX, ADV_MILES_MIN, ADV_MILES_MAX
+        ADV_WARMUP_MIN, ADV_WARMUP_MAX, ADV_KM_SINCE_CLEAR_MIN, ADV_KM_SINCE_CLEAR_MAX
     )
 
     # Gas low
@@ -547,8 +547,8 @@ def test_field_help_numeric_bounds():
     assert FIELD_HELP["mode06_min_margin_pct"].max_val == 100.0
     assert FIELD_HELP["warmup_cycles_since_clear"].min_val == ADV_WARMUP_MIN
     assert FIELD_HELP["warmup_cycles_since_clear"].max_val == ADV_WARMUP_MAX
-    assert FIELD_HELP["miles_since_clear"].min_val == ADV_MILES_MIN
-    assert FIELD_HELP["miles_since_clear"].max_val == ADV_MILES_MAX
+    assert FIELD_HELP["km_since_clear"].min_val == ADV_KM_SINCE_CLEAR_MIN
+    assert FIELD_HELP["km_since_clear"].max_val == ADV_KM_SINCE_CLEAR_MAX
 
 
 def test_field_help_tooltip_format():

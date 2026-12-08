@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-214` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | vinlab bmw numeric code cylinders |
+| `T-AUD-260` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | basic mode pid13 o2 locations |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-214` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For a BMW numeric-first engine code (three leading digits, for example `206S4`), `infer_cylinder` takes the cylinder count from the code's third digit, not from displacement.
-  `repo\apps\wired\audit_tasks/T-AUD-214_vinlab_bmw_numeric_code_cylinders(2).md`
+**`T-AUD-260` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — In basic mode (no HIGH VIN decode), the technician can tick which O2 sensors the car reports in Mode $01 PID $13 (bank 1/2, sensor 1/2).
+  `repo\apps\wired\audit_tasks/T-AUD-260_basic_mode_pid13_o2_locations(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-214
+- **3/5** — 1: T-AUD-260

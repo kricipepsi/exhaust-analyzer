@@ -6,8 +6,12 @@ from pathlib import Path
 import streamlit as st
 
 from wired.composition import decode_vehicle, diagnose
+from wired.composition import YearOutOfScopeError
 from ui_payload import (
     abort_banner,
+    CLEAR_DTC_WARNING,
+    basic_mode_notice,
+    OUT_OF_ERA_NOTICE,
     build_diagnose_payload,
     distinct_family_siblings,
     horizon_meaning,
@@ -17,6 +21,10 @@ from ui_payload import (
     validate_widgets,
     TIER1_UI_TO_INTERNAL,
     FIELD_HELP,
+    READINESS_MONITORS,
+    READINESS_STATES,
+    PID13_SENSOR_KEYS,
+    derive_pid13_o2_gates,
     GAS_CO_MIN, GAS_CO_MAX, GAS_CO2_MIN, GAS_CO2_MAX, GAS_HC_MIN, GAS_HC_MAX,
     GAS_O2_MIN, GAS_O2_MAX, GAS_NOX_MIN, GAS_NOX_MAX, GAS_LAMBDA_MIN, GAS_LAMBDA_MAX,
     OBD_RPM_MIN, OBD_RPM_MAX, OBD_ECT_MIN, OBD_ECT_MAX, OBD_LOAD_MIN, OBD_LOAD_MAX,
@@ -38,7 +46,7 @@ from ui_payload import (
     ADV_MAF_GPS_MIN, ADV_MAF_GPS_MAX, ADV_PRESSURE_MIN, ADV_PRESSURE_MAX,
     ADV_LAMBDA_WOT_MIN, ADV_LAMBDA_WOT_MAX, ADV_CO2_MIN, ADV_CO2_MAX,
     ADV_O2_ELEV_MIN, ADV_O2_ELEV_MAX, ADV_DTC_COUNT_MIN, ADV_DTC_COUNT_MAX,
-    ADV_WARMUP_MIN, ADV_WARMUP_MAX, ADV_MILES_MIN, ADV_MILES_MAX
+    ADV_WARMUP_MIN, ADV_WARMUP_MAX, ADV_KM_SINCE_CLEAR_MIN, ADV_KM_SINCE_CLEAR_MAX
 )
 
 # Page configuration
@@ -125,13 +133,13 @@ adv_co2_idle_pct = None
 adv_tailpipe_o2_elevation_pct = None
 adv_downstream_o2_v = None
 adv_propane_trim_shift_pct = None
-adv_readiness_supported_complete_bool = "—"
+adv_readiness: dict[str, str] = {}
 adv_stored_dtc_count = None
 adv_pending_dtc_count = None
 adv_permanent_dtc_count = None
 adv_mode06_min_margin_pct = None
 adv_warmup_cycles_since_clear = None
-adv_miles_since_clear = None
+adv_km_since_clear = None
 
 # Load Mode $06 dictionary for live component lookup
 MODE06_DICT = {}
@@ -338,11 +346,30 @@ with st.sidebar:
                         # FieldMap §1.2: only a HIGH decode gates fields; PARTIAL or NONE is basic mode.
                         st.info(f"Decode confidence {dna.confidence.value} — basic input mode.")
                         use_decoded_dna = False
+                except YearOutOfScopeError:
+                    # T-AUD-257: outside 1990-2010 is basic mode, not a failed decode.
+                    st.warning(OUT_OF_ERA_NOTICE)
+                    use_decoded_dna = False
                 except Exception:
                     st.warning("VIN decode unavailable — using basic input mode.")
                     use_decoded_dna = False
             elif vin_input:
                 st.warning("VIN must be exactly 17 characters.")
+
+    # R1 (T-AUD-260): Mode $01 PID $13 O2 sensor checkboxes render only in basic mode before gate determination.
+    pid13_values: dict[str, bool] = {key: False for key, _ in PID13_SENSOR_KEYS}
+    if not (dna_module and use_decoded_dna and dna):
+        st.caption("O2 sensors present (Mode $01 PID $13)")
+        pid13_tip = FIELD_HELP["pid13_o2_present"].get_tooltip()
+        p1_col, p2_col = st.columns(2)
+        for idx, (pid13_key, pid13_label) in enumerate(PID13_SENSOR_KEYS):
+            with (p1_col if idx % 2 == 0 else p2_col):
+                pid13_values[pid13_key] = st.checkbox(
+                    pid13_label,
+                    value=False,
+                    key=pid13_key,
+                    help=pid13_tip,
+                )
 
     # FALLBACK ATTR & GATES DETERMINATION
     if dna_module and use_decoded_dna and dna:
@@ -357,12 +384,11 @@ with st.sidebar:
         active_has_catalyst = dna.emissions.has_catalyst
         vin_confidence = dna.confidence.value
     else:
-        # Basic mode defaults per FieldMap §1.6
-        active_number_of_banks = 1
+        # Basic mode defaults per FieldMap §1.6 + PID $13 O2 sensor ticks (T-AUD-260)
+        active_number_of_banks, active_downstream_o2_present = derive_pid13_o2_gates(pid13_values)
         active_has_maf_sensor = False
         active_has_map_sensor = False
         active_upstream_o2_type = "NARROWBAND"
-        active_downstream_o2_present = False
         active_egr_equipped = False
         active_cylinder_count = 4
         active_induction_type = "NATURALLY_ASPIRATED"
@@ -546,6 +572,7 @@ with col_main:
     if dtc_module:
         with st.expander("📝 DTCLab (DTC)", expanded=True):
             st.caption("MIL indicators and scanner-reported diagnostic trouble codes.")
+            st.caption(CLEAR_DTC_WARNING)
             dc1, dc2 = st.columns(2)
             with dc1:
                 active_mil = st.checkbox("MIL illuminated (solid)", value=False, help=FIELD_HELP["dtc_active_mil"].get_tooltip())
@@ -727,9 +754,16 @@ with col_main:
             st.markdown("#### Health confirm — C9")
             ac9_1, ac9_2, ac9_3 = st.columns(3)
             with ac9_1:
-                adv_readiness_supported_complete_bool = st.selectbox("readiness_supported_complete_bool", options=["—", "True", "False"], index=0, key="adv_readiness_supported_complete_bool", help=FIELD_HELP["readiness_supported_complete_bool"].get_tooltip())
+                for rkey, rlabel in READINESS_MONITORS:
+                    adv_readiness[rkey] = st.selectbox(
+                        f"{rlabel} readiness (PID $01)",
+                        options=list(READINESS_STATES),
+                        index=0,
+                        key=f"adv_{rkey}",
+                        help=FIELD_HELP["readiness_monitor"].get_tooltip(),
+                    )
                 adv_permanent_dtc_count = st.number_input("permanent_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_permanent_dtc_count", help=FIELD_HELP["permanent_dtc_count"].get_tooltip())
-                adv_miles_since_clear = st.number_input("miles_since_clear", min_value=ADV_MILES_MIN, max_value=ADV_MILES_MAX, value=None, step=1, key="adv_miles_since_clear", help=FIELD_HELP["miles_since_clear"].get_tooltip())
+                adv_km_since_clear = st.number_input("km_since_clear (PID $31)", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key="adv_km_since_clear", help=FIELD_HELP["km_since_clear"].get_tooltip())
             with ac9_2:
                 adv_stored_dtc_count = st.number_input("stored_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_stored_dtc_count", help=FIELD_HELP["stored_dtc_count"].get_tooltip())
                 adv_mode06_min_margin_pct = st.number_input("mode06_min_margin_pct (%)", min_value=-100.0, max_value=100.0, value=None, key="adv_mode06_min_margin_pct", help=FIELD_HELP["mode06_min_margin_pct"].get_tooltip())
@@ -758,6 +792,7 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "active_egr_equipped": active_egr_equipped,
         "active_cylinder_count": active_cylinder_count,
         "active_induction_type": active_induction_type,
+        **pid13_values,
         
         "triage_tier_1": triage_tier_1,
         "triage_tier_2": triage_tier_2,
@@ -859,13 +894,13 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "tailpipe_o2_elevation_pct": adv_tailpipe_o2_elevation_pct,
         "downstream_o2_v": adv_downstream_o2_v,
         "propane_trim_shift_pct": adv_propane_trim_shift_pct,
-        "readiness_supported_complete_bool": adv_readiness_supported_complete_bool,
+        **adv_readiness,
         "stored_dtc_count": adv_stored_dtc_count,
         "pending_dtc_count": adv_pending_dtc_count,
         "permanent_dtc_count": adv_permanent_dtc_count,
         "mode06_min_margin_pct": adv_mode06_min_margin_pct,
         "warmup_cycles_since_clear": adv_warmup_cycles_since_clear,
-        "miles_since_clear": adv_miles_since_clear,
+        "km_since_clear": adv_km_since_clear,
     }
 
     issues = validate_widgets(widgets)
@@ -911,6 +946,9 @@ with col_verdict:
         st.caption(f"Session ID: `{res.session_id}`")
         st.caption(f"Degradation Mode: **{meta.degradation_mode}**")
         st.caption(f"VIN Decode Confidence: **{meta.vin_confidence}**")
+        basic_notice = basic_mode_notice(meta.vin_confidence)
+        if basic_notice:
+            st.info(basic_notice)
         st.caption(f"Horizon: **{meta.resolved_horizon}** — {horizon_meaning(meta.resolved_horizon)}")
 
         # Confidence Rating display: band label + score format per contract §3
