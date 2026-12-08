@@ -127,10 +127,19 @@ class FieldHelp:
                 range_str += f" {self.unit}"
             return f"{self.explanation}\nRange: {range_str}"
 
+# T-AUD-261 (RULING_T-AUD-256, SAE J1979 Service $04): a clear erases the evidence this form asks for.
+CLEAR_DTC_WARNING = (
+    "Read everything before you clear codes: a Mode $04 clear erases the readiness bits, the DTCs, the freeze frame, "
+    "the $05 and $06 test results and the distance and time counters (PIDs $21, $30, $31, $4D, $4E)."
+)
+
 FIELD_HELP: dict[str, FieldHelp] = {
     # Sidebar control fields
     "vin": FieldHelp(
-        explanation="Technician-entered 17-character VIN used to decode vehicle engine, equipment, and calibration priors.",
+        explanation=(
+            "Technician-entered 17-character VIN used to decode vehicle engine, equipment, and calibration priors. "
+            "A scan tool can also read it from the ECU: Mode $09 InfoType $02 (ignition on, engine off)."
+        ),
         min_val=17,
         max_val=17,
         unit="characters"

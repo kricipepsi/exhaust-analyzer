@@ -9,6 +9,7 @@ from wired.composition import decode_vehicle, diagnose
 from wired.composition import YearOutOfScopeError
 from ui_payload import (
     abort_banner,
+    CLEAR_DTC_WARNING,
     basic_mode_notice,
     OUT_OF_ERA_NOTICE,
     build_diagnose_payload,
@@ -553,6 +554,7 @@ with col_main:
     if dtc_module:
         with st.expander("📝 DTCLab (DTC)", expanded=True):
             st.caption("MIL indicators and scanner-reported diagnostic trouble codes.")
+            st.caption(CLEAR_DTC_WARNING)
             dc1, dc2 = st.columns(2)
             with dc1:
                 active_mil = st.checkbox("MIL illuminated (solid)", value=False, help=FIELD_HELP["dtc_active_mil"].get_tooltip())
