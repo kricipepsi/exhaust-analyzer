@@ -156,3 +156,23 @@ def test_apptest_seven_readiness_selects() -> None:
     found = [s for s in at.selectbox if s.key in expected_keys]
     assert [s.key for s in found] == expected_keys
     assert all(s.value == "—" for s in found)
+
+
+def test_app_forwards_a_selection_to_the_payload(monkeypatch: pytest.MonkeyPatch) -> None:
+    """NEW (correction 1): a select set to Not complete reaches the payload the app builds as the derived False.
+
+    validate_widgets is stubbed so the run reaches build_diagnose_payload with an otherwise blank form.
+    """
+    import ui_payload
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr(ui_payload, "validate_widgets", lambda widgets: [])
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    at.selectbox(key="adv_readiness_catalyst").select("Not complete")
+    next(b for b in at.button if b.label == "🔬 Run Diagnostic Seam").click()
+    at.run()
+    assert not at.exception
+    obd = at.session_state["raw_payload"]["obd"]
+    assert obd["readiness_supported_complete_bool"] is False
+    assert not {k for k, _ in READINESS_MONITORS} & set(obd)
