@@ -1125,7 +1125,7 @@ W1124,C0817,wiki/11_sources_appendices.md,94,stoichiometric AFR,14.71 : 1,mass r
 W1125,C0818,wiki/11_sources_appendices.md,98,dual-idle catalyst test high speed,2500,rpm,dual-idle catalyst test,DIAGNOSTIC_THRESHOLD,W0011,
 W1126,C0819,wiki/11_sources_appendices.md,99,triangle sum CO+CO2+O2,≈ 14–16,% vol,"clean petrol burn, any mixture",RULE_OF_THUMB,W0280,
 W1127,C0820,wiki/11_sources_appendices.md,101,,,,,NON_DOMAIN,,
-W1128,C0821,wiki/11_sources_appendices.md,102,catalyst light-off temperature,~400,°C,catalyst surface,PHYSICAL_CONSTANT,,TWC light-off (50 % conversion) is usually quoted at about 250–300 °C; ~400 °C is high
+W1128,C0821,wiki/11_sources_appendices.md,102,catalyst optimum operating temperature,~400,°C,catalyst surface,PHYSICAL_CONSTANT,,quantity corrected at T-GASA-25: the line gives light-off as 250-300 °C and ~400 °C as the optimum
 W1129,C0822,wiki/11_sources_appendices.md,104,Brettschneider HC factor (modified),12,-,Modified Brettschneider,PHYSICAL_CONSTANT,W0105,
 W1130,C0822,wiki/11_sources_appendices.md,104,Brettschneider HC factor (standard),6,-,standard Brettschneider,PHYSICAL_CONSTANT,W0104,
 W1131,C0823,wiki/11_sources_appendices.md,112,STRESS_IDLE rpm band,3500–4500,rpm,"clinical diagnostic point, VIN-dependent",INTERNAL_PARAMETER,W0120,
