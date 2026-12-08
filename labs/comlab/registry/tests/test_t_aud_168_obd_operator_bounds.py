@@ -18,10 +18,10 @@ def _obs(val):
 
 @pytest.mark.parametrize(("operator", "reading", "expected"), [
     ("lt", 49.9, True), ("lt", 50.0, False),
-    ("le", 50.0, True), ("le", 50.1, False),
+    ("le", 50.0, True), ("le", 50.1, False), ("le", 49.9, True),
     ("gt", 50.1, True), ("gt", 50.0, False),
-    ("ge", 50.0, True), ("ge", 49.9, False),
-    ("eq", 50.0, True), ("eq", 50.1, False),
+    ("ge", 50.0, True), ("ge", 49.9, False), ("ge", 50.1, True),
+    ("eq", 50.0, True), ("eq", 50.1, False), ("eq", 49.9, False),
 ])
 def test_scalar_operator_boundary(operator, reading, expected):
     assert _check_obd_evidence(_ev(operator, value=50.0), _obs(reading)) is expected
