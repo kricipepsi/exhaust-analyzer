@@ -820,6 +820,8 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
 
     # Readiness supported and complete must be True, DTCs must be 0, margin >= 10.0,
     # warmup >= 5, miles >= 200.0, and trims must be healthy and stable.
+    # The 5 / 200 counters are a heuristic (RULING_T-AUD-263): CARB uses them, OR-joined, for heavy-duty trucks only;
+    # no light-duty rule sets them. AND is kept because it errs toward abstain.
     stft_idle = obs.obd_pids.get("stft_idle_pct")
     ltft_idle = obs.obd_pids.get("ltft_idle_pct")
     stft_2500 = obs.obd_pids.get("stft_2500_pct")

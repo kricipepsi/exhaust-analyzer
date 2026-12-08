@@ -97,24 +97,24 @@ C9_PRODUCER_THRESHOLDS = [
     },
     {
         "signal": "OBD warm-up cycles since DTCs cleared",
-        "maneuver": "Read Mode $01 PID 0x30 / 0x4D",
+        "maneuver": "Read Mode $01 PID 0x30",
         "threshold": "Warm-up cycles since clear >= 5",
         "verdict": "SYSTEM_HEALTH_CONFIRMED gate",
         "producer_state": "OBDLab HealthConfirmationState",
         "evidence_fields": "warmup_cycles_since_clear",
         "cite": "value9.md §1; EPA/CARB",
-        "grounding": "standardized (EPA/CARB)",
+        "grounding": "heuristic (values from CARB Clean Truck Check, heavy-duty, OR-joined; no light-duty rule; RULING_T-AUD-263)",
         "feasibility_tier": "Tier A: generic OBD-II live data"
     },
     {
         "signal": "OBD distance traveled since DTCs cleared",
-        "maneuver": "Read Mode $01 PID 0x31 / 0x4E",
+        "maneuver": "Read Mode $01 PID 0x31",
         "threshold": "Distance since clear >= 200 miles",
         "verdict": "SYSTEM_HEALTH_CONFIRMED gate",
         "producer_state": "OBDLab HealthConfirmationState",
         "evidence_fields": "miles_since_clear",
         "cite": "value9.md §1; CARB",
-        "grounding": "standardized (CARB)",
+        "grounding": "heuristic (values from CARB Clean Truck Check, heavy-duty, OR-joined; no light-duty rule; RULING_T-AUD-263)",
         "feasibility_tier": "Tier A: generic OBD-II live data"
     },
     {
