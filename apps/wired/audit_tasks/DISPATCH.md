@@ -16,15 +16,79 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-266` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | c9 counters unsupported |
+| `T-AUD-268` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt gaslab thresholds 268 |
+| `T-AUD-269` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab thresholds 269 |
+| `T-AUD-270` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab thresholds 270 |
+| `T-AUD-271` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab typical 271 |
+| `T-AUD-272` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab typical 272 |
+| `T-AUD-273` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab typical 273 |
+| `T-AUD-274` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab typical 274 |
+| `T-AUD-275` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab rules 275 |
+| `T-AUD-276` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab rules 276 |
+| `T-AUD-277` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt comlab analyser 277 |
+| `T-AUD-278` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt obdlab thresholds 278 |
+| `T-AUD-279` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt obdlab constants 279 |
+| `T-AUD-280` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt obdlab bounds 280 |
+| `T-AUD-281` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt dtclab thresholds 281 |
+| `T-AUD-282` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt wired bounds 282 |
+| `T-AUD-283` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt wired bounds 283 |
+| `T-AUD-284` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | codeprompt ui bounds 284 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-266` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A technician whose car does not report Mode $01 PIDs $30 and $31 can say so with one checkbox.
-  `repo\apps\wired\audit_tasks/T-AUD-266_c9_counters_unsupported(3).md`
+**`T-AUD-268` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-268.md` is a complete research prompt for the 15 open code-literal claims of slice T-AUD-268 (GK0059-GK0184; subject: GASLab code thr
+  `repo\apps\wired\audit_tasks/T-AUD-268_codeprompt_gaslab_thresholds_268(2).md`
+
+**`T-AUD-269` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-269.md` is a complete research prompt for the 18 open code-literal claims of slice T-AUD-269 (CK0002-CK0027; subject: COMLab code thr
+  `repo\apps\wired\audit_tasks/T-AUD-269_codeprompt_comlab_thresholds_269(2).md`
+
+**`T-AUD-270` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-270.md` is a complete research prompt for the 17 open code-literal claims of slice T-AUD-270 (CK0028-CK0592; subject: COMLab code thr
+  `repo\apps\wired\audit_tasks/T-AUD-270_codeprompt_comlab_thresholds_270(2).md`
+
+**`T-AUD-271` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-271.md` is a complete research prompt for the 21 open code-literal claims of slice T-AUD-271 (CK0039-CK1490; subject: typical gas val
+  `repo\apps\wired\audit_tasks/T-AUD-271_codeprompt_comlab_typical_271(2).md`
+
+**`T-AUD-272` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-272.md` is a complete research prompt for the 21 open code-literal claims of slice T-AUD-272 (CK1491-CK1511; subject: typical gas val
+  `repo\apps\wired\audit_tasks/T-AUD-272_codeprompt_comlab_typical_272(2).md`
+
+**`T-AUD-273` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-273.md` is a complete research prompt for the 21 open code-literal claims of slice T-AUD-273 (CK1512-CK1533; subject: typical gas val
+  `repo\apps\wired\audit_tasks/T-AUD-273_codeprompt_comlab_typical_273(2).md`
+
+**`T-AUD-274` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-274.md` is a complete research prompt for the 18 open code-literal claims of slice T-AUD-274 (CK1534-CK1551; subject: typical gas val
+  `repo\apps\wired\audit_tasks/T-AUD-274_codeprompt_comlab_typical_274(2).md`
+
+**`T-AUD-275` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-275.md` is a complete research prompt for the 16 open code-literal claims of slice T-AUD-275 (CK1418-CK1461; subject: rules of thumb
+  `repo\apps\wired\audit_tasks/T-AUD-275_codeprompt_comlab_rules_275(2).md`
+
+**`T-AUD-276` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-276.md` is a complete research prompt for the 15 open code-literal claims of slice T-AUD-276 (CK1462-CK1476; subject: rules of thumb
+  `repo\apps\wired\audit_tasks/T-AUD-276_codeprompt_comlab_rules_276(2).md`
+
+**`T-AUD-277` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-277.md` is a complete research prompt for the 10 open code-literal claims of slice T-AUD-277 (CK0024-CK1589; subject: COMLab analyser
+  `repo\apps\wired\audit_tasks/T-AUD-277_codeprompt_comlab_analyser_277(2).md`
+
+**`T-AUD-278` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-278.md` is a complete research prompt for the 19 open code-literal claims of slice T-AUD-278 (RK0001-RK0179; subject: OBDLab diagnost
+  `repo\apps\wired\audit_tasks/T-AUD-278_codeprompt_obdlab_thresholds_278(2).md`
+
+**`T-AUD-279` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-279.md` is a complete research prompt for the 13 open code-literal claims of slice T-AUD-279 (RK0003-RK0066; subject: OBDLab physical
+  `repo\apps\wired\audit_tasks/T-AUD-279_codeprompt_obdlab_constants_279(2).md`
+
+**`T-AUD-280` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-280.md` is a complete research prompt for the 25 open code-literal claims of slice T-AUD-280 (RK0015-RK0208; subject: OBDLab sensor a
+  `repo\apps\wired\audit_tasks/T-AUD-280_codeprompt_obdlab_bounds_280(2).md`
+
+**`T-AUD-281` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-281.md` is a complete research prompt for the 16 open code-literal claims of slice T-AUD-281 (RK0092-RK0217; subject: DTCLab freeze-f
+  `repo\apps\wired\audit_tasks/T-AUD-281_codeprompt_dtclab_thresholds_281(2).md`
+
+**`T-AUD-282` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-282.md` is a complete research prompt for the 22 open code-literal claims of slice T-AUD-282 (RK0228-RK0266; subject: input bounds of
+  `repo\apps\wired\audit_tasks/T-AUD-282_codeprompt_wired_bounds_282(2).md`
+
+**`T-AUD-283` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-283.md` is a complete research prompt for the 21 open code-literal claims of slice T-AUD-283 (RK0267-RK0290; subject: input bounds of
+  `repo\apps\wired\audit_tasks/T-AUD-283_codeprompt_wired_bounds_283(2).md`
+
+**`T-AUD-284` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-AUD-284.md` is a complete research prompt for the 25 open code-literal claims of slice T-AUD-284 (RK0359-RK0448; subject: UI input bounds
+  `repo\apps\wired\audit_tasks/T-AUD-284_codeprompt_ui_bounds_284(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-266
+- **2/5** — 17: T-AUD-268, T-AUD-269, T-AUD-270, T-AUD-271, T-AUD-272, T-AUD-273, T-AUD-274, T-AUD-275, T-AUD-276, T-AUD-277, T-AUD-278, T-AUD-279, T-AUD-280, T-AUD-281, T-AUD-282, T-AUD-283, T-AUD-284
