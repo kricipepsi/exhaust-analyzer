@@ -504,7 +504,7 @@ Reference values for a healthy stoichiometric engine at steady state. Used by Ga
 
 | Gas | Healthy value |
 |---|---|
-| CO | < 0.5 % |
+| CO | < 0.3 % |
 | HC | < 35 ppm |
 | O₂ | 0.0 – 0.5 % |
 | CO₂ | 14.5 – 16 % |

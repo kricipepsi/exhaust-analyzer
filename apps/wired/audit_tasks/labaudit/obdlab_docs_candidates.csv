@@ -367,7 +367,7 @@ C0365,docs/LLD_OBDLab.md,283,bfd6a9b2b5,,− |maf_idle   − W_theo_idle|   / W_
 C0366,docs/LLD_OBDLab.md,286,2bbf91254a,,Both guard against a zero denominator: the ratio helper returns `0.0`; the delta helper sets only the affected term to `0.0` and returns the other term (T-AUD-17). Emitted only under
 C0367,docs/LLD_OBDLab.md,292,01f587e0bc,NON_DOMAIN,## 12. Cold-Engine Payload Defaults (`core/sensor_signal_translator.py`)
 C0368,docs/LLD_OBDLab.md,298,7407b79193,,ve_pct                       = 0.0
-C0369,docs/LLD_OBDLab.md,302,1b9b254407,,normalized_obd_lambda        = 1.0
+C0369,docs/LLD_OBDLab.md,302,44efe776be,,normalized_obd_lambda        = None   # no made-up λ while frozen
 C0370,docs/LLD_OBDLab.md,303,9d99778ab7,,o2_failure_mode              = O2FailureMode.NO_FAULT
 C0371,docs/LLD_OBDLab.md,304,e8cf773cd8,,total_trim_correction_delta  = 0.0
 C0372,docs/LLD_OBDLab.md,305,a3531d4b83,,total_trim_correction_delta_b2 = None
@@ -863,7 +863,7 @@ C0861,docs/OBD_VOCABULARY.md,495,74136b8f43,,| `HISTORICAL_IDLE_FAULT` | `ff_eng
 C0862,docs/OBD_VOCABULARY.md,496,5e4e89b7f2,,| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 45.0` |
 C0863,docs/OBD_VOCABULARY.md,497,992350f7c4,,| `COLD_START_TRANSIT_FAULT` | `ff_coolant_temp < 60` °C |
 C0864,docs/OBD_VOCABULARY.md,501,40268a4080,NON_DOMAIN,## 15. Domain reference — Ideal stoichiometric values (from `Gas Lab Wiki DTC Code Matching`)
-C0865,docs/OBD_VOCABULARY.md,507,fb06ddf129,,| CO | < 0.5 % |
+C0865,docs/OBD_VOCABULARY.md,507,87ccbcb786,,| CO | < 0.3 % |
 C0866,docs/OBD_VOCABULARY.md,508,bc8cdfd698,,| HC | < 35 ppm |
 C0867,docs/OBD_VOCABULARY.md,509,18cc3bfa7c,,| O₂ | 0.0 – 0.5 % |
 C0868,docs/OBD_VOCABULARY.md,510,64098d2ae0,,| CO₂ | 14.5 – 16 % |

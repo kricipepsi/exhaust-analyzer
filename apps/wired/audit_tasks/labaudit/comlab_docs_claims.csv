@@ -1028,7 +1028,7 @@ CD1066,C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT load ce
 CD1067,C1605,docs/Vocabulary/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT rpm floor,> 2000,rpm,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0777,
 CD1068,C1605,docs/Vocabulary/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT load floor,> 70.0,%,HistoricalFaultContext,DIAGNOSTIC_THRESHOLD,CD0778,RESOLVED T-AUD-92 (was > 45.0)
 CD1069,C1606,docs/Vocabulary/OBD_VOCABULARY.md,497,ECT warm-up transition ceiling,< 60,°C,COLD_START_TRANSIT_FAULT,DIAGNOSTIC_THRESHOLD,TW0114,
-CD1070,C1608,docs/Vocabulary/OBD_VOCABULARY.md,507,CO healthy steady state,< 0.5,% vol,"steady state, stoichiometric",TYPICAL_RANGE,,
+CD1070,C1608,docs/Vocabulary/OBD_VOCABULARY.md,507,CO healthy steady state,< 0.3,% vol,"steady state, stoichiometric",TYPICAL_RANGE,,"RESOLVED doc edit T-AUD-241: now < 0.3, agrees with W0192 (UK MOT idle limit, 11_sources_appendices.md:72)"
 CD1071,C1609,docs/Vocabulary/OBD_VOCABULARY.md,508,HC healthy steady state,< 35,ppm,"steady state, stoichiometric",TYPICAL_RANGE,W0855,
 CD1072,C1610,docs/Vocabulary/OBD_VOCABULARY.md,509,O2 healthy steady state,0.0 – 0.5,% vol,"steady state, stoichiometric",TYPICAL_RANGE,,
 CD1073,C1611,docs/Vocabulary/OBD_VOCABULARY.md,510,CO2 healthy steady state,14.5 – 16,% vol,"steady state, stoichiometric",TYPICAL_RANGE,,differs from closing W0404 (14.5–15.5 % CO2)

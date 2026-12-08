@@ -1566,7 +1566,7 @@ C1604,docs/Vocabulary/OBD_VOCABULARY.md,495,ed3c39fcc8,,| `HISTORICAL_IDLE_FAULT
 C1605,docs/Vocabulary/OBD_VOCABULARY.md,496,8b06dcba02,,| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 70.0` |
 C1606,docs/Vocabulary/OBD_VOCABULARY.md,497,992350f7c4,,| `COLD_START_TRANSIT_FAULT` | `ff_coolant_temp < 60` °C |
 C1607,docs/Vocabulary/OBD_VOCABULARY.md,501,40268a4080,NON_DOMAIN,## 15. Domain reference — Ideal stoichiometric values (from `Gas Lab Wiki DTC Code Matching`)
-C1608,docs/Vocabulary/OBD_VOCABULARY.md,507,fb06ddf129,,| CO | < 0.5 % |
+C1608,docs/Vocabulary/OBD_VOCABULARY.md,507,87ccbcb786,,| CO | < 0.3 % |
 C1609,docs/Vocabulary/OBD_VOCABULARY.md,508,bc8cdfd698,,| HC | < 35 ppm |
 C1610,docs/Vocabulary/OBD_VOCABULARY.md,509,18cc3bfa7c,,| O₂ | 0.0 – 0.5 % |
 C1611,docs/Vocabulary/OBD_VOCABULARY.md,510,64098d2ae0,,| CO₂ | 14.5 – 16 % |

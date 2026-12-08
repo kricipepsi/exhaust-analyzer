@@ -375,7 +375,7 @@ OD0373,C0364,docs/LLD_OBDLab.md,279,Celsius to Kelvin offset,273.15,-,MAF linear
 OD0374,C0365,docs/LLD_OBDLab.md,283,percentage multiplier,100.0,%,sensor error delta to percent,PHYSICAL_CONSTANT,OD0179,
 OD0375,C0366,docs/LLD_OBDLab.md,286,MAF linearity zero-denominator return value,0.0,-,"ratio helper and delta term, zero denominator",INTERNAL_PARAMETER,,
 OD0376,C0368,docs/LLD_OBDLab.md,298,ve_pct frozen value,0.0,%,"analytics frozen, ve_validity UNKNOWN",INTERNAL_PARAMETER,OD0164,
-OD0377,C0369,docs/LLD_OBDLab.md,302,normalized_obd_lambda cold-engine default,1.0,-,"analytics frozen, COLD_OPEN_LOOP_INVALID",INTERNAL_PARAMETER,,RULED TRIAGED: IMPACT DOC → G23 (T-AUD-234)
+OD0377,C0369,docs/LLD_OBDLab.md,302,normalized_obd_lambda cold-engine default,None,-,"analytics frozen, COLD_OPEN_LOOP_INVALID",INTERNAL_PARAMETER,,"RULED TRIAGED: IMPACT DOC → G23 (T-AUD-234); RESOLVED doc edit T-AUD-241: now None while frozen, agrees with sensor_signal_translator.py:151 and DLD_OBDLab.md:175"
 OD0378,C0370,docs/LLD_OBDLab.md,303,,,,,NON_DOMAIN,,
 OD0379,C0371,docs/LLD_OBDLab.md,304,trim delta default,0.0,%,"cold engine, analytics frozen",INTERNAL_PARAMETER,OD0118,
 OD0380,C0372,docs/LLD_OBDLab.md,305,,,,,NON_DOMAIN,,
@@ -800,13 +800,13 @@ OD0798,C0861,docs/OBD_VOCABULARY.md,495,HISTORICAL_IDLE_FAULT freeze-frame load 
 OD0799,C0862,docs/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT freeze-frame engine speed floor,> 2000,rpm,freeze-frame context,DIAGNOSTIC_THRESHOLD,,
 OD0800,C0862,docs/OBD_VOCABULARY.md,496,HISTORICAL_LOAD_FAULT freeze-frame load floor,> 45.0,%,freeze-frame context,DIAGNOSTIC_THRESHOLD,,
 OD0801,C0863,docs/OBD_VOCABULARY.md,497,ECT warm-up transition ceiling,< 60,°C,freeze-frame cold-start context,DIAGNOSTIC_THRESHOLD,TW0114,
-OD0802,C0865,docs/OBD_VOCABULARY.md,507,CO healthy tailpipe,< 0.5,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,,differs from W0192 (< 0.3); RULED TRIAGED: IMPACT DOC → G22 (T-AUD-234)
+OD0802,C0865,docs/OBD_VOCABULARY.md,507,CO healthy tailpipe,< 0.3,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,,"differs from W0192 (< 0.3); RULED TRIAGED: IMPACT DOC → G22 (T-AUD-234); RESOLVED doc edit T-AUD-241: now < 0.3, agrees with W0192 (UK MOT idle limit, 11_sources_appendices.md:72)"
 OD0803,C0866,docs/OBD_VOCABULARY.md,508,HC healthy tailpipe,< 35,ppm,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,W0173,
 OD0804,C0867,docs/OBD_VOCABULARY.md,509,O2 healthy tailpipe,0.0 – 0.5,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,,differs from W1088 (0 – 0.35); RULED TRIAGED: IMPACT SOURCE → G22 (T-AUD-234)
 OD0805,C0868,docs/OBD_VOCABULARY.md,510,CO2 healthy tailpipe,14.5 – 16,%,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,OD0794,differs from closing W0197 (14.5–15.5 % CO2); RULED TRIAGED: ROUND - → G22 (T-AUD-234)
 OD0806,C0869,docs/OBD_VOCABULARY.md,511,NOx healthy tailpipe,< 100,ppm,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,W1091,
 OD0807,C0870,docs/OBD_VOCABULARY.md,512,lambda healthy tailpipe,0.995 – 1.005,-,"healthy stoichiometric engine, steady state",TYPICAL_RANGE,W1094,
-OD0808,C0871,docs/OBD_VOCABULARY.md,514,PCM trim saturation limit before P0172/P0175,−15% to −25%,%,"rich, ECU trim limit",DIAGNOSTIC_THRESHOLD,,differs from CW0089 (>±25); RULED TRIAGED: IMPACT DOC → G23 (T-AUD-234)
+OD0808,C0871,docs/OBD_VOCABULARY.md,514,PCM trim saturation limit before P0172/P0175,−15% to −25%,%,"rich, ECU trim limit",DIAGNOSTIC_THRESHOLD,,differs from CW0089 (>±25); RULED TRIAGED: IMPACT DOC → G23 (T-AUD-234); RULED IMPACT SOURCE (T-AUD-241): no source on either side for the trim limit before P0172/P0175; research in T-AUD-237
 OD0809,C0872,docs/OBD_VOCABULARY.md,516,O2 rise per misfiring cylinder,≈ 21% ÷ N,%,one dead cylinder of N,RULE_OF_THUMB,W0054,
 OD0810,C0872,docs/OBD_VOCABULARY.md,516,O2 rise one dead cylinder,≈ 5.25,%,4-cylinder,RULE_OF_THUMB,W0217,
 OD0811,C0873,docs/OBD_VOCABULARY.md,520,,,,,NON_DOMAIN,,
