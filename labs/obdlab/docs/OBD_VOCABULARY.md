@@ -391,8 +391,8 @@ All of the following must hold; otherwise `AnalyticsPreconditions.evaluate` retu
 | Metric | Healthy range | Failure signature |
 |---|---|---|
 | Stoichiometric center | ~0.45 V (450 mV) | Drift = bias |
-| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.85 V |
-| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.20 V |
+| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.90 V |
+| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.10 V |
 | Cross-counts @ 2500 RPM | ≥ 8 per 10 s | < 8 = sluggish |
 | Switching frequency (MPI) | 2 – 5 Hz | < 0.5 Hz = slow/dying |
 | Switching frequency (TBI) | 2 – 3 Hz | < 0.5 Hz = slow/dying |
@@ -421,8 +421,8 @@ B2S2  = Bank 2 downstream
 ```python
 class O2FailureMode(StrEnum):
     NO_FAULT            = "NO_FAULT"            # wiki: §6.7 — healthy baseline, no fault detected
-    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.2 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.85 V (narrowband)
+    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.10 V (narrowband)
+    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.90 V (narrowband)
     WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
 ```
 

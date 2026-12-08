@@ -76,8 +76,8 @@ OW0074,C0094,wiki/OBDLab_KG_Wiki.md,257,,,,,NON_DOMAIN,,
 OW0075,C0095,wiki/OBDLab_KG_Wiki.md,258,CODES_RECENTLY_CLEARED drive-cycle gate,< 1,drive cycle,since codes_cleared,DIAGNOSTIC_THRESHOLD,TW0171,
 OW0076,C0098,wiki/OBDLab_KG_Wiki.md,276,,,,,NON_DOMAIN,,
 OW0077,C0099,wiki/OBDLab_KG_Wiki.md,279,,,,,NON_DOMAIN,,
-OW0078,C0100,wiki/OBDLab_KG_Wiki.md,280,narrowband O2 stuck lean threshold,< 0.2,V,STUCK_LEAN,DIAGNOSTIC_THRESHOLD,,
-OW0079,C0101,wiki/OBDLab_KG_Wiki.md,281,narrowband O2 stuck rich threshold,> 0.85,V,STUCK_RICH,DIAGNOSTIC_THRESHOLD,,
+OW0078,C0100,wiki/OBDLab_KG_Wiki.md,280,narrowband O2 stuck lean threshold,< 0.10,V,STUCK_LEAN,DIAGNOSTIC_THRESHOLD,,"RESOLVED T-AUD-252 (T-AUD-244: was < 0.2; code o2_normalizer 0.10/0.90 V, Denso swing 0.1-0.9 V)"
+OW0079,C0101,wiki/OBDLab_KG_Wiki.md,281,narrowband O2 stuck rich threshold,> 0.90,V,STUCK_RICH,DIAGNOSTIC_THRESHOLD,,"RESOLVED T-AUD-252 (T-AUD-244: was > 0.85; code o2_normalizer 0.10/0.90 V, Denso swing 0.1-0.9 V)"
 OW0080,C0102,wiki/OBDLab_KG_Wiki.md,282,narrowband O2 sluggish rise/fall time,> 100,ms,SLUGGISH,DIAGNOSTIC_THRESHOLD,,
 OW0081,C0103,wiki/OBDLab_KG_Wiki.md,284,narrowband O2 stoichiometric centre,0.45,V,WRONG_CENTERLINE reference,PHYSICAL_CONSTANT,,
 OW0082,C0104,wiki/OBDLab_KG_Wiki.md,285,O2 heater resistance healthy range,4–14,Ω,HEATER_FAULT outside range,ANALYSER_SPEC,,

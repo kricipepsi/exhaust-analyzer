@@ -98,8 +98,8 @@ C0096,wiki/OBDLab_KG_Wiki.md,261,994a2a0f01,NON_DOMAIN,"SEMANTIC_ERROR          
 C0097,wiki/OBDLab_KG_Wiki.md,264,b8991946ac,NON_DOMAIN,### 6.6 NodeSensorStatus — OBDLab-internal
 C0098,wiki/OBDLab_KG_Wiki.md,276,c2d2bb8897,,### 6.7 O2FailureMode — OBDLab-internal
 C0099,wiki/OBDLab_KG_Wiki.md,279,086b3b4dd6,,class O2FailureMode(StrEnum):
-C0100,wiki/OBDLab_KG_Wiki.md,280,519a2c540e,,"STUCK_LEAN          = ""STUCK_LEAN""          # pinned < 0.2 V (narrowband)"
-C0101,wiki/OBDLab_KG_Wiki.md,281,25f2a5c588,,"STUCK_RICH          = ""STUCK_RICH""          # pinned > 0.85 V (narrowband)"
+C0100,wiki/OBDLab_KG_Wiki.md,280,5650d57894,,"STUCK_LEAN          = ""STUCK_LEAN""          # pinned < 0.10 V (narrowband)"
+C0101,wiki/OBDLab_KG_Wiki.md,281,040bfcdffc,,"STUCK_RICH          = ""STUCK_RICH""          # pinned > 0.90 V (narrowband)"
 C0102,wiki/OBDLab_KG_Wiki.md,282,59cdd9f6a4,,"SLUGGISH            = ""SLUGGISH""            # rise/fall time > 100 ms"
 C0103,wiki/OBDLab_KG_Wiki.md,284,94adcc2403,,"WRONG_CENTERLINE    = ""WRONG_CENTERLINE""    # bias drift from 0.45 V stoich centre"
 C0104,wiki/OBDLab_KG_Wiki.md,285,62c085c7d9,,"HEATER_FAULT        = ""HEATER_FAULT""        # heater resistance outside 4–14 Ω"

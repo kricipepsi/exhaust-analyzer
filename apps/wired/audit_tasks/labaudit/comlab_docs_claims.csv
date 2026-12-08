@@ -969,9 +969,9 @@ CD1007,C1552,docs/Vocabulary/OBD_VOCABULARY.md,387,,,,,NON_DOMAIN,,
 CD1008,C1553,docs/Vocabulary/OBD_VOCABULARY.md,389,,,,,NON_DOMAIN,,
 CD1009,C1554,docs/Vocabulary/OBD_VOCABULARY.md,393,narrowband O2 stoichiometric centre,~0.45,V,450 mV,PHYSICAL_CONSTANT,OW0081,
 CD1010,C1555,docs/Vocabulary/OBD_VOCABULARY.md,394,narrowband O2 rich peak,0.80 – 0.90,V,healthy switching,TYPICAL_RANGE,,
-CD1011,C1555,docs/Vocabulary/OBD_VOCABULARY.md,394,narrowband O2 stuck rich threshold,> 0.85,V,STUCK_RICH,DIAGNOSTIC_THRESHOLD,OW0079,
+CD1011,C1555,docs/Vocabulary/OBD_VOCABULARY.md,394,narrowband O2 stuck rich threshold,> 0.90,V,STUCK_RICH,DIAGNOSTIC_THRESHOLD,OW0079,"RESOLVED T-AUD-252 (T-AUD-244: was > 0.85; code o2_normalizer 0.10/0.90 V, Denso swing 0.1-0.9 V)"
 CD1012,C1556,docs/Vocabulary/OBD_VOCABULARY.md,395,narrowband O2 lean peak,0.10 – 0.20,V,healthy switching,TYPICAL_RANGE,,
-CD1013,C1556,docs/Vocabulary/OBD_VOCABULARY.md,395,narrowband O2 stuck lean threshold,< 0.20,V,STUCK_LEAN,DIAGNOSTIC_THRESHOLD,OW0078,
+CD1013,C1556,docs/Vocabulary/OBD_VOCABULARY.md,395,narrowband O2 stuck lean threshold,< 0.10,V,STUCK_LEAN,DIAGNOSTIC_THRESHOLD,OW0078,"RESOLVED T-AUD-252 (T-AUD-244: was < 0.20; code o2_normalizer 0.10/0.90 V, Denso swing 0.1-0.9 V)"
 CD1014,C1557,docs/Vocabulary/OBD_VOCABULARY.md,396,narrowband O2 cross-counts test speed,2500,rpm,cross-counts test,INTERNAL_PARAMETER,W0121,
 CD1015,C1557,docs/Vocabulary/OBD_VOCABULARY.md,396,narrowband O2 cross-counts healthy floor,≥ 8,switches / 10 s,2500 RPM,DIAGNOSTIC_THRESHOLD,OW0145,
 CD1016,C1557,docs/Vocabulary/OBD_VOCABULARY.md,396,narrowband O2 cross-counts sluggish ceiling,< 8,switches / 10 s,2500 RPM,DIAGNOSTIC_THRESHOLD,,
@@ -990,8 +990,8 @@ CD1028,C1568,docs/Vocabulary/OBD_VOCABULARY.md,414,,,,,NON_DOMAIN,,
 CD1029,C1569,docs/Vocabulary/OBD_VOCABULARY.md,415,,,,,NON_DOMAIN,,
 CD1030,C1570,docs/Vocabulary/OBD_VOCABULARY.md,416,,,,,NON_DOMAIN,,
 CD1031,C1572,docs/Vocabulary/OBD_VOCABULARY.md,422,,,,,NON_DOMAIN,,
-CD1032,C1574,docs/Vocabulary/OBD_VOCABULARY.md,424,narrowband O2 stuck lean threshold,< 0.2,V,STUCK_LEAN,DIAGNOSTIC_THRESHOLD,OW0078,
-CD1033,C1575,docs/Vocabulary/OBD_VOCABULARY.md,425,narrowband O2 stuck rich threshold,> 0.85,V,STUCK_RICH,DIAGNOSTIC_THRESHOLD,OW0079,
+CD1032,C1574,docs/Vocabulary/OBD_VOCABULARY.md,424,narrowband O2 stuck lean threshold,< 0.10,V,STUCK_LEAN,DIAGNOSTIC_THRESHOLD,OW0078,"RESOLVED T-AUD-252 (T-AUD-244: was < 0.2; code o2_normalizer 0.10/0.90 V, Denso swing 0.1-0.9 V)"
+CD1033,C1575,docs/Vocabulary/OBD_VOCABULARY.md,425,narrowband O2 stuck rich threshold,> 0.90,V,STUCK_RICH,DIAGNOSTIC_THRESHOLD,OW0079,"RESOLVED T-AUD-252 (T-AUD-244: was > 0.85; code o2_normalizer 0.10/0.90 V, Denso swing 0.1-0.9 V)"
 CD1034,C1576,docs/Vocabulary/OBD_VOCABULARY.md,426,,,,,NON_DOMAIN,,
 CD1035,C1578,docs/Vocabulary/OBD_VOCABULARY.md,431,lambda mismatch threshold,≥ 0.08,-,perception_contradiction,DIAGNOSTIC_THRESHOLD,W0326,
 CD1036,C1579,docs/Vocabulary/OBD_VOCABULARY.md,432,rear-to-front O2 cross-count failure ratio,≥ 0.5,ratio,suspect catalyst,DIAGNOSTIC_THRESHOLD,OW0193,

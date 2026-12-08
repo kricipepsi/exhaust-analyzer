@@ -1513,8 +1513,8 @@ C1551,docs/Vocabulary/OBD_VOCABULARY.md,382,d54d7791c4,,- ≥ 1 drive cycle sinc
 C1552,docs/Vocabulary/OBD_VOCABULARY.md,387,8ef42e1b50,,## 12. Domain reference — O₂ sensor behavior (from `master_o2_sensor_guide.md`)
 C1553,docs/Vocabulary/OBD_VOCABULARY.md,389,45dbb445e5,,### 12.1 Narrowband (NARROWBAND_0_TO_1V) sensor numerical thresholds
 C1554,docs/Vocabulary/OBD_VOCABULARY.md,393,904a5f69fb,,| Stoichiometric center | ~0.45 V (450 mV) | Drift = bias |
-C1555,docs/Vocabulary/OBD_VOCABULARY.md,394,bde1f0abd4,,| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.85 V |
-C1556,docs/Vocabulary/OBD_VOCABULARY.md,395,9e7bf2a5db,,| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.20 V |
+C1555,docs/Vocabulary/OBD_VOCABULARY.md,394,88bcb85d0a,,| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.90 V |
+C1556,docs/Vocabulary/OBD_VOCABULARY.md,395,c0818285a1,,| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.10 V |
 C1557,docs/Vocabulary/OBD_VOCABULARY.md,396,cd352a28b1,,| Cross-counts @ 2500 RPM | ≥ 8 per 10 s | < 8 = sluggish |
 C1558,docs/Vocabulary/OBD_VOCABULARY.md,397,f753e03123,,| Switching frequency (MPI) | 2 – 5 Hz | < 0.5 Hz = slow/dying |
 C1559,docs/Vocabulary/OBD_VOCABULARY.md,398,7c41b778a1,,| Switching frequency (TBI) | 2 – 3 Hz | < 0.5 Hz = slow/dying |
@@ -1532,8 +1532,8 @@ C1570,docs/Vocabulary/OBD_VOCABULARY.md,416,63926b1e3f,,B2S2  = Bank 2 downstrea
 C1571,docs/Vocabulary/OBD_VOCABULARY.md,419,9ff7a0fa3a,NON_DOMAIN,### 12.4 Failure mode taxonomy
 C1572,docs/Vocabulary/OBD_VOCABULARY.md,422,086b3b4dd6,,class O2FailureMode(StrEnum):
 C1573,docs/Vocabulary/OBD_VOCABULARY.md,423,df05e28604,NON_DOMAIN,"NO_FAULT            = ""NO_FAULT""            # wiki: §6.7 — healthy baseline, no fault detected"
-C1574,docs/Vocabulary/OBD_VOCABULARY.md,424,bac3b32630,,"STUCK_LEAN          = ""STUCK_LEAN""          # wiki: §6.7 — pinned < 0.2 V (narrowband)"
-C1575,docs/Vocabulary/OBD_VOCABULARY.md,425,708739af13,,"STUCK_RICH          = ""STUCK_RICH""          # wiki: §6.7 — pinned > 0.85 V (narrowband)"
+C1574,docs/Vocabulary/OBD_VOCABULARY.md,424,46ebd21bae,,"STUCK_LEAN          = ""STUCK_LEAN""          # wiki: §6.7 — pinned < 0.10 V (narrowband)"
+C1575,docs/Vocabulary/OBD_VOCABULARY.md,425,385c76fb2f,,"STUCK_RICH          = ""STUCK_RICH""          # wiki: §6.7 — pinned > 0.90 V (narrowband)"
 C1576,docs/Vocabulary/OBD_VOCABULARY.md,426,fe6832a732,,"WIDEBAND_OFFSET_CANDIDATE = ""WIDEBAND_OFFSET_CANDIDATE""  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08"
 C1577,docs/Vocabulary/OBD_VOCABULARY.md,429,eca0465579,NON_DOMAIN,### 12.5 Catalyst masking signals (cross-check rules)
 C1578,docs/Vocabulary/OBD_VOCABULARY.md,431,5de0046b3e,,- If `|obd_lambda − gas_lab_lambda| ≥ 0.08` → surface `perception_contradiction`
