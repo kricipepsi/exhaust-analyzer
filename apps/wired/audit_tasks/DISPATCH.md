@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-214` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | vinlab bmw numeric code cylinders |
+| `T-AUD-259` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | ui per monitor readiness |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-214` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For a BMW numeric-first engine code (three leading digits, for example `206S4`), `infer_cylinder` takes the cylinder count from the code's third digit, not from displacement.
-  `repo\apps\wired\audit_tasks/T-AUD-214_vinlab_bmw_numeric_code_cylinders(2).md`
+**`T-AUD-259` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The C9 "Health confirm" block of the UI takes seven per-monitor readiness selects (Mode $01 PID $01) in place of the one `readiness_supported_complete_bool` select, and the payload derives that bool f
+  `repo\apps\wired\audit_tasks/T-AUD-259_ui_per_monitor_readiness(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-214
+- **2/5** — 1: T-AUD-259
