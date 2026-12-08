@@ -14,8 +14,8 @@ C0012,docs/PRD_VINLab.md,59,703fc4ad83,,**Context.** The 17-character VIN (ISO 3
 C0013,docs/PRD_VINLab.md,60,3681e8ef1a,,"the World Manufacturer Identifier (positions 1–3), the Vehicle Descriptor Section"
 C0014,docs/PRD_VINLab.md,61,8d9c75d353,,"(positions 4–9), and the Vehicle Identifier Section (positions 10–17, with the model"
 C0015,docs/PRD_VINLab.md,62,a467b2c0af,,year at position 10). Decoding a VIN to a usable engine profile is not a pure
-C0016,docs/PRD_VINLab.md,64,0cfcbb6146,,"year code `L` is 1990 inside the scope, low-volume manufacturers (SAE J853,"
-C0017,docs/PRD_VINLab.md,65,810054cb25,,"`vin[2] == '9'`) place their identifier at positions 12–13, and many engine attributes"
+C0016,docs/PRD_VINLab.md,64,de1563a56e,,"year code `L` is 1990 inside the scope, low-volume manufacturers (49 CFR 565.15, ISO 3779;"
+C0017,docs/PRD_VINLab.md,65,3be2cb803b,,"`vin[2] == '9'`) place their identifier at positions 12–14, and many engine attributes"
 C0018,docs/PRD_VINLab.md,69,119db4b9fb,,**Why now.** The 4D engine needs a vehicle profile to *filter* the diagnosis — to hide
 C0019,docs/PRD_VINLab.md,70,550993eca3,,"bank-2 inputs on an inline engine, suppress turbo-boost fields on a naturally-aspirated"
 C0020,docs/PRD_VINLab.md,76,89f80fe207,NON_DOMAIN,"**What recently became possible (v2 sibling split, T-RM-2-DNA, 2026-06-06).** VINLab"

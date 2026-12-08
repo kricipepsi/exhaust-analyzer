@@ -61,8 +61,8 @@ the World Manufacturer Identifier (positions 1–3), the Vehicle Descriptor Sect
 (positions 4–9), and the Vehicle Identifier Section (positions 10–17, with the model
 year at position 10). Decoding a VIN to a usable engine profile is not a pure
 character lookup: European-market VINs frequently omit the NHTSA check digit, the
-year code `L` is 1990 inside the scope, low-volume manufacturers (SAE J853,
-`vin[2] == '9'`) place their identifier at positions 12–13, and many engine attributes
+year code `L` is 1990 inside the scope, low-volume manufacturers (49 CFR 565.15, ISO 3779;
+`vin[2] == '9'`) place their identifier at positions 12–14, and many engine attributes
 must be resolved from a reference database keyed by engine code rather than from the
 VIN string itself.
 
