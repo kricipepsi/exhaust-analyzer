@@ -45,7 +45,7 @@ In a perfect cycle every carbon finds two oxygens (→ CO₂) and every hydrogen
 | **HC** (unburned fuel) | Quench layers, ring-land / valve-pocket crevices, missed ignition, oil consumption |
 | **CO** (partially burned fuel) | Flame ran out of O₂ before completing CO → CO₂ |
 | **O₂** (un-reacted air) | Mixture lean, a cylinder missed, or air leaked in |
-| **NOₓ** (thermal NO) | Combustion temperature exceeded ~2500 °F (~1370 °C), forcing N₂ + O₂ → NO |
+| **NOₓ** (thermal NO) | Combustion temperature exceeded ~1800 K (~1500 °C), forcing N₂ + O₂ → NO |
 
 CO₂ is the only "good" product worth measuring — it is the score card.
 
