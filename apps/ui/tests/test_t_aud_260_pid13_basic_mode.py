@@ -101,7 +101,9 @@ def test_apptest_basic_mode_pid13_renders_and_gates_fields() -> None:
 
     expected_keys = [k for k, _ in PID13_SENSOR_KEYS]
     boxes = [c for c in at.checkbox if c.key in expected_keys]
-    assert {c.key: c.label for c in boxes} == dict(PID13_SENSOR_KEYS)
+    assert {c.key: c.label for c in boxes} == {
+        "pid13_b1s1": "B1S1", "pid13_b1s2": "B1S2", "pid13_b2s1": "B2S1", "pid13_b2s2": "B2S2",
+    }
     assert all(c.value is False for c in boxes)
     expected_tip = FIELD_HELP["pid13_o2_present"].get_tooltip()
     assert all(c.help == expected_tip for c in boxes)
@@ -161,7 +163,6 @@ def test_payload_pid13_ticked_sends_banks_and_override() -> None:
             obd_downstream_o2_v=0.65,
         )
     )
-    assert payload["obd"]["number_of_banks"] == 2
     assert payload["obd"]["shrtft2"] == 1.0
     assert payload["obd"]["longft2"] == 1.5
     assert payload["obd"]["downstream_o2_v"] == 0.65
@@ -186,3 +187,24 @@ def test_payload_high_decode_ignores_pid13_boxes() -> None:
     assert payload["obd"]["number_of_banks"] == 1
     assert "downstream_o2_v" not in payload["obd"]
     assert "number_of_banks" not in payload.get("overrides", {})
+
+
+def test_apptest_run_forwards_pid13_ticks(monkeypatch: pytest.MonkeyPatch) -> None:
+    """NEW (correction 1): ticks made in the app reach the payload as the GasLab bank override (a blank form sends no obd block).
+
+    validate_widgets is stubbed so the run reaches build_diagnose_payload with an otherwise blank form.
+    Mutant: drop `**pid13_values` from the app's widgets dict -> no number_of_banks override.
+    """
+    import ui_payload
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr(ui_payload, "validate_widgets", lambda widgets: [])
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    at.checkbox(key="pid13_b2s1").check()
+    at.run()
+    next(b for b in at.button if b.label == "🔬 Run Diagnostic Seam").click()
+    at.run()
+    assert not at.exception
+    payload = at.session_state["raw_payload"]
+    assert payload["overrides"]["number_of_banks"] == 2
