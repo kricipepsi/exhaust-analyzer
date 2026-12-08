@@ -102,7 +102,7 @@ One dead cylinder on a 4-cyl ≈ 5.25 % O₂ rise; 6-cyl ≈ 3.5 %; 8-cyl ≈ 2.
 
 ## 3.5 NOₓ — Oxides of nitrogen (ppm) {#GAS_NOX}
 
-Thermal NO formation requires peak temperatures > ~2500 °F (~1370 °C). At idle without load, NOₓ ≈ 0. Peaks **under load** near stoichiometric; suppressed by rich mixtures (cooling) and EGR (inert dilution).
+Thermal NO formation becomes significant above ~1800 K (~1500 °C) peak temperature and rises steeply with temperature. At idle without load, NOₓ ≈ 0. Peaks **under load** near stoichiometric; suppressed by rich mixtures (cooling) and EGR (inert dilution).
 
 **Sensor:** Electrochemical. Cross-sensitive to H₂S — readings can swing negative on NO₂ channels and slightly positive on NO channels when sulfur is present.
 

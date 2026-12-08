@@ -36,7 +36,7 @@ separates faults that read identically at idle.
 | GAS-WPR-001 worn piston rings | 15 / 0.10 / 14.8 / 0.30 / 1.014 | 180 / 0.30 / 14.1 / 0.50 / 1.005 | oil burn **intensifies** — blow-by + ring speed |
 | GAS-WVS-001 worn valve seals | 120 / 0.30 / 14.2 / 0.50 / 1.003 | 15 / 0.08 / 15.3 / 0.20 / 1.000 | oil induction **clears** — vacuum drop stops guide pull |
 | GAS-FC-001 flat camshaft lobe | 30 / 0.08 / 14.0 / 0.40 / 1.020 | 220 / 0.25 / 12.2 / 2.50 / 1.090 | restricted lift = high-speed breathing misfire |
-| GAS-ESC-001 EGR stuck closed | 50 / 0.30 / 15.0 / 0.30 / 1.006 (NOx 1500) | 35 / 0.15 / 15.2 / 0.20 / 1.002 (NOx 2800) | no dilution → NOx runaway past 1370 °C |
+| GAS-ESC-001 EGR stuck closed | 50 / 0.30 / 15.0 / 0.30 / 1.006 (NOx 1500) | 35 / 0.15 / 15.2 / 0.20 / 1.002 (NOx 2800) | no dilution → NOx runaway past ~1800 K (~1500 °C) |
 | GAS-ESO-001 EGR stuck open | 200 / 0.80 / 12.0 / 1.50 / 1.045 | 25 / 0.12 / 15.1 / 0.30 / 1.000 | high intake volume dilutes stuck EGR; stabilises |
 | GAS-EVAP-001 saturated EVAP | 180 / 0.80 / 13.0 / 0.50 / 0.976 | 350 / 1.90 / 12.1 / 0.20 / 0.940 | purge opens at 2500 → raw-vapour spike |
 | GAS-CNL-001 cold cat (no light-off) | 100 / 0.50 / 14.0 / 0.50 / 1.000 | 12 / 0.08 / 15.4 / 0.10 / 1.000 | thermal light-off — healthy cat recovers |
