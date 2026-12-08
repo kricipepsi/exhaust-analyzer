@@ -1,7 +1,7 @@
 # Review T-GASA-43..55 (13 research-prompt rows, docs) — ACCEPT 2026-12-09
 
 Rows: one research prompt per DIAGNOSTIC_THRESHOLD slice of T-GASA-29 (`wikiaudit/research_prompts/RESEARCH_<ID>.md`).
-Implementer: Hydrogen lane, gemini-4-hydrogen-medium, 2026-12-09 00:2x to 00:5x CET, about 1 min agy time
+Implementer: Hydrogen lane, gemini-4-hydrogen-medium, 2026-12-09 T00:2 to T00:4 CET (run clock), about 1 min agy time
 each; every run exit 0, lane check PASS.
 
 ## Facts (Cowork)
