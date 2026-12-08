@@ -110,8 +110,7 @@ def _infer_bmw(code: str, disp: float) -> CylinderHint:
     """BMW: [NBMS]XX pattern — first of the two digits encodes cylinders.
 
     2→4, 4→4, 5→6, 6/7→8, 8→12.
-    For numeric codes (leading digit), use simple tens-digit rule
-    with displacement tiebreak.
+    For numeric codes (leading digit), the third digit is the cylinder count.
     """
     m = re.match(r"^([NBMS])(\d)(\d)", code)
     if m:
@@ -129,14 +128,17 @@ def _infer_bmw(code: str, disp: float) -> CylinderHint:
         # tens = 3 or other → use displacement fallback
         return _make_disp_hint_with_induction(disp, code, "BMW")
 
-    # simple rule (numeric-first codes): displacement is the primary signal.
-    # BMW boundary: ≤2.0 → I4, ≥2.5 → I6 (per decypher.md simplified rule).
+    # BMW numeric type code: 3rd digit = cylinders, "12" in digits 3-4 = V12 (TecDoc 1Q2019 extract: 54 of 54; T-AUD-214)
     if len(code) >= 3 and code[1].isdigit() and code[2].isdigit():
-        if disp <= 2.0:
+        if code[2:4] == "12":
+            return CylinderHint(12, "V12", _induction(code, "BMW", "V12"), "brand_rule")
+        if code[2] == "4":
             return CylinderHint(4, "I4", _induction(code, "BMW", "I4"), "brand_rule")
-        if disp >= 4.0:
+        if code[2] == "6":
+            return CylinderHint(6, "I6", _induction(code, "BMW", "I6"), "brand_rule")
+        if code[2] == "8":
             return CylinderHint(8, "V8", _induction(code, "BMW", "V8"), "brand_rule")
-        return CylinderHint(6, "I6", _induction(code, "BMW", "I6"), "brand_rule")
+        return _make_disp_hint_with_induction(disp, code, "BMW")
 
     return _displacement_fallback(disp)
 

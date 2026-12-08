@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import csv
+import re
+from pathlib import Path
+
 from vinlab.overlay.cylinder_heuristic import infer_cylinder
 
 # ---------------------------------------------------------------------------
@@ -330,3 +334,38 @@ def test_i3_induction_turbo():
     assert hint.count == 3
     assert hint.config == "I3"
     assert hint.induction == "TURBOCHARGED"
+
+
+def test_bmw_numeric_234ea_is_i4():
+    hint = infer_cylinder("234EA", 2.3, "BMW")
+    assert hint.count == 4
+    assert hint.config == "I4"
+
+
+def test_bmw_numeric_206s4_is_i6():
+    hint = infer_cylinder("206S4", 2.0, "BMW")
+    assert hint.count == 6
+    assert hint.config == "I6"
+
+
+def test_bmw_numeric_codes_match_tecdoc_extract():
+    extract_path = Path(__file__).resolve().parents[2] / "tools" / "data" / "tecdoc_1q2019_engine_extract.csv"
+    rows: list[tuple[str, float, int]] = []
+    with extract_path.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if row["brand"].strip().upper() != "BMW":
+                continue
+            code = row["engine_code"].strip()
+            if not re.match(r"^\d\d\d", code):
+                continue
+            if not row["cylinder_count"].strip() or not row["displacement_cc"].strip():
+                continue
+            rows.append((code, float(row["displacement_cc"]) / 1000.0, int(row["cylinder_count"])))
+
+    assert len(rows) == 54
+    mismatches = [
+        f"{code} (expected {expected}, got {got})"
+        for code, disp_l, expected in rows
+        if (got := infer_cylinder(code, disp_l, "BMW").count) != expected
+    ]
+    assert len(mismatches) == 0, f"Mismatched BMW numeric codes: {', '.join(mismatches)}"
