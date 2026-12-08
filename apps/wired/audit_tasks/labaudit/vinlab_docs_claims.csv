@@ -248,7 +248,7 @@ VD0246,C0264,docs/LLD_VINLab.md,185,HORIZON_ADAPTIVE model years,2001-2010,year,
 VD0247,C0265,docs/LLD_VINLab.md,190,,,,,NON_DOMAIN,,
 VD0248,C0267,docs/LLD_VINLab.md,195,,,,,NON_DOMAIN,,
 VD0249,C0268,docs/LLD_VINLab.md,196,,,,,NON_DOMAIN,,
-VD0250,C0269,docs/LLD_VINLab.md,197,wideband O2 adoption model year,>= 2001,year,GDI or PORT_INJECTION,TYPICAL_RANGE,,
+VD0250,C0269,docs/LLD_VINLab.md,197,wideband O2 adoption model year,>= 2001,year,GDI or PORT_INJECTION,TYPICAL_RANGE,,RULED T-AUD-215: kept as a default (47/52 hinted vref.db engines from MY2000 are WB); not a standard (Ford 2012 MY switching HO2S)
 VD0251,C0270,docs/LLD_VINLab.md,198,unknown model_year O2 fallback year,2000,year,upstream_o2_type derivation,INTERNAL_PARAMETER,,
 VD0252,C0273,docs/LLD_VINLab.md,210,displacement fallback unresolved bound,<= 0,L,cylinder_heuristic,INTERNAL_PARAMETER,VW0159,
 VD0253,C0273,docs/LLD_VINLab.md,210,displacement fallback unresolved cylinders,0,cylinders,disp <= 0,INTERNAL_PARAMETER,VW0160,

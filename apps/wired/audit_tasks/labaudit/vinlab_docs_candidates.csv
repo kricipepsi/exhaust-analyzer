@@ -267,7 +267,7 @@ C0265,docs/LLD_VINLab.md,190,175554696c,,## 11. Upstream-O2 Derivation (`overlay
 C0266,docs/LLD_VINLab.md,192,ca9c581d83,NON_DOMAIN,Source: `OBD_VOCABULARY.md §4.3` + `SEMANTIC_CONTRACT §6.3`.
 C0267,docs/LLD_VINLab.md,195,576ef2dd90,,"o2_type_hint == ""WB""                          → WIDEBAND_AFR"
 C0268,docs/LLD_VINLab.md,196,27598267a5,,"o2_type_hint == ""NB""                          → NARROWBAND       # explicit hint wins"
-C0269,docs/LLD_VINLab.md,197,d048ba8654,,"year >= 2001 and fuel ∈ {GDI, PORT_INJECTION} → WIDEBAND_AFR     # WB standard ~2001"
+C0269,docs/LLD_VINLab.md,197,36ede09cbc,,"year >= 2001 and fuel ∈ {GDI, PORT_INJECTION} → WIDEBAND_AFR     # default: 47/52 hinted vref.db engines from MY2000 are WB (T-AUD-215); not universal"
 C0270,docs/LLD_VINLab.md,198,481f7ec2b4,,"# year = model_year, or 2000 when the model year is unknown"
 C0271,docs/LLD_VINLab.md,205,77e6af429c,NON_DOMAIN,## 12. Cylinder Heuristic Constants (`overlay/cylinder_heuristic.py`)
 C0272,docs/LLD_VINLab.md,207,765d669b64,NON_DOMAIN,Displacement-band fallback (`# source: T-VL-7 task spec`):

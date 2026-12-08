@@ -25,7 +25,8 @@ def derive_upstream_o2_type(year: int, fuel_delivery: str, o2_type_hint: str) ->
         # wiki: SEMANTIC_CONTRACT.md §6.3 — explicit vref.db hint wins over year-rule
         return UpstreamO2Type.NARROWBAND
     if year >= 2001 and fuel_delivery in {"GDI", "PORT_INJECTION"}:
-        # source: OBD_VOCABULARY.md §4.3 — wideband became standard ~2001 for fuel-injected petrol
+        # default, not a standard: 47 of 52 vref.db engines with an o2_type hint and my_start >= 2000 are WB
+        # (T-AUD-215); not universal (Ford 2012 MY Fiesta OBD summary: switching upstream HO2S)
         return UpstreamO2Type.WIDEBAND_AFR
     if fuel_delivery == "CARBURETOR":
         return UpstreamO2Type.NARROWBAND
