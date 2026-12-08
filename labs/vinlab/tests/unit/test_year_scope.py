@@ -30,3 +30,13 @@ def test_l_is_1990_whatever_the_row_order(decoder, monkeypatch):
     assert [r["calendar_year"] for r in reversed_rows] == ["2020", "1990"]
     monkeypatch.setitem(decoder.year_index, "L", reversed_rows)
     assert decoder.decode_vin_payload("102ZZZZZZLZZZZZZZ").model_year == 1990
+
+
+@pytest.mark.parametrize("code", list("BCDEFGHJK"))
+def test_t_aud_257_out_of_era_is_its_own_subclass(decoder, code):
+    """T-AUD-257: a post-2010 year raises YearOutOfScopeError, still a VINDecodeError."""
+    from vinlab import YearOutOfScopeError
+
+    with pytest.raises(YearOutOfScopeError, match="1990-2010") as info:
+        decoder.decode_vin_payload(f"102ZZZZZZ{code}ZZZZZZZ")
+    assert isinstance(info.value, VINDecodeError)

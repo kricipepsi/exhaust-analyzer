@@ -35,11 +35,19 @@ from vinlab.overlay.horizon import _year_to_horizon, euro_to_horizon
 from vinlab.overlay.stress_rpm import stress_idle_rpm
 from vinlab.overlay.switches import derive_upstream_o2_type
 
-__all__ = ["ChassisNumberError", "RobustVINDecoder", "VINDecodeError", "pre_clean_vin"]
+__all__ = ["ChassisNumberError", "RobustVINDecoder", "VINDecodeError", "YearOutOfScopeError", "pre_clean_vin"]
 
 
 class VINDecodeError(ValueError):
     """Raised when a VIN cannot be decoded within VINLab's supported scope."""
+
+
+class YearOutOfScopeError(VINDecodeError):
+    """Raised when the decoded model year is outside the full-coverage era (1990-2010).
+
+    Operator ruling 2026-12-08 (T-AUD-257): such a car is still diagnosed, in basic mode only.
+    Catching ``VINDecodeError`` still catches this subclass.
+    """
 
 
 class ChassisNumberError(VINDecodeError):
@@ -603,7 +611,7 @@ class RobustVINDecoder:
 
         # H2: year within supported scope — only enforced for known years
         if model_year is not None and not _YEAR_MIN <= model_year <= _YEAR_MAX:
-            raise VINDecodeError(f"Year out of supported scope {_YEAR_MIN}-{_YEAR_MAX}")
+            raise YearOutOfScopeError(f"Year out of supported scope {_YEAR_MIN}-{_YEAR_MAX}")
 
         conf_flags: list[str] = []  # track confidence downgrades
         if year_flag:

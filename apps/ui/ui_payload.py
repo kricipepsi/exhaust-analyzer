@@ -1345,3 +1345,22 @@ def routing_notices(directive: Any) -> list[str]:
 def horizon_meaning(horizon: str) -> str:
     """Return the era sentence for a resolved_horizon (PRD 5.7)."""
     return HORIZON_MEANING[horizon]
+
+
+# T-AUD-257 (operator ruling 2026-12-08): 1990-2010 cars get full mode (VIN + DNA database); every other car is
+# still diagnosed, in basic mode only, because the tool has no engine data for it.
+OUT_OF_ERA_NOTICE = (
+    "Model year outside 1990-2010: no engine data for this car. Basic mode: "
+    "basic diagnosis from the gas readings and generic OBD data only."
+)
+BASIC_MODE_RESULT_NOTICE = (
+    "Basic mode: no decoded engine data was used (VIN decode confidence {confidence}). "
+    "This is a basic diagnosis from the gas readings and generic OBD data."
+)
+
+
+def basic_mode_notice(vin_confidence: str) -> str | None:
+    """Return the result notice for a basic-mode run, or None for a full-mode (HIGH decode) run."""
+    if vin_confidence == "HIGH":
+        return None
+    return BASIC_MODE_RESULT_NOTICE.format(confidence=vin_confidence)

@@ -6,8 +6,11 @@ from pathlib import Path
 import streamlit as st
 
 from wired.composition import decode_vehicle, diagnose
+from wired.composition import YearOutOfScopeError
 from ui_payload import (
     abort_banner,
+    basic_mode_notice,
+    OUT_OF_ERA_NOTICE,
     build_diagnose_payload,
     distinct_family_siblings,
     horizon_meaning,
@@ -338,6 +341,10 @@ with st.sidebar:
                         # FieldMap §1.2: only a HIGH decode gates fields; PARTIAL or NONE is basic mode.
                         st.info(f"Decode confidence {dna.confidence.value} — basic input mode.")
                         use_decoded_dna = False
+                except YearOutOfScopeError:
+                    # T-AUD-257: outside 1990-2010 is basic mode, not a failed decode.
+                    st.warning(OUT_OF_ERA_NOTICE)
+                    use_decoded_dna = False
                 except Exception:
                     st.warning("VIN decode unavailable — using basic input mode.")
                     use_decoded_dna = False
@@ -911,6 +918,9 @@ with col_verdict:
         st.caption(f"Session ID: `{res.session_id}`")
         st.caption(f"Degradation Mode: **{meta.degradation_mode}**")
         st.caption(f"VIN Decode Confidence: **{meta.vin_confidence}**")
+        basic_notice = basic_mode_notice(meta.vin_confidence)
+        if basic_notice:
+            st.info(basic_notice)
         st.caption(f"Horizon: **{meta.resolved_horizon}** — {horizon_meaning(meta.resolved_horizon)}")
 
         # Confidence Rating display: band label + score format per contract §3
