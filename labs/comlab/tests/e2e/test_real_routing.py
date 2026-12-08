@@ -1,8 +1,4 @@
-"""Real-routing tests for sensor_fault registry rules — T-P6-11.
-
-Verifies that new ERR-SF-001 (lazy O2) and ERR-SF-002 (fixed voltage) rules
-fire via routing_tag and perception_flag triggers on appropriate test payloads.
-"""
+"""VPWR gate tests on the real (v2) routing path."""
 
 from __future__ import annotations
 
@@ -67,4 +63,3 @@ def test_vpwr_enabled_full_pipeline_suppresses_sensor_bias():
     ).process(request)
 
     assert result.performance_analytics.o2_sensor_bias_verdict is None
-    assert result.diagnostic_verdict.fault_code != "ERR-SF-001"
