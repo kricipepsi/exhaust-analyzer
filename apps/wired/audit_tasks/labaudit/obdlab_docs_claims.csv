@@ -186,13 +186,13 @@ OD0184,C0186,docs/HLD_OBDLab.md,161,,,,,NON_DOMAIN,,
 OD0185,C0187,docs/HLD_OBDLab.md,162,narrowband voltage-to-lambda zone count,3,count,narrowband O2 normalisation,INTERNAL_PARAMETER,OD0041,
 OD0186,C0188,docs/HLD_OBDLab.md,163,narrowband O2 lean voltage band,0.10–0.40,V,LEAN,ANALYSER_SPEC,OW0134,
 OD0187,C0188,docs/HLD_OBDLab.md,163,narrowband O2 lean mapped lambda,1.05,-,LEAN,INTERNAL_PARAMETER,OW0135,
-OD0188,C0189,docs/HLD_OBDLab.md,164,narrowband O2 stoich voltage band,0.41–0.50,V,STOICH,ANALYSER_SPEC,,differs from OW0136 (0.41 – 0.49)
+OD0188,C0189,docs/HLD_OBDLab.md,164,narrowband O2 stoich voltage band,0.41–0.59,V,STOICH,ANALYSER_SPEC,,"differs from OW0136 (0.41 – 0.49); RULED NOT_SAME: doc edit T-AUD-232 now 0.41–0.59, the code's collapsed λ 1.00 zone; OW0136 is the STOICH_APPROACH sub-zone"
 OD0189,C0189,docs/HLD_OBDLab.md,164,narrowband O2 stoich mapped lambda,1.00,-,STOICH,INTERNAL_PARAMETER,OW0137,
-OD0190,C0190,docs/HLD_OBDLab.md,165,narrowband O2 rich voltage band,0.51–0.90,V,RICH,ANALYSER_SPEC,,differs from OW0142 (0.60 – 0.90)
+OD0190,C0190,docs/HLD_OBDLab.md,165,narrowband O2 rich voltage band,0.60–0.90,V,RICH,ANALYSER_SPEC,,"differs from OW0142 (0.60 – 0.90); RESOLVED doc edit T-AUD-232: now 0.60–0.90, agrees with OW0142"
 OD0191,C0190,docs/HLD_OBDLab.md,165,narrowband O2 rich mapped lambda,0.95,-,RICH,INTERNAL_PARAMETER,OW0143,
-OD0192,C0191,docs/HLD_OBDLab.md,166,narrowband O2 stuck lean threshold,< 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0078 (< 0.2)
+OD0192,C0191,docs/HLD_OBDLab.md,166,narrowband O2 stuck lean threshold,< 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0078 (< 0.2); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MIN_VOLTAGE 0.10 → STUCK_LEAN); wiki OW0078 pinned < 0.2 V differs from the code: T-AUD-240
 OD0193,C0191,docs/HLD_OBDLab.md,166,O2 channel fault lean clamp lambda,1.05,-,"below 0.10 V, STUCK_LEAN",INTERNAL_PARAMETER,,
-OD0194,C0192,docs/HLD_OBDLab.md,167,narrowband O2 stuck rich threshold,> 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0079 (> 0.85)
+OD0194,C0192,docs/HLD_OBDLab.md,167,narrowband O2 stuck rich threshold,> 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0079 (> 0.85); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MAX_VOLTAGE 0.90 → STUCK_RICH); wiki OW0079 pinned > 0.85 V differs from the code: T-AUD-240
 OD0195,C0192,docs/HLD_OBDLab.md,167,O2 channel fault rich clamp lambda,0.95,-,"above 0.90 V, STUCK_RICH",INTERNAL_PARAMETER,,
 OD0196,C0193,docs/HLD_OBDLab.md,170,wideband passthrough lambda window,0.7 ≤ λ ≤ 1.3,-,WIDEBAND_PASSTHROUGH,INTERNAL_PARAMETER,,
 OD0197,C0194,docs/HLD_OBDLab.md,171,,,,,NON_DOMAIN,,
@@ -321,14 +321,14 @@ OD0319,C0318,docs/LLD_OBDLab.md,185,,,,,NON_DOMAIN,,
 OD0320,C0319,docs/LLD_OBDLab.md,189,,,,,NON_DOMAIN,,
 OD0321,C0321,docs/LLD_OBDLab.md,194,narrowband O2 minimum valid voltage,0.10,V,narrowband zone map,ANALYSER_SPEC,RK0015,
 OD0322,C0322,docs/LLD_OBDLab.md,195,narrowband O2 lean zone upper voltage,0.40,V,LEAN zone boundary,ANALYSER_SPEC,RK0013,
-OD0323,C0323,docs/LLD_OBDLab.md,196,narrowband O2 stoich zone upper voltage,0.50,V,STOICH zone boundary,ANALYSER_SPEC,RK0014,
+OD0323,C0323,docs/LLD_OBDLab.md,196,narrowband O2 rich zone lower voltage,0.60,V,STOICH zone boundary,ANALYSER_SPEC,RK0014,"RESOLVED doc edit T-AUD-232: LLD constant now _ZONE_RICH_BOUNDARY 0.60, agrees with RK0014"
 OD0324,C0324,docs/LLD_OBDLab.md,197,narrowband O2 maximum valid voltage,0.90,V,narrowband zone map,ANALYSER_SPEC,RK0016,
 OD0325,C0325,docs/LLD_OBDLab.md,199,narrowband O2 lean mapped lambda,1.05,-,LEAN,INTERNAL_PARAMETER,OD0187,
 OD0326,C0325,docs/LLD_OBDLab.md,199,narrowband O2 lean voltage band,0.10–0.40,V,LEAN,ANALYSER_SPEC,OD0186,
 OD0327,C0326,docs/LLD_OBDLab.md,200,narrowband O2 stoich mapped lambda,1.00,-,STOICH,INTERNAL_PARAMETER,OD0189,
-OD0328,C0326,docs/LLD_OBDLab.md,200,narrowband O2 stoich voltage band,0.41–0.50,V,STOICH,ANALYSER_SPEC,OD0188,differs from OW0136 (0.41 – 0.49)
+OD0328,C0326,docs/LLD_OBDLab.md,200,narrowband O2 stoich voltage band,0.41–0.59,V,STOICH,ANALYSER_SPEC,OD0188,"differs from OW0136 (0.41 – 0.49); RESOLVED doc edit T-AUD-232: now 0.41–0.59, agrees with OD0188"
 OD0329,C0327,docs/LLD_OBDLab.md,201,narrowband O2 rich mapped lambda,0.95,-,RICH,INTERNAL_PARAMETER,OD0191,
-OD0330,C0327,docs/LLD_OBDLab.md,201,narrowband O2 rich voltage band,0.51–0.90,V,RICH,ANALYSER_SPEC,OD0190,differs from OW0142 (0.60 – 0.90)
+OD0330,C0327,docs/LLD_OBDLab.md,201,narrowband O2 rich voltage band,0.60–0.90,V,RICH,ANALYSER_SPEC,OD0190,"differs from OW0142 (0.60 – 0.90); RESOLVED doc edit T-AUD-232: now 0.60–0.90, agrees with OD0190"
 OD0331,C0328,docs/LLD_OBDLab.md,203,minimum plausible wideband lambda,0.7,-,wideband passthrough floor,INTERNAL_PARAMETER,RK0020,
 OD0332,C0329,docs/LLD_OBDLab.md,204,maximum plausible wideband lambda,1.3,-,wideband passthrough ceiling,INTERNAL_PARAMETER,RK0021,
 OD0333,C0330,docs/LLD_OBDLab.md,206,stoichiometric lambda reference,1.0,-,wideband offset reference,PHYSICAL_CONSTANT,OD0199,
@@ -337,13 +337,13 @@ OD0335,C0332,docs/LLD_OBDLab.md,214,narrowband O2 lean zone upper voltage,0.40,V
 OD0336,C0332,docs/LLD_OBDLab.md,214,narrowband O2 lean mapped lambda,1.05,-,LEAN,INTERNAL_PARAMETER,OD0187,
 OD0337,C0333,docs/LLD_OBDLab.md,215,narrowband O2 stoich zone lower voltage,0.41,V,STOICH zone boundary,ANALYSER_SPEC,,
 OD0338,C0333,docs/LLD_OBDLab.md,215,narrowband O2 stoich mapped lambda,1.00,-,STOICH,INTERNAL_PARAMETER,OD0189,
-OD0339,C0334,docs/LLD_OBDLab.md,216,narrowband O2 stoich zone upper voltage,0.50,V,STOICH zone boundary,ANALYSER_SPEC,OD0323,
+OD0339,C0334,docs/LLD_OBDLab.md,216,narrowband O2 stoich zone upper voltage,0.59,V,STOICH zone boundary,ANALYSER_SPEC,,RESOLVED doc edit T-AUD-232: boundary row now v == 0.59 STOICH (code: below 0.60)
 OD0340,C0334,docs/LLD_OBDLab.md,216,narrowband O2 stoich mapped lambda,1.00,-,STOICH,INTERNAL_PARAMETER,OD0189,
-OD0341,C0335,docs/LLD_OBDLab.md,217,narrowband O2 rich zone lower voltage,0.51,V,RICH zone boundary,ANALYSER_SPEC,,
+OD0341,C0335,docs/LLD_OBDLab.md,217,narrowband O2 rich zone lower voltage,0.60,V,RICH zone boundary,ANALYSER_SPEC,,RESOLVED doc edit T-AUD-232: boundary row now v == 0.60 RICH (code _ZONE_RICH_BOUNDARY)
 OD0342,C0335,docs/LLD_OBDLab.md,217,narrowband O2 rich mapped lambda,0.95,-,RICH,INTERNAL_PARAMETER,OD0191,
-OD0343,C0336,docs/LLD_OBDLab.md,218,narrowband O2 stuck lean threshold,< 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0192,differs from OW0078 (< 0.2)
+OD0343,C0336,docs/LLD_OBDLab.md,218,narrowband O2 stuck lean threshold,< 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0192,differs from OW0078 (< 0.2); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MIN_VOLTAGE 0.10 → STUCK_LEAN); wiki OW0078 pinned < 0.2 V differs from the code: T-AUD-240
 OD0344,C0336,docs/LLD_OBDLab.md,218,O2 channel fault lean clamp lambda,1.05,-,"below 0.10 V, STUCK_LEAN",INTERNAL_PARAMETER,OD0193,
-OD0345,C0337,docs/LLD_OBDLab.md,219,narrowband O2 stuck rich threshold,> 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0194,differs from OW0079 (> 0.85)
+OD0345,C0337,docs/LLD_OBDLab.md,219,narrowband O2 stuck rich threshold,> 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0194,differs from OW0079 (> 0.85); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MAX_VOLTAGE 0.90 → STUCK_RICH); wiki OW0079 pinned > 0.85 V differs from the code: T-AUD-240
 OD0346,C0337,docs/LLD_OBDLab.md,219,O2 channel fault rich clamp lambda,0.95,-,"above 0.90 V, STUCK_RICH",INTERNAL_PARAMETER,OD0195,
 OD0347,C0338,docs/LLD_OBDLab.md,220,minimum plausible wideband lambda,< 0.7,-,wideband O2_CHANNEL_FAULT trigger and clamp,INTERNAL_PARAMETER,OD0331,
 OD0348,C0339,docs/LLD_OBDLab.md,221,maximum plausible wideband lambda,> 1.3,-,wideband O2_CHANNEL_FAULT trigger and clamp,INTERNAL_PARAMETER,OD0332,
@@ -540,11 +540,11 @@ OD0538,C0553,docs/BDD_OBDLab.md,179,narrowband O2 stoich mapped lambda,1.00,-,ST
 OD0539,C0554,docs/BDD_OBDLab.md,180,example narrowband O2 voltage,0.70,V,"BDD narrowband zone map, RICH",INTERNAL_PARAMETER,,
 OD0540,C0554,docs/BDD_OBDLab.md,180,narrowband O2 rich mapped lambda,0.95,-,RICH,INTERNAL_PARAMETER,OW0143,
 OD0541,C0555,docs/BDD_OBDLab.md,183,example below-range narrowband O2 voltage,0.05,V,BDD stuck-lean scenario,INTERNAL_PARAMETER,,
-OD0542,C0555,docs/BDD_OBDLab.md,183,narrowband O2 stuck lean threshold,below 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0192,differs from OW0078 (< 0.2)
+OD0542,C0555,docs/BDD_OBDLab.md,183,narrowband O2 stuck lean threshold,below 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0192,differs from OW0078 (< 0.2); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MIN_VOLTAGE 0.10 → STUCK_LEAN); wiki OW0078 pinned < 0.2 V differs from the code: T-AUD-240
 OD0543,C0556,docs/BDD_OBDLab.md,184,,,,,NON_DOMAIN,,
 OD0544,C0557,docs/BDD_OBDLab.md,185,O2 channel fault lean clamp lambda,1.05,-,"below 0.10 V, STUCK_LEAN",INTERNAL_PARAMETER,OD0193,
 OD0545,C0558,docs/BDD_OBDLab.md,188,example above-range narrowband O2 voltage,0.95,V,BDD stuck-rich scenario,INTERNAL_PARAMETER,,
-OD0546,C0558,docs/BDD_OBDLab.md,188,narrowband O2 stuck rich threshold,above 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0194,differs from OW0079 (> 0.85)
+OD0546,C0558,docs/BDD_OBDLab.md,188,narrowband O2 stuck rich threshold,above 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,OD0194,differs from OW0079 (> 0.85); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MAX_VOLTAGE 0.90 → STUCK_RICH); wiki OW0079 pinned > 0.85 V differs from the code: T-AUD-240
 OD0547,C0559,docs/BDD_OBDLab.md,189,,,,,NON_DOMAIN,,
 OD0548,C0560,docs/BDD_OBDLab.md,190,O2 channel fault rich clamp lambda,0.95,-,"above 0.90 V, STUCK_RICH",INTERNAL_PARAMETER,OD0195,
 OD0549,C0561,docs/BDD_OBDLab.md,193,example pid_wideband_equivalence_ratio,0.98,-,BDD wideband passthrough scenario,INTERNAL_PARAMETER,,

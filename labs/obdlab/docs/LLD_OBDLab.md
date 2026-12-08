@@ -193,12 +193,12 @@ Source: `OBDLab_KG_Wiki.md §11.1`.
 ```python
 _ZONE_MIN_VOLTAGE     = 0.10   # min valid narrowband V
 _ZONE_LEAN_BOUNDARY   = 0.40   # LEAN upper bound (V)
-_ZONE_STOICH_BOUNDARY = 0.50   # STOICH upper bound (V)
+_ZONE_RICH_BOUNDARY   = 0.60   # RICH lower bound (V); below it λ 1.00
 _ZONE_MAX_VOLTAGE     = 0.90   # max valid narrowband V
 
 _LAMBDA_LEAN   = 1.05   # 0.10–0.40 V
-_LAMBDA_STOICH = 1.00   # 0.41–0.50 V
-_LAMBDA_RICH   = 0.95   # 0.51–0.90 V
+_LAMBDA_STOICH = 1.00   # 0.41–0.59 V
+_LAMBDA_RICH   = 0.95   # 0.60–0.90 V
 
 _LAMBDA_MIN = 0.7   # wideband passthrough floor (§5)
 _LAMBDA_MAX = 1.3   # wideband passthrough ceiling (§5)
@@ -213,8 +213,8 @@ _WIDEBAND_OFFSET_THRESHOLD = 0.05   # |ratio−1.0| trigger (o2-logic/03 / 08)
 |-------|--------|
 | `v == 0.40` | LEAN (λ 1.05) |
 | `v == 0.41` | STOICH (λ 1.00) |
-| `v == 0.50` | STOICH (λ 1.00) |
-| `v == 0.51` | RICH (λ 0.95) |
+| `v == 0.59` | STOICH (λ 1.00) |
+| `v == 0.60` | RICH (λ 0.95) |
 | `v < 0.10` | `O2_CHANNEL_FAULT`, λ clamped 1.05, **STUCK_LEAN** |
 | `v > 0.90` | `O2_CHANNEL_FAULT`, λ clamped 0.95, **STUCK_RICH** |
 | wideband `ratio < 0.7` | `O2_CHANNEL_FAULT`, clamp 0.7, NO_FAULT |
