@@ -144,6 +144,24 @@ READINESS_MONITORS: tuple[tuple[str, str], ...] = (
 )
 READINESS_STATES: tuple[str, ...] = ("—", "Not supported", "Complete", "Not complete")
 
+# R1/R2 (T-AUD-260): Mode $01 PID $13 O2 sensor presence checkboxes in basic mode (SAE J1979).
+PID13_SENSOR_KEYS: tuple[tuple[str, str], ...] = (
+    ("pid13_b1s1", "B1S1"),
+    ("pid13_b1s2", "B1S2"),
+    ("pid13_b2s1", "B2S1"),
+    ("pid13_b2s2", "B2S2"),
+)
+
+
+def derive_pid13_o2_gates(widgets: dict[str, Any]) -> tuple[int, bool]:
+    """Derive (number_of_banks, downstream_o2_present) from the four PID $13 checkboxes."""
+    b1s1, b1s2, b2s1, b2s2 = (bool(widgets.get(key)) for key, _ in PID13_SENSOR_KEYS)
+    if not (b1s1 or b1s2 or b2s1 or b2s2):
+        return (1, False)
+    banks = 2 if (b2s1 or b2s2) else 1
+    downstream = bool(b1s2 or b2s2)
+    return (banks, downstream)
+
 
 def derive_readiness_supported_complete(widgets: dict[str, Any]) -> bool | None:
     """Derive C9 readiness_supported_complete_bool from the seven PID $01 monitor selects."""
@@ -775,6 +793,13 @@ FIELD_HELP: dict[str, FieldHelp] = {
         explanation="Decoding confidence tier of the supplied VIN.",
         options=["HIGH", "PARTIAL", "NONE"]
     ),
+    "pid13_o2_present": FieldHelp(
+        explanation=(
+            "PID $13: bits 0-3 bank 1 sensors 1-4, bits 4-7 bank 2; "
+            "sensor 1 is before the catalyst, sensor 2 after it."
+        ),
+        options=["Checked", "Unchecked"],
+    ),
 }
 
 
@@ -1052,20 +1077,28 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
         raw_inputs["triage"] = triage
 
     # 3. Overrides
-    overrides = {}
-    if widgets.get("dna_module") and widgets.get("use_decoded_dna") and widgets.get("vin_confidence") == "HIGH":
+    overrides: dict[str, Any] = {}
+    is_high_decode = bool(
+        widgets.get("dna_module")
+        and widgets.get("use_decoded_dna")
+        and widgets.get("vin_confidence") == "HIGH"
+    )
+    if is_high_decode:
         o2_override = widgets.get("override_upstream_o2_type")
         if o2_override == "Narrowband 0-1V (OEM)":
             overrides["upstream_o2_type"] = "NARROWBAND"
         elif o2_override == "Wideband NB-Sim (Aftermarket)":
             overrides["upstream_o2_type"] = "WIDEBAND_NB_SIM"
-            
+
         if widgets.get("override_de_cat"):
             overrides["de_cat"] = True
-            
-    elif widgets.get("active_upstream_o2_type") == "NARROWBAND":
-        # Basic mode (FieldMap §1.6): the labs read the O2 type the form was gated with, not a fresh decode.
-        overrides["upstream_o2_type"] = "NARROWBAND"
+
+    else:
+        if widgets.get("active_upstream_o2_type") == "NARROWBAND":
+            # Basic mode (FieldMap §1.6): the labs read the O2 type the form was gated with, not a fresh decode.
+            overrides["upstream_o2_type"] = "NARROWBAND"
+        if any(bool(widgets.get(key)) for key, _ in PID13_SENSOR_KEYS):
+            overrides["number_of_banks"] = int(widgets.get("active_number_of_banks") or 1)
     if overrides:
         raw_inputs["overrides"] = overrides
 

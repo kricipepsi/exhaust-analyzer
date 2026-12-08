@@ -198,6 +198,10 @@ def _diagnose(
         emissions["has_catalyst"] = False
         # consumer: GASLab DNA view has_catalyst (_build_gas_dna_view) and the request's has_catalyst
         # (power_loss_analytics catalyst index gate + perception_contradiction de-cat check)
+    nb_override = overrides.get("number_of_banks")
+    if isinstance(nb_override, int) and not isinstance(nb_override, bool) and nb_override in (1, 2):
+        vin_dna["number_of_banks"] = nb_override
+        # consumer: GASLab DNA view number_of_banks (_build_gas_dna_view)
 
     csv_symptom = triage.get("csv_primary_symptom")
     if csv_symptom:

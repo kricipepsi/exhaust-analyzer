@@ -23,6 +23,8 @@ from ui_payload import (
     FIELD_HELP,
     READINESS_MONITORS,
     READINESS_STATES,
+    PID13_SENSOR_KEYS,
+    derive_pid13_o2_gates,
     GAS_CO_MIN, GAS_CO_MAX, GAS_CO2_MIN, GAS_CO2_MAX, GAS_HC_MIN, GAS_HC_MAX,
     GAS_O2_MIN, GAS_O2_MAX, GAS_NOX_MIN, GAS_NOX_MAX, GAS_LAMBDA_MIN, GAS_LAMBDA_MAX,
     OBD_RPM_MIN, OBD_RPM_MAX, OBD_ECT_MIN, OBD_ECT_MAX, OBD_LOAD_MIN, OBD_LOAD_MAX,
@@ -354,6 +356,21 @@ with st.sidebar:
             elif vin_input:
                 st.warning("VIN must be exactly 17 characters.")
 
+    # R1 (T-AUD-260): Mode $01 PID $13 O2 sensor checkboxes render only in basic mode before gate determination.
+    pid13_values: dict[str, bool] = {key: False for key, _ in PID13_SENSOR_KEYS}
+    if not (dna_module and use_decoded_dna and dna):
+        st.caption("O2 sensors present (Mode $01 PID $13)")
+        pid13_tip = FIELD_HELP["pid13_o2_present"].get_tooltip()
+        p1_col, p2_col = st.columns(2)
+        for idx, (pid13_key, pid13_label) in enumerate(PID13_SENSOR_KEYS):
+            with (p1_col if idx % 2 == 0 else p2_col):
+                pid13_values[pid13_key] = st.checkbox(
+                    pid13_label,
+                    value=False,
+                    key=pid13_key,
+                    help=pid13_tip,
+                )
+
     # FALLBACK ATTR & GATES DETERMINATION
     if dna_module and use_decoded_dna and dna:
         active_number_of_banks = dna.number_of_banks
@@ -367,12 +384,11 @@ with st.sidebar:
         active_has_catalyst = dna.emissions.has_catalyst
         vin_confidence = dna.confidence.value
     else:
-        # Basic mode defaults per FieldMap §1.6
-        active_number_of_banks = 1
+        # Basic mode defaults per FieldMap §1.6 + PID $13 O2 sensor ticks (T-AUD-260)
+        active_number_of_banks, active_downstream_o2_present = derive_pid13_o2_gates(pid13_values)
         active_has_maf_sensor = False
         active_has_map_sensor = False
         active_upstream_o2_type = "NARROWBAND"
-        active_downstream_o2_present = False
         active_egr_equipped = False
         active_cylinder_count = 4
         active_induction_type = "NATURALLY_ASPIRATED"
@@ -776,6 +792,7 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "active_egr_equipped": active_egr_equipped,
         "active_cylinder_count": active_cylinder_count,
         "active_induction_type": active_induction_type,
+        **pid13_values,
         
         "triage_tier_1": triage_tier_1,
         "triage_tier_2": triage_tier_2,
