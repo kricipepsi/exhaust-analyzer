@@ -179,6 +179,8 @@ _GATING_KEY_WILL_NOT_START: str = "engine_state:will_not_start"  # wiki: 07 RULE
 _PRUNE_REASON_HARDWARE_GATE: str = "hardware_gate"  # T-COMA-18 (F-C1-6); consumer: as _PRUNE_REASON_FAMILY_GATE
 _GDI_PRECONDITION: str = "gdi_equipped: true"  # RM-004 (rules/rich_mixture.json)
 _GATING_KEY_GDI: str = "precondition:gdi_equipped"
+_GATING_KEY_VPWR: str = "control_module_voltage_v:out_of_band"
+_QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"  # mirrors comlab/core/perception_contradiction.py:45
 
 class ControlPlausibilityState(StrEnum):
     """C3 electrical-reference producer states for ECU/control fault scoring."""
@@ -1244,6 +1246,33 @@ def _hardware_gate(rule: Rule, payload: dict[str, Any]) -> bool:
     return horizon is not None and str(horizon) != "HORIZON_MODERN"
 
 
+def _vpwr_gate(rule: Rule, payload: dict[str, Any]) -> bool:
+    """True when a sensor-fault rule must be suppressed on an out-of-band rail.
+
+    T-COMV2-VPWR-GATE-1: suppress sensor-fault routing on bad rail
+    (wiki 08_scoring_to_fusion_rework.md:101, 02_lab_input_contract.md:142).
+    Reads ``perception_result.qualifiers`` via ``getattr`` or ``dict.get`` to
+    keep the shim's COMLab import firewall.
+    """
+    if rule.fault_family is not FaultFamily.SENSOR_FAULT:
+        return False
+    pr = payload.get("perception_result")
+    if pr is None:
+        return False
+    if hasattr(pr, "qualifiers"):
+        qualifiers = getattr(pr, "qualifiers")
+    elif isinstance(pr, dict):
+        qualifiers = pr.get("qualifiers")
+    else:
+        return False
+    if not qualifiers or isinstance(qualifiers, (str, bytes)):
+        return False
+    try:
+        return _QUALIFIER_RAIL_OUT_OF_BAND in qualifiers
+    except TypeError:
+        return False
+
+
 def _non_starter_gate(payload: dict[str, Any]) -> bool:
     """True when the routing directive marks a will_not_start session (wiki 07 RULE_LAB_SUPPRESSION).
 
@@ -1455,6 +1484,15 @@ class RegistryV2Router:
                         "rule_id": rule.rule_id,
                         "prune_reason": _PRUNE_REASON_HARDWARE_GATE,
                         "failed_gating_key": _GATING_KEY_GDI,
+                    }
+                )
+                continue
+            if _vpwr_gate(rule, payload):
+                pruned_rules.append(
+                    {
+                        "rule_id": rule.rule_id,
+                        "prune_reason": _PRUNE_REASON_FAMILY_GATE,
+                        "failed_gating_key": _GATING_KEY_VPWR,
                     }
                 )
                 continue
