@@ -317,7 +317,7 @@ CK0393,K2733,labs/comlab/registry/rules/ecu_fault.json,177,rule base_weight,0.75
 CK0394,K2734,labs/comlab/registry/rules/ecu_fault.json,179,rule confidence_ceiling,0.85,score,EF-003,INTERNAL_PARAMETER,T-FX-6 §PerceptionContradictionResult,,
 CK0395,K2756,labs/comlab/registry/rules/ecu_fault.json,208,ECU internal DTC range,P0600-P0699,DTC,EF-004 ECU_INTERNAL_HISTORY gate,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
 CK0396,K2760,labs/comlab/registry/rules/ecu_fault.json,227,rule base_weight,0.85,score,EF-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0397,K2767,labs/comlab/registry/rules/ecu_fault.json,242,triangle valid band CO+CO2+O2,14 – 16,% vol,EF-005 SAMPLE_INVALID gate (outside = unphysical),DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,"GAS_VOCABULARY §10.6 calls only < 14 and ≥ 18 sample-invalid; 16–18 is EXTERNAL_O2_SUSPECT (W1327), not unphysical; T-AUD-23c: defensible or too small, no fix"
+CK0397,K2767,labs/comlab/registry/rules/ecu_fault.json,242,triangle valid band CO+CO2+O2,"[14, 18]",% vol,EF-005 SAMPLE_INVALID gate (outside = unphysical),DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,"GAS_VOCABULARY §10.6 calls only < 14 and ≥ 18 sample-invalid; 16–18 is EXTERNAL_O2_SUSPECT (W1327), not unphysical; T-AUD-23c: defensible or too small, no fix; RESOLVED re-valued T-AUD-242: line now [14, 18]"
 CK0398,K2773,labs/comlab/registry/rules/ecu_fault.json,263,rule base_weight,0.7,score,EF-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0399,K2774,labs/comlab/registry/rules/ecu_fault.json,265,rule confidence_ceiling,0.8,score,EF-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0400,K2783,labs/comlab/registry/rules/exhaust_leak.json,8,,,,,NON_DOMAIN,,,
@@ -360,7 +360,7 @@ CK0436,K2901,labs/comlab/registry/rules/invalid_input.json,43,o2,> 18.0,% vol,"I
 CK0437,K2904,labs/comlab/registry/rules/invalid_input.json,51,co2,< 5.0,% vol,"II-002, GATING",DIAGNOSTIC_THRESHOLD,master_gas_guide §2,,
 CK0438,K2906,labs/comlab/registry/rules/invalid_input.json,58,rule base_weight,0.95,score,II-002,INTERNAL_PARAMETER,master_gas_guide §2,,
 CK0439,K2907,labs/comlab/registry/rules/invalid_input.json,60,rule confidence_ceiling,0.95,score,II-002,INTERNAL_PARAMETER,master_gas_guide §2,,
-CK0440,K2914,labs/comlab/registry/rules/lean_condition.json,8,lambda_chem (Brettschneider),≥ 1.05,-,LC-001 classic lean condition,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,the wiki gives LEAN_MIXTURE as λ > 1.05 (W0416); 1.03 – 1.07 is the vocabulary's BORDERLINE_LEAN band (W1242); T-AUD-23c: fix row T-AUD-24i; RESOLVED T-AUD-24i
+CK0440,K2914,labs/comlab/registry/rules/lean_condition.json,8,lambda_chem (Brettschneider),> 1.05,-,LC-001 classic lean condition,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,the wiki gives LEAN_MIXTURE as λ > 1.05 (W0416); 1.03 – 1.07 is the vocabulary's BORDERLINE_LEAN band (W1242); T-AUD-23c: fix row T-AUD-24i; RESOLVED T-AUD-24i; RESOLVED re-valued T-AUD-242: line now > 1.05
 CK0441,K2917,labs/comlab/registry/rules/lean_condition.json,20,longft1,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0442,K2920,labs/comlab/registry/rules/lean_condition.json,28,shrtft1,≥ 5.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0443,K2925,labs/comlab/registry/rules/lean_condition.json,45,rule base_weight,0.85,score,LC-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
