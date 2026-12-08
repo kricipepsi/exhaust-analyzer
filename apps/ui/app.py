@@ -42,7 +42,7 @@ from ui_payload import (
     ADV_MAF_GPS_MIN, ADV_MAF_GPS_MAX, ADV_PRESSURE_MIN, ADV_PRESSURE_MAX,
     ADV_LAMBDA_WOT_MIN, ADV_LAMBDA_WOT_MAX, ADV_CO2_MIN, ADV_CO2_MAX,
     ADV_O2_ELEV_MIN, ADV_O2_ELEV_MAX, ADV_DTC_COUNT_MIN, ADV_DTC_COUNT_MAX,
-    ADV_WARMUP_MIN, ADV_WARMUP_MAX, ADV_MILES_MIN, ADV_MILES_MAX
+    ADV_WARMUP_MIN, ADV_WARMUP_MAX, ADV_KM_SINCE_CLEAR_MIN, ADV_KM_SINCE_CLEAR_MAX
 )
 
 # Page configuration
@@ -135,7 +135,7 @@ adv_pending_dtc_count = None
 adv_permanent_dtc_count = None
 adv_mode06_min_margin_pct = None
 adv_warmup_cycles_since_clear = None
-adv_miles_since_clear = None
+adv_km_since_clear = None
 
 # Load Mode $06 dictionary for live component lookup
 MODE06_DICT = {}
@@ -738,7 +738,7 @@ with col_main:
             with ac9_1:
                 adv_readiness_supported_complete_bool = st.selectbox("readiness_supported_complete_bool", options=["—", "True", "False"], index=0, key="adv_readiness_supported_complete_bool", help=FIELD_HELP["readiness_supported_complete_bool"].get_tooltip())
                 adv_permanent_dtc_count = st.number_input("permanent_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_permanent_dtc_count", help=FIELD_HELP["permanent_dtc_count"].get_tooltip())
-                adv_miles_since_clear = st.number_input("miles_since_clear", min_value=ADV_MILES_MIN, max_value=ADV_MILES_MAX, value=None, step=1, key="adv_miles_since_clear", help=FIELD_HELP["miles_since_clear"].get_tooltip())
+                adv_km_since_clear = st.number_input("km_since_clear (PID $31)", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key="adv_km_since_clear", help=FIELD_HELP["km_since_clear"].get_tooltip())
             with ac9_2:
                 adv_stored_dtc_count = st.number_input("stored_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_stored_dtc_count", help=FIELD_HELP["stored_dtc_count"].get_tooltip())
                 adv_mode06_min_margin_pct = st.number_input("mode06_min_margin_pct (%)", min_value=-100.0, max_value=100.0, value=None, key="adv_mode06_min_margin_pct", help=FIELD_HELP["mode06_min_margin_pct"].get_tooltip())
@@ -874,7 +874,7 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "permanent_dtc_count": adv_permanent_dtc_count,
         "mode06_min_margin_pct": adv_mode06_min_margin_pct,
         "warmup_cycles_since_clear": adv_warmup_cycles_since_clear,
-        "miles_since_clear": adv_miles_since_clear,
+        "km_since_clear": adv_km_since_clear,
     }
 
     issues = validate_widgets(widgets)

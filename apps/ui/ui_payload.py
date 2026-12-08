@@ -108,6 +108,10 @@ ADV_WARMUP_MIN = 0
 ADV_WARMUP_MAX = 255
 ADV_MILES_MIN = 0
 ADV_MILES_MAX = 65535
+# T-AUD-258: the form takes Mode $01 PID $31 in km (its SAE J1979 unit); the payload converts it to the internal miles.
+ADV_KM_SINCE_CLEAR_MIN = 0
+ADV_KM_SINCE_CLEAR_MAX = 65535
+KM_PER_MILE = 1.609344
 
 @dataclass
 class FieldHelp:
@@ -698,11 +702,14 @@ FIELD_HELP: dict[str, FieldHelp] = {
         max_val=ADV_WARMUP_MAX,
         unit="cycles"
     ),
-    "miles_since_clear": FieldHelp(
-        explanation="Vehicle distance traveled since DTC memory was cleared.",
-        min_val=ADV_MILES_MIN,
-        max_val=ADV_MILES_MAX,
-        unit="miles"
+    "km_since_clear": FieldHelp(
+        explanation=(
+            "Distance driven since the DTC memory was cleared: Mode $01 PID $31, in km as SAE J1979 reports it. "
+            "If your scan tool shows miles, multiply by 1.609."
+        ),
+        min_val=ADV_KM_SINCE_CLEAR_MIN,
+        max_val=ADV_KM_SINCE_CLEAR_MAX,
+        unit="km"
     ),
 
     # Non-widget internal logic control flags accessed from widgets dictionary
@@ -1166,11 +1173,14 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             "permanent_dtc_count",
             "mode06_min_margin_pct",
             "warmup_cycles_since_clear",
-            "miles_since_clear",
         ):
             val = widgets.get(field)
             if val is not None and str(val).strip() != "":
                 obd[field] = float(val)
+        # T-AUD-258: PID $31 comes in km; the labs keep the internal key in miles (C9 reset age >= 200 miles).
+        km = widgets.get("km_since_clear")
+        if km is not None and str(km).strip() != "":
+            obd["miles_since_clear"] = float(round(float(km) / KM_PER_MILE))
                 
         # Advanced booleans (selectbox maps to boolean/None)
         for field in ("bidirectional_fuel_response_ok_bool", "readiness_supported_complete_bool"):
