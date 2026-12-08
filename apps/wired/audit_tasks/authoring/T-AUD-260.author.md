@@ -33,3 +33,11 @@ T-AUD-260: basic mode reads PID $13 ticks for bank count and downstream O2; one 
 
 ### Cold read ###
 cold read 2026-12-08: skipped, plan-gated (Plan REQUIRED: the plan review reads the spec).
+
+### Correction history ###
+- 2026-12-08 plan approval: Cowork + Codex plan review (`C:/4DApp/recheck/codex/T-AUD-260-plan_review.md`, PROCEED
+  AFTER CORRECTIONS): C1-C5 written into the task file (one gate source; tests 12, 13, 15, 9; step 1 as two runs).
+  Upheld 2 High, 1 Medium, 2 Low; not upheld 1 Low (the import-error red gate is acceptable).
+- 2026-12-08 correction 1 (Cowork inline, after Codex result review APPROVE WITH CORRECTIONS,
+  `C:/4DApp/recheck/codex/T-AUD-260_review.md`): 2 Low upheld — literal label pairs; AppTest run forwards the ticks
+  (fails without `**pid13_values`: `1 failed, 13 passed`). After: 14 passed; UI 131; ruff clean.
