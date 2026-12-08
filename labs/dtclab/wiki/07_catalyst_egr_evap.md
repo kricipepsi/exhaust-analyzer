@@ -53,7 +53,7 @@ value near the minimum limit indicates a degrading catalyst before P0420 confirm
 | Test | Pass | Fail |
 |---|---|---|
 | Idle backpressure | < 1.5 psi | ≥ 1.5 psi |
-| 2500 RPM backpressure | ≤ 1.5 psi | > 1.5 psi |
+| 2500 RPM backpressure | < 3.0 psi | ≥ 3.0 psi |
 | Snap-throttle peak | ≤ 5 psi | > 5 psi |
 | IR delta (outlet − inlet) | ≥ 20°C | < 20°C |
 

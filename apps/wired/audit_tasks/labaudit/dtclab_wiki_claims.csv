@@ -341,8 +341,8 @@ TW0339,C0388,wiki/07_catalyst_egr_evap.md,48,,,,,NON_DOMAIN,,
 TW0340,C0389,wiki/07_catalyst_egr_evap.md,49,,,,,NON_DOMAIN,,
 TW0341,C0390,wiki/07_catalyst_egr_evap.md,55,exhaust backpressure healthy idle ceiling,< 1.5,psi,idle,DIAGNOSTIC_THRESHOLD,,
 TW0342,C0390,wiki/07_catalyst_egr_evap.md,55,exhaust backpressure clogged idle floor,≥ 1.5,psi,idle,DIAGNOSTIC_THRESHOLD,,
-TW0343,C0391,wiki/07_catalyst_egr_evap.md,56,exhaust backpressure healthy 2500 RPM ceiling,≤ 1.5,psi,2500 rpm,DIAGNOSTIC_THRESHOLD,,RESOLVED T-AUD-73 (was < 3.0)
-TW0344,C0391,wiki/07_catalyst_egr_evap.md,56,exhaust backpressure clogged 2500 RPM floor,> 1.5,psi,2500 rpm,DIAGNOSTIC_THRESHOLD,,RESOLVED T-AUD-73 (was ≥ 3.0)
+TW0343,C0391,wiki/07_catalyst_egr_evap.md,56,exhaust backpressure healthy 2500 RPM ceiling,< 3.0,psi,2500 rpm,DIAGNOSTIC_THRESHOLD,,RESOLVED T-AUD-249 (T-AUD-244: was ≤ 1.5 from T-AUD-73; Walker ≤ 3 psi)
+TW0344,C0391,wiki/07_catalyst_egr_evap.md,56,exhaust backpressure clogged 2500 RPM floor,≥ 3.0,psi,2500 rpm,DIAGNOSTIC_THRESHOLD,,RESOLVED T-AUD-249 (T-AUD-244: was > 1.5 from T-AUD-73)
 TW0345,C0392,wiki/07_catalyst_egr_evap.md,57,exhaust backpressure healthy snap-throttle ceiling,≤ 5,psi,snap-throttle,DIAGNOSTIC_THRESHOLD,,
 TW0346,C0392,wiki/07_catalyst_egr_evap.md,57,exhaust backpressure clogged snap-throttle floor,> 5,psi,snap-throttle,DIAGNOSTIC_THRESHOLD,,
 TW0347,C0393,wiki/07_catalyst_egr_evap.md,58,catalyst IR temperature delta healthy,≥ 20,°C,outlet minus inlet,DIAGNOSTIC_THRESHOLD,,

@@ -389,7 +389,7 @@ C0387,wiki/07_catalyst_egr_evap.md,46,805a714fe8,,model (`T-OBDV2-3`); the chemi
 C0388,wiki/07_catalyst_egr_evap.md,48,9741e16562,,**Mode `$06` early warning:** MID `$21` (Bank 1 catalyst) TID `$81` (OSC test). A
 C0389,wiki/07_catalyst_egr_evap.md,49,443f09a9fc,,value near the minimum limit indicates a degrading catalyst before P0420 confirms.
 C0390,wiki/07_catalyst_egr_evap.md,55,c37a33ccdb,,| Idle backpressure | < 1.5 psi | ≥ 1.5 psi |
-C0391,wiki/07_catalyst_egr_evap.md,56,f6fe8944cb,,| 2500 RPM backpressure | ≤ 1.5 psi | > 1.5 psi |
+C0391,wiki/07_catalyst_egr_evap.md,56,0577923bfd,,| 2500 RPM backpressure | < 3.0 psi | ≥ 3.0 psi |
 C0392,wiki/07_catalyst_egr_evap.md,57,018817b8ce,,| Snap-throttle peak | ≤ 5 psi | > 5 psi |
 C0393,wiki/07_catalyst_egr_evap.md,58,4d43c83e6f,,| IR delta (outlet − inlet) | ≥ 20°C | < 20°C |
 C0394,wiki/07_catalyst_egr_evap.md,62,c3b13298c9,,## 7.2 EGR valve malfunction — P0400 – P0409
