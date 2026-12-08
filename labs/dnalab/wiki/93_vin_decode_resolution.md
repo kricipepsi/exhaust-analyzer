@@ -22,7 +22,7 @@ can be split into `full` | `basic`. (DNA10 Q2, and partly Q4/Q8.)
 
 ```
 # source: ISO 3779 / 4030 + NHTSA 49 CFR 565 (standards); Grokipedia Porsche VIN (industry, 2024)
-# finding: VDS (positions 4–8) is engine-precise in North America but frequently a "ZZZ" placeholder in Europe/RoW
+# finding: VDS (positions 4–8 under 49 CFR 565, check digit at 9; 4–9 under ISO 3779) is engine-precise in North America but frequently a "ZZZ" placeholder in Europe/RoW
 routes-to: VINLab decode-confidence field   (confidence must be region-aware, not uniform)
 routes-to: COMLab identity-channel trust    (identity prior weaker for RoW VINs)
 routes-to: deferred full/basic tier         (this is the empirical basis for the split)

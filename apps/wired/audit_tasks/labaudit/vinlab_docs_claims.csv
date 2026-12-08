@@ -9,12 +9,12 @@ VD0007,C0010,docs/PRD_VINLab.md,53,,,,,NON_DOMAIN,,
 VD0008,C0011,docs/PRD_VINLab.md,57,,,,,NON_DOMAIN,,
 VD0009,C0012,docs/PRD_VINLab.md,59,VIN length,17,char,SAE J853 / NHTSA 49 CFR Part 565,LEGAL_LIMIT,VW0008,
 VD0010,C0013,docs/PRD_VINLab.md,60,VIN WMI position range,1–3,position,ISO 3779,LEGAL_LIMIT,NW0184,
-VD0011,C0014,docs/PRD_VINLab.md,61,VIN VDS position range,4–9,position,ISO 3779,LEGAL_LIMIT,,differs from NW0183 (4–8)
+VD0011,C0014,docs/PRD_VINLab.md,61,VIN VDS position range,4–9,position,ISO 3779,LEGAL_LIMIT,,"CONFIRMED 20261207b (ISO 3779:2009 quote, VDS six characters); NW0183 qualified in T-AUD-254"
 VD0012,C0014,docs/PRD_VINLab.md,61,VIN VIS position range,10–17,position,ISO 3779,LEGAL_LIMIT,,
 VD0013,C0015,docs/PRD_VINLab.md,62,VIN model year position,10,position,ISO 3779,LEGAL_LIMIT,NW0189,
 VD0014,C0016,docs/PRD_VINLab.md,64,VIN year code L,1990,year,"SAE J853, pos 10",INTERNAL_PARAMETER,VW0010,
 VD0015,C0017,docs/PRD_VINLab.md,65,low-volume WMI marker char at vin[2],9,-,"SAE J853, pos 3",LEGAL_LIMIT,,
-VD0016,C0017,docs/PRD_VINLab.md,65,low-volume WMI relocated identifier positions,12–13,position,"SAE J853, vin[2]=='9'",LEGAL_LIMIT,,
+VD0016,C0017,docs/PRD_VINLab.md,65,low-volume WMI relocated identifier positions,12–14,position,"49 CFR 565.15, ISO 3779, vin[2]=='9'",LEGAL_LIMIT,,"RESOLVED T-AUD-255 (20261207b: 49 CFR 565.15 quote, 12-14; was 12–13)"
 VD0017,C0018,docs/PRD_VINLab.md,69,,,,,NON_DOMAIN,,
 VD0018,C0019,docs/PRD_VINLab.md,70,,,,,NON_DOMAIN,,
 VD0019,C0024,docs/PRD_VINLab.md,81,cylinder fallback trigger,0,cylinders,after CSV and vref.db,INTERNAL_PARAMETER,VW0156,
@@ -248,7 +248,7 @@ VD0246,C0264,docs/LLD_VINLab.md,185,HORIZON_ADAPTIVE model years,2001-2010,year,
 VD0247,C0265,docs/LLD_VINLab.md,190,,,,,NON_DOMAIN,,
 VD0248,C0267,docs/LLD_VINLab.md,195,,,,,NON_DOMAIN,,
 VD0249,C0268,docs/LLD_VINLab.md,196,,,,,NON_DOMAIN,,
-VD0250,C0269,docs/LLD_VINLab.md,197,wideband O2 adoption model year,>= 2001,year,GDI or PORT_INJECTION,TYPICAL_RANGE,,
+VD0250,C0269,docs/LLD_VINLab.md,197,wideband O2 adoption model year,>= 2001,year,GDI or PORT_INJECTION,TYPICAL_RANGE,,RULED T-AUD-215: kept as a default (47/52 hinted vref.db engines from MY2000 are WB); not a standard (Ford 2012 MY switching HO2S)
 VD0251,C0270,docs/LLD_VINLab.md,198,unknown model_year O2 fallback year,2000,year,upstream_o2_type derivation,INTERNAL_PARAMETER,,
 VD0252,C0273,docs/LLD_VINLab.md,210,displacement fallback unresolved bound,<= 0,L,cylinder_heuristic,INTERNAL_PARAMETER,VW0159,
 VD0253,C0273,docs/LLD_VINLab.md,210,displacement fallback unresolved cylinders,0,cylinders,disp <= 0,INTERNAL_PARAMETER,VW0160,

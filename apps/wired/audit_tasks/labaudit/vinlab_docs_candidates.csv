@@ -14,8 +14,8 @@ C0012,docs/PRD_VINLab.md,59,703fc4ad83,,**Context.** The 17-character VIN (ISO 3
 C0013,docs/PRD_VINLab.md,60,3681e8ef1a,,"the World Manufacturer Identifier (positions 1–3), the Vehicle Descriptor Section"
 C0014,docs/PRD_VINLab.md,61,8d9c75d353,,"(positions 4–9), and the Vehicle Identifier Section (positions 10–17, with the model"
 C0015,docs/PRD_VINLab.md,62,a467b2c0af,,year at position 10). Decoding a VIN to a usable engine profile is not a pure
-C0016,docs/PRD_VINLab.md,64,0cfcbb6146,,"year code `L` is 1990 inside the scope, low-volume manufacturers (SAE J853,"
-C0017,docs/PRD_VINLab.md,65,810054cb25,,"`vin[2] == '9'`) place their identifier at positions 12–13, and many engine attributes"
+C0016,docs/PRD_VINLab.md,64,de1563a56e,,"year code `L` is 1990 inside the scope, low-volume manufacturers (49 CFR 565.15, ISO 3779;"
+C0017,docs/PRD_VINLab.md,65,3be2cb803b,,"`vin[2] == '9'`) place their identifier at positions 12–14, and many engine attributes"
 C0018,docs/PRD_VINLab.md,69,119db4b9fb,,**Why now.** The 4D engine needs a vehicle profile to *filter* the diagnosis — to hide
 C0019,docs/PRD_VINLab.md,70,550993eca3,,"bank-2 inputs on an inline engine, suppress turbo-boost fields on a naturally-aspirated"
 C0020,docs/PRD_VINLab.md,76,89f80fe207,NON_DOMAIN,"**What recently became possible (v2 sibling split, T-RM-2-DNA, 2026-06-06).** VINLab"
@@ -267,7 +267,7 @@ C0265,docs/LLD_VINLab.md,190,175554696c,,## 11. Upstream-O2 Derivation (`overlay
 C0266,docs/LLD_VINLab.md,192,ca9c581d83,NON_DOMAIN,Source: `OBD_VOCABULARY.md §4.3` + `SEMANTIC_CONTRACT §6.3`.
 C0267,docs/LLD_VINLab.md,195,576ef2dd90,,"o2_type_hint == ""WB""                          → WIDEBAND_AFR"
 C0268,docs/LLD_VINLab.md,196,27598267a5,,"o2_type_hint == ""NB""                          → NARROWBAND       # explicit hint wins"
-C0269,docs/LLD_VINLab.md,197,d048ba8654,,"year >= 2001 and fuel ∈ {GDI, PORT_INJECTION} → WIDEBAND_AFR     # WB standard ~2001"
+C0269,docs/LLD_VINLab.md,197,36ede09cbc,,"year >= 2001 and fuel ∈ {GDI, PORT_INJECTION} → WIDEBAND_AFR     # default: 47/52 hinted vref.db engines from MY2000 are WB (T-AUD-215); not universal"
 C0270,docs/LLD_VINLab.md,198,481f7ec2b4,,"# year = model_year, or 2000 when the model year is unknown"
 C0271,docs/LLD_VINLab.md,205,77e6af429c,NON_DOMAIN,## 12. Cylinder Heuristic Constants (`overlay/cylinder_heuristic.py`)
 C0272,docs/LLD_VINLab.md,207,765d669b64,NON_DOMAIN,Displacement-band fallback (`# source: T-VL-7 task spec`):

@@ -194,7 +194,7 @@ Source: `OBD_VOCABULARY.md §4.3` + `SEMANTIC_CONTRACT §6.3`.
 ```python
 o2_type_hint == "WB"                          → WIDEBAND_AFR
 o2_type_hint == "NB"                          → NARROWBAND       # explicit hint wins
-year >= 2001 and fuel ∈ {GDI, PORT_INJECTION} → WIDEBAND_AFR     # WB standard ~2001
+year >= 2001 and fuel ∈ {GDI, PORT_INJECTION} → WIDEBAND_AFR     # default: 47/52 hinted vref.db engines from MY2000 are WB (T-AUD-215); not universal
 # year = model_year, or 2000 when the model year is unknown
 fuel == CARBURETOR                            → NARROWBAND
 default                                        → NARROWBAND

@@ -16,56 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-166` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | obdlab docs trim encoding claims |
-| `T-AUD-231` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | obdlab docs input envelope claims |
-| `T-AUD-232` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | obdlab docs o2 voltage band claims |
-| `T-AUD-234` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | obdlab docs gas reference triage |
-| `T-AUD-235` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | crosscheck mismatch recheck |
-| `T-AUD-165` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 10 min | vpwr test vacuous v1 assert |
-| `T-AUD-168` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 20 min | v2 obd operator boundary tests |
-| `T-AUD-228` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 20 min | docs routing tag count claims |
-| `T-AUD-229` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 20 min | docs stress idle 4000 rpm claims |
-| `T-AUD-230` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 15 min | docs backpressure 2500 claims |
-| `T-AUD-233` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 15 min | obdlab docs wot ve skew claims |
+| `T-AUD-214` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | vinlab bmw numeric code cylinders |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-166` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The OBDLab docs state the trim bounds the code enforces (SAE J1979, each trim and the two-PID sum) instead of the retired OBD-rail bounds; the ADR lines that record the old decision are ruled historic
-  `repo\apps\wired\audit_tasks/T-AUD-166_obdlab_docs_trim_encoding_claims(2).md`
-
-**`T-AUD-231` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The OBDLab docs, the COMLab wiki and their registers agree with the code on the ObdLabDnaView field count (9), and the two stale wiki register values (ve_pct, intake air temperature) follow their wiki
-  `repo\apps\wired\audit_tasks/T-AUD-231_obdlab_docs_input_envelope_claims(2).md`
-
-**`T-AUD-232` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The OBDLab HLD and LLD state the narrowband zones the code uses (λ 1.00 for 0.41–0.59 V, λ 0.95 for 0.60–0.90 V, rich boundary 0.60) and each clamp-threshold claim carries its ruling.
-  `repo\apps\wired\audit_tasks/T-AUD-232_obdlab_docs_o2_voltage_band_claims(2).md`
-
-**`T-AUD-234` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 12 claims has one triage row in `codeaudit/docs_suspect_triage.csv` (class, fix side, group, a rationale that cites both sides) and a `RULED TRIAGED:` note in its register row.
-  `repo\apps\wired\audit_tasks/T-AUD-234_obdlab_docs_gas_reference_triage(2).md`
-
-**`T-AUD-235` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 15 MISMATCH rows is re-checked against today's code and wiki lines: a row whose sides now agree reads MATCH, a row that still differs says why (the ruling that keeps it, or "no ruling foun
-  `repo\apps\wired\audit_tasks/T-AUD-235_crosscheck_mismatch_recheck(2).md`
-
-**`T-AUD-165` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `labs/comlab/tests/e2e/test_real_routing.py` asserts nothing about a v1 code that the v2 router cannot emit.
-  `repo\apps\wired\audit_tasks/T-AUD-165_vpwr_test_vacuous_v1_assert(1).md`
-
-**`T-AUD-168` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Each operator branch of `registry/integration_shim.py::_check_obd_evidence` has a boundary test, so a flipped comparison fails a test.
-  `repo\apps\wired\audit_tasks/T-AUD-168_v2_obd_operator_boundary_tests(1).md`
-
-**`T-AUD-228` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The seven docs claims below no longer disagree in silence with the DTCRoutingTag count (17) or the family count (16): two live DTCLab doc lines are fixed, five dated or quoted lines are ruled.
-  `repo\apps\wired\audit_tasks/T-AUD-228_docs_routing_tag_count_claims(1).md`
-
-**`T-AUD-229` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The nine fixed-speed docs claims linked to the stress-idle speed OW0004 (~3750 rpm) are each either fixed to the stress-idle point or unlinked as another quantity.
-  `repo\apps\wired\audit_tasks/T-AUD-229_docs_stress_idle_4000_rpm_claims(1).md`
-
-**`T-AUD-230` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The fast-idle backpressure row of both OBD_VOCABULARY.md copies states the DTCLab wiki's ruled threshold (≤ 1.5 psi pass, > 1.5 psi fail).
-  `repo\apps\wired\audit_tasks/T-AUD-230_docs_backpressure_2500_claims(1).md`
-
-**`T-AUD-233` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — LLD_OBDLab.md states the code's VE skew cutoff (85.0, as its own line 179 already does) and the WOT-gate claims carry their ruling.
-  `repo\apps\wired\audit_tasks/T-AUD-233_obdlab_docs_wot_ve_skew_claims(1).md`
+**`T-AUD-214` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — For a BMW numeric-first engine code (three leading digits, for example `206S4`), `infer_cylinder` takes the cylinder count from the code's third digit, not from displacement.
+  `repo\apps\wired\audit_tasks/T-AUD-214_vinlab_bmw_numeric_code_cylinders(2).md`
 
 ## Distribution
 
-- **2/5** — 5: T-AUD-166, T-AUD-231, T-AUD-232, T-AUD-234, T-AUD-235
-- **1/5** — 6: T-AUD-165, T-AUD-168, T-AUD-228, T-AUD-229, T-AUD-230, T-AUD-233
+- **2/5** — 1: T-AUD-214

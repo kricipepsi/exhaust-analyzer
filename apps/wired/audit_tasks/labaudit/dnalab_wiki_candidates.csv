@@ -221,7 +221,7 @@ C0219,wiki/93_vin_decode_resolution.md,12,d06b0383e8,NON_DOMAIN,"related_chunks:
 C0220,wiki/93_vin_decode_resolution.md,15,6773c1a666,,# VIN-decode resolution for 1990–2010 petrol cars
 C0221,wiki/93_vin_decode_resolution.md,19,aaa71860e4,,"can be split into `full` | `basic`. (DNA10 Q2, and partly Q4/Q8.)"
 C0222,wiki/93_vin_decode_resolution.md,24,dd60100c61,,"# source: ISO 3779 / 4030 + NHTSA 49 CFR 565 (standards); Grokipedia Porsche VIN (industry, 2024)"
-C0223,wiki/93_vin_decode_resolution.md,25,f4bda6f2a6,,"# finding: VDS (positions 4–8) is engine-precise in North America but frequently a ""ZZZ"" placeholder in Europe/RoW"
+C0223,wiki/93_vin_decode_resolution.md,25,a1225b1865,,"# finding: VDS (positions 4–8 under 49 CFR 565, check digit at 9; 4–9 under ISO 3779) is engine-precise in North America but frequently a ""ZZZ"" placeholder in Europe/RoW"
 C0224,wiki/93_vin_decode_resolution.md,33,6db9384c7e,,| 1–3 | WMI | country + manufacturer + division — **100% reliable** | same — **100% reliable** |
 C0225,wiki/93_vin_decode_resolution.md,34,06445ceaf5,,"| 4–8 | VDS | model, body, restraint, **exact engine code** — highly detailed | **often `ZZZ` placeholder** — blind to engine/fuel/induction/emissions |"
 C0226,wiki/93_vin_decode_resolution.md,35,f10fe626f5,,| 9 | check digit | modulo-11 check digit (catches transcription errors) | generic filler — no check-digit security |
