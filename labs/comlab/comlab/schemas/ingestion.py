@@ -423,6 +423,8 @@ class OBDLiveDataPayload(BaseModel):
     # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
     miles_since_clear: int | None = Field(default=None, ge=0)
     # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
+    clear_counters_unsupported_bool: bool | None = Field(default=None)
+    # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
 
 
 class SecondOperatingPointFrame(BaseModel):

@@ -140,6 +140,7 @@ adv_permanent_dtc_count = None
 adv_mode06_min_margin_pct = None
 adv_warmup_cycles_since_clear = None
 adv_km_since_clear = None
+adv_clear_counters_unsupported = False
 
 # Load Mode $06 dictionary for live component lookup
 MODE06_DICT = {}
@@ -764,6 +765,9 @@ with col_main:
                     )
                 adv_permanent_dtc_count = st.number_input("permanent_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_permanent_dtc_count", help=FIELD_HELP["permanent_dtc_count"].get_tooltip())
                 adv_km_since_clear = st.number_input("km_since_clear (PID $31)", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key="adv_km_since_clear", help=FIELD_HELP["km_since_clear"].get_tooltip())
+                adv_clear_counters_unsupported = st.checkbox("PIDs $30/$31 not supported by this car", value=False, key="adv_clear_counters_unsupported", help=FIELD_HELP["clear_counters_unsupported"].get_tooltip())
+                if adv_clear_counters_unsupported:
+                    st.caption("C9 relies on readiness alone: the reset age (warm-ups and distance since clear) is not measured.")
             with ac9_2:
                 adv_stored_dtc_count = st.number_input("stored_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_stored_dtc_count", help=FIELD_HELP["stored_dtc_count"].get_tooltip())
                 adv_mode06_min_margin_pct = st.number_input("mode06_min_margin_pct (%)", min_value=-100.0, max_value=100.0, value=None, key="adv_mode06_min_margin_pct", help=FIELD_HELP["mode06_min_margin_pct"].get_tooltip())
@@ -901,6 +905,7 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "mode06_min_margin_pct": adv_mode06_min_margin_pct,
         "warmup_cycles_since_clear": adv_warmup_cycles_since_clear,
         "km_since_clear": adv_km_since_clear,
+        "clear_counters_unsupported": adv_clear_counters_unsupported,
     }
 
     issues = validate_widgets(widgets)
