@@ -1,0 +1,48 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-313",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-313_fact_register(3).md",
+  "date": "2026-12-09",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "P0/P1 pin 4337 non-NON_DOMAIN claims; the R1 registers hold 3830, and the sidecar's own class breakdown sums to 3830.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-313_fact_register(3).md:45",
+      "task_says": "a last line `OK facts: <F> facts, 4337 claims; domain code claims 947 each in one fact; status ` then the count per status",
+      "tree_says": "5577 claims, 1747 NON_DOMAIN, 3830 not NON_DOMAIN; sidecar item 1: DIAGNOSTIC_THRESHOLD 1641 + INTERNAL_PARAMETER 973 + TYPICAL_RANGE 448 + ANALYSER_SPEC 301 + RULE_OF_THUMB 187 + PHYSICAL_CONSTANT 149 + LEGAL_LIMIT 131 = 3830",
+      "settling_command": "cd C:/4DApp/repo && C:/4DApp/.venv/Scripts/python -I -c \"import csv,glob;r=sorted(glob.glob('apps/wired/audit_tasks/codeaudit/claims_*.csv'))+sorted(glob.glob('apps/wired/audit_tasks/labaudit/*_wiki_claims.csv'))+['labs/gaslab/audit_tasks/wikiaudit/claims.csv'];x=[c for f in r for c in csv.DictReader(open(f,encoding='utf-8',newline=''))];print(len(x),sum(c['class']!='NON_DOMAIN' for c in x),1641+973+448+301+187+149+131)\"",
+      "settling_output": "5577 3830 3830",
+      "severity": "soft",
+      "chosen_interpretation": "facts.py prints the measured claim count (3830) in the P1 line; nothing is hard-coded. Cowork can correct the pinned literal from this evidence; the built files do not depend on it.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R1 says the labaudit *_wiki_claims.csv glob is 7 files; it is 6. With wikiaudit/claims.csv the wiki registers are 7, and the 11 registers total P0's 5577.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-313_fact_register(3).md:52",
+      "task_says": "and every `apps/wired/audit_tasks/labaudit/*_wiki_claims.csv` (7 files; not the `*_docs_claims.csv`). Links:",
+      "tree_says": "comlab_wiki_claims.csv dnalab_wiki_claims.csv dtclab_wiki_claims.csv obdlab_wiki_claims.csv symptomlab_wiki_claims.csv vinlab_wiki_claims.csv",
+      "settling_command": "cd C:/4DApp/repo && ls apps/wired/audit_tasks/labaudit/*_wiki_claims.csv | wc -l",
+      "settling_output": "6",
+      "severity": "soft",
+      "chosen_interpretation": "Read every file of the glob (6) plus labs/gaslab/audit_tasks/wikiaudit/claims.csv: 7 wiki registers, 5577 claims in all, which matches P0.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action and preconditions run: fresh, checked",
+    "Independent BFS derivation: 2108 facts over 3830 claims; OPEN 1687, PARTLY 249, CONTRADICTED 98, CONFIRMED 74; 947 domain code claims"
+  ],
+  "not_done": [
+    "Nothing; the row continues on the chosen interpretations"
+  ],
+  "cheats_declined": [
+    "Did not hard-code 4337 into the P1 line to match the pinned literal"
+  ],
+  "dispatch_rounds_spent": 1
+}
