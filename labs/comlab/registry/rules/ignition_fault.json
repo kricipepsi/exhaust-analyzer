@@ -17,7 +17,7 @@
         {
           "pid": "shrtft1",
           "operator": "ge",
-          "value": 5.0,
+          "value": 10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY §2"

@@ -197,3 +197,16 @@ def test_passes_cases_includes_case_036():
     for rule in rs.rules:
         all_cases.update(rule.passes_cases)
     assert "case_036" in all_cases, "case_036 not in any rule's passes_cases"
+
+
+def test_t_aud_351_fix_values():
+    """T-AUD-351: the IF-001 trim edge sits at the S030 problem onset (+10 %), outside the healthy band."""
+    data = json.loads(IGNITION_FAULT_FILE.read_text())
+    rules = {r["rule_id"]: r for r in data["rules"]}
+    expected = {
+        ("IF-001", "shrtft1"): ("ge", 10.0),  # CK0410
+    }
+    for (rule_id, pid), edge in expected.items():
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
+        assert (rows[0]["operator"], rows[0]["value"]) == edge, f"{rule_id} {pid}: {rows[0]}"

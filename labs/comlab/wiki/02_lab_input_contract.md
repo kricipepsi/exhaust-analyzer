@@ -150,7 +150,7 @@ fault; `> +2.5 V` ⇒ over-charging (feeds the alternator-AC-ripple node, `EP-FA
 ### LTFT load-cell distribution — `ltft_cell_vector` → `T-COMV2-LTFT-CELL-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
 
 The PCM learns a matrix of LTFT cells indexed by load × RPM. The **distribution** of lean
-(`> +5 %`, per §2 authority bands) discriminates cause:
+(`> +10 %`, per §2 authority bands) discriminates cause:
 
 | Distribution (COMLab v1) | Cause family |
 |---|---|
