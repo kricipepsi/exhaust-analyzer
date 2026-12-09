@@ -49,3 +49,28 @@ CK0535,PARTLY,0.1 - 0.3 % vol (S001 legal idle limit 0.3 %; S023 healthy 0.1-0.4
 CK0553,OPEN,,,T-AUD-317,"Stale verdict: it attacked rpm < 600; the code now holds < 400 rpm, below the S001 450 rpm idle floor, so it no longer fires on idling engines. No source states 400 rpm as a no-start limit."
 CK0555,OPEN,,,T-AUD-317,Stale verdict (NS-001 LEAN_MISFIRE): same as CK0553.
 CK0559,CONTRADICTED,no LTFT band during cranking: LTFT holds its stored prior-drive value (S030; S027 KAM),DISPUTE,T-AUD-317,"S030 and S027 say LTFT is kept in memory across shut-off, so a no-start shows the stored value, not [-1, 1] %; the band also admits healthy closed-loop LTFT."
+CK0560,CONTRADICTED,no LTFT band during cranking: LTFT holds its stored prior-drive value (S030; S027 KAM),DISPUTE,T-AUD-318,Upper edge of the CK0559 band (NS-001).
+CK0564,OPEN,,,T-AUD-318,"Stale verdict: it attacked ECT < 30 °C (inside the CARB 10-30 °C cold-start band, S027); the code now holds < 10 °C, the lower edge of that band. No source states 10 °C as an extreme-cold enrichment limit (S025 names -40 °C for a flood)."
+CK0565,OPEN,,,T-AUD-318,"Stale verdict: it attacked rpm < 600; the code now holds < 400 rpm, below the S001 450 rpm idle floor (NS-002). No source states 400 rpm."
+CK0567,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-002 RICH_MISFIRE).
+CK0569,OPEN,,,T-AUD-318,"Stale verdict: same as CK0564 (NS-002 RICH_MISFIRE, ECT < 10 °C)."
+CK0572,CONTRADICTED,no LTFT band during cranking: LTFT holds its stored prior-drive value (S030; S027 KAM),DISPUTE,T-AUD-318,NS-002: same as CK0559.
+CK0573,CONTRADICTED,no LTFT band during cranking (S030; S027 KAM),DISPUTE,T-AUD-318,Upper edge of the CK0572 band.
+CK0576,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-003 GATING).
+CK0578,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-003 INCOMPLETE_COMBUSTION).
+CK0585,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-004).
+CK0588,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-005).
+CK0593,OPEN,,,T-AUD-318,"No source speaks to an idle raised by overheating. S001 450-1500 rpm is a test-procedure window, not a normal warm idle, so it neither confirms nor contradicts > 1000 rpm; S037 says a fail-safe cuts fuel. A primary source on overheat idle strategy is owed."
+CK0597,PARTLY,> 105 .. 110 °C (S036 operating edge 104.4 °C; S037 monitor band edge 110 °C),,T-AUD-318,"Direction agrees (overheat). 105 °C lies between the S036 operating edge and the S037 monitor-band edge, so the value can stay for a SUGGESTIVE rule; the S037 band is a monitor-enable range, not a normal-temperature claim."
+CK0606,PARTLY,> 110 °C for a DEFINITIVE call (S037 band edge),FIX,T-AUD-318,"OV-004 is DEFINITIVE; 105-110 °C is still inside the S037 band, so a definitive overheat needs the band edge."
+CK0613,PARTLY,<= -10 % STFT (S030 normal edge),FIX,T-AUD-318,Rich (RM-001): direction agrees; -5 % is inside the S030 +/-8-10 % normal band.
+CK0615,PARTLY,<= -10 % LTFT (S030 problem onset),FIX,T-AUD-318,Rich (RM-002): direction agrees; -8 % is the S030 normal edge.
+CK0619,PARTLY,<= -10 % LTFT (S030 problem onset),FIX,T-AUD-318,Rich (RM-003): direction agrees; -5 % is inside the normal band.
+CK0626,OPEN,,,T-AUD-318,"Stale verdict: it attacked -0.03; the code now holds -0.05, the edge of the S040 +/-5 % healthy lambda tolerance. A DEFINITIVE call at the tolerance edge may still need the S037 OEM bias limit (-0.083); a source on sensor-vs-analyser lambda bias is owed."
+CK0627,CONTRADICTED,a mean-voltage or no-switching test; an instantaneous reading inside 0.1-0.9 V proves no bias (S021),DISPUTE,T-AUD-318,"The verdict-era value was 0.55 V; the code and wiki OW0156 now hold > 0.6 V, still inside the healthy 0.1-0.9 V closed-loop switching span (S021), so an instantaneous DEFINITIVE gate fires on healthy sensors."
+CK0630,OPEN,,,T-AUD-318,Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge). Same open point as CK0626.
+CK0631,CONTRADICTED,a mean-voltage or no-switching test; an instantaneous reading inside 0.1-0.9 V proves no bias (S021),DISPUTE,T-AUD-318,"Lean side of CK0627: verdict-era 0.35 V, now < 0.4 V (also wiki OW0154), still inside the healthy switching span."
+CK0644,OPEN,,,T-AUD-318,"Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge), a SUGGESTIVE term."
+CK0645,OPEN,,,T-AUD-318,"Stale verdict: it attacked -0.03; the code now holds -0.05 (S040 tolerance edge), a SUGGESTIVE term."
+CK0646,PARTLY,scale by displacement: about 1 g/s per litre at warm idle (S019); 2-7 g/s healthy span (S020),FIX,T-AUD-318,A fixed 3.5 g/s sits inside the 2-7 g/s healthy idle span; the MAF fault needs a per-displacement expectation.
+CK0649,OPEN,,,T-AUD-318,"Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge), SF-005 SUGGESTIVE."
