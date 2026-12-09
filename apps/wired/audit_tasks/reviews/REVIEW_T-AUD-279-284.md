@@ -10,3 +10,8 @@ for a stated expected value. Docs rows: no second model (CLAUDE.md step 6). Bran
 - Run 07:25:28-07:26:31 CET, exit 0. Name-status: 3 A lines, no D or R. Promoted 10465007b586..56969cc49db3.
 - `build_prompt.py check T-AUD-279`: OK, 13 claims, 5 questions. The questions ask for the constants and name every
   claim ID; none states a value.
+
+## T-AUD-280 — ACCEPT 2026-12-09, score 2
+- Run 07:28:34-07:29:34 CET, exit 0. Name-status: 3 A lines, no D or R.
+- `build_prompt.py check T-AUD-280`: OK, 25 claims, 8 questions. The questions ask for the bounds and name every
+  claim ID; none states a value.
