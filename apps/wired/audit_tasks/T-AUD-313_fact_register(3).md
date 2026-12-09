@@ -41,15 +41,15 @@ and `wikiaudit/FACT_MEMBERS.csv` (one row per claim). Done is step 2 printing P1
 ### Pinned values ###
 | id | value | population | command |
 |---|---|---|---|
-| P0 | 5577 claims in the registers of R1, 4337 of them not NON_DOMAIN; 504 verdicts, all on a register claim or a retired one | the inputs on `audit-T-AUD-312` | sidecar item 1 |
-| P1 | a last line `OK facts: <F> facts, 4337 claims; domain code claims 947 each in one fact; status ` then the count per status | the built files | step 2 |
+| P0 | 5577 claims in the registers of R1, 3830 of them not NON_DOMAIN; 504 verdicts, all on a register claim or a retired one | the inputs on `audit-T-AUD-312` | sidecar item 1 |
+| P1 | a last line `OK facts: <F> facts, 3830 claims; domain code claims 947 each in one fact; status ` then the count per status | the built files | step 2 |
 
 `$PY` is `C:/4DApp/.venv/Scripts/python.exe`. All paths below are relative to `C:/4DApp/repo`.
 
 ### Rulings that bind ###
 - **R1 Inputs (read-only).** Claim registers: code `apps/wired/audit_tasks/codeaudit/claims_comlab.csv`,
   `claims_gaslab.csv`, `claims_rest.csv`, `claims_vinlab.csv`; wiki `labs/gaslab/audit_tasks/wikiaudit/claims.csv`
-  and every `apps/wired/audit_tasks/labaudit/*_wiki_claims.csv` (7 files; not the `*_docs_claims.csv`). Links:
+  and every `apps/wired/audit_tasks/labaudit/*_wiki_claims.csv` (6 files; not the `*_docs_claims.csv`). Links:
   `apps/wired/audit_tasks/codeaudit/crosscheck_*.csv` (5 files). Statuses: `labs/gaslab/audit_tasks/wikiaudit/verdicts.csv`.
   Read every CSV with the `csv` module, UTF-8. A claim of class `NON_DOMAIN` is left out everywhere.
 - **R2 Links.** Two claims are in one fact when (a) one names the other in `same_as`, or (b) a crosscheck row has

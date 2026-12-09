@@ -38,3 +38,4 @@ T-AUD-313: fact register FACTS.csv/FACT_MEMBERS.csv; `facts.py check` OK, 947 do
 skipped, plan-gated (Plan: NONE row, no trigger: no contradiction grep hit, not patched).
 
 ### Correction history ###
+- 2026-12-09 (after the run, B20): P0/P1 4337 -> 3830 (the class sum; the author typed the total) and R1 "7 files" -> "6 files". The implementer flagged both as soft findings and printed the measured count.
