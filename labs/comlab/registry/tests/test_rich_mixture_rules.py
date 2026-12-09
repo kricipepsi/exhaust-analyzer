@@ -169,3 +169,19 @@ def test_no_invented_evidence_tiers():
             assert obd.tier.value in valid, f"{rule.rule_id}: unknown tier '{obd.tier.value}'"
         for dtc in rule.dtc_evidence:
             assert dtc.tier.value in valid, f"{rule.rule_id}: unknown tier '{dtc.tier.value}'"
+
+
+def test_t_aud_344_fix_values():
+    """T-AUD-344: negative-trim edges sit at the S030 problem onset (-10 %), outside the healthy band."""
+    data = json.loads(RICH_MIXTURE_FILE.read_text())
+    rules = {r["rule_id"]: r for r in data["rules"]}
+    expected = {
+        ("RM-001", "longft1"): -10.0,
+        ("RM-001", "shrtft1"): -10.0,  # CK0613
+        ("RM-002", "longft1"): -10.0,  # CK0615
+        ("RM-003", "longft1"): -10.0,  # CK0619
+    }
+    for (rule_id, pid), value in expected.items():
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
+        assert (rows[0]["operator"], rows[0]["value"]) == ("le", value), f"{rule_id} {pid}: {rows[0]}"
