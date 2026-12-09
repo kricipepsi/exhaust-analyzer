@@ -268,6 +268,17 @@ def test_ct008_no_dtc_incomplete_combustion_bridge():
             assert rule.base_weight <= 0.80, "CT-008 must win through evidence, not base weight"
 
 
+def test_ct008_co2_below_12_and_no_o2_band():
+    """CT-008 co2 < 12.0 % vol (S032 incomplete combustion) and no O2 band (S032: no O2 change); CK0338/0340/0341,
+    operator decision 2026-12-09 (T-AUD-337)."""
+    rs = _load_ruleset()
+    ct008 = [rule for rule in rs.rules if rule.rule_id == "CT-008"]
+    assert len(ct008) == 1, "CT-008 missing"
+    co2 = [(o.operator, o.value) for o in ct008[0].obd_evidence if o.pid == "co2"]
+    assert co2 == [("lt", 12.0)], co2
+    assert "o2" not in {o.pid for o in ct008[0].obd_evidence}
+
+
 # ---------------------------------------------------------------------------
 # Non-VVT path (CT-001)
 # ---------------------------------------------------------------------------

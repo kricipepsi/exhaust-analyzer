@@ -322,19 +322,9 @@
         },
         {
           "pid": "co2",
-          "operator": "in_range",
-          "range_low": 12.5,
-          "range_high": 13.0,
+          "operator": "lt",
+          "value": 12.0,
           "tier": "DEFINITIVE",
-          "units": "%",
-          "wiki_ref": "GAS_VOCABULARY \u00a72"
-        },
-        {
-          "pid": "o2",
-          "operator": "in_range",
-          "range_low": 1.5,
-          "range_high": 2.0,
-          "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
         },
