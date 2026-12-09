@@ -28,7 +28,7 @@
     {
       "rule_id": "CT-002",
       "fault_family": "cam_timing",
-      "description": "VVT phaser malfunction \u2014 retard / lag pattern: VVT phaser is sluggish, stuck retarded, or lagging under load. Produces VVT_FAILURE chemistry \u2014 elevated HC, depressed CO2, low NOx (<80 ppm). The low NOx differentiates cam_timing from lean_condition (NOx >800 ppm). Typically accompanied by P0011 (cam over-advanced) or P0012 (cam over-retarded). TIMING_RETARDED chemistry accepted as SUGGESTIVE evidence \u2014 closes the ~3-case Tier B gap for cam_timing. No fuel trim evidence: cam faults leave trims normal unless misfire occurs (S019; phase 5 ruling CK0306/CK0307, operator decision 2026-12-09, T-AUD-325). v1 ERR-CT-003 reactivated with TIMING_RETARDED evidence added",
+      "description": "VVT phaser malfunction \u2014 retard / lag pattern: VVT phaser is sluggish, stuck retarded, or lagging under load. Produces VVT_FAILURE chemistry \u2014 elevated HC, depressed CO2, lower NOx (no fixed idle floor: healthy warm-idle NOx is about 0 ppm, S028). Low NOx differentiates cam_timing from lean_condition (NOx >800 ppm). Typically accompanied by P0011 (cam over-advanced) or P0012 (cam over-retarded). TIMING_RETARDED chemistry accepted as SUGGESTIVE evidence \u2014 closes the ~3-case Tier B gap for cam_timing. No fuel trim evidence: cam faults leave trims normal unless misfire occurs (S019; phase 5 ruling CK0306/CK0307, operator decision 2026-12-09, T-AUD-325). v1 ERR-CT-003 reactivated with TIMING_RETARDED evidence added",
       "chemistry_evidence": [
         {
           "state": "VVT_FAILURE",
@@ -83,17 +83,9 @@
       ],
       "obd_evidence": [
         {
-          "pid": "nox",
-          "operator": "lt",
-          "value": 80.0,
-          "tier": "SUGGESTIVE",
-          "units": "ppm",
-          "wiki_ref": "GAS_VOCABULARY \u00a72"
-        },
-        {
           "pid": "stft_b1",
           "operator": "ge",
-          "value": 2.0,
+          "value": 10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a710.3"
@@ -261,14 +253,6 @@
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
-        },
-        {
-          "pid": "nox",
-          "operator": "lt",
-          "value": 80.0,
-          "tier": "SUGGESTIVE",
-          "units": "ppm",
-          "wiki_ref": "GAS_VOCABULARY \u00a72"
         }
       ],
       "dtc_evidence": [
@@ -326,14 +310,6 @@
           "value": 12.0,
           "tier": "DEFINITIVE",
           "units": "%",
-          "wiki_ref": "GAS_VOCABULARY \u00a72"
-        },
-        {
-          "pid": "nox",
-          "operator": "lt",
-          "value": 40.0,
-          "tier": "SUGGESTIVE",
-          "units": "ppm",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
         }
       ],

@@ -433,3 +433,15 @@ def test_no_invented_evidence_tiers():
             assert dtc.tier.value in valid, (
                 f"{rule.rule_id}: unknown tier '{dtc.tier.value}'"
             )
+
+
+def test_no_idle_nox_floor_and_ct003_stft_edge():
+    """No cam_timing rule gates on idle NOx: healthy warm-idle NOx is about 0 ppm (S028), so a floor separates nothing
+    (CK0304/0309/0334/0342). CT-003 stft_b1 >= 10.0 %, past the S030 +/-8-10 % normal band (CK0310). T-AUD-339."""
+    rs = _load_ruleset()
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    assert {"CT-002", "CT-003", "CT-007", "CT-008"} <= set(by_id)
+    for rid in ("CT-003", "CT-007", "CT-008"):
+        assert "nox" not in {o.pid for o in by_id[rid].obd_evidence}, rid
+    assert [(o.operator, o.value) for o in by_id["CT-003"].obd_evidence if o.pid == "stft_b1"] == [("ge", 10.0)]
+    assert "<80 ppm" not in by_id["CT-002"].description
