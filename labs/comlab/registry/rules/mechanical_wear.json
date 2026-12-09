@@ -95,7 +95,7 @@
     {
       "rule_id": "MW-003",
       "fault_family": "mechanical_wear",
-      "description": "Coolant in combustion / head gasket breach: coolant enters combustion chamber through failed head gasket, quenching combustion. Produces COOLANT_LEAK_INTERNAL chemistry \u2014 elevated HC + elevated O2 + depressed CO2 simultaneously. OBD: ect_c > 95.0 degC as SUGGESTIVE (coolant loss concentrates heat in remaining coolant, raising sensor reading). v1 ERR-MW-002 expanded (v1 had ect_c > 90.0 only; v2 tightens to 95.0 and adds chemistry-primary architecture)",
+      "description": "Coolant in combustion / head gasket breach: coolant enters combustion chamber through failed head gasket, quenching combustion. Produces COOLANT_LEAK_INTERNAL chemistry \u2014 elevated HC + elevated O2 + depressed CO2 simultaneously. OBD: ect_c > 110.0 degC (S037 OEM normal upper edge) as SUGGESTIVE (coolant loss concentrates heat in remaining coolant, raising sensor reading). v1 ERR-MW-002 expanded",
       "chemistry_evidence": [
         {
           "state": "COOLANT_LEAK_INTERNAL",
@@ -107,7 +107,7 @@
         {
           "pid": "ect_c",
           "operator": "gt",
-          "value": 95.0,
+          "value": 110.0,
           "tier": "SUGGESTIVE",
           "units": "degC",
           "wiki_ref": "OBD_VOCABULARY \u00a78"
@@ -266,7 +266,7 @@
     {
       "rule_id": "MW-007",
       "fault_family": "mechanical_wear",
-      "description": "IGNITION_MISFIRE chemistry with mechanical-wear discriminators: GASLab classifies the combustion as misfire-type, but absence of P030x DTCs and depressed CO2 with low NOx point to mechanical sealing failure, not ignition. Differentiated from misfire by P0300-P0312 none_present DEFINITIVE, hc > 200 DEFINITIVE, and o2 < 4.0 GATING; the O2 gate excludes high-O2 no-DTC true misfire while preserving the CSV-120 mechanical-wear signature. FT-10",
+      "description": "IGNITION_MISFIRE chemistry with mechanical-wear discriminators: GASLab classifies the combustion as misfire-type, but absence of P030x DTCs and depressed CO2 point to mechanical sealing failure, not ignition. Differentiated from misfire by P0300-P0314 and P0316 none_present DEFINITIVE, hc > 200 DEFINITIVE, and o2 < 4.0 GATING; the O2 gate excludes high-O2 no-DTC true misfire while preserving the CSV-120 mechanical-wear signature. FT-10",
       "chemistry_evidence": [
         {
           "state": "IGNITION_MISFIRE",
@@ -289,14 +289,6 @@
           "value": 13.0,
           "tier": "SUGGESTIVE",
           "units": "%",
-          "wiki_ref": "GAS_VOCABULARY \u00a72"
-        },
-        {
-          "pid": "nox",
-          "operator": "lt",
-          "value": 80.0,
-          "tier": "SUGGESTIVE",
-          "units": "ppm",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
         },
         {
@@ -323,7 +315,10 @@
             "P0309",
             "P0310",
             "P0311",
-            "P0312"
+            "P0312",
+            "P0313",
+            "P0314",
+            "P0316"
           ],
           "strategy": "none_present",
           "tier": "DEFINITIVE",
@@ -412,7 +407,7 @@
         {
           "pid": "co",
           "operator": "lt",
-          "value": 0.15,
+          "value": 0.1,
           "tier": "DEFINITIVE",
           "units": "%",
           "wiki_ref": "OilburnCases.md \u00a7P_NEW_13"

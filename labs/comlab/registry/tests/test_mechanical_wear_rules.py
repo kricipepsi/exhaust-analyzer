@@ -202,16 +202,16 @@ def test_mw007_ignition_misfire_gating():
 
 
 def test_mw003_ect_obd_evidence():
-    """MW-003 must carry ect_c > 95.0 as SUGGESTIVE OBD evidence."""
+    """MW-003 must carry ect_c > 110.0 as SUGGESTIVE OBD evidence."""
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "MW-003":
             found = any(
                 obd.pid == "ect_c" and obd.operator == "gt"
-                and obd.value == 95.0 and obd.tier == EvidenceTier.SUGGESTIVE
+                and obd.value == 110.0 and obd.tier == EvidenceTier.SUGGESTIVE
                 for obd in rule.obd_evidence
             )
-            assert found, "MW-003: missing ect_c > 95.0 SUGGESTIVE OBD evidence"
+            assert found, "MW-003: missing ect_c > 110.0 SUGGESTIVE OBD evidence"
 
 
 def test_mw004_map_obd_evidence():
@@ -446,3 +446,16 @@ def test_mw_cases_have_competing_rules():
             f"{cid}: covered by only {rule_count} rule(s); "
             "these cases produce multiple chemistry states and need competing rules"
         )
+
+
+def test_t_aud_340_fix_values():
+    """T-AUD-340 FIX values: MW-003 ect_c > 110.0 degC, the S037 OEM normal upper edge (CK0464); MW-009 co < 0.10 %,
+    below the S023 healthy idle band (CK0502); no MW-007 idle NOx row, healthy warm-idle NOx is about 0 ppm (S028,
+    CK0487); MW-007 none_present adds P0313, P0314, P0316 (S013, CK0482)."""
+    rs = _load_ruleset()
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    assert [(o.operator, o.value) for o in by_id["MW-003"].obd_evidence if o.pid == "ect_c"] == [("gt", 110.0)]
+    assert [(o.operator, o.value) for o in by_id["MW-009"].obd_evidence if o.pid == "co"] == [("lt", 0.10)]
+    assert "nox" not in {o.pid for o in by_id["MW-007"].obd_evidence}
+    misfire = [f"P{n:04d}" for n in range(300, 315)] + ["P0316"]
+    assert [d.dtc_codes for d in by_id["MW-007"].dtc_evidence if d.strategy == "none_present"] == [misfire]

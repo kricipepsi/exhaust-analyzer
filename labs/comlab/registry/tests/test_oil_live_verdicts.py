@@ -49,6 +49,9 @@ def test_head_gasket_routes_to_mw003() -> None:
     overlap cases to MF-001 by 0.001 (both then abstain on margin). The pin here
     is coolant-leak chemistry -> MW-003, not the knife-edge overlap; the overlap
     finding is recorded in SHIP_VERIFY_2026-07-07.md.
+
+    T-AUD-340: coolant_temp_c 98.0 -> 112.0: MW-003's ECT edge moved to > 110.0 degC
+    (S037 OEM normal upper edge), and a head-gasket case runs hot.
     """
     payload = {
         "gas_lab_output": {
@@ -62,7 +65,7 @@ def test_head_gasket_routes_to_mw003() -> None:
         "dtc_lab_output": {
             "confirmed_dtcs": [],
             "freeze_frame": {
-                "coolant_temp_c": 98.0
+                "coolant_temp_c": 112.0
             }
         },
     }
