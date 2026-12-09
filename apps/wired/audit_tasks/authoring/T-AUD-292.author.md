@@ -28,7 +28,7 @@ stacked on the previous row's branch, the first on `audit-T-AUD-288`.
 T-AUD-292: source tiers for 26 D:/4DLab documents (slice 4/4); `tiers.py check` OK.
 
 ### Cold read ###
-cold read 2026-12-09: skipped, plan-gated (Plan NONE, no contradiction grep hit).
+cold read 2026-12-09: arm reader (DELTA, patched task): 0 findings, `recheck/scratch/coldread_T-AUD-292.md`. Its note on `_INDEX.md` (X or D) is settled by the X rule (project-generated index; slices 290-291 ruled them X).
 
 ### Correction history ###
 - 2026-12-09 (before dispatch): R2 gained the plain-list line. In T-AUD-291 the implementer ruled 14 DTC code lists
