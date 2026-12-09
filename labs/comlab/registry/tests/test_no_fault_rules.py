@@ -175,3 +175,18 @@ def test_no_fault_does_not_shadow_rich_mixture() -> None:
     )
     assert family == "rich_mixture"
     assert winner.startswith("RM-")
+
+
+def test_t_aud_352_fix_values() -> None:
+    """T-AUD-352: the NF-002 CO edge sits at the S023 healthy lower edge (0.10 %), above the S014 analyser MPE."""
+    data = json.loads(NO_FAULT_FILE.read_text(encoding="utf-8"))
+    rules = {r["rule_id"]: r for r in data["rules"]}
+    expected = {
+        ("NF-001", "co"): ("le", 0.3),  # CK0535 kept
+        ("NF-001", "o2"): ("le", 0.5),  # CK0537 kept
+        ("NF-002", "co"): ("le", 0.1),  # CK0544
+    }
+    for (rule_id, pid), edge in expected.items():
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
+        assert (rows[0]["operator"], rows[0]["value"]) == edge, f"{rule_id} {pid}: {rows[0]}"

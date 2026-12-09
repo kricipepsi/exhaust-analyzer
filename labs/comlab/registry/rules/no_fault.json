@@ -126,7 +126,7 @@
         {
           "pid": "co",
           "operator": "le",
-          "value": 0.05,
+          "value": 0.1,
           "tier": "GATING",
           "units": "%",
           "wiki_ref": "master_gas_guide \u00a72"
