@@ -75,3 +75,16 @@ On `audit-T-AUD-341`: `git revert 8e36605c 3ce8bbcd` (register, then rules and t
 - P1 named 986 passed; the base had 987 (an earlier row added a test). My base run is the baseline.
 - `ruff --select S` reports 37 S101 on the test file (pytest asserts, the existing pattern of the file).
 - Step 4's one-liner prints a case with an unchanged family and outcome when only the sibling list moves; all 17 are of that kind.
+
+## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-341
+$ git -C repo log --oneline 3a2623b1..HEAD   (before this branch-and-log commit)
+3f2c5edb docs(T-AUD-341): progress note and result
+8e36605c audit(T-AUD-341): re-key register from 3a2623b1 (changed 4, gone 0); CK0389-CK0392 now -1.0/1.0, CONFIRMED; facts rebuilt (CONFIRMED 94->98, PARTLY 291->287)
+3ce8bbcd fix(T-AUD-341): EF-003 frozen-trim band longft1/shrtft1 -5.0..5.0 -> -1.0..1.0 (CK0389-CK0392; S030, S037); NEW test_t_aud_341_fix_values
+$ git status --porcelain   (step 7)
+(nothing)
+```
+One further commit, `docs(T-AUD-341): result branch and log`, adds this section.
