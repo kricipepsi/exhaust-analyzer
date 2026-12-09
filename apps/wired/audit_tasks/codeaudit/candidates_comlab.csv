@@ -197,49 +197,47 @@ K0285,labs/comlab/registry/integration_shim.py,753,3963946105,,if calc_load < 80
 K0286,labs/comlab/registry/integration_shim.py,780,8c65e439d0,,delta_stft = delta_stft_computed if delta_stft_computed is not None else 0.0
 K0287,labs/comlab/registry/integration_shim.py,781,4645fd82c4,,co2 = co2_val if co2_val is not None else 15.0
 K0288,labs/comlab/registry/integration_shim.py,782,6affb72abe,,o2_elev = o2_elev_val if o2_elev_val is not None else 0.0
-K0289,labs/comlab/registry/integration_shim.py,783,945533a266,,ds_o2 = ds_o2_val if ds_o2_val is not None else 0.0
-K0290,labs/comlab/registry/integration_shim.py,784,6efa94ad89,,propane = propane_val if propane_val is not None else 0.0
-K0291,labs/comlab/registry/integration_shim.py,786,0f8cbb4988,,is_leak = (delta_stft <= -8.0) or (co2 < 12.0) or (o2_elev > 2.5)
-K0292,labs/comlab/registry/integration_shim.py,790,fcf573c27b,,is_bias = (ds_o2 > 0.7) and (propane > -15.0)
-K0293,labs/comlab/registry/integration_shim.py,791,f2a698e1a8,,is_lean = (ds_o2 <= 0.4) and (propane <= -15.0)
-K0294,labs/comlab/registry/integration_shim.py,838,aad2785186,,"readiness in (True, 1.0)"
-K0295,labs/comlab/registry/integration_shim.py,839,bbd852db06,NON_DOMAIN,and stored_dtc == 0
-K0296,labs/comlab/registry/integration_shim.py,840,cf3e4751b0,NON_DOMAIN,and pending_dtc == 0
-K0297,labs/comlab/registry/integration_shim.py,841,38d769af0d,NON_DOMAIN,and permanent_dtc == 0
-K0298,labs/comlab/registry/integration_shim.py,843,f1fd90f4b9,,and mode06_margin >= 10.0
-K0299,labs/comlab/registry/integration_shim.py,829,0f1d145d56,,counters_ok = (warmup_cycles is not None and warmup_cycles >= 5 and miles is not None and miles >= 200.0) or (
-K0301,labs/comlab/registry/integration_shim.py,846,2600dc01a2,,and abs(stft_idle) <= 5.0
-K0302,labs/comlab/registry/integration_shim.py,848,32b1d95b15,,and abs(ltft_idle) <= 7.0
-K0303,labs/comlab/registry/integration_shim.py,850,1ada27ce8c,,and abs(stft_2500) <= 5.0
-K0304,labs/comlab/registry/integration_shim.py,852,9b7077010d,,and abs(ltft_2500) <= 7.0
-K0305,labs/comlab/registry/integration_shim.py,857,4912b2bedc,,if trim_delta <= 5.0:
-K0313,labs/comlab/registry/integration_shim.py,966,31040e9f83,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"") or 0.0"
-K0314,labs/comlab/registry/integration_shim.py,967,c1030150cd,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"") or 0.0"
-K0316,labs/comlab/registry/integration_shim.py,970,f76d18f56d,,is_rich = c2_idle_trim <= -10.0
-K0317,labs/comlab/registry/integration_shim.py,971,4334a1cf40,,is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
-K0320,labs/comlab/registry/integration_shim.py,1007,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
-K0321,labs/comlab/registry/integration_shim.py,1010,87aa907988,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] != ""none_present""]"
-K0322,labs/comlab/registry/integration_shim.py,1017,a54888f5fa,NON_DOMAIN,return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
-K0323,labs/comlab/registry/integration_shim.py,1157,af2ca90fe3,NON_DOMAIN,count = 0
-K0324,labs/comlab/registry/integration_shim.py,1163,dbca44df7f,NON_DOMAIN,count += 1
-K0325,labs/comlab/registry/integration_shim.py,1166,6d3ac4f69b,NON_DOMAIN,count += 1
-K0326,labs/comlab/registry/integration_shim.py,1184,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
-K0327,labs/comlab/registry/integration_shim.py,1191,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
-K0328,labs/comlab/registry/integration_shim.py,1198,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
-K0329,labs/comlab/registry/integration_shim.py,1206,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
-K0330,labs/comlab/registry/integration_shim.py,1230,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
-K0331,labs/comlab/registry/integration_shim.py,1232,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
-K0332,labs/comlab/registry/integration_shim.py,1335,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0333,labs/comlab/registry/integration_shim.py,1344,01499183ae,,"""confidence"": 0.0,"
-K0334,labs/comlab/registry/integration_shim.py,1355,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0335,labs/comlab/registry/integration_shim.py,1367,01499183ae,,"""confidence"": 0.0,"
-K0336,labs/comlab/registry/integration_shim.py,1380,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
-K0337,labs/comlab/registry/integration_shim.py,1387,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
-K0338,labs/comlab/registry/integration_shim.py,1390,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
-K0339,labs/comlab/registry/integration_shim.py,1393,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
-K0340,labs/comlab/registry/integration_shim.py,1407,c1a1f0d95b,,"""kinetic_power_loss_pct"": 0.0,"
-K0341,labs/comlab/registry/integration_shim.py,1409,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
-K0342,labs/comlab/registry/integration_shim.py,1534,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
+K0291,labs/comlab/registry/integration_shim.py,784,0f8cbb4988,,is_leak = (delta_stft <= -8.0) or (co2 < 12.0) or (o2_elev > 2.5)
+K0292,labs/comlab/registry/integration_shim.py,789,770347edca,,is_bias = propane_val is not None and propane_val > -15.0
+K0293,labs/comlab/registry/integration_shim.py,790,0472a0f9ea,,is_lean = propane_val is not None and propane_val <= -15.0
+K0294,labs/comlab/registry/integration_shim.py,837,aad2785186,,"readiness in (True, 1.0)"
+K0295,labs/comlab/registry/integration_shim.py,838,bbd852db06,NON_DOMAIN,and stored_dtc == 0
+K0296,labs/comlab/registry/integration_shim.py,839,cf3e4751b0,NON_DOMAIN,and pending_dtc == 0
+K0297,labs/comlab/registry/integration_shim.py,840,38d769af0d,NON_DOMAIN,and permanent_dtc == 0
+K0298,labs/comlab/registry/integration_shim.py,842,f1fd90f4b9,,and mode06_margin >= 10.0
+K0299,labs/comlab/registry/integration_shim.py,828,0f1d145d56,,counters_ok = (warmup_cycles is not None and warmup_cycles >= 5 and miles is not None and miles >= 200.0) or (
+K0301,labs/comlab/registry/integration_shim.py,845,2600dc01a2,,and abs(stft_idle) <= 5.0
+K0302,labs/comlab/registry/integration_shim.py,847,32b1d95b15,,and abs(ltft_idle) <= 7.0
+K0303,labs/comlab/registry/integration_shim.py,849,1ada27ce8c,,and abs(stft_2500) <= 5.0
+K0304,labs/comlab/registry/integration_shim.py,851,9b7077010d,,and abs(ltft_2500) <= 7.0
+K0305,labs/comlab/registry/integration_shim.py,856,4912b2bedc,,if trim_delta <= 5.0:
+K0313,labs/comlab/registry/integration_shim.py,965,31040e9f83,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"") or 0.0"
+K0314,labs/comlab/registry/integration_shim.py,966,c1030150cd,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"") or 0.0"
+K0316,labs/comlab/registry/integration_shim.py,969,f76d18f56d,,is_rich = c2_idle_trim <= -10.0
+K0317,labs/comlab/registry/integration_shim.py,970,4334a1cf40,,is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+K0320,labs/comlab/registry/integration_shim.py,1006,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
+K0321,labs/comlab/registry/integration_shim.py,1009,87aa907988,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] != ""none_present""]"
+K0322,labs/comlab/registry/integration_shim.py,1016,a54888f5fa,NON_DOMAIN,return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
+K0323,labs/comlab/registry/integration_shim.py,1156,af2ca90fe3,NON_DOMAIN,count = 0
+K0324,labs/comlab/registry/integration_shim.py,1162,dbca44df7f,NON_DOMAIN,count += 1
+K0325,labs/comlab/registry/integration_shim.py,1165,6d3ac4f69b,NON_DOMAIN,count += 1
+K0326,labs/comlab/registry/integration_shim.py,1183,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
+K0327,labs/comlab/registry/integration_shim.py,1190,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
+K0328,labs/comlab/registry/integration_shim.py,1197,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
+K0329,labs/comlab/registry/integration_shim.py,1205,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
+K0330,labs/comlab/registry/integration_shim.py,1229,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
+K0331,labs/comlab/registry/integration_shim.py,1231,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
+K0332,labs/comlab/registry/integration_shim.py,1334,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0333,labs/comlab/registry/integration_shim.py,1343,01499183ae,,"""confidence"": 0.0,"
+K0334,labs/comlab/registry/integration_shim.py,1354,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0335,labs/comlab/registry/integration_shim.py,1366,01499183ae,,"""confidence"": 0.0,"
+K0336,labs/comlab/registry/integration_shim.py,1379,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
+K0337,labs/comlab/registry/integration_shim.py,1386,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
+K0338,labs/comlab/registry/integration_shim.py,1389,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
+K0339,labs/comlab/registry/integration_shim.py,1392,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
+K0340,labs/comlab/registry/integration_shim.py,1406,c1a1f0d95b,,"""kinetic_power_loss_pct"": 0.0,"
+K0341,labs/comlab/registry/integration_shim.py,1408,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
+K0342,labs/comlab/registry/integration_shim.py,1533,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
 K0343,labs/comlab/registry/schema_v2.py,201,fc9bcfdb84,NON_DOMAIN,"dtc_codes: list[str] = Field(min_length=1, description=""DTC codes, e.g. ['P0171', 'P0174']"")"
 K0344,labs/comlab/registry/schema_v2.py,238,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
 K0345,labs/comlab/registry/schema_v2.py,241,8eddcba754,,"default=None, ge=0.0, le=1.0,"
@@ -2052,62 +2050,59 @@ K3681,labs/comlab/registry/rules/sensor_fault.json,301,09a6dada17,,"""value"": -
 K3682,labs/comlab/registry/rules/sensor_fault.json,304,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
 K3683,labs/comlab/registry/rules/sensor_fault.json,309,27afe30e0c,,"""value"": 60.0,"
 K3684,labs/comlab/registry/rules/sensor_fault.json,312,42e9949d09,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a711.4"""
-K3685,labs/comlab/registry/rules/sensor_fault.json,315,2e3c325765,NON_DOMAIN,"""pid"": ""o2_downstream"","
-K3686,labs/comlab/registry/rules/sensor_fault.json,317,a41aaff40e,,"""value"": 0.6,"
-K3687,labs/comlab/registry/rules/sensor_fault.json,320,95688b98e4,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a712.1"""
-K3688,labs/comlab/registry/rules/sensor_fault.json,323,09941c6a59,,"""base_weight"": 0.6,"
-K3689,labs/comlab/registry/rules/sensor_fault.json,325,282221c90a,,"""confidence_ceiling"": 0.75,"
-K3690,labs/comlab/registry/rules/sensor_fault.json,327,155f1f04fd,NON_DOMAIN,"""case_004"""
-K3691,labs/comlab/registry/rules/sensor_fault.json,330,4b5bdff5a6,NON_DOMAIN,"""GAS_VOCABULARY \u00a73"","
-K3692,labs/comlab/registry/rules/sensor_fault.json,331,2dec394dc1,NON_DOMAIN,"""OBD_VOCABULARY \u00a711.4"","
-K3693,labs/comlab/registry/rules/sensor_fault.json,332,c55fe4f625,NON_DOMAIN,"""OBD_VOCABULARY \u00a712.1"""
-K3694,labs/comlab/registry/rules/sensor_fault.json,336,587bba1676,NON_DOMAIN,"""rule_id"": ""SF-007"","
-K3695,labs/comlab/registry/rules/sensor_fault.json,338,63fdc80fb6,,"""description"": ""O2 sensor heater circuit fault: heater resistance out of spec (open or shorted) prevents sensor from reaching operating temperature, causing cold-sensor sluggishness or no activity. P0053 is the heater circuit DTC for Bank 1 Sensor 1. No chemistry gate \u2014 heater faults are detected via DTC and OBD voltage evidence, not gas chemistry. Distinct from SF-001/SF-002 (bias drift) per OBD_VOCABULARY \u00a712.4 O2FailureMode taxonomy"","
-K3696,labs/comlab/registry/rules/sensor_fault.json,344,eae593d86b,,"""value"": 0.05,"
+K3688,labs/comlab/registry/rules/sensor_fault.json,315,09941c6a59,,"""base_weight"": 0.6,"
+K3689,labs/comlab/registry/rules/sensor_fault.json,317,282221c90a,,"""confidence_ceiling"": 0.75,"
+K3690,labs/comlab/registry/rules/sensor_fault.json,319,155f1f04fd,NON_DOMAIN,"""case_004"""
+K3691,labs/comlab/registry/rules/sensor_fault.json,322,4b5bdff5a6,NON_DOMAIN,"""GAS_VOCABULARY \u00a73"","
+K3692,labs/comlab/registry/rules/sensor_fault.json,323,2dec394dc1,NON_DOMAIN,"""OBD_VOCABULARY \u00a711.4"","
+K3693,labs/comlab/registry/rules/sensor_fault.json,324,c55fe4f625,NON_DOMAIN,"""OBD_VOCABULARY \u00a712.1"""
+K3694,labs/comlab/registry/rules/sensor_fault.json,328,587bba1676,NON_DOMAIN,"""rule_id"": ""SF-007"","
+K3695,labs/comlab/registry/rules/sensor_fault.json,330,63fdc80fb6,,"""description"": ""O2 sensor heater circuit fault: heater resistance out of spec (open or shorted) prevents sensor from reaching operating temperature, causing cold-sensor sluggishness or no activity. P0053 is the heater circuit DTC for Bank 1 Sensor 1. No chemistry gate \u2014 heater faults are detected via DTC and OBD voltage evidence, not gas chemistry. Distinct from SF-001/SF-002 (bias drift) per OBD_VOCABULARY \u00a712.4 O2FailureMode taxonomy"","
+K3696,labs/comlab/registry/rules/sensor_fault.json,336,eae593d86b,,"""value"": 0.05,"
 K3697,labs/comlab/registry/rules/sensor_fault.json,347,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
-K3698,labs/comlab/registry/rules/sensor_fault.json,352,09a6dada17,,"""value"": -0.05,"
-K3699,labs/comlab/registry/rules/sensor_fault.json,355,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
-K3700,labs/comlab/registry/rules/sensor_fault.json,358,af026f919f,NON_DOMAIN,"""pid"": ""o2_voltage"","
-K3701,labs/comlab/registry/rules/sensor_fault.json,360,9a9e91e79a,,"""value"": 0.2,"
-K3702,labs/comlab/registry/rules/sensor_fault.json,363,95688b98e4,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a712.1"""
-K3703,labs/comlab/registry/rules/sensor_fault.json,369,9bf1f4b843,NON_DOMAIN,"""P0053"""
-K3704,labs/comlab/registry/rules/sensor_fault.json,373,227b175db2,NON_DOMAIN,"""wiki_ref"": ""DTC_VOCABULARY \u00a74"""
-K3705,labs/comlab/registry/rules/sensor_fault.json,376,65ec47e546,,"""base_weight"": 0.65,"
-K3706,labs/comlab/registry/rules/sensor_fault.json,378,438aa03fc9,,"""confidence_ceiling"": 0.8,"
-K3707,labs/comlab/registry/rules/sensor_fault.json,379,7005b6db64,,"""precondition"": ""o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload"","
-K3708,labs/comlab/registry/rules/sensor_fault.json,381,6386b40588,NON_DOMAIN,"""EXP-N028"","
-K3709,labs/comlab/registry/rules/sensor_fault.json,382,62be4b227e,NON_DOMAIN,"""case_009"","
-K3710,labs/comlab/registry/rules/sensor_fault.json,383,ce2d02fd80,NON_DOMAIN,"""case_037"""
-K3711,labs/comlab/registry/rules/sensor_fault.json,386,9c0d56ceb9,NON_DOMAIN,"""OBD_VOCABULARY \u00a712.1"","
-K3712,labs/comlab/registry/rules/sensor_fault.json,387,056f68434f,NON_DOMAIN,"""OBD_VOCABULARY \u00a712.4"","
-K3713,labs/comlab/registry/rules/sensor_fault.json,388,ec385b6293,NON_DOMAIN,"""DTC_VOCABULARY \u00a74"""
-K3714,labs/comlab/registry/rules/sensor_fault.json,392,206328adbe,NON_DOMAIN,"""rule_id"": ""SF-008"","
-K3715,labs/comlab/registry/rules/sensor_fault.json,394,088c1a53ff,NON_DOMAIN,"""description"": ""Sensor fault \u2014 perception contradiction with trim response: OBD lambda diverges from GASLab ground truth (perception-contradiction detector confirmed), and ECU fuel trims are actively compensating. No chemistry or O2-voltage gate \u2014 catches sensor fault cases where freeze-frame o2_voltage is absent and GASLab cannot classify the mixture. v2-only catch-all for the no-evidence sensor_fault gap identified in FT-8"","
-K3716,labs/comlab/registry/rules/sensor_fault.json,400,eae593d86b,,"""value"": 0.05,"
+K3698,labs/comlab/registry/rules/sensor_fault.json,344,09a6dada17,,"""value"": -0.05,"
+K3699,labs/comlab/registry/rules/sensor_fault.json,347,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
+K3700,labs/comlab/registry/rules/sensor_fault.json,350,af026f919f,NON_DOMAIN,"""pid"": ""o2_voltage"","
+K3701,labs/comlab/registry/rules/sensor_fault.json,352,9a9e91e79a,,"""value"": 0.2,"
+K3702,labs/comlab/registry/rules/sensor_fault.json,355,95688b98e4,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a712.1"""
+K3703,labs/comlab/registry/rules/sensor_fault.json,361,9bf1f4b843,NON_DOMAIN,"""P0053"""
+K3704,labs/comlab/registry/rules/sensor_fault.json,365,227b175db2,NON_DOMAIN,"""wiki_ref"": ""DTC_VOCABULARY \u00a74"""
+K3705,labs/comlab/registry/rules/sensor_fault.json,368,65ec47e546,,"""base_weight"": 0.65,"
+K3706,labs/comlab/registry/rules/sensor_fault.json,370,438aa03fc9,,"""confidence_ceiling"": 0.8,"
+K3707,labs/comlab/registry/rules/sensor_fault.json,371,7005b6db64,,"""precondition"": ""o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload"","
+K3708,labs/comlab/registry/rules/sensor_fault.json,373,6386b40588,NON_DOMAIN,"""EXP-N028"","
+K3709,labs/comlab/registry/rules/sensor_fault.json,374,62be4b227e,NON_DOMAIN,"""case_009"","
+K3710,labs/comlab/registry/rules/sensor_fault.json,375,ce2d02fd80,NON_DOMAIN,"""case_037"""
+K3711,labs/comlab/registry/rules/sensor_fault.json,378,9c0d56ceb9,NON_DOMAIN,"""OBD_VOCABULARY \u00a712.1"","
+K3712,labs/comlab/registry/rules/sensor_fault.json,379,056f68434f,NON_DOMAIN,"""OBD_VOCABULARY \u00a712.4"","
+K3713,labs/comlab/registry/rules/sensor_fault.json,380,ec385b6293,NON_DOMAIN,"""DTC_VOCABULARY \u00a74"""
+K3714,labs/comlab/registry/rules/sensor_fault.json,384,206328adbe,NON_DOMAIN,"""rule_id"": ""SF-008"","
+K3715,labs/comlab/registry/rules/sensor_fault.json,386,088c1a53ff,NON_DOMAIN,"""description"": ""Sensor fault \u2014 perception contradiction with trim response: OBD lambda diverges from GASLab ground truth (perception-contradiction detector confirmed), and ECU fuel trims are actively compensating. No chemistry or O2-voltage gate \u2014 catches sensor fault cases where freeze-frame o2_voltage is absent and GASLab cannot classify the mixture. v2-only catch-all for the no-evidence sensor_fault gap identified in FT-8"","
+K3716,labs/comlab/registry/rules/sensor_fault.json,392,eae593d86b,,"""value"": 0.05,"
 K3717,labs/comlab/registry/rules/sensor_fault.json,403,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
-K3718,labs/comlab/registry/rules/sensor_fault.json,408,09a6dada17,,"""value"": -0.05,"
-K3719,labs/comlab/registry/rules/sensor_fault.json,411,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
+K3718,labs/comlab/registry/rules/sensor_fault.json,400,09a6dada17,,"""value"": -0.05,"
+K3719,labs/comlab/registry/rules/sensor_fault.json,403,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
 K3720,labs/comlab/registry/rules/sensor_fault.json,414,4cea47783f,NON_DOMAIN,"""pid"": ""shrtft1"","
-K3721,labs/comlab/registry/rules/sensor_fault.json,416,abf2e6821c,,"""value"": 5.0,"
+K3721,labs/comlab/registry/rules/sensor_fault.json,408,abf2e6821c,,"""value"": 5.0,"
 K3722,labs/comlab/registry/rules/sensor_fault.json,419,cd231a694d,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a710.3"""
-K3723,labs/comlab/registry/rules/sensor_fault.json,422,4cea47783f,NON_DOMAIN,"""pid"": ""shrtft1"","
-K3724,labs/comlab/registry/rules/sensor_fault.json,424,24400bb9b3,,"""value"": -5.0,"
+K3723,labs/comlab/registry/rules/sensor_fault.json,414,4cea47783f,NON_DOMAIN,"""pid"": ""shrtft1"","
+K3724,labs/comlab/registry/rules/sensor_fault.json,416,24400bb9b3,,"""value"": -5.0,"
 K3725,labs/comlab/registry/rules/sensor_fault.json,427,cd231a694d,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a710.3"""
 K3726,labs/comlab/registry/rules/sensor_fault.json,430,6a48612a30,NON_DOMAIN,"""pid"": ""longft1"","
-K3727,labs/comlab/registry/rules/sensor_fault.json,432,f485f77c46,,"""value"": 3.0,"
+K3727,labs/comlab/registry/rules/sensor_fault.json,424,f485f77c46,,"""value"": 3.0,"
 K3728,labs/comlab/registry/rules/sensor_fault.json,435,cd231a694d,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a710.3"""
-K3729,labs/comlab/registry/rules/sensor_fault.json,438,6a48612a30,NON_DOMAIN,"""pid"": ""longft1"","
-K3730,labs/comlab/registry/rules/sensor_fault.json,440,70d7e45823,,"""value"": -3.0,"
-K3731,labs/comlab/registry/rules/sensor_fault.json,443,cd231a694d,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a710.3"""
-K3732,labs/comlab/registry/rules/sensor_fault.json,446,a91f2b6179,,"""base_weight"": 0.76,"
-K3733,labs/comlab/registry/rules/sensor_fault.json,448,ef551fc2f1,,"""confidence_ceiling"": 0.88,"
-K3734,labs/comlab/registry/rules/sensor_fault.json,450,314f92e856,NON_DOMAIN,"""CSV-025"","
-K3735,labs/comlab/registry/rules/sensor_fault.json,451,1dd96bbfea,NON_DOMAIN,"""YAML-CSV25"","
-K3736,labs/comlab/registry/rules/sensor_fault.json,452,550c52d338,NON_DOMAIN,"""TC-046"","
-K3737,labs/comlab/registry/rules/sensor_fault.json,453,d87819e2ca,NON_DOMAIN,"""EXT-230"","
-K3738,labs/comlab/registry/rules/sensor_fault.json,454,0341bfefba,NON_DOMAIN,"""case_046"""
-K3739,labs/comlab/registry/rules/sensor_fault.json,457,c77ffe3d91,NON_DOMAIN,"""T-FX-6 \u00a7PerceptionContradictionResult"","
-K3740,labs/comlab/registry/rules/sensor_fault.json,458,5a512518d8,NON_DOMAIN,"""OBD_VOCABULARY \u00a710.3"""
+K3729,labs/comlab/registry/rules/sensor_fault.json,430,6a48612a30,NON_DOMAIN,"""pid"": ""longft1"","
+K3730,labs/comlab/registry/rules/sensor_fault.json,432,70d7e45823,,"""value"": -3.0,"
+K3731,labs/comlab/registry/rules/sensor_fault.json,435,cd231a694d,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a710.3"""
+K3732,labs/comlab/registry/rules/sensor_fault.json,438,a91f2b6179,,"""base_weight"": 0.76,"
+K3733,labs/comlab/registry/rules/sensor_fault.json,440,ef551fc2f1,,"""confidence_ceiling"": 0.88,"
+K3734,labs/comlab/registry/rules/sensor_fault.json,442,314f92e856,NON_DOMAIN,"""CSV-025"","
+K3735,labs/comlab/registry/rules/sensor_fault.json,443,1dd96bbfea,NON_DOMAIN,"""YAML-CSV25"","
+K3736,labs/comlab/registry/rules/sensor_fault.json,444,550c52d338,NON_DOMAIN,"""TC-046"","
+K3737,labs/comlab/registry/rules/sensor_fault.json,445,d87819e2ca,NON_DOMAIN,"""EXT-230"","
+K3738,labs/comlab/registry/rules/sensor_fault.json,446,0341bfefba,NON_DOMAIN,"""case_046"""
+K3739,labs/comlab/registry/rules/sensor_fault.json,449,c77ffe3d91,NON_DOMAIN,"""T-FX-6 \u00a7PerceptionContradictionResult"","
+K3740,labs/comlab/registry/rules/sensor_fault.json,450,5a512518d8,NON_DOMAIN,"""OBD_VOCABULARY \u00a710.3"""
 K3741,labs/comlab/registry/rules/vacuum_leak.json,2,6f95f14900,NON_DOMAIN,"""version"": ""2.0"","
 K3742,labs/comlab/registry/rules/vacuum_leak.json,6,f02f907feb,NON_DOMAIN,"""rule_id"": ""VL-001"","
 K3743,labs/comlab/registry/rules/vacuum_leak.json,8,52c8ddca6f,NON_DOMAIN,"""description"": ""Classic vacuum leak \u2014 LEAN_MIXTURE chemistry with elevated fuel trims at idle and elevated MAP (weak manifold vacuum)"","
