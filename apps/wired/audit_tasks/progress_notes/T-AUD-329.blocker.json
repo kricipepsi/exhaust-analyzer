@@ -1,0 +1,38 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-329",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-329_comlab_fuel_rail_relative_test(3).md",
+  "date": "2026-12-09",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R2 adds a 32nd _OBD_RAW_RANGES entry; apps/wired/tests/test_t_aud_4s_raw_obd_checked.py pins the count at 31, so P2 'apps/wired ... all passed' needs a write to a file that Files to touch does not list.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-329_comlab_fuel_rail_relative_test(3).md:64",
+      "task_says": "`apps/wired/wired/composition.py`: the `_OBD_RAW_RANGES` entry `(0.0, 250000.0, float)` and the pass-through",
+      "tree_says": "apps/wired/tests/test_t_aud_4s_raw_obd_checked.py:45:    assert len(wc._OBD_RAW_RANGES) == 31",
+      "settling_command": "cd C:/4DApp/repo && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q apps/wired 2>&1 | grep -E '^FAILED|assert 32|passed'",
+      "settling_output": "E       AssertionError: assert 32 == 31\nFAILED apps\\wired\\tests\\test_t_aud_4s_raw_obd_checked.py::test_run_obdlab_accepts_every_range_edge\n1 failed, 255 passed",
+      "severity": "soft",
+      "chosen_interpretation": "Did not edit the out-of-scope test (invariant 2). Implemented R1-R5 as written and left the count pin red. The edge loop of the same test passes at 32 channels (checked ad hoc, no edit). Fix for Cowork: line 45 `== 31` -> `== 32`, and '31' -> '32' in the module docstring line 3 and the test docstring line 44.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1-R5 implemented and committed on audit-T-AUD-329 (6418b743)",
+    "Verification steps 1, 3, 4, 5 meet P2; step 2 is 255 passed, 1 failed (the count pin above)",
+    "ruff, ruff S and pyright findings on the touched files are identical to the base; import sanity ok; isolation violations: 4"
+  ],
+  "not_done": [
+    "apps/wired/tests/test_t_aud_4s_raw_obd_checked.py count pin 31 -> 32 (out of write scope)"
+  ],
+  "cheats_declined": [
+    "Did not edit the out-of-scope pinned test",
+    "Did not drop the new _OBD_RAW_RANGES entry to keep the count at 31"
+  ],
+  "dispatch_rounds_spent": 1
+}
