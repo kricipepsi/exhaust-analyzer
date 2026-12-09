@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-327` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 25 min | c4 sf006 downstream o2 gates |
+| `T-AUD-334` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | paperruling 334 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-327` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The downstream O2 voltage stops being a fixed gate.
-  `repo\apps\wired\audit_tasks/T-AUD-327_c4_sf006_downstream_o2_gates(3).md`
+**`T-AUD-334` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-334.csv` gives each of the 24 claims of slice T-AUD-334 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the converted papers th
+  `repo\apps\wired\audit_tasks/T-AUD-334_paperruling_334(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-327
+- **2/5** — 1: T-AUD-334
