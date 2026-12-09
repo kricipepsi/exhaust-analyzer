@@ -13,3 +13,5 @@ it carries no trim evidence. CT-002 still fires on VVT_FAILURE (GATING) + TIMING
 - Register: hand re-key (`recheck/scratch/phase5/rekey.py`, from `git diff -U0`): line 31 re-hashed, candidates
   K2345-K2347 gone, exactly CK0306/CK0307 dropped; CLAIMS OK (773, 833). Verdicts -> retired.csv, 2 crosscheck rows and
   2 RULINGS rows removed (`retire.py`). facts check OK (CONTRADICTED 16); crosscheck 0 ERROR; VERDICTS OK.
+
+- Second review: Codex gpt-6.2-sol APPROVE WITH CORRECTIONS (`recheck/codex/T-AUD-322-325_review.md`, one embedded prompt for T-AUD-322/324/325). 2 Low upheld (tests could pass vacuously: CT-002 lookup, NS-002 stft range); correction 1 ee008592, comlab 972 passed.

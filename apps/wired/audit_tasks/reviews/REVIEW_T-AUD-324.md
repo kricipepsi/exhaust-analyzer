@@ -15,3 +15,5 @@ The `stft_b1 [-1, 1]` terms stay (open loop holds STFT at zero). No wiki line st
 - `facts.py check` OK: 2104 facts, CONTRADICTED 18. `check_verdicts --scope T-GASA-27`: VERDICTS OK.
 - Lesson: the resync tool is unsafe for deletions in JSON with repeated lines; check its DROPPED list against the
   intended claims before `--apply`.
+
+- Second review: Codex gpt-6.2-sol APPROVE WITH CORRECTIONS (`recheck/codex/T-AUD-322-325_review.md`, one embedded prompt for T-AUD-322/324/325). 2 Low upheld (tests could pass vacuously: CT-002 lookup, NS-002 stft range); correction 1 ee008592, comlab 972 passed.

@@ -13,3 +13,5 @@ lines 14, 74, 129, 137). No wiki line states these values (facts F0174, F0179, F
   (778 candidates, 839 claims).
 - RULINGS.csv: the four rulings set to OPEN (fixed; the +/-0.05 edge is S040's healthy tolerance, no source states
   it as a fault limit). `facts.py check` OK.
+
+- Second review: Codex gpt-6.2-sol APPROVE WITH CORRECTIONS (`recheck/codex/T-AUD-322-325_review.md`, one embedded prompt for T-AUD-322/324/325). 2 Low upheld (tests could pass vacuously: CT-002 lookup, NS-002 stft range); correction 1 ee008592, comlab 972 passed.
