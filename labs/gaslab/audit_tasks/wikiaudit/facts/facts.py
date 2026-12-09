@@ -11,6 +11,9 @@ Facts are numbered F0001... in the order of their smallest member claim_id.
 Status (first import): CONFIRMED, PARTLY, CONTRADICTED stay; CITATION_WRONG, UNSOURCED -> OPEN; no verdict -> OPEN;
 members that disagree -> OPEN with note `verdicts disagree` (fail-closed). Phase 3 (T-AUD-314): a fact with no
 verdict whose members are all INTERNAL_PARAMETER -> DESIGN_PARAMETER.
+Phase 5 (T-AUD-315): a Cowork ruling in ../RULINGS.csv sets the status last. A ruling names one member claim
+(`anchor`), because fact ids renumber when the registers change; two rulings on one fact, an unknown anchor, a status
+outside RULING_STATUSES, an empty `row` or `note`, or a CONTRADICTED or PARTLY ruling with no `fix_value` FAIL.
 Exit 0 OK, 1 FAIL, 2 usage.
 """
 import csv
@@ -32,6 +35,9 @@ CROSSCHECKS = sorted(CODEAUDIT.glob('crosscheck_*.csv'))
 VERDICTS = WIKIAUDIT / 'verdicts.csv'
 FACTS = WIKIAUDIT / 'FACTS.csv'
 MEMBERS = WIKIAUDIT / 'FACT_MEMBERS.csv'
+RULINGS = WIKIAUDIT / 'RULINGS.csv'
+RULING_FIELDS = ['anchor', 'status', 'fix_value', 'dispute', 'row', 'note']
+RULING_STATUSES = {'CONFIRMED', 'PARTLY', 'CONTRADICTED', 'DESIGN_PARAMETER', 'OPEN'}
 
 FACT_FIELDS = ['fact_id', 'n_claims', 'n_code', 'classes', 'conflict', 'verdicts', 'status', 'note']
 MEMBER_FIELDS = ['claim_id', 'fact_id', 'register', 'class']
@@ -110,6 +116,19 @@ def assemble() -> tuple[str, str, dict[str, str], list[str]]:
         for cid in members:
             fact_of[cid] = f'F{n:04d}'
     verdict = {r['claim_id']: r['verdict'] for r in read(VERDICTS)}
+    ruling: dict[str, dict[str, str]] = {}  # fact_id -> RULINGS.csv row
+    for r in read(RULINGS) if RULINGS.exists() else []:
+        where = f"RULINGS.csv {r['anchor']}"
+        if r['anchor'] not in fact_of:
+            fails.append(f'FAIL {where}: anchor is in no fact')
+        elif fact_of[r['anchor']] in ruling:
+            fails.append(f"FAIL {where}: {fact_of[r['anchor']]} already ruled by {ruling[fact_of[r['anchor']]]['anchor']}")
+        elif r['status'] not in RULING_STATUSES or not r['row'].strip() or not r['note'].strip():
+            fails.append(f'FAIL {where}: status not in RULING_STATUSES, or row or note empty')
+        elif r['status'] in ('CONTRADICTED', 'PARTLY') and not r['fix_value'].strip():
+            fails.append(f"FAIL {where}: {r['status']} needs fix_value")
+        else:
+            ruling[fact_of[r['anchor']]] = r
 
     fact_rows = []
     member_rows = []
@@ -125,6 +144,8 @@ def assemble() -> tuple[str, str, dict[str, str], list[str]]:
         classes = {claims[c]['class'] for c in members}
         if not voted and classes == {'INTERNAL_PARAMETER'}:  # phase 3 routing (T-AUD-314): no outside truth exists
             status, note = 'DESIGN_PARAMETER', 'INTERNAL_PARAMETER only: a design value; calibrate on case data (phase 6)'
+        if fid in ruling:  # phase 5 (T-AUD-315): Cowork's ruling decides last
+            status, note = ruling[fid]['status'], f"ruled {ruling[fid]['row']} (RULINGS.csv {ruling[fid]['anchor']})"
         fact_rows.append({
             'fact_id': fid,
             'n_claims': str(len(members)),
