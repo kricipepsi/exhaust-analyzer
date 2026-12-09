@@ -28,9 +28,9 @@ CK0448,CONFIRMED,,,T-AUD-342,Stale verdict: it attacked >= 8.0; the code now hol
 CK0464,CONFIRMED,,,T-AUD-340,Stale verdict: it attacked > 95.0; the code now holds > 110.0 (S037).
 CK0482,CONFIRMED,,,T-AUD-340,Stale verdict: it attacked P0300-P0312; the code now holds P0300-P0314 and P0316 (S013).
 CK0502,CONFIRMED,,,T-AUD-340,Stale verdict: it attacked < 0.15; the code now holds < 0.10 (S023).
-CK0516,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-317,Lean misfire (MF-002): direction agrees; 8 % is the S030 normal edge.
-CK0517,PARTLY,> +8 .. +10 % STFT (S030 normal edge),FIX,T-AUD-317,Lean misfire (MF-002): direction agrees; +5 % is inside the normal band.
-CK0520,PARTLY,<= -10 % LTFT (S030 problem onset),FIX,T-AUD-317,Rich misfire (MF-003): direction agrees; -5 % is inside the S030 +/-8 % normal band.
+CK0516,CONFIRMED,,,T-AUD-343,Stale verdict: it attacked >= 8.0; the code now holds longft1 >= 10.0 % (S030 problem onset +10 %).
+CK0517,CONFIRMED,,,T-AUD-343,Stale verdict: it attacked >= 5.0; the code now holds shrtft1 >= 10.0 % (S030 normal band +/-8-10 %; the edge T-AUD-339 gave CT-003).
+CK0520,CONFIRMED,,,T-AUD-343,Stale verdict: it attacked <= -5.0; the code now holds longft1 <= -10.0 % (S030 problem onset -10 %).
 CK0535,PARTLY,0.1 - 0.3 % vol (S001 legal idle limit 0.3 %; S023 healthy 0.1-0.45 %); CK0544 (<= 0.05 %) must rise to at least the S014 analyser MPE (0.06 %),DISPUTE,T-AUD-317,"Stale on NF-001 and the wiki: the verdicts attacked 0.5 % and 0.45 %; CK0535, GK0090 and W0185 now hold 0.3 %, the S001 tier A legal limit. Still in conflict: CK0544 (NF-002, <= 0.05 %) rejects healthy 0.1-0.45 % readings (S023) and is below the Class I analyser MPE (+/-0.06 %, S014)."
 CK0553,OPEN,,,T-AUD-317,"Stale verdict: it attacked rpm < 600; the code now holds < 400 rpm, below the S001 450 rpm idle floor, so it no longer fires on idling engines. No source states 400 rpm as a no-start limit."
 CK0555,OPEN,,,T-AUD-317,Stale verdict (NS-001 LEAN_MISFIRE): same as CK0553.
