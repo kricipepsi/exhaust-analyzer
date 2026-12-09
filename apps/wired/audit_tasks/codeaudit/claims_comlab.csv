@@ -201,7 +201,7 @@ CK0271,K0304,labs/comlab/registry/integration_shim.py,851,|LTFT|,≤ 7.0,%,"2500
 CK0272,K0305,labs/comlab/registry/integration_shim.py,856,trim delta idle to 2500 rpm,≤ 5.0,%,"C9 health confirmation, stable trims",DIAGNOSTIC_THRESHOLD,,,
 CK0280,K0313,labs/comlab/registry/integration_shim.py,965,,,,,NON_DOMAIN,,,
 CK0281,K0314,labs/comlab/registry/integration_shim.py,966,,,,,NON_DOMAIN,,,
-CK0283,K0316,labs/comlab/registry/integration_shim.py,969,idle trim (rich),≤ -10.0,%,C2 rich vs catalyst,DIAGNOSTIC_THRESHOLD,,,
+CK0283,K0316,labs/comlab/registry/integration_shim.py,969,idle trim (rich),≤ -15.0,%,C2 rich vs catalyst,DIAGNOSTIC_THRESHOLD,,,
 CK0284,K0317,labs/comlab/registry/integration_shim.py,970,catalyst index ratio,> 0.75,-,C2 catalyst failure,DIAGNOSTIC_THRESHOLD,,,
 CK0288,K0332,labs/comlab/registry/integration_shim.py,1334,,,,,NON_DOMAIN,,,
 CK0289,K0333,labs/comlab/registry/integration_shim.py,1343,,,,,NON_DOMAIN,,,
