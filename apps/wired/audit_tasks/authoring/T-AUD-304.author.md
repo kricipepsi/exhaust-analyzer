@@ -31,3 +31,7 @@ T-AUD-304: local-FOUND ruling, 23 claims (slice 8/9); `ruling.py check` OK.
 
 ### Cold read ###
 cold read 2026-12-09: skipped, plan-gated (Plan NONE, no contradiction grep hit).
+
+### Correction history ###
+- 2026-12-09 (before dispatch): R2 gained the different-quantity line. In T-AUD-298 (RK0013) and T-AUD-299 (RK0360)
+  the implementer called CONTRADICTED where the source stated another quantity; Cowork ruled both PARTLY.

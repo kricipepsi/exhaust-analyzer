@@ -55,6 +55,8 @@ verbatim quote, the value the source states and a one-sentence note. Done is ste
     condition (engine-out against a tailpipe claim, another rpm, another fuel); or the agreeing document is tier D or
     NON-PETROL.
   - `CONTRADICTED`: the document gives a different value for the same quantity under the same condition.
+    A different quantity is never a contradiction: an input bound against one device's range, a zone edge against a
+    switch point, a test window against a threshold. Rule those `PARTLY` (same direction) or `OPEN`.
   - `OPEN`: no cited document speaks to this quantity under this condition (the hit matched words, not the number).
   Never use your own knowledge for a verdict: only what a cited document says.
 - **R3 One source.** Name in `local_id` the one cited document the verdict rests on: the lowest tier letter (A best),

@@ -16,9 +16,6 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-297` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 297 |
-| `T-AUD-298` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 298 |
-| `T-AUD-299` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 299 |
 | `T-AUD-300` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 300 |
 | `T-AUD-301` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 301 |
 | `T-AUD-302` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 302 |
@@ -29,15 +26,6 @@ operator starts it detached and the agent reads the verdict from the manifest.
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
-
-**`T-AUD-297` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-297.csv` gives each of the 23 claims of slice T-AUD-297 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-297_localruling_297(2).md`
-
-**`T-AUD-298` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-298.csv` gives each of the 23 claims of slice T-AUD-298 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-298_localruling_298(2).md`
-
-**`T-AUD-299` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-299.csv` gives each of the 23 claims of slice T-AUD-299 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-299_localruling_299(2).md`
 
 **`T-AUD-300` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-300.csv` gives each of the 23 claims of slice T-AUD-300 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
   `repo\apps\wired\audit_tasks/T-AUD-300_localruling_300(2).md`
@@ -59,4 +47,4 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **2/5** — 9: T-AUD-297, T-AUD-298, T-AUD-299, T-AUD-300, T-AUD-301, T-AUD-302, T-AUD-303, T-AUD-304, T-AUD-305
+- **2/5** — 6: T-AUD-300, T-AUD-301, T-AUD-302, T-AUD-303, T-AUD-304, T-AUD-305
