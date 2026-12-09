@@ -101,7 +101,7 @@ CW0099,C0168,wiki/02_lab_input_contract.md,144,battery voltage high threshold,> 
 CW0100,C0168,wiki/02_lab_input_contract.md,144,system voltage high threshold,> 15.5,V,"over-charging, AC ripple",DIAGNOSTIC_THRESHOLD,,
 CW0101,C0169,wiki/02_lab_input_contract.md,146,delta VPWR diode fault threshold,< −1.0,V,low-to-high-idle sweep,DIAGNOSTIC_THRESHOLD,,
 CW0102,C0170,wiki/02_lab_input_contract.md,147,delta VPWR over-charging threshold,> +2.5,V,low-to-high-idle sweep,DIAGNOSTIC_THRESHOLD,,
-CW0103,C0173,wiki/02_lab_input_contract.md,153,positive trim threshold for misfire discrimination,> +5,%,with misfire counters,DIAGNOSTIC_THRESHOLD,,
+CW0103,C0173,wiki/02_lab_input_contract.md,153,positive trim threshold for misfire discrimination,> +10,%,with misfire counters,DIAGNOSTIC_THRESHOLD,,
 CW0104,C0177,wiki/02_lab_input_contract.md,171,positive trim threshold for single-cylinder misfire,> +15,%,one cylinder count escalating,DIAGNOSTIC_THRESHOLD,,
 CW0105,C0178,wiki/02_lab_input_contract.md,174,portable CAN per-cylinder misfire model year,≈2008+,year,CAN Mode $06,INTERNAL_PARAMETER,,
 CW0106,C0181,wiki/02_lab_input_contract.md,185,intake_air_temp_c sensor floor,≤ −40,°C,open-circuit sentinel,DIAGNOSTIC_THRESHOLD,,

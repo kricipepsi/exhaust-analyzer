@@ -19,7 +19,7 @@ CK0392,CONFIRMED,,,T-AUD-341,Stale verdict: it attacked 5.0; the code now holds 
 CK0397,OPEN,,,T-AUD-317,"Stale verdict: it attacked [14, 16] % (rejects 16.34 % healthy, S040); the code and every wiki copy now hold [14, 18] %, which contains every reading the sources cite. No source states the band itself."
 CK0401,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-317,"Direction agrees (a pre-sensor exhaust leak drives trims positive, S030/S040); >= 8.0 % sits on the S030 +/-8 % normal edge."
 CK0406,CONTRADICTED,no HC rise for an exhaust air leak: dilution lowers HC (S032 Exhaust Leak -> HC some decrease),DISPUTE,T-AUD-317,"EL-003 says dilution raises HC; S032 says an exhaust leak lowers HC, CO and CO2 and raises O2. A false-lean rich correction could raise HC, but that path needs its own source."
-CK0410,PARTLY,> +8 .. +10 % STFT (S030 normal edge); wiki CW0103 (> +5 %) also,FIX,T-AUD-317,"Direction agrees (misfire drives trims positive, S030); +5 % is inside the S030 +/-8-10 % normal band."
+CK0410,CONFIRMED,,,T-AUD-351,Stale verdict: it attacked shrtft1 >= 5.0; the code now holds shrtft1 >= 10.0 % (S030 normal band +/-8-10 %; the edge MF-002 and CT-003 use).
 CK0442,CONFIRMED,,,T-AUD-342,Stale verdict: it attacked >= 5.0; the code now holds shrtft1 >= 10.0 % (S030 lean onset +10 %; = wiki OW0239 > +10 %).
 CK0444,CONFIRMED,,,T-AUD-342,Stale verdict: it attacked >= 3.0; the code now holds longft1 >= 10.0 % (S030 problem onset +10 %).
 CK0445,OPEN,,,T-AUD-317,"Stale verdict: it attacked MAP < 40 kPa; the code now holds > 50 kPa, the upper edge of the S036 30-50 kPa normal idle range, and a vacuum leak raises MAP. Consistent, but no source states > 50 kPa as a leak threshold."

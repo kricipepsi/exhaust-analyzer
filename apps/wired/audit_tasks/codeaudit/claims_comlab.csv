@@ -310,7 +310,7 @@ CK0406,K2816,labs/comlab/registry/rules/exhaust_leak.json,109,hc,≥ 200.0,ppm,"
 CK0407,K2819,labs/comlab/registry/rules/exhaust_leak.json,117,o2,≥ 3.0,% vol,"EL-003 EXHAUST_AIR_LEAK, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
 CK0408,K2821,labs/comlab/registry/rules/exhaust_leak.json,123,rule base_weight,0.65,score,EL-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0409,K2822,labs/comlab/registry/rules/exhaust_leak.json,125,rule confidence_ceiling,0.8,score,EL-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0410,K2831,labs/comlab/registry/rules/ignition_fault.json,20,shrtft1,≥ 5.0,%,"IF-001 IGNITION_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
+CK0410,K2831,labs/comlab/registry/rules/ignition_fault.json,20,shrtft1,≥ 10.0,%,"IF-001 IGNITION_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0411,K2842,labs/comlab/registry/rules/ignition_fault.json,43,rule base_weight,0.85,score,IF-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0412,K2848,labs/comlab/registry/rules/ignition_fault.json,57,knock-sensor DTC range,P0324–P0334,DTC,IF-002 gate,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
 CK0413,K2848,labs/comlab/registry/rules/ignition_fault.json,57,rule base_weight,0.86,score,IF-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,

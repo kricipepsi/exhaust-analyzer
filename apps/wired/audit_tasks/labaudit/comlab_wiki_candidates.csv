@@ -171,7 +171,7 @@ C0169,wiki/02_lab_input_contract.md,146,65c13645a4,,"ΔVPWR (low→high-idle swe
 C0170,wiki/02_lab_input_contract.md,147,950fd9bcae,,"fault; `> +2.5 V` ⇒ over-charging (feeds the alternator-AC-ripple node, `EP-FA-05`, deferred)."
 C0171,wiki/02_lab_input_contract.md,148,139a6b2a7e,NON_DOMAIN,*Provenance:* `obdlab/research/chunks/ecu-diagnosis/09_control-module-voltage.md`.
 C0172,wiki/02_lab_input_contract.md,150,7a2754913f,NON_DOMAIN,### LTFT load-cell distribution — `ltft_cell_vector` → `T-COMV2-LTFT-CELL-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
-C0173,wiki/02_lab_input_contract.md,153,cde19ef214,,"(`> +5 %`, per §2 authority bands) discriminates cause:"
+C0173,wiki/02_lab_input_contract.md,153,6d674a4843,,"(`> +10 %`, per §2 authority bands) discriminates cause:"
 C0174,wiki/02_lab_input_contract.md,155,d785a71748,NON_DOMAIN,| Distribution (COMLab v1) | Cause family |
 C0175,wiki/02_lab_input_contract.md,162,4155ee144c,NON_DOMAIN,"does not yet supply; it is **deferred**, not inferred. *Provenance:* `obdlab/research/chunks/fuel-trim/13_ltft-load-cell-matrix.md`."
 C0176,wiki/02_lab_input_contract.md,164,e81070794e,NON_DOMAIN,### Misfire localisation — `per_cylinder_misfire_counts` → `T-COMV2-MISFIRE-LOC-1` — RETIRED (field removed from COMLab in T-AUD-186/188; kept as history)
