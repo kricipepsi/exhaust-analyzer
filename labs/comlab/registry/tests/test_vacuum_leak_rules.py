@@ -158,10 +158,10 @@ def test_vl001_map_suggestive():
         if rule.rule_id == "VL-001":
             found = any(
                 obd.pid == "map_kpa" and obd.operator == "gt"
-                and obd.value == 40.0 and obd.tier == EvidenceTier.SUGGESTIVE
+                and obd.value == 50.0 and obd.tier == EvidenceTier.SUGGESTIVE
                 for obd in rule.obd_evidence
             )
-            assert found, "VL-001: missing map_kpa gt 40.0 SUGGESTIVE OBD"
+            assert found, "VL-001: missing map_kpa gt 50.0 SUGGESTIVE OBD"
 
 
 def test_vl002_longft1_suggestive():
@@ -170,10 +170,10 @@ def test_vl002_longft1_suggestive():
         if rule.rule_id == "VL-002":
             found = any(
                 obd.pid == "longft1" and obd.operator == "ge"
-                and obd.value == 8.0 and obd.tier == EvidenceTier.SUGGESTIVE
+                and obd.value == 10.0 and obd.tier == EvidenceTier.SUGGESTIVE
                 for obd in rule.obd_evidence
             )
-            assert found, "VL-002: missing longft1 ge 8.0 SUGGESTIVE OBD"
+            assert found, "VL-002: missing longft1 ge 10.0 SUGGESTIVE OBD"
 
 
 def test_vl002_shrtft1_suggestive():
@@ -382,3 +382,14 @@ def test_no_lab_imports():
             for part in module.split("."):
                 if part.lower() in banned:
                     raise AssertionError(f"Banned import: {module}")
+
+
+def test_t_aud_350_fix_values():
+    """VL-001 map_kpa > 50.0 kPa, past the S036 30-50 kPa healthy idle band, as VL-003 already uses (CK0677). VL-002
+    longft1 >= 10.0 %, the S030 problem onset (CK0682). VL-001 longft1 stays >= 10.0. No row deleted. T-AUD-350."""
+    rs = _load_ruleset()
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    assert {"VL-001", "VL-002"} <= set(by_id)
+    assert [(o.operator, o.value) for o in by_id["VL-001"].obd_evidence if o.pid == "map_kpa"] == [("gt", 50.0)]
+    assert [(o.operator, o.value) for o in by_id["VL-001"].obd_evidence if o.pid == "longft1"] == [("ge", 10.0)]
+    assert [(o.operator, o.value) for o in by_id["VL-002"].obd_evidence if o.pid == "longft1"] == [("ge", 10.0)]
