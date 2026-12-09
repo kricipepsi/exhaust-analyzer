@@ -10,6 +10,7 @@ Input to T-AUD-321 (phase 7 fix pack). Anchors are RULINGS.csv claims.
 | O2 voltage gates | CK0627 CK0631 CK0657 CK0260 | mean-voltage / no-switching test; no fixed downstream high gate |
 | Catalyst | CK0358 CK0284 | CK0358 -> 13.5-14.5 % (S023, = W0442); CK0284 -> > 0.75 after the ratio definition is checked (S037) |
 | CT-008 timing retard | CK0338 CK0340 CK0341 | CO2 < 12 % (S032); drop the O2 band |
+| Fuel rail pressure | CK0248 | relative test: actual < 75 % of desired (S037 P008A); the fix row states gauge vs absolute kPa |
+| Module voltage | CK0240 CK0136 | keep < 12.0 V engine running (Cowork dissent upheld); fact stays OPEN until a charging-system source is found |
 
-Open (held for the paper sweep, operator 2026-12-09): CK0248 fuel pressure, CK0406 exhaust-leak HC, CK0544 NF-002 CO,
-CK0240 module voltage.
+Open (held for the paper sweep, operator 2026-12-09): CK0406 exhaust-leak HC, CK0544 NF-002 CO.
