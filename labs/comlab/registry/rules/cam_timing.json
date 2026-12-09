@@ -28,7 +28,7 @@
     {
       "rule_id": "CT-002",
       "fault_family": "cam_timing",
-      "description": "VVT phaser malfunction \u2014 retard / lag pattern: VVT phaser is sluggish, stuck retarded, or lagging under load. Produces VVT_FAILURE chemistry \u2014 elevated HC, depressed CO2, low NOx (<80 ppm). The low NOx differentiates cam_timing from lean_condition (NOx >800 ppm). Typically accompanied by P0011 (cam over-advanced) or P0012 (cam over-retarded). TIMING_RETARDED chemistry accepted as SUGGESTIVE evidence \u2014 closes the ~3-case Tier B gap for cam_timing. OBD evidence: fuel trims mildly elevated (stft > 2.0) as SUGGESTIVE \u2014 phaser lag causes the ECU to compensate with positive trims. v1 ERR-CT-003 reactivated with TIMING_RETARDED evidence added",
+      "description": "VVT phaser malfunction \u2014 retard / lag pattern: VVT phaser is sluggish, stuck retarded, or lagging under load. Produces VVT_FAILURE chemistry \u2014 elevated HC, depressed CO2, low NOx (<80 ppm). The low NOx differentiates cam_timing from lean_condition (NOx >800 ppm). Typically accompanied by P0011 (cam over-advanced) or P0012 (cam over-retarded). TIMING_RETARDED chemistry accepted as SUGGESTIVE evidence \u2014 closes the ~3-case Tier B gap for cam_timing. No fuel trim evidence: cam faults leave trims normal unless misfire occurs (S019; phase 5 ruling CK0306/CK0307, operator decision 2026-12-09, T-AUD-325). v1 ERR-CT-003 reactivated with TIMING_RETARDED evidence added",
       "chemistry_evidence": [
         {
           "state": "VVT_FAILURE",
@@ -41,16 +41,7 @@
           "wiki_ref": "GAS_VOCABULARY \u00a73"
         }
       ],
-      "obd_evidence": [
-        {
-          "pid": "stft_b1",
-          "operator": "ge",
-          "value": 2.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a710.3"
-        }
-      ],
+      "obd_evidence": [],
       "dtc_evidence": [
         {
           "dtc_codes": [

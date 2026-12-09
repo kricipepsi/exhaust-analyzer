@@ -131,17 +131,15 @@ def test_ct001_empty_dtc():
 # ---------------------------------------------------------------------------
 
 
-def test_ct002_stft_suggestive():
-    """CT-002 must use stft_b1 OBD evidence as SUGGESTIVE for phaser lag trim
-    compensation."""
+def test_ct002_no_trim_evidence():
+    """CT-002 carries no fuel trim evidence: cam faults leave trims normal unless misfire occurs (S019).
+
+    Phase 5 ruling, RULINGS.csv anchor CK0306/CK0307; operator decision 2026-12-09 in DISPUTE_DECISIONS.md (T-AUD-325).
+    """
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "CT-002":
-            found = any(
-                obd.pid == "stft_b1" and obd.tier == EvidenceTier.SUGGESTIVE
-                for obd in rule.obd_evidence
-            )
-            assert found, "CT-002: missing stft_b1 SUGGESTIVE OBD evidence"
+            assert not any(obd.pid in ("stft_b1", "ltft_b1") for obd in rule.obd_evidence), "CT-002: trim term is back"
 
 
 def test_ct004_negative_trim_obd():

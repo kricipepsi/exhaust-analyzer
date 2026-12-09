@@ -152,8 +152,6 @@ CK0295,labs/comlab/registry/schema_v2.py,238,rule base_weight default,0.70,-,reg
 CK0303,labs/comlab/registry/rules/cam_timing.json,18,rule base_weight,0.8,score,CT-001,,,,INTERNAL,bounds base_weight (0.8) for CT-001 in cam_timing.json
 CK0304,labs/comlab/registry/rules/cam_timing.json,31,NOx,< 80,ppm,CT-002 VVT_FAILURE (low NOx),,,,CODE_ONLY,"no wiki claim for NOx (< 80 ppm, CT-002 VVT_FAILURE (low NOx)); grep: 'VVT_FAILURE', 'NOx.*80'"
 CK0305,labs/comlab/registry/rules/cam_timing.json,31,NOx,> 800,ppm,"lean_condition, as the CT-002 discriminator",,,,CODE_ONLY,"no wiki claim for NOx (> 800 ppm, lean_condition, as the CT-002 discriminator); grep: 'lean_condition', 'NOx.*800'"
-CK0306,labs/comlab/registry/rules/cam_timing.json,31,stft,> 2.0,%,"CT-002 VVT_FAILURE, SUGGESTIVE (phaser lag)",,,,CODE_ONLY,"no wiki claim for stft (> 2.0 %, CT-002 VVT_FAILURE, SUGGESTIVE (phaser lag)); grep: 'VVT_FAILURE', 'stft.*2.0'"
-CK0307,labs/comlab/registry/rules/cam_timing.json,48,stft_b1,≥ 2.0,%,"CT-002 VVT_FAILURE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for stft_b1 (≥ 2.0 %, CT-002 VVT_FAILURE, SUGGESTIVE); grep: 'VVT_FAILURE', 'stft_b1.*2.0'"
 CK0308,labs/comlab/registry/rules/cam_timing.json,65,rule base_weight,0.8,score,CT-002,,,,INTERNAL,bounds base_weight (0.8) for CT-002 in cam_timing.json
 CK0309,labs/comlab/registry/rules/cam_timing.json,96,nox,< 80.0,ppm,"CT-003 IGNITION_MISFIRE, SUGGESTIVE",W0420,< 50,,MISMATCH,"Code requires NOx < 80.0 ppm for CT-003 IGNITION_MISFIRE, whereas W0420 states NOx < 50 ppm."
 CK0310,labs/comlab/registry/rules/cam_timing.json,104,stft_b1,≥ 2.0,%,"CT-003 IGNITION_MISFIRE, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for stft_b1 (≥ 2.0 %, CT-003 IGNITION_MISFIRE, SUGGESTIVE); grep: 'IGNITION_MISFIRE', 'stft_b1.*2.0'"

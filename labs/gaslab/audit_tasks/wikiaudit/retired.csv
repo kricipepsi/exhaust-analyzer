@@ -27,3 +27,5 @@ CK0559,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operato
 CK0560,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operator decision 2026-12-09: LTFT keeps its stored value while cranking); verdict kept as history"
 CK0572,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operator decision 2026-12-09: LTFT keeps its stored value while cranking); verdict kept as history"
 CK0573,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operator decision 2026-12-09: LTFT keeps its stored value while cranking); verdict kept as history"
+CK0306,T-AUD-325,"cam_timing.json CT-002 stft_b1 trim term deleted (operator decision 2026-12-09: cam faults leave trims normal, S019); verdict kept as history"
+CK0307,T-AUD-325,"cam_timing.json CT-002 stft_b1 trim term deleted (operator decision 2026-12-09: cam faults leave trims normal, S019); verdict kept as history"
