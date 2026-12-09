@@ -41,3 +41,7 @@ CK0657,T-AUD-327,"sensor_fault.json SF-006 o2_downstream >= 0.6 V term deleted (
 CK0339,T-AUD-337,"cam_timing.json CT-008 co2 upper edge / o2 band deleted (operator decision 2026-12-09: co2 < 12 %, no O2 band, S032); verdict kept as history"
 CK0340,T-AUD-337,"cam_timing.json CT-008 co2 upper edge / o2 band deleted (operator decision 2026-12-09: co2 < 12 %, no O2 band, S032); verdict kept as history"
 CK0341,T-AUD-337,"cam_timing.json CT-008 co2 upper edge / o2 band deleted (operator decision 2026-12-09: co2 < 12 %, no O2 band, S032); verdict kept as history"
+CK0304,T-AUD-339,"cam_timing.json idle NOx floor deleted (S028: healthy warm-idle NOx about 0 ppm, no floor separates the fault); verdict kept as history"
+CK0309,T-AUD-339,"cam_timing.json idle NOx floor deleted (S028: healthy warm-idle NOx about 0 ppm, no floor separates the fault); verdict kept as history"
+CK0334,T-AUD-339,"cam_timing.json idle NOx floor deleted (S028: healthy warm-idle NOx about 0 ppm, no floor separates the fault); verdict kept as history"
+CK0342,T-AUD-339,"cam_timing.json idle NOx floor deleted (S028: healthy warm-idle NOx about 0 ppm, no floor separates the fault); verdict kept as history"
