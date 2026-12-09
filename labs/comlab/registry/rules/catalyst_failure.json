@@ -78,8 +78,8 @@
         },
         {
           "pid": "hc",
-          "operator": "lt",
-          "value": 50.0,
+          "operator": "le",
+          "value": 35.0,
           "tier": "SUGGESTIVE",
           "units": "ppm",
           "wiki_ref": "GAS_VOCABULARY \u00a72"

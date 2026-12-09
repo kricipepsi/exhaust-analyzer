@@ -297,3 +297,15 @@ def test_cf004_co2_unlit_converter_band():
     assert len(cf004) == 1, "CF-004 missing"
     rows = [(o.operator, o.range_low, o.range_high) for o in cf004[0].obd_evidence if o.pid == "co2"]
     assert rows == [("in_range", 13.5, 14.5)], rows
+
+
+def test_t_aud_346_fix_values():
+    """CF-002 hc is <= 35.0 ppm: S023 healthy warm-idle HC 0-35 ppm, = wiki W0402 (CK0352; T-AUD-346).
+
+    The former hc < 50.0 sat inside the healthy band, so the rule fired on healthy cars.
+    """
+    rs = _load_ruleset()
+    cf002 = [rule for rule in rs.rules if rule.rule_id == "CF-002"]
+    assert len(cf002) == 1, "CF-002 missing"
+    rows = [(o.operator, o.value) for o in cf002[0].obd_evidence if o.pid == "hc"]
+    assert rows == [("le", 35.0)], rows
