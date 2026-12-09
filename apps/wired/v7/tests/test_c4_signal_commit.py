@@ -68,7 +68,7 @@ def test_c4_emit_paths() -> None:
     assert _c4_signal_state(obs_lean) is C4SignalState.PERSIST_LEAN
 
     # 6. ABSTAIN
-    obs_abstain = _obs(stft_idle_pct=0.0, stft_2500_pct=0.0, co2_idle_pct=14.0, downstream_o2_v=0.5, propane_trim_shift_pct=-10.0)
+    obs_abstain = _obs(stft_idle_pct=0.0, stft_2500_pct=0.0, co2_idle_pct=14.0, downstream_o2_v=0.5)
     assert _c4_signal_state(obs_abstain) is C4SignalState.ABSTAIN
 
     # 7. Completely absent

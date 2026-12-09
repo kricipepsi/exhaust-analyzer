@@ -780,15 +780,14 @@ def _c4_signal_state(obs: _Observation) -> C4SignalState | None:
     delta_stft = delta_stft_computed if delta_stft_computed is not None else 0.0
     co2 = co2_val if co2_val is not None else 15.0
     o2_elev = o2_elev_val if o2_elev_val is not None else 0.0
-    ds_o2 = ds_o2_val if ds_o2_val is not None else 0.0
-    propane = propane_val if propane_val is not None else 0.0
 
     is_leak = (delta_stft <= -8.0) or (co2 < 12.0) or (o2_elev > 2.5)
     if is_leak:
         return C4SignalState.LEAK
 
-    is_bias = (ds_o2 > 0.7) and (propane > -15.0)
-    is_lean = (ds_o2 <= 0.4) and (propane <= -15.0)
+    # Propane enrichment response decides bias vs real lean; no fixed downstream O2 voltage gate (T-AUD-327, S037/S024).
+    is_bias = propane_val is not None and propane_val > -15.0
+    is_lean = propane_val is not None and propane_val <= -15.0
 
     if is_bias:
         return C4SignalState.PERSIST_BIAS

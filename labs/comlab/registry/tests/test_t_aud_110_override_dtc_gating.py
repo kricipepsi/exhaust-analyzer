@@ -14,9 +14,9 @@ import pytest
 
 from registry.integration_shim import RegistryV2Router, _Observation, _score_rule
 
-# C4 PERSIST_BIAS: downstream O2 > 0.7 V, propane shift > -15 %, CO2 >= 12 % (no leak).
+# C4 PERSIST_BIAS: measured propane shift > -15 %, CO2 >= 12 % (no leak); downstream O2 is not gated (T-AUD-327).
 _C4_BIAS = {"downstream_o2_v": 0.8, "propane_trim_shift_pct": 0.0, "co2_idle_pct": 14.0}
-# C4 PERSIST_LEAN: downstream O2 <= 0.4 V, propane shift <= -15 %, CO2 >= 12 %.
+# C4 PERSIST_LEAN: measured propane shift <= -15 %, CO2 >= 12 % (no leak); downstream O2 is not gated (T-AUD-327).
 _C4_LEAN = {"downstream_o2_v": 0.2, "propane_trim_shift_pct": -20.0, "co2_idle_pct": 14.0}
 
 

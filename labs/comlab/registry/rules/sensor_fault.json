@@ -310,14 +310,6 @@
           "tier": "SUGGESTIVE",
           "units": "degC",
           "wiki_ref": "OBD_VOCABULARY \u00a711.4"
-        },
-        {
-          "pid": "o2_downstream",
-          "operator": "ge",
-          "value": 0.6,
-          "tier": "SUGGESTIVE",
-          "units": "V",
-          "wiki_ref": "OBD_VOCABULARY \u00a712.1"
         }
       ],
       "base_weight": 0.6,

@@ -176,15 +176,13 @@ def test_ect_c_evidence():
     assert found, "No rule uses ect_c OBD evidence — ECT sensor path not covered"
 
 
-def test_o2_downstream_evidence():
-    """SF-006 must use o2_downstream OBD evidence."""
+def test_sf006_no_downstream_voltage_gate():
+    """SF-006 has no o2_downstream OBD evidence: a working cat holds it at 0.45-0.85 V (T-AUD-327, S037/S024)."""
     rs = _load_ruleset()
-    found = False
-    for rule in rs.rules:
-        for obd in rule.obd_evidence:
-            if obd.pid == "o2_downstream":
-                found = True
-    assert found, "No rule uses o2_downstream OBD evidence — downstream O2 path not covered"
+    sf006 = [rule for rule in rs.rules if rule.rule_id == "SF-006"]
+    assert len(sf006) == 1, "SF-006 missing from the sensor-fault ruleset"
+    pids = [obd.pid for obd in sf006[0].obd_evidence]
+    assert "o2_downstream" not in pids, f"SF-006 still gates on o2_downstream: {pids}"
 
 
 def test_gating_evidence_present():
