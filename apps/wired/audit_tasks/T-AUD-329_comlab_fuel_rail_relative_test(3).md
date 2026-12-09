@@ -147,6 +147,7 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/apps/wired/v7/tests/test_c5_lean_root_cause.py` (MODIFY: R4)
 - `repo/apps/wired/v7/tests/test_c4_signal_commit.py` (MODIFY: R4)
 - `repo/apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py` (MODIFY: R4)
+- `repo/apps/wired/tests/test_t_aud_4s_raw_obd_checked.py` (MODIFY: R4, the channel count pin 31 -> 32 in `test_run_obdlab_accepts_every_range_edge` and its two docstrings)
 - `repo/apps/wired/v7/tests/test_t_aud_329_fuel_rail_relative.py` (CREATE: R5)
 - `repo/apps/ui/tests/test_t_aud_329_field_help.py` (CREATE: R5, only if the import needs it)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-329.md` (CREATE)

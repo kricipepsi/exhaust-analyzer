@@ -1,6 +1,6 @@
 """T-AUD-4s (F-C4-8): raw OBD channels COMLab reads straight from the input are range-checked.
 
-R1 _run_obdlab parses each of the 31 numeric raw channels through _raw_obd_value (ValueError when out
+R1 _run_obdlab parses each of the 32 numeric raw channels through _raw_obd_value (ValueError when out
 of range, not finite or not whole); R2 diagnose aborts with OBD_INPUT_OUT_OF_RANGE before any lab runs.
 Tags: NEW fails on the base fix/T-AUD-4s spec commit; PIN passes there and after.
 """
@@ -41,8 +41,8 @@ def test_run_obdlab_rejects_bad_raw_channel(field: str, value: Any) -> None:
 
 
 def test_run_obdlab_accepts_every_range_edge() -> None:
-    """NEW: each channel at its low and its high edge passes through unchanged (31 channels)."""
-    assert len(wc._OBD_RAW_RANGES) == 31
+    """NEW: each channel at its low and its high edge passes through unchanged (32 channels)."""
+    assert len(wc._OBD_RAW_RANGES) == 32
     for edge in (0, 1):
         values = {key: rng[edge] for key, rng in wc._OBD_RAW_RANGES.items()}
         out = _run(**values)

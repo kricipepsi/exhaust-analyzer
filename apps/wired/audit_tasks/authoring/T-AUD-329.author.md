@@ -51,4 +51,4 @@ T-AUD-329: C5 fuel shortfall -> actual < 75 % of desired (new input); no fallbac
 cold read 2026-12-09: skipped, plan-gated (Plan: NONE; no contradiction grep hit).
 
 ### Correction history ###
-(none)
+- correction 1 (2026-12-09, after the build): the soft hand-back (blocker JSON, class SCOPE) showed `apps/wired/tests/test_t_aud_4s_raw_obd_checked.py` pins `len(_OBD_RAW_RANGES) == 31`; the survey missed it (author miss). Added to Files to touch; Cowork applied 31 -> 32 inline (tier 1).
