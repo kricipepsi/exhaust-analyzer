@@ -47,3 +47,5 @@ CK0334,T-AUD-339,"cam_timing.json idle NOx floor deleted (S028: healthy warm-idl
 CK0342,T-AUD-339,"cam_timing.json idle NOx floor deleted (S028: healthy warm-idle NOx about 0 ppm, no floor separates the fault); verdict kept as history"
 CK0627,T-AUD-336,"sensor_fault.json single-reading o2_voltage > 0.6 V gate deleted (operator ruling on the T-AUD-335 DISPUTE; S021: one sample inside 0.1-0.9 V proves no bias); verdict kept as history"
 CK0631,T-AUD-336,"sensor_fault.json single-reading o2_voltage < 0.4 V gate deleted (operator ruling on the T-AUD-335 DISPUTE; S021: one sample inside 0.1-0.9 V proves no bias); verdict kept as history"
+CK0465,T-AUD-340,"mechanical_wear.json ect_c v1 > 90.0 history clause deleted from the MW-003 description (S037); verdict kept as history"
+CK0487,T-AUD-340,"mechanical_wear.json nox row deleted (S028); verdict kept as history"
