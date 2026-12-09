@@ -966,7 +966,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         c2_index = obs.obd_pids.get("catalyst_index_ratio") or 0.0
 
         c2_idle_trim = c2_stft_idle + c2_ltft_idle
-        is_rich = c2_idle_trim <= -10.0
+        is_rich = c2_idle_trim <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
         is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
 
         if is_rich:
