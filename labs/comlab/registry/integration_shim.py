@@ -328,6 +328,7 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "ltft_load_pct": (("obd", "ltft_load_pct"),),
     "calc_load_wot_pct": (("obd", "calc_load_wot_pct"),),
     "fuel_rail_pressure_load_kpa": (("obd", "fuel_rail_pressure_load_kpa"),),
+    "fuel_rail_pressure_desired_load_kpa": (("obd", "fuel_rail_pressure_desired_load_kpa"),),
     "wideband_lambda_wot": (("obd", "wideband_lambda_wot"),),
     # --- C4 signal pack columns ---
     "co2_idle_pct": (("obd", "co2_idle_pct"),),
@@ -732,6 +733,7 @@ def _lean_root_cause_state(obs: _Observation) -> LeanRootCauseState | None:
     calc_load = obs.obd_pids.get("calc_load_wot_pct")
     w_lambda = obs.obd_pids.get("wideband_lambda_wot")
     pressure = obs.obd_pids.get("fuel_rail_pressure_load_kpa")
+    desired = obs.obd_pids.get("fuel_rail_pressure_desired_load_kpa")
 
     # 1. VACUUM_LEAK_TRIM_PATTERN
     if stft_idle is not None and ltft_idle is not None and stft_2500 is not None and ltft_2500 is not None:
@@ -740,11 +742,9 @@ def _lean_root_cause_state(obs: _Observation) -> LeanRootCauseState | None:
         if tft_idle >= 15.0 and tft_2500 <= 10.0 and (tft_idle - tft_2500) >= 15.0:
             return LeanRootCauseState.VACUUM_LEAK_TRIM_PATTERN
 
-    # 2. FUEL_DELIVERY_SHORTFALL
-    if w_lambda is not None and pressure is not None:
-        is_port = pressure < 1000.0
-        pressure_drop = (pressure < 280.0) if is_port else (pressure < 12000.0)
-        if w_lambda > 1.05 and pressure_drop:
+    # 2. FUEL_DELIVERY_SHORTFALL (S037 P008A: actual below 75 % of desired; T-AUD-329)
+    if w_lambda is not None and pressure is not None and desired is not None:
+        if w_lambda > 1.05 and pressure < 0.75 * desired:
             return LeanRootCauseState.FUEL_DELIVERY_SHORTFALL
 
     # 3. MAF_UNDERREAD

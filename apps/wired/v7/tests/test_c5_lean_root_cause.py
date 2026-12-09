@@ -51,11 +51,13 @@ def test_c5_each_emit_path() -> None:
 
     # 2. FUEL_DELIVERY_SHORTFALL
     obs_fuel_port = _obs(stft_idle_pct=0.0, ltft_idle_pct=0.0, stft_2500_pct=0.0, ltft_2500_pct=0.0,
-                         wideband_lambda_wot=1.06, fuel_rail_pressure_load_kpa=250.0)
+                         wideband_lambda_wot=1.06, fuel_rail_pressure_load_kpa=250.0,
+                         fuel_rail_pressure_desired_load_kpa=400.0)
     assert _lean_root_cause_state(obs_fuel_port) is LeanRootCauseState.FUEL_DELIVERY_SHORTFALL
 
     obs_fuel_di = _obs(stft_idle_pct=0.0, ltft_idle_pct=0.0, stft_2500_pct=0.0, ltft_2500_pct=0.0,
-                       wideband_lambda_wot=1.06, fuel_rail_pressure_load_kpa=11000.0)
+                       wideband_lambda_wot=1.06, fuel_rail_pressure_load_kpa=11000.0,
+                       fuel_rail_pressure_desired_load_kpa=15000.0)
     assert _lean_root_cause_state(obs_fuel_di) is LeanRootCauseState.FUEL_DELIVERY_SHORTFALL
 
     # 3. MAF_UNDERREAD

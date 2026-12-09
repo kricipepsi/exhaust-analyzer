@@ -398,6 +398,8 @@ class OBDLiveDataPayload(BaseModel):
     calc_load_wot_pct: float | None = Field(default=None, ge=0.0, le=100.0)
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
     fuel_rail_pressure_load_kpa: float | None = Field(default=None, ge=0.0)
+    # consumer: registry integration_shim LeanRootCauseState branch — T-AUD-329
+    fuel_rail_pressure_desired_load_kpa: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
     wideband_lambda_wot: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B

@@ -128,6 +128,7 @@ adv_stft_load_pct = None
 adv_ltft_load_pct = None
 adv_calc_load_wot_pct = None
 adv_fuel_rail_pressure_load_kpa = None
+adv_fuel_rail_pressure_desired_load_kpa = None
 adv_wideband_lambda_wot = None
 adv_co2_idle_pct = None
 adv_tailpipe_o2_elevation_pct = None
@@ -740,6 +741,7 @@ with col_main:
             with ac5_2:
                 adv_ltft_load_pct = st.number_input("ltft_load_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_load_pct", help=FIELD_HELP["ltft_load_pct"].get_tooltip())
                 adv_fuel_rail_pressure_load_kpa = st.number_input("fuel_rail_pressure_load_kpa (kPa)", min_value=ADV_PRESSURE_MIN, max_value=ADV_PRESSURE_MAX, value=None, key="adv_fuel_rail_pressure_load_kpa", help=FIELD_HELP["fuel_rail_pressure_load_kpa"].get_tooltip())
+                adv_fuel_rail_pressure_desired_load_kpa = st.number_input("fuel_rail_pressure_desired_load_kpa (kPa)", min_value=ADV_PRESSURE_MIN, max_value=ADV_PRESSURE_MAX, value=None, key="adv_fuel_rail_pressure_desired_load_kpa", help=FIELD_HELP["fuel_rail_pressure_desired_load_kpa"].get_tooltip())
                 
             # C4: Leak/dilution
             st.markdown("#### Leak/dilution — C4")
@@ -893,6 +895,7 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "ltft_load_pct": adv_ltft_load_pct,
         "calc_load_wot_pct": adv_calc_load_wot_pct,
         "fuel_rail_pressure_load_kpa": adv_fuel_rail_pressure_load_kpa,
+        "fuel_rail_pressure_desired_load_kpa": adv_fuel_rail_pressure_desired_load_kpa,
         "wideband_lambda_wot": adv_wideband_lambda_wot,
         "co2_idle_pct": adv_co2_idle_pct,
         "tailpipe_o2_elevation_pct": adv_tailpipe_o2_elevation_pct,

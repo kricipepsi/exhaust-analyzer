@@ -123,6 +123,7 @@ _OBD_RAW_RANGES: dict[str, tuple[float, float, type]] = {
     "ltft_load_pct": (-100.0, 99.22, float),
     "calc_load_wot_pct": (0.0, 100.0, float),
     "fuel_rail_pressure_load_kpa": (0.0, 250000.0, float),
+    "fuel_rail_pressure_desired_load_kpa": (0.0, 250000.0, float),
     "wideband_lambda_wot": (0.0, 3.0, float),
     "co2_idle_pct": (0.0, 22.0, float),
     "tailpipe_o2_elevation_pct": (0.0, 22.0, float),
@@ -622,6 +623,8 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         calc_load_wot_pct=_raw_obd_value(obd_inputs, "calc_load_wot_pct"),
         # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
         fuel_rail_pressure_load_kpa=_raw_obd_value(obd_inputs, "fuel_rail_pressure_load_kpa"),
+        # consumer: registry integration_shim LeanRootCauseState branch — T-AUD-329
+        fuel_rail_pressure_desired_load_kpa=_raw_obd_value(obd_inputs, "fuel_rail_pressure_desired_load_kpa"),
         # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
         wideband_lambda_wot=_raw_obd_value(obd_inputs, "wideband_lambda_wot"),
         # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B

@@ -675,7 +675,13 @@ FIELD_HELP: dict[str, FieldHelp] = {
         unit="%"
     ),
     "fuel_rail_pressure_load_kpa": FieldHelp(
-        explanation="Fuel rail pressure under engine load, port or direct injection.",
+        explanation="Fuel rail pressure under engine load, port or direct injection, in kPa gauge (above atmosphere).",
+        min_val=ADV_PRESSURE_MIN,
+        max_val=ADV_PRESSURE_MAX,
+        unit="kPa"
+    ),
+    "fuel_rail_pressure_desired_load_kpa": FieldHelp(
+        explanation="ECU desired fuel rail pressure at the same load point, in kPa gauge like the actual reading. A fuel delivery shortfall is flagged when actual is below 75 % of desired.",
         min_val=ADV_PRESSURE_MIN,
         max_val=ADV_PRESSURE_MAX,
         unit="kPa"
@@ -1228,6 +1234,7 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             "ltft_load_pct",
             "calc_load_wot_pct",
             "fuel_rail_pressure_load_kpa",
+            "fuel_rail_pressure_desired_load_kpa",
             "wideband_lambda_wot",
             "co2_idle_pct",
             "tailpipe_o2_elevation_pct",

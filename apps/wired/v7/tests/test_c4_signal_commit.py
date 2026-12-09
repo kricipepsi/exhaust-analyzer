@@ -105,7 +105,8 @@ def test_c4_c5_collision_c5_wins_on_bias() -> None:
     obs_bias = _obs(
         stft_idle_pct=15.0, stft_2500_pct=10.0,
         co2_idle_pct=14.0, downstream_o2_v=0.8, propane_trim_shift_pct=-10.0,
-        wideband_lambda_wot=1.06, fuel_rail_pressure_load_kpa=250.0
+        wideband_lambda_wot=1.06, fuel_rail_pressure_load_kpa=250.0,
+        fuel_rail_pressure_desired_load_kpa=400.0
     )
     assert _lean_root_cause_state(obs_bias) is LeanRootCauseState.FUEL_DELIVERY_SHORTFALL
     assert _c4_signal_state(obs_bias) is C4SignalState.PERSIST_BIAS

@@ -32,6 +32,7 @@ _UI_RANGES = {
     "dlc_signal_ground_drop_v": (U.ADV_GND_DROP_MIN, U.ADV_GND_DROP_MAX),
     "calc_load_wot_pct": (U.OBD_LOAD_MIN, U.OBD_LOAD_MAX),
     "fuel_rail_pressure_load_kpa": (U.ADV_PRESSURE_MIN, U.ADV_PRESSURE_MAX),
+    "fuel_rail_pressure_desired_load_kpa": (U.ADV_PRESSURE_MIN, U.ADV_PRESSURE_MAX),
     "wideband_lambda_wot": (U.ADV_LAMBDA_WOT_MIN, U.ADV_LAMBDA_WOT_MAX),
     "co2_idle_pct": (U.ADV_CO2_MIN, U.ADV_CO2_MAX),
     "tailpipe_o2_elevation_pct": (U.ADV_O2_ELEV_MIN, U.ADV_O2_ELEV_MAX),
