@@ -89,12 +89,17 @@ def test_ef004_ef005_no_obd_evidence():
 
 
 def test_lambda_perception_delta_definitive_only_on_obd_primary_rules():
-    """Retained FT-8 ECU delta: only EF-001/002/003 get DEFINITIVE lambda evidence."""
+    """Retained FT-8 ECU delta: only EF-001/002/003 get DEFINITIVE lambda evidence.
+
+    Edge +/-0.05 pinned to the phase 5 ruling (wikiaudit/RULINGS.csv anchors CK0377, CK0382, CK0387, CK0388;
+    operator decision 2026-12-09 in DISPUTE_DECISIONS.md): S040 gives +/-5 % healthy analyser lambda and S038 up to
+    5 % sensor spread, so a smaller OBD-analyser difference is not a definitive fault (T-AUD-322).
+    """
     rs = _load_ruleset()
     expected = {
-        "EF-001": {("gt", 0.02)},
-        "EF-002": {("lt", -0.02)},
-        "EF-003": {("gt", 0.03), ("lt", -0.03)},
+        "EF-001": {("gt", 0.05)},
+        "EF-002": {("lt", -0.05)},
+        "EF-003": {("gt", 0.05), ("lt", -0.05)},
     }
     observed = {}
     unexpected = []
