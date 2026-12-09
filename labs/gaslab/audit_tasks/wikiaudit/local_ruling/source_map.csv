@@ -1,22 +1,22 @@
 local_id,source_id,tier,nonpetrol,verdicts,path,title,publisher,kind
-L0023,S054,D,,1,D:/4DLab/library/cases/general-diagnostics/interpreting DTC.md,,,
-L0025,S055,C,,2,D:/4DLab/library/cases/general-diagnostics/obdii-data-interpretation.md,,,
-L0026,S056,C,,3,"D:/4DLab/library/cases/general-diagnostics/Reading Performance Information Data (PID) _ Car OBD Diagnostics, ECU Chip Tuning & Auto Repair Support.md",,,
-L0028,S057,C,,2,D:/4DLab/library/cases/general-diagnostics/Techno’s “Know you car” Series #3 –lambda.md,,,
-L0053,S058,C,,1,D:/4DLab/library/cases/oxygen-sensors/What the Home Mechanic Needs to Know about O2 Sensors.md,,,
-L0113,S059,C,,2,D:/4DLab/library/extracted-diagnostics/general-diagnostics/Fuel Trim Diagnostics.txt,,,
-L0121,S060,C,,1,D:/4DLab/library/gases/AFR.md,,,
-L0122,S061,C,,1,D:/4DLab/library/gases/CO.md,,,
-L0130,S062,C,,4,D:/4DLab/library/gases/NOx.md,,,
-L0131,S063,C,,2,D:/4DLab/library/gases/O2.md,,,
-L0133,S064,C,,1,D:/4DLab/library/gases/Understanding Catalitic Converters.md,,,
-L0134,S065,C,,3,D:/4DLab/library/gases/Understanding Engine Exhaust Emissions.md,,,
-L0147,S066,C,,4,D:/4DLab/library/various/051998_09.txt,,,
-L0148,S067,C,,19,D:/4DLab/library/various/5-Gas Analysis _ MOTOR.txt,,,
-L0158,S068,D,,11,D:/4DLab/library/various/understanding5gas_frpm-smog-tech-institute.txt,,,
-L0519,S069,B,yes,1,C:/4DApp/external_research/papers/pdf/60be985e7c093a2a.pdf,,,
-L0526,S070,B,,20,C:/4DApp/external_research/papers/pdf/e632f16bc42adede.pdf,,,
-L0536,S071,C,,1,C:/4DApp/external_research/papers/pdf/manual/2612.01717v1.pdf,,,
+L0023,S054,D,,1,D:/4DLab/library/cases/general-diagnostics/interpreting DTC.md,"Interpreting Generic OBD-II Scan Data (2010). Web article, OBD-II Resource",OBD-II Resource,SECONDARY
+L0025,S055,C,,2,D:/4DLab/library/cases/general-diagnostics/obdii-data-interpretation.md,Interpreting OBDII Data,www.obd2crazy.com,SECONDARY
+L0026,S056,C,,3,"D:/4DLab/library/cases/general-diagnostics/Reading Performance Information Data (PID) _ Car OBD Diagnostics, ECU Chip Tuning & Auto Repair Support.md",Alex (Im) E. (2013). Reading Performance Information Data (PID),"Car OBD Diagnostics, ECU Chip Tuning & Auto Repair Support",SECONDARY
+L0028,S057,C,,2,D:/4DLab/library/cases/general-diagnostics/Techno’s “Know you car” Series #3 –lambda.md,"Spargo, R. (2004). Techno's ""Know you car"" Series #3 - The Oxygen Sensor",miata.net,SECONDARY
+L0053,S058,C,,1,D:/4DLab/library/cases/oxygen-sensors/What the Home Mechanic Needs to Know about O2 Sensors.md,What the Home Mechanic Needs to Know about O2 Sensors,AutoTap,SECONDARY
+L0113,S059,C,,2,D:/4DLab/library/extracted-diagnostics/general-diagnostics/Fuel Trim Diagnostics.txt,"Greenfield, K. Fuel Trim Diagnostics. Discussion paper, Hanatech Australia / Mount AutoEquip",Mount AutoEquip / Hanatech Australia,TRADE
+L0121,S060,C,,1,D:/4DLab/library/gases/AFR.md,Air to Fuel Ratio (AFR),Crypton Diagnostic Equipment,TRADE
+L0122,S061,C,,1,D:/4DLab/library/gases/CO.md,CO (Carbon Oxide),Crypton Diagnostic Equipment,TRADE
+L0130,S062,C,,4,D:/4DLab/library/gases/NOx.md,NOx (Oxides of Nitrogen),Crypton Diagnostic Equipment,TRADE
+L0131,S063,C,,2,D:/4DLab/library/gases/O2.md,O2 (Oxygen),Crypton Diagnostic Equipment,TRADE
+L0133,S064,C,,1,D:/4DLab/library/gases/Understanding Catalitic Converters.md,Understanding CAT - Catalytic Converters,Crypton Diagnostic Equipment,TRADE
+L0134,S065,C,,3,D:/4DLab/library/gases/Understanding Engine Exhaust Emissions.md,Understanding Engine Exhaust Emissions: Five Gas Exhaust Analysis Theory,Crypton Diagnostic Equipment,TRADE
+L0147,S066,C,,4,D:/4DLab/library/various/051998_09.txt,"5-Gas Analysis (1998). Magazine article, MOTOR Magazine",MOTOR Magazine,TRADE
+L0148,S067,C,,19,D:/4DLab/library/various/5-Gas Analysis _ MOTOR.txt,"5-Gas Analysis (1998). Magazine article, MOTOR","MOTOR Information Systems / Hearst Business Publishing, Inc.",TRADE
+L0158,S068,D,,11,D:/4DLab/library/various/understanding5gas_frpm-smog-tech-institute.txt,UNDERSTANDING 5 GAS DIAGNOSIS,not stated in the document,SECONDARY
+L0519,S069,B,yes,1,C:/4DApp/external_research/papers/pdf/60be985e7c093a2a.pdf,"Kyando, M. J. (2026). The Influence of Engine Mileage on Oil Performance and Emissions: Comparing Gasoline and Compressed Natural Gas in Aged Retrofitted Spark-Ignition Engine. PhD thesis, Nelson Mandela African Institution of Science and Technology",Nelson Mandela African Institution of Science and Technology,ACADEMIC
+L0526,S070,B,,20,C:/4DApp/external_research/papers/pdf/e632f16bc42adede.pdf,"Chan, A. K. (1997). Evaluation and Development of Measurement Components for a Catalytic Converter Test System. Master's thesis, Chalmers University of Technology",Chalmers University of Technology,ACADEMIC
+L0536,S071,C,,1,C:/4DApp/external_research/papers/pdf/manual/2612.01717v1.pdf,"Apartsin, A.; Aperstein, Y. (2026). Driver or Fueling Fault? A Fuel-Trim Fault Screen with a Driving-Style Indicator for Vehicle Fleets Without Joint Cause Labels. Preprint, arXiv:2612.01717v1",arXiv,ACADEMIC
 L0548,S072,B,yes,4,C:/4DApp/external_research/papers/pdf/manual/academia_similar/Deposit_form__Experimental_assessment_of_various_fuel.pdf,,,
 L0564,S073,B,,2,C:/4DApp/external_research/papers/pdf/manual/academia_similar/Impact_of_Re__Modelling_and_Control_of_Automotive_Cold.pdf,,,
 L0565,S074,B,yes,1,C:/4DApp/external_research/papers/pdf/manual/academia_similar/Impact_of_Re__Oxidation_of_hydrocarbons_desorbed_from.pdf,,,
