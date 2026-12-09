@@ -6,6 +6,7 @@
   ruling.py check T-AUD-<n>        check a filled RULING file
   ruling.py sourcemap              write source_map.csv: the documents the non-OPEN verdicts rest on, with new S ids
                                    (title, publisher, kind left empty for a lane row; T-AUD-306)
+  ruling.py mapcheck <first> <last> check source_map.csv rows first..last are filled and the frame is unchanged
   ruling.py merge YYYY-MM-DD       append the non-OPEN verdicts to ../verdicts.csv, their documents to ../sources.csv
                                    and ../sources/S###.md excerpts (Cowork only; refuses a repeat)
 
@@ -215,23 +216,51 @@ def next_sid(rows: list[dict]) -> int:
     return max(int(r['source_id'][1:]) for r in rows) + 1
 
 
+def map_frame() -> list[dict]:
+    """The source_map.csv rows as sourcemap writes them (title, publisher, kind empty); S ids follow sources.csv."""
+    src = sources()
+    use = Counter(r['local_id'] for r in ruled() if r['verdict'] != 'OPEN')
+    have = list(csv.DictReader((WIKIAUDIT / 'sources.csv').open(encoding='utf-8')))
+    n = next_sid([r for r in have if not r['url'].startswith('local:L') or r['url'][6:] not in use])
+    return [{'local_id': lid, 'source_id': f'S{n + i:03d}', 'tier': src[lid]['tier'],
+             'nonpetrol': 'yes' if src[lid]['nonpetrol'] else '', 'verdicts': str(use[lid]), 'path': src[lid]['path'],
+             'title': '', 'publisher': '', 'kind': ''} for i, lid in enumerate(sorted(use))]
+
+
 def make_map() -> int:
     """Write source_map.csv: one row per local document a non-OPEN verdict rests on; title, publisher, kind empty."""
     if MAP.exists():
         print('source_map.csv exists; not overwritten')
         return 2
-    src = sources()
-    use = Counter(r['local_id'] for r in ruled() if r['verdict'] != 'OPEN')
-    n = next_sid(list(csv.DictReader((WIKIAUDIT / 'sources.csv').open(encoding='utf-8'))))
+    rows = map_frame()
     with MAP.open('w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, MAP_FIELDS)
+        w = csv.DictWriter(f, MAP_FIELDS, lineterminator='\n')
         w.writeheader()
-        for i, lid in enumerate(sorted(use)):
-            s = src[lid]
-            w.writerow({'local_id': lid, 'source_id': f'S{n + i:03d}', 'tier': s['tier'],
-                        'nonpetrol': 'yes' if s['nonpetrol'] else '', 'verdicts': use[lid], 'path': s['path'],
-                        'title': '', 'publisher': '', 'kind': ''})
-    print(f'wrote source_map.csv: {len(use)} documents, S{n:03d}-S{n + len(use) - 1:03d}')
+        w.writerows(rows)
+    print(f'wrote source_map.csv: {len(rows)} documents, {rows[0]["source_id"]}-{rows[-1]["source_id"]}')
+    return 0
+
+
+def map_check(first: int, last: int) -> int:
+    """Check source_map.csv rows first..last (1-based): frame columns unchanged, title/publisher/kind filled."""
+    from check_verdicts import KINDS
+    got = list(csv.DictReader(MAP.open(encoding='utf-8')))
+    want = map_frame()
+    fails = []
+    if len(got) != len(want):
+        fails.append(f'{len(got)} rows, expected {len(want)}')
+    for i, (g, w) in enumerate(zip(got, want), 1):
+        if any(g[k] != w[k] for k in MAP_FIELDS[:6]):
+            fails.append(f'row {i} {g["local_id"]}: frame column changed')
+        if first <= i <= last and (len(ws(g['title'])) < 10 or len(ws(g['publisher'])) < 3 or g['kind'] not in KINDS):
+            fails.append(f'row {i} {g["local_id"]}: title (>= 10 chars), publisher (>= 3) or kind {g["kind"]!r} '
+                         f'not one of {sorted(KINDS)}')
+    for line in fails:
+        print('FAIL', line)
+    if fails:
+        return 1
+    c = Counter(g['kind'] for g in got[first - 1:last])
+    print(f'OK source_map rows {first}-{last}: ' + ' '.join(f'{k}={c[k]}' for k in sorted(c)))
     return 0
 
 
@@ -331,6 +360,9 @@ if __name__ == '__main__':
         sys.exit(make_slices(a[1:]))
     if a == ['leftovers']:
         sys.exit(leftovers())
+    if len(a) == 3 and a[0] == 'mapcheck' and a[1].isdigit() and a[2].isdigit():
+        sys.path.insert(0, str(WIKIAUDIT))
+        sys.exit(map_check(int(a[1]), int(a[2])))
     if a == ['sourcemap']:
         sys.exit(make_map())
     if len(a) == 2 and a[0] == 'merge' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a[1]):
