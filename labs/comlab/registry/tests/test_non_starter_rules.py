@@ -177,7 +177,12 @@ def test_ns001_co2_suggestive():
 
 
 def test_ns001_frozen_trims_suggestive():
-    """NS-001 must carry stft and ltft frozen-at-zero OBD evidence."""
+    """NS-001 carries stft frozen-at-zero evidence and no ltft band.
+
+    LTFT keeps its stored prior-drive value across shut-off (S030; S027 KAM), so a crank-only state says nothing
+    about it: phase 5 ruling, RULINGS.csv anchors CK0559/CK0560 (NS-001) and CK0572/CK0573 (NS-002), operator
+    decision 2026-12-09 in DISPUTE_DECISIONS.md (T-AUD-324).
+    """
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "NS-001":
@@ -187,14 +192,10 @@ def test_ns001_frozen_trims_suggestive():
                 and obd.tier == EvidenceTier.SUGGESTIVE
                 for obd in rule.obd_evidence
             )
-            ltft_found = any(
-                obd.pid == "ltft_b1" and obd.operator == "in_range"
-                and obd.range_low == -1.0 and obd.range_high == 1.0
-                and obd.tier == EvidenceTier.SUGGESTIVE
-                for obd in rule.obd_evidence
-            )
             assert stft_found, "NS-001: missing stft_b1 in_range [-1,1] SUGGESTIVE"
-            assert ltft_found, "NS-001: missing ltft_b1 in_range [-1,1] SUGGESTIVE"
+    for rule in rs.rules:
+        if rule.rule_id in ("NS-001", "NS-002"):
+            assert not any(obd.pid == "ltft_b1" for obd in rule.obd_evidence), f"{rule.rule_id}: ltft_b1 band is back"
 
 
 def test_ns002_ect_suggestive():

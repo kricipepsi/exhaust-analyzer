@@ -477,38 +477,34 @@ CK0555,K3370,labs/comlab/registry/rules/non_starter.json,20,rpm,< 400,rpm,"NS-00
 CK0556,K3373,labs/comlab/registry/rules/non_starter.json,28,co2,< 5.0,% vol,"NS-001 LEAN_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
 CK0557,K3376,labs/comlab/registry/rules/non_starter.json,36,stft_b1 in_range lower edge,-1.0,%,"NS-001 LEAN_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
 CK0558,K3377,labs/comlab/registry/rules/non_starter.json,37,stft_b1 in_range upper edge,1.0,%,"NS-001 LEAN_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
-CK0559,K3380,labs/comlab/registry/rules/non_starter.json,45,ltft_b1 in_range lower edge,-1.0,%,"NS-001 LEAN_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
-CK0560,K3381,labs/comlab/registry/rules/non_starter.json,46,ltft_b1 in_range upper edge,1.0,%,"NS-001 LEAN_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
-CK0561,K3383,labs/comlab/registry/rules/non_starter.json,53,rule base_weight,0.8,score,NS-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0562,K3384,labs/comlab/registry/rules/non_starter.json,55,rule confidence_ceiling,0.85,score,NS-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0563,K3393,labs/comlab/registry/rules/non_starter.json,71,CO2,< 5,% vol,NS-002 RICH_MISFIRE no-start (little or no combustion; T-AUD-251),DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
-CK0564,K3393,labs/comlab/registry/rules/non_starter.json,71,ECT,< 10,°C,"NS-002 extreme cold enrichment, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
-CK0565,K3393,labs/comlab/registry/rules/non_starter.json,71,rpm,< 400,rpm,NS-002 no-start,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
-CK0566,K3393,labs/comlab/registry/rules/non_starter.json,71,CO2,≥ 8,% vol,running rich-misfire cases,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
-CK0567,K3395,labs/comlab/registry/rules/non_starter.json,83,rpm,< 400,rpm,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
-CK0568,K3398,labs/comlab/registry/rules/non_starter.json,91,co2,< 5.0,% vol,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
-CK0569,K3400,labs/comlab/registry/rules/non_starter.json,99,ect_c,< 10.0,°C,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §8,,RESOLVED T-AUD-24o
-CK0570,K3403,labs/comlab/registry/rules/non_starter.json,107,stft_b1 in_range lower edge,-1.0,%,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
-CK0571,K3404,labs/comlab/registry/rules/non_starter.json,108,stft_b1 in_range upper edge,1.0,%,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
-CK0572,K3407,labs/comlab/registry/rules/non_starter.json,116,ltft_b1 in_range lower edge,-1.0,%,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
-CK0573,K3408,labs/comlab/registry/rules/non_starter.json,117,ltft_b1 in_range upper edge,1.0,%,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
-CK0574,K3410,labs/comlab/registry/rules/non_starter.json,124,rule base_weight,0.8,score,NS-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0575,K3411,labs/comlab/registry/rules/non_starter.json,126,rule confidence_ceiling,0.85,score,NS-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0576,K3419,labs/comlab/registry/rules/non_starter.json,141,rpm,< 400,rpm,"NS-003 no-start, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
-CK0577,K3419,labs/comlab/registry/rules/non_starter.json,141,rpm,> 400,rpm,"MW-005 running-engine gate, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,CK0472,RESOLVED T-AUD-24o
-CK0578,K3421,labs/comlab/registry/rules/non_starter.json,153,rpm,< 400,rpm,"NS-003 INCOMPLETE_COMBUSTION, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
-CK0579,K3424,labs/comlab/registry/rules/non_starter.json,161,co2,< 8.0,% vol,"NS-003 INCOMPLETE_COMBUSTION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
-CK0580,K3426,labs/comlab/registry/rules/non_starter.json,168,rule base_weight,0.75,score,NS-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0581,K3427,labs/comlab/registry/rules/non_starter.json,170,rule confidence_ceiling,0.85,score,NS-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0582,K3434,labs/comlab/registry/rules/non_starter.json,184,rule base_weight,0.8,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0583,K3434,labs/comlab/registry/rules/non_starter.json,184,rule confidence_ceiling,0.9,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0584,K3434,labs/comlab/registry/rules/non_starter.json,184,rule confidence_ceiling,0.85,score,NS-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0562,
-CK0585,K3436,labs/comlab/registry/rules/non_starter.json,196,rpm,< 400,rpm,"NS-004, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
-CK0586,K3442,labs/comlab/registry/rules/non_starter.json,214,rule base_weight,0.8,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0582,
-CK0587,K3443,labs/comlab/registry/rules/non_starter.json,216,rule confidence_ceiling,0.9,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0583,
-CK0588,K3451,labs/comlab/registry/rules/non_starter.json,241,rpm,< 400,rpm,"NS-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
-CK0589,K3456,labs/comlab/registry/rules/non_starter.json,258,rule base_weight,0.8,score,NS-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0590,K3457,labs/comlab/registry/rules/non_starter.json,260,rule confidence_ceiling,0.9,score,NS-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0561,K3383,labs/comlab/registry/rules/non_starter.json,44,rule base_weight,0.8,score,NS-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0562,K3384,labs/comlab/registry/rules/non_starter.json,46,rule confidence_ceiling,0.85,score,NS-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0563,K3393,labs/comlab/registry/rules/non_starter.json,62,CO2,< 5,% vol,NS-002 RICH_MISFIRE no-start (little or no combustion; T-AUD-251),DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
+CK0564,K3393,labs/comlab/registry/rules/non_starter.json,62,ECT,< 10,°C,"NS-002 extreme cold enrichment, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
+CK0565,K3393,labs/comlab/registry/rules/non_starter.json,62,rpm,< 400,rpm,NS-002 no-start,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
+CK0566,K3393,labs/comlab/registry/rules/non_starter.json,62,CO2,≥ 8,% vol,running rich-misfire cases,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
+CK0567,K3395,labs/comlab/registry/rules/non_starter.json,74,rpm,< 400,rpm,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
+CK0568,K3398,labs/comlab/registry/rules/non_starter.json,82,co2,< 5.0,% vol,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
+CK0569,K3400,labs/comlab/registry/rules/non_starter.json,90,ect_c,< 10.0,°C,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §8,,RESOLVED T-AUD-24o
+CK0570,K3403,labs/comlab/registry/rules/non_starter.json,98,stft_b1 in_range lower edge,-1.0,%,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
+CK0571,K3404,labs/comlab/registry/rules/non_starter.json,99,stft_b1 in_range upper edge,1.0,%,"NS-002 RICH_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §7,,
+CK0574,K3410,labs/comlab/registry/rules/non_starter.json,106,rule base_weight,0.8,score,NS-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0575,K3411,labs/comlab/registry/rules/non_starter.json,108,rule confidence_ceiling,0.85,score,NS-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0576,K3419,labs/comlab/registry/rules/non_starter.json,123,rpm,< 400,rpm,"NS-003 no-start, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
+CK0577,K3419,labs/comlab/registry/rules/non_starter.json,123,rpm,> 400,rpm,"MW-005 running-engine gate, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,CK0472,RESOLVED T-AUD-24o
+CK0578,K3421,labs/comlab/registry/rules/non_starter.json,135,rpm,< 400,rpm,"NS-003 INCOMPLETE_COMBUSTION, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
+CK0579,K3424,labs/comlab/registry/rules/non_starter.json,143,co2,< 8.0,% vol,"NS-003 INCOMPLETE_COMBUSTION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
+CK0580,K3426,labs/comlab/registry/rules/non_starter.json,150,rule base_weight,0.75,score,NS-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0581,K3427,labs/comlab/registry/rules/non_starter.json,152,rule confidence_ceiling,0.85,score,NS-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0582,K3434,labs/comlab/registry/rules/non_starter.json,166,rule base_weight,0.8,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0583,K3434,labs/comlab/registry/rules/non_starter.json,166,rule confidence_ceiling,0.9,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0584,K3434,labs/comlab/registry/rules/non_starter.json,166,rule confidence_ceiling,0.85,score,NS-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0562,
+CK0585,K3436,labs/comlab/registry/rules/non_starter.json,178,rpm,< 400,rpm,"NS-004, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
+CK0586,K3442,labs/comlab/registry/rules/non_starter.json,196,rule base_weight,0.8,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0582,
+CK0587,K3443,labs/comlab/registry/rules/non_starter.json,198,rule confidence_ceiling,0.9,score,NS-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,CK0583,
+CK0588,K3451,labs/comlab/registry/rules/non_starter.json,223,rpm,< 400,rpm,"NS-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o
+CK0589,K3456,labs/comlab/registry/rules/non_starter.json,240,rule base_weight,0.8,score,NS-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
+CK0590,K3457,labs/comlab/registry/rules/non_starter.json,242,rule confidence_ceiling,0.9,score,NS-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0591,K3463,labs/comlab/registry/rules/overheating.json,8,NOx,≥ 1500,ppm,HIGH_COMBUSTION_TEMP chemistry,DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §23.1,W1322,
 CK0592,K3464,labs/comlab/registry/rules/overheating.json,14,ect_c,≥ 108.0,°C,"OV-001, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §23.1,,OBD_VOCABULARY §23.1 sets OVERHEATING_THRESHOLD at ≥ 108 °C and the rule description says 'above the OVERHEATING_THRESHOLD'; the rule gates at > 110; T-AUD-23c: fix row T-AUD-24i; RESOLVED T-AUD-24i
 CK0593,K3466,labs/comlab/registry/rules/overheating.json,22,rpm,> 1000.0,rpm,"OV-001, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §23.2,,

@@ -23,3 +23,7 @@ CK0639,T-AUD-211,code line gone at the comlab register resync (dropped); verdict
 CK0285,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
 RK0416,T-AUD-212,code line gone at the rest register resync (dropped); verdict kept as history (T-AUD-307)
 CK0468,T-AUD-218,dropped at the comlab re-classification after resync; verdict kept as history (T-AUD-307)
+CK0559,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operator decision 2026-12-09: LTFT keeps its stored value while cranking); verdict kept as history"
+CK0560,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operator decision 2026-12-09: LTFT keeps its stored value while cranking); verdict kept as history"
+CK0572,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operator decision 2026-12-09: LTFT keeps its stored value while cranking); verdict kept as history"
+CK0573,T-AUD-324,"non_starter.json ltft_b1 in_range [-1,1] term deleted (operator decision 2026-12-09: LTFT keeps its stored value while cranking); verdict kept as history"

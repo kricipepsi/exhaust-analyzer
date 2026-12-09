@@ -38,15 +38,6 @@
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a77"
-        },
-        {
-          "pid": "ltft_b1",
-          "operator": "in_range",
-          "range_low": -1.0,
-          "range_high": 1.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a77"
         }
       ],
       "dtc_evidence": [],
@@ -103,15 +94,6 @@
         },
         {
           "pid": "stft_b1",
-          "operator": "in_range",
-          "range_low": -1.0,
-          "range_high": 1.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a77"
-        },
-        {
-          "pid": "ltft_b1",
           "operator": "in_range",
           "range_low": -1.0,
           "range_high": 1.0,

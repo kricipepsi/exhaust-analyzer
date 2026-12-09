@@ -48,14 +48,10 @@ CK0520,PARTLY,<= -10 % LTFT (S030 problem onset),FIX,T-AUD-317,Rich misfire (MF-
 CK0535,PARTLY,0.1 - 0.3 % vol (S001 legal idle limit 0.3 %; S023 healthy 0.1-0.45 %); CK0544 (<= 0.05 %) must rise to at least the S014 analyser MPE (0.06 %),DISPUTE,T-AUD-317,"Stale on NF-001 and the wiki: the verdicts attacked 0.5 % and 0.45 %; CK0535, GK0090 and W0185 now hold 0.3 %, the S001 tier A legal limit. Still in conflict: CK0544 (NF-002, <= 0.05 %) rejects healthy 0.1-0.45 % readings (S023) and is below the Class I analyser MPE (+/-0.06 %, S014)."
 CK0553,OPEN,,,T-AUD-317,"Stale verdict: it attacked rpm < 600; the code now holds < 400 rpm, below the S001 450 rpm idle floor, so it no longer fires on idling engines. No source states 400 rpm as a no-start limit."
 CK0555,OPEN,,,T-AUD-317,Stale verdict (NS-001 LEAN_MISFIRE): same as CK0553.
-CK0559,CONTRADICTED,no LTFT band during cranking: LTFT holds its stored prior-drive value (S030; S027 KAM),DISPUTE,T-AUD-317,"S030 and S027 say LTFT is kept in memory across shut-off, so a no-start shows the stored value, not [-1, 1] %; the band also admits healthy closed-loop LTFT."
-CK0560,CONTRADICTED,no LTFT band during cranking: LTFT holds its stored prior-drive value (S030; S027 KAM),DISPUTE,T-AUD-318,Upper edge of the CK0559 band (NS-001).
 CK0564,OPEN,,,T-AUD-318,"Stale verdict: it attacked ECT < 30 °C (inside the CARB 10-30 °C cold-start band, S027); the code now holds < 10 °C, the lower edge of that band. No source states 10 °C as an extreme-cold enrichment limit (S025 names -40 °C for a flood)."
 CK0565,OPEN,,,T-AUD-318,"Stale verdict: it attacked rpm < 600; the code now holds < 400 rpm, below the S001 450 rpm idle floor (NS-002). No source states 400 rpm."
 CK0567,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-002 RICH_MISFIRE).
 CK0569,OPEN,,,T-AUD-318,"Stale verdict: same as CK0564 (NS-002 RICH_MISFIRE, ECT < 10 °C)."
-CK0572,CONTRADICTED,no LTFT band during cranking: LTFT holds its stored prior-drive value (S030; S027 KAM),DISPUTE,T-AUD-318,NS-002: same as CK0559.
-CK0573,CONTRADICTED,no LTFT band during cranking (S030; S027 KAM),DISPUTE,T-AUD-318,Upper edge of the CK0572 band.
 CK0576,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-003 GATING).
 CK0578,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-003 INCOMPLETE_COMBUSTION).
 CK0585,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-004).
