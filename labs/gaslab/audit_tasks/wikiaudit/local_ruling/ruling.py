@@ -307,10 +307,30 @@ def merge(today: str) -> int:
     return 0
 
 
+def leftovers() -> int:
+    """Write LEFTOVERS.csv: the FOUND claims the local literature did not settle (OPEN rulings, and the claims
+    whose best cited tier is X or none, which no slice ruled). Input to the paper sweep and the research prompts."""
+    cl, src = claims(), sources()
+    rows = [(r['claim_id'], r['unit'], 'OPEN', r['note']) for r in ruled() if r['verdict'] == 'OPEN']
+    rows += [(c, u, 'VOID', f'best cited tier {best_tier(lines, src)}: no A-D local document')
+             for u, c, lines in found_blocks() if best_tier(lines, src) not in 'ABCD']
+    with (HERE / 'LEFTOVERS.csv').open('w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['claim_id', 'unit', 'quantity', 'value', 'unit_of_value', 'condition', 'class', 'why', 'note'])
+        for cid, u, why, note in rows:
+            c = cl[cid]
+            w.writerow([cid, u, c['quantity'], c['value'], c['unit'], c['condition'], c['class'], why, note])
+    c = Counter(r[2] for r in rows)
+    print(f'wrote LEFTOVERS.csv: {len(rows)} claims, OPEN={c["OPEN"]} VOID={c["VOID"]}')
+    return 0
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) >= 2 and a[0] == 'slices':
         sys.exit(make_slices(a[1:]))
+    if a == ['leftovers']:
+        sys.exit(leftovers())
     if a == ['sourcemap']:
         sys.exit(make_map())
     if len(a) == 2 and a[0] == 'merge' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a[1]):

@@ -1,0 +1,118 @@
+claim_id,unit,quantity,value,unit_of_value,condition,class,why,note
+CK0018,T-AUD-269_s04,dilution fail CO+CO2,≤ 6.0,% vol,5-gas sample validity,DIAGNOSTIC_THRESHOLD,OPEN,"L0715/L0526 state CO+CO2 < 15% vol for CO-corrected dilution compensation and CO2 < 6% vol for auto-calibration, not a <= 6.0% vol CO+CO2 dilution fail validity limit."
+CK0029,T-AUD-270_s01,ignition pathway O2 floor,> 2.0,% vol,misfire power-loss pathway,DIAGNOSTIC_THRESHOLD,OPEN,"L0715/L0526 Table A-4 gives a normal expected O2 range of 0.1-2.0% vol with converter, not a > 2.0% vol misfire ignition-pathway floor."
+CK0469,T-AUD-270_s04,map_kpa,< 30.0,kPa,"MW-004 WORN_ENGINE, SUGGESTIVE (idle)",DIAGNOSTIC_THRESHOLD,OPEN,"L0519 reports a baseline healthy engine MAP of 30 kPa (25-40 kPa standard range), not a < 30.0 kPa worn-engine idle diagnostic threshold."
+CK0592,T-AUD-270_s04,ect_c,≥ 108.0,°C,"OV-001, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OPEN,Neither L0113 (50-115 C P0171/P0174 DTC run window) nor L0761 (110 C TGDI outlet coolant test point) defines an OV-001 overheat threshold >= 108.0 C.
+CK1492,T-AUD-272_s01,NOx delta,>+1500,ppm,"Vacuum leak / unmetered air ingress, engine-out",TYPICAL_RANGE,OPEN,"L0574 states a 0-1500 ppm measurement range for a Continental smart NOx sensor on a heavy-duty diesel truck, not a vacuum-leak NOx delta."
+CK1538,T-AUD-274_s01,O2 sensor voltage,0.1,V,Oxygen sensor (0.1V lean bias),TYPICAL_RANGE,OPEN,L0665 only uses 0.1 V as a fault-row label in Table 1 and reports emission deltas rather than O2 sensor voltage.
+RK0097,T-AUD-281_s02,cranking/stall freeze-frame RPM ceiling,<= 180,rpm,key-on cranking context,DIAGNOSTIC_THRESHOLD,OPEN,Cited papers only report a 280 rpm motored test-rig cranking speed and do not address an ECU cranking/stall freeze-frame RPM ceiling.
+RK0246,T-AUD-282_s03,maf_gps_idle,0.0,g/s,plausible min,ANALYSER_SPEC,OPEN,Cited source states a 5 to 90 g/s PCM DTC run window (400-3000 rpm) and does not address maf_gps_idle plausible minimum.
+RK0270,T-AUD-283_s01,co2_idle_pct,0.0,%,plausible min,ANALYSER_SPEC,OPEN,"Cited sources give a single high-altitude idle measurement (11.1%) and optimum CO2 (12-15%), not a plausible minimum for co2_idle_pct."
+RK0271,T-AUD-283_s01,co2_idle_pct,22.0,%,plausible max,ANALYSER_SPEC,OPEN,"Cited sources give a single high-altitude idle measurement (11.1%) and optimum CO2 (12-15%), not a plausible maximum for co2_idle_pct."
+RK0279,T-AUD-283_s02,stored_dtc_count,100,DTCs,plausible max,ANALYSER_SPEC,OPEN,"Cited source discusses the number of defined DTCs in an ECU diagnostic model (>100, ~120 for ABS), not stored_dtc_count plausible max."
+W1495,T-GASA-30_s03,CO,0.0 – 0.5,% vol,"IGNITION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0582) reports a 0.03% vol CO difference between LPG and petrol at 700 rpm idle, not an ignition-misfire CO level."
+W1510,T-GASA-30_s03,NOx,0 – 100,ppm,"RICH_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited sources report normal idle NOx (near 0 ppm in L0130; <=1 ppm in L0579), with neither speaking to a rich-misfire condition."
+W1519,T-GASA-30_s05,CO,0.1 – 0.5,% vol,"HIGH_COMBUSTION_TEMP, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0717) reports 0.12% CO at idle at 2800 m altitude with adapted injection maps, not a HIGH_COMBUSTION_TEMP condition."
+W1520,T-GASA-30_s05,CO2,13.0 – 16.0,% vol,"HIGH_COMBUSTION_TEMP, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0158) states an optimum CO2 range of 12-15% during normal running, not a HIGH_COMBUSTION_TEMP idle baseline."
+W1521,T-GASA-30_s05,O2,0.0 – 0.5,% vol,"HIGH_COMBUSTION_TEMP, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0579) reports 0.30% O2 at idle at 2800 m altitude with adapted injection maps, not a HIGH_COMBUSTION_TEMP condition."
+W1546,T-GASA-31_s02,NOx,1000 – 5000,ppm,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,OPEN,Cited source (L0130) states NOx is naturally near 0 ppm at normal idle and gives no numeric range for TIMING_OVER_ADVANCED.
+W1548,T-GASA-31_s02,HC,0 – 100,ppm,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0526) gives a 100 vppm HC statutory idle inspection limit, not a measured value under TIMING_RETARDED."
+W1549,T-GASA-31_s02,CO,0.0 – 0.5,% vol,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0526) gives a 0.5% vol CO statutory idle inspection limit, not a measured value under TIMING_RETARDED."
+W1550,T-GASA-31_s02,CO2,11.0 – 16.0,% vol,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,OPEN,"Cited sources give general ideal/problem CO2 ranges (12-15% or <12% in L0158; 13-15% in L0526), with neither speaking to TIMING_RETARDED at idle."
+W1557,T-GASA-31_s04,CO2,13.0 – 16.0,% vol,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited sources give general optimum CO2 (12-15% in L0158) and 2800 m altitude idle CO2 (11.1% in L0717), with neither speaking to O2_SENSOR_BIASED_LOW."
+W1558,T-GASA-31_s04,O2,0.0 – 0.3,% vol,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited sources give general good tailpipe O2 (<1% in L0158) and 2800 m altitude idle O2 (0.30% in L0717), with neither speaking to O2_SENSOR_BIASED_LOW."
+W1559,T-GASA-31_s04,NOx,0 – 100,ppm,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,Cited source (L0130) states NOx is naturally near 0 ppm at normal idle and does not speak to O2_SENSOR_BIASED_LOW.
+W1564,T-GASA-31_s04,CO,0.0 – 0.2,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0717) reports 0.12% CO at idle at 2800 m altitude with adapted injection maps, not an O2_SENSOR_BIASED_HIGH condition."
+W1565,T-GASA-31_s05,CO2,13.0 – 16.0,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited sources give general optimum CO2 (12-15% in L0158) and catalytic converter table CO2 (14.5-15.5% in L0526), not O2_SENSOR_BIASED_HIGH."
+W1566,T-GASA-31_s05,O2,0.5 – 2.0,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source (L0526) gives a general catalytic converter table O2 range (0.1-2.0% vol), not an O2_SENSOR_BIASED_HIGH idle baseline."
+W1567,T-GASA-31_s05,NOx,0 – 500,ppm,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,Cited source (L0130) states NOx is naturally near 0 ppm at normal idle and does not speak to O2_SENSOR_BIASED_HIGH.
+W1573,T-GASA-32_s01,NOx,0 – 100,ppm,"WORN_ENGINE, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"The only cited source (L0158, tier D) gives a qualitative worn-engine NOx trend (No change or Slight decrease) with no numeric value."
+W1682,T-GASA-34_s03,HC,200 – 20000,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,OPEN,"The cited source (L0579) reports 10-48 ppm HC at idle for a functioning engine with various catalysts, not incomplete combustion."
+W0137,T-GASA-35_s01,triangle sum (CO+CO2+O2) lower edge,near 14,% vol,"warm sample, ethanol blend",DIAGNOSTIC_THRESHOLD,OPEN,"Cited documents give a 15% vol threshold for the two-gas sum CO + CO2 in dilution correction, not the three-gas triangle sum."
+W0138,T-GASA-35_s01,SUM_VALID_MIN triangle gate,14.0,% vol,any sample,DIAGNOSTIC_THRESHOLD,OPEN,"Cited documents state a 15% vol CO + CO2 threshold for CO-corrected calculation, not a 14.0% vol three-gas triangle gate."
+W0213,T-GASA-36_s04,O2 band severe lean / big misfire / air leak,> 4,% vol,"idle, warm",DIAGNOSTIC_THRESHOLD,OPEN,"Cited source reports normal tuned-ECU idle O2 (0.30%) at 2800 m altitude, not a severe lean, misfire, or air-leak condition."
+W0346,T-GASA-39_s04,idle NOx suspicious,> ~1000,ppm,idle,DIAGNOSTIC_THRESHOLD,OPEN,Cited line states normal idle NOx is near 0 ppm and does not speak to a > ~1000 ppm suspicion threshold.
+W0424,T-GASA-40_s03,HC,200–600,ppm,LEAN_MISFIRE,DIAGNOSTIC_THRESHOLD,OPEN,"Cited sources give ~2000 ppm HC for generic misfire and a 1%/200 ppm conversion rule, neither speaking to 200-600 ppm for LEAN_MISFIRE."
+W0429,T-GASA-40_s04,NOx pointing to EGR failure or oil burning,> 500,ppm,LEAN_MISFIRE pattern,DIAGNOSTIC_THRESHOLD,OPEN,"Cited ammonia/E10 paper reports NOx variation within 500 ppm across an engine map and does not speak to EGR failure, oil burning, or LEAN_MISFIRE."
+W0439,T-GASA-41_s01,lambda,≈ 1.0,-,HIGH_COMBUSTION_TEMP,DIAGNOSTIC_THRESHOLD,OPEN,"Cowork review: CONTRADICTED->OPEN (R2: L0130 names lean mixture as a cause of high combustion temperature; it does not state the lambda observed under HIGH_COMBUSTION_TEMP; opposite direction, so not PARTLY). Lead for the external check: L0130 says lambda > 1.0."
+W0442,T-GASA-41_s02,CO2,13.5–14.5,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,OPEN,"Cited table reports CO2 for working Euro 3-5 catalytic converters (13.35-13.55%) and no catalyst (8.78%), not CATALYST_NOT_LIGHTING_OFF."
+W0584,T-GASA-43_s05,CO,~0.95,% vol,"WORN_VALVE_SEALS, idle (v2 refinement)",DIAGNOSTIC_THRESHOLD,OPEN,"Cited sources report open-loop rich-mix CO (2.5/1.8%) and high-altitude normal idle CO (0.12%), neither speaking to ~0.95 %vol CO for WORN_VALVE_SEALS."
+W0728,T-GASA-48_s02,O2,1.20–2.50,% vol,"CAM_TIMING_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,OPEN,Cited source L0131 only gives general ideal (< 1.5%) and air-injection (3-4%) O2 ranges with no cam timing or idle condition.
+W0898,T-GASA-51_s03,CO,> 0.5,% vol,"dead / poisoned catalyst, both speeds",DIAGNOSTIC_THRESHOLD,OPEN,"Cited passage L0526 states Swedish regulatory CO test limits (0.5% vol idle, 0.3% vol higher RPM), not a dead or poisoned catalyst emission reading."
+W0902,T-GASA-51_s03,CO2 cat failing to oxidise,< 14,% vol,"healthy engine, 2500 rpm",DIAGNOSTIC_THRESHOLD,OPEN,Tier C L0123 gives no failure threshold and tier D L0158 states > 12% (not < 14%) without a 2500 rpm condition.
+W0956,T-GASA-53_s01,O2,< 0.2,% vol,"sensor rich-bias family, low idle",DIAGNOSTIC_THRESHOLD,OPEN,"Neither cited source covers sensor rich-bias at low idle, and both report higher O2 (0.30% at 2800 masl idle in L0717; about 0.5% rich in L0148)."
+W1003,T-GASA-54_s01,CO,3–5,% vol,stuck-closed thermostat,DIAGNOSTIC_THRESHOLD,OPEN,Cited table only gives qualitative High CO for a cold-running thermostat fault with no numeric 3-5% vol value or stuck-closed condition.
+W1092,T-GASA-55_s01,NOx marginal,100 – 500,ppm,"idle reference, warm, working cat",DIAGNOSTIC_THRESHOLD,OPEN,"Cited petrol source only states NOx is near 0 ppm at idle and diesel source shows > 100 ppm without SCR, so neither supports a 100-500 ppm marginal band."
+W1093,T-GASA-55_s01,NOx fault,> 500,ppm,"idle reference, warm, working cat",DIAGNOSTIC_THRESHOLD,OPEN,"Cited petrol source states NOx is near 0 ppm at idle and diesel non-SCR source reaches 170-200 ppm, so neither speaks to > 500 ppm at idle."
+CK0002,T-AUD-269_s01,vacuum leak ΔTrim,≤ -10.0,%,"low idle → stress idle, MAF closed-loop",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+CK0003,T-AUD-269_s01,fuel starvation / MAF under-report ΔTrim,≥ +10.0,%,low idle → stress idle,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+CK0004,T-AUD-269_s01,exhaust backpressure ΔTrim,≤ -10.0,%,low idle → stress idle,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+CK0005,T-AUD-269_s01,vacuum leak total trim,≥ +15.0,%,low idle,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+CK0006,T-AUD-269_s01,fuel starvation total trim,≤ +5.0,%,low idle,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+CK0030,T-AUD-270_s01,lean pathway lambda floor,> 1.05,-,misfire power-loss pathway,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+CK0440,T-AUD-270_s03,lambda_chem (Brettschneider),> 1.05,-,LC-001 classic lean condition,DIAGNOSTIC_THRESHOLD,VOID,best cited tier ?: no A-D local document
+CK0040,T-AUD-271_s01,engine-out CO baseline,0.15,% vol,pre-cat lambda > 1.000,TYPICAL_RANGE,VOID,best cited tier ?: no A-D local document
+CK1491,T-AUD-272_s01,CO delta,-0.3,%,Vacuum leak / unmetered air ingress,TYPICAL_RANGE,VOID,best cited tier X: no A-D local document
+CK1493,T-AUD-272_s01,lambda level,> 1.05,-,"Vacuum leak / unmetered air ingress, lean",TYPICAL_RANGE,VOID,best cited tier X: no A-D local document
+RK0015,T-AUD-280_s01,narrowband O2 minimum valid voltage,0.10,V,minimum valid narrowband O2 voltage,ANALYSER_SPEC,VOID,best cited tier X: no A-D local document
+RK0016,T-AUD-280_s01,narrowband O2 maximum valid voltage,0.90,V,maximum valid narrowband O2 voltage,ANALYSER_SPEC,VOID,best cited tier X: no A-D local document
+RK0129,T-AUD-281_s03,EVAP leak test orifice nominal diameter,0.020,in,MID $32 EVAP very small leak test,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+RK0278,T-AUD-283_s02,stored_dtc_count,0,DTCs,plausible min,ANALYSER_SPEC,VOID,best cited tier X: no A-D local document
+W1438,T-GASA-30_s01,triangle VALID band upper edge,16.0,% vol,running-engine sample,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1523,T-GASA-30_s05,lambda,0.97 – 1.03,-,"HIGH_COMBUSTION_TEMP, idle baseline",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1547,T-GASA-31_s02,lambda,0.97 – 1.03,-,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1563,T-GASA-31_s04,HC,0 – 100,ppm,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1574,T-GASA-32_s01,lambda,0.97 – 1.03,-,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0192,T-GASA-36_s02,CO post-cat ceiling,< 0.3,% vol,"idle, warm, working cat",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0193,T-GASA-36_s02,CO catalyst failing threshold,> 0.8,% vol,"idle, closed loop reported",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0208,T-GASA-36_s03,O2 tailpipe band,0.3 – 0.7,% vol,"idle, warm, cat at edge of light-off",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0211,T-GASA-36_s03,O2 band pre-cat typical or mild lean,0.5–1.5,% vol,"idle, warm",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0241,T-GASA-37_s03,O2 misfire pattern,> 4.0,% vol,"cheat sheet, misfire",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0245,T-GASA-37_s03,lambda lean pattern,> 1.000,-,"cheat sheet, lean",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0246,T-GASA-37_s03,lambda misfire pattern (false-lean),> 1.000,-,"cheat sheet, misfire",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0260,T-GASA-37_s03,O2 lean indicator,> 2.5,% vol,any,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0262,T-GASA-37_s04,HC combustion failure indicator,> 1000,ppm,any,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0310,T-GASA-38_s04,WVT lean/mixed HC,> 1000,ppm,RULE_WVT lean/mixed branch,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0311,T-GASA-38_s04,WVT lean/mixed O2,> 2.0,% vol,RULE_WVT lean/mixed branch,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0322,T-GASA-39_s02,WVT code rule HC,> 1000,ppm,ontology / resolution.py WVT (current code),DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0323,T-GASA-39_s02,WVT code rule O2,> 5.0,% vol,ontology / resolution.py WVT (current code),DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0342,T-GASA-39_s03,divergence pointing to leak,≈ 0.05–0.10,- (Δλ),normal-looking gases,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0411,T-GASA-40_s01,lambda,< 0.97,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0416,T-GASA-40_s02,lambda,> 1.05,-,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0421,T-GASA-40_s03,lambda (false-lean),≥ 1.0,-,IGNITION_MISFIRE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0432,T-GASA-40_s05,lambda,< 1.0,-,RICH_MISFIRE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0435,T-GASA-41_s01,O2,> 2,% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0440,T-GASA-41_s02,HC,75–125,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0441,T-GASA-41_s02,CO,0.5–0.9,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0443,T-GASA-41_s02,O2,0.3–0.7,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0444,T-GASA-41_s02,lambda,0.995–1.005,-,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0565,T-GASA-43_s01,CO,> 3.0,% vol,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0668,T-GASA-46_s04,CO,2.0–5.0,% vol,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0731,T-GASA-48_s02,HC,100–300,ppm,"CAM_TIMING_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0762,T-GASA-49_s03,lambda (false lean),> 1.05,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0775,T-GASA-49_s03,lambda,0.99–1.01,-,NORMAL_OPERATION enum lookup,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0801,T-GASA-49_s04,CO,> 3,% vol,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0858,T-GASA-50_s01,combustion efficiency post-cat,< 97,%,healthy engine + failed cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0859,T-GASA-50_s01,CO tailpipe,0.5 – 0.9,% vol,healthy engine + failed cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0860,T-GASA-50_s01,HC tailpipe,75 – 125,ppm,healthy engine + failed cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0861,T-GASA-50_s01,O2 tailpipe,0.3 – 0.7,% vol,healthy engine + failed cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0862,T-GASA-50_s01,combustion efficiency pre-cat,< 90,%,rich mixture + healthy cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0863,T-GASA-50_s02,combustion efficiency post-cat,~ 90,%,rich mixture + healthy cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0864,T-GASA-50_s02,CO tailpipe,> 1,% vol,rich mixture + healthy cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0865,T-GASA-50_s02,combustion efficiency pre-cat,< 80,%,misfire + healthy cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0866,T-GASA-50_s02,combustion efficiency post-cat,< 85,%,misfire + healthy cat,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0875,T-GASA-50_s03,HC pristine tailpipe,< 25,ppm,"P0420 set, idle and 2500 rpm",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0877,T-GASA-50_s04,lambda pristine tailpipe,0.98–1.02,-,"P0420 set, idle and 2500 rpm",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0893,T-GASA-51_s02,CO,0.5–0.9,% vol,"weak catalyst, low idle cooled",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0894,T-GASA-51_s02,HC,75–125,ppm,"weak catalyst, low idle cooled",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0896,T-GASA-51_s02,CO2,< 13.5,% vol,"dead / poisoned catalyst, both speeds",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0897,T-GASA-51_s02,HC,> 100,ppm,"dead / poisoned catalyst, both speeds",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0899,T-GASA-51_s03,O2,> 0.5,% vol,"dead / poisoned catalyst, both speeds",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0903,T-GASA-51_s03,O2 and CO both above,> 0.5,% vol,"λ in window, inactive cat",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0945,T-GASA-52_s02,HC,150–400,ppm,"lean family, low idle",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0946,T-GASA-52_s02,lambda,> 1.15,-,"lean family, low idle",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W0999,T-GASA-54_s01,CO,> 6,% vol,leaky / stuck-open FPR (Era 1),DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1000,T-GASA-54_s01,O2,→ 0,% vol,leaky / stuck-open FPR (Era 1),DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1008,T-GASA-54_s02,timing belt / chain jump,1,tooth,slipped timing belt / chain,DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1095,T-GASA-55_s01,lambda marginal,0.97 – 1.03,-,"idle reference, warm, working cat",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
+W1096,T-GASA-55_s01,lambda fault,< 0.97 or > 1.03,-,"idle reference, warm, working cat",DIAGNOSTIC_THRESHOLD,VOID,best cited tier X: no A-D local document
