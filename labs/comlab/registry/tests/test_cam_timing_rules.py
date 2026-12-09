@@ -137,9 +137,9 @@ def test_ct002_no_trim_evidence():
     Phase 5 ruling, RULINGS.csv anchor CK0306/CK0307; operator decision 2026-12-09 in DISPUTE_DECISIONS.md (T-AUD-325).
     """
     rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "CT-002":
-            assert not any(obd.pid in ("stft_b1", "ltft_b1") for obd in rule.obd_evidence), "CT-002: trim term is back"
+    ct002 = [rule for rule in rs.rules if rule.rule_id == "CT-002"]
+    assert len(ct002) == 1, "CT-002 missing"
+    assert ct002[0].obd_evidence == [], f"CT-002: OBD evidence is back: {ct002[0].obd_evidence}"
 
 
 def test_ct004_negative_trim_obd():

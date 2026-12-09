@@ -193,9 +193,18 @@ def test_ns001_frozen_trims_suggestive():
                 for obd in rule.obd_evidence
             )
             assert stft_found, "NS-001: missing stft_b1 in_range [-1,1] SUGGESTIVE"
+    seen = set()
     for rule in rs.rules:
         if rule.rule_id in ("NS-001", "NS-002"):
+            seen.add(rule.rule_id)
+            assert any(
+                obd.pid == "stft_b1" and obd.operator == "in_range"
+                and obd.range_low == -1.0 and obd.range_high == 1.0
+                and obd.tier == EvidenceTier.SUGGESTIVE
+                for obd in rule.obd_evidence
+            ), f"{rule.rule_id}: missing stft_b1 in_range [-1,1] SUGGESTIVE"
             assert not any(obd.pid == "ltft_b1" for obd in rule.obd_evidence), f"{rule.rule_id}: ltft_b1 band is back"
+    assert seen == {"NS-001", "NS-002"}
 
 
 def test_ns002_ect_suggestive():
