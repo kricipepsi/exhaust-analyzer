@@ -1,4 +1,4 @@
-# REVIEW T-AUD-349 (inline, tier 1; Cowork 2026-12-10)
+# REVIEW T-AUD-349 (inline, tier 1; Cowork 2026-12-09)
 
 **Verdict: ACCEPT, score 1, t=1/1.** Commits 9f48a41c (merge) and 760f3789 (review correction) on `audit-T-AUD-349`.
 
