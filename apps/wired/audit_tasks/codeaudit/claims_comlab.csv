@@ -207,7 +207,7 @@ CK0272,K0305,labs/comlab/registry/integration_shim.py,857,trim delta idle to 250
 CK0280,K0313,labs/comlab/registry/integration_shim.py,966,,,,,NON_DOMAIN,,,
 CK0281,K0314,labs/comlab/registry/integration_shim.py,967,,,,,NON_DOMAIN,,,
 CK0283,K0316,labs/comlab/registry/integration_shim.py,970,idle trim (rich),≤ -10.0,%,C2 rich vs catalyst,DIAGNOSTIC_THRESHOLD,,,
-CK0284,K0317,labs/comlab/registry/integration_shim.py,971,catalyst index ratio,> 0.20,-,C2 catalyst failure,DIAGNOSTIC_THRESHOLD,,,
+CK0284,K0317,labs/comlab/registry/integration_shim.py,971,catalyst index ratio,> 0.75,-,C2 catalyst failure,DIAGNOSTIC_THRESHOLD,,,
 CK0288,K0332,labs/comlab/registry/integration_shim.py,1335,,,,,NON_DOMAIN,,,
 CK0289,K0333,labs/comlab/registry/integration_shim.py,1344,,,,,NON_DOMAIN,,,
 CK0290,K0334,labs/comlab/registry/integration_shim.py,1355,,,,,NON_DOMAIN,,,

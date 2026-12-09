@@ -968,7 +968,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
         c2_idle_trim = c2_stft_idle + c2_ltft_idle
         is_rich = c2_idle_trim <= -10.0
-        is_cat_fail = c2_index > 0.20
+        is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
 
         if is_rich:
             c2_state = "TRUE_RICH"

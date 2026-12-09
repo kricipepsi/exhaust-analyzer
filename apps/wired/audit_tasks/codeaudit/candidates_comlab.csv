@@ -217,7 +217,7 @@ K0305,labs/comlab/registry/integration_shim.py,857,4912b2bedc,,if trim_delta <= 
 K0313,labs/comlab/registry/integration_shim.py,966,31040e9f83,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"") or 0.0"
 K0314,labs/comlab/registry/integration_shim.py,967,c1030150cd,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"") or 0.0"
 K0316,labs/comlab/registry/integration_shim.py,970,f76d18f56d,,is_rich = c2_idle_trim <= -10.0
-K0317,labs/comlab/registry/integration_shim.py,971,e6855acd52,,is_cat_fail = c2_index > 0.20
+K0317,labs/comlab/registry/integration_shim.py,971,4334a1cf40,,is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
 K0320,labs/comlab/registry/integration_shim.py,1007,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
 K0321,labs/comlab/registry/integration_shim.py,1010,87aa907988,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] != ""none_present""]"
 K0322,labs/comlab/registry/integration_shim.py,1017,a54888f5fa,NON_DOMAIN,return len(sat) >= 2 or (chem_gate and len(sat) >= 1)

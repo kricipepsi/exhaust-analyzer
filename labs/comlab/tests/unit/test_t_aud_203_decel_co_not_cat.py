@@ -1,7 +1,8 @@
 """T-AUD-203 (CK0285): tailpipe decel CO no longer marks the catalyst as failed.
 
 Deceleration fuel cut-off drives CO to about 0, and no source ties decel CO to the catalyst.
-Only ``catalyst_index_ratio`` above 0.20 trips the C2 catalyst-failure gate.
+Only ``catalyst_index_ratio`` above 0.75 trips the C2 catalyst-failure gate
+(T-AUD-328: S037 Ford bank monitor passes an index ratio <= 0.75; RULINGS.csv CK0284).
 """
 
 from __future__ import annotations
@@ -56,7 +57,9 @@ def _obs(decel_co_pct: float, catalyst_index_ratio: float):
     ("rule_id", "fail_score"),
     [("CF-001", 0.951), ("CF-002", 0.801), ("CF-006", 0.85), ("CF-007", 0.70)],
 )
-@pytest.mark.parametrize(("index", "fires"), [(0.10, False), (0.30, True)])
+@pytest.mark.parametrize(
+    ("index", "fires"), [(0.10, False), (0.30, False), (0.75, False), (0.80, True)]
+)
 def test_decel_co_does_not_mark_catalyst_failed(
     rules, rule_id: str, fail_score: float, index: float, fires: bool
 ) -> None:
