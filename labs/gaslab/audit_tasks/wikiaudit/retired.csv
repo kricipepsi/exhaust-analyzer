@@ -31,3 +31,7 @@ CK0306,T-AUD-325,"cam_timing.json CT-002 stft_b1 trim term deleted (operator dec
 CK0307,T-AUD-325,"cam_timing.json CT-002 stft_b1 trim term deleted (operator decision 2026-12-09: cam faults leave trims normal, S019); verdict kept as history"
 CK0248,T-AUD-329,"integration_shim C5 rail pressure absolute edges deleted (relative test, operator decision); verdict kept as history"
 CK0249,T-AUD-329,"integration_shim C5 rail pressure absolute edges deleted (relative test, operator decision); verdict kept as history"
+CK0313,T-AUD-326,"cam_timing.json CT-004 retired with its trim terms (operator decision 2026-12-09, S019; no advance-vs-retard input left); verdict kept as history"
+CK0314,T-AUD-326,"cam_timing.json CT-004 retired with its trim terms (operator decision 2026-12-09, S019; no advance-vs-retard input left); verdict kept as history"
+CK0316,T-AUD-326,"cam_timing.json CT-004 retired with its trim terms (operator decision 2026-12-09, S019; no advance-vs-retard input left); verdict kept as history"
+CK0317,T-AUD-326,"cam_timing.json CT-004 retired with its trim terms (operator decision 2026-12-09, S019; no advance-vs-retard input left); verdict kept as history"
