@@ -52,7 +52,7 @@ First action, Preconditions, Verification steps 1-7 (base and after), the base c
 - `ab7977f7` (T-AUD-349 facts rebuild, Cowork) landed on this branch between BASE and commit 1; kept. Step-6 baseline re-taken after it: unchanged counts.
 
 ## Rollback
-Revert the task commits on `audit-T-AUD-340` (`git revert <commit 3> 0038c187 75a91e0b`), or drop the branch.
+Revert the task commits on `audit-T-AUD-340` (`git revert b53f5ead 0038c187 75a91e0b`), or drop the branch.
 
 ## Remaining risks or uncertainties
 - The crosscheck `line` column is stale for CK0502 (415; the claim now sits on 410), as for CK0310 after T-AUD-339; I did not change that column.
@@ -60,3 +60,14 @@ Revert the task commits on `audit-T-AUD-340` (`git revert <commit 3> 0038c187 75
 - The v7 corpus did not exercise any of the changed rows (0 moved); the values are pinned by tests only.
 
 ## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-340
+$ git -C repo log --oneline 12add0cc..HEAD
+b53f5ead docs(T-AUD-340): progress note, soft blocker record, result
+0038c187 fix(T-AUD-340): register: comlab re-keyed from 12add0cc (47 moved, 4 changed, 1 gone); CK0464/CK0482/CK0502 CONFIRMED; CK0466 value > 110.0; CK0465 (v1 clause) and CK0487 (nox row) retired; facts rebuilt (CONFIRMED 91 -> 94, PARTLY 296 -> 291, OPEN 1192 -> 1193)
+75a91e0b fix(T-AUD-340): mechanical_wear FIX slice: MW-003 ect_c > 95.0 -> > 110.0 (S037, CK0464/0465); MW-009 co < 0.15 -> < 0.10 (S023, CK0502); MW-007 idle NOx row dropped (S028, CK0487); MW-007 none_present + P0313/P0314/P0316 (S013, CK0482); NEW test_t_aud_340_fix_values; v7 corpus unchanged (0 moved of 314)
+ab7977f7 T-AUD-349 facts rebuild: 17 paper verdicts enter FACTS.csv (F0331 CONFIRMED -> OPEN, verdicts disagree: CK0611 CONFIRMED vs W0411 PARTLY); facts check OK
+(plus one later docs commit that adds this Branch and log section)
+```
+ab7977f7 is Cowork's T-AUD-349 commit, not this task's.
