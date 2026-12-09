@@ -45,10 +45,11 @@ EVID = re.compile(r'- ([LP]\d{4})')
 
 def use_papers() -> None:
     """Switch to the paper sweep (T-AUD-333): units *_p*.md, evidence ids P####, every paper tier B."""
-    global SWEEP, UNIT_GLOB, SLICES, PAPERS, EVLINE
+    global SWEEP, UNIT_GLOB, SLICES, PAPERS, EVLINE, MAP
     SWEEP = Path('C:/4DApp/recheck/scratch/papers/sweep/papers-sweep-20261209')
     UNIT_GLOB, SLICES, PAPERS = '*_p*.md', HERE / 'slices_papers.csv', True
     EVLINE = re.compile(r'^- (P\d{4}) \|.*$', re.M)
+    MAP = HERE / 'source_map_papers.csv'  # T-AUD-349: the local map is merged; papers get their own
 
 
 def ws(s: str) -> str:
@@ -257,7 +258,7 @@ def make_map() -> int:
         w = csv.DictWriter(f, MAP_FIELDS, lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
-    print(f'wrote source_map.csv: {len(rows)} documents, {rows[0]["source_id"]}-{rows[-1]["source_id"]}')
+    print(f'wrote {MAP.name}: {len(rows)} documents, {rows[0]["source_id"]}-{rows[-1]["source_id"]}')
     return 0
 
 
@@ -329,9 +330,11 @@ def merge(today: str) -> int:
         return 1
     for lid, quotes in excerpts.items():
         m = smap[lid]
-        body = [f'# {m["source_id"]} excerpt: {m["title"]}', '',
-                f'Source: local copy, local literature register {lid} (no URL; operator 2026-12-09: local literature '
-                f'first). Local tier {m["tier"]}' + (' NON-PETROL' if m['nonpetrol'] else '') + '.', '',
+        origin = (f'Source: converted paper {lid} of the paper sweep (T-AUD-333; md5 in papers_map.csv), tier B.'
+                  if PAPERS else
+                  f'Source: local copy, local literature register {lid} (no URL; operator 2026-12-09: local literature '
+                  f'first). Local tier {m["tier"]}' + (' NON-PETROL' if m['nonpetrol'] else '') + '.')
+        body = [f'# {m["source_id"]} excerpt: {m["title"]}', '', origin, '',
                 'Excerpt only: the lines that verdicts.csv quotes (whitespace collapsed), merged by ruling.py merge on '
                 f'{today}. The full text is not redistributed here (copyright). Line numbers refer to the local file, '
                 'or for a PDF to its extracted text.', '']
@@ -342,13 +345,13 @@ def merge(today: str) -> int:
         w = csv.writer(f, lineterminator='\n')
         for lid in sorted(excerpts):
             m = smap[lid]
-            w.writerow([m['source_id'], f'local:{lid}', m['title'], m['publisher'], m['kind'],
+            w.writerow([m['source_id'], f'paper:{lid}' if PAPERS else f'local:{lid}', m['title'], m['publisher'], m['kind'],
                         f'sources/{m["source_id"]}.md', today])
     with (WIKIAUDIT / 'verdicts.csv').open('a', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n')
         for r in rows:
             m = smap[r['local_id']]
-            tag = f'[local {r["local_id"]} tier {m["tier"]}' + (' NON-PETROL' if m['nonpetrol'] else '') + ']'
+            tag = f'[{"paper" if PAPERS else "local"} {r["local_id"]} tier {m["tier"]}' + (' NON-PETROL' if m['nonpetrol'] else '') + ']'
             w.writerow([r['claim_id'], r['verdict'], m['source_id'], ws(r['quote']), r['source_value'],
                         f'{tag} {r["note"]}'])
     c = Counter(r['verdict'] for r in rows)
