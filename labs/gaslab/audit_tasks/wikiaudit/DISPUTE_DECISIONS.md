@@ -14,3 +14,11 @@ Input to T-AUD-321 (phase 7 fix pack). Anchors are RULINGS.csv claims.
 | Module voltage | CK0240 CK0136 | keep < 12.0 V engine running (Cowork dissent upheld); fact stays OPEN until a charging-system source is found |
 
 Open (held for the paper sweep, operator 2026-12-09): CK0406 exhaust-leak HC, CK0544 NF-002 CO.
+
+## Operator decisions 2026-12-09 (late, chat: "disputes as you recommend")
+
+| group | anchors | operator decision |
+|---|---|---|
+| Upstream O2 bias (T-AUD-335 DISPUTE) | CK0627 CK0631 | drop the single-reading o2_voltage terms of SF-001/SF-002; bias evidence stays the lambda perception delta (row T-AUD-336) |
+| Exhaust-leak HC | CK0406 | no HC rise for an exhaust air leak: dilution lowers HC (S032); drop the hc >= 200 term |
+| No-fault CO | CK0535 CK0544 | 0.1 - 0.3 % vol (S001 legal idle limit, S023 healthy); CK0544 rises to at least the S014 analyser MPE 0.06 % |
