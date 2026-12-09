@@ -183,8 +183,9 @@
       "obd_evidence": [
         {
           "pid": "co2",
-          "operator": "ge",
-          "value": 13.0,
+          "operator": "in_range",
+          "range_low": 13.5,
+          "range_high": 14.5,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "GAS_VOCABULARY \u00a72"

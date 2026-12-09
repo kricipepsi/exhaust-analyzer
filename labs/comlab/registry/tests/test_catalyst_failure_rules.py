@@ -285,3 +285,15 @@ def test_no_invented_evidence_tiers():
             assert dtc.tier.value in valid, (
                 f"{rule.rule_id}: unknown tier '{dtc.tier.value}'"
             )
+
+
+def test_cf004_co2_unlit_converter_band():
+    """CF-004 co2 is the S023 unlit-converter band 13.5-14.5 % vol (CK0358, operator decision 2026-12-09; T-AUD-323).
+
+    The former co2 >= 13.0 fired on nearly every running car (a hot converter gives 14.5-16 %, S023).
+    """
+    rs = _load_ruleset()
+    cf004 = [rule for rule in rs.rules if rule.rule_id == "CF-004"]
+    assert len(cf004) == 1, "CF-004 missing"
+    rows = [(o.operator, o.range_low, o.range_high) for o in cf004[0].obd_evidence if o.pid == "co2"]
+    assert rows == [("in_range", 13.5, 14.5)], rows

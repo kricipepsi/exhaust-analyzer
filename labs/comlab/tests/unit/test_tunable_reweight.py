@@ -42,7 +42,8 @@ def test_tunable_reweight_recovered_cases() -> None:
         "EXP-N010": "rich_mixture",
         # era3_007 removed by T-COMA-28: its gas is SAMPLE_INVALID; lean reached its top 3 only through LC-002
         # firing on idle map_kpa with no lean chemistry (F-C1-2).
-        "YAML-PDF_4G_01": "catalyst_failure",
+        # YAML-PDF_4G_01 removed by T-AUD-323: catalyst reached its top 3 only through CF-004 co2 >= 13.0, which fired
+        # on nearly every car; the S023 unlit-converter band 13.5-14.5 % excludes its CO2 15.2 % (catalyst out).
         "EXP-N014": "misfire",
     }
 
