@@ -1,6 +1,8 @@
 """Source tiers of the D:/4DLab `outside` documents (T-AUD-288; tiers per C:/4DApp/external_research/HARMONIZATION_PLAN_20261209.md).
 
-  tiers.py slices            rebuild slices.csv from LOCAL_SOURCES.csv and the local sweep evidence (Cowork only)
+  tiers.py papers T-AUD-<a> T-AUD-<b> ...  append the cited papers (external_research/papers) that any FOUND claim of
+                             the local sweep cites, not yet in slices.csv, split evenly over the new IDs (Cowork only;
+                             T-AUD-293). The first 107 rows (T-AUD-289..292) came from the D:/4DLab pass of T-AUD-288.
   tiers.py build T-AUD-<n>   write the frame TIERS_T-AUD-<n>.csv (tier, reason, evidence empty)
   tiers.py check T-AUD-<n>   check a filled file: frame unchanged, tier in A-D/X, evidence verbatim in the document
 
@@ -21,7 +23,6 @@ PDF_TEXT = Path('C:/4DApp/recheck/scratch/locallit/text')
 FRAME = ['local_id', 'sha8', 'path', 'citations']
 COLS = FRAME + ['tier', 'reason', 'evidence']
 TIERS = set('ABCDX')
-SLICE_IDS = ['T-AUD-289', 'T-AUD-290', 'T-AUD-291', 'T-AUD-292']
 MIN_EVIDENCE = 15
 
 
@@ -36,20 +37,33 @@ def doc_text(path: str, sha8: str) -> str:
     return p.read_text(encoding='utf-8', errors='replace')
 
 
-def make_slices() -> None:
-    rows = [r for r in csv.DictReader(REGISTER.open(encoding='utf-8'))
-            if r['class'] == 'outside' and r['path'].startswith('D:/4DLab/')]
+def found_citations() -> Counter:
+    """Evidence lines per local_id over the FOUND claims of the local sweep."""
     cites = Counter()
     for f in sorted(SWEEP.glob('*_s*.md')):
-        cites.update(re.findall(r'^- (L\d{4}) \|', f.read_text(encoding='utf-8'), re.M))
+        for blk in re.split(r'^## ', f.read_text(encoding='utf-8'), flags=re.M)[1:]:
+            if re.search(r'^status: FOUND\b', blk, re.M):
+                cites.update(re.findall(r'^- (L\d{4}) \|', blk, re.M))
+    return cites
+
+
+def add_papers(ids: list[str]) -> int:
+    have = list(csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8')))
+    if not ids or any(r['slice'] in ids for r in have) or len(set(ids)) != len(ids):
+        print('refused: give new, distinct slice IDs')
+        return 2
+    seen = {r['local_id'] for r in have}
+    cites = found_citations()
+    rows = [r for r in csv.DictReader(REGISTER.open(encoding='utf-8'))
+            if '/external_research/papers/' in r['path'] and cites[r['local_id']] and r['local_id'] not in seen]
     rows.sort(key=lambda r: (-cites[r['local_id']], r['local_id']))
-    size = -(-len(rows) // len(SLICE_IDS))
-    with (HERE / 'slices.csv').open('w', newline='', encoding='utf-8') as f:
+    size = -(-len(rows) // len(ids))
+    with (HERE / 'slices.csv').open('a', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
-        w.writerow(['slice'] + FRAME)
         for i, r in enumerate(rows):
-            w.writerow([SLICE_IDS[i // size], r['local_id'], r['sha8'], r['path'], cites[r['local_id']]])
-    print(f'wrote slices.csv: {len(rows)} documents, {len(SLICE_IDS)} slices of at most {size}')
+            w.writerow([ids[i // size], r['local_id'], r['sha8'], r['path'], cites[r['local_id']]])
+    print(f'appended {len(rows)} papers to slices.csv, {len(ids)} slices of at most {size}')
+    return 0
 
 
 def slice_rows(task: str) -> list[dict]:
@@ -115,10 +129,10 @@ def check(task: str) -> int:
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a == ['slices']:
-        make_slices()
-        sys.exit(0)
-    if len(a) == 2 and a[0] in ('build', 'check') and a[1] in SLICE_IDS:
+    if len(a) >= 2 and a[0] == 'papers':
+        sys.exit(add_papers(a[1:]))
+    known = {r['slice'] for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8'))}
+    if len(a) == 2 and a[0] in ('build', 'check') and a[1] in known:
         sys.exit(build(a[1]) if a[0] == 'build' else check(a[1]))
     print(__doc__)
     sys.exit(2)
