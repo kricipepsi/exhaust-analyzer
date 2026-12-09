@@ -85,7 +85,7 @@
         {
           "pid": "longft1",
           "operator": "ge",
-          "value": 8.0,
+          "value": 10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a72"
@@ -93,7 +93,7 @@
         {
           "pid": "shrtft1",
           "operator": "ge",
-          "value": 5.0,
+          "value": 10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a72"
@@ -159,7 +159,7 @@
         {
           "pid": "longft1",
           "operator": "le",
-          "value": -5.0,
+          "value": -10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a72"

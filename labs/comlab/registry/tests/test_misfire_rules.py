@@ -258,3 +258,18 @@ def test_no_invented_evidence_tiers():
             assert dtc.tier.value in valid, (
                 f"{rule.rule_id}: unknown tier '{dtc.tier.value}'"
             )
+
+
+def test_t_aud_343_fix_values():
+    """T-AUD-343: fuel-trim edges sit at the S030 problem onset (+/-10 %), outside the healthy band."""
+    data = json.loads(MISFIRE_FILE.read_text())
+    rules = {r["rule_id"]: r for r in data["rules"]}
+    expected = {
+        ("MF-002", "longft1"): ("ge", 10.0),  # CK0516
+        ("MF-002", "shrtft1"): ("ge", 10.0),  # CK0517
+        ("MF-003", "longft1"): ("le", -10.0),  # CK0520
+    }
+    for (rule_id, pid), edge in expected.items():
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
+        assert (rows[0]["operator"], rows[0]["value"]) == edge, f"{rule_id} {pid}: {rows[0]}"
