@@ -251,7 +251,7 @@ CK0348,K2522,labs/comlab/registry/rules/catalyst_failure.json,28,co2,≤ 14.0,% 
 CK0349,K2527,labs/comlab/registry/rules/catalyst_failure.json,45,rule base_weight,0.851,score,CF-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0350,K2529,labs/comlab/registry/rules/catalyst_failure.json,49,,,,,NON_DOMAIN,,,
 CK0351,K2539,labs/comlab/registry/rules/catalyst_failure.json,74,longft1,≥ 10.0,%,"CF-002 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
-CK0352,K2541,labs/comlab/registry/rules/catalyst_failure.json,82,hc,< 50.0,ppm,"CF-002 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,RESOLVED T-AUD-24j
+CK0352,K2541,labs/comlab/registry/rules/catalyst_failure.json,82,hc,≤ 35.0,ppm,"CF-002 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,RESOLVED T-AUD-24j
 CK0353,K2546,labs/comlab/registry/rules/catalyst_failure.json,99,rule base_weight,0.701,score,CF-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0354,K2547,labs/comlab/registry/rules/catalyst_failure.json,101,rule confidence_ceiling,0.8,score,CF-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0355,K2561,labs/comlab/registry/rules/catalyst_failure.json,132,co2,≤ 11.0,% vol,"CF-003 CATALYST_OVERWHELMED, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,

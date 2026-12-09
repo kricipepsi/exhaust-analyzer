@@ -912,7 +912,7 @@ K2537,labs/comlab/registry/rules/catalyst_failure.json,67,9de51da520,NON_DOMAIN,
 K2538,labs/comlab/registry/rules/catalyst_failure.json,72,6a48612a30,NON_DOMAIN,"""pid"": ""longft1"","
 K2539,labs/comlab/registry/rules/catalyst_failure.json,74,46825b80c3,,"""value"": 10.0,"
 K2540,labs/comlab/registry/rules/catalyst_failure.json,77,a37394f9dd,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a72"""
-K2541,labs/comlab/registry/rules/catalyst_failure.json,82,6555f00168,,"""value"": 50.0,"
+K2541,labs/comlab/registry/rules/catalyst_failure.json,82,6abed9216f,,"""value"": 35.0,"
 K2542,labs/comlab/registry/rules/catalyst_failure.json,85,1ffc5c069a,NON_DOMAIN,"""wiki_ref"": ""GAS_VOCABULARY \u00a72"""
 K2543,labs/comlab/registry/rules/catalyst_failure.json,91,1c7302cba6,NON_DOMAIN,"""P0420"","
 K2544,labs/comlab/registry/rules/catalyst_failure.json,92,c9f56dcccd,NON_DOMAIN,"""P0430"""
