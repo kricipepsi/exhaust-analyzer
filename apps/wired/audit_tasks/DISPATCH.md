@@ -16,19 +16,19 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-291` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | sourcetiers 291 |
-| `T-AUD-292` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | sourcetiers 292 |
+| `T-AUD-294` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | papertiers 294 |
+| `T-AUD-295` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | papertiers 295 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-291` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-291.csv` gives each of the 27 documents of slice T-AUD-291 a source tier (A, B, C, D or X), a reason and one verbatim evidence line from the
-  `repo\apps\wired\audit_tasks/T-AUD-291_sourcetiers_291(2).md`
+**`T-AUD-294` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-294.csv` gives each of the 20 documents of slice T-AUD-294 (cited papers under `C:/4DApp/external_research/papers/pdf/`) a source tier (A, B
+  `repo\apps\wired\audit_tasks/T-AUD-294_papertiers_294(2).md`
 
-**`T-AUD-292` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-292.csv` gives each of the 26 documents of slice T-AUD-292 a source tier (A, B, C, D or X), a reason and one verbatim evidence line from the
-  `repo\apps\wired\audit_tasks/T-AUD-292_sourcetiers_292(2).md`
+**`T-AUD-295` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-295.csv` gives each of the 20 documents of slice T-AUD-295 (cited papers under `C:/4DApp/external_research/papers/pdf/`) a source tier (A, B
+  `repo\apps\wired\audit_tasks/T-AUD-295_papertiers_295(2).md`
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-291, T-AUD-292
+- **2/5** — 2: T-AUD-294, T-AUD-295
