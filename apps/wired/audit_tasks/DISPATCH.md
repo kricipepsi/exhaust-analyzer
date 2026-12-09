@@ -16,19 +16,47 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-294` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | papertiers 294 |
-| `T-AUD-295` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | papertiers 295 |
+| `T-AUD-297` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 297 |
+| `T-AUD-298` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 298 |
+| `T-AUD-299` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 299 |
+| `T-AUD-300` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 300 |
+| `T-AUD-301` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 301 |
+| `T-AUD-302` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 302 |
+| `T-AUD-303` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 303 |
+| `T-AUD-304` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 304 |
+| `T-AUD-305` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 305 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-294` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-294.csv` gives each of the 20 documents of slice T-AUD-294 (cited papers under `C:/4DApp/external_research/papers/pdf/`) a source tier (A, B
-  `repo\apps\wired\audit_tasks/T-AUD-294_papertiers_294(2).md`
+**`T-AUD-297` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-297.csv` gives each of the 23 claims of slice T-AUD-297 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-297_localruling_297(2).md`
 
-**`T-AUD-295` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-295.csv` gives each of the 20 documents of slice T-AUD-295 (cited papers under `C:/4DApp/external_research/papers/pdf/`) a source tier (A, B
-  `repo\apps\wired\audit_tasks/T-AUD-295_papertiers_295(2).md`
+**`T-AUD-298` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-298.csv` gives each of the 23 claims of slice T-AUD-298 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-298_localruling_298(2).md`
+
+**`T-AUD-299` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-299.csv` gives each of the 23 claims of slice T-AUD-299 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-299_localruling_299(2).md`
+
+**`T-AUD-300` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-300.csv` gives each of the 23 claims of slice T-AUD-300 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-300_localruling_300(2).md`
+
+**`T-AUD-301` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-301.csv` gives each of the 23 claims of slice T-AUD-301 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-301_localruling_301(2).md`
+
+**`T-AUD-302` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-302.csv` gives each of the 23 claims of slice T-AUD-302 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-302_localruling_302(2).md`
+
+**`T-AUD-303` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-303.csv` gives each of the 23 claims of slice T-AUD-303 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-303_localruling_303(2).md`
+
+**`T-AUD-304` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-304.csv` gives each of the 23 claims of slice T-AUD-304 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-304_localruling_304(2).md`
+
+**`T-AUD-305` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-305.csv` gives each of the 19 claims of slice T-AUD-305 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
+  `repo\apps\wired\audit_tasks/T-AUD-305_localruling_305(2).md`
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-294, T-AUD-295
+- **2/5** — 9: T-AUD-297, T-AUD-298, T-AUD-299, T-AUD-300, T-AUD-301, T-AUD-302, T-AUD-303, T-AUD-304, T-AUD-305
