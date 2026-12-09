@@ -9,7 +9,8 @@ wikiaudit/claims.csv) whose class is not NON_DOMAIN. Two claims are one fact whe
 a crosscheck row with verdict MATCH or MISMATCH joins its `claim_id` to its `wiki_claim` (transitive, union-find).
 Facts are numbered F0001... in the order of their smallest member claim_id.
 Status (first import): CONFIRMED, PARTLY, CONTRADICTED stay; CITATION_WRONG, UNSOURCED -> OPEN; no verdict -> OPEN;
-members that disagree -> OPEN with note `verdicts disagree` (fail-closed).
+members that disagree -> OPEN with note `verdicts disagree` (fail-closed). Phase 3 (T-AUD-314): a fact with no
+verdict whose members are all INTERNAL_PARAMETER -> DESIGN_PARAMETER.
 Exit 0 OK, 1 FAIL, 2 usage.
 """
 import csv
@@ -121,6 +122,9 @@ def assemble() -> tuple[str, str, dict[str, str], list[str]]:
             status = mapped.pop()
         elif mapped:
             note = 'verdicts disagree'
+        classes = {claims[c]['class'] for c in members}
+        if not voted and classes == {'INTERNAL_PARAMETER'}:  # phase 3 routing (T-AUD-314): no outside truth exists
+            status, note = 'DESIGN_PARAMETER', 'INTERNAL_PARAMETER only: a design value; calibrate on case data (phase 6)'
         fact_rows.append({
             'fact_id': fid,
             'n_claims': str(len(members)),
