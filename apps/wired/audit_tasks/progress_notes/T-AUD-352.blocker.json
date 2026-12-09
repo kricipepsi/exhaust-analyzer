@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-352",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-352_no_fault_nf002_co_352(2).md",
+  "date": "2026-12-10",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R6 tells me to set CK0544's RULINGS.csv row, but RULINGS.csv has no CK0544 anchor; CK0544's fact F0274 is ruled on the CK0535 row, which 'Keep CK0535' also sets with a different note.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-352_no_fault_nf002_co_352(2).md:78",
+      "task_says": "in `labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv` set the row to `CONFIRMED`, `fix_value` and `dispute` empty, `row` `T-AUD-352`, note `Stale verdict: it attacked <old>; the code now holds <new> (<source>).`",
+      "tree_says": "RULINGS.csv:34 CK0535,PARTLY,...,DISPUTE,T-AUD-317,... (the only ruling on F0274; FACT_MEMBERS.csv: CK0535,F0274 and CK0544,F0274); facts.py allows one ruling per fact",
+      "settling_command": "grep -n -e CK0544 -e CK0535 labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv labs/gaslab/audit_tasks/wikiaudit/FACT_MEMBERS.csv",
+      "settling_output": "RULINGS.csv:34:CK0535,PARTLY,...,DISPUTE,T-AUD-317,...  FACT_MEMBERS.csv:640:CK0535,F0274  FACT_MEMBERS.csv:641:CK0544,F0274",
+      "severity": "soft",
+      "chosen_interpretation": "Set the single CK0535 row to CONFIRMED, empty fix_value and dispute, row T-AUD-352, with one note that holds the 'kept:' reason for CK0535 and the R6 stale-verdict sentence for CK0544. Cowork can rewrite the note text from this record.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["First action, preconditions and baselines (steps 1, 2, 5, 6 and the v7 base run) recorded in the progress note"],
+  "not_done": [],
+  "cheats_declined": ["Did not add a second RULINGS.csv row for CK0544 (facts.py fails two rulings on one fact)"],
+  "dispatch_rounds_spent": 1
+}
