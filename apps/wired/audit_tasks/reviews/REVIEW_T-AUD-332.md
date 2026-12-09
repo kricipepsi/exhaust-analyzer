@@ -27,6 +27,9 @@ Measured (`recheck/scratch/t332_base.txt`, `t332_after.txt`; v7 run_suite, 314 c
 - Suites: apps/wired 256 passed; comlab registry+tests 980 passed, 5 skipped; apps/ui 138 passed. Tree clean.
 - No code-claim register anchors the three touched files.
 
+Second review: Codex gpt-6.2-sol, one embedded prompt with T-AUD-326 (`recheck/codex/T-AUD-326-332_review.md`): no
+finding on this row.
+
 Routing: registered tier 2, done inline as tier 1 (six rows of cell edits and a test-map entry; a dispatch cost more
-than the work). No second review: a corpus-label row with no new logic. Follow-up: the engine names no
+than the work). Follow-up: the engine names no
 catalyst-masking pattern (mechanical_wear 0/10); that is detection work, not this row.
