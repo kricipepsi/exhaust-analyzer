@@ -4,3 +4,22 @@ CK1385,T-AUD-24b,eras_sensitivity_masks.yaml gas_co_max_pct/gas_hc_max_ppm line 
 CK1389,T-AUD-24b,eras_sensitivity_masks.yaml gas_co_max_pct/gas_hc_max_ppm line deleted (no reader); verdict kept as history
 CK1390,T-AUD-24b,eras_sensitivity_masks.yaml gas_co_max_pct/gas_hc_max_ppm line deleted (no reader); verdict kept as history
 CK1395,T-AUD-24b,eras_sensitivity_masks.yaml gas_co_max_pct/gas_hc_max_ppm line deleted (no reader); verdict kept as history
+CK0859,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK0714,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK0715,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1021,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1022,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1350,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1359,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1371,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1368,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1374,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1376,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1378,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK1326,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK0189,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK0634,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK0639,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+CK0285,T-AUD-211,code line gone at the comlab register resync (dropped); verdict kept as history (T-AUD-307)
+RK0416,T-AUD-212,code line gone at the rest register resync (dropped); verdict kept as history (T-AUD-307)
+CK0468,T-AUD-218,dropped at the comlab re-classification after resync; verdict kept as history (T-AUD-307)
