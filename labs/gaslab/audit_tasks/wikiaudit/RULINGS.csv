@@ -74,3 +74,26 @@ CK0644,OPEN,,,T-AUD-318,"Stale verdict: it attacked +0.03; the code now holds +0
 CK0645,OPEN,,,T-AUD-318,"Stale verdict: it attacked -0.03; the code now holds -0.05 (S040 tolerance edge), a SUGGESTIVE term."
 CK0646,PARTLY,scale by displacement: about 1 g/s per litre at warm idle (S019); 2-7 g/s healthy span (S020),FIX,T-AUD-318,A fixed 3.5 g/s sits inside the 2-7 g/s healthy idle span; the MAF fault needs a per-displacement expectation.
 CK0649,OPEN,,,T-AUD-318,"Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge), SF-005 SUGGESTIVE."
+CK0650,OPEN,,,T-AUD-319,"Stale verdict: it attacked -0.03; the code now holds -0.05 (S040 +/-5 % tolerance edge), SF-005 SUGGESTIVE."
+CK0651,PARTLY,"< 30 kPa at idle (S036 normal floor), or a rationality test |MAP - estimated MAP| > 7.5-8.5 kPa (S037 P0106)",FIX,T-AUD-319,"A low-reading MAP sensor: 35 kPa is inside the S036 30-50 kPa healthy idle range, so the term fires on high-vacuum engines."
+CK0654,OPEN,,,T-AUD-319,"Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge), SF-006 SUGGESTIVE."
+CK0655,OPEN,,,T-AUD-319,"Stale verdict: it attacked -0.03; the code now holds -0.05, SF-006 SUGGESTIVE."
+CK0657,CONTRADICTED,"no fixed high gate on the downstream sensor: a healthy converter holds 0.45-0.85 V (S037 OEM), about 0.7 V (S024)",DISPUTE,T-AUD-319,">= 0.6 V is the healthy steady post-cat value itself (S024 ~0.7 V), so SF-006 fires on healthy cars; S026 puts a failed sensor at a steady 0.4-0.5 V."
+CK0661,OPEN,,,T-AUD-319,"Stale verdict: it attacked +0.03; the code now holds +0.05, SF-007 SUGGESTIVE."
+CK0662,OPEN,,,T-AUD-319,"Stale verdict: it attacked -0.03; the code now holds -0.05, SF-007 SUGGESTIVE."
+CK0667,OPEN,,,T-AUD-319,Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge). SF-008 is DEFINITIVE: same open point as CK0626 (the S037 OEM bias limit +0.087 may be the right definitive edge).
+CK0668,OPEN,,,T-AUD-319,Stale verdict: it attacked -0.03; the code now holds -0.05. SF-008 DEFINITIVE: same open point as CK0626.
+CK0669,PARTLY,> +8 .. +10 % STFT (S030 normal edge),FIX,T-AUD-319,SF-008 SUGGESTIVE: +5 % is inside the S030 +/-8-10 % normal band.
+CK0670,PARTLY,< -8 .. -10 % STFT (S030 normal edge),FIX,T-AUD-319,Negative side of CK0669.
+CK0671,PARTLY,> +10 % LTFT (S030 problem onset),FIX,T-AUD-319,SF-008: +3 % is inside the S030 +/-8 % and S029 +/-20 % normal bands.
+CK0672,PARTLY,< -10 % LTFT (S030 problem onset),FIX,T-AUD-319,Negative side of CK0671.
+CK0677,PARTLY,"> 50 kPa at idle (S036 normal upper edge; 60 kPa with a larger cam), as CK0445 already uses",FIX,T-AUD-319,Direction agrees (a vacuum leak raises MAP); > 40 kPa is inside the S036 30-50 kPa healthy idle range.
+CK0682,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-319,VL-002: direction agrees; 8 % is the S030 normal edge.
+CK1386,OPEN,,,T-AUD-319,"Verdict compares another quantity: the S002 1 +/- 0.03 window is tailpipe lambda at raised idle, while lambda_tolerance gates |OBD lambda - analyser lambda| (the verdict says so itself). The relevant evidence is the sensor/analyser error (S038, S040 +/-5 %); a source for a legacy narrowband-era tolerance of 0.10 is owed."
+CK1391,OPEN,,,T-AUD-319,"Same quantity mismatch as CK1386; 0.05 equals the S040 +/-5 % healthy tolerance, but S040 states it for analyser lambda, not for the OBD-analyser difference."
+GK0054,CONFIRMED,,,T-AUD-319,"Stale verdict: it attacked a 0.2 % idle value; the code (GK0054) and wiki (W0129) now hold 0.3 % vol, the S009 tier A natural-idle CO limit for cars first used from 1/9/2002 (S001 gives the same)."
+GK0056,CONFIRMED,,,T-AUD-319,"Stale verdict: it attacked a 0.2 % idle value; the code and wiki now hold 0.3 % vol, the S002 tier A idle CO limit for footnote (7) vehicles (Euro 5)."
+GK0174,CONFIRMED,,,T-AUD-319,"Stale verdict: it attacked 0.45 %; the code, vocabulary and ontology now hold 0.3 % vol, the S001 tier A legal idle CO limit for a Euro 4 car with a converter."
+RK0031,OPEN,,,T-AUD-319,"Stale verdict: it attacked -127 %; the code and wiki now hold -100 %, which agrees with S012. S012 is tier D, so SAE J1979 / ISO 15031-5 (tier A) is owed (same as CK0181)."
+RK0032,OPEN,,,T-AUD-319,"Stale verdict: it attacked +127 %; the code and wiki now hold +99.22 %, which agrees with S012 (tier D). Same as RK0031."
+W0126,CONTRADICTED,HC <= 200 ppm at 2500-3000 rpm for converter cars first used 1/8/95 - 31/8/2002 (S009); 1200 ppm is the non-cat natural-idle limit,FIX,T-AUD-319,"S009 tier A gives 200 ppm at raised speed for that era; 1200 ppm belongs to the non-cat idle column, and Euro 2 type approval states HC+NOx in g/km, not ppm. Wiki only (no code member), so a wiki fix, no dispute."
