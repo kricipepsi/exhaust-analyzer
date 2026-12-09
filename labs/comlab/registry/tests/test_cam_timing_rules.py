@@ -81,6 +81,7 @@ def test_ct003_ignition_misfire_gating():
 def test_ct002_vvt_failure_gating():
     """CT-002 must use VVT_FAILURE chemistry as GATING."""
     rs = _load_ruleset()
+    assert "CT-002" in {rule.rule_id for rule in rs.rules}, "CT-002 missing"
     for rule in rs.rules:
         if rule.rule_id == "CT-002":
             found = any(
@@ -170,6 +171,7 @@ def test_ct005_trim_near_zero_obd():
 def test_ct002_vvt_dtc_suggestive():
     """CT-002 uses P0011/P0012 DTC as SUGGESTIVE evidence."""
     rs = _load_ruleset()
+    assert "CT-002" in {rule.rule_id for rule in rs.rules}, "CT-002 missing"
     for rule in rs.rules:
         if rule.rule_id == "CT-002":
             found = any(
