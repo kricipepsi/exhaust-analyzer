@@ -20,11 +20,11 @@ CK0397,OPEN,,,T-AUD-317,"Stale verdict: it attacked [14, 16] % (rejects 16.34 % 
 CK0401,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-317,"Direction agrees (a pre-sensor exhaust leak drives trims positive, S030/S040); >= 8.0 % sits on the S030 +/-8 % normal edge."
 CK0406,CONTRADICTED,no HC rise for an exhaust air leak: dilution lowers HC (S032 Exhaust Leak -> HC some decrease),DISPUTE,T-AUD-317,"EL-003 says dilution raises HC; S032 says an exhaust leak lowers HC, CO and CO2 and raises O2. A false-lean rich correction could raise HC, but that path needs its own source."
 CK0410,PARTLY,> +8 .. +10 % STFT (S030 normal edge); wiki CW0103 (> +5 %) also,FIX,T-AUD-317,"Direction agrees (misfire drives trims positive, S030); +5 % is inside the S030 +/-8-10 % normal band."
-CK0442,PARTLY,>= +10 % STFT (S030 lean onset; = wiki OW0239 > +10 %); CK0689 (>= 10 %) already matches,FIX,T-AUD-317,"Direction agrees for the lean rules LC-001, VL-001, VL-002; their 3-5 % edges sit inside the S030 normal band. The wiki (OW0239) and VL-003 already use +10 %."
-CK0444,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-317,Direction agrees (lean); +3 % is inside the S030 +/-8 % and S029 +/-20 % normal bands.
+CK0442,CONFIRMED,,,T-AUD-342,Stale verdict: it attacked >= 5.0; the code now holds shrtft1 >= 10.0 % (S030 lean onset +10 %; = wiki OW0239 > +10 %).
+CK0444,CONFIRMED,,,T-AUD-342,Stale verdict: it attacked >= 3.0; the code now holds longft1 >= 10.0 % (S030 problem onset +10 %).
 CK0445,OPEN,,,T-AUD-317,"Stale verdict: it attacked MAP < 40 kPa; the code now holds > 50 kPa, the upper edge of the S036 30-50 kPa normal idle range, and a vacuum leak raises MAP. Consistent, but no source states > 50 kPa as a leak threshold."
 CK0447,PARTLY,scale by displacement: about 1 g/s per litre at warm idle (S019); 2-7 g/s healthy span (S020),FIX,T-AUD-317,Direction agrees (unmetered air reads low MAF); a fixed 3.5 g/s sits inside the 2-7 g/s healthy span and fires on small engines.
-CK0448,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-317,Direction agrees (lean); 8 % is the S030 normal edge.
+CK0448,CONFIRMED,,,T-AUD-342,Stale verdict: it attacked >= 8.0; the code now holds longft1 >= 10.0 % (S030 problem onset +10 %; 8 % is the normal edge).
 CK0464,CONFIRMED,,,T-AUD-340,Stale verdict: it attacked > 95.0; the code now holds > 110.0 (S037).
 CK0482,CONFIRMED,,,T-AUD-340,Stale verdict: it attacked P0300-P0312; the code now holds P0300-P0314 and P0316 (S013).
 CK0502,CONFIRMED,,,T-AUD-340,Stale verdict: it attacked < 0.15; the code now holds < 0.10 (S023).

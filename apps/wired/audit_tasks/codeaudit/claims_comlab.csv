@@ -342,13 +342,13 @@ CK0438,K2906,labs/comlab/registry/rules/invalid_input.json,58,rule base_weight,0
 CK0439,K2907,labs/comlab/registry/rules/invalid_input.json,60,rule confidence_ceiling,0.95,score,II-002,INTERNAL_PARAMETER,master_gas_guide §2,,
 CK0440,K2914,labs/comlab/registry/rules/lean_condition.json,8,lambda_chem (Brettschneider),> 1.05,-,LC-001 classic lean condition,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,the wiki gives LEAN_MIXTURE as λ > 1.05 (W0416); 1.03 – 1.07 is the vocabulary's BORDERLINE_LEAN band (W1242); T-AUD-23c: fix row T-AUD-24i; RESOLVED T-AUD-24i; RESOLVED re-valued T-AUD-242: line now > 1.05
 CK0441,K2917,labs/comlab/registry/rules/lean_condition.json,20,longft1,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
-CK0442,K2920,labs/comlab/registry/rules/lean_condition.json,28,shrtft1,≥ 5.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
+CK0442,K2920,labs/comlab/registry/rules/lean_condition.json,28,shrtft1,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0443,K2925,labs/comlab/registry/rules/lean_condition.json,45,rule base_weight,0.85,score,LC-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0444,K2941,labs/comlab/registry/rules/lean_condition.json,82,longft1,≥ 3.0,%,"LC-002 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
+CK0444,K2941,labs/comlab/registry/rules/lean_condition.json,82,longft1,≥ 10.0,%,"LC-002 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0445,K2943,labs/comlab/registry/rules/lean_condition.json,90,map_kpa,> 50.0,kPa,"LC-002 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §3,,RESOLVED T-AUD-24j
 CK0446,K2945,labs/comlab/registry/rules/lean_condition.json,96,rule base_weight,0.91,score,LC-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0447,K2954,labs/comlab/registry/rules/lean_condition.json,123,maf,< 3.5,g/s,"LC-003 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §3,,
-CK0448,K2957,labs/comlab/registry/rules/lean_condition.json,131,longft1,≥ 8.0,%,"LC-003 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
+CK0448,K2957,labs/comlab/registry/rules/lean_condition.json,131,longft1,≥ 10.0,%,"LC-003 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0449,K2962,labs/comlab/registry/rules/lean_condition.json,148,rule base_weight,0.75,score,LC-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0450,K2971,labs/comlab/registry/rules/lean_condition.json,174,rule base_weight,0.9,score,LC-004,INTERNAL_PARAMETER,GAS_WIKI §7.25,,
 CK0451,K2976,labs/comlab/registry/rules/lean_condition.json,197,rule base_weight,0.9,score,LC-005,INTERNAL_PARAMETER,GAS_WIKI §7.8,,
