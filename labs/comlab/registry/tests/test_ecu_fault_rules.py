@@ -387,3 +387,15 @@ def test_no_invented_evidence_tiers():
             assert dtc.tier.value in valid, (
                 f"{rule.rule_id}: unknown tier '{dtc.tier.value}'"
             )
+
+
+def test_t_aud_341_fix_values():
+    """T-AUD-341 FIX values: EF-003 longft1 and shrtft1 in_range -1.0..1.0, a trim frozen at the ECU default 0 %
+    (CK0389-CK0392); S030 healthy LTFT lies within 5-8 % and S037 OEM healthy STFT is -5..+5 %, so ±5 % admitted
+    healthy cars."""
+    rs = _load_ruleset()
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    for pid in ("longft1", "shrtft1"):
+        assert [
+            (o.operator, o.range_low, o.range_high) for o in by_id["EF-003"].obd_evidence if o.pid == pid
+        ] == [("in_range", -1.0, 1.0)], pid

@@ -142,8 +142,8 @@
         {
           "pid": "longft1",
           "operator": "in_range",
-          "range_low": -5.0,
-          "range_high": 5.0,
+          "range_low": -1.0,
+          "range_high": 1.0,
           "tier": "GATING",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a710.3"
@@ -151,8 +151,8 @@
         {
           "pid": "shrtft1",
           "operator": "in_range",
-          "range_low": -5.0,
-          "range_high": 5.0,
+          "range_low": -1.0,
+          "range_high": 1.0,
           "tier": "GATING",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a710.3"
