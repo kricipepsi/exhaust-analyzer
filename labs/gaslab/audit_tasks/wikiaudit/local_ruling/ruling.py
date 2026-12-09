@@ -1,5 +1,7 @@
 """Ruling stage of the local-literature sweep (T-AUD-296; C:/4DApp/external_research/local_lit/SWEEP_PLAN.md "Ruling stage").
 
+  ruling.py [--profile papers] <command> ...  `papers` reads the paper sweep (P#### ids, tier B, slices_papers.csv;
+                                   T-AUD-333); the default reads the local-literature sweep.
   ruling.py slices T-AUD-<a> ...   write slices.csv: the FOUND claims whose best cited tier is A-D, split evenly over
                                    the IDs in sweep order (Cowork only)
   ruling.py build T-AUD-<n>        write RULING_T-AUD-<n>.csv (verdict columns empty) and EVIDENCE_T-AUD-<n>.md
@@ -26,6 +28,10 @@ WIKIAUDIT = HERE.parent
 REPO = HERE.parents[4]
 REGISTER = Path('C:/4DApp/external_research/local_lit/LOCAL_SOURCES.csv')
 SWEEP = Path('C:/4DApp/recheck/scratch/locallit/sweep/locallit-sweep-20261209')
+UNIT_GLOB = '*_s*.md'
+SLICES = HERE / 'slices.csv'
+PAPERS = False
+PAPER_PATHS = Path('C:/4DApp/recheck/scratch/papers/papers_paths.txt')
 PDF_TEXT = Path('C:/4DApp/recheck/scratch/locallit/text')
 CLAIM_REGS = [WIKIAUDIT / 'claims.csv'] + sorted((REPO / 'apps/wired/audit_tasks/codeaudit').glob('claims_*.csv'))
 FRAME = ['claim_id', 'unit', 'quantity', 'value', 'unit_of_value', 'condition']
@@ -34,6 +40,15 @@ VERDICTS = {'CONFIRMED', 'PARTLY', 'CONTRADICTED', 'OPEN'}
 TIER_ORDER = 'ABCDX?'
 MIN_QUOTE = 15
 EVLINE = re.compile(r'^- (L\d{4}) \|.*$', re.M)
+EVID = re.compile(r'- ([LP]\d{4})')
+
+
+def use_papers() -> None:
+    """Switch to the paper sweep (T-AUD-333): units *_p*.md, evidence ids P####, every paper tier B."""
+    global SWEEP, UNIT_GLOB, SLICES, PAPERS, EVLINE
+    SWEEP = Path('C:/4DApp/recheck/scratch/papers/sweep/papers-sweep-20261209')
+    UNIT_GLOB, SLICES, PAPERS = '*_p*.md', HERE / 'slices_papers.csv', True
+    EVLINE = re.compile(r'^- (P\d{4}) \|.*$', re.M)
 
 
 def ws(s: str) -> str:
@@ -50,6 +65,11 @@ def doc_text(path: str, sha8: str) -> str:
 def sources() -> dict:
     """local_id -> {path, sha8, tier, nonpetrol}."""
     out = {}
+    if PAPERS:  # converted peer-reviewed papers, tier B (HARMONIZATION_PLAN_20261209.md); the corpus is petrol-screened
+        for ln in PAPER_PATHS.read_text(encoding='utf-8').splitlines():
+            pid, path = ln.split('\t')
+            out[pid] = {'path': path, 'sha8': '', 'tier': 'B', 'nonpetrol': False}
+        return out
     for r in csv.DictReader(REGISTER.open(encoding='utf-8')):
         x = r['class'] in ('own', 'ai_report', 'empty')
         out[r['local_id']] = {'path': r['path'], 'sha8': r['sha8'], 'tier': 'X' if x else '?', 'nonpetrol': False}
@@ -63,7 +83,7 @@ def sources() -> dict:
 def found_blocks() -> list[tuple[str, str, list[str]]]:
     """(sweep unit, claim id, evidence lines) for every FOUND claim, in sweep order."""
     out = []
-    for f in sorted(SWEEP.glob('*_s*.md')):
+    for f in sorted(SWEEP.glob(UNIT_GLOB)):
         for blk in re.split(r'^## ', f.read_text(encoding='utf-8'), flags=re.M)[1:]:
             if re.search(r'^status: FOUND\b', blk, re.M):
                 out.append((f.stem, blk.split('\n', 1)[0].strip(), [m.group(0) for m in EVLINE.finditer(blk)]))
@@ -71,7 +91,7 @@ def found_blocks() -> list[tuple[str, str, list[str]]]:
 
 
 def best_tier(lines: list[str], src: dict) -> str:
-    ts = [src.get(re.match(r'- (L\d{4})', ln).group(1), {}).get('tier', '?') for ln in lines]
+    ts = [src.get(EVID.match(ln).group(1), {}).get('tier', '?') for ln in lines]
     return min(ts, key=TIER_ORDER.index) if ts else '?'
 
 
@@ -84,25 +104,25 @@ def claims() -> dict:
 
 
 def make_slices(ids: list[str]) -> int:
-    if (HERE / 'slices.csv').exists():
-        print('slices.csv exists; not overwritten')
+    if SLICES.exists():
+        print(f'{SLICES.name} exists; not overwritten')
         return 2
     src = sources()
     rows = [(u, c) for u, c, lines in found_blocks() if best_tier(lines, src) in 'ABCD']
     size = -(-len(rows) // len(ids))
-    with (HERE / 'slices.csv').open('w', newline='', encoding='utf-8') as f:
+    with SLICES.open('w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['slice', 'claim_id', 'unit'])
         for i, (u, c) in enumerate(rows):
             w.writerow([ids[i // size], c, u])
-    print(f'wrote slices.csv: {len(rows)} claims, {len(ids)} slices of at most {size}')
+    print(f'wrote {SLICES.name}: {len(rows)} claims, {len(ids)} slices of at most {size}')
     return 0
 
 
 def slice_rows(task: str) -> list[dict]:
     cl = claims()
     out = []
-    for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8')):
+    for r in csv.DictReader(SLICES.open(encoding='utf-8')):
         if r['slice'] == task:
             c = cl[r['claim_id']]
             out.append({'claim_id': r['claim_id'], 'unit': r['unit'], 'quantity': c['quantity'], 'value': c['value'],
@@ -118,7 +138,7 @@ def evidence(task: str, src: dict) -> dict:
         if (u, c) in want:
             keep = []
             for ln in lines:
-                s = src.get(re.match(r'- (L\d{4})', ln).group(1), {})
+                s = src.get(EVID.match(ln).group(1), {})
                 if s.get('tier') in ('A', 'B', 'C', 'D'):
                     keep.append((s['tier'] + (' NON-PETROL' if s['nonpetrol'] else ''), ln))
             out[(u, c)] = keep
@@ -170,7 +190,7 @@ def check(task: str) -> int:
         if v == 'OPEN':
             continue
         lid = r.get('local_id') or ''
-        cited = {re.match(r'- (L\d{4})', ln).group(1) for _, ln in ev.get((r.get('unit'), cid), [])}
+        cited = {EVID.match(ln).group(1) for _, ln in ev.get((r.get('unit'), cid), [])}
         if lid not in cited:
             fails.append(f'{cid}: local_id {lid!r} is not a tier A-D evidence document of this claim')
             continue
@@ -207,7 +227,7 @@ MAP_FIELDS = ['local_id', 'source_id', 'tier', 'nonpetrol', 'verdicts', 'path', 
 def ruled() -> list[dict]:
     """Every row of every RULING file, slice order."""
     out = []
-    for task in dict.fromkeys(r['slice'] for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8'))):
+    for task in dict.fromkeys(r['slice'] for r in csv.DictReader(SLICES.open(encoding='utf-8'))):
         out += list(csv.DictReader((HERE / f'RULING_{task}.csv').open(encoding='utf-8')))
     return out
 
@@ -277,7 +297,7 @@ def locate(text: str, quote: str) -> str:
 def merge(today: str) -> int:
     """Append the non-OPEN rulings to ../verdicts.csv and their documents to ../sources.csv + ../sources/S###.md."""
     from check_verdicts import KINDS  # one home for the kind list
-    fails = [t for t in dict.fromkeys(r['slice'] for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8')))
+    fails = [t for t in dict.fromkeys(r['slice'] for r in csv.DictReader(SLICES.open(encoding='utf-8')))
              if check(t) != 0]
     if fails:
         print('FAIL ruling files not clean: ' + ' '.join(fails))
@@ -356,6 +376,9 @@ def leftovers() -> int:
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a[:2] == ['--profile', 'papers']:
+        use_papers()
+        a = a[2:]
     if len(a) >= 2 and a[0] == 'slices':
         sys.exit(make_slices(a[1:]))
     if a == ['leftovers']:
@@ -368,8 +391,8 @@ if __name__ == '__main__':
     if len(a) == 2 and a[0] == 'merge' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a[1]):
         sys.path.insert(0, str(WIKIAUDIT))
         sys.exit(merge(a[1]))
-    known = {r['slice'] for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8'))} \
-        if (HERE / 'slices.csv').exists() else set()
+    known = {r['slice'] for r in csv.DictReader(SLICES.open(encoding='utf-8'))} \
+        if SLICES.exists() else set()
     if len(a) == 2 and a[0] in ('build', 'check') and a[1] in known:
         sys.exit(build(a[1]) if a[0] == 'build' else check(a[1]))
     print(__doc__)
