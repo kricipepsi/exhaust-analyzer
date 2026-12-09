@@ -25,6 +25,8 @@ FAMILY_BANDS = {
     'ecu_fault': (0.90, 1.00),
     'ignition_fault': (1.00, 1.00),
     'lean_condition': (0.90, 1.00),
+    # T-AUD-332: EXP-N008 relabelled catalyst_failure -> mechanical_wear; its band stays 0.90-1.00.
+    'mechanical_wear': (0.90, 1.00),
     'misfire': (0.80, 1.00),
     'rich_mixture': (0.95, 1.00),
     'sensor_fault': (0.95, 1.00),
