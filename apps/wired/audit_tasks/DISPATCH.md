@@ -16,35 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-300` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 300 |
-| `T-AUD-301` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 301 |
-| `T-AUD-302` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 302 |
-| `T-AUD-303` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 303 |
-| `T-AUD-304` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 304 |
-| `T-AUD-305` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | localruling 305 |
+| `T-AUD-327` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 25 min | c4 sf006 downstream o2 gates |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-300` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-300.csv` gives each of the 23 claims of slice T-AUD-300 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-300_localruling_300(2).md`
-
-**`T-AUD-301` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-301.csv` gives each of the 23 claims of slice T-AUD-301 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-301_localruling_301(2).md`
-
-**`T-AUD-302` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-302.csv` gives each of the 23 claims of slice T-AUD-302 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-302_localruling_302(2).md`
-
-**`T-AUD-303` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-303.csv` gives each of the 23 claims of slice T-AUD-303 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-303_localruling_303(2).md`
-
-**`T-AUD-304` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-304.csv` gives each of the 23 claims of slice T-AUD-304 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-304_localruling_304(2).md`
-
-**`T-AUD-305` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-305.csv` gives each of the 19 claims of slice T-AUD-305 a verdict (CONFIRMED, PARTLY, CONTRADICTED or OPEN) against the local documents the
-  `repo\apps\wired\audit_tasks/T-AUD-305_localruling_305(2).md`
+**`T-AUD-327` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The downstream O2 voltage stops being a fixed gate.
+  `repo\apps\wired\audit_tasks/T-AUD-327_c4_sf006_downstream_o2_gates(3).md`
 
 ## Distribution
 
-- **2/5** — 6: T-AUD-300, T-AUD-301, T-AUD-302, T-AUD-303, T-AUD-304, T-AUD-305
+- **3/5** — 1: T-AUD-327
