@@ -256,7 +256,7 @@
         {
           "pid": "map_kpa",
           "operator": "lt",
-          "value": 35.0,
+          "value": 30.0,
           "tier": "SUGGESTIVE",
           "units": "kPa",
           "wiki_ref": "OBD_VOCABULARY \u00a73"
@@ -405,7 +405,7 @@
         {
           "pid": "shrtft1",
           "operator": "gt",
-          "value": 5.0,
+          "value": 10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a710.3"
@@ -413,7 +413,7 @@
         {
           "pid": "shrtft1",
           "operator": "lt",
-          "value": -5.0,
+          "value": -10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a710.3"
@@ -421,7 +421,7 @@
         {
           "pid": "longft1",
           "operator": "gt",
-          "value": 3.0,
+          "value": 10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a710.3"
@@ -429,7 +429,7 @@
         {
           "pid": "longft1",
           "operator": "lt",
-          "value": -3.0,
+          "value": -10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a710.3"

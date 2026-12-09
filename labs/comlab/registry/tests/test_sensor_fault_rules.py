@@ -436,3 +436,14 @@ def test_total_passes_cases_count():
     assert len(all_cases) == 19, (
         f"Expected 19 distinct case IDs across all rules, got {len(all_cases)}: {sorted(all_cases)}"
     )
+
+
+def test_t_aud_338_trim_and_map_edges():
+    """SF-008 trims at the S030 problem onset (CK0669-0672: STFT and LTFT beyond +/-10 %) and SF-005 map_kpa < 30.0
+    (S036 normal idle floor, CK0651). T-AUD-338."""
+    rs = _load_ruleset()
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    assert {"SF-005", "SF-008"} <= set(by_id)
+    sf8 = sorted((o.pid, o.operator, o.value) for o in by_id["SF-008"].obd_evidence if o.pid in ("shrtft1", "longft1"))
+    assert sf8 == [("longft1", "gt", 10.0), ("longft1", "lt", -10.0), ("shrtft1", "gt", 10.0), ("shrtft1", "lt", -10.0)]
+    assert [(o.operator, o.value) for o in by_id["SF-005"].obd_evidence if o.pid == "map_kpa"] == [("lt", 30.0)]
