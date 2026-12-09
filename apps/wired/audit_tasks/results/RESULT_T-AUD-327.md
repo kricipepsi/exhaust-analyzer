@@ -47,5 +47,13 @@ None existed (clean tree at First action). The 10 ruff findings and 1 pyright er
 
 ## Remaining risks or uncertainties
 - Behaviour change outside the corpus: any input with a downstream O2 value but no propane value now gives ABSTAIN where it used to give PERSIST_BIAS (from the 0.0 default). This is R1's intent. The 11 C4 corpus cases all carry propane, so P3 does not exercise it.
-- Branch: `audit-T-AUD-327`
-- Log (`git -C repo log --oneline audit-T-AUD-329..HEAD`): see the finish-line paste below.
+
+## Branch and log
+`git -C repo branch --show-current` → `audit-T-AUD-327`
+
+`git -C repo log --oneline audit-T-AUD-329..HEAD` (at 2026-12-09T21:08:04Z, before the commit that adds this paste):
+```
+f4798457 docs(T-AUD-327): progress note and result
+cf79ff68 fix(T-AUD-327): C4 bias/lean on propane response only; drop SF-006 o2_downstream gate
+```
+A third commit, `docs(T-AUD-327): RESULT branch/log paste`, adds only this section to this file.
