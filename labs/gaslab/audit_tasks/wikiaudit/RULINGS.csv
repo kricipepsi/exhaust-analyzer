@@ -66,8 +66,8 @@ CK0669,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds > 10.0 (S030 prob
 CK0670,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds < -10.0 (S030 problem onset).
 CK0671,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds > 10.0 (S030 problem onset).
 CK0672,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds < -10.0 (S030 problem onset).
-CK0677,PARTLY,"> 50 kPa at idle (S036 normal upper edge; 60 kPa with a larger cam), as CK0445 already uses",FIX,T-AUD-319,Direction agrees (a vacuum leak raises MAP); > 40 kPa is inside the S036 30-50 kPa healthy idle range.
-CK0682,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-319,VL-002: direction agrees; 8 % is the S030 normal edge.
+CK0677,CONFIRMED,,,T-AUD-350,Stale verdict: it attacked > 40.0; the code now holds > 50.0 (S036 healthy idle MAP 30-50 kPa; CK0445 already uses 50).
+CK0682,CONFIRMED,,,T-AUD-350,Stale verdict: it attacked >= 8.0; the code now holds >= 10.0 (S030 problem onset +10 %).
 CK1386,OPEN,,,T-AUD-319,"Verdict compares another quantity: the S002 1 +/- 0.03 window is tailpipe lambda at raised idle, while lambda_tolerance gates |OBD lambda - analyser lambda| (the verdict says so itself). The relevant evidence is the sensor/analyser error (S038, S040 +/-5 %); a source for a legacy narrowband-era tolerance of 0.10 is owed."
 CK1391,OPEN,,,T-AUD-319,"Same quantity mismatch as CK1386; 0.05 equals the S040 +/-5 % healthy tolerance, but S040 states it for analyser lambda, not for the OBD-analyser difference."
 GK0054,CONFIRMED,,,T-AUD-319,"Stale verdict: it attacked a 0.2 % idle value; the code (GK0054) and wiki (W0129) now hold 0.3 % vol, the S009 tier A natural-idle CO limit for cars first used from 1/9/2002 (S001 gives the same)."
