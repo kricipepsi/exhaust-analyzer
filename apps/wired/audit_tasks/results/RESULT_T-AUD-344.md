@@ -71,3 +71,13 @@ On the task branch: `git revert` the register commit, then the rule commit. The 
 - `ruff --select S` reports S101 on the 2 new `assert` lines; the file's 21 existing asserts have the same report. This is the pytest idiom, not a security finding.
 
 ## Branch and log
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-344
+$ git -C repo log --oneline 5f9598d5..HEAD
+a713592e docs(T-AUD-344): progress note and result
+f0a5d2fe audit(T-AUD-344): re-key comlab register; CK0613/0615/0619 CONFIRMED at <= -10.0 %
+1ef4588e fix(T-AUD-344): rich_mixture negative-trim edges at S030 problem onset -10 %
+```
+A further `docs(T-AUD-344): result branch and log` commit adds this section.
