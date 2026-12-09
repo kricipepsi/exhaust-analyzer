@@ -12,10 +12,10 @@ CK0377,OPEN,,,T-AUD-322,"Fixed in T-AUD-322 to the ruling's fix value (|delta| >
 CK0382,OPEN,,,T-AUD-322,Fixed in T-AUD-322 to the ruling's fix value (|delta| > 0.05 (S038; S040); S037 OEM bias limit -0.083). Rich side of CK0377 (EF-002).
 CK0387,OPEN,,,T-AUD-322,Fixed in T-AUD-322 to the ruling's fix value (|delta| > 0.05 (S038; S040); S037 OEM bias limit +0.087). EF-003 at +0.03: same measurement-error argument as CK0377.
 CK0388,OPEN,,,T-AUD-322,"Fixed in T-AUD-322 to the ruling's fix value (|delta| > 0.05 (S038; S040); S037 OEM bias limit -0.083). EF-003 at -0.03: inside the combined sensor error (S038), same argument as CK0377."
-CK0389,PARTLY,a frozen trim reads 0 % with no movement; |LTFT| <= 5 % does not separate it from healthy trims (S030 good LTFT within 5-8 %),FIX,T-AUD-317,"The gate wants trims held near zero (ECU fault); healthy closed-loop LTFT also sits in [-5, 5], so the band admits healthy cars. The source does not deny the signature, so PARTLY, not CONTRADICTED."
-CK0390,PARTLY,see CK0389 (upper edge of the same band),FIX,T-AUD-317,Upper edge of the CK0389 band.
-CK0391,PARTLY,a frozen trim reads 0 % with no movement; |STFT| <= 5 % is the S037 OEM healthy closed-loop range itself,FIX,T-AUD-317,"S037 gives -5 .. +5 % as a healthy STFT range, so the gate admits every healthy car; it needs a no-movement test, not a band."
-CK0392,PARTLY,see CK0391 (upper edge of the same band),FIX,T-AUD-317,Upper edge of the CK0391 band.
+CK0389,CONFIRMED,,,T-AUD-341,Stale verdict: it attacked -5.0; the code now holds -1.0 (S030).
+CK0390,CONFIRMED,,,T-AUD-341,Stale verdict: it attacked 5.0; the code now holds 1.0 (S030).
+CK0391,CONFIRMED,,,T-AUD-341,Stale verdict: it attacked -5.0; the code now holds -1.0 (S037).
+CK0392,CONFIRMED,,,T-AUD-341,Stale verdict: it attacked 5.0; the code now holds 1.0 (S037).
 CK0397,OPEN,,,T-AUD-317,"Stale verdict: it attacked [14, 16] % (rejects 16.34 % healthy, S040); the code and every wiki copy now hold [14, 18] %, which contains every reading the sources cite. No source states the band itself."
 CK0401,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-317,"Direction agrees (a pre-sensor exhaust leak drives trims positive, S030/S040); >= 8.0 % sits on the S030 +/-8 % normal edge."
 CK0406,CONTRADICTED,no HC rise for an exhaust air leak: dilution lowers HC (S032 Exhaust Leak -> HC some decrease),DISPUTE,T-AUD-317,"EL-003 says dilution raises HC; S032 says an exhaust leak lowers HC, CO and CO2 and raises O2. A false-lean rich correction could raise HC, but that path needs its own source."
