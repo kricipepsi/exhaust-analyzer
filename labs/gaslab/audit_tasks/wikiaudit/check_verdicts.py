@@ -81,7 +81,9 @@ def main() -> int:
             errors.append(f"ERROR source {sid}: id must be S + 3 digits")
         if s["kind"] not in KINDS:
             errors.append(f"ERROR source {sid}: kind {s['kind']!r} not in {sorted(KINDS)}")
-        if not s["url"].startswith(("https://", "http://")):
+        # local:L#### = a document of the local literature register (C:/4DApp/external_research/local_lit/
+        # LOCAL_SOURCES.csv; operator 2026-12-09, T-AUD-287); its quoted lines still sit in the sources/ excerpt.
+        if not (s["url"].startswith(("https://", "http://")) or re.fullmatch(r"local:L\d{4}", s["url"])):
             errors.append(f"ERROR source {sid}: url {s['url']!r}")
         f = HERE / s["fetched_file"]
         if not s["fetched_file"].startswith("sources/") or not f.is_file():

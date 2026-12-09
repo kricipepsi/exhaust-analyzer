@@ -58,15 +58,14 @@ claim_id,verdict,source_url,source_kind,source_title,quote,source_value,note
 - `note`: for `UNSOURCED`, the three search queries that you used. For a `TRADE` or `SECONDARY` source, the words
   "trade source" or "secondary source". Otherwise one sentence or empty.
 
-## Topic: wiki constants and bounds that the code copies (analyser NOx range, Brettschneider HC term, rich-bias lambda, RPM bound)
+## Topic: wiki constants and bounds that the code copies (Brettschneider HC term, rich-bias lambda, RPM bound)
 
 Row: T-AUD-285 (2026-12-09). Answer goes to C:/4DApp/external_research/answers/T-AUD-285_<date>.<tool>.md.
-These four values sit in the wiki of a petrol five-gas and OBD-II diagnostic tool (model years 1990-2010), and the code copies them as literals. No prompt has covered them yet. Analyser standards, the Brettschneider papers, workshop manuals, SAE J1979 and OEM documents are the sources wanted.
+These three values sit in the wiki of a petrol five-gas and OBD-II diagnostic tool (model years 1990-2010), and the code copies them as literals. No prompt has covered them yet, and the local literature pass (T-AUD-287) found no source for them. Analyser standards, the Brettschneider papers, workshop manuals, SAE J1979 and OEM documents are the sources wanted.
 
-1. What NOx measurement range do petrol exhaust-gas analyser standards or analyser makers' specifications give for a five-gas workshop analyser (W0064)?
-2. In the Brettschneider lambda equation, what coefficient multiplies the HC reading when HC is given in ppm (as hexane or as propane) to form the carbon-balance term in vol %, and how does it follow from the K1 factor (W0085)?
-3. When a petrol engine's upstream O2 sensor is poisoned (silicone, silicate or oil) and reads lean so that the ECU enriches, what actual tailpipe lambda and CO values do workshop or research sources report, and what fuel-trim authority limits how far the ECU can enrich (W0334)?
-4. What engine speed range do SAE J1979 (PID $0C scaling) or OEM sources give as the plausible bound for a petrol passenger car, and how does it compare with the static bound the tool used before (W0066)?
+1. In the Brettschneider lambda equation, what coefficient multiplies the HC reading when HC is given in ppm (as hexane or as propane) to form the carbon-balance term in vol %, and how does it follow from the K1 factor (W0085)?
+2. When a petrol engine's upstream O2 sensor is poisoned (silicone, silicate or oil) and reads lean so that the ECU enriches, what actual tailpipe lambda and CO values do workshop or research sources report, and what fuel-trim authority limits how far the ECU can enrich (W0334)?
+3. What engine speed range do SAE J1979 (PID $0C scaling) or OEM sources give as the plausible bound for a petrol passenger car, and how does it compare with the static bound the tool used before (W0066)?
 
 Sources to try first: OIML R 99 / ISO 3930 and BAR-97 analyser specifications; Brettschneider (1979, Bosch Technische Berichte) and papers that restate his equation; SAE J1979 / ISO 15031-5; the Bosch Automotive Handbook; OEM workshop manuals of 1990-2010 petrol cars; the ASE L1 study guide.
 
@@ -74,7 +73,6 @@ Sources to try first: OIML R 99 / ISO 3930 and BAR-97 analyser specifications; B
 
 | claim_id | source file:line | quantity | value | unit | condition | class | why suspect |
 |---|---|---|---|---|---|---|---|
-| W0064 | wiki/01_role_boundaries_dna_ingestion.md:119 | analyser NOx measurement range | 0–5 000 | ppm | analyser envelope assumed by GASLab | ANALYSER_SPEC | not checked yet: no emissions paper states it (paper sweep pilot S20); needs a workshop or OBD source |
 | W0066 | wiki/01_role_boundaries_dna_ingestion.md:124 | old static RPM bound | 0–8000 | rpm | v1 physical_sensor_bounds.json (retired) | INTERNAL_PARAMETER | not checked yet: no emissions paper states it (paper sweep pilot S20); needs a workshop or OBD source |
 | W0085 | wiki/02_combustion_foundations.md:71 | HC_FACTOR (ppm HC to vol % carbon term) | 0.0025 | per ppm | GASLab lambda4 formula | PHYSICAL_CONSTANT | the standard Brettschneider HC term is K1·HC with HC in ppm hexane × 1e-4 and K1 = 6 (the factor 6 this file states at W0104), i.e. 0.0006 per ppm; 0.0025 is about 4× larger and no source is given |
 | W0334 | wiki/04_inter_gas_grammar_validity_gates.md:171 | tailpipe lambda truth | ≈ 0.77–0.85 | - | O2-sensor poisoning, ECU enriching | RULE_OF_THUMB | not checked yet: no emissions paper states it (paper sweep pilot S20); needs a workshop or OBD source |
