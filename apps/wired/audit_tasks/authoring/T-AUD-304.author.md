@@ -30,7 +30,7 @@ Each row writes its own RULING and EVIDENCE files; T-AUD-297..305 run one after 
 T-AUD-304: local-FOUND ruling, 23 claims (slice 8/9); `ruling.py check` OK.
 
 ### Cold read ###
-cold read 2026-12-09: skipped, plan-gated (Plan NONE, no contradiction grep hit).
+cold read 2026-12-09: arm reader (DELTA on T-AUD-300, the same R2 patch in 300..305): 0 findings, `recheck/scratch/coldread_T-AUD-300.md`.
 
 ### Correction history ###
 - 2026-12-09 (before dispatch): R2 gained the different-quantity line. In T-AUD-298 (RK0013) and T-AUD-299 (RK0360)
