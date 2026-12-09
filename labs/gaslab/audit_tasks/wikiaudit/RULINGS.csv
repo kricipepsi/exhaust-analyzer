@@ -50,9 +50,7 @@ CK0613,PARTLY,<= -10 % STFT (S030 normal edge),FIX,T-AUD-318,Rich (RM-001): dire
 CK0615,PARTLY,<= -10 % LTFT (S030 problem onset),FIX,T-AUD-318,Rich (RM-002): direction agrees; -8 % is the S030 normal edge.
 CK0619,PARTLY,<= -10 % LTFT (S030 problem onset),FIX,T-AUD-318,Rich (RM-003): direction agrees; -5 % is inside the normal band.
 CK0626,OPEN,,,T-AUD-318,"Stale verdict: it attacked -0.03; the code now holds -0.05, the edge of the S040 +/-5 % healthy lambda tolerance. A DEFINITIVE call at the tolerance edge may still need the S037 OEM bias limit (-0.083); a source on sensor-vs-analyser lambda bias is owed."
-CK0627,CONTRADICTED,a mean-voltage or no-switching test; an instantaneous reading inside 0.1-0.9 V proves no bias (S021),DISPUTE,T-AUD-318,"The verdict-era value was 0.55 V; the code and wiki OW0156 now hold > 0.6 V, still inside the healthy 0.1-0.9 V closed-loop switching span (S021), so an instantaneous DEFINITIVE gate fires on healthy sensors."
 CK0630,OPEN,,,T-AUD-318,Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge). Same open point as CK0626.
-CK0631,CONTRADICTED,a mean-voltage or no-switching test; an instantaneous reading inside 0.1-0.9 V proves no bias (S021),DISPUTE,T-AUD-318,"Lean side of CK0627: verdict-era 0.35 V, now < 0.4 V (also wiki OW0154), still inside the healthy switching span."
 CK0644,OPEN,,,T-AUD-318,"Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge), a SUGGESTIVE term."
 CK0645,OPEN,,,T-AUD-318,"Stale verdict: it attacked -0.03; the code now holds -0.05 (S040 tolerance edge), a SUGGESTIVE term."
 CK0646,PARTLY,scale by displacement: about 1 g/s per litre at warm idle (S019); 2-7 g/s healthy span (S020),FIX,T-AUD-318,A fixed 3.5 g/s sits inside the 2-7 g/s healthy idle span; the MAF fault needs a per-displacement expectation.
