@@ -440,7 +440,7 @@ CK0540,K3303,labs/comlab/registry/rules/no_fault.json,55,obd_lambda in_range upp
 CK0541,K3325,labs/comlab/registry/rules/no_fault.json,89,rule base_weight,0.93,score,NF-001,INTERNAL_PARAMETER,master_gas_guide §2,,
 CK0542,K3326,labs/comlab/registry/rules/no_fault.json,91,rule confidence_ceiling,0.93,score,NF-001,INTERNAL_PARAMETER,master_gas_guide §2,,
 CK0543,K3343,labs/comlab/registry/rules/no_fault.json,121,hc,≤ 30.0,ppm,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
-CK0544,K3345,labs/comlab/registry/rules/no_fault.json,129,co,≤ 0.05,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
+CK0544,K3345,labs/comlab/registry/rules/no_fault.json,129,co,≤ 0.1,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
 CK0545,K3348,labs/comlab/registry/rules/no_fault.json,137,co2,≥ 14.5,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,RESOLVED (was ≥ 14.6; W0404 14.5–15.5)
 CK0546,K3351,labs/comlab/registry/rules/no_fault.json,145,o2,≤ 0.5,% vol,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §2,,
 CK0547,K3353,labs/comlab/registry/rules/no_fault.json,153,nox,50.0,ppm,"NF-002, GATING",TYPICAL_RANGE,master_gas_guide §8.5,,"RESOLVED T-AUD-24e (was 300.0; healthy idle NOx near 0, NF-001 cap 50 ppm, T-AUD-23b CK0547)"

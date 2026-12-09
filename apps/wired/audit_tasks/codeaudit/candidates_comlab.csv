@@ -1714,7 +1714,7 @@ K3341,labs/comlab/registry/rules/no_fault.json,109,ec385b6293,NON_DOMAIN,"""DTC_
 K3342,labs/comlab/registry/rules/no_fault.json,113,8ac4430a36,NON_DOMAIN,"""rule_id"": ""NF-002"","
 K3343,labs/comlab/registry/rules/no_fault.json,121,a284749527,,"""value"": 30.0,"
 K3344,labs/comlab/registry/rules/no_fault.json,124,c2b6519cbd,NON_DOMAIN,"""wiki_ref"": ""master_gas_guide \u00a72"""
-K3345,labs/comlab/registry/rules/no_fault.json,129,eae593d86b,,"""value"": 0.05,"
+K3345,labs/comlab/registry/rules/no_fault.json,129,507d1a3941,,"""value"": 0.1,"
 K3346,labs/comlab/registry/rules/no_fault.json,132,c2b6519cbd,NON_DOMAIN,"""wiki_ref"": ""master_gas_guide \u00a72"""
 K3347,labs/comlab/registry/rules/no_fault.json,135,1344ff52d3,NON_DOMAIN,"""pid"": ""co2"","
 K3348,labs/comlab/registry/rules/no_fault.json,137,ed8ff62dfa,,"""value"": 14.5,"
