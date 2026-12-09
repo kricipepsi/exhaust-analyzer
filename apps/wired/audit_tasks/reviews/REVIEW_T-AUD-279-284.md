@@ -30,3 +30,8 @@ for a stated expected value. Docs rows: no second model (CLAUDE.md step 6). Bran
 - Run 07:35:47-07:36:45 CET, exit 0. Name-status: 3 A lines, no D or R.
 - `build_prompt.py check T-AUD-283`: OK, 21 claims, 7 questions. No expected value stated. Petrol scope kept: the
   propane question is the diagnostic enrichment test, not a fuel; GDI is petrol.
+
+## T-AUD-284 — ACCEPT 2026-12-09, score 2
+- Run 07:37:48-07:39:00 CET, exit 0. Name-status: 3 A lines, no D or R.
+- `build_prompt.py check T-AUD-284`: OK, 25 claims, 6 questions. The questions ask for analyser, sensor and J1979
+  ranges; none states a value.
