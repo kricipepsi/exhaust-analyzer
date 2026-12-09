@@ -58,17 +58,17 @@ CK0645,OPEN,,,T-AUD-318,"Stale verdict: it attacked -0.03; the code now holds -0
 CK0646,PARTLY,scale by displacement: about 1 g/s per litre at warm idle (S019); 2-7 g/s healthy span (S020),FIX,T-AUD-318,A fixed 3.5 g/s sits inside the 2-7 g/s healthy idle span; the MAF fault needs a per-displacement expectation.
 CK0649,OPEN,,,T-AUD-318,"Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge), SF-005 SUGGESTIVE."
 CK0650,OPEN,,,T-AUD-319,"Stale verdict: it attacked -0.03; the code now holds -0.05 (S040 +/-5 % tolerance edge), SF-005 SUGGESTIVE."
-CK0651,PARTLY,"< 30 kPa at idle (S036 normal floor), or a rationality test |MAP - estimated MAP| > 7.5-8.5 kPa (S037 P0106)",FIX,T-AUD-319,"A low-reading MAP sensor: 35 kPa is inside the S036 30-50 kPa healthy idle range, so the term fires on high-vacuum engines."
+CK0651,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds < 30.0 (S036 normal idle floor 30 kPa).
 CK0654,OPEN,,,T-AUD-319,"Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge), SF-006 SUGGESTIVE."
 CK0655,OPEN,,,T-AUD-319,"Stale verdict: it attacked -0.03; the code now holds -0.05, SF-006 SUGGESTIVE."
 CK0661,OPEN,,,T-AUD-319,"Stale verdict: it attacked +0.03; the code now holds +0.05, SF-007 SUGGESTIVE."
 CK0662,OPEN,,,T-AUD-319,"Stale verdict: it attacked -0.03; the code now holds -0.05, SF-007 SUGGESTIVE."
 CK0667,OPEN,,,T-AUD-319,Stale verdict: it attacked +0.03; the code now holds +0.05 (S040 tolerance edge). SF-008 is DEFINITIVE: same open point as CK0626 (the S037 OEM bias limit +0.087 may be the right definitive edge).
 CK0668,OPEN,,,T-AUD-319,Stale verdict: it attacked -0.03; the code now holds -0.05. SF-008 DEFINITIVE: same open point as CK0626.
-CK0669,PARTLY,> +8 .. +10 % STFT (S030 normal edge),FIX,T-AUD-319,SF-008 SUGGESTIVE: +5 % is inside the S030 +/-8-10 % normal band.
-CK0670,PARTLY,< -8 .. -10 % STFT (S030 normal edge),FIX,T-AUD-319,Negative side of CK0669.
-CK0671,PARTLY,> +10 % LTFT (S030 problem onset),FIX,T-AUD-319,SF-008: +3 % is inside the S030 +/-8 % and S029 +/-20 % normal bands.
-CK0672,PARTLY,< -10 % LTFT (S030 problem onset),FIX,T-AUD-319,Negative side of CK0671.
+CK0669,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds > 10.0 (S030 problem onset).
+CK0670,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds < -10.0 (S030 problem onset).
+CK0671,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds > 10.0 (S030 problem onset).
+CK0672,CONFIRMED,,,T-AUD-338,Stale verdict: the code now holds < -10.0 (S030 problem onset).
 CK0677,PARTLY,"> 50 kPa at idle (S036 normal upper edge; 60 kPa with a larger cam), as CK0445 already uses",FIX,T-AUD-319,Direction agrees (a vacuum leak raises MAP); > 40 kPa is inside the S036 30-50 kPa healthy idle range.
 CK0682,PARTLY,>= +10 % LTFT (S030 problem onset),FIX,T-AUD-319,VL-002: direction agrees; 8 % is the S030 normal edge.
 CK1386,OPEN,,,T-AUD-319,"Verdict compares another quantity: the S002 1 +/- 0.03 window is tailpipe lambda at raised idle, while lambda_tolerance gates |OBD lambda - analyser lambda| (the verdict says so itself). The relevant evidence is the sensor/analyser error (S038, S040 +/-5 %); a source for a legacy narrowband-era tolerance of 0.10 is owed."

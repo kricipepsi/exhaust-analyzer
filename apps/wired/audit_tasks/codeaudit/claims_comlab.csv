@@ -543,7 +543,7 @@ CK0647,K3655,labs/comlab/registry/rules/sensor_fault.json,217,rule base_weight,0
 CK0648,K3656,labs/comlab/registry/rules/sensor_fault.json,219,rule confidence_ceiling,0.8,score,SF-004,INTERNAL_PARAMETER,T-FX-6 §PerceptionContradictionResult,,
 CK0649,K3663,labs/comlab/registry/rules/sensor_fault.json,243,lambda_perception_delta,> 0.05,-,"SF-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
 CK0650,K3665,labs/comlab/registry/rules/sensor_fault.json,251,lambda_perception_delta,< -0.05,-,"SF-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
-CK0651,K3667,labs/comlab/registry/rules/sensor_fault.json,259,map_kpa,< 35.0,kPa,"SF-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §3,,
+CK0651,K3667,labs/comlab/registry/rules/sensor_fault.json,259,map_kpa,< 30.0,kPa,"SF-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §3,,
 CK0652,K3669,labs/comlab/registry/rules/sensor_fault.json,265,rule base_weight,0.65,score,SF-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0653,K3670,labs/comlab/registry/rules/sensor_fault.json,267,rule confidence_ceiling,0.8,score,SF-005,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0654,K3679,labs/comlab/registry/rules/sensor_fault.json,293,lambda_perception_delta,> 0.05,-,"SF-006, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
@@ -560,10 +560,10 @@ CK0665,K3706,labs/comlab/registry/rules/sensor_fault.json,370,rule confidence_ce
 CK0666,K3707,labs/comlab/registry/rules/sensor_fault.json,371,,,,,NON_DOMAIN,,,
 CK0667,K3716,labs/comlab/registry/rules/sensor_fault.json,392,lambda_perception_delta,> 0.05,-,"SF-008, DEFINITIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
 CK0668,K3718,labs/comlab/registry/rules/sensor_fault.json,400,lambda_perception_delta,< -0.05,-,"SF-008, DEFINITIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
-CK0669,K3721,labs/comlab/registry/rules/sensor_fault.json,408,shrtft1,> 5.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
-CK0670,K3724,labs/comlab/registry/rules/sensor_fault.json,416,shrtft1,< -5.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
-CK0671,K3727,labs/comlab/registry/rules/sensor_fault.json,424,longft1,> 3.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
-CK0672,K3730,labs/comlab/registry/rules/sensor_fault.json,432,longft1,< -3.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
+CK0669,K3721,labs/comlab/registry/rules/sensor_fault.json,408,shrtft1,> 10.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
+CK0670,K3724,labs/comlab/registry/rules/sensor_fault.json,416,shrtft1,< -10.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
+CK0671,K3727,labs/comlab/registry/rules/sensor_fault.json,424,longft1,> 10.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
+CK0672,K3730,labs/comlab/registry/rules/sensor_fault.json,432,longft1,< -10.0,%,"SF-008, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
 CK0673,K3732,labs/comlab/registry/rules/sensor_fault.json,438,rule base_weight,0.76,score,SF-008,INTERNAL_PARAMETER,T-FX-6 §PerceptionContradictionResult,,
 CK0674,K3733,labs/comlab/registry/rules/sensor_fault.json,440,rule confidence_ceiling,0.88,score,SF-008,INTERNAL_PARAMETER,T-FX-6 §PerceptionContradictionResult,,
 CK0675,K3746,labs/comlab/registry/rules/vacuum_leak.json,20,longft1,≥ 10.0,%,"VL-001 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
