@@ -1,0 +1,27 @@
+local_id,sha8,path,citations,tier,reason,evidence
+L0086,d53b27bf,D:/4DLab/library/dtc/manufacturer/daewoo.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P 1 1 0 0  M A P  S N S R  M A L
+L0087,797e4630,D:/4DLab/library/dtc/manufacturer/daihatsu.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P 1 1 0 5  B a r o m e t r i c  p r e s s u r e  s e n s o r
+L0088,584180c1,D:/4DLab/library/dtc/manufacturer/fiat.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P 1 0 0 1  C A N  l i n e
+L0089,667f234d,D:/4DLab/library/dtc/manufacturer/ford.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1000 OBD Systems Readin ess Test Not Complete
+L0090,e9d1849a,D:/4DLab/library/dtc/manufacturer/gm.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1031 H02 Sensor Heater Control Circuit Problem
+L0091,0d5d7d2c,D:/4DLab/library/dtc/manufacturer/honda.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1106 BARO Circui t Range/Performance
+L0092,abe668c5,D:/4DLab/library/dtc/manufacturer/hyundai.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1100 Manifold Absolute Pressure Sensor Range/Performance
+L0093,6375188c,D:/4DLab/library/dtc/manufacturer/isuzu.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1106 Manifold Absolute Pressure Sensor Circuit Intermittent High Input
+L0094,34299fad,D:/4DLab/library/dtc/manufacturer/jaguar.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1001 Key on engine running unable to complete; key on engine running aborted
+L0095,d8149bb5,D:/4DLab/library/dtc/manufacturer/kia.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1102 HO2S Bank 1 Sensor 1 Heater Circuit High Input
+L0096,59455a8f,D:/4DLab/library/dtc/manufacturer/landrover.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1071 Lambda control limit bank 1.Short circuit to V Batt
+L0097,c5ad8e66,D:/4DLab/library/dtc/manufacturer/mazda.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1000 OBD II Monitor Testing Not Completed
+L0098,1598ecbb,D:/4DLab/library/dtc/manufacturer/mitsubishi.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P 1 0 1 0  V. V. T. O C V
+L0099,4d732fcc,D:/4DLab/library/dtc/manufacturer/nissan.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1105 Manifold Absolute Pressure/Barometric Pressure Switch Solenoid Circuit
+L0100,fbc0f3c7,D:/4DLab/library/dtc/manufacturer/opel.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1100 Mass air flow (MAF) sensor/manifold absolute pressure (MAP) sensor - impla
+L0101,d73f30a7,D:/4DLab/library/dtc/manufacturer/peugeot.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1000 Remote fault Permanent fault CAN communications No communications with the
+L0102,5b8d70b5,D:/4DLab/library/dtc/manufacturer/porsche.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1102 Oxygen Sensor Heating P1105 Oxygen Sensor Heating P1107 Oxygen Sensor Heat
+L0103,2e695cb9,D:/4DLab/library/dtc/manufacturer/saab.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,"P1001 EV AP Purge Valve, Output From Control Module Low"
+L0104,b7eb23c8,D:/4DLab/library/dtc/manufacturer/subaru.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1086 TGV2 position sensor circuit (Low )
+L0105,f1d266df,D:/4DLab/library/dtc/manufacturer/suzuki.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1250 EFE Heater Circuit
+L0106,45fe2552,D:/4DLab/library/dtc/manufacturer/toyota.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1010 OCV for VVTL Circuit (Bank 1 )
+L0107,88af857b,D:/4DLab/library/dtc/manufacturer/volvo.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1101 Power Stage Group A
+L0108,57b5f3ef,D:/4DLab/library/dtc/manufacturer/vw.md,0,D,Plain manufacturer DTC code list copied from web or PDF with no named publisher or URL.,P1023 Fuel pressure control valve - short to earth
+L0112,47be6b92,D:/4DLab/library/extracted-diagnostics/air-intake-fuel/_INDEX.md,0,X,"Project-generated empty index file with Category, Files, and Generated metadata and no author or publisher.",**Category:** `air-intake-fuel`
+L0115,d6ea393e,D:/4DLab/library/extracted-diagnostics/skipped-files/fuel_supplydiag.PDF,0,C,Component manufacturer service brochure with named publisher and copyright line (Pierburg AG).,obtainable for a nominal fee from Pierburg publications wholesalers.
+L0116,86340a25,D:/4DLab/library/extracted-diagnostics/skipped-files/rich mixture.txt,0,D,"Plain text emissions troubleshooting note with no named publisher, author, or URL.",Causes of Excessive Exhaust Emissions:
