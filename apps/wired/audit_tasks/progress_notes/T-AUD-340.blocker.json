@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-340",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-340_mechanical_wear_fix_340(2).md",
+  "date": "2026-12-09",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "First action expects a clean tree; the ledger PROGRESS.md is already modified (a T-AUD-349 row edit, not this task's). Step 7 (git status --porcelain prints nothing) cannot print nothing while that change stays uncommitted.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-340_mechanical_wear_fix_340(2).md:93",
+      "task_says": "Expected: no `git status` line; branch `audit-T-AUD-340`; a short sha (record it as `BASE`); then the P0 lines.",
+      "tree_says": " M apps/wired/audit_tasks/PROGRESS.md",
+      "settling_command": "git -C C:/4DApp/repo status --porcelain; git -C C:/4DApp/repo diff --stat",
+      "settling_output": " M apps/wired/audit_tasks/PROGRESS.md\n apps/wired/audit_tasks/PROGRESS.md | 2 +-",
+      "severity": "soft",
+      "chosen_interpretation": "Treat it as Cowork's pre-existing ledger edit: preserve it, never stage or commit it, and judge step 7 on every path except that one line.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["First action, preconditions and baseline steps 1, 2, 5, 6 and the v7 corpus run; no file edited"],
+  "not_done": ["Nothing: the row continues on the recorded interpretation"],
+  "cheats_declined": ["Did not stash, restore or commit PROGRESS.md to make step 7 print nothing"],
+  "dispatch_rounds_spent": 1
+}
