@@ -22,3 +22,9 @@ Codex gpt-6.2-sol medium, embedded prompt (`C:/4DApp/recheck/codex/T-AUD-349_rev
 - F2 add a paper petrol preflight to merge: declined in code. Fuel fitness is a per-claim judgement (P0218 mixes fuels
   but the quoted row is spark-ignition), not a per-paper flag. The defect behind it is real: the paper corpus was
   called petrol-screened but holds P0040 (ethanol blends) and P0216 (LPG fleet). Registered as T-AUD-359.
+
+## Addendum (Cowork, after close)
+`facts.py check` was not run before the accept and FAILed (FACTS.csv stale after the merge). Rebuilt in 36ecd528
+(cherry-picked onto `audit-T-AUD-340` as ab7977f7): 14 facts gain a paper verdict; F0331 goes CONFIRMED -> OPEN
+(`verdicts disagree`: CK0611 CONFIRMED vs W0411 PARTLY), which is the fail-closed rule working. `facts check` OK.
+The `loop_step accept` verb also prefixed the ledger cell a second time; that edit was dropped.
