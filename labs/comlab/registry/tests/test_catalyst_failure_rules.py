@@ -302,7 +302,7 @@ def test_cf004_co2_unlit_converter_band():
 def test_t_aud_346_fix_values():
     """CF-002 hc is <= 35.0 ppm: S023 healthy warm-idle HC 0-35 ppm, = wiki W0402 (CK0352; T-AUD-346).
 
-    The former hc < 50.0 sat inside the healthy band, so the rule fired on healthy cars.
+    The former hc < 50.0 also admitted 35-50 ppm, above the healthy band; the change drops only that span.
     """
     rs = _load_ruleset()
     cf002 = [rule for rule in rs.rules if rule.rule_id == "CF-002"]
