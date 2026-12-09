@@ -1,6 +1,6 @@
 """T-AUD-108: an O2 voltage-circuit DTC lets the stuck-sensor rules win, and an absent DTC is not evidence.
 
-SF-001/SF-002 (lazy, biased; base 0.85 + DEFINITIVE o2 row = 0.95) beat SF-003/SF-009 (stuck; ceiling 0.90) even
+SF-001/SF-002 (lazy, biased; base 0.85 + DEFINITIVE o2 row = 0.95, before T-AUD-336 dropped that row) beat SF-003/SF-009 (stuck; ceiling 0.90) even
 with P0131/P0132. SF-001/SF-002 now gate on `none_present` P0131/P0132 (their texts say "No circuit DTC"); P0134
 (no activity) stays compatible with a lazy sensor (corpus CASE-010). A satisfied `none_present` row no longer makes
 a rule fire by itself: MW-006 fired on an empty payload, and so would SF-001/SF-002.
@@ -49,14 +49,18 @@ def test_circuit_dtc_lets_stuck_rule_win(router, volts, dtc, winner, excluded, c
     assert excluded not in scored
 
 
-@pytest.mark.parametrize(("volts", "winner"), [(0.15, "SF-002"), (0.90, "SF-001")])
-def test_no_circuit_dtc_keeps_biased_rule(router, volts, winner) -> None:
-    assert _route(router, volts)[0] == winner
+@pytest.mark.parametrize(("volts", "biased"), [(0.15, "SF-002"), (0.90, "SF-001")])
+def test_voltage_alone_does_not_score_biased_rule(router, volts, biased) -> None:
+    """T-AUD-336: SF-001/SF-002 lost their single-reading o2_voltage rows, so a voltage alone scores neither."""
+    assert biased not in _route(router, volts)[1]
 
 
-def test_p0134_does_not_exclude_biased_rule(router) -> None:
-    """P0134 (no activity) is compatible with a lazy, biased sensor (CASE-010)."""
-    assert "SF-002" in _route(router, 0.15, ["P0134"])[1]
+def test_p0134_does_not_exclude_biased_rule() -> None:
+    """P0134 (no activity) is compatible with a lazy, biased sensor (CASE-010): no SF-001/SF-002 DTC row names it."""
+    rules = {r["rule_id"]: r for r in json.loads(_RULES.read_text(encoding="utf-8"))["rules"]}
+    for rule_id in ("SF-001", "SF-002"):
+        codes = {c for row in rules[rule_id]["dtc_evidence"] for c in row["dtc_codes"]}
+        assert "P0134" not in codes
 
 
 def test_empty_payload_fires_nothing(router) -> None:

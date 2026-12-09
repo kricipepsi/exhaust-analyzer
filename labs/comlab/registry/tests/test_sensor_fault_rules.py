@@ -131,16 +131,17 @@ def test_timing_retarded_suggestive_in_at_least_two_rules():
 
 
 def test_o2_voltage_evidence():
-    """SF-001, SF-002, SF-003, SF-007, SF-009 must use o2_voltage OBD evidence."""
+    """SF-003, SF-007, SF-009 use o2_voltage OBD evidence; SF-001/SF-002 must not (T-AUD-336: no single-reading bias gate)."""
     rs = _load_ruleset()
     rules_with_o2_voltage = set()
     for rule in rs.rules:
         for obd in rule.obd_evidence:
             if obd.pid == "o2_voltage":
                 rules_with_o2_voltage.add(rule.rule_id)
-    expected = {"SF-001", "SF-002", "SF-003", "SF-007", "SF-009"}
+    expected = {"SF-003", "SF-007", "SF-009"}
     missing = expected - rules_with_o2_voltage
     assert not missing, f"Rules missing o2_voltage OBD evidence: {missing}"
+    assert not rules_with_o2_voltage & {"SF-001", "SF-002"}
 
 
 def test_maf_evidence():

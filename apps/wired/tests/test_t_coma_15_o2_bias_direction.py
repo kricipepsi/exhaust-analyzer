@@ -36,8 +36,7 @@ def test_rule_delta_row_agrees_with_its_chemistry_state(rule_id, state, operator
     assert reads in rule.description
 
 
-@pytest.mark.parametrize(("rule_id", "pid", "operator"), [("SF-001", "o2_voltage", "gt"), ("SF-002", "o2_voltage", "lt")])
-def test_voltage_rows_unchanged(rule_id, pid, operator):
-    """PIN: SF-001 keeps o2_voltage > 0.6 (reads rich) and SF-002 keeps o2_voltage < 0.4 (reads lean) (T-AUD-61)."""
-    rows = [e for e in _rule(rule_id).obd_evidence if e.pid == pid]
-    assert [e.operator for e in rows] == [operator]
+@pytest.mark.parametrize("rule_id", ["SF-001", "SF-002"])
+def test_no_voltage_rows(rule_id):
+    """PIN: SF-001/SF-002 carry no o2_voltage row (T-AUD-336 dropped the T-AUD-61 > 0.6 / < 0.4 single-reading gates)."""
+    assert [e for e in _rule(rule_id).obd_evidence if e.pid == "o2_voltage"] == []

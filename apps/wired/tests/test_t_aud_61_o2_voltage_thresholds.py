@@ -19,11 +19,18 @@ def _rows(rule_id: str):
 
 @pytest.mark.parametrize(
     ("rule_id", "row"),
-    [("SF-001", ("gt", 0.6, "DEFINITIVE")), ("SF-002", ("lt", 0.4, "DEFINITIVE")), ("SF-003", ("gt", 0.85, "GATING"))],
+    [("SF-003", ("gt", 0.85, "GATING"))],
 )
 def test_o2_voltage_gate_follows_the_wiki_zone(rule_id, row):
-    """NEW: SF-001 > 0.6 V, SF-002 < 0.4 V, SF-003 stuck rich > 0.85 V."""
+    """NEW: SF-003 stuck rich > 0.85 V. SF-001 > 0.6 V and SF-002 < 0.4 V were dropped in T-AUD-336."""
     assert row in _rows(rule_id)
+
+
+@pytest.mark.parametrize("rule_id", ["SF-001", "SF-002"])
+def test_biased_rules_have_no_single_reading_gate(rule_id):
+    """T-AUD-336 (operator ruling on the T-AUD-335 DISPUTE): a biased sensor still switches, so one o2_voltage sample
+    is no bias evidence; SF-001/SF-002 rest on the lambda perception delta."""
+    assert _rows(rule_id) == []
 
 
 def test_stuck_rich_texts_say_085():

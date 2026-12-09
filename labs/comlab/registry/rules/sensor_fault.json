@@ -21,14 +21,6 @@
           "tier": "DEFINITIVE",
           "units": "lambda",
           "wiki_ref": "T-FX-6 \u00a7PerceptionContradictionResult"
-        },
-        {
-          "pid": "o2_voltage",
-          "operator": "gt",
-          "value": 0.6,
-          "tier": "DEFINITIVE",
-          "units": "V",
-          "wiki_ref": "OBD_VOCABULARY \u00a712.1"
         }
       ],
       "dtc_evidence": [
@@ -45,7 +37,6 @@
       "base_weight": 0.85,
       "competition_group": "sensor_fault",
       "perception_flag": "O2_SENSOR_BIASED_HIGH",
-      "precondition": "o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload",
       "passes_cases": [
         "CSV-025",
         "TC-046",
@@ -54,8 +45,7 @@
         "CASE-014"
       ],
       "source_wiki_refs": [
-        "GAS_VOCABULARY \u00a73",
-        "OBD_VOCABULARY \u00a712.1"
+        "GAS_VOCABULARY \u00a73"
       ]
     },
     {
@@ -77,14 +67,6 @@
           "tier": "DEFINITIVE",
           "units": "lambda",
           "wiki_ref": "T-FX-6 \u00a7PerceptionContradictionResult"
-        },
-        {
-          "pid": "o2_voltage",
-          "operator": "lt",
-          "value": 0.4,
-          "tier": "DEFINITIVE",
-          "units": "V",
-          "wiki_ref": "OBD_VOCABULARY \u00a712.1"
         }
       ],
       "dtc_evidence": [
@@ -101,15 +83,13 @@
       "base_weight": 0.85,
       "competition_group": "sensor_fault",
       "perception_flag": "O2_SENSOR_BIASED_LOW",
-      "precondition": "o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload",
       "passes_cases": [
         "YAML-TC46",
         "EXT-230",
         "EXP-N015"
       ],
       "source_wiki_refs": [
-        "GAS_VOCABULARY \u00a73",
-        "OBD_VOCABULARY \u00a712.1"
+        "GAS_VOCABULARY \u00a73"
       ]
     },
     {
