@@ -35,10 +35,10 @@ def test_ruleset_validates():
     assert rs.fault_family.value == "cam_timing"
 
 
-def test_exactly_ten_rules():
-    """8 curated rules plus CT-009 and CT-010 (T-COMA-27)."""
+def test_exactly_nine_rules():
+    """8 curated rules plus CT-009 and CT-010 (T-COMA-27), less CT-004 (retired, T-AUD-326)."""
     rs = _load_ruleset()
-    assert len(rs.rules) == 10, f"Expected 10 rules, got {len(rs.rules)}"
+    assert len(rs.rules) == 9, f"Expected 9 rules, got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -78,11 +78,11 @@ def test_ct003_ignition_misfire_gating():
             assert found, "CT-003: missing IGNITION_MISFIRE GATING chemistry"
 
 
-def test_ct002_ct004_vvt_failure_gating():
-    """CT-002 and CT-004 must use VVT_FAILURE chemistry as GATING."""
+def test_ct002_vvt_failure_gating():
+    """CT-002 must use VVT_FAILURE chemistry as GATING."""
     rs = _load_ruleset()
     for rule in rs.rules:
-        if rule.rule_id in ("CT-002", "CT-004"):
+        if rule.rule_id == "CT-002":
             found = any(
                 chem.state == ChemistryState.VVT_FAILURE
                 and chem.tier == EvidenceTier.GATING
@@ -142,22 +142,12 @@ def test_ct002_no_trim_evidence():
     assert ct002[0].obd_evidence == [], f"CT-002: OBD evidence is back: {ct002[0].obd_evidence}"
 
 
-def test_ct004_negative_trim_obd():
-    """CT-004 must use stft_b1 and ltft_b1 with negative thresholds as SUGGESTIVE
-    — advance/knock pattern pushes trims negative."""
+def test_ct004_retired():
+    """CT-004 (VVT stuck advanced) is retired: without its negative trim terms (operator decision 2026-12-09, S019;
+    RULINGS.csv CK0313/CK0314/CK0316/CK0317) no input tells advance from retard, and it duplicated CT-002 at a lower
+    weight (T-AUD-326)."""
     rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "CT-004":
-            stft_neg = any(
-                obd.pid == "stft_b1" and obd.operator == "le" and obd.value == -5.0
-                for obd in rule.obd_evidence
-            )
-            ltft_neg = any(
-                obd.pid == "ltft_b1" and obd.operator == "le" and obd.value == -5.0
-                for obd in rule.obd_evidence
-            )
-            assert stft_neg, "CT-004: missing stft_b1 <= -5.0 OBD evidence"
-            assert ltft_neg, "CT-004: missing ltft_b1 <= -5.0 OBD evidence"
+    assert "CT-004" not in {rule.rule_id for rule in rs.rules}
 
 
 def test_ct005_trim_near_zero_obd():
@@ -177,11 +167,11 @@ def test_ct005_trim_near_zero_obd():
 # ---------------------------------------------------------------------------
 
 
-def test_ct002_ct004_vvt_dtc_suggestive():
-    """CT-002 and CT-004 use P0011/P0012 DTC as SUGGESTIVE evidence."""
+def test_ct002_vvt_dtc_suggestive():
+    """CT-002 uses P0011/P0012 DTC as SUGGESTIVE evidence."""
     rs = _load_ruleset()
     for rule in rs.rules:
-        if rule.rule_id in ("CT-002", "CT-004"):
+        if rule.rule_id == "CT-002":
             found = any(
                 "P0011" in dtc.dtc_codes and dtc.tier == EvidenceTier.SUGGESTIVE
                 for dtc in rule.dtc_evidence

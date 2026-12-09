@@ -61,7 +61,8 @@
         "EXT-209",
         "CASE-018",
         "EXT-210",
-        "EXP-N007"
+        "EXP-N007",
+        "case_042"
       ],
       "source_wiki_refs": [
         "GAS_VOCABULARY \u00a73",
@@ -119,58 +120,6 @@
       "source_wiki_refs": [
         "GAS_VOCABULARY \u00a73",
         "DTC_VOCABULARY \u00a74"
-      ]
-    },
-    {
-      "rule_id": "CT-004",
-      "fault_family": "cam_timing",
-      "description": "VVT phaser stuck advanced with negative fuel trims: VVT phaser is over-advanced, causing knock and rich combustion. Produces VVT_FAILURE chemistry. Differentiated from CT-002 (retard pattern) by negative fuel trim evidence \u2014 the advance/knock pattern pushes trims negative as ECU pulls fuel. OBD: stft_b1 < -5.0 and ltft_b1 < -5.0 as SUGGESTIVE. Accompanied by P0011 or P0012. v1 ERR-CT-004 expanded with DTC and OBD evidence to replace the v1 GAS_ONLY at 0.55 confidence",
-      "chemistry_evidence": [
-        {
-          "state": "VVT_FAILURE",
-          "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
-      "obd_evidence": [
-        {
-          "pid": "stft_b1",
-          "operator": "le",
-          "value": -5.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a710.3"
-        },
-        {
-          "pid": "ltft_b1",
-          "operator": "le",
-          "value": -5.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a710.3"
-        }
-      ],
-      "dtc_evidence": [
-        {
-          "dtc_codes": [
-            "P0011",
-            "P0012"
-          ],
-          "strategy": "any_match",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "DTC_VOCABULARY \u00a74"
-        }
-      ],
-      "base_weight": 0.75,
-      "competition_group": "cam_timing",
-      "confidence_ceiling": 0.85,
-      "passes_cases": [
-        "case_042"
-      ],
-      "source_wiki_refs": [
-        "GAS_VOCABULARY \u00a73",
-        "DTC_VOCABULARY \u00a74",
-        "OBD_VOCABULARY \u00a710.3"
       ]
     },
     {
