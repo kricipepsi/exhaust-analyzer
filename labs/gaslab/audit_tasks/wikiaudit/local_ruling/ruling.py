@@ -4,6 +4,10 @@
                                    the IDs in sweep order (Cowork only)
   ruling.py build T-AUD-<n>        write RULING_T-AUD-<n>.csv (verdict columns empty) and EVIDENCE_T-AUD-<n>.md
   ruling.py check T-AUD-<n>        check a filled RULING file
+  ruling.py sourcemap              write source_map.csv: the documents the non-OPEN verdicts rest on, with new S ids
+                                   (title, publisher, kind left empty for a lane row; T-AUD-306)
+  ruling.py merge YYYY-MM-DD       append the non-OPEN verdicts to ../verdicts.csv, their documents to ../sources.csv
+                                   and ../sources/S###.md excerpts (Cowork only; refuses a repeat)
 
 A FOUND line of the sweep is Haiku's search log, not a verdict. The implementer rules each claim against the cited
 documents; Cowork merges the accepted files into verdicts.csv and sources.csv later. Tiers come from
@@ -195,10 +199,123 @@ def check(task: str) -> int:
     return 0
 
 
+MAP = HERE / 'source_map.csv'
+MAP_FIELDS = ['local_id', 'source_id', 'tier', 'nonpetrol', 'verdicts', 'path', 'title', 'publisher', 'kind']
+
+
+def ruled() -> list[dict]:
+    """Every row of every RULING file, slice order."""
+    out = []
+    for task in dict.fromkeys(r['slice'] for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8'))):
+        out += list(csv.DictReader((HERE / f'RULING_{task}.csv').open(encoding='utf-8')))
+    return out
+
+
+def next_sid(rows: list[dict]) -> int:
+    return max(int(r['source_id'][1:]) for r in rows) + 1
+
+
+def make_map() -> int:
+    """Write source_map.csv: one row per local document a non-OPEN verdict rests on; title, publisher, kind empty."""
+    if MAP.exists():
+        print('source_map.csv exists; not overwritten')
+        return 2
+    src = sources()
+    use = Counter(r['local_id'] for r in ruled() if r['verdict'] != 'OPEN')
+    n = next_sid(list(csv.DictReader((WIKIAUDIT / 'sources.csv').open(encoding='utf-8'))))
+    with MAP.open('w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, MAP_FIELDS)
+        w.writeheader()
+        for i, lid in enumerate(sorted(use)):
+            s = src[lid]
+            w.writerow({'local_id': lid, 'source_id': f'S{n + i:03d}', 'tier': s['tier'],
+                        'nonpetrol': 'yes' if s['nonpetrol'] else '', 'verdicts': use[lid], 'path': s['path'],
+                        'title': '', 'publisher': '', 'kind': ''})
+    print(f'wrote source_map.csv: {len(use)} documents, S{n:03d}-S{n + len(use) - 1:03d}')
+    return 0
+
+
+def locate(text: str, quote: str) -> str:
+    """'line N' or 'lines N-M' of the extracted text where the whitespace-collapsed quote sits."""
+    lines = text.splitlines()
+    for span in range(1, 6):
+        for i in range(len(lines) - span + 1):
+            if quote in ws(' '.join(lines[i:i + span])):
+                return f'line {i + 1}' if span == 1 else f'lines {i + 1}-{i + span}'
+    return ''
+
+
+def merge(today: str) -> int:
+    """Append the non-OPEN rulings to ../verdicts.csv and their documents to ../sources.csv + ../sources/S###.md."""
+    from check_verdicts import KINDS  # one home for the kind list
+    fails = [t for t in dict.fromkeys(r['slice'] for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8')))
+             if check(t) != 0]
+    if fails:
+        print('FAIL ruling files not clean: ' + ' '.join(fails))
+        return 1
+    smap = {r['local_id']: r for r in csv.DictReader(MAP.open(encoding='utf-8'))}
+    for lid, m in smap.items():
+        if not (ws(m['title']) and ws(m['publisher'])) or m['kind'] not in KINDS:
+            fails.append(f'{lid}: title, publisher or kind ({m["kind"]!r}) missing or not one of {sorted(KINDS)}')
+    rows = [r for r in ruled() if r['verdict'] != 'OPEN']
+    fails += [f'{r["claim_id"]}: local_id {r["local_id"]} not in source_map.csv' for r in rows if r['local_id'] not in smap]
+    have_v = {r['claim_id'] for r in csv.DictReader((WIKIAUDIT / 'verdicts.csv').open(encoding='utf-8'))}
+    have_s = {r['source_id'] for r in csv.DictReader((WIKIAUDIT / 'sources.csv').open(encoding='utf-8'))}
+    fails += [f'{r["claim_id"]}: already in verdicts.csv' for r in rows if r['claim_id'] in have_v]
+    fails += [f'{m["source_id"]}: already in sources.csv' for m in smap.values() if m['source_id'] in have_s]
+    src = sources()
+    excerpts: dict[str, list[tuple[str, str]]] = {}
+    for r in rows:
+        lid, q = r['local_id'], ws(r['quote'])
+        if lid not in smap:
+            continue
+        where = locate(doc_text(src[lid]['path'], src[lid]['sha8']), q)
+        if not where:
+            fails.append(f'{r["claim_id"]}: quote not located in {lid}')
+        elif (where, q) not in excerpts.setdefault(lid, []):
+            excerpts[lid].append((where, q))
+    for line in fails:
+        print('FAIL', line)
+    if fails:
+        return 1
+    for lid, quotes in excerpts.items():
+        m = smap[lid]
+        body = [f'# {m["source_id"]} excerpt: {m["title"]}', '',
+                f'Source: local copy, local literature register {lid} (no URL; operator 2026-12-09: local literature '
+                f'first). Local tier {m["tier"]}' + (' NON-PETROL' if m['nonpetrol'] else '') + '.', '',
+                'Excerpt only: the lines that verdicts.csv quotes (whitespace collapsed), merged by ruling.py merge on '
+                f'{today}. The full text is not redistributed here (copyright). Line numbers refer to the local file, '
+                'or for a PDF to its extracted text.', '']
+        body += [f'{w}: {q}' for w, q in sorted(quotes, key=lambda x: int(re.search(r'\d+', x[0]).group()))]
+        (WIKIAUDIT / 'sources' / f'{m["source_id"]}.md').write_text('\n'.join(body) + '\n', encoding='utf-8',
+                                                                   newline='\n')
+    with (WIKIAUDIT / 'sources.csv').open('a', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        for lid in sorted(excerpts):
+            m = smap[lid]
+            w.writerow([m['source_id'], f'local:{lid}', m['title'], m['publisher'], m['kind'],
+                        f'sources/{m["source_id"]}.md', today])
+    with (WIKIAUDIT / 'verdicts.csv').open('a', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        for r in rows:
+            m = smap[r['local_id']]
+            tag = f'[local {r["local_id"]} tier {m["tier"]}' + (' NON-PETROL' if m['nonpetrol'] else '') + ']'
+            w.writerow([r['claim_id'], r['verdict'], m['source_id'], ws(r['quote']), r['source_value'],
+                        f'{tag} {r["note"]}'])
+    c = Counter(r['verdict'] for r in rows)
+    print(f'merged {len(rows)} verdicts (' + ' '.join(f'{k}={c[k]}' for k in sorted(c)) + f'), {len(excerpts)} sources')
+    return 0
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) >= 2 and a[0] == 'slices':
         sys.exit(make_slices(a[1:]))
+    if a == ['sourcemap']:
+        sys.exit(make_map())
+    if len(a) == 2 and a[0] == 'merge' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a[1]):
+        sys.path.insert(0, str(WIKIAUDIT))
+        sys.exit(merge(a[1]))
     known = {r['slice'] for r in csv.DictReader((HERE / 'slices.csv').open(encoding='utf-8'))} \
         if (HERE / 'slices.csv').exists() else set()
     if len(a) == 2 and a[0] in ('build', 'check') and a[1] in known:
