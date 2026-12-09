@@ -16,20 +16,12 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-289` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | sourcetiers 289 |
-| `T-AUD-290` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | sourcetiers 290 |
 | `T-AUD-291` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | sourcetiers 291 |
 | `T-AUD-292` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | sourcetiers 292 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
-
-**`T-AUD-289` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-289.csv` gives each of the 27 documents of slice T-AUD-289 a source tier (A, B, C, D or X), a reason and one verbatim evidence line from the
-  `repo\apps\wired\audit_tasks/T-AUD-289_sourcetiers_289(2).md`
-
-**`T-AUD-290` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-290.csv` gives each of the 27 documents of slice T-AUD-290 a source tier (A, B, C, D or X), a reason and one verbatim evidence line from the
-  `repo\apps\wired\audit_tasks/T-AUD-290_sourcetiers_290(2).md`
 
 **`T-AUD-291` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/source_tiers/TIERS_T-AUD-291.csv` gives each of the 27 documents of slice T-AUD-291 a source tier (A, B, C, D or X), a reason and one verbatim evidence line from the
   `repo\apps\wired\audit_tasks/T-AUD-291_sourcetiers_291(2).md`
@@ -39,4 +31,4 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **2/5** — 4: T-AUD-289, T-AUD-290, T-AUD-291, T-AUD-292
+- **2/5** — 2: T-AUD-291, T-AUD-292

@@ -58,6 +58,9 @@ printing P1.
   - `X`: AI-made or the project's own. Signs: image placeholders such as `![][image6]`, a "Works cited" list, a
     deep-research report layout, generic headings with no author, publisher or date; or text that names this project
     (4DLab, GASLab, COMLab, OBDLab, DTCLab, perception, fault_atlas).
+  - A plain list or table copied from a web page or PDF (for example the DTC code lists under `library/dtc/`, often
+    with OCR artefacts such as `V olume`) is `D` unless it shows an X sign itself; its title line alone is not a
+    "generic heading".
   When two tiers fit, take the lower one (A highest, X lowest). The `origin` column of
   `C:/4DApp/external_research/local_lit/LOCAL_SOURCES.csv` is a lead, not proof: a URL in the text does not make it C
   when the text itself is AI-made.
