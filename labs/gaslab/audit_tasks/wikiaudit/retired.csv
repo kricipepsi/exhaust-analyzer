@@ -38,3 +38,6 @@ CK0317,T-AUD-326,"cam_timing.json CT-004 retired with its trim terms (operator d
 CK0260,T-AUD-327,"integration_shim C4 downstream O2 > 0.7 V bias gate deleted (operator decision 2026-12-09: no fixed downstream gate; propane response decides); verdict kept as history"
 CK0262,T-AUD-327,"integration_shim C4 downstream O2 <= 0.4 V lean gate deleted (operator decision 2026-12-09: no fixed downstream gate; propane response decides); verdict kept as history"
 CK0657,T-AUD-327,"sensor_fault.json SF-006 o2_downstream >= 0.6 V term deleted (operator decision 2026-12-09: no fixed downstream high gate, S037/S024); verdict kept as history"
+CK0339,T-AUD-337,"cam_timing.json CT-008 co2 upper edge / o2 band deleted (operator decision 2026-12-09: co2 < 12 %, no O2 band, S032); verdict kept as history"
+CK0340,T-AUD-337,"cam_timing.json CT-008 co2 upper edge / o2 band deleted (operator decision 2026-12-09: co2 < 12 %, no O2 band, S032); verdict kept as history"
+CK0341,T-AUD-337,"cam_timing.json CT-008 co2 upper edge / o2 band deleted (operator decision 2026-12-09: co2 < 12 %, no O2 band, S032); verdict kept as history"
