@@ -441,7 +441,7 @@ def test_no_idle_nox_floor_and_ct003_stft_edge():
     rs = _load_ruleset()
     by_id = {rule.rule_id: rule for rule in rs.rules}
     assert {"CT-002", "CT-003", "CT-007", "CT-008"} <= set(by_id)
-    for rid in ("CT-003", "CT-007", "CT-008"):
-        assert "nox" not in {o.pid for o in by_id[rid].obd_evidence}, rid
+    for rid, rule in by_id.items():
+        assert "nox" not in {o.pid for o in rule.obd_evidence}, rid
     assert [(o.operator, o.value) for o in by_id["CT-003"].obd_evidence if o.pid == "stft_b1"] == [("ge", 10.0)]
     assert "<80 ppm" not in by_id["CT-002"].description
