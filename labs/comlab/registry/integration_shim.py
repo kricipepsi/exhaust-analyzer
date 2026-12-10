@@ -402,6 +402,17 @@ def _ff_cold(ff: dict[str, Any]) -> bool:
         return False
 
 
+def _perception_guarded(pr: Any) -> bool:
+    """T-AUD-397: True when the perception detector suppressed its comparison.
+
+    The detector's reason: "deeply abnormal gas chemistry invalidates the sensor-bias comparison",
+    so a guarded delta is absent evidence, not a score.
+    """
+    if isinstance(pr, dict):
+        return bool(pr.get("guard_suppressed", False))
+    return bool(getattr(pr, "guard_suppressed", False))
+
+
 _OPEN_LOOP_STATUSES = frozenset({"OL", "OL_DRIVE", "OL_FAULT"})  # wiki: DTC_VOCABULARY §8 FuelSystemStatus
 
 
@@ -438,6 +449,8 @@ def _resolve_single_source(payload: dict[str, Any], source: str, field: str) -> 
     elif source == "perception":
         pr = payload.get("perception_result")
         if pr is None:
+            return None
+        if _perception_guarded(pr):
             return None
         if hasattr(pr, field):
             val = getattr(pr, field)
