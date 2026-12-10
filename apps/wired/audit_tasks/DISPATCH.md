@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-394` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | maf per litre gates |
+| `T-AUD-429` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | vinlab cylinder tecdoc fixes |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-394` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — LC-003 and SF-004 judge the MAF reading as g/s per litre of displacement at warm idle only: LC-003 (under-read) when `maf_per_litre < 0.30`, SF-004 (over-report) when `maf_per_litre > 3.5`.
-  `repo\apps\wired\audit_tasks/T-AUD-394_maf_per_litre_gates(3).md`
+**`T-AUD-429` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/vinlab/vinlab/overlay/cylinder_heuristic.py` gives the TecDoc 1Q2019 cylinder count and layout for the engine codes and displacement bands that T-AUD-415 measured wrong.
+  `repo\apps\wired\audit_tasks/T-AUD-429_vinlab_cylinder_tecdoc_fixes(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-394
+- **2/5** — 1: T-AUD-429
