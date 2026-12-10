@@ -249,7 +249,7 @@ This file records the standing architectural decisions that shape GASLab. Record
 
 **Context.** `GasLabDnaView.confidence` (`HIGH` / `PARTIAL` / `NONE`) describes how trustworthy the DNA projection is. ADR-0005 rules out using it to weaken fault gates. The question remains whether it should be consumed anywhere in GASLab at all.
 
-**Decision.** `confidence` is **carried in the DNA view** (it is not a `GasLabPayload` field, so it is not forwarded to COMLab, T-AUD-16) and has exactly one functional use on the `process()` path: `_rich_co_ceiling` uses the per-vehicle `co_high_idle` as the rich-CO ceiling for the `CAM_TIMING_RETARDED_MAP` branch **only when `confidence == "HIGH"`**; otherwise the Euro-scaled default applies. There is no other branching on `confidence` in the canonical pipeline; off it, `ranking.py` reads it for its ceiling tier.
+**Decision.** `confidence` is **carried in the DNA view** (it is not a `GasLabPayload` field, so it is not forwarded to COMLab, T-AUD-16) and has exactly one functional use on the `process()` path: `_coc_adjust_normal_bounds` applies the per-vehicle `co_low_idle` and `target_lambda_v112` bounds **only when `confidence == "HIGH"`**; otherwise the §10 defaults apply. `co_high_idle` sets no bound: the `CAM_TIMING_RETARDED_MAP` rich-CO floor is the fixed 1.5 % (T-GASA-57). There is no other branching on `confidence` in the canonical pipeline; off it, `ranking.py` reads it for its ceiling tier.
 
 **Consequences.**
 - Positive: a per-vehicle CoC limit is trusted only when the lookup is high-confidence; otherwise a safe class default is used.
@@ -258,7 +258,7 @@ This file records the standing architectural decisions that shape GASLab. Record
 - Neutral: COMLab may use `confidence` for its own purposes independently.
 
 **Alternatives considered.**
-1. *Ignore `confidence` entirely in GASLab.* Rejected — then `co_high_idle` would be trusted blindly even on a low-confidence lookup.
+1. *Ignore `confidence` entirely in GASLab.* Rejected — then the per-vehicle CoC bounds (`co_low_idle`, `target_lambda_v112`) would be trusted blindly even on a low-confidence lookup.
 2. *Use `confidence` to weight all per-vehicle overrides.* Rejected — broadens into the heuristic ADR-0005 declines; one explicit gate is enough.
 
 **Amendment (2026-11-13, T-GASA-6, F-C2-8).** GAS_VOCABULARY §11 and GASWIKI-02 §2.8 say *all* per-vehicle CoC
@@ -267,7 +267,7 @@ NORMAL_OPERATION overrides in `rule_engine._coc_adjust_normal_bounds` (`co_low_i
 before applied at any confidence. This is not alternative 2: it is the one explicit gate, applied to every CoC field,
 with no weighting and no effect on fault gates (ADR-0005 stands). Domain truth is the wiki (FIX_PLAN ruling 1).
 
-**References.** `LLD_GASLab §7, §9`; `DLD_GASLab §5`; `resolution._rich_co_ceiling`; `rule_engine._coc_adjust_normal_bounds`.
+**References.** `LLD_GASLab §7, §9`; `DLD_GASLab §5`; `resolution._CAM_MAP_CO_FLOOR_2500` (fixed, T-GASA-57); `rule_engine._coc_adjust_normal_bounds`.
 
 ---
 

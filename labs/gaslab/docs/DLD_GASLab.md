@@ -187,8 +187,8 @@ sample_validity(reading) → SampleValidity:
 | `egr_equipped` | `bool` | | EGR-gated suppression |
 | `target_lambda_v112` | `Optional[float]` | `[0.5, 2.5]` | certified CoC λ centre; `_coc_adjust_normal_bounds` NORMAL λ window `[v112±0.005]` |
 | `co_low_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC idle CO ceiling; NORMAL CO max |
-| `co_high_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC 2500 RPM CO ceiling; CAM_MAP rich-CO ceiling **when `confidence == HIGH`** |
-| `confidence` | `str` | default `"NONE"` | not a payload field; on the `process()` path gates only the CoC overrides (`co_high_idle`, `co_low_idle`, `target_lambda_v112`; T-GASA-6); off that path `ranking.py` reads it for the ceiling tier (T-AUD-16) |
+| `co_high_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC 2500 RPM CO ceiling; read by no rule (the CAM_MAP rich-CO floor is the fixed 1.5 %, T-GASA-57) |
+| `confidence` | `str` | default `"NONE"` | not a payload field; on the `process()` path gates only the CoC overrides (`co_low_idle`, `target_lambda_v112`; T-GASA-6); off that path `ranking.py` reads it for the ceiling tier (T-AUD-16) |
 
 > Changes from v1: `target_lambda_low` + `target_lambda_high` collapsed to the single `target_lambda_v112`; `co_high_idle` added; `secondary_air_equipped` removed (no consumer).
 
@@ -237,7 +237,7 @@ Public: `find_overlaps(ontology)`, `apply_differentiators(...)`, `is_resolved(ca
 
 `apply_differentiators(candidates, reading, dna, ontology, engine_state=None, reading_high=None, fuel_trim=None)` applies, in order: `dna_gate` strict filter → `differentiator_edges` (`dna` equality / `rpm_differential` engine_state / `physical_check` informational) → RPM-differential family separation (lean normalisation, cam persist/normalise, lean-vs-cam-MAF exclusion, low-HC misfire pruning, ignition-over-advance promotion, mechanical-wear leaf routing, catalyst dual-idle) → `_append_rpm_routes`.
 
-Euro/CoC helpers: `EuroThresholds` NamedTuple, `_euro_thresholds(dna)`, `_rich_co_ceiling(dna)` (`co_high_idle` override gated by `confidence == "HIGH"`). Family sets: `_CAM_TIMING_SIGNATURES`, `_MISFIRE_FAMILY_SIGNATURES`. `HC_IGNITION_MISFIRE_FLOOR = 1000`.
+Euro/CoC helpers: `EuroThresholds` NamedTuple, `_euro_thresholds(dna)`, `_CAM_MAP_CO_FLOOR_2500 = 1.5` (fixed; no `co_high_idle` override, T-GASA-57). Family sets: `_CAM_TIMING_SIGNATURES`, `_MISFIRE_FAMILY_SIGNATURES`. `HC_IGNITION_MISFIRE_FLOOR = 1000`.
 
 ---
 

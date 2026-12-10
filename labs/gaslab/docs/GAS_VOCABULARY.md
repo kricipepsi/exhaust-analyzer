@@ -484,7 +484,7 @@ oxygen_usage:
 
 ## 11. DNA-derived per-vehicle bound overrides
 
-When the OEM lookup populated CoC empirical targets, the per-vehicle λ window (`target_lambda_v112`) and idle CO ceiling (`co_low_idle`) override the defaults in §10 at any confidence; `co_high_idle` replaces no default (T-GASA-57). Source: wiki §4.7 + §10.
+When the OEM lookup populated CoC empirical targets, the per-vehicle λ window (`target_lambda_v112`) and idle CO ceiling (`co_low_idle`) override the defaults in §10 only when `GasLabDnaView.confidence = HIGH` (`rule_engine._coc_adjust_normal_bounds`; T-GASA-6); `co_high_idle` replaces no default (T-GASA-57). Source: wiki §4.7 + §10.
 
 | DNA field | Replaces in defaults | Notes |
 |---|---|---|
@@ -576,7 +576,7 @@ Range bounds match the analyser measurement envelope from §2. The Pydantic vali
 4. **Output never exceeds Pydantic bounds.** The values in `GasLabPayload` are pre-validated against §12.1 ranges before emission. If the rule engine would produce out-of-bound values, that is a code bug.
 5. **DNA gates are honoured.** A `ChemicalSignature` value with a DNA gate in §3.1 cannot be emitted unless the gate evaluates to `true` against the current `GasLabDnaView`.
 6. **No COMLab imports.** GASLab declares its own enums (this file is the spec). COMLab independently mirrors them in `comlab/schemas/vocabulary.py`. Two independent declarations of the same StrEnum are intentional — JSON values are the cross-lab contract, not Python classes.
-7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read only by the ranking ceiling clamp (`ranking.py`); the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied.
+7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read by the ranking ceiling clamp (`ranking.py`) and by the CoC bound gate (`rule_engine._coc_adjust_normal_bounds`, §11: overrides apply only at `HIGH`); the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied.
 
 ---
 
