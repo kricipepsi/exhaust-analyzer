@@ -400,11 +400,11 @@ W0399,C0370,wiki/05_fault_atlas_part_a.md,8,,,,,NON_DOMAIN,,
 W0400,C0372,wiki/05_fault_atlas_part_a.md,10,,,,,NON_DOMAIN,,
 W0401,C0373,wiki/05_fault_atlas_part_a.md,21,,,,,NON_DOMAIN,,
 W0402,C0377,wiki/05_fault_atlas_part_a.md,39,HC ideal idle,0–35,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,,
-W0403,C0377,wiki/05_fault_atlas_part_a.md,39,CO tailpipe normal,0.1–0.3,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0185,"RESOLVED T-GASA-18 (was 0.1–0.45; legal idle limit 0.3, T-GASA-17 W0185/W1303); as W0185: 0.45 % is above the 0.3 % idle CO limit (W0127) and the post-cat rule CO < 0.3 % (W0192)"
+W0403,C0377,wiki/05_fault_atlas_part_a.md,39,CO tailpipe normal,0–0.3,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0185,"RESOLVED T-GASA-18 (was 0.1–0.45; legal idle limit 0.3, T-GASA-17 W0185/W1303); as W0185: 0.45 % is above the 0.3 % idle CO limit (W0127) and the post-cat rule CO < 0.3 % (W0192)"
 W0404,C0377,wiki/05_fault_atlas_part_a.md,39,CO2 tailpipe target,14.5–16,% vol,"idle, warm, working cat",TYPICAL_RANGE,,as W0197: 16 % is above the ~15.5 % CO2 ceiling (W0194)
-W0405,C0377,wiki/05_fault_atlas_part_a.md,39,O2 ideal idle,0–0.35,% vol,NORMAL_OPERATION gas vector,TYPICAL_RANGE,,
+W0405,C0377,wiki/05_fault_atlas_part_a.md,39,O2 ideal idle,0–0.5,% vol,NORMAL_OPERATION gas vector,TYPICAL_RANGE,,
 W0406,C0377,wiki/05_fault_atlas_part_a.md,39,NOx ideal idle,≤ 50,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,,
-W0407,C0377,wiki/05_fault_atlas_part_a.md,39,lambda ideal idle,0.995–1.005,-,NORMAL_OPERATION gas vector,TYPICAL_RANGE,,
+W0407,C0377,wiki/05_fault_atlas_part_a.md,39,lambda ideal idle,0.97–1.03,-,NORMAL_OPERATION gas vector,TYPICAL_RANGE,,
 W0408,C0378,wiki/05_fault_atlas_part_a.md,44,CO,> 1.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0409,C0378,wiki/05_fault_atlas_part_a.md,44,CO2,< 13,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0410,C0378,wiki/05_fault_atlas_part_a.md,44,O2,< 0.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,
@@ -520,11 +520,11 @@ W0519,C0424,wiki/05_fault_atlas_part_a.md,148,,,,,NON_DOMAIN,,
 W0520,C0425,wiki/05_fault_atlas_part_a.md,149,,,,,NON_DOMAIN,,
 W0521,C0426,wiki/05_fault_atlas_part_a.md,150,,,,,NON_DOMAIN,,
 W0522,C0429,wiki/05_fault_atlas_part_a.md,158,HC ideal idle,0–35,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0402,
-W0523,C0429,wiki/05_fault_atlas_part_a.md,158,CO tailpipe normal,0.1–0.3,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0185,"RESOLVED T-GASA-18 (was 0.1–0.45; legal idle limit 0.3, T-GASA-17 W0185/W1303); as W0185: 0.45 % is above the 0.3 % idle CO limit (W0127) and the post-cat rule CO < 0.3 % (W0192)"
+W0523,C0429,wiki/05_fault_atlas_part_a.md,158,CO tailpipe normal,0–0.3,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0185,"RESOLVED T-GASA-18 (was 0.1–0.45; legal idle limit 0.3, T-GASA-17 W0185/W1303); as W0185: 0.45 % is above the 0.3 % idle CO limit (W0127) and the post-cat rule CO < 0.3 % (W0192)"
 W0524,C0429,wiki/05_fault_atlas_part_a.md,158,CO2 tailpipe target,14.5–16,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0404,as W0197: 16 % is above the ~15.5 % CO2 ceiling (W0194)
-W0525,C0429,wiki/05_fault_atlas_part_a.md,158,O2 ideal idle,0–0.35,% vol,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0405,
+W0525,C0429,wiki/05_fault_atlas_part_a.md,158,O2 ideal idle,0–0.5,% vol,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0405,
 W0526,C0429,wiki/05_fault_atlas_part_a.md,158,NOx ideal idle,≤ 50,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0406,
-W0527,C0429,wiki/05_fault_atlas_part_a.md,158,lambda ideal idle,0.995–1.005,-,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0407,
+W0527,C0429,wiki/05_fault_atlas_part_a.md,158,lambda ideal idle,0.97–1.03,-,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0407,
 W0528,C0430,wiki/05_fault_atlas_part_a.md,159,CO,> 1.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0408,
 W0529,C0430,wiki/05_fault_atlas_part_a.md,159,O2,< 0.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0410,
 W0530,C0430,wiki/05_fault_atlas_part_a.md,159,lambda,< 0.95,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0411,
