@@ -1,6 +1,6 @@
 """Ruling stage of the local-literature sweep (T-AUD-296; C:/4DApp/external_research/local_lit/SWEEP_PLAN.md "Ruling stage").
 
-  ruling.py [--profile papers] <command> ...  `papers` reads the paper sweep (P#### ids, tier B, slices_papers.csv;
+  ruling.py [--profile papers|delta] <command> ...  `papers` reads the paper sweep (P#### ids, tier B, slices_papers.csv;
                                    T-AUD-333); the default reads the local-literature sweep.
   ruling.py slices T-AUD-<a> ...   write slices.csv: the FOUND claims whose best cited tier is A-D, split evenly over
                                    the IDs in sweep order (Cowork only)
@@ -50,6 +50,13 @@ def use_papers() -> None:
     UNIT_GLOB, SLICES, PAPERS = '*_p*.md', HERE / 'slices_papers.csv', True
     EVLINE = re.compile(r'^- (P\d{4}) \|.*$', re.M)
     MAP = HERE / 'source_map_papers.csv'  # T-AUD-349: the local map is merged; papers get their own
+
+
+def use_delta() -> None:
+    """Switch to the delta sweep (T-AUD-382/385): units *_d*.md, L#### ids, slices_delta.csv; local map and tiers."""
+    global SWEEP, UNIT_GLOB, SLICES
+    SWEEP = Path('C:/4DApp/recheck/scratch/locallit/sweep/delta-sweep-20261210')
+    UNIT_GLOB, SLICES = '*_d*.md', HERE / 'slices_delta.csv'
 
 
 def ws(s: str) -> str:
@@ -381,6 +388,9 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:2] == ['--profile', 'papers']:
         use_papers()
+        a = a[2:]
+    elif a[:2] == ['--profile', 'delta']:
+        use_delta()
         a = a[2:]
     if len(a) >= 2 and a[0] == 'slices':
         sys.exit(make_slices(a[1:]))
