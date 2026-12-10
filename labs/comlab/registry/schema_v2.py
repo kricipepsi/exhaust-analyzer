@@ -247,7 +247,11 @@ class Rule(BaseModel):
 
     passes_cases: list[str] = Field(min_length=1, description="Curated case IDs this rule must PASS")
     perception_flag: str | None = Field(
-        default=None, description="Truth-vs-perception hint, e.g. 'perception_only'"
+        default=None,
+        description=(
+            "Documentation-only truth-vs-perception label, e.g. 'O2_SENSOR_BIASED_LOW'. No scoring or routing code "
+            "reads it (T-AUD-405, survey T-AUD-398 Q4); evidence rows decide the score"
+        ),
     )
     precondition: str | None = Field(
         default=None, description="Free-text precondition, e.g. 'vvt_equipped: true'"
