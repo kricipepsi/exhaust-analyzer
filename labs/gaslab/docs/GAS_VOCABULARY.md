@@ -484,13 +484,13 @@ oxygen_usage:
 
 ## 11. DNA-derived per-vehicle bound overrides
 
-When the OEM lookup populated CoC empirical targets, the per-vehicle λ window (`target_lambda_v112`) and idle CO ceiling (`co_low_idle`) override the defaults in §10 at any confidence; only the 2500 RPM `co_high_idle` ceiling needs `GasLabDnaView.confidence = HIGH` (T-AUD-16). Source: wiki §4.7 + §10.
+When the OEM lookup populated CoC empirical targets, the per-vehicle λ window (`target_lambda_v112`) and idle CO ceiling (`co_low_idle`) override the defaults in §10 at any confidence; `co_high_idle` replaces no default (T-GASA-57). Source: wiki §4.7 + §10.
 
 | DNA field | Replaces in defaults | Notes |
 |---|---|---|
 | `target_lambda_v112` | `peak_efficiency` λ centre | Center the ± 0.005 window on this value |
 | `co_low_idle` | `normal_with_cat.max` (CO) | Per-vehicle CoC limit |
-| `co_high_idle` | `mild_rich.max` at 2500 RPM | Per-vehicle 2-speed-idle limit |
+| `co_high_idle` | — | Per-vehicle 2-speed-idle legal limit: a healthy ceiling, never the CAM_MAP rich-CO floor (T-GASA-57) |
 | `co_type_approval` | `clear_rich.min` | Type-approval ceiling |
 | `hc_type_approval` | `real_combustion_fault.min` | Type-approval HC ceiling |
 | `nox_type_approval` | `high_combustion_temp.min` | Type-approval NOₓ ceiling |
@@ -576,7 +576,7 @@ Range bounds match the analyser measurement envelope from §2. The Pydantic vali
 4. **Output never exceeds Pydantic bounds.** The values in `GasLabPayload` are pre-validated against §12.1 ranges before emission. If the rule engine would produce out-of-bound values, that is a code bug.
 5. **DNA gates are honoured.** A `ChemicalSignature` value with a DNA gate in §3.1 cannot be emitted unless the gate evaluates to `true` against the current `GasLabDnaView`.
 6. **No COMLab imports.** GASLab declares its own enums (this file is the spec). COMLab independently mirrors them in `comlab/schemas/vocabulary.py`. Two independent declarations of the same StrEnum are intentional — JSON values are the cross-lab contract, not Python classes.
-7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read only for the `co_high_idle` override; the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied.
+7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read only by the ranking ceiling clamp (`ranking.py`); the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied.
 
 ---
 

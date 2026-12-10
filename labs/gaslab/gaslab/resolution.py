@@ -97,21 +97,6 @@ _CAM_MAP_CO_FLOOR_2500 = 1.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MA
 _CAM_MAP_HC_MAX_2500 = 600  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500) HC 200-600 ppm
 
 
-def _rich_co_ceiling(dna: GasLabDnaView) -> float:
-    """Rich-CO ceiling (``mild_rich.max``) at 2500 RPM for the CAM_MAP branch.
-
-    The per-vehicle ``co_high_idle`` from the vehicle's CoC overrides the 1.5 %
-    default, but only when the DNA lookup is HIGH-confidence and the field is
-    populated.  The default is the signature floor, not a legal limit (T-GASA-19).
-
-    Source: ``GAS_VOCABULARY §11`` (per-vehicle override gate, confidence=HIGH) +
-    ``GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP`` (2500 rpm CO 1.5-4.5 %).
-    """
-    if dna.confidence == "HIGH" and dna.co_high_idle is not None:  # vocab: GAS_VOCABULARY §11
-        return dna.co_high_idle
-    return _CAM_MAP_CO_FLOOR_2500
-
-
 def _prune_low_hc_misfires_when_timing_confirmed(
     survivors: list[str],
     reading: GasReading,
@@ -400,11 +385,9 @@ def apply_differentiators(
             # Rich at idle (Speed-Density over-fuel), partially normalising
             # toward 2500 as vacuum recovers (λ rises toward 1.0, CO falls); a
             # sensor/fuelling rich-bias stays flat and is rejected.
-            # Rich-CO lower bound = Euro-scaled ceiling; per-vehicle
-            # co_high_idle overrides that default when confidence is HIGH
-            # (GAS_VOCABULARY §11, GASWIKI-02 §2.8).
+            # Rich-CO lower bound = the signature floor (W0704); never a CoC legal limit (T-GASA-57).
             # Source: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP.
-            co_ceiling = _rich_co_ceiling(dna)  # vocab: GAS_VOCABULARY §11/§10.2
+            co_ceiling = _CAM_MAP_CO_FLOOR_2500  # T-GASA-57: signature floor; a legal limit never moves it
             if not (
                 0.75 <= lchem_idle <= 0.88  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
                 and reading.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)

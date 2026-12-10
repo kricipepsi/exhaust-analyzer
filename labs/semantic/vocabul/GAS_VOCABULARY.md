@@ -428,7 +428,7 @@ When `GasLabDnaView.confidence = HIGH` and the OEM lookup populated CoC empirica
 |---|---|---|
 | `target_lambda_v112` | `peak_efficiency` λ centre | Center the ± 0.005 window on this value |
 | `co_low_idle` | `normal_with_cat.max` (CO) | Per-vehicle CoC limit |
-| `co_high_idle` | `mild_rich.max` at 2500 RPM | Per-vehicle 2-speed-idle limit |
+| `co_high_idle` | — | Per-vehicle 2-speed-idle legal limit: a healthy ceiling, never the CAM_MAP rich-CO floor (T-GASA-57) |
 | `co_type_approval` | `clear_rich.min` | Type-approval ceiling |
 | `hc_type_approval` | `real_combustion_fault.min` | Type-approval HC ceiling |
 | `nox_type_approval` | `high_combustion_temp.min` | Type-approval NOₓ ceiling |

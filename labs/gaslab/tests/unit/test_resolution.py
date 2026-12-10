@@ -465,10 +465,10 @@ def test_rpm_differential_passes_when_state_matches() -> None:
 
 
 # ---------------------------------------------------------------------------
-# CHI-1 — co_high_idle overrides the rich-CO ceiling (mild_rich.max) in the
-# CAM_TIMING_RETARDED_MAP rich branch, gated on HIGH confidence.
-# Wiki: GAS_VOCABULARY §11 (per-vehicle override gate, confidence=HIGH) +
-#       §10.2 (mild_rich.max default = 1.5 %CO at 2500 RPM).
+# CHI-1 — co_high_idle never moves the rich-CO lower bound of the
+# CAM_TIMING_RETARDED_MAP rich branch, at any confidence (T-GASA-57).  The
+# bound is always the signature floor _CAM_MAP_CO_FLOOR_2500 = 1.5 %CO at
+# 2500 RPM (W0704; GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP CO 1.5-4.5 %).
 # ---------------------------------------------------------------------------
 
 
@@ -498,34 +498,35 @@ def _cam_map_high(co: float) -> GasReading:
     return _reading(hc=200, co=co, co2=12.0, o2=0.2, nox=200)
 
 
-def test_co_high_idle_overrides_literal_when_high_conf(ontology: dict) -> None:
-    """With confidence=HIGH and co_high_idle populated, the per-vehicle ceiling
-    replaces the literal 1.5 (mild_rich.max) rich-CO lower bound for
-    CAM_TIMING_RETARDED_MAP.
+def test_co_high_idle_does_not_move_cam_map_floor(ontology: dict) -> None:
+    """A HIGH-confidence co_high_idle (a CoC 2-speed-idle legal limit, a healthy
+    ceiling) does not replace the CAM_TIMING_RETARDED_MAP rich-CO floor.  The
+    floor stays the 1.5 %CO signature floor (W0704) in both directions
+    (T-GASA-57).
 
-    Per-vehicle ceiling = 2.0 %CO.  reading_high.co just under it (1.8) drops
-    CAM_TIMING_RETARDED_MAP — even though 1.8 ≥ the default 1.5 and would pass
-    under the literal.  Just over (2.2) keeps it.  This proves the per-vehicle
-    value, not the literal, is the active bound.  Wiki: GAS_VOCABULARY §11/§10.2.
+    co_high_idle=2.0: reading_high.co 1.8 >= 1.5 keeps CAM_TIMING_RETARDED_MAP
+    (an override to 2.0 would drop it).  co_high_idle=0.3: reading_high.co 1.0
+    < 1.5 drops it (an override to 0.3 would keep it).
+    Wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500) CO 1.5-4.5 %.
     """
-    dna = _dna(confidence="HIGH", co_high_idle=2.0)
-
-    # Just under the per-vehicle ceiling → rejected (would have passed under 1.5).
-    result_under = apply_differentiators(
-        ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(), dna, ontology,
+    # Legal limit above the floor -> floor still 1.5, co=1.8 survives.
+    result_above = apply_differentiators(
+        ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(),
+        _dna(confidence="HIGH", co_high_idle=2.0), ontology,
         reading_high=_cam_map_high(co=1.8),
     )
-    assert result_under == [], (
-        f"co=1.8 < per-vehicle ceiling 2.0 → CAM_MAP should drop, got {result_under}"
+    assert result_above == ["CAM_TIMING_RETARDED_MAP"], (
+        f"co=1.8 >= floor 1.5, co_high_idle=2.0 ignored → CAM_MAP should survive, got {result_above}"
     )
 
-    # Just over the per-vehicle ceiling → kept.
-    result_over = apply_differentiators(
-        ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(), dna, ontology,
-        reading_high=_cam_map_high(co=2.2),
+    # Legal limit below the floor -> floor still 1.5, co=1.0 drops.
+    result_below = apply_differentiators(
+        ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(),
+        _dna(confidence="HIGH", co_high_idle=0.3), ontology,
+        reading_high=_cam_map_high(co=1.0),
     )
-    assert result_over == ["CAM_TIMING_RETARDED_MAP"], (
-        f"co=2.2 ≥ per-vehicle ceiling 2.0 → CAM_MAP should survive, got {result_over}"
+    assert result_below == [], (
+        f"co=1.0 < floor 1.5, co_high_idle=0.3 ignored → CAM_MAP should drop, got {result_below}"
     )
 
 
