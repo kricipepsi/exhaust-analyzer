@@ -118,11 +118,11 @@
       ],
       "obd_evidence": [
         {
-          "pid": "maf",
+          "pid": "maf_per_litre",
           "operator": "lt",
-          "value": 3.5,
+          "value": 0.30,
           "tier": "SUGGESTIVE",
-          "units": "g/s",
+          "units": "g/s per litre",
           "wiki_ref": "OBD_VOCABULARY \u00a73"
         },
         {

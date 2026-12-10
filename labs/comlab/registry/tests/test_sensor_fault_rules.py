@@ -145,14 +145,14 @@ def test_o2_voltage_evidence():
 
 
 def test_maf_evidence():
-    """SF-004 must use maf OBD evidence."""
+    """SF-004 must use maf_per_litre OBD evidence (T-AUD-394)."""
     rs = _load_ruleset()
     found = False
     for rule in rs.rules:
         for obd in rule.obd_evidence:
-            if obd.pid == "maf":
+            if obd.pid == "maf_per_litre":
                 found = True
-    assert found, "No rule uses maf OBD evidence — MAF sensor path not covered"
+    assert found, "No rule uses maf_per_litre OBD evidence — MAF sensor path not covered"
 
 
 def test_map_kpa_evidence():

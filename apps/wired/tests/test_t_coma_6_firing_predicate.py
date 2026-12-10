@@ -48,7 +48,8 @@ def test_weak_rule_prune_is_attributed():
     """NEW: a rule stopped only by strict support is attributed as weak support (the telemetry complement)."""
     from registry.integration_shim import _prune_attribution
 
-    rule, obs = _rule_and_obs("LC-003")
+    # T-AUD-394: IDLE's maf 2.0 no longer reaches LC-003 (it reads maf_per_litre), so the weak row is given here.
+    rule, obs = _rule_and_obs("LC-003", maf_per_litre=0.2)
     assert _prune_attribution(rule, obs) == ("missing_evidence", "weak_support_only")
     # T-COMA-28: LC-002 now needs LEAN_MIXTURE, so on healthy gas it is pruned by its chemistry gate.
     rule, obs = _rule_and_obs("LC-002")

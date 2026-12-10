@@ -477,9 +477,17 @@ def _resolve_single_source(payload: dict[str, Any], source: str, field: str) -> 
         return None
 
 
-def _maf_per_litre(maf_gps: float | None, displacement_l: float | None) -> float | None:
-    """T-AUD-393: MAF g/s per litre of displacement; ``None`` when either input is unknown or the litres are not > 0."""
-    if maf_gps is None or displacement_l is None or displacement_l <= 0.0:
+def _maf_per_litre(
+    maf_gps: float | None, displacement_l: float | None, rpm: float | None, ect_c: float | None
+) -> float | None:
+    """T-AUD-393: MAF g/s per litre of displacement; ``None`` when an input is unknown or the litres are not > 0.
+
+    T-AUD-394: the OEM idle specs hold at warm idle only (P1: rpm <= 1100, ECT >= 70 °C). Off warm idle the ratio
+    means nothing, so it is ``None`` and the MAF leg abstains.
+    """
+    if maf_gps is None or displacement_l is None or rpm is None or ect_c is None or displacement_l <= 0.0:
+        return None
+    if rpm > 1100.0 or ect_c < 70.0:
         return None
     return maf_gps / displacement_l
 
@@ -505,7 +513,12 @@ def _resolve_derived(payload: dict[str, Any], field: str) -> float | None:
         return None
     litres = (payload.get("metadata") or {}).get("engine_displacement_liters")
     displacement = float(litres) if litres is not None else None
-    return _maf_per_litre(_resolve_pid_from_payload(payload, "maf"), displacement)
+    return _maf_per_litre(
+        _resolve_pid_from_payload(payload, "maf"),
+        displacement,
+        _resolve_pid_from_payload(payload, "rpm"),
+        _resolve_pid_from_payload(payload, "ect_c"),
+    )
 
 
 # =============================================================================
