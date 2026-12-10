@@ -24,3 +24,9 @@ displacement pattern (survey 356 Q5, tests 6-7). Lost: a tier-2 dispatch (costs 
 2. VehicleDNA path with confidence `NONE` sent the count: **adopted** (the request aborts at ERR-ABORT-004 before
    routing anyway; the invariant now holds at the data). New test `test_none_confidence_vehicle_dna_count_is_unknown`.
 3. Pydantic coerces `"6"` to 6 on direct metadata: **not adopted**: the same value, not a wrong one.
+
+## Correction after acceptance (Cowork, same day)
+The acceptance above ran no register check. Rehearsing T-AUD-408 found `check_code_claims.py` FAIL on groups comlab
+and rest: the row's added lines moved claims in `ingestion.py` and `composition.py`. Repaired on this branch:
+`resync_register.py --register comlab-code|rest-code --base 144e106c --apply` (moved 66 + 11, changed 0, gone 0).
+Now four `CLAIMS OK` and `OK facts: 2087 facts`. An inline code row runs the claims and facts checks before accept.
