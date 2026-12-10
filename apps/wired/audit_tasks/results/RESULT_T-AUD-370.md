@@ -78,3 +78,14 @@ afterwards. Both resets are on `audit-T-AUD-370` only.
   Then run `resync_register.py --register comlab-code --base 77a18ba0 --apply` and the same for gaslab-code. Both dry
   runs are clean: no GONE, no CHANGED.
 - Nothing emits `UNCLASSIFIED` yet (T-AUD-372). Other "34-value" prose copies are T-AUD-373.
+
+## Branch and log
+`git -C repo branch --show-current`: `audit-T-AUD-370`. `git -C repo status --porcelain` after commit 3: empty
+(step 8). `git -C repo log --oneline 77a18ba0..HEAD` before this RESULT-only commit:
+```
+75890f1c docs(T-AUD-370): progress note, hand-back records and RESULT
+eeb9f9dc chore(T-AUD-370): resync comlab-docs and wiki registers (R6; code registers skipped, see note)
+5543bfe8 test(T-AUD-370): exclude UNCLASSIFIED from 3 gaslab enum-to-ontology pins (B28)
+278995c1 correct T-AUD-370: R4 excludes UNCLASSIFIED from 3 gaslab enum pins (B28)   (Cowork)
+6b9322ff feat(T-AUD-370): add UNCLASSIFIED chemical state (R1-R5; WIP, blocked: 3 gaslab tests)
+```
