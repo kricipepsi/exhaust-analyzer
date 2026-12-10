@@ -84,9 +84,9 @@ CW0082,C0143,wiki/02_lab_input_contract.md,96,ve_pct envelope,0–200,%,volumetr
 CW0083,C0144,wiki/02_lab_input_contract.md,98,trim_analytics_gate enum size,9,count,OBDLab contract,INTERNAL_PARAMETER,,
 CW0084,C0146,wiki/02_lab_input_contract.md,100,o2_failure_mode enum size,4,count,OBDLab contract,INTERNAL_PARAMETER,,RESOLVED T-AUD-186/188 (was 7)
 CW0085,C0147,wiki/02_lab_input_contract.md,101,maf_status / map_status enum size,4,count,OBDLab contract,INTERNAL_PARAMETER,,
-CW0086,C0154,wiki/02_lab_input_contract.md,111,fuel trim within authority band,±0–5,%,"closed-loop, healthy",DIAGNOSTIC_THRESHOLD,,
-CW0087,C0154,wiki/02_lab_input_contract.md,111,fuel trim compensating band,±5–15,%,"closed-loop, borderline",DIAGNOSTIC_THRESHOLD,,
-CW0088,C0154,wiki/02_lab_input_contract.md,111,fuel trim typical rule threshold,±15–25,%,"closed-loop, fault signal",DIAGNOSTIC_THRESHOLD,,
+CW0086,C0154,wiki/02_lab_input_contract.md,111,fuel trim within authority band,"±0–5 STFT, ±0–8 LTFT",%,"closed-loop, healthy",DIAGNOSTIC_THRESHOLD,,
+CW0087,C0154,wiki/02_lab_input_contract.md,111,fuel trim compensating band,±8–10,%,"closed-loop, borderline",DIAGNOSTIC_THRESHOLD,,
+CW0088,C0154,wiki/02_lab_input_contract.md,111,fuel trim problem onset,≥ ±10,%,"single trim, fault signal",DIAGNOSTIC_THRESHOLD,,
 CW0089,C0154,wiki/02_lab_input_contract.md,111,fuel trim adaptation saturated,>±25,%,ERR-EF-001,DIAGNOSTIC_THRESHOLD,,
 CW0090,C0155,wiki/02_lab_input_contract.md,112,fuel trim unmetered-fuel intrusion,< −23,%,ERR-RM-005 GDI HPFP leak,DIAGNOSTIC_THRESHOLD,,
 CW0091,C0159,wiki/02_lab_input_contract.md,127,,,,,NON_DOMAIN,,

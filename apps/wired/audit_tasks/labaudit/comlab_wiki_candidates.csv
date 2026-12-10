@@ -152,7 +152,7 @@ C0150,wiki/02_lab_input_contract.md,104,aadad08661,NON_DOMAIN,| `w_theo` / `sens
 C0151,wiki/02_lab_input_contract.md,105,aa829e3702,NON_DOMAIN,| `ltft_cell_vector` | list[float] | — | load-cell LTFT classification → `T-COMV2-LTFT-CELL-1` — *removed from COMLab (T-AUD-186/188: no v2 reader; OBDLab still emits)* |
 C0152,wiki/02_lab_input_contract.md,106,ef88916f98,NON_DOMAIN,| `intake_air_temp_c` / `throttle_pos_pct` / `coolant_temp_c` | float | — | ECU-hardware-lie signature → `T-COMV2-ECU-HW-1` — `intake_air_temp_c`/`throttle_pos_pct` *removed from COMLab (T-AUD-188)*; `coolant_temp_c` stays (SF-006) |
 C0153,wiki/02_lab_input_contract.md,107,2d6fbb4f99,NON_DOMAIN,| `control_module_voltage_v` | float | — | rail health pre-check → `T-COMV2-VPWR-GATE-1` |
-C0154,wiki/02_lab_input_contract.md,111,55d75b94ac,,±0–5 % within authority; ±5–15 % compensating; ±15–25 % typical rule threshold; >±25 %
+C0154,wiki/02_lab_input_contract.md,111,32e76ba65a,,"±0–5 % STFT and ±0–8 % LTFT within authority (S037 OEM healthy STFT −5 to +5 %; S030 good LTFT 5–8 %); ±8–10 % compensating; from ±10 % a single trim is a problem (S030), the edge the rules use; >±25 %"
 C0155,wiki/02_lab_input_contract.md,112,084a0823a8,,adaptation saturated (`ERR-EF-001`); `< −23 %` unmetered-fuel intrusion (`ERR-RM-005`).
 C0156,wiki/02_lab_input_contract.md,114,6e4298521c,NON_DOMAIN,## 2a. OBD analytic-field consumer bands — COMLab-local {#CONCEPT_OBD_CONSUMER_BANDS}
 C0157,wiki/02_lab_input_contract.md,122,5b095015b5,NON_DOMAIN,"> only as **provenance of record**, not a runtime dependency. (Added 2026-06-21.)"
