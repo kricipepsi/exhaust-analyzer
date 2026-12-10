@@ -33,3 +33,12 @@ def test_unknown_count_is_none_in_payload() -> None:
     out = _sanitized(req)["metadata"]
     assert out["cylinder_count"] == 4
     assert out["cylinder_count_decoded"] is None
+
+
+def test_none_confidence_vehicle_dna_count_is_unknown() -> None:
+    """NEW (Codex finding 2): a NONE-confidence VinDNA sends no decoded count."""
+    vd = _vehicle_dna()
+    vd["vin_dna"]["confidence"] = "NONE"
+    req = OrchestratorInboundRequest.model_validate({"vehicle_dna": vd, "gas_lab_output": _gas()})
+    assert req.metadata.cylinder_count == 4
+    assert req.metadata.cylinder_count_decoded is None

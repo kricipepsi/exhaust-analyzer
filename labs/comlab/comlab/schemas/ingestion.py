@@ -557,7 +557,8 @@ class OrchestratorInboundRequest(BaseModel):
             schema_version=vd.schema_version,
             vin_confidence=vin.confidence,
             engine_displacement_liters=vin.engine_displacement_liters,
-            cylinder_count_decoded=vin.cylinder_count,  # T-AUD-407: VinDNA validates it to [2, 12]
+            # T-AUD-407: VinDNA validates it to [2, 12]; a NONE-confidence decode is unknown (Codex finding 2).
+            cylinder_count_decoded=vin.cylinder_count if vin.confidence != VinConfidence.NONE else None,
         )
         if not out.get("symptom_dna") and vd.symptom_dna:
             out["symptom_dna"] = vd.symptom_dna
