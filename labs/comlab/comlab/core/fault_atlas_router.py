@@ -103,6 +103,14 @@ def _discriminator_families(routing_tags: list[str], table: dict[str, Any]) -> s
     return {mapping["family"] for tag in routing_tags if (mapping := table.get(tag)) is not None}
 
 
+def _reported_score(rule: dict[str, Any]) -> float:
+    """T-AUD-364: a scored rule's reported score: its ranking score capped by the shim's ``report_cap``.
+
+    A dict without ``report_cap`` has no ceiling, so it keeps the 1.0 cap.
+    """
+    return min(float(rule.get("score", 0.0)), float(rule.get("report_cap", 1.0)))
+
+
 def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str, Any]) -> float:
     """F-C1-10 (T-COMA-11): the re-ranked score of the rule the verdict names, not of the new top rule.
 
@@ -111,7 +119,7 @@ def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str,
     code = verdict.get("fault_code")
     for rule in scored_rules:
         if rule.get("rule_id") == code:
-            return float(rule.get("score", 0.0))
+            return _reported_score(rule)
     return float(verdict.get("confidence_score", 0.0))
 
 
@@ -294,7 +302,7 @@ class FaultAtlasRouter:
                 fault_id=rule_id,
                 fault_name=rule_id,
                 fault_family=cast(FaultFamilyLit, str(rule.get("fault_family", "no_fault"))),
-                confidence_score=float(rule.get("score", 0.0)),
+                confidence_score=_reported_score(rule),
                 source="runtime",
             )
             result.append(sibling.model_dump())
@@ -481,7 +489,7 @@ class FaultAtlasRouter:
                 v2_output = _v2_render_ranked_rule(
                     sanitized,
                     str(top_rule.get("rule_id", "")),
-                    float(top_rule.get("score", 0.0)),
+                    _reported_score(top_rule),
                 )
 
         verdict_dict = v2_output.get("diagnostic_verdict", {})
@@ -496,7 +504,7 @@ class FaultAtlasRouter:
             if r_id and r_id != winner_rule_id:
                 rule_family = rule.get("fault_family")
                 if rule_family != winner_family:
-                    top2_score = float(rule.get("score", 0.0))
+                    top2_score = _reported_score(rule)
                     break
 
         abstained = False

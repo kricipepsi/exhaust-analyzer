@@ -865,6 +865,8 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
 def _override_boost(rule: Rule, obs: _Observation) -> float | None:
     """Return the C2-C9 override score: the raw score + 0.10, clamped at 1.0.
 
+    This is the ranking score. The reported score is capped by ``_report_cap`` (T-AUD-364).
+
     The override never fires a rule whose GATING DTC row fails (T-AUD-110): a code that must be present or absent
     is a hard exclusion, such as the O2 circuit DTC on SF-001/SF-002 (T-AUD-108). Chemistry and OBD GATING rows
     stay overridable: the signal-pack state is newer evidence than those rows. When the rule's own rows do not
@@ -875,6 +877,20 @@ def _override_boost(rule: Rule, obs: _Observation) -> float | None:
     raw_score = _score_rule_raw(rule, obs)
     score_to_boost = raw_score if raw_score is not None else rule.base_weight
     return min(score_to_boost + 0.10, 1.0)
+
+
+def lift_cap(pre_lift: float, ceiling: float | None) -> float:
+    """T-AUD-364: the most a post-engine lift may report: ``max(pre_lift, ceiling)``, 1.0 when there is no ceiling.
+
+    A lift never lowers a score, so a pre-lift score above the ceiling stays.
+    """
+    return max(pre_lift, ceiling if ceiling is not None else _CONFIDENCE_HARD_CAP)
+
+
+def _report_cap(rule: Rule, obs: _Observation) -> float:
+    """T-AUD-364: the report cap of a scored rule; its pre-lift score is what ``_override_boost`` starts from."""
+    raw_score = _score_rule_raw(rule, obs)
+    return lift_cap(raw_score if raw_score is not None else rule.base_weight, rule.confidence_ceiling)
 
 
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
@@ -1521,6 +1537,8 @@ class RegistryV2Router:
                         "failed_gating_key": failed_gating_key,
                     }
                 )
+        # T-AUD-364: rank on the lifted score; report at most each rule's cap.
+        caps = {rule.rule_id: _report_cap(rule, obs) for rule, _ in scored}
         winner = _apply_competition(scored, obs)
         ranked = _rank_with_evidence_tiebreak(scored, obs)
         diagnostics = {
@@ -1529,13 +1547,15 @@ class RegistryV2Router:
                     "rule_id": rule.rule_id,
                     "fault_family": rule.fault_family.value,
                     "score": score,
+                    "report_cap": caps[rule.rule_id],  # consumer: fault_atlas_router._reported_score
                 }
                 for rule, score in ranked
             ],
             "pruned_rules": pruned_rules,
             "winner_rule_id": winner[0].rule_id if winner is not None else "__NONE__",
         }
-        return _translate_to_output(winner, payload, non_starter_gate), diagnostics
+        reported = (winner[0], min(winner[1], caps[winner[0].rule_id])) if winner is not None else None
+        return _translate_to_output(reported, payload, non_starter_gate), diagnostics
 
     def render_ranked_rule(
         self,
