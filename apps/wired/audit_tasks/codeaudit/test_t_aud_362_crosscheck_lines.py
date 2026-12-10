@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 import check_code_claims
 import resync_register
 
@@ -43,10 +45,11 @@ def test_r2_moves_rekeyed_line_and_keeps_other_rows(tmp_path: Path) -> None:
     assert other.read_bytes() == before_other
 
 
-def test_r2_edits_line_cell_in_place_when_csv_does_not_round_trip(tmp_path: Path) -> None:
+def test_r2_refuses_a_file_that_does_not_round_trip(tmp_path: Path) -> None:
     p = tmp_path / "crosscheck_comlab.csv"
     rows = [ROWS[0], '"CK0003",labs/comlab/comlab/a.py,167,fuel,"10",%,idle,CW0431,10,,MATCH,y\n']
     _write(p, rows)  # the needless quotes do not survive a csv.DictWriter round trip
-    assert resync_register.sync_crosscheck(tmp_path, {"CK0002": 9, "CK0003": 168}, apply=True) == 2
-    want = HEADER + rows[0].replace(",166,", ",9,", 1) + rows[1].replace(",167,", ",168,", 1)
-    assert p.read_bytes() == want.encode("utf-8")
+    before = p.read_bytes()
+    with pytest.raises(SystemExit, match="^REFUSE crosscheck_comlab.csv"):
+        resync_register.sync_crosscheck(tmp_path, {"CK0002": 9, "CK0003": 168}, apply=True)
+    assert p.read_bytes() == before
