@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-396` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | ext216 sensor override survey 396 |
+| `T-AUD-397` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | perception guard honoured 397 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-396` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `repo/apps/wired/audit_tasks/surveys/T-AUD-396_ext216_sensor_override.md` answers Q1-Q4 of R1, each answer with a `path:line` quote or the exact command and its output.
-  `repo\apps\wired\audit_tasks/T-AUD-396_ext216_sensor_override_survey_396(2).md`
+**`T-AUD-397` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — When the perception detector suppresses its comparison (`guard_suppressed` True), no rule reads the perception delta: the registry resolves every `perception` pid to `None`, so the rows that read it a
+  `repo\apps\wired\audit_tasks/T-AUD-397_perception_guard_honoured_397(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-396
+- **2/5** — 1: T-AUD-397
