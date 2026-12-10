@@ -97,7 +97,7 @@ faults:
       hc:  { min: 0,   max: 35 }     # vocab: GAS_VOCABULARY §10.1 normal_with_cat
       co:  { min: 0.0, max: 0.3 }    # vocab: GAS_VOCABULARY §10.2 normal_with_cat (T-GASA-17: legal idle CO 0.3 %); T-AUD-369
       co2: { min: 14.5, max: 16.0 }  # vocab: GAS_VOCABULARY §10.3 peak_efficiency
-      o2:  { min: 0.0, max: 0.35 }   # vocab: GAS_VOCABULARY §10.4 normal_post_cat
+      o2:  { min: 0.0, max: 0.5 }    # vocab: GAS_VOCABULARY §10.4 normal_post_cat; T-AUD-372
       nox: { min: 0,   max: 100 }    # vocab: GAS_VOCABULARY §10.5 normal_idle
       lambda: { min: 0.97, max: 1.03 }  # vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-369
 
