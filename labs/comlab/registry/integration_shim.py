@@ -361,6 +361,8 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     # Measured post-catalyst channel (OBDLiveDataPayload.downstream_o2_v). No FF fallback:
     # FreezeFrameRecord has no B1S2 voltage and the upstream B1S1 value must not score downstream evidence.
     "o2_downstream": (("obd", "downstream_o2_v"),),
+    # T-AUD-393: freeze-frame MAF g/s per litre of decoded displacement; None when the displacement is unknown.
+    "maf_per_litre": (("derived", "maf_per_litre"),),
 }
 
 
@@ -450,6 +452,8 @@ def _resolve_single_source(payload: dict[str, Any], source: str, field: str) -> 
         if field in _FF_TRIM_FIELDS and (_ff_cold(ff) or _open_loop(ff)):
             return None
         val = ff.get(field)
+    elif source == "derived":
+        return _resolve_derived(payload, field)
     else:  # pragma: no cover — _PID_DISPATCH is closed
         return None
     if val is None:
@@ -458,6 +462,22 @@ def _resolve_single_source(payload: dict[str, Any], source: str, field: str) -> 
         return float(val)
     except (TypeError, ValueError):
         return None
+
+
+def _maf_per_litre(maf_gps: float | None, displacement_l: float | None) -> float | None:
+    """T-AUD-393: MAF g/s per litre of displacement; ``None`` when either input is unknown or the litres are not > 0."""
+    if maf_gps is None or displacement_l is None or displacement_l <= 0.0:
+        return None
+    return maf_gps / displacement_l
+
+
+def _resolve_derived(payload: dict[str, Any], field: str) -> float | None:
+    """Resolve a pid computed from other payload values (T-AUD-393). No default litre: unknown stays ``None``."""
+    if field != "maf_per_litre":
+        return None
+    litres = (payload.get("metadata") or {}).get("engine_displacement_liters")
+    displacement = float(litres) if litres is not None else None
+    return _maf_per_litre(_resolve_pid_from_payload(payload, "maf"), displacement)
 
 
 # =============================================================================

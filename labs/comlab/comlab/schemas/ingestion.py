@@ -155,6 +155,8 @@ class SessionMetadata(BaseModel):
     vin_confidence: VinConfidence = Field(default=VinConfidence.HIGH)  # lld: §10 — ERR-ABORT-004 gate
     fuel_delivery_type: FuelDeliveryType | None = None
     # T-COMA-18 (F-C1-6): VIN decode; None = not sent. consumer: registry/integration_shim.py::_hardware_gate
+    engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)
+    # T-AUD-393: real VIN decode only; None = unknown. consumer: registry/integration_shim.py::_resolve_derived
 
     @field_validator("resolved_horizon", mode="before")
     @classmethod
@@ -552,6 +554,7 @@ class OrchestratorInboundRequest(BaseModel):
             cylinder_count=vin.cylinder_count,
             schema_version=vd.schema_version,
             vin_confidence=vin.confidence,
+            engine_displacement_liters=vin.engine_displacement_liters,
         )
         if not out.get("symptom_dna") and vd.symptom_dna:
             out["symptom_dna"] = vd.symptom_dna

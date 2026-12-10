@@ -423,6 +423,11 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
     vin_for_metadata = str(vin_dna.get("vin") or _FALLBACK_VIN)
     if len(vin_for_metadata) != 17:
         vin_for_metadata = _FALLBACK_VIN
+    # T-AUD-393: only a real decode sends litres; _build_fallback_vin_dna's 2.0 (confidence NONE) is invented.
+    litres = vin_dna.get("engine_displacement_liters")
+    displacement = (
+        float(litres) if litres is not None and float(litres) > 0 and vin_dna.get("confidence") != "NONE" else None
+    )
 
     return SessionMetadata(
         session_id=uuid.uuid4(),
@@ -433,6 +438,7 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
         vin_confidence=VinConfidence(str(vin_dna.get("confidence", "NONE"))),
         fuel_delivery_type=vin_dna.get("fuel_delivery_type") or None,
         # consumer: registry/integration_shim.py::_hardware_gate (T-COMA-18, F-C1-6)
+        engine_displacement_liters=displacement,  # consumer: registry/integration_shim.py::_resolve_derived (T-AUD-393)
     )
 
 
