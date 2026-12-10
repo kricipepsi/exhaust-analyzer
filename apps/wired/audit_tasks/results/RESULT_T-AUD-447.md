@@ -50,3 +50,11 @@ The untracked RULING_/QUESTIONS_/progress-note files of T-AUD-446, 448 and 449 w
 
 ## Branch and log
 See the lines appended below after the commit.
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-446
+$ git -C repo log --oneline 240d8595..HEAD
+40df4c0e audit(T-AUD-447): local ruling of D03 slice, 24 OPEN 1 PARTLY, 9 questions
+```
+A second commit (this appendix) follows the one above on the same branch.
