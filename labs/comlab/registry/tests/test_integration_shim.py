@@ -283,6 +283,7 @@ def test_route_case_with_diagnostics_returns_scored_rule_metadata(
             "rule_id": "RM-SYN-1",
             "fault_family": "rich_mixture",
             "score": 0.7999999999999999,
+            "report_cap": 0.9,  # T-AUD-364: max(pre-lift 0.8, ceiling 0.90)
         }
     ]
     assert diagnostics["winner_rule_id"] == "RM-SYN-1"

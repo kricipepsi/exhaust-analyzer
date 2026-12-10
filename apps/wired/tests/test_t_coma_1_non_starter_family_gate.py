@@ -41,7 +41,7 @@ def test_non_starter_dtc_rule_wins() -> None:
     raw = {cid: r for cid, r, *_ in load_corpus()}["case_006"]
     v = diagnose(raw).diagnostic_verdict
     assert (v.fault_family, v.fault_code) == ("non_starter", "NS-004")
-    assert v.confidence_score == pytest.approx(1.0)  # T-COMA-3b: NS-004 base 0.8, ceiling 0.9
+    assert v.confidence_score == pytest.approx(0.9)  # T-COMA-3b: NS-004 base 0.8, ceiling 0.9; T-AUD-364 reports the ceiling
     assert v.abstained is False and v.abstain_reason is None
 
 
