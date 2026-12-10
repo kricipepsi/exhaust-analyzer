@@ -1695,7 +1695,7 @@ C1733,docs/Vocabulary/SEMANTIC_CONTRACT.md,85,c801b1b0ff,NON_DOMAIN,| Fault fami
 C1734,docs/Vocabulary/SEMANTIC_CONTRACT.md,86,a0f407a17e,,"| DTC regex, severity, P-code ranges | `DTC_VOCABULARY.md` §2 + §9 | SAE J2012 anchored |"
 C1735,docs/Vocabulary/SEMANTIC_CONTRACT.md,87,a56cdb6c3e,NON_DOMAIN,| DTC routing tags | `DTC_VOCABULARY.md` §4 | aggregated from cases material |
 C1736,docs/Vocabulary/SEMANTIC_CONTRACT.md,88,ad127199ec,,| Mode 06 MID/TID dictionary | `DTC_VOCABULARY.md` §19 + §7 | OBDadd1.md + DTCLabBP §3.2 |
-C1737,docs/Vocabulary/SEMANTIC_CONTRACT.md,89,2d065ac07d,,"| Chemical signatures emitted by GASLab | `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17 (**34-value** enum, v2.1) | v2.1 cam-timing split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states |"
+C1737,docs/Vocabulary/SEMANTIC_CONTRACT.md,89,4fe4dd4434,,"| Chemical signatures emitted by GASLab | `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17 (**35-value** enum, v2.1 + UNCLASSIFIED, T-AUD-370) | v2.1 cam-timing split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states |"
 C1738,docs/Vocabulary/SEMANTIC_CONTRACT.md,92,473b88b307,NON_DOMAIN,"| Horizons (LEGACY/ADAPTIVE/MODERN) | `OBD_VOCABULARY.md` §7 | OBDLab BP §""Era-to-EURO"" |"
 C1739,docs/Vocabulary/SEMANTIC_CONTRACT.md,93,5f9c86d717,NON_DOMAIN,| Severity / confidence ratings (values) | `OBD_VOCABULARY.md` §8 + §10 | OrchestratorLabBP |
 C1740,docs/Vocabulary/SEMANTIC_CONTRACT.md,94,3226612a4c,NON_DOMAIN,"| Confidence-tier **semantics** (calibrated posterior/LR bands) | COMLab v2 wiki `COMWIKI-09` | v2 calibration rework — values locked, meaning redefined |"
@@ -1731,7 +1731,7 @@ C1769,docs/Vocabulary/SEMANTIC_CONTRACT.md,169,2fca692779,,"""schema_version"": 
 C1770,docs/Vocabulary/SEMANTIC_CONTRACT.md,170,095e1981ec,NON_DOMAIN,"""vin_dna"": { /* §4.1 VinDNA */ },"
 C1771,docs/Vocabulary/SEMANTIC_CONTRACT.md,171,d69490e079,NON_DOMAIN,"""symptom_dna"": { /* §4.2 SymptomDNA */ }"
 C1772,docs/Vocabulary/SEMANTIC_CONTRACT.md,177,bbdc9a84a1,NON_DOMAIN,"### 4.4 `GasLabPayload`, `OBDLivePayload`, `DTCLabPayload`"
-C1773,docs/Vocabulary/SEMANTIC_CONTRACT.md,184,89d1718a73,,"""chemical_state"": ""RICH_MIXTURE"",       // value from §3 ChemicalSignature enum (34-value, v2.1)"
+C1773,docs/Vocabulary/SEMANTIC_CONTRACT.md,184,43c2b37f0a,,"""chemical_state"": ""RICH_MIXTURE"",       // value from §3 ChemicalSignature enum (35-value, v2.1 + UNCLASSIFIED)"
 C1774,docs/Vocabulary/SEMANTIC_CONTRACT.md,185,75cf01655f,,"""gas_co"": 4.5,                           // vol %"
 C1775,docs/Vocabulary/SEMANTIC_CONTRACT.md,186,b415c4805c,,"""gas_hc"": 650,                           // ppm"
 C1776,docs/Vocabulary/SEMANTIC_CONTRACT.md,187,9eaa5cc100,,"""gas_co2"": 9.5,                          // vol %    (added v1.1, 2026-05-19)"
@@ -1832,7 +1832,7 @@ C1870,docs/Vocabulary/SEMANTIC_CONTRACT.md,504,eb16848b4a,,"SINGLE_POINT      = 
 C1871,docs/Vocabulary/SEMANTIC_CONTRACT.md,505,1db1d400dd,NON_DOMAIN,"# additive single-point path runs unchanged, byte-identical (COMWIKI-07/§13)"
 C1872,docs/Vocabulary/SEMANTIC_CONTRACT.md,518,b90dc9f6b6,NON_DOMAIN,"HIGH_ASSURANCE      = ""HIGH_ASSURANCE""   # v2: values LOCKED, but semantics redefined as calibrated"
 C1873,docs/Vocabulary/SEMANTIC_CONTRACT.md,520,bfc3a88cbd,NON_DOMAIN,"LOW_CERTAINTY       = ""LOW_CERTAINTY""    # completeness). See COMWIKI-09. Until the Gate-Data eval"
-C1874,docs/Vocabulary/SEMANTIC_CONTRACT.md,526,7e79aa9254,,"- `ChemicalSignature` (**34 values**, v2.1) — in `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17. Owned by GASLab. The v2.1 timing-taxonomy split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states (`CAM_TIMING_RETARDED_MAP` / `CAM_TIMING_RETARDED_MAF` / `CAM_TIMING_ADVANCED`); COMLab's local mirror (`comlab/schemas/vocabulary.py`) carries the same 34 values (T-AUD-18d)."
+C1874,docs/Vocabulary/SEMANTIC_CONTRACT.md,526,100e554378,,"- `ChemicalSignature` (**35 values**, v2.1 + UNCLASSIFIED) — in `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17. Owned by GASLab. The v2.1 timing-taxonomy split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states (`CAM_TIMING_RETARDED_MAP` / `CAM_TIMING_RETARDED_MAF` / `CAM_TIMING_ADVANCED`); COMLab's local mirror (`comlab/schemas/vocabulary.py`) carries the same 34 values (T-AUD-18d)."
 C1875,docs/Vocabulary/SEMANTIC_CONTRACT.md,527,5cb5f9ad74,,"- `DTCRoutingTag` (17 values today, growing) — in `DTC_VOCABULARY.md` §4. Owned by DTCLab."
 C1876,docs/Vocabulary/SEMANTIC_CONTRACT.md,530,c2a4832f21,NON_DOMAIN,These three are still locked at contract level (no producer can emit a value not in the enum) but are expected to grow with normal release cadence. Adding a value is a minor-version bump (§10).
 C1877,docs/Vocabulary/SEMANTIC_CONTRACT.md,534,6f322cc150,NON_DOMAIN,## 9. Contract conformance — what every lab must test
@@ -1901,7 +1901,7 @@ C1939,docs/Vocabulary/SEMANTIC_CONTRACT.md,704,7d85ae6812,NON_DOMAIN,"| Freeze f
 C1940,docs/Vocabulary/SEMANTIC_CONTRACT.md,705,a28ed3286c,,"| Provenance flags | ingestion | per-field companion ∈ {observed, derived, imputed, synthetic, manual-override, sentinel, out-of-range, saturated} | eval harness + validity gates + calibrator | **[PROPOSAL]** — §11 action 14 |"
 C1941,docs/Vocabulary/SEMANTIC_CONTRACT.md,707,3852e58074,NON_DOMAIN,### 13.3 Semantics changed (no value changes)
 C1942,docs/Vocabulary/SEMANTIC_CONTRACT.md,710,ae98ce4851,NON_DOMAIN,"likelihood-ratio bands**, not evidence-chain completeness (`COMWIKI-09`). Values are locked;"
-C1943,docs/Vocabulary/SEMANTIC_CONTRACT.md,712,1be0b2ff9d,,- **`ChemicalSignature` is 34-value** (v2.1 cam-timing split) — §3 / §8.
+C1943,docs/Vocabulary/SEMANTIC_CONTRACT.md,712,fd98c9d168,,- **`ChemicalSignature` is 35-value** (v2.1 cam-timing split; UNCLASSIFIED added by T-AUD-370) — §3 / §8.
 C1944,docs/Vocabulary/SEMANTIC_CONTRACT.md,713,d9a91c3ddc,,- **`DegradationMode.SINGLE_POINT`** added (COMLab-internal) for the no-2nd-frame fallback.
 C1945,docs/Vocabulary/SEMANTIC_CONTRACT.md,715,71b3c696ac,,**conflict-aware late-fusion → calibration → ranked-differential** stage (`COMWIKI-08/09/10`).
 C1946,docs/Vocabulary/SEMANTIC_CONTRACT.md,716,359484b4d4,,The differential (top-3 with per-candidate calibrated confidence) becomes the primary output;
