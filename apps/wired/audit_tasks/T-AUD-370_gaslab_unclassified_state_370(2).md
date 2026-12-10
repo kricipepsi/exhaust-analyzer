@@ -82,8 +82,13 @@ Your own base runs of steps 1-3 (First action) are the baseline; record them.
   `labs/comlab/registry/tests/test_schema_v2.py` (count and message). In
   `labs/gaslab/tests/unit/test_family_map.py::test_all_32_signatures_mapped`, compare against
   `set(ChemicalSignature) - {ChemicalSignature.UNCLASSIFIED}`. The ontology-box counts of 34 (`test_ontology.py`,
-  `test_resolution.py`, `test_validators.py`, `test_noise.py`) count ontology faults, not the enum: leave them. Any
-  other failing test is a hand-back (hard).
+  `test_resolution.py`, `test_validators.py`, `test_noise.py`) count ontology faults, not the enum: leave those counts.
+  `UNCLASSIFIED` has no ontology box by design, so three enum-to-ontology pins exclude it (correction B28):
+  `labs/gaslab/tests/unit/test_ontology.py::test_34_fault_entries` and
+  `labs/gaslab/tests/unit/test_resolution.py::test_no_orphan_after_resolution` skip `ChemicalSignature.UNCLASSIFIED`
+  in their enum set or loop (keep the 34-box count), and `labs/gaslab/tests/unit/test_rule_engine_reachability.py`
+  adds `"UNCLASSIFIED"` to `DEFERRED_UNREACHABLE` with the comment `# emitted from T-AUD-372, which removes this entry`.
+  Any other failing test is a hand-back (hard).
 - **R5 Vocabulary.** `labs/comlab/docs/Vocabulary/OBD_VOCABULARY.md` §17: add the line
   `    UNCLASSIFIED                       = "UNCLASSIFIED"` last in the code block, change the heading's `34 values` to
   `35 values`, and append to the note under the block: `T-AUD-370: added UNCLASSIFIED (valid gas that no fault box
@@ -145,6 +150,9 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/comlab/tests/e2e/test_chemical_signature_surface.py` (MODIFY: R4)
 - `repo/labs/comlab/tests/unit/test_vocabulary.py` (MODIFY: R4)
 - `repo/labs/comlab/registry/tests/test_schema_v2.py` (MODIFY: R4)
+- `repo/labs/gaslab/tests/unit/test_ontology.py` (MODIFY: R4, B28)
+- `repo/labs/gaslab/tests/unit/test_resolution.py` (MODIFY: R4, B28)
+- `repo/labs/gaslab/tests/unit/test_rule_engine_reachability.py` (MODIFY: R4, B28)
 - `repo/labs/comlab/docs/Vocabulary/OBD_VOCABULARY.md` (MODIFY: R5)
 - `repo/labs/gaslab/docs/GAS_VOCABULARY.md` (MODIFY: R5)
 - `repo/apps/wired/audit_tasks/codeaudit/candidates_gaslab.csv` (MODIFY: R6)

@@ -25,7 +25,7 @@ row "step-5 fallback" was split strictly (operator 2026-12-05) into T-AUD-370 (c
 ### Gate rehearsal ###
 | step | state | evidence |
 |---|---|---|
-| step 1 | RAN (base) | `281 passed, 2 skipped, 4 deselected` |
+| step 1 | SIMULATED (after B28) | WIP commit 6b9322ff + the three B28 test edits, then restored: `283 passed, 2 skipped, 4 deselected` |
 | step 2 | RAN (base) | `1001 passed, 5 skipped` |
 | step 3 | RAN (base) | `200 passed` |
 | step 4 | DEFERRED | counts block equal to the base |
@@ -47,3 +47,8 @@ cold read 2026-12-10: skipped, plan-gated (Plan: NONE; no contradiction grep hit
   continuation lines, and the R6 bullet named no path, so `impl_guard.parse_allow_list` allowed 9 of the paths. Rewritten
   one path per line, the R6 register CSVs named (29 allow-list entries, checked with `parse_allow_list`). Resumed in the
   same session.
+- 2026-12-10 (B28): hard hand-back, UNSATISFIABLE. Three gaslab pins tie every enum value to an ontology box or to
+  reachability (`test_ontology.py::test_34_fault_entries`, `test_resolution.py::test_no_orphan_after_resolution`,
+  `test_rule_engine_reachability.py::test_all_chemical_signature_values_reachable`); R4 forbade touching them. Ruling:
+  exclude UNCLASSIFIED from the two ontology pins, defer it in reachability until T-AUD-372. Author missed them because
+  step 1 was DEFERRED, not simulated.
