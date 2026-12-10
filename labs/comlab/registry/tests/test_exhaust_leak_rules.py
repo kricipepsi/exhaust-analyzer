@@ -100,18 +100,31 @@ def test_post_cat_downstream_o2_evidence():
 
 
 def test_probe_tip_hc_o2_evidence():
-    """At least one rule must use HC + O2 OBD evidence — probe-tip/manifold dilution signal."""
+    """EL-003 keeps its O2 rise and has no HC row: an air leak dilutes the sample, so HC falls (S032)."""
     rs = _load_ruleset()
-    found_hc = False
-    found_o2 = False
-    for rule in rs.rules:
-        for obd in rule.obd_evidence:
-            if obd.pid == "hc" and obd.operator == "ge":
-                found_hc = True
-            if obd.pid == "o2" and obd.operator == "ge":
-                found_o2 = True
-    assert found_hc, "No rule uses HC OBD evidence — probe-tip leak path not covered"
-    assert found_o2, "No rule uses O2 OBD evidence — probe-tip leak path not covered"
+    rule = next(r for r in rs.rules if r.rule_id == "EL-003")
+    pids = [obd.pid for obd in rule.obd_evidence]
+    assert "hc" not in pids, "EL-003: hc row present — dilution lowers HC (S032)"
+    assert any(obd.pid == "o2" and obd.operator == "ge" for obd in rule.obd_evidence), (
+        "EL-003: missing o2 ge OBD evidence — probe-tip leak path not covered"
+    )
+
+
+def test_t_aud_354_fix_values():
+    """T-AUD-354: EL-001 LTFT edge at S030 problem onset (+10 %); EL-003 hc row deleted (S032)."""
+    data = json.loads(EXHAUST_LEAK_FILE.read_text())
+    rules = {r["rule_id"]: r for r in data["rules"]}
+    expected = {
+        ("EL-001", "longft1"): ("ge", 10.0),  # CK0401
+    }
+    for (rule_id, pid), edge in expected.items():
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
+        assert (rows[0]["operator"], rows[0]["value"]) == edge, f"{rule_id} {pid}: {rows[0]}"
+    deleted = [("EL-003", "hc")]  # CK0406
+    for rule_id, pid in deleted:
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert rows == [], f"{rule_id}: {pid} row should be deleted, got {rows}"
 
 
 # ---------------------------------------------------------------------------

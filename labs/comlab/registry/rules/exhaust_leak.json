@@ -17,7 +17,7 @@
         {
           "pid": "longft1",
           "operator": "ge",
-          "value": 8.0,
+          "value": 10.0,
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a72"
@@ -94,7 +94,7 @@
     {
       "rule_id": "EL-003",
       "fault_family": "exhaust_leak",
-      "description": "Probe-tip or manifold leak \u2014 false air enters at sample probe, header flange, or exhaust joint: HC and O2 both read elevated from dilution (ambient air mixes with exhaust sample). No DTC required \u2014 the gas chemistry is the primary signal. Differentiated from EL-001 by HC elevation and absence of mandatory LTFT or DTC evidence",
+      "description": "Probe-tip or manifold leak \u2014 false air enters at sample probe, header flange, or exhaust joint: ambient air dilutes the exhaust sample, so HC, CO and CO2 fall and O2 rises (S032). No DTC required \u2014 the gas chemistry is the primary signal. Differentiated from EL-001 by the absence of mandatory LTFT or DTC evidence",
       "chemistry_evidence": [
         {
           "state": "EXHAUST_AIR_LEAK",
@@ -103,14 +103,6 @@
         }
       ],
       "obd_evidence": [
-        {
-          "pid": "hc",
-          "operator": "ge",
-          "value": 200.0,
-          "tier": "SUGGESTIVE",
-          "units": "ppm",
-          "wiki_ref": "GAS_VOCABULARY \u00a72"
-        },
         {
           "pid": "o2",
           "operator": "ge",
