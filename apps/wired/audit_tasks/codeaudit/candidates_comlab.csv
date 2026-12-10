@@ -1581,7 +1581,7 @@ K3209,labs/comlab/registry/rules/misfire.json,210,ec385b6293,NON_DOMAIN,"""DTC_V
 K3210,labs/comlab/registry/rules/misfire.json,214,f012a1d24b,NON_DOMAIN,"""rule_id"": ""MF-004"","
 K3211,labs/comlab/registry/rules/misfire.json,216,b021e1cefc,NON_DOMAIN,"""description"": ""Ghost misfire \u2014 ECU hallucinates P0300 from electrical noise, loose ground, or flywheel play despite pristine combustion chemistry"","
 K3212,labs/comlab/registry/rules/misfire.json,221,9de51da520,NON_DOMAIN,"""wiki_ref"": ""GAS_VOCABULARY \u00a73"""
-K3213,labs/comlab/registry/rules/misfire.json,228,6555f00168,,"""value"": 50.0,"
+K3213,labs/comlab/registry/rules/misfire.json,228,6abed9216f,,"""value"": 35.0,"
 K3214,labs/comlab/registry/rules/misfire.json,231,1ffc5c069a,NON_DOMAIN,"""wiki_ref"": ""GAS_VOCABULARY \u00a72"""
 K3215,labs/comlab/registry/rules/misfire.json,237,d453c8d78e,NON_DOMAIN,"""P0300"","
 K3216,labs/comlab/registry/rules/misfire.json,238,edd64f6bc5,NON_DOMAIN,"""P0301"","

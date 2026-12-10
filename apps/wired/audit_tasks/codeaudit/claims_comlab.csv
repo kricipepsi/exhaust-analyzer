@@ -419,7 +419,7 @@ CK0520,K3191,labs/comlab/registry/rules/misfire.json,162,longft1,≤ -10.0,%,"MF
 CK0521,K3202,labs/comlab/registry/rules/misfire.json,199,rule base_weight,0.8,score,MF-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0522,K3203,labs/comlab/registry/rules/misfire.json,202,,,,,NON_DOMAIN,,,
 CK0523,K3204,labs/comlab/registry/rules/misfire.json,203,,,,,NON_DOMAIN,,,
-CK0524,K3213,labs/comlab/registry/rules/misfire.json,228,hc,< 50.0,ppm,"MF-004 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,RESOLVED T-AUD-24j
+CK0524,K3213,labs/comlab/registry/rules/misfire.json,228,hc,≤ 35.0,ppm,"MF-004 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,RESOLVED T-AUD-24j
 CK0525,K3221,labs/comlab/registry/rules/misfire.json,256,rule base_weight,0.6,score,MF-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0526,K3222,labs/comlab/registry/rules/misfire.json,258,rule confidence_ceiling,0.7,score,MF-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0527,K3236,labs/comlab/registry/rules/misfire.json,290,hc,≥ 200.0,ppm,"MF-005 IGNITION_MISFIRE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §2,,
