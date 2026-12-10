@@ -226,11 +226,11 @@ CK0311,K2372,labs/comlab/registry/rules/cam_timing.json,105,rule base_weight,0.7
 CK0312,K2373,labs/comlab/registry/rules/cam_timing.json,107,rule confidence_ceiling,0.85,score,CT-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0320,K2397,labs/comlab/registry/rules/cam_timing.json,120,VVT_HISTORY DTC range,P0010-P0023,DTC,CT-005 gate,DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,"three rule descriptions give three VVT_HISTORY ranges (CT-005 P0010-P0023, CT-006 P0011-P0024, MW-006 P0010-P0025); by my knowledge the SAE J2012 camshaft actuator/timing codes run P0010-P0025; T-AUD-23c: defensible or too small, no fix"
 CK0321,K2397,labs/comlab/registry/rules/cam_timing.json,120,stft_b1 in_range,-5 – 5,%,"CT-005, SUGGESTIVE (trims near zero)",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
-CK0322,K2397,labs/comlab/registry/rules/cam_timing.json,120,ltft_b1 in_range,-5 – 5,%,"CT-005, SUGGESTIVE (trims near zero)",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
+CK0322,K2397,labs/comlab/registry/rules/cam_timing.json,120,ltft_b1 in_range,-8 – 8,%,"CT-005, SUGGESTIVE (trims near zero)",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
 CK0323,K2399,labs/comlab/registry/rules/cam_timing.json,126,stft_b1 in_range lower edge,-5.0,%,"CT-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
 CK0324,K2400,labs/comlab/registry/rules/cam_timing.json,127,stft_b1 in_range upper edge,5.0,%,"CT-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
-CK0325,K2403,labs/comlab/registry/rules/cam_timing.json,135,ltft_b1 in_range lower edge,-5.0,%,"CT-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
-CK0326,K2404,labs/comlab/registry/rules/cam_timing.json,136,ltft_b1 in_range upper edge,5.0,%,"CT-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
+CK0325,K2403,labs/comlab/registry/rules/cam_timing.json,135,ltft_b1 in_range lower edge,-8.0,%,"CT-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
+CK0326,K2404,labs/comlab/registry/rules/cam_timing.json,136,ltft_b1 in_range upper edge,8.0,%,"CT-005, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §10.3,,
 CK0327,K2423,labs/comlab/registry/rules/cam_timing.json,167,rule base_weight,0.7,score,CT-005,INTERNAL_PARAMETER,OBD_VOCABULARY §10.3,,
 CK0328,K2424,labs/comlab/registry/rules/cam_timing.json,169,rule confidence_ceiling,0.85,score,CT-005,INTERNAL_PARAMETER,OBD_VOCABULARY §10.3,,
 CK0329,K2429,labs/comlab/registry/rules/cam_timing.json,181,VVT_HISTORY DTC range,P0011-P0024,DTC,CT-006 gate,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,"three rule descriptions give three VVT_HISTORY ranges (CT-005 P0010-P0023, CT-006 P0011-P0024, MW-006 P0010-P0025); by my knowledge the SAE J2012 camshaft actuator/timing codes run P0010-P0025; T-AUD-23c: defensible or too small, no fix"
