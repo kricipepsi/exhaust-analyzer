@@ -567,7 +567,7 @@ This rule lives at the Gas Lab boundary but COMLab respects it — a `SAMPLE_INV
 
 ---
 
-## 17. Domain reference — Chemical signature enum (34 values; synced to code 2026-07-07)
+## 17. Domain reference — Chemical signature enum (35 values; synced to code 2026-07-07)
 
 These are the canonical fault-signature labels the Gas Lab emits in its `chemical_state` field. COMLab consumes them as opaque tokens and routes via the fault registry. Listed here so the vocabulary module can declare them as a sealed enum.
 
@@ -607,9 +607,10 @@ class ChemicalSignature(StrEnum):
     INCOMPLETE_OXIDATION               = "INCOMPLETE_OXIDATION"
     INCOMPLETE_COMBUSTION              = "INCOMPLETE_COMBUSTION"
     COOLANT_LEAK_INTERNAL              = "COOLANT_LEAK_INTERNAL"
+    UNCLASSIFIED                       = "UNCLASSIFIED"
 ```
 
-Note: `POA_SIGNATURE` uses underscores here (the source uses dashes / spaces — normalized for code). FU-2 doc-sync 2026-07-07 (T-SHIP-4): 30→34 — retired `WRONG_VALVE_TIMING` (T-GV2-1 cam-timing split), added the 3 `CAM_TIMING_*` states plus `INCOMPLETE_COMBUSTION` and `COOLANT_LEAK_INTERNAL`; list mirrors `labs/comlab/comlab/schemas/vocabulary.py::ChemicalSignature` exactly.
+Note: `POA_SIGNATURE` uses underscores here (the source uses dashes / spaces — normalized for code). FU-2 doc-sync 2026-07-07 (T-SHIP-4): 30→34 — retired `WRONG_VALVE_TIMING` (T-GV2-1 cam-timing split), added the 3 `CAM_TIMING_*` states plus `INCOMPLETE_COMBUSTION` and `COOLANT_LEAK_INTERNAL`; list mirrors `labs/comlab/comlab/schemas/vocabulary.py::ChemicalSignature` exactly. T-AUD-370: added UNCLASSIFIED (valid gas that no fault box decides; no family).
 
 ---
 

@@ -30,7 +30,7 @@ HC_FACTOR: float = 0.0025  # vocab: GAS_VOCABULARY §6 — ppm HC → effective 
 
 
 class ChemicalSignature(StrEnum):
-    """The 34-value canonical fault label emitted by GASLab.
+    """The 35-value canonical fault label emitted by GASLab.
 
     Mirror of ``OBD_VOCABULARY.md §17``, declared locally so GASLab has no
     cross-lab Python imports.  Source: ``GAS_VOCABULARY §3``.
@@ -70,6 +70,7 @@ class ChemicalSignature(StrEnum):
     INCOMPLETE_OXIDATION = "INCOMPLETE_OXIDATION"  # vocab: GAS_VOCABULARY §3
     INCOMPLETE_COMBUSTION = "INCOMPLETE_COMBUSTION"  # vocab: GAS_VOCABULARY §3
     COOLANT_LEAK_INTERNAL = "COOLANT_LEAK_INTERNAL"  # vocab: GAS_VOCABULARY §3
+    UNCLASSIFIED = "UNCLASSIFIED"  # vocab: GAS_VOCABULARY §3 — valid gas that no fault box decides (T-AUD-370)
 
 
 class LambdaBand(StrEnum):

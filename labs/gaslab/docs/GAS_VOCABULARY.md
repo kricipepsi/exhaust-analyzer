@@ -83,7 +83,7 @@ Internal field names use the short form (`hc`, `co`, `co2`, `o2`, `nox`) for erg
 
 ---
 
-## 3. `ChemicalSignature` — the 34-value contract enum
+## 3. `ChemicalSignature` — the 35-value contract enum
 
 Single source of truth: `OBD_VOCABULARY.md` §17. Repeated here so GASLab can declare it without importing COMLab (per `SEMANTIC_CONTRACT.md` §1 — no cross-lab imports except DNALab).
 
@@ -132,6 +132,7 @@ class ChemicalSignature(StrEnum):
     INCOMPLETE_OXIDATION               = "INCOMPLETE_OXIDATION"
     INCOMPLETE_COMBUSTION              = "INCOMPLETE_COMBUSTION"
     COOLANT_LEAK_INTERNAL              = "COOLANT_LEAK_INTERNAL"
+    UNCLASSIFIED                       = "UNCLASSIFIED"
 ```
 
 ### 3.1 Per-value DNA gate summary
@@ -172,6 +173,7 @@ class ChemicalSignature(StrEnum):
 | `INCOMPLETE_OXIDATION` | none | 7.30 |
 | `INCOMPLETE_COMBUSTION` | none | 7.31 |
 | `COOLANT_LEAK_INTERNAL` | none | 7.32 |
+| `UNCLASSIFIED` | none (no fault box decides the reading; T-AUD-370) | — |
 
 When DNA confidence is `PARTIAL` or `NONE`, the gated values fall out of the candidate set unless DNA still confirms the equipment. See wiki §10 for the full scope-shrinkage table.
 

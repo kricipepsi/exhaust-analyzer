@@ -33,7 +33,7 @@ class EvidenceTier(StrEnum):
 
 
 class ChemistryState(StrEnum):
-    """Mirror of GASLab ``ChemicalSignature`` (34 values).
+    """Mirror of GASLab ``ChemicalSignature`` (35 values).
 
     Source: ``GASLab/gaslab/contracts.py``; vocabulary: ``GAS_VOCABULARY §3``.
     Updated: 2026-06-21.
@@ -73,6 +73,7 @@ class ChemistryState(StrEnum):
     INCOMPLETE_OXIDATION = "INCOMPLETE_OXIDATION"
     INCOMPLETE_COMBUSTION = "INCOMPLETE_COMBUSTION"
     COOLANT_LEAK_INTERNAL = "COOLANT_LEAK_INTERNAL"
+    UNCLASSIFIED = "UNCLASSIFIED"
 
 
 class FaultFamily(StrEnum):

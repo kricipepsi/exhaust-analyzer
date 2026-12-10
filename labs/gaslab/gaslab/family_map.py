@@ -61,6 +61,6 @@ SIGNATURE_TO_FAMILY: dict[ChemicalSignature, str] = {
     ChemicalSignature.INCOMPLETE_COMBUSTION: "misfire",  # wiki: GAS_WIKI §7.31
     ChemicalSignature.COOLANT_LEAK_INTERNAL: "mechanical_wear",  # wiki: GAS_WIKI §7.32
 }
-"""Exhaustive mapping from GASLab signatures to canonical fusion families."""
+"""Mapping from GASLab signatures to canonical fusion families: every value except ``UNCLASSIFIED``."""
 
 __all__ = ["CANONICAL_FAMILIES", "SIGNATURE_TO_FAMILY"]

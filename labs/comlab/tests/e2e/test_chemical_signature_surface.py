@@ -15,7 +15,8 @@ class TestChemicalSignatureGuard:
         from comlab.schemas.vocabulary import ChemicalSignature
 
         values = {m.value for m in ChemicalSignature}
-        assert len(ChemicalSignature) == 34, len(ChemicalSignature)
+        assert len(ChemicalSignature) == 35, len(ChemicalSignature)
+        assert "UNCLASSIFIED" in values
         assert "WRONG_VALVE_TIMING" not in values
         assert {
             "CAM_TIMING_RETARDED_MAP",

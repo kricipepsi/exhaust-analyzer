@@ -240,7 +240,7 @@ class FaultFamily(StrEnum):
 
 
 class ChemicalSignature(StrEnum):
-    """34 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
+    """35 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
 
     COMLab consumes these as opaque labels and routes through the fault registry
     per the DTC reverse-lookup table in DTC_VOCABULARY.md §13.
@@ -285,6 +285,7 @@ class ChemicalSignature(StrEnum):
     INCOMPLETE_OXIDATION = "INCOMPLETE_OXIDATION"  # vocab: GAS_VOCABULARY §3 — incomplete combustion; consumer: fault_atlas_router confidence capping → multi-candidate branch
     INCOMPLETE_COMBUSTION = "INCOMPLETE_COMBUSTION"  # vocab: GAS_VOCABULARY §3 — compression-loss partial combustion; consumer: mechanical_wear + non_starter families
     COOLANT_LEAK_INTERNAL = "COOLANT_LEAK_INTERNAL"  # vocab: GAS_VOCABULARY §3 — coolant-in-combustion-chamber; consumer: ERR-MW-002
+    UNCLASSIFIED = "UNCLASSIFIED"  # vocab: GAS_VOCABULARY §3 — valid gas that no fault box decides (T-AUD-370); consumer: registry integration_shim no chemistry evidence
 
 
 class SampleValidity(StrEnum):

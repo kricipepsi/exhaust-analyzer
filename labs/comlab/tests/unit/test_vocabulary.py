@@ -39,7 +39,7 @@ DRIFT_CASES: list[tuple[type[StrEnum], str, int]] = [
     (V.O2SensorType, OBD, 2),
     (V.EngineStateBucket, OBD, 5),  # T-AUD-197 — OFF_TEST_POINT
     (V.FaultFamily, OBD, 12),  # lld: §3.1 — 9 original + catalyst/exhaust/ignition + mechanical/cam/non_starter
-    (V.ChemicalSignature, OBD, 34),
+    (V.ChemicalSignature, OBD, 35),
     (V.O2FailureMode, OBD, 4),
     (V.HistoricalFaultContext, OBD, 4),
     (V.DTCRoutingTag, DTC, 17),

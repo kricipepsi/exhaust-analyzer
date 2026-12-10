@@ -3,7 +3,7 @@ from gaslab.family_map import CANONICAL_FAMILIES, SIGNATURE_TO_FAMILY
 
 
 def test_all_32_signatures_mapped() -> None:
-    assert set(SIGNATURE_TO_FAMILY) == set(ChemicalSignature)
+    assert set(SIGNATURE_TO_FAMILY) == set(ChemicalSignature) - {ChemicalSignature.UNCLASSIFIED}
 
 
 def test_every_value_is_canonical() -> None:
@@ -26,3 +26,7 @@ def test_ambiguous_decisions_pinned() -> None:
 def test_gaslab_unreachable_families_absent() -> None:
     assert "ecu_fault" not in SIGNATURE_TO_FAMILY.values()
     assert "non_starter" not in SIGNATURE_TO_FAMILY.values()
+
+
+def test_t_aud_370_unclassified_has_no_family() -> None:
+    assert ChemicalSignature.UNCLASSIFIED not in SIGNATURE_TO_FAMILY

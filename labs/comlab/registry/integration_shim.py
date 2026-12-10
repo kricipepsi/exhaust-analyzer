@@ -542,8 +542,9 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
 
     Hard-absence rules:
       - ``chemistry_state`` is ``None`` when ``gas_lab_output`` is missing, when
-        ``sample_validity == "INVALID"``, or when ``chemical_state`` is not a
-        recognised ``ChemistryState`` member.
+        ``sample_validity == "INVALID"``, when ``chemical_state`` is not a
+        recognised ``ChemistryState`` member, or when it is ``UNCLASSIFIED``
+        (no fault box decided the reading; T-AUD-370).
       - ``dtcs`` is ``[]`` when ``dtc_lab_output.confirmed_dtcs`` is missing.
       - ``obd_pids`` is pre-resolved via ``_resolve_pid_from_payload`` for every
         PID in the dispatch table.
@@ -556,6 +557,8 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         try:
             chemistry_state = ChemistryState(chem_raw)
         except ValueError:
+            chemistry_state = None
+        if chemistry_state is ChemistryState.UNCLASSIFIED:
             chemistry_state = None
 
     dtc = payload.get("dtc_lab_output") or {}

@@ -36,8 +36,10 @@ from registry.integration_shim import (
     RegistryV2Router,
     _DEFAULT_RULES_DIR,
     _EXPECTED_RULE_FILES,
+    _build_observation,
     _resolve_pid_from_payload,
 )
+from registry.schema_v2 import ChemistryState
 
 
 # =============================================================================
@@ -1210,3 +1212,12 @@ def test_freeze_frame_trims_follow_ff_coolant(ect: float, expected: float | None
     }
     assert _resolve_pid_from_payload(payload, "shrtft1") == expected
     assert _resolve_pid_from_payload(payload, "ltft_b1") == expected
+
+
+def test_t_aud_370_unclassified_is_no_evidence() -> None:
+    """T-AUD-370 R3: UNCLASSIFIED is a member but gives no chemistry evidence."""
+    assert ChemistryState("UNCLASSIFIED") is ChemistryState.UNCLASSIFIED
+    obs = _build_observation(
+        {"gas_lab_output": {"chemical_state": "UNCLASSIFIED", "sample_validity": "VALID"}}
+    )
+    assert obs.chemistry_state is None
