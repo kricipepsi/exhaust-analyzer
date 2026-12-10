@@ -247,8 +247,6 @@ _DTC_ROUTING_TAG_FAMILY_HINTS: dict[DTCRoutingTag, frozenset[FaultFamily]] = {
     DTCRoutingTag.CATALYST_HISTORY: frozenset({FaultFamily.CATALYST_FAILURE}),
     DTCRoutingTag.O2_HISTORY: frozenset({FaultFamily.SENSOR_FAULT}),
     DTCRoutingTag.VVT_HISTORY: frozenset({FaultFamily.CAM_TIMING}),
-    DTCRoutingTag.THERMAL_HISTORY: frozenset({FaultFamily.OVERHEATING}),
-    DTCRoutingTag.COOLANT_SYSTEM_MALFUNCTION: frozenset({FaultFamily.OVERHEATING}),
     DTCRoutingTag.ECU_INTERNAL_HISTORY: frozenset({FaultFamily.ECU_FAULT}),
 }
 

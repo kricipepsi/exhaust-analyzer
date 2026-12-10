@@ -101,16 +101,6 @@ mappings:
     #        sensor faults, not ignition faults.  The sensor reports knock
     #        that may or may not be present.
 
-  THERMAL_HISTORY:
-    family: mechanical_wear
-    # wiki: REG-1 — thermostat/coolant-temperature sensor faults (P0116,
-    #        P0128) often indicate cooling-system mechanical degradation.
-
-  COOLANT_SYSTEM_MALFUNCTION:
-    family: mechanical_wear
-    # wiki: REG-1 — coolant system malfunction (P0128/P0117 in OL_FAULT)
-    #        signals cooling-system mechanical wear.
-
   CYLINDER_FLUID_MISFIRE:
     family: misfire
     # wiki: REG-1 — P030x in CL with coolant evidence; fluid-induced
