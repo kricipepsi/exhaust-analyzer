@@ -16,63 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-GASA-43` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt atlas oil 43 |
-| `T-GASA-44` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt atlas oil 44 |
-| `T-GASA-45` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt atlas oil 45 |
-| `T-GASA-46` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt atlas oil 46 |
-| `T-GASA-47` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt atlas valve 47 |
-| `T-GASA-48` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt atlas valve 48 |
-| `T-GASA-49` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt atlas valve 49 |
-| `T-GASA-50` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt catalyst 50 |
-| `T-GASA-51` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt catalyst 51 |
-| `T-GASA-52` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt tactics 52 |
-| `T-GASA-53` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt tactics 53 |
-| `T-GASA-54` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt era sources 54 |
-| `T-GASA-55` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | threshold prompt vocab sources 55 |
+| `T-GASA-57` | `repo\labs\gaslab\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | cam map co floor no legal override |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-GASA-43` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-43.md` is a complete research prompt for the 22 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-43 (W0560-W0585; subject: fault atl
-  `repo\labs\gaslab\audit_tasks/T-GASA-43_threshold_prompt_atlas_oil_43(2).md`
-
-**`T-GASA-44` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-44.md` is a complete research prompt for the 22 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-44 (W0586-W0611; subject: fault atl
-  `repo\labs\gaslab\audit_tasks/T-GASA-44_threshold_prompt_atlas_oil_44(2).md`
-
-**`T-GASA-45` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-45.md` is a complete research prompt for the 22 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-45 (W0612-W0633; subject: fault atl
-  `repo\labs\gaslab\audit_tasks/T-GASA-45_threshold_prompt_atlas_oil_45(2).md`
-
-**`T-GASA-46` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-46.md` is a complete research prompt for the 21 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-46 (W0634-W0669; subject: fault atl
-  `repo\labs\gaslab\audit_tasks/T-GASA-46_threshold_prompt_atlas_oil_46(2).md`
-
-**`T-GASA-47` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-47.md` is a complete research prompt for the 25 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-47 (W0697-W0722; subject: fault atl
-  `repo\labs\gaslab\audit_tasks/T-GASA-47_threshold_prompt_atlas_valve_47(2).md`
-
-**`T-GASA-48` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-48.md` is a complete research prompt for the 25 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-48 (W0723-W0749; subject: fault atl
-  `repo\labs\gaslab\audit_tasks/T-GASA-48_threshold_prompt_atlas_valve_48(2).md`
-
-**`T-GASA-49` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-49.md` is a complete research prompt for the 24 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-49 (W0750-W0814; subject: fault atl
-  `repo\labs\gaslab\audit_tasks/T-GASA-49_threshold_prompt_atlas_valve_49(2).md`
-
-**`T-GASA-50` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-50.md` is a complete research prompt for the 17 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-50 (W0858-W0887; subject: catalyst
-  `repo\labs\gaslab\audit_tasks/T-GASA-50_threshold_prompt_catalyst_50(2).md`
-
-**`T-GASA-51` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-51.md` is a complete research prompt for the 16 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-51 (W0888-W0910; subject: catalyst
-  `repo\labs\gaslab\audit_tasks/T-GASA-51_threshold_prompt_catalyst_51(2).md`
-
-**`T-GASA-52` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-52.md` is a complete research prompt for the 16 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-52 (W0933-W0955; subject: diagnosti
-  `repo\labs\gaslab\audit_tasks/T-GASA-52_threshold_prompt_tactics_52(2).md`
-
-**`T-GASA-53` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-53.md` is a complete research prompt for the 15 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-53 (W0956-W0986; subject: diagnosti
-  `repo\labs\gaslab\audit_tasks/T-GASA-53_threshold_prompt_tactics_53(2).md`
-
-**`T-GASA-54` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-54.md` is a complete research prompt for the 18 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-54 (W0999-W1090; subject: era-speci
-  `repo\labs\gaslab\audit_tasks/T-GASA-54_threshold_prompt_era_sources_54(2).md`
-
-**`T-GASA-55` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/research_prompts/RESEARCH_T-GASA-55.md` is a complete research prompt for the 17 open DIAGNOSTIC_THRESHOLD claims of slice T-GASA-55 (W1092-W1341; subject: the gas v
-  `repo\labs\gaslab\audit_tasks/T-GASA-55_threshold_prompt_vocab_sources_55(2).md`
+**`T-GASA-57` · owner: `repo\labs\gaslab\audit_tasks\PROGRESS.md` · 2/5** — The CAM_TIMING_RETARDED_MAP rich-CO floor of the high-idle reading (P3) is always the signature floor `_CAM_MAP_CO_FLOOR_2500` (1.5 %, W0704).
+  `repo\labs\gaslab\audit_tasks/T-GASA-57_cam_map_co_floor_no_legal_override(2).md`
 
 ## Distribution
 
-- **2/5** — 13: T-GASA-43, T-GASA-44, T-GASA-45, T-GASA-46, T-GASA-47, T-GASA-48, T-GASA-49, T-GASA-50, T-GASA-51, T-GASA-52, T-GASA-53, T-GASA-54, T-GASA-55
+- **2/5** — 1: T-GASA-57
