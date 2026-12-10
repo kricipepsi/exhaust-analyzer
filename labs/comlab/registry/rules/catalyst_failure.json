@@ -278,12 +278,20 @@
       ],
       "obd_evidence": [
         {
-          "pid": "obd_lambda",
-          "operator": "le",
-          "value": 0.1,
+          "pid": "lambda_perception_delta",
+          "operator": "ge",
+          "value": 0.08,
           "tier": "SUGGESTIVE",
           "units": "",
-          "wiki_ref": "OBD_VOCABULARY \u00a73"
+          "wiki_ref": "OBD_VOCABULARY \u00a712.5"
+        },
+        {
+          "pid": "lambda_perception_delta",
+          "operator": "le",
+          "value": -0.08,
+          "tier": "SUGGESTIVE",
+          "units": "",
+          "wiki_ref": "OBD_VOCABULARY \u00a712.5"
         }
       ],
       "dtc_evidence": [
@@ -308,7 +316,7 @@
       ],
       "source_wiki_refs": [
         "GAS_VOCABULARY \u00a73",
-        "OBD_VOCABULARY \u00a73",
+        "OBD_VOCABULARY \u00a712.5",
         "DTC_VOCABULARY \u00a74"
       ]
     },
