@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-409` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | mf o2 floor survey 409 |
+| `T-AUD-394` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | maf per litre gates |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-409` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `repo/apps/wired/audit_tasks/surveys/T-AUD-409_mf_o2_floor.md` answers Q1-Q5 of R1, each answer with a `path:line` quote or the exact command and output.
-  `repo\apps\wired\audit_tasks/T-AUD-409_mf_o2_floor_survey_409(2).md`
+**`T-AUD-394` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — LC-003 and SF-004 judge the MAF reading as g/s per litre of displacement at warm idle only: LC-003 (under-read) when `maf_per_litre < 0.30`, SF-004 (over-report) when `maf_per_litre > 3.5`.
+  `repo\apps\wired\audit_tasks/T-AUD-394_maf_per_litre_gates(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-409
+- **3/5** — 1: T-AUD-394
