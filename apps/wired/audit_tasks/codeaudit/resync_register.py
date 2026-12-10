@@ -16,6 +16,7 @@ import argparse
 import csv
 import difflib
 import hashlib
+import io
 import subprocess
 import sys
 from pathlib import Path
@@ -67,6 +68,60 @@ def write_csv(p: Path, fields: list[str], rows: list[dict[str, str]]) -> None:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+
+
+def render_csv(fields: list[str], rows: list[dict[str, str]]) -> str:
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue()
+
+
+def cell_span(t: str, n: int) -> tuple[int, int]:
+    """Start and end offsets of cell n (0-based) in one CSV text line, quotes included."""
+    i = s = 0
+    for k in range(n + 1):
+        s = i
+        if t.startswith('"', i):
+            i = t.index('"', i + 1)
+            while t.startswith('""', i):
+                i = t.index('"', i + 2)
+            i += 1
+        while i < len(t) and t[i] not in ",\r\n":
+            i += 1
+        if k < n:
+            i += 1
+    return s, i
+
+
+def sync_crosscheck(folder: Path, new_line: dict[str, int], apply: bool) -> int:
+    """T-AUD-362: set `line` in each crosscheck_*.csv row whose claim_id is a re-keyed claim; return the rows changed.
+    A file is rewritten by the csv module when that reproduces it byte for byte, else by replacing the `line` cell
+    on the row's own text line. Nothing is written without apply."""
+    total = 0
+    for p in sorted(folder.glob("crosscheck_*.csv")):
+        raw = p.read_bytes().decode("utf-8")
+        fields, rows = read_csv(p)
+        same = render_csv(fields, rows) == raw
+        text = raw.splitlines(keepends=True)
+        ln = fields.index("line")
+        key = fields[:ln + 1]  # the row's text line starts with these cells (claim_id, file, line)
+        hit = 0
+        for r in rows:
+            m = new_line.get(r["claim_id"])
+            if m is None or r["line"] == str(m):
+                continue
+            if not same:
+                i = next(i for i, t in enumerate(text) if next(csv.reader([t]))[:ln + 1] == [r[f] for f in key])
+                s, e = cell_span(text[i], ln)
+                text[i] = text[i][:s] + text[i][s:e].replace(r["line"], str(m)) + text[i][e:]
+            r["line"] = str(m)
+            hit += 1
+        if hit and apply:
+            p.write_bytes((render_csv(fields, rows) if same else "".join(text)).encode("utf-8"))
+        total += hit
+    return total
 
 
 def main() -> int:
@@ -123,8 +178,13 @@ def main() -> int:
     for k in claims:
         if k["cand_id"] in remap:
             k["line"] = str(remap[k["cand_id"]])
+    xc = 0  # wiki and docs registers change no crosscheck file
+    if a.register.endswith("-code"):
+        xc = sync_crosscheck(HERE, {k["claim_id"]: remap[k["cand_id"]] for k in claims if k["cand_id"] in remap},
+                             a.apply)
     print(f"RESYNC {a.register} base={a.base} moved {moved} changed {changed} gone {gone}"
-          f" claims re-keyed {sum(1 for k in claims if k['cand_id'] in remap)}" + ("" if a.apply else " (dry run)"))
+          f" claims re-keyed {sum(1 for k in claims if k['cand_id'] in remap)} crosscheck rows {xc}"
+          + ("" if a.apply else " (dry run)"))
     if a.apply:
         write_csv(cand_p, cfields, cands)
         write_csv(claim_p, kfields, claims)

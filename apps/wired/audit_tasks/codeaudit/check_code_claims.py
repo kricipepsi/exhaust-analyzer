@@ -63,6 +63,20 @@ def mojibake(s: str) -> bool:
         return False
 
 
+def crosscheck_errors(folder: Path, pre: str, by_id: dict[str, dict[str, str]]) -> list[str]:
+    """T-AUD-362: a crosscheck row of one of this group's claims carries the claim's line. A row whose claim is in
+    no claims file (retired or dropped) is not checked here."""
+    errors: list[str] = []
+    for p in sorted(folder.glob("crosscheck_*.csv")):
+        with p.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                k = by_id.get(r["claim_id"])
+                if r["claim_id"].startswith(pre) and k is not None and r["line"] != k["line"]:
+                    errors.append(f"ERROR crosscheck {p.name} {r['claim_id']}: line {r['line']}, "
+                                  f"claims line {k['line']}")
+    return errors
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--group", choices=sorted(PREFIX), required=True)
@@ -133,6 +147,7 @@ def main() -> int:
                 errors.append(f"ERROR {cid}: same_as {s} is not a claim_id")
             elif by_id[s]["cand_id"] == r["cand_id"]:
                 errors.append(f"ERROR {cid}: same_as points into its own line")
+    errors += crosscheck_errors(HERE, pre, by_id)
     for c in cands.values():
         if not c["auto"] and in_scope(c["file"]) and c["cand_id"] not in covered:
             errors.append(f"ERROR uncovered {c['cand_id']} {c['file']}:{c['line']}")
