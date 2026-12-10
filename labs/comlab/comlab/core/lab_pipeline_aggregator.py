@@ -553,6 +553,7 @@ class LabPipelineAggregator:
                 "resolved_horizon": request.metadata.resolved_horizon,
                 "cylinder_count": request.metadata.cylinder_count,
                 "engine_displacement_liters": request.metadata.engine_displacement_liters,
+                "cylinder_count_decoded": request.metadata.cylinder_count_decoded,  # T-AUD-407; None = unknown
                 "degradation_mode": degradation_mode,
                 "fuel_delivery_type": request.metadata.fuel_delivery_type,  # consumer: integration_shim._hardware_gate
             },

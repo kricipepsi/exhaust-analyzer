@@ -157,6 +157,8 @@ class SessionMetadata(BaseModel):
     # T-COMA-18 (F-C1-6): VIN decode; None = not sent. consumer: registry/integration_shim.py::_hardware_gate
     engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)
     # T-AUD-393: real VIN decode only; None = unknown. consumer: registry/integration_shim.py::_resolve_derived
+    cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)
+    # T-AUD-407: real VIN decode only; None = unknown (cylinder_count above carries wired's `or 4`).
 
     @field_validator("resolved_horizon", mode="before")
     @classmethod
@@ -555,6 +557,7 @@ class OrchestratorInboundRequest(BaseModel):
             schema_version=vd.schema_version,
             vin_confidence=vin.confidence,
             engine_displacement_liters=vin.engine_displacement_liters,
+            cylinder_count_decoded=vin.cylinder_count,  # T-AUD-407: VinDNA validates it to [2, 12]
         )
         if not out.get("symptom_dna") and vd.symptom_dna:
             out["symptom_dna"] = vd.symptom_dna

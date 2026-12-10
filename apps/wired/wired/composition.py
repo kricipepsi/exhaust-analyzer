@@ -429,6 +429,12 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
     displacement = None
     if vin_dna.get("confidence") != "NONE" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:
         displacement = float(litres)
+    # T-AUD-407: the decoder's count only; 0 (unknown), the fallback's 4 (confidence NONE), a non-int or a value
+    # outside SessionMetadata's [2, 12] is unknown. cylinder_count below keeps its `or 4` for its other consumers.
+    count = vin_dna.get("cylinder_count")
+    cylinders = None
+    if vin_dna.get("confidence") != "NONE" and type(count) is int and 2 <= count <= 12:
+        cylinders = count
 
     return SessionMetadata(
         session_id=uuid.uuid4(),
@@ -440,6 +446,7 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
         fuel_delivery_type=vin_dna.get("fuel_delivery_type") or None,
         # consumer: registry/integration_shim.py::_hardware_gate (T-COMA-18, F-C1-6)
         engine_displacement_liters=displacement,  # consumer: registry/integration_shim.py::_resolve_derived (T-AUD-393)
+        cylinder_count_decoded=cylinders,  # consumer: the MW-007 derived pid (T-AUD-408)
     )
 
 
