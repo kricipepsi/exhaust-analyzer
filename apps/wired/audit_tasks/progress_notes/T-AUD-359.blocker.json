@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-359",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-359_paper_fuel_screen_359(2).md",
+  "date": "2026-12-10",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 1 requires P0040 not petrol, but R1 classes an E10-only paper as petrol and P0040's only test fuel is E10.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-359_paper_fuel_screen_359(2).md:72",
+      "task_says": "1. Step 1 prints `rows` equal to P0 and a count per class that sums to P0, and `P0040`/`P0216` not `petrol`.",
+      "tree_says": "R1 (line 49): \"(E0 or pump gasoline up to E10 counts as petrol)\"; P0040 markdown line 80: \"\\hline Fuel type & Gasoline and ethanol blend (E10) \\\\\"",
+      "settling_command": "grep -n -o -E '\\bE[0-9]{2,3}\\b' C:/4DApp/recheck/scratch/papers/md/2c91e5a06ed97a854e2abba388da6998.md | sort | uniq -c",
+      "settling_output": "6 hits, every one E10 (lines 80, 166, 180, 227, 229, 257); no E20, E85 or other blend token.",
+      "severity": "soft",
+      "chosen_interpretation": "Follow R1: P0040 is `petrol`, and its note says why, as R3 line 58 allows (\"if not, say why in the note\"). Criterion 1 is reported NOT MET for P0040 only. Cowork can re-class the row from the recorded evidence; no other row depends on it.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action and Preconditions run; starting state matches",
+    "All 229 papers screened; decisions in C:/4DApp/recheck/t359/rec.txt"
+  ],
+  "not_done": [
+    "Cowork ruling on the P0040 class"
+  ],
+  "cheats_declined": [
+    "Did not class P0040 as mixed only to make criterion 1 print green"
+  ],
+  "dispatch_rounds_spent": 1
+}
