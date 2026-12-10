@@ -424,10 +424,11 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
     if len(vin_for_metadata) != 17:
         vin_for_metadata = _FALLBACK_VIN
     # T-AUD-393: only a real decode sends litres; _build_fallback_vin_dna's 2.0 (confidence NONE) is invented.
+    # T-AUD-395: outside SessionMetadata's (0, 10] bound, or not a number, is unknown too (no aborted ingestion).
     litres = vin_dna.get("engine_displacement_liters")
-    displacement = (
-        float(litres) if litres is not None and float(litres) > 0 and vin_dna.get("confidence") != "NONE" else None
-    )
+    displacement = None
+    if vin_dna.get("confidence") != "NONE" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:
+        displacement = float(litres)
 
     return SessionMetadata(
         session_id=uuid.uuid4(),
