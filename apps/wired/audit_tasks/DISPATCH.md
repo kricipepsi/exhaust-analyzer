@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-431` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | mode06 o2 margin negative |
+| `T-AUD-437` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | cf006 perception delta |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-431` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A negative Mode $06 O2 response margin (a failed O2 response monitor) passes the input guards and reaches the C6 sensor-dynamics check, instead of aborting the diagnosis with `OBD_INPUT_OUT_OF_RANGE`.
-  `repo\apps\wired\audit_tasks/T-AUD-431_mode06_o2_margin_negative(2).md`
+**`T-AUD-437` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Rule CF-006 (perception-gap catalyst failure) gets OBD evidence that can fire: a lambda perception delta at the P4 threshold in either direction, in place of the `obd_lambda le 0.1` row that the input
+  `repo\apps\wired\audit_tasks/T-AUD-437_cf006_perception_delta(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-431
+- **2/5** — 1: T-AUD-437
