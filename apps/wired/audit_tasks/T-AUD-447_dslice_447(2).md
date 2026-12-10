@@ -21,7 +21,7 @@
 ### Routing ###
 `audit`, row T-AUD-447 (T-AUD-428 split strictly: wiki-only OPEN slice D03 of 29,
 `C:/4DApp/external_research/backlog_20261210/D03_wiki_only.csv`). Data row in the app clone `C:/4DApp/repo`, on the
-shared branch `audit-T-AUD-446`, which holds every row of the batch T-AUD-446..465. Tier 2: search the local
+shared branch `audit-T-AUD-446`, which holds every row of the batch T-AUD-446..473. Tier 2: search the local
 literature for 25 facts and rule each one, or group it into a research question.
 - **Test length: 1/5.** One check command (a few seconds).
 - **Runs real compute: NO.**
@@ -101,7 +101,7 @@ audit-T-AUD-446
 wrote RULING_T-AUD-447.csv (25 facts) and QUESTIONS_T-AUD-447.csv (header only)
 ```
 The branch line is `audit-T-AUD-446`. `git status --porcelain` lists nothing, or only the files of
-the other rows of T-AUD-446..465 (their `RULING_`/`QUESTIONS_` files, notes and RESULTs). The last line is P0.
+the other rows of T-AUD-446..473 (their `RULING_`/`QUESTIONS_` files, notes and RESULTs). The last line is P0.
 
 ### Success criteria ###
 1. Step 1 prints P1 and exits 0.
@@ -138,7 +138,7 @@ Expected: `checked`, and no `MISSING` line.
 - `dslice.py`, `ruling.py` and `source_tiers/`: Cowork owns them; a wrong frame or tier is a hand-back, not an edit.
   An untiered document stays untiered here.
 - The wiki or code value of a CONTRADICTED fact: a fix row after review.
-- The facts of the other slices (the other rows of T-AUD-446..465 own them).
+- The facts of the other slices (the other rows of T-AUD-446..473 own them).
 
 ### Verification ###
 In-scope gates (blocking). Run in Git Bash.
@@ -152,7 +152,7 @@ git status --porcelain
 Expected:
 - step 1: P1, exit 0.
 - step 2: only the paths of `### Files to touch ###`, plus the same four kinds of file of the parallel rows
-  of T-AUD-446..465 (operator 2026-12-10: implementers run in parallel when they touch different files). Never stage or
+  of T-AUD-446..473 (operator 2026-12-10: implementers run in parallel when they touch different files). Never stage or
   edit those. Commit your four files by explicit path.
 
 Repo-wide gates: none (no code changes).

@@ -16,7 +16,7 @@ T-AUD-446; its sidecar `authoring/T-AUD-446.author.md` holds the tool rehearsal 
 | step 2 | DEFERRED | only the four Files to touch and the parallel rows' files |
 
 ### Exclusivity ###
-Writes only RULING_/QUESTIONS_T-AUD-459.csv, its note and RESULT; the other rows of T-AUD-446..465 write their own.
+Writes only RULING_/QUESTIONS_T-AUD-459.csv, its note and RESULT; the other rows of T-AUD-446..473 write their own.
 Shared branch `audit-T-AUD-446` (cut by Cowork from `audit-T-GASA-59` before the first launch).
 
 ### Progress hook ###
