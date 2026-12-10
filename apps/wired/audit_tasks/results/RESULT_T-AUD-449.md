@@ -54,6 +54,9 @@ Parallel rows' untracked files (T-AUD-446, T-AUD-448: RULING, QUESTIONS, progres
 $ git -C C:/4DApp/repo branch --show-current
 audit-T-AUD-446
 $ git -C C:/4DApp/repo log --oneline 80d5a092..HEAD   (80d5a092 = HEAD at First action)
+804e0a51 ledger(T-AUD-447): accept; register answer row T-AUD-476
+48f9e8ca docs(T-AUD-449): progress note and RESULT
+1ed5e5d2 audit(T-AUD-447): apply D03 ruling (1 PARTLY) to RULINGS.csv; FACTS rebuilt (OPEN 914, PARTLY 313)
 f4a1cf8f audit(T-AUD-449): local ruling of D05 wiki-only slice (25 facts, 5 questions)
 ```
-A second commit adds the note and this RESULT (`docs(T-AUD-449): progress note and RESULT`).
+This row's commits are f4a1cf8f, 48f9e8ca and the commit that adds this branch/log update. 1ed5e5d2 and 804e0a51 are Cowork's T-AUD-447 commits on the shared branch. After them, step 1 still prints P1.
