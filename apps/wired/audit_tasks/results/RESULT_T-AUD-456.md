@@ -36,9 +36,12 @@ Branch and log:
 $ git -C repo branch --show-current
 audit-T-AUD-446
 $ git -C repo log --oneline b79f8702..HEAD
+937f5a96 docs(T-AUD-456): RESULT
 204c7a11 data(T-AUD-456): local ruling of D12 slice (2 CONFIRMED, 4 PARTLY, 19 OPEN, 8 questions)
+0a6706a9 ledger(T-AUD-455): accept; answer row T-AUD-485
+650644fa audit(T-AUD-455): apply D11 ruling to RULINGS.csv; FACTS rebuilt
 ```
-(The `docs(T-AUD-456): RESULT` commit that adds this file comes after it.) Base `b79f8702` is the branch HEAD at my start (`docs(T-AUD-455): RESULT`).
+Base `b79f8702` is the branch HEAD at my start (`docs(T-AUD-455): RESULT`). Cowork made the two T-AUD-455 commits on the shared branch while I worked; they are not mine. My commits are 204c7a11 and 937f5a96, plus the commit that fixes this log block. All are on `audit-T-AUD-446`.
 
 ## Criteria
 | # | status | evidence |
