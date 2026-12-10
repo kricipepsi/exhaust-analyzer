@@ -375,7 +375,7 @@ C0373,wiki/05_fault_atlas_part_a.md,21,8f986412a0,,"- ""comlab: labs/comlab/coml
 C0374,wiki/05_fault_atlas_part_a.md,28,cc732d1757,NON_DOMAIN,"source: ""labs/gaslab/wiki/05_fault_atlas_part_a.md"""
 C0375,wiki/05_fault_atlas_part_a.md,31,d8b2b911ac,NON_DOMAIN,# 5. Fault Signature Atlas — Part A
 C0376,wiki/05_fault_atlas_part_a.md,33,672a2aa639,NON_DOMAIN,"> **Chunk summary.** Sixteen `chemical_state` entities. Each is a typed record (gas vector + DNA gate + match class + discriminator + cross-refs). Numeric thresholds are normative; directional patterns are the lookup key. `match_class` feeds the confidence ceiling (→ CONCEPT_CONFIDENCE_CEILING, GASWIKI-10)."
-C0377,wiki/05_fault_atlas_part_a.md,39,9ce560268e,,- **gas_vector:** HC 0–35 ppm | CO 0.1–0.3 % | CO₂ 14.5–16 % | O₂ 0–0.35 % | NOₓ < 100 ppm | λ 0.995–1.005
+C0377,wiki/05_fault_atlas_part_a.md,39,74bafcf68a,,- **gas_vector:** HC 0–35 ppm | CO 0.1–0.3 % | CO₂ 14.5–16 % | O₂ 0–0.35 % | NOₓ ≤ 50 ppm | λ 0.995–1.005
 C0378,wiki/05_fault_atlas_part_a.md,44,da5dc3379f,,- **gas_vector:** HC normal–moderate | CO **> 1.5 %** | CO₂ < 13 % | O₂ **< 0.5 %** | NOₓ very low | λ **< 0.97**
 C0379,wiki/05_fault_atlas_part_a.md,49,eb9142c158,,- **gas_vector:** HC low (< 300 ppm) | CO **< 0.1 %** | CO₂ < 13 % | O₂ **> 2.5 %** | NOₓ very high under load | λ **> 1.05**
 C0380,wiki/05_fault_atlas_part_a.md,54,33e1ae08a3,,- **gas_vector:** HC **> 1000 ppm** | CO normal–low | CO₂ **< 10 %** | O₂ **> 3.0 %** | NOₓ **< 50 ppm** | λ ≥ 1.0 (false-lean)
@@ -427,7 +427,7 @@ C0425,wiki/05_fault_atlas_part_a.md,149,e0b0891f7c,,"**FAULT_O2_SENSOR_BIASED_HI
 C0426,wiki/05_fault_atlas_part_a.md,150,8876f14201,,**FAULT_O2_SENSOR_BIASED_HIGH** VERIFIED_BY **RULE_LAMBDA_MISMATCH** (DEFINITIVE when fires)
 C0427,wiki/05_fault_atlas_part_a.md,153,e4a6994a0b,NON_DOMAIN,**FAULT_WORN_ENGINE** DISAMBIGUATED_BY **FAULT_POA_SIGNATURE** (GASWIKI-06A)
 C0428,wiki/05_fault_atlas_part_a.md,154,6e628e7424,NON_DOMAIN,"**match_class** GATED_BY **CONCEPT_CONFIDENCE_CEILING** (GASWIKI-10) — FALLBACK → LOW, SPECIFIC → MEDIUM, DEFINITIVE → HIGH"
-C0429,wiki/05_fault_atlas_part_a.md,158,f8527bfff0,,"- **FAULT_NORMAL_OPERATION** — `NORMAL_OPERATION`, FALLBACK. HC 0–35, CO 0.1–0.3 %, CO₂ 14.5–16 %, O₂ 0–0.35 %, NOₓ < 100, λ 0.995–1.005. Consumer: `rule_engine.classify` (default output)."
+C0429,wiki/05_fault_atlas_part_a.md,158,110972244c,,"- **FAULT_NORMAL_OPERATION** — `NORMAL_OPERATION`, FALLBACK. HC 0–35, CO 0.1–0.3 %, CO₂ 14.5–16 %, O₂ 0–0.35 %, NOₓ ≤ 50, λ 0.995–1.005. Consumer: `rule_engine.classify` (default output)."
 C0430,wiki/05_fault_atlas_part_a.md,159,dc4a06cc21,,"- **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.95. Consumer: `rule_engine._matching_fault_candidates`."
 C0431,wiki/05_fault_atlas_part_a.md,160,df127d07c8,,"- **FAULT_LEAN_MIXTURE** — `LEAN_MIXTURE`, SPECIFIC. CO < 0.1 %, O₂ > 2.5 %, λ > 1.05. Consumer: `rule_engine._matching_fault_candidates`."
 C0432,wiki/05_fault_atlas_part_a.md,161,f2f54575f5,,"- **FAULT_IGNITION_MISFIRE** — `IGNITION_MISFIRE`, DEFINITIVE (via RULE_MASKING). HC > 1000, O₂ > 3.0 %, NOₓ < 50. Consumer: `rule_engine._definitive_match` (priority 85)."
@@ -1256,7 +1256,7 @@ C1254,gaslab/data/gas_lab_ontology.yaml,97,44ed75ba4a,,"hc:  { min: 0,   max: 35
 C1255,gaslab/data/gas_lab_ontology.yaml,98,eb7dfb550e,,"co:  { min: 0.0, max: 0.3 }    # vocab: GAS_VOCABULARY §10.2 normal_with_cat (T-GASA-17: legal idle CO 0.3 %); T-AUD-369"
 C1256,gaslab/data/gas_lab_ontology.yaml,99,80d5ad6359,,"co2: { min: 14.5, max: 16.0 }  # vocab: GAS_VOCABULARY §10.3 peak_efficiency"
 C1257,gaslab/data/gas_lab_ontology.yaml,100,f32202f081,,"o2:  { min: 0.0, max: 0.5 }    # vocab: GAS_VOCABULARY §10.4 normal_post_cat; T-AUD-372"
-C1258,gaslab/data/gas_lab_ontology.yaml,101,17bdf8c2fe,,"nox: { min: 0,   max: 100 }    # vocab: GAS_VOCABULARY §10.5 normal_idle"
+C1258,gaslab/data/gas_lab_ontology.yaml,101,c66646ce29,,"nox: { min: 0,   max: 50 }     # vocab: GAS_VOCABULARY §10.5 normal_idle; T-AUD-358"
 C1259,gaslab/data/gas_lab_ontology.yaml,102,07d9b2bbc5,,"lambda: { min: 0.97, max: 1.03 }  # vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-369"
 C1260,gaslab/data/gas_lab_ontology.yaml,104,254a02dc4a,NON_DOMAIN,# --- §7.2 ----------------------------------------------------------------
 C1261,gaslab/data/gas_lab_ontology.yaml,106,a491c95c3b,NON_DOMAIN,"citation: ""GAS_WIKI §7.2"""
