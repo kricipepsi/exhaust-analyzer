@@ -50,3 +50,6 @@ CK0631,T-AUD-336,"sensor_fault.json single-reading o2_voltage < 0.4 V gate delet
 CK0465,T-AUD-340,"mechanical_wear.json ect_c v1 > 90.0 history clause deleted from the MW-003 description (S037); verdict kept as history"
 CK0487,T-AUD-340,"mechanical_wear.json nox row deleted (S028); verdict kept as history"
 CK0406,T-AUD-354,"exhaust_leak.json hc row deleted (S032: an exhaust air leak dilutes the sample, so HC falls; operator ruling on the T-AUD-317 DISPUTE: drop the term); verdict kept as history"
+CK0315,T-AUD-366,"cam_timing.json CT-004 retired whole in T-AUD-326 (operator decision 2026-12-09); this internal parameter of CT-004 was dropped as GONE without a retire line"
+CK0318,T-AUD-366,"cam_timing.json CT-004 retired whole in T-AUD-326 (operator decision 2026-12-09); this internal parameter of CT-004 was dropped as GONE without a retire line"
+CK0319,T-AUD-366,"cam_timing.json CT-004 retired whole in T-AUD-326 (operator decision 2026-12-09); this internal parameter of CT-004 was dropped as GONE without a retire line"
