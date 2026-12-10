@@ -445,3 +445,14 @@ def test_no_idle_nox_floor_and_ct003_stft_edge():
         assert "nox" not in {o.pid for o in rule.obd_evidence}, rid
     assert [(o.operator, o.value) for o in by_id["CT-003"].obd_evidence if o.pid == "stft_b1"] == [("ge", 10.0)]
     assert "<80 ppm" not in by_id["CT-002"].description
+
+
+def test_t_aud_357_fix_values():
+    """CT-005 ltft_b1 in_range -8.0..8.0: S030 good LTFT lies within 5-8 %, so -5..5 fired on healthy aging trims
+    (CK0322/0325/0326). stft_b1 stays -5.0..5.0 (S037 OEM healthy STFT, CK0268). T-AUD-357."""
+    by_id = {rule.rule_id: rule for rule in _load_ruleset().rules}
+    trims = {o.pid: (o.operator, o.range_low, o.range_high) for o in by_id["CT-005"].obd_evidence}
+    assert trims["ltft_b1"] == ("in_range", -8.0, 8.0)
+    assert trims["stft_b1"] == ("in_range", -5.0, 5.0)
+    assert "ltft_b1 in_range [-8,8]" in by_id["CT-005"].description
+    assert "ltft_b1 in_range [-5,5]" not in by_id["CT-005"].description
