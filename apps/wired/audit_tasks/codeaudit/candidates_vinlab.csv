@@ -51,80 +51,77 @@ K0049,labs/vinlab/vinlab/models.py,195,8cf63861fa,NON_DOMAIN,number_of_banks: in
 K0050,labs/vinlab/vinlab/models.py,215,3e0166b8c5,,stress_idle_rpm_target: int = 3750
 K0051,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,38,887e9cd7ff,NON_DOMAIN,count: int = 0
 K0052,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,50,883acdab00,NON_DOMAIN,if disp <= 0:
-K0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,52,56aeb07345,,if disp <= 1.2:
-K0054,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,7df823c1d3,,"return CylinderHint(count=3, config=""I3"", source=""disp_fallback"")"
-K0055,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,54,63bfe0b17a,,if disp <= 2.5:
-K0056,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,55,d6f16b96c8,,"return CylinderHint(count=4, config=""I4"", source=""disp_fallback"")"
-K0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,56,db6ab2b626,,if disp <= 3.5:
-K0058,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,57,876b74b88f,,"return CylinderHint(count=6, config=""V6"", source=""disp_fallback"")"
-K0059,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,58,76613b7ce4,,if disp <= 5.0:
-K0060,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,59,5a1f425721,,"return CylinderHint(count=8, config=""V8"", source=""disp_fallback"")"
-K0061,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,61,d4e550030e,,"return CylinderHint(count=12, config=""V12"", source=""disp_fallback"")"
-K0062,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,72,5122e1f78d,NON_DOMAIN,family = m.group(1) + m.group(2)
-K0063,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,96,f76fc606de,NON_DOMAIN,if base.count == 0:
+K0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,c6a610317a,,if disp <= 0.8:
+K0054,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,54,7df823c1d3,,"return CylinderHint(count=3, config=""I3"", source=""disp_fallback"")"
+K0055,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,55,63bfe0b17a,,if disp <= 2.5:
+K0056,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,56,d6f16b96c8,,"return CylinderHint(count=4, config=""I4"", source=""disp_fallback"")"
+K0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,57,db6ab2b626,,if disp <= 3.5:
+K0058,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,58,876b74b88f,,"return CylinderHint(count=6, config=""V6"", source=""disp_fallback"")"
+K0060,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,60,18a6fe9bee,,"return CylinderHint(count=8, config=""V8"", source=""disp_fallback"")"
+K0062,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,71,5122e1f78d,NON_DOMAIN,family = m.group(1) + m.group(2)
+K0063,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,95,f76fc606de,NON_DOMAIN,if base.count == 0:
 K0064,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,117,696120fca7,NON_DOMAIN,tens = int(m.group(2))
 K0065,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,118,bacf324018,NON_DOMAIN,if tens == 2:
-K0066,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,119,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
-K0067,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,120,0f4c31b6d7,,if tens == 4:
-K0068,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,121,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
-K0069,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,122,f55a0ff6f6,,if tens == 5:
-K0070,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,123,8ff1820bea,,"return CylinderHint(6, ""I6"", _induction(code, ""BMW"", ""I6""), ""brand_rule"")"
-K0071,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,124,22270773a0,,"if tens in (6, 7):"
-K0072,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,125,ef82f3c922,,"return CylinderHint(8, ""V8"", _induction(code, ""BMW"", ""V8""), ""brand_rule"")"
-K0073,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,126,5382f4b634,,if tens == 8:
-K0074,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,127,3b0641dfe5,,"return CylinderHint(12, ""V12"", _induction(code, ""BMW"", ""V12""), ""brand_rule"")"
-K0075,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,133,22b81d5262,,"if code[2:4] == ""12"":"
-K0076,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,134,3b0641dfe5,,"return CylinderHint(12, ""V12"", _induction(code, ""BMW"", ""V12""), ""brand_rule"")"
-K0077,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,136,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
-K0078,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,137,7930d77bec,,"if code[2] == ""6"":"
-K0079,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,140,ef82f3c922,,"return CylinderHint(8, ""V8"", _induction(code, ""BMW"", ""V8""), ""brand_rule"")"
-K0080,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,141,882a922276,,"return _make_disp_hint_with_induction(disp, code, ""BMW"")"
-K0081,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,150,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
-K0082,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,151,2017069263,,"if cyl in (3, 4, 6, 8):"
-K0083,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,159,213d8d67a6,,"if re.match(r""^J\d"", code) and disp >= 3.0:"
-K0084,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,160,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0085,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,163,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0086,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,177,fa2d3aaef3,NON_DOMAIN,"family = m.group(1).lstrip(""0123456789"")"
-K0087,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,179,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0088,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,181,e492e6d49c,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0089,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,183,4c71e3848e,,"return CylinderHint(8, ""V8"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0090,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,191,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
-K0091,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,192,3c56f0548c,,if 3 <= cyl <= 8:
-K0092,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,194,2e6e51a5e4,,if cyl == 5:
-K0093,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,196,b029607a1d,,elif cyl == 6:
-K0094,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,206,27d7955160,,"""M111"": (4, ""I4""),"
-K0095,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,207,e667436335,,"""M271"": (4, ""I4""),"
-K0096,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,208,2b533ba91c,,"""M166"": (4, ""I4""),"
-K0097,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,209,80e43656f3,,"""M112"": (6, ""V6""),"
-K0098,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,210,100d8b00f1,,"""M272"": (6, ""V6""),"
-K0099,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,211,2dc446d46c,,"""M276"": (6, ""V6""),"
-K0100,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,212,cba739f28d,,"""M113"": (8, ""V8""),"
-K0101,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,213,c7750aa523,,"""M273"": (8, ""V8""),"
-K0102,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,214,02290ac2b1,,"""M278"": (8, ""V8""),"
-K0103,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,215,e9f030fe72,,"""M104"": (6, ""I6""),"
-K0104,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,216,8a06edc6c2,,"""M275"": (12, ""V12""),"
-K0105,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,217,4bc2369e4a,,"""M279"": (12, ""V12""),"
-K0106,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,218,8bf0c52ed9,,"""M137"": (12, ""V12""),"
-K0107,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,226,e863b6e28c,NON_DOMAIN,family = m.group(1)
-K0108,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,240,f76fc606de,NON_DOMAIN,if base.count == 0:
-K0109,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,257,b13cfecfd3,NON_DOMAIN,prefix = m.group(1)
-K0110,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,259,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0111,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,261,e492e6d49c,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0112,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,263,f986870692,,"return CylinderHint(4, ""I4"", ""TURBOCHARGED"", ""brand_rule"")"
-K0113,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,271,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
-K0114,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,272,23e7ac1b7f,,"if cyl in (3, 4):"
-K0115,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,274,c2a5e1177f,,"if cyl in (6, 8):"
-K0116,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,275,fdd3c4ed1d,,"config = ""V6"" if cyl == 6 else ""V8"""
-K0117,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,284,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0118,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,297,b13cfecfd3,NON_DOMAIN,prefix = m.group(1)
-K0119,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,299,fba99cb2ee,,"return CylinderHint(4, ""BOXER_4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0120,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,301,77a9ee1f97,,"return CylinderHint(6, ""BOXER_6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0121,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,313,e863b6e28c,NON_DOMAIN,family = m.group(1)
-K0122,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,315,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0123,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,317,00d2c50938,,"return CylinderHint(3, ""I3"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0169,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,325,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0124,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,328,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0125,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,332,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0066,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,121,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
+K0067,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,126,0f4c31b6d7,,if tens == 4:
+K0068,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,127,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
+K0069,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,128,f55a0ff6f6,,if tens == 5:
+K0070,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,129,8ff1820bea,,"return CylinderHint(6, ""I6"", _induction(code, ""BMW"", ""I6""), ""brand_rule"")"
+K0071,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,130,de2cdff5c7,,if tens == 6:
+K0072,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,131,ef82f3c922,,"return CylinderHint(8, ""V8"", _induction(code, ""BMW"", ""V8""), ""brand_rule"")"
+K0073,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,134,5382f4b634,,if tens == 8:
+K0074,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,135,fbec5bf927,,"return CylinderHint(10, ""V10"", _induction(code, ""BMW"", ""V10""), ""brand_rule"")"
+K0075,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,141,22b81d5262,,"if code[2:4] == ""12"":"
+K0076,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,142,3b0641dfe5,,"return CylinderHint(12, ""V12"", _induction(code, ""BMW"", ""V12""), ""brand_rule"")"
+K0077,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,144,327514d682,,"return CylinderHint(4, ""I4"", _induction(code, ""BMW"", ""I4""), ""brand_rule"")"
+K0078,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,145,7930d77bec,,"if code[2] == ""6"":"
+K0079,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,148,ef82f3c922,,"return CylinderHint(8, ""V8"", _induction(code, ""BMW"", ""V8""), ""brand_rule"")"
+K0080,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,149,882a922276,,"return _make_disp_hint_with_induction(disp, code, ""BMW"")"
+K0081,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,158,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
+K0082,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,159,2017069263,,"if cyl in (3, 4, 6, 8):"
+K0084,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,169,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0085,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,172,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0086,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,187,e863b6e28c,NON_DOMAIN,family = m.group(1)
+K0087,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,189,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0088,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,193,e492e6d49c,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0089,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,195,4c71e3848e,,"return CylinderHint(8, ""V8"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0090,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,203,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
+K0091,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,204,3c56f0548c,,if 3 <= cyl <= 8:
+K0092,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,206,2e6e51a5e4,,if cyl == 5:
+K0093,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,208,b029607a1d,,elif cyl == 6:
+K0094,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,220,27d7955160,,"""M111"": (4, ""I4""),"
+K0095,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,221,e667436335,,"""M271"": (4, ""I4""),"
+K0096,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,222,2b533ba91c,,"""M166"": (4, ""I4""),"
+K0097,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,223,80e43656f3,,"""M112"": (6, ""V6""),"
+K0098,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,224,100d8b00f1,,"""M272"": (6, ""V6""),"
+K0099,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,225,2dc446d46c,,"""M276"": (6, ""V6""),"
+K0100,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,226,cba739f28d,,"""M113"": (8, ""V8""),"
+K0101,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,227,c7750aa523,,"""M273"": (8, ""V8""),"
+K0102,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,228,02290ac2b1,,"""M278"": (8, ""V8""),"
+K0103,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,229,e9f030fe72,,"""M104"": (6, ""I6""),"
+K0104,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,230,8a06edc6c2,,"""M275"": (12, ""V12""),"
+K0105,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,231,4bc2369e4a,,"""M279"": (12, ""V12""),"
+K0106,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,232,8bf0c52ed9,,"""M137"": (12, ""V12""),"
+K0107,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,240,e863b6e28c,NON_DOMAIN,family = m.group(1)
+K0108,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,257,f76fc606de,NON_DOMAIN,if base.count == 0:
+K0109,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,275,b13cfecfd3,NON_DOMAIN,prefix = m.group(1)
+K0110,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,277,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0111,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,279,e492e6d49c,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0112,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,281,4c71e3848e,,"return CylinderHint(8, ""V8"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0113,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,291,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
+K0114,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,292,23e7ac1b7f,,"if cyl in (3, 4):"
+K0115,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,294,c2a5e1177f,,"if cyl in (6, 8):"
+K0116,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,295,fdd3c4ed1d,,"config = ""V6"" if cyl == 6 else ""V8"""
+K0117,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,306,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0118,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,319,b13cfecfd3,NON_DOMAIN,prefix = m.group(1)
+K0119,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,321,fba99cb2ee,,"return CylinderHint(4, ""BOXER_4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0120,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,323,77a9ee1f97,,"return CylinderHint(6, ""BOXER_6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0121,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,335,e863b6e28c,NON_DOMAIN,family = m.group(1)
+K0122,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,337,0b4ce5d375,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0123,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,339,00d2c50938,,"return CylinderHint(3, ""I3"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0169,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,347,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0124,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,350,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0125,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,354,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
 K0126,labs/vinlab/vinlab/overlay/horizon.py,33,80c37af1d3,,if 1990 <= year <= 2000:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
 K0127,labs/vinlab/vinlab/overlay/horizon.py,35,9616cb5eda,,if 2001 <= year <= 2010:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
 K0128,labs/vinlab/vinlab/overlay/stress_rpm.py,11,3211ece16b,,STRESS_MIN = 2800
@@ -168,3 +165,23 @@ K0165,labs/vinlab/vinlab/data/years.csv,29,015b48b9cc,,"H,2017,ERA_3"
 K0166,labs/vinlab/vinlab/data/years.csv,30,9a1a80d0d4,,"J,2018,ERA_3"
 K0167,labs/vinlab/vinlab/data/years.csv,31,f3aa2cf2fb,,"K,2019,ERA_3"
 K0168,labs/vinlab/vinlab/data/years.csv,32,0c823f8219,,"L,2020,ERA_3"
+K0170,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,119,4ece1cfb78,NON_DOMAIN,"if m.group(1) == ""M"":"
+K0171,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,120,ee9eaa2c75,,"return CylinderHint(6, ""I6"", _induction(code, ""BMW"", ""I6""), ""brand_rule"")"
+K0172,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,122,ee457e4fd8,,if tens == 3:
+K0173,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,123,e8913e8cf5,NON_DOMAIN,"if m.group(1) == ""B"":"
+K0174,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,124,909db95290,,"return CylinderHint(3, ""I3"", _induction(code, ""BMW"", ""I3""), ""brand_rule"")"
+K0175,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,125,8ff1820bea,,"return CylinderHint(6, ""I6"", _induction(code, ""BMW"", ""I6""), ""brand_rule"")"
+K0176,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,132,c2667ac478,,if tens == 7:
+K0177,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,133,3b0641dfe5,,"return CylinderHint(12, ""V12"", _induction(code, ""BMW"", ""V12""), ""brand_rule"")"
+K0178,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,140,b29c96a6c5,,if len(code) >= 3 and code[:3].isdigit():
+K0179,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,143,c4f7fc1200,NON_DOMAIN,"if code[2] == ""4"":"
+K0180,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,146,8ff1820bea,,"return CylinderHint(6, ""I6"", _induction(code, ""BMW"", ""I6""), ""brand_rule"")"
+K0181,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,147,423c9c4f83,NON_DOMAIN,"if code[2] == ""8"":"
+K0182,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,160,bef870e62d,,"config = {3: ""I3"", 4: ""I4"", 6: ""V6"", 8: ""V8""}[cyl]"
+K0183,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,191,734852f0fa,,"return CylinderHint(6, ""I6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0184,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,210,dfaaf1f3e4,,elif cyl == 8:
+K0185,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,254,01007def8c,,if 1.15 <= disp <= 1.2:
+K0186,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,255,f8ab14effa,,"return CylinderHint(3, ""I3"", _induction(code, ""VW"", ""I3""), ""brand_rule"")"
+K0187,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,283,734852f0fa,,"return CylinderHint(6, ""I6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
+K0188,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,302,5506326e7d,,"if re.match(r""^K[8FJL]"", code) and disp >= 1.8:"
+K0189,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,303,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"

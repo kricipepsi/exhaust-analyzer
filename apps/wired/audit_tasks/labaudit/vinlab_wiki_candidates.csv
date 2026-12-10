@@ -195,28 +195,28 @@ C0193,wiki/11_engine_resolution.md,135,6ae89b4198,,"after both the CSV and `vref
 C0194,wiki/11_engine_resolution.md,141,5aa75c708c,,"on page 12), then falls back to a displacement-only band table when the brand is"
 C0195,wiki/11_engine_resolution.md,143,5114014f49,NON_DOMAIN,numbers (T-VL-7) and live here canonically:
 C0196,wiki/11_engine_resolution.md,147,a432840dff,,| `disp <= 0` | 0 (unresolved) | — | `unresolved` |
-C0197,wiki/11_engine_resolution.md,148,ef35b796e6,,| `0 < disp <= 1.2` | 3 | `I3` | `disp_fallback` |
-C0198,wiki/11_engine_resolution.md,149,e91c6005d6,,| `1.2 < disp <= 2.5` | 4 | `I4` | `disp_fallback` |
+C0197,wiki/11_engine_resolution.md,148,d5f3c1f6e4,,| `0 < disp <= 0.8` | 3 | `I3` | `disp_fallback` |
+C0198,wiki/11_engine_resolution.md,149,a254d14731,,| `0.8 < disp <= 2.5` | 4 | `I4` | `disp_fallback` |
 C0199,wiki/11_engine_resolution.md,150,6ed3ee3feb,,| `2.5 < disp <= 3.5` | 6 | `V6` | `disp_fallback` |
-C0200,wiki/11_engine_resolution.md,151,f75d9e4a07,,| `3.5 < disp <= 5.0` | 8 | `V8` | `disp_fallback` |
-C0201,wiki/11_engine_resolution.md,152,ca5b3d1bf0,,| `disp > 5.0` | 12 | `V12` | `disp_fallback` |
-C0202,wiki/11_engine_resolution.md,154,085a6df71b,,"The config vocabulary the hint may emit is a fixed set (`I3, I4, I5, I6, V6, V8,"
-C0203,wiki/11_engine_resolution.md,155,1f697f1f0b,,"V10, V12, BOXER_4, BOXER_6, ROTARY, W12`); it is carried as auxiliary data, not"
-C0204,wiki/11_engine_resolution.md,157,9c8db29992,,a brand rule promotes it to `TURBOCHARGED` (page 12).
-C0205,wiki/11_engine_resolution.md,162,37fcd28029,,"brand in dispatch     → brand rule (page 12), else _displacement_fallback(disp)"
-C0206,wiki/11_engine_resolution.md,166,8a5a1a66a3,NON_DOMAIN,`# source: cylinder_heuristic.py — _displacement_fallback bands; _CONFIG_VOCAB; T-VL-7 task spec`
-C0207,wiki/11_engine_resolution.md,168,3b5744cd8d,NON_DOMAIN,## 11.6 Why these three corrections live together
-C0208,wiki/11_engine_resolution.md,172,da3aea4efa,,textbook VINs. The standards (page 10) define the ideal; this page records the
-C0209,wiki/11_engine_resolution.md,175,46464235f2,,`count == 0` fallback) so it can never silently expand into a general override of
-C0210,wiki/11_engine_resolution.md,180,45d01e0d1a,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **WMI resolution**
-C0211,wiki/11_engine_resolution.md,181,8010a542bc,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **year resolution**
-C0212,wiki/11_engine_resolution.md,182,64e4b8accb,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **OPSI corrupt-prefix finding**
-C0213,wiki/11_engine_resolution.md,183,ddb2a48854,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **two-path engine resolution**
-C0214,wiki/11_engine_resolution.md,184,0213c74445,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **cylinder-count fallback**
-C0215,wiki/11_engine_resolution.md,202,a0153c0f0b,,"- **year resolution** - Position-10 model-year decoding, `L` as 1990, and unknown passthrough. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
-C0216,wiki/11_engine_resolution.md,203,91ab5252b1,,"- **OPSI corrupt-prefix finding** - Closed `{3MZ, 3MD, 3MV}` checksum-bypass finding. Consumer: `vinlab.decoder.validate_vin_checksum`."
-C0217,wiki/11_engine_resolution.md,204,b96e0086f8,,"- **two-path engine resolution** - `BRAND_VDS` first, legacy `BRAND_POS8` fallback. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_engine`."
-C0218,wiki/11_engine_resolution.md,207,5c4bdddc0c,,- **VinDNA.rated_rpm** - DBS P14 rated-RPM output. Consumer: `wired.composition._build_obd_dna_view` -> `ObdLabDnaView.rated_rpm` -> `PIDIngestionValidator._check_dna_rpm`.
+C0200,wiki/11_engine_resolution.md,151,295452fdda,,| `disp > 3.5` | 8 | `V8` | `disp_fallback` |
+C0201,wiki/11_engine_resolution.md,153,0024665b18,,"Each band returns the majority cylinder count of the TecDoc 1Q2019 engine variants in that band (T-AUD-415,"
+C0202,wiki/11_engine_resolution.md,156,085a6df71b,,"The config vocabulary the hint may emit is a fixed set (`I3, I4, I5, I6, V6, V8,"
+C0203,wiki/11_engine_resolution.md,157,1f697f1f0b,,"V10, V12, BOXER_4, BOXER_6, ROTARY, W12`); it is carried as auxiliary data, not"
+C0204,wiki/11_engine_resolution.md,159,9c8db29992,,a brand rule promotes it to `TURBOCHARGED` (page 12).
+C0205,wiki/11_engine_resolution.md,164,37fcd28029,,"brand in dispatch     → brand rule (page 12), else _displacement_fallback(disp)"
+C0206,wiki/11_engine_resolution.md,168,8a5a1a66a3,NON_DOMAIN,`# source: cylinder_heuristic.py — _displacement_fallback bands; _CONFIG_VOCAB; T-VL-7 task spec`
+C0207,wiki/11_engine_resolution.md,170,3b5744cd8d,NON_DOMAIN,## 11.6 Why these three corrections live together
+C0208,wiki/11_engine_resolution.md,174,da3aea4efa,,textbook VINs. The standards (page 10) define the ideal; this page records the
+C0209,wiki/11_engine_resolution.md,177,46464235f2,,`count == 0` fallback) so it can never silently expand into a general override of
+C0210,wiki/11_engine_resolution.md,182,45d01e0d1a,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **WMI resolution**
+C0211,wiki/11_engine_resolution.md,183,8010a542bc,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **year resolution**
+C0212,wiki/11_engine_resolution.md,184,64e4b8accb,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **OPSI corrupt-prefix finding**
+C0213,wiki/11_engine_resolution.md,185,ddb2a48854,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **two-path engine resolution**
+C0214,wiki/11_engine_resolution.md,186,0213c74445,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **cylinder-count fallback**
+C0215,wiki/11_engine_resolution.md,204,a0153c0f0b,,"- **year resolution** - Position-10 model-year decoding, `L` as 1990, and unknown passthrough. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
+C0216,wiki/11_engine_resolution.md,205,91ab5252b1,,"- **OPSI corrupt-prefix finding** - Closed `{3MZ, 3MD, 3MV}` checksum-bypass finding. Consumer: `vinlab.decoder.validate_vin_checksum`."
+C0217,wiki/11_engine_resolution.md,206,b96e0086f8,,"- **two-path engine resolution** - `BRAND_VDS` first, legacy `BRAND_POS8` fallback. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_engine`."
+C0218,wiki/11_engine_resolution.md,209,5c4bdddc0c,,- **VinDNA.rated_rpm** - DBS P14 rated-RPM output. Consumer: `wired.composition._build_obd_dna_view` -> `ObdLabDnaView.rated_rpm` -> `PIDIngestionValidator._check_dna_rpm`.
 C0219,wiki/12_brand_cylinder_rules.md,14,383e82954c,NON_DOMAIN,"source: ""labs/vinlab/wiki/12_brand_cylinder_rules.md"""
 C0220,wiki/12_brand_cylinder_rules.md,17,62366e55a3,NON_DOMAIN,date: 2026-06-12
 C0221,wiki/12_brand_cylinder_rules.md,18,549bec0555,NON_DOMAIN,"companion_docset: ""decypher.md (raw research source); T-VL-7 task spec"""
@@ -241,65 +241,77 @@ C0239,wiki/12_brand_cylinder_rules.md,61,80df2e7bbc,NON_DOMAIN,| `SUBARU` | §12
 C0240,wiki/12_brand_cylinder_rules.md,62,3e9bcd2bed,NON_DOMAIN,"| `RENAULT`, `DACIA` | §12.13 |"
 C0241,wiki/12_brand_cylinder_rules.md,63,b9ef92e897,NON_DOMAIN,"| `PEUGEOT`, `CITROEN` | §12.14 |"
 C0242,wiki/12_brand_cylinder_rules.md,67,efa1c2ea66,NON_DOMAIN,## 12.2 BMW {#RULE_BMW}
-C0243,wiki/12_brand_cylinder_rules.md,74,fb807aa432,,| 2 | 4 | `I4` |
-C0244,wiki/12_brand_cylinder_rules.md,75,e96eee3a93,,| 4 | 4 | `I4` |
-C0245,wiki/12_brand_cylinder_rules.md,76,f325f6ab6c,,| 5 | 6 | `I6` |
-C0246,wiki/12_brand_cylinder_rules.md,77,da7690f537,,"| 6, 7 | 8 | `V8` |"
-C0247,wiki/12_brand_cylinder_rules.md,78,27c6fd80bd,,| 8 | 12 | `V12` |
-C0248,wiki/12_brand_cylinder_rules.md,79,9d3e16f595,,| 3 or other | displacement fallback | — |
-C0249,wiki/12_brand_cylinder_rules.md,81,5a73035637,,"For numeric-first codes (`code[1]` and `code[2]` are digits), displacement is the"
-C0250,wiki/12_brand_cylinder_rules.md,82,3cff0b4652,,signal: `disp <= 2.0 → I4`; `disp >= 4.0 → V8`; otherwise `I6`.
-C0251,wiki/12_brand_cylinder_rules.md,84,f75e414a92,,"**BMW turbo families** (induction → `TURBOCHARGED`): `N54`, `N55`, `B58`, `S55`,"
-C0252,wiki/12_brand_cylinder_rules.md,85,15f5b10105,,`S63`. Any `I3` config is also treated as turbo (modern small-displacement engines
-C0253,wiki/12_brand_cylinder_rules.md,90,e53c55cda5,NON_DOMAIN,## 12.3 Hyundai / Kia {#RULE_HYUNDAI_KIA}
-C0254,wiki/12_brand_cylinder_rules.md,93,cc6582b7fd,,"`{3, 4, 6, 8}` → `I{count}`. Otherwise displacement fallback. Induction `NA`."
-C0255,wiki/12_brand_cylinder_rules.md,97,23f52be245,NON_DOMAIN,## 12.4 Honda {#RULE_HONDA}
-C0256,wiki/12_brand_cylinder_rules.md,99,39f3ae25e6,,J-series checked first: `J\d…` with `disp >= 3.0 → V6`. The generic Honda I4 family
-C0257,wiki/12_brand_cylinder_rules.md,100,51d2262d52,,"is the prefix set `D, B, F, K, R, J, L` (`[DBFKRJL]\d…`) → `I4`. Induction `NA`."
-C0258,wiki/12_brand_cylinder_rules.md,104,c123c8fcfb,NON_DOMAIN,## 12.5 Toyota {#RULE_TOYOTA}
-C0259,wiki/12_brand_cylinder_rules.md,111,8e9d4465f2,,"| `_TOYOTA_I4` | `AZ, NR, NZ, ZZ, QR, AR` | 4 | `I4` |"
-C0260,wiki/12_brand_cylinder_rules.md,112,e23a4893af,,"| `_TOYOTA_V6` | `GR, VZ, JZ, MZ` | 6 | `V6` |"
-C0261,wiki/12_brand_cylinder_rules.md,113,2f61e11b51,,| `_TOYOTA_V8` | `UZ` | 8 | `V8` |
-C0262,wiki/12_brand_cylinder_rules.md,117,48ecead4fd,,"`# source: cylinder_heuristic.py — _infer_toyota, _TOYOTA_I4/V6/V8`"
-C0263,wiki/12_brand_cylinder_rules.md,119,dfb5c1660d,NON_DOMAIN,## 12.6 Volvo {#RULE_VOLVO}
-C0264,wiki/12_brand_cylinder_rules.md,121,8c54e6ed41,,Codes match `B(\d)…`; the digit after `B` is the cylinder count (valid `3–8`).
-C0265,wiki/12_brand_cylinder_rules.md,122,fff72396dd,,"Config is `I5` for 5, `I6` for 6, else `I{count}`. A **`T` suffix** on the code"
-C0266,wiki/12_brand_cylinder_rules.md,127,79cabf1d11,NON_DOMAIN,## 12.7 Mercedes-Benz {#RULE_MERCEDES}
-C0267,wiki/12_brand_cylinder_rules.md,129,f617df0b8b,,Codes match `M\d{3}` and are looked up in the engine-family table:
-C0268,wiki/12_brand_cylinder_rules.md,133,12430a4c27,,| `M111` | 4 | `I4` | | `M113` | 8 | `V8` |
-C0269,wiki/12_brand_cylinder_rules.md,134,600b81a154,,| `M271` | 4 | `I4` | | `M273` | 8 | `V8` |
-C0270,wiki/12_brand_cylinder_rules.md,135,72953a048d,,| `M166` | 4 | `I4` | | `M278` | 8 | `V8` |
-C0271,wiki/12_brand_cylinder_rules.md,136,d27b060b22,,| `M112` | 6 | `V6` | | `M104` | 6 | `I6` |
-C0272,wiki/12_brand_cylinder_rules.md,137,cab965c43f,,| `M272` | 6 | `V6` | | `M275` | 12 | `V12` |
-C0273,wiki/12_brand_cylinder_rules.md,138,9ed3b0583a,,| `M276` | 6 | `V6` | | `M279` | 12 | `V12` |
-C0274,wiki/12_brand_cylinder_rules.md,139,4c7685d05e,,| | | | | `M137` | 12 | `V12` |
-C0275,wiki/12_brand_cylinder_rules.md,145,6da68449e1,NON_DOMAIN,## 12.8 Volkswagen / Audi / Škoda / Seat {#RULE_VW_AUDI}
-C0276,wiki/12_brand_cylinder_rules.md,148,17866e9f4c,,fallback** (page 11 bands) with brand-aware induction applied on top (`I3` → turbo).
-C0277,wiki/12_brand_cylinder_rules.md,149,e1c3609c76,NON_DOMAIN,"This is a deliberate choice from the T-VL-7 notes, not a gap."
-C0278,wiki/12_brand_cylinder_rules.md,153,7306669a89,NON_DOMAIN,## 12.9 Nissan {#RULE_NISSAN}
-C0279,wiki/12_brand_cylinder_rules.md,159,8fbff554b9,,"| `_NISSAN_I4` | `GA, CA, CR, QG, SR, HR, MR` | 4 | `I4` | `NA` |"
-C0280,wiki/12_brand_cylinder_rules.md,160,01b8a97b27,,"| `_NISSAN_V6` | `VQ, VK` | 6 | `V6` | `NA` |"
-C0281,wiki/12_brand_cylinder_rules.md,161,9e4d778146,,| `_NISSAN_TURBO_I4` | `TB` | 4 | `I4` | `TURBOCHARGED` |
-C0282,wiki/12_brand_cylinder_rules.md,167,e8e649e99b,NON_DOMAIN,## 12.10 Mitsubishi {#RULE_MITSUBISHI}
-C0283,wiki/12_brand_cylinder_rules.md,169,74070ff52c,,"The **leading digit** is the cylinder count (`4G…` → 4, `6G…` → 6): `3, 4 → I{n}`;"
-C0284,wiki/12_brand_cylinder_rules.md,170,1fab3c4cce,,`6 → V6`; `8 → V8`. No match → displacement fallback. Induction `NA`.
-C0285,wiki/12_brand_cylinder_rules.md,174,561cbffcb9,NON_DOMAIN,## 12.11 Mazda {#RULE_MAZDA}
-C0286,wiki/12_brand_cylinder_rules.md,176,14c7979c33,,"Prefix `[BFKP]\d…` → `I4`, induction `NA`. Otherwise displacement fallback."
-C0287,wiki/12_brand_cylinder_rules.md,180,6b00fb047a,NON_DOMAIN,## 12.12 Subaru {#RULE_SUBARU}
-C0288,wiki/12_brand_cylinder_rules.md,186,4ed31c0ac7,,"| `_SUBARU_BOXER_4` | `EJ, FA, FB, EE` | 4 | `BOXER_4` |"
-C0289,wiki/12_brand_cylinder_rules.md,187,ffca090d4b,,| `_SUBARU_BOXER_6` | `EZ` | 6 | `BOXER_6` |
-C0290,wiki/12_brand_cylinder_rules.md,191,3f64048acc,,"`# source: cylinder_heuristic.py — _infer_subaru, _SUBARU_BOXER_4/6`"
-C0291,wiki/12_brand_cylinder_rules.md,193,dd51d3de8b,NON_DOMAIN,## 12.13 Renault / Dacia {#RULE_RENAULT}
-C0292,wiki/12_brand_cylinder_rules.md,199,5066c6ae20,,"| `_RENAULT_I4` | `K4M, H4M, K9K, F4R, F4P, K4J` | 4 | `I4` |"
-C0293,wiki/12_brand_cylinder_rules.md,200,40ca6ba177,,"| `_RENAULT_I3` | `H5F, D4F, H4Bt` | 3 | `I3` |"
-C0294,wiki/12_brand_cylinder_rules.md,204,b602af3505,,"`# source: cylinder_heuristic.py — _infer_renault, _RENAULT_I4/I3`"
-C0295,wiki/12_brand_cylinder_rules.md,206,63f8f76e90,NON_DOMAIN,## 12.14 PSA (Peugeot / Citroën) {#RULE_PSA}
-C0296,wiki/12_brand_cylinder_rules.md,208,c0118d3cbe,,"`ES…` (ES9/ESX, the PSA 3.0 L V6) → `V6`, checked first; legacy `[EX][USW]…` (`XU`, `EW`) and modern `[EP][FWS]…` → `I4`."
-C0297,wiki/12_brand_cylinder_rules.md,214,9365676d00,NON_DOMAIN,## 12.15 Lineage note — decypher.md vs shipped code {#RULE_LINEAGE}
-C0298,wiki/12_brand_cylinder_rules.md,216,6e415281b5,,"`decypher.md` is an exploratory research draft generated against a 1,630-row engine"
-C0299,wiki/12_brand_cylinder_rules.md,224,c7f3e07406,,"(page 10, §10.4) and the cylinder hint carries a `source` tag, not a confidence."
-C0300,wiki/12_brand_cylinder_rules.md,234,6e46738086,NON_DOMAIN,**VINWIKI-12-BRAND_CYLINDER_RULES** DESCRIBES **_BRAND_DISPATCH**
-C0301,wiki/12_brand_cylinder_rules.md,251,acc45a8147,NON_DOMAIN,**decypher.md** LINEAGE_ONLY_FOR **VINWIKI-12-BRAND_CYLINDER_RULES**
-C0302,wiki/12_brand_cylinder_rules.md,259,a34982d710,,- **Honda cylinder rule** - J-series V6 and generic Honda I4 inference. Consumer: `vinlab.overlay.cylinder_heuristic._infer_honda`.
-C0303,wiki/12_brand_cylinder_rules.md,266,6262bf0af8,,- **Mazda cylinder rule** - Mazda prefix I4 inference. Consumer: `vinlab.overlay.cylinder_heuristic._infer_mazda`.
-C0304,wiki/12_brand_cylinder_rules.md,267,7d4e487d4c,,- **Subaru cylinder rule** - Boxer 4/6 family sets. Consumer: `vinlab.overlay.cylinder_heuristic._infer_subaru`.
+C0243,wiki/12_brand_cylinder_rules.md,74,bcd7c838a5,,"| 2 | 6 for an `M` code (M20), else 4 (N20) | `I6` / `I4` |"
+C0244,wiki/12_brand_cylinder_rules.md,76,e96eee3a93,,| 4 | 4 | `I4` |
+C0245,wiki/12_brand_cylinder_rules.md,77,f325f6ab6c,,| 5 | 6 | `I6` |
+C0246,wiki/12_brand_cylinder_rules.md,78,69c0c28de5,,| 6 | 8 | `V8` |
+C0247,wiki/12_brand_cylinder_rules.md,79,afcc6efe73,,"| 7 | 12 (M70, M73, N73, N74, S70) | `V12` |"
+C0248,wiki/12_brand_cylinder_rules.md,80,1b8d1e48af,,| 8 | 10 (S85) | `V10` |
+C0249,wiki/12_brand_cylinder_rules.md,83,034edd0af3,,"For numeric type codes (the first three characters are digits), the third digit is the"
+C0250,wiki/12_brand_cylinder_rules.md,84,fbb8d92d2a,,cylinder count: `12` in digits 3-4 → `V12`; `4 → I4`; `6 → I6`; `8 → V8`; any other
+C0251,wiki/12_brand_cylinder_rules.md,88,f75e414a92,,"**BMW turbo families** (induction → `TURBOCHARGED`): `N54`, `N55`, `B58`, `S55`,"
+C0252,wiki/12_brand_cylinder_rules.md,89,15f5b10105,,`S63`. Any `I3` config is also treated as turbo (modern small-displacement engines
+C0253,wiki/12_brand_cylinder_rules.md,94,e53c55cda5,NON_DOMAIN,## 12.3 Hyundai / Kia {#RULE_HYUNDAI_KIA}
+C0254,wiki/12_brand_cylinder_rules.md,97,952b46ecb6,,"match); the digit after `G` is the cylinder count when it is one of `{3, 4, 6, 8}`:"
+C0255,wiki/12_brand_cylinder_rules.md,102,23f52be245,NON_DOMAIN,## 12.4 Honda {#RULE_HONDA}
+C0256,wiki/12_brand_cylinder_rules.md,104,5d3378794d,,J-series checked first: `J\d…` → `V6` at any displacement (J25A is 2.5 L). The generic Honda I4 family
+C0257,wiki/12_brand_cylinder_rules.md,105,51d2262d52,,"is the prefix set `D, B, F, K, R, J, L` (`[DBFKRJL]\d…`) → `I4`. Induction `NA`."
+C0258,wiki/12_brand_cylinder_rules.md,109,c123c8fcfb,NON_DOMAIN,## 12.5 Toyota {#RULE_TOYOTA}
+C0259,wiki/12_brand_cylinder_rules.md,116,8e9d4465f2,,"| `_TOYOTA_I4` | `AZ, NR, NZ, ZZ, QR, AR` | 4 | `I4` |"
+C0260,wiki/12_brand_cylinder_rules.md,118,d5d485468a,,"| `_TOYOTA_V6` | `GR, VZ, MZ` | 6 | `V6` |"
+C0261,wiki/12_brand_cylinder_rules.md,119,2f61e11b51,,| `_TOYOTA_V8` | `UZ` | 8 | `V8` |
+C0262,wiki/12_brand_cylinder_rules.md,123,475042204d,,"`# source: cylinder_heuristic.py — _infer_toyota, _TOYOTA_I4/I6/V6/V8`"
+C0263,wiki/12_brand_cylinder_rules.md,125,dfb5c1660d,NON_DOMAIN,## 12.6 Volvo {#RULE_VOLVO}
+C0264,wiki/12_brand_cylinder_rules.md,127,8c54e6ed41,,Codes match `B(\d)…`; the digit after `B` is the cylinder count (valid `3–8`).
+C0265,wiki/12_brand_cylinder_rules.md,128,84ba86be7f,,"Config is `I5` for 5, `I6` for 6, `V8` for 8 (B8444S), else `I{count}`. A **`T` suffix** on the code"
+C0266,wiki/12_brand_cylinder_rules.md,133,79cabf1d11,NON_DOMAIN,## 12.7 Mercedes-Benz {#RULE_MERCEDES}
+C0267,wiki/12_brand_cylinder_rules.md,135,f617df0b8b,,Codes match `M\d{3}` and are looked up in the engine-family table:
+C0268,wiki/12_brand_cylinder_rules.md,139,12430a4c27,,| `M111` | 4 | `I4` | | `M113` | 8 | `V8` |
+C0269,wiki/12_brand_cylinder_rules.md,140,600b81a154,,| `M271` | 4 | `I4` | | `M273` | 8 | `V8` |
+C0270,wiki/12_brand_cylinder_rules.md,141,72953a048d,,| `M166` | 4 | `I4` | | `M278` | 8 | `V8` |
+C0271,wiki/12_brand_cylinder_rules.md,142,d27b060b22,,| `M112` | 6 | `V6` | | `M104` | 6 | `I6` |
+C0272,wiki/12_brand_cylinder_rules.md,143,cab965c43f,,| `M272` | 6 | `V6` | | `M275` | 12 | `V12` |
+C0273,wiki/12_brand_cylinder_rules.md,144,9ed3b0583a,,| `M276` | 6 | `V6` | | `M279` | 12 | `V12` |
+C0274,wiki/12_brand_cylinder_rules.md,145,4c7685d05e,,| | | | | `M137` | 12 | `V12` |
+C0275,wiki/12_brand_cylinder_rules.md,151,6da68449e1,NON_DOMAIN,## 12.8 Volkswagen / Audi / Škoda / Seat {#RULE_VW_AUDI}
+C0276,wiki/12_brand_cylinder_rules.md,154,17866e9f4c,,fallback** (page 11 bands) with brand-aware induction applied on top (`I3` → turbo).
+C0277,wiki/12_brand_cylinder_rules.md,157,e1c3609c76,NON_DOMAIN,"This is a deliberate choice from the T-VL-7 notes, not a gap."
+C0278,wiki/12_brand_cylinder_rules.md,161,7306669a89,NON_DOMAIN,## 12.9 Nissan {#RULE_NISSAN}
+C0279,wiki/12_brand_cylinder_rules.md,167,8fbff554b9,,"| `_NISSAN_I4` | `GA, CA, CR, QG, SR, HR, MR` | 4 | `I4` | `NA` |"
+C0280,wiki/12_brand_cylinder_rules.md,168,c12274bc4e,,| `_NISSAN_V6` | `VQ` | 6 | `V6` | `NA` |
+C0281,wiki/12_brand_cylinder_rules.md,169,bf250233a2,,| `_NISSAN_V8` | `VK` | 8 | `V8` | `NA` |
+C0282,wiki/12_brand_cylinder_rules.md,176,e8e649e99b,NON_DOMAIN,## 12.10 Mitsubishi {#RULE_MITSUBISHI}
+C0283,wiki/12_brand_cylinder_rules.md,178,74070ff52c,,"The **leading digit** is the cylinder count (`4G…` → 4, `6G…` → 6): `3, 4 → I{n}`;"
+C0284,wiki/12_brand_cylinder_rules.md,179,1fab3c4cce,,`6 → V6`; `8 → V8`. No match → displacement fallback. Induction `NA`.
+C0285,wiki/12_brand_cylinder_rules.md,183,561cbffcb9,NON_DOMAIN,## 12.11 Mazda {#RULE_MAZDA}
+C0286,wiki/12_brand_cylinder_rules.md,186,14c7979c33,,"Prefix `[BFKP]\d…` → `I4`, induction `NA`. Otherwise displacement fallback."
+C0287,wiki/12_brand_cylinder_rules.md,190,6b00fb047a,NON_DOMAIN,## 12.12 Subaru {#RULE_SUBARU}
+C0288,wiki/12_brand_cylinder_rules.md,196,4ed31c0ac7,,"| `_SUBARU_BOXER_4` | `EJ, FA, FB, EE` | 4 | `BOXER_4` |"
+C0289,wiki/12_brand_cylinder_rules.md,197,ffca090d4b,,| `_SUBARU_BOXER_6` | `EZ` | 6 | `BOXER_6` |
+C0290,wiki/12_brand_cylinder_rules.md,201,3f64048acc,,"`# source: cylinder_heuristic.py — _infer_subaru, _SUBARU_BOXER_4/6`"
+C0291,wiki/12_brand_cylinder_rules.md,203,dd51d3de8b,NON_DOMAIN,## 12.13 Renault / Dacia {#RULE_RENAULT}
+C0292,wiki/12_brand_cylinder_rules.md,209,1b130131c5,,"| `_RENAULT_I4` | `K4M, H4M, K9K, F4R, F4P, K4J, D4F, H5F` | 4 | `I4` |"
+C0293,wiki/12_brand_cylinder_rules.md,210,9446aa91a0,,| `_RENAULT_I3` | `H4B` | 3 | `I3` |
+C0294,wiki/12_brand_cylinder_rules.md,214,b602af3505,,"`# source: cylinder_heuristic.py — _infer_renault, _RENAULT_I4/I3`"
+C0295,wiki/12_brand_cylinder_rules.md,216,63f8f76e90,NON_DOMAIN,## 12.14 PSA (Peugeot / Citroën) {#RULE_PSA}
+C0296,wiki/12_brand_cylinder_rules.md,218,c0118d3cbe,,"`ES…` (ES9/ESX, the PSA 3.0 L V6) → `V6`, checked first; legacy `[EX][USW]…` (`XU`, `EW`) and modern `[EP][FWS]…` → `I4`."
+C0297,wiki/12_brand_cylinder_rules.md,224,9365676d00,NON_DOMAIN,## 12.15 Lineage note — decypher.md vs shipped code {#RULE_LINEAGE}
+C0298,wiki/12_brand_cylinder_rules.md,226,6e415281b5,,"`decypher.md` is an exploratory research draft generated against a 1,630-row engine"
+C0299,wiki/12_brand_cylinder_rules.md,234,c7f3e07406,,"(page 10, §10.4) and the cylinder hint carries a `source` tag, not a confidence."
+C0300,wiki/12_brand_cylinder_rules.md,244,6e46738086,NON_DOMAIN,**VINWIKI-12-BRAND_CYLINDER_RULES** DESCRIBES **_BRAND_DISPATCH**
+C0301,wiki/12_brand_cylinder_rules.md,261,acc45a8147,NON_DOMAIN,**decypher.md** LINEAGE_ONLY_FOR **VINWIKI-12-BRAND_CYLINDER_RULES**
+C0302,wiki/12_brand_cylinder_rules.md,269,a34982d710,,- **Honda cylinder rule** - J-series V6 and generic Honda I4 inference. Consumer: `vinlab.overlay.cylinder_heuristic._infer_honda`.
+C0303,wiki/12_brand_cylinder_rules.md,276,6262bf0af8,,- **Mazda cylinder rule** - Mazda prefix I4 inference. Consumer: `vinlab.overlay.cylinder_heuristic._infer_mazda`.
+C0304,wiki/12_brand_cylinder_rules.md,277,7d4e487d4c,,- **Subaru cylinder rule** - Boxer 4/6 family sets. Consumer: `vinlab.overlay.cylinder_heuristic._infer_subaru`.
+C0305,wiki/11_engine_resolution.md,154,a55cd3cf9b,NON_DOMAIN,"T-AUD-429); a band covers mixed counts, so the hint is a guess, not a fact."
+C0306,wiki/12_brand_cylinder_rules.md,75,4fff39d95e,,"| 3 | 3 for a `B` code (B38), else 6 (M30, S38) | `I3` / `I6` |"
+C0307,wiki/12_brand_cylinder_rules.md,85,81fb00b95e,,"digit → displacement fallback (TecDoc 1Q2019, 54 of 54; T-AUD-214)."
+C0308,wiki/12_brand_cylinder_rules.md,86,3c167ac868,,"The letter-code table follows the TecDoc 1Q2019 counts (T-AUD-415, T-AUD-429)."
+C0309,wiki/12_brand_cylinder_rules.md,96,df768c7a0e,,Codes match `G(\d)[A-Z]{2}…` (a G-code such as `G4FC`; `G15B` style numeric codes do not
+C0310,wiki/12_brand_cylinder_rules.md,98,7d55a56827,,"`3 → I3`, `4 → I4`, `6 → V6`, `8 → V8`. Otherwise displacement fallback. Induction `NA`."
+C0311,wiki/12_brand_cylinder_rules.md,111,bdf68f0215,,The family is the two letters after one optional leading digit (`^\d?([A-Z]{2})`) and is
+C0312,wiki/12_brand_cylinder_rules.md,117,b1a9b6cfc2,,| `_TOYOTA_I6` | `JZ` | 6 | `I6` |
+C0313,wiki/12_brand_cylinder_rules.md,155,f98abadf14,,One exception is checked first: `1.15 <= disp <= 1.2 → I3` (TecDoc 1Q2019: 20 three-cylinder
+C0314,wiki/12_brand_cylinder_rules.md,156,6efd50dae1,,against 11 four-cylinder VW-group 1.2 L variants; T-AUD-415).
+C0315,wiki/12_brand_cylinder_rules.md,170,191a076cb3,,| `_NISSAN_I6` | `TB` | 6 | `I6` | `NA` |
+C0316,wiki/12_brand_cylinder_rules.md,185,10ba99e41a,,"`K8`, `KF`, `KJ` or `KL` with `disp >= 1.8` → `V6` (the K-series V6), checked first."

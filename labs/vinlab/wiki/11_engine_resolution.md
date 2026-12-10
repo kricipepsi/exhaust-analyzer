@@ -145,11 +145,13 @@ numbers (T-VL-7) and live here canonically:
 | Displacement (L) | Inferred count | Config | Source tag |
 |---|---|---|---|
 | `disp <= 0` | 0 (unresolved) | — | `unresolved` |
-| `0 < disp <= 1.2` | 3 | `I3` | `disp_fallback` |
-| `1.2 < disp <= 2.5` | 4 | `I4` | `disp_fallback` |
+| `0 < disp <= 0.8` | 3 | `I3` | `disp_fallback` |
+| `0.8 < disp <= 2.5` | 4 | `I4` | `disp_fallback` |
 | `2.5 < disp <= 3.5` | 6 | `V6` | `disp_fallback` |
-| `3.5 < disp <= 5.0` | 8 | `V8` | `disp_fallback` |
-| `disp > 5.0` | 12 | `V12` | `disp_fallback` |
+| `disp > 3.5` | 8 | `V8` | `disp_fallback` |
+
+Each band returns the majority cylinder count of the TecDoc 1Q2019 engine variants in that band (T-AUD-415,
+T-AUD-429); a band covers mixed counts, so the hint is a guess, not a fact.
 
 The config vocabulary the hint may emit is a fixed set (`I3, I4, I5, I6, V6, V8,
 V10, V12, BOXER_4, BOXER_6, ROTARY, W12`); it is carried as auxiliary data, not
