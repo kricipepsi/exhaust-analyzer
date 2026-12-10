@@ -108,7 +108,7 @@ after `chemical_state`.
 | `freeze_frame_pids` | optional | — | snapshot at fault moment (single, async) |
 
 **Trim thresholds** used in registry rules (literals carry registry/OBD_VOCABULARY citations):
-±0–5 % within authority; ±5–15 % compensating; ±15–25 % typical rule threshold; >±25 %
+±0–5 % STFT and ±0–8 % LTFT within authority (S037 OEM healthy STFT −5 to +5 %; S030 good LTFT 5–8 %); ±8–10 % compensating; from ±10 % a single trim is a problem (S030), the edge the rules use; >±25 %
 adaptation saturated (`ERR-EF-001`); `< −23 %` unmetered-fuel intrusion (`ERR-RM-005`).
 
 ## 2a. OBD analytic-field consumer bands — COMLab-local {#CONCEPT_OBD_CONSUMER_BANDS}
