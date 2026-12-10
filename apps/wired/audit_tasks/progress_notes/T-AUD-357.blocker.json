@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-357",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-357_cam_timing_ct005_ltft_357(2).md",
+  "date": "2026-12-10",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R6 tells me to set the RULINGS.csv row of CK0325/CK0326 to CONFIRMED, but RULINGS.csv has no row for CK0322/CK0325/CK0326; their fact F0101 is ruled on the CK0268 row, which T-AUD-345 already set to CONFIRMED (it was the FIX row naming the LTFT members).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-357_cam_timing_ct005_ltft_357(2).md:76",
+      "task_says": "in `labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv` set the row to `CONFIRMED`, `fix_value` and `dispute` empty, `row` `T-AUD-357`, note `Stale verdict: it attacked <old>; the code now holds <new> (<source>).`",
+      "tree_says": "RULINGS.csv:79:CK0268,CONFIRMED,,,T-AUD-345,kept: S037 gives -5..+5 % as the healthy STFT range.  FACT_MEMBERS.csv:356 CK0268,F0101; :359 CK0322,F0101; :362 CK0325,F0101; :363 CK0326,F0101",
+      "settling_command": "grep -n -e CK0268 -e CK0322 -e CK0325 -e CK0326 labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv labs/gaslab/audit_tasks/wikiaudit/FACT_MEMBERS.csv; git -C C:/4DApp/repo show 9adcb541 -- labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv | grep CK0268",
+      "settling_output": "RULINGS.csv:79:CK0268,CONFIRMED,,,T-AUD-345,kept: S037 gives -5..+5 % as the healthy STFT range. (no CK0322/CK0325/CK0326 row); 9adcb541 replaced 'CK0268,PARTLY,STFT +/-5 % stays (S037 ...); LTFT healthy band +/-8 % (S030),FIX,T-AUD-320,...the LTFT members (CK0322, CK0325, CK0326) are too narrow...' with the CONFIRMED row",
+      "severity": "soft",
+      "chosen_interpretation": "Follow the T-AUD-352 precedent: keep the single F0101 ruling on the CK0268 row, status CONFIRMED, fix_value and dispute empty; set row to T-AUD-357 and write one note that keeps the STFT 'kept:' reason and adds the R6 stale-verdict sentence for the LTFT members. No new row (facts.py fails a second ruling on one fact). Cowork can rewrite the row or note from this record.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["First action, preconditions and baselines (steps 1, 2, 5, 6 and the v7 base run 20261210_011857) recorded in the progress note"],
+  "not_done": [],
+  "cheats_declined": ["Did not add a second RULINGS.csv row for CK0325/CK0326 (facts.py fails two rulings on one fact)"],
+  "dispatch_rounds_spent": 1
+}
