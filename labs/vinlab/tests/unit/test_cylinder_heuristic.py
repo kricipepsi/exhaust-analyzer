@@ -6,6 +6,8 @@ import csv
 import re
 from pathlib import Path
 
+import pytest
+
 from vinlab.overlay.cylinder_heuristic import infer_cylinder
 
 # ---------------------------------------------------------------------------
@@ -77,8 +79,8 @@ def test_mazda_b6():
 
 def test_disp_fallback_1_0l():
     hint = infer_cylinder("UNKNOWN_CODE", 1.0, "UNKNOWN")
-    assert hint.count == 3
-    assert hint.config == "I3"
+    assert hint.count == 4
+    assert hint.config == "I4"
     assert hint.source == "disp_fallback"
 
 
@@ -215,8 +217,8 @@ def test_subaru_fa20():
 
 def test_disp_fallback_5_5l():
     hint = infer_cylinder("BIG_BLOCK", 5.5, "UNKNOWN")
-    assert hint.count == 12
-    assert hint.config == "V12"
+    assert hint.count == 8
+    assert hint.config == "V8"
     assert hint.source == "disp_fallback"
 
 
@@ -306,11 +308,11 @@ def test_nissan_ga_i4():
     assert hint.config == "I4"
 
 
-def test_nissan_tb_turbo():
+def test_nissan_tb_i6():
     hint = infer_cylinder("TB48DE", 4.8, "NISSAN")
-    assert hint.count == 4
-    assert hint.config == "I4"
-    assert hint.induction == "TURBOCHARGED"
+    assert hint.count == 6
+    assert hint.config == "I6"
+    assert hint.induction == "NATURALLY_ASPIRATED"
 
 
 def test_honda_jseries_v6_if_disp_ok():
@@ -320,7 +322,7 @@ def test_honda_jseries_v6_if_disp_ok():
 
 
 def test_dacia_renault_i3():
-    hint = infer_cylinder("H5F", 1.0, "DACIA")
+    hint = infer_cylinder("H4BT", 0.9, "DACIA")
     assert hint.count == 3
     assert hint.config == "I3"
 
@@ -375,3 +377,36 @@ def test_bmw_letter_prefixed_code_skips_numeric_rule():
     # T-AUD-214 correction 1: only three leading digits take the third-digit rule.
     hint = infer_cylinder("X24", 3.0, "BMW")
     assert hint.source == "disp_fallback"
+
+
+# T-AUD-429: TecDoc 1Q2019 counts from labs/gaslab/audit_tasks/wikiaudit/local_ruling/EVIDENCE_T-AUD-415.md
+@pytest.mark.parametrize(
+    ("code", "disp", "brand", "count", "config"),
+    [
+        ("M20B25", 2.5, "BMW", 6, "I6"),
+        ("N20B20", 2.0, "BMW", 4, "I4"),
+        ("M30B35", 3.4, "BMW", 6, "I6"),
+        ("S38B38", 3.8, "BMW", 6, "I6"),
+        ("M73B54", 5.4, "BMW", 12, "V12"),
+        ("N74B60", 6.0, "BMW", 12, "V12"),
+        ("S85B50", 5.0, "BMW", 10, "V10"),
+        ("G4KC", 2.4, "HYUNDAI", 4, "I4"),
+        ("G6BA", 2.7, "KIA", 6, "V6"),
+        ("G8BA", 4.6, "HYUNDAI", 8, "V8"),
+        ("G32B", 1.6, "HYUNDAI", 4, "I4"),
+        ("J25A", 2.5, "HONDA", 6, "V6"),
+        ("K8", 1.8, "MAZDA", 6, "V6"),
+        ("KLZE", 2.5, "MAZDA", 6, "V6"),
+        ("2JZGE", 3.0, "TOYOTA", 6, "I6"),
+        ("B8444S", 4.4, "VOLVO", 8, "V8"),
+        ("VK56DE", 5.6, "NISSAN", 8, "V8"),
+        ("D4F", 1.2, "RENAULT", 4, "I4"),
+        ("H5F", 1.2, "DACIA", 4, "I4"),
+        ("UNKNOWN_CODE", 0.7, "UNKNOWN", 3, "I3"),
+        ("AER", 1.0, "SEAT", 4, "I4"),
+    ],
+)
+def test_t_aud_429_tecdoc_counts(code, disp, brand, count, config):
+    hint = infer_cylinder(code, disp, brand)
+    assert hint.count == count
+    assert hint.config == config

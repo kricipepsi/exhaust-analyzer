@@ -49,16 +49,15 @@ def _displacement_fallback(disp: float) -> CylinderHint:
     """Return conservative cylinder guess from displacement alone."""
     if disp <= 0:
         return CylinderHint()
-    if disp <= 1.2:
+    # TecDoc 1Q2019 majority per band (T-AUD-415).
+    if disp <= 0.8:
         return CylinderHint(count=3, config="I3", source="disp_fallback")
     if disp <= 2.5:
         return CylinderHint(count=4, config="I4", source="disp_fallback")
     if disp <= 3.5:
         return CylinderHint(count=6, config="V6", source="disp_fallback")
-    if disp <= 5.0:
-        return CylinderHint(count=8, config="V8", source="disp_fallback")
-    # > 5.0 L
-    return CylinderHint(count=12, config="V12", source="disp_fallback")
+    # > 3.5 L
+    return CylinderHint(count=8, config="V8", source="disp_fallback")
 
 
 # ---------------------------------------------------------------------------
@@ -109,23 +108,32 @@ def _make_disp_hint_with_induction(
 def _infer_bmw(code: str, disp: float) -> CylinderHint:
     """BMW: [NBMS]XX pattern — first of the two digits encodes cylinders.
 
-    2→4, 4→4, 5→6, 6/7→8, 8→12.
+    2→6 (M20) or 4 (N20), 3→3 (B38) or 6 (M30, S38), 4→4, 5→6, 6→8,
+    7→12 (M70, M73, N73, N74, S70), 8→10 (S85).
     For numeric codes (leading digit), the third digit is the cylinder count.
     """
     m = re.match(r"^([NBMS])(\d)(\d)", code)
     if m:
         tens = int(m.group(2))
         if tens == 2:
+            if m.group(1) == "M":
+                return CylinderHint(6, "I6", _induction(code, "BMW", "I6"), "brand_rule")
             return CylinderHint(4, "I4", _induction(code, "BMW", "I4"), "brand_rule")
+        if tens == 3:
+            if m.group(1) == "B":
+                return CylinderHint(3, "I3", _induction(code, "BMW", "I3"), "brand_rule")
+            return CylinderHint(6, "I6", _induction(code, "BMW", "I6"), "brand_rule")
         if tens == 4:
             return CylinderHint(4, "I4", _induction(code, "BMW", "I4"), "brand_rule")
         if tens == 5:
             return CylinderHint(6, "I6", _induction(code, "BMW", "I6"), "brand_rule")
-        if tens in (6, 7):
+        if tens == 6:
             return CylinderHint(8, "V8", _induction(code, "BMW", "V8"), "brand_rule")
-        if tens == 8:
+        if tens == 7:
             return CylinderHint(12, "V12", _induction(code, "BMW", "V12"), "brand_rule")
-        # tens = 3 or other → use displacement fallback
+        if tens == 8:
+            return CylinderHint(10, "V10", _induction(code, "BMW", "V10"), "brand_rule")
+        # other tens → use displacement fallback
         return _make_disp_hint_with_induction(disp, code, "BMW")
 
     # BMW numeric type code: 3rd digit = cylinders, "12" in digits 3-4 = V12 (TecDoc 1Q2019 extract: 54 of 54; T-AUD-214)
@@ -145,18 +153,19 @@ def _infer_bmw(code: str, disp: float) -> CylinderHint:
 
 def _infer_hyundai_kia(code: str, disp: float) -> CylinderHint:
     """Hyundai/Kia: G[cyl] prefix — second char is the cylinder digit."""
-    m = re.match(r"^G(\d)", code)
+    m = re.match(r"^G(\d)[A-Z]{2}", code)
     if m:
         cyl = int(m.group(1))
         if cyl in (3, 4, 6, 8):
-            return CylinderHint(cyl, f"I{cyl}", "NATURALLY_ASPIRATED", "brand_rule")
+            config = {3: "I3", 4: "I4", 6: "V6", 8: "V8"}[cyl]
+            return CylinderHint(cyl, config, "NATURALLY_ASPIRATED", "brand_rule")
     return _displacement_fallback(disp)
 
 
 def _infer_honda(code: str, disp: float) -> CylinderHint:
-    """Honda: J-series (≥3.0L) is V6; most others are I4."""
-    # J-series V6 — check before the generic I4 pattern
-    if re.match(r"^J\d", code) and disp >= 3.0:
+    """Honda: J-series is V6 at any displacement; most others are I4."""
+    # J-series V6 (J25A is 2.5 L) — check before the generic I4 pattern
+    if re.match(r"^J\d", code):
         return CylinderHint(6, "V6", "NATURALLY_ASPIRATED", "brand_rule")
     # Generic Honda I4: D, B, F, K, R, J, L prefix
     if re.match(r"^([DBFKRJL])\d", code):
@@ -166,17 +175,20 @@ def _infer_honda(code: str, disp: float) -> CylinderHint:
 
 # Toyota family map — source: T-VL-7 task spec
 _TOYOTA_I4: frozenset[str] = frozenset({"AZ", "NR", "NZ", "ZZ", "QR", "AR"})
-_TOYOTA_V6: frozenset[str] = frozenset({"GR", "VZ", "JZ", "MZ"})
+_TOYOTA_I6: frozenset[str] = frozenset({"JZ"})
+_TOYOTA_V6: frozenset[str] = frozenset({"GR", "VZ", "MZ"})
 _TOYOTA_V8: frozenset[str] = frozenset({"UZ"})
 
 
 def _infer_toyota(code: str, disp: float) -> CylinderHint:
     """Toyota: family prefix → cylinder count."""
-    m = re.match(r"^(\d?[A-Z]{1,3})", code)
+    m = re.match(r"^\d?([A-Z]{2})", code)
     if m:
-        family = m.group(1).lstrip("0123456789")
+        family = m.group(1)
         if family in _TOYOTA_I4:
             return CylinderHint(4, "I4", "NATURALLY_ASPIRATED", "brand_rule")
+        if family in _TOYOTA_I6:
+            return CylinderHint(6, "I6", "NATURALLY_ASPIRATED", "brand_rule")
         if family in _TOYOTA_V6:
             return CylinderHint(6, "V6", "NATURALLY_ASPIRATED", "brand_rule")
         if family in _TOYOTA_V8:
@@ -195,6 +207,8 @@ def _infer_volvo(code: str, disp: float) -> CylinderHint:
                 config = "I5"
             elif cyl == 6:
                 config = "I6"
+            elif cyl == 8:
+                config = "V8"
             else:
                 config = f"I{cyl}"
             return CylinderHint(cyl, config, induction, "brand_rule")
@@ -236,6 +250,9 @@ def _infer_vw_audi(code: str, disp: float) -> CylinderHint:
     Per T-VL-7 task spec notes column: primary signal is displacement
     fallback; the alpha-code prefixes add regional variation.
     """
+    # VW group 1.2 L: TecDoc 20 x 3 vs 11 x 4 (T-AUD-415).
+    if 1.15 <= disp <= 1.2:
+        return CylinderHint(3, "I3", _induction(code, "VW", "I3"), "brand_rule")
     base = _displacement_fallback(disp)
     if base.count == 0:
         return base
@@ -246,8 +263,9 @@ def _infer_vw_audi(code: str, disp: float) -> CylinderHint:
 
 
 _NISSAN_I4: frozenset[str] = frozenset({"GA", "CA", "CR", "QG", "SR", "HR", "MR"})
-_NISSAN_V6: frozenset[str] = frozenset({"VQ", "VK"})
-_NISSAN_TURBO_I4: frozenset[str] = frozenset({"TB"})
+_NISSAN_V6: frozenset[str] = frozenset({"VQ"})
+_NISSAN_V8: frozenset[str] = frozenset({"VK"})
+_NISSAN_I6: frozenset[str] = frozenset({"TB"})
 
 
 def _infer_nissan(code: str, disp: float) -> CylinderHint:
@@ -259,8 +277,10 @@ def _infer_nissan(code: str, disp: float) -> CylinderHint:
             return CylinderHint(4, "I4", "NATURALLY_ASPIRATED", "brand_rule")
         if prefix in _NISSAN_V6:
             return CylinderHint(6, "V6", "NATURALLY_ASPIRATED", "brand_rule")
-        if prefix in _NISSAN_TURBO_I4:
-            return CylinderHint(4, "I4", "TURBOCHARGED", "brand_rule")
+        if prefix in _NISSAN_V8:
+            return CylinderHint(8, "V8", "NATURALLY_ASPIRATED", "brand_rule")
+        if prefix in _NISSAN_I6:
+            return CylinderHint(6, "I6", "NATURALLY_ASPIRATED", "brand_rule")
     return _displacement_fallback(disp)
 
 
@@ -278,7 +298,9 @@ def _infer_mitsubishi(code: str, disp: float) -> CylinderHint:
 
 
 def _infer_mazda(code: str, disp: float) -> CylinderHint:
-    """Mazda: B/F/P/K prefix → I4."""
+    """Mazda: K8/KF/KJ/KL (≥ 1.8 L) → V6; B/F/P/K prefix → I4."""
+    if re.match(r"^K[8FJL]", code) and disp >= 1.8:
+        return CylinderHint(6, "V6", "NATURALLY_ASPIRATED", "brand_rule")
     m = re.match(r"^([BFKP])\d", code)
     if m:
         return CylinderHint(4, "I4", "NATURALLY_ASPIRATED", "brand_rule")
@@ -302,8 +324,8 @@ def _infer_subaru(code: str, disp: float) -> CylinderHint:
     return _displacement_fallback(disp)
 
 
-_RENAULT_I4: frozenset[str] = frozenset({"K4M", "H4M", "K9K", "F4R", "F4P", "K4J"})
-_RENAULT_I3: frozenset[str] = frozenset({"H5F", "D4F", "H4Bt"})
+_RENAULT_I4: frozenset[str] = frozenset({"K4M", "H4M", "K9K", "F4R", "F4P", "K4J", "D4F", "H5F"})
+_RENAULT_I3: frozenset[str] = frozenset({"H4B"})
 
 
 def _infer_renault(code: str, disp: float) -> CylinderHint:

@@ -1,0 +1,33 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-429",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-429_vinlab_cylinder_tecdoc_fixes(2).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R12 predicts 4 corrected heuristic tests red before R1-R10, but test_dacia_renault_i3 with the R11 inputs (H4BT 0.9 DACIA) already passes: the 0.9 L displacement fallback gives 3 I3. The red gate gives 22 failures, not 23.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-429_vinlab_cylinder_tecdoc_fixes(2).md:81",
+      "task_says": "- **R12** The 4 corrected heuristic tests, the decoder test and exactly 18 of the 21 new cases fail on the",
+      "tree_says": "CylinderHint(count=3, config='I3', induction='NATURALLY_ASPIRATED', source='disp_fallback')",
+      "settling_command": "cd C:/4DApp/repo && PYTHONPATH=\"$(cygpath -w \"$PWD\")\\labs\\vinlab\" C:/4DApp/.venv/Scripts/python.exe -c \"from vinlab.overlay.cylinder_heuristic import infer_cylinder as f; print(f('H4BT',0.9,'DACIA'))\"  (on the unmodified module)",
+      "settling_output": "CylinderHint(count=3, config='I3', induction='NATURALLY_ASPIRATED', source='disp_fallback'); red gate: 22 failed, 108 passed, 2 skipped",
+      "severity": "soft",
+      "chosen_interpretation": "Keep the R11 test as written (H4BT 0.9 DACIA -> 3 I3), record the 22-failure red gate in the note, and implement R10. After R10 the test passes through the brand rule (source brand_rule), not the fallback. The decoder test and the 18 new cases fail as R12 predicts.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R11 test edits applied; red gate run before R1-R10 (22 failed, 108 passed, 2 skipped)"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not change the R11 test inputs to force a 23rd failure"
+  ],
+  "dispatch_rounds_spent": 1
+}
