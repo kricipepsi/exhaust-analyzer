@@ -139,7 +139,7 @@ K0222,labs/comlab/comlab/schemas/ingestion.py,372,8951688c23,,"stft_idle_pct: fl
 K0223,labs/comlab/comlab/schemas/ingestion.py,373,91a71ff2c0,,"ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
 K0224,labs/comlab/comlab/schemas/ingestion.py,374,b6083a4683,,"stft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
 K0225,labs/comlab/comlab/schemas/ingestion.py,375,0ef389d1ba,,"ltft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
-K0226,labs/comlab/comlab/schemas/ingestion.py,376,98d95d5a51,,"mode06_o2_response_margin_pct: float | None = Field(default=None, ge=0.0)"
+K0226,labs/comlab/comlab/schemas/ingestion.py,376,2af74ec7dc,,"mode06_o2_response_margin_pct: float | None = Field(default=None, ge=-100.0, le=100.0)"
 K0227,labs/comlab/comlab/schemas/ingestion.py,382,f05dccc08b,,"maf_gps_idle: float | None = Field(default=None, ge=0.0)"
 K0228,labs/comlab/comlab/schemas/ingestion.py,384,92880b430b,,"maf_gps_2500: float | None = Field(default=None, ge=0.0)"
 K0229,labs/comlab/comlab/schemas/ingestion.py,386,c71d6f4711,,"calc_airflow_gps_idle: float | None = Field(default=None, ge=0.0)"

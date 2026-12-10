@@ -366,7 +366,7 @@ CK0463,K3006,labs/comlab/registry/rules/mechanical_wear.json,87,rule confidence_
 CK0464,K3010,labs/comlab/registry/rules/mechanical_wear.json,98,ect_c,> 110.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,
 CK0466,K3012,labs/comlab/registry/rules/mechanical_wear.json,110,ect_c,> 110.0,°C,"MW-003 COOLANT_LEAK_INTERNAL, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §8,CK0464,
 CK0467,K3014,labs/comlab/registry/rules/mechanical_wear.json,117,rule base_weight,0.9,score,MW-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0469,K3022,labs/comlab/registry/rules/mechanical_wear.json,133,map_kpa,< 30.0,kPa,"MW-004 WORN_ENGINE, SUGGESTIVE (idle)",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,"RESOLVED T-COMA-32 (map_kpa < 30.0 row removed; weak-vacuum MAP floor unverified); low compression gives weak manifold vacuum, that is a higher absolute MAP; a MAP below 30 kPa is strong vacuum"
+CK0469,K3022,labs/comlab/registry/rules/mechanical_wear.json,133,,,,,NON_DOMAIN,,,T-AUD-420: NON_DOMAIN; line 133 is description text naming the map_kpa < 30.0 row that T-COMA-32 removed; no code value
 CK0471,K3027,labs/comlab/registry/rules/mechanical_wear.json,148,rule base_weight,0.8,score,MW-004,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0472,K3033,labs/comlab/registry/rules/mechanical_wear.json,162,rpm,> 400,rpm,"MW-005 running-engine gate, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED T-AUD-24o
 CK0473,K3035,labs/comlab/registry/rules/mechanical_wear.json,174,rpm,> 400,rpm,"MW-005 INCOMPLETE_COMBUSTION, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §5,,RESOLVED T-AUD-24o

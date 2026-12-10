@@ -201,7 +201,7 @@ K0199,apps/wired/wired/composition.py,108,d67c0183c6,,"""stft_idle_pct"": (-100.
 K0200,apps/wired/wired/composition.py,109,a1b692024f,,"""ltft_idle_pct"": (-100.0, 99.22, float),"
 K0201,apps/wired/wired/composition.py,110,ddfab60dcb,,"""stft_2500_pct"": (-100.0, 99.22, float),"
 K0202,apps/wired/wired/composition.py,111,c3c9c446f2,,"""ltft_2500_pct"": (-100.0, 99.22, float),"
-K0203,apps/wired/wired/composition.py,112,670753785d,,"""mode06_o2_response_margin_pct"": (0.0, 100.0, float),"
+K0203,apps/wired/wired/composition.py,112,5f0b5cada0,,"""mode06_o2_response_margin_pct"": (-100.0, 100.0, float),"
 K0204,apps/wired/wired/composition.py,113,850747f592,,"""maf_actual_calc_delta_pct_idle"": (-100.0, 100.0, float),"
 K0205,apps/wired/wired/composition.py,114,9cb46f882d,,"""maf_actual_calc_delta_pct_2500"": (-100.0, 100.0, float),"
 K0206,apps/wired/wired/composition.py,115,3f9386a3cb,,"""maf_gps_idle"": (0.0, 500.0, float),"
@@ -584,7 +584,7 @@ K0587,apps/ui/ui_payload.py,87,280a80c1c5,,ADV_VOLTAGE_MIN = 0.0
 K0588,apps/ui/ui_payload.py,88,8a82714120,,ADV_VOLTAGE_MAX = 18.0
 K0589,apps/ui/ui_payload.py,89,d92e642189,,ADV_GND_DROP_MIN = 0.0
 K0590,apps/ui/ui_payload.py,90,3cbff70d26,,ADV_GND_DROP_MAX = 5.0
-K0591,apps/ui/ui_payload.py,91,b76a9c4782,,ADV_O2_MARGIN_MIN = 0.0
+K0591,apps/ui/ui_payload.py,91,3f7a29b190,,ADV_O2_MARGIN_MIN = -100.0  # T-AUD-431: a failed monitor has a negative margin
 K0592,apps/ui/ui_payload.py,92,8d408ccdc4,,ADV_O2_MARGIN_MAX = 100.0
 K0593,apps/ui/ui_payload.py,93,717fb536e9,,ADV_MAF_DELTA_MIN = -100.0
 K0594,apps/ui/ui_payload.py,94,413c2b493b,,ADV_MAF_DELTA_MAX = 100.0
