@@ -270,24 +270,23 @@ C0268,docs/LLD_VINLab.md,196,27598267a5,,"o2_type_hint == ""NB""                
 C0269,docs/LLD_VINLab.md,197,36ede09cbc,,"year >= 2001 and fuel ∈ {GDI, PORT_INJECTION} → WIDEBAND_AFR     # default: 47/52 hinted vref.db engines from MY2000 are WB (T-AUD-215); not universal"
 C0270,docs/LLD_VINLab.md,198,481f7ec2b4,,"# year = model_year, or 2000 when the model year is unknown"
 C0271,docs/LLD_VINLab.md,205,77e6af429c,NON_DOMAIN,## 12. Cylinder Heuristic Constants (`overlay/cylinder_heuristic.py`)
-C0272,docs/LLD_VINLab.md,207,765d669b64,NON_DOMAIN,Displacement-band fallback (`# source: T-VL-7 task spec`):
+C0272,docs/LLD_VINLab.md,207,e6895bff90,NON_DOMAIN,"Displacement-band fallback (`# source: T-VL-7 task spec`; bands re-cut to the TecDoc 1Q2019 majority, T-AUD-429):"
 C0273,docs/LLD_VINLab.md,210,eb5897c473,,"disp <= 0    → (0,  unresolved)"
-C0274,docs/LLD_VINLab.md,211,59eef8c3cf,,"disp <= 1.2  → (3,  ""I3"")"
+C0274,docs/LLD_VINLab.md,211,d67a000075,,"disp <= 0.8  → (3,  ""I3"")"
 C0275,docs/LLD_VINLab.md,212,77981abb6c,,"disp <= 2.5  → (4,  ""I4"")"
 C0276,docs/LLD_VINLab.md,213,b6cc5c3791,,"disp <= 3.5  → (6,  ""V6"")"
-C0277,docs/LLD_VINLab.md,214,38ba98fe20,,"disp <= 5.0  → (8,  ""V8"")"
-C0278,docs/LLD_VINLab.md,215,f7e557c2a1,,"disp >  5.0  → (12, ""V12"")"
-C0279,docs/LLD_VINLab.md,221,24ee7f0f39,,"_TOYOTA_I4 = {AZ,NR,NZ,ZZ,QR,AR} ; _TOYOTA_V6 = {GR,VZ,JZ,MZ} ; _TOYOTA_V8 = {UZ}"
-C0280,docs/LLD_VINLab.md,222,b7b797723c,,"_NISSAN_I4 = {GA,CA,CR,QG,SR,HR,MR} ; _NISSAN_V6 = {VQ,VK} ; _NISSAN_TURBO_I4 = {TB}"
-C0281,docs/LLD_VINLab.md,223,3a82b8d024,,"_SUBARU_BOXER_4 = {EJ,FA,FB,EE} ; _SUBARU_BOXER_6 = {EZ}"
-C0282,docs/LLD_VINLab.md,224,2b13394c6d,,"_RENAULT_I4 = {K4M,H4M,K9K,F4R,F4P,K4J} ; _RENAULT_I3 = {H5F,D4F,H4Bt}"
-C0283,docs/LLD_VINLab.md,225,1979a6f31c,,"BMW turbo families = {N54,N55,B58,S55,S63}"
-C0284,docs/LLD_VINLab.md,226,8dda30e251,,"_MERCEDES_TABLE = {M111/M271/M166→I4, M112/M272/M276→V6, M104→I6,"
-C0285,docs/LLD_VINLab.md,227,c92f92aa3c,,"M113/M273/M278→V8, M275/M279/M137→V12}"
-C0286,docs/LLD_VINLab.md,230,41cc6edeb0,,The heuristic is a **last-resort fallback** — gated on `cylinder_count == 0`; it never
-C0287,docs/LLD_VINLab.md,236,7fe9934204,NON_DOMAIN,## 13. Forbidden Patterns (VINLab-specific)
-C0288,docs/LLD_VINLab.md,241,43a9f37f38,,| SQL string outside `db/tecdoc_query.py` | H8 SQL-isolation |
-C0289,docs/LLD_VINLab.md,245,8913052b6a,NON_DOMAIN,| Expanding `_BRAND_DISPATCH`/`_MERCEDES_TABLE` without a follow-up task | T-VL-7 scope lock |
+C0277,docs/LLD_VINLab.md,214,d52823c721,,"disp >  3.5  → (8,  ""V8"")"
+C0279,docs/LLD_VINLab.md,220,950cc70513,,"_TOYOTA_I4 = {AZ,NR,NZ,ZZ,QR,AR} ; _TOYOTA_I6 = {JZ} ; _TOYOTA_V6 = {GR,VZ,MZ} ; _TOYOTA_V8 = {UZ}"
+C0280,docs/LLD_VINLab.md,221,a2f4079225,,"_NISSAN_I4 = {GA,CA,CR,QG,SR,HR,MR} ; _NISSAN_V6 = {VQ} ; _NISSAN_V8 = {VK} ; _NISSAN_I6 = {TB}"
+C0281,docs/LLD_VINLab.md,222,3a82b8d024,,"_SUBARU_BOXER_4 = {EJ,FA,FB,EE} ; _SUBARU_BOXER_6 = {EZ}"
+C0282,docs/LLD_VINLab.md,223,00c2e96135,,"_RENAULT_I4 = {K4M,H4M,K9K,F4R,F4P,K4J,D4F,H5F} ; _RENAULT_I3 = {H4B}"
+C0283,docs/LLD_VINLab.md,224,1979a6f31c,,"BMW turbo families = {N54,N55,B58,S55,S63}"
+C0284,docs/LLD_VINLab.md,225,8dda30e251,,"_MERCEDES_TABLE = {M111/M271/M166→I4, M112/M272/M276→V6, M104→I6,"
+C0285,docs/LLD_VINLab.md,226,c92f92aa3c,,"M113/M273/M278→V8, M275/M279/M137→V12}"
+C0286,docs/LLD_VINLab.md,229,41cc6edeb0,,The heuristic is a **last-resort fallback** — gated on `cylinder_count == 0`; it never
+C0287,docs/LLD_VINLab.md,235,7fe9934204,NON_DOMAIN,## 13. Forbidden Patterns (VINLab-specific)
+C0288,docs/LLD_VINLab.md,240,43a9f37f38,,| SQL string outside `db/tecdoc_query.py` | H8 SQL-isolation |
+C0289,docs/LLD_VINLab.md,244,8913052b6a,NON_DOMAIN,| Expanding `_BRAND_DISPATCH`/`_MERCEDES_TABLE` without a follow-up task | T-VL-7 scope lock |
 C0290,docs/DLD_VINLab.md,19,84906a3e3d,NON_DOMAIN,"- ""wired: apps/wired/wired/composition.py _build_gas/obd/dtc_dna_view (reads vin_dna; COMLab projector retired, T-AUD-4q)"""
 C0291,docs/DLD_VINLab.md,20,2a2f00b039,,"- ""comlab: labs/comlab/comlab/core/fault_atlas_router.py vin_confidence (request.metadata.vin_confidence, :2239)"""
 C0292,docs/DLD_VINLab.md,35,49a39e38e9,NON_DOMAIN,# DLD — VINLab (v2)
@@ -363,16 +362,16 @@ C0361,docs/DLD_VINLab.md,225,2fe0ae1a01,NON_DOMAIN,"(T-FX-2 closed the ""two par
 C0362,docs/DLD_VINLab.md,229,85d0f2e520,NON_DOMAIN,## 7. `overlay/cylinder_heuristic.py` — `infer_cylinder`
 C0363,docs/DLD_VINLab.md,231,464071f8e7,,"Returns a frozen `CylinderHint(count, config, induction, source)`; `count == 0` means"
 C0364,docs/DLD_VINLab.md,232,20fc285994,,unresolved. Fires only when `cylinder_count == 0` after CSV + `vref.db`. Brand dispatch
-C0365,docs/DLD_VINLab.md,237,f1709ae97d,,"| BMW | `[NBMS]XX` family digit → cyl; turbo families {N54,N55,B58,S55,S63}; displacement tiebreak |"
-C0366,docs/DLD_VINLab.md,239,c0515c865d,,| Honda | J-series ≥ 3.0 L → V6; D/B/F/K/R/J/L → I4 |
-C0367,docs/DLD_VINLab.md,240,d40114c33d,,| Toyota | family-prefix sets (I4/V6/V8) |
-C0368,docs/DLD_VINLab.md,244,941b556ef4,,| Nissan | family-prefix sets (I4/V6/turbo-I4) |
-C0369,docs/DLD_VINLab.md,246,3b689df0b2,,| Mazda | `[BFKP]n` → I4 |
+C0365,docs/DLD_VINLab.md,237,4495aff35b,,"| BMW | `[NBMS]XX` tens digit: 2 → 6 (M) or 4; 3 → 3 (B) or 6; 4 → 4; 5 → 6; 6 → 8; 7 → 12; 8 → 10; numeric code: 3rd digit = cyl, `12` → V12; turbo families {N54,N55,B58,S55,S63} |"
+C0366,docs/DLD_VINLab.md,239,fe8136dfde,,| Honda | J-series → V6 at any displacement; D/B/F/K/R/J/L → I4 |
+C0367,docs/DLD_VINLab.md,240,097dc80ee4,,| Toyota | family-prefix sets (I4/I6/V6/V8) |
+C0368,docs/DLD_VINLab.md,244,9572aed58a,,| Nissan | family-prefix sets (I4/V6/V8/I6) |
+C0369,docs/DLD_VINLab.md,246,cbfbf59f0b,,| Mazda | `K8/KF/KJ/KL` with ≥ 1.8 L → V6; `[BFKP]n` → I4 |
 C0370,docs/DLD_VINLab.md,247,72aeadb958,,| Subaru | `EJ/FA/FB/EE` → BOXER_4; `EZ` → BOXER_6 |
-C0371,docs/DLD_VINLab.md,248,3fa23ab033,,| Renault/Dacia | family table (I4/I3) |
+C0371,docs/DLD_VINLab.md,248,4d309913e1,,"| Renault/Dacia | family table (I4/I3; D4F, H5F → I4, H4B → I3) |"
 C0372,docs/DLD_VINLab.md,249,ebc74d9755,,| PSA (Peugeot/Citroen) | `ES` → V6 (checked first); `XU/EW` → I4 |
-C0373,docs/DLD_VINLab.md,252,9ad167588b,,"Displacement fallback bands (`_displacement_fallback`): ≤1.2 → I3, ≤2.5 → I4, ≤3.5 →"
-C0374,docs/DLD_VINLab.md,253,c0be1e8e4f,,"V6, ≤5.0 → V8, >5.0 → V12. Config vocabulary `_CONFIG_VOCAB` (I3/I4/I5/I6/V6/V8/V10/V12/"
+C0373,docs/DLD_VINLab.md,252,8e1bc187e1,,"Displacement fallback bands (`_displacement_fallback`): ≤0.8 → I3, ≤2.5 → I4, ≤3.5 →"
+C0374,docs/DLD_VINLab.md,253,2c3226d49d,,"V6, >3.5 → V8 (TecDoc 1Q2019 band majority, T-AUD-429). Config vocabulary `_CONFIG_VOCAB` (I3/I4/I5/I6/V6/V8/V10/V12/"
 C0375,docs/DLD_VINLab.md,254,3b6e053138,,BOXER_4/BOXER_6/ROTARY/W12) is aux data — `config` is **not** stored on `VinDNA`; it
 C0376,docs/DLD_VINLab.md,255,1f99111f6b,,feeds only `number_of_banks` (V/W/Boxer → 2) and the induction default.
 C0377,docs/DLD_VINLab.md,259,005e79455d,,## 8. `db/tecdoc_query.py` — SQL isolation (H8)
@@ -545,3 +544,6 @@ C0543,docs/VIN_VOCABULARY.md,157,6e572ce184,,| SQL outside `db/tecdoc_query.py` 
 C0544,docs/VIN_VOCABULARY.md,159,63bc98af02,,| `rated_rpm` on `VinDNA` | **emitted** since T-DNA-3 (source `P14_rated_rpm`) |
 C0545,docs/VIN_VOCABULARY.md,160,ad068ec2d8,NON_DOMAIN,"| `model` on `VinDNA` | **kept-empty** (no field) — T-DNA-5: DBS shows no within-engine-code variance, so no diagnostic signal; DTCLab mirror relaxed via COMLab-D |"
 C0546,docs/VIN_VOCABULARY.md,161,979abbe8a0,,"| `fuel_type` / `altitude_band` on `VinDNA` | proposal-only (COMLab-E) — not in the live schema; `fuel_type` → future `GasLabDnaView` (E5/E10), `altitude_band` stays session/context (lambda is altitude-invariant) |"
+C0547,docs/DLD_VINLab.md,238,796621fedf,,"| Hyundai/Kia | `G[n]XX` (two letters after the digit) → n = cyl; 6 → V6, 8 → V8 |"
+C0548,docs/DLD_VINLab.md,241,0b5b457d50,,| Volvo | `B[n]` digit = cyl (8 → V8); `T` suffix → turbo |
+C0549,docs/DLD_VINLab.md,243,873b39e312,,| VW/Audi/Skoda/Seat | 1.15-1.2 L → I3; else displacement bands + brand-aware induction |

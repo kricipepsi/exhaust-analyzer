@@ -234,23 +234,23 @@ table (`_BRAND_DISPATCH`) routes to per-manufacturer rules:
 
 | Brand(s) | Rule sketch |
 |----------|-------------|
-| BMW | `[NBMS]XX` family digit → cyl; turbo families {N54,N55,B58,S55,S63}; displacement tiebreak |
-| Hyundai/Kia | `G[n]` → second char is cylinder digit |
-| Honda | J-series ≥ 3.0 L → V6; D/B/F/K/R/J/L → I4 |
-| Toyota | family-prefix sets (I4/V6/V8) |
-| Volvo | `B[n]` digit = cyl; `T` suffix → turbo |
+| BMW | `[NBMS]XX` tens digit: 2 → 6 (M) or 4; 3 → 3 (B) or 6; 4 → 4; 5 → 6; 6 → 8; 7 → 12; 8 → 10; numeric code: 3rd digit = cyl, `12` → V12; turbo families {N54,N55,B58,S55,S63} |
+| Hyundai/Kia | `G[n]XX` (two letters after the digit) → n = cyl; 6 → V6, 8 → V8 |
+| Honda | J-series → V6 at any displacement; D/B/F/K/R/J/L → I4 |
+| Toyota | family-prefix sets (I4/I6/V6/V8) |
+| Volvo | `B[n]` digit = cyl (8 → V8); `T` suffix → turbo |
 | Mercedes | `MXXX` code → table lookup |
-| VW/Audi/Skoda/Seat | displacement bands + brand-aware induction |
-| Nissan | family-prefix sets (I4/V6/turbo-I4) |
+| VW/Audi/Skoda/Seat | 1.15-1.2 L → I3; else displacement bands + brand-aware induction |
+| Nissan | family-prefix sets (I4/V6/V8/I6) |
 | Mitsubishi | leading digit = cyl |
-| Mazda | `[BFKP]n` → I4 |
+| Mazda | `K8/KF/KJ/KL` with ≥ 1.8 L → V6; `[BFKP]n` → I4 |
 | Subaru | `EJ/FA/FB/EE` → BOXER_4; `EZ` → BOXER_6 |
-| Renault/Dacia | family table (I4/I3) |
+| Renault/Dacia | family table (I4/I3; D4F, H5F → I4, H4B → I3) |
 | PSA (Peugeot/Citroen) | `ES` → V6 (checked first); `XU/EW` → I4 |
 | unknown brand | displacement-only fallback |
 
-Displacement fallback bands (`_displacement_fallback`): ≤1.2 → I3, ≤2.5 → I4, ≤3.5 →
-V6, ≤5.0 → V8, >5.0 → V12. Config vocabulary `_CONFIG_VOCAB` (I3/I4/I5/I6/V6/V8/V10/V12/
+Displacement fallback bands (`_displacement_fallback`): ≤0.8 → I3, ≤2.5 → I4, ≤3.5 →
+V6, >3.5 → V8 (TecDoc 1Q2019 band majority, T-AUD-429). Config vocabulary `_CONFIG_VOCAB` (I3/I4/I5/I6/V6/V8/V10/V12/
 BOXER_4/BOXER_6/ROTARY/W12) is aux data — `config` is **not** stored on `VinDNA`; it
 feeds only `number_of_banks` (V/W/Boxer → 2) and the induction default.
 
