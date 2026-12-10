@@ -168,6 +168,8 @@ def test_no_orphan_after_resolution(ontology: dict) -> None:
     """
     faults = ontology["faults"]
     for name in ChemicalSignature:
+        if name is ChemicalSignature.UNCLASSIFIED:
+            continue
         assert name.value in faults, (
             f"{name.value}: missing from ontology faults — orphaned"
         )

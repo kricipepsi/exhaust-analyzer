@@ -46,7 +46,7 @@ def test_34_fault_entries() -> None:
     """Ontology contains exactly 34 fault entries matching ``ChemicalSignature``."""
     ontology = _load_raw()
     fault_keys = list(ontology["faults"].keys())
-    expected = {e.value for e in ChemicalSignature}
+    expected = {e.value for e in ChemicalSignature if e is not ChemicalSignature.UNCLASSIFIED}
     assert len(fault_keys) == 34, f"expected 34 faults, got {len(fault_keys)}"
     assert set(fault_keys) == expected, (
         f"fault keys must match ChemicalSignature values exactly.\n"
