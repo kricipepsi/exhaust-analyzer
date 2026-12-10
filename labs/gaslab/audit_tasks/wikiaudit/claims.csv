@@ -1474,11 +1474,11 @@ W1473,C1246,gaslab/data/gas_lab_ontology.yaml,80,coolant rule HC floor,≥ 300.0
 W1474,C1249,gaslab/data/gas_lab_ontology.yaml,86,,,,,NON_DOMAIN,,
 W1475,C1250,gaslab/data/gas_lab_ontology.yaml,87,,,,,NON_DOMAIN,,
 W1476,C1254,gaslab/data/gas_lab_ontology.yaml,97,HC ideal idle,0 – 35,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0402,
-W1477,C1255,gaslab/data/gas_lab_ontology.yaml,98,CO tailpipe normal,0.1 – 0.3,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0185,"RESOLVED T-GASA-18 (was 0.1 – 0.45; legal idle limit 0.3, T-GASA-17 W0185/W1303); as W0185"
+W1477,C1255,gaslab/data/gas_lab_ontology.yaml,98,CO tailpipe normal,0.0 – 0.3,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0185,"RESOLVED T-GASA-18 (was 0.1 – 0.45; legal idle limit 0.3, T-GASA-17 W0185/W1303); as W0185"
 W1478,C1256,gaslab/data/gas_lab_ontology.yaml,99,CO2 tailpipe target,14.5 – 16.0,% vol,"idle, warm, working cat",TYPICAL_RANGE,W0197,as W0197
 W1479,C1257,gaslab/data/gas_lab_ontology.yaml,100,O2 ideal idle,0.0 – 0.35,% vol,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0405,
 W1480,C1258,gaslab/data/gas_lab_ontology.yaml,101,NOx ideal idle,0 – 100,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0406,
-W1481,C1259,gaslab/data/gas_lab_ontology.yaml,102,lambda ideal idle,0.995 – 1.005,-,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0407,
+W1481,C1259,gaslab/data/gas_lab_ontology.yaml,102,lambda ideal idle,0.97 – 1.03,-,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0407,
 W1482,C1262,gaslab/data/gas_lab_ontology.yaml,109,HC,0 – 300,ppm,"RICH_MIXTURE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1483,C1263,gaslab/data/gas_lab_ontology.yaml,110,CO,0.5 – 15.0,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,floor 0.5 % differs from the wiki RICH_MIXTURE CO > 1.5 % (W0408)
 W1484,C1264,gaslab/data/gas_lab_ontology.yaml,111,CO2,0.0 – 13.0,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0409,
