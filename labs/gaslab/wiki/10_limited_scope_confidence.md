@@ -66,7 +66,7 @@ When `target_lambda_v112` / `co_low_idle` / `co_high_idle` are absent, GASLab us
 
 ## 10.4 What COMLab sees
 
-`GasLabPayload.chemical_state` is always one of the 34 enum values. Limited scope is reflected as a smaller candidate set at the engine layer; COMLab sees the chosen value and a confidence note in the warnings stream. There is no separate `LIMITED_SCOPE` enum value.
+`GasLabPayload.chemical_state` is always one of the 35 enum values. Limited scope is reflected as a smaller candidate set at the engine layer; COMLab sees the chosen value and a confidence note in the warnings stream. There is no separate `LIMITED_SCOPE` enum value.
 
 Known confidence limit: when `has_catalyst` is true / known, a clean tailpipe downstream of a healthy catalyst cannot exonerate the engine on gas alone. The healthy-cat masking trap routes to → CONCEPT_HEALTHY_CAT_MASKING (GASWIKI-07 §7.8) and needs OBDLab/COMLab evidence to resolve.
 

@@ -73,7 +73,7 @@ The contract surface, governed by `SEMANTIC_CONTRACT.md` §4.4 (with the v1.1 wi
 
 ```jsonc
 {
-  "chemical_state": "RICH_MIXTURE",       // 34-value enum, see GAS_VOCABULARY §3
+  "chemical_state": "RICH_MIXTURE",       // 35-value enum, see GAS_VOCABULARY §3
   "gas_co": 4.5,                          // vol %
   "gas_hc": 650,                          // ppm
   "gas_co2": 9.5,                         // vol %

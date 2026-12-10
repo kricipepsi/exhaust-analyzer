@@ -3,7 +3,7 @@ chunk_id: GASWIKI-06B
 title: "Fault Atlas — Part 6B: Valvetrain, EGR, EVAP & Combustion-Quality Faults"
 doc: GAS_WIKI
 version: v2.0
-summary: "Cam timing as three system-specific states (retarded-MAP rich, retarded-MAF lean, advanced both-systems), EGR stuck closed/open, VVT failure, EVAP saturation, EGR dilution misfire, incomplete oxidation/combustion, and internal coolant leak (with the head-gasket oil-to-cylinder breach sub-mode). Ends with the consolidated 34-entry enum lookup."
+summary: "Cam timing as three system-specific states (retarded-MAP rich, retarded-MAF lean, advanced both-systems), EGR stuck closed/open, VVT failure, EVAP saturation, EGR dilution misfire, incomplete oxidation/combustion, and internal coolant leak (with the head-gasket oil-to-cylinder breach sub-mode). Ends with the consolidated 35-entry enum lookup."
 covers_v1_sections: ["7.24", "7.33"]
 entities_defined: [FAULT_CAM_TIMING_RETARDED_MAP, FAULT_CAM_TIMING_RETARDED_MAF, FAULT_CAM_TIMING_ADVANCED, FAULT_EGR_STUCK_CLOSED, FAULT_EGR_STUCK_OPEN, FAULT_VVT_FAILURE, FAULT_EVAP_CANISTER_SATURATED, FAULT_EGR_DILUTION_MISFIRE, FAULT_INCOMPLETE_OXIDATION, FAULT_INCOMPLETE_COMBUSTION, FAULT_COOLANT_LEAK_INTERNAL, CONCEPT_ENUM_SUMMARY_TABLE]
 related_chunks: [GASWIKI-05, GASWIKI-06A, GASWIKI-08, GASWIKI-10]
@@ -30,7 +30,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 # 6B. Fault Atlas — Valvetrain, EGR, EVAP & Combustion-Quality
 
-> **Chunk summary.** The remaining valvetrain / EGR / combustion-quality entities plus the consolidated 34-value lookup. v2 refinements: the cam-timing split into three system-specific states `[v2.1: q7]` (retired `WRONG_VALVE_TIMING`) and the head-gasket oil-to-cylinder breach sub-mode of coolant leak (q4).
+> **Chunk summary.** The remaining valvetrain / EGR / combustion-quality entities plus the consolidated 35-value lookup. v2 refinements: the cam-timing split into three system-specific states `[v2.1: q7]` (retired `WRONG_VALVE_TIMING`) and the head-gasket oil-to-cylinder breach sub-mode of coolant leak (q4).
 
 ---
 
@@ -110,9 +110,9 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 ---
 
-## 6B.1 Consolidated 34-entry enum lookup {#CONCEPT_ENUM_SUMMARY_TABLE}
+## 6B.1 Consolidated 35-entry enum lookup {#CONCEPT_ENUM_SUMMARY_TABLE}
 
-The v2.1 contract surface. `chemical_state` ← one of these 34. (Candidate v2.x oil-burn additions are listed separately in GASWIKI-11 and are **not** part of this count.) The v2.1 timing-taxonomy revision retired `WRONG_VALVE_TIMING` for the three `CAM_TIMING_*` values; the canonical `OBD_VOCABULARY.md §17` mirror update is a coordinated cross-lab follow-up (→ GAS_VOCABULARY §21).
+The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x oil-burn additions are listed separately in GASWIKI-11 and are **not** part of this count.) The v2.1 timing-taxonomy revision retired `WRONG_VALVE_TIMING` for the three `CAM_TIMING_*` values; the canonical `OBD_VOCABULARY.md §17` mirror update is a coordinated cross-lab follow-up (→ GAS_VOCABULARY §21).
 
 | Enum value | Primary signal | Cross-check | DNA gate |
 |---|---|---|---|
@@ -150,6 +150,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 34. (Candidate v2.x
 | `INCOMPLETE_OXIDATION` | CO + HC moderate-high, O₂ low | λ may be stoich despite CO | any |
 | `INCOMPLETE_COMBUSTION` | HC high, O₂ high, CO₂ collapsed | partial-burn pattern | any |
 | `COOLANT_LEAK_INTERNAL` | CO₂ displaced, NOₓ suppressed, false lean, white smoke | cooling-system pressure test | any |
+| `UNCLASSIFIED` | valid gas that no fault box decides (T-AUD-370) | — | any |
 
 ## Graph relations (explicit)
 
@@ -177,7 +178,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 34. (Candidate v2.x
 **FAULT_COOLANT_LEAK_INTERNAL** DISAMBIGUATED_BY **NOₓ fails to rise at 2500 RPM** — endothermic water vapourisation
 **FAULT_COOLANT_LEAK_INTERNAL** ROUTES_TO **CONCEPT_PROPOSED_ENUM_ADDITIONS** (GASWIKI-11) for HEAD_GASKET_OIL_BREACH sub-mode
 **WRONG_VALVE_TIMING** RETIRED_BY **CAM_TIMING_RETARDED_MAP**, **CAM_TIMING_RETARDED_MAF**, **CAM_TIMING_ADVANCED** (v2.1)
-**CONCEPT_ENUM_SUMMARY_TABLE** ENUMERATES **34 ChemicalSignature values** — v2.1 contract surface
+**CONCEPT_ENUM_SUMMARY_TABLE** ENUMERATES **35 ChemicalSignature values** — v2.1 contract surface
 **CONCEPT_ENUM_SUMMARY_TABLE** CONSUMED_BY **gaslab.contracts.ChemicalSignature** (StrEnum)
 **RULE_WVT** MAPS_TO **CAM_TIMING_RETARDED_MAP**, **CAM_TIMING_RETARDED_MAF**, **CAM_TIMING_ADVANCED** via three-branch discriminator
 **gas_lab_ontology.yaml** WVT rule CONSUMED_BY **gaslab.resolution** differentiator
@@ -195,4 +196,4 @@ The v2.1 contract surface. `chemical_state` ← one of these 34. (Candidate v2.x
 - **FAULT_INCOMPLETE_OXIDATION** — `INCOMPLETE_OXIDATION`, SPECIFIC. CO + HC moderate-high, O₂ low, λ may be stoich despite CO. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_INCOMPLETE_COMBUSTION** — `INCOMPLETE_COMBUSTION`, SPECIFIC. HC high, O₂ high, CO₂ collapsed. Distinct from IGNITION_MISFIRE (partial-burn vs no-burn). Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_COOLANT_LEAK_INTERNAL** — `COOLANT_LEAK_INTERNAL`, SPECIFIC. CO₂ displaced, NOₓ suppressed, false lean, white smoke. Consumer: `rule_engine._matching_fault_candidates`.
-- **CONCEPT_ENUM_SUMMARY_TABLE** — 34-value `ChemicalSignature` contract surface (v2.1). Consumer: `gaslab.contracts.ChemicalSignature`.
+- **CONCEPT_ENUM_SUMMARY_TABLE** — 35-value `ChemicalSignature` contract surface (v2.1 + UNCLASSIFIED, T-AUD-370). Consumer: `gaslab.contracts.ChemicalSignature`.

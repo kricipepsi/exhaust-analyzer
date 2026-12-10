@@ -29,7 +29,7 @@ source: "labs/gaslab/docs/GAS_VOCABULARY.md"
 **Anchored to:**
 
 - `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` — boundary protocol; reserves the names `VinDNA` / `SymptomDNA` / `VehicleDNA` / `GasLabPayload`.
-- `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 — the canonical `ChemicalSignature` enum (still 32-value upstream; the GASLab side is now 34-value after the v2.1 timing-taxonomy revision — see §3, mirror update pending).
+- `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 — the canonical `ChemicalSignature` enum (still 32-value upstream; the GASLab side is now 35-value after the v2.1 timing-taxonomy revision — see §3, mirror update pending).
 - GAS wiki chunks (`wiki/00_index.md` … `11_…md`) — section-cited throughout (e.g. `GASWIKI-02 §2.3`). The retired single-file `GAS_WIKI.md` is no longer a citation target.
 
 ---
@@ -645,7 +645,7 @@ Vocabulary terms in this document trace to these files:
 | File | Contributes |
 |---|---|
 | `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` | All cross-lab boundary names; `GasLabPayload` schema |
-| `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 | `ChemicalSignature` enum (canonical; GASLab side now 34-value — §17 mirror update pending, see §3) |
+| `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 | `ChemicalSignature` enum (canonical; GASLab side now 35-value — §17 mirror update pending, see §3) |
 | `COMLab/docs/wiki/OBD_VOCABULARY.md` §3 | `EngineStateBucket` alignment |
 | `labs/gaslab/wiki/` (chunks `00`–`11`) | All numeric thresholds, behaviour bands, fault patterns (canonical chunked wiki; single-file `GAS_WIKI.md` retired 2026-06-10) |
 | `GASLab/data/gas_lab_dataset.yaml` v2.3 | Existing executable spec — used as numeric reference |

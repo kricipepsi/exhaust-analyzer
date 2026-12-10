@@ -22,7 +22,7 @@ v2 (2026-06-03) supersedes v1.0 (2026-05-19). It folds in field-research answers
 
 ## How v2 differs from v1
 
-The reasoning grammar and every numeric threshold are preserved. The `ChemicalSignature` contract is now **34-value** (v2.1 timing-taxonomy revision retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states — see GASWIKI-06B and GAS_VOCABULARY §21). v2 adds:
+The reasoning grammar and every numeric threshold are preserved. The `ChemicalSignature` contract is now **35-value** (v2.1 timing-taxonomy revision retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states — see GASWIKI-06B and GAS_VOCABULARY §21). v2 adds:
 
 - **Brettschneider reliability model** — λ is a measure of the *sample*, not the *engine*; per-fault reliability and an explicit uncertainty band (research q1, q2).
 - **Pre-cat leak vs sample-handling-error** resolution via OBD fuel-trim correlation and the probe-occlusion test (research q3).
