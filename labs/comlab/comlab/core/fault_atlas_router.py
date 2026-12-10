@@ -123,6 +123,28 @@ def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str,
     return float(verdict.get("confidence_score", 0.0))
 
 
+def _rechoice_rule_id(
+    scored_rules: list[dict[str, Any]], verdict: dict[str, Any], pre_lift_scores: dict[str, float]
+) -> str | None:
+    """T-AUD-404: the rule the routing-tag lift raised strictly above the verdict's rule, or ``None``.
+
+    The lift exists to "lift a family from runner-up to winner when scores are close" (tag_discriminator.yaml:12-14).
+    Compares raw ranking scores; *pre_lift_scores* maps ``rule_id`` to the score before the lift. A no-fault verdict,
+    an empty list, an absent named rule, a tie, or a top rule the lift did not raise keeps the verdict.
+    """
+    if not verdict.get("is_fault_detected") or not scored_rules:
+        return None
+    top = max(scored_rules, key=lambda r: float(r.get("score", 0.0)))
+    top_id = str(top.get("rule_id", ""))
+    top_score = float(top.get("score", 0.0))
+    if top_id == verdict.get("fault_code") or top_score <= pre_lift_scores.get(top_id, top_score):
+        return None
+    named = next((r for r in scored_rules if r.get("rule_id") == verdict.get("fault_code")), None)
+    if named is None or top_score <= float(named.get("score", 0.0)):
+        return None
+    return top_id
+
+
 class FaultAtlasRouter:
     """Stage B decision core. 5-phase triage walk per LLD §6.4.
 
@@ -446,6 +468,7 @@ class FaultAtlasRouter:
             and _req.dtc_lab_output is not None
         ):
             _v2_routing_tags = _req.dtc_lab_output.routing_tags
+        pre_lift_scores = {str(r.get("rule_id", "")): float(r.get("score", 0.0)) for r in scored_rules}
         lift_families = _discriminator_families(_v2_routing_tags, self._discriminator_table)
         for i, rule in enumerate(scored_rules):
             if rule.get("fault_family") in lift_families:
@@ -463,6 +486,11 @@ class FaultAtlasRouter:
                 new_top_score = _reported_fault_score(scored_rules, v2_output["diagnostic_verdict"])
                 v2_output["diagnostic_verdict"]["confidence_score"] = new_top_score
                 v2_output["diagnostic_verdict"]["confidence"] = new_top_score
+        # T-AUD-404: a lifted rule now strictly above the shim's verdict becomes the verdict.
+        rechosen_id = _rechoice_rule_id(scored_rules, v2_output.get("diagnostic_verdict", {}), pre_lift_scores)
+        if rechosen_id is not None:
+            rechosen = next(r for r in scored_rules if r.get("rule_id") == rechosen_id)
+            v2_output = _v2_render_ranked_rule(sanitized, rechosen_id, _reported_score(rechosen))
 
         # Two-point delta signature (T-COMV2-DELTA-2) — production-default
         # v2 scored_rules re-rank. The independent default-off flag contains

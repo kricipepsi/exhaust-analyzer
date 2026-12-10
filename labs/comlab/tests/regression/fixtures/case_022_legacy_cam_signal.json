@@ -3,10 +3,10 @@
   "capture_date": "2026-06-21",
   "case_id": "COM-022",
   "expected": {
-    "confidence": "LOW_CERTAINTY",
+    "confidence": "HIGH_ASSURANCE",
     "degradation_mode": "FULL_FUSION",
-    "fault_family": "misfire",
-    "top_fault": "MF-001"
+    "fault_family": "cam_timing",
+    "top_fault": "CT-009"
   },
   "request": {
     "metadata": {"session_id": "11111111-1111-4111-8111-000000000022", "vin_dna_string": "1FA6P8CF0HXXXXXXX", "resolved_horizon": "HORIZON_LEGACY", "cylinder_count": 4},
