@@ -473,7 +473,7 @@ def classify(
 
     # Step 5: emit — wiki: GAS_WIKI §2.3
     if not candidates:
-        return ChemicalSignature.NORMAL_OPERATION, validity
+        return ChemicalSignature.UNCLASSIFIED, validity  # rule 8: no box decides the reading (T-AUD-374)
 
     best = min(candidates, key=lambda n: _candidate_rank(n, faults))
     return ChemicalSignature(best), validity

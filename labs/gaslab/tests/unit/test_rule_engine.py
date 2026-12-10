@@ -1670,3 +1670,16 @@ def test_euro_idle_co_ceilings_follow_dvsa_bands() -> None:
     }
     assert actual == expected
     assert _euro_thresholds(_dna(euro_emission_category="")).co_idle_ceiling == 0.3
+
+
+def test_t_aud_374_empty_candidates_unclassified(
+    ontology: dict, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """T-AUD-374: a valid warm reading that no fault box matches emits UNCLASSIFIED (rule 8)."""
+    import gaslab.rule_engine as _re
+
+    monkeypatch.setattr(_re, "_matching_fault_candidates", lambda *args, **kwargs: [])
+    reading = GasReading(hc=20, co=0.06, co2=14.5, o2=0.4, nox=40)
+    chem, validity = classify(reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology)
+    assert chem == ChemicalSignature.UNCLASSIFIED
+    assert validity == SampleValidity.VALID

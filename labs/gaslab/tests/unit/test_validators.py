@@ -541,8 +541,8 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
-    assert len(seen) == 34, (
-        f"Only {len(seen)}/34 ChemicalSignature values seen. "
+    assert len(seen) == 35, (
+        f"Only {len(seen)}/35 ChemicalSignature values seen. "
         f"Missing ({len(missing)}): {sorted(v.value for v in missing)}"
     )
 

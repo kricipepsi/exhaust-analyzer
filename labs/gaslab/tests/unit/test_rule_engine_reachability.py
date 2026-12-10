@@ -105,9 +105,7 @@ T_P8_6_TARGETS = [
 
 # Values that cannot be reached without external evidence GASLab cannot
 # consume and are deferred pending architect decision.
-DEFERRED_UNREACHABLE: set[str] = {
-    "UNCLASSIFIED",  # emitted from T-AUD-372, which removes this entry
-}
+DEFERRED_UNREACHABLE: set[str] = set()
 
 
 @pytest.mark.parametrize("target", T_P8_6_TARGETS)
