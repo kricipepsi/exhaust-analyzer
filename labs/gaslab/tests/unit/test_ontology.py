@@ -204,3 +204,9 @@ def test_t_aud_372_normal_o2_band() -> None:
     """T-AUD-372 R1: NORMAL_OPERATION admits healthy warm-idle tailpipe O2 up to 0.5 %."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["NORMAL_OPERATION"]["signature"]
     assert signature["o2"] == {"min": 0.0, "max": 0.5}  # S023 line 47: O2 <.5% balanced with <.5 CO
+
+
+def test_t_aud_358_normal_nox() -> None:
+    """T-AUD-358 R1: NORMAL_OPERATION admits warm-idle NOx up to 50 ppm, the NF-001/NF-002 design band."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["NORMAL_OPERATION"]["signature"]
+    assert signature["nox"] == {"min": 0, "max": 50}  # CK0538/CK0547: no-fault oracles admit NOx <= 50 ppm
