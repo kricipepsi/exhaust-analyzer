@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-429` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | vinlab cylinder tecdoc fixes |
+| `T-AUD-431` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | mode06 o2 margin negative |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-429` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/vinlab/vinlab/overlay/cylinder_heuristic.py` gives the TecDoc 1Q2019 cylinder count and layout for the engine codes and displacement bands that T-AUD-415 measured wrong.
-  `repo\apps\wired\audit_tasks/T-AUD-429_vinlab_cylinder_tecdoc_fixes(2).md`
+**`T-AUD-431` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A negative Mode $06 O2 response margin (a failed O2 response monitor) passes the input guards and reaches the C6 sensor-dynamics check, instead of aborting the diagnosis with `OBD_INPUT_OUT_OF_RANGE`.
+  `repo\apps\wired\audit_tasks/T-AUD-431_mode06_o2_margin_negative(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-429
+- **2/5** — 1: T-AUD-431
