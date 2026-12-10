@@ -190,7 +190,7 @@ CK0360,labs/comlab/registry/rules/catalyst_failure.json,207,rule confidence_ceil
 CK0362,labs/comlab/registry/rules/catalyst_failure.json,237,nox,≥ 150.0,ppm,"CF-005, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for nox (≥ 150.0 ppm, CF-005, SUGGESTIVE); grep: 'CF-005', 'nox.*150.0'"
 CK0363,labs/comlab/registry/rules/catalyst_failure.json,254,rule base_weight,0.6,score,CF-005,,,,INTERNAL,bounds base_weight (0.6) for CF-005 in catalyst_failure.json
 CK0364,labs/comlab/registry/rules/catalyst_failure.json,256,rule confidence_ceiling,0.75,score,CF-005,,,,INTERNAL,bounds confidence_ceiling (0.75) for solo-survivor rule CF-005 in catalyst_failure.json
-CK0365,labs/comlab/registry/rules/catalyst_failure.json,283,lambda_perception_delta,≥ 0.08,-,"CF-006 CATALYST_OVERWHELMED, SUGGESTIVE",OBD_VOCABULARY §12.5 (OBD_VOCABULARY.md:431),≥ 0.08,,MATCH,"T-AUD-437: wiki |obd_lambda - gas_lab_lambda| >= 0.08 equals code ge 0.08 / le -0.08"
+CK0365,labs/comlab/registry/rules/catalyst_failure.json,283,lambda_perception_delta,≥ 0.08,-,"CF-006 CATALYST_OVERWHELMED, SUGGESTIVE",W0326,≥ 0.08,,MATCH,"T-AUD-437: wiki |obd_lambda - gas_lab_lambda| >= 0.08 equals code ge 0.08 / le -0.08"
 CK0366,labs/comlab/registry/rules/catalyst_failure.json,308,rule base_weight,0.75,score,CF-006,,,,INTERNAL,bounds base_weight (0.75) for CF-006 in catalyst_failure.json
 CK0367,labs/comlab/registry/rules/catalyst_failure.json,338,hc,≥ 150.0,ppm,"CF-007, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for hc (≥ 150.0 ppm, CF-007, SUGGESTIVE); grep: 'CF-007', 'hc.*150.0'"
 CK0368,labs/comlab/registry/rules/catalyst_failure.json,355,rule base_weight,0.6,score,CF-007,,,,INTERNAL,bounds base_weight (0.6) for CF-007 in catalyst_failure.json
