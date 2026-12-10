@@ -1,0 +1,5 @@
+- `_build_metadata` still raises for out-of-range integers such as `1` and `13`. The line `cylinder_count=int(vin_dna.get("cylinder_count") or 4)` passes them to `SessionMetadata.cylinder_count`, whose `Field(..., ge=2, le=12)` rejects them. A nonnumeric string such as `"six"` raises at `int(...)` itself. In both cases, the request fails before it can carry the `None` required by R2.
+- The VehicleDNA path assigns `cylinder_count_decoded=vin.cylinder_count` unconditionally. A validated `VinDNA` with `confidence="NONE"` and `cylinder_count=4` therefore sends `4` as a decoded count, even though R2 defines that fallback value as unknown.
+- The new field, `cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)`, uses Pydantic’s default integer coercion. An inbound request that supplies `metadata` directly can send `"6"` or `6.0` and get `6` in the sanitized payload instead of `None`.
+
+APPROVE WITH CORRECTIONS
