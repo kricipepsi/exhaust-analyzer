@@ -11,24 +11,24 @@ K0009,labs/gaslab/gaslab/brettschneider.py,56,c6ababb137,,nox_correction = 0.0
 K0010,labs/gaslab/gaslab/contracts.py,22,87588af528,,Hcv: float = 1.85  # vocab: GAS_VOCABULARY §6 — hydrogen-to-carbon atomic ratio for pump petrol
 K0011,labs/gaslab/gaslab/contracts.py,23,18bbb04f26,,AFR_STOICH: float = 14.71  # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR (kg air / kg fuel)
 K0012,labs/gaslab/gaslab/contracts.py,24,d590e516c8,,HC_FACTOR: float = 0.0025  # vocab: GAS_VOCABULARY §6 — ppm HC → effective vol% in carbon-balance denominator
-K0013,labs/gaslab/gaslab/contracts.py,149,a8463151a0,,if not (0 <= self.hc <= 20_000):  # vocab: GAS_VOCABULARY §2
-K0014,labs/gaslab/gaslab/contracts.py,151,e856f6eb8c,,if not (0.0 <= self.co <= 15.0):  # vocab: GAS_VOCABULARY §2
-K0015,labs/gaslab/gaslab/contracts.py,153,2d56b44057,,if not (0.0 <= self.co2 <= 22.0):  # vocab: GAS_VOCABULARY §2
-K0016,labs/gaslab/gaslab/contracts.py,155,14376a5ddb,,if not (0.0 <= self.o2 <= 22.0):  # vocab: GAS_VOCABULARY §2
-K0017,labs/gaslab/gaslab/contracts.py,157,41fb00ff0d,,if not (0 <= self.nox <= 5_000):  # vocab: GAS_VOCABULARY §2
-K0018,labs/gaslab/gaslab/contracts.py,175,9fa7b05e49,,"gas_co: float = Field(..., ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
-K0019,labs/gaslab/gaslab/contracts.py,176,5c43332c19,,"gas_hc: int = Field(..., ge=0, le=20_000)  # vocab: GAS_VOCABULARY §2"
-K0020,labs/gaslab/gaslab/contracts.py,177,bed6addcba,,"gas_co2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
-K0021,labs/gaslab/gaslab/contracts.py,178,1528340ec0,,"gas_o2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
-K0022,labs/gaslab/gaslab/contracts.py,179,649f76be87,,"gas_nox: int = Field(..., ge=0, le=5_000)  # vocab: GAS_VOCABULARY §2"
-K0023,labs/gaslab/gaslab/contracts.py,180,673e5130e4,,"lambda_chem: float = Field(..., ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6"
-K0024,labs/gaslab/gaslab/contracts.py,183,131cf9493a,,"default=None, ge=0.5, le=2.0"
-K0025,labs/gaslab/gaslab/contracts.py,187,781aaa0564,,"default=None, ge=0, le=20_000"
-K0026,labs/gaslab/gaslab/contracts.py,190,f6d421128e,,"default=None, ge=0.0, le=15.0"
-K0027,labs/gaslab/gaslab/contracts.py,193,d19b2baba8,,"default=None, ge=0.0, le=22.0"
-K0028,labs/gaslab/gaslab/contracts.py,196,d19b2baba8,,"default=None, ge=0.0, le=22.0"
-K0029,labs/gaslab/gaslab/contracts.py,199,bf885100af,,"default=None, ge=0, le=5_000"
-K0030,labs/gaslab/gaslab/contracts.py,202,91b10de9e5,,"default=None, ge=0.5, le=2.5"
+K0013,labs/gaslab/gaslab/contracts.py,150,a8463151a0,,if not (0 <= self.hc <= 20_000):  # vocab: GAS_VOCABULARY §2
+K0014,labs/gaslab/gaslab/contracts.py,152,e856f6eb8c,,if not (0.0 <= self.co <= 15.0):  # vocab: GAS_VOCABULARY §2
+K0015,labs/gaslab/gaslab/contracts.py,154,2d56b44057,,if not (0.0 <= self.co2 <= 22.0):  # vocab: GAS_VOCABULARY §2
+K0016,labs/gaslab/gaslab/contracts.py,156,14376a5ddb,,if not (0.0 <= self.o2 <= 22.0):  # vocab: GAS_VOCABULARY §2
+K0017,labs/gaslab/gaslab/contracts.py,158,41fb00ff0d,,if not (0 <= self.nox <= 5_000):  # vocab: GAS_VOCABULARY §2
+K0018,labs/gaslab/gaslab/contracts.py,176,9fa7b05e49,,"gas_co: float = Field(..., ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
+K0019,labs/gaslab/gaslab/contracts.py,177,5c43332c19,,"gas_hc: int = Field(..., ge=0, le=20_000)  # vocab: GAS_VOCABULARY §2"
+K0020,labs/gaslab/gaslab/contracts.py,178,bed6addcba,,"gas_co2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
+K0021,labs/gaslab/gaslab/contracts.py,179,1528340ec0,,"gas_o2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
+K0022,labs/gaslab/gaslab/contracts.py,180,649f76be87,,"gas_nox: int = Field(..., ge=0, le=5_000)  # vocab: GAS_VOCABULARY §2"
+K0023,labs/gaslab/gaslab/contracts.py,181,673e5130e4,,"lambda_chem: float = Field(..., ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6"
+K0024,labs/gaslab/gaslab/contracts.py,184,131cf9493a,,"default=None, ge=0.5, le=2.0"
+K0025,labs/gaslab/gaslab/contracts.py,188,781aaa0564,,"default=None, ge=0, le=20_000"
+K0026,labs/gaslab/gaslab/contracts.py,191,f6d421128e,,"default=None, ge=0.0, le=15.0"
+K0027,labs/gaslab/gaslab/contracts.py,194,d19b2baba8,,"default=None, ge=0.0, le=22.0"
+K0028,labs/gaslab/gaslab/contracts.py,197,d19b2baba8,,"default=None, ge=0.0, le=22.0"
+K0029,labs/gaslab/gaslab/contracts.py,200,bf885100af,,"default=None, ge=0, le=5_000"
+K0030,labs/gaslab/gaslab/contracts.py,203,91b10de9e5,,"default=None, ge=0.5, le=2.5"
 K0031,labs/gaslab/gaslab/dna_view.py,28,c6e59622fd,,"engine_displacement_liters: float = Field(..., gt=0.0)  # wiki: GAS_WIKI §1.4"
 K0032,labs/gaslab/gaslab/dna_view.py,29,1118b725e2,,"cylinder_count: int = Field(..., ge=1, le=16)  # wiki: GAS_WIKI §1.4"
 K0033,labs/gaslab/gaslab/dna_view.py,30,78c1481b25,,"number_of_banks: int = Field(..., ge=1, le=4)  # wiki: GAS_WIKI §1.4"
