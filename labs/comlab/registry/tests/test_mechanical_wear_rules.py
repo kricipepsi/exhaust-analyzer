@@ -253,16 +253,16 @@ def test_mw007_high_hc_definitive_obd_evidence():
 
 
 def test_mw007_o2_ceiling_discriminator():
-    """MW-007 must exclude high-O2 no-DTC true misfire while beating MF-001 on CSV-120."""
+    """MW-007 must exclude high-O2 no-DTC true misfire with the S040 edge (o2 - 0.5) x cylinders < 21.0 (T-AUD-408)."""
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "MW-007":
             found = any(
-                obd.pid == "o2" and obd.operator == "lt"
-                and obd.value == 4.0 and obd.tier == EvidenceTier.GATING
+                obd.pid == "o2_rise_x_cylinders" and obd.operator == "lt"
+                and obd.value == 21.0 and obd.tier == EvidenceTier.GATING
                 for obd in rule.obd_evidence
             )
-            assert found, "MW-007: missing o2 < 4.0 GATING discriminator"
+            assert found, "MW-007: missing (o2 - 0.5) x cylinders < 21.0 GATING discriminator (T-AUD-408, S040)"
 
 
 # ---------------------------------------------------------------------------
@@ -306,19 +306,19 @@ def test_mw006_no_vvt_codes_in_dtc_evidence():
             )
 
 
-def test_mw007_misfire_codes_none_present_definitive():
-    """MW-007 differentiates mechanical wear from true misfire by absence of P030x DTCs."""
+def test_mw007_misfire_codes_none_present_gating():
+    """MW-007 is excluded by any P030x DTC: none_present GATING (T-AUD-408)."""
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "MW-007":
             found = any(
                 dtc.strategy == "none_present"
-                and dtc.tier == EvidenceTier.DEFINITIVE
+                and dtc.tier == EvidenceTier.GATING
                 and "P0300" in dtc.dtc_codes
                 and "P0304" in dtc.dtc_codes
                 for dtc in rule.dtc_evidence
             )
-            assert found, "MW-007: missing P0300-P0304 none_present DEFINITIVE evidence"
+            assert found, "MW-007: missing P0300-P0304 none_present GATING evidence"
 
 
 # ---------------------------------------------------------------------------

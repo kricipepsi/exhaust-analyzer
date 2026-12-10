@@ -266,7 +266,7 @@
     {
       "rule_id": "MW-007",
       "fault_family": "mechanical_wear",
-      "description": "IGNITION_MISFIRE chemistry with mechanical-wear discriminators: GASLab classifies the combustion as misfire-type, but absence of P030x DTCs and depressed CO2 point to mechanical sealing failure, not ignition. Differentiated from misfire by P0300-P0314 and P0316 none_present DEFINITIVE, hc > 200 DEFINITIVE, and o2 < 4.0 GATING; the O2 gate excludes high-O2 no-DTC true misfire while preserving the CSV-120 mechanical-wear signature. FT-10",
+      "description": "IGNITION_MISFIRE chemistry with mechanical-wear discriminators: GASLab classifies the combustion as misfire-type, but absence of P030x DTCs and depressed CO2 point to mechanical sealing failure, not ignition. Differentiated from misfire by P0300-P0314 and P0316 none_present GATING, hc > 200 DEFINITIVE, and (o2 - 0.5) x cylinders < 21.0 GATING (S040; 4.0 % at 6 cylinders; abstains when the count is unknown); the O2 gate excludes high-O2 no-DTC true misfire while preserving the CSV-120 mechanical-wear signature. FT-10",
       "chemistry_evidence": [
         {
           "state": "IGNITION_MISFIRE",
@@ -292,11 +292,11 @@
           "wiki_ref": "GAS_VOCABULARY \u00a72"
         },
         {
-          "pid": "o2",
+          "pid": "o2_rise_x_cylinders",
           "operator": "lt",
-          "value": 4.0,
+          "value": 21.0,
           "tier": "GATING",
-          "units": "%",
+          "units": "% x cyl",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
         }
       ],
@@ -321,7 +321,7 @@
             "P0316"
           ],
           "strategy": "none_present",
-          "tier": "DEFINITIVE",
+          "tier": "GATING",
           "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
       ],

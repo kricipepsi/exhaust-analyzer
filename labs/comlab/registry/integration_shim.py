@@ -361,6 +361,8 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "o2_downstream": (("obd", "downstream_o2_v"),),
     # T-AUD-393: freeze-frame MAF g/s per litre of decoded displacement; None when the displacement is unknown.
     "maf_per_litre": (("derived", "maf_per_litre"),),
+    # T-AUD-408: (gas O2 - 0.5 %) x decoded cylinder count (S040); None when the count is unknown.
+    "o2_rise_x_cylinders": (("derived", "o2_rise_x_cylinders"),),
 }
 
 
@@ -482,8 +484,23 @@ def _maf_per_litre(maf_gps: float | None, displacement_l: float | None) -> float
     return maf_gps / displacement_l
 
 
+def _o2_rise_x_cylinders(o2: float | None, cylinders: int | None) -> float | None:
+    """T-AUD-408: (o2 - 0.5) x cylinders; ``None`` when either input is unknown or cylinders < 2.
+
+    S040: one dead cylinder adds 21 % divided by the cylinder count, added to the normal 0.5 %.
+    """
+    if o2 is None or cylinders is None or cylinders < 2:
+        return None
+    return (o2 - 0.5) * cylinders
+
+
 def _resolve_derived(payload: dict[str, Any], field: str) -> float | None:
-    """Resolve a pid computed from other payload values (T-AUD-393). No default litre: unknown stays ``None``."""
+    """Resolve a pid computed from other payload values: ``maf_per_litre`` (T-AUD-393) and
+    ``o2_rise_x_cylinders`` (T-AUD-408). No default litre or cylinder count: unknown stays ``None``."""
+    if field == "o2_rise_x_cylinders":
+        # Never ``cylinder_count``: that field carries wired's ``or 4`` default.
+        cylinders = (payload.get("metadata") or {}).get("cylinder_count_decoded")
+        return _o2_rise_x_cylinders(_resolve_pid_from_payload(payload, "o2"), cylinders)
     if field != "maf_per_litre":
         return None
     litres = (payload.get("metadata") or {}).get("engine_displacement_liters")
