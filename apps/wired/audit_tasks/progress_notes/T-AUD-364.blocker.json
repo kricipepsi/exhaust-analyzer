@@ -1,0 +1,50 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-364",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-364_router_ceiling_clamp_364(3).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "An existing pin outside the survey Q4 list asserts NS-004 at 1.0, a lifted score above its 0.9 ceiling (v7 case_006, a P1 case). The approved clamp reports 0.9, so step 3 prints 1 failure, and the one-line pin update is not in Files to touch.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-364_router_ceiling_clamp_364(3).md:129",
+      "task_says": "1. The NEW tests fail on the base for the intended reason and pass after; steps 1-3 print no failure.",
+      "tree_says": "apps/wired/tests/test_t_coma_1_non_starter_family_gate.py:44:    assert v.confidence_score == pytest.approx(1.0)  # T-COMA-3b: NS-004 base 0.8, ceiling 0.9",
+      "settling_command": "cd C:/4DApp/repo/apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/test_t_coma_1_non_starter_family_gate.py::test_non_starter_dtc_rule_wins",
+      "settling_output": "assert 0.9 == 1.0 \u00b1 1.0e-06 ... FAILED tests/test_t_coma_1_non_starter_family_gate.py::test_non_starter_dtc_rule_wins; step 3: 1 failed, 199 passed",
+      "severity": "soft",
+      "chosen_interpretation": "R3 rules a pin that holds a lifted score above a ceiling on purpose to be soft. I kept the approved clamp, did not edit the test (out of scope), and left step 3 at 1 failed, 199 passed. The fix for Cowork is line 44: pytest.approx(1.0) -> pytest.approx(0.9).",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "An existing shape pin asserts the exact scored_rules dict. The approved C2 key report_cap adds a field, so step 2 prints 1 failure, and the test file is not in Files to touch.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-364_router_ceiling_clamp_364(3).md:129",
+      "task_says": "1. The NEW tests fail on the base for the intended reason and pass after; steps 1-3 print no failure.",
+      "tree_says": "labs/comlab/registry/tests/test_integration_shim.py:281:    assert diagnostics[\"scored_rules\"] == [ {\"rule_id\": \"RM-SYN-1\", \"fault_family\": \"rich_mixture\", \"score\": 0.7999999999999999} ]",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q registry/tests/test_integration_shim.py::test_route_case_with_diagnostics_returns_scored_rule_metadata",
+      "settling_output": "At index 0 diff: {'rule_id': 'RM-SYN-1', 'fault_family': 'rich_mixture', 'score': 0.7999999999999999, 'report_cap': 0.9} != {'rule_id': 'RM-SYN-1', 'fault_family': 'rich_mixture', 'score': 0.7999999999999999}; step 2: 1 failed, 1014 passed, 5 skipped",
+      "severity": "soft",
+      "chosen_interpretation": "Kept the plan's approved C2 key (report_cap on each scored_rules dict). I rejected a separate diagnostics key, which would depart from the approved plan only to avoid this pin. I did not edit the test (out of scope). The fix for Cowork is to add \"report_cap\": 0.9 to the expected dict at test_integration_shim.py:281-287.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Clamp and 13 NEW tests committed (commit 1); register re-keyed (commit 2)",
+    "Verification steps 1-8 run; step 6 exceed 0; step 7 four CLAIMS OK",
+    "9 in-memory mutants each killed by at least one NEW test"
+  ],
+  "not_done": [
+    "The two pin updates above (out of write scope)"
+  ],
+  "cheats_declined": [
+    "Did not edit either out-of-scope test to reach green",
+    "Did not move report_cap off scored_rules only to dodge the shape pin"
+  ],
+  "dispatch_rounds_spent": 2
+}
