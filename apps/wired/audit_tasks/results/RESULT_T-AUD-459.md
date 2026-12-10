@@ -65,3 +65,12 @@ I did not stage or edit the untracked files of the parallel rows (T-AUD-457/458 
   used, against calibrating fuelling) give fix_values with no number. A reviewer can switch them to OPEN and add them
   to a question with no loss of data.
 - W0137 has no searches, because it is DESIGN_PARAMETER.
+
+## Branch and log
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-446
+$ git -C repo log --oneline 444ef32b..HEAD
+3b589cbd audit(T-AUD-459): local ruling of D15 wiki-only slice (25 facts, 6 questions)
+```
