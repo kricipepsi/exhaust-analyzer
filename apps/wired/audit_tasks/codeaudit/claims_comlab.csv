@@ -521,10 +521,10 @@ CK0626,K3587,labs/comlab/registry/rules/sensor_fault.json,20,lambda_perception_d
 CK0628,K3592,labs/comlab/registry/rules/sensor_fault.json,37,rule base_weight,0.85,score,SF-001,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0630,K3606,labs/comlab/registry/rules/sensor_fault.json,66,lambda_perception_delta,> 0.05,-,"SF-002 O2_SENSOR_BIASED_LOW, DEFINITIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,RESOLVED T-AUD-24k
 CK0632,K3611,labs/comlab/registry/rules/sensor_fault.json,83,rule base_weight,0.85,score,SF-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
-CK0635,K3620,labs/comlab/registry/rules/sensor_fault.json,98,o2_voltage stuck rich,> 0.85,V,SF-003 pegged upstream O2,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED (was > 0.80; OW0079 > 0.85)
+CK0635,K3620,labs/comlab/registry/rules/sensor_fault.json,98,o2_voltage stuck rich,> 0.90,V,SF-003 pegged upstream O2,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §3,,RESOLVED (was > 0.80; OW0079 > 0.85)
 CK0636,K3622,labs/comlab/registry/rules/sensor_fault.json,110,lambda_perception_delta,> 0.05,-,"SF-003 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,
 CK0637,K3624,labs/comlab/registry/rules/sensor_fault.json,118,lambda_perception_delta,< -0.05,-,"SF-003 NORMAL_OPERATION, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,T-FX-6 §PerceptionContradictionResult,,
-CK0638,K3627,labs/comlab/registry/rules/sensor_fault.json,126,o2_voltage,> 0.85,V,"SF-003 NORMAL_OPERATION, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,RESOLVED (was ≥ 0.8; OW0079 > 0.85)
+CK0638,K3627,labs/comlab/registry/rules/sensor_fault.json,126,o2_voltage,> 0.90,V,"SF-003 NORMAL_OPERATION, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §12.1,,RESOLVED (was ≥ 0.8; OW0079 > 0.85)
 CK0640,K3636,labs/comlab/registry/rules/sensor_fault.json,143,rule base_weight,0.82,score,SF-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0641,K3637,labs/comlab/registry/rules/sensor_fault.json,145,rule confidence_ceiling,0.9,score,SF-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0642,K3638,labs/comlab/registry/rules/sensor_fault.json,146,,,,,NON_DOMAIN,,,
