@@ -126,6 +126,8 @@ git status --porcelain
 ```
 Expected:
 - step 1: P1, exit 0.
-- step 2: only the paths of `### Files to touch ###`.
+- step 2: only the paths of `### Files to touch ###`, plus the same four kinds of file of the parallel rows
+  T-AUD-388..390 and T-AUD-364 (operator 2026-12-10: implementers run in parallel when they touch different files).
+  Never stage or edit those.
 
 Repo-wide gates: none (no code changes).
