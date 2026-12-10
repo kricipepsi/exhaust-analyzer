@@ -43,9 +43,9 @@ CK0048,labs/comlab/comlab/analytics/power_loss_analytics.py,143,pre-cat lambda d
 CK0057,labs/comlab/comlab/core/fault_atlas_router.py,40,abstain floor,0.80,-,winner_score,CW0378,0.80,,MATCH,ABSTAIN_FLOOR (winner score floor)
 CK0058,labs/comlab/comlab/core/fault_atlas_router.py,41,abstain margin,0.02,-,top1 - top2 of a different family,CW0379,0.02,,MATCH,ABSTAIN_MARGIN (cross-family margin)
 CK0059,labs/comlab/comlab/core/fault_atlas_router.py,42,float-noise epsilon,1e-9,-,score band edge,,,,INTERNAL,internal float-noise epsilon 1e-9 at score band edge
-CK0089,labs/comlab/comlab/core/fault_atlas_router.py,133,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
-CK0092,labs/comlab/comlab/core/fault_atlas_router.py,167,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
-CK0101,labs/comlab/comlab/core/fault_atlas_router.py,287,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0089,labs/comlab/comlab/core/fault_atlas_router.py,141,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0092,labs/comlab/comlab/core/fault_atlas_router.py,175,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0101,labs/comlab/comlab/core/fault_atlas_router.py,295,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
 CK0121,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,display headline length cap,140,characters,DiagnosticVerdict.display_headline,,,,INTERNAL,bounds DiagnosticVerdict.display_headline to 140 characters
 CK0122,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,INTERNAL,bounds mechanical_failure_mode to 280 characters
 CK0124,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,HIGH_ASSURANCE tier lower edge,0.80,-,calibrated posterior,CW0375,≳ 0.80,,MATCH,HIGH_ASSURANCE posterior floor (calibrated posterior)
@@ -141,9 +141,9 @@ CK0269,labs/comlab/registry/integration_shim.py,850,|LTFT|,≤ 7.0,%,"idle, C9 h
 CK0270,labs/comlab/registry/integration_shim.py,852,|STFT|,≤ 5.0,%,"2500 rpm, C9 health confirmation",CW0086,±0–5 (STFT),,MATCH,"fuel trim within authority band (closed-loop, healthy); code value 5.0 is upper end of wiki healthy trim authority band ±0–5 % T-AUD-363: wiki CW0086 now names STFT ±0–5 and LTFT ±0–8 (S037, S030)."
 CK0271,labs/comlab/registry/integration_shim.py,854,|LTFT|,≤ 7.0,%,"2500 rpm, C9 health confirmation",,,,CODE_ONLY,C9 2500 rpm |LTFT| ≤ 7.0 %; grep 'LTFT.*7' and '7\.0.*%' find no wiki claim
 CK0272,labs/comlab/registry/integration_shim.py,859,trim delta idle to 2500 rpm,≤ 5.0,%,"C9 health confirmation, stable trims",,,,CODE_ONLY,C9 trim delta idle to 2500 rpm ≤ 5.0 %; grep 'C9' and 'trim.*delta.*5' find no wiki claim
-CK0283,labs/comlab/registry/integration_shim.py,972,idle trim (rich),≤ -15.0,%,C2 rich vs catalyst,,,,CODE_ONLY,C2 rich idle trim ≤ -10.0 %; grep 'C2' and 'TRUE_RICH' find no wiki claim T-AUD-345: now <= -15.0 (S029/S030).
-CK0284,labs/comlab/registry/integration_shim.py,973,catalyst index ratio,> 0.75,-,C2 catalyst failure,,,,CODE_ONLY,C2 catalyst index ratio > 0.75 (T-AUD-328: S037 bank-monitor edge; RULINGS.csv CK0284); grep 'catalyst.*index' and 'index ratio' find no wiki claim
-CK0292,labs/comlab/registry/integration_shim.py,1389,HIGH_ASSURANCE / routing confidence floor,0.80,-,winner_score,CW0375,≳ 0.80,,MATCH,RESOLVED T-AUD-94 (code was 0.70) (T-AUD-218)
+CK0283,labs/comlab/registry/integration_shim.py,988,idle trim (rich),≤ -15.0,%,C2 rich vs catalyst,,,,CODE_ONLY,C2 rich idle trim ≤ -10.0 %; grep 'C2' and 'TRUE_RICH' find no wiki claim T-AUD-345: now <= -15.0 (S029/S030).
+CK0284,labs/comlab/registry/integration_shim.py,989,catalyst index ratio,> 0.75,-,C2 catalyst failure,,,,CODE_ONLY,C2 catalyst index ratio > 0.75 (T-AUD-328: S037 bank-monitor edge; RULINGS.csv CK0284); grep 'catalyst.*index' and 'index ratio' find no wiki claim
+CK0292,labs/comlab/registry/integration_shim.py,1405,HIGH_ASSURANCE / routing confidence floor,0.80,-,winner_score,CW0375,≳ 0.80,,MATCH,RESOLVED T-AUD-94 (code was 0.70) (T-AUD-218)
 CK0295,labs/comlab/registry/schema_v2.py,239,rule base_weight default,0.70,-,registry v2 rule schema,,,,INTERNAL,internal scoring parameter rule base_weight default (0.70) for registry v2 rule schema in schema_v2.py
 CK0303,labs/comlab/registry/rules/cam_timing.json,18,rule base_weight,0.8,score,CT-001,,,,INTERNAL,bounds base_weight (0.8) for CT-001 in cam_timing.json
 CK0305,labs/comlab/registry/rules/cam_timing.json,31,NOx,> 800,ppm,"lean_condition, as the CT-002 discriminator",,,,CODE_ONLY,"no wiki claim for NOx (> 800 ppm, lean_condition, as the CT-002 discriminator); grep: 'lean_condition', 'NOx.*800'"

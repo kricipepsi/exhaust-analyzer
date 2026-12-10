@@ -56,18 +56,18 @@ K0087,labs/comlab/comlab/core/fault_atlas_router.py,71,39896c2aac,NON_DOMAIN,ret
 K0088,labs/comlab/comlab/core/fault_atlas_router.py,72,f301555908,NON_DOMAIN,"for idx, rule in enumerate(scored_rules, start=1):"
 K0089,labs/comlab/comlab/core/fault_atlas_router.py,75,f8b1f6a2ea,NON_DOMAIN,return -1
 K0090,labs/comlab/comlab/core/fault_atlas_router.py,87,70ba6d2caf,NON_DOMAIN,"span.set_attribute(""router.expected_rule_present"", rank > 0)"
-K0095,labs/comlab/comlab/core/fault_atlas_router.py,114,54e64c7a51,,"return float(rule.get(""score"", 0.0))"
-K0096,labs/comlab/comlab/core/fault_atlas_router.py,115,32e43bc09a,,"return float(verdict.get(""confidence_score"", 0.0))"
-K0097,labs/comlab/comlab/core/fault_atlas_router.py,132,2f808dfd08,,self._prior_weight: float = 0.0
-K0098,labs/comlab/comlab/core/fault_atlas_router.py,133,6fca13f60f,,self._max_symptom_prior_weight: float = 0.65
-K0099,labs/comlab/comlab/core/fault_atlas_router.py,135,e519ac5953,,self._discriminator_weight: float = 0.0
-K0100,labs/comlab/comlab/core/fault_atlas_router.py,166,0e20917d7d,,"self._prior_weight = float(raw.get(""prior_weight"", 0.0))"
-K0101,labs/comlab/comlab/core/fault_atlas_router.py,167,e1f22cdda0,,"self._max_symptom_prior_weight = float(raw.get(""max_symptom_prior_weight"", 0.65))"
-K0102,labs/comlab/comlab/core/fault_atlas_router.py,201,fac58a3bb9,,"self._discriminator_weight = float(raw.get(""discriminator_weight"", 0.0))"
-K0122,labs/comlab/comlab/core/fault_atlas_router.py,287,637f47d737,,if len(result) >= 5:
-K0123,labs/comlab/comlab/core/fault_atlas_router.py,297,1d2b5aa72e,,"confidence_score=float(rule.get(""score"", 0.0)),"
-K0135,labs/comlab/comlab/core/fault_atlas_router.py,478,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
-K0140,labs/comlab/comlab/core/fault_atlas_router.py,500,2bee268d64,,break
+K0095,labs/comlab/comlab/core/fault_atlas_router.py,122,bfcb892f6e,,return _reported_score(rule)
+K0096,labs/comlab/comlab/core/fault_atlas_router.py,123,32e43bc09a,,"return float(verdict.get(""confidence_score"", 0.0))"
+K0097,labs/comlab/comlab/core/fault_atlas_router.py,140,2f808dfd08,,self._prior_weight: float = 0.0
+K0098,labs/comlab/comlab/core/fault_atlas_router.py,141,6fca13f60f,,self._max_symptom_prior_weight: float = 0.65
+K0099,labs/comlab/comlab/core/fault_atlas_router.py,143,e519ac5953,,self._discriminator_weight: float = 0.0
+K0100,labs/comlab/comlab/core/fault_atlas_router.py,174,0e20917d7d,,"self._prior_weight = float(raw.get(""prior_weight"", 0.0))"
+K0101,labs/comlab/comlab/core/fault_atlas_router.py,175,e1f22cdda0,,"self._max_symptom_prior_weight = float(raw.get(""max_symptom_prior_weight"", 0.65))"
+K0102,labs/comlab/comlab/core/fault_atlas_router.py,209,fac58a3bb9,,"self._discriminator_weight = float(raw.get(""discriminator_weight"", 0.0))"
+K0122,labs/comlab/comlab/core/fault_atlas_router.py,295,637f47d737,,if len(result) >= 5:
+K0123,labs/comlab/comlab/core/fault_atlas_router.py,305,db7ad70de5,,"confidence_score=_reported_score(rule),"
+K0135,labs/comlab/comlab/core/fault_atlas_router.py,486,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
+K0140,labs/comlab/comlab/core/fault_atlas_router.py,508,2bee268d64,,break
 K0147,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,392ec526ff,,_FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
 K0148,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,d522ec881f,,_FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
 K0150,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,4d2ff4e4fc,,_TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
@@ -211,33 +211,33 @@ K0302,labs/comlab/registry/integration_shim.py,850,32b1d95b15,,and abs(ltft_idle
 K0303,labs/comlab/registry/integration_shim.py,852,1ada27ce8c,,and abs(stft_2500) <= 5.0
 K0304,labs/comlab/registry/integration_shim.py,854,9b7077010d,,and abs(ltft_2500) <= 7.0
 K0305,labs/comlab/registry/integration_shim.py,859,4912b2bedc,,if trim_delta <= 5.0:
-K0313,labs/comlab/registry/integration_shim.py,968,31040e9f83,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"") or 0.0"
-K0314,labs/comlab/registry/integration_shim.py,969,c1030150cd,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"") or 0.0"
-K0316,labs/comlab/registry/integration_shim.py,972,c80601de51,,is_rich = c2_idle_trim <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
-K0317,labs/comlab/registry/integration_shim.py,973,4334a1cf40,,is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
-K0320,labs/comlab/registry/integration_shim.py,1009,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
-K0321,labs/comlab/registry/integration_shim.py,1012,87aa907988,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] != ""none_present""]"
-K0322,labs/comlab/registry/integration_shim.py,1019,a54888f5fa,NON_DOMAIN,return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
-K0323,labs/comlab/registry/integration_shim.py,1159,af2ca90fe3,NON_DOMAIN,count = 0
-K0324,labs/comlab/registry/integration_shim.py,1165,dbca44df7f,NON_DOMAIN,count += 1
-K0325,labs/comlab/registry/integration_shim.py,1168,6d3ac4f69b,NON_DOMAIN,count += 1
-K0326,labs/comlab/registry/integration_shim.py,1186,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
-K0327,labs/comlab/registry/integration_shim.py,1193,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
-K0328,labs/comlab/registry/integration_shim.py,1200,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
-K0329,labs/comlab/registry/integration_shim.py,1208,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
-K0330,labs/comlab/registry/integration_shim.py,1232,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
-K0331,labs/comlab/registry/integration_shim.py,1234,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
-K0332,labs/comlab/registry/integration_shim.py,1337,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0333,labs/comlab/registry/integration_shim.py,1346,01499183ae,,"""confidence"": 0.0,"
-K0334,labs/comlab/registry/integration_shim.py,1357,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0335,labs/comlab/registry/integration_shim.py,1369,01499183ae,,"""confidence"": 0.0,"
-K0336,labs/comlab/registry/integration_shim.py,1382,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
-K0337,labs/comlab/registry/integration_shim.py,1389,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
-K0338,labs/comlab/registry/integration_shim.py,1392,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
-K0339,labs/comlab/registry/integration_shim.py,1395,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
-K0340,labs/comlab/registry/integration_shim.py,1409,c1a1f0d95b,,"""kinetic_power_loss_pct"": 0.0,"
-K0341,labs/comlab/registry/integration_shim.py,1411,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
-K0342,labs/comlab/registry/integration_shim.py,1536,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
+K0313,labs/comlab/registry/integration_shim.py,984,31040e9f83,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"") or 0.0"
+K0314,labs/comlab/registry/integration_shim.py,985,c1030150cd,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"") or 0.0"
+K0316,labs/comlab/registry/integration_shim.py,988,c80601de51,,is_rich = c2_idle_trim <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
+K0317,labs/comlab/registry/integration_shim.py,989,4334a1cf40,,is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+K0320,labs/comlab/registry/integration_shim.py,1025,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
+K0321,labs/comlab/registry/integration_shim.py,1028,87aa907988,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] != ""none_present""]"
+K0322,labs/comlab/registry/integration_shim.py,1035,a54888f5fa,NON_DOMAIN,return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
+K0323,labs/comlab/registry/integration_shim.py,1175,af2ca90fe3,NON_DOMAIN,count = 0
+K0324,labs/comlab/registry/integration_shim.py,1181,dbca44df7f,NON_DOMAIN,count += 1
+K0325,labs/comlab/registry/integration_shim.py,1184,6d3ac4f69b,NON_DOMAIN,count += 1
+K0326,labs/comlab/registry/integration_shim.py,1202,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
+K0327,labs/comlab/registry/integration_shim.py,1209,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
+K0328,labs/comlab/registry/integration_shim.py,1216,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
+K0329,labs/comlab/registry/integration_shim.py,1224,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
+K0330,labs/comlab/registry/integration_shim.py,1248,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
+K0331,labs/comlab/registry/integration_shim.py,1250,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
+K0332,labs/comlab/registry/integration_shim.py,1353,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0333,labs/comlab/registry/integration_shim.py,1362,01499183ae,,"""confidence"": 0.0,"
+K0334,labs/comlab/registry/integration_shim.py,1373,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0335,labs/comlab/registry/integration_shim.py,1385,01499183ae,,"""confidence"": 0.0,"
+K0336,labs/comlab/registry/integration_shim.py,1398,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
+K0337,labs/comlab/registry/integration_shim.py,1405,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
+K0338,labs/comlab/registry/integration_shim.py,1408,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
+K0339,labs/comlab/registry/integration_shim.py,1411,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
+K0340,labs/comlab/registry/integration_shim.py,1425,c1a1f0d95b,,"""kinetic_power_loss_pct"": 0.0,"
+K0341,labs/comlab/registry/integration_shim.py,1427,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
+K0342,labs/comlab/registry/integration_shim.py,1555,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
 K0343,labs/comlab/registry/schema_v2.py,202,fc9bcfdb84,NON_DOMAIN,"dtc_codes: list[str] = Field(min_length=1, description=""DTC codes, e.g. ['P0171', 'P0174']"")"
 K0344,labs/comlab/registry/schema_v2.py,239,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
 K0345,labs/comlab/registry/schema_v2.py,242,8eddcba754,,"default=None, ge=0.0, le=1.0,"
