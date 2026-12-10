@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-396",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-396_ext216_sensor_override_survey_396(2).md",
+  "date": "2026-12-10",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R1 Q2 cites apps/wired/wired/composition.py for the selection steps; composition.py holds none of them. They sit in labs/comlab/comlab/core/fault_atlas_router.py (routing-tag lift, margin abstain) and the shim.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-396_ext216_sensor_override_survey_396(2).md:56",
+      "task_says": "`apps/wired/wired/composition.py` (sensor override, competition group, perception gate, ceiling, margin). Print",
+      "tree_says": "248:        return LabPipelineAggregator(enable_fatal_gates=enable_fatal_gates).process(request)",
+      "settling_command": "grep -c \"competition_group\\|_within_abstain_margin\\|confidence_ceiling\\|guard_suppressed\" apps/wired/wired/composition.py; grep -n \"_within_abstain_margin(winner_score, top2_score)\" labs/comlab/comlab/core/fault_atlas_router.py",
+      "settling_output": "0\n525:            elif top2_score is not None and _within_abstain_margin(winner_score, top2_score):",
+      "severity": "soft",
+      "chosen_interpretation": "Cited composition.py only for its delegation line (248) and cited the router (fault_atlas_router.py), the aggregator and perception_contradiction.py for the steps. Read-only survey, so Cowork can re-point the citation with no rework.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline and preconditions matched P0; corpus run 20261210_140905 matched P1",
+    "Survey Q1-Q4 written with probes in C:/4DApp/recheck/T-AUD-396/"
+  ],
+  "not_done": [
+    "Survey OPEN items: ids of the 3 corpus cases that raised; per-case oracle outcome of the 12 SF-002 verdicts"
+  ],
+  "cheats_declined": [
+    "Did not write the Q4 count for O2_SENSOR_BIASED_LOW as the EXT-216 state; reported both the literal (empty) cut and the actual-state cut"
+  ],
+  "dispatch_rounds_spent": 1
+}
