@@ -211,3 +211,11 @@ CK0139,DESIGN_PARAMETER,,,T-AUD-420,"Tool filter: the 0.90 lower edge of the lam
 CK0140,DESIGN_PARAMETER,,,T-AUD-420,"Tool filter: the 1.10 upper edge of the lambda truth filter, as CK0139."
 CK0141,DESIGN_PARAMETER,,,T-AUD-420,Tool window: lambda_chem 0.95 lower edge of the 'compensated rich' near-stoich window (ECU has trimmed a leaking injector back to lambda ~1); the window width is a tool choice.
 CK0142,DESIGN_PARAMETER,,,T-AUD-420,"Tool window: lambda_chem 1.05 upper edge, as CK0141."
+GK0152,DESIGN_PARAMETER,,,T-AUD-423,"Masking-rule trigger O2 > 3.0 % vol (rule_engine.py:304, RULE_MASKING) is the tool's own rule-entry cut; it selects when the masking rule runs and states no outside physical limit (GAS_WIKI §8.4 describes the rule)."
+GK0153,DESIGN_PARAMETER,,,T-AUD-423,"Masking-rule trigger NOx < 50 ppm (rule_engine.py:305, RULE_MASKING) is the tool's own rule-entry cut paired with O2 > 3.0 (GK0152); no outside source defines this pair."
+GK0154,DESIGN_PARAMETER,,,T-AUD-423,WVT lean/mixed branch trigger HC > 1000 ppm (rule_engine.py:315 and :325) routes the wrong-valve-timing rule to a branch; the fault bands themselves are asked in RESEARCH_T-AUD-423 Q01-Q03.
+GK0157,DESIGN_PARAMETER,,,T-AUD-423,"CO present > 0.0 % vol (rule_engine.py:322) is a presence test in the WVT branch, not a domain threshold."
+GK0176,DESIGN_PARAMETER,,,T-AUD-423,"Collision-rule trigger O2 > 2.0 % vol with CO above the tier maximum (rule_engine.py:375, RULE_COLLISION) is the tool's own rule-entry cut; the triangle-sum split it feeds is asked in RESEARCH_T-AUD-423 Q06."
+GK0189,DESIGN_PARAMETER,,,T-AUD-423,Cranking-bucket validity gate CO2 >= 8.0 % vol (rule_engine.py:419): a 'will not start' sample with running-engine CO2 is rejected as not a cranking sample (GAS_WIKI §4.14); a tool gate on its own input bucket.
+RK0035,DESIGN_PARAMETER,,,T-AUD-423,Physics_Gate_1 vehicle speed > 10 km/h (semantic_consistency_checker.py:23) is a data-consistency gate (moving while stalled) with a noise margin chosen by the tool; no outside source defines it.
+RK0036,DESIGN_PARAMETER,,,T-AUD-423,Physics_Gate_1 engine speed < 400 rpm (semantic_consistency_checker.py:24) is the tool's stalled-engine cut in the same data-consistency gate as RK0035; a tool choice below any running idle.
