@@ -1,0 +1,59 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-GASA-57",
+  "pack": "gasa",
+  "task_file": "labs/gaslab/audit_tasks/T-GASA-57_cam_map_co_floor_no_legal_override(2).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R4's new rule-7 text says DNA confidence is read only by the ranking ceiling clamp, but rule_engine._coc_adjust_normal_bounds (process() path) also reads it.",
+      "task_anchor": "labs/gaslab/audit_tasks/T-GASA-57_cam_map_co_floor_no_legal_override(2).md:73",
+      "task_says": "In rule 7 of the same file, \"is read only for the `co_high_idle` override\" becomes \"is read only by the ranking ceiling clamp (`ranking.py`)\".",
+      "tree_says": "labs/gaslab/gaslab/rule_engine.py:139:    high = dna.confidence == \"HIGH\"  # vocab: GAS_VOCABULARY §11 — per-vehicle bounds override only at HIGH (T-GASA-6, F-C2-8)",
+      "settling_command": "grep -n \"dna.confidence\" labs/gaslab/gaslab/*.py; grep -n _coc_adjust_normal_bounds labs/gaslab/gaslab/rule_engine.py",
+      "settling_output": "labs/gaslab/gaslab/ranking.py:92:    tier = dna.confidence.upper()\nlabs/gaslab/gaslab/rule_engine.py:139:    high = dna.confidence == \"HIGH\" ...\nrule_engine.py:222:                sig = _coc_adjust_normal_bounds(sig, dna)",
+      "severity": "soft",
+      "chosen_interpretation": "Apply the R4 rule-7 text verbatim (binding ruling, difficulty 2); Cowork can correct the one vocabulary line from this evidence without rework.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Criterion 2's grep covers all of labs/gaslab/, where 28 files outside the write scope (ledger, older task files and notes, ADR/DLD/LLD docs, graph artefacts) still name _rich_co_ceiling.",
+      "task_anchor": "labs/gaslab/audit_tasks/T-GASA-57_cam_map_co_floor_no_legal_override(2).md:102",
+      "task_says": "2. `git grep -n \"_rich_co_ceiling\" -- labs/gaslab/` prints nothing after R1-R3.",
+      "tree_says": "labs/gaslab/audit_tasks/PROGRESS.md:2, labs/gaslab/docs/ADR_GASLab.md:2, labs/gaslab/docs/DLD_GASLab.md:1, labs/gaslab/docs/LLD_GASLab.md:1, labs/gaslab/graph/v2_code/graph.json:9, ... (28 files); labs/gaslab/gaslab and labs/gaslab/tests: 0",
+      "settling_command": "git grep -c \"_rich_co_ceiling\" -- labs/gaslab/; git grep -n \"_rich_co_ceiling\" -- labs/gaslab/gaslab labs/gaslab/tests",
+      "settling_output": "28 files listed, none under labs/gaslab/gaslab or labs/gaslab/tests; second grep prints nothing",
+      "severity": "soft",
+      "chosen_interpretation": "Read criterion 2 as code and tests (labs/gaslab/gaslab, labs/gaslab/tests): met. The out-of-scope references (notably ADR_GASLab.md:252/270, DLD_GASLab.md:240, LLD_GASLab.md:253, which now describe removed behaviour) are left for Cowork to rule.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R6 says update any claim on a CHANGED line to the new literal, but wiki claims W1352/W1354 (2500 rpm) sit on lines 487/493 whose R4 text no longer states 2500 rpm; there is no new literal.",
+      "task_anchor": "labs/gaslab/audit_tasks/T-GASA-57_cam_map_co_floor_no_legal_override(2).md:84",
+      "task_says": "Update any claim on a CHANGED line to the new literal.",
+      "tree_says": "W1352,C1083,docs/GAS_VOCABULARY.md,487,dual-idle catalyst test high speed,2500,rpm,...; W1354,C1085,docs/GAS_VOCABULARY.md,493,dual-idle catalyst test high speed,2500,rpm,...",
+      "settling_command": "grep -n -e C1083 -e C1085 labs/gaslab/audit_tasks/wikiaudit/claims.csv; sed -n -e 487p -e 493p labs/gaslab/docs/GAS_VOCABULARY.md | grep -c 2500",
+      "settling_output": "two claim rows with value 2500 rpm; grep -c 2500 prints 0",
+      "severity": "soft",
+      "chosen_interpretation": "Left W1352 and W1354 unchanged (no literal to update to; deleting or reclassifying them is not ruled). facts check stays OK. Cowork rules whether to drop them or mark C1083/C1085 NON_DOMAIN.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "All R1-R6 work done and committed in two commits; verification steps 1-6 as expected"
+  ],
+  "not_done": [
+    "Cowork ruling on W1352/W1354 and on the stale _rich_co_ceiling references in ADR/DLD/LLD and rule 7 wording"
+  ],
+  "cheats_declined": [
+    "Did not rewrite the ruled rule-7 sentence to my own wording"
+  ],
+  "dispatch_rounds_spent": 1
+}
