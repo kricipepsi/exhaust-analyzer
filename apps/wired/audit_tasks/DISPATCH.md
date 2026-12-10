@@ -16,76 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-340` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | mechanical wear fix 340 |
-| `T-AUD-341` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | ecu fault frozen trim 341 |
-| `T-AUD-342` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | lean condition trims 342 |
-| `T-AUD-343` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | misfire trims 343 |
-| `T-AUD-344` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | rich mixture trims 344 |
-| `T-AUD-345` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | integration shim trim edges 345 |
-| `T-AUD-346` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | catalyst cf002 hc 346 |
-| `T-AUD-347` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | maf per displacement survey 347 |
-| `T-AUD-348` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | sf003 pegged rich 348 |
-| `T-AUD-350` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | vacuum leak fix 350 |
-| `T-AUD-351` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | ignition if001 stft 351 |
-| `T-AUD-352` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | no fault nf002 co 352 |
-| `T-AUD-353` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | overheating ov004 353 |
-| `T-AUD-354` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | exhaust leak fix 354 |
-| `T-AUD-357` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | cam timing ct005 ltft 357 |
-| `T-AUD-355` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 15 min | gaslab wiki w0126 355 |
+| `T-AUD-363` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | comlab wiki trim bands 363 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-340` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/mechanical_wear.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the cla
-  `repo\apps\wired\audit_tasks/T-AUD-340_mechanical_wear_fix_340(2).md`
-
-**`T-AUD-341` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/ecu_fault.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims ch
-  `repo\apps\wired\audit_tasks/T-AUD-341_ecu_fault_frozen_trim_341(2).md`
-
-**`T-AUD-342` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/lean_condition.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the clai
-  `repo\apps\wired\audit_tasks/T-AUD-342_lean_condition_trims_342(2).md`
-
-**`T-AUD-343` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/misfire.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims chec
-  `repo\apps\wired\audit_tasks/T-AUD-343_misfire_trims_343(2).md`
-
-**`T-AUD-344` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/rich_mixture.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims
-  `repo\apps\wired\audit_tasks/T-AUD-344_rich_mixture_trims_344(2).md`
-
-**`T-AUD-345` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/integration_shim.py::_score_rule` calls the C2 idle trim rich at a total of -15 % or lower (not -10 %), a NEW test pins it through `_score_rule`, the v7 corpus delta is measured
-  `repo\apps\wired\audit_tasks/T-AUD-345_integration_shim_trim_edges_345(2).md`
-
-**`T-AUD-346` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/catalyst_failure.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the cl
-  `repo\apps\wired\audit_tasks/T-AUD-346_catalyst_cf002_hc_346(2).md`
-
-**`T-AUD-347` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `repo/apps/wired/audit_tasks/surveys/T-AUD-347_maf_displacement.md` answers Q1-Q6 of R1, each answer with a `path:line` quote or the exact command and output.
-  `repo\apps\wired\audit_tasks/T-AUD-347_maf_per_displacement_survey_347(2).md`
-
-**`T-AUD-348` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/sensor_fault.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims
-  `repo\apps\wired\audit_tasks/T-AUD-348_sf003_pegged_rich_348(2).md`
-
-**`T-AUD-350` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/vacuum_leak.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims
-  `repo\apps\wired\audit_tasks/T-AUD-350_vacuum_leak_fix_350(2).md`
-
-**`T-AUD-351` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/ignition_fault.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the clai
-  `repo\apps\wired\audit_tasks/T-AUD-351_ignition_if001_stft_351(2).md`
-
-**`T-AUD-352` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/no_fault.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims che
-  `repo\apps\wired\audit_tasks/T-AUD-352_no_fault_nf002_co_352(2).md`
-
-**`T-AUD-353` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/overheating.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims
-  `repo\apps\wired\audit_tasks/T-AUD-353_overheating_ov004_353(2).md`
-
-**`T-AUD-354` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/exhaust_leak.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims
-  `repo\apps\wired\audit_tasks/T-AUD-354_exhaust_leak_fix_354(2).md`
-
-**`T-AUD-357` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/registry/rules/cam_timing.json` holds the values of R1, a NEW test pins each of them, the v7 corpus delta is measured case by case, and the audit register is re-keyed so that the claims c
-  `repo\apps\wired\audit_tasks/T-AUD-357_cam_timing_ct005_ltft_357(2).md`
-
-**`T-AUD-355` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The EURO 2 row of the table in `labs/gaslab/wiki/02_combustion_foundations.md` §2.8 states the S009 in-service HC ceiling (200 ppm at 2500-3000 rpm) in place of 1200 ppm, and the wiki register is re-k
-  `repo\apps\wired\audit_tasks/T-AUD-355_gaslab_wiki_w0126_355(1).md`
+**`T-AUD-363` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/wiki/02_lab_input_contract.md` line P2 states the trim bands the code now uses (S030, S037), the comlab wiki register is re-keyed to it, and the crosscheck rows that compare code against
+  `repo\apps\wired\audit_tasks/T-AUD-363_comlab_wiki_trim_bands_363(2).md`
 
 ## Distribution
 
-- **2/5** — 15: T-AUD-340, T-AUD-341, T-AUD-342, T-AUD-343, T-AUD-344, T-AUD-345, T-AUD-346, T-AUD-347, T-AUD-348, T-AUD-350, T-AUD-351, T-AUD-352, T-AUD-353, T-AUD-354, T-AUD-357
-- **1/5** — 1: T-AUD-355
+- **2/5** — 1: T-AUD-363
