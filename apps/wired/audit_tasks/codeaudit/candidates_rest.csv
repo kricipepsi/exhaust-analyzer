@@ -229,17 +229,17 @@ K0226,apps/wired/wired/composition.py,136,83cf31c06a,,"""warmup_cycles_since_cle
 K0227,apps/wired/wired/composition.py,137,f45e04a7e3,,"""miles_since_clear"": (0, 65535, int),"
 K0228,apps/wired/wired/composition.py,373,2c309b56b5,NON_DOMAIN,"if obd_inputs.get(""number_of_banks"") == 2:"
 K0229,apps/wired/wired/composition.py,424,28e36a5c73,,if len(vin_for_metadata) != 17:
-K0230,apps/wired/wired/composition.py,431,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0231,apps/wired/wired/composition.py,526,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
-K0232,apps/wired/wired/composition.py,536,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
-K0233,apps/wired/wired/composition.py,537,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0234,apps/wired/wired/composition.py,538,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
-K0235,apps/wired/wired/composition.py,667,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
-K0236,apps/wired/wired/composition.py,694,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
-K0237,apps/wired/wired/composition.py,745,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
-K0238,apps/wired/wired/composition.py,751,22125bb70d,,"""cylinder_count"": 4,"
-K0239,apps/wired/wired/composition.py,752,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
-K0240,apps/wired/wired/composition.py,753,20c464adbc,,"""engine_displacement_liters"": 2.0,"
+K0230,apps/wired/wired/composition.py,437,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0231,apps/wired/wired/composition.py,533,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
+K0232,apps/wired/wired/composition.py,543,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
+K0233,apps/wired/wired/composition.py,544,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0234,apps/wired/wired/composition.py,545,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
+K0235,apps/wired/wired/composition.py,674,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
+K0236,apps/wired/wired/composition.py,701,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
+K0237,apps/wired/wired/composition.py,752,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
+K0238,apps/wired/wired/composition.py,758,22125bb70d,,"""cylinder_count"": 4,"
+K0239,apps/wired/wired/composition.py,759,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
+K0240,apps/wired/wired/composition.py,760,20c464adbc,,"""engine_displacement_liters"": 2.0,"
 K0241,apps/wired/wired/registry_guard.py,13,0d4e640a78,,_EXPECTED_RULE_COUNT = 73  # dossier: registry/docs/REGISTRY_PROGRESS.md wired-registry-guard-rule-count-drift
 K0242,apps/wired/wired/registry_guard.py,14,fc2a1e08d8,NON_DOMAIN,"_DEFAULT_RULES_DIR = Path(__file__).resolve().parents[3] / ""labs"" / ""comlab"" / ""registry"" / ""rules"""
 K0243,apps/wired/wired/registry_guard.py,36,7a121e95b5,NON_DOMAIN,total = 0
