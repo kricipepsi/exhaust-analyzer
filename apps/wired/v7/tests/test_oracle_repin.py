@@ -6,7 +6,7 @@ Ensures:
 2. SURFACE_DEFECT named-fault rows have confidence bands updated to per-family observed bands
 3. ORACLE_SUSPECT mechanical_wear->misfire rows are re-pinned to MF-001
 4. Non-suspect mechanical_wear rows remain mechanical_wear
-5. ERR-ABORT-* rows (if any) and OPTIMAL_HEALTH / no_fault rows are protected
+5. ERR-ABORT-* rows (if any) are protected; no_fault rows carry NF-001/NF-002 at 0.90-1.00 (T-AUD-378)
 6. Expected state values stay within the scorer vocabulary
 """
 import csv
@@ -159,8 +159,10 @@ def test_optimal_health_no_fault_untouched():
         if code == 'OPTIMAL_HEALTH' or family == 'no_fault':
             conf_min = float(row['expected_confidence_min'])
             conf_max = float(row['expected_confidence_max'])
-            assert conf_max <= 0.5, \
-                f"{row['case_id']}: no_fault/OPTIMAL_HEALTH row has high confidence band {conf_min}-{conf_max}"
+            # T-AUD-378 (T-AUD-377 ruling): health is certified by NF-001/NF-002 at high confidence (wiki 09:79).
+            assert code in ('NF-001', 'NF-002'), f"{row['case_id']}: no_fault oracle code {code} is not NF-001/NF-002"
+            assert conf_min >= 0.9, \
+                f"{row['case_id']}: no_fault row has low confidence band {conf_min}-{conf_max}"
 
 
 def test_family_state_unchanged():

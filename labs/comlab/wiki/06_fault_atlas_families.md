@@ -108,8 +108,8 @@ slice** (~25 % of the corpus) — the largest concentrated discrimination gap; l
 Gas + OBD largely suppressed (`engine_state` routing, `COMWIKI-07`); decided from DTC Mode `$06`
 + freeze-frame cut-state (`T-COMV2-NOSTART-1`). KG: `non_starter.json`. [v2: REWORK_PLAN §8.3]
 
-**no_fault** {#CONCEPT_FAM_NOFAULT} — `OPTIMAL_HEALTH` sentinel; the verdict when no row scores
-above zero. KG: `no_fault.json`.
+**no_fault** {#CONCEPT_FAM_NOFAULT} — health is certified when NF-001 or NF-002 fires (09 §calibration);
+`OPTIMAL_HEALTH` is only the abstaining sentinel when no row scores above zero (T-AUD-378). KG: `no_fault.json`.
 
 ## The colliding-pair set {#RULE_COLLISION_SET}
 
