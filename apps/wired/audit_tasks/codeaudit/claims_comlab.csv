@@ -498,7 +498,7 @@ CK0602,K3491,labs/comlab/registry/rules/overheating.json,106,rule base_weight,0.
 CK0603,K3492,labs/comlab/registry/rules/overheating.json,108,rule confidence_ceiling,0.82,score,OV-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0604,K3493,labs/comlab/registry/rules/overheating.json,110,,,,,NON_DOMAIN,,,
 CK0605,K3498,labs/comlab/registry/rules/overheating.json,121,rpm,< 1000,rpm,OV-004 silent fan failure (IDLE_NOT_ELEVATED),DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §23.1,,
-CK0606,K3499,labs/comlab/registry/rules/overheating.json,127,ect_c,> 105.0,°C,"OV-004, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §23.1,,
+CK0606,K3499,labs/comlab/registry/rules/overheating.json,127,ect_c,> 110.0,°C,"OV-004, DEFINITIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §23.1,,
 CK0607,K3501,labs/comlab/registry/rules/overheating.json,135,rpm,< 1000.0,rpm,"OV-004, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §23.2,,
 CK0608,K3503,labs/comlab/registry/rules/overheating.json,141,rule base_weight,0.65,score,OV-004,INTERNAL_PARAMETER,OBD_VOCABULARY §23.1,,
 CK0609,K3504,labs/comlab/registry/rules/overheating.json,143,rule confidence_ceiling,0.7,score,OV-004,INTERNAL_PARAMETER,OBD_VOCABULARY §23.1,,

@@ -1860,7 +1860,7 @@ K3495,labs/comlab/registry/rules/overheating.json,114,245507e07c,NON_DOMAIN,"""O
 K3496,labs/comlab/registry/rules/overheating.json,115,ec385b6293,NON_DOMAIN,"""DTC_VOCABULARY \u00a74"""
 K3497,labs/comlab/registry/rules/overheating.json,119,46f26150ad,NON_DOMAIN,"""rule_id"": ""OV-004"","
 K3498,labs/comlab/registry/rules/overheating.json,121,f8421cfe24,,"""description"": ""Silent fan failure \u2014 ELEVATED_TEMP ECT but RPM stays in NORMAL_HOT_IDLE because the ECU has not detected the overheat (radiator-side fan failure where the ECT sensor position misses the hot spot, or gradual coolant loss below sensor threshold). No DTC, no idle elevation \u2014 RPM lt 1000 is the discriminator from OV-001's ECU_COOLING_IDLE pattern. Weakest signal of the four, lowest ceiling."","
-K3499,labs/comlab/registry/rules/overheating.json,127,feef8d9e4a,,"""value"": 105.0,"
+K3499,labs/comlab/registry/rules/overheating.json,127,d41a487be4,,"""value"": 110.0,"
 K3500,labs/comlab/registry/rules/overheating.json,130,7975de17eb,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a723.1"""
 K3501,labs/comlab/registry/rules/overheating.json,135,1d93892947,,"""value"": 1000.0,"
 K3502,labs/comlab/registry/rules/overheating.json,138,bb43e165fc,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a723.2"""

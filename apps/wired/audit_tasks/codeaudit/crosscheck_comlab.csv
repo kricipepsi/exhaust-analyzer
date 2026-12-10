@@ -407,7 +407,7 @@ CK0601,labs/comlab/registry/rules/overheating.json,90,ect_c,> 115.0,°C,"OV-003,
 CK0602,labs/comlab/registry/rules/overheating.json,106,rule base_weight,0.8,score,OV-003,,,,INTERNAL,rule/registry scoring parameter (rule base_weight = 0.8 score for OV-003)
 CK0603,labs/comlab/registry/rules/overheating.json,108,rule confidence_ceiling,0.82,score,OV-003,,,,INTERNAL,rule/registry scoring parameter (rule confidence_ceiling = 0.82 score for OV-003)
 CK0605,labs/comlab/registry/rules/overheating.json,121,rpm,< 1000,rpm,OV-004 silent fan failure (IDLE_NOT_ELEVATED),,,,CODE_ONLY,"no wiki claim for rpm (< 1000 rpm, OV-004 silent fan failure (IDLE_NOT_ELEVATED)); grep: 'OVERHEAT', 'rpm.*1000'"
-CK0606,labs/comlab/registry/rules/overheating.json,127,ect_c,> 105.0,°C,"OV-004, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for ect_c (> 105.0 °C, OV-004, DEFINITIVE); grep: 'OVERHEAT', 'ect.*105'"
+CK0606,labs/comlab/registry/rules/overheating.json,127,ect_c,> 110.0,°C,"OV-004, DEFINITIVE",,,,CODE_ONLY,"no wiki claim for ect_c (> 105.0 °C, OV-004, DEFINITIVE); grep: 'OVERHEAT', 'ect.*105' T-AUD-353: now > 110.0 (S037 band edge 110 °C for a DEFINITIVE call)."
 CK0607,labs/comlab/registry/rules/overheating.json,135,rpm,< 1000.0,rpm,"OV-004, SUGGESTIVE",,,,CODE_ONLY,"no wiki claim for rpm (< 1000.0 rpm, OV-004, SUGGESTIVE); grep: 'OVERHEAT', 'rpm.*1000'"
 CK0608,labs/comlab/registry/rules/overheating.json,141,rule base_weight,0.65,score,OV-004,,,,INTERNAL,rule/registry scoring parameter (rule base_weight = 0.65 score for OV-004)
 CK0609,labs/comlab/registry/rules/overheating.json,143,rule confidence_ceiling,0.7,score,OV-004,,,,INTERNAL,rule/registry scoring parameter (rule confidence_ceiling = 0.7 score for OV-004)

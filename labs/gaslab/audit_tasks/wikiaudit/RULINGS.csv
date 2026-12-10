@@ -44,7 +44,7 @@ CK0585,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-004).
 CK0588,OPEN,,,T-AUD-318,Stale verdict: same as CK0565 (NS-005).
 CK0593,OPEN,,,T-AUD-318,"No source speaks to an idle raised by overheating. S001 450-1500 rpm is a test-procedure window, not a normal warm idle, so it neither confirms nor contradicts > 1000 rpm; S037 says a fail-safe cuts fuel. A primary source on overheat idle strategy is owed."
 CK0597,PARTLY,> 105 .. 110 °C (S036 operating edge 104.4 °C; S037 monitor band edge 110 °C),,T-AUD-318,"Direction agrees (overheat). 105 °C lies between the S036 operating edge and the S037 monitor-band edge, so the value can stay for a SUGGESTIVE rule; the S037 band is a monitor-enable range, not a normal-temperature claim."
-CK0606,PARTLY,> 110 °C for a DEFINITIVE call (S037 band edge),FIX,T-AUD-318,"OV-004 is DEFINITIVE; 105-110 °C is still inside the S037 band, so a definitive overheat needs the band edge."
+CK0606,CONFIRMED,,,T-AUD-353,Stale verdict: it attacked > 105.0; the code now holds > 110.0 (S037 band edge 110 °C for a DEFINITIVE call).
 CK0613,CONFIRMED,,,T-AUD-344,Stale verdict: it attacked <= -5.0; the code now holds shrtft1 <= -10.0 % (S030 normal edge +/-8-10 %).
 CK0615,CONFIRMED,,,T-AUD-344,Stale verdict: it attacked <= -8.0; the code now holds longft1 <= -10.0 % (S030 problem onset -10 %; -8 % is the normal edge).
 CK0619,CONFIRMED,,,T-AUD-344,Stale verdict: it attacked <= -5.0; the code now holds longft1 <= -10.0 % (S030 problem onset -10 %).
