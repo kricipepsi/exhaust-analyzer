@@ -1,0 +1,34 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-348",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-348_sf003_pegged_rich_348(2).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R6 names CK0635 as the claim on the CHANGED line(s). The dry run changes two lines: K3620 (description, line 98) carries CK0635, and K3627 (the value row, line 126) carries CK0638. CK0638's value column '> 0.85' would fail the step 5 number check against the new line text '\"value\": 0.9,'.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-348_sf003_pegged_rich_348(2).md:74",
+      "task_says": "each claim on a CHANGED line (CK0635): set its `value` column in `claims_comlab.csv` to the new literal",
+      "tree_says": "CK0638,K3627,labs/comlab/registry/rules/sensor_fault.json,126,o2_voltage,> 0.85,V,\"SF-003 NORMAL_OPERATION, GATING\",...",
+      "settling_command": "cd apps/wired/audit_tasks/codeaudit && grep -n 'K3620\\|K3627' claims_comlab.csv",
+      "settling_output": "524:CK0635,K3620,...,98,o2_voltage stuck rich,> 0.85,...\n527:CK0638,K3627,...,126,o2_voltage,> 0.85,...",
+      "severity": "soft",
+      "chosen_interpretation": "Applied the claims value and crosscheck code value/note updates to both CK0635 and CK0638 (both sit on CHANGED lines). The RULINGS change (CONFIRMED) is made for CK0635 only; CK0638 has no RULINGS row and stays PARTLY in F0346 per Out of scope. Reviewer can revert the two CK0638 cells from commit a6d40fb2.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Commit 9cba5a1e: SF-003 o2_voltage gt 0.90 and description, NEW test, three pin updates",
+    "Commit a6d40fb2: resync (0 moved, 2 changed, 0 gone), claims/crosscheck/RULINGS edits, facts rebuilt"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not leave CK0638 at > 0.85 and edit check_code_claims.py to pass; did not touch CK0638's open ruling"
+  ],
+  "dispatch_rounds_spent": 1
+}
