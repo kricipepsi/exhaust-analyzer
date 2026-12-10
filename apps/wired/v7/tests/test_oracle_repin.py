@@ -33,6 +33,7 @@ FAMILY_BANDS = {
 }
 
 # SURFACE_DEFECT case IDs from FL_LOCALIZATION_2026-06-30.md
+# T-AUD-376: CSV-068 and YAML-CSV68 left this set; their oracle is no_fault (false lean DTC, T-AUD-368 ruling).
 SURFACE_DEFECT_IDS = {
     'era1_003', 'era1_004', 'era1_005', 'era1_007', 'era1_008', 'era1_009',
     'era1_012', 'era1_013', 'era1_014', 'era1_018', 'era1_020',
@@ -44,7 +45,7 @@ SURFACE_DEFECT_IDS = {
     'CASE-019', 'CASE-021', 'CASE-024', 'CASE-025', 'CASE-026', 'CASE-027',
     'CASE-028', 'CASE-030', 'CASE-031', 'CASE-033', 'CASE-034', 'CASE-036',
     'CASE-037', 'CASE-038',
-    'CSV-016', 'CSV-018', 'CSV-022', 'CSV-052', 'CSV-066', 'CSV-068',
+    'CSV-016', 'CSV-018', 'CSV-022', 'CSV-052', 'CSV-066',
     'CSV-072', 'CSV-101', 'CSV-102', 'CSV-103', 'CSV-104', 'CSV-105',
     'CSV-106', 'CSV-107', 'CSV-108', 'CSV-109', 'CSV-110', 'CSV-111',
     'CSV-112', 'CSV-115', 'CSV-116',
@@ -58,7 +59,7 @@ SURFACE_DEFECT_IDS = {
     'MECH-003', 'MECH-004',
     'PDF-4G-03', 'PDF-HI-002', 'PDF-HI-008',
     'REAL-005', 'TC-011',
-    'YAML-CSV18', 'YAML-CSV22', 'YAML-CSV52', 'YAML-CSV66', 'YAML-CSV68',
+    'YAML-CSV18', 'YAML-CSV22', 'YAML-CSV52', 'YAML-CSV66',
     'YAML-CSV72', 'YAML-PDF_4G_02', 'YAML-PDF_4G_03', 'YAML-PDF_4G_04',
     'YAML-PDF_HI_002', 'YAML-TC12', 'YAML-TC36', 'YAML-TC37',
     'case_005', 'case_009', 'case_010', 'case_018', 'case_019', 'case_022',
