@@ -55,3 +55,11 @@ Cowork commits landed on the shared branch during the session (HEAD 0d576ae -> d
 
 ## Branch and log
 See the commit lines appended below.
+
+```
+$ git -C C:/4DApp/repo branch --show-current
+audit-T-AUD-446
+$ git -C C:/4DApp/repo log --oneline dfff2acc..HEAD
+02ab20ec audit(T-AUD-466): rule D22 slice (PARTLY=5, OPEN=20) and 7 research questions
+```
+Base `dfff2acc` is the shared-branch HEAD when I committed (Cowork commits moved it from 0d576ae during the session). This block was added after the commit above and is committed separately.
