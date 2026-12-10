@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-363` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | comlab wiki trim bands 363 |
+| `T-AUD-393` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | maf per litre signal 393 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-363` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/comlab/wiki/02_lab_input_contract.md` line P2 states the trim bands the code now uses (S030, S037), the comlab wiki register is re-keyed to it, and the crosscheck rows that compare code against
-  `repo\apps\wired\audit_tasks/T-AUD-363_comlab_wiki_trim_bands_363(2).md`
+**`T-AUD-393` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The engine displacement from a real VIN decode reaches the rule engine, and the registry computes the derived pid `maf_per_litre` (freeze-frame MAF g/s divided by litres) from it.
+  `repo\apps\wired\audit_tasks/T-AUD-393_maf_per_litre_signal_393(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-363
+- **2/5** — 1: T-AUD-393
