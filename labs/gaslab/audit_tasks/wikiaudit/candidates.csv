@@ -1255,7 +1255,7 @@ C1253,gaslab/data/gas_lab_ontology.yaml,94,6d829c3fa7,NON_DOMAIN,"citation: ""GA
 C1254,gaslab/data/gas_lab_ontology.yaml,97,44ed75ba4a,,"hc:  { min: 0,   max: 35 }     # vocab: GAS_VOCABULARY §10.1 normal_with_cat"
 C1255,gaslab/data/gas_lab_ontology.yaml,98,eb7dfb550e,,"co:  { min: 0.0, max: 0.3 }    # vocab: GAS_VOCABULARY §10.2 normal_with_cat (T-GASA-17: legal idle CO 0.3 %); T-AUD-369"
 C1256,gaslab/data/gas_lab_ontology.yaml,99,80d5ad6359,,"co2: { min: 14.5, max: 16.0 }  # vocab: GAS_VOCABULARY §10.3 peak_efficiency"
-C1257,gaslab/data/gas_lab_ontology.yaml,100,05d9dc65a7,,"o2:  { min: 0.0, max: 0.35 }   # vocab: GAS_VOCABULARY §10.4 normal_post_cat"
+C1257,gaslab/data/gas_lab_ontology.yaml,100,f32202f081,,"o2:  { min: 0.0, max: 0.5 }    # vocab: GAS_VOCABULARY §10.4 normal_post_cat; T-AUD-372"
 C1258,gaslab/data/gas_lab_ontology.yaml,101,17bdf8c2fe,,"nox: { min: 0,   max: 100 }    # vocab: GAS_VOCABULARY §10.5 normal_idle"
 C1259,gaslab/data/gas_lab_ontology.yaml,102,07d9b2bbc5,,"lambda: { min: 0.97, max: 1.03 }  # vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-369"
 C1260,gaslab/data/gas_lab_ontology.yaml,104,254a02dc4a,NON_DOMAIN,# --- §7.2 ----------------------------------------------------------------
