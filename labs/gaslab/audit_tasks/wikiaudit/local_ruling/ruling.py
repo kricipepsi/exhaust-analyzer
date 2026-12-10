@@ -53,10 +53,11 @@ def use_papers() -> None:
 
 
 def use_delta() -> None:
-    """Switch to the delta sweep (T-AUD-382/385): units *_d*.md, L#### ids, slices_delta.csv; local map and tiers."""
-    global SWEEP, UNIT_GLOB, SLICES
+    """Switch to the delta sweep (T-AUD-382/385): units *_d*.md, L#### ids, slices_delta.csv; local tiers.
+    T-AUD-391: its own source map (the local source_map.csv is merged; sourcemap refuses an existing file)."""
+    global SWEEP, UNIT_GLOB, SLICES, MAP
     SWEEP = Path('C:/4DApp/recheck/scratch/locallit/sweep/delta-sweep-20261210')
-    UNIT_GLOB, SLICES = '*_d*.md', HERE / 'slices_delta.csv'
+    UNIT_GLOB, SLICES, MAP = '*_d*.md', HERE / 'slices_delta.csv', HERE / 'source_map_delta.csv'
 
 
 def ws(s: str) -> str:
