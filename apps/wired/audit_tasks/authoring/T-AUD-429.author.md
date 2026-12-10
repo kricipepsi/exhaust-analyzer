@@ -46,4 +46,5 @@ T-AUD-429: VINLab cylinder heuristic matches TecDoc counts (21 cases).
 cold read 2026-12-10: skipped, plan-gated (tier 2, new spec, no contradiction grep hit).
 
 ### Correction history ###
-(none)
+- 2026-12-10 (review): R12 should read "3 of the 4 corrected heuristic tests" (H4BT 0.9 L already gave 3 I3 through
+  the old <= 1.2 L fallback): red gate 22, not 23. B34, upheld; no task-file change needed after acceptance.
