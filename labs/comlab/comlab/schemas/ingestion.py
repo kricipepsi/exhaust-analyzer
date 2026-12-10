@@ -373,7 +373,7 @@ class OBDLiveDataPayload(BaseModel):
     ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     stft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     ltft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
-    mode06_o2_response_margin_pct: float | None = Field(default=None, ge=0.0)
+    mode06_o2_response_margin_pct: float | None = Field(default=None, ge=-100.0, le=100.0)
     # consumer: registry integration_shim SensorDynamicsState O2_LAZY_OR_BIASED branch — T-V3-P4-C6B
     maf_actual_calc_delta_pct_idle: float | None = Field(default=None)
     # consumer: registry integration_shim SensorDynamicsState MAF_UNDERREAD branch — T-V3-P4-C6B

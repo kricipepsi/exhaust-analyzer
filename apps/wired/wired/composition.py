@@ -109,7 +109,7 @@ _OBD_RAW_RANGES: dict[str, tuple[float, float, type]] = {
     "ltft_idle_pct": (-100.0, 99.22, float),
     "stft_2500_pct": (-100.0, 99.22, float),
     "ltft_2500_pct": (-100.0, 99.22, float),
-    "mode06_o2_response_margin_pct": (0.0, 100.0, float),
+    "mode06_o2_response_margin_pct": (-100.0, 100.0, float),
     "maf_actual_calc_delta_pct_idle": (-100.0, 100.0, float),
     "maf_actual_calc_delta_pct_2500": (-100.0, 100.0, float),
     "maf_gps_idle": (0.0, 500.0, float),
