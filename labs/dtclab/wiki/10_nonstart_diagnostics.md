@@ -87,7 +87,7 @@ identification across `freeze_frame`-derived evidence. (Source:
 |---|---|---|---|
 | STFT + LTFT (TFT) | reference | worsens → fuel delivery; improves → vacuum leak | Load-dependence of trim |
 | `calculated_load_pct` | 5 – 25% | 40 – 60% (no road load) | CLV validates stress test |
-| MAF g/s | ≈ 1 g/s per L displacement | ≈ 3 – 5 g/s/L (≈ 4× idle) | Sensor linearity |
+| MAF g/s | 0.36 – 3.11 g/s per L displacement (OEM warm idle, T-AUD-394) | ≈ 3 – 5 g/s/L | Sensor linearity |
 | MAP kPa | ≈ 30 – 40 (high vacuum) | rising toward ≈ 80 | Restricted exhaust if MAP stays low |
 | `ignition_advance_deg` | 5 – 15° BTDC | 25 – 40° BTDC | Knock retard if advance lags |
 | Misfire counters | near zero | may increment under load | Coil arcing under load |

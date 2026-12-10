@@ -62,8 +62,8 @@ velocity. PCM enriches at idle (negative trims) and leans out at high flow
 (positive trims). The "double whammy" signature.
 
 **Discriminator:** LTFT negative at idle, trending positive at stress idle. MAF
-baseline: healthy sensor reads ≈ 1 g/s per litre of displacement at curb idle,
-scaling to 3–5 g/s/L at stress idle (≈ 4× idle).
+baseline: OEM warm-idle windows span 0.36–3.11 g/s per litre of displacement (T-AUD-394),
+scaling to 3–5 g/s/L at stress idle.
 
 - DTC pattern: P0101 (MAF range/performance), P0102/P0103 (circuit low/high).
 - Freeze frame: positive total trim at elevated CLV with `absolute_engine_load_pct`
