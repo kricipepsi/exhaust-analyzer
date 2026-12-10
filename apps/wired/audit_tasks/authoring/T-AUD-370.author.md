@@ -41,3 +41,9 @@ T-AUD-370: chemical-state value UNCLASSIFIED in 3 mirrors + 2 vocab sections; no
 
 ### Cold read ###
 cold read 2026-12-10: skipped, plan-gated (Plan: NONE; no contradiction grep hit).
+
+### Correction history ###
+- 2026-12-10 (B27): hard hand-back, SCOPE. `### Files to touch ###` wrapped bullets lost their `MODIFY` tag on the
+  continuation lines, and the R6 bullet named no path, so `impl_guard.parse_allow_list` allowed 9 of the paths. Rewritten
+  one path per line, the R6 register CSVs named (29 allow-list entries, checked with `parse_allow_list`). Resumed in the
+  same session.

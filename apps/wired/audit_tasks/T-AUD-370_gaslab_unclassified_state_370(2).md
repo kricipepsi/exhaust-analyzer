@@ -134,15 +134,36 @@ Expected: `checked`, and no `MISSING` line.
    (commit 3, so that step 8 prints nothing).
 
 ### Files to touch ###
-- `repo/labs/gaslab/gaslab/contracts.py`, `repo/labs/gaslab/gaslab/family_map.py` (MODIFY: R1, R2)
-- `repo/labs/comlab/comlab/schemas/vocabulary.py`, `repo/labs/comlab/registry/schema_v2.py`,
-  `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R1, R3)
-- `repo/labs/gaslab/tests/unit/test_contracts.py`, `repo/labs/gaslab/tests/unit/test_family_map.py`,
-  `repo/labs/comlab/registry/tests/test_integration_shim.py`, `repo/labs/comlab/tests/e2e/test_chemical_signature_surface.py`,
-  `repo/labs/comlab/tests/unit/test_vocabulary.py`, `repo/labs/comlab/registry/tests/test_schema_v2.py` (MODIFY: R4)
-- `repo/labs/comlab/docs/Vocabulary/OBD_VOCABULARY.md`, `repo/labs/gaslab/docs/GAS_VOCABULARY.md` (MODIFY: R5)
-- The candidate and claim CSVs that R6 `--apply` rewrites (MODIFY: R6)
-- `repo/apps/wired/audit_tasks/progress_notes/T-AUD-370.md`, `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-370.md` (CREATE)
+- `repo/labs/gaslab/gaslab/contracts.py` (MODIFY: R1, R2)
+- `repo/labs/gaslab/gaslab/family_map.py` (MODIFY: R1, R2)
+- `repo/labs/comlab/comlab/schemas/vocabulary.py` (MODIFY: R1, R3)
+- `repo/labs/comlab/registry/schema_v2.py` (MODIFY: R1, R3)
+- `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R1, R3)
+- `repo/labs/gaslab/tests/unit/test_contracts.py` (MODIFY: R4)
+- `repo/labs/gaslab/tests/unit/test_family_map.py` (MODIFY: R4)
+- `repo/labs/comlab/registry/tests/test_integration_shim.py` (MODIFY: R4)
+- `repo/labs/comlab/tests/e2e/test_chemical_signature_surface.py` (MODIFY: R4)
+- `repo/labs/comlab/tests/unit/test_vocabulary.py` (MODIFY: R4)
+- `repo/labs/comlab/registry/tests/test_schema_v2.py` (MODIFY: R4)
+- `repo/labs/comlab/docs/Vocabulary/OBD_VOCABULARY.md` (MODIFY: R5)
+- `repo/labs/gaslab/docs/GAS_VOCABULARY.md` (MODIFY: R5)
+- `repo/apps/wired/audit_tasks/codeaudit/candidates_gaslab.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/codeaudit/claims_gaslab.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/labaudit/gaslab_docs_candidates.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/labaudit/gaslab_docs_claims.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/labaudit/comlab_docs_candidates.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/labaudit/comlab_docs_claims.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/labaudit/comlab_wiki_candidates.csv` (MODIFY: R6)
+- `repo/apps/wired/audit_tasks/labaudit/comlab_wiki_claims.csv` (MODIFY: R6)
+- `repo/labs/gaslab/audit_tasks/wikiaudit/candidates.csv` (MODIFY: R6; the FACTS files only through `facts/facts.py build`, when step 7 fails after an apply)
+- `repo/labs/gaslab/audit_tasks/wikiaudit/claims.csv` (MODIFY: R6; the FACTS files only through `facts/facts.py build`, when step 7 fails after an apply)
+- `repo/labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` (MODIFY: R6; the FACTS files only through `facts/facts.py build`, when step 7 fails after an apply)
+- `repo/labs/gaslab/audit_tasks/wikiaudit/FACT_MEMBERS.csv` (MODIFY: R6; the FACTS files only through `facts/facts.py build`, when step 7 fails after an apply)
+- `repo/apps/wired/audit_tasks/progress_notes/T-AUD-370.md` (CREATE)
+- `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-370.md` (CREATE)
+A register that R6 would apply but whose CSV is not listed here is a soft hand-back: name it and skip its apply.
 
 ### Out of scope ###
 - `labs/gaslab/gaslab/rule_engine.py` (emitting the value): row T-AUD-372.
