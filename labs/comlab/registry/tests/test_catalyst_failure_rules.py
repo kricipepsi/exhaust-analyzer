@@ -168,15 +168,13 @@ def test_catalyst_masking_ltft_evidence():
     assert found, "No rule uses LTFT >= 10%% OBD evidence — catalyst-masking gap not covered"
 
 
-def test_obd_lambda_perception():
-    """At least one rule must use obd_lambda evidence — OBD λ contradiction path."""
+def test_perception_delta_evidence():
+    """CF-006 must use lambda_perception_delta evidence and have no obd_lambda row."""
     rs = _load_ruleset()
-    found = False
-    for rule in rs.rules:
-        for obd in rule.obd_evidence:
-            if obd.pid == "obd_lambda":
-                found = True
-    assert found, "No rule uses obd_lambda OBD evidence — perception gap not covered"
+    cf006 = next(rule for rule in rs.rules if rule.rule_id == "CF-006")
+    pids = [obd.pid for obd in cf006.obd_evidence]
+    assert "lambda_perception_delta" in pids, "CF-006 missing lambda_perception_delta OBD evidence"
+    assert "obd_lambda" not in pids, "CF-006 must not use unreachable obd_lambda OBD evidence"
 
 
 # ---------------------------------------------------------------------------
