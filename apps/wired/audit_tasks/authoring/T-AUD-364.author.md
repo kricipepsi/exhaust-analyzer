@@ -33,5 +33,11 @@ Edits comlab shim and router and the comlab code register; the parallel ruling r
 ### Progress hook ###
 T-AUD-364: ceiling clamp after every post-engine lift (shim override boost, router prior/discriminator/delta).
 
+### Correction history ###
+- 2026-12-10 plan gate: option (b) (rank on the lifted score, report min(score, max(pre_lift, ceiling))); measured
+  exceed 16 -> 0, 0 winners moved, confidence 115 -> 111. Codex PROCEED AFTER CORRECTIONS (no-winner guard, abstain
+  policy, test strength, register command). Cowork re-derived each; C1-C5 written; C2 keeps the ranking-selected
+  runner-up (lost: highest capped score among different-family rules).
+
 ### Cold read ###
 cold read 2026-12-10: skipped, plan-gated (Plan: REQUIRED).
