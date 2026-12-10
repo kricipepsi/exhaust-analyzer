@@ -40,7 +40,7 @@ def _route(router, volts=None, dtcs=(), chemistry=None):
     ("volts", "dtc", "winner", "excluded"),
     [
         (0.15, "P0131", "SF-009", "SF-002"),
-        (0.90, "P0132", "SF-003", "SF-001"),
+        (0.95, "P0132", "SF-003", "SF-001"),
     ],
 )
 def test_circuit_dtc_lets_stuck_rule_win(router, volts, dtc, winner, excluded, chemistry) -> None:

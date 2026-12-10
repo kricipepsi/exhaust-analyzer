@@ -95,7 +95,7 @@
     {
       "rule_id": "SF-003",
       "fault_family": "sensor_fault",
-      "description": "Upstream O2 sensor stuck rich / dead element: sensor output is pegged high with no switching. Circuit DTC (P0132/P0134) confirms electrical failure. Gate: pegged > 0.85 V. Stuck lean is SF-009 (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
+      "description": "Upstream O2 sensor stuck rich / dead element: sensor output is pegged high with no switching. Circuit DTC (P0132/P0134) confirms electrical failure. Gate: pegged > 0.90 V. Stuck lean is SF-009 (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",
@@ -123,7 +123,7 @@
         {
           "pid": "o2_voltage",
           "operator": "gt",
-          "value": 0.85,
+          "value": 0.9,
           "tier": "GATING",
           "units": "V",
           "wiki_ref": "OBD_VOCABULARY \u00a712.1"

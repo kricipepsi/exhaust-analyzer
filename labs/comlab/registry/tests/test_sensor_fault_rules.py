@@ -448,3 +448,13 @@ def test_t_aud_338_trim_and_map_edges():
     sf8 = sorted((o.pid, o.operator, o.value) for o in by_id["SF-008"].obd_evidence if o.pid in ("shrtft1", "longft1"))
     assert sf8 == [("longft1", "gt", 10.0), ("longft1", "lt", -10.0), ("shrtft1", "gt", 10.0), ("shrtft1", "lt", -10.0)]
     assert [(o.operator, o.value) for o in by_id["SF-005"].obd_evidence if o.pid == "map_kpa"] == [("lt", 30.0)]
+
+
+def test_t_aud_348_fix_values():
+    """SF-003 stuck rich gates at o2_voltage > 0.90 V (CK0635; S021 0.9 V, wiki OW0079 > 0.90 V), above the 0.8-0.9 V
+    rich peaks of a healthy switching sensor, and its description states the same edge. No row is deleted. T-AUD-348."""
+    rs = _load_ruleset()
+    sf3 = next(rule for rule in rs.rules if rule.rule_id == "SF-003")
+    assert [(o.operator, o.value) for o in sf3.obd_evidence if o.pid == "o2_voltage"] == [("gt", 0.90)]
+    assert "Gate: pegged > 0.90 V" in sf3.description
+    assert "> 0.85 V" not in sf3.description

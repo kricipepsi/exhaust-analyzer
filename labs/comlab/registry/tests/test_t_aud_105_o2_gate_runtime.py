@@ -29,7 +29,7 @@ def _scored(router, volts: float) -> set[str]:
 @pytest.mark.parametrize(
     ("rule_id", "fires", "quiet"),
     [
-        ("SF-003", 0.86, 0.85),
+        ("SF-003", 0.91, 0.90),
         ("SF-009", 0.19, 0.20),
     ],
 )
