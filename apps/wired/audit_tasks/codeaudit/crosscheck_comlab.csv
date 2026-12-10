@@ -43,9 +43,9 @@ CK0048,labs/comlab/comlab/analytics/power_loss_analytics.py,143,pre-cat lambda d
 CK0057,labs/comlab/comlab/core/fault_atlas_router.py,40,abstain floor,0.80,-,winner_score,CW0378,0.80,,MATCH,ABSTAIN_FLOOR (winner score floor)
 CK0058,labs/comlab/comlab/core/fault_atlas_router.py,41,abstain margin,0.02,-,top1 - top2 of a different family,CW0379,0.02,,MATCH,ABSTAIN_MARGIN (cross-family margin)
 CK0059,labs/comlab/comlab/core/fault_atlas_router.py,42,float-noise epsilon,1e-9,-,score band edge,,,,INTERNAL,internal float-noise epsilon 1e-9 at score band edge
-CK0089,labs/comlab/comlab/core/fault_atlas_router.py,141,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
-CK0092,labs/comlab/comlab/core/fault_atlas_router.py,175,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
-CK0101,labs/comlab/comlab/core/fault_atlas_router.py,295,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0089,labs/comlab/comlab/core/fault_atlas_router.py,163,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0092,labs/comlab/comlab/core/fault_atlas_router.py,197,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0101,labs/comlab/comlab/core/fault_atlas_router.py,317,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
 CK0121,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,display headline length cap,140,characters,DiagnosticVerdict.display_headline,,,,INTERNAL,bounds DiagnosticVerdict.display_headline to 140 characters
 CK0122,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,INTERNAL,bounds mechanical_failure_mode to 280 characters
 CK0124,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,HIGH_ASSURANCE tier lower edge,0.80,-,calibrated posterior,CW0375,≳ 0.80,,MATCH,HIGH_ASSURANCE posterior floor (calibrated posterior)

@@ -58,16 +58,16 @@ K0089,labs/comlab/comlab/core/fault_atlas_router.py,75,f8b1f6a2ea,NON_DOMAIN,ret
 K0090,labs/comlab/comlab/core/fault_atlas_router.py,87,70ba6d2caf,NON_DOMAIN,"span.set_attribute(""router.expected_rule_present"", rank > 0)"
 K0095,labs/comlab/comlab/core/fault_atlas_router.py,122,bfcb892f6e,,return _reported_score(rule)
 K0096,labs/comlab/comlab/core/fault_atlas_router.py,123,32e43bc09a,,"return float(verdict.get(""confidence_score"", 0.0))"
-K0097,labs/comlab/comlab/core/fault_atlas_router.py,140,2f808dfd08,,self._prior_weight: float = 0.0
-K0098,labs/comlab/comlab/core/fault_atlas_router.py,141,6fca13f60f,,self._max_symptom_prior_weight: float = 0.65
-K0099,labs/comlab/comlab/core/fault_atlas_router.py,143,e519ac5953,,self._discriminator_weight: float = 0.0
-K0100,labs/comlab/comlab/core/fault_atlas_router.py,174,0e20917d7d,,"self._prior_weight = float(raw.get(""prior_weight"", 0.0))"
-K0101,labs/comlab/comlab/core/fault_atlas_router.py,175,e1f22cdda0,,"self._max_symptom_prior_weight = float(raw.get(""max_symptom_prior_weight"", 0.65))"
-K0102,labs/comlab/comlab/core/fault_atlas_router.py,209,fac58a3bb9,,"self._discriminator_weight = float(raw.get(""discriminator_weight"", 0.0))"
-K0122,labs/comlab/comlab/core/fault_atlas_router.py,295,637f47d737,,if len(result) >= 5:
-K0123,labs/comlab/comlab/core/fault_atlas_router.py,305,db7ad70de5,,"confidence_score=_reported_score(rule),"
-K0135,labs/comlab/comlab/core/fault_atlas_router.py,486,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
-K0140,labs/comlab/comlab/core/fault_atlas_router.py,508,2bee268d64,,break
+K0097,labs/comlab/comlab/core/fault_atlas_router.py,162,2f808dfd08,,self._prior_weight: float = 0.0
+K0098,labs/comlab/comlab/core/fault_atlas_router.py,163,6fca13f60f,,self._max_symptom_prior_weight: float = 0.65
+K0099,labs/comlab/comlab/core/fault_atlas_router.py,165,e519ac5953,,self._discriminator_weight: float = 0.0
+K0100,labs/comlab/comlab/core/fault_atlas_router.py,196,0e20917d7d,,"self._prior_weight = float(raw.get(""prior_weight"", 0.0))"
+K0101,labs/comlab/comlab/core/fault_atlas_router.py,197,e1f22cdda0,,"self._max_symptom_prior_weight = float(raw.get(""max_symptom_prior_weight"", 0.65))"
+K0102,labs/comlab/comlab/core/fault_atlas_router.py,231,fac58a3bb9,,"self._discriminator_weight = float(raw.get(""discriminator_weight"", 0.0))"
+K0122,labs/comlab/comlab/core/fault_atlas_router.py,317,637f47d737,,if len(result) >= 5:
+K0123,labs/comlab/comlab/core/fault_atlas_router.py,327,db7ad70de5,,"confidence_score=_reported_score(rule),"
+K0135,labs/comlab/comlab/core/fault_atlas_router.py,514,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
+K0140,labs/comlab/comlab/core/fault_atlas_router.py,536,2bee268d64,,break
 K0147,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,392ec526ff,,_FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
 K0148,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,d522ec881f,,_FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
 K0150,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,4d2ff4e4fc,,_TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
