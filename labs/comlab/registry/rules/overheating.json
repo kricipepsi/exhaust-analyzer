@@ -124,7 +124,7 @@
         {
           "pid": "ect_c",
           "operator": "gt",
-          "value": 105.0,
+          "value": 110.0,
           "tier": "DEFINITIVE",
           "units": "degC",
           "wiki_ref": "OBD_VOCABULARY \u00a723.1"

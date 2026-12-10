@@ -215,15 +215,28 @@ def test_ov003_p0117_suggestive():
     assert "P0117" in dtc.dtc_codes, "OV-003: missing P0117 in DTC list"
 
 
-def test_ov004_ect_definitive_105():
+def test_ov004_ect_definitive_110():
     rs = _load_ruleset()
     rule = _rule_by_id(rs, "OV-004")
     found = any(
         obd.pid == "ect_c" and obd.operator == "gt"
-        and obd.value == 105.0 and obd.tier == EvidenceTier.DEFINITIVE
+        and obd.value == 110.0 and obd.tier == EvidenceTier.DEFINITIVE
         for obd in rule.obd_evidence
     )
-    assert found, "OV-004: missing ect_c gt 105.0 DEFINITIVE OBD"
+    assert found, "OV-004: missing ect_c gt 110.0 DEFINITIVE OBD"
+
+
+def test_t_aud_353_fix_values():
+    """T-AUD-353: the OV-004 ECT edge sits at the S037 band edge (110 degC) for a DEFINITIVE call."""
+    data = json.loads(OVERHEATING_FILE.read_text())
+    rules = {r["rule_id"]: r for r in data["rules"]}
+    expected = {
+        ("OV-004", "ect_c"): ("gt", 110.0),  # CK0606
+    }
+    for (rule_id, pid), edge in expected.items():
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
+        assert (rows[0]["operator"], rows[0]["value"]) == edge, f"{rule_id} {pid}: {rows[0]}"
 
 
 def test_ov004_rpm_suggestive_lt_1000():
