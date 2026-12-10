@@ -37,7 +37,7 @@ Base code (`7356fb35`), renamed test: `1 failed, 1 passed, 19 deselected` (`-k c
 - Step 4: `changed 0 compared 314` (BASE_RUN `20261210_174834`).
 - Step 5: `CLAIMS OK group=comlab candidates 753 covered claims 807`; `gaslab 188/191`; `rest 406/447`; `vinlab 122/122`.
 - Step 6: `OK facts: 2087 facts, 3803 claims; domain code claims 924 each in one fact; status CONFIRMED 143, DESIGN_PARAMETER 508, OPEN 1122, PARTLY 314` (unchanged from base).
-- Step 7: run after the final commit; see RESULT.
+- Step 7 after commit 3 `2e6d427e`: empty.
 - Criterion 2 (code/tests): `git grep -n "_rich_co_ceiling" -- labs/gaslab/gaslab labs/gaslab/tests` prints nothing.
 - Report-only `apps/ui`: `138 passed in 11.54s` (baseline 138).
 - py_compile OK; `py -m ruff check` all passed; `ruff --select S`: code files clean, test file 33 S101 (pytest asserts), the same 33 on the base copy; pyright 0 errors on the 3 .py files; `from wired import diagnose` import OK.
@@ -57,3 +57,5 @@ Verdict: CLEAN (in-scope gates pass), with three SOFT findings for Cowork (block
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action + baseline + implementation + verification | 2026-12-10T16:47:50Z | 2026-12-10T16:54:38Z | 7 | ABSENT |
+| note, RESULT, commits 3-4 | 2026-12-10T16:54:38Z | 2026-12-10T16:55:36Z | 1 | ABSENT |
+| total | 2026-12-10T16:47:50Z | 2026-12-10T16:55:36Z | 7.8 | ABSENT |
