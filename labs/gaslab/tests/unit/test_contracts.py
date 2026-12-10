@@ -23,13 +23,13 @@ from gaslab.contracts import (
 # ---------------------------------------------------------------------------
 
 
-def test_chemical_signature_has_34_values() -> None:
-    """The enum must have exactly 34 members — the contract surface."""
+def test_chemical_signature_has_35_values() -> None:
+    """The enum must have exactly 35 members — the contract surface (UNCLASSIFIED added by T-AUD-370)."""
     assert len(ChemicalSignature) == 35  # vocab: GAS_VOCABULARY §3
 
 
-def test_chemical_signature_is_34_value() -> None:
-    """Assert 34 values, WRONG_VALVE_TIMING absent, and three new cam states present."""
+def test_chemical_signature_is_35_value() -> None:
+    """Assert 35 values, WRONG_VALVE_TIMING absent, and three new cam states present."""
     vals = {m.value for m in ChemicalSignature}
     assert len(ChemicalSignature) == 35  # vocab: GAS_VOCABULARY §3
     assert "WRONG_VALVE_TIMING" not in vals

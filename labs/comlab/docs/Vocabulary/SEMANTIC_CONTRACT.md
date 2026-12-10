@@ -86,7 +86,7 @@ When in doubt about a field name or enum value, this table tells you which docum
 | DTC regex, severity, P-code ranges | `DTC_VOCABULARY.md` §2 + §9 | SAE J2012 anchored |
 | DTC routing tags | `DTC_VOCABULARY.md` §4 | aggregated from cases material |
 | Mode 06 MID/TID dictionary | `DTC_VOCABULARY.md` §19 + §7 | OBDadd1.md + DTCLabBP §3.2 |
-| Chemical signatures emitted by GASLab | `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17 (**34-value** enum, v2.1) | v2.1 cam-timing split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states |
+| Chemical signatures emitted by GASLab | `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17 (**35-value** enum, v2.1 + UNCLASSIFIED, T-AUD-370) | v2.1 cam-timing split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states |
 | VehicleDNA JSON shape (combined payload) | `VINLab/VehicleDNA.md` §"Combined" | upstream owner (VINLab) |
 | Ingestion + response Pydantic models | `comlab/comlab/schemas/{ingestion,response}.py` | implementation |
 | Horizons (LEGACY/ADAPTIVE/MODERN) | `OBD_VOCABULARY.md` §7 | OBDLab BP §"Era-to-EURO" |
@@ -181,7 +181,7 @@ Defined in `COMLab/comlab/schemas/ingestion.py` (Pydantic). Each owned by its re
 ```jsonc
 // GasLabPayload — owned by GASLab
 {
-  "chemical_state": "RICH_MIXTURE",       // value from §3 ChemicalSignature enum (34-value, v2.1)
+  "chemical_state": "RICH_MIXTURE",       // value from §3 ChemicalSignature enum (35-value, v2.1 + UNCLASSIFIED)
   "gas_co": 4.5,                           // vol %
   "gas_hc": 650,                           // ppm
   "gas_co2": 9.5,                          // vol %    (added v1.1, 2026-05-19)
@@ -523,7 +523,7 @@ class ProcessingConfidenceRating(StrEnum):
 
 **Three larger enums live in separate files** because they grow per-case:
 
-- `ChemicalSignature` (**34 values**, v2.1) — in `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17. Owned by GASLab. The v2.1 timing-taxonomy split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states (`CAM_TIMING_RETARDED_MAP` / `CAM_TIMING_RETARDED_MAF` / `CAM_TIMING_ADVANCED`); COMLab's local mirror (`comlab/schemas/vocabulary.py`) carries the same 34 values (T-AUD-18d).
+- `ChemicalSignature` (**35 values**, v2.1 + UNCLASSIFIED) — in `GAS_VOCABULARY.md` §21 / `OBD_VOCABULARY.md` §17. Owned by GASLab. The v2.1 timing-taxonomy split retired `WRONG_VALVE_TIMING` for three `CAM_TIMING_*` states (`CAM_TIMING_RETARDED_MAP` / `CAM_TIMING_RETARDED_MAF` / `CAM_TIMING_ADVANCED`); COMLab's local mirror (`comlab/schemas/vocabulary.py`) carries the same 34 values (T-AUD-18d).
 - `DTCRoutingTag` (17 values today, growing) — in `DTC_VOCABULARY.md` §4. Owned by DTCLab.
 - `FaultNode` (the granular fault IDs like `Mechanical_Lean_Vacuum_Leak`) — extracted from cases CSV. Owned by COMLab via its fault registry.
 
@@ -709,7 +709,7 @@ the below breaks an existing producer.
 - **Confidence tiers** (`ProcessingConfidenceRating`) are redefined as **calibrated posterior /
   likelihood-ratio bands**, not evidence-chain completeness (`COMWIKI-09`). Values are locked;
   meaning changes. Until the Gate-Data eval subset exists, bands are expert-set priors, flagged.
-- **`ChemicalSignature` is 34-value** (v2.1 cam-timing split) — §3 / §8.
+- **`ChemicalSignature` is 35-value** (v2.1 cam-timing split; UNCLASSIFIED added by T-AUD-370) — §3 / §8.
 - **`DegradationMode.SINGLE_POINT`** added (COMLab-internal) for the no-2nd-frame fallback.
 - The Stage-B additive tie-break is **frozen as the fallback**; the live verdict comes from a
   **conflict-aware late-fusion → calibration → ranked-differential** stage (`COMWIKI-08/09/10`).
