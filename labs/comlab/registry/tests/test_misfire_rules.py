@@ -273,3 +273,16 @@ def test_t_aud_343_fix_values():
         rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
         assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
         assert (rows[0]["operator"], rows[0]["value"]) == edge, f"{rule_id} {pid}: {rows[0]}"
+
+
+def test_t_aud_361_fix_values():
+    """T-AUD-361: MF-004 hc edge sits at the S023 healthy warm-idle upper end (0-35 ppm), = CF-002."""
+    data = json.loads(MISFIRE_FILE.read_text())
+    rules = {r["rule_id"]: r for r in data["rules"]}
+    expected = {
+        ("MF-004", "hc"): ("le", 35.0),  # CK0524
+    }
+    for (rule_id, pid), edge in expected.items():
+        rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]
+        assert len(rows) == 1, f"{rule_id}: expected one {pid} row, got {len(rows)}"
+        assert (rows[0]["operator"], rows[0]["value"]) == edge, f"{rule_id} {pid}: {rows[0]}"
