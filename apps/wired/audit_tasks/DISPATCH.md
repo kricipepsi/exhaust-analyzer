@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-356` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | mw007 o2 cylinder survey 356 |
+| `T-AUD-408` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | mw007 o2 by cylinders |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-356` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `repo/apps/wired/audit_tasks/surveys/T-AUD-356_mw007_o2_cylinders.md` answers Q1-Q6 of R1, each answer with a `path:line` quote or the exact command and output.
-  `repo\apps\wired\audit_tasks/T-AUD-356_mw007_o2_cylinder_survey_356(2).md`
+**`T-AUD-408` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — MW-007's O2 edge scales with the decoded cylinder count, `(o2 - 0.5) x n < 21.0` (S040: one dead cylinder adds 21 %/n O2 to the 0.5 % baseline), abstains when the count is unknown, and a P030x code ex
+  `repo\apps\wired\audit_tasks/T-AUD-408_mw007_o2_by_cylinders(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-356
+- **3/5** — 1: T-AUD-408
