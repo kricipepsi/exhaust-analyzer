@@ -65,3 +65,7 @@ count but a wrong layout: Toyota JZ -> "V6" (1JZ/2JZ are inline 6), Hyundai/Kia 
 Renault `_RENAULT_I3` holds "H4Bt" but the regex takes 3 characters, so the entry never matches.
 BMW numeric codes (F1344, F1346): the code rule is the T-AUD-214 digit rule (TecDoc 54/54); wiki
 `labs/vinlab/wiki/12_brand_cylinder_rules.md:81-82` still states the old displacement rule (<= 2.0 L I4, >= 4.0 L V8).
+
+Fallback split by displacement (`C:/4DApp/recheck/scratch/t429_vw.py`, same filter): <= 0.8 L 88 x 3, 28 x 4, 17 x 2;
+0.9-1.2 L outside the VW group 416 x 4, 56 x 3; VW group (VW, Audi, Seat, Skoda) 1.2 L 20 x 3, 11 x 4; 1.0 L 32 x 4.
+> 5.0 L by maker: Chevrolet 39 x 8, Mercedes 30 x 8 / 14 x 12, GMC 27 x 8, Aston Martin 8 x 12 / 7 x 8.
