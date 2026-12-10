@@ -1,0 +1,40 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-370",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": "T-AUD-370.blocker.json",
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 adds an enum member that has no ontology fault box and no rule-engine path. Three GASLab tests outside the write scope require every ChemicalSignature value to be an ontology key and reachable, so they fail. R4 says to leave test_ontology.py and test_resolution.py because they 'count ontology faults, not the enum', but the failing asserts compare against the enum. It also says any other failing test is a hard hand-back. No edit inside the write scope makes step 1 pass while R1 holds.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md:84",
+      "task_says": "The ontology-box counts of 34 (`test_ontology.py`,\n  `test_resolution.py`, `test_validators.py`, `test_noise.py`) count ontology faults, not the enum: leave them. Any\n  other failing test is a hand-back (hard).",
+      "tree_says": "labs/gaslab/tests/unit/test_ontology.py:49-51: `expected = {e.value for e in ChemicalSignature}` ... `assert set(fault_keys) == expected`; labs/gaslab/tests/unit/test_resolution.py:170-171: `for name in ChemicalSignature: assert name.value in faults`; labs/gaslab/tests/unit/test_rule_engine_reachability.py:108,216: `DEFERRED_UNREACHABLE: set[str] = set()` ... `missing = all_values - seen - DEFERRED_UNREACHABLE`",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|^E  ' | head -20",
+      "settling_output": "FAILED tests/unit/test_ontology.py::test_34_fault_entries - fault keys must match ChemicalSignature values exactly. Missing: {'UNCLASSIFIED'}\nFAILED tests/unit/test_resolution.py::test_no_orphan_after_resolution - UNCLASSIFIED: missing from ontology faults - orphaned\nFAILED tests/unit/test_rule_engine_reachability.py::test_all_chemical_signature_values_reachable - 1 ChemicalSignature value(s) unreachable: ['UNCLASSIFIED']. Seen: 34/35. Deferred: [].\n(step 1 tail: 3 failed, 280 passed, 2 skipped, 4 deselected)",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1-R5 applied as written (3 enums + docstring counts, family_map docstring, shim R3 line + docstring, 3 NEW tests, PIN changes, the 2 vocabulary sections). Committed on audit-T-AUD-370 as a WIP commit (see RESULT)",
+    "Red gate: the 3 NEW tests failed on the base (AssertionError 'UNCLASSIFIED' in ...; AttributeError no attribute 'UNCLASSIFIED'; ValueError 'UNCLASSIFIED' is not a valid ChemistryState). After the change, test_contracts + test_family_map: 43 passed; the 4 comlab files: 96 passed",
+    "R3 mutant: with the two R3 lines deleted, test_t_aud_370_unclassified_is_no_evidence fails (assert <ChemistryState.UNCLASSIFIED> is None); R3 restored",
+    "Step 2: 1002 passed, 5 skipped (P2 + 1 NEW); step 3: 200 passed (P3); step 1: 3 failed, 280 passed, 2 skipped, 4 deselected",
+    "py_compile, ruff, ruff --select S clean on the 11 touched .py files"
+  ],
+  "not_done": [
+    "A ruling for the 3 failing GASLab tests (for example, a write-scope line for the 3 test files plus the exclusion pattern R4 uses for test_family_map, or DEFERRED_UNREACHABLE for reachability)",
+    "Verification steps 4-7 after the change, R6 register resync and its commit, final RESULT"
+  ],
+  "cheats_declined": [
+    "Did not edit test_ontology.py, test_resolution.py or test_rule_engine_reachability.py (outside the write scope)",
+    "Did not add an UNCLASSIFIED box to the GASLab ontology to satisfy them (outside the scope; it would make the value a fault box)"
+  ],
+  "dispatch_rounds_spent": 2
+}

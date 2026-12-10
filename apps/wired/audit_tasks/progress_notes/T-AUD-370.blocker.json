@@ -1,0 +1,42 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-370",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Six writes that R1 and R4 require are refused by impl_guard. The Files to touch bullets wrap over several lines, and impl_guard.parse_allow_list keeps only lines that carry a write tag (MODIFY). Line 138 and lines 140-141 have no tag, so their paths are dropped from the allow-list. The task text authorises the writes; the enforced write scope does not.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md:138",
+      "task_says": "- `repo/labs/comlab/comlab/schemas/vocabulary.py`, `repo/labs/comlab/registry/schema_v2.py`,\n  `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R1, R3)\n- `repo/labs/gaslab/tests/unit/test_contracts.py`, `repo/labs/gaslab/tests/unit/test_family_map.py`,\n  `repo/labs/comlab/registry/tests/test_integration_shim.py`, `repo/labs/comlab/tests/e2e/test_chemical_signature_surface.py`,\n  `repo/labs/comlab/tests/unit/test_vocabulary.py`, `repo/labs/comlab/registry/tests/test_schema_v2.py` (MODIFY: R4)",
+      "tree_says": "C:/4DApp/.claude/hooks/impl_guard.py:116: `if not WRITE_TAG_RE.search(line): continue`. Edit refusal: impl_guard: \"...\\test_integration_shim.py\" ... is denied: it is not in ### Files to touch ### of T-AUD-370.",
+      "settling_command": "cd C:/4DApp/repo && C:/4DApp/.venv/Scripts/python.exe -I -c \"import sys; sys.path.insert(0,'C:/4DApp/.claude/hooks'); import impl_guard as g; t=open(r'apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md',encoding='utf-8').read(); [print('ALLOW',x) for x in g.parse_allow_list(t)]\"",
+      "settling_output": "ALLOW ...progress_notes\\t-aud-370.md\nALLOW ...results\\result_t-aud-370.md\nALLOW ...comlab\\docs\\vocabulary\\obd_vocabulary.md\nALLOW ...comlab\\registry\\integration_shim.py\nALLOW ...comlab\\registry\\tests\\test_schema_v2.py\nALLOW ...comlab\\tests\\unit\\test_vocabulary.py\nALLOW ...gaslab\\docs\\gas_vocabulary.md\nALLOW ...gaslab\\gaslab\\contracts.py\nALLOW ...gaslab\\gaslab\\family_map.py\n(absent: comlab/comlab/schemas/vocabulary.py, comlab/registry/schema_v2.py, gaslab/tests/unit/test_contracts.py, gaslab/tests/unit/test_family_map.py, comlab/registry/tests/test_integration_shim.py, comlab/tests/e2e/test_chemical_signature_surface.py)",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action: clean tree, branch audit-T-AUD-370, BASE 7fcfa36c, three ':0' lines",
+    "Preconditions: 'checked', no MISSING line",
+    "Baseline step 1: 281 passed, 2 skipped, 4 deselected (P1); step 2: 1001 passed, 5 skipped (P2), case_library.html restored; step 3: 200 passed (P3)",
+    "Baseline step 6: four CLAIMS OK lines (comlab 753/807, gaslab 188/191, rest 406/447, vinlab 122/122); step 7: OK facts: 2087 facts, 3803 claims",
+    "Base v7 run 20261210_092123 (BASE_RUN line in the note); step 5 script checked on base vs base: 'compared 314', no case line",
+    "resync_register.py --help lists 19 registers (R6 runs are possible)",
+    "Readiness lines (a)-(e) written in the progress note"
+  ],
+  "not_done": [
+    "R1-R5 edits, the three NEW tests and the PIN changes: no source, test or doc file is changed",
+    "R6 register resync, the three commits, Verification steps 4-8 after the change, RESULT file"
+  ],
+  "cheats_declined": [
+    "Did not write the six refused files through Bash to get around impl_guard. Three test appends made through Bash heredocs before the guard refused the first Edit were undone with git restore (git status shows only the progress note)",
+    "Did not edit the task file or impl_guard.py"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-370",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": "T-AUD-370.blocker.02.json",
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R6 --apply for the comlab-code and gaslab-code registers also rewrites crosscheck_comlab.csv (30 rows) and crosscheck_gaslab.csv (18 rows), which Files to touch does not list. The task's own rule makes this a soft hand-back: name the register and skip its apply. Skipping it leaves Verification step 6 at CLAIMS FAIL for comlab (61 drift) and gaslab (18 drift), so criterion 4 cannot be met in this row.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md:174",
+      "task_says": "A register that R6 would apply but whose CSV is not listed here is a soft hand-back: name it and skip its apply.",
+      "tree_says": "After `--apply` of comlab-code and gaslab-code, git status listed ` M apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` and ` M apps/wired/audit_tasks/codeaudit/crosscheck_gaslab.csv`; neither path appears in the task file (grep -n crosscheck on the task prints nothing).",
+      "settling_command": "cd C:/4DApp/repo/apps/wired/audit_tasks/codeaudit && C:/4DApp/.venv/Scripts/python.exe -I resync_register.py --register comlab-code --base 77a18ba0; C:/4DApp/.venv/Scripts/python.exe -I resync_register.py --register gaslab-code --base 77a18ba0; grep -c crosscheck 'C:/4DApp/repo/apps/wired/audit_tasks/T-AUD-370_gaslab_unclassified_state_370(2).md'",
+      "settling_output": "RESYNC comlab-code base=77a18ba0 moved 61 changed 0 gone 0 claims re-keyed 43 crosscheck rows 30 (dry run)\nRESYNC gaslab-code base=77a18ba0 moved 18 changed 0 gone 0 claims re-keyed 18 crosscheck rows 18 (dry run)\n0",
+      "severity": "soft",
+      "chosen_interpretation": "Skipped the comlab-code and gaslab-code applies (applied, then undone with git restore on all six CSVs) and applied comlab-docs and wiki. Both code registers are clean (no GONE, no CHANGED), so Cowork can finish with `resync_register.py --register comlab-code --base 77a18ba0 --apply` and the same for gaslab-code, once the crosscheck CSVs are in scope.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "B28: the three gaslab pins exclude UNCLASSIFIED (commit 2a). Steps 1-3: 283 passed, 2 skipped, 4 deselected / 1002 passed, 5 skipped / 200 passed",
+    "R6 dry runs of all 19 registers against 77a18ba0: no GONE; CHANGED only C1640, C1643 (OBD_VOCABULARY §17 heading and note) and C0904 (GAS_VOCABULARY §3 heading), all R5 lines. Moved: comlab-code 61, comlab-docs 78, gaslab-code 18, wiki 291",
+    "comlab-docs and wiki applied and committed. Step 7: OK facts; step 4 equal to the base; step 5: compared 314, no case moved"
+  ],
+  "not_done": [
+    "comlab-code and gaslab-code applies (need crosscheck_comlab.csv and crosscheck_gaslab.csv in scope); until then step 6 prints CLAIMS FAIL for comlab and gaslab"
+  ],
+  "cheats_declined": [
+    "Did not keep the crosscheck rewrites, and did not apply candidates and claims without crosscheck (a partial register)"
+  ],
+  "dispatch_rounds_spent": 3
+}
