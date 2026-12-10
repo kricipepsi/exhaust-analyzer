@@ -242,9 +242,9 @@ K0343,labs/comlab/registry/schema_v2.py,202,fc9bcfdb84,NON_DOMAIN,"dtc_codes: li
 K0344,labs/comlab/registry/schema_v2.py,239,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
 K0345,labs/comlab/registry/schema_v2.py,242,8eddcba754,,"default=None, ge=0.0, le=1.0,"
 K0346,labs/comlab/registry/schema_v2.py,248,76d39f3994,NON_DOMAIN,"passes_cases: list[str] = Field(min_length=1, description=""Curated case IDs this rule must PASS"")"
-K0347,labs/comlab/registry/schema_v2.py,276,791ffd7568,NON_DOMAIN,rules: list[Rule] = Field(min_length=1)
-K0348,labs/comlab/registry/schema_v2.py,299,afc5406855,NON_DOMAIN,if len(self.rules) == 1:
-K0349,labs/comlab/registry/schema_v2.py,300,db7287dfc3,NON_DOMAIN,solo = self.rules[0]
+K0347,labs/comlab/registry/schema_v2.py,280,791ffd7568,NON_DOMAIN,rules: list[Rule] = Field(min_length=1)
+K0348,labs/comlab/registry/schema_v2.py,303,afc5406855,NON_DOMAIN,if len(self.rules) == 1:
+K0349,labs/comlab/registry/schema_v2.py,304,db7287dfc3,NON_DOMAIN,solo = self.rules[0]
 K0350,labs/comlab/registry/shim/payload_mirrors.py,51,ede9993283,,return UUID(value).version == 4
 K0351,labs/comlab/registry/tools/build_corpus.py,31,70d6061770,NON_DOMAIN,REGISTRY_DIR = Path(__file__).resolve().parents[1]
 K0352,labs/comlab/registry/tools/build_corpus.py,32,331165554a,NON_DOMAIN,WORKSPACE = Path(__file__).resolve().parents[4]
