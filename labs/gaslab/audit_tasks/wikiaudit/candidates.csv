@@ -156,7 +156,7 @@ C0154,wiki/02_combustion_foundations.md,134,dcfa586359,NON_DOMAIN,## 2.8 Euro-sc
 C0155,wiki/02_combustion_foundations.md,136,ab56d38231,,"Numeric thresholds in the atlas are stated for a baseline Euro 4 vehicle with a working three-way cat. When DNA supplies `euro_emission_category` and per-vehicle CoC bounds, GASLab tightens or loosens:"
 C0156,wiki/02_combustion_foundations.md,138,b75c591131,,"| Euro | CO ceiling (idle, with cat) | HC ceiling (2500 RPM) | Source |"
 C0157,wiki/02_combustion_foundations.md,140,26ddda69e8,,"| EURO 1 | 0.5 % | — | DVSA in-service, natural idle, first used 1/8/95–31/8/02 (S009 Table 1) |"
-C0158,wiki/02_combustion_foundations.md,141,ab691f0399,,| EURO 2 | 0.5 % | 1200 ppm | type-approval limits |
+C0158,wiki/02_combustion_foundations.md,141,0b45e27818,,"| EURO 2 | 0.5 % | 200 ppm | DVSA in-service, 2500-3000 rpm, first used 1/8/95–31/8/02 (S009 Table 1) |"
 C0159,wiki/02_combustion_foundations.md,142,a0f3a0985f,,| EURO 3 | 0.3 % | 200 ppm | UK MOT |
 C0160,wiki/02_combustion_foundations.md,143,4714064797,,"| EURO 4 | 0.3 % | 200 ppm | DVSA in-service, natural idle, first used from 1/9/02 (S009 Table 1) |"
 C0161,wiki/02_combustion_foundations.md,144,0cf42fa758,,"| EURO 5 | 0.3 % | 200 ppm | DVSA in-service, natural idle, first used from 1/9/02 (S009 Table 1; 2009–2010, upper edge of scope) |"
