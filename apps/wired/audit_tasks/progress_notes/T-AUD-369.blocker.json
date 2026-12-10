@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-369",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-369_gaslab_normal_band_369(2).md",
+  "date": "2026-12-10",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification step 5 as written raises AttributeError on the three v7 rows whose verdict is null (case_011, case_020, case_021, in both runs), so it cannot print `compared 314`.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-369_gaslab_normal_band_369(2).md:156",
+      "task_says": "step 5: one line per case whose family or outcome moved, then `compared 314`.",
+      "tree_says": "AttributeError: 'NoneType' object has no attribute 'get' (from a[k]['verdict'].get('fault_family')); results.json row: {'case_id': 'case_011', 'outcome': 'PASS', 'verdict': None}",
+      "settling_command": "cd C:/4DApp/repo/apps/wired/v7/runs && C:/4DApp/.venv/Scripts/python.exe -I -c \"import json; d=json.load(open('20261210_022811/results.json',encoding='utf-8')); r=d if isinstance(d,list) else d.get('results',d.get('cases',[])); print([e['case_id'] for e in r if e.get('verdict') is None])\"",
+      "settling_output": "['case_011', 'case_020', 'case_021']",
+      "severity": "soft",
+      "chosen_interpretation": "Ran the step-5 one-liner unchanged except that every verdict read is (r.get('verdict') or {}); it printed 5 moved cases and `compared 314 after 314`. Both runs stay on disk (20261210_022811, 20261210_023058), so Cowork can re-run any comparison.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Commit 1: R1 ontology edit, NEW test, R3 pin vector",
+    "Commit 2: register re-key (candidates.csv, claims.csv); facts rebuilt with no byte change",
+    "Steps 1-4, 6, 7 run after the edit; step 5 run in the None-safe form"
+  ],
+  "not_done": [
+    "Step 5 in its literal form does not complete; a corrected command is Cowork's"
+  ],
+  "cheats_declined": [
+    "Did not drop the three null-verdict rows from the count; the safe form still compares all 314"
+  ],
+  "dispatch_rounds_spent": 1
+}
