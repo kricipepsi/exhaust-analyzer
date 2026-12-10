@@ -60,4 +60,12 @@ The untracked files of the parallel rows (T-AUD-458..460, T-AUD-462) were not to
 - L0520 is untiered. A tier X ruling later would make W0339 fail R4.
 
 ## Branch and log
-Pasted in the progress note after the commit (see below).
+```
+$ git -C repo branch --show-current
+audit-T-AUD-446
+$ git -C repo log --oneline 738ff40c..HEAD
+<this RESULT commit>
+95e30f53 audit(T-AUD-461): D17 local ruling (25 facts) and questions
+4da6b485 data(T-AUD-460): rule D16 slice facts from local literature
+```
+Base `738ff40c` was HEAD when work began. `4da6b485` is the parallel row T-AUD-460's commit on the shared branch, not this task's commit. This task's commits are `95e30f53` and the follow-up that adds this section. After the commit, step 1 still prints P1 (exit 0, 2026-12-10T23:44:47Z).

@@ -55,3 +55,6 @@ No code changed (data rows only). Self-review of the CSVs:
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action through verification | 2026-12-10T23:36:05Z | 2026-12-10T23:43:48Z | 7.7 | ABSENT (no context meter exposed) |
+| result + commit + re-check | 2026-12-10T23:43:48Z | 2026-12-10T23:44:47Z | 1.0 | ABSENT (no context meter exposed) |
+
+Total 8.7 min of 35 expected (stop rule 55): the tripwire was not reached.
