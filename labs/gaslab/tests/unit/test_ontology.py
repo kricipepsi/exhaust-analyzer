@@ -191,3 +191,10 @@ def test_loader_default_path_works() -> None:
     assert isinstance(ontology, dict)
     assert "faults" in ontology
     assert len(ontology["faults"]) == 34
+
+
+def test_t_aud_369_normal_band() -> None:
+    """T-AUD-369 R1: NORMAL_OPERATION admits healthy warm-idle gas (CO from 0.0 %, λ 0.97-1.03)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["NORMAL_OPERATION"]["signature"]
+    assert signature["co"] == {"min": 0.0, "max": 0.3}  # RULINGS CK0535 (NF-001): a lower CO is never a fault
+    assert signature["lambda"] == {"min": 0.97, "max": 1.03}  # S009 line 232: lambda between 0.97 and 1.03

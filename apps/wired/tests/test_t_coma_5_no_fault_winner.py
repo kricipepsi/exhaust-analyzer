@@ -31,7 +31,8 @@ def test_no_fault_winner_is_reported_healthy():
 
 def test_fault_winner_still_reports_a_fault():
     """PIN: a fault-family winner keeps is_fault_detected True and WARNING_DEGRADED_PERFORMANCE."""
-    res = diagnose({"vin": "UNKNOWNVIN0000000", "gas": GAS})
+    rich_gas = {"hc": 300, "co": 2.0, "co2": 13.0, "o2": 0.2, "nox": 40, "engine_state": "STABILIZED_IDLE"}  # T-AUD-369
+    res = diagnose({"vin": "UNKNOWNVIN0000000", "gas": rich_gas})
     v = res.diagnostic_verdict
     assert v.fault_family not in ("no_fault", "invalid_input")
     assert v.is_fault_detected is True
