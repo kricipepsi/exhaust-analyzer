@@ -3,7 +3,7 @@ K0001,labs/gaslab/gaslab/audits.py,87,0ea6b105dd,NON_DOMAIN,"for j in range(i + 
 K0002,labs/gaslab/gaslab/audits.py,152,69dc6ca5ee,NON_DOMAIN,yaml_text = match.group(1)
 K0003,labs/gaslab/gaslab/brettschneider.py,43,aa34823629,NON_DOMAIN,if carbon_sum == 0:
 K0004,labs/gaslab/gaslab/brettschneider.py,46,fb5404f0bf,,return 1.0
-K0005,labs/gaslab/gaslab/brettschneider.py,48,70a85256d2,,"# Water term: 3.5·CO2/(3.5·CO2 + CO) is the directive's 3.5/(3.5 + CO/CO2),"
+K0005,labs/gaslab/gaslab/brettschneider.py,57,50a4de1f6e,,    numerator = co2 + co / 2.0 + o2 + water_term
 K0006,labs/gaslab/gaslab/brettschneider.py,64,5e706c5e2f,NON_DOMAIN,if volumetric_sum > 0:
 K0007,labs/gaslab/gaslab/brettschneider.py,65,0b41b7d985,,vol_frac = volumetric_sum / 100.0  # vocab: GAS_VOCABULARY §6
 K0008,labs/gaslab/gaslab/brettschneider.py,66,4dd49caa04,,nox_correction = (nox_ppm / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
