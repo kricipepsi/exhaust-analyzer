@@ -85,7 +85,7 @@ master table) — so the engine **abstains rather than guesses**. *Files:*
 | Worn piston rings | `ΔHC ≥ +100` (15→180) | delta-relations/07 |
 | Worn valve seals | `ΔHC ≤ −50` (120→15) | delta-relations/07 |
 | Flat cam (breathing misfire) | elevated `O₂ ≥ ~2.5` | delta-relations/07 |
-| EGR stuck-closed | `ΔNOx ≥ +800` (1500→2800) | delta-relations/07 |
+| EGR stuck-closed | not diagnosed: a no-load delta cannot see an EGR fault; a loaded test is needed | delta-relations/07 |
 | Rich (attenuating) | `Δλ ≥ +0.05` | delta-relations/07 |
 
 ### Architecture gate (mandatory, runs before any profile) {#CONCEPT_DELTA_BANDS_ARCH}

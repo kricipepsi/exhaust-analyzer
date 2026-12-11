@@ -175,7 +175,6 @@ class DeltaEngine:
     _DHC_RINGS_MIN: int = +100  # wiki: delta-relations/07 — worn rings ΔHC ≥ +100 (15→180)
     _DHC_VALVE_MAX: int = -50  # wiki: delta-relations/07 — worn valve seals ΔHC ≤ -50 (120→15)
     _FLATCAM_ELEV_O2_MIN: float = 2.5  # wiki: delta-relations/07 — flat cam breathing misfire, elevated O2 ≥ ~2.5
-    _DNOX_EGR_MIN: int = +800  # wiki: delta-relations/07 — EGR stuck-closed ΔNOx ≥ +800 (1500→2800)
     _DLAMBDA_RICH_MIN: float = +0.05  # wiki: delta-relations/07 — rich faults attenuate, Δλ ≥ +0.05
 
     # -- architecture (delta-relations/06) --
@@ -521,8 +520,6 @@ class DeltaEngine:
                 return "WORN_PISTON_RINGS"  # wiki: delta-relations/07
             if d_hc <= DeltaEngine._DHC_VALVE_MAX:
                 return "WORN_VALVE_SEALS"  # wiki: delta-relations/07
-        if d_nox is not None and d_nox >= DeltaEngine._DNOX_EGR_MIN:
-            return "EGR_STUCK_CLOSED"  # wiki: delta-relations/07
         if d_lambda is not None and d_lambda >= DeltaEngine._DLAMBDA_RICH_MIN:
             return "RICH_ATTENUATING"  # wiki: delta-relations/07
         return "NONE"

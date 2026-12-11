@@ -483,18 +483,21 @@ def test_gas_flat_cam() -> None:
 
 
 def test_gas_egr_stuck_closed() -> None:
-    """GAS-ESC-001: NOx 1500→2800 (ΔNOx +1300 ≥ +800), no HC signature → EGR_STUCK_CLOSED → lean_condition.
+    """GAS-ESC-001: a no-load NOx rise 1500→2800 (ΔNOx +1300) no longer diagnoses EGR stuck-closed.
 
-    # wiki: delta-relations/07 (no dilution → NOx runaway)"""
+    T-AUD-513 (RULINGS CK0013): NOx at no load is negligible, so an EGR fault shows only in a loaded
+    test. ΔHC -15 and Δλ -0.004 fire no other branch, so the profile is NONE.
+    # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
             gas=_low_gas(hc=50, co=0.30, co2=15.0, o2=0.30, nox=1500, lam=1.006),
             frame=_gas_frame(hc=35, co=0.15, co2=15.2, o2=0.20, nox=2800, lam=1.002),
         )
     )
-    assert sig.gas.gas_profile == "EGR_STUCK_CLOSED"
+    assert sig.gas.gas_profile == "NONE"
     assert sig.gas.d_nox == 1300
-    assert sig.target_fault_family == "lean_condition"
+    assert sig.primary_profile == "NONE"
+    assert sig.target_fault_family is None
 
 
 # ===========================================================================
