@@ -216,3 +216,9 @@ def test_t_aud_506_egr_dilution_co() -> None:
     """T-AUD-506 R1: EGR_DILUTION_MISFIRE CO box is low or normal (EGR stuck open at idle: high HC, low or normal CO)."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_DILUTION_MISFIRE"]["signature"]
     assert signature["co"] == {"min": 0.0, "max": 0.5}  # W1671: WA Ecology Emission Check Handbook 2016
+
+
+def test_t_aud_534_egr_stuck_open_co() -> None:
+    """T-AUD-534 R1: EGR_STUCK_OPEN CO box is low (stuck-open EGR at idle = misfire: high HC, high O2, low CO)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_STUCK_OPEN"]["signature"]
+    assert signature["co"] == {"min": 0.0, "max": 0.5}  # W1653: Smart Tech (T-AUD-531)

@@ -65,7 +65,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 | State | HC | CO | CO₂ | NOₓ |
 |---|---|---|---|---|
-| Idle | ↑ (rough) | ↑ | ↓ | low |
+| Idle | ↑ (rough) | low–normal | ↓ | low |
 | Under load | normalises | normal | normal | low |
 
 - **discriminator:** EGR opens at idle → inert exhaust crowds out intake air → HC rises, idle rough. Same flow under load is masked by available air.
