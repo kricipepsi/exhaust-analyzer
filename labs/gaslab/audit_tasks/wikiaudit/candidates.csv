@@ -306,7 +306,7 @@ C0304,wiki/04_inter_gas_grammar_validity_gates.md,122,60e4f43470,,No combustion 
 C0305,wiki/04_inter_gas_grammar_validity_gates.md,124,b0f5d95e83,NON_DOMAIN,### 4.9 The collision rule (named override) {#RULE_COLLISION}
 C0306,wiki/04_inter_gas_grammar_validity_gates.md,127,86a3323f67,,CO > tier_max  AND  O₂ > 2.0 %
 C0307,wiki/04_inter_gas_grammar_validity_gates.md,128,5f5df49da9,,AND triangle 14 – 16 %  ⇒  RICH_MISFIRE
-C0308,wiki/04_inter_gas_grammar_validity_gates.md,129,89df1e2acb,,AND triangle > 16 %     ⇒  EXHAUST_AIR_LEAK (downstream ingress on rich)
+C0308,wiki/04_inter_gas_grammar_validity_gates.md,129,53e56d445e,,"  AND CO + CO₂ < ~15 %    ⇒  EXHAUST_AIR_LEAK (air dilution: high O₂ with CO + CO₂ below about 15 %, Bridge TSN 17; a sum above 16 % is no leak flag)"
 C0309,wiki/04_inter_gas_grammar_validity_gates.md,132,ba60bf10e7,,**Priority 80.**
 C0310,wiki/04_inter_gas_grammar_validity_gates.md,134,3c2bfd5199,NON_DOMAIN,### 4.10 The cam-timing rule (named override) {#RULE_WVT}
 C0311,wiki/04_inter_gas_grammar_validity_gates.md,136,4c203bbae7,,"`[v2.1: q7]` Retargeted from the retired single `WRONG_VALVE_TIMING` to the three system-specific cam-timing states (→ FAULT_CAM_TIMING_RETARDED_MAF, → FAULT_CAM_TIMING_ADVANCED, → FAULT_CAM_TIMING_RETARDED_MAP, GASWIKI-06B). Pure rich and pure lean cannot explain HC + CO + O₂ all elevated — mechanical, not fuel-mixture."
@@ -545,7 +545,7 @@ C0543,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,121,e04e15f901,,"| `LEAN
 C0544,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,122,97d1d4e018,,"| `IGNITION_MISFIRE` | HC > 1000, O₂ > 3 %, NOₓ < 50 | masking rule | any |"
 C0545,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,123,bdb5fa2d35,,"| `LEAN_MISFIRE` | HC 200–600, O₂ > 4 %, λ > 1.15 | NOₓ variable | any |"
 C0546,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,124,726a8a4b91,,| `RICH_MISFIRE` | CO > 1 % AND O₂ > 2 % AND triangle valid | collision | any |
-C0547,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,125,d4090b7517,,| `EXHAUST_AIR_LEAK` | triangle sum > 16 OR < 14 | HC normal; STFT/probe test | any |
+C0547,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,125,b5dc395ac1,,"| `EXHAUST_AIR_LEAK` | high O₂ with CO + CO₂ below about 15 % (air dilution, Bridge TSN 17); the triangle sum alone is no leak flag | HC normal; STFT/probe test | any |"
 C0548,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,126,0469f4a55c,,| `HIGH_COMBUSTION_TEMP` | NOₓ > 1000 under load | other gases normal | any |
 C0549,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,127,2c99ebbaf0,,| `CATALYST_NOT_LIGHTING_OFF` | HC 75–125 + CO 0.5–0.9 at stoich λ | dual-idle delta | has_catalyst |
 C0550,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,128,6b696cb2d5,,| `CATALYST_OVERWHELMED` | all four gases off + NOₓ > 500 | multi-fault | has_catalyst |

@@ -303,7 +303,7 @@ W0302,C0304,wiki/04_inter_gas_grammar_validity_gates.md,122,RULE_MASKING priorit
 W0303,C0304,wiki/04_inter_gas_grammar_validity_gates.md,122,lean/rich rule priority,80,-,rule engine,INTERNAL_PARAMETER,,
 W0304,C0306,wiki/04_inter_gas_grammar_validity_gates.md,127,collision rule O2,> 2.0,% vol,"RULE_COLLISION, CO > tier_max",DIAGNOSTIC_THRESHOLD,,
 W0305,C0307,wiki/04_inter_gas_grammar_validity_gates.md,128,collision triangle for RICH_MISFIRE,14 – 16,% vol,RULE_COLLISION,DIAGNOSTIC_THRESHOLD,,
-W0306,C0308,wiki/04_inter_gas_grammar_validity_gates.md,129,collision triangle for EXHAUST_AIR_LEAK,> 16,% vol,RULE_COLLISION,DIAGNOSTIC_THRESHOLD,,
+W0306,C0308,wiki/04_inter_gas_grammar_validity_gates.md,129,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< ~15,% vol,RULE_COLLISION,DIAGNOSTIC_THRESHOLD,,
 W0307,C0309,wiki/04_inter_gas_grammar_validity_gates.md,132,RULE_COLLISION priority,80,-,rule engine,INTERNAL_PARAMETER,,
 W0308,C0311,wiki/04_inter_gas_grammar_validity_gates.md,136,,,,,NON_DOMAIN,,
 W0309,C0312,wiki/04_inter_gas_grammar_validity_gates.md,139,RULE_WVT lean/mixed priority,82,-,rule engine,INTERNAL_PARAMETER,,
@@ -780,7 +780,7 @@ W0785,C0545,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,123,O2,> 4,% vol,L
 W0786,C0545,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,123,lambda,> 1.15,-,LEAN_MISFIRE,DIAGNOSTIC_THRESHOLD,W0428,
 W0787,C0546,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,124,CO,> 1,% vol,RICH_MISFIRE,DIAGNOSTIC_THRESHOLD,,
 W0788,C0546,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,124,O2,> 2,% vol,RICH_MISFIRE,DIAGNOSTIC_THRESHOLD,,
-W0789,C0547,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,125,triangle sum for air leak,> 16 OR < 14,% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,"as W0437: below 14 % the triangle gate halts as INVALID (W0283), so < 14 % cannot reach EXHAUST_AIR_LEAK"
+W0789,C0547,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,125,CO + CO2 for air leak (high O2),< 15,% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,
 W0790,C0548,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,126,NOx,> 1000,ppm,"HIGH_COMBUSTION_TEMP, under load",DIAGNOSTIC_THRESHOLD,W0438,as W0438: wiki 03 calls 500–1500 ppm healthy under load (W0226)
 W0791,C0549,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,127,HC,75–125,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,
 W0792,C0549,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,127,CO,0.5–0.9,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,

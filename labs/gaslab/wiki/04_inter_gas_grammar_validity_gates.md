@@ -126,7 +126,7 @@ No combustion → no heat → no NOₓ despite the air looking lean. **Priority 
 ```
 CO > tier_max  AND  O₂ > 2.0 %
   AND triangle 14 – 16 %  ⇒  RICH_MISFIRE
-  AND triangle > 16 %     ⇒  EXHAUST_AIR_LEAK (downstream ingress on rich)
+  AND CO + CO₂ < ~15 %    ⇒  EXHAUST_AIR_LEAK (air dilution: high O₂ with CO + CO₂ below about 15 %, Bridge TSN 17; a sum above 16 % is no leak flag)
 ```
 
 **Priority 80.**
