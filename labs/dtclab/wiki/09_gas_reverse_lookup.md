@@ -109,7 +109,7 @@ cannot.
 | Mechanism | How it creates the gap | DTC pattern |
 |---|---|---|
 | Exhaust air leak | Atmospheric O₂ enters pre-cat; sensor reads lean; ECU adds fuel; trims positive — but exhaust is actually rich | P0171 with rich exhaust |
-| O₂ contamination (silicone, phosphorus) | Sensor biased low; always reads lean; ECU adds fuel; exhaust richens | P0171 with worsening rich chemistry |
+| O₂ contamination (silicone, phosphorus) | Exhaust side (ingested silicone, the main path): sensor biased high; reads rich; ECU leans; trims negative; NOₓ rises. Air-reference side (external RTV or silicone sprays): sensor biased low; always reads lean; ECU adds fuel; exhaust richens | P0172 or high-voltage codes (exhaust side); P0171 with worsening rich chemistry (air-reference side) |
 | MAF under-reporting | ECU enriches less than needed; trims positive but lean exhaust | P0171 with anomalous MAF |
 | Misfire O₂ misinterpretation | Unburned O₂ from misfire reaches sensor; reads lean; trims+; combustion failure not lean | P0171 + P030x; HC very high |
 
