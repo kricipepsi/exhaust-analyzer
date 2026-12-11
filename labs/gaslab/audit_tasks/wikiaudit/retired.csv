@@ -53,3 +53,7 @@ CK0406,T-AUD-354,"exhaust_leak.json hc row deleted (S032: an exhaust air leak di
 CK0315,T-AUD-366,"cam_timing.json CT-004 retired whole in T-AUD-326 (operator decision 2026-12-09); this internal parameter of CT-004 was dropped as GONE without a retire line"
 CK0318,T-AUD-366,"cam_timing.json CT-004 retired whole in T-AUD-326 (operator decision 2026-12-09); this internal parameter of CT-004 was dropped as GONE without a retire line"
 CK0319,T-AUD-366,"cam_timing.json CT-004 retired whole in T-AUD-326 (operator decision 2026-12-09); this internal parameter of CT-004 was dropped as GONE without a retire line"
+CK1499,T-AUD-510,"entries.yaml footprints_extended MAF CO +782 % (L0665 LPG taxi value, CONTRADICTED T-AUD-442) replaced by the ruled direction, no number; verdict kept as history"
+CK1500,T-AUD-510,"entries.yaml footprints_extended MAF NOx -86 % (L0665 LPG taxi value, CONTRADICTED T-AUD-442) replaced by the ruled direction, no number; verdict kept as history"
+CK1517,T-AUD-510,"entries.yaml footprints_extended injector CO -5 % (L0665 LPG taxi value, CONTRADICTED T-AUD-442) replaced by the ruled direction, no number; verdict kept as history"
+CK1518,T-AUD-510,"entries.yaml footprints_extended injector NOx +352 % (L0665 LPG taxi value, CONTRADICTED T-AUD-442) replaced by the ruled direction, no number; verdict kept as history"
