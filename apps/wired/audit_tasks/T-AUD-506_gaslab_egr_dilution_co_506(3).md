@@ -32,7 +32,20 @@
 - **Runs real compute: NO.**
 - **Expected wall-clock: 40 min.** Stop rule: at 60 min, commit what passes, write `## Time` and a partial RESULT,
   then stop.
-- **Plan: REQUIRED.** Write the plan for R2 in the progress note and hand back for approval before the first edit.
+- **Plan: APPROVED.** The plan in `progress_notes/T-AUD-506.md` (option a, edits 1-8) is approved with these
+  corrections (Cowork with the Codex plan review `C:/4DApp/recheck/codex/T-AUD-506_plan_review.md`):
+  - C1. Edit 6: import `find_overlaps` in `test_audits_filtering_edges.py` if you assert on it.
+  - C2. Edit 7: keep the exemption keyed on the `requires_dtc` field, the same key the engine skips on. Do not narrow
+    it to the name EGR_DILUTION_MISFIRE.
+  - C3. R4: record the per-dimension counts of both runs, and list every case that step 5 prints. A case can move
+    because of a change in its competing candidates, not only when it was EGR_DILUTION_MISFIRE.
+  - C4. R5: before and after the W1671 value edit, compare `claims.csv` field by field with Python `csv`. Exactly one
+    W1671 row exists, and its `value` is the only field that changed. The line ending is kept.
+  - C5. R6: the hard stop also applies to the `gaslab-code` dry run. Stop if it prints a CHANGED or GONE line outside
+    `rule_engine.py`, or a GONE line in it. Use `BASE` = `3cabf3dc` for both dry runs and both applies. The rows that
+    Cowork committed later do not touch the gaslab wiki or the gaslab code files.
+
+  Start at the plan's "Commands, in order" step 1. The base runs are still owed.
 - **Overnight:** yes.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
 

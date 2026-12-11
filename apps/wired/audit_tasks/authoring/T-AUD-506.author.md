@@ -49,3 +49,6 @@ T-AUD-506: EGR_DILUTION_MISFIRE CO 1.5-15 -> 0-0.5 (W1671) + overlap resolution 
 
 ### Cold read ###
 Not run: Plan REQUIRED (the cold read runs only on a `Plan: NONE` row).
+
+### Correction history ###
+- 2026-12-11: plan approved (option a) with corrections C1-C5 from the Codex plan review (`C:/4DApp/recheck/codex/T-AUD-506_plan_review.md`, PROCEED AFTER CORRECTIONS). Rejected: the Codex proposal to narrow the validator exemption to EGR by name. The engine skips on the field, so a name key would let the test and the engine drift apart. Lost alternative: name-keyed.
