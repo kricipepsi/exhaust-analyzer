@@ -167,8 +167,8 @@ def _infer_honda(code: str, disp: float) -> CylinderHint:
     # J-series V6 (J25A is 2.5 L) — check before the generic I4 pattern
     if re.match(r"^J\d", code):
         return CylinderHint(6, "V6", "NATURALLY_ASPIRATED", "brand_rule")
-    # Generic Honda I4: D, B, F, K, R, J, L prefix
-    if re.match(r"^([DBFKRJL])\d", code):
+    # Generic Honda I4: D, B, F, K, R, L prefix (J is the V6 above)
+    if re.match(r"^([DBFKRL])\d", code):
         return CylinderHint(4, "I4", "NATURALLY_ASPIRATED", "brand_rule")
     return _displacement_fallback(disp)
 
