@@ -39,3 +39,5 @@ T-AUD-549: lambda_chem = Directive 98/69 Brettschneider (K1 6e-4, Hcv 1.7261, Oc
 skipped, plan-gated: the survey is the plan, reviewed by Codex.
 
 ### Correction history ###
+- 2026-12-11: B37 upheld (the survey missed the euro_2 test that reuses `_CAM_MAP_IDLE`). Correction 2 sets its 2500
+  reading to (1150, 3.0, 11.0, 0.0, 300), R1 λ 0.8614. Lost: the old idle inline (λ 0.8993, outside the fallback window).

@@ -68,6 +68,9 @@ the claims check and the facts check print OK. Done is `### Verification ###` st
   - `test_brettschneider.py::test_custom_hcv`: its comment says the formula is Hcv-independent. Make it assert that
     `hcv=4.0` gives a different λ from the default.
   - The `lean_moderate` sweep case passes at Hcv 1.7261 (survey, Hcv table). Do not change it.
+  - `test_cam_map_fallback_rejects_falling_lambda_on_euro_2` (correction 2,
+    `repo/apps/wired/audit_tasks/corrections/T-AUD-549_plan_correction_2.md`): `reading_high` becomes
+    `_reading(hc=1150, co=3.0, co2=11.0, o2=0.0, nox=300)` and the docstring names the R1 λ 0.8709 -> 0.8614.
 - **R4 BOX (C4).** In `rule_engine._calibrate_o2_bias_high_bounds`, the wideband copy also sets `o2` max 3.5 (min
   from the signature); λ [1.12, 1.18] stays. The default box is not changed.
 - **R5 NEW tests** in `labs/gaslab/tests/unit/test_brettschneider.py`, each failing on the base for the intended reason
