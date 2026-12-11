@@ -348,7 +348,7 @@ OW0346,C0361,wiki/OBDLab_KG_Wiki.md,1142,lambda lean boundary,> 1.0,-,"5-gas/OBD
 OW0347,C0361,wiki/OBDLab_KG_Wiki.md,1142,lambda misfire average,~1.0,-,"5-gas/OBD correlation, misfire",TYPICAL_RANGE,W0098,
 OW0348,C0362,wiki/OBDLab_KG_Wiki.md,1150,lambda rich boundary,< 1.0,-,"powertrain cluster, rich_mixture",PHYSICAL_CONSTANT,W0080,
 OW0349,C0363,wiki/OBDLab_KG_Wiki.md,1151,lambda lean boundary,> 1.0,-,"powertrain cluster, lean_condition",PHYSICAL_CONSTANT,W0080,
-OW0350,C0364,wiki/OBDLab_KG_Wiki.md,1152,TFT misfire,0,%,"powertrain cluster, misfire",TYPICAL_RANGE,,
+OW0350,C0364,wiki/OBDLab_KG_Wiki.md,1152,TFT misfire,+15,%,"powertrain cluster, misfire",TYPICAL_RANGE,,
 OW0351,C0364,wiki/OBDLab_KG_Wiki.md,1152,lambda misfire average,~1.0,-,"powertrain cluster, misfire",TYPICAL_RANGE,W0098,
 OW0352,C0366,wiki/OBDLab_KG_Wiki.md,1169,curb idle RPM,~800,rpm,curb idle,TYPICAL_RANGE,TW0504,
 OW0353,C0366,wiki/OBDLab_KG_Wiki.md,1169,ignition advance curb idle range,5–15,deg BTDC,curb idle,TYPICAL_RANGE,TW0291,

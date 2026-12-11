@@ -362,7 +362,7 @@ C0360,wiki/OBDLab_KG_Wiki.md,1133,6de025667a,NON_DOMAIN,### 5-gas / OBD correlat
 C0361,wiki/OBDLab_KG_Wiki.md,1142,b4c55d1288,,| λ | < 1.0 | > 1.0 | ~1.0 average (cylinder-by-cylinder varies) |
 C0362,wiki/OBDLab_KG_Wiki.md,1150,6a07214aab,,| **Rich** | Negative | < 1.0 | Low | High | `rich_mixture` |
 C0363,wiki/OBDLab_KG_Wiki.md,1151,506d117aec,,| **Lean** | Positive | > 1.0 | High | Low | `lean_condition` |
-C0364,wiki/OBDLab_KG_Wiki.md,1152,37c06fe887,,| **Misfire** | Near 0% or erratic | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |
+C0364,wiki/OBDLab_KG_Wiki.md,1152,03055db679,,"| **Misfire** | Positive, up to about +15 % (narrowband O₂ reads the unburned O₂ as lean) | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |"
 C0365,wiki/OBDLab_KG_Wiki.md,1155,ede4576348,NON_DOMAIN,### Ghost Misfire rule (from `OBD_VOCABULARY.md §18.4`)
 C0366,wiki/OBDLab_KG_Wiki.md,1169,8674fb5047,,| Curb idle (~800 RPM) | 5–15° BTDC |
 C0367,wiki/OBDLab_KG_Wiki.md,1170,b9351b4030,,"| Stress idle (VIN target, typically 3750 RPM, no load) | 25–40° BTDC |"

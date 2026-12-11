@@ -1149,7 +1149,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 |---|---|---|---|---|---|
 | **Rich** | Negative | < 1.0 | Low | High | `rich_mixture` |
 | **Lean** | Positive | > 1.0 | High | Low | `lean_condition` |
-| **Misfire** | Near 0% or erratic | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |
+| **Misfire** | Positive, up to about +15 % (narrowband O₂ reads the unburned O₂ as lean) | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |
 | **Perception** | Opposes λ direction | Contradicts TFT | Consistent with gas analyser | Contradicts OBD | `sensor_fault` |
 
 ### Ghost Misfire rule (from `OBD_VOCABULARY.md §18.4`)
