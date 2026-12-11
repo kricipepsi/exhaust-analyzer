@@ -79,3 +79,9 @@ $ git -C repo log --oneline 3708e3bf..HEAD
 547d0a1c audit(T-AUD-471): RESULT
 ```
 Base `3708e3bf` is the branch HEAD before this row committed (T-AUD-471). This RESULT update is a second commit on the same branch. The branch is shared by the batch: 339eece5 is this row's commit, and 547d0a1c, 5d570ec7 and 5ef703b1 belong to T-AUD-471 and Cowork.
+
+Final state at the finish line (`git -C repo log --oneline 3708e3bf..HEAD`, this row's commits only): `339eece5` (the
+four files) and `23c2687b` plus this note commit (the RESULT). **Commit attribution defect:** the branch-and-log update
+of this RESULT (11 lines) was staged when the T-AUD-472 implementer committed, and it landed in their commit `f2da37a9`
+(`git show --stat f2da37a9` lists `RESULT_T-AUD-473.md | 11`). The content is correct and on the branch. I did not rewrite
+another row's commit on the shared branch. Cowork may want to note that T-AUD-472's commit holds one of this row's files.
