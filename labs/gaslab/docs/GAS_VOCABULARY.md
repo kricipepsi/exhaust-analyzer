@@ -229,25 +229,27 @@ The `BORDERLINE` value is reserved for future use when stricter validity is need
 ## 6. Lambda from chemistry — formal definition
 
 ```
-                 [CO₂] + [CO]/2 + [O₂]
-λ₄  =  ─────────────────────────────────────────        (gases in vol %, HC in ppm)
-         [CO₂] + [CO] + [HC] · HC_FACTOR
+         [CO₂] + [CO]/2 + [O₂] + (Hcv/4 · 3.5/(3.5 + [CO]/[CO₂]) − Ocv/2) · ([CO₂] + [CO])
+λ₄  =  ──────────────────────────────────────────────────────────────────────────────────    (gases in vol %, HC in ppm)
+         (1 + Hcv/4 − Ocv/2) · ([CO₂] + [CO] + K1 · [HC])
 
-HC_FACTOR = 0.0025   (ppm HC → effective vol % in the carbon balance)
+K1  = HC_FACTOR = 0.0006   (OIML R 99: ppm n-hexane → vol % carbon)
+Hcv = 1.7261   Ocv = 0.0175   (fuel H/C and O/C atomic ratios)
 λ_5gas = λ₄ + (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
 ```
 
-This is the implemented definition (`gaslab/brettschneider.lambda_chem`). The formula printed here before
-T-GASA-11 — `([CO₂] + [CO]/2 + [O₂] + (Hcv/4 · [CO₂]/([CO₂]+[CO])) · [CO₂]) / ([CO₂] + [CO] + [HC])` — is **not** a
-definition: it has no `(1 + Hcv/4 …)` denominator normalisation and gives λ ≈ 1.45 for a stoichiometric sample
-(F-C2-14). Adopting the full Brettschneider equation (with `Hcv` and the normalised denominator) would move every
-verdict; it is a deferred design row (T-GASA-F14).
+This is the implemented definition (`gaslab/brettschneider.lambda_chem`): the full Brettschneider equation of
+Directive 98/69/EC with the OIML R 99 K1 factor (T-AUD-549/553). The water term 3.5/(3.5 + CO/CO₂) is written as
+3.5·CO₂/(3.5·CO₂ + CO) in code, so it is defined at CO₂ 0. The earlier 4-gas form (HC_FACTOR 0.0025, no `Hcv`) is
+retired.
 
 Constants:
 
 | Symbol | Value | Notes |
 |---|---|---|
-| `Hcv` | 1.85 | Hydrogen-to-carbon atomic ratio for pump petrol; not used by λ₄ (reserved for T-GASA-F14) |
+| `Hcv` | 1.7261 | Fuel hydrogen-to-carbon atomic ratio (Directive 98/69/EC); used in λ₄ |
+| `Ocv` | 0.0175 | Fuel oxygen-to-carbon atomic ratio (Directive 98/69/EC) |
+| `K1` (`HC_FACTOR`) | 0.0006 | OIML R 99: ppm n-hexane → vol % carbon |
 | `AFR_stoich` | 14.71 | Stoichiometric petrol AFR (kg air / kg fuel) |
 
 NOₓ adds a small O₂-equivalence term (~0.05 % per 1 000 ppm); on a 5-gas analyser it is included directly via the standard Brettschneider modification:
@@ -263,7 +265,7 @@ Implementation lives in `gaslab/brettschneider.py`. The function is pure: same f
 | Condition | Behaviour |
 |---|---|
 | All gases ≈ 0 | `lambda_chem` returns the 1.0 sentinel; `classify()` flags `SAMPLE_INVALID` independently (T-AUD-16) |
-| HC very high, CO₂ low | λ stays balanced (misfire-immune property) |
+| HC very high, CO₂ low | λ stays ≈ 1 when the O₂ is the dead cylinder's own charge (O₂ ≈ 1.4228 × K1 × HC); extra air reads lean |
 | O₂ near 20.9 %, others ≈ 0 | λ → ∞; triangle gate catches this earlier |
 | 4-gas reading (NOₓ missing) | **Reject** — operating envelope requires 5-gas |
 
@@ -276,9 +278,9 @@ Implementation lives in `gaslab/brettschneider.py`. The function is pure: same f
 | Headline equation accuracy (clean inputs) | ~ ± 1 % | de-facto industry standard |
 | Calibrated analyser repeatability | ± 0.05 – 0.10 absolute λ | a drifted O₂ cell breaks the calc |
 | Exhaust/sampling air leak swing | 0.05 – 0.15 (5–15 % false-lean) | the "ground-truth killer"; resolve via STFT + probe-occlusion |
-| Misfire | λ stays ≈ 1.0 (misfire-immune) | read HC/O₂, not λ |
+| Misfire | λ stays ≈ 1.0 for an unburnt-charge misfire (survey T-AUD-532 R3: 1.0001) | read HC/O₂, not λ; an NDIR that under-reads HC biases λ lean |
 
-`modified_brettschneider` (HC carbon factor 12 vs 6) is **noted but not adopted** — current `hc_equiv = hc * 0.0025` NDIR scaling is the v2 production method.
+The HC weighting is the OIML R 99 K1 factor (`hc_equiv = hc * 0.0006`, ppm n-hexane → vol % carbon), adopted in T-AUD-553; the earlier `0.0025` scaling is retired.
 
 ---
 

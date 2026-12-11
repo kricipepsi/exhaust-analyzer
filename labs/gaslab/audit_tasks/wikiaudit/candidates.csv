@@ -122,15 +122,14 @@ C0120,wiki/02_combustion_foundations.md,57,52d0c63ff7,,- `λ < 1.000` → rich (
 C0121,wiki/02_combustion_foundations.md,58,163b92d5bc,,- `λ = 1.050` → 5 % lean (a 5 % air leak shifts a true 1.000 to 1.050).
 C0122,wiki/02_combustion_foundations.md,60,9c92352fca,,GASLab uses λ as the universal mixture axis. AFR is reported for context (`AFR = λ × 14.71`) but never as the primary metric.
 C0123,wiki/02_combustion_foundations.md,62,4b06b93953,NON_DOMAIN,## 2.3 The Brettschneider lambda equation {#CONCEPT_BRETTSCHNEIDER}
-C0124,wiki/02_combustion_foundations.md,67,3355624169,,[CO₂] + [CO]/2 + [O₂]
-C0125,wiki/02_combustion_foundations.md,71,39732c0619,,HC_FACTOR = 0.0025   (ppm HC → effective vol % in the carbon balance)
-C0126,wiki/02_combustion_foundations.md,72,90c0e19104,,λ_5gas = λ₄ + (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
-C0127,wiki/02_combustion_foundations.md,76,1316acf899,,T-GASA-11 — `([CO₂] + [CO]/2 + [O₂] + (Hcv/4 · [CO₂]/([CO₂]+[CO])) · [CO₂]) / ([CO₂] + [CO] + [HC])` — is **not** a
-C0128,wiki/02_combustion_foundations.md,77,94ed07d804,,definition: it has no `(1 + Hcv/4 …)` denominator normalisation and gives λ ≈ 1.45 for a stoichiometric sample
-C0129,wiki/02_combustion_foundations.md,78,2050b292fb,NON_DOMAIN,(F-C2-14). Adopting the full Brettschneider equation (with `Hcv` and the normalised denominator) would move every
-C0130,wiki/02_combustion_foundations.md,79,a19135c4d8,NON_DOMAIN,verdict; it is a deferred design row (T-GASA-F14).
-C0131,wiki/02_combustion_foundations.md,81,fcb02a3c35,,"`Hcv` is the hydrogen-to-carbon ratio of the fuel (≈ 1.85 for pump petrol; 4 for methane); λ₄ does not use it. NOₓ contributes a small O₂-equivalence term (~0.05 % per 1 000 ppm NOₓ) supplied directly by the 5-gas analyser. Implementation note: `brettschneider.py` uses `hc_equiv = hc * 0.0025`, a standard and valid NDIR-scaling approach `[v2: q1]`."
-C0132,wiki/02_combustion_foundations.md,85,47aae83ffb,,"- **λ is misfire-immune.** Raw fuel and raw air escaping a misfiring cylinder remain in chemical balance, so λ ≈ 1.000 even with HC spiking and CO₂ collapsing. Misfire detection therefore uses HC + CO₂ + NOₓ, not λ."
+C0124,wiki/02_combustion_foundations.md,67,a4dada7fde,,[CO₂] + [CO]/2 + [O₂] + (Hcv/4 · 3.5/(3.5 + [CO]/[CO₂]) − Ocv/2) · ([CO₂] + [CO])
+C0125,wiki/02_combustion_foundations.md,71,861eb2cfe1,,K1  = HC_FACTOR = 0.0006   (OIML R 99: ppm n-hexane → vol % carbon)
+C0126,wiki/02_combustion_foundations.md,73,90c0e19104,,λ_5gas = λ₄ + (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
+C0127,wiki/02_combustion_foundations.md,77,4fde37924f,,Directive 98/69/EC with the OIML R 99 K1 factor (T-AUD-549/553). The water term 3.5/(3.5 + CO/CO₂) is written as
+C0128,wiki/02_combustion_foundations.md,78,68da3577b6,,"3.5·CO₂/(3.5·CO₂ + CO) in code, so it is defined at CO₂ 0. The earlier 4-gas form (HC_FACTOR 0.0025, no `Hcv`) is"
+C0129,wiki/02_combustion_foundations.md,79,d575c6ef64,NON_DOMAIN,retired.
+C0131,wiki/02_combustion_foundations.md,81,542b446441,,`Hcv` is the hydrogen-to-carbon ratio of the fuel (1.7261 in the directive; ≈ 1.85 for some pump petrol; 4 for methane); λ₄ uses it. NOₓ contributes a small O₂-equivalence term (~0.05 % per 1 000 ppm NOₓ) supplied directly by the 5-gas analyser. Implementation note: `brettschneider.py` uses `hc_equiv = hc * 0.0006` (OIML R 99 K1).
+C0132,wiki/02_combustion_foundations.md,85,95fca83887,,"- **λ is misfire-immune.** Raw fuel and raw air escaping a misfiring cylinder remain in chemical balance, so λ ≈ 1.000 even with HC spiking and CO₂ collapsing (exact when the O₂ is the dead cylinder's own charge, O₂ ≈ 1.4228 × K1 × HC; an NDIR that under-reads HC biases λ lean). Misfire detection therefore uses HC + CO₂ + NOₓ, not λ."
 C0133,wiki/02_combustion_foundations.md,86,cfa2f32be6,,"- **λ is air-leak sensitive.** A 5 % ambient dilution shifts a true 1.000 to 1.050. Air leaks MUST be ruled out before any ""lean"" verdict — the triangle gate (→ GATE_TRIANGLE) is the first defence."
 C0134,wiki/02_combustion_foundations.md,89,ba19df6898,NON_DOMAIN,"## 2.4 Brettschneider reliability — λ is a property of the sample, not the engine {#CONCEPT_BRETTSCHNEIDER_RELIABILITY}"
 C0135,wiki/02_combustion_foundations.md,91,aa4523c655,,"`[v2: q1, q2]` Brettschneider is mathematically robust but frequently misread as a direct measure of in-cylinder combustion ""ground truth."" It is an **exhaust-gas mass-balance equation**: given valid concentrations it yields a mathematically accurate λ *for that gas sample*. Whether that equals the engine's true stoichiometry depends entirely on **sample-stream integrity**. Garbage in, garbage out."
@@ -973,235 +972,234 @@ C0971,docs/GAS_VOCABULARY.md,221,7942c8fd46,,"INVALID              = ""INVALID""
 C0972,docs/GAS_VOCABULARY.md,222,114377af01,,"EXTERNAL_O2_SUSPECT  = ""EXTERNAL_O2_SUSPECT""  # in (16, 18] — warn but continue"
 C0973,docs/GAS_VOCABULARY.md,225,391f7bba4e,NON_DOMAIN,The `BORDERLINE` value is reserved for future use when stricter validity is needed; v1 collapses borderline into `VALID` for evaluation purposes but the enum value is declared so the contract is stable.
 C0974,docs/GAS_VOCABULARY.md,229,de0d422457,NON_DOMAIN,## 6. Lambda from chemistry — formal definition
-C0975,docs/GAS_VOCABULARY.md,232,3355624169,,[CO₂] + [CO]/2 + [O₂]
-C0976,docs/GAS_VOCABULARY.md,236,39732c0619,,HC_FACTOR = 0.0025   (ppm HC → effective vol % in the carbon balance)
-C0977,docs/GAS_VOCABULARY.md,237,90c0e19104,,λ_5gas = λ₄ + (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
-C0978,docs/GAS_VOCABULARY.md,241,1316acf899,,T-GASA-11 — `([CO₂] + [CO]/2 + [O₂] + (Hcv/4 · [CO₂]/([CO₂]+[CO])) · [CO₂]) / ([CO₂] + [CO] + [HC])` — is **not** a
-C0979,docs/GAS_VOCABULARY.md,242,94ed07d804,,definition: it has no `(1 + Hcv/4 …)` denominator normalisation and gives λ ≈ 1.45 for a stoichiometric sample
-C0980,docs/GAS_VOCABULARY.md,243,2050b292fb,NON_DOMAIN,(F-C2-14). Adopting the full Brettschneider equation (with `Hcv` and the normalised denominator) would move every
-C0981,docs/GAS_VOCABULARY.md,244,a19135c4d8,NON_DOMAIN,verdict; it is a deferred design row (T-GASA-F14).
-C0982,docs/GAS_VOCABULARY.md,250,c75339dddc,,| `Hcv` | 1.85 | Hydrogen-to-carbon atomic ratio for pump petrol; not used by λ₄ (reserved for T-GASA-F14) |
-C0983,docs/GAS_VOCABULARY.md,251,24d1cc3ed1,,| `AFR_stoich` | 14.71 | Stoichiometric petrol AFR (kg air / kg fuel) |
-C0984,docs/GAS_VOCABULARY.md,253,2fbd07ee8d,,NOₓ adds a small O₂-equivalence term (~0.05 % per 1 000 ppm); on a 5-gas analyser it is included directly via the standard Brettschneider modification:
-C0985,docs/GAS_VOCABULARY.md,256,87136617f3,,λ_5gas = λ_4gas  +  (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
-C0986,docs/GAS_VOCABULARY.md,261,0ce0fee67b,NON_DOMAIN,### 6.1 Edge cases
-C0987,docs/GAS_VOCABULARY.md,265,8a15e11289,,| All gases ≈ 0 | `lambda_chem` returns the 1.0 sentinel; `classify()` flags `SAMPLE_INVALID` independently (T-AUD-16) |
-C0988,docs/GAS_VOCABULARY.md,267,a36a961d43,,"| O₂ near 20.9 %, others ≈ 0 | λ → ∞; triangle gate catches this earlier |"
-C0989,docs/GAS_VOCABULARY.md,268,ccadcaf7d8,,| 4-gas reading (NOₓ missing) | **Reject** — operating envelope requires 5-gas |
-C0990,docs/GAS_VOCABULARY.md,270,ff418b6c25,NON_DOMAIN,### 6.2 Reliability and uncertainty band (v2)
-C0991,docs/GAS_VOCABULARY.md,272,746f60417b,,"`λ_chem` is an exhaust-gas **mass balance** — a property of the *sample*, not a direct measure of in-cylinder combustion. Reliability is governed by sample-stream integrity, not the formula. Source: wiki §2.4 (GASWIKI-02); research q1, q2."
-C0992,docs/GAS_VOCABULARY.md,276,fb4bf23240,,| Headline equation accuracy (clean inputs) | ~ ± 1 % | de-facto industry standard |
-C0993,docs/GAS_VOCABULARY.md,277,28139e8df4,,| Calibrated analyser repeatability | ± 0.05 – 0.10 absolute λ | a drifted O₂ cell breaks the calc |
-C0994,docs/GAS_VOCABULARY.md,278,6cb0cf54b1,,"| Exhaust/sampling air leak swing | 0.05 – 0.15 (5–15 % false-lean) | the ""ground-truth killer""; resolve via STFT + probe-occlusion |"
-C0995,docs/GAS_VOCABULARY.md,279,c3f76fbd6d,,"| Misfire | λ stays ≈ 1.0 (misfire-immune) | read HC/O₂, not λ |"
-C0996,docs/GAS_VOCABULARY.md,281,bd03f97671,,`modified_brettschneider` (HC carbon factor 12 vs 6) is **noted but not adopted** — current `hc_equiv = hc * 0.0025` NDIR scaling is the v2 production method.
-C0997,docs/GAS_VOCABULARY.md,285,70e8a0aacc,NON_DOMAIN,## 7. `EngineStateBucket` enum — alignment with OBD vocabulary
-C0998,docs/GAS_VOCABULARY.md,287,86dc026d73,NON_DOMAIN,GASLab consumes a bucket label from the UI. The first four values are identical to OBDLab's RPM bucket vocabulary (`OBD_VOCABULARY.md` §3.3); `CRANKING` is GASLab-only. Repeated here so GASLab is independently complete:
-C0999,docs/GAS_VOCABULARY.md,300,00641b549b,,"| `STABILIZED_IDLE` | vehicle curb idle (VINLab `idle_rpm_low`) ± 10 %, else 650 – 900 | < 30 % | Default; all of §7 atlas is calibrated here |"
-C1000,docs/GAS_VOCABULARY.md,301,6e6cba5095,,"| `REGULATORY_HIGH_IDLE` | vehicle high idle (VINLab `idle_rpm_high`) ± 10 %, else 2500 – 3000; never below 2000 | 15 – 40 % | EU two-speed test high-idle point (≥ 2000 min⁻¹; UK MOT and DE AU 2500 – 3000); CO + HC tighter limits |"
-C1001,docs/GAS_VOCABULARY.md,302,045f3d4143,,"| `STRESS_IDLE` | VINLab `stress_idle_rpm_target` ± 10 % (U.2 noise-test speed, else UNECE R51 from rated speed, else 3750) | 40 – 60 % | Clinical diagnostic; required for RPM-differential signatures (§7.18, §7.21, §7.22) |"
-C1002,docs/GAS_VOCABULARY.md,304,df9fe43650,,"| `CRANKING` | < 600 (cranking) | — | GASLab-only. The composition sets it for a `will_not_start` session, whatever the gas form says. The triangle and dilution gates do not run; the cranking-shape rule (wiki §4.14) gives `RICH_MISFIRE`, `LEAN_MISFIRE`, `INCOMPLETE_COMBUSTION` or, for CO₂ ≥ 8 %, `SAMPLE_INVALID` |"
-C1003,docs/GAS_VOCABULARY.md,306,90a85ec513,NON_DOMAIN,"A `COLD_OPEN_LOOP_INVALID` input causes GASLab to emit `chemical_state = SAMPLE_INVALID` with `sample_validity = INVALID` (""engine not warm enough for valid sample""; the payload has no reason field). `classify()` returns it before the validity gates and the bound matching (T-AUD-20). The app sends only `STABILIZED_IDLE` or `CRANKING`."
-C1004,docs/GAS_VOCABULARY.md,310,d3a4d6f023,NON_DOMAIN,## 8. `Gas_Behavior` — directional pattern language
-C1005,docs/GAS_VOCABULARY.md,324,68f577bf13,NON_DOMAIN,"**Not implemented (T-AUD-16):** neither the YAML nor the code uses these values. Design: used in YAML rule bodies (e.g., `gas_co.behavior: COLLISION` implies ""high concurrent with another high""); the engine matches against bucket thresholds defined in §10."
-C1006,docs/GAS_VOCABULARY.md,328,50029ce529,NON_DOMAIN,## 9. `CatalystStatus` — inferred cat state
-C1007,docs/GAS_VOCABULARY.md,330,2ce9b3547b,NON_DOMAIN,**Not implemented (T-AUD-16):** nothing computes `CatalystStatus`. Design: GASLab can emit a derived view of catalyst health alongside `chemical_state`. Source: wiki §9.
-C1008,docs/GAS_VOCABULARY.md,340,a4931f6f1e,NON_DOMAIN,Today this field is **internal** — it is not part of `GasLabPayload` v1. It may be added in a future contract revision.
-C1009,docs/GAS_VOCABULARY.md,342,7590317350,NON_DOMAIN,"`LIT_AND_WORKING` describes the **catalyst**, not the engine. A healthy cat can mask a rich or lean engine upstream of it; see GASWIKI-07 §7.8 `CONCEPT_HEALTHY_CAT_MASKING`. Do not add a new `CatalystStatus` member for masking — the masking cat is still lit and working."
-C1010,docs/GAS_VOCABULARY.md,346,b2c3c38ca9,NON_DOMAIN,## 10. Per-gas numeric thresholds — the rule-engine baseline
-C1011,docs/GAS_VOCABULARY.md,348,e3fd4439eb,,"Threshold tables consumed by the rule engine. The baseline values below apply to **Euro 4 petrol, 4-cyl, naturally aspirated, working three-way cat, warm at `STABILIZED_IDLE`**. Wiki §4.7 documents the scaling rules; DNA fields override per vehicle when `confidence = HIGH`."
-C1012,docs/GAS_VOCABULARY.md,350,6e5da2bd67,NON_DOMAIN,### 10.1 `gas_hc` (ppm)
-C1013,docs/GAS_VOCABULARY.md,354,8d8e8c129f,,normal_with_cat:        { max: 35 }
-C1014,docs/GAS_VOCABULARY.md,355,5dbef38503,,"normal_borderline:      { min: 35,  max: 100 }"
-C1015,docs/GAS_VOCABULARY.md,356,74d7c232f2,,normal_without_cat:     { max: 250 }
-C1016,docs/GAS_VOCABULARY.md,357,7ce72abcd2,,"minor_inefficiency:     { min: 50,  max: 250 }"
-C1017,docs/GAS_VOCABULARY.md,358,7d96ff8ecd,,"real_combustion_fault:  { min: 250, max: 800 }"
-C1018,docs/GAS_VOCABULARY.md,359,c165a4e789,,"lean_misfire_range:     { min: 200, max: 600 }"
-C1019,docs/GAS_VOCABULARY.md,360,a69570f082,,"severe_misfire:         { min: 800, max: 2000 }"
-C1020,docs/GAS_VOCABULARY.md,361,9b1038a73d,,ignition_misfire_floor: { min: 1000 }
-C1021,docs/GAS_VOCABULARY.md,362,4f3f0e92db,,mechanical_or_dead_cat: { min: 2000 }
-C1022,docs/GAS_VOCABULARY.md,365,386b17fead,NON_DOMAIN,### 10.2 `gas_co` (vol %)
-C1023,docs/GAS_VOCABULARY.md,369,0f5b3ed29b,,"normal_with_cat:        { min: 0.1, max: 0.3 }   # legal idle CO limit, cat cars first used from 1/9/2002 (T-GASA-17)"
-C1024,docs/GAS_VOCABULARY.md,370,fbea7cdb4e,,# 0.3-0.5 is not a fault band: cat cars first used 1/8/1995-31/8/2002 have a 0.5 % legal idle limit (T-GASA-17 S009).
-C1025,docs/GAS_VOCABULARY.md,371,31090bcc0a,,"cat_not_lit_band:       { min: 0.5, max: 0.9 }"
-C1026,docs/GAS_VOCABULARY.md,372,a0e98170a9,,"mild_rich:              { min: 0.5, max: 1.5 }"
-C1027,docs/GAS_VOCABULARY.md,373,9cc92c24a9,,"clear_rich:             { min: 1.5, max: 3.0 }"
-C1028,docs/GAS_VOCABULARY.md,374,10c269edd6,,very_rich:              { min: 3.0 }
-C1029,docs/GAS_VOCABULARY.md,377,77838f0747,,"The collision rule (§8.5 in wiki) uses the active DNA-scaled tier maximum, read from `reasoning_grammar.collision_rule`: `co_tier_max` `0.3` (`normal_with_cat.max`, Euro 4 + cat) when `has_catalyst` is true, else `co_tier_max_no_cat` `1.5` (`mild_rich.max`, Euro 1 no-cat). The tier is chosen by catalyst presence only (T-GASA-7, F-C2-9)."
-C1030,docs/GAS_VOCABULARY.md,379,c8f61f3c24,,### 10.3 `gas_co2` (vol %)
-C1031,docs/GAS_VOCABULARY.md,383,946395eec8,,"peak_efficiency:        { min: 14.5, max: 16.0 }"
-C1032,docs/GAS_VOCABULARY.md,384,155588bcb2,,"cat_not_lit_band:       { min: 13.5, max: 14.5 }"
-C1033,docs/GAS_VOCABULARY.md,385,4319b165a8,,no_cat_minimum:         { min: 13.0 }
-C1034,docs/GAS_VOCABULARY.md,386,37036c5b83,,"combustion_deficit:     { min: 11.0, max: 13.0 }"
-C1035,docs/GAS_VOCABULARY.md,387,326fba84f3,,severe_failure:         { max: 11.0 }
-C1036,docs/GAS_VOCABULARY.md,388,cbdad1bdf4,,total_quench:           { max: 5.0 }
-C1037,docs/GAS_VOCABULARY.md,391,f384e88121,,### 10.4 `gas_o2` (vol %)
-C1038,docs/GAS_VOCABULARY.md,395,2e5f4c5bbd,,normal_post_cat:        { max: 0.35 }
-C1039,docs/GAS_VOCABULARY.md,396,51c5352655,,"normal_pre_cat:         { min: 0.5, max: 1.5 }"
-C1040,docs/GAS_VOCABULARY.md,397,b4e2d9e629,,"cat_not_lit_band:       { min: 0.3, max: 0.7 }"
-C1041,docs/GAS_VOCABULARY.md,398,7cc41d21d3,,"mild_lean:              { min: 1.5, max: 4.0 }"
-C1042,docs/GAS_VOCABULARY.md,399,95811c03c0,,severe_lean_or_misfire: { min: 4.0 }
-C1043,docs/GAS_VOCABULARY.md,402,8c8e1f590d,NON_DOMAIN,### 10.5 `gas_nox` (ppm)
-C1044,docs/GAS_VOCABULARY.md,406,778f969322,,normal_idle:            { max: 100 }
-C1045,docs/GAS_VOCABULARY.md,407,6b44ee089d,,"elevated_idle:          { min: 100,  max: 500 }"
-C1046,docs/GAS_VOCABULARY.md,408,4f0c74b089,,"high_idle:              { min: 500,  max: 1500 }"
-C1047,docs/GAS_VOCABULARY.md,409,367890e7d7,,"high_load_normal:       { min: 500,  max: 1500 }"
-C1048,docs/GAS_VOCABULARY.md,410,7e7c3c6c77,,high_combustion_temp:   { min: 1500 }
-C1049,docs/GAS_VOCABULARY.md,411,454af823c8,,misfire_suppression:    { max: 50 }
-C1050,docs/GAS_VOCABULARY.md,414,2bebc821f7,NON_DOMAIN,### 10.6 `volumetric_sum` (vol %)
-C1051,docs/GAS_VOCABULARY.md,418,502d089e99,,sample_invalid_low:     { max: 14.0 }
-C1052,docs/GAS_VOCABULARY.md,419,6298095e2e,,"borderline_low:         { min: 14.0, max: 15.0 }"
-C1053,docs/GAS_VOCABULARY.md,420,bd7a51f22b,,"normal:                 { min: 15.0, max: 16.0 }"
-C1054,docs/GAS_VOCABULARY.md,421,40c19c7aac,,"external_o2_suspect:    { min: 16.0, max: 18.0 }"
-C1055,docs/GAS_VOCABULARY.md,422,a94f23a6f3,,sample_invalid_high:    { min: 18.0 }
-C1056,docs/GAS_VOCABULARY.md,425,1b98b27644,NON_DOMAIN,### 10.7 `lambda_chem` (dimensionless)
-C1057,docs/GAS_VOCABULARY.md,429,39bb72fb7d,,heavily_rich:                { max: 0.92 }
-C1058,docs/GAS_VOCABULARY.md,430,2fd7e742d6,,"borderline_rich:             { min: 0.92,  max: 0.97 }"
-C1059,docs/GAS_VOCABULARY.md,431,53f457b5a8,,"stoichiometric:              { min: 0.97,  max: 1.03 }"
-C1060,docs/GAS_VOCABULARY.md,432,6c22354fcf,,"catalyst_light_off:          { min: 0.98,  max: 1.02 }"
-C1061,docs/GAS_VOCABULARY.md,433,f8d3afb08a,,"catalyst_peak_efficiency:    { min: 0.995, max: 1.005 }"
-C1062,docs/GAS_VOCABULARY.md,434,f955372db0,,"borderline_lean:             { min: 1.03,  max: 1.07 }"
-C1063,docs/GAS_VOCABULARY.md,435,f9ad33cc75,,heavily_lean:                { min: 1.07 }
-C1064,docs/GAS_VOCABULARY.md,438,2cbc1aa3cf,NON_DOMAIN,### 10.8 `fuel_trim` (%) — RPM-differential discriminator only
-C1065,docs/GAS_VOCABULARY.md,440,8948b987d1,,"Fuel trim is a **perception/DNA-context** signal, not a 5-gas analyser channel."
-C1066,docs/GAS_VOCABULARY.md,441,8b0989d865,NON_DOMAIN,These bands exist solely to give the §7.23.1 RPM-differential discriminator a
-C1067,docs/GAS_VOCABULARY.md,442,9ffdf5ed27,,vocabulary home for its trim column; they are read at the **2500 RPM / high-idle**
-C1068,docs/GAS_VOCABULARY.md,443,945fa702b0,NON_DOMAIN,"state, not the §10 `STABILIZED_IDLE` baseline. Values inherited from the wiki"
-C1069,docs/GAS_VOCABULARY.md,448,8a9a1d8a95,,"stable_band:        { min: -8.0, max: 8.0 }   # wiki §7.21 (worn valve seals) + §7.16 (generalised wear): trims stay within normal closed-loop band"
-C1070,docs/GAS_VOCABULARY.md,449,3f50050cba,,negative_load_cut:  { max: -12.0 }            # wiki §7.22 (worn piston rings): ECU cuts fuel hard under load as oil-as-fuel enters via PCV
-C1071,docs/GAS_VOCABULARY.md,452,f0a2444f7a,NON_DOMAIN,> HC change-direction bands for the same discriminator reuse §10.1: a sharp drop
-C1072,docs/GAS_VOCABULARY.md,453,7c2c56ab79,,> to `normal_with_cat` (≤ 35 ppm) at 2500 RPM ⇒ worn valve seals; a rise into
-C1073,docs/GAS_VOCABULARY.md,454,6f317be1ce,,"> `real_combustion_fault` (band floor 250 ppm; the code tests > 300 ppm at 2500 RPM, `resolution.py`, T-AUD-16) that persists ⇒ worn piston rings. No new"
-C1074,docs/GAS_VOCABULARY.md,457,2fbd645629,NON_DOMAIN,### 10.9 `chemical_efficiency` and `oxygen_usage` (derived combustion-integrity metrics)
-C1075,docs/GAS_VOCABULARY.md,459,3637550b86,,"**Not implemented (T-AUD-16):** no code computes it. `chemical_efficiency` is a **derived** dimensionless metric, computed from existing analyser channels (`gas_co2` + `gas_co`). It is not a new analyser channel and is not part of `GasLabPayload` v1. Source: GASWIKI-02 §2.10; `EP-GAS-03`; formula-wiki F-GAS-04."
-C1076,docs/GAS_VOCABULARY.md,463,72ef6c1988,,"formula: ""gas_co2 / (gas_co2 + gas_co)"""
-C1077,docs/GAS_VOCABULARY.md,464,ea416fd340,,"inputs: [gas_co2, gas_co]"
-C1078,docs/GAS_VOCABULARY.md,467,953168a1ee,,healthy:             { min: 0.95 }
-C1079,docs/GAS_VOCABULARY.md,468,6658fc4d8b,,combustion_deficit:  { max: 0.95 }
-C1080,docs/GAS_VOCABULARY.md,471,f18c2cfc94,NON_DOMAIN,`oxygen_usage` is the qualitative O₂-vs-CO discriminator behind the misfire-vs-rich split. It reuses the §10.2 CO and §10.4 O₂ bands; no new numeric threshold is introduced. Source: GASWIKI-02 §2.10; formula-wiki F-GAS-05.
-C1081,docs/GAS_VOCABULARY.md,475,f1c21bf244,,"inputs: [gas_o2, gas_co, gas_hc]"
-C1082,docs/GAS_VOCABULARY.md,478,497199a50d,,"misfire: ""high O2 + high HC/CO"""
-C1083,docs/GAS_VOCABULARY.md,479,14e8dfc78f,,"pure_rich: ""high CO + near-zero O2"""
-C1084,docs/GAS_VOCABULARY.md,480,6f729e9779,,"thresholds: ""reuse gas_co §10.2 and gas_o2 §10.4; no new numeric ratio"""
-C1085,docs/GAS_VOCABULARY.md,485,98333304e9,NON_DOMAIN,## 11. DNA-derived per-vehicle bound overrides
-C1086,docs/GAS_VOCABULARY.md,487,b0c4884e55,,"When the OEM lookup populated CoC empirical targets, the per-vehicle λ window (`target_lambda_v112`) and idle CO ceiling (`co_low_idle`) override the defaults in §10 only when `GasLabDnaView.confidence = HIGH` (`rule_engine._coc_adjust_normal_bounds`; T-GASA-6); `co_high_idle` replaces no default (T-GASA-57). Source: wiki §4.7 + §10."
-C1087,docs/GAS_VOCABULARY.md,491,f9a3f8456f,,| `target_lambda_v112` | `peak_efficiency` λ centre | Center the ± 0.005 window on this value |
-C1088,docs/GAS_VOCABULARY.md,493,023c881c2a,,"| `co_high_idle` | — | Per-vehicle 2-speed-idle legal limit: a healthy ceiling, never the CAM_MAP rich-CO floor (T-GASA-57) |"
-C1089,docs/GAS_VOCABULARY.md,497,ea58da3655,NON_DOMAIN,"|  | **Not implemented (T-AUD-16):** | `co_type_approval`, `hc_type_approval`, `nox_type_approval`, `fuel_type` and `altitude_band` are not fields of `GasLabDnaView` |"
-C1090,docs/GAS_VOCABULARY.md,499,2ba3ad4f64,,"| `fuel_type` *(v2, context-only)* | nothing — does **not** move any bound | E5/E10/winter-blend annotation; lower idle HC/CO with ethanol. May *widen* `NORMAL_OPERATION` bounds slightly but **must not** relax the triangle gate. Source: wiki §2.9; research q9 |"
-C1091,docs/GAS_VOCABULARY.md,500,aade80d2e2,,"| `altitude_band` *(v2, context-only)* | nothing | λ math is altitude-invariant (mass balance). Annotates the diagnosis only. Source: wiki §2.9; research q9 |"
-C1092,docs/GAS_VOCABULARY.md,502,8c3d7829b2,NON_DOMAIN,"When the DNA field is `None`, the default from §10 is used. **Not implemented (T-AUD-16):** no GASLab module logs which value (per-vehicle vs default) was applied."
-C1093,docs/GAS_VOCABULARY.md,504,4187db5185,,"**v2 gate-integrity rule:** neither `fuel_type` nor `altitude_band` may relax `volumetric_sum.sample_invalid_low` (14.0) or any validity gate. Ethanol/altitude shifts are absorbed by re-validation (OBD trims, probe-occlusion test), never by widening a sample-integrity boundary."
-C1094,docs/GAS_VOCABULARY.md,508,9e2c85ced6,NON_DOMAIN,## 12. The `GasLabPayload` contract — what COMLab sees
-C1095,docs/GAS_VOCABULARY.md,510,10fd272ec6,NON_DOMAIN,Single source of truth: `SEMANTIC_CONTRACT.md` §4.4. Reproduced here so GASLab can validate its own output without importing COMLab:
-C1096,docs/GAS_VOCABULARY.md,514,087e290915,NON_DOMAIN,"""chemical_state"":  ""RICH_MIXTURE"",   // §3 ChemicalSignature"
-C1097,docs/GAS_VOCABULARY.md,515,a0b3bc008c,,"""gas_co"":          4.5,               // vol %"
-C1098,docs/GAS_VOCABULARY.md,516,f479b8c3e4,,"""gas_hc"":          650,               // ppm"
-C1099,docs/GAS_VOCABULARY.md,517,1d0203ed9a,,"""gas_co2"":         9.5,               // vol %   (added v1.1, 2026-05-19)"
-C1100,docs/GAS_VOCABULARY.md,518,811551869e,,"""gas_o2"":          0.1,               // vol %"
-C1101,docs/GAS_VOCABULARY.md,519,fc77c445ff,,"""gas_nox"":         15,                // ppm     (added v1.1, 2026-05-19)"
-C1102,docs/GAS_VOCABULARY.md,520,49b3a2dc37,,"""lambda_chem"":     0.82,              // dimensionless"
-C1103,docs/GAS_VOCABULARY.md,521,4181a94b76,NON_DOMAIN,"""sample_validity"": ""VALID"",           // §5 SampleValidity"
-C1104,docs/GAS_VOCABULARY.md,522,63d76c39bd,,"""lambda_measured"": null,              // optional directly-measured analyser λ (added 2026-06; T-FX-7)"
-C1105,docs/GAS_VOCABULARY.md,523,0e3ba179a5,,"""high_idle_hc"":     170,               // ppm, optional (added for high-idle delta, MW-008/009)"
-C1106,docs/GAS_VOCABULARY.md,524,9fab546bd0,,"""high_idle_co"":     0.1,               // vol %, optional"
-C1107,docs/GAS_VOCABULARY.md,525,759154c4b9,,"""high_idle_co2"":    15.0,              // vol %, optional"
-C1108,docs/GAS_VOCABULARY.md,526,c22a047c17,,"""high_idle_o2"":     0.2,               // vol %, optional"
-C1109,docs/GAS_VOCABULARY.md,527,05ad8d290f,,"""high_idle_nox"":    45,                // ppm, optional"
-C1110,docs/GAS_VOCABULARY.md,528,33fc5b9410,,"""high_idle_lambda"": 0.99               // dimensionless, optional"
-C1111,docs/GAS_VOCABULARY.md,532,ef876c577f,NON_DOMAIN,### 12.1 Pydantic schema (proposed for `gaslab/schemas.py`)
-C1112,docs/GAS_VOCABULARY.md,541,26b3e5e039,,"gas_co:          float = Field(..., ge=0.0, le=15.0)"
-C1113,docs/GAS_VOCABULARY.md,542,1004b723fe,,"gas_hc:          int   = Field(..., ge=0,  le=20_000)"
-C1114,docs/GAS_VOCABULARY.md,543,e5d3833d87,,"gas_co2:         float = Field(..., ge=0.0, le=22.0)"
-C1115,docs/GAS_VOCABULARY.md,544,c98a7da820,,"gas_o2:          float = Field(..., ge=0.0, le=22.0)"
-C1116,docs/GAS_VOCABULARY.md,545,0c743793b6,,"gas_nox:         int   = Field(..., ge=0,  le=5_000)"
-C1117,docs/GAS_VOCABULARY.md,546,fabca277bf,,"lambda_chem:     float = Field(..., ge=0.5, le=2.5)"
-C1118,docs/GAS_VOCABULARY.md,548,b4d5bf2b35,,"lambda_measured: float | None = Field(default=None, ge=0.5, le=2.0)  # optional directly-measured analyser λ"
-C1119,docs/GAS_VOCABULARY.md,549,6dd1a34448,,"high_idle_hc:     Optional[int]   = Field(default=None, ge=0, le=20_000)"
-C1120,docs/GAS_VOCABULARY.md,550,3d953f61d4,,"high_idle_co:     Optional[float] = Field(default=None, ge=0.0, le=15.0)"
-C1121,docs/GAS_VOCABULARY.md,551,d511cd4c9f,,"high_idle_co2:    Optional[float] = Field(default=None, ge=0.0, le=22.0)"
-C1122,docs/GAS_VOCABULARY.md,552,ade0ccf2cf,,"high_idle_o2:     Optional[float] = Field(default=None, ge=0.0, le=22.0)"
-C1123,docs/GAS_VOCABULARY.md,553,9293aba595,,"high_idle_nox:    Optional[int]   = Field(default=None, ge=0, le=5_000)"
-C1124,docs/GAS_VOCABULARY.md,554,34e96654a3,,"high_idle_lambda: Optional[float] = Field(default=None, ge=0.5, le=2.5)"
-C1125,docs/GAS_VOCABULARY.md,557,a9549a031f,,"> **`lambda_measured` (added 2026-06).** Optional directly-measured analyser λ, passed through from `GasLabContext.lambda_measured`. **Named consumer:** COMLab perception-contradiction detector — the no-OBD fallback path (T-FX-7). When OBD is present COMLab uses `lambda_chem` vs `normalized_obd_lambda`; without OBD it falls back to `lambda_measured`. The field is now live in `gaslab/contracts.py`; the v1 model in this section has been brought in line."
-C1126,docs/GAS_VOCABULARY.md,559,f0967806ad,,Range bounds match the analyser measurement envelope from §2. The Pydantic validator at COMLab will reject payloads outside these bounds — which means GASLab must never emit one. (See §13 invariant 4.)
-C1127,docs/GAS_VOCABULARY.md,561,db729ec83f,,"**Cross-lab follow-up required.** This widening is a contract change. `COMLab/comlab/schemas/ingestion.py::GasLabPayload` (the Pydantic model COMLab declares) and `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` §4.4 must be updated to add `gas_co2` and `gas_nox` with matching ranges before GASLab is wired to COMLab. Tracked here, not done here, because those files are owned by COMLab."
-C1128,docs/GAS_VOCABULARY.md,563,2f252c1803,NON_DOMAIN,### 12.2 Fields **not** in the payload (intentional)
-C1129,docs/GAS_VOCABULARY.md,566,01631ed120,NON_DOMAIN,"- `inferred_misfiring_cylinder_count` — **Not implemented (T-AUD-16):** not emitted. Design: a warning string when `chemical_state = IGNITION_MISFIRE`, not a structured field."
-C1130,docs/GAS_VOCABULARY.md,567,c0dec3474b,NON_DOMAIN,- `catalyst_light_off_status` — see §9 above; internal only in v1.
-C1131,docs/GAS_VOCABULARY.md,571,3014d37cb1,NON_DOMAIN,## 13. Invariants the GASLab code must enforce
-C1132,docs/GAS_VOCABULARY.md,573,a5ccf9c4e1,,1. **Five inputs always.** No 4-gas fallback path. Missing NOₓ → reject upstream.
-C1133,docs/GAS_VOCABULARY.md,574,4a9366d521,,"2. **Triangle first.** No `chemical_state` other than `SAMPLE_INVALID` may be emitted unless `sample_validity` is `VALID`, `BORDERLINE`, or `EXTERNAL_O2_SUSPECT`."
-C1134,docs/GAS_VOCABULARY.md,575,88db679fa9,NON_DOMAIN,3. **Single chemical state.** GASLab returns exactly one `chemical_state`; ambiguity is collapsed by rule priority (the rule engine has named overrides — see wiki §8.4–§8.6).
-C1135,docs/GAS_VOCABULARY.md,576,1a4ba10531,NON_DOMAIN,"4. **Output never exceeds Pydantic bounds.** The values in `GasLabPayload` are pre-validated against §12.1 ranges before emission. If the rule engine would produce out-of-bound values, that is a code bug."
-C1136,docs/GAS_VOCABULARY.md,577,9e1956efd9,NON_DOMAIN,5. **DNA gates are honoured.** A `ChemicalSignature` value with a DNA gate in §3.1 cannot be emitted unless the gate evaluates to `true` against the current `GasLabDnaView`.
-C1137,docs/GAS_VOCABULARY.md,578,c342e92da6,NON_DOMAIN,"6. **No COMLab imports.** GASLab declares its own enums (this file is the spec). COMLab independently mirrors them in `comlab/schemas/vocabulary.py`. Two independent declarations of the same StrEnum are intentional — JSON values are the cross-lab contract, not Python classes."
-C1138,docs/GAS_VOCABULARY.md,579,df46a16f09,NON_DOMAIN,"7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read by the ranking ceiling clamp (`ranking.py`) and by the CoC bound gate (`rule_engine._coc_adjust_normal_bounds`, §11: overrides apply only at `HIGH`); the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied."
-C1139,docs/GAS_VOCABULARY.md,583,162a7eb078,NON_DOMAIN,## 14. Rule engine priority levels (informative)
-C1140,docs/GAS_VOCABULARY.md,585,d5f59d7fac,NON_DOMAIN,Source: `gas_lab_dataset.yaml` v2.3 (edges section). Higher priority wins.
-C1141,docs/GAS_VOCABULARY.md,589,49708fa9ea,,"| 95 | Validity gate | `rule_sample_invalid` (triangle outside [14, 18]) |"
-C1142,docs/GAS_VOCABULARY.md,590,2bcadba85a,,| 92 | External-O₂ warning | `rule_external_oxygen_warning` (16 < triangle ≤ 18) |
-C1143,docs/GAS_VOCABULARY.md,591,579bc26754,,| 85 | Named override — misfire mask | `rule_ignition_misfire` |
-C1144,docs/GAS_VOCABULARY.md,592,9df8b46191,,"| 82 | Named override — cam timing (lean/persistent: retarded-MAF, advanced) | `rule_wrong_valve_timing` (routes to `CAM_TIMING_*`; rule id retained pending cross-lab rename) |"
-C1145,docs/GAS_VOCABULARY.md,593,30b4bd3aa4,,"| 80 | Collision rules | `rule_rich_misfire_collision`, `rule_collision_downstream_ingress` |"
-C1146,docs/GAS_VOCABULARY.md,594,b073883dfe,,"| 70 | Mixture rules | `rule_rich_mixture`, `rule_lean_mixture` |"
-C1147,docs/GAS_VOCABULARY.md,595,4fac3d96bc,,"| 60 | Sub-class rules | `rule_lean_misfire`, sensor bias |"
-C1148,docs/GAS_VOCABULARY.md,596,f482695e19,,"| 50 | RPM-differential signatures | valve seals, piston rings, GDI carbon |"
-C1149,docs/GAS_VOCABULARY.md,597,b62e8c83cb,,"| 40 | Mechanical and other | cam-timing fallback (incl. retarded-MAP rich case), worn engine, flat cam |"
-C1150,docs/GAS_VOCABULARY.md,598,65d1e1b84a,,"| 30 | Catalyst classes | not-lighting-off, overwhelmed |"
-C1151,docs/GAS_VOCABULARY.md,599,e643cc3233,,"| 20 | Equipment-gated | EGR stuck closed/open, VVT, EVAP |"
-C1152,docs/GAS_VOCABULARY.md,600,1a9c6df945,,| 10 | Default | `NORMAL_OPERATION` |
-C1153,docs/GAS_VOCABULARY.md,606,32425714b8,NON_DOMAIN,## 15. Internal vs. emitted vocabulary — summary table
-C1154,docs/GAS_VOCABULARY.md,610,b5704bd112,,"| `gas_hc`, `gas_co`, `gas_co2`, `gas_o2`, `gas_nox` | yes | yes (all five, as of v1.1) | §2 |"
-C1155,docs/GAS_VOCABULARY.md,611,8826ec0832,NON_DOMAIN,| `lambda_chem` | yes | yes | §6 |
-C1156,docs/GAS_VOCABULARY.md,612,1104e55bbf,NON_DOMAIN,"| `volumetric_sum` | yes | no (derivable) | §2, §10.6 |"
-C1157,docs/GAS_VOCABULARY.md,613,9247876b2d,NON_DOMAIN,| `chemical_efficiency` | yes | no (derivable) | §10.9 |
-C1158,docs/GAS_VOCABULARY.md,614,097ec213d5,NON_DOMAIN,| `oxygen_usage` | yes | no (derivable) | §10.9 |
-C1159,docs/GAS_VOCABULARY.md,615,9bb89e607d,NON_DOMAIN,| `ChemicalSignature` | yes | yes (`chemical_state`) | §3 |
-C1160,docs/GAS_VOCABULARY.md,616,eaa81e8c66,NON_DOMAIN,| `LambdaBand` | yes | no | §4 |
-C1161,docs/GAS_VOCABULARY.md,617,5e9de6d425,NON_DOMAIN,| `SampleValidity` | yes | yes | §5 |
-C1162,docs/GAS_VOCABULARY.md,618,6957b5495c,NON_DOMAIN,| `EngineStateBucket` | yes (input) | no | §7 |
-C1163,docs/GAS_VOCABULARY.md,619,b0089051f1,NON_DOMAIN,| `GasBehavior` | yes (rule grammar) | no | §8 |
-C1164,docs/GAS_VOCABULARY.md,620,53faf9eb52,NON_DOMAIN,| `CatalystStatus` | yes | no in v1 | §9 |
-C1165,docs/GAS_VOCABULARY.md,621,349a66d71b,NON_DOMAIN,| `inferred_misfiring_cylinder_count` | yes | as warning string | §6 wiki |
-C1166,docs/GAS_VOCABULARY.md,625,febdc2cbf9,NON_DOMAIN,## 16. Cross-lab vocabulary alignment
-C1167,docs/GAS_VOCABULARY.md,627,db5a37f70b,NON_DOMAIN,Three terms are reserved by `SEMANTIC_CONTRACT.md` §2. GASLab uses these as opaque tokens — it does not coin its own variants.
-C1168,docs/GAS_VOCABULARY.md,641,850170b3ad,NON_DOMAIN,## 17. Sources
-C1169,docs/GAS_VOCABULARY.md,648,abd069e87e,,"| `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 | `ChemicalSignature` enum (canonical; GASLab side now 35-value — §17 mirror update pending, see §3) |"
-C1170,docs/GAS_VOCABULARY.md,649,c75ed64b95,NON_DOMAIN,| `COMLab/docs/wiki/OBD_VOCABULARY.md` §3 | `EngineStateBucket` alignment |
-C1171,docs/GAS_VOCABULARY.md,650,182132cc39,,"| `labs/gaslab/wiki/` (chunks `00`–`11`) | All numeric thresholds, behaviour bands, fault patterns (canonical chunked wiki; single-file `GAS_WIKI.md` retired 2026-06-10) |"
-C1172,docs/GAS_VOCABULARY.md,651,721fa680f2,NON_DOMAIN,| `GASLab/data/gas_lab_dataset.yaml` v2.3 | Existing executable spec — used as numeric reference |
-C1173,docs/GAS_VOCABULARY.md,652,f0ae12f3c3,NON_DOMAIN,| `GASLab/data/gas_lab_wiki.md` v1.2 | Prior wiki — synthesised into the new wiki |
-C1174,docs/GAS_VOCABULARY.md,654,c4c9b00964,,| `GASLab/data/gasrules1.md` | Crypton tables; AFR / λ relationship |
-C1175,docs/GAS_VOCABULARY.md,659,0f38bb2274,NON_DOMAIN,## 18. Change protocol
-C1176,docs/GAS_VOCABULARY.md,661,db325b8ac5,NON_DOMAIN,Vocabulary changes follow the same protocol as `SEMANTIC_CONTRACT.md` §10:
-C1177,docs/GAS_VOCABULARY.md,663,7b9f66b4c0,NON_DOMAIN,"1. **Backwards-compatible additions** (new enum values, new threshold tiers, new optional DNA fields) bump the wiki minor version (e.g. `v1.0` → `v1.1`)."
-C1178,docs/GAS_VOCABULARY.md,664,64d558b243,NON_DOMAIN,"2. **Breaking changes** (enum value renames, threshold semantics changes, contract field renames) bump the major version (e.g. `v1.x` → `v2.0`) and require coordinated COMLab schema update."
-C1179,docs/GAS_VOCABULARY.md,665,5667308087,,"3. **All changes** must be reflected in both the GAS wiki **chunks** (`wiki/00`–`11`) and `GAS_VOCABULARY.md` in the same commit. Drift between them is a defect. (The single-file `GAS_WIKI.md` mirror was retired to ARCHIVE on 2026-06-10, so there is no longer a third copy to keep in sync.)"
-C1180,docs/GAS_VOCABULARY.md,669,b12c827618,NON_DOMAIN,## 19. λ-divergence magnitude reference (v2)
-C1181,docs/GAS_VOCABULARY.md,671,52f480f44c,,"Quantified expected divergence between chemistry λ (ground truth) and ECU-perceived λ, per fault. Feeds the truth-vs-perception detector (wiki §4.11–4.12, GASWIKI-04). Source: research q6. These are **informative priors**, not thresholds — the gate threshold stays Δλ > 0.08."
-C1182,docs/GAS_VOCABULARY.md,675,9c01b18a56,,| Ignition misfire (ECU chases O₂ spike) | up to ≈ 0.24 | actual λ 0.76–0.85 (rich) |
-C1183,docs/GAS_VOCABULARY.md,676,2450a3eeab,,"| O₂-sensor poisoning / signal bias | 0.15 – 0.23 | actual λ 0.77–0.85, CO 5–8 % |"
-C1184,docs/GAS_VOCABULARY.md,677,58cb73c373,,| Upstream exhaust air leak | 0.05 – 0.10 | actual λ ≈ 0.95 vs reported 1.00 |
-C1185,docs/GAS_VOCABULARY.md,678,f1b8455525,,| Wideband calibration-resistor damage (late-era) | 0.12 – 0.18 | erratic over/under-report |
-C1186,docs/GAS_VOCABULARY.md,681,fd8be315d2,NON_DOMAIN,## 20. Oil-burn sub-modes & proposed enum additions (v2)
-C1187,docs/GAS_VOCABULARY.md,683,46d96561d6,,"`[v2: q4]` Five field-documented oil-ingestion modes (wiki §6A.1, GASWIKI-06A). Per the v2 enum decision they emit existing values now; candidate new values are recorded for a future coordinated contract revision and are **not emittable today**."
-C1188,docs/GAS_VOCABULARY.md,685,9d965ba6a8,NON_DOMAIN,| Field case | v2 emit (existing value) | Live registry rule ID | Candidate v2.x value | Gate if added |
-C1189,docs/GAS_VOCABULARY.md,687,5cf19f790f,,| Worn piston rings | `WORN_PISTON_RINGS` | `MW-001` | — (exists) | none |
-C1190,docs/GAS_VOCABULARY.md,688,90b46f2cdb,,| Degraded valve-stem seals | `WORN_VALVE_SEALS` | `MW-002` | — (exists) | none |
-C1191,docs/GAS_VOCABULARY.md,689,788d3b416d,,| Stuck-open PCV | `POA_SIGNATURE` (clogged-PCV sub-mode) | `MW-008` | `PCV_STUCK_OPEN` | none |
-C1192,docs/GAS_VOCABULARY.md,690,0388c236d6,,| Head-gasket oil-to-cylinder breach | `COOLANT_LEAK_INTERNAL` (oil breach) | `MW-003` | `HEAD_GASKET_OIL_BREACH` | none |
-C1193,docs/GAS_VOCABULARY.md,691,449d9cf94c,,| Worn turbo turbine seals | `POA_SIGNATURE` (turbo-seal sub-mode) | `MW-009` | `TURBO_SEAL_OIL_LEAK` | `induction_type = forced` |
-C1194,docs/GAS_VOCABULARY.md,695,60ba2be42d,,"Verdicts for PCV and turbocharger seals are determined on the live path by the registry rules `MW-008` and `MW-009` via the integration shim, utilizing the resolved `high_idle_hc`, `high_idle_co`, and `high_idle_lambda` targets."
-C1195,docs/GAS_VOCABULARY.md,697,867cca6a24,NON_DOMAIN,## 21. Change log
-C1196,docs/GAS_VOCABULARY.md,701,536f7b6b69,NON_DOMAIN,| v1.0 | 2026-05-19 | Initial new-build vocabulary |
-C1197,docs/GAS_VOCABULARY.md,702,f4fd5c13ed,,| v1.1 | 2026-05-23 | `gas_co2`/`gas_nox` added to payload; `fuel_trim` discriminator §10.8 |
-C1198,docs/GAS_VOCABULARY.md,703,a829bf9e92,,| **v2.0** | **2026-06-03** | **Scope narrowed to 1990–2010 (Euro 1–5).** Added: Brettschneider reliability/uncertainty band (§6.2); `fuel_type`/`altitude_band` context-only DNA fields (§11) with gate-integrity rule; λ-divergence magnitude reference (§19); oil-burn sub-modes + proposed enum additions (§20). The 32-value `ChemicalSignature` contract is **unchanged** (frozen); new oil-burn cases map to existing values. |
-C1199,docs/GAS_VOCABULARY.md,704,ff6cd12105,,"| **v2.1** | **2026-06-03** | **Timing-taxonomy revision (source: `q1&7/Advanced Engineering Analysis of Petrol Engine Timings (1990–2010)`).** Retired `WRONG_VALVE_TIMING`; added system-specific cam-timing values `CAM_TIMING_RETARDED_MAP`, `CAM_TIMING_RETARDED_MAF`, `CAM_TIMING_ADVANCED` (§3). Contract surface 32 → **34**. Consumer: COMLab `chemical_state` routing / fault-atlas (06B). This is a **breaking enum change** (§18.2) requiring a coordinated update of `OBD_VOCABULARY.md §17`, `SEMANTIC_CONTRACT.md`, the COMLab schema, and `resolution.py` rule bindings — those land in a later cross-lab session. |"
-C1200,docs/GAS_VOCABULARY.md,705,145beffd89,,"| **v2.2** | **2026-06-10** | **Combustion-integrity derived metrics.** Added `chemical_efficiency = CO₂/(CO₂+CO)` and qualitative `oxygen_usage` O₂-vs-CO discriminator (§10.9), with internal-vs-emitted rows (§15). No `ChemicalSignature` value, payload field, enum, or 34-value contract surface changed. |"
-C1201,docs/GAS_VOCABULARY.md,706,645f08876d,,"| (concept) | 2026-06-10 | **Healthy-catalyst masking limitation.** Added GASWIKI-07 §7.8 `CONCEPT_HEALTHY_CAT_MASKING` plus the §9 `CatalystStatus` caveat: `LIT_AND_WORKING` names the catalyst state, not an engine-health verdict. `Catalyst_Masking_Rich` remains a COMLab candidate named in prose, not a GASLab `ChemicalSignature` value. No enum member, threshold, payload field, or 34-value contract surface changed. |"
-C1202,docs/GAS_VOCABULARY.md,707,a4ef55605d,,"| **v2.3** | **2026-11-06** | **Cranking bucket (T-COMA-3b).** `EngineStateBucket` gains the GASLab-only `CRANKING` (§7), set by the composition for a `will_not_start` session; wiki §4.3/§4.14 define the cranking-shape rule. No `ChemicalSignature` value, payload field or 34-value contract surface changed; OBDLab's and COMLab's bucket enums are unchanged. |"
-C1203,docs/GAS_VOCABULARY.md,708,6e5515caef,,"| (doc) | 2026-06-10 | **Single-file `GAS_WIKI.md` mirror retired to ARCHIVE.** The chunked set (`wiki/00`–`11`) is now the sole canonical wiki form; references updated in §Status, §Anchored-to, §17 sources, and the §18.3 no-drift rule. No vocabulary member, threshold, or contract surface changed (no version bump). |"
+C0975,docs/GAS_VOCABULARY.md,232,a4dada7fde,,[CO₂] + [CO]/2 + [O₂] + (Hcv/4 · 3.5/(3.5 + [CO]/[CO₂]) − Ocv/2) · ([CO₂] + [CO])
+C0976,docs/GAS_VOCABULARY.md,236,861eb2cfe1,,K1  = HC_FACTOR = 0.0006   (OIML R 99: ppm n-hexane → vol % carbon)
+C0977,docs/GAS_VOCABULARY.md,238,90c0e19104,,λ_5gas = λ₄ + (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
+C0978,docs/GAS_VOCABULARY.md,242,4fde37924f,,Directive 98/69/EC with the OIML R 99 K1 factor (T-AUD-549/553). The water term 3.5/(3.5 + CO/CO₂) is written as
+C0979,docs/GAS_VOCABULARY.md,243,68da3577b6,,"3.5·CO₂/(3.5·CO₂ + CO) in code, so it is defined at CO₂ 0. The earlier 4-gas form (HC_FACTOR 0.0025, no `Hcv`) is"
+C0980,docs/GAS_VOCABULARY.md,244,d575c6ef64,NON_DOMAIN,retired.
+C0982,docs/GAS_VOCABULARY.md,250,ad4dd09228,,| `Hcv` | 1.7261 | Fuel hydrogen-to-carbon atomic ratio (Directive 98/69/EC); used in λ₄ |
+C0983,docs/GAS_VOCABULARY.md,253,24d1cc3ed1,,| `AFR_stoich` | 14.71 | Stoichiometric petrol AFR (kg air / kg fuel) |
+C0984,docs/GAS_VOCABULARY.md,255,2fbd07ee8d,,NOₓ adds a small O₂-equivalence term (~0.05 % per 1 000 ppm); on a 5-gas analyser it is included directly via the standard Brettschneider modification:
+C0985,docs/GAS_VOCABULARY.md,258,87136617f3,,λ_5gas = λ_4gas  +  (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
+C0986,docs/GAS_VOCABULARY.md,263,0ce0fee67b,NON_DOMAIN,### 6.1 Edge cases
+C0987,docs/GAS_VOCABULARY.md,267,8a15e11289,,| All gases ≈ 0 | `lambda_chem` returns the 1.0 sentinel; `classify()` flags `SAMPLE_INVALID` independently (T-AUD-16) |
+C0988,docs/GAS_VOCABULARY.md,269,a36a961d43,,"| O₂ near 20.9 %, others ≈ 0 | λ → ∞; triangle gate catches this earlier |"
+C0989,docs/GAS_VOCABULARY.md,270,ccadcaf7d8,,| 4-gas reading (NOₓ missing) | **Reject** — operating envelope requires 5-gas |
+C0990,docs/GAS_VOCABULARY.md,272,ff418b6c25,NON_DOMAIN,### 6.2 Reliability and uncertainty band (v2)
+C0991,docs/GAS_VOCABULARY.md,274,746f60417b,,"`λ_chem` is an exhaust-gas **mass balance** — a property of the *sample*, not a direct measure of in-cylinder combustion. Reliability is governed by sample-stream integrity, not the formula. Source: wiki §2.4 (GASWIKI-02); research q1, q2."
+C0992,docs/GAS_VOCABULARY.md,278,fb4bf23240,,| Headline equation accuracy (clean inputs) | ~ ± 1 % | de-facto industry standard |
+C0993,docs/GAS_VOCABULARY.md,279,28139e8df4,,| Calibrated analyser repeatability | ± 0.05 – 0.10 absolute λ | a drifted O₂ cell breaks the calc |
+C0994,docs/GAS_VOCABULARY.md,280,6cb0cf54b1,,"| Exhaust/sampling air leak swing | 0.05 – 0.15 (5–15 % false-lean) | the ""ground-truth killer""; resolve via STFT + probe-occlusion |"
+C0995,docs/GAS_VOCABULARY.md,281,71e6cc3e6d,,"| Misfire | λ stays ≈ 1.0 for an unburnt-charge misfire (survey T-AUD-532 R3: 1.0001) | read HC/O₂, not λ; an NDIR that under-reads HC biases λ lean |"
+C0996,docs/GAS_VOCABULARY.md,283,ac24332603,,"The HC weighting is the OIML R 99 K1 factor (`hc_equiv = hc * 0.0006`, ppm n-hexane → vol % carbon), adopted in T-AUD-553; the earlier `0.0025` scaling is retired."
+C0997,docs/GAS_VOCABULARY.md,287,70e8a0aacc,NON_DOMAIN,## 7. `EngineStateBucket` enum — alignment with OBD vocabulary
+C0998,docs/GAS_VOCABULARY.md,289,86dc026d73,NON_DOMAIN,GASLab consumes a bucket label from the UI. The first four values are identical to OBDLab's RPM bucket vocabulary (`OBD_VOCABULARY.md` §3.3); `CRANKING` is GASLab-only. Repeated here so GASLab is independently complete:
+C0999,docs/GAS_VOCABULARY.md,302,00641b549b,,"| `STABILIZED_IDLE` | vehicle curb idle (VINLab `idle_rpm_low`) ± 10 %, else 650 – 900 | < 30 % | Default; all of §7 atlas is calibrated here |"
+C1000,docs/GAS_VOCABULARY.md,303,6e6cba5095,,"| `REGULATORY_HIGH_IDLE` | vehicle high idle (VINLab `idle_rpm_high`) ± 10 %, else 2500 – 3000; never below 2000 | 15 – 40 % | EU two-speed test high-idle point (≥ 2000 min⁻¹; UK MOT and DE AU 2500 – 3000); CO + HC tighter limits |"
+C1001,docs/GAS_VOCABULARY.md,304,045f3d4143,,"| `STRESS_IDLE` | VINLab `stress_idle_rpm_target` ± 10 % (U.2 noise-test speed, else UNECE R51 from rated speed, else 3750) | 40 – 60 % | Clinical diagnostic; required for RPM-differential signatures (§7.18, §7.21, §7.22) |"
+C1002,docs/GAS_VOCABULARY.md,306,df9fe43650,,"| `CRANKING` | < 600 (cranking) | — | GASLab-only. The composition sets it for a `will_not_start` session, whatever the gas form says. The triangle and dilution gates do not run; the cranking-shape rule (wiki §4.14) gives `RICH_MISFIRE`, `LEAN_MISFIRE`, `INCOMPLETE_COMBUSTION` or, for CO₂ ≥ 8 %, `SAMPLE_INVALID` |"
+C1003,docs/GAS_VOCABULARY.md,308,90a85ec513,NON_DOMAIN,"A `COLD_OPEN_LOOP_INVALID` input causes GASLab to emit `chemical_state = SAMPLE_INVALID` with `sample_validity = INVALID` (""engine not warm enough for valid sample""; the payload has no reason field). `classify()` returns it before the validity gates and the bound matching (T-AUD-20). The app sends only `STABILIZED_IDLE` or `CRANKING`."
+C1004,docs/GAS_VOCABULARY.md,312,d3a4d6f023,NON_DOMAIN,## 8. `Gas_Behavior` — directional pattern language
+C1005,docs/GAS_VOCABULARY.md,326,68f577bf13,NON_DOMAIN,"**Not implemented (T-AUD-16):** neither the YAML nor the code uses these values. Design: used in YAML rule bodies (e.g., `gas_co.behavior: COLLISION` implies ""high concurrent with another high""); the engine matches against bucket thresholds defined in §10."
+C1006,docs/GAS_VOCABULARY.md,330,50029ce529,NON_DOMAIN,## 9. `CatalystStatus` — inferred cat state
+C1007,docs/GAS_VOCABULARY.md,332,2ce9b3547b,NON_DOMAIN,**Not implemented (T-AUD-16):** nothing computes `CatalystStatus`. Design: GASLab can emit a derived view of catalyst health alongside `chemical_state`. Source: wiki §9.
+C1008,docs/GAS_VOCABULARY.md,342,a4931f6f1e,NON_DOMAIN,Today this field is **internal** — it is not part of `GasLabPayload` v1. It may be added in a future contract revision.
+C1009,docs/GAS_VOCABULARY.md,344,7590317350,NON_DOMAIN,"`LIT_AND_WORKING` describes the **catalyst**, not the engine. A healthy cat can mask a rich or lean engine upstream of it; see GASWIKI-07 §7.8 `CONCEPT_HEALTHY_CAT_MASKING`. Do not add a new `CatalystStatus` member for masking — the masking cat is still lit and working."
+C1010,docs/GAS_VOCABULARY.md,348,b2c3c38ca9,NON_DOMAIN,## 10. Per-gas numeric thresholds — the rule-engine baseline
+C1011,docs/GAS_VOCABULARY.md,350,e3fd4439eb,,"Threshold tables consumed by the rule engine. The baseline values below apply to **Euro 4 petrol, 4-cyl, naturally aspirated, working three-way cat, warm at `STABILIZED_IDLE`**. Wiki §4.7 documents the scaling rules; DNA fields override per vehicle when `confidence = HIGH`."
+C1012,docs/GAS_VOCABULARY.md,352,6e5da2bd67,NON_DOMAIN,### 10.1 `gas_hc` (ppm)
+C1013,docs/GAS_VOCABULARY.md,356,8d8e8c129f,,normal_with_cat:        { max: 35 }
+C1014,docs/GAS_VOCABULARY.md,357,5dbef38503,,"normal_borderline:      { min: 35,  max: 100 }"
+C1015,docs/GAS_VOCABULARY.md,358,74d7c232f2,,normal_without_cat:     { max: 250 }
+C1016,docs/GAS_VOCABULARY.md,359,7ce72abcd2,,"minor_inefficiency:     { min: 50,  max: 250 }"
+C1017,docs/GAS_VOCABULARY.md,360,7d96ff8ecd,,"real_combustion_fault:  { min: 250, max: 800 }"
+C1018,docs/GAS_VOCABULARY.md,361,c165a4e789,,"lean_misfire_range:     { min: 200, max: 600 }"
+C1019,docs/GAS_VOCABULARY.md,362,a69570f082,,"severe_misfire:         { min: 800, max: 2000 }"
+C1020,docs/GAS_VOCABULARY.md,363,9b1038a73d,,ignition_misfire_floor: { min: 1000 }
+C1021,docs/GAS_VOCABULARY.md,364,4f3f0e92db,,mechanical_or_dead_cat: { min: 2000 }
+C1022,docs/GAS_VOCABULARY.md,367,386b17fead,NON_DOMAIN,### 10.2 `gas_co` (vol %)
+C1023,docs/GAS_VOCABULARY.md,371,0f5b3ed29b,,"normal_with_cat:        { min: 0.1, max: 0.3 }   # legal idle CO limit, cat cars first used from 1/9/2002 (T-GASA-17)"
+C1024,docs/GAS_VOCABULARY.md,372,fbea7cdb4e,,# 0.3-0.5 is not a fault band: cat cars first used 1/8/1995-31/8/2002 have a 0.5 % legal idle limit (T-GASA-17 S009).
+C1025,docs/GAS_VOCABULARY.md,373,31090bcc0a,,"cat_not_lit_band:       { min: 0.5, max: 0.9 }"
+C1026,docs/GAS_VOCABULARY.md,374,a0e98170a9,,"mild_rich:              { min: 0.5, max: 1.5 }"
+C1027,docs/GAS_VOCABULARY.md,375,9cc92c24a9,,"clear_rich:             { min: 1.5, max: 3.0 }"
+C1028,docs/GAS_VOCABULARY.md,376,10c269edd6,,very_rich:              { min: 3.0 }
+C1029,docs/GAS_VOCABULARY.md,379,77838f0747,,"The collision rule (§8.5 in wiki) uses the active DNA-scaled tier maximum, read from `reasoning_grammar.collision_rule`: `co_tier_max` `0.3` (`normal_with_cat.max`, Euro 4 + cat) when `has_catalyst` is true, else `co_tier_max_no_cat` `1.5` (`mild_rich.max`, Euro 1 no-cat). The tier is chosen by catalyst presence only (T-GASA-7, F-C2-9)."
+C1030,docs/GAS_VOCABULARY.md,381,c8f61f3c24,,### 10.3 `gas_co2` (vol %)
+C1031,docs/GAS_VOCABULARY.md,385,946395eec8,,"peak_efficiency:        { min: 14.5, max: 16.0 }"
+C1032,docs/GAS_VOCABULARY.md,386,155588bcb2,,"cat_not_lit_band:       { min: 13.5, max: 14.5 }"
+C1033,docs/GAS_VOCABULARY.md,387,4319b165a8,,no_cat_minimum:         { min: 13.0 }
+C1034,docs/GAS_VOCABULARY.md,388,37036c5b83,,"combustion_deficit:     { min: 11.0, max: 13.0 }"
+C1035,docs/GAS_VOCABULARY.md,389,326fba84f3,,severe_failure:         { max: 11.0 }
+C1036,docs/GAS_VOCABULARY.md,390,cbdad1bdf4,,total_quench:           { max: 5.0 }
+C1037,docs/GAS_VOCABULARY.md,393,f384e88121,,### 10.4 `gas_o2` (vol %)
+C1038,docs/GAS_VOCABULARY.md,397,2e5f4c5bbd,,normal_post_cat:        { max: 0.35 }
+C1039,docs/GAS_VOCABULARY.md,398,51c5352655,,"normal_pre_cat:         { min: 0.5, max: 1.5 }"
+C1040,docs/GAS_VOCABULARY.md,399,b4e2d9e629,,"cat_not_lit_band:       { min: 0.3, max: 0.7 }"
+C1041,docs/GAS_VOCABULARY.md,400,7cc41d21d3,,"mild_lean:              { min: 1.5, max: 4.0 }"
+C1042,docs/GAS_VOCABULARY.md,401,95811c03c0,,severe_lean_or_misfire: { min: 4.0 }
+C1043,docs/GAS_VOCABULARY.md,404,8c8e1f590d,NON_DOMAIN,### 10.5 `gas_nox` (ppm)
+C1044,docs/GAS_VOCABULARY.md,408,778f969322,,normal_idle:            { max: 100 }
+C1045,docs/GAS_VOCABULARY.md,409,6b44ee089d,,"elevated_idle:          { min: 100,  max: 500 }"
+C1046,docs/GAS_VOCABULARY.md,410,4f0c74b089,,"high_idle:              { min: 500,  max: 1500 }"
+C1047,docs/GAS_VOCABULARY.md,411,367890e7d7,,"high_load_normal:       { min: 500,  max: 1500 }"
+C1048,docs/GAS_VOCABULARY.md,412,7e7c3c6c77,,high_combustion_temp:   { min: 1500 }
+C1049,docs/GAS_VOCABULARY.md,413,454af823c8,,misfire_suppression:    { max: 50 }
+C1050,docs/GAS_VOCABULARY.md,416,2bebc821f7,NON_DOMAIN,### 10.6 `volumetric_sum` (vol %)
+C1051,docs/GAS_VOCABULARY.md,420,502d089e99,,sample_invalid_low:     { max: 14.0 }
+C1052,docs/GAS_VOCABULARY.md,421,6298095e2e,,"borderline_low:         { min: 14.0, max: 15.0 }"
+C1053,docs/GAS_VOCABULARY.md,422,bd7a51f22b,,"normal:                 { min: 15.0, max: 16.0 }"
+C1054,docs/GAS_VOCABULARY.md,423,40c19c7aac,,"external_o2_suspect:    { min: 16.0, max: 18.0 }"
+C1055,docs/GAS_VOCABULARY.md,424,a94f23a6f3,,sample_invalid_high:    { min: 18.0 }
+C1056,docs/GAS_VOCABULARY.md,427,1b98b27644,NON_DOMAIN,### 10.7 `lambda_chem` (dimensionless)
+C1057,docs/GAS_VOCABULARY.md,431,39bb72fb7d,,heavily_rich:                { max: 0.92 }
+C1058,docs/GAS_VOCABULARY.md,432,2fd7e742d6,,"borderline_rich:             { min: 0.92,  max: 0.97 }"
+C1059,docs/GAS_VOCABULARY.md,433,53f457b5a8,,"stoichiometric:              { min: 0.97,  max: 1.03 }"
+C1060,docs/GAS_VOCABULARY.md,434,6c22354fcf,,"catalyst_light_off:          { min: 0.98,  max: 1.02 }"
+C1061,docs/GAS_VOCABULARY.md,435,f8d3afb08a,,"catalyst_peak_efficiency:    { min: 0.995, max: 1.005 }"
+C1062,docs/GAS_VOCABULARY.md,436,f955372db0,,"borderline_lean:             { min: 1.03,  max: 1.07 }"
+C1063,docs/GAS_VOCABULARY.md,437,f9ad33cc75,,heavily_lean:                { min: 1.07 }
+C1064,docs/GAS_VOCABULARY.md,440,2cbc1aa3cf,NON_DOMAIN,### 10.8 `fuel_trim` (%) — RPM-differential discriminator only
+C1065,docs/GAS_VOCABULARY.md,442,8948b987d1,,"Fuel trim is a **perception/DNA-context** signal, not a 5-gas analyser channel."
+C1066,docs/GAS_VOCABULARY.md,443,8b0989d865,NON_DOMAIN,These bands exist solely to give the §7.23.1 RPM-differential discriminator a
+C1067,docs/GAS_VOCABULARY.md,444,9ffdf5ed27,,vocabulary home for its trim column; they are read at the **2500 RPM / high-idle**
+C1068,docs/GAS_VOCABULARY.md,445,945fa702b0,NON_DOMAIN,"state, not the §10 `STABILIZED_IDLE` baseline. Values inherited from the wiki"
+C1069,docs/GAS_VOCABULARY.md,450,8a9a1d8a95,,"stable_band:        { min: -8.0, max: 8.0 }   # wiki §7.21 (worn valve seals) + §7.16 (generalised wear): trims stay within normal closed-loop band"
+C1070,docs/GAS_VOCABULARY.md,451,3f50050cba,,negative_load_cut:  { max: -12.0 }            # wiki §7.22 (worn piston rings): ECU cuts fuel hard under load as oil-as-fuel enters via PCV
+C1071,docs/GAS_VOCABULARY.md,454,f0a2444f7a,NON_DOMAIN,> HC change-direction bands for the same discriminator reuse §10.1: a sharp drop
+C1072,docs/GAS_VOCABULARY.md,455,7c2c56ab79,,> to `normal_with_cat` (≤ 35 ppm) at 2500 RPM ⇒ worn valve seals; a rise into
+C1073,docs/GAS_VOCABULARY.md,456,6f317be1ce,,"> `real_combustion_fault` (band floor 250 ppm; the code tests > 300 ppm at 2500 RPM, `resolution.py`, T-AUD-16) that persists ⇒ worn piston rings. No new"
+C1074,docs/GAS_VOCABULARY.md,459,2fbd645629,NON_DOMAIN,### 10.9 `chemical_efficiency` and `oxygen_usage` (derived combustion-integrity metrics)
+C1075,docs/GAS_VOCABULARY.md,461,3637550b86,,"**Not implemented (T-AUD-16):** no code computes it. `chemical_efficiency` is a **derived** dimensionless metric, computed from existing analyser channels (`gas_co2` + `gas_co`). It is not a new analyser channel and is not part of `GasLabPayload` v1. Source: GASWIKI-02 §2.10; `EP-GAS-03`; formula-wiki F-GAS-04."
+C1076,docs/GAS_VOCABULARY.md,465,72ef6c1988,,"formula: ""gas_co2 / (gas_co2 + gas_co)"""
+C1077,docs/GAS_VOCABULARY.md,466,ea416fd340,,"inputs: [gas_co2, gas_co]"
+C1078,docs/GAS_VOCABULARY.md,469,953168a1ee,,healthy:             { min: 0.95 }
+C1079,docs/GAS_VOCABULARY.md,470,6658fc4d8b,,combustion_deficit:  { max: 0.95 }
+C1080,docs/GAS_VOCABULARY.md,473,f18c2cfc94,NON_DOMAIN,`oxygen_usage` is the qualitative O₂-vs-CO discriminator behind the misfire-vs-rich split. It reuses the §10.2 CO and §10.4 O₂ bands; no new numeric threshold is introduced. Source: GASWIKI-02 §2.10; formula-wiki F-GAS-05.
+C1081,docs/GAS_VOCABULARY.md,477,f1c21bf244,,"inputs: [gas_o2, gas_co, gas_hc]"
+C1082,docs/GAS_VOCABULARY.md,480,497199a50d,,"misfire: ""high O2 + high HC/CO"""
+C1083,docs/GAS_VOCABULARY.md,481,14e8dfc78f,,"pure_rich: ""high CO + near-zero O2"""
+C1084,docs/GAS_VOCABULARY.md,482,6f729e9779,,"thresholds: ""reuse gas_co §10.2 and gas_o2 §10.4; no new numeric ratio"""
+C1085,docs/GAS_VOCABULARY.md,487,98333304e9,NON_DOMAIN,## 11. DNA-derived per-vehicle bound overrides
+C1086,docs/GAS_VOCABULARY.md,489,b0c4884e55,,"When the OEM lookup populated CoC empirical targets, the per-vehicle λ window (`target_lambda_v112`) and idle CO ceiling (`co_low_idle`) override the defaults in §10 only when `GasLabDnaView.confidence = HIGH` (`rule_engine._coc_adjust_normal_bounds`; T-GASA-6); `co_high_idle` replaces no default (T-GASA-57). Source: wiki §4.7 + §10."
+C1087,docs/GAS_VOCABULARY.md,493,f9a3f8456f,,| `target_lambda_v112` | `peak_efficiency` λ centre | Center the ± 0.005 window on this value |
+C1088,docs/GAS_VOCABULARY.md,495,023c881c2a,,"| `co_high_idle` | — | Per-vehicle 2-speed-idle legal limit: a healthy ceiling, never the CAM_MAP rich-CO floor (T-GASA-57) |"
+C1089,docs/GAS_VOCABULARY.md,499,ea58da3655,NON_DOMAIN,"|  | **Not implemented (T-AUD-16):** | `co_type_approval`, `hc_type_approval`, `nox_type_approval`, `fuel_type` and `altitude_band` are not fields of `GasLabDnaView` |"
+C1090,docs/GAS_VOCABULARY.md,501,2ba3ad4f64,,"| `fuel_type` *(v2, context-only)* | nothing — does **not** move any bound | E5/E10/winter-blend annotation; lower idle HC/CO with ethanol. May *widen* `NORMAL_OPERATION` bounds slightly but **must not** relax the triangle gate. Source: wiki §2.9; research q9 |"
+C1091,docs/GAS_VOCABULARY.md,502,aade80d2e2,,"| `altitude_band` *(v2, context-only)* | nothing | λ math is altitude-invariant (mass balance). Annotates the diagnosis only. Source: wiki §2.9; research q9 |"
+C1092,docs/GAS_VOCABULARY.md,504,8c3d7829b2,NON_DOMAIN,"When the DNA field is `None`, the default from §10 is used. **Not implemented (T-AUD-16):** no GASLab module logs which value (per-vehicle vs default) was applied."
+C1093,docs/GAS_VOCABULARY.md,506,4187db5185,,"**v2 gate-integrity rule:** neither `fuel_type` nor `altitude_band` may relax `volumetric_sum.sample_invalid_low` (14.0) or any validity gate. Ethanol/altitude shifts are absorbed by re-validation (OBD trims, probe-occlusion test), never by widening a sample-integrity boundary."
+C1094,docs/GAS_VOCABULARY.md,510,9e2c85ced6,NON_DOMAIN,## 12. The `GasLabPayload` contract — what COMLab sees
+C1095,docs/GAS_VOCABULARY.md,512,10fd272ec6,NON_DOMAIN,Single source of truth: `SEMANTIC_CONTRACT.md` §4.4. Reproduced here so GASLab can validate its own output without importing COMLab:
+C1096,docs/GAS_VOCABULARY.md,516,087e290915,NON_DOMAIN,"""chemical_state"":  ""RICH_MIXTURE"",   // §3 ChemicalSignature"
+C1097,docs/GAS_VOCABULARY.md,517,a0b3bc008c,,"""gas_co"":          4.5,               // vol %"
+C1098,docs/GAS_VOCABULARY.md,518,f479b8c3e4,,"""gas_hc"":          650,               // ppm"
+C1099,docs/GAS_VOCABULARY.md,519,1d0203ed9a,,"""gas_co2"":         9.5,               // vol %   (added v1.1, 2026-05-19)"
+C1100,docs/GAS_VOCABULARY.md,520,811551869e,,"""gas_o2"":          0.1,               // vol %"
+C1101,docs/GAS_VOCABULARY.md,521,fc77c445ff,,"""gas_nox"":         15,                // ppm     (added v1.1, 2026-05-19)"
+C1102,docs/GAS_VOCABULARY.md,522,49b3a2dc37,,"""lambda_chem"":     0.82,              // dimensionless"
+C1103,docs/GAS_VOCABULARY.md,523,4181a94b76,NON_DOMAIN,"""sample_validity"": ""VALID"",           // §5 SampleValidity"
+C1104,docs/GAS_VOCABULARY.md,524,63d76c39bd,,"""lambda_measured"": null,              // optional directly-measured analyser λ (added 2026-06; T-FX-7)"
+C1105,docs/GAS_VOCABULARY.md,525,0e3ba179a5,,"""high_idle_hc"":     170,               // ppm, optional (added for high-idle delta, MW-008/009)"
+C1106,docs/GAS_VOCABULARY.md,526,9fab546bd0,,"""high_idle_co"":     0.1,               // vol %, optional"
+C1107,docs/GAS_VOCABULARY.md,527,759154c4b9,,"""high_idle_co2"":    15.0,              // vol %, optional"
+C1108,docs/GAS_VOCABULARY.md,528,c22a047c17,,"""high_idle_o2"":     0.2,               // vol %, optional"
+C1109,docs/GAS_VOCABULARY.md,529,05ad8d290f,,"""high_idle_nox"":    45,                // ppm, optional"
+C1110,docs/GAS_VOCABULARY.md,530,33fc5b9410,,"""high_idle_lambda"": 0.99               // dimensionless, optional"
+C1111,docs/GAS_VOCABULARY.md,534,ef876c577f,NON_DOMAIN,### 12.1 Pydantic schema (proposed for `gaslab/schemas.py`)
+C1112,docs/GAS_VOCABULARY.md,543,26b3e5e039,,"gas_co:          float = Field(..., ge=0.0, le=15.0)"
+C1113,docs/GAS_VOCABULARY.md,544,1004b723fe,,"gas_hc:          int   = Field(..., ge=0,  le=20_000)"
+C1114,docs/GAS_VOCABULARY.md,545,e5d3833d87,,"gas_co2:         float = Field(..., ge=0.0, le=22.0)"
+C1115,docs/GAS_VOCABULARY.md,546,c98a7da820,,"gas_o2:          float = Field(..., ge=0.0, le=22.0)"
+C1116,docs/GAS_VOCABULARY.md,547,0c743793b6,,"gas_nox:         int   = Field(..., ge=0,  le=5_000)"
+C1117,docs/GAS_VOCABULARY.md,548,fabca277bf,,"lambda_chem:     float = Field(..., ge=0.5, le=2.5)"
+C1118,docs/GAS_VOCABULARY.md,550,b4d5bf2b35,,"lambda_measured: float | None = Field(default=None, ge=0.5, le=2.0)  # optional directly-measured analyser λ"
+C1119,docs/GAS_VOCABULARY.md,551,6dd1a34448,,"high_idle_hc:     Optional[int]   = Field(default=None, ge=0, le=20_000)"
+C1120,docs/GAS_VOCABULARY.md,552,3d953f61d4,,"high_idle_co:     Optional[float] = Field(default=None, ge=0.0, le=15.0)"
+C1121,docs/GAS_VOCABULARY.md,553,d511cd4c9f,,"high_idle_co2:    Optional[float] = Field(default=None, ge=0.0, le=22.0)"
+C1122,docs/GAS_VOCABULARY.md,554,ade0ccf2cf,,"high_idle_o2:     Optional[float] = Field(default=None, ge=0.0, le=22.0)"
+C1123,docs/GAS_VOCABULARY.md,555,9293aba595,,"high_idle_nox:    Optional[int]   = Field(default=None, ge=0, le=5_000)"
+C1124,docs/GAS_VOCABULARY.md,556,34e96654a3,,"high_idle_lambda: Optional[float] = Field(default=None, ge=0.5, le=2.5)"
+C1125,docs/GAS_VOCABULARY.md,559,a9549a031f,,"> **`lambda_measured` (added 2026-06).** Optional directly-measured analyser λ, passed through from `GasLabContext.lambda_measured`. **Named consumer:** COMLab perception-contradiction detector — the no-OBD fallback path (T-FX-7). When OBD is present COMLab uses `lambda_chem` vs `normalized_obd_lambda`; without OBD it falls back to `lambda_measured`. The field is now live in `gaslab/contracts.py`; the v1 model in this section has been brought in line."
+C1126,docs/GAS_VOCABULARY.md,561,f0967806ad,,Range bounds match the analyser measurement envelope from §2. The Pydantic validator at COMLab will reject payloads outside these bounds — which means GASLab must never emit one. (See §13 invariant 4.)
+C1127,docs/GAS_VOCABULARY.md,563,db729ec83f,,"**Cross-lab follow-up required.** This widening is a contract change. `COMLab/comlab/schemas/ingestion.py::GasLabPayload` (the Pydantic model COMLab declares) and `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` §4.4 must be updated to add `gas_co2` and `gas_nox` with matching ranges before GASLab is wired to COMLab. Tracked here, not done here, because those files are owned by COMLab."
+C1128,docs/GAS_VOCABULARY.md,565,2f252c1803,NON_DOMAIN,### 12.2 Fields **not** in the payload (intentional)
+C1129,docs/GAS_VOCABULARY.md,568,01631ed120,NON_DOMAIN,"- `inferred_misfiring_cylinder_count` — **Not implemented (T-AUD-16):** not emitted. Design: a warning string when `chemical_state = IGNITION_MISFIRE`, not a structured field."
+C1130,docs/GAS_VOCABULARY.md,569,c0dec3474b,NON_DOMAIN,- `catalyst_light_off_status` — see §9 above; internal only in v1.
+C1131,docs/GAS_VOCABULARY.md,573,3014d37cb1,NON_DOMAIN,## 13. Invariants the GASLab code must enforce
+C1132,docs/GAS_VOCABULARY.md,575,a5ccf9c4e1,,1. **Five inputs always.** No 4-gas fallback path. Missing NOₓ → reject upstream.
+C1133,docs/GAS_VOCABULARY.md,576,4a9366d521,,"2. **Triangle first.** No `chemical_state` other than `SAMPLE_INVALID` may be emitted unless `sample_validity` is `VALID`, `BORDERLINE`, or `EXTERNAL_O2_SUSPECT`."
+C1134,docs/GAS_VOCABULARY.md,577,88db679fa9,NON_DOMAIN,3. **Single chemical state.** GASLab returns exactly one `chemical_state`; ambiguity is collapsed by rule priority (the rule engine has named overrides — see wiki §8.4–§8.6).
+C1135,docs/GAS_VOCABULARY.md,578,1a4ba10531,NON_DOMAIN,"4. **Output never exceeds Pydantic bounds.** The values in `GasLabPayload` are pre-validated against §12.1 ranges before emission. If the rule engine would produce out-of-bound values, that is a code bug."
+C1136,docs/GAS_VOCABULARY.md,579,9e1956efd9,NON_DOMAIN,5. **DNA gates are honoured.** A `ChemicalSignature` value with a DNA gate in §3.1 cannot be emitted unless the gate evaluates to `true` against the current `GasLabDnaView`.
+C1137,docs/GAS_VOCABULARY.md,580,c342e92da6,NON_DOMAIN,"6. **No COMLab imports.** GASLab declares its own enums (this file is the spec). COMLab independently mirrors them in `comlab/schemas/vocabulary.py`. Two independent declarations of the same StrEnum are intentional — JSON values are the cross-lab contract, not Python classes."
+C1138,docs/GAS_VOCABULARY.md,581,df46a16f09,NON_DOMAIN,"7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read by the ranking ceiling clamp (`ranking.py`) and by the CoC bound gate (`rule_engine._coc_adjust_normal_bounds`, §11: overrides apply only at `HIGH`); the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied."
+C1139,docs/GAS_VOCABULARY.md,585,162a7eb078,NON_DOMAIN,## 14. Rule engine priority levels (informative)
+C1140,docs/GAS_VOCABULARY.md,587,d5f59d7fac,NON_DOMAIN,Source: `gas_lab_dataset.yaml` v2.3 (edges section). Higher priority wins.
+C1141,docs/GAS_VOCABULARY.md,591,49708fa9ea,,"| 95 | Validity gate | `rule_sample_invalid` (triangle outside [14, 18]) |"
+C1142,docs/GAS_VOCABULARY.md,592,2bcadba85a,,| 92 | External-O₂ warning | `rule_external_oxygen_warning` (16 < triangle ≤ 18) |
+C1143,docs/GAS_VOCABULARY.md,593,579bc26754,,| 85 | Named override — misfire mask | `rule_ignition_misfire` |
+C1144,docs/GAS_VOCABULARY.md,594,9df8b46191,,"| 82 | Named override — cam timing (lean/persistent: retarded-MAF, advanced) | `rule_wrong_valve_timing` (routes to `CAM_TIMING_*`; rule id retained pending cross-lab rename) |"
+C1145,docs/GAS_VOCABULARY.md,595,30b4bd3aa4,,"| 80 | Collision rules | `rule_rich_misfire_collision`, `rule_collision_downstream_ingress` |"
+C1146,docs/GAS_VOCABULARY.md,596,b073883dfe,,"| 70 | Mixture rules | `rule_rich_mixture`, `rule_lean_mixture` |"
+C1147,docs/GAS_VOCABULARY.md,597,4fac3d96bc,,"| 60 | Sub-class rules | `rule_lean_misfire`, sensor bias |"
+C1148,docs/GAS_VOCABULARY.md,598,f482695e19,,"| 50 | RPM-differential signatures | valve seals, piston rings, GDI carbon |"
+C1149,docs/GAS_VOCABULARY.md,599,b62e8c83cb,,"| 40 | Mechanical and other | cam-timing fallback (incl. retarded-MAP rich case), worn engine, flat cam |"
+C1150,docs/GAS_VOCABULARY.md,600,65d1e1b84a,,"| 30 | Catalyst classes | not-lighting-off, overwhelmed |"
+C1151,docs/GAS_VOCABULARY.md,601,e643cc3233,,"| 20 | Equipment-gated | EGR stuck closed/open, VVT, EVAP |"
+C1152,docs/GAS_VOCABULARY.md,602,1a9c6df945,,| 10 | Default | `NORMAL_OPERATION` |
+C1153,docs/GAS_VOCABULARY.md,608,32425714b8,NON_DOMAIN,## 15. Internal vs. emitted vocabulary — summary table
+C1154,docs/GAS_VOCABULARY.md,612,b5704bd112,,"| `gas_hc`, `gas_co`, `gas_co2`, `gas_o2`, `gas_nox` | yes | yes (all five, as of v1.1) | §2 |"
+C1155,docs/GAS_VOCABULARY.md,613,8826ec0832,NON_DOMAIN,| `lambda_chem` | yes | yes | §6 |
+C1156,docs/GAS_VOCABULARY.md,614,1104e55bbf,NON_DOMAIN,"| `volumetric_sum` | yes | no (derivable) | §2, §10.6 |"
+C1157,docs/GAS_VOCABULARY.md,615,9247876b2d,NON_DOMAIN,| `chemical_efficiency` | yes | no (derivable) | §10.9 |
+C1158,docs/GAS_VOCABULARY.md,616,097ec213d5,NON_DOMAIN,| `oxygen_usage` | yes | no (derivable) | §10.9 |
+C1159,docs/GAS_VOCABULARY.md,617,9bb89e607d,NON_DOMAIN,| `ChemicalSignature` | yes | yes (`chemical_state`) | §3 |
+C1160,docs/GAS_VOCABULARY.md,618,eaa81e8c66,NON_DOMAIN,| `LambdaBand` | yes | no | §4 |
+C1161,docs/GAS_VOCABULARY.md,619,5e9de6d425,NON_DOMAIN,| `SampleValidity` | yes | yes | §5 |
+C1162,docs/GAS_VOCABULARY.md,620,6957b5495c,NON_DOMAIN,| `EngineStateBucket` | yes (input) | no | §7 |
+C1163,docs/GAS_VOCABULARY.md,621,b0089051f1,NON_DOMAIN,| `GasBehavior` | yes (rule grammar) | no | §8 |
+C1164,docs/GAS_VOCABULARY.md,622,53faf9eb52,NON_DOMAIN,| `CatalystStatus` | yes | no in v1 | §9 |
+C1165,docs/GAS_VOCABULARY.md,623,349a66d71b,NON_DOMAIN,| `inferred_misfiring_cylinder_count` | yes | as warning string | §6 wiki |
+C1166,docs/GAS_VOCABULARY.md,627,febdc2cbf9,NON_DOMAIN,## 16. Cross-lab vocabulary alignment
+C1167,docs/GAS_VOCABULARY.md,629,db5a37f70b,NON_DOMAIN,Three terms are reserved by `SEMANTIC_CONTRACT.md` §2. GASLab uses these as opaque tokens — it does not coin its own variants.
+C1168,docs/GAS_VOCABULARY.md,643,850170b3ad,NON_DOMAIN,## 17. Sources
+C1169,docs/GAS_VOCABULARY.md,650,abd069e87e,,"| `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 | `ChemicalSignature` enum (canonical; GASLab side now 35-value — §17 mirror update pending, see §3) |"
+C1170,docs/GAS_VOCABULARY.md,651,c75ed64b95,NON_DOMAIN,| `COMLab/docs/wiki/OBD_VOCABULARY.md` §3 | `EngineStateBucket` alignment |
+C1171,docs/GAS_VOCABULARY.md,652,182132cc39,,"| `labs/gaslab/wiki/` (chunks `00`–`11`) | All numeric thresholds, behaviour bands, fault patterns (canonical chunked wiki; single-file `GAS_WIKI.md` retired 2026-06-10) |"
+C1172,docs/GAS_VOCABULARY.md,653,721fa680f2,NON_DOMAIN,| `GASLab/data/gas_lab_dataset.yaml` v2.3 | Existing executable spec — used as numeric reference |
+C1173,docs/GAS_VOCABULARY.md,654,f0ae12f3c3,NON_DOMAIN,| `GASLab/data/gas_lab_wiki.md` v1.2 | Prior wiki — synthesised into the new wiki |
+C1174,docs/GAS_VOCABULARY.md,656,c4c9b00964,,| `GASLab/data/gasrules1.md` | Crypton tables; AFR / λ relationship |
+C1175,docs/GAS_VOCABULARY.md,661,0f38bb2274,NON_DOMAIN,## 18. Change protocol
+C1176,docs/GAS_VOCABULARY.md,663,db325b8ac5,NON_DOMAIN,Vocabulary changes follow the same protocol as `SEMANTIC_CONTRACT.md` §10:
+C1177,docs/GAS_VOCABULARY.md,665,7b9f66b4c0,NON_DOMAIN,"1. **Backwards-compatible additions** (new enum values, new threshold tiers, new optional DNA fields) bump the wiki minor version (e.g. `v1.0` → `v1.1`)."
+C1178,docs/GAS_VOCABULARY.md,666,64d558b243,NON_DOMAIN,"2. **Breaking changes** (enum value renames, threshold semantics changes, contract field renames) bump the major version (e.g. `v1.x` → `v2.0`) and require coordinated COMLab schema update."
+C1179,docs/GAS_VOCABULARY.md,667,5667308087,,"3. **All changes** must be reflected in both the GAS wiki **chunks** (`wiki/00`–`11`) and `GAS_VOCABULARY.md` in the same commit. Drift between them is a defect. (The single-file `GAS_WIKI.md` mirror was retired to ARCHIVE on 2026-06-10, so there is no longer a third copy to keep in sync.)"
+C1180,docs/GAS_VOCABULARY.md,671,b12c827618,NON_DOMAIN,## 19. λ-divergence magnitude reference (v2)
+C1181,docs/GAS_VOCABULARY.md,673,52f480f44c,,"Quantified expected divergence between chemistry λ (ground truth) and ECU-perceived λ, per fault. Feeds the truth-vs-perception detector (wiki §4.11–4.12, GASWIKI-04). Source: research q6. These are **informative priors**, not thresholds — the gate threshold stays Δλ > 0.08."
+C1182,docs/GAS_VOCABULARY.md,677,9c01b18a56,,| Ignition misfire (ECU chases O₂ spike) | up to ≈ 0.24 | actual λ 0.76–0.85 (rich) |
+C1183,docs/GAS_VOCABULARY.md,678,2450a3eeab,,"| O₂-sensor poisoning / signal bias | 0.15 – 0.23 | actual λ 0.77–0.85, CO 5–8 % |"
+C1184,docs/GAS_VOCABULARY.md,679,58cb73c373,,| Upstream exhaust air leak | 0.05 – 0.10 | actual λ ≈ 0.95 vs reported 1.00 |
+C1185,docs/GAS_VOCABULARY.md,680,f1b8455525,,| Wideband calibration-resistor damage (late-era) | 0.12 – 0.18 | erratic over/under-report |
+C1186,docs/GAS_VOCABULARY.md,683,fd8be315d2,NON_DOMAIN,## 20. Oil-burn sub-modes & proposed enum additions (v2)
+C1187,docs/GAS_VOCABULARY.md,685,46d96561d6,,"`[v2: q4]` Five field-documented oil-ingestion modes (wiki §6A.1, GASWIKI-06A). Per the v2 enum decision they emit existing values now; candidate new values are recorded for a future coordinated contract revision and are **not emittable today**."
+C1188,docs/GAS_VOCABULARY.md,687,9d965ba6a8,NON_DOMAIN,| Field case | v2 emit (existing value) | Live registry rule ID | Candidate v2.x value | Gate if added |
+C1189,docs/GAS_VOCABULARY.md,689,5cf19f790f,,| Worn piston rings | `WORN_PISTON_RINGS` | `MW-001` | — (exists) | none |
+C1190,docs/GAS_VOCABULARY.md,690,90b46f2cdb,,| Degraded valve-stem seals | `WORN_VALVE_SEALS` | `MW-002` | — (exists) | none |
+C1191,docs/GAS_VOCABULARY.md,691,788d3b416d,,| Stuck-open PCV | `POA_SIGNATURE` (clogged-PCV sub-mode) | `MW-008` | `PCV_STUCK_OPEN` | none |
+C1192,docs/GAS_VOCABULARY.md,692,0388c236d6,,| Head-gasket oil-to-cylinder breach | `COOLANT_LEAK_INTERNAL` (oil breach) | `MW-003` | `HEAD_GASKET_OIL_BREACH` | none |
+C1193,docs/GAS_VOCABULARY.md,693,449d9cf94c,,| Worn turbo turbine seals | `POA_SIGNATURE` (turbo-seal sub-mode) | `MW-009` | `TURBO_SEAL_OIL_LEAK` | `induction_type = forced` |
+C1194,docs/GAS_VOCABULARY.md,697,60ba2be42d,,"Verdicts for PCV and turbocharger seals are determined on the live path by the registry rules `MW-008` and `MW-009` via the integration shim, utilizing the resolved `high_idle_hc`, `high_idle_co`, and `high_idle_lambda` targets."
+C1195,docs/GAS_VOCABULARY.md,699,867cca6a24,NON_DOMAIN,## 21. Change log
+C1196,docs/GAS_VOCABULARY.md,703,536f7b6b69,NON_DOMAIN,| v1.0 | 2026-05-19 | Initial new-build vocabulary |
+C1197,docs/GAS_VOCABULARY.md,704,f4fd5c13ed,,| v1.1 | 2026-05-23 | `gas_co2`/`gas_nox` added to payload; `fuel_trim` discriminator §10.8 |
+C1198,docs/GAS_VOCABULARY.md,705,a829bf9e92,,| **v2.0** | **2026-06-03** | **Scope narrowed to 1990–2010 (Euro 1–5).** Added: Brettschneider reliability/uncertainty band (§6.2); `fuel_type`/`altitude_band` context-only DNA fields (§11) with gate-integrity rule; λ-divergence magnitude reference (§19); oil-burn sub-modes + proposed enum additions (§20). The 32-value `ChemicalSignature` contract is **unchanged** (frozen); new oil-burn cases map to existing values. |
+C1199,docs/GAS_VOCABULARY.md,706,ff6cd12105,,"| **v2.1** | **2026-06-03** | **Timing-taxonomy revision (source: `q1&7/Advanced Engineering Analysis of Petrol Engine Timings (1990–2010)`).** Retired `WRONG_VALVE_TIMING`; added system-specific cam-timing values `CAM_TIMING_RETARDED_MAP`, `CAM_TIMING_RETARDED_MAF`, `CAM_TIMING_ADVANCED` (§3). Contract surface 32 → **34**. Consumer: COMLab `chemical_state` routing / fault-atlas (06B). This is a **breaking enum change** (§18.2) requiring a coordinated update of `OBD_VOCABULARY.md §17`, `SEMANTIC_CONTRACT.md`, the COMLab schema, and `resolution.py` rule bindings — those land in a later cross-lab session. |"
+C1200,docs/GAS_VOCABULARY.md,707,145beffd89,,"| **v2.2** | **2026-06-10** | **Combustion-integrity derived metrics.** Added `chemical_efficiency = CO₂/(CO₂+CO)` and qualitative `oxygen_usage` O₂-vs-CO discriminator (§10.9), with internal-vs-emitted rows (§15). No `ChemicalSignature` value, payload field, enum, or 34-value contract surface changed. |"
+C1201,docs/GAS_VOCABULARY.md,708,645f08876d,,"| (concept) | 2026-06-10 | **Healthy-catalyst masking limitation.** Added GASWIKI-07 §7.8 `CONCEPT_HEALTHY_CAT_MASKING` plus the §9 `CatalystStatus` caveat: `LIT_AND_WORKING` names the catalyst state, not an engine-health verdict. `Catalyst_Masking_Rich` remains a COMLab candidate named in prose, not a GASLab `ChemicalSignature` value. No enum member, threshold, payload field, or 34-value contract surface changed. |"
+C1202,docs/GAS_VOCABULARY.md,709,a4ef55605d,,"| **v2.3** | **2026-11-06** | **Cranking bucket (T-COMA-3b).** `EngineStateBucket` gains the GASLab-only `CRANKING` (§7), set by the composition for a `will_not_start` session; wiki §4.3/§4.14 define the cranking-shape rule. No `ChemicalSignature` value, payload field or 34-value contract surface changed; OBDLab's and COMLab's bucket enums are unchanged. |"
+C1203,docs/GAS_VOCABULARY.md,710,6e5515caef,,"| (doc) | 2026-06-10 | **Single-file `GAS_WIKI.md` mirror retired to ARCHIVE.** The chunked set (`wiki/00`–`11`) is now the sole canonical wiki form; references updated in §Status, §Anchored-to, §17 sources, and the §18.3 no-drift rule. No vocabulary member, threshold, or contract surface changed (no version bump). |"
 C1204,gaslab/data/gas_lab_ontology.yaml,4,c2389c9c4b,,# The 32 fault entries map 1:1 to ChemicalSignature values (GAS_VOCABULARY §3).
 C1205,gaslab/data/gas_lab_ontology.yaml,5,cd5b1c3c33,NON_DOMAIN,# Per-gas thresholds derive from GAS_VOCABULARY §10.1–§10.5.
 C1206,gaslab/data/gas_lab_ontology.yaml,7,d982c46b10,,# Format version 1.0.  Do not edit without a matching wiki change.

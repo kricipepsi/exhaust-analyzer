@@ -79,7 +79,7 @@ gaslab/
 |------|-------|--------|
 | `Hcv` | `1.85` | `GAS_VOCABULARY §6` — H:C ratio, petrol |
 | `AFR_STOICH` | `14.71` | `GAS_VOCABULARY §6` — stoich AFR, petrol |
-| `HC_FACTOR` | `0.0025` | `GAS_VOCABULARY §6` — ppm → vol% conversion |
+| `HC_FACTOR` | `0.0006` | `GAS_VOCABULARY §6` — OIML R 99 K1, ppm n-hexane → vol% carbon |
 
 ### Enums (`StrEnum`)
 
@@ -140,13 +140,14 @@ Range bounds enforced in `__post_init__` (`GAS_VOCABULARY §2`); out-of-range ra
 hc_equiv   = reading.hc × HC_FACTOR          (GAS_VOCABULARY §6)
 carbon_sum = co2 + co + hc_equiv
 if carbon_sum == 0: return 1.0               (safe sentinel; classify() flags SAMPLE_INVALID)
-lambda_4gas = (co2 + co/2 + o2) / carbon_sum
+water = (Hcv/4 × 3.5·co2/(3.5·co2 + co) − Ocv/2) × (co2 + co)   (0 when co2 + co = 0)
+lambda_4gas = (co2 + co/2 + o2 + water) / ((1 + Hcv/4 − Ocv/2) × carbon_sum)   (Directive 98/69/EC)
 vol_sum = co + co2 + o2
 nox_corr = (nox / 1e6) × 0.5 / (vol_sum/100)  if vol_sum > 0 else 0.0
 return lambda_4gas + nox_corr
 ```
 
-`hcv` is accepted but unused (HC weighting captured by `HC_FACTOR`); reserved for non-standard fuels.
+`hcv` overrides the fuel H/C ratio `Hcv` (1.7261) in the full Brettschneider equation; `None` uses the default.
 
 ---
 
