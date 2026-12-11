@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-532` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | brettschneider full equation survey 532 |
+| `T-AUD-549` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | brettschneider full equation impl 549 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-532` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The survey file `repo/apps/wired/audit_tasks/surveys/T-AUD-532_brettschneider_full_equation.md` says, for each gaslab test that fails and each v7 corpus case that moves when `lambda_chem` becomes the
-  `repo\apps\wired\audit_tasks/T-AUD-532_brettschneider_full_equation_survey_532(3).md`
+**`T-AUD-549` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `gaslab.brettschneider.lambda_chem` computes the Brettschneider equation of R1 (Directive 98/69/EC, K1 6 × 10⁻⁴ per ppm n-hexane), the 19 gaslab tests that R1 breaks pass by the survey's resolutions (
+  `repo\apps\wired\audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-532
+- **3/5** — 1: T-AUD-549
