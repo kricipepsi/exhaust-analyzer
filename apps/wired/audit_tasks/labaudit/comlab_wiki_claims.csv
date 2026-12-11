@@ -448,7 +448,7 @@ CW0450,C0662,wiki/11_two_point_delta.md,98,triangle sum CO+CO2+O2,14 … 18,% vo
 CW0451,C0662,wiki/11_two_point_delta.md,98,dilution gate CO+CO2,≤ 6,% vol,diluted sample,DIAGNOSTIC_THRESHOLD,W0287,
 CW0452,C0663,wiki/11_two_point_delta.md,103,two-point delta primary-axis confidence,0.92,-,delta-relations/01,INTERNAL_PARAMETER,,
 CW0453,C0664,wiki/11_two_point_delta.md,104,architecture-unknown confidence cap,0.70,-,delta-relations/06,INTERNAL_PARAMETER,,
-CW0454,C0665,wiki/11_two_point_delta.md,109,OBD trim quantization step,0.39,%/bit,SAE J1979,ANALYSER_SPEC,,
+CW0454,C0665,wiki/11_two_point_delta.md,109,OBD trim quantization step,0.78,%/bit,SAE J1979-DA,ANALYSER_SPEC,,
 CW0455,C0666,wiki/11_two_point_delta.md,113,total fuel trim noise floor,±3,%,two-point delta,ANALYSER_SPEC,,
 CW0456,C0667,wiki/11_two_point_delta.md,114,HC noise floor,±15,ppm,two-point delta,ANALYSER_SPEC,,
 CW0457,C0668,wiki/11_two_point_delta.md,115,CO noise floor,±0.05,% vol,two-point delta,ANALYSER_SPEC,,

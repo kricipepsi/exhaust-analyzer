@@ -659,8 +659,8 @@ C0661,wiki/11_two_point_delta.md,94,ba1dde3914,,**inverts** ΔTrim sign (`≈ �
 C0662,wiki/11_two_point_delta.md,98,936099bc8b,,Valid sample `vsum 14 … 18 %`; dilution fail if `CO+CO₂ ≤ 6 %`. *Prov* delta-relations/08.
 C0663,wiki/11_two_point_delta.md,103,5ea8e80c0b,,Two-point delta primary-axis confidence `0.92` (*prov* delta-relations/01); architecture-unknown
 C0664,wiki/11_two_point_delta.md,104,bb97a5ce4a,,cap `0.70` (*prov* delta-relations/06).
-C0665,wiki/11_two_point_delta.md,109,06fe43306d,,its source citation; `Two-Point` §noise floor; OBD trim quantization 0.39 %/bit):
-C0666,wiki/11_two_point_delta.md,113,d90048d496,,| total fuel trim | **±3 %** | Two-Point §noise floor / OBD 0.39 %/bit |
+C0665,wiki/11_two_point_delta.md,109,e6ed959464,,"its source citation; `Two-Point` §noise floor; OBD trim step 0.78 %/bit = 100/128, SAE J1979-DA PIDs 06-09):"
+C0666,wiki/11_two_point_delta.md,113,9bab0a228b,,| total fuel trim | **±3 %** | Two-Point §noise floor / OBD 0.78 %/bit (J1979-DA) |
 C0667,wiki/11_two_point_delta.md,114,d57d8fc41c,,| HC | **±15 ppm** | Two-Point §noise floor |
 C0668,wiki/11_two_point_delta.md,115,ee02240504,,| CO | **±0.05 %** | Two-Point §noise floor |
 C0669,wiki/11_two_point_delta.md,116,c00311716d,,| O₂ | **±0.20 %** | Two-Point §noise floor |
