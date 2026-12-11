@@ -496,9 +496,7 @@ K2092,labs/comlab/comlab/config/proposals/entries.yaml,485,b5a6a42aa9,,"co: ""-0
 K2093,labs/comlab/comlab/config/proposals/entries.yaml,486,71b698ca55,,"nox: ""-50%"""
 K2094,labs/comlab/comlab/config/proposals/entries.yaml,491,7c05b72ca2,,"hc: ""+49%"""
 K2097,labs/comlab/comlab/config/proposals/entries.yaml,494,12f970e0c9,,"fuel_or_lambda: ""+15% to +30% fuel consumption"""
-K2098,labs/comlab/comlab/config/proposals/entries.yaml,497,5819dfa2ee,,"hc: ""+1284.6% (FTP)"""
-K2099,labs/comlab/comlab/config/proposals/entries.yaml,498,a3c653542b,,"co: ""+3175% (FTP); 8.49% tailpipe"""
-K2100,labs/comlab/comlab/config/proposals/entries.yaml,499,c9a439f17e,,"nox: ""+201.2% (FTP)"""
+K2099,labs/comlab/comlab/config/proposals/entries.yaml,498,bdf7e2ac91,,"co: ""8.49% tailpipe (one vehicle, open CTS)"""
 K2101,labs/comlab/comlab/config/proposals/entries.yaml,500,18433fa8a0,,"fuel_or_lambda: ""lambda = 0.77 (extremely rich)"""
 K2102,labs/comlab/comlab/config/proposals/entries.yaml,502,57eb392c0e,,footprints_baseline:   # DNAresearch.md — 6 controlled-condition families
 K2103,labs/comlab/comlab/config/proposals/entries.yaml,504,c9b45033e3,,"hc: ""+31%"""

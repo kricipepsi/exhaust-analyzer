@@ -57,3 +57,6 @@ CK1499,T-AUD-510,"entries.yaml footprints_extended MAF CO +782 % (L0665 LPG taxi
 CK1500,T-AUD-510,"entries.yaml footprints_extended MAF NOx -86 % (L0665 LPG taxi value, CONTRADICTED T-AUD-442) replaced by the ruled direction, no number; verdict kept as history"
 CK1517,T-AUD-510,"entries.yaml footprints_extended injector CO -5 % (L0665 LPG taxi value, CONTRADICTED T-AUD-442) replaced by the ruled direction, no number; verdict kept as history"
 CK1518,T-AUD-510,"entries.yaml footprints_extended injector NOx +352 % (L0665 LPG taxi value, CONTRADICTED T-AUD-442) replaced by the ruled direction, no number; verdict kept as history"
+CK1520,T-AUD-517,"entries.yaml footprints_extended CTS HC +1284.6 % (FTP) removed: no source (OPEN); replaced by the direction (rich); verdict kept as history"
+CK1521,T-AUD-517,"entries.yaml footprints_extended CTS CO +3175 % (FTP) removed: no source (OPEN); the line keeps CK1522 8.49 % tailpipe"
+CK1523,T-AUD-517,"entries.yaml footprints_extended CTS NOx +201.2 % (FTP) removed: CONTRADICTED T-AUD-442 (rich lowers NOx, EPA AP-42 3.3); replaced by the direction (falls); verdict kept as history"

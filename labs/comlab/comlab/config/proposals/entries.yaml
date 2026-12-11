@@ -494,9 +494,9 @@
       fuel_or_lambda: "+15% to +30% fuel consumption"
       status: "lpg_derived_unverified"
     - fault_family: "Coolant-temperature-sensor (CTS) bias cold"
-      hc: "+1284.6% (FTP)"
-      co: "+3175% (FTP); 8.49% tailpipe"
-      nox: "+201.2% (FTP)"
+      hc: "rises (rich)"
+      co: "8.49% tailpipe (one vehicle, open CTS)"
+      nox: "falls (rich)"
       fuel_or_lambda: "lambda = 0.77 (extremely rich)"
       status: "measured"
   footprints_baseline:   # DNAresearch.md — 6 controlled-condition families
