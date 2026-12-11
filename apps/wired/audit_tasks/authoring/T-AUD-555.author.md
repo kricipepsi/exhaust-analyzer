@@ -38,3 +38,5 @@ Not run: Plan REQUIRED (the cold read runs only on a `Plan: NONE` row).
 
 ### Correction history ###
 (none)
+
+- 2026-12-12 plan correction 1 (`corrections/T-AUD-555_plan_correction_1.md`): option A; leak decision C2 replaces Decision 2 after Codex REDESIGN; Files to touch + validity_gates.py and two collision test files (B40).
