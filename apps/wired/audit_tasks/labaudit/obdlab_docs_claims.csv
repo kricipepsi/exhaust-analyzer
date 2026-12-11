@@ -823,7 +823,7 @@ OD0821,C0884,docs/OBD_VOCABULARY.md,543,curb idle RPM,~800,rpm,curb idle,TYPICAL
 OD0822,C0884,docs/OBD_VOCABULARY.md,543,healthy MAF curb idle reading,~1,g/s per L,"curb idle, per litre displacement",TYPICAL_RANGE,TW0238,
 OD0823,C0885,docs/OBD_VOCABULARY.md,544,stress-idle reading speed,~3750,rpm,"stress idle, no load",TYPICAL_RANGE,OW0004,RESOLVED doc edit: VIN stress idle typically 3750 (was ~4000)
 OD0824,C0885,docs/OBD_VOCABULARY.md,544,healthy MAF stress idle reading,3 – 5,g/s per L,"stress idle, no load",TYPICAL_RANGE,TW0239,
-OD0825,C0885,docs/OBD_VOCABULARY.md,544,MAF stress-to-idle ratio,~4×,×,stress idle vs curb idle,RULE_OF_THUMB,TW0240,
+OD0825,C0885,docs/OBD_VOCABULARY.md,544,MAF stress-to-idle ratio,~4×,×,stress idle vs curb idle,RULE_OF_THUMB,,
 OD0826,C0886,docs/OBD_VOCABULARY.md,545,healthy MAF WOT reading,up to 8 – 10,g/s per L,WOT acceleration,TYPICAL_RANGE,,
 OD0827,C0887,docs/OBD_VOCABULARY.md,547,MAF skew test speed,4000,rpm,"stress idle, contaminated MAF",RULE_OF_THUMB,,"RULED NOT_SAME: MAF skew high-airflow test speed, not the stress-idle reading point (T-AUD-229)"
 OD0828,C0889,docs/OBD_VOCABULARY.md,553,ignition advance curb idle range,5 – 15,° BTDC,curb idle,TYPICAL_RANGE,TW0291,

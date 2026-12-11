@@ -278,8 +278,8 @@ C0276,wiki/05_fuel_air_metering.md,50,59a253faae,,- DTC pattern: P0171; P0087 (f
 C0277,wiki/05_fuel_air_metering.md,52,0bf70ae970,,- Freeze frame: elevated RPM and CLV when P0171 confirms.
 C0278,wiki/05_fuel_air_metering.md,53,22e6dbb81f,,- Mode `$06`: misfire counters often show random distribution across all
 C0279,wiki/05_fuel_air_metering.md,58,cff40917f9,NON_DOMAIN,## 5.3 MAF sensor skew — contaminated hot-wire
-C0280,wiki/05_fuel_air_metering.md,65,941935c9a2,,"baseline: healthy sensor reads ≈ 1 g/s per litre of displacement at curb idle,"
-C0281,wiki/05_fuel_air_metering.md,66,2b375d1c15,,scaling to 3–5 g/s/L at stress idle (≈ 4× idle).
+C0280,wiki/05_fuel_air_metering.md,65,5bf684a58c,,"baseline: OEM warm-idle windows span 0.36–3.11 g/s per litre of displacement (T-AUD-394),"
+C0281,wiki/05_fuel_air_metering.md,66,b746af10bf,,scaling to 3–5 g/s/L at stress idle.
 C0282,wiki/05_fuel_air_metering.md,68,d98fd2d273,,"- DTC pattern: P0101 (MAF range/performance), P0102/P0103 (circuit low/high)."
 C0283,wiki/05_fuel_air_metering.md,74,02e5a0a571,NON_DOMAIN,## 5.4 Extended metering DTC inventory (v2)
 C0284,wiki/05_fuel_air_metering.md,76,5d3035966c,,"Reference inventory from `DtcDoc.md` (""25 additional DTCs""). Each entry is the"
@@ -552,7 +552,7 @@ C0550,wiki/10_nonstart_diagnostics.md,75,68225cc0a3,,"On restart, expect `CRITIC
 C0551,wiki/10_nonstart_diagnostics.md,80,f9a046a05c,NON_DOMAIN,## 10.4 Extended PID profiles — curb idle vs. stress idle
 C0552,wiki/10_nonstart_diagnostics.md,86,d8685291b3,,"| PID | Curb idle (~800 RPM) | Stress idle (3500–4500 RPM, VIN-dependent) | Discriminator |"
 C0553,wiki/10_nonstart_diagnostics.md,89,8abb91c87c,,| `calculated_load_pct` | 5 – 25% | 40 – 60% (no road load) | CLV validates stress test |
-C0554,wiki/10_nonstart_diagnostics.md,90,0a274f66fc,,| MAF g/s | ≈ 1 g/s per L displacement | ≈ 3 – 5 g/s/L (≈ 4× idle) | Sensor linearity |
+C0554,wiki/10_nonstart_diagnostics.md,90,edda4150ea,,"| MAF g/s | 0.36 – 3.11 g/s per L displacement (OEM warm idle, T-AUD-394) | ≈ 3 – 5 g/s/L | Sensor linearity |"
 C0555,wiki/10_nonstart_diagnostics.md,91,d042256b11,,| MAP kPa | ≈ 30 – 40 (high vacuum) | rising toward ≈ 80 | Restricted exhaust if MAP stays low |
 C0556,wiki/10_nonstart_diagnostics.md,92,7de8be21c5,,| `ignition_advance_deg` | 5 – 15° BTDC | 25 – 40° BTDC | Knock retard if advance lags |
 C0557,wiki/10_nonstart_diagnostics.md,99,bcf12f5657,,| `calculated_engine_load_pct` | `$04` | Normalized to 100% at WOT regardless of altitude/boost | Load context in freeze frame |
