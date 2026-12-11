@@ -243,7 +243,7 @@ W0242,C0248,wiki/03_five_gases_reference.md,141,NOx ideal idle,< 100,ppm,"cheat 
 W0243,C0249,wiki/03_five_gases_reference.md,142,lambda ideal idle,0.995 – 1.005,-,"cheat sheet, ideal idle",TYPICAL_RANGE,,
 W0244,C0249,wiki/03_five_gases_reference.md,142,lambda rich pattern,< 1.000,-,"cheat sheet, rich",DIAGNOSTIC_THRESHOLD,,
 W0245,C0249,wiki/03_five_gases_reference.md,142,lambda lean pattern,> 1.000,-,"cheat sheet, lean",DIAGNOSTIC_THRESHOLD,,
-W0246,C0249,wiki/03_five_gases_reference.md,142,lambda misfire pattern (false-lean),> 1.000,-,"cheat sheet, misfire",DIAGNOSTIC_THRESHOLD,,contradicts wiki 02: λ is misfire-immune and stays ≈ 1.000 under misfire (W0094)
+W0246,C0249,wiki/03_five_gases_reference.md,142,lambda with a misfire (misfire-immune),1.000 ± 5 %,-,"cheat sheet, misfire",DIAGNOSTIC_THRESHOLD,,contradicts wiki 02: λ is misfire-immune and stays ≈ 1.000 under misfire (W0094)
 W0247,C0251,wiki/03_five_gases_reference.md,148,CO cell cross-sensitivity test gas H2,100,ppm,electrochemical CO cell,ANALYSER_SPEC,,
 W0248,C0251,wiki/03_five_gases_reference.md,148,CO cell response to H2,< 50,%,100 ppm H2,ANALYSER_SPEC,,
 W0249,C0252,wiki/03_five_gases_reference.md,149,CO cell cross-sensitivity test gas H2S,5,ppm,electrochemical CO cell,ANALYSER_SPEC,,

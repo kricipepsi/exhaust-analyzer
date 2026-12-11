@@ -247,7 +247,7 @@ C0245,wiki/03_five_gases_reference.md,138,db7fce2a74,,| Carbon monoxide | CO | 0
 C0246,wiki/03_five_gases_reference.md,139,74f32f2d9f,,| Carbon dioxide | CO₂ | 14.5 – 16.0 % | Low (< 12 %) | Low (< 12 %) | Very low (< 10 %) |
 C0247,wiki/03_five_gases_reference.md,140,d2a0ae124c,,| Oxygen | O₂ | 0 – 0.35 % | Low (< 0.2 %) | High (> 1.0 %) | High (> 4.0 %) |
 C0248,wiki/03_five_gases_reference.md,141,8485c1754d,,| Nitric oxide | NOₓ | < 100 ppm | Very low | Very high | Low |
-C0249,wiki/03_five_gases_reference.md,142,cf0074503d,,| Lambda | λ | 0.995 – 1.005 | < 1.000 | > 1.000 | > 1.000 (false-lean) |
+C0249,wiki/03_five_gases_reference.md,142,155edb10a1,,"| Lambda | λ | 0.995 – 1.005 | < 1.000 | > 1.000 | ≈ 1.000 (misfire-immune, within ± 5 %; read HC, not λ) |"
 C0250,wiki/03_five_gases_reference.md,144,62b691db64,NON_DOMAIN,## 3.7 Sensor cross-sensitivity reference {#CONCEPT_CROSS_SENSITIVITY}
 C0251,wiki/03_five_gases_reference.md,148,8395728ed9,,| CO | H₂ | 100 ppm | < 50 % | False high |
 C0252,wiki/03_five_gases_reference.md,149,0b9ab379ba,,| CO | H₂S | 5 ppm | < 0.1 % | Minimal (filtered) |
