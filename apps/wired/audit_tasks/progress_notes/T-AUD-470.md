@@ -76,3 +76,4 @@ Step 1: P1 is printed and the exit is 0 (the 5 verdict counts sum to 25). The ea
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action to verification | 2026-12-10T23:57:54Z | 2026-12-11T00:05:30Z | 7.6 (456 s, computed with `date -d`) | ABSENT |
+| first action to finish line | 2026-12-10T23:57:54Z | 2026-12-11T00:06:23Z | 8.5 (509 s, computed with `date -d`) | ABSENT |

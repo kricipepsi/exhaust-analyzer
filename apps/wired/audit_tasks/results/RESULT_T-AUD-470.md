@@ -63,3 +63,20 @@ on the shared branch during this session.
 - PARTLY verdicts rest on one qualitative chart. A reviewer may prefer OPEN for some of them.
 - W1544 may deserve CONTRADICTED or OPEN after review.
 - The Bash heredoc tooling failed on one long script. I split the edit; the content is unchanged and step 1 verifies it.
+
+## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-446
+$ git -C repo log --oneline 34b9086f..HEAD   # base = HEAD when I staged; shared branch
+4dff8287 audit(T-AUD-470): rule D26 slice (10 PARTLY, 6 DESIGN_PARAMETER, 9 OPEN, 5 questions)
+fa8bd243 ledger(T-AUD-468): accept; answer row T-AUD-500
+43f07728 audit(T-AUD-468): apply D24 ruling to RULINGS.csv; FACTS rebuilt
+```
+My commit is 4dff8287 plus the follow-up commit that adds this section. fa8bd243 and 43f07728 are Cowork's T-AUD-468
+commits on the same shared branch. HEAD at First action was 65d2d2a.
+
+## Time
+| phase | start | end | minutes | context at end |
+|---|---|---|---|---|
+| first action to finish line | 2026-12-10T23:57:54Z | 2026-12-11T00:06:23Z | 8.5 (509 s, computed with `date -d`) | ABSENT |
