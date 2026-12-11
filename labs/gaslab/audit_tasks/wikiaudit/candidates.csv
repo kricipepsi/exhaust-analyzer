@@ -1457,7 +1457,7 @@ C1455,gaslab/data/gas_lab_ontology.yaml,406,b9746b9bf6,NON_DOMAIN,route_when_mat
 C1456,gaslab/data/gas_lab_ontology.yaml,407,062aa2220c,NON_DOMAIN,routes_to: WORN_PISTON_RINGS                      # vocab: GAS_VOCABULARY §3
 C1457,gaslab/data/gas_lab_ontology.yaml,408,fbd7da032a,,route_appears_in_states: [REGULATORY_HIGH_IDLE]   # vocab: GAS_VOCABULARY §7 — 2500 RPM / high-idle bucket
 C1458,gaslab/data/gas_lab_ontology.yaml,410,8cf909c7bd,,"hc: { min: 250, max: 20000 }                    # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 250 ppm; vocab: GAS_VOCABULARY §2 analyser max"
-C1459,gaslab/data/gas_lab_ontology.yaml,411,8bdf86cdfb,,"co: { min: 0.8, max: 15.0 }                     # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 0.8 %; vocab: GAS_VOCABULARY §2 analyser max"
+C1459,gaslab/data/gas_lab_ontology.yaml,411,30cc185d67,,"co: { min: 0.8, max: 1.5 }                      # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 0.8 %; vocab: GAS_VOCABULARY §10.2 mild_rich.max (W1620, T-AUD-557)"
 C1460,gaslab/data/gas_lab_ontology.yaml,412,de3ff6b43f,,"lambda: { min: 0.97, max: 1.03 }                # wiki: GAS_WIKI §7.23.1 — λ ~ 1.0"
 C1461,gaslab/data/gas_lab_ontology.yaml,414,4be7e75c08,NON_DOMAIN,# --- §7.23 ---------------------------------------------------------------
 C1462,gaslab/data/gas_lab_ontology.yaml,416,4b273680d5,NON_DOMAIN,"citation: ""GAS_WIKI §7.23"""

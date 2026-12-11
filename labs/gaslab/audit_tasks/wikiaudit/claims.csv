@@ -1611,7 +1611,7 @@ W1616,C1452,gaslab/data/gas_lab_ontology.yaml,400,lambda,0.97 – 1.03,-,"WORN_P
 W1617,C1454,gaslab/data/gas_lab_ontology.yaml,405,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W1618,C1457,gaslab/data/gas_lab_ontology.yaml,408,regulatory high idle nominal,2500,rpm,two-speed idle test,LEGAL_LIMIT,W0119,
 W1619,C1458,gaslab/data/gas_lab_ontology.yaml,410,HC,250 – 20000,ppm,"WORN_PISTON_RINGS, 2500 rpm",DIAGNOSTIC_THRESHOLD,,the wiki rings row gives HC > 300 ppm at 2500 rpm (W0592)
-W1620,C1459,gaslab/data/gas_lab_ontology.yaml,411,CO,0.8 – 15.0,% vol,"WORN_PISTON_RINGS, 2500 rpm",DIAGNOSTIC_THRESHOLD,,the wiki rings row gives CO 0.5–1.0 % (W0593) and > 0.5 % (W0645) at 2500 rpm
+W1620,C1459,gaslab/data/gas_lab_ontology.yaml,411,CO,0.8 – 1.5,% vol,"WORN_PISTON_RINGS, 2500 rpm",DIAGNOSTIC_THRESHOLD,,the wiki rings row gives CO 0.5–1.0 % (W0593) and > 0.5 % (W0645) at 2500 rpm
 W1621,C1460,gaslab/data/gas_lab_ontology.yaml,412,lambda,0.97 – 1.03,-,"WORN_PISTON_RINGS, 2500 rpm",DIAGNOSTIC_THRESHOLD,,the wiki rings row gives λ < 0.99 at 2500 rpm (W0596)
 W1622,C1464,gaslab/data/gas_lab_ontology.yaml,420,HC,500 – 20000,ppm,"POA severe oil burning, any rpm",DIAGNOSTIC_THRESHOLD,W0600,
 W1623,C1465,gaslab/data/gas_lab_ontology.yaml,421,CO band (unconstrained),0.0 – 15.0,% vol,"POA_SIGNATURE, idle baseline",INTERNAL_PARAMETER,,
