@@ -508,7 +508,7 @@ C0506,wiki/09_gas_reverse_lookup.md,101,e88ceea960,,| `perception_contradiction`
 C0507,wiki/09_gas_reverse_lookup.md,103,4ba803e9cd,,The 0.905 / 1.095 boundaries are the lambda equivalents of ±10% deviation. Inside
 C0508,wiki/09_gas_reverse_lookup.md,107,e7a57582b5,NON_DOMAIN,### 9.6.2 Four gap mechanisms
 C0509,wiki/09_gas_reverse_lookup.md,111,282474ed00,,| Exhaust air leak | Atmospheric O₂ enters pre-cat; sensor reads lean; ECU adds fuel; trims positive — but exhaust is actually rich | P0171 with rich exhaust |
-C0510,wiki/09_gas_reverse_lookup.md,112,0e417ef828,,"| O₂ contamination (silicone, phosphorus) | Sensor biased low; always reads lean; ECU adds fuel; exhaust richens | P0171 with worsening rich chemistry |"
+C0510,wiki/09_gas_reverse_lookup.md,112,192fed84ab,,"| O₂ contamination (silicone, phosphorus) | Exhaust side (ingested silicone, the main path): sensor biased high; reads rich; ECU leans; trims negative; NOₓ rises. Air-reference side (external RTV or silicone sprays): sensor biased low; always reads lean; ECU adds fuel; exhaust richens | P0172 or high-voltage codes (exhaust side); P0171 with worsening rich chemistry (air-reference side) |"
 C0511,wiki/09_gas_reverse_lookup.md,113,cf2b25c63b,,| MAF under-reporting | ECU enriches less than needed; trims positive but lean exhaust | P0171 with anomalous MAF |
 C0512,wiki/09_gas_reverse_lookup.md,114,6ef6ff8d7a,,| Misfire O₂ misinterpretation | Unburned O₂ from misfire reaches sensor; reads lean; trims+; combustion failure not lean | P0171 + P030x; HC very high |
 C0513,wiki/09_gas_reverse_lookup.md,116,a118d604da,,"**""False lean"" worked illustration** (`DtcDoc2.md` EXP-N004): a pre-O₂ exhaust"
