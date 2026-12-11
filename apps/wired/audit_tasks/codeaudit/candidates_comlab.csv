@@ -369,7 +369,6 @@ K1963,labs/comlab/comlab/config/proposals/entries.yaml,129,30bf6db621,,"iso_sae_
 K1964,labs/comlab/comlab/config/proposals/entries.yaml,131,0c9a52780a,NON_DOMAIN,"owning_ledger: ""planning/oil_consumption T-OIL-2"""
 K1965,labs/comlab/comlab/config/proposals/entries.yaml,132,0d4f8149c2,,"source: ""labs/gaslab/wiki/11_sources_appendices.md#113-proposed-v2x-enum-additions-not-yet-in-the-contract"""
 K1966,labs/comlab/comlab/config/proposals/entries.yaml,136,48cad084f3,NON_DOMAIN,"comlab_future: ""planning/oil_consumption T-OIL-4 -> comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter"""
-K1967,labs/comlab/comlab/config/proposals/entries.yaml,141,f520b12a24,,"gas_signature: ""Heavy rich at closed-throttle idle (CO ~1.9 %, lambda ~0.925, HC ~610) clearing at 2500 RPM."""
 K1968,labs/comlab/comlab/config/proposals/entries.yaml,142,7edb359bcd,NON_DOMAIN,"comlab_action: ""Future T-OIL-4 routes the POA sub-mode plus oil_consumption.oil_loss_no_visible_smoke to Engine Mechanical (PCV/Crankcase)."""
 K1969,labs/comlab/comlab/config/proposals/entries.yaml,148,a14bebaab9,NON_DOMAIN,"comlab_action: ""Future T-OIL-4 routes the POA turbo sub-mode plus forced-induction/perception gating to Engine Mechanical (Turbo Oil Seal)."""
 K1970,labs/comlab/comlab/config/proposals/entries.yaml,152,d1cc9829c6,NON_DOMAIN,"gas_signature: ""False-lean O2 with suppressed NOx, elevated CO/HC, and oil/coolant emulsion evidence."""

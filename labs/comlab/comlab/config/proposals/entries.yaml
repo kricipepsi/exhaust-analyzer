@@ -138,7 +138,7 @@
     - proposed_value: "PCV_STUCK_OPEN"
       current_runtime_mapping: "POA_SIGNATURE"
       emittable_today: false
-      gas_signature: "Heavy rich at closed-throttle idle (CO ~1.9 %, lambda ~0.925, HC ~610) clearing at 2500 RPM."
+      gas_signature: "Unmetered air leak at idle: lean, positive fuel trims, lean DTC; a rich idle reading needs fuel-diluted crankcase oil (one field case)."
       comlab_action: "Future T-OIL-4 routes the POA sub-mode plus oil_consumption.oil_loss_no_visible_smoke to Engine Mechanical (PCV/Crankcase)."
     - proposed_value: "TURBO_SEAL_OIL_LEAK"
       supersedes_pack_wording: "TURBO_SEAL_OIL_BURN"

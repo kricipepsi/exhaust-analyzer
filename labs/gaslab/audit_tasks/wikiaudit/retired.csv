@@ -60,3 +60,7 @@ CK1518,T-AUD-510,"entries.yaml footprints_extended injector NOx +352 % (L0665 LP
 CK1520,T-AUD-517,"entries.yaml footprints_extended CTS HC +1284.6 % (FTP) removed: no source (OPEN); replaced by the direction (rich); verdict kept as history"
 CK1521,T-AUD-517,"entries.yaml footprints_extended CTS CO +3175 % (FTP) removed: no source (OPEN); the line keeps CK1522 8.49 % tailpipe"
 CK1523,T-AUD-517,"entries.yaml footprints_extended CTS NOx +201.2 % (FTP) removed: CONTRADICTED T-AUD-442 (rich lowers NOx, EPA AP-42 3.3); replaced by the direction (falls); verdict kept as history"
+CK1411,T-AUD-515,"entries.yaml COMLab-OIL-SIGNATURES PCV_STUCK_OPEN gas_signature CO ~1.9 % removed: CONTRADICTED T-AUD-434 (stuck-open PCV is a lean air leak, P0171); verdict kept as history"
+CK1412,T-AUD-515,"entries.yaml COMLab-OIL-SIGNATURES PCV_STUCK_OPEN gas_signature lambda ~0.925 removed: CONTRADICTED T-AUD-434 (lean, lambda > 1)"
+CK1413,T-AUD-515,"entries.yaml COMLab-OIL-SIGNATURES PCV_STUCK_OPEN gas_signature HC ~610 removed: CONTRADICTED T-AUD-434 (no source gives HC 610)"
+CK1414,T-AUD-515,"entries.yaml COMLab-OIL-SIGNATURES PCV_STUCK_OPEN gas_signature clearing at 2500 rpm removed with the rich signature it qualified (no ruling)"
