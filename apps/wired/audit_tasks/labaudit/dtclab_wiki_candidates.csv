@@ -119,7 +119,7 @@ C0117,wiki/01_dtc_state_lifecycle.md,152,30780ba813,,| Severe (catalyst-damaging
 C0118,wiki/01_dtc_state_lifecycle.md,153,fb14d219fa,,| Emissions misfire | B | two-trip | Continuous; misfire rate > ~2% over 1000 revs |
 C0119,wiki/01_dtc_state_lifecycle.md,154,88cfccaaa1,,| Fuel-system | variable | one- or two-trip | Continuous once closed-loop (ECT ≥ 75 °C); depends on trim deviation severity |
 C0120,wiki/01_dtc_state_lifecycle.md,155,0bb9bbec53,,"| Catalyst | B | two-trip | Non-continuous; stable closed loop, 30–60 mph, stabilised cat temp |"
-C0121,wiki/01_dtc_state_lifecycle.md,156,3e1d7d8c6b,,"| EVAP (leak check) | B | two-trip | Non-continuous; cold start, > 8 h soak, fuel level 15–85% |"
+C0121,wiki/01_dtc_state_lifecycle.md,156,42825d317f,,"| EVAP (leak check) | B | two-trip | Non-continuous; cold start after about a 6 h soak (Ford 2008; 4–6 h in Ford 2017–2023), fuel level 15–85% |"
 C0122,wiki/01_dtc_state_lifecycle.md,165,a7d823e8a2,,"stay pending/no-code, so they are **under-represented by an estimated ~1.5–2.0×**"
 C0123,wiki/01_dtc_state_lifecycle.md,166,1a6848b113,,(catalyst/EVAP ≈ 50% under-counted in code-only data vs true physical occurrence).
 C0124,wiki/01_dtc_state_lifecycle.md,171,f39ef148b4,NON_DOMAIN,This is the corpus-realism correction behind the §12.1 prevalence figures and the

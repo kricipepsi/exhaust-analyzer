@@ -153,7 +153,7 @@ with the §1.2 cycle pins.
 | Emissions misfire | B | two-trip | Continuous; misfire rate > ~2% over 1000 revs |
 | Fuel-system | variable | one- or two-trip | Continuous once closed-loop (ECT ≥ 75 °C); depends on trim deviation severity |
 | Catalyst | B | two-trip | Non-continuous; stable closed loop, 30–60 mph, stabilised cat temp |
-| EVAP (leak check) | B | two-trip | Non-continuous; cold start, > 8 h soak, fuel level 15–85% |
+| EVAP (leak check) | B | two-trip | Non-continuous; cold start after about a 6 h soak (Ford 2008; 4–6 h in Ford 2017–2023), fuel level 15–85% |
 | EGR | B | two-trip | Non-continuous; DFCO or steady-state cruise |
 | CCM (circuit checks) | A/B | variable | Continuous electrical at key-on; rationality may need speed/temp |
 

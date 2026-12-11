@@ -46,7 +46,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 - **chemical_state:** `CAM_TIMING_RETARDED_MAF` · **dna_gate:** none · **match_class:** SPECIFIC
 - **gas_vector (idle):** HC **300–900 ppm** | CO 0.10–0.50 % | CO₂ 9.0–11.5 % | O₂ **2.0–4.5 %** | NOₓ 0–15 | λ **1.08–1.18 (lean)**
 - **gas_vector (2500 RPM):** HC 150–400 | CO 0.10–0.30 % | CO₂ 11.5–13.5 % | O₂ 1.0–2.5 % | NOₓ 150–500 | λ 1.03–1.09
-- **discriminator:** reversion + late exhaust events leave unburned O₂; a MAF ECU reads lean → positive trims (+22 % to +42 %). **Separation from a vacuum leak:** a vacuum leak's lean / positive trims **normalise** at 2500 RPM (metered air dominates); this cam fault **persists or worsens** across the whole RPM band because the mechanical phasing error persists (→ TEST_RPM_SEPARATION_MATRIX).
+- **discriminator:** reversion + late exhaust events leave unburned O₂; on a MAF engine the retarded bank reads negative trims (about −15 % at idle, −10 % at 2500 RPM) while an unaffected bank reads about +16 to +20 % (VSP case, cam jumped two teeth). **Separation from a vacuum leak:** a vacuum leak's lean / positive trims **normalise** at 2500 RPM (metered air dominates); this cam fault **persists or worsens** across the whole RPM band because the mechanical phasing error persists (→ TEST_RPM_SEPARATION_MATRIX).
 
 ### FAULT_CAM_TIMING_ADVANCED — advanced cam, both load systems {#FAULT_CAM_TIMING_ADVANCED}
 - **chemical_state:** `CAM_TIMING_ADVANCED` · **dna_gate:** none · **match_class:** SPECIFIC
@@ -85,7 +85,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 - **chemical_state:** `EVAP_CANISTER_SATURATED` · **dna_gate:** none · **match_class:** SPECIFIC
 - **gas_vector:** HC moderate | CO **moderate–high** | CO₂ low | O₂ low
 - **discriminator:** saturated canister delivers continuous unmetered vapour; ECU pushes negative trims but cannot fully compensate. Manifests at mid-load (post tip-in), not idle. DTCs P0441–P0458 may or may not be set.
-- **purge-valve-stuck-open dual-idle signature** `[v2.2: casesextra]`: at idle the purge solenoid is commanded closed, so gas reads clean; on rev-up the ECU raises purge duty and a stuck-open valve dumps canister vapour uncontrolled. Result is **rich specifically on rev-up**: λ **1.00 → 0.92 (Δλ ≈ −0.08)**, HC **40 → 250 ppm**, CO **0.12 → 2.0 %** from idle to 2500 RPM; DTC context P0441 + P0172. The **idle-clean→2500-rich delta is the differentiator** from → FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (rich *at idle*, **improves** on rev as vacuum drops) and from a steady fuelling-rich (flat across RPM). **Consumer:** dual-idle delta routing (→ TEST_RPM_SEPARATION_MATRIX, GASWIKI-08). Source: `casesextra` Case 1.
+- **purge-valve-stuck-open dual-idle signature** `[v2.2: casesextra]`: a stuck-open valve flows canister vapour whenever manifold vacuum is high, so the engine is **rich at idle** (negative STFT) and **normalises under load** (VSP; Maryland MDE). The earlier idle-clean, rich-on-rev-up numbers (HC 40 → 250 ppm, CO 0.12 → 2.0 %) were CONTRADICTED (T-AUD-546); DTC context P0441 + P0172. The **idle-clean→2500-rich delta is the differentiator** from → FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (rich *at idle*, **improves** on rev as vacuum drops) and from a steady fuelling-rich (flat across RPM). **Consumer:** dual-idle delta routing (→ TEST_RPM_SEPARATION_MATRIX, GASWIKI-08). Source: `casesextra` Case 1.
 
 ### FAULT_EGR_DILUTION_MISFIRE — EGR over-dilution causing partial misfire {#FAULT_EGR_DILUTION_MISFIRE}
 - **chemical_state:** `EGR_DILUTION_MISFIRE` · **dna_gate:** `requires_dtc: true` (ontology-level gate, not a `dna_gate`; `resolution.py` does not consume `requires_dtc` in v1) · **match_class:** SPECIFIC
@@ -140,7 +140,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 | `WORN_PISTON_RINGS` | HC + CO high at 2500, trims ≤ −12 % | RPM-differential | any |
 | `POA_SIGNATURE` | composite oil-burning syndrome (incl. PCV, turbo-seal sub-modes) | secondary signatures | any |
 | `CAM_TIMING_RETARDED_MAP` | retarded cam, rich: CO 3.5–7 %, O₂ ≈ 0, λ 0.75–0.88 | partial normalise at 2500; trims −27…−45 % | any |
-| `CAM_TIMING_RETARDED_MAF` | retarded cam, lean: O₂ 2–4.5 %, HC 300–900, λ 1.08–1.18 | persists across RPM; trims +22…+42 % | any |
+| `CAM_TIMING_RETARDED_MAF` | retarded cam, lean: O₂ 2–4.5 %, HC 300–900, λ 1.08–1.18 | persists across RPM; retarded-bank trims negative (about −10 to −15 %) | any |
 | `CAM_TIMING_ADVANCED` | advanced cam, mild-lean idle (λ 1.03–1.08), NOₓ rises at 2500 | both load systems; rough-idle internal EGR | any |
 | `EGR_STUCK_CLOSED` | NOₓ > 1000 under load | DTC confirms | egr_equipped |
 | `EGR_STUCK_OPEN` | rough idle, HC up at idle, normalises with load | DTC confirms | egr_equipped |
@@ -157,7 +157,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 **FAULT_CAM_TIMING_RETARDED_MAP** INDICATES **CAM_TIMING_RETARDED_MAP** — rich branch (Speed-Density): CO 3.5–7.0 %, O₂ ≈ 0, λ 0.75–0.88, partial normalise at 2500 RPM
 **FAULT_CAM_TIMING_RETARDED_MAP** DISAMBIGUATED_BY **RPM-normalisation** — distinct from FAULT_RICH_MIXTURE (no RPM cleanup)
 **FAULT_CAM_TIMING_RETARDED_MAF** INDICATES **CAM_TIMING_RETARDED_MAF** — lean/mixed branch (MAF): HC 300–900, O₂ 2.0–4.5 %, λ 1.08–1.18, persists at 2500 RPM
-**FAULT_CAM_TIMING_RETARDED_MAF** DISAMBIGUATED_BY **TEST_RPM_SEPARATION_MATRIX** and OBD trims +22…+42 %
+**FAULT_CAM_TIMING_RETARDED_MAF** DISAMBIGUATED_BY **TEST_RPM_SEPARATION_MATRIX** and OBD trims: retarded bank negative (about −10 to −15 %)
 **FAULT_CAM_TIMING_ADVANCED** INDICATES **CAM_TIMING_ADVANCED** — mild-lean idle (λ 1.03–1.08), NOₓ rises at 2500 RPM, rough idle internal EGR
 **FAULT_CAM_TIMING_ADVANCED** DISAMBIGUATED_BY **no NOₓ spike at idle** — distinct from FAULT_TIMING_OVER_ADVANCED (ignition)
 **FAULT_EGR_STUCK_CLOSED** INDICATES **EGR_STUCK_CLOSED** — NOₓ > 1000 under load, idle normal

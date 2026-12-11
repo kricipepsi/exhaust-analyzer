@@ -657,11 +657,11 @@ If rear (B1S2) cross-count rate ≥ 0.5 × front (B1S1) → suspect **catalyst f
 |---|---|
 | Lambda window for conversion | 0.97 – 1.03 |
 | Light-off temperature | ~250 – 300 °C |
-| Misfire damage threshold | > 1 % of combustion events |
+| Misfire damage threshold | OEM-specific: about 4 % (high rpm and load) to 40 % (idle) of combustion events (Ford 2008 OBD summary; trade 8–10 %) |
 
 ### Catalyst monitor enable conditions
 
-- ECT ≥ 70 °C — steady 2000–3000 RPM — closed loop
+- ECT ≥ 70 °C — closed loop — steady cruise: Ford 2008 1000–1600 RPM (variant 1000–2000) at 5–70 mph; CARB 13 CCR 1968.1 steady 20–50 mph
 - No active P0300–P0312 (misfires would damage the catalyst)
 - No active P0171 / P0172 / P0174 / P0175 (mixture imbalance confounds reading)
 - ≥ 1 drive cycle since `codes_cleared`
@@ -1244,7 +1244,7 @@ Step 3  Healthy:             MAP plunges to ~0" Hg → rebounds 5"+ above idle o
 |---|---|
 | 20–30 | Normal — IAC controlling idle correctly |
 | < 10 (near 0) | Major vacuum leak — IAC closing to compensate for excess unmetered air |
-| > 50 | IAC open wide — engine needs more air than spec |
+| > 50 | IAC above the warm normal (GM about 20–50 counts in park or neutral); near fully open only above about 160 counts |
 
 ### EGR strategy divergence (critical for OBDLab VIN DNA routing)
 

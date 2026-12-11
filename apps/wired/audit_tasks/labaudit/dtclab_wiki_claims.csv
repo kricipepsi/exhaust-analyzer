@@ -93,7 +93,7 @@ TW0091,C0118,wiki/01_dtc_state_lifecycle.md,153,emissions misfire rate threshold
 TW0092,C0118,wiki/01_dtc_state_lifecycle.md,153,misfire evaluation window,1000,revolutions,emissions misfire monitor,DIAGNOSTIC_THRESHOLD,TW0090,
 TW0093,C0119,wiki/01_dtc_state_lifecycle.md,154,closed-loop fuel-system monitor ECT gate,≥ 75,°C,fuel-system monitor,DIAGNOSTIC_THRESHOLD,TW0070,
 TW0094,C0120,wiki/01_dtc_state_lifecycle.md,155,catalyst monitor cruise speed,30–60,mph,stable closed loop,DIAGNOSTIC_THRESHOLD,,
-TW0095,C0121,wiki/01_dtc_state_lifecycle.md,156,EVAP monitor cold-soak duration,> 8,h,cold start,DIAGNOSTIC_THRESHOLD,,
+TW0095,C0121,wiki/01_dtc_state_lifecycle.md,156,EVAP monitor cold-soak duration,about 6 (4–6),h,cold start,DIAGNOSTIC_THRESHOLD,,
 TW0096,C0121,wiki/01_dtc_state_lifecycle.md,156,EVAP monitor fuel level window,15–85,%,tank fill,DIAGNOSTIC_THRESHOLD,,
 TW0097,C0122,wiki/01_dtc_state_lifecycle.md,165,non-continuous monitor under-representation factor,~1.5–2.0,×,code-only data vs physical occurrence,INTERNAL_PARAMETER,,
 TW0098,C0123,wiki/01_dtc_state_lifecycle.md,166,catalyst/EVAP under-counting rate,≈ 50,%,code-only data,INTERNAL_PARAMETER,,

@@ -221,8 +221,8 @@ C0219,wiki/OBDLab_KG_Wiki.md,647,b9ab99208f,,| P0030 / P0036 / P0050 / P0056 | A
 C0220,wiki/OBDLab_KG_Wiki.md,648,809c2c12a1,,| P2A00–P2A03 | B1S1–B2S2 | Wideband-specific AFR sensor fault |
 C0221,wiki/OBDLab_KG_Wiki.md,658,4216c27092,,| Lambda window for conversion | 0.97 – 1.03 |
 C0222,wiki/OBDLab_KG_Wiki.md,659,a42c3dad51,,| Light-off temperature | ~250 – 300 °C |
-C0223,wiki/OBDLab_KG_Wiki.md,660,ce46669661,,| Misfire damage threshold | > 1 % of combustion events |
-C0224,wiki/OBDLab_KG_Wiki.md,664,5614639bbb,,- ECT ≥ 70 °C — steady 2000–3000 RPM — closed loop
+C0223,wiki/OBDLab_KG_Wiki.md,660,4d9bdeb74b,,| Misfire damage threshold | OEM-specific: about 4 % (high rpm and load) to 40 % (idle) of combustion events (Ford 2008 OBD summary; trade 8–10 %) |
+C0224,wiki/OBDLab_KG_Wiki.md,664,ad83e2113c,,- ECT ≥ 70 °C — closed loop — steady cruise: Ford 2008 1000–1600 RPM (variant 1000–2000) at 5–70 mph; CARB 13 CCR 1968.1 steady 20–50 mph
 C0225,wiki/OBDLab_KG_Wiki.md,665,3802c22dee,,- No active P0300–P0312 (misfires would damage the catalyst)
 C0226,wiki/OBDLab_KG_Wiki.md,666,11ecb0242b,,- No active P0171 / P0172 / P0174 / P0175 (mixture imbalance confounds reading)
 C0227,wiki/OBDLab_KG_Wiki.md,667,d54d7791c4,,- ≥ 1 drive cycle since `codes_cleared`
@@ -386,7 +386,7 @@ C0384,wiki/OBDLab_KG_Wiki.md,1235,58f9999a35,,Step 2  Snap throttle to ~25% and 
 C0385,wiki/OBDLab_KG_Wiki.md,1236,cb6d937480,,"Step 3  Healthy:             MAP plunges to ~0"" Hg → rebounds 5""+ above idle on release"
 C0386,wiki/OBDLab_KG_Wiki.md,1245,e1deee477c,,| 20–30 | Normal — IAC controlling idle correctly |
 C0387,wiki/OBDLab_KG_Wiki.md,1246,d720bdf92a,,| < 10 (near 0) | Major vacuum leak — IAC closing to compensate for excess unmetered air |
-C0388,wiki/OBDLab_KG_Wiki.md,1247,7cf60b39df,,| > 50 | IAC open wide — engine needs more air than spec |
+C0388,wiki/OBDLab_KG_Wiki.md,1247,1ec1fb3a68,,| > 50 | IAC above the warm normal (GM about 20–50 counts in park or neutral); near fully open only above about 160 counts |
 C0389,wiki/OBDLab_KG_Wiki.md,1283,5e083b1d44,,"| **Random multi-cylinder (P0300)** | No cylinder pattern | Vacuum leak post-MAF, EGR, coil power supply, fuel pressure |"
 C0390,wiki/OBDLab_KG_Wiki.md,1291,1533cc50e7,,| P030x + P020x (same cylinder) | Bad injector |
 C0391,wiki/OBDLab_KG_Wiki.md,1292,83f843ed67,,| P030x + P035x (same cylinder) | Bad coil |

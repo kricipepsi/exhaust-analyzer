@@ -83,7 +83,7 @@ Per the v2 decision, the new oil-burn field cases (q4) are **mapped onto existin
 
 | Candidate value | Current v2 mapping | Distinct signature that would justify its own value | DNA gate if added |
 |---|---|---|---|
-| `PCV_STUCK_OPEN` | `POA_SIGNATURE` (clogged-PCV sub-mode) | Heavy rich at closed-throttle idle (CO ~1.9 %, λ ~0.925, HC ~610) that clears as manifold vacuum falls at 2500 RPM (CO ~0.45 %, HC ~170). Distinct from generic POA by the strong idle-only rich offset. | none |
+| `PCV_STUCK_OPEN` | `POA_SIGNATURE` (clogged-PCV sub-mode) | Lean at closed-throttle idle: a stuck-open valve admits unmetered air and drives the trims positive (AA1Car); small effect at 2500 RPM as manifold vacuum falls. The earlier heavy-rich idle figures were CONTRADICTED (T-AUD-542). | none |
 | `TURBO_SEAL_OIL_LEAK` | `POA_SIGNATURE` (turbo-seal sub-mode) | Extreme tailpipe HC (~720 ppm) with **perfectly stoichiometric λ (1.000) and near-zero CO** — oil cracks in the hot exhaust, not the cylinder, so combustion is intact. | `induction_type = forced` |
 | `HEAD_GASKET_OIL_BREACH` | `COOLANT_LEAK_INTERNAL` (oil-to-cylinder breach) | False-lean O₂ (> 2 %) with suppressed NOₓ (< 30 ppm) plus elevated CO and HC and a milky oil/coolant emulsion — an oil-passage breach (often alongside coolant). Distinct from pure coolant leak by oil-emulsion evidence. | none |
 

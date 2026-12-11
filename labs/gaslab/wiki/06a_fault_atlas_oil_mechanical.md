@@ -103,7 +103,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 |---|---|---|---|---|
 | Worn piston rings | HC 120, CO 0.15, λ 1.00 | HC 380, CO 0.85, λ 0.985 (worsens) | `WORN_PISTON_RINGS` | — (exists) |
 | Degraded valve-stem seals | HC 450, CO 0.95, λ 0.96 | HC 65, λ 1.00 (cleans up) | `WORN_VALVE_SEALS` | — (exists) |
-| Stuck-open PCV valve | HC 610, CO 1.90, λ 0.925 (heavy rich) | HC 170, CO 0.45, λ 0.988 | `POA_SIGNATURE` (clogged-PCV sub-mode) | `PCV_STUCK_OPEN` |
+| Stuck-open PCV valve | lean at idle: unmetered air, positive trims (AA1Car) | small effect at 2500 RPM | `POA_SIGNATURE` (clogged-PCV sub-mode) | `PCV_STUCK_OPEN` |
 | Head-gasket oil-to-cylinder breach | HC 340, CO 0.65, O₂ 2.6, NOₓ 18, λ 1.085 (false lean) | HC 440, O₂ 2.1, NOₓ 38, λ 1.055 | `COOLANT_LEAK_INTERNAL` (oil+coolant breach, → GASWIKI-06B) | `HEAD_GASKET_OIL_BREACH` |
 | Worn turbo turbine seals | HC 720, CO 0.07, λ 1.000 (stoich) | HC 130, λ 1.002 | `POA_SIGNATURE` (turbo-seal sub-mode); gate on `induction_type` forced | `TURBO_SEAL_OIL_LEAK` |
 
@@ -128,7 +128,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 ## Graph relations (explicit)
 
-**FAULT_FLAT_CAMSHAFT** INDICATES **FLAT_CAMSHAFT** — HC 150–300, O₂ 1.5–3.0 %, NOₓ near zero, λ false-lean
+**FAULT_FLAT_CAMSHAFT** INDICATES **FLAT_CAMSHAFT** — HC 150–300 (low to moderate), O₂ low, CO₂ low, CO low to moderate (Emissions Digital)
 **FAULT_FLAT_CAMSHAFT** DISAMBIGUATED_BY **persists at both RPMs** — no cleanup
 **FAULT_GDI_INTAKE_VALVE_CARBON** INDICATES **GDI_INTAKE_VALVE_CARBON** — HC 250–600, O₂ 0.8–2.0 %, CO low
 **FAULT_GDI_INTAKE_VALVE_CARBON** GATED_BY **fuel_delivery_type = GDI**

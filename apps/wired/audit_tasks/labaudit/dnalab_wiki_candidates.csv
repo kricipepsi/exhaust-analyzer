@@ -122,7 +122,7 @@ C0120,wiki/90_research_index.md,75,9049a8f3b1,,| ISO 3779 / 4030 + NHTSA 49 CFR 
 C0121,wiki/90_research_index.md,76,0206d0619f,,| Grokipedia Porsche VIN | industry | 2024 | RoW Porsche used `ZZZ` placeholders in VDS positions 4–6 | free |
 C0122,wiki/90_research_index.md,77,5e6ae0a6bc,,| EPA certification archives | dataset | 2026 | public CoC / test-result archives span MY 1979–2013 | free |
 C0123,wiki/90_research_index.md,78,c6ecf09bc1,,| EPA tampering surveys | government | 1984/1986/1989 | gasoline tampering 19–22% overall; catalyst removal 3–11%; O2 ~1% | free |
-C0124,wiki/90_research_index.md,79,12c4667e03,,| Dataintelo tuning-market analysis | industry | 2025 | petrol = 41.2% of $9.8B remap market; Europe 32.7% ($3.2B) | paid |
+C0124,wiki/90_research_index.md,79,7f07caccc9,,"| Dataintelo tuning-market analysis | industry | 2025 | vendor estimates disagree: global ECU remap market about USD 1–3B (Dataintelo engine remapping 2025: USD 0.97B, petrol 48.2 %, Europe 38.5 %) | paid |"
 C0125,wiki/90_research_index.md,80,43f8e512d7,,| SciencePG ECU-tuning study | peer-reviewed | 2026 | remap power gains up to 25% (turbo) / 15% (NA) | free |
 C0126,wiki/90_research_index.md,81,f406dd551d,,| TRUE / ICCT remote-sensing report | peer-reviewed | 2020 | oldest 11–14% of fleet emit ~50% of NO mass; cold-temp deterioration | free |
 C0127,wiki/90_research_index.md,82,375c0e3de1,,| Identifix / ALLDATA | industry | 2024 | leading commercial symptom→repair history datasets (paid) | paid |
@@ -253,7 +253,7 @@ C0251,wiki/94_reference_data_and_aftermarket.md,31,cae36163fe,,CSV medians per D
 C0252,wiki/94_reference_data_and_aftermarket.md,53,cd788e66e8,,## Part B — aftermarket mods corrupt VIN assumptions (Q7)
 C0253,wiki/94_reference_data_and_aftermarket.md,55,89f23d82ec,,"A VIN describes the **factory** car. The 1990–2010 enthusiast fleet is heavily modified, and"
 C0254,wiki/94_reference_data_and_aftermarket.md,59,fd5804f132,,"# source: Dataintelo tuning-market analysis (industry, 2025)"
-C0255,wiki/94_reference_data_and_aftermarket.md,60,652b6b0482,,# finding: petrol = 41.2% of a $9.8B remap market; Europe = 32.7% ($3.2B) — mods are prevalent
+C0255,wiki/94_reference_data_and_aftermarket.md,60,767850d8f3,,"# finding: vendor estimates disagree: global ECU remap market about USD 1–3B (Dataintelo engine remapping 2025: USD 0.97B, petrol 48.2 %, Europe 38.5 %) — mods are prevalent"
 C0256,wiki/94_reference_data_and_aftermarket.md,65,69851c6beb,,"# source: EPA tampering surveys (government, 1984/1986/1989 — early-fleet baseline, in/near scope)"
 C0257,wiki/94_reference_data_and_aftermarket.md,66,cff76fbeb4,,# finding: overall gasoline tampering 19–22%; up to 1/3 show possible/definite tampering
 C0258,wiki/94_reference_data_and_aftermarket.md,74,ba7ed3a127,,| catalytic converter removal | 5–11% (lower where I/M active) | +475% HC / +425% CO | EPA survey |
@@ -266,7 +266,7 @@ C0264,wiki/94_reference_data_and_aftermarket.md,88,9ff3837e15,,# finding: a de-c
 C0265,wiki/94_reference_data_and_aftermarket.md,89,d0620803ad,,"#          mimic each other, P0420/P0421 never set, yet no functional catalyst is present"
 C0266,wiki/94_reference_data_and_aftermarket.md,101,5daae9651b,,No post-2020 remote-sensing survey isolates ECU-remap rates **specifically for 1990–2010
 C0267,wiki/94_reference_data_and_aftermarket.md,109,34c330d815,,"**EPA CoC archives (MY 1979–2013)** PROVIDE **free, public CoC / test-result data** (PROPOSAL — VINLab CoC/rated_rpm fill; not live)"
-C0268,wiki/94_reference_data_and_aftermarket.md,112,05ee76edc6,,**petrol remap market** IS **41.2% of $9.8B** (PROPOSAL — COMLab identity-trust cap; factory-spec-from-VIN is an assumption)
+C0268,wiki/94_reference_data_and_aftermarket.md,112,4fbe0ef4aa,,**petrol remap market** IS **48.2 % of USD 0.97B (Dataintelo 2025; vendor estimates USD 1–3B)** (PROPOSAL — COMLab identity-trust cap; factory-spec-from-VIN is an assumption)
 C0269,wiki/94_reference_data_and_aftermarket.md,113,6ca0c472ff,,**gasoline tampering rate** IS **19–22% overall** (EPA surveys 1984–1989) (PROPOSAL — COMLab identity-trust cap discount)
 C0270,wiki/94_reference_data_and_aftermarket.md,114,1a1bec2e42,,**catalyst removal rate** IS **5–11%** (PROPOSAL — +475% HC / +425% CO emission impact)
 C0271,wiki/94_reference_data_and_aftermarket.md,115,9bc92a97c1,,**EGR tampering rate** IS **7–14%** (PROPOSAL — +175% NOx emission impact)

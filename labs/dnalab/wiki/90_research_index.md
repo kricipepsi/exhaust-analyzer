@@ -76,7 +76,7 @@ allowed under the v2-rework rule: the finding and the COMLab consumer that reads
 | Grokipedia Porsche VIN | industry | 2024 | RoW Porsche used `ZZZ` placeholders in VDS positions 4–6 | free |
 | EPA certification archives | dataset | 2026 | public CoC / test-result archives span MY 1979–2013 | free |
 | EPA tampering surveys | government | 1984/1986/1989 | gasoline tampering 19–22% overall; catalyst removal 3–11%; O2 ~1% | free |
-| Dataintelo tuning-market analysis | industry | 2025 | petrol = 41.2% of $9.8B remap market; Europe 32.7% ($3.2B) | paid |
+| Dataintelo tuning-market analysis | industry | 2025 | vendor estimates disagree: global ECU remap market about USD 1–3B (Dataintelo engine remapping 2025: USD 0.97B, petrol 48.2 %, Europe 38.5 %) | paid |
 | SciencePG ECU-tuning study | peer-reviewed | 2026 | remap power gains up to 25% (turbo) / 15% (NA) | free |
 | TRUE / ICCT remote-sensing report | peer-reviewed | 2020 | oldest 11–14% of fleet emit ~50% of NO mass; cold-temp deterioration | free |
 | Identifix / ALLDATA | industry | 2024 | leading commercial symptom→repair history datasets (paid) | paid |
