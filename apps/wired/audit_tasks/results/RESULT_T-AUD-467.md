@@ -64,4 +64,10 @@ On branch `audit-T-AUD-446`: `git revert <my commit>`, or before the commit `git
   - impl_guard refused a helper-script Write outside the write scope.
 
 ## Branch and log
-See the progress note's finish line; pasted below after the commit.
+```
+$ git -C repo branch --show-current
+audit-T-AUD-446
+$ git -C repo log --oneline 65d2d2ad..HEAD
+820387d1 audit(T-AUD-467): rule D23 wiki-only slice (25 facts) and group OPEN facts into 8 questions
+```
+Base 65d2d2ad is the branch HEAD when I committed (Cowork accepted T-AUD-466 during my session). This RESULT edit is the second commit.
