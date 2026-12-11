@@ -433,8 +433,8 @@ CW0435,C0655,wiki/11_two_point_delta.md,79,exhaust backpressure delta STFT,≤ �
 CW0436,C0655,wiki/11_two_point_delta.md,79,exhaust backpressure elevated delta STFT,≤ −12,%,elevated rpm,DIAGNOSTIC_THRESHOLD,,
 CW0437,C0655,wiki/11_two_point_delta.md,79,exhaust backpressure idle STFT,|trim| ≤ 5,%,low idle,DIAGNOSTIC_THRESHOLD,,RESOLVED re-valued T-AUD-235: line now |trim| ≤ 5
 CW0438,C0656,wiki/11_two_point_delta.md,85,worn piston rings delta HC,≥ +100,ppm,"WORN_PISTON_RINGS, idle to 2500 rpm",DIAGNOSTIC_THRESHOLD,,
-CW0439,C0656,wiki/11_two_point_delta.md,85,HC,15,ppm,"WORN_PISTON_RINGS, idle",TYPICAL_RANGE,,differs from W0587 (100–150 ppm)
-CW0440,C0656,wiki/11_two_point_delta.md,85,HC,180,ppm,"WORN_PISTON_RINGS, 2500 rpm",TYPICAL_RANGE,,differs from closing W1341 (≥ 250 ppm HC)
+CW0439,C0656,wiki/11_two_point_delta.md,85,HC,100–150,ppm,"WORN_PISTON_RINGS, idle",TYPICAL_RANGE,,
+CW0440,C0656,wiki/11_two_point_delta.md,85,HC,> 300,ppm,"WORN_PISTON_RINGS, 2500 rpm",TYPICAL_RANGE,,
 CW0441,C0657,wiki/11_two_point_delta.md,86,worn valve seals delta HC,≤ −50,ppm,"WORN_VALVE_SEALS, idle to 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 CW0442,C0657,wiki/11_two_point_delta.md,86,HC,120,ppm,"WORN_VALVE_SEALS, idle",TYPICAL_RANGE,,differs from W0573 (300–500 ppm)
 CW0443,C0657,wiki/11_two_point_delta.md,86,HC,15,ppm,"WORN_VALVE_SEALS, 2500 rpm",TYPICAL_RANGE,W0579,

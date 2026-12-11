@@ -82,7 +82,7 @@ master table) — so the engine **abstains rather than guesses**. *Files:*
 
 | Profile | Band | Prov |
 |---|---|---|
-| Worn piston rings | `ΔHC ≥ +100` (15→180) | delta-relations/07 |
+| Worn piston rings | `ΔHC ≥ +100` (idle already raised, 100–150 → above 300 ppm at 2500 rpm; GASWIKI-06A) | delta-relations/07 |
 | Worn valve seals | `ΔHC ≤ −50` (120→15) | delta-relations/07 |
 | Flat cam (breathing misfire) | elevated `O₂ ≥ ~2.5` | delta-relations/07 |
 | EGR stuck-closed | not diagnosed: a no-load delta cannot see an EGR fault; a loaded test is needed | delta-relations/07 |
