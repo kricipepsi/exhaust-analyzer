@@ -78,4 +78,4 @@ $ git -C repo log --oneline 3708e3bf..HEAD
 339eece5 audit(T-AUD-473): rule D29 slice (11 facts: PARTLY=5 CONTRADICTED=1 OPEN=5, 2 questions)
 547d0a1c audit(T-AUD-471): RESULT
 ```
-Base `3708e3bf` is the branch HEAD before this row committed (T-AUD-471). This RESULT update is a second commit on the same branch.
+Base `3708e3bf` is the branch HEAD before this row committed (T-AUD-471). This RESULT update is a second commit on the same branch. The branch is shared by the batch: 339eece5 is this row's commit, and 547d0a1c, 5d570ec7 and 5ef703b1 belong to T-AUD-471 and Cowork.
