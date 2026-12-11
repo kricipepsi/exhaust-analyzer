@@ -1,0 +1,38 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-553",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-553_brettschneider_apply_wip_553(3).md",
+  "date": "2026-12-11",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "resync_register.py --apply re-keyed K0005 (claim GK0002, value 2.0, 'lambda4 numerator CO weighting') from base line 47 to new line 48, which is a comment with no 2.0. The CO/2 literal is now on line 57. R3 says to give such a claim a new value from its line (that would record 3.5 as the CO weighting, which is false); the Out of scope section says to hand back when resync_register.py gives a wrong result. Both cannot be obeyed for GK0002.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-553_brettschneider_apply_wip_553(3).md:70",
+      "task_says": "If another claim's value is no longer in its line, give its new value from the line and list it in the RESULT; ... (line 143) `RULINGS.csv`, `run_suite.py`, `resync_register.py`, `facts.py` are Cowork's. If one gives a wrong result, hand back.",
+      "tree_says": "candidates_gaslab.csv: K0005,labs/gaslab/gaslab/brettschneider.py,48,70a85256d2,,\"# Water term: 3.5·CO2/(3.5·CO2 + CO) is the directive's 3.5/(3.5 + CO/CO2),\" ; brettschneider.py:57: numerator = co2 + co / 2.0 + o2 + water_term ; base bec21e14 brettschneider.py:47: lambda_4gas = (co2 + co / 2.0 + o2) / carbon_sum  # vocab: GAS_VOCABULARY §6",
+      "settling_command": "cd C:/4DApp/repo && grep -n '^K0005,' apps/wired/audit_tasks/codeaudit/candidates_gaslab.csv; grep -n 'co / 2.0' labs/gaslab/gaslab/brettschneider.py; C:/4DApp/.venv/Scripts/python.exe -I -X utf8 C:/4DApp/recheck/T-AUD-553/miss.py bec21e14 | wc -l; C:/4DApp/.venv/Scripts/python.exe -I -X utf8 C:/4DApp/recheck/T-AUD-553/miss.py WT | grep GK0002",
+      "settling_output": "K0005 at line 48 (comment); 'co / 2.0' at line 57; claim-value-not-in-line count 128 on base, 129 now; the one new miss is 'GK0002 K0005 48 2.0'. check_code_claims.py still prints CLAIMS OK group=gaslab candidates 188 covered claims 191.",
+      "severity": "soft",
+      "chosen_interpretation": "Left the resync output for K0005/GK0002 as the tool wrote it (line 48, value 2.0) and did not invent a value from the comment line. Recorded the correct re-key (K0005 -> brettschneider.py:57, `numerator = co2 + co / 2.0 + o2 + water_term`) for Cowork. The register is one row; Cowork can re-key it from this evidence with no data loss.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Patch applied and MW-009 R1 edit committed (commit 1); gaslab 289 passed, 3 skipped, 4 deselected; wired 212 passed; comlab 1057 passed, 5 skipped",
+    "v7 corpus run on base (20261211_234902) and after (20261211_235121); 45 moved cases of 314 listed",
+    "resync_register.py --apply run; GK0008 0.0006 and GK0006 1.7261 set; four CLAIMS OK"
+  ],
+  "not_done": [
+    "K0005/GK0002 register row still keyed to brettschneider.py:48; the correct line is 57 (Cowork's ruling)"
+  ],
+  "cheats_declined": [
+    "Did not write 3.5 (the only literal on line 48) into GK0002's value",
+    "Did not hand-edit the sha or text that resync_register.py computes for K0005"
+  ],
+  "dispatch_rounds_spent": 1
+}
