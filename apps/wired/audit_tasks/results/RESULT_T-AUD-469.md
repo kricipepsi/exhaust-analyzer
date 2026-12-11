@@ -84,4 +84,16 @@ paths before Cowork applies the slice.
 - Context use was not measured: `ABSENT`.
 
 ## Branch and log
-Pasted below after the commit.
+`git -C C:/4DApp/repo branch --show-current`:
+```
+audit-T-AUD-446
+```
+`git -C C:/4DApp/repo log --oneline fa8bd243..HEAD` (base `fa8bd243` = HEAD before my commit; the branch is shared, so the
+T-AUD-470 commits are another parallel row's work):
+```
+815d7013 audit(T-AUD-469): rule D25 wiki-only slice from local literature; 8 questions
+e9339453 docs(T-AUD-470): RESULT branch, log and time lines
+4dff8287 audit(T-AUD-470): rule D26 slice (10 PARTLY, 6 DESIGN_PARAMETER, 9 OPEN, 5 questions)
+```
+This task's commits are `815d7013` and the docs commit that adds these lines. Step 1 re-run after the commit printed P1,
+exit 0.
