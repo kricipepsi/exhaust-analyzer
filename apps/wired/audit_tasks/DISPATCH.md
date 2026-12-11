@@ -17,6 +17,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-506` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | gaslab egr dilution co 506 |
+| `T-AUD-513` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | comlab egr dnox rule 513 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -25,6 +26,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-506` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The CO box of GASLab EGR_DILUTION_MISFIRE reads `0.0 – 0.5` % (R1), as the ruled source says (EGR stuck open at idle gives high HC and low or normal CO), and the classifier stays correct: no healthy-C
   `repo\apps\wired\audit_tasks/T-AUD-506_gaslab_egr_dilution_co_506(3).md`
 
+**`T-AUD-513` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The COMLab two-point delta engine no longer diagnoses a stuck-closed EGR valve from a no-load NOx rise between idle and 2500 rpm (R1), and the comlab wiki says the same.
+  `repo\apps\wired\audit_tasks/T-AUD-513_comlab_egr_dnox_rule_513(3).md`
+
 ## Distribution
 
-- **3/5** — 1: T-AUD-506
+- **3/5** — 2: T-AUD-506, T-AUD-513
