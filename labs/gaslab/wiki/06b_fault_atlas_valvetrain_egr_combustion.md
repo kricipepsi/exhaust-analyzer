@@ -89,7 +89,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 ### FAULT_EGR_DILUTION_MISFIRE — EGR over-dilution causing partial misfire {#FAULT_EGR_DILUTION_MISFIRE}
 - **chemical_state:** `EGR_DILUTION_MISFIRE` · **dna_gate:** `requires_dtc: true` (ontology-level gate, not a `dna_gate`; `resolution.py` does not consume `requires_dtc` in v1) · **match_class:** SPECIFIC
-- **gas_vector:** HC moderate–high | CO low–moderate | CO₂ low | O₂ moderate–high | NOₓ low | λ variable
+- **gas_vector:** HC moderate–high | CO low–normal | CO₂ low | O₂ moderate–high | NOₓ low | λ variable
 - **discriminator:** excess EGR dilutes the charge past the flammability limit → partial misfire. Distinct from → FAULT_EGR_STUCK_OPEN in that combustion is intermittently failing, not merely rough.
 
 ### FAULT_INCOMPLETE_OXIDATION — partial combustion, elevated CO + HC {#FAULT_INCOMPLETE_OXIDATION}

@@ -105,7 +105,11 @@ T_P8_6_TARGETS = [
 
 # Values that cannot be reached without external evidence GASLab cannot
 # consume and are deferred pending architect decision.
-DEFERRED_UNREACHABLE: set[str] = set()
+DEFERRED_UNREACHABLE: set[str] = {
+    # T-AUD-506: requires_dtc: true, and gaslab v1 has no DTC input, so
+    # rule_engine._matching_fault_candidates never matches it.
+    "EGR_DILUTION_MISFIRE",
+}
 
 
 @pytest.mark.parametrize("target", T_P8_6_TARGETS)

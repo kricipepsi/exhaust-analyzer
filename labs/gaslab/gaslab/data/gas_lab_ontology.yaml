@@ -533,7 +533,7 @@ faults:
     requires_dtc: true               # wiki: GAS_WIKI §7.29 — EGR dilution misfire requires EGR_HISTORY DTC evidence
     signature:
       hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.29 — elevated from dilution-induced incomplete burn
-      co:  { min: 1.5, max: 15.0 }   # wiki: GAS_WIKI §7.29 — combustion occurring; key differentiator from dead-cylinder misfire
+      co:  { min: 0.0, max: 0.5 }    # T-AUD-506: EGR dilution = high HC, low or normal CO (W1671)
       co2: { min: 0.0, max: 14.0 }   # wiki: GAS_WIKI §7.29 — diluted by inert exhaust gas
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.29 — variable; inert gas crowds out fresh air
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.29 — flame temp suppressed by inert gas dilution

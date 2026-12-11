@@ -210,3 +210,9 @@ def test_t_aud_358_normal_nox() -> None:
     """T-AUD-358 R1: NORMAL_OPERATION admits warm-idle NOx up to 50 ppm, the NF-001/NF-002 design band."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["NORMAL_OPERATION"]["signature"]
     assert signature["nox"] == {"min": 0, "max": 50}  # CK0538/CK0547: no-fault oracles admit NOx <= 50 ppm
+
+
+def test_t_aud_506_egr_dilution_co() -> None:
+    """T-AUD-506 R1: EGR_DILUTION_MISFIRE CO box is low or normal (EGR stuck open at idle: high HC, low or normal CO)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_DILUTION_MISFIRE"]["signature"]
+    assert signature["co"] == {"min": 0.0, "max": 0.5}  # W1671: WA Ecology Emission Check Handbook 2016

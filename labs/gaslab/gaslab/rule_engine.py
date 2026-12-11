@@ -213,6 +213,8 @@ def _matching_fault_candidates(
     for name, entry in faults.items():
         if name in ("SAMPLE_INVALID", "COOLANT_LEAK_INTERNAL"):
             continue  # grammar-gated — requires external context (block_test) not available in bound matching
+        if entry.get("requires_dtc"):
+            continue  # T-AUD-506: DTC-gated (EGR_DILUTION_MISFIRE); gaslab v1 has no DTC input — wiki: GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE
         if entry.get("operating_state") != engine_state.value:
             continue
 

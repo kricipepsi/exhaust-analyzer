@@ -170,12 +170,11 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("FLAT_CAMSHAFT", "WORN_PISTON_RINGS"),
         ("O2_SENSOR_BIASED_LOW", "WORN_PISTON_RINGS"),
     }
-    # Unresolved in v1, visible since T-GASA-10 (F-C2-13) stopped counting note-only edges.
-    # EGR_DILUTION_MISFIRE's gate is requires_dtc, which resolution.py does not consume in v1
-    # (GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE); its rpm_differential edge is a note. Ledger row T-GASA-F13.
-    KNOWN_UNRESOLVED_V1: set[tuple[str, str]] = {
-        ("EGR_DILUTION_MISFIRE", "INCOMPLETE_COMBUSTION"),
-        ("EGR_DILUTION_MISFIRE", "RICH_MISFIRE"),
+    # DTC-gated faults (requires_dtc: true, today EGR_DILUTION_MISFIRE) cannot collide at
+    # classification: rule_engine._matching_fault_candidates never matches them, and gaslab v1
+    # has no DTC input (GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE). T-AUD-506.
+    dtc_gated = {
+        name for name, entry in ontology.get("faults", {}).items() if entry.get("requires_dtc")
     }
 
     uncovered = find_uncovered_overlaps(ontology)
@@ -186,7 +185,9 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         if name_a in CATCH_ALL_EXEMPT or name_b in CATCH_ALL_EXEMPT:
             continue
         pair = (name_a, name_b) if name_a < name_b else (name_b, name_a)
-        if pair in REASONING_RESOLVED or pair in KNOWN_NEAR_IDENTICAL or pair in KNOWN_UNRESOLVED_V1:
+        if name_a in dtc_gated or name_b in dtc_gated:
+            continue
+        if pair in REASONING_RESOLVED or pair in KNOWN_NEAR_IDENTICAL:
             continue
         spec_a = _specificity(name_a, faults)
         spec_b = _specificity(name_b, faults)
@@ -538,12 +539,15 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     chem, _ = classify(coolant_probe, dna_default, engine_state, ontology, block_test_passed=True)  # wiki: GAS_WIKI §8.7
     seen.add(chem.value)
 
+    # T-AUD-506: requires_dtc faults are never matched (gaslab v1 has no DTC input), so they
+    # must be exactly the values not emitted.
+    dtc_gated = {name for name, entry in ontology["faults"].items() if entry.get("requires_dtc")}
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
-    assert len(seen) == 35, (
-        f"Only {len(seen)}/35 ChemicalSignature values seen. "
-        f"Missing ({len(missing)}): {sorted(v.value for v in missing)}"
+    assert missing == dtc_gated, (
+        f"Only {len(seen)}/{len(all_values)} ChemicalSignature values seen. "
+        f"Missing ({len(missing)}): {sorted(v.value for v in missing)}; DTC-gated: {sorted(dtc_gated)}"
     )
 
 
