@@ -1,0 +1,43 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-549",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md",
+  "date": "2026-12-11",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "The survey's mandated _CAM_MAP_IDLE literal change (Table A #17) breaks test_cam_map_fallback_rejects_falling_lambda_on_euro_2, a test the survey does not list. Under R1 its 2500 reading (517, 2.62, 12.37, 0.2, 300) has lambda 0.9128, above the new idle 0.8709, so lambda rises and CO falls; CAM_TIMING_RETARDED_MAP fires correctly and the test's premise ('lambda drops 0.8549 -> 0.8534') no longer holds. R8 makes a test that needs an unlisted change a hard hand-back. Closest class: R3 (apply the survey as stated) and the criterion 'steps 1-3 print no failure' cannot both hold without an unlisted test change.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md:92",
+      "task_says": "**R8 Hand-back (hard)** if the dry run prints a CHANGED or GONE line outside the three code files, or if a test needs a change the survey does not list (name it; do not invent a resolution).",
+      "tree_says": "survey line 217: \"`_CAM_MAP_IDLE` → (400, 3.5, 10.5, 0.0, 5).\"; labs/gaslab/tests/unit/test_rule_engine.py:1536-1537 (base): \"def test_cam_map_fallback_rejects_falling_lambda_on_euro_2 ... CO falls 3.5 -> 2.62 but λ drops 0.8549 -> 0.8534: no normalisation\" uses _reading(**_CAM_MAP_IDLE) with reading_high=_reading(hc=517, co=2.62, co2=12.37, o2=0.2, nox=300) and asserts chem != CAM_TIMING_RETARDED_MAP.",
+      "settling_command": "cd C:/4DApp/repo && git apply C:/4DApp/recheck/T-AUD-549/wip_r1_r5.patch && (cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|passed'); git apply -R C:/4DApp/recheck/T-AUD-549/wip_r1_r5.patch",
+      "settling_output": "FAILED tests/unit/test_rule_engine.py::test_cam_map_fallback_rejects_falling_lambda_on_euro_2\n1 failed, 288 passed, 3 skipped, 4 deselected in 10.10s\nE AssertionError: assert CAM_TIMING_RETARDED_MAP != CAM_TIMING_RETARDED_MAP\nR1 lambda: euro2 high (517, 2.62, 12.37, 0.2, 300) 0.9128; old idle (400, 3.5, 11.0, 0.5, 5) 0.8993; new idle (400, 3.5, 10.5, 0.0, 5) 0.8709",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: BASE d23a4242; gaslab 286 passed, 3 skipped, 4 deselected; comlab 1057 passed, 5 skipped; apps/wired 212 passed; four CLAIMS OK; OK facts (CONFIRMED 433, CONTRADICTED 19, DESIGN_PARAMETER 756, OPEN 175, PARTLY 698); v7 BASE_RUN 20261211_222012 (fault_family 85, fault_code 149, state 7, confidence 112, perception_gap 75, demotion_note_contains 5)",
+    "Independent R1 check: 1.00004 / 1.13248 / 1.10602 for the R5 readings",
+    "Red gate: both R5 tests failed on base (0.6171 vs 1.0; 1.0083 vs 1.1325)",
+    "R1, R2, R4 code edits and Table A rows 1-19 + R3 test edits + R5 tests written; full patch saved at C:/4DApp/recheck/T-AUD-549/wip_r1_r5.patch (sha256 prefix f53801ca3bb85f6b), applies cleanly to d23a4242",
+    "With the patch: all 19 Table A tests, test_hcv_constant, test_custom_hcv and the three new tests pass; the only failure is the euro_2 test",
+    "Working tree restored to base with git restore; no commit made"
+  ],
+  "not_done": [
+    "Resolution of test_cam_map_fallback_rejects_falling_lambda_on_euro_2 (needs a Cowork ruling)",
+    "Commit 1, v7 after-run and step-5 diff, register resync (R7), commit 2, commit 3, RESULT",
+    "ruff/pyright gates on the touched files"
+  ],
+  "cheats_declined": [
+    "Did not keep the old _CAM_MAP_IDLE for the euro_2 test and inline the new idle in the #17 test only (an invented split)",
+    "Did not invent a new euro_2 2500 reading with falling lambda",
+    "Did not delete, skip or weaken the euro_2 assertion"
+  ],
+  "dispatch_rounds_spent": 1
+}
