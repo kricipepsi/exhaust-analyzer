@@ -90,10 +90,10 @@ K0088,labs/gaslab/gaslab/resolution.py,400,194ea48fe4,,and co_ceiling <= reading
 K0089,labs/gaslab/gaslab/resolution.py,401,015e5fb55b,,and 100 <= reading_high.nox <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
 K0090,labs/gaslab/gaslab/resolution.py,422,cf48dce7b2,,120 <= reading.hc <= 250  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
 K0091,labs/gaslab/gaslab/resolution.py,423,519d84cae0,,and 0.10 <= reading.co <= 0.30  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-K0092,labs/gaslab/gaslab/resolution.py,424,5a197aeafc,,and 11.5 <= reading.co2 <= 13.0  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-K0093,labs/gaslab/gaslab/resolution.py,425,95721711fa,,and 0.8 <= reading.o2 <= 1.5  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+K0092,labs/gaslab/gaslab/resolution.py,424,adb6e36db1,,and 13.0 <= reading.co2 <= 16.0  # ontology TIMING_OVER_ADVANCED co2 (GAS_WIKI §7.12): advance leaves CO2 unchanged (T-AUD-541)
+K0093,labs/gaslab/gaslab/resolution.py,425,c71516d91c,,and 0.0 <= reading.o2 <= 0.5  # ontology TIMING_OVER_ADVANCED o2 (GAS_WIKI §7.12): advance leaves O2 unchanged (T-AUD-541)
 K0094,labs/gaslab/gaslab/resolution.py,426,d643738f1a,,and 20 <= reading.nox <= 60  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-K0095,labs/gaslab/gaslab/resolution.py,427,6c5941a6bf,,and 1.01 <= lchem_idle <= 1.04  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+K0095,labs/gaslab/gaslab/resolution.py,427,1cf076127b,,and 0.97 <= lchem_idle <= 1.03  # vocab: GAS_VOCABULARY §10.7 stoichiometric; closed loop holds λ (T-AUD-541)
 K0096,labs/gaslab/gaslab/resolution.py,430,97f6f68676,,reading_high.nox > 1200  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED — NOx very high at 2500
 K0097,labs/gaslab/gaslab/resolution.py,431,9673b50314,,and 1.0 <= lchem_high <= 1.06  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (2500)
 K0098,labs/gaslab/gaslab/resolution.py,432,a19e8f0e78,,"and reading_high.hc <= 100  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max — ""others near normal"""

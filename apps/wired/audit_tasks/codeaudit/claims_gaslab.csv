@@ -77,10 +77,10 @@ GK0079,K0088,labs/gaslab/gaslab/resolution.py,400,CO upper bound,≤ 4.5,% vol,"
 GK0080,K0089,labs/gaslab/gaslab/resolution.py,401,NOx,100 – 400,ppm,"CAM_TIMING_RETARDED_MAP, 2500 rpm",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500),W0707,
 GK0081,K0090,labs/gaslab/gaslab/resolution.py,422,HC,120 – 250,ppm,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0450,
 GK0082,K0091,labs/gaslab/gaslab/resolution.py,423,CO,0.10 – 0.30,% vol,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0451,
-GK0083,K0092,labs/gaslab/gaslab/resolution.py,424,CO2,11.5 – 13.0,% vol,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0452,"as W0452; T-AUD-23c: code equals its own wiki, no drift"
-GK0084,K0093,labs/gaslab/gaslab/resolution.py,425,O2,0.8 – 1.5,% vol,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0453,
+GK0083,K0092,labs/gaslab/gaslab/resolution.py,424,CO2,13.0 – 16.0,% vol,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0452,"as W0452; T-AUD-23c: code equals its own wiki, no drift"
+GK0084,K0093,labs/gaslab/gaslab/resolution.py,425,O2,0.0 – 0.5,% vol,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0453,
 GK0085,K0094,labs/gaslab/gaslab/resolution.py,426,NOx,20 – 60,ppm,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0454,
-GK0086,K0095,labs/gaslab/gaslab/resolution.py,427,lambda,1.01 – 1.04,-,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0455,
+GK0086,K0095,labs/gaslab/gaslab/resolution.py,427,lambda,0.97 – 1.03,-,"TIMING_OVER_ADVANCED, idle",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle),W0455,
 GK0087,K0096,labs/gaslab/gaslab/resolution.py,430,NOx,> 1200,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED — NOx very high at 2500,W0456,
 GK0088,K0097,labs/gaslab/gaslab/resolution.py,431,lambda,1.0 – 1.06,-,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (2500),W0457,
 GK0089,K0098,labs/gaslab/gaslab/resolution.py,432,HC,≤ 100,ppm,"TIMING_OVER_ADVANCED, 2500 rpm, others near normal",DIAGNOSTIC_THRESHOLD,"vocab: GAS_VOCABULARY §10.1 normal_borderline.max — ""others near normal""",W1290,
