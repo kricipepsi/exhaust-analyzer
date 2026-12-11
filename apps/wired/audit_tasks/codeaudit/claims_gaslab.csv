@@ -1,6 +1,6 @@
 claim_id,cand_id,file,line,quantity,value,unit,condition,class,citation,same_as,suspect
 GK0001,K0004,labs/gaslab/gaslab/brettschneider.py,46,lambda_chem sentinel,1.0,-,all-zero sample (carbon_sum 0),INTERNAL_PARAMETER,,W1267,
-GK0002,K0005,labs/gaslab/gaslab/brettschneider.py,48,lambda4 numerator CO weighting,2.0,-,GASLab lambda4 formula (CO/2),PHYSICAL_CONSTANT,vocab: GAS_VOCABULARY §6,W1257,
+GK0002,K0005,labs/gaslab/gaslab/brettschneider.py,57,lambda4 numerator CO weighting,2.0,-,GASLab lambda4 formula (CO/2),PHYSICAL_CONSTANT,vocab: GAS_VOCABULARY §6,W1257,
 GK0003,K0007,labs/gaslab/gaslab/brettschneider.py,65,,,,,NON_DOMAIN,,,
 GK0004,K0008,labs/gaslab/gaslab/brettschneider.py,66,NOx O2-equivalence weight in lambda5gas,0.5,-,GASLab lambda5gas formula,PHYSICAL_CONSTANT,vocab: GAS_VOCABULARY §6,W1259,
 GK0005,K0009,labs/gaslab/gaslab/brettschneider.py,68,,,,,NON_DOMAIN,,,

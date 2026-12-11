@@ -1,6 +1,6 @@
 claim_id,file,line,quantity,code_value,unit,condition,wiki_claim,wiki_value,closing_status,verdict,note
 GK0001,labs/gaslab/gaslab/brettschneider.py,46,lambda_chem sentinel,1.0,-,all-zero sample (carbon_sum 0),W1267,1.0,,MATCH,
-GK0002,labs/gaslab/gaslab/brettschneider.py,48,lambda4 numerator CO weighting,2.0,-,GASLab lambda4 formula (CO/2),W0084,CO/2,,MATCH,
+GK0002,labs/gaslab/gaslab/brettschneider.py,57,lambda4 numerator CO weighting,2.0,-,GASLab lambda4 formula (CO/2),W0084,CO/2,,MATCH,
 GK0004,labs/gaslab/gaslab/brettschneider.py,66,NOx O2-equivalence weight in lambda5gas,0.5,-,GASLab lambda5gas formula,W0086,0.5,,MATCH,
 GK0006,labs/gaslab/gaslab/contracts.py,22,Hcv (H/C ratio),1.85,-,pump petrol,W0090,1.7261,FIX_SOURCED,MISMATCH,closing FIX_SOURCED: OIML R 99 default Hcv
 GK0007,labs/gaslab/gaslab/contracts.py,24,stoichiometric AFR,14.71,mass ratio,pump petrol,W0083,14.71,,MATCH,
