@@ -1504,7 +1504,7 @@ C1502,gaslab/data/gas_lab_ontology.yaml,483,997e240ec3,NON_DOMAIN,# --- §7.26 -
 C1503,gaslab/data/gas_lab_ontology.yaml,485,c2e5be6a3c,NON_DOMAIN,"citation: ""GAS_WIKI §7.26"""
 C1504,gaslab/data/gas_lab_ontology.yaml,489,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
 C1505,gaslab/data/gas_lab_ontology.yaml,491,4ac8bc15f3,,"hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)"
-C1506,gaslab/data/gas_lab_ontology.yaml,492,5abf423698,,"co:  { min: 0.5, max: 15.0 }   # wiki: GAS_WIKI §7.26 — ↑"
+C1506,gaslab/data/gas_lab_ontology.yaml,492,8ac75c06aa,,"co:  { min: 0.0, max: 0.5 }    # T-AUD-534: stuck-open EGR at idle = misfire, low CO (W1653; as T-AUD-506)"
 C1507,gaslab/data/gas_lab_ontology.yaml,493,4f55a797ca,,"co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.26 — ↓"
 C1508,gaslab/data/gas_lab_ontology.yaml,494,ae82efd6cf,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.26 — inert gas crowds out air; O₂ variable"
 C1509,gaslab/data/gas_lab_ontology.yaml,495,53ee9816c2,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.26 — low"

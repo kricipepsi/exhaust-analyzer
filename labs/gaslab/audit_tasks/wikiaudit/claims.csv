@@ -1644,7 +1644,7 @@ W1649,C1498,gaslab/data/gas_lab_ontology.yaml,475,O2,0.0 – 0.5,% vol,"EGR_STUC
 W1650,C1499,gaslab/data/gas_lab_ontology.yaml,476,NOx,1000 – 5000,ppm,"EGR_STUCK_CLOSED, under load",DIAGNOSTIC_THRESHOLD,W0738,"as W0738; the vocabulary band the comment cites, high_combustion_temp, is ≥ 1500 ppm (W1322)"
 W1651,C1500,gaslab/data/gas_lab_ontology.yaml,477,lambda,0.97 – 1.03,-,"EGR_STUCK_CLOSED, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1652,C1505,gaslab/data/gas_lab_ontology.yaml,491,HC,100 – 20000,ppm,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1653,C1506,gaslab/data/gas_lab_ontology.yaml,492,CO,0.5 – 15.0,% vol,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1653,C1506,gaslab/data/gas_lab_ontology.yaml,492,CO,0.0 – 0.5,% vol,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1654,C1507,gaslab/data/gas_lab_ontology.yaml,493,CO2,0.0 – 14.5,% vol,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1655,C1508,gaslab/data/gas_lab_ontology.yaml,494,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_STUCK_OPEN, idle baseline",INTERNAL_PARAMETER,,
 W1656,C1509,gaslab/data/gas_lab_ontology.yaml,495,NOx,0 – 100,ppm,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
