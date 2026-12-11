@@ -29,7 +29,26 @@ branch `audit-T-AUD-fixes-20261211`, which already exists. Tier 2: the wording i
 - **Runs real compute: NO.**
 - **Expected wall-clock: 30 min.** Stop rule: at 50 min, commit what passes, write `## Time` and a partial RESULT,
   then stop.
-- **Plan: NONE.** R1-R4 decide every choice.
+- **Plan: NONE.** R1-R4 decide every choice, as amended by R5. R5 overrides R1 and R2 where they disagree.
+
+**R5 Correction 1 (Cowork, 2026-12-11, after the hard hand-back B35).** The first run reverted itself; its commits
+are `28e57d6e` and `ae001ea7`, and the record is `progress_notes/T-AUD-519.blocker.json`.
+- R5a. `repo/labs/gaslab/wiki/04_inter_gas_grammar_validity_gates.md:171` keeps its three numbers. They are the
+  wiki partner of the gaslab code calibration `rule_engine.py:165-166` (GK0143/GK0144, crosscheck MATCH with
+  W0334/W0335), which is the BIASED_LOW, air-reference-side case. Add the two-pathway text only, and say that the numbers
+  are the air-reference-side (rich) case. W0333-W0335 stay as they are, so no reference to them dangles.
+- R5b. Line 107 of the 05 file keeps the switch-rate as its ruled fix value: a poisoned sensor switches slowly, and fewer
+  than 8 crossings per 10 s at 2500 rpm is out of specification (RULINGS W0477, PARTLY, T-AUD-463).
+  - Set W0477 `value` to `< 8`.
+  - Keep its RULINGS row, and change its status to CONFIRMED with the note `CONFIRMED after fix (T-AUD-519)`.
+  - Retire only W0476 and W0478-W0482.
+- R5c. Clear every reference to a retired claim. Use `grep -rn 'W047[689]\|W048[012]' --include=*.csv repo/labs
+  repo/apps` to find them.
+  - Empty the `same_as` cells that name a retired claim: in `claims.csv`, and OW0298 in
+    `repo/apps/wired/audit_tasks/labaudit/obdlab_wiki_claims.csv`.
+  - Remove the RULINGS rows W0476 and W0479.
+  - Report each cleared cell in the RESULT.
+- R5d. Added to Files to touch: `repo/apps/wired/audit_tasks/labaudit/obdlab_wiki_claims.csv` (MODIFY: R5c).
 - **Overnight:** yes.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
 
@@ -138,6 +157,7 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/gaslab/audit_tasks/wikiaudit/FACT_MEMBERS.csv` (MODIFY: R2)
 - `repo/apps/wired/audit_tasks/labaudit/dtclab_wiki_candidates.csv` (MODIFY: R2)
 - `repo/apps/wired/audit_tasks/labaudit/dtclab_wiki_claims.csv` (MODIFY: R2)
+- `repo/apps/wired/audit_tasks/labaudit/obdlab_wiki_claims.csv` (MODIFY: R5c)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-519.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-519.md` (CREATE)
 

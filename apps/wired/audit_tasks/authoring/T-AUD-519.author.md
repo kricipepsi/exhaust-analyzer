@@ -38,3 +38,6 @@ T-AUD-519: silicon poisoning two-pathway text on 7 lines; W0476-0482 and W0333-0
 
 ### Cold read ###
 cold read 2026-12-11: skipped, plan-gated (Plan: NONE; no contradiction grep hit).
+
+### Correction history ###
+- 2026-12-11 correction 1 (R5), after hard hand-back B35. Author defect: R2 retired claims without sweeping their references (same_as cells in claims.csv and OW0298; GK0143/GK0144 crosscheck), and it dropped W0477 although it is ruled. Ruled: keep the 04:171 numbers (the code calibration partner), keep W0477 at its fix value, retire only W0476 and W0478-W0482, and clear their references. Lost alternative: retiring the code calibration too; that is a code row with no source in hand.
