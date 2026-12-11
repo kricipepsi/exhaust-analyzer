@@ -408,7 +408,7 @@ faults:
         route_appears_in_states: [REGULATORY_HIGH_IDLE]   # vocab: GAS_VOCABULARY §7 — 2500 RPM / high-idle bucket
         signature:
           hc: { min: 250, max: 20000 }                    # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 250 ppm; vocab: GAS_VOCABULARY §2 analyser max
-          co: { min: 0.8, max: 15.0 }                     # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 0.8 %; vocab: GAS_VOCABULARY §2 analyser max
+          co: { min: 0.8, max: 1.5 }                      # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 0.8 %; vocab: GAS_VOCABULARY §10.2 mild_rich.max (W1620, T-AUD-557)
           lambda: { min: 0.97, max: 1.03 }                # wiki: GAS_WIKI §7.23.1 — λ ~ 1.0
 
   # --- §7.23 ---------------------------------------------------------------

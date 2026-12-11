@@ -222,3 +222,10 @@ def test_t_aud_534_egr_stuck_open_co() -> None:
     """T-AUD-534 R1: EGR_STUCK_OPEN CO box is low (stuck-open EGR at idle = misfire: high HC, high O2, low CO)."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_STUCK_OPEN"]["signature"]
     assert signature["co"] == {"min": 0.0, "max": 0.5}  # W1653: Smart Tech (T-AUD-531)
+
+
+def test_t_aud_557_rings_2500_co() -> None:
+    """T-AUD-557 R1: WORN_PISTON_RINGS high-idle route CO box is a mild rich (fuel-diluted oil; 15 % is not petrol exhaust)."""
+    edges = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["differentiator_edges"]
+    (route,) = [e for e in edges if e.get("routes_to") == "WORN_PISTON_RINGS"]
+    assert route["signature"]["co"] == {"min": 0.8, "max": 1.5}  # W1620: GAS_VOCABULARY §10.2 mild_rich.max (T-AUD-539)
