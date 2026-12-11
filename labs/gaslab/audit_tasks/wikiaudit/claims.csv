@@ -553,7 +553,7 @@ W0558,C0450,wiki/06a_fault_atlas_oil_mechanical.md,22,,,,,NON_DOMAIN,,
 W0559,C0452,wiki/06a_fault_atlas_oil_mechanical.md,31,,,,,NON_DOMAIN,,
 W0560,C0454,wiki/06a_fault_atlas_oil_mechanical.md,39,lambda,≈ 1.0,-,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD,,"the relation and summary for the same fault give HC 150–300 ppm, O2 1.5–3.0 % and a false-lean λ (W0664, W0678), not a near-unchanged vector with λ ≈ 1.0"
 W0561,C0455,wiki/06a_fault_atlas_oil_mechanical.md,44,HC,> 100,ppm,"GDI_INTAKE_VALVE_CARBON, idle",DIAGNOSTIC_THRESHOLD,,
-W0562,C0455,wiki/06a_fault_atlas_oil_mechanical.md,44,lambda,> 1.0 at idle → ≈ 1.0 at 2500 rpm,-,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,,
+W0562,C0455,wiki/06a_fault_atlas_oil_mechanical.md,44,lambda,below 1.0 (rich) at idle → ≈ 1.0 at 2500 rpm,-,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,,
 W0563,C0456,wiki/06a_fault_atlas_oil_mechanical.md,45,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W0564,C0456,wiki/06a_fault_atlas_oil_mechanical.md,45,GDI in-scope model years,2000–2010,year,GDI vehicles,INTERNAL_PARAMETER,,"European GDI cars were sold from 1997 (Mitsubishi Carisma GDI), so 1997–1999 GDI vehicles sit inside the 1990–2010 envelope but outside this window"
 W0565,C0457,wiki/06a_fault_atlas_oil_mechanical.md,49,CO,> 3.0,% vol,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,,the relation and summary for the same fault give CO 2.0–5.0 % (W0668)
@@ -658,7 +658,7 @@ W0663,C0490,wiki/06a_fault_atlas_oil_mechanical.md,127,,,,,NON_DOMAIN,,
 W0664,C0491,wiki/06a_fault_atlas_oil_mechanical.md,131,HC,150–300,ppm,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD,,
 W0665,C0491,wiki/06a_fault_atlas_oil_mechanical.md,131,O2,low,% vol,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD,,
 W0666,C0492,wiki/06a_fault_atlas_oil_mechanical.md,133,HC,250–600,ppm,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,,
-W0667,C0492,wiki/06a_fault_atlas_oil_mechanical.md,133,O2,0.8–2.0,% vol,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,,
+W0667,C0492,wiki/06a_fault_atlas_oil_mechanical.md,133,O2,< 0.5,% vol,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,,
 W0668,C0493,wiki/06a_fault_atlas_oil_mechanical.md,136,CO,2.0–5.0,% vol,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,,the gas vector for the same fault gives CO > 3.0 % (W0565)
 W0669,C0493,wiki/06a_fault_atlas_oil_mechanical.md,136,lambda,< 0.90,-,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,,the gas vector for the same fault gives λ < 0.85 (W0566)
 W0670,C0494,wiki/06a_fault_atlas_oil_mechanical.md,140,HC,300–500,ppm,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,W0573,
@@ -670,9 +670,9 @@ W0675,C0496,wiki/06a_fault_atlas_oil_mechanical.md,144,HC,> 500,ppm,"POA severe 
 W0676,C0497,wiki/06a_fault_atlas_oil_mechanical.md,147,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W0677,C0498,wiki/06a_fault_atlas_oil_mechanical.md,151,CO,~0,% vol,POA turbo-seal sub-mode,DIAGNOSTIC_THRESHOLD,W0662,
 W0678,C0499,wiki/06a_fault_atlas_oil_mechanical.md,156,HC,150–300,ppm,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD,W0664,
-W0679,C0499,wiki/06a_fault_atlas_oil_mechanical.md,156,O2,1.5–3.0,% vol,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD,W0665,
+W0679,C0499,wiki/06a_fault_atlas_oil_mechanical.md,156,O2,low,-,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD,W0665,
 W0680,C0500,wiki/06a_fault_atlas_oil_mechanical.md,157,HC,250–600,ppm,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,W0666,
-W0681,C0500,wiki/06a_fault_atlas_oil_mechanical.md,157,O2,0.8–2.0,% vol,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,W0667,
+W0681,C0500,wiki/06a_fault_atlas_oil_mechanical.md,157,O2,< 0.5,% vol,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,W0667,
 W0682,C0501,wiki/06a_fault_atlas_oil_mechanical.md,158,CO,2.0–5.0,% vol,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,W0668,as W0668: the gas vector gives CO > 3.0 % (W0565)
 W0683,C0501,wiki/06a_fault_atlas_oil_mechanical.md,158,lambda,< 0.90,-,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,W0669,as W0669: the gas vector gives λ < 0.85 (W0566)
 W0684,C0502,wiki/06a_fault_atlas_oil_mechanical.md,160,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,

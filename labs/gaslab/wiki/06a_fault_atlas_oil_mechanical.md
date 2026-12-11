@@ -41,8 +41,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 ### FAULT_GDI_INTAKE_VALVE_CARBON — carbon on intake valves (GDI only) {#FAULT_GDI_INTAKE_VALVE_CARBON}
 - **chemical_state:** `GDI_INTAKE_VALVE_CARBON` · **dna_gate:** `fuel_delivery_type = GDI` · **match_class:** SPECIFIC
-- **gas_vector:** HC **> 100 ppm at idle** | CO low–moderate | CO₂ low–moderate | O₂ **high** | NOₓ variable | λ **> 1.0 at idle → ≈ 1.0 at 2500 RPM**
-- **discriminator:** no port-wash on GDI → carbon builds on valve backs; localised lean pockets create a lean-misfire look at idle that **clears substantially at 2500 RPM** as air velocity overcomes the restriction. True lean/vacuum-leak faults do not normalise the same way (→ TEST_RPM_SEPARATION_MATRIX). In-scope for 2000–2010 GDI vehicles only.
+- **gas_vector:** HC **> 100 ppm at idle** | CO low–moderate | CO₂ low–moderate | O₂ **low (below 0.5 %)** | NOₓ variable | λ **below 1.0 (rich) at idle → ≈ 1.0 at 2500 RPM**
+- **discriminator:** no port-wash on GDI → carbon builds on valve backs; the deposits choke airflow and soak up fuel, so the idle runs rich with large negative fuel trim (MOTOR 2018) and **clears substantially at 2500 RPM** as air velocity overcomes the restriction. True lean/vacuum-leak faults do not normalise the same way (→ TEST_RPM_SEPARATION_MATRIX). In-scope for 2000–2010 GDI vehicles only.
 
 ### FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — unmetered fuel via FPR vacuum line {#FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE}
 - **chemical_state:** `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE` · **dna_gate:** none (FPR universal) · **match_class:** SPECIFIC
@@ -130,7 +130,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 **FAULT_FLAT_CAMSHAFT** INDICATES **FLAT_CAMSHAFT** — HC 150–300 (low to moderate), O₂ low, CO₂ low, CO low to moderate (Emissions Digital)
 **FAULT_FLAT_CAMSHAFT** DISAMBIGUATED_BY **persists at both RPMs** — no cleanup
-**FAULT_GDI_INTAKE_VALVE_CARBON** INDICATES **GDI_INTAKE_VALVE_CARBON** — HC 250–600, O₂ 0.8–2.0 %, CO low
+**FAULT_GDI_INTAKE_VALVE_CARBON** INDICATES **GDI_INTAKE_VALVE_CARBON** — HC 250–600, O₂ below 0.5 %, CO low
 **FAULT_GDI_INTAKE_VALVE_CARBON** GATED_BY **fuel_delivery_type = GDI**
 **FAULT_GDI_INTAKE_VALVE_CARBON** DISAMBIGUATED_BY **TEST_RPM_SEPARATION_MATRIX**
 **FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE** INDICATES **VACUUM_REGULATOR_DIAPHRAGM_RUPTURE** — CO 2.0–5.0 %, λ < 0.90, HC moderate
@@ -153,8 +153,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 ## Core Entities
 
-- **FAULT_FLAT_CAMSHAFT** — `FLAT_CAMSHAFT`, SPECIFIC. HC 150–300, O₂ 1.5–3.0 %, λ false-lean, persists at both RPMs. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_GDI_INTAKE_VALVE_CARBON** — `GDI_INTAKE_VALVE_CARBON`, SPECIFIC. HC 250–600, O₂ 0.8–2.0 %. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_FLAT_CAMSHAFT** — `FLAT_CAMSHAFT`, SPECIFIC. HC 150–300, O₂ low, λ ≈ 1, persists at both RPMs. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_GDI_INTAKE_VALVE_CARBON** — `GDI_INTAKE_VALVE_CARBON`, SPECIFIC. HC 250–600, O₂ below 0.5 %. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE** — `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE`, SPECIFIC. CO 2.0–5.0 %, λ < 0.90. FPR diaphragm failure draws fuel through vacuum line. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_GDI_HPFP_INTERNAL_SEAL_LEAK** — `GDI_HPFP_INTERNAL_SEAL_LEAK`, SPECIFIC. Fuel dilution into oil. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_WORN_VALVE_SEALS** — `WORN_VALVE_SEALS`, SPECIFIC. HC drops sharply idle→2500. Consumer: `gaslab.resolution.apply_differentiators` + `CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR`.
