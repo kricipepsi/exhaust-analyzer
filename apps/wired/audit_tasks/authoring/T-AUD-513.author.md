@@ -40,3 +40,6 @@ T-AUD-513: comlab no-load ΔNOx EGR rule (CK0013/CW0445) removed or reworked (pl
 
 ### Cold read ###
 Not run: Plan REQUIRED.
+
+### Correction history ###
+- 2026-12-11: plan approved (option a) with corrections C1-C3 from the Codex plan review (`C:/4DApp/recheck/codex/T-AUD-513_plan_review.md`, PROCEED AFTER CORRECTIONS). Codex asked to remove a CW0445 RULINGS row; none exists (re-derived), so nothing is removed.
