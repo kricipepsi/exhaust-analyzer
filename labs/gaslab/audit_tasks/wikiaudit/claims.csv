@@ -1668,7 +1668,7 @@ W1667,C1528,gaslab/data/gas_lab_ontology.yaml,525,O2,0.0 – 0.5,% vol,"EVAP_CAN
 W1668,C1529,gaslab/data/gas_lab_ontology.yaml,526,NOx band (unconstrained),0 – 5000,ppm,"EVAP_CANISTER_SATURATED, idle baseline",INTERNAL_PARAMETER,,
 W1669,C1530,gaslab/data/gas_lab_ontology.yaml,527,lambda,0.5 – 1.0,-,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1670,C1534,gaslab/data/gas_lab_ontology.yaml,535,HC,500 – 20000,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1671,C1535,gaslab/data/gas_lab_ontology.yaml,536,CO,1.5 – 15.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1671,C1535,gaslab/data/gas_lab_ontology.yaml,536,CO,0.0 – 0.5,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1672,C1536,gaslab/data/gas_lab_ontology.yaml,537,CO2,0.0 – 14.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1673,C1537,gaslab/data/gas_lab_ontology.yaml,538,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",INTERNAL_PARAMETER,,
 W1674,C1538,gaslab/data/gas_lab_ontology.yaml,539,NOx,0 – 100,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,

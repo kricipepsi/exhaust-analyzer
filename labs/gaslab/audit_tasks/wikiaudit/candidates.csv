@@ -1533,7 +1533,7 @@ C1531,gaslab/data/gas_lab_ontology.yaml,529,a9e8a5b029,NON_DOMAIN,# --- §7.29 -
 C1532,gaslab/data/gas_lab_ontology.yaml,531,bcd7b10778,NON_DOMAIN,"citation: ""GAS_WIKI §7.29"""
 C1533,gaslab/data/gas_lab_ontology.yaml,533,7090d7ce4a,NON_DOMAIN,requires_dtc: true               # wiki: GAS_WIKI §7.29 — EGR dilution misfire requires EGR_HISTORY DTC evidence
 C1534,gaslab/data/gas_lab_ontology.yaml,535,bd13effbdd,,"hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.29 — elevated from dilution-induced incomplete burn"
-C1535,gaslab/data/gas_lab_ontology.yaml,536,305aa80a2f,,"co:  { min: 1.5, max: 15.0 }   # wiki: GAS_WIKI §7.29 — combustion occurring; key differentiator from dead-cylinder misfire"
+C1535,gaslab/data/gas_lab_ontology.yaml,536,a490f412fc,,"co:  { min: 0.0, max: 0.5 }    # T-AUD-506: EGR dilution = high HC, low or normal CO (W1671)"
 C1536,gaslab/data/gas_lab_ontology.yaml,537,1492531bd8,,"co2: { min: 0.0, max: 14.0 }   # wiki: GAS_WIKI §7.29 — diluted by inert exhaust gas"
 C1537,gaslab/data/gas_lab_ontology.yaml,538,c33ab8a4ea,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.29 — variable; inert gas crowds out fresh air"
 C1538,gaslab/data/gas_lab_ontology.yaml,539,e0434f5c08,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.29 — flame temp suppressed by inert gas dilution"
