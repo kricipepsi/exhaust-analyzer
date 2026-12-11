@@ -325,9 +325,9 @@ faults:
       hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
       co:  { min: 0.0, max: 1.5 }    # wiki: GAS_WIKI §7.18 — low–moderate
       co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.18 — low–moderate
-      o2:  { min: 2.0, max: 22.0 }   # wiki: GAS_WIKI §7.18 — high
+      o2:  { min: 0.0, max: 0.5 }    # T-AUD-560: GDI carbon runs rich, O2 low (W1585; MOTOR 2018)
       nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.18 — variable
-      lambda: { min: 1.0, max: 2.5 } # wiki: GAS_WIKI §7.18 — > 1.0 at idle
+      lambda: { min: 0.85, max: 1.0 } # T-AUD-560: rich, λ < 1; floor above VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (< 0.85)
     differentiator_edges:
       - type: rpm_differential
         note: "clears_at_2500_rpm per GAS_WIKI §7.18"    # wiki: GAS_WIKI §7.18

@@ -235,3 +235,9 @@ def test_t_aud_558_rings_idle_hc() -> None:
     """T-AUD-558 R1: WORN_PISTON_RINGS idle HC box is raised (worn rings raise HC, most at low rpm)."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["signature"]
     assert signature["hc"] == {"min": 100, "max": 300}  # W1611: Smart Tech, Smog Tech (T-AUD-539)
+
+
+def test_t_aud_560_gdi_carbon_rich() -> None:
+    """T-AUD-560 R1: GDI_INTAKE_VALVE_CARBON O2 box is low (intake-valve carbon runs rich with a large negative trim)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["GDI_INTAKE_VALVE_CARBON"]["signature"]
+    assert signature["o2"] == {"min": 0.0, "max": 0.5}  # W1585: MOTOR 2018; SAE 1999-01-1498 (T-AUD-544)
