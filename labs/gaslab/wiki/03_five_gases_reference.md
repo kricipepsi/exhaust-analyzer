@@ -139,7 +139,7 @@ Thermal NO formation becomes significant above ~1800 K (~1500 °C) peak temperat
 | Carbon dioxide | CO₂ | 14.5 – 16.0 % | Low (< 12 %) | Low (< 12 %) | Very low (< 10 %) |
 | Oxygen | O₂ | 0 – 0.35 % | Low (< 0.2 %) | High (> 1.0 %) | High (> 4.0 %) |
 | Nitric oxide | NOₓ | < 100 ppm | Very low | Very high | Low |
-| Lambda | λ | 0.995 – 1.005 | < 1.000 | > 1.000 | > 1.000 (false-lean) |
+| Lambda | λ | 0.995 – 1.005 | < 1.000 | > 1.000 | ≈ 1.000 (misfire-immune, within ± 5 %; read HC, not λ) |
 
 ## 3.7 Sensor cross-sensitivity reference {#CONCEPT_CROSS_SENSITIVITY}
 
