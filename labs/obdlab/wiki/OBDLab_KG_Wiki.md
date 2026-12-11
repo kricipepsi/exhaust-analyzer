@@ -984,12 +984,12 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 
 | PID | SI | StI | Reasoning |
 |---|---|---|---|
-| STFT | Positive (5–15%) at idle | Near 0% at stress idle | Carbon disrupts idle mixture; clears at higher airflow |
+| STFT | Negative (rich correction) at idle | Near 0% at stress idle | Carbon chokes airflow and soaks fuel: the idle runs rich (MOTOR 2018); clears at higher airflow |
 | Misfire counters | Random at idle | Disappears at elevated RPM | Flow restriction at low valve lift |
 | MAP | Normal or slightly high | Normal | Carbon reduces effective flow |
-| Wideband λ | Slightly lean (1.05) at idle | Normal (1.00) | Corrects at RPM |
+| Wideband λ | Below 1 (rich) at idle | Normal (1.00) | Corrects at RPM |
 
-*Without DTC: Idle misfire / lean trims that clear at stress idle in GDI engine. True lean (Profile 3) persists across the full RPM range.*
+*Without DTC: Idle misfire with negative (rich) trims that clears at stress idle in a GDI engine. A true lean (Profile 3) gives positive trims across the full RPM range.*
 
 ---
 

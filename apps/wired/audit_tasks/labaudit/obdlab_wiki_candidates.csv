@@ -327,9 +327,9 @@ C0325,wiki/OBDLab_KG_Wiki.md,957,b2c95af07c,,### Profile 16 — `WORN_ENGINE`
 C0326,wiki/OBDLab_KG_Wiki.md,962,4700a9f740,,| MAP | Slightly lower vacuum (35 kPa vs 30) | Lower than normal | Vacuum loss |
 C0327,wiki/OBDLab_KG_Wiki.md,970,3e9952b0c8,,### Profile 17 — `FLAT_CAMSHAFT`
 C0328,wiki/OBDLab_KG_Wiki.md,983,302a59ca89,,### Profile 18 — `GDI_INTAKE_VALVE_CARBON`
-C0329,wiki/OBDLab_KG_Wiki.md,987,9c5d64e0af,,| STFT | Positive (5–15%) at idle | Near 0% at stress idle | Carbon disrupts idle mixture; clears at higher airflow |
-C0330,wiki/OBDLab_KG_Wiki.md,990,8fe145ba9b,,| Wideband λ | Slightly lean (1.05) at idle | Normal (1.00) | Corrects at RPM |
-C0331,wiki/OBDLab_KG_Wiki.md,992,62b5191633,,*Without DTC: Idle misfire / lean trims that clear at stress idle in GDI engine. True lean (Profile 3) persists across the full RPM range.*
+C0329,wiki/OBDLab_KG_Wiki.md,987,2432cd533f,,| STFT | Negative (rich correction) at idle | Near 0% at stress idle | Carbon chokes airflow and soaks fuel: the idle runs rich (MOTOR 2018); clears at higher airflow |
+C0330,wiki/OBDLab_KG_Wiki.md,990,247dbe63fc,,| Wideband λ | Below 1 (rich) at idle | Normal (1.00) | Corrects at RPM |
+C0331,wiki/OBDLab_KG_Wiki.md,992,03f0620a7d,,*Without DTC: Idle misfire with negative (rich) trims that clears at stress idle in a GDI engine. A true lean (Profile 3) gives positive trims across the full RPM range.*
 C0332,wiki/OBDLab_KG_Wiki.md,996,651d4661ba,,### Profile 19 — `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE`
 C0333,wiki/OBDLab_KG_Wiki.md,1000,5db61774a0,,| STFT | Very negative (−20 to −30%) | Very negative | ECU pulls fuel aggressively |
 C0334,wiki/OBDLab_KG_Wiki.md,1002,2ca652d227,,| Wideband λ | Very rich (λ < 0.85) | Very rich | Unmetered fuel via vacuum hose |
