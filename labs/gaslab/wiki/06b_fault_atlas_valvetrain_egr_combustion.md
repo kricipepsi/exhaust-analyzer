@@ -128,7 +128,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 | `CATALYST_OVERWHELMED` | all four gases off + NOₓ > 500 | multi-fault | has_catalyst |
 | `SAMPLE_INVALID` | triangle ∉ [14, 18] | always halts | any |
 | `TIMING_OVER_ADVANCED` | NOₓ very high at 2500, others normal | pinging audible | any |
-| `TIMING_RETARDED` | NOₓ very low, HC high, λ false-lean | cat / exhaust hot | any |
+| `TIMING_RETARDED` | NOₓ very low, HC high, λ ≈ 1 (closed loop) | cat / exhaust hot | any |
 | `O2_SENSOR_BIASED_LOW` | chem rich + ECU perceives lean | OBD trims +ve; Δλ 0.15–0.23 | any |
 | `O2_SENSOR_BIASED_HIGH` | chem lean + ECU perceives rich | OBD trims −ve | any |
 | `WORN_ENGINE` | HC moderate, CO slight, λ ~1, flat across RPM | absence of POA | any |

@@ -90,15 +90,15 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 ### FAULT_TIMING_OVER_ADVANCED — Over-Advanced Ignition Timing (spark firing too early) {#FAULT_TIMING_OVER_ADVANCED}
 - **chemical_state:** `TIMING_OVER_ADVANCED` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector (idle):** HC slight increase (120–250 ppm) | CO slight (0.10–0.30 %) | CO₂ 11.5–13 % | O₂ 0.8–1.5 % | NOₓ 20–60 | λ 1.01–1.04
+- **gas_vector (idle):** HC slight increase (120–250 ppm) | CO slight (0.10–0.30 %) | CO₂ 13–16 % | O₂ 0–0.5 % | NOₓ 20–60 | λ 0.97–1.03 (closed loop holds λ)
 - **gas_vector (2500 RPM):** NOₓ **very high (> 1200 ppm)**, others near normal | λ ≈ 1.0–1.06
 - **discriminator** `[v2: q7]`: the signature is **RPM-dependent** — at idle thermal energy is low so NOₓ barely moves; at 2500 RPM under load peak temps exceed ~1800 K (~1500 °C) and NOₓ spikes hard while the closed loop holds λ ≈ 1.0 with normal MAP. Distinct from → FAULT_HIGH_COMBUSTION_TEMP by the clean idle and the NOₓ-only high-idle spike. Pinging often audible. Carbon deposits / head machining raise effective compression and mimic this. Distinct from the *cam*-timing family (→ FAULT_CAM_TIMING_ADVANCED, → FAULT_CAM_TIMING_RETARDED_MAP, → FAULT_CAM_TIMING_RETARDED_MAF, GASWIKI-06B), which show rough idle and a λ offset *at idle* rather than a clean idle with a NOₓ-only high-idle spike.
 
 ### FAULT_TIMING_RETARDED — Retarded Ignition Timing (spark firing too late) {#FAULT_TIMING_RETARDED}
 - **chemical_state:** `TIMING_RETARDED` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector (idle):** HC **300–800 ppm** | CO 0.05–0.15 % | CO₂ **< 11 %** | O₂ **1.5–3.5 %** | NOₓ **0–5 ppm** | λ **1.05–1.15 (false lean)**
-- **gas_vector (2500 RPM):** HC 250–600 ppm | CO₂ 9–11.5 % | NOₓ near zero | λ 1.04–1.12
-- **discriminator** `[v2: q7]`: late combustion continues into the exhaust stroke — peak temp and NOₓ collapse, EGT rises, cat/pipe run hot. The excess unreacted O₂ shifts the **calculated** λ artificially lean even though delivered AFR is stoichiometric (a chemistry-reads-lean / engine-is-fine case). HC stays high across both speeds; NOₓ stays near zero at both. Check base timing, cam timing, CKP sensor. This is the *ignition*-retard signature; a mechanically retarded *cam* routes instead to → FAULT_CAM_TIMING_RETARDED_MAP (rich) or → FAULT_CAM_TIMING_RETARDED_MAF (lean) per the load-calc system (GASWIKI-06B).
+- **gas_vector (idle):** HC **300–800 ppm** | CO 0.05–0.15 % | CO₂ 11–16 % (no change; lower only when very retarded) | O₂ **0–0.5 %** | NOₓ **0–5 ppm** | λ **0.97–1.03** (closed loop holds λ)
+- **gas_vector (2500 RPM):** HC 250–600 ppm | CO₂ 9–11.5 % | NOₓ near zero | λ 0.97–1.03
+- **discriminator** `[v2: q7]`: late combustion continues into the exhaust stroke — peak temp and NOₓ collapse, EGT rises, cat/pipe run hot. The closed loop holds λ near 1 (0.97–1.03), so O₂ stays low and the calculated λ does not read lean (FirstFives; EPA Bozek, RULINGS W0464/GK0083). HC stays high across both speeds; NOₓ stays near zero at both. Check base timing, cam timing, CKP sensor. This is the *ignition*-retard signature; a mechanically retarded *cam* routes instead to → FAULT_CAM_TIMING_RETARDED_MAP (rich) or → FAULT_CAM_TIMING_RETARDED_MAF (lean) per the load-calc system (GASWIKI-06B).
 
 ### FAULT_O2_SENSOR_BIASED_LOW — sensor voltage biased low (signals false lean), ECU enriches {#FAULT_O2_SENSOR_BIASED_LOW}
 - **chemical_state:** `O2_SENSOR_BIASED_LOW` · **dna_gate:** none · **match_class:** SPECIFIC (DEFINITIVE when → RULE_LAMBDA_MISMATCH fires)
@@ -141,7 +141,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 **FAULT_TIMING_OVER_ADVANCED** INDICATES **TIMING_OVER_ADVANCED** — clean idle, NOₓ spikes at 2500 RPM (> 1200 ppm)
 **FAULT_TIMING_OVER_ADVANCED** DISAMBIGUATED_BY **RPM-dependence** — distinct from FAULT_HIGH_COMBUSTION_TEMP and CAM_TIMING_* family
 **FAULT_TIMING_OVER_ADVANCED** CONSUMES **GasLabDnaView.cylinder_count** via `inferred_misfiring_cylinder_count`
-**FAULT_TIMING_RETARDED** INDICATES **TIMING_RETARDED** — HC 300–800, CO₂ < 11 %, NOₓ near zero, λ false-lean
+**FAULT_TIMING_RETARDED** INDICATES **TIMING_RETARDED** — HC 300–800, NOₓ near zero, λ ≈ 1 (closed loop)
 **FAULT_TIMING_RETARDED** DISAMBIGUATED_BY **ignition-retard** vs **cam-retard** (routes to CAM_TIMING_RETARDED_MAP/_MAF)
 **FAULT_O2_SENSOR_BIASED_LOW** INDICATES **O2_SENSOR_BIASED_LOW** — λ(chem) rich, ECU perceives lean, Δλ ≈ 0.15–0.23
 **FAULT_O2_SENSOR_BIASED_LOW** VERIFIED_BY **RULE_LAMBDA_MISMATCH** (DEFINITIVE when fires)
@@ -167,7 +167,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 - **FAULT_CATALYST_OVERWHELMED** — `CATALYST_OVERWHELMED`, SPECIFIC. Multi-fault escalation to COMLab. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_SAMPLE_INVALID** — `SAMPLE_INVALID`, DEFINITIVE (via GATE_TRIANGLE). Triangle sum outside [14,18]. Consumer: `gaslab.validity_gates.sample_validity`.
 - **FAULT_TIMING_OVER_ADVANCED** — `TIMING_OVER_ADVANCED`, SPECIFIC. Clean idle, NOₓ spike at 2500 RPM > 1200. RPM-dependent; distinct from CAM_TIMING_* family. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_TIMING_RETARDED** — `TIMING_RETARDED`, SPECIFIC. HC 300–800, CO₂ < 11 %, NOₓ near zero, λ false-lean. Ignition-retard; distinct from cam-retard. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_TIMING_RETARDED** — `TIMING_RETARDED`, SPECIFIC. HC 300–800, NOₓ near zero, λ ≈ 1 (closed loop). Ignition-retard; distinct from cam-retard. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_O2_SENSOR_BIASED_LOW** — `O2_SENSOR_BIASED_LOW`, SPECIFIC→DEFINITIVE (via RULE_LAMBDA_MISMATCH). λ(chem) rich, ECU lean, Δλ 0.15–0.23. Consumer: `rule_engine._definitive_match`.
 - **FAULT_O2_SENSOR_BIASED_HIGH** — `O2_SENSOR_BIASED_HIGH`, SPECIFIC→DEFINITIVE (via RULE_LAMBDA_MISMATCH). λ(chem) lean, ECU rich. Consumer: `rule_engine._definitive_match`.
 - **FAULT_WORN_ENGINE** — `WORN_ENGINE`, CATCH_ALL. Flat lazy at both speeds, no RPM cleanup. Consumer: `rule_engine._candidate_rank` (last-ranked fallback).
