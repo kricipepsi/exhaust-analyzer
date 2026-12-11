@@ -1602,7 +1602,7 @@ W1607,C1440,gaslab/data/gas_lab_ontology.yaml,384,O2,0.0 – 0.5,% vol,"WORN_VAL
 W1608,C1441,gaslab/data/gas_lab_ontology.yaml,385,NOx,0 – 100,ppm,"WORN_VALVE_SEALS, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1609,C1442,gaslab/data/gas_lab_ontology.yaml,386,lambda,0.97 – 1.03,-,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives λ 0.95–0.97 at idle for this fault (W0577)
 W1610,C1446,gaslab/data/gas_lab_ontology.yaml,393,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
-W1611,C1447,gaslab/data/gas_lab_ontology.yaml,395,HC,0 – 100,ppm,"WORN_PISTON_RINGS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives HC 100–150 ppm at idle for this fault (W0587)
+W1611,C1447,gaslab/data/gas_lab_ontology.yaml,395,HC,100 – 300,ppm,"WORN_PISTON_RINGS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives HC 100–150 ppm at idle for this fault (W0587)
 W1612,C1448,gaslab/data/gas_lab_ontology.yaml,396,CO,0.0 – 0.5,% vol,"WORN_PISTON_RINGS, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1613,C1449,gaslab/data/gas_lab_ontology.yaml,397,CO2,14.5 – 16.0,% vol,"WORN_PISTON_RINGS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 ~14 % at idle for this fault (W0588)
 W1614,C1450,gaslab/data/gas_lab_ontology.yaml,398,O2,0.0 – 0.5,% vol,"WORN_PISTON_RINGS, idle",DIAGNOSTIC_THRESHOLD,W0589,

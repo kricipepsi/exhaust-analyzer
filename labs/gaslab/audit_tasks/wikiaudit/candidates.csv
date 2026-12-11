@@ -1445,7 +1445,7 @@ C1443,gaslab/data/gas_lab_ontology.yaml,387,1a673bc128,NON_DOMAIN,differentiator
 C1444,gaslab/data/gas_lab_ontology.yaml,389,fbdd759611,NON_DOMAIN,# --- §7.22 ---------------------------------------------------------------
 C1445,gaslab/data/gas_lab_ontology.yaml,391,3da6c17fac,NON_DOMAIN,"citation: ""GAS_WIKI §7.22"""
 C1446,gaslab/data/gas_lab_ontology.yaml,393,243da8249e,,rpm_dependent: true              # wiki: GAS_WIKI §7.22 — worsens at 2500 RPM
-C1447,gaslab/data/gas_lab_ontology.yaml,395,8dd2f24bc5,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.22 — < 100 ppm at idle"
+C1447,gaslab/data/gas_lab_ontology.yaml,395,e00c96ede3,,"hc:  { min: 100, max: 300 }    # wiki: 06a FAULT_WORN_PISTON_RINGS idle 100–150 ppm; max below the 2500 RPM row's > 300 (W1611, T-AUD-558)"
 C1448,gaslab/data/gas_lab_ontology.yaml,396,53bb696a5b,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — low–normal at idle"
 C1449,gaslab/data/gas_lab_ontology.yaml,397,d6f75ca4c2,,"co2: { min: 14.5, max: 16.0 }  # wiki: GAS_WIKI §7.22 — normal at idle"
 C1450,gaslab/data/gas_lab_ontology.yaml,398,50a3ea1735,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — normal at idle"
