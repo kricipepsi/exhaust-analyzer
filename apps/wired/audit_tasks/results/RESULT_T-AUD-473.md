@@ -69,4 +69,13 @@ touched or staged.
 - Time was read from `date -u`: 5.5 minutes in total. The context use was not measured (ABSENT).
 
 ## Branch and log
-See the commit lines below. They were added after the commit.
+```
+$ git -C repo branch --show-current
+audit-T-AUD-446
+$ git -C repo log --oneline 3708e3bf..HEAD
+5ef703b1 ledger(T-AUD-471): accept; answer row T-AUD-504
+5d570ec7 audit(T-AUD-471): apply D27 ruling to RULINGS.csv; FACTS rebuilt
+339eece5 audit(T-AUD-473): rule D29 slice (11 facts: PARTLY=5 CONTRADICTED=1 OPEN=5, 2 questions)
+547d0a1c audit(T-AUD-471): RESULT
+```
+Base `3708e3bf` is the branch HEAD before this row committed (T-AUD-471). This RESULT update is a second commit on the same branch.
