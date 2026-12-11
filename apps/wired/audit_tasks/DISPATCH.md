@@ -16,123 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-446` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 446 |
-| `T-AUD-447` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 447 |
-| `T-AUD-448` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 448 |
-| `T-AUD-449` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 449 |
-| `T-AUD-450` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 450 |
-| `T-AUD-451` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 451 |
-| `T-AUD-452` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 452 |
-| `T-AUD-453` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 453 |
-| `T-AUD-454` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 454 |
-| `T-AUD-455` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 455 |
-| `T-AUD-456` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 456 |
-| `T-AUD-457` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 457 |
-| `T-AUD-458` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 458 |
-| `T-AUD-459` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 459 |
-| `T-AUD-460` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 460 |
-| `T-AUD-461` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 461 |
-| `T-AUD-462` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 462 |
-| `T-AUD-463` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 463 |
-| `T-AUD-464` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 464 |
-| `T-AUD-465` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 465 |
-| `T-AUD-466` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 466 |
-| `T-AUD-467` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 467 |
-| `T-AUD-468` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 468 |
-| `T-AUD-469` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 469 |
-| `T-AUD-470` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 470 |
-| `T-AUD-471` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 471 |
-| `T-AUD-472` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 472 |
-| `T-AUD-473` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | dslice 473 |
+| `T-AUD-506` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | gaslab egr dilution co 506 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-446` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-446.csv` gives each still-OPEN fact of slice D02 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-446_dslice_446(2).md`
-
-**`T-AUD-447` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-447.csv` gives each still-OPEN fact of slice D03 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-447_dslice_447(2).md`
-
-**`T-AUD-448` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-448.csv` gives each still-OPEN fact of slice D04 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-448_dslice_448(2).md`
-
-**`T-AUD-449` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-449.csv` gives each still-OPEN fact of slice D05 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-449_dslice_449(2).md`
-
-**`T-AUD-450` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-450.csv` gives each still-OPEN fact of slice D06 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-450_dslice_450(2).md`
-
-**`T-AUD-451` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-451.csv` gives each still-OPEN fact of slice D07 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-451_dslice_451(2).md`
-
-**`T-AUD-452` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-452.csv` gives each still-OPEN fact of slice D08 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-452_dslice_452(2).md`
-
-**`T-AUD-453` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-453.csv` gives each still-OPEN fact of slice D09 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-453_dslice_453(2).md`
-
-**`T-AUD-454` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-454.csv` gives each still-OPEN fact of slice D10 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-454_dslice_454(2).md`
-
-**`T-AUD-455` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-455.csv` gives each still-OPEN fact of slice D11 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-455_dslice_455(2).md`
-
-**`T-AUD-456` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-456.csv` gives each still-OPEN fact of slice D12 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-456_dslice_456(2).md`
-
-**`T-AUD-457` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-457.csv` gives each still-OPEN fact of slice D13 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-457_dslice_457(2).md`
-
-**`T-AUD-458` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-458.csv` gives each still-OPEN fact of slice D14 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-458_dslice_458(2).md`
-
-**`T-AUD-459` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-459.csv` gives each still-OPEN fact of slice D15 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-459_dslice_459(2).md`
-
-**`T-AUD-460` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-460.csv` gives each still-OPEN fact of slice D16 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-460_dslice_460(2).md`
-
-**`T-AUD-461` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-461.csv` gives each still-OPEN fact of slice D17 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-461_dslice_461(2).md`
-
-**`T-AUD-462` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-462.csv` gives each still-OPEN fact of slice D18 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-462_dslice_462(2).md`
-
-**`T-AUD-463` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-463.csv` gives each still-OPEN fact of slice D19 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-463_dslice_463(2).md`
-
-**`T-AUD-464` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-464.csv` gives each still-OPEN fact of slice D20 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-464_dslice_464(2).md`
-
-**`T-AUD-465` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-465.csv` gives each still-OPEN fact of slice D21 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-465_dslice_465(2).md`
-
-**`T-AUD-466` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-466.csv` gives each still-OPEN fact of slice D22 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-466_dslice_466(2).md`
-
-**`T-AUD-467` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-467.csv` gives each still-OPEN fact of slice D23 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-467_dslice_467(2).md`
-
-**`T-AUD-468` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-468.csv` gives each still-OPEN fact of slice D24 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-468_dslice_468(2).md`
-
-**`T-AUD-469` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-469.csv` gives each still-OPEN fact of slice D25 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-469_dslice_469(2).md`
-
-**`T-AUD-470` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-470.csv` gives each still-OPEN fact of slice D26 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-470_dslice_470(2).md`
-
-**`T-AUD-471` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-471.csv` gives each still-OPEN fact of slice D27 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-471_dslice_471(2).md`
-
-**`T-AUD-472` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-472.csv` gives each still-OPEN fact of slice D28 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-472_dslice_472(2).md`
-
-**`T-AUD-473` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/audit_tasks/wikiaudit/local_ruling/RULING_T-AUD-473.csv` gives each still-OPEN fact of slice D29 a verdict (CONFIRMED, PARTLY, CONTRADICTED, DESIGN_PARAMETER or OPEN) from a search of the
-  `repo\apps\wired\audit_tasks/T-AUD-473_dslice_473(2).md`
+**`T-AUD-506` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The CO box of GASLab EGR_DILUTION_MISFIRE reads `0.0 – 0.5` % (R1), as the ruled source says (EGR stuck open at idle gives high HC and low or normal CO), and the classifier stays correct: no healthy-C
+  `repo\apps\wired\audit_tasks/T-AUD-506_gaslab_egr_dilution_co_506(3).md`
 
 ## Distribution
 
-- **2/5** — 28: T-AUD-446, T-AUD-447, T-AUD-448, T-AUD-449, T-AUD-450, T-AUD-451, T-AUD-452, T-AUD-453, T-AUD-454, T-AUD-455, T-AUD-456, T-AUD-457, T-AUD-458, T-AUD-459, T-AUD-460, T-AUD-461, T-AUD-462, T-AUD-463, T-AUD-464, T-AUD-465, T-AUD-466, T-AUD-467, T-AUD-468, T-AUD-469, T-AUD-470, T-AUD-471, T-AUD-472, T-AUD-473
+- **3/5** — 1: T-AUD-506
