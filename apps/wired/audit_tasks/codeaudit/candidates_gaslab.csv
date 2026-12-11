@@ -1,34 +1,34 @@
 cand_id,file,line,sha,auto,text
 K0001,labs/gaslab/gaslab/audits.py,87,0ea6b105dd,NON_DOMAIN,"for j in range(i + 1, len(names)):"
 K0002,labs/gaslab/gaslab/audits.py,152,69dc6ca5ee,NON_DOMAIN,yaml_text = match.group(1)
-K0003,labs/gaslab/gaslab/brettschneider.py,42,aa34823629,NON_DOMAIN,if carbon_sum == 0:
-K0004,labs/gaslab/gaslab/brettschneider.py,45,fb5404f0bf,,return 1.0
-K0005,labs/gaslab/gaslab/brettschneider.py,47,f7a4a95b75,,lambda_4gas = (co2 + co / 2.0 + o2) / carbon_sum  # vocab: GAS_VOCABULARY §6
-K0006,labs/gaslab/gaslab/brettschneider.py,52,5e706c5e2f,NON_DOMAIN,if volumetric_sum > 0:
-K0007,labs/gaslab/gaslab/brettschneider.py,53,0b41b7d985,,vol_frac = volumetric_sum / 100.0  # vocab: GAS_VOCABULARY §6
-K0008,labs/gaslab/gaslab/brettschneider.py,54,4dd49caa04,,nox_correction = (nox_ppm / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
-K0009,labs/gaslab/gaslab/brettschneider.py,56,c6ababb137,,nox_correction = 0.0
-K0010,labs/gaslab/gaslab/contracts.py,22,87588af528,,Hcv: float = 1.85  # vocab: GAS_VOCABULARY §6 — hydrogen-to-carbon atomic ratio for pump petrol
-K0011,labs/gaslab/gaslab/contracts.py,23,18bbb04f26,,AFR_STOICH: float = 14.71  # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR (kg air / kg fuel)
-K0012,labs/gaslab/gaslab/contracts.py,24,d590e516c8,,HC_FACTOR: float = 0.0025  # vocab: GAS_VOCABULARY §6 — ppm HC → effective vol% in carbon-balance denominator
-K0013,labs/gaslab/gaslab/contracts.py,150,a8463151a0,,if not (0 <= self.hc <= 20_000):  # vocab: GAS_VOCABULARY §2
-K0014,labs/gaslab/gaslab/contracts.py,152,e856f6eb8c,,if not (0.0 <= self.co <= 15.0):  # vocab: GAS_VOCABULARY §2
-K0015,labs/gaslab/gaslab/contracts.py,154,2d56b44057,,if not (0.0 <= self.co2 <= 22.0):  # vocab: GAS_VOCABULARY §2
-K0016,labs/gaslab/gaslab/contracts.py,156,14376a5ddb,,if not (0.0 <= self.o2 <= 22.0):  # vocab: GAS_VOCABULARY §2
-K0017,labs/gaslab/gaslab/contracts.py,158,41fb00ff0d,,if not (0 <= self.nox <= 5_000):  # vocab: GAS_VOCABULARY §2
-K0018,labs/gaslab/gaslab/contracts.py,176,9fa7b05e49,,"gas_co: float = Field(..., ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
-K0019,labs/gaslab/gaslab/contracts.py,177,5c43332c19,,"gas_hc: int = Field(..., ge=0, le=20_000)  # vocab: GAS_VOCABULARY §2"
-K0020,labs/gaslab/gaslab/contracts.py,178,bed6addcba,,"gas_co2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
-K0021,labs/gaslab/gaslab/contracts.py,179,1528340ec0,,"gas_o2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
-K0022,labs/gaslab/gaslab/contracts.py,180,649f76be87,,"gas_nox: int = Field(..., ge=0, le=5_000)  # vocab: GAS_VOCABULARY §2"
-K0023,labs/gaslab/gaslab/contracts.py,181,673e5130e4,,"lambda_chem: float = Field(..., ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6"
-K0024,labs/gaslab/gaslab/contracts.py,184,131cf9493a,,"default=None, ge=0.5, le=2.0"
-K0025,labs/gaslab/gaslab/contracts.py,188,781aaa0564,,"default=None, ge=0, le=20_000"
-K0026,labs/gaslab/gaslab/contracts.py,191,f6d421128e,,"default=None, ge=0.0, le=15.0"
-K0027,labs/gaslab/gaslab/contracts.py,194,d19b2baba8,,"default=None, ge=0.0, le=22.0"
-K0028,labs/gaslab/gaslab/contracts.py,197,d19b2baba8,,"default=None, ge=0.0, le=22.0"
-K0029,labs/gaslab/gaslab/contracts.py,200,bf885100af,,"default=None, ge=0, le=5_000"
-K0030,labs/gaslab/gaslab/contracts.py,203,91b10de9e5,,"default=None, ge=0.5, le=2.5"
+K0003,labs/gaslab/gaslab/brettschneider.py,43,aa34823629,NON_DOMAIN,if carbon_sum == 0:
+K0004,labs/gaslab/gaslab/brettschneider.py,46,fb5404f0bf,,return 1.0
+K0005,labs/gaslab/gaslab/brettschneider.py,48,70a85256d2,,"# Water term: 3.5·CO2/(3.5·CO2 + CO) is the directive's 3.5/(3.5 + CO/CO2),"
+K0006,labs/gaslab/gaslab/brettschneider.py,64,5e706c5e2f,NON_DOMAIN,if volumetric_sum > 0:
+K0007,labs/gaslab/gaslab/brettschneider.py,65,0b41b7d985,,vol_frac = volumetric_sum / 100.0  # vocab: GAS_VOCABULARY §6
+K0008,labs/gaslab/gaslab/brettschneider.py,66,4dd49caa04,,nox_correction = (nox_ppm / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
+K0009,labs/gaslab/gaslab/brettschneider.py,68,c6ababb137,,nox_correction = 0.0
+K0010,labs/gaslab/gaslab/contracts.py,22,601461de03,,Hcv: float = 1.7261  # Directive 98/69/EC — fuel H/C atomic ratio; two analyser-recorded corpus λ values match it to four places
+K0011,labs/gaslab/gaslab/contracts.py,24,18bbb04f26,,AFR_STOICH: float = 14.71  # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR (kg air / kg fuel)
+K0012,labs/gaslab/gaslab/contracts.py,25,9e108fba14,,HC_FACTOR: float = 0.0006  # OIML R 99 K1 — ppm n-hexane → vol% carbon in the Brettschneider denominator (T-AUD-549)
+K0013,labs/gaslab/gaslab/contracts.py,151,a8463151a0,,if not (0 <= self.hc <= 20_000):  # vocab: GAS_VOCABULARY §2
+K0014,labs/gaslab/gaslab/contracts.py,153,e856f6eb8c,,if not (0.0 <= self.co <= 15.0):  # vocab: GAS_VOCABULARY §2
+K0015,labs/gaslab/gaslab/contracts.py,155,2d56b44057,,if not (0.0 <= self.co2 <= 22.0):  # vocab: GAS_VOCABULARY §2
+K0016,labs/gaslab/gaslab/contracts.py,157,14376a5ddb,,if not (0.0 <= self.o2 <= 22.0):  # vocab: GAS_VOCABULARY §2
+K0017,labs/gaslab/gaslab/contracts.py,159,41fb00ff0d,,if not (0 <= self.nox <= 5_000):  # vocab: GAS_VOCABULARY §2
+K0018,labs/gaslab/gaslab/contracts.py,177,9fa7b05e49,,"gas_co: float = Field(..., ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
+K0019,labs/gaslab/gaslab/contracts.py,178,5c43332c19,,"gas_hc: int = Field(..., ge=0, le=20_000)  # vocab: GAS_VOCABULARY §2"
+K0020,labs/gaslab/gaslab/contracts.py,179,bed6addcba,,"gas_co2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
+K0021,labs/gaslab/gaslab/contracts.py,180,1528340ec0,,"gas_o2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2"
+K0022,labs/gaslab/gaslab/contracts.py,181,649f76be87,,"gas_nox: int = Field(..., ge=0, le=5_000)  # vocab: GAS_VOCABULARY §2"
+K0023,labs/gaslab/gaslab/contracts.py,182,673e5130e4,,"lambda_chem: float = Field(..., ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6"
+K0024,labs/gaslab/gaslab/contracts.py,185,131cf9493a,,"default=None, ge=0.5, le=2.0"
+K0025,labs/gaslab/gaslab/contracts.py,189,781aaa0564,,"default=None, ge=0, le=20_000"
+K0026,labs/gaslab/gaslab/contracts.py,192,f6d421128e,,"default=None, ge=0.0, le=15.0"
+K0027,labs/gaslab/gaslab/contracts.py,195,d19b2baba8,,"default=None, ge=0.0, le=22.0"
+K0028,labs/gaslab/gaslab/contracts.py,198,d19b2baba8,,"default=None, ge=0.0, le=22.0"
+K0029,labs/gaslab/gaslab/contracts.py,201,bf885100af,,"default=None, ge=0, le=5_000"
+K0030,labs/gaslab/gaslab/contracts.py,204,91b10de9e5,,"default=None, ge=0.5, le=2.5"
 K0031,labs/gaslab/gaslab/dna_view.py,28,c6e59622fd,,"engine_displacement_liters: float = Field(..., gt=0.0)  # wiki: GAS_WIKI §1.4"
 K0032,labs/gaslab/gaslab/dna_view.py,29,1118b725e2,,"cylinder_count: int = Field(..., ge=1, le=16)  # wiki: GAS_WIKI §1.4"
 K0033,labs/gaslab/gaslab/dna_view.py,30,78c1481b25,,"number_of_banks: int = Field(..., ge=1, le=4)  # wiki: GAS_WIKI §1.4"
@@ -157,49 +157,49 @@ K0155,labs/gaslab/gaslab/rule_engine.py,170,11a3c4be2c,,"sum_max = gate.get(""su
 K0156,labs/gaslab/gaslab/rule_engine.py,173,d8890231e6,NON_DOMAIN,"""min"": round(sum_min - adjusted[""co""][""max""] - o2_max, 2),"
 K0157,labs/gaslab/gaslab/rule_engine.py,174,19e01fe7de,NON_DOMAIN,"""max"": round(sum_max - adjusted[""co""][""min""] - o2_min, 2),"
 K0158,labs/gaslab/gaslab/rule_engine.py,190,9aaa0c30c8,,"adjusted[""lambda""] = {""min"": 1.12, ""max"": 1.18}  # wiki: GASWIKI-05 §7.15"
-K0159,labs/gaslab/gaslab/rule_engine.py,282,523b353bb8,,if fuel_trim > 8.0:  # vocab: GAS_VOCABULARY §10.8
-K0160,labs/gaslab/gaslab/rule_engine.py,296,1f7ec78c2f,,"reading.co2 <= coolant.get(""co2_threshold"", 12.0)  # wiki: GAS_WIKI §8.7"
-K0161,labs/gaslab/gaslab/rule_engine.py,297,078af97e96,,"and reading.hc >= coolant.get(""hc_threshold"", 300.0)  # wiki: GAS_WIKI §8.7"
-K0162,labs/gaslab/gaslab/rule_engine.py,305,6069a94b6c,,"reading.hc > masking.get(""hc_threshold"", 1000)  # wiki: GAS_WIKI §8.4"
-K0163,labs/gaslab/gaslab/rule_engine.py,306,99b6abd475,,"and reading.o2 > masking.get(""o2_threshold"", 3.0)  # wiki: GAS_WIKI §8.4"
-K0164,labs/gaslab/gaslab/rule_engine.py,307,339fbf9377,,"and reading.nox < masking.get(""nox_threshold"", 50)  # wiki: GAS_WIKI §8.4"
-K0165,labs/gaslab/gaslab/rule_engine.py,317,8fc17dcee1,,"cam_hc_gate = reading.hc > wvt.get(""hc_threshold"", 1000) or (  # wiki: GAS_WIKI §8.6"
-K0166,labs/gaslab/gaslab/rule_engine.py,319,3ceb9bde77,,"and reading.hc >= wvt.get(""hc_atlas_floor"", 250)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — idle HC 250-600"
-K0167,labs/gaslab/gaslab/rule_engine.py,323,6c94b58bfd,,"and reading.o2 > wvt.get(""o2_threshold"", 2.0)  # wiki: GAS_WIKI §8.6"
-K0168,labs/gaslab/gaslab/rule_engine.py,324,315bfde887,,and reading.co > 0.0  # wiki: GAS_WIKI §8.6
-K0169,labs/gaslab/gaslab/rule_engine.py,327,b84e01f166,,"maf_hc_ok = reading.hc > wvt.get(""hc_threshold"", 1000) or (  # wiki: GAS_WIKI §8.6"
-K0170,labs/gaslab/gaslab/rule_engine.py,328,3446534d49,,"reading.hc >= wvt.get(""hc_atlas_floor_maf"", 300)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF — idle HC 300-900"
-K0171,labs/gaslab/gaslab/rule_engine.py,330,a77cdc3ac6,,if 2.0 <= reading.o2 <= 4.5 and 1.08 <= lchem <= 1.18 and maf_hc_ok:  # wiki: GAS_WIKI §8.6
-K0172,labs/gaslab/gaslab/rule_engine.py,336,ac974605a5,,1.0 <= reading_high.o2 <= 2.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
-K0173,labs/gaslab/gaslab/rule_engine.py,337,9108813491,,and 1.03 <= lchem_high <= 1.09
-K0174,labs/gaslab/gaslab/rule_engine.py,338,5c357f5975,,and 150 <= reading_high.hc <= 400
-K0175,labs/gaslab/gaslab/rule_engine.py,339,c89cc77f04,,and 0.10 <= reading_high.co <= 0.30
-K0176,labs/gaslab/gaslab/rule_engine.py,340,0663d14d8f,,and 150 <= reading_high.nox <= 500
-K0177,labs/gaslab/gaslab/rule_engine.py,345,596123a6d4,,elif 1.2 <= reading.o2 <= 2.5 and 1.03 <= lchem <= 1.08:  # wiki: GAS_WIKI §8.6
-K0178,labs/gaslab/gaslab/rule_engine.py,351,fde0cf8779,,0.80 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
-K0179,labs/gaslab/gaslab/rule_engine.py,352,a13d570a87,,and 1.01 <= lchem_high <= 1.05
-K0180,labs/gaslab/gaslab/rule_engine.py,353,8a28a1e78b,,and 300 <= reading_high.nox <= 900
-K0181,labs/gaslab/gaslab/rule_engine.py,354,532edc72ee,,and 100 <= reading_high.hc <= 300
-K0182,labs/gaslab/gaslab/rule_engine.py,355,de40e55435,,and 0.15 <= reading_high.co <= 0.50
-K0183,labs/gaslab/gaslab/rule_engine.py,366,64ec270e23,NON_DOMAIN,"return ChemicalSignature(rpm_routed[0]), validity"
-K0184,labs/gaslab/gaslab/rule_engine.py,373,8a68fef93b,,"collision.get(""co_tier_max"", 0.3)  # vocab: GAS_VOCABULARY §10.2 normal_with_cat.max — Euro 4 with cat"
-K0185,labs/gaslab/gaslab/rule_engine.py,375,477cce3226,,"else collision.get(""co_tier_max_no_cat"", 1.5)  # vocab: GAS_VOCABULARY §10.2 mild_rich.max — Euro 1 no-cat"
-K0186,labs/gaslab/gaslab/rule_engine.py,377,7627fed5e9,,"and reading.o2 > collision.get(""o2_threshold"", 2.0)  # wiki: GAS_WIKI §8.5"
-K0187,labs/gaslab/gaslab/rule_engine.py,380,83547ea376,,"if volumetric_sum <= collision.get(""triangle_sum_threshold"", 16.0):  # wiki: GAS_WIKI §8.5 — CO dominates"
-K0188,labs/gaslab/gaslab/rule_engine.py,384,43d9eb1d13,,"if reading.hc <= collision.get(""hc_max"", 100):  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max"
-K0189,labs/gaslab/gaslab/rule_engine.py,391,feb8952d97,,and 400 <= reading.hc <= 1200
-K0190,labs/gaslab/gaslab/rule_engine.py,392,ce21881c0d,,and 3.5 <= reading.co <= 7.0
-K0191,labs/gaslab/gaslab/rule_engine.py,393,3978f93022,,and 0.75 <= lambda_chem(reading) <= 0.88
-K0192,labs/gaslab/gaslab/rule_engine.py,394,534fc5287a,,and reading.o2 <= 0.5
-K0193,labs/gaslab/gaslab/rule_engine.py,402,c06cc6981d,,and 200 <= reading_high.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
-K0194,labs/gaslab/gaslab/rule_engine.py,404,5fd4050178,,and co_ceiling <= reading_high.co <= 4.5
-K0195,labs/gaslab/gaslab/rule_engine.py,405,3ec4c7a101,,and 11.0 <= reading_high.co2 <= 13.0
-K0196,labs/gaslab/gaslab/rule_engine.py,406,1af1536cc2,,and reading_high.o2 <= 0.5
-K0197,labs/gaslab/gaslab/rule_engine.py,407,40cbb8e2fe,,and 100 <= reading_high.nox <= 400
-K0198,labs/gaslab/gaslab/rule_engine.py,408,a317473673,,and 0.85 <= lchem_high <= 0.95
-K0199,labs/gaslab/gaslab/rule_engine.py,421,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
-K0200,labs/gaslab/gaslab/rule_engine.py,428,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
-K0201,labs/gaslab/gaslab/rule_engine.py,430,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
+K0159,labs/gaslab/gaslab/rule_engine.py,284,523b353bb8,,if fuel_trim > 8.0:  # vocab: GAS_VOCABULARY §10.8
+K0160,labs/gaslab/gaslab/rule_engine.py,298,1f7ec78c2f,,"reading.co2 <= coolant.get(""co2_threshold"", 12.0)  # wiki: GAS_WIKI §8.7"
+K0161,labs/gaslab/gaslab/rule_engine.py,299,078af97e96,,"and reading.hc >= coolant.get(""hc_threshold"", 300.0)  # wiki: GAS_WIKI §8.7"
+K0162,labs/gaslab/gaslab/rule_engine.py,307,6069a94b6c,,"reading.hc > masking.get(""hc_threshold"", 1000)  # wiki: GAS_WIKI §8.4"
+K0163,labs/gaslab/gaslab/rule_engine.py,308,99b6abd475,,"and reading.o2 > masking.get(""o2_threshold"", 3.0)  # wiki: GAS_WIKI §8.4"
+K0164,labs/gaslab/gaslab/rule_engine.py,309,339fbf9377,,"and reading.nox < masking.get(""nox_threshold"", 50)  # wiki: GAS_WIKI §8.4"
+K0165,labs/gaslab/gaslab/rule_engine.py,319,8fc17dcee1,,"cam_hc_gate = reading.hc > wvt.get(""hc_threshold"", 1000) or (  # wiki: GAS_WIKI §8.6"
+K0166,labs/gaslab/gaslab/rule_engine.py,321,3ceb9bde77,,"and reading.hc >= wvt.get(""hc_atlas_floor"", 250)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — idle HC 250-600"
+K0167,labs/gaslab/gaslab/rule_engine.py,325,6c94b58bfd,,"and reading.o2 > wvt.get(""o2_threshold"", 2.0)  # wiki: GAS_WIKI §8.6"
+K0168,labs/gaslab/gaslab/rule_engine.py,326,315bfde887,,and reading.co > 0.0  # wiki: GAS_WIKI §8.6
+K0169,labs/gaslab/gaslab/rule_engine.py,329,b84e01f166,,"maf_hc_ok = reading.hc > wvt.get(""hc_threshold"", 1000) or (  # wiki: GAS_WIKI §8.6"
+K0170,labs/gaslab/gaslab/rule_engine.py,330,3446534d49,,"reading.hc >= wvt.get(""hc_atlas_floor_maf"", 300)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF — idle HC 300-900"
+K0171,labs/gaslab/gaslab/rule_engine.py,332,a77cdc3ac6,,if 2.0 <= reading.o2 <= 4.5 and 1.08 <= lchem <= 1.18 and maf_hc_ok:  # wiki: GAS_WIKI §8.6
+K0172,labs/gaslab/gaslab/rule_engine.py,338,ac974605a5,,1.0 <= reading_high.o2 <= 2.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+K0173,labs/gaslab/gaslab/rule_engine.py,339,9108813491,,and 1.03 <= lchem_high <= 1.09
+K0174,labs/gaslab/gaslab/rule_engine.py,340,5c357f5975,,and 150 <= reading_high.hc <= 400
+K0175,labs/gaslab/gaslab/rule_engine.py,341,c89cc77f04,,and 0.10 <= reading_high.co <= 0.30
+K0176,labs/gaslab/gaslab/rule_engine.py,342,0663d14d8f,,and 150 <= reading_high.nox <= 500
+K0177,labs/gaslab/gaslab/rule_engine.py,347,596123a6d4,,elif 1.2 <= reading.o2 <= 2.5 and 1.03 <= lchem <= 1.08:  # wiki: GAS_WIKI §8.6
+K0178,labs/gaslab/gaslab/rule_engine.py,353,fde0cf8779,,0.80 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+K0179,labs/gaslab/gaslab/rule_engine.py,354,a13d570a87,,and 1.01 <= lchem_high <= 1.05
+K0180,labs/gaslab/gaslab/rule_engine.py,355,8a28a1e78b,,and 300 <= reading_high.nox <= 900
+K0181,labs/gaslab/gaslab/rule_engine.py,356,532edc72ee,,and 100 <= reading_high.hc <= 300
+K0182,labs/gaslab/gaslab/rule_engine.py,357,de40e55435,,and 0.15 <= reading_high.co <= 0.50
+K0183,labs/gaslab/gaslab/rule_engine.py,368,64ec270e23,NON_DOMAIN,"return ChemicalSignature(rpm_routed[0]), validity"
+K0184,labs/gaslab/gaslab/rule_engine.py,375,8a68fef93b,,"collision.get(""co_tier_max"", 0.3)  # vocab: GAS_VOCABULARY §10.2 normal_with_cat.max — Euro 4 with cat"
+K0185,labs/gaslab/gaslab/rule_engine.py,377,477cce3226,,"else collision.get(""co_tier_max_no_cat"", 1.5)  # vocab: GAS_VOCABULARY §10.2 mild_rich.max — Euro 1 no-cat"
+K0186,labs/gaslab/gaslab/rule_engine.py,379,7627fed5e9,,"and reading.o2 > collision.get(""o2_threshold"", 2.0)  # wiki: GAS_WIKI §8.5"
+K0187,labs/gaslab/gaslab/rule_engine.py,382,83547ea376,,"if volumetric_sum <= collision.get(""triangle_sum_threshold"", 16.0):  # wiki: GAS_WIKI §8.5 — CO dominates"
+K0188,labs/gaslab/gaslab/rule_engine.py,386,43d9eb1d13,,"if reading.hc <= collision.get(""hc_max"", 100):  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max"
+K0189,labs/gaslab/gaslab/rule_engine.py,393,feb8952d97,,and 400 <= reading.hc <= 1200
+K0190,labs/gaslab/gaslab/rule_engine.py,394,ce21881c0d,,and 3.5 <= reading.co <= 7.0
+K0191,labs/gaslab/gaslab/rule_engine.py,395,3978f93022,,and 0.75 <= lambda_chem(reading) <= 0.88
+K0192,labs/gaslab/gaslab/rule_engine.py,396,534fc5287a,,and reading.o2 <= 0.5
+K0193,labs/gaslab/gaslab/rule_engine.py,404,c06cc6981d,,and 200 <= reading_high.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
+K0194,labs/gaslab/gaslab/rule_engine.py,406,5fd4050178,,and co_ceiling <= reading_high.co <= 4.5
+K0195,labs/gaslab/gaslab/rule_engine.py,407,3ec4c7a101,,and 11.0 <= reading_high.co2 <= 13.0
+K0196,labs/gaslab/gaslab/rule_engine.py,408,1af1536cc2,,and reading_high.o2 <= 0.5
+K0197,labs/gaslab/gaslab/rule_engine.py,409,40cbb8e2fe,,and 100 <= reading_high.nox <= 400
+K0198,labs/gaslab/gaslab/rule_engine.py,410,a317473673,,and 0.85 <= lchem_high <= 0.95
+K0199,labs/gaslab/gaslab/rule_engine.py,423,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
+K0200,labs/gaslab/gaslab/rule_engine.py,430,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
+K0201,labs/gaslab/gaslab/rule_engine.py,432,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
 K0202,labs/gaslab/gaslab/validity_gates.py,27,4746df3d82,,if volumetric_sum < 14.0:  # wiki: GAS_WIKI §6.1
 K0203,labs/gaslab/gaslab/validity_gates.py,29,9d2bb29f1d,,if volumetric_sum > 18.0:  # wiki: GAS_WIKI §6.1
 K0204,labs/gaslab/gaslab/validity_gates.py,31,10985fee10,,"if volumetric_sum > 16.0:  # wiki: GAS_WIKI §6.1 — (16, 18]"
