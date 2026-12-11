@@ -496,7 +496,7 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
         # CAM_TIMING_RETARDED_MAF: escape masking rule (nox >= 50) and collision
         # rule (WVT priority 82 fires first).  wiki: GAS_WIKI §8.6
         "CAM_TIMING_RETARDED_MAF": GasReading(
-            hc=1200, co=0.6, co2=10.0, o2=4.5, nox=80,
+            hc=1200, co=0.6, co2=10.0, o2=3.49, nox=80,  # T-AUD-549: λ 1.130
         ),
         # CAM_TIMING_ADVANCED: escape invalid triangle range (vol_sum >= 14.0)
         # and collision rule.  wiki: GAS_WIKI §8.6
@@ -537,6 +537,11 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     #    T-P8-2 reachability probe.
     coolant_probe = GasReading(hc=450, co=0.15, co2=11.2, o2=2.7, nox=5)  # wiki: GAS_WIKI §8.7
     chem, _ = classify(coolant_probe, dna_default, engine_state, ontology, block_test_passed=True)  # wiki: GAS_WIKI §8.7
+    seen.add(chem.value)
+
+    # 7. UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor.
+    unclassified_probe = GasReading(hc=15000, co=12.0, co2=4.0, o2=0.1, nox=10)
+    chem, _ = classify(unclassified_probe, dna_default, engine_state, ontology)
     seen.add(chem.value)
 
     # T-AUD-506: requires_dtc faults are never matched (gaslab v1 has no DTC input), so they

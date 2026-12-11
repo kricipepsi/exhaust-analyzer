@@ -21,16 +21,17 @@ def test_stoich_idle_lambda_near_unity() -> None:
 
 
 def test_misfire_immunity() -> None:
-    """HC=1500, CO=0.2, CO2=8, O2=4, NOx=10 → λ ∈ [0.98, 1.05].
+    """HC=6395, CO=0.0, CO2=11.51, O2=5.46, NOx=10 → λ ∈ [0.98, 1.02].
 
     The masking case from GAS_WIKI §8.5: high HC + high O2 with low NOx
     is an ignition misfire, but lambda stays balanced because the raw
     fuel and raw air escape in stoichiometric proportion.
-    Source: GAS_WIKI §4.3.
+    Source: GAS_WIKI §4.3. Reading: one dead cylinder of four, T-AUD-532 R3
+    (a dead cylinder gives O2 = 1.4228 × 6e-4 × HC).
     """
-    reading = GasReading(hc=1500, co=0.2, co2=8, o2=4, nox=10)
+    reading = GasReading(hc=6395, co=0.0, co2=11.51, o2=5.46, nox=10)
     result = lambda_chem(reading)
-    assert 0.98 <= result <= 1.05, f"λ={result} outside [0.98, 1.05]"
+    assert 0.98 <= result <= 1.02, f"λ={result} outside [0.98, 1.02]"
 
 
 def test_5gas_required() -> None:
@@ -43,8 +44,8 @@ def test_5gas_required() -> None:
     with pytest.raises(TypeError):
         GasReading(hc=1500, co=0.2, co2=8, o2=4)  # type: ignore[call-arg]
 
-    # NOx=0 with very high HC — stays valid
-    reading = GasReading(hc=1500, co=0.2, co2=8, o2=4, nox=0)
+    # NOx=0 with very high HC — stays valid (T-AUD-532 R3 dead-cylinder reading)
+    reading = GasReading(hc=6395, co=0.0, co2=11.51, o2=5.46, nox=0)
     result = lambda_chem(reading)
     assert 0.95 <= result <= 1.05
 
@@ -93,11 +94,37 @@ def test_parametrised_lambda(
 
 
 def test_custom_hcv() -> None:
-    """Custom Hcv value is accepted (methane=4.0 gives different result)."""
+    """Custom Hcv value is used (methane=4.0 gives a different result)."""
     reading = GasReading(hc=20, co=0.3, co2=14.8, o2=0.2, nox=20)
-    result_petrol = lambda_chem(reading, hcv=1.85)
+    result_default = lambda_chem(reading)
     result_methane = lambda_chem(reading, hcv=4.0)
-    # With higher Hcv, current formula is Hcv-independent (no Hcv term).
-    # This test guards the API contract — lambda_chem must accept hcv=.
-    assert isinstance(result_petrol, float)
-    assert isinstance(result_methane, float)
+    # T-AUD-549: the Brettschneider water term depends on Hcv.
+    assert result_methane != pytest.approx(result_default, abs=1e-6)
+
+
+# ---------------------------------------------------------------------------
+# T-AUD-549 — full Brettschneider equation (Directive 98/69/EC)
+# ---------------------------------------------------------------------------
+
+
+def test_t_aud_549_dead_cylinder_reads_stoich() -> None:
+    """One dead cylinder of four: unburnt fuel and air in proportion → λ ≈ 1.
+
+    Source: T-AUD-532 survey R3 (K1 6e-4 per ppm n-hexane).
+    """
+    reading = GasReading(hc=6395, co=0.0, co2=11.51, o2=5.46, nox=0)
+    assert lambda_chem(reading) == pytest.approx(1.0000, abs=0.005)
+
+
+def test_t_aud_549_analyser_recorded_lambda() -> None:
+    """λ the corpus analysers recorded (YAML-PDF_4G_04, PDF-4G-04)."""
+    yaml_pdf = GasReading(hc=1257, co=0.49, co2=10.0, o2=3.5, nox=0)
+    pdf_4g = GasReading(hc=450, co=0.05, co2=13.5, o2=2.5, nox=0)
+    assert lambda_chem(yaml_pdf) == pytest.approx(1.1325, abs=0.0005)
+    assert lambda_chem(pdf_4g) == pytest.approx(1.1060, abs=0.0005)
+
+
+def test_t_aud_549_zero_co2_is_defined() -> None:
+    """CO2 0 with CO > 0: the water term is defined (no division by CO2)."""
+    reading = GasReading(hc=0, co=1.0, co2=0.0, o2=15.0, nox=0)
+    assert isinstance(lambda_chem(reading), float)

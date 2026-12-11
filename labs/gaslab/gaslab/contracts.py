@@ -19,9 +19,10 @@ from pydantic import BaseModel, Field
 # Chemical constants — GAS_VOCABULARY §6
 # ---------------------------------------------------------------------------
 
-Hcv: float = 1.85  # vocab: GAS_VOCABULARY §6 — hydrogen-to-carbon atomic ratio for pump petrol
+Hcv: float = 1.7261  # Directive 98/69/EC — fuel H/C atomic ratio; two analyser-recorded corpus λ values match it to four places
+OCV: float = 0.0175  # Directive 98/69/EC — fuel O/C atomic ratio (Brettschneider water/oxygen term)
 AFR_STOICH: float = 14.71  # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR (kg air / kg fuel)
-HC_FACTOR: float = 0.0025  # vocab: GAS_VOCABULARY §6 — ppm HC → effective vol% in carbon-balance denominator
+HC_FACTOR: float = 0.0006  # OIML R 99 K1 — ppm n-hexane → vol% carbon in the Brettschneider denominator (T-AUD-549)
 
 
 # ---------------------------------------------------------------------------

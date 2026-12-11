@@ -113,7 +113,7 @@ def test_match_type_fallback_when_no_candidate(ontology: dict) -> None:
 def test_raw_score_monotone_in_corroboration(ontology: dict) -> None:
     """For SPECIFIC candidates, more corroborating channels means higher score."""
     candidates = rank_candidates(
-        _reading(hc=250, co=0.8, co2=13.0, o2=0.4, nox=80),
+        _reading(hc=250, co=2.0, co2=13.0, o2=0.4, nox=80),  # T-AUD-549: CO 0.8 → 2.0 so λ 0.95 (rich on full Brettschneider)
         _dna(egr_equipped=True),
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
