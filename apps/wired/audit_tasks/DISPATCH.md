@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-519` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | si poisoning two pathway 519 |
+| `T-AUD-532` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | brettschneider full equation survey 532 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-519` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every listed text about silicon poisoning of the O₂ sensor states the two-pathway model that T-AUD-503 ruled, and none states a single polarity (R1).
-  `repo\apps\wired\audit_tasks/T-AUD-519_si_poisoning_two_pathway_519(2).md`
+**`T-AUD-532` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The survey file `repo/apps/wired/audit_tasks/surveys/T-AUD-532_brettschneider_full_equation.md` says, for each gaslab test that fails and each v7 corpus case that moves when `lambda_chem` becomes the
+  `repo\apps\wired\audit_tasks/T-AUD-532_brettschneider_full_equation_survey_532(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-519
+- **3/5** — 1: T-AUD-532
