@@ -315,7 +315,7 @@ W0314,C0315,wiki/04_inter_gas_grammar_validity_gates.md,142,O2 band,1.2–2.5,% 
 W0315,C0315,wiki/04_inter_gas_grammar_validity_gates.md,142,lambda band,1.03–1.08,-,"CAM_TIMING_ADVANCED, NOx rises at 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 W0316,C0316,wiki/04_inter_gas_grammar_validity_gates.md,144,RULE_WVT rich fallback priority,40,-,rule engine,INTERNAL_PARAMETER,,
 W0317,C0317,wiki/04_inter_gas_grammar_validity_gates.md,145,CO band,3.5–7.0,% vol,CAM_TIMING_RETARDED_MAP (Speed-Density),DIAGNOSTIC_THRESHOLD,,
-W0318,C0317,wiki/04_inter_gas_grammar_validity_gates.md,145,O2 (wrong valve timing),> 5,% vol,CAM_TIMING_RETARDED_MAP (Speed-Density),DIAGNOSTIC_THRESHOLD,,
+W0318,C0317,wiki/04_inter_gas_grammar_validity_gates.md,145,O2,≈ 0,% vol,CAM_TIMING_RETARDED_MAP (Speed-Density),DIAGNOSTIC_THRESHOLD,,
 W0319,C0317,wiki/04_inter_gas_grammar_validity_gates.md,145,lambda band,0.75–0.88,-,CAM_TIMING_RETARDED_MAP (Speed-Density),DIAGNOSTIC_THRESHOLD,,
 W0320,C0318,wiki/04_inter_gas_grammar_validity_gates.md,146,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W0321,C0319,wiki/04_inter_gas_grammar_validity_gates.md,147,OBD fuel trims,−27…−45,%,CAM_TIMING_RETARDED_MAP,DIAGNOSTIC_THRESHOLD,,trims of −27 to −45 % exceed the ±25 % trim rail stated in the same file (W0347) and the usual ECU trim authority of about ±25–30 %

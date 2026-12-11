@@ -142,7 +142,7 @@ HC > 1000 ppm  AND  CO present  AND  O₂ > 2.0 %
   → O₂ 1.2–2.5 %, λ 1.03–1.08, NOₓ RISES at 2500 RPM            ⇒ CAM_TIMING_ADVANCED
 
 # Rich branch (Speed-Density over-fuelling) — Priority 40 fallback
-CO 3.5–7.0 %  AND  O₂ high (wrong valve timing: above about 5 %, Crypton)  AND  λ 0.75–0.88
+CO 3.5–7.0 %  AND  O₂ ≈ 0 (a gross mis-timing with misfire reads O₂ above about 5 % instead, Crypton)  AND  λ 0.75–0.88
   AND signature PARTIALLY normalises toward 2500 RPM            ⇒ CAM_TIMING_RETARDED_MAP
   (disambiguated from RICH_MIXTURE by the RPM-normalisation tell + OBD trims −27…−45 %)
 ```

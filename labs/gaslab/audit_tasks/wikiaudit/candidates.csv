@@ -315,7 +315,7 @@ C0313,wiki/04_inter_gas_grammar_validity_gates.md,140,aee19c343b,,HC > 1000 ppm 
 C0314,wiki/04_inter_gas_grammar_validity_gates.md,141,59364dc331,,"→ O₂ 2.0–4.5 %, λ 1.08–1.18, signature PERSISTS at 2500 RPM   ⇒ CAM_TIMING_RETARDED_MAF"
 C0315,wiki/04_inter_gas_grammar_validity_gates.md,142,f11e210693,,"→ O₂ 1.2–2.5 %, λ 1.03–1.08, NOₓ RISES at 2500 RPM            ⇒ CAM_TIMING_ADVANCED"
 C0316,wiki/04_inter_gas_grammar_validity_gates.md,144,c2ac24f4f1,,# Rich branch (Speed-Density over-fuelling) — Priority 40 fallback
-C0317,wiki/04_inter_gas_grammar_validity_gates.md,145,f133172267,,"CO 3.5–7.0 %  AND  O₂ high (wrong valve timing: above about 5 %, Crypton)  AND  λ 0.75–0.88"
+C0317,wiki/04_inter_gas_grammar_validity_gates.md,145,a57d3e3f3f,,"CO 3.5–7.0 %  AND  O₂ ≈ 0 (a gross mis-timing with misfire reads O₂ above about 5 % instead, Crypton)  AND  λ 0.75–0.88"
 C0318,wiki/04_inter_gas_grammar_validity_gates.md,146,0230bc5276,,AND signature PARTIALLY normalises toward 2500 RPM            ⇒ CAM_TIMING_RETARDED_MAP
 C0319,wiki/04_inter_gas_grammar_validity_gates.md,147,d4ce426136,,(disambiguated from RICH_MIXTURE by the RPM-normalisation tell + OBD trims −27…−45 %)
 C0320,wiki/04_inter_gas_grammar_validity_gates.md,150,8ab357a795,,> Ontology / code note: the ontology (`gas_lab_ontology.yaml` WVT rule) and `resolution.py` currently emit the single `WRONG_VALVE_TIMING` on `HC > 1000` and `O₂ > 5.0%`. Re-binding this rule to the three `CAM_TIMING_*` states (and the rich-branch RPM-normalisation discriminator) is part of the coordinated cross-lab change in → GAS_VOCABULARY §21; superseding the older T-DOC-13 row 18 note.
