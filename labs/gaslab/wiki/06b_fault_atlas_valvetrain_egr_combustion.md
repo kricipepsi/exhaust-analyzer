@@ -117,7 +117,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 | Enum value | Primary signal | Cross-check | DNA gate |
 |---|---|---|---|
 | `NORMAL_OPERATION` | all gases in window | λ 0.99–1.01 | any |
-| `RICH_MIXTURE` | CO > 1.5 %, O₂ low, λ < 0.95 | triangle valid | any |
+| `RICH_MIXTURE` | CO > 1.5 %, O₂ low, λ < 0.97 | triangle valid | any |
 | `LEAN_MIXTURE` | O₂ > 2.5 %, CO < 0.1 %, λ > 1.05 | HC low | any |
 | `IGNITION_MISFIRE` | HC > 1000, O₂ > 3 %, NOₓ < 50 | masking rule | any |
 | `LEAN_MISFIRE` | HC 200–600, O₂ > 4 %, λ > 1.15 | NOₓ variable | any |

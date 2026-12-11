@@ -120,7 +120,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 **FAULT_NORMAL_OPERATION** INDICATES **NORMAL_OPERATION** — healthy idle, all gases in window
 **FAULT_NORMAL_OPERATION** IS **FALLBACK** (match_class) — emitted by absence of any matching fault
-**FAULT_RICH_MIXTURE** INDICATES **RICH_MIXTURE** — CO > 1.5 %, O₂ < 0.5 %, λ < 0.95
+**FAULT_RICH_MIXTURE** INDICATES **RICH_MIXTURE** — CO > 1.5 %, O₂ < 0.5 %, λ < 0.97
 **FAULT_LEAN_MIXTURE** INDICATES **LEAN_MIXTURE** — CO < 0.1 %, O₂ > 2.5 %, λ > 1.05
 **FAULT_IGNITION_MISFIRE** INDICATES **IGNITION_MISFIRE** — HC > 1000, O₂ > 3.0 %, NOₓ < 50
 **FAULT_IGNITION_MISFIRE** VERIFIED_BY **RULE_MASKING** (priority 85, DEFINITIVE)
@@ -156,7 +156,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 ## Core Entities
 
 - **FAULT_NORMAL_OPERATION** — `NORMAL_OPERATION`, FALLBACK. HC 0–35, CO 0–0.3 %, CO₂ 14.5–16 %, O₂ 0–0.5 %, NOₓ ≤ 50, λ 0.97–1.03. Consumer: `rule_engine.classify` (default output).
-- **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.95. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.97. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_LEAN_MIXTURE** — `LEAN_MIXTURE`, SPECIFIC. CO < 0.1 %, O₂ > 2.5 %, λ > 1.05. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_IGNITION_MISFIRE** — `IGNITION_MISFIRE`, DEFINITIVE (via RULE_MASKING). HC > 1000, O₂ > 3.0 %, NOₓ < 50. Consumer: `rule_engine._definitive_match` (priority 85).
 - **FAULT_LEAN_MISFIRE** — `LEAN_MISFIRE`, SPECIFIC. HC 200–600, CO < 0.2 %, O₂ > 4 %, λ > 1.15. Consumer: `rule_engine._matching_fault_candidates`.

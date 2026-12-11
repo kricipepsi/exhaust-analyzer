@@ -187,7 +187,7 @@ C0185,wiki/OBDLab_KG_Wiki.md,520,0fc536276c,,Transformation: 3-ZONE_VOLTAGE_TO_L
 C0186,wiki/OBDLab_KG_Wiki.md,521,d447c2cbf8,,— Physically a wideband sensor; ECU sees 0–1 V simulated NB signal
 C0187,wiki/OBDLab_KG_Wiki.md,525,b30b5306d2,,"Output: (lambda, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)"
 C0188,wiki/OBDLab_KG_Wiki.md,528,9229d38edd,NON_DOMAIN,### 11.4 Sensor bias detection rule
-C0189,wiki/OBDLab_KG_Wiki.md,532,5845abe925,,| Lean (< 0.4 V) | Rich (λ < 0.95) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
+C0189,wiki/OBDLab_KG_Wiki.md,532,671239a98e,,| Lean (< 0.4 V) | Rich (λ < 0.97) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
 C0190,wiki/OBDLab_KG_Wiki.md,533,83b9fab197,,| Rich (> 0.6 V) | Lean (λ > 1.05) | Narrowband biased HIGH — ECU pulls fuel on false-rich signal | `O2_SENSOR_BIASED_HIGH` |
 C0191,wiki/OBDLab_KG_Wiki.md,534,3ec0a7f9cf,,| Normal switching | `|obd_lambda − gas_lambda| ≥ 0.08` | `perception_contradiction` — suspect catalyst or probe | — |
 C0192,wiki/OBDLab_KG_Wiki.md,538,2e3ab7efae,NON_DOMAIN,## 12. Trim vector computation
@@ -266,7 +266,7 @@ C0264,wiki/OBDLab_KG_Wiki.md,755,c41827b6bf,,"| Downstream O₂ | Flat, ~0.6–0
 C0265,wiki/OBDLab_KG_Wiki.md,756,2b96508a2d,,| MAP | 25–35 kPa | 40–60 kPa | Normal vacuum / load |
 C0266,wiki/OBDLab_KG_Wiki.md,762,a629555808,,### Profile 2 — `RICH_MIXTURE`
 C0267,wiki/OBDLab_KG_Wiki.md,766,8efc18ab4e,,| STFT | Negative (−10 to −25%) | Negative | ECU pulls fuel |
-C0268,wiki/OBDLab_KG_Wiki.md,768,25ae43a03d,,| Wideband λ | < 0.95 | < 0.95 | Actual rich |
+C0268,wiki/OBDLab_KG_Wiki.md,768,047dbf6b53,,| Wideband λ | < 0.97 | < 0.97 | Actual rich |
 C0269,wiki/OBDLab_KG_Wiki.md,769,262e2f8fd5,,"| O₂ (narrowband) | Stuck high (0.7–0.9 V) | High | Excess fuel, low O₂ |"
 C0270,wiki/OBDLab_KG_Wiki.md,770,920be8b6be,,| Downstream O₂ | High (0.6–0.8 V) | High | Catalyst overwhelmed |
 C0271,wiki/OBDLab_KG_Wiki.md,777,338d0100da,,### Profile 3 — `LEAN_MIXTURE`
@@ -317,7 +317,7 @@ C0315,wiki/OBDLab_KG_Wiki.md,920,ec076b96df,,| Timing advance | Lower than norma
 C0316,wiki/OBDLab_KG_Wiki.md,921,13276623f0,,| Knock retard | 0° | 0° | Not pinging |
 C0317,wiki/OBDLab_KG_Wiki.md,929,1b30ffb6fd,,### Profile 14 — `O2_SENSOR_BIASED_LOW`
 C0318,wiki/OBDLab_KG_Wiki.md,933,9b04b47c28,,| O₂ (narrowband) | Stays low (0.1–0.3 V) despite actual rich mixture | Same | Falsely reports lean |
-C0319,wiki/OBDLab_KG_Wiki.md,934,797bf91382,,| Wideband λ (separate) | Shows rich (λ < 0.95) | Rich | Truth is rich |
+C0319,wiki/OBDLab_KG_Wiki.md,934,c0ffe063be,,| Wideband λ (separate) | Shows rich (λ < 0.97) | Rich | Truth is rich |
 C0320,wiki/OBDLab_KG_Wiki.md,937,fb37631fae,,| TFT | Combined > +15% | > +15% | Cross-check mismatch |
 C0321,wiki/OBDLab_KG_Wiki.md,943,28c7cfac35,,### Profile 15 — `O2_SENSOR_BIASED_HIGH`
 C0322,wiki/OBDLab_KG_Wiki.md,947,b9c5ebedfc,,| O₂ (narrowband) | Stays high (0.7–0.9 V) despite actual lean mixture | High | Falsely reports rich |

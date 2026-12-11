@@ -407,7 +407,7 @@ C0405,wiki/05_fault_atlas_part_a.md,111,49619973ba,,- **gas_vector:** HC slight 
 C0406,wiki/05_fault_atlas_part_a.md,112,d85e98aa07,,- **discriminator:** opposite of biased-low. Chemistry λ lean while ECU perceives rich — negative fuel trims. Wiring ground offset can also shift sensor voltage high. Late-era wideband calibration-resistor damage can produce erratic large Δλ (0.12–0.18) `[v2: q6]`.
 C0407,wiki/05_fault_atlas_part_a.md,116,0f4eecb18b,,"- **gas_vector:** HC slight–moderate increase (150–300 ppm) | CO slight increase | CO₂ slight decrease (11–14.4 %, below the healthy 14.5–16 %; < 12 % = combustion problem — T-AUD-157, sourcing S04) | O₂ **slight increase (1–2 %)** | NOₓ no change/slight decrease | λ ≈ 1.0–1.03"
 C0408,wiki/05_fault_atlas_part_a.md,117,e99f4bbffe,NON_DOMAIN,"- **discriminator:** worn rings/valve seals reduce compression and efficiency across all cylinders. **No RPM cleanup** (rules out valve seals) and **no high-idle spike** (rules out isolated piston-ring blow-by) — flat, lazy, inefficient at both speeds. Distinguish from oil burning by absence of λ mismatch / cat poisoning; from misfire by absence of a large O₂ spike. Routing detail → FAULT_POA_SIGNATURE discriminator (GASWIKI-06A)."
-C0409,wiki/05_fault_atlas_part_a.md,123,e0635b6e7e,,"**FAULT_RICH_MIXTURE** INDICATES **RICH_MIXTURE** — CO > 1.5 %, O₂ < 0.5 %, λ < 0.95"
+C0409,wiki/05_fault_atlas_part_a.md,123,6f5fc2a969,,"**FAULT_RICH_MIXTURE** INDICATES **RICH_MIXTURE** — CO > 1.5 %, O₂ < 0.5 %, λ < 0.97"
 C0410,wiki/05_fault_atlas_part_a.md,124,ca33614a45,,"**FAULT_LEAN_MIXTURE** INDICATES **LEAN_MIXTURE** — CO < 0.1 %, O₂ > 2.5 %, λ > 1.05"
 C0411,wiki/05_fault_atlas_part_a.md,125,b5c6b36f5c,,"**FAULT_IGNITION_MISFIRE** INDICATES **IGNITION_MISFIRE** — HC > 1000, O₂ > 3.0 %, NOₓ < 50"
 C0412,wiki/05_fault_atlas_part_a.md,126,9d2b7f5b77,,"**FAULT_IGNITION_MISFIRE** VERIFIED_BY **RULE_MASKING** (priority 85, DEFINITIVE)"
@@ -428,7 +428,7 @@ C0426,wiki/05_fault_atlas_part_a.md,150,8876f14201,,**FAULT_O2_SENSOR_BIASED_HIG
 C0427,wiki/05_fault_atlas_part_a.md,153,e4a6994a0b,NON_DOMAIN,**FAULT_WORN_ENGINE** DISAMBIGUATED_BY **FAULT_POA_SIGNATURE** (GASWIKI-06A)
 C0428,wiki/05_fault_atlas_part_a.md,154,6e628e7424,NON_DOMAIN,"**match_class** GATED_BY **CONCEPT_CONFIDENCE_CEILING** (GASWIKI-10) — FALLBACK → LOW, SPECIFIC → MEDIUM, DEFINITIVE → HIGH"
 C0429,wiki/05_fault_atlas_part_a.md,158,195dd2f27a,,"- **FAULT_NORMAL_OPERATION** — `NORMAL_OPERATION`, FALLBACK. HC 0–35, CO 0–0.3 %, CO₂ 14.5–16 %, O₂ 0–0.5 %, NOₓ ≤ 50, λ 0.97–1.03. Consumer: `rule_engine.classify` (default output)."
-C0430,wiki/05_fault_atlas_part_a.md,159,dc4a06cc21,,"- **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.95. Consumer: `rule_engine._matching_fault_candidates`."
+C0430,wiki/05_fault_atlas_part_a.md,159,2e50c9533e,,"- **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.97. Consumer: `rule_engine._matching_fault_candidates`."
 C0431,wiki/05_fault_atlas_part_a.md,160,df127d07c8,,"- **FAULT_LEAN_MIXTURE** — `LEAN_MIXTURE`, SPECIFIC. CO < 0.1 %, O₂ > 2.5 %, λ > 1.05. Consumer: `rule_engine._matching_fault_candidates`."
 C0432,wiki/05_fault_atlas_part_a.md,161,f2f54575f5,,"- **FAULT_IGNITION_MISFIRE** — `IGNITION_MISFIRE`, DEFINITIVE (via RULE_MASKING). HC > 1000, O₂ > 3.0 %, NOₓ < 50. Consumer: `rule_engine._definitive_match` (priority 85)."
 C0433,wiki/05_fault_atlas_part_a.md,162,f1090e8d6b,,"- **FAULT_LEAN_MISFIRE** — `LEAN_MISFIRE`, SPECIFIC. HC 200–600, CO < 0.2 %, O₂ > 4 %, λ > 1.15. Consumer: `rule_engine._matching_fault_candidates`."
@@ -540,7 +540,7 @@ C0538,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,109,d0b4a68335,,"- **hea
 C0539,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,113,8c15028282,,## 6B.1 Consolidated 35-entry enum lookup {#CONCEPT_ENUM_SUMMARY_TABLE}
 C0540,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,115,d066c1b051,,The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x oil-burn additions are listed separately in GASWIKI-11 and are **not** part of this count.) The v2.1 timing-taxonomy revision retired `WRONG_VALVE_TIMING` for the three `CAM_TIMING_*` values; the canonical `OBD_VOCABULARY.md §17` mirror update is a coordinated cross-lab follow-up (→ GAS_VOCABULARY §21).
 C0541,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,119,dce955e9c0,,| `NORMAL_OPERATION` | all gases in window | λ 0.99–1.01 | any |
-C0542,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,120,aa4312a621,,"| `RICH_MIXTURE` | CO > 1.5 %, O₂ low, λ < 0.95 | triangle valid | any |"
+C0542,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,120,c9d755254a,,"| `RICH_MIXTURE` | CO > 1.5 %, O₂ low, λ < 0.97 | triangle valid | any |"
 C0543,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,121,e04e15f901,,"| `LEAN_MIXTURE` | O₂ > 2.5 %, CO < 0.1 %, λ > 1.05 | HC low | any |"
 C0544,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,122,97d1d4e018,,"| `IGNITION_MISFIRE` | HC > 1000, O₂ > 3 %, NOₓ < 50 | masking rule | any |"
 C0545,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,123,bdb5fa2d35,,"| `LEAN_MISFIRE` | HC 200–600, O₂ > 4 %, λ > 1.15 | NOₓ variable | any |"

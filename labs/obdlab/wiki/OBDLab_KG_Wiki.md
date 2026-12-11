@@ -529,7 +529,7 @@ Output: (lambda, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)
 
 | Narrowband reads | Wideband reads | Conclusion | `ChemicalSignature` |
 |---|---|---|---|
-| Lean (< 0.4 V) | Rich (λ < 0.95) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
+| Lean (< 0.4 V) | Rich (λ < 0.97) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
 | Rich (> 0.6 V) | Lean (λ > 1.05) | Narrowband biased HIGH — ECU pulls fuel on false-rich signal | `O2_SENSOR_BIASED_HIGH` |
 | Normal switching | `|obd_lambda − gas_lambda| ≥ 0.08` | `perception_contradiction` — suspect catalyst or probe | — |
 
@@ -765,7 +765,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 |---|---|---|---|
 | STFT | Negative (−10 to −25%) | Negative | ECU pulls fuel |
 | LTFT | Negative drift | Negative | Long-term correction |
-| Wideband λ | < 0.95 | < 0.95 | Actual rich |
+| Wideband λ | < 0.97 | < 0.97 | Actual rich |
 | O₂ (narrowband) | Stuck high (0.7–0.9 V) | High | Excess fuel, low O₂ |
 | Downstream O₂ | High (0.6–0.8 V) | High | Catalyst overwhelmed |
 | MAP | Normal | Normal | No air metering issue |
@@ -931,7 +931,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 | PID | SI | StI | Reasoning |
 |---|---|---|---|
 | O₂ (narrowband) | Stays low (0.1–0.3 V) despite actual rich mixture | Same | Falsely reports lean |
-| Wideband λ (separate) | Shows rich (λ < 0.95) | Rich | Truth is rich |
+| Wideband λ (separate) | Shows rich (λ < 0.97) | Rich | Truth is rich |
 | STFT | Positive (ECU adds fuel believing lean) | Positive, large | Opposite of expected |
 | LTFT | Positive drift | Positive | Long-term wrong adaption |
 | TFT | Combined > +15% | > +15% | Cross-check mismatch |
