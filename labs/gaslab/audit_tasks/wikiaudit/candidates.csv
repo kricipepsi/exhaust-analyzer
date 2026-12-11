@@ -1405,9 +1405,9 @@ C1403,gaslab/data/gas_lab_ontology.yaml,323,3844d848fb,,clears_at_2500_rpm: true
 C1404,gaslab/data/gas_lab_ontology.yaml,325,fb2acda339,,"hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault"
 C1405,gaslab/data/gas_lab_ontology.yaml,326,64931567ed,,"co:  { min: 0.0, max: 1.5 }    # wiki: GAS_WIKI §7.18 — low–moderate"
 C1406,gaslab/data/gas_lab_ontology.yaml,327,6106dff983,,"co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.18 — low–moderate"
-C1407,gaslab/data/gas_lab_ontology.yaml,328,cbd59bdc0b,,"o2:  { min: 2.0, max: 22.0 }   # wiki: GAS_WIKI §7.18 — high"
+C1407,gaslab/data/gas_lab_ontology.yaml,328,ebd6525a11,,"o2:  { min: 0.0, max: 0.5 }    # T-AUD-560: GDI carbon runs rich, O2 low (W1585; MOTOR 2018)"
 C1408,gaslab/data/gas_lab_ontology.yaml,329,ddd756221f,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.18 — variable"
-C1409,gaslab/data/gas_lab_ontology.yaml,330,e5d958bd77,,"lambda: { min: 1.0, max: 2.5 } # wiki: GAS_WIKI §7.18 — > 1.0 at idle"
+C1409,gaslab/data/gas_lab_ontology.yaml,330,b6f872f5f6,,"lambda: { min: 0.85, max: 1.0 } # T-AUD-560: rich, λ < 1; floor above VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (< 0.85)"
 C1410,gaslab/data/gas_lab_ontology.yaml,333,8ba7939d2d,,"note: ""clears_at_2500_rpm per GAS_WIKI §7.18""    # wiki: GAS_WIKI §7.18"
 C1411,gaslab/data/gas_lab_ontology.yaml,335,77e57331d6,NON_DOMAIN,# --- §7.19 ---------------------------------------------------------------
 C1412,gaslab/data/gas_lab_ontology.yaml,337,4d51dfc83b,NON_DOMAIN,"citation: ""GAS_WIKI §7.19"""

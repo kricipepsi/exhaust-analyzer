@@ -1576,9 +1576,9 @@ W1581,C1403,gaslab/data/gas_lab_ontology.yaml,323,RPM-differential test high spe
 W1582,C1404,gaslab/data/gas_lab_ontology.yaml,325,HC,100 – 20000,ppm,"GDI_INTAKE_VALVE_CARBON, idle",DIAGNOSTIC_THRESHOLD,W0561,
 W1583,C1405,gaslab/data/gas_lab_ontology.yaml,326,CO,0.0 – 1.5,% vol,"GDI_INTAKE_VALVE_CARBON, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1584,C1406,gaslab/data/gas_lab_ontology.yaml,327,CO2,11.0 – 16.0,% vol,"GDI_INTAKE_VALVE_CARBON, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1585,C1407,gaslab/data/gas_lab_ontology.yaml,328,O2,2.0 – 22.0,% vol,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,,the wiki relation for this fault gives O2 0.8–2.0 % (W0667); this 2.0 % floor excludes it
+W1585,C1407,gaslab/data/gas_lab_ontology.yaml,328,O2,0.0 – 0.5,% vol,GDI_INTAKE_VALVE_CARBON,DIAGNOSTIC_THRESHOLD,,the wiki relation for this fault gives O2 0.8–2.0 % (W0667); this 2.0 % floor excludes it
 W1586,C1408,gaslab/data/gas_lab_ontology.yaml,329,NOx band (unconstrained),0 – 5000,ppm,"GDI_INTAKE_VALVE_CARBON, idle baseline",INTERNAL_PARAMETER,,
-W1587,C1409,gaslab/data/gas_lab_ontology.yaml,330,lambda,1.0 – 2.5,-,"GDI_INTAKE_VALVE_CARBON, idle",DIAGNOSTIC_THRESHOLD,,
+W1587,C1409,gaslab/data/gas_lab_ontology.yaml,330,lambda,0.85 – 1.0,-,"GDI_INTAKE_VALVE_CARBON, idle",DIAGNOSTIC_THRESHOLD,,
 W1588,C1410,gaslab/data/gas_lab_ontology.yaml,333,,,,,NON_DOMAIN,,
 W1589,C1413,gaslab/data/gas_lab_ontology.yaml,340,HC,300 – 20000,ppm,"VACUUM_REGULATOR_DIAPHRAGM_RUPTURE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1590,C1414,gaslab/data/gas_lab_ontology.yaml,341,CO,3.0 – 15.0,% vol,VACUUM_REGULATOR_DIAPHRAGM_RUPTURE,DIAGNOSTIC_THRESHOLD,W0565,as W0565
