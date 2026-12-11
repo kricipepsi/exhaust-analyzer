@@ -1133,10 +1133,10 @@ def test_ignition_over_advanced_clean_idle_not_cam(ontology: dict) -> None:
     """Clean idle + NOx-only 2500 spike routes to ignition TIMING_OVER_ADVANCED, not cam.
 
     The cam family needs a rough idle with an idle λ-offset; a clean idle
-    (HC 150, λ 1.03) whose only 2500 anomaly is NOx > 1200 is over-advanced
+    (HC 150, λ 1.00) whose only 2500 anomaly is NOx > 1200 is over-advanced
     *ignition* timing.  Source: wikiNEW/05a §FAULT_TIMING_OVER_ADVANCED.
     """
-    reading = _reading(hc=150, co=0.25, co2=13.0, o2=0.9, nox=40)  # lambda around 1.03 — clean idle
+    reading = _reading(hc=150, co=0.25, co2=14.5, o2=0.3, nox=40)  # lambda around 1.00 — clean idle
     reading_high = _reading(hc=50, co=0.3, co2=13.5, o2=0.5, nox=1500)  # NOx-only spike
     result = apply_differentiators(
         ["CAM_TIMING_ADVANCED"], reading, _dna(), ontology,
@@ -1148,6 +1148,17 @@ def test_ignition_over_advanced_clean_idle_not_cam(ontology: dict) -> None:
     assert result == ["TIMING_OVER_ADVANCED"], (
         f"clean idle + NOx-only spike should route to TIMING_OVER_ADVANCED, got {result}"
     )
+
+
+def test_t_aud_541_over_advanced_idle_is_healthy(ontology: dict) -> None:
+    """T-AUD-541 R3: over-advance leaves idle CO2, O2 and λ healthy, so a false-lean idle (λ 1.03) does not route to it."""
+    reading = _reading(hc=150, co=0.25, co2=13.0, o2=0.9, nox=40)  # old false-lean window, λ 1.03
+    reading_high = _reading(hc=50, co=0.3, co2=13.5, o2=0.5, nox=1500)  # NOx-only spike
+    result = apply_differentiators(
+        ["CAM_TIMING_ADVANCED"], reading, _dna(), ontology,
+        reading_high=reading_high,
+    )
+    assert "TIMING_OVER_ADVANCED" not in result, result
 
 
 # ---------------------------------------------------------------------------

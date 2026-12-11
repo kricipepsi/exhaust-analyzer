@@ -421,10 +421,10 @@ def apply_differentiators(
         toa_clean_idle = (
             120 <= reading.hc <= 250  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
             and 0.10 <= reading.co <= 0.30  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-            and 11.5 <= reading.co2 <= 13.0  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-            and 0.8 <= reading.o2 <= 1.5  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+            and 13.0 <= reading.co2 <= 16.0  # ontology TIMING_OVER_ADVANCED co2 (GAS_WIKI §7.12): advance leaves CO2 unchanged (T-AUD-541)
+            and 0.0 <= reading.o2 <= 0.5  # ontology TIMING_OVER_ADVANCED o2 (GAS_WIKI §7.12): advance leaves O2 unchanged (T-AUD-541)
             and 20 <= reading.nox <= 60  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-            and 1.01 <= lchem_idle <= 1.04  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+            and 0.97 <= lchem_idle <= 1.03  # vocab: GAS_VOCABULARY §10.7 stoichiometric; closed loop holds λ (T-AUD-541)
         )
         toa_nox_spike = (
             reading_high.nox > 1200  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED — NOx very high at 2500

@@ -43,7 +43,7 @@ def test_collision_fires_above_co_0_3_with_cat(ontology: dict) -> None:
 
 @pytest.mark.parametrize(("co_high", "toa"), [(0.25, True), (0.40, False)])
 def test_timing_over_advanced_needs_co_near_normal_at_2500(ontology: dict, co_high: float, toa: bool) -> None:
-    idle = GasReading(hc=180, co=0.2, co2=12.5, o2=1.0, nox=40)
+    idle = GasReading(hc=180, co=0.2, co2=14.5, o2=0.3, nox=40)
     high = GasReading(hc=60, co=co_high, co2=14.0, o2=0.6, nox=1500)
     out = apply_differentiators([], idle, _dna(), ontology, EngineStateBucket.STABILIZED_IDLE, high)
     assert ("TIMING_OVER_ADVANCED" in out) is toa, out
