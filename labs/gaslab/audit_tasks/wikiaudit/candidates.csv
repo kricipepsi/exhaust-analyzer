@@ -238,7 +238,7 @@ C0236,wiki/03_five_gases_reference.md,112,e13d7b74e8,NON_DOMAIN,## 3.5 NOₓ —
 C0237,wiki/03_five_gases_reference.md,114,0b8885799c,,"Thermal NO formation becomes significant above ~1800 K (~1500 °C) peak temperature and rises steeply with temperature. At idle without load, NOₓ ≈ 0. Peaks **under load** near stoichiometric; suppressed by rich mixtures (cooling) and EGR (inert dilution)."
 C0238,wiki/03_five_gases_reference.md,122,276f9354c9,,"| Idle, warm, healthy | < 100 ppm |"
 C0239,wiki/03_five_gases_reference.md,123,b652e124a9,,"| Idle, elevated | 100 – 500 ppm |"
-C0240,wiki/03_five_gases_reference.md,124,d0f3cf2424,,"| High-idle (2500 RPM), healthy | 100 – 1000 ppm |"
+C0240,wiki/03_five_gases_reference.md,124,921bdee47e,,"| High-idle (2500 RPM), healthy | 0 – 200 ppm |"
 C0241,wiki/03_five_gases_reference.md,125,f8e0593a86,,"| Under load, healthy | 500 – 1500 ppm |"
 C0242,wiki/03_five_gases_reference.md,126,d103a2bfa4,,"| Under load, EGR / cooling / timing fault | > 1500 ppm |"
 C0243,wiki/03_five_gases_reference.md,133,ccbf0c889a,,## 3.6 The 5-gas cheat sheet {#CONCEPT_5GAS_CHEATSHEET}

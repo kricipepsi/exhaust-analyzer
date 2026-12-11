@@ -222,7 +222,7 @@ W0221,C0237,wiki/03_five_gases_reference.md,114,thermal NO formation temperature
 W0222,C0237,wiki/03_five_gases_reference.md,114,NOx at idle without load,≈ 0,ppm,"idle, no load",TYPICAL_RANGE,,
 W0223,C0238,wiki/03_five_gases_reference.md,122,NOx tailpipe normal,< 100,ppm,"idle, warm, healthy",TYPICAL_RANGE,,
 W0224,C0239,wiki/03_five_gases_reference.md,123,NOx band elevated,100 – 500,ppm,"idle, warm",DIAGNOSTIC_THRESHOLD,,
-W0225,C0240,wiki/03_five_gases_reference.md,124,NOx tailpipe normal,100 – 1000,ppm,"high idle 2500 rpm, healthy",TYPICAL_RANGE,,
+W0225,C0240,wiki/03_five_gases_reference.md,124,NOx tailpipe normal,0 – 200,ppm,"high idle 2500 rpm, healthy",TYPICAL_RANGE,,
 W0226,C0241,wiki/03_five_gases_reference.md,125,NOx tailpipe normal,500 – 1500,ppm,"under load, healthy",TYPICAL_RANGE,,
 W0227,C0242,wiki/03_five_gases_reference.md,126,NOx fault band,> 1500,ppm,"under load, EGR / cooling / timing fault",DIAGNOSTIC_THRESHOLD,,
 W0228,C0243,wiki/03_five_gases_reference.md,133,,,,,NON_DOMAIN,,

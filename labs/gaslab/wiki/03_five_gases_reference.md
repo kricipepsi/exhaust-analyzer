@@ -121,7 +121,7 @@ Thermal NO formation becomes significant above ~1800 K (~1500 °C) peak temperat
 |---|---|
 | Idle, warm, healthy | < 100 ppm |
 | Idle, elevated | 100 – 500 ppm |
-| High-idle (2500 RPM), healthy | 100 – 1000 ppm |
+| High-idle (2500 RPM), healthy | 0 – 200 ppm |
 | Under load, healthy | 500 – 1500 ppm |
 | Under load, EGR / cooling / timing fault | > 1500 ppm |
 
