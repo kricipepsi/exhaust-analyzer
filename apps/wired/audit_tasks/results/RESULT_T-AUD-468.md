@@ -63,7 +63,14 @@ the shared branch during this session (HEAD moved 9c7efc1c → 5bf6a329); I did 
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action to step 1 pass | 2026-12-10T23:52:44Z | 2026-12-11T00:04:03Z | 11.3 | ABSENT |
-| note, RESULT, commit | 2026-12-11T00:04:03Z | (in commit step) | see note | ABSENT |
+| note, RESULT, commit | 2026-12-11T00:04:03Z | 2026-12-11T00:05:04Z | 1.0 | ABSENT |
+| total | 2026-12-10T23:52:44Z | 2026-12-11T00:05:04Z | 12.3 | ABSENT |
 
 ## Branch and log
-(filled after commit)
+`git -C C:/4DApp/repo branch --show-current` → `audit-T-AUD-446`
+
+`git -C C:/4DApp/repo log --oneline 5bf6a329..HEAD` (base = HEAD at commit time; the shared branch moved from 9c7efc1c during the session):
+```
+a773b58c audit(T-AUD-468): rule D24 slice (7 CONFIRMED, 12 PARTLY, 6 OPEN, 5 questions)
+```
+A second commit adds these lines.

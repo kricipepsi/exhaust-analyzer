@@ -30,4 +30,5 @@ Tiers used (grep of `source_tiers/TIERS_T-AUD-*.csv`): L0929 C (Walker), L0148 C
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action to step 1 pass | 2026-12-10T23:52:44Z | 2026-12-11T00:04:03Z | 11.3 | ABSENT (no context meter exposed) |
-| note, RESULT, commit | 2026-12-11T00:04:03Z | see RESULT | see RESULT | ABSENT |
+| note, RESULT, commit | 2026-12-11T00:04:03Z | 2026-12-11T00:05:04Z | 1.0 | ABSENT |
+| total | 2026-12-10T23:52:44Z | 2026-12-11T00:05:04Z | 12.3 | ABSENT |
