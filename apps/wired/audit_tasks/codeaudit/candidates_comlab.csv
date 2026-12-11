@@ -11,20 +11,19 @@ K0009,labs/comlab/comlab/analytics/delta_engine.py,172,ceaba63ba0,,_BACKPRESS_LO
 K0010,labs/comlab/comlab/analytics/delta_engine.py,175,f82c6ac1c6,,_DHC_RINGS_MIN: int = +100  # wiki: delta-relations/07 — worn rings ΔHC ≥ +100 (15→180)
 K0011,labs/comlab/comlab/analytics/delta_engine.py,176,e4ddcbc296,,_DHC_VALVE_MAX: int = -50  # wiki: delta-relations/07 — worn valve seals ΔHC ≤ -50 (120→15)
 K0012,labs/comlab/comlab/analytics/delta_engine.py,177,5a916cfd87,,"_FLATCAM_ELEV_O2_MIN: float = 2.5  # wiki: delta-relations/07 — flat cam breathing misfire, elevated O2 ≥ ~2.5"
-K0013,labs/comlab/comlab/analytics/delta_engine.py,178,f4cb15ef11,,_DNOX_EGR_MIN: int = +800  # wiki: delta-relations/07 — EGR stuck-closed ΔNOx ≥ +800 (1500→2800)
-K0014,labs/comlab/comlab/analytics/delta_engine.py,179,cbfe3c9380,,"_DLAMBDA_RICH_MIN: float = +0.05  # wiki: delta-relations/07 — rich faults attenuate, Δλ ≥ +0.05"
-K0015,labs/comlab/comlab/analytics/delta_engine.py,182,8b8b3e2017,,_TURBO_INVERT_STFT: float = -20.0  # wiki: delta-relations/06 — post-turbo leak ≈ -20 % STFT
-K0016,labs/comlab/comlab/analytics/delta_engine.py,185,6be333a253,,_VSUM_MIN: float = 14.0  # wiki: delta-relations/08 — valid sample vsum ≥ 14
-K0017,labs/comlab/comlab/analytics/delta_engine.py,186,2c81270639,,_VSUM_MAX: float = 18.0  # wiki: delta-relations/08 — valid sample vsum ≤ 18
-K0018,labs/comlab/comlab/analytics/delta_engine.py,187,2587ae3dc6,,_DILUTION_COCO2_MIN: float = 6.0  # wiki: delta-relations/08 — dilution fail if CO+CO2 ≤ 6
-K0019,labs/comlab/comlab/analytics/delta_engine.py,190,729da89132,,_DELTA_PRIMARY_CONF: float = 0.92  # wiki: delta-relations/01 — two-point delta is the primary axis
-K0020,labs/comlab/comlab/analytics/delta_engine.py,191,5cec76b22a,,_UNGATED_ARCH_CONF: float = 0.70  # wiki: delta-relations/06 — cap when architecture is unknown
-K0021,labs/comlab/comlab/analytics/delta_engine.py,225,cba288b2e3,,"confidence=0.0,"
-K0022,labs/comlab/comlab/analytics/delta_engine.py,248,21bb57cb6c,,or signature.confidence <= 0.0
-K0023,labs/comlab/comlab/analytics/delta_engine.py,270,4a80067f50,,"confidence=0.0,"
-K0024,labs/comlab/comlab/analytics/delta_engine.py,373,6d971b5a23,,hc_pct = (hc or 0) / 10000.0
-K0025,labs/comlab/comlab/analytics/delta_engine.py,374,91e36f8d67,,nox_pct = (nox or 0) / 10000.0
-K0026,labs/comlab/comlab/analytics/delta_engine.py,584,813e30d2a5,,confidence = 0.0
+K0014,labs/comlab/comlab/analytics/delta_engine.py,178,cbfe3c9380,,"_DLAMBDA_RICH_MIN: float = +0.05  # wiki: delta-relations/07 — rich faults attenuate, Δλ ≥ +0.05"
+K0015,labs/comlab/comlab/analytics/delta_engine.py,181,8b8b3e2017,,_TURBO_INVERT_STFT: float = -20.0  # wiki: delta-relations/06 — post-turbo leak ≈ -20 % STFT
+K0016,labs/comlab/comlab/analytics/delta_engine.py,184,6be333a253,,_VSUM_MIN: float = 14.0  # wiki: delta-relations/08 — valid sample vsum ≥ 14
+K0017,labs/comlab/comlab/analytics/delta_engine.py,185,2c81270639,,_VSUM_MAX: float = 18.0  # wiki: delta-relations/08 — valid sample vsum ≤ 18
+K0018,labs/comlab/comlab/analytics/delta_engine.py,186,2587ae3dc6,,_DILUTION_COCO2_MIN: float = 6.0  # wiki: delta-relations/08 — dilution fail if CO+CO2 ≤ 6
+K0019,labs/comlab/comlab/analytics/delta_engine.py,189,729da89132,,_DELTA_PRIMARY_CONF: float = 0.92  # wiki: delta-relations/01 — two-point delta is the primary axis
+K0020,labs/comlab/comlab/analytics/delta_engine.py,190,5cec76b22a,,_UNGATED_ARCH_CONF: float = 0.70  # wiki: delta-relations/06 — cap when architecture is unknown
+K0021,labs/comlab/comlab/analytics/delta_engine.py,224,cba288b2e3,,"confidence=0.0,"
+K0022,labs/comlab/comlab/analytics/delta_engine.py,247,21bb57cb6c,,or signature.confidence <= 0.0
+K0023,labs/comlab/comlab/analytics/delta_engine.py,269,4a80067f50,,"confidence=0.0,"
+K0024,labs/comlab/comlab/analytics/delta_engine.py,372,6d971b5a23,,hc_pct = (hc or 0) / 10000.0
+K0025,labs/comlab/comlab/analytics/delta_engine.py,373,91e36f8d67,,nox_pct = (nox or 0) / 10000.0
+K0026,labs/comlab/comlab/analytics/delta_engine.py,581,813e30d2a5,,confidence = 0.0
 K0027,labs/comlab/comlab/analytics/power_loss_analytics.py,38,8b4811aad3,,_CRITICAL_THRESHOLD: float = 20.0  # lld: §7 — >= 20% → CRITICAL_IMMEDIATE_STOP
 K0028,labs/comlab/comlab/analytics/power_loss_analytics.py,39,95581f091e,,_WARNING_THRESHOLD: float = 10.0  # lld: §7 — >= 10% → WARNING_DEGRADED_PERFORMANCE
 K0029,labs/comlab/comlab/analytics/power_loss_analytics.py,42,2df71c1ba6,,_IGNITION_O2_FLOOR: float = 2.0  # lld: §7 — O2% must exceed this for ignition pathway

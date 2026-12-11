@@ -439,9 +439,6 @@ CW0441,C0657,wiki/11_two_point_delta.md,86,worn valve seals delta HC,≤ −50,p
 CW0442,C0657,wiki/11_two_point_delta.md,86,HC,120,ppm,"WORN_VALVE_SEALS, idle",TYPICAL_RANGE,,differs from W0573 (300–500 ppm)
 CW0443,C0657,wiki/11_two_point_delta.md,86,HC,15,ppm,"WORN_VALVE_SEALS, 2500 rpm",TYPICAL_RANGE,W0579,
 CW0444,C0658,wiki/11_two_point_delta.md,87,O2,≥ ~2.5,% vol,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD,,differs from closing W1578 (0.5–2.0 % O2)
-CW0445,C0659,wiki/11_two_point_delta.md,88,EGR stuck-closed delta NOx,≥ +800,ppm,"EGR_STUCK_CLOSED, idle to 2500 rpm",DIAGNOSTIC_THRESHOLD,,differs from closing W0741 (Δ > 900 ppm)
-CW0446,C0659,wiki/11_two_point_delta.md,88,NOx,1500,ppm,"EGR_STUCK_CLOSED, idle",TYPICAL_RANGE,,differs from closing W0739 (< 100 ppm NOx (idle))
-CW0447,C0659,wiki/11_two_point_delta.md,88,NOx,2800,ppm,"EGR_STUCK_CLOSED, 2500 rpm",TYPICAL_RANGE,W0738,
 CW0448,C0660,wiki/11_two_point_delta.md,89,rich attenuating delta lambda,≥ +0.05,-,"RICH_MIXTURE, idle to 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 CW0449,C0661,wiki/11_two_point_delta.md,94,forced-induction post-turbo leak delta STFT,≈ −20,%,under boost,DIAGNOSTIC_THRESHOLD,CW0424,
 CW0450,C0662,wiki/11_two_point_delta.md,98,triangle sum CO+CO2+O2,14 … 18,% vol,running-engine sample,DIAGNOSTIC_THRESHOLD,CW0313,

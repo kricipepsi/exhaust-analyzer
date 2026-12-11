@@ -653,7 +653,6 @@ C0655,wiki/11_two_point_delta.md,79,3753ee6d3b,,| Exhaust backpressure | `≤ �
 C0656,wiki/11_two_point_delta.md,85,5d01c5a737,,| Worn piston rings | `ΔHC ≥ +100` (15→180) | delta-relations/07 |
 C0657,wiki/11_two_point_delta.md,86,954d8a903a,,| Worn valve seals | `ΔHC ≤ −50` (120→15) | delta-relations/07 |
 C0658,wiki/11_two_point_delta.md,87,2aafce00da,,| Flat cam (breathing misfire) | elevated `O₂ ≥ ~2.5` | delta-relations/07 |
-C0659,wiki/11_two_point_delta.md,88,d700f9e28b,,| EGR stuck-closed | `ΔNOx ≥ +800` (1500→2800) | delta-relations/07 |
 C0660,wiki/11_two_point_delta.md,89,c11121e0bd,,| Rich (attenuating) | `Δλ ≥ +0.05` | delta-relations/07 |
 C0661,wiki/11_two_point_delta.md,94,ba1dde3914,,**inverts** ΔTrim sign (`≈ −20 % STFT` under boost). *Prov* delta-relations/06. (Concept: §RULE_DELTA_GATE.)
 C0662,wiki/11_two_point_delta.md,98,936099bc8b,,Valid sample `vsum 14 … 18 %`; dilution fail if `CO+CO₂ ≤ 6 %`. *Prov* delta-relations/08.
