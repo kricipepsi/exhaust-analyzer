@@ -168,7 +168,7 @@ Most likely candidates: upstream O₂ sensor skewed, exhaust leak upstream of th
 | Divergence scenario | Typical magnitude | Mechanism (perception vs reality) |
 |---|---|---|
 | **Ignition misfire** | up to **Δλ ≈ 0.24** | O₂ spike (~4 % pre-cat, 6-cyl single miss) reads "false lean"; early-era ECUs chase it, adding up to 30–77 % fuel. Tailpipe truth: actual λ ≈ 0.76–0.85 (rich). |
-| **O₂-sensor poisoning / signal bias** | **Δλ sign depends on the side** | Silicone/silicate/oil contamination. Exhaust side (ingested silicone, the main path): silica on the sensing electrode filters O₂, sensor voltage skews high (false rich); ECU leans, trims go negative, NOₓ rises. Air-reference side (external RTV or silicone sprays reaching the reference air): sensor voltage skews low or negative (false lean); ECU enriches, trims go positive, tailpipe runs rich. |
+| **O₂-sensor poisoning / signal bias** | **Δλ ≈ 0.15 – 0.23** | Silicone/silicate/oil contamination skews sensor voltage low (lean); ECU enriches. Tailpipe truth: λ ≈ 0.77–0.85, CO often 5–8 %. |
 | **Upstream exhaust air leak** | **Δλ ≈ 0.05 – 0.10** | Tramp O₂ drives sensor lean; ECU enriches ~5 % to re-centre → actual λ ≈ 0.950 against a reported 1.000. |
 | **Wideband calibration-resistor damage** (late-2000s LSU 4.2/4.9) | **Δλ ≈ 0.12 – 0.18** | Corroded pins / damaged trim resistor break the current-to-λ curve; probe may report 1.30 while actual is 1.10, or 0.82 while actual is 0.95 — erratic over-correction. |
 
