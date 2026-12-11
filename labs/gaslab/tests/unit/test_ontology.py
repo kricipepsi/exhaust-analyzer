@@ -229,3 +229,9 @@ def test_t_aud_557_rings_2500_co() -> None:
     edges = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["differentiator_edges"]
     (route,) = [e for e in edges if e.get("routes_to") == "WORN_PISTON_RINGS"]
     assert route["signature"]["co"] == {"min": 0.8, "max": 1.5}  # W1620: GAS_VOCABULARY §10.2 mild_rich.max (T-AUD-539)
+
+
+def test_t_aud_558_rings_idle_hc() -> None:
+    """T-AUD-558 R1: WORN_PISTON_RINGS idle HC box is raised (worn rings raise HC, most at low rpm)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["signature"]
+    assert signature["hc"] == {"min": 100, "max": 300}  # W1611: Smart Tech, Smog Tech (T-AUD-539)

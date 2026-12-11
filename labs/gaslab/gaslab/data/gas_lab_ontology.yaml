@@ -392,7 +392,7 @@ faults:
     operating_state: "STABILIZED_IDLE"
     rpm_dependent: true              # wiki: GAS_WIKI §7.22 — worsens at 2500 RPM
     signature:
-      hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.22 — < 100 ppm at idle
+      hc:  { min: 100, max: 300 }    # wiki: 06a FAULT_WORN_PISTON_RINGS idle 100–150 ppm; max below the 2500 RPM row's > 300 (W1611, T-AUD-558)
       co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — low–normal at idle
       co2: { min: 14.5, max: 16.0 }  # wiki: GAS_WIKI §7.22 — normal at idle
       o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — normal at idle

@@ -60,9 +60,10 @@ def test_returns_all_matching_candidates(ontology: dict) -> None:
     assert ChemicalSignature.NORMAL_OPERATION in signatures
     assert ChemicalSignature.TIMING_RETARDED in signatures
     assert ChemicalSignature.FLAT_CAMSHAFT in signatures
-    assert ChemicalSignature.WORN_PISTON_RINGS in signatures
+    # T-AUD-558: the rings idle HC box is 100-300 ppm, so a healthy idle (HC 15) no longer matches worn rings.
+    assert ChemicalSignature.WORN_PISTON_RINGS not in signatures
     assert ChemicalSignature.VVT_FAILURE in signatures
-    assert len(candidates) >= 5
+    assert len(candidates) >= 4
 
 
 def test_match_type_definitive_for_grammar_override(ontology: dict) -> None:
