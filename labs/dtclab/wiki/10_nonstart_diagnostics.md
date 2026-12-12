@@ -54,7 +54,7 @@ the failed crank. Representative patterns:
 
 | Root cause | DTC | Freeze-frame tell | Mode `$06` tell |
 |---|---|---|---|
-| Immobiliser / security lockout (Passlock, PATS, Passkey) | P1626, B2960, B1600/P1260, B3055 | Cranking RPM 150–180, OL-Fault, security active | MID `$00`/`$A1` "Incomplete" — monitors aborted by lockout |
+| Immobiliser / security lockout (Passlock, PATS, Passkey) | P1626, B2960, B1600/P1260, B3055 | Cranking RPM 150–300, OL-Fault, security active | MID `$00`/`$A1` "Incomplete" — monitors aborted by lockout |
 | Crank/cam sensor thermal or solder failure | P0335, P0340, P1604 | **Engine speed 0 RPM while physically cranking** | Misfire MID `$A1` "Incomplete" (no speed profile) |
 | Total power loss (relay/TIPM/fuse solder) | none stored ("No Communication") | none available | all MIDs "Incomplete"/"No Comm" |
 | Fuel pump / FPDM / pump-fuse loss | P0171 (pending), P1233, P025A, P0230 | OL-Fault, low system voltage on long crank | fuel-system MID `$81` over max limit (+28% etc.) |

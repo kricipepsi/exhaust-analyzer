@@ -157,13 +157,13 @@ def _derive_fuel_spark_cut_at_crank(
     """ff_fuel_spark_cut_at_crank: OL_FAULT in a stationary no-run snapshot.
 
     wiki: 10_nonstart_diagnostics.md §10.3 gives OL_FAULT with cranking
-    RPM 150-180 for immobiliser and RPM 0 for CKP/CMP no-start patterns;
+    RPM 150-300 for immobiliser and RPM 0 for CKP/CMP no-start patterns;
     DTC_VOCABULARY.md §12.1 supplies the computable PID fields.
     """
     return (
         fuel_status == FuelSystemStatus.OL_FAULT
         and speed_kmh == 0
-        and rpm <= 180  # wiki: DTC_VOCABULARY.md §12.3
+        and rpm <= 300  # wiki: DTC_VOCABULARY.md §12.3; Denso normal cranking 200-250 rpm, manuals 200-300 (T-AUD-601)
     )
 
 

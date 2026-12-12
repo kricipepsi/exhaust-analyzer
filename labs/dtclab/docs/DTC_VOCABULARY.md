@@ -367,7 +367,7 @@ Computed by `freeze_frame_extractor.py` from the mandatory PIDs:
 | `ff_iat_ect_biased` | `intake_air_temp_c − coolant_temp_c > 30` (signed) AND `engine_rpm == 0` |
 | `ff_timing_retard_severe` | `ignition_advance_deg < −10` |
 | `ff_codes_cleared_invalidated` | `codes_cleared` (from session context) |
-| `ff_fuel_spark_cut_at_crank` | `fuel_system_status == OL_FAULT` AND `vehicle_speed_kmh == 0` AND `engine_rpm <= 180` |
+| `ff_fuel_spark_cut_at_crank` | `fuel_system_status == OL_FAULT` AND `vehicle_speed_kmh == 0` AND `engine_rpm <= 300` |
 
 ---
 

@@ -282,12 +282,22 @@ class TestFlagFuelSparkCutAtCrank:
         assert ff.ff_fuel_spark_cut_at_crank is True
         assert ff.model_dump()["ff_fuel_spark_cut_at_crank"] is True
 
-    def test_ol_fault_stationary_rpm_180_triggers(self):
+    def test_ol_fault_stationary_rpm_300_triggers(self):
         ff = extract_freeze_frame(
             _valid_raw(
                 fuel_system_status=FuelSystemStatus.OL_FAULT,
                 vehicle_speed_kmh=0,
-                engine_rpm=180,
+                engine_rpm=300,
+            )
+        )
+        assert ff.ff_fuel_spark_cut_at_crank is True
+
+    def test_t_aud_601_rpm_280_triggers(self):
+        ff = extract_freeze_frame(
+            _valid_raw(
+                fuel_system_status=FuelSystemStatus.OL_FAULT,
+                vehicle_speed_kmh=0,
+                engine_rpm=280,
             )
         )
         assert ff.ff_fuel_spark_cut_at_crank is True
@@ -302,12 +312,12 @@ class TestFlagFuelSparkCutAtCrank:
         )
         assert ff.ff_fuel_spark_cut_at_crank is True
 
-    def test_rpm_181_suppresses(self):
+    def test_rpm_301_suppresses(self):
         ff = extract_freeze_frame(
             _valid_raw(
                 fuel_system_status=FuelSystemStatus.OL_FAULT,
                 vehicle_speed_kmh=0,
-                engine_rpm=181,
+                engine_rpm=301,
             )
         )
         assert ff.ff_fuel_spark_cut_at_crank is False
