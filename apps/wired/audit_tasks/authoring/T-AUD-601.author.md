@@ -42,3 +42,9 @@ skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched 
 
 ### Correction history ###
 (none)
+
+### Review ruling (2026-12-12, Cowork) ###
+
+Cowork re-ran Verification: dtclab 593 passed, comlab 1089 passed 5 skipped, apps/wired 212 passed; 4 + 3 CLAIMS OK; OK facts;
+v7 compared 314, no case moved; NEW test failed on base at the assert. Codex gpt-6.2-sol: APPROVE
+(`C:/4DApp/recheck/codex/T-AUD-601_review.md`). Accepted, score 5. Resolves operator DISPUTE F1017 in the code.
