@@ -47,3 +47,12 @@ skipped, plan-gated: Plan REQUIRED; the plan review reads the spec.
 (none)
 
 - 2026-12-12: plan approved with corrections C1-C7 (`corrections/T-AUD-575_plan_correction_1.md`; Codex PROCEED AFTER CORRECTIONS).
+
+### Second review ruling (2026-12-12 15:55 CET) ###
+
+Codex gpt-6.2-sol: APPROVE WITH CORRECTIONS (`C:/4DApp/recheck/codex/T-AUD-575_review.md`).
+- R2 "KeyError when a leak signature has no CO bound": re-derived and ruled no change. `_signature_matches`
+  (unchanged since the published build) reads `signature[k]["min"]` for all six gas keys, so a signature without
+  `co` already raises there; a test with the guard added still failed at that line. Every signature must carry all
+  six bounds; the scenario is outside the data contract. No new row.
+- R1, R3, R4, criterion 4: PASS. Accepted score 4.
