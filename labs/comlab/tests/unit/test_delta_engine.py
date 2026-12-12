@@ -471,8 +471,9 @@ def test_gas_worn_valve_seals() -> None:
 def test_t_aud_611_elevated_o2_names_no_fault() -> None:
     """GAS-FC-001: HC 30→220 (ΔHC +190) with elevated O₂ 2.5 no longer diagnoses a flat cam.
 
-    T-AUD-611 (CK0012 CONTRADICTED): sources give O₂ no change for a flat lobe. Δλ +0.070 ≥ +0.05
-    gives RICH_ATTENUATING, which maps to no family.
+    T-AUD-611 (CK0012 CONTRADICTED): sources give O₂ no change for a flat lobe. The case turns
+    leaner (λ 1.020→1.090), so the profile label is not pinned here: RICH_ATTENUATING fires on Δλ
+    alone and lacks a rich-idle guard (row T-AUD-614). Only the outcome is pinned: no family.
     # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
@@ -481,7 +482,6 @@ def test_t_aud_611_elevated_o2_names_no_fault() -> None:
         )
     )
     assert sig.gas.gas_profile != "FLAT_CAM"
-    assert sig.gas.gas_profile == "RICH_ATTENUATING"
     assert sig.target_fault_family != "cam_timing"
     assert sig.target_fault_family is None
 
