@@ -437,20 +437,21 @@ def _gas_frame(
     )
 
 
-def test_gas_worn_piston_rings() -> None:
-    """GAS-WPR-001: HC 15→180 (ΔHC +165 ≥ +100), elev O₂ 0.5 < 2.0 → WORN_PISTON_RINGS → mechanical_wear.
+def test_t_aud_611_rising_hc_names_no_fault() -> None:
+    """GAS-WPR-001: a rising HC 15→180 (ΔHC +165) no longer diagnoses worn piston rings.
 
-    # wiki: delta-relations/07 (oil burn intensifies at 2500)"""
+    T-AUD-611 (CK0010 CONTRADICTED): low compression raises HC most at low rpm. Δλ -0.009 fires
+    no other branch, so the profile is NONE.
+    # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
             gas=_low_gas(hc=15, co=0.10, co2=14.8, o2=0.30, nox=0, lam=1.014),
             frame=_gas_frame(hc=180, co=0.30, co2=14.1, o2=0.50, lam=1.005),
         )
     )
-    assert sig.gas.gas_profile == "WORN_PISTON_RINGS"
+    assert sig.gas.gas_profile == "NONE"
     assert sig.gas.d_hc == 165
-    assert sig.target_fault_family == "mechanical_wear"
-    assert sig.confidence == pytest.approx(0.92)
+    assert sig.target_fault_family is None
 
 
 def test_gas_worn_valve_seals() -> None:
@@ -467,10 +468,11 @@ def test_gas_worn_valve_seals() -> None:
     assert sig.target_fault_family == "mechanical_wear"
 
 
-def test_gas_flat_cam() -> None:
-    """GAS-FC-001: HC 30→220 (ΔHC +190) AND elev O₂ 2.5 ≥ 2.0 → FLAT_CAM → cam_timing.
+def test_t_aud_611_elevated_o2_names_no_fault() -> None:
+    """GAS-FC-001: HC 30→220 (ΔHC +190) with elevated O₂ 2.5 no longer diagnoses a flat cam.
 
-    The high elevated O₂ separates a breathing misfire from worn rings.
+    T-AUD-611 (CK0012 CONTRADICTED): sources give O₂ no change for a flat lobe. Δλ +0.070 ≥ +0.05
+    gives RICH_ATTENUATING, which maps to no family.
     # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
@@ -478,8 +480,10 @@ def test_gas_flat_cam() -> None:
             frame=_gas_frame(hc=220, co=0.25, co2=12.2, o2=2.50, lam=1.090),
         )
     )
-    assert sig.gas.gas_profile == "FLAT_CAM"
-    assert sig.target_fault_family == "cam_timing"
+    assert sig.gas.gas_profile != "FLAT_CAM"
+    assert sig.gas.gas_profile == "RICH_ATTENUATING"
+    assert sig.target_fault_family != "cam_timing"
+    assert sig.target_fault_family is None
 
 
 def test_gas_egr_stuck_closed() -> None:

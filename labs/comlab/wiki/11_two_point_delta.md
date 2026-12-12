@@ -82,9 +82,9 @@ master table) — so the engine **abstains rather than guesses**. *Files:*
 
 | Profile | Band | Prov |
 |---|---|---|
-| Worn piston rings | `ΔHC ≥ +100` (idle already raised, 100–150 → above 300 ppm at 2500 rpm; GASWIKI-06A) | delta-relations/07 |
+| Worn piston rings | not diagnosed by the two-point delta: sources put the HC rise of low compression at low rpm (T-AUD-611) | library |
 | Worn valve seals | `ΔHC ≤ −50` (120→15) | delta-relations/07 |
-| Flat cam (breathing misfire) | elevated `O₂ ≥ ~2.5` | delta-relations/07 |
+| Flat cam | not diagnosed by the two-point delta: sources give O₂ no change for a flat lobe (T-AUD-611) | library |
 | EGR stuck-closed | not diagnosed: a no-load delta cannot see an EGR fault; a loaded test is needed | delta-relations/07 |
 | Rich (attenuating) | `Δλ ≥ +0.05` | delta-relations/07 |
 
