@@ -107,7 +107,7 @@ Free oxygen remaining after combustion. Ambient air is 20.9 %; a healthy idle ta
 
 One dead cylinder on a 4-cyl ≈ 5.25 % O₂ rise; 6-cyl ≈ 3.5 %; 8-cyl ≈ 2.6 %. `cylinder_count` comes from `GasLabDnaView`.
 
-**Air-leak warning.** Manifold cracks and probe-fitting leaks inject ambient O₂ and falsely raise the lean reading without affecting CO or HC. "Lean λ + high O₂ + normal HC + normal CO" is a leak, not a real lean condition (→ FAULT_EXHAUST_AIR_LEAK, → TEST_PROBE_OCCLUSION).
+**Air-leak warning.** Manifold cracks and probe-fitting leaks inject ambient O₂ and falsely raise the lean reading and dilute CO, CO₂ and HC. "Lean λ + high O₂ + normal HC + normal CO" is a leak, not a real lean condition (→ FAULT_EXHAUST_AIR_LEAK, → TEST_PROBE_OCCLUSION).
 
 ## 3.5 NOₓ — Oxides of nitrogen (ppm) {#GAS_NOX}
 

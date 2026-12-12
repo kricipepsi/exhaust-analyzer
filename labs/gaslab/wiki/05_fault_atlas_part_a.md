@@ -66,8 +66,8 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 ### FAULT_EXHAUST_AIR_LEAK — sample dilution {#FAULT_EXHAUST_AIR_LEAK}
 - **chemical_state:** `EXHAUST_AIR_LEAK` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector:** HC normal | CO normal | CO₂ low | O₂ **> 2 %** | NOₓ low | λ falsely **> 1.05**
-- **discriminator:** high O₂ with CO + CO₂ below about 15 % (Bridge TSN 17), or a triangle sum < 14 % or > 17.5 %, is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; HC/CO unaffected (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION).
+- **gas_vector:** HC normal | CO normal, or < 0.1 % when CO + CO₂ < 12 % (air dilution lowers CO) | CO₂ low | O₂ **> 2 %** | NOₓ low | λ falsely **> 1.05**
+- **discriminator:** high O₂ with CO + CO₂ below about 15 % (Bridge TSN 17), or a triangle sum < 14 % or > 17.5 %, is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; air dilutes HC, CO and CO₂ alike (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION).
 
 ### FAULT_HIGH_COMBUSTION_TEMP — EGR / cooling / over-advance {#FAULT_HIGH_COMBUSTION_TEMP}
 - **chemical_state:** `HIGH_COMBUSTION_TEMP` · **dna_gate:** none · **match_class:** SPECIFIC
