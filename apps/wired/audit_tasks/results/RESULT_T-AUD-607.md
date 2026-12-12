@@ -68,3 +68,4 @@ $ git -C repo log --oneline b9478dc8..HEAD
 623f6cea ledger: register T-AUD-610 (fixes for slices 7-9 CONTRADICTED claims)
 ```
 A third commit, `docs(T-AUD-607): branch and log in RESULT`, adds this section only. It is on the same branch.
+`623f6cea` (ledger: register T-AUD-610) is not mine. It is Cowork's parallel commit to `apps/wired/audit_tasks/PROGRESS.md`, made at 17:25:36Z, after my first action and before my commit 1. I left it alone. The T-AUD-607 commits are `39e8e44b`, `383d0635`, `f78d005f` and this note's commit, all on `audit-T-AUD-fixes-20261211`.
