@@ -29,7 +29,7 @@ OW0027,C0042,wiki/OBDLab_KG_Wiki.md,125,Fahrenheit to Celsius offset,32,°F,unit
 OW0028,C0042,wiki/OBDLab_KG_Wiki.md,125,Fahrenheit to Celsius scale factor,5/9,°C/°F,unit conversion,PHYSICAL_CONSTANT,,
 OW0029,C0043,wiki/OBDLab_KG_Wiki.md,126,psi to kPa conversion factor,6.895,kPa/psi,unit conversion,PHYSICAL_CONSTANT,,
 OW0030,C0044,wiki/OBDLab_KG_Wiki.md,127,inHg to kPa conversion factor,3.386,kPa/inHg,unit conversion,PHYSICAL_CONSTANT,,
-OW0031,C0045,wiki/OBDLab_KG_Wiki.md,128,lb/min to g/s conversion factor,7.559,(g/s)/(lb/min),unit conversion,PHYSICAL_CONSTANT,,
+OW0031,C0045,wiki/OBDLab_KG_Wiki.md,128,lb/min to g/s conversion factor,7.5599,(g/s)/(lb/min),unit conversion,PHYSICAL_CONSTANT,,
 OW0032,C0047,wiki/OBDLab_KG_Wiki.md,134,,,,,NON_DOMAIN,,
 OW0033,C0048,wiki/OBDLab_KG_Wiki.md,138,Physics_Gate_1 vehicle speed threshold,> 10,km/h,engine stalled check,DIAGNOSTIC_THRESHOLD,,
 OW0034,C0048,wiki/OBDLab_KG_Wiki.md,138,Physics_Gate_1 engine speed threshold,< 400,rpm,vehicle moving check,DIAGNOSTIC_THRESHOLD,,

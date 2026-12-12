@@ -26,7 +26,7 @@ K0024,labs/obdlab/obdlab/core/o2_normalizer.py,50,cf5f4a0344,,_WIDEBAND_OFFSET_T
 K0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,cf22e7eecb,,"""_f"":     (""_c"",   lambda v: (v - 32.0) * 5.0 / 9.0),  # wiki: §3.2 — °F → °C"
 K0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,b129dac01f,,"""_psi"":   (""_kpa"", lambda v: v * 6.895),                 # wiki: §3.2 — psi → kPa"
 K0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,5c2bcb1c62,,"""_inhg"":  (""_kpa"", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa"
-K0028,labs/obdlab/obdlab/core/pid_ingestion_validator.py,24,2de293e477,,"""_lbmin"": (""_gps"", lambda v: v * 7.559),                 # wiki: §3.2 — lb/min → g/s"
+K0028,labs/obdlab/obdlab/core/pid_ingestion_validator.py,24,34302feb23,,"""_lbmin"": (""_gps"", lambda v: v * 453.59237 / 60.0),      # wiki: §3.2 — lb/min → g/s (1 lb = 453.59237 g exactly; T-AUD-610)"
 K0029,labs/obdlab/obdlab/core/pid_ingestion_validator.py,27,f05ed8bbf6,,_DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
 K0030,labs/obdlab/obdlab/core/pid_ingestion_validator.py,138,bad6823312,NON_DOMAIN,if cell_idx < 0:  # wiki: research/chunks/fuel-trim/13
 K0031,labs/obdlab/obdlab/core/pid_ingestion_validator.py,143,af4417ec66,,if ltft_val < -100.0 or ltft_val > 99.22:  # wiki: research/chunks/fuel-trim/13

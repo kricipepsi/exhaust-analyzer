@@ -280,7 +280,7 @@ OD0278,C0280,docs/LLD_OBDLab.md,87,Fahrenheit to Celsius offset,32.0,°F,unit co
 OD0279,C0280,docs/LLD_OBDLab.md,87,Fahrenheit to Celsius scale factor,5.0 / 9.0,°C/°F,unit conversion _f to _c,PHYSICAL_CONSTANT,OW0028,
 OD0280,C0281,docs/LLD_OBDLab.md,88,psi to kPa conversion factor,6.895,kPa/psi,unit conversion _psi to _kpa,PHYSICAL_CONSTANT,OW0029,
 OD0281,C0282,docs/LLD_OBDLab.md,89,inHg to kPa conversion factor,3.386,kPa/inHg,unit conversion _inhg to _kpa,PHYSICAL_CONSTANT,OW0030,
-OD0282,C0283,docs/LLD_OBDLab.md,90,lb/min to g/s conversion factor,7.559,(g/s)/(lb/min),unit conversion _lbmin to _gps,PHYSICAL_CONSTANT,OW0031,
+OD0282,C0283,docs/LLD_OBDLab.md,90,lb/min to g/s conversion factor,453.59237 / 60.0,(g/s)/(lb/min),unit conversion _lbmin to _gps,PHYSICAL_CONSTANT,OW0031,
 OD0283,C0285,docs/LLD_OBDLab.md,101,DNA redline RPM headroom multiplier,1.05,-,engine_rpm above DNA rated RPM,INTERNAL_PARAMETER,RK0029,
 OD0284,C0285,docs/LLD_OBDLab.md,101,DNA redline RPM overshoot headroom,5%,%,engine_rpm above DNA rated RPM,INTERNAL_PARAMETER,,
 OD0285,C0286,docs/LLD_OBDLab.md,110,engine_rpm valid range,"[0, 8000]",rpm,physical_sensor_bounds / payload range,INTERNAL_PARAMETER,OD0053,

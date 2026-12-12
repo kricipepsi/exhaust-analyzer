@@ -43,7 +43,7 @@ C0041,wiki/OBDLab_KG_Wiki.md,121,f01636fb78,NON_DOMAIN,### 3.2 Unit normalisatio
 C0042,wiki/OBDLab_KG_Wiki.md,125,9d88ca4206,,| °F | °C | `(F − 32) × 5/9` |
 C0043,wiki/OBDLab_KG_Wiki.md,126,90d083c619,,| psi | kPa | `× 6.895` |
 C0044,wiki/OBDLab_KG_Wiki.md,127,a55f4605d7,,| in Hg | kPa | `× 3.386` |
-C0045,wiki/OBDLab_KG_Wiki.md,128,62cd5a4b67,,| lb/min | g/s | `× 7.559` |
+C0045,wiki/OBDLab_KG_Wiki.md,128,d44267e46a,,"| lb/min | g/s | `× 7.5599` (1 lb = 453.59237 g, /60 s) |"
 C0046,wiki/OBDLab_KG_Wiki.md,132,6a843f58be,NON_DOMAIN,## 4. Semantic consistency rules (Physics Gates)
 C0047,wiki/OBDLab_KG_Wiki.md,134,fbc250b8a8,,"Enforced by `semantic_consistency_checker.py`. Run after §3 validation, before §10–12 computation."
 C0048,wiki/OBDLab_KG_Wiki.md,138,1aec52cefa,,"| `Physics_Gate_1` | `VSS > 10 km/h AND engine_rpm < 400` | `SemanticConsistencyError: vehicle moving, engine stalled` | Vehicle cannot roll at speed with a stalled engine |"

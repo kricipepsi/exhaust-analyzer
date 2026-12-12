@@ -26,7 +26,7 @@ RK0024,K0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,Fahrenheit fr
 RK0025,K0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,Fahrenheit to Celsius degree ratio,5.0 / 9.0,°C/°F,(°F - 32) * 5 / 9,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
 RK0026,K0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,psi to kPa conversion factor,6.895,kPa/psi,pressure unit conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
 RK0027,K0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,inHg to kPa conversion factor,3.386,kPa/inHg,vacuum/pressure unit conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
-RK0028,K0028,labs/obdlab/obdlab/core/pid_ingestion_validator.py,24,lb/min to g/s conversion factor,7.559,(g/s)/(lb/min),mass airflow unit conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
+RK0028,K0028,labs/obdlab/obdlab/core/pid_ingestion_validator.py,24,lb/min to g/s conversion factor,453.59237 / 60,(g/s)/(lb/min),mass airflow unit conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
 RK0029,K0029,labs/obdlab/obdlab/core/pid_ingestion_validator.py,27,DNA redline RPM headroom multiplier,1.05,-,5% headroom above DNA redline,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §3,,
 RK0030,K0031,labs/obdlab/obdlab/core/pid_ingestion_validator.py,143,long-term fuel trim rail bounds,-100.0 - 99.22,%,LTFT rail check,ANALYSER_SPEC,research/chunks/fuel-trim/13,,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
 RK0031,K0037,labs/obdlab/obdlab/core/semantic_consistency_checker.py,18,fuel trim safety rail minimum,-100.0,%,STFT/LTFT semantic checker min,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"RESOLVED T-AUD-24a (was -127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"

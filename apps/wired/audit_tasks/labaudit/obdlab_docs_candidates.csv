@@ -281,7 +281,7 @@ C0279,docs/LLD_OBDLab.md,84,b5eab44d84,NON_DOMAIN,"Source: `OBDLab_KG_Wiki.md §
 C0280,docs/LLD_OBDLab.md,87,fdf1aa4974,,"""_f""     → ""_c"":   (v - 32.0) * 5.0 / 9.0   # °F → °C"
 C0281,docs/LLD_OBDLab.md,88,a6579e95f1,,"""_psi""   → ""_kpa"": v * 6.895                # psi → kPa"
 C0282,docs/LLD_OBDLab.md,89,741b510f62,,"""_inhg""  → ""_kpa"": v * 3.386                # inHg → kPa"
-C0283,docs/LLD_OBDLab.md,90,9c71f6b0fb,,"""_lbmin"" → ""_gps"": v * 7.559                # lb/min → g/s"
+C0283,docs/LLD_OBDLab.md,90,a2ed7b4f09,,"""_lbmin"" → ""_gps"": v * 453.59237 / 60.0     # lb/min → g/s (7.5599)"
 C0284,docs/LLD_OBDLab.md,98,e165cc3166,NON_DOMAIN,## 4. DNA-RPM Gate (`core/pid_ingestion_validator.py`)
 C0285,docs/LLD_OBDLab.md,101,4fbb69b900,,_DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% redline overshoot headroom
 C0286,docs/LLD_OBDLab.md,110,ba03d3744d,,"(static `[0, 8000]` only)."
