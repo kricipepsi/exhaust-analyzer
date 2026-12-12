@@ -1100,7 +1100,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
 
 def _strict_support(rule: Rule, obs: _Observation) -> bool:
-    """F-C1-1 (T-COMA-6): on NORMAL_OPERATION chemistry, does the rule have enough support to fire?
+    """F-C1-1 (T-COMA-6): on NORMAL_OPERATION or FLAT_CAMSHAFT chemistry, does the rule have enough support to fire?
 
     True for any other chemistry state (the permissive predicate applies) and for a rule whose rows are all GATING.
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
@@ -1108,7 +1108,7 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     row. A satisfied ``none_present`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
     reading itself, so neither is support.
     """
-    if obs.chemistry_state is not ChemistryState.NORMAL_OPERATION:
+    if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
         return True
     normal = ChemistryState.NORMAL_OPERATION  # the healthy reading is a row, never evidence of a fault
     rows = [(e.tier, e.state is not normal and _check_chemistry_evidence(e, obs), None) for e in rule.chemistry_evidence]
