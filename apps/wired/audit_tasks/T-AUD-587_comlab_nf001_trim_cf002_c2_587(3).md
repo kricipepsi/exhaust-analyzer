@@ -81,6 +81,14 @@ is `### Verification ###` steps 1-7 as expected.
   changed. Commit as commit 2.
 - **R6 Hand-back (hard)** if a dry run prints a CHANGED or GONE line, if any pre-existing test fails, or if step 4
   shows a case whose outcome goes PASS -> FAIL.
+- **R7 T-AUD-203 test follows R2.** In `labs/comlab/tests/unit/test_t_aud_203_decel_co_not_cat.py`, remove the entry
+  `("CF-002", 0.801),` from the `("rule_id", "fail_score")` parametrize list, and add
+  `test_cf002_not_gated_by_catalyst_index` that asserts `_score_rule(rules["CF-002"], _obs(decel_co_pct=1.5, catalyst_index_ratio=index)) is None`
+  for each index 0.10, 0.30, 0.75, 0.80 (its HC 80 and zero trims satisfy no CF-002 row). Its docstring says CF-002
+  left the C2 gate in T-AUD-587. The rest of the file is unchanged. Commit it in commit 1.
+- **Resume.** The earlier run's edits are archived: `git apply C:/4DApp/recheck/T-AUD-587/T-AUD-587_r1r2.patch` and
+  copy `C:/4DApp/recheck/T-AUD-587/test_t_aud_587_nf001_trim_cf002_c2.py` into `labs/comlab/registry/tests/` after
+  the baseline; check each against R1-R3 before you use it.
 
 ### First action ###
 ```bash
@@ -100,7 +108,7 @@ write that folder into the note as `BASE_RUN: <folder>`. `$PY` is `C:/4DApp/.ven
 ### Success criteria ###
 1. NEW tests (a) and (f) fail on the base; (a)-(g) pass after; each mutant M1-M6 fails its named test. Steps 1-2
    print no failure.
-2. `git diff $BASE --stat -- labs/comlab apps/wired/wired` lists only `integration_shim.py` and the new test file.
+2. `git diff $BASE --stat -- labs/comlab apps/wired/wired` lists only `integration_shim.py`, the new test file and `test_t_aud_203_decel_co_not_cat.py`.
 3. The RESULT lists every case step 4 prints, the per-dimension counts before and after, and says whether P2 held.
 4. Step 5 prints four `CLAIMS OK` lines, and step 6 prints `OK facts`.
 
@@ -123,6 +131,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R1, R2)
 - `repo/labs/comlab/registry/tests/test_t_aud_587_nf001_trim_cf002_c2.py` (CREATE: R3)
+- `repo/labs/comlab/tests/unit/test_t_aud_203_decel_co_not_cat.py` (MODIFY: R7)
 - `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: R5)
 - `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: R5, only if `resync_register.py --apply` writes it)
 - `repo/apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` (MODIFY: R5, written by `resync_register.py --apply`; commit as written)

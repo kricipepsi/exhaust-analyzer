@@ -42,6 +42,10 @@ FACTS.csv row.
 T-AUD-587: NF-001 trim disqualifier + CF-002 out of C2 list; CASE-015 FAIL->PASS expected, nothing else moves.
 
 ### Cold read ###
-skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
+skipped, plan-gated: no trigger fired at first dispatch. Correction 1 (patched task): DELTA read, haiku, 0 findings; its one UNSETTLED item (CF-002 None at index 0.80 after R2) settled by Cowork probe: [None, None, None, None] at 0.10, 0.30, 0.75, 0.80 (`recheck/scratch/T-AUD-587_coldread.md`).
 
 ### Correction history ###
+- 2026-12-12 correction 1 (hand-back B43): R2 broke `test_t_aud_203_decel_co_not_cat.py` ("CF-002", 0.801), which
+  pins CF-002 inside the C2 boost. Added R7 (drop the entry; CF-002 None at every index on that observation), the
+  Files to touch line, the criterion 2 file, and a Resume bullet for the archived patch. Lost: keep CF-002 in C2
+  (blocks the masking fix).
