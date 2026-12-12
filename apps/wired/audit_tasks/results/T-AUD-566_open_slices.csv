@@ -139,3 +139,76 @@ slice,fact,anchor,source_row,register,file,line,quantity,value,unit,condition,cl
 6,F2001,W1584,T-AUD-504,claims.csv,gaslab/data/gas_lab_ontology.yaml,327,CO2,11.0 – 16.0,% vol,"GDI_INTAKE_VALVE_CARBON, idle baseline",DIAGNOSTIC_THRESHOLD
 6,F1842,W0968,T-AUD-502,claims.csv,wiki/08_diagnostic_tactics.md,72,O2,> 2,% vol,"burnt valve, low idle",DIAGNOSTIC_THRESHOLD
 6,F1850,W1004,T-AUD-502,claims.csv,wiki/09_era_specific_patterns.md,50,lambda,≈ 0.97,-,"thermostat stuck open, idle and 2500 rpm",DIAGNOSTIC_THRESHOLD
+7,F0009,CK0010,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/analytics/delta_engine.py,175,worn rings ΔHC,≥ +100,ppm,low idle → 2500 rpm,DIAGNOSTIC_THRESHOLD
+7,F0009,CW0438,T-AUD-606,comlab_wiki_claims.csv,wiki/11_two_point_delta.md,85,worn piston rings delta HC,≥ +100,ppm,"WORN_PISTON_RINGS, idle to 2500 rpm",DIAGNOSTIC_THRESHOLD
+7,F0010,CK0011,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/analytics/delta_engine.py,176,worn valve seals ΔHC,≤ -50,ppm,low idle → 2500 rpm,DIAGNOSTIC_THRESHOLD
+7,F0010,CW0441,T-AUD-606,comlab_wiki_claims.csv,wiki/11_two_point_delta.md,86,worn valve seals delta HC,≤ −50,ppm,"WORN_VALVE_SEALS, idle to 2500 rpm",DIAGNOSTIC_THRESHOLD
+7,F0011,CK0012,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/analytics/delta_engine.py,177,flat cam elevated O2,≥ 2.5,% vol,"2500 rpm, flat camshaft lobe",DIAGNOSTIC_THRESHOLD
+7,F0011,CW0444,T-AUD-606,comlab_wiki_claims.csv,wiki/11_two_point_delta.md,87,O2,≥ ~2.5,% vol,FLAT_CAMSHAFT,DIAGNOSTIC_THRESHOLD
+7,F0012,CK0014,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/analytics/delta_engine.py,178,rich-fault attenuation Δλ,≥ +0.05,-,low idle → 2500 rpm,DIAGNOSTIC_THRESHOLD
+7,F0012,CW0448,T-AUD-606,comlab_wiki_claims.csv,wiki/11_two_point_delta.md,89,rich attenuating delta lambda,≥ +0.05,-,"RICH_MIXTURE, idle to 2500 rpm",DIAGNOSTIC_THRESHOLD
+7,F0127,CK0345,T-AUD-606,claims_comlab.csv,labs/comlab/registry/rules/cam_timing.json,371,HC,250-600,ppm,"CAM_TIMING_ADVANCED, idle",DIAGNOSTIC_THRESHOLD
+7,F0127,GK0067,T-AUD-606,claims_gaslab.csv,labs/gaslab/gaslab/resolution.py,371,HC,250 – 600,ppm,"CAM_TIMING_ADVANCED, idle",DIAGNOSTIC_THRESHOLD
+7,F0127,GK0155,T-AUD-606,claims_gaslab.csv,labs/gaslab/gaslab/rule_engine.py,347,WVT HC atlas floor,≥ 250,ppm,"RULE_WVT, CAM_TIMING_ADVANCED idle, with 2500 rpm reading (default)",DIAGNOSTIC_THRESHOLD
+7,F0127,W0725,T-AUD-606,claims.csv,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,53,HC,250–600,ppm,"CAM_TIMING_ADVANCED, idle",DIAGNOSTIC_THRESHOLD
+7,F0127,W1464,T-AUD-606,claims.csv,gaslab/data/gas_lab_ontology.yaml,67,HC,250-600,ppm,"CAM_TIMING_ADVANCED, idle",DIAGNOSTIC_THRESHOLD
+7,F0127,W1640,T-AUD-606,claims.csv,gaslab/data/gas_lab_ontology.yaml,458,HC,250 – 600,ppm,"CAM_TIMING_ADVANCED, idle",DIAGNOSTIC_THRESHOLD
+7,F0393,CK1436,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,333,verified case frequency,64,%,"rough_idle_shudder, Vacuum Leak / Unmetered Air (RepairPal)",TYPICAL_RANGE
+7,F0435,CK1485,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,441,HC delta,0,%,"Ignition coil / secondary-insulation breakdown, tailpipe",TYPICAL_RANGE
+7,F0436,CK1487,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,442,CO delta,+60,%,Ignition coil / secondary-insulation breakdown,TYPICAL_RANGE
+7,F0437,CK1488,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,443,NOx delta,-40,%,Ignition coil / secondary-insulation breakdown,TYPICAL_RANGE
+7,F0438,CK1489,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,444,fuel consumption delta,+6,%,Ignition coil / secondary-insulation breakdown,TYPICAL_RANGE
+7,F0439,CK1490,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,447,HC delta,+150,ppm,Vacuum leak / unmetered air ingress,TYPICAL_RANGE
+7,F0440,CK1491,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,448,CO delta,-0.3,%,Vacuum leak / unmetered air ingress,TYPICAL_RANGE
+7,F0441,CK1492,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,449,NOx delta,>+1500,ppm,"Vacuum leak / unmetered air ingress, engine-out",TYPICAL_RANGE
+7,F0446,CK1498,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,459,HC delta,+168,%,Mass-airflow (MAF) sensor contamination,TYPICAL_RANGE
+7,F0447,CK1501,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,462,fuel consumption delta,+3,%,Mass-airflow (MAF) sensor contamination,TYPICAL_RANGE
+7,F0448,CK1502,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,465,HC delta,+200,ppm,EVAP purge valve stuck open,TYPICAL_RANGE
+7,F0449,CK1503,T-AUD-606,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,466,CO delta,+1.5,%,EVAP purge valve stuck open,TYPICAL_RANGE
+8,F0450,CK1504,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,467,NOx delta,-15,%,EVAP purge valve stuck open,TYPICAL_RANGE
+8,F0451,CK1505,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,468,STFT level,< -10,%,EVAP purge valve stuck open,TYPICAL_RANGE
+8,F0452,CK1506,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,468,fuel consumption delta,+5 to +15,%,EVAP purge valve stuck open,TYPICAL_RANGE
+8,F0456,CK1510,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,477,HC delta,+300,ppm,Valve-stem seals / piston rings (oil burning),TYPICAL_RANGE
+8,F0457,CK1511,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,478,CO delta,+1.5,%,Valve-stem seals / piston rings (oil burning),TYPICAL_RANGE
+8,F0458,CK1512,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,479,NOx delta,-20,%,Valve-stem seals / piston rings (oil burning),TYPICAL_RANGE
+8,F0459,CK1513,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,484,HC delta,+150,ppm,Head gasket failure (coolant leakage),TYPICAL_RANGE
+8,F0460,CK1514,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,485,CO delta,-0.2,%,Head gasket failure (coolant leakage),TYPICAL_RANGE
+8,F0461,CK1515,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,486,NOx delta,-50,%,Head gasket failure (coolant leakage),TYPICAL_RANGE
+8,F0462,CK1516,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,491,HC delta,+49,%,Leaking / stuck-open fuel injector,TYPICAL_RANGE
+8,F0463,CK1519,T-AUD-607,claims_comlab.csv,labs/comlab/comlab/config/proposals/entries.yaml,494,fuel consumption delta,+15 to +30,%,Leaking / stuck-open fuel injector,TYPICAL_RANGE
+8,F1404,VK0124,T-AUD-607,claims_vinlab.csv,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,122,BMW engine-code tens digit for I3/I6,3,-,BMW [NBMS]XX pattern tens == 3,RULE_OF_THUMB
+8,F1405,VK0125,T-AUD-607,claims_vinlab.csv,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,124,BMW B-code tens-3 cylinder count,3,cylinders,"BMW B3x (I3, B38)",RULE_OF_THUMB
+8,F1405,VW0242,T-AUD-607,vinlab_wiki_claims.csv,wiki/12_brand_cylinder_rules.md,75,BMW code[1]=3 B-code cylinder count,3,cylinders,"BMW cylinder rule, I3 (B38)",INTERNAL_PARAMETER
+8,F1406,VK0126,T-AUD-607,claims_vinlab.csv,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,125,BMW tens-3 non-B cylinder count,6,cylinders,"BMW [NMS]3x (I6, M30, S38)",RULE_OF_THUMB
+8,F1406,VW0243,T-AUD-607,vinlab_wiki_claims.csv,wiki/12_brand_cylinder_rules.md,75,BMW code[1]=3 non-B cylinder count,6,cylinders,"BMW cylinder rule, I6 (M30, S38)",INTERNAL_PARAMETER
+8,F1407,VK0127,T-AUD-607,claims_vinlab.csv,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,132,BMW engine-code tens digit for V12,7,-,BMW [NBMS]XX pattern tens == 7,RULE_OF_THUMB
+8,F1695,W0615,T-AUD-607,claims.csv,wiki/06a_fault_atlas_oil_mechanical.md,106,fuel trim at idle,positive,%,"field case stuck-open PCV, idle",DIAGNOSTIC_THRESHOLD
+8,F1695,W1117,T-AUD-607,claims.csv,wiki/11_sources_appendices.md,86,fuel trim at idle,positive,%,"field case stuck-open PCV, idle",DIAGNOSTIC_THRESHOLD
+9,F1697,W0617,T-AUD-608,claims.csv,wiki/06a_fault_atlas_oil_mechanical.md,106,mixture at idle (unmetered air),lean,-,"field case stuck-open PCV, idle",DIAGNOSTIC_THRESHOLD
+9,F1697,W1116,T-AUD-608,claims.csv,wiki/11_sources_appendices.md,86,mixture at idle (unmetered air),lean,-,"field case stuck-open PCV, idle",DIAGNOSTIC_THRESHOLD
+9,F1552,W0241,T-AUD-608,claims.csv,wiki/03_five_gases_reference.md,140,O2 misfire pattern,> 4.0,% vol,"cheat sheet, misfire",DIAGNOSTIC_THRESHOLD
+9,F1630,W0429,T-AUD-608,claims.csv,wiki/05_fault_atlas_part_a.md,60,NOx pointing to EGR failure or oil burning,> 500,ppm,LEAN_MISFIRE pattern,DIAGNOSTIC_THRESHOLD
+9,F1743,W0738,T-AUD-608,claims.csv,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,59,NOx,> 1000,ppm,"EGR_STUCK_CLOSED, under load",DIAGNOSTIC_THRESHOLD
+9,F1743,W0816,T-AUD-608,claims.csv,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,145,NOx,> 1000,ppm,"EGR_STUCK_CLOSED, under load",DIAGNOSTIC_THRESHOLD
+9,F1743,W0827,T-AUD-608,claims.csv,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,163,NOx,> 1000,ppm,"EGR_STUCK_CLOSED, under load",DIAGNOSTIC_THRESHOLD
+9,F1743,W0842,T-AUD-608,claims.csv,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,191,NOx,> 1000,ppm,"EGR_STUCK_CLOSED, under load",DIAGNOSTIC_THRESHOLD
+9,F1743,W1650,T-AUD-608,claims.csv,gaslab/data/gas_lab_ontology.yaml,478,NOx,1000 – 5000,ppm,"EGR_STUCK_CLOSED, under load",DIAGNOSTIC_THRESHOLD
+9,F1902,W1115,T-AUD-608,claims.csv,wiki/11_sources_appendices.md,86,mixture at idle,lean,-,"field case stuck-open PCV, idle",DIAGNOSTIC_THRESHOLD
+9,F1605,W0343,T-AUD-608,claims.csv,wiki/04_inter_gas_grammar_validity_gates.md,175,divergence pointing to sensor bias / chased misfire,> 0.15,- (Δλ),high CO,DIAGNOSTIC_THRESHOLD
+9,F1611,W0372,T-AUD-608,claims.csv,wiki/04_inter_gas_grammar_validity_gates.md,219,ECU vs tailpipe divergence,up to ~0.24,- (Δλ),ignition misfire,RULE_OF_THUMB
+9,F1612,W0373,T-AUD-608,claims.csv,wiki/04_inter_gas_grammar_validity_gates.md,219,ECU vs tailpipe divergence,~0.15–0.23,- (Δλ),O2-sensor poisoning / bias,RULE_OF_THUMB
+9,F1612,W0396,T-AUD-608,claims.csv,wiki/04_inter_gas_grammar_validity_gates.md,238,ECU vs tailpipe divergence,~0.15–0.23,- (Δλ),O2-sensor poisoning / bias,RULE_OF_THUMB
+9,F1612,W0553,T-AUD-608,claims.csv,wiki/05_fault_atlas_part_a.md,171,ECU vs tailpipe divergence,0.15–0.23,- (Δλ),O2-sensor poisoning / bias,RULE_OF_THUMB
+9,F1612,W0796,T-AUD-608,claims.csv,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,132,ECU vs tailpipe divergence,0.15–0.23,- (Δλ),O2-sensor poisoning / bias,RULE_OF_THUMB
+9,F1613,W0374,T-AUD-608,claims.csv,wiki/04_inter_gas_grammar_validity_gates.md,219,ECU vs tailpipe divergence,~0.05–0.10,- (Δλ),upstream exhaust air leak,RULE_OF_THUMB
+9,F1615,W0395,T-AUD-608,claims.csv,wiki/04_inter_gas_grammar_validity_gates.md,238,ECU vs tailpipe divergence,~0.24,- (Δλ),ignition misfire,RULE_OF_THUMB
+9,F2079,W1696,T-AUD-608,claims.csv,wiki/02_combustion_foundations.md,77,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda,PHYSICAL_CONSTANT
+9,F2079,W1697,T-AUD-608,claims.csv,wiki/02_combustion_foundations.md,78,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda,PHYSICAL_CONSTANT
+9,F0962,OW0339,T-AUD-608,obdlab_wiki_claims.csv,wiki/OBDLab_KG_Wiki.md,1097,wideband lambda EGR stuck open SI,1.05,-,"EGR_STUCK_OPEN, SI",TYPICAL_RANGE
+9,F1161,TW0109,T-AUD-608,dtclab_wiki_claims.csv,wiki/02_freeze_frame_validity.md,50,CLV light to moderate cruise band,30 – 70,%,cruise,DIAGNOSTIC_THRESHOLD
+9,F1167,TW0137,T-AUD-608,dtclab_wiki_claims.csv,wiki/02_freeze_frame_validity.md,133,severe ignition timing retard threshold,< -10,deg,ff_timing_retard_severe,DIAGNOSTIC_THRESHOLD
+9,F1167,TW0294,T-AUD-608,dtclab_wiki_claims.csv,wiki/06_ignition_misfire.md,46,severe ignition timing retard threshold,< −10,°,ff_timing_retard_severe,DIAGNOSTIC_THRESHOLD
+9,F1167,TW0325,T-AUD-608,dtclab_wiki_claims.csv,wiki/06_ignition_misfire.md,118,severe ignition timing retard threshold,< -10,°,ff_timing_retard_severe,DIAGNOSTIC_THRESHOLD
+9,F1167,TW0327,T-AUD-608,dtclab_wiki_claims.csv,wiki/06_ignition_misfire.md,126,severe ignition timing retard threshold,-10,°,ff_timing_retard_severe,DIAGNOSTIC_THRESHOLD
+9,F1193,TW0293,T-AUD-608,dtclab_wiki_claims.csv,wiki/06_ignition_misfire.md,45,retarded ignition advance at 4000 RPM,< 15,° BTDC,4000 RPM + knock retard active,DIAGNOSTIC_THRESHOLD
+9,F1197,TW0305,T-AUD-608,dtclab_wiki_claims.csv,wiki/06_ignition_misfire.md,82,Type A misfire reference load,80,%,4000 RPM,DIAGNOSTIC_THRESHOLD
