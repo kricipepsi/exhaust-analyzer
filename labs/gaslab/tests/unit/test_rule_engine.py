@@ -106,12 +106,12 @@ def test_collision_routes_to_external_o2(ontology: dict) -> None:
         hc=50,
         co=3.0,  # wiki: GAS_WIKI §8.5 — > 0.3 %
         co2=11.0,
-        o2=2.5,  # wiki: GAS_WIKI §8.5 — > 2.0 %
+        o2=3.7,  # wiki: GAS_WIKI §8.5 — > 2.0 %; sum in the (17.5, 18] band (T-AUD-555)
         nox=50,
     )
     dna = _dna()
     chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    # Triangle sum = 3.0 + 11.0 + 2.5 = 16.5 > 16 → EXHAUST_AIR_LEAK
+    # Triangle sum = 3.0 + 11.0 + 3.7 = 17.7 > 16 → EXHAUST_AIR_LEAK
     assert chem == ChemicalSignature.EXHAUST_AIR_LEAK, (
         f"collision with sum > 16 should emit EXHAUST_AIR_LEAK, got {chem}"
     )
@@ -1338,7 +1338,7 @@ def test_o2_bias_default_when_type_absent(ontology: dict) -> None:
 
 
 def test_leak_physical_when_fuel_trim_positive(ontology: dict) -> None:
-    """Dilution signature (low CO, high O₂, low HC, triangle in 16–18 band) with fuel_trim = 12.0 -> EXHAUST_AIR_LEAK.
+    """Dilution signature (low CO, high O₂, low HC, triangle in 17.5–18 band) with fuel_trim = 12.0 -> EXHAUST_AIR_LEAK.
 
     Source: GAS_WIKI §4.4, GAS_VOCABULARY §10.8.
     """
@@ -1346,7 +1346,7 @@ def test_leak_physical_when_fuel_trim_positive(ontology: dict) -> None:
         hc=15,
         co=0.2,
         co2=5.0,
-        o2=11.5,
+        o2=12.5,  # sum 17.7, above the undiluted ceiling 17.5 (T-AUD-555)
         nox=10,
     )
     dna = _dna()
@@ -1364,7 +1364,7 @@ def test_leak_sampling_error_when_fuel_trim_in_band(ontology: dict) -> None:
         hc=15,
         co=0.2,
         co2=5.0,
-        o2=11.5,
+        o2=12.5,  # sum 17.7, above the undiluted ceiling 17.5 (T-AUD-555)
         nox=10,
     )
     dna = _dna()
@@ -1382,7 +1382,7 @@ def test_leak_unchanged_when_fuel_trim_none(ontology: dict) -> None:
         hc=15,
         co=0.2,
         co2=5.0,
-        o2=11.5,
+        o2=12.5,  # sum 17.7, above the undiluted ceiling 17.5 (T-AUD-555)
         nox=10,
     )
     dna = _dna()
@@ -1616,14 +1616,14 @@ def test_collision_tier_max_scales_with_catalyst(
 
 
 def test_wideband_o2_bias_low_co2_window_follows_triangle(ontology: dict) -> None:
-    """GASWIKI-04 §4.1 sum 14-16 with CO 5-8 and O2 <= 0.3 gives CO2 5.7-11.0."""
+    """GASWIKI-04 §4.1 sum 14-17.5 with CO 5-8 and O2 <= 0.3 gives CO2 5.7-12.5 (T-AUD-555)."""
     from gaslab.rule_engine import _calibrate_o2_bias_low_bounds
 
     sig = ontology["faults"]["O2_SENSOR_BIASED_LOW"]["signature"]
     before = {k: dict(v) for k, v in sig.items()}
     triangle = ontology["validity_gates"]["exhaust_gas_triangle"]
     wb = _calibrate_o2_bias_low_bounds(sig, _dna(upstream_o2_type="WIDEBAND_LAMBDA"), triangle)
-    assert wb["co2"] == {"min": 5.7, "max": 11.0}
+    assert wb["co2"] == {"min": 5.7, "max": 12.5}
     assert sig == before  # the ontology signature is not mutated
     assert _calibrate_o2_bias_low_bounds(sig, _dna(upstream_o2_type="NARROWBAND")) is sig
 

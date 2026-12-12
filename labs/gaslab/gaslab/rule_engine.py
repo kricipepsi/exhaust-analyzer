@@ -78,10 +78,14 @@ def _is_external_o2_suspect_leak(reading: GasReading, ontology: dict) -> bool:
     hc_bounds = leak_signature.get("hc", {})
     co_bounds = leak_signature.get("co", {})
     o2_bounds = leak_signature.get("o2", {})
+    triangle = ontology.get("validity_gates", {}).get("exhaust_gas_triangle", {})
+    sum_max = triangle.get("sum_external_o2_max", 18.0)  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
     volumetric_sum = reading.co + reading.co2 + reading.o2
 
     return (
-        16.0 < volumetric_sum <= 18.0  # wiki: GAS_WIKI §4.4
+        16.0 < volumetric_sum <= sum_max  # wiki: GAS_WIKI §4.4 — dilution-evidence floor
+        # Bridge TSN 17: CO + CO2 on petrol is about 15 %; air dilution shows below it (RULINGS W1438, T-AUD-555)
+        and reading.co + reading.co2 < 15.0
         and reading.hc <= hc_bounds.get("max", 100)  # vocab: GAS_VOCABULARY §10.1
         and co_bounds.get("min", 0.1) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7
         and reading.o2 > o2_bounds.get("min", 2.0)  # wiki: GAS_WIKI §7.7
@@ -278,7 +282,15 @@ def _definitive_match(
     if _is_low_triangle_exhaust_air_leak(reading, ontology):
         return ChemicalSignature.EXHAUST_AIR_LEAK, SampleValidity.EXTERNAL_O2_SUSPECT
 
-    if fuel_trim is not None and _is_external_o2_suspect_leak(reading, ontology):
+    sum_valid_max = ontology.get("validity_gates", {}).get("exhaust_gas_triangle", {}).get(
+        "sum_valid_max", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
+    )
+    if (
+        fuel_trim is not None
+        and _is_external_o2_suspect_leak(reading, ontology)
+        # undiluted exhaust cannot reach above sum_valid_max, so only there is the trim split a leak test (T-AUD-555)
+        and reading.co + reading.co2 + reading.o2 > sum_valid_max
+    ):
         # wiki: GAS_WIKI §4.4
         # vocab: GAS_VOCABULARY §10.8
         if fuel_trim > 8.0:  # vocab: GAS_VOCABULARY §10.8
@@ -455,7 +467,11 @@ def classify(
         return ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID
 
     # Step 1: validity gates — wiki: GAS_WIKI §6
+    # wiki: GAS_WIKI §4.4 — leak chemistry inside the VALID band cannot be told from lean exhaust: warn (T-AUD-555)
+    external_o2_warning = fuel_trim is not None and _is_external_o2_suspect_leak(reading, ontology)
     validity = sample_validity(reading)
+    if external_o2_warning and validity == SampleValidity.VALID:
+        validity = SampleValidity.EXTERNAL_O2_SUSPECT
 
     definitive = _definitive_match(
         reading, dna, engine_state, ontology,

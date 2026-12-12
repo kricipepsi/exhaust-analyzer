@@ -52,7 +52,7 @@ def _classify(reading, dna=None, ontology_=None):
 
 def test_exhaust_leak_normal_hc_routes_to_exhaust_air_leak(ontology):
     """HC Normal (<=100) + collision pattern + triangle > 16 -> EXHAUST_AIR_LEAK."""
-    reading = _reading(co=2.0, hc=50, co2=9.0, o2=6.0, nox=30)
+    reading = _reading(co=2.0, hc=50, co2=9.0, o2=6.7, nox=30)  # sum 17.7 > 17.5 (T-AUD-555)
     result, validity = _classify(reading, ontology_=ontology)
     assert result == ChemicalSignature.EXHAUST_AIR_LEAK
     assert validity == SampleValidity.EXTERNAL_O2_SUSPECT
@@ -60,7 +60,7 @@ def test_exhaust_leak_normal_hc_routes_to_exhaust_air_leak(ontology):
 
 def test_high_hc_collision_routes_to_rich_misfire_not_exhaust_leak(ontology):
     """HC > 100 + collision pattern + triangle > 16 -> RICH_MISFIRE, not EXHAUST_AIR_LEAK."""
-    reading = _reading(co=2.0, hc=650, co2=8.0, o2=7.0, nox=80)
+    reading = _reading(co=2.0, hc=650, co2=8.0, o2=7.7, nox=80)  # sum 17.7 > 17.5 (T-AUD-555)
     result, validity = _classify(reading, ontology_=ontology)
     assert result == ChemicalSignature.RICH_MISFIRE
     assert validity == SampleValidity.EXTERNAL_O2_SUSPECT
@@ -72,7 +72,7 @@ def test_high_hc_collision_triangle_normal_routes_to_rich_misfire(ontology):
     result, validity = _classify(reading, ontology_=ontology)
     # triangle = 1.0 + 12.0 + 3.0 = 16.0 -> <= 16 -> RICH_MISFIRE
     assert result == ChemicalSignature.RICH_MISFIRE
-    assert validity == SampleValidity.VALID  # T-GASA-2 (F-C2-2): sum 16.0 is inside VALID [14, 16]
+    assert validity == SampleValidity.VALID  # T-GASA-2 (F-C2-2): sum 16.0 is inside VALID [14, 17.5]
 
 
 def test_hc_at_boundary_100_routes_to_exhaust_air_leak(ontology):

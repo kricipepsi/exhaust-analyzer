@@ -20,7 +20,7 @@ validity_gates:
       Invariant CO + CO2 + O2 sum.  Outside [14, 18] halts evaluation.
       Source: GAS_WIKI §6.1; thresholds from GAS_VOCABULARY §10.6.
     sum_valid_min: 14.0       # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
-    sum_valid_max: 16.0       # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
+    sum_valid_max: 17.5       # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6; undiluted max Sun MGA lean 17.25 (T-AUD-555)
     sum_external_o2_max: 18.0 # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
 
   dilution_screen:

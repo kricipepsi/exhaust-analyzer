@@ -77,13 +77,13 @@ def test_every_fault_has_citation() -> None:
 # ---------------------------------------------------------------------------
 
 def test_validity_gates_match_wiki() -> None:
-    """Triangle valid range == [14.0, 16.0]; dilution floor == 6.0."""
+    """Triangle valid range == [14.0, 17.5]; dilution floor == 6.0."""
     ontology = _load_raw()
     gates = ontology["validity_gates"]
 
     triangle = gates["exhaust_gas_triangle"]
     assert triangle["sum_valid_min"] == 14.0  # wiki: GAS_WIKI §6.1
-    assert triangle["sum_valid_max"] == 16.0  # wiki: GAS_WIKI §6.1
+    assert triangle["sum_valid_max"] == 17.5  # wiki: GAS_WIKI §6.1; Sun MGA lean 17.25 (T-AUD-555)
 
     dilution = gates["dilution_screen"]
     assert dilution["co_plus_co2_floor"] == 6.0  # wiki: GAS_WIKI §6.2

@@ -419,8 +419,8 @@ thresholds:
 thresholds:
   sample_invalid_low:     { max: 14.0 }
   borderline_low:         { min: 14.0, max: 15.0 }
-  normal:                 { min: 15.0, max: 16.0 }
-  external_o2_suspect:    { min: 16.0, max: 18.0 }
+  normal:                 { min: 15.0, max: 17.5 }
+  external_o2_suspect:    { min: 17.5, max: 18.0 }
   sample_invalid_high:    { min: 18.0 }
 ```
 

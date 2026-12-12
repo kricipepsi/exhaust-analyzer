@@ -35,7 +35,7 @@ def test_collision_inside_the_valid_band_stays_valid(ontology, hc, co, co2, o2, 
 
 
 def test_collision_above_the_band_stays_suspect(ontology) -> None:
-    """Sum 17.0 %: the gate's EXTERNAL_O2_SUSPECT is kept."""
-    reading = GasReading(hc=100, co=2.0, co2=8.0, o2=7.0, nox=30)
+    """Sum 17.7 % (above the 17.5 VALID ceiling, T-AUD-555): the gate's EXTERNAL_O2_SUSPECT is kept."""
+    reading = GasReading(hc=100, co=2.0, co2=8.0, o2=7.7, nox=30)
     assert classify(reading, DNA, EngineStateBucket.STABILIZED_IDLE, ontology) == (
         ChemicalSignature.EXHAUST_AIR_LEAK, SampleValidity.EXTERNAL_O2_SUSPECT)
