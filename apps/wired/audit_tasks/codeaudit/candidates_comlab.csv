@@ -21,7 +21,7 @@ K0022,labs/comlab/comlab/analytics/delta_engine.py,243,21bb57cb6c,,or signature.
 K0023,labs/comlab/comlab/analytics/delta_engine.py,265,4a80067f50,,"confidence=0.0,"
 K0024,labs/comlab/comlab/analytics/delta_engine.py,368,6d971b5a23,,hc_pct = (hc or 0) / 10000.0
 K0025,labs/comlab/comlab/analytics/delta_engine.py,369,91e36f8d67,,nox_pct = (nox or 0) / 10000.0
-K0026,labs/comlab/comlab/analytics/delta_engine.py,566,813e30d2a5,,confidence = 0.0
+K0026,labs/comlab/comlab/analytics/delta_engine.py,573,813e30d2a5,,confidence = 0.0
 K0027,labs/comlab/comlab/analytics/power_loss_analytics.py,38,8b4811aad3,,_CRITICAL_THRESHOLD: float = 20.0  # lld: §7 — >= 20% → CRITICAL_IMMEDIATE_STOP
 K0028,labs/comlab/comlab/analytics/power_loss_analytics.py,39,95581f091e,,_WARNING_THRESHOLD: float = 10.0  # lld: §7 — >= 10% → WARNING_DEGRADED_PERFORMANCE
 K0029,labs/comlab/comlab/analytics/power_loss_analytics.py,42,2df71c1ba6,,_IGNITION_O2_FLOOR: float = 2.0  # lld: §7 — O2% must exceed this for ignition pathway

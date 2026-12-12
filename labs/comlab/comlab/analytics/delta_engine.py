@@ -483,7 +483,7 @@ class DeltaEngine:
         d_nox = DeltaEngine._isub(frame.gas_nox, gas.gas_nox)
         d_lambda = DeltaEngine._fsub(frame.lambda_chem, gas.lambda_chem)
 
-        profile = DeltaEngine._match_gas_profile(d_hc, d_nox, d_lambda)
+        profile = DeltaEngine._match_gas_profile(d_hc, d_nox, d_lambda, gas.lambda_chem)
         return DeltaGasResult(
             d_hc=d_hc,
             d_co=d_co,
@@ -499,15 +499,22 @@ class DeltaEngine:
         d_hc: int | None,
         d_nox: int | None,
         d_lambda: float | None,
+        idle_lambda: float | None,
     ) -> GasProfileLit:
         """Classify Δgas by the sign of the change across the step (chunk 07).
 
         Worn valve seals are named by a falling ΔHC (oil induction clears at 2500).
-        A rising ΔHC names no fault (T-AUD-611).
+        A rising ΔHC names no fault (T-AUD-611). RICH_ATTENUATING needs a rich idle
+        (lambda < 1.0) as well as the Δλ rise (T-AUD-614).
         """
         if d_hc is not None and d_hc <= DeltaEngine._DHC_VALVE_MAX:
             return "WORN_VALVE_SEALS"  # wiki: delta-relations/07
-        if d_lambda is not None and d_lambda >= DeltaEngine._DLAMBDA_RICH_MIN:
+        if (
+            d_lambda is not None
+            and d_lambda >= DeltaEngine._DLAMBDA_RICH_MIN
+            and idle_lambda is not None
+            and idle_lambda < 1.0  # rich by definition (T-AUD-614)
+        ):
             return "RICH_ATTENUATING"  # wiki: delta-relations/07
         return "NONE"
 

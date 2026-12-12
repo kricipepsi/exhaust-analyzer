@@ -613,3 +613,29 @@ def test_forced_induction_inverts_sign_not_na_leak() -> None:
     assert sig.trim.delta_total_trim == pytest.approx(20.0)  # sign flipped
     assert sig.trim.sign == "POSITIVE"
     assert sig.trim.profile not in ("VACUUM_LEAK", "EXHAUST_BACKPRESSURE")
+
+
+def test_t_aud_614_lean_going_case_is_not_rich_attenuating() -> None:
+    """T-AUD-614: RICH_ATTENUATING needs a rich idle (lambda < 1.0); a case that turns leaner is not rich.
+
+    Idle lambda 1.020 -> 1.090 at 2500 rpm (delta +0.070) used to read RICH_ATTENUATING on the delta alone."""
+    sig = DeltaEngine.compute_delta_signature(
+        _request(
+            gas=_low_gas(hc=30, co=0.08, co2=14.0, o2=0.40, nox=0, lam=1.020),
+            frame=_gas_frame(hc=220, co=0.25, co2=12.2, o2=2.50, lam=1.090),
+        )
+    )
+    assert sig.gas.gas_profile == "NONE"
+    assert sig.target_fault_family is None
+
+
+def test_t_aud_614_rich_idle_attenuating() -> None:
+    """T-AUD-614: a rich idle (lambda 0.90) that moves toward stoichiometric (0.97) at 2500 rpm is RICH_ATTENUATING."""
+    sig = DeltaEngine.compute_delta_signature(
+        _request(
+            gas=_low_gas(hc=150, co=2.00, co2=13.0, o2=0.20, nox=0, lam=0.900),
+            frame=_gas_frame(hc=140, co=0.80, co2=14.2, o2=0.30, lam=0.970),
+        )
+    )
+    assert sig.gas.gas_profile == "RICH_ATTENUATING"
+    assert sig.target_fault_family is None
