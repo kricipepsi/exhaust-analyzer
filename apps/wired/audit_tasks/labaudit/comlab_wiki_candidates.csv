@@ -650,9 +650,9 @@ C0652,wiki/11_two_point_delta.md,76,91c80444be,,| Vacuum leak | `≤ −10` | `+
 C0653,wiki/11_two_point_delta.md,77,925eecf019,,| Fuel starvation | `≥ +10` | `0 … +5` | delta-relations/03 |
 C0654,wiki/11_two_point_delta.md,78,11b17b18b9,,| MAF under-report | `≥ +10` | `0 … +8` | delta-relations/04 |
 C0655,wiki/11_two_point_delta.md,79,3753ee6d3b,,| Exhaust backpressure | `≤ −10` (elevated `≤ −12`) | `≈ 0` at low idle (inside the healthy \|trim\| ≤ 5 band) | delta-relations/05 |
-C0656,wiki/11_two_point_delta.md,85,3ee8beb8fc,,"| Worn piston rings | `ΔHC ≥ +100` (idle already raised, 100–150 → above 300 ppm at 2500 rpm; GASWIKI-06A) | delta-relations/07 |"
+C0656,wiki/11_two_point_delta.md,85,a1998654db,,| Worn piston rings | not diagnosed by the two-point delta: sources put the HC rise of low compression at low rpm (T-AUD-611) | library |
 C0657,wiki/11_two_point_delta.md,86,954d8a903a,,| Worn valve seals | `ΔHC ≤ −50` (120→15) | delta-relations/07 |
-C0658,wiki/11_two_point_delta.md,87,2aafce00da,,| Flat cam (breathing misfire) | elevated `O₂ ≥ ~2.5` | delta-relations/07 |
+C0658,wiki/11_two_point_delta.md,87,5ec8b9d4d2,,| Flat cam | not diagnosed by the two-point delta: sources give O₂ no change for a flat lobe (T-AUD-611) | library |
 C0660,wiki/11_two_point_delta.md,89,c11121e0bd,,| Rich (attenuating) | `Δλ ≥ +0.05` | delta-relations/07 |
 C0661,wiki/11_two_point_delta.md,94,ba1dde3914,,**inverts** ΔTrim sign (`≈ −20 % STFT` under boost). *Prov* delta-relations/06. (Concept: §RULE_DELTA_GATE.)
 C0662,wiki/11_two_point_delta.md,98,936099bc8b,,Valid sample `vsum 14 … 18 %`; dilution fail if `CO+CO₂ ≤ 6 %`. *Prov* delta-relations/08.
