@@ -17,6 +17,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-549` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | brettschneider full equation impl 549 |
+| `T-AUD-583` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | comlab c3 prunes weak mf cf 583 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -25,6 +26,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-549` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `gaslab.brettschneider.lambda_chem` computes the Brettschneider equation of R1 (Directive 98/69/EC, K1 6 × 10⁻⁴ per ppm n-hexane), the 19 gaslab tests that R1 breaks pass by the survey's resolutions (
   `repo\apps\wired\audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md`
 
+**`T-AUD-583` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — When C3 reads `CONTROL_REFERENCE_FAULT` (an electrical reference fault: ground drop, KOEO MAP-baro delta or a failed processor response), rules `MF-001` (misfire) and `CF-001` (catalyst) no longer win
+  `repo\apps\wired\audit_tasks/T-AUD-583_comlab_c3_prunes_weak_mf_cf_583(3).md`
+
 ## Distribution
 
-- **3/5** — 1: T-AUD-549
+- **3/5** — 2: T-AUD-549, T-AUD-583
