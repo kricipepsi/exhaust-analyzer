@@ -925,6 +925,12 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
 
+def _rich_side(obs: _Observation) -> bool:
+    """T-AUD-588: gaslab lambda_chem below 0.98 (the RICH_MIXTURE edge) contradicts a lean override boost."""
+    lambda_chem = obs.obd_pids.get("lambda_chem")
+    return lambda_chem is not None and lambda_chem < 0.98
+
+
 def _override_boost(rule: Rule, obs: _Observation) -> float | None:
     """Return the C2-C9 override score: the raw score + 0.10, clamped at 1.0.
 
@@ -1022,7 +1028,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
     if c5_active_decisive:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
-        if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]:
+        if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"] and not _rich_side(obs):
             return _override_boost(rule, obs)
         # Suppress discordant C4 boosts (LEAK and PERSIST_BIAS rules) under C5 precedence
         if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
@@ -1036,7 +1042,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if rule.rule_id in ["LC-001", "LC-002", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_LEAN:
-            if rule.rule_id in ["LC-001", "LC-002"]:
+            if rule.rule_id in ["LC-001", "LC-002"] and not _rich_side(obs):
                 return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
                 return None
