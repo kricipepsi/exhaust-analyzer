@@ -1049,8 +1049,8 @@ C1049,docs/GAS_VOCABULARY.md,413,454af823c8,,misfire_suppression:    { max: 50 }
 C1050,docs/GAS_VOCABULARY.md,416,2bebc821f7,NON_DOMAIN,### 10.6 `volumetric_sum` (vol %)
 C1051,docs/GAS_VOCABULARY.md,420,502d089e99,,sample_invalid_low:     { max: 14.0 }
 C1052,docs/GAS_VOCABULARY.md,421,6298095e2e,,"borderline_low:         { min: 14.0, max: 15.0 }"
-C1053,docs/GAS_VOCABULARY.md,422,bd7a51f22b,,"normal:                 { min: 15.0, max: 16.0 }"
-C1054,docs/GAS_VOCABULARY.md,423,40c19c7aac,,"external_o2_suspect:    { min: 16.0, max: 18.0 }"
+C1053,docs/GAS_VOCABULARY.md,422,2880703de3,,"normal:                 { min: 15.0, max: 17.5 }"
+C1054,docs/GAS_VOCABULARY.md,423,baf96376cf,,"external_o2_suspect:    { min: 17.5, max: 18.0 }"
 C1055,docs/GAS_VOCABULARY.md,424,a94f23a6f3,,sample_invalid_high:    { min: 18.0 }
 C1056,docs/GAS_VOCABULARY.md,427,1b98b27644,NON_DOMAIN,### 10.7 `lambda_chem` (dimensionless)
 C1057,docs/GAS_VOCABULARY.md,431,39bb72fb7d,,heavily_rich:                { max: 0.92 }
@@ -1210,7 +1210,7 @@ C1210,gaslab/data/gas_lab_ontology.yaml,18,6d8cf1d734,NON_DOMAIN,"citation: ""GA
 C1211,gaslab/data/gas_lab_ontology.yaml,20,e359ddb31b,,"Invariant CO + CO2 + O2 sum.  Outside [14, 18] halts evaluation."
 C1212,gaslab/data/gas_lab_ontology.yaml,21,e63bf47af4,NON_DOMAIN,Source: GAS_WIKI §6.1; thresholds from GAS_VOCABULARY §10.6.
 C1213,gaslab/data/gas_lab_ontology.yaml,22,12e6c4b4e8,,"sum_valid_min: 14.0       # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6"
-C1214,gaslab/data/gas_lab_ontology.yaml,23,691910701b,,"sum_valid_max: 16.0       # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6"
+C1214,gaslab/data/gas_lab_ontology.yaml,23,70c70ba9a4,,"sum_valid_max: 17.5       # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6; undiluted max Sun MGA lean 17.25 (T-AUD-555)"
 C1215,gaslab/data/gas_lab_ontology.yaml,24,2ed3ff516a,,"sum_external_o2_max: 18.0 # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6"
 C1216,gaslab/data/gas_lab_ontology.yaml,27,3d9611a3cd,NON_DOMAIN,"citation: ""GAS_WIKI §6.2"""
 C1217,gaslab/data/gas_lab_ontology.yaml,29,96935c8732,,Rapid sanity check: CO + CO2 must exceed 6 % in an undiluted sample.
