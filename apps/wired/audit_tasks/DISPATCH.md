@@ -16,20 +16,23 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-549` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | brettschneider full equation impl 549 |
-| `T-AUD-602` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | dtclab mode06 mid map 602 |
+| `T-AUD-606` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | wikiaudit open slice7 606 |
+| `T-AUD-607` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | wikiaudit open slice8 607 |
+| `T-AUD-608` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | wikiaudit open slice9 608 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-549` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `gaslab.brettschneider.lambda_chem` computes the Brettschneider equation of R1 (Directive 98/69/EC, K1 6 × 10⁻⁴ per ppm n-hexane), the 19 gaslab tests that R1 breaks pass by the survey's resolutions (
-  `repo\apps\wired\audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md`
+**`T-AUD-606` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 7 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-606, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-606_wikiaudit_open_slice7_606(2).md`
 
-**`T-AUD-602` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The Mode $06 MID names in `labs/dtclab/dtclab/config/mode_06_hex_dictionary.json` follow the J1979 OBDMID map (R1); a NEW test that loads the real file pins them; the rest-code register is re-keyed so
-  `repo\apps\wired\audit_tasks/T-AUD-602_dtclab_mode06_mid_map_602(2).md`
+**`T-AUD-607` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 8 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-607, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-607_wikiaudit_open_slice8_607(2).md`
+
+**`T-AUD-608` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 9 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-608, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-608_wikiaudit_open_slice9_608(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-549
-- **2/5** — 1: T-AUD-602
+- **2/5** — 3: T-AUD-606, T-AUD-607, T-AUD-608
