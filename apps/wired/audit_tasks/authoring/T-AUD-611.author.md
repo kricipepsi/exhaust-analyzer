@@ -38,3 +38,4 @@ T-AUD-611: two contradicted delta gas profiles removed; tests, wiki, registers, 
 skipped, plan-gated: no trigger fired at first dispatch.
 
 ### Correction history ###
+- 2026-12-12 overnight (Cowork, after the lane review REJECT, `recheck/codex/T-AUD-611_lane_review.md`): R2 told the implementer to assert the actual profile of the elevated-O2 case, which pinned RICH_ATTENUATING on a lean-going case (lambda 1.020 -> 1.090). Ruled: finding upheld for the test, not for the code (RICH_ATTENUATING maps to no family and nothing reads the label, so no ranking changes). Test corrected in `3064b678` (pins only family None and not FLAT_CAM). The missing rich-idle guard of RICH_ATTENUATING is row T-AUD-614.
