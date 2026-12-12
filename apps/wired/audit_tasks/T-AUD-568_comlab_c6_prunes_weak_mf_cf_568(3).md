@@ -122,6 +122,7 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/comlab/registry/tests/test_t_aud_568_c6_prunes_weak_mf_cf.py` (CREATE: R3)
 - `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: R5)
 - `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: R5, only if `resync_register.py --apply` writes it)
+- `repo/apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` (MODIFY: R5, written by `resync_register.py --apply`; commit as written)
 - `repo/labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` (MODIFY: R5)
 - `repo/labs/gaslab/audit_tasks/wikiaudit/FACT_MEMBERS.csv` (MODIFY: R5)
 - `repo/labs/comlab/registry/docs/case_library.html` (RUN-TIME WRITE by step 1; restored by step 1)

@@ -40,3 +40,6 @@ skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched 
 
 ### Correction history ###
 (none)
+
+### Correction history ###
+- 2026-12-12 before dispatch: Files to touch + crosscheck_comlab.csv (B41/B42: resync --apply writes it).
