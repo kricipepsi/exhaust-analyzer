@@ -996,6 +996,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         # C3 precedence prunes sensor faults unless decisive sensor dynamic evidence exists
         if rule.rule_id in ["SF-001", "SF-002"] and not c6_decisive:
             return None
+        # T-AUD-583: a C3 reference fault outranks misfire/catalyst on SUGGESTIVE gas alone (T-AUD-568 guard widened)
+        if rule.rule_id in ["MF-001", "CF-001"] and not _has_own_strong_evidence(rule, obs):
+            return None
         # C3 precedence also prunes C4 leak and lean rules
         if rule.rule_id in ["EL-001", "EL-003", "LC-001", "LC-002"]:
             return None
