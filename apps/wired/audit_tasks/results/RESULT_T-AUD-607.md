@@ -59,3 +59,12 @@ The tree was clean at the start (`git status --porcelain` was empty). No paralle
 - The session clock measured 3 minutes from first action to finish (`date -u` difference). I recorded the figure as measured.
 
 ## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline b9478dc8..HEAD
+383d0635 docs(T-AUD-607): progress note and RESULT for slice 8
+39e8e44b audit(T-AUD-607): rule slice 8 (16 facts) from the library; rebuild FACTS.csv
+623f6cea ledger: register T-AUD-610 (fixes for slices 7-9 CONTRADICTED claims)
+```
+A third commit, `docs(T-AUD-607): branch and log in RESULT`, adds this section only. It is on the same branch.
