@@ -1,4 +1,4 @@
-# T-AUD-602 — authoring sidecar DRAFT (Windows Cowork, 2026-12-12; task file not yet written)
+# T-AUD-602 — authoring sidecar (Windows Cowork, 2026-12-12)
 
 Input: operator DISPUTE (chat 2026-12-12) on the Mode $06 MID map. Evidence:
 `repo/apps/wired/audit_tasks/results/T-AUD-602_obdmid_evidence.md` (Haiku extraction; Cowork re-read F1:1483-1491,
@@ -12,8 +12,8 @@ F1:670-672, F1:2494-2497, F3:3822-3824 and they match).
    JSON, so a rename breaks no test. A NEW test must load the real file.
 3. Register: 33 rest-code claims RK0120-RK0152 sit on JSON lines 3-35; all NON_DOMAIN except RK0128 (line 11, 0.040 in,
    condition "MID $31 EVAP small leak test") and RK0129 (line 12, 0.020 in). After the remap those two numbers live
-   on lines 21 ($3B) and 22 ($3C): the claims must move lines. REHEARSE `resync_register.py --register rest-code`
-   on a scratch worktree before writing R4: unknown whether it re-keys a moved number or reports GONE.
+   on lines 21 ($3B) and 22 ($3C): the claims must move lines. REHEARSED 2026-12-12 (scratch worktree): `resync_register.py --register rest-code`
+   prints 24 CHANGED, 0 GONE; the claims stay on lines 11/12 and `check_code_claims.py --group rest` fails on RK0128/RK0129; swapping cand_id+line with RK0138/RK0139 leaves only the crosscheck line error, fixed in R4.
 4. `MID_A1_TID_53` (`mode06_evaluator.py:30`, no-start aborted monitor) stays valid: $A1 is the general misfire MID.
 
 ### Draft rulings (Cowork decisions, 2026-12-12) ###
@@ -34,5 +34,25 @@ F1:670-672, F1:2494-2497, F3:3822-3824 and they match).
   at the review, editing the T-AUD-595 rows (one ruling per fact).
 - Tier 2. Runs after T-AUD-601 (shared claims_rest.csv and facts files).
 
+### Gate rehearsal ###
+| step | state | evidence |
+|---|---|---|
+| step 1 | DEFERRED | `passed`, no `failed` (the NEW test fails on the base by design) |
+| step 2 | DEFERRED | `passed`, no `failed` |
+| step 3 | SIMULATED | scratch worktree `recheck/wt602` at `1c288d24`, R1 applied by script, resync `--apply`: 24 CHANGED 0 GONE; rest then `CLAIMS FAIL 2` (RK0128/RK0129 values not in lines 11/12); after the R4 swap only `crosscheck_dtclab.csv RK0129: line 12, claims line 22` (and RK0128) remain, which the R4 crosscheck edit fixes. Base: four `CLAIMS OK` lines (RAN) |
+| step 4 | RAN | base: three `CLAIMS OK` lines (this row touches no lab register) |
+| step 5 | DEFERRED | `OK facts` after R4; base `OK facts: 2079 facts ... OPEN 108, PARTLY 744` |
+| step 6 | DEFERRED | nothing for this row's files |
+
+### Exclusivity ###
+Writes FACTS.csv / FACT_MEMBERS.csv and claims_rest.csv: no other row may run in parallel on those (T-AUD-603/604
+wait). The T-LOOP-55..61 census rows touch none of these files.
+
+### Progress hook ###
+T-AUD-602: Mode $06 MID names to J1979 (EVAP $3B/$3C, misfire $A1 general); real-file test; rest-code re-key.
+
 ### Correction history ###
 (none)
+
+### Cold read ###
+skipped, plan-gated (Plan: NONE, no trigger yet)
