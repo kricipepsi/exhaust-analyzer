@@ -587,6 +587,10 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: fault_atlas_router SF-008 + EF-001/002/003 evidence
         longft1=obd_payload.longft1,
         # consumer: fault_atlas_router SF-008 + EF-001/002/003 evidence
+        shrtft2=obd_payload.shrtft2,
+        # consumer: registry LC-001 bank-2 trim evidence (T-AUD-569)
+        longft2=obd_payload.longft2,
+        # consumer: registry LC-001 bank-2 trim evidence (T-AUD-569)
         mass_airflow_gps=obd_payload.mass_airflow_gps,
         # consumer: fault_atlas_router SF-004 evidence
         coolant_temp_c=obd_payload.coolant_temp_c,

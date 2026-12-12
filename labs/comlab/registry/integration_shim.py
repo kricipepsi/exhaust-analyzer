@@ -347,6 +347,8 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     # vacuum_leak, catalyst_failure, exhaust_leak
     "shrtft1": (("obd", "shrtft1"), ("ff", "short_term_ft1")),
     "longft1": (("obd", "longft1"), ("ff", "long_term_ft1")),
+    "shrtft2": (("obd", "shrtft2"),),
+    "longft2": (("obd", "longft2"),),
     # Consumers: cam_timing, non_starter GATING
     "stft_b1": (("obd", "shrtft1"), ("ff", "short_term_ft1")),
     "ltft_b1": (("obd", "longft1"), ("ff", "long_term_ft1")),
@@ -383,7 +385,7 @@ def _resolve_pid_from_payload(payload: dict[str, Any], pid_name: str) -> float |
     return None
 
 
-_GATED_LIVE_TRIMS = frozenset({"shrtft1", "longft1"})
+_GATED_LIVE_TRIMS = frozenset({"shrtft1", "longft1", "shrtft2", "longft2"})
 
 
 _FF_TRIM_FIELDS = frozenset({"short_term_ft1", "long_term_ft1"})

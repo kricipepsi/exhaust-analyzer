@@ -352,6 +352,12 @@ class OBDLiveDataPayload(BaseModel):
     longft1: float | None = Field(
         default=None, ge=-100.0, le=99.22
     )  # SAE J1979 PID 07 (T-AUD-24a, amends T-W-6); consumer: SF-008, EF-001/002/003
+    shrtft2: float | None = Field(
+        default=None, ge=-100.0, le=99.22
+    )  # SAE J1979 PID 08/09 (bank 2); consumer: registry LC-001 (T-AUD-569)
+    longft2: float | None = Field(
+        default=None, ge=-100.0, le=99.22
+    )  # SAE J1979 PID 08/09 (bank 2); consumer: registry LC-001 (T-AUD-569)
     mass_airflow_gps: float | None = Field(
         default=None, ge=0.0, le=655.35
     )  # OBDLab_KG_Wiki; consumer: SF-004
