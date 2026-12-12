@@ -330,12 +330,12 @@
     - tier_1: "rough_idle_shudder"
       bands:
         - fault_family: "Vacuum Leak / Unmetered Air"
-          frequency: "64% of verified cases"
+          frequency: "listed first (no share)"
         - fault_family: "Spark Plug degradation"
-          frequency: "21% of verified cases"
+          frequency: "listed second (no share)"
         - fault_family: "Ignition Coil failure"
-          frequency: "15% of verified cases"
-      status: "measured"
+          frequency: "listed third (no share)"
+      status: "not_measured"  # T-AUD-615: one RepairPal page for a 2014 BMW 328d (a diesel), per-model boilerplate (T-AUD-441); the 64 % was derived as 100-21-15 (T-AUD-606 CK1436); shares removed, order kept
       source_db: "RepairPal database"
       source_link: "https://repairpal.com/symptom/bmw/328d/2014/rough-idle"
     - scope: "national check-engine-light repair share (CarMD Vehicle Health Index)"
