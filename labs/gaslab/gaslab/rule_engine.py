@@ -44,6 +44,18 @@ def _candidate_rank(name: str, faults: dict) -> tuple[bool, float]:
     )
 
 
+def _leak_co_floor_waived(reading: GasReading, ontology: dict) -> bool:
+    """Return whether air dilution waives the EXHAUST_AIR_LEAK CO floor.
+
+    Air dilution lowers CO with CO2, so below the dilution edge a CO under the floor is no
+    evidence against a leak. Source: ``GAS_WIKI §7.7`` and T-AUD-528 463/Q02 (T-AUD-575).
+    """
+    edge = ontology.get("faults", {}).get(ChemicalSignature.EXHAUST_AIR_LEAK.value, {}).get(
+        "co_floor_waiver_co_co2_max", 12.0,  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 %
+    )
+    return reading.co + reading.co2 < edge
+
+
 def _is_low_triangle_exhaust_air_leak(reading: GasReading, ontology: dict) -> bool:
     """Return whether a low-triangle sample matches air-ingress chemistry.
 
@@ -62,7 +74,9 @@ def _is_low_triangle_exhaust_air_leak(reading: GasReading, ontology: dict) -> bo
         # wiki: GAS_WIKI §4.2 dilution screen — CO + CO2 <= 6 % is a diluted sample, not leak chemistry (T-GASA-1)
         and reading.co + reading.co2 > 6.0
         and reading.hc <= hc_bounds.get("max", 100)  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max
-        and co_bounds.get("min", 0.1) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7
+        # wiki: GAS_WIKI §7.7 — the CO floor is waived for an air-diluted sample (T-AUD-575)
+        and (co_bounds.get("min", 0.1) <= reading.co or _leak_co_floor_waived(reading, ontology))
+        and reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7
         and reading.o2 > o2_bounds.get("min", 2.0)  # wiki: GAS_WIKI §7.7 — O2 > 2 %
     )
 
@@ -87,7 +101,9 @@ def _is_external_o2_suspect_leak(reading: GasReading, ontology: dict) -> bool:
         # Bridge TSN 17: CO + CO2 on petrol is about 15 %; air dilution shows below it (RULINGS W1438, T-AUD-555)
         and reading.co + reading.co2 < 15.0
         and reading.hc <= hc_bounds.get("max", 100)  # vocab: GAS_VOCABULARY §10.1
-        and co_bounds.get("min", 0.1) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7
+        # wiki: GAS_WIKI §7.7 — the CO floor is waived for an air-diluted sample (T-AUD-575)
+        and (co_bounds.get("min", 0.1) <= reading.co or _leak_co_floor_waived(reading, ontology))
+        and reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7
         and reading.o2 > o2_bounds.get("min", 2.0)  # wiki: GAS_WIKI §7.7
     )
 
@@ -234,6 +250,8 @@ def _matching_fault_candidates(
                 )
             elif name == "O2_SENSOR_BIASED_HIGH":
                 sig = _calibrate_o2_bias_high_bounds(sig, dna)
+        if name == ChemicalSignature.EXHAUST_AIR_LEAK.value and _leak_co_floor_waived(reading, ontology):
+            sig = {**sig, "co": {**sig["co"], "min": 0.0}}  # wiki: GAS_WIKI §7.7 — air dilution lowers CO (T-AUD-575)
 
         if _signature_matches(sig, values):
             candidates.append(name)

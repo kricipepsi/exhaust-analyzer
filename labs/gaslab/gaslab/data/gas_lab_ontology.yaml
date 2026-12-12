@@ -172,6 +172,8 @@ faults:
       o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.7 — > 2 %
       nox: { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.7 — low
       lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.7 — falsely > 1.05
+    # air dilution lowers CO: below this CO + CO2 the signature CO floor is waived (T-AUD-575)
+    co_floor_waiver_co_co2_max: 12.0  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 % (T-AUD-528 463/Q02), E sits below
 
   # --- §7.8 ----------------------------------------------------------------
   HIGH_COMBUSTION_TEMP:
