@@ -472,8 +472,8 @@ def test_t_aud_611_elevated_o2_names_no_fault() -> None:
     """GAS-FC-001: HC 30→220 (ΔHC +190) with elevated O₂ 2.5 no longer diagnoses a flat cam.
 
     T-AUD-611 (CK0012 CONTRADICTED): sources give O₂ no change for a flat lobe. The case turns
-    leaner (λ 1.020→1.090), so the profile label is not pinned here: RICH_ATTENUATING fires on Δλ
-    alone and lacks a rich-idle guard (row T-AUD-614). Only the outcome is pinned: no family.
+    leaner (λ 1.020→1.090); only the outcome is pinned here (no family). The profile label is pinned
+    by test_t_aud_614_lean_going_case_is_not_rich_attenuating (rich-idle guard, T-AUD-614).
     # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
