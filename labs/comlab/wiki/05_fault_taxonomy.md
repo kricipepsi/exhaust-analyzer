@@ -102,7 +102,7 @@ The v1 taxonomy had 12 families; v2 adds `charging_system`, `overheating`, `vacu
 | ERR-MF-004 | ignition_coil_primary_winding_failure | misfire | ALL | IGNITION_MISFIRE | positive | P030X specific |
 | ERR-MF-005 | dead_injector_cylinder_misfire | misfire | ALL | LEAN_MISFIRE | positive (lean bank) | P0201–P0208, P030X |
 | ERR-MF-006 | low_compression_mechanical_misfire | misfire | ALL | IGNITION_MISFIRE / POA_SIGNATURE | variable | P030X |
-| ERR-MF-007 | gdi_intake_valve_carbon_buildup | misfire | ADAPTIVE/MODERN | LEAN_MISFIRE | slightly + | P0300, P0171 |
+| ERR-MF-007 | gdi_intake_valve_carbon_buildup | misfire | ADAPTIVE/MODERN | GDI_INTAKE_VALVE_CARBON | negative (rich) | P0300 |
 | ERR-SF-001 | upstream_o2_sensor_lazy_response | sensor_fault | ALL | (perception lag — gas reads true) | oscillating | P0133, P0153 |
 | ERR-SF-002 | upstream_o2_sensor_fixed_voltage | sensor_fault | ALL | (perception stuck — gas reads true) | pegged | P0130–P0132, P0136 |
 | ERR-SF-003 | maf_sensor_under_reading | sensor_fault | ADAPTIVE/MODERN | LEAN_MIXTURE | positive | P0100–P0103 |
@@ -142,9 +142,10 @@ The v1 taxonomy had 12 families; v2 adds `charging_system`, `overheating`, `vacu
 | RICH_MIXTURE | ERR-RM-003/004/006/007, ERR-SF-005 |
 | LEAN_MIXTURE | ERR-LC-001/002/003/004/007, ERR-SF-003/004, ERR-EF-001 |
 | IGNITION_MISFIRE | ERR-RM-001, ERR-MF-001/002/004/006 |
-| LEAN_MISFIRE | ERR-LC-004, ERR-MF-003/005/007 |
+| LEAN_MISFIRE | ERR-LC-004, ERR-MF-003/005 |
 | POA_SIGNATURE | ERR-RM-001/002, ERR-MF-006 |
 | GDI_HPFP_INTERNAL_SEAL_LEAK | ERR-RM-005 |
+| GDI_INTAKE_VALVE_CARBON | ERR-MF-007 |
 | EXHAUST_AIR_LEAK | ERR-LC-006/007 |
 | EGR_DILUTION / INCOMPLETE_OXIDATION | ERR-LC-005, ERR-MF-003/005/007 |
 

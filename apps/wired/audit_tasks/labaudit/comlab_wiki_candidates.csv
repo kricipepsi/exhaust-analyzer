@@ -349,7 +349,7 @@ C0349,wiki/05_fault_taxonomy.md,101,92f24e807e,,| ERR-MF-003 | spark_plug_gap_er
 C0350,wiki/05_fault_taxonomy.md,102,f149cbffc8,,| ERR-MF-004 | ignition_coil_primary_winding_failure | misfire | ALL | IGNITION_MISFIRE | positive | P030X specific |
 C0351,wiki/05_fault_taxonomy.md,103,903319d34a,,"| ERR-MF-005 | dead_injector_cylinder_misfire | misfire | ALL | LEAN_MISFIRE | positive (lean bank) | P0201–P0208, P030X |"
 C0352,wiki/05_fault_taxonomy.md,104,aada57944c,,| ERR-MF-006 | low_compression_mechanical_misfire | misfire | ALL | IGNITION_MISFIRE / POA_SIGNATURE | variable | P030X |
-C0353,wiki/05_fault_taxonomy.md,105,995cc30267,,"| ERR-MF-007 | gdi_intake_valve_carbon_buildup | misfire | ADAPTIVE/MODERN | LEAN_MISFIRE | slightly + | P0300, P0171 |"
+C0353,wiki/05_fault_taxonomy.md,105,c0723626b4,,| ERR-MF-007 | gdi_intake_valve_carbon_buildup | misfire | ADAPTIVE/MODERN | GDI_INTAKE_VALVE_CARBON | negative (rich) | P0300 |
 C0354,wiki/05_fault_taxonomy.md,106,c1c3da273c,,"| ERR-SF-001 | upstream_o2_sensor_lazy_response | sensor_fault | ALL | (perception lag — gas reads true) | oscillating | P0133, P0153 |"
 C0355,wiki/05_fault_taxonomy.md,107,5f4b9cd46e,,"| ERR-SF-002 | upstream_o2_sensor_fixed_voltage | sensor_fault | ALL | (perception stuck — gas reads true) | pegged | P0130–P0132, P0136 |"
 C0356,wiki/05_fault_taxonomy.md,108,c8ccef1b33,,| ERR-SF-003 | maf_sensor_under_reading | sensor_fault | ADAPTIVE/MODERN | LEAN_MIXTURE | positive | P0100–P0103 |
@@ -376,24 +376,24 @@ C0376,wiki/05_fault_taxonomy.md,134,a2d6e5e93e,,"- **GDI_HPFP_INTERNAL_SEAL_LEAK
 C0377,wiki/05_fault_taxonomy.md,142,e6ac0a090b,,"| RICH_MIXTURE | ERR-RM-003/004/006/007, ERR-SF-005 |"
 C0378,wiki/05_fault_taxonomy.md,143,96c9f27a0e,,"| LEAN_MIXTURE | ERR-LC-001/002/003/004/007, ERR-SF-003/004, ERR-EF-001 |"
 C0379,wiki/05_fault_taxonomy.md,144,3eaaca0b3c,,"| IGNITION_MISFIRE | ERR-RM-001, ERR-MF-001/002/004/006 |"
-C0380,wiki/05_fault_taxonomy.md,145,cb151797f2,,"| LEAN_MISFIRE | ERR-LC-004, ERR-MF-003/005/007 |"
+C0380,wiki/05_fault_taxonomy.md,145,318c322f09,,"| LEAN_MISFIRE | ERR-LC-004, ERR-MF-003/005 |"
 C0381,wiki/05_fault_taxonomy.md,146,efb0fef45f,,"| POA_SIGNATURE | ERR-RM-001/002, ERR-MF-006 |"
 C0382,wiki/05_fault_taxonomy.md,147,7c62800e05,,| GDI_HPFP_INTERNAL_SEAL_LEAK | ERR-RM-005 |
-C0383,wiki/05_fault_taxonomy.md,148,f9565e1bbc,,| EXHAUST_AIR_LEAK | ERR-LC-006/007 |
-C0384,wiki/05_fault_taxonomy.md,149,3073126bb3,,"| EGR_DILUTION / INCOMPLETE_OXIDATION | ERR-LC-005, ERR-MF-003/005/007 |"
-C0385,wiki/05_fault_taxonomy.md,152,d0cd9c2ba4,,`LEAN_MIXTURE` → 8 nodes). Single-snapshot chemistry cannot separate them — that is exactly the
-C0386,wiki/05_fault_taxonomy.md,153,f3bf614dd2,NON_DOMAIN,"collision set the two-point delta attacks (`COMWIKI-06`, `COMWIKI-11`)."
-C0387,wiki/05_fault_taxonomy.md,157,8410e428e9,,"`total_trim_correction_delta` (OBD-derived, replaces raw `shrtft1 + longft1`). **Positive** = ECU"
-C0388,wiki/05_fault_taxonomy.md,160,0c895d2212,,- ±0–5 % — within closed-loop authority; no fault implied
-C0389,wiki/05_fault_taxonomy.md,161,b572b5891b,,- ±5–15 % — actively compensating; borderline
-C0390,wiki/05_fault_taxonomy.md,162,2b8bd02532,,- ±15–25 % — strong fault signal; registry threshold for most rules
-C0391,wiki/05_fault_taxonomy.md,163,511ff27818,,- > ±25 % — adaptation saturated; `ERR-EF-001`
-C0392,wiki/05_fault_taxonomy.md,169,9340fde3bc,NON_DOMAIN,**one gas state → many faults** MOTIVATES **TEST_TWO_POINT (COMWIKI-11)**
-C0393,wiki/05_fault_taxonomy.md,171,65cf86c7dc,,**legacy v0.1 IDs** REMAPPED_BY **OPEN_LEVERS F1 (COMWIKI-12)**
-C0394,wiki/05_fault_taxonomy.md,172,cee12c4a18,,"**ERR-RM-001** ROUTED-BY **rich_mixture** (v1 ids, retired)"
-C0395,wiki/05_fault_taxonomy.md,173,ba3c33ae90,,**ERR-LC-001** ROUTED-BY **lean_condition**
-C0396,wiki/05_fault_taxonomy.md,174,f8dfb6b111,,**ERR-MF-001** ROUTED-BY **misfire**
-C0397,wiki/05_fault_taxonomy.md,175,7c455ff63d,,**ERR-SF-001** ROUTED-BY **sensor_fault**
+C0383,wiki/05_fault_taxonomy.md,149,f9565e1bbc,,| EXHAUST_AIR_LEAK | ERR-LC-006/007 |
+C0384,wiki/05_fault_taxonomy.md,150,3073126bb3,,"| EGR_DILUTION / INCOMPLETE_OXIDATION | ERR-LC-005, ERR-MF-003/005/007 |"
+C0385,wiki/05_fault_taxonomy.md,153,d0cd9c2ba4,,`LEAN_MIXTURE` → 8 nodes). Single-snapshot chemistry cannot separate them — that is exactly the
+C0386,wiki/05_fault_taxonomy.md,154,f3bf614dd2,NON_DOMAIN,"collision set the two-point delta attacks (`COMWIKI-06`, `COMWIKI-11`)."
+C0387,wiki/05_fault_taxonomy.md,158,8410e428e9,,"`total_trim_correction_delta` (OBD-derived, replaces raw `shrtft1 + longft1`). **Positive** = ECU"
+C0388,wiki/05_fault_taxonomy.md,161,0c895d2212,,- ±0–5 % — within closed-loop authority; no fault implied
+C0389,wiki/05_fault_taxonomy.md,162,b572b5891b,,- ±5–15 % — actively compensating; borderline
+C0390,wiki/05_fault_taxonomy.md,163,2b8bd02532,,- ±15–25 % — strong fault signal; registry threshold for most rules
+C0391,wiki/05_fault_taxonomy.md,164,511ff27818,,- > ±25 % — adaptation saturated; `ERR-EF-001`
+C0392,wiki/05_fault_taxonomy.md,170,9340fde3bc,NON_DOMAIN,**one gas state → many faults** MOTIVATES **TEST_TWO_POINT (COMWIKI-11)**
+C0393,wiki/05_fault_taxonomy.md,172,65cf86c7dc,,**legacy v0.1 IDs** REMAPPED_BY **OPEN_LEVERS F1 (COMWIKI-12)**
+C0394,wiki/05_fault_taxonomy.md,173,cee12c4a18,,"**ERR-RM-001** ROUTED-BY **rich_mixture** (v1 ids, retired)"
+C0395,wiki/05_fault_taxonomy.md,174,ba3c33ae90,,**ERR-LC-001** ROUTED-BY **lean_condition**
+C0396,wiki/05_fault_taxonomy.md,175,f8dfb6b111,,**ERR-MF-001** ROUTED-BY **misfire**
+C0397,wiki/05_fault_taxonomy.md,176,7c455ff63d,,**ERR-SF-001** ROUTED-BY **sensor_fault**
 C0398,wiki/06_fault_atlas_families.md,2,2424a1ea90,NON_DOMAIN,chunk_id: COMWIKI-06
 C0399,wiki/06_fault_atlas_families.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0400,wiki/06_fault_atlas_families.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
