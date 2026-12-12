@@ -369,10 +369,10 @@
       bands:
         - fault_family: "Vacuum Leak / Unmetered Air"
           band: "High (50-70%)"
-          status: "measured"
+          status: "estimated"  # T-AUD-615: the RepairPal shares behind it were per-model boilerplate
         - fault_family: "Ignition System (Spark Plugs / Coils)"
           band: "Moderate (20-30%)"
-          status: "measured"
+          status: "estimated"  # T-AUD-615: the RepairPal shares behind it were per-model boilerplate
         - fault_family: "Engine Mechanical (Low Compression / Valves)"
           band: "Low (<10%)"
           status: "estimated"
