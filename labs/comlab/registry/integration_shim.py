@@ -956,6 +956,18 @@ def _report_cap(rule: Rule, obs: _Observation) -> float:
     return lift_cap(raw_score if raw_score is not None else rule.base_weight, rule.confidence_ceiling)
 
 
+def _has_own_strong_evidence(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-568: True when a DEFINITIVE chemistry/OBD row or a positive (any_match/all_match) DTC row is satisfied.
+
+    A satisfied ``none_present`` DTC row is an exclusion, not evidence, so it does not count.
+    """
+    if any(e.tier == EvidenceTier.DEFINITIVE and _check_chemistry_evidence(e, obs) for e in rule.chemistry_evidence):
+        return True
+    if any(e.tier == EvidenceTier.DEFINITIVE and _check_obd_evidence(e, obs) for e in rule.obd_evidence):
+        return True
+    return any(e.strategy in ("any_match", "all_match") and _check_dtc_evidence(e, obs) for e in rule.dtc_evidence)
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
     c9_state = _health_confirmation_state(obs)
@@ -1029,6 +1041,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     # Fall back to C6 sensor dynamics if neither C5 nor C4 is decisive
     if not c5_active_decisive and not c4_active_decisive:
         if c6_decisive:
+            # T-AUD-568: under decisive C6, misfire/catalyst need their own DEFINITIVE or DTC row (MF-001 "with P0300-P0312 DTC confirmation")
+            if rule.rule_id in ["MF-001", "CF-001"] and not _has_own_strong_evidence(rule, obs):
+                return None
             if rule.rule_id in ["SF-005", "SF-008", "SF-001", "SF-002"]:
                 return _override_boost(rule, obs)
             if rule.rule_id in ["NF-001", "NF-002"]:
