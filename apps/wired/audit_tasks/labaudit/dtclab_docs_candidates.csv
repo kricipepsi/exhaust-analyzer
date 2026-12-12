@@ -719,7 +719,7 @@ C0717,docs/DTC_VOCABULARY.md,365,6517541143,,| `ff_load_high_at_low_rpm` | `calc
 C0718,docs/DTC_VOCABULARY.md,366,9505426a76,,| `ff_ect_warmup` | `coolant_temp_c < 60` |
 C0719,docs/DTC_VOCABULARY.md,367,9fcfd65282,,| `ff_iat_ect_biased` | `intake_air_temp_c − coolant_temp_c > 30` (signed) AND `engine_rpm == 0` |
 C0720,docs/DTC_VOCABULARY.md,368,ff51d94922,,| `ff_timing_retard_severe` | `ignition_advance_deg < −10` |
-C0721,docs/DTC_VOCABULARY.md,370,a6353db8d4,,| `ff_fuel_spark_cut_at_crank` | `fuel_system_status == OL_FAULT` AND `vehicle_speed_kmh == 0` AND `engine_rpm <= 180` |
+C0721,docs/DTC_VOCABULARY.md,370,201fda33c4,,| `ff_fuel_spark_cut_at_crank` | `fuel_system_status == OL_FAULT` AND `vehicle_speed_kmh == 0` AND `engine_rpm <= 300` |
 C0722,docs/DTC_VOCABULARY.md,374,b3d3cb11e8,,## 13. `Mode06MonitorResult` schema
 C0723,docs/DTC_VOCABULARY.md,377,601cf79b60,,class Mode06MonitorResult(BaseModel):
 C0724,docs/DTC_VOCABULARY.md,379,556fc6d14c,,state:            Mode06MonitorState

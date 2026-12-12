@@ -767,7 +767,7 @@ CD0805,C1315,docs/Vocabulary/DTC_VOCABULARY.md,350,IAT minus ECT sensor bias thr
 CD0806,C1315,docs/Vocabulary/DTC_VOCABULARY.md,350,engine speed at key-on soak check,0,rpm,ff_iat_ect_biased,DIAGNOSTIC_THRESHOLD,TW0136,
 CD0807,C1316,docs/Vocabulary/DTC_VOCABULARY.md,351,severe ignition timing retard threshold,< −10,°,ff_timing_retard_severe,DIAGNOSTIC_THRESHOLD,TW0137,
 CD0808,C1317,docs/Vocabulary/DTC_VOCABULARY.md,353,vehicle speed at crank,0,km/h,ff_fuel_spark_cut_at_crank,DIAGNOSTIC_THRESHOLD,,
-CD0809,C1317,docs/Vocabulary/DTC_VOCABULARY.md,353,cranking RPM ceiling for ff_fuel_spark_cut_at_crank,<= 180,rpm,ff_fuel_spark_cut_at_crank,DIAGNOSTIC_THRESHOLD,,
+CD0809,C1317,docs/Vocabulary/DTC_VOCABULARY.md,353,cranking RPM ceiling for ff_fuel_spark_cut_at_crank,<= 300,rpm,ff_fuel_spark_cut_at_crank,DIAGNOSTIC_THRESHOLD,,
 CD0810,C1318,docs/Vocabulary/DTC_VOCABULARY.md,357,,,,,NON_DOMAIN,,
 CD0811,C1319,docs/Vocabulary/DTC_VOCABULARY.md,360,,,,,NON_DOMAIN,,
 CD0812,C1320,docs/Vocabulary/DTC_VOCABULARY.md,362,,,,,NON_DOMAIN,,

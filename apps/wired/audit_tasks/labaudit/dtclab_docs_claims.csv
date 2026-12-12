@@ -636,7 +636,7 @@ TD0634,C0719,docs/DTC_VOCABULARY.md,367,IAT minus ECT sensor bias threshold,> 30
 TD0635,C0719,docs/DTC_VOCABULARY.md,367,engine speed at key-on soak check,0,rpm,ff_iat_ect_biased,DIAGNOSTIC_THRESHOLD,TW0136,
 TD0636,C0720,docs/DTC_VOCABULARY.md,368,severe ignition timing retard threshold,< -10,deg,ff_timing_retard_severe,DIAGNOSTIC_THRESHOLD,TW0137,
 TD0637,C0721,docs/DTC_VOCABULARY.md,370,cranking/stall freeze-frame vehicle speed,0,km/h,ff_fuel_spark_cut_at_crank,DIAGNOSTIC_THRESHOLD,TD0229,
-TD0638,C0721,docs/DTC_VOCABULARY.md,370,cranking/stall freeze-frame RPM ceiling,<= 180,rpm,ff_fuel_spark_cut_at_crank,DIAGNOSTIC_THRESHOLD,RK0097,
+TD0638,C0721,docs/DTC_VOCABULARY.md,370,cranking/stall freeze-frame RPM ceiling,<= 300,rpm,ff_fuel_spark_cut_at_crank,DIAGNOSTIC_THRESHOLD,RK0097,
 TD0639,C0722,docs/DTC_VOCABULARY.md,374,,,,,NON_DOMAIN,,
 TD0640,C0723,docs/DTC_VOCABULARY.md,377,,,,,NON_DOMAIN,,
 TD0641,C0724,docs/DTC_VOCABULARY.md,379,,,,,NON_DOMAIN,,

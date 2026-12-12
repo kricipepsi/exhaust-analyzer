@@ -95,7 +95,7 @@ RK0093,K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,extreme cold 
 RK0094,K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,lug/high-load freeze-frame load threshold,> 70,%,with RPM < 1500,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §12.3,,
 RK0095,K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,lug/high-load freeze-frame RPM ceiling,< 1500,rpm,with load > 70%,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §12.3,,
 RK0096,K0106,labs/dtclab/dtclab/core/freeze_frame_extractor.py,149,IAT vs ECT thermal-skew divergence,> 30,°C,|IAT - ECT| > 30°C at key-on RPM == 0,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §12.3,,
-RK0097,K0108,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,cranking/stall freeze-frame RPM ceiling,<= 180,rpm,key-on cranking context,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §12.3,,
+RK0097,K0108,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,cranking/stall freeze-frame RPM ceiling,<= 300,rpm,key-on cranking context,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §12.3,,
 RK0098,K0109,labs/dtclab/dtclab/core/historical_context_classifier.py,27,cold-start coolant threshold,< 60,°C,historical context cold start,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,
 RK0099,K0110,labs/dtclab/dtclab/core/historical_context_classifier.py,30,idle context RPM ceiling,< 1000,rpm,with load < 25%,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,
 RK0100,K0110,labs/dtclab/dtclab/core/historical_context_classifier.py,30,idle context load ceiling,< 30,%,with RPM < 1000,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §9,,RESOLVED T-AUD-92 (was < 25; TW0108 < 30)

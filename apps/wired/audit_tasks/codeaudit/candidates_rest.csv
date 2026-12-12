@@ -106,7 +106,7 @@ K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,a66339b93a,,"< -10, 
 K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,eeea7f8386,,return load_pct > 70 and rpm < 1500  # wiki: §12.3
 K0106,labs/dtclab/dtclab/core/freeze_frame_extractor.py,149,2e68ff0b38,,return (iat_c - ect_c) > 30 and rpm == 0  # wiki: §12.3; TW0135 signed (T-AUD-92)
 K0107,labs/dtclab/dtclab/core/freeze_frame_extractor.py,165,0a21da2525,NON_DOMAIN,and speed_kmh == 0
-K0108,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,99c5a75767,,and rpm <= 180  # wiki: DTC_VOCABULARY.md §12.3
+K0108,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,981bebe0dd,,"and rpm <= 300  # wiki: DTC_VOCABULARY.md §12.3; Denso normal cranking 200-250 rpm, manuals 200-300 (T-AUD-601)"
 K0109,labs/dtclab/dtclab/core/historical_context_classifier.py,27,a9f38026b1,,if coolant_temp_c < 60:  # wiki: DTC_VOCABULARY.md §9
 K0110,labs/dtclab/dtclab/core/historical_context_classifier.py,30,967147ece5,,if engine_rpm < 1000 and calculated_load_pct < 30:  # wiki: DTC_VOCABULARY.md §9; TW0108 (T-AUD-92)
 K0111,labs/dtclab/dtclab/core/historical_context_classifier.py,33,1fc7b18779,,if engine_rpm > 2000 and calculated_load_pct > 70:  # wiki: DTC_VOCABULARY.md §9; TW0033 (T-AUD-92)
