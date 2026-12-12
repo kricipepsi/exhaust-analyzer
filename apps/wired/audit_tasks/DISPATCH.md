@@ -17,7 +17,12 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-549` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | brettschneider full equation impl 549 |
-| `T-AUD-587` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | comlab nf001 trim cf002 c2 587 |
+| `T-AUD-594` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice1 594 |
+| `T-AUD-595` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice2 595 |
+| `T-AUD-596` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice3 596 |
+| `T-AUD-597` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice4 597 |
+| `T-AUD-598` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice5 598 |
+| `T-AUD-599` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice6 599 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -26,9 +31,25 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-549` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `gaslab.brettschneider.lambda_chem` computes the Brettschneider equation of R1 (Directive 98/69/EC, K1 6 × 10⁻⁴ per ppm n-hexane), the 19 gaslab tests that R1 breaks pass by the survey's resolutions (
   `repo\apps\wired\audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md`
 
-**`T-AUD-587` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A catalyst-masking reading (clean tailpipe gas, long-term fuel trim at or past +/-10 %) no longer resolves as `NF-001` (no fault), and `CF-002` (catalyst masking) is no longer pruned by the C2 failed-
-  `repo\apps\wired\audit_tasks/T-AUD-587_comlab_nf001_trim_cf002_c2_587(3).md`
+**`T-AUD-594` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 1 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-594, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-594_wikiaudit_open_slice1_594(2).md`
+
+**`T-AUD-595` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 2 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-595, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-595_wikiaudit_open_slice2_595(2).md`
+
+**`T-AUD-596` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 3 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-596, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-596_wikiaudit_open_slice3_596(2).md`
+
+**`T-AUD-597` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 4 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-597, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-597_wikiaudit_open_slice4_597(2).md`
+
+**`T-AUD-598` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 5 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-598, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-598_wikiaudit_open_slice5_598(2).md`
+
+**`T-AUD-599` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 6 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-599, on one of its anchors, ruled from the local library.
+  `repo\apps\wired\audit_tasks/T-AUD-599_wikiaudit_open_slice6_599(2).md`
 
 ## Distribution
 
-- **3/5** — 2: T-AUD-549, T-AUD-587
+- **3/5** — 1: T-AUD-549
+- **2/5** — 6: T-AUD-594, T-AUD-595, T-AUD-596, T-AUD-597, T-AUD-598, T-AUD-599
