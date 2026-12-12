@@ -970,6 +970,11 @@ def _has_own_strong_evidence(rule: Rule, obs: _Observation) -> bool:
 
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
+    # T-AUD-587: a long-term fuel trim at or past +/-10 % contradicts a no-fault acceptance (the CF-002/LC-001/RM-001 trim edge)
+    if rule.rule_id == "NF-001" and any(
+        (v := obs.obd_pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2")
+    ):
+        return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
     c6_state = _sensor_dynamics_state(obs)
@@ -1080,7 +1085,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if c2_state == "TRUE_RICH":
                 return _override_boost(rule, obs)
             return None
-        if rule.rule_id in ["CF-001", "CF-002", "CF-006", "CF-007"]:
+        if rule.rule_id in ["CF-001", "CF-006", "CF-007"]:  # T-AUD-587: CF-002 (masking) needs a working catalyst
             if c2_state == "LOW_OSC_OR_HIGH_INDEX":
                 return _override_boost(rule, obs)
             return None

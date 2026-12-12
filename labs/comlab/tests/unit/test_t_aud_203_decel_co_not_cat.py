@@ -55,7 +55,7 @@ def _obs(decel_co_pct: float, catalyst_index_ratio: float):
 
 @pytest.mark.parametrize(
     ("rule_id", "fail_score"),
-    [("CF-001", 0.951), ("CF-002", 0.801), ("CF-006", 0.85), ("CF-007", 0.70)],
+    [("CF-001", 0.951), ("CF-006", 0.85), ("CF-007", 0.70)],
 )
 @pytest.mark.parametrize(
     ("index", "fires"), [(0.10, False), (0.30, False), (0.75, False), (0.80, True)]
@@ -68,3 +68,12 @@ def test_decel_co_does_not_mark_catalyst_failed(
         assert score == pytest.approx(fail_score)
     else:
         assert score is None
+
+
+@pytest.mark.parametrize("index", [0.10, 0.30, 0.75, 0.80])
+def test_cf002_not_gated_by_catalyst_index(rules, index: float) -> None:
+    """CF-002 (masking) left the C2 catalyst gate in T-AUD-587: it needs a working catalyst.
+
+    HC 80 and zero trims satisfy no CF-002 row, so CF-002 does not fire at any index.
+    """
+    assert _score_rule(rules["CF-002"], _obs(decel_co_pct=1.5, catalyst_index_ratio=index)) is None
