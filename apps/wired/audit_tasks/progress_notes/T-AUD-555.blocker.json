@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-555",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-555_gaslab_triangle_leak_gate_555(3).md",
+  "date": "2026-12-11",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "The Goal requires the code VALID band to agree with the ontology and vocab, but the band is hard-coded in gaslab/validity_gates.py::triangle_gate (16.0), which Files to touch does not list. Moving it to 17.5 also breaks four validity-band pins, two of them in test files outside the write scope (test_t_gasa_2_collision_validity.py, test_t_p8_7_hc_discriminator.py). The ontology sum_valid_max is read only by rule_engine._calibrate_o2_bias_low_bounds.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-555_gaslab_triangle_leak_gate_555(3).md:41",
+      "task_says": "The VALID band, the external-O2 leak band in code, GAS_VOCABULARY §10.6 and the tests agree",
+      "tree_says": "labs/gaslab/gaslab/validity_gates.py:31:    if volumetric_sum > 16.0:  # wiki: GAS_WIKI §6.1 — (16, 18] ; Files to touch lists rule_engine.py, the ontology, vocab and test_ontology/test_validators/test_rule_engine/test_validity_gates only",
+      "settling_command": "cd C:/4DApp/repo && grep -n 'volumetric_sum > 16.0' labs/gaslab/gaslab/validity_gates.py; grep -rn 'sum_valid_max' labs/gaslab/gaslab; grep -n 'validity_gates.py\\|test_t_gasa_2\\|test_t_p8_7' 'apps/wired/audit_tasks/T-AUD-555_gaslab_triangle_leak_gate_555(3).md'; cd C:/4DApp/recheck/T-AUD-555/rh/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|failed'",
+      "settling_output": "validity_gates.py:31 `if volumetric_sum > 16.0`; sum_valid_max read only at rule_engine.py:170 (wideband CO2 window); the task file names neither validity_gates.py nor the two test files except test_validity_gates.py (NEW test); rehearsal with the gate at 17.5: 9 failed, 285 passed, incl. test_t_gasa_2_collision_validity.py::test_collision_above_the_band_stays_suspect and test_t_p8_7_hc_discriminator.py::test_exhaust_leak_normal_hc_routes_to_exhaust_air_leak / ::test_high_hc_collision_routes_to_rich_misfire_not_exhaust_leak",
+      "severity": "soft",
+      "chosen_interpretation": "The plan proposes option A (edit triangle_gate 16.0 -> 17.5 and move the readings of the four band-pinning tests into (17.5, 18]) and asks Cowork to add validity_gates.py, test_t_gasa_2_collision_validity.py and test_t_p8_7_hc_discriminator.py to the write scope. If Cowork does not, the redispatch implements option B (triangle_gate unchanged; sum (16, 17.5] stays EXTERNAL_O2_SUSPECT) and records the remaining code/ontology disagreement. No edit was made; Cowork chooses at plan review.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action and Preconditions run: clean tree, BASE 59f463f5, HC_FACTOR 0.0006, P0/P1/P2 at lines 23/84/421",
+    "Undiluted sum curve λ 0.85-1.30 computed (recheck/T-AUD-555/sum_curve.py), max 17.23; cross-checked with CALC_T-AUD-528 and lambda_chem",
+    "NEW test reading probed red on BASE (SAMPLE_INVALID at trim 0.0, EXHAUST_AIR_LEAK at trim 12.0) and green on the patched copy",
+    "Options A and B rehearsed on a throwaway copy: B 3 failed / 291 passed, A 9 failed / 285 passed; every failing test listed with old and new assertion in the note"
+  ],
+  "not_done": [
+    "All repo edits, commits, the v7 corpus runs and the register re-key wait for plan approval"
+  ],
+  "cheats_declined": [
+    "Did not edit validity_gates.py or the two unlisted test files without authority",
+    "Did not use a CO+CO2 < 15 carbon floor alone, which would keep flagging the Sun MGA undiluted lean row"
+  ],
+  "dispatch_rounds_spent": 1
+}
