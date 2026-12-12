@@ -268,6 +268,7 @@ class _Observation(BaseModel):
 
     chemistry_state: ChemistryState | None = None
     dtcs: list[str] = Field(default_factory=list)
+    pending_dtcs: list[str] = Field(default_factory=list)
     dtc_routing_tags: list[DTCRoutingTag] = Field(default_factory=list)
     obd_pids: dict[str, float | None] = Field(default_factory=dict)
 
@@ -609,6 +610,7 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         recognised ``ChemistryState`` member, or when it is ``UNCLASSIFIED``
         (no fault box decided the reading; T-AUD-370).
       - ``dtcs`` is ``[]`` when ``dtc_lab_output.confirmed_dtcs`` is missing.
+      - ``pending_dtcs`` is ``[]`` when ``dtc_lab_output.pending_dtcs`` is missing.
       - ``obd_pids`` is pre-resolved via ``_resolve_pid_from_payload`` for every
         PID in the dispatch table.
     """
@@ -626,6 +628,7 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
 
     dtc = payload.get("dtc_lab_output") or {}
     dtcs = list(dtc.get("confirmed_dtcs") or [])
+    pending_dtcs = list(dtc.get("pending_dtcs") or [])
     dtc_routing_tags = _coerce_dtc_routing_tags(dtc.get("routing_tags") or [])
 
     obd_pids: dict[str, float | None] = {
@@ -635,6 +638,7 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     return _Observation(
         chemistry_state=chemistry_state,
         dtcs=dtcs,
+        pending_dtcs=pending_dtcs,
         dtc_routing_tags=dtc_routing_tags,
         obd_pids=obd_pids,
     )
@@ -966,12 +970,16 @@ def _has_own_strong_evidence(rule: Rule, obs: _Observation) -> bool:
     """T-AUD-568: True when a DEFINITIVE chemistry/OBD row or a positive (any_match/all_match) DTC row is satisfied.
 
     A satisfied ``none_present`` DTC row is an exclusion, not evidence, so it does not count.
+    T-AUD-577: a pending (Mode $07) code counts here only, never as general DTC evidence.
     """
     if any(e.tier == EvidenceTier.DEFINITIVE and _check_chemistry_evidence(e, obs) for e in rule.chemistry_evidence):
         return True
     if any(e.tier == EvidenceTier.DEFINITIVE and _check_obd_evidence(e, obs) for e in rule.obd_evidence):
         return True
-    return any(e.strategy in ("any_match", "all_match") and _check_dtc_evidence(e, obs) for e in rule.dtc_evidence)
+    with_pending = obs.model_copy(update={"dtcs": [*obs.dtcs, *obs.pending_dtcs]})
+    return any(
+        e.strategy in ("any_match", "all_match") and _check_dtc_evidence(e, with_pending) for e in rule.dtc_evidence
+    )
 
 
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
