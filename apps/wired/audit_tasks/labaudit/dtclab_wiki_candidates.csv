@@ -159,7 +159,7 @@ C0157,wiki/02_freeze_frame_validity.md,91,5e3c77f8ed,NON_DOMAIN,### 2.4.2 False-
 C0158,wiki/02_freeze_frame_validity.md,93,a70d668c83,,> An active misfire (P0300 – P0312) sends unburned O₂-rich exhaust past the
 C0159,wiki/02_freeze_frame_validity.md,95,3cccd72997,,"> produce P0171 as a secondary code from a primary misfire, not a true lean"
 C0160,wiki/02_freeze_frame_validity.md,98,7322c92eaf,,Resolution: when both `P030x` AND a `LEAN_HISTORY`-tagged DTC are present in the
-C0161,wiki/02_freeze_frame_validity.md,101,e56b39321a,,"`$06` MID `$A1`–`$A9` are incrementing on a specific cylinder, the lean code is"
+C0161,wiki/02_freeze_frame_validity.md,101,8e7d293fd6,,"`$06` MID `$A2`–`$A9` are incrementing on a specific cylinder, the lean code is"
 C0162,wiki/02_freeze_frame_validity.md,104,706652590f,NON_DOMAIN,### 2.4.3 Low-load lean rule
 C0163,wiki/02_freeze_frame_validity.md,106,0834021366,,> `calculated_load_pct < 30%` at idle with `short_term_ft1 > +15%` → the lean
 C0164,wiki/02_freeze_frame_validity.md,116,e15b3621ac,NON_DOMAIN,### 2.4.4 Neutral-trim misfire rule
@@ -234,12 +234,12 @@ C0232,wiki/04_mode06_monitors.md,43,43163d4826,,compared against data at 4000 RP
 C0233,wiki/04_mode06_monitors.md,46,9956ac4a2e,,`STRESS_IDLE`) do **not** parameterize Mode `$06` readings — COMLab consumes them
 C0234,wiki/04_mode06_monitors.md,51,ee129b835e,NON_DOMAIN,## 4.2 MID/TID early-warning reference
 C0235,wiki/04_mode06_monitors.md,55,a90681d358,,(supplied in the `$06` payload); a value near the limit is the warning.
-C0236,wiki/04_mode06_monitors.md,59,eb531b70ca,,| `$01`–`$0B` (per-cyl) / `$A1`–`$A9` | Misfire (per-cylinder counts) | Cylinder-specific count rising while others near zero isolates the fault before P030x crosses threshold |
+C0236,wiki/04_mode06_monitors.md,59,bc355afd5e,,| `$A1` / `$A2`–`$A9` | Misfire general (all cylinders) / per-cylinder counts (cyl 1–8) | Cylinder-specific count rising while others near zero isolates the fault before P030x crosses threshold |
 C0237,wiki/04_mode06_monitors.md,60,94406d06a0,,| `$13` | Fuel-system monitor (trim limit) | Value pushing toward max allowed limit ⇒ chronic lean drift before P0171 |
 C0238,wiki/04_mode06_monitors.md,61,fc6913647e,,| `$21` (Bank 1) / `$22` (Bank 2) | Catalyst OSC (TID `$81`) | Value near minimum limit ⇒ degrading catalyst before P0420/P0430 |
-C0239,wiki/04_mode06_monitors.md,62,cc741399fc,,| `$31` | VVT / cam-phaser plausibility | Phase-correlation value near limit ⇒ timing drift before P0011/P0016 |
-C0240,wiki/04_mode06_monitors.md,63,4b27616b61,,| `$3B` | EGR / EVAP flow & position | Value at minimum ⇒ valve not moving or passages clogged |
-C0241,wiki/04_mode06_monitors.md,64,73d8aa28c0,,| `$05` | O₂-sensor heater (current) | Heater current below min ⇒ heater fault before P0135 |
+C0239,wiki/04_mode06_monitors.md,62,cfceddf2fe,,| `$35`–`$38` | VVT monitor Bank 1–4 (Ford: camshaft position error) | Position error near limit ⇒ timing drift before P0011/P0016 |
+C0240,wiki/04_mode06_monitors.md,63,a80d8fcaff,,| `$31`–`$34` / `$3B` / `$3C` | EGR monitor / EVAP large and small leak tests | EGR value at minimum ⇒ valve not moving or passages clogged; EVAP bleed-up near limit ⇒ leak before the EVAP DTC |
+C0241,wiki/04_mode06_monitors.md,64,3a211f9eec,,"| `$41` | O₂-sensor heater current B1S1 (Ford; J1979 heater MIDs, not `$05`) | Heater current below min ⇒ heater fault before P0135 |"
 C0242,wiki/04_mode06_monitors.md,65,789a29d290,,| `$71` | Boost-pressure control | Target-vs-actual deviation over limit ⇒ under/overboost before P0299/P0234 |
 C0243,wiki/04_mode06_monitors.md,66,257ef182e2,,| `$00` | Comprehensive Component Monitor | Catch-all driver/range fault flag |
 C0244,wiki/04_mode06_monitors.md,68,0aabc10103,,MID/TID assignments are manufacturer-specific before CAN (pre-2008) and
@@ -251,12 +251,12 @@ C0249,wiki/04_mode06_monitors.md,76,03ce7e1d60,,**PENDING_FAIL_MARGINAL** status
 C0250,wiki/04_mode06_monitors.md,77,0f724ed7ac,,**CRITICAL_FAIL** status MAPS_TO **Mode06MonitorState.CRITICAL_FAIL**
 C0251,wiki/04_mode06_monitors.md,78,9acc57d815,,**Mode06MonitorState** CONSUMED_BY **dtclab/schemas/vocabulary.py**
 C0252,wiki/04_mode06_monitors.md,79,9eba98cf37,,**Mode06MonitorResult** CONSUMED_BY **dtclab/schemas/mode06_result.py**
-C0253,wiki/04_mode06_monitors.md,80,bb7adcced0,,**MID $01-$0B** / **MID $A1-$A9** IDENTIFIES **misfire per-cylinder counts**
+C0253,wiki/04_mode06_monitors.md,80,fba9521147,,**MID $A1** / **MID $A2-$A9** IDENTIFIES **misfire general / per-cylinder counts**
 C0254,wiki/04_mode06_monitors.md,81,9350a7afa7,,**MID $13** IDENTIFIES **fuel-system monitor trim limit**
 C0255,wiki/04_mode06_monitors.md,82,5c5fda60d7,,**MID $21** / **MID $22** IDENTIFIES **catalyst OSC**
-C0256,wiki/04_mode06_monitors.md,83,5185f98eff,,**MID $31** IDENTIFIES **VVT / cam-phaser plausibility**
-C0257,wiki/04_mode06_monitors.md,84,9b83f850b8,,**MID $3B** IDENTIFIES **EGR / EVAP flow & position**
-C0258,wiki/04_mode06_monitors.md,85,a2e44c18cd,,**MID $05** IDENTIFIES **O₂-sensor heater current**
+C0256,wiki/04_mode06_monitors.md,83,4e919962d4,,**MID $35-$38** IDENTIFIES **VVT monitor Bank 1-4**
+C0257,wiki/04_mode06_monitors.md,84,0f9f4e2818,,**MID $31-$34** / **MID $3B** / **MID $3C** IDENTIFIES **EGR monitor / EVAP leak tests**
+C0258,wiki/04_mode06_monitors.md,85,5e9e775a13,,**MID $41** IDENTIFIES **O₂-sensor heater current**
 C0259,wiki/04_mode06_monitors.md,86,f5952e1370,,**MID $71** IDENTIFIES **boost-pressure control**
 C0260,wiki/04_mode06_monitors.md,87,452131e6cf,,**MID $00** IDENTIFIES **Comprehensive Component Monitor**
 C0261,wiki/04_mode06_monitors.md,88,eea2e68269,,**Mode06MonitorResult** EVALUATED_BY **dtclab/core/mode06_evaluator.py**
@@ -333,7 +333,7 @@ C0331,wiki/06_ignition_misfire.md,21,1cc48f1973,,`AdvAutomotiveFaultDiagnosis_AN
 C0332,wiki/06_ignition_misfire.md,25,01e2566d95,NON_DOMAIN,## 6.1 Secondary ignition breakdown — coil-on-plug arcing
 C0333,wiki/06_ignition_misfire.md,31,63e261857f,,"- DTC pattern: P0301–P0312 (cylinder-specific, up to 12-cylinder); coil-circuit"
 C0334,wiki/06_ignition_misfire.md,32,c5b5773327,,P0351/P0352.
-C0335,wiki/06_ignition_misfire.md,33,1ecc77e66f,,"- Mode `$06` misfire counters (MID `$A1`–`$A9`, per-cylinder CID) record every"
+C0335,wiki/06_ignition_misfire.md,33,b21aac4d51,,"- Mode `$06` misfire counters (MID `$A2`–`$A9` per cylinder, `$A1` all cylinders) record every"
 C0336,wiki/06_ignition_misfire.md,35,9f3d3c6eff,,fault before P030x crosses threshold.
 C0337,wiki/06_ignition_misfire.md,39,02319d917c,NON_DOMAIN,## 6.2 Ignition-timing interpretation
 C0338,wiki/06_ignition_misfire.md,43,1d0d212038,,| 5 – 15° BTDC at curb idle | Normal |
