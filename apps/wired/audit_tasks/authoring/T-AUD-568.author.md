@@ -38,8 +38,6 @@ T-AUD-568: C6 decisive -> MF-001/CF-001 need own DEFINITIVE or DTC row; CASE-045
 ### Cold read ###
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
-### Correction history ###
-(none)
 
 ### Correction history ###
 - 2026-12-12 before dispatch: Files to touch + crosscheck_comlab.csv (B41/B42: resync --apply writes it).
