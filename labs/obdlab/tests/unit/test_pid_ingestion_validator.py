@@ -147,7 +147,7 @@ def test_convert_lbmin_to_gps():
     validator = _make_validator()
     result = validator.validate_and_convert({"mass_airflow_lbmin": 1.0})
     assert "mass_airflow_lbmin" not in result
-    assert result["mass_airflow_gps"] == pytest.approx(7.559)
+    assert result["mass_airflow_gps"] == pytest.approx(453.59237 / 60.0)  # 7.5599 (T-AUD-610)
 
 
 def test_canonical_takes_precedence_over_alternate():

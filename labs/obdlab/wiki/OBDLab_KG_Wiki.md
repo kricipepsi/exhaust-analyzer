@@ -125,7 +125,7 @@ Values outside these bounds raise `ValueError` and block all downstream processi
 | °F | °C | `(F − 32) × 5/9` |
 | psi | kPa | `× 6.895` |
 | in Hg | kPa | `× 3.386` |
-| lb/min | g/s | `× 7.559` |
+| lb/min | g/s | `× 7.5599` (1 lb = 453.59237 g, /60 s) |
 
 ---
 

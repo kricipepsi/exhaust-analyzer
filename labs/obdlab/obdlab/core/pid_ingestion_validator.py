@@ -21,7 +21,7 @@ _UNIT_CONVERSIONS = {
     "_f":     ("_c",   lambda v: (v - 32.0) * 5.0 / 9.0),  # wiki: §3.2 — °F → °C
     "_psi":   ("_kpa", lambda v: v * 6.895),                 # wiki: §3.2 — psi → kPa
     "_inhg":  ("_kpa", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa
-    "_lbmin": ("_gps", lambda v: v * 7.559),                 # wiki: §3.2 — lb/min → g/s
+    "_lbmin": ("_gps", lambda v: v * 453.59237 / 60.0),      # wiki: §3.2 — lb/min → g/s (1 lb = 453.59237 g exactly; T-AUD-610)
 }
 
 _DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
