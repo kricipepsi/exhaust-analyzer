@@ -41,3 +41,11 @@ skipped, plan-gated: no trigger fired at first dispatch.
 (none)
 
 - 2026-12-12: R3 fix_value corrected before dispatch (B44, from T-AUD-594): `facts.py` needs a fix_value on every PARTLY and CONTRADICTED row.
+
+### Review ruling (2026-12-12, Cowork) ###
+
+Verification re-run: `OK slice 2: 21 facts; CONFIRMED=6 CONTRADICTED=1 OPEN=7 PARTLY=7`, `OK facts` (CONTRADICTED 1,
+OPEN 142). All 14 quoted notes found at their library lines (`recheck/scratch/t595_quotes.py`). Accepted, score 4:
+F1033/F1034 (MID $31/$32 as EVAP 0.040"/0.020") were ruled PARTLY although the source puts them in a separate band
+(Ford J1979: $31 = EGR flow, 0.020" = $3C); R2 makes that CONTRADICTED. Operator DISPUTE raised in chat for both and
+for F1017 (cranking ceiling 180 rpm vs about 280 rpm). Fix rows: T-AUD-601 (cranking), T-AUD-602 (EVAP MIDs).
