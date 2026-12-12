@@ -57,3 +57,4 @@ No CONTRADICTED row.
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action to commit 1 | 2026-12-12T17:31:04Z | 2026-12-12T17:38:38Z | 7.6 (computed with python) | ABSENT |
+| first action to finish line | 2026-12-12T17:31:04Z | 2026-12-12T17:39:31Z | 8.4 (computed with python) | ABSENT |

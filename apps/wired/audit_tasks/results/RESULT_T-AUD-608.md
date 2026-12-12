@@ -63,3 +63,12 @@ On the task branch: `git -C C:/4DApp/repo revert <commit>` for commit 1 and comm
 - The Bash wrapper refused one long heredoc. The append was split in two, and the end state was verified by Step 1.
 
 ## Git
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline c1f60388..HEAD
+31d72b34 docs(T-AUD-608): progress note and RESULT for slice 9 rulings
+922f3743 data(T-AUD-608): rule slice 9 OPEN facts from the local library (16 rows) and rebuild FACTS.csv
+$ git status --porcelain
+```
+A third commit adds this Git section and the final Time row, because a commit cannot hold its own hash.
