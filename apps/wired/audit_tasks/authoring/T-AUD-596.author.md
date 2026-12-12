@@ -39,3 +39,5 @@ skipped, plan-gated: no trigger fired at first dispatch.
 
 ### Correction history ###
 (none)
+
+- 2026-12-12: R3 fix_value corrected before dispatch (B44, from T-AUD-594): `facts.py` needs a fix_value on every PARTLY and CONTRADICTED row.

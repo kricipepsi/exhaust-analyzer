@@ -59,7 +59,7 @@ by T-AUD-596, on one of its anchors, ruled from the local library. Done is `### 
     contradicts it. Say why in the note.
   - `OPEN`: no source found. Name the queries in the note.
 - **R3 Row format.** Append with Python `csv` (keep the file's line ending), one row per fact (`facts.py` allows one ruling per fact; use the fact's first anchor in the slice file):
-  `anchor`, `status`, `fix_value` (empty unless CONTRADICTED or PARTLY with a source value), `dispute` empty,
+  `anchor`, `status`, `fix_value` (required for CONTRADICTED and PARTLY, as `facts.py` checks: the source value, or `direction only: <what the source says>`; empty otherwise), `dispute` empty,
   `row` `T-AUD-596`, `note`. A non-OPEN, non-DESIGN_PARAMETER note is
   `<STATUS> (T-AUD-596, library C:/4DApp/library/<path>:<line>): "<verbatim quote, 15+ characters>" <one sentence why>`.
 - **R4 Facts.** After the rows, run `cd C:/4DApp/repo/labs/gaslab/audit_tasks/wikiaudit && $PY -I facts/facts.py build`; Verification step 3 gives the status counts. Record the step 3 counts in the note before the first row as `BASE_COUNTS`, and name each count that changed.
