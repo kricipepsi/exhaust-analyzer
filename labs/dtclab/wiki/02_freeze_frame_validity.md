@@ -98,7 +98,7 @@ trim evidence are demoted.
 Resolution: when both `P030x` AND a `LEAN_HISTORY`-tagged DTC are present in the
 same freeze frame, prefer the misfire interpretation. The lean code is a
 downstream artefact. If STFT is strongly positive AND misfire counters on Mode
-`$06` MID `$A1`–`$A9` are incrementing on a specific cylinder, the lean code is
+`$06` MID `$A2`–`$A9` are incrementing on a specific cylinder, the lean code is
 misfire-masked.
 
 ### 2.4.3 Low-load lean rule

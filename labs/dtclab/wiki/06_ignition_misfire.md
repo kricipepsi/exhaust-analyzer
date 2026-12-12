@@ -30,7 +30,7 @@ idle, appear at stress idle or under acceleration.
 
 - DTC pattern: P0301–P0312 (cylinder-specific, up to 12-cylinder); coil-circuit
   P0351/P0352.
-- Mode `$06` misfire counters (MID `$A1`–`$A9`, per-cylinder CID) record every
+- Mode `$06` misfire counters (MID `$A2`–`$A9` per cylinder, `$A1` all cylinders) record every
   event. A cylinder showing high count while others show near-zero isolates the
   fault before P030x crosses threshold.
 
