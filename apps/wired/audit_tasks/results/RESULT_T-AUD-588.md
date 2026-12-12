@@ -90,3 +90,15 @@ audit-T-AUD-fixes-20261211
 2fb2cd8c fix(T-AUD-588): rich-side lambda_chem blocks the C4/C5 lean override boost
 ```
 (commit 3, step 7 and the final log are pasted below.)
+
+## Finish line (after commit 3)
+Step 7 `git status --porcelain`: empty (no line for this row, no parallel-row files).
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline cc9990c3..HEAD
+0916f0f7 docs(T-AUD-588): progress note and result
+5c165ed4 chore(T-AUD-588): re-key comlab-code register after the rich-side guard
+2fb2cd8c fix(T-AUD-588): rich-side lambda_chem blocks the C4/C5 lean override boost
+```
+A fourth commit `docs(T-AUD-588): finish-line evidence` adds only this section and the final `## Time` row. It cannot record its own hash. It is on the same branch.

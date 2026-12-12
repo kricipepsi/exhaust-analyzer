@@ -61,3 +61,5 @@ BASE_RUN: 20261212_121002
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action -> finish | 2026-12-12T11:09:19Z | 2026-12-12T11:13:14Z | 3.9 (235 s, `date -d` arithmetic) | ABSENT |
+| finish line (commit 3, step 7) | 2026-12-12T11:13:14Z | 2026-12-12T11:14:13Z | 1.0 (59 s) | ABSENT |
+| total | 2026-12-12T11:09:19Z | 2026-12-12T11:14:13Z | 4.9 (294 s) | ABSENT |
