@@ -127,7 +127,7 @@ class DTCRoutingTag(StrEnum):
 | `EGR_HISTORY` | `emissions.egr_equipped = true` | §4.2; DTC_WIKI §9.2 |
 | `O2_HISTORY` | none | §4.2; DTC_WIKI §12.4 |
 | `INJECTOR_HISTORY` | none | §4.2; DTC_WIKI §10.2 |
-| `VVT_HISTORY` | none | §4.2; §13.3 (MID $3D) |
+| `VVT_HISTORY` | none | §4.2; §13.3 (MID $35–$38) |
 | `EVAP_HISTORY` | none | §4.2; DTC_WIKI §10.2 |
 | `THERMAL_HISTORY` | none | §4.2; DTC_WIKI §3 |
 | `ECU_INTERNAL_HISTORY` | none | §4.2; DTC_WIKI §13 |
@@ -217,7 +217,7 @@ Incomplete/all-zero monitor state; see `wiki/10_nonstart_diagnostics.md` §10.3.
 
 ### 7.1 Universal MID groups (prose anchor)
 
-The full universal MID inventory is in §13.2 (table) and §13.3 (prose); the principal monitor groups are named here, early, as prose so they are unambiguous discrete entities. MID range $A1–$A9 are the per-cylinder misfire accumulator monitors. MID $21 and $22 are the Bank 1 and Bank 2 catalyst oxygen-storage-capacity (OSC) tests. MID $01 and $02 are the upstream and downstream O₂-sensor response monitors. Each MID group reports through a `Mode06MonitorResult` keyed `MID_<HEX>_TID_<HEX>` and carries a `Mode06MonitorState`.
+The full universal MID inventory is in §13.2 (table) and §13.3 (prose); the principal monitor groups are named here, early, as prose so they are unambiguous discrete entities. MID $A1 is the general misfire monitor (all cylinders) and MID $A2–$A9 are the cylinder 1–8 misfire monitors. MID $21 and $22 are the Bank 1 and Bank 2 catalyst oxygen-storage-capacity (OSC) tests. MID $01 and $02 are the upstream and downstream O₂-sensor response monitors. Each MID group reports through a `Mode06MonitorResult` keyed `MID_<HEX>_TID_<HEX>` and carries a `Mode06MonitorState`.
 
 ---
 
@@ -379,13 +379,13 @@ Examples:
 
 | MID range | Monitor system | Key TIDs |
 |---|---|---|
-| `$A1`–`$A9` | Misfire per cylinder | `$0B` accumulator count |
+| `$A1` / `$A2`–`$A9` | Misfire general (all cylinders) / cylinder 1–8 | `$0B` accumulator count |
 | `$21` / `$22` | Catalyst Bank 1 / Bank 2 OSC | `$81` OSC, `$80` light-off |
 | `$01` / `$02` | O₂ sensor response B1S1 / B1S2 | `$01` rich→lean, `$07` lean→rich, `$08` switch period |
-| `$05` / `$06` | O₂ heater performance | `$01` heater current |
-| `$31`–`$3A` | EVAP leak (size-graded) | `$83` 0.040″, `$84` 0.020″ |
-| `$3B` / `$3C` | EGR flow / cooler bypass | `$80` flow rate |
-| `$3D` | VVT phaser accuracy | `$84` phase degree error |
+| `$05` / `$06` | O₂ sensor monitor B2S1 / B2S2 | as `$01` / `$02` |
+| `$31`–`$38` | EGR monitor (`$31`–`$34`) / VVT monitor Bank 1–4 (`$35`–`$38`) | manufacturer-defined |
+| `$39`–`$3C` | EVAP monitor (`$39` / `$3A`); leak test 0.040″ (`$3B`) / 0.020″ (`$3C`) | manufacturer-defined (Ford: P0442 / P0456 bleed-up) |
+| `$3D` | EVAP fresh air / purge flow | manufacturer-defined |
 | `$13` | Fuel system rail pressure | `$80` rail pressure target |
 | `$71` | Secondary air injection | `$80` flow test |
 | `$81` / `$82` | Fuel rail pressure (GDI) | `$83` HPFP duty |
@@ -397,19 +397,19 @@ Manufacturer-specific MIDs are layered on top via `dtclab/config/mode_06_hex_dic
 
 The §13.2 table is also restated as prose so each MID range is an extractable concept rather than only a table row. Each `MID range` below is a named entity referenced from `DTC_WIKI.md` §6 (Mode $06 early warning), §8.1 (secondary-ignition breakdown), §9.1 (catalyst efficiency), and §13 (non-start). Mode 06 monitor results for each range arrive in `DTCLabPayload.mode_06_monitors` keyed `MID_<HEX>_TID_<HEX>` and validated against `Mode06MonitorState` (§7).
 
-**MID `$A1`–`$A9` — Misfire per cylinder.** Misfire accumulator monitors, one MID per cylinder ($A1 = cyl 1, $A2 = cyl 2, … $A9 = cyl 9 on inline-9 / V-bank configurations). Key TID is `$0B` (accumulator count). These MIDs underpin the false-lean masking rule (`DTC_WIKI.md §4.2`) and the secondary-ignition breakdown isolation in §8.1.
+**MID `$A1` / `$A2`–`$A9` — Misfire general and per cylinder.** MID `$A1` is the general misfire monitor (all cylinders); `$A2`–`$A9` are cylinders 1–8 ($A2 = cyl 1, … $A9 = cyl 8; J1979 continues to `$AD` = cyl 12). Key TID is `$0B` (accumulator count). These MIDs underpin the false-lean masking rule (`DTC_WIKI.md §4.2`) and the secondary-ignition breakdown isolation in §8.1.
 
 **MID `$21` / `$22` — Catalyst OSC Bank 1 / Bank 2.** Catalyst oxygen-storage-capacity tests. Key TIDs are `$81` (OSC test) and `$80` (light-off). MID `$21` TID `$81` is the pre-DTC early warning for P0420 (`DTC_WIKI.md §9.1`). A `CRITICAL_FAIL` on MID `$21` after a flashing-MIL drive is the catalyst-damage signature in non-start cases (`DTC_WIKI.md §13.3`).
 
 **MID `$01` / `$02` — O₂ sensor response B1S1 / B1S2.** Upstream and downstream O₂ sensor response monitors. Key TIDs are `$01` (rich→lean response time), `$07` (lean→rich response time), and `$08` (switch period). MID `$01` failing implies sensor degradation that invalidates fuel-trim evidence per `DTC_WIKI.md §12.4`.
 
-**MID `$05` / `$06` — O₂ heater performance.** Heater current monitors for upstream and downstream sensors; TID `$01` reports heater current. A failing heater delays closed-loop entry, extending the `OL` / `OL_FAULT` window covered by `DTC_WIKI.md §4.1` (open-loop fault rule).
+**MID `$05` / `$06` — O₂ sensor monitor B2S1 / B2S2.** Bank 2 upstream and downstream O₂ sensor monitors, the Bank 2 counterparts of `$01` / `$02`. O₂ heater monitors are separate MIDs (Ford: `$41`, `$42`, `$45` heater current), outside this inventory.
 
-**MID `$31`–`$3A` — EVAP leak size-graded.** Evaporative-emissions leak tests with TIDs identifying leak orifice size (`$83` 0.040″, `$84` 0.020″). These MIDs are the pre-DTC early warning surface for the P0440–P0459 range routed by `EVAP_HISTORY` (§4.2; `DTC_WIKI.md §10.2`).
+**MID `$39`–`$3D` — EVAP monitors.** `$39` / `$3A` are EVAP monitors (Ford `$3A`: phase 0 tank vacuum), `$3B` is the 0.040″ leak test (Ford P0442), `$3C` the 0.020″ leak test (Ford P0456) and `$3D` the fresh-air / purge flow check. These MIDs are the pre-DTC early warning surface for the P0440–P0459 range routed by `EVAP_HISTORY` (§4.2; `DTC_WIKI.md §10.2`).
 
-**MID `$3B` / `$3C` — EGR flow / cooler bypass.** EGR-system monitors. Key TID `$80` reports flow rate. MID `$3B` is the pre-DTC pre-monitor for P0400–P0409 routed by `EGR_HISTORY` (§4.2; `DTC_WIKI.md §9.2`).
+**MID `$31`–`$34` — EGR monitor.** EGR-system monitors (Ford: DPFE delta-pressure tests). They are the pre-DTC pre-monitor for P0400–P0409 routed by `EGR_HISTORY` (§4.2; `DTC_WIKI.md §9.2`).
 
-**MID `$3D` — VVT phaser accuracy.** Variable-valve-timing actuator accuracy monitor. Key TID `$84` reports phase-degree error against commanded position. MID `$3D` is the direct pre-DTC monitor for the P0010–P0023 range routed by `VVT_HISTORY` (§4.2).
+**MID `$35`–`$38` — VVT monitor Bank 1–4.** Variable-valve-timing monitors (Ford: camshaft position error per bank). They are the direct pre-DTC monitors for the P0010–P0023 range routed by `VVT_HISTORY` (§4.2).
 
 **MID `$13` — Fuel system rail pressure.** Rail-pressure target-vs-actual monitor. Key TID `$80` reports rail-pressure target. Cross-reference: `DTC_WIKI.md §7.1` mentions MID `$13` as the fuel-system pressure monitor consulted alongside vacuum-leak diagnosis.
 
