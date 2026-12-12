@@ -41,3 +41,8 @@ skipped, plan-gated: no trigger fired at first dispatch.
 (none)
 
 - 2026-12-12: R3 fix_value corrected before dispatch (B44, from T-AUD-594): `facts.py` needs a fix_value on every PARTLY and CONTRADICTED row.
+
+### Review ruling (2026-12-12, Cowork) ###
+
+Verification re-run: `OK slice 5: 21 facts; OPEN=18 PARTLY=3`, `OK facts` (OPEN 116). 3 PARTLY quotes found at their
+library lines; every OPEN note names 3+ queries (mechanical-fault gas signatures the library lacks). Accepted, score 5.
