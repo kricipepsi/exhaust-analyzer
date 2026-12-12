@@ -41,3 +41,9 @@ skipped, plan-gated: no trigger fired at first dispatch.
 (none)
 
 - 2026-12-12: R3 fix_value corrected before dispatch (B44, from T-AUD-594): `facts.py` needs a fix_value on every PARTLY and CONTRADICTED row.
+
+### Review ruling (2026-12-12, Cowork) ###
+
+Verification re-run: `OK slice 6: 21 facts; CONTRADICTED=1 OPEN=13 PARTLY=7`, `OK facts` (CONTRADICTED 2, OPEN 108). All 8
+quotes found at their library lines. W0544 CONTRADICTED kept: re-derived, 20 % air gives CO+CO2 0.8 x 15 = 12 % and O2
+about 4.2 %, sum about 16 % inside [14,18]; dilution moves the sum toward 20.9 slowly. Fix row T-AUD-605. Score 5.
