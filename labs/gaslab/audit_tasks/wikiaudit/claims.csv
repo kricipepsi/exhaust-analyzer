@@ -532,7 +532,7 @@ W0540,C0433,wiki/05_fault_atlas_part_a.md,162,O2,> 4,% vol,LEAN_MISFIRE,DIAGNOST
 W0541,C0433,wiki/05_fault_atlas_part_a.md,162,lambda,> 1.15,-,LEAN_MISFIRE,DIAGNOSTIC_THRESHOLD,W0428,
 W0542,C0434,wiki/05_fault_atlas_part_a.md,163,triangle sum for rich misfire,≈ 15,% vol,CO and O2 both high (COLLISION),DIAGNOSTIC_THRESHOLD,W0297,"the gas-vector discriminator and relation in the same file give ≈ 15.5 % (W0434, W0505)"
 W0543,C0434,wiki/05_fault_atlas_part_a.md,163,RULE_COLLISION priority,80,-,rule engine,INTERNAL_PARAMETER,W0307,
-W0544,C0435,wiki/05_fault_atlas_part_a.md,164,triangle sum for air leak,"outside [14,18]",% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,"contradicts the leak discriminator < 14 or > 16 % (W0437); outside [14,18] is also the SAMPLE_INVALID definition (W0449), so the gate would halt before EXHAUST_AIR_LEAK"
+W0544,C0435,wiki/05_fault_atlas_part_a.md,164,triangle sum for air leak,"inside [14,18]",% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,"contradicts the leak discriminator < 14 or > 16 % (W0437); outside [14,18] is also the SAMPLE_INVALID definition (W0449), so the gate would halt before EXHAUST_AIR_LEAK"
 W0545,C0436,wiki/05_fault_atlas_part_a.md,165,NOx,> 1000,ppm,"HIGH_COMBUSTION_TEMP, under load",DIAGNOSTIC_THRESHOLD,W0438,as W0438: wiki 03 calls 500–1500 ppm healthy under load (W0226)
 W0546,C0437,wiki/05_fault_atlas_part_a.md,166,HC,75–125,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,
 W0547,C0437,wiki/05_fault_atlas_part_a.md,166,CO,0.5–0.9,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,
