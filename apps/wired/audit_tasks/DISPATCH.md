@@ -17,6 +17,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-549` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | brettschneider full equation impl 549 |
+| `T-AUD-575` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 45 min | gaslab leak co floor dilution 575 |
 | `T-AUD-594` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice1 594 |
 | `T-AUD-595` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice2 595 |
 | `T-AUD-596` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | wikiaudit open slice3 596 |
@@ -30,6 +31,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 **`T-AUD-549` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `gaslab.brettschneider.lambda_chem` computes the Brettschneider equation of R1 (Directive 98/69/EC, K1 6 × 10⁻⁴ per ppm n-hexane), the 19 gaslab tests that R1 breaks pass by the survey's resolutions (
   `repo\apps\wired\audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md`
+
+**`T-AUD-575` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A tailpipe sample diluted by an exhaust air leak is classified `EXHAUST_AIR_LEAK` even when its CO is below 0.1 % vol, and an undiluted lean mixture is not.
+  `repo\apps\wired\audit_tasks/T-AUD-575_gaslab_leak_co_floor_dilution_575(3).md`
 
 **`T-AUD-594` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every fact of slice 1 in `repo/apps/wired/audit_tasks/results/T-AUD-566_open_slices.csv` has one RULINGS.csv row by T-AUD-594, on one of its anchors, ruled from the local library.
   `repo\apps\wired\audit_tasks/T-AUD-594_wikiaudit_open_slice1_594(2).md`
@@ -51,5 +55,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-549
+- **3/5** — 2: T-AUD-549, T-AUD-575
 - **2/5** — 6: T-AUD-594, T-AUD-595, T-AUD-596, T-AUD-597, T-AUD-598, T-AUD-599
