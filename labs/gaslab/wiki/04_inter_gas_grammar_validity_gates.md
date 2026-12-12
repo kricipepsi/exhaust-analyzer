@@ -41,12 +41,12 @@ source: "labs/gaslab/wiki/04_inter_gas_grammar_validity_gates.md"
 
 ### 4.1 The Exhaust Gas Triangle (Rule of 16 / Rule of 15) {#GATE_TRIANGLE}
 
-In a clean petrol burn the sum `[CO] + [CO₂] + [O₂] ≈ 14 – 16 %` is **invariant** regardless of mixture — the reaction shuffles oxygen between CO and CO₂; the total stays the same.
+In a clean petrol burn the sum `[CO] + [CO₂] + [O₂] ≈ 14 – 17.5 %` stays in a narrow band whatever the mixture (undiluted lean exhaust reaches about 17.2 %, Sun MGA) — the reaction shuffles oxygen between CO and CO₂; the total stays the same.
 
 | Sum value (vol %) | `sample_validity` | Behaviour |
 |---|---|---|
-| 14.0 – 16.0 | `VALID` | proceed |
-| 16.0 – 18.0 | `EXTERNAL_O2_SUSPECT` | warn + run; downstream rules still evaluate |
+| 14.0 – 17.5 | `VALID` | proceed; with a fuel trim reported, high O₂ with CO + CO₂ below 15 % reads `EXTERNAL_O2_SUSPECT` (warn: lean and light air dilution look the same) |
+| 17.5 – 18.0 | `EXTERNAL_O2_SUSPECT` | warn + run; downstream rules still evaluate |
 | < 14.0 | `INVALID` | halt — `chemical_state = SAMPLE_INVALID` |
 | > 18.0 | `INVALID` | halt — likely ambient-air probe / sensor fault |
 
@@ -125,7 +125,7 @@ No combustion → no heat → no NOₓ despite the air looking lean. **Priority 
 
 ```
 CO > tier_max  AND  O₂ > 2.0 %
-  AND triangle 14 – 16 %  ⇒  RICH_MISFIRE
+  AND triangle 14 – 17.5 %  ⇒  RICH_MISFIRE
   AND CO + CO₂ < ~15 %    ⇒  EXHAUST_AIR_LEAK (air dilution: high O₂ with CO + CO₂ below about 15 %, Bridge TSN 17; a sum above 16 % is no leak flag)
 ```
 
@@ -176,7 +176,7 @@ Most likely candidates: upstream O₂ sensor skewed, exhaust leak upstream of th
 
 ### 4.13 Cross-channel sanity rails {#RULE_SANITY_RAILS}
 
-- HC/CO/CO₂/O₂ must be physically consistent: triangle sum 14–16 % at idle. Outside that ⇒ sensor problem, air leak, or analyser drift.
+- HC/CO/CO₂/O₂ must be physically consistent: triangle sum 14–17.5 % at idle. Outside that ⇒ sensor problem, air leak, or analyser drift.
 - λ from analyser within ±0.08 of ECU's λ is normal; wider raises perception-contradiction (→ RULE_LAMBDA_MISMATCH).
 - Idle NOₓ > ~1000 ppm is suspicious — confirm load, EGR, cooling.
 - Trims (STFT/LTFT) outside ±25 % at idle indicate a real large mixture issue or sensor rail-out — OBDLab's job, surfaced to COMLab.
@@ -210,7 +210,7 @@ COMLab's `non_starter` rules NS-001..NS-003 gate on these three states. The four
 **RULE_HC_NOX_ANTICORR** STATES **high HC + high NOₓ → lean under load or EGR fault**
 **RULE_MASKING** OVERRIDES **all lean verdicts** at priority 85 (HC > 1000, O₂ > 3.0 %, NOₓ < 50 → IGNITION_MISFIRE)
 **RULE_MASKING** CONSUMED_BY **gaslab.rule_engine._definitive_match**
-**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — sum ≈ 15 % → RICH_MISFIRE; sum > 16 % → EXHAUST_AIR_LEAK
+**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — CO + CO₂ about 15 % → RICH_MISFIRE; high O₂ with CO + CO₂ below 15 % → EXHAUST_AIR_LEAK
 **RULE_COLLISION** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 80
 **RULE_WVT** MAPS_TO **CAM_TIMING_RETARDED_MAF** (lean/mixed branch, O₂ 2.0–4.5 %, λ 1.08–1.18), **CAM_TIMING_ADVANCED** (lean branch, O₂ 1.2–2.5 %, λ 1.03–1.08), **CAM_TIMING_RETARDED_MAP** (rich branch, CO 3.5–7.0 %, λ 0.75–0.88)
 **RULE_WVT** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 82

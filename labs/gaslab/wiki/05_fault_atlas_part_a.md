@@ -62,12 +62,12 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 ### FAULT_RICH_MISFIRE — fuel dumped, partially burnt {#FAULT_RICH_MISFIRE}
 - **chemical_state:** `RICH_MISFIRE` · **dna_gate:** none · **match_class:** DEFINITIVE (via → RULE_COLLISION)
 - **gas_vector:** HC high | CO **> 1.0 %** | CO₂ low | O₂ **> 2.0 %** | NOₓ low | λ < 1.0
-- **discriminator:** collision pattern (CO and O₂ both high). Triangle disambiguates: sum > 16 % ⇒ ingress (→ FAULT_EXHAUST_AIR_LEAK); sum ≈ 15.5 % ⇒ rich misfire.
+- **discriminator:** collision pattern (CO and O₂ both high). Triangle disambiguates: high O₂ with CO + CO₂ below about 15 % ⇒ ingress (→ FAULT_EXHAUST_AIR_LEAK); sum ≈ 15.5 % ⇒ rich misfire.
 
 ### FAULT_EXHAUST_AIR_LEAK — sample dilution {#FAULT_EXHAUST_AIR_LEAK}
 - **chemical_state:** `EXHAUST_AIR_LEAK` · **dna_gate:** none · **match_class:** SPECIFIC
 - **gas_vector:** HC normal | CO normal | CO₂ low | O₂ **> 2 %** | NOₓ low | λ falsely **> 1.05**
-- **discriminator:** triangle sum < 14 % or > 16 % is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; HC/CO unaffected (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION).
+- **discriminator:** high O₂ with CO + CO₂ below about 15 % (Bridge TSN 17), or a triangle sum < 14 % or > 17.5 %, is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; HC/CO unaffected (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION).
 
 ### FAULT_HIGH_COMBUSTION_TEMP — EGR / cooling / over-advance {#FAULT_HIGH_COMBUSTION_TEMP}
 - **chemical_state:** `HIGH_COMBUSTION_TEMP` · **dna_gate:** none · **match_class:** SPECIFIC

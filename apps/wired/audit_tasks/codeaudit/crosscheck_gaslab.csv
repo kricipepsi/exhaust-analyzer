@@ -126,7 +126,7 @@ GK0131,labs/gaslab/gaslab/rule_engine.py,63,dilution gate CO+CO2,> 6.0,% vol,low
 GK0132,labs/gaslab/gaslab/rule_engine.py,64,HC,≤ 100,ppm,low-triangle EXHAUST_AIR_LEAK pre-gate (default when ontology lacks the bound),W1080,35 – 100,,MATCH,code numbers are part of the wiki value
 GK0133,labs/gaslab/gaslab/rule_engine.py,65,CO,0.1 – 0.5,% vol,low-triangle EXHAUST_AIR_LEAK pre-gate (default when ontology lacks the bound),W1513,0.1 – 0.5,,MATCH,
 GK0134,labs/gaslab/gaslab/rule_engine.py,66,O2,> 2.0,% vol,low-triangle EXHAUST_AIR_LEAK pre-gate (default when ontology lacks the bound),W0435,> 2,,MATCH,
-GK0135,labs/gaslab/gaslab/rule_engine.py,86,triangle EXTERNAL_O2_SUSPECT band,16.0 – 18.0,% vol,EXHAUST_AIR_LEAK with fuel trim,W0282,16.0 – 18.0,,MATCH,
+GK0135,labs/gaslab/gaslab/rule_engine.py,86,triangle EXTERNAL_O2_SUSPECT band,16.0 – 18.0,% vol,EXHAUST_AIR_LEAK with fuel trim,W0282,17.5 – 18.0,,MATCH,"16.0 is the warning floor inside VALID (high O2, CO+CO2 < 15; T-AUD-555 C2); the trim split runs only above sum_valid_max 17.5, matching W0282 17.5-18.0 (T-AUD-576)"
 GK0136,labs/gaslab/gaslab/rule_engine.py,89,HC,≤ 100,ppm,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W1080,35 – 100,,MATCH,code numbers are part of the wiki value
 GK0137,labs/gaslab/gaslab/rule_engine.py,90,CO,0.1 – 0.5,% vol,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W1513,0.1 – 0.5,,MATCH,
 GK0138,labs/gaslab/gaslab/rule_engine.py,91,O2,> 2.0,% vol,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W0435,> 2,,MATCH,
@@ -185,5 +185,5 @@ GK0190,labs/gaslab/gaslab/rule_engine.py,442,CO band clear rich (lower edge),≥
 GK0191,labs/gaslab/gaslab/rule_engine.py,444,CO2 band total quench,< 5.0,% vol,"CRANKING bucket, LEAN_MISFIRE",W1311,≤ 5.0,,MATCH,
 GK0192,labs/gaslab/gaslab/validity_gates.py,28,triangle INVALID low,< 14.0,% vol,running-engine sample,W0283,< 14.0,,MATCH,
 GK0193,labs/gaslab/gaslab/validity_gates.py,30,triangle INVALID high,> 18.0,% vol,running-engine sample,W0284,> 18.0,,MATCH,
-GK0194,labs/gaslab/gaslab/validity_gates.py,32,triangle EXTERNAL_O2_SUSPECT band,16.0 – 18.0,% vol,running-engine sample,W0282,16.0 – 18.0,,MATCH,
+GK0194,labs/gaslab/gaslab/validity_gates.py,32,triangle EXTERNAL_O2_SUSPECT band,17.5 – 18.0,% vol,running-engine sample,W0282,17.5 – 18.0,,MATCH,
 GK0195,labs/gaslab/gaslab/validity_gates.py,49,dilution gate CO+CO2,> 6.0,% vol,undiluted sample,W0287,> 6,,MATCH,

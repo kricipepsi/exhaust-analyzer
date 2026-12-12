@@ -277,9 +277,9 @@ C0276,wiki/04_inter_gas_grammar_validity_gates.md,31,b7e15c655c,NON_DOMAIN,"sour
 C0277,wiki/04_inter_gas_grammar_validity_gates.md,34,e8c08de06b,NON_DOMAIN,# 4. Inter-Gas Grammar & Validity Gates
 C0278,wiki/04_inter_gas_grammar_validity_gates.md,36,c51d52fef5,NON_DOMAIN,"> **Chunk summary.** Chemistry-level validity gates first, then the reasoning rules and named overrides. Two v2 additions: how to tell a real pre-cat air leak from a sampling-apparatus leak, and how far tailpipe chemistry diverges from ECU perception per fault."
 C0279,wiki/04_inter_gas_grammar_validity_gates.md,42,c223b2e2c8,,### 4.1 The Exhaust Gas Triangle (Rule of 16 / Rule of 15) {#GATE_TRIANGLE}
-C0280,wiki/04_inter_gas_grammar_validity_gates.md,44,cb05a96cbe,,In a clean petrol burn the sum `[CO] + [CO₂] + [O₂] ≈ 14 – 16 %` is **invariant** regardless of mixture — the reaction shuffles oxygen between CO and CO₂; the total stays the same.
-C0281,wiki/04_inter_gas_grammar_validity_gates.md,48,a67d82917e,,| 14.0 – 16.0 | `VALID` | proceed |
-C0282,wiki/04_inter_gas_grammar_validity_gates.md,49,0fcbba2833,,| 16.0 – 18.0 | `EXTERNAL_O2_SUSPECT` | warn + run; downstream rules still evaluate |
+C0280,wiki/04_inter_gas_grammar_validity_gates.md,44,b31f803abc,,"In a clean petrol burn the sum `[CO] + [CO₂] + [O₂] ≈ 14 – 17.5 %` stays in a narrow band whatever the mixture (undiluted lean exhaust reaches about 17.2 %, Sun MGA) — the reaction shuffles oxygen between CO and CO₂; the total stays the same."
+C0281,wiki/04_inter_gas_grammar_validity_gates.md,48,a1141b1e21,,"| 14.0 – 17.5 | `VALID` | proceed; with a fuel trim reported, high O₂ with CO + CO₂ below 15 % reads `EXTERNAL_O2_SUSPECT` (warn: lean and light air dilution look the same) |"
+C0282,wiki/04_inter_gas_grammar_validity_gates.md,49,0e538fc8e9,,| 17.5 – 18.0 | `EXTERNAL_O2_SUSPECT` | warn + run; downstream rules still evaluate |
 C0283,wiki/04_inter_gas_grammar_validity_gates.md,50,525429b0d5,,| < 14.0 | `INVALID` | halt — `chemical_state = SAMPLE_INVALID` |
 C0284,wiki/04_inter_gas_grammar_validity_gates.md,51,453366a8ba,,| > 18.0 | `INVALID` | halt — likely ambient-air probe / sensor fault |
 C0285,wiki/04_inter_gas_grammar_validity_gates.md,53,1b57834b21,,"This is the **only** gate that can halt evaluation outright. The sum drifts outside [14,16] only via (a) ambient-air dilution (sum rises past 16) or (b) probe-insertion failure (sum collapses or spikes to ambient). **Do not relax `SUM_VALID_MIN = 14.0`** for ethanol blends or altitude (→ CONCEPT_FUEL_ALTITUDE) — re-validate with other data instead."
@@ -304,7 +304,7 @@ C0303,wiki/04_inter_gas_grammar_validity_gates.md,118,4a78fb8360,,HC > 1000 ppm 
 C0304,wiki/04_inter_gas_grammar_validity_gates.md,122,60e4f43470,,No combustion → no heat → no NOₓ despite the air looking lean. **Priority 85** (above all lean/rich rules at 80).
 C0305,wiki/04_inter_gas_grammar_validity_gates.md,124,b0f5d95e83,NON_DOMAIN,### 4.9 The collision rule (named override) {#RULE_COLLISION}
 C0306,wiki/04_inter_gas_grammar_validity_gates.md,127,86a3323f67,,CO > tier_max  AND  O₂ > 2.0 %
-C0307,wiki/04_inter_gas_grammar_validity_gates.md,128,5f5df49da9,,AND triangle 14 – 16 %  ⇒  RICH_MISFIRE
+C0307,wiki/04_inter_gas_grammar_validity_gates.md,128,40db9edd55,,  AND triangle 14 – 17.5 %  ⇒  RICH_MISFIRE
 C0308,wiki/04_inter_gas_grammar_validity_gates.md,129,53e56d445e,,"  AND CO + CO₂ < ~15 %    ⇒  EXHAUST_AIR_LEAK (air dilution: high O₂ with CO + CO₂ below about 15 %, Bridge TSN 17; a sum above 16 % is no leak flag)"
 C0309,wiki/04_inter_gas_grammar_validity_gates.md,132,ba60bf10e7,,**Priority 80.**
 C0310,wiki/04_inter_gas_grammar_validity_gates.md,134,3c2bfd5199,NON_DOMAIN,### 4.10 The cam-timing rule (named override) {#RULE_WVT}
@@ -331,7 +331,7 @@ C0330,wiki/04_inter_gas_grammar_validity_gates.md,172,a220f26a9a,,| **Upstream e
 C0331,wiki/04_inter_gas_grammar_validity_gates.md,173,5b910a673c,,"| **Wideband calibration-resistor damage** (late-2000s LSU 4.2/4.9) | **Δλ ≈ 0.12 – 0.18** | Corroded pins / damaged trim resistor break the current-to-λ curve; probe may report 1.30 while actual is 1.10, or 0.82 while actual is 0.95 — erratic over-correction. |"
 C0332,wiki/04_inter_gas_grammar_validity_gates.md,175,90572672b7,,**Reading:** a measured Δλ between chemistry and ECU is not noise — it sizes the fault. Δλ ≈ 0.05–0.10 with normal-looking gases points to a leak; Δλ > 0.15 with high CO points to sensor bias or chased misfire. Cross-check against the gas vector before naming the bias direction.
 C0333,wiki/04_inter_gas_grammar_validity_gates.md,177,af9993215e,NON_DOMAIN,### 4.13 Cross-channel sanity rails {#RULE_SANITY_RAILS}
-C0334,wiki/04_inter_gas_grammar_validity_gates.md,179,417693a0d6,,"- HC/CO/CO₂/O₂ must be physically consistent: triangle sum 14–16 % at idle. Outside that ⇒ sensor problem, air leak, or analyser drift."
+C0334,wiki/04_inter_gas_grammar_validity_gates.md,179,61b3070a68,,"- HC/CO/CO₂/O₂ must be physically consistent: triangle sum 14–17.5 % at idle. Outside that ⇒ sensor problem, air leak, or analyser drift."
 C0335,wiki/04_inter_gas_grammar_validity_gates.md,180,193f72897a,,- λ from analyser within ±0.08 of ECU's λ is normal; wider raises perception-contradiction (→ RULE_LAMBDA_MISMATCH).
 C0336,wiki/04_inter_gas_grammar_validity_gates.md,181,83d4399390,,"- Idle NOₓ > ~1000 ppm is suspicious — confirm load, EGR, cooling."
 C0337,wiki/04_inter_gas_grammar_validity_gates.md,182,eafed26c7a,,"- Trims (STFT/LTFT) outside ±25 % at idle indicate a real large mixture issue or sensor rail-out — OBDLab's job, surfaced to COMLab."
@@ -347,7 +347,7 @@ C0346,wiki/04_inter_gas_grammar_validity_gates.md,201,de25db2cb3,,**GATE_DILUTIO
 C0347,wiki/04_inter_gas_grammar_validity_gates.md,203,71118dba9b,,**GATE_CRANKING_SHAPE** SUBSUMED_BY **GATE_TRIANGLE** (sum ≈ 20.94 % → INVALID) at the running-engine buckets
 C0348,wiki/04_inter_gas_grammar_validity_gates.md,209,bcb35b2098,,**RULE_HC_O2_CO_TRUTH_TABLE** MAPS_TO **eight directional patterns** feeding fault-matching
 C0349,wiki/04_inter_gas_grammar_validity_gates.md,211,355c4cae22,,"**RULE_MASKING** OVERRIDES **all lean verdicts** at priority 85 (HC > 1000, O₂ > 3.0 %, NOₓ < 50 → IGNITION_MISFIRE)"
-C0350,wiki/04_inter_gas_grammar_validity_gates.md,213,686def270e,,**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — sum ≈ 15 % → RICH_MISFIRE; sum > 16 % → EXHAUST_AIR_LEAK
+C0350,wiki/04_inter_gas_grammar_validity_gates.md,213,18312c6f58,,**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — CO + CO₂ about 15 % → RICH_MISFIRE; high O₂ with CO + CO₂ below 15 % → EXHAUST_AIR_LEAK
 C0351,wiki/04_inter_gas_grammar_validity_gates.md,214,96d345a62b,,**RULE_COLLISION** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 80
 C0352,wiki/04_inter_gas_grammar_validity_gates.md,215,56fd39ab10,,"**RULE_WVT** MAPS_TO **CAM_TIMING_RETARDED_MAF** (lean/mixed branch, O₂ 2.0–4.5 %, λ 1.08–1.18), **CAM_TIMING_ADVANCED** (lean branch, O₂ 1.2–2.5 %, λ 1.03–1.08), **CAM_TIMING_RETARDED_MAP** (rich branch, CO 3.5–7.0 %, λ 0.75–0.88)"
 C0353,wiki/04_inter_gas_grammar_validity_gates.md,216,76db9e1fbc,,**RULE_WVT** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 82
@@ -382,9 +382,9 @@ C0381,wiki/05_fault_atlas_part_a.md,55,47c2e4e0f4,,- **discriminator:** masking 
 C0382,wiki/05_fault_atlas_part_a.md,59,261a655363,,- **gas_vector:** HC 200–600 ppm | CO **< 0.2 %** | CO₂ < 12 % | O₂ **> 4 %** | NOₓ variable | λ **> 1.15**
 C0383,wiki/05_fault_atlas_part_a.md,60,ed868eebbe,,- **discriminator:** if NOₓ also high (> 500 ppm) suspect EGR failure or oil burning (chamber hot enough to make NOₓ despite lean).
 C0384,wiki/05_fault_atlas_part_a.md,64,478e1b30e3,,- **gas_vector:** HC high | CO **> 1.0 %** | CO₂ low | O₂ **> 2.0 %** | NOₓ low | λ < 1.0
-C0385,wiki/05_fault_atlas_part_a.md,65,bbb74aaf06,,- **discriminator:** collision pattern (CO and O₂ both high). Triangle disambiguates: sum > 16 % ⇒ ingress (→ FAULT_EXHAUST_AIR_LEAK); sum ≈ 15.5 % ⇒ rich misfire.
+C0385,wiki/05_fault_atlas_part_a.md,65,53e960b28a,,- **discriminator:** collision pattern (CO and O₂ both high). Triangle disambiguates: high O₂ with CO + CO₂ below about 15 % ⇒ ingress (→ FAULT_EXHAUST_AIR_LEAK); sum ≈ 15.5 % ⇒ rich misfire.
 C0386,wiki/05_fault_atlas_part_a.md,69,a8ae30b0e4,,- **gas_vector:** HC normal | CO normal | CO₂ low | O₂ **> 2 %** | NOₓ low | λ falsely **> 1.05**
-C0387,wiki/05_fault_atlas_part_a.md,70,4456f11f49,,"- **discriminator:** triangle sum < 14 % or > 16 % is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; HC/CO unaffected (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION)."
+C0387,wiki/05_fault_atlas_part_a.md,70,b2012ddaa0,,"- **discriminator:** high O₂ with CO + CO₂ below about 15 % (Bridge TSN 17), or a triangle sum < 14 % or > 17.5 %, is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; HC/CO unaffected (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION)."
 C0388,wiki/05_fault_atlas_part_a.md,74,f8f5fd96c0,,- **gas_vector:** HC normal | CO normal | CO₂ normal–high | O₂ normal | NOₓ **> 1000 ppm** under load | λ ≈ 1.0
 C0389,wiki/05_fault_atlas_part_a.md,79,79bffb6913,,- **gas_vector:** HC 75–125 ppm | CO 0.5–0.9 % | CO₂ 13.5–14.5 % | O₂ 0.3–0.7 % | NOₓ normal | λ 0.995–1.005
 C0390,wiki/05_fault_atlas_part_a.md,84,9ed28d6ac1,,- **gas_vector:** HC > 200 ppm | CO > 1.0 % | CO₂ < 12 % | O₂ variable | NOₓ > 500 ppm | λ variable
@@ -662,7 +662,7 @@ C0661,wiki/08_diagnostic_tactics.md,40,22073421ae,,| 5-gas analyser confirmed (N
 C0662,wiki/08_diagnostic_tactics.md,43,9ae020fd34,,| Vehicle stabilised at idle ≥ 60 s | OBD trims need time to settle |
 C0663,wiki/08_diagnostic_tactics.md,45,7c4ab052d5,NON_DOMAIN,## 8.4 Lambda-mismatch test (sensor fraud) {#TEST_LAMBDA_MISMATCH}
 C0664,wiki/08_diagnostic_tactics.md,49,1a8f37dca7,NON_DOMAIN,"## 8.5 The ""weird gases"" decision tree {#TEST_WEIRD_GASES_TREE}"
-C0665,wiki/08_diagnostic_tactics.md,55,525b0d9a44,,| CO high + O₂ high | Triangle | Sum > 16 % → ingress; normal → rich misfire |
+C0665,wiki/08_diagnostic_tactics.md,55,0a7120c155,,| CO high + O₂ high | Triangle | CO + CO₂ < 15 % → ingress; normal → rich misfire |
 C0666,wiki/08_diagnostic_tactics.md,56,120ddc7680,,| HC > 2000 ppm | Cylinder contribution | Likely mechanical / oil |
 C0667,wiki/08_diagnostic_tactics.md,58,6e4281b5b7,,| Triangle sum > 18 % | Probe not in pipe / engine off | Refuse to diagnose |
 C0668,wiki/08_diagnostic_tactics.md,61,15e8bb6290,,## 8.9 The idle→2500 RPM family-separation matrix {#TEST_RPM_SEPARATION_MATRIX}
@@ -817,7 +817,7 @@ C0816,wiki/11_sources_appendices.md,88,0289abe732,,| `HEAD_GASKET_OIL_BREACH` | 
 C0817,wiki/11_sources_appendices.md,92,1da53f11d3,NON_DOMAIN,## 11.4 Glossary {#CONCEPT_GLOSSARY}
 C0818,wiki/11_sources_appendices.md,94,c292e8d179,,"- **AFR** — Air-fuel ratio, mass-based; stoichiometric petrol = 14.71 : 1."
 C0819,wiki/11_sources_appendices.md,98,9f70dc7f19,,"- **Dual-idle test** — Idle vs 2500 RPM 5-gas comparison; separates weak from dead catalyst and routes RPM-differential faults (→ TEST_DUAL_IDLE_CATALYST, → TEST_RPM_SEPARATION_MATRIX)."
-C0820,wiki/11_sources_appendices.md,99,d720852b92,,- **Exhaust Gas Triangle** — CO + CO₂ + O₂ ≈ 14–16 % in valid samples.
+C0820,wiki/11_sources_appendices.md,99,37ff9a0c7e,,- **Exhaust Gas Triangle** — CO + CO₂ + O₂ ≈ 14–17.5 % in valid samples.
 C0821,wiki/11_sources_appendices.md,101,6e3790f255,,"- **Healthy-catalyst masking / ""filter of truth""** — A lit, high-OSC catalyst can scrub a rich or HC-heavy feed so the downstream 5-gas sample looks clean; tailpipe gas cannot exonerate the engine alone (→ CONCEPT_HEALTHY_CAT_MASKING)."
 C0822,wiki/11_sources_appendices.md,102,c26ac2c622,,- **Light-off** — Catalyst surface reaching self-sustaining reaction temperature: about 250-300 °C (50 % HC conversion); about 400 °C is the optimum operating temperature (T-AUD-137 sources).
 C0823,wiki/11_sources_appendices.md,104,f62decd66b,,- **Modified Brettschneider** — HC carbon-mass-corrected form (factor 12 vs 6); noted for future calibration.
