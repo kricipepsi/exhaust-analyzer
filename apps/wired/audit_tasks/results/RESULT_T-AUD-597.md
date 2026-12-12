@@ -111,5 +111,9 @@ The tree was clean at the start. At the end, no parallel-row lines were present.
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline a0c2f40d..HEAD
-(see below, filled at the finish line)
+2c416fdb docs(T-AUD-597): progress note and RESULT for slice 4 rulings
+591ea391 audit(T-AUD-597): slice 4 library rulings (2 CONFIRMED, 9 PARTLY, 10 OPEN) and rebuilt facts
+$ git -C repo status --porcelain    (after commit 2)
+(empty)
 ```
+A third commit adds these lines and the finish time. Both commits above are on the task branch.
