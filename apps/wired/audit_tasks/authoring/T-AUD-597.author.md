@@ -41,3 +41,8 @@ skipped, plan-gated: no trigger fired at first dispatch.
 (none)
 
 - 2026-12-12: R3 fix_value corrected before dispatch (B44, from T-AUD-594): `facts.py` needs a fix_value on every PARTLY and CONTRADICTED row.
+
+### Review ruling (2026-12-12, Cowork) ###
+
+Verification re-run: `OK slice 4: 21 facts; CONFIRMED=2 OPEN=10 PARTLY=9`, `OK facts` (OPEN 119). All 11 quoted notes found
+at their library lines; W0092 re-derived (1000 ppm NO = 0.1 % NO = 0.05 % O2). Accepted, score 5.
