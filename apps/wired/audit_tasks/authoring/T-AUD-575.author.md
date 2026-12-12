@@ -45,3 +45,5 @@ skipped, plan-gated: Plan REQUIRED; the plan review reads the spec.
 
 ### Correction history ###
 (none)
+
+- 2026-12-12: plan approved with corrections C1-C7 (`corrections/T-AUD-575_plan_correction_1.md`; Codex PROCEED AFTER CORRECTIONS).
