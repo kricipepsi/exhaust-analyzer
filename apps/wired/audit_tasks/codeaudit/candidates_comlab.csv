@@ -465,7 +465,7 @@ K2061,labs/comlab/comlab/config/proposals/entries.yaml,430,fbaf4167c7,,"iso_sae_
 K2062,labs/comlab/comlab/config/proposals/entries.yaml,437,2b09360f84,,"description: ""Per-fault-family warm-engine exhaust-chemistry footprints (HC/CO/NOx and lambda or fuel-consumption shifts). Read by the COMLab Phase-2 chemistry pruning step (chemical_state vs gas_lab_state) as a ground-truth cross-check against the driver-reported symptom. Measured/estimated status is carried per row from the source; gaps left where the source has none."""
 K2063,labs/comlab/comlab/config/proposals/entries.yaml,438,788b4e7e92,,"baseline_reference: ""Certified warm-engine baseline (AnswerSymLab.md): ~0.15 g/km HC, 0.61 g/km CO, 0.26 g/km NOx, 11.01 L/100km. Shifts below are deviations from this baseline."""
 K2064,labs/comlab/comlab/config/proposals/entries.yaml,439,f7960345b3,,footprints_extended:   # AnswerSymLab.md — 10 component fault families
-K2065,labs/comlab/comlab/config/proposals/entries.yaml,441,28b19bee3d,,"hc: ""rises pre-TWC (misfire)"""
+K2065,labs/comlab/comlab/config/proposals/entries.yaml,441,67460800f9,,"hc: ""rises; > 1000 ppm pre-TWC (misfire)"""
 K2066,labs/comlab/comlab/config/proposals/entries.yaml,442,cebf8c405c,,"co: ""rises"""
 K2067,labs/comlab/comlab/config/proposals/entries.yaml,443,0ad38ae303,,"nox: ""falls"""
 K2068,labs/comlab/comlab/config/proposals/entries.yaml,444,f9ccb7da79,,"fuel_or_lambda: ""fuel consumption rises"""

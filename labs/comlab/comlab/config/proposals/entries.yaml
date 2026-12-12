@@ -438,7 +438,7 @@
   baseline_reference: "Certified warm-engine baseline (AnswerSymLab.md): ~0.15 g/km HC, 0.61 g/km CO, 0.26 g/km NOx, 11.01 L/100km. Shifts below are deviations from this baseline."
   footprints_extended:   # AnswerSymLab.md — 10 component fault families
     - fault_family: "Ignition coil / secondary-insulation breakdown"
-      hc: "rises pre-TWC (misfire)"
+      hc: "rises; > 1000 ppm pre-TWC (misfire)"
       co: "rises"
       nox: "falls"
       fuel_or_lambda: "fuel consumption rises"
