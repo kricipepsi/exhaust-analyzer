@@ -161,7 +161,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 - **FAULT_IGNITION_MISFIRE** — `IGNITION_MISFIRE`, DEFINITIVE (via RULE_MASKING). HC > 1000, O₂ > 3.0 %, NOₓ < 50. Consumer: `rule_engine._definitive_match` (priority 85).
 - **FAULT_LEAN_MISFIRE** — `LEAN_MISFIRE`, SPECIFIC. HC 200–600, CO < 0.2 %, O₂ > 4 %, λ > 1.15. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_RICH_MISFIRE** — `RICH_MISFIRE`, DEFINITIVE (via RULE_COLLISION). CO+O₂ both high, triangle ≈ 15 %. Consumer: `rule_engine._definitive_match` (priority 80).
-- **FAULT_EXHAUST_AIR_LEAK** — `EXHAUST_AIR_LEAK`, SPECIFIC. Triangle outside [14,18], O₂ high, HC/CO normal. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_EXHAUST_AIR_LEAK** — `EXHAUST_AIR_LEAK`, SPECIFIC. Triangle inside [14,18] (air raises O₂ as it lowers CO+CO₂), O₂ high, HC/CO normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_HIGH_COMBUSTION_TEMP** — `HIGH_COMBUSTION_TEMP`, SPECIFIC. NOₓ > 1000 under load, all other gases normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_CATALYST_NOT_LIGHTING_OFF** — `CATALYST_NOT_LIGHTING_OFF`, SPECIFIC. HC 75–125, CO 0.5–0.9, λ ≈ 1.0. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_CATALYST_OVERWHELMED** — `CATALYST_OVERWHELMED`, SPECIFIC. Multi-fault escalation to COMLab. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
