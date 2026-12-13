@@ -117,8 +117,8 @@ def main() -> int:
     ap.add_argument("--group", choices=sorted(GROUPS), required=True)
     ap.add_argument("--coverage", action="store_true", help="read-only: list unregistered domain lines (T-AUD-655)")
     a = ap.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8")
     if a.coverage:
+        sys.stdout.reconfigure(encoding="utf-8")  # source lines hold non-ASCII text
         return coverage(a.group)
     rows = extract_rows(a.group)
     out = HERE / f"candidates_{a.group}.csv"
