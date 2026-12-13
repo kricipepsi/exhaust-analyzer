@@ -42,4 +42,4 @@ T-AUD-633: calc plausibility report over 110+ wiki gas vectors; FLAG triage foll
 skipped, plan-gated (the plan review covers the contradictions).
 
 ### Correction history ###
-none.
+- 2026-12-13 plan correction 1 (`corrections/T-AUD-633_plan_correction_1.md`): Codex PROCEED AFTER CORRECTIONS; C1-C9; B49 (R6 coolant box, soft) closed by C4.
