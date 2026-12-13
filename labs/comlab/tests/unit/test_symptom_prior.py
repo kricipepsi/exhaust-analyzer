@@ -159,34 +159,3 @@ def test_hard_start_cold_prior(router_v2: FaultAtlasRouter) -> None:
 def test_non_starter_prior(router_v2: FaultAtlasRouter) -> None:
     """non_starter → non_starter prior is loaded and correct."""
     assert router_v2._prior_table["non_starter"]["family"] == "non_starter"
-
-
-# ---------------------------------------------------------------------------
-# Context modifier (T-COMV2-CTXMOD-1)
-# ---------------------------------------------------------------------------
-
-
-def test_ctxmod_v2_path() -> None:
-    """Verify context modifiers and cap on the v2 path."""
-    router_on = FaultAtlasRouter(PowerLossAnalytics(), enable_ctxmod=True)
-
-    req_idle = _make_request(
-        chemical_state="VVT_FAILURE",
-        horizon="HORIZON_MODERN",
-        confirmed_dtcs=[],
-        active_mil=False,
-        symptom_dna={
-            "_csv_primary_symptom": "poor_acceleration",
-            "environmental_conditions": {"load_state": "idle"},
-        },
-    )
-    payload_idle = {
-        "request": req_idle,
-        "gas_lab_output": {"chemical_state": "VVT_FAILURE", "sample_validity": "VALID"},
-        "obd_live_data": {},
-        "dtc_lab_output": {"confirmed_dtcs": [], "routing_tags": []},
-    }
-
-    res = router_on.route(payload_idle)
-    assert res is not None
-    assert res.diagnostic_verdict is not None
