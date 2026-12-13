@@ -145,7 +145,7 @@ adv_clear_counters_unsupported = False
 
 # Load Mode $06 dictionary for live component lookup
 MODE06_DICT = {}
-DICT_PATH = Path(__file__).parent.parent / "dtclab" / "dtclab" / "config" / "mode_06_hex_dictionary.json"
+DICT_PATH = Path(__file__).resolve().parents[2] / "labs" / "dtclab" / "dtclab" / "config" / "mode_06_hex_dictionary.json"
 if DICT_PATH.exists():
     try:
         with open(DICT_PATH, "r", encoding="utf-8") as f:
