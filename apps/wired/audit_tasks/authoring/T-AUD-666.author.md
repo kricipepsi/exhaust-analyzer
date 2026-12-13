@@ -28,7 +28,7 @@ Writes only `audit/recheck_20261213/findings_D2.csv`, `probes_D2/`, its note and
 T-AUD-666: findings recheck slice D2 (27); one verdict + evidence per finding; checker OK.
 
 ### Cold read ###
-skipped, plan-gated: no trigger fired at first dispatch.
+arm reader: patched before first launch (Opus headless, parallel git status); one DELTA read of T-AUD-661 covers the shared template (recheck/scratch/coldread_T-AUD-661.md).
 
 ### Correction history ###
-(none)
+- 2026-12-13 before first launch: Hydrogen lane out of quota (RESOURCE_EXHAUSTED, resets in about 74 h; high tried too), so the row runs on Opus headless (operator 2026-12-09 "use opus, agy is out"); Verification step 2 allows the parallel slices' files; no implementer commit.

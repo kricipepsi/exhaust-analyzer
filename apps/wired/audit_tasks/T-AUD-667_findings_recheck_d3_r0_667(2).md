@@ -30,7 +30,8 @@ Read-only on the app: you write one csv, your probes and your note. App clone `C
 - **Expected wall-clock: 40 min.** Stop rule: at 60 min, give every finding not yet checked the verdict it has on the
   evidence you hold, with `note` `TIME: not re-run`, run Verification, write `## Time` and the RESULT, then stop.
 - **Plan: NONE.**
-- **Overnight:** no. Runs on the Hydrogen lane, one slice after another (T-AUD-661..668 write disjoint files).
+- **Overnight:** no. Runs on Opus headless in `C:/4DApp/repo`, beside the other slices T-AUD-661..668 (disjoint
+  files; the Hydrogen lane is out of quota). Do not commit: Cowork commits each slice at review.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md` (shell and Python rules only).
 
 ### Goal ###
@@ -110,4 +111,7 @@ git status --porcelain
 ```
 Expected:
 - Step 1: `OK slice D3_R0: 27 findings;` and the verdict counts.
-- Step 2: only this row's files (Files to touch).
+- Step 2: this row's files (Files to touch), plus the files of the parallel slices T-AUD-661..668:
+  `audit/recheck_20261213/findings_*.csv`, `audit/recheck_20261213/probes_*/`,
+  `apps/wired/audit_tasks/progress_notes/T-AUD-66?.md` and `apps/wired/audit_tasks/results/RESULT_T-AUD-66?.md`.
+  Name them in the RESULT and leave them alone.
