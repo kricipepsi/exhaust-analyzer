@@ -563,7 +563,7 @@ W0571,C0460,wiki/06a_fault_atlas_oil_mechanical.md,55,GDI in-scope model years,2
 W0572,C0461,wiki/06a_fault_atlas_oil_mechanical.md,59,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W0573,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,HC,300–500,ppm,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0574,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,CO,0.8–1.2,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
-W0575,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,CO2,12.5–13.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
+W0575,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,CO2,14.0–15.0,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0576,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,O2,< 0.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0577,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,lambda,0.99–1.01,-,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0578,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,fuel trims,± 8,%,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
@@ -1589,7 +1589,7 @@ W1602,C1435,gaslab/data/gas_lab_ontology.yaml,380,RPM-differential test high spe
 W1603,C1436,gaslab/data/gas_lab_ontology.yaml,381,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W1604,C1437,gaslab/data/gas_lab_ontology.yaml,383,HC,75 – 500,ppm,"WORN_VALVE_SEALS, idle (300–500 and the milder 75–250)",DIAGNOSTIC_THRESHOLD,,"spans the wiki idle band W0573 (300–500) and the milder W0586 (75–250): one fault at two severities, GK0091 (T-AUD-635)"
 W1605,C1438,gaslab/data/gas_lab_ontology.yaml,384,CO,0.0 – 0.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives CO 0.8–1.2 % at idle for this fault (W0574)
-W1606,C1439,gaslab/data/gas_lab_ontology.yaml,385,CO2,11.0 – 14.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 12.5–13.5 % at idle for this fault (W0575)
+W1606,C1439,gaslab/data/gas_lab_ontology.yaml,385,CO2,11.0 – 15.0,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,contains the wiki idle band 14.0–15.0 % (W0575); the lower edge 11.0 is the tool's band for diluted-but-valid samples (T-AUD-637)
 W1607,C1440,gaslab/data/gas_lab_ontology.yaml,386,O2,0.0 – 0.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,W0576,
 W1608,C1441,gaslab/data/gas_lab_ontology.yaml,387,NOx,0 – 100,ppm,"WORN_VALVE_SEALS, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1609,C1442,gaslab/data/gas_lab_ontology.yaml,388,lambda,0.97 – 1.03,-,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives λ 0.95–0.97 at idle for this fault (W0577)
