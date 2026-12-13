@@ -28,16 +28,23 @@ REGISTER = LABAUDIT / "register.py"
 def _load_register():
     spec = importlib.util.spec_from_file_location("t_aud_654_register", REGISTER)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    old, sys.dont_write_bytecode = sys.dont_write_bytecode, True  # no __pycache__ in the clone
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = old
     return mod
 
 
 SETS = sorted(_load_register().PREFIX)
+# The 14 sets at T-AUD-654; a new set joins the sweep through PREFIX, a lost one fails here.
+BASELINE = {(lab, kind) for lab in ("comlab", "dtclab", "obdlab", "dnalab", "symptomlab", "vinlab") for kind in ("wiki", "docs")}
+BASELINE |= {("gaslab", "docs"), ("repo", "docs")}
 
 
 def _run(script: Path, *args: str) -> subprocess.CompletedProcess:
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"}
-    return subprocess.run([sys.executable, "-I", str(script), *args], capture_output=True, text=True,
+    return subprocess.run([sys.executable, "-I", "-B", str(script), *args], capture_output=True, text=True,
                           encoding="utf-8", env=env, timeout=300)
 
 
@@ -47,7 +54,7 @@ def _last(proc: subprocess.CompletedProcess) -> str:
 
 
 def test_sweep_covers_every_register_set():
-    assert len(SETS) == 14, SETS
+    assert BASELINE <= set(SETS), sorted(BASELINE - set(SETS))
 
 
 @pytest.mark.parametrize(("lab", "kind"), SETS, ids=[f"{lab}-{kind}" for lab, kind in SETS])
@@ -76,8 +83,8 @@ def test_facts_check_no_open_or_contradicted():
     proc = _run(WIKIAUDIT / "facts/facts.py", "check")
     last = _last(proc)
     assert proc.returncode == 0 and last.startswith("OK facts"), proc.stdout[-2000:] + proc.stderr[-2000:]
-    status = dict(re.findall(r"\b([A-Z_]+) (\d+)", last.split("status", 1)[1]))
-    assert status and "OPEN" not in status and "CONTRADICTED" not in status, last
+    status = {k: int(v) for k, v in re.findall(r"\b([A-Z_]+) (\d+)", last.split("status", 1)[1])}
+    assert status and status.get("OPEN", 0) == 0 and status.get("CONTRADICTED", 0) == 0, last
 
 
 def test_coverage_goes_red_on_an_unregistered_wiki_line(tmp_path: Path):
