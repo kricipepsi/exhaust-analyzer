@@ -115,7 +115,7 @@ def _initialise_provider_once() -> bool:
             logger.warning(
                 "OTEL_TRACES_EXPORTER is set but the opentelemetry SDK is not "
                 "installed (%s). Install with: "
-                'pip install -e ".[tracing]" --break-system-packages. '
+                "pip install -r requirements.txt (repo root; pins opentelemetry). "
                 "Falling back to no-op tracing for this process.",
                 exc,
             )
