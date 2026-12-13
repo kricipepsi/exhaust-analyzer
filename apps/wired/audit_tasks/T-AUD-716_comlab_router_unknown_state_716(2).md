@@ -42,7 +42,7 @@ COMLab's symptom router gives a reason when `engine_state` is missing or not a k
 | P0 | `def route_symptom(symptom_dna: Mapping[str, Any]) -> LabRoutingDirective:` | `labs/comlab/comlab/core/symptom_router.py` | First action |
 
 ### Rulings that bind ###
-- **R1 Reason.** For an `engine_state` that is not one of the router's known values (absent included), `route_symptom` returns the same flags as today and adds one reason `unknown engine_state '<value>'` (absent: `'<missing>'`) to the directive's reasons, and logs it at WARNING. Known values are unchanged.
+- **R1 Reason (Correction 01, Cowork 2026-12-14; replaces the free-form string, hand-back B53).** `reasons` is the closed StrEnum `LabRoutingDirectiveReason` (vocabulary.py, and `LabRoutingDirectiveOut.reasons` in response.py), so a free-form string cannot validate. Add one member `UNKNOWN_ENGINE_STATE = "UNKNOWN_ENGINE_STATE"` to `LabRoutingDirectiveReason` with an `# lld:`/consumer comment (consumer: symptom_router.route_symptom). For an `engine_state` that is not one of the router's known values (absent included), `route_symptom` returns the same flags as today plus that one reason, and logs at WARNING `unknown engine_state '<value>'` (absent: `'<missing>'`): the raw value goes to the log, not into the directive. Known values are unchanged. `response.py` and `lab_pipeline_aggregator.py` need no change (they take the enum). The existing tests in `test_symptom_router.py` that pin `reasons == ()` for a missing/unknown engine_state are updated in place to the new reason.
 - **R2 Tests.** Every NEW test must fail on the base for the finding's reason; record the failing
   assertion line in the note. A test that already pins the old behaviour is updated in place (keep every other
   assertion) and listed in the RESULT.
@@ -80,6 +80,8 @@ Expected: `checked`, and no `MISSING` line.
 
 ### Files to touch ###
 - `repo/labs/comlab/comlab/core/symptom_router.py` (MODIFY)
+- `repo/labs/comlab/comlab/schemas/vocabulary.py` (MODIFY: R1, one enum member)
+- `repo/labs/comlab/tests/unit/test_symptom_router.py` (MODIFY: R1, pinning tests updated in place)
 - `repo/labs/comlab/tests/unit/test_t_aud_716_unknown_state.py` (CREATE)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-716.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-716.md` (CREATE)

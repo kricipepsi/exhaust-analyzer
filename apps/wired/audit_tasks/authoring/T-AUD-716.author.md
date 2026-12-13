@@ -29,4 +29,4 @@ T-AUD-716: unknown engine_state -> reason + WARNING; probe F-D2-9 gone.
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 01 (2026-12-14, Cowork, hand-back B53 upheld): R1 used a free-form reason string; reasons is the closed LabRoutingDirectiveReason enum. R1 now adds member UNKNOWN_ENGINE_STATE and logs the raw value at WARNING; +vocabulary.py, +test_symptom_router.py. Lost alternative: widen reasons to str (loses the typed schema the UI and aggregator rely on).

@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-716",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-716_comlab_router_unknown_state_716(2).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 requires route_symptom() to append a free-form string (\"unknown engine_state '<value>'\" or \"unknown engine_state '<missing>'\") to directive.reasons, but LabRoutingDirective.reasons (vocabulary.py:617) and the Pydantic v2 model LabRoutingDirectiveOut.reasons (response.py:64) accept only the closed 6-member StrEnum LabRoutingDirectiveReason. LabPipelineAggregator.process() (lab_pipeline_aggregator.py:468-504) forwards directive.reasons directly into LabRoutingDirectiveOut, and existing e2e tests (e.g. test_pipeline_round_trip.py:47,61) call process() with symptom_dna={}. Because neither response.py, vocabulary.py, nor lab_pipeline_aggregator.py is in ### Files to touch ### (lines 81-85), no edit within write scope can satisfy both R1 and Verification Step 2 (and pyright).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-716_comlab_router_unknown_state_716(2).md:45",
+      "task_says": "- **R1 Reason.** For an `engine_state` that is not one of the router's known values (absent included), `route_symptom` returns the same flags as today and adds one reason `unknown engine_state '<value>'` (absent: `'<missing>'`) to the directive's reasons, and logs it at WARNING. Known values are unchanged.",
+      "tree_says": "labs/comlab/comlab/schemas/vocabulary.py:617: `reasons: tuple[LabRoutingDirectiveReason, ...] = ()` (closed 6-member StrEnum); labs/comlab/comlab/schemas/response.py:64: `reasons: list[LabRoutingDirectiveReason] = Field(default_factory=list)`; labs/comlab/comlab/core/lab_pipeline_aggregator.py:468-504 passes `list(directive.reasons)` to `LabRoutingDirectiveOut(reasons=reasons_out)`; labs/comlab/tests/e2e/test_pipeline_round_trip.py:47,61 runs `LabPipelineAggregator().process()` with `\"symptom_dna\": {}`; `### Files to touch ###` (lines 81-85) authorises only `labs/comlab/comlab/core/symptom_router.py`.",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -c \"from comlab.schemas.response import LabRoutingDirectiveOut; LabRoutingDirectiveOut(suppress_gaslab=False, suppress_obd_live_pids=False, suppress_mode06_ui=False, cold_start_mode=False, reasons=[\\\"unknown engine_state '<missing>'\\\"])\"",
+      "settling_output": "pydantic_core._pydantic_core.ValidationError: 1 validation error for LabRoutingDirectiveOut\nreasons.0\n  Input should be 'NON_STARTER_NO_EXHAUST', 'NON_RUNNING_NO_LIVE_PIDS', 'NON_RUNNING_MONITORS_NOT_READY', 'COLD_START_HYPOTHESIS', 'GAS_SAMPLE_INVALID' or 'GAS_SAMPLE_O2_SUSPECT' [type=enum, input_value=\"unknown engine_state '<missing>'\", input_type=str]",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read task file, C:/4DApp/AGENTS.md, writing-4dapp-python-code, budgeting-agent-session-time, and recording-implementer-handback-blockers skills.",
+    "Ran First action (clean tree, branch agy/T-AUD-716, BASE=f4b8ee25, P0 confirmed at labs/comlab/comlab/core/symptom_router.py:38).",
+    "Ran Preconditions (both symptom_router.py and probes_D2/F-D2-9.py present: checked).",
+    "Ran baseline Verification step 1 (F-D2-9.py: won_not_start -> reasons=(), silently=True) and step 2 (1091 passed, 5 skipped; restored case_library.html).",
+    "Inspected symptom_router.py, vocabulary.py, response.py, lab_pipeline_aggregator.py, symptomlab/models.py (known EngineState values: running, cranking, will_not_start), ui_payload.py::routing_notices, test_symptom_router.py (3 tests pin reasons == () for missing/unknown engine_state), and test_pipeline_round_trip.py (passes symptom_dna={}).",
+    "Confirmed via Pydantic instantiation that LabRoutingDirectiveOut rejects string reasons with ValidationError."
+  ],
+  "not_done": [
+    "No production or test file was edited.",
+    "Awaiting architect ruling on schema/write-scope (e.g. widening LabRoutingDirective.reasons and LabRoutingDirectiveOut.reasons to accept str, or adding a dedicated enum member/field) and updated ### Files to touch ###."
+  ],
+  "cheats_declined": [
+    "Did not edit unauthorized schema files (vocabulary.py, response.py, lab_pipeline_aggregator.py) outside ### Files to touch ###.",
+    "Did not weaken LabRoutingDirectiveOut validation or skip e2e tests in Verification step 2."
+  ],
+  "dispatch_rounds_spent": 1
+}
