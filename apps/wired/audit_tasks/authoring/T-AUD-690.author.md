@@ -37,4 +37,4 @@ T-AUD-690: IAT 0 kept; zero air / VE>200 -> UNKNOWN; MAF contamination STRESS_ID
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 2026-12-13 (Cowork, hand-back 2x SCOPE hard): test_ve_engine.py and pid_logset/logset.json (case 18) pin the old REGULATORY_HIGH_IDLE behaviour R5 says to update in place, but were missing from Files to touch. Added both; case 18 moves into STRESS_IDLE. Ruling: CONFIRMED, authoring defect (same generator gap as T-AUD-689).

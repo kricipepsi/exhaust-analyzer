@@ -713,7 +713,7 @@
   },
   {
     "case_id": "pid_case_18_maf_contamination",
-    "description": "2.0L I4 NA \u2014 MAF contamination at regulatory high idle (VE < 65% + positive total trim > 15%)",
+    "description": "2.0L I4 NA \u2014 MAF contamination at stress idle (VE < 65% + positive total trim > 15%)",
     "fault_family": "sensor_fault",
     "vehicle": "Ford/Escort/1998/Zetec-2.0L",
     "dna_view": {
@@ -727,7 +727,7 @@
       "confidence": "HIGH"
     },
     "raw_pids": {
-      "engine_rpm": 2700,
+      "engine_rpm": 4000,
       "coolant_temp_c": 92.0,
       "calculated_engine_load_pct": 25.0,
       "mass_airflow_gps": 10.0,
@@ -747,10 +747,10 @@
       "ve_validity": "FAULT_MAF_CONTAMINATION",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
-      "rpm_state_bucket": "REGULATORY_HIGH_IDLE"
+      "rpm_state_bucket": "STRESS_IDLE"
     },
     "sources": [
-      "OBDLab_KG_Wiki.md \u00a76.4 FAULT_MAF_CONTAMINATION definition (VE < 65% at stress/high idle, TFT > 15%)"
+      "OBDLab_KG_Wiki.md \u00a76.4 / \u00a710.3 FAULT_MAF_CONTAMINATION definition (VE < 65% at STRESS_IDLE, TFT > 15%)"
     ]
   },
   {

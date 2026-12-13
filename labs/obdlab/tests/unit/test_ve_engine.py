@@ -326,7 +326,7 @@ def test_maf_contamination_negative_wrong_bucket(engine):
 
 
 def test_maf_contamination_regulatory_high_idle(engine):
-    """FAULT_MAF_CONTAMINATION also triggers at REGULATORY_HIGH_IDLE."""
+    """FAULT_MAF_CONTAMINATION does NOT trigger at REGULATORY_HIGH_IDLE (wiki §10.3: STRESS_IDLE only)."""
     dna = _dna_view()
     dna.engine_displacement_liters = 3.0
     pids = _dual_pids(maf=5.0, map_kpa=50, rpm=2500, iat=30,
@@ -335,7 +335,7 @@ def test_maf_contamination_regulatory_high_idle(engine):
     _, _, _, validity = engine.compute_ve(
         pids, RpmStateBucket.REGULATORY_HIGH_IDLE, dna,
     )
-    assert validity == VEValidity.FAULT_MAF_CONTAMINATION
+    assert validity != VEValidity.FAULT_MAF_CONTAMINATION
 
 
 # ==================================================================
