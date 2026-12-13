@@ -81,3 +81,12 @@ CK0010,T-AUD-611,delta_engine.py constant deleted (rule contradicted by sources;
 CK0012,T-AUD-611,delta_engine.py constant deleted (rule contradicted by sources; T-AUD-606 ruled CONTRADICTED); RULINGS row removed, verdict kept as history in git
 NW0185,T-AUD-620,"wiki 93:33 WMI ""100% reliable"" removed after T-AUD-618 ruled it CONTRADICTED (answer 14 014-Q01: documented WMI exceptions, no rate); verdict kept as history"
 TW0512,T-AUD-621,"dtclab wiki 10:91 MAP stress idle ""rising toward 80 kPa"" removed: no-load stress idle keeps MAP near idle, and a restricted exhaust raises MAP (answer 18 018-Q11 TRADE direction, T-AUD-618 dispute); verdict kept as history"
+NW0072,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0073,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0118,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0119,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0141,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0142,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0143,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0146,T-AUD-622,"G-OBD lines deleted from dnalab wiki 90/91: no paper by that name exists (answer 18 018-Q03, only a consumer app); verdict kept as history"
+NW0123,T-AUD-622,"~89% fused accuracy (G-OBD) removed from dnalab wiki 91:49; no paper by that name exists (answer 18 018-Q03); verdict kept as history"

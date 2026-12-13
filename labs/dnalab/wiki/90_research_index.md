@@ -68,7 +68,6 @@ allowed under the v2-rework rule: the finding and the COMLab consumer that reads
 |---|---|---|---|---|
 | Deep-SBM diagnostic model (Cognitran Ltd data) | peer-reviewed | 2020 | hand-crafted RMI rule-bases peak ≈ 50% accuracy; Deep-SBM maps 2,093 inputs → ~3,000 fault classes | free |
 | KG-LLM diagnostic framework (German OEM) | peer-reviewed | 2024 | dialogue-based framework reaches 77.3% accuracy (+46.1% over baseline LLM) | free |
-| G-OBD diagnostic assistant | peer-reviewed | 2024 | 89.3% accuracy vs certified-mechanic verdicts across 450 DTC instances | free |
 | Symestic / MES diagnostics | industry | 2026 | NTF/RTOK rates 30–70% of returns; €50–€500 per false claim | free |
 | Text-mining diagnostic study | peer-reviewed | 2015 | customer symptom logs ill-structured; "engine" has >20 spellings | free |
 | SAE J1930 / J2012 (ISO 15031-6) | standard | — | mandated terminology; >11,000 DTC definitions; P/C/B/U structure | standard |
@@ -109,7 +108,7 @@ scoped.
 **94 reference-data (CoC)** ROUTES_TO **VINLab CoC / rated_rpm fields** (PROPOSAL)
 **94 aftermarket mods** ROUTES_TO **COMLab identity-trust cap** (PROPOSAL)
 **ALL research findings** ROUTES_TO **COMLab proposals registry** (labs/comlab/comlab/config/proposals/) — PROPOSAL, not live
-**Deep-SBM / KG-LLM / G-OBD sources** SUPPORT **symptom-channel trust cap evidence** (PROPOSAL — validation constraint)
+**Deep-SBM / KG-LLM sources** SUPPORT **symptom-channel trust cap evidence** (PROPOSAL — validation constraint)
 **Identifix / ALLDATA datasets** ARE **commercial/proprietary** (PROPOSAL — validation constraint, not a shippable literal)
 **No open complaint→fix dataset** IS_A **genuine gap** (QUESTION, not a finding)
 

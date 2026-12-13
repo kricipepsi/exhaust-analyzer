@@ -39,7 +39,6 @@ COMLab's job, not DNALab's:
 |---|---|---|---|
 | Traditional OEM RMI (symptom→fault rules) | manual symptom mapping | **≤ 50%** | Deep-SBM eval, 2020 |
 | KG-LLM framework | cleaned diagnostic dialogue | **77.3%** (+46.1% vs baseline LLM) | KG-LLM / German OEM, 2024 |
-| G-OBD assistant | OBD-II codes + live PIDs + history | **89.3%** vs certified mechanics (450 DTCs) | G-OBD, 2024 |
 | Deep-SBM | 2,093 structured features → ~3,000 fault classes | "significant improvement over RMI" | Deep-SBM, 2020 |
 
 ```
@@ -47,8 +46,8 @@ routes-to: COMLab fusion design — evidence that the symptom channel must be CO
            OBD/gas signals to be trustworthy; it does not license a standalone symptom verdict.
 ```
 
-**Read for COMLab:** the gap between ~50% (symptom alone) and ~89% (symptom + OBD/live data)
-quantifies *how much* the symptom prior should be discounted before fusion.
+**Read for COMLab:** symptoms alone peak near ~50% (RMI baseline); no verified source gives the accuracy of
+symptom + OBD/live data fusion, so the symptom prior is discounted before fusion by a design choice.
 
 ## Finding 2 — the false / misleading report rate is large (NTF)
 
@@ -104,8 +103,6 @@ proposals registry (COMLab-B/F), never here.
 **symptom→fault expert RMI accuracy** PEAKS_AT **~50%** (PROPOSAL — COMLab-F symptom-prior weighting; COMLab-F not live)
 **NTF/RTOK false-report rate** IS **30–70% of warranty returns** (PROPOSAL — COMLab-B report-trust cap; COMLab-B not live)
 **unassisted symptom prediction** IS_A **prior, never an override** (PROPOSAL — architecture constraint for COMLab fusion)
-**symptom + OBD/gas fusion accuracy** REACHES **~89%** (G-OBD baseline) (PROPOSAL — COMLab fusion design evidence)
-**symptom-alone vs fused gap** IS **~50% → ~89%** (PROPOSAL — quantifies how much to discount symptom prior)
 **linguistic degradation of complaints** DRIVES **SymptomLab CLOSED tier vocabulary** (PROPOSAL — catalog design evidence)
 **customer text→fix dataset** IS **commercial/proprietary only** (PROPOSAL — validation constraint, not shippable)
 **report-trust cap** MUST_BE **conservative** (PROPOSAL — both mapping noise AND NTF noise push same way)
@@ -117,5 +114,4 @@ proposals registry (COMLab-B/F), never here.
 - `COMLab-F symptom-prior weighting` — prior strength bands; STATUS: PROPOSAL
 - `~50% symptom→fault accuracy` — Deep-SBM / Cognitran (2020); consumer: COMLab-F
 - `30–70% NTF rate` — Symestic / MES (2026); consumer: COMLab-B
-- `~89% fused accuracy` — G-OBD (2024); consumer: COMLab fusion design
 - `SymptomLab CLOSED tier catalog` — noise-reduction step; consumer: COMLab-A (PROPOSAL)

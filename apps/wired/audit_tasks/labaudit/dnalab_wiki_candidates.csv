@@ -114,33 +114,32 @@ C0112,wiki/90_research_index.md,58,b74527ad0f,,94 aftermarket mods     ─▶ CO
 C0113,wiki/90_research_index.md,62,c7a25fff50,NON_DOMAIN,allowed under the v2-rework rule: the finding and the COMLab consumer that reads it ship
 C0114,wiki/90_research_index.md,69,e1c3578a5c,,"| Deep-SBM diagnostic model (Cognitran Ltd data) | peer-reviewed | 2020 | hand-crafted RMI rule-bases peak ≈ 50% accuracy; Deep-SBM maps 2,093 inputs → ~3,000 fault classes | free |"
 C0115,wiki/90_research_index.md,70,cc194e3d52,,| KG-LLM diagnostic framework (German OEM) | peer-reviewed | 2024 | dialogue-based framework reaches 77.3% accuracy (+46.1% over baseline LLM) | free |
-C0116,wiki/90_research_index.md,71,db82306844,,| G-OBD diagnostic assistant | peer-reviewed | 2024 | 89.3% accuracy vs certified-mechanic verdicts across 450 DTC instances | free |
-C0117,wiki/90_research_index.md,72,a2e82d478f,,| Symestic / MES diagnostics | industry | 2026 | NTF/RTOK rates 30–70% of returns; €50–€500 per false claim | free |
-C0118,wiki/90_research_index.md,73,89e0a22e3c,,"| Text-mining diagnostic study | peer-reviewed | 2015 | customer symptom logs ill-structured; ""engine"" has >20 spellings | free |"
-C0119,wiki/90_research_index.md,74,748daf62ef,,"| SAE J1930 / J2012 (ISO 15031-6) | standard | — | mandated terminology; >11,000 DTC definitions; P/C/B/U structure | standard |"
-C0120,wiki/90_research_index.md,75,9049a8f3b1,,| ISO 3779 / 4030 + NHTSA 49 CFR 565 | standard | — | 17-char VIN layout; modulo-11 check digit (NA) | standard |
-C0121,wiki/90_research_index.md,76,0206d0619f,,| Grokipedia Porsche VIN | industry | 2024 | RoW Porsche used `ZZZ` placeholders in VDS positions 4–6 | free |
-C0122,wiki/90_research_index.md,77,5e6ae0a6bc,,| EPA certification archives | dataset | 2026 | public CoC / test-result archives span MY 1979–2013 | free |
-C0123,wiki/90_research_index.md,78,c6ecf09bc1,,| EPA tampering surveys | government | 1984/1986/1989 | gasoline tampering 19–22% overall; catalyst removal 3–11%; O2 ~1% | free |
-C0124,wiki/90_research_index.md,79,7f07caccc9,,"| Dataintelo tuning-market analysis | industry | 2025 | vendor estimates disagree: global ECU remap market about USD 1–3B (Dataintelo engine remapping 2025: USD 0.97B, petrol 48.2 %, Europe 38.5 %) | paid |"
-C0125,wiki/90_research_index.md,80,43f8e512d7,,| SciencePG ECU-tuning study | peer-reviewed | 2026 | remap power gains up to 25% (turbo) / 15% (NA) | free |
-C0126,wiki/90_research_index.md,81,f406dd551d,,| TRUE / ICCT remote-sensing report | peer-reviewed | 2020 | oldest 11–14% of fleet emit ~50% of NO mass; cold-temp deterioration | free |
-C0127,wiki/90_research_index.md,82,375c0e3de1,,| Identifix / ALLDATA | industry | 2024 | leading commercial symptom→repair history datasets (paid) | paid |
-C0128,wiki/90_research_index.md,88,3258d7d632,,- No nationwide government survey isolating **tampering/remap rates for 1990–2010 petrol
-C0129,wiki/90_research_index.md,89,72d9dd5e5f,,passenger cars within the current (2020–2026) fleet** — modern surveys focus on diesel
-C0130,wiki/90_research_index.md,102,a8f0bd037e,,**91 predictiveness + NTF** ROUTES_TO **COMLab-B report-trust cap** (PROPOSAL — COMLab-B not live)
-C0131,wiki/90_research_index.md,103,c44801efe0,,**91 predictiveness + NTF** ROUTES_TO **COMLab-F symptom-prior weighting** (PROPOSAL — COMLab-F not live)
-C0132,wiki/90_research_index.md,104,82b588e968,,"**92 symptom vocabulary** ROUTES_TO **COMLab-A (tier_1,tier_2) routing** (PROPOSAL — COMLab-A not live)"
-C0133,wiki/90_research_index.md,105,422b086f9f,,**92 symptom vocabulary** ROUTES_TO **SymptomLab catalog mapping** (PROPOSAL)
-C0134,wiki/90_research_index.md,106,2ab3016e98,,**92 context modifiers** ROUTES_TO **COMLab-B context modifiers** (PROPOSAL)
-C0135,wiki/90_research_index.md,107,b90581c3b5,,**93 VIN-decode resolution** ROUTES_TO **VINLab decode-confidence field** (PROPOSAL — deferred full/basic tier)
-C0136,wiki/90_research_index.md,108,6b915b1fc7,,**93 VIN-decode resolution** ROUTES_TO **COMLab identity-channel trust** (PROPOSAL)
-C0137,wiki/90_research_index.md,109,1d083c34bd,,**94 reference-data (CoC)** ROUTES_TO **VINLab CoC / rated_rpm fields** (PROPOSAL)
-C0138,wiki/90_research_index.md,110,65d437a5a7,,**94 aftermarket mods** ROUTES_TO **COMLab identity-trust cap** (PROPOSAL)
-C0139,wiki/90_research_index.md,118,2a3c604b23,,"- `COMLab-A` — (tier_1,tier_2) symptom routing; STATUS: PROPOSAL (not live)"
-C0140,wiki/90_research_index.md,122,1a4df4106a,,- `Deep-SBM / Cognitran (2020)` — source for ~50% symptom→fault accuracy ceiling
-C0141,wiki/90_research_index.md,123,55c2d8e9b4,,- `TRUE / ICCT remote-sensing (2020)` — source for fleet-wide emissions deterioration data
-C0142,wiki/90_research_index.md,124,8e5c668526,,- `EPA certification archives` — source for CoC/test-result data MY 1979–2013
+C0117,wiki/90_research_index.md,71,a2e82d478f,,| Symestic / MES diagnostics | industry | 2026 | NTF/RTOK rates 30–70% of returns; €50–€500 per false claim | free |
+C0118,wiki/90_research_index.md,72,89e0a22e3c,,"| Text-mining diagnostic study | peer-reviewed | 2015 | customer symptom logs ill-structured; ""engine"" has >20 spellings | free |"
+C0119,wiki/90_research_index.md,73,748daf62ef,,"| SAE J1930 / J2012 (ISO 15031-6) | standard | — | mandated terminology; >11,000 DTC definitions; P/C/B/U structure | standard |"
+C0120,wiki/90_research_index.md,74,9049a8f3b1,,| ISO 3779 / 4030 + NHTSA 49 CFR 565 | standard | — | 17-char VIN layout; modulo-11 check digit (NA) | standard |
+C0121,wiki/90_research_index.md,75,0206d0619f,,| Grokipedia Porsche VIN | industry | 2024 | RoW Porsche used `ZZZ` placeholders in VDS positions 4–6 | free |
+C0122,wiki/90_research_index.md,76,5e6ae0a6bc,,| EPA certification archives | dataset | 2026 | public CoC / test-result archives span MY 1979–2013 | free |
+C0123,wiki/90_research_index.md,77,c6ecf09bc1,,| EPA tampering surveys | government | 1984/1986/1989 | gasoline tampering 19–22% overall; catalyst removal 3–11%; O2 ~1% | free |
+C0124,wiki/90_research_index.md,78,7f07caccc9,,"| Dataintelo tuning-market analysis | industry | 2025 | vendor estimates disagree: global ECU remap market about USD 1–3B (Dataintelo engine remapping 2025: USD 0.97B, petrol 48.2 %, Europe 38.5 %) | paid |"
+C0125,wiki/90_research_index.md,79,43f8e512d7,,| SciencePG ECU-tuning study | peer-reviewed | 2026 | remap power gains up to 25% (turbo) / 15% (NA) | free |
+C0126,wiki/90_research_index.md,80,f406dd551d,,| TRUE / ICCT remote-sensing report | peer-reviewed | 2020 | oldest 11–14% of fleet emit ~50% of NO mass; cold-temp deterioration | free |
+C0127,wiki/90_research_index.md,81,375c0e3de1,,| Identifix / ALLDATA | industry | 2024 | leading commercial symptom→repair history datasets (paid) | paid |
+C0128,wiki/90_research_index.md,87,3258d7d632,,- No nationwide government survey isolating **tampering/remap rates for 1990–2010 petrol
+C0129,wiki/90_research_index.md,88,72d9dd5e5f,,passenger cars within the current (2020–2026) fleet** — modern surveys focus on diesel
+C0130,wiki/90_research_index.md,101,a8f0bd037e,,**91 predictiveness + NTF** ROUTES_TO **COMLab-B report-trust cap** (PROPOSAL — COMLab-B not live)
+C0131,wiki/90_research_index.md,102,c44801efe0,,**91 predictiveness + NTF** ROUTES_TO **COMLab-F symptom-prior weighting** (PROPOSAL — COMLab-F not live)
+C0132,wiki/90_research_index.md,103,82b588e968,,"**92 symptom vocabulary** ROUTES_TO **COMLab-A (tier_1,tier_2) routing** (PROPOSAL — COMLab-A not live)"
+C0133,wiki/90_research_index.md,104,422b086f9f,,**92 symptom vocabulary** ROUTES_TO **SymptomLab catalog mapping** (PROPOSAL)
+C0134,wiki/90_research_index.md,105,2ab3016e98,,**92 context modifiers** ROUTES_TO **COMLab-B context modifiers** (PROPOSAL)
+C0135,wiki/90_research_index.md,106,b90581c3b5,,**93 VIN-decode resolution** ROUTES_TO **VINLab decode-confidence field** (PROPOSAL — deferred full/basic tier)
+C0136,wiki/90_research_index.md,107,6b915b1fc7,,**93 VIN-decode resolution** ROUTES_TO **COMLab identity-channel trust** (PROPOSAL)
+C0137,wiki/90_research_index.md,108,1d083c34bd,,**94 reference-data (CoC)** ROUTES_TO **VINLab CoC / rated_rpm fields** (PROPOSAL)
+C0138,wiki/90_research_index.md,109,65d437a5a7,,**94 aftermarket mods** ROUTES_TO **COMLab identity-trust cap** (PROPOSAL)
+C0139,wiki/90_research_index.md,117,2a3c604b23,,"- `COMLab-A` — (tier_1,tier_2) symptom routing; STATUS: PROPOSAL (not live)"
+C0140,wiki/90_research_index.md,121,1a4df4106a,,- `Deep-SBM / Cognitran (2020)` — source for ~50% symptom→fault accuracy ceiling
+C0141,wiki/90_research_index.md,122,55c2d8e9b4,,- `TRUE / ICCT remote-sensing (2020)` — source for fleet-wide emissions deterioration data
+C0142,wiki/90_research_index.md,123,8e5c668526,,- `EPA certification archives` — source for CoC/test-result data MY 1979–2013
 C0143,wiki/91_operator_symptom_predictiveness.md,2,f7db1477a6,NON_DOMAIN,chunk_id: DNAWIKI-91
 C0144,wiki/91_operator_symptom_predictiveness.md,8,62366e55a3,NON_DOMAIN,date: 2026-06-12
 C0145,wiki/91_operator_symptom_predictiveness.md,11,791098f918,NON_DOMAIN,"raw_inputs: ""../answersDNA.md §1, §2, §8"""
@@ -153,30 +152,26 @@ C0151,wiki/91_operator_symptom_predictiveness.md,27,75554d5c25,,"routes-to: COML
 C0152,wiki/91_operator_symptom_predictiveness.md,31,951f0dff49,,— tops out around **50%** accuracy. This is the honest ceiling for *unassisted* symptom
 C0153,wiki/91_operator_symptom_predictiveness.md,40,0038640b3c,,"| Traditional OEM RMI (symptom→fault rules) | manual symptom mapping | **≤ 50%** | Deep-SBM eval, 2020 |"
 C0154,wiki/91_operator_symptom_predictiveness.md,41,a907fe6b49,,"| KG-LLM framework | cleaned diagnostic dialogue | **77.3%** (+46.1% vs baseline LLM) | KG-LLM / German OEM, 2024 |"
-C0155,wiki/91_operator_symptom_predictiveness.md,42,ec98a849a8,,"| G-OBD assistant | OBD-II codes + live PIDs + history | **89.3%** vs certified mechanics (450 DTCs) | G-OBD, 2024 |"
-C0156,wiki/91_operator_symptom_predictiveness.md,43,d0811c7b75,,"| Deep-SBM | 2,093 structured features → ~3,000 fault classes | ""significant improvement over RMI"" | Deep-SBM, 2020 |"
-C0157,wiki/91_operator_symptom_predictiveness.md,50,76e82a1031,,**Read for COMLab:** the gap between ~50% (symptom alone) and ~89% (symptom + OBD/live data)
-C0158,wiki/91_operator_symptom_predictiveness.md,53,f1d8973d40,,## Finding 2 — the false / misleading report rate is large (NTF)
-C0159,wiki/91_operator_symptom_predictiveness.md,56,cc1979a2de,,"# source: Symestic / MES diagnostics (industry, 2026)"
-C0160,wiki/91_operator_symptom_predictiveness.md,57,ac50a46d56,,# finding: No-Trouble-Found / RTOK / CND rates run 30–70% of warranty returns;
-C0161,wiki/91_operator_symptom_predictiveness.md,58,9b3d521793,,#          €50–€500 cost per false claim
-C0162,wiki/91_operator_symptom_predictiveness.md,62,f21c546a32,,In **up to 70%** of triage cases the customer's self-reported symptom **cannot be
-C0163,wiki/91_operator_symptom_predictiveness.md,69,cb4df6c2e9,,"# source: text-mining diagnostic study (peer-reviewed, 2015)"
-C0164,wiki/91_operator_symptom_predictiveness.md,70,b434af810b,,"# finding: customer descriptions are ill-structured; the word ""engine"" had >20 spellings;"
-C0165,wiki/91_operator_symptom_predictiveness.md,72,bf9f1fcee9,,"routes-to: COMLab-A (tier_1,tier_2) routing   (why SymptomLab's CLOSED tier vocabulary exists)"
-C0166,wiki/91_operator_symptom_predictiveness.md,73,c3d45a7a8e,,routes-to: SymptomLab catalog mapping         (standardised pairs replace free text — see page 92)
-C0167,wiki/91_operator_symptom_predictiveness.md,79,a5a9f9e244,,## Finding 3 — labeled symptom→fault data is real but gated (Q10)
-C0168,wiki/91_operator_symptom_predictiveness.md,82,117d962c3a,,"# source: software-market reviews + diagnostic evaluations (industry/peer-reviewed, 2024)"
-C0169,wiki/91_operator_symptom_predictiveness.md,84,a0d2d6d3db,,"#          Identifix, ALLDATA, Cognitran (2,093 inputs / 3,000 faults), German-OEM dialogue set"
-C0170,wiki/91_operator_symptom_predictiveness.md,94,f1eac0f517,,The channel is cheap and independent but **noisy on two axes at once** — ~50% best-case
-C0171,wiki/91_operator_symptom_predictiveness.md,95,ff2cb1cff5,,mapping accuracy *and* 30–70% unverifiable reports. Both push the same way: COMLab should set
-C0172,wiki/91_operator_symptom_predictiveness.md,104,b9e23b0506,,**symptom→fault expert RMI accuracy** PEAKS_AT **~50%** (PROPOSAL — COMLab-F symptom-prior weighting; COMLab-F not live)
-C0173,wiki/91_operator_symptom_predictiveness.md,105,4c75c6768e,,**NTF/RTOK false-report rate** IS **30–70% of warranty returns** (PROPOSAL — COMLab-B report-trust cap; COMLab-B not live)
-C0174,wiki/91_operator_symptom_predictiveness.md,107,fc4c567cd7,,**symptom + OBD/gas fusion accuracy** REACHES **~89%** (G-OBD baseline) (PROPOSAL — COMLab fusion design evidence)
-C0175,wiki/91_operator_symptom_predictiveness.md,108,6aceb1baa4,,**symptom-alone vs fused gap** IS **~50% → ~89%** (PROPOSAL — quantifies how much to discount symptom prior)
-C0176,wiki/91_operator_symptom_predictiveness.md,118,0606e712d4,,- `~50% symptom→fault accuracy` — Deep-SBM / Cognitran (2020); consumer: COMLab-F
-C0177,wiki/91_operator_symptom_predictiveness.md,119,df1e92f3bc,,- `30–70% NTF rate` — Symestic / MES (2026); consumer: COMLab-B
-C0178,wiki/91_operator_symptom_predictiveness.md,120,eca5a7a394,,- `~89% fused accuracy` — G-OBD (2024); consumer: COMLab fusion design
+C0156,wiki/91_operator_symptom_predictiveness.md,42,d0811c7b75,,"| Deep-SBM | 2,093 structured features → ~3,000 fault classes | ""significant improvement over RMI"" | Deep-SBM, 2020 |"
+C0157,wiki/91_operator_symptom_predictiveness.md,49,4bae10e776,,**Read for COMLab:** symptoms alone peak near ~50% (RMI baseline); no verified source gives the accuracy of
+C0158,wiki/91_operator_symptom_predictiveness.md,52,f1d8973d40,,## Finding 2 — the false / misleading report rate is large (NTF)
+C0159,wiki/91_operator_symptom_predictiveness.md,55,cc1979a2de,,"# source: Symestic / MES diagnostics (industry, 2026)"
+C0160,wiki/91_operator_symptom_predictiveness.md,56,ac50a46d56,,# finding: No-Trouble-Found / RTOK / CND rates run 30–70% of warranty returns;
+C0161,wiki/91_operator_symptom_predictiveness.md,57,9b3d521793,,#          €50–€500 cost per false claim
+C0162,wiki/91_operator_symptom_predictiveness.md,61,f21c546a32,,In **up to 70%** of triage cases the customer's self-reported symptom **cannot be
+C0163,wiki/91_operator_symptom_predictiveness.md,68,cb4df6c2e9,,"# source: text-mining diagnostic study (peer-reviewed, 2015)"
+C0164,wiki/91_operator_symptom_predictiveness.md,69,b434af810b,,"# finding: customer descriptions are ill-structured; the word ""engine"" had >20 spellings;"
+C0165,wiki/91_operator_symptom_predictiveness.md,71,bf9f1fcee9,,"routes-to: COMLab-A (tier_1,tier_2) routing   (why SymptomLab's CLOSED tier vocabulary exists)"
+C0166,wiki/91_operator_symptom_predictiveness.md,72,c3d45a7a8e,,routes-to: SymptomLab catalog mapping         (standardised pairs replace free text — see page 92)
+C0167,wiki/91_operator_symptom_predictiveness.md,78,a5a9f9e244,,## Finding 3 — labeled symptom→fault data is real but gated (Q10)
+C0168,wiki/91_operator_symptom_predictiveness.md,81,117d962c3a,,"# source: software-market reviews + diagnostic evaluations (industry/peer-reviewed, 2024)"
+C0169,wiki/91_operator_symptom_predictiveness.md,83,a0d2d6d3db,,"#          Identifix, ALLDATA, Cognitran (2,093 inputs / 3,000 faults), German-OEM dialogue set"
+C0170,wiki/91_operator_symptom_predictiveness.md,93,f1eac0f517,,The channel is cheap and independent but **noisy on two axes at once** — ~50% best-case
+C0171,wiki/91_operator_symptom_predictiveness.md,94,ff2cb1cff5,,mapping accuracy *and* 30–70% unverifiable reports. Both push the same way: COMLab should set
+C0172,wiki/91_operator_symptom_predictiveness.md,103,b9e23b0506,,**symptom→fault expert RMI accuracy** PEAKS_AT **~50%** (PROPOSAL — COMLab-F symptom-prior weighting; COMLab-F not live)
+C0173,wiki/91_operator_symptom_predictiveness.md,104,4c75c6768e,,**NTF/RTOK false-report rate** IS **30–70% of warranty returns** (PROPOSAL — COMLab-B report-trust cap; COMLab-B not live)
+C0176,wiki/91_operator_symptom_predictiveness.md,115,0606e712d4,,- `~50% symptom→fault accuracy` — Deep-SBM / Cognitran (2020); consumer: COMLab-F
+C0177,wiki/91_operator_symptom_predictiveness.md,116,df1e92f3bc,,- `30–70% NTF rate` — Symestic / MES (2026); consumer: COMLab-B
 C0179,wiki/92_symptom_vocabulary_and_context.md,2,68c2f45c55,NON_DOMAIN,chunk_id: DNAWIKI-92
 C0180,wiki/92_symptom_vocabulary_and_context.md,8,62366e55a3,NON_DOMAIN,date: 2026-06-12
 C0181,wiki/92_symptom_vocabulary_and_context.md,10,64214f3587,,"consumer: ""COMLab-A (tier_1,tier_2) routing ; COMLab-B context modifiers ; SymptomLab catalog"""
