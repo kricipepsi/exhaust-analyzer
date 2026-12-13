@@ -4,12 +4,14 @@ Writes candidates.csv beside this file: one row per line that holds a digit. A l
 non-domain tokens (section numbers, file prefixes, dates, versions, finding / task / ADR ids, anchors, list markers)
 gets auto=NON_DOMAIN and needs no claims.csv row. Every other candidate needs at least one claims.csv row.
 Run from anywhere: python -I extract_candidates.py
+Coverage (T-AUD-648, writes nothing): python -I extract_candidates.py coverage
 """
 from __future__ import annotations
 
 import csv
 import hashlib
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -36,8 +38,9 @@ NON_DOMAIN = [
 NON_DOMAIN_RE = re.compile("|".join(NON_DOMAIN))
 
 
-def main() -> None:
-    rows = []
+def rows() -> list[dict]:
+    """Pure core: every digit-bearing line of FILES as a candidate row (ids in file order)."""
+    out = []
     for rel in FILES:
         text = (LAB / rel).read_text(encoding="utf-8").splitlines()
         for n, line in enumerate(text, 1):
@@ -46,15 +49,34 @@ def main() -> None:
             stripped = NON_DOMAIN_RE.sub(" ", line)
             auto = "" if re.search(r"\d", stripped) else "NON_DOMAIN"
             sha = hashlib.sha1(line.encode("utf-8")).hexdigest()[:10]
-            rows.append({"cand_id": f"C{len(rows) + 1:04d}", "file": rel, "line": n, "sha": sha, "auto": auto,
-                         "text": line.strip()})
+            out.append({"cand_id": f"C{len(out) + 1:04d}", "file": rel, "line": n, "sha": sha, "auto": auto,
+                        "text": line.strip()})
+    return out
+
+
+def coverage() -> int:
+    """T-AUD-648: list domain lines a fresh extract finds that candidates.csv lacks (file, line, sha). Exit 1 on a gap."""
+    sys.stdout.reconfigure(encoding="utf-8")
+    with (HERE / "candidates.csv").open(encoding="utf-8", newline="") as fh:
+        have = {(r["file"], r["line"], r["sha"]) for r in csv.DictReader(fh)}
+    miss = [r for r in rows() if not r["auto"] and (r["file"], str(r["line"]), r["sha"]) not in have]
+    for r in miss:
+        print(f"MISSING {r['file']}:{r['line']} {r['text'][:80]}")
+    print(f"COVERAGE {'GAP' if miss else 'OK'} missing {len(miss)}")
+    return 1 if miss else 0
+
+
+def main() -> None:
+    if sys.argv[1:] == ["coverage"]:
+        sys.exit(coverage())
+    found = rows()
     out = HERE / "candidates.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["cand_id", "file", "line", "sha", "auto", "text"], lineterminator="\n")
         w.writeheader()
-        w.writerows(rows)
-    auto = sum(1 for r in rows if r["auto"])
-    print(f"candidates {len(rows)} auto_non_domain {auto} to_classify {len(rows) - auto}")
+        w.writerows(found)
+    auto = sum(1 for r in found if r["auto"])
+    print(f"candidates {len(found)} auto_non_domain {auto} to_classify {len(found) - auto}")
 
 
 if __name__ == "__main__":
