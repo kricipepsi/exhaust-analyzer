@@ -252,8 +252,8 @@ class ChemicalSignature(StrEnum):
     """
 
     NORMAL_OPERATION = "NORMAL_OPERATION"  # all gases within healthy stoichiometric window
-    RICH_MIXTURE = "RICH_MIXTURE"  # lambda < 0.98 — excess fuel
-    LEAN_MIXTURE = "LEAN_MIXTURE"  # lambda > 1.02 — excess air
+    RICH_MIXTURE = "RICH_MIXTURE"  # excess fuel; OBD triage rich branch lambda < 0.98 (gaslab state band < 0.97, T-AUD-660)
+    LEAN_MIXTURE = "LEAN_MIXTURE"  # excess air; OBD triage lean branch lambda > 1.02 (gaslab state band > 1.05, T-AUD-660)
     IGNITION_MISFIRE = "IGNITION_MISFIRE"  # unburned fuel + O2 spike — spark/coil failure
     LEAN_MISFIRE = "LEAN_MISFIRE"  # misfire with lean chemistry signature
     RICH_MISFIRE = "RICH_MISFIRE"  # misfire with rich chemistry signature

@@ -930,7 +930,7 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
 
 
 def _rich_side(obs: _Observation) -> bool:
-    """T-AUD-588: gaslab lambda_chem below 0.98 (the RICH_MIXTURE edge) contradicts a lean override boost."""
+    """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean override boost."""
     lambda_chem = obs.obd_pids.get("lambda_chem")
     return lambda_chem is not None and lambda_chem < 0.98
 

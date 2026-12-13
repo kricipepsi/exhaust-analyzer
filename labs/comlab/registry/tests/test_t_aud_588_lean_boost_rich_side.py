@@ -1,4 +1,4 @@
-"""T-AUD-588: a rich-side gaslab lambda_chem (below the 0.98 RICH_MIXTURE edge) blocks the lean override boost.
+"""T-AUD-588: a rich-side gaslab lambda_chem (below 0.98, rich of the healthy window 0.98-1.02) blocks the lean override boost.
 
 CASE-020, EXT-211 and EXT-212 read CO 1.8-2.0 % and lambda_chem near 0.93, yet a C4 PERSIST_LEAN signal pack boosted
 LC-002 to 1.0 over MF-001. Ruling: the C5 lean block and the C4 PERSIST_LEAN branch boost LC/VL rules only when
@@ -23,7 +23,7 @@ _C4 = {
 }
 # C5 VACUUM_LEAK_TRIM_PATTERN signal pack.
 _C5 = {"stft_idle_pct": 4.8, "ltft_idle_pct": 13.8, "stft_2500_pct": 1.0, "ltft_2500_pct": 1.0, "longft1": 12.0}
-# CASE-020 measured lambda_chem 0.932; the RICH_MIXTURE edge is lambda < 0.98 (comlab/schemas/vocabulary.py).
+# CASE-020 measured lambda_chem 0.932; the rich-side edge is lambda < 0.98 (OBD triage rich branch; T-AUD-660).
 _RICH = {"lambda_chem": 0.93}
 _EDGE = {"lambda_chem": 0.98}
 
