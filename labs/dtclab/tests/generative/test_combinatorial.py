@@ -313,17 +313,17 @@ def test_coolant_system_malfunction_cross_field() -> None:
 
 
 def test_cylinder_fluid_misfire_cross_field() -> None:
-    """P0302 in CL → CYLINDER_FLUID_MISFIRE.
+    """P0302 in CL without coolant evidence → MISFIRE_HISTORY only (T-AUD-694).
 
-    gt_source: CoolantLeakSig.md §4; DTC_VOCABULARY.md §4
+    gt_source: DTC_VOCABULARY.md §4 (F-C3-13)
     """
     ff = make_freeze_frame_raw(fuel_system_status="CL")
     result, error = run_sanitize(["P0302"], freeze_frame=ff)
     assert error is None
     tags = [t.value for t in result.routing_tags]
-    # P0302 routes MISFIRE_HISTORY AND CYLINDER_FLUID_MISFIRE
+    # P0302 without coolant evidence routes MISFIRE_HISTORY only (no CYLINDER_FLUID_MISFIRE)
     assert DTCRoutingTag.MISFIRE_HISTORY.value in tags
-    assert DTCRoutingTag.CYLINDER_FLUID_MISFIRE.value in tags
+    assert DTCRoutingTag.CYLINDER_FLUID_MISFIRE.value not in tags
 
 
 # =============================================================================

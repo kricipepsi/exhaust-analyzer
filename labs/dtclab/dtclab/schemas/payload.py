@@ -73,7 +73,7 @@ class DTCLabPayload(BaseModel):
     def _validate_dtc_list(cls, v: list[str]) -> list[str]:
         """Validate DTC list."""
         for code in v:
-            if not _COMPILED_DTC_REGEX.match(code):
+            if not _COMPILED_DTC_REGEX.fullmatch(code):
                 raise ValueError(
                     f"DTC {code!r} does not match {DTC_REGEX} "
                     f"(ERR-CONTRACT-001)"
