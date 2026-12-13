@@ -38,7 +38,7 @@ DRIFT_CASES: list[tuple[type[StrEnum], str, int]] = [
     (V.AirMeteringStrategy, OBD, 3),
     (V.O2SensorType, OBD, 2),
     (V.EngineStateBucket, OBD, 5),  # T-AUD-197 — OFF_TEST_POINT
-    (V.FaultFamily, OBD, 12),  # lld: §3.1 — 9 original + catalyst/exhaust/ignition + mechanical/cam/non_starter
+    (V.FaultFamily, OBD, 16),  # lld: §3.1/§3.3 — 12 original + invalid_input/vacuum_leak/overheating/charging_system (T-AUD-715)
     (V.ChemicalSignature, OBD, 35),
     (V.O2FailureMode, OBD, 4),
     (V.HistoricalFaultContext, OBD, 4),
@@ -76,6 +76,10 @@ _WIKI_PENDING: set[str] = {
     "mechanical_wear",         # T-P6-5b-2 — KG family added, wiki pending
     "cam_timing",              # T-P6-5b-2 — KG family added, wiki pending
     "non_starter",             # T-P6-5b-2 — KG family added, wiki pending
+    "invalid_input",           # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
+    "vacuum_leak",             # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
+    "overheating",             # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
+    "charging_system",         # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
     "NONE",                    # T-FX-9 — DownstreamTrimRole sourced from O2_MODEL_STRATEGY.md
     "CATALYST_MONITOR_ONLY",   # T-FX-9
     "SECONDARY_FUEL_TRIM",     # T-FX-9

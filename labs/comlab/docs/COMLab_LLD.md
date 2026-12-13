@@ -419,7 +419,9 @@ SeverityLit        = Literal["CRITICAL_IMMEDIATE_STOP",
 FaultFamilyLit     = Literal["lean_condition", "rich_mixture", "misfire",
                              "sensor_fault", "ecu_fault", "no_fault",
                              "catalyst_failure", "exhaust_leak", "ignition_fault",
-                             "mechanical_wear", "cam_timing", "non_starter"]
+                             "mechanical_wear", "cam_timing", "non_starter",
+                             "invalid_input", "vacuum_leak", "overheating",
+                             "charging_system"]
 
 
 class LabRoutingDirectiveOut(BaseModel):
