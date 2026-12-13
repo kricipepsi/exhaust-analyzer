@@ -94,6 +94,6 @@ run in any order. **PATHS-1 has no corpus dependency** and can run any time befo
 
 ## 5. Follow-ups for the owner (not authored as pack tasks)
 
-- Add a GASLab-vault-pack row to the bootstrap table in `4DLab/CLAUDE.md` pointing here.
+- Add a GASLab-vault-pack row to the bootstrap table in `4DLab_CLAUDE.md` pointing here.
 - The pipeline guide's OBD-hardcoded wiki/graph paths (§2, §6, §9) are addressed mechanically by
   **T-GAS-PATHS-1**; consider a one-line edit there marking those paths as `<lab>`-parametric.

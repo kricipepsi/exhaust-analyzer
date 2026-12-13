@@ -116,4 +116,4 @@ dependents (VAULT / CODEPREP respectively).
   them (5 DNA-gated entries include 2 GPF). This is a behavioural/scope decision, not a doc or comment
   fix — it needs its own task spec with the COMLab consumer impact named. Recorded in `PRD_DTCLab.md §8`
   and `HLD_DTCLab.md §10`; **not** in this pack's diff.
-- A DTCLab-vault-pack row has been added to the bootstrap table in `4DLab/CLAUDE.md` pointing here.
+- A DTCLab-vault-pack row has been added to the bootstrap table in `4DLab_CLAUDE.md` pointing here.

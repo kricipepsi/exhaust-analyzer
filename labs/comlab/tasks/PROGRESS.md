@@ -46,7 +46,7 @@ named inputs, not runnable.
 
 ## Test-suite harness pack (`T-COMTST-*`) — authored 2026-06-20
 
-**Python: 3.14 ONLY** — run every `python`/`pytest` via the repo sandbox interpreter `.sandbox-py/bin/python3.14` (3.14.5). Do **not** use system `python3` (3.10 → `StrEnum` ImportError) or any 3.11/3.12/3.13; no mixing. If a stale `__pycache__/*.pyc` shadows an edit, purge `__pycache__` before re-running.
+**Python: 3.14 ONLY** — run every `python`/`pytest` via `python3.14` from the project venv (see `4DLab_CLAUDE.md`). Do **not** use system `python3` (3.10 → `StrEnum` ImportError) or any 3.11/3.12/3.13; no mixing. If a stale `__pycache__/*.pyc` shadows an edit, purge `__pycache__` before re-running.
 
 The COMLab lab-local test harness the emitter labs already have (`descriptor.py` + `<lab>_cases.csv` + `test_cases.py` + generative + `regression/`). **Closes the reserved `T-TST-10` "comlab harness" placeholder** referenced in the skipped generative stubs. COMLab-specific shape: **no master-row projection script** — COMLab consumes the four labs' *verdicts* (`ingestion.py`), so the fixture is assembled upstream payloads; full-chain master-row eval lives in `apps/wired/harness/` (`T-TH-12`) and is not duplicated. **Accuracy/scoring is out of this pack** — it is gated on Phase-0 **F1** (registry consolidation) + **GATE_DATA** per `wiki/12_corpus_eval_discipline.md`.
 
@@ -75,7 +75,7 @@ Those were the **known-red `registry`-package import failures** snapshotted on
 2026-06-20 (registry package broken at the time) — **not** failures in COMLab delta
 code. They were fixed downstream by `T-REG-REVIVE-1` (registry 470 passed) and
 `T-COMV2-DELTA-2` (COMLab 387 + registry 471 passed), both `done` 2026-06-21.
-**Re-verified 2026-06-21** (`../../.sandbox-py/bin/python3.14` 3.14.5):
+**Re-verified 2026-06-21** (`python3.14` from the project venv):
 `pytest -q` → **417 passed, 10 skipped, 0 failed**; `pytest registry/tests/ -q` →
 **471 passed**. The DELTA rows are correctly `done`; a reconciliation footer was
 appended to each of the five DELTA progress notes. **`T-COMTST-4` is unblocked.**

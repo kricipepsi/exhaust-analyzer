@@ -60,7 +60,7 @@ Issues discovered mid-task. Logged here, not fixed in the session that found the
 
 | ID | Item | Why deferred |
 |---|---|---|
-| T-VLIVE-UI-* | Frame the `apps/ui` design corpus (2 notes) | **Schema resolved** (`node_type: design` now legal; `.base` views filter on `node_type` *presence*, so no base edit needed — ui would show in `consumers.base`, and `modules.base` already matches `apps/ui` via `hasProperty("module")`... but its `inFolder("labs")` clause excludes it). **Real blocker (signal/noise):** ui's named consumers are a *pending* UI (`T-WV2-UI-*`) and point at the **deleted** `apps/wiredV2/` — they don't resolve to a live read, so framing fails the anti-orphan gate. **Prereqs:** (1) the wired UI exists; (2) repoint `vault-map.ui.yaml` consumers `wiredV2`→`wired`. Until then ui stays a plain (unframed) design corpus. |
+| T-VLIVE-UI-* | Frame the `apps/ui` design corpus (2 notes) | **Schema resolved** (`node_type: design` now legal; `.base` views filter on `node_type` *presence*, so no base edit needed — ui would show in `consumers.base`, and `modules.base` already matches `apps/ui` via `hasProperty("module")`... but its `inFolder("labs")` clause excludes it). **Real blocker (signal/noise):** ui's named consumers are a *pending* UI (`T-WV2-UI-*`) and point at `apps/wired/` — they don't resolve to a live read, so framing fails the anti-orphan gate. **Prereqs:** (1) the wired UI exists; (2) repoint `vault-map.ui.yaml` consumers `wiredV2`→`wired`. Until then ui stays a plain (unframed) design corpus. |
 
 ---
 

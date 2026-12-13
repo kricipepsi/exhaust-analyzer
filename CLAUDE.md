@@ -40,16 +40,15 @@ Findings enter work only through `audit/FINDINGS.md` after a re-check on the liv
 - Rebuild/re-extract a frozen graph (`graphify`). Frozen graphs are query-only. (graphify != LLM: code/tests/docs tiers build OFFLINE & FREE via `graphify update` (no key); only the wiki tier needs a backend. Building an index is not an LLM run. Canon: `GRAPH_AUDIT_2026-06-28.md`.)
 - Let a coder redefine architecture, or store secrets in files.
 
-## Environment (Linux Mint host — supersedes the old Windows "Environment Rules")
-- **Case-sensitive filesystem.** The shared rules file is **`AGENTS.md`** (exact case); `agents.md`
-  will not load. Workspace root is **`/agent_workspace`** (the former `C:\Workspace`).
-- Cowork and the omp coders run **natively on this host and share one venv** — there is no separate
-  sandbox interpreter to isolate. Build/venv recipe + git ritual + canon live in-mount at
-  **`4DLab_CLAUDE.md`** (the Linux-adapted parent profile). The shared `.venv-wired` is **already built**
-  on the host's `python3.14` — see `4DLab_CLAUDE.md` → "Python environment".
-- Machine-specific absolute paths live in **`CLAUDE.local.md`** (git-ignored), not in this file.
-- In-repo `../v2-restructure/` and parent `4DLab/graphify-out/` references are expected to **dangle**
-  on the mount (child-only); fetch from the on-hand `4DLab` copy only if a task needs them.
+## Environment
+- **Python 3.14 venv (from the repo root).** Create a Python 3.14 virtual environment and install all
+  editable lab and app packages from the repo root with `pip install -r requirements.txt`.
+- **Running tests.** Run pytest with `PYTHONDONTWRITEBYTECODE=1` and `-p no:cacheprovider` so no
+  bytecode or cache files land in the tree.
+- **Linux host profile.** Build/venv recipe, git ritual, and Linux-adapted canon live in
+  **`4DLab_CLAUDE.md`**.
+- **Rules filename & local paths.** The shared rules file is **`AGENTS.md`** (exact case).
+  Machine-specific absolute paths live in **`CLAUDE.local.md`** (git-ignored), not in this file.
 
 ## Pointers
 - Per-lab ledger + drill: `labs/<lab>/tasks/PROGRESS.md` and `labs/<lab>/tasks/<LAB>_TASKS_START_HERE.md`.
