@@ -1,7 +1,7 @@
 # DNA family — task ledger (PROGRESS)
 
 Authored 2026-06-11 (architect). Source: the 2026-06-11 rework/answerability audit
-and `docs/research/DNAresearch.md`. Pick the first `pending` row whose Blocked-by are
+and `research/DNAresearch.md`. Pick the first `pending` row whose Blocked-by are
 all `done`. One task per session.
 
 ## Task log

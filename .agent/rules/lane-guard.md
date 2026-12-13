@@ -1,6 +1,6 @@
 # Lane-guard — architect (Cowork) vs coder (omp) lane separation  [resolves D3]
 
-POLICY (human-readable). ENFORCEMENT lives in `.omp/rules/*.md` as omp **TTSR** rules.
+POLICY (human-readable). ENFORCEMENT lives in `.omp/rules/*.md` (local and git-ignored, not in the repo) as omp **TTSR** rules.
 omp 16.1.19 discovers project rules from `<project>/.omp/rules/`; inspect with `omp ttsr list`,
 test with `omp ttsr test`.
 

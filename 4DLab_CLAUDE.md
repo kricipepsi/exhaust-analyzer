@@ -147,7 +147,7 @@ Google Docs `.md`/`.pdf` export (formulas become images); files exceeding the
 Read line cap.
 
 ## Project context
-- 4D Petrol Diagnostic Engine — petrol-only (no diesel in v1, see `PRD_4D_App.md` §5).
+- 4D Petrol Diagnostic Engine — petrol-only (no diesel in v1; the source `PRD_4D_App.md` §5 is not in this repo).
 - Pipeline layers: L1 idle gas → L2 high-idle gas → L3 DTCs → L4 freeze frame → L5 live PIDs.
 - Truth-vs-Perception override: gas chemistry (Brettschneider lambda) is ground truth, ECU is perception.
 - Per-lab knowledge graphs are frozen for coders — query them, never re-`graphify` them. Only an
