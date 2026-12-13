@@ -36,4 +36,4 @@ T-AUD-689: gate reads throttle_pos_pct; warm 75 both gates; O2 set P0130-47/P015
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 2026-12-13 (Cowork, hand-back SCOPE hard): three existing OBDLab tests/fixtures pin the old behaviour R4 says to update in place, but were missing from Files to touch. Added test_analytics_preconditions.py, test_o2_normalizer.py and pid_logset/logset.json. Ruling: CONFIRMED, authoring defect (the generator listed no pinning tests).

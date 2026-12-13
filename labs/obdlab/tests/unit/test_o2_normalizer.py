@@ -402,7 +402,7 @@ def test_wideband_offset_transient_wot_gives_no_fault(normalizer):
         "pid_wideband_equivalence_ratio": 1.08,
         "coolant_temp_c": 80,
         "fuel_sys_status": FuelSystemStatus.CL,
-        "throttle_pos": 95,
+        "throttle_pos_pct": 95,
         "dfco_active": False,
     }
     _result_lambda, _mode, failure = normalizer.normalize(pids, dna)

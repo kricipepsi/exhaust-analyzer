@@ -1206,7 +1206,7 @@
       "pid_oxygen_sensor_volts": 0.45,
       "active_dtcs": [],
       "drive_cycles_since_clear": 5,
-      "throttle_pos": 95.0
+      "throttle_pos_pct": 95.0
     },
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
