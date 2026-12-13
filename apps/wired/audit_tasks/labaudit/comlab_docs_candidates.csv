@@ -1910,3 +1910,12 @@ C1948,docs/Vocabulary/SEMANTIC_CONTRACT.md,721,f25b8250ab,,"- The measured achie
 C1949,docs/Vocabulary/SEMANTIC_CONTRACT.md,722,b7fe3403bd,,"85 %** (provable ~9.6 % irreducible floor). Set the product target from Gate-Data, not from 85 %"
 C1950,docs/Vocabulary/SEMANTIC_CONTRACT.md,723,6899f693fd,NON_DOMAIN,(`COMWIKI-12`).
 C1951,docs/Vocabulary/SEMANTIC_CONTRACT.md,726,7765d4a2d3,,fund real data collection). See `COMWIKI-14` §human gates and §11 actions 15–16.
+C1952,docs/COMLab_PRD.md,313,7b0e78bff7,,"rules from this session, `_build_v2_differential_siblings`) — each shows"
+C1953,docs/COMLab_HLD.md,789,cc5ca7a5b6,,architecturally significant ones lives in `docs/adr/`. Items 2 and 3 (the KG) were later retired (§0).
+C1954,docs/COMLab_LLD.md,98,84bc55586a,,(`registry.integration_shim`); `enable_delta_v2` applies the delta engine as a rank boost on the v2 scored rules.
+C1955,docs/COMLab_LLD.md,397,926d231017,,> - `DTCLabPayload.routing_tags` is the 17-value `DTCRoutingTag` set. **`SAI_HISTORY`
+C1956,docs/COMLab_LLD.md,731,fe6179189a,,and `route()` steps 1-2 are gone. `route()` now delegates to the v2 registry shim.
+C1957,docs/COMLab_DLD.md,187,a72fddd86f,,"Phases 2b-2d and 3, and the `kg` argument in phase 4, describe the retired v1 files (top note)."
+C1958,docs/COMLab_DLD.md,413,bf1676a84a,,Steps 1-3 and 5 name the retired v1 registry and KG files (top note).
+C1959,docs/CROSS_LAB_DEPENDENCIES.md,37,23598a69d0,,"**COMLab side removed (T-AUD-186/187/188, 2026-12-07; no v2 reader):** the COMLab mirror of `ve_pct`/`ve_validity` (DEP-6), `o2_failure_mode` (DEP-7), `intake_air_temp_c`/`throttle_pos_pct` and `ECUHardwareChecker` (DEP-9; `fuel_system_status` stays, read by `integration_shim._open_loop`), `w_theo`/`sensor_error_delta` (DEP-11) and `ltft_cell_vector` (DEP-12). OBDLab still emits them; a new v2 rule that needs one re-adds the mirror."
+C1960,docs/Vocabulary/SEMANTIC_CONTRACT.md,215,f9ed495497,,"// (T-AUD-186/188: COMLab reads only fuel_system_status, coolant_temp_c, control_module_voltage_v of these)"

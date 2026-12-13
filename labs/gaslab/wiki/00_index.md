@@ -91,6 +91,6 @@ Foundations (01 → 02 → 03) establish vocabulary and physics. Grammar (04) is
 ## Final version (2026-12-13)
 
 This wiki, v2.0 with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
-Verification from `audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 961 claims in 621 facts;
-CONFIRMED 134, PARTLY 393, DESIGN_PARAMETER 94; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+Verification from `audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 967 claims in 625 facts;
+CONFIRMED 136, PARTLY 393, DESIGN_PARAMETER 96; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
 or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.

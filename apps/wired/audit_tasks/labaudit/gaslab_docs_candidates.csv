@@ -501,3 +501,8 @@ C0499,docs/ADR_GASLab.md,267,d1e1cb7bd0,,"before applied at any confidence. This
 C0500,docs/ADR_GASLab.md,268,acec9e605f,,with no weighting and no effect on fault gates (ADR-0005 stands). Domain truth is the wiki (FIX_PLAN ruling 1).
 C0501,docs/ADR_GASLab.md,270,eb7569b8e1,NON_DOMAIN,"**References.** `LLD_GASLab §7, §9`; `DLD_GASLab §5`; `resolution._CAM_MAP_CO_FLOOR_2500` (fixed, T-GASA-57); `rule_engine._coc_adjust_normal_bounds`."
 C0502,docs/ADR_GASLab.md,276,ba72cf90b1,NON_DOMAIN,"New decisions append as **ADR-0012+** with status **Proposed**, then **Accepted** after review. To change an accepted decision, write a new record that **supersedes** the old one (set the old record's status to *Superseded by ADR-####*) — never edit an accepted record in place."
+C0503,docs/LLD_GASLab.md,58,0f21583f6e,,OCV: float        = 0.0175  # Directive 98/69/EC — fuel O/C atomic ratio
+C0504,docs/LLD_GASLab.md,76,c24bdcde46,,co_sum = reading.co2 + reading.co
+C0505,docs/LLD_GASLab.md,77,f0a2522551,,water_term = ((h / 4.0) * 3.5 * reading.co2 / (3.5 * reading.co2 + reading.co) - OCV / 2.0) * co_sum if co_sum > 0 else 0.0
+C0506,docs/DLD_GASLab.md,144,8c4a4e802a,,lambda_4gas = (co2 + co/2 + o2 + water) / ((1 + Hcv/4 − Ocv/2) × carbon_sum)   (Directive 98/69/EC)
+C0507,docs/DLD_GASLab.md,150,263da4ab30,,`hcv` overrides the fuel H/C ratio `Hcv` (1.7261) in the full Brettschneider equation; `None` uses the default.

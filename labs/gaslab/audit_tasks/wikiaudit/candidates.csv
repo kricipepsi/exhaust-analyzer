@@ -1567,5 +1567,15 @@ C1567,gaslab/data/gas_lab_ontology.yaml,584,435060e46b,,"nox: { min: 0,   max: 1
 C1568,gaslab/data/gas_lab_ontology.yaml,585,6b518bac1c,,"lambda: { min: 0.97, max: 1.15 } # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — rich with a coolant-poisoned O2 sensor, lean only with a coolant misfire (T-AUD-624)"
 C1569,wiki/00_index.md,91,745970794d,NON_DOMAIN,## Final version (2026-12-13)
 C1570,wiki/00_index.md,93,5f495789fd,NON_DOMAIN,"This wiki, v2.0 with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
-C1571,wiki/00_index.md,94,1ea5d25702,,Verification from `audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 961 claims in 621 facts;
-C1572,wiki/00_index.md,95,5e891c016a,,"CONFIRMED 134, PARTLY 393, DESIGN_PARAMETER 94; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
+C1571,wiki/00_index.md,94,db9bd1760c,,Verification from `audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 967 claims in 625 facts;
+C1572,wiki/00_index.md,95,232597cc17,,"CONFIRMED 136, PARTLY 393, DESIGN_PARAMETER 96; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
+C1573,wiki/02_combustion_foundations.md,69,353902a76f,,(1 + Hcv/4 − Ocv/2) · ([CO₂] + [CO] + K1 · [HC])
+C1574,wiki/02_combustion_foundations.md,72,fb9e3f9e4b,,Hcv = 1.7261   Ocv = 0.0175   (fuel H/C and O/C atomic ratios)
+C1575,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,131,de4a454b8a,,"| `TIMING_RETARDED` | NOₓ very low, HC high, λ ≈ 1 (closed loop) | cat / exhaust hot | any |"
+C1576,docs/GAS_VOCABULARY.md,234,353902a76f,,(1 + Hcv/4 − Ocv/2) · ([CO₂] + [CO] + K1 · [HC])
+C1577,docs/GAS_VOCABULARY.md,237,fb9e3f9e4b,,Hcv = 1.7261   Ocv = 0.0175   (fuel H/C and O/C atomic ratios)
+C1578,docs/GAS_VOCABULARY.md,251,dc462c6ea4,,| `Ocv` | 0.0175 | Fuel oxygen-to-carbon atomic ratio (Directive 98/69/EC) |
+C1579,docs/GAS_VOCABULARY.md,252,8f44d8392c,,| `K1` (`HC_FACTOR`) | 0.0006 | OIML R 99: ppm n-hexane → vol % carbon |
+C1580,docs/GAS_VOCABULARY.md,268,800adff354,,"| HC very high, CO₂ low | λ stays ≈ 1 when the O₂ is the dead cylinder's own charge (O₂ ≈ 1.4228 × K1 × HC); extra air reads lean |"
+C1581,gaslab/data/gas_lab_ontology.yaml,175,4c805086c7,,# air dilution lowers CO: below this CO + CO2 the signature CO floor is waived (T-AUD-575)
+C1582,gaslab/data/gas_lab_ontology.yaml,176,9843130892,,"co_floor_waiver_co_co2_max: 12.0  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 % (T-AUD-528 463/Q02), E sits below"
