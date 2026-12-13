@@ -72,8 +72,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 | State | HC | CO | CO₂ | O₂ | NOₓ | λ | Fuel trims |
 |---|---|---|---|---|---|---|---|
-| Idle | 100–150 ppm | near normal | normal (~14 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % (within ±10 %) |
-| 2500 RPM | **> 300 ppm** | **0.5–1.0 %** | drops (12.5–13.5 %) | < 0.7 % | normal | **< 0.99 (rich)** | **≤ −12 %** |
+| Idle | 100–150 ppm | near normal | normal (14.5–15.5 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % (within ±10 %) |
+| 2500 RPM | **> 300 ppm** | **0.5–1.0 %** | drops slightly (14.0–15.0 %; about 14.6–15.1 % at λ 0.97–0.99 by combustion balance) | < 0.7 % | normal | **< 0.99 (rich)** | **≤ −12 %** |
 | Δ direction | **↑ spikes, stays elevated** | ↑ | ↓ | unchanged | unchanged | →rich | **↓ ECU cuts fuel hard** |
 
 - **physics:** under load, peak cylinder pressure forces combustion gas and vaporised oil past worn rings into the crankcase; PCV draws the oil-and-fuel vapour into the intake as unmetered fuel — genuine rich at the tailpipe, with the heavy oil thermally cracking and consuming chamber O₂. Negative trims at load + persistent rich distinguish this from simple over-fuelling. **Worsens with RPM** (opposite of valve seals). `[v2: q4]`
