@@ -119,7 +119,7 @@ def test_mw002_worn_valve_seals_gating():
 
 
 def test_t_aud_640_mw001_does_not_reward_low_co2():
-    """T-AUD-640: ring CO2 is 14.5-15.5 % idle, 14.0-15.0 % at 2500 (GASWIKI-06A, T-AUD-639); low CO2 marks dilution."""
+    """T-AUD-640: ring CO2 is 14.5-15.5 % idle, 14.0-15.0 % at 2500 (GASWIKI-06A, T-AUD-639); co2 < 13 is outside the ring band."""
     rs = _load_ruleset()
     rule = next(r for r in rs.rules if r.rule_id == "MW-001")
     low_co2 = [e for e in rule.obd_evidence if e.pid == "co2" and str(e.operator).lower().endswith("lt")]
