@@ -1,0 +1,101 @@
+"""T-AUD-654: standing sweep of the wiki/docs claim registers and the fact register.
+
+No gate ran the register checks, so the comlab docs register failed from T-AUD-640 to T-AUD-653 unseen (T-AUD-651
+ruling). This test runs, for every (lab, set) in labaudit/register.py PREFIX, `check` and `coverage`; for the GASLab
+wiki register, `extract_candidates.py coverage` and `check_claims.py --scope all`; and `facts.py check` with no OPEN
+or CONTRADICTED fact. The tools run as subprocesses with `-I`, as Cowork runs them; check and coverage write nothing.
+The code registers join in T-AUD-659.
+"""
+from __future__ import annotations
+
+import importlib.util
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+LABAUDIT = HERE / "labaudit"
+WIKIAUDIT = REPO / "labs/gaslab/audit_tasks/wikiaudit"
+REGISTER = LABAUDIT / "register.py"
+
+
+def _load_register():
+    spec = importlib.util.spec_from_file_location("t_aud_654_register", REGISTER)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+SETS = sorted(_load_register().PREFIX)
+
+
+def _run(script: Path, *args: str) -> subprocess.CompletedProcess:
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"}
+    return subprocess.run([sys.executable, "-I", str(script), *args], capture_output=True, text=True,
+                          encoding="utf-8", env=env, timeout=300)
+
+
+def _last(proc: subprocess.CompletedProcess) -> str:
+    lines = proc.stdout.strip().splitlines()
+    return lines[-1] if lines else ""
+
+
+def test_sweep_covers_every_register_set():
+    assert len(SETS) == 14, SETS
+
+
+@pytest.mark.parametrize(("lab", "kind"), SETS, ids=[f"{lab}-{kind}" for lab, kind in SETS])
+def test_lab_register_check(lab: str, kind: str):
+    proc = _run(REGISTER, "check", "--lab", lab, "--set", kind)
+    assert proc.returncode == 0 and _last(proc).startswith("CLAIMS OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+@pytest.mark.parametrize(("lab", "kind"), SETS, ids=[f"{lab}-{kind}" for lab, kind in SETS])
+def test_lab_register_coverage(lab: str, kind: str):
+    proc = _run(REGISTER, "coverage", "--lab", lab, "--set", kind)
+    assert proc.returncode == 0 and _last(proc).startswith("COVERAGE OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+def test_gaslab_wiki_register_coverage():
+    proc = _run(WIKIAUDIT / "extract_candidates.py", "coverage")
+    assert proc.returncode == 0 and _last(proc).startswith("COVERAGE OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+def test_gaslab_wiki_register_claims():
+    proc = _run(WIKIAUDIT / "check_claims.py", "--scope", "all")
+    assert proc.returncode == 0 and _last(proc).startswith("CLAIMS OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+def test_facts_check_no_open_or_contradicted():
+    proc = _run(WIKIAUDIT / "facts/facts.py", "check")
+    last = _last(proc)
+    assert proc.returncode == 0 and last.startswith("OK facts"), proc.stdout[-2000:] + proc.stderr[-2000:]
+    status = dict(re.findall(r"\b([A-Z_]+) (\d+)", last.split("status", 1)[1]))
+    assert status and "OPEN" not in status and "CONTRADICTED" not in status, last
+
+
+def test_coverage_goes_red_on_an_unregistered_wiki_line(tmp_path: Path):
+    """The demo the ledger asks for, in a temp copy: a digit-bearing domain line appended to a wiki fails coverage."""
+    lab = "obdlab"
+    mirror = tmp_path / "apps/wired/audit_tasks/labaudit"
+    mirror.mkdir(parents=True)
+    shutil.copy2(REGISTER, mirror / "register.py")
+    shutil.copy2(LABAUDIT / f"{lab}_wiki_candidates.csv", mirror / f"{lab}_wiki_candidates.csv")
+    shutil.copytree(REPO / "labs" / lab / "wiki", tmp_path / "labs" / lab / "wiki")
+    script = mirror / "register.py"
+
+    green = _run(script, "coverage", "--lab", lab, "--set", "wiki")
+    assert green.returncode == 0 and _last(green).startswith("COVERAGE OK"), green.stdout[-2000:] + green.stderr
+
+    page = sorted((tmp_path / "labs" / lab / "wiki").rglob("*.md"))[0]
+    with page.open("a", encoding="utf-8", newline="\n") as f:
+        f.write("\nWarm idle CO stays below 0.3 % vol on a healthy catalyst car.\n")
+    red = _run(script, "coverage", "--lab", lab, "--set", "wiki")
+    assert red.returncode == 1, red.stdout[-2000:] + red.stderr
+    assert "MISSING" in red.stdout and "0.3 % vol" in red.stdout, red.stdout[-2000:]
