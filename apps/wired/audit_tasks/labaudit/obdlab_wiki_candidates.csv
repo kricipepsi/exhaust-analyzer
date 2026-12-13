@@ -91,7 +91,7 @@ C0089,wiki/OBDLab_KG_Wiki.md,244,bbcd1820a6,,"FAULT_MAF_CONTAMINATION  = ""FAULT
 C0090,wiki/OBDLab_KG_Wiki.md,245,9a6fc39158,,"FAULT_VE_SENSOR_SKEW     = ""FAULT_VE_SENSOR_SKEW""     # VE > 85% at idle on NA engine"
 C0091,wiki/OBDLab_KG_Wiki.md,249,b5829cd5de,NON_DOMAIN,### 6.5 TrimAnalyticsGate — OBDLab-internal
 C0092,wiki/OBDLab_KG_Wiki.md,254,0c2b5a838b,,"ENGINE_COLD             = ""ENGINE_COLD""             # coolant_temp_c < 70"
-C0093,wiki/OBDLab_KG_Wiki.md,256,15e454c15e,,"O2_FAULT_ACTIVE         = ""O2_FAULT_ACTIVE""         # active P0130–P0161"
+C0093,wiki/OBDLab_KG_Wiki.md,256,e8a3265de4,,"O2_FAULT_ACTIVE         = ""O2_FAULT_ACTIVE""         # active P0130–P0147, P0150–P0167 (T-AUD-689)"
 C0094,wiki/OBDLab_KG_Wiki.md,257,eb75d19baf,,"CKP_CMP_FAULT_ACTIVE    = ""CKP_CMP_FAULT_ACTIVE""    # active P0335 / P0340"
 C0095,wiki/OBDLab_KG_Wiki.md,258,33e288ae0c,,"CODES_RECENTLY_CLEARED  = ""CODES_RECENTLY_CLEARED""  # < 1 drive cycle since codes_cleared"
 C0096,wiki/OBDLab_KG_Wiki.md,261,994a2a0f01,NON_DOMAIN,"SEMANTIC_ERROR          = ""SEMANTIC_ERROR""          # Physics Gate violation (§4)"
@@ -143,8 +143,8 @@ C0141,wiki/OBDLab_KG_Wiki.md,379,542b63c721,,priority: 1    # evaluated first re
 C0142,wiki/OBDLab_KG_Wiki.md,382,f1f67b7b73,NON_DOMAIN,### 8.3 `STRESS_IDLE` RPM per VIN
 C0143,wiki/OBDLab_KG_Wiki.md,384,daaec4dae6,NON_DOMAIN,"`stress_idle_rpm_target` is emitted by VINLab and consumed by OBDLab. OBDLab uses it to define the `STRESS_IDLE` bucket window and to prompt the technician for the correct RPM to hold. See `OBD_VOCABULARY.md §3.2` for the derivation (U.2, R51 from rated speed, 3750) and examples."
 C0144,wiki/OBDLab_KG_Wiki.md,388,44efcf7bc2,NON_DOMAIN,## 9. Analytics preconditions
-C0145,wiki/OBDLab_KG_Wiki.md,394,e75bbb4b86,,| Engine warm | `coolant_temp_c ≥ 70` | `ENGINE_COLD` |
-C0146,wiki/OBDLab_KG_Wiki.md,396,fed7bd5fe7,,| No O₂ fault | No active P0130–P0161 | `O2_FAULT_ACTIVE` |
+C0145,wiki/OBDLab_KG_Wiki.md,394,a1e50cabe5,,"| Engine warm | `coolant_temp_c ≥ 75` (aligned to §4.1, T-AUD-689) | `ENGINE_COLD` |"
+C0146,wiki/OBDLab_KG_Wiki.md,396,35d39d32ec,,"| No O₂ fault | No active P0130–P0147 or P0150–P0167 (SAE J2012 O2 set, same as DTCLab O2_HISTORY; T-AUD-689) | `O2_FAULT_ACTIVE` |"
 C0147,wiki/OBDLab_KG_Wiki.md,397,6ee392a5c5,,| No CKP/CMP fault | No active P0335 / P0340 | `CKP_CMP_FAULT_ACTIVE` |
 C0148,wiki/OBDLab_KG_Wiki.md,398,d9990ed1ba,,| Codes not recently cleared | ≥ 1 drive cycle since `codes_cleared` | `CODES_RECENTLY_CLEARED` |
 C0149,wiki/OBDLab_KG_Wiki.md,401,dc3facbc0d,,| Semantic gates pass | §4 Physics Gates 1–4 all pass | `SEMANTIC_ERROR` |

@@ -108,7 +108,7 @@ OW0106,C0138,wiki/OBDLab_KG_Wiki.md,371,STRESS_IDLE engine load YAML range,"10.0
 OW0107,C0139,wiki/OBDLab_KG_Wiki.md,372,HIGH_IDLE_LOAD superseded rpm band,2200-2600,rpm,superseded rule,INTERNAL_PARAMETER,,
 OW0108,C0140,wiki/OBDLab_KG_Wiki.md,378,COLD_OPEN_LOOP_INVALID ECT ceiling,75.0,°C,YAML bucketing rule LESS_THAN,INTERNAL_PARAMETER,CW0185,
 OW0109,C0141,wiki/OBDLab_KG_Wiki.md,379,,,,,NON_DOMAIN,,
-OW0110,C0145,wiki/OBDLab_KG_Wiki.md,394,engine warm coolant floor,≥ 70,°C,analytics precondition,DIAGNOSTIC_THRESHOLD,CW0184,
+OW0110,C0145,wiki/OBDLab_KG_Wiki.md,394,engine warm coolant floor,≥ 75,°C,analytics precondition,DIAGNOSTIC_THRESHOLD,CW0184,
 OW0111,C0146,wiki/OBDLab_KG_Wiki.md,396,,,,,NON_DOMAIN,,
 OW0112,C0147,wiki/OBDLab_KG_Wiki.md,397,,,,,NON_DOMAIN,,
 OW0113,C0148,wiki/OBDLab_KG_Wiki.md,398,codes cleared drive-cycle gate,≥ 1,drive cycle,since codes_cleared,DIAGNOSTIC_THRESHOLD,TW0171,

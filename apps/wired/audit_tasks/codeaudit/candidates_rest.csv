@@ -1,7 +1,7 @@
 cand_id,file,line,sha,auto,text
-K0001,labs/obdlab/obdlab/core/analytics_preconditions.py,35,11dfe9ac73,,ECT_WARM_THRESHOLD = 70  # wiki: §9
-K0002,labs/obdlab/obdlab/core/analytics_preconditions.py,38,3b42d3b3a3,,WOT_THROTTLE_THRESHOLD = 90  # wiki: §9
-K0003,labs/obdlab/obdlab/core/analytics_preconditions.py,90,edaaeb169b,NON_DOMAIN,if drive_cycles is not None and drive_cycles < 1:
+K0001,labs/obdlab/obdlab/core/analytics_preconditions.py,36,f5e25ace7e,,ECT_WARM_THRESHOLD = 75  # wiki: OBDLab_KG_Wiki.md §4.1
+K0002,labs/obdlab/obdlab/core/analytics_preconditions.py,39,3b42d3b3a3,,WOT_THROTTLE_THRESHOLD = 90  # wiki: §9
+K0003,labs/obdlab/obdlab/core/analytics_preconditions.py,91,edaaeb169b,NON_DOMAIN,if drive_cycles is not None and drive_cycles < 1:
 K0004,labs/obdlab/obdlab/core/maf_linearity.py,7,19cd07b01f,,R: float = 0.287  # wiki: research/chunks/pids-protocol/05
 K0005,labs/obdlab/obdlab/core/maf_linearity.py,8,4b4c92e36c,,CONSTANT_120: float = 120.0  # wiki: research/chunks/pids-protocol/05
 K0006,labs/obdlab/obdlab/core/maf_linearity.py,9,951d5a85cf,,K_OFFSET: float = 273.15  # wiki: research/chunks/pids-protocol/05
@@ -55,8 +55,8 @@ K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,242,e0433bb36c,NON_DOM
 K0054,labs/obdlab/obdlab/core/sensor_signal_translator.py,256,b2f989b4e7,,"intake_air_temp_c=sanitized.get(""intake_air_temp_c"", 25.0),"
 K0055,labs/obdlab/obdlab/core/sensor_signal_translator.py,257,338760846d,,"throttle_pos_pct=sanitized.get(""throttle_pos_pct"", 0.0),"
 K0056,labs/obdlab/obdlab/core/sensor_signal_translator.py,258,047288df3d,,"control_module_voltage_v=sanitized.get(""control_module_voltage_v"", 14.0),"
-K0057,labs/obdlab/obdlab/core/state_bucketing.py,140,5a1d9eb92a,,"tolerance_pct = cond.get(""tolerance_pct"", 10)"
-K0058,labs/obdlab/obdlab/core/state_bucketing.py,141,4d9fe80f10,,margin = value * (tolerance_pct / 100.0)
+K0057,labs/obdlab/obdlab/core/state_bucketing.py,143,5a1d9eb92a,,"tolerance_pct = cond.get(""tolerance_pct"", 10)"
+K0058,labs/obdlab/obdlab/core/state_bucketing.py,144,4d9fe80f10,,margin = value * (tolerance_pct / 100.0)
 K0059,labs/obdlab/obdlab/core/trim_vector_aggregator.py,45,f59576fa16,NON_DOMAIN,"banks = sanitized_pids.get(""number_of_banks"", 1)"
 K0060,labs/obdlab/obdlab/core/trim_vector_aggregator.py,46,a45320775b,NON_DOMAIN,if banks != 2:
 K0061,labs/obdlab/obdlab/core/ve_engine.py,27,91b3a743a0,,MM_AIR: float = 28.97
@@ -73,20 +73,20 @@ K0071,labs/obdlab/obdlab/core/ve_engine.py,47,77c8f7de8e,,_CUTOFF_MAP_COLLAPSE =
 K0072,labs/obdlab/obdlab/core/ve_engine.py,48,dfa897fd36,,_CUTOFF_VE_CONTAMINATION = 65.0  # wiki: §6.4 — VE% below which MAF contamination triggers
 K0073,labs/obdlab/obdlab/core/ve_engine.py,49,de2887f98c,,_CUTOFF_TFT_CONTAMINATION = 15.0  # wiki: §6.4 — TFT > 15% for MAF contamination
 K0074,labs/obdlab/obdlab/core/ve_engine.py,50,221169f799,,_CUTOFF_VE_SKEW = 85.0         # wiki: §6.4 (T-AUD-96) — VE% above which sensor skew triggers
-K0075,labs/obdlab/obdlab/core/ve_engine.py,111,f8d41f19ca,NON_DOMAIN,if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None:
-K0076,labs/obdlab/obdlab/core/ve_engine.py,114,e7899acaa4,,"ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, iat or 25.0)"
-K0077,labs/obdlab/obdlab/core/ve_engine.py,133,7c7cc30776,NON_DOMAIN,if map_kpa is None or rpm is None or rpm == 0 or displacement is None:
-K0078,labs/obdlab/obdlab/core/ve_engine.py,140,3264d88339,,iat_k = (iat or 25.0) + K_OFFSET  # wiki: §10.1
-K0079,labs/obdlab/obdlab/core/ve_engine.py,143,e29f1df1ff,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
-K0080,labs/obdlab/obdlab/core/ve_engine.py,148,f11f87074f,,"ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, iat or 25.0)"
-K0081,labs/obdlab/obdlab/core/ve_engine.py,168,d1d0f33ea9,NON_DOMAIN,if maf is None or rpm is None or rpm == 0 or displacement is None:
-K0082,labs/obdlab/obdlab/core/ve_engine.py,175,3264d88339,,iat_k = (iat or 25.0) + K_OFFSET  # wiki: §10.1
-K0083,labs/obdlab/obdlab/core/ve_engine.py,179,140a87587b,,/ ((rpm / 60.0) * (displacement / 2.0) * MM_AIR * target_ve)
-K0084,labs/obdlab/obdlab/core/ve_engine.py,182,7a07535f12,,"ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, iat or 25.0)"
-K0085,labs/obdlab/obdlab/core/ve_engine.py,205,c8fe9980f2,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR  # wiki: §10.1 — MM in denominator
-K0086,labs/obdlab/obdlab/core/ve_engine.py,207,0902ce47f7,,if denominator == 0.0:
-K0087,labs/obdlab/obdlab/core/ve_engine.py,208,c8699814c6,,return 0.0
-K0088,labs/obdlab/obdlab/core/ve_engine.py,209,24bc060de3,,return (numerator / denominator) * 100.0
+K0075,labs/obdlab/obdlab/core/ve_engine.py,123,f8d41f19ca,NON_DOMAIN,if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None:
+K0076,labs/obdlab/obdlab/core/ve_engine.py,129,9045bb94af,,"ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
+K0077,labs/obdlab/obdlab/core/ve_engine.py,148,7c7cc30776,NON_DOMAIN,if map_kpa is None or rpm is None or rpm == 0 or displacement is None:
+K0078,labs/obdlab/obdlab/core/ve_engine.py,158,978e4ed40e,,iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: §10.1
+K0079,labs/obdlab/obdlab/core/ve_engine.py,161,e29f1df1ff,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
+K0080,labs/obdlab/obdlab/core/ve_engine.py,166,72c2d9e8dc,,"ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
+K0081,labs/obdlab/obdlab/core/ve_engine.py,186,d1d0f33ea9,NON_DOMAIN,if maf is None or rpm is None or rpm == 0 or displacement is None:
+K0082,labs/obdlab/obdlab/core/ve_engine.py,196,978e4ed40e,,iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: §10.1
+K0083,labs/obdlab/obdlab/core/ve_engine.py,200,140a87587b,,/ ((rpm / 60.0) * (displacement / 2.0) * MM_AIR * target_ve)
+K0084,labs/obdlab/obdlab/core/ve_engine.py,203,c84a5a63bb,,"ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, 25.0 if iat is None else iat)"
+K0085,labs/obdlab/obdlab/core/ve_engine.py,226,c8fe9980f2,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR  # wiki: §10.1 — MM in denominator
+K0086,labs/obdlab/obdlab/core/ve_engine.py,228,0902ce47f7,,if denominator == 0.0:
+K0087,labs/obdlab/obdlab/core/ve_engine.py,229,c8699814c6,,return 0.0
+K0088,labs/obdlab/obdlab/core/ve_engine.py,230,24bc060de3,,return (numerator / denominator) * 100.0
 K0089,labs/obdlab/obdlab/schemas/payload.py,38,0534e68e27,,"engine_rpm: int = Field(ge=0, le=8000)"
 K0090,labs/obdlab/obdlab/schemas/payload.py,41,1386fd62ef,,"coolant_temp_c: float = Field(ge=-40, le=140)"
 K0091,labs/obdlab/obdlab/schemas/payload.py,44,3ed88d993d,,"calculated_engine_load_pct: float = Field(ge=0, le=100)"
@@ -787,3 +787,12 @@ K3802,labs/obdlab/obdlab/config/obd_translation_rules.yaml,17,c0e032350c,,tolera
 K3803,labs/obdlab/obdlab/config/obd_translation_rules.yaml,28,c0e032350c,,tolerance_pct: 10
 K3804,labs/obdlab/obdlab/config/obd_translation_rules.yaml,32,6d9391bda8,,value: 2000
 K3805,labs/obdlab/obdlab/config/obd_translation_rules.yaml,37,fbe92a5804,,"source: ""IDLE_RPM_SOLUTION.md decision 2 (EU 2000 floor; default 2500-3000)"""
+K3806,labs/obdlab/obdlab/core/ve_engine.py,51,c8cc450355,,_VE_PCT_MIN = 0.0              # wiki: §6.4 — lower payload bound (payload.py ve_pct ge=0.0)
+K3807,labs/obdlab/obdlab/core/ve_engine.py,52,94f1d14698,,_VE_PCT_MAX = 200.0            # wiki: §6.4 — upper payload bound (payload.py ve_pct le=200.0)
+K3808,labs/obdlab/obdlab/core/ve_engine.py,106,c6dd33fa69,,"return (0.0, maf_status, map_status, VEValidity.UNKNOWN)"
+K3809,labs/obdlab/obdlab/core/ve_engine.py,126,e043704f16,NON_DOMAIN,if rpm > 0 and (maf == 0.0 or map_kpa == 0.0):
+K3810,labs/obdlab/obdlab/core/ve_engine.py,127,f962941a3e,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
+K3811,labs/obdlab/obdlab/core/ve_engine.py,151,20a89c47bb,NON_DOMAIN,if rpm > 0 and map_kpa == 0.0:
+K3812,labs/obdlab/obdlab/core/ve_engine.py,152,fc63326f3f,,"return (0.0, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
+K3813,labs/obdlab/obdlab/core/ve_engine.py,189,893192facd,NON_DOMAIN,if rpm > 0 and maf == 0.0:
+K3814,labs/obdlab/obdlab/core/ve_engine.py,190,7bbcee9ee9,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)"
