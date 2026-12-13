@@ -270,3 +270,7 @@ C0273,wiki/94_reference_data_and_aftermarket.md,117,00c251977d,,"**de-cat + rema
 C0274,wiki/94_reference_data_and_aftermarket.md,120,cbb26dd44c,,"**no post-2020 remap survey for 1990–2010 petrol** IS_A **genuine gap** (QUESTION — tampering allowance is estimate band, not precise rate)"
 C0275,wiki/94_reference_data_and_aftermarket.md,126,c920b88920,,- `EPA certification archives` — free public CoC source MY 1979–2013
 C0276,wiki/94_reference_data_and_aftermarket.md,127,92a7cf6097,,- `EPA tampering surveys (1984–1989)` — gasoline tampering baseline evidence
+C0277,wiki/00_index.md,66,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C0278,wiki/00_index.md,68,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C0279,wiki/00_index.md,69,098b9504bf,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 130 claims in 52 facts;
+C0280,wiki/00_index.md,70,bc558be952,,"CONFIRMED 28, PARTLY 14, DESIGN_PARAMETER 10; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"

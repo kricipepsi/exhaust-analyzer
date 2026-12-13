@@ -62,3 +62,10 @@ dnalab/wiki/1x  owned    ──mirrors
 - `DNAWIKI-00-INDEX` — routing index; CONSUMER: COMLab (via owned-half live consumers)
 - `OWNED half (10–13)` — live contract; CONSUMER: COMLab OrchestratorInboundRequest
 - `RESEARCH half (90–94)` — evidence trail; CONSUMER: COMLab proposals registry (PROPOSAL)
+
+## Final version (2026-12-13)
+
+This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 130 claims in 52 facts;
+CONFIRMED 28, PARTLY 14, DESIGN_PARAMETER 10; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.
