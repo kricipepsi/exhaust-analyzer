@@ -153,6 +153,6 @@ EPA/BAR two-speed-idle test, ECE R51 / ISO 5130 (stress idle), SAE J1635 (cold-s
 ## Final version (2026-12-13)
 
 This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
-Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 285 claims in 162 facts;
-CONFIRMED 27, PARTLY 47, DESIGN_PARAMETER 88; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 303 claims in 180 facts;
+CONFIRMED 27, PARTLY 48, DESIGN_PARAMETER 105; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
 or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.
