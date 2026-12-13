@@ -101,18 +101,18 @@ class TestRouteSymptom:
         )
 
     def test_missing_env(self, caplog: pytest.LogCaptureFixture) -> None:
-        """Empty symptom_dna -> all False (neutral), warning logged, no reasons."""
+        """Empty symptom_dna -> all False (neutral), warning logged, UNKNOWN_ENGINE_STATE."""
         caplog.set_level(logging.WARNING)
         directive = route_symptom({})
         assert directive.suppress_gaslab is False
         assert directive.suppress_obd_live_pids is False
         assert directive.suppress_mode06_ui is False
         assert directive.cold_start_mode is False
-        assert directive.reasons == ()
+        assert directive.reasons == (LabRoutingDirectiveReason.UNKNOWN_ENGINE_STATE,)
         assert "engine_state missing" in caplog.text
 
     def test_missing_engine_state(self, caplog: pytest.LogCaptureFixture) -> None:
-        """environmental_conditions present but engine_state missing -> all False."""
+        """environmental_conditions present but engine_state missing -> all False, UNKNOWN_ENGINE_STATE."""
         caplog.set_level(logging.WARNING)
         directive = route_symptom(
             {"environmental_conditions": {"occurs_during": "always"}}
@@ -121,11 +121,11 @@ class TestRouteSymptom:
         assert directive.suppress_obd_live_pids is False
         assert directive.suppress_mode06_ui is False
         assert directive.cold_start_mode is False
-        assert directive.reasons == ()
+        assert directive.reasons == (LabRoutingDirectiveReason.UNKNOWN_ENGINE_STATE,)
         assert "engine_state missing" in caplog.text
 
     def test_unknown_engine_state(self) -> None:
-        """engine_state=parked (unknown) -> all False (no match -> neutral)."""
+        """engine_state=parked (unknown) -> all False (no match -> neutral), UNKNOWN_ENGINE_STATE."""
         directive = route_symptom(
             _make_symptom_dna(engine_state="parked", occurs_during="always")
         )
@@ -133,7 +133,7 @@ class TestRouteSymptom:
         assert directive.suppress_obd_live_pids is False
         assert directive.suppress_mode06_ui is False
         assert directive.cold_start_mode is False
-        assert directive.reasons == ()
+        assert directive.reasons == (LabRoutingDirectiveReason.UNKNOWN_ENGINE_STATE,)
 
     def test_cranking_cold(self) -> None:
         """engine_state=cranking + occurs_during=cold_only

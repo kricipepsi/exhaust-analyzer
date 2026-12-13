@@ -653,6 +653,7 @@ class LabRoutingDirectiveReason(StrEnum):
     COLD_START_HYPOTHESIS = "COLD_START_HYPOTHESIS"                  # lld: §3.1 — occurs_during == cold_only
     GAS_SAMPLE_INVALID = "GAS_SAMPLE_INVALID"                        # T-COMA-17 — sample_validity == INVALID; scored at LOW_CERTAINTY
     GAS_SAMPLE_O2_SUSPECT = "GAS_SAMPLE_O2_SUSPECT"                  # T-COMA-17 — sample_validity == EXTERNAL_O2_SUSPECT; warn but continue
+    UNKNOWN_ENGINE_STATE = "UNKNOWN_ENGINE_STATE"                    # lld: §6.2 — consumer: symptom_router.route_symptom (T-AUD-716)
 
 
 class PrimaryLoadCalculation(StrEnum):

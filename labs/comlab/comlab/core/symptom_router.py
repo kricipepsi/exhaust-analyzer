@@ -28,6 +28,7 @@ __all__ = ["route_symptom"]
 logger = logging.getLogger(__name__)
 
 # WHY: mirror SymptomLab string values instead of importing across lab boundaries.
+_ENGINE_STATE_RUNNING = "running"
 _ENGINE_STATE_NON_STARTER = "will_not_start"
 _ENGINE_STATE_CRANKING = "cranking"
 
@@ -46,24 +47,22 @@ def route_symptom(symptom_dna: Mapping[str, Any]) -> LabRoutingDirective:
                                          NON_RUNNING_MONITORS_NOT_READY
       engine_state == cranking      → suppress_obd_live_pids
                                        + reason NON_RUNNING_NO_LIVE_PIDS
+      engine_state unknown/missing  → neutral flags
+                                       + reason UNKNOWN_ENGINE_STATE (WARNING logged)
       occurs_during == cold_only    → cold_start_mode
                                        + reason COLD_START_HYPOTHESIS
 
     Args:
         symptom_dna: read-only mapping from OrchestratorInboundRequest.symptom_dna.
-            Missing keys default to neutral routing (all flags False).
+            Missing or unknown engine_state defaults to neutral routing (all flags
+            False) with reason UNKNOWN_ENGINE_STATE.
 
     Returns:
         LabRoutingDirective with suppression flags and reasons tuple set.
     """
-    env = symptom_dna.get("environmental_conditions", {})
+    env = symptom_dna.get("environmental_conditions") or {}
     engine_state = env.get("engine_state", "")
     occurs_during = env.get("occurs_during", "")
-
-    if not engine_state:
-        logger.warning(
-            "symptom_router: engine_state missing — defaulting to neutral routing"
-        )
 
     suppress_gaslab = engine_state == _ENGINE_STATE_NON_STARTER
     suppress_obd_live_pids = engine_state in (
@@ -82,6 +81,19 @@ def route_symptom(symptom_dna: Mapping[str, Any]) -> LabRoutingDirective:
         reasons.append(LabRoutingDirectiveReason.NON_RUNNING_MONITORS_NOT_READY)
     elif engine_state == _ENGINE_STATE_CRANKING:
         reasons.append(LabRoutingDirectiveReason.NON_RUNNING_NO_LIVE_PIDS)
+    elif engine_state != _ENGINE_STATE_RUNNING:
+        if not engine_state:
+            logger.warning(
+                "symptom_router: unknown engine_state '<missing>' "
+                "— engine_state missing, defaulting to neutral routing"
+            )
+        else:
+            logger.warning(
+                "symptom_router: unknown engine_state '%s' "
+                "— defaulting to neutral routing",
+                engine_state,
+            )
+        reasons.append(LabRoutingDirectiveReason.UNKNOWN_ENGINE_STATE)
 
     if cold_start_mode:
         reasons.append(LabRoutingDirectiveReason.COLD_START_HYPOTHESIS)
