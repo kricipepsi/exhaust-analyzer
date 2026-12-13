@@ -3,7 +3,7 @@
 Answers: `C:/4DApp/external_research/answers/14.answer.md` .. `19.answer.md` (Perplexity, operator 2026-12-13).
 Extraction (evidence-verifier, haiku): `C:/4DApp/recheck/scratch/answers_20261213/ext_A.md` (14, 15, 16, 19),
 `ext_B.md` (17, 18). 55 RULINGS anchors ruled (tags `T-AUD-618` in RULINGS.csv): CONFIRMED 2, CONTRADICTED 1,
-DESIGN_PARAMETER 1, PARTLY 30, OPEN 21 (no source value; notes name the answer and any counter-lead).
+DESIGN_PARAMETER 1, PARTLY 26, OPEN 25 (no source value; notes name the answer and any counter-lead).
 
 ## Prompt 19: Mode $06 OBDMIDs (not RULINGS anchors; code in `labs/dtclab`)
 
