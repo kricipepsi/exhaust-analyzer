@@ -2,21 +2,55 @@
 
 from __future__ import annotations
 
+import importlib.util
 import sys
 from pathlib import Path
 from typing import Any
 
-from comlab.analytics.power_loss_analytics import PowerLossAnalytics
-from comlab.core.fault_atlas_router import FaultAtlasRouter
-from tests.unit.test_abstain_family_margin import _mock_v2_output
-from tests.unit.test_fault_atlas_router import _make_request, _sanitized
+WORKSPACE_ROOT = Path(__file__).resolve().parents[3]  # repo root (apps/wired/tests/<file>); moved from labs/comlab (T-AUD-724)
+for relative in ("apps/wired", "labs/comlab"):
+    path = str(WORKSPACE_ROOT / relative)
+    if path not in sys.path:
+        sys.path.insert(0, path)
 
-WORKSPACE_ROOT = Path(__file__).resolve().parents[4]  # repo root (labs/comlab/tests/unit/<file>); was /agent_workspace (T-COMA-4)
-APPS_WIRED = str(WORKSPACE_ROOT / "apps/wired")
-if APPS_WIRED not in sys.path:
-    sys.path.insert(0, APPS_WIRED)
+from comlab.analytics.power_loss_analytics import PowerLossAnalytics  # noqa: E402
+from comlab.core.fault_atlas_router import FaultAtlasRouter  # noqa: E402
 
 from fl_tasks.score_v3_yardstick import summarize  # type: ignore  # noqa: E402
+
+
+def _load_comlab_test_helpers() -> tuple[Any, Any, Any]:
+    """Load COMLab test helpers from labs/comlab/tests/unit/ by repo-root path (R2)."""
+    comlab_root = WORKSPACE_ROOT / "labs/comlab"
+    router_path = comlab_root / "tests/unit/test_fault_atlas_router.py"
+    margin_path = comlab_root / "tests/unit/test_abstain_family_margin.py"
+
+    router_spec = importlib.util.spec_from_file_location("_comlab_test_fault_atlas_router", router_path)
+    if router_spec is None or router_spec.loader is None:
+        raise ImportError(f"Cannot load {router_path}")
+    router_mod = importlib.util.module_from_spec(router_spec)
+    router_spec.loader.exec_module(router_mod)
+
+    saved_tests = {k: sys.modules.pop(k) for k in list(sys.modules) if k == "tests" or k.startswith("tests.")}
+    comlab_str = str(comlab_root)
+    sys.path.insert(0, comlab_str)
+    try:
+        margin_spec = importlib.util.spec_from_file_location("_comlab_test_abstain_family_margin", margin_path)
+        if margin_spec is None or margin_spec.loader is None:
+            raise ImportError(f"Cannot load {margin_path}")
+        margin_mod = importlib.util.module_from_spec(margin_spec)
+        margin_spec.loader.exec_module(margin_mod)
+    finally:
+        if sys.path and sys.path[0] == comlab_str:
+            sys.path.pop(0)
+        for k in [k for k in list(sys.modules) if k == "tests" or k.startswith("tests.")]:
+            sys.modules.pop(k, None)
+        sys.modules.update(saved_tests)
+
+    return margin_mod._mock_v2_output, router_mod._make_request, router_mod._sanitized
+
+
+_mock_v2_output, _make_request, _sanitized = _load_comlab_test_helpers()
 
 
 def test_v2_family_aware_margin_002_boundary(monkeypatch: Any) -> None:
