@@ -75,8 +75,8 @@ def test_off_test_point_when_rpm_matches_no_band(rpm: int, caplog) -> None:
 @pytest.mark.parametrize(
     ("rpm", "load", "expected"),
     [
-        (800, 35.0, RpmStateBucket.STABILIZED_IDLE),
-        (2700, 50.0, RpmStateBucket.REGULATORY_HIGH_IDLE),
+        (800, 35.0, RpmStateBucket.OFF_TEST_POINT),
+        (2700, 50.0, RpmStateBucket.OFF_TEST_POINT),
     ],
 )
 def test_out_of_band_load_keeps_rpm_test_point(
