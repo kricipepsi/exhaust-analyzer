@@ -508,7 +508,6 @@ TW0507,C0553,wiki/10_nonstart_diagnostics.md,89,calculated_load_pct stress idle 
 TW0508,C0554,wiki/10_nonstart_diagnostics.md,90,MAF curb idle reading,0.36 – 3.11,g/s per L,curb idle,TYPICAL_RANGE,TW0238,
 TW0509,C0554,wiki/10_nonstart_diagnostics.md,90,MAF stress idle reading,≈ 3 – 5,g/s/L,stress idle,TYPICAL_RANGE,TW0239,
 TW0511,C0555,wiki/10_nonstart_diagnostics.md,91,MAP curb idle range,≈ 30 – 40,kPa,"curb idle, high vacuum",TYPICAL_RANGE,,
-TW0512,C0555,wiki/10_nonstart_diagnostics.md,91,MAP stress idle target,≈ 80,kPa,stress idle,TYPICAL_RANGE,,
 TW0513,C0556,wiki/10_nonstart_diagnostics.md,92,ignition advance curb idle range,5 – 15,° BTDC,curb idle,TYPICAL_RANGE,TW0291,
 TW0514,C0556,wiki/10_nonstart_diagnostics.md,92,ignition advance stress idle range,25 – 40,° BTDC,stress idle,TYPICAL_RANGE,TW0292,
 TW0515,C0557,wiki/10_nonstart_diagnostics.md,99,CLV at WOT,100,%,PID $04,PHYSICAL_CONSTANT,,

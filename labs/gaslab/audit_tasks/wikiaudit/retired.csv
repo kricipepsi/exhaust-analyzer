@@ -80,3 +80,4 @@ W0088,T-AUD-550,"02_combustion_foundations.md retired-formula example (lambda ab
 CK0010,T-AUD-611,delta_engine.py constant deleted (rule contradicted by sources; T-AUD-606 ruled CONTRADICTED); RULINGS row removed, verdict kept as history in git
 CK0012,T-AUD-611,delta_engine.py constant deleted (rule contradicted by sources; T-AUD-606 ruled CONTRADICTED); RULINGS row removed, verdict kept as history in git
 NW0185,T-AUD-620,"wiki 93:33 WMI ""100% reliable"" removed after T-AUD-618 ruled it CONTRADICTED (answer 14 014-Q01: documented WMI exceptions, no rate); verdict kept as history"
+TW0512,T-AUD-621,"dtclab wiki 10:91 MAP stress idle ""rising toward 80 kPa"" removed: no-load stress idle keeps MAP near idle, and a restricted exhaust raises MAP (answer 18 018-Q11 TRADE direction, T-AUD-618 dispute); verdict kept as history"

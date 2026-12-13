@@ -553,7 +553,7 @@ C0551,wiki/10_nonstart_diagnostics.md,80,f9a046a05c,NON_DOMAIN,## 10.4 Extended 
 C0552,wiki/10_nonstart_diagnostics.md,86,d8685291b3,,"| PID | Curb idle (~800 RPM) | Stress idle (3500–4500 RPM, VIN-dependent) | Discriminator |"
 C0553,wiki/10_nonstart_diagnostics.md,89,8abb91c87c,,| `calculated_load_pct` | 5 – 25% | 40 – 60% (no road load) | CLV validates stress test |
 C0554,wiki/10_nonstart_diagnostics.md,90,edda4150ea,,"| MAF g/s | 0.36 – 3.11 g/s per L displacement (OEM warm idle, T-AUD-394) | ≈ 3 – 5 g/s/L | Sensor linearity |"
-C0555,wiki/10_nonstart_diagnostics.md,91,d042256b11,,| MAP kPa | ≈ 30 – 40 (high vacuum) | rising toward ≈ 80 | Restricted exhaust if MAP stays low |
+C0555,wiki/10_nonstart_diagnostics.md,91,cb6abba401,,| MAP kPa | ≈ 30 – 40 (high vacuum) | stays near the idle value with no road load; rises only under load | Restricted exhaust if MAP rises (vacuum falls) as rpm climbs |
 C0556,wiki/10_nonstart_diagnostics.md,92,7de8be21c5,,| `ignition_advance_deg` | 5 – 15° BTDC | 25 – 40° BTDC | Knock retard if advance lags |
 C0557,wiki/10_nonstart_diagnostics.md,99,bcf12f5657,,| `calculated_engine_load_pct` | `$04` | Normalized to 100% at WOT regardless of altitude/boost | Load context in freeze frame |
 C0558,wiki/10_nonstart_diagnostics.md,100,86218978f6,,| `absolute_engine_load_pct` | `$43` | Tracks actual air mass per intake stroke; correlates with VE | Volumetric efficiency monitoring |
