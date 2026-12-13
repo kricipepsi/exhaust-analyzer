@@ -48,6 +48,8 @@ _CUTOFF_MAP_COLLAPSE = 45.0    # wiki: BP §2 — MAP must be > 45 kPa for colla
 _CUTOFF_VE_CONTAMINATION = 65.0  # wiki: §6.4 — VE% below which MAF contamination triggers
 _CUTOFF_TFT_CONTAMINATION = 15.0  # wiki: §6.4 — TFT > 15% for MAF contamination
 _CUTOFF_VE_SKEW = 85.0         # wiki: §6.4 (T-AUD-96) — VE% above which sensor skew triggers
+_VE_PCT_MIN = 0.0              # wiki: §6.4 — lower payload bound (payload.py ve_pct ge=0.0)
+_VE_PCT_MAX = 200.0            # wiki: §6.4 — upper payload bound (payload.py ve_pct le=200.0)
 
 # wiki: §10.2 — branches that do not use MAF sensor
 _MAP_ONLY_STRATEGIES = frozenset({AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY.value})
@@ -85,15 +87,25 @@ class VEEngine:
         )
 
         if strategy == AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK:
-            return self._ve_dual(pids, displacement)
+            ve_pct, maf_status, map_status, validity = self._ve_dual(pids, displacement)
+        elif strategy == AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY:
+            ve_pct, maf_status, map_status, validity = self._ve_map_only(pids, bucket, displacement)
+        elif strategy == AirMeteringStrategy.MAF_ONLY:
+            ve_pct, maf_status, map_status, validity = self._ve_maf_only(pids, bucket, displacement)
+        else:
+            raise AirMeteringStrategyError(f"Unknown air_metering_strategy: {strategy}")
 
-        if strategy == AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY:
-            return self._ve_map_only(pids, bucket, displacement)
+        if ve_pct is not None and not (_VE_PCT_MIN <= ve_pct <= _VE_PCT_MAX):
+            logger.warning(
+                "Computed VE out of payload bounds [%.1f, %.1f]: raw_ve_pct=%.4f; "
+                "returning 0.0 sentinel with VEValidity.UNKNOWN",
+                _VE_PCT_MIN,
+                _VE_PCT_MAX,
+                ve_pct,
+            )
+            return (0.0, maf_status, map_status, VEValidity.UNKNOWN)
 
-        if strategy == AirMeteringStrategy.MAF_ONLY:
-            return self._ve_maf_only(pids, bucket, displacement)
-
-        raise AirMeteringStrategyError(f"Unknown air_metering_strategy: {strategy}")
+        return (ve_pct, maf_status, map_status, validity)
 
     # ------------------------------------------------------------------
     # DUAL_MAF_MAP_CROSSCHECK — standard formula §10.1
@@ -111,7 +123,10 @@ class VEEngine:
         if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
-        ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, iat or 25.0)
+        if rpm > 0 and (maf == 0.0 or map_kpa == 0.0):
+            return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
+
+        ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)
         validity = self._classify_validity(ve_pct, pids)
         return (ve_pct, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, validity)
 
@@ -133,11 +148,14 @@ class VEEngine:
         if map_kpa is None or rpm is None or rpm == 0 or displacement is None:
             return (None, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
+        if rpm > 0 and map_kpa == 0.0:
+            return (0.0, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
+
         target_ve = self._expected_ve(bucket, AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY)
         if target_ve is None:
             return (None, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
-        iat_k = (iat or 25.0) + K_OFFSET  # wiki: §10.1
+        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: §10.1
         # wiki: §10.2 — MAP_ONLY emulation (corrected units)
         emulated_maf = (
             map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
@@ -145,7 +163,7 @@ class VEEngine:
             * target_ve
         )
 
-        ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, iat or 25.0)
+        ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)
         # wiki: §6.4 UNKNOWN — no independent cross-check possible (emulated MAF algebraically cancels)
         validity = VEValidity.UNKNOWN
         return (ve_pct, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, validity)
@@ -168,18 +186,21 @@ class VEEngine:
         if maf is None or rpm is None or rpm == 0 or displacement is None:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)
 
+        if rpm > 0 and maf == 0.0:
+            return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)
+
         target_ve = self._expected_ve(bucket, AirMeteringStrategy.MAF_ONLY)
         if target_ve is None:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)
 
-        iat_k = (iat or 25.0) + K_OFFSET  # wiki: §10.1
+        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: §10.1
         # wiki: §10.2 — MAF_ONLY back-calculation (corrected units)
         inferred_map = (
             maf * R_GAS * iat_k
             / ((rpm / 60.0) * (displacement / 2.0) * MM_AIR * target_ve)
         )
 
-        ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, iat or 25.0)
+        ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, 25.0 if iat is None else iat)
         # wiki: §6.4 UNKNOWN — no independent cross-check possible (back-calculated MAP algebraically cancels)
         validity = VEValidity.UNKNOWN
         return (ve_pct, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, validity)
@@ -227,7 +248,7 @@ class VEEngine:
         """Classify VE result against fault triggers per §6.4 / §10.3.
 
         FAULT_VE_IDLE_COLLAPSE:  ve < 50 AND bucket=STABILIZED_IDLE AND MAP > 45 kPa
-        FAULT_MAF_CONTAMINATION: ve < 65 AND bucket∈{STRESS_IDLE, REGULATORY_HIGH_IDLE} AND TFT > 15
+        FAULT_MAF_CONTAMINATION: ve < 65 AND bucket=STRESS_IDLE AND TFT > 15
         FAULT_VE_SENSOR_SKEW:    ve > 85 AND bucket=STABILIZED_IDLE AND induction=NATURALLY_ASPIRATED
         UNKNOWN:                 insufficient inputs (handled by callers returning UNKNOWN)
         VALID:                   otherwise
@@ -252,12 +273,9 @@ class VEEngine:
         ):
             return VEValidity.FAULT_VE_IDLE_COLLAPSE
 
-        # FAULT_MAF_CONTAMINATION — wiki: §6.4
+        # FAULT_MAF_CONTAMINATION — wiki: §6.4 / §10.3 (STRESS_IDLE only)
         if (
-            bucket_raw in (
-                RpmStateBucket.STRESS_IDLE.value,
-                RpmStateBucket.REGULATORY_HIGH_IDLE.value,
-            )
+            bucket_raw == RpmStateBucket.STRESS_IDLE.value
             and ve_pct < _CUTOFF_VE_CONTAMINATION
             and tft is not None
             and tft > _CUTOFF_TFT_CONTAMINATION

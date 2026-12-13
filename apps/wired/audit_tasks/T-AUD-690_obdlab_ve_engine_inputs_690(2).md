@@ -88,6 +88,8 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/obdlab/obdlab/core/ve_engine.py` (MODIFY: R1-R4)
 - `repo/labs/obdlab/obdlab/core/sensor_signal_translator.py` (MODIFY: R3, only if the bound check lives in translate())
 - `repo/labs/obdlab/tests/unit/test_t_aud_690_ve_inputs.py` (CREATE)
+- `repo/labs/obdlab/tests/unit/test_ve_engine.py` (MODIFY: R5, `test_maf_contamination_regulatory_high_idle` now pins the R4 behaviour: no FAULT_MAF_CONTAMINATION at REGULATORY_HIGH_IDLE)
+- `repo/labs/obdlab/tests/pid_logset/logset.json` (MODIFY: R5, only case `pid_case_18_maf_contamination`: move it into the STRESS_IDLE bucket (its rpm and expected `rpm_state_bucket`) so it still expects FAULT_MAF_CONTAMINATION and `test_pid_logset_wiring_gate.py:144` keeps holding; T-AUD-689 edits case 29 of the same file, leave every other case alone)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-690.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-690.md` (CREATE)
 
