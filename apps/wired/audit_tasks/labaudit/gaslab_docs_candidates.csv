@@ -27,7 +27,7 @@ C0025,docs/PRD_GASLab.md,84,0d123e0b7a,,- P0: Brettschneider 5-gas lambda comput
 C0026,docs/PRD_GASLab.md,85,d9f2d95ffa,,- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 16 → VALID).
 C0027,docs/PRD_GASLab.md,86,8a1e4156c7,,- P0: Dilution screen (CO+CO₂ > 6.0 vol% → sample not diluted).
 C0028,docs/PRD_GASLab.md,87,0bb8b05db9,,- P0: 34-fault ontology loaded from `gas_lab_ontology.yaml` with version control.
-C0029,docs/PRD_GASLab.md,88,560cd9c066,,"- P0: Priority-override rules (coolant 87, masking 85, cam-timing 82, collision 80, rich-timing 40)."
+C0029,docs/PRD_GASLab.md,88,33565691ab,,"- P0: Sequential definitive-override rules in `rule_engine._definitive_match` (low-triangle air-ingress fast path, `EXTERNAL_O2_SUSPECT` + `fuel_trim` disambiguation, `sample_validity` `INVALID` gate, coolant-intrusion [priority 87], masking [85], cam-timing [82], RPM-differential routes, collision [80], rich cam-timing fallback [40])."
 C0030,docs/PRD_GASLab.md,89,88090a380e,,"- P0: DNA-gated fault suppression (6 gates: `has_catalyst` × 2, `fuel_delivery_type` × 2, `egr_equipped` × 2)."
 C0031,docs/PRD_GASLab.md,90,729cb8d451,,"- P0: Dual-RPM input (`reading_high`) with RPM-differential family separation (cam timing, lean-vs-cam, catalyst weak-vs-dead, mechanical-wear leaves)."
 C0032,docs/PRD_GASLab.md,91,5591a9a66f,,"- P0: Per-vehicle CoC overrides — `target_lambda_v112` λ window, Euro-scaled CO/HC ceilings, wideband O₂-bias calibration."
@@ -45,7 +45,7 @@ C0043,docs/PRD_GASLab.md,121,7ee0f0e2f6,,- Timing taxonomy 32 → 34 (`WRONG_VAL
 C0044,docs/PRD_GASLab.md,123,e6ffbe1ef8,,"- Per-vehicle CoC `target_lambda_v112` window, Euro-class CO/HC scaling, wideband O₂-bias calibration."
 C0045,docs/PRD_GASLab.md,124,1fa5490de7,NON_DOMAIN,- `lambda_measured` payload field (T-FX-7 no-OBD fallback).
 C0046,docs/PRD_GASLab.md,126,3da115b399,NON_DOMAIN,### Explicitly Deferred (v2+)
-C0047,docs/PRD_GASLab.md,128,f42a79b6b2,,- Cross-lab enum mirror: `OBD_VOCABULARY.md §17` / COMLab schema still at 32 — the breaking change is intentionally divergent until coordinated.
+C0047,docs/PRD_GASLab.md,128,f24bb51e15,,- Cross-lab enum mirror: synced — both `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` declare all 35 values (34 fault signatures + `UNCLASSIFIED`).
 C0048,docs/PRD_GASLab.md,129,45a042ea97,,- Full `differentiator_edges` resolution of the near-identical triplet at single-point idle (`FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS`).
 C0049,docs/PRD_GASLab.md,134,6d706c8db6,,1. KR1–KR4 all pass in CI.
 C0050,docs/PRD_GASLab.md,135,dad4e2cafc,,2. `test_ontology.py` confirms 34 faults and the 6 DNA-gated entries; the YAML also declares 1 `requires_dtc` key (read by no code) and 4 catch-alls (T-AUD-16).
@@ -119,7 +119,7 @@ C0117,docs/HLD_GASLab.md,204,16def71bc0,,| Import isolation | 0 cross-lab Python
 C0118,docs/HLD_GASLab.md,205,47745ce2b9,,| Schema drift | 0 enum drift between ontology and `GAS_VOCABULARY.md` |
 C0119,docs/HLD_GASLab.md,206,48937e6a7d,NON_DOMAIN,"| Determinism | Same inputs → same output always (frozen models; `process()` re-reads `gas_lab_ontology.yaml` on every call, which is file I/O but deterministic while the file is unchanged, T-AUD-16) |"
 C0120,docs/HLD_GASLab.md,210,7b03b03e7c,NON_DOMAIN,## 9. Known Gaps
-C0121,docs/HLD_GASLab.md,214,d3e9b5aaa3,,| Cross-lab enum mirror | `OBD_VOCABULARY.md §17` / COMLab schema still at 32; GASLab side intentionally divergent until the coordinated breaking change lands | Tracked |
+C0121,docs/HLD_GASLab.md,214,39db920b62,,| Cross-lab enum mirror | `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` are in sync at 35 values (34 fault signatures + `UNCLASSIFIED`) | Closed |
 C0122,docs/HLD_GASLab.md,215,4c62a0fa1c,,| T-P5-1b | Near-identical triplet `FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS` — resolved at single-point idle only; full differentiator edges still v2 | Partially addressed via RPM-differential |
 C0123,docs/HLD_GASLab.md,216,8a69088fdc,,"| Ontology header | `gas_lab_ontology.yaml` header comment still reads ""32 fault entries / version 1.0"" while it carries 34 — code-side cleanup, not a doc concern | Tracked (coder) |"
 C0124,docs/HLD_GASLab.md,217,3b9cf466fc,NON_DOMAIN,"| `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` scope | Ontology `operating_state` still `STABILIZED_IDLE` for all faults; high-idle enters via `reading_high` discriminators, not as a separate operating state | v2 |"
@@ -350,7 +350,7 @@ C0348,docs/DLD_GASLab.md,257,91e81a0b54,NON_DOMAIN,## 10. `family_map.py`
 C0349,docs/DLD_GASLab.md,259,08a15c2e9c,,"`CANONICAL_FAMILIES` (frozenset of 13 fusion families mirrored from COMLabSimple) and `SIGNATURE_TO_FAMILY` (exhaustive `ChemicalSignature` → family map across all 34 values). Local mirror, no cross-lab import. Used by `test_family_map.py`, not by `process()`."
 C0350,docs/DLD_GASLab.md,263,dfa594cecd,NON_DOMAIN,## 11. `gas_lab_ontology.yaml` Schema
 C0351,docs/DLD_GASLab.md,266,38aa5d6ae5,,"version: ""1.0""                                # NB: header still reads 32/1.0; carries 34 faults (coder cleanup)"
-C0352,docs/DLD_GASLab.md,267,784812a21b,,"scope: ""Petrol 1990-2020 / 5-gas / warm-only"""
+C0352,docs/DLD_GASLab.md,267,5540e7615b,,"scope: ""Petrol 1990-2010 / 5-gas / warm-only"""
 C0353,docs/DLD_GASLab.md,269,ae9d5c5502,,"exhaust_gas_triangle: { sum_valid_min: 14.0, sum_valid_max: 16.0, sum_external_o2_max: 18.0 }"
 C0354,docs/DLD_GASLab.md,270,93e5d7fb3b,,dilution_screen:      { co_plus_co2_floor: 6.0 }
 C0355,docs/DLD_GASLab.md,272,76dd9877bc,,"collision_rule:    { co_tier_max: 0.45, o2_threshold: 2.0, triangle_sum_threshold: 16.0, hc_max: 100 }"
@@ -465,7 +465,7 @@ C0463,docs/ADR_GASLab.md,158,6bc3c3e4f2,,## ADR-0007: Retire `WRONG_VALVE_TIMING
 C0464,docs/ADR_GASLab.md,160,17d648191c,NON_DOMAIN,**Status:** Accepted (2026-06-03)
 C0465,docs/ADR_GASLab.md,162,06df4e9c9e,,"**Context.** The single `WRONG_VALVE_TIMING` value conflated distinct, separately diagnosable cam-timing states. Source research (the 1990–2010 petrol-timings document) describes five first-class timing states: two ignition (retained) and three cam-system-specific."
 C0466,docs/ADR_GASLab.md,164,b2e4437b54,,"**Decision.** Retire `WRONG_VALVE_TIMING` and add `CAM_TIMING_RETARDED_MAP`, `CAM_TIMING_RETARDED_MAF`, and `CAM_TIMING_ADVANCED`, bringing the contract surface to **34** values. These states are marked `SPECIFIC`, not `DEFINITIVE`: the tailpipe cannot prove cam phase alone. The GASLab enum and ontology are revised first; the canonical `OBD_VOCABULARY.md §17` mirror, `SEMANTIC_CONTRACT.md`, and the COMLab schema are updated in a **coordinated cross-lab change**. Until that lands, the GASLab side is intentionally divergent."
-C0467,docs/ADR_GASLab.md,169,d96231fbd9,,"- Negative: a temporary, deliberate enum divergence between GASLab (34) and the COMLab-side mirror (32) until the breaking change is coordinated — tracked, not silent."
+C0467,docs/ADR_GASLab.md,169,482917702c,,"- Negative: a temporary, deliberate enum divergence between GASLab and the COMLab-side mirror until the breaking change was coordinated — tracked, not silent (resolved: both `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` now declare all 35 values — 34 fault signatures + `UNCLASSIFIED`)."
 C0468,docs/ADR_GASLab.md,173,1b7a632aba,NON_DOMAIN,1. *Keep `WRONG_VALVE_TIMING` and sub-type it with a side field.* Rejected — adds a field with no clean consumer and hides three diagnoses behind one label.
 C0469,docs/ADR_GASLab.md,174,27f6308eb5,NON_DOMAIN,2. *Add the three states but keep `WRONG_VALVE_TIMING` as an alias.* Rejected — leaves a dead enum value and stale routing.
 C0470,docs/ADR_GASLab.md,176,2dd10a9b3f,,"**References.** `wiki/CHANGE_v2.1_timing_taxonomy.md`; `GAS_VOCABULARY §3, §21`; ADR-0008."

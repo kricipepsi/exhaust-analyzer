@@ -17,38 +17,38 @@ K0015,labs/vinlab/vinlab/decoder.py,319,c5e9997780,NON_DOMAIN,number_of_banks = 
 K0016,labs/vinlab/vinlab/decoder.py,385,126fcf3735,NON_DOMAIN,if disp_cc is not None and disp_cc > 0:
 K0017,labs/vinlab/vinlab/decoder.py,386,1e2d4f78cb,,displacement = disp_cc / 1000.0
 K0018,labs/vinlab/vinlab/decoder.py,405,d148347bb8,NON_DOMAIN,"banks = 2 if db_dict.get(""is_v_engine"") or csv_config.startswith(""BOXER"") else 1"
-K0019,labs/vinlab/vinlab/decoder.py,415,7b9df44112,,"model_year if model_year is not None else 2000,"
-K0020,labs/vinlab/vinlab/decoder.py,419,22801df041,,"downstream_o2_present=(model_year is not None and model_year >= 1996),  # source: OBD-II mandate"
-K0021,labs/vinlab/vinlab/decoder.py,457,7b9df44112,,"model_year if model_year is not None else 2000,"
-K0022,labs/vinlab/vinlab/decoder.py,460,22801df041,,"downstream_o2_present=(model_year is not None and model_year >= 1996),  # source: OBD-II mandate"
-K0023,labs/vinlab/vinlab/decoder.py,504,569c930b4e,NON_DOMAIN,if cylinder_count == 0:
-K0024,labs/vinlab/vinlab/decoder.py,511,40fa5a77e3,NON_DOMAIN,if hint.count > 0:
-K0025,labs/vinlab/vinlab/decoder.py,518,09802e7111,NON_DOMAIN,if number_of_banks == 1 and (
-K0026,labs/vinlab/vinlab/decoder.py,519,d98ab30ce9,NON_DOMAIN,"hint.config[:1] in (""V"", ""W"") or hint.config.startswith(""BOXER"")"
-K0027,labs/vinlab/vinlab/decoder.py,521,c5e9997780,NON_DOMAIN,number_of_banks = 2
-K0028,labs/vinlab/vinlab/decoder.py,593,50426a2b9c,,if len(vin) != 17:
-K0029,labs/vinlab/vinlab/decoder.py,699,4092cc82e4,NON_DOMAIN,"if isinstance(vref_cylinders, int) and vref_cylinders > 0:"
-K0030,labs/vinlab/vinlab/decoder.py,785,898de7c7d8,NON_DOMAIN,if vin[:3] in _OPSI_CHECKSUM_CORRUPT_PREFIXES:
-K0031,labs/vinlab/vinlab/decoder.py,793,b0ed83e34d,NON_DOMAIN,"if vin[8] not in ""123456789X"":"
-K0032,labs/vinlab/vinlab/decoder.py,796,089c6a310d,NON_DOMAIN,total = 0
-K0033,labs/vinlab/vinlab/decoder.py,801,60e39d4c90,NON_DOMAIN,"val = _TRANSLITERATION.get(char, 0)"
-K0034,labs/vinlab/vinlab/decoder.py,804,f7c900edc2,,remainder = total % 11
-K0035,labs/vinlab/vinlab/decoder.py,805,72e2938d21,,"expected = ""X"" if remainder == 10 else str(remainder)"
-K0036,labs/vinlab/vinlab/decoder.py,806,8e3fccdc68,NON_DOMAIN,return expected == vin[8]
-K0037,labs/vinlab/vinlab/decoder.py,832,29c17c3a7b,NON_DOMAIN,vds_slice = vin[3:8]
-K0038,labs/vinlab/vinlab/decoder.py,833,6c972cea4e,NON_DOMAIN,pos_8_char = vin[7]
-K0039,labs/vinlab/vinlab/decoder.py,847,a9d765e96e,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
-K0040,labs/vinlab/vinlab/decoder.py,864,aac7b805d2,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
-K0041,labs/vinlab/vinlab/decoder.py,880,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
-K0042,labs/vinlab/vinlab/decoder.py,881,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
-K0043,labs/vinlab/vinlab/decoder.py,886,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
-K0044,labs/vinlab/vinlab/decoder.py,906,438ba6edc2,NON_DOMAIN,year_char = vin[9]
-K0045,labs/vinlab/vinlab/decoder.py,909,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
-K0046,labs/vinlab/vinlab/decoder.py,916,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
-K0047,labs/vinlab/vinlab/models.py,193,9bdfefa849,,engine_displacement_liters: float = 0.0
-K0048,labs/vinlab/vinlab/models.py,194,b38f0550fe,NON_DOMAIN,cylinder_count: int = 0
-K0049,labs/vinlab/vinlab/models.py,195,8cf63861fa,NON_DOMAIN,number_of_banks: int = 1
-K0050,labs/vinlab/vinlab/models.py,215,3e0166b8c5,,stress_idle_rpm_target: int = 3750
+K0019,labs/vinlab/vinlab/decoder.py,414,7b9df44112,,"model_year if model_year is not None else 2000,"
+K0020,labs/vinlab/vinlab/decoder.py,418,22801df041,,"downstream_o2_present=(model_year is not None and model_year >= 1996),  # source: OBD-II mandate"
+K0021,labs/vinlab/vinlab/decoder.py,456,7b9df44112,,"model_year if model_year is not None else 2000,"
+K0022,labs/vinlab/vinlab/decoder.py,459,22801df041,,"downstream_o2_present=(model_year is not None and model_year >= 1996),  # source: OBD-II mandate"
+K0023,labs/vinlab/vinlab/decoder.py,503,569c930b4e,NON_DOMAIN,if cylinder_count == 0:
+K0024,labs/vinlab/vinlab/decoder.py,510,40fa5a77e3,NON_DOMAIN,if hint.count > 0:
+K0025,labs/vinlab/vinlab/decoder.py,517,09802e7111,NON_DOMAIN,if number_of_banks == 1 and (
+K0026,labs/vinlab/vinlab/decoder.py,518,d98ab30ce9,NON_DOMAIN,"hint.config[:1] in (""V"", ""W"") or hint.config.startswith(""BOXER"")"
+K0027,labs/vinlab/vinlab/decoder.py,520,c5e9997780,NON_DOMAIN,number_of_banks = 2
+K0028,labs/vinlab/vinlab/decoder.py,592,50426a2b9c,,if len(vin) != 17:
+K0029,labs/vinlab/vinlab/decoder.py,698,4092cc82e4,NON_DOMAIN,"if isinstance(vref_cylinders, int) and vref_cylinders > 0:"
+K0030,labs/vinlab/vinlab/decoder.py,783,898de7c7d8,NON_DOMAIN,if vin[:3] in _OPSI_CHECKSUM_CORRUPT_PREFIXES:
+K0031,labs/vinlab/vinlab/decoder.py,791,b0ed83e34d,NON_DOMAIN,"if vin[8] not in ""123456789X"":"
+K0032,labs/vinlab/vinlab/decoder.py,794,089c6a310d,NON_DOMAIN,total = 0
+K0033,labs/vinlab/vinlab/decoder.py,799,60e39d4c90,NON_DOMAIN,"val = _TRANSLITERATION.get(char, 0)"
+K0034,labs/vinlab/vinlab/decoder.py,802,f7c900edc2,,remainder = total % 11
+K0035,labs/vinlab/vinlab/decoder.py,803,72e2938d21,,"expected = ""X"" if remainder == 10 else str(remainder)"
+K0036,labs/vinlab/vinlab/decoder.py,804,8e3fccdc68,NON_DOMAIN,return expected == vin[8]
+K0037,labs/vinlab/vinlab/decoder.py,830,29c17c3a7b,NON_DOMAIN,vds_slice = vin[3:8]
+K0038,labs/vinlab/vinlab/decoder.py,831,6c972cea4e,NON_DOMAIN,pos_8_char = vin[7]
+K0039,labs/vinlab/vinlab/decoder.py,845,a9d765e96e,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
+K0040,labs/vinlab/vinlab/decoder.py,862,aac7b805d2,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
+K0041,labs/vinlab/vinlab/decoder.py,878,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
+K0042,labs/vinlab/vinlab/decoder.py,879,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
+K0043,labs/vinlab/vinlab/decoder.py,884,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
+K0044,labs/vinlab/vinlab/decoder.py,904,438ba6edc2,NON_DOMAIN,year_char = vin[9]
+K0045,labs/vinlab/vinlab/decoder.py,907,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
+K0046,labs/vinlab/vinlab/decoder.py,914,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
+K0047,labs/vinlab/vinlab/models.py,195,9bdfefa849,,engine_displacement_liters: float = 0.0
+K0048,labs/vinlab/vinlab/models.py,196,b38f0550fe,NON_DOMAIN,cylinder_count: int = 0
+K0049,labs/vinlab/vinlab/models.py,197,8cf63861fa,NON_DOMAIN,number_of_banks: int = 1
+K0050,labs/vinlab/vinlab/models.py,217,3e0166b8c5,,stress_idle_rpm_target: int = 3750
 K0051,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,38,887e9cd7ff,NON_DOMAIN,count: int = 0
 K0052,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,50,883acdab00,NON_DOMAIN,if disp <= 0:
 K0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,c6a610317a,,if disp <= 0.8:

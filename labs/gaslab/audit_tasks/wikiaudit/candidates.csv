@@ -876,7 +876,7 @@ C0875,wiki/CHANGE_v2.1_timing_taxonomy.md,83,e092914db6,,"- **CAM_TIMING_ADVANCE
 C0876,wiki/CHANGE_v2.1_timing_taxonomy.md,86,7067b164b1,NON_DOMAIN,"- **WRONG_VALVE_TIMING** — retired v1 value, not in current enum. Consumer: none (intentional retirement)."
 C0877,wiki/CHANGE_v2.1_timing_taxonomy.md,87,9896c91dd9,NON_DOMAIN,"- **Cross-lab follow-up** — OBD_VOCABULARY §17 mirror, SEMANTIC_CONTRACT.md, COMLab schema, resolution.py rebinding, test suite update. Consumer: coordinated cross-lab session (GAS_VOCABULARY §21)."
 C0878,docs/GAS_VOCABULARY.md,25,57ee32e0b1,NON_DOMAIN,**Status:** v2.2 (2026-06-10). Companion to the GAS wiki v2 — the **chunked set** (`wiki/00_index.md` … `11_sources_appendices.md`); the single-file `GAS_WIKI.md` mirror was retired to ARCHIVE on 2026-06-10. Wiki is the reasoning grammar; this is the contract layer. Supersedes v1.1 (2026-05-23). See §21 change log.
-C0879,docs/GAS_VOCABULARY.md,27,53f6dc0a93,,"**Scope:** petrol vehicles 1990 – 2010 (Euro 1 – Euro 5), manually-entered analyser data — no live OBD streaming. 5-gas analysers only. (Scope narrowed from 1990–2020 on 2026-06-03; post-2010 ""modern""/Euro 6-7 chemistry is out of scope. The ontology `scope` string still reads ""Petrol 1990-2020""; it is a label that no code reads, T-AUD-16.)"
+C0879,docs/GAS_VOCABULARY.md,27,5ff57ae953,,"**Scope:** petrol vehicles 1990 – 2010 (Euro 1 – Euro 5), manually-entered analyser data — no live OBD streaming. 5-gas analysers only. (Scope narrowed from 1990–2020 on 2026-06-03; post-2010 ""modern""/Euro 6-7 chemistry is out of scope. The ontology `scope` string matches: `""Petrol 1990-2010 / 5-gas / warm-only""`.)"
 C0880,docs/GAS_VOCABULARY.md,32,0d531f4655,,"- `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 — the canonical `ChemicalSignature` enum (still 32-value upstream; the GASLab side is now 35-value after the v2.1 timing-taxonomy revision — see §3, mirror update pending)."
 C0881,docs/GAS_VOCABULARY.md,33,7e1ebb75c1,,- GAS wiki chunks (`wiki/00_index.md` … `11_…md`) — section-cited throughout (e.g. `GASWIKI-02 §2.3`). The retired single-file `GAS_WIKI.md` is no longer a citation target.
 C0882,docs/GAS_VOCABULARY.md,37,e5ac0f4f81,NON_DOMAIN,## 1. Standards anchored
@@ -945,7 +945,7 @@ C0944,docs/GAS_VOCABULARY.md,173,7e35af76f0,,| `INCOMPLETE_OXIDATION` | none | 7
 C0945,docs/GAS_VOCABULARY.md,174,b509b2ac80,,| `INCOMPLETE_COMBUSTION` | none | 7.31 |
 C0946,docs/GAS_VOCABULARY.md,175,12877e6498,,| `COOLANT_LEAK_INTERNAL` | none | 7.32 |
 C0947,docs/GAS_VOCABULARY.md,176,e0990a673f,NON_DOMAIN,| `UNCLASSIFIED` | none (no fault box decides the reading; T-AUD-370) | — |
-C0948,docs/GAS_VOCABULARY.md,178,bc8df5e84e,NON_DOMAIN,"When DNA confidence is `PARTIAL` or `NONE`, the gated values fall out of the candidate set unless DNA still confirms the equipment. See wiki §10 for the full scope-shrinkage table."
+C0948,docs/GAS_VOCABULARY.md,178,d65617d67b,NON_DOMAIN,"DNA gates are applied strictly and unconditionally at every DNA confidence tier (`HIGH`, `PARTIAL`, `NONE`) in `resolution.apply_differentiators` (ADR-0005, ADR-0011): `PARTIAL` or `NONE` confidence does not shrink the candidate set (including the GDI, catalyst, and EGR gates); a gated fault is emitted whenever its DNA field matches and removed whenever it does not. On the `process()` path `confidence` gates only per-vehicle CoC overrides (`rule_engine._coc_adjust_normal_bounds` at `HIGH`, §11) and the ranking ceiling tier (`ranking.py`). See wiki §10 and §13 invariant 7."
 C0949,docs/GAS_VOCABULARY.md,182,15559eacec,NON_DOMAIN,## 4. `LambdaBand` enum
 C0950,docs/GAS_VOCABULARY.md,184,f2f378ae5a,NON_DOMAIN,"Discretised λ regions consumed by downstream reasoning. Source: wiki §5.6, §4.4."
 C0951,docs/GAS_VOCABULARY.md,188,3d81315a28,,"HEAVILY_RICH             = ""HEAVILY_RICH""             # λ < 0.92"
@@ -1204,7 +1204,7 @@ C1204,gaslab/data/gas_lab_ontology.yaml,4,c2389c9c4b,,# The 32 fault entries map
 C1205,gaslab/data/gas_lab_ontology.yaml,5,cd5b1c3c33,NON_DOMAIN,# Per-gas thresholds derive from GAS_VOCABULARY §10.1–§10.5.
 C1206,gaslab/data/gas_lab_ontology.yaml,7,d982c46b10,,# Format version 1.0.  Do not edit without a matching wiki change.
 C1207,gaslab/data/gas_lab_ontology.yaml,9,1574c58e35,,"version: ""1.0"""
-C1208,gaslab/data/gas_lab_ontology.yaml,10,784812a21b,,"scope: ""Petrol 1990-2020 / 5-gas / warm-only"""
+C1208,gaslab/data/gas_lab_ontology.yaml,10,5540e7615b,,"scope: ""Petrol 1990-2010 / 5-gas / warm-only"""
 C1209,gaslab/data/gas_lab_ontology.yaml,13,0b6628243d,NON_DOMAIN,# Validity gates — wiki: GAS_WIKI §6
 C1210,gaslab/data/gas_lab_ontology.yaml,18,6d8cf1d734,NON_DOMAIN,"citation: ""GAS_WIKI §6.1"""
 C1211,gaslab/data/gas_lab_ontology.yaml,20,e359ddb31b,,"Invariant CO + CO2 + O2 sum.  Outside [14, 18] halts evaluation."
