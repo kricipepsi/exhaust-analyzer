@@ -22,7 +22,7 @@ Read this first, every session, before any other action. (Paste this file as mes
 
 ## 2. Non-negotiables
 
-- **Fusion spine, built LAST:** COMLab consumes the four upstream labs' **verdicts** (`schemas/ingestion.py::OrchestratorInboundRequest`), not raw sensors. Its test harness therefore has **no master-row projection script** — full-chain master-row eval is the wired gate `apps/wired/harness/` (T-TH-12); do not duplicate it. The harness descriptor is **categorical** (`boxes={}`).
+- **Fusion spine, built LAST:** COMLab consumes the four upstream labs' **verdicts** (`schemas/ingestion.py::OrchestratorInboundRequest`), not raw sensors. Its test harness therefore has **no master-row projection script** — full-chain corpus eval is `audit/accuracy_20261213/accuracy_baseline.py` over `wired.composition.diagnose` (T-AUD-680; the old `apps/wired/harness/` link into ARCHIVE is removed, T-AUD-726); do not duplicate it. The harness descriptor is **categorical** (`boxes={}`).
 - **Harness scope (T-COMTST pack):** characterization + regression net only — no-crash + schema-valid + fail-closed + golden-master pins. **Accuracy/scoring is out of scope**, deferred behind Phase-0 **F1** (registry consolidation) + **GATE_DATA** per `wiki/12_corpus_eval_discipline.md`.
 - **Signal/noise:** every new field/enum/fault needs a named existing consumer in COMLab analytics or fault-atlas routing — or a proposal shipping its consumer in the same change (`comlab/config/proposals/`). "Future use" is not a consumer.
 - **No cross-lab Python imports** (mirror types locally). **Numeric literals carry a wiki cite** (`# wiki: §…`). Reports in `.md` only; archive, never delete.
