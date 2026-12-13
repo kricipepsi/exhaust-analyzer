@@ -228,10 +228,12 @@ def _build_layer_query(
     displacement_cc: int,
     window: int,
     engine_code_hint: str = "",
-) -> str:
-    """Build the combined SQL query for Layer 1/2/3.
+) -> tuple[str, tuple[str, ...]]:
+    """Build the combined SQL query for Layer 1/2/3 and its bound parameters.
     Layer 1: adds engine code normalization filter.
-    Layers 2/3: brand + displacement + year + petrol."""
+    Layers 2/3: brand + displacement + year + petrol.
+    matchcode and engine_code_hint go in as %s parameters, never spliced (T-AUD-732, F-P1-4);
+    the static LIKE literal is escaped to %% for mysql-connector's paramstyle."""
     matchcode = BRAND_TO_MATCHCODE.get(brand, brand.upper())
 
     base = f"""
@@ -250,20 +252,19 @@ JOIN engine_attributes ea_cap ON e.id = ea_cap.engineid
     AND ea_cap.attributetype = 'Capacity'
 JOIN engine_attributes ea_fuel ON e.id = ea_fuel.engineid
     AND ea_fuel.attributetype = 'FuelType'
-WHERE m.matchcode = '{matchcode}'
+WHERE m.matchcode = %s
   AND {_petrol_clause()}
-  AND {_year_clause()}
+  AND {_year_clause().replace('%', '%%')}
   AND {_displacement_clause(displacement_cc, window)}
 """
 
+    params: tuple[str, ...] = (matchcode,)
     if engine_code_hint:
-        base += (
-            f"  AND UPPER(REPLACE(e.description, ' ', '')) = "
-            f"UPPER(REPLACE('{engine_code_hint}', ' ', ''))\n"
-        )
+        base += "  AND UPPER(REPLACE(e.description, ' ', '')) = UPPER(REPLACE(%s, ' ', ''))\n"
+        params += (engine_code_hint,)
 
     base += "LIMIT 10;"
-    return base
+    return base, params
 
 
 def _to_int(value: object) -> int:
@@ -309,13 +310,13 @@ def query_tecadoc(
 
         # Layer 1: direct engine code match (only if hint available)
         if engine_code_hint:
-            sql = _build_layer_query(
+            sql, params = _build_layer_query(
                 brand, displacement_cc, LAYER_2_WINDOW, engine_code_hint
             )
             if dry_run:
                 print(f"  Layer 1 SQL: {sql[:200]}...")
             else:
-                cursor.execute(sql)
+                cursor.execute(sql, params)
                 for ktype_id, eng_id, eng_code, eng_ccm in cursor.fetchall():
                     cyl = _get_cylinder_count(_to_int(eng_id), cursor)
                     results.append({
@@ -331,11 +332,11 @@ def query_tecadoc(
 
         # Layer 2: brand + displacement ±75cc + year + petrol
         if not results:
-            sql = _build_layer_query(brand, displacement_cc, LAYER_2_WINDOW)
+            sql, params = _build_layer_query(brand, displacement_cc, LAYER_2_WINDOW)
             if dry_run:
                 print(f"  Layer 2 SQL: {sql[:200]}...")
             else:
-                cursor.execute(sql)
+                cursor.execute(sql, params)
                 for ktype_id, eng_id, eng_code, eng_ccm in cursor.fetchall():
                     cyl = _get_cylinder_count(_to_int(eng_id), cursor)
                     results.append({
@@ -351,11 +352,11 @@ def query_tecadoc(
 
         # Layer 3: widened displacement ±150cc
         if not results:
-            sql = _build_layer_query(brand, displacement_cc, LAYER_3_WINDOW)
+            sql, params = _build_layer_query(brand, displacement_cc, LAYER_3_WINDOW)
             if dry_run:
                 print(f"  Layer 3 SQL: {sql[:200]}...")
             else:
-                cursor.execute(sql)
+                cursor.execute(sql, params)
                 for ktype_id, eng_id, eng_code, eng_ccm in cursor.fetchall():
                     cyl = _get_cylinder_count(_to_int(eng_id), cursor)
                     results.append({
