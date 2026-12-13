@@ -87,34 +87,34 @@ def test_widget_to_payload_roundtrip():
     payload = build_diagnose_payload(widgets)
     
     assert payload["vin"] == "WBA4W9C5ZLYYYYYYY"
-    assert payload["triage"]["tier_1"] == "rough_idle_shudder"
-    assert payload["triage"]["tier_2"] == "constant_vibration_shudder"
-    assert payload["triage"]["occurs_during"] == "always"
-    assert payload["triage"]["engine_state"] == "running"
+    assert payload["triage"].get("tier_1") == "rough_idle_shudder"
+    assert payload["triage"].get("tier_2") == "constant_vibration_shudder"
+    assert payload["triage"].get("occurs_during") == "always"
+    assert payload["triage"].get("engine_state") == "running"
     
-    assert payload["gas"]["hc"] == 120
-    assert payload["gas"]["co"] == 0.5
-    assert payload["gas"]["co2"] == 14.5
-    assert payload["gas"]["o2"] == 0.4
-    assert payload["gas"]["nox"] == 30
-    assert payload["gas"]["lambda_measured"] == 1.01
+    assert payload["gas"].get("hc") == 120
+    assert payload["gas"].get("co") == 0.5
+    assert payload["gas"].get("co2") == 14.5
+    assert payload["gas"].get("o2") == 0.4
+    assert payload["gas"].get("nox") == 30
+    assert payload["gas"].get("lambda_measured") == 1.01
     
-    assert payload["obd"]["engine_rpm"] == 850
-    assert payload["obd"]["coolant_temp_c"] == 90.0
-    assert payload["obd"]["shrtft1"] == 2.5
-    assert payload["obd"]["longft1"] == 5.0
-    assert payload["obd"]["mass_airflow_gps"] == 3.4
+    assert payload["obd"].get("engine_rpm") == 850
+    assert payload["obd"].get("coolant_temp_c") == 90.0
+    assert payload["obd"].get("shrtft1") == 2.5
+    assert payload["obd"].get("longft1") == 5.0
+    assert payload["obd"].get("mass_airflow_gps") == 3.4
     assert "manifold_vacuum_kpa" not in payload["obd"]
     
-    assert payload["dtc"]["active_mil"] is True
-    assert payload["dtc"]["raw_dtcs"]["$03"] == ["P0171"]
-    assert payload["dtc"]["raw_dtcs"]["$07"] == ["P0300"]
-    assert "$0A" not in payload["dtc"]["raw_dtcs"]
-    assert payload["dtc"]["raw_mode06"]["MID_A2_TID_0B"] == 25.0
+    assert payload["dtc"].get("active_mil") is True
+    assert payload["dtc"].get("raw_dtcs", {}).get("$03") == ["P0171"]
+    assert payload["dtc"].get("raw_dtcs", {}).get("$07") == ["P0300"]
+    assert "$0A" not in payload["dtc"].get("raw_dtcs", {})
+    assert payload["dtc"].get("raw_mode06", {}).get("MID_A2_TID_0B") == 25.0
     
-    assert payload["dtc"]["raw_freeze_frame"]["calculated_load_pct"] == 30.0
-    assert payload["dtc"]["raw_freeze_frame"]["engine_rpm"] == 900
-    assert payload["dtc"]["raw_freeze_frame"]["fuel_system_status"] == "CL"
+    assert payload["dtc"].get("raw_freeze_frame", {}).get("calculated_load_pct") == 30.0
+    assert payload["dtc"].get("raw_freeze_frame", {}).get("engine_rpm") == 900
+    assert payload["dtc"].get("raw_freeze_frame", {}).get("fuel_system_status") == "CL"
 
 
 def test_map_input_is_not_sent() -> None:
@@ -131,7 +131,7 @@ def test_map_input_is_not_sent() -> None:
     }
     payload = build_diagnose_payload(widgets)
 
-    assert payload["obd"]["engine_rpm"] == 850
+    assert payload["obd"].get("engine_rpm") == 850
     assert "manifold_vacuum_kpa" not in payload["obd"]
 
 
@@ -259,8 +259,8 @@ def test_advanced_fields_mapping():
     payload = build_diagnose_payload(widgets)
 
     # Verify Gas delta fields
-    assert payload["gas"]["pre_post_cat_hc_delta_ppm"] == 90.0
-    assert payload["gas"]["pre_post_cat_co_delta_pct"] == 0.8
+    assert payload["gas"].get("pre_post_cat_hc_delta_ppm") == 90.0
+    assert payload["gas"].get("pre_post_cat_co_delta_pct") == 0.8
     assert "decel_co_pct" not in payload["gas"]
 
     # Verify OBD advanced fields
