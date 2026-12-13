@@ -56,7 +56,7 @@ def egr_intake_dilution() -> dict:
 def healthy_baseline() -> dict:
     """A clean Euro 6 idle reading — should produce no fault."""
     return {
-        "chemical_state": "STOICHIOMETRIC_BURN",
+        "chemical_state": "NORMAL_OPERATION",
         "gas_co": 0.05,
         "gas_hc": 8,
         "gas_co2": 14.8,

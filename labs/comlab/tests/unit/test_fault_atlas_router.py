@@ -350,7 +350,7 @@ def test_catalyst_override_no_trigger_without_p030x(
 def test_route_optimal_health_path(router_v2: FaultAtlasRouter) -> None:
     """When no rule fires, route() returns OPTIMAL_HEALTH."""
     req = _make_request(
-        chemical_state="STOICHIOMETRIC_BURN",
+        chemical_state="NORMAL_OPERATION",
         horizon="HORIZON_MODERN",
     )
     result = router_v2.route(_sanitized(req))
