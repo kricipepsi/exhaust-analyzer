@@ -135,7 +135,7 @@ class SensorSignalTranslator:
 
         # [4] VE computation (§10) — frozen if thermal gate triggered
         if analytics_frozen:
-            ve_pct_val: float = 0.0  # wiki: §10 — 0.0 sentinel when analytics frozen; ve_validity==UNKNOWN suppresses router use
+            ve_pct_val: float = 0.0  # design parameter, no wiki source (T-AUD-706) — 0.0 sentinel when analytics frozen; ve_validity==UNKNOWN suppresses router use
             maf_status = NodeMAFStatus.REAL_SENSOR_FEED
             map_status = NodeMAPStatus.REAL_SENSOR_FEED
             ve_validity = VEValidity.UNKNOWN
@@ -143,7 +143,7 @@ class SensorSignalTranslator:
             ve_pct_raw, maf_status, map_status, ve_validity = (
                 self._ve_engine.compute_ve(sanitized, rpm_bucket, dna_view)
             )
-            ve_pct_val = ve_pct_raw or 0.0  # wiki: §10 — None guard; 0.0 sentinel when None
+            ve_pct_val = ve_pct_raw or 0.0  # design parameter, no wiki source (T-AUD-706) — None guard; 0.0 sentinel when None
 
         # [5] O2 normalisation (§11) — frozen if thermal gate triggered
         if analytics_frozen:

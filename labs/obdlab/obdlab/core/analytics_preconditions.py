@@ -35,8 +35,8 @@ CKP_CMP_FAULT_DTCS: frozenset[str] = frozenset([
 # wiki: OBDLab_KG_Wiki.md §4.1 — coolant temp threshold for engine-warm gate (°C)
 ECT_WARM_THRESHOLD = 75  # wiki: OBDLab_KG_Wiki.md §4.1
 
-# wiki: §9 — throttle position threshold for WOT gate (%)
-WOT_THROTTLE_THRESHOLD = 90  # wiki: §9
+# design parameter, no wiki source (T-AUD-706) — throttle position threshold for WOT gate (%)
+WOT_THROTTLE_THRESHOLD = 90  # design parameter, no wiki source (T-AUD-706)
 
 
 class AnalyticsPreconditions:

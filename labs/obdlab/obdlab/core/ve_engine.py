@@ -46,7 +46,7 @@ _EXPECTED_VE: dict[tuple[str, str], float] = {
 _CUTOFF_VE_COLLAPSE = 50.0     # wiki: §6.4 — VE% below which idle VE collapse triggers
 _CUTOFF_MAP_COLLAPSE = 45.0    # wiki: BP §2 — MAP must be > 45 kPa for collapse trigger
 _CUTOFF_VE_CONTAMINATION = 65.0  # wiki: §6.4 — VE% below which MAF contamination triggers
-_CUTOFF_TFT_CONTAMINATION = 15.0  # wiki: §6.4 — TFT > 15% for MAF contamination
+_CUTOFF_TFT_CONTAMINATION = 15.0  # wiki: OBDLab_KG_Wiki.md §10.3 — TFT > 15% for MAF contamination
 _CUTOFF_VE_SKEW = 85.0         # wiki: §6.4 (T-AUD-96) — VE% above which sensor skew triggers
 _VE_PCT_MIN = 0.0              # wiki: §6.4 — lower payload bound (payload.py ve_pct ge=0.0)
 _VE_PCT_MAX = 200.0            # wiki: §6.4 — upper payload bound (payload.py ve_pct le=200.0)
@@ -155,7 +155,7 @@ class VEEngine:
         if target_ve is None:
             return (None, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
-        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: §10.1
+        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)
         # wiki: §10.2 — MAP_ONLY emulation (corrected units)
         emulated_maf = (
             map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
@@ -193,7 +193,7 @@ class VEEngine:
         if target_ve is None:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)
 
-        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: §10.1
+        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)
         # wiki: §10.2 — MAF_ONLY back-calculation (corrected units)
         inferred_map = (
             maf * R_GAS * iat_k

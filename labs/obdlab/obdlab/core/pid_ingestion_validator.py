@@ -24,7 +24,7 @@ _UNIT_CONVERSIONS = {
     "_lbmin": ("_gps", lambda v: v * 453.59237 / 60.0),      # wiki: §3.2 — lb/min → g/s (1 lb = 453.59237 g exactly; T-AUD-610)
 }
 
-_DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
+_DNA_RPM_HEADROOM = 1.05  # design parameter, no wiki source (T-AUD-706) — 5% headroom for redline overshoot
 _STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
 _INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
 
