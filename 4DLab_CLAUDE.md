@@ -1,6 +1,6 @@
 # 4DLab profile — 4DApp (Linux-adapted infra + canon)
 
-> **What this file is.** The former *parent* `4DLab/CLAUDE.md` (the "4DApp profile"),
+> **What this file is.** The former *parent* `4DLab_CLAUDE.md` (the "4DApp profile"),
 > adapted to the Linux Mint native host and brought **in-mount**. The architect
 > entrypoint (`CLAUDE.md`) and the coder canon (`AGENTS.md`) point here for the
 > infra (venv, inner loop, git ritual) and the load-bearing principle sections
@@ -175,7 +175,7 @@ applies** — there is one venv, built once, persistent.
 cd /agent_workspace
 uv venv --python 3.14 .venv-wired
 uv pip install --python .venv-wired/bin/python \
-  -e apps/wiredV2 -e labs/comlab -e labs/dnalab -e labs/dtclab \
+  -e apps/wired -e labs/comlab -e labs/dnalab -e labs/dtclab \
   -e labs/gaslab -e labs/obdlab -e labs/symptomlab -e labs/vinlab \
   pytest pytest-cov ruff pyright jsonschema
 ```

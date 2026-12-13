@@ -173,7 +173,7 @@ DNALab's contract surface is the `VehicleDNA` envelope. Confirm each by grep bef
 
 ## 6. Follow-ups for the owner (not authored as pack tasks)
 
-- A DNALab-vault-pack row should be added to the bootstrap table in `4DLab/CLAUDE.md` pointing here.
+- A DNALab-vault-pack row should be added to the bootstrap table in `4DLab_CLAUDE.md` pointing here.
 - **Prose-graph lift trigger.** If/when COMLab-A/B (the symptom-prior readers) ship **live** (no longer
   proposals), the research-prose wiki half (`90–94`) gains real consumers — at that point the owner can
   lift "skip graph testing" for DNALab and author the `v2_wiki`/`v2_docs` Pass-3 graphs + cross-check tier
