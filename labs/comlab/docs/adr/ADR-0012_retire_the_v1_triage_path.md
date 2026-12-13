@@ -13,7 +13,7 @@ registry shim, and the shim fills `fault_enrichment`. Deleted: `execute_triage_l
 
 **Consequences.**
 - ADR-0006 (registry and KG split) is superseded: there is no KG.
-- ADR-0008 and ADR-0010 keep their decisions; the `execute_triage_loop` host they name is gone.
+- ADR-0008 keeps its decision; ADR-0010 is superseded by this ADR (its v1 0.70 floor is gone; its catalyst-damage override stays live in `FaultAtlasRouter.route`; T-AUD-711). The `execute_triage_loop` host they name is gone.
 - OBD and DNA fields whose only reader was the v1 loop have no reader (ADR-0003); T-AUD-183 removes them or
   wires them into v2.
 

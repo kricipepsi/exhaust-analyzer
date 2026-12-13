@@ -500,9 +500,8 @@ COMLab's design must support an offline mode.)
 
 New KG content / new registry rules ship through the standard PR
 process (per the ruling recorded in `docs/adr/`): any qualified domain expert can open a PR
-against `comlab/config/`, an automated build-validation script
-(`COMLab_DLD.md` §7) lints the schemas and the cross-reference between
-registry and KG, and two reviewers must approve before merge. After
+against `registry/rules/` (the REG-V2 rule files; the v1 `comlab/config/` registry and the KG are deleted, ADR-0012),
+the registry tests check the rule schemas, and two reviewers must approve before merge. After
 merge the change rides the normal release train; no hot-patching of
 production COMLab.
 
