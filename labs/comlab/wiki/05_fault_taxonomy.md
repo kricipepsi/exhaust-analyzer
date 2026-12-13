@@ -59,7 +59,7 @@ so the v1 table below is not re-keyed.
 
 | Family | Rules | Rule ids |
 |---|---|---|
-| `cam_timing` | 10 | CT-001..CT-010 |
+| `cam_timing` | 9 | CT-001..CT-010 (CT-004 retired, T-AUD-326) |
 | `catalyst_failure` | 7 | CF-001..CF-007 |
 | `charging_system` | 2 | CS-001..CS-002 |
 | `ecu_fault` | 5 | EF-001..EF-005 |
