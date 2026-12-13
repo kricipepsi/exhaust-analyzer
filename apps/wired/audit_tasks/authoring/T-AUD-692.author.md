@@ -33,4 +33,4 @@ T-AUD-692: λ out of clamp raises; inHg gauge -> baro minus vacuum (18 -> 40.4 k
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 01 (2026-12-14, Cowork review): R1b added. R1 raise escaped diagnose() for wideband 0.65/1.35 (measured; base returns a verdict); route it to the OBD_INPUT_OUT_OF_RANGE abort in composition.py; +composition.py, +test_t_aud_692_wideband_abort.py in Files to touch. Lost alternative: keep the base clamp (rejected: F-C3-8 asks for a flag, not a silent clamp).

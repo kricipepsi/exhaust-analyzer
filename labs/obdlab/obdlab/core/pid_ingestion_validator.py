@@ -25,6 +25,8 @@ _UNIT_CONVERSIONS = {
 }
 
 _DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
+_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
+_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
 
 
 def _is_bool(value: object) -> bool:
@@ -234,6 +236,23 @@ class PIDIngestionValidator:
         for key, value in inputs.items():
             if not isinstance(key, str):
                 result[key] = value
+                continue
+
+            if key == "manifold_vacuum_inhg":
+                if "manifold_vacuum_kpa" not in inputs and value is not None:
+                    _require_finite_number(key, value)
+                    try:
+                        converted = _STANDARD_BARO_KPA - value * _INHG_TO_KPA
+                    except OverflowError as exc:  # int too large for float (T-AUD-112)
+                        raise PIDValidationError(f"{key}: value too large to convert") from exc
+                    if not math.isfinite(converted):
+                        raise PIDValidationError(f"{key}: value too large to convert")
+                    if converted <= 0:
+                        raise PIDValidationError(
+                            f"{key}={value} converts to non-positive absolute MAP "
+                            f"{converted:.2f} kPa (must be > 0)"
+                        )
+                    result["manifold_vacuum_kpa"] = converted
                 continue
 
             matched = False

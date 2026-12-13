@@ -122,17 +122,18 @@ def test_wideband_passthrough(normalizer, ratio):
 # Wideband — out-of-range
 # ==================================================================
 
-@pytest.mark.parametrize("ratio,expected_lambda", [
-    (0.69, 0.70),   # wiki: §11.2 — below 0.7 minimum → clamped to min
-    (1.31, 1.30),   # wiki: §11.2 — above 1.3 maximum → clamped to max
+@pytest.mark.parametrize("ratio", [
+    0.69,   # wiki: §11.2 — below 0.7 minimum → raises PIDValidationError (T-AUD-692 R1)
+    1.31,   # wiki: §11.2 — above 1.3 maximum → raises PIDValidationError (T-AUD-692 R1)
 ])
-def test_wideband_out_of_range_degrade(normalizer, ratio, expected_lambda):
-    """Wideband ratio outside [0.7, 1.3] returns O2_CHANNEL_FAULT with clamped lambda."""
+def test_wideband_out_of_range_degrade(normalizer, ratio):
+    """Wideband ratio outside [0.7, 1.3] raises PIDValidationError naming value and range."""
     dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
     pids = {"pid_wideband_equivalence_ratio": ratio}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
-    assert result_lambda == expected_lambda
-    assert mode == O2NormalizationMode.O2_CHANNEL_FAULT
+    with pytest.raises(PIDValidationError) as exc_info:
+        normalizer.normalize(pids, dna)
+    assert str(ratio) in str(exc_info.value)
+    assert "0.7" in str(exc_info.value) and "1.3" in str(exc_info.value)
 
 
 # ==================================================================

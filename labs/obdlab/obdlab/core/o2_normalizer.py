@@ -167,18 +167,11 @@ class O2Normalizer:
         if not math.isfinite(ratio):  # NaN fails every zone comparison (T-AUD-107)
             raise PIDValidationError(f"pid_wideband_equivalence_ratio must be finite, got {ratio}")
 
-        if ratio < _LAMBDA_MIN:
-            logger.info(
-                "o2_channel_fault: sensor=wideband ratio=%s action=clamp_to_min",
-                ratio,
+        if ratio < _LAMBDA_MIN or ratio > _LAMBDA_MAX:
+            raise PIDValidationError(
+                f"pid_wideband_equivalence_ratio={ratio} outside valid range "
+                f"[{_LAMBDA_MIN}, {_LAMBDA_MAX}]"
             )
-            return (_LAMBDA_MIN, O2NormalizationMode.O2_CHANNEL_FAULT, O2FailureMode.NO_FAULT)
-        if ratio > _LAMBDA_MAX:
-            logger.info(
-                "o2_channel_fault: sensor=wideband ratio=%s action=clamp_to_max",
-                ratio,
-            )
-            return (_LAMBDA_MAX, O2NormalizationMode.O2_CHANNEL_FAULT, O2FailureMode.NO_FAULT)
 
         # check persistent offset conditions
         ect = pids.get("coolant_temp_c")

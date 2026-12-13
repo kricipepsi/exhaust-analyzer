@@ -140,7 +140,7 @@ def test_convert_inhg_to_kpa():
     validator = _make_validator()
     result = validator.validate_and_convert({"manifold_vacuum_inhg": 10.0})
     assert "manifold_vacuum_inhg" not in result
-    assert result["manifold_vacuum_kpa"] == pytest.approx(33.86)
+    assert result["manifold_vacuum_kpa"] == pytest.approx(101.325 - 10.0 * 3.38639)
 
 
 def test_convert_lbmin_to_gps():
