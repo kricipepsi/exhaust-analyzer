@@ -1433,7 +1433,7 @@ C1433,gaslab/data/gas_lab_ontology.yaml,376,cac1f097a3,NON_DOMAIN,# --- §7.21 -
 C1434,gaslab/data/gas_lab_ontology.yaml,378,0b589b0536,NON_DOMAIN,"citation: ""GAS_WIKI §7.21"""
 C1435,gaslab/data/gas_lab_ontology.yaml,380,29b2946755,,rpm_dependent: true              # wiki: GAS_WIKI §7.21 — idle vs 2500 RPM matrix
 C1436,gaslab/data/gas_lab_ontology.yaml,381,bb8b9680c8,,clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.21 — HC drops sharply at 2500 RPM
-C1437,gaslab/data/gas_lab_ontology.yaml,383,852666ec49,,"hc:  { min: 75,  max: 250 }    # wiki: GAS_WIKI §7.21, vocab: GAS_VOCABULARY §10.1 minor_inefficiency"
+C1437,gaslab/data/gas_lab_ontology.yaml,383,dc458c6874,,"hc:  { min: 75,  max: 500 }    # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 300–500 (75–250 milder case), one fault at two severities (GK0091, T-AUD-635)"
 C1438,gaslab/data/gas_lab_ontology.yaml,384,7a0b462dca,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low"
 C1439,gaslab/data/gas_lab_ontology.yaml,385,9175d8db2c,,"co2: { min: 11.0, max: 14.5 }  # wiki: GAS_WIKI §7.21 — low–moderate"
 C1440,gaslab/data/gas_lab_ontology.yaml,386,f1aed57bbe,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low"

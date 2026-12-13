@@ -1587,7 +1587,7 @@ W1600,C1429,gaslab/data/gas_lab_ontology.yaml,367,NOx,0 – 50,ppm,"GDI_HPFP_INT
 W1601,C1430,gaslab/data/gas_lab_ontology.yaml,368,lambda,0.5 – 0.85,-,GDI_HPFP_INTERNAL_SEAL_LEAK,DIAGNOSTIC_THRESHOLD,W0570,
 W1602,C1435,gaslab/data/gas_lab_ontology.yaml,380,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W1603,C1436,gaslab/data/gas_lab_ontology.yaml,381,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
-W1604,C1437,gaslab/data/gas_lab_ontology.yaml,383,"HC (v1 range, superseded)",75 – 250,ppm,"WORN_VALVE_SEALS, idle, milder presentation",DIAGNOSTIC_THRESHOLD,W0586,uses the superseded v1 HC range (W0586); the current wiki idle vector gives HC 300–500 ppm (W0573)
+W1604,C1437,gaslab/data/gas_lab_ontology.yaml,383,HC,75 – 500,ppm,"WORN_VALVE_SEALS, idle (300–500 and the milder 75–250)",DIAGNOSTIC_THRESHOLD,,"spans the wiki idle band W0573 (300–500) and the milder W0586 (75–250): one fault at two severities, GK0091 (T-AUD-635)"
 W1605,C1438,gaslab/data/gas_lab_ontology.yaml,384,CO,0.0 – 0.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives CO 0.8–1.2 % at idle for this fault (W0574)
 W1606,C1439,gaslab/data/gas_lab_ontology.yaml,385,CO2,11.0 – 14.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 12.5–13.5 % at idle for this fault (W0575)
 W1607,C1440,gaslab/data/gas_lab_ontology.yaml,386,O2,0.0 – 0.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,W0576,
