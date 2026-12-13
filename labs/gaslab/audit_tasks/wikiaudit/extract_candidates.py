@@ -61,7 +61,7 @@ def coverage() -> int:
         have = {(r["file"], r["line"], r["sha"]) for r in csv.DictReader(fh)}
     miss = [r for r in rows() if not r["auto"] and (r["file"], str(r["line"]), r["sha"]) not in have]
     for r in miss:
-        print(f"MISSING {r['file']}:{r['line']} {r['text'][:80]}")
+        print(f"MISSING {r['file']}:{r['line']} {r['text']}")
     print(f"COVERAGE {'GAP' if miss else 'OK'} missing {len(miss)}")
     return 1 if miss else 0
 
@@ -69,6 +69,9 @@ def coverage() -> int:
 def main() -> None:
     if sys.argv[1:] == ["coverage"]:
         sys.exit(coverage())
+    if sys.argv[1:]:
+        print("usage: python -I extract_candidates.py [coverage]", file=sys.stderr)
+        sys.exit(2)
     found = rows()
     out = HERE / "candidates.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:

@@ -115,7 +115,7 @@ def coverage(lab: str, kind: str) -> int:
         have = {(r["file"], r["line"], r["sha"]) for r in csv.DictReader(fh)}
     miss = [r for r in extract_rows(lab, kind) if not r["auto"] and (r["file"], str(r["line"]), r["sha"]) not in have]
     for r in miss:
-        print(f"MISSING {r['file']}:{r['line']} {r['text'][:80]}")
+        print(f"MISSING {r['file']}:{r['line']} {r['text']}")
     print(f"COVERAGE {'GAP' if miss else 'OK'} {lab}/{kind} missing {len(miss)}")
     return 1 if miss else 0
 
