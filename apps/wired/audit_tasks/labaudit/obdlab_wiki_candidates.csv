@@ -402,3 +402,7 @@ C0400,wiki/OBDLab_KG_Wiki.md,1318,62d0811fe2,,| O₂ sensors (cross-ref) | maste
 C0401,wiki/OBDLab_KG_Wiki.md,1327,3560cbecb3,,*Document version: 5.0 — Reformatted 2026-05-18 to COMLab vocabulary wiki standard*
 C0402,wiki/OBDLab_KG_Wiki.md,1328,032a69366f,,"*Changes from v4.1: Added StrEnum declarations (§6), alias normalization table (§7), Physics Gate table (§4), explicit OBDLivePayload schema (§5), domain reference provenance headers. Content cross-referenced to OBD_VOCABULARY.md §11–21 rather than duplicated. 28 fault profiles retained in full.*"
 C0403,wiki/OBDLab_KG_Wiki.md,1329,e61e92d30f,,"*Stress Idle correction: second measurement point is VIN-derived stress idle RPM (typically 3750 RPM), not 2500 RPM.*"
+C0404,wiki/OBDLab_KG_Wiki.md,1331,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C0405,wiki/OBDLab_KG_Wiki.md,1333,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C0406,wiki/OBDLab_KG_Wiki.md,1334,578a97fd3e,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 269 claims in 223 facts;
+C0407,wiki/OBDLab_KG_Wiki.md,1335,7a892b07fc,,"CONFIRMED 71, PARTLY 110, DESIGN_PARAMETER 42; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"

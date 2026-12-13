@@ -1327,3 +1327,10 @@ Mode 06 MID `$A1–$A6+`: per-cylinder misfire accumulators. TID `$0B` = cumulat
 *Document version: 5.0 — Reformatted 2026-05-18 to COMLab vocabulary wiki standard*
 *Changes from v4.1: Added StrEnum declarations (§6), alias normalization table (§7), Physics Gate table (§4), explicit OBDLivePayload schema (§5), domain reference provenance headers. Content cross-referenced to OBD_VOCABULARY.md §11–21 rather than duplicated. 28 fault profiles retained in full.*
 *Stress Idle correction: second measurement point is VIN-derived stress idle RPM (typically 3750 RPM), not 2500 RPM.*
+
+## Final version (2026-12-13)
+
+This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 269 claims in 223 facts;
+CONFIRMED 71, PARTLY 110, DESIGN_PARAMETER 42; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.

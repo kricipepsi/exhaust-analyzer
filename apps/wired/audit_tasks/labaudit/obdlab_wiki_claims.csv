@@ -397,3 +397,5 @@ OW0395,C0400,wiki/OBDLab_KG_Wiki.md,1318,,,,,NON_DOMAIN,,
 OW0396,C0401,wiki/OBDLab_KG_Wiki.md,1327,,,,,NON_DOMAIN,,
 OW0397,C0402,wiki/OBDLab_KG_Wiki.md,1328,,,,,NON_DOMAIN,,
 OW0398,C0403,wiki/OBDLab_KG_Wiki.md,1329,stress-idle reading speed,~3750,rpm,"stress idle, typical",INTERNAL_PARAMETER,,differs from CW0422 (~3750); RESOLVED wiki edit: VIN stress idle typically 3750 (was ~4000)
+OW0399,C0406,wiki/OBDLab_KG_Wiki.md,1334,,,,,NON_DOMAIN,,
+OW0400,C0407,wiki/OBDLab_KG_Wiki.md,1335,,,,,NON_DOMAIN,,
