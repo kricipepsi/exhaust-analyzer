@@ -44,6 +44,7 @@ OBDLab flags an out-of-range wideband λ instead of clamping it silently, and co
 
 ### Rulings that bind ###
 - **R1 Wideband (F-C3-8).** In `o2_normalizer.py`, a wideband equivalence ratio outside the normalizer's clamp range raises `PIDValidationError` naming the value and the range, as the non-finite case already does. Inside the range nothing changes.
+- **R1b Correction 01 (Cowork review, 2026-12-14).** R1's raise must not escape `wired.composition.diagnose`. Measured on this worktree: a v7 case with `pid_wideband_equivalence_ratio` 0.65 or 1.35 makes `diagnose()` raise `PIDValidationError`; on the base it returns a verdict. The UI's AFR widget (10-20) sends λ 0.68-1.36, so user input reaches it. Fix in `apps/wired/wired/composition.py`: for a wideband ratio outside OBDLab's `_LAMBDA_MIN`-`_LAMBDA_MAX` (import the bounds from `obdlab.core.o2_normalizer`, never copy the numbers), `diagnose()` returns the same structured abort as any other bad OBD reading, error code `OBD_INPUT_OUT_OF_RANGE`, its message naming the key and the range. Do not add the key to `_OBD_RAW_RANGES` (that table is the raw channels COMLab reads without OBDLab, pinned to the UI form by apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py). Inside the range nothing changes. NEW test `apps/wired/tests/test_t_aud_692_wideband_abort.py`: 0.65 and 1.35 give `OBD_INPUT_OUT_OF_RANGE` with no exception, 0.7 and 1.3 give a verdict; it fails on the current worktree state (raise).
 - **R2 Vacuum (F-C3-16).** In `pid_ingestion_validator.py`, `manifold_vacuum_inhg` is gauge vacuum: absolute MAP kPa = barometric kPa − inHg × 3.38639, with barometric = the payload's barometric key if the validator already reads one, else 101.325. 18 inHg -> 40.37 kPa at 101.325. A result ≤ 0 raises `PIDValidationError`.
 - **R3 Tests.** Every NEW test must fail on the base for the finding's reason; record the failing
   assertion line in the note. A test that already pins the old behaviour is updated in place (keep every other
@@ -84,6 +85,8 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/obdlab/obdlab/core/o2_normalizer.py` (MODIFY: R1)
 - `repo/labs/obdlab/obdlab/core/pid_ingestion_validator.py` (MODIFY: R2)
 - `repo/labs/obdlab/tests/unit/test_t_aud_692_units.py` (CREATE)
+- `repo/apps/wired/wired/composition.py` (MODIFY: R1b)
+- `repo/apps/wired/tests/test_t_aud_692_wideband_abort.py` (CREATE: R1b)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-692.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-692.md` (CREATE)
 
@@ -113,5 +116,5 @@ Expected:
 - Step 1: 0.5 and 1.6 raise PIDValidationError; 0.7, 1.0 and 1.3 behave as on the base.
 - Step 2: manifold_vacuum_inhg=18 gives manifold_vacuum_kpa 40.4 (±0.1).
 - Step 3: `passed` and no `failed` or `error` (base `568 passed` plus this row's NEW tests).
-- Step 4: `passed` and no `failed` or `error` (base `212 passed`).
+- Step 4: `passed` and no `failed` or `error` (base `212 passed`) plus this row's NEW wired tests).
 - Step 5: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.

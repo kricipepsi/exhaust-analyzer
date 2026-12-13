@@ -55,6 +55,12 @@ from gaslab import GasLabContext, GasReading, process
 from gaslab.contracts import EngineStateBucket as GASEngineStateBucket
 from gaslab.dna_view import GasLabDnaView
 from obdlab import SensorSignalTranslator
+from obdlab.core.o2_normalizer import (
+    _LAMBDA_MAX as _OBD_WIDEBAND_LAMBDA_MAX,
+)
+from obdlab.core.o2_normalizer import (
+    _LAMBDA_MIN as _OBD_WIDEBAND_LAMBDA_MIN,
+)
 from obdlab.schemas.dna_view import (
     AirMeteringStrategy as OBDAirMeteringStrategy,
 )
@@ -322,16 +328,18 @@ def _missing(inputs: dict[str, Any], keys: tuple[str, ...]) -> list[str]:
     return [key for key in keys if inputs.get(key) is None or str(inputs[key]).strip() == ""]
 
 
-def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
-    """Return the raw OBD channel *key* parsed and range-checked, or ``None`` when absent or blank.
-
-    Raises ``ValueError`` for a value that is not a finite number, not a whole number for an
-    integer channel, or outside ``_OBD_RAW_RANGES[key]`` (T-AUD-4s, F-C4-8).
-    """
-    value = obd_inputs.get(key)
+def _parse_bounded_number(
+    key: str,
+    value: Any,
+    low: float,
+    high: float,
+    kind: type,
+) -> float | int | None:
+    """Parse *value* as a finite *kind* in ``[low, high]``, or return ``None`` when absent/blank."""
     if value is None or str(value).strip() == "":
         return None
-    low, high, kind = _OBD_RAW_RANGES[key]
+    if isinstance(value, bool):
+        raise ValueError(f"{key}={value!r} is not a number")
     try:
         number = float(value)
     except (TypeError, ValueError):
@@ -345,8 +353,18 @@ def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
     return int(number) if kind is int else number
 
 
+def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
+    """Return the raw OBD channel *key* parsed and range-checked, or ``None`` when absent or blank.
+
+    Raises ``ValueError`` for a value that is not a finite number, not a whole number for an
+    integer channel, or outside ``_OBD_RAW_RANGES[key]`` (T-AUD-4s, F-C4-8).
+    """
+    low, high, kind = _OBD_RAW_RANGES[key]
+    return _parse_bounded_number(key, obd_inputs.get(key), low, high, kind)
+
+
 def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
-    """Return ``("OBD_INPUT_OUT_OF_RANGE", message)`` naming every bad raw OBD channel, or ``None``."""
+    """Return ``("OBD_INPUT_OUT_OF_RANGE", message)`` naming every bad OBD channel, or ``None``."""
     if obd_inputs is None:
         return None
     obd = _as_dict(obd_inputs)
@@ -356,6 +374,18 @@ def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
             _raw_obd_value(obd, key)
         except ValueError as exc:
             problems.append(str(exc))
+    # T-AUD-692 R1b: keep wideband ratio out of _OBD_RAW_RANGES (pinned to raw COMLab channels),
+    # but abort cleanly before OBDLab raises PIDValidationError outside [_LAMBDA_MIN, _LAMBDA_MAX].
+    try:
+        _parse_bounded_number(
+            "pid_wideband_equivalence_ratio",
+            obd.get("pid_wideband_equivalence_ratio"),
+            _OBD_WIDEBAND_LAMBDA_MIN,
+            _OBD_WIDEBAND_LAMBDA_MAX,
+            float,
+        )
+    except ValueError as exc:
+        problems.append(str(exc))
     if not problems:
         return None
     return (
