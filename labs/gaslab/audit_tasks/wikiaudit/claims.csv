@@ -1683,3 +1683,5 @@ W1696,C0127,wiki/02_combustion_foundations.md,77,Brettschneider water-gas equili
 W1697,C0128,wiki/02_combustion_foundations.md,78,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda,PHYSICAL_CONSTANT,W1696,
 W1698,C0978,docs/GAS_VOCABULARY.md,242,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda,PHYSICAL_CONSTANT,W1696,
 W1699,C0979,docs/GAS_VOCABULARY.md,243,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda (code form 3.5*CO2/(3.5*CO2+CO)),PHYSICAL_CONSTANT,W1696,
+W1700,C1571,wiki/00_index.md,94,,,,,NON_DOMAIN,,
+W1701,C1572,wiki/00_index.md,95,,,,,NON_DOMAIN,,

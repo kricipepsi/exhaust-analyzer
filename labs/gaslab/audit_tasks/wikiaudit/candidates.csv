@@ -1565,3 +1565,7 @@ C1565,gaslab/data/gas_lab_ontology.yaml,582,d0dac95a1c,,"co2: { min: 0.0, max: 1
 C1566,gaslab/data/gas_lab_ontology.yaml,583,8e1fcd40b0,,"o2:  { min: 0.0, max: 6.0 }    # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — high only with a coolant misfire; one dead cylinder of four ≈ 5.5 % dry O2 (T-AUD-624 calc)"
 C1567,gaslab/data/gas_lab_ontology.yaml,584,435060e46b,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §8.7 — low; combustion temp suppressed by water vapour; CoolantLeakSig.md §2"
 C1568,gaslab/data/gas_lab_ontology.yaml,585,6b518bac1c,,"lambda: { min: 0.97, max: 1.15 } # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — rich with a coolant-poisoned O2 sensor, lean only with a coolant misfire (T-AUD-624)"
+C1569,wiki/00_index.md,91,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C1570,wiki/00_index.md,93,5f495789fd,NON_DOMAIN,"This wiki, v2.0 with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C1571,wiki/00_index.md,94,1ea5d25702,,Verification from `audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 961 claims in 621 facts;
+C1572,wiki/00_index.md,95,5e891c016a,,"CONFIRMED 134, PARTLY 393, DESIGN_PARAMETER 94; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
