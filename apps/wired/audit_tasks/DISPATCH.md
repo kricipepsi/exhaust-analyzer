@@ -16,15 +16,43 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-633` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | wikiaudit calc plausibility 633 |
+| `T-AUD-661` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | findings recheck c1 661 |
+| `T-AUD-662` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | findings recheck c2 c4 662 |
+| `T-AUD-664` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | findings recheck c5 c6 664 |
+| `T-AUD-665` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | findings recheck d1 665 |
+| `T-AUD-666` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | findings recheck d2 666 |
+| `T-AUD-667` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | findings recheck d3 r0 667 |
+| `T-AUD-668` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | findings recheck p1 p5 668 |
+| `T-AUD-680` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | accuracy baseline 680 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-633` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A tool `calc_check.py` groups the wiki and docs claims that describe one exhaust-gas state (a "gas vector": the CO, CO2, O2, HC and lambda values a wiki line gives for one fault and condition).
-  `repo\apps\wired\audit_tasks/T-AUD-633_wikiaudit_calc_plausibility_633(3).md`
+**`T-AUD-661` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each finding of slice C1 has one row in `repo/audit/recheck_20261213/findings_C1.csv` that says, with evidence from today's tree, whether the defect is still there.
+  `repo\apps\wired\audit_tasks/T-AUD-661_findings_recheck_c1_661(2).md`
+
+**`T-AUD-662` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each finding of slice C2_C4 has one row in `repo/audit/recheck_20261213/findings_C2_C4.csv` that says, with evidence from today's tree, whether the defect is still there.
+  `repo\apps\wired\audit_tasks/T-AUD-662_findings_recheck_c2_c4_662(2).md`
+
+**`T-AUD-664` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each finding of slice C5_C6 has one row in `repo/audit/recheck_20261213/findings_C5_C6.csv` that says, with evidence from today's tree, whether the defect is still there.
+  `repo\apps\wired\audit_tasks/T-AUD-664_findings_recheck_c5_c6_664(2).md`
+
+**`T-AUD-665` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each finding of slice D1 has one row in `repo/audit/recheck_20261213/findings_D1.csv` that says, with evidence from today's tree, whether the defect is still there.
+  `repo\apps\wired\audit_tasks/T-AUD-665_findings_recheck_d1_665(2).md`
+
+**`T-AUD-666` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each finding of slice D2 has one row in `repo/audit/recheck_20261213/findings_D2.csv` that says, with evidence from today's tree, whether the defect is still there.
+  `repo\apps\wired\audit_tasks/T-AUD-666_findings_recheck_d2_666(2).md`
+
+**`T-AUD-667` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each finding of slice D3_R0 has one row in `repo/audit/recheck_20261213/findings_D3_R0.csv` that says, with evidence from today's tree, whether the defect is still there.
+  `repo\apps\wired\audit_tasks/T-AUD-667_findings_recheck_d3_r0_667(2).md`
+
+**`T-AUD-668` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each finding of slice P1-P5 has one row in `repo/audit/recheck_20261213/findings_P1-P5.csv` that says, with evidence from today's tree, whether the defect is still there.
+  `repo\apps\wired\audit_tasks/T-AUD-668_findings_recheck_p1_p5_668(2).md`
+
+**`T-AUD-680` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `repo/audit/ACCURACY_BASELINE_20261213.md` states, per expected fault family, how the current engine scores on the v7 corpus, and it is rebuilt from one command.
+  `repo\apps\wired\audit_tasks/T-AUD-680_accuracy_baseline_680(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-633
+- **2/5** — 8: T-AUD-661, T-AUD-662, T-AUD-664, T-AUD-665, T-AUD-666, T-AUD-667, T-AUD-668, T-AUD-680
