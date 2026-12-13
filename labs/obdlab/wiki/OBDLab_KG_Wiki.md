@@ -253,7 +253,7 @@ class TrimAnalyticsGate(StrEnum):
     VALID                   = "VALID"
     ENGINE_COLD             = "ENGINE_COLD"             # coolant_temp_c < 70
     OPEN_LOOP               = "OPEN_LOOP"               # fuel_sys_status != Closed_Loop
-    O2_FAULT_ACTIVE         = "O2_FAULT_ACTIVE"         # active P0130–P0161
+    O2_FAULT_ACTIVE         = "O2_FAULT_ACTIVE"         # active P0130–P0147, P0150–P0167 (T-AUD-689)
     CKP_CMP_FAULT_ACTIVE    = "CKP_CMP_FAULT_ACTIVE"    # active P0335 / P0340
     CODES_RECENTLY_CLEARED  = "CODES_RECENTLY_CLEARED"  # < 1 drive cycle since codes_cleared
     WOT_ACTIVE              = "WOT_ACTIVE"              # throttle at wide-open
@@ -391,9 +391,9 @@ Before running any fuel-trim, lambda, or catalyst analytics, ALL gates must retu
 
 | Gate | Condition for VALID | Gate enum on fail |
 |---|---|---|
-| Engine warm | `coolant_temp_c ≥ 70` | `ENGINE_COLD` |
+| Engine warm | `coolant_temp_c ≥ 75` (aligned to §4.1, T-AUD-689) | `ENGINE_COLD` |
 | Closed loop | `fuel_sys_status == "Closed_Loop"` | `OPEN_LOOP` |
-| No O₂ fault | No active P0130–P0161 | `O2_FAULT_ACTIVE` |
+| No O₂ fault | No active P0130–P0147 or P0150–P0167 (SAE J2012 O2 set, same as DTCLab O2_HISTORY; T-AUD-689) | `O2_FAULT_ACTIVE` |
 | No CKP/CMP fault | No active P0335 / P0340 | `CKP_CMP_FAULT_ACTIVE` |
 | Codes not recently cleared | ≥ 1 drive cycle since `codes_cleared` | `CODES_RECENTLY_CLEARED` |
 | Not WOT | Throttle not at wide-open | `WOT_ACTIVE` |

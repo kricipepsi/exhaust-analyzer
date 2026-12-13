@@ -183,7 +183,7 @@ class O2Normalizer:
         # check persistent offset conditions
         ect = pids.get("coolant_temp_c")
         fuel_status = pids.get("fuel_sys_status")
-        throttle = pids.get("throttle_pos")
+        throttle = pids.get("throttle_pos_pct")
         dfco = pids.get("dfco_active")
 
         is_warm = ect is not None and ect >= ECT_WARM_THRESHOLD

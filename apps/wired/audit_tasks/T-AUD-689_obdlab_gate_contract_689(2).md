@@ -88,6 +88,9 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/obdlab/obdlab/core/o2_normalizer.py` (MODIFY: R1)
 - `repo/labs/obdlab/wiki/OBDLab_KG_Wiki.md` (MODIFY: R2, only the §9 warm value if it states 70)
 - `repo/labs/obdlab/tests/unit/test_t_aud_689_gate_contract.py` (CREATE)
+- `repo/labs/obdlab/tests/unit/test_analytics_preconditions.py` (MODIFY: R4, the tests at lines 60, 197, 204, 276, 292 that pin the old behaviour)
+- `repo/labs/obdlab/tests/unit/test_o2_normalizer.py` (MODIFY: R4, the case at line 405)
+- `repo/labs/obdlab/tests/pid_logset/logset.json` (MODIFY: R4, case pid_case_29_gate_wot_active: `throttle_pos` -> `throttle_pos_pct`)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-689.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-689.md` (CREATE)
 
