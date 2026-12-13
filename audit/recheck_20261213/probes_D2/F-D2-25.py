@@ -20,6 +20,9 @@ iso = [p.relative_to(ROOT).as_posix() for p in (ROOT / "labs/gaslab/tests").rglo
        if "isolation" in p.read_text(encoding="utf-8", errors="replace").lower()]
 print("gaslab isolation tests:", iso)
 for rel in ("labs/gaslab/tests/generative/test_fuzz.py", "labs/gaslab/tests/generative/test_boundary.py"):
+    if not (ROOT / rel).exists():  # test_fuzz.py retired by T-AUD-734 (Cowork probe repair, 2026-12-13)
+        print(f"{rel}: absent")
+        continue
     for i, ln in enumerate((ROOT / rel).read_text(encoding="utf-8").splitlines(), 1):
         if re.search(r"pytest\.mark\.skip|^\s+assert ", ln):
             print(f"{rel}:{i}: {ln.strip()[:140]}")
