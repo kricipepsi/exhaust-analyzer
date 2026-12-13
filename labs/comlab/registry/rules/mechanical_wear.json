@@ -71,14 +71,6 @@
           "tier": "DEFINITIVE",
           "units": "ppm",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
-        },
-        {
-          "pid": "co2",
-          "operator": "lt",
-          "value": 13.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "GAS_VOCABULARY \u00a72"
         }
       ],
       "dtc_evidence": [],
