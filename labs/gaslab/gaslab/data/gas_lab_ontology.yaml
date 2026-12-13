@@ -382,7 +382,7 @@ faults:
     signature:
       hc:  { min: 75,  max: 500 }    # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 300–500 (75–250 milder case), one fault at two severities (GK0091, T-AUD-635)
       co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low
-      co2: { min: 11.0, max: 14.5 }  # wiki: GAS_WIKI §7.21 — low–moderate
+      co2: { min: 11.0, max: 15.0 }  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 14.0–15.0 (T-AUD-637)
       o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.21 — low
       lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.21 — ~ 1.0

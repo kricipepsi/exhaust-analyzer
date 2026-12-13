@@ -424,6 +424,20 @@ def test_t_aud_635_severe_idle_band_with_2500_cleanup_is_valve_seals(ontology: d
     assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
 
 
+def test_t_aud_637_seal_idle_co2_band_is_valid_valve_seals(ontology: dict) -> None:
+    """T-AUD-637: the seal idle vector at CO2 14.8 (wiki 14.0-15.0, triangle-valid) is WORN_VALVE_SEALS."""
+    reading = _reading(
+        hc=400, co=0.25, co2=14.8, o2=0.25, nox=50,  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle row
+    )
+    reading_high = _reading(
+        hc=20, co=0.10, co2=15.0, o2=0.0, nox=60,  # wiki: GASWIKI-06A §6A.1 — HC <= 35, CO <= 0.15
+    )
+    chem, validity = classify(
+        reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
+    assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
+
+
 def test_t_aud_635_severe_idle_band_idle_only_stays_mechanical_wear(ontology: dict) -> None:
     """T-AUD-635: idle-only HC 400 at the seal vector is a mechanical-wear verdict, not cam timing."""
     from gaslab.family_map import SIGNATURE_TO_FAMILY
