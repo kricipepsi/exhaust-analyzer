@@ -3,8 +3,9 @@
 No gate ran the register checks, so the comlab docs register failed from T-AUD-640 to T-AUD-653 unseen (T-AUD-651
 ruling). This test runs, for every (lab, set) in labaudit/register.py PREFIX, `check` and `coverage`; for the GASLab
 wiki register, `extract_candidates.py coverage` and `check_claims.py --scope all`; and `facts.py check` with no OPEN
-or CONTRADICTED fact. The tools run as subprocesses with `-I`, as Cowork runs them; check and coverage write nothing.
-The code registers join in T-AUD-659.
+or CONTRADICTED fact. T-AUD-659: for each code register group, `check_code_claims.py` and
+`extract_code_candidates.py --coverage`. The tools run as subprocesses with `-I -B`, as Cowork runs them; check and
+coverage write nothing.
 """
 from __future__ import annotations
 
@@ -23,6 +24,8 @@ REPO = HERE.parents[2]
 LABAUDIT = HERE / "labaudit"
 WIKIAUDIT = REPO / "labs/gaslab/audit_tasks/wikiaudit"
 REGISTER = LABAUDIT / "register.py"
+CODEAUDIT = HERE / "codeaudit"
+CODE_GROUPS = ("comlab", "gaslab", "rest", "vinlab")  # extract_code_candidates.py GROUPS at T-AUD-659
 
 
 def _load_register():
@@ -66,6 +69,18 @@ def test_lab_register_check(lab: str, kind: str):
 @pytest.mark.parametrize(("lab", "kind"), SETS, ids=[f"{lab}-{kind}" for lab, kind in SETS])
 def test_lab_register_coverage(lab: str, kind: str):
     proc = _run(REGISTER, "coverage", "--lab", lab, "--set", kind)
+    assert proc.returncode == 0 and _last(proc).startswith("COVERAGE OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+@pytest.mark.parametrize("group", CODE_GROUPS)
+def test_code_register_check(group: str):
+    proc = _run(CODEAUDIT / "check_code_claims.py", "--group", group)
+    assert proc.returncode == 0 and _last(proc).startswith("CLAIMS OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+@pytest.mark.parametrize("group", CODE_GROUPS)
+def test_code_register_coverage(group: str):
+    proc = _run(CODEAUDIT / "extract_code_candidates.py", "--group", group, "--coverage")
     assert proc.returncode == 0 and _last(proc).startswith("COVERAGE OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
 
 
