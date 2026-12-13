@@ -32,7 +32,7 @@ CLOSING = Path("C:/4DApp/external_research/wiki_claims_closing.csv")
 # sheet -> (code claims file, prefix); dtclab and obdlab are slices of claims_rest.csv (T-AUD-33)
 SHEETS = {"comlab": ("claims_comlab.csv", ""), "gaslab": ("claims_gaslab.csv", ""),
           "dtclab": ("claims_rest.csv", "labs/dtclab/"), "obdlab": ("claims_rest.csv", "labs/obdlab/"),
-          "vinlab": ("claims_vinlab.csv", "")}
+          "vinlab": ("claims_vinlab.csv", ""), "wired": ("claims_rest.csv", "apps/wired/")}
 
 
 def _load_register():
