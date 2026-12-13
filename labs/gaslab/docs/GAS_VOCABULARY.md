@@ -24,7 +24,7 @@ source: "labs/gaslab/docs/GAS_VOCABULARY.md"
 
 **Status:** v2.2 (2026-06-10). Companion to the GAS wiki v2 — the **chunked set** (`wiki/00_index.md` … `11_sources_appendices.md`); the single-file `GAS_WIKI.md` mirror was retired to ARCHIVE on 2026-06-10. Wiki is the reasoning grammar; this is the contract layer. Supersedes v1.1 (2026-05-23). See §21 change log.
 
-**Scope:** petrol vehicles 1990 – 2010 (Euro 1 – Euro 5), manually-entered analyser data — no live OBD streaming. 5-gas analysers only. (Scope narrowed from 1990–2020 on 2026-06-03; post-2010 "modern"/Euro 6-7 chemistry is out of scope. The ontology `scope` string still reads "Petrol 1990-2020"; it is a label that no code reads, T-AUD-16.)
+**Scope:** petrol vehicles 1990 – 2010 (Euro 1 – Euro 5), manually-entered analyser data — no live OBD streaming. 5-gas analysers only. (Scope narrowed from 1990–2020 on 2026-06-03; post-2010 "modern"/Euro 6-7 chemistry is out of scope. The ontology `scope` string matches: `"Petrol 1990-2010 / 5-gas / warm-only"`.)
 
 **Anchored to:**
 
@@ -175,7 +175,7 @@ class ChemicalSignature(StrEnum):
 | `COOLANT_LEAK_INTERNAL` | none | 7.32 |
 | `UNCLASSIFIED` | none (no fault box decides the reading; T-AUD-370) | — |
 
-When DNA confidence is `PARTIAL` or `NONE`, the gated values fall out of the candidate set unless DNA still confirms the equipment. See wiki §10 for the full scope-shrinkage table.
+DNA gates are applied strictly and unconditionally at every DNA confidence tier (`HIGH`, `PARTIAL`, `NONE`) in `resolution.apply_differentiators` (ADR-0005, ADR-0011): `PARTIAL` or `NONE` confidence does not shrink the candidate set (including the GDI, catalyst, and EGR gates); a gated fault is emitted whenever its DNA field matches and removed whenever it does not. On the `process()` path `confidence` gates only per-vehicle CoC overrides (`rule_engine._coc_adjust_normal_bounds` at `HIGH`, §11) and the ranking ceiling tier (`ranking.py`). See wiki §10 and §13 invariant 7.
 
 ---
 

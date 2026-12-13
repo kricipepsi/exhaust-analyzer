@@ -264,7 +264,7 @@ Euro/CoC helpers: `EuroThresholds` NamedTuple, `_euro_thresholds(dna)`, `_CAM_MA
 
 ```yaml
 version: "1.0"                                # NB: header still reads 32/1.0; carries 34 faults (coder cleanup)
-scope: "Petrol 1990-2020 / 5-gas / warm-only"
+scope: "Petrol 1990-2010 / 5-gas / warm-only"
 validity_gates:
   exhaust_gas_triangle: { sum_valid_min: 14.0, sum_valid_max: 16.0, sum_external_o2_max: 18.0 }
   dilution_screen:      { co_plus_co2_floor: 6.0 }

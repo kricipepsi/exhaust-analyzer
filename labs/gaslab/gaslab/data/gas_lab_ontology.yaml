@@ -7,7 +7,7 @@
 # Format version 1.0.  Do not edit without a matching wiki change.
 
 version: "1.0"
-scope: "Petrol 1990-2020 / 5-gas / warm-only"
+scope: "Petrol 1990-2010 / 5-gas / warm-only"
 
 # ---------------------------------------------------------------------------
 # Validity gates — wiki: GAS_WIKI §6

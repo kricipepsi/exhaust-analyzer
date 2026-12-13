@@ -211,7 +211,7 @@ When `reading_high` is absent the engine still classifies on the idle reading al
 
 | ID | Description | Status |
 |----|-------------|--------|
-| Cross-lab enum mirror | `OBD_VOCABULARY.md §17` / COMLab schema still at 32; GASLab side intentionally divergent until the coordinated breaking change lands | Tracked |
+| Cross-lab enum mirror | `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` are in sync at 35 values (34 fault signatures + `UNCLASSIFIED`) | Closed |
 | T-P5-1b | Near-identical triplet `FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS` — resolved at single-point idle only; full differentiator edges still v2 | Partially addressed via RPM-differential |
 | Ontology header | `gas_lab_ontology.yaml` header comment still reads "32 fault entries / version 1.0" while it carries 34 — code-side cleanup, not a doc concern | Tracked (coder) |
 | `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` scope | Ontology `operating_state` still `STABILIZED_IDLE` for all faults; high-idle enters via `reading_high` discriminators, not as a separate operating state | v2 |
