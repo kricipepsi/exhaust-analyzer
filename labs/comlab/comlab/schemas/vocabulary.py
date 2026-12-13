@@ -314,9 +314,9 @@ class O2FailureMode(StrEnum):
     Source: OBD_VOCABULARY.md §12.4.
     """
 
-    NO_FAULT            = "NO_FAULT"            # wiki: §6.7 — healthy baseline, no fault detected
-    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.2 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.85 V (narrowband)
+    NO_FAULT            = "NO_FAULT"            # wiki: OBDLab_KG_Wiki.md §6.7 — healthy baseline, no fault detected
+    STUCK_LEAN          = "STUCK_LEAN"          # wiki: OBDLab_KG_Wiki.md §6.7 — pinned < 0.10 V (narrowband)
+    STUCK_RICH          = "STUCK_RICH"          # wiki: OBDLab_KG_Wiki.md §6.7 — pinned > 0.90 V (narrowband)
     WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
 
 
