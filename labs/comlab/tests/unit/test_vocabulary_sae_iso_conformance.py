@@ -13,6 +13,9 @@ import ast
 import csv
 import re
 from pathlib import Path
+from typing import Any
+
+import pytest
 import yaml
 
 from comlab.schemas import vocabulary as V
@@ -27,6 +30,7 @@ CSV_PATH = SEMANTIC_DIR / "obd2-pid-table-service-01.csv"
 SAE_PATH = SEMANTIC_DIR / "SAE.md"
 ENTRIES_PATH = COMLAB_DIR / "comlab" / "config" / "proposals" / "entries.yaml"
 PROPOSALS_PATH = COMLAB_DIR / "comlab" / "config" / "proposals" / "proposals.yaml"
+PROPOSED_NO_CONSUMER = "none (proposed)"  # consumer of a proposed entry that has none yet
 
 
 def words_with_synonyms(s: str) -> set[str]:
@@ -305,32 +309,49 @@ def symbol_defined(file_path: Path, symbol: str) -> bool:
     return True
 
 
-def test_proposals_registry_conformance() -> None:
-    """Validate each proposal entry has a valid citation and an existing consumer class/function."""
-    assert ENTRIES_PATH.exists()
-    with open(ENTRIES_PATH, encoding="utf-8") as f:
-        entries = yaml.safe_load(f)
-    assert entries
-
+def check_registry_entries(entries: list[dict[str, Any]]) -> None:
+    """Assert each entry has a valid citation and an existing consumer class/function."""
     for entry in entries:
         assert entry.get("id"), "Registry entry missing ID"
         
         # Check consumer
         assert entry.get("consumer"), f"Registry entry {entry.get('id')} missing 'consumer'"
         consumer_val = entry["consumer"]
-        assert ":" in consumer_val, f"Registry entry {entry.get('id')} consumer '{consumer_val}' must be in file_path:symbol format"
-        file_path_str, symbol = consumer_val.split(":", 1)
+        if consumer_val == PROPOSED_NO_CONSUMER:
+            assert entry.get("status") == "proposed", (
+                f"Registry entry {entry.get('id')} consumer '{PROPOSED_NO_CONSUMER}' is allowed only for status: proposed"
+            )
+        else:
+            assert ":" in consumer_val, f"Registry entry {entry.get('id')} consumer '{consumer_val}' must be in file_path:symbol format"
+            file_path_str, symbol = consumer_val.split(":", 1)
         
-        file_path = LABS_DIR / file_path_str
-        assert file_path.exists(), f"Registry entry {entry.get('id')} consumer file '{file_path_str}' does not exist"
-        assert symbol.strip(), f"Registry entry {entry.get('id')} consumer symbol must be non-empty"
-        assert symbol_defined(file_path, symbol.strip()),             f"Registry entry {entry.get('id')} consumer symbol '{symbol.strip()}' is not defined in '{file_path_str}'"
+            file_path = LABS_DIR / file_path_str
+            assert file_path.exists(), f"Registry entry {entry.get('id')} consumer file '{file_path_str}' does not exist"
+            assert symbol.strip(), f"Registry entry {entry.get('id')} consumer symbol must be non-empty"
+            assert symbol_defined(file_path, symbol.strip()),             f"Registry entry {entry.get('id')} consumer symbol '{symbol.strip()}' is not defined in '{file_path_str}'"
 
         # Check citation
         has_citation = bool(entry.get("iso_sae_citation"))
         is_cross_cutting = entry.get("family") == "cross-cutting"
         assert has_citation or is_cross_cutting, \
             f"Registry entry {entry.get('id')} must have iso_sae_citation or be family: cross-cutting"
+
+
+def test_proposals_registry_conformance() -> None:
+    """Validate each proposal entry has a valid citation and an existing consumer class/function."""
+    assert ENTRIES_PATH.exists()
+    with open(ENTRIES_PATH, encoding="utf-8") as f:
+        entries = yaml.safe_load(f)
+    assert entries
+    check_registry_entries(entries)
+
+
+def test_proposals_registry_none_consumer_only_for_proposed() -> None:
+    """A "none (proposed)" consumer is accepted for a proposed entry and rejected for any other status."""
+    entry = {"id": "EP-TEST-1", "family": "cross-cutting", "consumer": PROPOSED_NO_CONSUMER}
+    check_registry_entries([{**entry, "status": "proposed"}])
+    with pytest.raises(AssertionError, match="EP-TEST-1"):
+        check_registry_entries([{**entry, "status": "measured"}])
 
 
 def test_proposals_yaml_python_consumers_defined() -> None:
