@@ -94,3 +94,5 @@ RK0450,apps/ui/ui_payload.py,744,mode06_min_margin_pct,100.0,%,tooltip max,,,,IN
 RK0451,apps/ui/ui_payload.py,795,active_cylinder_count,12,cylinders,tooltip max,,,,INTERNAL,tooltip max 12 cylinders = the VIN DNA plausibility gate 2-12 (RK0455); an app guard
 RK0456,apps/ui/ui_payload.py,113,distance since codes cleared max,65535,km,two-byte OBD counter (SAE J1979 PID 0x31),,,,CODE_ONLY,SAE J1979 freeze-frame/Mode 01 encoding: PID 0x31 two-byte range 0-65535 km; grep on every register finds no claim for this PID range
 RK0457,apps/ui/ui_payload.py,114,km per mile,1.609344,km/mi,international mile,,,,CODE_ONLY,"international mile 1.609344 km (exact by definition, 1959 agreement); no register claim"
+RK0471,apps/ui/app.py,936,High Assurance display band lower edge,0.80,-,verdict confidence score (T-AUD-701),CW0375,≳ 0.80,,MATCH,"HIGH_ASSURANCE posterior floor, as CK0124"
+RK0472,apps/ui/app.py,938,Degraded Assurance display band lower edge,0.50,-,verdict confidence score (T-AUD-701),CW0376,0.50–0.80,,MATCH,"DEGRADED_ASSURANCE band floor, as CK0125"

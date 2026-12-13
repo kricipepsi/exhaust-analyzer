@@ -1307,3 +1307,4 @@ CD1347,C1961,docs/COMLab_PRD.md,503,,,,,NON_DOMAIN,,
 CD1348,C1962,docs/adr/ADR-0010_deterministic_five_phase_triage.md,4,MIN_CONFIDENCE_THRESHOLD,0.70,-,winner_score,INTERNAL_PARAMETER,,v1 floor stated as deleted (T-AUD-711)
 CD1349,C1963,docs/adr/ADR-0010_deterministic_five_phase_triage.md,5,HIGH_ASSURANCE band floor,0.80,-,verdict score,INTERNAL_PARAMETER,,
 CD1350,C1964,docs/adr/ADR-0012_retire_the_v1_triage_path.md,16,MIN_CONFIDENCE_THRESHOLD,0.70,-,winner_score,INTERNAL_PARAMETER,,v1 floor stated as gone (T-AUD-711)
+CD1351,C1965,docs/adr/ADR-0012_retire_the_v1_triage_path.md,19,,,,,NON_DOMAIN,,

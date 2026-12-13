@@ -1922,3 +1922,4 @@ C1961,docs/COMLab_PRD.md,503,fcf1d45139,,"against `registry/rules/` (the REG-V2 
 C1962,docs/adr/ADR-0010_deterministic_five_phase_triage.md,4,8375819e43,,confidence floor are deleted; the REG-V2 shim (`registry/integration_shim.py`) applies no 0.70 floor and bands the
 C1963,docs/adr/ADR-0010_deterministic_five_phase_triage.md,5,41fb2e4202,,"verdict at 0.80 (wiki 09 CW0375). Still live: `apply_catalyst_damage_override`, called from"
 C1964,docs/adr/ADR-0012_retire_the_v1_triage_path.md,16,01157c25b6,,- ADR-0008 keeps its decision; ADR-0010 is superseded by this ADR (its v1 0.70 floor is gone; its catalyst-damage override stays live in `FaultAtlasRouter.route`; T-AUD-711). The `execute_triage_loop` host they name is gone.
+C1965,docs/adr/ADR-0012_retire_the_v1_triage_path.md,19,f714474dde,,"- The Phase-5 load_state context modifier (enable_ctxmod) had no production setter and is removed (T-AUD-696, F-C1-8)."

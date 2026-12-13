@@ -40,9 +40,9 @@ CK0048,labs/comlab/comlab/analytics/power_loss_analytics.py,143,pre-cat lambda d
 CK0057,labs/comlab/comlab/core/fault_atlas_router.py,40,abstain floor,0.80,-,winner_score,CW0378,0.80,,MATCH,ABSTAIN_FLOOR (winner score floor)
 CK0058,labs/comlab/comlab/core/fault_atlas_router.py,41,abstain margin,0.02,-,top1 - top2 of a different family,CW0379,0.02,,MATCH,ABSTAIN_MARGIN (cross-family margin)
 CK0059,labs/comlab/comlab/core/fault_atlas_router.py,42,float-noise epsilon,1e-9,-,score band edge,,,,INTERNAL,internal float-noise epsilon 1e-9 at score band edge
-CK0089,labs/comlab/comlab/core/fault_atlas_router.py,163,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
-CK0092,labs/comlab/comlab/core/fault_atlas_router.py,197,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
-CK0101,labs/comlab/comlab/core/fault_atlas_router.py,317,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
+CK0089,labs/comlab/comlab/core/fault_atlas_router.py,162,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0092,labs/comlab/comlab/core/fault_atlas_router.py,195,max symptom-prior weight,0.65,-,symptom prior with context modifier,CW0388,0.65,,MATCH,symptom-prior trust cap (load_state)
+CK0101,labs/comlab/comlab/core/fault_atlas_router.py,315,differential siblings cap,5,count,per verdict,CW0393,5,,MATCH,DifferentialSiblingOut max length (response.py)
 CK0121,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,display headline length cap,140,characters,DiagnosticVerdict.display_headline,,,,INTERNAL,bounds DiagnosticVerdict.display_headline to 140 characters
 CK0122,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,mechanical failure mode length cap,280,characters,mechanical_failure_mode,,,,INTERNAL,bounds mechanical_failure_mode to 280 characters
 CK0124,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,HIGH_ASSURANCE tier lower edge,0.80,-,calibrated posterior,CW0375,≳ 0.80,,MATCH,HIGH_ASSURANCE posterior floor (calibrated posterior)
@@ -609,12 +609,12 @@ CK1644,labs/comlab/registry/integration_shim.py,493,warm-engine ECT gate,≥ 70.
 CK1645,labs/comlab/registry/integration_shim.py,505,normal idle O2,0.5,% vol,"subtracted before O2 rise x cylinders (S040, T-AUD-408)",W0405,0–0.5,,MATCH,"normal idle O2 0.5 % vol, the upper end of W0405 0-0.5 (as CK0537); S040 adds 21 % / N per dead cylinder (T-AUD-657)"
 CK1647,labs/comlab/registry/integration_shim.py,935,lambda_chem rich-side edge,< 0.98,-,skips the LC/VL lean override boost (T-AUD-588),,,,CODE_ONLY,"0.98 is the lower edge of the healthy fuel-control window 0.98-1.02 (gaslab resolution.py:506); the docstring calls it the RICH_MIXTURE edge, which gaslab puts at lambda < 0.97 (W0411, ontology RICH_MIXTURE max 0.97); edge choice is T-AUD-660 (T-AUD-657)"
 CK1648,labs/comlab/registry/integration_shim.py,952,lean override boost,+0.10,score,"C4/C5 override, capped at 1.0",,,,INTERNAL,score added by the C4/C5 lean override (T-AUD-657)
-CK1649,labs/comlab/registry/integration_shim.py,989,long-term fuel trim magnitude,≥ 10.0,%,|longft1| or |longft2| contradicts NF-001 (T-AUD-587),CW0088,≥ ±10,,MATCH,"fuel trim problem onset ±10 % (CW0088); T-AUD-587 NF-001 guard (T-AUD-657)"
+CK1649,labs/comlab/registry/integration_shim.py,989,long-term fuel trim magnitude,≥ 10.0,%,|longft1| or |longft2| contradicts NF-001 (T-AUD-587),CW0088,≥ ±10,,MATCH,fuel trim problem onset ±10 % (CW0088); T-AUD-587 NF-001 guard (T-AUD-657)
 CK1657,labs/comlab/registry/rules/catalyst_failure.json,291,lambda_perception_delta,≤ -0.08,-,"CF-006 CATALYST_OVERWHELMED, SUGGESTIVE (mirror of ge 0.08)",W0326,> 0.08,,MATCH,"mirror of CK0365: wiki |obd_lambda - gas_lab_lambda| > 0.08, lower side (T-AUD-657)"
-CK1658,labs/comlab/registry/rules/lean_condition.json,36,longft2,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE (bank 2)",,,,CODE_ONLY,"bank-2 twin of CK0441 (T-AUD-569); no wiki claim for longft2 (T-AUD-657)"
+CK1658,labs/comlab/registry/rules/lean_condition.json,36,longft2,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE (bank 2)",,,,CODE_ONLY,bank-2 twin of CK0441 (T-AUD-569); no wiki claim for longft2 (T-AUD-657)
 CK1659,labs/comlab/registry/rules/lean_condition.json,44,shrtft2,≥ 10.0,%,"LC-001 LEAN_MIXTURE, SUGGESTIVE (bank 2)",OW0239,> +10,,MATCH,"bank-2 twin of CK0442 (T-AUD-569), matching OW0239 STFT > +10 (T-AUD-657)"
-CK1665,labs/comlab/registry/rules/sensor_fault.json,448,lambda_perception_delta,> 0.05,-,"SF-009, SUGGESTIVE",,,,CODE_ONLY,"as CK0661 (SF-007): no wiki claim for lambda_perception_delta > 0.05 (T-AUD-657)"
-CK1666,labs/comlab/registry/rules/sensor_fault.json,456,lambda_perception_delta,< -0.05,-,"SF-009, SUGGESTIVE",,,,CODE_ONLY,"as CK0662 (SF-007): no wiki claim for lambda_perception_delta < -0.05 (T-AUD-657)"
-CK1667,labs/comlab/registry/rules/sensor_fault.json,464,o2_voltage,< 0.2,V,"SF-009, GATING",,,,CODE_ONLY,"as CK0663 (SF-007): no wiki claim for o2_voltage < 0.2 V pegged low (T-AUD-657)"
+CK1665,labs/comlab/registry/rules/sensor_fault.json,448,lambda_perception_delta,> 0.05,-,"SF-009, SUGGESTIVE",,,,CODE_ONLY,as CK0661 (SF-007): no wiki claim for lambda_perception_delta > 0.05 (T-AUD-657)
+CK1666,labs/comlab/registry/rules/sensor_fault.json,456,lambda_perception_delta,< -0.05,-,"SF-009, SUGGESTIVE",,,,CODE_ONLY,as CK0662 (SF-007): no wiki claim for lambda_perception_delta < -0.05 (T-AUD-657)
+CK1667,labs/comlab/registry/rules/sensor_fault.json,464,o2_voltage,< 0.2,V,"SF-009, GATING",,,,CODE_ONLY,as CK0663 (SF-007): no wiki claim for o2_voltage < 0.2 V pegged low (T-AUD-657)
 CK1668,labs/comlab/registry/rules/sensor_fault.json,481,rule base_weight,0.82,score,SF-009,,,,INTERNAL,SF-009 rule weight (T-AUD-657)
 CK1669,labs/comlab/registry/rules/sensor_fault.json,483,rule confidence_ceiling,0.9,score,SF-009,,,,INTERNAL,SF-009 confidence ceiling (T-AUD-657)

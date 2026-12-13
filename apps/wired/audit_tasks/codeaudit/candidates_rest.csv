@@ -796,3 +796,5 @@ K3811,labs/obdlab/obdlab/core/ve_engine.py,151,20a89c47bb,NON_DOMAIN,if rpm > 0 
 K3812,labs/obdlab/obdlab/core/ve_engine.py,152,fc63326f3f,,"return (0.0, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
 K3813,labs/obdlab/obdlab/core/ve_engine.py,189,893192facd,NON_DOMAIN,if rpm > 0 and maf == 0.0:
 K3814,labs/obdlab/obdlab/core/ve_engine.py,190,7bbcee9ee9,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)"
+K3851,apps/ui/app.py,936,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+K3852,apps/ui/app.py,938,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER

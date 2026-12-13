@@ -1418,7 +1418,7 @@ W1431,C1203,docs/GAS_VOCABULARY.md,710,,,,,NON_DOMAIN,,
 W1432,C1204,gaslab/data/gas_lab_ontology.yaml,4,ontology fault entry count,32,count,gas_lab_ontology.yaml header comment,INTERNAL_PARAMETER,,the ontology holds 34 fault entries and the ChemicalSignature enum is 34-value (W0006); 32 is the pre-v2.1 count
 W1433,C1206,gaslab/data/gas_lab_ontology.yaml,7,,,,,NON_DOMAIN,,
 W1434,C1207,gaslab/data/gas_lab_ontology.yaml,9,,,,,NON_DOMAIN,,
-W1435,C1208,gaslab/data/gas_lab_ontology.yaml,10,operating envelope model years,1990-2020,year,ontology scope label,INTERNAL_PARAMETER,,contradicts the current 1990–2010 scope (W0001); the vocabulary records this string as a stale label that no code reads (T-AUD-16)
+W1435,C1208,gaslab/data/gas_lab_ontology.yaml,10,operating envelope model years,1990-2010,year,ontology scope label,INTERNAL_PARAMETER,,
 W1436,C1211,gaslab/data/gas_lab_ontology.yaml,20,triangle sum outside,"[14, 18]",% vol,SAMPLE_INVALID,DIAGNOSTIC_THRESHOLD,W0449,
 W1437,C1213,gaslab/data/gas_lab_ontology.yaml,22,SUM_VALID_MIN triangle gate,14.0,% vol,any sample,DIAGNOSTIC_THRESHOLD,W0138,
 W1438,C1214,gaslab/data/gas_lab_ontology.yaml,23,triangle VALID band upper edge,17.5,% vol,running-engine sample,DIAGNOSTIC_THRESHOLD,,
