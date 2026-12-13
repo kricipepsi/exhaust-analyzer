@@ -240,9 +240,6 @@ K0237,apps/wired/wired/composition.py,763,c07d1c0a31,,safe_vin = vin if len(vin)
 K0238,apps/wired/wired/composition.py,769,22125bb70d,,"""cylinder_count"": 4,"
 K0239,apps/wired/wired/composition.py,770,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
 K0240,apps/wired/wired/composition.py,771,20c464adbc,,"""engine_displacement_liters"": 2.0,"
-K0241,apps/wired/wired/registry_guard.py,13,0d4e640a78,,_EXPECTED_RULE_COUNT = 73  # dossier: registry/docs/REGISTRY_PROGRESS.md wired-registry-guard-rule-count-drift
-K0242,apps/wired/wired/registry_guard.py,14,fc2a1e08d8,NON_DOMAIN,"_DEFAULT_RULES_DIR = Path(__file__).resolve().parents[3] / ""labs"" / ""comlab"" / ""registry"" / ""rules"""
-K0243,apps/wired/wired/registry_guard.py,36,7a121e95b5,NON_DOMAIN,total = 0
 K0244,apps/wired/wired/run_case.py,12,4345c88c4e,NON_DOMAIN,APP_ROOT = Path(__file__).resolve().parents[1]
 K0245,apps/wired/wired/run_case.py,13,f262874aa2,NON_DOMAIN,WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 K0246,apps/wired/wired/run_case.py,31,e4e3d7248c,NON_DOMAIN,"sys.path.insert(0, path)"

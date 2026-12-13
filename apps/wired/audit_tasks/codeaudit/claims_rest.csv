@@ -298,7 +298,6 @@ RK0295,K0235,apps/wired/wired/composition.py,685,falsy displacement fallback bef
 RK0296,K0237,apps/wired/wired/composition.py,763,VIN length,17,characters,ISO 3779 VIN,ANALYSER_SPEC,,RK0290,
 RK0297,K0238,apps/wired/wired/composition.py,769,fallback cylinder count,4,cylinders,fallback DNA when vin_dna absent/incomplete,INTERNAL_PARAMETER,,RK0291,
 RK0298,K0240,apps/wired/wired/composition.py,771,fallback engine displacement,2.0,L,fallback DNA when vin_dna absent/incomplete,INTERNAL_PARAMETER,,RK0293,
-RK0299,K0241,apps/wired/wired/registry_guard.py,13,expected REG-V2 rule count,73,rules,side-by-side harness readiness guard,INTERNAL_PARAMETER,labs/comlab/registry/docs/REGISTRY_PROGRESS.md (wired-registry-guard-rule-count-drift),,
 RK0300,K0421,apps/ui/app.py,337,VIN length,17,characters,ISO 3779 VIN,ANALYSER_SPEC,,RK0290,
 RK0301,K0423,apps/ui/app.py,395,fallback cylinder count,4,cylinders,basic mode default,INTERNAL_PARAMETER,apps/ui/4DLab_UI_FieldMap.md §1.6,RK0291,
 RK0302,K0427,apps/ui/app.py,445,Streamlit column layout geometry,,,,NON_DOMAIN,,,
