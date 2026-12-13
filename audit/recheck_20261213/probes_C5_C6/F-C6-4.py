@@ -27,7 +27,7 @@ for v in L.real_vins():
         if not (int(s) <= d.model_year <= int(e)):
             out += 1
             euro = _EURO_MAP.get(norm)
-            applied += euro not in (None, "EURO_1") and d.euro_emission_category.value == euro
+            applied += euro not in (None, "EURO_1") and getattr(d.euro_emission_category, "value", None) == euro
             high += d.confidence.value == "HIGH"
 print(f"real VINs whose resolved engine row is outside its window: {out}; "
       f"row euro applied: {applied}; graded HIGH: {high}")

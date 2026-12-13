@@ -61,7 +61,7 @@ def summary(vin: str) -> str:
     eng = DEC._resolve_engine(d.vin, d.make, [])
     return (f"{vin} -> make={d.make!r} year={d.model_year} engine={eng and eng['engine_code']!r} "
             f"disp={d.engine_displacement_liters} cyl={d.cylinder_count} fuel={d.fuel_delivery_type.value} "
-            f"euro={d.euro_emission_category.value} horizon={d.resolved_horizon.value} "
+            f"euro={getattr(d.euro_emission_category, "value", None)} horizon={d.resolved_horizon.value} "
             f"o2={d.emissions.upstream_o2_type.value} down_o2={d.emissions.downstream_o2_present} "
             f"conf={d.confidence.value}")
 

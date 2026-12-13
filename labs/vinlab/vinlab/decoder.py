@@ -144,12 +144,12 @@ _TYPE_CODE_WMIS: frozenset[str] = frozenset(
 _YEAR_MIN, _YEAR_MAX = 1990, 2010
 
 
-def _normalise_euro(raw: str | None) -> str:
-    """Normalise a raw euro_norm string to the contract enum form."""
+def _normalise_euro(raw: str | None) -> str | None:
+    """Normalise a raw euro_norm string to the contract enum form, or None if unknown."""
     if raw is None:
-        return "EURO_1"
+        return None
     key = raw.strip().lower()
-    return _EURO_MAP.get(key, "EURO_1")
+    return _EURO_MAP.get(key)
 
 
 def _fold_brand(raw: str) -> str:
@@ -329,7 +329,7 @@ class RobustVINDecoder:
         induction_type: InductionType,
         fuel_delivery_type: FuelDeliveryType,
         number_of_banks: int,
-        euro_emission_category: EuroEmissionCategory,
+        euro_emission_category: EuroEmissionCategory | None,
         conf_flags: list[str],
     ) -> tuple[
         dict[str, Any],
@@ -337,7 +337,7 @@ class RobustVINDecoder:
         InductionType,
         FuelDeliveryType,
         int,
-        EuroEmissionCategory,
+        EuroEmissionCategory | None,
         Emissions,
         int | None,
         float | None,
@@ -405,9 +405,8 @@ class RobustVINDecoder:
             banks = 2 if db_dict.get("is_v_engine") or csv_config.startswith("BOXER") else 1
 
             # euro emission category
-            euro = EuroEmissionCategory(
-                _normalise_euro(db_dict.get("euro_norm"))
-            )
+            norm_euro = _normalise_euro(db_dict.get("euro_norm"))
+            euro = EuroEmissionCategory(norm_euro) if norm_euro is not None else None
 
             # emissions equipment
             emissions = Emissions(
@@ -690,7 +689,7 @@ class RobustVINDecoder:
             InductionType.NATURALLY_ASPIRATED,
             FuelDeliveryType.PORT_INJECTION,
             _number_of_banks,
-            EuroEmissionCategory.EURO_1,
+            None,
             conf_flags,
         )
 
@@ -718,8 +717,7 @@ class RobustVINDecoder:
 
         # --- horizon and stress RPM ------------------------------------------
         # T-VINA-10 R1: the euro is known only when the applied (in-window) vref.db row states a recognised euro_norm
-        euro_known = (db_dict.get("euro_norm") or "").strip().lower() in _EURO_MAP
-        if euro_known:
+        if _euro_emission_category is not None:
             horizon = euro_to_horizon(_euro_emission_category)
         else:
             conf_flags.append("euro_unknown")

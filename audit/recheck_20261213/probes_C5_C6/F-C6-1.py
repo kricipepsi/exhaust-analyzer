@@ -30,5 +30,5 @@ for v in L.real_vins():
         continue
     if d.model_year and 2001 <= d.model_year <= 2010:
         n += 1
-        euro1 += d.euro_emission_category.value == "EURO_1"
+        euro1 += getattr(d.euro_emission_category, "value", None) == "EURO_1"
 print(f"decodes dated 2001-2010: {n}; euro_emission_category EURO_1: {euro1}")

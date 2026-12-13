@@ -124,11 +124,13 @@ class DownstreamTrimRole(StrEnum):
     SECONDARY_FUEL_TRIM = "SECONDARY_FUEL_TRIM"
 
 
-def _derive_horizon_from_euro(euro: EuroEmissionCategory) -> Horizon:
+def _derive_horizon_from_euro(euro: EuroEmissionCategory | None) -> Horizon:
     """Back-compat: derive Horizon from euro_emission_category per contract §6.4.
 
     Used only when deserializing a legacy payload that lacks resolved_horizon.
     """
+    if euro is None:
+        return Horizon.MODERN
     euro_str = euro.value if isinstance(euro, EuroEmissionCategory) else str(euro)
     if euro_str in ("EURO_1", "EURO_2"):
         return Horizon.LEGACY
@@ -207,7 +209,7 @@ class VinDNA:
     emissions: Emissions = field(default_factory=Emissions)
 
     # -- Era classification (contract §4.1, §6.4) -------------------------
-    euro_emission_category: EuroEmissionCategory = EuroEmissionCategory.EURO_1
+    euro_emission_category: EuroEmissionCategory | None = None
     resolved_horizon: Horizon = Horizon.MODERN  # lld: §6.4 — DNALab-computed
 
     # -- Clinical RPM target (contract §4.1, §6.5) -------------------------
@@ -261,6 +263,8 @@ class VinDNA:
         """
         ama = payload["air_metering_architecture"]
         em = payload["emissions"]
+        raw_euro = payload.get("euro_emission_category")
+        euro = EuroEmissionCategory(raw_euro) if raw_euro is not None else None
         return cls(
             vin=payload["vin"],
             make=payload["make"],
@@ -288,11 +292,11 @@ class VinDNA:
                 has_catalyst=em.get("has_catalyst", True),
                 egr_equipped=em.get("egr_equipped", False),
             ),
-            euro_emission_category=EuroEmissionCategory(payload["euro_emission_category"]),
+            euro_emission_category=euro,
             resolved_horizon=(
                 Horizon(payload["resolved_horizon"])
                 if "resolved_horizon" in payload
-                else _derive_horizon_from_euro(EuroEmissionCategory(payload["euro_emission_category"]))
+                else _derive_horizon_from_euro(euro)
             ),
             stress_idle_rpm_target=payload["stress_idle_rpm_target"],
             rated_rpm=payload.get("rated_rpm"),

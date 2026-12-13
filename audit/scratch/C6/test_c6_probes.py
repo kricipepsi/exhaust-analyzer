@@ -145,7 +145,7 @@ def test_f4_vref_row_window_respected():
         if code in win and d.model_year is not None:
             s, e = win[code]
             if not (s <= d.model_year <= e):
-                out.append((v, d.model_year, code, (s, e), d.euro_emission_category.value,
+                out.append((v, d.model_year, code, (s, e), getattr(d.euro_emission_category, "value", None),
                             d.emissions.upstream_o2_type.value, d.confidence.value))
     for o in out:
         print("\n", o)
@@ -255,7 +255,7 @@ def test_f8_out_of_project_scope_rejected(vin):
         return
     print("\n" + L.summary(vin))
     assert d.model_year is None or d.model_year <= 2010
-    assert d.euro_emission_category.value not in ("EURO_6", "EURO_7")
+    assert getattr(d.euro_emission_category, "value", None) not in ("EURO_6", "EURO_7")
 
 
 # ---------------------------------------------------------------------------------------------

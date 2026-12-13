@@ -122,7 +122,7 @@ def test_enum_euro_emission(decoder, sample_vins):
         dna = _safe_decode(decoder, vin)
         if dna is None:
             continue
-        assert dna.euro_emission_category in VALID_EURO, (
+        assert dna.euro_emission_category is None or dna.euro_emission_category in VALID_EURO, (
             f"{vin}: {dna.euro_emission_category}"
         )
 
