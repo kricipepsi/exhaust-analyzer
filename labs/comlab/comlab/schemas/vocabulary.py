@@ -237,6 +237,10 @@ class FaultFamily(StrEnum):
     CAM_TIMING = "cam_timing"  # lld: §3.1 — chain/belt stretch, phaser failure, CKP/CMP misalignment; T-P6-2c KG family
     NON_STARTER = "non_starter"  # lld: §3.1 — won't start, no exhaust gas; T-P6-2d KG family
     NO_FAULT = "no_fault"  # all diagnostics pass; no anomaly detected
+    INVALID_INPUT = "invalid_input"  # lld: §3.3 — session abort / invalid input; consumer: comlab/core/lab_pipeline_aggregator.py:295, registry/rules/invalid_input.json
+    VACUUM_LEAK = "vacuum_leak"  # lld: §3.3 — v2 registry family; consumer: registry/rules/vacuum_leak.json, comlab/analytics/delta_engine.py:543
+    OVERHEATING = "overheating"  # lld: §3.3 — v2 registry family; consumer: registry/rules/overheating.json, comlab/core/fault_atlas_router.py:324
+    CHARGING_SYSTEM = "charging_system"  # lld: §3.3 — v2 registry family; consumer: registry/rules/charging_system.json, comlab/core/fault_atlas_router.py:324
 
 
 class ChemicalSignature(StrEnum):
