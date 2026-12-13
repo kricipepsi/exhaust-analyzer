@@ -1331,6 +1331,6 @@ Mode 06 MID `$A1–$A6+`: per-cylinder misfire accumulators. TID `$0B` = cumulat
 ## Final version (2026-12-13)
 
 This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
-Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 269 claims in 223 facts;
-CONFIRMED 71, PARTLY 110, DESIGN_PARAMETER 42; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 274 claims in 226 facts;
+CONFIRMED 72, PARTLY 110, DESIGN_PARAMETER 44; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
 or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.

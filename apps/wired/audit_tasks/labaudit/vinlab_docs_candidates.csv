@@ -547,3 +547,4 @@ C0546,docs/VIN_VOCABULARY.md,161,979abbe8a0,,"| `fuel_type` / `altitude_band` on
 C0547,docs/DLD_VINLab.md,238,796621fedf,,"| Hyundai/Kia | `G[n]XX` (two letters after the digit) → n = cyl; 6 → V6, 8 → V8 |"
 C0548,docs/DLD_VINLab.md,241,0b5b457d50,,| Volvo | `B[n]` digit = cyl (8 → V8); `T` suffix → turbo |
 C0549,docs/DLD_VINLab.md,243,873b39e312,,| VW/Audi/Skoda/Seat | 1.15-1.2 L → I3; else displacement bands + brand-aware induction |
+C0550,docs/LLD_VINLab.md,217,a5fa763b8b,,"Brand family sets (from the task spec, corrected to TecDoc 1Q2019 in T-AUD-429):"

@@ -977,3 +977,6 @@ C0975,docs/OBD_VOCABULARY.md,784,2b6c561e40,,"- SAE J1979 OBD-II PID list — [G
 C0976,docs/OBD_VOCABULARY.md,785,0c61707091,,"- BAR Two-Speed Idle Test (2500 RPM specification) — [smog-tech-training.com](https://www.smog-tech-training.com/Two-Speed-Smog-Inspection.html), [Bureau of Automotive Repair cutpoints](https://www.bar.ca.gov/industry/tsi-cutpoints-table)"
 C0977,docs/OBD_VOCABULARY.md,786,af9fbd015f,,"- Virginia 9VAC5-91-440 two-speed idle spec (2200-2800 band; a US rule, no longer used for the band) — [law.lis.virginia.gov](https://law.lis.virginia.gov/admincode/title9/agency5/chapter91/section440/)"
 C0978,docs/OBD_VOCABULARY.md,788,684780bd9f,,"- Ignition coil under-load testing rationale — [Standard Motor Products](https://www.standardbrand.com/en/products/ignition/ignition-coils/ignition-coil-breakdown-and-testing), [aa1car.com ignition coils](https://www.aa1car.com/library/ignition_coils.htm)"
+C0979,docs/PRD_OBDLab.md,156,50c4320b78,,| 8 | `idle_rpm_low` | `int\|None` | VINLab curb idle (OPSI V10) |
+C0980,docs/PRD_OBDLab.md,157,a4573f5be2,,| 9 | `idle_rpm_high` | `int\|None` | VINLab high idle (OPSI V11) |
+C0981,docs/OBD_VOCABULARY.md,90,2efd9cfa53,,| `OFF_TEST_POINT` | outside all three test-point RPM bands | any | Idle- and band-specific analytics abstain; trims and O2 still run |

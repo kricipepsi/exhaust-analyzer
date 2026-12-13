@@ -404,5 +404,11 @@ C0402,wiki/OBDLab_KG_Wiki.md,1328,032a69366f,,"*Changes from v4.1: Added StrEnum
 C0403,wiki/OBDLab_KG_Wiki.md,1329,e61e92d30f,,"*Stress Idle correction: second measurement point is VIN-derived stress idle RPM (typically 3750 RPM), not 2500 RPM.*"
 C0404,wiki/OBDLab_KG_Wiki.md,1331,745970794d,NON_DOMAIN,## Final version (2026-12-13)
 C0405,wiki/OBDLab_KG_Wiki.md,1333,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
-C0406,wiki/OBDLab_KG_Wiki.md,1334,578a97fd3e,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 269 claims in 223 facts;
-C0407,wiki/OBDLab_KG_Wiki.md,1335,7a892b07fc,,"CONFIRMED 71, PARTLY 110, DESIGN_PARAMETER 42; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
+C0406,wiki/OBDLab_KG_Wiki.md,1334,2e26fa2133,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 274 claims in 226 facts;
+C0407,wiki/OBDLab_KG_Wiki.md,1335,4f33be455e,,"CONFIRMED 72, PARTLY 110, DESIGN_PARAMETER 44; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
+C0408,wiki/OBDLab_KG_Wiki.md,332,2efd9cfa53,,| `OFF_TEST_POINT` | outside all three test-point RPM bands | any | Idle- and band-specific analytics abstain; trims and O2 still run |
+C0409,wiki/OBDLab_KG_Wiki.md,343,c0e032350c,,tolerance_pct: 10
+C0410,wiki/OBDLab_KG_Wiki.md,354,c0e032350c,,tolerance_pct: 10
+C0411,wiki/OBDLab_KG_Wiki.md,355,4dcc0b35b8,,"fallback: [2500, 3000]"
+C0412,wiki/OBDLab_KG_Wiki.md,358,0743d78bcc,,value: 2000                        # EU floor: below it is not a high-idle reading
+C0413,wiki/OBDLab_KG_Wiki.md,361,9d5ff33b71,,"value: [15.0, 40.0]"

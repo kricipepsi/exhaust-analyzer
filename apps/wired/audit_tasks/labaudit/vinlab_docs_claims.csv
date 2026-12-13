@@ -471,3 +471,4 @@ VD0474,C0549,docs/DLD_VINLab.md,243,VW group 1.2 L cylinder count,3,cylinders,"V
 VD0475,C0368,docs/DLD_VINLab.md,244,Nissan I6 cylinder count,6,cylinders,TB,INTERNAL_PARAMETER,VW0256,
 VD0476,C0369,docs/DLD_VINLab.md,246,Mazda K-series V6 displacement floor,≥ 1.8,L,K8/KF/KJ/KL,INTERNAL_PARAMETER,VW0257,
 VD0477,C0369,docs/DLD_VINLab.md,246,Mazda K-series V6 cylinder count,6,cylinders,"K8/KF/KJ/KL, disp >= 1.8",INTERNAL_PARAMETER,VW0258,
+VD0478,C0550,docs/LLD_VINLab.md,217,,,,,NON_DOMAIN,,
