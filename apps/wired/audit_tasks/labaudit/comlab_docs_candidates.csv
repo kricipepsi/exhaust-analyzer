@@ -135,42 +135,42 @@ C0134,docs/COMLab_PRD.md,485,ca7a5cf20c,,derived facts. (Raw inputs are echoed o
 C0135,docs/COMLab_PRD.md,489,a039c5fc2c,NON_DOMAIN,### 8.2 No network requirement after launch
 C0136,docs/COMLab_PRD.md,496,223c5d46be,,"4DApp client-server architecture is owned outside this PRD, but"
 C0137,docs/COMLab_PRD.md,499,c8ea3e52b8,NON_DOMAIN,### 8.3 Config update flow
-C0138,docs/COMLab_PRD.md,504,ee5c57ef7e,NON_DOMAIN,(`COMLab_DLD.md` §7) lints the schemas and the cross-reference between
-C0139,docs/COMLab_PRD.md,509,9e7cbcb30a,NON_DOMAIN,### 8.4 Observability surfaces
-C0140,docs/COMLab_PRD.md,511,d5f925eb30,NON_DOMAIN,"The product team gets the following dashboards, fed by §8.1 audit"
-C0141,docs/COMLab_PRD.md,512,7d973e7ad6,NON_DOMAIN,records (specified in detail in `COMLab_DLD.md` §6):
-C0142,docs/COMLab_PRD.md,518,221e68b71f,,- 95th-percentile latency
-C0143,docs/COMLab_PRD.md,519,a9d0b6fa32,,- top-10 fired registry rules
-C0144,docs/COMLab_PRD.md,523,98b8be6ffe,NON_DOMAIN,## 9. Out of scope for v1 (candidates for v2+)
-C0145,docs/COMLab_PRD.md,530,be6e1da4aa,NON_DOMAIN,| Diesel powertrains | Lambda chemistry differs; AFR target differs; would require parallel rule set | Sufficient v1 telemetry to design a clean diesel pipeline (estimated v2.0) |
-C0146,docs/COMLab_PRD.md,531,7d9bdec77e,,| Cold-start fault analysis | Closed-loop assumptions break below ECT 70 °C; requires open-loop rule track | When OBDLab models cranking/cold-running PIDs |
-C0147,docs/COMLab_PRD.md,532,a4ecba40e6,NON_DOMAIN,"| Real-time / streaming live data | Wizard-based manual input is the v1 contract | Live-Bluetooth path designed for a separate ""Live mode"" alongside wizard, not replacing it |"
-C0148,docs/COMLab_PRD.md,534,2e5e2fde79,,| Free-text symptom AI parser | SymptomLab v1 is tier_1 + tier_2 only; free-text logged but not analysed | LLM-side pricing/latency justifies adding it |
-C0149,docs/COMLab_PRD.md,536,fad38d82be,NON_DOMAIN,| Persistent user accounts / session history | v1 is stateless beyond audit | Product decision (privacy/account model) |
-C0150,docs/COMLab_PRD.md,541,bd4322185c,NON_DOMAIN,## 10. Success metrics (how we know it works)
-C0151,docs/COMLab_PRD.md,543,ee1a24fb99,NON_DOMAIN,These metrics gate the v1 launch.
-C0152,docs/COMLab_PRD.md,545,992637b391,,- **Fatal abort rate < 5 %** of submitted sessions in production.
-C0153,docs/COMLab_PRD.md,547,6581f20d19,,- **`vin_confidence == NONE` rate < 2 %** of submitted sessions.
-C0154,docs/COMLab_PRD.md,549,557b5197d9,,- **`degradation_mode == FULL_FUSION` rate > 70 %** of submitted
-C0155,docs/COMLab_PRD.md,553,a29f293ade,,- **95th-percentile end-to-end latency < 500 ms** wizard-submit to
-C0156,docs/COMLab_PRD.md,554,1d411da8e7,,Screen-6-render. The 250 ms COMLab budget + transport + render
-C0157,docs/COMLab_PRD.md,556,cc7479fabc,,- **Verdict-vs-mechanic-truth agreement ≥ 80 %** on a curated
-C0158,docs/COMLab_PRD.md,557,7e5bbd3a86,,regression set of 50+ real-world cases with confirmed
-C0159,docs/COMLab_PRD.md,564,c62ac0e7e7,NON_DOMAIN,## 11. Open questions for product sign-off
-C0160,docs/COMLab_PRD.md,569,2a941269a4,NON_DOMAIN,1. **`processing_confidence_rating == LOW_CERTAINTY` — should the
-C0161,docs/COMLab_PRD.md,574,f32071fe74,NON_DOMAIN,own judgement will be annoyed. Recommend: no gate in v1; surface
-C0162,docs/COMLab_PRD.md,576,c83d3aff1d,NON_DOMAIN,2. **Differential-siblings click-through opens a modal in v1.**
-C0163,docs/COMLab_PRD.md,579,9357befc9f,NON_DOMAIN,"richer. Recommend: modal in v1, revisit if usage data shows"
-C0164,docs/COMLab_PRD.md,581,62e8184a6d,NON_DOMAIN,3. **User-input echo audit — should the support ticket flow
-C0165,docs/COMLab_PRD.md,585,f3c9f807f9,NON_DOMAIN,4. **Severity ribbon copy when `severity_level == OPTIMAL_HEALTH`** —
-C0166,docs/COMLab_PRD.md,588,96e30cfda7,,"the longer copy if power_loss_pct > 5, the shorter otherwise."
-C0167,docs/COMLab_PRD.md,589,173fa5dc65,,5. **Mode $06 monitor results on Screen 6** — `fault_enrichment` does not
-C0168,docs/COMLab_PRD.md,591,bd11d6e2c7,,"Health"" section pulled from `dtc_lab_output.mode_06_monitors`?"
-C0169,docs/COMLab_PRD.md,597,6bab5dda4b,NON_DOMAIN,## 12. References
-C0170,docs/COMLab_PRD.md,602,2cc83b2def,,- `COMLab_BDD.md` — behavioural scenarios for the Screen-6 contract.
-C0171,docs/COMLab_PRD.md,603,fb6c5cbadf,NON_DOMAIN,- `docs/adr/` — the six v1.0 rulings now recorded as decision records.
-C0172,docs/COMLab_PRD.md,604,dbef9e1474,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `10_differential_and_symptom_prior`).
-C0173,docs/COMLab_PRD.md,606,c0aa2abe3c,NON_DOMAIN,schema fields named in §5).
+C0138,docs/COMLab_PRD.md,504,3ac923dff0,NON_DOMAIN,"the registry tests check the rule schemas, and two reviewers must approve before merge. After"
+C0139,docs/COMLab_PRD.md,508,9e7cbcb30a,NON_DOMAIN,### 8.4 Observability surfaces
+C0140,docs/COMLab_PRD.md,510,d5f925eb30,NON_DOMAIN,"The product team gets the following dashboards, fed by §8.1 audit"
+C0141,docs/COMLab_PRD.md,511,7d973e7ad6,NON_DOMAIN,records (specified in detail in `COMLab_DLD.md` §6):
+C0142,docs/COMLab_PRD.md,517,221e68b71f,,- 95th-percentile latency
+C0143,docs/COMLab_PRD.md,518,a9d0b6fa32,,- top-10 fired registry rules
+C0144,docs/COMLab_PRD.md,522,98b8be6ffe,NON_DOMAIN,## 9. Out of scope for v1 (candidates for v2+)
+C0145,docs/COMLab_PRD.md,529,be6e1da4aa,NON_DOMAIN,| Diesel powertrains | Lambda chemistry differs; AFR target differs; would require parallel rule set | Sufficient v1 telemetry to design a clean diesel pipeline (estimated v2.0) |
+C0146,docs/COMLab_PRD.md,530,7d9bdec77e,,| Cold-start fault analysis | Closed-loop assumptions break below ECT 70 °C; requires open-loop rule track | When OBDLab models cranking/cold-running PIDs |
+C0147,docs/COMLab_PRD.md,531,a4ecba40e6,NON_DOMAIN,"| Real-time / streaming live data | Wizard-based manual input is the v1 contract | Live-Bluetooth path designed for a separate ""Live mode"" alongside wizard, not replacing it |"
+C0148,docs/COMLab_PRD.md,533,2e5e2fde79,,| Free-text symptom AI parser | SymptomLab v1 is tier_1 + tier_2 only; free-text logged but not analysed | LLM-side pricing/latency justifies adding it |
+C0149,docs/COMLab_PRD.md,535,fad38d82be,NON_DOMAIN,| Persistent user accounts / session history | v1 is stateless beyond audit | Product decision (privacy/account model) |
+C0150,docs/COMLab_PRD.md,540,bd4322185c,NON_DOMAIN,## 10. Success metrics (how we know it works)
+C0151,docs/COMLab_PRD.md,542,ee1a24fb99,NON_DOMAIN,These metrics gate the v1 launch.
+C0152,docs/COMLab_PRD.md,544,992637b391,,- **Fatal abort rate < 5 %** of submitted sessions in production.
+C0153,docs/COMLab_PRD.md,546,6581f20d19,,- **`vin_confidence == NONE` rate < 2 %** of submitted sessions.
+C0154,docs/COMLab_PRD.md,548,557b5197d9,,- **`degradation_mode == FULL_FUSION` rate > 70 %** of submitted
+C0155,docs/COMLab_PRD.md,552,a29f293ade,,- **95th-percentile end-to-end latency < 500 ms** wizard-submit to
+C0156,docs/COMLab_PRD.md,553,1d411da8e7,,Screen-6-render. The 250 ms COMLab budget + transport + render
+C0157,docs/COMLab_PRD.md,555,cc7479fabc,,- **Verdict-vs-mechanic-truth agreement ≥ 80 %** on a curated
+C0158,docs/COMLab_PRD.md,556,7e5bbd3a86,,regression set of 50+ real-world cases with confirmed
+C0159,docs/COMLab_PRD.md,563,c62ac0e7e7,NON_DOMAIN,## 11. Open questions for product sign-off
+C0160,docs/COMLab_PRD.md,568,2a941269a4,NON_DOMAIN,1. **`processing_confidence_rating == LOW_CERTAINTY` — should the
+C0161,docs/COMLab_PRD.md,573,f32071fe74,NON_DOMAIN,own judgement will be annoyed. Recommend: no gate in v1; surface
+C0162,docs/COMLab_PRD.md,575,c83d3aff1d,NON_DOMAIN,2. **Differential-siblings click-through opens a modal in v1.**
+C0163,docs/COMLab_PRD.md,578,9357befc9f,NON_DOMAIN,"richer. Recommend: modal in v1, revisit if usage data shows"
+C0164,docs/COMLab_PRD.md,580,62e8184a6d,NON_DOMAIN,3. **User-input echo audit — should the support ticket flow
+C0165,docs/COMLab_PRD.md,584,f3c9f807f9,NON_DOMAIN,4. **Severity ribbon copy when `severity_level == OPTIMAL_HEALTH`** —
+C0166,docs/COMLab_PRD.md,587,96e30cfda7,,"the longer copy if power_loss_pct > 5, the shorter otherwise."
+C0167,docs/COMLab_PRD.md,588,173fa5dc65,,5. **Mode $06 monitor results on Screen 6** — `fault_enrichment` does not
+C0168,docs/COMLab_PRD.md,590,bd11d6e2c7,,"Health"" section pulled from `dtc_lab_output.mode_06_monitors`?"
+C0169,docs/COMLab_PRD.md,596,6bab5dda4b,NON_DOMAIN,## 12. References
+C0170,docs/COMLab_PRD.md,601,2cc83b2def,,- `COMLab_BDD.md` — behavioural scenarios for the Screen-6 contract.
+C0171,docs/COMLab_PRD.md,602,fb6c5cbadf,NON_DOMAIN,- `docs/adr/` — the six v1.0 rulings now recorded as decision records.
+C0172,docs/COMLab_PRD.md,603,dbef9e1474,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `10_differential_and_symptom_prior`).
+C0173,docs/COMLab_PRD.md,605,c0aa2abe3c,NON_DOMAIN,schema fields named in §5).
 C0174,docs/COMLab_HLD.md,26,e498fd2ea4,NON_DOMAIN,"**Status:** v2.0 — **as-built**, reconciled to the shipped `comlab/` package"
 C0175,docs/COMLab_HLD.md,27,7336330067,NON_DOMAIN,"(2026-06-21). Supersedes the v1.0 draft (2026-05-21), archived at"
 C0176,docs/COMLab_HLD.md,28,e75bdc6337,,"`docs/ARCHIVE/COMLab_HLD_v1.0_2026-05-21.md`. The v1.0 ""open questions for"
@@ -971,41 +971,40 @@ C1009,docs/COMLab_BDD.md,7,d090194fd9,NON_DOMAIN,**Code baseline:** COMLab v2 as
 C1010,docs/COMLab_BDD.md,17,f7fa84feb1,,"**Scope reminder (ADR-0004):** petrol 1990–2010, Euro 1–5. Post-2010 Euro 6+"
 C1011,docs/COMLab_BDD.md,33,15dc79031d,NON_DOMAIN,## 0. Shipped-code deltas (T-AUD-18e)
 C1012,docs/COMLab_BDD.md,35,ccd97e3692,NON_DOMAIN,"Parts of this document predate the shipped package. Where the text and this table disagree, the table states the code (measured by T-AUD-11g, re-checked on `fix/T-AUD-18d`). The behaviour decisions are T-AUD-3's; when it changes the code, it updates this table."
-C1013,docs/COMLab_BDD.md,40,cfac7e0336,NON_DOMAIN,"| ""Without a second frame the path is single-point"": `degradation_mode is SINGLE_POINT` | the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort). It reads gas and OBD only (DTC output does not change it), so a clean four-lab request is `FULL_FUSION` (""All four labs reporting cleanly is full fusion""); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |"
-C1014,docs/COMLab_BDD.md,41,4c9d9f2efb,,"| ""All four labs reporting cleanly is full fusion"": `processing_confidence_rating is HIGH_ASSURANCE` | the rating is the band of the verdict's own score (wiki 09 CONCEPT_CONF_TIER: ≥ 0.80 HIGH, ≥ 0.50 DEGRADED, else LOW), capped at `DEGRADED_ASSURANCE` under `GAS_DOMINANT` and `LOW_CERTAINTY` for an abstained verdict or an INVALID gas sample (T-COMA-21, T-COMA-17); a clean request is HIGH when its score is ≥ 0.80 |"
-C1015,docs/COMLab_BDD.md,46,9aa1e74dd3,,"*Tests: `unit/test_lab_pipeline_aggregator.py` (the two validation tests), `unit/test_t_coma_19_known_horizon.py`, `unit/test_vocabulary_sae_iso_conformance.py`*"
-C1016,docs/COMLab_BDD.md,55,e8a1e74798,,"Given a request whose confirmed_dtcs contains ""X1234"""
-C1017,docs/COMLab_BDD.md,57,3732d42d0f,,Then validation fails with ERR-CONTRACT-001
-C1018,docs/COMLab_BDD.md,63,280483b59f,,Then validation fails with ERR-CONTRACT-002
-C1019,docs/COMLab_BDD.md,67,d221acc002,,But downstream_o2_present is false
-C1020,docs/COMLab_BDD.md,69,2040a19432,,Then validation fails with ERR-CONTRACT-003
-C1021,docs/COMLab_BDD.md,75,8665c7f6cf,,"*Tests: `unit/test_fatal_gate_wiring.py`, `unit/test_t_coma_17_gas_sample_reasons.py`, `apps/wired/tests/test_fatal_gate.py`*"
-C1022,docs/COMLab_BDD.md,81,88ab18777f,,Then the session aborts with ERR-ABORT-001
-C1023,docs/COMLab_BDD.md,92,445bc4f2b3,,Then the session aborts with ERR-ABORT-002
-C1024,docs/COMLab_BDD.md,97,4d535a7b45,,Then the session aborts with ERR-ABORT-004
-C1025,docs/COMLab_BDD.md,116,106325ea69,,"Then suppress_gaslab, suppress_obd_live_pids, and suppress_mode06_ui are set"
-C1026,docs/COMLab_BDD.md,132,154d11e022,,Given a symptom DNA carrying only tier_1 and free_text_notes
-C1027,docs/COMLab_BDD.md,144,c7c33bbf87,,Given lambda_chem near 1.00
-C1028,docs/COMLab_BDD.md,147,6cdaa443da,,Then o2_sensor_bias_verdict is O2_SENSOR_BIASED_LOW
-C1029,docs/COMLab_BDD.md,153,465e90717c,,Then o2_sensor_bias_verdict is None
-C1030,docs/COMLab_BDD.md,170,99855d5a5b,,"*Tests: `unit/test_fault_atlas_router.py`, `unit/test_fault_atlas_router_registry_select.py`, `e2e/test_real_routing.py`*"
-C1031,docs/COMLab_BDD.md,185,8b94146b34,,Given a session where every candidate scores below 0.70
-C1032,docs/COMLab_BDD.md,198,ea985cfe8b,,"*Tests: `unit/test_fault_atlas_router.py`, `e2e/test_error_codes.py`*"
-C1033,docs/COMLab_BDD.md,203,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
-C1034,docs/COMLab_BDD.md,209,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
-C1035,docs/COMLab_BDD.md,217,0a99315196,,"*Tests: none; `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py` and `e2e/test_kg_registry_consistency.py` were deleted with the v1 KG. The v2 shim fills `fault_enrichment`.*"
-C1036,docs/COMLab_BDD.md,224,c4a3338597,,"mechanical_failure_mode, and 1..8 ui_remediation_steps for that fault"
-C1037,docs/COMLab_BDD.md,227,3ad9acb6d4,,Given the loaded fault registry and the 13 per-family KG files
-C1038,docs/COMLab_BDD.md,249,2092dd0b1f,,And the total is capped at 5
-C1039,docs/COMLab_BDD.md,260,9bd9939cfd,,"*Tests: `unit/test_delta_engine.py`, `e2e/test_delta_router_wiring.py`*"
-C1040,docs/COMLab_BDD.md,267,4db228fc6b,,And Phase 5 ranks the delta-matched fault family above static signatures
-C1041,docs/COMLab_BDD.md,317,921e56c5e0,,And throttle_pos_pct railed to 100
-C1042,docs/COMLab_BDD.md,318,1d4cf4f1b9,,And trims railed beyond 25 percent with bank symmetry broken beyond 5 percent
-C1043,docs/COMLab_BDD.md,320,90ea478c6a,,Then is_ecu_hardware_fault is true with confidence 0.80
-C1044,docs/COMLab_BDD.md,331,1095837382,,"*Tests: `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*"
-C1045,docs/COMLab_BDD.md,357,fbd829d56d,NON_DOMAIN,"- `COMLab_HLD.md` §4 (pipeline stages), `COMLab_LLD.md` §6–§7 (module contracts)."
-C1046,docs/COMLab_BDD.md,358,409fc20cf5,NON_DOMAIN,"- `docs/adr/` — the decisions these behaviours implement (esp. ADR-0007, ADR-0009,"
-C1047,docs/COMLab_BDD.md,359,b3fcaea0ab,NON_DOMAIN,"ADR-0010, ADR-0011)."
+C1014,docs/COMLab_BDD.md,40,4c9d9f2efb,,"| ""All four labs reporting cleanly is full fusion"": `processing_confidence_rating is HIGH_ASSURANCE` | the rating is the band of the verdict's own score (wiki 09 CONCEPT_CONF_TIER: ≥ 0.80 HIGH, ≥ 0.50 DEGRADED, else LOW), capped at `DEGRADED_ASSURANCE` under `GAS_DOMINANT` and `LOW_CERTAINTY` for an abstained verdict or an INVALID gas sample (T-COMA-21, T-COMA-17); a clean request is HIGH when its score is ≥ 0.80 |"
+C1015,docs/COMLab_BDD.md,45,9aa1e74dd3,,"*Tests: `unit/test_lab_pipeline_aggregator.py` (the two validation tests), `unit/test_t_coma_19_known_horizon.py`, `unit/test_vocabulary_sae_iso_conformance.py`*"
+C1016,docs/COMLab_BDD.md,54,e8a1e74798,,"Given a request whose confirmed_dtcs contains ""X1234"""
+C1017,docs/COMLab_BDD.md,56,3732d42d0f,,Then validation fails with ERR-CONTRACT-001
+C1018,docs/COMLab_BDD.md,62,280483b59f,,Then validation fails with ERR-CONTRACT-002
+C1019,docs/COMLab_BDD.md,66,d221acc002,,But downstream_o2_present is false
+C1020,docs/COMLab_BDD.md,68,2040a19432,,Then validation fails with ERR-CONTRACT-003
+C1021,docs/COMLab_BDD.md,74,8665c7f6cf,,"*Tests: `unit/test_fatal_gate_wiring.py`, `unit/test_t_coma_17_gas_sample_reasons.py`, `apps/wired/tests/test_fatal_gate.py`*"
+C1022,docs/COMLab_BDD.md,80,88ab18777f,,Then the session aborts with ERR-ABORT-001
+C1023,docs/COMLab_BDD.md,91,445bc4f2b3,,Then the session aborts with ERR-ABORT-002
+C1024,docs/COMLab_BDD.md,96,4d535a7b45,,Then the session aborts with ERR-ABORT-004
+C1025,docs/COMLab_BDD.md,115,106325ea69,,"Then suppress_gaslab, suppress_obd_live_pids, and suppress_mode06_ui are set"
+C1026,docs/COMLab_BDD.md,131,154d11e022,,Given a symptom DNA carrying only tier_1 and free_text_notes
+C1027,docs/COMLab_BDD.md,143,c7c33bbf87,,Given lambda_chem near 1.00
+C1028,docs/COMLab_BDD.md,146,6cdaa443da,,Then o2_sensor_bias_verdict is O2_SENSOR_BIASED_LOW
+C1029,docs/COMLab_BDD.md,152,465e90717c,,Then o2_sensor_bias_verdict is None
+C1030,docs/COMLab_BDD.md,169,99855d5a5b,,"*Tests: `unit/test_fault_atlas_router.py`, `unit/test_fault_atlas_router_registry_select.py`, `e2e/test_real_routing.py`*"
+C1031,docs/COMLab_BDD.md,184,8b94146b34,,Given a session where every candidate scores below 0.70
+C1032,docs/COMLab_BDD.md,197,ea985cfe8b,,"*Tests: `unit/test_fault_atlas_router.py`, `e2e/test_error_codes.py`*"
+C1033,docs/COMLab_BDD.md,202,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
+C1034,docs/COMLab_BDD.md,208,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
+C1035,docs/COMLab_BDD.md,216,0a99315196,,"*Tests: none; `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py` and `e2e/test_kg_registry_consistency.py` were deleted with the v1 KG. The v2 shim fills `fault_enrichment`.*"
+C1036,docs/COMLab_BDD.md,223,c4a3338597,,"mechanical_failure_mode, and 1..8 ui_remediation_steps for that fault"
+C1037,docs/COMLab_BDD.md,226,3ad9acb6d4,,Given the loaded fault registry and the 13 per-family KG files
+C1038,docs/COMLab_BDD.md,248,2092dd0b1f,,And the total is capped at 5
+C1039,docs/COMLab_BDD.md,259,9bd9939cfd,,"*Tests: `unit/test_delta_engine.py`, `e2e/test_delta_router_wiring.py`*"
+C1040,docs/COMLab_BDD.md,266,4db228fc6b,,And Phase 5 ranks the delta-matched fault family above static signatures
+C1041,docs/COMLab_BDD.md,316,921e56c5e0,,And throttle_pos_pct railed to 100
+C1042,docs/COMLab_BDD.md,317,1d4cf4f1b9,,And trims railed beyond 25 percent with bank symmetry broken beyond 5 percent
+C1043,docs/COMLab_BDD.md,319,90ea478c6a,,Then is_ecu_hardware_fault is true with confidence 0.80
+C1044,docs/COMLab_BDD.md,330,1095837382,,"*Tests: `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*"
+C1045,docs/COMLab_BDD.md,356,fbd829d56d,NON_DOMAIN,"- `COMLab_HLD.md` §4 (pipeline stages), `COMLab_LLD.md` §6–§7 (module contracts)."
+C1046,docs/COMLab_BDD.md,357,409fc20cf5,NON_DOMAIN,"- `docs/adr/` — the decisions these behaviours implement (esp. ADR-0007, ADR-0009,"
+C1047,docs/COMLab_BDD.md,358,b3fcaea0ab,NON_DOMAIN,"ADR-0010, ADR-0011)."
 C1048,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,1,3e70bc647f,NON_DOMAIN,# ADR-0001: COMLab is the read-only prune→rank fusion spine
 C1049,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,5,7266648135,,"**Context.** 4DLab has four upstream producers (VINLab/DNALab, GASLab, OBDLab,"
 C1050,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,27,df7ca96ae7,NON_DOMAIN,(no persistent state — see DLD §2.3).
@@ -1089,19 +1088,19 @@ C1127,docs/adr/ADR-0009_two_point_delta_math_lives_in_comlab.md,36,6cbeebe281,NO
 C1128,docs/adr/ADR-0009_two_point_delta_math_lives_in_comlab.md,38,7ee1a885f5,NON_DOMAIN,2. *Always require two readings.* Rejected — breaks the common quick-check
 C1129,docs/adr/ADR-0009_two_point_delta_math_lives_in_comlab.md,41,68879c7e1e,NON_DOMAIN,**References.** `wiki/11_two_point_delta.md`; `comlab/analytics/delta_engine.py`;
 C1130,docs/adr/ADR-0010_deterministic_five_phase_triage.md,1,45cd2f720d,,# ADR-0010: Deterministic 5-phase triage with a confidence floor and a catalyst-damage override
-C1131,docs/adr/ADR-0010_deterministic_five_phase_triage.md,10,3797c57018,,**Decision.** `fault_atlas_router.execute_triage_loop` walks a fixed **5-phase**
-C1132,docs/adr/ADR-0010_deterministic_five_phase_triage.md,11,0db304d443,,pipeline: **(1) Horizon** prune (drop rows not targeting the resolved era) →
-C1133,docs/adr/ADR-0010_deterministic_five_phase_triage.md,12,d2e58a28b9,,**(2) Chemistry/tag/perception** match → **(3) OBD operator checks** (typed
-C1134,docs/adr/ADR-0010_deterministic_five_phase_triage.md,13,224436cf66,,relational operators) → **(4) DTC verification** under each rule's
-C1135,docs/adr/ADR-0010_deterministic_five_phase_triage.md,14,c5411d4279,,`DTCFallbackStrategy` → **(5) Confidence scoring** (base weight + corroboration
-C1136,docs/adr/ADR-0010_deterministic_five_phase_triage.md,16,63f86b1e85,,`MIN_CONFIDENCE_THRESHOLD = 0.70` to win; open-loop trim evidence is capped
-C1137,docs/adr/ADR-0010_deterministic_five_phase_triage.md,17,2732d5f94f,,"(`_OPEN_LOOP_TRIM_CONFIDENCE_CAP = 0.60`). Ranking is deterministic. Independently,"
-C1138,docs/adr/ADR-0010_deterministic_five_phase_triage.md,19,820fa081af,,when `mil_flashing` is set with a `P030x` misfire code — a safety escalation that
-C1139,docs/adr/ADR-0010_deterministic_five_phase_triage.md,33,0ca3409cc9,NON_DOMAIN,1. *Emit all matches and let the UI choose.* Rejected — pushes disambiguation to
-C1140,docs/adr/ADR-0010_deterministic_five_phase_triage.md,34,968963e475,NON_DOMAIN,"the UI and breaks the ""one verdict"" contract (ADR-0001)."
-C1141,docs/adr/ADR-0010_deterministic_five_phase_triage.md,35,c13665d8d4,NON_DOMAIN,2. *A single learned/weighted score with no phase order.* Rejected — a tuning
-C1142,docs/adr/ADR-0010_deterministic_five_phase_triage.md,38,f32c685f1e,NON_DOMAIN,"**References.** `wiki/07_pipeline_stages.md`, `wiki/08_scoring_to_fusion_rework.md`,"
-C1143,docs/adr/ADR-0010_deterministic_five_phase_triage.md,39,d684c575dc,NON_DOMAIN,`wiki/09_calibration_confidence.md`; `comlab/core/fault_atlas_router.py`
+C1131,docs/adr/ADR-0010_deterministic_five_phase_triage.md,13,3797c57018,,**Decision.** `fault_atlas_router.execute_triage_loop` walks a fixed **5-phase**
+C1132,docs/adr/ADR-0010_deterministic_five_phase_triage.md,14,0db304d443,,pipeline: **(1) Horizon** prune (drop rows not targeting the resolved era) →
+C1133,docs/adr/ADR-0010_deterministic_five_phase_triage.md,15,d2e58a28b9,,**(2) Chemistry/tag/perception** match → **(3) OBD operator checks** (typed
+C1134,docs/adr/ADR-0010_deterministic_five_phase_triage.md,16,224436cf66,,relational operators) → **(4) DTC verification** under each rule's
+C1135,docs/adr/ADR-0010_deterministic_five_phase_triage.md,17,c5411d4279,,`DTCFallbackStrategy` → **(5) Confidence scoring** (base weight + corroboration
+C1136,docs/adr/ADR-0010_deterministic_five_phase_triage.md,19,42d22fb1bb,,the v1 floor `MIN_CONFIDENCE_THRESHOLD` (0.70) to win; open-loop trim evidence is capped
+C1137,docs/adr/ADR-0010_deterministic_five_phase_triage.md,20,2732d5f94f,,"(`_OPEN_LOOP_TRIM_CONFIDENCE_CAP = 0.60`). Ranking is deterministic. Independently,"
+C1138,docs/adr/ADR-0010_deterministic_five_phase_triage.md,22,820fa081af,,when `mil_flashing` is set with a `P030x` misfire code — a safety escalation that
+C1139,docs/adr/ADR-0010_deterministic_five_phase_triage.md,36,0ca3409cc9,NON_DOMAIN,1. *Emit all matches and let the UI choose.* Rejected — pushes disambiguation to
+C1140,docs/adr/ADR-0010_deterministic_five_phase_triage.md,37,968963e475,NON_DOMAIN,"the UI and breaks the ""one verdict"" contract (ADR-0001)."
+C1141,docs/adr/ADR-0010_deterministic_five_phase_triage.md,38,c13665d8d4,NON_DOMAIN,2. *A single learned/weighted score with no phase order.* Rejected — a tuning
+C1142,docs/adr/ADR-0010_deterministic_five_phase_triage.md,41,f32c685f1e,NON_DOMAIN,"**References.** `wiki/07_pipeline_stages.md`, `wiki/08_scoring_to_fusion_rework.md`,"
+C1143,docs/adr/ADR-0010_deterministic_five_phase_triage.md,42,d684c575dc,NON_DOMAIN,`wiki/09_calibration_confidence.md`; `comlab/core/fault_atlas_router.py`
 C1144,docs/adr/ADR-0011_surface_routing_directive_and_echo_audit.md,1,e6088469d3,NON_DOMAIN,# ADR-0011: Surface the routing directive and input-echo audit in the outbound contract
 C1145,docs/adr/ADR-0011_surface_routing_directive_and_echo_audit.md,16,2e58b12f99,NON_DOMAIN,"(PRD §5.6). The wizard inputs are carried as `user_input_echo_audit`, **emitted by"
 C1146,docs/adr/ADR-0011_surface_routing_directive_and_echo_audit.md,19,b893398dee,NON_DOMAIN,"`groups=[]`). Both fields have named UI consumers, satisfying ADR-0003."
@@ -1919,3 +1918,7 @@ C1957,docs/COMLab_DLD.md,187,a72fddd86f,,"Phases 2b-2d and 3, and the `kg` argum
 C1958,docs/COMLab_DLD.md,413,bf1676a84a,,Steps 1-3 and 5 name the retired v1 registry and KG files (top note).
 C1959,docs/CROSS_LAB_DEPENDENCIES.md,37,23598a69d0,,"**COMLab side removed (T-AUD-186/187/188, 2026-12-07; no v2 reader):** the COMLab mirror of `ve_pct`/`ve_validity` (DEP-6), `o2_failure_mode` (DEP-7), `intake_air_temp_c`/`throttle_pos_pct` and `ECUHardwareChecker` (DEP-9; `fuel_system_status` stays, read by `integration_shim._open_loop`), `w_theo`/`sensor_error_delta` (DEP-11) and `ltft_cell_vector` (DEP-12). OBDLab still emits them; a new v2 rule that needs one re-adds the mirror."
 C1960,docs/Vocabulary/SEMANTIC_CONTRACT.md,215,f9ed495497,,"// (T-AUD-186/188: COMLab reads only fuel_system_status, coolant_temp_c, control_module_voltage_v of these)"
+C1961,docs/COMLab_PRD.md,503,fcf1d45139,,"against `registry/rules/` (the REG-V2 rule files; the v1 `comlab/config/` registry and the KG are deleted, ADR-0012),"
+C1962,docs/adr/ADR-0010_deterministic_five_phase_triage.md,4,8375819e43,,confidence floor are deleted; the REG-V2 shim (`registry/integration_shim.py`) applies no 0.70 floor and bands the
+C1963,docs/adr/ADR-0010_deterministic_five_phase_triage.md,5,41fb2e4202,,"verdict at 0.80 (wiki 09 CW0375). Still live: `apply_catalyst_damage_override`, called from"
+C1964,docs/adr/ADR-0012_retire_the_v1_triage_path.md,16,01157c25b6,,- ADR-0008 keeps its decision; ADR-0010 is superseded by this ADR (its v1 0.70 floor is gone; its catalyst-damage override stays live in `FaultAtlasRouter.route`; T-AUD-711). The `execute_triage_loop` host they name is gone.

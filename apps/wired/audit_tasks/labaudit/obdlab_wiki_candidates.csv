@@ -150,9 +150,9 @@ C0148,wiki/OBDLab_KG_Wiki.md,398,d9990ed1ba,,| Codes not recently cleared | ≥ 
 C0149,wiki/OBDLab_KG_Wiki.md,401,dc3facbc0d,,| Semantic gates pass | §4 Physics Gates 1–4 all pass | `SEMANTIC_ERROR` |
 C0150,wiki/OBDLab_KG_Wiki.md,405,09b31e79f3,NON_DOMAIN,## 10. VE computation
 C0151,wiki/OBDLab_KG_Wiki.md,407,03a0ed8d4c,NON_DOMAIN,### 10.1 Formula (Speed-Density Ideal Gas)
-C0152,wiki/OBDLab_KG_Wiki.md,410,fbc2b09ef1,,VE (%) = [MAF(g/s) × 28.97 × (IAT(°C) + 273.15)]
+C0152,wiki/OBDLab_KG_Wiki.md,410,6637433a1c,,VE (%) = [MAF(g/s) × 8.314 × (IAT(°C) + 273.15)]
 C0153,wiki/OBDLab_KG_Wiki.md,411,c751457436,,──────────────────────────────────────────── × 100
-C0154,wiki/OBDLab_KG_Wiki.md,412,42ebfff4e6,,[MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 8.314]
+C0154,wiki/OBDLab_KG_Wiki.md,412,eb052e9f46,,[MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 28.97]
 C0155,wiki/OBDLab_KG_Wiki.md,419,f3c9ef2c11,NON_DOMAIN,### 10.2 Polymorphic routing (by VERoutingMode)
 C0156,wiki/OBDLab_KG_Wiki.md,430,d301833127,NON_DOMAIN,formula (§10.1)    from MAP+RPM+Disp  from MAF+RPM+Disp
 C0157,wiki/OBDLab_KG_Wiki.md,438,0dbcbcc00e,,Emulated_MAF = (MAP × RPM × Displacement) / (2 × R × IAT_K) × (target_VE / 100)
@@ -162,7 +162,7 @@ C0160,wiki/OBDLab_KG_Wiki.md,450,d4141ff047,,| `STABILIZED_IDLE` | 60–75% | `<
 C0161,wiki/OBDLab_KG_Wiki.md,451,2b9f27ad2e,,| `STRESS_IDLE` | 75–85% | `< 65%` AND TFT `> +15%` → `FAULT_MAF_CONTAMINATION` | `> 95%` → forced induction suspected |
 C0162,wiki/OBDLab_KG_Wiki.md,453,7c30696ec1,NON_DOMAIN,### 10.4 Sub-module YAML config
 C0163,wiki/OBDLab_KG_Wiki.md,456,8cd26b386f,,"version: ""3.1"""
-C0164,wiki/OBDLab_KG_Wiki.md,468,832360bb9b,,"formula: ""((MAF * 28.97 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 8.314)) * 100"""
+C0164,wiki/OBDLab_KG_Wiki.md,468,1a62ef4a01,,"formula: ""((MAF * 8.314 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 28.97)) * 100"""
 C0165,wiki/OBDLab_KG_Wiki.md,473,c88cb87253,NON_DOMAIN,## 11. O₂ Normalisation
 C0166,wiki/OBDLab_KG_Wiki.md,475,896405600e,NON_DOMAIN,§11.1 Narrowband → lambda (NARROWBAND_VOLTAGE_TO_LAMBDA)
 C0167,wiki/OBDLab_KG_Wiki.md,476,e431345e6a,NON_DOMAIN,§11.2 Wideband passthrough (WIDEBAND_PASSTHROUGH)
