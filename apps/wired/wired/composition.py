@@ -796,7 +796,9 @@ def _map_o2_sensor_type(vocab_o2: str) -> str:
     """Translate VINLab O2 vocabulary into OBDLab's local O2 sensor enum."""
     if vocab_o2 in {"WIDEBAND_AFR", "WIDEBAND_LAMBDA"}:
         return "WIDEBAND_LINEAR"
-    if vocab_o2 == "NARROWBAND":
+    if vocab_o2 in {"NARROWBAND", "NONE"}:
+        # NONE (no upstream sensor) has no OBDLab value; it projects like an absent DNA view,
+        # o2_normalizer's NARROWBAND_0_TO_1V default (T-AUD-700, F-C4-7).
         return "NARROWBAND_0_TO_1V"
     return vocab_o2
 
