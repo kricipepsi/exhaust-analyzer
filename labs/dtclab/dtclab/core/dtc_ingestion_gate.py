@@ -48,6 +48,6 @@ def validate_dtc_list(codes: list[str], mode: str) -> list[str]:
             f"Unknown OBD mode {mode!r}; expected one of {_VALID_MODES}"
         )
     for code in codes:
-        if not _COMPILED_REGEX.match(code):
+        if not _COMPILED_REGEX.fullmatch(code):
             raise DTCFormatError(code, mode)
     return codes

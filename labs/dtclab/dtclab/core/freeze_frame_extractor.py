@@ -170,13 +170,19 @@ def _derive_fuel_spark_cut_at_crank(
 def evaluate_coolant_dtc_context(
     dtc_code: str,
     fuel_status: FuelSystemStatus,
+    coolant_evidence: bool = False,
 ) -> str | None:
     """Evaluate cross-field DTC + fuel status for fluid intrusion signatures.
 
     Returns a DTCRoutingTag value string if a coolant/fluid signature is
     detected, or None otherwise.
 
-    Source: CoolantLeakSig.md §4 (TS51_DTC, TS52_DTC).
+    ``CYLINDER_FLUID_MISFIRE`` requires explicit ``coolant_evidence=True``
+    in addition to a closed-loop ``P030x`` misfire; without coolant evidence
+    the function abstains (returns ``None``) so callers emit
+    ``MISFIRE_HISTORY`` only (F-C3-13 / T-AUD-694).
+
+    Source: DTC_VOCABULARY.md §4.
     """
     if dtc_code in ("P0128", "P0117") and fuel_status == FuelSystemStatus.OL_FAULT:
         logger.warning(
@@ -185,7 +191,11 @@ def evaluate_coolant_dtc_context(
         )
         return "COOLANT_SYSTEM_MALFUNCTION"
 
-    if dtc_code.startswith("P030") and fuel_status == FuelSystemStatus.CL:
+    if (
+        dtc_code.startswith("P030")
+        and fuel_status == FuelSystemStatus.CL
+        and coolant_evidence
+    ):
         logger.info(
             f"DTCLab: Cylinder fluid misfire on {dtc_code} in closed loop. "
             "Liquid quenching spark plug."
