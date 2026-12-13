@@ -5,7 +5,6 @@
   "02": {"name": "O2 Sensor Response B1S2", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "05": {"name": "O2 Sensor Monitor B2S1", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "06": {"name": "O2 Sensor Monitor B2S2", "source_wiki": "DTC_VOCABULARY.md §13.2"},
-  "13": {"name": "Fuel System Rail Pressure", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "21": {"name": "Catalyst OSC Bank 1", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "22": {"name": "Catalyst OSC Bank 2", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "31": {"name": "EGR Monitor", "source_wiki": "DTC_VOCABULARY.md §13.2"},
@@ -22,8 +21,8 @@
   "3C": {"name": "EVAP Leak Test 0.020\"", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "3D": {"name": "EVAP Fresh Air / Purge Flow", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "71": {"name": "Secondary Air Injection", "source_wiki": "DTC_VOCABULARY.md §13.2"},
-  "81": {"name": "Fuel Rail Pressure GDI Bank 1", "source_wiki": "DTC_VOCABULARY.md §13.2"},
-  "82": {"name": "Fuel Rail Pressure GDI Bank 2", "source_wiki": "DTC_VOCABULARY.md §13.2"},
+  "81": {"name": "Fuel System Monitor Bank 1", "source_wiki": "DTC_VOCABULARY.md §13.2"},
+  "82": {"name": "Fuel System Monitor Bank 2", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "A1": {"name": "Misfire General (all cylinders)", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "A2": {"name": "Misfire Cylinder 1", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "A3": {"name": "Misfire Cylinder 2", "source_wiki": "DTC_VOCABULARY.md §13.2"},
@@ -33,5 +32,5 @@
   "A7": {"name": "Misfire Cylinder 6", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "A8": {"name": "Misfire Cylinder 7", "source_wiki": "DTC_VOCABULARY.md §13.2"},
   "A9": {"name": "Misfire Cylinder 8", "source_wiki": "DTC_VOCABULARY.md §13.2"},
-  "E1": {"name": "Thermostat / Cooling", "source_wiki": "DTC_VOCABULARY.md §13.2"}
+  "E1": {"name": "Manufacturer Defined (OBDMID $E1-$FF)", "source_wiki": "DTC_VOCABULARY.md §13.2"}
 }

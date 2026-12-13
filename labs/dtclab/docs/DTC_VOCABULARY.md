@@ -403,10 +403,9 @@ Examples:
 | `$31`–`$38` | EGR monitor (`$31`–`$34`) / VVT monitor Bank 1–4 (`$35`–`$38`) | manufacturer-defined |
 | `$39`–`$3C` | EVAP monitor (`$39` / `$3A`); leak test 0.040″ (`$3B`) / 0.020″ (`$3C`) | manufacturer-defined (Ford: P0442 / P0456 bleed-up) |
 | `$3D` | EVAP fresh air / purge flow | manufacturer-defined |
-| `$13` | Fuel system rail pressure | `$80` rail pressure target |
 | `$71` | Secondary air injection | `$80` flow test |
-| `$81` / `$82` | Fuel rail pressure (GDI) | `$83` HPFP duty |
-| `$E1` | Thermostat / cooling | `$80` warm-up time vs spec |
+| `$81` / `$82` | Fuel system monitor Bank 1 / Bank 2 (any injection type) | manufacturer-defined (Chrysler 2007-2010: fuel shift trim) |
+| `$E1` | Manufacturer-defined (`$E1`–`$FF`; Chrysler 2007-2010: EVAP general) | manufacturer-defined |
 
 Manufacturer-specific MIDs are layered on top via `dtclab/config/mode_06_hex_dictionary.json`.
 
@@ -428,12 +427,10 @@ The §13.2 table is also restated as prose so each MID range is an extractable c
 
 **MID `$35`–`$38` — VVT monitor Bank 1–4.** Variable-valve-timing monitors (Ford: camshaft position error per bank). They are the direct pre-DTC monitors for the P0010–P0023 range routed by `VVT_HISTORY` (§4.2).
 
-**MID `$13` — Fuel system rail pressure.** Rail-pressure target-vs-actual monitor. Key TID `$80` reports rail-pressure target. Cross-reference: `DTC_WIKI.md §7.1` mentions MID `$13` as the fuel-system pressure monitor consulted alongside vacuum-leak diagnosis.
 
+**MID `$81` / `$82` — Fuel system monitor Bank 1 / Bank 2.** SAE J1979 / ISO 15031-5 assign these to the fuel system of any injection type; the test IDs are maker-defined (Chrysler 2007-2010: fuel shift trim, GM: injection timing and A/F deviation). On a GDI vehicle a maker may report rail-pressure tests here, which can corroborate `INJECTOR_HISTORY` (§4.2; `DTC_WIKI.md §10.2`).
 
-**MID `$81` / `$82` — Fuel rail pressure (GDI).** Direct-injection high-pressure rail monitors. Key TID `$83` reports HPFP (high-pressure-fuel-pump) duty cycle. These MIDs corroborate `INJECTOR_HISTORY` on GDI vehicles (§4.2; `DTC_WIKI.md §10.2`).
-
-**MID `$E1` — Thermostat / cooling.** Warm-up-time-vs-spec monitor. Key TID `$80` reports warm-up time. MID `$E1` is the pre-DTC early warning for the P0116–P0128 range routed by `THERMAL_HISTORY` (§4.2; `DTC_WIKI.md §3`).
+**MID `$E1` — manufacturer-defined.** SAE J1979 / ISO 15031-5 leave `$E1`–`$FF` to each vehicle maker, so `$E1` names no fixed monitor (Chrysler 2007-2010 uses it for EVAP general). It is no universal thermostat early warning; `THERMAL_HISTORY` (§4.2; `DTC_WIKI.md §3`) needs a maker table to use it.
 
 ---
 

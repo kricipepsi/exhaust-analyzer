@@ -315,7 +315,7 @@ def test_t_aud_602_real_dictionary_j1979_names() -> None:
     data = json.loads(dict_path.read_text(encoding="utf-8"))
     expected_keys = {
         "_source_wiki", "_description",
-        "01", "02", "05", "06", "13", "21", "22",
+        "01", "02", "05", "06", "21", "22",
         "31", "32", "33", "34", "35", "36", "37", "38", "39", "3A", "3B", "3C", "3D",
         "71", "81", "82",
         "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9",
@@ -331,6 +331,10 @@ def test_t_aud_602_real_dictionary_j1979_names() -> None:
         "A1": "Misfire General (all cylinders)",
         "A2": "Misfire Cylinder 1",
         "A9": "Misfire Cylinder 8",
+        "71": "Secondary Air Injection",
+        "81": "Fuel System Monitor Bank 1",
+        "82": "Fuel System Monitor Bank 2",
+        "E1": "Manufacturer Defined (OBDMID $E1-$FF)",
     }
     for key, name in expected_names.items():
         assert data[key]["name"] == name, key

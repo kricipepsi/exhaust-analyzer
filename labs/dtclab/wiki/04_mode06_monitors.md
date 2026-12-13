@@ -57,7 +57,7 @@ pre-DTC indicators. Values are read against each monitor's own min/max limit
 | MID | Monitor | Early-warning use |
 |---|---|---|
 | `$A1` / `$A2`–`$A9` | Misfire general (all cylinders) / per-cylinder counts (cyl 1–8) | Cylinder-specific count rising while others near zero isolates the fault before P030x crosses threshold |
-| `$13` | Fuel-system monitor (trim limit) | Value pushing toward max allowed limit ⇒ chronic lean drift before P0171 |
+| `$81` / `$82` | Fuel-system monitor Bank 1 / Bank 2 (trim limit; TIDs maker-defined) | Value pushing toward max allowed limit ⇒ chronic lean drift before P0171 |
 | `$21` (Bank 1) / `$22` (Bank 2) | Catalyst OSC (TID `$81`) | Value near minimum limit ⇒ degrading catalyst before P0420/P0430 |
 | `$35`–`$38` | VVT monitor Bank 1–4 (Ford: camshaft position error) | Position error near limit ⇒ timing drift before P0011/P0016 |
 | `$31`–`$34` / `$3B` / `$3C` | EGR monitor / EVAP large and small leak tests | EGR value at minimum ⇒ valve not moving or passages clogged; EVAP bleed-up near limit ⇒ leak before the EVAP DTC |
@@ -78,7 +78,7 @@ Sources: `cases/FF+$06DS.md`, `DtcDoc.md` non-start era cases.
 **Mode06MonitorState** CONSUMED_BY **dtclab/schemas/vocabulary.py**
 **Mode06MonitorResult** CONSUMED_BY **dtclab/schemas/mode06_result.py**
 **MID $A1** / **MID $A2-$A9** IDENTIFIES **misfire general / per-cylinder counts**
-**MID $13** IDENTIFIES **fuel-system monitor trim limit**
+**MID $81** / **MID $82** IDENTIFIES **fuel-system monitor Bank 1 / Bank 2**
 **MID $21** / **MID $22** IDENTIFIES **catalyst OSC**
 **MID $35-$38** IDENTIFIES **VVT monitor Bank 1-4**
 **MID $31-$34** / **MID $3B** / **MID $3C** IDENTIFIES **EGR monitor / EVAP leak tests**

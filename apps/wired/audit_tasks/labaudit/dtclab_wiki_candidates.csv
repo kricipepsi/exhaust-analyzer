@@ -235,7 +235,7 @@ C0233,wiki/04_mode06_monitors.md,46,9956ac4a2e,,`STRESS_IDLE`) do **not** parame
 C0234,wiki/04_mode06_monitors.md,51,ee129b835e,NON_DOMAIN,## 4.2 MID/TID early-warning reference
 C0235,wiki/04_mode06_monitors.md,55,a90681d358,,(supplied in the `$06` payload); a value near the limit is the warning.
 C0236,wiki/04_mode06_monitors.md,59,bc355afd5e,,| `$A1` / `$A2`–`$A9` | Misfire general (all cylinders) / per-cylinder counts (cyl 1–8) | Cylinder-specific count rising while others near zero isolates the fault before P030x crosses threshold |
-C0237,wiki/04_mode06_monitors.md,60,94406d06a0,,| `$13` | Fuel-system monitor (trim limit) | Value pushing toward max allowed limit ⇒ chronic lean drift before P0171 |
+C0237,wiki/04_mode06_monitors.md,60,4d6e353c44,,| `$81` / `$82` | Fuel-system monitor Bank 1 / Bank 2 (trim limit; TIDs maker-defined) | Value pushing toward max allowed limit ⇒ chronic lean drift before P0171 |
 C0238,wiki/04_mode06_monitors.md,61,fc6913647e,,| `$21` (Bank 1) / `$22` (Bank 2) | Catalyst OSC (TID `$81`) | Value near minimum limit ⇒ degrading catalyst before P0420/P0430 |
 C0239,wiki/04_mode06_monitors.md,62,cfceddf2fe,,| `$35`–`$38` | VVT monitor Bank 1–4 (Ford: camshaft position error) | Position error near limit ⇒ timing drift before P0011/P0016 |
 C0240,wiki/04_mode06_monitors.md,63,a80d8fcaff,,| `$31`–`$34` / `$3B` / `$3C` | EGR monitor / EVAP large and small leak tests | EGR value at minimum ⇒ valve not moving or passages clogged; EVAP bleed-up near limit ⇒ leak before the EVAP DTC |
@@ -252,7 +252,7 @@ C0250,wiki/04_mode06_monitors.md,77,0f724ed7ac,,**CRITICAL_FAIL** status MAPS_TO
 C0251,wiki/04_mode06_monitors.md,78,9acc57d815,,**Mode06MonitorState** CONSUMED_BY **dtclab/schemas/vocabulary.py**
 C0252,wiki/04_mode06_monitors.md,79,9eba98cf37,,**Mode06MonitorResult** CONSUMED_BY **dtclab/schemas/mode06_result.py**
 C0253,wiki/04_mode06_monitors.md,80,fba9521147,,**MID $A1** / **MID $A2-$A9** IDENTIFIES **misfire general / per-cylinder counts**
-C0254,wiki/04_mode06_monitors.md,81,9350a7afa7,,**MID $13** IDENTIFIES **fuel-system monitor trim limit**
+C0254,wiki/04_mode06_monitors.md,81,019bf43d6c,,**MID $81** / **MID $82** IDENTIFIES **fuel-system monitor Bank 1 / Bank 2**
 C0255,wiki/04_mode06_monitors.md,82,5c5fda60d7,,**MID $21** / **MID $22** IDENTIFIES **catalyst OSC**
 C0256,wiki/04_mode06_monitors.md,83,4e919962d4,,**MID $35-$38** IDENTIFIES **VVT monitor Bank 1-4**
 C0257,wiki/04_mode06_monitors.md,84,0f9f4e2818,,**MID $31-$34** / **MID $3B** / **MID $3C** IDENTIFIES **EGR monitor / EVAP leak tests**
@@ -271,7 +271,7 @@ C0269,wiki/05_fuel_air_metering.md,23,fd44d2204f,NON_DOMAIN,## 5.1 Intake vacuum
 C0270,wiki/05_fuel_air_metering.md,30,2ab80894be,,"(`calculated_load_pct < 30%`) but trends back toward normal at stress idle, as"
 C0271,wiki/05_fuel_air_metering.md,34,432609c0ea,,"- DTC pattern: P0171 (Bank 1 lean), P0174 (Bank 2 lean if post-throttle-body);"
 C0272,wiki/05_fuel_air_metering.md,35,14071fef60,,"also P2187 / P2189 (system too lean at idle, Bank 1 / Bank 2)."
-C0273,wiki/05_fuel_air_metering.md,37,54e81616c8,,- Mode `$06`: MID `$13` fuel-system monitor pushing toward maximum allowed limit.
+C0273,wiki/05_fuel_air_metering.md,37,8573f147a2,,- Mode `$06`: MID `$81` / `$82` fuel-system monitor pushing toward maximum allowed limit.
 C0274,wiki/05_fuel_air_metering.md,41,abf0391d9d,NON_DOMAIN,## 5.2 Fuel-delivery deficiency — pump and filter
 C0275,wiki/05_fuel_air_metering.md,47,29af295ede,,**Discriminator:** trims normal at idle but strongly positive at 3000+ RPM. The
 C0276,wiki/05_fuel_air_metering.md,50,59a253faae,,- DTC pattern: P0171; P0087 (fuel rail/system pressure too low) when a pressure
