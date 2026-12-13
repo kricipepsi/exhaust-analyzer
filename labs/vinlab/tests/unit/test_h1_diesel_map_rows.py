@@ -1,7 +1,8 @@
 """H1 petrol guard on the shipped engine map (T-VINA-6, F-C6-5).
 
-source: TecDoc 1Q2019 EngineType "Diesel" for every engine id of these 27 (brand, engine_code) keys, joined through the
+source: TecDoc 1Q2019 EngineType "Diesel" for every engine id of these 33 (brand, engine_code) keys, joined through the
 T-VINA-13a extractor's tiers (C:/4DApp/recheck/T-VINA-6/nonpetrol.csv); wiki 10_decode_scope_rules.md section 10.4.
+T-AUD-703 (F-C6-5) added the last 6 keys (D4EA-V, F9Q, K9K, R9M): TecDoc 1Q2019 items_atributes EngineType "Diesel" (IsEngine=1).
 """
 import csv
 from pathlib import Path
@@ -18,6 +19,8 @@ DIESEL_KEYS = {
     ("KIA", "D4FE"), ("KIA", "D4HA"), ("KIA", "D4HB"), ("KIA", "D4HC"), ("KIA", "J3"), ("MAZDA", "F6JA"),
     ("MAZDA", "R2"), ("MAZDA", "WL"), ("NISSAN", "ZD30"), ("PEUGEOT", "8140.43S"), ("PEUGEOT", "T8A"),
     ("TOYOTA", "1CD-FTV"), ("TOYOTA", "1KZ-TE"), ("VOLKSWAGEN", "ANJ"), ("VOLKSWAGEN", "JP"), ("VOLVO", "D4204T"),
+    ("KIA", "D4EA-V"), ("MATRA", "F9Q G7"), ("MERCEDES-BENZ", "K9K B6"), ("MERCEDES-BENZ", "R9M"), ("RENAULT", "F9Q B8"),
+    ("RENAULT", "K9K A7"),
 }
 
 ROWS_PER_KEY = {
@@ -48,6 +51,12 @@ ROWS_PER_KEY = {
     ("VOLKSWAGEN", "ANJ"): 1,
     ("VOLKSWAGEN", "JP"): 1,
     ("VOLVO", "D4204T"): 1,
+    ("KIA", "D4EA-V"): 1,
+    ("MATRA", "F9Q G7"): 1,
+    ("MERCEDES-BENZ", "K9K B6"): 1,
+    ("MERCEDES-BENZ", "R9M"): 1,
+    ("RENAULT", "F9Q B8"): 1,
+    ("RENAULT", "K9K A7"): 1,
 }
 
 
@@ -57,16 +66,16 @@ def _rows() -> list[dict[str, str]]:
 
 
 def test_diesel_keys_carry_diesel() -> None:
-    """NEW: all 84 rows of the 27 TecDoc-diesel keys say DIESEL; no other row does."""
+    """NEW: all 90 rows of the 33 TecDoc-diesel keys say DIESEL; no other row does."""
     rows = _rows()
     hit = [r for r in rows if (r["brand"], r["engine_code"]) in DIESEL_KEYS]
-    assert len(hit) == 84
+    assert len(hit) == 90
     per_key: dict[tuple[str, str], int] = {}
     for r in hit:
         per_key[(r["brand"], r["engine_code"])] = per_key.get((r["brand"], r["engine_code"]), 0) + 1
     assert per_key == ROWS_PER_KEY
     assert {r["fuel_system_type"] for r in hit} == {"DIESEL"}
-    assert sum(r["fuel_system_type"] == "DIESEL" for r in rows) == 84
+    assert sum(r["fuel_system_type"] == "DIESEL" for r in rows) == 90
 
 
 @pytest.mark.parametrize("vin", [
