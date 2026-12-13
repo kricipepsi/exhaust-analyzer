@@ -282,7 +282,7 @@ class ChemicalSignature(StrEnum):
     VVT_FAILURE = "VVT_FAILURE"  # variable valve timing phaser stuck — P0010-P0016
     EVAP_CANISTER_SATURATED = "EVAP_CANISTER_SATURATED"  # charcoal canister saturated — fuel vapor at idle
     EGR_DILUTION_MISFIRE = "EGR_DILUTION_MISFIRE"  # vocab: GAS_VOCABULARY §3 — EGR dilution causing misfire; consumer: fault_atlas_router EGR_HISTORY tag injection
-    INCOMPLETE_OXIDATION = "INCOMPLETE_OXIDATION"  # vocab: GAS_VOCABULARY §3 — incomplete combustion; consumer: fault_atlas_router confidence capping → multi-candidate branch
+    INCOMPLETE_OXIDATION = "INCOMPLETE_OXIDATION"  # vocab: GAS_VOCABULARY §3 — incomplete combustion; consumer: none; no REG-V2 rule routes it (T-COMA-27 ruling R3, F-C1-2)
     INCOMPLETE_COMBUSTION = "INCOMPLETE_COMBUSTION"  # vocab: GAS_VOCABULARY §3 — compression-loss partial combustion; consumer: mechanical_wear + non_starter families
     COOLANT_LEAK_INTERNAL = "COOLANT_LEAK_INTERNAL"  # vocab: GAS_VOCABULARY §3 — coolant-in-combustion-chamber; consumer: ERR-MW-002
     UNCLASSIFIED = "UNCLASSIFIED"  # vocab: GAS_VOCABULARY §3 — valid gas that no fault box decides (T-AUD-370); consumer: registry integration_shim no chemistry evidence
