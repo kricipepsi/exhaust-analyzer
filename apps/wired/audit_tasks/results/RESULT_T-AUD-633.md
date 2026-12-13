@@ -81,3 +81,17 @@ new commit. No other file depends on it.
 - Grouping per line can join claims of one line that describe different states under the same condition text.
 
 ## Branch and log
+```
+$ git -C C:/4DApp/repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C C:/4DApp/repo log --oneline b80f9909..HEAD
+d299faf3 docs(T-AUD-633): progress note and RESULT
+d4a33cb6 data(T-AUD-633): calc_check.csv, 207 vectors PASS 121 FLAG 0 NOT_CALCULABLE 86
+d8210c74 feat(T-AUD-633): calc_check.py gas-vector plausibility tool and R6 tests
+0c2a38aa ledger: T-AUD-634 accept note; T-AUD-635 tier 3 with the measured specificity side effect
+96b1ec9a ledger: T-AUD-634 done; T-AUD-635 rescoped (CK0460 code row), T-AUD-636 registered (CK0544)
+1ca9b2d3 T-AUD-634: 26 comlab MISMATCH rows settled from mismatch_triage.csv: 21 TIER -> MATCH with note (joined), CK0129 re-paired to CW0185 MATCH, CK0484/0488 NOT_SAME -> INTERNAL, CK0179/0208 ROUND -> MATCH; facts OPEN 0, CONTRADICTED 0
+b48e109e ledger: T-AUD-630 done (split), T-AUD-634/635 registered
+05363f1d T-AUD-630: comlab crosscheck 17 stale cells refreshed from the registers (stale rows 0); verdicts re-read, all hold
+```
+All on `audit-T-AUD-fixes-20261211`; a fourth commit adds only this section. No push.
