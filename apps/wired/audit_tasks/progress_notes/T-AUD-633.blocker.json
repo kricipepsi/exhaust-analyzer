@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-633",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-633_wikiaudit_calc_plausibility_633(3).md",
+  "date": "2026-12-13",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R6 names a C1 FLAG test for the pre-T-AUD-624 coolant box, but the corner brett range overlaps the stated lambda, and C2-C4 do not catch it either; R6 says to hand back SOFT in that case.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-633_wikiaudit_calc_plausibility_633(3).md:112",
+      "task_says": "C1 FLAG on the pre-T-AUD-624 coolant box: CO [0, 0.5], CO2 [0, 12], O2 [0, 22], HC [300, 20000], lambda [1.0, 2.5].",
+      "tree_says": "brett corners with CO2>0: 0.500..2.216 (overlaps 0.97..2.53 -> C1 PASS); 8 of 16 corners with CO2=0 raise ZeroDivisionError; C2 lo sum 0 -> PASS; C3 and C4 do not run (lambda_lo 1.0 not > 1.02, lambda not < 1).",
+      "settling_command": "cd C:/4DApp/repo && C:/4DApp/.venv/Scripts/python.exe -I -c \"import importlib.util as u,itertools; s=u.spec_from_file_location('c','labs/gaslab/audit_tasks/wikiaudit/local_ruling/CALC_T-AUD-624.py'); m=u.module_from_spec(s); s.loader.exec_module(m); v=[m.brett(b,a,o,h) for a,b,o,h in itertools.product((0,0.5),(0,12),(0,22),(300,20000)) if b>0]; print(min(v),max(v))\"",
+      "settling_output": "0.5 2.2160494345185646",
+      "severity": "soft",
+      "chosen_interpretation": "Test asserts the real outcome (C1 '-' because CO2 lo is 0 and brett is unbounded there; C2 PASS; C3 '-'; C4 '-'; verdict PASS) under the name test_c1_coolant_box_not_caught, and the note records the computed range. No new check is invented; Cowork may add one.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action and Preconditions run: P1 110 and P2 1.0 1.44 14.37 12.95 match, BASE 31677810, tree clean",
+    "Corner brett values for the seal and coolant vectors, C4 band 0.054..2.718 at lambda 0.95..0.97",
+    "Prototype grouping in C:/4DApp/recheck/t633/proto.py: 203 vectors, 7 with an unparsed value, 41 of 110 P1 groups not in a vector (36 single multi-gas claims)",
+    "Plan written in progress_notes/T-AUD-633.md"
+  ],
+  "not_done": [
+    "calc_check.py, test_calc_check.py and calc_check.csv: not written (plan gate)",
+    "Verification steps 1-4 and the RESULT"
+  ],
+  "cheats_declined": [
+    "Did not pick a CO2 floor or extra check only to make the coolant-box test read FLAG"
+  ],
+  "dispatch_rounds_spent": 1
+}
