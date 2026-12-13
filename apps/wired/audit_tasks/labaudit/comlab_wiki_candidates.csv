@@ -276,14 +276,14 @@ C0275,wiki/04_horizon_eras.md,23,41f86f0b78,NON_DOMAIN,- SEMANTIC_CONTRACT.md §
 C0276,wiki/04_horizon_eras.md,40,26933fe191,NON_DOMAIN,source: labs/comlab/wiki/04_horizon_eras.md
 C0277,wiki/04_horizon_eras.md,46,b61d6ecf2a,,"This is Stage-B Pass 1 — the first elimination, before hardware pruning."
 C0278,wiki/04_horizon_eras.md,50,81e0810d06,,"| `HORIZON_LEGACY` | Euro 1–2 | 1990–2000 | simple/no lambda control, basic cat or none | carb → early port injection |"
-C0279,wiki/04_horizon_eras.md,51,d4d8da0a14,,"| `HORIZON_ADAPTIVE` | Euro 3–4 | 2001–2010 | narrowband O₂ closed-loop, OBD-II mandatory | multi-point port injection |"
+C0279,wiki/04_horizon_eras.md,51,74c1709554,,"| `HORIZON_ADAPTIVE` | Euro 3–4 | 2001–2010 | O₂ closed-loop (narrowband or wideband upstream; wideband spreads through the era), OBD-II mandatory | multi-point port injection |"
 C0280,wiki/04_horizon_eras.md,52,29939e1131,,"| `HORIZON_MODERN` | Euro 5–6 | 2011+ (in scope only as Euro 5 to MY2010) | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |"
 C0281,wiki/04_horizon_eras.md,54,efa11123a9,,> Scope reminder: the engine targets **petrol 1990–2010 (Euro 1–5)**. `HORIZON_MODERN` content
 C0282,wiki/04_horizon_eras.md,55,08f6881ada,,"> tied to post-2010 Euro 6+ tech (GPF inference, LSPI, secondary-air inference) is out of scope;"
 C0283,wiki/04_horizon_eras.md,56,abc8642867,,> GDI / early-turbo are in scope only for vehicles sold within 1990–2010.
 C0284,wiki/04_horizon_eras.md,64,91173bb503,,- EGR failures (`ERR-LC-005`) most prevalent here — `target_horizons = LEGACY` only.
 C0285,wiki/04_horizon_eras.md,65,189e974b18,,- Valve-stem-seal / ring wear (`ERR-RM-001/002`) highest-incidence (high-mileage fleet).
-C0286,wiki/04_horizon_eras.md,70,fd8562d396,,"Euro 3–4, OBD-II mandatory, narrowband upstream O₂ as primary feedback, downstream O₂ for cat"
+C0286,wiki/04_horizon_eras.md,70,7cd370cf2f,,"Euro 3–4, OBD-II mandatory, narrowband or wideband upstream O₂ as primary feedback (wideband spreads through the era), downstream O₂ for cat"
 C0287,wiki/04_horizon_eras.md,71,01fc9f92f3,,"monitoring, MAF standard, EVAP mandatory from Euro 3, COP ignition emerging."
 C0288,wiki/04_horizon_eras.md,73,2232a7d11b,,- Closed-loop trims reliable → standard ±15 % thresholds apply.
 C0289,wiki/04_horizon_eras.md,74,15e1a93dda,,"- MAF contamination (`ERR-LC-002`, `ERR-SF-003`), EVAP purge (`ERR-RM-004`), COP arc"
@@ -308,7 +308,7 @@ C0307,wiki/04_horizon_eras.md,117,8d2c48017d,,**resolved_horizon** GATES **regis
 C0308,wiki/04_horizon_eras.md,119,a241525637,NON_DOMAIN,**RULE_HORIZON_PRUNE** RUNS_BEFORE **RULE_HW_PRUNE (COMWIKI-03)**
 C0309,wiki/04_horizon_eras.md,120,b1d746a65a,,**70 °C vs 75 °C warmed thresholds** RECONCILED_BY **OPEN_LEVERS F3 (COMWIKI-12)**
 C0310,wiki/04_horizon_eras.md,124,05a2f751f6,,- **CONCEPT_LEGACY** — Pre-catalyst/early single-catalyst vehicle profile (Euro 1–2). Consumer: `comlab/core/horizon_context_injector.py`.
-C0311,wiki/04_horizon_eras.md,125,78e90d142d,,- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
+C0311,wiki/04_horizon_eras.md,125,79ab735c76,,- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband or wideband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
 C0312,wiki/04_horizon_eras.md,126,60bbd5b303,,- **CONCEPT_MODERN** — Euro 5–6 vehicle profile with wideband feedback and GDI. Consumer: `comlab/core/horizon_context_injector.py`.
 C0313,wiki/05_fault_taxonomy.md,2,852a6c6571,NON_DOMAIN,chunk_id: COMWIKI-05
 C0314,wiki/05_fault_taxonomy.md,3,db7b3d4ec8,,title: Fault Taxonomy — 16 v2 families (v1 30-node table retired)

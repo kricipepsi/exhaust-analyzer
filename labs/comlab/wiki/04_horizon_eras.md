@@ -48,7 +48,7 @@ This is Stage-B Pass 1 — the first elimination, before hardware pruning.
 | Horizon | Euro | ~Years | Key tech | Dominant fuelling |
 |---|---|---|---|---|
 | `HORIZON_LEGACY` | Euro 1–2 | 1990–2000 | simple/no lambda control, basic cat or none | carb → early port injection |
-| `HORIZON_ADAPTIVE` | Euro 3–4 | 2001–2010 | narrowband O₂ closed-loop, OBD-II mandatory | multi-point port injection |
+| `HORIZON_ADAPTIVE` | Euro 3–4 | 2001–2010 | O₂ closed-loop (narrowband or wideband upstream; wideband spreads through the era), OBD-II mandatory | multi-point port injection |
 | `HORIZON_MODERN` | Euro 5–6 | 2011+ (in scope only as Euro 5 to MY2010) | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |
 
 > Scope reminder: the engine targets **petrol 1990–2010 (Euro 1–5)**. `HORIZON_MODERN` content
@@ -67,7 +67,7 @@ or early OBD-II (limited DTC sets, trims may not stream).
 
 ## HORIZON_ADAPTIVE {#CONCEPT_ADAPTIVE}
 
-Euro 3–4, OBD-II mandatory, narrowband upstream O₂ as primary feedback, downstream O₂ for cat
+Euro 3–4, OBD-II mandatory, narrowband or wideband upstream O₂ as primary feedback (wideband spreads through the era), downstream O₂ for cat
 monitoring, MAF standard, EVAP mandatory from Euro 3, COP ignition emerging.
 
 - Closed-loop trims reliable → standard ±15 % thresholds apply.
@@ -122,7 +122,7 @@ COMLab reads `resolved_horizon` directly; if absent on a v1.0 payload it falls b
 ## Core Entities
 
 - **CONCEPT_LEGACY** — Pre-catalyst/early single-catalyst vehicle profile (Euro 1–2). Consumer: `comlab/core/horizon_context_injector.py`.
-- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
+- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband or wideband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
 - **CONCEPT_MODERN** — Euro 5–6 vehicle profile with wideband feedback and GDI. Consumer: `comlab/core/horizon_context_injector.py`.
 - **RULE_HORIZON_PRUNE** — Pruning candidate faults whose target horizons exclude the resolved era. Consumer: `comlab/core/horizon_context_injector.py`.
 - **CONCEPT_ERA_MASK** — Per-era thresholds specifying sensitivity and limits for gates. Consumer: `comlab/core/horizon_context_injector.py`.
