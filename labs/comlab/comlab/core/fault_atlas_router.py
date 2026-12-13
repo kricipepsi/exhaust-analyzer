@@ -155,7 +155,6 @@ class FaultAtlasRouter:
         self,
         analytics: PowerLossAnalytics,  # lld: §6.4 — injected Stage D
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
-        enable_ctxmod: bool = False,  # consumer: Phase 5 load_state context modifier (T-COMV2-CTXMOD-1)
     ) -> None:
         self._analytics = analytics  # lld: §6.4
         self._prior_table: dict[str, dict[str, Any]] = {}
@@ -167,7 +166,6 @@ class FaultAtlasRouter:
         self._load_discriminator_table()
         self._load_taxonomy_backbone()
         self._enable_delta_v2: bool = enable_delta_v2
-        self._enable_ctxmod: bool = enable_ctxmod
 
     def _load_prior_table(self) -> None:
         """Load symptom-prior config from YAML (T-FX-DNA-3).
@@ -396,17 +394,7 @@ class FaultAtlasRouter:
         csv_symptom_v2 = _symptom_dna.get("_csv_primary_symptom", "")
         if csv_symptom_v2 and csv_symptom_v2 in self._prior_table:
             target_family = self._prior_table[csv_symptom_v2]["family"]
-            # Calculate applied weight with load_state modifier if enable_ctxmod is True
             weight = self._prior_weight
-            if self._enable_ctxmod:
-                # wiki: 10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR line64 (CTXMOD consumes load_state as context modifier, caps at 65 % trust) + config/proposals/entries.yaml COMLab-B (max_symptom_prior_weight 0.65)
-                load_state = _symptom_dna.get("environmental_conditions", {}).get("load_state")
-                if load_state:
-                    symptom_info = self._prior_table[csv_symptom_v2]
-                    multiplier = 1.0
-                    if isinstance(symptom_info, dict) and "modifiers" in symptom_info:
-                        multiplier = float(symptom_info["modifiers"].get(load_state, 1.0))
-                    weight *= multiplier
             logger.warning(
                 "symptom_prior v2: applying prior to %s family (weight=%.2f, "
                 "symptom=%s, candidates=%d)",
@@ -418,12 +406,7 @@ class FaultAtlasRouter:
             for i, rule in enumerate(scored_rules):
                 if rule.get("fault_family") == target_family:
                     old_score = float(rule.get("score", 0.0))
-                    boosted = old_score + weight
-                    if self._enable_ctxmod:
-                        # Ceiling is unconditional once symptom-prior is in play, but never drags down score below pre-boost score
-                        boosted = min(boosted, max(old_score, self._max_symptom_prior_weight))
-                    else:
-                        boosted = min(boosted, 1.0)
+                    boosted = min(old_score + weight, 1.0)
                     scored_rules[i]["score"] = boosted
                     logger.warning(
                         "symptom_prior v2: boosted %s score %.3f → %.3f",

@@ -16,6 +16,7 @@ registry shim, and the shim fills `fault_enrichment`. Deleted: `execute_triage_l
 - ADR-0008 keeps its decision; ADR-0010 is superseded by this ADR (its v1 0.70 floor is gone; its catalyst-damage override stays live in `FaultAtlasRouter.route`; T-AUD-711). The `execute_triage_loop` host they name is gone.
 - OBD and DNA fields whose only reader was the v1 loop have no reader (ADR-0003); T-AUD-183 removes them or
   wires them into v2.
+- The Phase-5 load_state context modifier (enable_ctxmod) had no production setter and is removed (T-AUD-696, F-C1-8).
 
 **References.** `COMLab_LLD.md` §0; `COMLab_HLD.md` §0; `COMLab_DLD.md` Status;
 `apps/wired/audit_tasks/PROGRESS.md` rows T-AUD-147 to T-AUD-183.
