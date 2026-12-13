@@ -929,6 +929,17 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
             st.error(f"❌ Diagnostic calculation failed: {e}")
             st.session_state.diagnose_result = None
 
+def _confidence_band_label(score: float, abstained: bool) -> str:
+    """Map verdict confidence score to display band (wiki 09 CONCEPT_CONF_TIER)."""
+    if abstained:
+        return "Low Certainty"
+    if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+        return "High Assurance"
+    if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+        return "Degraded Assurance"
+    return "Low Certainty"
+
+
 # RIGHT VERDICT PANEL
 with col_verdict:
     st.header("📋 Diagnostic Results")
@@ -959,12 +970,14 @@ with col_verdict:
             st.info(basic_notice)
         st.caption(f"Horizon: **{meta.resolved_horizon}** — {horizon_meaning(meta.resolved_horizon)}")
 
-        # Confidence Rating display: band label + score format per contract §3
-        # e.g., "HIGH_ASSURANCE" -> "High Assurance"
-        band_label = str(meta.processing_confidence_rating).replace("_", " ").title()
+        # Confidence Rating display: verdict score band + score (T-AUD-701, R1)
+        # and processing rating on a separate named line (R2)
         score_val = verdict.confidence_score
-        
+        band_label = _confidence_band_label(score_val, verdict.abstained)
+        coverage_label = str(meta.processing_confidence_rating).replace("_", " ").title()
+
         st.markdown(f"**Confidence Rating:** `{band_label}` (Score: `{score_val:.2f}`)")
+        st.markdown(f"**Data coverage:** `{coverage_label}`")
 
         # 2. ABSTAIN outcome rendering per contract §3.2
         if verdict.abstained:
