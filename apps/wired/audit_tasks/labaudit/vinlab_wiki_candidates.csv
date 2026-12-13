@@ -315,3 +315,7 @@ C0313,wiki/12_brand_cylinder_rules.md,155,f98abadf14,,One exception is checked f
 C0314,wiki/12_brand_cylinder_rules.md,156,6efd50dae1,,against 11 four-cylinder VW-group 1.2 L variants; T-AUD-415).
 C0315,wiki/12_brand_cylinder_rules.md,170,191a076cb3,,| `_NISSAN_I6` | `TB` | 6 | `I6` | `NA` |
 C0316,wiki/12_brand_cylinder_rules.md,185,10ba99e41a,,"`K8`, `KF`, `KJ` or `KL` with `disp >= 1.8` → `V6` (the K-series V6), checked first."
+C0317,wiki/00_index.md,107,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C0318,wiki/00_index.md,109,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C0319,wiki/00_index.md,110,0641f1fb17,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 144 claims in 109 facts;
+C0320,wiki/00_index.md,111,bae3498f4b,,"CONFIRMED 57, PARTLY 3, DESIGN_PARAMETER 49; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"

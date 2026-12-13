@@ -103,3 +103,10 @@ field/threshold detail: `docs/DLD_VINLab.md` / `docs/LLD_VINLab.md`.
 - **VINWIKI-12-BRAND_CYLINDER_RULES** - Canonical shipped per-brand cylinder heuristics. Consumer: `vinlab.overlay.cylinder_heuristic.infer_cylinder`.
 - **VinDNA.rated_rpm** - Optional VIN output field sourced from DBS P14 and projected into OBDLab. Consumer: `wired.composition._build_obd_dna_view` -> `ObdLabDnaView.rated_rpm` -> `PIDIngestionValidator._check_dna_rpm`.
 - **fuel_type / altitude_band** - Proposal-only context fields. Consumer: none live; do not frame as a live `CONSUMES` edge.
+
+## Final version (2026-12-13)
+
+This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 144 claims in 109 facts;
+CONFIRMED 57, PARTLY 3, DESIGN_PARAMETER 49; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.
