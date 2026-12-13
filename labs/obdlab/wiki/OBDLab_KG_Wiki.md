@@ -407,9 +407,9 @@ Before running any fuel-trim, lambda, or catalyst analytics, ALL gates must retu
 ### 10.1 Formula (Speed-Density Ideal Gas)
 
 ```
-VE (%) = [MAF(g/s) × 28.97 × (IAT(°C) + 273.15)]
+VE (%) = [MAF(g/s) × 8.314 × (IAT(°C) + 273.15)]
          ──────────────────────────────────────────── × 100
-         [MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 8.314]
+         [MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 28.97]
 ```
 
 **Inputs:** `mass_airflow_gps`, `intake_air_temp_c`, `manifold_vacuum_kpa`, `engine_rpm`, `engine_displacement_liters` (from VinDNA).
@@ -465,7 +465,7 @@ dependencies:
     - "vin_dna:engine_displacement_liters"
     - "vin_dna:induction_type"
 execution_loop:
-  formula: "((MAF * 28.97 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 8.314)) * 100"
+  formula: "((MAF * 8.314 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 28.97)) * 100"
 ```
 
 ---

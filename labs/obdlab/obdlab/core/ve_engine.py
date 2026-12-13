@@ -196,8 +196,8 @@ class VEEngine:
 
         VE (%) = [MAF × 8.314 × (IAT_C + 273.15)]
                  / [MAP × (RPM/60) × (Disp/2) × 28.97] × 100
-        Wiki formula has R/MM transposed; this implementation uses the
-        physically correct placement (see unit analysis in _calc_ve_standard).
+        The wiki formula matches this placement since T-AUD-707 (F-D1-14);
+        unit analysis in _calc_ve_standard.
         """
         iat_k = iat_c + K_OFFSET                      # wiki: §10.1
         numerator = maf * R_GAS * iat_k               # wiki: §10.1 — R in numerator
