@@ -7,7 +7,7 @@ name = "fourdapp-comlab"
 version = "0.1.0"
 description = "ComLab — orchestrator layer of the 4DLab diagnostic app"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Mutolovsky" }]
 dependencies = [
     "pydantic>=2.6,<3.0",
