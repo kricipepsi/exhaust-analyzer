@@ -5,7 +5,7 @@ ruling). This test runs, for every (lab, set) in labaudit/register.py PREFIX, `c
 wiki register, `extract_candidates.py coverage` and `check_claims.py --scope all`; and `facts.py check` with no OPEN
 or CONTRADICTED fact. T-AUD-659: for each code register group, `check_code_claims.py` and
 `extract_code_candidates.py --coverage`. The tools run as subprocesses with `-I -B`, as Cowork runs them; check and
-coverage write nothing.
+coverage write nothing. T-AUD-681: `crosscheck.py check` for the 5 crosscheck sheets.
 """
 from __future__ import annotations
 
@@ -26,6 +26,13 @@ WIKIAUDIT = REPO / "labs/gaslab/audit_tasks/wikiaudit"
 REGISTER = LABAUDIT / "register.py"
 CODEAUDIT = HERE / "codeaudit"
 CODE_GROUPS = ("comlab", "gaslab", "rest", "vinlab")  # extract_code_candidates.py GROUPS at T-AUD-659
+WIKI_REGISTERS = [WIKIAUDIT / "claims.csv", *(LABAUDIT / f"{lab}_wiki_claims.csv" for lab in
+                  ("comlab", "dtclab", "obdlab", "dnalab", "symptomlab", "vinlab"))]
+CLOSING = Path("C:/4DApp/external_research/wiki_claims_closing.csv")
+# sheet -> (code claims file, prefix); dtclab and obdlab are slices of claims_rest.csv (T-AUD-33)
+SHEETS = {"comlab": ("claims_comlab.csv", ""), "gaslab": ("claims_gaslab.csv", ""),
+          "dtclab": ("claims_rest.csv", "labs/dtclab/"), "obdlab": ("claims_rest.csv", "labs/obdlab/"),
+          "vinlab": ("claims_vinlab.csv", "")}
 
 
 def _load_register():
@@ -82,6 +89,28 @@ def test_code_register_check(group: str):
 def test_code_register_coverage(group: str):
     proc = _run(CODEAUDIT / "extract_code_candidates.py", "--group", group, "--coverage")
     assert proc.returncode == 0 and _last(proc).startswith("COVERAGE OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+def _crosscheck(sheet: Path, code: str, prefix: str) -> subprocess.CompletedProcess:
+    args = ["check", "--code", str(CODEAUDIT / code), "--wiki", *map(str, WIKI_REGISTERS), "--closing", str(CLOSING),
+            "--sheet", str(sheet)]
+    return _run(CODEAUDIT / "crosscheck.py", *args, *(["--prefix", prefix] if prefix else []))
+
+
+@pytest.mark.parametrize("lab", sorted(SHEETS))
+def test_crosscheck_sheet(lab: str):
+    proc = _crosscheck(CODEAUDIT / f"crosscheck_{lab}.csv", *SHEETS[lab])
+    assert proc.returncode == 0 and _last(proc).startswith("CROSSCHECK OK"), proc.stdout[-2000:] + proc.stderr[-2000:]
+
+
+def test_crosscheck_goes_red_on_a_missing_row(tmp_path: Path):
+    """A domain code claim with no sheet row fails the check (copy in tmp_path). Line drift is check_code_claims' job."""
+    lines = (CODEAUDIT / "crosscheck_gaslab.csv").read_text(encoding="utf-8").splitlines(keepends=True)
+    dropped = lines[1].split(",")[0]
+    sheet = tmp_path / "crosscheck_gaslab.csv"
+    sheet.write_text(lines[0] + "".join(lines[2:]), encoding="utf-8")
+    proc = _crosscheck(sheet, *SHEETS["gaslab"])
+    assert proc.returncode == 1 and "ERROR" in proc.stdout and dropped in proc.stdout, proc.stdout[-2000:]
 
 
 def test_gaslab_wiki_register_coverage():
