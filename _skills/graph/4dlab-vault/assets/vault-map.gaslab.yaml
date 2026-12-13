@@ -93,7 +93,6 @@ frame:
       - "labs/gaslab/tests/unit/test_ontology.py"
       - "labs/gaslab/tests/unit/test_validators.py"
       - "labs/gaslab/tests/unit/test_process.py"
-      - "labs/gaslab/tests/test_cases.py"
 
   01_role_boundaries_dna_ingestion.md:
     node_type: wiki
