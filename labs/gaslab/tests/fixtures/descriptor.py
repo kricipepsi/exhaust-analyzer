@@ -138,7 +138,7 @@ _BOX_DEFS: list[dict[str, Any]] = [
     # --- §7.21 WORN_VALVE_SEALS ---
     {
         "sig": "WORN_VALVE_SEALS",
-        "dims": {"gas_hc": (75, 250), "gas_co": (0, 0.5), "gas_co2": (11, 14.5), "gas_o2": (0, 0.5), "gas_nox": (0, 5000)},
+        "dims": {"gas_hc": (75, 500), "gas_co": (0, 0.5), "gas_co2": (11, 14.5), "gas_o2": (0, 0.5), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.21; GAS_VOCABULARY §10.1 minor_inefficiency",
     },
     # --- §7.22 WORN_PISTON_RINGS ---

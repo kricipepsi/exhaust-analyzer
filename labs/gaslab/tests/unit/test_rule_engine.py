@@ -295,7 +295,11 @@ def test_specificity_prefers_narrowest_match(ontology: dict) -> None:
 
 
 def test_worn_valve_seals_idle_hc_drops_at_2500(ontology: dict) -> None:
-    """Idle HC elevation in the valve-seal RPM matrix emits WORN_VALVE_SEALS."""
+    """Idle HC elevation that drops at 2500 RPM emits WORN_VALVE_SEALS.
+
+    T-AUD-635: idle-only, this vector also fits the narrower WORN_ENGINE box (same mechanical_wear
+    family); the seal leaf is SPECIFIC via the RPM differential, so the 2500 RPM reading is given.
+    """
     reading = _reading(
         hc=150,  # wiki: GAS_WIKI §7.21 — idle row 75-250 ppm
         co=0.2,  # wiki: GAS_WIKI §7.21 — low
@@ -303,8 +307,13 @@ def test_worn_valve_seals_idle_hc_drops_at_2500(ontology: dict) -> None:
         o2=0.2,  # wiki: GAS_WIKI §7.21 — low
         nox=50,  # wiki: GAS_WIKI §7.21 — low
     )
+    reading_high = _reading(
+        hc=20, co=0.10, co2=15.0, o2=0.0, nox=60,  # wiki: GASWIKI-06A §6A.1 — HC <= 35, CO <= 0.15
+    )
     dna = _dna()
-    chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
+    chem, validity = classify(
+        reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
     assert chem == ChemicalSignature.WORN_VALVE_SEALS
     assert validity == SampleValidity.VALID
 
@@ -398,6 +407,33 @@ def test_valve_seal_route_band_edges_with_2500_cleanup(
         reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
     )
     assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
+
+
+@pytest.mark.parametrize("hc", [350, 400, 450])
+def test_t_aud_635_severe_idle_band_with_2500_cleanup_is_valve_seals(ontology: dict, hc: int) -> None:
+    """T-AUD-635 (CK0460): the wiki idle band 300-500 ppm with a clean 2500 RPM row is WORN_VALVE_SEALS."""
+    reading = _reading(
+        hc=hc, co=0.2, co2=14.0, o2=0.2, nox=50,  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle HC 300-500
+    )
+    reading_high = _reading(
+        hc=20, co=0.10, co2=15.0, o2=0.0, nox=60,  # wiki: GASWIKI-06A §6A.1 — HC <= 35, CO <= 0.15
+    )
+    chem, validity = classify(
+        reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
+    assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
+
+
+def test_t_aud_635_severe_idle_band_idle_only_stays_mechanical_wear(ontology: dict) -> None:
+    """T-AUD-635: idle-only HC 400 at the seal vector is a mechanical-wear verdict, not cam timing."""
+    from gaslab.family_map import SIGNATURE_TO_FAMILY
+
+    reading = _reading(
+        hc=400, co=0.2, co2=14.0, o2=0.2, nox=50,  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle HC 300-500
+    )
+    chem, validity = classify(reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology)
+    assert validity == SampleValidity.VALID
+    assert SIGNATURE_TO_FAMILY[chem] == "mechanical_wear", chem
 
 
 def test_poa_routes_to_worn_piston_rings_on_rising_hc_loaded_co(ontology: dict) -> None:

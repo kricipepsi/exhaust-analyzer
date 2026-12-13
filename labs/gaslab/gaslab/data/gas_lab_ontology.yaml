@@ -380,7 +380,7 @@ faults:
     rpm_dependent: true              # wiki: GAS_WIKI §7.21 — idle vs 2500 RPM matrix
     clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.21 — HC drops sharply at 2500 RPM
     signature:
-      hc:  { min: 75,  max: 250 }    # wiki: GAS_WIKI §7.21, vocab: GAS_VOCABULARY §10.1 minor_inefficiency
+      hc:  { min: 75,  max: 500 }    # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 300–500 (75–250 milder case), one fault at two severities (GK0091, T-AUD-635)
       co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low
       co2: { min: 11.0, max: 14.5 }  # wiki: GAS_WIKI §7.21 — low–moderate
       o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low
