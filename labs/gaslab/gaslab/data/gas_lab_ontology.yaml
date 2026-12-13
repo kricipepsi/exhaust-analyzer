@@ -580,6 +580,6 @@ faults:
       hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §8.7 — ethylene-glycol HC flash floor; CoolantLeakSig.md §3
       co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §8.7 — low; not a fueling issue; CoolantLeakSig.md §2
       co2: { min: 0.0, max: 12.0 }   # wiki: GAS_WIKI §8.7 — depressed by water-vapour dilution; CoolantLeakSig.md §2
-      o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §8.7 — variable; high only with a coolant misfire (steam is trapped out of the dry sample; T-AUD-624)
+      o2:  { min: 0.0, max: 6.0 }    # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — high only with a coolant misfire; one dead cylinder of four ≈ 5.5 % dry O2 (T-AUD-624 calc)
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §8.7 — low; combustion temp suppressed by water vapour; CoolantLeakSig.md §2
       lambda: { min: 0.97, max: 1.15 } # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — rich with a coolant-poisoned O2 sensor, lean only with a coolant misfire (T-AUD-624)

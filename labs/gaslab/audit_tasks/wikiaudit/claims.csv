@@ -1674,7 +1674,7 @@ W1687,C1558,gaslab/data/gas_lab_ontology.yaml,571,lambda,0.97 – 1.50,-,"INCOMP
 W1688,C1563,gaslab/data/gas_lab_ontology.yaml,580,HC,300 – 20000,ppm,"COOLANT_LEAK_INTERNAL, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives HC 200–400 ppm for this fault (W0656); a 300 ppm floor excludes the lower part
 W1689,C1564,gaslab/data/gas_lab_ontology.yaml,581,CO,0.0 – 0.5,% vol,"COOLANT_LEAK_INTERNAL, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1690,C1565,gaslab/data/gas_lab_ontology.yaml,582,CO2,0.0 – 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 < 11.5 % for this fault (W0759)
-W1691,C1566,gaslab/data/gas_lab_ontology.yaml,583,O2 band (unconstrained),0.0 – 22.0,% vol,"COOLANT_LEAK_INTERNAL, idle",INTERNAL_PARAMETER,,the wiki gives O2 > 2 % for this fault (W0657); this band does not constrain O2
+W1691,C1566,gaslab/data/gas_lab_ontology.yaml,583,O2 band (one dead cylinder of four),0.0 – 6.0,% vol,"COOLANT_LEAK_INTERNAL, idle",INTERNAL_PARAMETER,,the wiki gives O2 > 2 % for this fault (W0657); this band does not constrain O2
 W1692,C1567,gaslab/data/gas_lab_ontology.yaml,584,NOx,0 – 100,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives NOx < 30 ppm at idle and 2500 rpm for this fault (W0658)
 W1693,C1568,gaslab/data/gas_lab_ontology.yaml,585,lambda,0.97 – 1.15,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ > 1.05 for this fault (W0762)
 W1694,C1024,docs/GAS_VOCABULARY.md,372,"CO idle legal limit, catalyst cars",0.5,% vol,"idle, cat cars first used 1995-08-01 to 2002-08-31",LEGAL_LIMIT,,
