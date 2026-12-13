@@ -69,7 +69,7 @@ today's tree, whether the defect is still there. Done is `### Verification ###` 
 ```bash
 cd C:/4DApp/repo && git status --porcelain && git branch --show-current && C:/4DApp/.venv/Scripts/python.exe -I -B audit/recheck_20261213/check_slice.py D3_R0 | head -3 && grep -cE "^\| (F-D3-[0-9]+|R0-[0-9]+|R1-L1) \|" audit/FINDINGS.md
 ```
-Expected: no `git status` line; the branch; `ERROR findings_D3_R0.csv missing`; `27`.
+Expected: no `git status` line except files of the parallel slices (Verification step 2 lists them); the branch; `ERROR findings_D3_R0.csv missing`; `27`.
 
 ### Success criteria ###
 1. Step 1 prints `OK slice D3_R0: 27 findings;` and the verdict counts.

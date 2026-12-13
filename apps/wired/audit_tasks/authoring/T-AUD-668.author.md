@@ -32,3 +32,4 @@ arm reader: patched before first launch (Opus headless, parallel git status); on
 
 ### Correction history ###
 - 2026-12-13 before first launch: Hydrogen lane out of quota (RESOURCE_EXHAUSTED, resets in about 74 h; high tried too), so the row runs on Opus headless (operator 2026-12-09 "use opus, agy is out"); Verification step 2 allows the parallel slices' files; no implementer commit.
+- 2026-12-13 cold read (DELTA, 1 finding upheld): First action now allows the parallel slices' files in `git status`.
