@@ -295,10 +295,10 @@ C0294,wiki/04_horizon_eras.md,84,b1ea39479e,,(P0420/P0430) most sensitive.
 C0295,wiki/04_horizon_eras.md,92,0ecf0740b6,,"HORIZON_LEGACY:   { lambda_tolerance: 0.10, routing_rigor: relaxed,  model_year_range: 1980–2001 }"
 C0296,wiki/04_horizon_eras.md,93,ce89afe587,,"HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_range: 2001–2010 }"
 C0297,wiki/04_horizon_eras.md,94,f7a380f362,,"HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–2020 }"
-C0298,wiki/04_horizon_eras.md,97,0b962571e0,,"> **v2 reconciliation note.** Two ""engine-warmed"" thresholds coexist in the codebase — **70 °C**"
-C0299,wiki/04_horizon_eras.md,98,679e8d6227,,> gates trim analytics (`vocabulary.py` `ENGINE_COLD`) while **75 °C** defines the
-C0300,wiki/04_horizon_eras.md,100,47f2859cdf,,"> (`OPEN_LEVERS F3`, Phase-0 — `COMWIKI-12`). Until reconciled, both must be satisfied before"
-C0301,wiki/04_horizon_eras.md,101,a4a5937f70,,> closed-loop diagnostics run. [v2: OPEN_LEVERS F3]
+C0298,wiki/04_horizon_eras.md,97,782716a92d,,"> **v2 reconciliation note.** One ""engine-warmed"" threshold, **75 °C**, gates trim analytics"
+C0299,wiki/04_horizon_eras.md,98,4240369509,,> (OBDLab `ENGINE_COLD`) and defines the 75 °C `COLD_OPEN_LOOP_INVALID` bucket for
+C0300,wiki/04_horizon_eras.md,100,8273eb5f5b,,"> (`OPEN_LEVERS F3`, Phase-0 — `COMWIKI-12`; T-AUD-689, OBDLab wiki §4.1)."
+C0301,wiki/04_horizon_eras.md,101,f3c3129bb4,,> [v2: OPEN_LEVERS F3]
 C0302,wiki/04_horizon_eras.md,107,6c7df55554,,"| ALL | universal mechanical/sensor phenomena | ERR-RM-001/002, ERR-LC-001, ERR-MF-002 |"
 C0303,wiki/04_horizon_eras.md,108,14422e8426,,"| LEGACY only | era-specific tech (basic EGR, carb) | ERR-LC-005 |"
 C0304,wiki/04_horizon_eras.md,109,92e9816645,,"| ADAPTIVE + MODERN | OBD-II closed-loop dependent | ERR-LC-002, ERR-MF-001, ERR-RM-004 |"
@@ -306,7 +306,7 @@ C0305,wiki/04_horizon_eras.md,110,3282f04079,,"| MODERN only | GDI / tight-windo
 C0306,wiki/04_horizon_eras.md,112,28fb92d830,NON_DOMAIN,COMLab reads `resolved_horizon` directly; if absent on a v1.0 payload it falls back to
 C0307,wiki/04_horizon_eras.md,117,8d2c48017d,,**resolved_horizon** GATES **registry rows** VIA **RULE_HORIZON_PRUNE (Pass 1)**
 C0308,wiki/04_horizon_eras.md,119,a241525637,NON_DOMAIN,**RULE_HORIZON_PRUNE** RUNS_BEFORE **RULE_HW_PRUNE (COMWIKI-03)**
-C0309,wiki/04_horizon_eras.md,120,b1d746a65a,,**70 °C vs 75 °C warmed thresholds** RECONCILED_BY **OPEN_LEVERS F3 (COMWIKI-12)**
+C0309,wiki/04_horizon_eras.md,120,507726058c,,"**75 °C warmed threshold (one gate)** RECONCILED_BY **OPEN_LEVERS F3 (COMWIKI-12), T-AUD-689**"
 C0310,wiki/04_horizon_eras.md,124,05a2f751f6,,- **CONCEPT_LEGACY** — Pre-catalyst/early single-catalyst vehicle profile (Euro 1–2). Consumer: `comlab/core/horizon_context_injector.py`.
 C0311,wiki/04_horizon_eras.md,125,79ab735c76,,- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband or wideband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
 C0312,wiki/04_horizon_eras.md,126,60bbd5b303,,- **CONCEPT_MODERN** — Euro 5–6 vehicle profile with wideband feedback and GDI. Consumer: `comlab/core/horizon_context_injector.py`.

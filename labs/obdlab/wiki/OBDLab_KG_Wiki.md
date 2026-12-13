@@ -251,7 +251,7 @@ class VEValidity(StrEnum):
 ```python
 class TrimAnalyticsGate(StrEnum):
     VALID                   = "VALID"
-    ENGINE_COLD             = "ENGINE_COLD"             # coolant_temp_c < 70
+    ENGINE_COLD             = "ENGINE_COLD"             # coolant_temp_c < 75 (§4.1)
     OPEN_LOOP               = "OPEN_LOOP"               # fuel_sys_status != Closed_Loop
     O2_FAULT_ACTIVE         = "O2_FAULT_ACTIVE"         # active P0130–P0147, P0150–P0167 (T-AUD-689)
     CKP_CMP_FAULT_ACTIVE    = "CKP_CMP_FAULT_ACTIVE"    # active P0335 / P0340

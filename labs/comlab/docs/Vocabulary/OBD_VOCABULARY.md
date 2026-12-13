@@ -267,6 +267,10 @@ class FaultFamily(StrEnum):
     CAM_TIMING        = "cam_timing"
     NON_STARTER       = "non_starter"
     NO_FAULT          = "no_fault"
+    INVALID_INPUT     = "invalid_input"    # session abort / invalid input (T-AUD-715)
+    VACUUM_LEAK       = "vacuum_leak"      # v2 registry family (T-AUD-715)
+    OVERHEATING       = "overheating"      # v2 registry family (T-AUD-715)
+    CHARGING_SYSTEM   = "charging_system"  # v2 registry family (T-AUD-715)
 ```
 
 Specific fault nodes (the `expected_top_fault` column) are documented per case in the cases corpus — examples: `Mechanical_Lean_Vacuum_Leak`, `Mechanical_Rich_Leaking_Injector`, `Mechanical_Misfire_Spark_Plug`, `ECU_Logic_Inversion_False_Lean`, `Lazy_O2_Sensor_Aging`.

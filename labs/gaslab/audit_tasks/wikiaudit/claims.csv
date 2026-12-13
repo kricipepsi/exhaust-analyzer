@@ -1162,7 +1162,7 @@ W1170,C0874,wiki/CHANGE_v2.1_timing_taxonomy.md,82,RULE_WVT lean/mixed priority,
 W1171,C0875,wiki/CHANGE_v2.1_timing_taxonomy.md,83,RULE_WVT lean/mixed priority,82,-,rule engine,INTERNAL_PARAMETER,W0309,
 W1172,C0879,docs/GAS_VOCABULARY.md,27,operating envelope model years,1990 – 2010,year,"petrol, Euro 1–5",INTERNAL_PARAMETER,W0001,as W0001
 W1173,C0879,docs/GAS_VOCABULARY.md,27,operating envelope model years,1990–2020,year,v1 envelope (superseded 2026-06-03),INTERNAL_PARAMETER,W0004,
-W1174,C0880,docs/GAS_VOCABULARY.md,32,ChemicalSignature enum size,32,count,v2.0 contract (COMLab §17 upstream),INTERNAL_PARAMETER,,
+W1174,C0880,docs/GAS_VOCABULARY.md,32,ChemicalSignature enum size,35,count,"v2.1 contract, COMLab §17 mirror synced (T-AUD-765)",INTERNAL_PARAMETER,,
 W1175,C0880,docs/GAS_VOCABULARY.md,32,ChemicalSignature enum size,35,count,v2.1 contract,INTERNAL_PARAMETER,W0006,
 W1176,C0881,docs/GAS_VOCABULARY.md,33,,,,,NON_DOMAIN,,
 W1177,C0883,docs/GAS_VOCABULARY.md,39,,,,,NON_DOMAIN,,

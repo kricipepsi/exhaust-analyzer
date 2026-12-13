@@ -90,7 +90,7 @@ C0088,wiki/OBDLab_KG_Wiki.md,243,9ab6c613da,,"FAULT_VE_IDLE_COLLAPSE   = ""FAULT
 C0089,wiki/OBDLab_KG_Wiki.md,244,bbcd1820a6,,"FAULT_MAF_CONTAMINATION  = ""FAULT_MAF_CONTAMINATION""  # VE < 65% at STRESS_IDLE + positive TFT"
 C0090,wiki/OBDLab_KG_Wiki.md,245,9a6fc39158,,"FAULT_VE_SENSOR_SKEW     = ""FAULT_VE_SENSOR_SKEW""     # VE > 85% at idle on NA engine"
 C0091,wiki/OBDLab_KG_Wiki.md,249,b5829cd5de,NON_DOMAIN,### 6.5 TrimAnalyticsGate — OBDLab-internal
-C0092,wiki/OBDLab_KG_Wiki.md,254,0c2b5a838b,,"ENGINE_COLD             = ""ENGINE_COLD""             # coolant_temp_c < 70"
+C0092,wiki/OBDLab_KG_Wiki.md,254,8978754c31,,"ENGINE_COLD             = ""ENGINE_COLD""             # coolant_temp_c < 75 (§4.1)"
 C0093,wiki/OBDLab_KG_Wiki.md,256,e8a3265de4,,"O2_FAULT_ACTIVE         = ""O2_FAULT_ACTIVE""         # active P0130–P0147, P0150–P0167 (T-AUD-689)"
 C0094,wiki/OBDLab_KG_Wiki.md,257,eb75d19baf,,"CKP_CMP_FAULT_ACTIVE    = ""CKP_CMP_FAULT_ACTIVE""    # active P0335 / P0340"
 C0095,wiki/OBDLab_KG_Wiki.md,258,33e288ae0c,,"CODES_RECENTLY_CLEARED  = ""CODES_RECENTLY_CLEARED""  # < 1 drive cycle since codes_cleared"

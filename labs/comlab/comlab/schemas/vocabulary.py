@@ -368,7 +368,7 @@ class TrimAnalyticsGate(StrEnum):
     """
 
     VALID = "VALID"  # all preconditions satisfied — trim analytics proceed
-    ENGINE_COLD = "ENGINE_COLD"  # coolant_temp_c < 70 — engine not at operating temp
+    ENGINE_COLD = "ENGINE_COLD"  # coolant_temp_c < 75 — engine not at operating temp (OBDLab §4.1, T-AUD-770)
     OPEN_LOOP = "OPEN_LOOP"  # fuel_sys_status != Closed_Loop — no trim feedback
     O2_FAULT_ACTIVE = "O2_FAULT_ACTIVE"  # active P0130–P0161 — O2 sensor fault
     CKP_CMP_FAULT_ACTIVE = "CKP_CMP_FAULT_ACTIVE"  # active P0335 / P0340 — crank/cam sensor

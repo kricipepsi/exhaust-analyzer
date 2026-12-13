@@ -76,10 +76,6 @@ _WIKI_PENDING: set[str] = {
     "mechanical_wear",         # T-P6-5b-2 — KG family added, wiki pending
     "cam_timing",              # T-P6-5b-2 — KG family added, wiki pending
     "non_starter",             # T-P6-5b-2 — KG family added, wiki pending
-    "invalid_input",           # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
-    "vacuum_leak",             # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
-    "overheating",             # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
-    "charging_system",         # T-AUD-715 — FaultFamily synced with FaultFamilyLit; OBD_VOCABULARY §6 sync pending
     "NONE",                    # T-FX-9 — DownstreamTrimRole sourced from O2_MODEL_STRATEGY.md
     "CATALYST_MONITOR_ONLY",   # T-FX-9
     "SECONDARY_FUEL_TRIM",     # T-FX-9

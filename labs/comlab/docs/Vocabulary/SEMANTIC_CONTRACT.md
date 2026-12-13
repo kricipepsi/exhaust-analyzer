@@ -478,6 +478,10 @@ class FaultFamily(StrEnum):
     CAM_TIMING        = "cam_timing"
     NON_STARTER       = "non_starter"
     NO_FAULT          = "no_fault"
+    INVALID_INPUT     = "invalid_input"
+    VACUUM_LEAK       = "vacuum_leak"
+    OVERHEATING       = "overheating"
+    CHARGING_SYSTEM   = "charging_system"
 
 class SampleValidity(StrEnum):
     VALID               = "VALID"

@@ -52,7 +52,7 @@ class TrimAnalyticsGate(StrEnum):
     Source: OBDLab_KG_Wiki.md §6.5.
     """
     VALID                   = "VALID"                   # wiki: §6.5 — all preconditions satisfied
-    ENGINE_COLD             = "ENGINE_COLD"             # wiki: §6.5 — coolant_temp_c < 70
+    ENGINE_COLD             = "ENGINE_COLD"             # wiki: §4.1/§6.5 — coolant_temp_c < 75 (T-AUD-770)
     OPEN_LOOP               = "OPEN_LOOP"               # wiki: §6.5 — fuel_sys_status != Closed_Loop
     O2_FAULT_ACTIVE         = "O2_FAULT_ACTIVE"         # wiki: §6.5 — active P0130–P0161
     CKP_CMP_FAULT_ACTIVE    = "CKP_CMP_FAULT_ACTIVE"    # wiki: §6.5 — active P0335 / P0340

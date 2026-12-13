@@ -94,11 +94,11 @@ HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_
 HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–2020 }
 ```
 
-> **v2 reconciliation note.** Two "engine-warmed" thresholds coexist in the codebase — **70 °C**
-> gates trim analytics (`vocabulary.py` `ENGINE_COLD`) while **75 °C** defines the
-> `COLD_OPEN_LOOP_INVALID` bucket. The rework reconciles these to one consistent gate
-> (`OPEN_LEVERS F3`, Phase-0 — `COMWIKI-12`). Until reconciled, both must be satisfied before
-> closed-loop diagnostics run. [v2: OPEN_LEVERS F3]
+> **v2 reconciliation note.** One "engine-warmed" threshold, **75 °C**, gates trim analytics
+> (OBDLab `ENGINE_COLD`) and defines the 75 °C `COLD_OPEN_LOOP_INVALID` bucket for
+> closed-loop diagnostics. The rework reconciled the two former gates to this one
+> (`OPEN_LEVERS F3`, Phase-0 — `COMWIKI-12`; T-AUD-689, OBDLab wiki §4.1).
+> [v2: OPEN_LEVERS F3]
 
 ## Era assignment per fault {#RULE_HORIZON_PRUNE}
 
@@ -117,7 +117,7 @@ COMLab reads `resolved_horizon` directly; if absent on a v1.0 payload it falls b
 **resolved_horizon** GATES **registry rows** VIA **RULE_HORIZON_PRUNE (Pass 1)**
 **CONCEPT_ERA_MASK** PROVIDES **per-era thresholds** TO **GATE_* and RULE_SCORING**
 **RULE_HORIZON_PRUNE** RUNS_BEFORE **RULE_HW_PRUNE (COMWIKI-03)**
-**70 °C vs 75 °C warmed thresholds** RECONCILED_BY **OPEN_LEVERS F3 (COMWIKI-12)**
+**75 °C warmed threshold (one gate)** RECONCILED_BY **OPEN_LEVERS F3 (COMWIKI-12), T-AUD-689**
 
 ## Core Entities
 

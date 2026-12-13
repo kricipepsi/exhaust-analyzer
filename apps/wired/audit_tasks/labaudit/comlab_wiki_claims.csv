@@ -181,7 +181,7 @@ CW0180,C0296,wiki/04_horizon_eras.md,93,lambda_tolerance HORIZON_ADAPTIVE,0.05,-
 CW0181,C0296,wiki/04_horizon_eras.md,93,HORIZON_ADAPTIVE model_year_range,2001–2010,year,era config,INTERNAL_PARAMETER,CW0162,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
 CW0182,C0297,wiki/04_horizon_eras.md,94,lambda_tolerance HORIZON_MODERN,0.02,-,era sensitivity mask,INTERNAL_PARAMETER,CW0155,
 CW0183,C0297,wiki/04_horizon_eras.md,94,HORIZON_MODERN model_year_range start,2011,year,era config,INTERNAL_PARAMETER,CW0163,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
-CW0184,C0298,wiki/04_horizon_eras.md,97,warmed threshold trim analytics,70,°C,vocabulary.py ENGINE_COLD,DIAGNOSTIC_THRESHOLD,,
+CW0184,C0298,wiki/04_horizon_eras.md,97,warmed threshold trim analytics,75,°C,OBDLab ENGINE_COLD trim-analytics gate (T-AUD-689),DIAGNOSTIC_THRESHOLD,,
 CW0185,C0299,wiki/04_horizon_eras.md,98,warmed threshold COMLab,75,°C,closed-loop diagnostics,DIAGNOSTIC_THRESHOLD,,
 CW0186,C0300,wiki/04_horizon_eras.md,100,,,,,NON_DOMAIN,,
 CW0187,C0301,wiki/04_horizon_eras.md,101,,,,,NON_DOMAIN,,
@@ -190,7 +190,7 @@ CW0189,C0303,wiki/04_horizon_eras.md,108,,,,,NON_DOMAIN,,
 CW0190,C0304,wiki/04_horizon_eras.md,109,,,,,NON_DOMAIN,,
 CW0191,C0305,wiki/04_horizon_eras.md,110,,,,,NON_DOMAIN,,
 CW0192,C0307,wiki/04_horizon_eras.md,117,,,,,NON_DOMAIN,,
-CW0193,C0309,wiki/04_horizon_eras.md,120,warmed threshold trim analytics,70,°C,OPEN_LEVERS F3,DIAGNOSTIC_THRESHOLD,CW0184,
+CW0193,C0309,wiki/04_horizon_eras.md,120,warmed threshold trim analytics,75,°C,OPEN_LEVERS F3 one gate (T-AUD-689),DIAGNOSTIC_THRESHOLD,CW0184,
 CW0194,C0309,wiki/04_horizon_eras.md,120,warmed threshold COMLab,75,°C,OPEN_LEVERS F3,DIAGNOSTIC_THRESHOLD,CW0185,
 CW0195,C0310,wiki/04_horizon_eras.md,124,,,,,NON_DOMAIN,,
 CW0196,C0311,wiki/04_horizon_eras.md,125,,,,,NON_DOMAIN,,

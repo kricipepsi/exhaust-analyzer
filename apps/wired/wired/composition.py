@@ -342,6 +342,8 @@ def _parse_bounded_number(
         raise ValueError(f"{key}={value!r} is not a number")
     try:
         number = float(value)
+    except OverflowError:  # an int too large for float (T-AUD-767)
+        raise ValueError(f"{key} is too large to be a number") from None
     except (TypeError, ValueError):
         raise ValueError(f"{key}={value!r} is not a number") from None
     if not math.isfinite(number):

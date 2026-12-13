@@ -29,7 +29,7 @@ source: "labs/gaslab/docs/GAS_VOCABULARY.md"
 **Anchored to:**
 
 - `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` — boundary protocol; reserves the names `VinDNA` / `SymptomDNA` / `VehicleDNA` / `GasLabPayload`.
-- `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 — the canonical `ChemicalSignature` enum (still 32-value upstream; the GASLab side is now 35-value after the v2.1 timing-taxonomy revision — see §3, mirror update pending).
+- `COMLab/docs/wiki/OBD_VOCABULARY.md` §17 — the canonical `ChemicalSignature` enum (35 values, the same set as the GASLab side since the v2.1 timing-taxonomy revision — see §3; mirror synced, T-AUD-765).
 - GAS wiki chunks (`wiki/00_index.md` … `11_…md`) — section-cited throughout (e.g. `GASWIKI-02 §2.3`). The retired single-file `GAS_WIKI.md` is no longer a citation target.
 
 ---
