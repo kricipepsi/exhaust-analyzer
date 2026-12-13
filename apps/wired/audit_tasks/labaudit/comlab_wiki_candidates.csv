@@ -832,3 +832,7 @@ C0835,wiki/14_sources_appendices.md,125,dde17fa9de,,**research packs A–E** GRO
 C0836,wiki/14_sources_appendices.md,126,707b2e9e5a,,**ARCHIVE/2026-06-20_comlab_wiki_v1** SUPERSEDED_BY **this corpus**
 C0837,wiki/14_sources_appendices.md,130,bcec51a187,,- **CONCEPT_TARGET_ARCH** — Stage 4 fusion and calibration target architecture assembly. Consumer: `COMLab architecture`.
 C0838,wiki/14_sources_appendices.md,131,a7fe094b19,,- **CONCEPT_SUCCESS_CRITERIA** — Top-1 and top-3 performance criteria on GATE_DATA. Consumer: `COMLab validation`.
+C0839,wiki/00_index.md,153,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C0840,wiki/00_index.md,155,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C0841,wiki/00_index.md,156,532b03064a,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 285 claims in 162 facts;
+C0842,wiki/00_index.md,157,11df4ab526,,"CONFIRMED 27, PARTLY 47, DESIGN_PARAMETER 88; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
