@@ -184,8 +184,9 @@ def _diagnose(
         symptom_dna = _symptom_without_vin(triage)
 
     if "resolved_horizon" not in vin_dna:
+        raw_euro = vin_dna.get("euro_emission_category")
         vin_dna["resolved_horizon"] = _derive_horizon(
-            str(vin_dna.get("euro_emission_category", "EURO_6"))
+            None if raw_euro is None else str(raw_euro)
         )
 
     # The technician's overrides win over the VIN decode, so they go in before any lab reads vin_dna.
@@ -550,7 +551,7 @@ def _build_gas_dna_view(
         engine_displacement_liters=float(vin_dna.get("engine_displacement_liters") or 2.0),
         cylinder_count=int(vin_dna.get("cylinder_count") or 4),
         number_of_banks=int(vin_dna.get("number_of_banks") or 1),
-        euro_emission_category=str(vin_dna.get("euro_emission_category", "EURO_6")),
+        euro_emission_category=str(vin_dna.get("euro_emission_category") or "UNKNOWN"),
         fuel_delivery_type=str(vin_dna.get("fuel_delivery_type", "PORT_INJECTION")),
         induction_type=induction,
         upstream_o2_type=str(emissions.get("upstream_o2_type", "NARROWBAND_0_TO_1V")),
@@ -730,7 +731,8 @@ def _build_dtc_dna_view(vin_dna: dict[str, Any]) -> DtcLabDnaView | None:
         or confidence not in {"HIGH", "PARTIAL", "NONE"}
     ):
         return None  # DTC_VOCABULARY.md §14.3: None is treated as confidence NONE
-    euro = str(vin_dna.get("euro_emission_category"))
+    raw_euro = vin_dna.get("euro_emission_category")
+    euro = str(raw_euro) if raw_euro is not None else None
     return DtcLabDnaView(
         make=str(vin_dna.get("make") or ""),
         model=str(vin_dna.get("model") or ""),
@@ -783,7 +785,7 @@ def _build_fallback_vin_dna(vin: str) -> dict[str, Any]:
     }
 
 
-def _derive_horizon(euro: str) -> str:
+def _derive_horizon(euro: str | None) -> str:
     """Map Euro-emission category to COMLab horizon as a fallback-only translation."""
     if euro in {"EURO_1", "EURO_2"}:
         return "HORIZON_LEGACY"

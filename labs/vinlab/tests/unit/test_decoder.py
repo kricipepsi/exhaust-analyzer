@@ -404,7 +404,7 @@ class TestDbRowPath:
         dna = decoder.decode_vin_payload("WBA4W9C5ZLYYYYYYY")
         assert dna.model_year == 1990
         assert dna.confidence == "PARTIAL"
-        assert dna.euro_emission_category == "EURO_1"
+        assert dna.euro_emission_category is None
         assert dna.rated_rpm is None
         assert dna.idle_rpm_low is None
 

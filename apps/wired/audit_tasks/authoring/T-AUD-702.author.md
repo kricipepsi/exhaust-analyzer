@@ -33,4 +33,4 @@ T-AUD-702: euro None when not decoded; consumers handle None; EURO_1 418 -> only
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 2026-12-13 (Cowork, hand-back 2x UNSATISFIABLE hard): Cowork's probes F-C6-1.py:33, F-C6-4.py:30 and audit/scratch/C6/c6_lib.py:64, test_c6_probes.py:148/258 read euro_emission_category.value unguarded, so R1 (None) crashed them. Upheld. Cowork made them None-safe (getattr) in the worktree; the implementer still never edits them.

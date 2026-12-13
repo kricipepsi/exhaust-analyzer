@@ -76,7 +76,7 @@ def test_no_row_2005_takes_adaptive_from_year(vref_copy, monkeypatch):
     assert dna.model_year == 2005
     assert dna.resolved_horizon == Horizon.ADAPTIVE
     assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
-    assert dna.euro_emission_category == EuroEmissionCategory.EURO_1
+    assert dna.euro_emission_category is None
     assert "euro_unknown" in flags
 
 
@@ -131,8 +131,8 @@ def test_stress_target_takes_r51_from_rated_rpm(vref_copy):
         # recognised after strip() and lower(): the euro rule decides the horizon
         (" EuRo 4 ", EuroEmissionCategory.EURO_4, Horizon.ADAPTIVE, False),
         # blank: unknown, the 2003 model year decides the horizon
-        ("", EuroEmissionCategory.EURO_1, Horizon.ADAPTIVE, True),
-        ("  ", EuroEmissionCategory.EURO_1, Horizon.ADAPTIVE, True),
+        ("", None, Horizon.ADAPTIVE, True),
+        ("  ", None, Horizon.ADAPTIVE, True),
     ],
     ids=["mixed_case_spaces", "empty", "whitespace"],
 )
@@ -163,7 +163,7 @@ def test_null_euro_row_takes_year(vref_copy, monkeypatch):
     assert dna.model_year == 2008
     assert dna.resolved_horizon == Horizon.ADAPTIVE
     assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
-    assert dna.euro_emission_category == EuroEmissionCategory.EURO_1
+    assert dna.euro_emission_category is None
     assert "euro_unknown" in flags
 
 
@@ -182,7 +182,7 @@ def test_unrecognised_euro_string_is_unknown(vref_copy, monkeypatch):
     dna, flags = _decode(decoder, RFK_VIN, monkeypatch)
     assert dna.model_year == 2008
     assert dna.resolved_horizon == Horizon.ADAPTIVE
-    assert dna.euro_emission_category == EuroEmissionCategory.EURO_1
+    assert dna.euro_emission_category is None
     assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
     assert "euro_unknown" in flags
 
