@@ -1452,11 +1452,11 @@ W1465,C1242,gaslab/data/gas_lab_ontology.yaml,68,WVT HC atlas floor,300,ppm,"RUL
 W1466,C1242,gaslab/data/gas_lab_ontology.yaml,68,HC,300-900,ppm,"CAM_TIMING_RETARDED_MAF, idle",DIAGNOSTIC_THRESHOLD,W0712,
 W1467,C1243,gaslab/data/gas_lab_ontology.yaml,69,WVT lean/mixed O2,> 2.0,% vol,RULE_WVT lean/mixed branch,DIAGNOSTIC_THRESHOLD,W0311,
 W1468,C1245,gaslab/data/gas_lab_ontology.yaml,74,coolant rule CO2 dilution ceiling,≤ 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 < 11.5 % for the same fault (W0759)
-W1469,C1245,gaslab/data/gas_lab_ontology.yaml,74,coolant rule HC floor,≥ 300,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives HC 200–400 ppm for the same fault (W0656); a 300 ppm floor excludes the lower part
+W1469,C1245,gaslab/data/gas_lab_ontology.yaml,74,coolant rule HC floor,≥ 200,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,
 W1470,C1246,gaslab/data/gas_lab_ontology.yaml,76,COOLANT_LEAK_INTERNAL rule priority,87,-,rule engine,INTERNAL_PARAMETER,,
 W1471,C1246,gaslab/data/gas_lab_ontology.yaml,76,RULE_MASKING priority,85,-,rule engine,INTERNAL_PARAMETER,W0302,
 W1472,C1248,gaslab/data/gas_lab_ontology.yaml,79,coolant rule CO2 dilution ceiling,≤ 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,W1468,as W1468
-W1473,C1249,gaslab/data/gas_lab_ontology.yaml,80,coolant rule HC floor,≥ 300.0,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,W1469,as W1469
+W1473,C1249,gaslab/data/gas_lab_ontology.yaml,80,coolant rule HC floor,≥ 200.0,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,W1469,as W1469
 W1474,C1252,gaslab/data/gas_lab_ontology.yaml,86,,,,,NON_DOMAIN,,
 W1475,C1253,gaslab/data/gas_lab_ontology.yaml,87,,,,,NON_DOMAIN,,
 W1476,C1257,gaslab/data/gas_lab_ontology.yaml,97,HC ideal idle,0 – 35,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0402,

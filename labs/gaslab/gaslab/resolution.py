@@ -446,7 +446,7 @@ def apply_differentiators(
                 and reading_high.hc <= 35  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.hc < reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.co <= 0.15  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and 0.96 <= lchem_high <= 1.0  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+                and 0.99 <= lchem_high <= 1.01  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS 2500 RPM λ ~ 1.0 (closed loop 0.99–1.01, T-AUD-624/629)
                 and (fuel_trim is None or -8.0 <= fuel_trim <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
             ):
                 routed_leaf = "WORN_VALVE_SEALS"

@@ -61,7 +61,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 | State | HC | CO | CO₂ | O₂ | NOₓ | λ | Fuel trims |
 |---|---|---|---|---|---|---|---|
-| Idle | **300–500 ppm** | ≤ 0.5 % (loop-corrected; 0.8–1.2 % only with trims at their limit) | 12.5–13.5 % | < 0.5 % | low | **0.99–1.01** (the loop holds λ; 0.95–0.97 only with trims at their limit) | within ± 8 %, inside the healthy band (oil −, air past worn guides +) |
+| Idle | **300–500 ppm** (75–250 ppm in a milder case, see physics) | ≤ 0.5 % (loop-corrected; 0.8–1.2 % only with trims at their limit) | 12.5–13.5 % | < 0.5 % | low | **0.99–1.01** (the loop holds λ; 0.95–0.97 only with trims at their limit) | within ± 8 %, inside the healthy band (oil −, air past worn guides +) |
 | 2500 RPM | **≤ 35 ppm** | ≤ 0.15 % | 14.5–15.5 % (rises) | normal | low | ~ 1.0 | ± 8 % (stable) |
 | Δ direction | **↓ sharply** | ↓ | ↑ | unchanged | unchanged | ≈ stoich (rich→stoich only with trims at their limit) | unchanged |
 

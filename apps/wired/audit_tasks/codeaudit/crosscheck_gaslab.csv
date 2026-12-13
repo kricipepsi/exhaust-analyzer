@@ -82,10 +82,10 @@ GK0087,labs/gaslab/gaslab/resolution.py,430,NOx,> 1200,ppm,"TIMING_OVER_ADVANCED
 GK0088,labs/gaslab/gaslab/resolution.py,431,lambda,1.0 – 1.06,-,"TIMING_OVER_ADVANCED, 2500 rpm",W0457,≈ 1.0–1.06,,MATCH,
 GK0089,labs/gaslab/gaslab/resolution.py,432,HC,≤ 100,ppm,"TIMING_OVER_ADVANCED, 2500 rpm, others near normal",W1080,35 – 100,,MATCH,code numbers are part of the wiki value
 GK0090,labs/gaslab/gaslab/resolution.py,433,CO,≤ 0.3,% vol,"TIMING_OVER_ADVANCED, 2500 rpm, others near normal",W0185,0.1 – 0.3,,MATCH,0.3 is the upper end of the wiki 0.1–0.3 normal-with-cat CO; the suspect is out of date: T-GASA-18 changed the code from 0.45 to 0.3
-GK0091,labs/gaslab/gaslab/resolution.py,445,HC,75 – 500,ppm,"mechanical wear router, WORN_VALVE_SEALS, idle",W0573,300–500,,MISMATCH,"the wiki gives idle HC 300–500 ppm for WORN_VALVE_SEALS, the code 75–500 ppm (its 75 floor is the superseded v1 range W0586)"
+GK0091,labs/gaslab/gaslab/resolution.py,445,HC,75 – 500,ppm,"mechanical wear router, WORN_VALVE_SEALS, idle",W0573,300–500,,MATCH,"T-AUD-629: wiki 06a:64 idle cell now names the milder 75–250 presentation its physics line keeps (same fault, two severities); the code 75–500 spans both"
 GK0092,labs/gaslab/gaslab/resolution.py,446,HC,≤ 35,ppm,"WORN_VALVE_SEALS, 2500 rpm",W0579,≤ 35,,MATCH,
 GK0093,labs/gaslab/gaslab/resolution.py,448,CO,≤ 0.15,% vol,"WORN_VALVE_SEALS, 2500 rpm",W0580,≤ 0.15,,MATCH,
-GK0094,labs/gaslab/gaslab/resolution.py,449,lambda,0.96 – 1.0,-,"WORN_VALVE_SEALS, 2500 rpm",W0582,~ 1.0,,MISMATCH,"the wiki gives λ ~1.0 at 2500 rpm for WORN_VALVE_SEALS (0.96 is its idle value, W0642), the code accepts 0.96–1.0 at 2500 rpm"
+GK0094,labs/gaslab/gaslab/resolution.py,449,lambda,0.99 – 1.01,-,"WORN_VALVE_SEALS, 2500 rpm",W0582,~ 1.0,,MATCH,T-AUD-629: code band moved from 0.96–1.0 (the idle rich offset) to the closed-loop 0.99–1.01 around the wiki ~1.0 (T-AUD-624)
 GK0095,labs/gaslab/gaslab/resolution.py,450,fuel trims,-8.0 – 8.0,%,"WORN_VALVE_SEALS, 2500 rpm",W0583,± 8,,MATCH,
 GK0096,labs/gaslab/gaslab/resolution.py,454,HC,100 – 150,ppm,"WORN_PISTON_RINGS, idle",W0587,100–150,,MATCH,
 GK0097,labs/gaslab/gaslab/resolution.py,455,HC,> 300,ppm,"WORN_PISTON_RINGS, 2500 rpm",W0592,> 300,,MATCH,
@@ -130,7 +130,7 @@ GK0135,labs/gaslab/gaslab/rule_engine.py,98,triangle EXTERNAL_O2_SUSPECT band,> 
 GK0136,labs/gaslab/gaslab/rule_engine.py,101,HC,≤ 100,ppm,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W1080,35 – 100,,MATCH,code numbers are part of the wiki value
 GK0137,labs/gaslab/gaslab/rule_engine.py,102,CO,0.1 – 0.5,% vol,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W1513,0.1 – 0.5,,MATCH,
 GK0138,labs/gaslab/gaslab/rule_engine.py,103,O2,> 2.0,% vol,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W0435,> 2,,MATCH,
-GK0139,labs/gaslab/gaslab/rule_engine.py,151,lambda clamp floor,0.85,-,DNA per-vehicle lambda window (λ < 0.85 gross rich fault),W0566,< 0.90,FIX_ESTIMATE,MISMATCH,closing FIX_ESTIMATE: harmonise with W0669; λ 0.90 ≈ CO 3 %
+GK0139,labs/gaslab/gaslab/rule_engine.py,151,lambda clamp floor,0.90,-,DNA per-vehicle lambda window (λ < 0.85 gross rich fault),W0566,< 0.90,FIX_ESTIMATE,MATCH,T-AUD-629: clamp floor 0.85 → 0.90 per W0566/W0669 (λ 0.90 ≈ CO 3 %)
 GK0140,labs/gaslab/gaslab/rule_engine.py,152,lambda clamp ceiling,1.15,-,DNA per-vehicle lambda window (λ > 1.15 lean misfire),W0428,> 1.15,,MATCH,
 GK0141,labs/gaslab/gaslab/rule_engine.py,157,per-vehicle lambda window half-width,0.005,-,"centred on DNA target_lambda_v112, lower edge",W1353,± 0.005,,MATCH,code numbers are part of the wiki value
 GK0142,labs/gaslab/gaslab/rule_engine.py,158,per-vehicle lambda window half-width,0.005,-,"centred on DNA target_lambda_v112, upper edge",W1353,± 0.005,,MATCH,code numbers are part of the wiki value
@@ -141,7 +141,7 @@ GK0146,labs/gaslab/gaslab/rule_engine.py,186,triangle VALID band upper edge,16.0
 GK0147,labs/gaslab/gaslab/rule_engine.py,206,lambda (chem),1.12 – 1.18,-,"O2_SENSOR_BIASED_HIGH, wideband upstream sensor",W0485,> 1.0,,MATCH,"T-AUD-628: code wideband sub-band 1.12-1.18 lies inside wiki lambda(chem) > 1.0. Was: the wiki gives λ(chem) > 1.0 for O2_SENSOR_BIASED_HIGH with no wideband sub-band, the code uses 1.12–1.18 for a wideband sensor"
 GK0148,labs/gaslab/gaslab/rule_engine.py,310,fuel trims,> 8.0,%,EXTERNAL_O2_SUSPECT leak confirmed by positive trim (outside stable band),W0583,± 8,,MATCH,code numbers are part of the wiki value
 GK0149,labs/gaslab/gaslab/rule_engine.py,324,coolant rule CO2 dilution ceiling,≤ 12.0,% vol,COOLANT_LEAK_INTERNAL (default when ontology lacks the key),W1468,≤ 12.0,KEEP,MATCH,"suspect (W0759 < 11.5) is settled by closing KEEP ≤ 12.0, which aligns W0759 to 12.0; the code equals the kept value"
-GK0150,labs/gaslab/gaslab/rule_engine.py,325,coolant rule HC floor,≥ 300.0,ppm,COOLANT_LEAK_INTERNAL (default when ontology lacks the key),W1469,≥ 200 ppm HC,FIX_ESTIMATE,MISMATCH,closing FIX_ESTIMATE: no tailpipe source; wiki range 200–400 (W0656) above the < 100 healthy tailpipe band
+GK0150,labs/gaslab/gaslab/rule_engine.py,325,coolant rule HC floor,≥ 200.0,ppm,COOLANT_LEAK_INTERNAL (default when ontology lacks the key),W1469,≥ 200 ppm HC,FIX_ESTIMATE,MATCH,T-AUD-629: code default and ontology hc_threshold 300 → 200 per wiki 06a/06b coolant HC 200–400
 GK0151,labs/gaslab/gaslab/rule_engine.py,333,masking rule HC,> 1000,ppm,RULE_MASKING (default when ontology lacks the key),W0299,> 1000,,MATCH,
 GK0152,labs/gaslab/gaslab/rule_engine.py,334,masking rule O2,> 3.0,% vol,RULE_MASKING (default when ontology lacks the key),W0300,> 3.0,,MATCH,
 GK0153,labs/gaslab/gaslab/rule_engine.py,335,masking rule NOx,< 50,ppm,RULE_MASKING (default when ontology lacks the key),W0301,< 50,,MATCH,

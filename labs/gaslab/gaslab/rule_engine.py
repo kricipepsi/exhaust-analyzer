@@ -148,7 +148,7 @@ def _coc_adjust_normal_bounds(
 
     Source: ``GAS_VOCABULARY §11``; clamp limits GASWIKI-06A / GASWIKI-05 (F-C2-15).
     """
-    _LAMBDA_FLOOR = 0.85   # wiki: GASWIKI-06A §FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — λ < 0.85 is a gross rich fault (T-GASA-12)
+    _LAMBDA_FLOOR = 0.90   # wiki: GASWIKI-06A §FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — λ < 0.90 (CO ~3 %) is a gross rich fault (T-GASA-12, T-AUD-629)
     _LAMBDA_CEILING = 1.15  # wiki: GASWIKI-05 §FAULT_LEAN_MISFIRE — λ > 1.15 is lean misfire (T-GASA-12)
 
     adjusted = dict(signature)
@@ -322,7 +322,7 @@ def _definitive_match(
     coolant = grammar.get("coolant_intrusion_rule", {})
     if (
         reading.co2 <= coolant.get("co2_threshold", 12.0)  # wiki: GAS_WIKI §8.7
-        and reading.hc >= coolant.get("hc_threshold", 300.0)  # wiki: GAS_WIKI §8.7
+        and reading.hc >= coolant.get("hc_threshold", 200.0)  # wiki: GASWIKI-06A coolant row HC 200–400 (T-AUD-629)
         and block_test_passed  # wiki: GAS_WIKI §8.7
     ):
         return ChemicalSignature.COOLANT_LEAK_INTERNAL, validity

@@ -101,7 +101,7 @@ K0099,labs/gaslab/gaslab/resolution.py,433,3fb466b6de,,"and reading_high.co <= 0
 K0100,labs/gaslab/gaslab/resolution.py,445,dfd985843d,,75 <= reading.hc <= 500  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS physics — v1 75–250 and v2 300–500 are one fault at two severities
 K0101,labs/gaslab/gaslab/resolution.py,446,f5d615446d,,and reading_high.hc <= 35  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0102,labs/gaslab/gaslab/resolution.py,448,c4b63b613f,,and reading_high.co <= 0.15  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0103,labs/gaslab/gaslab/resolution.py,449,60564fbea9,,and 0.96 <= lchem_high <= 1.0  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0103,labs/gaslab/gaslab/resolution.py,449,8ab417f314,,"and 0.99 <= lchem_high <= 1.01  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS 2500 RPM λ ~ 1.0 (closed loop 0.99–1.01, T-AUD-624/629)"
 K0104,labs/gaslab/gaslab/resolution.py,450,974bd56bb0,,and (fuel_trim is None or -8.0 <= fuel_trim <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
 K0105,labs/gaslab/gaslab/resolution.py,454,d10b09c08b,,100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0106,labs/gaslab/gaslab/resolution.py,455,63824563d4,,and reading_high.hc > 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
@@ -146,7 +146,7 @@ K0144,labs/gaslab/gaslab/rule_engine.py,98,8e1f56274d,,16.0 < volumetric_sum <= 
 K0145,labs/gaslab/gaslab/rule_engine.py,101,806c0baf6d,,"and reading.hc <= hc_bounds.get(""max"", 100)  # vocab: GAS_VOCABULARY §10.1"
 K0146,labs/gaslab/gaslab/rule_engine.py,102,52dd6610d2,,"and (0.0 if _leak_co_floor_waived(reading, ontology) else co_bounds.get(""min"", 0.1)) <= reading.co <= co_bounds.get(""max"", 0.5)  # wiki: GAS_WIKI §7.7; floor waived for air dilution (T-AUD-575)"
 K0147,labs/gaslab/gaslab/rule_engine.py,103,e4460c10af,,"and reading.o2 > o2_bounds.get(""min"", 2.0)  # wiki: GAS_WIKI §7.7"
-K0148,labs/gaslab/gaslab/rule_engine.py,151,8b7e2cf9cc,,_LAMBDA_FLOOR = 0.85   # wiki: GASWIKI-06A §FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — λ < 0.85 is a gross rich fault (T-GASA-12)
+K0148,labs/gaslab/gaslab/rule_engine.py,151,b4e5ac3599,,"_LAMBDA_FLOOR = 0.90   # wiki: GASWIKI-06A §FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — λ < 0.90 (CO ~3 %) is a gross rich fault (T-GASA-12, T-AUD-629)"
 K0149,labs/gaslab/gaslab/rule_engine.py,152,3f0936c4c3,,_LAMBDA_CEILING = 1.15  # wiki: GASWIKI-05 §FAULT_LEAN_MISFIRE — λ > 1.15 is lean misfire (T-GASA-12)
 K0150,labs/gaslab/gaslab/rule_engine.py,157,275e037eac,,"lo = max(dna.target_lambda_v112 - 0.005, _LAMBDA_FLOOR)  # vocab: GAS_VOCABULARY §3"
 K0151,labs/gaslab/gaslab/rule_engine.py,158,aa39c33b5c,,"hi = min(dna.target_lambda_v112 + 0.005, _LAMBDA_CEILING)  # vocab: GAS_VOCABULARY §3"
@@ -159,7 +159,7 @@ K0157,labs/gaslab/gaslab/rule_engine.py,190,19e01fe7de,NON_DOMAIN,"""max"": roun
 K0158,labs/gaslab/gaslab/rule_engine.py,206,9aaa0c30c8,,"adjusted[""lambda""] = {""min"": 1.12, ""max"": 1.18}  # wiki: GASWIKI-05 §7.15"
 K0159,labs/gaslab/gaslab/rule_engine.py,310,523b353bb8,,if fuel_trim > 8.0:  # vocab: GAS_VOCABULARY §10.8
 K0160,labs/gaslab/gaslab/rule_engine.py,324,1f7ec78c2f,,"reading.co2 <= coolant.get(""co2_threshold"", 12.0)  # wiki: GAS_WIKI §8.7"
-K0161,labs/gaslab/gaslab/rule_engine.py,325,078af97e96,,"and reading.hc >= coolant.get(""hc_threshold"", 300.0)  # wiki: GAS_WIKI §8.7"
+K0161,labs/gaslab/gaslab/rule_engine.py,325,f9281cef4e,,"and reading.hc >= coolant.get(""hc_threshold"", 200.0)  # wiki: GASWIKI-06A coolant row HC 200–400 (T-AUD-629)"
 K0162,labs/gaslab/gaslab/rule_engine.py,333,6069a94b6c,,"reading.hc > masking.get(""hc_threshold"", 1000)  # wiki: GAS_WIKI §8.4"
 K0163,labs/gaslab/gaslab/rule_engine.py,334,99b6abd475,,"and reading.o2 > masking.get(""o2_threshold"", 3.0)  # wiki: GAS_WIKI §8.4"
 K0164,labs/gaslab/gaslab/rule_engine.py,335,339fbf9377,,"and reading.nox < masking.get(""nox_threshold"", 50)  # wiki: GAS_WIKI §8.4"

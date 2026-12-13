@@ -459,7 +459,7 @@ C0458,wiki/06a_fault_atlas_oil_mechanical.md,50,87117a7bc2,,"- **discriminator:*
 C0459,wiki/06a_fault_atlas_oil_mechanical.md,54,c533c0619e,,- **gas_vector:** HC high | CO **> 3.0 %** | CO₂ low | O₂ **very low** | NOₓ very low | λ **< 0.85** (tailpipe identical to FPR rupture)
 C0460,wiki/06a_fault_atlas_oil_mechanical.md,55,870fd752bf,,- **discriminator:** failed HPFP shaft seal admits high-pressure fuel into the oil sump; petrol-contaminated oil is drawn through PCV as unmetered vapour. Differentiator is **crankcase evidence**: dipstick fuel smell / level above max; abnormal positive crankcase-pressure deviation; fuel vapour/droplets at the PCV supply hose. **Severity:** stop-drive — fuel-diluted oil loses viscosity fast. In-scope for 2000–2010 GDI vehicles only.
 C0461,wiki/06a_fault_atlas_oil_mechanical.md,59,e07f9a3a38,,"### FAULT_WORN_VALVE_SEALS — idle-vacuum oil ingestion, clears at 2500 RPM {#FAULT_WORN_VALVE_SEALS}"
-C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,f274527a2a,,"| Idle | **300–500 ppm** | ≤ 0.5 % (loop-corrected; 0.8–1.2 % only with trims at their limit) | 12.5–13.5 % | < 0.5 % | low | **0.99–1.01** (the loop holds λ; 0.95–0.97 only with trims at their limit) | within ± 8 %, inside the healthy band (oil −, air past worn guides +) |"
+C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,aac26bb720,,"| Idle | **300–500 ppm** (75–250 ppm in a milder case, see physics) | ≤ 0.5 % (loop-corrected; 0.8–1.2 % only with trims at their limit) | 12.5–13.5 % | < 0.5 % | low | **0.99–1.01** (the loop holds λ; 0.95–0.97 only with trims at their limit) | within ± 8 %, inside the healthy band (oil −, air past worn guides +) |"
 C0463,wiki/06a_fault_atlas_oil_mechanical.md,65,2f1b581c72,,| 2500 RPM | **≤ 35 ppm** | ≤ 0.15 % | 14.5–15.5 % (rises) | normal | low | ~ 1.0 | ± 8 % (stable) |
 C0464,wiki/06a_fault_atlas_oil_mechanical.md,68,10102c0585,,"- **physics:** high idle vacuum draws oil down the valve guides onto the intake-valve backs → elevated HC and a rich offset at idle (heavy oil acts as extra fuel). At 2500 RPM vacuum collapses, the oil siphon stops, residual oil burns off, cat heats → **rapid cleanup**. `[v2: q4]` the rich-offset-at-idle refinement (CO ~0.95 %, λ ~0.96) supersedes the v1 ""trims stable, HC 75–250"" range, which described a milder presentation; both are the same fault at different severities."
 C0465,wiki/06a_fault_atlas_oil_mechanical.md,75,0128a5edd8,,| Idle | 100–150 ppm | near normal | normal (~14 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % (within ±10 %) |
@@ -1241,11 +1241,11 @@ C1241,gaslab/data/gas_lab_ontology.yaml,67,f053677984,,hc_atlas_floor: 250      
 C1242,gaslab/data/gas_lab_ontology.yaml,68,20436955f4,,hc_atlas_floor_maf: 300   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF — idle HC 300-900; needs the 2500 RPM reading
 C1243,gaslab/data/gas_lab_ontology.yaml,69,48e99adfdf,,o2_threshold: 2.0         # wiki: GAS_WIKI §8.6
 C1244,gaslab/data/gas_lab_ontology.yaml,72,4f672a2a88,NON_DOMAIN,"citation: ""GAS_WIKI §8.7"""
-C1245,gaslab/data/gas_lab_ontology.yaml,74,c4fb2f2659,,Depressed CO₂ (≤ 12.0 %) from water-vapour dilution + elevated HC (≥ 300 ppm)
+C1245,gaslab/data/gas_lab_ontology.yaml,74,26c965fd92,,Depressed CO₂ (≤ 12.0 %) from water-vapour dilution + elevated HC (≥ 200 ppm)
 C1246,gaslab/data/gas_lab_ontology.yaml,76,d329759183,,COOLANT_LEAK_INTERNAL. Priority 87 — above masking (85) because liquid water
 C1247,gaslab/data/gas_lab_ontology.yaml,78,6390ded57f,NON_DOMAIN,Source: CoolantLeakSig.md §1–§3; GAS_WIKI §8.7.
 C1248,gaslab/data/gas_lab_ontology.yaml,79,f2b9d5a164,,co2_threshold: 12.0       # wiki: GAS_WIKI §8.7 — dilution floor; CoolantLeakSig.md §3
-C1249,gaslab/data/gas_lab_ontology.yaml,80,2ef98c2d48,,hc_threshold: 300.0       # wiki: GAS_WIKI §8.7 — ethylene-glycol HC flash floor; CoolantLeakSig.md §3
+C1249,gaslab/data/gas_lab_ontology.yaml,80,eed98b195c,,hc_threshold: 200.0       # wiki: GASWIKI-06A coolant row HC 200–400 (T-AUD-629); was 300 (CoolantLeakSig.md §3)
 C1250,gaslab/data/gas_lab_ontology.yaml,83,938f4443fc,NON_DOMAIN,# Fault signature atlas — wiki: GAS_WIKI §7.1 – §7.28
 C1251,gaslab/data/gas_lab_ontology.yaml,85,80be0bb445,NON_DOMAIN,# Keys match ChemicalSignature StrEnum values exactly (GAS_VOCABULARY §3).
 C1252,gaslab/data/gas_lab_ontology.yaml,86,9b7fbddff0,,"# signature: per-gas {min, max} bounds from the baseline Euro 4 / warm / cat"

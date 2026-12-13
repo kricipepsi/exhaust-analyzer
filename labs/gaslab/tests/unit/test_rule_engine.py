@@ -890,13 +890,13 @@ def test_cam_map_hc_window_2500_ignores_euro_class(ontology: dict) -> None:
 
 
 def test_coc_lambda_clamped_to_sane_floor_ceiling() -> None:
-    """CoC lambda edges are clamped to floor 0.85 / ceiling 1.15."""
+    """CoC lambda edges are clamped to floor 0.90 / ceiling 1.15 (T-AUD-629: wiki λ < 0.90)."""
     sig = {"lambda": {"min": 0.995, "max": 1.005}}
     
-    # Extreme low v112 (0.80) -> lo gets clamped to floor 0.85, hi is 0.805
+    # Extreme low v112 (0.80) -> lo gets clamped to floor 0.90, hi is 0.805
     dna_low = _dna(target_lambda_v112=0.80)
     adjusted_low = _coc_adjust_normal_bounds(sig, dna_low)
-    assert adjusted_low["lambda"]["min"] == 0.85  # clamped
+    assert adjusted_low["lambda"]["min"] == 0.90  # clamped
     assert adjusted_low["lambda"]["max"] == pytest.approx(0.805)
 
     # Extreme high v112 (1.20) -> lo is 1.195, hi gets clamped to ceiling 1.15
@@ -1696,3 +1696,25 @@ def test_t_aud_374_empty_candidates_unclassified(
     chem, validity = classify(reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology)
     assert chem == ChemicalSignature.UNCLASSIFIED
     assert validity == SampleValidity.VALID
+
+
+def test_t_aud_629_coolant_hc_floor_is_200(ontology: dict) -> None:
+    """T-AUD-629: the coolant rule fires from HC 200 ppm (wiki 06a coolant row HC 200-400), not below."""
+    assert ontology["reasoning_grammar"]["coolant_intrusion_rule"]["hc_threshold"] == 200.0
+    dna = _dna()
+    at_floor = _reading(hc=200, co=0.10, co2=12.0, o2=2.0, nox=10)
+    below = _reading(hc=199, co=0.10, co2=12.0, o2=2.0, nox=10)
+    chem_at, _ = classify(at_floor, dna, EngineStateBucket.STABILIZED_IDLE, ontology, block_test_passed=True)
+    chem_below, _ = classify(below, dna, EngineStateBucket.STABILIZED_IDLE, ontology, block_test_passed=True)
+    assert chem_at == ChemicalSignature.COOLANT_LEAK_INTERNAL
+    assert chem_below != ChemicalSignature.COOLANT_LEAK_INTERNAL
+
+
+def test_t_aud_629_valve_seal_2500_lambda_band_is_closed_loop(ontology: dict) -> None:
+    """T-AUD-629: a 2500 RPM λ of about 1.008 (inside the wiki's ~1.0, 0.99-1.01) still routes to WORN_VALVE_SEALS."""
+    reading = _reading(hc=500, co=0.9, co2=13.0, o2=0.2, nox=50)
+    reading_high = _reading(hc=30, co=0.15, co2=15.2, o2=0.3, nox=50)  # lambda_chem 1.0084
+    chem, validity = classify(
+        reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
+    assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
