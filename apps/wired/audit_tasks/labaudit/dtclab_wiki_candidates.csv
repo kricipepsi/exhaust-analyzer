@@ -706,3 +706,7 @@ C0704,wiki/12_ranking_discriminator.md,196,71e635070a,,**Layer 2 priority hierar
 C0705,wiki/12_ranking_discriminator.md,201,5a5b665f6a,,- **P1000** — Manufacturer DTC indicating OBD-II monitor status incomplete. Consumer: `dtclab/config/routing_tag_map.yaml`.
 C0706,wiki/12_ranking_discriminator.md,202,1c21a82fbd,,- **P1101** — Manufacturer DTC indicating MAF sensor out of self-test range. Consumer: `dtclab/config/routing_tag_map.yaml`.
 C0707,wiki/12_ranking_discriminator.md,203,f2c12824a2,,- **Layer 2 priority hierarchy** — Five-tier professional ordering for selecting primary DTC. Consumer: COMLab rank/route step.
+C0708,wiki/00_INDEX.md,171,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C0709,wiki/00_INDEX.md,173,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C0710,wiki/00_INDEX.md,174,6261d3ee8a,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 309 claims in 210 facts;
+C0711,wiki/00_INDEX.md,175,5f1f570aa0,,"CONFIRMED 47, PARTLY 67, DESIGN_PARAMETER 96; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"

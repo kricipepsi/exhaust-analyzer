@@ -167,3 +167,10 @@ registry (`comlab/config/proposals/`), never silently in the live KG/registry.
 - **DTCLabPayload** — Canonical output payload emitted by DTCLab to COMLab. Consumer: `dtclab/schemas/payload.py`, COMLab ingestion.
 - **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`.
 
+
+## Final version (2026-12-13)
+
+This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 309 claims in 210 facts;
+CONFIRMED 47, PARTLY 67, DESIGN_PARAMETER 96; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.
