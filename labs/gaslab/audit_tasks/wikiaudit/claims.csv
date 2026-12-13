@@ -565,7 +565,7 @@ W0573,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,HC,300–500,ppm,"WORN_VAL
 W0574,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,CO,0.8–1.2,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0575,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,CO2,12.5–13.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0576,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,O2,< 0.5,% vol,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
-W0577,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,lambda,0.95–0.97,-,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
+W0577,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,lambda,0.99–1.01,-,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0578,C0462,wiki/06a_fault_atlas_oil_mechanical.md,64,fuel trims,± 8,%,"WORN_VALVE_SEALS, idle",DIAGNOSTIC_THRESHOLD,,
 W0579,C0463,wiki/06a_fault_atlas_oil_mechanical.md,65,HC,≤ 35,ppm,"WORN_VALVE_SEALS, 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 W0580,C0463,wiki/06a_fault_atlas_oil_mechanical.md,65,CO,≤ 0.15,% vol,"WORN_VALVE_SEALS, 2500 rpm",DIAGNOSTIC_THRESHOLD,,
@@ -645,7 +645,7 @@ W0653,C0486,wiki/06a_fault_atlas_oil_mechanical.md,121,fuel trims,~ 0,%,"POA tur
 W0654,C0486,wiki/06a_fault_atlas_oil_mechanical.md,121,lambda,1.0,-,POA turbo-seal sub-mode,DIAGNOSTIC_THRESHOLD,,
 W0655,C0487,wiki/06a_fault_atlas_oil_mechanical.md,122,HC,> 500,ppm,"POA severe oil burning, any rpm",DIAGNOSTIC_THRESHOLD,W0600,
 W0656,C0488,wiki/06a_fault_atlas_oil_mechanical.md,123,HC,200–400,ppm,"COOLANT_LEAK_INTERNAL, idle",DIAGNOSTIC_THRESHOLD,,
-W0657,C0488,wiki/06a_fault_atlas_oil_mechanical.md,123,O2,> 2,% vol,"COOLANT_LEAK_INTERNAL, idle",DIAGNOSTIC_THRESHOLD,,
+W0657,C0488,wiki/06a_fault_atlas_oil_mechanical.md,123,O2,> 2,% vol,"COOLANT_LEAK_INTERNAL, idle, only with a coolant misfire",DIAGNOSTIC_THRESHOLD,,
 W0658,C0488,wiki/06a_fault_atlas_oil_mechanical.md,123,NOx,< 30,ppm,"COOLANT_LEAK_INTERNAL, idle and 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 W0659,C0489,wiki/06a_fault_atlas_oil_mechanical.md,125,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W0660,C0489,wiki/06a_fault_atlas_oil_mechanical.md,125,CO,> 0.5,% vol,"WORN_PISTON_RINGS, 2500 rpm",DIAGNOSTIC_THRESHOLD,W0645,
@@ -748,9 +748,9 @@ W0756,C0534,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,88,STFT at idle,ne
 W0757,C0534,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,88,mixture under load,normalises,-,EVAP purge valve stuck open,DIAGNOSTIC_THRESHOLD,,
 W0758,C0536,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,107,HC,200–400,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,
 W0759,C0536,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,107,CO2,< 11.5,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,
-W0760,C0536,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,107,O2 (false lean),> 2,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,
+W0760,C0536,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,107,O2 (false lean),> 2,% vol,"COOLANT_LEAK_INTERNAL, only with a coolant misfire",DIAGNOSTIC_THRESHOLD,,
 W0761,C0536,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,107,NOx (quenched),< 30,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,
-W0762,C0536,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,107,lambda (false lean),> 1.05,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,
+W0762,C0536,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,107,lambda (false lean),≈ 0.97–1.15,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,
 W0763,C0537,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,108,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
 W0764,C0538,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,109,HC,340,ppm,"field case head-gasket oil breach, idle",DIAGNOSTIC_THRESHOLD,W0621,
 W0765,C0538,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,109,CO,0.65,% vol,"field case head-gasket oil breach, idle",DIAGNOSTIC_THRESHOLD,W0622,
@@ -1676,7 +1676,7 @@ W1689,C1564,gaslab/data/gas_lab_ontology.yaml,581,CO,0.0 – 0.5,% vol,"COOLANT_
 W1690,C1565,gaslab/data/gas_lab_ontology.yaml,582,CO2,0.0 – 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 < 11.5 % for this fault (W0759)
 W1691,C1566,gaslab/data/gas_lab_ontology.yaml,583,O2 band (unconstrained),0.0 – 22.0,% vol,"COOLANT_LEAK_INTERNAL, idle",INTERNAL_PARAMETER,,the wiki gives O2 > 2 % for this fault (W0657); this band does not constrain O2
 W1692,C1567,gaslab/data/gas_lab_ontology.yaml,584,NOx,0 – 100,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives NOx < 30 ppm at idle and 2500 rpm for this fault (W0658)
-W1693,C1568,gaslab/data/gas_lab_ontology.yaml,585,lambda,1.0 – 2.5,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ > 1.05 for this fault (W0762)
+W1693,C1568,gaslab/data/gas_lab_ontology.yaml,585,lambda,0.97 – 1.15,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ > 1.05 for this fault (W0762)
 W1694,C1024,docs/GAS_VOCABULARY.md,372,"CO idle legal limit, catalyst cars",0.5,% vol,"idle, cat cars first used 1995-08-01 to 2002-08-31",LEGAL_LIMIT,,
 W1695,C1024,docs/GAS_VOCABULARY.md,372,CO idle band that is not a fault,0.3 – 0.5,% vol,"idle, cat cars first used 1995-08-01 to 2002-08-31",DIAGNOSTIC_THRESHOLD,,
 W1696,C0127,wiki/02_combustion_foundations.md,77,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda,PHYSICAL_CONSTANT,,
