@@ -782,3 +782,11 @@ K0786,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,6,89dad92936,NON
 K0787,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,34,b4778d5cac,NON_DOMAIN,- blue_smoke_on_cold_start_clears   # valve-stem seals: cold-start cloud that clears on driving (P_NEW_10)
 K0788,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,35,40b9ff7e2f,NON_DOMAIN,"- blue_smoke_under_acceleration     # piston rings / turbo seal: worsens under load (P_NEW_09, P_NEW_13)"
 K0789,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,36,51e90313a7,NON_DOMAIN,- oil_loss_no_visible_smoke         # PCV stuck-open / slow consumption: oil loss without obvious smoke (P_NEW_11)
+K3798,apps/wired/wired/composition.py,430,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
+K3799,apps/wired/wired/composition.py,436,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
+K3800,apps/ui/ui_payload.py,113,218e44d7af,,ADV_KM_SINCE_CLEAR_MAX = 65535
+K3801,apps/ui/ui_payload.py,114,617cf0088e,,KM_PER_MILE = 1.609344
+K3802,labs/obdlab/obdlab/config/obd_translation_rules.yaml,17,c0e032350c,,tolerance_pct: 10
+K3803,labs/obdlab/obdlab/config/obd_translation_rules.yaml,28,c0e032350c,,tolerance_pct: 10
+K3804,labs/obdlab/obdlab/config/obd_translation_rules.yaml,32,6d9391bda8,,value: 2000
+K3805,labs/obdlab/obdlab/config/obd_translation_rules.yaml,37,fbe92a5804,,"source: ""IDLE_RPM_SOLUTION.md decision 2 (EU 2000 floor; default 2500-3000)"""

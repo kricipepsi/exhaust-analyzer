@@ -187,3 +187,15 @@ GK0192,labs/gaslab/gaslab/validity_gates.py,28,triangle INVALID low,< 14.0,% vol
 GK0193,labs/gaslab/gaslab/validity_gates.py,30,triangle INVALID high,> 18.0,% vol,running-engine sample,W0284,> 18.0,,MATCH,
 GK0194,labs/gaslab/gaslab/validity_gates.py,32,triangle EXTERNAL_O2_SUSPECT band,17.5 – 18.0,% vol,running-engine sample,W0282,17.5 – 18.0,,MATCH,
 GK0195,labs/gaslab/gaslab/validity_gates.py,49,dilution gate CO+CO2,> 6.0,% vol,undiluted sample,W0287,> 6,,MATCH,
+GK0196,labs/gaslab/gaslab/brettschneider.py,52,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda (code form),W1696,3.5,,MATCH,
+GK0197,labs/gaslab/gaslab/brettschneider.py,53,"lambda4 fuel divisors (Hcv/4, Ocv/2)","4.0, 2.0",-,GASLab lambda4 water term,W1702,1 + Hcv/4 − Ocv/2,,MATCH,code numbers are part of the wiki value
+GK0199,labs/gaslab/gaslab/brettschneider.py,58,lambda4 denominator fuel term,1.0 + h / 4.0 - OCV / 2.0,-,GASLab lambda4 formula,W1702,1 + Hcv/4 − Ocv/2,,MATCH,
+GK0200,labs/gaslab/gaslab/contracts.py,23,Ocv (O/C ratio),0.0175,-,Directive 98/69/EC fuel,W1704,0.0175,,MATCH,
+GK0201,labs/gaslab/gaslab/resolution.py,96,CO floor,1.5,% vol,"CAM_TIMING_RETARDED_MAP, 2500 rpm",W0704,1.5–4.5,,MATCH,code numbers are part of the wiki value
+GK0202,labs/gaslab/gaslab/resolution.py,97,HC ceiling,600,ppm,"CAM_TIMING_RETARDED_MAP, 2500 rpm",W0703,200–600,,MATCH,code numbers are part of the wiki value
+GK0203,labs/gaslab/gaslab/rule_engine.py,54,CO + CO2 below which the CO floor is waived,12.0,% vol,"EXHAUST_AIR_LEAK, air dilution (default when ontology lacks the key)",W1714,< 12,,MATCH,
+GK0204,labs/gaslab/gaslab/rule_engine.py,94,triangle EXTERNAL_O2_SUSPECT band upper edge,18.0,% vol,EXHAUST_AIR_LEAK with fuel trim (default when ontology lacks the key),W0284,> 18.0,,MATCH,
+GK0205,labs/gaslab/gaslab/rule_engine.py,100,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< 15.0,% vol,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK,W0306,< ~15,,MATCH,
+GK0206,labs/gaslab/gaslab/rule_engine.py,208,O2,≤ 3.5,% vol,"O2_SENSOR_BIASED_HIGH, wideband upstream sensor",,,,CODE_ONLY,"T-AUD-549: under the full Brettschneider lambda the wiki §7.15 box (O2 <= 2.0) cannot reach lambda 1.18; O2 3.42 does, so the wideband sub-box widens O2 to 3.5. No wiki claim states it (ruled DESIGN_PARAMETER, T-AUD-658)."
+GK0207,labs/gaslab/gaslab/rule_engine.py,250,CO floor under air dilution,0.0,% vol,"EXHAUST_AIR_LEAK, CO + CO2 below the waiver edge",W1715,< 0.1,,MATCH,"floor 0.0 lets CO fall below the 0.1 % signature floor under air dilution, as W1715 allows"
+GK0208,labs/gaslab/gaslab/rule_engine.py,300,triangle VALID band upper edge,17.5,% vol,running-engine sample (default when ontology lacks the key),W1438,17.5,,MATCH,

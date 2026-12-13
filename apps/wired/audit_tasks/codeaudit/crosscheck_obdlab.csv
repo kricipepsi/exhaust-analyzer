@@ -107,3 +107,6 @@ RK0205,labs/obdlab/obdlab/config/physical_sensor_bounds.json,59,throttle_pos_pct
 RK0206,labs/obdlab/obdlab/config/physical_sensor_bounds.json,60,throttle_pos_pct,100.0,%,plausible max,OW0024,0–100,,MATCH,upper end of throttle_pos_pct sensor bound (0–100 %) for physical_sensor_bounds (OW0024)
 RK0207,labs/obdlab/obdlab/config/physical_sensor_bounds.json,64,control_module_voltage_v,0.0,V,plausible min,OW0025,0–18,,MATCH,lower end of control_module_voltage_v sensor bound (0–18 V) for physical_sensor_bounds (OW0025)
 RK0208,labs/obdlab/obdlab/config/physical_sensor_bounds.json,65,control_module_voltage_v,18.0,V,plausible max,OW0025,0–18,,MATCH,upper end of control_module_voltage_v sensor bound (0–18 V) for physical_sensor_bounds (OW0025)
+RK0458,labs/obdlab/obdlab/config/obd_translation_rules.yaml,17,STABILIZED_IDLE rpm tolerance around VIN curb idle,10,%,bucketing rule APPROXIMATELY,OW0402,10,,MATCH,
+RK0459,labs/obdlab/obdlab/config/obd_translation_rules.yaml,28,REGULATORY_HIGH_IDLE rpm tolerance around VIN high idle,10,%,bucketing rule APPROXIMATELY,OW0403,10,,MATCH,
+RK0460,labs/obdlab/obdlab/config/obd_translation_rules.yaml,32,high-idle test rpm floor,2000,rpm,"EU two-speed idle test, high idle (no load)",OW0405,2000,,MATCH,
