@@ -47,10 +47,10 @@ owner's supplemental research (`WIKI_COVERAGE_RESEARCH_PROMPT.md`) for full wiki
 
 | ID | Discovered in | One-liner | Status |
 |---|---|---|---|
-| FU-1 | WIKI-AUTHOR authoring | `entries.yaml` COMLab-A/B/C `source:` paths point to `labs/dnalab/docs/research/DNAresearch.md`; actual file is `labs/dnalab/research/DNAresearch.md` (no `docs/`) — stale path | open |
-| FU-2 | WIKI-AUTHOR exec | Task file text says "18-pair (6 tier_1)" but live code enforces 21 pairs / 7 tier_1 (`oil_consumption`). Wiki authored to mirror code (21) per owner confirm + code-is-truth rule; task file prose still reads 18 — fix on next edit of that file. | open |
-| FU-3 | WIKI-AUTHOR exec | `occurs_during` context modifiers (cold_only/hot_only promotions, in DNAresearch/AnswerSymLab) have no registry entry; COMLab-B covers `load_state` only. Candidate COMLab-B extension or new proposal entry. | open |
-| FU-4 | DOCPREP currency confirm | All 6 docs describe 18-pair invariant; code enforces 21 pairs (`oil_consumption` 7th tier_1 landed). Doc string in `models.py:9` also stale (says 18). Docs need refresh to 21. | open |
+| SLG-FU-1 | WIKI-AUTHOR authoring | `entries.yaml` COMLab-A/B/C `source:` paths point to `labs/dnalab/docs/research/DNAresearch.md`; actual file is `labs/dnalab/research/DNAresearch.md` (no `docs/`) — stale path | open |
+| SLG-FU-2 | WIKI-AUTHOR exec | Task file text says "18-pair (6 tier_1)" but live code enforces 21 pairs / 7 tier_1 (`oil_consumption`). Wiki authored to mirror code (21) per owner confirm + code-is-truth rule; task file prose still reads 18 — fix on next edit of that file. | open |
+| SLG-FU-3 | WIKI-AUTHOR exec | `occurs_during` context modifiers (cold_only/hot_only promotions, in DNAresearch/AnswerSymLab) have no registry entry; COMLab-B covers `load_state` only. Candidate COMLab-B extension or new proposal entry. | open |
+| SLG-FU-4 | DOCPREP currency confirm | All 6 docs describe 18-pair invariant; code enforces 21 pairs (`oil_consumption` 7th tier_1 landed). Doc string in `models.py:9` also stale (says 18). Docs need refresh to 21. | open |
 | FU-5 | VAULT exec | `build_lab_vault.py` `LAB_SRC_PATHS` had no `symptomlab` entry (only obdlab/gaslab/dtclab) → defaulted to OBDLab `research/chunks` layout and aborted on eligibility. No `T-SYMGRAPH-PATHS` task existed (DTC had `T-DTC-PATHS-1`). Added a 4-line entry (`wiki_subpath: wiki`, 4 tiers required) mirroring gaslab/dtclab; no logic change. Architect gap — confirm the in-task script edit is acceptable. | open |
 
 ---
