@@ -72,7 +72,7 @@ _C5_VACUUM = {"stft_idle_pct": 10.0, "ltft_idle_pct": 10.0, "stft_2500_pct": 2.0
     ("pids", "rule_id", "dtcs", "fires"),
     [
         (_C9_HEALTHY, "NF-002", [], False),        # NEW: "false lean DTC" fired with no P0171 (any_match GATING)
-        (_C9_HEALTHY, "NF-002", ["P0171"], True),
+        (_C9_HEALTHY, "NF-002", ["P0171"], False),  # T-AUD-792: a confirmed DTC blocks the C9 override; NF-002 still fires on its own rows
         (_C9_HEALTHY, "NF-001", ["P0172"], False),  # NEW: "no-DTC acceptance" fired with P0172 (none_present GATING)
         (_C9_HEALTHY, "NF-001", [], True),
         (_C5_VACUUM, "VL-002", [], False),          # NEW: "DTC-driven vacuum leak" fired with no P0171/P0174
