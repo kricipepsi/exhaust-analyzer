@@ -139,7 +139,7 @@ Range bounds enforced in `__post_init__` (`GAS_VOCABULARY §2`); out-of-range ra
 ```
 hc_equiv   = reading.hc × HC_FACTOR          (GAS_VOCABULARY §6)
 carbon_sum = co2 + co + hc_equiv
-if carbon_sum == 0: return 1.0               (safe sentinel; classify() flags SAMPLE_INVALID)
+if carbon_sum == 0: return inf if o2 > 0 else 1.0   (GAS_VOCABULARY §6.1: pure air → ∞; all-zero → 1.0 sentinel)
 water = (Hcv/4 × 3.5·co2/(3.5·co2 + co) − Ocv/2) × (co2 + co)   (0 when co2 + co = 0)
 lambda_4gas = (co2 + co/2 + o2 + water) / ((1 + Hcv/4 − Ocv/2) × carbon_sum)   (Directive 98/69/EC)
 vol_sum = co + co2 + o2
