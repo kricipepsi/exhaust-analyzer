@@ -29,4 +29,4 @@ T-AUD-814: EF-004 P0606 GATING; D2 NOREPRO.
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 01 (2026-12-14): hand-back B64; R3 re-pins four D2-artefact tests (registry 2, wired 2); step 3b added. `corrections/T-AUD-814_correction_1.md`.

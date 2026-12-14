@@ -39,6 +39,12 @@ EF-004's P0606 DTC row is `GATING`, as the rule's own description says (the ECU 
 ### Rulings that bind ###
 - **R1** In `labs/comlab/registry/rules/ecu_fault.json`, rule `EF-004`, its `dtc_evidence` row `["P0606"]` changes `"tier": "DEFINITIVE"` to `"tier": "GATING"`. No other key.
 - **R2 Tests.** NEW `labs/comlab/registry/tests/test_t_aud_775_d2_ef004_gating.py`: (a) TIMING_RETARDED chemistry with no DTC does not fire EF-004; (b) with P0606 it fires. Mutant: tier back to DEFINITIVE; (a) fails.
+- **R3 Re-pins (correction 01, hand-back B64).** Four existing pins held the D2 defect (EF-004 on gas alone). Change only these assertions; keep each test's stated purpose:
+  (a) `labs/comlab/registry/tests/test_ecu_fault_rules.py` `test_ef004_p0606_definitive_dtc`: assert the P0606 row's tier is `GATING`; rename the test to `test_ef004_p0606_gating_dtc` and its message to `"EF-004: P0606 DTC not at GATING tier"`.
+  (b) `labs/comlab/registry/tests/test_no_fault_rules.py` `test_no_fault_does_not_shadow_clean_gas_ecu_sensor_fault`: replace the two asserts with `assert family != "no_fault"` and `assert not winner.startswith("NF-")` (the test's purpose: no_fault does not shadow). Fixture unchanged.
+  (c) `apps/wired/tests/test_t_coma_1_non_starter_family_gate.py` `test_running_session_is_not_gated`: replace the `(fault_family, fault_code) == ("ecu_fault", "EF-004")` assert with `assert v.fault_family is not None`; keep `assert not v.abstained`. Docstring: "keeps a verdict (not gated)".
+  (d) `apps/wired/tests/test_t_coma_6_firing_predicate.py` `test_thin_evidence_on_other_gas_is_unchanged`: drop the `family` parameter and the `fault_family == family` assert; keep `assert v.is_fault_detected is True`.
+  Cowork rehearsed R1 on `a112cbca` in a scratch worktree: registry `2 failed, 726 passed`, wired `2 failed, 280 passed`, ui `144 passed`; these are exactly the four tests above. Lost alternative: add P0606 to the fixtures (that turns a sensor-fault or idle-gas case into an internal-fault case).
 
 ### First action ###
 ```bash
@@ -73,6 +79,10 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/comlab/registry/rules/ecu_fault.json` (MODIFY: one tier word)
 - `repo/labs/comlab/registry/tests/test_t_aud_775_d2_ef004_gating.py` (CREATE)
+- `repo/labs/comlab/registry/tests/test_ecu_fault_rules.py` (MODIFY: R3a only)
+- `repo/labs/comlab/registry/tests/test_no_fault_rules.py` (MODIFY: R3b only)
+- `repo/apps/wired/tests/test_t_coma_1_non_starter_family_gate.py` (MODIFY: R3c only)
+- `repo/apps/wired/tests/test_t_coma_6_firing_predicate.py` (MODIFY: R3d only)
 - `repo/labs/comlab/registry/docs/case_library.html` (RUN-TIME write by the registry suite; restored by the step that runs `git checkout --`; never committed)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-814.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-814.md` (CREATE)
@@ -92,11 +102,14 @@ timeout -k 5 120 $PY -X utf8 -I -B audit/logic_20261213/probes/T-AUD-775/D2.py 2
 (cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 600 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
 # 3.
 git checkout -- labs/comlab/registry/docs/case_library.html
+# 3b.
+(cd apps/wired && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 600 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
 # 4.
 git status --porcelain
 ```
 Expected:
 - Step 1: base `REPRO D2 no DTC, TIMING_RETARDED gas -> EF-004(ecu_fault) 0.9 ...`; after: `NOREPRO D2`.
 - Step 2: base `728 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
+- Step 3b: base `282 passed`; after: `282 passed`.
 - Step 3: restores the HTML the registry suite rewrites; no output.
 - Step 4: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.
