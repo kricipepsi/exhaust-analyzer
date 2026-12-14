@@ -1,8 +1,7 @@
 """T-AUD-723 (F-D2-26): tests for the orphan scenarios of ``docs/BDD_GASLab.md``.
 
 One test per scenario. Each test asserts the scenario's Then clause on current behaviour.
-The scenario "No surviving candidate yields normal operation" has no test here: the code
-emits UNCLASSIFIED (T-AUD-374), which contradicts its Then clause (recorded in RESULT_T-AUD-723).
+T-AUD-781 corrected the scenario at line 298 to the code (UNCLASSIFIED, T-AUD-374) and added its test.
 """
 
 from __future__ import annotations
@@ -188,3 +187,22 @@ def test_lambda_measured_absent_stays_null() -> None:
     reading = GasReading(hc=15, co=0.2, co2=15.0, o2=0.2, nox=50)
     payload = process(reading, GasLabContext(dna=_dna(), engine_state=_IDLE))
     assert payload.lambda_measured is None
+
+
+# BDD_GASLab.md:298 — No surviving candidate yields an unclassified verdict (T-AUD-781)
+def test_no_survivor_after_resolution_unclassified(ontology: dict, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Candidates match, resolution removes them all: classify emits UNCLASSIFIED, not NORMAL_OPERATION."""
+    import gaslab.rule_engine as _re
+
+    reading = GasReading(hc=20, co=0.06, co2=14.5, o2=0.4, nox=40)
+    seen: list[list[str]] = []
+
+    def _resolve_all_away(candidates: list[str], *args: object, **kwargs: object) -> list[str]:
+        seen.append(list(candidates))
+        return []
+
+    monkeypatch.setattr(_re, "_resolve_candidates", _resolve_all_away)
+    chem, validity = classify(reading, _dna(), _IDLE, ontology)
+    assert seen and seen[-1] != []  # the matching step found candidates; resolution removed them
+    assert chem == ChemicalSignature.UNCLASSIFIED
+    assert validity == SampleValidity.VALID

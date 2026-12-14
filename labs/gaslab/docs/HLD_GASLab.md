@@ -72,8 +72,8 @@ GasReading (idle) [+ reading_high 2500 RPM] + GasLabContext
        │  • validity-gate thresholds + reasoning-grammar thresholds
        │
   [2]  Validity gates (validity_gates.py)
-       │  triangle_gate:  CO + CO₂ + O₂ in [14, 16] → VALID
-       │                  (16, 18]               → EXTERNAL_O2_SUSPECT
+       │  triangle_gate:  CO + CO₂ + O₂ in [14, 17.5] → VALID
+       │                  (17.5, 18]                  → EXTERNAL_O2_SUSPECT
        │                  < 14 or > 18           → INVALID
        │  dilution_gate:  CO + CO₂ > 6.0         → not diluted
        │  combined:       INVALID → SAMPLE_INVALID (halt)

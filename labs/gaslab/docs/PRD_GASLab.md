@@ -82,7 +82,7 @@ GASLab is the exhaust gas chemistry analysis module of 4DApp. It accepts one or 
 ### Key Features (all P0 unless noted)
 
 - P0: Brettschneider 5-gas lambda computation with NOx correction.
-- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 16 → VALID).
+- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 17.5 → VALID; (17.5, 18] → EXTERNAL_O2_SUSPECT).
 - P0: Dilution screen (CO+CO₂ > 6.0 vol% → sample not diluted).
 - P0: 34-fault ontology loaded from `gas_lab_ontology.yaml` with version control.
 - P0: Sequential definitive-override rules in `rule_engine._definitive_match` (low-triangle air-ingress fast path, `EXTERNAL_O2_SUSPECT` + `fuel_trim` disambiguation, `sample_validity` `INVALID` gate, coolant-intrusion [priority 87], masking [85], cam-timing [82], RPM-differential routes, collision [80], rich cam-timing fallback [40]).
