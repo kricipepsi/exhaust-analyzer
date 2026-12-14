@@ -167,6 +167,22 @@ def detect(
     if not has_catalyst and downstream_trim_role == DownstreamTrimRole.SECONDARY_FUEL_TRIM:
         config_qualifiers.append(QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT)
 
+    # WHY: an out-of-band module rail can mimic sensor bias, so the default-off
+    # VPWR gate qualifies the result without making a chemical/routing claim.
+    # The qualifier is set before the early returns so every path carries it (T-AUD-671 D8).
+    # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
+    # wiki: 13_proposals_register.md line 47 — EP-OBD-IN-04
+    rail_out_of_band = (
+        enable_vpwr_gate
+        and control_module_voltage_v is not None
+        and (
+            control_module_voltage_v < _VPWR_LOW_V
+            or control_module_voltage_v > _VPWR_HIGH_V
+        )
+    )
+    if rail_out_of_band:
+        config_qualifiers.append(QUALIFIER_RAIL_OUT_OF_BAND)
+
     # -- OBD channel absent → detector inert (data_flow_report.md §4 OBDLab OUT) --
     if normalized_obd_lambda is None:
         return PerceptionContradictionResult(
@@ -190,19 +206,8 @@ def detect(
             qualifiers=tuple(config_qualifiers),
         )
 
-    # WHY: an out-of-band module rail can mimic sensor bias, so the default-off
-    # VPWR gate qualifies the result without making a chemical/routing claim.
-    # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS
-    # wiki: 13_proposals_register.md line 47 — EP-OBD-IN-04
-    if (
-        enable_vpwr_gate
-        and control_module_voltage_v is not None
-        and (
-            control_module_voltage_v < _VPWR_LOW_V
-            or control_module_voltage_v > _VPWR_HIGH_V
-        )
-    ):
-        config_qualifiers.append(QUALIFIER_RAIL_OUT_OF_BAND)
+    # Out-of-band rail: suppress sensor-bias routing (qualifier already set above).
+    if rail_out_of_band:
         return PerceptionContradictionResult(
             lambda_perception_delta=delta,
             bias_verdict=None,
