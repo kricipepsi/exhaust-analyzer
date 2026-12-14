@@ -105,3 +105,22 @@ Expected:
 - Step 2: only `comment-check-done` (every changed .py line differs from the base only after its `#`). `BASE` is the parent of this row's two commits: run it after commit 2.
 - Step 3: `passed` and no `failed` or `error` (base `594 passed`).
 - Step 4: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.
+
+### Correction 01 (Cowork review, 2026-12-14) ###
+Review of run 1 found 6 citations in `labs/dtclab/dtclab/schemas/vocabulary.py` whose cited section does not state the
+codes on that line (R1: "never cite a section that does not state the value"). Measured: the codes of the line do not
+occur in the cited section.
+- `O2_HISTORY` (P0130–P0161) cites `12_ranking_discriminator.md §12.6`: not there. Home: `05_fuel_air_metering.md`, the
+  section whose table holds `P0135` and the line "**P0135** ROUTES_TO **DTCRoutingTag.O2_HISTORY**"; cite that section
+  by its number.
+- `INJECTOR_HISTORY` (P0200–P0212) cites `09_gas_reverse_lookup.md §9.2`: not there. Home: the `05_fuel_air_metering.md`
+  section with `P0200` and "ROUTES_TO **DTCRoutingTag.INJECTOR_HISTORY**".
+- `ECU_INTERNAL_HISTORY` (P0600–P0699), `IDLE_CONTROL_HISTORY` (P0505–P0511), `KNOCK_HISTORY` (P0325–P0334) and
+  `COOLANT_SYSTEM_MALFUNCTION` (P0128/P0117 in OL_FAULT): no section of `labs/dtclab/wiki/` states these ranges (`grep
+  -rnE "P06[0-9]{2}|P050[5-9]|P032[5-9]|P033[0-4]|P0117" labs/dtclab/wiki/`). Apply R2: add one row each to the
+  design-parameter section (name, code range, file:line, `no primary source; set by design (T-AUD-760)`) and cite it.
+  Use the existing `## 12.6 Design parameters (no primary source)` or your `## 0.1` section, one of them for all four.
+- A citation of a whole file (`§05`, `§06`, `§07`, `§08`) names the numbered subsection that states the codes instead
+  (for example `07_catalyst_egr_evap.md §7.2` for P0400–P0409).
+Check after the fix, for every `# wiki: <file> §N — <codes>` line you wrote: at least the first P-code of the line
+occurs in section N of that file. Paste that check's output in the note. Everything else of run 1 stands.

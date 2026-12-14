@@ -31,3 +31,5 @@ skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched 
 
 ### Correction history ###
 (none)
+
+- Correction 01 (2026-12-14): 6 citations named sections that do not state their codes; repoint or R2 rows; whole-file §NN -> subsection.
