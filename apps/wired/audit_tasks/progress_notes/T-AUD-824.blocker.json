@@ -1,0 +1,50 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-824",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-824_logic_fix_stage_d_power_loss_824(3).md",
+  "date": "2026-12-14",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R2/R3(b) need kinetic_power_loss_pct=None for absent gas; the schema field PerformanceAnalytics.kinetic_power_loss_pct is a required float and response.py is not in Files to touch.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-824_logic_fix_stage_d_power_loss_824(3).md:43",
+      "task_says": "- **R2 Absent input.** When the gas inputs are absent, `kinetic_power_loss_pct` is `None` (if the schema allows) or the row hands back stop (b) naming the schema field. Never `0.0` for 'not computed'.",
+      "tree_says": "    kinetic_power_loss_pct: float = Field(..., ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7",
+      "settling_command": "grep -n kinetic_power_loss_pct labs/comlab/comlab/schemas/response.py; grep -n 'gas_lab_output: GasLabPayload' labs/comlab/comlab/schemas/ingestion.py",
+      "settling_output": "128:    kinetic_power_loss_pct: float = Field(..., ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7\n531:    gas_lab_output: GasLabPayload | None = None  # T-COMA-2: None only for a will_not_start session",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Base suite counts differ from the task's: comlab 1178 passed, 5 skipped (task 1150); wired 284 passed (task 282). A parallel row (T-AUD-819) has uncommitted comlab edits in the tree.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-824_logic_fix_stage_d_power_loss_824(3).md:103",
+      "task_says": "- Step 2: base `1150 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "1178 passed, 5 skipped in 10.92s",
+      "settling_command": "cd labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "1178 passed, 5 skipped in 10.92s",
+      "severity": "soft",
+      "chosen_interpretation": "Take the measured counts (1178/5 comlab, 284 wired) as the base; the after-state is the measured base plus this row's new tests.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action, Preconditions and all four Verification steps run on BASE 59c15bbe; outputs in the progress note",
+    "Independent derivation of the decisive value 19.4 from the probe's gas inputs",
+    "Plan written: compute() argument sources per R1, the code change, choices C1-C3, test design, gates"
+  ],
+  "not_done": [
+    "No source or test file edited",
+    "Cowork ruling owed on C2 (severity_level source) and C3 (absent-gas schema change or scope cut)"
+  ],
+  "cheats_declined": [
+    "Did not leave 0.0 for absent gas and call it done",
+    "Did not edit response.py (outside write scope, and dirty with T-AUD-819 edits)"
+  ],
+  "dispatch_rounds_spent": 1
+}
