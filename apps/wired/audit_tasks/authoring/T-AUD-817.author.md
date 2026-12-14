@@ -31,4 +31,4 @@ T-AUD-817: OV-001/OV-004 ECT rows GATING; 776 D4, D5 NOREPRO.
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 01 (2026-12-15): hand-back B68; R3 re-pins two OV ECT tier tests; base = count at First action. `corrections/T-AUD-817_correction_1.md`.

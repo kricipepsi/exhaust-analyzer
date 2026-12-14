@@ -39,6 +39,7 @@ OV-001's `ect_c ge 108` row and OV-004's `ect_c gt 110` row are GATING, so an rp
 ### Rulings that bind ###
 - **R1** `labs/comlab/registry/rules/overheating.json`: in OV-001 and OV-004, the `ect_c` row's `"tier": "DEFINITIVE"` becomes `"GATING"`. No other key.
 - **R2 Tests.** NEW `labs/comlab/registry/tests/test_t_aud_776_d4_ov_ect_gating.py`: (a) ECT 90, rpm 1200: no OV-001; (b) ECT 90, rpm 850: no OV-004; (c) ECT 112, rpm 1200 fires OV-001. Mutant: either row back to DEFINITIVE; (a) or (b) fails.
+- **R3 Re-pins (correction 01, hand-back B68).** In `labs/comlab/registry/tests/test_overheating_rules.py` change only: `test_ov001_ect_definitive_108` -> `test_ov001_ect_gating_108` and `test_ov004_ect_definitive_110` -> `test_ov004_ect_gating_110`; in each, `EvidenceTier.DEFINITIVE` -> `EvidenceTier.GATING` and the message word `DEFINITIVE` -> `GATING`. Cowork rehearsed R1 on a scratch worktree: registry `2 failed, 728 passed` (exactly these two), comlab tests `437 passed`; one wired failure (`test_t_coma_12_lift_margin_p030x` P0310) belongs to T-AUD-822, not this row.
 
 ### First action ###
 ```bash
@@ -73,6 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/comlab/registry/rules/overheating.json` (MODIFY: two tier words)
 - `repo/labs/comlab/registry/tests/test_t_aud_776_d4_ov_ect_gating.py` (CREATE)
+- `repo/labs/comlab/registry/tests/test_overheating_rules.py` (MODIFY: R3 two tests only)
 - `repo/labs/comlab/registry/docs/case_library.html` (RUN-TIME write by the registry suite; restored by the step that runs `git checkout --`; never committed)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-817.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-817.md` (CREATE)
@@ -100,6 +102,6 @@ git status --porcelain
 Expected:
 - Step 1: base `REPRO D4 ECT 90 degC rpm 1200 -> OV-001 overheating 0.85 ...`; after: `NOREPRO D4`.
 - Step 2: base `REPRO D5 ECT 90 degC rpm 850 -> sibling OV-004 0.7 (verdict CF-001) ...`; after: `NOREPRO D5`.
-- Step 3: base `728 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
+- Step 3: base: the count at First action (730 at correction 01), `5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
 - Step 4: restores the HTML the registry suite rewrites; no output.
 - Step 5: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.
