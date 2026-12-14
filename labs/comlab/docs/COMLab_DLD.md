@@ -142,7 +142,7 @@ The 250 ms p95 target is measured on:
 - 2 vCPU @ 2.4 GHz (x86-64) or 1 vCPU Apple Silicon equivalent.
 - 256 MB RSS ceiling.
 - Local-disk config (no network mount).
-- Python 3.10 with `pydantic v2` and `orjson`.
+- Python 3.14 with `pydantic v2` and `orjson`.
 
 Production may exceed these specs; the target does not get tighter on
 better hardware (the user does not perceive sub-100 ms latency on a
@@ -163,7 +163,7 @@ trades stage budgets is allowed if and only if the sum stays ≤ 250 ms.
 | Routing directive + degradation classify (A.4 + A.5) | §4.1 steps 4–5 | 5 ms | `route_symptom()` is a constant-time table lookup |
 | DNA projection (A.6) | §4.1 step 6 + §6 | 10 ms | Three frozen-Pydantic model builds |
 | Sanitized assembly (A.7) | §4.1 step 7 | 5 ms | Pure dict merge |
-| Fault-atlas walk (Stage B) | §4.2 | 60 ms | Up to 120 rule rows × ≤ 5 operator clauses each |
+| Fault-atlas walk (Stage B) | §4.2 | 60 ms | 84 REG-V2 rule rows × ≤ 5 operator clauses each |
 | Power-loss analytics (Stage D) | §4.4 | 15 ms | Pure math; no I/O |
 | Serializer (Stage E) | §4.5 | 25 ms | Pydantic model dump (orjson is not used, T-AUD-18c) |
 | **Slack** | | **80 ms** | Cushion for GC pauses, jitter, future stages |
@@ -361,7 +361,7 @@ Default level `INFO`. The `pipeline.ok` and `pipeline.aborted` records
 alone are sufficient for the operations dashboard at this level. To
 debug a specific session, switch to `DEBUG` — `comlab` will emit one
 record per sub-step (e.g. each registry row evaluated). `DEBUG` is
-**not** safe in production: rule-row logging at ~120 rows per session
+**not** safe in production: rule-row logging at 84 REG-V2 rule rows per session
 × concurrent throughput floods log ingestion.
 
 ---
