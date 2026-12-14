@@ -311,7 +311,7 @@ class FaultAtlasRouter:
         """Build v2 runtime differential siblings from ranked scored rules."""
         seen: set[str] = {winner_rule_id}
         result: list[dict[str, Any]] = []
-        for rule in scored_rules:
+        for rule in sorted(scored_rules, key=_reported_score, reverse=True):  # T-AUD-671 D7: reported order
             if len(result) >= 5:
                 break
             rule_id = str(rule.get("rule_id", ""))
@@ -512,13 +512,14 @@ class FaultAtlasRouter:
 
         winner_family = verdict_dict.get("fault_family")
         top2_score = None
-        for rule in scored_rules:
+        for rule in scored_rules:  # T-AUD-671 D7: the highest reported rival, not the first by ranking score
             r_id = str(rule.get("rule_id", ""))
             if r_id and r_id != winner_rule_id:
                 rule_family = rule.get("fault_family")
                 if rule_family != winner_family:
-                    top2_score = _reported_score(rule)
-                    break
+                    reported = _reported_score(rule)
+                    if top2_score is None or reported > top2_score:
+                        top2_score = reported
 
         abstained = False
         abstain_reason = None
