@@ -57,6 +57,7 @@ Parallel rows changed files on this branch's working tree during the session. I 
 ## Branch and log
 ```
 audit-T-AUD-fixes-20261211
+ded13965 docs(T-AUD-820): progress note and result
 84e35814 fix(T-AUD-820): margin abstention and sibling order use the reported score (T-AUD-671 D7)
 ```
-(commit 2, the note and this RESULT, follows; see the final `git log` in the note's Time section.)
+`git diff a112cbca HEAD --stat`: 4 files changed (the four paths in `### Files to touch ###`). A third commit adds only this log block and the finish row of `## Time`.
