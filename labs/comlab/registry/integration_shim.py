@@ -355,11 +355,12 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     # Consumers: cam_timing, non_starter GATING
     "stft_b1": (("obd", "shrtft1"), ("ff", "short_term_ft1")),
     "ltft_b1": (("obd", "longft1"), ("ff", "long_term_ft1")),
+    # T-AUD-801 (D10): live OBD coolant temp and MAF first, freeze-frame fallback.
+    "ect_c": (("obd", "coolant_temp_c"), ("ff", "coolant_temp_c")),  # wiki: OBDLiveDataPayload.coolant_temp_c / FreezeFrameRecord.coolant_temp_c
+    "maf": (("obd", "mass_airflow_gps"), ("ff", "maf_gps")),  # wiki: OBDLiveDataPayload.mass_airflow_gps / FreezeFrameRecord.maf_gps (g/s)
     # --- Freeze-frame only (sanitized["request"].dtc_lab_output.freeze_frame) ---
     "map_kpa": (("ff", "manifold_pressure_kpa"),),  # wiki: FreezeFrameRecord.manifold_pressure_kpa
     "rpm": (("ff", "engine_rpm"),),  # wiki: FreezeFrameRecord.engine_rpm
-    "ect_c": (("ff", "coolant_temp_c"),),  # wiki: FreezeFrameRecord.coolant_temp_c
-    "maf": (("ff", "maf_gps"),),  # wiki: FreezeFrameRecord.maf_gps (g/s)
     "o2_voltage": (("ff", "o2_voltage_b1s1"),),  # wiki: FreezeFrameRecord.o2_voltage_b1s1 (V)
     # Measured post-catalyst channel (OBDLiveDataPayload.downstream_o2_v). No FF fallback:
     # FreezeFrameRecord has no B1S2 voltage and the upstream B1S1 value must not score downstream evidence.
@@ -537,10 +538,10 @@ def _resolve_derived(payload: dict[str, Any], field: str) -> float | None:
     litres = (payload.get("metadata") or {}).get("engine_displacement_liters")
     displacement = float(litres) if litres is not None else None
     return _maf_per_litre(
-        _resolve_pid_from_payload(payload, "maf"),
+        _resolve_single_source(payload, "ff", "maf_gps"),
         displacement,
-        _resolve_pid_from_payload(payload, "rpm"),
-        _resolve_pid_from_payload(payload, "ect_c"),
+        _resolve_single_source(payload, "ff", "engine_rpm"),
+        _resolve_single_source(payload, "ff", "coolant_temp_c"),
     )
 
 
