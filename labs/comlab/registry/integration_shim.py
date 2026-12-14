@@ -804,15 +804,19 @@ def _lean_root_cause_state(obs: _Observation) -> LeanRootCauseState | None:
     stft_2500 = obs.obd_pids.get("stft_2500_pct")
     ltft_2500 = obs.obd_pids.get("ltft_2500_pct")
 
-    if stft_idle is None and ltft_idle is None and stft_2500 is None and ltft_2500 is None:
-        return None
-
     stft_load = obs.obd_pids.get("stft_load_pct")
     ltft_load = obs.obd_pids.get("ltft_load_pct")
     calc_load = obs.obd_pids.get("calc_load_wot_pct")
     w_lambda = obs.obd_pids.get("wideband_lambda_wot")
     pressure = obs.obd_pids.get("fuel_rail_pressure_load_kpa")
     desired = obs.obd_pids.get("fuel_rail_pressure_desired_load_kpa")
+
+    # T-AUD-672 D5: None only when all ten C5 columns are absent (a WOT-only test still has C5 evidence).
+    if all(
+        v is None
+        for v in (stft_idle, ltft_idle, stft_2500, ltft_2500, stft_load, ltft_load, calc_load, w_lambda, pressure, desired)
+    ):
+        return None
 
     # 1. VACUUM_LEAK_TRIM_PATTERN
     if stft_idle is not None and ltft_idle is not None and stft_2500 is not None and ltft_2500 is not None:
