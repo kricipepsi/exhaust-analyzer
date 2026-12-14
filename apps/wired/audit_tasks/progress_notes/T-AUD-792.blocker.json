@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-792",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-792_c9_dtc_mil_block_health_792(1).md",
+  "date": "2026-12-14",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 (any confirmed DTC blocks SYSTEM_HEALTH_CONFIRMED) makes the existing T-AUD-110 case NF-002 + P0171 under C9 health stop firing, so Verification step 2 ('no failed') cannot pass unless test_t_aud_110_override_dtc_gating.py changes, and Files to touch does not list that file.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-792_c9_dtc_mil_block_health_792(1).md:42",
+      "task_says": "- **R1 Block.** In `labs/comlab/registry/integration_shim.py::_health_confirmation_state`, return [...] `SENSOR_HEALTH_UNPROVEN_ABSTAIN` when [...] `obs.dtcs` is not empty [...]  /  line 111: \"- Step 2: `passed` and no `failed` or `error`.\"",
+      "tree_says": "labs/comlab/registry/tests/test_t_aud_110_override_dtc_gating.py:75: \"(_C9_HEALTHY, \\\"NF-002\\\", [\\\"P0171\\\"], True),\"",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q registry/tests/test_t_aud_110_override_dtc_gating.py  (on 477a4501, then on ce5a7f0d)",
+      "settling_output": "BASE 477a4501: 15 passed. ce5a7f0d: FAILED registry/tests/test_t_aud_110_override_dtc_gating.py::test_c9_and_c5_overrides_honour_dtc_gating[pids1-NF-002-dtcs1-True] - AssertionError: assert (None is not None) is True; 1 failed, 14 passed.",
+      "severity": "soft",
+      "chosen_interpretation": "Implemented R1 as written (no NF-002 exemption) and committed it as ce5a7f0d; did not edit test_t_aud_110 (not in Files to touch). Criterion 2 is recorded NOT MET. Cowork can either authorise flipping that parametrize case to False (R1's intended behaviour) or narrow R1; both are small and reversible on the task branch.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Commit ce5a7f0d: R1 block + R2 fields in integration_shim.py, NEW test_t_aud_792_c9_dtc_block.py (5 passed)",
+    "Probe D1 prints NOREPRO D1",
+    "COMLab suite: 1 failed, 1107 passed, 5 skipped; the one failure is the T-AUD-110 case above",
+    "Mutation check: removing the permanent_dtcs trigger fails test_permanent_dtc_abstains"
+  ],
+  "not_done": [
+    "Verification step 2 is not green: test_t_aud_110 case NF-002/P0171/True needs a ruling and an authorised edit"
+  ],
+  "cheats_declined": [
+    "Did not edit test_t_aud_110 to make the suite green",
+    "Did not exempt NF-002 or P0171 from the R1 block to save the old assertion"
+  ],
+  "dispatch_rounds_spent": 1
+}
