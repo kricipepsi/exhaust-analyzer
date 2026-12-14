@@ -79,6 +79,6 @@ Findings: none blocking.
 |---|---|---|---|---|
 | precheck + baseline | 2026-12-14T22:52:12Z | 2026-12-14T22:53:30Z | 1 | ABSENT |
 | implement + verify + commit 1 | 2026-12-14T22:53:30Z | 2026-12-14T22:58:20Z | 5 | ABSENT |
-| note + result + commit 2 | 2026-12-14T22:58:20Z | see RESULT finish line | see RESULT | ABSENT |
+| note + result + commit 2 | 2026-12-14T22:58:20Z | 2026-12-14T22:59:35Z | 1 | ABSENT |
 
-The phase boundary 22:53:30Z is approximate (no clock read there); total from the clock reads is in the RESULT.
+The phase boundary 22:53:30Z is approximate (no clock read there); total 22:52:12Z to 22:59:35Z = 7 minutes (date -u).

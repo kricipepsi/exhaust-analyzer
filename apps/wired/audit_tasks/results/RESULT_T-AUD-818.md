@@ -51,4 +51,17 @@ I did not edit, stage or commit any file of the parallel rows: `labs/gaslab/*` (
 - `audit/tools/baseline.sh`: NOT RUN. It is not in this task's Verification. Suites 3 and 4 cover the touched files.
 
 ## Branch and log
-Pasted in the progress note's finish line and below after commit 2.
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline a112cbca..HEAD
+4495d17b docs(T-AUD-818): progress note and result
+7851d4c8 fix(T-AUD-818): Primary Symptom inputs and triage without DNA / VIN (T-AUD-780 D5, T-AUD-677 D1)
+3a402a5b docs(T-AUD-820): final log and time
+ded13965 docs(T-AUD-820): progress note and result
+84e35814 fix(T-AUD-820): margin abstention and sibling order use the reported score (T-AUD-671 D7)
+```
+Commits of this row: `7851d4c8` and `4495d17b`, and the final docs commit that adds this block. The `T-AUD-820` commits belong to the parallel row.
+
+## Time
+Start 2026-12-14T22:52:12Z, finish line 2026-12-14T22:59:35Z: 7 minutes (computed from the two clock reads with `date -u`). Context at end: ABSENT. Expected 30 min, stop rule 60 min: not reached.
