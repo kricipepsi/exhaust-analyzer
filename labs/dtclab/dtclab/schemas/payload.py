@@ -38,31 +38,31 @@ class DTCLabPayload(BaseModel):
     """
 
     active_mil: bool
-    # wiki: §11 — MIL illuminated (solid)
+    # wiki: 00_INDEX.md §0.1 — MIL illuminated (solid)
 
     mil_flashing: bool
-    # wiki: §11 — MIL flashing (Class A misfire active)
+    # wiki: 00_INDEX.md §0.1 — MIL flashing (Class A misfire active)
 
     confirmed_dtcs: list[str]
-    # wiki: §11 — each matches DTC_REGEX (ERR-CONTRACT-001 on violation)
+    # wiki: 01_dtc_state_lifecycle.md §1.1 — each matches DTC_REGEX (ERR-CONTRACT-001 on violation)
 
     pending_dtcs: list[str]
-    # wiki: §11 — each matches DTC_REGEX
+    # wiki: 01_dtc_state_lifecycle.md §1.1 — each matches DTC_REGEX
 
     permanent_dtcs: list[str]
-    # wiki: §11 — each matches DTC_REGEX
+    # wiki: 00_INDEX.md §0.1 — each matches DTC_REGEX
 
     routing_tags: list[DTCRoutingTag]
-    # wiki: §11 — valid DTCRoutingTag enum values (ERR-CONTRACT-002 on violation)
+    # wiki: 00_INDEX.md §0.1 — valid DTCRoutingTag enum values (ERR-CONTRACT-002 on violation)
 
     mode_06_monitors: dict[str, Mode06MonitorResult]
-    # wiki: §11 — keys match MID_<HEX>_TID_<HEX>
+    # wiki: 00_INDEX.md §0.1 — keys match MID_<HEX>_TID_<HEX>
 
     historical_fault_context: HistoricalFaultContext
-    # wiki: §11 — load / thermal context at DTC storage moment
+    # wiki: 00_INDEX.md §0.1 — load / thermal context at DTC storage moment
 
     freeze_frame: FreezeFrameRecord
-    # wiki: §11 — Mode $02 snapshot at fault confirmation
+    # wiki: 00_INDEX.md §0.1 — Mode $02 snapshot at fault confirmation
 
     # ------------------------------------------------------------------
     # Field validators
