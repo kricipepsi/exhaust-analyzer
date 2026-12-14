@@ -41,3 +41,21 @@ def test_siblings_in_descending_reported_order(monkeypatch: pytest.MonkeyPatch) 
     sibs = [(s.fault_id, s.confidence_score) for s in _route(monkeypatch).differential_siblings]
     assert [fid for fid, _ in sibs] == ["EL-001", "MF-001"]
     assert [score for _, score in sibs] == pytest.approx([0.885, 0.80])
+
+
+def test_capped_rival_outside_margin_does_not_abstain(monkeypatch: pytest.MonkeyPatch) -> None:
+    """R3(a) mutant guard (Cowork, Codex second review): the only rival ranks at 0.89 but reports 0.80.
+
+    Kills: the margin taken over raw ranking scores (0.90 - 0.89 would abstain).
+    """
+    router = FaultAtlasRouter(PowerLossAnalytics())
+    _install_shim(
+        monkeypatch,
+        [
+            (_rule("LC-001", "lean_condition", 0.5, 0.90), 0.90, 0.90),
+            (_rule("MF-001", "misfire", 0.5, 0.80), 0.80, 0.89),
+        ],
+    )
+    verdict = router.route(_sanitized()).diagnostic_verdict
+    assert verdict.fault_code == "LC-001"
+    assert verdict.abstained is False
