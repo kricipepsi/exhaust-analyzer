@@ -164,13 +164,13 @@ C0162,wiki/02_freeze_frame_validity.md,104,706652590f,NON_DOMAIN,### 2.4.3 Low-l
 C0163,wiki/02_freeze_frame_validity.md,106,0834021366,,> `calculated_load_pct < 30%` at idle with `short_term_ft1 > +15%` → the lean
 C0164,wiki/02_freeze_frame_validity.md,116,e15b3621ac,NON_DOMAIN,### 2.4.4 Neutral-trim misfire rule
 C0165,wiki/02_freeze_frame_validity.md,118,f93c6f8511,,"> If STFT and LTFT are both near 0% AND a misfire DTC (P030x) is present, the"
-C0166,wiki/02_freeze_frame_validity.md,127,325110171c,,"**FreezeFrameRecord** ENUMERATES **calculated_load_pct**, **engine_rpm**, **coolant_temp_c**, **short_term_ft1**, **long_term_ft1**, **manifold_pressure_kpa**, **vehicle_speed_kmh**, **ignition_advance_deg**, **intake_air_temp_c**, **maf_gps**, **throttle_pos_pct**, **fuel_system_status**"
-C0167,wiki/02_freeze_frame_validity.md,129,e35f7fbfe3,,**calculated_load_pct** > 70 AND **engine_rpm** < 1500 TRIGGERES **ff_load_high_at_low_rpm**
-C0168,wiki/02_freeze_frame_validity.md,130,3ed2298174,,**coolant_temp_c** < 60°C TRIGGERES **ff_ect_warmup**
-C0169,wiki/02_freeze_frame_validity.md,132,41bbca8d49,,**intake_air_temp_c** − **coolant_temp_c** > 30°C AND **engine_rpm** == 0 TRIGGERES **ff_iat_ect_biased**
-C0170,wiki/02_freeze_frame_validity.md,133,48717e55fb,,**ignition_advance_deg** < -10° TRIGGERES **ff_timing_retard_severe**
-C0171,wiki/02_freeze_frame_validity.md,135,94f6f4be28,,**false-lean rule** RESOLVES **P030x** AND **P0171**
-C0172,wiki/02_freeze_frame_validity.md,141,4fab3fc896,,- **FreezeFrameRecord** — Struct of Mode $02 PID values captured at code trigger. Consumer: `dtclab/schemas/freeze_frame.py`.
+C0166,wiki/02_freeze_frame_validity.md,142,325110171c,,"**FreezeFrameRecord** ENUMERATES **calculated_load_pct**, **engine_rpm**, **coolant_temp_c**, **short_term_ft1**, **long_term_ft1**, **manifold_pressure_kpa**, **vehicle_speed_kmh**, **ignition_advance_deg**, **intake_air_temp_c**, **maf_gps**, **throttle_pos_pct**, **fuel_system_status**"
+C0167,wiki/02_freeze_frame_validity.md,144,e35f7fbfe3,,**calculated_load_pct** > 70 AND **engine_rpm** < 1500 TRIGGERES **ff_load_high_at_low_rpm**
+C0168,wiki/02_freeze_frame_validity.md,145,3ed2298174,,**coolant_temp_c** < 60°C TRIGGERES **ff_ect_warmup**
+C0169,wiki/02_freeze_frame_validity.md,147,41bbca8d49,,**intake_air_temp_c** − **coolant_temp_c** > 30°C AND **engine_rpm** == 0 TRIGGERES **ff_iat_ect_biased**
+C0170,wiki/02_freeze_frame_validity.md,148,48717e55fb,,**ignition_advance_deg** < -10° TRIGGERES **ff_timing_retard_severe**
+C0171,wiki/02_freeze_frame_validity.md,150,94f6f4be28,,**false-lean rule** RESOLVES **P030x** AND **P0171**
+C0172,wiki/02_freeze_frame_validity.md,156,4fab3fc896,,- **FreezeFrameRecord** — Struct of Mode $02 PID values captured at code trigger. Consumer: `dtclab/schemas/freeze_frame.py`.
 C0173,wiki/03_fuel_trim_grammar.md,13,547db9a700,NON_DOMAIN,"source: ""labs/dtclab/wiki/03_fuel_trim_grammar.md"""
 C0174,wiki/03_fuel_trim_grammar.md,15,8d98e8534d,NON_DOMAIN,"# 03 — Fuel-trim formulas, patterns & self-healing"
 C0175,wiki/03_fuel_trim_grammar.md,17,9fb0154100,,"Anchors: `DTC_VOCABULARY.md §12.1` (STFT/LTFT fields), `§13` (`Mode06MonitorResult`)."
@@ -724,3 +724,13 @@ C0722,wiki/12_ranking_discriminator.md,204,d654716f15,,"| `ROUTING_TAG_TO_FAMILY
 C0723,wiki/12_ranking_discriminator.md,205,40f2d4d545,,| `ROUTING_TAG_TO_FAMILY[IDLE_CONTROL_HISTORY]` | `None` | `labs/dtclab/dtclab/family_map.py:74` | no primary source; set by design (T-AUD-708) |
 C0724,wiki/12_ranking_discriminator.md,206,b83e1f1ba7,,| `ROUTING_TAG_TO_FAMILY[COOLANT_SYSTEM_MALFUNCTION]` | `None` | `labs/dtclab/dtclab/family_map.py:77` | no primary source; set by design (T-AUD-708) |
 C0725,wiki/12_ranking_discriminator.md,207,716f78805b,,| `ROUTING_TAG_TO_FAMILY[CYLINDER_FLUID_MISFIRE]` | `None` | `labs/dtclab/dtclab/family_map.py:78` | no primary source; set by design (T-AUD-708) |
+C0726,wiki/02_freeze_frame_validity.md,129,7227ff1305,,"| `intake_air_temp_c` | mandatory PID `$0F`, °C; negative values legal | `labs/dtclab/dtclab/schemas/freeze_frame.py:53` | no primary source; set by design (T-AUD-759) |"
+C0727,wiki/02_freeze_frame_validity.md,130,a033c89bab,,"| `short_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:67` | no primary source; set by design (T-AUD-759) |"
+C0728,wiki/02_freeze_frame_validity.md,131,c24c3babf2,,"| `long_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:68` | no primary source; set by design (T-AUD-759) |"
+C0729,wiki/02_freeze_frame_validity.md,132,f57f110014,,"| `o2_voltage_b1s1` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:69` | no primary source; set by design (T-AUD-759) |"
+C0730,wiki/02_freeze_frame_validity.md,133,ac9de1e986,,"| `barometric_pressure_kpa` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:70` | no primary source; set by design (T-AUD-759) |"
+C0731,wiki/02_freeze_frame_validity.md,134,4696e6580a,,"| `commanded_egr_pct` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:71` | no primary source; set by design (T-AUD-759) |"
+C0732,wiki/02_freeze_frame_validity.md,135,492b44d1fc,,"| `run_time_since_start_sec` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:72` | no primary source; set by design (T-AUD-759) |"
+C0733,wiki/02_freeze_frame_validity.md,136,59936f44ad,,"| `fuel_level_pct` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:73` | no primary source; set by design (T-AUD-759) |"
+C0734,wiki/02_freeze_frame_validity.md,137,499ab12576,,"| `ff_open_loop_at_fault` | `OL_DRIVE` member of {OL, OL_FAULT, OL_DRIVE} | `labs/dtclab/dtclab/schemas/freeze_frame.py:77` | no primary source; set by design (T-AUD-759) |"
+C0735,wiki/02_freeze_frame_validity.md,138,86d3349dee,,| `ff_iat_ect_biased` | `intake_air_temp_c − coolant_temp_c > 30` (signed) AND `engine_rpm == 0` | `labs/dtclab/dtclab/schemas/freeze_frame.py:86` | no primary source; set by design (T-AUD-759) |
