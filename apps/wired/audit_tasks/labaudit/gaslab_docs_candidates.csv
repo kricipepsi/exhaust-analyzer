@@ -137,7 +137,7 @@ C0135,docs/LLD_GASLab.md,67,1928eb98ac,NON_DOMAIN,## 2. Brettschneider Lambda �
 C0136,docs/LLD_GASLab.md,72,9e8c41a2da,NON_DOMAIN,hc_equiv   = reading.hc * HC_FACTOR            # vocab: GAS_VOCABULARY §6
 C0137,docs/LLD_GASLab.md,73,abe880dbaf,,carbon_sum = reading.co2 + reading.co + hc_equiv
 C0138,docs/LLD_GASLab.md,74,aa34823629,,if carbon_sum == 0:
-C0139,docs/LLD_GASLab.md,75,7b2526a38b,,return 1.0                                 # safe sentinel; classify() flags SAMPLE_INVALID
+C0139,docs/LLD_GASLab.md,75,3ee6f0cf61,,return math.inf if reading.o2 > 0 else 1.0 # GAS_VOCABULARY §6.1: pure air -> inf; all-zero -> 1.0 sentinel
 C0140,docs/LLD_GASLab.md,78,bbfb01a207,,    lambda_4gas = (reading.co2 + reading.co / 2.0 + reading.o2 + water_term) / ((1.0 + h / 4.0 - OCV / 2.0) * carbon_sum)  # Directive 98/69/EC
 C0141,docs/LLD_GASLab.md,80,a1dda59ba8,,volumetric_sum = reading.co + reading.co2 + reading.o2
 C0142,docs/LLD_GASLab.md,81,5e706c5e2f,,if volumetric_sum > 0:
@@ -145,7 +145,7 @@ C0143,docs/LLD_GASLab.md,82,4915d4e771,,vol_frac       = volumetric_sum / 100.0
 C0144,docs/LLD_GASLab.md,83,471688f611,,nox_correction = (reading.nox / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
 C0145,docs/LLD_GASLab.md,85,c6ababb137,,nox_correction = 0.0
 C0146,docs/LLD_GASLab.md,86,675163ab4f,,return lambda_4gas + nox_correction
-C0147,docs/LLD_GASLab.md,90,63b9e34b14,,- `carbon_sum == 0`: returns `1.0` safe sentinel. `process()` calls `classify()` first; `classify()` runs the dilution gate (`CO + CO₂ > 6.0`) itself and flags `SAMPLE_INVALID`; `lambda_chem()` runs after it (T-AUD-16).
+C0147,docs/LLD_GASLab.md,90,857bff37f7,,"- `carbon_sum == 0`: returns `math.inf` when `o2 > 0` (pure air, `GAS_VOCABULARY §6.1`) and `1.0` safe sentinel when `o2 == 0` (all gases ≈ 0, `GAS_VOCABULARY §6.1`). `process()` calls `classify()` first; `classify()` runs the dilution gate (`CO + CO₂ > 6.0`) itself and flags `SAMPLE_INVALID`; `lambda_chem()` runs after it (T-AUD-16)."
 C0148,docs/LLD_GASLab.md,91,9008522cac,,- `volumetric_sum == 0`: NOx correction is skipped (no divide-by-zero); 4-gas lambda returned.
 C0149,docs/LLD_GASLab.md,92,4d4694a926,,- `nox == 0`: correction term evaluates to 0; 4-gas lambda returned.
 C0150,docs/LLD_GASLab.md,93,c5012e496d,,"- The carbon-balance denominator weights HC by `HC_FACTOR` (K1) to preserve **misfire-immunity** (`GAS_WIKI §4.3`): raw fuel + raw air from a dead cylinder stay stoichiometric, so λ ≈ 1.000 even with high HC and high O₂ (survey T-AUD-532 R3: 1.0001; exact when O₂ ≈ 1.4228 × K1 × HC)."
@@ -300,7 +300,7 @@ C0298,docs/DLD_GASLab.md,131,dd7685cc15,,| `high_idle_lambda` | `float \| None` 
 C0299,docs/DLD_GASLab.md,135,eedde3a98c,NON_DOMAIN,## 3. `brettschneider.py`
 C0300,docs/DLD_GASLab.md,140,1c606eff7b,NON_DOMAIN,hc_equiv   = reading.hc × HC_FACTOR          (GAS_VOCABULARY §6)
 C0301,docs/DLD_GASLab.md,141,08d6a24aac,,carbon_sum = co2 + co + hc_equiv
-C0302,docs/DLD_GASLab.md,142,738075fc0e,,if carbon_sum == 0: return 1.0               (safe sentinel; classify() flags SAMPLE_INVALID)
+C0302,docs/DLD_GASLab.md,142,a04250a317,,if carbon_sum == 0: return inf if o2 > 0 else 1.0   (GAS_VOCABULARY §6.1: pure air → ∞; all-zero → 1.0 sentinel)
 C0303,docs/DLD_GASLab.md,143,e469674474,,water = (Hcv/4 × 3.5·co2/(3.5·co2 + co) − Ocv/2) × (co2 + co)   (0 when co2 + co = 0)
 C0304,docs/DLD_GASLab.md,145,7b3662e260,,vol_sum = co + co2 + o2
 C0305,docs/DLD_GASLab.md,146,7bbff61f9e,,nox_corr = (nox / 1e6) × 0.5 / (vol_sum/100)  if vol_sum > 0 else 0.0

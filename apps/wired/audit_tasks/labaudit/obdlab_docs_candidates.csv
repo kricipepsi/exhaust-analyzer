@@ -470,7 +470,7 @@ C0468,docs/DLD_OBDLab.md,222,af58f53743,NON_DOMAIN,"1. _apply_unit_conversions  
 C0469,docs/DLD_OBDLab.md,224,daabe88464,,2. _validate_bounds          12 fields; bank-2 fields only when number_of_banks==2;
 C0470,docs/DLD_OBDLab.md,226,5a7b6aca74,,3. _check_dna_rpm            HIGH: engine_rpm > rated_rpm×1.05 → error;
 C0471,docs/DLD_OBDLab.md,228,9aec3151f4,,4. _enforce_bank2_contract   number_of_banks==1 AND (shrtft2 or longft2) not None → error
-C0472,docs/DLD_OBDLab.md,229,59ffe9ce6d,NON_DOMAIN,5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; default CL when absent
+C0472,docs/DLD_OBDLab.md,229,d46b6f9127,NON_DOMAIN,5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; None when absent (Gate 2: OPEN_LOOP)
 C0473,docs/DLD_OBDLab.md,230,f3a1ff80c3,,"6. _validate_per_cylinder_misfire_counts dict[int≥1, int≥0] or None"
 C0474,docs/DLD_OBDLab.md,231,70155b8a89,,"7. _validate_ltft_cell_vector            dict[int≥0, float∈[-100, 99.22]] or None"
 C0475,docs/DLD_OBDLab.md,236,50d27bb0c7,NON_DOMAIN,## 7. `core/state_bucketing.py`
