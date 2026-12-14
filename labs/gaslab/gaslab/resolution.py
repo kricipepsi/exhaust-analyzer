@@ -331,8 +331,8 @@ def apply_differentiators(
             reading_high.o2 < 1.0  # wiki: GAS_WIKI §8.9 - lean normalises at 2500
             and 0.985 <= lchem_high <= 1.015  # wiki: GAS_WIKI §8.9 - lambda normalises toward 1.0
         )
-        if not lean_normalises_at_high_idle:
-            survivors = [c for c in survivors if c != "LEAN_MIXTURE"]
+        # A persistent lean stays LEAN_MIXTURE (GASWIKI-05 §FAULT_LEAN_MIXTURE has no RPM gate);
+        # only a confirmed CAM_TIMING_RETARDED_MAF removes it, in _resolve_lean_timing_cosurvival().
 
     # Timing family — idle→2500 RPM-differential separation.
     # The discriminator is the idle→2500 *behaviour* (normalise / persist /
