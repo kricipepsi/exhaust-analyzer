@@ -790,6 +790,10 @@ def _sensor_dynamics_state(obs: _Observation) -> SensorDynamicsState | None:
     mode06_margin = obs.obd_pids.get("mode06_o2_response_margin_pct")
     maf_delta_idle = obs.obd_pids.get("maf_actual_calc_delta_pct_idle")
     maf_delta_2500 = obs.obd_pids.get("maf_actual_calc_delta_pct_2500")
+    maf_gps_idle = obs.obd_pids.get("maf_gps_idle")
+    maf_gps_2500 = obs.obd_pids.get("maf_gps_2500")
+    calc_airflow_gps_idle = obs.obd_pids.get("calc_airflow_gps_idle")
+    calc_airflow_gps_2500 = obs.obd_pids.get("calc_airflow_gps_2500")
 
     has_c6_data = any(
         value is not None
@@ -797,16 +801,30 @@ def _sensor_dynamics_state(obs: _Observation) -> SensorDynamicsState | None:
             mode06_margin,
             maf_delta_idle,
             maf_delta_2500,
-            obs.obd_pids.get("maf_gps_idle"),
-            obs.obd_pids.get("maf_gps_2500"),
-            obs.obd_pids.get("calc_airflow_gps_idle"),
-            obs.obd_pids.get("calc_airflow_gps_2500"),
+            maf_gps_idle,
+            maf_gps_2500,
+            calc_airflow_gps_idle,
+            calc_airflow_gps_2500,
         )
     )
     if not has_c6_data:
         return None
     if mode06_margin is not None and mode06_margin <= 10.0:
         return SensorDynamicsState.O2_LAZY_OR_BIASED
+    if (
+        maf_delta_idle is None
+        and maf_gps_idle is not None
+        and calc_airflow_gps_idle is not None
+        and calc_airflow_gps_idle > 0
+    ):
+        maf_delta_idle = (maf_gps_idle - calc_airflow_gps_idle) / calc_airflow_gps_idle * 100.0
+    if (
+        maf_delta_2500 is None
+        and maf_gps_2500 is not None
+        and calc_airflow_gps_2500 is not None
+        and calc_airflow_gps_2500 > 0
+    ):
+        maf_delta_2500 = (maf_gps_2500 - calc_airflow_gps_2500) / calc_airflow_gps_2500 * 100.0
     if (
         maf_delta_idle is not None
         and maf_delta_2500 is not None

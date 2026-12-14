@@ -34,10 +34,12 @@ import pytest
 
 from registry.integration_shim import (
     RegistryV2Router,
+    SensorDynamicsState,
     _DEFAULT_RULES_DIR,
     _EXPECTED_RULE_FILES,
     _build_observation,
     _resolve_pid_from_payload,
+    _sensor_dynamics_state,
 )
 from registry.schema_v2 import ChemistryState
 
@@ -1255,3 +1257,62 @@ def test_t_aud_370_unclassified_is_no_evidence() -> None:
         {"gas_lab_output": {"chemical_state": "UNCLASSIFIED", "sample_validity": "VALID"}}
     )
     assert obs.chemistry_state is None
+
+
+def test_sensor_dynamics_derives_maf_underread_from_raw_airflow() -> None:
+    """T-AUD-802 R3(a): raw idle/2500 airflow with no percentages derives MAF_UNDERREAD."""
+    obs = _build_observation(
+        {
+            "obd_live_data": {
+                "maf_gps_idle": 2.0,
+                "calc_airflow_gps_idle": 4.0,
+                "maf_gps_2500": 6.0,
+                "calc_airflow_gps_2500": 12.0,
+            }
+        }
+    )
+    assert _sensor_dynamics_state(obs) is SensorDynamicsState.MAF_UNDERREAD
+
+
+def test_sensor_dynamics_equal_raw_and_calc_airflow_abstains() -> None:
+    """T-AUD-802 R3(b): equal raw and calculated airflow derives 0 % and abstains."""
+    obs = _build_observation(
+        {
+            "obd_live_data": {
+                "maf_gps_idle": 4.0,
+                "calc_airflow_gps_idle": 4.0,
+                "maf_gps_2500": 12.0,
+                "calc_airflow_gps_2500": 12.0,
+            }
+        }
+    )
+    assert _sensor_dynamics_state(obs) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+
+
+def test_sensor_dynamics_zero_calc_airflow_does_not_divide_or_underread() -> None:
+    """T-AUD-802 R3(c): zero calculated idle airflow skips derivation without ZeroDivisionError."""
+    obs = _build_observation(
+        {
+            "obd_live_data": {
+                "maf_gps_idle": 2.0,
+                "calc_airflow_gps_idle": 0.0,
+                "maf_gps_2500": 6.0,
+                "calc_airflow_gps_2500": 12.0,
+            }
+        }
+    )
+    assert _sensor_dynamics_state(obs) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+
+
+def test_sensor_dynamics_given_delta_pct_wins_over_raw_airflow() -> None:
+    """T-AUD-802 R3(d): an explicit 0.0 % delta wins over raw values that would derive -50 %."""
+    raw = {
+        "maf_gps_idle": 2.0,
+        "calc_airflow_gps_idle": 4.0,
+        "maf_gps_2500": 6.0,
+        "calc_airflow_gps_2500": 12.0,
+    }
+    obs_idle_given = _build_observation({"obd_live_data": {**raw, "maf_actual_calc_delta_pct_idle": 0.0}})
+    obs_2500_given = _build_observation({"obd_live_data": {**raw, "maf_actual_calc_delta_pct_2500": 0.0}})
+    assert _sensor_dynamics_state(obs_idle_given) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+    assert _sensor_dynamics_state(obs_2500_given) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
