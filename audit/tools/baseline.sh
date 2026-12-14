@@ -10,6 +10,6 @@ for d in $PKGS; do
   printf '%-16s %s\n' "$d" "$r"
 done
 echo "## erosion"
-python audit/tools/erosion.py $PKGS apps/ui
+python audit/tools/erosion.py $PKGS
 echo "## isolation"
 python audit/tools/isolation.py
