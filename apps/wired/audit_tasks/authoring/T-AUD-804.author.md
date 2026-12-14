@@ -47,4 +47,8 @@ T-AUD-804: collision rule split by λ/CO (rich) and CO+CO2 (leak); D2 NOREPRO; 1
 skipped, plan-gated: Plan REQUIRED (the plan gate and a second model review the plan).
 
 ### Correction history ###
-(none)
+- Plan approved 2026-12-14 with corrections C1-C4 (Codex plan review `recheck/codex/T-AUD-804_plan_review.md`, PROCEED AFTER
+  CORRECTIONS): C1 three mutant cases (e) co+co2 == 15.0, (f) co == 1.0, (g) both arms true -> leak; NEW count 7, gaslab
+  after 345; C2 red run per case; C3 verify in the worktree, Cowork commits; C4 plan choices kept. Text in `.agy/done/T-AUD-804.go.txt`.
+- Second review: the Opus 5.5 lane review stopped on quota (RESOURCE_EXHAUSTED, third-party, reset in 160 h); ruling: a tier-3
+  review takes the Codex route while the Opus lane is out (lost: wait about 7 days). `recheck/codex/T-AUD-804_review.md`.
