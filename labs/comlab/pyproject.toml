@@ -38,7 +38,7 @@ minversion = "8.0"
 # v2 depth: labs/comlab → repo root is ../../.. (was ".." at v1 COMLab/).
 # registry/ stays at repo root until Stage 4 (D-V2-6).
 pythonpath = ["../../.."]
-testpaths = ["tests"]
+testpaths = ["tests", "registry/tests"]
 python_files = ["test_*.py"]
 markers = [
     "e2e: end-to-end harness — slower, requires more components wired",

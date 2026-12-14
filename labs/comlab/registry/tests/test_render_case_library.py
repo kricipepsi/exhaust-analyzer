@@ -14,33 +14,33 @@ def test_render_case_library_determinism(tmp_path):
     registry_dir = test_dir.parent
     csv_path = registry_dir / "corpus_curated.csv"
     meta_path = registry_dir / "corpus_meta.json"
-    html_path = registry_dir / "docs" / "case_library.html"
+    html_path = tmp_path / "case_library.html"
 
     # Verify files exist before testing
     assert csv_path.is_file(), f"Missing {csv_path}"
     assert meta_path.is_file(), f"Missing {meta_path}"
 
     # First run
-    main()
+    main(output_path=html_path)
     assert html_path.is_file(), "case_library.html was not generated"
     first_content = html_path.read_text(encoding="utf-8")
 
     # Second run
-    main()
+    main(output_path=html_path)
     second_content = html_path.read_text(encoding="utf-8")
 
     assert first_content == second_content, "Rendering is not deterministic (content differs on re-run)"
 
 
-def test_every_csv_row_rendered_once():
+def test_every_csv_row_rendered_once(tmp_path):
     """Every row in corpus_curated.csv appears exactly once."""
     test_dir = Path(__file__).resolve().parent
     registry_dir = test_dir.parent
     csv_path = registry_dir / "corpus_curated.csv"
-    html_path = registry_dir / "docs" / "case_library.html"
+    html_path = tmp_path / "case_library.html"
 
     # Parse HTML content
-    main()
+    main(output_path=html_path)
     content = html_path.read_text(encoding="utf-8")
 
     # Read curated CSV cases
@@ -60,12 +60,12 @@ def test_every_csv_row_rendered_once():
         assert matches == 1, f"Case {case_id} rendered {matches} times, expected exactly once"
 
 
-def test_family_counts_match_meta():
+def test_family_counts_match_meta(tmp_path):
     """Family counts rendered on the page match corpus_meta.json curation counts."""
     test_dir = Path(__file__).resolve().parent
     registry_dir = test_dir.parent
     meta_path = registry_dir / "corpus_meta.json"
-    html_path = registry_dir / "docs" / "case_library.html"
+    html_path = tmp_path / "case_library.html"
 
     # Parse metadata to calculate family counts
     with open(meta_path, "r", encoding="utf-8") as f:
@@ -77,7 +77,7 @@ def test_family_counts_match_meta():
             fam = c.get("expected_top_fault_family") or ""
             expected_family_counts[fam] = expected_family_counts.get(fam, 0) + 1
 
-    main()
+    main(output_path=html_path)
     content = html_path.read_text(encoding="utf-8")
 
     # Verify that the badges show the correct counts per family
@@ -89,19 +89,19 @@ def test_family_counts_match_meta():
         assert re.search(pattern, content), f"Family '{fam}' expected count {expected_count} badge not found in HTML"
 
 
-def test_no_unescaped_user_text():
+def test_no_unescaped_user_text(tmp_path):
     """All text fields from the CSV are properly HTML escaped in the output."""
     test_dir = Path(__file__).resolve().parent
     registry_dir = test_dir.parent
     csv_path = registry_dir / "corpus_curated.csv"
-    html_path = registry_dir / "docs" / "case_library.html"
+    html_path = tmp_path / "case_library.html"
 
     # Make sure we have cases with special characters like <, >, &, ", '
     with open(csv_path, "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         csv_cases = list(reader)
 
-    main()
+    main(output_path=html_path)
     content = html_path.read_text(encoding="utf-8")
 
     # Check each column that contains user-supplied text
