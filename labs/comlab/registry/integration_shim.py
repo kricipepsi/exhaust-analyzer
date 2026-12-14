@@ -511,7 +511,8 @@ def _maf_per_litre(
     """
     if maf_gps is None or displacement_l is None or rpm is None or ect_c is None or displacement_l <= 0.0:
         return None
-    if rpm > 1100.0 or ect_c < 70.0:
+    # T-AUD-826: wiki: OBDLab_KG_Wiki.md §Stabilised Idle (SI) 650-900 RPM, warm; below 650 (engine off) abstain.
+    if rpm < 650.0 or rpm > 1100.0 or ect_c < 70.0:
         return None
     return maf_gps / displacement_l
 
