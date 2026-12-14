@@ -1020,7 +1020,7 @@ def test_cam_timing_retarded_map_partially_normalises(ontology: dict) -> None:
 
 
 def test_lean_mixture_vacuum_leak_normalises(ontology: dict) -> None:
-    """LEAN_MIXTURE matches when the 2500-RPM reading normalises, and is rejected otherwise."""
+    """LEAN_MIXTURE matches when the 2500-RPM reading normalises, and is kept when the lean persists (T-AUD-808)."""
     # idle: lean (O2 > 2.5%, lambda > 1.05)
     reading = _reading(hc=100, co=0.05, co2=12.0, o2=3.0, nox=100) # lambda is around 1.15
     dna = _dna()
@@ -1034,10 +1034,10 @@ def test_lean_mixture_vacuum_leak_normalises(ontology: dict) -> None:
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high)
     assert chem == ChemicalSignature.LEAN_MIXTURE
     
-    # 3. With non-normalising reading_high, it rejects LEAN_MIXTURE
+    # 3. With non-normalising reading_high and no confirmed timing fault, it keeps LEAN_MIXTURE (GASWIKI-05 §FAULT_LEAN_MIXTURE)
     reading_high_mismatch = _reading(hc=100, co=0.05, co2=12.0, o2=3.0, nox=100) # still lean
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high_mismatch)
-    assert chem != ChemicalSignature.LEAN_MIXTURE
+    assert chem == ChemicalSignature.LEAN_MIXTURE
 
 
 def test_catalyst_precondition_lambda_out_of_bounds(ontology: dict) -> None:
