@@ -168,7 +168,7 @@ def _fold_brand(raw: str) -> str:
 
 # T-VINA-11c: below this majority_share a VDS engine-map row is wrong more often than right
 # (held-out Nio file 3, 39,867 petrol VINs: engine code 0.336, displacement +-0.1 L 0.497), so it is not applied.
-_WEAK_SHARE_FLOOR = 0.50
+_WEAK_SHARE_FLOOR = 0.50  # wiki: 11_engine_resolution.md §11.7
 
 
 def _weak_share(row: dict[str, str]) -> bool:
@@ -842,7 +842,7 @@ class RobustVINDecoder:
             if ms_raw:
                 try:
                     ms = float(ms_raw)
-                    if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
+                    if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
                         conf_flags.append("vds_engine_ambiguous")
                 except ValueError:
                     pass
@@ -859,7 +859,7 @@ class RobustVINDecoder:
                 if ms_raw:
                     try:
                         ms = float(ms_raw)
-                        if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
+                        if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
                             conf_flags.append("vds_engine_ambiguous")
                     except ValueError:
                         pass

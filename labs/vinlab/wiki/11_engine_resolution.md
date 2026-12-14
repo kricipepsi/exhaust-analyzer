@@ -177,6 +177,20 @@ scope. Each adjustment is bounded and named (a closed prefix set, a gated
 `count == 0` fallback) so it can never silently expand into a general override of
 authoritative data.
 
+## 11.7 Design parameters (no primary source)
+
+No wiki section states these values. Each is a design setting; a code comment cites this section.
+
+| name | value | file:line | source |
+|---|---|---|---|
+| `_WEAK_SHARE_FLOOR` | 0.50 | `vinlab/decoder.py:171` | no primary source; set by design (T-AUD-751) |
+| `majority_share` ambiguity check (Path A, Path B) | 0.70 | `vinlab/decoder.py:845`, `vinlab/decoder.py:862` | no primary source; set by design (T-AUD-751); measured from the ENG-1 majority-share distribution (median ~0.71) |
+| `STRESS_MIN` | 2800 | `vinlab/overlay/stress_rpm.py:11` | no primary source; set by design (T-AUD-751) |
+| `STRESS_MAX` | 5000 | `vinlab/overlay/stress_rpm.py:12` | no primary source; set by design (T-AUD-751) |
+| `STRESS_DEFAULT` | 3750 | `vinlab/overlay/stress_rpm.py:14` | no primary source; set by design (T-AUD-751) |
+| `rated_rpm` upper bound of the 0.75 x rated band | 5000 | `vinlab/overlay/stress_rpm.py:30` | no primary source; set by design (T-AUD-751) |
+| `rated_rpm` upper bound of the fixed 3750 band | 7500 | `vinlab/overlay/stress_rpm.py:32` | no primary source; set by design (T-AUD-751) |
+
 ## Graph relations (explicit)
 
 **VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **WMI resolution**

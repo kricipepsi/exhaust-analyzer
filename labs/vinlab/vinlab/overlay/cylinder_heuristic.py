@@ -50,11 +50,11 @@ def _displacement_fallback(disp: float) -> CylinderHint:
     if disp <= 0:
         return CylinderHint()
     # TecDoc 1Q2019 majority per band (T-AUD-415).
-    if disp <= 0.8:
+    if disp <= 0.8:  # wiki: 11_engine_resolution.md §11.5
         return CylinderHint(count=3, config="I3", source="disp_fallback")
-    if disp <= 2.5:
+    if disp <= 2.5:  # wiki: 11_engine_resolution.md §11.5
         return CylinderHint(count=4, config="I4", source="disp_fallback")
-    if disp <= 3.5:
+    if disp <= 3.5:  # wiki: 11_engine_resolution.md §11.5
         return CylinderHint(count=6, config="V6", source="disp_fallback")
     # > 3.5 L
     return CylinderHint(count=8, config="V8", source="disp_fallback")
@@ -201,7 +201,7 @@ def _infer_volvo(code: str, disp: float) -> CylinderHint:
     m = re.match(r"^B(\d)", code)
     if m:
         cyl = int(m.group(1))
-        if 3 <= cyl <= 8:
+        if 3 <= cyl <= 8:  # wiki: 12_brand_cylinder_rules.md §12.6
             induction = "TURBOCHARGED" if code.endswith("T") else "NATURALLY_ASPIRATED"
             if cyl == 5:
                 config = "I5"
@@ -251,7 +251,7 @@ def _infer_vw_audi(code: str, disp: float) -> CylinderHint:
     fallback; the alpha-code prefixes add regional variation.
     """
     # VW group 1.2 L: TecDoc 20 x 3 vs 11 x 4 (T-AUD-415).
-    if 1.15 <= disp <= 1.2:
+    if 1.15 <= disp <= 1.2:  # wiki: 12_brand_cylinder_rules.md §12.8
         return CylinderHint(3, "I3", _induction(code, "VW", "I3"), "brand_rule")
     base = _displacement_fallback(disp)
     if base.count == 0:
@@ -299,7 +299,7 @@ def _infer_mitsubishi(code: str, disp: float) -> CylinderHint:
 
 def _infer_mazda(code: str, disp: float) -> CylinderHint:
     """Mazda: K8/KF/KJ/KL (≥ 1.8 L) → V6; B/F/P/K prefix → I4."""
-    if re.match(r"^K[8FJL]", code) and disp >= 1.8:
+    if re.match(r"^K[8FJL]", code) and disp >= 1.8:  # wiki: 12_brand_cylinder_rules.md §12.11
         return CylinderHint(6, "V6", "NATURALLY_ASPIRATED", "brand_rule")
     m = re.match(r"^([BFKP])\d", code)
     if m:
