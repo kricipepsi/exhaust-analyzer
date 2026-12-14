@@ -41,10 +41,10 @@ def test_margin_boundaries(winner, runner, within):
     assert _within_abstain_margin(winner, runner) is within
 
 
-@pytest.mark.parametrize(("code", "match"), [("P0309", True), ("P0300", True), ("P0308", True), ("P0310", False),
-                                             ("P0420", False)])
+@pytest.mark.parametrize(("code", "match"), [("P0309", True), ("P0300", True), ("P0308", True), ("P0310", True),
+                                             ("P0312", True), ("P0313", False), ("P0420", False)])
 def test_p030x_pattern_matches_the_wiki(code, match):
-    """NEW (P0309) and PIN: wiki 07 §RULE_CAT_OVERRIDE: ^P030[0-9]$."""
+    """NEW (P0309) and PIN: wiki 07 §RULE_CAT_OVERRIDE: ^P03(?:0[0-9]|1[0-2])$ (T-AUD-822: cylinders 10-12)."""
     from comlab.core.fault_atlas_router import _P030X_RE
 
     assert bool(_P030X_RE.match(code)) is match
