@@ -19,7 +19,7 @@ def _payload(validity: str) -> dict:
 def test_invalid_sample_values_are_withheld() -> None:
     """NEW: every dispatched gas field is None; the state fields stay."""
     gas = _withhold_invalid_gas(_payload("INVALID"))["gas_lab_output"]
-    assert gas["gas_hc"] is None and gas["gas_o2"] is None and gas["lambda_chem"] is None
+    assert all(gas[k] is None for k in _LEAK if k != "chemical_state")
     assert gas["chemical_state"] == "SAMPLE_INVALID" and gas["sample_validity"] == "INVALID"
 
 
@@ -40,3 +40,5 @@ def test_no_rule_scores_on_raw_invalid_gas() -> None:
     scored = {r["rule_id"]: r["fault_family"] for r in diag["scored_rules"]}
     assert "MF-001" not in scored
     assert all(fam == "invalid_input" or rid in gated for rid, fam in scored.items()), scored
+    # Measured 2026-12-14: the three SAMPLE_INVALID-gated rules (T-AUD-797) still score; not an empty list.
+    assert set(scored) == {"EF-005", "RM-003", "MF-006"}
