@@ -565,6 +565,11 @@ def apply_differentiators(
                         new_survivors.append(c)
                 else:
                     new_survivors.append(c)
+            # Dead at both speeds but no catalyst box matched (dead CO2 < 13.5 is below both boxes)
+            if has_dead_both and not (
+                "CATALYST_NOT_LIGHTING_OFF" in new_survivors or "CATALYST_OVERWHELMED" in new_survivors
+            ):
+                new_survivors.append("CATALYST_OVERWHELMED")
             survivors = new_survivors
 
     return _append_rpm_routes(survivors, reading, ontology, engine_state)
