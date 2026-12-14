@@ -1057,11 +1057,12 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
 
     # 2. Triage
     triage = {}
-    if widgets.get("dna_module"):
-        t1_ui = widgets.get("triage_tier_1")
+    t1_ui = widgets.get("triage_tier_1")
+    t1_internal = TIER1_UI_TO_INTERNAL.get(t1_ui) if isinstance(t1_ui, str) else None
+    # T-AUD-818: a selected symptom keeps its triage without DNA / VIN (CHARTER B1)
+    if widgets.get("dna_module") or t1_internal:
         t2_ui = widgets.get("triage_tier_2")
-        
-        t1_internal = TIER1_UI_TO_INTERNAL.get(t1_ui) if isinstance(t1_ui, str) else None
+
         t2_internal = TIER2_UI_TO_INTERNAL.get(t2_ui) if isinstance(t2_ui, str) else None
         
         if t1_internal:

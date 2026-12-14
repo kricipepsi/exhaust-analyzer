@@ -431,40 +431,39 @@ with st.sidebar:
     triage_occurs_during = "Always"
     triage_engine_state = "Running"
     
-    if dna_module:
-        with st.expander("🩺 Primary Symptom", expanded=True):
-            st.caption("Pick the main complaint, then the sub-filter.")
-            triage_tier_1 = st.selectbox(
-                "Primary symptom (Tier 1)",
-                options=["—"] + list(TIER1_UI_TO_INTERNAL.keys()),
-                index=0,
-                help=FIELD_HELP["triage_tier_1"].get_tooltip()
-            )
-            
-            if triage_tier_1 != "—":
-                pad, body = st.columns([0.06, 0.94])
-                with body:
-                    # Filter Tier 2 options by Tier 1 selection
-                    allowed_t2 = ["—"]
-                    if triage_tier_1 == "🚫 Vehicle Won't Start":
-                        allowed_t2 += ["No crank / silent", "Fast crank / whining", "Normal crank / zero RPM (prolonged crank)"]
-                    elif triage_tier_1 == "🔧 Rough Idle / Shudder":
-                        allowed_t2 += ["Constant shudder / vibration", "Surging / hunting idle", "Stalls on cold start"]
-                    elif triage_tier_1 == "⬇️ Lack of Power / Hesitation":
-                        allowed_t2 += ["Flat / sluggish always", "Hesitation at throttle tip-in", "Sudden jerk / stumble"]
-                    elif triage_tier_1 == "⛽ Poor Economy / Fuel Odour":
-                        allowed_t2 += ["Just poor MPG", "Strong fuel smell", "Knock / pinging under load"]
-                    elif triage_tier_1 == "🛑 Engine Dies / Stalls":
-                        allowed_t2 += ["When coasting to stop", "Intermittent / random cutout", "Backfire / loud pop"]
-                    elif triage_tier_1 == "💨 Visible Exhaust Smoke":
-                        allowed_t2 += ["Black smoke", "Blue / oily smell", "White / sweet smell"]
-                    elif triage_tier_1 == "🛢️ Oil Consumption":
-                        allowed_t2 += ["Blue smoke on cold start that clears", "Blue smoke under acceleration", "Oil loss without visible smoke"]
-                    
-                    triage_tier_2 = st.selectbox("Subfield filter (Tier 2)", options=allowed_t2, index=0, help=FIELD_HELP["triage_tier_2"].get_tooltip())
-            
-            triage_occurs_during = _check_radio(["Always", "Cold only", "Hot only", "Intermittent"], "occurs_during", default_index=0, help_text="Occurs during", help_str=FIELD_HELP["triage_occurs_during"].get_tooltip())
-            triage_engine_state = _check_radio(["Running", "Cranking", "Won't start"], "engine_state", default_index=0, help_text="Engine state", help_str=FIELD_HELP["triage_engine_state"].get_tooltip())
+    with st.expander("🩺 Primary Symptom", expanded=True):
+        st.caption("Pick the main complaint, then the sub-filter.")
+        triage_tier_1 = st.selectbox(
+            "Primary symptom (Tier 1)",
+            options=["—"] + list(TIER1_UI_TO_INTERNAL.keys()),
+            index=0,
+            help=FIELD_HELP["triage_tier_1"].get_tooltip()
+        )
+        
+        if triage_tier_1 != "—":
+            pad, body = st.columns([0.06, 0.94])
+            with body:
+                # Filter Tier 2 options by Tier 1 selection
+                allowed_t2 = ["—"]
+                if triage_tier_1 == "🚫 Vehicle Won't Start":
+                    allowed_t2 += ["No crank / silent", "Fast crank / whining", "Normal crank / zero RPM (prolonged crank)"]
+                elif triage_tier_1 == "🔧 Rough Idle / Shudder":
+                    allowed_t2 += ["Constant shudder / vibration", "Surging / hunting idle", "Stalls on cold start"]
+                elif triage_tier_1 == "⬇️ Lack of Power / Hesitation":
+                    allowed_t2 += ["Flat / sluggish always", "Hesitation at throttle tip-in", "Sudden jerk / stumble"]
+                elif triage_tier_1 == "⛽ Poor Economy / Fuel Odour":
+                    allowed_t2 += ["Just poor MPG", "Strong fuel smell", "Knock / pinging under load"]
+                elif triage_tier_1 == "🛑 Engine Dies / Stalls":
+                    allowed_t2 += ["When coasting to stop", "Intermittent / random cutout", "Backfire / loud pop"]
+                elif triage_tier_1 == "💨 Visible Exhaust Smoke":
+                    allowed_t2 += ["Black smoke", "Blue / oily smell", "White / sweet smell"]
+                elif triage_tier_1 == "🛢️ Oil Consumption":
+                    allowed_t2 += ["Blue smoke on cold start that clears", "Blue smoke under acceleration", "Oil loss without visible smoke"]
+                
+                triage_tier_2 = st.selectbox("Subfield filter (Tier 2)", options=allowed_t2, index=0, help=FIELD_HELP["triage_tier_2"].get_tooltip())
+        
+        triage_occurs_during = _check_radio(["Always", "Cold only", "Hot only", "Intermittent"], "occurs_during", default_index=0, help_text="Occurs during", help_str=FIELD_HELP["triage_occurs_during"].get_tooltip())
+        triage_engine_state = _check_radio(["Running", "Cranking", "Won't start"], "engine_state", default_index=0, help_text="Engine state", help_str=FIELD_HELP["triage_engine_state"].get_tooltip())
 
 
 # CENTRAL LAYOUT — Central expanders
