@@ -24,7 +24,7 @@ C0022,docs/PRD_GASLab.md,76,c90c344b59,,"- **Competitive advantage:** 34-fault o
 C0023,docs/PRD_GASLab.md,80,864fc86cf7,,## Section 7 — Solution
 C0024,docs/PRD_GASLab.md,82,3b52acbe8e,,### Key Features (all P0 unless noted)
 C0025,docs/PRD_GASLab.md,84,0d123e0b7a,,- P0: Brettschneider 5-gas lambda computation with NOx correction.
-C0026,docs/PRD_GASLab.md,85,d9f2d95ffa,,- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 16 → VALID).
+C0026,docs/PRD_GASLab.md,85,931ea95e9c,,"- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 17.5 → VALID; (17.5, 18] → EXTERNAL_O2_SUSPECT)."
 C0027,docs/PRD_GASLab.md,86,8a1e4156c7,,- P0: Dilution screen (CO+CO₂ > 6.0 vol% → sample not diluted).
 C0028,docs/PRD_GASLab.md,87,0bb8b05db9,,- P0: 34-fault ontology loaded from `gas_lab_ontology.yaml` with version control.
 C0029,docs/PRD_GASLab.md,88,33565691ab,,"- P0: Sequential definitive-override rules in `rule_engine._definitive_match` (low-triangle air-ingress fast path, `EXTERNAL_O2_SUSPECT` + `fuel_trim` disambiguation, `sample_validity` `INVALID` gate, coolant-intrusion [priority 87], masking [85], cam-timing [82], RPM-differential routes, collision [80], rich cam-timing fallback [40])."
@@ -72,8 +72,8 @@ C0070,docs/HLD_GASLab.md,68,902af27b2a,,│  • 34 fault entries with 6-gas sig
 C0071,docs/HLD_GASLab.md,69,73b7b25f2b,,"│  • 6 DNA-gated entries (+ 1 requires_dtc key, read by no code)"
 C0072,docs/HLD_GASLab.md,70,eb8e01549f,,"│  • 4 catch-all entries (VVT_FAILURE, EVAP_CANISTER_SATURATED, POA_SIGNATURE,"
 C0073,docs/HLD_GASLab.md,74,a68c5d057d,,[2]  Validity gates (validity_gates.py)
-C0074,docs/HLD_GASLab.md,75,d204245199,,"│  triangle_gate:  CO + CO₂ + O₂ in [14, 16] → VALID"
-C0075,docs/HLD_GASLab.md,76,f0d22b0176,,"│                  (16, 18]               → EXTERNAL_O2_SUSPECT"
+C0074,docs/HLD_GASLab.md,75,e58b2daa96,,"│  triangle_gate:  CO + CO₂ + O₂ in [14, 17.5] → VALID"
+C0075,docs/HLD_GASLab.md,76,35f717c46e,,"│                  (17.5, 18]                  → EXTERNAL_O2_SUSPECT"
 C0076,docs/HLD_GASLab.md,77,6247c870d8,,│                  < 14 or > 18           → INVALID
 C0077,docs/HLD_GASLab.md,78,9fd62945f8,,│  dilution_gate:  CO + CO₂ > 6.0         → not diluted
 C0078,docs/HLD_GASLab.md,81,c13ecad015,,[3]  Definitive overrides (rule_engine._definitive_match) — first to fire wins
@@ -379,12 +379,12 @@ C0377,docs/BDD_GASLab.md,6,a0622b626f,,"**Code baseline:** GASLab v2.1 (34-value
 C0378,docs/BDD_GASLab.md,8,a02d3d8b76,NON_DOMAIN,"These are **executable specifications** for GASLab's observable behaviour at the `gaslab.process.process()` boundary. Each scenario is declarative — it states what the system does for a given exhaust reading and DNA view, never how. Every feature names the test module that exercises it, so the scenarios stay honest against `pytest`. Numeric values are illustrative of the documented bands (see LLD §4, §6); they are not new thresholds."
 C0379,docs/BDD_GASLab.md,13,52fc7e32f0,,- **A high-idle reading** = an optional second reading taken at 2500 RPM (`reading_high`).
 C0380,docs/BDD_GASLab.md,14,4de4ea5fb1,,- **A DNA view** = the 13-field `GasLabDnaView` slice for the vehicle.
-C0381,docs/BDD_GASLab.md,24,e072bee68c,,Given a reading whose CO + CO2 + O2 sums to between 14 and 16
+C0381,docs/BDD_GASLab.md,24,5318ec71a1,,Given a reading whose CO + CO2 + O2 sums to at least 14 and at most 17.5
 C0382,docs/BDD_GASLab.md,25,624c0af34d,,And CO + CO2 is above the 6% dilution floor
 C0383,docs/BDD_GASLab.md,31,f6c7676fac,,Given a reading whose CO + CO2 + O2 is below 14 or above 18
 C0384,docs/BDD_GASLab.md,32,711270c54a,,"And a sum below 14 does not match the EXHAUST_AIR_LEAK bounds for HC, CO and O2, or has CO + CO2 at or below 6"
 C0385,docs/BDD_GASLab.md,33,9012268e7e,,"(a matching low-sum reading with CO + CO2 above 6 returns EXHAUST_AIR_LEAK first, T-AUD-16, T-GASA-1)"
-C0386,docs/BDD_GASLab.md,39,261414a539,,Given a reading whose CO + CO2 + O2 sums to between 16 and 18
+C0386,docs/BDD_GASLab.md,39,92d42c4aa8,,Given a reading whose CO + CO2 + O2 sums to above 17.5 and at most 18
 C0387,docs/BDD_GASLab.md,41,7b2b8cd3b7,,Then sample_validity is EXTERNAL_O2_SUSPECT
 C0388,docs/BDD_GASLab.md,46,cdb2353a8e,,But CO + CO2 is at or below 6%
 C0389,docs/BDD_GASLab.md,60,0e238a2f2c,,Then lambda_chem is approximately 1.000
