@@ -16,12 +16,10 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-824` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | logic fix stage d power loss 824 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-808` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix persistent lean cosurvival 808 |
+| `T-AUD-919` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | gaslab register resync 919 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
-| `T-AUD-826` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix maf per litre rpm floor 826 |
 | `T-AUD-827` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix nofire low certainty 827 |
 | `T-AUD-828` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix suppress gaslab dict or object 828 |
 
@@ -29,23 +27,17 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## What each one does
 
-**`T-AUD-824` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `FaultAtlasRouter.route()` calls Stage D `PowerLossAnalytics.compute(...)` (`self._analytics`), so `kinetic_power_loss_pct` is computed, or `None` when an input is absent, never a fixed `0.0`.
-  `repo\apps\wired\audit_tasks/T-AUD-824_logic_fix_stage_d_power_loss_824(3).md`
-
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
 
-**`T-AUD-808` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Rule 8.9 keeps `LEAN_MIXTURE` when the lean condition persists at high idle.
-  `repo\apps\wired\audit_tasks/T-AUD-808_logic_fix_persistent_lean_cosurvival_808(2).md`
+**`T-AUD-919` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The GASLab claim registers match the code, docs and wiki after tonight's GASLab rows (T-AUD-803, 804, 808, 809, 810), so every GASLab-scoped test of the register sweep passes.
+  `repo\apps\wired\audit_tasks/T-AUD-919_gaslab_register_resync_919(2).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
-
-**`T-AUD-826` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `integration_shim.py::_maf_per_litre` returns `None` below 650 rpm, the lower edge of Stabilised Idle (`labs/obdlab/wiki/OBDLab_KG_Wiki.md`: 650-900 RPM, warm), as it already does above 1100 rpm.
-  `repo\apps\wired\audit_tasks/T-AUD-826_logic_fix_maf_per_litre_rpm_floor_826(1).md`
 
 **`T-AUD-827` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The no-fire branch of `_translate_to_output` reports `LOW_CERTAINTY`, the band for a confidence below `_TIER_DEGRADED_MIN` (0.50, `lab_pipeline_aggregator.py`), not `HIGH_ASSURANCE`.
   `repo\apps\wired\audit_tasks/T-AUD-827_logic_fix_nofire_low_certainty_827(1).md`
@@ -55,6 +47,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-824
-- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-808
-- **1/5** — 4: T-AUD-816, T-AUD-826, T-AUD-827, T-AUD-828
+- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-919
+- **1/5** — 3: T-AUD-816, T-AUD-827, T-AUD-828
