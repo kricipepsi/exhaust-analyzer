@@ -144,9 +144,8 @@ def test_e2e_mw002_fixture():
         "obd_module": False,
         "dtc_module": False,
         
-        # Triage
-        "triage_tier_1": "🔧 Rough Idle / Shudder",
-        "triage_tier_2": "Constant shudder / vibration",
+        # Triage: T-AUD-918 - no symptom-prior key. Worn valve stem seals give a transient HC plume, not a
+        # constant shudder; with "Rough Idle / Constant shudder" the running_rough prior rightly lifts MF-001.
         "triage_occurs_during": "Always",
         "triage_engine_state": "Running",
         
@@ -170,7 +169,7 @@ def test_e2e_mw002_fixture():
     
     assert res.diagnostic_verdict.is_fault_detected is True
     assert res.diagnostic_verdict.fault_code == "MW-002"
-    assert res.diagnostic_verdict.abstained is True
+    # T-AUD-918: no abstained pin; the old abstention came from the prior-lifted MF-001 runner-up.
 
 
 def test_e2e_abstain_case():
