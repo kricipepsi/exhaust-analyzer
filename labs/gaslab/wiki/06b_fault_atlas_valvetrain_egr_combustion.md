@@ -190,7 +190,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 - **FAULT_CAM_TIMING_ADVANCED** — `CAM_TIMING_ADVANCED`, SPECIFIC. Mild-lean idle (λ 1.03–1.08), NOₓ rises at 2500 RPM, rough-idle internal EGR. Consumer: `rule_engine._definitive_match` (priority 82, RULE_WVT).
 - **FAULT_EGR_STUCK_CLOSED** — `EGR_STUCK_CLOSED`, SPECIFIC. NOₓ > 1000 under load. Gated by `egr_equipped`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EGR_STUCK_OPEN** — `EGR_STUCK_OPEN`, SPECIFIC. Rough idle, HC up at idle, normalises with load. Gated by `egr_equipped`. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_VVT_FAILURE** — `VVT_FAILURE`, SPECIFIC. HC up at idle OR NOₓ up under load, P001x DTCs. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_VVT_FAILURE** — `VVT_FAILURE`, CATCH_ALL, DTC-gated (T-AUD-803). HC up at idle OR NOₓ up under load, P001x DTCs. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EVAP_CANISTER_SATURATED** — `EVAP_CANISTER_SATURATED`, SPECIFIC. CO mid-load, idle normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EGR_DILUTION_MISFIRE** — `EGR_DILUTION_MISFIRE`, SPECIFIC. Requires DTC gate. Consumer: `rule_engine._matching_fault_candidates` (requires_dtc).
 - **FAULT_INCOMPLETE_OXIDATION** — `INCOMPLETE_OXIDATION`, SPECIFIC. CO + HC moderate-high, O₂ low, λ may be stoich despite CO. Consumer: `rule_engine._matching_fault_candidates`.

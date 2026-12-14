@@ -109,6 +109,9 @@ DEFERRED_UNREACHABLE: set[str] = {
     # T-AUD-506: requires_dtc: true, and gaslab v1 has no DTC input, so
     # rule_engine._matching_fault_candidates never matches it.
     "EGR_DILUTION_MISFIRE",
+    # T-AUD-803: requires_dtc: true (P001x DTC gate, DTCLab's job), and gaslab v1
+    # has no DTC input, so rule_engine._matching_fault_candidates never matches it.
+    "VVT_FAILURE",
 }
 
 

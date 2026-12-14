@@ -62,8 +62,9 @@ def test_returns_all_matching_candidates(ontology: dict) -> None:
     assert ChemicalSignature.FLAT_CAMSHAFT in signatures
     # T-AUD-558: the rings idle HC box is 100-300 ppm, so a healthy idle (HC 15) no longer matches worn rings.
     assert ChemicalSignature.WORN_PISTON_RINGS not in signatures
-    assert ChemicalSignature.VVT_FAILURE in signatures
-    assert len(candidates) >= 4
+    # T-AUD-803: VVT_FAILURE is DTC-gated (requires_dtc), and gaslab v1 has no DTC input, so it never matches.
+    assert ChemicalSignature.VVT_FAILURE not in signatures
+    assert len(candidates) >= 3  # T-AUD-803: was >= 4 while VVT_FAILURE was the fourth survivor
 
 
 def test_match_type_definitive_for_grammar_override(ontology: dict) -> None:

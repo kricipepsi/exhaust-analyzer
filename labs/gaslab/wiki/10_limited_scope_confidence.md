@@ -82,7 +82,7 @@ Licenses the numeric confidence bounds GASLab uses when it emits a ranked **top-
 |---|---|
 | `DEFINITIVE` | a named override fired (masking / collision / coolant-intrusion) or an RPM-differential route resolved — a corroborated multi-gas pattern. The cam-timing override (→ RULE_WVT) now resolves to SPECIFIC, not DEFINITIVE |
 | `SPECIFIC` | one non-catch-all fault won 5-gas + λ bound matching and survived differentiator resolution |
-| `CATCH_ALL` | the winner is a catch-all (`POA_SIGNATURE`, `VVT_FAILURE`) — ranked last by `_candidate_rank` |
+| `CATCH_ALL` | the winner is a catch-all (`POA_SIGNATURE`) — ranked last by `_candidate_rank` |
 | `FALLBACK` | no signature matched; `NORMAL_OPERATION` emitted by absence |
 
 **Ceiling table.** The `HIGH` column holds the four anchors; `PARTIAL`/`NONE` are *derived* — the `HIGH` value ÷ the §10.3 widening factor (`PARTIAL` ÷ 1.30, `NONE` ÷ 1.50). The only free parameters are the four `HIGH` anchors.

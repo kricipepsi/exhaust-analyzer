@@ -511,6 +511,7 @@ faults:
     citation: "GAS_WIKI §7.27"
     operating_state: "STABILIZED_IDLE"
     signature_type: catch_all         # wiki: GAS_WIKI §7.27 — catch-all for variable valve-timing patterns
+    requires_dtc: true               # T-AUD-803: P001x DTC gate (GASWIKI-06B FAULT_VVT_FAILURE discriminator: solenoid faults post P0011-P0014 — DTCLab's job); gaslab v1 has no DTC input
     signature:
       hc:  { min: 0, max: 20000 }    # wiki: GAS_WIKI §7.27 — up at idle OR normal
       co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.27 — variable by mode
