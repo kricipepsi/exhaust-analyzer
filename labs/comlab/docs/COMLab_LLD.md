@@ -182,7 +182,6 @@ labs/comlab/
     ├── e2e/         §9.3 — test_pipeline_round_trip,
     │                       test_error_codes, test_real_routing, test_chemical_signature_surface,
     │                       test_delta_router_wiring
-    ├── integration/ test_truth_perception
     ├── regression/  test_comlab_regression
     └── generative/  test_combinatorial, test_fuzz
 ```

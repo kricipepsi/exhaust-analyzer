@@ -24,7 +24,7 @@ rules out a drifting supply before attributing bias.
 - Positive: a physically grounded answer that survives a lying sensor; clean
   separation of truth (GASLab) from perception (OBDLab).
 - Positive: the detector is a pure function — deterministic and unit-testable
-  (`tests/unit/test_perception_contradiction.py`, `tests/integration/test_truth_perception.py`).
+  (`tests/unit/test_perception_contradiction.py`).
 - Negative: chemistry trust depends on a clean sample, so GASLab's validity gate
   must pass first (Stage A `ERR-ABORT-001`).
 - Neutral: COMLab cannot prove intent faults (e.g. cam phase) from chemistry

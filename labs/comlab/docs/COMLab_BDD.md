@@ -136,7 +136,7 @@ Scenario: Unread symptom fields route nothing
 ---
 
 ## Feature: Brettschneider chemistry overrules ECU perception
-*Tests: `unit/test_perception_contradiction.py`, `integration/test_truth_perception.py`*
+*Tests: `unit/test_perception_contradiction.py`*
 
 ```gherkin
 Scenario: A biased-lean sensor is surfaced against near-normal chemistry
