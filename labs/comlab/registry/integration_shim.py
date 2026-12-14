@@ -371,6 +371,20 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
 }
 
 
+def _withhold_invalid_gas(payload: dict[str, Any]) -> dict[str, Any]:
+    """T-AUD-672 D7: an INVALID gas sample is a hard abstain gate for its channel (wiki 08 §FUSE σ source).
+
+    Returns *payload* unchanged unless ``gas_lab_output.sample_validity == "INVALID"``; then a copy whose gas fields
+    read by ``_PID_DISPATCH`` are ``None``. ``chemical_state`` and ``sample_validity`` stay, so the
+    SAMPLE_INVALID-gated rules still evaluate (T-AUD-672 D6). Only ``invalid_input`` rules see the raw values.
+    """
+    gas = payload.get("gas_lab_output") or {}
+    if gas.get("sample_validity") != "INVALID":
+        return payload
+    gas_fields = {field for chain in _PID_DISPATCH.values() for source, field in chain if source == "gas"}
+    return {**payload, "gas_lab_output": {k: (None if k in gas_fields else v) for k, v in gas.items()}}
+
+
 def _resolve_pid_from_payload(payload: dict[str, Any], pid_name: str) -> float | None:
     """Look up a v2 rule's PID in the sanitized payload. Returns ``None`` when
     the field is absent — any operator on ``None`` is unsatisfied (hard absence).
@@ -1608,7 +1622,12 @@ class RegistryV2Router:
     def route_case_with_diagnostics(
         self, payload: dict[str, Any]
     ) -> tuple[dict[str, Any], dict[str, Any]]:
-        obs = _build_observation(payload)
+        obs_raw = _build_observation(payload)
+        obs = _build_observation(_withhold_invalid_gas(payload))  # T-AUD-672 D7: invalid gas withheld
+
+        def rule_obs(rule: Rule) -> _Observation:
+            return obs_raw if rule.fault_family is FaultFamily.INVALID_INPUT else obs
+
         non_starter_gate = _non_starter_gate(payload)
         scored: list[tuple[Rule, float]] = []
         pruned_rules: list[dict[str, str]] = []
@@ -1642,7 +1661,7 @@ class RegistryV2Router:
                     }
                 )
                 continue
-            s = _score_rule(rule, obs)
+            s = _score_rule(rule, rule_obs(rule))
             if s is not None:
                 scored.append((rule, s))
             else:
@@ -1650,7 +1669,7 @@ class RegistryV2Router:
                 # _prune_attribution is the complement of _score_rule_raw's firing
                 # test. None from it here means the rule fires on its own rows and a
                 # C2-C9 override branch suppressed it (T-AUD-111).
-                attribution = _prune_attribution(rule, obs) or (_PRUNE_REASON_OVERRIDE, _GATING_KEY_SIGNAL_PACK)
+                attribution = _prune_attribution(rule, rule_obs(rule)) or (_PRUNE_REASON_OVERRIDE, _GATING_KEY_SIGNAL_PACK)
                 prune_reason, failed_gating_key = attribution
                 pruned_rules.append(
                     {
@@ -1660,7 +1679,7 @@ class RegistryV2Router:
                     }
                 )
         # T-AUD-364: rank on the lifted score; report at most each rule's cap.
-        caps = {rule.rule_id: _report_cap(rule, obs) for rule, _ in scored}
+        caps = {rule.rule_id: _report_cap(rule, rule_obs(rule)) for rule, _ in scored}
         winner = _apply_competition(scored, obs)
         ranked = _rank_with_evidence_tiebreak(scored, obs)
         diagnostics = {

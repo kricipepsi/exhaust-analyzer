@@ -65,7 +65,8 @@ def test_real_evidence_on_healthy_gas_still_fires(rule_id, dtcs, pids):
     assert _score_rule(rule, obs) is not None
 
 
-@pytest.mark.parametrize(("case_id", "family"), [("EXP-N012", "catalyst_failure"), ("YAML-PDF_4G_05", "ecu_fault")])
+# T-AUD-798: EXP-N012 left this PIN; its gas is INVALID (CO+CO2+O2 = 10.9 %), so its gas no longer names catalyst_failure.
+@pytest.mark.parametrize(("case_id", "family"), [("YAML-PDF_4G_05", "ecu_fault")])
 def test_thin_evidence_on_other_gas_is_unchanged(case_id, family):
     """PIN: chemistry not NORMAL_OPERATION keeps the permissive predicate: a one-row verdict still names its fault."""
     raw = next(r for cid, r, *_ in load_corpus() if cid == case_id)
