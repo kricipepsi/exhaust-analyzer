@@ -70,3 +70,17 @@ At First action, the files of a parallel row: `apps/wired/audit_tasks/PROGRESS.m
 - I wrote the probes D1–D5 and D7 before the readiness lines in the note. The order deviation is recorded in the note; the facts in the lines were measured before any write.
 - D6/D8: the right ceilings are domain values that the repo does not state. The probes show the ranking, not the correct number.
 - The `## Time` context column is ABSENT: no context meter was available to the session.
+
+## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 2837fc68..HEAD
+52d0cb93 audit(T-AUD-776): COMLab rule files M-V logic area file, 13 defects (13 probes), note and result
+0c8c6092 T-AUD-774: accept (ledger)
+eeeb5bc8 docs(T-AUD-774): result branch and log
+fce98e3b audit(T-AUD-774): COMLab analytics/observability logic area file, 10 defects (9 probes), note and result
+d9109f68 gaslab-docs register resynced after T-AUD-723 (BDD :32-33; dilution gate claims GD0517/518 same_as GD0035); T-AUD-781 scope adds PRD:85/HLD:75; sweep 49 passed
+dee9f4f3 T-AUD-723: accept (ledger); T-AUD-781 registered (BDD_GASLab drift F1-F3)
+```
+The T-AUD-776 commit is `52d0cb93` (plus the commit that adds this section). The other lines are commits by other rows on the same branch.
