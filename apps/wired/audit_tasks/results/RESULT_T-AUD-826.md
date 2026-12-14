@@ -54,5 +54,9 @@ T-AUD-808 commits `4e0ac1b6`, `b7784b2b` sit on the branch between BASE and my c
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline 9c631113..HEAD
-(pasted below after commit 2)
+b5283dae docs(T-AUD-826): progress note and RESULT
+c6e9c0be fix(T-AUD-826): _maf_per_litre abstains below 650 rpm (SI floor)
+b7784b2b test(T-AUD-808): persistent-lean step of test_lean_mixture_vacuum_leak_normalises expects LEAN_MIXTURE (soft SCOPE finding; revert this commit to drop)
+4e0ac1b6 fix(T-AUD-808): Rule 8.9 keeps a persistent LEAN_MIXTURE; only a confirmed CAM_TIMING_RETARDED_MAF removes it via _resolve_lean_timing_cosurvival (T-AUD-673 D6, D16)
+(plus one final commit that pastes this log into this file)
 ```
