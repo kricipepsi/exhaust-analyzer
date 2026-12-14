@@ -71,5 +71,7 @@ the NEW test), on `audit-T-AUD-fixes-20261211`.
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline 26b3102b..HEAD -- labs/gaslab apps/wired/audit_tasks/progress_notes/T-AUD-808.md apps/wired/audit_tasks/results/RESULT_T-AUD-808.md
-(pasted below after commit 2)
+f401d56d docs(T-AUD-808): progress note, soft blocker record and result
+b7784b2b test(T-AUD-808): persistent-lean step of test_lean_mixture_vacuum_leak_normalises expects LEAN_MIXTURE (soft SCOPE finding; revert this commit to drop)
+4e0ac1b6 fix(T-AUD-808): Rule 8.9 keeps a persistent LEAN_MIXTURE; only a confirmed CAM_TIMING_RETARDED_MAF removes it via _resolve_lean_timing_cosurvival (T-AUD-673 D6, D16)
 ```
