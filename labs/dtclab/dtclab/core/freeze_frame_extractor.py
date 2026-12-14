@@ -13,18 +13,18 @@ from dtclab.schemas.vocabulary import FuelSystemStatus
 logger = logging.getLogger(__name__)
 
 _MANDATORY_PIDS: tuple[str, ...] = (
-    "calculated_load_pct",  # wiki: §12.1
-    "engine_rpm",  # wiki: §12.1
-    "coolant_temp_c",  # wiki: §12.1
-    "short_term_ft1",  # wiki: §12.1
-    "long_term_ft1",  # wiki: §12.1
-    "manifold_pressure_kpa",  # wiki: §12.1
-    "vehicle_speed_kmh",  # wiki: §12.1
-    "ignition_advance_deg",  # wiki: §12.1
-    "intake_air_temp_c",  # wiki: §12.1
-    "maf_gps",  # wiki: §12.1
-    "throttle_pos_pct",  # wiki: §12.1
-    "fuel_system_status",  # wiki: §12.1
+    "calculated_load_pct",  # wiki: 02_freeze_frame_validity.md §2.1
+    "engine_rpm",  # wiki: 02_freeze_frame_validity.md §2.1
+    "coolant_temp_c",  # wiki: 02_freeze_frame_validity.md §2.1
+    "short_term_ft1",  # wiki: 02_freeze_frame_validity.md §2.1
+    "long_term_ft1",  # wiki: 02_freeze_frame_validity.md §2.1
+    "manifold_pressure_kpa",  # wiki: 02_freeze_frame_validity.md §2.1
+    "vehicle_speed_kmh",  # wiki: 02_freeze_frame_validity.md §2.1
+    "ignition_advance_deg",  # wiki: 06_ignition_misfire.md §6.2
+    "intake_air_temp_c",  # wiki: 02_freeze_frame_validity.md §2.5
+    "maf_gps",  # wiki: 10_nonstart_diagnostics.md §10.4
+    "throttle_pos_pct",  # wiki: 03_fuel_trim_grammar.md §3.5
+    "fuel_system_status",  # wiki: 02_freeze_frame_validity.md §2.1
 )
 
 
@@ -136,7 +136,7 @@ def _derive_load_high_low_rpm(load_pct: float, rpm: int) -> bool:
 
     wiki: DTC_VOCABULARY.md §12.3; 02_freeze_frame_validity.md §2.2 (70 % CLV threshold)
     """
-    return load_pct > 70 and rpm < 1500  # wiki: §12.3
+    return load_pct > 70 and rpm < 1500  # wiki: 02_freeze_frame_validity.md §2.2
 
 
 def _derive_iat_ect_bias(
@@ -146,7 +146,7 @@ def _derive_iat_ect_bias(
 
     wiki: DTC_VOCABULARY.md §12.3
     """
-    return (iat_c - ect_c) > 30 and rpm == 0  # wiki: §12.3; TW0135 signed (T-AUD-92)
+    return (iat_c - ect_c) > 30 and rpm == 0  # wiki: 02_freeze_frame_validity.md §2.5; TW0135 signed (T-AUD-92)
 
 
 def _derive_fuel_spark_cut_at_crank(
