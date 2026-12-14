@@ -72,4 +72,17 @@ file changed.
 - Context use: ABSENT (not exposed).
 
 ## Branch and log
-(filled after the commit, below)
+`git -C repo branch --show-current` -> `audit-T-AUD-fixes-20261211`
+
+`git -C repo log --oneline ece6a08a..HEAD` (this row's commit is `fce98e3b`; the rest are parallel rows on the shared branch):
+```
+fce98e3b audit(T-AUD-774): COMLab analytics/observability logic area file, 10 defects (9 probes), note and result
+d9109f68 gaslab-docs register resynced after T-AUD-723 (BDD :32-33; dilution gate claims GD0517/518 same_as GD0035); T-AUD-781 scope adds PRD:85/HLD:75; sweep 49 passed
+dee9f4f3 T-AUD-723: accept (ledger); T-AUD-781 registered (BDD_GASLab drift F1-F3)
+2837fc68 docs(T-AUD-723): note and result
+fa56f697 T-AUD-678: accept (ledger)
+3e465b2b audit(T-AUD-678): VIN/DNA/symptom logic area file, 5 defects (4 probes), result (committed by Cowork)
+cd2ec4de test(T-AUD-723): back 8 GASLab BDD orphan scenarios with tests; align diluted-sample scenario to the dilution screen
+```
+`git show --stat fce98e3b`: 12 files changed, 623 insertions, all under the 4 Files-to-touch paths. This branch-and-log
+section was added in a second commit, which touches only this file.
