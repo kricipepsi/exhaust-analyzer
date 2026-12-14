@@ -57,7 +57,7 @@ def test_no_symptom_keeps_shim_verdict(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_prior_lift_to_tie_keeps_verdict(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A prior that lifts the runner-up only to a tie keeps the verdict. Kills: ``>`` made ``>=``."""
+    """PIN: a prior that lifts the runner-up only to a tie keeps the verdict (max() and the stable sort keep ZZ-001 first)."""
     router, symptom, prior_family, winner_family = _router_and_families()
     runner_up = 0.70
     winner = runner_up + router._prior_weight  # the same float sum the prior computes, so an exact tie
