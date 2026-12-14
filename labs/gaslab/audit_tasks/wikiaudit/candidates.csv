@@ -1219,8 +1219,8 @@ C1219,gaslab/data/gas_lab_ontology.yaml,33,9c88543df9,NON_DOMAIN,# Reasoning gra
 C1220,gaslab/data/gas_lab_ontology.yaml,38,07016acb16,NON_DOMAIN,"citation: ""GAS_WIKI §8.5"""
 C1221,gaslab/data/gas_lab_ontology.yaml,40,1d9ee88120,,CO > tier_max and O2 > 2.0 % is physically impossible in a single balanced
 C1222,gaslab/data/gas_lab_ontology.yaml,41,4b36b5551e,,"combustion event.  First, CO + CO2 < 15.0 % with HC Normal (<= 100 ppm)"
-C1223,gaslab/data/gas_lab_ontology.yaml,42,2f9c008e84,,"emits EXHAUST_AIR_LEAK (air dilution, GASWIKI-04 §4.9, GASWIKI-05"
-C1224,gaslab/data/gas_lab_ontology.yaml,43,80e6467ede,NON_DOMAIN,"FAULT_EXHAUST_AIR_LEAK).  Otherwise, lambda_chem < 1.0 and CO > 1.0 %"
+C1223,gaslab/data/gas_lab_ontology.yaml,42,2f9c008e84,NON_DOMAIN,"emits EXHAUST_AIR_LEAK (air dilution, GASWIKI-04 §4.9, GASWIKI-05"
+C1224,gaslab/data/gas_lab_ontology.yaml,43,80e6467ede,,"FAULT_EXHAUST_AIR_LEAK).  Otherwise, lambda_chem < 1.0 and CO > 1.0 %"
 C1225,gaslab/data/gas_lab_ontology.yaml,47,afda53966c,,co_tier_max: 0.3              # vocab: GAS_VOCABULARY §10.2 — Euro 4 with cat; legal idle CO 0.3 % (T-GASA-17 S001)
 C1226,gaslab/data/gas_lab_ontology.yaml,48,f5a2954066,,co_tier_max_no_cat: 1.5       # vocab: GAS_VOCABULARY §10.2 — Euro 1 no-cat (mild_rich.max); used when has_catalyst is false
 C1227,gaslab/data/gas_lab_ontology.yaml,49,4a2759d79c,,o2_threshold: 2.0             # wiki: GAS_WIKI §8.5
@@ -1584,3 +1584,6 @@ C1584,wiki/04_inter_gas_grammar_validity_gates.md,204,f77ae1978b,,| `high_idle_l
 C1585,wiki/04_inter_gas_grammar_validity_gates.md,205,0c26a401be,,| `lambda_val` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:50` | no primary source; set by design (T-AUD-750) |
 C1586,wiki/04_inter_gas_grammar_validity_gates.md,206,5dff1d4efe,,| `high_idle_lambda` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:66` | no primary source; set by design (T-AUD-750) |
 C1587,wiki/04_inter_gas_grammar_validity_gates.md,207,49879eaadf,,| wideband `O2_SENSOR_BIASED_HIGH` O₂ max (vol %) | 3.5 | `labs/gaslab/gaslab/rule_engine.py:208` | no primary source; set by design (T-AUD-750) |
+C1588,gaslab/data/gas_lab_ontology.yaml,51,400e948db7,,rich_lambda_max: 1.0          # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — lambda < 1.0
+C1589,gaslab/data/gas_lab_ontology.yaml,52,8a2d58d730,,rich_co_min: 1.0              # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
+C1590,gaslab/data/gas_lab_ontology.yaml,514,62c7aac558,,requires_dtc: true               # T-AUD-803: P001x DTC gate (GASWIKI-06B FAULT_VVT_FAILURE discriminator: solenoid faults post P0011-P0014 — DTCLab's job); gaslab v1 has no DTC input

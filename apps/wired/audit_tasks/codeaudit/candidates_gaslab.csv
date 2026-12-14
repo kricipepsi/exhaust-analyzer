@@ -186,6 +186,7 @@ K0184,labs/gaslab/gaslab/rule_engine.py,401,8a68fef93b,,"collision.get(""co_tier
 K0185,labs/gaslab/gaslab/rule_engine.py,403,477cce3226,,"else collision.get(""co_tier_max_no_cat"", 1.5)  # vocab: GAS_VOCABULARY §10.2 mild_rich.max — Euro 1 no-cat"
 K0186,labs/gaslab/gaslab/rule_engine.py,405,7627fed5e9,,"and reading.o2 > collision.get(""o2_threshold"", 2.0)  # wiki: GAS_WIKI §8.5"
 K0187,labs/gaslab/gaslab/rule_engine.py,408,7e4940eecf,,"reading.co + reading.co2 < collision.get(""leak_co_co2_max"", 15.0)  # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 %"
+K0188,labs/gaslab/gaslab/rule_engine.py,409,fe4c210975,,"and reading.hc <= collision.get(""hc_max"", 100)  # wiki: GASWIKI-05 FAULT_EXHAUST_AIR_LEAK — HC normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max"
 K0189,labs/gaslab/gaslab/rule_engine.py,421,feb8952d97,,and 400 <= reading.hc <= 1200
 K0190,labs/gaslab/gaslab/rule_engine.py,422,ce21881c0d,,and 3.5 <= reading.co <= 7.0
 K0191,labs/gaslab/gaslab/rule_engine.py,423,3978f93022,,and 0.75 <= lambda_chem(reading) <= 0.88
@@ -216,3 +217,5 @@ K0215,labs/gaslab/gaslab/rule_engine.py,100,d4ca19a09d,,and reading.co + reading
 K0216,labs/gaslab/gaslab/rule_engine.py,208,f1afcc9b45,,"adjusted[""o2""] = {""min"": signature[""o2""][""min""], ""max"": 3.5}  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
 K0217,labs/gaslab/gaslab/rule_engine.py,250,99d5681704,,"sig = {**sig, ""co"": {**sig[""co""], ""min"": 0.0}}  # wiki: GAS_WIKI §7.7 — air dilution lowers CO (T-AUD-575)"
 K0218,labs/gaslab/gaslab/rule_engine.py,300,0086dd5af3,,"""sum_valid_max"", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6"
+K0219,labs/gaslab/gaslab/rule_engine.py,413,074a3426af,,"lambda_chem(reading) < collision.get(""rich_lambda_max"", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0"
+K0220,labs/gaslab/gaslab/rule_engine.py,414,b65585c03e,,"and reading.co > collision.get(""rich_co_min"", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %"

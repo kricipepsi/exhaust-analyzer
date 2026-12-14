@@ -168,8 +168,7 @@ GK0173,labs/gaslab/gaslab/rule_engine.py,383,CO,0.15 – 0.50,% vol,"RULE_WVT, C
 GK0174,labs/gaslab/gaslab/rule_engine.py,401,collision rule CO tier max,0.3,% vol,"RULE_COLLISION, has_catalyst true (Euro 4 + cat), default",W1303,0.3,,MATCH,W1303 states 0.3; the suspect is out of date: T-GASA-18 changed the code from 0.45 to 0.3
 GK0175,labs/gaslab/gaslab/rule_engine.py,403,collision rule CO tier max (no cat),1.5,% vol,"RULE_COLLISION, has_catalyst false (Euro 1 no-cat), default",W1304,1.5,,MATCH,
 GK0176,labs/gaslab/gaslab/rule_engine.py,405,collision rule O2,> 2.0,% vol,"RULE_COLLISION, CO > tier_max (default)",W0304,> 2.0,,MATCH,
-GK0177,labs/gaslab/gaslab/rule_engine.py,408,triangle sum for downstream ingress,16.0,% vol,"RULE_COLLISION: ≤ 16 RICH_MISFIRE, > 16 EXHAUST_AIR_LEAK (default)",W0298,> 16,,MATCH,
-GK0178,labs/gaslab/gaslab/rule_engine.py,412,collision rule HC max for EXHAUST_AIR_LEAK,≤ 100,ppm,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W1080,35 – 100,,MATCH,code numbers are part of the wiki value
+GK0178,labs/gaslab/gaslab/rule_engine.py,409,collision rule HC max for EXHAUST_AIR_LEAK,≤ 100,ppm,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W1080,35 – 100,,MATCH,code numbers are part of the wiki value
 GK0179,labs/gaslab/gaslab/rule_engine.py,421,HC,400 – 1200,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0697,400–1200,,MATCH,
 GK0180,labs/gaslab/gaslab/rule_engine.py,422,CO band,3.5 – 7.0,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0317,3.5–7.0,,MATCH,
 GK0181,labs/gaslab/gaslab/rule_engine.py,423,lambda band,0.75 – 0.88,-,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0319,0.75–0.88,,MATCH,
@@ -199,3 +198,6 @@ GK0205,labs/gaslab/gaslab/rule_engine.py,100,CO + CO2 for EXHAUST_AIR_LEAK (high
 GK0206,labs/gaslab/gaslab/rule_engine.py,208,O2,≤ 3.5,% vol,"O2_SENSOR_BIASED_HIGH, wideband upstream sensor",,,,CODE_ONLY,"T-AUD-549: under the full Brettschneider lambda the wiki §7.15 box (O2 <= 2.0) cannot reach lambda 1.18; O2 3.42 does, so the wideband sub-box widens O2 to 3.5. No wiki claim states it (ruled DESIGN_PARAMETER, T-AUD-658)."
 GK0207,labs/gaslab/gaslab/rule_engine.py,250,CO floor under air dilution,0.0,% vol,"EXHAUST_AIR_LEAK, CO + CO2 below the waiver edge",W1715,< 0.1,,MATCH,"floor 0.0 lets CO fall below the 0.1 % signature floor under air dilution, as W1715 allows"
 GK0208,labs/gaslab/gaslab/rule_engine.py,300,triangle VALID band upper edge,17.5,% vol,running-engine sample (default when ontology lacks the key),W1438,17.5,,MATCH,
+GK0209,labs/gaslab/gaslab/rule_engine.py,408,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< 15.0,% vol,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W0306,< ~15,,MATCH,
+GK0210,labs/gaslab/gaslab/rule_engine.py,413,lambda,< 1.0,-,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0432,< 1.0,,MATCH,
+GK0211,labs/gaslab/gaslab/rule_engine.py,414,CO,> 1.0,% vol,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0430,> 1.0,,MATCH,
