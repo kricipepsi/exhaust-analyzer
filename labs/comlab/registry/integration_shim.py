@@ -269,6 +269,8 @@ class _Observation(BaseModel):
     chemistry_state: ChemistryState | None = None
     dtcs: list[str] = Field(default_factory=list)
     pending_dtcs: list[str] = Field(default_factory=list)
+    permanent_dtcs: list[str] = Field(default_factory=list)
+    active_mil: bool | None = None
     dtc_routing_tags: list[DTCRoutingTag] = Field(default_factory=list)
     obd_pids: dict[str, float | None] = Field(default_factory=dict)
 
@@ -611,6 +613,8 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         (no fault box decided the reading; T-AUD-370).
       - ``dtcs`` is ``[]`` when ``dtc_lab_output.confirmed_dtcs`` is missing.
       - ``pending_dtcs`` is ``[]`` when ``dtc_lab_output.pending_dtcs`` is missing.
+      - ``permanent_dtcs`` is ``[]`` when ``dtc_lab_output.permanent_dtcs`` is missing.
+      - ``active_mil`` is ``None`` when ``dtc_lab_output.active_mil`` is missing.
       - ``obd_pids`` is pre-resolved via ``_resolve_pid_from_payload`` for every
         PID in the dispatch table.
     """
@@ -629,6 +633,9 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     dtc = payload.get("dtc_lab_output") or {}
     dtcs = list(dtc.get("confirmed_dtcs") or [])
     pending_dtcs = list(dtc.get("pending_dtcs") or [])
+    permanent_dtcs = list(dtc.get("permanent_dtcs") or [])
+    active_mil_raw = dtc.get("active_mil")
+    active_mil = None if active_mil_raw is None else bool(active_mil_raw)
     dtc_routing_tags = _coerce_dtc_routing_tags(dtc.get("routing_tags") or [])
 
     obd_pids: dict[str, float | None] = {
@@ -639,6 +646,8 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         chemistry_state=chemistry_state,
         dtcs=dtcs,
         pending_dtcs=pending_dtcs,
+        permanent_dtcs=permanent_dtcs,
+        active_mil=active_mil,
         dtc_routing_tags=dtc_routing_tags,
         obd_pids=obd_pids,
     )
@@ -888,6 +897,10 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
         and miles is None
     ):
         return None
+
+    # T-AUD-792: a confirmed, pending or permanent DTC, or the MIL on, never confirms health (the counters can read 0).
+    if obs.dtcs or obs.pending_dtcs or obs.permanent_dtcs or obs.active_mil is True:
+        return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
     # Readiness supported and complete must be True, DTCs must be 0, margin >= 10.0,
     # warmup >= 5, miles >= 200.0, and trims must be healthy and stable.
