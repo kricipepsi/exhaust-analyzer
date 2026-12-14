@@ -411,7 +411,12 @@ class LabPipelineAggregator:
         gas = request.gas_lab_output
         perception_lambda = select_perception_lambda(
             normalized_obd_lambda=obd_lambda_val,
-            lambda_measured=gas.lambda_measured if gas is not None else None,
+            # T-AUD-671 D6: a present OBD channel with a frozen (None) lambda must not fall back to gas.
+            lambda_measured=(
+                gas.lambda_measured
+                if gas is not None and request.obd_live_data is None
+                else None
+            ),
         )
         # T-COMA-2: a non-starter without gas has no chemistry truth, so both lambda detectors are inert.
         perception_result = PerceptionContradictionResult(
