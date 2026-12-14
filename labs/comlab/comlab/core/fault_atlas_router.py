@@ -34,7 +34,7 @@ __all__ = [
 ]
 
 # P030x pattern for catalyst-damage override (lld: §6.4 step 7)
-_P030X_RE = re.compile(r"^P030[0-9]$")  # lld: §6.4 catalyst-damage DTC pattern; wiki 07 §RULE_CAT_OVERRIDE
+_P030X_RE = re.compile(r"^P03(?:0[0-9]|1[0-2])$")  # lld: §6.4 catalyst-damage DTC pattern; wiki 07 §RULE_CAT_OVERRIDE
 
 # Abstain thresholds and their sources: wiki 09_calibration_confidence.md §CONCEPT_ABSTAIN (F-D1-12, T-COMA-16)
 ABSTAIN_FLOOR: float = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; winner_score below this -> abstain
