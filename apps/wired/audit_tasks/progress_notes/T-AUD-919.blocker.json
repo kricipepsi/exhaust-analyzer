@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-919",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-919_gaslab_register_resync_919(2).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R2 drops GK0177 (triangle_sum_threshold line gone), but GK0177 is the anchor of the T-AUD-594 ruling in wikiaudit/RULINGS.csv; facts.py FAILs on an unknown anchor, so the facts gate needs a RULINGS.csv edit that the write scope names only as 'facts files'.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-919_gaslab_register_resync_919(2).md:90",
+      "task_says": "- `repo/labs/gaslab/audit_tasks/wikiaudit` (MODIFY: candidates.csv, claims.csv, facts files only)",
+      "tree_says": "Phase 5 (T-AUD-315): a Cowork ruling in ../RULINGS.csv sets the status last. A ruling names one member claim (`anchor`), because fact ids renumber when the registers change; two rulings on one fact, an unknown anchor, a status",
+      "settling_command": "grep -n '^GK0177,' labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv; git show 7ed91615:labs/gaslab/audit_tasks/wikiaudit/FACT_MEMBERS.csv | grep ',F0762,'",
+      "settling_output": "1014:GK0177,DESIGN_PARAMETER,,,T-AUD-594,DESIGN_PARAMETER (T-AUD-594): the 16.0 % vol triangle sum ... | F0762 members: GK0177 W0298 W0362 W0433 W0936 W1444",
+      "severity": "soft",
+      "chosen_interpretation": "Read RULINGS.csv as a facts file (facts.py input). Moved the one ruling's anchor GK0177 -> W0298, a remaining member of the same fact F0762; status and note unchanged. Fact status counts are equal before and after the rebuild (CONFIRMED 492, DESIGN_PARAMETER 826, PARTLY 826). Cowork can revert the one line with git if it rules otherwise.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Not stopped: three resync applies and the R2/R3 commit made; all Verification gates pass"],
+  "not_done": ["Cowork ruling on whether RULINGS.csv is inside 'facts files'"],
+  "cheats_declined": ["Did not keep GK0177 on a line that no longer holds 16.0 to avoid the ruling edit", "Did not edit code, wiki or doc text"],
+  "dispatch_rounds_spent": 1
+}
