@@ -205,7 +205,7 @@ def _calibrate_o2_bias_high_bounds(
         adjusted = dict(signature)
         adjusted["lambda"] = {"min": 1.12, "max": 1.18}  # wiki: GASWIKI-05 §7.15
         # T-AUD-549: under the full Brettschneider λ the §7.15 box (O2 ≤ 2.0) cannot reach λ 1.12; O2 3.42 reaches 1.18
-        adjusted["o2"] = {"min": signature["o2"]["min"], "max": 3.5}
+        adjusted["o2"] = {"min": signature["o2"]["min"], "max": 3.5}  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
         return adjusted
     return signature
 

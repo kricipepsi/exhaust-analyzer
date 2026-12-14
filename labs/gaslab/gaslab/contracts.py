@@ -20,9 +20,9 @@ from pydantic import BaseModel, Field
 # ---------------------------------------------------------------------------
 
 Hcv: float = 1.7261  # Directive 98/69/EC — fuel H/C atomic ratio; two analyser-recorded corpus λ values match it to four places
-OCV: float = 0.0175  # Directive 98/69/EC — fuel O/C atomic ratio (Brettschneider water/oxygen term)
+OCV: float = 0.0175  # wiki: 02_combustion_foundations.md §2.3 — Directive 98/69/EC — fuel O/C atomic ratio (Brettschneider water/oxygen term)
 AFR_STOICH: float = 14.71  # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR (kg air / kg fuel)
-HC_FACTOR: float = 0.0006  # OIML R 99 K1 — ppm n-hexane → vol% carbon in the Brettschneider denominator (T-AUD-549)
+HC_FACTOR: float = 0.0006  # wiki: 02_combustion_foundations.md §2.3 — OIML R 99 K1 — ppm n-hexane → vol% carbon in the Brettschneider denominator (T-AUD-549)
 
 
 # ---------------------------------------------------------------------------
@@ -183,23 +183,23 @@ class GasLabPayload(BaseModel):
     sample_validity: SampleValidity
     lambda_measured: float | None = Field(
         default=None, ge=0.5, le=2.0
-    )  # vocab: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ;
+    )  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15 — vocab: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ;
        # consumer: COMLab perception-contradiction detector (T-FX-7 no-OBD path)
     high_idle_hc: int | None = Field(
         default=None, ge=0, le=20_000
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
     high_idle_co: float | None = Field(
         default=None, ge=0.0, le=15.0
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
     high_idle_co2: float | None = Field(
         default=None, ge=0.0, le=22.0
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
     high_idle_o2: float | None = Field(
         default=None, ge=0.0, le=22.0
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
     high_idle_nox: int | None = Field(
         default=None, ge=0, le=5_000
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
     high_idle_lambda: float | None = Field(
         default=None, ge=0.5, le=2.5
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver

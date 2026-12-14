@@ -47,7 +47,7 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
     # sample_validity.  Extreme lambda values (non-starters, ambient-air samples)
     # are a chemical reality but must stay within the payload contract.
     # consumer: COMLab perception-contradiction detector (gated by sample_validity)
-    lambda_val = min(max(lambda_val, 0.5), 2.5)
+    lambda_val = min(max(lambda_val, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
 
     high_idle_hc = None
     high_idle_co = None
@@ -63,7 +63,7 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
         high_idle_o2 = context.reading_high.o2
         high_idle_nox = context.reading_high.nox
         high_idle_lambda = lambda_chem(context.reading_high)
-        high_idle_lambda = min(max(high_idle_lambda, 0.5), 2.5)
+        high_idle_lambda = min(max(high_idle_lambda, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
 
     return GasLabPayload(
         chemical_state=chem_state,

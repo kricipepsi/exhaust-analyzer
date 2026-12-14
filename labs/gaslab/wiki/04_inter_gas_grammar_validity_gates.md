@@ -194,6 +194,18 @@ At the `CRANKING` bucket only (GAS_VOCABULARY §7), GASLab skips §4.1 and §4.2
 
 COMLab's `non_starter` rules NS-001..NS-003 gate on these three states. The four running-engine buckets keep §4.1 and §4.2 unchanged.
 
+### 4.15 Design parameters (no primary source)
+
+Values in GASLab code that no wiki section and no source states. Each is set by design.
+
+| name | value | file:line | source |
+|---|---|---|---|
+| `lambda_measured` bounds (λ) | 0.5 – 2.0 | `labs/gaslab/gaslab/contracts.py:185` | no primary source; set by design (T-AUD-750) |
+| `high_idle_lambda` bounds (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/contracts.py:204` | no primary source; set by design (T-AUD-750) |
+| `lambda_val` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:50` | no primary source; set by design (T-AUD-750) |
+| `high_idle_lambda` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:66` | no primary source; set by design (T-AUD-750) |
+| wideband `O2_SENSOR_BIASED_HIGH` O₂ max (vol %) | 3.5 | `labs/gaslab/gaslab/rule_engine.py:208` | no primary source; set by design (T-AUD-750) |
+
 ## Graph relations (explicit)
 
 **GATE_TRIANGLE** VALIDATES **sample_validity** — halts on `INVALID`, warns on `EXTERNAL_O2_SUSPECT`
