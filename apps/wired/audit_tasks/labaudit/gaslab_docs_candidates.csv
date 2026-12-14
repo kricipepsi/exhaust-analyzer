@@ -382,8 +382,8 @@ C0380,docs/BDD_GASLab.md,14,4de4ea5fb1,,- **A DNA view** = the 13-field `GasLabD
 C0381,docs/BDD_GASLab.md,24,e072bee68c,,Given a reading whose CO + CO2 + O2 sums to between 14 and 16
 C0382,docs/BDD_GASLab.md,25,624c0af34d,,And CO + CO2 is above the 6% dilution floor
 C0383,docs/BDD_GASLab.md,31,f6c7676fac,,Given a reading whose CO + CO2 + O2 is below 14 or above 18
-C0384,docs/BDD_GASLab.md,32,0c7f8d9a5d,,"And a sum below 14 does not match the EXHAUST_AIR_LEAK bounds for HC, CO and O2"
-C0385,docs/BDD_GASLab.md,33,5b537b3ec6,NON_DOMAIN,"(a matching low-sum reading returns EXHAUST_AIR_LEAK first, T-AUD-16)"
+C0384,docs/BDD_GASLab.md,32,711270c54a,,"And a sum below 14 does not match the EXHAUST_AIR_LEAK bounds for HC, CO and O2, or has CO + CO2 at or below 6"
+C0385,docs/BDD_GASLab.md,33,9012268e7e,,"(a matching low-sum reading with CO + CO2 above 6 returns EXHAUST_AIR_LEAK first, T-AUD-16, T-GASA-1)"
 C0386,docs/BDD_GASLab.md,39,261414a539,,Given a reading whose CO + CO2 + O2 sums to between 16 and 18
 C0387,docs/BDD_GASLab.md,41,7b2b8cd3b7,,Then sample_validity is EXTERNAL_O2_SUSPECT
 C0388,docs/BDD_GASLab.md,46,cdb2353a8e,,But CO + CO2 is at or below 6%

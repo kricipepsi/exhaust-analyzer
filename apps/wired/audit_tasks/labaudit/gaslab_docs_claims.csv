@@ -515,3 +515,5 @@ GD0513,C0506,docs/DLD_GASLab.md,144,lambda4 numerator CO weighting,CO/2,-,GASLab
 GD0514,C0507,docs/DLD_GASLab.md,150,Hcv (H/C ratio),1.7261,-,Directive 98/69/EC fuel,PHYSICAL_CONSTANT,W1263,
 GD0515,C0508,docs/HLD_GASLab.md,208,,,,,NON_DOMAIN,,
 GD0516,C0509,docs/HLD_GASLab.md,209,,,,,NON_DOMAIN,,
+GD0517,C0384,docs/BDD_GASLab.md,32,dilution gate CO+CO2,> 6,% vol,undiluted sample,DIAGNOSTIC_THRESHOLD,GD0035,
+GD0518,C0385,docs/BDD_GASLab.md,33,dilution gate CO+CO2,> 6,% vol,undiluted sample,DIAGNOSTIC_THRESHOLD,GD0035,
