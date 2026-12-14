@@ -70,3 +70,6 @@ $ git -C repo log --oneline ef616265..HEAD   (before commit 2; commit 2 is the c
 06075cf0 docs(T-AUD-714): COMLab sample_validity gate and enum lists follow the code (F-D2-13, F-D2-15)
 ```
 4ecc8c68 is the parallel row T-AUD-759's commit, not this row's. Time: 3.8 min total (budget 30, stop rule 60); see the note's ## Time.
+
+## Addendum (after commit 2)
+The final `git status --porcelain` also shows uncommitted edits by a parallel row (not this row's): `labs/comlab/comlab/core/fault_atlas_router.py`, `labs/comlab/comlab/schemas/ingestion.py`, `labs/comlab/comlab/schemas/response.py`, `labs/comlab/wiki/02_lab_input_contract.md`, plus `T-AUD-749.*` and `T-AUD-759.md` notes. I left them alone. `response.py` holds `ConfidenceLit`. If that row changes its values, the `SEMANTIC_CONTRACT.md` block written here needs a re-run of probe F-D2-15. Commits of this row: `06075cf0`, `158a2548`, and this addendum commit.
