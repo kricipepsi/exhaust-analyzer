@@ -31,7 +31,7 @@
 - **Runs real compute: NO.**
 - **Expected wall-clock: 35 min.** Stop rule: at 60 min, commit what passes, write `## Time` and a partial
   RESULT, then stop.
-- **Plan: REQUIRED.** Write the plan in the note and stop for approval before the first edit.
+- **Plan: APPROVED.** (Cowork 2026-12-15; Codex plan review `recheck/codex/T-AUD-810_plan_review.md` said REDESIGN, overruled.) Implement the plan in the note as written. Rulings on the review: (1) R1 reads with R2/R3(c): the unconditional removal covers only `CATALYST_NOT_LIGHTING_OFF`; `CATALYST_OVERWHELMED` leaves only on the R2 test's negative case, which R3(c) pins. (2) The ontology `CATALYST_OVERWHELMED` signature cites GAS_WIKI §7.10 on each band, so it is the wiki's band set, not a new number. (3) Bounds stay inclusive, as `_value_within_bounds` already classifies the idle reading; one convention at both speeds. Lost alternative: keep OVERWHELMED on its idle match alone (drops the 2500 RPM evidence the dual-idle rule exists for).
 - **Overnight:** yes.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
 
