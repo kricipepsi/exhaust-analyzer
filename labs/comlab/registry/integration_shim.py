@@ -1466,9 +1466,13 @@ def _non_starter_gate(payload: dict[str, Any]) -> bool:
 
     ``route_symptom`` sets ``suppress_gaslab`` exactly when ``engine_state ==
     "will_not_start"``. Read with ``getattr`` so the shim keeps its COMLab
-    import firewall; an absent directive is no gate.
+    import firewall; an absent directive is no gate. T-AUD-828: a dict
+    directive is read with ``.get``, as ``_perception_guarded`` does.
     """
-    return bool(getattr(payload.get("routing_directive"), "suppress_gaslab", False))
+    directive = payload.get("routing_directive")
+    if isinstance(directive, dict):
+        return bool(directive.get("suppress_gaslab", False))
+    return bool(getattr(directive, "suppress_gaslab", False))
 
 
 def _translate_to_output(
