@@ -103,8 +103,8 @@ K0101,labs/obdlab/obdlab/schemas/payload.py,109,97d7dc2369,,"throttle_pos_pct: f
 K0102,labs/obdlab/obdlab/schemas/payload.py,112,9b869cdf99,,"control_module_voltage_v: float = Field(default=14.0, ge=0, le=18)"
 K0103,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,66ad7ff9f8,,"""ff_ect_warmup"": record.coolant_temp_c < 60,  # wiki: 02_freeze_frame_validity.md §2.3"
 K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,4c33fc427d,,"< -10,  # wiki: 06_ignition_misfire.md (ignition_advance_deg table)"
-K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,eeea7f8386,,return load_pct > 70 and rpm < 1500  # wiki: §12.3
-K0106,labs/dtclab/dtclab/core/freeze_frame_extractor.py,149,2e68ff0b38,,return (iat_c - ect_c) > 30 and rpm == 0  # wiki: §12.3; TW0135 signed (T-AUD-92)
+K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,53d8468325,,return load_pct > 70 and rpm < 1500  # wiki: 02_freeze_frame_validity.md §2.2
+K0106,labs/dtclab/dtclab/core/freeze_frame_extractor.py,149,0c81839c9b,,return (iat_c - ect_c) > 30 and rpm == 0  # wiki: 02_freeze_frame_validity.md §2.5; TW0135 signed (T-AUD-92)
 K0107,labs/dtclab/dtclab/core/freeze_frame_extractor.py,165,0a21da2525,NON_DOMAIN,and speed_kmh == 0
 K0108,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,981bebe0dd,,"and rpm <= 300  # wiki: DTC_VOCABULARY.md §12.3; Denso normal cranking 200-250 rpm, manuals 200-300 (T-AUD-601)"
 K0109,labs/dtclab/dtclab/core/historical_context_classifier.py,27,a9f38026b1,,if coolant_temp_c < 60:  # wiki: DTC_VOCABULARY.md §9

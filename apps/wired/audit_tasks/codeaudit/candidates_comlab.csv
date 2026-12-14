@@ -271,7 +271,7 @@ K0375,labs/comlab/registry/tools/build_corpus.py,499,f4f362ed12,NON_DOMAIN,"kept
 K0376,labs/comlab/registry/tools/build_corpus.py,500,8082cd6bf6,NON_DOMAIN,"dropped = sum(1 for m in metas if m.disposition == ""drop"")"
 K0377,labs/comlab/registry/tools/build_corpus.py,501,6d9e43e63d,NON_DOMAIN,"relabeled = sum(1 for m in metas if m.disposition == ""relabel"")"
 K0378,labs/comlab/registry/tools/build_corpus.py,523,3348be3670,NON_DOMAIN,f.write(corpus_meta.model_dump_json(indent=2))
-K0379,labs/comlab/registry/tools/render_case_library.py,47,2966bb051d,NON_DOMAIN,"meta_family_counts[fam] = meta_family_counts.get(fam, 0) + 1"
+K0379,labs/comlab/registry/tools/render_case_library.py,48,2966bb051d,NON_DOMAIN,"meta_family_counts[fam] = meta_family_counts.get(fam, 0) + 1"
 K0380,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,1,d8fcac943e,NON_DOMAIN,# Era sensitivity masks — emitted by Script 1 and injected into upstream labs.
 K0381,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,2,95e0bea716,NON_DOMAIN,"# Per OrchestratorLabBP.md §""Era-to-EURO Mapping Matrix"" (line 506)."
 K0382,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,10,e2324f3ca3,,"version: ""0.1.0"""

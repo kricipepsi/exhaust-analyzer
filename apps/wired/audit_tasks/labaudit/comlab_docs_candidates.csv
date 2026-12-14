@@ -981,24 +981,21 @@ C1026,docs/COMLab_BDD.md,131,154d11e022,,Given a symptom DNA carrying only tier_
 C1027,docs/COMLab_BDD.md,143,c7c33bbf87,,Given lambda_chem near 1.00
 C1028,docs/COMLab_BDD.md,146,6cdaa443da,,Then o2_sensor_bias_verdict is O2_SENSOR_BIASED_LOW
 C1029,docs/COMLab_BDD.md,152,465e90717c,,Then o2_sensor_bias_verdict is None
-C1030,docs/COMLab_BDD.md,169,99855d5a5b,,"*Tests: `unit/test_fault_atlas_router.py`, `unit/test_fault_atlas_router_registry_select.py`, `e2e/test_real_routing.py`*"
-C1031,docs/COMLab_BDD.md,184,8b94146b34,,Given a session where every candidate scores below 0.70
-C1032,docs/COMLab_BDD.md,197,ea985cfe8b,,"*Tests: `unit/test_fault_atlas_router.py`, `e2e/test_error_codes.py`*"
-C1033,docs/COMLab_BDD.md,202,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
-C1034,docs/COMLab_BDD.md,208,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
-C1035,docs/COMLab_BDD.md,216,0a99315196,,"*Tests: none; `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py` and `e2e/test_kg_registry_consistency.py` were deleted with the v1 KG. The v2 shim fills `fault_enrichment`.*"
-C1036,docs/COMLab_BDD.md,223,c4a3338597,,"mechanical_failure_mode, and 1..8 ui_remediation_steps for that fault"
-C1037,docs/COMLab_BDD.md,226,3ad9acb6d4,,Given the loaded fault registry and the 13 per-family KG files
-C1038,docs/COMLab_BDD.md,248,2092dd0b1f,,And the total is capped at 5
-C1039,docs/COMLab_BDD.md,259,9bd9939cfd,,"*Tests: `unit/test_delta_engine.py`, `e2e/test_delta_router_wiring.py`*"
-C1040,docs/COMLab_BDD.md,266,4db228fc6b,,And Phase 5 ranks the delta-matched fault family above static signatures
-C1041,docs/COMLab_BDD.md,316,921e56c5e0,,And throttle_pos_pct railed to 100
-C1042,docs/COMLab_BDD.md,317,1d4cf4f1b9,,And trims railed beyond 25 percent with bank symmetry broken beyond 5 percent
-C1043,docs/COMLab_BDD.md,319,90ea478c6a,,Then is_ecu_hardware_fault is true with confidence 0.80
-C1044,docs/COMLab_BDD.md,330,1095837382,,"*Tests: `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*"
-C1045,docs/COMLab_BDD.md,356,fbd829d56d,NON_DOMAIN,"- `COMLab_HLD.md` §4 (pipeline stages), `COMLab_LLD.md` §6–§7 (module contracts)."
-C1046,docs/COMLab_BDD.md,357,409fc20cf5,NON_DOMAIN,"- `docs/adr/` — the decisions these behaviours implement (esp. ADR-0007, ADR-0009,"
-C1047,docs/COMLab_BDD.md,358,b3fcaea0ab,NON_DOMAIN,"ADR-0010, ADR-0011)."
+C1030,docs/COMLab_BDD.md,169,75c1dd6487,,"*Tests: `unit/test_fault_atlas_router.py`, `unit/test_t_aud_718_bdd_orphans.py`, `e2e/test_real_routing.py`*"
+C1032,docs/COMLab_BDD.md,181,ea985cfe8b,,"*Tests: `unit/test_fault_atlas_router.py`, `e2e/test_error_codes.py`*"
+C1033,docs/COMLab_BDD.md,186,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
+C1034,docs/COMLab_BDD.md,192,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
+C1035,docs/COMLab_BDD.md,200,0a99315196,,"*Tests: none; `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py` and `e2e/test_kg_registry_consistency.py` were deleted with the v1 KG. The v2 shim fills `fault_enrichment`.*"
+C1036,docs/COMLab_BDD.md,207,c4a3338597,,"mechanical_failure_mode, and 1..8 ui_remediation_steps for that fault"
+C1039,docs/COMLab_BDD.md,220,9bd9939cfd,,"*Tests: `unit/test_delta_engine.py`, `e2e/test_delta_router_wiring.py`*"
+C1040,docs/COMLab_BDD.md,227,4db228fc6b,,And Phase 5 ranks the delta-matched fault family above static signatures
+C1041,docs/COMLab_BDD.md,277,921e56c5e0,,And throttle_pos_pct railed to 100
+C1042,docs/COMLab_BDD.md,278,1d4cf4f1b9,,And trims railed beyond 25 percent with bank symmetry broken beyond 5 percent
+C1043,docs/COMLab_BDD.md,280,90ea478c6a,,Then is_ecu_hardware_fault is true with confidence 0.80
+C1044,docs/COMLab_BDD.md,291,1095837382,,"*Tests: `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*"
+C1045,docs/COMLab_BDD.md,317,fbd829d56d,NON_DOMAIN,"- `COMLab_HLD.md` §4 (pipeline stages), `COMLab_LLD.md` §6–§7 (module contracts)."
+C1046,docs/COMLab_BDD.md,318,409fc20cf5,NON_DOMAIN,"- `docs/adr/` — the decisions these behaviours implement (esp. ADR-0007, ADR-0009,"
+C1047,docs/COMLab_BDD.md,319,b3fcaea0ab,NON_DOMAIN,"ADR-0010, ADR-0011)."
 C1048,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,1,3e70bc647f,NON_DOMAIN,# ADR-0001: COMLab is the read-only prune→rank fusion spine
 C1049,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,5,7266648135,,"**Context.** 4DLab has four upstream producers (VINLab/DNALab, GASLab, OBDLab,"
 C1050,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,27,df7ca96ae7,NON_DOMAIN,(no persistent state — see DLD §2.3).
@@ -1922,3 +1919,4 @@ C1967,docs/COMLab_LLD.md,234,b4459a237e,,"GAS_SAMPLE_O2_SUSPECT         = ""GAS_
 C1968,docs/COMLab_HLD.md,343,ee90d61565,,"(`labs/comlab/comlab/core/fault_atlas_router.py:307-329`), which attaches up"
 C1969,docs/COMLab_HLD.md,344,a2b0abbfa0,,"to 5 slim `{fault_id, fault_name, fault_family, confidence_score, source}`"
 C1970,docs/COMLab_HLD.md,772,ad32ab50fc,,"| `orchestrator_skg_map.json` JSON shape | **Retired** (originally adopted as `comlab/config/kg/`, deleted in T-AUD-172/173). | Enrichment is now served from `labs/comlab/registry/rules/*.json` via `labs/comlab/registry/integration_shim.py`. |"
+C1971,docs/COMLab_BDD.md,215,9f86ffdd41,,"*(Retired in T-AUD-718: v1 KG editor-curated siblings and `_merge_differential_siblings` were deleted in T-AUD-163, T-AUD-170, T-AUD-172 and T-AUD-173; v2 emits runtime-only siblings via `_build_v2_differential_siblings`.)*"

@@ -555,21 +555,18 @@ CD0599,C1027,docs/COMLab_BDD.md,143,lambda_chem,1.00,-,stoichiometric balance (O
 CD0600,C1028,docs/COMLab_BDD.md,146,,,,,NON_DOMAIN,,
 CD0601,C1029,docs/COMLab_BDD.md,152,,,,,NON_DOMAIN,,
 CD0602,C1030,docs/COMLab_BDD.md,169,,,,,NON_DOMAIN,,
-CD0603,C1031,docs/COMLab_BDD.md,184,routing confidence floor,< 0.70,-,candidate winner_score (abstain below),INTERNAL_PARAMETER,,same_as CK0056 cut: claim dropped with deleted v1 code (T-AUD-211)
-CD0604,C1032,docs/COMLab_BDD.md,197,,,,,NON_DOMAIN,,
-CD0605,C1033,docs/COMLab_BDD.md,202,,,,,NON_DOMAIN,,
-CD0606,C1034,docs/COMLab_BDD.md,208,,,,,NON_DOMAIN,,
-CD0607,C1035,docs/COMLab_BDD.md,216,,,,,NON_DOMAIN,,
-CD0608,C1036,docs/COMLab_BDD.md,223,remediation steps count,1..8,count,ui_remediation_steps per fault,INTERNAL_PARAMETER,,same_as CK0221 cut: claim dropped with deleted v1 code (T-AUD-211)
-CD0609,C1037,docs/COMLab_BDD.md,226,KG per-family JSON file count,13,count,per-family KG files,INTERNAL_PARAMETER,CD0111,
-CD0610,C1038,docs/COMLab_BDD.md,248,differential siblings cap,5,count,per verdict,INTERNAL_PARAMETER,CW0393,
-CD0611,C1039,docs/COMLab_BDD.md,259,,,,,NON_DOMAIN,,
-CD0612,C1040,docs/COMLab_BDD.md,266,,,,,NON_DOMAIN,,
-CD0613,C1041,docs/COMLab_BDD.md,316,ECU-lie throttle rail (TPS),100,%,ECU hardware lie AND-gate,DIAGNOSTIC_THRESHOLD,,same_as CK0051 cut: claim dropped with deleted v1 code (T-AUD-211)
-CD0614,C1042,docs/COMLab_BDD.md,317,railed total trim,> 25,%,ECU hardware lie AND-gate,DIAGNOSTIC_THRESHOLD,CW0089,
-CD0615,C1042,docs/COMLab_BDD.md,317,per_bank_trim_delta symmetry bound,> 5,%,ECU hardware lie AND-gate,DIAGNOSTIC_THRESHOLD,CW0110,
-CD0616,C1043,docs/COMLab_BDD.md,319,ECU hardware verdict confidence,0.80,-,ECU hardware lie fires,INTERNAL_PARAMETER,,same_as CK0054 cut: claim dropped with deleted v1 code (T-AUD-211)
-CD0617,C1044,docs/COMLab_BDD.md,330,,,,,NON_DOMAIN,,
+CD0604,C1032,docs/COMLab_BDD.md,181,,,,,NON_DOMAIN,,
+CD0605,C1033,docs/COMLab_BDD.md,186,,,,,NON_DOMAIN,,
+CD0606,C1034,docs/COMLab_BDD.md,192,,,,,NON_DOMAIN,,
+CD0607,C1035,docs/COMLab_BDD.md,200,,,,,NON_DOMAIN,,
+CD0608,C1036,docs/COMLab_BDD.md,207,remediation steps count,1..8,count,ui_remediation_steps per fault,INTERNAL_PARAMETER,,same_as CK0221 cut: claim dropped with deleted v1 code (T-AUD-211)
+CD0611,C1039,docs/COMLab_BDD.md,220,,,,,NON_DOMAIN,,
+CD0612,C1040,docs/COMLab_BDD.md,227,,,,,NON_DOMAIN,,
+CD0613,C1041,docs/COMLab_BDD.md,277,ECU-lie throttle rail (TPS),100,%,ECU hardware lie AND-gate,DIAGNOSTIC_THRESHOLD,,same_as CK0051 cut: claim dropped with deleted v1 code (T-AUD-211)
+CD0614,C1042,docs/COMLab_BDD.md,278,railed total trim,> 25,%,ECU hardware lie AND-gate,DIAGNOSTIC_THRESHOLD,CW0089,
+CD0615,C1042,docs/COMLab_BDD.md,278,per_bank_trim_delta symmetry bound,> 5,%,ECU hardware lie AND-gate,DIAGNOSTIC_THRESHOLD,CW0110,
+CD0616,C1043,docs/COMLab_BDD.md,280,ECU hardware verdict confidence,0.80,-,ECU hardware lie fires,INTERNAL_PARAMETER,,same_as CK0054 cut: claim dropped with deleted v1 code (T-AUD-211)
+CD0617,C1044,docs/COMLab_BDD.md,291,,,,,NON_DOMAIN,,
 CD0618,C1049,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,5,,,,,NON_DOMAIN,,
 CD0619,C1056,docs/adr/ADR-0002_no_cross_lab_python_imports.md,13,,,,,NON_DOMAIN,,
 CD0620,C1063,docs/adr/ADR-0003_signal_noise_every_field_has_a_named_consumer.md,8,,,,,NON_DOMAIN,,
@@ -1307,3 +1304,4 @@ CD1353,C1967,docs/COMLab_LLD.md,234,,,,,NON_DOMAIN,,
 CD1354,C1968,docs/COMLab_HLD.md,343,,,,,NON_DOMAIN,,
 CD1355,C1969,docs/COMLab_HLD.md,344,runtime-derived differential siblings cap,5,count,Stage B step 9,INTERNAL_PARAMETER,CD0066,
 CD1356,C1970,docs/COMLab_HLD.md,772,,,,,NON_DOMAIN,,
+CD1357,C1971,docs/COMLab_BDD.md,215,,,,,NON_DOMAIN,,task ids only (T-AUD-718 retirement note)
