@@ -376,7 +376,7 @@ class DTCLabPayload(BaseModel):
         ...
 ```
 
-The `FreezeFrameRecord` (12 mandatory + 7 optional PIDs + 6 derived symptom
+The `FreezeFrameRecord` (12 mandatory + 7 optional PIDs + 7 derived symptom
 flags, incl. `ff_fuel_spark_cut_at_crank` for the no-start branch) and
 `Mode06MonitorResult` mirror classes are defined in full in `ingestion.py`.
 
@@ -720,7 +720,7 @@ class LabPipelineAggregator:
         request: OrchestratorInboundRequest,
         directive: LabRoutingDirective,
     ) -> DegradationMode:
-        """FULL_FUSION | GAS_DOMINANT — per HLD §4.1 step 5."""
+        """Returns DegradationLit ('GAS_DOMINANT' or 'FULL_FUSION' in Stage A; 'SINGLE_POINT' on delta_engine, 'FATAL_INCOMPLETE' on abort) — per HLD §4.1 step 5."""
         ...
 
     # Stage A steps 6 + 7
@@ -1198,21 +1198,12 @@ by `Horizon` enum value. Documented in OrchestratorLabBP archive.
 
 ```
 tests/fixtures/
-├── vehicle_dna/
-│   ├── vehicle_dna_ford_mustang_2017.json    (HORIZON_MODERN, EURO_6, GDI, WB AFR)
-│   ├── vehicle_dna_volkswagen_1998.json      (HORIZON_LEGACY, EURO_2, port-inj, NB)
-│   └── ...                                   one per representative archetype
-├── inbound/
-│   ├── inbound_full_fusion.json
-│   ├── inbound_gas_dominant_legacy.json
-│   ├── inbound_non_starter_no_gas.json
-│   ├── inbound_cold_engine_aborts.json       (ERR-ABORT-002)
-│   ├── inbound_invalid_gas_sample.json       (ERR-ABORT-001)
-│   ├── inbound_vin_none_aborts.json          (ERR-ABORT-004)
-│   ├── inbound_bad_dtc_string.json           (ERR-CONTRACT-001)
-│   └── inbound_air_metering_drift.json       (ERR-CONTRACT-002)
-└── cases/
-    └── (paired inbound + expected verdict for the e2e regression set)
+├── __init__.py
+├── comlab_cases.csv        (paired test cases for COMLab regression/integration tests)
+├── descriptor.py           (fixture case descriptor loader)
+├── mock_dtc_lab.py         (DTCLab payload builders)
+├── mock_gas_lab.py         (GASLab payload builders)
+└── mock_obd_lab.py         (OBDLab payload builders)
 ```
 
 ### 9.2 `tests/unit/`
