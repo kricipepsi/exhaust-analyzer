@@ -72,5 +72,15 @@ Parallel rows' files were left alone: `labs/gaslab/gaslab/resolution.py`, `labs/
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline 287747ed..HEAD   (this row's commits: 0cb2b321 and the docs commit; others are parallel rows)
-LOG_PLACEHOLDER
+809568e2 docs(T-AUD-824): progress note, plan-stop blocker record and result
+47f090a8 docs(T-AUD-808): paste branch log into RESULT
+f401d56d docs(T-AUD-808): progress note, soft blocker record and result
+9f949f36 ledger: T-AUD-826 accepted (score 5, tier 1 Cowork review; NOREPRO, registry 743, wired 284)
+0cb2b321 fix(T-AUD-824): route() runs Stage D PowerLossAnalytics.compute for kinetic_power_loss_pct (T-AUD-671 D11)
+d03428b5 docs(T-AUD-826): paste branch log into RESULT
+b5283dae docs(T-AUD-826): progress note and RESULT
+c6e9c0be fix(T-AUD-826): _maf_per_litre abstains below 650 rpm (SI floor)
+b7784b2b test(T-AUD-808): persistent-lean step of test_lean_mixture_vacuum_leak_normalises expects LEAN_MIXTURE (soft SCOPE finding; revert this commit to drop)
+4e0ac1b6 fix(T-AUD-808): Rule 8.9 keeps a persistent LEAN_MIXTURE; only a confirmed CAM_TIMING_RETARDED_MAF removes it via _resolve_lean_timing_cosurvival (T-AUD-673 D6, D16)
+9c631113 ledger: register T-AUD-923 (successor of 816, B76)
 ```
