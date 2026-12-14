@@ -841,7 +841,6 @@ def _c4_signal_state(obs: _Observation) -> C4SignalState | None:
     stft_2500 = obs.obd_pids.get("stft_2500_pct")
     co2_val = obs.obd_pids.get("co2_idle_pct")
     o2_elev_val = obs.obd_pids.get("tailpipe_o2_elevation_pct")
-    ds_o2_val = obs.obd_pids.get("downstream_o2_v")
     propane_val = obs.obd_pids.get("propane_trim_shift_pct")
 
     # Check if we have any C4 data (either computed delta_stft or any of the 4 new columns)
@@ -851,7 +850,7 @@ def _c4_signal_state(obs: _Observation) -> C4SignalState | None:
     # If they are completely absent, this is a non-C4 case.
     has_c4_distinct_data = any(
         x is not None
-        for x in (co2_val, o2_elev_val, ds_o2_val, propane_val)
+        for x in (co2_val, o2_elev_val, propane_val)  # T-AUD-672 D4: downstream_o2_v is read by no C4 check (T-AUD-327)
     )
     if not has_c4_distinct_data:
         return None
