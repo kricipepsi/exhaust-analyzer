@@ -152,6 +152,25 @@ registry (`comlab/config/proposals/`), never silently in the live KG/registry.
 `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md`,
 `4DLab/NewArchProposal_ImplementationPlan.md`.
 
+---
+
+## 0.1 Design parameters (no primary source)
+
+| name | value | file:line | provenance |
+|---|---|---|---|
+| `DTCRoutingTag.ECU_INTERNAL_HISTORY` | `P0600–P0699` | `labs/dtclab/dtclab/schemas/vocabulary.py:32` | no primary source; set by design (T-AUD-760) |
+| `DTCRoutingTag.IDLE_CONTROL_HISTORY` | `P0505–P0511` | `labs/dtclab/dtclab/schemas/vocabulary.py:34` | no primary source; set by design (T-AUD-760) |
+| `DTCRoutingTag.KNOCK_HISTORY` | `P0325–P0334` | `labs/dtclab/dtclab/schemas/vocabulary.py:37` | no primary source; set by design (T-AUD-760) |
+| `DTCRoutingTag.COOLANT_SYSTEM_MALFUNCTION` | `P0128/P0117 in OL_FAULT` | `labs/dtclab/dtclab/schemas/vocabulary.py:38` | no primary source; set by design (T-AUD-760) |
+| `DTC_REGEX` | `^[BCPU][0-3][0-9A-F]{3}$` | `labs/dtclab/dtclab/schemas/vocabulary.py:109` | no primary source; set by design (T-AUD-760) |
+| `active_mil` | `bool` — MIL illuminated (solid) | `labs/dtclab/dtclab/schemas/payload.py:40` | no primary source; set by design (T-AUD-760) |
+| `mil_flashing` | `bool` — MIL flashing (Class A misfire active) | `labs/dtclab/dtclab/schemas/payload.py:43` | no primary source; set by design (T-AUD-760) |
+| `permanent_dtcs` | `list[str]` — Mode `$0A` permanent DTCs matching `DTC_REGEX` | `labs/dtclab/dtclab/schemas/payload.py:52` | no primary source; set by design (T-AUD-760) |
+| `routing_tags` | `list[DTCRoutingTag]` — valid `DTCRoutingTag` enum values | `labs/dtclab/dtclab/schemas/payload.py:55` | no primary source; set by design (T-AUD-760) |
+| `mode_06_monitors` | `dict[str, Mode06MonitorResult]` — keys match `MID_<HEX>_TID_<HEX>` | `labs/dtclab/dtclab/schemas/payload.py:58` | no primary source; set by design (T-AUD-760) |
+| `historical_fault_context` | `HistoricalFaultContext` — load / thermal context at DTC storage moment | `labs/dtclab/dtclab/schemas/payload.py:61` | no primary source; set by design (T-AUD-760) |
+| `freeze_frame` | `FreezeFrameRecord` — Mode `$02` snapshot at fault confirmation | `labs/dtclab/dtclab/schemas/payload.py:64` | no primary source; set by design (T-AUD-760) |
+
 ## Graph relations (explicit)
 
 **DTCWIKI-00-INDEX** DESCRIBES **DTCWIKI-01** through **DTCWIKI-12**

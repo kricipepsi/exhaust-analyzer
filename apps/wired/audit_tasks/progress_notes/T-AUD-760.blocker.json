@@ -1,0 +1,49 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-760",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-760_dtclab_vocab_payload_citations_760(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification Step 1 expects no 'vocabulary.py:3 ... exists=False' line from F-D1-19.py, but F-D1-19.py:55-56 hardcodes checking labs/dtclab/docs/wiki/DTC_VOCABULARY.md and unconditionally prints exists=False even after R4 points vocabulary.py:3 at labs/dtclab/docs/DTC_VOCABULARY.md.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-760_dtclab_vocab_payload_citations_760(1).md:104",
+      "task_says": "- Step 1: `rows with wiki_shadow:` is 27 lower than its base value, and no `vocabulary.py:3 ... exists=False` line; paste both values.",
+      "tree_says": "exists = (ROOT / \"labs/dtclab/docs/wiki/DTC_VOCABULARY.md\").exists()\nprint(f\"labs/dtclab/dtclab/schemas/vocabulary.py:3 {doc!r}; labs/dtclab/docs/wiki/DTC_VOCABULARY.md exists={exists}\")",
+      "settling_command": "nl -ba audit/recheck_20261213/probes_D1/F-D1-19.py | sed -n '54,56p'",
+      "settling_output": "    54\tdoc = (ROOT / \"labs/dtclab/dtclab/schemas/vocabulary.py\").read_text(encoding=\"utf-8\").splitlines()[2].strip()\n    55\texists = (ROOT / \"labs/dtclab/docs/wiki/DTC_VOCABULARY.md\").exists()\n    56\tprint(f\"labs/dtclab/dtclab/schemas/vocabulary.py:3 {doc!r}; labs/dtclab/docs/wiki/DTC_VOCABULARY.md exists={exists}\")",
+      "severity": "soft",
+      "chosen_interpretation": "Update vocabulary.py:3 to labs/dtclab/docs/DTC_VOCABULARY.md per R4, leave F-D1-19.py untouched per Out of scope, and report the full Step 1 probe output showing the 27-row drop in wiki_shadow and the updated vocabulary.py:3 text.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Verification Step 2 and R5 require the '#' comment-stripping diff check to print only comment-check-done, but R4 and Files to touch require editing the module docstring at vocabulary.py:3, which has no '#' comment marker and is not stripped by sed 's/[[:space:]]*#.*$//'.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-760_dtclab_vocab_payload_citations_760(1).md:105",
+      "task_says": "- Step 2: only `comment-check-done` (every changed .py line differs from the base only after its `#`). `BASE` is the parent of this row's two commits: run it after commit 2.",
+      "tree_says": "All values sourced verbatim from docs/wiki/DTC_VOCABULARY.md (split wiki contract",
+      "settling_command": "grep -nE 'R4 Docstring|R5 Tests|comment-check-done' 'apps/wired/audit_tasks/T-AUD-760_dtclab_vocab_payload_citations_760(1).md' && nl -ba labs/dtclab/dtclab/schemas/vocabulary.py | sed -n '3p'",
+      "settling_output": "43:- **R4 Docstring.** `vocabulary.py:3` names `docs/wiki/DTC_VOCABULARY.md`, which does not exist under `labs/dtclab/`. Point it at the file that holds the vocabulary today (find it with `git ls-files labs | grep -i DTC_VOCABULARY`; name the path relative to the repo root).\n44:- **R5 Tests.** This row adds no test: it changes comments and wiki or doc text only. The comment-only check (the Verification step that strips comments from the diff) must print nothing.\n105:- Step 2: only `comment-check-done` (every changed .py line differs from the base only after its `#`). `BASE` is the parent of this row's two commits: run it after commit 2.\n     3\tAll values sourced verbatim from docs/wiki/DTC_VOCABULARY.md (split wiki contract",
+      "severity": "soft",
+      "chosen_interpretation": "Apply the R4 edit to vocabulary.py:3 and restrict all other .py edits strictly to '#' comments, so Step 2 outputs only the old and new vocabulary.py:3 docstring lines plus comment-check-done.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, baseline F-D1-19.py probe (45 wiki_shadow; 18 vocabulary.py + 9 payload.py = 27 in scope), and baseline labs/dtclab pytest (599 passed)"
+  ],
+  "not_done": [
+    "Apply citation and docstring edits to vocabulary.py, payload.py, and labs/dtclab/wiki/00_INDEX.md, then run Verification steps 1-4 and write RESULT_T-AUD-760.md"
+  ],
+  "cheats_declined": [
+    "Did not edit audit/recheck_20261213/probes_D1/F-D1-19.py",
+    "Did not create a stub labs/dtclab/docs/wiki/DTC_VOCABULARY.md",
+    "Did not skip R4 to make Step 2 print empty"
+  ],
+  "dispatch_rounds_spent": 1
+}
