@@ -96,7 +96,7 @@ timeout -k 5 120 $PY -X utf8 -I -B audit/logic_20261213/probes/T-AUD-673/D7.py 2
 git status --porcelain
 ```
 Expected:
-- Step 1: base `REPRO D7 dead_cat_chem=VVT_FAILURE cat_not_lit_co2_min=13.5 diagnose=CF-001(0.901) ...`; after: `NOREPRO D7`.
+- Step 1: base `REPRO D7 dead_cat_chem=UNCLASSIFIED cat_not_lit_co2_min=13.5 diagnose=CF-001(0.901) ...`; after: `NOREPRO D7`.
 - Step 2: base `345 passed, 1 skipped, 4 deselected`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
 - Step 3: `282 passed`, unchanged from the base. A failure is a hand-back stop (b) naming the test.
 - Step 4: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.
