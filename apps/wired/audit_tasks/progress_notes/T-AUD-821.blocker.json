@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-821",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-821_logic_fix_vpwr_rail_before_returns_821(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The comlab suite baseline count on BASE is 1152 passed, not the 1150 the spec states.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-821_logic_fix_vpwr_rail_before_returns_821(1).md:97",
+      "task_says": "- Step 2: base `1150 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "1152 passed, 5 skipped in 21.10s",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "1152 passed, 5 skipped in 21.10s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 1152 as the base count; the after-state must be 1152 + this row's new tests, with no failed or error.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "A Cowork commit (7b85c2b8, three T-AUD-814 task docs) landed on the shared branch after BASE aecc216a, so a literal git diff $BASE --stat also lists files outside this row's scope.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-821_logic_fix_vpwr_rail_before_returns_821(1).md:57",
+      "task_says": "3. `git diff $BASE --stat` lists only paths named in `### Files to touch ###`.",
+      "tree_says": "7b85c2b8 audit: T-AUD-814 correction 01 (B64: re-pin four D2-artefact tests)",
+      "settling_command": "git -C C:/4DApp/repo log --oneline aecc216a..7b85c2b8",
+      "settling_output": "7b85c2b8 audit: T-AUD-814 correction 01 (B64: re-pin four D2-artefact tests)",
+      "severity": "soft",
+      "chosen_interpretation": "Report git diff over this row's own commits (7b85c2b8..HEAD) for criterion 3, and list Cowork's commit separately with its stat.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline: First action, Preconditions, Verification steps 1-3 run on BASE and recorded in the progress note"],
+  "not_done": ["Nothing; the row continued past these soft findings"],
+  "cheats_declined": ["Did not edit probe D8"],
+  "dispatch_rounds_spent": 1
+}
