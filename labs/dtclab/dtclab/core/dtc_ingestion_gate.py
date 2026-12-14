@@ -10,7 +10,7 @@ from typing import Final
 
 from dtclab.schemas.vocabulary import DTC_REGEX
 
-_VALID_MODES: Final[tuple[str, ...]] = ("$03", "$07", "$0A")  # wiki: §3
+_VALID_MODES: Final[tuple[str, ...]] = ("$03", "$07", "$0A")  # wiki: 01_dtc_state_lifecycle.md §1.1
 _COMPILED_REGEX: Final[re.Pattern[str]] = re.compile(DTC_REGEX)
 
 

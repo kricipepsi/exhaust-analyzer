@@ -122,6 +122,21 @@ ECU is not compensating with fuel because combustion is failing at the ignition
 or mechanical stage, not the fuelling stage. Investigate coil output, plug
 condition, compression, or injector timing on the affected cylinder.
 
+## 2.5 Design parameters (no primary source)
+
+| name | value | file:line | source |
+|---|---|---|---|
+| `intake_air_temp_c` | mandatory PID `$0F`, °C; negative values legal | `labs/dtclab/dtclab/schemas/freeze_frame.py:53` | no primary source; set by design (T-AUD-759) |
+| `short_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:67` | no primary source; set by design (T-AUD-759) |
+| `long_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:68` | no primary source; set by design (T-AUD-759) |
+| `o2_voltage_b1s1` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:69` | no primary source; set by design (T-AUD-759) |
+| `barometric_pressure_kpa` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:70` | no primary source; set by design (T-AUD-759) |
+| `commanded_egr_pct` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:71` | no primary source; set by design (T-AUD-759) |
+| `run_time_since_start_sec` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:72` | no primary source; set by design (T-AUD-759) |
+| `fuel_level_pct` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:73` | no primary source; set by design (T-AUD-759) |
+| `ff_open_loop_at_fault` | `OL_DRIVE` member of {OL, OL_FAULT, OL_DRIVE} | `labs/dtclab/dtclab/schemas/freeze_frame.py:77` | no primary source; set by design (T-AUD-759) |
+| `ff_iat_ect_biased` | `intake_air_temp_c − coolant_temp_c > 30` (signed) AND `engine_rpm == 0` | `labs/dtclab/dtclab/schemas/freeze_frame.py:86` | no primary source; set by design (T-AUD-759) |
+
 ## Graph relations (explicit)
 
 **FreezeFrameRecord** ENUMERATES **calculated_load_pct**, **engine_rpm**, **coolant_temp_c**, **short_term_ft1**, **long_term_ft1**, **manifold_pressure_kpa**, **vehicle_speed_kmh**, **ignition_advance_deg**, **intake_air_temp_c**, **maf_gps**, **throttle_pos_pct**, **fuel_system_status**
