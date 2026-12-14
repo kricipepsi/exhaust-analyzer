@@ -21,7 +21,7 @@ A shared vocabulary used throughout:
 
 ```gherkin
 Scenario: A clean idle sample is accepted
-  Given a reading whose CO + CO2 + O2 sums to between 14 and 17.5
+  Given a reading whose CO + CO2 + O2 sums to at least 14 and at most 17.5
     And CO + CO2 is above the 6% dilution floor
   When the reading is classified
   Then sample_validity is VALID
