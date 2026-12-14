@@ -1657,24 +1657,6 @@ K3302,labs/comlab/registry/rules/no_fault.json,54,60bb63b9f8,,"""range_low"": 0.
 K3303,labs/comlab/registry/rules/no_fault.json,55,3fe730757f,,"""range_high"": 1.03,"
 K3304,labs/comlab/registry/rules/no_fault.json,58,c2b6519cbd,NON_DOMAIN,"""wiki_ref"": ""master_gas_guide \u00a72"""
 K3305,labs/comlab/registry/rules/no_fault.json,64,65a9f1e51c,NON_DOMAIN,"""strategy"": ""only_codes"","
-K3306,labs/comlab/registry/rules/no_fault.json,65,f3b300ee94,NON_DOMAIN,"""P0118"","
-K3307,labs/comlab/registry/rules/no_fault.json,66,cab7475480,NON_DOMAIN,"""P0128"","
-K3308,labs/comlab/registry/rules/no_fault.json,67,9c10fc9c99,NON_DOMAIN,"""P0171"","
-K3309,labs/comlab/registry/rules/no_fault.json,68,cc956cd109,NON_DOMAIN,"""P0172"","
-K3310,labs/comlab/registry/rules/no_fault.json,69,e8278daafb,NON_DOMAIN,"""P0201"","
-K3311,labs/comlab/registry/rules/no_fault.json,70,3a62b059e7,NON_DOMAIN,"""P0202"","
-K3312,labs/comlab/registry/rules/no_fault.json,71,e9e93165e7,NON_DOMAIN,"""P0203"","
-K3313,labs/comlab/registry/rules/no_fault.json,72,b74c536f72,NON_DOMAIN,"""P0204"","
-K3314,labs/comlab/registry/rules/no_fault.json,73,a6562b2789,NON_DOMAIN,"""P0205"","
-K3315,labs/comlab/registry/rules/no_fault.json,74,14585aada2,NON_DOMAIN,"""P0206"","
-K3316,labs/comlab/registry/rules/no_fault.json,75,d453c8d78e,NON_DOMAIN,"""P0300"","
-K3317,labs/comlab/registry/rules/no_fault.json,76,edd64f6bc5,NON_DOMAIN,"""P0301"","
-K3318,labs/comlab/registry/rules/no_fault.json,77,24451e4422,NON_DOMAIN,"""P0302"","
-K3319,labs/comlab/registry/rules/no_fault.json,78,d0676057e0,NON_DOMAIN,"""P0303"","
-K3320,labs/comlab/registry/rules/no_fault.json,79,62b6235086,NON_DOMAIN,"""P0304"","
-K3321,labs/comlab/registry/rules/no_fault.json,80,1c7302cba6,NON_DOMAIN,"""P0420"","
-K3322,labs/comlab/registry/rules/no_fault.json,81,a66225692c,NON_DOMAIN,"""P0430"","
-K3323,labs/comlab/registry/rules/no_fault.json,82,f8d36693df,NON_DOMAIN,"""P0606"""
 K3324,labs/comlab/registry/rules/no_fault.json,66,227b175db2,NON_DOMAIN,"""wiki_ref"": ""DTC_VOCABULARY \u00a74"""
 K3325,labs/comlab/registry/rules/no_fault.json,69,d70079a3f6,,"""base_weight"": 0.93,"
 K3326,labs/comlab/registry/rules/no_fault.json,71,c57ae3cf44,,"""confidence_ceiling"": 0.93,"
@@ -2140,7 +2122,7 @@ K3819,labs/comlab/comlab/schemas/ingestion.py,160,074f4d21f9,,"cylinder_count_de
 K3820,labs/comlab/comlab/schemas/ingestion.py,356,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
 K3821,labs/comlab/comlab/schemas/ingestion.py,359,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
 K3822,labs/comlab/registry/integration_shim.py,512,08fa615425,,if maf_gps is None or displacement_l is None or rpm is None or ect_c is None or displacement_l <= 0.0:
-K3823,labs/comlab/registry/integration_shim.py,514,ad3a89b402,,"# T-AUD-826: wiki: OBDLab_KG_Wiki.md §Stabilised Idle (SI) 650-900 RPM, warm; below 650 (engine off) abstain."
+K3823,labs/comlab/registry/integration_shim.py,515,f6a4a6e3c7,,if rpm < 650.0 or rpm > 1100.0 or ect_c < 70.0:
 K3824,labs/comlab/registry/integration_shim.py,527,38397b8eb7,,return (o2 - 0.5) * cylinders
 K3825,labs/comlab/registry/integration_shim.py,957,369a713220,,"counters_unsupported in (True, 1.0) and warmup_cycles is None and miles is None"
 K3826,labs/comlab/registry/integration_shim.py,993,3132862fed,,return lambda_chem is not None and lambda_chem < 0.98
@@ -2170,3 +2152,5 @@ K3849,labs/comlab/registry/rules/sensor_fault.json,484,7005b6db64,,"""preconditi
 K3850,labs/comlab/comlab/core/fault_atlas_router.py,415,be9547e4cd,,"boosted = min(old_score + weight, 1.0)"
 K3851,labs/comlab/registry/integration_shim.py,824,1082ca5614,,maf_delta_idle = (maf_gps_idle - calc_airflow_gps_idle) / calc_airflow_gps_idle * 100.0
 K3852,labs/comlab/registry/integration_shim.py,831,4ac4a294b7,,maf_delta_2500 = (maf_gps_2500 - calc_airflow_gps_2500) / calc_airflow_gps_2500 * 100.0
+K3853,labs/comlab/comlab/core/fault_atlas_router.py,575,8842f1d1ef,,"lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,"
+K3854,labs/comlab/comlab/core/perception_contradiction.py,300,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
