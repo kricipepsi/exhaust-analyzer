@@ -608,7 +608,8 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
 
     Hard-absence rules:
       - ``chemistry_state`` is ``None`` when ``gas_lab_output`` is missing, when
-        ``sample_validity == "INVALID"``, when ``chemical_state`` is not a
+        ``sample_validity == "INVALID"`` (except ``SAMPLE_INVALID`` itself, which the SAMPLE_INVALID-gated
+        rules EF-005, MF-006 and RM-003 read; T-AUD-672 D6), when ``chemical_state`` is not a
         recognised ``ChemistryState`` member, or when it is ``UNCLASSIFIED``
         (no fault box decided the reading; T-AUD-370).
       - ``dtcs`` is ``[]`` when ``dtc_lab_output.confirmed_dtcs`` is missing.
@@ -622,7 +623,7 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     chem_raw = gas.get("chemical_state")
     sample_validity = gas.get("sample_validity")
     chemistry_state: ChemistryState | None = None
-    if chem_raw is not None and sample_validity != "INVALID":
+    if chem_raw is not None and (sample_validity != "INVALID" or chem_raw == ChemistryState.SAMPLE_INVALID.value):
         try:
             chemistry_state = ChemistryState(chem_raw)
         except ValueError:
