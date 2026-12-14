@@ -1401,6 +1401,7 @@ SEVERITY_BANNER: dict[str, tuple[str, str]] = {
     "CRITICAL_IMMEDIATE_STOP": ("error", "Critical: do not drive."),
     "WARNING_DEGRADED_PERFORMANCE": ("warning", "Warning: safe to drive, schedule repair."),
     "OPTIMAL_HEALTH": ("success", "No fault detected."),
+    "NOT_ASSESSED": ("info", "Not assessed: the session stopped before a diagnosis."),
 }
 
 # source: labs/comlab/docs/COMLab_PRD.md 5.6 (lab routing directive panel copy); T-AUD-10d, F-C5-7

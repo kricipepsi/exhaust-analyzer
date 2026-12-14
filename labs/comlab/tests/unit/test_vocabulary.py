@@ -50,7 +50,7 @@ DRIFT_CASES: list[tuple[type[StrEnum], str, int]] = [
     (V.ConfidenceRating, OBD, 3),
     (V.VinConfidence, OBD, 3),
     (V.DegradationMode, OBD, 4),  # +SINGLE_POINT (T-COMV2-DELTA-1; wiki pending)
-    (V.SeverityLevel, OBD, 3),
+    (V.SeverityLevel, OBD, 4),
     (V.SampleValidity, OBD, 4),
     (V.VEValidity, OBD, 5),
     (V.TrimAnalyticsGate, OBD, 9),

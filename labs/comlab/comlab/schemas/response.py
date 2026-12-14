@@ -30,6 +30,7 @@ SeverityLit = Literal[
     "CRITICAL_IMMEDIATE_STOP",
     "WARNING_DEGRADED_PERFORMANCE",
     "OPTIMAL_HEALTH",
+    "NOT_ASSESSED",
 ]
 FaultFamilyLit = Literal[  # lld: §3.3 FaultFamilyLit — mirrors vocabulary.FaultFamily (16 values; parity enforced by test_t_aud_715_family_set.py)
     "lean_condition",

@@ -304,7 +304,7 @@ class LabPipelineAggregator:
             catalyst_efficiency_index_pct=None,
             lambda_perception_delta=0.0,
             o2_sensor_bias_verdict=None,
-            severity_level="OPTIMAL_HEALTH",
+            severity_level="NOT_ASSESSED",
         )
 
         enrichment = FaultEnrichment(

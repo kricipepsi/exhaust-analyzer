@@ -591,6 +591,7 @@ class SeverityLevel(StrEnum):
     CRITICAL_IMMEDIATE_STOP = "CRITICAL_IMMEDIATE_STOP"  # red — catalyst damage or imminently unsafe
     WARNING_DEGRADED_PERFORMANCE = "WARNING_DEGRADED_PERFORMANCE"  # amber — fault present, driveable
     OPTIMAL_HEALTH = "OPTIMAL_HEALTH"  # green — no fault detected, all systems nominal
+    NOT_ASSESSED = "NOT_ASSESSED"  # grey — session aborted, no verdict (T-AUD-819)
 
 
 @dataclass(frozen=True)

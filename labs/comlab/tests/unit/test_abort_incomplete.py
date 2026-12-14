@@ -108,5 +108,5 @@ def test_fatal_gate_output_fields_pinned() -> None:
     assert v.confidence_score == 0.0
     assert v.display_headline == v.actionable_remediation[: len(v.display_headline)]
     assert out.fault_enrichment.ui_remediation_steps == [v.actionable_remediation]
-    assert out.performance_analytics.severity_level == "OPTIMAL_HEALTH"
+    assert out.performance_analytics.severity_level == "NOT_ASSESSED"
     assert out.user_input_echo_audit.groups == []
