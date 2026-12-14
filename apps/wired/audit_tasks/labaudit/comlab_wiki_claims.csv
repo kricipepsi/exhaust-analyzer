@@ -627,3 +627,4 @@ CW0632,C0873,wiki/02_lab_input_contract.md,277,engine_displacement_liters` bound
 CW0633,C0874,wiki/02_lab_input_contract.md,278,cylinder_count_decoded` bounds,2 – 12,-,"design parameter, no primary source (T-AUD-710)",INTERNAL_PARAMETER,,
 CW0634,C0875,wiki/02_lab_input_contract.md,279,o2_voltage` bounds (V),0.0 – 1.5,V,"design parameter, no primary source (T-AUD-710)",INTERNAL_PARAMETER,,
 CW0635,C0876,wiki/02_lab_input_contract.md,280,o2_downstream` bounds (V),0.0 – 1.5,V,"design parameter, no primary source (T-AUD-710)",INTERNAL_PARAMETER,,
+CW0636,C0877,wiki/07_pipeline_stages.md,132,RULE_CAT_OVERRIDE misfire cylinder range,1-12,cylinder,mil_flashing with a confirmed DTC P0300-P0312 (T-AUD-822),INTERNAL_PARAMETER,,
