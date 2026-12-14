@@ -353,7 +353,7 @@ C0351,docs/DLD_GASLab.md,266,38aa5d6ae5,,"version: ""1.0""                      
 C0352,docs/DLD_GASLab.md,267,5540e7615b,,"scope: ""Petrol 1990-2010 / 5-gas / warm-only"""
 C0353,docs/DLD_GASLab.md,269,ae9d5c5502,,"exhaust_gas_triangle: { sum_valid_min: 14.0, sum_valid_max: 16.0, sum_external_o2_max: 18.0 }"
 C0354,docs/DLD_GASLab.md,270,93e5d7fb3b,,dilution_screen:      { co_plus_co2_floor: 6.0 }
-C0355,docs/DLD_GASLab.md,272,76dd9877bc,,"collision_rule:    { co_tier_max: 0.45, o2_threshold: 2.0, triangle_sum_threshold: 16.0, hc_max: 100 }"
+C0355,docs/DLD_GASLab.md,272,ace25e43da,,"collision_rule:    { co_tier_max: 0.3, co_tier_max_no_cat: 1.5, o2_threshold: 2.0, leak_co_co2_max: 15.0, rich_lambda_max: 1.0, rich_co_min: 1.0, hc_max: 100 }"
 C0356,docs/DLD_GASLab.md,273,801ab3dd4e,,"masking_rule:      { hc_threshold: 1000, o2_threshold: 3.0, nox_threshold: 50 }"
 C0357,docs/DLD_GASLab.md,274,4200927b56,,"cam_timing_rule:   { hc_threshold: 1000, o2_threshold: 2.0 }     # was wrong_valve_timing_rule"
 C0358,docs/DLD_GASLab.md,275,51db37f413,,"coolant_intrusion_rule: { co2_threshold: 12.0, hc_threshold: 300.0 }  # priority 87"

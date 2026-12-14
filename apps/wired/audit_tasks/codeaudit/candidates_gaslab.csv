@@ -185,21 +185,20 @@ K0183,labs/gaslab/gaslab/rule_engine.py,394,64ec270e23,NON_DOMAIN,"return Chemic
 K0184,labs/gaslab/gaslab/rule_engine.py,401,8a68fef93b,,"collision.get(""co_tier_max"", 0.3)  # vocab: GAS_VOCABULARY §10.2 normal_with_cat.max — Euro 4 with cat"
 K0185,labs/gaslab/gaslab/rule_engine.py,403,477cce3226,,"else collision.get(""co_tier_max_no_cat"", 1.5)  # vocab: GAS_VOCABULARY §10.2 mild_rich.max — Euro 1 no-cat"
 K0186,labs/gaslab/gaslab/rule_engine.py,405,7627fed5e9,,"and reading.o2 > collision.get(""o2_threshold"", 2.0)  # wiki: GAS_WIKI §8.5"
-K0187,labs/gaslab/gaslab/rule_engine.py,408,83547ea376,,"if volumetric_sum <= collision.get(""triangle_sum_threshold"", 16.0):  # wiki: GAS_WIKI §8.5 — CO dominates"
-K0188,labs/gaslab/gaslab/rule_engine.py,412,43d9eb1d13,,"if reading.hc <= collision.get(""hc_max"", 100):  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max"
-K0189,labs/gaslab/gaslab/rule_engine.py,419,feb8952d97,,and 400 <= reading.hc <= 1200
-K0190,labs/gaslab/gaslab/rule_engine.py,420,ce21881c0d,,and 3.5 <= reading.co <= 7.0
-K0191,labs/gaslab/gaslab/rule_engine.py,421,3978f93022,,and 0.75 <= lambda_chem(reading) <= 0.88
-K0192,labs/gaslab/gaslab/rule_engine.py,422,534fc5287a,,and reading.o2 <= 0.5
-K0193,labs/gaslab/gaslab/rule_engine.py,430,c06cc6981d,,and 200 <= reading_high.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
-K0194,labs/gaslab/gaslab/rule_engine.py,432,5fd4050178,,and co_ceiling <= reading_high.co <= 4.5
-K0195,labs/gaslab/gaslab/rule_engine.py,433,3ec4c7a101,,and 11.0 <= reading_high.co2 <= 13.0
-K0196,labs/gaslab/gaslab/rule_engine.py,434,1af1536cc2,,and reading_high.o2 <= 0.5
-K0197,labs/gaslab/gaslab/rule_engine.py,435,40cbb8e2fe,,and 100 <= reading_high.nox <= 400
-K0198,labs/gaslab/gaslab/rule_engine.py,436,a317473673,,and 0.85 <= lchem_high <= 0.95
-K0199,labs/gaslab/gaslab/rule_engine.py,449,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
-K0200,labs/gaslab/gaslab/rule_engine.py,456,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
-K0201,labs/gaslab/gaslab/rule_engine.py,458,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
+K0187,labs/gaslab/gaslab/rule_engine.py,408,7e4940eecf,,"reading.co + reading.co2 < collision.get(""leak_co_co2_max"", 15.0)  # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 %"
+K0189,labs/gaslab/gaslab/rule_engine.py,421,feb8952d97,,and 400 <= reading.hc <= 1200
+K0190,labs/gaslab/gaslab/rule_engine.py,422,ce21881c0d,,and 3.5 <= reading.co <= 7.0
+K0191,labs/gaslab/gaslab/rule_engine.py,423,3978f93022,,and 0.75 <= lambda_chem(reading) <= 0.88
+K0192,labs/gaslab/gaslab/rule_engine.py,424,534fc5287a,,and reading.o2 <= 0.5
+K0193,labs/gaslab/gaslab/rule_engine.py,432,c06cc6981d,,and 200 <= reading_high.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
+K0194,labs/gaslab/gaslab/rule_engine.py,434,5fd4050178,,and co_ceiling <= reading_high.co <= 4.5
+K0195,labs/gaslab/gaslab/rule_engine.py,435,3ec4c7a101,,and 11.0 <= reading_high.co2 <= 13.0
+K0196,labs/gaslab/gaslab/rule_engine.py,436,1af1536cc2,,and reading_high.o2 <= 0.5
+K0197,labs/gaslab/gaslab/rule_engine.py,437,40cbb8e2fe,,and 100 <= reading_high.nox <= 400
+K0198,labs/gaslab/gaslab/rule_engine.py,438,a317473673,,and 0.85 <= lchem_high <= 0.95
+K0199,labs/gaslab/gaslab/rule_engine.py,451,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
+K0200,labs/gaslab/gaslab/rule_engine.py,458,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
+K0201,labs/gaslab/gaslab/rule_engine.py,460,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
 K0202,labs/gaslab/gaslab/validity_gates.py,28,4746df3d82,,if volumetric_sum < 14.0:  # wiki: GAS_WIKI §6.1
 K0203,labs/gaslab/gaslab/validity_gates.py,30,9d2bb29f1d,,if volumetric_sum > 18.0:  # wiki: GAS_WIKI §6.1
 K0204,labs/gaslab/gaslab/validity_gates.py,32,1bdab599e6,,"if volumetric_sum > 17.5:  # wiki: GAS_WIKI §6.1 — (17.5, 18], vocab: GAS_VOCABULARY §10.6 (T-AUD-555)"
