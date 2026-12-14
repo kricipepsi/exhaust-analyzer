@@ -66,3 +66,10 @@ d94bb976 fix(T-AUD-926): resync comlab-docs register (base 7dab60fa, moved 191, 
 1e91840d ledger: T-AUD-919 accepted (score 5; GASLab registers green)
 ```
 Only 86d5a1aa and ede613c1 (and the next note/result commit) are this row's; a8a15903, d94bb976 are T-AUD-926, 1e91840d is a Cowork ledger commit.
+
+### Commit attribution note
+The progress note and the first version of this RESULT were staged when the parallel T-AUD-926 session committed
+`e7e598bc fix(T-AUD-926): register wiki 07:132 …`. The repo index is shared, so that commit took both files. Their
+content is this row's and the branch is correct. I did not rewrite history (no reset/amend). The remaining RESULT text
+is in `d841d0ef docs(T-AUD-925): progress note and result` and in the next commit. This row's commits: `86d5a1aa`,
+`ede613c1`, `d841d0ef`, and the commit that adds this section; plus two files inside `e7e598bc`.
