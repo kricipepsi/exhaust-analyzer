@@ -395,6 +395,10 @@ class LabPipelineAggregator:
         except ValueError:
             horizon = Horizon.MODERN  # lld: §6.1 — safe default
         horizon_lit: HorizonLit = horizon.value  # type: ignore[assignment]
+        # T-AUD-671 D5: a directive that suppresses OBD live PIDs (cranking, will-not-start) makes every downstream
+        # read (perception lambda, trim delta, the sanitized payload) see a no-OBD car, as the fatal gates already do.
+        if request.obd_live_data is not None and route_symptom(request.symptom_dna).suppress_obd_live_pids:
+            request = request.model_copy(update={"obd_live_data": None})
 
         # -- Perception-contradiction detector (runs before Stage B) --
         # WHY: Stage B needs the sensor-bias evidence before router pruning;
