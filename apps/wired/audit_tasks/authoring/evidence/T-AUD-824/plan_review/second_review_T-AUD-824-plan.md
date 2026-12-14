@@ -1,0 +1,7 @@
+1. **R1 — Argument sources.** “the arguments of `compute()` and where `route()` gets them” — PASS on mapping all six arguments. I could verify the signature from the embedded code. The workspace read was rejected, so the wiki’s authorization of the fallback values remains unverified.
+2. **R2 — Absent input.** “leave the will_not_start path at the shim's 0.0” — This returns a fabricated value when gas is absent. The plan identifies `PerformanceAnalytics.kinetic_power_loss_pct` as the schema blocker, so the binding ruling requires stop (b) while that field disallows `None`. Changing the schema alone would also crash the cited UI formatter on `None`.
+3. **R3(a) — Measured value.** “`PowerLossAnalytics.estimate_kinetic_loss(<same inputs>)` and `== 19.4`” — PASS. The planned test checks the estimator result and the expected value through the aggregator.
+4. **R3(b) — Absent-gas test.** “turned into a PIN that records the current 0.0 as a known defect” — Dropping the test or pinning `0.0` leaves the fabricated value accepted.
+5. **R3 — Skip-call mutant.** “comment out the `compute` call” — If the copy still reads `stage_d.kinetic_power_loss_pct`, the mutant crashes on the unbound `stage_d`. Skip both the call and its dependent copy so the test fails on the returned `0.0`.
+
+REDESIGN

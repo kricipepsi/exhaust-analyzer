@@ -20,14 +20,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-808` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix persistent lean cosurvival 808 |
-| `T-AUD-809` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix dead cat dual idle 809 |
-| `T-AUD-810` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | logic fix overwhelmed variable lambda 810 |
-| `T-AUD-815` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | logic fix nf gate confirmed dtc set 815 |
-| `T-AUD-819` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix abort not assessed 819 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
-| `T-AUD-817` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix overheating ect gating 817 |
-| `T-AUD-822` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix misfire regex p0312 822 |
-| `T-AUD-823` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix cat override has catalyst 823 |
 | `T-AUD-826` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix maf per litre rpm floor 826 |
 | `T-AUD-827` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix nofire low certainty 827 |
 | `T-AUD-828` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix suppress gaslab dict or object 828 |
@@ -48,29 +41,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-808` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Rule 8.9 keeps `LEAN_MIXTURE` when the lean condition persists at high idle.
   `repo\apps\wired\audit_tasks/T-AUD-808_logic_fix_persistent_lean_cosurvival_808(2).md`
 
-**`T-AUD-809` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — In `resolution.py` Rule 7.6, a reading that is dead at both speeds (`has_dead_both`) gets `CATALYST_OVERWHELMED` even when no catalyst box matched it.
-  `repo\apps\wired\audit_tasks/T-AUD-809_logic_fix_dead_cat_dual_idle_809(2).md`
-
-**`T-AUD-810` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — In `resolution.py` Rule 7.6, the fuel-control precondition (λ in [0.98, 1.02] at both speeds) removes only `CATALYST_NOT_LIGHTING_OFF`.
-  `repo\apps\wired\audit_tasks/T-AUD-810_logic_fix_overwhelmed_variable_lambda_810(2).md`
-
-**`T-AUD-815` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The DTC DSL gains a strategy `only_codes`: satisfied when every confirmed DTC is in the row's list (an empty list means no confirmed DTC).
-  `repo\apps\wired\audit_tasks/T-AUD-815_logic_fix_nf_gate_confirmed_dtc_set_815(2).md`
-
-**`T-AUD-819` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — An aborted session reports `severity_level="NOT_ASSESSED"`, a new `SeverityLevel` member, never `OPTIMAL_HEALTH`.
-  `repo\apps\wired\audit_tasks/T-AUD-819_logic_fix_abort_not_assessed_819(2).md`
-
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
-
-**`T-AUD-817` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — OV-001's `ect_c ge 108` row and OV-004's `ect_c gt 110` row are GATING, so an rpm row alone never fires an overheating rule.
-  `repo\apps\wired\audit_tasks/T-AUD-817_logic_fix_overheating_ect_gating_817(1).md`
-
-**`T-AUD-822` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `_P030X_RE` in `fault_atlas_router.py` matches P0300-P0312 (`labs/comlab/comlab/config/tag_discriminator.yaml`), so a flashing MIL with P0310-P0312 gets the catalyst-damage override.
-  `repo\apps\wired\audit_tasks/T-AUD-822_logic_fix_misfire_regex_p0312_822(1).md`
-
-**`T-AUD-823` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `apply_catalyst_damage_override()` changes nothing when the vehicle has no catalyst (`has_catalyst` false), per `wiki/02_lab_input_contract.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-823_logic_fix_cat_override_has_catalyst_823(1).md`
 
 **`T-AUD-826` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `integration_shim.py::_maf_per_litre` returns `None` below 650 rpm, the lower edge of Stabilised Idle (`labs/obdlab/wiki/OBDLab_KG_Wiki.md`: 650-900 RPM, warm), as it already does above 1100 rpm.
   `repo\apps\wired\audit_tasks/T-AUD-826_logic_fix_maf_per_litre_rpm_floor_826(1).md`
@@ -84,5 +56,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 ## Distribution
 
 - **3/5** — 1: T-AUD-824
-- **2/5** — 7: T-AUD-756, T-AUD-805, T-AUD-808, T-AUD-809, T-AUD-810, T-AUD-815, T-AUD-819
-- **1/5** — 7: T-AUD-816, T-AUD-817, T-AUD-822, T-AUD-823, T-AUD-826, T-AUD-827, T-AUD-828
+- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-808
+- **1/5** — 4: T-AUD-816, T-AUD-826, T-AUD-827, T-AUD-828
