@@ -13,6 +13,7 @@ Source: COMLab_LLD.md §6.1.
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -79,14 +80,10 @@ class HorizonContextInjector:
         number_of_banks = vin_dna.number_of_banks
 
         masks = self._load_masks()
-        # WHY: MODERN (MY≥2010) uses default lab settings; no era-specific
-        # thresholds are applied, matching the undecodable-VIN empty-mask path.
-        # T-FX-PURGE-1.
-        if resolved_horizon == Horizon.MODERN:
-            threshold_mask = self._default_mask
-        else:
-            horizon_key = resolved_horizon.value  # lld: §6.1
-            threshold_mask = masks.get("horizons", {}).get(horizon_key, {})
+        # WHY: read every horizon, MODERN included, as the aggregator reads it,
+        # and deep-copy so a caller cannot mutate the cached masks. T-AUD-671 D12.
+        horizon_key = resolved_horizon.value  # lld: §6.1
+        threshold_mask = copy.deepcopy(masks.get("horizons", {}).get(horizon_key, {}))
 
         return HorizonContext(
             resolved_horizon=resolved_horizon,

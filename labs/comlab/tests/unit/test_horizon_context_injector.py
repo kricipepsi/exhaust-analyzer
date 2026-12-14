@@ -120,15 +120,21 @@ class TestFromVehicleDNA:
 
         assert ctx.number_of_banks == 2
 
-    def test_modern_returns_default_empty_mask(self, masks_yaml_path):
-        """T-FX-PURGE-1: MODERN (MY≥2010) → default lab settings (empty mask)."""
-        injector = HorizonContextInjector(masks_yaml_path)
+    def test_modern_returns_aggregator_mask(self, era_masks_path):
+        """T-AUD-671 D12: MODERN returns the mask the aggregator reads (_load_masks())."""
+        from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
+
+        injector = HorizonContextInjector(era_masks_path)
         vin_dna = _make_vin_dna_stub(resolved_horizon=Horizon.MODERN)
         vehicle_dna = _make_vehicle_dna_stub(vin_dna=vin_dna)
 
         ctx = injector.from_vehicle_dna(vehicle_dna)
 
-        assert ctx.threshold_mask == {}
+        aggregator = LabPipelineAggregator(masks_yaml_path=era_masks_path)
+        agg_modern = aggregator._injector._load_masks()["horizons"]["HORIZON_MODERN"]
+        assert ctx.threshold_mask == agg_modern
+        assert ctx.threshold_mask != {}
+        assert ctx.threshold_mask["gas_lab_thresholds"]["lambda_tolerance"] == 0.02
 
     def test_legacy_still_loads_era_mask(self, masks_yaml_path):
         """T-FX-PURGE-1: in-scope parity — LEGACY unchanged."""
@@ -150,14 +156,15 @@ class TestFromVehicleDNA:
 
         assert ctx.threshold_mask["routing_rigor"] == "MEDIUM"
 
-    def test_mask_is_cached(self, masks_yaml_path):
+    def test_mask_is_equal_not_shared(self, masks_yaml_path):
         injector = HorizonContextInjector(masks_yaml_path)
         vehicle_dna = _make_vehicle_dna_stub()
 
         ctx1 = injector.from_vehicle_dna(vehicle_dna)
         ctx2 = injector.from_vehicle_dna(vehicle_dna)
 
-        assert ctx1.threshold_mask is ctx2.threshold_mask
+        assert ctx1.threshold_mask == ctx2.threshold_mask
+        assert ctx1.threshold_mask is not ctx2.threshold_mask
 
 
 # ---------------------------------------------------------------------------
