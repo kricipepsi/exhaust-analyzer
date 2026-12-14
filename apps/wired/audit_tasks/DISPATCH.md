@@ -18,20 +18,14 @@ operator starts it detached and the agent reads the verdict from the manifest.
 |---|---|---|---|---|---|---|
 | `T-AUD-824` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | logic fix stage d power loss 824 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
-| `T-AUD-803` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix vvt catch all dtc gated 803 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-808` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix persistent lean cosurvival 808 |
 | `T-AUD-809` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix dead cat dual idle 809 |
 | `T-AUD-810` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | logic fix overwhelmed variable lambda 810 |
 | `T-AUD-815` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | logic fix nf gate confirmed dtc set 815 |
-| `T-AUD-818` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix symptom without dna 818 |
 | `T-AUD-819` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix abort not assessed 819 |
-| `T-AUD-820` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix reported score margin 820 |
-| `T-AUD-825` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix horizon injector copy 825 |
-| `T-AUD-814` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ef004 p0606 gating 814 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-817` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix overheating ect gating 817 |
-| `T-AUD-821` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix vpwr rail before returns 821 |
 | `T-AUD-822` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix misfire regex p0312 822 |
 | `T-AUD-823` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix cat override has catalyst 823 |
 | `T-AUD-826` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix maf per litre rpm floor 826 |
@@ -48,9 +42,6 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
-**`T-AUD-803` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A valid idle reading that no specific GASLab box matches classifies `UNCLASSIFIED`, not `VVT_FAILURE`.
-  `repo\apps\wired\audit_tasks/T-AUD-803_logic_fix_vvt_catch_all_dtc_gated_803(2).md`
-
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
 
@@ -66,29 +57,14 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-815` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The DTC DSL gains a strategy `only_codes`: satisfied when every confirmed DTC is in the row's list (an empty list means no confirmed DTC).
   `repo\apps\wired\audit_tasks/T-AUD-815_logic_fix_nf_gate_confirmed_dtc_set_815(2).md`
 
-**`T-AUD-818` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The Primary Symptom inputs render whether or not the DNA / VIN box is ticked, and `triage` stays in the payload whenever a symptom is selected (CHARTER B1).
-  `repo\apps\wired\audit_tasks/T-AUD-818_logic_fix_symptom_without_dna_818(2).md`
-
 **`T-AUD-819` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — An aborted session reports `severity_level="NOT_ASSESSED"`, a new `SeverityLevel` member, never `OPTIMAL_HEALTH`.
   `repo\apps\wired\audit_tasks/T-AUD-819_logic_fix_abort_not_assessed_819(2).md`
 
-**`T-AUD-820` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Margin abstention and the differential-sibling order in `fault_atlas_router.py` use the reported (capped) score, `_reported_score`, not the raw `score`.
-  `repo\apps\wired\audit_tasks/T-AUD-820_logic_fix_reported_score_margin_820(2).md`
-
-**`T-AUD-825` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `HorizonContextInjector.from_vehicle_dna()` returns a context that does not alias the loaded masks and gives the HORIZON_MODERN mask the aggregator uses (`_load_masks()`).
-  `repo\apps\wired\audit_tasks/T-AUD-825_logic_fix_horizon_injector_copy_825(2).md`
-
-**`T-AUD-814` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — EF-004's P0606 DTC row is `GATING`, as the rule's own description says (the ECU internal DTC alone gates this rule), so EF-004 does not fire without P0606.
-  `repo\apps\wired\audit_tasks/T-AUD-814_logic_fix_ef004_p0606_gating_814(1).md`
-
-**`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt 120`, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, >= 120 °C) never gives a no-fault verdict.
+**`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
 
 **`T-AUD-817` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — OV-001's `ect_c ge 108` row and OV-004's `ect_c gt 110` row are GATING, so an rpm row alone never fires an overheating rule.
   `repo\apps\wired\audit_tasks/T-AUD-817_logic_fix_overheating_ect_gating_817(1).md`
-
-**`T-AUD-821` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `perception_contradiction.detect` appends `QUALIFIER_RAIL_OUT_OF_BAND` when VPWR is below `_VPWR_LOW_V` before its early returns, so the qualifier is present on every path.
-  `repo\apps\wired\audit_tasks/T-AUD-821_logic_fix_vpwr_rail_before_returns_821(1).md`
 
 **`T-AUD-822` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `_P030X_RE` in `fault_atlas_router.py` matches P0300-P0312 (`labs/comlab/comlab/config/tag_discriminator.yaml`), so a flashing MIL with P0310-P0312 gets the catalyst-damage override.
   `repo\apps\wired\audit_tasks/T-AUD-822_logic_fix_misfire_regex_p0312_822(1).md`
@@ -108,5 +84,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 ## Distribution
 
 - **3/5** — 1: T-AUD-824
-- **2/5** — 11: T-AUD-756, T-AUD-803, T-AUD-805, T-AUD-808, T-AUD-809, T-AUD-810, T-AUD-815, T-AUD-818, T-AUD-819, T-AUD-820, T-AUD-825
-- **1/5** — 9: T-AUD-814, T-AUD-816, T-AUD-817, T-AUD-821, T-AUD-822, T-AUD-823, T-AUD-826, T-AUD-827, T-AUD-828
+- **2/5** — 7: T-AUD-756, T-AUD-805, T-AUD-808, T-AUD-809, T-AUD-810, T-AUD-815, T-AUD-819
+- **1/5** — 7: T-AUD-816, T-AUD-817, T-AUD-822, T-AUD-823, T-AUD-826, T-AUD-827, T-AUD-828
