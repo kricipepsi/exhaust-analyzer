@@ -1539,7 +1539,7 @@ def _translate_to_output(
             "differential_siblings": [],
         }
         severity = _NO_FAULT_SEVERITY
-        confidence_rating = "HIGH_ASSURANCE"
+        confidence_rating = "LOW_CERTAINTY"
         # Backward-compat alias keys the test suite reads against.
         # ``fault_id`` mirrors ``fault_code``; ``ui_diagnostic_string`` mirrors
         # ``display_headline``; ``confidence`` mirrors ``confidence_score``.
