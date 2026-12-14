@@ -300,7 +300,7 @@ RK0297,K0238,apps/wired/wired/composition.py,803,fallback cylinder count,4,cylin
 RK0298,K0240,apps/wired/wired/composition.py,805,fallback engine displacement,2.0,L,fallback DNA when vin_dna absent/incomplete,INTERNAL_PARAMETER,,RK0293,
 RK0300,K0421,apps/ui/app.py,337,VIN length,17,characters,ISO 3779 VIN,ANALYSER_SPEC,,RK0290,
 RK0301,K0423,apps/ui/app.py,395,fallback cylinder count,4,cylinders,basic mode default,INTERNAL_PARAMETER,apps/ui/4DLab_UI_FieldMap.md §1.6,RK0291,
-RK0302,K0427,apps/ui/app.py,445,Streamlit column layout geometry,,,,NON_DOMAIN,,,
+RK0302,K0427,apps/ui/app.py,444,Streamlit column layout geometry,,,,NON_DOMAIN,,,
 RK0303,K0431,apps/ui/app.py,470,Streamlit column layout geometry,,,,NON_DOMAIN,,,
 RK0304,K0432,apps/ui/app.py,482,Streamlit column layout geometry,,,,NON_DOMAIN,,,
 RK0305,K0433,apps/ui/app.py,484,Streamlit number_input step/format presentation,,,,NON_DOMAIN,,,

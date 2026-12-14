@@ -422,11 +422,11 @@ K0422,apps/ui/app.py,390,80d66f8fd3,NON_DOMAIN,"active_number_of_banks, active_d
 K0423,apps/ui/app.py,395,0ab35c9b2d,,active_cylinder_count = 4
 K0424,apps/ui/app.py,412,078d19b7af,NON_DOMAIN,"index=0,"
 K0425,apps/ui/app.py,426,b8b5745ece,NON_DOMAIN,"dtc_mem_status = _check_radio([""Normal"", ""Recently cleared (<50 mi)""], ""dtc_memory_status"", default_index=0, help_text=""🗒️ DTC Memory Status"", help_str=FIELD_HELP[""dtc_memory_status""].get_tooltip())"
-K0426,apps/ui/app.py,440,07daabcecc,NON_DOMAIN,"help=FIELD_HELP[""triage_tier_1""].get_tooltip()"
-K0427,apps/ui/app.py,445,81b5da583b,,with body:
-K0428,apps/ui/app.py,464,8882632b7f,NON_DOMAIN,
-K0429,apps/ui/app.py,466,12c4ccf833,NON_DOMAIN,"triage_engine_state = _check_radio([""Running"", ""Cranking"", ""Won't start""], ""engine_state"", default_index=0, help_text=""Engine state"", help_str=FIELD_HELP[""triage_engine_state""].get_tooltip())"
-K0430,apps/ui/app.py,467,cefa0bbed2,NON_DOMAIN,"triage_engine_state = _check_radio([""Running"", ""Cranking"", ""Won't start""], ""engine_state"", default_index=0, help_text=""Engine state"", help_str=FIELD_HELP[""triage_engine_state""].get_tooltip())"
+K0426,apps/ui/app.py,439,c78f8827df,NON_DOMAIN,"index=0,"
+K0427,apps/ui/app.py,444,c921b04f46,,"pad, body = st.columns([0.06, 0.94])"
+K0428,apps/ui/app.py,463,6692d051ff,NON_DOMAIN,"triage_tier_2 = st.selectbox(""Subfield filter (Tier 2)"", options=allowed_t2, index=0, help=FIELD_HELP[""triage_tier_2""].get_tooltip())"
+K0429,apps/ui/app.py,465,54dbc9da0e,NON_DOMAIN,"triage_occurs_during = _check_radio([""Always"", ""Cold only"", ""Hot only"", ""Intermittent""], ""occurs_during"", default_index=0, help_text=""Occurs during"", help_str=FIELD_HELP[""triage_occurs_during""].get_tooltip())"
+K0430,apps/ui/app.py,466,12c4ccf833,NON_DOMAIN,"triage_engine_state = _check_radio([""Running"", ""Cranking"", ""Won't start""], ""engine_state"", default_index=0, help_text=""Engine state"", help_str=FIELD_HELP[""triage_engine_state""].get_tooltip())"
 K0431,apps/ui/app.py,470,c26e9dcd53,,"col_main, col_verdict = st.columns([0.65, 0.35])"
 K0432,apps/ui/app.py,482,01999abea9,,"gc1, gc2, gc3 = st.columns(3)"
 K0433,apps/ui/app.py,484,41722aa815,,"gas_low_co = st.number_input(""CO (%)"", min_value=GAS_CO_MIN, max_value=GAS_CO_MAX, value=None, step=0.01, format=""%.2f"", key=""gas_co"", help=FIELD_HELP[""gas_co""].get_tooltip())"
