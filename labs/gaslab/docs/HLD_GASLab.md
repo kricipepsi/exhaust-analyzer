@@ -205,6 +205,9 @@ When `reading_high` is absent the engine still classifies on the idle reading al
 | Schema drift | 0 enum drift between ontology and `GAS_VOCABULARY.md` |
 | Determinism | Same inputs → same output always (frozen models; `process()` re-reads `gas_lab_ontology.yaml` on every call, which is file I/O but deterministic while the file is unchanged, T-AUD-16) |
 
+- **KR1 (95 % of the synthetic boundary grid):** not enforced yet — tracked in row T-AUD-758.
+- **KR2 (zero cross-lab Python imports):** enforced by `labs/gaslab/tests/unit/test_t_aud_722_kr2_import_isolation.py`.
+
 ---
 
 ## 9. Known Gaps
