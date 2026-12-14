@@ -5,8 +5,7 @@ against GASLab's ``lambda_chem`` (Brettschneider ground truth). When they
 diverge beyond the era lambda tolerance while gas chemistry is near-normal,
 surfaces an O2-sensor-bias finding.
 
-Source: data_flow_report.md §4 OBDLab OUT, Sensor_Fault_Family.md §Lambda Truth filter,
-COMLab_Lab_Input_Reference.md §Perception vs Truth axis.
+Source: data_flow_report.md §4 OBDLab OUT; wiki: 03_vehicle_dna_pruning.md (perception-vs-truth axis).
 """
 
 from __future__ import annotations
@@ -49,9 +48,9 @@ _VPWR_HIGH_V: float = 15.0  # wiki: 02_lab_input_contract.md §2a — high rail 
 _LAMBDA_DELTA_PRECISION_DIGITS: int = 6  # no wiki source (cited COMLab_Lab_Input_Reference.md does not exist; T-AUD-745)
 _LAMBDA_TRUTH_FILTER_LOW: float = 0.90  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
 _LAMBDA_TRUTH_FILTER_HIGH: float = 1.10  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
-_COMPENSATED_RICH_STOICH_LOW: float = 0.95  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md
-_COMPENSATED_RICH_STOICH_HIGH: float = 1.05  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md
-_COMPENSATED_RICH_RAILED_TRIM_PCT: float = -15.0  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md line 49
+_COMPENSATED_RICH_STOICH_LOW: float = 0.95  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
+_COMPENSATED_RICH_STOICH_HIGH: float = 1.05  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
+_COMPENSATED_RICH_RAILED_TRIM_PCT: float = -15.0  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
 _COMPENSATED_RICH_BASE_CONFIDENCE: float = 0.75  # wiki: T-P6-6a — 3-gate baseline
 _COMPENSATED_RICH_CONFIRMED_CONFIDENCE: float = 0.90  # wiki: T-P6-6a — perception axis confirms
 
@@ -265,9 +264,9 @@ def detect_compensated_rich(
 
     AND-gate (all must be true):
     1. ``lambda_chem`` ∈ [0.95, 1.05] — true stoich window
-       wiki: ERR-RM-003_Leaking_Fuel_Injector.md §Diagnostic Fingerprint
+       wiki: 05_fault_taxonomy.md ERR-RM-003 row (strongly negative trim); window: no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
     2. ``total_trim_correction_delta`` < −15 % — railed negative
-       wiki: ERR-RM-003_Leaking_Fuel_Injector.md line 49
+       no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
     3. ``rich_dtc_present`` — P0172 or P0175 confirms ECU perception of rich
        wiki: DTC_VOCABULARY §8 — RICH_HISTORY
 
@@ -286,7 +285,7 @@ def detect_compensated_rich(
         return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)
 
     # Gate 2 — railed-negative trim
-    # wiki: ERR-RM-003_Leaking_Fuel_Injector.md line 49 (threshold −15 %)
+    # threshold −15 %: no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
     if total_trim_correction_delta >= _COMPENSATED_RICH_RAILED_TRIM_PCT:
         return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)
 

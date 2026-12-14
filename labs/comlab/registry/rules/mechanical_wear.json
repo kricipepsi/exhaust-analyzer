@@ -328,7 +328,7 @@
         {
           "state": "POA_SIGNATURE",
           "tier": "GATING",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_11"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_11"
         }
       ],
       "obd_evidence": [
@@ -338,7 +338,7 @@
           "value": 500.0,
           "tier": "DEFINITIVE",
           "units": "ppm",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_11"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_11"
         },
         {
           "pid": "high_idle_hc",
@@ -346,7 +346,7 @@
           "value": 250.0,
           "tier": "GATING",
           "units": "ppm",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_11"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_11"
         },
         {
           "pid": "lambda_chem",
@@ -354,7 +354,7 @@
           "value": 0.94,
           "tier": "SUGGESTIVE",
           "units": "lambda",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_11"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_11"
         }
       ],
       "dtc_evidence": [],
@@ -364,7 +364,7 @@
         "case_044"
       ],
       "source_wiki_refs": [
-        "OilburnCases.md \u00a7P_NEW_11",
+        "planning/OilburnCases.md \u00a7P_NEW_11",
         "GAS_VOCABULARY \u00a73"
       ]
     },
@@ -376,7 +376,7 @@
         {
           "state": "POA_SIGNATURE",
           "tier": "GATING",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_13"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_13"
         }
       ],
       "obd_evidence": [
@@ -386,7 +386,7 @@
           "value": 500.0,
           "tier": "DEFINITIVE",
           "units": "ppm",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_13"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_13"
         },
         {
           "pid": "co",
@@ -394,7 +394,7 @@
           "value": 0.1,
           "tier": "DEFINITIVE",
           "units": "%",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_13"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_13"
         },
         {
           "pid": "lambda_chem",
@@ -402,7 +402,7 @@
           "value": 0.99,
           "tier": "GATING",
           "units": "lambda",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_13"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_13"
         },
         {
           "pid": "lambda_chem",
@@ -410,7 +410,7 @@
           "value": 1.01,
           "tier": "DEFINITIVE",
           "units": "lambda",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_13"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_13"
         },
         {
           "pid": "high_idle_hc",
@@ -418,7 +418,7 @@
           "value": 200.0,
           "tier": "GATING",
           "units": "ppm",
-          "wiki_ref": "OilburnCases.md \u00a7P_NEW_13"
+          "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_13"
         }
       ],
       "dtc_evidence": [],
@@ -428,7 +428,7 @@
         "case_044"
       ],
       "source_wiki_refs": [
-        "OilburnCases.md \u00a7P_NEW_13",
+        "planning/OilburnCases.md \u00a7P_NEW_13",
         "GAS_VOCABULARY \u00a73"
       ]
     },

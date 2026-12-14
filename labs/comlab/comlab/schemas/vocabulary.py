@@ -190,7 +190,7 @@ class DownstreamTrimRole(StrEnum):
     evidence of a healthy upstream sensor — the downstream loop may be actively
     masking drift.
 
-    Source: O2_MODEL_STRATEGY.md §3; Osensorguide.md §2.
+    Source: no wiki source (cited O2_MODEL_STRATEGY.md and Osensorguide.md do not exist; T-AUD-772).
     """
 
     NONE = "NONE"  # wiki: vinlab/docs/VIN_VOCABULARY.md §DownstreamTrimRole — no downstream sensor or role not assigned

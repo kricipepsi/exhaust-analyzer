@@ -58,7 +58,7 @@ class EmissionsConfiguration(BaseModel):
 
     upstream_o2_type: UpstreamO2Type  # lld: §3.2
     downstream_o2_present: bool  # lld: §3.2
-    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — O2_MODEL_STRATEGY.md §3
+    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772)
     egr_equipped: bool  # lld: §3.2
 
     has_catalyst: bool = True  # lld: §3.2 — near-universal
@@ -192,14 +192,14 @@ class GasLabPayload(BaseModel):
        # consumer: perception_contradiction.select_perception_lambda (T-FX-7 no-OBD path)
     high_idle_hc: int | None = Field(
         default=None, ge=0, le=20000
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_co: float | None = Field(
         default=None, ge=0.0, le=15.0
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     # high_idle_co2/o2/nox are not mirrored: no COMLab or registry reader (F-C4-5, T-AUD-4p).
     high_idle_lambda: float | None = Field(
         default=None, ge=0.5, le=2.5
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     # decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
     pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)
     pre_post_cat_co_delta_pct: float | None = Field(default=None, ge=0.0)
@@ -532,8 +532,8 @@ class OrchestratorInboundRequest(BaseModel):
     obd_live_data: OBDLiveDataPayload | None = None
     dtc_lab_output: DTCLabPayload | None = None
     symptom_dna: dict = Field(default_factory=dict)
-    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — O2_MODEL_STRATEGY.md §3; populated by T-FX-10
-    has_catalyst: bool = True  # lld: §3.2 — O2_MODEL_STRATEGY.md §9.1; populated by T-FX-11
+    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772); populated by T-FX-10
+    has_catalyst: bool = True  # lld: §3.2 — wiki: 02_lab_input_contract.md (has_catalyst row); populated by T-FX-11
     user_input_echo_audit: UserInputEchoAudit | None = None  # lld: §3.2 -- pass-through from assembler
     second_operating_point: SecondOperatingPointFrame | None = None
     # T-COMV2-DELTA-1 — additive; absent → byte-identical single-point path. wiki: delta-relations/01-08
