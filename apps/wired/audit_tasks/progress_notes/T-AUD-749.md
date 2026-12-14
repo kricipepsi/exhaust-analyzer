@@ -52,16 +52,18 @@
 ## Parallel-row interleave (facts, not touched)
 
 - T-AUD-714 and T-AUD-759 committed on the same branch while this row ran: `4ecc8c68`, `158a2548`, `93cafcee`,
-  `2aa77272`. My commit 1 was `b820b11b` (parent `2aa77272`). The reflog then shows `3ec8bbde HEAD@{0}: commit (amend)`:
-  another session amended my commit and folded `apps/wired/audit_tasks/results/RESULT_T-AUD-759.md` (+13/−1) into it.
-  I did not rewrite it back (no reset or amend of another row's work). The effective BASE of this row is `2aa77272`.
+  `2aa77272`, and later `73d1ab24`. My commit 1 is `b820b11b` (parent `2aa77272`). For a short time another session
+  amended it into `3ec8bbde` (it folded in `RESULT_T-AUD-759.md`). That session then undid the amend (reflog
+  `b820b11b HEAD@{2}: T-AUD-759: undo mistaken amend of T-AUD-749 commit`). Commit 1 now holds only this row's 4
+  files. The effective BASE of this row is `2aa77272`. Commit 2 is `b256faf9`. `73d1ab24` (T-AUD-759) lies between
+  them, so `HEAD~2` in step 2 resolves to `b820b11b`, not to the base.
 
 ## VERIFICATION GATE
 
 | step | command | result |
 |---|---|---|
 | 1 | `F-D1-18.py \| grep 'rest by file'` | `rest by file: {'labs/comlab/comlab/schemas/ingestion.py': 25}` (base: fault_atlas_router 1, ingestion 41, response 1). The 25 are lines 151-253 (T-AUD-710). response.py and fault_atlas_router.py keys gone. |
-| 2 | comment-only check, `git diff 2aa77272 3ec8bbde -U0 -- '*.py'` (and run again as `HEAD~2` after commit 2) | only `comment-check-done` |
+| 2 | comment-only check, `git diff 2aa77272 -U0 -- '*.py'` (the real base) and as written (`HEAD~2` = `b820b11b`) | only `comment-check-done` in both runs |
 | 3 | `pytest -p no:cacheprovider -q registry tests` in labs/comlab | `1100 passed, 5 skipped in 9.45s`, no failed/error (base in spec 1093: the +7 come from parallel rows; this row adds no test); case_library.html restored |
 | 4 | `git status --porcelain` | after commit 2: empty for this row's files |
 | gate | `py_compile`, `ruff check`, `ruff check --select S`, pyright on the 3 .py files | compiled; `All checks passed!` ×2; `0 errors, 0 warnings, 0 informations` |

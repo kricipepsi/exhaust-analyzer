@@ -29,7 +29,7 @@ four R2 rows. `_MARGIN_EPSILON` cites `09_calibration_confidence.md §CONCEPT_AB
 - Step 1 base: `{'...fault_atlas_router.py': 1, '...ingestion.py': 41, '...response.py': 1}`; after:
   `rest by file: {'labs/comlab/comlab/schemas/ingestion.py': 25}`. All 25 are on lines 151-253. The previous decisive
   failure (in-scope lines in `uncited_literals`) is gone.
-- Step 2: only `comment-check-done`, both against the real parent (`git diff 2aa77272 3ec8bbde`) and as written.
+- Step 2: only `comment-check-done`, against the real base (`git diff 2aa77272`) and as written (`HEAD~2` is `b820b11b`, because parallel commit `73d1ab24` lies between my two commits).
 - Step 3: `1100 passed, 5 skipped in 9.45s`, no failed or error. case_library.html restored.
 - Step 4: see § Pre-existing changes preserved.
 - ruff: `All checks passed!` ×2; pyright `0 errors, 0 warnings, 0 informations`.
@@ -39,7 +39,7 @@ four R2 rows. `_MARGIN_EPSILON` cites `09_calibration_confidence.md §CONCEPT_AB
 |---|---|---|
 | 1 | MET (step 2); PARTIAL by its letter (step 1) | Step 1 keeps `ingestion.py: 25`. All 25 are T-AUD-710 lines 151-253. No in-scope line is left (soft finding 1). |
 | 2 | MET | step 3: `1100 passed, 5 skipped` |
-| 3 | MET with one note | `git diff 2aa77272 3ec8bbde --stat` lists the 4 in-scope files plus `apps/wired/audit_tasks/results/RESULT_T-AUD-759.md`. A parallel session folded that file into my commit by amend (reflog `3ec8bbde HEAD@{0}: commit (amend)` over my `b820b11b`). I did not write it. |
+| 3 | MET | `git show --stat b820b11b`: only the 4 in-scope files. `git diff 2aa77272 --stat`: those 4 plus this row's note, blocker and RESULT, and `RESULT_T-AUD-759.md` from parallel commit `73d1ab24`. A parallel session amended commit 1 for a short time, then undid it (reflog: `T-AUD-759: undo mistaken amend of T-AUD-749 commit`). |
 
 ## Decisions the task did not specify
 - `_MARGIN_EPSILON` cites 09 §CONCEPT_ABSTAIN (states 1e-9), not a design row as Context suggested. R2 applies only when no section states the value (soft finding 3).
@@ -50,11 +50,10 @@ four R2 rows. `_MARGIN_EPSILON` cites `09_calibration_confidence.md §CONCEPT_AB
 
 ## Pre-existing changes preserved
 Parallel rows T-AUD-714 and T-AUD-759 committed on this branch during the run (`4ecc8c68`, `158a2548`, `93cafcee`,
-`2aa77272`). I left them alone. I did not undo the amend of my commit 1.
+`2aa77272`, `73d1ab24`). I left them alone. `git status --porcelain` is empty after this row's commits.
 
 ## Rollback
-`git revert` of this row's two commits on `audit-T-AUD-fixes-20261211`. Commit 1 also holds the T-AUD-759 RESULT
-edit, so a revert of it must keep that file.
+`git revert` of this row's two commits on `audit-T-AUD-fixes-20261211`. Revert commit 1 (`b820b11b`) and the note commits. Do not revert `73d1ab24`.
 
 ## Remaining risks or uncertainties
 - F-D1-18 COMLab is closed only after T-AUD-710 (lines 151-253).
@@ -62,7 +61,12 @@ edit, so a revert of it must keep that file.
 - Wish (out of scope): the existing `§2a` citation on ingestion.py:347 names a section that states no 18 V bound.
 
 ## Branch and log
+```
+$ git branch --show-current
 audit-T-AUD-fixes-20261211
-73d1ab24 docs(T-AUD-759): RESULT branch, log and interleaving record
+$ git log --oneline 2aa77272..HEAD   (before the correction commit)
+b256faf9 docs(T-AUD-749): progress note, soft blocker record and result
+73d1ab24 docs(T-AUD-759): RESULT branch, log and interleaving record   (parallel row)
 b820b11b docs(T-AUD-749): cite the COMLab wiki on ingestion.py 342-408, response.py:127 and _MARGIN_EPSILON (F-D1-18 slice B)
-(commit 2, the note and this RESULT, follows this line; see `git log --oneline 2aa77272..HEAD`.)
+```
+The third commit, `docs(T-AUD-749): correct the amend record`, corrects this RESULT and the note after the parallel session undid the amend.
