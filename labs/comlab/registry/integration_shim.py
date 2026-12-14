@@ -402,7 +402,11 @@ def _resolve_pid_from_payload(payload: dict[str, Any], pid_name: str) -> float |
     return None
 
 
-_GATED_LIVE_TRIMS = frozenset({"shrtft1", "longft1", "shrtft2", "longft2"})
+_GATED_LIVE_TRIMS = frozenset({
+    "shrtft1", "longft1", "shrtft2", "longft2",
+    # T-AUD-672 D9: the workshop trim channels are live trims too (CHARTER B5; wiki 07_pipeline_stages.md:88-89).
+    "stft_idle_pct", "ltft_idle_pct", "stft_2500_pct", "ltft_2500_pct", "stft_load_pct", "ltft_load_pct",
+})
 
 
 _FF_TRIM_FIELDS = frozenset({"short_term_ft1", "long_term_ft1"})
