@@ -19,9 +19,10 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-919` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | gaslab register resync 919 |
+| `T-AUD-924` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | comlab code register resync 924 |
+| `T-AUD-925` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | rest code register resync 925 |
+| `T-AUD-926` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | comlab docs wiki register resync 926 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
-| `T-AUD-827` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix nofire low certainty 827 |
-| `T-AUD-828` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix suppress gaslab dict or object 828 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -36,16 +37,19 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-919` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The GASLab claim registers match the code, docs and wiki after tonight's GASLab rows (T-AUD-803, 804, 808, 809, 810), so every GASLab-scoped test of the register sweep passes.
   `repo\apps\wired\audit_tasks/T-AUD-919_gaslab_register_resync_919(2).md`
 
+**`T-AUD-924` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab code claim register matches the code after tonight's COMLab rows (T-AUD-814 to 828), so its register sweep cases and claim check pass.
+  `repo\apps\wired\audit_tasks/T-AUD-924_comlab_code_register_resync_924(2).md`
+
+**`T-AUD-925` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The rest-group code claim register (apps/wired, apps/ui, dtclab, obdlab) matches the code after tonight's rows, so its register sweep cases and claim check pass.
+  `repo\apps\wired\audit_tasks/T-AUD-925_rest_code_register_resync_925(2).md`
+
+**`T-AUD-926` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab docs and wiki claim registers match the documents after tonight's rows (T-AUD-819 OBD vocabulary line, T-AUD-822 wiki 07 line), so its register sweep cases and claim check pass.
+  `repo\apps\wired\audit_tasks/T-AUD-926_comlab_docs_wiki_register_resync_926(2).md`
+
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
 
-**`T-AUD-827` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The no-fire branch of `_translate_to_output` reports `LOW_CERTAINTY`, the band for a confidence below `_TIER_DEGRADED_MIN` (0.50, `lab_pipeline_aggregator.py`), not `HIGH_ASSURANCE`.
-  `repo\apps\wired\audit_tasks/T-AUD-827_logic_fix_nofire_low_certainty_827(1).md`
-
-**`T-AUD-828` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `integration_shim.py::_non_starter_gate` reads `suppress_gaslab` from a dict or an object, as `_perception_guarded` already reads its directive.
-  `repo\apps\wired\audit_tasks/T-AUD-828_logic_fix_suppress_gaslab_dict_or_object_828(1).md`
-
 ## Distribution
 
-- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-919
-- **1/5** — 3: T-AUD-816, T-AUD-827, T-AUD-828
+- **2/5** — 6: T-AUD-756, T-AUD-805, T-AUD-919, T-AUD-924, T-AUD-925, T-AUD-926
+- **1/5** — 1: T-AUD-816
