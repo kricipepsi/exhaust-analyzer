@@ -166,29 +166,13 @@ Scenario: The detector goes inert with no perception lambda at all
 ---
 
 ## Feature: Deterministic registry triage with a confidence floor
-*Tests: `unit/test_fault_atlas_router.py`, `unit/test_fault_atlas_router_registry_select.py`, `e2e/test_real_routing.py`*
+*Tests: `unit/test_fault_atlas_router.py`, `unit/test_t_aud_718_bdd_orphans.py`, `e2e/test_real_routing.py`*
 
 ```gherkin
-Scenario: A rule not targeting the resolved horizon is pruned
-  Given a registry rule whose target_horizons excludes HORIZON_LEGACY
-    And a session resolved to HORIZON_LEGACY
-  When the triage loop runs
-  Then that rule never reaches chemistry matching
-
 Scenario: The same request always produces the same verdict
   Given a fixed inbound request
   When the triage loop runs twice
   Then both runs select the same fault_id with the same confidence_score
-
-Scenario: No rule clearing the confidence floor yields no fault
-  Given a session where every candidate scores below 0.70
-  When the triage loop runs
-  Then the verdict is no_fault with severity OPTIMAL_HEALTH
-
-Scenario: A POA chemistry state injects the POA routing tag
-  Given a gas payload whose chemical_state is POA_SIGNATURE
-  When the triage loop runs
-  Then POA_HISTORY is appended to the working routing tags
 ```
 
 ---
@@ -221,17 +205,6 @@ Scenario: The winning fault is enriched from its KG node
   When the verdict is enriched
   Then fault_enrichment carries the component_group, impacted_subsystems,
        mechanical_failure_mode, and 1..8 ui_remediation_steps for that fault
-
-Scenario: Every registry fault has a KG node and vice versa
-  Given the loaded fault registry and the 13 per-family KG files
-  When the consistency check runs
-  Then every registry fault_id has exactly one KG node
-    And every KG fault_id appears in the registry
-
-Scenario: A duplicate fault_id across KG files fails at boot
-  Given two KG files declaring the same fault_id
-  When the KG is loaded
-  Then loading fails before the process is ready to serve
 ```
 
 ---
@@ -239,19 +212,7 @@ Scenario: A duplicate fault_id across KG files fails at boot
 ## Feature: Differential siblings panel
 *Tests: `unit/test_fault_atlas_router.py`*
 
-```gherkin
-Scenario: Runtime runner-ups and editor-curated siblings are merged
-  Given the triage loop produced runner-up faults
-    And the winning KG node lists editor-curated differential_siblings
-  When the siblings are assembled
-  Then both sources are unioned and deduplicated by fault_id
-    And the total is capped at 5
-
-Scenario: An editor-curated sibling that did not fire has no score
-  Given an editor-curated sibling absent from this session's runner-ups
-  When the siblings are assembled
-  Then that sibling appears with confidence_score null
-```
+*(Retired in T-AUD-718: v1 KG editor-curated siblings and `_merge_differential_siblings` were deleted in T-AUD-163, T-AUD-170, T-AUD-172 and T-AUD-173; v2 emits runtime-only siblings via `_build_v2_differential_siblings`.)*
 
 ---
 
