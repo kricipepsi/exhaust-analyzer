@@ -35,10 +35,14 @@ def test_ontology_stated_baseline_is_the_legal_idle_limit(ontology: dict) -> Non
 
 
 def test_collision_fires_above_co_0_3_with_cat(ontology: dict) -> None:
-    """CO 0.4 % with O2 > 2 % is the CO/O2 collision for a cat car (0.4 > 0.3; it was below the old 0.45)."""
-    reading = GasReading(hc=300, co=0.4, co2=10.0, o2=4.0, nox=80)
+    """CO 0.4 % with O2 > 2 % enters the CO/O2 collision for a cat car (0.4 > 0.3; below the old 0.45).
+
+    wiki: GASWIKI-04 §4.9 (CO + CO2 < ~15 % -> EXHAUST_AIR_LEAK) and GASWIKI-05 FAULT_EXHAUST_AIR_LEAK (HC normal);
+    nox=150 excludes Step 3 EXHAUST_AIR_LEAK so reverting co_tier_max to 0.45 fails this test.
+    """
+    reading = GasReading(hc=50, co=0.4, co2=10.0, o2=4.0, nox=150)
     chem, _ = classify(reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology)
-    assert chem == ChemicalSignature.RICH_MISFIRE
+    assert chem == ChemicalSignature.EXHAUST_AIR_LEAK
 
 
 @pytest.mark.parametrize(("co_high", "toa"), [(0.25, True), (0.40, False)])

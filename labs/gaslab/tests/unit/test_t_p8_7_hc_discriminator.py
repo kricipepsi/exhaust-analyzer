@@ -59,18 +59,20 @@ def test_exhaust_leak_normal_hc_routes_to_exhaust_air_leak(ontology):
 
 
 def test_high_hc_collision_routes_to_rich_misfire_not_exhaust_leak(ontology):
-    """HC > 100 + collision pattern + triangle > 16 -> RICH_MISFIRE, not EXHAUST_AIR_LEAK."""
-    reading = _reading(co=2.0, hc=650, co2=8.0, o2=7.7, nox=80)  # sum 17.7 > 17.5 (T-AUD-555)
+    """HC > 100 + collision pattern (CO + CO2 < 15, lambda < 1.0, CO > 1.0) -> RICH_MISFIRE, not EXHAUST_AIR_LEAK."""
+    # wiki: GASWIKI-05 FAULT_RICH_MISFIRE (CO > 1.0 %, lambda 0.883 < 1.0, HC high); sum 17.7 > 17.5 (T-AUD-555)
+    reading = _reading(co=7.0, hc=650, co2=7.9, o2=2.8, nox=80)
     result, validity = _classify(reading, ontology_=ontology)
     assert result == ChemicalSignature.RICH_MISFIRE
     assert validity == SampleValidity.EXTERNAL_O2_SUSPECT
 
 
 def test_high_hc_collision_triangle_normal_routes_to_rich_misfire(ontology):
-    """HC > 100 + collision + triangle <= 16 -> RICH_MISFIRE (unchanged path)."""
-    reading = _reading(co=1.0, hc=650, co2=12.0, o2=3.0, nox=80)
+    """HC > 100 + collision (CO + CO2 < 15, lambda < 1.0, CO > 1.0) + VALID triangle -> RICH_MISFIRE."""
+    # wiki: GASWIKI-05 FAULT_RICH_MISFIRE (CO > 1.0 %, O2 > 2.0 %, lambda 0.917 < 1.0, HC high)
+    reading = _reading(co=5.0, hc=650, co2=8.8, o2=2.2, nox=80)
     result, validity = _classify(reading, ontology_=ontology)
-    # triangle = 1.0 + 12.0 + 3.0 = 16.0 -> <= 16 -> RICH_MISFIRE
+    # triangle = 5.0 + 8.8 + 2.2 = 16.0 -> VALID; CO + CO2 = 13.8 < 15.0, HC > 100 -> R2(b) RICH_MISFIRE
     assert result == ChemicalSignature.RICH_MISFIRE
     assert validity == SampleValidity.VALID  # T-GASA-2 (F-C2-2): sum 16.0 is inside VALID [14, 17.5]
 
@@ -83,7 +85,8 @@ def test_hc_at_boundary_100_routes_to_exhaust_air_leak(ontology):
 
 
 def test_hc_101_routes_to_rich_misfire(ontology):
-    """HC just above Normal ceiling (101) -> RICH_MISFIRE."""
-    reading = _reading(co=2.0, hc=101, co2=8.0, o2=7.0, nox=30)
+    """HC just above Normal ceiling (101) with rich collision (lambda < 1.0, CO > 1.0) -> RICH_MISFIRE."""
+    # wiki: GASWIKI-05 FAULT_EXHAUST_AIR_LEAK (HC normal <= 100) vs FAULT_RICH_MISFIRE (CO > 1.0 %, lambda 0.909 < 1.0)
+    reading = _reading(co=6.0, hc=101, co2=8.8, o2=2.2, nox=30)
     result, validity = _classify(reading, ontology_=ontology)
     assert result == ChemicalSignature.RICH_MISFIRE

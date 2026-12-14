@@ -262,14 +262,14 @@ def test_collision_still_fires_when_hc_low(ontology: dict) -> None:
     """
     reading = _reading(
         hc=300,   # below WVT hc_threshold (1000)
-        co=2.0,   # above collision co_tier_max (0.3)
-        co2=10.0,
-        o2=4.0,   # above collision o2_threshold (2.0), below WVT (5.0)
+        co=4.5,   # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 % (above collision co_tier_max 0.3)
+        co2=9.4,
+        o2=2.1,   # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — O2 > 2.0 %, lambda 0.944 < 1.0
         nox=80,
     )
     dna = _dna()
     chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    # Triangle sum = 2.0 + 10.0 + 4.0 = 16.0 <= 16 → RICH_MISFIRE
+    # Triangle sum = 4.5 + 9.4 + 2.1 = 16.0 (VALID); lambda 0.944 < 1.0, CO > 1.0 % → RICH_MISFIRE
     assert chem == ChemicalSignature.RICH_MISFIRE, (
         f"collision should still fire when hc < 1000, got {chem}"
     )
@@ -1654,7 +1654,8 @@ def test_collision_tier_max_scales_with_catalyst(
     ontology: dict, co: float, co2: float, euro: str, has_catalyst: bool, collision: bool
 ) -> None:
     """vocab §10.2: tier_max is the active DNA-scaled tier (Euro 4 + cat 0.3, Euro 1 no-cat 1.5)."""
-    reading = _reading(hc=150, co=co, co2=co2, o2=2.4, nox=40)  # O2 > 2.0: wiki: GAS_WIKI §8.5
+    # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %, O2 > 2.0 %, lambda < 1.0 (0.972–0.982); nox=150 avoids Step 3 RICH_MISFIRE
+    reading = _reading(hc=2000, co=co, co2=co2, o2=2.1, nox=150)  # O2 > 2.0: wiki: GAS_WIKI §8.5
     dna = _dna(euro_emission_category=euro, has_catalyst=has_catalyst)
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
     assert (chem == ChemicalSignature.RICH_MISFIRE) is collision

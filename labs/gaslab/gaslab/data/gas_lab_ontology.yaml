@@ -37,14 +37,19 @@ reasoning_grammar:
   collision_rule:
     citation: "GAS_WIKI §8.5"
     description: >
-      CO and O2 both elevated is physically impossible in a single balanced
-      combustion event.  Disambiguated by the triangle: sum ~15 → RICH_MISFIRE;
-      sum > 16 → EXHAUST_AIR_LEAK.  EXHAUST_AIR_LEAK path additionally requires
-      HC Normal (§7.7) — high HC with the collision pattern is RICH_MISFIRE.
+      CO > tier_max and O2 > 2.0 % is physically impossible in a single balanced
+      combustion event.  First, CO + CO2 < 15.0 % with HC Normal (<= 100 ppm)
+      emits EXHAUST_AIR_LEAK (air dilution, GASWIKI-04 §4.9, GASWIKI-05
+      FAULT_EXHAUST_AIR_LEAK).  Otherwise, lambda_chem < 1.0 and CO > 1.0 %
+      emits RICH_MISFIRE (GASWIKI-05 FAULT_RICH_MISFIRE).  Otherwise the
+      collision rule returns nothing and classify continues.  Each return keeps
+      the triangle gate's sample_validity (T-GASA-2).
     co_tier_max: 0.3              # vocab: GAS_VOCABULARY §10.2 — Euro 4 with cat; legal idle CO 0.3 % (T-GASA-17 S001)
     co_tier_max_no_cat: 1.5       # vocab: GAS_VOCABULARY §10.2 — Euro 1 no-cat (mild_rich.max); used when has_catalyst is false
     o2_threshold: 2.0             # wiki: GAS_WIKI §8.5
-    triangle_sum_threshold: 16.0  # wiki: GAS_WIKI §8.5 — sum > 16 → EXHAUST_AIR_LEAK, ≤ 16 → RICH_MISFIRE
+    leak_co_co2_max: 15.0         # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 % air dilution -> EXHAUST_AIR_LEAK
+    rich_lambda_max: 1.0          # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — lambda < 1.0
+    rich_co_min: 1.0              # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
     hc_max: 100                   # wiki: GAS_WIKI §7.7 — EXHAUST_AIR_LEAK requires HC Normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max
 
   masking_rule:
