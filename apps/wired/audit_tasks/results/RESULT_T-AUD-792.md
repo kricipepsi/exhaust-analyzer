@@ -17,7 +17,10 @@ Branch and log:
 $ git -C C:/4DApp/repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C C:/4DApp/repo log --oneline 477a4501..HEAD
-(see the Commands executed section: commit 1 ce5a7f0d, commit 2 for the note, result and blocker record)
+<this commit> docs(T-AUD-792): progress note, result, blocker record
+82836170 docs(T-AUD-791): progress note and result
+ce5a7f0d fix(T-AUD-792): C9 abstains on a confirmed, pending or permanent DTC or the MIL on
+657ef5ae fix(T-AUD-791): no gas lambda fallback when OBD channel present with None lambda
 ```
 
 ## Files changed
@@ -37,7 +40,7 @@ $ git -C C:/4DApp/repo log --oneline 477a4501..HEAD
 ## Validation evidence
 - Step 1: `NOREPRO D1` (BASE: `REPRO D1`).
 - Step 2: `1 failed, 1107 passed, 5 skipped in 9.53s`. The failure is `test_t_aud_110_override_dtc_gating.py::test_c9_and_c5_overrides_honour_dtc_gating[pids1-NF-002-dtcs1-True]`. NEW module: `5 passed in 0.37s`.
-- Step 3: after commit 2 only the parallel row's lines remain: ` M labs/comlab/comlab/core/lab_pipeline_aggregator.py`, `?? apps/wired/audit_tasks/progress_notes/T-AUD-791.md`, `?? labs/comlab/tests/unit/test_t_aud_671_d6_cold_obd_no_fallback.py` (T-AUD-791; left alone).
+- Step 3: `git status --porcelain` is empty after commit 2. While this row ran, the parallel row T-AUD-791 committed its own files (`657ef5ae`, `82836170`) on the same branch.
 - Mutation: when I removed the `permanent_dtcs` trigger, `test_permanent_dtc_abstains` failed (`1 failed, 4 passed`).
 - pyright `0 errors`; ruff clean; `--select S` shows only S101 in the test (the same pytest idiom as the existing tests); isolation `violations: 0`; import sanity `import ok`.
 
@@ -46,7 +49,7 @@ $ git -C C:/4DApp/repo log --oneline 477a4501..HEAD
 |---|---|---|
 | 1 | MET | step 1 prints `NOREPRO D1` |
 | 2 | NOT MET | the NEW module has 5 passed, but the suite has 1 failure (T-AUD-110 NF-002/P0171 case), which R1 causes; see the blocker record |
-| 3 | MET with note | `git diff 477a4501 --stat` lists the 4 files in Files to touch plus `T-AUD-792.blocker.json`, which the header authorises without a Files-to-touch line |
+| 3 | MET with note | `git diff 477a4501 --stat` lists, for this row, the 4 files in Files to touch plus `T-AUD-792.blocker.json`, which the header authorises. The other 5 paths are T-AUD-791's commits `657ef5ae` and `82836170` (`lab_pipeline_aggregator.py`, `test_t_aud_671_d6_cold_obd_no_fallback.py`, its note and its result) |
 
 ## Decisions the task did not specify
 - `active_mil` is `None` when the key is absent or `None`, otherwise `bool(value)`. Only `True` blocks (hard absence).
@@ -55,10 +58,10 @@ $ git -C C:/4DApp/repo log --oneline 477a4501..HEAD
 - I committed the blocker record in commit 2 so that step 3 shows no lines for this row.
 
 ## Pre-existing changes preserved
-The parallel row T-AUD-791's files (listed under step 3) were not staged or edited.
+The parallel row T-AUD-791's files were not staged or edited; that row committed them itself.
 
 ## Rollback
-`git -C C:/4DApp/repo revert <commit 2> ce5a7f0d` on the task branch, or `git restore --source 477a4501 <path>`.
+`git -C C:/4DApp/repo revert <commit 2> ce5a7f0d` (only this row's commits; leave T-AUD-791's commits in place) on the task branch, or `git restore --source 477a4501 <path>`.
 
 ## Remaining risks or uncertainties
 - Cowork must rule on the T-AUD-110 case: flip `(_C9_HEALTHY, "NF-002", ["P0171"], True)` to `False` (NF-002 can no

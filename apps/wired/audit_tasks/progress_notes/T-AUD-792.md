@@ -73,7 +73,7 @@ I removed `or obs.permanent_dtcs` from the R1 guard, and then:
 |---|---|---|---|
 | 1 probe D1 | `NOREPRO D1` | `NOREPRO D1` (BASE: `REPRO D1 fault_code=NF-001 confidence=0.93 ...`) | PASS |
 | 2 COMLab suite | `passed`, no `failed`/`error` | `1 failed, 1107 passed, 5 skipped in 9.53s`; NEW module `5 passed in 0.37s` | FAIL (T-AUD-110 case, see Blocked) |
-| 3 `git status --porcelain` | none of this row's files | after commit 2: only the parallel row's lines (see RESULT) | PASS |
+| 3 `git status --porcelain` | none of this row's files | empty after commit 2 (T-AUD-791 committed its files on the same branch) | PASS |
 | py_compile, ruff | clean | `All checks passed!` | PASS |
 | ruff `--select S` | clean | shim clean; test: 5 × S101 `assert` (the same pattern as the existing `test_t_aud_266_c9_counters_unsupported.py`, 7 × S101) | PASS (pytest idiom) |
 | pyright | 0 errors | `0 errors, 0 warnings, 0 informations` | PASS |
