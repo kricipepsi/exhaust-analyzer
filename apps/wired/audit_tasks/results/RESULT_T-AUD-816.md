@@ -39,7 +39,7 @@ for code. Details: `progress_notes/T-AUD-816.md` § Blocked, record `progress_no
 |---|---|---|
 | 1 | NOT MET | Step 1 met after R1 (`NOREPRO D3`); step 2 not met (`3 failed`). Code rolled back. |
 | 2 | MET | New test (a) fails on BASE with `assert 0.93 is None` (test archived, not committed). |
-| 3 | MET | `git diff 28f4b1e9 --stat` lists only this row's note, record and result after the docs commit. |
+| 3 | MET | My one commit `a7847808` touches only this row's note, record and result (`git show --stat a7847808`). `git diff 28f4b1e9 --stat` also lists `PROGRESS.md` and a T-AUD-808 task file: these come from Cowork's commits `5f0769af`, `26b3102b`, `90a8d556`, landed during this session. |
 
 Mutant check (operator `le`): NOT RUN, stopped at the hard finding.
 ruff/pyright on the test file: NOT RUN, same reason.
@@ -61,3 +61,22 @@ ruff/pyright on the test file: NOT RUN, same reason.
 - Option 1 (keep GATING, add ECT to the three tests) makes NF-001 need an ECT reading: gas-only sessions lose no-fault.
 - Option 2 (absence-tolerant exclusion) keeps them but needs a shim or schema change.
 - The ledger row stays `pending`.
+
+## Branch and log
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 28f4b1e9..HEAD
+a7847808 docs(T-AUD-816): progress note, hard blocker record and result
+90a8d556 ledger: T-AUD-819 accepted (score 4; B72 correction; Codex APPROVE)
+26b3102b audit: T-AUD-808 precheck: probe base text after 803
+5f0769af ledger: T-AUD-809 accepted (score 5, Codex APPROVE)
+$ git diff 28f4b1e9 --stat
+ apps/wired/audit_tasks/PROGRESS.md                 |  4 +-
+ ..._logic_fix_persistent_lean_cosurvival_808(2).md |  2 +-
+ .../progress_notes/T-AUD-816.blocker.json          | 55 +++++++++++++
+ apps/wired/audit_tasks/progress_notes/T-AUD-816.md | 95 ++++++++++++++++++++++
+ apps/wired/audit_tasks/results/RESULT_T-AUD-816.md | 63 ++++++++++++++
+ 5 files changed, 216 insertions(+), 3 deletions(-)
+```
