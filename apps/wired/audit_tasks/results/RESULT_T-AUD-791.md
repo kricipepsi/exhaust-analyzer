@@ -59,3 +59,6 @@ $ git -C repo log --oneline 477a4501..HEAD
 <this docs commit, amended to hold this log; see `git log -1`> docs(T-AUD-791): progress note and result
 657ef5ae fix(T-AUD-791): no gas lambda fallback when OBD channel present with None lambda
 ```
+
+## Recheck after the parallel commit (2026-12-14T12:07:42Z)
+T-AUD-792 committed `ce5a7f0d` (`registry/integration_shim.py`, `registry/tests/test_t_aud_792_c9_dtc_block.py`) between this row's two commits. Rerun: step 1 `NOREPRO D6 bias=None verdict_lm=CF-001 verdict_no=CF-001`; step 2 `1 failed, 1107 passed, 5 skipped`, same failure `test_t_aud_110_override_dtc_gating.py::test_c9_and_c5_overrides_honour_dtc_gating[pids1-NF-002-dtcs1-True]`, now inside T-AUD-792's committed C9 change (that row has a `T-AUD-792.blocker.json`). Step 3: only `?? progress_notes/T-AUD-792.blocker.json` and `?? progress_notes/T-AUD-792.md` remain, both T-AUD-792's. Final log: this row's commits are `657ef5ae` (fix) and the docs commits on top of `ce5a7f0d`; `git log --oneline 477a4501..HEAD` also lists `ce5a7f0d` (T-AUD-792).
