@@ -10,7 +10,7 @@ Read this first, every session, before any other action in the COM vault pack.
 **Template pack:** DTCLab (`DTC_VAULT_TASKS_START_HERE.md`) — the full-fresh-lab precedent COMLab mirrors.
 **Readiness audit:** `Vault/tasks/COMLAB_VAULT_READINESS_AUDIT_2026-06-26.md` (Phase-0 gate PASS).
 
-(Paths are relative to the workspace root `/agent_workspace` — the former `4DLabV2/` child is now the mount root.)
+(Paths are relative to the workspace root, the repo root — the former `4DLabV2/` child is now the mount root.)
 
 > **One rule above all (signal/noise):** nothing — no schema field, no graph edge, no vault
 > frontmatter key — ships unless a **named, existing consumer** reads it on a real code path.
@@ -118,8 +118,8 @@ registry is out of this pack's scope.
 
 ## 4. Non-negotiables (carry from COMLab + Vault rules)
 
-- **Python 3.14 ONLY** via the shared venv `/agent_workspace/.venv-wired` —
-  `source /agent_workspace/.venv-wired/bin/activate` (or call `/agent_workspace/.venv-wired/bin/python`
+- **Python 3.14 ONLY** via the shared venv, the project venv (see CLAUDE.md) —
+  activate it (or call its python
   directly; never bare `python`/`python3`, the system default is 3.12). Coder inner loop after every edit
   (run from `labs/comlab/`): `ruff check .` → `pyright comlab/` → `python -m pytest -x -q`. No version
   mixing; purge stale `__pycache__` if a `.pyc` shadows an edit. (There is **no** `.sandbox-py` on Linux.)
@@ -155,5 +155,5 @@ registry is out of this pack's scope.
   enable (`ERR-LC-007`). GPF/LSPI/SAI are marked **out of scope** in `COMLab_PRD.md §`/`HLD §` (1990–2010
   Euro 1–5). Confirm the SAI line is an in-era residual (SAI was fitted on Euro 2–3 cars) and not a
   2010–2020 perk leak; if a leak, route a one-line wiki fix (architect out-of-band), not a code change.
-- A COMLab-vault-pack pointer is **not** added to `/agent_workspace/CLAUDE.md` — this pack is a self-contained
+- A COMLab-vault-pack pointer is **not** added to `CLAUDE.md` — this pack is a self-contained
   paste-doc started from this file, exactly like its GAS/DTC/VIN/DNA siblings in `Vault/tasks/`.

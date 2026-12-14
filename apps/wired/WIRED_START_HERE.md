@@ -15,11 +15,11 @@ DNALab, and VINLab together and hands the result to COMLab. The labs never impor
 each other; no lab imports `wired`. COMLab (`LabPipelineAggregator`) is the
 decision engine; `wired` feeds it and holds **no diagnostic logic**.
 
-**Workspace root:** `/agent_workspace/`
-**wired root:** `/agent_workspace/apps/wired/`
-**Tasks dir:** `/agent_workspace/apps/wired/wired_tasks/`
-**Ledger:** `/agent_workspace/apps/wired/WIRED_PROGRESS.md`
-**Pre-prep gate:** `/agent_workspace/apps/wired/WIRING_PREP.md`
+**Workspace root:** the repo root
+**wired root:** `apps/wired/`
+**Tasks dir:** `apps/wired/wired_tasks/`
+**Ledger:** `apps/wired/WIRED_PROGRESS.md`
+**Pre-prep gate:** `apps/wired/WIRING_PREP.md`
 
 **This pack's goal (it bounds every task):** make `wired` run **one single case
 end-to-end — the oil-burning case** — through the full COMLab pipeline and return
@@ -69,27 +69,27 @@ this pack does. Running `graphify` / "to keep the graph current" from a wired
 task is a rule violation, not a step.
 
 **1. Load the language skill.**
-`Read /agent_workspace/apps/wired/_wired_skills/wired-python/SKILL.md`
+`Read apps/wired/_wired_skills/wired-python/SKILL.md`
 Internalise the per-file Inner Loop (syntax -> lint -> security -> type check
 after every meaningful edit) and the composition-only forbidden patterns.
 
 **2. Load the project design rules (workspace).**
-`Read /agent_workspace/AGENTS.md` — the five rules (graph-before-grep, wiki truth,
+`Read AGENTS.md` — the five rules (graph-before-grep, wiki truth,
 task-is-a-file, signal/noise, lab isolation). No work without these. If any step
 below implies violating a rule, stop and surface the conflict.
 
 **3. Load the pre-prep gate.**
-`Read /agent_workspace/apps/wired/WIRING_PREP.md` — confirms the labs are fit and
+`Read apps/wired/WIRING_PREP.md` — confirms the labs are fit and
 names the one hard prerequisite (gaslab `T-GV2-2`) that blocks `T-WIRE-1`.
 
 **4. Load the verification-loop skill.**
-`Read /agent_workspace/apps/wired/_wired_skills/wired-verification-loop/SKILL.md`
+`Read apps/wired/_wired_skills/wired-verification-loop/SKILL.md`
 
 **5. Load the code-review skill.**
-`Read /agent_workspace/apps/wired/_wired_skills/wired-code-review/SKILL.md`
+`Read apps/wired/_wired_skills/wired-code-review/SKILL.md`
 
 **6. Find the next task.**
-`Read /agent_workspace/apps/wired/WIRED_PROGRESS.md`
+`Read apps/wired/WIRED_PROGRESS.md`
 **Stale-ledger guard (run before picking):** stop and surface (don't auto-fix) if
 a `done` row's progress note is missing/lacks clean gates/its deliverable is
 absent, OR a `pending`/`in_progress` row's note already shows clean gates. Then
@@ -100,7 +100,7 @@ ID is `done` (or `—`). `deferred`/`blocked` rows are skipped. If the first
 > `done` — promote a row to `pending` only when every `Blocked by` is `done`.
 
 **7. Load on-demand skill(s).**
-`Read /agent_workspace/apps/wired/_wired_skills/_INDEX.md`. For each on-demand
+`Read apps/wired/_wired_skills/_INDEX.md`. For each on-demand
 skill whose **Load when…** rule matches the task (see the task's `Load skills:`
 line), `Read` that skill. (T-WIRE-1/2/3 all load `wired-composition-contract`.)
 
@@ -129,7 +129,7 @@ session-end gates are appended **below** it.
 - **Library hallucination prevention.** Verify a package exists before importing.
 - **Hard constraints:** composition-only (no diagnostic logic, no lab edits, no
   2nd-lab import from a lab); no legacy imports (`ARCHIVE/`, `v2/`, `v6/`); no
-  deferred fusion path; Python 3.14 via `/agent_workspace/.venv-wired`; run
+  deferred fusion path; Python 3.14 via the project venv (see CLAUDE.md); run
   pytest/pyright from a neutral cwd so editable lab packages resolve.
 - **Stay in scope.** Respect each task's `### Out of scope ###`. Unrelated bugs ->
   `T##b` rows under "Unplanned follow-ups" in `WIRED_PROGRESS.md`; don't fix them.
@@ -150,7 +150,7 @@ session-end gates are appended **below** it.
    backslash-continued; never `git add -A`, never stage `__pycache__/`,
    `*.egg-info/`, or any graph artefact.
    ```bash
-   cd /agent_workspace
+   cd <repo root>
    git add \
      apps/wired/<path-1> \
      apps/wired/<path-2>
