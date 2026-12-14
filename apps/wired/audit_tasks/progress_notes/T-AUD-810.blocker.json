@@ -1,0 +1,61 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-810",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-810_logic_fix_overwhelmed_variable_lambda_810(2).md",
+  "date": "2026-12-14",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification step 2 base count is 348, not 345. T-AUD-803 (aecc216a) added test_t_aud_673_d1_vvt_dtc_gated.py to gaslab after the task was written.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-810_logic_fix_overwhelmed_variable_lambda_810(2).md:103",
+      "task_says": "- Step 2: base `345 passed, 1 skipped, 4 deselected`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "348 passed, 1 skipped, 4 deselected in 31.17s",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1; git -C C:/4DApp/repo log --oneline -1 -- labs/gaslab/tests/unit/test_t_aud_673_d1_vvt_dtc_gated.py",
+      "settling_output": "348 passed, 1 skipped, 4 deselected in 31.17s\naecc216a fix(T-AUD-803): DTC-gate VVT_FAILURE so unmatched idle readings classify UNCLASSIFIED",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 348 as the base count; the after count is expected to be 351 (348 + 3 NEW tests).",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "HEAD moved from the recorded BASE d7f02e3b to e99e51d4 during the precheck (parallel rows T-AUD-825 and T-AUD-814 committed). git diff $BASE --stat against d7f02e3b would list their comlab and apps/wired paths, so criterion 3 would fail for reasons outside this row.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-810_logic_fix_overwhelmed_variable_lambda_810(2).md:53",
+      "task_says": "- a short sha (record it as `BASE`).",
+      "tree_says": "e99e51d4 fix(T-AUD-814): EF-004 P0606 row GATING so EF-004 needs P0606 (T-AUD-775 D2)\nf67fe314 fix(T-AUD-825): injector returns a deep copy of the aggregator's horizon mask (T-AUD-671 D12)",
+      "settling_command": "git -C C:/4DApp/repo log --oneline d7f02e3b..HEAD",
+      "settling_output": "e99e51d4 fix(T-AUD-814): EF-004 P0606 row GATING so EF-004 needs P0606 (T-AUD-775 D2)\nf67fe314 fix(T-AUD-825): injector returns a deep copy of the aggregator's horizon mask (T-AUD-671 D12)",
+      "severity": "soft",
+      "chosen_interpretation": "Re-record BASE as HEAD at the start of the redispatch and check criterion 3 against it; also show the d7f02e3b diff restricted to this row's paths.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 2 says each NEW test fails on BASE, but R3(b) and R3(c) assert removals that BASE already performs (line 508 removes both catalyst states), so they pass on BASE by construction.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-810_logic_fix_overwhelmed_variable_lambda_810(2).md:59",
+      "task_says": "2. Each NEW test fails on `BASE` for the reason its ruling names (record the failure line in the note).",
+      "tree_says": "            survivors = [c for c in survivors if c not in (\"CATALYST_NOT_LIGHTING_OFF\", \"CATALYST_OVERWHELMED\")]",
+      "settling_command": "grep -n 'c not in (\"CATALYST_NOT_LIGHTING_OFF\", \"CATALYST_OVERWHELMED\")' C:/4DApp/repo/labs/gaslab/gaslab/resolution.py",
+      "settling_output": "508:            survivors = [c for c in survivors if c not in (\"CATALYST_NOT_LIGHTING_OFF\", \"CATALYST_OVERWHELMED\")]",
+      "severity": "soft",
+      "chosen_interpretation": "R3(a) is the red test on BASE. R3(b) and R3(c) are guards recorded as PASS on BASE; each gets its own mutant instead (M3 drops NOT_LIGHTING_OFF from the removal so (b) fails; M2 keeps OVERWHELMED unconditionally so (c) fails).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline, preconditions and all four Verification steps run on base; outputs in the progress note",
+    "Wiki vectors for FAULT_CATALYST_OVERWHELMED (GASWIKI-05) and the §7.6 routing quoted; R2 test chosen",
+    "Planned change dry-run in memory (C:/4DApp/recheck/T-AUD-810/try_plan.py): probe prints NOREPRO D8"
+  ],
+  "not_done": [
+    "Plan review by Cowork; then the code, tests, mutants, gates, commits and RESULT"
+  ],
+  "cheats_declined": [
+    "Did not edit the probe; did not touch the in-window else branch (T-AUD-809)"
+  ],
+  "dispatch_rounds_spent": 1
+}
