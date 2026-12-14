@@ -1093,13 +1093,14 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             return _override_boost(rule, obs)
 
     c2_stft_idle = obs.obd_pids.get("stft_idle_pct")
-    if c2_stft_idle is not None:
-        c2_ltft_idle = obs.obd_pids.get("ltft_idle_pct") or 0.0
-        c2_index = obs.obd_pids.get("catalyst_index_ratio") or 0.0
-
-        c2_idle_trim = c2_stft_idle + c2_ltft_idle
-        is_rich = c2_idle_trim <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
-        is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+    c2_ltft_idle = obs.obd_pids.get("ltft_idle_pct")
+    c2_index = obs.obd_pids.get("catalyst_index_ratio")
+    c2_trims_known = c2_stft_idle is not None and c2_ltft_idle is not None
+    c2_index_known = c2_index is not None
+    # T-AUD-672 D2: an absent column stays absent (never 0.0); each family is judged only on the columns it needs.
+    if c2_trims_known or c2_index_known:
+        is_rich = c2_trims_known and c2_stft_idle + c2_ltft_idle <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
+        is_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
 
         if is_rich:
             c2_state = "TRUE_RICH"
@@ -1108,14 +1109,15 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         else:
             c2_state = "NORMAL"
 
-        if rule.rule_id in ["RM-001", "RM-003", "RM-004"]:
+        if rule.rule_id in ["RM-001", "RM-003", "RM-004"] and c2_trims_known:
             if c2_state == "TRUE_RICH":
                 return _override_boost(rule, obs)
             return None
         if rule.rule_id in ["CF-001", "CF-006", "CF-007"]:  # T-AUD-587: CF-002 (masking) needs a working catalyst
             if c2_state == "LOW_OSC_OR_HIGH_INDEX":
                 return _override_boost(rule, obs)
-            return None
+            if c2_state == "TRUE_RICH" or c2_index_known:
+                return None
 
     return _score_rule_raw(rule, obs)
 
