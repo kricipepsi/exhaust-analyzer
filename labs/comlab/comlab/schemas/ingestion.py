@@ -339,7 +339,7 @@ class OBDLiveDataPayload(BaseModel):
     """
 
     engine_warmed: bool
-    total_trim_correction_delta: float = Field(..., ge=-200.0, le=198.44)
+    total_trim_correction_delta: float = Field(..., ge=-200.0, le=198.44)  # wiki: 02_lab_input_contract.md §2
     # SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; two railed trims
     # sum to [-200.0, 198.44] (T-AUD-24a, amends T-W-6). The consumer
     # (fault_atlas_router trim-evidence scoring) gates on railed-trim patterns.
@@ -347,16 +347,16 @@ class OBDLiveDataPayload(BaseModel):
         default=None, ge=0.0, le=18.0  # wiki: 02_lab_input_contract.md §2a
     )  # consumer: perception_contradiction.detect — T-COMV2-VPWR-GATE-1
     shrtft1: float | None = Field(
-        default=None, ge=-100.0, le=99.22
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
     )  # SAE J1979 PID 06 (T-AUD-24a, amends T-W-6); consumer: SF-008, EF-001/002/003
     longft1: float | None = Field(
-        default=None, ge=-100.0, le=99.22
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
     )  # SAE J1979 PID 07 (T-AUD-24a, amends T-W-6); consumer: SF-008, EF-001/002/003
     shrtft2: float | None = Field(
-        default=None, ge=-100.0, le=99.22
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
     )  # SAE J1979 PID 08/09 (bank 2); consumer: registry LC-001 (T-AUD-569)
     longft2: float | None = Field(
-        default=None, ge=-100.0, le=99.22
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
     )  # SAE J1979 PID 08/09 (bank 2); consumer: registry LC-001 (T-AUD-569)
     mass_airflow_gps: float | None = Field(
         default=None, ge=0.0, le=655.35
@@ -365,7 +365,7 @@ class OBDLiveDataPayload(BaseModel):
         default=None, ge=-40.0, le=140.0
     )  # OBDLab_KG_Wiki; consumer: SF-006
     normalized_obd_lambda: float | None = Field(
-        default=None, ge=0.7, le=1.3
+        default=None, ge=0.7, le=1.3  # wiki: 02_lab_input_contract.md §2
     )  # lld: §3.2 — None when OBD channel absent (legacy/Euro 1-2 no-OBD sessions)
     rpm_state_bucket: EngineStateBucket
     trim_analytics_gate: TrimAnalyticsGate
@@ -379,7 +379,7 @@ class OBDLiveDataPayload(BaseModel):
     ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     stft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     ltft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
-    mode06_o2_response_margin_pct: float | None = Field(default=None, ge=-100.0, le=100.0)
+    mode06_o2_response_margin_pct: float | None = Field(default=None, ge=-100.0, le=100.0)  # wiki: 02_lab_input_contract.md §7
     # consumer: registry integration_shim SensorDynamicsState O2_LAZY_OR_BIASED branch — T-V3-P4-C6B
     maf_actual_calc_delta_pct_idle: float | None = Field(default=None)
     # consumer: registry integration_shim SensorDynamicsState MAF_UNDERREAD branch — T-V3-P4-C6B
@@ -395,7 +395,7 @@ class OBDLiveDataPayload(BaseModel):
     # consumer: registry integration_shim SensorDynamicsState MAF_UNDERREAD branch — T-V3-P4-C6B
     koeo_map_baro_delta_kpa: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim CONTROL_REFERENCE_FAULT branch — T-V3-P4-C3B
-    module_voltage_loaded_v: float | None = Field(default=None, ge=0.0, le=18.0)
+    module_voltage_loaded_v: float | None = Field(default=None, ge=0.0, le=18.0)  # wiki: 02_lab_input_contract.md §7
     # consumer: registry integration_shim CONTROL_REFERENCE_FAULT branch — T-V3-P4-C3B
     dlc_signal_ground_drop_v: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim CONTROL_REFERENCE_FAULT branch — T-V3-P4-C3B
@@ -405,7 +405,7 @@ class OBDLiveDataPayload(BaseModel):
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
     ltft_load_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
-    calc_load_wot_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+    calc_load_wot_pct: float | None = Field(default=None, ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
     fuel_rail_pressure_load_kpa: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim LeanRootCauseState branch — T-AUD-329

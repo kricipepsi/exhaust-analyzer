@@ -263,6 +263,17 @@ and eval discipline.
 - *Files:* `schemas/ingestion.py` (+ provenance flags), corpus pipeline.
 - *Status:* proposal — ships with its consumer in the same change (Gate-Data, `COMWIKI-12`).
 
+## 7. Design parameters (no primary source)
+
+Values in COMLab code that no wiki section and no source states. Each is set by design.
+
+| name | value | file:line | source |
+|---|---|---|---|
+| `mode06_o2_response_margin_pct` bounds (%) | −100 – 100 | `labs/comlab/comlab/schemas/ingestion.py:382` | no primary source; set by design (T-AUD-749) |
+| `module_voltage_loaded_v` bounds (V) | 0 – 18 | `labs/comlab/comlab/schemas/ingestion.py:398` | no primary source; set by design (T-AUD-749) |
+| `calc_load_wot_pct` bounds (%) | 0 – 100 | `labs/comlab/comlab/schemas/ingestion.py:408` | no primary source; set by design (T-AUD-749) |
+| `kinetic_power_loss_pct` bounds (%) | 0 – 100 | `labs/comlab/comlab/schemas/response.py:127` | no primary source; set by design (T-AUD-749) |
+
 ## Graph relations (explicit)
 
 **GasLabPayload / OBDLiveDataPayload / DTCLabPayload / VehicleDNA / SymptomDNA** CONSUMED_BY **COMLab.schemas.ingestion**
