@@ -5,6 +5,8 @@ Source: ``GAS_VOCABULARY §6`` (Lambda from chemistry — formal definition).
 
 from __future__ import annotations
 
+import math
+
 from gaslab.contracts import HC_FACTOR, OCV, GasReading, Hcv
 
 
@@ -41,8 +43,10 @@ def lambda_chem(reading: GasReading, hcv: float | None = None) -> float:
     carbon_sum = co2 + co + hc_equiv
 
     if carbon_sum == 0:
-        # Degenerate / all-zero sample (atmospheric air, probe not in tailpipe).
-        # Return a safe sentinel; classify() independently flags SAMPLE_INVALID.
+        # GAS_VOCABULARY §6.1: O₂ near 20.9 %, others ≈ 0 → λ → ∞ (pure air, probe out of tailpipe);
+        # All gases ≈ 0 → 1.0 sentinel (classify() independently flags SAMPLE_INVALID).
+        if o2 > 0:
+            return math.inf
         return 1.0
 
     # Water term: 3.5·CO2/(3.5·CO2 + CO) is the directive's 3.5/(3.5 + CO/CO2),
