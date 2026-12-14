@@ -41,6 +41,12 @@ An aborted session reports `severity_level="NOT_ASSESSED"`, a new `SeverityLevel
 - **R2 Aggregator.** `lab_pipeline_aggregator.py::abort_incomplete` sets `severity_level="NOT_ASSESSED"`.
 - **R3 UI.** `apps/ui/ui_payload.py` `SEVERITY_BANNER` gains a `NOT_ASSESSED` entry: kind `"info"`, copy `"Not assessed: the session stopped before a diagnosis."`.
 - **R4 Tests.** NEW `labs/comlab/tests/unit/test_t_aud_671_d1_abort_not_assessed.py` (aborted session gives `NOT_ASSESSED`) and NEW `apps/ui/tests/test_t_aud_819_not_assessed_banner.py` (`severity_banner("NOT_ASSESSED")` returns `("info", ...)`). Mutant: `abort_incomplete` back to OPTIMAL_HEALTH; the COMLab test fails.
+- **R5 Dependants (correction 01, hand-back B72).** Cowork rehearsed R1+R2 plus the schema line below on a scratch worktree: comlab `2 failed, 1170 passed` (exactly the two tests below), wired `284 passed`, ui `147 passed`. Make only these edits:
+  (a) `labs/comlab/comlab/schemas/response.py` `SeverityLit`: add `"NOT_ASSESSED",` after `"OPTIMAL_HEALTH",` (the response model must accept the new value).
+  (b) `labs/comlab/docs/Vocabulary/OBD_VOCABULARY.md` §10 code block: add the line `    NOT_ASSESSED                   = "NOT_ASSESSED"` after the OPTIMAL_HEALTH line.
+  (c) `labs/comlab/tests/unit/test_vocabulary.py` `DRIFT_CASES`: `(V.SeverityLevel, OBD, 3)` -> `(V.SeverityLevel, OBD, 4)`.
+  (d) `labs/comlab/tests/unit/test_abort_incomplete.py` (line 111): `== "OPTIMAL_HEALTH"` -> `== "NOT_ASSESSED"` (the D1 defect itself).
+  LLD §3.3 prose is not edited here (no test reads it); Cowork resyncs docs after acceptance.
 
 ### First action ###
 ```bash
@@ -78,6 +84,10 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/apps/ui/ui_payload.py` (MODIFY: SEVERITY_BANNER only)
 - `repo/apps/ui/tests/test_t_aud_819_not_assessed_banner.py` (CREATE)
 - `repo/labs/comlab/tests/unit/test_t_aud_671_d1_abort_not_assessed.py` (CREATE)
+- `repo/labs/comlab/comlab/schemas/response.py` (MODIFY: R5a one line)
+- `repo/labs/comlab/docs/Vocabulary/OBD_VOCABULARY.md` (MODIFY: R5b one line)
+- `repo/labs/comlab/tests/unit/test_vocabulary.py` (MODIFY: R5c one number)
+- `repo/labs/comlab/tests/unit/test_abort_incomplete.py` (MODIFY: R5d one assertion)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-819.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-819.md` (CREATE)
 
@@ -104,7 +114,7 @@ git status --porcelain
 ```
 Expected:
 - Step 1: base `REPRO D1 degradation_mode='FATAL_INCOMPLETE', severity_level='OPTIMAL_HEALTH' ...`; after: `NOREPRO D1`.
-- Step 2: base `1150 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
+- Step 2: base: the count at First action (1170 at correction 01), `5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
 - Step 3: base `144 passed`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
 - Step 4: `282 passed`, unchanged from the base. A failure is a hand-back stop (b) naming the test.
 - Step 5: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.

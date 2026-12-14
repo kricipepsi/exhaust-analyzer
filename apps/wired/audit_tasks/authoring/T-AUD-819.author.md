@@ -31,4 +31,4 @@ T-AUD-819: aborted session -> NOT_ASSESSED; D1 NOREPRO.
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 01 (2026-12-15): hand-back B72; R5 adds the response Literal, OBD vocabulary line, drift count and abort pin. `corrections/T-AUD-819_correction_1.md`.
