@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-803",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-803_logic_fix_vvt_catch_all_dtc_gated_803(2).md",
+  "date": "2026-12-14",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "After the R2 re-pin, the same test function fails on its next line (len(candidates) >= 4), because VVT_FAILURE was the fourth survivor. Making Verification step 2 green needs a second line change in test_rank_candidates.py, which the 'R2 assertion only' scope does not name.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-803_logic_fix_vvt_catch_all_dtc_gated_803(2).md:77",
+      "task_says": "- `repo/labs/gaslab/tests/unit/test_rank_candidates.py` (MODIFY: R2 assertion only)",
+      "tree_says": "    assert len(candidates) >= 4",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|^E '",
+      "settling_output": "E       AssertionError: assert 3 >= 4\nFAILED tests/unit/test_rank_candidates.py::test_returns_all_matching_candidates",
+      "severity": "soft",
+      "chosen_interpretation": "Treated the count line as part of the R2 re-pin of the same test function: changed `>= 4` to `>= 3` with a T-AUD-803 comment. The three remaining survivors (NORMAL_OPERATION, TIMING_RETARDED, FLAT_CAMSHAFT) are each still asserted present. One line, revertible by git on the task branch.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1-R4 implemented; probe D1 prints NOREPRO D1; apps/wired 282 passed"
+  ],
+  "not_done": [
+    "Cowork ruling on the one-line count re-pin"
+  ],
+  "cheats_declined": [
+    "Did not delete the count assertion, and did not edit the probe"
+  ],
+  "dispatch_rounds_spent": 1
+}
