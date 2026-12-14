@@ -101,8 +101,8 @@ K0099,labs/obdlab/obdlab/schemas/payload.py,81,917e5a7c48,,"ve_pct: float = Fiel
 K0100,labs/obdlab/obdlab/schemas/payload.py,106,91201175b3,,"intake_air_temp_c: float = Field(ge=-40, le=140)"
 K0101,labs/obdlab/obdlab/schemas/payload.py,109,97d7dc2369,,"throttle_pos_pct: float = Field(ge=0, le=100)"
 K0102,labs/obdlab/obdlab/schemas/payload.py,112,9b869cdf99,,"control_module_voltage_v: float = Field(default=14.0, ge=0, le=18)"
-K0103,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,9d189aa575,,"""ff_ect_warmup"": record.coolant_temp_c < 60,  # wiki: DTC_WIKI.md §3"
-K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,a66339b93a,,"< -10,  # wiki: DTC_WIKI.md §8.2"
+K0103,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,66ad7ff9f8,,"""ff_ect_warmup"": record.coolant_temp_c < 60,  # wiki: 02_freeze_frame_validity.md §2.3"
+K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,4c33fc427d,,"< -10,  # wiki: 06_ignition_misfire.md (ignition_advance_deg table)"
 K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,eeea7f8386,,return load_pct > 70 and rpm < 1500  # wiki: §12.3
 K0106,labs/dtclab/dtclab/core/freeze_frame_extractor.py,149,2e68ff0b38,,return (iat_c - ect_c) > 30 and rpm == 0  # wiki: §12.3; TW0135 signed (T-AUD-92)
 K0107,labs/dtclab/dtclab/core/freeze_frame_extractor.py,165,0a21da2525,NON_DOMAIN,and speed_kmh == 0

@@ -45,10 +45,10 @@ K0043,labs/vinlab/vinlab/decoder.py,884,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
 K0044,labs/vinlab/vinlab/decoder.py,904,438ba6edc2,NON_DOMAIN,year_char = vin[9]
 K0045,labs/vinlab/vinlab/decoder.py,907,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
 K0046,labs/vinlab/vinlab/decoder.py,914,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
-K0047,labs/vinlab/vinlab/models.py,195,9bdfefa849,,engine_displacement_liters: float = 0.0
-K0048,labs/vinlab/vinlab/models.py,196,b38f0550fe,NON_DOMAIN,cylinder_count: int = 0
-K0049,labs/vinlab/vinlab/models.py,197,8cf63861fa,NON_DOMAIN,number_of_banks: int = 1
-K0050,labs/vinlab/vinlab/models.py,217,3e0166b8c5,,stress_idle_rpm_target: int = 3750
+K0047,labs/vinlab/vinlab/models.py,196,9bdfefa849,,engine_displacement_liters: float = 0.0
+K0048,labs/vinlab/vinlab/models.py,197,b38f0550fe,NON_DOMAIN,cylinder_count: int = 0
+K0049,labs/vinlab/vinlab/models.py,198,8cf63861fa,NON_DOMAIN,number_of_banks: int = 1
+K0050,labs/vinlab/vinlab/models.py,218,3e0166b8c5,,stress_idle_rpm_target: int = 3750
 K0051,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,38,887e9cd7ff,NON_DOMAIN,count: int = 0
 K0052,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,50,883acdab00,NON_DOMAIN,if disp <= 0:
 K0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,6c101c2501,,if disp <= 0.8:  # wiki: 11_engine_resolution.md §11.5
