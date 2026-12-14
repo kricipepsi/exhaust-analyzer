@@ -538,11 +538,15 @@ class FaultAtlasRouter:
             elif top2_score is not None and _within_abstain_margin(winner_score, top2_score):
                 abstained = True
                 abstain_reason = "margin"
+        elif top2_score is not None and _within_abstain_margin(winner_score, top2_score):
+            # T-AUD-671 D4: a no-fault winner that a fault rule outscores or nearly ties is not a confirmed healthy car.
+            abstained = True
+            abstain_reason = "margin"
 
         verdict_dict["abstained"] = abstained
         verdict_dict["abstain_reason"] = abstain_reason
 
-        if is_fault:
+        if is_fault or abstain_reason == "margin":  # T-AUD-671 D4: a margin-abstained no-fault verdict shows its rivals
             verdict_dict["differential_siblings"] = self._build_v2_differential_siblings(
                 scored_rules,
                 winner_rule_id,
