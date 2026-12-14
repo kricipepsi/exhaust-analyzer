@@ -12,7 +12,7 @@
           "pid": "ect_c",
           "operator": "ge",
           "value": 108.0,
-          "tier": "DEFINITIVE",
+          "tier": "GATING",
           "units": "degC",
           "wiki_ref": "OBD_VOCABULARY \u00a723.1"
         },
@@ -125,7 +125,7 @@
           "pid": "ect_c",
           "operator": "gt",
           "value": 110.0,
-          "tier": "DEFINITIVE",
+          "tier": "GATING",
           "units": "degC",
           "wiki_ref": "OBD_VOCABULARY \u00a723.1"
         },
