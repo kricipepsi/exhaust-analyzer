@@ -72,3 +72,21 @@ restore that one line.
 
 ## Branch and log
 See the appended lines below.
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 7b85c2b8..HEAD (this row: e99e51d4, 516b3f70; others are parallel rows)
+516b3f70 docs(T-AUD-814): progress note, blocker record and result
+44ec3198 docs(T-AUD-825): progress note and RESULT
+e99e51d4 fix(T-AUD-814): EF-004 P0606 row GATING so EF-004 needs P0606 (T-AUD-775 D2)
+f67fe314 fix(T-AUD-825): injector returns a deep copy of the aggregator's horizon mask (T-AUD-671 D12)
+d7f02e3b ledger: T-AUD-821 accepted (score 5, tier 1 Cowork review; probe NOREPRO, comlab 1159 passed)
+6f390eab docs(T-AUD-821): progress note, blocker record and result
+829d50f2 audit: T-AUD-803 accepted (score 5, Codex APPROVE; soft >=3 re-pin upheld); T-AUD-825 correction 01 (B65)
+28847ce3 ledger: T-AUD-820 (score 4; Cowork mutant-guard test after Codex) and T-AUD-818 (score 5; Codex R3(c) finding ruled out of scope: DNA-ticked triage unchanged by design) accepted
+8c1c123a fix(T-AUD-821): VPWR rail qualifier set before detect() early returns (T-AUD-671 D8)
+36e9dbed test(T-AUD-820): mutant guard for the raw-score margin (Codex second review)
+269bf6b1 docs(T-AUD-803): progress note, blocker record and result
+$ git status --porcelain (before this docs amendment)
+```
