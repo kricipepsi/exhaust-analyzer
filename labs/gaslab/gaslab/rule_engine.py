@@ -404,14 +404,16 @@ def _definitive_match(
         )
         and reading.o2 > collision.get("o2_threshold", 2.0)  # wiki: GAS_WIKI §8.5
     ):
-        volumetric_sum = reading.co + reading.co2 + reading.o2  # wiki: GAS_WIKI §6.1
-        if volumetric_sum <= collision.get("triangle_sum_threshold", 16.0):  # wiki: GAS_WIKI §8.5 — CO dominates
-            return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
-        # wiki: GAS_WIKI §7.7 — EXHAUST_AIR_LEAK requires HC Normal;
-        # high HC in the collision pattern is RICH_MISFIRE, not a pure leak
-        if reading.hc <= collision.get("hc_max", 100):  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max
+        if (
+            reading.co + reading.co2 < collision.get("leak_co_co2_max", 15.0)  # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 %
+            and reading.hc <= collision.get("hc_max", 100)  # wiki: GASWIKI-05 FAULT_EXHAUST_AIR_LEAK — HC normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max
+        ):
             return ChemicalSignature.EXHAUST_AIR_LEAK, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
-        return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
+        if (
+            lambda_chem(reading) < collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
+            and reading.co > collision.get("rich_co_min", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
+        ):
+            return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
 
     # Rich timing branch rule (Priority 40 fallback) — wiki: GAS_WIKI §4.10, §7.24
     if (

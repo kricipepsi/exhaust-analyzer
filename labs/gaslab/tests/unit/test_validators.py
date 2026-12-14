@@ -236,10 +236,9 @@ def test_masking_rule_overrides_all_lean_misfires(ontology: dict) -> None:
         f"Bound matching should produce LEAN_MISFIRE, got {chem_lm}"
     )
 
-    # RICH_MISFIRE pattern — wiki: GAS_WIKI §7.6
-    # co > 0.45 triggers collision rule → RICH_MISFIRE
+    # RICH_MISFIRE pattern — wiki: GASWIKI-05 FAULT_RICH_MISFIRE (HC high, CO > 1.0 %, O2 > 2.0 %, lambda 0.923 < 1.0)
     reading_rm = GasReading(
-        hc=500, co=2.0, co2=10.0, o2=4.0, nox=50,
+        hc=500, co=5.0, co2=8.8, o2=2.2, nox=50,
     )
     chem_rm, _ = classify(reading_rm, dna, engine_state, ontology)
     assert chem_rm == ChemicalSignature.RICH_MISFIRE, (

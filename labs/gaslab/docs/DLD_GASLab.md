@@ -269,7 +269,7 @@ validity_gates:
   exhaust_gas_triangle: { sum_valid_min: 14.0, sum_valid_max: 16.0, sum_external_o2_max: 18.0 }
   dilution_screen:      { co_plus_co2_floor: 6.0 }
 reasoning_grammar:
-  collision_rule:    { co_tier_max: 0.45, o2_threshold: 2.0, triangle_sum_threshold: 16.0, hc_max: 100 }
+  collision_rule:    { co_tier_max: 0.3, co_tier_max_no_cat: 1.5, o2_threshold: 2.0, leak_co_co2_max: 15.0, rich_lambda_max: 1.0, rich_co_min: 1.0, hc_max: 100 }
   masking_rule:      { hc_threshold: 1000, o2_threshold: 3.0, nox_threshold: 50 }
   cam_timing_rule:   { hc_threshold: 1000, o2_threshold: 2.0 }     # was wrong_valve_timing_rule
   coolant_intrusion_rule: { co2_threshold: 12.0, hc_threshold: 300.0 }  # priority 87

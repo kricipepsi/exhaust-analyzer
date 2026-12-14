@@ -81,20 +81,20 @@ def test_f_p4_3_has_weak_delta_keeps_candidate_when_both_operands_true(ontology:
 @pytest.mark.parametrize(
     ("hc", "co", "co2", "o2"),
     [
-        pytest.param(80, 1.0, 11.5, 2.5, id="sum_15_0_low_hc"),  # wiki: GAS_WIKI §8.5 — sum 15.0 <= 16.0
-        pytest.param(100, 1.5, 12.0, 2.5, id="sum_16_0_edge_hc_100"),  # wiki: GAS_WIKI §8.5 — sum 16.0, hc 100
+        pytest.param(80, 1.0, 11.5, 2.5, id="co_co2_12_5_low_hc"),  # wiki: GASWIKI-04 §4.9 — CO + CO2 = 12.5 < 15.0, hc <= 100
+        pytest.param(100, 1.5, 12.0, 2.5, id="co_co2_13_5_edge_hc_100"),  # wiki: GASWIKI-04 §4.9, GASWIKI-05 FAULT_EXHAUST_AIR_LEAK — CO + CO2 = 13.5 < 15.0, hc = 100
     ],
 )
-def test_f_p4_4_collision_triangle_arm_returns_rich_misfire_with_low_hc(
+def test_f_p4_4_collision_leak_arm_returns_exhaust_air_leak_with_low_hc(
     ontology: dict,
     hc: int,
     co: float,
     co2: float,
     o2: float,
 ) -> None:
-    """Inside the 14-16 % triangle band with hc <= 100, CO dominates -> (RICH_MISFIRE, VALID)."""
+    """Inside collision entry gate with CO + CO2 < 15.0 and hc <= 100 -> (EXHAUST_AIR_LEAK, VALID)."""
     reading = GasReading(hc=hc, co=co, co2=co2, o2=o2, nox=80)
     assert classify(reading, DNA, EngineStateBucket.STABILIZED_IDLE, ontology) == (
-        ChemicalSignature.RICH_MISFIRE,
+        ChemicalSignature.EXHAUST_AIR_LEAK,
         SampleValidity.VALID,
     )
