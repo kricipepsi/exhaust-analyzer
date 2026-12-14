@@ -114,10 +114,10 @@ K0112,labs/dtclab/dtclab/core/mode06_evaluator.py,46,fc5ecf9566,NON_DOMAIN,if ma
 K0113,labs/dtclab/dtclab/core/mode06_evaluator.py,49,99e47a5c01,,if margin_pct <= 15:
 K0114,labs/dtclab/dtclab/core/mode06_evaluator.py,66,a56f65ea41,,@functools.lru_cache(maxsize=4)
 K0115,labs/dtclab/dtclab/core/mode06_evaluator.py,112,0f2f043906,NON_DOMAIN,mid_hex = parts[1]  # the MID hex component
-K0116,labs/dtclab/dtclab/ranking.py,75,f1e9e8f35b,,_DNA_FACTOR_HIGH: float = 1.0     # wiki: §14.2 — gate holds; full confidence
-K0117,labs/dtclab/dtclab/ranking.py,76,aaabe4e4e9,,_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: §14.2 — downgrade (partial DNA)
-K0118,labs/dtclab/dtclab/ranking.py,77,bd3c789a40,,_DNA_FACTOR_NONE: float = 0.5     # wiki: §14.2 — pure DTC pattern (no DNA)
-K0119,labs/dtclab/dtclab/ranking.py,166,4e4971e94b,,return 1.0  # wiki: §14.2 — no gate on this family
+K0116,labs/dtclab/dtclab/ranking.py,75,f4e828dfdc,,_DNA_FACTOR_HIGH: float = 1.0     # wiki: 12_ranking_discriminator.md §12.6 — gate holds; full confidence
+K0117,labs/dtclab/dtclab/ranking.py,76,c66371195b,,_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: 12_ranking_discriminator.md §12.6 — downgrade (partial DNA)
+K0118,labs/dtclab/dtclab/ranking.py,77,b9039c5da2,,_DNA_FACTOR_NONE: float = 0.5     # wiki: 12_ranking_discriminator.md §12.6 — pure DTC pattern (no DNA)
+K0119,labs/dtclab/dtclab/ranking.py,166,7cf4b3edc0,,return 1.0  # wiki: 12_ranking_discriminator.md §12.6 — no gate on this family
 K0120,labs/dtclab/dtclab/ranking.py,271,da3cd62ff8,,"if weight > family_max_weight.get(family, -1.0):"
 K0121,labs/dtclab/dtclab/ranking.py,365,6be9fe5f8c,,"confidence = min(max(c.raw_confidence, 0.0), 1.0)"
 K0122,labs/dtclab/dtclab/ranking.py,371,129165049f,NON_DOMAIN,"result.sort(key=lambda item: (-item[1], item[0]))"

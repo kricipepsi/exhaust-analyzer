@@ -342,27 +342,27 @@ C0341,wiki/04_inter_gas_grammar_validity_gates.md,191,d423c8735b,,"| CO ≥ 1.5 
 C0342,wiki/04_inter_gas_grammar_validity_gates.md,192,851bc70aa7,,"| CO₂ < 5.0 (GAS_VOCABULARY §10.3 `total_quench.max`) | `LEAN_MISFIRE` (no fuel, or too little fuel, burns) | `VALID` |"
 C0343,wiki/04_inter_gas_grammar_validity_gates.md,193,18be2c0403,,"| otherwise (5.0 ≤ CO₂ < 8.0) | `INCOMPLETE_COMBUSTION` (some combustion, the engine does not run) | `VALID` |"
 C0344,wiki/04_inter_gas_grammar_validity_gates.md,195,5d4c491f5b,,COMLab's `non_starter` rules NS-001..NS-003 gate on these three states. The four running-engine buckets keep §4.1 and §4.2 unchanged.
-C0345,wiki/04_inter_gas_grammar_validity_gates.md,199,fe66cec663,,"**GATE_TRIANGLE** VALIDATES **sample_validity** — halts on `INVALID`, warns on `EXTERNAL_O2_SUSPECT`"
-C0346,wiki/04_inter_gas_grammar_validity_gates.md,201,de25db2cb3,,**GATE_DILUTION** VALIDATES **sample_validity** — rapid CO+CO₂ > 6 % check
-C0347,wiki/04_inter_gas_grammar_validity_gates.md,203,71118dba9b,,**GATE_CRANKING_SHAPE** SUBSUMED_BY **GATE_TRIANGLE** (sum ≈ 20.94 % → INVALID) at the running-engine buckets
-C0348,wiki/04_inter_gas_grammar_validity_gates.md,209,bcb35b2098,,**RULE_HC_O2_CO_TRUTH_TABLE** MAPS_TO **eight directional patterns** feeding fault-matching
-C0349,wiki/04_inter_gas_grammar_validity_gates.md,211,355c4cae22,,"**RULE_MASKING** OVERRIDES **all lean verdicts** at priority 85 (HC > 1000, O₂ > 3.0 %, NOₓ < 50 → IGNITION_MISFIRE)"
-C0350,wiki/04_inter_gas_grammar_validity_gates.md,213,18312c6f58,,**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — CO + CO₂ about 15 % → RICH_MISFIRE; high O₂ with CO + CO₂ below 15 % → EXHAUST_AIR_LEAK
-C0351,wiki/04_inter_gas_grammar_validity_gates.md,214,96d345a62b,,**RULE_COLLISION** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 80
-C0352,wiki/04_inter_gas_grammar_validity_gates.md,215,56fd39ab10,,"**RULE_WVT** MAPS_TO **CAM_TIMING_RETARDED_MAF** (lean/mixed branch, O₂ 2.0–4.5 %, λ 1.08–1.18), **CAM_TIMING_ADVANCED** (lean branch, O₂ 1.2–2.5 %, λ 1.03–1.08), **CAM_TIMING_RETARDED_MAP** (rich branch, CO 3.5–7.0 %, λ 0.75–0.88)"
-C0353,wiki/04_inter_gas_grammar_validity_gates.md,216,76db9e1fbc,,**RULE_WVT** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 82
-C0354,wiki/04_inter_gas_grammar_validity_gates.md,218,655fbbca82,,**RULE_LAMBDA_MISMATCH** INDICATES **O2_SENSOR_BIASED_LOW** or **O2_SENSOR_BIASED_HIGH** when Δλ > 0.08
-C0355,wiki/04_inter_gas_grammar_validity_gates.md,219,d9976ec36b,,"**CONCEPT_DIVERGENCE_MAGNITUDE** QUANTIFIES **Δλ per fault type** — misfire up to ~0.24, O₂-sensor bias ~0.15–0.23, air leak ~0.05–0.10, wideband damage ~0.12–0.18"
-C0356,wiki/04_inter_gas_grammar_validity_gates.md,221,6d8897c547,,"**RULE_SANITY_RAILS** FLAGS **OBD trims outside ±25 %**, **idle NOₓ > 1000 ppm**, **λ mismatch > 0.08**"
-C0357,wiki/04_inter_gas_grammar_validity_gates.md,227,019a8bf279,,- **GATE_TRIANGLE** — CO+CO₂+O₂ sum 14.0–16.0 % = VALID; 16.0–18.0 % = EXTERNAL_O2_SUSPECT; <14.0 or >18.0 = INVALID. Consumer: `gaslab.validity_gates.sample_validity`.
-C0358,wiki/04_inter_gas_grammar_validity_gates.md,228,8173f3c22e,,- **GATE_DILUTION** — CO+CO₂ > 6 % rapid sanity check. Consumer: `gaslab.validity_gates.sample_validity`.
-C0359,wiki/04_inter_gas_grammar_validity_gates.md,229,4fcfca6711,,"- **GATE_CRANKING_SHAPE** — ambient-air signature detection (HC≈0, CO≈0, CO₂≈0.04 %, O₂≈20.9 %). Subsumed by GATE_TRIANGLE."
-C0360,wiki/04_inter_gas_grammar_validity_gates.md,232,f345afb340,,- **RULE_HC_O2_CO_TRUTH_TABLE** — eight-pattern truth table mapping HC/O₂/CO combinations to outcomes. Consumer: `gaslab.rule_engine._matching_fault_candidates`.
-C0361,wiki/04_inter_gas_grammar_validity_gates.md,234,cf52de6cf1,,- **RULE_MASKING** — named override (priority 85): HC>1000 + O₂>3.0% + NOₓ<50 → IGNITION_MISFIRE. Consumer: `gaslab.rule_engine._definitive_match`.
-C0362,wiki/04_inter_gas_grammar_validity_gates.md,235,b7f21af0fe,,"- **RULE_COLLISION** — named override (priority 80): CO+O₂ both high, triangle-disambiguated. Consumer: `gaslab.rule_engine._definitive_match`."
-C0363,wiki/04_inter_gas_grammar_validity_gates.md,236,bcd7288dcf,,"- **RULE_WVT** — cam-timing rule (priority 82 lean/mixed, 40 rich fallback): three-branch CAM_TIMING_* discrimination via RPM-normalisation. Consumer: `gaslab.rule_engine._definitive_match`, `gaslab.resolution`."
-C0364,wiki/04_inter_gas_grammar_validity_gates.md,237,da0d73d02a,,- **RULE_LAMBDA_MISMATCH** — truth-vs-perception λ comparison (Δλ > 0.08 triggers override). Consumer: `RULE_LAMBDA_MISMATCH` in rule engine.
-C0365,wiki/04_inter_gas_grammar_validity_gates.md,238,510991b762,,"- **CONCEPT_DIVERGENCE_MAGNITUDE** — per-fault ECU-vs-tailpipe Δλ magnitudes (misfire ~0.24, sensor bias ~0.15–0.23). Consumer: `RULE_LAMBDA_MISMATCH`."
+C0345,wiki/04_inter_gas_grammar_validity_gates.md,211,fe66cec663,,"**GATE_TRIANGLE** VALIDATES **sample_validity** — halts on `INVALID`, warns on `EXTERNAL_O2_SUSPECT`"
+C0346,wiki/04_inter_gas_grammar_validity_gates.md,213,de25db2cb3,,**GATE_DILUTION** VALIDATES **sample_validity** — rapid CO+CO₂ > 6 % check
+C0347,wiki/04_inter_gas_grammar_validity_gates.md,215,71118dba9b,,**GATE_CRANKING_SHAPE** SUBSUMED_BY **GATE_TRIANGLE** (sum ≈ 20.94 % → INVALID) at the running-engine buckets
+C0348,wiki/04_inter_gas_grammar_validity_gates.md,221,bcb35b2098,,**RULE_HC_O2_CO_TRUTH_TABLE** MAPS_TO **eight directional patterns** feeding fault-matching
+C0349,wiki/04_inter_gas_grammar_validity_gates.md,223,355c4cae22,,"**RULE_MASKING** OVERRIDES **all lean verdicts** at priority 85 (HC > 1000, O₂ > 3.0 %, NOₓ < 50 → IGNITION_MISFIRE)"
+C0350,wiki/04_inter_gas_grammar_validity_gates.md,225,18312c6f58,,**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — CO + CO₂ about 15 % → RICH_MISFIRE; high O₂ with CO + CO₂ below 15 % → EXHAUST_AIR_LEAK
+C0351,wiki/04_inter_gas_grammar_validity_gates.md,226,96d345a62b,,**RULE_COLLISION** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 80
+C0352,wiki/04_inter_gas_grammar_validity_gates.md,227,56fd39ab10,,"**RULE_WVT** MAPS_TO **CAM_TIMING_RETARDED_MAF** (lean/mixed branch, O₂ 2.0–4.5 %, λ 1.08–1.18), **CAM_TIMING_ADVANCED** (lean branch, O₂ 1.2–2.5 %, λ 1.03–1.08), **CAM_TIMING_RETARDED_MAP** (rich branch, CO 3.5–7.0 %, λ 0.75–0.88)"
+C0353,wiki/04_inter_gas_grammar_validity_gates.md,228,76db9e1fbc,,**RULE_WVT** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 82
+C0354,wiki/04_inter_gas_grammar_validity_gates.md,230,655fbbca82,,**RULE_LAMBDA_MISMATCH** INDICATES **O2_SENSOR_BIASED_LOW** or **O2_SENSOR_BIASED_HIGH** when Δλ > 0.08
+C0355,wiki/04_inter_gas_grammar_validity_gates.md,231,d9976ec36b,,"**CONCEPT_DIVERGENCE_MAGNITUDE** QUANTIFIES **Δλ per fault type** — misfire up to ~0.24, O₂-sensor bias ~0.15–0.23, air leak ~0.05–0.10, wideband damage ~0.12–0.18"
+C0356,wiki/04_inter_gas_grammar_validity_gates.md,233,6d8897c547,,"**RULE_SANITY_RAILS** FLAGS **OBD trims outside ±25 %**, **idle NOₓ > 1000 ppm**, **λ mismatch > 0.08**"
+C0357,wiki/04_inter_gas_grammar_validity_gates.md,239,019a8bf279,,- **GATE_TRIANGLE** — CO+CO₂+O₂ sum 14.0–16.0 % = VALID; 16.0–18.0 % = EXTERNAL_O2_SUSPECT; <14.0 or >18.0 = INVALID. Consumer: `gaslab.validity_gates.sample_validity`.
+C0358,wiki/04_inter_gas_grammar_validity_gates.md,240,8173f3c22e,,- **GATE_DILUTION** — CO+CO₂ > 6 % rapid sanity check. Consumer: `gaslab.validity_gates.sample_validity`.
+C0359,wiki/04_inter_gas_grammar_validity_gates.md,241,4fcfca6711,,"- **GATE_CRANKING_SHAPE** — ambient-air signature detection (HC≈0, CO≈0, CO₂≈0.04 %, O₂≈20.9 %). Subsumed by GATE_TRIANGLE."
+C0360,wiki/04_inter_gas_grammar_validity_gates.md,244,f345afb340,,- **RULE_HC_O2_CO_TRUTH_TABLE** — eight-pattern truth table mapping HC/O₂/CO combinations to outcomes. Consumer: `gaslab.rule_engine._matching_fault_candidates`.
+C0361,wiki/04_inter_gas_grammar_validity_gates.md,246,cf52de6cf1,,- **RULE_MASKING** — named override (priority 85): HC>1000 + O₂>3.0% + NOₓ<50 → IGNITION_MISFIRE. Consumer: `gaslab.rule_engine._definitive_match`.
+C0362,wiki/04_inter_gas_grammar_validity_gates.md,247,b7f21af0fe,,"- **RULE_COLLISION** — named override (priority 80): CO+O₂ both high, triangle-disambiguated. Consumer: `gaslab.rule_engine._definitive_match`."
+C0363,wiki/04_inter_gas_grammar_validity_gates.md,248,bcd7288dcf,,"- **RULE_WVT** — cam-timing rule (priority 82 lean/mixed, 40 rich fallback): three-branch CAM_TIMING_* discrimination via RPM-normalisation. Consumer: `gaslab.rule_engine._definitive_match`, `gaslab.resolution`."
+C0364,wiki/04_inter_gas_grammar_validity_gates.md,249,da0d73d02a,,- **RULE_LAMBDA_MISMATCH** — truth-vs-perception λ comparison (Δλ > 0.08 triggers override). Consumer: `RULE_LAMBDA_MISMATCH` in rule engine.
+C0365,wiki/04_inter_gas_grammar_validity_gates.md,250,510991b762,,"- **CONCEPT_DIVERGENCE_MAGNITUDE** — per-fault ECU-vs-tailpipe Δλ magnitudes (misfire ~0.24, sensor bias ~0.15–0.23). Consumer: `RULE_LAMBDA_MISMATCH`."
 C0366,wiki/05_fault_atlas_part_a.md,2,a80900d242,NON_DOMAIN,chunk_id: GASWIKI-05
 C0367,wiki/05_fault_atlas_part_a.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0368,wiki/05_fault_atlas_part_a.md,6,a734572b26,,"summary: ""Sixteen ChemicalSignature entities (7.1–7.16) as typed records: gas vector, DNA gate, match class, discriminator, cross-references. Timing entries carry the v2 RPM-differential refinements from research q7."""
@@ -1579,3 +1579,8 @@ C1579,docs/GAS_VOCABULARY.md,252,8f44d8392c,,| `K1` (`HC_FACTOR`) | 0.0006 | OIM
 C1580,docs/GAS_VOCABULARY.md,268,800adff354,,"| HC very high, CO₂ low | λ stays ≈ 1 when the O₂ is the dead cylinder's own charge (O₂ ≈ 1.4228 × K1 × HC); extra air reads lean |"
 C1581,gaslab/data/gas_lab_ontology.yaml,175,4c805086c7,,# air dilution lowers CO: below this CO + CO2 the signature CO floor is waived (T-AUD-575)
 C1582,gaslab/data/gas_lab_ontology.yaml,176,9843130892,,"co_floor_waiver_co_co2_max: 12.0  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 % (T-AUD-528 463/Q02), E sits below"
+C1583,wiki/04_inter_gas_grammar_validity_gates.md,203,28d61e20bd,,| `lambda_measured` bounds (λ) | 0.5 – 2.0 | `labs/gaslab/gaslab/contracts.py:185` | no primary source; set by design (T-AUD-750) |
+C1584,wiki/04_inter_gas_grammar_validity_gates.md,204,f77ae1978b,,| `high_idle_lambda` bounds (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/contracts.py:204` | no primary source; set by design (T-AUD-750) |
+C1585,wiki/04_inter_gas_grammar_validity_gates.md,205,0c26a401be,,| `lambda_val` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:50` | no primary source; set by design (T-AUD-750) |
+C1586,wiki/04_inter_gas_grammar_validity_gates.md,206,5dff1d4efe,,| `high_idle_lambda` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:66` | no primary source; set by design (T-AUD-750) |
+C1587,wiki/04_inter_gas_grammar_validity_gates.md,207,49879eaadf,,| wideband `O2_SENSOR_BIASED_HIGH` O₂ max (vol %) | 3.5 | `labs/gaslab/gaslab/rule_engine.py:208` | no primary source; set by design (T-AUD-750) |

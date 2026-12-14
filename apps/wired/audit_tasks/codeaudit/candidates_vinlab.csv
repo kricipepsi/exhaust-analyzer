@@ -6,7 +6,7 @@ K0004,labs/vinlab/vinlab/decoder.py,69,d37ca48b0a,,"""J"": 1, ""K"": 2, ""L"": 3
 K0005,labs/vinlab/vinlab/decoder.py,70,b6c833e40f,,"""S"": 2, ""T"": 3, ""U"": 4, ""V"": 5, ""W"": 6, ""X"": 7, ""Y"": 8, ""Z"": 9,"
 K0006,labs/vinlab/vinlab/decoder.py,73,6482740914,,"_WEIGHTS: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2)"
 K0007,labs/vinlab/vinlab/decoder.py,144,bf00e8cd49,,"_YEAR_MIN, _YEAR_MAX = 1990, 2010"
-K0008,labs/vinlab/vinlab/decoder.py,171,00dbc8e0cb,,_WEAK_SHARE_FLOOR = 0.50
+K0008,labs/vinlab/vinlab/decoder.py,171,83306175e8,,_WEAK_SHARE_FLOOR = 0.50  # wiki: 11_engine_resolution.md §11.7
 K0009,labs/vinlab/vinlab/decoder.py,282,e19196a43f,NON_DOMAIN,return vin[0] not in _NA_REGION_CODES
 K0010,labs/vinlab/vinlab/decoder.py,291,320e1128d0,NON_DOMAIN,"wmi_record = self.wmi_index.get(vin[:3], {})"
 K0011,labs/vinlab/vinlab/decoder.py,299,c68d9c4fcd,,displacement = 0.0
@@ -37,8 +37,8 @@ K0035,labs/vinlab/vinlab/decoder.py,803,72e2938d21,,"expected = ""X"" if remaind
 K0036,labs/vinlab/vinlab/decoder.py,804,8e3fccdc68,NON_DOMAIN,return expected == vin[8]
 K0037,labs/vinlab/vinlab/decoder.py,830,29c17c3a7b,NON_DOMAIN,vds_slice = vin[3:8]
 K0038,labs/vinlab/vinlab/decoder.py,831,6c972cea4e,NON_DOMAIN,pos_8_char = vin[7]
-K0039,labs/vinlab/vinlab/decoder.py,845,a9d765e96e,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
-K0040,labs/vinlab/vinlab/decoder.py,862,aac7b805d2,,if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)
+K0039,labs/vinlab/vinlab/decoder.py,845,3629113803,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
+K0040,labs/vinlab/vinlab/decoder.py,862,81aa2fb928,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
 K0041,labs/vinlab/vinlab/decoder.py,878,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
 K0042,labs/vinlab/vinlab/decoder.py,879,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
 K0043,labs/vinlab/vinlab/decoder.py,884,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
@@ -51,11 +51,11 @@ K0049,labs/vinlab/vinlab/models.py,197,8cf63861fa,NON_DOMAIN,number_of_banks: in
 K0050,labs/vinlab/vinlab/models.py,217,3e0166b8c5,,stress_idle_rpm_target: int = 3750
 K0051,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,38,887e9cd7ff,NON_DOMAIN,count: int = 0
 K0052,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,50,883acdab00,NON_DOMAIN,if disp <= 0:
-K0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,c6a610317a,,if disp <= 0.8:
+K0053,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,53,6c101c2501,,if disp <= 0.8:  # wiki: 11_engine_resolution.md §11.5
 K0054,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,54,7df823c1d3,,"return CylinderHint(count=3, config=""I3"", source=""disp_fallback"")"
-K0055,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,55,63bfe0b17a,,if disp <= 2.5:
+K0055,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,55,784f1fe6b0,,if disp <= 2.5:  # wiki: 11_engine_resolution.md §11.5
 K0056,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,56,d6f16b96c8,,"return CylinderHint(count=4, config=""I4"", source=""disp_fallback"")"
-K0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,57,db6ab2b626,,if disp <= 3.5:
+K0057,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,57,1e423c3eb3,,if disp <= 3.5:  # wiki: 11_engine_resolution.md §11.5
 K0058,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,58,876b74b88f,,"return CylinderHint(count=6, config=""V6"", source=""disp_fallback"")"
 K0060,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,60,18a6fe9bee,,"return CylinderHint(count=8, config=""V8"", source=""disp_fallback"")"
 K0062,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,71,5122e1f78d,NON_DOMAIN,family = m.group(1) + m.group(2)
@@ -86,7 +86,7 @@ K0087,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,189,0b4ce5d375,,"return C
 K0088,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,193,e492e6d49c,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
 K0089,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,195,4c71e3848e,,"return CylinderHint(8, ""V8"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
 K0090,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,203,fe4f1d5ae8,NON_DOMAIN,cyl = int(m.group(1))
-K0091,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,204,3c56f0548c,,if 3 <= cyl <= 8:
+K0091,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,204,358a38496c,,if 3 <= cyl <= 8:  # wiki: 12_brand_cylinder_rules.md §12.6
 K0092,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,206,2e6e51a5e4,,if cyl == 5:
 K0093,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,208,b029607a1d,,elif cyl == 6:
 K0094,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,220,27d7955160,,"""M111"": (4, ""I4""),"
@@ -124,13 +124,13 @@ K0124,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,350,75238117ee,,"return C
 K0125,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,354,75238117ee,,"return CylinderHint(4, ""I4"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
 K0126,labs/vinlab/vinlab/overlay/horizon.py,33,80c37af1d3,,if 1990 <= year <= 2000:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
 K0127,labs/vinlab/vinlab/overlay/horizon.py,35,9616cb5eda,,if 2001 <= year <= 2010:  # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8
-K0128,labs/vinlab/vinlab/overlay/stress_rpm.py,11,3211ece16b,,STRESS_MIN = 2800
-K0129,labs/vinlab/vinlab/overlay/stress_rpm.py,12,14b669705d,,STRESS_MAX = 5000
-K0130,labs/vinlab/vinlab/overlay/stress_rpm.py,14,bdfe11c7ea,,STRESS_DEFAULT = 3750
+K0128,labs/vinlab/vinlab/overlay/stress_rpm.py,11,9f80c27416,,STRESS_MIN = 2800  # wiki: 11_engine_resolution.md §11.7
+K0129,labs/vinlab/vinlab/overlay/stress_rpm.py,12,d44adf6513,,STRESS_MAX = 5000  # wiki: 11_engine_resolution.md §11.7
+K0130,labs/vinlab/vinlab/overlay/stress_rpm.py,14,e490607f2f,,STRESS_DEFAULT = 3750  # wiki: 11_engine_resolution.md §11.7
 K0131,labs/vinlab/vinlab/overlay/stress_rpm.py,28,cd8dd67ccf,NON_DOMAIN,if rated_rpm is not None and rated_rpm > 0:
-K0132,labs/vinlab/vinlab/overlay/stress_rpm.py,30,18e895eb1b,,if rated_rpm <= 5000:
+K0132,labs/vinlab/vinlab/overlay/stress_rpm.py,30,3e82eac246,,if rated_rpm <= 5000:  # wiki: 11_engine_resolution.md §11.7
 K0133,labs/vinlab/vinlab/overlay/stress_rpm.py,31,ddcbb57187,,r51 = round(0.75 * rated_rpm)
-K0134,labs/vinlab/vinlab/overlay/stress_rpm.py,32,697126ba2e,,elif rated_rpm < 7500:
+K0134,labs/vinlab/vinlab/overlay/stress_rpm.py,32,353874d08c,,elif rated_rpm < 7500:  # wiki: 11_engine_resolution.md §11.7
 K0135,labs/vinlab/vinlab/overlay/stress_rpm.py,33,cb188f485e,,r51 = 3750
 K0136,labs/vinlab/vinlab/overlay/stress_rpm.py,35,1f3f33ec63,,r51 = round(0.5 * rated_rpm)
 K0137,labs/vinlab/vinlab/overlay/switches.py,27,ef5b0c0e40,,"if year >= 2001 and fuel_delivery in {""GDI"", ""PORT_INJECTION""}:"
@@ -180,8 +180,8 @@ K0181,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,147,423c9c4f83,NON_DOMAIN
 K0182,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,160,bef870e62d,,"config = {3: ""I3"", 4: ""I4"", 6: ""V6"", 8: ""V8""}[cyl]"
 K0183,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,191,734852f0fa,,"return CylinderHint(6, ""I6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
 K0184,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,210,dfaaf1f3e4,,elif cyl == 8:
-K0185,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,254,01007def8c,,if 1.15 <= disp <= 1.2:
+K0185,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,254,b50665cefe,,if 1.15 <= disp <= 1.2:  # wiki: 12_brand_cylinder_rules.md §12.8
 K0186,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,255,f8ab14effa,,"return CylinderHint(3, ""I3"", _induction(code, ""VW"", ""I3""), ""brand_rule"")"
 K0187,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,283,734852f0fa,,"return CylinderHint(6, ""I6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"
-K0188,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,302,5506326e7d,,"if re.match(r""^K[8FJL]"", code) and disp >= 1.8:"
+K0188,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,302,b072bb70c3,,"if re.match(r""^K[8FJL]"", code) and disp >= 1.8:  # wiki: 12_brand_cylinder_rules.md §12.11"
 K0189,labs/vinlab/vinlab/overlay/cylinder_heuristic.py,303,010d23fce3,,"return CylinderHint(6, ""V6"", ""NATURALLY_ASPIRATED"", ""brand_rule"")"

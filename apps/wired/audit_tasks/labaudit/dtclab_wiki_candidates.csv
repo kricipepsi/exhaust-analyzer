@@ -698,15 +698,29 @@ C0696,wiki/12_ranking_discriminator.md,176,28600af6fc,,P0171 (Lean — tier 4)
 C0697,wiki/12_ranking_discriminator.md,179,8f3f0f3899,,P0420 (Catalyst — tier 5)
 C0698,wiki/12_ranking_discriminator.md,184,4b08ba6d05,,"fragments previously scattered across chunks `01` (state), `02.4.2` (misfire-mask),"
 C0699,wiki/12_ranking_discriminator.md,185,1b87f2cba9,,"`06.4` (Type A escalation), and `10` (immobiliser-first)."
-C0700,wiki/12_ranking_discriminator.md,189,1385492d46,,**P1000** INDICATES **readiness incomplete**
-C0701,wiki/12_ranking_discriminator.md,190,633c4e4e6b,,**P1101** INDICATES **MAF out of self-test range**
-C0702,wiki/12_ranking_discriminator.md,191,28db1188ed,,**P1260** INDICATES **immobiliser lockout**
-C0703,wiki/12_ranking_discriminator.md,192,4a86d93afc,,**Priority 1** OVERWRITES **Priority 2** freeze-frame
-C0704,wiki/12_ranking_discriminator.md,196,71e635070a,,**Layer 2 priority hierarchy** RANKS **misfire** ABOVE **ecu_fault** ABOVE **sensor_fault** ABOVE **lean_condition** ABOVE **catalyst_failure**
-C0705,wiki/12_ranking_discriminator.md,201,5a5b665f6a,,- **P1000** — Manufacturer DTC indicating OBD-II monitor status incomplete. Consumer: `dtclab/config/routing_tag_map.yaml`.
-C0706,wiki/12_ranking_discriminator.md,202,1c21a82fbd,,- **P1101** — Manufacturer DTC indicating MAF sensor out of self-test range. Consumer: `dtclab/config/routing_tag_map.yaml`.
-C0707,wiki/12_ranking_discriminator.md,203,f2c12824a2,,- **Layer 2 priority hierarchy** — Five-tier professional ordering for selecting primary DTC. Consumer: COMLab rank/route step.
+C0700,wiki/12_ranking_discriminator.md,211,1385492d46,,**P1000** INDICATES **readiness incomplete**
+C0701,wiki/12_ranking_discriminator.md,212,633c4e4e6b,,**P1101** INDICATES **MAF out of self-test range**
+C0702,wiki/12_ranking_discriminator.md,213,28db1188ed,,**P1260** INDICATES **immobiliser lockout**
+C0703,wiki/12_ranking_discriminator.md,214,4a86d93afc,,**Priority 1** OVERWRITES **Priority 2** freeze-frame
+C0704,wiki/12_ranking_discriminator.md,218,71e635070a,,**Layer 2 priority hierarchy** RANKS **misfire** ABOVE **ecu_fault** ABOVE **sensor_fault** ABOVE **lean_condition** ABOVE **catalyst_failure**
+C0705,wiki/12_ranking_discriminator.md,223,5a5b665f6a,,- **P1000** — Manufacturer DTC indicating OBD-II monitor status incomplete. Consumer: `dtclab/config/routing_tag_map.yaml`.
+C0706,wiki/12_ranking_discriminator.md,224,1c21a82fbd,,- **P1101** — Manufacturer DTC indicating MAF sensor out of self-test range. Consumer: `dtclab/config/routing_tag_map.yaml`.
+C0707,wiki/12_ranking_discriminator.md,225,f2c12824a2,,- **Layer 2 priority hierarchy** — Five-tier professional ordering for selecting primary DTC. Consumer: COMLab rank/route step.
 C0708,wiki/00_INDEX.md,171,745970794d,NON_DOMAIN,## Final version (2026-12-13)
 C0709,wiki/00_INDEX.md,173,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
 C0710,wiki/00_INDEX.md,174,6261d3ee8a,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 309 claims in 210 facts;
 C0711,wiki/00_INDEX.md,175,5f1f570aa0,,"CONFIRMED 47, PARTLY 67, DESIGN_PARAMETER 96; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
+C0712,wiki/12_ranking_discriminator.md,194,f7665f9f48,,"| `MatchType.DEFINITIVE` | `""DEFINITIVE""` | `labs/dtclab/dtclab/ranking.py:48` | no primary source; set by design (T-AUD-708) |"
+C0713,wiki/12_ranking_discriminator.md,195,91ef16c45b,,"| `MatchType.INDICATIVE` | `""INDICATIVE""` | `labs/dtclab/dtclab/ranking.py:49` | no primary source; set by design (T-AUD-708) |"
+C0714,wiki/12_ranking_discriminator.md,196,14b02c8a82,,"| `MatchType.MONITOR_WEAK` | `""MONITOR_WEAK""` | `labs/dtclab/dtclab/ranking.py:50` | no primary source; set by design (T-AUD-708) |"
+C0715,wiki/12_ranking_discriminator.md,197,56a0ba5718,,"| `MatchType.MONITOR_PASS` | `""MONITOR_PASS""` | `labs/dtclab/dtclab/ranking.py:51` | no primary source; set by design (T-AUD-708) |"
+C0716,wiki/12_ranking_discriminator.md,198,6521dde3b2,,| `_DNA_FACTOR_HIGH` | 1.0 | `labs/dtclab/dtclab/ranking.py:75` | no primary source; set by design (T-AUD-708) |
+C0717,wiki/12_ranking_discriminator.md,199,6e0fddd5ac,,| `_DNA_FACTOR_PARTIAL` | 0.7 | `labs/dtclab/dtclab/ranking.py:76` | no primary source; set by design (T-AUD-708) |
+C0718,wiki/12_ranking_discriminator.md,200,326cfda9df,,| `_DNA_FACTOR_NONE` | 0.5 | `labs/dtclab/dtclab/ranking.py:77` | no primary source; set by design (T-AUD-708) |
+C0719,wiki/12_ranking_discriminator.md,201,040fdbbb69,,| `_dna_factor_for_family` ungated-family factor | 1.0 | `labs/dtclab/dtclab/ranking.py:166` | no primary source; set by design (T-AUD-708) |
+C0720,wiki/12_ranking_discriminator.md,202,4ffabe3546,,"| `ROUTING_TAG_TO_FAMILY[RICH_HISTORY]` | `""rich_mixture""` | `labs/dtclab/dtclab/family_map.py:59` | no primary source; set by design (T-AUD-708) |"
+C0721,wiki/12_ranking_discriminator.md,203,f3e07fc795,,"| `ROUTING_TAG_TO_FAMILY[O2_HISTORY]` | `""sensor_fault""` | `labs/dtclab/dtclab/family_map.py:62` | no primary source; set by design (T-AUD-708) |"
+C0722,wiki/12_ranking_discriminator.md,204,d654716f15,,"| `ROUTING_TAG_TO_FAMILY[ECU_INTERNAL_HISTORY]` | `""ecu_fault""` | `labs/dtclab/dtclab/family_map.py:65` | no primary source; set by design (T-AUD-708) |"
+C0723,wiki/12_ranking_discriminator.md,205,40f2d4d545,,| `ROUTING_TAG_TO_FAMILY[IDLE_CONTROL_HISTORY]` | `None` | `labs/dtclab/dtclab/family_map.py:74` | no primary source; set by design (T-AUD-708) |
+C0724,wiki/12_ranking_discriminator.md,206,b83e1f1ba7,,| `ROUTING_TAG_TO_FAMILY[COOLANT_SYSTEM_MALFUNCTION]` | `None` | `labs/dtclab/dtclab/family_map.py:77` | no primary source; set by design (T-AUD-708) |
+C0725,wiki/12_ranking_discriminator.md,207,716f78805b,,| `ROUTING_TAG_TO_FAMILY[CYLINDER_FLUID_MISFIRE]` | `None` | `labs/dtclab/dtclab/family_map.py:78` | no primary source; set by design (T-AUD-708) |

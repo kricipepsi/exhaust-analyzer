@@ -208,15 +208,15 @@ C0206,wiki/11_engine_resolution.md,168,8a5a1a66a3,NON_DOMAIN,`# source: cylinder
 C0207,wiki/11_engine_resolution.md,170,3b5744cd8d,NON_DOMAIN,## 11.6 Why these three corrections live together
 C0208,wiki/11_engine_resolution.md,174,da3aea4efa,,textbook VINs. The standards (page 10) define the ideal; this page records the
 C0209,wiki/11_engine_resolution.md,177,46464235f2,,`count == 0` fallback) so it can never silently expand into a general override of
-C0210,wiki/11_engine_resolution.md,182,45d01e0d1a,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **WMI resolution**
-C0211,wiki/11_engine_resolution.md,183,8010a542bc,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **year resolution**
-C0212,wiki/11_engine_resolution.md,184,64e4b8accb,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **OPSI corrupt-prefix finding**
-C0213,wiki/11_engine_resolution.md,185,ddb2a48854,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **two-path engine resolution**
-C0214,wiki/11_engine_resolution.md,186,0213c74445,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **cylinder-count fallback**
-C0215,wiki/11_engine_resolution.md,204,a0153c0f0b,,"- **year resolution** - Position-10 model-year decoding, `L` as 1990, and unknown passthrough. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
-C0216,wiki/11_engine_resolution.md,205,91ab5252b1,,"- **OPSI corrupt-prefix finding** - Closed `{3MZ, 3MD, 3MV}` checksum-bypass finding. Consumer: `vinlab.decoder.validate_vin_checksum`."
-C0217,wiki/11_engine_resolution.md,206,b96e0086f8,,"- **two-path engine resolution** - `BRAND_VDS` first, legacy `BRAND_POS8` fallback. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_engine`."
-C0218,wiki/11_engine_resolution.md,209,5c4bdddc0c,,- **VinDNA.rated_rpm** - DBS P14 rated-RPM output. Consumer: `wired.composition._build_obd_dna_view` -> `ObdLabDnaView.rated_rpm` -> `PIDIngestionValidator._check_dna_rpm`.
+C0210,wiki/11_engine_resolution.md,196,45d01e0d1a,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **WMI resolution**
+C0211,wiki/11_engine_resolution.md,197,8010a542bc,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **year resolution**
+C0212,wiki/11_engine_resolution.md,198,64e4b8accb,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **OPSI corrupt-prefix finding**
+C0213,wiki/11_engine_resolution.md,199,ddb2a48854,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **two-path engine resolution**
+C0214,wiki/11_engine_resolution.md,200,0213c74445,NON_DOMAIN,**VINWIKI-11-IDENTITY_RESOLUTION** DESCRIBES **cylinder-count fallback**
+C0215,wiki/11_engine_resolution.md,218,a0153c0f0b,,"- **year resolution** - Position-10 model-year decoding, `L` as 1990, and unknown passthrough. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
+C0216,wiki/11_engine_resolution.md,219,91ab5252b1,,"- **OPSI corrupt-prefix finding** - Closed `{3MZ, 3MD, 3MV}` checksum-bypass finding. Consumer: `vinlab.decoder.validate_vin_checksum`."
+C0217,wiki/11_engine_resolution.md,220,b96e0086f8,,"- **two-path engine resolution** - `BRAND_VDS` first, legacy `BRAND_POS8` fallback. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_engine`."
+C0218,wiki/11_engine_resolution.md,223,5c4bdddc0c,,- **VinDNA.rated_rpm** - DBS P14 rated-RPM output. Consumer: `wired.composition._build_obd_dna_view` -> `ObdLabDnaView.rated_rpm` -> `PIDIngestionValidator._check_dna_rpm`.
 C0219,wiki/12_brand_cylinder_rules.md,14,383e82954c,NON_DOMAIN,"source: ""labs/vinlab/wiki/12_brand_cylinder_rules.md"""
 C0220,wiki/12_brand_cylinder_rules.md,17,62366e55a3,NON_DOMAIN,date: 2026-06-12
 C0221,wiki/12_brand_cylinder_rules.md,18,549bec0555,NON_DOMAIN,"companion_docset: ""decypher.md (raw research source); T-VL-7 task spec"""
@@ -319,3 +319,10 @@ C0317,wiki/00_index.md,107,745970794d,NON_DOMAIN,## Final version (2026-12-13)
 C0318,wiki/00_index.md,109,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
 C0319,wiki/00_index.md,110,0641f1fb17,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 144 claims in 109 facts;
 C0320,wiki/00_index.md,111,bae3498f4b,,"CONFIRMED 57, PARTLY 3, DESIGN_PARAMETER 49; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
+C0321,wiki/11_engine_resolution.md,186,abfa638be8,,| `_WEAK_SHARE_FLOOR` | 0.50 | `vinlab/decoder.py:171` | no primary source; set by design (T-AUD-751) |
+C0322,wiki/11_engine_resolution.md,187,3402cb8623,,"| `majority_share` ambiguity check (Path A, Path B) | 0.70 | `vinlab/decoder.py:845`, `vinlab/decoder.py:862` | no primary source; set by design (T-AUD-751); measured from the ENG-1 majority-share distribution (median ~0.71) |"
+C0323,wiki/11_engine_resolution.md,188,f8d0509af2,,| `STRESS_MIN` | 2800 | `vinlab/overlay/stress_rpm.py:11` | no primary source; set by design (T-AUD-751) |
+C0324,wiki/11_engine_resolution.md,189,6f5f4cc470,,| `STRESS_MAX` | 5000 | `vinlab/overlay/stress_rpm.py:12` | no primary source; set by design (T-AUD-751) |
+C0325,wiki/11_engine_resolution.md,190,62fc2dea1f,,| `STRESS_DEFAULT` | 3750 | `vinlab/overlay/stress_rpm.py:14` | no primary source; set by design (T-AUD-751) |
+C0326,wiki/11_engine_resolution.md,191,d2845caabf,,| `rated_rpm` upper bound of the 0.75 x rated band | 5000 | `vinlab/overlay/stress_rpm.py:30` | no primary source; set by design (T-AUD-751) |
+C0327,wiki/11_engine_resolution.md,192,31b2ae6e79,,| `rated_rpm` upper bound of the fixed 3750 band | 7500 | `vinlab/overlay/stress_rpm.py:32` | no primary source; set by design (T-AUD-751) |
