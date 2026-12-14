@@ -5,7 +5,7 @@ Mode $06 (on-board monitor results) and emits a single validated
 ``DTCLabPayload`` for COMLab consumption.
 
 Source: DTC_VOCABULARY.md §11 (payload fields), §17 (COMLab integration contract);
-        DTC_WIKI.md §0 (data-isolation invariant, three-mode coupling).
+        wiki: 00_INDEX.md §0 (data-isolation invariant, three-mode coupling).
 """
 
 from __future__ import annotations

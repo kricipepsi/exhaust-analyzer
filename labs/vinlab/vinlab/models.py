@@ -115,10 +115,11 @@ class DownstreamTrimRole(StrEnum):
     """Role of the downstream O2 sensor in the ECU's closed-loop strategy.
 
     VINLab is the owning lab for this type; COMLab mirrors it via JSON-only
-    boundary.  Source: O2_MODEL_STRATEGY.md §3; Osensorguide.md §2.
+    boundary.  Source: no wiki source (cited O2_MODEL_STRATEGY.md and Osensorguide.md do not exist;
+    T-AUD-773).
     """
 
-    # wiki: O2_MODEL_STRATEGY.md §3
+    # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-773)
     NONE = "NONE"
     CATALYST_MONITOR_ONLY = "CATALYST_MONITOR_ONLY"
     SECONDARY_FUEL_TRIM = "SECONDARY_FUEL_TRIM"
@@ -166,9 +167,9 @@ class Emissions:
 
     upstream_o2_type: UpstreamO2Type = UpstreamO2Type.NARROWBAND
     downstream_o2_present: bool = False
-    # wiki: O2_MODEL_STRATEGY.md §3
+    # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-773)
     downstream_trim_role: DownstreamTrimRole = DownstreamTrimRole.NONE
-    # wiki: O2_MODEL_STRATEGY.md §9.1
+    # wiki: 00_index.md (emissions block, T-DNA-4: has_catalyst)
     has_catalyst: bool = True
     egr_equipped: bool = False
 

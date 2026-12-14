@@ -187,19 +187,19 @@ class GasLabPayload(BaseModel):
        # consumer: COMLab perception-contradiction detector (T-FX-7 no-OBD path)
     high_idle_hc: int | None = Field(
         default=None, ge=0, le=20_000
-    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_co: float | None = Field(
         default=None, ge=0.0, le=15.0
-    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_co2: float | None = Field(
         default=None, ge=0.0, le=22.0
-    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_o2: float | None = Field(
         default=None, ge=0.0, le=22.0
-    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_nox: int | None = Field(
         default=None, ge=0, le=5_000
-    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_lambda: float | None = Field(
         default=None, ge=0.5, le=2.5
-    )  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15 — OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+    )  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver

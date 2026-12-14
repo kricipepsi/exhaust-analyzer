@@ -95,14 +95,14 @@ def extract_freeze_frame(
             "ff_load_high_at_low_rpm": _derive_load_high_low_rpm(
                 record.calculated_load_pct, record.engine_rpm
             ),
-            "ff_ect_warmup": record.coolant_temp_c < 60,  # wiki: DTC_WIKI.md §3
+            "ff_ect_warmup": record.coolant_temp_c < 60,  # wiki: 02_freeze_frame_validity.md §2.3
             "ff_iat_ect_biased": _derive_iat_ect_bias(
                 record.intake_air_temp_c,
                 record.coolant_temp_c,
                 record.engine_rpm,
             ),
             "ff_timing_retard_severe": record.ignition_advance_deg
-            < -10,  # wiki: DTC_WIKI.md §8.2
+            < -10,  # wiki: 06_ignition_misfire.md (ignition_advance_deg table)
             "ff_codes_cleared_invalidated": bool(codes_cleared),
             "ff_fuel_spark_cut_at_crank": _derive_fuel_spark_cut_at_crank(
                 record.fuel_system_status,
@@ -134,7 +134,7 @@ def _derive_open_loop(fuel_status: FuelSystemStatus) -> bool:
 def _derive_load_high_low_rpm(load_pct: float, rpm: int) -> bool:
     """ff_load_high_at_low_rpm: high load at low RPM.
 
-    wiki: DTC_VOCABULARY.md §12.3; DTC_WIKI.md §2 (70 % CLV threshold)
+    wiki: DTC_VOCABULARY.md §12.3; 02_freeze_frame_validity.md §2.2 (70 % CLV threshold)
     """
     return load_pct > 70 and rpm < 1500  # wiki: §12.3
 
