@@ -53,3 +53,16 @@ Parallel-row files (T-AUD-924, T-AUD-926) were neither staged nor edited.
 - The `## Time` start was read at the First action; context use is ABSENT (not measurable from the session).
 
 ## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline de5940ac..HEAD   (before the final note/result commit)
+e7e598bc fix(T-AUD-926): register wiki 07:132 (C0877/CW0636 RULE_CAT_OVERRIDE cylinder 1-12, T-AUD-822)
+9abb425e chore(T-AUD-924): resync comlab-code register --base 28d927fe --apply (moved 134 changed 5 gone 18, claims re-keyed 90, crosscheck rows 50)
+ede613c1 chore(T-AUD-925): R2 re-pair K0426-K0430 and RK0302 to the dedented app.py lines (T-AUD-828 removed if dna_module:)
+86d5a1aa chore(T-AUD-925): R1 resync rest-code --base 7dab60fa --apply (moved 90, changed 4, gone 1, claims re-keyed 57, crosscheck rows 4)
+a8a15903 fix(T-AUD-926): resync comlab-wiki register (base 2c386ccd, changed 1, re-keyed 1)
+d94bb976 fix(T-AUD-926): resync comlab-docs register (base 7dab60fa, moved 191, re-keyed 199)
+1e91840d ledger: T-AUD-919 accepted (score 5; GASLab registers green)
+```
+Only 86d5a1aa and ede613c1 (and the next note/result commit) are this row's; a8a15903, d94bb976 are T-AUD-926, 1e91840d is a Cowork ledger commit.
