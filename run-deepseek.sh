@@ -10,7 +10,7 @@ bash "$(dirname "$0")/scripts/wire_skills.sh" || true  # parity with run-claude.
 #   export DEEPSEEK_BASE_URL=https://api.deepseek.com/anthropic
 #   export DEEPSEEK_MODEL=deepseek-v4-pro
 set -euo pipefail
-WS=/agent_workspace
+WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV="$WS/.venv-wired"   # shared host venv (built on host python3.14 via uv)
 if [ -d "$VENV" ]; then export VIRTUAL_ENV="$VENV"; export PATH="$VENV/bin:$PATH"
 else echo "[run-deepseek] note: $VENV not built yet — running without a project venv"; fi

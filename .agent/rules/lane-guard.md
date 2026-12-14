@@ -15,7 +15,7 @@ Enforced TTSR rules (.omp/rules/):
 - `lane-guard-no-graphify`    → blocks a coder rebuilding graphs.
 - `lane-guard-no-assignments` → blocks a coder writing `.agent/assignments.md`.
 
-Deferred to per-coder profiles (created with /home/m/.omp-codex | .omp-agy during migration):
+Deferred to per-coder profiles (created as the per-coder omp profile directories in the user's home, codex and agy, during migration):
 - Codex↔Agy mutual-exclusion mirror rules belong in each coder's OWN profile rules dir, because a single
   shared project rule cannot tell which coder is running. Until then the hard boundary lives in each
   coder's identity file `.agent/coders/<name>/AGENTS.md`.

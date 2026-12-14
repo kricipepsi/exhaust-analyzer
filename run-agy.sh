@@ -3,7 +3,7 @@ bash "$(dirname "$0")/scripts/wire_skills.sh" || true  # wire omp skill:// disco
 # run-agy.sh — launch the Agy coder (Gemini 3.5 Flash / google-antigravity) in its isolated omp profile.
 # Auth (one-time): `omp --profile agy` then `/login` to Google/Gemini Pro. No API key.
 set -euo pipefail
-WS=/agent_workspace
+WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV="$WS/.venv-wired"   # shared host venv (built on host python3.14 via uv)
 if [ -d "$VENV" ]; then export VIRTUAL_ENV="$VENV"; export PATH="$VENV/bin:$PATH"
 else echo "[run-agy] note: $VENV not built yet — running without a project venv"; fi
