@@ -126,7 +126,7 @@ def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str,
 def _rechoice_rule_id(
     scored_rules: list[dict[str, Any]], verdict: dict[str, Any], pre_lift_scores: dict[str, float]
 ) -> str | None:
-    """T-AUD-404: the rule the routing-tag lift raised strictly above the verdict's rule, or ``None``.
+    """T-AUD-404, T-AUD-671 D3: the rule the symptom prior or routing-tag lift raised strictly above the verdict's rule, or ``None``.
 
     The lift exists to "lift a family from runner-up to winner when scores are close" (tag_discriminator.yaml:12-14).
     Compares raw ranking scores; *pre_lift_scores* maps ``rule_id`` to the score before the lift. A no-fault verdict,
@@ -389,6 +389,9 @@ class FaultAtlasRouter:
             if rank_span.is_recording():
                 _set_expected_rule_attrs(rank_span, scored_rules)
 
+        # T-AUD-671 D3: captured before the symptom prior, so a rule the prior or the routing-tag lift raised
+        # strictly above the verdict is re-chosen below (T-AUD-404 pattern).
+        pre_lift_scores = {str(r.get("rule_id", "")): float(r.get("score", 0.0)) for r in scored_rules}
         # Symptom prior (T-FX-DNA-3) — v2 path: apply bounded additive
         # prior to scored rules and adjust winner confidence_score.
         csv_symptom_v2 = _symptom_dna.get("_csv_primary_symptom", "")
@@ -451,7 +454,6 @@ class FaultAtlasRouter:
             and _req.dtc_lab_output is not None
         ):
             _v2_routing_tags = _req.dtc_lab_output.routing_tags
-        pre_lift_scores = {str(r.get("rule_id", "")): float(r.get("score", 0.0)) for r in scored_rules}
         lift_families = _discriminator_families(_v2_routing_tags, self._discriminator_table)
         for i, rule in enumerate(scored_rules):
             if rule.get("fault_family") in lift_families:
