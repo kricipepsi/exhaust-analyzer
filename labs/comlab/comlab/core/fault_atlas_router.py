@@ -559,6 +559,33 @@ class FaultAtlasRouter:
         # F-C1-4 (T-COMA-7): the catalyst-damage override (wiki 07 §RULE_CAT_OVERRIDE, ADR-0010) runs on top of
         # any verdict on this path too; it reads only the request's DTC block.
         v2_result = OrchestratorFinalUIOutput(**v2_output)
+        if isinstance(_req, OrchestratorInboundRequest) and _req.gas_lab_output is not None:
+            # T-AUD-671 D11: Stage D (wiki 07 §STAGE_D) quantifies the verdict; only its power loss replaces the shim's
+            # fixed 0.0 (severity and catalyst index stay the shim's, T-AUD-824 C1/C2; absent gas is T-AUD-922).
+            # Absent vehicle_dna / perception result: compute()'s own defaults (lld: §7); the aggregator overwrites both
+            # perception fields after route().
+            perception = sanitized.get("perception_result")
+            stage_d = self._analytics.compute(
+                _req,
+                cylinder_count=_req.metadata.cylinder_count,
+                downstream_o2_present=(
+                    _req.vehicle_dna.vin_dna.emissions.downstream_o2_present if _req.vehicle_dna is not None else False
+                ),
+                has_catalyst=_req.has_catalyst,
+                lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,
+                o2_sensor_bias_verdict=(
+                    perception.bias_verdict.value
+                    if perception is not None and perception.bias_verdict is not None
+                    else None
+                ),
+            )
+            v2_result = v2_result.model_copy(
+                update={
+                    "performance_analytics": v2_result.performance_analytics.model_copy(
+                        update={"kinetic_power_loss_pct": stage_d.kinetic_power_loss_pct}
+                    )
+                }
+            )
         if isinstance(_req, OrchestratorInboundRequest):
             v2_result = v2_result.model_copy(
                 update={
