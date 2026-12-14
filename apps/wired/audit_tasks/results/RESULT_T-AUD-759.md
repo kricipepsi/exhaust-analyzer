@@ -49,7 +49,7 @@ Parallel rows on the branch, left untouched: T-AUD-714 commit `06075cf0` (labs/c
 `progress_notes/T-AUD-714.md`, `T-AUD-714.blocker.json`, `T-AUD-749.md`, `T-AUD-749.blocker.json`.
 
 ## Rollback
-`git -C C:/4DApp/repo revert <commit-1> <commit-2>` on the task branch.
+`git -C C:/4DApp/repo revert 4ecc8c68 93cafcee <commit-3>` on the task branch.
 
 ## Remaining risks or uncertainties
 - §2.1 states mandatory PIDs by quantity name ("engine speed"), not the field name; a stricter reading would move
@@ -58,4 +58,24 @@ Parallel rows on the branch, left untouched: T-AUD-714 commit `06075cf0` (labs/c
 - Wish for its own row: freeze_frame.py's banner comments and class docstring still carry bare `§12.x` (not `# wiki:` lines).
 
 ## Branch and log
-Pasted below after commit 2.
+Parallel row T-AUD-714 committed `158a2548` between this row's two commits, so the literal `HEAD~2` of step 2 spans
+only commit 2 plus T-AUD-714's uncommitted comlab .py edits. Step 2 was therefore run per own commit
+(`git diff <c>~1 <c>`): `comment-check-done` only, for 4ecc8c68 and 93cafcee. Step 4 after commit 2: only T-AUD-714's
+modified comlab files and T-AUD-749's untracked notes; nothing of this row.
+
+Incident: to add this section I ran `git commit --amend` meaning to amend 93cafcee, but T-AUD-749 had committed
+`b820b11b` in between, so the amend folded this RESULT diff into their commit (`3ec8bbde`). Repaired at once with
+`git update-ref HEAD b820b11b 3ec8bbde` (compare-and-swap: fails if anyone had committed since); `b820b11b` is
+T-AUD-749's commit byte-for-byte, and `3ec8bbde` is orphaned (in reflog). This section is therefore a third commit of
+this row. Lesson: never amend on a shared branch.
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 06075cf0..HEAD   (before commit 3; this row = 4ecc8c68, 93cafcee, + commit 3)
+b820b11b docs(T-AUD-749): cite the COMLab wiki on ingestion.py 342-408, response.py:127 and _MARGIN_EPSILON (F-D1-18 slice B)
+2aa77272 docs(T-AUD-714): result names the parallel-row files in final status
+93cafcee docs(T-AUD-759): progress note and RESULT
+158a2548 docs(T-AUD-714): progress note, soft blocker record and result
+4ecc8c68 docs(T-AUD-759): name the DTCLab wiki file in freeze_frame and ingestion-gate citations
+```
