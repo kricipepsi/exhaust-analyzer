@@ -112,4 +112,4 @@ Verdict: CLEAN-WITH-FINDINGS (pre-existing pyright error, S101 convention; soft 
 
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
-| precheck + implement + verify | 2026-12-14T23:20:21Z | 2026-12-14T23:27:06Z | 7 | ABSENT |
+| precheck + implement + verify + close-out | 2026-12-14T23:20:21Z | 2026-12-14T23:27:54Z | 7.5 | ABSENT |

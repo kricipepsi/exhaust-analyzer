@@ -68,3 +68,20 @@ Parallel rows' files untouched and unstaged: T-AUD-809 note/blocker, `labs/gasla
 - baseline.sh and isolation.py NOT RUN (not in the task's Verification).
 
 ## Branch and log
+```
+$ git -C C:/4DApp/repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C C:/4DApp/repo log --oneline d415eab9..HEAD
+df35c7df docs(T-AUD-815): progress note, soft blocker record and result
+59c15bbe ledger: T-AUD-823 accepted (score 5; Codex criterion-2 point = guard test, ruled B71)
+809b2260 fix(T-AUD-809): Rule 7.6 routes a catalyst dead at both speeds to CATALYST_OVERWHELMED when no catalyst box matched (T-AUD-673 D7)
+303969a4 fix(T-AUD-815): only_codes DTC strategy gates NF-001 and NF-002 on unlisted confirmed DTCs (T-AUD-776 D1/D2)
+f6c1a23a audit: T-AUD-819 correction 01 (B72)
+0f366dc7 docs(T-AUD-823): progress note, soft blocker record and result
+f0e691c2 audit: T-AUD-809 precheck: probe base text after 803 (VVT_FAILURE now DTC-gated -> UNCLASSIFIED)
+4d78f548 fix(T-AUD-823): catalyst-damage override changes nothing when has_catalyst is false (T-AUD-671 D10)
+fb43c37c ledger: T-AUD-810 accepted (score 4; Codex REDESIGN overruled: variable O2/lambda bands, guard tests)
+```
+This row's commits: 303969a4 (code + test), df35c7df (note, blocker, result), and a final commit that appends this
+log and the finish time. The other commits are parallel rows on the shared branch. No push.
+Final `git status --porcelain`: only parallel-row files (T-AUD-809 note/blocker, T-AUD-819 note).
