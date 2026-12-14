@@ -1132,6 +1132,36 @@ def test_live_trims_both_absent_returns_none(tmp_path: Path) -> None:
     assert out["fault_id"] == "OPTIMAL_HEALTH"
 
 
+def test_live_ect_c_and_maf_resolve_from_obd_live_data() -> None:
+    """T-AUD-801 (D10): ect_c and maf resolve from live OBD first and fall back
+    to freeze-frame when live OBD is absent.
+    """
+    obs_live = _build_observation(
+        {"obd_live_data": {"coolant_temp_c": 120.0, "mass_airflow_gps": 10.0}}
+    )
+    assert obs_live.obd_pids["ect_c"] == 120.0
+    assert obs_live.obd_pids["maf"] == 10.0
+
+    obs_both = _build_observation(
+        {
+            "obd_live_data": {"coolant_temp_c": 120.0, "mass_airflow_gps": 10.0},
+            "dtc_lab_output": {"freeze_frame": {"coolant_temp_c": 90.0, "maf_gps": 4.5}},
+        }
+    )
+    assert obs_both.obd_pids["ect_c"] == 120.0
+    assert obs_both.obd_pids["maf"] == 10.0
+
+    obs_ff = _build_observation(
+        {"dtc_lab_output": {"freeze_frame": {"coolant_temp_c": 90.0, "maf_gps": 4.5}}}
+    )
+    assert obs_ff.obd_pids["ect_c"] == 90.0
+    assert obs_ff.obd_pids["maf"] == 4.5
+
+    obs_none = _build_observation({})
+    assert obs_none.obd_pids["ect_c"] is None
+    assert obs_none.obd_pids["maf"] is None
+
+
 _O2_TWO_SOURCE_PAYLOAD: dict[str, Any] = {
     "obd_live_data": {"downstream_o2_v": 0.10},
     "dtc_lab_output": {"freeze_frame": {"o2_voltage_b1s1": 0.85}},
