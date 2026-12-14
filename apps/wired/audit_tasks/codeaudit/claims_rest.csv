@@ -1,6 +1,6 @@
 claim_id,cand_id,file,line,quantity,value,unit,condition,class,citation,same_as,suspect
 RK0001,K0001,labs/obdlab/obdlab/core/analytics_preconditions.py,36,coolant temperature warm threshold,75,°C,analytics preconditions minimum ECT,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4.1,,RESOLVED T-AUD-689 (was 70; aligned to §4.1 cutoff 75)
-RK0002,K0002,labs/obdlab/obdlab/core/analytics_preconditions.py,39,wide-open throttle threshold,90,%,throttle position >= 90% suppresses analytics,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §9,,
+RK0002,K0002,labs/obdlab/obdlab/core/analytics_preconditions.py,39,wide-open throttle threshold,90,%,throttle position >= 90% suppresses analytics,DIAGNOSTIC_THRESHOLD,"design parameter, no wiki source (T-AUD-706)",,
 RK0003,K0004,labs/obdlab/obdlab/core/maf_linearity.py,7,specific gas constant of dry air,0.287,kJ/(kg*K),dry air R,PHYSICAL_CONSTANT,research/chunks/pids-protocol/05,,
 RK0004,K0005,labs/obdlab/obdlab/core/maf_linearity.py,8,4-stroke theoretical MAF conversion factor,120.0,(s/min)*(strokes/cycle),2 strokes/rev * 60 s/min = 120,PHYSICAL_CONSTANT,research/chunks/pids-protocol/05,,
 RK0005,K0006,labs/obdlab/obdlab/core/maf_linearity.py,9,Celsius to Kelvin offset,273.15,K,T(K) = T(°C) + 273.15,PHYSICAL_CONSTANT,research/chunks/pids-protocol/05,,
@@ -27,7 +27,7 @@ RK0025,K0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,Fahrenheit to
 RK0026,K0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,psi to kPa conversion factor,6.895,kPa/psi,pressure unit conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
 RK0027,K0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,inHg to kPa conversion factor,3.386,kPa/inHg,vacuum/pressure unit conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
 RK0028,K0028,labs/obdlab/obdlab/core/pid_ingestion_validator.py,24,lb/min to g/s conversion factor,453.59237 / 60,(g/s)/(lb/min),mass airflow unit conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §3.2,,
-RK0029,K0029,labs/obdlab/obdlab/core/pid_ingestion_validator.py,27,DNA redline RPM headroom multiplier,1.05,-,5% headroom above DNA redline,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §3,,
+RK0029,K0029,labs/obdlab/obdlab/core/pid_ingestion_validator.py,27,DNA redline RPM headroom multiplier,1.05,-,5% headroom above DNA redline,INTERNAL_PARAMETER,"design parameter, no wiki source (T-AUD-706)",,
 RK0030,K0031,labs/obdlab/obdlab/core/pid_ingestion_validator.py,145,long-term fuel trim rail bounds,-100.0 - 99.22,%,LTFT rail check,ANALYSER_SPEC,research/chunks/fuel-trim/13,,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
 RK0031,K0037,labs/obdlab/obdlab/core/semantic_consistency_checker.py,18,fuel trim safety rail minimum,-100.0,%,STFT/LTFT semantic checker min,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"RESOLVED T-AUD-24a (was -127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
 RK0032,K0038,labs/obdlab/obdlab/core/semantic_consistency_checker.py,19,fuel trim safety rail maximum,99.22,%,STFT/LTFT semantic checker max,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"RESOLVED T-AUD-24a (was 127.0; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
@@ -35,8 +35,8 @@ RK0033,K0039,labs/obdlab/obdlab/core/semantic_consistency_checker.py,21,thermal 
 RK0034,K0040,labs/obdlab/obdlab/core/semantic_consistency_checker.py,22,closed-loop expected coolant threshold,80,°C,Physics_Gate_2 closed-loop ECT >= 80°C,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4,,
 RK0035,K0041,labs/obdlab/obdlab/core/semantic_consistency_checker.py,23,moving vehicle speed cutoff,10,km/h,Physics_Gate_1 VSS > 10 km/h while RPM < 400,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4,,
 RK0036,K0042,labs/obdlab/obdlab/core/semantic_consistency_checker.py,24,stalled engine RPM cutoff,400,rpm,Physics_Gate_1 RPM < 400 while VSS > 10,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4,,
-RK0037,K0043,labs/obdlab/obdlab/core/sensor_signal_translator.py,138,sentinel VE% when analytics frozen,,,,NON_DOMAIN,OBDLab_KG_Wiki.md §10,,
-RK0038,K0044,labs/obdlab/obdlab/core/sensor_signal_translator.py,146,None guard fallback for VE%,,,,NON_DOMAIN,OBDLab_KG_Wiki.md §10,,
+RK0037,K0043,labs/obdlab/obdlab/core/sensor_signal_translator.py,138,sentinel VE% when analytics frozen,,,,NON_DOMAIN,"design parameter, no wiki source (T-AUD-706)",,
+RK0038,K0044,labs/obdlab/obdlab/core/sensor_signal_translator.py,146,None guard fallback for VE%,,,,NON_DOMAIN,"design parameter, no wiki source (T-AUD-706)",,
 RK0039,K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,160,zero fallback total trim,,,,NON_DOMAIN,,,
 RK0040,K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,169,required count of passed semantic gates,,,,NON_DOMAIN,,,
 RK0041,K0049,labs/obdlab/obdlab/core/sensor_signal_translator.py,236,missing engine load dict fallback,,,,NON_DOMAIN,,,
@@ -59,14 +59,14 @@ RK0057,K0069,labs/obdlab/obdlab/core/ve_engine.py,42,target VE fraction at MAF_O
 RK0058,K0070,labs/obdlab/obdlab/core/ve_engine.py,46,idle VE collapse cutoff,50.0,%,VE% < 50% triggers FAULT_VE_IDLE_COLLAPSE,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4; §10.3,,
 RK0059,K0071,labs/obdlab/obdlab/core/ve_engine.py,47,idle VE collapse MAP floor,45.0,kPa,MAP > 45 kPa required for collapse trigger,DIAGNOSTIC_THRESHOLD,BP §2,,
 RK0060,K0072,labs/obdlab/obdlab/core/ve_engine.py,48,MAF contamination VE cutoff,65.0,%,VE% < 65% triggers FAULT_MAF_CONTAMINATION,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4; §10.3,,
-RK0061,K0073,labs/obdlab/obdlab/core/ve_engine.py,49,MAF contamination trim cutoff,15.0,%,total fuel trim > +15% with VE < 65%,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4; §10.3,,
+RK0061,K0073,labs/obdlab/obdlab/core/ve_engine.py,49,MAF contamination trim cutoff,15.0,%,total fuel trim > +15% with VE < 65%,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §10.3,,
 RK0062,K0074,labs/obdlab/obdlab/core/ve_engine.py,50,VE sensor skew threshold,85.0,%,VE% above which FAULT_VE_SENSOR_SKEW triggers,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §6.4,,RESOLVED T-AUD-96 (was 90.0; OW0071 > 85 %)
 RK0063,K0076,labs/obdlab/obdlab/core/ve_engine.py,129,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,,RK0044,
-RK0064,K0078,labs/obdlab/obdlab/core/ve_engine.py,158,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §10.1,RK0044,
+RK0064,K0078,labs/obdlab/obdlab/core/ve_engine.py,158,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,"default: design parameter, no wiki source (T-AUD-706); formula §10.1",RK0044,
 RK0065,K0079,labs/obdlab/obdlab/core/ve_engine.py,161,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §10.1,,
 RK0066,K0079,labs/obdlab/obdlab/core/ve_engine.py,161,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §10.1,,
 RK0067,K0080,labs/obdlab/obdlab/core/ve_engine.py,166,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,,RK0044,
-RK0068,K0082,labs/obdlab/obdlab/core/ve_engine.py,196,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §10.1,RK0044,
+RK0068,K0082,labs/obdlab/obdlab/core/ve_engine.py,196,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,"default: design parameter, no wiki source (T-AUD-706); formula §10.1",RK0044,
 RK0069,K0083,labs/obdlab/obdlab/core/ve_engine.py,200,seconds per minute conversion,60.0,s/min,RPM to rev/s conversion,PHYSICAL_CONSTANT,,RK0065,
 RK0070,K0083,labs/obdlab/obdlab/core/ve_engine.py,200,4-stroke engine revolutions per cycle,2.0,rev/cycle,4-stroke intake stroke factor,PHYSICAL_CONSTANT,,RK0066,
 RK0071,K0084,labs/obdlab/obdlab/core/ve_engine.py,203,default ambient intake air temperature,25.0,°C,fallback IAT when missing,INTERNAL_PARAMETER,,RK0044,
@@ -85,7 +85,7 @@ RK0083,K0095,labs/obdlab/obdlab/schemas/payload.py,57,longft1 schema bounds,-100
 RK0084,K0096,labs/obdlab/obdlab/schemas/payload.py,60,shrtft2 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
 RK0085,K0097,labs/obdlab/obdlab/schemas/payload.py,63,longft2 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
 RK0086,K0098,labs/obdlab/obdlab/schemas/payload.py,75,normalized_obd_lambda valid range,0.7 - 1.3,-,schema bounds,TYPICAL_RANGE,OBDLab_KG_Wiki.md §5,,
-RK0087,K0099,labs/obdlab/obdlab/schemas/payload.py,81,ve_pct schema bounds,0.0 - 200.0,%,schema bounds,TYPICAL_RANGE,OBDLab_KG_Wiki.md §6.4,,OBDLab_KG_Wiki.md §6.4 rejects VE above 100% rather than 200%; cf. CK0189 and COMLab 0-100%
+RK0087,K0099,labs/obdlab/obdlab/schemas/payload.py,81,ve_pct schema bounds,0.0 - 200.0,%,schema bounds,TYPICAL_RANGE,"design parameter, no wiki source (T-AUD-706)",,OBDLab_KG_Wiki.md §6.4 rejects VE above 100% rather than 200%; cf. CK0189 and COMLab 0-100%
 RK0088,K0100,labs/obdlab/obdlab/schemas/payload.py,106,intake_air_temp_c schema bounds,-40 - 140,°C,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"OBDLab_KG_Wiki.md §3.1 specifies -40 to 80°C for intake_air_temp_c (cf. CK0186); T-AUD-23c: covered by the T-AUD-23b wide-input-bounds ruling (PARTLY, no fix)"
 RK0089,K0101,labs/obdlab/obdlab/schemas/payload.py,109,throttle_pos_pct valid range,0 - 100,%,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
 RK0090,K0102,labs/obdlab/obdlab/schemas/payload.py,112,default control module voltage,14.0,V,schema field default,INTERNAL_PARAMETER,,RK0046,
