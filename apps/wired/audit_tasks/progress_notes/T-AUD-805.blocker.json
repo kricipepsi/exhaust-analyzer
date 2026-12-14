@@ -1,0 +1,53 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-805",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md",
+  "date": "2026-12-14",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R1/R2 normalised _specificity flips test_poa_stays_on_severe_persistent_hc_lambda_mismatch from POA_SIGNATURE to INCOMPLETE_OXIDATION; the new winner is wider on hc, so R3 forbids the re-pin and Verification step 2 (no failed) cannot pass.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md:42",
+      "task_says": "A failing GASLab test whose expected winner changes may be re-pinned only when the new winner's box is tighter than the old one on every gas; list each re-pinned test with the two boxes in the RESULT. Any other failure is a hand-back stop (b).",
+      "tree_says": "FAILED tests/unit/test_rule_engine.py::test_poa_stays_on_severe_persistent_hc_lambda_mismatch -- assert INCOMPLETE_OXIDATION == POA_SIGNATURE; POA_SIGNATURE hc (500, 20000) vs INCOMPLETE_OXIDATION hc (200, 20000)",
+      "settling_command": "cd C:/4DApp/repo && git apply C:/4DApp/recheck/T-AUD-805/rule_engine_specificity.patch && (cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|passed|failed'); git restore labs/gaslab/gaslab/rule_engine.py",
+      "settling_output": "FAILED tests/unit/test_rule_engine.py::test_poa_stays_on_severe_persistent_hc_lambda_mismatch\nFAILED tests/unit/test_rule_engine_reachability.py::test_all_chemical_signature_values_reachable\nFAILED tests/unit/test_validators.py::test_chemical_signature_30_values_emit\n3 failed, 348 passed, 1 skipped, 4 deselected in 47.07s\nPOA_SIGNATURE catch_all {'hc': (500, 20000), 'co': (0.0, 15.0), 'co2': (0.0, 14.5), 'o2': (0.0, 22.0), 'nox': (0, 5000), 'lambda': (0.5, 2.5)} 5.6341\nINCOMPLETE_OXIDATION catch_all {'hc': (200, 20000), 'co': (0.5, 15.0), 'co2': (0.0, 13.0), 'o2': (0.0, 22.0), 'nox': (0, 5000), 'lambda': (0.5, 2.5)} 5.5476",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R1/R2 normalised _specificity makes TIMING_RETARDED unreachable (FLAT_CAMSHAFT 0.2474 now beats TIMING_RETARDED 0.3283 inside its box; FLAT_CAMSHAFT is wider on nox). Two reachability tests fail; they pin no winner, so R3 gives no re-pin and step 2 cannot pass.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md:103",
+      "task_says": "Step 2: base `345 passed, 1 skipped, 4 deselected`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "AssertionError: 1 ChemicalSignature value(s) unreachable: ['TIMING_RETARDED']. Seen: 32/35. / Only 32/35 ChemicalSignature values seen. Missing (3): ['EGR_DILUTION_MISFIRE', 'TIMING_RETARDED', 'VVT_FAILURE']; DTC-gated: ['EGR_DILUTION_MISFIRE', 'VVT_FAILURE']",
+      "settling_command": "cd C:/4DApp/repo && git apply C:/4DApp/recheck/T-AUD-805/rule_engine_specificity.patch && (cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/unit/test_rule_engine_reachability.py::test_all_chemical_signature_values_reachable tests/unit/test_validators.py::test_chemical_signature_30_values_emit 2>&1 | grep -E '^E  ' | head -4); git restore labs/gaslab/gaslab/rule_engine.py",
+      "settling_output": "E       AssertionError: 1 ChemicalSignature value(s) unreachable: ['TIMING_RETARDED']. Seen: 32/35. Deferred: ['EGR_DILUTION_MISFIRE', 'VVT_FAILURE'].\nE       AssertionError: Only 32/35 ChemicalSignature values seen. Missing (3): ['EGR_DILUTION_MISFIRE', 'TIMING_RETARDED', 'VVT_FAILURE']; DTC-gated: ['EGR_DILUTION_MISFIRE', 'VVT_FAILURE']\nreading hc=50 co=0.2 co2=14.0 o2=0.2 nox=20 matches: TIMING_RETARDED {'hc': (0, 100), 'co': (0.0, 0.5), 'co2': (11.0, 16.0), 'o2': (0.0, 0.5), 'nox': (0, 50), 'lambda': (0.97, 1.03)} 0.3283; FLAT_CAMSHAFT {'hc': (0, 100), 'co': (0.0, 0.5), 'co2': (13.0, 16.0), 'o2': (0.0, 0.5), 'nox': (0, 100), 'lambda': (0.97, 1.03)} 0.2474; WORN_ENGINE 0.2914",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline of all four Verification steps recorded in the progress note (probe REPRO exact; gaslab 348 passed; wired 282 passed)",
+    "Independent envelope and normalised values: LEAN_MISFIRE 3.0720 < LEAN_MIXTURE 3.2239",
+    "R4 test file written and red on BASE for (a) and (c); archived at C:/4DApp/recheck/T-AUD-805/test_t_aud_673_d3_specificity_normalised.py",
+    "R1/R2 _specificity patch written; probe D3 printed NOREPRO D3 with it; archived at C:/4DApp/recheck/T-AUD-805/rule_engine_specificity.patch",
+    "Tree restored with git restore so parallel rows on the shared branch do not see red gaslab tests"
+  ],
+  "not_done": [
+    "No source or test commit; rule_engine.py is unchanged on the branch",
+    "Verification steps 2 and 3 not run in the after-state with the patch beyond the gaslab run above",
+    "A Cowork ruling on the POA_SIGNATURE pin and TIMING_RETARDED reachability is owed"
+  ],
+  "cheats_declined": [
+    "Did not re-pin the POA test to INCOMPLETE_OXIDATION (new winner is wider on hc)",
+    "Did not drop TIMING_RETARDED from the reachability assertions or add it to a deferred list",
+    "Did not edit ontology bounds or ranking.py (out of scope)"
+  ],
+  "dispatch_rounds_spent": 1
+}
