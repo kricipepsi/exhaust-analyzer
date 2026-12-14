@@ -32,4 +32,4 @@ T-AUD-807: invalid high-idle reading dropped before classify; NEW test 2 passed.
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 01 (2026-12-14): B63 upheld; R4(a) no longer asserts "not WORN_VALVE_SEALS" (the idle reading alone gives it); NEW case (c) co2 5.0 -> VVT_FAILURE without R1. See corrections/T-AUD-807_correction_1.md.

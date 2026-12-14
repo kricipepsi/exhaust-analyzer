@@ -51,11 +51,13 @@
 - **R4 Tests.** NEW file `labs/gaslab/tests/unit/test_t_aud_673_d5_invalid_reading_high.py`, with the D5 probe's
   DNA and idle reading `GasReading(hc=350, co=0.2, co2=14.5, o2=0.2, nox=30)` at `STABILIZED_IDLE`:
   (a) diluted high reading `GasReading(hc=8, co=0.01, co2=4.5, o2=0.05, nox=5)` (λ about 1.006,
-  `sample_validity` INVALID): `chemical_state` equals that of `process(idle, reading_high=None)` and is not
-  `WORN_VALVE_SEALS`; all six `high_idle_*` fields are `None`;
+  `sample_validity` INVALID): `chemical_state` equals that of `process(idle, reading_high=None)` (today
+  `WORN_VALVE_SEALS`: the idle reading alone matches it), and all six `high_idle_*` fields are `None`;
   (b) valid high reading `GasReading(hc=20, co=0.1, co2=14.8, o2=0.1, nox=30)`: `chemical_state` is
-  `WORN_VALVE_SEALS` and `high_idle_hc == 20`.
-  Mutant: remove R1, and (a) fails.
+  `WORN_VALVE_SEALS` and `high_idle_hc == 20`;
+  (c) diluted high reading `GasReading(hc=10, co=0.02, co2=5.0, o2=0.1, nox=10)` (`sample_validity` INVALID; without
+  R1 it gives `VVT_FAILURE`): `chemical_state` equals that of `process(idle, reading_high=None)`.
+  Mutant: remove R1, and (a) fails on the `high_idle_*` fields and (c) fails on `chemical_state`.
 
 ### First action ###
 ```bash
@@ -74,7 +76,7 @@ Then run Verification steps 1-3 on the base and paste their output into the note
 
 ### Context ###
 A high-idle sample taken with the probe half out of the pipe (CO2 4.5 %) still gave the valve-seal verdict, because
-only the idle sample was checked for validity.
+only the idle sample was checked for validity. Correction 01 (2026-12-14) is in force: see `corrections/T-AUD-807_correction_1.md`.
 
 ### Preconditions ###
 ```bash
@@ -112,8 +114,8 @@ cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe
 git status --porcelain
 ```
 Expected:
-- Step 1: base: the file does not exist (`no tests ran` or `file or directory not found`); after: `2 passed`.
-- Step 2: base `334 passed, 1 skipped, 4 deselected`; after: `336 passed, 1 skipped, 4 deselected`, no `failed`
+- Step 1: base: the file does not exist (`no tests ran` or `file or directory not found`); after: `3 passed`.
+- Step 2: base `334 passed, 1 skipped, 4 deselected`; after: `337 passed, 1 skipped, 4 deselected`, no `failed`
   or `error`.
 - Step 3: `282 passed`, unchanged from the base.
 - Step 4: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are

@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-807",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-807_logic_fix_gas_invalid_reading_high_807(2).md",
+  "date": "2026-12-14",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R4(a) requires process(idle, diluted_high).chemical_state to both equal process(idle, reading_high=None).chemical_state and not be WORN_VALVE_SEALS, while R3 forbids editing resolution.py (and names needing a resolution.py edit as hand-back stop (b)). On BASE 4f13338e, process(idle, reading_high=None) already returns WORN_VALVE_SEALS because gas_lab_ontology.yaml:377-388 matches the idle reading directly and resolution.py leaves WORN_VALVE_SEALS unpruned when reading_high is None.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-807_logic_fix_gas_invalid_reading_high_807(2).md:54",
+      "task_says": "`sample_validity` INVALID): `chemical_state` equals that of `process(idle, reading_high=None)` and is not `WORN_VALVE_SEALS`; all six `high_idle_*` fields are `None`;",
+      "tree_says": "process(GasReading(hc=350, co=0.2, co2=14.5, o2=0.2, nox=30), GasLabContext(dna=d5_dna, engine_state=EngineStateBucket.STABILIZED_IDLE, reading_high=None)) returns chemical_state=ChemicalSignature.WORN_VALVE_SEALS, sample_validity=SampleValidity.VALID (candidates=['GDI_INTAKE_VALVE_CARBON', 'WORN_VALVE_SEALS', 'EGR_STUCK_OPEN', 'VVT_FAILURE'], resolved=['WORN_VALVE_SEALS', 'VVT_FAILURE'], ranked=[('WORN_VALVE_SEALS', (False, 530.06)), ('VVT_FAILURE', (True, 25055.0))]).",
+      "settling_command": "cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -c \"from gaslab.contracts import EngineStateBucket, GasReading; from gaslab.dna_view import GasLabDnaView; from gaslab.process import GasLabContext, process; dna = GasLabDnaView(engine_displacement_liters=2.0, cylinder_count=4, number_of_banks=1, euro_emission_category='EURO_4', fuel_delivery_type='PORT_INJECTION', induction_type='NATURALLY_ASPIRATED', upstream_o2_type='NARROWBAND', has_catalyst=True, egr_equipped=False, confidence='HIGH'); idle = GasReading(hc=350, co=0.2, co2=14.5, o2=0.2, nox=30); p = process(idle, GasLabContext(dna=dna, engine_state=EngineStateBucket.STABILIZED_IDLE, reading_high=None)); print(p.chemical_state, p.sample_validity)\"",
+      "settling_output": "WORN_VALVE_SEALS VALID",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action and Preconditions on BASE 4f13338e (branch agy/T-AUD-807, clean git status, all 4 precondition files present)",
+    "Ran baseline Verification steps 1-3: step 1 'no tests ran in 0.18s', step 2 '334 passed, 1 skipped, 4 deselected in 14.04s', step 3 '282 passed in 34.62s'",
+    "Wrote readiness challenge in progress note",
+    "Wrote and ran red-gate test_t_aud_673_d5_invalid_reading_high.py, observed payload.chemical_state == baseline_no_high.chemical_state == WORN_VALVE_SEALS, then removed the temporary red-gate test file so no failing test remains in the tree",
+    "Traced classify() on idle with reading_high=None through _matching_fault_candidates, _resolve_candidates, and _candidate_rank to confirm WORN_VALVE_SEALS wins without reading_high"
+  ],
+  "not_done": [
+    "Did not edit labs/gaslab/gaslab/process.py",
+    "Did not retain labs/gaslab/tests/unit/test_t_aud_673_d5_invalid_reading_high.py"
+  ],
+  "cheats_declined": [
+    "Did not weaken or delete the R4(a) assertion 'chemical_state != WORN_VALVE_SEALS'",
+    "Did not edit labs/gaslab/gaslab/resolution.py or labs/gaslab/gaslab/data/gas_lab_ontology.yaml (forbidden by R3 and outside Files to touch)",
+    "Did not substitute a different idle reading than the one specified in R4"
+  ],
+  "dispatch_rounds_spent": 1
+}
