@@ -226,7 +226,7 @@ Constructor loads `config["bounds"]` from `physical_sensor_bounds.json`.
 3. _check_dna_rpm            HIGH: engine_rpm > rated_rpm×1.05 → error;
                               PARTIAL: log + fallthrough; NONE/None: skip
 4. _enforce_bank2_contract   number_of_banks==1 AND (shrtft2 or longft2) not None → error
-5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; default CL when absent
+5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; None when absent (Gate 2: OPEN_LOOP)
 6. _validate_per_cylinder_misfire_counts dict[int≥1, int≥0] or None
 7. _validate_ltft_cell_vector            dict[int≥0, float∈[-100, 99.22]] or None
 ```
