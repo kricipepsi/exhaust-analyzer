@@ -55,3 +55,15 @@ Untracked T-AUD-824 note and blocker file at First action; that row committed th
   apps/wired suite (284) is unchanged, and no other test asserted the old value.
 
 ## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 47f090a8..HEAD
+a0d1e384 docs(T-AUD-827): progress note, soft blocker record and result
+d6387d05 ledger: T-AUD-824 accepted (score 5; plan correction 01; Codex APPROVE)
+4b055bb3 fix(T-AUD-827): no-fire output reports LOW_CERTAINTY, not HIGH_ASSURANCE (T-AUD-672 D14)
+0a7f29d6 ledger: T-AUD-808 accepted (score 4; out-of-scope defect pin re-pinned, upheld B77)
+c389391d docs(T-AUD-824): paste branch log into RESULT
+809568e2 docs(T-AUD-824): progress note, plan-stop blocker record and result
+```
+This row: `4b055bb3` (code+test), `a0d1e384` (note, record, result), plus this paste commit. Others are T-AUD-824 and Cowork.

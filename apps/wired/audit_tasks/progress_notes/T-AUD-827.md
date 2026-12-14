@@ -78,3 +78,4 @@ Verdict: CLEAN-WITH-FINDINGS (pre-existing pyright error at line 1150; not cause
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action → commit 1 | 2026-12-14T23:41:30Z | 2026-12-14T23:44:43Z | 3.2 | ABSENT |
+| commit 1 → finish | 2026-12-14T23:44:43Z | 2026-12-14T23:45:25Z | 0.7 | ABSENT |
