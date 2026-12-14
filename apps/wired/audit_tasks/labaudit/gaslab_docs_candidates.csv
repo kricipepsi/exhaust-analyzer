@@ -118,11 +118,11 @@ C0116,docs/HLD_GASLab.md,203,196137d118,,| Boundary coverage | ≥ 95% of the sy
 C0117,docs/HLD_GASLab.md,204,16def71bc0,,| Import isolation | 0 cross-lab Python imports |
 C0118,docs/HLD_GASLab.md,205,47745ce2b9,,| Schema drift | 0 enum drift between ontology and `GAS_VOCABULARY.md` |
 C0119,docs/HLD_GASLab.md,206,48937e6a7d,NON_DOMAIN,"| Determinism | Same inputs → same output always (frozen models; `process()` re-reads `gas_lab_ontology.yaml` on every call, which is file I/O but deterministic while the file is unchanged, T-AUD-16) |"
-C0120,docs/HLD_GASLab.md,210,7b03b03e7c,NON_DOMAIN,## 9. Known Gaps
-C0121,docs/HLD_GASLab.md,214,39db920b62,,| Cross-lab enum mirror | `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` are in sync at 35 values (34 fault signatures + `UNCLASSIFIED`) | Closed |
-C0122,docs/HLD_GASLab.md,215,4c62a0fa1c,,| T-P5-1b | Near-identical triplet `FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS` — resolved at single-point idle only; full differentiator edges still v2 | Partially addressed via RPM-differential |
-C0123,docs/HLD_GASLab.md,216,8a69088fdc,,"| Ontology header | `gas_lab_ontology.yaml` header comment still reads ""32 fault entries / version 1.0"" while it carries 34 — code-side cleanup, not a doc concern | Tracked (coder) |"
-C0124,docs/HLD_GASLab.md,217,3b9cf466fc,NON_DOMAIN,"| `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` scope | Ontology `operating_state` still `STABILIZED_IDLE` for all faults; high-idle enters via `reading_high` discriminators, not as a separate operating state | v2 |"
+C0120,docs/HLD_GASLab.md,213,7b03b03e7c,NON_DOMAIN,## 9. Known Gaps
+C0121,docs/HLD_GASLab.md,217,39db920b62,,| Cross-lab enum mirror | `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` are in sync at 35 values (34 fault signatures + `UNCLASSIFIED`) | Closed |
+C0122,docs/HLD_GASLab.md,218,4c62a0fa1c,,| T-P5-1b | Near-identical triplet `FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS` — resolved at single-point idle only; full differentiator edges still v2 | Partially addressed via RPM-differential |
+C0123,docs/HLD_GASLab.md,219,8a69088fdc,,"| Ontology header | `gas_lab_ontology.yaml` header comment still reads ""32 fault entries / version 1.0"" while it carries 34 — code-side cleanup, not a doc concern | Tracked (coder) |"
+C0124,docs/HLD_GASLab.md,220,3b9cf466fc,NON_DOMAIN,"| `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` scope | Ontology `operating_state` still `STABILIZED_IDLE` for all faults; high-idle enters via `reading_high` discriminators, not as a separate operating state | v2 |"
 C0125,docs/LLD_GASLab.md,43,62db6cf64a,NON_DOMAIN,**PRD Baseline:** PRD_GASLab v2.1
 C0126,docs/LLD_GASLab.md,44,3c9092d7bb,NON_DOMAIN,**HLD / DLD Reference:** HLD_GASLab v2.1 / DLD_GASLab v2.1
 C0127,docs/LLD_GASLab.md,45,89ed16507c,,**Version:** 2.1
@@ -506,3 +506,5 @@ C0504,docs/LLD_GASLab.md,76,c24bdcde46,,co_sum = reading.co2 + reading.co
 C0505,docs/LLD_GASLab.md,77,f0a2522551,,water_term = ((h / 4.0) * 3.5 * reading.co2 / (3.5 * reading.co2 + reading.co) - OCV / 2.0) * co_sum if co_sum > 0 else 0.0
 C0506,docs/DLD_GASLab.md,144,8c4a4e802a,,lambda_4gas = (co2 + co/2 + o2 + water) / ((1 + Hcv/4 − Ocv/2) × carbon_sum)   (Directive 98/69/EC)
 C0507,docs/DLD_GASLab.md,150,263da4ab30,,`hcv` overrides the fuel H/C ratio `Hcv` (1.7261) in the full Brettschneider equation; `None` uses the default.
+C0508,docs/HLD_GASLab.md,208,444e946c12,,- **KR1 (95 % of the synthetic boundary grid):** not enforced yet — tracked in row T-AUD-758.
+C0509,docs/HLD_GASLab.md,209,4655d88049,,- **KR2 (zero cross-lab Python imports):** enforced by `labs/gaslab/tests/unit/test_t_aud_722_kr2_import_isolation.py`.
