@@ -48,8 +48,30 @@ test are kept at `C:/4DApp/recheck/T-AUD-805/`. The branch has no source or test
 Parallel-row files (T-AUD-810, T-AUD-822, T-AUD-671 D9, `DISPATCH.md`, `fault_atlas_router.py` and others in `git status`) were not touched or staged.
 
 ## Rollback
-`git revert` of this row's single docs commit; delete `C:/4DApp/recheck/T-AUD-805/` if not wanted.
+`git revert` of this row's two docs commits; delete `C:/4DApp/recheck/T-AUD-805/` if not wanted.
 
 ## Remaining risks or uncertainties
 - A ruling is owed: accept INCOMPLETE_OXIDATION for the POA reading, or keep POA by another rule (for example in `ranking.py` or the ontology, both out of scope here). Also rule on TIMING_RETARDED vs FLAT_CAMSHAFT: their boxes nest crosswise (TR is narrower on nox, FC on co2).
 - `ranking.py` also calls `_specificity`; the wired suite was not run with the patch.
+
+## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 6f390eab..HEAD
+18caa210 docs(T-AUD-805): hand-back - normalised specificity breaks POA pin and TIMING_RETARDED reachability
+5ad6d7bb audit: T-AUD-810 Codex plan review evidence
+8f1fd7f7 fix(T-AUD-822): _P030X_RE matches P0300-P0312 so P0310-P0312 get the cat override (T-AUD-671 D9)
+51eedac1 audit: DISPATCH regenerated (810 approved)
+9be2bdb3 audit: T-AUD-810 plan correction 01 file; header plan APPROVED
+4f4a0152 audit: T-AUD-810 plan approved (Codex REDESIGN overruled, rulings in task file)
+a7d46e01 ledger: T-AUD-814 accepted (score 4; B64 correction, B67 soft upheld)
+2327b7f4 ledger: T-AUD-825 accepted (score 4: one correction round B65; Codex APPROVE)
+18bfe9a1 docs(T-AUD-814): branch and log in result
+516b3f70 docs(T-AUD-814): progress note, blocker record and result
+44ec3198 docs(T-AUD-825): progress note and RESULT
+e99e51d4 fix(T-AUD-814): EF-004 P0606 row GATING so EF-004 needs P0606 (T-AUD-775 D2)
+f67fe314 fix(T-AUD-825): injector returns a deep copy of the aggregator's horizon mask (T-AUD-671 D12)
+d7f02e3b ledger: T-AUD-821 accepted (score 5, tier 1 Cowork review; probe NOREPRO, comlab 1159 passed)
+```
+This row's commits: 18caa210 (note, blocker, result) and the commit that adds this section. The others are parallel rows on the shared branch.
