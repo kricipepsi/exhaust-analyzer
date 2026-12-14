@@ -148,16 +148,16 @@ class SessionMetadata(BaseModel):
     """Per-session context. Cylinder count and horizon come from Script 1."""
 
     session_id: UUID4
-    vin_dna_string: str = Field(..., min_length=17, max_length=17)
+    vin_dna_string: str = Field(..., min_length=17, max_length=17)  # wiki: 10_decode_scope_rules.md §10.1
     resolved_horizon: str  # "HORIZON_LEGACY" | "HORIZON_ADAPTIVE" | "HORIZON_MODERN"
-    cylinder_count: int = Field(..., ge=2, le=12)
+    cylinder_count: int = Field(..., ge=2, le=12)  # wiki: 02_lab_input_contract.md §7
     schema_version: str = Field(default="1.0", pattern=r"^\d+\.\d+$")  # lld: §6.3 — MIN_SUPPORTED_SCHEMA_VERSION gate
     vin_confidence: VinConfidence = Field(default=VinConfidence.HIGH)  # lld: §10 — ERR-ABORT-004 gate
     fuel_delivery_type: FuelDeliveryType | None = None
     # T-COMA-18 (F-C1-6): VIN decode; None = not sent. consumer: registry/integration_shim.py::_hardware_gate
-    engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)
+    engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)  # wiki: 02_lab_input_contract.md §7
     # T-AUD-393: real VIN decode only; None = unknown. consumer: registry/integration_shim.py::_resolve_derived
-    cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)
+    cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)  # wiki: 02_lab_input_contract.md §7
     # T-AUD-407: real VIN decode only; None = unknown (cylinder_count above carries wired's `or 4`).
 
     @field_validator("resolved_horizon", mode="before")
@@ -179,26 +179,26 @@ class GasLabPayload(BaseModel):
     """
 
     chemical_state: str
-    gas_co: float = Field(..., ge=0.0, le=15.0)
-    gas_hc: int = Field(..., ge=0, le=20000)
-    gas_co2: float = Field(..., ge=0.0, le=22.0)   # added v1.1, 2026-05-19
-    gas_o2: float = Field(..., ge=0.0, le=22.0)
-    gas_nox: int = Field(..., ge=0, le=5000)       # added v1.1, 2026-05-19
-    lambda_chem: float = Field(..., ge=0.5, le=2.5)
+    gas_co: float = Field(..., ge=0.0, le=15.0)  # wiki: 02_lab_input_contract.md §1
+    gas_hc: int = Field(..., ge=0, le=20000)  # wiki: 02_lab_input_contract.md §1
+    gas_co2: float = Field(..., ge=0.0, le=22.0)  # wiki: 02_lab_input_contract.md §1 — added v1.1, 2026-05-19
+    gas_o2: float = Field(..., ge=0.0, le=22.0)  # wiki: 02_lab_input_contract.md §1
+    gas_nox: int = Field(..., ge=0, le=5000)  # wiki: 02_lab_input_contract.md §1 — added v1.1, 2026-05-19
+    lambda_chem: float = Field(..., ge=0.5, le=2.5)  # wiki: 02_lab_input_contract.md §1
     sample_validity: SampleValidity
     lambda_measured: float | None = Field(
-        default=None, ge=0.5, le=2.0
+        default=None, ge=0.5, le=2.0  # wiki: 02_lab_input_contract.md §1
     )  # vocab: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ;
        # consumer: perception_contradiction.select_perception_lambda (T-FX-7 no-OBD path)
     high_idle_hc: int | None = Field(
-        default=None, ge=0, le=20000
+        default=None, ge=0, le=20000  # wiki: 02_lab_input_contract.md §1
     )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_co: float | None = Field(
-        default=None, ge=0.0, le=15.0
+        default=None, ge=0.0, le=15.0  # wiki: 02_lab_input_contract.md §1
     )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     # high_idle_co2/o2/nox are not mirrored: no COMLab or registry reader (F-C4-5, T-AUD-4p).
     high_idle_lambda: float | None = Field(
-        default=None, ge=0.5, le=2.5
+        default=None, ge=0.5, le=2.5  # wiki: 02_lab_input_contract.md §1
     )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     # decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
     pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)
@@ -212,14 +212,14 @@ class FreezeFramePIDs(BaseModel):
     aggregator's fallback tree handles None defaults.
     """
 
-    calculated_engine_load_pct: float = Field(0.0, ge=0.0, le=100.0)
+    calculated_engine_load_pct: float = Field(0.0, ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1
     freeze_frame_misfire_cylinder: int | None = None
     freeze_frame_engine_rpm: int = Field(0, ge=0)
     o2_voltage: float | None = Field(
-        default=None, ge=0.0, le=1.5
+        default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7
     )  # consumer: SF-001/002/003/007/009; freeze-frame b1s1 O2 voltage, not OBDLiveDataPayload analytics
     o2_downstream: float | None = Field(
-        default=None, ge=0.0, le=1.5
+        default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7
     )  # consumer: SF-006; freeze-frame downstream O2 voltage, not OBDLiveDataPayload analytics
 
 
@@ -240,7 +240,7 @@ class FreezeFrameRecord(BaseModel):
 
     # -- mandatory PIDs (§12.1) --------------------------------------------
 
-    calculated_load_pct: float = Field(ge=0.0, le=100.0)
+    calculated_load_pct: float = Field(ge=0.0, le=100.0)  # wiki: 02_freeze_frame_validity.md §2.2
     engine_rpm: int = Field(ge=0)
     coolant_temp_c: float
     short_term_ft1: float
@@ -250,7 +250,7 @@ class FreezeFrameRecord(BaseModel):
     ignition_advance_deg: float
     intake_air_temp_c: float
     maf_gps: float = Field(ge=0.0)
-    throttle_pos_pct: float = Field(ge=0.0, le=100.0)
+    throttle_pos_pct: float = Field(ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1
     fuel_system_status: FuelSystemStatus
 
     # -- extended PIDs (§12.2, all optional) -------------------------------
