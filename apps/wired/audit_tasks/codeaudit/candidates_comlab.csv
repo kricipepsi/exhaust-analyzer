@@ -77,21 +77,21 @@ K0158,labs/comlab/comlab/core/lab_pipeline_aggregator.py,305,98f4b120b1,,"lambda
 K0159,labs/comlab/comlab/core/lab_pipeline_aggregator.py,418,87dbd4b038,,"lambda_perception_delta=0.0, bias_verdict=None, guard_suppressed=False, qualifiers=()"
 K0160,labs/comlab/comlab/core/lab_pipeline_aggregator.py,448,a70a3666c0,,else 0.0
 K0161,labs/comlab/comlab/core/lab_pipeline_aggregator.py,451,bb7427bedc,,"is_compensated_rich=False, confidence=0.0"
-K0163,labs/comlab/comlab/core/perception_contradiction.py,47,9dff933298,,_VPWR_LOW_V: float = 12.0  # wiki: 02_lab_input_contract.md §2a — low rail boundary
-K0164,labs/comlab/comlab/core/perception_contradiction.py,48,f1d3ac4538,,_VPWR_HIGH_V: float = 15.0  # wiki: 02_lab_input_contract.md §2a — high rail boundary
-K0165,labs/comlab/comlab/core/perception_contradiction.py,49,c795792903,,_LAMBDA_DELTA_PRECISION_DIGITS: int = 6  # no wiki source (cited COMLab_Lab_Input_Reference.md does not exist; T-AUD-745)
-K0166,labs/comlab/comlab/core/perception_contradiction.py,50,01cf35077d,,_LAMBDA_TRUTH_FILTER_LOW: float = 0.90  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
-K0167,labs/comlab/comlab/core/perception_contradiction.py,51,1c1982c131,,_LAMBDA_TRUTH_FILTER_HIGH: float = 1.10  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
-K0168,labs/comlab/comlab/core/perception_contradiction.py,52,514a50d92c,,_COMPENSATED_RICH_STOICH_LOW: float = 0.95  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md
-K0169,labs/comlab/comlab/core/perception_contradiction.py,53,3e0bf01e7a,,_COMPENSATED_RICH_STOICH_HIGH: float = 1.05  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md
-K0170,labs/comlab/comlab/core/perception_contradiction.py,54,e32f48b45c,,_COMPENSATED_RICH_RAILED_TRIM_PCT: float = -15.0  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md line 49
-K0171,labs/comlab/comlab/core/perception_contradiction.py,55,36a1b86df2,,_COMPENSATED_RICH_BASE_CONFIDENCE: float = 0.75  # wiki: T-P6-6a — 3-gate baseline
-K0172,labs/comlab/comlab/core/perception_contradiction.py,56,aae2d787b0,,_COMPENSATED_RICH_CONFIRMED_CONFIDENCE: float = 0.90  # wiki: T-P6-6a — perception axis confirms
-K0173,labs/comlab/comlab/core/perception_contradiction.py,74,e83108c88b,,confidence: float = 0.0
-K0174,labs/comlab/comlab/core/perception_contradiction.py,174,98f4b120b1,,"lambda_perception_delta=0.0,"
-K0175,labs/comlab/comlab/core/perception_contradiction.py,286,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
-K0176,labs/comlab/comlab/core/perception_contradiction.py,291,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
-K0177,labs/comlab/comlab/core/perception_contradiction.py,296,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
+K0163,labs/comlab/comlab/core/perception_contradiction.py,46,9dff933298,,_VPWR_LOW_V: float = 12.0  # wiki: 02_lab_input_contract.md §2a — low rail boundary
+K0164,labs/comlab/comlab/core/perception_contradiction.py,47,f1d3ac4538,,_VPWR_HIGH_V: float = 15.0  # wiki: 02_lab_input_contract.md §2a — high rail boundary
+K0165,labs/comlab/comlab/core/perception_contradiction.py,48,c795792903,,_LAMBDA_DELTA_PRECISION_DIGITS: int = 6  # no wiki source (cited COMLab_Lab_Input_Reference.md does not exist; T-AUD-745)
+K0166,labs/comlab/comlab/core/perception_contradiction.py,49,01cf35077d,,_LAMBDA_TRUTH_FILTER_LOW: float = 0.90  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
+K0167,labs/comlab/comlab/core/perception_contradiction.py,50,1c1982c131,,_LAMBDA_TRUTH_FILTER_HIGH: float = 1.10  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
+K0168,labs/comlab/comlab/core/perception_contradiction.py,51,ac6680653d,,_COMPENSATED_RICH_STOICH_LOW: float = 0.95  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
+K0169,labs/comlab/comlab/core/perception_contradiction.py,52,1059d377df,,_COMPENSATED_RICH_STOICH_HIGH: float = 1.05  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
+K0170,labs/comlab/comlab/core/perception_contradiction.py,53,2b9abc4c66,,_COMPENSATED_RICH_RAILED_TRIM_PCT: float = -15.0  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
+K0171,labs/comlab/comlab/core/perception_contradiction.py,54,36a1b86df2,,_COMPENSATED_RICH_BASE_CONFIDENCE: float = 0.75  # wiki: T-P6-6a — 3-gate baseline
+K0172,labs/comlab/comlab/core/perception_contradiction.py,55,aae2d787b0,,_COMPENSATED_RICH_CONFIRMED_CONFIDENCE: float = 0.90  # wiki: T-P6-6a — perception axis confirms
+K0173,labs/comlab/comlab/core/perception_contradiction.py,73,e83108c88b,,confidence: float = 0.0
+K0174,labs/comlab/comlab/core/perception_contradiction.py,173,98f4b120b1,,"lambda_perception_delta=0.0,"
+K0175,labs/comlab/comlab/core/perception_contradiction.py,285,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
+K0176,labs/comlab/comlab/core/perception_contradiction.py,290,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
+K0177,labs/comlab/comlab/core/perception_contradiction.py,295,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
 K0178,labs/comlab/comlab/schemas/ingestion.py,88,4483570fa6,,"vin: str = Field(min_length=17, max_length=17, pattern=r""^[A-HJ-NPR-Z0-9]{17}$"")  # lld: §3.2"
 K0179,labs/comlab/comlab/schemas/ingestion.py,91,d2b70df600,,"model_year: int = Field(ge=1980, le=2099)  # lld: §3.2"
 K0180,labs/comlab/comlab/schemas/ingestion.py,92,62b4b69300,,"engine_displacement_liters: float = Field(gt=0, le=10.0)  # lld: §3.2"
@@ -1453,33 +1453,33 @@ K3098,labs/comlab/registry/rules/mechanical_wear.json,318,4b5bdff5a6,NON_DOMAIN,
 K3099,labs/comlab/registry/rules/mechanical_wear.json,319,cceb99b157,NON_DOMAIN,"""OBD_VOCABULARY \u00a76"","
 K3100,labs/comlab/registry/rules/mechanical_wear.json,320,ec385b6293,NON_DOMAIN,"""DTC_VOCABULARY \u00a74"""
 K3101,labs/comlab/registry/rules/mechanical_wear.json,324,4ef34804d1,NON_DOMAIN,"""rule_id"": ""MW-008"","
-K3102,labs/comlab/registry/rules/mechanical_wear.json,331,ae7fbf686a,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_11"""
+K3102,labs/comlab/registry/rules/mechanical_wear.json,331,3a7df4644a,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_11"""
 K3103,labs/comlab/registry/rules/mechanical_wear.json,338,b040b4ec22,,"""value"": 500.0,"
-K3104,labs/comlab/registry/rules/mechanical_wear.json,357,ae7fbf686a,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_11"""
+K3104,labs/comlab/registry/rules/mechanical_wear.json,357,3a7df4644a,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_11"""
 K3105,labs/comlab/registry/rules/mechanical_wear.json,346,aef9ca5050,,"""value"": 250.0,"
-K3106,labs/comlab/registry/rules/mechanical_wear.json,357,ae7fbf686a,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_11"""
+K3106,labs/comlab/registry/rules/mechanical_wear.json,357,3a7df4644a,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_11"""
 K3107,labs/comlab/registry/rules/mechanical_wear.json,354,a63459ceb0,,"""value"": 0.94,"
-K3108,labs/comlab/registry/rules/mechanical_wear.json,357,ae7fbf686a,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_11"""
+K3108,labs/comlab/registry/rules/mechanical_wear.json,357,3a7df4644a,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_11"""
 K3109,labs/comlab/registry/rules/mechanical_wear.json,361,dfbf8cc2b9,,"""base_weight"": 0.82,"
 K3110,labs/comlab/registry/rules/mechanical_wear.json,364,c7ec1cdca9,NON_DOMAIN,"""case_044"""
-K3111,labs/comlab/registry/rules/mechanical_wear.json,367,52ef9f9081,,"""OilburnCases.md \u00a7P_NEW_11"","
+K3111,labs/comlab/registry/rules/mechanical_wear.json,367,5eadc34b83,,"""planning/OilburnCases.md \u00a7P_NEW_11"","
 K3112,labs/comlab/registry/rules/mechanical_wear.json,368,01f94697b0,NON_DOMAIN,"""GAS_VOCABULARY \u00a73"""
 K3113,labs/comlab/registry/rules/mechanical_wear.json,372,9f7ebc3f15,NON_DOMAIN,"""rule_id"": ""MW-009"","
 K3114,labs/comlab/registry/rules/mechanical_wear.json,374,0ae212976e,NON_DOMAIN,"""description"": ""Worn turbocharger turbine seals / oil consumption: oil leaks directly into the hot exhaust turbine housing, where it cracks post-cylinder in the hot exhaust. Combustion in-cylinder remains stoichiometric. Differentiated from PCV (MW-008) by stoichiometric lambda and low carbon monoxide, and from piston rings by the low-idle to high-idle HC drop."","
-K3115,labs/comlab/registry/rules/mechanical_wear.json,379,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
+K3115,labs/comlab/registry/rules/mechanical_wear.json,379,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3116,labs/comlab/registry/rules/mechanical_wear.json,386,b040b4ec22,,"""value"": 500.0,"
-K3117,labs/comlab/registry/rules/mechanical_wear.json,405,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
+K3117,labs/comlab/registry/rules/mechanical_wear.json,405,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3118,labs/comlab/registry/rules/mechanical_wear.json,394,507d1a3941,,"""value"": 0.1,"
-K3119,labs/comlab/registry/rules/mechanical_wear.json,405,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
+K3119,labs/comlab/registry/rules/mechanical_wear.json,405,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3120,labs/comlab/registry/rules/mechanical_wear.json,402,0ebd2cbda9,,"""value"": 0.99,"
-K3121,labs/comlab/registry/rules/mechanical_wear.json,413,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
+K3121,labs/comlab/registry/rules/mechanical_wear.json,413,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3122,labs/comlab/registry/rules/mechanical_wear.json,410,571fa8d2b3,,"""value"": 1.01,"
-K3123,labs/comlab/registry/rules/mechanical_wear.json,421,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
+K3123,labs/comlab/registry/rules/mechanical_wear.json,421,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3124,labs/comlab/registry/rules/mechanical_wear.json,418,fd3bf8f88c,,"""value"": 200.0,"
-K3125,labs/comlab/registry/rules/mechanical_wear.json,421,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
+K3125,labs/comlab/registry/rules/mechanical_wear.json,421,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3126,labs/comlab/registry/rules/mechanical_wear.json,425,dfbf8cc2b9,,"""base_weight"": 0.82,"
 K3127,labs/comlab/registry/rules/mechanical_wear.json,428,c7ec1cdca9,NON_DOMAIN,"""case_044"""
-K3128,labs/comlab/registry/rules/mechanical_wear.json,431,257cdab6d8,,"""OilburnCases.md \u00a7P_NEW_13"","
+K3128,labs/comlab/registry/rules/mechanical_wear.json,431,6d9b4eef5f,,"""planning/OilburnCases.md \u00a7P_NEW_13"","
 K3129,labs/comlab/registry/rules/mechanical_wear.json,432,01f94697b0,NON_DOMAIN,"""GAS_VOCABULARY \u00a73"""
 K3130,labs/comlab/registry/rules/mechanical_wear.json,436,ab1b16dce7,NON_DOMAIN,"""rule_id"": ""MW-010"","
 K3131,labs/comlab/registry/rules/mechanical_wear.json,443,5668940640,NON_DOMAIN,"""wiki_ref"": ""GAS_WIKI \u00a77.18"""
@@ -2156,10 +2156,10 @@ K3835,labs/comlab/comlab/config/proposals/entries.yaml,495,a4931b4804,,"status: 
 K3836,labs/comlab/registry/rules/catalyst_failure.json,291,8aa42d3f14,,"""value"": -0.08,"
 K3837,labs/comlab/registry/rules/lean_condition.json,36,46825b80c3,,"""value"": 10.0,"
 K3838,labs/comlab/registry/rules/lean_condition.json,44,46825b80c3,,"""value"": 10.0,"
-K3839,labs/comlab/registry/rules/mechanical_wear.json,341,ae7fbf686a,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_11"""
-K3840,labs/comlab/registry/rules/mechanical_wear.json,349,ae7fbf686a,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_11"""
-K3841,labs/comlab/registry/rules/mechanical_wear.json,389,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
-K3842,labs/comlab/registry/rules/mechanical_wear.json,397,f1751050f0,,"""wiki_ref"": ""OilburnCases.md \u00a7P_NEW_13"""
+K3839,labs/comlab/registry/rules/mechanical_wear.json,341,3a7df4644a,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_11"""
+K3840,labs/comlab/registry/rules/mechanical_wear.json,349,3a7df4644a,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_11"""
+K3841,labs/comlab/registry/rules/mechanical_wear.json,389,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
+K3842,labs/comlab/registry/rules/mechanical_wear.json,397,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3843,labs/comlab/registry/rules/sensor_fault.json,436,64a01134d2,,"""description"": ""Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form"","
 K3844,labs/comlab/registry/rules/sensor_fault.json,448,eae593d86b,,"""value"": 0.05,"
 K3845,labs/comlab/registry/rules/sensor_fault.json,456,09a6dada17,,"""value"": -0.05,"

@@ -466,255 +466,255 @@ C0479,docs/COMLab_LLD.md,170,74829f6df5,NON_DOMAIN,│   │   └── delta_e
 C0480,docs/COMLab_LLD.md,173,e679fbd6d3,NON_DOMAIN,│   │   └── _tracer.py                         §6.8 — OTel-or-no-op tracer (NEW)
 C0483,docs/COMLab_LLD.md,181,bcb08b5744,NON_DOMAIN,├── unit/        §9.2 — per-module tests
 C0484,docs/COMLab_LLD.md,182,949ad0c757,,"├── e2e/         §9.3 — test_pipeline_round_trip,"
-C0485,docs/COMLab_LLD.md,190,bcb1bbfe04,NON_DOMAIN,**`core/horizon_context_injector.py` keeps its filename** (the v1.0 rename to
-C0486,docs/COMLab_LLD.md,191,f772954446,NON_DOMAIN,`horizon_resolver.py` was not taken). The class drops VIN parsing (§6.1); the
-C0487,docs/COMLab_LLD.md,197,2420960038,NON_DOMAIN,## 3. `comlab/schemas/`
-C0488,docs/COMLab_LLD.md,199,e3778933f7,NON_DOMAIN,### 3.1 `vocabulary.py` — locked enums
-C0489,docs/COMLab_LLD.md,201,9ad4617f31,NON_DOMAIN,Existing file. Inherits from `SEMANTIC_CONTRACT.md` §8 verbatim. The LLD
-C0490,docs/COMLab_LLD.md,224,ed2a2c91ef,,"""""""Why a directive flag was set. Surfaced in execution_meta per Q6."
-C0491,docs/COMLab_LLD.md,228,2e06d15440,NON_DOMAIN,copy in PRD §5.6.
-C0492,docs/COMLab_LLD.md,240,213a4b1854,,"question PRD §11 Q4 (""OPTIMAL_HEALTH copy variant"") may need it; the"
-C0493,docs/COMLab_LLD.md,245,649c0105b5,NON_DOMAIN,"Every other enum in `SEMANTIC_CONTRACT.md §8` (`Horizon`,"
-C0494,docs/COMLab_LLD.md,247,eb13efeb03,,"`PrimaryLoadCalculation`, `FuelDeliveryType`, `UpstreamO2Type`,"
-C0495,docs/COMLab_LLD.md,249,8592e7515f,,"`Mode06Status`, `HistoricalFaultContext`, `DegradationMode`,"
-C0496,docs/COMLab_LLD.md,251,a18a0608d5,,"`FuelSystemStatus`, `Mode06MonitorState`, `NodeMAFStatus`,"
-C0497,docs/COMLab_LLD.md,252,28f5e8d3e7,,"`NodeMAPStatus`, `O2FailureMode`, `TrimAnalyticsGate`, `VEValidity`,"
-C0498,docs/COMLab_LLD.md,256,9d0c75a530,NON_DOMAIN,### 3.2 `ingestion.py` — `OrchestratorInboundRequest` and friends
-C0499,docs/COMLab_LLD.md,258,bac1236f34,NON_DOMAIN,Existing file. Extended per `data_flow_report.md` and HLD §7.1. The
-C0500,docs/COMLab_LLD.md,259,d813d9e9ce,NON_DOMAIN,T-FX-5 elevation of `symptom_dna` to top-level is already applied.
-C0501,docs/COMLab_LLD.md,266,326d1a8d2d,NON_DOMAIN,(UI / test harness / demo CLI) per HLD §6.1.
-C0502,docs/COMLab_LLD.md,272,d5311b6c4a,NON_DOMAIN,"symptom_dna:    SymptomDNA   # T-FX-5: top-level, not nested"
-C0503,docs/COMLab_LLD.md,277,724e1a4d5a,,session_id:     UUID4
-C0504,docs/COMLab_LLD.md,284,fd28445f9e,,"vin:                          str = Field(min_length=17, max_length=17,"
-C0505,docs/COMLab_LLD.md,285,448bbb11a6,,"pattern=r""^[A-HJ-NPR-Z0-9]{17}$"")  # wiki: VINLab VIN spec"
-C0506,docs/COMLab_LLD.md,288,3f4a009a65,,"model_year:                   int = Field(ge=1980, le=2099)  # wiki: VINLab model year range"
-C0507,docs/COMLab_LLD.md,289,686082f49e,,"engine_displacement_liters:   float = Field(gt=0, le=10.0)  # wiki: DNALab vehicle spec"
-C0508,docs/COMLab_LLD.md,290,ab26866ede,,"cylinder_count:               int = Field(ge=2, le=12)  # wiki: DNALab vehicle spec"
-C0509,docs/COMLab_LLD.md,291,c72edba3f5,,"number_of_banks:              int = Field(ge=1, le=2)  # wiki: DNALab vehicle spec"
-C0510,docs/COMLab_LLD.md,298,c8d1abcfe0,,"stress_idle_rpm_target:       int = Field(ge=2800, le=5000)  # wiki: DNALab vehicle spec §stress"
-C0511,docs/COMLab_LLD.md,299,74da596b39,,"rated_rpm:                    Optional[int] = Field(default=None, ge=1500, le=12000)  # wiki: DNALab vehicle spec §rated"
-C0512,docs/COMLab_LLD.md,301,27b3e44a98,NON_DOMAIN,resolved_horizon:             Horizon  # pre-computed by DNALab per NewArchPlan §2
-C0513,docs/COMLab_LLD.md,305,148994fb69,NON_DOMAIN,"""""""SEMANTIC_CONTRACT §9.3 — booleans must agree with strategy."
-C0514,docs/COMLab_LLD.md,306,e5fe0969dd,,"Raises ValueError → ERR-CONTRACT-002 at the gate."""""""
-C0515,docs/COMLab_LLD.md,315,d6c1e12d76,,upstream_o2_type:         UpstreamO2Type
-C0516,docs/COMLab_LLD.md,316,5cf2007ce6,,downstream_o2_present:    bool
-C0517,docs/COMLab_LLD.md,317,d5ee0f13bb,,downstream_trim_role:     DownstreamTrimRole = DownstreamTrimRole.NONE  # O2_MODEL_STRATEGY §3
-C0518,docs/COMLab_LLD.md,320,03dea1cc28,,# NOTE: secondary_air_equipped REMOVED — SAI is out of scope (Euro 6+ perk; wiki 04 scope reminder).
-C0519,docs/COMLab_LLD.md,321,af78c9e70d,,# model_validator: downstream_trim_role != NONE requires downstream_o2_present (ERR-CONTRACT-003).
-C0520,docs/COMLab_LLD.md,326,e7c0e5ab3a,,tier_1_primary_symptom: str   # enum source: VehicleDNA.md triage table
-C0521,docs/COMLab_LLD.md,327,31fb5ab1dc,,tier_2_subfield_filter: str
-C0522,docs/COMLab_LLD.md,329,e720f4fb24,NON_DOMAIN,"free_text_notes:        Optional[str] = None   # logged, not analysed in v1"
-C0523,docs/COMLab_LLD.md,339,133a81777e,,"gas_co:           float = Field(ge=0.0, le=15.0)        # wiki: GAS_VOCABULARY §3"
-C0524,docs/COMLab_LLD.md,340,bd809e5553,,"gas_hc:           int   = Field(ge=0,   le=20000)       # wiki: GAS_VOCABULARY §3"
-C0525,docs/COMLab_LLD.md,341,ce491f352d,,"gas_co2:          float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3"
-C0526,docs/COMLab_LLD.md,342,fcc59dcbe4,,"gas_o2:           float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3"
-C0527,docs/COMLab_LLD.md,343,512b12c684,,"gas_nox:          int   = Field(ge=0,   le=5000)        # wiki: GAS_VOCABULARY §3"
-C0528,docs/COMLab_LLD.md,344,783fa6de78,,"lambda_chem:      float = Field(ge=0.5, le=2.5)         # Brettschneider; wiki: GAS_WIKI §4"
-C0529,docs/COMLab_LLD.md,346,6fbebeece2,,"lambda_measured:  float | None = Field(default=None, ge=0.5, le=2.0)  # wiki: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ; consumer: perception_contradiction.select_perception_lambda (T-FX-7 no-OBD path)"
-C0530,docs/COMLab_LLD.md,350,196baebf75,,"total_trim_correction_delta:  float = Field(ge=-200.0, le=200.0)  # wiki: OBD_VOCABULARY §11"
-C0531,docs/COMLab_LLD.md,351,b4d998f651,,"normalized_obd_lambda:        float | None = Field(default=None, ge=0.7, le=1.3)  # wiki: OBD_VOCABULARY §13 — None when OBD channel absent (T-FX-7 no-OBD fallback)"
-C0532,docs/COMLab_LLD.md,352,403684d763,,"ve_pct:                       float = Field(ge=0.0,  le=100.0)    # wiki: OBD_VOCABULARY §16 — removed from COMLab in T-AUD-186 (no v2 reader)"
-C0533,docs/COMLab_LLD.md,356,b65ad2acd2,,o2_failure_mode:              O2FailureMode  # removed from COMLab in T-AUD-186 (no v2 reader)
-C0534,docs/COMLab_LLD.md,363,ae08debb61,NON_DOMAIN,mil_flashing:                bool                                  # wiki: DTC_VOCABULARY §9 (Class A)
-C0535,docs/COMLab_LLD.md,368,29f4d7747a,,"mode_06_monitors:            dict[str, Mode06MonitorResult] = Field(default_factory=dict)"
-C0536,docs/COMLab_LLD.md,375,45f78c2a37,NON_DOMAIN,"""""""Every DTC string must match DTC_REGEX. Wiki: DTC_VOCABULARY §2.3."
-C0537,docs/COMLab_LLD.md,376,9b71b9162a,,"Raises ValueError → ERR-CONTRACT-001 at the gate."""""""
-C0538,docs/COMLab_LLD.md,380,292cf3364e,,The `FreezeFrameRecord` (12 mandatory + 7 optional PIDs + 6 derived symptom
-C0539,docs/COMLab_LLD.md,382,25088fb47a,,`Mode06MonitorResult` mirror classes are defined in full in `ingestion.py`.
-C0540,docs/COMLab_LLD.md,385,b24749bab2,NON_DOMAIN,> snippets above are the v1.0 core; the shipped `ingestion.py` has grown each
-C0541,docs/COMLab_LLD.md,386,1896dedbc7,,> mirror to feed the DEP-2…DEP-10 fusion consumers. Notably:
-C0542,docs/COMLab_LLD.md,387,5338f62322,,> - `GasLabPayload` adds `gas_co2`/`gas_nox` and six optional `high_idle_*`
-C0543,docs/COMLab_LLD.md,388,aa1ab29595,,>   channels (R3b PID resolver). `chemical_state` is the canonical
-C0544,docs/COMLab_LLD.md,390,429c6d1f7e,,"> - `OBDLiveDataPayload` bounds `total_trim_correction_delta` to **[-200, 198.44]**"
-C0545,docs/COMLab_LLD.md,391,09692d3ffa,,">   (railed STFT+LTFT), and added `total_trim_correction_delta_b2`,"
-C0546,docs/COMLab_LLD.md,397,9456e62ce9,,> - T-AUD-186/187/188 (2026-12-07) removed again every field in that list except
-C0547,docs/COMLab_LLD.md,401,4f4de49caf,,>   is not present** — secondary-air is out of scope (deferred Euro 6+ perk).
-C0548,docs/COMLab_LLD.md,403,4cbbc56822,NON_DOMAIN,">   (`SecondOperatingPointFrame`) consumed by `delta_engine` (§7.1), plus"
-C0549,docs/COMLab_LLD.md,406,49f30b49f7,NON_DOMAIN,### 3.3 `response.py` — `OrchestratorFinalUIOutput` extended
-C0550,docs/COMLab_LLD.md,408,1543ffb299,NON_DOMAIN,Existing file. Extended per HLD §7.4 and ADR-0011. The
-C0551,docs/COMLab_LLD.md,431,e89f8514c1,,"""""""Surfaced in execution_meta per Q6 ruling."
-C0552,docs/COMLab_LLD.md,432,fdf1a7a01f,NON_DOMAIN,"Consumer: PRD §5.6 grey-out panel."""""""
-C0553,docs/COMLab_LLD.md,435,8b54679296,,suppress_mode06_ui:       bool
-C0554,docs/COMLab_LLD.md,445,e10bece730,,lab_routing_directive:          LabRoutingDirectiveOut   # Q6
-C0555,docs/COMLab_LLD.md,449,d42f338f8b,,"""""""Up to 5 total per diagnostic_verdict, per Q1."
-C0556,docs/COMLab_LLD.md,450,270b41c991,NON_DOMAIN,"Consumer: PRD §5.3 runner-up panel."""""""
-C0557,docs/COMLab_LLD.md,453,a91f35f087,,"confidence_score:  Optional[float] = Field(default=None, ge=0.0, le=1.0)  # wiki: DNALab_TO_COMLab_FLOW §4 scoring"
-C0558,docs/COMLab_LLD.md,462,25aa88a3fa,,display_headline:         str = Field(max_length=140)  # wiki: PRD §5.1 display constraints
-C0559,docs/COMLab_LLD.md,463,49325ea44e,,"confidence_score:         float = Field(ge=0.0, le=1.0)  # wiki: DNALab_TO_COMLab_FLOW §4"
-C0560,docs/COMLab_LLD.md,464,cb1ce3f7de,,"differential_siblings:    list[DifferentialSiblingOut] = Field(default_factory=list, max_length=5)  # ADR-0011 (cap 5)"
-C0561,docs/COMLab_LLD.md,469,caa5a22224,NON_DOMAIN,"Consumer: PRD §5.2."""""""
-C0562,docs/COMLab_LLD.md,472,cfcdc9d43d,,mechanical_failure_mode:   str = Field(max_length=280)  # wiki: KG node spec §fault_profile
-C0563,docs/COMLab_LLD.md,473,78492ce3d7,,"ui_remediation_steps:      list[str] = Field(min_length=1, max_length=8)  # wiki: KG node spec §fault_profile"
-C0564,docs/COMLab_LLD.md,474,6096df0ead,NON_DOMAIN,editor_severity_hint:      Optional[FaultEnrichmentSeverity] = None   # see §3.1 decision
-C0565,docs/COMLab_LLD.md,478,13d7e7d300,,"kinetic_power_loss_pct:           float = Field(ge=0.0, le=100.0)  # wiki: OBD_VOCABULARY §18 power-loss bands"
-C0566,docs/COMLab_LLD.md,479,a5a58c54fb,,"catalyst_efficiency_index_pct:    Optional[float] = Field(default=None, ge=0.0, le=100.0)  # wiki: OBD_VOCABULARY §19 catalyst index"
-C0567,docs/COMLab_LLD.md,480,b2aec79385,NON_DOMAIN,lambda_perception_delta:          float                                    # lld: §3.3 — signed OBD lambda − GASLab lambda_chem; consumer: UI Lambda Δ metric + sensor-bias classifier (T-FX-6)
-C0568,docs/COMLab_LLD.md,481,f8ec3c3c4a,,o2_sensor_bias_verdict:           Optional[str] = None                     # lld: §3.3 — O2_SENSOR_BIASED_LOW / O2_SENSOR_BIASED_HIGH / None; consumer: fault-atlas router Stage B + UI perception panel (T-FX-6)
-C0569,docs/COMLab_LLD.md,485,96de5962e4,,# user_input_echo_audit per Q4 — COMLab-emitted because mobile wizard wipes state
-C0570,docs/COMLab_LLD.md,494,ccae6a47f0,,"""""""Consumer: PRD §5.5 — render echo audit on Screen 6."""""""
-C0571,docs/COMLab_LLD.md,501,340bfa1fdc,,session_id:               UUID4
-C0572,docs/COMLab_LLD.md,510,80cbbe0cf5,NON_DOMAIN,# Error shape per HLD §7.5
-C0573,docs/COMLab_LLD.md,513,340bfa1fdc,,session_id:               UUID4
-C0574,docs/COMLab_LLD.md,517,ae3812bff2,NON_DOMAIN,user_input_echo_audit:    UserInputEchoAudit     # PRD §5.8 — echo still shown on abort
-C0575,docs/COMLab_LLD.md,525,052a9d7f2d,NON_DOMAIN,error_code:               str   # see §10 taxonomy
-C0576,docs/COMLab_LLD.md,544,62fdf93610,NON_DOMAIN,### 3.4 `kg.py` — Fault-Atlas KG types (RETIRED: deleted in T-AUD-172)
-C0577,docs/COMLab_LLD.md,547,1e3a14a20b,NON_DOMAIN,(§8.2).
-C0578,docs/COMLab_LLD.md,557,78fe74a9d5,,"impacted_subsystems:       list[str] = Field(min_length=1, max_length=8)"
-C0579,docs/COMLab_LLD.md,558,eca23eb720,,mechanical_failure_mode:   str = Field(max_length=280)
-C0580,docs/COMLab_LLD.md,559,6ce9c35626,,"ui_remediation_steps:      list[str] = Field(min_length=1, max_length=8)"
-C0581,docs/COMLab_LLD.md,560,004e945d3b,,"differential_siblings:     list[str] = Field(default_factory=list, max_length=5)"
-C0582,docs/COMLab_LLD.md,567,850986144f,,"nodes:           dict[str, KGNode]   # key = fault_id (e.g. ""ERR-E2-MECH-082"")"
-C0583,docs/COMLab_LLD.md,572,94dee31d90,NON_DOMAIN,## 4. (reserved for future schema groups)
-C0584,docs/COMLab_LLD.md,578,8fdd346fc1,NON_DOMAIN,## 5. DNA views (no COMLab projector)
-C0585,docs/COMLab_LLD.md,580,d584855e70,NON_DOMAIN,COMLab has no projector (HLD §6.1). `comlab/projection.py` and
-C0586,docs/COMLab_LLD.md,581,9d887116f6,,`comlab/schemas/lab_dna_views.py` were retired by T-AUD-4q (audit F-D2-10/11).
-C0587,docs/COMLab_LLD.md,586,cf8e03c3a4,NON_DOMAIN,## 6. `comlab/core/` — pipeline modules
-C0588,docs/COMLab_LLD.md,588,a74db92fa6,NON_DOMAIN,### 6.1 `horizon_context_injector.py` — rewritten in place
-C0589,docs/COMLab_LLD.md,590,2a9e7262c0,,**Filename kept (Q5 ruling).** Internal class signature changes
-C0590,docs/COMLab_LLD.md,591,17dcd587b2,NON_DOMAIN,significantly — the v0.1 stub parsed VINs; the v1 implementation reads
-C0591,docs/COMLab_LLD.md,609,6ef993140f,NON_DOMAIN,1. read vehicle_dna.vin_dna.resolved_horizon (or derive from
-C0592,docs/COMLab_LLD.md,610,fe66e3b5a5,NON_DOMAIN,euro_emission_category if a v1.0 DNALab payload omits it)
-C0593,docs/COMLab_LLD.md,611,8223998040,NON_DOMAIN,2. read vehicle_dna.vin_dna.cylinder_count and number_of_banks
-C0594,docs/COMLab_LLD.md,612,2ec590c2b5,NON_DOMAIN,3. load the era-sensitivity threshold mask from yaml
-C0595,docs/COMLab_LLD.md,625,fc1bfc7975,NON_DOMAIN,# ships a payload without resolved_horizon. SEMANTIC_CONTRACT §6.4.
-C0596,docs/COMLab_LLD.md,631,10e8905999,NON_DOMAIN,"**Removed from the v0.1 stub:** `parse_vin_dna`, `resolve_horizon(vin)`,"
-C0597,docs/COMLab_LLD.md,634,ef26c2eae7,NON_DOMAIN,### 6.2 `symptom_router.py`
-C0598,docs/COMLab_LLD.md,638,9c34a9d5bf,NON_DOMAIN,the PRD §5.6 copy.
-C0599,docs/COMLab_LLD.md,645,9b5ac354ce,,suppress_mode06_ui:        bool
-C0600,docs/COMLab_LLD.md,653,3a40092ed2,NON_DOMAIN,Routing rules (verbatim from data_flow_report §5.3 / DNALab_TO_COMLab §4 Stage B):
-C0601,docs/COMLab_LLD.md,655,ac22869877,,suppress_mode06_ui + reason NON_STARTER_NO_EXHAUST
-C0602,docs/COMLab_LLD.md,668,aca1d3e19c,NON_DOMAIN,### 6.3 `lab_pipeline_aggregator.py` — Stage A completed
-C0603,docs/COMLab_LLD.md,671,4271ca5f55,NON_DOMAIN,`AggregatorAbort` with the §10 error codes.
-C0604,docs/COMLab_LLD.md,690,dbcaf78d3a,,"MIN_SUPPORTED_SCHEMA_VERSION: ClassVar[str] = ""1.0"""
-C0605,docs/COMLab_LLD.md,694,3dea0b7f75,,# Stage A step 1
-C0606,docs/COMLab_LLD.md,697,6c0d015584,,"Raises pydantic.ValidationError → caller wraps as ERR-CONTRACT-001/002."""""""
-C0607,docs/COMLab_LLD.md,700,1e2099b538,,# Stage A step 2
-C0608,docs/COMLab_LLD.md,702,1272026f07,,"""""""Raises AggregatorAbort(ERR-ABORT-005) on too-old client."""""""
-C0609,docs/COMLab_LLD.md,705,f9edc2716f,,# Stage A steps 3 + 4
-C0610,docs/COMLab_LLD.md,714,caaa3eb993,,Raises AggregatorAbort(ERR-ABORT-001 | ERR-ABORT-002 | ERR-ABORT-004).
-C0611,docs/COMLab_LLD.md,718,1b37f7ef0f,,# Stage A step 5
-C0612,docs/COMLab_LLD.md,724,bd404a70d9,,"""""""FULL_FUSION | GAS_DOMINANT — per HLD §4.1 step 5."""""""
-C0613,docs/COMLab_LLD.md,727,5ab25fb5ca,,# Stage A steps 6 + 7
-C0614,docs/COMLab_LLD.md,733,91b73046a9,NON_DOMAIN,### 6.4 `fault_atlas_router.py` — Stage B completed
-C0615,docs/COMLab_LLD.md,743,a0de06a6da,,"runner_ups:       list[tuple[RegistryRow, float]]  # at most 3 — HLD §4.2 step 8"
-C0616,docs/COMLab_LLD.md,751,a271661cfc,NON_DOMAIN,"kg: FaultAtlasKG,                 # injected — §6.5"
-C0617,docs/COMLab_LLD.md,752,b8e8795cff,NON_DOMAIN,"analytics: PowerLossAnalytics,    # injected — §7"
-C0618,docs/COMLab_LLD.md,755,3fe9443db3,,# §4.2 step 1
-C0619,docs/COMLab_LLD.md,758,1fdc719430,,# §4.2 step 6 — relational operators
-C0620,docs/COMLab_LLD.md,768,f7120050ae,,# §4.2 steps 2 + 3 + 4
-C0621,docs/COMLab_LLD.md,778,8664a517df,,# §4.2 step 5 + scoring
-C0622,docs/COMLab_LLD.md,781,b509fe9860,,# §4.2 step 7 — catalyst-damage-imminent override
-C0623,docs/COMLab_LLD.md,788,21ba8642eb,,"""""""If mil_flashing && any P030x in confirmed_dtcs:"
-C0624,docs/COMLab_LLD.md,793,18fdfe6c41,NON_DOMAIN,# §4.4 → §4.5 — end-to-end
-C0625,docs/COMLab_LLD.md,796,e8d9526864,NON_DOMAIN,1. execute_triage_loop
-C0626,docs/COMLab_LLD.md,797,2b617ea827,NON_DOMAIN,2. fault_atlas_kg.resolve(winner.fault_id) → FaultEnrichment
-C0627,docs/COMLab_LLD.md,798,eed234f43d,NON_DOMAIN,3. analytics.compute(...)
-C0628,docs/COMLab_LLD.md,799,541cfc20e5,NON_DOMAIN,4. apply_catalyst_damage_override
-C0629,docs/COMLab_LLD.md,800,0cdae75c40,NON_DOMAIN,5. assemble OrchestratorFinalUIOutput
-C0630,docs/COMLab_LLD.md,806,e8cf0d3226,,"runtime_runner_ups: list[tuple[RegistryRow, float]],   # ≤ 3 per Q1"
-C0631,docs/COMLab_LLD.md,809,251d7baf40,,"""""""Union, dedupe by fault_id, cap at 5. Editor-curated entries"
-C0632,docs/COMLab_LLD.md,816,de282fb473,NON_DOMAIN,### 6.5 `fault_atlas_kg.py` — RETIRED (deleted in T-AUD-172)
-C0633,docs/COMLab_LLD.md,818,8bd37fd2a6,NON_DOMAIN,The KG loader and resolver promised in HLD §5.
-C0634,docs/COMLab_LLD.md,824,adce80bf49,,Loaded once at boot from comlab/config/kg/*.json (13 per-family
-C0635,docs/COMLab_LLD.md,825,603d2fd5ee,,"files). Cached as one flat dict[fault_id, KGNode] for O(1)"
-C0636,docs/COMLab_LLD.md,830,03e28ae24f,NON_DOMAIN,"""""""Load all kg/*.json files matching the schema in §8.2."
-C0637,docs/COMLab_LLD.md,842,8ed6210469,,"""""""O(1) lookup. Raises KeyError on miss — caller (router)"
-C0638,docs/COMLab_LLD.md,858,eac6e431e7,NON_DOMAIN,(§9.4) and as part of the build-validation script (`COMLab_DLD.md` §7).
-C0639,docs/COMLab_LLD.md,862,744f562b52,NON_DOMAIN,### 6.6 `perception_contradiction.py` — λ-truth vs λ-perception (as-built)
-C0640,docs/COMLab_LLD.md,871,717e9d4a82,NON_DOMAIN,"(T-FX-7 no-OBD path); else None (detector goes inert)."""""""
-C0641,docs/COMLab_LLD.md,876,18b8009c10,,bias_verdict: ChemicalSignature | None   # O2_SENSOR_BIASED_LOW/HIGH or None
-C0642,docs/COMLab_LLD.md,888,c102e11681,,Surfaces an `O2_SENSOR_BIASED_*` verdict only when λ diverges beyond the era
-C0643,docs/COMLab_LLD.md,891,f84a118297,,weak evidence. The optional VPWR gate (`_VPWR_LOW_V=12.0` / `_VPWR_HIGH_V=15.0`)
-C0644,docs/COMLab_LLD.md,892,5b668d6096,,rules out a drifting rail before attributing bias (DEP-10). Outputs populate
-C0645,docs/COMLab_LLD.md,893,725c5a6926,,`PerformanceAnalytics.lambda_perception_delta` / `o2_sensor_bias_verdict`.
-C0646,docs/COMLab_LLD.md,895,5a737dee75,,### 6.7 `ecu_hardware_checker.py` — ECU digital-lie detector — RETIRED (deleted in T-AUD-188: no production caller since T-AUD-167; kept as history)
-C0647,docs/COMLab_LLD.md,901,b0b95b031d,,confidence: float                # _ECU_HW_CONFIDENCE = 0.80
-C0648,docs/COMLab_LLD.md,909,7b127739d1,,"Flags the digital-lie signature — railed IAT (`-40 °C` floor), railed TPS"
-C0649,docs/COMLab_LLD.md,910,c95737e719,,"(`100 %`), railed trims (`±25 %`) with broken bank symmetry (`5 %`). All bounds"
-C0650,docs/COMLab_LLD.md,911,2821f62951,NON_DOMAIN,carry `wiki: 02_lab_input_contract.md §2a` citations. Consumed by the router's
-C0651,docs/COMLab_LLD.md,912,a006d0a32b,,Phase 5 when `enable_ecu_hw=True`.
-C0652,docs/COMLab_LLD.md,914,db6dd1f861,NON_DOMAIN,### 6.8 `observability/_tracer.py` — tracer shim (as-built)
-C0653,docs/COMLab_LLD.md,920,20eb0f8571,NON_DOMAIN,runtime cost when OTel is absent. See `COMLab_DLD.md` §6.
-C0654,docs/COMLab_LLD.md,924,810993672b,NON_DOMAIN,## 7. `comlab/analytics/power_loss_analytics.py`
-C0655,docs/COMLab_LLD.md,938,8dcfa5ea92,NON_DOMAIN,dilution per OBD_VOCABULARY §18 (citations in inline comments)
-C0656,docs/COMLab_LLD.md,940,685f114bc2,,ratios — only when vin_dna.emissions.downstream_o2_present
-C0657,docs/COMLab_LLD.md,945,2a9253f202,,lambda_perception_delta and o2_sensor_bias_verdict are populated
-C0658,docs/COMLab_LLD.md,948,675db17483,NON_DOMAIN,unchanged. See ``comlab/core/perception_contradiction.py`` (T-FX-6).
-C0659,docs/COMLab_LLD.md,959,5662916ef2,NON_DOMAIN,"### 7.1 `comlab/analytics/delta_engine.py` — two-operating-point Δ (as-built, NEW)"
-C0660,docs/COMLab_LLD.md,962,62225edc39,,cross-state Δ math lives here (`wiki: delta-relations/07`).
-C0661,docs/COMLab_LLD.md,966,0137df8241,,"""""""Typed Δ result: ΔTrim / Δgas / ΔO2 sub-results + degradation flag."""""""
-C0662,docs/COMLab_LLD.md,977,a803d9d5aa,,"""""""Phase-5 rank term: a Δ-matched fault family is promoted above the"
-C0663,docs/COMLab_LLD.md,986,f2e2b6b3ce,,`FaultAtlasRouter.route()` as a rank boost on the v2 scored rules via `enable_delta_v2=True` (T-COMV2-DELTA-2).
-C0664,docs/COMLab_LLD.md,990,546e65a73e,NON_DOMAIN,## 8. Config schemas
-C0665,docs/COMLab_LLD.md,992,a4b19567b2,NON_DOMAIN,### 8.1 `global_fault_registry.json` — RETIRED (deleted in T-AUD-171)
-C0666,docs/COMLab_LLD.md,994,a943b4beb8,,JSON Schema (Draft-07) for the registry file. Validated at boot.
-C0667,docs/COMLab_LLD.md,998,356eabbc81,,"""$schema"": ""http://json-schema.org/draft-07/schema#"","
-C0668,docs/COMLab_LLD.md,1017,995a167878,,"""fault_id"":            { ""type"": ""string"", ""pattern"": ""^ERR-[A-Z0-9-]+$"" },"
-C0669,docs/COMLab_LLD.md,1037,7001892781,,"""base_weight"":         { ""type"": ""number"", ""minimum"": 0.0, ""maximum"": 1.0 },"
-C0670,docs/COMLab_LLD.md,1038,2556f9d72b,,"""bonus_on_dtc_match"":  { ""type"": ""number"", ""minimum"": 0.0, ""maximum"": 0.5 }"
-C0671,docs/COMLab_LLD.md,1078,816fc30268,NON_DOMAIN,KG (§5.5 of HLD: strict separation). No `ui_diagnostic_string` either
-C0672,docs/COMLab_LLD.md,1081,0de96ce40d,,### 8.2 `kg/_kg_schema.json` and per-family files (Q2 ruling) — RETIRED (deleted in T-AUD-173)
-C0673,docs/COMLab_LLD.md,1107,b4b9e75405,NON_DOMAIN,**`_kg_schema.json` (the schema mirror of `KGFile` in §3.4):**
-C0674,docs/COMLab_LLD.md,1111,356eabbc81,,"""$schema"": ""http://json-schema.org/draft-07/schema#"","
-C0675,docs/COMLab_LLD.md,1148,7b8dfe4429,,"""component_group"":          { ""type"": ""string"", ""minLength"": 1 },"
-C0676,docs/COMLab_LLD.md,1151,b4226eb42e,,"""minItems"": 1, ""maxItems"": 8,"
-C0677,docs/COMLab_LLD.md,1152,ae2e126628,,"""items"": { ""type"": ""string"", ""minLength"": 1 }"
-C0678,docs/COMLab_LLD.md,1154,43e1eae9e8,,"""mechanical_failure_mode"":  { ""type"": ""string"", ""maxLength"": 280 },"
-C0679,docs/COMLab_LLD.md,1157,b4226eb42e,,"""minItems"": 1, ""maxItems"": 8,"
-C0680,docs/COMLab_LLD.md,1158,ae2e126628,,"""items"": { ""type"": ""string"", ""minLength"": 1 }"
-C0681,docs/COMLab_LLD.md,1162,30374f7f28,,"""maxItems"": 5,"
-C0682,docs/COMLab_LLD.md,1163,58a397a02c,,"""items"": { ""type"": ""string"", ""pattern"": ""^ERR-[A-Z0-9-]+$"" }"
-C0683,docs/COMLab_LLD.md,1175,02dd972d20,NON_DOMAIN,"**Cross-file rules** (enforced by the loader and §9.4 test, not by"
-C0684,docs/COMLab_LLD.md,1178,d637eeccb3,NON_DOMAIN,1. Every `fault_id` in the registry must have exactly one
-C0685,docs/COMLab_LLD.md,1180,050e2ab0f5,NON_DOMAIN,2. Every key in any KG file's `nodes` map must appear in the registry
-C0686,docs/COMLab_LLD.md,1183,66506d48f2,NON_DOMAIN,3. The `fault_family` field on a node must match the file's
-C0687,docs/COMLab_LLD.md,1185,aaf5e1f6a1,NON_DOMAIN,4. Every `differential_siblings` entry must resolve to a fault_id
-C0688,docs/COMLab_LLD.md,1187,7e4efc6dcc,NON_DOMAIN,5. No duplicate fault_id across files.
-C0689,docs/COMLab_LLD.md,1189,cd764eb9b7,NON_DOMAIN,### 8.3 `eras_sensitivity_masks.yaml` (existing)
-C0690,docs/COMLab_LLD.md,1196,1c9ab3c7f6,NON_DOMAIN,## 9. `tests/` — layout and required tests
-C0691,docs/COMLab_LLD.md,1198,dea5f58fc8,NON_DOMAIN,### 9.1 `tests/fixtures/`
-C0692,docs/COMLab_LLD.md,1203,93af51a317,,"│   ├── vehicle_dna_ford_mustang_2017.json    (HORIZON_MODERN, EURO_6, GDI, WB AFR)"
-C0693,docs/COMLab_LLD.md,1204,3a54c14795,,"│   ├── vehicle_dna_volkswagen_1998.json      (HORIZON_LEGACY, EURO_2, port-inj, NB)"
-C0694,docs/COMLab_LLD.md,1210,16a417c786,,│   ├── inbound_cold_engine_aborts.json       (ERR-ABORT-002)
-C0695,docs/COMLab_LLD.md,1211,01e69cb40d,,│   ├── inbound_invalid_gas_sample.json       (ERR-ABORT-001)
-C0696,docs/COMLab_LLD.md,1212,241dec11f4,,│   ├── inbound_vin_none_aborts.json          (ERR-ABORT-004)
-C0697,docs/COMLab_LLD.md,1213,0f6c16d536,,│   ├── inbound_bad_dtc_string.json           (ERR-CONTRACT-001)
-C0698,docs/COMLab_LLD.md,1214,71707f4ae9,,│   └── inbound_air_metering_drift.json       (ERR-CONTRACT-002)
-C0699,docs/COMLab_LLD.md,1216,411d828d68,,└── (paired inbound + expected verdict for the e2e regression set)
-C0700,docs/COMLab_LLD.md,1219,874ebe6b33,NON_DOMAIN,### 9.2 `tests/unit/`
-C0701,docs/COMLab_LLD.md,1230,352e64e0b5,,├── test_symptom_router.py            7+ routing tables verified
-C0702,docs/COMLab_LLD.md,1234,0614c397b0,,│                                     differential merging cap at 5
-C0703,docs/COMLab_LLD.md,1238,42e02c7200,,### 9.3 `tests/e2e/`
-C0704,docs/COMLab_LLD.md,1240,9d94114636,NON_DOMAIN,End-to-end pipeline tests using the fixtures in §9.1.
-C0705,docs/COMLab_LLD.md,1242,120f7670f8,,### 9.4 `tests/e2e/test_kg_registry_consistency.py` — RETIRED (deleted in T-AUD-172)
-C0706,docs/COMLab_LLD.md,1277,fa1adceb18,NON_DOMAIN,Build-validation in `COMLab_DLD.md` §7 runs this test as a CI gate.
-C0707,docs/COMLab_LLD.md,1279,a21924be2e,,### 9.5 `tests/e2e/test_pipeline_round_trip.py`
-C0708,docs/COMLab_LLD.md,1286,46baaaece5,,### 9.6 `tests/e2e/test_error_codes.py`
-C0709,docs/COMLab_LLD.md,1288,e7a554000b,NON_DOMAIN,Walks every error code in §10 and asserts the corresponding fixture
-C0710,docs/COMLab_LLD.md,1293,09015430ea,NON_DOMAIN,## 10. Error-code taxonomy
-C0711,docs/COMLab_LLD.md,1295,1bb629d393,NON_DOMAIN,Inherited verbatim from `DNALab_TO_COMLab_FLOW.md §6`; no new codes
-C0712,docs/COMLab_LLD.md,1300,6aaec1a855,,| `ERR-CONTRACT-001` | A.1 | Pydantic validation (regex/range/missing) | `validate_payload` |
-C0713,docs/COMLab_LLD.md,1301,43731272a0,,| `ERR-CONTRACT-002` | A.1 | Cross-field consistency (`air_metering_strategy` ↔ booleans) | `VinDNA._air_metering_consistency` |
-C0714,docs/COMLab_LLD.md,1302,4c7f1ec800,,| `ERR-CONTRACT-003` | A.1 | `downstream_trim_role != NONE` but `downstream_o2_present == False` | `EmissionsConfiguration._downstream_trim_role_implies_sensor` |
-C0715,docs/COMLab_LLD.md,1303,48e32b834c,,"| `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT""}` (GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `run_fatal_gates_and_routing` |"
-C0716,docs/COMLab_LLD.md,1304,e16e8c4ab6,,| `ERR-ABORT-002` | A.3 | `obd_live_data.engine_warmed != True` (OBDLab not suppressed) | `run_fatal_gates_and_routing` |
-C0717,docs/COMLab_LLD.md,1305,2b6dce77b9,,"| `ERR-ABORT-004` | A.3 | `vehicle_dna.vin_dna.confidence == ""NONE""` | `run_fatal_gates_and_routing` |"
-C0718,docs/COMLab_LLD.md,1306,1e087a9a68,,| `ERR-ABORT-005` | A.2 | `vehicle_dna.schema_version < MIN_SUPPORTED_SCHEMA_VERSION` | `check_schema_version` |
-C0719,docs/COMLab_LLD.md,1307,fdaf1c557c,,| `ERR-VIN-400` | A.1 | VIN format invalid (raised inside VinDNA pydantic gate) | `validate_payload` |
-C0720,docs/COMLab_LLD.md,1309,d65056aefc,NON_DOMAIN,User-facing copy is owned by PRD §6.2.
-C0721,docs/COMLab_LLD.md,1313,6d7bae40d9,NON_DOMAIN,## 11. Inner-loop expectations
-C0722,docs/COMLab_LLD.md,1317,c5ce2c2339,NON_DOMAIN,1. `ruff check comlab/ tests/` — clean.
-C0723,docs/COMLab_LLD.md,1318,43738c4744,NON_DOMAIN,2. `pyright comlab/ tests/` — clean (strict mode preferred; minimum
-C0724,docs/COMLab_LLD.md,1320,4e55d62198,NON_DOMAIN,3. `pytest -x -q tests/` — every test passes; first-failure stops the
-C0725,docs/COMLab_LLD.md,1321,b84f160505,NON_DOMAIN,run. The KG/registry consistency test (§9.4) must be in the
-C0726,docs/COMLab_LLD.md,1323,19bf8e44b1,NON_DOMAIN,4. Build-validation script (`COMLab_DLD.md §7`) — clean.
-C0727,docs/COMLab_LLD.md,1332,6bab5dda4b,NON_DOMAIN,## 12. References
-C0728,docs/COMLab_LLD.md,1337,55cdb72bb1,NON_DOMAIN,- `docs/adr/` — numbered decision records; the six v1.0 rulings now live here
-C0729,docs/COMLab_LLD.md,1338,5e108fea74,,(siblings cap at 5; KG per-family directory; `user_input_echo_audit` kept;
-C0730,docs/COMLab_LLD.md,1341,c2e1081756,NON_DOMAIN,(binding for §3 schemas).
-C0731,docs/COMLab_LLD.md,1344,61c6f2faec,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `07_pipeline_stages`;
-C0732,docs/COMLab_LLD.md,1345,c5f5acf36d,NON_DOMAIN,`08_scoring_to_fusion_rework`; `11_two_point_delta`).
-C0733,docs/COMLab_LLD.md,1346,a0ebefe822,,- `CROSS_LAB_DEPENDENCIES.md` — DEP-1…DEP-10 emitter→fusion registry.
+C0485,docs/COMLab_LLD.md,189,bcb1bbfe04,NON_DOMAIN,**`core/horizon_context_injector.py` keeps its filename** (the v1.0 rename to
+C0486,docs/COMLab_LLD.md,190,f772954446,NON_DOMAIN,`horizon_resolver.py` was not taken). The class drops VIN parsing (§6.1); the
+C0487,docs/COMLab_LLD.md,196,2420960038,NON_DOMAIN,## 3. `comlab/schemas/`
+C0488,docs/COMLab_LLD.md,198,e3778933f7,NON_DOMAIN,### 3.1 `vocabulary.py` — locked enums
+C0489,docs/COMLab_LLD.md,200,9ad4617f31,NON_DOMAIN,Existing file. Inherits from `SEMANTIC_CONTRACT.md` §8 verbatim. The LLD
+C0490,docs/COMLab_LLD.md,223,ed2a2c91ef,,"""""""Why a directive flag was set. Surfaced in execution_meta per Q6."
+C0491,docs/COMLab_LLD.md,227,2e06d15440,NON_DOMAIN,copy in PRD §5.6.
+C0492,docs/COMLab_LLD.md,239,213a4b1854,,"question PRD §11 Q4 (""OPTIMAL_HEALTH copy variant"") may need it; the"
+C0493,docs/COMLab_LLD.md,244,649c0105b5,NON_DOMAIN,"Every other enum in `SEMANTIC_CONTRACT.md §8` (`Horizon`,"
+C0494,docs/COMLab_LLD.md,246,eb13efeb03,,"`PrimaryLoadCalculation`, `FuelDeliveryType`, `UpstreamO2Type`,"
+C0495,docs/COMLab_LLD.md,248,8592e7515f,,"`Mode06Status`, `HistoricalFaultContext`, `DegradationMode`,"
+C0496,docs/COMLab_LLD.md,250,a18a0608d5,,"`FuelSystemStatus`, `Mode06MonitorState`, `NodeMAFStatus`,"
+C0497,docs/COMLab_LLD.md,251,28f5e8d3e7,,"`NodeMAPStatus`, `O2FailureMode`, `TrimAnalyticsGate`, `VEValidity`,"
+C0498,docs/COMLab_LLD.md,255,9d0c75a530,NON_DOMAIN,### 3.2 `ingestion.py` — `OrchestratorInboundRequest` and friends
+C0499,docs/COMLab_LLD.md,257,bac1236f34,NON_DOMAIN,Existing file. Extended per `data_flow_report.md` and HLD §7.1. The
+C0500,docs/COMLab_LLD.md,258,d813d9e9ce,NON_DOMAIN,T-FX-5 elevation of `symptom_dna` to top-level is already applied.
+C0501,docs/COMLab_LLD.md,265,326d1a8d2d,NON_DOMAIN,(UI / test harness / demo CLI) per HLD §6.1.
+C0502,docs/COMLab_LLD.md,271,d5311b6c4a,NON_DOMAIN,"symptom_dna:    SymptomDNA   # T-FX-5: top-level, not nested"
+C0503,docs/COMLab_LLD.md,276,724e1a4d5a,,session_id:     UUID4
+C0504,docs/COMLab_LLD.md,283,fd28445f9e,,"vin:                          str = Field(min_length=17, max_length=17,"
+C0505,docs/COMLab_LLD.md,284,448bbb11a6,,"pattern=r""^[A-HJ-NPR-Z0-9]{17}$"")  # wiki: VINLab VIN spec"
+C0506,docs/COMLab_LLD.md,287,3f4a009a65,,"model_year:                   int = Field(ge=1980, le=2099)  # wiki: VINLab model year range"
+C0507,docs/COMLab_LLD.md,288,686082f49e,,"engine_displacement_liters:   float = Field(gt=0, le=10.0)  # wiki: DNALab vehicle spec"
+C0508,docs/COMLab_LLD.md,289,ab26866ede,,"cylinder_count:               int = Field(ge=2, le=12)  # wiki: DNALab vehicle spec"
+C0509,docs/COMLab_LLD.md,290,c72edba3f5,,"number_of_banks:              int = Field(ge=1, le=2)  # wiki: DNALab vehicle spec"
+C0510,docs/COMLab_LLD.md,297,c8d1abcfe0,,"stress_idle_rpm_target:       int = Field(ge=2800, le=5000)  # wiki: DNALab vehicle spec §stress"
+C0511,docs/COMLab_LLD.md,298,74da596b39,,"rated_rpm:                    Optional[int] = Field(default=None, ge=1500, le=12000)  # wiki: DNALab vehicle spec §rated"
+C0512,docs/COMLab_LLD.md,300,27b3e44a98,NON_DOMAIN,resolved_horizon:             Horizon  # pre-computed by DNALab per NewArchPlan §2
+C0513,docs/COMLab_LLD.md,304,148994fb69,NON_DOMAIN,"""""""SEMANTIC_CONTRACT §9.3 — booleans must agree with strategy."
+C0514,docs/COMLab_LLD.md,305,e5fe0969dd,,"Raises ValueError → ERR-CONTRACT-002 at the gate."""""""
+C0515,docs/COMLab_LLD.md,314,d6c1e12d76,,upstream_o2_type:         UpstreamO2Type
+C0516,docs/COMLab_LLD.md,315,5cf2007ce6,,downstream_o2_present:    bool
+C0517,docs/COMLab_LLD.md,316,d5ee0f13bb,,downstream_trim_role:     DownstreamTrimRole = DownstreamTrimRole.NONE  # O2_MODEL_STRATEGY §3
+C0518,docs/COMLab_LLD.md,319,03dea1cc28,,# NOTE: secondary_air_equipped REMOVED — SAI is out of scope (Euro 6+ perk; wiki 04 scope reminder).
+C0519,docs/COMLab_LLD.md,320,af78c9e70d,,# model_validator: downstream_trim_role != NONE requires downstream_o2_present (ERR-CONTRACT-003).
+C0520,docs/COMLab_LLD.md,325,e7c0e5ab3a,,tier_1_primary_symptom: str   # enum source: VehicleDNA.md triage table
+C0521,docs/COMLab_LLD.md,326,31fb5ab1dc,,tier_2_subfield_filter: str
+C0522,docs/COMLab_LLD.md,328,e720f4fb24,NON_DOMAIN,"free_text_notes:        Optional[str] = None   # logged, not analysed in v1"
+C0523,docs/COMLab_LLD.md,338,133a81777e,,"gas_co:           float = Field(ge=0.0, le=15.0)        # wiki: GAS_VOCABULARY §3"
+C0524,docs/COMLab_LLD.md,339,bd809e5553,,"gas_hc:           int   = Field(ge=0,   le=20000)       # wiki: GAS_VOCABULARY §3"
+C0525,docs/COMLab_LLD.md,340,ce491f352d,,"gas_co2:          float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3"
+C0526,docs/COMLab_LLD.md,341,fcc59dcbe4,,"gas_o2:           float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3"
+C0527,docs/COMLab_LLD.md,342,512b12c684,,"gas_nox:          int   = Field(ge=0,   le=5000)        # wiki: GAS_VOCABULARY §3"
+C0528,docs/COMLab_LLD.md,343,783fa6de78,,"lambda_chem:      float = Field(ge=0.5, le=2.5)         # Brettschneider; wiki: GAS_WIKI §4"
+C0529,docs/COMLab_LLD.md,345,6fbebeece2,,"lambda_measured:  float | None = Field(default=None, ge=0.5, le=2.0)  # wiki: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ; consumer: perception_contradiction.select_perception_lambda (T-FX-7 no-OBD path)"
+C0530,docs/COMLab_LLD.md,349,196baebf75,,"total_trim_correction_delta:  float = Field(ge=-200.0, le=200.0)  # wiki: OBD_VOCABULARY §11"
+C0531,docs/COMLab_LLD.md,350,b4d998f651,,"normalized_obd_lambda:        float | None = Field(default=None, ge=0.7, le=1.3)  # wiki: OBD_VOCABULARY §13 — None when OBD channel absent (T-FX-7 no-OBD fallback)"
+C0532,docs/COMLab_LLD.md,351,403684d763,,"ve_pct:                       float = Field(ge=0.0,  le=100.0)    # wiki: OBD_VOCABULARY §16 — removed from COMLab in T-AUD-186 (no v2 reader)"
+C0533,docs/COMLab_LLD.md,355,b65ad2acd2,,o2_failure_mode:              O2FailureMode  # removed from COMLab in T-AUD-186 (no v2 reader)
+C0534,docs/COMLab_LLD.md,362,ae08debb61,NON_DOMAIN,mil_flashing:                bool                                  # wiki: DTC_VOCABULARY §9 (Class A)
+C0535,docs/COMLab_LLD.md,367,29f4d7747a,,"mode_06_monitors:            dict[str, Mode06MonitorResult] = Field(default_factory=dict)"
+C0536,docs/COMLab_LLD.md,374,45f78c2a37,NON_DOMAIN,"""""""Every DTC string must match DTC_REGEX. Wiki: DTC_VOCABULARY §2.3."
+C0537,docs/COMLab_LLD.md,375,9b71b9162a,,"Raises ValueError → ERR-CONTRACT-001 at the gate."""""""
+C0538,docs/COMLab_LLD.md,379,292cf3364e,,The `FreezeFrameRecord` (12 mandatory + 7 optional PIDs + 6 derived symptom
+C0539,docs/COMLab_LLD.md,381,25088fb47a,,`Mode06MonitorResult` mirror classes are defined in full in `ingestion.py`.
+C0540,docs/COMLab_LLD.md,384,b24749bab2,NON_DOMAIN,> snippets above are the v1.0 core; the shipped `ingestion.py` has grown each
+C0541,docs/COMLab_LLD.md,385,1896dedbc7,,> mirror to feed the DEP-2…DEP-10 fusion consumers. Notably:
+C0542,docs/COMLab_LLD.md,386,5338f62322,,> - `GasLabPayload` adds `gas_co2`/`gas_nox` and six optional `high_idle_*`
+C0543,docs/COMLab_LLD.md,387,aa1ab29595,,>   channels (R3b PID resolver). `chemical_state` is the canonical
+C0544,docs/COMLab_LLD.md,389,429c6d1f7e,,"> - `OBDLiveDataPayload` bounds `total_trim_correction_delta` to **[-200, 198.44]**"
+C0545,docs/COMLab_LLD.md,390,09692d3ffa,,">   (railed STFT+LTFT), and added `total_trim_correction_delta_b2`,"
+C0546,docs/COMLab_LLD.md,396,9456e62ce9,,> - T-AUD-186/187/188 (2026-12-07) removed again every field in that list except
+C0547,docs/COMLab_LLD.md,400,4f4de49caf,,>   is not present** — secondary-air is out of scope (deferred Euro 6+ perk).
+C0548,docs/COMLab_LLD.md,402,4cbbc56822,NON_DOMAIN,">   (`SecondOperatingPointFrame`) consumed by `delta_engine` (§7.1), plus"
+C0549,docs/COMLab_LLD.md,405,49f30b49f7,NON_DOMAIN,### 3.3 `response.py` — `OrchestratorFinalUIOutput` extended
+C0550,docs/COMLab_LLD.md,407,1543ffb299,NON_DOMAIN,Existing file. Extended per HLD §7.4 and ADR-0011. The
+C0551,docs/COMLab_LLD.md,430,e89f8514c1,,"""""""Surfaced in execution_meta per Q6 ruling."
+C0552,docs/COMLab_LLD.md,431,fdf1a7a01f,NON_DOMAIN,"Consumer: PRD §5.6 grey-out panel."""""""
+C0553,docs/COMLab_LLD.md,434,8b54679296,,suppress_mode06_ui:       bool
+C0554,docs/COMLab_LLD.md,444,e10bece730,,lab_routing_directive:          LabRoutingDirectiveOut   # Q6
+C0555,docs/COMLab_LLD.md,448,d42f338f8b,,"""""""Up to 5 total per diagnostic_verdict, per Q1."
+C0556,docs/COMLab_LLD.md,449,270b41c991,NON_DOMAIN,"Consumer: PRD §5.3 runner-up panel."""""""
+C0557,docs/COMLab_LLD.md,452,a91f35f087,,"confidence_score:  Optional[float] = Field(default=None, ge=0.0, le=1.0)  # wiki: DNALab_TO_COMLab_FLOW §4 scoring"
+C0558,docs/COMLab_LLD.md,461,25aa88a3fa,,display_headline:         str = Field(max_length=140)  # wiki: PRD §5.1 display constraints
+C0559,docs/COMLab_LLD.md,462,49325ea44e,,"confidence_score:         float = Field(ge=0.0, le=1.0)  # wiki: DNALab_TO_COMLab_FLOW §4"
+C0560,docs/COMLab_LLD.md,463,cb1ce3f7de,,"differential_siblings:    list[DifferentialSiblingOut] = Field(default_factory=list, max_length=5)  # ADR-0011 (cap 5)"
+C0561,docs/COMLab_LLD.md,468,caa5a22224,NON_DOMAIN,"Consumer: PRD §5.2."""""""
+C0562,docs/COMLab_LLD.md,471,cfcdc9d43d,,mechanical_failure_mode:   str = Field(max_length=280)  # wiki: KG node spec §fault_profile
+C0563,docs/COMLab_LLD.md,472,78492ce3d7,,"ui_remediation_steps:      list[str] = Field(min_length=1, max_length=8)  # wiki: KG node spec §fault_profile"
+C0564,docs/COMLab_LLD.md,473,6096df0ead,NON_DOMAIN,editor_severity_hint:      Optional[FaultEnrichmentSeverity] = None   # see §3.1 decision
+C0565,docs/COMLab_LLD.md,477,13d7e7d300,,"kinetic_power_loss_pct:           float = Field(ge=0.0, le=100.0)  # wiki: OBD_VOCABULARY §18 power-loss bands"
+C0566,docs/COMLab_LLD.md,478,a5a58c54fb,,"catalyst_efficiency_index_pct:    Optional[float] = Field(default=None, ge=0.0, le=100.0)  # wiki: OBD_VOCABULARY §19 catalyst index"
+C0567,docs/COMLab_LLD.md,479,b2aec79385,NON_DOMAIN,lambda_perception_delta:          float                                    # lld: §3.3 — signed OBD lambda − GASLab lambda_chem; consumer: UI Lambda Δ metric + sensor-bias classifier (T-FX-6)
+C0568,docs/COMLab_LLD.md,480,f8ec3c3c4a,,o2_sensor_bias_verdict:           Optional[str] = None                     # lld: §3.3 — O2_SENSOR_BIASED_LOW / O2_SENSOR_BIASED_HIGH / None; consumer: fault-atlas router Stage B + UI perception panel (T-FX-6)
+C0569,docs/COMLab_LLD.md,484,96de5962e4,,# user_input_echo_audit per Q4 — COMLab-emitted because mobile wizard wipes state
+C0570,docs/COMLab_LLD.md,493,ccae6a47f0,,"""""""Consumer: PRD §5.5 — render echo audit on Screen 6."""""""
+C0571,docs/COMLab_LLD.md,500,340bfa1fdc,,session_id:               UUID4
+C0572,docs/COMLab_LLD.md,509,80cbbe0cf5,NON_DOMAIN,# Error shape per HLD §7.5
+C0573,docs/COMLab_LLD.md,512,340bfa1fdc,,session_id:               UUID4
+C0574,docs/COMLab_LLD.md,516,ae3812bff2,NON_DOMAIN,user_input_echo_audit:    UserInputEchoAudit     # PRD §5.8 — echo still shown on abort
+C0575,docs/COMLab_LLD.md,524,052a9d7f2d,NON_DOMAIN,error_code:               str   # see §10 taxonomy
+C0576,docs/COMLab_LLD.md,543,62fdf93610,NON_DOMAIN,### 3.4 `kg.py` — Fault-Atlas KG types (RETIRED: deleted in T-AUD-172)
+C0577,docs/COMLab_LLD.md,546,1e3a14a20b,NON_DOMAIN,(§8.2).
+C0578,docs/COMLab_LLD.md,556,78fe74a9d5,,"impacted_subsystems:       list[str] = Field(min_length=1, max_length=8)"
+C0579,docs/COMLab_LLD.md,557,eca23eb720,,mechanical_failure_mode:   str = Field(max_length=280)
+C0580,docs/COMLab_LLD.md,558,6ce9c35626,,"ui_remediation_steps:      list[str] = Field(min_length=1, max_length=8)"
+C0581,docs/COMLab_LLD.md,559,004e945d3b,,"differential_siblings:     list[str] = Field(default_factory=list, max_length=5)"
+C0582,docs/COMLab_LLD.md,566,850986144f,,"nodes:           dict[str, KGNode]   # key = fault_id (e.g. ""ERR-E2-MECH-082"")"
+C0583,docs/COMLab_LLD.md,571,94dee31d90,NON_DOMAIN,## 4. (reserved for future schema groups)
+C0584,docs/COMLab_LLD.md,577,8fdd346fc1,NON_DOMAIN,## 5. DNA views (no COMLab projector)
+C0585,docs/COMLab_LLD.md,579,d584855e70,NON_DOMAIN,COMLab has no projector (HLD §6.1). `comlab/projection.py` and
+C0586,docs/COMLab_LLD.md,580,9d887116f6,,`comlab/schemas/lab_dna_views.py` were retired by T-AUD-4q (audit F-D2-10/11).
+C0587,docs/COMLab_LLD.md,585,cf8e03c3a4,NON_DOMAIN,## 6. `comlab/core/` — pipeline modules
+C0588,docs/COMLab_LLD.md,587,a74db92fa6,NON_DOMAIN,### 6.1 `horizon_context_injector.py` — rewritten in place
+C0589,docs/COMLab_LLD.md,589,2a9e7262c0,,**Filename kept (Q5 ruling).** Internal class signature changes
+C0590,docs/COMLab_LLD.md,590,17dcd587b2,NON_DOMAIN,significantly — the v0.1 stub parsed VINs; the v1 implementation reads
+C0591,docs/COMLab_LLD.md,608,6ef993140f,NON_DOMAIN,1. read vehicle_dna.vin_dna.resolved_horizon (or derive from
+C0592,docs/COMLab_LLD.md,609,fe66e3b5a5,NON_DOMAIN,euro_emission_category if a v1.0 DNALab payload omits it)
+C0593,docs/COMLab_LLD.md,610,8223998040,NON_DOMAIN,2. read vehicle_dna.vin_dna.cylinder_count and number_of_banks
+C0594,docs/COMLab_LLD.md,611,2ec590c2b5,NON_DOMAIN,3. load the era-sensitivity threshold mask from yaml
+C0595,docs/COMLab_LLD.md,624,fc1bfc7975,NON_DOMAIN,# ships a payload without resolved_horizon. SEMANTIC_CONTRACT §6.4.
+C0596,docs/COMLab_LLD.md,630,10e8905999,NON_DOMAIN,"**Removed from the v0.1 stub:** `parse_vin_dna`, `resolve_horizon(vin)`,"
+C0597,docs/COMLab_LLD.md,633,ef26c2eae7,NON_DOMAIN,### 6.2 `symptom_router.py`
+C0598,docs/COMLab_LLD.md,637,9c34a9d5bf,NON_DOMAIN,the PRD §5.6 copy.
+C0599,docs/COMLab_LLD.md,644,9b5ac354ce,,suppress_mode06_ui:        bool
+C0600,docs/COMLab_LLD.md,652,3a40092ed2,NON_DOMAIN,Routing rules (verbatim from data_flow_report §5.3 / DNALab_TO_COMLab §4 Stage B):
+C0601,docs/COMLab_LLD.md,654,ac22869877,,suppress_mode06_ui + reason NON_STARTER_NO_EXHAUST
+C0602,docs/COMLab_LLD.md,667,aca1d3e19c,NON_DOMAIN,### 6.3 `lab_pipeline_aggregator.py` — Stage A completed
+C0603,docs/COMLab_LLD.md,670,4271ca5f55,NON_DOMAIN,`AggregatorAbort` with the §10 error codes.
+C0604,docs/COMLab_LLD.md,689,dbcaf78d3a,,"MIN_SUPPORTED_SCHEMA_VERSION: ClassVar[str] = ""1.0"""
+C0605,docs/COMLab_LLD.md,693,3dea0b7f75,,# Stage A step 1
+C0606,docs/COMLab_LLD.md,696,6c0d015584,,"Raises pydantic.ValidationError → caller wraps as ERR-CONTRACT-001/002."""""""
+C0607,docs/COMLab_LLD.md,699,1e2099b538,,# Stage A step 2
+C0608,docs/COMLab_LLD.md,701,1272026f07,,"""""""Raises AggregatorAbort(ERR-ABORT-005) on too-old client."""""""
+C0609,docs/COMLab_LLD.md,704,f9edc2716f,,# Stage A steps 3 + 4
+C0610,docs/COMLab_LLD.md,713,caaa3eb993,,Raises AggregatorAbort(ERR-ABORT-001 | ERR-ABORT-002 | ERR-ABORT-004).
+C0611,docs/COMLab_LLD.md,717,1b37f7ef0f,,# Stage A step 5
+C0612,docs/COMLab_LLD.md,723,bd404a70d9,,"""""""FULL_FUSION | GAS_DOMINANT — per HLD §4.1 step 5."""""""
+C0613,docs/COMLab_LLD.md,726,5ab25fb5ca,,# Stage A steps 6 + 7
+C0614,docs/COMLab_LLD.md,732,91b73046a9,NON_DOMAIN,### 6.4 `fault_atlas_router.py` — Stage B completed
+C0615,docs/COMLab_LLD.md,742,a0de06a6da,,"runner_ups:       list[tuple[RegistryRow, float]]  # at most 3 — HLD §4.2 step 8"
+C0616,docs/COMLab_LLD.md,750,a271661cfc,NON_DOMAIN,"kg: FaultAtlasKG,                 # injected — §6.5"
+C0617,docs/COMLab_LLD.md,751,b8e8795cff,NON_DOMAIN,"analytics: PowerLossAnalytics,    # injected — §7"
+C0618,docs/COMLab_LLD.md,754,3fe9443db3,,# §4.2 step 1
+C0619,docs/COMLab_LLD.md,757,1fdc719430,,# §4.2 step 6 — relational operators
+C0620,docs/COMLab_LLD.md,767,f7120050ae,,# §4.2 steps 2 + 3 + 4
+C0621,docs/COMLab_LLD.md,777,8664a517df,,# §4.2 step 5 + scoring
+C0622,docs/COMLab_LLD.md,780,b509fe9860,,# §4.2 step 7 — catalyst-damage-imminent override
+C0623,docs/COMLab_LLD.md,787,21ba8642eb,,"""""""If mil_flashing && any P030x in confirmed_dtcs:"
+C0624,docs/COMLab_LLD.md,792,18fdfe6c41,NON_DOMAIN,# §4.4 → §4.5 — end-to-end
+C0625,docs/COMLab_LLD.md,795,e8d9526864,NON_DOMAIN,1. execute_triage_loop
+C0626,docs/COMLab_LLD.md,796,2b617ea827,NON_DOMAIN,2. fault_atlas_kg.resolve(winner.fault_id) → FaultEnrichment
+C0627,docs/COMLab_LLD.md,797,eed234f43d,NON_DOMAIN,3. analytics.compute(...)
+C0628,docs/COMLab_LLD.md,798,541cfc20e5,NON_DOMAIN,4. apply_catalyst_damage_override
+C0629,docs/COMLab_LLD.md,799,0cdae75c40,NON_DOMAIN,5. assemble OrchestratorFinalUIOutput
+C0630,docs/COMLab_LLD.md,805,e8cf0d3226,,"runtime_runner_ups: list[tuple[RegistryRow, float]],   # ≤ 3 per Q1"
+C0631,docs/COMLab_LLD.md,808,251d7baf40,,"""""""Union, dedupe by fault_id, cap at 5. Editor-curated entries"
+C0632,docs/COMLab_LLD.md,815,de282fb473,NON_DOMAIN,### 6.5 `fault_atlas_kg.py` — RETIRED (deleted in T-AUD-172)
+C0633,docs/COMLab_LLD.md,817,8bd37fd2a6,NON_DOMAIN,The KG loader and resolver promised in HLD §5.
+C0634,docs/COMLab_LLD.md,823,adce80bf49,,Loaded once at boot from comlab/config/kg/*.json (13 per-family
+C0635,docs/COMLab_LLD.md,824,603d2fd5ee,,"files). Cached as one flat dict[fault_id, KGNode] for O(1)"
+C0636,docs/COMLab_LLD.md,829,03e28ae24f,NON_DOMAIN,"""""""Load all kg/*.json files matching the schema in §8.2."
+C0637,docs/COMLab_LLD.md,841,8ed6210469,,"""""""O(1) lookup. Raises KeyError on miss — caller (router)"
+C0638,docs/COMLab_LLD.md,857,eac6e431e7,NON_DOMAIN,(§9.4) and as part of the build-validation script (`COMLab_DLD.md` §7).
+C0639,docs/COMLab_LLD.md,861,744f562b52,NON_DOMAIN,### 6.6 `perception_contradiction.py` — λ-truth vs λ-perception (as-built)
+C0640,docs/COMLab_LLD.md,870,717e9d4a82,NON_DOMAIN,"(T-FX-7 no-OBD path); else None (detector goes inert)."""""""
+C0641,docs/COMLab_LLD.md,875,18b8009c10,,bias_verdict: ChemicalSignature | None   # O2_SENSOR_BIASED_LOW/HIGH or None
+C0642,docs/COMLab_LLD.md,887,c102e11681,,Surfaces an `O2_SENSOR_BIASED_*` verdict only when λ diverges beyond the era
+C0643,docs/COMLab_LLD.md,890,f84a118297,,weak evidence. The optional VPWR gate (`_VPWR_LOW_V=12.0` / `_VPWR_HIGH_V=15.0`)
+C0644,docs/COMLab_LLD.md,891,5b668d6096,,rules out a drifting rail before attributing bias (DEP-10). Outputs populate
+C0645,docs/COMLab_LLD.md,892,725c5a6926,,`PerformanceAnalytics.lambda_perception_delta` / `o2_sensor_bias_verdict`.
+C0646,docs/COMLab_LLD.md,894,5a737dee75,,### 6.7 `ecu_hardware_checker.py` — ECU digital-lie detector — RETIRED (deleted in T-AUD-188: no production caller since T-AUD-167; kept as history)
+C0647,docs/COMLab_LLD.md,900,b0b95b031d,,confidence: float                # _ECU_HW_CONFIDENCE = 0.80
+C0648,docs/COMLab_LLD.md,908,7b127739d1,,"Flags the digital-lie signature — railed IAT (`-40 °C` floor), railed TPS"
+C0649,docs/COMLab_LLD.md,909,c95737e719,,"(`100 %`), railed trims (`±25 %`) with broken bank symmetry (`5 %`). All bounds"
+C0650,docs/COMLab_LLD.md,910,2821f62951,NON_DOMAIN,carry `wiki: 02_lab_input_contract.md §2a` citations. Consumed by the router's
+C0651,docs/COMLab_LLD.md,911,a006d0a32b,,Phase 5 when `enable_ecu_hw=True`.
+C0652,docs/COMLab_LLD.md,913,db6dd1f861,NON_DOMAIN,### 6.8 `observability/_tracer.py` — tracer shim (as-built)
+C0653,docs/COMLab_LLD.md,919,20eb0f8571,NON_DOMAIN,runtime cost when OTel is absent. See `COMLab_DLD.md` §6.
+C0654,docs/COMLab_LLD.md,923,810993672b,NON_DOMAIN,## 7. `comlab/analytics/power_loss_analytics.py`
+C0655,docs/COMLab_LLD.md,937,8dcfa5ea92,NON_DOMAIN,dilution per OBD_VOCABULARY §18 (citations in inline comments)
+C0656,docs/COMLab_LLD.md,939,685f114bc2,,ratios — only when vin_dna.emissions.downstream_o2_present
+C0657,docs/COMLab_LLD.md,944,2a9253f202,,lambda_perception_delta and o2_sensor_bias_verdict are populated
+C0658,docs/COMLab_LLD.md,947,675db17483,NON_DOMAIN,unchanged. See ``comlab/core/perception_contradiction.py`` (T-FX-6).
+C0659,docs/COMLab_LLD.md,958,5662916ef2,NON_DOMAIN,"### 7.1 `comlab/analytics/delta_engine.py` — two-operating-point Δ (as-built, NEW)"
+C0660,docs/COMLab_LLD.md,961,62225edc39,,cross-state Δ math lives here (`wiki: delta-relations/07`).
+C0661,docs/COMLab_LLD.md,965,0137df8241,,"""""""Typed Δ result: ΔTrim / Δgas / ΔO2 sub-results + degradation flag."""""""
+C0662,docs/COMLab_LLD.md,976,a803d9d5aa,,"""""""Phase-5 rank term: a Δ-matched fault family is promoted above the"
+C0663,docs/COMLab_LLD.md,985,f2e2b6b3ce,,`FaultAtlasRouter.route()` as a rank boost on the v2 scored rules via `enable_delta_v2=True` (T-COMV2-DELTA-2).
+C0664,docs/COMLab_LLD.md,989,546e65a73e,NON_DOMAIN,## 8. Config schemas
+C0665,docs/COMLab_LLD.md,991,a4b19567b2,NON_DOMAIN,### 8.1 `global_fault_registry.json` — RETIRED (deleted in T-AUD-171)
+C0666,docs/COMLab_LLD.md,993,a943b4beb8,,JSON Schema (Draft-07) for the registry file. Validated at boot.
+C0667,docs/COMLab_LLD.md,997,356eabbc81,,"""$schema"": ""http://json-schema.org/draft-07/schema#"","
+C0668,docs/COMLab_LLD.md,1016,995a167878,,"""fault_id"":            { ""type"": ""string"", ""pattern"": ""^ERR-[A-Z0-9-]+$"" },"
+C0669,docs/COMLab_LLD.md,1036,7001892781,,"""base_weight"":         { ""type"": ""number"", ""minimum"": 0.0, ""maximum"": 1.0 },"
+C0670,docs/COMLab_LLD.md,1037,2556f9d72b,,"""bonus_on_dtc_match"":  { ""type"": ""number"", ""minimum"": 0.0, ""maximum"": 0.5 }"
+C0671,docs/COMLab_LLD.md,1077,816fc30268,NON_DOMAIN,KG (§5.5 of HLD: strict separation). No `ui_diagnostic_string` either
+C0672,docs/COMLab_LLD.md,1080,0de96ce40d,,### 8.2 `kg/_kg_schema.json` and per-family files (Q2 ruling) — RETIRED (deleted in T-AUD-173)
+C0673,docs/COMLab_LLD.md,1106,b4b9e75405,NON_DOMAIN,**`_kg_schema.json` (the schema mirror of `KGFile` in §3.4):**
+C0674,docs/COMLab_LLD.md,1110,356eabbc81,,"""$schema"": ""http://json-schema.org/draft-07/schema#"","
+C0675,docs/COMLab_LLD.md,1147,7b8dfe4429,,"""component_group"":          { ""type"": ""string"", ""minLength"": 1 },"
+C0676,docs/COMLab_LLD.md,1150,b4226eb42e,,"""minItems"": 1, ""maxItems"": 8,"
+C0677,docs/COMLab_LLD.md,1151,ae2e126628,,"""items"": { ""type"": ""string"", ""minLength"": 1 }"
+C0678,docs/COMLab_LLD.md,1153,43e1eae9e8,,"""mechanical_failure_mode"":  { ""type"": ""string"", ""maxLength"": 280 },"
+C0679,docs/COMLab_LLD.md,1156,b4226eb42e,,"""minItems"": 1, ""maxItems"": 8,"
+C0680,docs/COMLab_LLD.md,1157,ae2e126628,,"""items"": { ""type"": ""string"", ""minLength"": 1 }"
+C0681,docs/COMLab_LLD.md,1161,30374f7f28,,"""maxItems"": 5,"
+C0682,docs/COMLab_LLD.md,1162,58a397a02c,,"""items"": { ""type"": ""string"", ""pattern"": ""^ERR-[A-Z0-9-]+$"" }"
+C0683,docs/COMLab_LLD.md,1174,02dd972d20,NON_DOMAIN,"**Cross-file rules** (enforced by the loader and §9.4 test, not by"
+C0684,docs/COMLab_LLD.md,1177,d637eeccb3,NON_DOMAIN,1. Every `fault_id` in the registry must have exactly one
+C0685,docs/COMLab_LLD.md,1179,050e2ab0f5,NON_DOMAIN,2. Every key in any KG file's `nodes` map must appear in the registry
+C0686,docs/COMLab_LLD.md,1182,66506d48f2,NON_DOMAIN,3. The `fault_family` field on a node must match the file's
+C0687,docs/COMLab_LLD.md,1184,aaf5e1f6a1,NON_DOMAIN,4. Every `differential_siblings` entry must resolve to a fault_id
+C0688,docs/COMLab_LLD.md,1186,7e4efc6dcc,NON_DOMAIN,5. No duplicate fault_id across files.
+C0689,docs/COMLab_LLD.md,1188,cd764eb9b7,NON_DOMAIN,### 8.3 `eras_sensitivity_masks.yaml` (existing)
+C0690,docs/COMLab_LLD.md,1195,1c9ab3c7f6,NON_DOMAIN,## 9. `tests/` — layout and required tests
+C0691,docs/COMLab_LLD.md,1197,dea5f58fc8,NON_DOMAIN,### 9.1 `tests/fixtures/`
+C0692,docs/COMLab_LLD.md,1202,93af51a317,,"│   ├── vehicle_dna_ford_mustang_2017.json    (HORIZON_MODERN, EURO_6, GDI, WB AFR)"
+C0693,docs/COMLab_LLD.md,1203,3a54c14795,,"│   ├── vehicle_dna_volkswagen_1998.json      (HORIZON_LEGACY, EURO_2, port-inj, NB)"
+C0694,docs/COMLab_LLD.md,1209,16a417c786,,│   ├── inbound_cold_engine_aborts.json       (ERR-ABORT-002)
+C0695,docs/COMLab_LLD.md,1210,01e69cb40d,,│   ├── inbound_invalid_gas_sample.json       (ERR-ABORT-001)
+C0696,docs/COMLab_LLD.md,1211,241dec11f4,,│   ├── inbound_vin_none_aborts.json          (ERR-ABORT-004)
+C0697,docs/COMLab_LLD.md,1212,0f6c16d536,,│   ├── inbound_bad_dtc_string.json           (ERR-CONTRACT-001)
+C0698,docs/COMLab_LLD.md,1213,71707f4ae9,,│   └── inbound_air_metering_drift.json       (ERR-CONTRACT-002)
+C0699,docs/COMLab_LLD.md,1215,411d828d68,,└── (paired inbound + expected verdict for the e2e regression set)
+C0700,docs/COMLab_LLD.md,1218,874ebe6b33,NON_DOMAIN,### 9.2 `tests/unit/`
+C0701,docs/COMLab_LLD.md,1229,352e64e0b5,,├── test_symptom_router.py            7+ routing tables verified
+C0702,docs/COMLab_LLD.md,1233,0614c397b0,,│                                     differential merging cap at 5
+C0703,docs/COMLab_LLD.md,1237,42e02c7200,,### 9.3 `tests/e2e/`
+C0704,docs/COMLab_LLD.md,1239,9d94114636,NON_DOMAIN,End-to-end pipeline tests using the fixtures in §9.1.
+C0705,docs/COMLab_LLD.md,1241,120f7670f8,,### 9.4 `tests/e2e/test_kg_registry_consistency.py` — RETIRED (deleted in T-AUD-172)
+C0706,docs/COMLab_LLD.md,1276,fa1adceb18,NON_DOMAIN,Build-validation in `COMLab_DLD.md` §7 runs this test as a CI gate.
+C0707,docs/COMLab_LLD.md,1278,a21924be2e,,### 9.5 `tests/e2e/test_pipeline_round_trip.py`
+C0708,docs/COMLab_LLD.md,1285,46baaaece5,,### 9.6 `tests/e2e/test_error_codes.py`
+C0709,docs/COMLab_LLD.md,1287,e7a554000b,NON_DOMAIN,Walks every error code in §10 and asserts the corresponding fixture
+C0710,docs/COMLab_LLD.md,1292,09015430ea,NON_DOMAIN,## 10. Error-code taxonomy
+C0711,docs/COMLab_LLD.md,1294,1bb629d393,NON_DOMAIN,Inherited verbatim from `DNALab_TO_COMLab_FLOW.md §6`; no new codes
+C0712,docs/COMLab_LLD.md,1299,6aaec1a855,,| `ERR-CONTRACT-001` | A.1 | Pydantic validation (regex/range/missing) | `validate_payload` |
+C0713,docs/COMLab_LLD.md,1300,43731272a0,,| `ERR-CONTRACT-002` | A.1 | Cross-field consistency (`air_metering_strategy` ↔ booleans) | `VinDNA._air_metering_consistency` |
+C0714,docs/COMLab_LLD.md,1301,4c7f1ec800,,| `ERR-CONTRACT-003` | A.1 | `downstream_trim_role != NONE` but `downstream_o2_present == False` | `EmissionsConfiguration._downstream_trim_role_implies_sensor` |
+C0715,docs/COMLab_LLD.md,1302,48e32b834c,,"| `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT""}` (GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `run_fatal_gates_and_routing` |"
+C0716,docs/COMLab_LLD.md,1303,e16e8c4ab6,,| `ERR-ABORT-002` | A.3 | `obd_live_data.engine_warmed != True` (OBDLab not suppressed) | `run_fatal_gates_and_routing` |
+C0717,docs/COMLab_LLD.md,1304,2b6dce77b9,,"| `ERR-ABORT-004` | A.3 | `vehicle_dna.vin_dna.confidence == ""NONE""` | `run_fatal_gates_and_routing` |"
+C0718,docs/COMLab_LLD.md,1305,1e087a9a68,,| `ERR-ABORT-005` | A.2 | `vehicle_dna.schema_version < MIN_SUPPORTED_SCHEMA_VERSION` | `check_schema_version` |
+C0719,docs/COMLab_LLD.md,1306,fdaf1c557c,,| `ERR-VIN-400` | A.1 | VIN format invalid (raised inside VinDNA pydantic gate) | `validate_payload` |
+C0720,docs/COMLab_LLD.md,1308,d65056aefc,NON_DOMAIN,User-facing copy is owned by PRD §6.2.
+C0721,docs/COMLab_LLD.md,1312,6d7bae40d9,NON_DOMAIN,## 11. Inner-loop expectations
+C0722,docs/COMLab_LLD.md,1316,c5ce2c2339,NON_DOMAIN,1. `ruff check comlab/ tests/` — clean.
+C0723,docs/COMLab_LLD.md,1317,43738c4744,NON_DOMAIN,2. `pyright comlab/ tests/` — clean (strict mode preferred; minimum
+C0724,docs/COMLab_LLD.md,1319,4e55d62198,NON_DOMAIN,3. `pytest -x -q tests/` — every test passes; first-failure stops the
+C0725,docs/COMLab_LLD.md,1320,b84f160505,NON_DOMAIN,run. The KG/registry consistency test (§9.4) must be in the
+C0726,docs/COMLab_LLD.md,1322,19bf8e44b1,NON_DOMAIN,4. Build-validation script (`COMLab_DLD.md §7`) — clean.
+C0727,docs/COMLab_LLD.md,1331,6bab5dda4b,NON_DOMAIN,## 12. References
+C0728,docs/COMLab_LLD.md,1336,55cdb72bb1,NON_DOMAIN,- `docs/adr/` — numbered decision records; the six v1.0 rulings now live here
+C0729,docs/COMLab_LLD.md,1337,5e108fea74,,(siblings cap at 5; KG per-family directory; `user_input_echo_audit` kept;
+C0730,docs/COMLab_LLD.md,1340,c2e1081756,NON_DOMAIN,(binding for §3 schemas).
+C0731,docs/COMLab_LLD.md,1343,61c6f2faec,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `07_pipeline_stages`;
+C0732,docs/COMLab_LLD.md,1344,c5f5acf36d,NON_DOMAIN,`08_scoring_to_fusion_rework`; `11_two_point_delta`).
+C0733,docs/COMLab_LLD.md,1345,a0ebefe822,,- `CROSS_LAB_DEPENDENCIES.md` — DEP-1…DEP-10 emitter→fusion registry.
 C0734,docs/COMLab_DLD.md,16,3ff14891da,NON_DOMAIN,- 'wired (pending T-WIRE-1): apps/wired/wired/composition.py LabPipelineAggregator
 C0735,docs/COMLab_DLD.md,21,06de475ce2,,- labs/comlab/tests/e2e/test_pipeline_round_trip.py
 C0736,docs/COMLab_DLD.md,22,5fbf5c3563,,- labs/comlab/tests/e2e/test_error_codes.py
@@ -1912,8 +1912,8 @@ C1951,docs/Vocabulary/SEMANTIC_CONTRACT.md,731,7765d4a2d3,,fund real data collec
 C1952,docs/COMLab_PRD.md,313,7b0e78bff7,,"rules from this session, `_build_v2_differential_siblings`) — each shows"
 C1953,docs/COMLab_HLD.md,790,cc5ca7a5b6,,architecturally significant ones lives in `docs/adr/`. Items 2 and 3 (the KG) were later retired (§0).
 C1954,docs/COMLab_LLD.md,98,84bc55586a,,(`registry.integration_shim`); `enable_delta_v2` applies the delta engine as a rank boost on the v2 scored rules.
-C1955,docs/COMLab_LLD.md,400,926d231017,,> - `DTCLabPayload.routing_tags` is the 17-value `DTCRoutingTag` set. **`SAI_HISTORY`
-C1956,docs/COMLab_LLD.md,736,fe6179189a,,and `route()` steps 1-2 are gone. `route()` now delegates to the v2 registry shim.
+C1955,docs/COMLab_LLD.md,399,926d231017,,> - `DTCLabPayload.routing_tags` is the 17-value `DTCRoutingTag` set. **`SAI_HISTORY`
+C1956,docs/COMLab_LLD.md,735,fe6179189a,,and `route()` steps 1-2 are gone. `route()` now delegates to the v2 registry shim.
 C1957,docs/COMLab_DLD.md,187,a72fddd86f,,"Phases 2b-2d and 3, and the `kg` argument in phase 4, describe the retired v1 files (top note)."
 C1958,docs/COMLab_DLD.md,413,bf1676a84a,,Steps 1-3 and 5 name the retired v1 registry and KG files (top note).
 C1959,docs/CROSS_LAB_DEPENDENCIES.md,37,23598a69d0,,"**COMLab side removed (T-AUD-186/187/188, 2026-12-07; no v2 reader):** the COMLab mirror of `ve_pct`/`ve_validity` (DEP-6), `o2_failure_mode` (DEP-7), `intake_air_temp_c`/`throttle_pos_pct` and `ECUHardwareChecker` (DEP-9; `fuel_system_status` stays, read by `integration_shim._open_loop`), `w_theo`/`sensor_error_delta` (DEP-11) and `ltft_cell_vector` (DEP-12). OBDLab still emits them; a new v2 rule that needs one re-adds the mirror."
@@ -1924,4 +1924,4 @@ C1963,docs/adr/ADR-0010_deterministic_five_phase_triage.md,5,41fb2e4202,,"verdic
 C1964,docs/adr/ADR-0012_retire_the_v1_triage_path.md,16,01157c25b6,,- ADR-0008 keeps its decision; ADR-0010 is superseded by this ADR (its v1 0.70 floor is gone; its catalyst-damage override stays live in `FaultAtlasRouter.route`; T-AUD-711). The `execute_triage_loop` host they name is gone.
 C1965,docs/adr/ADR-0012_retire_the_v1_triage_path.md,19,f714474dde,,"- The Phase-5 load_state context modifier (enable_ctxmod) had no production setter and is removed (T-AUD-696, F-C1-8)."
 C1966,docs/COMLab_HLD.md,254,320cc3d256,,`EXTERNAL_O2_SUSPECT` warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14).
-C1967,docs/COMLab_LLD.md,235,b4459a237e,,"GAS_SAMPLE_O2_SUSPECT         = ""GAS_SAMPLE_O2_SUSPECT""         # gas sample EXTERNAL_O2_SUSPECT; warn but continue"
+C1967,docs/COMLab_LLD.md,234,b4459a237e,,"GAS_SAMPLE_O2_SUSPECT         = ""GAS_SAMPLE_O2_SUSPECT""         # gas sample EXTERNAL_O2_SUSPECT; warn but continue"
