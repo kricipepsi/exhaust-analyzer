@@ -77,7 +77,7 @@ also fills `fault_enrichment`. There is no Stage C. Sections marked RETIRED and 
 |---|---|
 | §4 step 2: the schema-version gate runs second and reads `vehicle_dna.schema_version` | `check_schema_version(request.metadata.schema_version)` runs last, after `ERR-ABORT-001`, `-002` and `-004` (`run_fatal_gates_and_routing`) |
 | §4 step 3: Stage A runs the fatal validity gates | they run only when `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False`, so the public app raises no `ERR-ABORT-00x` (F-C1-13; any change is T-AUD-3) |
-| §4 step 3: `sample_validity == "VALID"` else `ERR-ABORT-001` | `validity not in ("VALID", "BORDERLINE")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states; any change is T-AUD-3) |
+| §4 step 3: `sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` gives `ERR-ABORT-001` | `validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |
 | §4 step 3: `vehicle_dna.vin_dna.confidence != "NONE"` else `ERR-ABORT-004` | `request.metadata.vin_confidence == VinConfidence.NONE` raises `ERR-ABORT-004` |
 | §4 step 5: `PARTIAL` VIN confidence or a scanner without freeze-frame gives `GAS_DOMINANT` | `_map_degradation` returns `GAS_DOMINANT` when the directive suppresses GASLab or OBD, or OBD live data is absent (T-COMA-21); VIN confidence and freeze-frame presence do not change it; every other session is `FULL_FUSION` |
 | §4 step 8: no second frame gives the `SINGLE_POINT` degradation mode | the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |
@@ -250,7 +250,8 @@ This pipeline is the HLD-level expansion of
 2. **Schema-version gate.** If `vehicle_dna.schema_version` is older than
    COMLab's `MIN_SUPPORTED_SCHEMA_VERSION` constant → `ERR-ABORT-005`.
 3. **Fatal validity gates (ordered).**
-   - `gas_lab_output.sample_validity == "VALID"` else `ERR-ABORT-001`.
+   - `gas_lab_output.sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` gives `ERR-ABORT-001`.
+     `EXTERNAL_O2_SUSPECT` warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14).
      If `symptom_router.route_symptom()` set `suppress_gaslab=True` (e.g.
      `engine_state == will_not_start`), this gate is skipped — absent
      GASLab data is expected, not fatal.

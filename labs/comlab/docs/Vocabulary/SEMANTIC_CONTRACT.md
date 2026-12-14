@@ -463,6 +463,7 @@ class RpmStateBucket(StrEnum):
     STABILIZED_IDLE         = "STABILIZED_IDLE"
     REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"
     STRESS_IDLE             = "STRESS_IDLE"
+    OFF_TEST_POINT          = "OFF_TEST_POINT"          # warm, RPM matches no test point
     COLD_OPEN_LOOP_INVALID  = "COLD_OPEN_LOOP_INVALID"
 
 class FaultFamily(StrEnum):
@@ -518,11 +519,11 @@ class VinConfidence(StrEnum):
     PARTIAL  = "PARTIAL"
     NONE     = "NONE"
 
-class ProcessingConfidenceRating(StrEnum):
-    HIGH_ASSURANCE      = "HIGH_ASSURANCE"   # v2: values LOCKED, but semantics redefined as calibrated
-    DEGRADED_ASSURANCE  = "DEGRADED_ASSURANCE"  # posterior / likelihood-ratio bands (not evidence-chain
-    LOW_CERTAINTY       = "LOW_CERTAINTY"    # completeness). See COMWIKI-09. Until the Gate-Data eval
-                                            # subset exists, the bands are expert-set priors, flagged as such.
+# ProcessingConfidenceRating: execution_meta.processing_confidence_rating (comlab/schemas/response.py)
+ConfidenceLit = Literal["HIGH_ASSURANCE", "DEGRADED_ASSURANCE", "LOW_CERTAINTY"]
+# v2: values LOCKED, but semantics redefined as calibrated posterior / likelihood-ratio bands
+# (not evidence-chain completeness). See COMWIKI-09. Until the Gate-Data eval subset exists,
+# the bands are expert-set priors, flagged as such.
 ```
 
 **Three larger enums live in separate files** because they grow per-case:

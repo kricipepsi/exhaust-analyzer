@@ -231,6 +231,9 @@ class LabRoutingDirectiveReason(StrEnum):
     NON_RUNNING_NO_LIVE_PIDS      = "NON_RUNNING_NO_LIVE_PIDS"      # engine_state in {will_not_start, cranking}
     NON_RUNNING_MONITORS_NOT_READY= "NON_RUNNING_MONITORS_NOT_READY"# engine_state == will_not_start
     COLD_START_HYPOTHESIS         = "COLD_START_HYPOTHESIS"         # occurs_during == cold_only
+    GAS_SAMPLE_INVALID            = "GAS_SAMPLE_INVALID"            # gas sample INVALID; scored at LOW_CERTAINTY
+    GAS_SAMPLE_O2_SUSPECT         = "GAS_SAMPLE_O2_SUSPECT"         # gas sample EXTERNAL_O2_SUSPECT; warn but continue
+    UNKNOWN_ENGINE_STATE          = "UNKNOWN_ENGINE_STATE"          # consumer: symptom_router.route_symptom
 ```
 
 **Decision on `FaultEnrichmentSeverity`:** added now because the open
@@ -1297,7 +1300,7 @@ introduced by this LLD round.
 | `ERR-CONTRACT-001` | A.1 | Pydantic validation (regex/range/missing) | `validate_payload` |
 | `ERR-CONTRACT-002` | A.1 | Cross-field consistency (`air_metering_strategy` ↔ booleans) | `VinDNA._air_metering_consistency` |
 | `ERR-CONTRACT-003` | A.1 | `downstream_trim_role != NONE` but `downstream_o2_present == False` | `EmissionsConfiguration._downstream_trim_role_implies_sensor` |
-| `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {"VALID", "BORDERLINE"}` (GASLab not suppressed) | `run_fatal_gates_and_routing` |
+| `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {"VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT"}` (GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-002` | A.3 | `obd_live_data.engine_warmed != True` (OBDLab not suppressed) | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-004` | A.3 | `vehicle_dna.vin_dna.confidence == "NONE"` | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-005` | A.2 | `vehicle_dna.schema_version < MIN_SUPPORTED_SCHEMA_VERSION` | `check_schema_version` |

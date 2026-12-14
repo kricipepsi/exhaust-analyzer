@@ -457,12 +457,11 @@ class EuroEmissionCategory(StrEnum):
     EURO_5 = "EURO_5"
     EURO_6 = "EURO_6"
     EURO_7 = "EURO_7"
-    UNKNOWN = "UNKNOWN"
 
 class AirMeteringStrategy(StrEnum):
-    MAF = "MAF"
-    MAP_SPEED_DENSITY = "MAP_SPEED_DENSITY"
-    HYBRID = "HYBRID"
+    DUAL_MAF_MAP_CROSSCHECK = "DUAL_MAF_MAP_CROSSCHECK"
+    MAP_ONLY_SPEED_DENSITY = "MAP_ONLY_SPEED_DENSITY"
+    MAF_ONLY = "MAF_ONLY"
 
 class ResolvedHorizon(StrEnum):
     HORIZON_LEGACY = "HORIZON_LEGACY"   # Euro 1–2

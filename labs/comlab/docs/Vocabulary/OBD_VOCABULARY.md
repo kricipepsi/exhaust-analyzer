@@ -122,10 +122,9 @@ OBDLab's Volumetric Efficiency calc dynamically routes to the matching formula. 
 class O2SensorType(StrEnum):
     NARROWBAND_0_TO_1V = "NARROWBAND_0_TO_1V"  # voltage swing, switching style
     WIDEBAND_LINEAR    = "WIDEBAND_LINEAR"     # linear lambda or current
-    WIDEBAND_NB_SIM    = "WIDEBAND_NB_SIM"     # aftermarket WB controller in NB simulation mode
 ```
 
-OBDLab normalizes all three to a common virtual node `normalized_obd_lambda`.
+OBDLab normalizes both to a common virtual node `normalized_obd_lambda`.
 WIDEBAND_NB_SIM reads pid_oxygen_sensor_volts and applies the same 3-zone
 mapping as narrowband but emits WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA mode so
 COMLab TrimAnalyticsGate can apply the correct weight coefficient. Per BP §3.2.
@@ -320,6 +319,7 @@ Per OrchestratorLabBP.md §"Fallback Error Execution Tree":
 class DegradationMode(StrEnum):
     FULL_FUSION       = "FULL_FUSION"        # all four labs reported cleanly
     GAS_DOMINANT      = "GAS_DOMINANT"       # OBD/DTC degraded — legacy car
+    SINGLE_POINT      = "SINGLE_POINT"       # no second operating-point frame — static single-point signature
     FATAL_INCOMPLETE  = "FATAL_INCOMPLETE"   # essential data missing — abort
 ```
 
