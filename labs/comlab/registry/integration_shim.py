@@ -293,10 +293,10 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "co": (("gas", "gas_co"),),  # wiki: GasLabPayload.gas_co (%)
     "co2": (("gas", "gas_co2"),),  # wiki: GasLabPayload.gas_co2 (%)
     "nox": (("gas", "gas_nox"),),  # wiki: GasLabPayload.gas_nox (ppm)
-    "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.high_idle_hc (ppm)
-    "high_idle_co": (("gas", "high_idle_co"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.high_idle_co (%)
-    "high_idle_lambda": (("gas", "high_idle_lambda"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.high_idle_lambda
-    "lambda_chem": (("gas", "lambda_chem"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.lambda_chem
+    "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_hc (ppm)
+    "high_idle_co": (("gas", "high_idle_co"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_co (%)
+    "high_idle_lambda": (("gas", "high_idle_lambda"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_lambda
+    "lambda_chem": (("gas", "lambda_chem"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.lambda_chem
     # --- OBD live (sanitized["obd_live_data"]) ---
     "obd_lambda": (("obd", "normalized_obd_lambda"),),  # wiki: OBDLiveDataPayload.normalized_obd_lambda
     # --- C2 columns ---

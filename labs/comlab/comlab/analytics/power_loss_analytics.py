@@ -220,7 +220,7 @@ class PowerLossAnalytics:
         )  # lld: §7
 
         # -- catalyst efficiency (gated on downstream O2 presence + catalyst present) --
-        # wiki: O2_MODEL_STRATEGY.md §9.1 — de-cat vehicles have no catalyst to measure
+        # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-745) — de-cat vehicles have no catalyst to measure
         if downstream_o2_present and has_catalyst:
             cat_idx = self.calculate_catalyst_health_index(
                 gas_co=gas.gas_co,

@@ -34,9 +34,9 @@ _RICH_DTC_CODES: frozenset[str] = frozenset({"P0172", "P0175"})
 # Perception-contradiction qualifier constants — extensible tuple of caveats
 # that qualify (but do not change) the bias_verdict. Downstream consumers
 # check membership: ``QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers``.
-# wiki: O2_MODEL_STRATEGY.md §4.3
+# wiki: COMLab_LLD.md §6.6
 QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM: str = "MASKED_BY_DOWNSTREAM_TRIM"
-# wiki: O2_MODEL_STRATEGY.md §9.1 — de-cat + secondary trim is incoherent:
+# no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-745) — de-cat + secondary trim is incoherent:
 # the secondary loop depends on catalyst oxygen buffering which a de-cat
 # vehicle cannot provide.
 QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT: str = "DECAT_SECONDARY_TRIM_INCOHERENT"
@@ -46,9 +46,9 @@ QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"
 
 _VPWR_LOW_V: float = 12.0  # wiki: 02_lab_input_contract.md §2a — low rail boundary
 _VPWR_HIGH_V: float = 15.0  # wiki: 02_lab_input_contract.md §2a — high rail boundary
-_LAMBDA_DELTA_PRECISION_DIGITS: int = 6  # wiki: COMLab_Lab_Input_Reference.md §Perception vs Truth axis
-_LAMBDA_TRUTH_FILTER_LOW: float = 0.90  # wiki: Sensor_Fault_Family.md §Lambda Truth filter
-_LAMBDA_TRUTH_FILTER_HIGH: float = 1.10  # wiki: Sensor_Fault_Family.md §Lambda Truth filter
+_LAMBDA_DELTA_PRECISION_DIGITS: int = 6  # no wiki source (cited COMLab_Lab_Input_Reference.md does not exist; T-AUD-745)
+_LAMBDA_TRUTH_FILTER_LOW: float = 0.90  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
+_LAMBDA_TRUTH_FILTER_HIGH: float = 1.10  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
 _COMPENSATED_RICH_STOICH_LOW: float = 0.95  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md
 _COMPENSATED_RICH_STOICH_HIGH: float = 1.05  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md
 _COMPENSATED_RICH_RAILED_TRIM_PCT: float = -15.0  # wiki: ERR-RM-003_Leaking_Fuel_Injector.md line 49
@@ -88,10 +88,10 @@ class PerceptionContradictionResult:
     """
 
     lambda_perception_delta: float
-    bias_verdict: ChemicalSignature | None  # wiki: Sensor_Fault_Family.md §Lambda Truth filter
+    bias_verdict: ChemicalSignature | None  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
     guard_suppressed: bool
     qualifiers: tuple[str, ...] = ()
-    # wiki: O2_MODEL_STRATEGY.md §4.3 — operational caveats that qualify but
+    # wiki: COMLab_LLD.md §6.6 — operational caveats that qualify but
     # do not change the bias_verdict. Downstream consumers check membership:
     # ``QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers``.
     # Tuple is extensible — future qualifiers (VOLTAGE_SAG_WARNING, etc.)
@@ -120,7 +120,7 @@ def select_perception_lambda(
 
     Source: T-FX-7; data_flow_report.md §4 OBDLab OUT; UI/4DLab_UI_FieldMap.md §5/§14 #1.
     """
-    # wiki: COMLab_Lab_Input_Reference.md §Perception vs Truth axis
+    # wiki: COMLab_HLD.md §4.1 step 7 — OBD λ, else GASLab measured λ (T-FX-7)
     return normalized_obd_lambda if normalized_obd_lambda is not None else lambda_measured
 
 
@@ -151,7 +151,7 @@ def detect(
         has_catalyst: Whether the vehicle has a catalytic converter. When
             ``False`` (de-cat) AND ``downstream_trim_role == SECONDARY_FUEL_TRIM``,
             the configuration is flagged as incoherent — the secondary loop
-            depends on catalyst oxygen buffering.  # wiki: O2_MODEL_STRATEGY.md §9.1
+            depends on catalyst oxygen buffering.  # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-745)
         control_module_voltage_v: OBD control-module supply voltage, or ``None``
             when the OBD channel or PID is unavailable.
         enable_vpwr_gate: Whether to suppress sensor-bias routing when the
@@ -163,7 +163,7 @@ def detect(
     """
     # WHY: configuration caveats are reported even when the OBD lambda
     # channel is absent; de-cat + secondary trim is physically incoherent.
-    # wiki: O2_MODEL_STRATEGY.md §9.1
+    # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-745)
     config_qualifiers: list[str] = []
     if not has_catalyst and downstream_trim_role == DownstreamTrimRole.SECONDARY_FUEL_TRIM:
         config_qualifiers.append(QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT)
@@ -181,8 +181,8 @@ def detect(
 
     # WHY: deeply abnormal gas chemistry invalidates the sensor-bias comparison;
     # route the chemistry fault family instead of fabricating an O2 bias verdict.
-    # wiki: Sensor_Fault_Family.md §Lambda Truth filter
-    # wiki: ERR-SF-002_O2_Sensor_Fixed_Voltage.md §Diagnostic Fingerprint
+    # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
+    # no wiki source (cited ERR-SF-002_O2_Sensor_Fixed_Voltage.md does not exist; T-AUD-745)
     if lambda_chem < _LAMBDA_TRUTH_FILTER_LOW or lambda_chem > _LAMBDA_TRUTH_FILTER_HIGH:
         return PerceptionContradictionResult(
             lambda_perception_delta=delta,
@@ -212,7 +212,8 @@ def detect(
         )
 
     # -- Divergence check against era tolerance --
-    # wiki: COMLab_Lab_Input_Reference.md §Perception vs Truth axis (0.05-0.08 band)
+    # wiki: 03_vehicle_dna_pruning.md §Polymorphic O₂ normalisation — divergence beyond era lambda_tolerance
+    # (0.05-0.08 band: gaslab/wiki/04_inter_gas_grammar_validity_gates.md §4.11)
     # lld: eras_sensitivity_masks.yaml lambda_tolerance per horizon
     if delta > era_lambda_tolerance:
         # OBD lambda leaner than truth -> the sensor reads artificially lean: biased LOW (F-D2-1, T-COMA-15;
@@ -236,7 +237,7 @@ def detect(
     # -- Within tolerance -> no bias --
     # WHY: secondary-fuel-trim ECUs can mask upstream O2 drift by actively
     # biasing fuel, so in-tolerance agreement is only weak healthy-sensor evidence.
-    # wiki: O2_MODEL_STRATEGY.md §4.3
+    # wiki: COMLab_LLD.md §6.6
     if downstream_trim_role == DownstreamTrimRole.SECONDARY_FUEL_TRIM:
         config_qualifiers.append(QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM)
     return PerceptionContradictionResult(
@@ -280,7 +281,7 @@ def detect_compensated_rich(
         confidence score.
     """
     # Gate 1 — stoich window (suppresses genuinely lean chemistry like case_013 λ=1.08)
-    # wiki: ERR-RM-003_Leaking_Fuel_Injector.md §Diagnostic Fingerprint
+    # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-745)
     if not (_COMPENSATED_RICH_STOICH_LOW <= lambda_chem <= _COMPENSATED_RICH_STOICH_HIGH):
         return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)
 

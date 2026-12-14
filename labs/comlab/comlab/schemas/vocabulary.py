@@ -193,9 +193,9 @@ class DownstreamTrimRole(StrEnum):
     Source: O2_MODEL_STRATEGY.md §3; Osensorguide.md §2.
     """
 
-    NONE = "NONE"  # wiki: O2_MODEL_STRATEGY.md §3 — no downstream sensor or role not assigned
-    CATALYST_MONITOR_ONLY = "CATALYST_MONITOR_ONLY"  # wiki: O2_MODEL_STRATEGY.md §3 — cat efficiency monitor only
-    SECONDARY_FUEL_TRIM = "SECONDARY_FUEL_TRIM"  # wiki: O2_MODEL_STRATEGY.md §3 — downstream drives secondary fuel-trim loop
+    NONE = "NONE"  # wiki: vinlab/docs/VIN_VOCABULARY.md §DownstreamTrimRole — no downstream sensor or role not assigned
+    CATALYST_MONITOR_ONLY = "CATALYST_MONITOR_ONLY"  # wiki: vinlab/docs/VIN_VOCABULARY.md §DownstreamTrimRole — cat efficiency monitor only
+    SECONDARY_FUEL_TRIM = "SECONDARY_FUEL_TRIM"  # wiki: vinlab/docs/VIN_VOCABULARY.md §DownstreamTrimRole — downstream drives secondary fuel-trim loop
 
 
 class EngineStateBucket(StrEnum):

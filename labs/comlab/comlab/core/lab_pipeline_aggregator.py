@@ -399,7 +399,7 @@ class LabPipelineAggregator:
         # -- Perception-contradiction detector (runs before Stage B) --
         # WHY: Stage B needs the sensor-bias evidence before router pruning;
         # OBD lambda is the ECU perception channel, with GAS λ only as no-OBD fallback.
-        # wiki: Sensor_Fault_Family.md §Lambda Truth filter
+        # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
         # lld: T-FX-6 — data_flow_report.md §4 OBDLab OUT
         # T-FX-7: OBD lambda wins when present; fall back to GASLab measured λ for no-OBD cars
         era_tolerance = self._lambda_tolerance_for_horizon(horizon)
