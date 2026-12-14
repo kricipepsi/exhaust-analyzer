@@ -97,7 +97,7 @@ class OBDLivePayload(BaseModel):
     o2_failure_mode: O2FailureMode
     # wiki: §5 / §6.7 — O2 sensor failure taxonomy; NO_FAULT when healthy
 
-    fuel_system_status: FuelSystemStatus
+    fuel_system_status: FuelSystemStatus | None = None
     # wiki: §5 — fuel system loop status (CL/OL/OL_DRIVE/OL_FAULT)
 
     freeze_frame_pids: dict = Field(default_factory=dict)

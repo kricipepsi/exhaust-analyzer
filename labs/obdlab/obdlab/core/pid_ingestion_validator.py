@@ -219,8 +219,8 @@ class PIDIngestionValidator:
             sanitized["fuel_system_status"] = sanitized_fuel_status
             sanitized["fuel_sys_status"] = sanitized_fuel_status
         else:
-            sanitized["fuel_system_status"] = FuelSystemStatus.CL
-            sanitized["fuel_sys_status"] = FuelSystemStatus.CL
+            sanitized["fuel_system_status"] = None
+            sanitized["fuel_sys_status"] = None
 
     # ------------------------------------------------------------------
     # §3.2 — unit normalisation
