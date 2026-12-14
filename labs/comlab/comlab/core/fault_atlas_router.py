@@ -282,6 +282,9 @@ class FaultAtlasRouter:
 
         Returns the possibly-mutated analytics block (lld: §6.4 step 7).
         """
+        if not request.has_catalyst:  # T-AUD-671 D10: wiki 02 has_catalyst gates the override; no cat, no damage
+            return analytics_result
+
         dtc = request.dtc_lab_output
         if dtc is None or not dtc.mil_flashing:
             return analytics_result
