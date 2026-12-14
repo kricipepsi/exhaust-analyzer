@@ -732,6 +732,7 @@ def _check_dtc_evidence(ev: DTCEvidence, obs: _Observation) -> bool:
       ``any_match``    — at least one of ``ev.dtc_codes`` is in ``obs.dtcs``
       ``all_match``    — every code in ``ev.dtc_codes`` is in ``obs.dtcs``
       ``none_present`` — none of ``ev.dtc_codes`` appears in ``obs.dtcs``
+      ``only_codes``   — every code in ``obs.dtcs`` is in ``ev.dtc_codes`` (an empty list means no confirmed DTC)
     """
     observed = set(obs.dtcs)
     expected = set(ev.dtc_codes)
@@ -741,6 +742,8 @@ def _check_dtc_evidence(ev: DTCEvidence, obs: _Observation) -> bool:
         return expected.issubset(observed)
     if ev.strategy == "none_present":
         return not (expected & observed)
+    if ev.strategy == "only_codes":
+        return observed.issubset(expected)
     return False  # pragma: no cover — Literal is closed
 
 
@@ -1023,7 +1026,7 @@ def _report_cap(rule: Rule, obs: _Observation) -> float:
 def _has_own_strong_evidence(rule: Rule, obs: _Observation) -> bool:
     """T-AUD-568: True when a DEFINITIVE chemistry/OBD row or a positive (any_match/all_match) DTC row is satisfied.
 
-    A satisfied ``none_present`` DTC row is an exclusion, not evidence, so it does not count.
+    A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion, not evidence, so it does not count.
     T-AUD-577: a pending (Mode $07) code counts here only, never as general DTC evidence.
     """
     if any(e.tier == EvidenceTier.DEFINITIVE and _check_chemistry_evidence(e, obs) for e in rule.chemistry_evidence):
@@ -1172,7 +1175,7 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     True for any other chemistry state (the permissive predicate applies) and for a rule whose rows are all GATING.
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
     all_match), two satisfied non-GATING rows, or a satisfied GATING chemistry row plus one satisfied non-GATING
-    row. A satisfied ``none_present`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
+    row. A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
     reading itself, so neither is support.
     """
     if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
@@ -1184,7 +1187,7 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     support = [r for r in rows if r[0] != EvidenceTier.GATING]
     if not support:
         return True
-    sat = [r for r in support if r[1] and r[2] != "none_present"]
+    sat = [r for r in support if r[1] and r[2] not in ("none_present", "only_codes")]
     if any(t == EvidenceTier.DEFINITIVE or st in ("any_match", "all_match") for t, _s, st in sat):
         return True
     chem_gate = any(
@@ -1200,7 +1203,7 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
 
     Firing predicate (per algorithm step 1, clarified):
       (a) every GATING evidence row is satisfied, AND
-      (b) at least one evidence row of any tier is satisfied (a none_present DTC row does not count, T-AUD-108).
+      (b) at least one evidence row of any tier is satisfied (a none_present or only_codes DTC row does not count, T-AUD-108).
 
     Score = base_weight
           + 0.10 per satisfied non-GATING DEFINITIVE
@@ -1239,7 +1242,7 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
         if satisfied:
             # An absent code is not evidence for the fault: a satisfied none_present row gates and scores, but
             # does not by itself make the rule fire (T-AUD-108; MW-006 fired on an empty payload).
-            any_satisfied = any_satisfied or dtc_ev.strategy != "none_present"
+            any_satisfied = any_satisfied or dtc_ev.strategy not in ("none_present", "only_codes")
             if dtc_ev.tier == EvidenceTier.DEFINITIVE:
                 score += _TIER_BONUS_DEFINITIVE
             elif dtc_ev.tier == EvidenceTier.SUGGESTIVE:
@@ -1270,7 +1273,7 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
       - A GATING DTC row fails        → ("missing_evidence", "dtc:<strategy>")
         (first unsatisfied GATING row wins, evaluated chemistry→OBD→DTC, the
          same order as ``_gating_passes``)
-      - GATING passes but no evidence row of any tier is satisfied (a none_present DTC row does not count)
+      - GATING passes but no evidence row of any tier is satisfied (a none_present or only_codes DTC row does not count)
                                       → ("missing_evidence", "no_evidence_satisfied")
 
     This recomputes the evidence checks rather than threading state out of
@@ -1292,7 +1295,8 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
         any(_check_chemistry_evidence(ev, obs) for ev in rule.chemistry_evidence)
         or any(_check_obd_evidence(ev, obs) for ev in rule.obd_evidence)
         or any(
-            ev.strategy != "none_present" and _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence
+            ev.strategy not in ("none_present", "only_codes") and _check_dtc_evidence(ev, obs)
+            for ev in rule.dtc_evidence
         )  # T-AUD-108
     )
     if not any_satisfied:

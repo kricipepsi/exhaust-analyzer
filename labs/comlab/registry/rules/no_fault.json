@@ -60,28 +60,8 @@
       ],
       "dtc_evidence": [
         {
-          "dtc_codes": [
-            "P0113",
-            "P0118",
-            "P0128",
-            "P0171",
-            "P0172",
-            "P0201",
-            "P0202",
-            "P0203",
-            "P0204",
-            "P0205",
-            "P0206",
-            "P0300",
-            "P0301",
-            "P0302",
-            "P0303",
-            "P0304",
-            "P0420",
-            "P0430",
-            "P0606"
-          ],
-          "strategy": "none_present",
+          "dtc_codes": [],
+          "strategy": "only_codes",
           "tier": "GATING",
           "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
@@ -171,6 +151,14 @@
             "P0171"
           ],
           "strategy": "any_match",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
+        },
+        {
+          "dtc_codes": [
+            "P0171"
+          ],
+          "strategy": "only_codes",
           "tier": "GATING",
           "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
