@@ -78,3 +78,7 @@ Settled by: `grep -nE "0\.0175|0\.0006|20[ ,_]?000|5[ ,_]?000|..." labs/gaslab/w
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | implement (single session, plan NONE) | 2026-12-14T00:11:36Z | 2026-12-14T00:15:35Z | 3 | ABSENT (no context meter in this session) |
+| finish (commits 2-3, post-commit verification) | 2026-12-14T00:15:35Z | 2026-12-14T00:16:14Z | 0 (under 1) | ABSENT |
+
+T-AUD-708 (`d597958b`) and T-AUD-751 (`165f1606`) also committed between this row's commits; Step 2 and the
+stat were run per own commit (RESULT `## Finish line`).
