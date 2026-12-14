@@ -16,92 +16,39 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-671` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit comlab core 671 |
-| `T-AUD-672` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry shim 672 |
-| `T-AUD-673` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit gaslab 673 |
-| `T-AUD-674` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit obdlab 674 |
-| `T-AUD-675` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit dtclab 675 |
-| `T-AUD-676` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit wired composition 676 |
-| `T-AUD-677` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit ui payload 677 |
-| `T-AUD-678` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit vin dna symptom 678 |
-| `T-AUD-774` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit comlab analytics 774 |
-| `T-AUD-775` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry rules a 775 |
-| `T-AUD-776` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry rules b 776 |
-| `T-AUD-777` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry tools 777 |
-| `T-AUD-778` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit comlab schemas 778 |
-| `T-AUD-779` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit lab contracts 779 |
-| `T-AUD-780` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit ui app 780 |
-| `T-AUD-718` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans a 718 |
-| `T-AUD-723` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | gaslab bdd orphans 723 |
-| `T-AUD-735` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab registry tests in gate 735 |
-| `T-AUD-755` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | ui v7 tests in gate 755 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
+| `T-AUD-782` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s1 782 |
+| `T-AUD-783` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s2 783 |
+| `T-AUD-784` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s3 784 |
+| `T-AUD-785` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s4 785 |
+| `T-AUD-786` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s5 786 |
+| `T-AUD-787` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s6 787 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-671` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-671.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-671_logic_audit_comlab_core_671(3).md`
-
-**`T-AUD-672` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-672.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-672_logic_audit_registry_shim_672(3).md`
-
-**`T-AUD-673` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-673.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-673_logic_audit_gaslab_673(3).md`
-
-**`T-AUD-674` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-674.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-674_logic_audit_obdlab_674(3).md`
-
-**`T-AUD-675` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-675.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-675_logic_audit_dtclab_675(3).md`
-
-**`T-AUD-676` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-676.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-676_logic_audit_wired_composition_676(3).md`
-
-**`T-AUD-677` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-677.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-677_logic_audit_ui_payload_677(3).md`
-
-**`T-AUD-678` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-678.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-678_logic_audit_vin_dna_symptom_678(3).md`
-
-**`T-AUD-774` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-774.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-774_logic_audit_comlab_analytics_774(3).md`
-
-**`T-AUD-775` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-775.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-775_logic_audit_registry_rules_a_775(3).md`
-
-**`T-AUD-776` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-776.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-776_logic_audit_registry_rules_b_776(3).md`
-
-**`T-AUD-777` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-777.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-777_logic_audit_registry_tools_777(3).md`
-
-**`T-AUD-778` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-778.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-778_logic_audit_comlab_schemas_778(3).md`
-
-**`T-AUD-779` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-779.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-779_logic_audit_lab_contracts_779(3).md`
-
-**`T-AUD-780` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-780.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
-  `repo\apps\wired\audit_tasks/T-AUD-780_logic_audit_ui_app_780(3).md`
-
-**`T-AUD-718` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 172, 178, 183, 188, 225, 231, 243 and 250 is either backed by a test that the BDD trace finds, or retired from the BDD because
-  `repo\apps\wired\audit_tasks/T-AUD-718_comlab_bdd_orphans_a_718(2).md`
-
-**`T-AUD-723` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 9 orphan scenarios of `labs/gaslab/docs/BDD_GASLab.md` is backed by a test that the BDD trace finds, and the scenario at `BDD_GASLab.md:30-34` agrees with the code.
-  `repo\apps\wired\audit_tasks/T-AUD-723_gaslab_bdd_orphans_723(2).md`
-
-**`T-AUD-735` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A plain `pytest` in `labs/comlab` collects `registry/tests` (about 690 tests) as well as `tests`, and running it leaves the tracked `labs/comlab/registry/docs/case_library.html` unchanged.
-  `repo\apps\wired\audit_tasks/T-AUD-735_comlab_registry_tests_in_gate_735(2).md`
-
-**`T-AUD-755` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The baseline gate collects `apps/ui/tests` (138 tests) and `apps/wired/v7/tests` (61 tests).
-  `repo\apps\wired\audit_tasks/T-AUD-755_ui_v7_tests_in_gate_755(2).md`
-
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
+**`T-AUD-782` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S1 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S1`) has exactly one disposition in `repo/audit/logic_20261213/triage/S1.md`.
+  `repo\apps\wired\audit_tasks/T-AUD-782_logic_triage_s1_782(2).md`
+
+**`T-AUD-783` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S2 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S2`) has exactly one disposition in `repo/audit/logic_20261213/triage/S2.md`.
+  `repo\apps\wired\audit_tasks/T-AUD-783_logic_triage_s2_783(2).md`
+
+**`T-AUD-784` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S3 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S3`) has exactly one disposition in `repo/audit/logic_20261213/triage/S3.md`.
+  `repo\apps\wired\audit_tasks/T-AUD-784_logic_triage_s3_784(2).md`
+
+**`T-AUD-785` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S4 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S4`) has exactly one disposition in `repo/audit/logic_20261213/triage/S4.md`.
+  `repo\apps\wired\audit_tasks/T-AUD-785_logic_triage_s4_785(2).md`
+
+**`T-AUD-786` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S5 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S5`) has exactly one disposition in `repo/audit/logic_20261213/triage/S5.md`.
+  `repo\apps\wired\audit_tasks/T-AUD-786_logic_triage_s5_786(2).md`
+
+**`T-AUD-787` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S6 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S6`) has exactly one disposition in `repo/audit/logic_20261213/triage/S6.md`.
+  `repo\apps\wired\audit_tasks/T-AUD-787_logic_triage_s6_787(2).md`
+
 ## Distribution
 
-- **3/5** — 15: T-AUD-671, T-AUD-672, T-AUD-673, T-AUD-674, T-AUD-675, T-AUD-676, T-AUD-677, T-AUD-678, T-AUD-774, T-AUD-775, T-AUD-776, T-AUD-777, T-AUD-778, T-AUD-779, T-AUD-780
-- **2/5** — 5: T-AUD-718, T-AUD-723, T-AUD-735, T-AUD-755, T-AUD-756
+- **2/5** — 7: T-AUD-756, T-AUD-782, T-AUD-783, T-AUD-784, T-AUD-785, T-AUD-786, T-AUD-787
