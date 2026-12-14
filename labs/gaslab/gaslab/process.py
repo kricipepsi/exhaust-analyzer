@@ -8,13 +8,17 @@ contract.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 from gaslab.brettschneider import lambda_chem
-from gaslab.contracts import EngineStateBucket, GasLabPayload, GasReading
+from gaslab.contracts import EngineStateBucket, GasLabPayload, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
 from gaslab.rule_engine import classify
+from gaslab.validity_gates import sample_validity
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -36,10 +40,20 @@ class GasLabContext:
 def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
     """Run the 5-gas diagnostic pipeline.  Source: ``GAS_WIKI §2.1``."""
     ontology = load_ontology()
+    reading_high = context.reading_high
+    if reading_high is not None:
+        high_validity = sample_validity(reading_high)
+        if high_validity == SampleValidity.INVALID:
+            logger.warning(
+                "Dropping high-idle reading with sample_validity=%s",
+                high_validity.value,
+            )
+            reading_high = None
+
     chem_state, validity = classify(
         reading, context.dna, context.engine_state, ontology,
         block_test_passed=context.block_test_passed,
-        reading_high=context.reading_high,
+        reading_high=reading_high,
         fuel_trim=context.fuel_trim,
     )
     lambda_val = lambda_chem(reading)
@@ -56,13 +70,13 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
     high_idle_nox = None
     high_idle_lambda = None
 
-    if context.reading_high is not None:
-        high_idle_hc = context.reading_high.hc
-        high_idle_co = context.reading_high.co
-        high_idle_co2 = context.reading_high.co2
-        high_idle_o2 = context.reading_high.o2
-        high_idle_nox = context.reading_high.nox
-        high_idle_lambda = lambda_chem(context.reading_high)
+    if reading_high is not None:
+        high_idle_hc = reading_high.hc
+        high_idle_co = reading_high.co
+        high_idle_co2 = reading_high.co2
+        high_idle_o2 = reading_high.o2
+        high_idle_nox = reading_high.nox
+        high_idle_lambda = lambda_chem(reading_high)
         high_idle_lambda = min(max(high_idle_lambda, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
 
     return GasLabPayload(
