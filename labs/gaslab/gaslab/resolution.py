@@ -504,8 +504,19 @@ def apply_differentiators(
 
         # Precondition: fuel control must be healthy (lambda at both speeds in [0.98, 1.02])
         if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
-            # Fuel control is bad, reject both catalyst states
-            survivors = [c for c in survivors if c not in ("CATALYST_NOT_LIGHTING_OFF", "CATALYST_OVERWHELMED")]
+            # Fuel control is bad: the weak-catalyst check does not apply (GASWIKI-07 §7.6 step 1).
+            # OVERWHELMED has variable lambda (GASWIKI-05); it stays only when the high-idle
+            # reading is also raw engine-out on its ontology bands (no delta, GASWIKI-07 §7.6 routing).
+            overwhelmed_sig = faults["CATALYST_OVERWHELMED"]["signature"]
+            high_is_overwhelmed = all(
+                _value_within_bounds(getattr(reading_high, gas), overwhelmed_sig[gas])
+                for gas in ("hc", "co", "co2", "nox")
+            )
+            survivors = [
+                c for c in survivors
+                if c != "CATALYST_NOT_LIGHTING_OFF"
+                and (c != "CATALYST_OVERWHELMED" or high_is_overwhelmed)
+            ]
         else:
             # Working catalyst at 2500 RPM: CO2 14.5-16.0%, O2 < 0.5%, CO < 0.2%, HC < 35 ppm
             high_is_working = (
