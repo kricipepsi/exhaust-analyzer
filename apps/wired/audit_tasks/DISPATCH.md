@@ -16,128 +16,84 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-689` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab gate contract 689 |
-| `T-AUD-690` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab ve engine inputs 690 |
-| `T-AUD-691` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab idle bucket load 691 |
-| `T-AUD-692` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab input units 692 |
-| `T-AUD-694` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | dtclab misfire tag regex 694 |
-| `T-AUD-696` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab remove ctxmod 696 |
-| `T-AUD-701` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | ui confidence label 701 |
-| `T-AUD-702` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | vinlab euro unknown 702 |
-| `T-AUD-706` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | obdlab citations 706 |
-| `T-AUD-715` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab family set 715 |
-| `T-AUD-716` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab router unknown state 716 |
+| `T-AUD-671` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit comlab core 671 |
+| `T-AUD-672` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry shim 672 |
+| `T-AUD-673` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit gaslab 673 |
+| `T-AUD-674` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit obdlab 674 |
+| `T-AUD-675` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit dtclab 675 |
+| `T-AUD-676` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit wired composition 676 |
+| `T-AUD-677` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit ui payload 677 |
+| `T-AUD-678` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit vin dna symptom 678 |
+| `T-AUD-774` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit comlab analytics 774 |
+| `T-AUD-775` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry rules a 775 |
+| `T-AUD-776` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry rules b 776 |
+| `T-AUD-777` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit registry tools 777 |
+| `T-AUD-778` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit comlab schemas 778 |
+| `T-AUD-779` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit lab contracts 779 |
+| `T-AUD-780` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 1 | NO | 40 min | logic audit ui app 780 |
 | `T-AUD-718` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans a 718 |
-| `T-AUD-721` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | gaslab docs scope 721 |
-| `T-AUD-722` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | gaslab kr2 isolation 722 |
 | `T-AUD-723` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | gaslab bdd orphans 723 |
-| `T-AUD-724` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab tests no wired 724 |
-| `T-AUD-727` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | launcher identity paths 727 |
-| `T-AUD-733` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | dtclab fuzz failclosed 733 |
 | `T-AUD-735` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab registry tests in gate 735 |
-| `T-AUD-737` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | dtclab csv cases run 737 |
-| `T-AUD-739` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab router tests 739 |
-| `T-AUD-740` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | gaslab mutation tests 740 |
-| `T-AUD-743` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | lab manifests 743 |
-| `T-AUD-744` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab proposed entry consumer 744 |
-| `T-AUD-745` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab missing wiki citations 745 |
-| `T-AUD-753` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | start here machine paths 753 |
 | `T-AUD-755` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | ui v7 tests in gate 755 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
-| `T-AUD-708` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | dtclab ranking familymap citations 708 |
-| `T-AUD-710` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | comlab ingestion cite a 710 |
-| `T-AUD-714` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | comlab docs validity enums 714 |
-| `T-AUD-725` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | repo dev docs env 725 |
-| `T-AUD-728` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | lab ledger status fixes 728 |
-| `T-AUD-749` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | comlab ingestion cite b 749 |
-| `T-AUD-750` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | gaslab literal citations 750 |
-| `T-AUD-751` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | vinlab literal citations 751 |
-| `T-AUD-752` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | comlab docs figures superseded 752 |
-| `T-AUD-759` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | dtclab freeze frame citations 759 |
-| `T-AUD-760` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | dtclab vocab payload citations 760 |
-| `T-AUD-761` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 30 min | dtclab extractor citations 761 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-689` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OBDLab's trim-analytics gate (`labs/obdlab/obdlab/core/analytics_preconditions.py`) reads the validated throttle field, agrees with the thermal gate on when the engine is warm, and uses DTCLab's O2 co
-  `repo\apps\wired\audit_tasks/T-AUD-689_obdlab_gate_contract_689(2).md`
+**`T-AUD-671` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-671.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-671_logic_audit_comlab_core_671(3).md`
 
-**`T-AUD-690` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OBDLab's VE engine (`labs/obdlab/obdlab/core/ve_engine.py`) takes an IAT of 0 °C as 0 °C, does not call a zero MAP or MAF on a running engine VALID, returns an out-of-bound VE as unknown instead of a
-  `repo\apps\wired\audit_tasks/T-AUD-690_obdlab_ve_engine_inputs_690(2).md`
+**`T-AUD-672` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-672.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-672_logic_audit_registry_shim_672(3).md`
 
-**`T-AUD-691` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OBDLab's state bucketing (`labs/obdlab/obdlab/core/state_bucketing.py`) no longer keeps an idle test point when the measured load is outside the rule's load band.
-  `repo\apps\wired\audit_tasks/T-AUD-691_obdlab_idle_bucket_load_691(2).md`
+**`T-AUD-673` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-673.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-673_logic_audit_gaslab_673(3).md`
 
-**`T-AUD-692` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OBDLab flags an out-of-range wideband λ instead of clamping it silently, and converts a vacuum-gauge inHg reading to absolute MAP.
-  `repo\apps\wired\audit_tasks/T-AUD-692_obdlab_input_units_692(2).md`
+**`T-AUD-674` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-674.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-674_logic_audit_obdlab_674(3).md`
 
-**`T-AUD-694` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — DTCLab tags CYLINDER_FLUID_MISFIRE only with coolant evidence, and its DTC regex rejects a code with a trailing newline.
-  `repo\apps\wired\audit_tasks/T-AUD-694_dtclab_misfire_tag_regex_694(2).md`
+**`T-AUD-675` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-675.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-675_logic_audit_dtclab_675(3).md`
 
-**`T-AUD-696` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab router's `enable_ctxmod` flag, which no production caller sets, is removed with the code it gates, and ADR-0012 records the removal.
-  `repo\apps\wired\audit_tasks/T-AUD-696_comlab_remove_ctxmod_696(2).md`
+**`T-AUD-676` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-676.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-676_logic_audit_wired_composition_676(3).md`
 
-**`T-AUD-701` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The UI result panel labels the verdict's confidence from the verdict's own score, and shows the pipeline's processing rating as a separate, named line, so the P2 case no longer reads 'Low Certainty'.
-  `repo\apps\wired\audit_tasks/T-AUD-701_ui_confidence_label_701(2).md`
+**`T-AUD-677` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-677.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-677_logic_audit_ui_payload_677(3).md`
 
-**`T-AUD-702` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — VINLab no longer reports EURO_1 for a car whose euro norm it did not decode: the field is unknown, and every consumer handles unknown.
-  `repo\apps\wired\audit_tasks/T-AUD-702_vinlab_euro_unknown_702(2).md`
+**`T-AUD-678` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-678.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-678_logic_audit_vin_dna_symptom_678(3).md`
 
-**`T-AUD-706` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OBDLab's wiki citations name the section that states each value, or mark a value as a design parameter with no wiki source.
-  `repo\apps\wired\audit_tasks/T-AUD-706_obdlab_citations_706(2).md`
+**`T-AUD-774` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-774.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-774_logic_audit_comlab_analytics_774(3).md`
 
-**`T-AUD-715` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab has one fault-family set: the enum, the response Literal and the LLD list hold the same 16 values.
-  `repo\apps\wired\audit_tasks/T-AUD-715_comlab_family_set_715(2).md`
+**`T-AUD-775` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-775.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-775_logic_audit_registry_rules_a_775(3).md`
 
-**`T-AUD-716` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab's symptom router gives a reason when `engine_state` is missing or not a known value, instead of routing nothing in silence.
-  `repo\apps\wired\audit_tasks/T-AUD-716_comlab_router_unknown_state_716(2).md`
+**`T-AUD-776` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-776.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-776_logic_audit_registry_rules_b_776(3).md`
+
+**`T-AUD-777` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-777.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-777_logic_audit_registry_tools_777(3).md`
+
+**`T-AUD-778` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-778.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-778_logic_audit_comlab_schemas_778(3).md`
+
+**`T-AUD-779` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-779.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-779_logic_audit_lab_contracts_779(3).md`
+
+**`T-AUD-780` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `repo/audit/logic_20261213/areas/T-AUD-780.md` records a full read of the in-scope modules against the charter `repo/audit/logic_20261213/CHARTER.md`: each module read, each charter lead ruled, and ea
+  `repo\apps\wired\audit_tasks/T-AUD-780_logic_audit_ui_app_780(3).md`
 
 **`T-AUD-718` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 172, 178, 183, 188, 225, 231, 243 and 250 is either backed by a test that the BDD trace finds, or retired from the BDD because
   `repo\apps\wired\audit_tasks/T-AUD-718_comlab_bdd_orphans_a_718(2).md`
 
-**`T-AUD-721` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab's vocabulary and wiki 10 state the DNA-confidence rule the Accepted ADRs and the code apply, and the scope years and mirror figures agree with the code.
-  `repo\apps\wired\audit_tasks/T-AUD-721_gaslab_docs_scope_721(2).md`
-
-**`T-AUD-722` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab's KR2 (`PRD_GASLab.md:59`: zero cross-lab Python imports) is enforced by a test, and the HLD traces KR2 to that test and records KR1 as not yet enforced.
-  `repo\apps\wired\audit_tasks/T-AUD-722_gaslab_kr2_isolation_722(2).md`
-
 **`T-AUD-723` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 9 orphan scenarios of `labs/gaslab/docs/BDD_GASLab.md` is backed by a test that the BDD trace finds, and the scenario at `BDD_GASLab.md:30-34` agrees with the code.
   `repo\apps\wired\audit_tasks/T-AUD-723_gaslab_bdd_orphans_723(2).md`
 
-**`T-AUD-724` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab test suite imports nothing from `apps/wired` (v7, wired, fl_tasks): the two tests that need the wired stack move to `apps/wired/tests/`.
-  `repo\apps\wired\audit_tasks/T-AUD-724_comlab_tests_no_wired_724(2).md`
-
-**`T-AUD-727` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The coder launchers `run-*.sh` and the coder identity files `.agent/coders/*/AGENTS.md` and `.agent/rules/lane-guard.md` contain no absolute machine path: the launchers find the workspace from their o
-  `repo\apps\wired\audit_tasks/T-AUD-727_launcher_identity_paths_727(2).md`
-
-**`T-AUD-733` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — DTCLab's Mode $06 fuzz test fails against a fail-open sanitizer: when the sanitizer raises nothing, the test checks that its output is schema-valid.
-  `repo\apps\wired\audit_tasks/T-AUD-733_dtclab_fuzz_failclosed_733(2).md`
-
 **`T-AUD-735` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A plain `pytest` in `labs/comlab` collects `registry/tests` (about 690 tests) as well as `tests`, and running it leaves the tracked `labs/comlab/registry/docs/case_library.html` unchanged.
   `repo\apps\wired\audit_tasks/T-AUD-735_comlab_registry_tests_in_gate_735(2).md`
-
-**`T-AUD-737` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — DTCLab's CSV case test runs DTCLab for every row: the 64 rows with no codes and no freeze frame assert DTCLab's empty result instead of returning early.
-  `repo\apps\wired\audit_tasks/T-AUD-737_dtclab_csv_cases_run_737(2).md`
-
-**`T-AUD-739` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Two COMLab router guards get tests that fail when the guard is removed: an unmapped routing tag is neutral, and the lift-site score cap holds at 1.0.
-  `repo\apps\wired\audit_tasks/T-AUD-739_comlab_router_tests_739(2).md`
-
-**`T-AUD-740` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Two GASLab mutants that survive the suite are killed by new tests: `and` -> `or` on `has_weak_delta` in `resolution.py`, and deleting the 14-16 % triangle arm in `rule_engine.py`.
-  `repo\apps\wired\audit_tasks/T-AUD-740_gaslab_mutation_tests_740(2).md`
-
-**`T-AUD-743` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each lab manifest states the Python it needs (3.11+, for its 3.11 stdlib imports), and the lab requirements files carry runtime dependencies only.
-  `repo\apps\wired\audit_tasks/T-AUD-743_lab_manifests_743(2).md`
-
-**`T-AUD-744` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab proposals registry no longer needs a bare-`pass` stub test as the consumer of a proposed entry, and the stub is gone.
-  `repo\apps\wired\audit_tasks/T-AUD-744_comlab_proposed_entry_consumer_744(2).md`
-
-**`T-AUD-745` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab's 29 citations to wiki files that do not exist are repointed to a file that states the value, or marked as having no wiki source.
-  `repo\apps\wired\audit_tasks/T-AUD-745_comlab_missing_wiki_citations_745(2).md`
-
-**`T-AUD-753` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The 14 pack bootstrap files that machine_paths.py lists contain no absolute machine path.
-  `repo\apps\wired\audit_tasks/T-AUD-753_start_here_machine_paths_753(2).md`
 
 **`T-AUD-755` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The baseline gate collects `apps/ui/tests` (138 tests) and `apps/wired/v7/tests` (61 tests).
   `repo\apps\wired\audit_tasks/T-AUD-755_ui_v7_tests_in_gate_755(2).md`
@@ -145,43 +101,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
-**`T-AUD-708` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The `# wiki:` citations in `labs/dtclab/dtclab/ranking.py` and `labs/dtclab/dtclab/family_map.py` name a DTCLab wiki section that states the cited value or name: the DNA confidence factors 1.0/0.7/0.5
-  `repo\apps\wired\audit_tasks/T-AUD-708_dtclab_ranking_familymap_citations_708(1).md`
-
-**`T-AUD-710` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Each of the 23 uncited threshold literals in `labs/comlab/comlab/schemas/ingestion.py` lines 151-253 (the Field bounds of the inbound lab payloads) carries a `# wiki:` citation of a section that state
-  `repo\apps\wired\audit_tasks/T-AUD-710_comlab_ingestion_cite_a_710(1).md`
-
-**`T-AUD-714` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The COMLab documents state what the code does for (a) which `sample_validity` values pass the fatal gate (`VALID`, `BORDERLINE`, `EXTERNAL_O2_SUSPECT`, per `lab_pipeline_aggregator.py:347`) and (b) th
-  `repo\apps\wired\audit_tasks/T-AUD-714_comlab_docs_validity_enums_714(1).md`
-
-**`T-AUD-725` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The repo developer docs give one environment recipe that runs on a clean clone on either host: `repo/CLAUDE.md` has no Linux-only environment section, the COMLab ledger no longer prescribes `.sandbox-
-  `repo\apps\wired\audit_tasks/T-AUD-725_repo_dev_docs_env_725(1).md`
-
-**`T-AUD-728` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The lab and planning ledgers state current statuses with canonical words: GASLab FU-1 and FU-4 are closed, DECISIONS.md Q-GRAPH-LANES names the T-GR-10/11 exception, T-GR-10 shows its expired hold, an
-  `repo\apps\wired\audit_tasks/T-AUD-728_lab_ledger_status_fixes_728(1).md`
-
-**`T-AUD-749` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The remaining 20 uncited threshold literals of COMLab carry a `# wiki:` citation of a section that states the value: `ingestion.py` lines 342-408 (18), `response.py:127` (`kinetic_power_loss_pct` le=1
-  `repo\apps\wired\audit_tasks/T-AUD-749_comlab_ingestion_cite_b_749(1).md`
-
-**`T-AUD-750` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The 16 uncited threshold literals of GASLab carry a `# wiki:` citation of a GASLab wiki section that states the value: `contracts.py` (11: OCV, HC_FACTOR and the input Field bounds), `process.py` (4:
-  `repo\apps\wired\audit_tasks/T-AUD-750_gaslab_literal_citations_750(1).md`
-
-**`T-AUD-751` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The 16 uncited threshold literals of VINLab carry a `# wiki:` citation of a VINLab wiki section that states the value: `decoder.py` (3: `_WEAK_SHARE_FLOOR` 0.50 and the two 0.70 majority-share checks)
-  `repo\apps\wired\audit_tasks/T-AUD-751_vinlab_literal_citations_751(1).md`
-
-**`T-AUD-752` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The COMLab documents give current figures (Python 3.14, the measured rule count, `labs/comlab/registry/`, 7 derived `ff_` flags) and no superseded statement written as current.
-  `repo\apps\wired\audit_tasks/T-AUD-752_comlab_docs_figures_superseded_752(1).md`
-
-**`T-AUD-759` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The 26 bare-§ `# wiki:` citations in `labs/dtclab/dtclab/schemas/freeze_frame.py` (25) and `labs/dtclab/dtclab/core/dtc_ingestion_gate.py` (1) name the DTCLab wiki file whose section states the cited
-  `repo\apps\wired\audit_tasks/T-AUD-759_dtclab_freeze_frame_citations_759(1).md`
-
-**`T-AUD-760` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The 27 bare-§ `# wiki:` citations in `labs/dtclab/dtclab/schemas/vocabulary.py` (18) and `labs/dtclab/dtclab/schemas/payload.py` (9) name the DTCLab wiki file that states the cited value, and the voca
-  `repo\apps\wired\audit_tasks/T-AUD-760_dtclab_vocab_payload_citations_760(1).md`
-
-**`T-AUD-761` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The 14 bare-§ `# wiki:` citations in `labs/dtclab/dtclab/core/freeze_frame_extractor.py` name the DTCLab wiki file whose section states the cited value or name.
-  `repo\apps\wired\audit_tasks/T-AUD-761_dtclab_extractor_citations_761(1).md`
-
 ## Distribution
 
-- **2/5** — 28: T-AUD-689, T-AUD-690, T-AUD-691, T-AUD-692, T-AUD-694, T-AUD-696, T-AUD-701, T-AUD-702, T-AUD-706, T-AUD-715, T-AUD-716, T-AUD-718, T-AUD-721, T-AUD-722, T-AUD-723, T-AUD-724, T-AUD-727, T-AUD-733, T-AUD-735, T-AUD-737, T-AUD-739, T-AUD-740, T-AUD-743, T-AUD-744, T-AUD-745, T-AUD-753, T-AUD-755, T-AUD-756
-- **1/5** — 12: T-AUD-708, T-AUD-710, T-AUD-714, T-AUD-725, T-AUD-728, T-AUD-749, T-AUD-750, T-AUD-751, T-AUD-752, T-AUD-759, T-AUD-760, T-AUD-761
+- **3/5** — 15: T-AUD-671, T-AUD-672, T-AUD-673, T-AUD-674, T-AUD-675, T-AUD-676, T-AUD-677, T-AUD-678, T-AUD-774, T-AUD-775, T-AUD-776, T-AUD-777, T-AUD-778, T-AUD-779, T-AUD-780
+- **2/5** — 5: T-AUD-718, T-AUD-723, T-AUD-735, T-AUD-755, T-AUD-756
