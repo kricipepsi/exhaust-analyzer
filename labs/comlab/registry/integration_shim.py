@@ -1088,22 +1088,25 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
                 return None
 
 
-    if c9_state == HealthConfirmationState.SYSTEM_HEALTH_CONFIRMED:
-        if rule.rule_id in ["NF-001", "NF-002"]:
-            c3_active = c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT
-            if c3_active or c6_decisive or c4_decisive:
-                return None
-            return _override_boost(rule, obs)
-
     c2_stft_idle = obs.obd_pids.get("stft_idle_pct")
     c2_ltft_idle = obs.obd_pids.get("ltft_idle_pct")
     c2_index = obs.obd_pids.get("catalyst_index_ratio")
     c2_trims_known = c2_stft_idle is not None and c2_ltft_idle is not None
     c2_index_known = c2_index is not None
+    c2_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+
+    if c9_state == HealthConfirmationState.SYSTEM_HEALTH_CONFIRMED:
+        if rule.rule_id in ["NF-001", "NF-002"]:
+            c3_active = c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT
+            # T-AUD-672 D3: decisive C5 and a failing C2 catalyst index are fault evidence too.
+            if c3_active or c6_decisive or c4_decisive or c5_decisive or c2_cat_fail:
+                return None
+            return _override_boost(rule, obs)
+
     # T-AUD-672 D2: an absent column stays absent (never 0.0); each family is judged only on the columns it needs.
     if c2_trims_known or c2_index_known:
         is_rich = c2_trims_known and c2_stft_idle + c2_ltft_idle <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
-        is_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+        is_cat_fail = c2_cat_fail
 
         if is_rich:
             c2_state = "TRUE_RICH"
