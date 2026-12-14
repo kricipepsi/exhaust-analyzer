@@ -28,4 +28,4 @@ T-AUD-825: injector returns a copy, modern mask agrees; D12 NOREPRO.
 skipped, plan-gated: no trigger fired (no contradiction grep hit, not a patched task).
 
 ### Correction history ###
-(none)
+- 01 (2026-12-15): hand-back B65; R3 re-pins two injector tests (MODERN mask, copy not identity); step 2 base = count at First action. `corrections/T-AUD-825_correction_1.md`.

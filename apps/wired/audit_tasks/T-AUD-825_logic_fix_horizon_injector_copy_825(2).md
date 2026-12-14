@@ -39,6 +39,7 @@
 ### Rulings that bind ###
 - **R1** Build the returned mask from `_load_masks()` the way `lab_pipeline_aggregator.py` reads it, and return a copy (`copy.deepcopy` or a new mapping), so mutating the result does not change the next call.
 - **R2 Tests.** NEW `labs/comlab/tests/unit/test_t_aud_671_d12_injector_copy.py`: (a) mutate one returned context, call again, the second is unchanged; (b) the modern mask's lambda tolerance equals the aggregator's (0.02). Mutant: return the shared object; (a) fails.
+- **R3 Re-pins (correction 01, hand-back B65).** R1 supersedes the T-FX-PURGE-1 empty MODERN mask in this method: the live aggregator reads `HORIZON_MODERN` from `_load_masks()`, and D12 asks the injector to agree with it. In `labs/comlab/tests/unit/test_horizon_context_injector.py` change only: (a) `test_modern_returns_default_empty_mask` -> rename `test_modern_returns_aggregator_mask`, assert the mask equals the aggregator's modern mask (non-empty; lambda tolerance 0.02); (b) `test_mask_is_cached` -> rename `test_mask_is_equal_not_shared`, assert `ctx1.threshold_mask == ctx2.threshold_mask` and `ctx1.threshold_mask is not ctx2.threshold_mask`. Lost alternative: remove the dead method (triage allowed it; more churn for the same safety).
 
 ### First action ###
 ```bash
@@ -73,6 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/comlab/comlab/core/horizon_context_injector.py` (MODIFY: from_vehicle_dna only)
 - `repo/labs/comlab/tests/unit/test_t_aud_671_d12_injector_copy.py` (CREATE)
+- `repo/labs/comlab/tests/unit/test_horizon_context_injector.py` (MODIFY: R3 two tests only)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-825.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-825.md` (CREATE)
 
@@ -94,5 +96,5 @@ git status --porcelain
 ```
 Expected:
 - Step 1: base `REPRO D12 aliased=True, modern_mask_empty=True, aggregator_modern_lambda_tol=0.02 ...`; after: `NOREPRO D12`.
-- Step 2: base `1150 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
+- Step 2: base: the count at First action (parallel rows add tests; 1152 at correction 01), `5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.
 - Step 3: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.
