@@ -407,7 +407,7 @@ _GATED_LIVE_TRIMS = frozenset({"shrtft1", "longft1", "shrtft2", "longft2"})
 
 _FF_TRIM_FIELDS = frozenset({"short_term_ft1", "long_term_ft1"})
 # Equals OBDLab ECT_WARM_THRESHOLD (OBDLab_KG_Wiki §9); comlab does not import obdlab.
-_FF_WARM_ECT_C = 70.0
+_FF_WARM_ECT_C = 75.0  # T-AUD-672 D8: was 70.0; OBDLab analytics_preconditions.py ECT_WARM_THRESHOLD = 75
 
 
 def _ff_cold(ff: dict[str, Any]) -> bool:

@@ -1198,10 +1198,13 @@ def test_valid_gate_keeps_live_trims() -> None:
 
 
 @pytest.mark.parametrize(
-    ("ect", "expected"), [(40.0, None), (69.9, None), (70.0, 3.0), (90.0, 3.0)]
+    ("ect", "expected"), [(40.0, None), (72.0, None), (74.9, None), (75.0, 3.0), (90.0, 3.0)]
 )
 def test_freeze_frame_trims_follow_ff_coolant(ect: float, expected: float | None) -> None:
-    """NEW: a freeze frame captured below 70 °C is not scored for trims (T-AUD-4h R2)."""
+    """NEW: a freeze frame captured below 75 °C is not scored for trims (T-AUD-4h R2; edge 70 -> 75 in T-AUD-799).
+
+    72 °C is the T-AUD-672 D8 probe case; 74.9/75.0 kill an edge moved back or made ``<=``.
+    """
     payload: dict[str, Any] = {
         "dtc_lab_output": {
             "freeze_frame": {
