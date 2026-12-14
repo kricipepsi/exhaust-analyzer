@@ -17,12 +17,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
-| `T-AUD-782` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s1 782 |
-| `T-AUD-783` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s2 783 |
-| `T-AUD-784` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s3 784 |
-| `T-AUD-785` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s4 785 |
-| `T-AUD-786` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s5 786 |
-| `T-AUD-787` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | logic triage s6 787 |
+| `T-AUD-791` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 25 min | cold obd no gas lambda fallback 791 |
+| `T-AUD-792` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 25 min | c9 dtc mil block health 792 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -31,24 +27,13 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
-**`T-AUD-782` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S1 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S1`) has exactly one disposition in `repo/audit/logic_20261213/triage/S1.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-782_logic_triage_s1_782(2).md`
+**`T-AUD-791` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — When the OBD channel is present but its lambda is `None` (for example thermally frozen on a cold engine), the perception check does not fall back to the gas-analyser lambda; the fallback stays for car
+  `repo\apps\wired\audit_tasks/T-AUD-791_cold_obd_no_gas_lambda_fallback_791(1).md`
 
-**`T-AUD-783` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S2 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S2`) has exactly one disposition in `repo/audit/logic_20261213/triage/S2.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-783_logic_triage_s2_783(2).md`
-
-**`T-AUD-784` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S3 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S3`) has exactly one disposition in `repo/audit/logic_20261213/triage/S3.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-784_logic_triage_s3_784(2).md`
-
-**`T-AUD-785` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S4 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S4`) has exactly one disposition in `repo/audit/logic_20261213/triage/S4.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-785_logic_triage_s4_785(2).md`
-
-**`T-AUD-786` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S5 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S5`) has exactly one disposition in `repo/audit/logic_20261213/triage/S5.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-786_logic_triage_s5_786(2).md`
-
-**`T-AUD-787` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every defect key of slice S6 in `repo/audit/LOGIC_BASELINE_20261213.md` (the rows whose `slice` column is `S6`) has exactly one disposition in `repo/audit/logic_20261213/triage/S6.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-787_logic_triage_s6_787(2).md`
+**`T-AUD-792` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — A car with a confirmed, pending or permanent DTC, or with the MIL on, never gets the C9 state `SYSTEM_HEALTH_CONFIRMED`, so `NF-001` no longer wins on `era3_014`-like input.
+  `repo\apps\wired\audit_tasks/T-AUD-792_c9_dtc_mil_block_health_792(1).md`
 
 ## Distribution
 
-- **2/5** — 7: T-AUD-756, T-AUD-782, T-AUD-783, T-AUD-784, T-AUD-785, T-AUD-786, T-AUD-787
+- **2/5** — 1: T-AUD-756
+- **1/5** — 2: T-AUD-791, T-AUD-792
