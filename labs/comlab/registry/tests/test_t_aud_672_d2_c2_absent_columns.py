@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from registry.integration_shim import RegistryV2Router, _Observation, _score_rule
+from registry.integration_shim import RegistryV2Router, _Observation, _override_boost, _score_rule
 
 
 @pytest.fixture(scope="module")
@@ -33,14 +33,16 @@ def test_stft_only_does_not_suppress_cf001(rules) -> None:
 def test_index_without_trims_is_read(rules) -> None:
     """NEW: the catalyst index works without stft_idle_pct. Kills: the block gated on stft_idle_pct only."""
     cf = rules["CF-001"]
-    assert _score_rule(cf, _obs({"catalyst_index_ratio": 0.9})) is not None  # > 0.75 fails: boosted
+    failing = _obs({"catalyst_index_ratio": 0.9})
+    assert _score_rule(cf, failing) == _override_boost(cf, failing)  # > 0.75 fails: boosted
     assert _score_rule(cf, _obs({"catalyst_index_ratio": 0.5}, ["P0420"])) is None  # <= 0.75 passes: suppressed
 
 
 def test_index_only_leaves_rich_rules_alone(rules) -> None:
     """NEW: with no idle trims, RM-001 is not judged by C2."""
     rm = rules["RM-001"]
-    assert _score_rule(rm, _obs({"catalyst_index_ratio": 0.5})) == _score_rule(rm, _obs({}))
+    for index in (0.5, 0.9):  # passing and failing catalyst
+        assert _score_rule(rm, _obs({"catalyst_index_ratio": index})) == _score_rule(rm, _obs({}))
 
 
 def test_rich_trims_still_win_over_catalyst(rules) -> None:
