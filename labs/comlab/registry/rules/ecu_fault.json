@@ -220,7 +220,7 @@
             "P0606"
           ],
           "strategy": "any_match",
-          "tier": "DEFINITIVE",
+          "tier": "GATING",
           "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
       ],
