@@ -37,7 +37,7 @@ FAIL on own values); EXT-239 (own values INVALID, sum 20.25); CASE-042/044 (no g
 | # | status | evidence |
 |---|---|---|
 | 1 | MET | Steps 1-4 print the after-states above. |
-| 2 | MET | `git -C repo log --stat 7f028482..HEAD` shows only the four Files-to-touch paths (log below). |
+| 2 | MET | `git show --stat b4bc1e61 8a7c18cb`: S12.md, S12.csv; T-AUD-949.md, RESULT_T-AUD-949.md only. The other commits in the range are the parallel row T-AUD-950 and its acceptance (log below). |
 
 ## Decisions the task did not specify
 - CASE-050 fields the document does not name (`degraded`, family `no_fault`, `lab_decidability`, `fuel_type=petrol`)
@@ -74,3 +74,25 @@ Nothing outside the four files changed.
 - The FIX row mirrors the CASE-046/047 convention; if Cowork later changes that convention, CASE-050 moves with it.
 
 ## Branch and log
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 7f028482..HEAD
+8a7c18cb docs(T-AUD-949): progress note and RESULT for S12 viability
+759eaf0d T-AUD-950 accepted: S13 0/0/27
+b4bc1e61 audit(T-AUD-949): S12 viability verdicts (0 VIABLE, 1 FIX, 26 DROP) and v7 row
+60cfe774 audit(T-AUD-950): S13 progress note and RESULT
+6ac4afed audit(T-AUD-950): S13 viability verdicts (0 VIABLE, 0 FIX, 27 DROP) and header-only CSV
+```
+
+This row's commits: `b4bc1e61` and `8a7c18cb`, plus the commit that adds this section. `759eaf0d`, `60cfe774` and
+`6ac4afed` belong to the parallel row T-AUD-950 (S13) on the same branch.
+
+## Time
+| phase | start | end | minutes | context at end |
+|---|---|---|---|---|
+| First action, reading, case audit | 2026-12-15T14:34:40Z | 2026-12-15T14:38:13Z | 3.6 | ABSENT |
+| Verdict file, CSV, verification, commit 1 | 2026-12-15T14:38:13Z | 2026-12-15T14:40:32Z | 2.3 | ABSENT |
+| Note and RESULT, commit 2 | 2026-12-15T14:40:32Z | 2026-12-15T14:41:17Z | 0.8 | ABSENT |
+| Total | 2026-12-15T14:34:40Z | 2026-12-15T14:41:17Z | 6.6 | ABSENT (no context meter) |
