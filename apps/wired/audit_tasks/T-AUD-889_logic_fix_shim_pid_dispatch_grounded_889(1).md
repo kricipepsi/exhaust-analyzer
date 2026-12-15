@@ -38,7 +38,7 @@ The v2 shim `_PID_DISPATCH` holds only PIDs a rule or signal pack reads. Done is
 
 ### Rulings that bind ###
 - **R1 Fix.** In `labs/comlab/registry/integration_shim.py` `_PID_DISPATCH` (near `:291-312`), drop the five entries `high_idle_co`, `high_idle_lambda`, `mode06_catalyst_margin_pct`, `pre_post_cat_hc_delta_ppm` and `pre_post_cat_co_delta_pct`. First grep the rule corpus and the shim for each key (`grep -rn '<key>' labs/comlab/registry/rules labs/comlab/registry/integration_shim.py`): a key that a rule or a shim reader now reads stays, and the note names the reader. Do not change `_audit_pid_coverage`. Read the triage row (T-AUD-672 D13, `audit/logic_20261213/triage/S5.md`) and its probes first; the fix is the smallest change that turns each probe's REPRO into NOREPRO. No new domain number.
-- **R2 Tests.** NEW `labs/comlab/registry/tests/test_t_aud_672_d13.py`: Every `_PID_DISPATCH` key is read by a rule in `labs/comlab/registry/rules/*.json` or is named in a short explicit allow-list of shim readers inside the test (each entry with a `file:line` comment). Mutant: revert R1; the decisive case fails.
+- **R2 Tests.** (Correction 1, after hand-back 1.) NEW `labs/comlab/registry/tests/test_t_aud_672_d13.py`: (a) decisive: none of the five R1 keys is in `_PID_DISPATCH`; (b) invariant: the set of `_PID_DISPATCH` keys that no rule in `labs/comlab/registry/rules/*.json` reads and no shim reader `obs.obd_pids.get("<key>")` in `integration_shim.py` reads equals exactly `{"maf", "downstream_o2_v"}`, a named known-orphan set with the comment `# T-AUD-984 decides these two keys`. Compute the reader set from the files in the test (grep-like scan), not from a hand list. Mutant: revert R1; (a) fails and (b) fails. Do not drop `maf` or `downstream_o2_v` (T-AUD-984). The 5-minute command limit binds: run Verification step 2 with `timeout -k 10 290`.
 - **R3 Pins.** An existing test that asserts the T-AUD-672 D13 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding. Any other failing test is a hand-back stop (b) naming it.
 
 ### First action ###
@@ -90,7 +90,7 @@ cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe
 # 1.
 timeout -k 5 120 $PY -X utf8 -I -B audit/logic_20261213/probes/T-AUD-672/D13.py 2>&1 | tail -1
 # 2.
-(cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 600 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
+(cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
 # 3.
 git checkout -- labs/comlab/registry/docs/case_library.html
 # 4.

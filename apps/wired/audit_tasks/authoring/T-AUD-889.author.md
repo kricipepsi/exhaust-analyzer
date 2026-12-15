@@ -27,4 +27,5 @@ T-AUD-889: The v2 shim `_PID_DISPATCH` holds only PIDs a rule or signal pack rea
 skipped, plan-gated: no trigger fired.
 
 ### Correction history ###
+- 2026-12-16 correction 1 (hand-back 1, HARD UNSATISFIABLE): after R1, `maf` (orphaned by T-AUD-801) and `downstream_o2_v` (UI input, T-AUD-672 D4) still have no reader, so the R2 invariant could not pass. Ruling: R2 pins the unread set to exactly these two keys; their fate goes to new row T-AUD-984. Lost alternative: drop both here (outside R1, breaks T-AUD-801 pins, removes a UI-collected input without a decision). Soft finding 2: Verification timeout 600 -> 290 (5-minute header limit).
 (none)
