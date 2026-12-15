@@ -59,12 +59,71 @@ def _has_resolution(entry: dict) -> bool:
     return any(_is_filtering_edge(e) for e in entry.get("differentiator_edges") or [])
 
 
+def _dna_constraints(entry: dict) -> list[tuple[str, bool, Any]]:
+    """Return the entry's DNA constraints as ``(field, must_equal, value)``: its ``dna_gate`` and ``dna`` edges."""
+    out: list[tuple[str, bool, Any]] = []
+    gate = entry.get("dna_gate")
+    if gate:
+        out.append((gate.get("field"), True, gate.get("value")))
+    for edge in entry.get("differentiator_edges") or []:
+        if edge.get("type") != "dna":
+            continue
+        if "not_equals" in edge:
+            out.append((edge.get("field"), False, edge["not_equals"]))
+        elif "equals" in edge:
+            out.append((edge.get("field"), True, edge["equals"]))
+    return out
+
+
+def _dna_exclusive(entry_a: dict, entry_b: dict) -> bool:
+    """True when no vehicle passes both entries' DNA constraints (equals v1 vs equals v2, or equals v vs not v)."""
+    for field_a, eq_a, val_a in _dna_constraints(entry_a):
+        for field_b, eq_b, val_b in _dna_constraints(entry_b):
+            if field_a != field_b:
+                continue
+            if eq_a and eq_b and val_a != val_b:
+                return True
+            if eq_a != eq_b and val_a == val_b:
+                return True
+    return False
+
+
+def _state_set(entry: dict) -> set[str] | None:
+    """Return the states named by the entry's ``rpm_differential`` ``appears_in_states`` edges, or None."""
+    states = [
+        set(edge["appears_in_states"])
+        for edge in entry.get("differentiator_edges") or []
+        if edge.get("type") == "rpm_differential" and edge.get("appears_in_states")
+    ]
+    return set().union(*states) if states else None
+
+
+def _routes(entry: dict) -> bool:
+    """True when the entry carries a ``route_when_matched`` edge: the route decides the pair."""
+    return any(
+        edge.get("type") == "rpm_differential" and edge.get("route_when_matched")
+        for edge in entry.get("differentiator_edges") or []
+    )
+
+
+def _separated(entry_a: dict, entry_b: dict) -> bool:
+    """True when a gate or edge keeps both faults from surviving together (T-AUD-835, T-AUD-673 D15).
+
+    A one-sided or shared gate does not separate: on a vehicle that passes it both faults survive
+    ``resolution.apply_differentiators``.
+    """
+    if _dna_exclusive(entry_a, entry_b) or _routes(entry_a) or _routes(entry_b):
+        return True
+    states_a, states_b = _state_set(entry_a), _state_set(entry_b)
+    return states_a is not None and states_b is not None and not states_a & states_b
+
+
 def find_uncovered_overlaps(ontology: dict) -> list[tuple[str, str]]:
     """Return fault pairs whose signatures overlap with no resolution path.
 
     A pair is "uncovered" when their per-gas bounds overlap in all six
-    dimensions AND neither entry has a ``differentiator_edges`` list nor a
-    ``dna_gate`` field.  SAMPLE_INVALID is excluded from the comparison
+    dimensions AND no gate or edge separates them (``_separated``; T-AUD-835:
+    a one-sided or shared gate no longer hides the pair).  SAMPLE_INVALID is excluded from the comparison
     because its catch-all signature would flag every other fault as overlapping.
 
     Source: ``GasLabIteration §5`` collision audit.
@@ -82,7 +141,6 @@ def find_uncovered_overlaps(ontology: dict) -> list[tuple[str, str]]:
         sig_a = entry_a.get("signature")
         if sig_a is None:
             continue
-        res_a = _has_resolution(entry_a)
 
         for j in range(i + 1, len(names)):
             name_b = names[j]
@@ -94,9 +152,8 @@ def find_uncovered_overlaps(ontology: dict) -> list[tuple[str, str]]:
             sig_b = entry_b.get("signature")
             if sig_b is None:
                 continue
-            res_b = _has_resolution(entry_b)
 
-            if res_a or res_b:
+            if _separated(entry_a, entry_b):
                 continue
 
             if _signatures_overlap(sig_a, sig_b):
