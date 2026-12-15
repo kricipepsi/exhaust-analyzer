@@ -616,7 +616,7 @@ K0622,apps/ui/ui_payload.py,1172,811c8d78ca,NON_DOMAIN,"num_banks = int(widgets.
 K0623,apps/ui/ui_payload.py,1175,409ca2e787,NON_DOMAIN,if num_banks == 2:
 K0624,apps/ui/ui_payload.py,1203,b7b9464e34,NON_DOMAIN,"obd[""pid_wideband_equivalence_ratio""] = round(float(val_o2) / WIDEBAND_AFR_STOICH, 4)"
 K0625,apps/ui/ui_payload.py,1361,28b5d09de3,NON_DOMAIN,"if ff_key in (""short_term_ft2"", ""long_term_ft2"") and num_banks != 2:"
-K0626,apps/ui/ui_payload.py,1385,ed745c7aac,NON_DOMAIN,"def distinct_family_siblings(verdict: Any, limit: int = 2) -> list[Any]:"
+K0626,apps/ui/ui_payload.py,1386,ed745c7aac,NON_DOMAIN,"def distinct_family_siblings(verdict: Any, limit: int = 2) -> list[Any]:"
 K0627,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,2,1008d42274,NON_DOMAIN,"""_source_wiki"": ""DTC_VOCABULARY.md §13.2"","
 K0628,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,3,f9c274a609,,"""_description"": ""Universal Mode $06 MID inventory — CAN-equipped vehicles, 2008+. Manufacturer-specific MIDs are layered on top by the caller."","
 K0629,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,4,c1b1f0a8f7,,"""01"": {""name"": ""O2 Sensor Response B1S1"", ""source_wiki"": ""DTC_VOCABULARY.md §13.2""},"
