@@ -1590,7 +1590,7 @@ def _translate_to_output(
         },
         "diagnostic_verdict": verdict,
         "performance_analytics": {
-            "kinetic_power_loss_pct": 0.0,
+            "kinetic_power_loss_pct": None,
             "catalyst_efficiency_index_pct": None,
             "lambda_perception_delta": 0.0,
             "o2_sensor_bias_verdict": None,
