@@ -48,19 +48,20 @@ The three cam-timing signatures in the GASLab ontology carry the mass-balance-co
   | CAM_TIMING_RETARDED_MAP | lambda | 0.75-0.88 | 0.82-0.91 |
   | CAM_TIMING_RETARDED_MAF | hc | 300-900 | 300-1500 |
   | CAM_TIMING_RETARDED_MAF | co2 | 9.0-11.5 | 11.5-14.0 |
-  | CAM_TIMING_RETARDED_MAF | o2 | 2.0-4.5 | 2.0-6.0 |
+  | CAM_TIMING_RETARDED_MAF | o2 | 2.0-4.5 | 2.0-5.0 |
   | CAM_TIMING_RETARDED_MAF | lambda | 1.08-1.18 | 1.05-1.18 |
   | CAM_TIMING_ADVANCED | co2 | 10.0-12.5 | 13.0-15.0 |
-  | CAM_TIMING_ADVANCED | o2 | 1.20-2.50 | 0.60-2.50 |
+  | CAM_TIMING_ADVANCED | o2 | 1.20-2.50 | 1.00-2.50 |
 
   Check each new box yourself before the edit: CO2 at the box's lambda by dry mass balance for petrol (stoich dry
   CO2 about 15.3 %; lambda 0.82-0.91 gives about 10.6-12.9 %, lambda 1.05-1.18 about 12.9-14.6 %, lambda 1.03-1.08
   about 14.1-14.9 %). Record the check in the note. No other new domain number.
 - **R2 Tests.** NEW `labs/gaslab/tests/unit/test_t_aud_970_cam_bands.py`: load the ontology and, per fault, one
-  ruling-table idle sample ranks the fault in its signature window: MAP (HC 600, CO 5.0, CO2 11.6, O2 0.3, NOx 5,
-  lambda 0.86); MAF (HC 1500, CO 0.3, CO2 12.0, O2 5.5, NOx 5, lambda 1.15); ADVANCED (HC 400, CO 0.4, CO2 14.2,
-  O2 1.0, NOx 20, lambda 1.05). Use the helper the suite already uses to test a reading against one signature
-  (find it in `tests/unit/test_resolution.py` or `gaslab/ranking.py`; name it in the note). Each case fails on
+  ruling-table idle sample ranks the fault in its signature window: MAP (HC 600, CO 5.0, CO2 11.6, O2 0.3, NOx 5;
+  lambda_chem 0.8551); MAF (HC 1000, CO 0.3, CO2 13.0, O2 3.5, NOx 5; lambda_chem 1.1243); ADVANCED (HC 400, CO 0.4,
+  CO2 14.0, O2 1.5, NOx 20; lambda_chem 1.0437). The matcher reads lambda as `lambda_chem(reading)`, so give no stated
+  lambda. Use `gaslab.rule_engine._matching_fault_candidates` (STABILIZED_IDLE), as `tests/unit/test_rule_engine.py:14`
+  does. Each case fails on
   `BASE` because of the old CO2 (and O2/HC for MAF) bound. Mutant: revert R1; the three cases fail.
 - **R3 Pins.** An existing test whose sample sits inside an old bound and outside the new one (for example
   `tests/unit/test_rule_engine.py::test_cam_timing_advanced_nox_rises` (idle CO2 12.0, O2 2.0) and
@@ -121,7 +122,7 @@ cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe
 # 1.
 (cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 300 $PY -m pytest -p no:cacheprovider -q tests/unit/test_t_aud_970_cam_bands.py 2>&1 | tail -1)
 # 2.
-(cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 600 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
+(cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 300 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
 # 3.
 grep -n -A9 "^  CAM_TIMING_RETARDED_MAP:\|^  CAM_TIMING_RETARDED_MAF:\|^  CAM_TIMING_ADVANCED:" labs/gaslab/gaslab/data/gas_lab_ontology.yaml | grep -E "co2|o2:|hc:|lambda"
 # 4.

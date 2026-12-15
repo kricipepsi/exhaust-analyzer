@@ -38,4 +38,4 @@ T-AUD-970: GASLab cam-timing signatures carry mass-balance-consistent idle bands
 skipped, plan-gated: no trigger fired.
 
 ### Correction history ###
-(none)
+- 2026-12-15 B90 (precheck hand-back, upheld): R2 samples recomputed with lambda_chem (old MAF 1.2147, ADV 1.0194 fell outside); MAF o2 max 6.0 -> 5.0, ADV o2 min 0.6 -> 1.0 (box corners inside lambda; lost: the published O2 6.0 case corner, kept in the wiki); helper anchor named; step 2 timeout 300; DISPATCH.md committed so First action is clean.

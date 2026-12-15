@@ -18,9 +18,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 |---|---|---|---|---|---|---|
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-877` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix new case placeholder 877 |
-| `T-AUD-879` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix ingestion dna metadata 879 |
-| `T-AUD-883` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix ui advanced channel gate 883 |
+| `T-AUD-970` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | ontology timing bands 970 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
 
@@ -34,14 +32,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
 
-**`T-AUD-877` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — build_corpus: synthesized NEW- placeholder rows carry no named-fault expectation.
-  `repo\apps\wired\audit_tasks/T-AUD-877_logic_fix_new_case_placeholder_877(2).md`
-
-**`T-AUD-879` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Ingestion: the `vehicle_dna` derivation builds the same `SessionMetadata` fields as `composition.py::_build_metadata`.
-  `repo\apps\wired\audit_tasks/T-AUD-879_logic_fix_ingestion_dna_metadata_879(2).md`
-
-**`T-AUD-883` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — UI Advanced expander renders each C-column field only when its channel is sent.
-  `repo\apps\wired\audit_tasks/T-AUD-883_logic_fix_ui_advanced_channel_gate_883(2).md`
+**`T-AUD-970` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The three cam-timing signatures in the GASLab ontology carry the mass-balance-consistent idle bands of the wiki (GASWIKI-06B, after T-AUD-967).
+  `repo\apps\wired\audit_tasks/T-AUD-970_ontology_timing_bands_970(2).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
@@ -51,5 +43,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **2/5** — 5: T-AUD-756, T-AUD-805, T-AUD-877, T-AUD-879, T-AUD-883
+- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-970
 - **1/5** — 2: T-AUD-816, T-AUD-873
