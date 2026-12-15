@@ -27,6 +27,7 @@ _UNIT_CONVERSIONS = {
 _DNA_RPM_HEADROOM = 1.05  # design parameter, no wiki source (T-AUD-706) — 5% headroom for redline overshoot
 _STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
 _INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
+_INTEGER_FIELDS = frozenset({"engine_rpm"})  # schema: payload.py `engine_rpm: int` (T-AUD-674 D10)
 
 
 def _is_bool(value: object) -> bool:
@@ -49,6 +50,15 @@ def _require_finite_number(field: str, value: object) -> None:
         raise PIDValidationError(f"{field}: expected numeric, got {type(value).__name__}")
     if isinstance(value, float) and not math.isfinite(value):
         raise PIDValidationError(f"{field}: expected a finite value, got {value}")
+
+
+def _require_integral(field: str, value: object) -> None:
+    """Raise PIDValidationError for a float with a fractional part (T-AUD-674 D10).
+
+    int(...) truncates 1.1 to 1 silently. A whole float (800.0) passes, as pydantic lax int accepts it.
+    """
+    if isinstance(value, float) and not value.is_integer():
+        raise PIDValidationError(f"{field}: expected an integer, got {value}")
 
 
 class PIDIngestionValidator:
@@ -125,6 +135,7 @@ class PIDIngestionValidator:
                 raise PIDValidationError(
                     f"ltft_cell_vector: cell key must be integer, got {cell}"
                 ) from exc
+            _require_integral("ltft_cell_vector: cell key", cell)
 
             try:
                 ltft_val = float(ltft)
@@ -179,6 +190,7 @@ class PIDIngestionValidator:
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: cylinder key must be integer, got {cyl}"
                 ) from exc
+            _require_integral("per_cylinder_misfire_counts: cylinder key", cyl)
 
             try:
                 cnt_val = int(count)
@@ -186,6 +198,7 @@ class PIDIngestionValidator:
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: misfire count for cylinder {cyl} must be integer, got {count}"
                 ) from exc
+            _require_integral(f"per_cylinder_misfire_counts: misfire count for cylinder {cyl}", count)
 
             if cyl_idx < 1:  # wiki: research/chunks/fuel-trim/17
                 raise PIDValidationError(
@@ -302,6 +315,8 @@ class PIDIngestionValidator:
                 continue
 
             _require_finite_number(field, value)
+            if field in _INTEGER_FIELDS:
+                _require_integral(field, value)
 
             if value < bound["min"] or value > bound["max"]:
                 raise PIDValidationError(
