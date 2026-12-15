@@ -833,7 +833,6 @@ def _build_dtc_dna_view(vin_dna: dict[str, Any]) -> DtcLabDnaView | None:
     euro = str(raw_euro) if raw_euro is not None else None
     return DtcLabDnaView(
         make=str(vin_dna.get("make") or ""),
-        model=str(vin_dna.get("model") or ""),
         model_year=int(model_year),
         euro_emission_category=EuroEmissionCategory(euro if euro in _DTC_EURO else "UNKNOWN"),
         air_metering_strategy=DtcAirMeteringStrategy(air),
