@@ -1754,7 +1754,8 @@
                         </div>
                         <div class="verdict-box">
                             <div class="dtcs-row">
-                                <span class="dtc-badge">P0562; P0300</span>
+                                <span class="dtc-badge">P0562</span>
+                                <span class="dtc-badge">P0300</span>
                             </div>
                             <div class="verdict-info">
                                 <div class="verdict-row"><span class="verdict-label">Expected Fault</span><span class="verdict-val accent"></span></div>
@@ -4627,7 +4628,8 @@
                         </div>
                         <div class="verdict-box">
                             <div class="dtcs-row">
-                                <span class="dtc-badge">P0171|P0300</span>
+                                <span class="dtc-badge">P0171</span>
+                                <span class="dtc-badge">P0300</span>
                             </div>
                             <div class="verdict-info">
                                 <div class="verdict-row"><span class="verdict-label">Expected Fault</span><span class="verdict-val accent">lean_condition</span></div>
@@ -4767,7 +4769,8 @@
                         </div>
                         <div class="verdict-box">
                             <div class="dtcs-row">
-                                <span class="dtc-badge">P0455|P0171</span>
+                                <span class="dtc-badge">P0455</span>
+                                <span class="dtc-badge">P0171</span>
                             </div>
                             <div class="verdict-info">
                                 <div class="verdict-row"><span class="verdict-label">Expected Fault</span><span class="verdict-val accent">evap_leak</span></div>
@@ -4803,7 +4806,8 @@
                         </div>
                         <div class="verdict-box">
                             <div class="dtcs-row">
-                                <span class="dtc-badge">P0171|P0174</span>
+                                <span class="dtc-badge">P0171</span>
+                                <span class="dtc-badge">P0174</span>
                             </div>
                             <div class="verdict-info">
                                 <div class="verdict-row"><span class="verdict-label">Expected Fault</span><span class="verdict-val accent">vacuum_leak</span></div>
@@ -4838,7 +4842,8 @@
                         </div>
                         <div class="verdict-box">
                             <div class="dtcs-row">
-                                <span class="dtc-badge">P0171|P0102</span>
+                                <span class="dtc-badge">P0171</span>
+                                <span class="dtc-badge">P0102</span>
                             </div>
                             <div class="verdict-info">
                                 <div class="verdict-row"><span class="verdict-label">Expected Fault</span><span class="verdict-val accent">contaminated_maf</span></div>
@@ -9176,7 +9181,7 @@
 
         // Search logic
         searchInput.addEventListener('input', () => {
-            const query = searchInput.value.toLowerCase().strip();
+            const query = searchInput.value.toLowerCase().trim();
             
             // Loop through each case card
             cards.forEach(card => {
