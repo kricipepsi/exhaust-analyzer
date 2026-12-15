@@ -1417,7 +1417,7 @@ ROUTING_NOTICES: tuple[tuple[str, str], ...] = (
     ("suppress_gaslab", "Gas analyser inputs skipped because the symptom is 'vehicle won't start'."),
     ("suppress_obd_live_pids", "Live OBD PIDs skipped because the engine was not running."),
     ("suppress_mode06_ui", "Mode $06 monitor section skipped — monitors are not ready when the engine is not running."),
-    ("cold_start_mode", "Cold-start hypothesis was active — some warm-only rules were down-weighted."),
+    ("cold_start_mode", "Cold-start symptom noted — the diagnosis is for a warm engine at idle; no rule was re-weighted."),
 )
 
 # source: labs/gaslab/gaslab/contracts.py SampleValidity; ADR-0007 amendment; T-COMA-17 (F-C1-13, F-C1-14)

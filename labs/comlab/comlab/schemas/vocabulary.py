@@ -600,7 +600,8 @@ class LabRoutingDirective:
 
     Produced by symptom_router.route_symptom().
     Consumed by LabPipelineAggregator (suppress_gaslab, suppress_obd_live_pids)
-    and fault_atlas_router (suppress_mode06_ui, cold_start_mode).
+    and fault_atlas_router (suppress_mode06_ui). cold_start_mode is read only
+    by the UI routing notice (apps/ui/ui_payload.py ROUTING_NOTICES).
 
     Source: data_flow_report.md §5.3.
     """
