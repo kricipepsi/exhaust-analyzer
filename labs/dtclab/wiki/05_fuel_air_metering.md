@@ -134,3 +134,22 @@ VVT phaser).
 - **P0101** — Confirmed DTC indicating MAF Sensor Performance. Consumer: `dtclab/config/routing_tag_map.yaml`.
 - **P0016** — Confirmed DTC indicating Crank-Cam Position Correlation. Consumer: `dtclab/config/routing_tag_map.yaml`.
 
+## Sensor signal reference values (T-AUD-980)
+
+Typical values of healthy sensors from trade books. They vary by vehicle; they are reference ranges, not
+thresholds, and no code reads them. Page = the library page marker.
+
+| Signal | Typical value | Condition | Source |
+|---|---|---|---|
+| Narrowband (zirconia) O₂, pre-cat | swings ≈ 0.2 V (lean) to ≈ 0.8 V (rich) | warm, closed loop | Denton p. 64 |
+| Narrowband O₂, full output span | ≈ 0.1 V to ≈ 0.9 V | warm, closed loop | Mari p. 70; Banish p. 41 |
+| Narrowband O₂ at λ = 1 | ≈ 0.45 V | warm | Denton p. 110 |
+| Narrowband O₂ switching rate | ≈ 1 Hz | warm, closed loop | Denton p. 64 |
+| Narrowband O₂ switching rate by fuel system | ≈ 1/s feedback carburettor; 2–3/s TBI; 5–7/s multi-port | at 2,500 rpm | Banish p. 41 |
+| Post-cat O₂ with a healthy catalyst | steady ≈ 0.45 V | warm, closed loop | Mari p. 60 |
+| Hot-wire MAF output | 0.4–1 V | idle | Denton p. 109 |
+| MAP output | ≈ 0.25 V at 0.17 bar to ≈ 4.75 V at 1.05 bar | 5 V supply | Denton p. 142 |
+
+Sources: Denton, *Advanced Automotive Fault Diagnosis* (2nd ed.); Mari, *Car diagnostics*; Banish, *How to Tune and
+Modify Automotive Engine Management Systems* (2013). Library: `library/topics/07_obd_dtc_diagnostics/trade/` and
+`library/topics/01_exhaust_gas_analysis/trade/`.
