@@ -131,7 +131,7 @@ git status --porcelain
 Expected:
 - Step 1: base and after: the check lines of the slice, then `28`.
 - Step 2: base: the first audit's counts; after: `verdicts 28/28 missing 0 dup 0 extra 0` and `csv bad 0`.
-- Step 3: after: the number of CSV data rows, then `exit 0` (no output when the slice has no VIABLE or FIX case and
-  `S04.csv` holds only the header).
+- Step 3: after: the number of CSV data rows, then `exit 0` (`0`, then `exit 0`, when the slice has no VIABLE or FIX case
+  and `S04.csv` holds only the header; B87).
 - Step 4: nothing for this row's files after its commits. Lines for files of a parallel slice row are allowed: name
   them in the RESULT and leave them alone.

@@ -18,7 +18,12 @@ operator starts it detached and the agent reads the verdict from the manifest.
 |---|---|---|---|---|---|---|
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-936` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | spec testcsv v7 936 |
+| `T-AUD-954` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | viability s17 954 |
+| `T-AUD-955` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | viability s18 955 |
+| `T-AUD-957` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | reaudit s01 957 |
+| `T-AUD-958` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | reaudit s02 958 |
+| `T-AUD-959` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | reaudit s03 959 |
+| `T-AUD-961` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | reaudit s04 961 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
 
@@ -32,8 +37,23 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
 
-**`T-AUD-936` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Write the specification for a fresh petrol test CSV, v7, built from the reconciled v6 master and the case documents on `D:/4DLab`, that reflects every accepted ruling.
-  `repo\apps\wired\audit_tasks/T-AUD-936_spec_testcsv_v7_936(2).md`
+**`T-AUD-954` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Audit the 27 candidate cases of slice S17 for viability and write a verdict for each: `VIABLE`, `FIX` or `DROP`.
+  `repo\apps\wired\audit_tasks/T-AUD-954_viability_s17_954(2).md`
+
+**`T-AUD-955` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Audit the 26 candidate cases of slice S18 for viability and write a verdict for each: `VIABLE`, `FIX` or `DROP`.
+  `repo\apps\wired\audit_tasks/T-AUD-955_viability_s18_955(2).md`
+
+**`T-AUD-957` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Re-audit under SPEC (g) the 28 v6 cases of slice S01 for viability and write a verdict for each: `VIABLE`, `FIX` or `DROP`.
+  `repo\apps\wired\audit_tasks/T-AUD-957_reaudit_s01_957(2).md`
+
+**`T-AUD-958` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Re-audit under SPEC (g) the 28 v6 cases of slice S02 for viability and write a verdict for each: `VIABLE`, `FIX` or `DROP`.
+  `repo\apps\wired\audit_tasks/T-AUD-958_reaudit_s02_958(2).md`
+
+**`T-AUD-959` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Re-audit under SPEC (g) the 28 v6 cases of slice S03 for viability and write a verdict for each: `VIABLE`, `FIX` or `DROP`.
+  `repo\apps\wired\audit_tasks/T-AUD-959_reaudit_s03_959(2).md`
+
+**`T-AUD-961` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Re-audit under SPEC (g) the 28 v6 cases of slice S04 for viability and write a verdict for each: `VIABLE`, `FIX` or `DROP`.
+  `repo\apps\wired\audit_tasks/T-AUD-961_reaudit_s04_961(2).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
@@ -43,5 +63,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-936
+- **2/5** — 8: T-AUD-756, T-AUD-805, T-AUD-954, T-AUD-955, T-AUD-957, T-AUD-958, T-AUD-959, T-AUD-961
 - **1/5** — 2: T-AUD-816, T-AUD-873

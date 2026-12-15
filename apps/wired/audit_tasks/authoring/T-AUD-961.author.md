@@ -31,4 +31,4 @@ T-AUD-961: S04 viability verdicts for 28 cases and their v7 CSV rows.
 skipped, plan-gated: no trigger fired.
 
 ### Correction history ###
-(none)
+- 2026-12-15 (B87, from T-AUD-954): Verification step 3 expected-text for a header-only CSV changed from "no output" to "`0`, then `exit 0`" (`test -s` is true on a header-only file).
