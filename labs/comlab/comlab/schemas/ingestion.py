@@ -568,8 +568,8 @@ class OrchestratorInboundRequest(BaseModel):
     def _metadata_from_vehicle_dna(cls, data: Any) -> Any:
         """Derive ``metadata`` from ``vehicle_dna`` (SEMANTIC_CONTRACT §4.3: vehicle_dna replaces metadata).
 
-        One of the two is sent, never both (ERR-CONTRACT-001). The top-level ``symptom_dna`` and ``has_catalyst``
-        win when the request sets them; otherwise they come from ``vehicle_dna``.
+        One of the two is sent, never both (ERR-CONTRACT-001). The top-level ``symptom_dna``, ``has_catalyst`` and
+        ``downstream_trim_role`` win when the request sets them; otherwise they come from ``vehicle_dna``.
         """
         if not isinstance(data, dict) or data.get("vehicle_dna") is None:
             return data
@@ -586,13 +586,17 @@ class OrchestratorInboundRequest(BaseModel):
             cylinder_count=vin.cylinder_count,
             schema_version=vd.schema_version,
             vin_confidence=vin.confidence,
-            engine_displacement_liters=vin.engine_displacement_liters,
+            fuel_delivery_type=vin.fuel_delivery_type,  # consumer: registry/integration_shim.py::_hardware_gate
+            # T-AUD-393: a NONE-confidence decode's litres are invented, as composition.py::_build_metadata rules.
+            engine_displacement_liters=vin.engine_displacement_liters if vin.confidence != VinConfidence.NONE else None,
             # T-AUD-407: VinDNA validates it to [2, 12]; a NONE-confidence decode is unknown (Codex finding 2).
             cylinder_count_decoded=vin.cylinder_count if vin.confidence != VinConfidence.NONE else None,
         )
         if not out.get("symptom_dna") and vd.symptom_dna:
             out["symptom_dna"] = vd.symptom_dna
         out.setdefault("has_catalyst", vin.emissions.has_catalyst)
+        out.setdefault("downstream_trim_role", vin.emissions.downstream_trim_role)
+        # consumer: perception_contradiction O2-health verdict qualification (T-FX-9)
         return out
 
     @model_validator(mode="after")
