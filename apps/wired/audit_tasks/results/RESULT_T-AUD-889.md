@@ -60,3 +60,16 @@ Parallel-row lines left alone: ` M labs/dtclab/dtclab/core/data_fusion_sanitizer
 - A future shim reader that is not the literal `obs.obd_pids.get("<key>")` form is not seen by the scan; it fails the
   invariant (extra orphan), so it fails loudly.
 - If a later row adds a rule that reads one of the five keys, that row adds the entry back (triage note).
+
+## Branch and log
+`git -C repo branch --show-current`: `audit-T-AUD-fixes-20261211`. `git -C repo log --oneline 2ae84331..HEAD` before this
+follow-up commit:
+
+```
+c718ddb3 docs(T-AUD-889): progress note and RESULT
+96670a08 fix(T-AUD-889): drop five unread PIDs from _PID_DISPATCH (T-AUD-672 D13)
+```
+
+A third commit, `docs(T-AUD-889): RESULT branch and log`, adds only this section. At the finish, `git status --porcelain`
+showed only parallel-row lines (T-AUD-893/895/900 notes, `labs/comlab/comlab/analytics/power_loss_analytics.py`,
+`labs/dtclab/...`, `apps/wired/tests/test_t_aud_676_d4.py`, `labs/comlab/tests/test_t_aud_774_d9.py`); none is this row's.
