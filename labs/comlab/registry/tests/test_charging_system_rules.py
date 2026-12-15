@@ -274,15 +274,15 @@ def test_cs_002_ceiling_dominates_mf_004():
 
 
 def test_no_routing_tag_added():
-    """DTCRoutingTag must still have exactly 19 members.
+    """DTCRoutingTag must still have exactly 17 members (T-AUD-775 D8).
 
     This task adds NO new enum value.  The mirror with DTCLab is maintained
     manually (schema_v2.py L102-109); any drift must be a coordinated change,
     not a side effect of a rule-authoring task.
     """
     n = len(list(DTCRoutingTag))
-    assert n == 19, (
-        f"DTCRoutingTag has {n} members, expected 19.  The charging_system "
+    assert n == 17, (
+        f"DTCRoutingTag has {n} members, expected 17.  The charging_system "
         f"task must not add routing-tag enum values."
     )
 

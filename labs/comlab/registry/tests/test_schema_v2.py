@@ -35,9 +35,9 @@ def test_evidence_tier_count():
 
 
 def test_dtc_routing_tag_count():
-    """Must have 20 values (19 DTCLab + CYLINDER_FLUID_MISFIRE + UNKNOWN_FORMAT)."""
+    """Must have 17 values (equal to DTCLab, T-AUD-775 D8)."""
     actual = len(DTCRoutingTag)
-    assert actual >= 19, f"Expected >= 19, got {actual}"
+    assert actual == 17, f"Expected 17, got {actual}"
 
 
 # ---------------------------------------------------------------------------
