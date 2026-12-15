@@ -197,12 +197,6 @@ def _diagnose(
         vin_dna = _build_fallback_vin_dna(vin)
         symptom_dna = _symptom_without_vin(triage)
 
-    if "resolved_horizon" not in vin_dna:
-        raw_euro = vin_dna.get("euro_emission_category")
-        vin_dna["resolved_horizon"] = _derive_horizon(
-            None if raw_euro is None else str(raw_euro)
-        )
-
     # The technician's overrides win over the VIN decode, so they go in before any lab reads vin_dna.
     emissions = vin_dna["emissions"] = _as_dict(vin_dna.get("emissions"))
     overrides = _as_dict(raw_inputs.get("overrides"))
@@ -869,15 +863,16 @@ def _run_dtclab(dtc_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMDTCLa
 def _build_fallback_vin_dna(vin: str) -> dict[str, Any]:
     """Build the MODERN/NONE fallback DNA dict for undecodable or absent VIN input."""
     safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
+    euro = "EURO_6"
     return {
         "vin": safe_vin,
         "make": "",
         "model_year": None,
-        "resolved_horizon": "HORIZON_MODERN",
+        "resolved_horizon": _derive_horizon(euro),
         "cylinder_count": 4,
         "number_of_banks": 1,
         "engine_displacement_liters": 2.0,
-        "euro_emission_category": "EURO_6",
+        "euro_emission_category": euro,
         "fuel_delivery_type": "PORT_INJECTION",
         "induction_type": "NATURALLY_ASPIRATED",
         "air_metering_strategy": "MAP_ONLY_SPEED_DENSITY",
