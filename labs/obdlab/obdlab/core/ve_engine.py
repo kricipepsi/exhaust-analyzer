@@ -87,7 +87,8 @@ class VEEngine:
         )
 
         if strategy == AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK:
-            ve_pct, maf_status, map_status, validity = self._ve_dual(pids, displacement)
+            induction = dna_view.induction_type if dna_view else None
+            ve_pct, maf_status, map_status, validity = self._ve_dual(pids, bucket, displacement, induction)
         elif strategy == AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY:
             ve_pct, maf_status, map_status, validity = self._ve_map_only(pids, bucket, displacement)
         elif strategy == AirMeteringStrategy.MAF_ONLY:
@@ -112,7 +113,8 @@ class VEEngine:
     # ------------------------------------------------------------------
 
     def _ve_dual(
-        self, pids: dict[str, Any], displacement: float | None,
+        self, pids: dict[str, Any], bucket: RpmStateBucket, displacement: float | None,
+        induction: InductionType | None,
     ) -> tuple[float | None, NodeMAFStatus, NodeMAPStatus, VEValidity]:
         """Standard VE formula §10.1 — both MAF and MAP present."""
         maf = pids.get("mass_airflow_gps")
@@ -127,7 +129,7 @@ class VEEngine:
             return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
         ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)
-        validity = self._classify_validity(ve_pct, pids)
+        validity = self._classify_validity(ve_pct, pids, bucket, induction)
         return (ve_pct, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, validity)
 
     # ------------------------------------------------------------------
@@ -243,7 +245,7 @@ class VEEngine:
     # ------------------------------------------------------------------
 
     def _classify_validity(
-        self, ve_pct: float, pids: dict[str, Any],
+        self, ve_pct: float, pids: dict[str, Any], bucket: RpmStateBucket, induction: InductionType | None,
     ) -> VEValidity:
         """Classify VE result against fault triggers per §6.4 / §10.3.
 
@@ -252,8 +254,10 @@ class VEEngine:
         FAULT_VE_SENSOR_SKEW:    ve > 85 AND bucket=STABILIZED_IDLE AND induction=NATURALLY_ASPIRATED
         UNKNOWN:                 insufficient inputs (handled by callers returning UNKNOWN)
         VALID:                   otherwise
+
+        The bucket and the induction type come from compute_ve's arguments (T-AUD-838, 674 D5): the PID dict
+        carries neither key.
         """
-        bucket_raw = pids.get("rpm_state_bucket")
         map_kpa = pids.get("manifold_vacuum_kpa")
         tft = pids.get("total_trim_correction_delta")
         # wiki: §6.4 — compute raw trim from fuel trims when aggregated delta not yet available
@@ -262,11 +266,10 @@ class VEEngine:
             lft1 = pids.get("longft1")
             if sft1 is not None and lft1 is not None:
                 tft = float(sft1) + float(lft1)
-        induction_raw = pids.get("induction_type")
 
         # FAULT_VE_IDLE_COLLAPSE — wiki: §6.4
         if (
-            bucket_raw == RpmStateBucket.STABILIZED_IDLE.value
+            bucket == RpmStateBucket.STABILIZED_IDLE
             and ve_pct < _CUTOFF_VE_COLLAPSE
             and map_kpa is not None
             and map_kpa > _CUTOFF_MAP_COLLAPSE
@@ -275,7 +278,7 @@ class VEEngine:
 
         # FAULT_MAF_CONTAMINATION — wiki: §6.4 / §10.3 (STRESS_IDLE only)
         if (
-            bucket_raw == RpmStateBucket.STRESS_IDLE.value
+            bucket == RpmStateBucket.STRESS_IDLE
             and ve_pct < _CUTOFF_VE_CONTAMINATION
             and tft is not None
             and tft > _CUTOFF_TFT_CONTAMINATION
@@ -284,9 +287,9 @@ class VEEngine:
 
         # FAULT_VE_SENSOR_SKEW — wiki: §6.4
         if (
-            bucket_raw == RpmStateBucket.STABILIZED_IDLE.value
+            bucket == RpmStateBucket.STABILIZED_IDLE
             and ve_pct > _CUTOFF_VE_SKEW
-            and induction_raw == InductionType.NATURALLY_ASPIRATED.value
+            and induction == InductionType.NATURALLY_ASPIRATED
         ):
             return VEValidity.FAULT_VE_SENSOR_SKEW
 

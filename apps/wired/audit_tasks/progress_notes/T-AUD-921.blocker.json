@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-921",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-921_logic_fix_gaslab_specificity_metric_921(3).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "Correction 01 C2 (raw _specificity for catch-alls) fails test_t_aud_723_bdd_orphans.py::test_catch_all_ranked_after_specific_fault, which is not in Files to touch; R5 makes a changed outcome a stop.",
+      "task_anchor": "apps/wired/audit_tasks/corrections/T-AUD-921_plan_correction_1.md:9",
+      "task_says": "- **C2 Catch-alls use the raw sum.** For a catch-all, `_ranking_specificity` returns `_specificity(name, faults)` (the pooled form orders catch-alls the same way; the first rank key keeps the two groups apart).",
+      "tree_says": "labs/gaslab/tests/unit/test_t_aud_723_bdd_orphans.py:121: assert _candidate_rank(catch_all, faults)[1] < _candidate_rank(specific, faults)[1]",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONPATH=C:/4DApp/recheck/T-AUD-921 PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -p t921_c2 -q",
+      "settling_output": "E       assert 5416.5 < 97.94545454545454\nFAILED tests/unit/test_t_aud_723_bdd_orphans.py::test_catch_all_ranked_after_specific_fault\n1 failed, 358 passed, 1 skipped, 4 deselected",
+      "severity": "soft",
+      "chosen_interpretation": "Keep the approved plan's pooled catch-all form |K|*sum(w)/sum(m): it is the raw sum times a positive constant, so the catch-all order is exactly C2's, and test_t_aud_723 stays green. Cowork can switch to C2 with a one-line change plus a separate row for test_t_aud_723.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline verification on ab828f4e", "Medians and M2p scores recomputed", "C2 variant run over the GASLab suite"],
+  "not_done": ["Nothing: the row continues on the chosen interpretation"],
+  "cheats_declined": ["Did not edit test_t_aud_723_bdd_orphans.py to accept the C2 form"],
+  "dispatch_rounds_spent": 1
+}

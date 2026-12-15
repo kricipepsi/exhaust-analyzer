@@ -137,7 +137,7 @@ CO > tier_max  AND  O₂ > 2.0 %
 
 ```text
 # Lean / mixed branch — Priority 82 (above collision, below masking)
-HC > 1000 ppm  AND  CO present  AND  O₂ > 2.0 %
+HC > 1000 ppm  AND  CO present  AND  O₂ ≥ 1.2 %   (the lowest arm floor; T-AUD-829)
   → O₂ 2.0–4.5 %, λ 1.08–1.18, signature PERSISTS at 2500 RPM   ⇒ CAM_TIMING_RETARDED_MAF
   → O₂ 1.2–2.5 %, λ 1.03–1.08, NOₓ RISES at 2500 RPM            ⇒ CAM_TIMING_ADVANCED
 

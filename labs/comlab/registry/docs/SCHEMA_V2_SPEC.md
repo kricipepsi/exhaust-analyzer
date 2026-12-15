@@ -129,6 +129,12 @@ Operators: `lt`, `le`, `gt`, `ge`, `eq`, `in_range`.
 For `in_range`, provide `range_low` and `range_high` instead of `value`.
 Ranges must satisfy `range_low < range_high`.
 
+`absent_ok` (bool, default `false`, T-AUD-923) marks an exclusion row. It is allowed only with tier `GATING`. A missing
+PID satisfies the row; a present value is tested by the operator as usual. An `absent_ok` row never counts as
+evidence, satisfied or not, the same as a `none_present` or `only_codes` DTC row: it only gates. Example: NF-001
+gates on `ect_c lt 120.0` with `absent_ok`, so a coolant temperature at the CRITICAL_OVERHEAT bound blocks it and a
+missing ECT does not.
+
 ### 3.5 DTCEvidence
 
 ```json

@@ -16,6 +16,7 @@ from pathlib import Path
 
 import yaml
 
+from dtclab.core.routing_tag_mapper import RoutingTagMapper
 from dtclab.family_map import ROUTING_TAG_TO_FAMILY
 from dtclab.schemas.dna_view import DtcLabDnaView, VinConfidence
 from dtclab.schemas.payload import DTCLabPayload
@@ -231,6 +232,9 @@ def rank_candidates(
     """
     rules = _load_routing_rules()
     family_tags, family_gates = _build_family_index()
+    # T-AUD-849 (675 D2): the DTC evidence honours each rule's dna_gate through the mapper's own three-branch
+    # gate (DTC_VOCABULARY §4.1: HIGH = strict hardware check; PARTIAL and NONE emit), so ranking and routing agree.
+    gate = RoutingTagMapper(Path(__file__).parent / "config" / "routing_tag_map.yaml", dna_view)
 
     # Per-family accumulators
     family_max_weight: dict[str, float] = {}
@@ -262,9 +266,11 @@ def rank_candidates(
         weight = DTC_CONFIDENCE_WEIGHTS[weight_key]
         match_type = _match_type_for_weight(weight)
         for dtc in dtc_list:
-            for pattern, tag, _dna_gate in rules:
+            for pattern, tag, dna_gate in rules:
                 if not pattern.match(dtc):
                     continue
+                if not gate._gate_allows(tag, dna_gate):  # noqa: SLF001 — the one gate implementation
+                    continue  # a HIGH-confidence car without the hardware gives this rule no evidence
                 family = ROUTING_TAG_TO_FAMILY.get(tag)
                 if family is None:
                     continue  # context-only / POA_HISTORY

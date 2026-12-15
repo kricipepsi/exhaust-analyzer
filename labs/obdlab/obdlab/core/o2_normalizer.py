@@ -32,6 +32,10 @@ _ZONE_LEAN_BOUNDARY   = 0.40   # wiki: §11.1 — upper bound of LEAN_STATE (V)
 _ZONE_RICH_BOUNDARY   = 0.60   # wiki: §11.1 — lower bound of RICH_STATE (V); below it λ 1.00 (T-AUD-104)
 _ZONE_MIN_VOLTAGE     = 0.10   # wiki: §11.1 — minimum valid narrowband voltage
 _ZONE_MAX_VOLTAGE     = 0.90   # wiki: §11.1 — maximum valid narrowband voltage
+# SAE J1979 PIDs $14-$1B: O2 sensor volts = A × 0.005, so a PID reading lies in 0–1.275 V. A value
+# outside it is not a sensor reading (an AFR, a typo, a sign error) and is rejected, not clamped (T-AUD-812).
+_PID_MIN_VOLTAGE      = 0.0    # SAE J1979 PID $14 byte A = 0
+_PID_MAX_VOLTAGE      = 1.275  # SAE J1979 PID $14 byte A = 255 × 0.005 V
 
 # wiki: §11.1 — narrowband zone output lambdas
 _LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
@@ -121,6 +125,10 @@ class O2Normalizer:
             )
         if not math.isfinite(volts):  # NaN fails every zone comparison (T-AUD-107)
             raise PIDValidationError(f"pid_oxygen_sensor_volts must be finite, got {volts}")
+        if volts < _PID_MIN_VOLTAGE or volts > _PID_MAX_VOLTAGE:  # T-AUD-812 (T-AUD-674 D3)
+            raise PIDValidationError(
+                f"pid_oxygen_sensor_volts must be within {_PID_MIN_VOLTAGE}-{_PID_MAX_VOLTAGE} V, got {volts}"
+            )
 
         if volts < _ZONE_MIN_VOLTAGE:
             logger.info(
@@ -218,6 +226,10 @@ class O2Normalizer:
             )
         if not math.isfinite(volts):  # NaN fails every zone comparison (T-AUD-107)
             raise PIDValidationError(f"pid_oxygen_sensor_volts must be finite, got {volts}")
+        if volts < _PID_MIN_VOLTAGE or volts > _PID_MAX_VOLTAGE:  # T-AUD-812 (T-AUD-674 D3)
+            raise PIDValidationError(
+                f"pid_oxygen_sensor_volts must be within {_PID_MIN_VOLTAGE}-{_PID_MAX_VOLTAGE} V, got {volts}"
+            )
 
         if volts < _ZONE_MIN_VOLTAGE:
             logger.info(

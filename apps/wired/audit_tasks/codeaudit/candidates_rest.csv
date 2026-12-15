@@ -16,13 +16,13 @@ K0014,labs/obdlab/obdlab/core/o2_normalizer.py,31,a9d165c25c,,_ZONE_LEAN_BOUNDAR
 K0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,961cdbbd2a,,_ZONE_RICH_BOUNDARY   = 0.60   # wiki: §11.1 — lower bound of RICH_STATE (V); below it λ 1.00 (T-AUD-104)
 K0016,labs/obdlab/obdlab/core/o2_normalizer.py,33,65d852b4dc,,_ZONE_MIN_VOLTAGE     = 0.10   # wiki: §11.1 — minimum valid narrowband voltage
 K0017,labs/obdlab/obdlab/core/o2_normalizer.py,34,90a788f661,,_ZONE_MAX_VOLTAGE     = 0.90   # wiki: §11.1 — maximum valid narrowband voltage
-K0018,labs/obdlab/obdlab/core/o2_normalizer.py,37,57b081d281,,_LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
-K0019,labs/obdlab/obdlab/core/o2_normalizer.py,38,eb432373c2,,_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.59 V
-K0020,labs/obdlab/obdlab/core/o2_normalizer.py,39,c23b2b976e,,_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.60–0.90 V
-K0021,labs/obdlab/obdlab/core/o2_normalizer.py,42,593dda3f70,,_LAMBDA_MIN = 0.7   # wiki: §5
-K0022,labs/obdlab/obdlab/core/o2_normalizer.py,43,bb87c3010e,,_LAMBDA_MAX = 1.3   # wiki: §5
-K0023,labs/obdlab/obdlab/core/o2_normalizer.py,47,cac0394f62,,_LAMBDA_STOICH_TARGET = 1.0  # wiki: o2-logic/03 §BIASED_OFFSET
-K0024,labs/obdlab/obdlab/core/o2_normalizer.py,50,cf5f4a0344,,_WIDEBAND_OFFSET_THRESHOLD = 0.05  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
+K0018,labs/obdlab/obdlab/core/o2_normalizer.py,41,57b081d281,,_LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
+K0019,labs/obdlab/obdlab/core/o2_normalizer.py,42,eb432373c2,,_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.59 V
+K0020,labs/obdlab/obdlab/core/o2_normalizer.py,43,c23b2b976e,,_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.60–0.90 V
+K0021,labs/obdlab/obdlab/core/o2_normalizer.py,46,593dda3f70,,_LAMBDA_MIN = 0.7   # wiki: §5
+K0022,labs/obdlab/obdlab/core/o2_normalizer.py,47,bb87c3010e,,_LAMBDA_MAX = 1.3   # wiki: §5
+K0023,labs/obdlab/obdlab/core/o2_normalizer.py,51,cac0394f62,,_LAMBDA_STOICH_TARGET = 1.0  # wiki: o2-logic/03 §BIASED_OFFSET
+K0024,labs/obdlab/obdlab/core/o2_normalizer.py,54,cf5f4a0344,,_WIDEBAND_OFFSET_THRESHOLD = 0.05  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
 K0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,cf22e7eecb,,"""_f"":     (""_c"",   lambda v: (v - 32.0) * 5.0 / 9.0),  # wiki: §3.2 — °F → °C"
 K0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,b129dac01f,,"""_psi"":   (""_kpa"", lambda v: v * 6.895),                 # wiki: §3.2 — psi → kPa"
 K0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,5c2bcb1c62,,"""_inhg"":  (""_kpa"", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa"
@@ -73,20 +73,20 @@ K0071,labs/obdlab/obdlab/core/ve_engine.py,47,77c8f7de8e,,_CUTOFF_MAP_COLLAPSE =
 K0072,labs/obdlab/obdlab/core/ve_engine.py,48,dfa897fd36,,_CUTOFF_VE_CONTAMINATION = 65.0  # wiki: §6.4 — VE% below which MAF contamination triggers
 K0073,labs/obdlab/obdlab/core/ve_engine.py,49,20bba29145,,_CUTOFF_TFT_CONTAMINATION = 15.0  # wiki: OBDLab_KG_Wiki.md §10.3 — TFT > 15% for MAF contamination
 K0074,labs/obdlab/obdlab/core/ve_engine.py,50,221169f799,,_CUTOFF_VE_SKEW = 85.0         # wiki: §6.4 (T-AUD-96) — VE% above which sensor skew triggers
-K0075,labs/obdlab/obdlab/core/ve_engine.py,123,b14d480956,NON_DOMAIN,if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
-K0076,labs/obdlab/obdlab/core/ve_engine.py,129,9045bb94af,,"ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
-K0077,labs/obdlab/obdlab/core/ve_engine.py,148,91b66e022e,NON_DOMAIN,if map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
-K0078,labs/obdlab/obdlab/core/ve_engine.py,158,2fa69e47ac,,"iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)"
-K0079,labs/obdlab/obdlab/core/ve_engine.py,161,e29f1df1ff,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
-K0080,labs/obdlab/obdlab/core/ve_engine.py,166,72c2d9e8dc,,"ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
-K0081,labs/obdlab/obdlab/core/ve_engine.py,186,0e0e87d686,NON_DOMAIN,if maf is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
-K0082,labs/obdlab/obdlab/core/ve_engine.py,196,2fa69e47ac,,"iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)"
-K0083,labs/obdlab/obdlab/core/ve_engine.py,200,140a87587b,,/ ((rpm / 60.0) * (displacement / 2.0) * MM_AIR * target_ve)
-K0084,labs/obdlab/obdlab/core/ve_engine.py,203,c84a5a63bb,,"ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, 25.0 if iat is None else iat)"
-K0085,labs/obdlab/obdlab/core/ve_engine.py,226,c8fe9980f2,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR  # wiki: §10.1 — MM in denominator
-K0086,labs/obdlab/obdlab/core/ve_engine.py,228,0902ce47f7,,if denominator == 0.0:
-K0087,labs/obdlab/obdlab/core/ve_engine.py,229,c8699814c6,,return 0.0
-K0088,labs/obdlab/obdlab/core/ve_engine.py,230,24bc060de3,,return (numerator / denominator) * 100.0
+K0075,labs/obdlab/obdlab/core/ve_engine.py,125,b14d480956,NON_DOMAIN,if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
+K0076,labs/obdlab/obdlab/core/ve_engine.py,131,9045bb94af,,"ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
+K0077,labs/obdlab/obdlab/core/ve_engine.py,150,91b66e022e,NON_DOMAIN,if map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
+K0078,labs/obdlab/obdlab/core/ve_engine.py,160,2fa69e47ac,,"iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)"
+K0079,labs/obdlab/obdlab/core/ve_engine.py,163,e29f1df1ff,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
+K0080,labs/obdlab/obdlab/core/ve_engine.py,168,72c2d9e8dc,,"ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
+K0081,labs/obdlab/obdlab/core/ve_engine.py,188,0e0e87d686,NON_DOMAIN,if maf is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
+K0082,labs/obdlab/obdlab/core/ve_engine.py,198,2fa69e47ac,,"iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)"
+K0083,labs/obdlab/obdlab/core/ve_engine.py,202,140a87587b,,/ ((rpm / 60.0) * (displacement / 2.0) * MM_AIR * target_ve)
+K0084,labs/obdlab/obdlab/core/ve_engine.py,205,c84a5a63bb,,"ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, 25.0 if iat is None else iat)"
+K0085,labs/obdlab/obdlab/core/ve_engine.py,228,c8fe9980f2,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR  # wiki: §10.1 — MM in denominator
+K0086,labs/obdlab/obdlab/core/ve_engine.py,230,0902ce47f7,,if denominator == 0.0:
+K0087,labs/obdlab/obdlab/core/ve_engine.py,231,c8699814c6,,return 0.0
+K0088,labs/obdlab/obdlab/core/ve_engine.py,232,24bc060de3,,return (numerator / denominator) * 100.0
 K0089,labs/obdlab/obdlab/schemas/payload.py,38,0534e68e27,,"engine_rpm: int = Field(ge=0, le=8000)"
 K0090,labs/obdlab/obdlab/schemas/payload.py,41,1386fd62ef,,"coolant_temp_c: float = Field(ge=-40, le=140)"
 K0091,labs/obdlab/obdlab/schemas/payload.py,44,3ed88d993d,,"calculated_engine_load_pct: float = Field(ge=0, le=100)"
@@ -114,14 +114,14 @@ K0112,labs/dtclab/dtclab/core/mode06_evaluator.py,47,fc5ecf9566,NON_DOMAIN,if ma
 K0113,labs/dtclab/dtclab/core/mode06_evaluator.py,50,99e47a5c01,,if margin_pct <= 15:
 K0114,labs/dtclab/dtclab/core/mode06_evaluator.py,67,a56f65ea41,,@functools.lru_cache(maxsize=4)
 K0115,labs/dtclab/dtclab/core/mode06_evaluator.py,117,0f2f043906,NON_DOMAIN,mid_hex = parts[1]  # the MID hex component
-K0116,labs/dtclab/dtclab/ranking.py,75,f4e828dfdc,,_DNA_FACTOR_HIGH: float = 1.0     # wiki: 12_ranking_discriminator.md §12.6 — gate holds; full confidence
-K0117,labs/dtclab/dtclab/ranking.py,76,c66371195b,,_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: 12_ranking_discriminator.md §12.6 — downgrade (partial DNA)
-K0118,labs/dtclab/dtclab/ranking.py,77,b9039c5da2,,_DNA_FACTOR_NONE: float = 0.5     # wiki: 12_ranking_discriminator.md §12.6 — pure DTC pattern (no DNA)
-K0119,labs/dtclab/dtclab/ranking.py,166,7cf4b3edc0,,return 1.0  # wiki: 12_ranking_discriminator.md §12.6 — no gate on this family
-K0120,labs/dtclab/dtclab/ranking.py,271,da3cd62ff8,,"if weight > family_max_weight.get(family, -1.0):"
-K0121,labs/dtclab/dtclab/ranking.py,365,6be9fe5f8c,,"confidence = min(max(c.raw_confidence, 0.0), 1.0)"
-K0122,labs/dtclab/dtclab/ranking.py,371,129165049f,NON_DOMAIN,"result.sort(key=lambda item: (-item[1], item[0]))"
-K0123,labs/dtclab/dtclab/ranking.py,373,390cb857ff,NON_DOMAIN,return result[:3]
+K0116,labs/dtclab/dtclab/ranking.py,76,f4e828dfdc,,_DNA_FACTOR_HIGH: float = 1.0     # wiki: 12_ranking_discriminator.md §12.6 — gate holds; full confidence
+K0117,labs/dtclab/dtclab/ranking.py,77,c66371195b,,_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: 12_ranking_discriminator.md §12.6 — downgrade (partial DNA)
+K0118,labs/dtclab/dtclab/ranking.py,78,b9039c5da2,,_DNA_FACTOR_NONE: float = 0.5     # wiki: 12_ranking_discriminator.md §12.6 — pure DTC pattern (no DNA)
+K0119,labs/dtclab/dtclab/ranking.py,167,7cf4b3edc0,,return 1.0  # wiki: 12_ranking_discriminator.md §12.6 — no gate on this family
+K0120,labs/dtclab/dtclab/ranking.py,277,da3cd62ff8,,"if weight > family_max_weight.get(family, -1.0):"
+K0121,labs/dtclab/dtclab/ranking.py,371,6be9fe5f8c,,"confidence = min(max(c.raw_confidence, 0.0), 1.0)"
+K0122,labs/dtclab/dtclab/ranking.py,377,129165049f,NON_DOMAIN,"result.sort(key=lambda item: (-item[1], item[0]))"
+K0123,labs/dtclab/dtclab/ranking.py,379,390cb857ff,NON_DOMAIN,return result[:3]
 K0124,labs/dtclab/dtclab/schemas/freeze_frame.py,29,b588b1bbf2,,"calculated_load_pct: float = Field(ge=0, le=100)"
 K0125,labs/dtclab/dtclab/schemas/freeze_frame.py,32,f645d83917,NON_DOMAIN,engine_rpm: int = Field(ge=0)
 K0126,labs/dtclab/dtclab/schemas/freeze_frame.py,44,087fcb8af3,NON_DOMAIN,manifold_pressure_kpa: float = Field(ge=0)
@@ -195,51 +195,51 @@ K0193,apps/wired/v7/run_suite.py,374,f8e7712667,,pct = (passed / total) * 100
 K0194,apps/wired/v7/run_suite.py,392,b0db832dfe,,"""pct"": (accuracy_cases_passed / accuracy_cases_count * 100) if accuracy_cases_count > 0 else 0,"
 K0195,apps/wired/v7/run_suite.py,402,b5d6c15dff,NON_DOMAIN,"}, f, indent=2)"
 K0196,apps/wired/v7/run_suite.py,405,a751126601,NON_DOMAIN,return 0
-K0197,apps/wired/wired/composition.py,112,79870a1022,,"""mode06_catalyst_margin_pct"": (-1000.0, 100.0, float),"
-K0198,apps/wired/wired/composition.py,113,1d68951923,,"""catalyst_index_ratio"": (0.0, 2.0, float),"
-K0199,apps/wired/wired/composition.py,114,d67c0183c6,,"""stft_idle_pct"": (-100.0, 99.22, float),"
-K0200,apps/wired/wired/composition.py,115,a1b692024f,,"""ltft_idle_pct"": (-100.0, 99.22, float),"
-K0201,apps/wired/wired/composition.py,116,ddfab60dcb,,"""stft_2500_pct"": (-100.0, 99.22, float),"
-K0202,apps/wired/wired/composition.py,117,c3c9c446f2,,"""ltft_2500_pct"": (-100.0, 99.22, float),"
-K0203,apps/wired/wired/composition.py,118,5f0b5cada0,,"""mode06_o2_response_margin_pct"": (-100.0, 100.0, float),"
-K0204,apps/wired/wired/composition.py,119,850747f592,,"""maf_actual_calc_delta_pct_idle"": (-100.0, 100.0, float),"
-K0205,apps/wired/wired/composition.py,120,9cb46f882d,,"""maf_actual_calc_delta_pct_2500"": (-100.0, 100.0, float),"
-K0206,apps/wired/wired/composition.py,121,3f9386a3cb,,"""maf_gps_idle"": (0.0, 500.0, float),"
-K0207,apps/wired/wired/composition.py,122,807efdf2ff,,"""maf_gps_2500"": (0.0, 500.0, float),"
-K0208,apps/wired/wired/composition.py,123,788a20c084,,"""calc_airflow_gps_idle"": (0.0, 500.0, float),"
-K0209,apps/wired/wired/composition.py,124,8d3ddbf150,,"""calc_airflow_gps_2500"": (0.0, 500.0, float),"
-K0210,apps/wired/wired/composition.py,125,23d7b4ce7c,,"""koeo_map_baro_delta_kpa"": (0.0, 50.0, float),"
-K0211,apps/wired/wired/composition.py,126,4829fc60c7,,"""module_voltage_loaded_v"": (0.0, 18.0, float),"
-K0212,apps/wired/wired/composition.py,127,351dc244a8,,"""dlc_signal_ground_drop_v"": (0.0, 5.0, float),"
-K0213,apps/wired/wired/composition.py,128,82ae1ca357,,"""stft_load_pct"": (-100.0, 99.22, float),"
-K0214,apps/wired/wired/composition.py,129,9795663512,,"""ltft_load_pct"": (-100.0, 99.22, float),"
-K0215,apps/wired/wired/composition.py,130,cdec61a764,,"""calc_load_wot_pct"": (0.0, 100.0, float),"
-K0216,apps/wired/wired/composition.py,131,08380fb4f2,,"""fuel_rail_pressure_load_kpa"": (0.0, 250000.0, float),"
-K3797,apps/wired/wired/composition.py,132,64233b1a10,,"""fuel_rail_pressure_desired_load_kpa"": (0.0, 250000.0, float),"
-K0217,apps/wired/wired/composition.py,133,02c95efdfb,,"""wideband_lambda_wot"": (0.0, 3.0, float),"
-K0218,apps/wired/wired/composition.py,134,22dab11262,,"""co2_idle_pct"": (0.0, 22.0, float),"
-K0219,apps/wired/wired/composition.py,135,b60c1a6634,,"""tailpipe_o2_elevation_pct"": (0.0, 22.0, float),"
-K0220,apps/wired/wired/composition.py,136,3ce532c679,,"""downstream_o2_v"": (0.0, 1.5, float),"
-K0221,apps/wired/wired/composition.py,137,8c6b55807a,,"""propane_trim_shift_pct"": (-100.0, 100.0, float),"
-K0222,apps/wired/wired/composition.py,138,101ad2af5f,,"""stored_dtc_count"": (0, 100, int),"
-K0223,apps/wired/wired/composition.py,139,6e82e23fea,,"""pending_dtc_count"": (0, 100, int),"
-K0224,apps/wired/wired/composition.py,140,6162969abe,,"""permanent_dtc_count"": (0, 100, int),"
-K0225,apps/wired/wired/composition.py,141,0a8e814274,,"""mode06_min_margin_pct"": (-100.0, 100.0, float),"
-K0226,apps/wired/wired/composition.py,142,83cf31c06a,,"""warmup_cycles_since_clear"": (0, 255, int),"
-K0227,apps/wired/wired/composition.py,143,f45e04a7e3,,"""miles_since_clear"": (0, 65535, int),"
-K0228,apps/wired/wired/composition.py,415,2c309b56b5,NON_DOMAIN,"if obd_inputs.get(""number_of_banks"") == 2:"
-K0229,apps/wired/wired/composition.py,466,28e36a5c73,,if len(vin_for_metadata) != 17:
-K0230,apps/wired/wired/composition.py,485,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0231,apps/wired/wired/composition.py,582,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
-K0232,apps/wired/wired/composition.py,592,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
-K0233,apps/wired/wired/composition.py,593,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0234,apps/wired/wired/composition.py,594,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
-K0235,apps/wired/wired/composition.py,727,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
-K0236,apps/wired/wired/composition.py,754,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
-K0237,apps/wired/wired/composition.py,806,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
-K0238,apps/wired/wired/composition.py,812,22125bb70d,,"""cylinder_count"": 4,"
-K0239,apps/wired/wired/composition.py,813,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
-K0240,apps/wired/wired/composition.py,814,20c464adbc,,"""engine_displacement_liters"": 2.0,"
+K0197,apps/wired/wired/composition.py,120,79870a1022,,"""mode06_catalyst_margin_pct"": (-1000.0, 100.0, float),"
+K0198,apps/wired/wired/composition.py,121,1d68951923,,"""catalyst_index_ratio"": (0.0, 2.0, float),"
+K0199,apps/wired/wired/composition.py,122,d67c0183c6,,"""stft_idle_pct"": (-100.0, 99.22, float),"
+K0200,apps/wired/wired/composition.py,123,a1b692024f,,"""ltft_idle_pct"": (-100.0, 99.22, float),"
+K0201,apps/wired/wired/composition.py,124,ddfab60dcb,,"""stft_2500_pct"": (-100.0, 99.22, float),"
+K0202,apps/wired/wired/composition.py,125,c3c9c446f2,,"""ltft_2500_pct"": (-100.0, 99.22, float),"
+K0203,apps/wired/wired/composition.py,126,5f0b5cada0,,"""mode06_o2_response_margin_pct"": (-100.0, 100.0, float),"
+K0204,apps/wired/wired/composition.py,127,850747f592,,"""maf_actual_calc_delta_pct_idle"": (-100.0, 100.0, float),"
+K0205,apps/wired/wired/composition.py,128,9cb46f882d,,"""maf_actual_calc_delta_pct_2500"": (-100.0, 100.0, float),"
+K0206,apps/wired/wired/composition.py,129,3f9386a3cb,,"""maf_gps_idle"": (0.0, 500.0, float),"
+K0207,apps/wired/wired/composition.py,130,807efdf2ff,,"""maf_gps_2500"": (0.0, 500.0, float),"
+K0208,apps/wired/wired/composition.py,131,788a20c084,,"""calc_airflow_gps_idle"": (0.0, 500.0, float),"
+K0209,apps/wired/wired/composition.py,132,8d3ddbf150,,"""calc_airflow_gps_2500"": (0.0, 500.0, float),"
+K0210,apps/wired/wired/composition.py,133,23d7b4ce7c,,"""koeo_map_baro_delta_kpa"": (0.0, 50.0, float),"
+K0211,apps/wired/wired/composition.py,134,4829fc60c7,,"""module_voltage_loaded_v"": (0.0, 18.0, float),"
+K0212,apps/wired/wired/composition.py,135,351dc244a8,,"""dlc_signal_ground_drop_v"": (0.0, 5.0, float),"
+K0213,apps/wired/wired/composition.py,136,82ae1ca357,,"""stft_load_pct"": (-100.0, 99.22, float),"
+K0214,apps/wired/wired/composition.py,137,9795663512,,"""ltft_load_pct"": (-100.0, 99.22, float),"
+K0215,apps/wired/wired/composition.py,138,cdec61a764,,"""calc_load_wot_pct"": (0.0, 100.0, float),"
+K0216,apps/wired/wired/composition.py,139,08380fb4f2,,"""fuel_rail_pressure_load_kpa"": (0.0, 250000.0, float),"
+K3797,apps/wired/wired/composition.py,140,64233b1a10,,"""fuel_rail_pressure_desired_load_kpa"": (0.0, 250000.0, float),"
+K0217,apps/wired/wired/composition.py,141,02c95efdfb,,"""wideband_lambda_wot"": (0.0, 3.0, float),"
+K0218,apps/wired/wired/composition.py,142,22dab11262,,"""co2_idle_pct"": (0.0, 22.0, float),"
+K0219,apps/wired/wired/composition.py,143,b60c1a6634,,"""tailpipe_o2_elevation_pct"": (0.0, 22.0, float),"
+K0220,apps/wired/wired/composition.py,144,3ce532c679,,"""downstream_o2_v"": (0.0, 1.5, float),"
+K0221,apps/wired/wired/composition.py,145,8c6b55807a,,"""propane_trim_shift_pct"": (-100.0, 100.0, float),"
+K0222,apps/wired/wired/composition.py,146,101ad2af5f,,"""stored_dtc_count"": (0, 100, int),"
+K0223,apps/wired/wired/composition.py,147,6e82e23fea,,"""pending_dtc_count"": (0, 100, int),"
+K0224,apps/wired/wired/composition.py,148,6162969abe,,"""permanent_dtc_count"": (0, 100, int),"
+K0225,apps/wired/wired/composition.py,149,0a8e814274,,"""mode06_min_margin_pct"": (-100.0, 100.0, float),"
+K0226,apps/wired/wired/composition.py,150,83cf31c06a,,"""warmup_cycles_since_clear"": (0, 255, int),"
+K0227,apps/wired/wired/composition.py,151,f45e04a7e3,,"""miles_since_clear"": (0, 65535, int),"
+K0228,apps/wired/wired/composition.py,485,2c309b56b5,NON_DOMAIN,"if obd_inputs.get(""number_of_banks"") == 2:"
+K0229,apps/wired/wired/composition.py,536,28e36a5c73,,if len(vin_for_metadata) != 17:
+K0230,apps/wired/wired/composition.py,555,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0231,apps/wired/wired/composition.py,636,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
+K0232,apps/wired/wired/composition.py,646,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
+K0233,apps/wired/wired/composition.py,647,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0234,apps/wired/wired/composition.py,648,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
+K0235,apps/wired/wired/composition.py,781,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
+K0236,apps/wired/wired/composition.py,808,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
+K0237,apps/wired/wired/composition.py,860,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
+K0238,apps/wired/wired/composition.py,866,22125bb70d,,"""cylinder_count"": 4,"
+K0239,apps/wired/wired/composition.py,867,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
+K0240,apps/wired/wired/composition.py,868,20c464adbc,,"""engine_displacement_liters"": 2.0,"
 K0244,apps/wired/wired/run_case.py,12,4345c88c4e,NON_DOMAIN,APP_ROOT = Path(__file__).resolve().parents[1]
 K0245,apps/wired/wired/run_case.py,13,f262874aa2,NON_DOMAIN,WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 K0246,apps/wired/wired/run_case.py,31,e4e3d7248c,NON_DOMAIN,"sys.path.insert(0, path)"
@@ -779,8 +779,8 @@ K0786,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,6,89dad92936,NON
 K0787,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,34,b4778d5cac,NON_DOMAIN,- blue_smoke_on_cold_start_clears   # valve-stem seals: cold-start cloud that clears on driving (P_NEW_10)
 K0788,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,35,40b9ff7e2f,NON_DOMAIN,"- blue_smoke_under_acceleration     # piston rings / turbo seal: worsens under load (P_NEW_09, P_NEW_13)"
 K0789,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,36,51e90313a7,NON_DOMAIN,- oil_loss_no_visible_smoke         # PCV stuck-open / slow consumption: oil loss without obvious smoke (P_NEW_11)
-K3798,apps/wired/wired/composition.py,472,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
-K3799,apps/wired/wired/composition.py,478,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
+K3798,apps/wired/wired/composition.py,542,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
+K3799,apps/wired/wired/composition.py,548,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
 K3800,apps/ui/ui_payload.py,113,218e44d7af,,ADV_KM_SINCE_CLEAR_MAX = 65535
 K3801,apps/ui/ui_payload.py,114,617cf0088e,,KM_PER_MILE = 1.609344
 K3802,labs/obdlab/obdlab/config/obd_translation_rules.yaml,17,c0e032350c,,tolerance_pct: 10
@@ -789,14 +789,16 @@ K3804,labs/obdlab/obdlab/config/obd_translation_rules.yaml,32,6d9391bda8,,value:
 K3805,labs/obdlab/obdlab/config/obd_translation_rules.yaml,37,fbe92a5804,,"source: ""IDLE_RPM_SOLUTION.md decision 2 (EU 2000 floor; default 2500-3000)"""
 K3806,labs/obdlab/obdlab/core/ve_engine.py,51,c8cc450355,,_VE_PCT_MIN = 0.0              # wiki: §6.4 — lower payload bound (payload.py ve_pct ge=0.0)
 K3807,labs/obdlab/obdlab/core/ve_engine.py,52,94f1d14698,,_VE_PCT_MAX = 200.0            # wiki: §6.4 — upper payload bound (payload.py ve_pct le=200.0)
-K3808,labs/obdlab/obdlab/core/ve_engine.py,106,c6dd33fa69,,"return (0.0, maf_status, map_status, VEValidity.UNKNOWN)"
-K3809,labs/obdlab/obdlab/core/ve_engine.py,126,e043704f16,NON_DOMAIN,if rpm > 0 and (maf == 0.0 or map_kpa == 0.0):
-K3810,labs/obdlab/obdlab/core/ve_engine.py,127,f962941a3e,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
-K3811,labs/obdlab/obdlab/core/ve_engine.py,151,20a89c47bb,NON_DOMAIN,if rpm > 0 and map_kpa == 0.0:
-K3812,labs/obdlab/obdlab/core/ve_engine.py,152,fc63326f3f,,"return (0.0, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
-K3813,labs/obdlab/obdlab/core/ve_engine.py,189,893192facd,NON_DOMAIN,if rpm > 0 and maf == 0.0:
-K3814,labs/obdlab/obdlab/core/ve_engine.py,190,7bbcee9ee9,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)"
+K3808,labs/obdlab/obdlab/core/ve_engine.py,107,c6dd33fa69,,"return (0.0, maf_status, map_status, VEValidity.UNKNOWN)"
+K3809,labs/obdlab/obdlab/core/ve_engine.py,128,e043704f16,NON_DOMAIN,if rpm > 0 and (maf == 0.0 or map_kpa == 0.0):
+K3810,labs/obdlab/obdlab/core/ve_engine.py,129,f962941a3e,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
+K3811,labs/obdlab/obdlab/core/ve_engine.py,153,20a89c47bb,NON_DOMAIN,if rpm > 0 and map_kpa == 0.0:
+K3812,labs/obdlab/obdlab/core/ve_engine.py,154,fc63326f3f,,"return (0.0, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
+K3813,labs/obdlab/obdlab/core/ve_engine.py,191,893192facd,NON_DOMAIN,if rpm > 0 and maf == 0.0:
+K3814,labs/obdlab/obdlab/core/ve_engine.py,192,7bbcee9ee9,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)"
 K3851,apps/ui/app.py,935,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
 K3852,apps/ui/app.py,937,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
 K3853,labs/obdlab/obdlab/core/pid_ingestion_validator.py,28,517a28c549,,_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
 K3854,labs/obdlab/obdlab/core/pid_ingestion_validator.py,29,a20bf65ca9,,_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
+K3858,labs/obdlab/obdlab/core/o2_normalizer.py,37,c93b0d31df,,_PID_MIN_VOLTAGE      = 0.0    # SAE J1979 PID $14 byte A = 0
+K3859,labs/obdlab/obdlab/core/o2_normalizer.py,38,a886acaeed,,_PID_MAX_VOLTAGE      = 1.275  # SAE J1979 PID $14 byte A = 255 × 0.005 V

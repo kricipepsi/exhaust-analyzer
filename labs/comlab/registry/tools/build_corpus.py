@@ -9,6 +9,7 @@ Idempotent — re-running on the same inputs produces the same outputs.
 from __future__ import annotations
 
 import csv
+import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -255,6 +256,18 @@ PIPELINE_BUG_PHASES = {
 }
 
 
+_DTC_SPLIT = re.compile(r"[,|;]")
+
+
+def split_dtcs(dtcs_raw: str) -> list[str]:
+    """Split a master-CSV ``dtcs`` cell on ``,``, ``|`` or ``;`` (T-AUD-777 D1).
+
+    Tokens are kept as written: an invalid-input case (for example ``case_011``, ``GARBAGE``) carries a non-DTC token
+    on purpose.
+    """
+    return [token.strip() for token in _DTC_SPLIT.split(dtcs_raw or "") if token.strip()]
+
+
 def classify_case(
     csv_row: dict,
     blueprint: dict | None,
@@ -264,7 +277,7 @@ def classify_case(
     cid = csv_row["case_id"]
     family = csv_row.get("expected_top_fault_family", "") or ""
     dtcs_raw = csv_row.get("dtcs", "") or ""
-    dtcs_list = [d.strip() for d in dtcs_raw.split(",") if d.strip()] if dtcs_raw else []
+    dtcs_list = split_dtcs(dtcs_raw)
     bp = blueprint or {}
     phase = bp.get("phase", "unknown")
 
@@ -315,7 +328,9 @@ def classify_case(
         )
 
     # RULE: Verify family is in petrol v1 scope
-    if family and family not in PETROL_V1_FAMILIES and family not in NEW_FAMILY_NAMES:
+    # T-AUD-777 D3: a blank family is out of scope too, except an invalid-input case (its family is blank by design).
+    invalid_input_case = not family and csv_row.get("expected_top_fault", "") == "invalid_input"
+    if family not in PETROL_V1_FAMILIES and family not in NEW_FAMILY_NAMES and not invalid_input_case:
         return CaseMeta(
             case_id=cid, expected_top_fault_family=family,
             disposition="drop",

@@ -21,6 +21,7 @@ from pydantic import UUID4, BaseModel, Field, field_validator, model_validator
 from comlab.schemas.vocabulary import (
     DTC_REGEX,
     AirMeteringStrategy,
+    ChemicalSignature,
     DownstreamTrimRole,
     DTCRoutingTag,
     EngineStateBucket,
@@ -173,7 +174,7 @@ class SessionMetadata(BaseModel):
 class GasLabPayload(BaseModel):
     """Output fragment produced by the GasLab module (gas_lab_fresh package).
 
-    ``chemical_state`` is the 34-value canonical fault label (ChemicalSignature).
+    ``chemical_state`` is a canonical fault label: a ``ChemicalSignature`` value (T-AUD-778 D6, D8).
     ``sample_validity`` is the triangle-gate verdict consumed by COMLab's
     lab-pipeline aggregator Stage A fatal gate (ERR-ABORT-001 when INVALID).
     """
@@ -203,6 +204,14 @@ class GasLabPayload(BaseModel):
     # decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
     pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)
     pre_post_cat_co_delta_pct: float | None = Field(default=None, ge=0.0)
+
+    @field_validator("chemical_state")
+    @classmethod
+    def _chemical_state_is_signature(cls, v: str) -> str:
+        """T-AUD-778 D6: refuse a label outside ChemicalSignature; the field stays a plain ``str``."""
+        if v not in ChemicalSignature.__members__.values():
+            raise ValueError(f"chemical_state {v!r} is not a ChemicalSignature value")
+        return v
 
 
 class FreezeFramePIDs(BaseModel):
@@ -437,6 +446,21 @@ class OBDLiveDataPayload(BaseModel):
     # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
     clear_counters_unsupported_bool: bool | None = Field(default=None)
     # consumer: registry integration_shim HealthConfirmationState branch — T-V3-P4-C9B
+
+    @field_validator(
+        "stored_dtc_count",
+        "pending_dtc_count",
+        "permanent_dtc_count",
+        "warmup_cycles_since_clear",
+        "miles_since_clear",
+        mode="before",
+    )
+    @classmethod
+    def _counter_not_bool(cls, v: Any) -> Any:
+        """T-AUD-778 D5: a bool is not a count (composition.py::_parse_bounded_number rejects it too)."""
+        if isinstance(v, bool):
+            raise ValueError("a C9 counter must be a whole number, not a bool")
+        return v
 
 
 class SecondOperatingPointFrame(BaseModel):

@@ -1080,7 +1080,7 @@ with col_verdict:
 
             # Performance analytics details
             with st.expander("📊 Performance & Perception Analytics", expanded=False):
-                st.markdown(f"**Kinetic Power Loss:** `{analytics.kinetic_power_loss_pct:.1f} %`")
+                st.markdown(f"**Kinetic Power Loss:** `{analytics.kinetic_power_loss_pct:.1f} %`" if analytics.kinetic_power_loss_pct is not None else "**Kinetic Power Loss:** `N/A`")
                 st.markdown(f"**Catalyst Conversion Index:** `{analytics.catalyst_efficiency_index_pct:.1f} %`" if analytics.catalyst_efficiency_index_pct is not None else "**Catalyst Conversion Index:** `N/A`")
                 st.markdown(f"**Lambda Perception Delta:** `{analytics.lambda_perception_delta:.3f}`")
                 st.markdown(f"**O₂ Sensor Bias Verdict:** `{analytics.o2_sensor_bias_verdict or 'NONE'}`")

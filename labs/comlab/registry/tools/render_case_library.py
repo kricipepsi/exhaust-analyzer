@@ -7,6 +7,7 @@ Emits a static, self-contained HTML case library grouped by family under docs/ca
 
 import csv
 import json
+import re
 import html
 from pathlib import Path
 
@@ -626,8 +627,8 @@ def main(output_path: Path | None = None) -> None:
                     else:
                         dtc_badges = [str(dtc_list)]
                 except Exception:
-                    # Fallback to splitting by comma
-                    dtc_badges = [d.strip() for d in dtcs_raw.split(",") if d.strip()]
+                    # Fallback: split on , | ; (T-AUD-777 D2; the same delimiter set as build_corpus.split_dtcs)
+                    dtc_badges = [d.strip() for d in re.split(r"[,|;]", dtcs_raw) if d.strip()]
 
             # Expected
             expected_fault = case.get("expected_top_fault", "")
@@ -712,7 +713,7 @@ def main(output_path: Path | None = None) -> None:
 
         // Search logic
         searchInput.addEventListener('input', () => {
-            const query = searchInput.value.toLowerCase().strip();
+            const query = searchInput.value.toLowerCase().trim();
             
             // Loop through each case card
             cards.forEach(card => {

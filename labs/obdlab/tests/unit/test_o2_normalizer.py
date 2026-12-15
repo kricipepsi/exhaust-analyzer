@@ -88,8 +88,8 @@ def test_narrowband_zone_boundaries(normalizer, volts, expected_lambda):
 @pytest.mark.parametrize("volts,expected_lambda", [
     (0.09, 1.05),   # wiki: §11 — below minimum hardware voltage → clamped lean
     (0.91, 0.95),   # wiki: §11 — above maximum hardware voltage → clamped rich
-    (1.50, 0.95),   # wiki: §11 — far above max → clamped rich
-    (-0.10, 1.05),  # wiki: §11 — negative voltage → clamped lean
+    (1.275, 0.95),  # wiki: §11 — J1979 PID maximum → clamped rich (1.5 V now raises, T-AUD-812)
+    (0.0, 1.05),    # wiki: §11 — J1979 PID minimum → clamped lean (-0.1 V now raises, T-AUD-812)
 ])
 def test_narrowband_out_of_range_degrade(normalizer, volts, expected_lambda):
     """Voltage outside [0.10, 0.90] returns O2_CHANNEL_FAULT with clamped lambda."""

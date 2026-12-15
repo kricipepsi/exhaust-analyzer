@@ -56,6 +56,15 @@
           "tier": "GATING",
           "units": "lambda",
           "wiki_ref": "master_gas_guide \u00a72"
+        },
+        {
+          "pid": "ect_c",
+          "operator": "lt",
+          "value": 120.0,
+          "tier": "GATING",
+          "absent_ok": true,
+          "units": "degC",
+          "wiki_ref": "OBD_VOCABULARY \u00a723.1"
         }
       ],
       "dtc_evidence": [

@@ -125,7 +125,7 @@ class PerformanceAnalytics(BaseModel):
 
     Consumer: PRD §5.4 analytics panel; source: LLD §3.3 response schema.
     """
-    kinetic_power_loss_pct: float = Field(..., ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7
+    kinetic_power_loss_pct: float | None = Field(..., ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7
     catalyst_efficiency_index_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)  # lld: §7 — None when downstream_o2_present == False
     lambda_perception_delta: float  # lld: §3.3 — signed: OBD lambda - GASLab lambda; consumer: UI Lambda Δ metric + sensor-bias classifier
     o2_sensor_bias_verdict: Optional[str] = None  # lld: §3.3 — O2_SENSOR_BIASED_LOW / O2_SENSOR_BIASED_HIGH / None; consumer: fault-atlas router Stage B + UI perception panel

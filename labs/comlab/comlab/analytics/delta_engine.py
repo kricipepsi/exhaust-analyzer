@@ -316,11 +316,14 @@ class DeltaEngine:
     ) -> DeltaValidityVerdict:
         """Both frames must pass vsum / dilution / RPM-settle before a delta is trusted."""
         gas = request.gas_lab_output
-        low_valid, low_reason = DeltaEngine._frame_gas_valid(
-            gas.gas_hc, gas.gas_co, gas.gas_co2, gas.gas_o2, gas.gas_nox
-        )
+        if gas is None:  # T-AUD-774 D2: no low-frame gas reading (will_not_start) -> not gas-gated, as an absent channel
+            low_valid, low_reason = DeltaEngine._frame_gas_valid(None, None, None, None, None)
+        else:
+            low_valid, low_reason = DeltaEngine._frame_gas_valid(
+                gas.gas_hc, gas.gas_co, gas.gas_co2, gas.gas_o2, gas.gas_nox
+            )
         # GASLab's own triangle-gate verdict on the low frame is authoritative when present.
-        if gas.sample_validity == SampleValidity.INVALID:
+        if gas is not None and gas.sample_validity == SampleValidity.INVALID:
             low_valid, low_reason = False, "low frame sample_validity=INVALID"
 
         elev_valid, elev_reason = DeltaEngine._frame_gas_valid(
@@ -365,13 +368,14 @@ class DeltaEngine:
             return True, "gas channel absent — not gas-gated"
         # HC ppm → % volume (1 % = 10 000 ppm); NOx ppm → %.
         # wiki: delta-relations/08 — validity vsum is computed in % volume.
-        hc_pct = (hc or 0) / 10000.0
-        nox_pct = (nox or 0) / 10000.0
-        vsum = hc_pct + co + co2 + o2 + nox_pct
-        if vsum < DeltaEngine._VSUM_MIN:
-            return False, f"vsum {vsum:.1f} < {DeltaEngine._VSUM_MIN} (dilution)"
-        if vsum > DeltaEngine._VSUM_MAX:
-            return False, f"vsum {vsum:.1f} > {DeltaEngine._VSUM_MAX} (near-ambient/exhaust leak)"
+        # T-AUD-774 D3: an absent HC or NOx channel is not 0 ppm; the vsum gate needs all five channels, so it is
+        # skipped (not gas-gated on the missing channel) and the CO+CO2 dilution check below still runs.
+        if hc is not None and nox is not None:
+            vsum = hc / 10000.0 + co + co2 + o2 + nox / 10000.0
+            if vsum < DeltaEngine._VSUM_MIN:
+                return False, f"vsum {vsum:.1f} < {DeltaEngine._VSUM_MIN} (dilution)"
+            if vsum > DeltaEngine._VSUM_MAX:
+                return False, f"vsum {vsum:.1f} > {DeltaEngine._VSUM_MAX} (near-ambient/exhaust leak)"
         if (co + co2) <= DeltaEngine._DILUTION_COCO2_MIN:
             return False, f"CO+CO2 {co + co2:.1f} ≤ {DeltaEngine._DILUTION_COCO2_MIN} (dilution)"
         return True, "valid"
@@ -476,6 +480,8 @@ class DeltaEngine:
             return DeltaGasResult(gas_profile="ABSTAIN")  # wiki: SWEEP_MANIFEST §7 — band mismatch
 
         gas = request.gas_lab_output
+        if gas is None:
+            return DeltaGasResult(gas_profile="ABSTAIN")  # T-AUD-774 D2: no low-frame gas reading, no gas delta
         d_hc = DeltaEngine._isub(frame.gas_hc, gas.gas_hc)
         d_co = DeltaEngine._fsub(frame.gas_co, gas.gas_co)
         d_co2 = DeltaEngine._fsub(frame.gas_co2, gas.gas_co2)

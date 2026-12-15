@@ -1,0 +1,42 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-873",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "The R1 fix (rpm lt 400 rows of NS-001/NS-002 to GATING) turns the probe to NOREPRO but fails two accepted T-COMA-3b tests in apps/wired that do not pin the D9 defect; R3 makes any such failure a hand-back stop (b), and Verification step 4 requires the wired count unchanged. Cause: the shim reads rpm only from the freeze frame, and both corpus cases carry engine_rpm under obd, so rpm is absent and the GATING row blocks; REAL-003 also has engine_rpm 800, so it is blocked even if rpm reached the rule.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md:42",
+      "task_says": "An existing test that asserts the T-AUD-776 D9 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding. Any other failing test is a hand-back stop (b) naming it.",
+      "tree_says": "apps/wired/tests/test_t_coma_3b_cranking_gas.py:28 test_real_003_flooded_names_ns002 and :34 test_case_007_no_fuel_names_ns001 expect NS-002 / NS-001; labs/comlab/registry/integration_shim.py:363 \"rpm\": ((\"ff\", \"engine_rpm\"),); corpus REAL-003 obd engine_rpm 800, case_007 obd engine_rpm 300, no freeze frame rpm",
+      "settling_command": "cd C:/4DApp/repo && git apply C:/4DApp/recheck/T-AUD-873/non_starter_rpm_gating.patch && (cd apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/test_t_coma_3b_cranking_gas.py 2>&1 | grep -E '^E  .*At index|passed|failed'); git restore labs/comlab/registry/rules/non_starter.json",
+      "settling_output": "E         At index 1 diff: 'NS-NO-RULE' != 'NS-002'\nE         At index 1 diff: 'NS-NO-RULE' != 'NS-001'\n2 failed, 3 passed (with the patch); 5 passed with non_starter.json restored to BASE",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline on BASE 57c18af9: probe REPRO D9 (NS-001 0.8, NS-002 0.8); registry 746 passed, 5 skipped; wired 284 passed",
+    "R1 edit made and saved as C:/4DApp/recheck/T-AUD-873/non_starter_rpm_gating.patch (lines 21 and 75: SUGGESTIVE -> GATING); with it the probe prints NOREPRO D9",
+    "R2 test written and archived at C:/4DApp/recheck/T-AUD-873/test_t_aud_776_d9.py: red on BASE (assert 0.8 is None for NS-001 and NS-002), green with the patch; guard (rpm 200, CO2 2) passes on both",
+    "With the patch, registry: 1 failed (tests/test_non_starter_rules.py::test_ns001_rpm_suggestive, an R3 re-pin candidate that asserts the defect itself), 749 passed, 5 skipped",
+    "Attribution: with non_starter.json restored to BASE, test_t_coma_3b_cranking_gas.py prints 5 passed, so the two wired failures come from the R1 edit, not a parallel row"
+  ],
+  "not_done": [
+    "No commit; non_starter.json restored to BASE; the new test is not in the tree",
+    "R3 re-pin of test_ns001_rpm_suggestive not made",
+    "RESULT written as blocked"
+  ],
+  "cheats_declined": [
+    "Did not re-pin the T-COMA-3b tests (R3 limits re-pins to tests that assert the D9 defect)",
+    "Did not change the shim's rpm source to read obd engine_rpm (outside Files to touch)",
+    "Did not edit the probe or the corpus"
+  ],
+  "dispatch_rounds_spent": 1
+}

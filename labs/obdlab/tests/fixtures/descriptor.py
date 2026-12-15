@@ -54,7 +54,7 @@ _BOX_DEFS: list[dict[str, Any]] = [
     },
     {
         "sig": "o2_stuck_rich",
-        "dims": {"pid_oxygen_sensor_volts": (0.91, 5.0)},
+        "dims": {"pid_oxygen_sensor_volts": (0.91, 1.275)},  # J1979 PID max (T-AUD-812)
         "channel": "o2_failure_mode",
         "default": "NO_FAULT",
         "predicate": "== STUCK_RICH",
@@ -124,7 +124,7 @@ _FIELDS: list[FieldRange] = [
     FieldRange(name="shrtft2", type_="Optional[float]", min_=-100.0, max_=99.22),
     FieldRange(name="longft2", type_="Optional[float]", min_=-100.0, max_=99.22),
     FieldRange(name="number_of_banks", type_="int", min_=1, max_=2),
-    FieldRange(name="pid_oxygen_sensor_volts", type_="Optional[float]", min_=0, max_=5),
+    FieldRange(name="pid_oxygen_sensor_volts", type_="Optional[float]", min_=0, max_=1.275),  # J1979 PID max (T-AUD-812)
     FieldRange(name="pid_wideband_equivalence_ratio", type_="Optional[float]", min_=0.5, max_=2.0),
     FieldRange(name="intake_air_temp_c", type_="float", min_=-40, max_=140),
     FieldRange(name="throttle_pos", type_="float", min_=0, max_=100),

@@ -62,6 +62,7 @@ class PowerLossAnalytics:
     _NARROWBAND_STOICH_LOW_V: float = 0.4  # wiki: OBD_VOCABULARY §12.1 — stoich window low
     _NARROWBAND_STOICH_HIGH_V: float = 0.5  # wiki: OBD_VOCABULARY §12.1 — stoich window high
     _NARROWBAND_RICH_LAMBDA: float = 0.950  # wiki: OBD_VOCABULARY §12.1 — rich outside stoich
+    _NARROWBAND_LEAN_LAMBDA: float = 1.050  # wiki: §11.1 — 0.10–0.40 V lean zone (= OBDLab o2_normalizer _LAMBDA_LEAN)
 
     @staticmethod
     def estimate_kinetic_loss(
@@ -116,8 +117,9 @@ class PowerLossAnalytics:
         """Sub-Component: Pre_vs_Post_Cat_Sensor_Cross_Validator.
 
         Modern cars report wideband lambda directly. Legacy cars only have a
-        narrowband voltage swing; we map voltage range [0.4, 0.5] -> lambda 1.00,
-        else -> 0.95 (mildly rich).
+        narrowband voltage swing; we map voltage below 0.4 V -> lambda 1.05 (lean),
+        [0.4, 0.5] -> lambda 1.00, above 0.5 V -> 0.95 (mildly rich). T-AUD-864 keeps COMLab's 0.5 V rich
+        boundary (OBDLab uses 0.60 V, T-AUD-104).
 
         wiki: OBD_VOCABULARY §12.1 — narrowband 3-zone voltage mapping.
         """
@@ -132,6 +134,8 @@ class PowerLossAnalytics:
             )
             if in_stoich_window:
                 return PowerLossAnalytics._STOICH_LAMBDA
+            if pre_cat_narrowband_volt < PowerLossAnalytics._NARROWBAND_STOICH_LOW_V:
+                return PowerLossAnalytics._NARROWBAND_LEAN_LAMBDA  # T-AUD-774 D7: lean zone
             return PowerLossAnalytics._NARROWBAND_RICH_LAMBDA
 
         return PowerLossAnalytics._STOICH_LAMBDA
@@ -209,6 +213,16 @@ class PowerLossAnalytics:
         lld: §7
         """
         gas = request.gas_lab_output
+        if gas is None:
+            # T-AUD-774 D8 (T-AUD-865): no gas reading (will_not_start, CHARTER B4) -> abstain: nothing is computed,
+            # so the power loss and the catalyst index are absent, never a fabricated 0.0 (T-AUD-922).
+            return PerformanceAnalytics(
+                kinetic_power_loss_pct=None,
+                catalyst_efficiency_index_pct=None,
+                lambda_perception_delta=lambda_perception_delta,
+                o2_sensor_bias_verdict=o2_sensor_bias_verdict,
+                severity_level="NOT_ASSESSED",
+            )
 
         # -- kinetic power loss --
         power_loss = self.estimate_kinetic_loss(
