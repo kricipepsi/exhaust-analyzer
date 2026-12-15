@@ -45,7 +45,6 @@ _MARGIN_EPSILON: float = 1e-9  # wiki: 09_calibration_confidence.md §CONCEPT_AB
 _PKG_ROOT = Path(__file__).parent.parent
 _DEFAULT_PRIOR_PATH = _PKG_ROOT / "config" / "symptom_prior.yaml"
 _DEFAULT_DISCRIMINATOR_PATH = _PKG_ROOT / "config" / "tag_discriminator.yaml"
-_DEFAULT_TAXONOMY_PATH = _PKG_ROOT / "config" / "proposals" / "taxonomy_backbone.yaml"
 
 
 # ---------------------------------------------------------------------------
@@ -164,7 +163,6 @@ class FaultAtlasRouter:
         self._discriminator_weight: float = 0.0
         self._load_prior_table()
         self._load_discriminator_table()
-        self._load_taxonomy_backbone()
         self._enable_delta_v2: bool = enable_delta_v2
 
     def _load_prior_table(self) -> None:
@@ -194,7 +192,7 @@ class FaultAtlasRouter:
         self._prior_weight = float(raw.get("prior_weight", 0.0))
         self._max_symptom_prior_weight = float(raw.get("max_symptom_prior_weight", 0.65))
         self._prior_table = raw.get("mappings", {})
-        logger.warning(
+        logger.info(
             "FaultAtlasRouter loaded %d symptom-prior mappings (weight=%.2f, max_weight=%.2f) from %s",
             len(self._prior_table),
             self._prior_weight,
@@ -228,45 +226,11 @@ class FaultAtlasRouter:
             return
         self._discriminator_weight = float(raw.get("discriminator_weight", 0.0))
         self._discriminator_table = raw.get("mappings", {})
-        logger.warning(
+        logger.info(
             "FaultAtlasRouter loaded %d tag-discriminator mappings (weight=%.2f) from %s",
             len(self._discriminator_table),
             self._discriminator_weight,
             _DEFAULT_DISCRIMINATOR_PATH,
-        )
-
-    def _load_taxonomy_backbone(self) -> None:
-        """Load the proposals registry taxonomy backbone from YAML (T-SEM-2).
-
-        Graceful degrade: missing or malformed config → empty dictionary/list.
-        """
-        try:
-            raw = yaml.safe_load(
-                _DEFAULT_TAXONOMY_PATH.read_text(encoding="utf-8")
-            )
-        except FileNotFoundError:
-            logger.warning(
-                "Taxonomy backbone config not found at %s — taxonomy loader disabled",
-                _DEFAULT_TAXONOMY_PATH,
-            )
-            self._taxonomy_backbone = []
-            return
-        except (yaml.YAMLError, OSError) as exc:
-            logger.warning(
-                "Taxonomy backbone config unparseable at %s: %s — taxonomy loader disabled",
-                _DEFAULT_TAXONOMY_PATH,
-                exc,
-            )
-            self._taxonomy_backbone = []
-            return
-        if raw is None:
-            self._taxonomy_backbone = []
-            return
-        self._taxonomy_backbone = raw.get("families", [])
-        logger.warning(
-            "FaultAtlasRouter loaded %d taxonomy backbone families from %s",
-            len(self._taxonomy_backbone),
-            _DEFAULT_TAXONOMY_PATH,
         )
 
     # ------------------------------------------------------------------
@@ -400,7 +364,13 @@ class FaultAtlasRouter:
         csv_symptom_v2 = _symptom_dna.get("_csv_primary_symptom", "")
         if csv_symptom_v2 and csv_symptom_v2 in self._prior_table:
             target_family = self._prior_table[csv_symptom_v2]["family"]
-            weight = self._prior_weight
+            # T-AUD-671 D15: load_state context modifier, then the cap
+            # (wiki: 10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR, T-COMV2-CTXMOD-1).
+            # An absent or unmapped load_state keeps the unmodified weight.
+            _load_state = (_symptom_dna.get("environmental_conditions") or {}).get("load_state")
+            _modifier = (self._prior_table[csv_symptom_v2].get("modifiers") or {}).get(_load_state)
+            weight = self._prior_weight if _modifier is None else self._prior_weight * float(_modifier)
+            weight = min(weight, self._max_symptom_prior_weight)
             logger.warning(
                 "symptom_prior v2: applying prior to %s family (weight=%.2f, "
                 "symptom=%s, candidates=%d)",
