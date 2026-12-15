@@ -25,7 +25,7 @@ labs/gaslab/gaslab/rule_engine.py, ranking.py, gaslab tests. Parallel with T-AUD
 T-AUD-921: GASLab specificity metric not dominated by ppm-scale gases.
 
 ### Cold read ###
-skipped, plan-gated: plan REQUIRED.
+skipped, plan-gated: plan REQUIRED (approved 2026-12-15).
 
 ### Correction history ###
-(none)
+- 2026-12-15 plan correction 01: plan M2p approved with C1-C4 after Opus 5.5 read-only plan review (PROCEED); Codex paused to 2026-12-19.
