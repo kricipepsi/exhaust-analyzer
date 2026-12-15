@@ -126,7 +126,7 @@ faults:
     signature:
       hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.3 — < 300 ppm
       co:  { min: 0.0, max: 0.1 }     # wiki: GAS_WIKI §7.3 — < 0.1 %
-      co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — < 13 %; T-AUD-979
+      co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — ≤ 13.6 % (dry mass balance at o2 2.5); T-AUD-979
       o2:  { min: 2.5, max: 22.0 }    # wiki: GAS_WIKI §7.3 — > 2.5 %, vocab: GAS_VOCABULARY §10.4 mild_lean
       nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.3 — very high under load; variable at idle
       lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.3 — > 1.05, vocab: GAS_VOCABULARY §10.7

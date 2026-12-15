@@ -408,7 +408,7 @@ W0410,C0378,wiki/05_fault_atlas_part_a.md,44,O2,< 0.5,% vol,RICH_MIXTURE,DIAGNOS
 W0411,C0378,wiki/05_fault_atlas_part_a.md,44,lambda,< 0.97,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,RESOLVED wiki edit (was < 0.95)
 W0412,C0379,wiki/05_fault_atlas_part_a.md,49,HC,< 300,ppm,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0413,C0379,wiki/05_fault_atlas_part_a.md,49,CO,≤ 0.5,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
-W0414,C0379,wiki/05_fault_atlas_part_a.md,49,CO2,< 13,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
+W0414,C0379,wiki/05_fault_atlas_part_a.md,49,CO2,≤ 13.6,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0415,C0379,wiki/05_fault_atlas_part_a.md,49,O2,> 2.5,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0416,C0379,wiki/05_fault_atlas_part_a.md,49,lambda,> 1.05,-,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,,
 W0417,C0380,wiki/05_fault_atlas_part_a.md,55,HC,> 1000,ppm,IGNITION_MISFIRE,DIAGNOSTIC_THRESHOLD,,
@@ -1470,7 +1470,7 @@ W1486,C1269,gaslab/data/gas_lab_ontology.yaml,119,NOx,0 – 100,ppm,"RICH_MIXTUR
 W1487,C1270,gaslab/data/gas_lab_ontology.yaml,120,lambda,0.5 – 0.97,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,maximum 0.97 differs from the wiki RICH_MIXTURE λ < 0.95 (W0411)
 W1488,C1273,gaslab/data/gas_lab_ontology.yaml,127,HC,0 – 300,ppm,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0412,
 W1489,C1274,gaslab/data/gas_lab_ontology.yaml,128,CO,0.0 – 0.1,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0413,
-W1490,C1275,gaslab/data/gas_lab_ontology.yaml,129,CO2,0.0 – 13.0,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0414,
+W1490,C1275,gaslab/data/gas_lab_ontology.yaml,129,CO2,0.0 – 13.6,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0414,
 W1491,C1276,gaslab/data/gas_lab_ontology.yaml,130,O2,2.5 – 22.0,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0415,
 W1492,C1277,gaslab/data/gas_lab_ontology.yaml,131,NOx band (unconstrained),0 – 5000,ppm,"LEAN_MIXTURE, idle baseline",INTERNAL_PARAMETER,,
 W1493,C1278,gaslab/data/gas_lab_ontology.yaml,132,lambda,1.05 – 2.5,-,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0416,
@@ -1544,11 +1544,11 @@ W1560,C1370,gaslab/data/gas_lab_ontology.yaml,276,lambda (chem),0.5 – 1.0,-,O2
 W1561,C1371,gaslab/data/gas_lab_ontology.yaml,279,,,,,NON_DOMAIN,,
 W1562,C1374,gaslab/data/gas_lab_ontology.yaml,284,,,,,NON_DOMAIN,,
 W1563,C1376,gaslab/data/gas_lab_ontology.yaml,288,HC,0 – 100,ppm,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1564,C1377,gaslab/data/gas_lab_ontology.yaml,289,CO,0.0 – 0.2,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1565,C1378,gaslab/data/gas_lab_ontology.yaml,290,CO2,13.0 – 16.0,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1566,C1379,gaslab/data/gas_lab_ontology.yaml,291,O2,0.5 – 2.0,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1564,C1377,gaslab/data/gas_lab_ontology.yaml,289,CO,0.0 – 0.3,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,W1773,
+W1565,C1378,gaslab/data/gas_lab_ontology.yaml,290,CO2,11.3 – 14.6,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,W1775,
+W1566,C1379,gaslab/data/gas_lab_ontology.yaml,291,O2,1.1 – 5.5,% vol,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,W1774,
 W1567,C1380,gaslab/data/gas_lab_ontology.yaml,292,NOx,0 – 500,ppm,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1568,C1381,gaslab/data/gas_lab_ontology.yaml,293,lambda (chem),1.0 – 2.5,-,O2_SENSOR_BIASED_HIGH,DIAGNOSTIC_THRESHOLD,W0485,
+W1568,C1381,gaslab/data/gas_lab_ontology.yaml,293,lambda (chem),1.05 – 1.33,-,O2_SENSOR_BIASED_HIGH,DIAGNOSTIC_THRESHOLD,W1771,
 W1569,C1384,gaslab/data/gas_lab_ontology.yaml,300,HC,35 – 300,ppm,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,the wiki gives HC 150–300 ppm for this fault (W0487)
 W1570,C1385,gaslab/data/gas_lab_ontology.yaml,301,CO,0.1 – 1.0,% vol,"WORN_ENGINE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1571,C1386,gaslab/data/gas_lab_ontology.yaml,302,CO2,11.0 – 14.4,% vol,WORN_ENGINE,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 11–13 % for this fault (W0488); RESOLVED T-AUD-157 (was 13.0 – 16.0)

@@ -376,7 +376,7 @@ C0375,wiki/05_fault_atlas_part_a.md,31,d8b2b911ac,NON_DOMAIN,# 5. Fault Signatur
 C0376,wiki/05_fault_atlas_part_a.md,33,672a2aa639,NON_DOMAIN,"> **Chunk summary.** Sixteen `chemical_state` entities. Each is a typed record (gas vector + DNA gate + match class + discriminator + cross-refs). Numeric thresholds are normative; directional patterns are the lookup key. `match_class` feeds the confidence ceiling (→ CONCEPT_CONFIDENCE_CEILING, GASWIKI-10)."
 C0377,wiki/05_fault_atlas_part_a.md,39,67fb036c07,,- **gas_vector:** HC 0–35 ppm | CO 0–0.3 % | CO₂ 14.5–16 % | O₂ 0–0.5 % | NOₓ ≤ 50 ppm | λ 0.97–1.03
 C0378,wiki/05_fault_atlas_part_a.md,44,0d327f3ca7,,"- **gas_vector:** HC 50–350 ppm while CO < 3 %, 350–500 ppm at CO 3–5 % (no misfire; a steep HC rise above CO 3–4 % marks rich misfire) | CO **> 1.5 %** | CO₂ < 14 % (dry mass balance at λ < 0.955) | O₂ **< 0.5 %** | NOₓ very low | λ **< 0.97** `[T-AUD-968: 963-Q08]` (RULING_963, `external_research/RULING_963_20261215.md`)"
-C0379,wiki/05_fault_atlas_part_a.md,49,17c9f57422,,"- **gas_vector:** HC low (< 300 ppm) | CO **≤ 0.5 %** (0.1–0.45 % with a lit TWC, 0.5–0.9 % unlit; CO < 0.1 % misses closed-loop compensated leaks) | CO₂ < 13 % | O₂ **> 2.5 %** | NOₓ very high under load | λ **> 1.05** `[T-AUD-968: 963-Q06]`"
+C0379,wiki/05_fault_atlas_part_a.md,49,ad4cfcca20,,"- **gas_vector:** HC low (< 300 ppm) | CO **≤ 0.5 %** (0.1–0.45 % with a lit TWC, 0.5–0.9 % unlit; CO < 0.1 % misses closed-loop compensated leaks) | CO₂ ≤ 13.6 % (dry mass balance at O₂ 2.5 %, λ ≈ 1.13) | O₂ **> 2.5 %** | NOₓ very high under load | λ **> 1.05** `[T-AUD-968: 963-Q06]`"
 C0380,wiki/05_fault_atlas_part_a.md,55,137b9e52f0,,"- **gas_vector:** HC **> 1000 ppm** | CO 0–2.6 % (normal on a non-catalyst car; a closed-loop catalyst car often shows CO **up** as the ECU chases the O₂) | CO₂ **below the 14.5–15.5 % baseline** (10.9–13.3 % for one cylinder of 4–6; post-cat up to 15.4 %) | O₂ **> 3.0 %** | NOₓ **< 50 ppm** | λ ≥ 1.0 (false-lean) `[T-AUD-968: 963-Q09]` (RULING_963, `external_research/RULING_963_20261215.md`)"
 C0381,wiki/05_fault_atlas_part_a.md,56,47c2e4e0f4,,- **discriminator:** masking rule fires. `inferred_misfiring_cylinder_count ≈ round(O₂ / (21 / cylinder_count))`. Note `[v2: q6]`: ECU may chase the O₂ spike with up to 30–77 % added fuel — chemistry λ stays misfire-immune while perception swings; expect a large Δλ (→ CONCEPT_DIVERGENCE_MAGNITUDE).
 C0382,wiki/05_fault_atlas_part_a.md,60,261a655363,,- **gas_vector:** HC 200–600 ppm | CO **< 0.2 %** | CO₂ < 12 % | O₂ **> 4 %** | NOₓ variable | λ **> 1.15**
@@ -1271,7 +1271,7 @@ C1271,gaslab/data/gas_lab_ontology.yaml,122,c8bd298128,NON_DOMAIN,# --- §7.3 --
 C1272,gaslab/data/gas_lab_ontology.yaml,124,897b171ffc,NON_DOMAIN,"citation: ""GAS_WIKI §7.3"""
 C1273,gaslab/data/gas_lab_ontology.yaml,127,c533ff6e19,,"hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.3 — < 300 ppm"
 C1274,gaslab/data/gas_lab_ontology.yaml,128,7a4a405e07,,"co:  { min: 0.0, max: 0.1 }     # wiki: GAS_WIKI §7.3 — < 0.1 %"
-C1275,gaslab/data/gas_lab_ontology.yaml,129,df97dff78d,,"co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.3 — < 13 %"
+C1275,gaslab/data/gas_lab_ontology.yaml,129,936ceca7d9,,"co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — ≤ 13.6 % (dry mass balance at o2 2.5); T-AUD-979"
 C1276,gaslab/data/gas_lab_ontology.yaml,130,e8d2a87efd,,"o2:  { min: 2.5, max: 22.0 }    # wiki: GAS_WIKI §7.3 — > 2.5 %, vocab: GAS_VOCABULARY §10.4 mild_lean"
 C1277,gaslab/data/gas_lab_ontology.yaml,131,2b55ee0596,,"nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.3 — very high under load; variable at idle"
 C1278,gaslab/data/gas_lab_ontology.yaml,132,77f138d150,,"lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.3 — > 1.05, vocab: GAS_VOCABULARY §10.7"
@@ -1373,11 +1373,11 @@ C1373,gaslab/data/gas_lab_ontology.yaml,283,b88ee8433b,NON_DOMAIN,# --- §7.15 -
 C1374,gaslab/data/gas_lab_ontology.yaml,284,12614655ea,,O2_SENSOR_BIASED_HIGH:
 C1375,gaslab/data/gas_lab_ontology.yaml,285,dd402cda3b,NON_DOMAIN,"citation: ""GAS_WIKI §7.15"""
 C1376,gaslab/data/gas_lab_ontology.yaml,288,7ec224d3bc,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.15 — slight increase"
-C1377,gaslab/data/gas_lab_ontology.yaml,289,d2d345bdea,,"co:  { min: 0.0, max: 0.2 }    # wiki: GAS_WIKI §7.15 — low"
-C1378,gaslab/data/gas_lab_ontology.yaml,290,8de7142d79,,"co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.15 — slight decrease"
-C1379,gaslab/data/gas_lab_ontology.yaml,291,a0fabe46d1,,"o2:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4"
+C1377,gaslab/data/gas_lab_ontology.yaml,289,5c9562dbb2,,"co:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.15 — low; T-AUD-979"
+C1378,gaslab/data/gas_lab_ontology.yaml,290,0bd2fb8fa4,,"co2: { min: 11.3, max: 14.6 }  # wiki: GAS_WIKI §7.15 — slight decrease; T-AUD-979"
+C1379,gaslab/data/gas_lab_ontology.yaml,291,7e3b131fb2,,"o2:  { min: 1.1, max: 5.5 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4; T-AUD-979"
 C1380,gaslab/data/gas_lab_ontology.yaml,292,9222c006fb,,"nox: { min: 0,   max: 500 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.5 elevated_idle"
-C1381,gaslab/data/gas_lab_ontology.yaml,293,a001af38e9,,"lambda: { min: 1.0, max: 2.5 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean)"
+C1381,gaslab/data/gas_lab_ontology.yaml,293,150800030f,,"lambda: { min: 1.05, max: 1.33 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean); T-AUD-979"
 C1382,gaslab/data/gas_lab_ontology.yaml,295,7c03ab63b8,NON_DOMAIN,# --- §7.16 ---------------------------------------------------------------
 C1383,gaslab/data/gas_lab_ontology.yaml,297,caf384d465,NON_DOMAIN,"citation: ""GAS_WIKI §7.16"""
 C1384,gaslab/data/gas_lab_ontology.yaml,300,2506ef4d8d,,"hc:  { min: 35,  max: 300 }    # wiki: GAS_WIKI §7.16 — slight–moderate increase, vocab: GAS_VOCABULARY §10.1 minor_inefficiency"

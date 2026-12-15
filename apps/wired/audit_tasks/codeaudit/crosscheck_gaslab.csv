@@ -179,9 +179,9 @@ GK0185,labs/gaslab/gaslab/rule_engine.py,473,CO2,11.0 – 13.0,% vol,"CAM_TIMING
 GK0186,labs/gaslab/gaslab/rule_engine.py,474,O2,≤ 0.5,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0706,< 0.5,,MATCH,
 GK0187,labs/gaslab/gaslab/rule_engine.py,475,NOx,100 – 400,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0707,100–400,,MATCH,
 GK0188,labs/gaslab/gaslab/rule_engine.py,476,lambda,0.85 – 0.95,-,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0708,0.85–0.95,,MATCH,
-GK0189,labs/gaslab/gaslab/rule_engine.py,489,cranking CO2 invalid,≥ 8.0,% vol,CRANKING bucket (will not start),W0348,≥ 8.0,,MATCH,
-GK0190,labs/gaslab/gaslab/rule_engine.py,496,CO band clear rich (lower edge),≥ 1.5,% vol,"CRANKING bucket, RICH_MISFIRE",W0190,1.5–3,,MATCH,code numbers are part of the wiki value
-GK0191,labs/gaslab/gaslab/rule_engine.py,498,CO2 band total quench,< 5.0,% vol,"CRANKING bucket, LEAN_MISFIRE",W1311,≤ 5.0,,MATCH,
+GK0189,labs/gaslab/gaslab/rule_engine.py,510,cranking CO2 invalid,≥ 8.0,% vol,CRANKING bucket (will not start),W0348,≥ 8.0,,MATCH,
+GK0190,labs/gaslab/gaslab/rule_engine.py,517,CO band clear rich (lower edge),≥ 1.5,% vol,"CRANKING bucket, RICH_MISFIRE",W0190,1.5–3,,MATCH,code numbers are part of the wiki value
+GK0191,labs/gaslab/gaslab/rule_engine.py,519,CO2 band total quench,< 5.0,% vol,"CRANKING bucket, LEAN_MISFIRE",W1311,≤ 5.0,,MATCH,
 GK0192,labs/gaslab/gaslab/validity_gates.py,28,triangle INVALID low,< 14.0,% vol,running-engine sample,W0283,< 14.0,,MATCH,
 GK0193,labs/gaslab/gaslab/validity_gates.py,30,triangle INVALID high,> 18.0,% vol,running-engine sample,W0284,> 18.0,,MATCH,
 GK0194,labs/gaslab/gaslab/validity_gates.py,32,triangle EXTERNAL_O2_SUSPECT band,17.5 – 18.0,% vol,running-engine sample,W0282,17.5 – 18.0,,MATCH,
@@ -201,3 +201,4 @@ GK0208,labs/gaslab/gaslab/rule_engine.py,334,triangle VALID band upper edge,17.5
 GK0209,labs/gaslab/gaslab/rule_engine.py,446,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< 15.0,% vol,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W0306,< ~15,,MATCH,
 GK0210,labs/gaslab/gaslab/rule_engine.py,451,lambda,< 1.0,-,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0432,< 1.0,,MATCH,
 GK0211,labs/gaslab/gaslab/rule_engine.py,452,CO,> 1.0,% vol,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0430,> 1.0,,MATCH,
+GK0212,labs/gaslab/gaslab/rule_engine.py,499,fuel trim for O2_SENSOR_BIASED_HIGH,< -5.0,%,classify separator vs LEAN_MIXTURE / EXHAUST_AIR_LEAK (T-AUD-979),W1772,−5 to −25,,MATCH,threshold is the lean (−5 %) edge of the wiki trim range −5 to −25 % (963-Q15); T-AUD-979
