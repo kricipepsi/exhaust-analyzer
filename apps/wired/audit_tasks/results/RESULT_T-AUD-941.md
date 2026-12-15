@@ -48,7 +48,7 @@ not apply here.
 | # | verdict | evidence |
 |---|---|---|
 | 1 | MET | Steps 1-3 print the after-state above. Step 4 prints no line for this row's files; the remaining lines are parallel rows and Cowork's working-tree edits, as step 4 allows. |
-| 2 | MET | `git -C C:/4DApp/repo log --name-only 91c52be6..HEAD` shows only the four paths of `### Files to touch ###`. |
+| 2 | MET | `git -C C:/4DApp/repo log --name-only 91c52be6..HEAD`: this row's commits `c602b189` and `d2db586b` (and the log-section commit) touch only the four paths of `### Files to touch ###`. A first commit 2 that took parallel S05 files was undone before anyone built on it (Branch and log). |
 
 ## Decisions the task did not specify
 1. "No case document found" is DROP under R3.4, with reason N. This matches the S02/S03 verdicts for the sibling ids.
@@ -87,4 +87,28 @@ file changed.
 See `progress_notes/T-AUD-941.md` `## Time`.
 
 ## Branch and log
-Filled in after commit 2 (a third commit adds only this section).
+`git -C repo branch --show-current` → `audit-T-AUD-fixes-20261211`
+
+`git -C repo log --oneline 91c52be6..HEAD` (after commit 2):
+```
+d2db586b docs(T-AUD-941): progress note and RESULT for S04 viability
+c602b189 audit(T-AUD-941): S04 viability verdicts (28 DROP) and header-only S04.csv
+ce228a9d T-AUD-948 accepted; SPEC (g) R-STATE, R-OBD-PARTIAL, R-WIKI; re-audit rows 957-960; pending slice tasks regenerated
+ddad0756 audit(T-AUD-948): note and RESULT record Cowork commit 91c52be6 and R-IDLE (no S11 verdict change)
+d1587095 audit(T-AUD-948): progress note and RESULT for S11 viability
+563bdf89 audit(T-AUD-948): S11 viability verdicts (27 DROP) and header-only S11.csv
+```
+This row's commits are `c602b189` (S04.md, S04.csv) and `d2db586b` (note, RESULT), plus a third commit that adds only
+this section. The other four commits come from T-AUD-948 and Cowork. They landed after my BASE read, and they touch no
+file of this row (`git log --name-only 91c52be6..HEAD`). `ce228a9d` is Cowork's commit of the SPEC (g) rulings that I
+applied (Decision 4).
+
+**Index incident (repaired).** The first commit 2 (`ca9ea70c`) also took `slices/S05.csv` and `slices/S05.md`. A
+parallel row (T-AUD-942) staged them in the shared index between my `git add` and my commit. Before anyone built on
+it, I checked that HEAD was `ca9ea70c` on this branch and ran `git reset --soft HEAD~1`, which leaves both S05 files
+staged as their owner had them. Then I recommitted only my two paths with
+`git commit --only -- <note> <RESULT>` (→ `d2db586b`). `ca9ea70c` is on no branch now. Nothing was pushed.
+
+Step 4 after commit 2: `A  slices/S05.csv`, `A  slices/S05.md` (staged by T-AUD-942, left staged),
+`?? progress_notes/T-AUD-942.md`. All of these belong to the parallel row and I left them alone. There is no line for a
+T-AUD-941 file.
