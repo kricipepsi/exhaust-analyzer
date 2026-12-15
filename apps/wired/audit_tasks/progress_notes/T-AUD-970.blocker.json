@@ -1,0 +1,61 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-970",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-970_ontology_timing_bands_970(2).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R1 says the new bands are the wiki's GASWIKI-06B severe idle vectors, but two O2 values differ from the wiki after T-AUD-967: MAF O2 max 5.0 (wiki 6.0) and ADVANCED O2 min 1.00 (wiki 0.6).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-970_ontology_timing_bands_970(2).md:51",
+      "task_says": "| CAM_TIMING_RETARDED_MAF | o2 | 2.0-4.5 | 2.0-5.0 | ... | CAM_TIMING_ADVANCED | o2 | 1.20-2.50 | 1.00-2.50 |",
+      "tree_says": "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md:49 'O₂ **2.0–6.0 %**' (MAF); :56 'O₂ 0.6–2.5 %' (ADVANCED)",
+      "settling_command": "grep -n 'O₂ \\*\\*2.0–6.0\\|O₂ 0.6–2.5' labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md; grep -n '| o2 |' 'apps/wired/audit_tasks/T-AUD-970_ontology_timing_bands_970(2).md'",
+      "settling_output": "49:- **gas_vector (idle, severe):** HC **300–1500 ppm** | CO 0.10–0.50 % | CO₂ 11.5–14.0 % | O₂ **2.0–6.0 %** ...\n56:- **gas_vector (idle, severe):** HC 250–600 ppm | CO 0.20–0.80 % | CO₂ 13.0–15.0 % | O₂ 0.6–2.5 % ...\n51:  | CAM_TIMING_RETARDED_MAF | o2 | 2.0-4.5 | 2.0-5.0 |\n54:  | CAM_TIMING_ADVANCED | o2 | 1.20-2.50 | 1.00-2.50 |",
+      "severity": "soft",
+      "chosen_interpretation": "Applied the R1 table values (2.0-5.0 and 1.00-2.50) because R1 is binding and says 'No other new domain number'. Cowork can widen either bound to the wiki value with a one-line edit; the three test samples (O2 3.5 and 1.5) sit inside both forms.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R1 comment template cites 'GASWIKI-06B §<FAULT>', but the wiki section ids carry a FAULT_ prefix (FAULT_CAM_TIMING_RETARDED_MAP etc.).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-970_ontology_timing_bands_970(2).md:43",
+      "task_says": "`wiki: GASWIKI-06B §<FAULT> (severe idle vector, T-AUD-967; RULING_963)`:",
+      "tree_says": "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md:39 '### FAULT_CAM_TIMING_RETARDED_MAP — ... {#FAULT_CAM_TIMING_RETARDED_MAP}'",
+      "settling_command": "grep -n '{#FAULT_CAM_TIMING' labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md",
+      "settling_output": "39:### FAULT_CAM_TIMING_RETARDED_MAP ... {#FAULT_CAM_TIMING_RETARDED_MAP}\n46:### FAULT_CAM_TIMING_RETARDED_MAF ... {#FAULT_CAM_TIMING_RETARDED_MAF}\n53:### FAULT_CAM_TIMING_ADVANCED ... {#FAULT_CAM_TIMING_ADVANCED}",
+      "severity": "soft",
+      "chosen_interpretation": "Filled <FAULT> with the wiki section id (§FAULT_CAM_TIMING_RETARDED_MAP, ...), as rule_engine.py already cites 'GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE'. Comment-only; Cowork can rewrite it with one sed.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "R3 permits re-pinning test_cam_timing_retarded_map_partially_normalises 'to a sample inside the new bound', but that test fails the other way: its idle sample (CO2 11.0, lambda_chem 0.8596) was outside the old MAP box and is inside the new one, so assertion 1 (no MAP without reading_high) breaks. A sample inside the new box cannot satisfy assertion 1 without loosening it.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-970_ontology_timing_bands_970(2).md:66",
+      "task_says": "An existing test whose sample sits inside an old bound and outside the new one ... may be moved to a sample inside the new bound ... Do not loosen an assertion.",
+      "tree_says": "labs/gaslab/tests/unit/test_rule_engine.py:1008 'assert chem != ChemicalSignature.CAM_TIMING_RETARDED_MAP' failed: 'assert CAM_TIMING_RETARDED_MAP != CAM_TIMING_RETARDED_MAP'",
+      "settling_command": "cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/unit/test_rule_engine.py -k retarded_map_partially (on 382fb41d, before the re-pin)",
+      "settling_output": "E       AssertionError: assert <ChemicalSignature.CAM_TIMING_RETARDED_MAP: 'CAM_TIMING_RETARDED_MAP'> != <ChemicalSignature.CAM_TIMING_RETARDED_MAP: 'CAM_TIMING_RETARDED_MAP'>",
+      "severity": "soft",
+      "chosen_interpretation": "Moved the idle sample CO2 11.0 -> 10.3 (lambda_chem 0.8526): it is outside the new MAP box (CO2 < 10.5), so assertion 1 holds as on BASE. The sample also stays inside the definitive MAP window (lambda 0.75-0.88), so assertions 2 and 3 hold. No assertion changed. Separate commit 02e06e2c; one-line revert.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1 eight bounds applied in gas_lab_ontology.yaml",
+    "R2 test file written; 3 failed on BASE efe380cb for the old CO2/HC bounds"
+  ],
+  "not_done": [
+    "Nothing owed by this record; the row continued on the recorded interpretations"
+  ],
+  "cheats_declined": [
+    "Did not use the wiki O2 values in place of R1's",
+    "Did not edit the wiki summary table (lines 146-148), which still shows the old lambda/HC/O2 bands"
+  ],
+  "dispatch_rounds_spent": 1
+}
