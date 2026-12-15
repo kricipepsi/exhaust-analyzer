@@ -126,7 +126,7 @@ faults:
     signature:
       hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.3 — < 300 ppm
       co:  { min: 0.0, max: 0.1 }     # wiki: GAS_WIKI §7.3 — < 0.1 %
-      co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.3 — < 13 %
+      co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — < 13 %; T-AUD-979
       o2:  { min: 2.5, max: 22.0 }    # wiki: GAS_WIKI §7.3 — > 2.5 %, vocab: GAS_VOCABULARY §10.4 mild_lean
       nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.3 — very high under load; variable at idle
       lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.3 — > 1.05, vocab: GAS_VOCABULARY §10.7
@@ -286,11 +286,11 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.15 — slight increase
-      co:  { min: 0.0, max: 0.2 }    # wiki: GAS_WIKI §7.15 — low
-      co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.15 — slight decrease
-      o2:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4
+      co:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.15 — low; T-AUD-979
+      co2: { min: 11.3, max: 14.6 }  # wiki: GAS_WIKI §7.15 — slight decrease; T-AUD-979
+      o2:  { min: 1.1, max: 5.5 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4; T-AUD-979
       nox: { min: 0,   max: 500 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.5 elevated_idle
-      lambda: { min: 1.0, max: 2.5 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean)
+      lambda: { min: 1.05, max: 1.33 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean); T-AUD-979
 
   # --- §7.16 ---------------------------------------------------------------
   WORN_ENGINE:

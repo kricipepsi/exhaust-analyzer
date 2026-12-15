@@ -46,7 +46,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 ### FAULT_LEAN_MIXTURE — too much air {#FAULT_LEAN_MIXTURE}
 - **chemical_state:** `LEAN_MIXTURE` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector:** HC low (< 300 ppm) | CO **≤ 0.5 %** (0.1–0.45 % with a lit TWC, 0.5–0.9 % unlit; CO < 0.1 % misses closed-loop compensated leaks) | CO₂ < 13 % | O₂ **> 2.5 %** | NOₓ very high under load | λ **> 1.05** `[T-AUD-968: 963-Q06]`
+- **gas_vector:** HC low (< 300 ppm) | CO **≤ 0.5 %** (0.1–0.45 % with a lit TWC, 0.5–0.9 % unlit; CO < 0.1 % misses closed-loop compensated leaks) | CO₂ ≤ 13.6 % (dry mass balance at O₂ 2.5 %, λ ≈ 1.13) | O₂ **> 2.5 %** | NOₓ very high under load | λ **> 1.05** `[T-AUD-968: 963-Q06]`
 - **compensated vacuum leak (closed loop holds):** CO 0.1–0.45 %, O₂ 0.5–2.0 %, λ 1.00–1.05, positive fuel trims that fall at 2500 rpm; on MAP-sensed engines or a one-cylinder leak CO can be higher (RULING_963, `external_research/RULING_963_20261215.md`)
 - **discriminator:** triangle valid, HC modest. If HC rises significantly, route to → FAULT_LEAN_MISFIRE.
 

@@ -480,6 +480,27 @@ def _definitive_match(
     return None
 
 
+def _separate_o2_bias_high_by_trim(candidates: list[str], fuel_trim: float | None) -> list[str]:
+    """Keep O2_SENSOR_BIASED_HIGH only when the fuel trim says the ECU leans the engine.
+
+    A sensor biased high reads false rich, so the ECU leans the mixture and the trim goes negative.
+    LEAN_MIXTURE and EXHAUST_AIR_LEAK hold the same lean exhaust: without trim evidence the chemistry
+    state wins; a negative trim drops LEAN_MIXTURE; a flat or positive trim drops the sensor fault.
+    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH ``[T-AUD-969: 963-Q15]`` (T-AUD-979).
+    """
+    high = ChemicalSignature.O2_SENSOR_BIASED_HIGH.value
+    if high not in candidates:
+        return candidates
+    if fuel_trim is None:
+        lean_states = {ChemicalSignature.LEAN_MIXTURE.value, ChemicalSignature.EXHAUST_AIR_LEAK.value}
+        if lean_states.isdisjoint(candidates):
+            return candidates
+        return [c for c in candidates if c != high]
+    if fuel_trim < -5.0:  # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH [T-AUD-969: 963-Q15] (-5 to -25 % trim)
+        return [c for c in candidates if c != ChemicalSignature.LEAN_MIXTURE.value]
+    return [c for c in candidates if c != high]
+
+
 def _cranking_signature(reading: GasReading) -> tuple[ChemicalSignature, SampleValidity]:
     """Classify a cranking (will_not_start) sample.  Source: ``GAS_WIKI §4.14``.
 
@@ -545,6 +566,9 @@ def classify(
     candidates = _resolve_candidates(
         candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim
     )
+
+    # T-AUD-979: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_HIGH against lean exhaust
+    candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)
 
     # Step 5: emit — wiki: GAS_WIKI §2.3
     if not candidates:

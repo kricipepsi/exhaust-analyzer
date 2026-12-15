@@ -1351,16 +1351,16 @@ def test_o2_bias_calibrated_by_sensor_type(ontology: dict) -> None:
     candidates_wb_2 = _matching_fault_candidates(reading_low_wb, engine_state, ontology, dna_wb)
     assert "O2_SENSOR_BIASED_LOW" in candidates_wb_2
 
-    # Reading 3: Fits wideband BIASED_HIGH signature but not default/narrowband
-    # (lambda=1.15 is in wideband [1.12, 1.18] and default [1.0, 2.5]; O2 2.86 is in the
-    # wideband o2 box [0.5, 3.5] (T-AUD-549) but not the default [0.5, 2.0])
+    # Reading 3: Fits wideband BIASED_HIGH signature
+    # (lambda=1.15 is in wideband [1.12, 1.18] and default [1.05, 1.33]; O2 2.86 is in the
+    # wideband o2 box [1.1, 3.5] (T-AUD-549) and the default [1.1, 5.5], T-AUD-979)
     reading_high_wb = _reading(hc=50, co=0.05, co2=13.0, o2=2.86, nox=50)  # lambda is around 1.150
     candidates_wb_3 = _matching_fault_candidates(reading_high_wb, engine_state, ontology, dna_wb)
     assert "O2_SENSOR_BIASED_HIGH" in candidates_wb_3
 
     # Reading 4: Fits default/narrowband BIASED_HIGH signature but not wideband
-    # (lambda=1.024 is in default [1.0, 2.5] but not wideband [1.12, 1.18])
-    reading_high_nb = _reading(hc=50, co=0.05, co2=14.5, o2=0.5, nox=50)  # lambda is around 1.024
+    # (lambda=1.061 is in default [1.05, 1.33] but not wideband [1.12, 1.18]; T-AUD-979 box)
+    reading_high_nb = _reading(hc=50, co=0.05, co2=14.0, o2=1.3, nox=50)  # lambda is around 1.061
     candidates_nb_4 = _matching_fault_candidates(reading_high_nb, engine_state, ontology, dna_nb)
     assert "O2_SENSOR_BIASED_HIGH" in candidates_nb_4
 
