@@ -16,13 +16,13 @@ K0014,labs/obdlab/obdlab/core/o2_normalizer.py,31,a9d165c25c,,_ZONE_LEAN_BOUNDAR
 K0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,961cdbbd2a,,_ZONE_RICH_BOUNDARY   = 0.60   # wiki: §11.1 — lower bound of RICH_STATE (V); below it λ 1.00 (T-AUD-104)
 K0016,labs/obdlab/obdlab/core/o2_normalizer.py,33,65d852b4dc,,_ZONE_MIN_VOLTAGE     = 0.10   # wiki: §11.1 — minimum valid narrowband voltage
 K0017,labs/obdlab/obdlab/core/o2_normalizer.py,34,90a788f661,,_ZONE_MAX_VOLTAGE     = 0.90   # wiki: §11.1 — maximum valid narrowband voltage
-K0018,labs/obdlab/obdlab/core/o2_normalizer.py,37,57b081d281,,_LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
-K0019,labs/obdlab/obdlab/core/o2_normalizer.py,38,eb432373c2,,_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.59 V
-K0020,labs/obdlab/obdlab/core/o2_normalizer.py,39,c23b2b976e,,_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.60–0.90 V
-K0021,labs/obdlab/obdlab/core/o2_normalizer.py,42,593dda3f70,,_LAMBDA_MIN = 0.7   # wiki: §5
-K0022,labs/obdlab/obdlab/core/o2_normalizer.py,43,bb87c3010e,,_LAMBDA_MAX = 1.3   # wiki: §5
-K0023,labs/obdlab/obdlab/core/o2_normalizer.py,47,cac0394f62,,_LAMBDA_STOICH_TARGET = 1.0  # wiki: o2-logic/03 §BIASED_OFFSET
-K0024,labs/obdlab/obdlab/core/o2_normalizer.py,50,cf5f4a0344,,_WIDEBAND_OFFSET_THRESHOLD = 0.05  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
+K0018,labs/obdlab/obdlab/core/o2_normalizer.py,41,57b081d281,,_LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
+K0019,labs/obdlab/obdlab/core/o2_normalizer.py,42,eb432373c2,,_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.59 V
+K0020,labs/obdlab/obdlab/core/o2_normalizer.py,43,c23b2b976e,,_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.60–0.90 V
+K0021,labs/obdlab/obdlab/core/o2_normalizer.py,46,593dda3f70,,_LAMBDA_MIN = 0.7   # wiki: §5
+K0022,labs/obdlab/obdlab/core/o2_normalizer.py,47,bb87c3010e,,_LAMBDA_MAX = 1.3   # wiki: §5
+K0023,labs/obdlab/obdlab/core/o2_normalizer.py,51,cac0394f62,,_LAMBDA_STOICH_TARGET = 1.0  # wiki: o2-logic/03 §BIASED_OFFSET
+K0024,labs/obdlab/obdlab/core/o2_normalizer.py,54,cf5f4a0344,,_WIDEBAND_OFFSET_THRESHOLD = 0.05  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
 K0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,cf22e7eecb,,"""_f"":     (""_c"",   lambda v: (v - 32.0) * 5.0 / 9.0),  # wiki: §3.2 — °F → °C"
 K0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,b129dac01f,,"""_psi"":   (""_kpa"", lambda v: v * 6.895),                 # wiki: §3.2 — psi → kPa"
 K0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,5c2bcb1c62,,"""_inhg"":  (""_kpa"", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa"
@@ -800,3 +800,5 @@ K3851,apps/ui/app.py,935,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration
 K3852,apps/ui/app.py,937,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
 K3853,labs/obdlab/obdlab/core/pid_ingestion_validator.py,28,517a28c549,,_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
 K3854,labs/obdlab/obdlab/core/pid_ingestion_validator.py,29,a20bf65ca9,,_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
+K3858,labs/obdlab/obdlab/core/o2_normalizer.py,37,c93b0d31df,,_PID_MIN_VOLTAGE      = 0.0    # SAE J1979 PID $14 byte A = 0
+K3859,labs/obdlab/obdlab/core/o2_normalizer.py,38,a886acaeed,,_PID_MAX_VOLTAGE      = 1.275  # SAE J1979 PID $14 byte A = 255 × 0.005 V

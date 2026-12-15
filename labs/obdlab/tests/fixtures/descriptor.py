@@ -54,7 +54,7 @@ _BOX_DEFS: list[dict[str, Any]] = [
     },
     {
         "sig": "o2_stuck_rich",
-        "dims": {"pid_oxygen_sensor_volts": (0.91, 5.0)},
+        "dims": {"pid_oxygen_sensor_volts": (0.91, 1.275)},  # J1979 PID max (T-AUD-812)
         "channel": "o2_failure_mode",
         "default": "NO_FAULT",
         "predicate": "== STUCK_RICH",
