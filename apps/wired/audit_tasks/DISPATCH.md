@@ -21,8 +21,6 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
-| `T-AUD-913` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix dtc dna view model absent 913 |
-| `T-AUD-984` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix dispatch drop alias orphans 984 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -43,14 +41,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-873` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Non-starter: NS-001 and NS-002 gate on `rpm lt 400`.
   `repo\apps\wired\audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md`
 
-**`T-AUD-913` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `DtcLabDnaView.model` is `None` when no model is known, not a fabricated empty string.
-  `repo\apps\wired\audit_tasks/T-AUD-913_logic_fix_dtc_dna_view_model_absent_913(1).md`
-
-**`T-AUD-984` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The v2 shim `_PID_DISPATCH` has no key that no rule and no shim reader reads.
-  `repo\apps\wired\audit_tasks/T-AUD-984_logic_fix_dispatch_drop_alias_orphans_984(1).md`
-
 ## Distribution
 
 - **3/5** — 1: T-AUD-975
 - **2/5** — 2: T-AUD-756, T-AUD-805
-- **1/5** — 4: T-AUD-816, T-AUD-873, T-AUD-913, T-AUD-984
+- **1/5** — 2: T-AUD-816, T-AUD-873

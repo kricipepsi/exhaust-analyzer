@@ -34,4 +34,4 @@ T-AUD-975: O2_SENSOR_BIASED_LOW vs RICH_MIXTURE separated by fuel trim.
 skipped, plan-gated: Plan REQUIRED.
 
 ### Correction history ###
-(none)
+- 2026-12-16 plan approved (PROCEED, Opus 5.5 high plan review). C1 tracked by T-AUD-971. Lost: plan correction dropping LOW on every no-trim reading (would make the box unreachable without trim, against R2 wording and A1).

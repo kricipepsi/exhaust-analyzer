@@ -31,8 +31,9 @@
 - **Runs real compute: NO.**
 - **Expected wall-clock: 40 min.** Stop rule: at 60 min, commit what passes, write `## Time` and a partial
   RESULT, then stop.
-- **Plan: REQUIRED.** Write the plan in the progress note under `## Plan`, end it with `PLAN READY`, and stop before
-  any edit. Cowork reviews it and sets `Plan: APPROVED.` here.
+- **Plan: APPROVED.** Cowork 2026-12-16, second-model review `recheck/reviews/T-AUD-975_plan_review.md` PROCEED.
+  Implement the plan in the note as written (n = 27, four named test edits, A1 kept). C1 (no-trim NARROWBAND rich
+  reading with co2 > 13.0 goes to O2_SENSOR_BIASED_LOW) is owned by T-AUD-971 (RICH co2 widening); do not fix it here.
 - **Overnight:** yes.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
 
