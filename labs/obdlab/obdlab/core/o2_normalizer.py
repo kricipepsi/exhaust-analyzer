@@ -175,7 +175,9 @@ class O2Normalizer:
 
         # check persistent offset conditions
         ect = pids.get("coolant_temp_c")
-        fuel_status = pids.get("fuel_sys_status")
+        fuel_status = pids.get("fuel_system_status")
+        if fuel_status is None:
+            fuel_status = pids.get("fuel_sys_status")
         throttle = pids.get("throttle_pos_pct")
         dfco = pids.get("dfco_active")
 
