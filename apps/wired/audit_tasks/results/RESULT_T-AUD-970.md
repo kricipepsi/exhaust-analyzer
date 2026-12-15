@@ -16,7 +16,10 @@ Branch: `audit-T-AUD-fixes-20261211`. BASE `efe380cb`.
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline efe380cb..HEAD
-<filled after final commit — see below>
+14a1f1c4 docs(T-AUD-970): progress note, blocker record and RESULT
+02e06e2c test(T-AUD-970): re-pin test_cam_timing_advanced_nox_rises and test_cam_timing_retarded_map_partially_normalises idle samples to the new cam bands
+382fb41d fix(T-AUD-970): cam-timing idle signatures carry GASWIKI-06B mass-balance bands
+(+ this RESULT-log commit on top)
 ```
 
 ## Files changed
@@ -66,7 +69,7 @@ $ git -C repo log --oneline efe380cb..HEAD
 None existed: `git status --porcelain` was empty at First action.
 
 ## Rollback
-`git -C repo revert <last> 02e06e2c 382fb41d` on the task branch, or `git restore --source efe380cb <path>` for any
+`git -C repo revert 14a1f1c4 02e06e2c 382fb41d (and the RESULT-log commit)` on the task branch, or `git restore --source efe380cb <path>` for any
 single path.
 
 ## Remaining risks or uncertainties
