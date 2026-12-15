@@ -43,7 +43,7 @@ their inputs left `test_integration_shim.py`. The known-orphan set in `test_t_au
 |---|---|---|
 | 1 | MET | Step 1 `NOREPRO D13`; Step 2 `774 passed, 5 skipped`; Step 3 no output; Step 4 clean for this row |
 | 2 | MET | NEW test fails on BASE: `assert {'downstream_o2_v', 'maf'} == set()`; guard case passes on BASE |
-| 3 | MET | `git show --stat b2c230ef`: the 4 registry files of `### Files to touch ###`; commit 2: note, blocker, RESULT |
+| 3 | MET | `git show --stat b2c230ef`: the 4 registry files of `### Files to touch ###`; `9b23f041` + follow-up: note, blocker, RESULT only |
 
 ## Decisions the task did not specify
 - Probe D13 is NOREPRO on BASE, so it cannot show the red-to-green step; the NEW test is the decisive check (soft
@@ -58,7 +58,7 @@ Parallel row T-AUD-913: its untracked note and blocker files were present at the
 (`ce9441cb`) and Cowork accepted it (`bb4679bb`) during this session. Not touched.
 
 ## Rollback
-`git -C C:/4DApp/repo revert <commit 2> b2c230ef` on the task branch.
+`git -C C:/4DApp/repo revert <RESULT follow-up commit> 9b23f041 b2c230ef` on the task branch.
 
 ## Remaining risks or uncertainties
 - `audit/logic_20261213/probes/T-AUD-672/D10.py:43,47` reads `obs.obd_pids["maf"]`. It short-circuits today
@@ -69,6 +69,21 @@ Parallel row T-AUD-913: its untracked note and blocker files were present at the
 ```
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
-$ git -C repo log --oneline 131f7a99..HEAD
-(pasted after commit 2 below)
+$ git -C repo log --oneline 131f7a99..HEAD   (before this RESULT-only commit)
+b59deac2 audit: T-AUD-971 ledger - lambda 0.93 no-trim case from the T-AUD-975 plan
+9b23f041 docs(T-AUD-984): progress note, soft blocker record and RESULT
+bb4679bb audit: accept T-AUD-913
+b2c230ef fix(T-AUD-984): drop unread maf and downstream_o2_v from _PID_DISPATCH
+ce9441cb docs(T-AUD-913): progress note, soft blocker record and RESULT
 ```
+This row's commits: `b2c230ef` (code), `9b23f041` (docs), and one follow-up commit
+`docs(T-AUD-984): RESULT branch log and amend incident` that touches only this file. `ce9441cb`, `bb4679bb` and
+`b59deac2` are parallel-row and Cowork commits.
+
+## Incident: amend landed on Cowork's commit (repaired)
+To paste the log into this file I ran `git commit --amend --no-edit -- <this RESULT>`. Between my docs commit
+`9b23f041` and the amend, Cowork committed `b59deac2` (`audit: T-AUD-971 ledger ...`, `PROGRESS.md` only). The amend
+therefore rewrote Cowork's commit into `01bcd170` (PROGRESS.md change plus this RESULT edit). I found it from the
+amend output and `git reflog`. Repair: after checking HEAD was still `01bcd170` with nothing staged,
+`git reset --soft b59deac2`. Cowork's commit is again byte-identical (`b59deac2`), and this RESULT edit went into its own
+commit. No push was made. `01bcd170` is still in the reflog. Lesson: no `--amend` on a shared branch.
