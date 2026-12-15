@@ -31,18 +31,18 @@ GK0032,labs/gaslab/gaslab/dna_view.py,39,analyser CO measurement range,0.0 – 1
 GK0033,labs/gaslab/gaslab/process.py,64,lambda_chem envelope,0.5 – 2.5,-,payload clamp of idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
 GK0034,labs/gaslab/gaslab/process.py,80,lambda_chem envelope,0.5 – 2.5,-,payload clamp of high-idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
 GK0035,labs/gaslab/gaslab/ranking.py,30,top-N confidence emission length,3,count,ranked emission,W1029,3,,MATCH,
-GK0036,labs/gaslab/gaslab/ranking.py,73,confidence ceiling,0.90,-,"DEFINITIVE, DNA HIGH",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
-GK0037,labs/gaslab/gaslab/ranking.py,74,confidence ceiling,0.69,-,"DEFINITIVE, DNA PARTIAL",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
-GK0038,labs/gaslab/gaslab/ranking.py,75,confidence ceiling,0.60,-,"DEFINITIVE, DNA NONE",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
-GK0039,labs/gaslab/gaslab/ranking.py,76,confidence ceiling,0.80,-,"SPECIFIC, DNA HIGH",W1046,0.80 / 0.62 / 0.53,,MATCH,code numbers are part of the wiki value
-GK0040,labs/gaslab/gaslab/ranking.py,77,confidence ceiling,0.62,-,"SPECIFIC, DNA PARTIAL",W1046,0.80 / 0.62 / 0.53,,MATCH,code numbers are part of the wiki value
-GK0041,labs/gaslab/gaslab/ranking.py,78,confidence ceiling,0.53,-,"SPECIFIC, DNA NONE",W1046,0.80 / 0.62 / 0.53,,MATCH,code numbers are part of the wiki value
-GK0042,labs/gaslab/gaslab/ranking.py,79,confidence ceiling,0.55,-,"CATCH_ALL, DNA HIGH",W1047,0.55 / 0.42 / 0.37,,MATCH,code numbers are part of the wiki value
-GK0043,labs/gaslab/gaslab/ranking.py,80,confidence ceiling,0.42,-,"CATCH_ALL, DNA PARTIAL",W1047,0.55 / 0.42 / 0.37,,MATCH,code numbers are part of the wiki value
-GK0044,labs/gaslab/gaslab/ranking.py,81,confidence ceiling,0.37,-,"CATCH_ALL, DNA NONE",W1047,0.55 / 0.42 / 0.37,,MATCH,code numbers are part of the wiki value
-GK0045,labs/gaslab/gaslab/ranking.py,82,confidence ceiling,0.50,-,"FALLBACK, DNA HIGH",W1048,0.50 / 0.38 / 0.33,,MATCH,code numbers are part of the wiki value
-GK0046,labs/gaslab/gaslab/ranking.py,83,confidence ceiling,0.38,-,"FALLBACK, DNA PARTIAL",W1048,0.50 / 0.38 / 0.33,,MATCH,code numbers are part of the wiki value
-GK0047,labs/gaslab/gaslab/ranking.py,84,confidence ceiling,0.33,-,"FALLBACK, DNA NONE",W1048,0.50 / 0.38 / 0.33,,MATCH,code numbers are part of the wiki value
+GK0036,labs/gaslab/gaslab/ranking.py,82,confidence ceiling,0.90,-,"DEFINITIVE, DNA HIGH",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
+GK0037,labs/gaslab/gaslab/ranking.py,83,confidence ceiling,0.69,-,"DEFINITIVE, DNA PARTIAL",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
+GK0038,labs/gaslab/gaslab/ranking.py,84,confidence ceiling,0.60,-,"DEFINITIVE, DNA NONE",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
+GK0039,labs/gaslab/gaslab/ranking.py,85,confidence ceiling,0.80,-,"SPECIFIC, DNA HIGH",W1046,0.80 / 0.62 / 0.53,,MATCH,code numbers are part of the wiki value
+GK0040,labs/gaslab/gaslab/ranking.py,86,confidence ceiling,0.62,-,"SPECIFIC, DNA PARTIAL",W1046,0.80 / 0.62 / 0.53,,MATCH,code numbers are part of the wiki value
+GK0041,labs/gaslab/gaslab/ranking.py,87,confidence ceiling,0.53,-,"SPECIFIC, DNA NONE",W1046,0.80 / 0.62 / 0.53,,MATCH,code numbers are part of the wiki value
+GK0042,labs/gaslab/gaslab/ranking.py,88,confidence ceiling,0.55,-,"CATCH_ALL, DNA HIGH",W1047,0.55 / 0.42 / 0.37,,MATCH,code numbers are part of the wiki value
+GK0043,labs/gaslab/gaslab/ranking.py,89,confidence ceiling,0.42,-,"CATCH_ALL, DNA PARTIAL",W1047,0.55 / 0.42 / 0.37,,MATCH,code numbers are part of the wiki value
+GK0044,labs/gaslab/gaslab/ranking.py,90,confidence ceiling,0.37,-,"CATCH_ALL, DNA NONE",W1047,0.55 / 0.42 / 0.37,,MATCH,code numbers are part of the wiki value
+GK0045,labs/gaslab/gaslab/ranking.py,91,confidence ceiling,0.50,-,"FALLBACK, DNA HIGH",W1048,0.50 / 0.38 / 0.33,,MATCH,code numbers are part of the wiki value
+GK0046,labs/gaslab/gaslab/ranking.py,92,confidence ceiling,0.38,-,"FALLBACK, DNA PARTIAL",W1048,0.50 / 0.38 / 0.33,,MATCH,code numbers are part of the wiki value
+GK0047,labs/gaslab/gaslab/ranking.py,93,confidence ceiling,0.33,-,"FALLBACK, DNA NONE",W1048,0.50 / 0.38 / 0.33,,MATCH,code numbers are part of the wiki value
 GK0048,labs/gaslab/gaslab/resolution.py,28,HC,≥ 1000,ppm,IGNITION_MISFIRE floor,W0417,> 1000,,MATCH,
 GK0049,labs/gaslab/gaslab/resolution.py,40,CO ceiling,0.5,% vol,"idle, Euro 1",W0124,0.5,,MATCH,"the wiki gives a 4.5 % idle CO ceiling for Euro 1 with cat, the code 0.5 % (DVSA 1/8/95-31/8/02 band, T-GASA-19); T-AUD-247: MATCH after wiki edit to the DVSA natural-idle band (DVSA In Service Exhaust Emission Standards 19th ed. Table 1 (sources/S009.md:437-438))"
 GK0050,labs/gaslab/gaslab/resolution.py,41,CO ceiling,0.5,% vol,"idle, Euro 2",W0125,0.5,,MATCH,
