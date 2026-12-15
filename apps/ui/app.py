@@ -747,7 +747,10 @@ with col_main:
             ac4_1, ac4_2 = st.columns(2)
             with ac4_1:
                 adv_co2_idle_pct = st.number_input("co2_idle_pct (%)", min_value=ADV_CO2_MIN, max_value=ADV_CO2_MAX, value=None, key="adv_co2_idle_pct", help=FIELD_HELP["co2_idle_pct"].get_tooltip())
-                adv_downstream_o2_v = st.number_input("downstream_o2_v (V)", min_value=OBD_O2_DN_MIN, max_value=OBD_O2_DN_MAX, value=None, key="adv_downstream_o2_v", help=FIELD_HELP["downstream_o2_v"].get_tooltip())
+                if active_downstream_o2_present:  # T-AUD-857: gated like the basic widget
+                    adv_downstream_o2_v = st.number_input("downstream_o2_v (V)", min_value=OBD_O2_DN_MIN, max_value=OBD_O2_DN_MAX, value=None, key="adv_downstream_o2_v", help=FIELD_HELP["downstream_o2_v"].get_tooltip())
+                else:
+                    adv_downstream_o2_v = None
             with ac4_2:
                 adv_tailpipe_o2_elevation_pct = st.number_input("tailpipe_o2_elevation_pct (%)", min_value=ADV_O2_ELEV_MIN, max_value=ADV_O2_ELEV_MAX, value=None, key="adv_tailpipe_o2_elevation_pct", help=FIELD_HELP["tailpipe_o2_elevation_pct"].get_tooltip())
                 adv_propane_trim_shift_pct = st.number_input("propane_trim_shift_pct (%)", min_value=ADV_MAF_DELTA_MIN, max_value=ADV_MAF_DELTA_MAX, value=None, key="adv_propane_trim_shift_pct", help=FIELD_HELP["propane_trim_shift_pct"].get_tooltip())
