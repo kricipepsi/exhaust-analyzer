@@ -10,6 +10,7 @@ import logging
 from typing import Any
 
 from obdlab.core.exceptions import PIDValidationError
+from obdlab.core.pid_ingestion_validator import _require_finite_number
 
 logger = logging.getLogger(__name__)
 
@@ -60,16 +61,17 @@ class TrimVectorAggregator:
             )
 
         # wiki: §12.1 — total_trim_correction_delta_b2 = shrtft2 + longft2
-        bank2 = shrtft2 + longft2
+        bank2 = _safe_float(shrtft2, "shrtft2") + _safe_float(longft2, "longft2")
         # wiki: §12.1 — per_bank_trim_delta = B1 - B2
         per_bank_trim_delta = bank1 - bank2
         return (bank1, bank2, per_bank_trim_delta)
 
 
 def _safe_float(value: Any, field_name: str) -> float:
-    """Coerce value to float, raising PIDValidationError on None."""
+    """Coerce value to float, raising PIDValidationError on None, bool or non-finite."""
     if value is None:
         raise PIDValidationError(
             f"{field_name} is required for trim vector aggregation but was None"
         )
+    _require_finite_number(field_name, value)
     return float(value)
