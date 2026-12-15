@@ -98,4 +98,29 @@ commits are not mine. Final `git status --porcelain`: pasted in the branch and l
 - Context use was not measurable (`ABSENT`).
 
 ## Branch and log
-Filled after commit 2 (next commit of this row).
+Taken at 2026-12-15T14:28:33Z, after commit 2. This file then gets one more commit of this row,
+`docs(T-AUD-946): RESULT branch log`, which changes only this section.
+
+```
+$ git -C C:/4DApp/repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C C:/4DApp/repo log --oneline 682364ed..HEAD
+58f2c73e docs(T-AUD-946): progress note and RESULT for S09 viability
+3fc7aeb5 audit(T-AUD-946): S09 viability verdicts, 0 VIABLE 2 FIX 25 DROP
+04bff083 T-AUD-947 accepted
+515bc198 docs(T-AUD-947): progress note and RESULT for S10 viability
+74ddd1bc audit(T-AUD-947): S10 viability verdicts (0 VIABLE, 1 FIX, 26 DROP) and v7 rows
+d6550cb5 T-AUD-943 accepted
+e3126be7 docs(T-AUD-943): RESULT branch log
+7296e3d7 audit(T-AUD-943): EXT-201 FIX to DROP per S07 precedent (no document ECT); S06 now 27 DROP
+98f17421 audit(T-AUD-943): progress note and RESULT for S06 viability
+$ git -C C:/4DApp/repo status --porcelain
+(no output)
+```
+
+This row's commits are `3fc7aeb5` (S09.md, S09.csv) and `58f2c73e` (note, RESULT), plus the branch-log commit. All are on
+`audit-T-AUD-fixes-20261211`. The other seven commits belong to T-AUD-943 and T-AUD-947 (Pre-existing changes
+preserved).
+
+Finish line: 2026-12-15T14:28:33Z. Total 11.9 min from First action (14:16:41Z), by `date -u -d … +%s` difference
+(712 s).
