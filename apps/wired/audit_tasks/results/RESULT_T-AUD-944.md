@@ -85,5 +85,8 @@ Branch and log:
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline b3f11dfa..HEAD
-(pasted after commit 2 below)
+92e0bd6b docs(T-AUD-944): progress note and RESULT for S07 viability
+1ef34c16 audit(T-AUD-944): S07 viability: 1 FIX (EXT-220 gas-only row), 26 DROP
 ```
+A third commit (this branch-log paste) follows `92e0bd6b`. Finish clock: 2026-12-15T14:13:05Z. Final
+`git status --porcelain` shows only parallel-row files (`progress_notes/T-AUD-945.md`, `slices/S08.csv`).
