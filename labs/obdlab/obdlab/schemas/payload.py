@@ -6,7 +6,8 @@
 + control_module_voltage_v per T-OBDV2-8 + per_cylinder_misfire_counts per T-OBDV2-9
 + w_theo & sensor_error_delta per T-OBDV2-10 + ltft_cell_vector per T-OBDV2-11).
 All internally-computed analytics are emitted. COMLab's OBDLiveDataPayload mirror has no field named
-calculated_engine_load_pct, engine_rpm, longft2, maf_status, map_status or shrtft2 (F-C4-10, T-AUD-17).
+calculated_engine_load_pct, engine_rpm, maf_status or map_status (F-C4-10, T-AUD-17); it mirrors the raw bank 1 and
+bank 2 trims shrtft1, longft1, shrtft2 and longft2 (T-AUD-569, T-AUD-912).
 """
 
 from pydantic import BaseModel, Field

@@ -319,9 +319,10 @@ class OBDLiveDataPayload(BaseModel):
     """Output fragment from the OBD Live Lab.
 
     Carries the computed analytics fields OBDLab produces and COMLab's
-    fault-atlas router consumes. Raw STFT/LTFT are replaced by the aggregated
+    fault-atlas router consumes. It also mirrors the raw bank 1 and bank 2 trims
+    (``shrtft1``/``longft1``/``shrtft2``/``longft2``, T-AUD-569) beside the aggregated
     ``total_trim_correction_delta`` — COMLab does not re-aggregate what OBDLab
-    already owns.
+    already owns (T-AUD-912).
 
     Consumers (F-C4-5, T-AUD-4p). ``FaultAtlasRouter.route()`` runs the registry-v2 path
     only; the v1 loop (``execute_triage_loop``) was retired in T-AUD-163:
