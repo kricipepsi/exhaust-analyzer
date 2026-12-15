@@ -15,8 +15,8 @@ No line now drops for a missing state or band.
 ## Files changed
 - `repo/apps/wired/audit_tasks/testcsv_v7/slices/S11.md` (rewritten whole; commit `9570e38c`)
 - `repo/apps/wired/audit_tasks/testcsv_v7/slices/S11.csv` (header + 1 row; commit `9570e38c`)
-- `repo/apps/wired/audit_tasks/progress_notes/T-AUD-960.md` (new; commit 2)
-- `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-960.md` (new; commit 2)
+- `repo/apps/wired/audit_tasks/progress_notes/T-AUD-960.md` (new; commit 2, log pasted in commit 3)
+- `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-960.md` (new; commit 2, log pasted in commit 3)
 
 Scratch, outside the clone: `C:/4DApp/recheck/T-AUD-960/build_draft.py`, `draft.csv` (every TC row of the 12 table cards).
 
@@ -74,7 +74,8 @@ Other: LIB-P_003's decisive rule, measured λ > calculated λ + 0.05 (`:770`), f
 (calculated is the higher one each time). The card contradicts itself, so this is not a wiki dispute.
 
 ## Pre-existing changes preserved
-` M apps/wired/audit_tasks/PROGRESS.md` (Cowork) left unstaged and untouched. The S04/S05 and T-AUD-962 files seen at
+` M apps/wired/audit_tasks/PROGRESS.md` and, at the finish, ` M` on the task files T-AUD-943..955 and 957-961
+(Cowork's concurrent edits) were left unstaged and untouched. The S04/S05 and T-AUD-962 files seen at
 First action were committed by their own rows/Cowork during this session (`git log ce228a9d..HEAD`); not touched.
 
 ## Rollback
@@ -93,5 +94,15 @@ First action were committed by their own rows/Cowork during this session (`git l
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline ce228a9d..HEAD
-(pasted after commit 2 below)
+10e6afcc docs(T-AUD-960): progress note and RESULT for S11 re-audit
+9570e38c audit(T-AUD-960): S11 re-audit under SPEC (g): 1 FIX (LIB-P_100 gas-only row), 26 DROP, 6 wiki-dispute
+6f9085a9 T-AUD-942 accepted; re-audit row T-AUD-962
+6de3ee57 docs(T-AUD-942): RESULT records the shared-index commits
+3f38601f T-AUD-941 accepted; re-audit row T-AUD-961
+d55631ae docs(T-AUD-941): RESULT branch and log section
+4d5189d6 audit(T-AUD-942): S05 viability verdicts (27 DROP) and header-only S05.csv
+d2db586b docs(T-AUD-941): progress note and RESULT for S04 viability
+c602b189 audit(T-AUD-941): S04 viability verdicts (28 DROP) and header-only S04.csv
 ```
+This row's commits are `9570e38c`, `10e6afcc` and the docs commit that adds this log; the others belong to the
+S04/S05 rows and Cowork on the shared branch.

@@ -70,6 +70,7 @@ No code changed (audit row). Data review of the CSV row: 75 columns (69 v6 + 6 v
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | first action to commit 1 | 2026-12-15T13:58:42Z | 2026-12-15T14:04:34Z | 5 | ABSENT |
+| commit 1 to finish line | 2026-12-15T14:04:34Z | 2026-12-15T14:05:27Z | 0 | ABSENT |
 
 Minutes from `$(( ($(date -u +%s) - $(date -u -d 2026-12-15T13:58:42Z +%s)) / 60 ))`. The reading looks short for
 the work done; it is recorded as measured.
