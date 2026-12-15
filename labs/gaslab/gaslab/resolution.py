@@ -349,9 +349,9 @@ def apply_differentiators(
             # leak normalises against metered air; the mechanical phasing error
             # does not.  Source: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF.
             cam_maf_persists_at_high_idle = (
-                2.0 <= reading.o2 <= 4.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle)
-                and 1.08 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle)
-                and 1.0 <= reading_high.o2 <= 2.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+                2.0 <= reading.o2 <= 5.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+                and 1.05 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+                and 0.6 <= reading_high.o2 <= 2.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500); T-AUD-978
                 and 1.03 <= lchem_high <= 1.09  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
                 and 150 <= reading_high.hc <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
                 and 0.10 <= reading_high.co <= 0.30  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
@@ -373,7 +373,7 @@ def apply_differentiators(
                 and reading_high.nox > reading.nox  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — NOx rises idle→2500
                 and reading_high.hc < reading.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — HC falls idle→2500
                 and reading_high.co < reading.co  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — CO falls idle→2500
-                and 0.80 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+                and 0.2 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500); T-AUD-978
                 and 1.01 <= lchem_high <= 1.05  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
                 and 100 <= reading_high.hc <= 300  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
                 and 0.15 <= reading_high.co <= 0.50  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
@@ -389,7 +389,7 @@ def apply_differentiators(
             # Source: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP.
             co_ceiling = _CAM_MAP_CO_FLOOR_2500  # T-GASA-57: signature floor; a legal limit never moves it
             if not (
-                0.75 <= lchem_idle <= 0.88  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
+                0.82 <= lchem_idle <= 0.91  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle); T-AUD-978
                 and reading.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
                 and lchem_high > lchem_idle  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP — λ rises toward 1.0; flat rich rejected
                 and reading_high.co < reading.co  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP — CO falls idle→2500
