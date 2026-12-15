@@ -38,20 +38,23 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 ### FAULT_CAM_TIMING_RETARDED_MAP — retarded cam, Speed-Density (MAP) fuelling {#FAULT_CAM_TIMING_RETARDED_MAP}
 - **chemical_state:** `CAM_TIMING_RETARDED_MAP` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector (idle):** HC **400–1200 ppm** | CO **3.5–7.0 %** | CO₂ 8.0–10.5 % | O₂ **< 0.5 %** | NOₓ 0–10 | λ **0.75–0.88 (rich)**
-- **gas_vector (2500 RPM):** HC 200–600 | CO 1.5–4.5 % | CO₂ 11.0–13.0 % | O₂ < 0.5 % | NOₓ 100–400 | λ 0.85–0.95
+- **gas_vector (mild, closed loop holds; most VVT and one-tooth faults)** `[T-AUD-967: 963-Q01/Q05]`: HC 90–675 ppm | CO 0.3–1.0 % | CO₂ 14.0–15.3 % | O₂ 0.3–1.5 % | λ 0.98–1.03 — closed-loop trims keep a sub-misfire cam error near stoichiometry (GM VVT data, 5–25° shift at 1500 rpm); the boxes below are the **severe** form (trims saturated or misfire). CO₂ is computed by dry mass balance (RULING_963 2026-12-15, `external_research/RULING_963_20261215.md`).
+- **gas_vector (idle, severe):** HC **400–1200 ppm** | CO **3.5–7.0 %** | CO₂ 10.5–13.0 % | O₂ **< 0.5 %** | NOₓ 0–10 | λ **0.82–0.91 (rich)** (CO₂ and λ made consistent with CO by dry mass balance; the old CO₂ 8.0–10.5 % / λ 0.75–0.88 needed CO 6–9.5 %)
+- **gas_vector (2500 RPM, severe):** HC 200–600 | CO 1.5–4.5 % | CO₂ 11.5–14.0 % | O₂ < 0.5 % | NOₓ 100–400 | λ 0.85–0.95
 - **discriminator:** retarded cam → low vacuum / high MAP; a Speed-Density ECU reads the high MAP as load and over-fuels → pure-rich tailpipe. Overlaps → FAULT_RICH_MIXTURE chemically; the tell is **partial normalisation toward 2500 RPM** as vacuum recovers (λ 0.85–0.95, CO falls) whereas a sensor/fuelling rich-bias stays flat. OBD corroboration: total fuel trim −27 % to −45 % at idle, correcting to −18 % to −27 % at stress idle (OBDLab/DTCLab). DTC context P0016–P0019 is DTCLab territory.
 
 ### FAULT_CAM_TIMING_RETARDED_MAF — retarded cam, MAF fuelling {#FAULT_CAM_TIMING_RETARDED_MAF}
 - **chemical_state:** `CAM_TIMING_RETARDED_MAF` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector (idle):** HC **300–900 ppm** | CO 0.10–0.50 % | CO₂ 9.0–11.5 % | O₂ **2.0–4.5 %** | NOₓ 0–15 | λ **1.08–1.18 (lean)**
-- **gas_vector (2500 RPM):** HC 150–400 | CO 0.10–0.30 % | CO₂ 11.5–13.5 % | O₂ 1.0–2.5 % | NOₓ 150–500 | λ 1.03–1.09
+- **gas_vector (mild, closed loop holds; most VVT and one-tooth faults)** `[T-AUD-967: 963-Q01/Q05]`: HC 90–675 ppm | CO 0.3–1.0 % | CO₂ 14.0–15.3 % | O₂ 0.3–1.5 % | λ 0.98–1.03 — closed-loop trims keep a sub-misfire cam error near stoichiometry (GM VVT data, 5–25° shift at 1500 rpm); the boxes below are the **severe** form (trims saturated or misfire). CO₂ is computed by dry mass balance (RULING_963 2026-12-15, `external_research/RULING_963_20261215.md`).
+- **gas_vector (idle, severe):** HC **300–1500 ppm** | CO 0.10–0.50 % | CO₂ 11.5–14.0 % | O₂ **2.0–6.0 %** | NOₓ 0–15 | λ **1.05–1.18 (lean)** (published jumped-timing case: HC ≈ 1500, O₂ ≈ 6.0 %, λ 1.08–1.15; CO₂ by dry mass balance, the old 9.0–11.5 % needed O₂ > 5 % with λ ≈ 1.0)
+- **gas_vector (2500 RPM, severe):** HC 150–400 | CO 0.10–0.30 % | CO₂ 13.5–15.0 % | O₂ 0.6–2.0 % | NOₓ 150–500 | λ 1.03–1.09
 - **discriminator:** reversion + late exhaust events leave unburned O₂; on a MAF engine the retarded bank reads negative trims (about −15 % at idle, −10 % at 2500 RPM) while an unaffected bank reads about +16 to +20 % (VSP case, cam jumped two teeth). **Separation from a vacuum leak:** a vacuum leak's lean / positive trims **normalise** at 2500 RPM (metered air dominates); this cam fault **persists or worsens** across the whole RPM band because the mechanical phasing error persists (→ TEST_RPM_SEPARATION_MATRIX).
 
 ### FAULT_CAM_TIMING_ADVANCED — advanced cam, both load systems {#FAULT_CAM_TIMING_ADVANCED}
 - **chemical_state:** `CAM_TIMING_ADVANCED` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector (idle):** HC 250–600 ppm | CO 0.20–0.80 % | CO₂ 10.0–12.5 % | O₂ 1.20–2.50 % | NOₓ 10–40 | λ **1.03–1.08 (mild lean)**
-- **gas_vector (2500 RPM):** HC 100–300 | CO 0.15–0.50 % | CO₂ 12.0–14.0 % | O₂ 0.80–1.80 % | NOₓ **300–900** | λ 1.01–1.05
+- **gas_vector (mild, closed loop holds; most VVT and one-tooth faults)** `[T-AUD-967: 963-Q01/Q05]`: HC 90–675 ppm | CO 0.3–1.0 % | CO₂ 14.0–15.3 % | O₂ 0.3–1.5 % | λ 0.98–1.03 — closed-loop trims keep a sub-misfire cam error near stoichiometry (GM VVT data, 5–25° shift at 1500 rpm); the boxes below are the **severe** form (trims saturated or misfire). CO₂ is computed by dry mass balance (RULING_963 2026-12-15, `external_research/RULING_963_20261215.md`).
+- **gas_vector (idle, severe):** HC 250–600 ppm | CO 0.20–0.80 % | CO₂ 13.0–15.0 % | O₂ 0.6–2.5 % | NOₓ 10–40 | λ **1.03–1.08 (mild lean)** (CO₂/O₂ by dry mass balance for λ 1.03–1.08)
+- **gas_vector (2500 RPM, severe):** HC 100–300 | CO 0.15–0.50 % | CO₂ 14.0–15.2 % | O₂ 0.2–1.8 % | NOₓ **300–900** | λ 1.01–1.05
 - **discriminator:** advancing the cam opens/closes valves early and widens overlap → internal-EGR dilution → rough idle, HC up, mild CO. **No Speed-Density-vs-MAF inversion** (both systems present the same mild-lean idle). At 2500 RPM dynamic scavenging stabilises combustion (HC/CO fall) while NOₓ **rises** with peak pressure/temperature. Separation from → FAULT_TIMING_OVER_ADVANCED (ignition): advanced *cam* shows rough-idle HC + mild-lean λ at idle, not the clean idle / NOₓ-only high-idle spike of ignition over-advance.
 
 ### FAULT_EGR_STUCK_CLOSED {#FAULT_EGR_STUCK_CLOSED}
@@ -65,7 +68,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 | State | HC | CO | CO₂ | NOₓ |
 |---|---|---|---|---|
-| Idle | ↑ (rough) | low–normal | ↓ | low |
+| Idle | ↑ 100–1500+ ppm (rough) | 0.0–2.5 % (low on MAF cars; MAP speed-density enrichment and heavy dilution raise it, documented to 2.27 %) | ↓ (12–15 %) | very low |
 | Under load | normalises | normal | normal | low |
 
 - **discriminator:** EGR opens at idle → inert exhaust crowds out intake air → HC rises, idle rough. Same flow under load is masked by available air.
@@ -85,6 +88,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 - **chemical_state:** `EVAP_CANISTER_SATURATED` · **dna_gate:** none · **match_class:** SPECIFIC
 - **gas_vector:** HC moderate | CO **moderate–high** | CO₂ low | O₂ low
 - **discriminator:** saturated canister delivers continuous unmetered vapour; ECU pushes negative trims but cannot fully compensate. Manifests at mid-load (post tip-in), not idle. DTCs P0441–P0458 may or may not be set.
+- **canister-load dependence** `[T-AUD-969: 963-Q17]`: the effect of a stuck-open purge valve is **bimodal by canister vapour load**: loaded → rich, trims toward −25 %, CO 0.1–2.0 %, HC 100–350 ppm; empty → extra air only, trims +10 to +25 %, gases near normal. The trim is largest at idle and fades toward 0 % at about 2500 rpm; with the trims compensating, idle gases can read normal and a trim-cell transition can show a rise on rev-up (published case HC 180 → 350 ppm, CO 0.8 → 1.9 %) (RULING_963, `external_research/RULING_963_20261215.md`). Do not require a rich idle.
 - **purge-valve-stuck-open dual-idle signature** `[v2.2: casesextra]`: a stuck-open valve flows canister vapour whenever manifold vacuum is high, so the engine is **rich at idle** (negative STFT) and **normalises under load** (VSP; Maryland MDE). The earlier idle-clean, rich-on-rev-up numbers (HC 40 → 250 ppm, CO 0.12 → 2.0 %) were CONTRADICTED (T-AUD-546); DTC context P0441 + P0172. The **idle-clean→2500-rich delta is the differentiator** from → FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (rich *at idle*, **improves** on rev as vacuum drops) and from a steady fuelling-rich (flat across RPM). **Consumer:** dual-idle delta routing (→ TEST_RPM_SEPARATION_MATRIX, GASWIKI-08). Source: `casesextra` Case 1.
 
 ### FAULT_EGR_DILUTION_MISFIRE — EGR over-dilution causing partial misfire {#FAULT_EGR_DILUTION_MISFIRE}

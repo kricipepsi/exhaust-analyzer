@@ -41,8 +41,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 ### FAULT_GDI_INTAKE_VALVE_CARBON — carbon on intake valves (GDI only) {#FAULT_GDI_INTAKE_VALVE_CARBON}
 - **chemical_state:** `GDI_INTAKE_VALVE_CARBON` · **dna_gate:** `fuel_delivery_type = GDI` · **match_class:** SPECIFIC
-- **gas_vector:** HC **> 100 ppm at idle** | CO low–moderate | CO₂ low–moderate | O₂ **low (below 0.5 %)** | NOₓ variable | λ **below 1.0 (rich) at idle → ≈ 1.0 at 2500 RPM**
-- **discriminator:** no port-wash on GDI → carbon builds on valve backs; the deposits choke airflow and soak up fuel, so the idle runs rich with large negative fuel trim (MOTOR 2018) and **clears substantially at 2500 RPM** as air velocity overcomes the restriction. True lean/vacuum-leak faults do not normalise the same way (→ TEST_RPM_SEPARATION_MATRIX). In-scope for 2000–2010 GDI vehicles only.
+- **gas_vector:** HC **> 100 ppm at idle** | CO low–moderate | CO₂ 12–15 % | O₂ 0.3–1.5 % with the closed loop holding, **1–4.5 % when the deposits cause misfire** | NOₓ variable | λ **0.98–1.03 at a closed-loop idle; 1.03–1.25 with deposit misfire** (no published source gives a sustained rich λ 0.85–1.0 at warm idle; early GDI may also idle lean by design) `[T-AUD-968: 963-Q11]` (RULING_963, `external_research/RULING_963_20261215.md`)
+- **discriminator:** no port-wash on GDI → carbon builds on valve backs; the deposits choke airflow and soak up fuel, so under load the ECU may read rich and trim negative (P0172/P0175, MOTOR 2018); at a warm idle the loss of swirl and sealing shows instead as misfire (HC and O₂ up, λ above 1) and **clears substantially at 2500 RPM** as air velocity overcomes the restriction. True lean/vacuum-leak faults do not normalise the same way (→ TEST_RPM_SEPARATION_MATRIX). In-scope for 2000–2010 GDI vehicles only.
 
 ### FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — unmetered fuel via FPR vacuum line {#FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE}
 - **chemical_state:** `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE` · **dna_gate:** none (FPR universal) · **match_class:** SPECIFIC
@@ -73,8 +73,10 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 | State | HC | CO | CO₂ | O₂ | NOₓ | λ | Fuel trims |
 |---|---|---|---|---|---|---|---|
 | Idle | 100–150 ppm | near normal | normal (14.5–15.5 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % (within ±10 %) |
-| 2500 RPM | **> 300 ppm** | **0.5–1.0 %** | drops slightly (14.0–15.0 %; about 14.6–15.1 % at λ 0.97–0.99 by combustion balance) | < 0.7 % | normal | **< 0.99 (rich)** | **≤ −12 %** |
-| Δ direction | **↑ spikes, stays elevated** | ↑ | ↓ | unchanged | unchanged | →rich | **↓ ECU cuts fuel hard** |
+| 2500 RPM | **60–200+ ppm** (higher with misfire) | **0.06–0.30 %** (rises vs idle) | drops slightly (14.0–15.0 %) | < 0.7 % | normal | **0.98–1.03** (> 1.03 if misfiring) | **≤ −12 %** |
+| Δ direction | **↑ spikes, stays elevated** | ↑ | ↓ | unchanged | unchanged | ≈ 1.0 (closed loop holds) | **↓ ECU cuts fuel hard** |
+
+`[T-AUD-968: 963-Q12]` 2500 rpm values from a worn-engine test (CO 0.30 % at 2500 rpm vs 0.06 % at idle) and partial-catalyst HC data (RULING_963, `external_research/RULING_963_20261215.md`); the old HC > 300 ppm, CO 0.5–1.0 % and λ < 0.99 were too strict.
 
 - **physics:** under load, peak cylinder pressure forces combustion gas and vaporised oil past worn rings into the crankcase; PCV draws the oil-and-fuel vapour into the intake as unmetered fuel — genuine rich at the tailpipe, with the heavy oil thermally cracking and consuming chamber O₂. Negative trims at load + persistent rich distinguish this from simple over-fuelling. **Worsens with RPM** (opposite of valve seals). `[v2: q4]`
 
