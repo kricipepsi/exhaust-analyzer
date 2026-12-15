@@ -40,6 +40,12 @@ The 3 failures are not this row's: `labs/comlab registry/tests/test_non_starter_
 fix reverted they still fail (`1 failed`; `2 failed, 3 passed`). The extra passes (comlab +5 = 2 from this row + 3 others;
 wired +10) come from parallel rows' new test files.
 
+**Rerun at 2026-12-15T00:39:36Z, after commit 2.** The parallel `non_starter.json` edit is gone from the tree (the
+T-AUD-873 row handed back) and T-AUD-853/855 are committed. Step 1 `NOREPRO D4 'P0300\n' rejected`; step 2
+`1190 passed, 5 skipped` (= 1188 + this row's 2); step 3 `296 passed` (= 284 + 12 from the committed T-AUD-853/855
+tests; this row changed no wired file); step 4 only untracked T-AUD-853/873 note, blocker and result files. All
+steps clean.
+
 Red gate on BASE: `FAILED tests/test_t_aud_778_d4.py::test_trailing_newline_rejected - Failed: DID NOT RAISE ValidationError`
 (`1 failed, 1 passed`). Mutant: `1 failed, 1 passed`. After: both pass.
 
@@ -49,7 +55,7 @@ Static: py_compile OK; ruff `All checks passed!`; pyright `0 errors`; `from wire
 ## Criteria
 | # | status | evidence |
 |---|---|---|
-| 1 | MET for this row (steps 2-3 carry parallel-row failures) | step 1 `NOREPRO D4`; step 2/3 failures attributed to the parallel `non_starter.json` edit by the fix-reverted rerun; step 4 has no line for this row's files |
+| 1 | MET | rerun 00:39:36Z: `NOREPRO D4`; `1190 passed, 5 skipped`; `296 passed`; step 4 has no line for this row's files |
 | 2 | MET | BASE failure line `DID NOT RAISE ValidationError`; guard passes on BASE |
 | 3 | MET | `git show --stat e5061b21`: only `ingestion.py` and `test_t_aud_778_d4.py`; commit 2 only the note and this RESULT |
 
@@ -69,7 +75,7 @@ other rows can change it). A parallel commit `6e947f55` (T-AUD-853) is on the br
 `git -C C:/4DApp/repo revert <commit 2> e5061b21` on `audit-T-AUD-fixes-20261211` (no reset: parallel commits share the branch).
 
 ## Remaining risks or uncertainties
-- Steps 2 and 3 are not fully green on the shared tree until the T-AUD-776 D9 row re-pins or reconciles the NS tests.
+- When the T-AUD-776 D9 `non_starter.json` change comes back, its row must reconcile the 3 NS tests named above.
 - `bash audit/tools/baseline.sh`: NOT RUN (not in the task's Verification; parallel uncommitted edits make it non-attributable).
 - Other `DTC_REGEX` users that call `.match` are outside this row; not checked.
 

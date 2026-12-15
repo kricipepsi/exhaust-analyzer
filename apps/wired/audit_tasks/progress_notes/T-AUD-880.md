@@ -40,6 +40,8 @@ Run from `C:/4DApp/repo` after commit `e5061b21`:
 - ruff `--select S`: 1 S101 (`assert` in the new pytest test). The existing `test_t_aud_95_g14_align.py` gives 3 S101 the same way; a pytest assert is the suite idiom. Finding, not fixed.
 - `bash audit/tools/baseline.sh`: NOT RUN. Reason: not in the task's Verification, and parallel uncommitted edits make a suite-wide baseline non-attributable now.
 
+- Rerun at 2026-12-15T00:39:36Z, after commit 2 (the parallel `non_starter.json` edit is gone from the tree): step 1 `NOREPRO D4 'P0300\n' rejected`; step 2 `1190 passed, 5 skipped`; step 3 `296 passed`; step 4 only parallel untracked files. CLEAN.
+
 ## CODE REVIEW
 - Scope: the diff is 1 line at `ingestion.py:320` (`match` -> `fullmatch`) and 1 new test file. CLEAN.
 - Contracts: no new field, key or function, so no anti-orphan target. CLEAN.
