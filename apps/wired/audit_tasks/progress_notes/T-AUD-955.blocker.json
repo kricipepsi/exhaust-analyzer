@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-955",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-955_viability_s18_955(2).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "With 0 VIABLE/FIX cases, step 3 cannot print 'no output': check_slice.py (step 2) needs S18.csv to exist with the v6 + SPEC (a) header, and a header-only file is non-empty, so `test -s` is true and step 3 prints the row count 0 and `exit 0`.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-955_viability_s18_955(2).md:134",
+      "task_says": "- Step 3: after: the number of CSV data rows, then `exit 0` (no output when the slice has no VIABLE or FIX case and",
+      "tree_says": "apps/wired/audit_tasks/testcsv_v7/check_slice.py:50 `bad.append(f\"S{nn}.csv missing\")`; :55 `bad.append(\"header differs from v6 + SPEC (a) columns\")`",
+      "settling_command": "cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe; D=apps/wired/audit_tasks/testcsv_v7; test -s $D/slices/S18.csv && { timeout -k 5 60 $PY -I $D/check_case.py $D/slices/S18.csv | grep -c ' | '; echo \"exit ${PIPESTATUS[0]}\"; }",
+      "settling_output": "0\nexit 0",
+      "severity": "soft",
+      "chosen_interpretation": "Wrote S18.csv header-only (byte-identical to S16.csv, the S16/S17 precedent) so that step 2 prints `csv bad 0`; step 3 prints `0` (the number of CSV data rows) and `exit 0`. Same finding as T-AUD-954 (Cowork commit 0febe8e1, B87).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Not stopped: S18.md (26 DROP) and header-only S18.csv written and committed (2486d4d6); Verification steps 1-4 run"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not delete S18.csv to make step 3 silent (step 2 would then print `csv bad 1`)",
+    "Did not pick in-range values from the GDM profile ranges to write a gas row",
+    "Did not fill rpm/ect from FFDS-1 freeze-frame values into live columns"
+  ],
+  "dispatch_rounds_spent": 1
+}

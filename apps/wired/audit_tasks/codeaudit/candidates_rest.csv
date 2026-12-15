@@ -479,25 +479,25 @@ K0493,apps/ui/app.py,668,bf0a113e45,NON_DOMAIN,if len(parts) >= 2:
 K0494,apps/ui/app.py,669,33add5f0cd,NON_DOMAIN,mid_hex = parts[1]
 K0495,apps/ui/app.py,677,499ddb582b,NON_DOMAIN,"margin = st.number_input(f""Margin (%) #{i+1}"", value=mon[""margin_pct""], key=f""mon_margin_{i}"", help=FIELD_HELP[""mode06_margin_pct""].get_tooltip())"
 K0496,apps/ui/app.py,696,ad9bc6071e,,"ac2_1, ac2_2, ac2_3 = st.columns(3)"
-K0497,apps/ui/app.py,711,e8f6331e1a,NON_DOMAIN,"ac3_1, ac3_2 = st.columns(2)"
-K0498,apps/ui/app.py,717,80911dcc48,NON_DOMAIN,"adv_bidirectional_fuel_response_ok_bool = st.selectbox(""bidirectional_fuel_response_ok_bool"", options=[""—"", ""True"", ""False""], index=0, key=""adv_bidirectional_fuel_response_ok_bool"", help=FIELD_HELP[""bidirectional_fuel_response_ok_bool""].get_tooltip())"
-K0499,apps/ui/app.py,721,9b07e4f95e,,"ac6_1, ac6_2, ac6_3 = st.columns(3)"
-K0500,apps/ui/app.py,735,818a62296d,NON_DOMAIN,"ac5_1, ac5_2 = st.columns(2)"
-K0501,apps/ui/app.py,747,c302d46c2c,NON_DOMAIN,"ac4_1, ac4_2 = st.columns(2)"
-K0502,apps/ui/app.py,760,dcf7fad385,,"ac9_1, ac9_2, ac9_3 = st.columns(3)"
-K0503,apps/ui/app.py,762,645ec6c852,NON_DOMAIN,"for rkey, rlabel in READINESS_MONITORS:"
-K0504,apps/ui/app.py,770,3f7e962967,NON_DOMAIN,"adv_permanent_dtc_count = st.number_input(""permanent_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_permanent_dtc_count"", help=FIELD_HELP[""permanent_dtc_count""].get_tooltip())"
-K0505,apps/ui/app.py,771,963ce5e244,NON_DOMAIN,"adv_km_since_clear = st.number_input(""km_since_clear (PID $31)"", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key=""adv_km_since_clear"", help=FIELD_HELP[""km_since_clear""].get_tooltip())"
-K0506,apps/ui/app.py,776,0861729669,NON_DOMAIN,"adv_stored_dtc_count = st.number_input(""stored_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_stored_dtc_count"", help=FIELD_HELP[""stored_dtc_count""].get_tooltip())"
-K0507,apps/ui/app.py,777,a55c611d61,,"adv_mode06_min_margin_pct = st.number_input(""mode06_min_margin_pct (%)"", min_value=-100.0, max_value=100.0, value=None, key=""adv_mode06_min_margin_pct"", help=FIELD_HELP[""mode06_min_margin_pct""].get_tooltip())"
-K0508,apps/ui/app.py,779,79c81f478b,NON_DOMAIN,"adv_pending_dtc_count = st.number_input(""pending_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_pending_dtc_count"", help=FIELD_HELP[""pending_dtc_count""].get_tooltip())"
-K0509,apps/ui/app.py,780,ccb73ba1d7,NON_DOMAIN,"adv_warmup_cycles_since_clear = st.number_input(""warmup_cycles_since_clear"", min_value=ADV_WARMUP_MIN, max_value=ADV_WARMUP_MAX, value=None, step=1, key=""adv_warmup_cycles_since_clear"", help=FIELD_HELP[""warmup_cycles_since_clear""].get_tooltip())"
-K0510,apps/ui/app.py,1003,b56d0017f9,,"<div class=""dx-confidence-bar-fill dx-confidence-bar-fill-secondary"" style=""width: {verdict.confidence_score * 100}%;""></div>"
-K0511,apps/ui/app.py,1014,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
-K0512,apps/ui/app.py,1019,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
-K0513,apps/ui/app.py,1041,fc7fda4a39,,"<div class=""dx-confidence-bar-fill"" style=""width: {verdict.confidence_score * 100}%;""></div>"
-K0514,apps/ui/app.py,1053,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
-K0515,apps/ui/app.py,1058,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
+K0497,apps/ui/app.py,716,24adb9ddf0,NON_DOMAIN,# C3: ECU electrical
+K0498,apps/ui/app.py,722,25a578bf2d,NON_DOMAIN,with ac3_2:
+K0499,apps/ui/app.py,728,6fa592115c,,"ac6_1, ac6_2, ac6_3 = st.columns(3)"
+K0500,apps/ui/app.py,742,5c1f3bbd8d,NON_DOMAIN,"ac5_1, ac5_2 = st.columns(2)"
+K0501,apps/ui/app.py,754,aeaa7c60fc,NON_DOMAIN,"ac4_1, ac4_2 = st.columns(2)"
+K0502,apps/ui/app.py,767,21d323b802,,"ac9_1, ac9_2, ac9_3 = st.columns(3)"
+K0503,apps/ui/app.py,769,49507668fc,NON_DOMAIN,"for rkey, rlabel in READINESS_MONITORS:"
+K0504,apps/ui/app.py,777,5d305bc41a,NON_DOMAIN,"adv_permanent_dtc_count = st.number_input(""permanent_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_permanent_dtc_count"", help=FIELD_HELP[""permanent_dtc_count""].get_tooltip())"
+K0505,apps/ui/app.py,778,75ef0f8d85,NON_DOMAIN,"adv_km_since_clear = st.number_input(""km_since_clear (PID $31)"", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key=""adv_km_since_clear"", help=FIELD_HELP[""km_since_clear""].get_tooltip())"
+K0506,apps/ui/app.py,783,ad4b2e67c7,NON_DOMAIN,"adv_stored_dtc_count = st.number_input(""stored_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_stored_dtc_count"", help=FIELD_HELP[""stored_dtc_count""].get_tooltip())"
+K0507,apps/ui/app.py,784,1e8e0cbff4,,"adv_mode06_min_margin_pct = st.number_input(""mode06_min_margin_pct (%)"", min_value=-100.0, max_value=100.0, value=None, key=""adv_mode06_min_margin_pct"", help=FIELD_HELP[""mode06_min_margin_pct""].get_tooltip())"
+K0508,apps/ui/app.py,786,cbadcca43e,NON_DOMAIN,"adv_pending_dtc_count = st.number_input(""pending_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_pending_dtc_count"", help=FIELD_HELP[""pending_dtc_count""].get_tooltip())"
+K0509,apps/ui/app.py,787,45b7b67966,NON_DOMAIN,"adv_warmup_cycles_since_clear = st.number_input(""warmup_cycles_since_clear"", min_value=ADV_WARMUP_MIN, max_value=ADV_WARMUP_MAX, value=None, step=1, key=""adv_warmup_cycles_since_clear"", help=FIELD_HELP[""warmup_cycles_since_clear""].get_tooltip())"
+K0510,apps/ui/app.py,1010,b56d0017f9,,"<div class=""dx-confidence-bar-fill dx-confidence-bar-fill-secondary"" style=""width: {verdict.confidence_score * 100}%;""></div>"
+K0511,apps/ui/app.py,1021,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
+K0512,apps/ui/app.py,1026,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
+K0513,apps/ui/app.py,1048,fc7fda4a39,,"<div class=""dx-confidence-bar-fill"" style=""width: {verdict.confidence_score * 100}%;""></div>"
+K0514,apps/ui/app.py,1060,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
+K0515,apps/ui/app.py,1065,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
 K0516,apps/ui/ui_payload.py,15,ffd3d87673,,GAS_CO_MIN = 0.0
 K0517,apps/ui/ui_payload.py,16,6e6a1591dd,,GAS_CO_MAX = 15.0
 K0518,apps/ui/ui_payload.py,17,ee44cbdf3d,,GAS_CO2_MIN = 0.0
@@ -784,8 +784,8 @@ K3811,labs/obdlab/obdlab/core/ve_engine.py,155,20a89c47bb,NON_DOMAIN,if rpm > 0 
 K3812,labs/obdlab/obdlab/core/ve_engine.py,156,fc63326f3f,,"return (0.0, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
 K3813,labs/obdlab/obdlab/core/ve_engine.py,194,893192facd,NON_DOMAIN,if rpm > 0 and maf == 0.0:
 K3814,labs/obdlab/obdlab/core/ve_engine.py,195,7bbcee9ee9,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)"
-K3851,apps/ui/app.py,938,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
-K3852,apps/ui/app.py,940,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+K3851,apps/ui/app.py,945,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+K3852,apps/ui/app.py,947,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
 K3853,labs/obdlab/obdlab/core/pid_ingestion_validator.py,28,517a28c549,,_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
 K3854,labs/obdlab/obdlab/core/pid_ingestion_validator.py,29,a20bf65ca9,,_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
 K3858,labs/obdlab/obdlab/core/o2_normalizer.py,37,c93b0d31df,,_PID_MIN_VOLTAGE      = 0.0    # SAE J1979 PID $14 byte A = 0

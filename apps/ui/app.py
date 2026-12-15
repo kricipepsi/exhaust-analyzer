@@ -695,89 +695,96 @@ with col_main:
             st.markdown("#### Rich/catalyst — C2")
             ac2_1, ac2_2, ac2_3 = st.columns(3)
             with ac2_1:
-                adv_mode06_catalyst_margin_pct = st.number_input("mode06_catalyst_margin_pct (%)", min_value=ADV_CAT_MARGIN_MIN, max_value=ADV_CAT_MARGIN_MAX, value=None, key="adv_mode06_catalyst_margin_pct", help=FIELD_HELP["mode06_catalyst_margin_pct"].get_tooltip())
-                adv_ltft_idle_pct = st.number_input("ltft_idle_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_idle_pct", help=FIELD_HELP["ltft_idle_pct"].get_tooltip())
-                adv_pre_post_cat_hc_delta_ppm = st.number_input("pre_post_cat_hc_delta_ppm (ppm)", min_value=ADV_DELTA_HC_MIN, max_value=ADV_DELTA_HC_MAX, value=None, key="adv_pre_post_cat_hc_delta_ppm", help=FIELD_HELP["pre_post_cat_hc_delta_ppm"].get_tooltip())
+                if obd_module:
+                    adv_mode06_catalyst_margin_pct = st.number_input("mode06_catalyst_margin_pct (%)", min_value=ADV_CAT_MARGIN_MIN, max_value=ADV_CAT_MARGIN_MAX, value=None, key="adv_mode06_catalyst_margin_pct", help=FIELD_HELP["mode06_catalyst_margin_pct"].get_tooltip())
+                    adv_ltft_idle_pct = st.number_input("ltft_idle_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_idle_pct", help=FIELD_HELP["ltft_idle_pct"].get_tooltip())
+                if gas_module:
+                    adv_pre_post_cat_hc_delta_ppm = st.number_input("pre_post_cat_hc_delta_ppm (ppm)", min_value=ADV_DELTA_HC_MIN, max_value=ADV_DELTA_HC_MAX, value=None, key="adv_pre_post_cat_hc_delta_ppm", help=FIELD_HELP["pre_post_cat_hc_delta_ppm"].get_tooltip())
             with ac2_2:
-                adv_catalyst_index_ratio = st.number_input("catalyst_index_ratio", min_value=ADV_CAT_INDEX_MIN, max_value=ADV_CAT_INDEX_MAX, value=None, key="adv_catalyst_index_ratio", help=FIELD_HELP["catalyst_index_ratio"].get_tooltip())
-                adv_stft_2500_pct = st.number_input("stft_2500_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_2500_pct", help=FIELD_HELP["stft_2500_pct"].get_tooltip())
-                adv_pre_post_cat_co_delta_pct = st.number_input("pre_post_cat_co_delta_pct (%)", min_value=ADV_DELTA_CO_MIN, max_value=ADV_DELTA_CO_MAX, value=None, key="adv_pre_post_cat_co_delta_pct", help=FIELD_HELP["pre_post_cat_co_delta_pct"].get_tooltip())
+                if obd_module:
+                    adv_catalyst_index_ratio = st.number_input("catalyst_index_ratio", min_value=ADV_CAT_INDEX_MIN, max_value=ADV_CAT_INDEX_MAX, value=None, key="adv_catalyst_index_ratio", help=FIELD_HELP["catalyst_index_ratio"].get_tooltip())
+                    adv_stft_2500_pct = st.number_input("stft_2500_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_2500_pct", help=FIELD_HELP["stft_2500_pct"].get_tooltip())
+                if gas_module:
+                    adv_pre_post_cat_co_delta_pct = st.number_input("pre_post_cat_co_delta_pct (%)", min_value=ADV_DELTA_CO_MIN, max_value=ADV_DELTA_CO_MAX, value=None, key="adv_pre_post_cat_co_delta_pct", help=FIELD_HELP["pre_post_cat_co_delta_pct"].get_tooltip())
             with ac2_3:
-                adv_stft_idle_pct = st.number_input("stft_idle_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_idle_pct", help=FIELD_HELP["stft_idle_pct"].get_tooltip())
-                adv_ltft_2500_pct = st.number_input("ltft_2500_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_2500_pct", help=FIELD_HELP["ltft_2500_pct"].get_tooltip())
+                if obd_module:
+                    adv_stft_idle_pct = st.number_input("stft_idle_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_idle_pct", help=FIELD_HELP["stft_idle_pct"].get_tooltip())
+                    adv_ltft_2500_pct = st.number_input("ltft_2500_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_2500_pct", help=FIELD_HELP["ltft_2500_pct"].get_tooltip())
                 
-            # C3: ECU electrical
-            st.markdown("#### ECU electrical — C3")
-            ac3_1, ac3_2 = st.columns(2)
-            with ac3_1:
-                adv_koeo_map_baro_delta_kpa = st.number_input("koeo_map_baro_delta_kpa (kPa)", min_value=ADV_MAP_BARO_MIN, max_value=ADV_MAP_BARO_MAX, value=None, key="adv_koeo_map_baro_delta_kpa", help=FIELD_HELP["koeo_map_baro_delta_kpa"].get_tooltip())
-                adv_dlc_signal_ground_drop_v = st.number_input("dlc_signal_ground_drop_v (V)", min_value=ADV_GND_DROP_MIN, max_value=ADV_GND_DROP_MAX, value=None, key="adv_dlc_signal_ground_drop_v", help=FIELD_HELP["dlc_signal_ground_drop_v"].get_tooltip())
-            with ac3_2:
-                adv_module_voltage_loaded_v = st.number_input("module_voltage_loaded_v (V)", min_value=ADV_VOLTAGE_MIN, max_value=ADV_VOLTAGE_MAX, value=None, key="adv_module_voltage_loaded_v", help=FIELD_HELP["module_voltage_loaded_v"].get_tooltip())
-                adv_bidirectional_fuel_response_ok_bool = st.selectbox("bidirectional_fuel_response_ok_bool", options=["—", "True", "False"], index=0, key="adv_bidirectional_fuel_response_ok_bool", help=FIELD_HELP["bidirectional_fuel_response_ok_bool"].get_tooltip())
+            # T-AUD-883: C3..C9 are sent only under OBDLab (FieldMap section 1.2).
+            if obd_module:
+                # C3: ECU electrical
+                st.markdown("#### ECU electrical — C3")
+                ac3_1, ac3_2 = st.columns(2)
+                with ac3_1:
+                    adv_koeo_map_baro_delta_kpa = st.number_input("koeo_map_baro_delta_kpa (kPa)", min_value=ADV_MAP_BARO_MIN, max_value=ADV_MAP_BARO_MAX, value=None, key="adv_koeo_map_baro_delta_kpa", help=FIELD_HELP["koeo_map_baro_delta_kpa"].get_tooltip())
+                    adv_dlc_signal_ground_drop_v = st.number_input("dlc_signal_ground_drop_v (V)", min_value=ADV_GND_DROP_MIN, max_value=ADV_GND_DROP_MAX, value=None, key="adv_dlc_signal_ground_drop_v", help=FIELD_HELP["dlc_signal_ground_drop_v"].get_tooltip())
+                with ac3_2:
+                    adv_module_voltage_loaded_v = st.number_input("module_voltage_loaded_v (V)", min_value=ADV_VOLTAGE_MIN, max_value=ADV_VOLTAGE_MAX, value=None, key="adv_module_voltage_loaded_v", help=FIELD_HELP["module_voltage_loaded_v"].get_tooltip())
+                    adv_bidirectional_fuel_response_ok_bool = st.selectbox("bidirectional_fuel_response_ok_bool", options=["—", "True", "False"], index=0, key="adv_bidirectional_fuel_response_ok_bool", help=FIELD_HELP["bidirectional_fuel_response_ok_bool"].get_tooltip())
                 
-            # C6: Sensor dynamics
-            st.markdown("#### Sensor dynamics — C6")
-            ac6_1, ac6_2, ac6_3 = st.columns(3)
-            with ac6_1:
-                adv_mode06_o2_response_margin_pct = st.number_input("mode06_o2_response_margin_pct (%)", min_value=ADV_O2_MARGIN_MIN, max_value=ADV_O2_MARGIN_MAX, value=None, key="adv_mode06_o2_response_margin_pct", help=FIELD_HELP["mode06_o2_response_margin_pct"].get_tooltip())
-                adv_maf_gps_idle = st.number_input("maf_gps_idle (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_maf_gps_idle", help=FIELD_HELP["maf_gps_idle"].get_tooltip())
-                adv_calc_airflow_gps_2500 = st.number_input("calc_airflow_gps_2500 (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_calc_airflow_gps_2500", help=FIELD_HELP["calc_airflow_gps_2500"].get_tooltip())
-            with ac6_2:
-                adv_maf_actual_calc_delta_pct_idle = st.number_input("maf_actual_calc_delta_pct_idle (%)", min_value=ADV_MAF_DELTA_MIN, max_value=ADV_MAF_DELTA_MAX, value=None, key="adv_maf_actual_calc_delta_pct_idle", help=FIELD_HELP["maf_actual_calc_delta_pct_idle"].get_tooltip())
-                adv_maf_gps_2500 = st.number_input("maf_gps_2500 (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_maf_gps_2500", help=FIELD_HELP["maf_gps_2500"].get_tooltip())
-            with ac6_3:
-                adv_maf_actual_calc_delta_pct_2500 = st.number_input("maf_actual_calc_delta_pct_2500 (%)", min_value=ADV_MAF_DELTA_MIN, max_value=ADV_MAF_DELTA_MAX, value=None, key="adv_maf_actual_calc_delta_pct_2500", help=FIELD_HELP["maf_actual_calc_delta_pct_2500"].get_tooltip())
-                adv_calc_airflow_gps_idle = st.number_input("calc_airflow_gps_idle (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_calc_airflow_gps_idle", help=FIELD_HELP["calc_airflow_gps_idle"].get_tooltip())
+                # C6: Sensor dynamics
+                st.markdown("#### Sensor dynamics — C6")
+                ac6_1, ac6_2, ac6_3 = st.columns(3)
+                with ac6_1:
+                    adv_mode06_o2_response_margin_pct = st.number_input("mode06_o2_response_margin_pct (%)", min_value=ADV_O2_MARGIN_MIN, max_value=ADV_O2_MARGIN_MAX, value=None, key="adv_mode06_o2_response_margin_pct", help=FIELD_HELP["mode06_o2_response_margin_pct"].get_tooltip())
+                    adv_maf_gps_idle = st.number_input("maf_gps_idle (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_maf_gps_idle", help=FIELD_HELP["maf_gps_idle"].get_tooltip())
+                    adv_calc_airflow_gps_2500 = st.number_input("calc_airflow_gps_2500 (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_calc_airflow_gps_2500", help=FIELD_HELP["calc_airflow_gps_2500"].get_tooltip())
+                with ac6_2:
+                    adv_maf_actual_calc_delta_pct_idle = st.number_input("maf_actual_calc_delta_pct_idle (%)", min_value=ADV_MAF_DELTA_MIN, max_value=ADV_MAF_DELTA_MAX, value=None, key="adv_maf_actual_calc_delta_pct_idle", help=FIELD_HELP["maf_actual_calc_delta_pct_idle"].get_tooltip())
+                    adv_maf_gps_2500 = st.number_input("maf_gps_2500 (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_maf_gps_2500", help=FIELD_HELP["maf_gps_2500"].get_tooltip())
+                with ac6_3:
+                    adv_maf_actual_calc_delta_pct_2500 = st.number_input("maf_actual_calc_delta_pct_2500 (%)", min_value=ADV_MAF_DELTA_MIN, max_value=ADV_MAF_DELTA_MAX, value=None, key="adv_maf_actual_calc_delta_pct_2500", help=FIELD_HELP["maf_actual_calc_delta_pct_2500"].get_tooltip())
+                    adv_calc_airflow_gps_idle = st.number_input("calc_airflow_gps_idle (g/s)", min_value=ADV_MAF_GPS_MIN, max_value=ADV_MAF_GPS_MAX, value=None, key="adv_calc_airflow_gps_idle", help=FIELD_HELP["calc_airflow_gps_idle"].get_tooltip())
                 
-            # C5: Lean root-cause
-            st.markdown("#### Lean root-cause — C5")
-            ac5_1, ac5_2 = st.columns(2)
-            with ac5_1:
-                adv_stft_load_pct = st.number_input("stft_load_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_load_pct", help=FIELD_HELP["stft_load_pct"].get_tooltip())
-                adv_calc_load_wot_pct = st.number_input("calc_load_wot_pct (%)", min_value=OBD_LOAD_MIN, max_value=OBD_LOAD_MAX, value=None, key="adv_calc_load_wot_pct", help=FIELD_HELP["calc_load_wot_pct"].get_tooltip())
-                adv_wideband_lambda_wot = st.number_input("wideband_lambda_wot (λ)", min_value=ADV_LAMBDA_WOT_MIN, max_value=ADV_LAMBDA_WOT_MAX, value=None, key="adv_wideband_lambda_wot", help=FIELD_HELP["wideband_lambda_wot"].get_tooltip())
-            with ac5_2:
-                adv_ltft_load_pct = st.number_input("ltft_load_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_load_pct", help=FIELD_HELP["ltft_load_pct"].get_tooltip())
-                adv_fuel_rail_pressure_load_kpa = st.number_input("fuel_rail_pressure_load_kpa (kPa)", min_value=ADV_PRESSURE_MIN, max_value=ADV_PRESSURE_MAX, value=None, key="adv_fuel_rail_pressure_load_kpa", help=FIELD_HELP["fuel_rail_pressure_load_kpa"].get_tooltip())
-                adv_fuel_rail_pressure_desired_load_kpa = st.number_input("fuel_rail_pressure_desired_load_kpa (kPa)", min_value=ADV_PRESSURE_MIN, max_value=ADV_PRESSURE_MAX, value=None, key="adv_fuel_rail_pressure_desired_load_kpa", help=FIELD_HELP["fuel_rail_pressure_desired_load_kpa"].get_tooltip())
+                # C5: Lean root-cause
+                st.markdown("#### Lean root-cause — C5")
+                ac5_1, ac5_2 = st.columns(2)
+                with ac5_1:
+                    adv_stft_load_pct = st.number_input("stft_load_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_load_pct", help=FIELD_HELP["stft_load_pct"].get_tooltip())
+                    adv_calc_load_wot_pct = st.number_input("calc_load_wot_pct (%)", min_value=OBD_LOAD_MIN, max_value=OBD_LOAD_MAX, value=None, key="adv_calc_load_wot_pct", help=FIELD_HELP["calc_load_wot_pct"].get_tooltip())
+                    adv_wideband_lambda_wot = st.number_input("wideband_lambda_wot (λ)", min_value=ADV_LAMBDA_WOT_MIN, max_value=ADV_LAMBDA_WOT_MAX, value=None, key="adv_wideband_lambda_wot", help=FIELD_HELP["wideband_lambda_wot"].get_tooltip())
+                with ac5_2:
+                    adv_ltft_load_pct = st.number_input("ltft_load_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_load_pct", help=FIELD_HELP["ltft_load_pct"].get_tooltip())
+                    adv_fuel_rail_pressure_load_kpa = st.number_input("fuel_rail_pressure_load_kpa (kPa)", min_value=ADV_PRESSURE_MIN, max_value=ADV_PRESSURE_MAX, value=None, key="adv_fuel_rail_pressure_load_kpa", help=FIELD_HELP["fuel_rail_pressure_load_kpa"].get_tooltip())
+                    adv_fuel_rail_pressure_desired_load_kpa = st.number_input("fuel_rail_pressure_desired_load_kpa (kPa)", min_value=ADV_PRESSURE_MIN, max_value=ADV_PRESSURE_MAX, value=None, key="adv_fuel_rail_pressure_desired_load_kpa", help=FIELD_HELP["fuel_rail_pressure_desired_load_kpa"].get_tooltip())
                 
-            # C4: Leak/dilution
-            st.markdown("#### Leak/dilution — C4")
-            ac4_1, ac4_2 = st.columns(2)
-            with ac4_1:
-                adv_co2_idle_pct = st.number_input("co2_idle_pct (%)", min_value=ADV_CO2_MIN, max_value=ADV_CO2_MAX, value=None, key="adv_co2_idle_pct", help=FIELD_HELP["co2_idle_pct"].get_tooltip())
-                if active_downstream_o2_present:  # T-AUD-857: gated like the basic widget
-                    adv_downstream_o2_v = st.number_input("downstream_o2_v (V)", min_value=OBD_O2_DN_MIN, max_value=OBD_O2_DN_MAX, value=None, key="adv_downstream_o2_v", help=FIELD_HELP["downstream_o2_v"].get_tooltip())
-                else:
-                    adv_downstream_o2_v = None
-            with ac4_2:
-                adv_tailpipe_o2_elevation_pct = st.number_input("tailpipe_o2_elevation_pct (%)", min_value=ADV_O2_ELEV_MIN, max_value=ADV_O2_ELEV_MAX, value=None, key="adv_tailpipe_o2_elevation_pct", help=FIELD_HELP["tailpipe_o2_elevation_pct"].get_tooltip())
-                adv_propane_trim_shift_pct = st.number_input("propane_trim_shift_pct (%)", min_value=ADV_MAF_DELTA_MIN, max_value=ADV_MAF_DELTA_MAX, value=None, key="adv_propane_trim_shift_pct", help=FIELD_HELP["propane_trim_shift_pct"].get_tooltip())
+                # C4: Leak/dilution
+                st.markdown("#### Leak/dilution — C4")
+                ac4_1, ac4_2 = st.columns(2)
+                with ac4_1:
+                    adv_co2_idle_pct = st.number_input("co2_idle_pct (%)", min_value=ADV_CO2_MIN, max_value=ADV_CO2_MAX, value=None, key="adv_co2_idle_pct", help=FIELD_HELP["co2_idle_pct"].get_tooltip())
+                    if active_downstream_o2_present:  # T-AUD-857: gated like the basic widget
+                        adv_downstream_o2_v = st.number_input("downstream_o2_v (V)", min_value=OBD_O2_DN_MIN, max_value=OBD_O2_DN_MAX, value=None, key="adv_downstream_o2_v", help=FIELD_HELP["downstream_o2_v"].get_tooltip())
+                    else:
+                        adv_downstream_o2_v = None
+                with ac4_2:
+                    adv_tailpipe_o2_elevation_pct = st.number_input("tailpipe_o2_elevation_pct (%)", min_value=ADV_O2_ELEV_MIN, max_value=ADV_O2_ELEV_MAX, value=None, key="adv_tailpipe_o2_elevation_pct", help=FIELD_HELP["tailpipe_o2_elevation_pct"].get_tooltip())
+                    adv_propane_trim_shift_pct = st.number_input("propane_trim_shift_pct (%)", min_value=ADV_MAF_DELTA_MIN, max_value=ADV_MAF_DELTA_MAX, value=None, key="adv_propane_trim_shift_pct", help=FIELD_HELP["propane_trim_shift_pct"].get_tooltip())
                 
-            # C9: Health confirm
-            st.markdown("#### Health confirm — C9")
-            ac9_1, ac9_2, ac9_3 = st.columns(3)
-            with ac9_1:
-                for rkey, rlabel in READINESS_MONITORS:
-                    adv_readiness[rkey] = st.selectbox(
-                        f"{rlabel} readiness (PID $01)",
-                        options=list(READINESS_STATES),
-                        index=0,
-                        key=f"adv_{rkey}",
-                        help=FIELD_HELP["readiness_monitor"].get_tooltip(),
-                    )
-                adv_permanent_dtc_count = st.number_input("permanent_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_permanent_dtc_count", help=FIELD_HELP["permanent_dtc_count"].get_tooltip())
-                adv_km_since_clear = st.number_input("km_since_clear (PID $31)", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key="adv_km_since_clear", help=FIELD_HELP["km_since_clear"].get_tooltip())
-                adv_clear_counters_unsupported = st.checkbox("PIDs $30/$31 not supported by this car", value=False, key="adv_clear_counters_unsupported", help=FIELD_HELP["clear_counters_unsupported"].get_tooltip())
-                if adv_clear_counters_unsupported:
-                    st.caption("C9 relies on readiness alone: the reset age (warm-ups and distance since clear) is not measured.")
-            with ac9_2:
-                adv_stored_dtc_count = st.number_input("stored_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_stored_dtc_count", help=FIELD_HELP["stored_dtc_count"].get_tooltip())
-                adv_mode06_min_margin_pct = st.number_input("mode06_min_margin_pct (%)", min_value=-100.0, max_value=100.0, value=None, key="adv_mode06_min_margin_pct", help=FIELD_HELP["mode06_min_margin_pct"].get_tooltip())
-            with ac9_3:
-                adv_pending_dtc_count = st.number_input("pending_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_pending_dtc_count", help=FIELD_HELP["pending_dtc_count"].get_tooltip())
-                adv_warmup_cycles_since_clear = st.number_input("warmup_cycles_since_clear", min_value=ADV_WARMUP_MIN, max_value=ADV_WARMUP_MAX, value=None, step=1, key="adv_warmup_cycles_since_clear", help=FIELD_HELP["warmup_cycles_since_clear"].get_tooltip())
+                # C9: Health confirm
+                st.markdown("#### Health confirm — C9")
+                ac9_1, ac9_2, ac9_3 = st.columns(3)
+                with ac9_1:
+                    for rkey, rlabel in READINESS_MONITORS:
+                        adv_readiness[rkey] = st.selectbox(
+                            f"{rlabel} readiness (PID $01)",
+                            options=list(READINESS_STATES),
+                            index=0,
+                            key=f"adv_{rkey}",
+                            help=FIELD_HELP["readiness_monitor"].get_tooltip(),
+                        )
+                    adv_permanent_dtc_count = st.number_input("permanent_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_permanent_dtc_count", help=FIELD_HELP["permanent_dtc_count"].get_tooltip())
+                    adv_km_since_clear = st.number_input("km_since_clear (PID $31)", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key="adv_km_since_clear", help=FIELD_HELP["km_since_clear"].get_tooltip())
+                    adv_clear_counters_unsupported = st.checkbox("PIDs $30/$31 not supported by this car", value=False, key="adv_clear_counters_unsupported", help=FIELD_HELP["clear_counters_unsupported"].get_tooltip())
+                    if adv_clear_counters_unsupported:
+                        st.caption("C9 relies on readiness alone: the reset age (warm-ups and distance since clear) is not measured.")
+                with ac9_2:
+                    adv_stored_dtc_count = st.number_input("stored_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_stored_dtc_count", help=FIELD_HELP["stored_dtc_count"].get_tooltip())
+                    adv_mode06_min_margin_pct = st.number_input("mode06_min_margin_pct (%)", min_value=-100.0, max_value=100.0, value=None, key="adv_mode06_min_margin_pct", help=FIELD_HELP["mode06_min_margin_pct"].get_tooltip())
+                with ac9_3:
+                    adv_pending_dtc_count = st.number_input("pending_dtc_count", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key="adv_pending_dtc_count", help=FIELD_HELP["pending_dtc_count"].get_tooltip())
+                    adv_warmup_cycles_since_clear = st.number_input("warmup_cycles_since_clear", min_value=ADV_WARMUP_MIN, max_value=ADV_WARMUP_MAX, value=None, step=1, key="adv_warmup_cycles_since_clear", help=FIELD_HELP["warmup_cycles_since_clear"].get_tooltip())
 
 
 # Trigger calculation

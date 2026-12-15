@@ -254,22 +254,22 @@ K0359,labs/comlab/registry/tools/build_corpus.py,215,c198fcbae2,NON_DOMAIN,"""pr
 K0360,labs/comlab/registry/tools/build_corpus.py,216,54716a1699,NON_DOMAIN,"""match_status"": parts[4],"
 K0361,labs/comlab/registry/tools/build_corpus.py,217,0f7f23e67b,NON_DOMAIN,"""phase"": parts[5],"
 K0362,labs/comlab/registry/tools/build_corpus.py,218,627a6d1c50,NON_DOMAIN,"""drop_reason"": parts[6],"
-K0363,labs/comlab/registry/tools/build_corpus.py,387,83a0c8c545,NON_DOMAIN,idx = 1
-K0364,labs/comlab/registry/tools/build_corpus.py,390,e4d250e926,NON_DOMAIN,"cid = f""NEW-{fam['family']}-{i + 1:02d}"""
-K0365,labs/comlab/registry/tools/build_corpus.py,393,3f1d423e33,NON_DOMAIN,"f""case {i + 1}/{fam['count']}. {fam['detection_signal']}"""
-K0366,labs/comlab/registry/tools/build_corpus.py,396,946a3dc3fc,NON_DOMAIN,idx += 1
-K0367,labs/comlab/registry/tools/build_corpus.py,431,ab8bf14e48,NON_DOMAIN,by_family_keep[m.expected_top_fault_family] += 1
-K0368,labs/comlab/registry/tools/build_corpus.py,433,d110ba12b2,NON_DOMAIN,by_family_drop[m.expected_top_fault_family] += 1
-K0369,labs/comlab/registry/tools/build_corpus.py,441,b6bb91f497,NON_DOMAIN,"for fam, count in sorted(by_family_keep.items(), key=lambda x: -x[1]):"
-K0370,labs/comlab/registry/tools/build_corpus.py,445,f0669d04f2,NON_DOMAIN,"for fam, count in sorted(by_family_drop.items(), key=lambda x: -x[1]):"
-K0371,labs/comlab/registry/tools/build_corpus.py,452,cdef2069d2,NON_DOMAIN,cat = m.rationale[:60]
-K0372,labs/comlab/registry/tools/build_corpus.py,453,f74a0d1747,NON_DOMAIN,by_cat[cat] += 1
-K0373,labs/comlab/registry/tools/build_corpus.py,454,6fa4d50e3f,NON_DOMAIN,"for cat, count in sorted(by_cat.items(), key=lambda x: -x[1]):"
-K0374,labs/comlab/registry/tools/build_corpus.py,459,24daba83bf,NON_DOMAIN,"print(f""  {fam['family']}: {fam['count']} cases — {fam['rationale'][:80]}..."")"
-K0375,labs/comlab/registry/tools/build_corpus.py,514,f4f362ed12,NON_DOMAIN,"kept = sum(1 for m in metas if m.disposition == ""keep"")"
-K0376,labs/comlab/registry/tools/build_corpus.py,515,8082cd6bf6,NON_DOMAIN,"dropped = sum(1 for m in metas if m.disposition == ""drop"")"
-K0377,labs/comlab/registry/tools/build_corpus.py,516,6d9e43e63d,NON_DOMAIN,"relabeled = sum(1 for m in metas if m.disposition == ""relabel"")"
-K0378,labs/comlab/registry/tools/build_corpus.py,538,3348be3670,NON_DOMAIN,f.write(corpus_meta.model_dump_json(indent=2))
+K0363,labs/comlab/registry/tools/build_corpus.py,388,83a0c8c545,NON_DOMAIN,idx = 1
+K0364,labs/comlab/registry/tools/build_corpus.py,391,e4d250e926,NON_DOMAIN,"cid = f""NEW-{fam['family']}-{i + 1:02d}"""
+K0365,labs/comlab/registry/tools/build_corpus.py,394,3f1d423e33,NON_DOMAIN,"f""case {i + 1}/{fam['count']}. {fam['detection_signal']}"""
+K0366,labs/comlab/registry/tools/build_corpus.py,397,946a3dc3fc,NON_DOMAIN,idx += 1
+K0367,labs/comlab/registry/tools/build_corpus.py,432,ab8bf14e48,NON_DOMAIN,by_family_keep[m.expected_top_fault_family] += 1
+K0368,labs/comlab/registry/tools/build_corpus.py,434,d110ba12b2,NON_DOMAIN,by_family_drop[m.expected_top_fault_family] += 1
+K0369,labs/comlab/registry/tools/build_corpus.py,442,b6bb91f497,NON_DOMAIN,"for fam, count in sorted(by_family_keep.items(), key=lambda x: -x[1]):"
+K0370,labs/comlab/registry/tools/build_corpus.py,446,f0669d04f2,NON_DOMAIN,"for fam, count in sorted(by_family_drop.items(), key=lambda x: -x[1]):"
+K0371,labs/comlab/registry/tools/build_corpus.py,453,cdef2069d2,NON_DOMAIN,cat = m.rationale[:60]
+K0372,labs/comlab/registry/tools/build_corpus.py,454,f74a0d1747,NON_DOMAIN,by_cat[cat] += 1
+K0373,labs/comlab/registry/tools/build_corpus.py,455,6fa4d50e3f,NON_DOMAIN,"for cat, count in sorted(by_cat.items(), key=lambda x: -x[1]):"
+K0374,labs/comlab/registry/tools/build_corpus.py,460,24daba83bf,NON_DOMAIN,"print(f""  {fam['family']}: {fam['count']} cases — {fam['rationale'][:80]}..."")"
+K0375,labs/comlab/registry/tools/build_corpus.py,515,f4f362ed12,NON_DOMAIN,"kept = sum(1 for m in metas if m.disposition == ""keep"")"
+K0376,labs/comlab/registry/tools/build_corpus.py,516,8082cd6bf6,NON_DOMAIN,"dropped = sum(1 for m in metas if m.disposition == ""drop"")"
+K0377,labs/comlab/registry/tools/build_corpus.py,517,6d9e43e63d,NON_DOMAIN,"relabeled = sum(1 for m in metas if m.disposition == ""relabel"")"
+K0378,labs/comlab/registry/tools/build_corpus.py,539,3348be3670,NON_DOMAIN,f.write(corpus_meta.model_dump_json(indent=2))
 K0379,labs/comlab/registry/tools/render_case_library.py,49,2966bb051d,NON_DOMAIN,"meta_family_counts[fam] = meta_family_counts.get(fam, 0) + 1"
 K0380,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,1,d8fcac943e,NON_DOMAIN,# Era sensitivity masks — emitted by Script 1 and injected into upstream labs.
 K0381,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,2,95e0bea716,NON_DOMAIN,"# Per OrchestratorLabBP.md §""Era-to-EURO Mapping Matrix"" (line 506)."

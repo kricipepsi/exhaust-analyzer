@@ -732,3 +732,28 @@ T-AUD-937 must apply: `basic` (vehicle era 2010-2020, outside the full 1990-2010
 | FF-21 | `library/cases/FFFT$06.md` | Cold-Start-Only Intrinsic Leaks (e.g., Plastic Intake Manifold Shrinkage) | cold-start diagnosis (scope) |
 | FF-35 | `library/cases/FFFT$06.md` | Diesel Particulate Filter (DPF) High Soot Loading Threshold | diesel after-treatment (petrol only) |
 | FF-44 | `library/cases/FFFT$06.md` | Selective Catalytic Reduction (SCR) Reductant Quality Degradation (DEF Fluid) | diesel after-treatment (petrol only) |
+
+## (g) Cowork rulings after the first slices
+
+- **R-IDLE (2026-12-15, at the T-AUD-939 review).** T-AUD-845 rejects an OBD frame without `rpm`; 194 v6 rows with
+  OBD data have no `rpm`, and 125 of them carry `vin_idle_rpm_low` (the vehicle's registry idle speed). When the case
+  document describes an idle reading and states no rpm, set `rpm` to `vin_idle_rpm_low` as a FIX; cite the document's
+  idle statement and the column. `ff_rpm` is never used for this (a freeze frame is another moment). With no
+  `vin_idle_rpm_low`, or a document that gives no idle condition, the case stays DROP for `O_REQUIRED`. Lost
+  alternative: DROP every case without `rpm` (it drops cases that match a primary-cited card in every other value,
+  for example ECU-001).
+- **R-STATE (2026-12-15, at the T-AUD-948 probe).** No case document states an expected state or a confidence band;
+  S11 (27 primary-cited candidate cards) dropped 27/27 on that alone. The state is decided by the document and the
+  rulings: a named fault gives `named_fault`, a healthy engine `no_fault`, an aborted sample `invalid_input`
+  (T-AUD-797/852/931), and an UNCLASSIFIED sample `insufficient_evidence` (T-AUD-831). The confidence band is a test
+  tolerance, not a document field: `named_fault` takes 0.40-0.99, every other state 0.0-0.35 (the v6 extremes);
+  a ruling may narrow it (for example the T-AUD-833 SPECIFIC ceiling). A v6 case keeps its v6 band when the band lies
+  inside the default and no ruling moves it. "No band in the document" is never a DROP reason. Lost alternative:
+  DROP for a missing band (v7 would be empty).
+- **R-OBD-PARTIAL (2026-12-15).** A document that gives an OBD frame without `rpm` or `ect`, and no R-IDLE source,
+  makes a gas-only case: blank every OBD live column (`rpm` .. `fuel_pressure`), keep the gases, set
+  `lab_decidability` per `reconcile_master.py`, verdict FIX citing the document and T-AUD-845. When the documented
+  fault cannot be told from the gases alone (the document names trims or OBD values as the deciding evidence), DROP.
+- **R-WIKI (2026-12-15).** A primary-cited case that contradicts our own GASLab wiki is not proof that the case is
+  wrong. Verdict DROP with the tag `wiki-dispute` in the reason, the wiki `file:line` and the card line; the RESULT
+  lists every `wiki-dispute` under Findings, and Cowork opens a research row.

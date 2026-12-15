@@ -372,9 +372,10 @@ def build_new_case(case_id: str, family: str, description: str, idx: int) -> dic
     row["fuel_type"] = "petrol"
     row["induction_type"] = ""
     row["bank_config"] = "single"
-    row["expected_state"] = "named_fault"
-    row["expected_confidence_min"] = "0.65"
-    row["expected_confidence_max"] = "0.90"
+    # T-AUD-777 D4: a blank is "no expectation until the case is authored".
+    row["expected_state"] = ""
+    row["expected_confidence_min"] = ""
+    row["expected_confidence_max"] = ""
     # Leave gas and OBD columns blank — they will be filled during case
     # authoring in the REG-V2-AUTHOR tasks. The NEW- cases are placeholders
     # that reserve the fault-family slot in the curated corpus.

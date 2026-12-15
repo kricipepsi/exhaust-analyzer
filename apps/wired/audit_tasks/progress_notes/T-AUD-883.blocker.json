@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-883",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-883_logic_fix_ui_advanced_channel_gate_883(2).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "The acceptance probe sets the adv_stft_idle_pct widget by key; after the fix R2 demands, that widget is absent, so the probe raises KeyError and never prints NOREPRO D2.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-883_logic_fix_ui_advanced_channel_gate_883(2).md:97",
+      "task_says": "- Step 1: base `REPRO D2 ...`; after: `NOREPRO D2`.",
+      "tree_says": "audit/logic_20261213/probes/T-AUD-780/D2.py:18 `at.number_input(key=key).set_value(value)` with key adv_stft_idle_pct; streamlit/testing/v1/element_tree.py:279-284 WidgetList.__call__ ends `raise KeyError(key)`",
+      "settling_command": "grep -n 'set_value' audit/logic_20261213/probes/T-AUD-780/D2.py; grep -n 'class WidgetList' -A 7 \"$(C:/4DApp/.venv/Scripts/python.exe -c 'import streamlit.testing.v1.element_tree as e; print(e.__file__)')\"",
+      "settling_output": "18:    at.number_input(key=key).set_value(value)\n278:class WidgetList(ElementList[W_co], Generic[W_co]):\n279-    def __call__(self, key: str) -> W_co:\n280-        for e in self._list:\n281-            if e.key == key:\n282-                return e\n284-        raise KeyError(key)",
+      "severity": "soft",
+      "chosen_interpretation": "Implement the R1 fix and the R2 test as specified; leave the probe untouched (Out of scope); report Verification step 1 with its real after-state output (KeyError) and treat the absent widget as the NOREPRO condition. Cowork can correct the probe and rerun it without rework.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline captured: BASE 3c6739e7, probe REPRO, apps/ui 160 passed", "Field-to-channel split read from ui_payload.py"],
+  "not_done": ["Probe T-AUD-780/D2.py needs a guard for the absent widget before it can print NOREPRO"],
+  "cheats_declined": ["Did not edit the probe", "Did not keep a hidden or disabled adv_stft_idle_pct widget just to satisfy the probe"],
+  "dispatch_rounds_spent": 1
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-954",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-954_viability_s17_954(2).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "With 0 VIABLE/FIX cases, step 3 cannot print 'no output': check_slice.py (step 2) needs S17.csv to exist with the v6 + SPEC (a) header, and a header-only file is non-empty, so `test -s` is true and step 3 prints the row count 0 and `exit 0`.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-954_viability_s17_954(2).md:134",
+      "task_says": "- Step 3: after: the number of CSV data rows, then `exit 0` (no output when the slice has no VIABLE or FIX case and",
+      "tree_says": "apps/wired/audit_tasks/testcsv_v7/check_slice.py:50 `bad.append(f\"S{nn}.csv missing\")`; :55 `bad.append(\"header differs from v6 + SPEC (a) columns\")`",
+      "settling_command": "cd C:/4DApp/repo; D=apps/wired/audit_tasks/testcsv_v7; test -s $D/slices/S17.csv && { C:/4DApp/.venv/Scripts/python.exe -I $D/check_case.py $D/slices/S17.csv | grep -c ' | '; echo \"exit ${PIPESTATUS[0]}\"; }",
+      "settling_output": "0\nexit 0",
+      "severity": "soft",
+      "chosen_interpretation": "Wrote S17.csv header-only (as S16.csv, commit 72faaf69) so that step 2 prints `csv bad 0`; step 3 prints `0` (the number of CSV data rows) and `exit 0`, which is the parenthetical's intent.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Not stopped: S17.md (27 DROP) and header-only S17.csv written; Verification steps 1-4 run"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not delete S17.csv to make step 3 silent (step 2 would then print `csv bad 1`)",
+    "Did not fill ect from the words 'Warm Engine' to pass O_REQUIRED"
+  ],
+  "dispatch_rounds_spent": 1
+}

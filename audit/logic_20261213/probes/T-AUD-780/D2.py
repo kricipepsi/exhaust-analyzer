@@ -15,6 +15,8 @@ for box in at.checkbox:
 at.run()
 for key, value in (("gas_co", 0.5), ("gas_hc", 100), ("gas_co2", 14.5), ("gas_o2", 0.5), ("gas_nox", 50),
                    ("gas_lambda", 1.0), ("adv_stft_idle_pct", 15.0)):
+    if key == "adv_stft_idle_pct" and not any(n.key == key for n in at.number_input):
+        continue  # B89: after the fix the OBD widget is absent with OBDLab unticked; absent is the NOREPRO state
     at.number_input(key=key).set_value(value)
 [b for b in at.button if b.label.startswith("\U0001f52c")][0].click()
 at.run()
