@@ -157,6 +157,7 @@ class OBDEvidence(BaseModel):
 
     Replaces v1's OBD constraints block.  Each PID constraint is individually
     weighted so the router can accumulate partial evidence.
+    An ``absent_ok`` row (GATING only) is an exclusion that a missing PID satisfies (T-AUD-923).
     """
 
     pid: str = Field(description="OBD PID name, e.g. longft1, shrtft1, map_kpa, ect_c")
@@ -169,11 +170,17 @@ class OBDEvidence(BaseModel):
     tier: EvidenceTier
     units: str | None = Field(default=None, description="e.g. %, kPa, degC, V (informational)")
     wiki_ref: str | None = Field(default=None, description="// wiki: <FILE> §<n>")
+    absent_ok: bool = Field(
+        default=False,
+        description="T-AUD-923: a missing PID satisfies the row; GATING only, an exclusion that never counts as evidence",
+    )
 
     model_config: ClassVar[ConfigDict] = {"extra": "forbid"}
 
     @model_validator(mode="after")
     def _check_operator_values(self):
+        if self.absent_ok and self.tier != EvidenceTier.GATING:
+            raise ValueError(f"OBD {self.pid}: absent_ok requires tier GATING (an exclusion row only gates)")
         if self.operator == "in_range":
             if self.range_low is None or self.range_high is None:
                 raise ValueError(

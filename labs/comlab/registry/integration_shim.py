@@ -706,11 +706,12 @@ def _check_chemistry_evidence(ev: ChemistryEvidence, obs: _Observation) -> bool:
 
 def _check_obd_evidence(ev: OBDEvidence, obs: _Observation) -> bool:
     """An OBD evidence row is satisfied iff the resolved PID value satisfies
-    the operator. Missing PID (``None``) is never satisfied — hard absence.
+    the operator. Missing PID (``None``) is hard absence: not satisfied, unless
+    the row is an ``absent_ok`` exclusion (T-AUD-923), which a missing PID satisfies.
     """
     val = obs.obd_pids.get(ev.pid)
     if val is None:
-        return False
+        return ev.absent_ok
     if ev.operator == "lt":
         return ev.value is not None and val < ev.value
     if ev.operator == "le":
@@ -1232,7 +1233,7 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
     for obd_ev in rule.obd_evidence:
         satisfied = _check_obd_evidence(obd_ev, obs)
         if satisfied:
-            any_satisfied = True
+            any_satisfied = any_satisfied or not obd_ev.absent_ok  # T-AUD-923: an absent_ok row is an exclusion
             if obd_ev.tier == EvidenceTier.DEFINITIVE:
                 score += _TIER_BONUS_DEFINITIVE
             elif obd_ev.tier == EvidenceTier.SUGGESTIVE:
@@ -1294,7 +1295,7 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
     # GATING passed — check firing-predicate (b): ≥1 satisfied row of any tier.
     any_satisfied = (
         any(_check_chemistry_evidence(ev, obs) for ev in rule.chemistry_evidence)
-        or any(_check_obd_evidence(ev, obs) for ev in rule.obd_evidence)
+        or any(not ev.absent_ok and _check_obd_evidence(ev, obs) for ev in rule.obd_evidence)  # T-AUD-923
         or any(
             ev.strategy not in ("none_present", "only_codes") and _check_dtc_evidence(ev, obs)
             for ev in rule.dtc_evidence
