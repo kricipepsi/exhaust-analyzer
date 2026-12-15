@@ -41,7 +41,7 @@ def compute_bucket(
 
 
     Priority-ordered evaluation per §8.2:
-      1. COLD_OPEN_LOOP_INVALID — ECT < 75 °C (priority 1)
+      1. COLD_OPEN_LOOP_INVALID — ECT absent (T-AUD-841) or ECT < 75 °C (priority 1)
       2. STABILIZED_IDLE — RPM ≈ idle_rpm_low ±10% (default 650–900), load < 30%
       3. REGULATORY_HIGH_IDLE — RPM ≈ idle_rpm_high ±10% (default 2500–3000) and ≥ 2000, load 15–40%  (§8.1)
       4. STRESS_IDLE — RPM ≈ stress_idle_rpm_target ±10%, load 10–60%
@@ -132,7 +132,7 @@ def _condition_matches(
         value = raw_value
 
     actual = pids.get(node)
-    if actual is None and node != "coolant_temp_c":
+    if actual is None:
         return False
 
     if operator == "LESS_THAN":
