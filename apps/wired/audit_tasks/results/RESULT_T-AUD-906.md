@@ -65,5 +65,23 @@ At finish, `git status --porcelain` shows, not touched by this row: ` M apps/wir
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline c9809937..HEAD
-(pasted below after commit 2)
+ef865782 docs(T-AUD-906): progress note and RESULT
+dc7cfb38 fix(T-AUD-907): render_case_library drops unread meta_family_counts and corpus_meta.json read (T-AUD-777 D7)
+945cf2f7 audit: accept T-AUD-889 901; T-AUD-984 scope from 889 review
+87fbb313 test(T-AUD-906): re-pin test_build_corpus.py::TestCaseMeta::test_valid_relabel (asserted T-AUD-777 D5) as test_relabel_disposition_rejected
+5d080e81 audit: re-cut probe T-AUD-676/D4 to send an OBD dict (the override's consumers read obd_inputs; T-AUD-895 hand-back)
+0a68c3cf fix(T-AUD-906): build_corpus drops the unproduced relabel disposition (T-AUD-777 D5)
+bdce6cc4 audit: accept T-AUD-893
+780304f2 docs(T-AUD-901): RESULT branch and log
+ad0b7ed4 docs(T-AUD-901): progress note and RESULT
+37350b86 docs(T-AUD-895): RESULT branch and log
+632f9963 audit: accept T-AUD-900
+c5782e31 audit: re-cut probe T-AUD-774/D9 to compare code with the docstring value (T-AUD-900 review)
+eef0b853 docs(T-AUD-895): progress note, blocker record and RESULT
 ```
+This row's commits: `0a68c3cf`, `87fbb313`, `ef865782`, and the follow-up docs commit that adds this log. The others
+are Cowork's and parallel rows' commits on the shared branch. At this paste, `git status --porcelain` showed only
+parallel-row files (`labs/comlab/comlab/schemas/ingestion.py`, `T-AUD-907.md`, `T-AUD-910.md`,
+`labs/dtclab/tests/unit/test_t_aud_779_d7.py`).
+
+Finish: 2026-12-15T23:24:07Z (3 min from the 23:20:59Z start).
