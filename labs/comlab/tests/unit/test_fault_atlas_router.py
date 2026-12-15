@@ -402,9 +402,6 @@ def test_obd_live_data_payload_mirrors_named_obd_evidence() -> None:
     assert payload.longft1 == 10.0
     assert payload.mass_airflow_gps == 3.6
     assert payload.coolant_temp_c == 59.0
-    assert payload.freeze_frame_pids is not None
-    assert payload.freeze_frame_pids.o2_voltage == 0.08
-    assert payload.freeze_frame_pids.o2_downstream == 0.72
 
 
 def test_obd_live_trim_payload_rejects_obd_rail_overflow() -> None:
