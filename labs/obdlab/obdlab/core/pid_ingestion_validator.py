@@ -239,7 +239,7 @@ class PIDIngestionValidator:
                 continue
 
             if key == "manifold_vacuum_inhg":
-                if "manifold_vacuum_kpa" not in inputs and value is not None:
+                if inputs.get("manifold_vacuum_kpa") is None and value is not None:
                     _require_finite_number(key, value)
                     try:
                         converted = _STANDARD_BARO_KPA - value * _INHG_TO_KPA
@@ -261,7 +261,7 @@ class PIDIngestionValidator:
                     canon_key = key[: -len(alt_suffix)] + canon_suffix
                     # Only convert if the canonical field is not already present
                     # None means absent, as on a canonical key (T-AUD-112)
-                    if canon_key not in inputs and value is not None:
+                    if inputs.get(canon_key) is None and value is not None:
                         _require_finite_number(key, value)
                         try:
                             converted = convert_fn(value)
@@ -274,7 +274,8 @@ class PIDIngestionValidator:
                     matched = True
                     break
 
-            if not matched:
+            # A canonical None never overwrites a value converted into it (T-AUD-674 D9)
+            if not matched and key not in result:
                 result[key] = value
 
         return result
