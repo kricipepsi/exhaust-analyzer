@@ -242,7 +242,7 @@ class FreezeFrameRecord(BaseModel):
 
     Mirror of DTCLab's ``FreezeFrameRecord`` (JSON-only boundary).
     12 mandatory PIDs (§12.1), 7 optional extended PIDs (§12.2),
-    6 derived symptom flags (§12.3).
+    7 derived symptom flags (§12.3).
 
     Source: DTC_VOCABULARY.md §12.
     """
