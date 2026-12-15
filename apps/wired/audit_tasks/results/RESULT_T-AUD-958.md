@@ -98,3 +98,21 @@ the T-AUD-939 S02.md and the header-only S02.csv.
 
 ## Git
 Branch and log: see the lines appended after commit 2.
+
+```
+$ git -C C:/4DApp/repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C C:/4DApp/repo log --oneline 2486d4d6..HEAD
+66c120e4 docs(T-AUD-958): S02 re-audit progress note and RESULT
+32512ebf T-AUD-959 accepted: S03 re-audit 0/4/24 (duplicates of S01 noted for assembly)
+366c4c88 docs(T-AUD-959): S03 re-audit progress note and RESULT
+5e4ac021 audit(T-AUD-958): S02 re-audit under SPEC (g): 0 VIABLE, 1 FIX (YAML-TC1 gas-only healthy), 27 DROP
+a4abb415 audit(T-AUD-959): S03 re-audit under SPEC (g): 0 VIABLE, 4 FIX (YAML-CSV1/5 gas-only healthy, YAML-CSV81/83 SAMPLE_INVALID), 24 DROP
+bbef9067 T-AUD-957 accepted: S01 re-audit 0/4/24
+48e1469c docs(T-AUD-957): S01 re-audit progress note and RESULT
+e630b7a9 T-AUD-955 accepted: S18 0/0/26
+81d03286 docs(T-AUD-955): RESULT branch and log lines
+c9f23ef3 docs(T-AUD-955): S18 progress note, blocker record and RESULT
+e97fb0e0 audit(T-AUD-957): S01 re-audit under SPEC (g): 0 VIABLE, 4 FIX (CSV-001/005 gas-only healthy, CSV-081/083 SAMPLE_INVALID), 24 DROP
+```
+This row's commits: `5e4ac021` (S02.md, S02.csv), `66c120e4` (note, RESULT), and the commit that adds these git lines (RESULT only). The other commits are parallel rows (T-AUD-955, T-AUD-957, T-AUD-959) on the shared branch.
