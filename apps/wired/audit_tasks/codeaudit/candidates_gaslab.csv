@@ -1,6 +1,6 @@
 cand_id,file,line,sha,auto,text
-K0001,labs/gaslab/gaslab/audits.py,87,0ea6b105dd,NON_DOMAIN,"for j in range(i + 1, len(names)):"
-K0002,labs/gaslab/gaslab/audits.py,152,69dc6ca5ee,NON_DOMAIN,yaml_text = match.group(1)
+K0001,labs/gaslab/gaslab/audits.py,145,0ea6b105dd,NON_DOMAIN,"for j in range(i + 1, len(names)):"
+K0002,labs/gaslab/gaslab/audits.py,209,69dc6ca5ee,NON_DOMAIN,yaml_text = match.group(1)
 K0003,labs/gaslab/gaslab/brettschneider.py,45,aa34823629,NON_DOMAIN,if carbon_sum == 0:
 K0004,labs/gaslab/gaslab/brettschneider.py,50,fb5404f0bf,,return 1.0
 K0005,labs/gaslab/gaslab/brettschneider.py,61,50a4de1f6e,,    numerator = co2 + co / 2.0 + o2 + water_term
