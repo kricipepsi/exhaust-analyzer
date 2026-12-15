@@ -82,4 +82,17 @@ Cowork merges.
   missing `rpm` and the changed trims.
 
 ## Branch and log
-Pasted below after commit 2.
+`git -C repo branch --show-current` → `audit-T-AUD-fixes-20261211`
+
+`git -C repo log --oneline 53eadc15..HEAD` (after commit 2):
+```
+e4bfa143 docs(T-AUD-940): progress note and RESULT for S03 viability
+18e1eee5 audit(T-AUD-939): S02 viability verdicts (28 DROP) and header-only v7 CSV
+51301042 audit(T-AUD-938): S01 viability verdicts (28 DROP) and header-only S01.csv
+997fa3f2 audit(T-AUD-940): S03 viability verdicts (28 DROP) and header-only S03.csv
+```
+This row's commits are `997fa3f2` (S03.md, S03.csv) and `e4bfa143` (note, RESULT), plus a third commit that adds
+only this log section to the RESULT. The parallel slice rows T-AUD-938/939 commit on the same branch, so their commits
+`51301042` and `18e1eee5` are between this row's commits. They touch only S01.* and S02.* (`git log --name-only`).
+Step 4 after commit 2: `?? progress_notes/T-AUD-938.md`, `?? progress_notes/T-AUD-939.md`,
+`?? results/RESULT_T-AUD-938.md`. These are all parallel-row files, left alone. There is no line for a T-AUD-940 file.
