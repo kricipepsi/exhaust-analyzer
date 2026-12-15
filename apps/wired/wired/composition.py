@@ -388,6 +388,15 @@ def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
         )
     except ValueError as exc:
         problems.append(str(exc))
+    # T-AUD-676 D2: the C3/C9 flags go to COMLab as bool-or-None; anything else aborts here (CHARTER B3).
+    for key in (
+        "bidirectional_fuel_response_ok_bool",
+        "readiness_supported_complete_bool",
+        "clear_counters_unsupported_bool",
+    ):
+        value = obd.get(key)
+        if value is not None and not isinstance(value, bool):
+            problems.append(f"{key}={value!r} is not true or false")
     if not problems:
         return None
     return (
