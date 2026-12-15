@@ -29,6 +29,15 @@ _SCORE_ZERO = float(0)  # wiki: GAS_WIKI §10.5 — no-match fallback has no pos
 _SCORE_ONE = float(1)  # wiki: GAS_WIKI §10.5 — specificity inverse numerator
 _TOP3_LIMIT = 3  # wiki: GAS_WIKI §10.5 — top-3 emission contract
 _DNA_HIGH = "HIGH"  # wiki: GAS_WIKI §10.1
+# T-AUD-833: definitive-route hits whose atlas match_class is SPECIFIC, not DEFINITIVE. wiki: GASWIKI-10 §10.5
+# (the cam-timing override RULE_WVT resolves to SPECIFIC), GASWIKI-06B v2.1 (gas cannot prove cam phase) and the
+# atlas entries' match_class (06B CAM_TIMING_*, 05 TIMING_OVER_ADVANCED).
+_SPECIFIC_DEFINITIVE_HITS = frozenset({
+    ChemicalSignature.CAM_TIMING_ADVANCED,
+    ChemicalSignature.CAM_TIMING_RETARDED_MAF,
+    ChemicalSignature.CAM_TIMING_RETARDED_MAP,
+    ChemicalSignature.TIMING_OVER_ADVANCED,
+})
 _DNA_PARTIAL = "PARTIAL"  # wiki: GAS_WIKI §10.1
 _DNA_NONE = "NONE"  # wiki: GAS_WIKI §10.1
 
@@ -230,17 +239,18 @@ def rank_candidates(
         definitive = _definitive_match(reading, dna, engine_state, ontology, block_test_passed, reading_high)
     if definitive is not None:
         signature, _validity = definitive
+        match_type = MatchType.SPECIFIC if signature in _SPECIFIC_DEFINITIVE_HITS else MatchType.DEFINITIVE
         if signature.value not in faults:
             return [
                 CandidateScore(
                     signature=signature,
-                    match_type=MatchType.DEFINITIVE,
+                    match_type=match_type,
                     specificity=float("inf"),
                     corroborating_channels=0,
                     raw_score=_SCORE_ZERO,
                 )
             ]
-        return [_candidate_score(signature.value, MatchType.DEFINITIVE, reading, faults)]
+        return [_candidate_score(signature.value, match_type, reading, faults)]
 
     candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
     candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high)
