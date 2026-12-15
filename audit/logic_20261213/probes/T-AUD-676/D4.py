@@ -25,16 +25,19 @@ def _flat(obj: Any, path: str = "") -> dict[str, Any]:
 
 
 def main() -> int:
-    for rel in ("apps/wired", "apps/ui"):
+    for rel in ("apps/wired", "apps/ui", "apps/wired/tests"):
         p = str(ROOT / rel)
         if p not in sys.path:
             sys.path.insert(0, p)
 
     from wired import diagnose
+    # Re-cut by Cowork (T-AUD-895): the override's consumers read obd_inputs, so the probe must send an OBD dict.
+    from test_t_aud_1a_inputs import OBD
 
     base = {
         "vin": "WVWZZZ1JZ3W386752",
         "gas": {"hc": 20, "co": 0.1, "co2": 14.8, "o2": 0.2, "nox": 50},
+        "obd": dict(OBD),
     }
     flats = {}
     for banks in (1, 2):
