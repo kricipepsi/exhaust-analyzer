@@ -18,11 +18,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 |---|---|---|---|---|---|---|
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
+| `T-AUD-936` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | spec testcsv v7 936 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
-| `T-AUD-853` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix wired s3 bool flags 853 |
-| `T-AUD-855` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ui c9 counters int 855 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
-| `T-AUD-880` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix dtc list trailing newline 880 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -34,22 +32,16 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
 
+**`T-AUD-936` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Write the specification for a fresh petrol test CSV, v7, built from the reconciled v6 master and the case documents on `D:/4DLab`, that reflects every accepted ruling.
+  `repo\apps\wired\audit_tasks/T-AUD-936_spec_testcsv_v7_936(2).md`
+
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
-
-**`T-AUD-853` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Wired S3 gate type-checks the three boolean C3/C9 flags.
-  `repo\apps\wired\audit_tasks/T-AUD-853_logic_fix_wired_s3_bool_flags_853(1).md`
-
-**`T-AUD-855` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — UI payload emits the C9 counters as `int`.
-  `repo\apps\wired\audit_tasks/T-AUD-855_logic_fix_ui_c9_counters_int_855(1).md`
 
 **`T-AUD-873` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Non-starter: NS-001 and NS-002 gate on `rpm lt 400`.
   `repo\apps\wired\audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md`
 
-**`T-AUD-880` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Ingestion: `_validate_dtc_list` rejects a trailing newline.
-  `repo\apps\wired\audit_tasks/T-AUD-880_logic_fix_dtc_list_trailing_newline_880(1).md`
-
 ## Distribution
 
-- **2/5** — 2: T-AUD-756, T-AUD-805
-- **1/5** — 5: T-AUD-816, T-AUD-853, T-AUD-855, T-AUD-873, T-AUD-880
+- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-936
+- **1/5** — 2: T-AUD-816, T-AUD-873
