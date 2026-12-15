@@ -58,6 +58,9 @@ def compute_bucket(
         RpmStateBucket matching the first satisfied rule.
     """
     _load_rules()
+    # T-AUD-841: no ECT, no proof of a warm engine — the cold bucket, as the thermal gate and AnalyticsPreconditions
+    if sanitized_pids.get("coolant_temp_c") is None:
+        return RpmStateBucket.COLD_OPEN_LOOP_INVALID
     # Priority rules are evaluated first (sort by priority desc, then order)
     priority_rules = [r for r in _BUCKETING if "priority" in r]  # type: ignore
     other_rules = [r for r in _BUCKETING if "priority" not in r]  # type: ignore
