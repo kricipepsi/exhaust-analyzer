@@ -1329,8 +1329,8 @@ def test_o2_bias_calibrated_by_sensor_type(ontology: dict) -> None:
     engine_state = EngineStateBucket.STABILIZED_IDLE
 
     # Reading 1: Fits default/narrowband BIASED_LOW signature but not wideband
-    # (co=1.5 is in default [0.5, 3.0] but not wideband [5.0, 8.0])
-    reading_low_nb = _reading(hc=50, co=1.5, co2=14.5, o2=0.1, nox=50)  # lambda is around 0.95
+    # (co=3.69 is in default [1.8, 7.6] but not wideband [5.0, 8.0]; T-AUD-975 box)
+    reading_low_nb = _reading(hc=50, co=3.69, co2=12.88, o2=0.1, nox=50)  # lambda is around 0.90
     dna_nb = _dna(upstream_o2_type="NARROWBAND")
     candidates_nb = _matching_fault_candidates(reading_low_nb, engine_state, ontology, dna_nb)
     assert "O2_SENSOR_BIASED_LOW" in candidates_nb
@@ -1372,7 +1372,7 @@ def test_o2_bias_default_when_type_absent(ontology: dict) -> None:
     Source: GAS_WIKI §7.14 / §7.15.
     """
     engine_state = EngineStateBucket.STABILIZED_IDLE
-    reading_low = _reading(hc=50, co=1.5, co2=14.5, o2=0.1, nox=50)  # lambda is around 0.95
+    reading_low = _reading(hc=50, co=3.69, co2=12.88, o2=0.1, nox=50)  # lambda is around 0.90; T-AUD-975 box
 
     # With upstream_o2_type="NARROWBAND"
     dna_nb = _dna(upstream_o2_type="NARROWBAND")
@@ -1680,8 +1680,10 @@ def test_wideband_o2_bias_low_co2_window_follows_triangle(ontology: dict) -> Non
 def test_wideband_o2_bias_low_realistic_sample_is_emitted(ontology: dict) -> None:
     """F-C2-10 probe: GASWIKI-04 §4.12 sensor bias (λ 0.80, CO 6 %, sum 15.6) is O2_SENSOR_BIASED_LOW / VALID."""
     reading = _reading(hc=80, co=6.0, co2=9.5, o2=0.1, nox=20)
+    # T-AUD-975: the reading is also RICH_MIXTURE; a positive fuel trim (ECU enriching) picks the sensor fault
     chem, validity = classify(
-        reading, _dna(upstream_o2_type="WIDEBAND_LAMBDA"), EngineStateBucket.STABILIZED_IDLE, ontology
+        reading, _dna(upstream_o2_type="WIDEBAND_LAMBDA"), EngineStateBucket.STABILIZED_IDLE, ontology,
+        fuel_trim=15.0,
     )
     assert (chem, validity) == (ChemicalSignature.O2_SENSOR_BIASED_LOW, SampleValidity.VALID)
 

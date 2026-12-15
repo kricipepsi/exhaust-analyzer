@@ -269,11 +269,11 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight increase
-      co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich
-      co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.14 — slight decrease
+      co:  { min: 1.8, max: 7.6 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich; T-AUD-975
+      co2: { min: 10.3, max: 14.1 }  # wiki: GAS_WIKI §7.14 — slight decrease; T-AUD-975
       o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.14 — low
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight decrease
-      lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich)
+      lambda: { min: 0.80, max: 0.95 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich); T-AUD-975
     differentiator_edges:
       - type: physical_check
         key: O2_SENSOR_VOLTAGE_SWING_TEST                  # wiki: GAS_WIKI §7.14

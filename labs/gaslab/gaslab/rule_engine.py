@@ -502,6 +502,29 @@ def _separate_o2_bias_high_by_trim(candidates: list[str], fuel_trim: float | Non
     return [c for c in candidates if c != high]
 
 
+def _separate_o2_bias_low_by_trim(candidates: list[str], fuel_trim: float | None) -> list[str]:
+    """Keep O2_SENSOR_BIASED_LOW only when the fuel trim says the ECU enriches the engine.
+
+    A sensor biased low reads false lean, so the ECU enriches the mixture and the trim goes positive.
+    RICH_MIXTURE holds the same rich exhaust: without trim evidence the chemistry state wins; a
+    positive trim drops RICH_MIXTURE; a flat or negative trim drops the sensor fault.
+    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_LOW ``[T-AUD-969: 963-Q16]`` (T-AUD-975).
+    """
+    low = ChemicalSignature.O2_SENSOR_BIASED_LOW.value
+    rich = ChemicalSignature.RICH_MIXTURE.value
+    if low not in candidates:
+        return candidates
+    if fuel_trim is None:
+        if rich not in candidates:
+            return candidates
+        return [c for c in candidates if c != low]
+    # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_LOW [T-AUD-969: 963-Q16] — box edge λ 0.95 needs at least +5 % fuel;
+    # mirrors the -5 % of GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH (-5 to -25 % trim)
+    if fuel_trim > 5.0:
+        return [c for c in candidates if c != rich]
+    return [c for c in candidates if c != low]
+
+
 def _cranking_signature(reading: GasReading) -> tuple[ChemicalSignature, SampleValidity]:
     """Classify a cranking (will_not_start) sample.  Source: ``GAS_WIKI §4.14``.
 
@@ -570,6 +593,8 @@ def classify(
 
     # T-AUD-979: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_HIGH against lean exhaust
     candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)
+    # T-AUD-975: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_LOW against rich exhaust
+    candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)
 
     # Step 5: emit — wiki: GAS_WIKI §2.3
     if not candidates:
