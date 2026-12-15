@@ -15,6 +15,7 @@ but step [7] still runs to populate the trim_analytics_gate.
 """
 
 import logging
+import math
 from pathlib import Path
 from typing import Any
 
@@ -174,9 +175,14 @@ class SensorSignalTranslator:
         if dna_view is not None and dna_view.upstream_o2_type == O2SensorType.WIDEBAND_LINEAR:
             cmd_lambda = sanitized.get("commanded_equivalence_ratio")
             if cmd_lambda is not None and normalized_lambda is not None:
-                if not isinstance(cmd_lambda, (int, float)):
+                # bool is not a measurement; NaN/inf poison the delta (T-AUD-674 D12)
+                if isinstance(cmd_lambda, bool) or not isinstance(cmd_lambda, (int, float)):
                     raise PIDValidationError(
                         f"commanded_equivalence_ratio must be numeric, got {type(cmd_lambda).__name__}"
+                    )
+                if isinstance(cmd_lambda, float) and not math.isfinite(cmd_lambda):
+                    raise PIDValidationError(
+                        f"commanded_equivalence_ratio must be finite, got {cmd_lambda}"
                     )
                 lambda_perception_delta = normalized_lambda - cmd_lambda
 
