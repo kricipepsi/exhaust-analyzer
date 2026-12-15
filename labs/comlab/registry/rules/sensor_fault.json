@@ -156,7 +156,7 @@
     {
       "rule_id": "SF-004",
       "fault_family": "sensor_fault",
-      "description": "MAF sensor fault \u2014 reading error (over-report or under-read): faulty MAF sensor element corrupts load calculation, causing incorrect fuel delivery and trim drift. No chemistry gate \u2014 the primary signal is OBD MAF reading deviation from the OEM warm-idle window (below 0.30 or above 3.5 g/s/L; T-AUD-394). v1 orphan ERR-SF-003 reactivated as OBD-primary rule",
+      "description": "MAF sensor fault \u2014 reading error (over-report): faulty MAF sensor element corrupts load calculation, causing incorrect fuel delivery and trim drift. No chemistry gate \u2014 the primary signal is OBD MAF reading above the OEM warm-idle window (above 3.5 g/s/L; T-AUD-394). The low-side edge (below 0.30 g/s/L) is LC-003's. v1 orphan ERR-SF-003 reactivated as OBD-primary rule",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
