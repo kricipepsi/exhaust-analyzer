@@ -53,6 +53,7 @@ from dtclab.schemas.dna_view import (
 )
 from gaslab import GasLabContext, GasReading, process
 from gaslab.contracts import EngineStateBucket as GASEngineStateBucket
+from gaslab.contracts import GasLabPayload as GASGasLabPayload
 from gaslab.dna_view import GasLabDnaView
 from obdlab import SensorSignalTranslator
 from obdlab.core.o2_normalizer import (
@@ -94,6 +95,7 @@ _FALLBACK_VIN = "UNKNOWNVIN0000000"
 _TRIAGE_KEYS = ("tier_1", "tier_2", "occurs_during", "engine_state", "load_state")
 # dnalab/assembly.py build_vehicle_dna `required` — pinned by tests/test_t_aud_1a_inputs.py
 _GAS_LOW_IDLE_KEYS = ("hc", "co", "co2", "o2", "nox")  # the GasReading fields read in _run_gaslab
+_GAS_HIGH_IDLE_KEYS = ("hc_high", "co_high", "co2_high", "o2_high", "nox_high")  # the same, at high idle
 _OBD_REQUIRED_KEYS = ("shrtft1", "longft1", "engine_rpm", "coolant_temp_c")
 # obdlab trim_vector_aggregator (STFT/LTFT B1) + OBDLivePayload (RPM, ECT); the O2 key is per sensor type
 _OBD_BANK2_KEYS = ("shrtft2", "longft2")  # obdlab trim_vector_aggregator bank-2 null contract
@@ -228,7 +230,7 @@ def _diagnose(
         return LabPipelineAggregator(enable_fatal_gates=enable_fatal_gates).abort_incomplete(
             metadata, error_code, message, echo=echo
         )
-    out_of_range = _out_of_range_input(obd_inputs)
+    out_of_range = _gas_out_of_range_input(triage, gas_inputs) or _out_of_range_input(obd_inputs)
     if out_of_range is not None:
         error_code, message = out_of_range
         return LabPipelineAggregator(enable_fatal_gates=enable_fatal_gates).abort_incomplete(
@@ -371,6 +373,57 @@ def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
     return _parse_bounded_number(key, obd_inputs.get(key), low, high, kind)
 
 
+def _field_bounds(model: Any, name: str) -> tuple[float, float]:
+    """Return the ``(low, high)`` of a pydantic field's ge/le constraints; an absent side is unbounded."""
+    low, high = -math.inf, math.inf
+    for item in model.model_fields[name].metadata:
+        low = getattr(item, "ge", low)
+        high = getattr(item, "le", high)
+    return low, high
+
+
+def _gas_reading(gas_inputs: dict[str, Any], keys: tuple[str, ...]) -> GasReading:
+    """Build a ``GasReading`` from *keys* in GasReading order (hc, co, co2, o2, nox); it range-checks itself."""
+    hc, co, co2, o2, nox = (gas_inputs[key] for key in keys)
+    return GasReading(hc=int(hc), co=float(co), co2=float(co2), o2=float(o2), nox=int(nox))
+
+
+def _gas_out_of_range_input(triage: dict[str, Any], gas_inputs: dict[str, Any]) -> tuple[str, str] | None:
+    """Return ``("GAS_INPUT_OUT_OF_RANGE", message)`` naming every bad gas value, or ``None`` (T-AUD-852).
+
+    The bounds are GASLab's and COMLab's own: ``GasReading.__post_init__`` for the five gases at each idle,
+    GASLab ``GasLabPayload.lambda_measured`` and the COMLab ``GasLabPayload`` pre/post-cat deltas. Runs after the presence
+    check, so every low-idle key is present; a partial or blank high-idle set is ignored, as in
+    ``_run_gaslab`` (T-AUD-1a R3: high idle is all-or-nothing).
+    """
+    if _gasless_non_starter(triage, gas_inputs):
+        return None
+    problems = []
+    sets = [_GAS_LOW_IDLE_KEYS]
+    if not _missing(gas_inputs, _GAS_HIGH_IDLE_KEYS):
+        sets.append(_GAS_HIGH_IDLE_KEYS)
+    for keys in sets:
+        try:
+            _gas_reading(gas_inputs, keys)
+        except (TypeError, ValueError, OverflowError) as exc:
+            problems.append(f"{'high idle' if keys is _GAS_HIGH_IDLE_KEYS else 'low idle'}: {exc}")
+    for model, key in (
+        (GASGasLabPayload, "lambda_measured"),
+        (COMGasLabPayload, "pre_post_cat_hc_delta_ppm"),
+        (COMGasLabPayload, "pre_post_cat_co_delta_pct"),
+    ):
+        try:
+            _parse_bounded_number(key, gas_inputs.get(key), *_field_bounds(model, key), float)
+        except ValueError as exc:
+            problems.append(str(exc))
+    if not problems:
+        return None
+    return (
+        "GAS_INPUT_OUT_OF_RANGE",
+        f"Gas readings out of range: {'; '.join(problems)}. Correct them or leave the optional ones blank.",
+    )
+
+
 def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
     """Return ``("OBD_INPUT_OUT_OF_RANGE", message)`` naming every bad OBD channel, or ``None``."""
     if obd_inputs is None:
@@ -511,24 +564,8 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
 
 def _run_gaslab(gas_inputs: dict[str, Any], vin_dna: dict[str, Any], cranking: bool = False) -> COMGasLabPayload:
     """Run GASLab and map its output into COMLab's ``GasLabPayload`` mirror."""
-    reading = GasReading(
-        hc=int(gas_inputs["hc"]),
-        co=float(gas_inputs["co"]),
-        co2=float(gas_inputs["co2"]),
-        o2=float(gas_inputs["o2"]),
-        nox=int(gas_inputs["nox"]),
-    )
-
-    high_reading = None
-    high_keys = ("hc_high", "co_high", "co2_high", "o2_high", "nox_high")
-    if all(gas_inputs.get(key) is not None for key in high_keys):
-        high_reading = GasReading(
-            hc=int(gas_inputs["hc_high"]),
-            co=float(gas_inputs["co_high"]),
-            co2=float(gas_inputs["co2_high"]),
-            o2=float(gas_inputs["o2_high"]),
-            nox=int(gas_inputs["nox_high"]),
-        )
+    reading = _gas_reading(gas_inputs, _GAS_LOW_IDLE_KEYS)
+    high_reading = None if _missing(gas_inputs, _GAS_HIGH_IDLE_KEYS) else _gas_reading(gas_inputs, _GAS_HIGH_IDLE_KEYS)
 
     context = GasLabContext(
         dna=_build_gas_dna_view(
