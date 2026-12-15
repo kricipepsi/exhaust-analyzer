@@ -68,5 +68,20 @@ RESULT).
 ```
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
-$ git -C repo log --oneline 2ae84331..HEAD   (this row's commits: fb31ddbf and the docs commit; the others are parallel rows)
+$ git -C repo log --oneline 2ae84331..HEAD   (this row's commits: fb31ddbf and eef0b853; the others are parallel rows)
+632f9963 audit: accept T-AUD-900
+c5782e31 audit: re-cut probe T-AUD-774/D9 to compare code with the docstring value (T-AUD-900 review)
+eef0b853 docs(T-AUD-895): progress note, blocker record and RESULT
+c9809937 docs(T-AUD-901): tracer docstring names the real no-op fallbacks (T-AUD-774 D10)
+fb31ddbf fix(T-AUD-895): number_of_banks override reaches obd_inputs (T-AUD-676 D4)
+27c7af32 docs(T-AUD-893): progress note, blocker record and RESULT
+8ad18396 docs(T-AUD-900): RESULT branch and log
+c1cf171a docs(T-AUD-900): progress note, blocker record and RESULT
+1cbba12d audit: close T-AUD-902 done-superseded (DISPUTE upheld, J2012 P0024/P0025 are VVT); register T-AUD-985
+0bda3f2f audit: accept T-AUD-887 892 894 897 899 911
+58180f66 fix(T-AUD-893): DTCLab sanitizer forwards the DNA euro era to evaluate_monitor (T-AUD-675 D3)
+f65511f2 fix(T-AUD-900): PowerLossAnalytics docstring gives 8-cyl reference case as 11.7% (T-AUD-774 D9)
+2417a88f docs(T-AUD-889): RESULT branch and log
+c718ddb3 docs(T-AUD-889): progress note and RESULT
+96670a08 fix(T-AUD-889): drop five unread PIDs from _PID_DISPATCH (T-AUD-672 D13)
 ```
