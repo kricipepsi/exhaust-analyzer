@@ -84,3 +84,21 @@ To restore the EXT-201 FIX instead: `git -C C:/4DApp/repo show 4767c492:apps/wir
 - The primary-cited `Vol1.md` citations were not opened (no live web); the trust class comes from SPEC (f).
 
 ## Branch and log
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline b3f11dfa..HEAD
+7296e3d7 audit(T-AUD-943): EXT-201 FIX to DROP per S07 precedent (no document ECT); S06 now 27 DROP
+98f17421 audit(T-AUD-943): progress note and RESULT for S06 viability
+682364ed T-AUD-945 accepted
+4767c492 audit(T-AUD-943): S06 viability verdicts (0 VIABLE, 1 FIX, 26 DROP) and S06.csv
+505bdfe7 docs(T-AUD-945): RESULT branch log and finish time
+97a01053 docs(T-AUD-945): progress note and RESULT for S08 viability
+7d4f6ab6 audit(T-AUD-945): S08 viability verdicts (0 VIABLE, 1 FIX, 26 DROP) and v7 rows
+9e5334da T-AUD-944 accepted
+1cf91142 docs(T-AUD-944): RESULT branch log and finish time
+92e0bd6b docs(T-AUD-944): progress note and RESULT for S07 viability
+1ef34c16 audit(T-AUD-944): S07 viability: 1 FIX (EXT-220 gas-only row), 26 DROP
+```
+
+T-AUD-943 commits: `4767c492`, `98f17421`, `7296e3d7`, and the commit that adds this log (not listed: a commit cannot hold its own hash). The other lines are T-AUD-944 / T-AUD-945 and Cowork acceptances on the shared branch.
