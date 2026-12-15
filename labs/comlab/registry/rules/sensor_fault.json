@@ -433,7 +433,7 @@
     {
       "rule_id": "SF-009",
       "fault_family": "sensor_fault",
-      "description": "Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
+      "description": "Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. A heater DTC (P0053) routes to SF-007. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",
@@ -475,6 +475,14 @@
           ],
           "strategy": "any_match",
           "tier": "SUGGESTIVE",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
+        },
+        {
+          "dtc_codes": [
+            "P0053"
+          ],
+          "strategy": "none_present",
+          "tier": "GATING",
           "wiki_ref": "DTC_VOCABULARY \u00a74"
         }
       ],
