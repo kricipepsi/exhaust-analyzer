@@ -383,7 +383,9 @@ def _definitive_match(
     )
     if (
         cam_hc_gate
-        and reading.o2 > wvt.get("o2_threshold", 2.0)  # wiki: GAS_WIKI §8.6
+        # T-AUD-829 (673 D9a): the gate opens at the lowest arm floor, the ADVANCED idle O2 1.20 %;
+        # each arm below keeps its own O2 band (RETARDED_MAF 2.0-4.5 %, ADVANCED 1.2-2.5 %).
+        and reading.o2 >= wvt.get("o2_threshold", 1.2)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — idle O2 1.20-2.50 %
         and reading.co > 0.0  # wiki: GAS_WIKI §8.6
     ):
         lchem = lambda_chem(reading)
@@ -414,6 +416,7 @@ def _definitive_match(
                     0.80 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
                     and 1.01 <= lchem_high <= 1.05
                     and 300 <= reading_high.nox <= 900
+                    and reading_high.nox > reading.nox  # T-AUD-829 (673 D9b) = resolution.py: NOx rises idle→2500
                     and 100 <= reading_high.hc <= 300
                     and 0.15 <= reading_high.co <= 0.50
                 ):
