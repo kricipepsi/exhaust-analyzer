@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-844",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-844_logic_fix_translator_ratio_finite_844(1).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "The triage fix hint (use _require_finite_number) changes the error message, so it breaks test_commanded_non_numeric_raises. That test does not assert the D12 defect, and R3 makes any such failure a hand-back stop.",
+      "task_anchor": "audit/logic_20261213/triage/S3.md:21",
+      "task_says": "Replace the bare `isinstance` at `:177` with `_require_finite_number` from `pid_ingestion_validator.py:44-51` (import only; no change to that module).",
+      "tree_says": "labs/obdlab/tests/unit/test_ecu_perception_delta.py:129: with pytest.raises(PIDValidationError, match=\"commanded_equivalence_ratio must be numeric\"):  /  pid_ingestion_validator.py:49: raise PIDValidationError(f\"{field}: expected numeric, got {type(value).__name__}\")",
+      "settling_command": "grep -n 'must be numeric' labs/obdlab/tests/unit/test_ecu_perception_delta.py; grep -n 'expected numeric' labs/obdlab/obdlab/core/pid_ingestion_validator.py",
+      "settling_output": "129:    with pytest.raises(PIDValidationError, match=\"commanded_equivalence_ratio must be numeric\"):\n49:        raise PIDValidationError(f\"{field}: expected numeric, got {type(value).__name__}\")",
+      "severity": "soft",
+      "chosen_interpretation": "Follow R1 (the smallest change that gives NOREPRO), not the triage hint. Keep the isinstance check and its message, add a bool exclusion, and add a math.isfinite check on floats. The same semantics as _require_finite_number, and no existing test changes. Cowork can switch to the helper later with an R3 re-pin.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline captured; red test written and run on BASE (3 failed, DID NOT RAISE)"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit the probe; did not re-pin test_commanded_non_numeric_raises outside R3"],
+  "dispatch_rounds_spent": 1
+}
