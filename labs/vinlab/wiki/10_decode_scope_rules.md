@@ -211,8 +211,8 @@ missing row, an out-of-window row, a NULL `euro_norm` or an unrecognised string
 leaves it **unknown**. Then the decoder adds the confidence flag `euro_unknown`,
 takes `resolved_horizon` from the model year, and gives the stress-RPM table no
 euro value, so its horizon fallback applies (LLD § 9). `euro_emission_category`
-stays `EURO_1`: the contract enum has no unknown value, and COMLab reads
-`resolved_horizon` first.
+is `None` (unknown; wired shows `UNKNOWN`): no Euro norm is invented, and COMLab
+reads `resolved_horizon` first (T-AUD-896).
 
 ```
 _year_to_horizon(model_year)                          # overlay/horizon.py
