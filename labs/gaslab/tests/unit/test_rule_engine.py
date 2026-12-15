@@ -943,17 +943,15 @@ def test_coc_lambda_clamped_to_sane_floor_ceiling() -> None:
     """CoC lambda edges are clamped to floor 0.90 / ceiling 1.15 (T-AUD-629: wiki λ < 0.90)."""
     sig = {"lambda": {"min": 0.995, "max": 1.005}}
     
-    # Extreme low v112 (0.80) -> lo gets clamped to floor 0.90, hi is 0.805
+    # Extreme low v112 (0.80) -> clamped [0.90, 0.805] inverts: the generic window is kept (T-AUD-673 D17)
     dna_low = _dna(target_lambda_v112=0.80)
     adjusted_low = _coc_adjust_normal_bounds(sig, dna_low)
-    assert adjusted_low["lambda"]["min"] == 0.90  # clamped
-    assert adjusted_low["lambda"]["max"] == pytest.approx(0.805)
+    assert adjusted_low["lambda"] == sig["lambda"]
 
-    # Extreme high v112 (1.20) -> lo is 1.195, hi gets clamped to ceiling 1.15
+    # Extreme high v112 (1.20) -> clamped [1.195, 1.15] inverts: the generic window is kept (T-AUD-673 D17)
     dna_high = _dna(target_lambda_v112=1.20)
     adjusted_high = _coc_adjust_normal_bounds(sig, dna_high)
-    assert adjusted_high["lambda"]["min"] == pytest.approx(1.195)
-    assert adjusted_high["lambda"]["max"] == 1.15  # clamped
+    assert adjusted_high["lambda"] == sig["lambda"]
 
 
 def test_cam_timing_retarded_maf_persists_at_2500(ontology: dict) -> None:
