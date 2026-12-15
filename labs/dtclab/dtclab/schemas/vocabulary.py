@@ -26,7 +26,7 @@ class DTCRoutingTag(StrEnum):
     EGR_HISTORY = "EGR_HISTORY"  # wiki: 07_catalyst_egr_evap.md §7.2 — P0400–P0409 (DNA-gated)
     O2_HISTORY = "O2_HISTORY"  # wiki: 05_fuel_air_metering.md §5.4 — P0130–P0161
     INJECTOR_HISTORY = "INJECTOR_HISTORY"  # wiki: 05_fuel_air_metering.md §5.4 — P0200–P0212
-    VVT_HISTORY = "VVT_HISTORY"  # wiki: 05_fuel_air_metering.md §5.4 — P0010–P0023
+    VVT_HISTORY = "VVT_HISTORY"  # wiki: 05_fuel_air_metering.md §5.4 — P0010–P0025
     EVAP_HISTORY = "EVAP_HISTORY"  # wiki: 07_catalyst_egr_evap.md §7.3 — P0440–P0459
     THERMAL_HISTORY = "THERMAL_HISTORY"  # wiki: 05_fuel_air_metering.md §5.4 — P0116–P0128
     ECU_INTERNAL_HISTORY = "ECU_INTERNAL_HISTORY"  # wiki: 00_INDEX.md §0.1 — P0600–P0699
