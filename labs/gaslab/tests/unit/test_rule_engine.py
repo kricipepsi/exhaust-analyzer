@@ -979,7 +979,7 @@ def test_cam_timing_retarded_maf_persists_at_2500(ontology: dict) -> None:
 
 def test_cam_timing_advanced_nox_rises(ontology: dict) -> None:
     """CAM_TIMING_ADVANCED matches when the 2500-RPM reading shows high NOx (300-900), and rejects otherwise."""
-    reading = _reading(hc=400, co=0.5, co2=12.0, o2=2.0, nox=20) # lambda is around 1.06
+    reading = _reading(hc=400, co=0.5, co2=14.0, o2=2.0, nox=20) # lambda is around 1.06; T-AUD-970 re-pin: idle CO2 13.0-15.0
     dna = _dna()
     
     # 1. Without reading_high, it should match CAM_TIMING_ADVANCED
@@ -1000,7 +1000,7 @@ def test_cam_timing_advanced_nox_rises(ontology: dict) -> None:
 
 def test_cam_timing_retarded_map_partially_normalises(ontology: dict) -> None:
     """CAM_TIMING_RETARDED_MAP matches when the 2500-RPM reading partially normalises, and rejects otherwise."""
-    reading = _reading(hc=800, co=4.0, co2=11.0, o2=0.2, nox=5) # lambda is around 0.78
+    reading = _reading(hc=800, co=4.0, co2=10.3, o2=0.2, nox=5) # lambda is around 0.85; T-AUD-970 re-pin: below the idle CO2 10.5 floor, so no bound match
     dna = _dna(euro_emission_category="Euro 2")
     
     # 1. Without reading_high, it should NOT match CAM_TIMING_RETARDED_MAP definitively (goes to bound matching)
