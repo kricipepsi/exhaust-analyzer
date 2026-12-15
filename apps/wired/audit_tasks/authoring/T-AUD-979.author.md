@@ -36,3 +36,5 @@ T-AUD-979: lean readings stay LEAN_MIXTURE; O2_SENSOR_BIASED_HIGH needs negative
 skipped, plan-gated: Plan REQUIRED.
 
 ### Correction history ###
+
+- 2026-12-15 plan correction 1 (C1-C3): `corrections/T-AUD-979_plan_correction_1.md`; P2 command -A7 -> -A9 (B91).
