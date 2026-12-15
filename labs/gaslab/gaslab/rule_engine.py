@@ -189,7 +189,8 @@ def _coc_adjust_normal_bounds(
     if high and dna.target_lambda_v112 is not None:
         lo = max(dna.target_lambda_v112 - 0.005, _LAMBDA_FLOOR)  # vocab: GAS_VOCABULARY §3
         hi = min(dna.target_lambda_v112 + 0.005, _LAMBDA_CEILING)  # vocab: GAS_VOCABULARY §3
-        adjusted["lambda"] = {"min": lo, "max": hi}
+        if lo <= hi:  # target outside the clamp inverts the window: keep the generic one (T-AUD-673 D17)
+            adjusted["lambda"] = {"min": lo, "max": hi}
         # wiki: GAS_WIKI §4.7 — CoC certified window [v112 - 0.005, v112 + 0.005]
     adjusted["co"] = dict(signature.get("co", {}))
     adjusted["co"]["max"] = _euro_thresholds(dna).co_idle_ceiling
