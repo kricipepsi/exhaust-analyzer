@@ -209,6 +209,16 @@ class PowerLossAnalytics:
         lld: §7
         """
         gas = request.gas_lab_output
+        if gas is None:
+            # T-AUD-774 D8 (T-AUD-865): no gas reading (will_not_start, CHARTER B4) -> abstain: nothing is computed,
+            # so the power loss and the catalyst index are absent, never a fabricated 0.0 (T-AUD-922).
+            return PerformanceAnalytics(
+                kinetic_power_loss_pct=None,
+                catalyst_efficiency_index_pct=None,
+                lambda_perception_delta=lambda_perception_delta,
+                o2_sensor_bias_verdict=o2_sensor_bias_verdict,
+                severity_level="NOT_ASSESSED",
+            )
 
         # -- kinetic power loss --
         power_loss = self.estimate_kinetic_loss(
