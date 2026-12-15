@@ -190,7 +190,7 @@ Pydantic `BaseModel`. The JSON contract surface emitted by
 | 30 | `w_theo` | `float \| None` | g/s | `T-COMV2-MAF-LIN-1` (S4) |
 | 31 | `sensor_error_delta` | `float \| None` | % | `T-COMV2-MAF-LIN-1` (S4) |
 
-Translator fill defaults when the input is absent (T-AUD-17): `shrtft1` and `longft1` `0.0` (T-AUD-845). Absent `calculated_engine_load_pct`, `intake_air_temp_c`, `throttle_pos_pct` and `control_module_voltage_v` stay `None` (T-AUD-836).
+Translator required PIDs (T-AUD-845): a frame without `engine_rpm`, `coolant_temp_c`, `shrtft1` or `longft1` raises `PIDValidationError`; there are no fill defaults. Absent `calculated_engine_load_pct`, `intake_air_temp_c`, `throttle_pos_pct` and `control_module_voltage_v` stay `None` (T-AUD-836).
 
 > **Removed from v1.0:** `o2_channel_fault` (the fault signal is now carried by
 > `o2_failure_mode` + `O2NormalizationMode.O2_CHANNEL_FAULT`). Fields 14, 16–18,

@@ -249,7 +249,7 @@ emit-S2 / consume-S4 pattern, kept honest by the signal/noise rule.
 | Sensor bounds drift | 0 drift between `physical_sensor_bounds.json` and `OBDLab_KG_Wiki.md §3.1` |
 | Import isolation | 0 cross-lab Python imports |
 | `HIGH_IDLE_LOAD` token | 0 occurrences in `obdlab/` (superseded by `REGULATORY_HIGH_IDLE`/`STRESS_IDLE`) |
-| Numeric literals | literals in `obdlab/` carry a `# wiki:` citation, mostly per line; the translator's `shrtft1` and `longft1` fill defaults have none (T-AUD-17; T-AUD-840 and T-AUD-836 removed the IAT, load, TPS and VPWR defaults) |
+| Numeric literals | literals in `obdlab/` carry a `# wiki:` citation, mostly per line; the translator has no fill defaults (T-AUD-840, T-AUD-836 and T-AUD-845 removed them) |
 | Signal/noise | every payload field has a named, existing-or-proposed consumer |
 
 ---
