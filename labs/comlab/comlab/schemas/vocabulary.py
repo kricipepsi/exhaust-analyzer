@@ -436,7 +436,7 @@ class DTCRoutingTag(StrEnum):
 
     Emitted by DTCLab in ``DTCLabPayload.routing_tags``. Consumed by COMLab's
     fault-atlas router to narrow the differential diagnosis. The v6 4-value form
-    is retired; this 19-value enum is the canonical set (aligned with DTCLab).
+    is retired; this 17-value enum is the canonical set (aligned with DTCLab).
 
     Source: DTC_VOCABULARY.md §11 (full canonical block, including BOOST/KNOCK
     additions from §16).

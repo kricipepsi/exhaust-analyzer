@@ -103,12 +103,9 @@ class FaultFamily(StrEnum):
 
 
 class DTCRoutingTag(StrEnum):
-    """Mirror of DTCLab ``DTCRoutingTag`` (19 values).
+    """Mirror of DTCLab ``DTCRoutingTag``: equal to its 17 values.
 
-    Source: ``DTCLab/code/dtclab/schemas/vocabulary.py``.
-    Updated: 2026-05-27.  Includes ``CYLINDER_FLUID_MISFIRE`` which is
-    added by FIX-ENUM-1 in the COMLab vocabulary (not yet present in DTCLab
-    source but required for the misfire routing gap).
+    Source: ``labs/dtclab/dtclab/schemas/vocabulary.py``.
     """
 
     LEAN_HISTORY = "LEAN_HISTORY"  # wiki: DTC_VOCABULARY §4 — P0171, P0174
@@ -124,12 +121,10 @@ class DTCRoutingTag(StrEnum):
     ECU_INTERNAL_HISTORY = "ECU_INTERNAL_HISTORY"  # wiki: DTC_VOCABULARY §4 — P0600-P0699
     POA_HISTORY = "POA_HISTORY"  # wiki: DTC_VOCABULARY §4 — gas-chem signature only
     IDLE_CONTROL_HISTORY = "IDLE_CONTROL_HISTORY"  # wiki: DTC_VOCABULARY §4 — P0505-P0511
-    GPF_HISTORY = "GPF_HISTORY"  # wiki: DTC_VOCABULARY §4 — P244A, P2459
     BOOST_HISTORY = "BOOST_HISTORY"  # wiki: DTC_VOCABULARY §4 — P0234, P0299
     KNOCK_HISTORY = "KNOCK_HISTORY"  # wiki: DTC_VOCABULARY §4 — P0325-P0334
     COOLANT_SYSTEM_MALFUNCTION = "COOLANT_SYSTEM_MALFUNCTION"  # wiki: DTC_VOCABULARY §4 — P0128/P0117 OL_FAULT
     CYLINDER_FLUID_MISFIRE = "CYLINDER_FLUID_MISFIRE"  # wiki: DTC_VOCABULARY §4 — P030x CL coolant evidence
-    UNKNOWN_FORMAT = "UNKNOWN_FORMAT"  # wiki: DTC_VOCABULARY §4 — sentinel for malformed DTC strings
 
 
 # =============================================================================
