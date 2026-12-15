@@ -120,7 +120,7 @@ class VEEngine:
         rpm = pids.get("engine_rpm")
         iat = pids.get("intake_air_temp_c")
 
-        if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None:
+        if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
         if rpm > 0 and (maf == 0.0 or map_kpa == 0.0):
@@ -145,7 +145,7 @@ class VEEngine:
         rpm = pids.get("engine_rpm")
         iat = pids.get("intake_air_temp_c")
 
-        if map_kpa is None or rpm is None or rpm == 0 or displacement is None:
+        if map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
             return (None, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
         if rpm > 0 and map_kpa == 0.0:
@@ -183,7 +183,7 @@ class VEEngine:
         rpm = pids.get("engine_rpm")
         iat = pids.get("intake_air_temp_c")
 
-        if maf is None or rpm is None or rpm == 0 or displacement is None:
+        if maf is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)
 
         if rpm > 0 and maf == 0.0:
