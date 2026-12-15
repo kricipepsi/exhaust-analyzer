@@ -227,19 +227,19 @@ K0224,apps/wired/wired/composition.py,140,6162969abe,,"""permanent_dtc_count"": 
 K0225,apps/wired/wired/composition.py,141,0a8e814274,,"""mode06_min_margin_pct"": (-100.0, 100.0, float),"
 K0226,apps/wired/wired/composition.py,142,83cf31c06a,,"""warmup_cycles_since_clear"": (0, 255, int),"
 K0227,apps/wired/wired/composition.py,143,f45e04a7e3,,"""miles_since_clear"": (0, 65535, int),"
-K0228,apps/wired/wired/composition.py,406,2c309b56b5,NON_DOMAIN,"if obd_inputs.get(""number_of_banks"") == 2:"
-K0229,apps/wired/wired/composition.py,457,28e36a5c73,,if len(vin_for_metadata) != 17:
-K0230,apps/wired/wired/composition.py,476,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0231,apps/wired/wired/composition.py,573,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
-K0232,apps/wired/wired/composition.py,583,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
-K0233,apps/wired/wired/composition.py,584,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0234,apps/wired/wired/composition.py,585,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
-K0235,apps/wired/wired/composition.py,718,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
-K0236,apps/wired/wired/composition.py,745,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
-K0237,apps/wired/wired/composition.py,797,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
-K0238,apps/wired/wired/composition.py,803,22125bb70d,,"""cylinder_count"": 4,"
-K0239,apps/wired/wired/composition.py,804,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
-K0240,apps/wired/wired/composition.py,805,20c464adbc,,"""engine_displacement_liters"": 2.0,"
+K0228,apps/wired/wired/composition.py,415,2c309b56b5,NON_DOMAIN,"if obd_inputs.get(""number_of_banks"") == 2:"
+K0229,apps/wired/wired/composition.py,466,28e36a5c73,,if len(vin_for_metadata) != 17:
+K0230,apps/wired/wired/composition.py,485,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0231,apps/wired/wired/composition.py,582,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
+K0232,apps/wired/wired/composition.py,592,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
+K0233,apps/wired/wired/composition.py,593,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0234,apps/wired/wired/composition.py,594,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
+K0235,apps/wired/wired/composition.py,727,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
+K0236,apps/wired/wired/composition.py,754,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
+K0237,apps/wired/wired/composition.py,806,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
+K0238,apps/wired/wired/composition.py,812,22125bb70d,,"""cylinder_count"": 4,"
+K0239,apps/wired/wired/composition.py,813,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
+K0240,apps/wired/wired/composition.py,814,20c464adbc,,"""engine_displacement_liters"": 2.0,"
 K0244,apps/wired/wired/run_case.py,12,4345c88c4e,NON_DOMAIN,APP_ROOT = Path(__file__).resolve().parents[1]
 K0245,apps/wired/wired/run_case.py,13,f262874aa2,NON_DOMAIN,WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 K0246,apps/wired/wired/run_case.py,31,e4e3d7248c,NON_DOMAIN,"sys.path.insert(0, path)"
@@ -615,8 +615,8 @@ K0621,apps/ui/ui_payload.py,1051,5095889cb0,NON_DOMAIN,"num_banks = int(widgets.
 K0622,apps/ui/ui_payload.py,1172,811c8d78ca,NON_DOMAIN,"num_banks = int(widgets.get(""active_number_of_banks"") or 1)"
 K0623,apps/ui/ui_payload.py,1175,409ca2e787,NON_DOMAIN,if num_banks == 2:
 K0624,apps/ui/ui_payload.py,1203,b7b9464e34,NON_DOMAIN,"obd[""pid_wideband_equivalence_ratio""] = round(float(val_o2) / WIDEBAND_AFR_STOICH, 4)"
-K0625,apps/ui/ui_payload.py,1357,28b5d09de3,NON_DOMAIN,"if ff_key in (""short_term_ft2"", ""long_term_ft2"") and num_banks != 2:"
-K0626,apps/ui/ui_payload.py,1381,ed745c7aac,NON_DOMAIN,"def distinct_family_siblings(verdict: Any, limit: int = 2) -> list[Any]:"
+K0625,apps/ui/ui_payload.py,1361,28b5d09de3,NON_DOMAIN,"if ff_key in (""short_term_ft2"", ""long_term_ft2"") and num_banks != 2:"
+K0626,apps/ui/ui_payload.py,1385,ed745c7aac,NON_DOMAIN,"def distinct_family_siblings(verdict: Any, limit: int = 2) -> list[Any]:"
 K0627,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,2,1008d42274,NON_DOMAIN,"""_source_wiki"": ""DTC_VOCABULARY.md §13.2"","
 K0628,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,3,f9c274a609,,"""_description"": ""Universal Mode $06 MID inventory — CAN-equipped vehicles, 2008+. Manufacturer-specific MIDs are layered on top by the caller."","
 K0629,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,4,c1b1f0a8f7,,"""01"": {""name"": ""O2 Sensor Response B1S1"", ""source_wiki"": ""DTC_VOCABULARY.md §13.2""},"
@@ -779,8 +779,8 @@ K0786,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,6,89dad92936,NON
 K0787,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,34,b4778d5cac,NON_DOMAIN,- blue_smoke_on_cold_start_clears   # valve-stem seals: cold-start cloud that clears on driving (P_NEW_10)
 K0788,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,35,40b9ff7e2f,NON_DOMAIN,"- blue_smoke_under_acceleration     # piston rings / turbo seal: worsens under load (P_NEW_09, P_NEW_13)"
 K0789,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,36,51e90313a7,NON_DOMAIN,- oil_loss_no_visible_smoke         # PCV stuck-open / slow consumption: oil loss without obvious smoke (P_NEW_11)
-K3798,apps/wired/wired/composition.py,463,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
-K3799,apps/wired/wired/composition.py,469,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
+K3798,apps/wired/wired/composition.py,472,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
+K3799,apps/wired/wired/composition.py,478,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
 K3800,apps/ui/ui_payload.py,113,218e44d7af,,ADV_KM_SINCE_CLEAR_MAX = 65535
 K3801,apps/ui/ui_payload.py,114,617cf0088e,,KM_PER_MILE = 1.609344
 K3802,labs/obdlab/obdlab/config/obd_translation_rules.yaml,17,c0e032350c,,tolerance_pct: 10
