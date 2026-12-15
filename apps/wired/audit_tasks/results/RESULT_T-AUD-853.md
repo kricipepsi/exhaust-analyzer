@@ -65,3 +65,21 @@ of T-AUD-855/T-AUD-880/T-AUD-873 (`apps/ui/ui_payload.py`, `labs/comlab/comlab/s
 - pyright reports 6 errors on `composition.py`, all present at BASE (none on changed lines).
 - ruff S101 flags `assert` in the NEW test (pytest idiom; the sibling tests have the same finding).
 - A direct caller that sent a string `"true"` or `1` for a flag now gets an abort instead of pydantic coercion.
+
+## Branch and log
+
+```
+$ git -C C:/4DApp/repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C C:/4DApp/repo log --oneline 57c18af9..HEAD
+0131e3cf docs(T-AUD-880): record clean verification rerun
+1649a139 docs(T-AUD-853): progress note and result
+09ff975f ledger: T-AUD-873 closed unaccepted (B85), folded into T-AUD-923
+03a038da docs(T-AUD-880): progress note and RESULT
+7a425346 docs(T-AUD-855): progress note and RESULT
+0624a311 fix(T-AUD-855): UI payload emits the C9 counters as int (T-AUD-677 D2)
+e5061b21 fix(T-AUD-880): _validate_dtc_list uses fullmatch so a trailing newline is rejected (T-AUD-778 D4)
+6e947f55 fix(T-AUD-853): S3 gate type-checks the three boolean C3/C9 OBD flags (T-AUD-676 D2)
+```
+
+This row's commits: `6e947f55` (code + test), `1649a139` (note + result), and the commit that adds this section. The others are parallel rows (T-AUD-880, T-AUD-855).
