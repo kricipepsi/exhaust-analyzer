@@ -16,33 +16,27 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
+| `T-AUD-975` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | rich vs o2 bias low 975 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-895` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix bank override reaches obd 895 |
 | `T-AUD-908` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix remove dead freeze frame mirror 908 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
 | `T-AUD-903` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix registry routing tags equal dtclab 903 |
-| `T-AUD-906` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix build corpus drop relabel 906 |
-| `T-AUD-907` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix render drop unread meta 907 |
-| `T-AUD-910` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix freeze frame docstring seven flags 910 |
 | `T-AUD-913` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix dtc dna view model absent 913 |
-| `T-AUD-914` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix remove orphan obd emissions view 914 |
-| `T-AUD-915` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix gaslab contract enums reserved note 915 |
-| `T-AUD-916` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix dtc severity reserved note 916 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
+
+**`T-AUD-975` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A truly rich idle reading is classified `RICH_MIXTURE`, and `O2_SENSOR_BIASED_LOW` wins only when the fuel trim says the ECU is enriching the engine (positive trim).
+  `repo\apps\wired\audit_tasks/T-AUD-975_rich_vs_o2_bias_low_975(3).md`
 
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
-
-**`T-AUD-895` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The wired `number_of_banks` override reaches the bank-2 gate and OBDLab.
-  `repo\apps\wired\audit_tasks/T-AUD-895_logic_fix_bank_override_reaches_obd_895(2).md`
 
 **`T-AUD-908` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab `OBDLiveDataPayload` has no dead `freeze_frame_pids` mirror, and wired no longer produces it.
   `repo\apps\wired\audit_tasks/T-AUD-908_logic_fix_remove_dead_freeze_frame_mirror_908(2).md`
@@ -56,28 +50,11 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-903` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Registry `DTCRoutingTag` holds exactly DTCLab's 17 values, and no docstring says 19.
   `repo\apps\wired\audit_tasks/T-AUD-903_logic_fix_registry_routing_tags_equal_dtclab_903(1).md`
 
-**`T-AUD-906` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `build_corpus.py` drops the unproduced `relabel` disposition.
-  `repo\apps\wired\audit_tasks/T-AUD-906_logic_fix_build_corpus_drop_relabel_906(1).md`
-
-**`T-AUD-907` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `render_case_library.py` removes the unread `meta_family_counts` and the `corpus_meta.json` read.
-  `repo\apps\wired\audit_tasks/T-AUD-907_logic_fix_render_drop_unread_meta_907(1).md`
-
-**`T-AUD-910` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The `FreezeFrameRecord` docstring says 7 derived symptom flags.
-  `repo\apps\wired\audit_tasks/T-AUD-910_logic_fix_freeze_frame_docstring_seven_flags_910(1).md`
-
 **`T-AUD-913` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `DtcLabDnaView.model` is `None` when no model is known, not a fabricated empty string.
   `repo\apps\wired\audit_tasks/T-AUD-913_logic_fix_dtc_dna_view_model_absent_913(1).md`
 
-**`T-AUD-914` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — OBDLab has no orphan `ObdEmissionsView` declaration.
-  `repo\apps\wired\audit_tasks/T-AUD-914_logic_fix_remove_orphan_obd_emissions_view_914(1).md`
-
-**`T-AUD-915` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — GasLab `LambdaBand`, `GasBehavior` and `CatalystStatus` carry the reserved-surface note.
-  `repo\apps\wired\audit_tasks/T-AUD-915_logic_fix_gaslab_contract_enums_reserved_note_915(1).md`
-
-**`T-AUD-916` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `DTCSeverityClass` carries the reserved-surface note that `DTCState` carries.
-  `repo\apps\wired\audit_tasks/T-AUD-916_logic_fix_dtc_severity_reserved_note_916(1).md`
-
 ## Distribution
 
-- **2/5** — 4: T-AUD-756, T-AUD-805, T-AUD-895, T-AUD-908
-- **1/5** — 10: T-AUD-816, T-AUD-873, T-AUD-903, T-AUD-906, T-AUD-907, T-AUD-910, T-AUD-913, T-AUD-914, T-AUD-915, T-AUD-916
+- **3/5** — 1: T-AUD-975
+- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-908
+- **1/5** — 4: T-AUD-816, T-AUD-873, T-AUD-903, T-AUD-913
