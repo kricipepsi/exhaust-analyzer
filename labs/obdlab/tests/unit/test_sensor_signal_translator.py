@@ -341,10 +341,10 @@ def test_control_module_voltage_v_inputs(translator):
     """Test control_module_voltage_v validates, default value works, and low-rail carries through without OBD verdict."""
     dna = _dna_high()
 
-    # 1. Default value when not provided
+    # 1. Absent stays None, never a 14.0 default (T-AUD-836)
     inp_default = _warm_idle_input()
     payload_default = translator.translate(inp_default, dna)
-    assert payload_default.control_module_voltage_v == 14.0
+    assert payload_default.control_module_voltage_v is None
 
     # 2. Verify bounds and emit
     inp_valid = _warm_idle_input(control_module_voltage_v=18.0)
