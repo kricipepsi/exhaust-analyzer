@@ -101,3 +101,22 @@ On `audit-T-AUD-fixes-20261211`: `git revert <commit 2> 2486d4d6` (both commits 
 - Step 3's wording issue (F1) repeats in this task file. Cowork's commit `0febe8e1` fixed it for 958, 959 and 961.
 - A later source with point gas readings for the GDM profiles would reopen GDM-1..4 and 8.
 - Minutes in `## Time` come from the clock as read (`date -u`). The whole row took under 10 minutes by that clock.
+
+## Finish line (after commit 2 `c9f23ef3`)
+
+```
+$ git status --porcelain
+?? apps/wired/audit_tasks/progress_notes/T-AUD-957.md
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 2c98d011..HEAD
+c9f23ef3 docs(T-AUD-955): S18 progress note, blocker record and RESULT
+e97fb0e0 audit(T-AUD-957): S01 re-audit under SPEC (g): 0 VIABLE, 4 FIX (CSV-001/005 gas-only healthy, CSV-081/083 SAMPLE_INVALID), 24 DROP
+2486d4d6 audit(T-AUD-955): S18 viability verdicts (0 VIABLE, 0 FIX, 26 DROP) and header-only CSV
+0febe8e1 T-AUD-954 accepted: S17 0/0/27; B87 step-3 wording fixed in 958, 959, 961
+eca35c2d docs(T-AUD-954): RESULT branch and log lines
+98c7043e docs(T-AUD-954): S17 progress note, blocker record and RESULT
+bac57f31 audit(T-AUD-954): S17 viability verdicts (0 VIABLE, 0 FIX, 27 DROP)
+```
+
+Step 4 shows no line for this row's files. The `T-AUD-957.md` line belongs to the parallel S01 re-audit row, which committed its `S01.csv` change as `e97fb0e0` during this row. This row's commits are `2486d4d6`, `c9f23ef3` and the docs commit that adds this section. The other commits in the range belong to the S17 row (T-AUD-954), Cowork's acceptance commit `0febe8e1` and T-AUD-957.
