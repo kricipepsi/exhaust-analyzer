@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-871",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-871_logic_fix_sf009_abstains_on_p0053_871(2).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R1 adds a second dtc_evidence row to SF-009; an existing test pins SF-009 to exactly one DTC row, so it fails after the fix and needs an R3 re-pin.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-871_logic_fix_sf009_abstains_on_p0053_871(2).md:42",
+      "task_says": "- **R3 Pins.** An existing test that asserts the T-AUD-776 D7 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding. Any other failing test is a hand-back stop (b) naming it.",
+      "tree_says": "labs/comlab/registry/tests/test_t_aud_108_o2_dtc_ranking.py:79:        (\"SF-009\", {\"P0131\", \"P0134\"}, \"any_match\", \"SUGGESTIVE\"),  -- checked by `assert rows == [(codes, strategy, tier)]`",
+      "settling_command": "grep -n '\"SF-009\", {\"P0131\", \"P0134\"}' labs/comlab/registry/tests/test_t_aud_108_o2_dtc_ranking.py",
+      "settling_output": "79:        (\"SF-009\", {\"P0131\", \"P0134\"}, \"any_match\", \"SUGGESTIVE\"),",
+      "severity": "soft",
+      "chosen_interpretation": "The pin holds SF-009's pre-fix DTC rows (no P0053 abstain row), which is the D7 defect state, so it falls under R3. Re-pin that one parametrize case to the two-row form in a separate commit that names the test; change no other assertion. Cowork can revert that one commit if it rules otherwise.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline captured: BASE 28666d97, probe REPRO D7, registry suite 765 passed, 5 skipped",
+    "Readiness lines written in progress_notes/T-AUD-871.md"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit the probe",
+    "Did not delete the SF-009 pin case; re-pinned it to the new exact shape"
+  ],
+  "dispatch_rounds_spent": 1
+}
