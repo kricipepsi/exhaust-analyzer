@@ -31,12 +31,16 @@ _TOP3_LIMIT = 3  # wiki: GAS_WIKI §10.5 — top-3 emission contract
 _DNA_HIGH = "HIGH"  # wiki: GAS_WIKI §10.1
 # T-AUD-833: definitive-route hits whose atlas match_class is SPECIFIC, not DEFINITIVE. wiki: GASWIKI-10 §10.5
 # (the cam-timing override RULE_WVT resolves to SPECIFIC), GASWIKI-06B v2.1 (gas cannot prove cam phase) and the
-# atlas entries' match_class (06B CAM_TIMING_*, 05 TIMING_OVER_ADVANCED).
+# atlas entries' match_class (06B CAM_TIMING_*, 05 TIMING_OVER_ADVANCED and CATALYST_OVERWHELMED, 06A
+# WORN_PISTON_RINGS "SPECIFIC via RPM differential"): the atlas class wins over the RPM-differential route.
+# EXHAUST_AIR_LEAK stays DEFINITIVE: §10.5 names the collision override DEFINITIVE (T-AUD-833 review ruling).
 _SPECIFIC_DEFINITIVE_HITS = frozenset({
     ChemicalSignature.CAM_TIMING_ADVANCED,
     ChemicalSignature.CAM_TIMING_RETARDED_MAF,
     ChemicalSignature.CAM_TIMING_RETARDED_MAP,
     ChemicalSignature.TIMING_OVER_ADVANCED,
+    ChemicalSignature.CATALYST_OVERWHELMED,
+    ChemicalSignature.WORN_PISTON_RINGS,
 })
 _DNA_PARTIAL = "PARTIAL"  # wiki: GAS_WIKI §10.1
 _DNA_NONE = "NONE"  # wiki: GAS_WIKI §10.1

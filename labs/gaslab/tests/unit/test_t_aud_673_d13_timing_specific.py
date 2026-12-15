@@ -8,6 +8,8 @@ Tags: NEW fails on the base; PIN passes there and after.
 
 from __future__ import annotations
 
+import pytest
+
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
@@ -28,6 +30,23 @@ def test_cam_timing_hit_is_specific() -> None:
     assert ranked[0].signature == ChemicalSignature.CAM_TIMING_RETARDED_MAF
     assert ranked[0].match_type == MatchType.SPECIFIC
     assert classify_top3(_CAM_MAF, _DNA, EngineStateBucket.STABILIZED_IDLE, ontology)[0][1] <= 0.80
+
+
+@pytest.mark.parametrize(
+    ("reading", "state", "signature"),
+    [
+        (GasReading(hc=200, co=0.8, co2=13.0, o2=0.9, nox=100), EngineStateBucket.STABILIZED_IDLE,
+         ChemicalSignature.CATALYST_OVERWHELMED),  # atlas 05 match_class SPECIFIC
+        (GasReading(hc=300, co=0.9, co2=13.0, o2=0.3, nox=100), EngineStateBucket.REGULATORY_HIGH_IDLE,
+         ChemicalSignature.WORN_PISTON_RINGS),  # atlas 06A "SPECIFIC (via RPM differential)"
+    ],
+)
+def test_rpm_routed_specific_hit_is_specific(
+    reading: GasReading, state: EngineStateBucket, signature: ChemicalSignature
+) -> None:
+    """NEW (review correction): an RPM-routed hit whose atlas class is SPECIFIC ranks SPECIFIC."""
+    ranked = rank_candidates(reading, _DNA, state, load_ontology(), reading_high=reading)
+    assert (ranked[0].signature, ranked[0].match_type) == (signature, MatchType.SPECIFIC)
 
 
 def test_other_definitive_hit_stays_definitive() -> None:
