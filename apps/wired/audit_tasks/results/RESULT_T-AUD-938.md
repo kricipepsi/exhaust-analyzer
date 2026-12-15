@@ -48,7 +48,7 @@ Run from `C:/4DApp/repo`, 2026-12-15T13:47:25Z:
 | # | status | evidence |
 |---|---|---|
 | 1 | MET | Steps 1-4 print the after-states above. |
-| 2 | MET | `git log --stat 53eadc15..HEAD` touches only the four `### Files to touch ###` paths. |
+| 2 | MET | `git show --stat 51301042` → `slices/S01.csv`, `slices/S01.md`. `git show --stat e735e120` → `progress_notes/T-AUD-938.md`, `results/RESULT_T-AUD-938.md`. The parallel rows T-AUD-939/940 commit to the same branch, so `53eadc15..HEAD` also holds their commits (997fa3f2, 18e1eee5, e4bfa143). Those are not this row's. |
 
 ## Decisions the task did not specify
 - `diagnoseecu.md` trust class: SPEC (f) does not map it. I classed it `own-wiki-derived` (0 URLs, no works-cited
@@ -89,9 +89,13 @@ outside the four paths changed.
 ## Branch and log
 `git -C repo branch --show-current` → `audit-T-AUD-fixes-20261211`
 
-`git -C repo log --oneline 53eadc15..HEAD` before commit 2:
+`git -C repo log --oneline 53eadc15..HEAD` after commit 2 (the shared branch holds the parallel rows' commits too):
 ```
+e735e120 docs(T-AUD-938): progress note and RESULT
+e4bfa143 docs(T-AUD-940): progress note and RESULT for S03 viability
+18e1eee5 audit(T-AUD-939): S02 viability verdicts (28 DROP) and header-only v7 CSV
 51301042 audit(T-AUD-938): S01 viability verdicts (28 DROP) and header-only S01.csv
+997fa3f2 audit(T-AUD-940): S03 viability verdicts (28 DROP) and header-only S03.csv
 ```
-Commit 2 (`docs(T-AUD-938): progress note and RESULT`) is the commit that adds this file. Its hash cannot appear in its
-own file, so read it with the same `git log` command.
+This row's commits: `51301042`, `e735e120`, and a third commit that corrects this RESULT's Criterion 2 evidence and
+this log. All are on `audit-T-AUD-fixes-20261211`.
