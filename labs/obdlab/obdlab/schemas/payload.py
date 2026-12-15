@@ -41,7 +41,7 @@ class OBDLivePayload(BaseModel):
     coolant_temp_c: float = Field(ge=-40, le=140)
     # wiki: §3.1 — −40..140 °C
 
-    calculated_engine_load_pct: float = Field(ge=0, le=100)
+    calculated_engine_load_pct: float | None = Field(default=None, ge=0, le=100)
     # wiki: §3.1 — 0..100 %
 
     mass_airflow_gps: float | None = Field(default=None, ge=0, le=655.35)
@@ -103,14 +103,14 @@ class OBDLivePayload(BaseModel):
     freeze_frame_pids: dict = Field(default_factory=dict)
     # wiki: §5 — cross-ref DTC_VOCABULARY §17; ferried through from DTCLab
 
-    intake_air_temp_c: float = Field(ge=-40, le=140)
+    intake_air_temp_c: float | None = Field(default=None, ge=-40, le=140)
     # wiki: §3.1 / §5 — intake air temperature (-40..140 °C)
 
-    throttle_pos_pct: float = Field(ge=0, le=100)
+    throttle_pos_pct: float | None = Field(default=None, ge=0, le=100)
     # wiki: §3.1 / §5 — throttle position percentage (0..100 %)
 
-    control_module_voltage_v: float = Field(default=14.0, ge=0, le=18)
-    # wiki: OBDLab_KG_Wiki.md §3.1 — control module voltage (0..18 V); default 14.0: design parameter, no wiki source (T-AUD-706)
+    control_module_voltage_v: float | None = Field(default=None, ge=0, le=18)
+    # wiki: OBDLab_KG_Wiki.md §3.1 — control module voltage (0..18 V); absent stays None, never a default (T-AUD-836)
 
     per_cylinder_misfire_counts: dict[int, int] | None = Field(default=None)
     # wiki: research/chunks/fuel-trim/17 — per-cylinder misfire counts (dict of cyl -> count); None if pre-CAN
