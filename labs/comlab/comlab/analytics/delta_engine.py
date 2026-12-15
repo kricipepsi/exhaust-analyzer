@@ -213,7 +213,7 @@ class DeltaEngine:
         if not validity.trusted:
             return DeltaSignature(
                 present=True,
-                degradation_mode="FULL_FUSION",
+                degradation_mode="SINGLE_POINT",
                 validity=validity,
                 architecture=arch,
                 primary_profile="UNTRUSTED",
