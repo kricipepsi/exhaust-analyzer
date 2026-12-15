@@ -211,7 +211,11 @@ def _diagnose(
     nb_override = overrides.get("number_of_banks")
     if isinstance(nb_override, int) and not isinstance(nb_override, bool) and nb_override in (1, 2):
         vin_dna["number_of_banks"] = nb_override
-        # consumer: GASLab DNA view number_of_banks (_build_gas_dna_view)
+        # GasLabDnaView.number_of_banks (_build_gas_dna_view); no GASLab rule reads it
+        if obd_inputs is not None:
+            obd_inputs = {**_as_dict(obd_inputs), "number_of_banks": nb_override}
+            # consumer: the bank-2 required-key gate (_obd_required_keys) and OBDLab
+            # PIDIngestionValidator (number_of_banks check, bank-2 bounds)
 
     csv_symptom = triage.get("csv_primary_symptom")
     if csv_symptom:
