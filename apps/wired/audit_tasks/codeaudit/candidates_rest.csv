@@ -75,20 +75,20 @@ K0085,labs/obdlab/obdlab/core/ve_engine.py,231,c8fe9980f2,,map_kpa * (rpm / 60.0
 K0086,labs/obdlab/obdlab/core/ve_engine.py,233,0902ce47f7,,if denominator == 0.0:
 K0087,labs/obdlab/obdlab/core/ve_engine.py,234,c8699814c6,,return 0.0
 K0088,labs/obdlab/obdlab/core/ve_engine.py,235,24bc060de3,,return (numerator / denominator) * 100.0
-K0089,labs/obdlab/obdlab/schemas/payload.py,38,0534e68e27,,"engine_rpm: int = Field(ge=0, le=8000)"
-K0090,labs/obdlab/obdlab/schemas/payload.py,41,1386fd62ef,,"coolant_temp_c: float = Field(ge=-40, le=140)"
-K0091,labs/obdlab/obdlab/schemas/payload.py,44,b5a6068ae8,,"calculated_engine_load_pct: float | None = Field(default=None, ge=0, le=100)"
-K0092,labs/obdlab/obdlab/schemas/payload.py,47,3618f8acf9,,"mass_airflow_gps: float | None = Field(default=None, ge=0, le=655.35)"
-K0093,labs/obdlab/obdlab/schemas/payload.py,50,f1e127b2d7,,"manifold_vacuum_kpa: float | None = Field(default=None, ge=0, le=255)"
-K0094,labs/obdlab/obdlab/schemas/payload.py,53,b780f445c8,,"shrtft1: float = Field(ge=-100.0, le=99.22)"
-K0095,labs/obdlab/obdlab/schemas/payload.py,57,aa9746090c,,"longft1: float = Field(ge=-100.0, le=99.22)"
-K0096,labs/obdlab/obdlab/schemas/payload.py,60,83763e2a05,,"shrtft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
-K0097,labs/obdlab/obdlab/schemas/payload.py,63,1f2f7ec0ea,,"longft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
-K0098,labs/obdlab/obdlab/schemas/payload.py,75,0f4d81ca06,,"normalized_obd_lambda: float | None = Field(ge=0.7, le=1.3)"
-K0099,labs/obdlab/obdlab/schemas/payload.py,81,917e5a7c48,,"ve_pct: float = Field(ge=0.0, le=200.0)  # design parameter, no wiki source (T-AUD-706) — max 200 to accommodate thermal shock steam overshoot"
-K0100,labs/obdlab/obdlab/schemas/payload.py,106,47ba8a47f6,,"intake_air_temp_c: float | None = Field(default=None, ge=-40, le=140)"
-K0101,labs/obdlab/obdlab/schemas/payload.py,109,037f58c1cf,,"throttle_pos_pct: float | None = Field(default=None, ge=0, le=100)"
-K0102,labs/obdlab/obdlab/schemas/payload.py,112,17a97a0ecf,,"control_module_voltage_v: float | None = Field(default=None, ge=0, le=18)"
+K0089,labs/obdlab/obdlab/schemas/payload.py,39,0534e68e27,,"engine_rpm: int = Field(ge=0, le=8000)"
+K0090,labs/obdlab/obdlab/schemas/payload.py,42,1386fd62ef,,"coolant_temp_c: float = Field(ge=-40, le=140)"
+K0091,labs/obdlab/obdlab/schemas/payload.py,45,b5a6068ae8,,"calculated_engine_load_pct: float | None = Field(default=None, ge=0, le=100)"
+K0092,labs/obdlab/obdlab/schemas/payload.py,48,3618f8acf9,,"mass_airflow_gps: float | None = Field(default=None, ge=0, le=655.35)"
+K0093,labs/obdlab/obdlab/schemas/payload.py,51,f1e127b2d7,,"manifold_vacuum_kpa: float | None = Field(default=None, ge=0, le=255)"
+K0094,labs/obdlab/obdlab/schemas/payload.py,54,b780f445c8,,"shrtft1: float = Field(ge=-100.0, le=99.22)"
+K0095,labs/obdlab/obdlab/schemas/payload.py,58,aa9746090c,,"longft1: float = Field(ge=-100.0, le=99.22)"
+K0096,labs/obdlab/obdlab/schemas/payload.py,61,83763e2a05,,"shrtft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
+K0097,labs/obdlab/obdlab/schemas/payload.py,64,1f2f7ec0ea,,"longft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
+K0098,labs/obdlab/obdlab/schemas/payload.py,76,0f4d81ca06,,"normalized_obd_lambda: float | None = Field(ge=0.7, le=1.3)"
+K0099,labs/obdlab/obdlab/schemas/payload.py,82,917e5a7c48,,"ve_pct: float = Field(ge=0.0, le=200.0)  # design parameter, no wiki source (T-AUD-706) — max 200 to accommodate thermal shock steam overshoot"
+K0100,labs/obdlab/obdlab/schemas/payload.py,107,47ba8a47f6,,"intake_air_temp_c: float | None = Field(default=None, ge=-40, le=140)"
+K0101,labs/obdlab/obdlab/schemas/payload.py,110,037f58c1cf,,"throttle_pos_pct: float | None = Field(default=None, ge=0, le=100)"
+K0102,labs/obdlab/obdlab/schemas/payload.py,113,17a97a0ecf,,"control_module_voltage_v: float | None = Field(default=None, ge=0, le=18)"
 K0103,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,66ad7ff9f8,,"""ff_ect_warmup"": record.coolant_temp_c < 60,  # wiki: 02_freeze_frame_validity.md §2.3"
 K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,4c33fc427d,,"< -10,  # wiki: 06_ignition_misfire.md (ignition_advance_deg table)"
 K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,53d8468325,,return load_pct > 70 and rpm < 1500  # wiki: 02_freeze_frame_validity.md §2.2
@@ -116,12 +116,12 @@ K0126,labs/dtclab/dtclab/schemas/freeze_frame.py,44,087fcb8af3,NON_DOMAIN,manifo
 K0127,labs/dtclab/dtclab/schemas/freeze_frame.py,47,51971d7b5d,NON_DOMAIN,vehicle_speed_kmh: int = Field(ge=0)
 K0128,labs/dtclab/dtclab/schemas/freeze_frame.py,56,90da17491c,NON_DOMAIN,maf_gps: float = Field(ge=0)
 K0129,labs/dtclab/dtclab/schemas/freeze_frame.py,59,97d7dc2369,,"throttle_pos_pct: float = Field(ge=0, le=100)"
-K0130,labs/dtclab/dtclab/schemas/vocabulary.py,112,836e2af41b,,"""confirmed"": 1.0,  # wiki: §16 — Mode $03; two-drive-cycle confirmation"
-K0131,labs/dtclab/dtclab/schemas/vocabulary.py,113,666d788088,,"""permanent"": 1.0,  # wiki: §16 — Mode $0A; emissions-critical, monitor-confirmed"
-K0132,labs/dtclab/dtclab/schemas/vocabulary.py,114,23aff5f93b,,"""pending"": 0.5,  # wiki: §16 — Mode $07; single failure"
-K0133,labs/dtclab/dtclab/schemas/vocabulary.py,115,da87aab899,,"""mode06_critical_fail"": 0.7,  # wiki: §16 — test failed"
-K0134,labs/dtclab/dtclab/schemas/vocabulary.py,116,da39ddbffa,,"""mode06_marginal"": 0.4,  # wiki: §16 — approaching limit"
-K0135,labs/dtclab/dtclab/schemas/vocabulary.py,117,e00547ac0b,,"""mode06_passed"": 0.0,  # wiki: §16 — no contribution"
+K0130,labs/dtclab/dtclab/schemas/vocabulary.py,115,836e2af41b,,"""confirmed"": 1.0,  # wiki: §16 — Mode $03; two-drive-cycle confirmation"
+K0131,labs/dtclab/dtclab/schemas/vocabulary.py,116,666d788088,,"""permanent"": 1.0,  # wiki: §16 — Mode $0A; emissions-critical, monitor-confirmed"
+K0132,labs/dtclab/dtclab/schemas/vocabulary.py,117,23aff5f93b,,"""pending"": 0.5,  # wiki: §16 — Mode $07; single failure"
+K0133,labs/dtclab/dtclab/schemas/vocabulary.py,118,da87aab899,,"""mode06_critical_fail"": 0.7,  # wiki: §16 — test failed"
+K0134,labs/dtclab/dtclab/schemas/vocabulary.py,119,da39ddbffa,,"""mode06_marginal"": 0.4,  # wiki: §16 — approaching limit"
+K0135,labs/dtclab/dtclab/schemas/vocabulary.py,120,e00547ac0b,,"""mode06_passed"": 0.0,  # wiki: §16 — no contribution"
 K0136,labs/dnalab/dnalab/models.py,54,a415b8f435,NON_DOMAIN,"sid = session_id or f""DNA_TX_{uuid.uuid4().hex[:10].upper()}"""
 K0137,labs/symptomlab/symptomlab/validator.py,36,606a8f7440,,if len(self._allowed) != 21:
 K0138,apps/wired/v7/load_corpus.py,20,f262874aa2,NON_DOMAIN,WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
@@ -183,51 +183,51 @@ K0193,apps/wired/v7/run_suite.py,374,f8e7712667,,pct = (passed / total) * 100
 K0194,apps/wired/v7/run_suite.py,392,b0db832dfe,,"""pct"": (accuracy_cases_passed / accuracy_cases_count * 100) if accuracy_cases_count > 0 else 0,"
 K0195,apps/wired/v7/run_suite.py,402,b5d6c15dff,NON_DOMAIN,"}, f, indent=2)"
 K0196,apps/wired/v7/run_suite.py,405,a751126601,NON_DOMAIN,return 0
-K0197,apps/wired/wired/composition.py,120,79870a1022,,"""mode06_catalyst_margin_pct"": (-1000.0, 100.0, float),"
-K0198,apps/wired/wired/composition.py,121,1d68951923,,"""catalyst_index_ratio"": (0.0, 2.0, float),"
-K0199,apps/wired/wired/composition.py,122,d67c0183c6,,"""stft_idle_pct"": (-100.0, 99.22, float),"
-K0200,apps/wired/wired/composition.py,123,a1b692024f,,"""ltft_idle_pct"": (-100.0, 99.22, float),"
-K0201,apps/wired/wired/composition.py,124,ddfab60dcb,,"""stft_2500_pct"": (-100.0, 99.22, float),"
-K0202,apps/wired/wired/composition.py,125,c3c9c446f2,,"""ltft_2500_pct"": (-100.0, 99.22, float),"
-K0203,apps/wired/wired/composition.py,126,5f0b5cada0,,"""mode06_o2_response_margin_pct"": (-100.0, 100.0, float),"
-K0204,apps/wired/wired/composition.py,127,850747f592,,"""maf_actual_calc_delta_pct_idle"": (-100.0, 100.0, float),"
-K0205,apps/wired/wired/composition.py,128,9cb46f882d,,"""maf_actual_calc_delta_pct_2500"": (-100.0, 100.0, float),"
-K0206,apps/wired/wired/composition.py,129,3f9386a3cb,,"""maf_gps_idle"": (0.0, 500.0, float),"
-K0207,apps/wired/wired/composition.py,130,807efdf2ff,,"""maf_gps_2500"": (0.0, 500.0, float),"
-K0208,apps/wired/wired/composition.py,131,788a20c084,,"""calc_airflow_gps_idle"": (0.0, 500.0, float),"
-K0209,apps/wired/wired/composition.py,132,8d3ddbf150,,"""calc_airflow_gps_2500"": (0.0, 500.0, float),"
-K0210,apps/wired/wired/composition.py,133,23d7b4ce7c,,"""koeo_map_baro_delta_kpa"": (0.0, 50.0, float),"
-K0211,apps/wired/wired/composition.py,134,4829fc60c7,,"""module_voltage_loaded_v"": (0.0, 18.0, float),"
-K0212,apps/wired/wired/composition.py,135,351dc244a8,,"""dlc_signal_ground_drop_v"": (0.0, 5.0, float),"
-K0213,apps/wired/wired/composition.py,136,82ae1ca357,,"""stft_load_pct"": (-100.0, 99.22, float),"
-K0214,apps/wired/wired/composition.py,137,9795663512,,"""ltft_load_pct"": (-100.0, 99.22, float),"
-K0215,apps/wired/wired/composition.py,138,cdec61a764,,"""calc_load_wot_pct"": (0.0, 100.0, float),"
-K0216,apps/wired/wired/composition.py,139,08380fb4f2,,"""fuel_rail_pressure_load_kpa"": (0.0, 250000.0, float),"
-K3797,apps/wired/wired/composition.py,140,64233b1a10,,"""fuel_rail_pressure_desired_load_kpa"": (0.0, 250000.0, float),"
-K0217,apps/wired/wired/composition.py,141,02c95efdfb,,"""wideband_lambda_wot"": (0.0, 3.0, float),"
-K0218,apps/wired/wired/composition.py,142,22dab11262,,"""co2_idle_pct"": (0.0, 22.0, float),"
-K0219,apps/wired/wired/composition.py,143,b60c1a6634,,"""tailpipe_o2_elevation_pct"": (0.0, 22.0, float),"
-K0220,apps/wired/wired/composition.py,144,3ce532c679,,"""downstream_o2_v"": (0.0, 1.5, float),"
-K0221,apps/wired/wired/composition.py,145,8c6b55807a,,"""propane_trim_shift_pct"": (-100.0, 100.0, float),"
-K0222,apps/wired/wired/composition.py,146,101ad2af5f,,"""stored_dtc_count"": (0, 100, int),"
-K0223,apps/wired/wired/composition.py,147,6e82e23fea,,"""pending_dtc_count"": (0, 100, int),"
-K0224,apps/wired/wired/composition.py,148,6162969abe,,"""permanent_dtc_count"": (0, 100, int),"
-K0225,apps/wired/wired/composition.py,149,0a8e814274,,"""mode06_min_margin_pct"": (-100.0, 100.0, float),"
-K0226,apps/wired/wired/composition.py,150,83cf31c06a,,"""warmup_cycles_since_clear"": (0, 255, int),"
-K0227,apps/wired/wired/composition.py,151,f45e04a7e3,,"""miles_since_clear"": (0, 65535, int),"
-K0228,apps/wired/wired/composition.py,490,2c309b56b5,NON_DOMAIN,"if obd_inputs.get(""number_of_banks"") == 2:"
-K0229,apps/wired/wired/composition.py,541,28e36a5c73,,if len(vin_for_metadata) != 17:
-K0230,apps/wired/wired/composition.py,560,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0231,apps/wired/wired/composition.py,647,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
-K0232,apps/wired/wired/composition.py,657,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
-K0233,apps/wired/wired/composition.py,658,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
-K0234,apps/wired/wired/composition.py,659,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
-K0235,apps/wired/wired/composition.py,792,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
-K0236,apps/wired/wired/composition.py,819,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
-K0237,apps/wired/wired/composition.py,871,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
-K0238,apps/wired/wired/composition.py,877,22125bb70d,,"""cylinder_count"": 4,"
-K0239,apps/wired/wired/composition.py,878,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
-K0240,apps/wired/wired/composition.py,879,20c464adbc,,"""engine_displacement_liters"": 2.0,"
+K0197,apps/wired/wired/composition.py,119,79870a1022,,"""mode06_catalyst_margin_pct"": (-1000.0, 100.0, float),"
+K0198,apps/wired/wired/composition.py,120,1d68951923,,"""catalyst_index_ratio"": (0.0, 2.0, float),"
+K0199,apps/wired/wired/composition.py,121,d67c0183c6,,"""stft_idle_pct"": (-100.0, 99.22, float),"
+K0200,apps/wired/wired/composition.py,122,a1b692024f,,"""ltft_idle_pct"": (-100.0, 99.22, float),"
+K0201,apps/wired/wired/composition.py,123,ddfab60dcb,,"""stft_2500_pct"": (-100.0, 99.22, float),"
+K0202,apps/wired/wired/composition.py,124,c3c9c446f2,,"""ltft_2500_pct"": (-100.0, 99.22, float),"
+K0203,apps/wired/wired/composition.py,125,5f0b5cada0,,"""mode06_o2_response_margin_pct"": (-100.0, 100.0, float),"
+K0204,apps/wired/wired/composition.py,126,850747f592,,"""maf_actual_calc_delta_pct_idle"": (-100.0, 100.0, float),"
+K0205,apps/wired/wired/composition.py,127,9cb46f882d,,"""maf_actual_calc_delta_pct_2500"": (-100.0, 100.0, float),"
+K0206,apps/wired/wired/composition.py,128,3f9386a3cb,,"""maf_gps_idle"": (0.0, 500.0, float),"
+K0207,apps/wired/wired/composition.py,129,807efdf2ff,,"""maf_gps_2500"": (0.0, 500.0, float),"
+K0208,apps/wired/wired/composition.py,130,788a20c084,,"""calc_airflow_gps_idle"": (0.0, 500.0, float),"
+K0209,apps/wired/wired/composition.py,131,8d3ddbf150,,"""calc_airflow_gps_2500"": (0.0, 500.0, float),"
+K0210,apps/wired/wired/composition.py,132,23d7b4ce7c,,"""koeo_map_baro_delta_kpa"": (0.0, 50.0, float),"
+K0211,apps/wired/wired/composition.py,133,4829fc60c7,,"""module_voltage_loaded_v"": (0.0, 18.0, float),"
+K0212,apps/wired/wired/composition.py,134,351dc244a8,,"""dlc_signal_ground_drop_v"": (0.0, 5.0, float),"
+K0213,apps/wired/wired/composition.py,135,82ae1ca357,,"""stft_load_pct"": (-100.0, 99.22, float),"
+K0214,apps/wired/wired/composition.py,136,9795663512,,"""ltft_load_pct"": (-100.0, 99.22, float),"
+K0215,apps/wired/wired/composition.py,137,cdec61a764,,"""calc_load_wot_pct"": (0.0, 100.0, float),"
+K0216,apps/wired/wired/composition.py,138,08380fb4f2,,"""fuel_rail_pressure_load_kpa"": (0.0, 250000.0, float),"
+K3797,apps/wired/wired/composition.py,139,64233b1a10,,"""fuel_rail_pressure_desired_load_kpa"": (0.0, 250000.0, float),"
+K0217,apps/wired/wired/composition.py,140,02c95efdfb,,"""wideband_lambda_wot"": (0.0, 3.0, float),"
+K0218,apps/wired/wired/composition.py,141,22dab11262,,"""co2_idle_pct"": (0.0, 22.0, float),"
+K0219,apps/wired/wired/composition.py,142,b60c1a6634,,"""tailpipe_o2_elevation_pct"": (0.0, 22.0, float),"
+K0220,apps/wired/wired/composition.py,143,3ce532c679,,"""downstream_o2_v"": (0.0, 1.5, float),"
+K0221,apps/wired/wired/composition.py,144,8c6b55807a,,"""propane_trim_shift_pct"": (-100.0, 100.0, float),"
+K0222,apps/wired/wired/composition.py,145,101ad2af5f,,"""stored_dtc_count"": (0, 100, int),"
+K0223,apps/wired/wired/composition.py,146,6e82e23fea,,"""pending_dtc_count"": (0, 100, int),"
+K0224,apps/wired/wired/composition.py,147,6162969abe,,"""permanent_dtc_count"": (0, 100, int),"
+K0225,apps/wired/wired/composition.py,148,0a8e814274,,"""mode06_min_margin_pct"": (-100.0, 100.0, float),"
+K0226,apps/wired/wired/composition.py,149,83cf31c06a,,"""warmup_cycles_since_clear"": (0, 255, int),"
+K0227,apps/wired/wired/composition.py,150,f45e04a7e3,,"""miles_since_clear"": (0, 65535, int),"
+K0228,apps/wired/wired/composition.py,487,2c309b56b5,NON_DOMAIN,"if obd_inputs.get(""number_of_banks"") == 2:"
+K0229,apps/wired/wired/composition.py,538,28e36a5c73,,if len(vin_for_metadata) != 17:
+K0230,apps/wired/wired/composition.py,557,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0231,apps/wired/wired/composition.py,644,ed97de0647,,target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
+K0232,apps/wired/wired/composition.py,654,0e3dfb0eda,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 2.0),"
+K0233,apps/wired/wired/composition.py,655,e161b58099,,"cylinder_count=int(vin_dna.get(""cylinder_count"") or 4),"
+K0234,apps/wired/wired/composition.py,656,cf78f61a82,NON_DOMAIN,"number_of_banks=int(vin_dna.get(""number_of_banks"") or 1),"
+K0235,apps/wired/wired/composition.py,784,ba8dabc3cf,,"engine_displacement_liters=float(vin_dna.get(""engine_displacement_liters"") or 0.0)"
+K0236,apps/wired/wired/composition.py,811,1f4c93eb58,NON_DOMAIN,"_DTC_EURO = {f""EURO_{n}"" for n in range(1, 8)}"
+K0237,apps/wired/wired/composition.py,862,c07d1c0a31,,safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
+K0238,apps/wired/wired/composition.py,869,22125bb70d,,"""cylinder_count"": 4,"
+K0239,apps/wired/wired/composition.py,870,281be489b3,NON_DOMAIN,"""number_of_banks"": 1,"
+K0240,apps/wired/wired/composition.py,871,20c464adbc,,"""engine_displacement_liters"": 2.0,"
 K0244,apps/wired/wired/run_case.py,12,4345c88c4e,NON_DOMAIN,APP_ROOT = Path(__file__).resolve().parents[1]
 K0245,apps/wired/wired/run_case.py,13,f262874aa2,NON_DOMAIN,WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 K0246,apps/wired/wired/run_case.py,31,e4e3d7248c,NON_DOMAIN,"sys.path.insert(0, path)"
@@ -473,31 +473,31 @@ K0487,apps/ui/app.py,633,f117d3e487,NON_DOMAIN,"ff_barometric = st.number_input(
 K0488,apps/ui/app.py,635,1f46f32b94,,"ff_egr = st.number_input(""Commanded EGR (%)"", min_value=FF_THROTTLE_MIN, max_value=FF_THROTTLE_MAX, value=None, step=0.1, key=""ff_egr"", help=FIELD_HELP[""ff_commanded_egr_pct""].get_tooltip())"
 K0489,apps/ui/app.py,640,65afc788e8,NON_DOMAIN,"ff_runtime = st.number_input(""Run time since start (s)"", min_value=FF_RUNTIME_MIN, max_value=FF_RUNTIME_MAX, value=None, step=1, key=""ff_runtime"", help=FIELD_HELP[""ff_run_time_since_start_sec""].get_tooltip())"
 K0490,apps/ui/app.py,641,028403b0cc,,"ff_fuel_level = st.number_input(""Fuel level (%)"", min_value=FF_FUEL_LEVEL_MIN, max_value=FF_FUEL_LEVEL_MAX, value=None, step=0.1, key=""ff_fuel_level"", help=FIELD_HELP[""ff_fuel_level_pct""].get_tooltip())"
-K0491,apps/ui/app.py,658,439feccccf,,"col1, col2, col3, col4 = st.columns([3, 3, 3, 1])"
-K0492,apps/ui/app.py,660,aa9fc995ff,NON_DOMAIN,"mon_id_val = st.text_input(f""Monitor ID #{i+1}"", value=mon[""monitor_id""], key=f""mon_id_{i}"", help=FIELD_HELP[""mode06_monitor_id""].get_tooltip())"
-K0493,apps/ui/app.py,668,bf0a113e45,NON_DOMAIN,if len(parts) >= 2:
-K0494,apps/ui/app.py,669,33add5f0cd,NON_DOMAIN,mid_hex = parts[1]
-K0495,apps/ui/app.py,677,499ddb582b,NON_DOMAIN,"margin = st.number_input(f""Margin (%) #{i+1}"", value=mon[""margin_pct""], key=f""mon_margin_{i}"", help=FIELD_HELP[""mode06_margin_pct""].get_tooltip())"
-K0496,apps/ui/app.py,696,ad9bc6071e,,"ac2_1, ac2_2, ac2_3 = st.columns(3)"
-K0497,apps/ui/app.py,716,24adb9ddf0,NON_DOMAIN,# C3: ECU electrical
-K0498,apps/ui/app.py,722,25a578bf2d,NON_DOMAIN,with ac3_2:
-K0499,apps/ui/app.py,728,6fa592115c,,"ac6_1, ac6_2, ac6_3 = st.columns(3)"
-K0500,apps/ui/app.py,742,5c1f3bbd8d,NON_DOMAIN,"ac5_1, ac5_2 = st.columns(2)"
-K0501,apps/ui/app.py,754,aeaa7c60fc,NON_DOMAIN,"ac4_1, ac4_2 = st.columns(2)"
-K0502,apps/ui/app.py,767,21d323b802,,"ac9_1, ac9_2, ac9_3 = st.columns(3)"
-K0503,apps/ui/app.py,769,49507668fc,NON_DOMAIN,"for rkey, rlabel in READINESS_MONITORS:"
-K0504,apps/ui/app.py,777,5d305bc41a,NON_DOMAIN,"adv_permanent_dtc_count = st.number_input(""permanent_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_permanent_dtc_count"", help=FIELD_HELP[""permanent_dtc_count""].get_tooltip())"
-K0505,apps/ui/app.py,778,75ef0f8d85,NON_DOMAIN,"adv_km_since_clear = st.number_input(""km_since_clear (PID $31)"", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key=""adv_km_since_clear"", help=FIELD_HELP[""km_since_clear""].get_tooltip())"
-K0506,apps/ui/app.py,783,ad4b2e67c7,NON_DOMAIN,"adv_stored_dtc_count = st.number_input(""stored_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_stored_dtc_count"", help=FIELD_HELP[""stored_dtc_count""].get_tooltip())"
-K0507,apps/ui/app.py,784,1e8e0cbff4,,"adv_mode06_min_margin_pct = st.number_input(""mode06_min_margin_pct (%)"", min_value=-100.0, max_value=100.0, value=None, key=""adv_mode06_min_margin_pct"", help=FIELD_HELP[""mode06_min_margin_pct""].get_tooltip())"
-K0508,apps/ui/app.py,786,cbadcca43e,NON_DOMAIN,"adv_pending_dtc_count = st.number_input(""pending_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_pending_dtc_count"", help=FIELD_HELP[""pending_dtc_count""].get_tooltip())"
-K0509,apps/ui/app.py,787,45b7b67966,NON_DOMAIN,"adv_warmup_cycles_since_clear = st.number_input(""warmup_cycles_since_clear"", min_value=ADV_WARMUP_MIN, max_value=ADV_WARMUP_MAX, value=None, step=1, key=""adv_warmup_cycles_since_clear"", help=FIELD_HELP[""warmup_cycles_since_clear""].get_tooltip())"
-K0510,apps/ui/app.py,1010,b56d0017f9,,"<div class=""dx-confidence-bar-fill dx-confidence-bar-fill-secondary"" style=""width: {verdict.confidence_score * 100}%;""></div>"
-K0511,apps/ui/app.py,1021,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
-K0512,apps/ui/app.py,1026,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
-K0513,apps/ui/app.py,1048,fc7fda4a39,,"<div class=""dx-confidence-bar-fill"" style=""width: {verdict.confidence_score * 100}%;""></div>"
-K0514,apps/ui/app.py,1060,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
-K0515,apps/ui/app.py,1065,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
+K0491,apps/ui/app.py,666,439feccccf,,"col1, col2, col3, col4 = st.columns([3, 3, 3, 1])"
+K0492,apps/ui/app.py,668,12e007f306,NON_DOMAIN,"mon_id_val = st.text_input(f""Monitor ID #{i+1}"", value=mon[""monitor_id""], key=f""mon_id_{rid}"", help=FIELD_HELP[""mode06_monitor_id""].get_tooltip())"
+K0493,apps/ui/app.py,676,bf0a113e45,NON_DOMAIN,if len(parts) >= 2:
+K0494,apps/ui/app.py,677,33add5f0cd,NON_DOMAIN,mid_hex = parts[1]
+K0495,apps/ui/app.py,685,141ce4516d,NON_DOMAIN,"margin = st.number_input(f""Margin (%) #{i+1}"", value=mon[""margin_pct""], key=f""mon_margin_{rid}"", help=FIELD_HELP[""mode06_margin_pct""].get_tooltip())"
+K0496,apps/ui/app.py,705,ad9bc6071e,,"ac2_1, ac2_2, ac2_3 = st.columns(3)"
+K0497,apps/ui/app.py,725,24adb9ddf0,NON_DOMAIN,# C3: ECU electrical
+K0498,apps/ui/app.py,731,25a578bf2d,NON_DOMAIN,with ac3_2:
+K0499,apps/ui/app.py,737,6fa592115c,,"ac6_1, ac6_2, ac6_3 = st.columns(3)"
+K0500,apps/ui/app.py,751,5c1f3bbd8d,NON_DOMAIN,"ac5_1, ac5_2 = st.columns(2)"
+K0501,apps/ui/app.py,763,aeaa7c60fc,NON_DOMAIN,"ac4_1, ac4_2 = st.columns(2)"
+K0502,apps/ui/app.py,776,21d323b802,,"ac9_1, ac9_2, ac9_3 = st.columns(3)"
+K0503,apps/ui/app.py,778,49507668fc,NON_DOMAIN,"for rkey, rlabel in READINESS_MONITORS:"
+K0504,apps/ui/app.py,786,5d305bc41a,NON_DOMAIN,"adv_permanent_dtc_count = st.number_input(""permanent_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_permanent_dtc_count"", help=FIELD_HELP[""permanent_dtc_count""].get_tooltip())"
+K0505,apps/ui/app.py,787,75ef0f8d85,NON_DOMAIN,"adv_km_since_clear = st.number_input(""km_since_clear (PID $31)"", min_value=ADV_KM_SINCE_CLEAR_MIN, max_value=ADV_KM_SINCE_CLEAR_MAX, value=None, step=1, key=""adv_km_since_clear"", help=FIELD_HELP[""km_since_clear""].get_tooltip())"
+K0506,apps/ui/app.py,792,ad4b2e67c7,NON_DOMAIN,"adv_stored_dtc_count = st.number_input(""stored_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_stored_dtc_count"", help=FIELD_HELP[""stored_dtc_count""].get_tooltip())"
+K0507,apps/ui/app.py,793,1e8e0cbff4,,"adv_mode06_min_margin_pct = st.number_input(""mode06_min_margin_pct (%)"", min_value=-100.0, max_value=100.0, value=None, key=""adv_mode06_min_margin_pct"", help=FIELD_HELP[""mode06_min_margin_pct""].get_tooltip())"
+K0508,apps/ui/app.py,795,cbadcca43e,NON_DOMAIN,"adv_pending_dtc_count = st.number_input(""pending_dtc_count"", min_value=ADV_DTC_COUNT_MIN, max_value=ADV_DTC_COUNT_MAX, value=None, step=1, key=""adv_pending_dtc_count"", help=FIELD_HELP[""pending_dtc_count""].get_tooltip())"
+K0509,apps/ui/app.py,796,45b7b67966,NON_DOMAIN,"adv_warmup_cycles_since_clear = st.number_input(""warmup_cycles_since_clear"", min_value=ADV_WARMUP_MIN, max_value=ADV_WARMUP_MAX, value=None, step=1, key=""adv_warmup_cycles_since_clear"", help=FIELD_HELP[""warmup_cycles_since_clear""].get_tooltip())"
+K0510,apps/ui/app.py,1019,b56d0017f9,,"<div class=""dx-confidence-bar-fill dx-confidence-bar-fill-secondary"" style=""width: {verdict.confidence_score * 100}%;""></div>"
+K0511,apps/ui/app.py,1030,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
+K0512,apps/ui/app.py,1035,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
+K0513,apps/ui/app.py,1057,fc7fda4a39,,"<div class=""dx-confidence-bar-fill"" style=""width: {verdict.confidence_score * 100}%;""></div>"
+K0514,apps/ui/app.py,1069,0236fe72b7,,conf_pct = int((sib.confidence_score or 0.0) * 100)
+K0515,apps/ui/app.py,1074,16b7a52764,NON_DOMAIN,"<span class=""dx-fault-name"">Candidate #{idx + 2}: {sib.fault_id} — {sib.fault_name}</span>"
 K0516,apps/ui/ui_payload.py,15,ffd3d87673,,GAS_CO_MIN = 0.0
 K0517,apps/ui/ui_payload.py,16,6e6a1591dd,,GAS_CO_MAX = 15.0
 K0518,apps/ui/ui_payload.py,17,ee44cbdf3d,,GAS_CO2_MIN = 0.0
@@ -767,8 +767,8 @@ K0786,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,6,89dad92936,NON
 K0787,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,34,b4778d5cac,NON_DOMAIN,- blue_smoke_on_cold_start_clears   # valve-stem seals: cold-start cloud that clears on driving (P_NEW_10)
 K0788,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,35,40b9ff7e2f,NON_DOMAIN,"- blue_smoke_under_acceleration     # piston rings / turbo seal: worsens under load (P_NEW_09, P_NEW_13)"
 K0789,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,36,51e90313a7,NON_DOMAIN,- oil_loss_no_visible_smoke         # PCV stuck-open / slow consumption: oil loss without obvious smoke (P_NEW_11)
-K3798,apps/wired/wired/composition.py,547,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
-K3799,apps/wired/wired/composition.py,553,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
+K3798,apps/wired/wired/composition.py,544,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
+K3799,apps/wired/wired/composition.py,550,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
 K3800,apps/ui/ui_payload.py,113,218e44d7af,,ADV_KM_SINCE_CLEAR_MAX = 65535
 K3801,apps/ui/ui_payload.py,114,617cf0088e,,KM_PER_MILE = 1.609344
 K3802,labs/obdlab/obdlab/config/obd_translation_rules.yaml,17,c0e032350c,,tolerance_pct: 10
@@ -784,8 +784,8 @@ K3811,labs/obdlab/obdlab/core/ve_engine.py,155,20a89c47bb,NON_DOMAIN,if rpm > 0 
 K3812,labs/obdlab/obdlab/core/ve_engine.py,156,fc63326f3f,,"return (0.0, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)"
 K3813,labs/obdlab/obdlab/core/ve_engine.py,194,893192facd,NON_DOMAIN,if rpm > 0 and maf == 0.0:
 K3814,labs/obdlab/obdlab/core/ve_engine.py,195,7bbcee9ee9,,"return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)"
-K3851,apps/ui/app.py,945,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
-K3852,apps/ui/app.py,947,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+K3851,apps/ui/app.py,954,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+K3852,apps/ui/app.py,956,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
 K3853,labs/obdlab/obdlab/core/pid_ingestion_validator.py,28,517a28c549,,_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
 K3854,labs/obdlab/obdlab/core/pid_ingestion_validator.py,29,a20bf65ca9,,_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
 K3858,labs/obdlab/obdlab/core/o2_normalizer.py,37,c93b0d31df,,_PID_MIN_VOLTAGE      = 0.0    # SAE J1979 PID $14 byte A = 0
