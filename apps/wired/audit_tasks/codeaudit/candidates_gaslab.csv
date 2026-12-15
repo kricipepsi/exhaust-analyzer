@@ -67,21 +67,21 @@ K0065,labs/gaslab/gaslab/resolution.py,82,78753ad7e2,NON_DOMAIN,"attr = field_pa
 K0066,labs/gaslab/gaslab/resolution.py,226,cdd248242e,NON_DOMAIN,for name_b in names[i + 1:]:
 K0067,labs/gaslab/gaslab/resolution.py,331,13e83b7964,,reading_high.o2 < 1.0  # wiki: GAS_WIKI §8.9 - lean normalises at 2500
 K0068,labs/gaslab/gaslab/resolution.py,332,8dd7ec810e,,and 0.985 <= lchem_high <= 1.015  # wiki: GAS_WIKI §8.9 - lambda normalises toward 1.0
-K0069,labs/gaslab/gaslab/resolution.py,352,0ec528b09a,,2.0 <= reading.o2 <= 4.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle)
-K0070,labs/gaslab/gaslab/resolution.py,353,f1dbb9f5ba,,and 1.08 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle)
-K0071,labs/gaslab/gaslab/resolution.py,354,b9eb6fe61d,,and 1.0 <= reading_high.o2 <= 2.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+K0069,labs/gaslab/gaslab/resolution.py,352,e7898d6105,,2.0 <= reading.o2 <= 5.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+K0070,labs/gaslab/gaslab/resolution.py,353,f95e314c2e,,and 1.05 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+K0071,labs/gaslab/gaslab/resolution.py,354,43b64eacaf,,and 0.6 <= reading_high.o2 <= 2.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500); T-AUD-978
 K0072,labs/gaslab/gaslab/resolution.py,355,86ca41c484,,and 1.03 <= lchem_high <= 1.09  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
 K0073,labs/gaslab/gaslab/resolution.py,356,4d495a90e3,,and 150 <= reading_high.hc <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
 K0074,labs/gaslab/gaslab/resolution.py,357,1e01af70e4,,and 0.10 <= reading_high.co <= 0.30  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
 K0075,labs/gaslab/gaslab/resolution.py,358,ecdbc2138c,,and 150 <= reading_high.nox <= 500  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
 K0076,labs/gaslab/gaslab/resolution.py,371,0452c924ad,,250 <= reading.hc <= 600  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle)
 K0077,labs/gaslab/gaslab/resolution.py,372,e447e677ac,,and 1.03 <= lchem_idle <= 1.08  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle)
-K0078,labs/gaslab/gaslab/resolution.py,376,8e6b9e9cf4,,and 0.80 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+K0078,labs/gaslab/gaslab/resolution.py,376,c979ac9796,,and 0.2 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500); T-AUD-978
 K0079,labs/gaslab/gaslab/resolution.py,377,2a700b3c74,,and 1.01 <= lchem_high <= 1.05  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
 K0080,labs/gaslab/gaslab/resolution.py,378,f7c5d46e04,,and 100 <= reading_high.hc <= 300  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
 K0081,labs/gaslab/gaslab/resolution.py,379,c00a0ec3c6,,and 0.15 <= reading_high.co <= 0.50  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
 K0082,labs/gaslab/gaslab/resolution.py,380,2bd4433a18,,and 300 <= reading_high.nox <= 900  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
-K0083,labs/gaslab/gaslab/resolution.py,392,aee21c3d52,,0.75 <= lchem_idle <= 0.88  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
+K0083,labs/gaslab/gaslab/resolution.py,392,26a50b2667,,0.82 <= lchem_idle <= 0.91  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle); T-AUD-978
 K0084,labs/gaslab/gaslab/resolution.py,393,f65e881c78,,and reading.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
 K0085,labs/gaslab/gaslab/resolution.py,396,601607ef53,,and reading_high.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
 K0086,labs/gaslab/gaslab/resolution.py,397,84957bb3f6,,and 0.85 <= lchem_high <= 0.95  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
