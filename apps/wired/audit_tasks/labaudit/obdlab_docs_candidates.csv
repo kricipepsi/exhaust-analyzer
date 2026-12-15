@@ -232,7 +232,7 @@ C0230,docs/HLD_OBDLab.md,248,41dbe9cb8f,,"| Pipeline latency | < 50 ms warm idle
 C0231,docs/HLD_OBDLab.md,249,46c68d949c,,| Sensor bounds drift | 0 drift between `physical_sensor_bounds.json` and `OBDLab_KG_Wiki.md §3.1` |
 C0232,docs/HLD_OBDLab.md,250,16def71bc0,,| Import isolation | 0 cross-lab Python imports |
 C0233,docs/HLD_OBDLab.md,251,29d514d62b,,| `HIGH_IDLE_LOAD` token | 0 occurrences in `obdlab/` (superseded by `REGULATORY_HIGH_IDLE`/`STRESS_IDLE`) |
-C0234,docs/HLD_OBDLab.md,252,dc434a7578,,"| Numeric literals | literals in `obdlab/` carry a `# wiki:` citation, mostly per line; the translator's `shrtft1` and `longft1` fill defaults have none (T-AUD-17; T-AUD-840 and T-AUD-836 removed the IAT, load, TPS and VPWR defaults) |"
+C0234,docs/HLD_OBDLab.md,252,9fe2bc65a4,,"| Numeric literals | literals in `obdlab/` carry a `# wiki:` citation, mostly per line; the translator has no fill defaults (T-AUD-840, T-AUD-836 and T-AUD-845 removed them) |"
 C0235,docs/HLD_OBDLab.md,257,ee2433d722,NON_DOMAIN,## 9. Known Gaps / Accepted Behaviour
 C0236,docs/HLD_OBDLab.md,261,ff85d57c78,,"| `dna_view=None` VE | Returns `VEValidity.UNKNOWN`, `ve_pct=0.0`; degraded-mode, no crash | Accepted |"
 C0237,docs/HLD_OBDLab.md,262,2eba2a0d42,,| `dna_view=None` O2 | Defaults to `NARROWBAND_0_TO_1V`; logged | Accepted |
@@ -457,7 +457,7 @@ C0456,docs/DLD_OBDLab.md,188,c9d9ee78b1,,"| 28 | `per_cylinder_misfire_counts` |
 C0457,docs/DLD_OBDLab.md,189,e1be8e4baa,,"| 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-100, 99.22]` | `T-COMV2-LTFT-CELL-1` (S4) |"
 C0458,docs/DLD_OBDLab.md,190,ea712f12fd,,| 30 | `w_theo` | `float \| None` | g/s | `T-COMV2-MAF-LIN-1` (S4) |
 C0459,docs/DLD_OBDLab.md,191,c983ceb15f,,| 31 | `sensor_error_delta` | `float \| None` | % | `T-COMV2-MAF-LIN-1` (S4) |
-C0460,docs/DLD_OBDLab.md,193,0a20a568f4,,"Translator fill defaults when the input is absent (T-AUD-17): `shrtft1` and `longft1` `0.0` (T-AUD-845). Absent `calculated_engine_load_pct`, `intake_air_temp_c`, `throttle_pos_pct` and `control_module_voltage_v` stay `None` (T-AUD-836)."
+C0460,docs/DLD_OBDLab.md,193,0bc51fccf3,,"Translator required PIDs (T-AUD-845): a frame without `engine_rpm`, `coolant_temp_c`, `shrtft1` or `longft1` raises `PIDValidationError`; there are no fill defaults. Absent `calculated_engine_load_pct`, `intake_air_temp_c`, `throttle_pos_pct` and `control_module_voltage_v` stay `None` (T-AUD-836)."
 C0461,docs/DLD_OBDLab.md,195,51fcfe0475,,> **Removed from v1.0:** `o2_channel_fault` (the fault signal is now carried by
 C0462,docs/DLD_OBDLab.md,196,c8e4377913,,"> `o2_failure_mode` + `O2NormalizationMode.O2_CHANNEL_FAULT`). Fields 14, 16–18,"
 C0463,docs/DLD_OBDLab.md,197,9f2cb7df36,,"> 22, 25–31 are post-revive additions (T-OBDV2-* / FIX-*)."
