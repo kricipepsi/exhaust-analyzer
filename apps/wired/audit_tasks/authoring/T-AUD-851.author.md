@@ -27,4 +27,4 @@ T-AUD-851: Mode $06 rejects a non-finite margin.
 skipped, plan-gated: no trigger fired.
 
 ### Correction history ###
-(none)
+- 01 (2026-12-15): hand-back B83; R1a rejects a non-finite margin with ValueError; probe after-state is the traceback. `corrections/T-AUD-851_correction_1.md`.

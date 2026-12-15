@@ -38,7 +38,8 @@ Mode $06 rejects a non-finite margin. Done is `### Verification ###` as expected
 
 ### Rulings that bind ###
 - **R1 Fix.** In `labs/dtclab/dtclab/core/mode06_evaluator.py`: Mode $06 rejects a non-finite margin. Read the triage row (T-AUD-675 D5, `audit/logic_20261213/triage/S3.md`) and its probe first; the fix is the smallest change that makes the probe print NOREPRO. No new domain number; a bound that the code needs is cited from the lab wiki or vocabulary with a `# wiki:`/`# vocab:` comment.
-- **R2 Tests.** NEW `labs/dtclab/tests/test_t_aud_675_d5.py`: `margin_pct=nan` is rejected or not `PASSED`. Mutant: revert R1; the decisive case fails.
+- **R1a Ruling (correction 01, hand-back B83).** Reject: a non-finite `margin_pct` (NaN, inf) raises `ValueError` the way `mode06_evaluator.py` already rejects bad input (its only error convention, line ~104). No new monitor state (DTC_VOCABULARY §7 defines none). The probe then ends in that `ValueError` traceback instead of printing REPRO; that is the after-state. Lost alternative: a new non-PASSED state (a domain decision with no wiki basis).
+- **R2 Tests.** NEW `labs/dtclab/tests/test_t_aud_675_d5.py`: `margin_pct=nan` is rejected or not `PASSED`. Mutant: revert R1; the decisive case fails. The NEW test asserts `pytest.raises(ValueError)` for `nan`, `inf` and `-inf`.
 - **R3 Pins.** An existing test that asserts the T-AUD-675 D5 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding. Any other failing test is a hand-back stop (b) naming it.
 
 ### First action ###
@@ -96,7 +97,7 @@ timeout -k 5 120 $PY -X utf8 -I -B audit/logic_20261213/probes/T-AUD-675/D5.py 2
 git status --porcelain
 ```
 Expected:
-- Step 1: base `REPRO D5 ...`; after: `NOREPRO D5`.
+- Step 1: base `REPRO D5 ...`; after: a traceback whose last line starts `ValueError` (R1a); no `REPRO` line.
 - Step 2: base: the count at First action (`599 passed` at authoring); after: the base count plus this row's NEW tests passed, no `failed` or `error`.
 - Step 3: `284 passed` at authoring, unchanged except by re-pins named under R3.
 - Step 4: nothing for this row's files after its commits. Lines for files of a parallel row on the same branch are allowed: name them in the RESULT and leave them alone.
