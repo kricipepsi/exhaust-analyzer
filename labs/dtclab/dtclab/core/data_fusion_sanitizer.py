@@ -24,7 +24,7 @@ from dtclab.core.mode06_evaluator import evaluate_monitor
 from dtclab.core.routing_tag_mapper import RoutingTagMapper
 from dtclab.schemas.dna_view import DtcLabDnaView
 from dtclab.schemas.payload import DTCLabPayload
-from dtclab.schemas.vocabulary import DTCRoutingTag
+from dtclab.schemas.vocabulary import DTCRoutingTag, HistoricalFaultContext
 
 __all__ = ["DataFusionSanitizer"]
 
@@ -95,11 +95,15 @@ class DataFusionSanitizer:
         freeze_frame = extract_freeze_frame(raw_freeze_frame, codes_cleared)
 
         # Step 3 — Historical fault context (T-P0-7)
-        historical_context = classify_historical_context(
-            coolant_temp_c=freeze_frame.coolant_temp_c,
-            engine_rpm=freeze_frame.engine_rpm,
-            calculated_load_pct=freeze_frame.calculated_load_pct,
-        )
+        # wiki: 00_INDEX.md §0.1 — context "at DTC storage moment"; no stored DTC → UNKNOWN (T-AUD-675 D4)
+        if confirmed_dtcs or pending_dtcs or permanent_dtcs:
+            historical_context = classify_historical_context(
+                coolant_temp_c=freeze_frame.coolant_temp_c,
+                engine_rpm=freeze_frame.engine_rpm,
+                calculated_load_pct=freeze_frame.calculated_load_pct,
+            )
+        else:
+            historical_context = HistoricalFaultContext.UNKNOWN
 
         # Step 4 — Mode $06 evaluation (T-P0-6)
         monitors: dict[str, Any] = {}
