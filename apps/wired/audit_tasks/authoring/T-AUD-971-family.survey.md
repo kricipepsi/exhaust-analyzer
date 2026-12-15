@@ -48,3 +48,11 @@ LEAN vs O2-bias-high separation of 975. Lost alternative: re-score 979 to tier 1
 3. The WORN_ENGINE grid probe fails for 971, 972 and 974: the separation design must keep one WORN_ENGINE cell (or
    move the probe with a reason) - one shared decision, not three.
 4. Order (one at a time, same ontology file): 981, then 975+979, 972, 971, 974 (largest, plan required).
+
+## Correction (same day): ruling 1 withdrawn
+
+Measured before authoring 981 (`recheck/scratch/fam971/owed_sets.py`): with the calibrated boxes the only pair added
+over the raw audit is LEAN_MIXTURE/O2_SENSOR_BIASED_HIGH (WIDEBAND), and the collision test's specificity filter
+(ratio >= 0.95) drops it. So the test already counts it as "resolved by the narrower box", and the narrower box is the
+wrong winner. T-AUD-981 is closed superseded; the pass line of 975/979 carries behaviour tests on mass-balance lean
+readings for both DNA types. Order: 975+979, 972, 971, 974.
