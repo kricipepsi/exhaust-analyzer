@@ -50,17 +50,19 @@ fix applied.
 
 ## (c) Rulings that move an expected value
 
-Source: `repo/apps/wired/audit_tasks/PROGRESS.md`, rows with status `done` and date 2026-12-11 or later (87 rows on
-2026-12-15). Each row below can move a v6 expected field. The trigger column is the exact test that
+Source: `repo/apps/wired/audit_tasks/PROGRESS.md`, rows with status `done` and date 2026-12-11 or later (87 rows at the
+first scan on 2026-12-15, plus T-AUD-836 and T-AUD-845, accepted during this row). Each row below can move a v6
+expected field. The trigger column is the exact test that
 `gen_case_table.py` applies to the v6 columns; a triggered case is marked for re-check, not relabelled.
 
 | ruling | what it moves | (d) trigger on v6 columns |
 |---|---|---|
 | T-AUD-831 | A cranking sample (will-not-start) or a cold open-loop sample ranks as UNCLASSIFIED (classify Step 0, DEFINITIVE); no invented `no_fault`. Moves top fault, family, state, confidence. | `primary_symptom` in `non_starter`, `lean_no_start`; family `non_starter`; `engine_temp` = `cold`; top fault `ns_*` |
 | T-AUD-833 | Cam-timing and timing-override hits, CATALYST_OVERWHELMED and WORN_PISTON_RINGS are SPECIFIC, not DEFINITIVE (lower confidence ceiling); EXHAUST_AIR_LEAK stays DEFINITIVE. Moves state and confidence bounds. | family `cam_timing`, or top fault matches cam/timing/vvt/rings/oil burn/dead catalyst/overwhelm |
-| T-AUD-840 | VEEngine abstains when IAT is absent (no 25.0 °C default). Moves confidence of OBD-dependent verdicts. | any of `rpm`, `maf`, `map`, `stft_b1`, `ltft_b1`, `stft_b2`, `ltft_b2` present (v6 has no IAT) |
+| T-AUD-840 | VEEngine abstains when IAT is absent (no 25.0 °C default; with T-AUD-836: unmeasured IAT, load, TPS and VPWR stay None). Moves confidence of OBD-dependent verdicts. | any of `rpm`, `maf`, `map`, `stft_b1`, `ltft_b1`, `stft_b2`, `ltft_b2` present (v6 has no IAT) |
 | T-AUD-846 | MAF two-point linearity abstains when theoretical airflow is not positive. Moves confidence. | `maf` present and `rpm` blank or <= 0 |
 | T-AUD-841 | An absent ECT is a cold (not warmed) engine for the thermal gate. Moves top fault, family, state, confidence. | `ect` blank |
+| T-AUD-845 | The OBDLab translator rejects a frame without engine_rpm, coolant_temp_c, shrtft1 or longft1 (PIDValidationError, cold frames included; no 0.0 trim fill). Moves top fault, family, state, input quality, confidence. | any OBD live column present and any of `rpm`, `ect`, `stft_b1`, `ltft_b1` blank |
 | T-AUD-852 | Gas input outside the GasReading / GasLabPayload bounds aborts with `GAS_INPUT_OUT_OF_RANGE`; a blank high-idle value is ignored. Moves state, input quality, top fault. | `hc`/`co`/`co2`/`o2`/`nox` (idle or `_2500`) outside 0-20000 / 0-15 / 0-22 / 0-22 / 0-5000, or `lambda_analyser` outside 0.5-2.0 |
 | T-AUD-931 | Out-of-range OBD input aborts with `OBD_INPUT_OUT_OF_RANGE` (narrowband volts 0-1.275 V; wideband ratio 0.7-1.3, T-AUD-692 R1b). Moves state, input quality, top fault. | `obd_lambda` outside 0.7-1.3, or `o2_downstream_voltage` outside 0-1.275 |
 | T-AUD-932 | A blank measured lambda is absent (None), not a validation error. Moves state and input quality. | `lambda_analyser` blank |
@@ -102,58 +104,58 @@ case with OBD live data, because v6 carries no IAT.
 
 | case_id | rulings (T-AUD-) | v6 columns that may change |
 | --- | --- | --- |
-| CSV-001 | 840, 789 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-005 | 840, 789 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-016 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-018 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-022 | 840, 835, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-025 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-041 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-043 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-045 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-052 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-066 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-068 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-072 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-081 | 840, 931, 789, 797 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-083 | 840, 931, 932, 789, 797, 804, 806 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-095 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-100 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| REAL-001 | 831, 840, 841, 852, 931, 835, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| REAL-002 | 831, 840, 852, 931, 788, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| REAL-003 | 831, 840, 841, 852, 931, 788, 804, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| REAL-004 | 840, 931, 835, 788, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| REAL-005 | 833, 840, 931, 835, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| MECH-001 | 833, 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| MECH-002 | 840, 835, 788, 923 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| MECH-003 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| MECH-004 | 833, 840, 835 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| MECH-005 | 831, 840, 835, 788, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| MECH-006 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| ECU-001 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| ECU-002 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| ECU-003 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| ECU-007 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| ECU-008 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| ECU-009 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| TC-011 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| TC-021 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| TC-046 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| TC-048 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-HI-001 | 840, 931 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-HI-002 | 840, 931, 788, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-HI-005 | 840, 931, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-HI-006 | 840, 931, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-HI-007 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-HI-008 | 840, 835, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-HI-010 | 840, 931, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-4G-01 | 840, 931, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-4G-02 | 840, 931, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-4G-03 | 840, 931 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-4G-04 | 840, 931, 835, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| PDF-4G-05 | 840, 931 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| RULE-CO-1 | 840, 931, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| RULE-NOx-1 | 840, 931, 789, 797, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-001 | 840, 845, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-005 | 840, 845, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-016 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-018 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-022 | 840, 845, 835, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-025 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-041 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-043 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-045 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-052 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-066 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-068 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-072 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-081 | 840, 845, 931, 789, 797 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-083 | 840, 845, 931, 932, 789, 797, 804, 806 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-095 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-100 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| REAL-001 | 831, 840, 841, 845, 852, 931, 835, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| REAL-002 | 831, 840, 845, 852, 931, 788, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| REAL-003 | 831, 840, 841, 845, 852, 931, 788, 804, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| REAL-004 | 840, 845, 931, 835, 788, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| REAL-005 | 833, 840, 845, 931, 835, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| MECH-001 | 833, 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| MECH-002 | 840, 845, 835, 788, 923 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| MECH-003 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| MECH-004 | 833, 840, 845, 835 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| MECH-005 | 831, 840, 845, 835, 788, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| MECH-006 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| ECU-001 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| ECU-002 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| ECU-003 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| ECU-007 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| ECU-008 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| ECU-009 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| TC-011 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| TC-021 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| TC-046 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| TC-048 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-HI-001 | 840, 845, 931 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-HI-002 | 840, 845, 931, 788, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-HI-005 | 840, 845, 931, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-HI-006 | 840, 845, 931, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-HI-007 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-HI-008 | 840, 845, 835, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-HI-010 | 840, 845, 931, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-4G-01 | 840, 845, 931, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-4G-02 | 840, 845, 931, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-4G-03 | 840, 845, 931 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-4G-04 | 840, 845, 931, 835, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| PDF-4G-05 | 840, 845, 931 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| RULE-CO-1 | 840, 845, 931, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| RULE-NOx-1 | 840, 845, 931, 789, 797, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-TC1 | 841, 789, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-TC11 | 841, 789, 797, 804, 811, 815 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-TC12 | 841, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
@@ -164,23 +166,23 @@ case with OBD live data, because v6 carries no IAT.
 | YAML-TC46 | 841, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-TC47 | 841, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-TC48 | 841, 789, 797, 804, 811, 815 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV1 | 840, 789 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV5 | 840, 789 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV16 | 840, 789, 797, 804, 815 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV18 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV22 | 840, 835, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV25 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV41 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV43 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV45 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV52 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV66 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV68 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV72 | 840 | `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV1 | 840, 845, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV5 | 840, 845, 789 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV16 | 840, 845, 789, 797, 804, 815 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV18 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV22 | 840, 845, 835, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV25 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV41 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV43 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV45 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV52 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV66 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV68 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV72 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-CSV81 | 841, 789, 797, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-CSV83 | 841, 932, 789, 797, 804, 806, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV95 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| YAML-CSV100 | 840, 789, 797, 815 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV95 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| YAML-CSV100 | 840, 845, 789, 797, 815 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-RULE_CO_1 | 841, 788, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-RULE_CO2_1 | 841, 789, 797, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-RULE_NOx_1 | 841, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
@@ -196,133 +198,133 @@ case with OBD live data, because v6 carries no IAT.
 | YAML-PDF_4G_03 | 841, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-PDF_4G_04 | 841, 788, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | YAML-PDF_4G_05 | 841, 788, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-101 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-102 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-103 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-104 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-105 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-106 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-107 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-108 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-109 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-110 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-111 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-112 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-113 | 840, 835, 788, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-114 | 840, 835, 788, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-115 | 833, 840, 835 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-116 | 833, 840, 835, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-117 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-118 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-119 | 840, 835, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-120 | 840, 835, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-121 | 840, 804, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-122 | 840, 804, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-123 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-124 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-125 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-126 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| CSV-127 | 831, 840, 841, 788, 789, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CSV-128 | 831, 840, 841, 788, 789, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N001 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N002 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N003 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N004 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N005 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N006 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N007 | 833, 840, 803 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N008 | 833, 840, 788, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N009 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N010 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N011 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N012 | 840, 804, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N013 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N014 | 831, 840, 835, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N015 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N016 | 840, 788, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N017 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N018 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N019 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N020 | 840 | `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N021 | 840, 788, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N022 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N023 | 833, 840, 788, 803 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N025 | 840, 804, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N026 | 840, 835, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N027 | 831, 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N028 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N029 | 840, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
-| EXP-N030 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-201 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-202 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-203 | 840, 846, 801, 804, 807 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-204 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-205 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-206 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-207 | 840, 846, 801, 804, 807, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-208 | 840, 846, 801, 804, 807, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-209 | 833, 840, 846, 835, 801, 803, 807 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-210 | 831, 833, 840, 846, 835, 788, 801, 803, 807 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-211 | 840, 846, 835, 788, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-212 | 831, 840, 846, 835, 788, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-213 | 833, 840, 846, 835, 801, 804, 807, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-214 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-215 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-216 | 831, 840, 846, 841, 788, 789, 811, 815 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-217 | 831, 840, 846, 801 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-218 | 840, 846, 801, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-219 | 840, 846, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-220 | 840, 846, 789, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-221 | 840, 846, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-222 | 840, 846, 801, 807 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-223 | 833, 840, 846, 801, 807 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-224 | 831, 840, 846, 835, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-225 | 831, 840, 846, 841, 788, 811, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-226 | 840, 846, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-227 | 840, 846, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-228 | 840, 846, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-229 | 840, 846, 801, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-230 | 840, 846, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-231 | 840, 846, 789, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-232 | 840, 846, 788, 801, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-233 | 833, 840, 846, 788, 801, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-234 | 840, 846, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-235 | 840, 846, 835, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-236 | 840, 846, 835, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-237 | 840, 846, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| EXT-240 | 840, 846, 801, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-009 | 840, 846, 789, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-010 | 840, 846, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-011 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-012 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-013 | 840, 846, 801, 804, 807, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-014 | 840, 846, 788, 801, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-015 | 840, 846, 801, 809 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-016 | 833, 840, 846, 835, 801, 807, 809 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-017 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-018 | 833, 840, 846, 788, 801, 803, 807 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-019 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-020 | 840, 846, 835, 788, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-021 | 831, 840, 846, 841, 788, 811, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-022 | 840, 846, 801, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-023 | 831, 840, 846, 801 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-024 | 840, 846, 835, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-025 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-026 | 840, 846, 835, 801, 804, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-027 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-028 | 840, 846, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-029 | 840, 846, 801, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-030 | 840, 846, 801, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-031 | 840, 846, 801 | `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-032 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-033 | 831, 840, 846, 835, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-034 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-035 | 840, 846, 835, 801 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-036 | 840, 846, 801, 804, 807, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-037 | 840, 846, 801, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-038 | 840, 846, 788, 801, 822, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-039 | 831, 840, 846, 801, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| CASE-040 | 840, 846, 801, 807 | `expected_top_fault`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-101 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-102 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-103 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-104 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-105 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-106 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-107 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-108 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-109 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-110 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-111 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-112 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-113 | 840, 845, 835, 788, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-114 | 840, 845, 835, 788, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-115 | 833, 840, 845, 835 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-116 | 833, 840, 845, 835, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-117 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-118 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-119 | 840, 845, 835, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-120 | 840, 845, 835, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-121 | 840, 845, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-122 | 840, 845, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-123 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-124 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-125 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-126 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-127 | 831, 840, 841, 845, 788, 789, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CSV-128 | 831, 840, 841, 845, 788, 789, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N001 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N002 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N003 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N004 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N005 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N006 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N007 | 833, 840, 845, 803 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N008 | 833, 840, 845, 788, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N009 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N010 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N011 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N012 | 840, 845, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N013 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N014 | 831, 840, 845, 835, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N015 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N016 | 840, 845, 788, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N017 | 840, 845, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N018 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N019 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N020 | 840, 845 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N021 | 840, 845, 788, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N022 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N023 | 833, 840, 845, 788, 803 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N025 | 840, 845, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N026 | 840, 845, 835, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N027 | 831, 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N028 | 840, 845, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N029 | 840, 845, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXP-N030 | 840, 845, 788 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-201 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-202 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-203 | 840, 846, 845, 801, 804, 807 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-204 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-205 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-206 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-207 | 840, 846, 845, 801, 804, 807, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-208 | 840, 846, 845, 801, 804, 807, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-209 | 833, 840, 846, 845, 835, 801, 803, 807 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-210 | 831, 833, 840, 846, 845, 835, 788, 801, 803, 807 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-211 | 840, 846, 845, 835, 788, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-212 | 831, 840, 846, 845, 835, 788, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-213 | 833, 840, 846, 845, 835, 801, 804, 807, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-214 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-215 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-216 | 831, 840, 846, 841, 845, 788, 789, 811, 815 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-217 | 831, 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-218 | 840, 846, 845, 801, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-219 | 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-220 | 840, 846, 845, 789, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-221 | 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-222 | 840, 846, 845, 801, 807 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-223 | 833, 840, 846, 845, 801, 807 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-224 | 831, 840, 846, 845, 835, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-225 | 831, 840, 846, 841, 845, 788, 811, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-226 | 840, 846, 845, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-227 | 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-228 | 840, 846, 845, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-229 | 840, 846, 845, 801, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-230 | 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-231 | 840, 846, 845, 789, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-232 | 840, 846, 845, 788, 801, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-233 | 833, 840, 846, 845, 788, 801, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-234 | 840, 846, 845, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-235 | 840, 846, 845, 835, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-236 | 840, 846, 845, 835, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-237 | 840, 846, 845, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| EXT-240 | 840, 846, 845, 801, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-009 | 840, 846, 845, 789, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-010 | 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-011 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-012 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-013 | 840, 846, 845, 801, 804, 807, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-014 | 840, 846, 845, 788, 801, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-015 | 840, 846, 845, 801, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-016 | 833, 840, 846, 845, 835, 801, 807, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-017 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-018 | 833, 840, 846, 845, 788, 801, 803, 807 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-019 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-020 | 840, 846, 845, 835, 788, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-021 | 831, 840, 846, 841, 845, 788, 811, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-022 | 840, 846, 845, 801, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-023 | 831, 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-024 | 840, 846, 845, 835, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-025 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-026 | 840, 846, 845, 835, 801, 804, 809 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-027 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-028 | 840, 846, 845, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-029 | 840, 846, 845, 801, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-030 | 840, 846, 845, 801, 804, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-031 | 840, 846, 845, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-032 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-033 | 831, 840, 846, 845, 835, 788, 801, 822 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-034 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-035 | 840, 846, 845, 835, 801 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-036 | 840, 846, 845, 801, 804, 807, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-037 | 840, 846, 845, 801, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-038 | 840, 846, 845, 788, 801, 822, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-039 | 831, 840, 846, 845, 801, 804 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| CASE-040 | 840, 846, 845, 801, 807 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | CASE-041 | 841, 789, 797, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | CASE-043 | 841, 789, 797, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | CASE-045 | 841, 932, 797, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
@@ -331,19 +333,19 @@ case with OBD live data, because v6 carries no IAT.
 | CASE-048 | 831, 841, 932, 797, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_001 | 840, 788 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_002 | 831, 840, 788, 801, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| case_003 | 840, 788, 804, 811, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| case_003 | 840, 845, 788, 804, 811, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_004 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
 | case_005 | 840, 788, 801, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| case_006 | 831, 840, 841, 852, 788, 804, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
-| case_007 | 831, 840, 841, 788, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| case_006 | 831, 840, 841, 845, 852, 788, 804, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| case_007 | 831, 840, 841, 845, 788, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_008 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
 | case_009 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
 | case_010 | 840, 788, 801, 809 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_012 | 840, 789, 801, 804, 822 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_013 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| case_014 | 840, 789, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| case_014 | 840, 845, 789, 804, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_015 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| case_016 | 840, 804, 811, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| case_016 | 840, 845, 804, 811, 921 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_017 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
 | case_018 | 840, 822, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
 | case_019 | 840, 835, 921 | `expected_top_fault`, `expected_confidence_min`, `expected_confidence_max` |
@@ -365,7 +367,7 @@ case with OBD live data, because v6 carries no IAT.
 | case_037 | 831, 840, 788, 801, 804, 811 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_038 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
 | case_039 | 840, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |
-| case_040 | 831, 840, 841, 852, 788, 804, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
+| case_040 | 831, 840, 841, 845, 852, 788, 804, 811 | `expected_input_quality`, `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_041 | 840 | `expected_confidence_min`, `expected_confidence_max` |
 | case_042 | 833, 840, 788, 803, 804 | `expected_top_fault`, `expected_top_fault_family`, `expected_state`, `expected_confidence_min`, `expected_confidence_max` |
 | case_043 | 840, 804, 921 | `expected_top_fault`, `expected_top_fault_family`, `expected_confidence_min`, `expected_confidence_max` |

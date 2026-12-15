@@ -44,6 +44,8 @@ COLLISION_RICH_MIN_CO = 1.0
 
 GAS_2500 = ("hc_2500", "co_2500", "co2_2500", "o2_2500", "nox_2500", "lambda_2500")
 OBD_LIVE = ("rpm", "maf", "map", "stft_b1", "ltft_b1", "stft_b2", "ltft_b2")
+# T-AUD-845: the OBDLab translator rejects a frame without engine_rpm, coolant_temp_c, shrtft1 or longft1.
+OBD_REQUIRED = ("rpm", "ect", "stft_b1", "ltft_b1")
 
 
 def num(row: Row, col: str) -> float | None:
@@ -130,6 +132,8 @@ RULES: list[tuple[str, Callable[[Row], bool], tuple[str, ...]]] = [
     ("840", lambda r: any(not blank(r, c) for c in OBD_LIVE), (CMIN, CMAX)),
     ("846", lambda r: not blank(r, "maf") and (num(r, "rpm") or 0.0) <= 0.0, (CMIN, CMAX)),
     ("841", lambda r: blank(r, "ect"), (TOP, FAMILY, STATE, CMIN, CMAX)),
+    ("845", lambda r: any(not blank(r, c) for c in OBD_LIVE)
+     and any(blank(r, c) for c in OBD_REQUIRED), (TOP, FAMILY, STATE, QUALITY, CMIN, CMAX)),
     ("852", gas_out_of_range, (TOP, FAMILY, STATE, QUALITY, CMIN, CMAX)),
     ("931", obd_out_of_range, (TOP, FAMILY, STATE, QUALITY, CMIN, CMAX)),
     ("932", lambda r: blank(r, "lambda_analyser"), (STATE, QUALITY)),
