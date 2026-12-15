@@ -115,10 +115,13 @@ class DataFusionSanitizer:
             )
 
         # Step 5 — Routing tag mapping (T-P0-4)
-        routing_tags = self._tag_mapper.map(confirmed_dtcs)
+        # wiki: 01_dtc_state_lifecycle.md "Routing implication" — a permanent code routes as a confirmed one
+        # (DTC_CONFIDENCE_WEIGHTS permanent = confirmed = 1.0); a code in both lists routes once (T-AUD-848).
+        routed_dtcs = list(dict.fromkeys([*confirmed_dtcs, *permanent_dtcs]))
+        routing_tags = self._tag_mapper.map(routed_dtcs)
 
         # Step 5b — Coolant/fluid cross-field context (CoolantLeakSig.md §4)
-        for dtc in confirmed_dtcs:
+        for dtc in routed_dtcs:
             coolant_tag = evaluate_coolant_dtc_context(
                 dtc, freeze_frame.fuel_system_status
             )
