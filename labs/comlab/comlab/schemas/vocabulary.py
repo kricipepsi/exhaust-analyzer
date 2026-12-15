@@ -411,7 +411,7 @@ class NodeMAPStatus(StrEnum):
 # ---------------------------------------------------------------------------
 
 # OBDLab emits ``rpm_state_bucket`` typed as ``RpmStateBucket``.
-# COMLab's ``EngineStateBucket`` has identical values (same 4 members) —
+# COMLab's ``EngineStateBucket`` has identical values (same 5 members) —
 # alias rather than duplicate per T-FX-1 reconciliation rule.
 RpmStateBucket = EngineStateBucket
 
