@@ -82,7 +82,7 @@ otherwise): `enable_delta`, `enable_delta_v2`, `enable_vpwr_gate`,
   `total_trim_correction_delta`(+`_b2`), `ve_pct`/`ve_validity`,
   `rpm_state_bucket`, `o2_failure_mode`, `maf_status`/`map_status`,
   `normalized_obd_lambda`, `per_bank_trim_delta`, `lambda_perception_delta`,
-  `fuel_system_status`, `freeze_frame_pids`). New optional fields default to
+  `fuel_system_status`; `freeze_frame_pids` removed in T-AUD-908). New optional fields default to
   `None`. OBD is optional — absent -> `obd_live_data=None`.
 - **DTCLab -> `DTCLabPayload`:** cross-package boundary via
   `dtc_payload.model_dump(mode="json")` -> `DTCLabPayload(**dtc_dict)` (Pydantic

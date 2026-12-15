@@ -463,7 +463,7 @@ class DTCRoutingTag(StrEnum):
     BOOST_HISTORY = "BOOST_HISTORY"  # ISO 15031-6 §5.6 / SAE J2012 — P0234, P0299 — turbocharger overboost/underboost (Euro 5+)
     KNOCK_HISTORY = "KNOCK_HISTORY"  # ISO 15031-6 §5.6 / SAE J2012 — P0325, P0327, P0328 — knock sensor circuit faults
 
-    # Added from T-DOC-15 DTC_VOCABULARY canonical (DTCLab 19-value set)
+    # Added from T-DOC-15 DTC_VOCABULARY canonical (DTCLab 17-value set, T-AUD-903)
     COOLANT_SYSTEM_MALFUNCTION = "COOLANT_SYSTEM_MALFUNCTION"  # ISO 15031-6 §5.6 / SAE J2012 — P0128/P0117 in OL_FAULT (cross-field) — wiki: DTC_VOCABULARY §4
     CYLINDER_FLUID_MISFIRE = "CYLINDER_FLUID_MISFIRE"  # ISO 15031-6 §5.6 / SAE J2012 — P030x in CL with coolant evidence (cross-field) — wiki: DTC_VOCABULARY §4
 

@@ -209,11 +209,11 @@ cases), `SAMPLE_INVALID` (17 curated cases).
 `non_starter`, `ignition_fault`, `invalid_input`, `vacuum_leak` (new),
 `overheating` (new), `charging_system` (new).
 
-### 6.3 DTCRoutingTag (20 values)
+### 6.3 DTCRoutingTag (17 values)
 
 Mirror of DTCLab `DTCRoutingTag` enum (`DTCLab/code/dtclab/schemas/vocabulary.py`).
-Includes `CYLINDER_FLUID_MISFIRE` (needed for FIX-ENUM-1 misfire routing gap)
-and `UNKNOWN_FORMAT` (sentinel for malformed DTC strings per FIX-DTC-1).
+Equal to DTCLab's 17 values, `CYLINDER_FLUID_MISFIRE` included; `GPF_HISTORY` and
+`UNKNOWN_FORMAT` were dropped (no rule names them; T-AUD-903).
 
 ### 6.4 EvidenceTier (3 values)
 
