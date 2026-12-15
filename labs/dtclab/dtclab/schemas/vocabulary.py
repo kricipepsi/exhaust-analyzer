@@ -40,7 +40,10 @@ class DTCRoutingTag(StrEnum):
 
 
 class DTCSeverityClass(StrEnum):
-    """DTC severity tier per SAE J2012 §6.
+    """DTC severity tier per SAE J2012 §6 — reserved contract surface.
+
+    Not consumed by production code.  The enum is kept for future
+    typed-API consumers.
 
     Source: DTC_VOCABULARY.md §5.
     """
