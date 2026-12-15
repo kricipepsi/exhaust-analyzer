@@ -230,7 +230,7 @@ def _diagnose(
         return LabPipelineAggregator(enable_fatal_gates=enable_fatal_gates).abort_incomplete(
             metadata, error_code, message, echo=echo
         )
-    out_of_range = _gas_out_of_range_input(triage, gas_inputs) or _out_of_range_input(obd_inputs)
+    out_of_range = _gas_out_of_range_input(triage, gas_inputs) or _out_of_range_input(obd_inputs, vin_dna)
     if out_of_range is not None:
         error_code, message = out_of_range
         return LabPipelineAggregator(enable_fatal_gates=enable_fatal_gates).abort_incomplete(
@@ -424,8 +424,11 @@ def _gas_out_of_range_input(triage: dict[str, Any], gas_inputs: dict[str, Any]) 
     )
 
 
-def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
-    """Return ``("OBD_INPUT_OUT_OF_RANGE", message)`` naming every bad OBD channel, or ``None``."""
+def _out_of_range_input(obd_inputs: Any, vin_dna: dict[str, Any] | None = None) -> tuple[str, str] | None:
+    """Return ``("OBD_INPUT_OUT_OF_RANGE", message)`` naming every bad OBD channel, or ``None``.
+
+    *vin_dna* picks the upstream O2 sensor type; ``None`` (type unknown) checks the narrowband volts too.
+    """
     if obd_inputs is None:
         return None
     obd = _as_dict(obd_inputs)
@@ -448,16 +451,18 @@ def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
     except ValueError as exc:
         problems.append(str(exc))
     # T-AUD-931: the same for narrowband volts, outside the J1979 PID range OBDLab raises (T-AUD-812).
-    try:
-        _parse_bounded_number(
-            "pid_oxygen_sensor_volts",
-            obd.get("pid_oxygen_sensor_volts"),
-            _OBD_O2_PID_MIN_VOLTAGE,
-            _OBD_O2_PID_MAX_VOLTAGE,
-            float,
-        )
-    except ValueError as exc:
-        problems.append(str(exc))
+    # T-AUD-933: only when OBDLab reads them; a WIDEBAND_LINEAR car ignores a leftover volts value.
+    if vin_dna is None or "pid_oxygen_sensor_volts" in _obd_required_keys(obd, vin_dna):
+        try:
+            _parse_bounded_number(
+                "pid_oxygen_sensor_volts",
+                obd.get("pid_oxygen_sensor_volts"),
+                _OBD_O2_PID_MIN_VOLTAGE,
+                _OBD_O2_PID_MAX_VOLTAGE,
+                float,
+            )
+        except ValueError as exc:
+            problems.append(str(exc))
     # T-AUD-676 D2: the C3/C9 flags go to COMLab as bool-or-None; anything else aborts here (CHARTER B3).
     for key in (
         "bidirectional_fuel_response_ok_bool",
@@ -580,7 +585,13 @@ def _run_gaslab(gas_inputs: dict[str, Any], vin_dna: dict[str, Any], cranking: b
         engine_state=GASEngineStateBucket.CRANKING
         if cranking
         else GASEngineStateBucket(gas_inputs.get("engine_state", "STABILIZED_IDLE")),
-        lambda_measured=gas_inputs.get("lambda_measured"),
+        # T-AUD-932: blank -> None; the bound was checked by _gas_out_of_range_input
+        lambda_measured=_parse_bounded_number(
+            "lambda_measured",
+            gas_inputs.get("lambda_measured"),
+            *_field_bounds(GASGasLabPayload, "lambda_measured"),
+            float,
+        ),
         block_test_passed=bool(gas_inputs.get("block_test_passed", False)),
         reading_high=high_reading,
         fuel_trim=gas_inputs.get("fuel_trim"),

@@ -14,6 +14,9 @@ for box in at.checkbox:
 at.run()
 for key, value in (("obd_rpm", 800), ("obd_ect", 90.0), ("obd_load", 25.0), ("obd_stft1", 2.0),
                    ("obd_ltft1", 3.0), ("obd_o2_up", 0.45), ("adv_downstream_o2_v", 0.7)):
+    # T-AUD-857 gates the C4 widget too: with no downstream sensor it is not rendered, so it cannot bypass the gate.
+    if key == "adv_downstream_o2_v" and not any(n.key == key for n in at.number_input):
+        continue
     at.number_input(key=key).set_value(value)
 [b for b in at.button if b.label.startswith("\U0001f52c")][0].click()
 at.run()

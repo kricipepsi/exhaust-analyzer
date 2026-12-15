@@ -41,7 +41,7 @@ def compute_bucket(
 
 
     Priority-ordered evaluation per §8.2:
-      1. COLD_OPEN_LOOP_INVALID — ECT < 75 °C (priority 1)
+      1. COLD_OPEN_LOOP_INVALID — ECT absent (T-AUD-841) or ECT < 75 °C (priority 1)
       2. STABILIZED_IDLE — RPM ≈ idle_rpm_low ±10% (default 650–900), load < 30%
       3. REGULATORY_HIGH_IDLE — RPM ≈ idle_rpm_high ±10% (default 2500–3000) and ≥ 2000, load 15–40%  (§8.1)
       4. STRESS_IDLE — RPM ≈ stress_idle_rpm_target ±10%, load 10–60%
@@ -58,6 +58,9 @@ def compute_bucket(
         RpmStateBucket matching the first satisfied rule.
     """
     _load_rules()
+    # T-AUD-841: no ECT, no proof of a warm engine — the cold bucket, as the thermal gate and AnalyticsPreconditions
+    if sanitized_pids.get("coolant_temp_c") is None:
+        return RpmStateBucket.COLD_OPEN_LOOP_INVALID
     # Priority rules are evaluated first (sort by priority desc, then order)
     priority_rules = [r for r in _BUCKETING if "priority" in r]  # type: ignore
     other_rules = [r for r in _BUCKETING if "priority" not in r]  # type: ignore
@@ -129,7 +132,7 @@ def _condition_matches(
         value = raw_value
 
     actual = pids.get(node)
-    if actual is None and node != "coolant_temp_c":
+    if actual is None:
         return False
 
     if operator == "LESS_THAN":

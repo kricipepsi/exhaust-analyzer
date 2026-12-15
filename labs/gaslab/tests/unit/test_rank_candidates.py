@@ -96,7 +96,7 @@ def test_match_type_catch_all_for_poa_vvt(ontology: dict) -> None:
 
 
 def test_match_type_fallback_when_no_candidate(ontology: dict) -> None:
-    """No bound match yields NORMAL_OPERATION as a FALLBACK candidate."""
+    """No bound match yields UNCLASSIFIED as a FALLBACK candidate (restated by T-AUD-831; was NORMAL_OPERATION)."""
     no_match_ontology = deepcopy(ontology)
     no_match_ontology["faults"] = {}
 
@@ -108,7 +108,7 @@ def test_match_type_fallback_when_no_candidate(ontology: dict) -> None:
     )
 
     assert [(candidate.signature, candidate.match_type) for candidate in candidates] == [
-        (ChemicalSignature.NORMAL_OPERATION, MatchType.FALLBACK),
+        (ChemicalSignature.UNCLASSIFIED, MatchType.FALLBACK),
     ]
 
 

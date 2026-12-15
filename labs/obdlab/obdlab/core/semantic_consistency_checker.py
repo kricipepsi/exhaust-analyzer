@@ -147,8 +147,8 @@ class SemanticConsistencyChecker:
         """
         ect: float | None = sanitized_pids.get("coolant_temp_c")
 
-        if ect is None:
-            return (None, True)
+        if ect is None:  # T-AUD-841: no ECT, no proof of a warm engine (as AnalyticsPreconditions: ENGINE_COLD)
+            return (RpmStateBucket.COLD_OPEN_LOOP_INVALID, False)
 
         if ect < _CUTOFF_ECT_COLD:
             return (RpmStateBucket.COLD_OPEN_LOOP_INVALID, False)

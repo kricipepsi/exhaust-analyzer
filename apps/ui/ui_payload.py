@@ -1203,8 +1203,12 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
                     obd["pid_wideband_equivalence_ratio"] = round(float(val_o2) / WIDEBAND_AFR_STOICH, 4)
                     
         # Downstream O2 present
+        # T-AUD-857: the C4 advanced downstream_o2_v is the same quantity; it is sent only with a
+        # downstream sensor and never overwrites the basic value (FieldMap sections 1.6 and 12).
         if widgets.get("active_downstream_o2_present"):
             val_ds = widgets.get("obd_downstream_o2_v")
+            if val_ds is None or str(val_ds).strip() == "":
+                val_ds = widgets.get("downstream_o2_v")
             if val_ds is not None and str(val_ds).strip() != "":
                 obd["downstream_o2_v"] = float(val_ds)
                 
@@ -1240,7 +1244,6 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             "co2_idle_pct",
             "tailpipe_o2_elevation_pct",
             "propane_trim_shift_pct",
-            "downstream_o2_v",
             "mode06_min_margin_pct",
         ):
             val = widgets.get(field)

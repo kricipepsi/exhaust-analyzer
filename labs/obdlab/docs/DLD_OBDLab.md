@@ -162,7 +162,7 @@ Pydantic `BaseModel`. The JSON contract surface emitted by
 | 2 | `rpm_state_bucket` | `RpmStateBucket` | | Fault routing context |
 | 3 | `engine_rpm` | `int` | `[0, 8000]` | Context |
 | 4 | `coolant_temp_c` | `float` | `[-40, 140]` | Context |
-| 5 | `calculated_engine_load_pct` | `float` | `[0, 100]` | Context |
+| 5 | `calculated_engine_load_pct` | `float \| None` | `[0, 100]` | Context |
 | 6 | `mass_airflow_gps` | `float \| None` | `[0, 655.35]` | VE / MAF-linearity |
 | 7 | `manifold_vacuum_kpa` | `float \| None` | `[0, 255]` | VE / MAF-linearity |
 | 8 | `shrtft1` | `float` | `[-100, 99.22]` | Trim analytics |
@@ -182,15 +182,15 @@ Pydantic `BaseModel`. The JSON contract surface emitted by
 | 22 | `o2_failure_mode` | `O2FailureMode` | | `T-COMV2-O2OFFSET-1` (S4) |
 | 23 | `fuel_system_status` | `FuelSystemStatus` | | live precond/semantic; `T-COMV2-FUELSYS-GATE-1` |
 | 24 | `freeze_frame_pids` | `dict` | default `{}` | ferried from DTCLab |
-| 25 | `intake_air_temp_c` | `float` | `[-40, 140]` | live in `ve_engine`; `T-COMV2-ECU-HW-1` |
-| 26 | `throttle_pos_pct` | `float` | `[0, 100]` | `T-COMV2-ECU-HW-1` (S4) |
-| 27 | `control_module_voltage_v` | `float` | `[0, 18]`, default `14.0` | `T-COMV2-VPWR-GATE-1` (S4) |
+| 25 | `intake_air_temp_c` | `float \| None` | `[-40, 140]` | live in `ve_engine`; `T-COMV2-ECU-HW-1` |
+| 26 | `throttle_pos_pct` | `float \| None` | `[0, 100]` | `T-COMV2-ECU-HW-1` (S4) |
+| 27 | `control_module_voltage_v` | `float \| None` | `[0, 18]` | `T-COMV2-VPWR-GATE-1` (S4) |
 | 28 | `per_cylinder_misfire_counts` | `dict[int, int] \| None` | cyl ≥ 1, count ≥ 0 | `T-COMV2-MISFIRE-LOC-1` (S4) |
 | 29 | `ltft_cell_vector` | `dict[int, float] \| None` | cell ≥ 0, `[-100, 99.22]` | `T-COMV2-LTFT-CELL-1` (S4) |
 | 30 | `w_theo` | `float \| None` | g/s | `T-COMV2-MAF-LIN-1` (S4) |
 | 31 | `sensor_error_delta` | `float \| None` | % | `T-COMV2-MAF-LIN-1` (S4) |
 
-Translator fill defaults when the input is absent (T-AUD-17): `intake_air_temp_c` `25.0`, `throttle_pos_pct`, `calculated_engine_load_pct`, `shrtft1` and `longft1` `0.0`, `control_module_voltage_v` `14.0`.
+Translator required PIDs (T-AUD-845): a frame without `engine_rpm`, `coolant_temp_c`, `shrtft1` or `longft1` raises `PIDValidationError`; there are no fill defaults. Absent `calculated_engine_load_pct`, `intake_air_temp_c`, `throttle_pos_pct` and `control_module_voltage_v` stay `None` (T-AUD-836).
 
 > **Removed from v1.0:** `o2_channel_fault` (the fault signal is now carried by
 > `o2_failure_mode` + `O2NormalizationMode.O2_CHANNEL_FAULT`). Fields 14, 16–18,

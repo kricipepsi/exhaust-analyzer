@@ -11,12 +11,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
+from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.family_map import SIGNATURE_TO_FAMILY
 from gaslab.rule_engine import (
     _GAS_KEYS,
     _candidate_rank,
+    _cranking_signature,
     _definitive_match,
     _matching_fault_candidates,
     _resolve_candidates,
@@ -28,6 +29,19 @@ _SCORE_ZERO = float(0)  # wiki: GAS_WIKI §10.5 — no-match fallback has no pos
 _SCORE_ONE = float(1)  # wiki: GAS_WIKI §10.5 — specificity inverse numerator
 _TOP3_LIMIT = 3  # wiki: GAS_WIKI §10.5 — top-3 emission contract
 _DNA_HIGH = "HIGH"  # wiki: GAS_WIKI §10.1
+# T-AUD-833: definitive-route hits whose atlas match_class is SPECIFIC, not DEFINITIVE. wiki: GASWIKI-10 §10.5
+# (the cam-timing override RULE_WVT resolves to SPECIFIC), GASWIKI-06B v2.1 (gas cannot prove cam phase) and the
+# atlas entries' match_class (06B CAM_TIMING_*, 05 TIMING_OVER_ADVANCED and CATALYST_OVERWHELMED, 06A
+# WORN_PISTON_RINGS "SPECIFIC via RPM differential"): the atlas class wins over the RPM-differential route.
+# EXHAUST_AIR_LEAK stays DEFINITIVE: §10.5 names the collision override DEFINITIVE (T-AUD-833 review ruling).
+_SPECIFIC_DEFINITIVE_HITS = frozenset({
+    ChemicalSignature.CAM_TIMING_ADVANCED,
+    ChemicalSignature.CAM_TIMING_RETARDED_MAF,
+    ChemicalSignature.CAM_TIMING_RETARDED_MAP,
+    ChemicalSignature.TIMING_OVER_ADVANCED,
+    ChemicalSignature.CATALYST_OVERWHELMED,
+    ChemicalSignature.WORN_PISTON_RINGS,
+})
 _DNA_PARTIAL = "PARTIAL"  # wiki: GAS_WIKI §10.1
 _DNA_NONE = "NONE"  # wiki: GAS_WIKI §10.1
 
@@ -182,10 +196,10 @@ def _candidate_score(
 def _fallback_score() -> CandidateScore:
     """Return the absence-of-match fallback candidate.
 
-    Source: ``GAS_WIKI §10.5``.
+    Source: ``GAS_WIKI §10.5``; UNCLASSIFIED as ``classify()`` rule 8 (T-AUD-374, T-AUD-831), not NORMAL_OPERATION.
     """
     return CandidateScore(
-        signature=ChemicalSignature.NORMAL_OPERATION,
+        signature=ChemicalSignature.UNCLASSIFIED,
         match_type=MatchType.FALLBACK,
         specificity=float("inf"),
         corroborating_channels=0,
@@ -220,20 +234,27 @@ def rank_candidates(
     """
     faults = ontology.get("faults", {})
 
-    definitive = _definitive_match(reading, dna, engine_state, ontology, block_test_passed, reading_high)
+    # T-AUD-831: Step 0 as classify() does — wiki: GAS_WIKI §4.14 (cranking), vocab: GAS_VOCABULARY §7 (cold)
+    if engine_state == EngineStateBucket.CRANKING:
+        definitive = _cranking_signature(reading)
+    elif engine_state == EngineStateBucket.COLD_OPEN_LOOP_INVALID:
+        definitive = (ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID)
+    else:
+        definitive = _definitive_match(reading, dna, engine_state, ontology, block_test_passed, reading_high)
     if definitive is not None:
         signature, _validity = definitive
+        match_type = MatchType.SPECIFIC if signature in _SPECIFIC_DEFINITIVE_HITS else MatchType.DEFINITIVE
         if signature.value not in faults:
             return [
                 CandidateScore(
                     signature=signature,
-                    match_type=MatchType.DEFINITIVE,
+                    match_type=match_type,
                     specificity=float("inf"),
                     corroborating_channels=0,
                     raw_score=_SCORE_ZERO,
                 )
             ]
-        return [_candidate_score(signature.value, MatchType.DEFINITIVE, reading, faults)]
+        return [_candidate_score(signature.value, match_type, reading, faults)]
 
     candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
     candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high)
@@ -270,7 +291,9 @@ def classify_top3(
         block_test_passed,
         reading_high,
     ):
-        family = SIGNATURE_TO_FAMILY[candidate.signature]
+        family = SIGNATURE_TO_FAMILY.get(candidate.signature)
+        if family is None:
+            continue  # UNCLASSIFIED has no family: no box decides the reading (T-AUD-831)
         row = (
             _clamped_confidence(candidate, dna_tier),
             candidate.specificity_inverse,

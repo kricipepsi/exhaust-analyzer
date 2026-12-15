@@ -57,7 +57,7 @@ def _base_raw_pids(**overrides: object) -> dict[str, object]:
 
 
 def test_r1_iat_zero_uses_zero_c_not_25c() -> None:
-    """R1 (F-C3-5): IAT 0.0 °C must not fall back to 25.0 °C; None still uses 25.0 °C."""
+    """R1 (F-C3-5): IAT 0.0 °C must not fall back to 25.0 °C; None abstains (restated by T-AUD-840)."""
     translator = SensorSignalTranslator()
     dna = _dual_dna()
 
@@ -69,7 +69,7 @@ def test_r1_iat_zero_uses_zero_c_not_25c() -> None:
     assert p0.ve_pct != pytest.approx(p25.ve_pct, abs=0.5)
     assert p0.ve_validity == p001.ve_validity
 
-    # Missing IAT (None) still uses the 25.0 °C default
+    # Missing IAT (None) abstains: no invented 25.0 °C default (T-AUD-840)
     engine = VEEngine()
     pids_none = {
         "mass_airflow_gps": 4.17,
@@ -78,10 +78,9 @@ def test_r1_iat_zero_uses_zero_c_not_25c() -> None:
         "intake_air_temp_c": None,
         "rpm_state_bucket": RpmStateBucket.STABILIZED_IDLE.value,
     }
-    pids_25 = {**pids_none, "intake_air_temp_c": 25.0}
-    ve_none, _, _, _ = engine.compute_ve(pids_none, RpmStateBucket.STABILIZED_IDLE, dna)
-    ve_25, _, _, _ = engine.compute_ve(pids_25, RpmStateBucket.STABILIZED_IDLE, dna)
-    assert ve_none == pytest.approx(ve_25)
+    ve_none, _, _, validity_none = engine.compute_ve(pids_none, RpmStateBucket.STABILIZED_IDLE, dna)
+    assert ve_none is None
+    assert validity_none == VEValidity.UNKNOWN
 
 
 def test_r2_zero_map_or_maf_at_running_rpm_is_unknown() -> None:
