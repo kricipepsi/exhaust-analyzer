@@ -25,7 +25,7 @@ source: "labs/obdlab/docs/LLD_OBDLab.md"
 **Supersedes:** LLD_OBDLab v1.0 (2026-05-22).
 
 Convention: numeric literals in `obdlab/` carry a `# wiki: <source>`
-comment (code-review gate); the `iat or 25.0` fallback in `ve_engine.py` has none (T-AUD-17). The literals below are transcribed from the live
+comment (code-review gate). The literals below are transcribed from the live
 modules; the `# wiki:` source is shown alongside each.
 
 ---
@@ -130,7 +130,7 @@ bound is `[0.0, 200.0]` (§6.4 — 200 ceiling for thermal-shock steam overshoot
 **Degraded mode:** when `displacement`, `maf`, `map`, or `rpm` is missing (or
 `rpm == 0`), `compute_ve` returns `(None, …, VEValidity.UNKNOWN)`; the
 orchestrator substitutes the `0.0` sentinel into `ve_pct`. No crash. A missing
-`intake_air_temp_c` is not degraded mode: the formula uses `25.0` °C (`iat or 25.0`, T-AUD-17).
+`intake_air_temp_c` also gives `(None, …, VEValidity.UNKNOWN)`: no IAT default (T-AUD-840).
 
 ### MAP_ONLY emulation / MAF_ONLY back-calculation
 
