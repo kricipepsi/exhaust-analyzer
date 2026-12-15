@@ -59,7 +59,7 @@ previous decisive failure is gone. Step 4 after commit 2 is pasted under `## Bra
 ## Criteria
 | # | criterion | verdict | evidence |
 |---|---|---|---|
-| 1 | Every Verification step prints the after-state it names | MET | steps 1-3 above; step 4 empty after commit 2 (below) |
+| 1 | Every Verification step prints the after-state it names | MET | steps 1-3 above; step 4 empty after the last commit (chat hand-off) |
 | 2 | This row's commits touch only `### Files to touch ###` paths | MET | `git show --stat` of both commits, below |
 
 ## Verdict counts
@@ -122,7 +122,7 @@ Wiki or code values that look wrong (named, not fixed):
 None existed: the base `git status --porcelain` was empty. No parallel-slice file appeared during the row.
 
 ## Rollback
-On `audit-T-AUD-fixes-20261211`: `git revert <commit 2> <commit 1>`. The four files are new, so the revert removes
+On `audit-T-AUD-fixes-20261211`: `git revert` the paste commit, `09b21ca1` and `cc2ede4c` (newest first). The four files are new, so the revert removes
 them. No other path changed.
 
 ## Remaining risks or uncertainties
@@ -135,4 +135,37 @@ them. No other path changed.
 - `## Time` context column is `ABSENT`: no context meter is visible to the session.
 
 ## Branch and log
-Pasted after commit 2 by the commands below (see the progress note's Time section for the clock).
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 7f028482..HEAD
+09b21ca1 docs(T-AUD-951): S14 progress note and RESULT
+cc2ede4c audit(T-AUD-951): S14 viability verdicts and v7 rows (7 VIABLE, 0 FIX, 20 DROP)
+b538bd19 T-AUD-949 accepted: S12 0/1/26
+9d4b89cf docs(T-AUD-949): RESULT branch log
+8a7c18cb docs(T-AUD-949): progress note and RESULT for S12 viability
+759eaf0d T-AUD-950 accepted: S13 0/0/27
+b4bc1e61 audit(T-AUD-949): S12 viability verdicts (0 VIABLE, 1 FIX, 26 DROP) and v7 row
+60cfe774 audit(T-AUD-950): S13 progress note and RESULT
+6ac4afed audit(T-AUD-950): S13 viability verdicts (0 VIABLE, 0 FIX, 27 DROP) and header-only CSV
+```
+
+This row's commits are `cc2ede4c` (S14.md, S14.csv) and `09b21ca1` (note, RESULT), plus one further commit that
+adds this paste (RESULT only). The other lines are parallel slice rows (T-AUD-949 S12, T-AUD-950 S13) that committed
+on the shared branch after BASE `7f028482`; they are not this row's and were left alone. Files per commit:
+
+```
+$ git show --stat --format=%h cc2ede4c 09b21ca1
+cc2ede4c
+ apps/wired/audit_tasks/testcsv_v7/slices/S14.csv |  8 +++++
+ apps/wired/audit_tasks/testcsv_v7/slices/S14.md  | 44 ++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+09b21ca1
+ apps/wired/audit_tasks/progress_notes/T-AUD-951.md | 102 +++++++++++++++
+ apps/wired/audit_tasks/results/RESULT_T-AUD-951.md | 138 +++++++++++++++++++++
+ 2 files changed, 240 insertions(+)
+```
+
+No commit touches `main`; nothing was pushed. `git status --porcelain` after the paste commit: reported in the chat
+hand-off (it can only be read after that commit).
