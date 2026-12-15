@@ -302,19 +302,21 @@ class RuleSet(BaseModel):
 
     @model_validator(mode="after")
     def _solo_survivor_check(self):
-        """Warn (do not reject) if only one rule has no confidence_ceiling set.
+        """Reject a competition group of one rule that has no confidence_ceiling.
 
         The 'no solo survivor' discipline: if a competition group has exactly
-        one rule, that rule MUST carry a confidence_ceiling.  We validate
-        this here as a hard error because the RuleSet is one family file
-        and we expect ≥ 2 rules per family at authoring time.
+        one rule, that rule MUST carry a confidence_ceiling.  The check runs per
+        ``competition_group``, not per family file (T-AUD-775 D6).
         """
-        if len(self.rules) == 1:
-            solo = self.rules[0]
-            if solo.confidence_ceiling is None:
+        groups: dict[str, list] = {}
+        for rule in self.rules:
+            groups.setdefault(rule.competition_group, []).append(rule)
+        for group, members in groups.items():
+            if len(members) == 1 and members[0].confidence_ceiling is None:
+                solo = members[0]
                 raise ValueError(
-                    f"Rule '{solo.rule_id}' is the only rule in family "
-                    f"'{self.fault_family.value}' — it must set a "
+                    f"Rule '{solo.rule_id}' is the only rule in competition group "
+                    f"'{group}' of family '{self.fault_family.value}' — it must set a "
                     f"confidence_ceiling (no-solo-survivor discipline)"
                 )
         return self
