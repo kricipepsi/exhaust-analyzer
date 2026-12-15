@@ -240,7 +240,8 @@ def test_advanced_fields_mapping():
         "calc_load_wot_pct": 85.0,
         "fuel_rail_pressure_load_kpa": 400.0,
         "wideband_lambda_wot": 0.98,
-        # Leak/dilution C4
+        # Leak/dilution C4 (downstream_o2_v needs a downstream sensor, T-AUD-857)
+        "active_downstream_o2_present": True,
         "co2_idle_pct": 14.8,
         "tailpipe_o2_elevation_pct": 0.3,
         "downstream_o2_v": 0.65,
