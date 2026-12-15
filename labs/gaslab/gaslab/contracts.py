@@ -75,7 +75,13 @@ class ChemicalSignature(StrEnum):
 
 
 class LambdaBand(StrEnum):
-    """Discretised lambda regions.  Source: ``GAS_VOCABULARY §4``."""
+    """Discretised lambda regions — reserved contract surface.
+
+    Not consumed by production code.  The enum is kept for future
+    typed-API consumers.
+
+    Source: ``GAS_VOCABULARY §4``.
+    """
 
     HEAVILY_RICH = "HEAVILY_RICH"  # λ < 0.92
     BORDERLINE_RICH = "BORDERLINE_RICH"  # 0.92 ≤ λ < 0.97
@@ -106,7 +112,13 @@ class EngineStateBucket(StrEnum):
 
 
 class GasBehavior(StrEnum):
-    """Directional pattern language for rule bodies.  Source: ``GAS_VOCABULARY §8``."""
+    """Directional pattern language for rule bodies — reserved contract surface.
+
+    Not consumed by production code.  The enum is kept for future
+    typed-API consumers.
+
+    Source: ``GAS_VOCABULARY §8``.
+    """
 
     POSITIVE_SPIKE = "POSITIVE_SPIKE"
     POSITIVE_SHIFT = "POSITIVE_SHIFT"
@@ -117,7 +129,13 @@ class GasBehavior(StrEnum):
 
 
 class CatalystStatus(StrEnum):
-    """Inferred catalyst health.  Internal-only in v1.  Source: ``GAS_VOCABULARY §9``."""
+    """Inferred catalyst health.  Internal-only in v1 — reserved contract surface.
+
+    Not consumed by production code.  The enum is kept for future
+    typed-API consumers.
+
+    Source: ``GAS_VOCABULARY §9``.
+    """
 
     LIT_AND_WORKING = "LIT_AND_WORKING"
     NOT_LIT = "NOT_LIT"
