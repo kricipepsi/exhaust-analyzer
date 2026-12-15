@@ -60,7 +60,7 @@ The three cam-timing signatures in the GASLab ontology carry the mass-balance-co
   ruling-table idle sample ranks the fault in its signature window: MAP (HC 600, CO 5.0, CO2 11.6, O2 0.3, NOx 5;
   lambda_chem 0.8551); MAF (HC 1000, CO 0.3, CO2 13.0, O2 3.5, NOx 5; lambda_chem 1.1243); ADVANCED (HC 400, CO 0.4,
   CO2 14.0, O2 1.5, NOx 20; lambda_chem 1.0437). The matcher reads lambda as `lambda_chem(reading)`, so give no stated
-  lambda. Use `gaslab.rule_engine._matching_fault_candidates` (STABILIZED_IDLE), as `tests/unit/test_rule_engine.py:14`
+  lambda. Use `gaslab.rule_engine._matching_fault_candidates` (STABILIZED_IDLE), as `labs/gaslab/tests/unit/test_rule_engine.py:14`
   does. Each case fails on
   `BASE` because of the old CO2 (and O2/HC for MAF) bound. Mutant: revert R1; the three cases fail.
 - **R3 Pins.** An existing test whose sample sits inside an old bound and outside the new one (for example
