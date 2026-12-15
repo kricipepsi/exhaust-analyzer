@@ -368,13 +368,14 @@ class DeltaEngine:
             return True, "gas channel absent — not gas-gated"
         # HC ppm → % volume (1 % = 10 000 ppm); NOx ppm → %.
         # wiki: delta-relations/08 — validity vsum is computed in % volume.
-        hc_pct = (hc or 0) / 10000.0
-        nox_pct = (nox or 0) / 10000.0
-        vsum = hc_pct + co + co2 + o2 + nox_pct
-        if vsum < DeltaEngine._VSUM_MIN:
-            return False, f"vsum {vsum:.1f} < {DeltaEngine._VSUM_MIN} (dilution)"
-        if vsum > DeltaEngine._VSUM_MAX:
-            return False, f"vsum {vsum:.1f} > {DeltaEngine._VSUM_MAX} (near-ambient/exhaust leak)"
+        # T-AUD-774 D3: an absent HC or NOx channel is not 0 ppm; the vsum gate needs all five channels, so it is
+        # skipped (not gas-gated on the missing channel) and the CO+CO2 dilution check below still runs.
+        if hc is not None and nox is not None:
+            vsum = hc / 10000.0 + co + co2 + o2 + nox / 10000.0
+            if vsum < DeltaEngine._VSUM_MIN:
+                return False, f"vsum {vsum:.1f} < {DeltaEngine._VSUM_MIN} (dilution)"
+            if vsum > DeltaEngine._VSUM_MAX:
+                return False, f"vsum {vsum:.1f} > {DeltaEngine._VSUM_MAX} (near-ambient/exhaust leak)"
         if (co + co2) <= DeltaEngine._DILUTION_COCO2_MIN:
             return False, f"CO+CO2 {co + co2:.1f} ≤ {DeltaEngine._DILUTION_COCO2_MIN} (dilution)"
         return True, "valid"
