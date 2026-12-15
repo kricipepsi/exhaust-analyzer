@@ -58,15 +58,26 @@ Branch and log:
 ```
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
-$ git -C repo log --oneline 040396be..HEAD
-(pasted below after commit 2)
+$ git -C repo log --oneline 040396be..HEAD   (after commit 2)
+98c7043e docs(T-AUD-954): S17 progress note, blocker record and RESULT
+bac57f31 audit(T-AUD-954): S17 viability verdicts (0 VIABLE, 0 FIX, 27 DROP)
+2c98d011 T-AUD-953 accepted: S16 0/0/27
+7e657be3 T-AUD-952 accepted: S15 0/0/27
+4b41b715 docs(T-AUD-953): S16 progress note and RESULT
+dbe2f81f docs(T-AUD-952): S15 progress note and RESULT
+72faaf69 audit(T-AUD-953): S16 viability verdicts (0 VIABLE, 0 FIX, 27 DROP)
+3a1a2265 audit(T-AUD-952): S15 viability verdicts, 27 DROP
+$ git -C repo status --porcelain   (after commit 2)
+(empty)
 ```
+This row's commits are `bac57f31`, `98c7043e` and the follow-up commit that adds these log lines. The other six
+commits belong to the parallel rows T-AUD-952/953 and to Cowork. All of them are on `audit-T-AUD-fixes-20261211`.
 
 ## Criteria
 | # | status | evidence |
 |---|---|---|
 | 1 | MET | Steps 1-4 print the after-states above. Step 3 prints `0` / `exit 0`; the task's "no output" cannot occur with the header-only file that step 2 needs (F1). |
-| 2 | MET | `git show --stat bac57f31` and commit 2 touch only S17.md, S17.csv, the note, its `.blocker.json` sibling (header-authorised) and this RESULT. |
+| 2 | MET | `git show --stat bac57f31 98c7043e` (and the log-lines commit) touch only S17.md, S17.csv, the note, its `.blocker.json` sibling (header-authorised) and this RESULT. |
 
 ## Decisions the task did not specify
 - The check population is a scratch draft of the card idle frames (S14/S16 precedent). The FF-02 and FF-25 drafts
@@ -81,7 +92,7 @@ At the first action, the parallel rows T-AUD-952/953 had untracked files. They c
 (3a1a2265 .. 7e657be3). I did not touch them.
 
 ## Rollback
-`git -C repo revert <commit 2> bac57f31` on the task branch.
+`git -C repo revert <log-lines commit> 98c7043e bac57f31` on the task branch.
 
 ## Remaining risks or uncertainties
 - F1 (soft, `progress_notes/T-AUD-954.blocker.json`): task line 134 expects "no output" from step 3 for an empty
