@@ -10,6 +10,9 @@ Source: ``GAS_WIKI §6`` (validity gates), ``GAS_WIKI §8`` (reasoning grammar),
 
 from __future__ import annotations
 
+import statistics
+
+from gaslab.audits import _is_catch_all
 from gaslab.brettschneider import lambda_chem
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
@@ -22,9 +25,8 @@ _GAS_KEYS: tuple[str, ...] = ("hc", "co", "co2", "o2", "nox", "lambda")
 def _specificity(name: str, faults: dict) -> float:
     """Total width of a fault's signature ranges — lower is more specific.
 
-    Used as a tie-breaker when multiple faults match the same reading.
-    Narrower signatures describe more precise conditions and should win
-    over catch-all entries like VVT_FAILURE or POA_SIGNATURE.
+    Raw sum across units, so the ppm gases dominate. ``ranking._raw_score`` reads it;
+    ``_candidate_rank`` uses ``_ranking_specificity`` instead.
     """
     sig = faults[name]["signature"]
     return sum(
@@ -33,14 +35,45 @@ def _specificity(name: str, faults: dict) -> float:
     )
 
 
+def _typical_widths(faults: dict) -> dict[str, float]:
+    """Median signature width per gas over the non-catch-all faults."""
+    specific = [n for n in faults if not _is_catch_all(faults[n])]
+    widths: dict[str, float] = {}
+    for g in _GAS_KEYS:
+        widths[g] = statistics.median(
+            faults[n]["signature"][g]["max"] - faults[n]["signature"][g]["min"] for n in specific
+        )
+        if widths[g] == 0:
+            raise ValueError(f"median non-catch-all signature width of {g!r} is 0")
+    return widths
+
+
+def _ranking_specificity(name: str, faults: dict) -> float:
+    """Specificity on a unit-free scale — lower is more specific.
+
+    A specific fault sums each gas width over that gas's median width (``_typical_widths``),
+    so the ppm gases no longer dominate (T-AUD-673 D3, T-AUD-921: LEAN_MISFIRE 86.05 beats
+    LEAN_MIXTURE 88.39). A catch-all uses the raw sum on the same scale, ``|K| * sum(w) / sum(m)``,
+    which keeps the raw order among catch-alls (POA_SIGNATURE before INCOMPLETE_OXIDATION).
+
+    Medians for the shipped ontology (30 of 34 faults): hc 375, co 0.5, co2 5, o2 0.75, nox 100,
+    lambda 0.165. An ontology width edit can move them, and so reorder every specific fault.
+    """
+    sig = faults[name]["signature"]
+    m = _typical_widths(faults)
+    if _is_catch_all(faults[name]):
+        return len(_GAS_KEYS) * _specificity(name, faults) / sum(m.values())
+    return sum((sig[g]["max"] - sig[g]["min"]) / m[g] for g in _GAS_KEYS)
+
+
 def _candidate_rank(name: str, faults: dict) -> tuple[bool, float]:
     """Return final candidate ordering with catch-all signatures last.
 
     Source: ``GAS_WIKI §7.23`` and ``GAS_WIKI §7.27``.
     """
     return (
-        faults[name].get("signature_type") == "catch_all",
-        _specificity(name, faults),
+        _is_catch_all(faults[name]),
+        _ranking_specificity(name, faults),
     )
 
 
