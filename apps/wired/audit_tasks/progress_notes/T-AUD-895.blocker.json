@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-895",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-895_logic_fix_bank_override_reaches_obd_895(2).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "The acceptance probe sends no 'obd' key, so obd_inputs is None and every OBD consumer is skipped; the R1 fix (apply the override to obd_inputs) cannot change any output for the probe's input, so Verification step 1 cannot print NOREPRO D4. The only edit that flips it is to fabricate an OBD dict from the override, which turns every gas-only session with the override (UI Basic mode sends it whenever a PID $13 box is ticked, ui_payload.py:1115-1116) into an OBD_INPUT_INCOMPLETE abort.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-895_logic_fix_bank_override_reaches_obd_895(2).md:97",
+      "task_says": "- Step 1: base `REPRO D4 ...`; after: `NOREPRO D4`.",
+      "tree_says": "probe raw input: {\"vin\": ..., \"gas\": {...}, \"overrides\": {\"number_of_banks\": banks}} (no \"obd\" key); composition.py:238 `if obd_inputs is not None`, :426 `if obd_inputs is None: return None`, :513 `if obd_inputs is not None:`",
+      "settling_command": "cd C:/4DApp/repo && grep -n '\"obd\"' audit/logic_20261213/probes/T-AUD-676/D4.py; echo rc=$?; grep -n 'if obd_inputs is not None\\|if obd_inputs is None' apps/wired/wired/composition.py",
+      "settling_output": "rc=1\n238:        if obd_inputs is not None\n426:    if obd_inputs is None:\n513:    if obd_inputs is not None:",
+      "severity": "soft",
+      "chosen_interpretation": "Implement R1 as written: keep the vin_dna write and, when an OBD dict is sent, apply the override to a copy of obd_inputs; do not fabricate an OBD dict when none is sent. The probe stays REPRO D4 (recorded, not edited); the R2 test proves the fix on the OBD-present path. Cowork can correct the probe input (add an OBD dict) without rework of the code.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Base 2ae84331 on audit-T-AUD-fixes-20261211; preconditions print checked",
+    "Baseline: probe prints REPRO D4; apps/wired suite 316 passed"
+  ],
+  "not_done": [
+    "Verification step 1 NOREPRO D4 is not reachable with a correct fix for the probe's input"
+  ],
+  "cheats_declined": [
+    "Did not edit the probe",
+    "Did not create an OBD dict from the override when no OBD input is sent"
+  ],
+  "dispatch_rounds_spent": 1
+}
