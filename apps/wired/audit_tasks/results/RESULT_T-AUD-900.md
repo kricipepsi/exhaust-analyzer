@@ -56,3 +56,17 @@ I did not touch the parallel rows' files: `apps/wired/wired/composition.py` (M),
 - This is a shared branch: the commits of other rows are interleaved with this row's commits in `2ae84331..HEAD`.
 
 ## Branch and log
+```
+$ git -C C:/4DApp/repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C C:/4DApp/repo log --oneline 2ae84331..HEAD
+c1cf171a docs(T-AUD-900): progress note, blocker record and RESULT
+1cbba12d audit: close T-AUD-902 done-superseded (DISPUTE upheld, J2012 P0024/P0025 are VVT); register T-AUD-985
+0bda3f2f audit: accept T-AUD-887 892 894 897 899 911
+58180f66 fix(T-AUD-893): DTCLab sanitizer forwards the DNA euro era to evaluate_monitor (T-AUD-675 D3)
+f65511f2 fix(T-AUD-900): PowerLossAnalytics docstring gives 8-cyl reference case as 11.7% (T-AUD-774 D9)
+2417a88f docs(T-AUD-889): RESULT branch and log
+c718ddb3 docs(T-AUD-889): progress note and RESULT
+96670a08 fix(T-AUD-889): drop five unread PIDs from _PID_DISPATCH (T-AUD-672 D13)
+```
+This row's commits: `f65511f2` (fix + test), `c1cf171a` (note, blocker, RESULT) and the follow-up docs commit that adds this block. The other lines are from parallel rows.
