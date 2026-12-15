@@ -77,7 +77,7 @@ At BASE the working tree was clean. During the row, other rows committed on the 
 `slices/S06.csv`) appeared untracked. I did not touch any of these.
 
 ## Rollback
-`git -C C:/4DApp/repo revert <commit 2> 7d4f6ab6`, run on the task branch.
+`git -C C:/4DApp/repo revert <log commit> 97a01053 7d4f6ab6`, run on the task branch.
 
 ## Remaining risks or uncertainties
 - CASE-019 rests on a primary source (`Vol1.md` N-009) that describes the same fault on another vehicle, not the
@@ -101,5 +101,13 @@ At BASE the working tree was clean. During the row, other rows committed on the 
 $ git -C C:/4DApp/repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C C:/4DApp/repo log --oneline b3f11dfa..HEAD
-(pasted after commit 2)
+97a01053 docs(T-AUD-945): progress note and RESULT for S08 viability
+7d4f6ab6 audit(T-AUD-945): S08 viability verdicts (0 VIABLE, 1 FIX, 26 DROP) and v7 rows
+9e5334da T-AUD-944 accepted
+1cf91142 docs(T-AUD-944): RESULT branch log and finish time
+92e0bd6b docs(T-AUD-944): progress note and RESULT for S07 viability
+1ef34c16 audit(T-AUD-944): S07 viability: 1 FIX (EXT-220 gas-only row), 26 DROP
 ```
+
+This row's commits are 7d4f6ab6 and 97a01053, plus one docs commit that pastes this log. The four T-AUD-944 commits
+came from the parallel S07 row. Step 4 at the finish also shows `?? .../slices/S06.md` from the S06 row.

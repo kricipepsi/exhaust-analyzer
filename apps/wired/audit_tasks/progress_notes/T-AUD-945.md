@@ -81,3 +81,6 @@ Clean.
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | precheck and audit | 2026-12-15T14:07:12Z | 2026-12-15T14:14:29Z | 7.3 | ABSENT |
+| results and commits | 2026-12-15T14:14:29Z | 2026-12-15T14:15:37Z | 1.1 | ABSENT |
+
+Total 8.4 min (14:07:12Z to 14:15:37Z, computed from the clock reads); below the 60 min stop rule.
