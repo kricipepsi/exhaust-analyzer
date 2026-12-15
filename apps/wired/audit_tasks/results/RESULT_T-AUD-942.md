@@ -43,7 +43,7 @@ applied them, so no line drops for a missing confidence band.
 | # | criterion | status | evidence |
 |---|---|---|---|
 | 1 | Every Verification step prints the after-state it names | MET | steps 1-4 above |
-| 2 | This row's commits touch only paths in Files to touch | MET | `git show --stat 4d5189d6` (S05.md, S05.csv); commit 2 (note, RESULT) by explicit path |
+| 2 | This row's commits touch only paths in Files to touch | MET | `git show --stat 4d5189d6` (S05.md, S05.csv) and the follow-up commit (RESULT, note); see the second shared-index incident below |
 
 ## Decisions the task did not specify
 1. Applied SPEC (g) R-STATE, R-OBD-PARTIAL and R-WIKI, which appeared during the row (committed by Cowork as
@@ -63,7 +63,7 @@ Cowork's and the parallel rows' modified and untracked task files (listed under 
 `4d5189d6`. I rewrote no commit.
 
 ## Rollback
-`git revert <commit 2> 4d5189d6` on `audit-T-AUD-fixes-20261211` (no other file depends on these four).
+`git revert 4d5189d6` and the follow-up commit; the note and RESULT first landed in Cowork's `3f38601f`, so remove them with `git rm` rather than reverting that commit on `audit-T-AUD-fixes-20261211` (no other file depends on these four).
 
 ## Remaining risks or uncertainties
 - Vol1.md is `primary-cited`, but I could not check its citations (no live web). No verdict depends on them, because
@@ -94,6 +94,12 @@ ce228a9d T-AUD-948 accepted; SPEC (g) R-STATE, R-OBD-PARTIAL, R-WIKI; re-audit r
 ddad0756 audit(T-AUD-948): note and RESULT record Cowork commit 91c52be6 and R-IDLE (no S11 verdict change)
 d1587095 audit(T-AUD-948): progress note and RESULT for S11 viability
 563bdf89 audit(T-AUD-948): S11 viability verdicts (27 DROP) and header-only S11.csv
-(plus commit 2, "docs(T-AUD-942): progress note and RESULT for S05 viability", made after this text: note and RESULT only)
+
 ```
-The branch is shared by the slice rows and Cowork; only `4d5189d6` and commit 2 are T-AUD-942 commits.
+The branch is shared by the slice rows and Cowork; the T-AUD-942 commits are `4d5189d6` and the follow-up
+`docs(T-AUD-942): RESULT records ...` commit on top of `3f38601f`.
+
+**Second shared-index incident.** I staged the note and this RESULT for commit 2; Cowork's commit `3f38601f` ("T-AUD-941
+accepted; re-audit row T-AUD-961") took them from the shared index before my commit ran (`git show --stat 3f38601f`
+lists both files). Their content there is this row's, unchanged. I rewrote no commit; this follow-up commit only
+corrects these commit references.
