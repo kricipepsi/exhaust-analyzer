@@ -18,11 +18,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 |---|---|---|---|---|---|---|
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-919` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | gaslab register resync 919 |
-| `T-AUD-924` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | comlab code register resync 924 |
-| `T-AUD-925` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | rest code register resync 925 |
-| `T-AUD-926` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | comlab docs wiki register resync 926 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
+| `T-AUD-837` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix o2 wideband status 837 |
+| `T-AUD-839` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ve zero displacement 839 |
+| `T-AUD-842` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix unit conversion none key 842 |
+| `T-AUD-843` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix integer inputs integral 843 |
+| `T-AUD-844` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix translator ratio finite 844 |
+| `T-AUD-847` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix trim bank2 coerce 847 |
+| `T-AUD-850` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix historical context unknown 850 |
+| `T-AUD-851` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix mode06 nonfinite margin 851 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -34,22 +38,34 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
 
-**`T-AUD-919` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The GASLab claim registers match the code, docs and wiki after tonight's GASLab rows (T-AUD-803, 804, 808, 809, 810), so every GASLab-scoped test of the register sweep passes.
-  `repo\apps\wired\audit_tasks/T-AUD-919_gaslab_register_resync_919(2).md`
-
-**`T-AUD-924` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab code claim register matches the code after tonight's COMLab rows (T-AUD-814 to 828), so its register sweep cases and claim check pass.
-  `repo\apps\wired\audit_tasks/T-AUD-924_comlab_code_register_resync_924(2).md`
-
-**`T-AUD-925` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The rest-group code claim register (apps/wired, apps/ui, dtclab, obdlab) matches the code after tonight's rows, so its register sweep cases and claim check pass.
-  `repo\apps\wired\audit_tasks/T-AUD-925_rest_code_register_resync_925(2).md`
-
-**`T-AUD-926` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab docs and wiki claim registers match the documents after tonight's rows (T-AUD-819 OBD vocabulary line, T-AUD-822 wiki 07 line), so its register sweep cases and claim check pass.
-  `repo\apps\wired\audit_tasks/T-AUD-926_comlab_docs_wiki_register_resync_926(2).md`
-
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
 
+**`T-AUD-837` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — O2Normalizer wideband passthrough reads canonical `fuel_system_status`.
+  `repo\apps\wired\audit_tasks/T-AUD-837_logic_fix_o2_wideband_status_837(1).md`
+
+**`T-AUD-839` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — VEEngine abstains on non-positive displacement.
+  `repo\apps\wired\audit_tasks/T-AUD-839_logic_fix_ve_zero_displacement_839(1).md`
+
+**`T-AUD-842` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Unit conversion runs when the canonical key is present as `None`.
+  `repo\apps\wired\audit_tasks/T-AUD-842_logic_fix_unit_conversion_none_key_842(1).md`
+
+**`T-AUD-843` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — PIDIngestionValidator rejects non-integral values for integer-typed inputs.
+  `repo\apps\wired\audit_tasks/T-AUD-843_logic_fix_integer_inputs_integral_843(1).md`
+
+**`T-AUD-844` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Translator rejects bool and non-finite `commanded_equivalence_ratio`.
+  `repo\apps\wired\audit_tasks/T-AUD-844_logic_fix_translator_ratio_finite_844(1).md`
+
+**`T-AUD-847` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Trim aggregator coerces bank 2 and rejects bool and NaN trims.
+  `repo\apps\wired\audit_tasks/T-AUD-847_logic_fix_trim_bank2_coerce_847(1).md`
+
+**`T-AUD-850` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Historical fault context is `UNKNOWN` when no DTC is stored.
+  `repo\apps\wired\audit_tasks/T-AUD-850_logic_fix_historical_context_unknown_850(1).md`
+
+**`T-AUD-851` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Mode $06 rejects a non-finite margin.
+  `repo\apps\wired\audit_tasks/T-AUD-851_logic_fix_mode06_nonfinite_margin_851(1).md`
+
 ## Distribution
 
-- **2/5** — 6: T-AUD-756, T-AUD-805, T-AUD-919, T-AUD-924, T-AUD-925, T-AUD-926
-- **1/5** — 1: T-AUD-816
+- **2/5** — 2: T-AUD-756, T-AUD-805
+- **1/5** — 9: T-AUD-816, T-AUD-837, T-AUD-839, T-AUD-842, T-AUD-843, T-AUD-844, T-AUD-847, T-AUD-850, T-AUD-851
