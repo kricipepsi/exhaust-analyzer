@@ -52,5 +52,16 @@ T-AUD-893/895/900 notes, blockers and RESULTs (some committed by their rows duri
 ## Branch and log
 ```
 audit-T-AUD-fixes-20261211
-(git log --oneline 1cbba12d..HEAD — see below; it includes parallel rows' commits)
+ad0b7ed4 docs(T-AUD-901): progress note and RESULT
+37350b86 docs(T-AUD-895): RESULT branch and log
+632f9963 audit: accept T-AUD-900
+c5782e31 audit: re-cut probe T-AUD-774/D9 to compare code with the docstring value (T-AUD-900 review)
+eef0b853 docs(T-AUD-895): progress note, blocker record and RESULT
+c9809937 docs(T-AUD-901): tracer docstring names the real no-op fallbacks (T-AUD-774 D10)
+fb31ddbf fix(T-AUD-895): number_of_banks override reaches obd_inputs (T-AUD-676 D4)
+27c7af32 docs(T-AUD-893): progress note, blocker record and RESULT
+8ad18396 docs(T-AUD-900): RESULT branch and log
+c1cf171a docs(T-AUD-900): progress note, blocker record and RESULT
 ```
+
+This row's commits: c9809937 (docstring), ad0b7ed4 (note and RESULT), plus this log commit. The others belong to parallel rows.
