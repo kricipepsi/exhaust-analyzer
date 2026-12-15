@@ -68,7 +68,7 @@ None at start (`git status --porcelain` was empty). While I worked, parallel com
 them.
 
 ## Rollback
-`git -C C:/4DApp/repo revert <commit-2> 40a96fe0` on `audit-T-AUD-fixes-20261211`.
+`git -C C:/4DApp/repo revert f08e0c24 40a96fe0` (and this RESULT commit) on `audit-T-AUD-fixes-20261211`.
 
 ## Remaining risks or uncertainties
 - `PowerLossAnalytics.compute` with `gas_lab_output=None` still raises (probe T-AUD-774 D8). It is not reached here,
@@ -77,4 +77,26 @@ them.
 - Context use: ABSENT (no meter).
 
 ## Branch and log
-Pasted at the finish line, below.
+
+Finish line 2026-12-15T09:20:58Z.
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline b22a64f5..HEAD
+f08e0c24 docs(T-AUD-922): progress note and result
+40a96fe0 fix(T-AUD-922): absent or aborted power loss is None, UI shows N/A (T-AUD-671 D11 R2)
+2ee9634a ledger: split T-AUD-927 (NS rpm gate) from T-AUD-923
+798e6368 T-AUD-921: authored (tier 3, plan REQUIRED; survey-based)
+5fde1d0d ledger: T-AUD-866 T-AUD-868 done (Cowork inline)
+faff90be T-AUD-866 T-AUD-868: EF-003 DTC row covers P0118/P0205/P0206; solo-survivor check per competition group (T-AUD-775 D3, D6; Cowork inline)
+```
+This row's commits are `40a96fe0`, `f08e0c24`, and the commit that adds this block. `faff90be`, `5fde1d0d`,
+`798e6368` and `2ee9634a` are parallel Cowork commits.
+
+Verification step 5 at the finish line: `git status --porcelain` shows no line for this row's files. The lines it shows
+belong to a parallel row. I left them alone:
+`M apps/wired/audit_tasks/PROGRESS.md`, `?? apps/wired/audit_tasks/T-AUD-923_logic_fix_nf001_ect_absent_ok_923(3).md`,
+`?? apps/wired/audit_tasks/authoring/T-AUD-923.author.md`.
+
+Time: first action 2026-12-15T09:14:13Z to finish line 2026-12-15T09:20:58Z = 6.75 min (expected 25, stop rule 60).
