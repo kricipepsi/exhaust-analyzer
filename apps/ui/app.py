@@ -624,7 +624,7 @@ with col_main:
                             ff_stft_b2 = None
                             ff_long_term_ft2 = None
                             
-                        if active_downstream_o2_present:
+                        if active_upstream_o2_type != "NONE":  # T-AUD-856: B1S1 is the upstream sensor
                             ff_o2_voltage_b1s1 = st.number_input("Upstream O₂ B1S1 (V)", min_value=FF_O2_V_B1S1_MIN, max_value=FF_O2_V_B1S1_MAX, value=None, step=0.001, format="%.3f", key="ff_o2_voltage_b1s1", help=FIELD_HELP["ff_o2_voltage_b1s1"].get_tooltip())
                         else:
                             ff_o2_voltage_b1s1 = None

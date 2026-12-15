@@ -1360,7 +1360,8 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
                 show_field = True
                 if ff_key in ("short_term_ft2", "long_term_ft2") and num_banks != 2:
                     show_field = False
-                if ff_key == "o2_voltage_b1s1" and not widgets.get("active_downstream_o2_present"):
+                # T-AUD-856: B1S1 is the upstream sensor (FIELD_HELP ff_o2_voltage_b1s1), so gate on it
+                if ff_key == "o2_voltage_b1s1" and widgets.get("active_upstream_o2_type") == "NONE":
                     show_field = False
                 if ff_key == "commanded_egr_pct" and not widgets.get("active_egr_equipped"):
                     show_field = False
