@@ -296,8 +296,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "co2": (("gas", "gas_co2"),),  # wiki: GasLabPayload.gas_co2 (%)
     "nox": (("gas", "gas_nox"),),  # wiki: GasLabPayload.gas_nox (ppm)
     "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_hc (ppm)
-    "high_idle_co": (("gas", "high_idle_co"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_co (%)
-    "high_idle_lambda": (("gas", "high_idle_lambda"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_lambda
     "lambda_chem": (("gas", "lambda_chem"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.lambda_chem
     # --- OBD live (sanitized["obd_live_data"]) ---
     "obd_lambda": (("obd", "normalized_obd_lambda"),),  # wiki: OBDLiveDataPayload.normalized_obd_lambda
@@ -307,9 +305,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "stft_2500_pct": (("obd", "stft_2500_pct"),),
     "ltft_2500_pct": (("obd", "ltft_2500_pct"),),
     "catalyst_index_ratio": (("obd", "catalyst_index_ratio"),),
-    "mode06_catalyst_margin_pct": (("obd", "mode06_catalyst_margin_pct"),),
-    "pre_post_cat_hc_delta_ppm": (("gas", "pre_post_cat_hc_delta_ppm"),),
-    "pre_post_cat_co_delta_pct": (("gas", "pre_post_cat_co_delta_pct"),),
     "lambda_perception_delta": (("perception", "lambda_perception_delta"),),  # wiki: PerceptionContradictionResult.lambda_perception_delta — OBD λ − GASLab λ (signed)
     # --- C3 electrical-reference columns ---
     "koeo_map_baro_delta_kpa": (("obd", "koeo_map_baro_delta_kpa"),),
