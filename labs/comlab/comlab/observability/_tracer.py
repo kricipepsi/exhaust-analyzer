@@ -13,9 +13,13 @@ Contract (see `_wired_skills/wired-jaeger-tracing/SKILL.md` §2):
 - The underlying `TracerProvider` is registered **once** per process
   (idempotent — singleton guard). Multiple callers (composition, harness,
   this COMLab mirror) never double-register an exporter.
-- A first-time exporter connection failure logs a single WARNING and falls
-  back to no-op semantics for the remainder of the process — a missing
-  collector never breaks a harness run.
+- Fallback to no-op happens only in `_initialise_provider_once`: on an
+  `ImportError` of the SDK, or on an error while the provider or exporter
+  is built. Either logs a single WARNING and keeps no-op semantics for the
+  remainder of the process.
+- A missing collector is not detected at init: the gRPC exporter connects
+  lazily, so tracing stays active and the exporter drops the spans it
+  cannot send. A missing collector never breaks a harness run.
 
 Consumer: T-W-JAEGER-3 (COMLab FaultAtlasRouter phase spans + rule_scored events
 + threshold_miss tag).
