@@ -61,6 +61,12 @@ from obdlab.core.o2_normalizer import (
 from obdlab.core.o2_normalizer import (
     _LAMBDA_MIN as _OBD_WIDEBAND_LAMBDA_MIN,
 )
+from obdlab.core.o2_normalizer import (
+    _PID_MAX_VOLTAGE as _OBD_O2_PID_MAX_VOLTAGE,
+)
+from obdlab.core.o2_normalizer import (
+    _PID_MIN_VOLTAGE as _OBD_O2_PID_MIN_VOLTAGE,
+)
 from obdlab.schemas.dna_view import (
     AirMeteringStrategy as OBDAirMeteringStrategy,
 )
@@ -384,6 +390,17 @@ def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
             obd.get("pid_wideband_equivalence_ratio"),
             _OBD_WIDEBAND_LAMBDA_MIN,
             _OBD_WIDEBAND_LAMBDA_MAX,
+            float,
+        )
+    except ValueError as exc:
+        problems.append(str(exc))
+    # T-AUD-931: the same for narrowband volts, outside the J1979 PID range OBDLab raises (T-AUD-812).
+    try:
+        _parse_bounded_number(
+            "pid_oxygen_sensor_volts",
+            obd.get("pid_oxygen_sensor_volts"),
+            _OBD_O2_PID_MIN_VOLTAGE,
+            _OBD_O2_PID_MAX_VOLTAGE,
             float,
         )
     except ValueError as exc:
