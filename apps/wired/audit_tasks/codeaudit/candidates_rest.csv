@@ -8,10 +8,7 @@ K0006,labs/obdlab/obdlab/core/maf_linearity.py,9,951d5a85cf,,K_OFFSET: float = 2
 K0007,labs/obdlab/obdlab/core/maf_linearity.py,10,dd254522c9,,PERCENT_MULT: float = 100.0  # wiki: research/chunks/pids-protocol/05
 K0008,labs/obdlab/obdlab/core/maf_linearity.py,27,7628123618,,if denominator == 0.0:  # wiki: research/chunks/pids-protocol/05
 K0009,labs/obdlab/obdlab/core/maf_linearity.py,28,78c78268f4,,return 0.0
-K0010,labs/obdlab/obdlab/core/maf_linearity.py,42,0230a00bd5,,if w_theo_stress == 0.0:  # wiki: research/chunks/pids-protocol/05
-K0011,labs/obdlab/obdlab/core/maf_linearity.py,43,0c31235f88,,err_stress = 0.0
-K0012,labs/obdlab/obdlab/core/maf_linearity.py,47,b4cbed7ac6,,if w_theo_idle == 0.0:  # wiki: research/chunks/pids-protocol/05
-K0013,labs/obdlab/obdlab/core/maf_linearity.py,48,292581ca27,,err_idle = 0.0
+K0010,labs/obdlab/obdlab/core/maf_linearity.py,45,576c3ca22a,,if w_theo_stress <= 0.0 or w_theo_idle <= 0.0:
 K0014,labs/obdlab/obdlab/core/o2_normalizer.py,31,a9d165c25c,,_ZONE_LEAN_BOUNDARY   = 0.40   # wiki: §11.1 — upper bound of LEAN_STATE (V)
 K0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,961cdbbd2a,,_ZONE_RICH_BOUNDARY   = 0.60   # wiki: §11.1 — lower bound of RICH_STATE (V); below it λ 1.00 (T-AUD-104)
 K0016,labs/obdlab/obdlab/core/o2_normalizer.py,33,65d852b4dc,,_ZONE_MIN_VOLTAGE     = 0.10   # wiki: §11.1 — minimum valid narrowband voltage

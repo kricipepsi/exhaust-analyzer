@@ -7,10 +7,7 @@ RK0005,K0006,labs/obdlab/obdlab/core/maf_linearity.py,9,Celsius to Kelvin offset
 RK0006,K0007,labs/obdlab/obdlab/core/maf_linearity.py,10,percentage multiplier,100.0,%,fraction to percent scaling,PHYSICAL_CONSTANT,research/chunks/pids-protocol/05,,
 RK0007,K0008,labs/obdlab/obdlab/core/maf_linearity.py,27,zero denominator guard,,,,NON_DOMAIN,research/chunks/pids-protocol/05,,
 RK0008,K0009,labs/obdlab/obdlab/core/maf_linearity.py,28,zero fallback return,,,,NON_DOMAIN,,,
-RK0009,K0010,labs/obdlab/obdlab/core/maf_linearity.py,42,zero theoretical stress airflow guard,,,,NON_DOMAIN,research/chunks/pids-protocol/05,,
-RK0010,K0011,labs/obdlab/obdlab/core/maf_linearity.py,43,zero fallback stress linearity error,,,,NON_DOMAIN,,,
-RK0011,K0012,labs/obdlab/obdlab/core/maf_linearity.py,47,zero theoretical idle airflow guard,,,,NON_DOMAIN,research/chunks/pids-protocol/05,,
-RK0012,K0013,labs/obdlab/obdlab/core/maf_linearity.py,48,zero fallback idle linearity error,,,,NON_DOMAIN,,,
+RK0009,K0010,labs/obdlab/obdlab/core/maf_linearity.py,45,non-positive theoretical airflow guard (stress or idle) -> abstain (T-AUD-846),,,,NON_DOMAIN,research/chunks/pids-protocol/05,,
 RK0013,K0014,labs/obdlab/obdlab/core/o2_normalizer.py,31,narrowband O2 lean zone upper voltage,0.40,V,upper bound of LEAN_STATE,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §11.1,,
 RK0014,K0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,narrowband O2 rich zone lower voltage,0.60,V,lower bound of RICH_STATE; below it lambda 1.00,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §11.1,,RESOLVED T-AUD-104 (was 0.50 upper bound of STOICHIOMETRIC_CENTER; now 0.60 RICH_STATE lower bound = OW0142)
 RK0015,K0016,labs/obdlab/obdlab/core/o2_normalizer.py,33,narrowband O2 minimum valid voltage,0.10,V,minimum valid narrowband O2 voltage,ANALYSER_SPEC,OBDLab_KG_Wiki.md §11.1,,
