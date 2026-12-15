@@ -114,14 +114,14 @@ K0112,labs/dtclab/dtclab/core/mode06_evaluator.py,47,fc5ecf9566,NON_DOMAIN,if ma
 K0113,labs/dtclab/dtclab/core/mode06_evaluator.py,50,99e47a5c01,,if margin_pct <= 15:
 K0114,labs/dtclab/dtclab/core/mode06_evaluator.py,67,a56f65ea41,,@functools.lru_cache(maxsize=4)
 K0115,labs/dtclab/dtclab/core/mode06_evaluator.py,117,0f2f043906,NON_DOMAIN,mid_hex = parts[1]  # the MID hex component
-K0116,labs/dtclab/dtclab/ranking.py,75,f4e828dfdc,,_DNA_FACTOR_HIGH: float = 1.0     # wiki: 12_ranking_discriminator.md §12.6 — gate holds; full confidence
-K0117,labs/dtclab/dtclab/ranking.py,76,c66371195b,,_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: 12_ranking_discriminator.md §12.6 — downgrade (partial DNA)
-K0118,labs/dtclab/dtclab/ranking.py,77,b9039c5da2,,_DNA_FACTOR_NONE: float = 0.5     # wiki: 12_ranking_discriminator.md §12.6 — pure DTC pattern (no DNA)
-K0119,labs/dtclab/dtclab/ranking.py,166,7cf4b3edc0,,return 1.0  # wiki: 12_ranking_discriminator.md §12.6 — no gate on this family
-K0120,labs/dtclab/dtclab/ranking.py,271,da3cd62ff8,,"if weight > family_max_weight.get(family, -1.0):"
-K0121,labs/dtclab/dtclab/ranking.py,365,6be9fe5f8c,,"confidence = min(max(c.raw_confidence, 0.0), 1.0)"
-K0122,labs/dtclab/dtclab/ranking.py,371,129165049f,NON_DOMAIN,"result.sort(key=lambda item: (-item[1], item[0]))"
-K0123,labs/dtclab/dtclab/ranking.py,373,390cb857ff,NON_DOMAIN,return result[:3]
+K0116,labs/dtclab/dtclab/ranking.py,76,f4e828dfdc,,_DNA_FACTOR_HIGH: float = 1.0     # wiki: 12_ranking_discriminator.md §12.6 — gate holds; full confidence
+K0117,labs/dtclab/dtclab/ranking.py,77,c66371195b,,_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: 12_ranking_discriminator.md §12.6 — downgrade (partial DNA)
+K0118,labs/dtclab/dtclab/ranking.py,78,b9039c5da2,,_DNA_FACTOR_NONE: float = 0.5     # wiki: 12_ranking_discriminator.md §12.6 — pure DTC pattern (no DNA)
+K0119,labs/dtclab/dtclab/ranking.py,167,7cf4b3edc0,,return 1.0  # wiki: 12_ranking_discriminator.md §12.6 — no gate on this family
+K0120,labs/dtclab/dtclab/ranking.py,277,da3cd62ff8,,"if weight > family_max_weight.get(family, -1.0):"
+K0121,labs/dtclab/dtclab/ranking.py,371,6be9fe5f8c,,"confidence = min(max(c.raw_confidence, 0.0), 1.0)"
+K0122,labs/dtclab/dtclab/ranking.py,377,129165049f,NON_DOMAIN,"result.sort(key=lambda item: (-item[1], item[0]))"
+K0123,labs/dtclab/dtclab/ranking.py,379,390cb857ff,NON_DOMAIN,return result[:3]
 K0124,labs/dtclab/dtclab/schemas/freeze_frame.py,29,b588b1bbf2,,"calculated_load_pct: float = Field(ge=0, le=100)"
 K0125,labs/dtclab/dtclab/schemas/freeze_frame.py,32,f645d83917,NON_DOMAIN,engine_rpm: int = Field(ge=0)
 K0126,labs/dtclab/dtclab/schemas/freeze_frame.py,44,087fcb8af3,NON_DOMAIN,manifold_pressure_kpa: float = Field(ge=0)
