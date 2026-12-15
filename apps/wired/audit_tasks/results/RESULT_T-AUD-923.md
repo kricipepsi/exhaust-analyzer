@@ -69,3 +69,20 @@ path.
 - Claim registers and wiki audit CSVs are not resynced (out of scope, Cowork).
 
 ## Branch and log
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline b414d642..HEAD   (T-AUD-923 commits: d307951b, 17dc5413, and the commit that adds this block; the others are Cowork inline commits)
+17dc5413 docs(T-AUD-923): progress note and result
+d307951b fix(T-AUD-923): absent_ok OBD exclusion rows; NF-001 gates on ect_c lt 120 (T-AUD-776 D3)
+a4934254 ledger: T-AUD-928 cell fix
+a934d29a ledger: T-AUD-874 (partial) 876 done inline; T-AUD-928 registered (corpus regen, master CSV absent)
+1433928a T-AUD-874 T-AUD-876: build_corpus splits dtcs on , | ; and drops a blank family unless it is an invalid-input case (T-AUD-777 D1, D3; Cowork inline)
+24c077d4 ledger: T-AUD-881 882 909 done (Cowork inline, d52f2afa)
+d52f2afa T-AUD-881 T-AUD-882: C9 counters reject bool; chemical_state must be a ChemicalSignature value (T-AUD-778 D5, D6; Cowork inline)
+$ git status --porcelain   (after commit 2)
+?? apps/wired/audit_tasks/progress_notes/T-AUD-921.md
+```
+
+The untracked `apps/wired/audit_tasks/progress_notes/T-AUD-921.md` belongs to the parallel row T-AUD-921; left alone.
