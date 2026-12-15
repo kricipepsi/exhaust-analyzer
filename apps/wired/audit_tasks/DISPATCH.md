@@ -18,9 +18,28 @@ operator starts it detached and the agent reads the verdict from the manifest.
 |---|---|---|---|---|---|---|
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-983` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | ranking trim parity 983 |
+| `T-AUD-871` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix sf009 abstains on p0053 871 |
+| `T-AUD-884` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix ui mode06 stable row keys 884 |
+| `T-AUD-888` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix symptom prior load state modifier 888 |
+| `T-AUD-890` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix coc lambda window no inversion 890 |
+| `T-AUD-893` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix sanitizer forwards euro era 893 |
+| `T-AUD-895` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix bank override reaches obd 895 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
+| `T-AUD-887` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix cold start notice truthful 887 |
+| `T-AUD-889` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix shim pid dispatch grounded 889 |
+| `T-AUD-892` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix bucketing load log gated 892 |
+| `T-AUD-894` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix fallback vin horizon derived 894 |
+| `T-AUD-897` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix delta untrusted single point 897 |
+| `T-AUD-899` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix delta drop dead egr profile 899 |
+| `T-AUD-900` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix power loss docstring 8cyl 900 |
+| `T-AUD-901` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix tracer docstring fallbacks 901 |
+| `T-AUD-905` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix sf004 description over report 905 |
+| `T-AUD-906` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix build corpus drop relabel 906 |
+| `T-AUD-907` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix render drop unread meta 907 |
+| `T-AUD-910` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix freeze frame docstring seven flags 910 |
+| `T-AUD-911` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix rpm bucket alias comment five 911 |
+| `T-AUD-916` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix dtc severity reserved note 916 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -32,8 +51,23 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
 
-**`T-AUD-983` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `gaslab.ranking.rank_candidates` and `classify_top3` take the fuel trim and apply the same trim logic as `rule_engine.classify`, so the ranked list leads with the signature `classify()` returns for a
-  `repo\apps\wired\audit_tasks/T-AUD-983_ranking_trim_parity_983(2).md`
+**`T-AUD-871` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Sensor fault: SF-007 (heater, P0053) leads over SF-009 when P0053 is present.
+  `repo\apps\wired\audit_tasks/T-AUD-871_logic_fix_sf009_abstains_on_p0053_871(2).md`
+
+**`T-AUD-884` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — UI Mode $06 monitor rows keep their values after a delete.
+  `repo\apps\wired\audit_tasks/T-AUD-884_logic_fix_ui_mode06_stable_row_keys_884(2).md`
+
+**`T-AUD-888` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The symptom-prior boost applies the `load_state` context modifier under its cap.
+  `repo\apps\wired\audit_tasks/T-AUD-888_logic_fix_symptom_prior_load_state_modifier_888(2).md`
+
+**`T-AUD-890` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The GASLab CoC λ window never inverts.
+  `repo\apps\wired\audit_tasks/T-AUD-890_logic_fix_coc_lambda_window_no_inversion_890(2).md`
+
+**`T-AUD-893` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The DTCLab sanitizer forwards the DNA emissions era to the Mode $06 evaluator.
+  `repo\apps\wired\audit_tasks/T-AUD-893_logic_fix_sanitizer_forwards_euro_era_893(2).md`
+
+**`T-AUD-895` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The wired `number_of_banks` override reaches the bank-2 gate and OBDLab.
+  `repo\apps\wired\audit_tasks/T-AUD-895_logic_fix_bank_override_reaches_obd_895(2).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
@@ -41,7 +75,49 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-873` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Non-starter: NS-001 and NS-002 gate on `rpm lt 400`.
   `repo\apps\wired\audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md`
 
+**`T-AUD-887` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The routing notice does not claim a cold-start down-weight that no code applies.
+  `repo\apps\wired\audit_tasks/T-AUD-887_logic_fix_cold_start_notice_truthful_887(1).md`
+
+**`T-AUD-889` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The v2 shim `_PID_DISPATCH` holds only PIDs a rule or signal pack reads.
+  `repo\apps\wired\audit_tasks/T-AUD-889_logic_fix_shim_pid_dispatch_grounded_889(1).md`
+
+**`T-AUD-892` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — OBDLab bucketing logs `bucket_load_out_of_band` only when load is present.
+  `repo\apps\wired\audit_tasks/T-AUD-892_logic_fix_bucketing_load_log_gated_892(1).md`
+
+**`T-AUD-894` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The wired fallback VIN DNA derives its horizon through `_derive_horizon`.
+  `repo\apps\wired\audit_tasks/T-AUD-894_logic_fix_fallback_vin_horizon_derived_894(1).md`
+
+**`T-AUD-897` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The delta engine labels an untrusted pair `SINGLE_POINT`.
+  `repo\apps\wired\audit_tasks/T-AUD-897_logic_fix_delta_untrusted_single_point_897(1).md`
+
+**`T-AUD-899` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The delta engine drops the dead `EGR_STUCK_CLOSED` gas mapping and the unread `d_nox` parameter.
+  `repo\apps\wired\audit_tasks/T-AUD-899_logic_fix_delta_drop_dead_egr_profile_899(1).md`
+
+**`T-AUD-900` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The PowerLossAnalytics docstring gives the 8-cyl reference case as 11.7 %.
+  `repo\apps\wired\audit_tasks/T-AUD-900_logic_fix_power_loss_docstring_8cyl_900(1).md`
+
+**`T-AUD-901` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The tracer docstring says which failures fall back to no-op, and that a missing collector is not detected at init.
+  `repo\apps\wired\audit_tasks/T-AUD-901_logic_fix_tracer_docstring_fallbacks_901(1).md`
+
+**`T-AUD-905` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The SF-004 description says over-report only; the under-read edge is LC-003's.
+  `repo\apps\wired\audit_tasks/T-AUD-905_logic_fix_sf004_description_over_report_905(1).md`
+
+**`T-AUD-906` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `build_corpus.py` drops the unproduced `relabel` disposition.
+  `repo\apps\wired\audit_tasks/T-AUD-906_logic_fix_build_corpus_drop_relabel_906(1).md`
+
+**`T-AUD-907` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `render_case_library.py` removes the unread `meta_family_counts` and the `corpus_meta.json` read.
+  `repo\apps\wired\audit_tasks/T-AUD-907_logic_fix_render_drop_unread_meta_907(1).md`
+
+**`T-AUD-910` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The `FreezeFrameRecord` docstring says 7 derived symptom flags.
+  `repo\apps\wired\audit_tasks/T-AUD-910_logic_fix_freeze_frame_docstring_seven_flags_910(1).md`
+
+**`T-AUD-911` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The `RpmStateBucket` alias comment says the same 5 members.
+  `repo\apps\wired\audit_tasks/T-AUD-911_logic_fix_rpm_bucket_alias_comment_five_911(1).md`
+
+**`T-AUD-916` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — `DTCSeverityClass` carries the reserved-surface note that `DTCState` carries.
+  `repo\apps\wired\audit_tasks/T-AUD-916_logic_fix_dtc_severity_reserved_note_916(1).md`
+
 ## Distribution
 
-- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-983
-- **1/5** — 2: T-AUD-816, T-AUD-873
+- **2/5** — 8: T-AUD-756, T-AUD-805, T-AUD-871, T-AUD-884, T-AUD-888, T-AUD-890, T-AUD-893, T-AUD-895
+- **1/5** — 16: T-AUD-816, T-AUD-873, T-AUD-887, T-AUD-889, T-AUD-892, T-AUD-894, T-AUD-897, T-AUD-899, T-AUD-900, T-AUD-901, T-AUD-905, T-AUD-906, T-AUD-907, T-AUD-910, T-AUD-911, T-AUD-916
