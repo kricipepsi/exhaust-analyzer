@@ -439,22 +439,22 @@ faults:
     signature:
       hc:  { min: 400, max: 1200 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1
       co:  { min: 3.5, max: 7.0 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2
-      co2: { min: 8.0, max: 10.5 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.3
+      co2: { min: 10.5, max: 13.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3
       o2:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4
       nox: { min: 0,   max: 10 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5
-      lambda: { min: 0.75, max: 0.88 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6
+      lambda: { min: 0.82, max: 0.91 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6
     differentiator_edges: []
 
   CAM_TIMING_RETARDED_MAF:
     citation: "GAS_WIKI §7.24"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 300, max: 900 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1
+      hc:  { min: 300, max: 1500 }    # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.1
       co:  { min: 0.10, max: 0.50 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2
-      co2: { min: 9.0, max: 11.5 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.3
-      o2:  { min: 2.0, max: 4.5 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4
+      co2: { min: 11.5, max: 14.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3
+      o2:  { min: 2.0, max: 5.0 }     # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4
       nox: { min: 0,   max: 15 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5
-      lambda: { min: 1.08, max: 1.18 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6
+      lambda: { min: 1.05, max: 1.18 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6
     differentiator_edges: []
 
   CAM_TIMING_ADVANCED:
@@ -463,8 +463,8 @@ faults:
     signature:
       hc:  { min: 250, max: 600 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1
       co:  { min: 0.20, max: 0.80 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2
-      co2: { min: 10.0, max: 12.5 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.3
-      o2:  { min: 1.20, max: 2.50 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4
+      co2: { min: 13.0, max: 15.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3
+      o2:  { min: 1.00, max: 2.50 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4
       nox: { min: 10,   max: 40 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5
       lambda: { min: 1.03, max: 1.08 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6
     differentiator_edges: []
