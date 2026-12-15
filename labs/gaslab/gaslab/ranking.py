@@ -230,7 +230,7 @@ def rank_candidates(
             ]
         return [_candidate_score(signature.value, MatchType.DEFINITIVE, reading, faults)]
 
-    candidates = _matching_fault_candidates(reading, engine_state, ontology)
+    candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
     candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high)
     if not candidates:
         return [_fallback_score()]
