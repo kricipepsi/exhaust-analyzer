@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-913",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-913_logic_fix_dtc_dna_view_model_absent_913(1).md",
+  "date": "2026-12-16",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "The model= argument of _build_dtc_dna_view is at composition.py:836, not near :770.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-913_logic_fix_dtc_dna_view_model_absent_913(1).md:40",
+      "task_says": "In `apps/wired/wired/composition.py` `_build_dtc_dna_view` (near `:770`), stop passing `str(vin_dna.get(\"model\") or \"\")`",
+      "tree_says": "836:        model=str(vin_dna.get(\"model\") or \"\"),",
+      "settling_command": "grep -n 'model=str(vin_dna.get(\"model\")' apps/wired/wired/composition.py",
+      "settling_output": "836:        model=str(vin_dna.get(\"model\") or \"\"),",
+      "severity": "soft",
+      "chosen_interpretation": "The literal is unique and sits inside _build_dtc_dna_view; edit it at :836.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "An existing test pins the D4 defect and fails after R1; re-pinned under R3 in its own commit.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-913_logic_fix_dtc_dna_view_model_absent_913(1).md:42",
+      "task_says": "An existing test that asserts the T-AUD-779 D4 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding.",
+      "tree_says": "28:    assert view.model == \"\"",
+      "settling_command": "grep -n 'assert view.model == \"\"' apps/wired/tests/test_t_aud_4d_dtc_dna_view.py",
+      "settling_output": "28:    assert view.model == \"\"",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pin line 28 to `assert view.model is None` in a separate commit that names test_t_aud_4d_dtc_dna_view.py.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline verification run; red test written; no stop taken"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit the D4 probe"],
+  "dispatch_rounds_spent": 1
+}
