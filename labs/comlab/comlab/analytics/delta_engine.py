@@ -316,11 +316,14 @@ class DeltaEngine:
     ) -> DeltaValidityVerdict:
         """Both frames must pass vsum / dilution / RPM-settle before a delta is trusted."""
         gas = request.gas_lab_output
-        low_valid, low_reason = DeltaEngine._frame_gas_valid(
-            gas.gas_hc, gas.gas_co, gas.gas_co2, gas.gas_o2, gas.gas_nox
-        )
+        if gas is None:  # T-AUD-774 D2: no low-frame gas reading (will_not_start) -> not gas-gated, as an absent channel
+            low_valid, low_reason = DeltaEngine._frame_gas_valid(None, None, None, None, None)
+        else:
+            low_valid, low_reason = DeltaEngine._frame_gas_valid(
+                gas.gas_hc, gas.gas_co, gas.gas_co2, gas.gas_o2, gas.gas_nox
+            )
         # GASLab's own triangle-gate verdict on the low frame is authoritative when present.
-        if gas.sample_validity == SampleValidity.INVALID:
+        if gas is not None and gas.sample_validity == SampleValidity.INVALID:
             low_valid, low_reason = False, "low frame sample_validity=INVALID"
 
         elev_valid, elev_reason = DeltaEngine._frame_gas_valid(
@@ -476,6 +479,8 @@ class DeltaEngine:
             return DeltaGasResult(gas_profile="ABSTAIN")  # wiki: SWEEP_MANIFEST §7 — band mismatch
 
         gas = request.gas_lab_output
+        if gas is None:
+            return DeltaGasResult(gas_profile="ABSTAIN")  # T-AUD-774 D2: no low-frame gas reading, no gas delta
         d_hc = DeltaEngine._isub(frame.gas_hc, gas.gas_hc)
         d_co = DeltaEngine._fsub(frame.gas_co, gas.gas_co)
         d_co2 = DeltaEngine._fsub(frame.gas_co2, gas.gas_co2)
