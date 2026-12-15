@@ -28,37 +28,37 @@ K0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,b129dac01f,,"""_psi"
 K0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,5c2bcb1c62,,"""_inhg"":  (""_kpa"", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa"
 K0028,labs/obdlab/obdlab/core/pid_ingestion_validator.py,24,34302feb23,,"""_lbmin"": (""_gps"", lambda v: v * 453.59237 / 60.0),      # wiki: §3.2 — lb/min → g/s (1 lb = 453.59237 g exactly; T-AUD-610)"
 K0029,labs/obdlab/obdlab/core/pid_ingestion_validator.py,27,d9f86a9b89,,"_DNA_RPM_HEADROOM = 1.05  # design parameter, no wiki source (T-AUD-706) — 5% headroom for redline overshoot"
-K0030,labs/obdlab/obdlab/core/pid_ingestion_validator.py,140,bad6823312,NON_DOMAIN,if cell_idx < 0:  # wiki: research/chunks/fuel-trim/13
-K0031,labs/obdlab/obdlab/core/pid_ingestion_validator.py,145,af4417ec66,,if ltft_val < -100.0 or ltft_val > 99.22:  # wiki: research/chunks/fuel-trim/13
-K0032,labs/obdlab/obdlab/core/pid_ingestion_validator.py,190,7127faccff,NON_DOMAIN,if cyl_idx < 1:  # wiki: research/chunks/fuel-trim/17
-K0033,labs/obdlab/obdlab/core/pid_ingestion_validator.py,195,324eb525bd,NON_DOMAIN,if cnt_val < 0:  # wiki: research/chunks/fuel-trim/17
-K0034,labs/obdlab/obdlab/core/pid_ingestion_validator.py,292,e3b97bcc0d,NON_DOMAIN,"number_of_banks = inputs.get(""number_of_banks"", 1)"
-K0035,labs/obdlab/obdlab/core/pid_ingestion_validator.py,300,440bc885a2,NON_DOMAIN,"if field in (""shrtft2"", ""longft2"") and number_of_banks != 2:"
-K0036,labs/obdlab/obdlab/core/pid_ingestion_validator.py,359,7b2d988431,NON_DOMAIN,"if inputs.get(""number_of_banks"", 1) != 1:"
+K0030,labs/obdlab/obdlab/core/pid_ingestion_validator.py,151,bad6823312,NON_DOMAIN,if cell_idx < 0:  # wiki: research/chunks/fuel-trim/13
+K0031,labs/obdlab/obdlab/core/pid_ingestion_validator.py,156,af4417ec66,,if ltft_val < -100.0 or ltft_val > 99.22:  # wiki: research/chunks/fuel-trim/13
+K0032,labs/obdlab/obdlab/core/pid_ingestion_validator.py,203,7127faccff,NON_DOMAIN,if cyl_idx < 1:  # wiki: research/chunks/fuel-trim/17
+K0033,labs/obdlab/obdlab/core/pid_ingestion_validator.py,208,324eb525bd,NON_DOMAIN,if cnt_val < 0:  # wiki: research/chunks/fuel-trim/17
+K0034,labs/obdlab/obdlab/core/pid_ingestion_validator.py,306,e3b97bcc0d,NON_DOMAIN,"number_of_banks = inputs.get(""number_of_banks"", 1)"
+K0035,labs/obdlab/obdlab/core/pid_ingestion_validator.py,314,440bc885a2,NON_DOMAIN,"if field in (""shrtft2"", ""longft2"") and number_of_banks != 2:"
+K0036,labs/obdlab/obdlab/core/pid_ingestion_validator.py,375,7b2d988431,NON_DOMAIN,"if inputs.get(""number_of_banks"", 1) != 1:"
 K0037,labs/obdlab/obdlab/core/semantic_consistency_checker.py,18,0997316386,,"_TRIM_MIN = -100.0   # SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; a railed trim reads at these limits (T-AUD-24a, amends T-W-6)"
 K0038,labs/obdlab/obdlab/core/semantic_consistency_checker.py,19,a9122bca88,,"_TRIM_MAX = 99.22    # SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; a railed trim reads at these limits (T-AUD-24a, amends T-W-6)"
 K0039,labs/obdlab/obdlab/core/semantic_consistency_checker.py,21,e385736b42,,_CUTOFF_ECT_COLD = 75         # wiki: §4.1 — thermal gate cutoff (°C)
 K0040,labs/obdlab/obdlab/core/semantic_consistency_checker.py,22,5bb35bbc2c,,_CUTOFF_ECT_CLOSED = 80       # wiki: §4 — closed-loop expected threshold (°C)
 K0041,labs/obdlab/obdlab/core/semantic_consistency_checker.py,23,58a809e3da,,_CUTOFF_VSS = 10              # wiki: §4 — VSS km/h for Physics_Gate_1
 K0042,labs/obdlab/obdlab/core/semantic_consistency_checker.py,24,6f5e196437,,_CUTOFF_RPM_STALLED = 400     # wiki: §4 — stalled engine RPM for Physics_Gate_1
-K0043,labs/obdlab/obdlab/core/sensor_signal_translator.py,138,14b6260786,,"ve_pct_val: float = 0.0  # design parameter, no wiki source (T-AUD-706) — 0.0 sentinel when analytics frozen; ve_validity==UNKNOWN suppresses router use"
-K0044,labs/obdlab/obdlab/core/sensor_signal_translator.py,146,446cfe9ef7,,"ve_pct_val = ve_pct_raw or 0.0  # design parameter, no wiki source (T-AUD-706) — None guard; 0.0 sentinel when None"
-K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,160,97945ed43e,,total_trim = 0.0
-K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,169,f437cc729a,,"semantic_gates_passed=(len(gates_passed) == 3),"
-K0047,labs/obdlab/obdlab/core/sensor_signal_translator.py,207,fd0f1728d7,NON_DOMAIN,and rpm_val > 0
-K0048,labs/obdlab/obdlab/core/sensor_signal_translator.py,229,5c3c7ad2b9,NON_DOMAIN,"number_of_banks = sanitized.get(""number_of_banks"", 1)"
-K0049,labs/obdlab/obdlab/core/sensor_signal_translator.py,236,816db9f8b9,,"calculated_engine_load_pct=sanitized.get(""calculated_engine_load_pct"", 0.0),"
-K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,239,90eb5e460e,,"shrtft1=sanitized.get(""shrtft1"", 0.0),"
-K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,240,324f4490df,,"longft1=sanitized.get(""longft1"", 0.0),"
-K0052,labs/obdlab/obdlab/core/sensor_signal_translator.py,241,d449336baa,NON_DOMAIN,"shrtft2=sanitized.get(""shrtft2"") if number_of_banks == 2 else None,"
-K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,242,e0433bb36c,NON_DOMAIN,"longft2=sanitized.get(""longft2"") if number_of_banks == 2 else None,"
-K0054,labs/obdlab/obdlab/core/sensor_signal_translator.py,256,b2f989b4e7,,"intake_air_temp_c=sanitized.get(""intake_air_temp_c"", 25.0),"
-K0055,labs/obdlab/obdlab/core/sensor_signal_translator.py,257,338760846d,,"throttle_pos_pct=sanitized.get(""throttle_pos_pct"", 0.0),"
-K0056,labs/obdlab/obdlab/core/sensor_signal_translator.py,258,047288df3d,,"control_module_voltage_v=sanitized.get(""control_module_voltage_v"", 14.0),"
+K0043,labs/obdlab/obdlab/core/sensor_signal_translator.py,139,14b6260786,,"ve_pct_val: float = 0.0  # design parameter, no wiki source (T-AUD-706) — 0.0 sentinel when analytics frozen; ve_validity==UNKNOWN suppresses router use"
+K0044,labs/obdlab/obdlab/core/sensor_signal_translator.py,147,446cfe9ef7,,"ve_pct_val = ve_pct_raw or 0.0  # design parameter, no wiki source (T-AUD-706) — None guard; 0.0 sentinel when None"
+K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,161,97945ed43e,,total_trim = 0.0
+K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,170,f437cc729a,,"semantic_gates_passed=(len(gates_passed) == 3),"
+K0047,labs/obdlab/obdlab/core/sensor_signal_translator.py,213,fd0f1728d7,NON_DOMAIN,and rpm_val > 0
+K0048,labs/obdlab/obdlab/core/sensor_signal_translator.py,235,5c3c7ad2b9,NON_DOMAIN,"number_of_banks = sanitized.get(""number_of_banks"", 1)"
+K0049,labs/obdlab/obdlab/core/sensor_signal_translator.py,242,816db9f8b9,,"calculated_engine_load_pct=sanitized.get(""calculated_engine_load_pct"", 0.0),"
+K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,245,90eb5e460e,,"shrtft1=sanitized.get(""shrtft1"", 0.0),"
+K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,246,324f4490df,,"longft1=sanitized.get(""longft1"", 0.0),"
+K0052,labs/obdlab/obdlab/core/sensor_signal_translator.py,247,d449336baa,NON_DOMAIN,"shrtft2=sanitized.get(""shrtft2"") if number_of_banks == 2 else None,"
+K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,248,e0433bb36c,NON_DOMAIN,"longft2=sanitized.get(""longft2"") if number_of_banks == 2 else None,"
+K0054,labs/obdlab/obdlab/core/sensor_signal_translator.py,262,b2f989b4e7,,"intake_air_temp_c=sanitized.get(""intake_air_temp_c"", 25.0),"
+K0055,labs/obdlab/obdlab/core/sensor_signal_translator.py,263,338760846d,,"throttle_pos_pct=sanitized.get(""throttle_pos_pct"", 0.0),"
+K0056,labs/obdlab/obdlab/core/sensor_signal_translator.py,264,047288df3d,,"control_module_voltage_v=sanitized.get(""control_module_voltage_v"", 14.0),"
 K0057,labs/obdlab/obdlab/core/state_bucketing.py,143,5a1d9eb92a,,"tolerance_pct = cond.get(""tolerance_pct"", 10)"
 K0058,labs/obdlab/obdlab/core/state_bucketing.py,144,4d9fe80f10,,margin = value * (tolerance_pct / 100.0)
-K0059,labs/obdlab/obdlab/core/trim_vector_aggregator.py,45,f59576fa16,NON_DOMAIN,"banks = sanitized_pids.get(""number_of_banks"", 1)"
-K0060,labs/obdlab/obdlab/core/trim_vector_aggregator.py,46,a45320775b,NON_DOMAIN,if banks != 2:
+K0059,labs/obdlab/obdlab/core/trim_vector_aggregator.py,46,f59576fa16,NON_DOMAIN,"banks = sanitized_pids.get(""number_of_banks"", 1)"
+K0060,labs/obdlab/obdlab/core/trim_vector_aggregator.py,47,a45320775b,NON_DOMAIN,if banks != 2:
 K0061,labs/obdlab/obdlab/core/ve_engine.py,27,91b3a743a0,,MM_AIR: float = 28.97
 K0062,labs/obdlab/obdlab/core/ve_engine.py,29,1144e8a1d8,,R_GAS: float = 8.314
 K0063,labs/obdlab/obdlab/core/ve_engine.py,31,5774fbbb11,,K_OFFSET: float = 273.15
@@ -73,13 +73,13 @@ K0071,labs/obdlab/obdlab/core/ve_engine.py,47,77c8f7de8e,,_CUTOFF_MAP_COLLAPSE =
 K0072,labs/obdlab/obdlab/core/ve_engine.py,48,dfa897fd36,,_CUTOFF_VE_CONTAMINATION = 65.0  # wiki: §6.4 — VE% below which MAF contamination triggers
 K0073,labs/obdlab/obdlab/core/ve_engine.py,49,20bba29145,,_CUTOFF_TFT_CONTAMINATION = 15.0  # wiki: OBDLab_KG_Wiki.md §10.3 — TFT > 15% for MAF contamination
 K0074,labs/obdlab/obdlab/core/ve_engine.py,50,221169f799,,_CUTOFF_VE_SKEW = 85.0         # wiki: §6.4 (T-AUD-96) — VE% above which sensor skew triggers
-K0075,labs/obdlab/obdlab/core/ve_engine.py,123,f8d41f19ca,NON_DOMAIN,if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None:
+K0075,labs/obdlab/obdlab/core/ve_engine.py,123,b14d480956,NON_DOMAIN,if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
 K0076,labs/obdlab/obdlab/core/ve_engine.py,129,9045bb94af,,"ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
-K0077,labs/obdlab/obdlab/core/ve_engine.py,148,7c7cc30776,NON_DOMAIN,if map_kpa is None or rpm is None or rpm == 0 or displacement is None:
+K0077,labs/obdlab/obdlab/core/ve_engine.py,148,91b66e022e,NON_DOMAIN,if map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
 K0078,labs/obdlab/obdlab/core/ve_engine.py,158,2fa69e47ac,,"iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)"
 K0079,labs/obdlab/obdlab/core/ve_engine.py,161,e29f1df1ff,,map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
 K0080,labs/obdlab/obdlab/core/ve_engine.py,166,72c2d9e8dc,,"ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)"
-K0081,labs/obdlab/obdlab/core/ve_engine.py,186,d1d0f33ea9,NON_DOMAIN,if maf is None or rpm is None or rpm == 0 or displacement is None:
+K0081,labs/obdlab/obdlab/core/ve_engine.py,186,0e0e87d686,NON_DOMAIN,if maf is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
 K0082,labs/obdlab/obdlab/core/ve_engine.py,196,2fa69e47ac,,"iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)"
 K0083,labs/obdlab/obdlab/core/ve_engine.py,200,140a87587b,,/ ((rpm / 60.0) * (displacement / 2.0) * MM_AIR * target_ve)
 K0084,labs/obdlab/obdlab/core/ve_engine.py,203,c84a5a63bb,,"ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, 25.0 if iat is None else iat)"
@@ -110,10 +110,10 @@ K0108,labs/dtclab/dtclab/core/freeze_frame_extractor.py,166,981bebe0dd,,"and rpm
 K0109,labs/dtclab/dtclab/core/historical_context_classifier.py,27,a9f38026b1,,if coolant_temp_c < 60:  # wiki: DTC_VOCABULARY.md §9
 K0110,labs/dtclab/dtclab/core/historical_context_classifier.py,30,967147ece5,,if engine_rpm < 1000 and calculated_load_pct < 30:  # wiki: DTC_VOCABULARY.md §9; TW0108 (T-AUD-92)
 K0111,labs/dtclab/dtclab/core/historical_context_classifier.py,33,1fc7b18779,,if engine_rpm > 2000 and calculated_load_pct > 70:  # wiki: DTC_VOCABULARY.md §9; TW0033 (T-AUD-92)
-K0112,labs/dtclab/dtclab/core/mode06_evaluator.py,46,fc5ecf9566,NON_DOMAIN,if margin_pct <= 0:
-K0113,labs/dtclab/dtclab/core/mode06_evaluator.py,49,99e47a5c01,,if margin_pct <= 15:
-K0114,labs/dtclab/dtclab/core/mode06_evaluator.py,66,a56f65ea41,,@functools.lru_cache(maxsize=4)
-K0115,labs/dtclab/dtclab/core/mode06_evaluator.py,112,0f2f043906,NON_DOMAIN,mid_hex = parts[1]  # the MID hex component
+K0112,labs/dtclab/dtclab/core/mode06_evaluator.py,47,fc5ecf9566,NON_DOMAIN,if margin_pct <= 0:
+K0113,labs/dtclab/dtclab/core/mode06_evaluator.py,50,99e47a5c01,,if margin_pct <= 15:
+K0114,labs/dtclab/dtclab/core/mode06_evaluator.py,67,a56f65ea41,,@functools.lru_cache(maxsize=4)
+K0115,labs/dtclab/dtclab/core/mode06_evaluator.py,117,0f2f043906,NON_DOMAIN,mid_hex = parts[1]  # the MID hex component
 K0116,labs/dtclab/dtclab/ranking.py,75,f4e828dfdc,,_DNA_FACTOR_HIGH: float = 1.0     # wiki: 12_ranking_discriminator.md §12.6 — gate holds; full confidence
 K0117,labs/dtclab/dtclab/ranking.py,76,c66371195b,,_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: 12_ranking_discriminator.md §12.6 — downgrade (partial DNA)
 K0118,labs/dtclab/dtclab/ranking.py,77,b9039c5da2,,_DNA_FACTOR_NONE: float = 0.5     # wiki: 12_ranking_discriminator.md §12.6 — pure DTC pattern (no DNA)
