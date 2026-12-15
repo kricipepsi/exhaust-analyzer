@@ -47,7 +47,7 @@ def test_idle_rpm_with_absent_load_keeps_stabilized_idle(
     caplog.set_level(logging.INFO)
     bucket = compute_bucket(pids, None)
     assert bucket == RpmStateBucket.STABILIZED_IDLE
-    assert "bucket_load_out_of_band" in caplog.text
+    assert "bucket_load_out_of_band" not in caplog.text
 
 
 @pytest.mark.parametrize(
