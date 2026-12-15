@@ -17,17 +17,16 @@ from comlab.schemas.ingestion import (
     DTCLabPayload as COMDTCLabPayload,
 )
 from comlab.schemas.ingestion import (
-    FreezeFramePIDs,
-    OrchestratorInboundRequest,
-    SessionMetadata,
-    UserInputEchoAudit,
-    UserInputEchoFieldGroup,
-)
-from comlab.schemas.ingestion import (
     GasLabPayload as COMGasLabPayload,
 )
 from comlab.schemas.ingestion import (
     OBDLiveDataPayload as COMOBDLiveDataPayload,
+)
+from comlab.schemas.ingestion import (
+    OrchestratorInboundRequest,
+    SessionMetadata,
+    UserInputEchoAudit,
+    UserInputEchoFieldGroup,
 )
 from comlab.schemas.response import OrchestratorFinalUIOutput
 from comlab.schemas.vocabulary import (
@@ -677,9 +676,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
     """Run OBDLab and map its output into COMLab's ``OBDLiveDataPayload`` mirror."""
     with span("lab.obdlab.translate"):
         obd_payload = SensorSignalTranslator().translate(obd_inputs, _build_obd_dna_view(vin_dna))
-    freeze_frame = None
-    if obd_payload.freeze_frame_pids:
-        freeze_frame = FreezeFramePIDs(**obd_payload.freeze_frame_pids)
 
     return COMOBDLiveDataPayload(
         engine_warmed=obd_payload.engine_warmed,
@@ -709,8 +705,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         fuel_system_status=_enum_value(obd_payload.fuel_system_status),
         # consumer: registry/integration_shim._open_loop (v2, T-COMA-13)
         # maf_status/map_status: not mirrored, no reader (F-C4-5, T-AUD-4p)
-        freeze_frame_pids=freeze_frame,
-        # consumer: fault_atlas_router SF-001/002/003/006/007/009 O2-voltage evidence
         mode06_catalyst_margin_pct=_raw_obd_value(obd_inputs, "mode06_catalyst_margin_pct"),
         catalyst_index_ratio=_raw_obd_value(obd_inputs, "catalyst_index_ratio"),
         stft_idle_pct=_raw_obd_value(obd_inputs, "stft_idle_pct"),

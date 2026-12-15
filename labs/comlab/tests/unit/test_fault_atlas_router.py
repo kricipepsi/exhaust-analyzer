@@ -22,7 +22,6 @@ from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
 from comlab.schemas.ingestion import (
     DTCLabPayload,
-    FreezeFramePIDs,
     FreezeFrameRecord,
     GasLabPayload,
     Mode06MonitorResult,
@@ -137,12 +136,6 @@ def _make_request(
             longft1=obd_longft1,
             mass_airflow_gps=obd_mass_airflow_gps,
             coolant_temp_c=obd_coolant_temp_c,
-            freeze_frame_pids=FreezeFramePIDs(
-                calculated_engine_load_pct=0.0,
-                freeze_frame_engine_rpm=0,
-                o2_voltage=obd_o2_voltage,
-                o2_downstream=obd_o2_downstream,
-            ),
         ),
         dtc_lab_output=DTCLabPayload(
             active_mil=active_mil,
@@ -403,12 +396,6 @@ def test_obd_live_data_payload_mirrors_named_obd_evidence() -> None:
         longft1=10.0,
         mass_airflow_gps=3.6,
         coolant_temp_c=59.0,
-        freeze_frame_pids=FreezeFramePIDs(
-            calculated_engine_load_pct=0.0,
-            freeze_frame_engine_rpm=0,
-            o2_voltage=0.08,
-            o2_downstream=0.72,
-        ),
     )
 
     assert payload.shrtft1 == 20.0

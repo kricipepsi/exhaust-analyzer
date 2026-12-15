@@ -13,7 +13,6 @@ from uuid import UUID
 from comlab.core.lab_pipeline_aggregator import LabPipelineAggregator
 from comlab.schemas.ingestion import (
     DTCLabPayload,
-    FreezeFramePIDs,
     FreezeFrameRecord,
     GasLabPayload,
     OBDLiveDataPayload,
@@ -60,10 +59,6 @@ def _fixed_misfire_request() -> OrchestratorInboundRequest:
             longft1=0.0,
             mass_airflow_gps=3.5,
             coolant_temp_c=85.0,
-            freeze_frame_pids=FreezeFramePIDs(
-                calculated_engine_load_pct=25.0,
-                freeze_frame_engine_rpm=800,
-            ),
         ),
         dtc_lab_output=DTCLabPayload(
             active_mil=True,
