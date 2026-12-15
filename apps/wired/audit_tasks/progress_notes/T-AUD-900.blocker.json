@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-900",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-900_logic_fix_power_loss_docstring_8cyl_900(1).md",
+  "date": "2026-12-16",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R2 says the module docstring holds the 8-cyl reference line; it is in the PowerLossAnalytics class docstring.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-900_logic_fix_power_loss_docstring_8cyl_900(1).md:41",
+      "task_says": "and the module docstring contains `-> 11.7%`",
+      "tree_says": "33:        8-cyl same chemistry                                         -> 11.6%  (inside class PowerLossAnalytics docstring, lines 29-35; module docstring lines 1-20 has no reference cases)",
+      "settling_command": "grep -n -e 8-cyl -e '^class ' labs/comlab/comlab/analytics/power_loss_analytics.py",
+      "settling_output": "28:class PowerLossAnalytics:\n33:        8-cyl same chemistry                                         -> 11.6%",
+      "severity": "soft",
+      "chosen_interpretation": "The test checks PowerLossAnalytics.__doc__ (the line the triage row cites at :33), not the module __doc__.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The base comlab count differs from the authored count, because parallel rows added tests on the shared branch.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-900_logic_fix_power_loss_docstring_8cyl_900(1).md:95",
+      "task_says": "Step 1: base `1273 passed, 5 skipped` at authoring",
+      "tree_says": "1284 passed, 5 skipped (an earlier run during a parallel edit to registry/integration_shim.py: 2 failed, 1282 passed, 5 skipped; not reproduced)",
+      "settling_command": "cd labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q -rfE | tail -1",
+      "settling_output": "1284 passed, 5 skipped in 19.37s",
+      "severity": "soft",
+      "chosen_interpretation": "Use 1284 passed, 5 skipped as the measured base. The after-state must be base + 2 new tests, with no failed or error.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Not stopped: baseline, red gate, fix, mutant check and full suite all done"],
+  "not_done": ["Probe audit/logic_20261213/probes/T-AUD-774/D9.py stays REPRO by design (R1); Cowork re-cuts it"],
+  "cheats_declined": ["Did not edit the probe; did not change code to return 11.6"],
+  "dispatch_rounds_spent": 1
+}
