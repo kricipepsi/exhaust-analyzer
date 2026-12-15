@@ -40,6 +40,9 @@ from obdlab.schemas.vocabulary import (
 
 logger = logging.getLogger(__name__)
 
+# Required PIDs (T-AUD-845): the translator rejects a frame without any of them.
+_REQUIRED_PIDS = ("engine_rpm", "coolant_temp_c", "shrtft1", "longft1")
+
 # Path to physical_sensor_bounds.json (same dir as obd_translation_rules.yaml)
 _BOUNDS_PATH = (
     Path(__file__).resolve().parent.parent
@@ -105,6 +108,11 @@ class SensorSignalTranslator:
         sanitized = self._validator.validate_and_convert(
             raw_user_inputs, dna_view=dna_view,
         )
+        # Required PIDs (T-AUD-845, T-AUD-674 D13): absent is a typed rejection, never a KeyError
+        # or a fabricated cold-trim 0.0; the same four keys wired requires (_OBD_REQUIRED_KEYS).
+        missing = [k for k in _REQUIRED_PIDS if sanitized.get(k) is None]
+        if missing:
+            raise PIDValidationError(f"required PID(s) absent: {', '.join(missing)}")
 
         # [2] State bucketing (§8.2) — compute early so Physics Gate 3
         # can read rpm_state_bucket (F-O7 fix). Thermal gate may override below.
@@ -242,8 +250,8 @@ class SensorSignalTranslator:
             calculated_engine_load_pct=sanitized.get("calculated_engine_load_pct"),
             mass_airflow_gps=sanitized.get("mass_airflow_gps"),
             manifold_vacuum_kpa=sanitized.get("manifold_vacuum_kpa"),
-            shrtft1=sanitized.get("shrtft1", 0.0),
-            longft1=sanitized.get("longft1", 0.0),
+            shrtft1=sanitized["shrtft1"],
+            longft1=sanitized["longft1"],
             shrtft2=sanitized.get("shrtft2") if number_of_banks == 2 else None,
             longft2=sanitized.get("longft2") if number_of_banks == 2 else None,
             total_trim_correction_delta=total_trim,
