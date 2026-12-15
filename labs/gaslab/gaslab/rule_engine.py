@@ -288,6 +288,7 @@ def _definitive_match(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    validity: SampleValidity | None = None,
 ) -> tuple[ChemicalSignature, SampleValidity] | None:
     """Return any pre-bound-match definitive traversal result.
 
@@ -312,7 +313,8 @@ def _definitive_match(
         else:
             return ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID
 
-    validity = sample_validity(reading)
+    if validity is None:  # T-AUD-830: classify() passes its EXTERNAL_O2_SUSPECT upgrade; never recompute it away
+        validity = sample_validity(reading)
     if validity == SampleValidity.INVALID:
         return ChemicalSignature.SAMPLE_INVALID, validity
 
@@ -494,6 +496,7 @@ def classify(
         block_test_passed=block_test_passed,
         reading_high=reading_high,
         fuel_trim=fuel_trim,
+        validity=validity,
     )
     if definitive is not None:
         return definitive
