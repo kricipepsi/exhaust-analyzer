@@ -59,8 +59,9 @@ Write the v7 CSV row of each VIABLE case and each applied FIX. Done is `### Veri
      diesel or another non-petrol fuel; or it diagnoses cold start (no cold-start diagnosis); or an impossible value
      cannot be corrected from a source. An `own-wiki-derived` source needs a `primary-cited` second source for
      `VIABLE`; without one the case is `FIX` (with that source found) or `DROP`. A candidate with scope `basic` in SPEC (f) is audited like the rest; note `basic` in its reason.
-     A missing `rpm` (`O_REQUIRED`) follows SPEC (g) R-IDLE: `rpm` = `vin_idle_rpm_low` as a FIX when the document
-     describes an idle reading.
+     SPEC (g) binds and overrides this step where they differ: R-IDLE (`rpm` = `vin_idle_rpm_low`), R-STATE (state
+     from the document; default confidence band; a missing band is never a DROP reason), R-OBD-PARTIAL (gas-only
+     FIX) and R-WIKI (`wiki-dispute` tag). Read SPEC (g) before the first case.
 - **R4 Verdict file.** `S15.md`: a short header paragraph, then one Markdown table with the columns
   `case_id | verdict | source_path | source_trust | rulings | reason`, one line per R1 id, in R1 order. `rulings` is a
   comma list of `T-AUD-` ids or `none`. A FIX or DROP `reason` cites a formula, a check name with its values, or a

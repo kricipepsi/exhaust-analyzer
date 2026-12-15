@@ -17,7 +17,7 @@ NONE. Generated with the other 17 slice files from one template (`recheck/scratc
 | step | state | evidence |
 |---|---|---|
 | step 1 | RAN | check_case output on the slice ids at authoring |
-| step 2 | RAN | `S17.md missing` at authoring |
+| step 2 | RAN | check_slice.py 17 at authoring |
 | step 3 | DEFERRED | needs S17.csv |
 | step 4 | DEFERRED | see Verification |
 
