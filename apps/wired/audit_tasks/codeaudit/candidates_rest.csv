@@ -52,8 +52,8 @@ K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,248,e0433bb36c,NON_DOM
 K0054,labs/obdlab/obdlab/core/sensor_signal_translator.py,262,b2f989b4e7,,"intake_air_temp_c=sanitized.get(""intake_air_temp_c"", 25.0),"
 K0055,labs/obdlab/obdlab/core/sensor_signal_translator.py,263,338760846d,,"throttle_pos_pct=sanitized.get(""throttle_pos_pct"", 0.0),"
 K0056,labs/obdlab/obdlab/core/sensor_signal_translator.py,264,047288df3d,,"control_module_voltage_v=sanitized.get(""control_module_voltage_v"", 14.0),"
-K0057,labs/obdlab/obdlab/core/state_bucketing.py,143,5a1d9eb92a,,"tolerance_pct = cond.get(""tolerance_pct"", 10)"
-K0058,labs/obdlab/obdlab/core/state_bucketing.py,144,4d9fe80f10,,margin = value * (tolerance_pct / 100.0)
+K0057,labs/obdlab/obdlab/core/state_bucketing.py,146,5a1d9eb92a,,"tolerance_pct = cond.get(""tolerance_pct"", 10)"
+K0058,labs/obdlab/obdlab/core/state_bucketing.py,147,4d9fe80f10,,margin = value * (tolerance_pct / 100.0)
 K0059,labs/obdlab/obdlab/core/trim_vector_aggregator.py,46,f59576fa16,NON_DOMAIN,"banks = sanitized_pids.get(""number_of_banks"", 1)"
 K0060,labs/obdlab/obdlab/core/trim_vector_aggregator.py,47,a45320775b,NON_DOMAIN,if banks != 2:
 K0061,labs/obdlab/obdlab/core/ve_engine.py,27,91b3a743a0,,MM_AIR: float = 28.97
