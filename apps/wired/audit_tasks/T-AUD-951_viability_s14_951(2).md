@@ -101,6 +101,9 @@ Expected: `checked`, and no `MISSING` or `EXISTS` line.
 2. `repo/apps/wired/audit_tasks/progress_notes/T-AUD-951.md` and `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-951.md`
    (commit 2). The RESULT gives the verdict counts.
 
+Commit with `git commit -m <msg> -- <paths>` (pathspec): parallel slice rows share one git index, and a bare
+`git commit` after `git add` takes another row's staged files.
+
 ### Files to touch ###
 - `repo/apps/wired/audit_tasks/testcsv_v7/slices/S14.md` (CREATE)
 - `repo/apps/wired/audit_tasks/testcsv_v7/slices/S14.csv` (CREATE)
