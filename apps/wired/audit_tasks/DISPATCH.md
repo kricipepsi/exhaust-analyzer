@@ -16,9 +16,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-979` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | lean vs o2 bias high 979 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
+| `T-AUD-983` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | ranking trim parity 983 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
 
@@ -26,14 +26,14 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## What each one does
 
-**`T-AUD-979` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A truly lean idle reading is classified `LEAN_MIXTURE`, and `O2_SENSOR_BIASED_HIGH` wins only when the fuel trim says the ECU is leaning the engine (negative trim).
-  `repo\apps\wired\audit_tasks/T-AUD-979_lean_vs_o2_bias_high_979(3).md`
-
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
+
+**`T-AUD-983` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `gaslab.ranking.rank_candidates` and `classify_top3` take the fuel trim and apply the same trim logic as `rule_engine.classify`, so the ranked list leads with the signature `classify()` returns for a
+  `repo\apps\wired\audit_tasks/T-AUD-983_ranking_trim_parity_983(2).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
@@ -43,6 +43,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-979
-- **2/5** — 2: T-AUD-756, T-AUD-805
+- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-983
 - **1/5** — 2: T-AUD-816, T-AUD-873
