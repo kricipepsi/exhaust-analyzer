@@ -22,6 +22,13 @@ def main() -> int:
                 if kw.arg == "disposition" and not (isinstance(kw.value, ast.Constant)
                                                     and kw.value.value != "relabel"):
                     producers += 1
+    # Re-cut by Cowork (T-AUD-906): removing the unproduced 'relabel' disposition is the other accepted fix.
+    relabel_declared = any(
+        isinstance(n, ast.Constant) and n.value == "relabel" for n in ast.walk(tree)
+    )
+    if producers == 0 and not relabel_declared:
+        print("NOREPRO D5 the 'relabel' disposition is gone (no producer needed)")
+        return 1
     if producers == 0:
         print("REPRO D5 CaseMeta(disposition='relabel' or relabel_to=...) producers=0 "
               "vs >=1 (Disposition literal, relabel_count, main() keeps 'relabel' rows)")

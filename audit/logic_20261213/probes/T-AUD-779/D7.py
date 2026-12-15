@@ -34,6 +34,13 @@ DEFS = {
 
 def main() -> int:
     hits = references("DTCSeverityClass", DEFS)
+    # Re-cut by Cowork (T-AUD-916): the area row also accepts a 'reserved' note in the DTCState form.
+    if str(ROOT / "labs/dtclab") not in sys.path:
+        sys.path.insert(0, str(ROOT / "labs/dtclab"))
+    from dtclab.schemas.vocabulary import DTCSeverityClass
+    if "reserved contract surface" in (DTCSeverityClass.__doc__ or ""):
+        print("NOREPRO D7 DTCSeverityClass carries the reserved-surface note")
+        return 1
     if not hits:
         print(
             "REPRO D7 DTCSeverityClass: 0 references outside its two declarations and the COMLab re-export "
