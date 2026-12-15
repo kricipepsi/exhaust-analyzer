@@ -74,7 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/comlab/comlab/analytics/delta_engine.py` (MODIFY: the R1 fix only)
 - `repo/labs/comlab/tests/test_t_aud_774_d6.py` (CREATE)
-- `repo/labs/comlab/tests` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/labs/comlab/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-899.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-899.md` (CREATE)
 

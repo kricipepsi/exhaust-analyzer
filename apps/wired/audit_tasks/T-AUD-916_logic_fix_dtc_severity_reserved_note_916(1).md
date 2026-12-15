@@ -74,7 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/dtclab/dtclab/schemas/vocabulary.py` (MODIFY: the docstring only)
 - `repo/labs/dtclab/tests/unit/test_t_aud_779_d7.py` (CREATE)
-- `repo/labs/dtclab/tests/unit` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/labs/dtclab/tests/unit/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-916.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-916.md` (CREATE)
 

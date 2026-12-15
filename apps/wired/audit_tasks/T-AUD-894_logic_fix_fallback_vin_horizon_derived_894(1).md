@@ -74,7 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/apps/wired/wired/composition.py` (MODIFY: the R1 fix only)
 - `repo/apps/wired/tests/test_t_aud_676_d3.py` (CREATE)
-- `repo/apps/wired/tests` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/apps/wired/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-894.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-894.md` (CREATE)
 

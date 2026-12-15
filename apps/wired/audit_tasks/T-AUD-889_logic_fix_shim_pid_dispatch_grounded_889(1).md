@@ -74,7 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/comlab/registry/integration_shim.py` (MODIFY: the R1 fix only)
 - `repo/labs/comlab/registry/tests/test_t_aud_672_d13.py` (CREATE)
-- `repo/labs/comlab/registry/tests` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/labs/comlab/registry/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/labs/comlab/registry/docs/case_library.html` (RUN-TIME write by the registry suite; restored by the step that runs `git checkout --`; never committed)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-889.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-889.md` (CREATE)

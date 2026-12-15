@@ -75,7 +75,7 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/apps/ui/ui_payload.py` (MODIFY: the R1 notice text only)
 - `repo/labs/comlab/comlab/schemas/vocabulary.py` (MODIFY: the R1 consumer line only)
 - `repo/apps/ui/tests/test_t_aud_671_d14.py` (CREATE)
-- `repo/apps/ui/tests` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/apps/ui/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-887.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-887.md` (CREATE)
 

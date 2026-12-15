@@ -74,7 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/comlab/comlab/analytics/power_loss_analytics.py` (MODIFY: the docstring line only)
 - `repo/labs/comlab/tests/test_t_aud_774_d9.py` (CREATE)
-- `repo/labs/comlab/tests` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/labs/comlab/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-900.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-900.md` (CREATE)
 

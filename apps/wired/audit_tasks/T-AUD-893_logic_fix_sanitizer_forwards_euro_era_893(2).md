@@ -74,7 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/dtclab/dtclab/core/data_fusion_sanitizer.py` (MODIFY: the R1 fix only)
 - `repo/labs/dtclab/tests/test_t_aud_675_d3.py` (CREATE)
-- `repo/labs/dtclab/tests` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/labs/dtclab/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-893.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-893.md` (CREATE)
 

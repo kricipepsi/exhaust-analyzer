@@ -74,7 +74,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/obdlab/obdlab/core/state_bucketing.py` (MODIFY: the R1 fix only)
 - `repo/labs/obdlab/tests/test_t_aud_674_d17.py` (CREATE)
-- `repo/labs/obdlab/tests` (MODIFY: R3 re-pins only, each named in the RESULT)
+- `repo/labs/obdlab/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-892.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-892.md` (CREATE)
 
