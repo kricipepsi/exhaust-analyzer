@@ -615,6 +615,8 @@ class RobustVINDecoder:
         conf_flags: list[str] = []  # track confidence downgrades
         if year_flag:
             conf_flags.append(year_flag)
+        if model_year is None:  # T-AUD-861: a passthrough or type-code year is unknown, so the decode is not HIGH
+            conf_flags.append("model_year_unknown")
 
         # 4. resolve engine from VDS (may be None)
         engine_row = self._resolve_engine(vin, brand, conf_flags)
