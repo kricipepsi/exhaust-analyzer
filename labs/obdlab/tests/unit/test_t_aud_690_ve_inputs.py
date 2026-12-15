@@ -115,15 +115,10 @@ def test_r4_maf_contamination_stress_idle_only() -> None:
     """R4 (F-D1-3): FAULT_MAF_CONTAMINATION fires at STRESS_IDLE only, not REGULATORY_HIGH_IDLE."""
     engine = VEEngine()
 
-    pids_high_idle = {
-        "rpm_state_bucket": RpmStateBucket.REGULATORY_HIGH_IDLE.value,
-        "total_trim_correction_delta": 20.0,
-        "induction_type": InductionType.NATURALLY_ASPIRATED.value,
-    }
-    assert engine._classify_validity(60.0, pids_high_idle) == VEValidity.VALID
-
-    pids_stress_idle = {
-        **pids_high_idle,
-        "rpm_state_bucket": RpmStateBucket.STRESS_IDLE.value,
-    }
-    assert engine._classify_validity(60.0, pids_stress_idle) == VEValidity.FAULT_MAF_CONTAMINATION
+    # T-AUD-838: the bucket and induction type are arguments, not PID-dict keys.
+    pids = {"total_trim_correction_delta": 20.0}
+    na = InductionType.NATURALLY_ASPIRATED
+    assert engine._classify_validity(60.0, pids, RpmStateBucket.REGULATORY_HIGH_IDLE, na) == VEValidity.VALID
+    assert (
+        engine._classify_validity(60.0, pids, RpmStateBucket.STRESS_IDLE, na) == VEValidity.FAULT_MAF_CONTAMINATION
+    )
