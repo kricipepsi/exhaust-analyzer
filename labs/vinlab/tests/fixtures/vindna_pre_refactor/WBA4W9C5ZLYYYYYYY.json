@@ -19,7 +19,7 @@
     "upstream_o2_type": "NARROWBAND"
   },
   "engine_displacement_liters": 3.0,
-  "euro_emission_category": "EURO_1",
+  "euro_emission_category": null,
   "fuel_delivery_type": "PORT_INJECTION",
   "hc_nox_type_approval": null,
   "hc_type_approval": null,

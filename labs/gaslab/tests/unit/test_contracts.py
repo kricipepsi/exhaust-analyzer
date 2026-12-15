@@ -242,8 +242,8 @@ def test_gas_lab_payload_lambda_measured_rejects_out_of_range(bad_val: float) ->
 
 
 def test_hcv_constant() -> None:
-    """Hcv = 1.85 per GAS_VOCABULARY §6."""
-    assert Hcv == 1.85  # vocab: GAS_VOCABULARY §6
+    """Hcv = 1.7261 per Directive 98/69/EC (T-AUD-549)."""
+    assert Hcv == 1.7261  # Directive 98/69/EC
 
 
 def test_afr_stoich_constant() -> None:

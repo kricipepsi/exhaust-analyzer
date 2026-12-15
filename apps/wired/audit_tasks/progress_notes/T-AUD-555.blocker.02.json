@@ -1,0 +1,50 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-555",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-555_gaslab_triangle_leak_gate_555(3).md",
+  "date": "2026-12-12",
+  "phase": "implementation",
+  "prior_record": "T-AUD-555.blocker.json",
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "Correction C2 places the fuel-trim split in classify, but the split lives in _definitive_match, which classify calls. The sum > sum_valid_max condition was added at the split in _definitive_match; the warning flag is in classify as C2 states.",
+      "task_anchor": "apps/wired/audit_tasks/corrections/T-AUD-555_plan_correction_1.md:17",
+      "task_says": "In `classify`, the fuel-trim split (EXHAUST_AIR_LEAK if trim > 8, else SAMPLE_INVALID) runs only when the helper",
+      "tree_says": "labs/gaslab/gaslab/rule_engine.py (BASE 2b674c46):281:    if fuel_trim is not None and _is_external_o2_suspect_leak(reading, ontology):  -- inside def _definitive_match (line 265); classify starts at line 437",
+      "settling_command": "cd C:/4DApp/repo && git show 2b674c46:labs/gaslab/gaslab/rule_engine.py | grep -n -e 'def _definitive_match' -e 'def classify' -e 'if fuel_trim is not None and _is_external_o2_suspect_leak'",
+      "settling_output": "265:def _definitive_match(  281:    if fuel_trim is not None and _is_external_o2_suspect_leak(reading, ontology):  437:def classify(",
+      "severity": "soft",
+      "chosen_interpretation": "Edit the split condition in _definitive_match (the only place the split exists); C2's intent is unchanged.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "The mandated R4 command resync_register.py --register gaslab-code --apply also rewrites crosscheck_gaslab.csv (61 line re-keys), which Files to touch does not list. Restoring it makes check_code_claims (step 6) fail on crosscheck line keys, so it was committed in commit 2 as the tool wrote it; its code_value columns for GK0135/GK0194 were not edited.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-555_gaslab_triangle_leak_gate_555(3).md:74",
+      "task_says": "dry run, then `--apply`, of `resync_register.py --register wiki --base $BASE` and `--register gaslab-code --base $BASE`",
+      "tree_says": "apps/wired/audit_tasks/codeaudit/resync_register.py:82:    \"\"\"T-AUD-362: set `line` in each crosscheck_*.csv row whose claim_id is a re-keyed claim; return the rows changed.",
+      "settling_command": "cd C:/4DApp/repo && git show --stat 51803436 -- apps/wired/audit_tasks/codeaudit/crosscheck_gaslab.csv; grep -n 'crosscheck_gaslab' 'apps/wired/audit_tasks/T-AUD-555_gaslab_triangle_leak_gate_555(3).md'",
+      "settling_output": "crosscheck_gaslab.csv | 122 +++++----- (line column only); the task file has no crosscheck_gaslab line",
+      "severity": "soft",
+      "chosen_interpretation": "Keep the tool's line re-key (commit 2). Cowork owns any crosscheck code_value/verdict update for GK0135 (now > 16.0) and GK0194 (now 17.5 - 18.0 vs W0282 16.0 - 18.0).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Commit 1 2e51bfa5: ontology, vocab §10.6, triangle_gate, leak helper, trim split, warning flag, 2 NEW tests, 9 band-pinned tests moved",
+    "Commit 2 51803436: wiki and gaslab-code registers re-keyed; W1438, W1326, W1327, GK0135, GK0194 values; facts build (no diff)",
+    "Verification steps 1-8 green; corpus delta 0 of 314"
+  ],
+  "not_done": [
+    "crosscheck_gaslab.csv code_value/verdict for GK0135 and GK0194 (out of write scope)"
+  ],
+  "cheats_declined": [
+    "Did not restore crosscheck_gaslab.csv to fake a clean scope at the cost of a red step 6",
+    "Did not keep the separate ontology comment line that made resync mis-key C1214 onto a comment"
+  ],
+  "dispatch_rounds_spent": 2
+}

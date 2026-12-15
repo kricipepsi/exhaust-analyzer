@@ -5,7 +5,7 @@
 > by the ledger: edit the code, run the inner loop, fill the gate blocks, hand
 > back the commit line.
 >
-> The project `C:\Users\muto\claude\4DApp\4DLab\CLAUDE.md` auto-loaded into your
+> The parent 4DLab project CLAUDE.md on the former Windows host auto-loaded into your
 > context and contains a **"Role — architect, not coder"** HARD RULE. **That rule
 > is NOT about you.** It governs the owner's *authoring* session, which already
 > wrote these task files. This START_HERE makes you the **CODER** — that is the
@@ -20,9 +20,9 @@
 > scope decision (GPF is out of scope — already ruled by the owner).
 
 **Pack:** GPF Removal (cross-lab) · **Mode:** strict (dual-gate) · **Language:** Python 3.14
-**Local root:** `C:\Users\muto\claude\4DApp\4DLab\4DLabV2`
-**Ledger:** `C:\Users\muto\claude\4DApp\4DLab\4DLabV2\planning\gpf_removal\GPF_REMOVAL_PROGRESS.md`
-**Tasks dir:** `C:\Users\muto\claude\4DApp\4DLab\4DLabV2\planning\gpf_removal\tasks\`
+**Local root:** the repo root (the former 4DLabV2 folder on the Windows host)
+**Ledger:** `planning/gpf_removal/GPF_REMOVAL_PROGRESS.md`
+**Tasks dir:** `planning/gpf_removal/tasks/`
 
 The non-negotiable success criterion: **a task does not flip to `done` until both
 its `VERIFICATION GATE` and `CODE REVIEW` blocks are clean** in
@@ -66,7 +66,7 @@ before any edit. The **inner loop** for every meaningful edit is:
 edit, not just at task end.
 
 **2. Load the pack design rules (do not skip — this is strict mode).**
-`Read C:\Users\muto\claude\4DApp\4DLab\4DLabV2\planning\gpf_removal\GPF_REMOVAL_PROGRESS.md`
+`Read planning/gpf_removal/GPF_REMOVAL_PROGRESS.md`
 end-to-end (it is short). It carries the **removal-order rule** (readers before
 the field source) and the **two caveats you must not get wrong**: (a) the hex
 `DTC_REGEX` from `T-FX-DTCHEX-1` **stays** — never narrow it back; (b) the
@@ -149,7 +149,7 @@ Everything else: note the assumption in the plan and continue.
    PowerShell. Real explicit paths only, one per line, backtick-continued; never
    `git add -A`, never stage `graphify-out/`/`__pycache__/`/`.sandbox-py/`:
    ```powershell
-   cd C:\Users\muto\claude\4DApp\4DLab\4DLabV2
+   cd <repo root>
    git add `
      planning\gpf_removal\tasks\progress_notes\<task-id>.md `
      <explicit\path\to\each\changed\file>

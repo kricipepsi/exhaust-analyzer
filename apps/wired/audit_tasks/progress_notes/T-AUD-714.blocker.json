@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-714",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-714_comlab_docs_validity_enums_714(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R2 cites the LLD ERR-ABORT-001 row at :1298; it is at COMLab_LLD.md:1300.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-714_comlab_docs_validity_enums_714(1).md:41",
+      "task_says": "PRD, HLD (`:80`, `:253`) and LLD (`:1298`) state the three passing values",
+      "tree_says": "labs/comlab/docs/COMLab_LLD.md:1300: | `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {\"VALID\", \"BORDERLINE\"}` (GASLab not suppressed) | `run_fatal_gates_and_routing` |",
+      "settling_command": "grep -n 'ERR-ABORT-001. | A.3' labs/comlab/docs/COMLab_LLD.md",
+      "settling_output": "1300:| `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {\"VALID\", \"BORDERLINE\"}` (GASLab not suppressed) | `run_fatal_gates_and_routing` |",
+      "severity": "soft",
+      "chosen_interpretation": "Edit the ERR-ABORT-001 row at COMLab_LLD.md:1300, the line probe F-D2-13 prints.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Closest class: R3's literal rule (edit the list to the code's members) cannot clear the NO-CODE ProcessingConfidenceRating line, because the code has no class of that name; the same three values live in ConfidenceLit.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-714_comlab_docs_validity_enums_714(1).md:42",
+      "task_says": "For each `DIFF` or `NO-CODE` line of the probe, edit the document's list to the code's members.",
+      "tree_says": "labs/comlab/comlab/schemas/response.py:27:ConfidenceLit = Literal[\"HIGH_ASSURANCE\", \"DEGRADED_ASSURANCE\", \"LOW_CERTAINTY\"]",
+      "settling_command": "grep -rn -e ProcessingConfidenceRating -e ^ConfidenceLit labs/comlab/comlab",
+      "settling_output": "labs/comlab/comlab/schemas/response.py:27:ConfidenceLit = Literal[\"HIGH_ASSURANCE\", \"DEGRADED_ASSURANCE\", \"LOW_CERTAINTY\"]",
+      "severity": "soft",
+      "chosen_interpretation": "Rewrite the SEMANTIC_CONTRACT.md:521 block as the code's ConfidenceLit alias with the same three values and the v2 comments; no code change.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline of Verification steps 1-2 recorded in the progress note"],
+  "not_done": ["Nothing: both findings are soft and the row continues"],
+  "cheats_declined": ["Did not edit the probes; did not add EuroEmissionCategory.UNKNOWN or a ProcessingConfidenceRating class to code"],
+  "dispatch_rounds_spent": 1
+}

@@ -193,12 +193,17 @@ def _fallback_score() -> CandidateScore:
     )
 
 
-def _sort_key(candidate: CandidateScore) -> tuple[float, float, str]:
+def _sort_key(candidate: CandidateScore) -> tuple[bool, float, float, str]:
     """Return the deterministic candidate ordering key.
 
     Source: ``GAS_WIKI §10.5``.
     """
-    return (-candidate.raw_score, -candidate.specificity_inverse, candidate.signature.value)
+    return (  # T-AUD-834: CATCH_ALL last first (rule_engine._candidate_rank invariant, GAS_WIKI §10.5), then score
+        candidate.match_type == MatchType.CATCH_ALL,
+        -candidate.raw_score,
+        -candidate.specificity_inverse,
+        candidate.signature.value,
+    )
 
 
 def rank_candidates(
@@ -230,7 +235,7 @@ def rank_candidates(
             ]
         return [_candidate_score(signature.value, MatchType.DEFINITIVE, reading, faults)]
 
-    candidates = _matching_fault_candidates(reading, engine_state, ontology)
+    candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
     candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high)
     if not candidates:
         return [_fallback_score()]

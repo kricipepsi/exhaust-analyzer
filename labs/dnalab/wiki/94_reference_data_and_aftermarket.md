@@ -57,7 +57,7 @@ none of it shows in the VIN — this is a direct cap on identity-channel trust.
 
 ```
 # source: Dataintelo tuning-market analysis (industry, 2025)
-# finding: petrol = 41.2% of a $9.8B remap market; Europe = 32.7% ($3.2B) — mods are prevalent
+# finding: vendor estimates disagree: global ECU remap market about USD 1–3B (Dataintelo engine remapping 2025: USD 0.97B, petrol 48.2 %, Europe 38.5 %) — mods are prevalent
 routes-to: COMLab identity-trust cap (factory-spec-from-VIN is an assumption, not a fact)
 ```
 
@@ -109,7 +109,7 @@ tampering allowance must be an estimate band, not a precise rate. Logged as a qu
 **EPA CoC archives (MY 1979–2013)** PROVIDE **free, public CoC / test-result data** (PROPOSAL — VINLab CoC/rated_rpm fill; not live)
 **EPA CoC data** IS **compliance-shaped, not workshop-shaped** (PROPOSAL — gives emissions/idle envelope, not repair params)
 **commercial repair params (fuel pressure, compression, sensor sweeps)** ARE **paid-licence only** (PROPOSAL — COMLab data-sourcing constraint)
-**petrol remap market** IS **41.2% of $9.8B** (PROPOSAL — COMLab identity-trust cap; factory-spec-from-VIN is an assumption)
+**petrol remap market** IS **48.2 % of USD 0.97B (Dataintelo 2025; vendor estimates USD 1–3B)** (PROPOSAL — COMLab identity-trust cap; factory-spec-from-VIN is an assumption)
 **gasoline tampering rate** IS **19–22% overall** (EPA surveys 1984–1989) (PROPOSAL — COMLab identity-trust cap discount)
 **catalyst removal rate** IS **5–11%** (PROPOSAL — +475% HC / +425% CO emission impact)
 **EGR tampering rate** IS **7–14%** (PROPOSAL — +175% NOx emission impact)

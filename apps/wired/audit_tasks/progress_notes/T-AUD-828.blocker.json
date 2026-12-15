@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-828",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-828_logic_fix_suppress_gaslab_dict_or_object_828(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The registry suite base count on BASE c2e873c6 is 744 passed, not the 728 passed the task states.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-828_logic_fix_suppress_gaslab_dict_or_object_828(1).md:100",
+      "task_says": "- Step 2: base `728 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "744 passed, 5 skipped in 3.12s",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "744 passed, 5 skipped in 3.12s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 744 as the base count; the after-state is 744 plus this row's NEW tests passed, with no failed or error.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Ran First action, Preconditions and all four Verification steps on BASE c2e873c6"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit the D15 probe"],
+  "dispatch_rounds_spent": 1
+}

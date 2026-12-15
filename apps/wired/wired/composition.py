@@ -55,6 +55,12 @@ from gaslab import GasLabContext, GasReading, process
 from gaslab.contracts import EngineStateBucket as GASEngineStateBucket
 from gaslab.dna_view import GasLabDnaView
 from obdlab import SensorSignalTranslator
+from obdlab.core.o2_normalizer import (
+    _LAMBDA_MAX as _OBD_WIDEBAND_LAMBDA_MAX,
+)
+from obdlab.core.o2_normalizer import (
+    _LAMBDA_MIN as _OBD_WIDEBAND_LAMBDA_MIN,
+)
 from obdlab.schemas.dna_view import (
     AirMeteringStrategy as OBDAirMeteringStrategy,
 )
@@ -109,7 +115,7 @@ _OBD_RAW_RANGES: dict[str, tuple[float, float, type]] = {
     "ltft_idle_pct": (-100.0, 99.22, float),
     "stft_2500_pct": (-100.0, 99.22, float),
     "ltft_2500_pct": (-100.0, 99.22, float),
-    "mode06_o2_response_margin_pct": (0.0, 100.0, float),
+    "mode06_o2_response_margin_pct": (-100.0, 100.0, float),
     "maf_actual_calc_delta_pct_idle": (-100.0, 100.0, float),
     "maf_actual_calc_delta_pct_2500": (-100.0, 100.0, float),
     "maf_gps_idle": (0.0, 500.0, float),
@@ -184,8 +190,9 @@ def _diagnose(
         symptom_dna = _symptom_without_vin(triage)
 
     if "resolved_horizon" not in vin_dna:
+        raw_euro = vin_dna.get("euro_emission_category")
         vin_dna["resolved_horizon"] = _derive_horizon(
-            str(vin_dna.get("euro_emission_category", "EURO_6"))
+            None if raw_euro is None else str(raw_euro)
         )
 
     # The technician's overrides win over the VIN decode, so they go in before any lab reads vin_dna.
@@ -321,18 +328,22 @@ def _missing(inputs: dict[str, Any], keys: tuple[str, ...]) -> list[str]:
     return [key for key in keys if inputs.get(key) is None or str(inputs[key]).strip() == ""]
 
 
-def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
-    """Return the raw OBD channel *key* parsed and range-checked, or ``None`` when absent or blank.
-
-    Raises ``ValueError`` for a value that is not a finite number, not a whole number for an
-    integer channel, or outside ``_OBD_RAW_RANGES[key]`` (T-AUD-4s, F-C4-8).
-    """
-    value = obd_inputs.get(key)
+def _parse_bounded_number(
+    key: str,
+    value: Any,
+    low: float,
+    high: float,
+    kind: type,
+) -> float | int | None:
+    """Parse *value* as a finite *kind* in ``[low, high]``, or return ``None`` when absent/blank."""
     if value is None or str(value).strip() == "":
         return None
-    low, high, kind = _OBD_RAW_RANGES[key]
+    if isinstance(value, bool):
+        raise ValueError(f"{key}={value!r} is not a number")
     try:
         number = float(value)
+    except OverflowError:  # an int too large for float (T-AUD-767)
+        raise ValueError(f"{key} is too large to be a number") from None
     except (TypeError, ValueError):
         raise ValueError(f"{key}={value!r} is not a number") from None
     if not math.isfinite(number):
@@ -344,8 +355,18 @@ def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
     return int(number) if kind is int else number
 
 
+def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
+    """Return the raw OBD channel *key* parsed and range-checked, or ``None`` when absent or blank.
+
+    Raises ``ValueError`` for a value that is not a finite number, not a whole number for an
+    integer channel, or outside ``_OBD_RAW_RANGES[key]`` (T-AUD-4s, F-C4-8).
+    """
+    low, high, kind = _OBD_RAW_RANGES[key]
+    return _parse_bounded_number(key, obd_inputs.get(key), low, high, kind)
+
+
 def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
-    """Return ``("OBD_INPUT_OUT_OF_RANGE", message)`` naming every bad raw OBD channel, or ``None``."""
+    """Return ``("OBD_INPUT_OUT_OF_RANGE", message)`` naming every bad OBD channel, or ``None``."""
     if obd_inputs is None:
         return None
     obd = _as_dict(obd_inputs)
@@ -355,6 +376,27 @@ def _out_of_range_input(obd_inputs: Any) -> tuple[str, str] | None:
             _raw_obd_value(obd, key)
         except ValueError as exc:
             problems.append(str(exc))
+    # T-AUD-692 R1b: keep wideband ratio out of _OBD_RAW_RANGES (pinned to raw COMLab channels),
+    # but abort cleanly before OBDLab raises PIDValidationError outside [_LAMBDA_MIN, _LAMBDA_MAX].
+    try:
+        _parse_bounded_number(
+            "pid_wideband_equivalence_ratio",
+            obd.get("pid_wideband_equivalence_ratio"),
+            _OBD_WIDEBAND_LAMBDA_MIN,
+            _OBD_WIDEBAND_LAMBDA_MAX,
+            float,
+        )
+    except ValueError as exc:
+        problems.append(str(exc))
+    # T-AUD-676 D2: the C3/C9 flags go to COMLab as bool-or-None; anything else aborts here (CHARTER B3).
+    for key in (
+        "bidirectional_fuel_response_ok_bool",
+        "readiness_supported_complete_bool",
+        "clear_counters_unsupported_bool",
+    ):
+        value = obd.get(key)
+        if value is not None and not isinstance(value, bool):
+            problems.append(f"{key}={value!r} is not true or false")
     if not problems:
         return None
     return (
@@ -550,7 +592,7 @@ def _build_gas_dna_view(
         engine_displacement_liters=float(vin_dna.get("engine_displacement_liters") or 2.0),
         cylinder_count=int(vin_dna.get("cylinder_count") or 4),
         number_of_banks=int(vin_dna.get("number_of_banks") or 1),
-        euro_emission_category=str(vin_dna.get("euro_emission_category", "EURO_6")),
+        euro_emission_category=str(vin_dna.get("euro_emission_category") or "UNKNOWN"),
         fuel_delivery_type=str(vin_dna.get("fuel_delivery_type", "PORT_INJECTION")),
         induction_type=induction,
         upstream_o2_type=str(emissions.get("upstream_o2_type", "NARROWBAND_0_TO_1V")),
@@ -587,6 +629,10 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: fault_atlas_router SF-008 + EF-001/002/003 evidence
         longft1=obd_payload.longft1,
         # consumer: fault_atlas_router SF-008 + EF-001/002/003 evidence
+        shrtft2=obd_payload.shrtft2,
+        # consumer: registry LC-001 bank-2 trim evidence (T-AUD-569)
+        longft2=obd_payload.longft2,
+        # consumer: registry LC-001 bank-2 trim evidence (T-AUD-569)
         mass_airflow_gps=obd_payload.mass_airflow_gps,
         # consumer: fault_atlas_router SF-004 evidence
         coolant_temp_c=obd_payload.coolant_temp_c,
@@ -726,7 +772,8 @@ def _build_dtc_dna_view(vin_dna: dict[str, Any]) -> DtcLabDnaView | None:
         or confidence not in {"HIGH", "PARTIAL", "NONE"}
     ):
         return None  # DTC_VOCABULARY.md §14.3: None is treated as confidence NONE
-    euro = str(vin_dna.get("euro_emission_category"))
+    raw_euro = vin_dna.get("euro_emission_category")
+    euro = str(raw_euro) if raw_euro is not None else None
     return DtcLabDnaView(
         make=str(vin_dna.get("make") or ""),
         model=str(vin_dna.get("model") or ""),
@@ -779,7 +826,7 @@ def _build_fallback_vin_dna(vin: str) -> dict[str, Any]:
     }
 
 
-def _derive_horizon(euro: str) -> str:
+def _derive_horizon(euro: str | None) -> str:
     """Map Euro-emission category to COMLab horizon as a fallback-only translation."""
     if euro in {"EURO_1", "EURO_2"}:
         return "HORIZON_LEGACY"
@@ -792,7 +839,9 @@ def _map_o2_sensor_type(vocab_o2: str) -> str:
     """Translate VINLab O2 vocabulary into OBDLab's local O2 sensor enum."""
     if vocab_o2 in {"WIDEBAND_AFR", "WIDEBAND_LAMBDA"}:
         return "WIDEBAND_LINEAR"
-    if vocab_o2 == "NARROWBAND":
+    if vocab_o2 in {"NARROWBAND", "NONE"}:
+        # NONE (no upstream sensor) has no OBDLab value; it projects like an absent DNA view,
+        # o2_normalizer's NARROWBAND_0_TO_1V default (T-AUD-700, F-C4-7).
         return "NARROWBAND_0_TO_1V"
     return vocab_o2
 

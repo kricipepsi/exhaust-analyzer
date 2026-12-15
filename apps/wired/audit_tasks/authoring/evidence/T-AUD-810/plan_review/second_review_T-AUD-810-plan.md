@@ -1,0 +1,5 @@
+1. **R1 Precondition scope** — “The `if not (0.98 <= lchem <= 1.02 and ...)` branch removes only `CATALYST_NOT_LIGHTING_OFF`.” The proposed branch also removes `CATALYST_OVERWHELMED` when the high-idle signature check fails.
+2. **R2 Dual-idle decision** — “If the wiki gives no band for rich fuelling, the plan says so and proposes keeping OVERWHELMED on its own ontology match.” The plan cites no rich-fuelling band and instead requires a second ontology match at high idle. That can discard an existing match without the required wiki basis. The proposed check also accepts boundary values that the cited strict inequalities exclude, such as HC exactly 200 ppm.
+3. **R3 Tests** — “(c) the R2 test's negative case. Mutant: restore the joint removal; (a) fails.” Tests (a) and (b) and the joint-removal mutant cover the requested behavior. Test (c) expects the unsupported high-idle HC veto and would fail under the specified ontology-match fallback.
+
+REDESIGN

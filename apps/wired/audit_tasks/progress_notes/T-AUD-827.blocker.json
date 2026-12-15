@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-827",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-827_logic_fix_nofire_low_certainty_827(1).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Base suite counts differ from the spec: registry 743 passed, 5 skipped (spec 728); apps/wired 284 passed (spec 282). Rows accepted after authoring added tests.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-827_logic_fix_nofire_low_certainty_827(1).md:102",
+      "task_says": "- Step 2: base `728 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`. / - Step 4: `282 passed`, unchanged from the base.",
+      "tree_says": "743 passed, 5 skipped in 4.09s / 284 passed in 37.96s",
+      "settling_command": "cd C:/4DApp/repo (at HEAD 47f090a8, clean tree) && (cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q | tail -1); (cd apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q | tail -1)",
+      "settling_output": "743 passed, 5 skipped in 4.09s\n284 passed in 37.96s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured BASE counts (743/5 and 284) as the reference: after-state must be 744 passed, 5 skipped and 284 passed, with no failed or error.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline Verification run on BASE 47f090a8; NEW test written and shown red"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit probe D14"],
+  "dispatch_rounds_spent": 1
+}

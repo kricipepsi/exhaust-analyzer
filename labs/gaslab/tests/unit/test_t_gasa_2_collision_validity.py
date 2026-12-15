@@ -26,8 +26,8 @@ def ontology() -> dict:
 
 
 @pytest.mark.parametrize(("hc", "co", "co2", "o2", "chem", "validity"), [
-    (400, 1.0, 11.5, 2.5, ChemicalSignature.RICH_MISFIRE, SampleValidity.VALID),  # the F-C2-2 probe: sum 15.0
-    (300, 2.0, 10.0, 4.0, ChemicalSignature.RICH_MISFIRE, SampleValidity.VALID),  # sum 16.0, the band's edge
+    (1500, 3.5, 9.4, 2.1, ChemicalSignature.RICH_MISFIRE, SampleValidity.VALID),  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE (lambda 0.926 < 1.0, CO > 1.0 %), sum 15.0 VALID
+    (1500, 3.5, 10.4, 2.1, ChemicalSignature.RICH_MISFIRE, SampleValidity.VALID),  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE (lambda 0.931 < 1.0, CO > 1.0 %), sum 16.0 VALID
 ])
 def test_collision_inside_the_valid_band_stays_valid(ontology, hc, co, co2, o2, chem, validity) -> None:
     reading = GasReading(hc=hc, co=co, co2=co2, o2=o2, nox=80)
@@ -35,7 +35,7 @@ def test_collision_inside_the_valid_band_stays_valid(ontology, hc, co, co2, o2, 
 
 
 def test_collision_above_the_band_stays_suspect(ontology) -> None:
-    """Sum 17.0 %: the gate's EXTERNAL_O2_SUSPECT is kept."""
-    reading = GasReading(hc=100, co=2.0, co2=8.0, o2=7.0, nox=30)
+    """Sum 17.7 % (above the 17.5 VALID ceiling, T-AUD-555): the gate's EXTERNAL_O2_SUSPECT is kept."""
+    reading = GasReading(hc=100, co=2.0, co2=8.0, o2=7.7, nox=30)
     assert classify(reading, DNA, EngineStateBucket.STABILIZED_IDLE, ontology) == (
         ChemicalSignature.EXHAUST_AIR_LEAK, SampleValidity.EXTERNAL_O2_SUSPECT)

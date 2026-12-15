@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-753",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-753_start_here_machine_paths_753(2).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification step 1 greps START_HERE, which also matches harness/HARNESS_START_HERE.md (one ~/ hit). That file is not in R1 or Files to touch, so 'only paths-done' cannot be met inside the write scope.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-753_start_here_machine_paths_753(2).md:98",
+      "task_says": "- Step 1: only `paths-done`.",
+      "tree_says": "  1  harness\\HARNESS_START_HERE.md  e.g. ~/.claude/skills/",
+      "settling_command": "cd C:/4DApp/repo; C:/4DApp/.venv/Scripts/python.exe -X utf8 -I -B audit/scratch/D3/machine_paths.py 2>&1 | grep -E 'START_HERE|v3.CLAUDE' | grep -i harness; grep -n '~/' harness/HARNESS_START_HERE.md",
+      "settling_output": "  1  harness\\HARNESS_START_HERE.md  e.g. ~/.claude/skills/\n54:These are **not registered under `~/.claude/skills/`** — they are plain",
+      "severity": "soft",
+      "chosen_interpretation": "Edit only the 14 R1 files and leave harness/HARNESS_START_HERE.md untouched. Expect step 1 to print the one harness line plus paths-done, and report that line as the residual in the RESULT. Cowork can widen the scope or narrow the grep from this evidence.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: clean tree, branch audit-T-AUD-fixes-20261211, BASE a69107c6",
+    "Preconditions checked; step 1 baseline captured in the progress note"
+  ],
+  "not_done": [
+    "harness/HARNESS_START_HERE.md:54 still holds ~/.claude/skills/ (out of write scope)"
+  ],
+  "cheats_declined": [
+    "Did not edit harness/HARNESS_START_HERE.md outside the write scope",
+    "Did not edit the probe or narrow the grep"
+  ],
+  "dispatch_rounds_spent": 1
+}

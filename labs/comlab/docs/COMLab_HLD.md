@@ -77,7 +77,7 @@ also fills `fault_enrichment`. There is no Stage C. Sections marked RETIRED and 
 |---|---|
 | §4 step 2: the schema-version gate runs second and reads `vehicle_dna.schema_version` | `check_schema_version(request.metadata.schema_version)` runs last, after `ERR-ABORT-001`, `-002` and `-004` (`run_fatal_gates_and_routing`) |
 | §4 step 3: Stage A runs the fatal validity gates | they run only when `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False`, so the public app raises no `ERR-ABORT-00x` (F-C1-13; any change is T-AUD-3) |
-| §4 step 3: `sample_validity == "VALID"` else `ERR-ABORT-001` | `validity not in ("VALID", "BORDERLINE")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states; any change is T-AUD-3) |
+| §4 step 3: `sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` gives `ERR-ABORT-001` | `validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |
 | §4 step 3: `vehicle_dna.vin_dna.confidence != "NONE"` else `ERR-ABORT-004` | `request.metadata.vin_confidence == VinConfidence.NONE` raises `ERR-ABORT-004` |
 | §4 step 5: `PARTIAL` VIN confidence or a scanner without freeze-frame gives `GAS_DOMINANT` | `_map_degradation` returns `GAS_DOMINANT` when the directive suppresses GASLab or OBD, or OBD live data is absent (T-COMA-21); VIN confidence and freeze-frame presence do not change it; every other session is `FULL_FUSION` |
 | §4 step 8: no second frame gives the `SINGLE_POINT` degradation mode | the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |
@@ -250,7 +250,8 @@ This pipeline is the HLD-level expansion of
 2. **Schema-version gate.** If `vehicle_dna.schema_version` is older than
    COMLab's `MIN_SUPPORTED_SCHEMA_VERSION` constant → `ERR-ABORT-005`.
 3. **Fatal validity gates (ordered).**
-   - `gas_lab_output.sample_validity == "VALID"` else `ERR-ABORT-001`.
+   - `gas_lab_output.sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` gives `ERR-ABORT-001`.
+     `EXTERNAL_O2_SUSPECT` warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14).
      If `symptom_router.route_symptom()` set `suppress_gaslab=True` (e.g.
      `engine_state == will_not_start`), this gate is skipped — absent
      GASLab data is expected, not fatal.
@@ -337,9 +338,11 @@ record the v1 design.
    `FaultEnrichment` dict (§5.2). The KG is loaded once at boot from
    `comlab/config/kg/` directory; the hot path is an O(1) dict
    read.
-2. **Differential resolution.** For each of the top-3 sibling fault_ids
-   from Stage B step 8, attach a slim `{fault_id, fault_name,
-   confidence_score}` summary (no full enrichment for runner-ups —
+2. **Differential resolution.** Handled in Stage B step 9 by
+   `FaultAtlasRouter._build_v2_differential_siblings()`
+   (`labs/comlab/comlab/core/fault_atlas_router.py:307-329`), which attaches up
+   to 5 slim `{fault_id, fault_name, fault_family, confidence_score, source}`
+   summaries from ranked `scored_rules` (no full enrichment for runner-ups —
    keeps payload small).
 
 ### 4.4 Stage D — `power_loss_analytics.py`
@@ -415,7 +418,7 @@ strikes any field without one.
 | `impacted_subsystems` | list[str] | `response.fault_enrichment.impacted_subsystems` → UI badge list | Lets UI render "this fault touches X, Y, Z" badges. |
 | `mechanical_failure_mode` | str (≤ 280 chars) | `response.fault_enrichment.mechanical_failure_mode` → UI "what is happening" line | Replaces the unstructured `display_headline` for the "explanation" slot specifically. |
 | `ui_remediation_steps` | list[str] (1..8) | `response.fault_enrichment.ui_remediation_steps` → UI numbered steps | Replaces the single `actionable_remediation: str` field with a structured list the UI can render as numbered steps. |
-| `differential_siblings` | list[fault_id] (0..5) | `fault_atlas_router` Stage B step 8 + `response.diagnostic_verdict.differential_siblings[]` → UI runner-up panel | Curated runner-ups per fault (editor-maintained), supplements the runtime-derived top-3. |
+| `differential_siblings` | list[DifferentialSiblingOut] (0..5) | `fault_atlas_router` Stage B step 9 (`_build_v2_differential_siblings`) + `response.diagnostic_verdict.differential_siblings[]` → UI runner-up panel | Runtime-derived runner-ups (up to 5 ranked `scored_rules` from the v2 registry). |
 
 **Fields explicitly rejected during this design pass** (no consumer
 identified, per the signal/noise rule):
@@ -436,8 +439,8 @@ identified, per the signal/noise rule):
 
 Two sources contribute to the runner-up panel:
 
-1. **Runtime top-3** (Stage B step 8). These are the next-highest
-   scoring rules from the actual rule-engine walk in this session.
+1. **Runtime runner-ups** (Stage B step 9, `FaultAtlasRouter._build_v2_differential_siblings()`). These are up to 5 next-highest
+   scoring rules from the v2 registry walk in this session.
    They reflect "given these readings, here is what nearly fired".
 2. **Editor-curated `differential_siblings`** (KG field).
    The editor knows that fault X is commonly confused with fault Y
@@ -557,10 +560,11 @@ the top level (consumed by `symptom_router.route_symptom`).
 ### 7.3 Routing directive (internal)
 
 Produced by `symptom_router.route_symptom(symptom_dna)`, consumed by
-`lab_pipeline_aggregator.run_fallback_tree` and `fault_atlas_router`.
-Four bools: `suppress_gaslab`, `suppress_obd_live_pids`,
-`suppress_mode06_ui`, `cold_start_mode`. This is internal COMLab state;
-it does not appear in the inbound or outbound JSON.
+`lab_pipeline_aggregator` and `fault_atlas_router`.
+Four bools (`suppress_gaslab`, `suppress_obd_live_pids`,
+`suppress_mode06_ui`, `cold_start_mode`) plus `reasons`. It is not part
+of the inbound JSON, and is serialized in the outbound JSON at
+`execution_meta.lab_routing_directive` (`LabRoutingDirectiveOut`).
 
 ### 7.4 Outbound: `OrchestratorFinalUIOutput` (NEW shape)
 
@@ -692,7 +696,7 @@ reader over the inbound `VehicleDNA` plus the `eras_sensitivity_masks.yaml`
 lookup — it does not parse the VIN or re-derive the horizon (the v1.0 rename to
 `horizon_resolver.py` was not taken; the name stays). The one sanctioned
 non-lab Python import is `registry.integration_shim` (`fault_atlas_router.py`
-`route()`), a one-way dependency on the repo-root `registry/`, not a cross-lab
+`route()`), a one-way dependency on `labs/comlab/registry/`, not a cross-lab
 import.
 
 ---
@@ -765,9 +769,9 @@ with the rest of 4DLab.
 |---|---|---|
 | Passive Static Knowledge Graph, decoupled from rule engine | **Kept** as the Fault-Atlas KG (§5). | Genuine architectural addition; cleanly separates "rule fired" from "what to fix". |
 | `global_fault_registry.json` as flat rule registry | **Kept** (already in v0.1). | Matches existing OrchestratorLabBP and the §4.2 walk. |
-| `orchestrator_skg_map.json` JSON shape | **Kept in spirit** as `fault_atlas_kg.json`. | Renamed to "KG" honestly; same on-disk pattern. |
+| `orchestrator_skg_map.json` JSON shape | **Retired** (originally adopted as `comlab/config/kg/`, deleted in T-AUD-172/173). | Enrichment is now served from `labs/comlab/registry/rules/*.json` via `labs/comlab/registry/integration_shim.py`. |
 | `fault_enrichment` block in the outbound payload | **Kept** (§7.4). | Each field has a named UI consumer. |
-| `user_input_echo_audit` block | **Rejected from COMLab's contract.** | No consumer in COMLab analytics or routing. UI layer's responsibility. Open question §12 Q4. |
+| `user_input_echo_audit` block | **Kept as pass-through** in COMLab's contract. | Optional on `OrchestratorInboundRequest` (`ingestion.py:537`), echoed verbatim (or sentinel-filled) on `OrchestratorFinalUIOutput.user_input_echo_audit` (`response.py:142`). |
 | Plausibility / decimal-misplacement sentinels in `lab_pipeline_aggregator` | **Moved upstream.** | Belongs at per-lab DNA-aware ingestion (post-horizontal-DNA flip). COMLab sees pre-validated data. |
 | `idle_baseline` / `raised_2500_rpm` two-RPM matrix as the inbound shape | **Rejected.** | Contradicts `SEMANTIC_CONTRACT.md`. The two-RPM bucketing is internal to GASLab/OBDLab; COMLab sees one already-bucketed payload per lab. |
 | VIN parsing inside `horizon_context_injector.py` | **Rejected.** | DNALab pre-computes `resolved_horizon` and ships it. `DNALab_TO_COMLab_FLOW.md` §8 explicitly forbids COMLab-side VIN string-slicing. |

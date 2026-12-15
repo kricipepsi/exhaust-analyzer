@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-751",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-751_vinlab_literal_citations_751(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "The two 0.70 majority-share checks in decoder.py are at lines 845 and 862, not 847 and 864 as Files to touch pins them.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-751_vinlab_literal_citations_751(1).md:77",
+      "task_says": "- `repo/labs/vinlab/vinlab/decoder.py` (MODIFY: comments at lines 171, 847, 864 only)",
+      "tree_says": "845:                    if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)\n862:                        if ms < 0.70:  # threshold from ENG-1 majority-share distribution (median ~0.71)",
+      "settling_command": "git -C C:/4DApp/repo grep -n 'ms < 0.70' 80cd2b40 -- labs/vinlab/vinlab/decoder.py",
+      "settling_output": "80cd2b40:labs/vinlab/vinlab/decoder.py:845: ... if ms < 0.70: ...\n80cd2b40:labs/vinlab/vinlab/decoder.py:862: ... if ms < 0.70: ...",
+      "severity": "soft",
+      "chosen_interpretation": "Edit the comments on lines 845 and 862, the only two `ms < 0.70` lines, which the Goal names as 'the two 0.70 majority-share checks'; the F-D1-18 probe flags exactly these lines. Cowork can check the diff (comments only, Verification step 2).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline: BASE 80cd2b40, clean tree, probe lists decoder.py 3, cylinder_heuristic.py 8, stress_rpm.py 5"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit the probe or audit/scratch/D1/wiki_citations.py"],
+  "dispatch_rounds_spent": 1
+}

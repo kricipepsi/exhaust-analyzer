@@ -1,0 +1,1331 @@
+{
+ "case_id": "era3_014",
+ "dropped_volatile_keys": [
+  "session_id",
+  "submitted_at",
+  "timestamp"
+ ],
+ "stages": {
+  "S1": {
+   "input": {
+    "widgets": {
+     "active_cylinder_count": 4,
+     "active_downstream_o2_present": false,
+     "active_egr_equipped": false,
+     "active_has_maf_sensor": false,
+     "active_has_map_sensor": false,
+     "active_induction_type": "NA",
+     "active_number_of_banks": 1,
+     "active_upstream_o2_type": "NARROWBAND",
+     "dna_module": true,
+     "dtc_active_mil": true,
+     "dtc_confirmed": "P0507",
+     "dtc_memory_status": "Normal",
+     "dtc_mil_flashing": false,
+     "dtc_module": true,
+     "ff_calculated_load_pct": 15.0,
+     "ff_coolant_temp_c": 90.0,
+     "ff_engine_rpm": 850,
+     "ff_fuel_system_status": "CL",
+     "ff_ignition_advance_deg": 12.0,
+     "ff_intake_air_temp_c": 25.0,
+     "ff_long_term_ft1": 0.0,
+     "ff_maf_gps": 2.0,
+     "ff_manifold_pressure_kpa": 30.0,
+     "ff_short_term_ft1": 0.0,
+     "ff_throttle_pos_pct": 5.0,
+     "ff_vehicle_speed_kmh": 0,
+     "gas_block_test_passed": false,
+     "gas_co": 0.3,
+     "gas_co2": 13.5,
+     "gas_co2_high": 13.8,
+     "gas_co_high": 0.2,
+     "gas_engine_state": "STABILIZED_IDLE",
+     "gas_hc": 180,
+     "gas_hc_high": 150,
+     "gas_lambda_measured": 1.01,
+     "gas_module": true,
+     "gas_nox": 45,
+     "gas_nox_high": 40,
+     "gas_o2": 0.6,
+     "gas_o2_high": 0.4,
+     "km_since_clear": 1186,
+     "ltft_2500_pct": -5.7,
+     "ltft_idle_pct": -6.0,
+     "mode06_min_margin_pct": 91.8,
+     "obd_coolant_temp_c": 90.0,
+     "obd_engine_rpm": 850,
+     "obd_fuel_sys_status": "CL",
+     "obd_longft1": 0.0,
+     "obd_module": true,
+     "obd_shrtft1": 0.0,
+     "obd_upstream_o2_val": 0.45,
+     "pending_dtc_count": 0,
+     "permanent_dtc_count": 0,
+     "readiness_catalyst": "Complete",
+     "readiness_egr": "Complete",
+     "readiness_evap": "Complete",
+     "readiness_heated_catalyst": "Complete",
+     "readiness_o2_heater": "Complete",
+     "readiness_o2_sensor": "Complete",
+     "readiness_secondary_air": "Complete",
+     "stft_2500_pct": 0.2,
+     "stft_idle_pct": -1.5,
+     "stored_dtc_count": 0,
+     "triage_engine_state": "Running",
+     "triage_occurs_during": "Always",
+     "triage_tier_1": "🔧 Rough Idle / Shudder",
+     "triage_tier_2": "Constant shudder / vibration",
+     "use_decoded_dna": false,
+     "vin": "WDD1770441J098476",
+     "vin_confidence": "PARTIAL",
+     "warmup_cycles_since_clear": 13
+    }
+   },
+   "output": {
+    "raw_inputs": {
+     "dtc": {
+      "active_mil": true,
+      "codes_cleared": false,
+      "raw_dtcs": {
+       "$03": [
+        "P0507"
+       ]
+      },
+      "raw_freeze_frame": {
+       "calculated_load_pct": 15.0,
+       "coolant_temp_c": 90.0,
+       "engine_rpm": 850,
+       "fuel_system_status": "CL",
+       "ignition_advance_deg": 12.0,
+       "intake_air_temp_c": 25.0,
+       "long_term_ft1": 0.0,
+       "maf_gps": 2.0,
+       "manifold_pressure_kpa": 30.0,
+       "short_term_ft1": 0.0,
+       "throttle_pos_pct": 5.0,
+       "vehicle_speed_kmh": 0
+      }
+     },
+     "gas": {
+      "co": 0.3,
+      "co2": 13.5,
+      "co2_high": 13.8,
+      "co_high": 0.2,
+      "engine_state": "STABILIZED_IDLE",
+      "hc": 180,
+      "hc_high": 150,
+      "lambda_measured": 1.01,
+      "nox": 45,
+      "nox_high": 40,
+      "o2": 0.6,
+      "o2_high": 0.4
+     },
+     "obd": {
+      "coolant_temp_c": 90.0,
+      "engine_rpm": 850,
+      "fuel_sys_status": "CL",
+      "longft1": 0.0,
+      "longft2": null,
+      "ltft_2500_pct": -5.7,
+      "ltft_idle_pct": -6.0,
+      "miles_since_clear": 737.0,
+      "mode06_min_margin_pct": 91.8,
+      "number_of_banks": 1,
+      "pending_dtc_count": 0.0,
+      "permanent_dtc_count": 0.0,
+      "pid_oxygen_sensor_volts": 0.45,
+      "readiness_supported_complete_bool": true,
+      "shrtft1": 0.0,
+      "shrtft2": null,
+      "stft_2500_pct": 0.2,
+      "stft_idle_pct": -1.5,
+      "stored_dtc_count": 0.0,
+      "warmup_cycles_since_clear": 13.0
+     },
+     "overrides": {
+      "upstream_o2_type": "NARROWBAND"
+     },
+     "triage": {
+      "csv_primary_symptom": "running_rough",
+      "engine_state": "running",
+      "load_state": "idle",
+      "occurs_during": "always",
+      "tier_1": "rough_idle_shudder",
+      "tier_2": "constant_vibration_shudder"
+     },
+     "vin": "WDD1770441J098476"
+    }
+   }
+  },
+  "S2": {
+   "calls": [
+    {
+     "fn": "build_vehicle_dna",
+     "input": {
+      "triage": {
+       "csv_primary_symptom": "running_rough",
+       "engine_state": "running",
+       "load_state": "idle",
+       "occurs_during": "always",
+       "tier_1": "rough_idle_shudder",
+       "tier_2": "constant_vibration_shudder"
+      },
+      "vin": "WDD1770441J098476"
+     },
+     "output": {
+      "schema_version": "1.2",
+      "symptom_dna": {
+       "environmental_conditions": {
+        "engine_state": "running",
+        "load_state": "idle",
+        "occurs_during": "always"
+       },
+       "free_text_notes": null,
+       "tier_1_primary_symptom": "rough_idle_shudder",
+       "tier_2_subfield_filter": "constant_vibration_shudder"
+      },
+      "vin_dna": {
+       "air_metering_architecture": {
+        "has_maf_sensor": true,
+        "has_map_sensor": false,
+        "primary_load_calculation": "MAF_ONLY"
+       },
+       "air_metering_strategy": "MAF_ONLY",
+       "co2_type_approval": null,
+       "co_high_idle": null,
+       "co_low_idle": null,
+       "co_type_approval": null,
+       "confidence": "PARTIAL",
+       "cylinder_count": 4,
+       "emissions": {
+        "downstream_o2_present": false,
+        "downstream_trim_role": "NONE",
+        "egr_equipped": false,
+        "has_catalyst": true,
+        "upstream_o2_type": "NARROWBAND"
+       },
+       "engine_displacement_liters": 2.0,
+       "euro_emission_category": null,
+       "fuel_delivery_type": "PORT_INJECTION",
+       "hc_nox_type_approval": null,
+       "hc_type_approval": null,
+       "idle_rpm_high": null,
+       "idle_rpm_low": null,
+       "induction_type": "NATURALLY_ASPIRATED",
+       "make": "Mercedes-Benz",
+       "model_year": null,
+       "noise_driving_dba": null,
+       "noise_rpm": null,
+       "noise_stationary_dba": null,
+       "nox_type_approval": null,
+       "number_of_banks": 1,
+       "rated_rpm": null,
+       "resolved_horizon": "HORIZON_LEGACY",
+       "stress_idle_rpm_target": 3750,
+       "target_lambda_v112": null,
+       "vin": "WDD1770441J098476"
+      }
+     }
+    }
+   ],
+   "input": {
+    "overrides": {
+     "upstream_o2_type": "NARROWBAND"
+    },
+    "triage": {
+     "csv_primary_symptom": "running_rough",
+     "engine_state": "running",
+     "load_state": "idle",
+     "occurs_during": "always",
+     "tier_1": "rough_idle_shudder",
+     "tier_2": "constant_vibration_shudder"
+    },
+    "vin": "WDD1770441J098476"
+   },
+   "output": {
+    "metadata": {
+     "cylinder_count": 4,
+     "cylinder_count_decoded": 4,
+     "engine_displacement_liters": 2.0,
+     "fuel_delivery_type": "PORT_INJECTION",
+     "resolved_horizon": "HORIZON_LEGACY",
+     "schema_version": "1.0",
+     "vin_confidence": "PARTIAL",
+     "vin_dna_string": "WDD1770441J098476"
+    },
+    "vin_dna": {
+     "air_metering_architecture": {
+      "has_maf_sensor": true,
+      "has_map_sensor": false,
+      "primary_load_calculation": "MAF_ONLY"
+     },
+     "air_metering_strategy": "MAF_ONLY",
+     "co2_type_approval": null,
+     "co_high_idle": null,
+     "co_low_idle": null,
+     "co_type_approval": null,
+     "confidence": "PARTIAL",
+     "cylinder_count": 4,
+     "emissions": {
+      "downstream_o2_present": false,
+      "downstream_trim_role": "NONE",
+      "egr_equipped": false,
+      "has_catalyst": true,
+      "upstream_o2_type": "NARROWBAND"
+     },
+     "engine_displacement_liters": 2.0,
+     "euro_emission_category": null,
+     "fuel_delivery_type": "PORT_INJECTION",
+     "hc_nox_type_approval": null,
+     "hc_type_approval": null,
+     "idle_rpm_high": null,
+     "idle_rpm_low": null,
+     "induction_type": "NATURALLY_ASPIRATED",
+     "make": "Mercedes-Benz",
+     "model_year": null,
+     "noise_driving_dba": null,
+     "noise_rpm": null,
+     "noise_stationary_dba": null,
+     "nox_type_approval": null,
+     "number_of_banks": 1,
+     "rated_rpm": null,
+     "resolved_horizon": "HORIZON_LEGACY",
+     "stress_idle_rpm_target": 3750,
+     "target_lambda_v112": null,
+     "vin": "WDD1770441J098476"
+    }
+   }
+  },
+  "S3": {
+   "incomplete_input": {
+    "input": {
+     "dtc_inputs": {
+      "active_mil": true,
+      "codes_cleared": false,
+      "raw_dtcs": {
+       "$03": [
+        "P0507"
+       ]
+      },
+      "raw_freeze_frame": {
+       "calculated_load_pct": 15.0,
+       "coolant_temp_c": 90.0,
+       "engine_rpm": 850,
+       "fuel_system_status": "CL",
+       "ignition_advance_deg": 12.0,
+       "intake_air_temp_c": 25.0,
+       "long_term_ft1": 0.0,
+       "maf_gps": 2.0,
+       "manifold_pressure_kpa": 30.0,
+       "short_term_ft1": 0.0,
+       "throttle_pos_pct": 5.0,
+       "vehicle_speed_kmh": 0
+      }
+     },
+     "gas_inputs": {
+      "co": 0.3,
+      "co2": 13.5,
+      "co2_high": 13.8,
+      "co_high": 0.2,
+      "engine_state": "STABILIZED_IDLE",
+      "hc": 180,
+      "hc_high": 150,
+      "lambda_measured": 1.01,
+      "nox": 45,
+      "nox_high": 40,
+      "o2": 0.6,
+      "o2_high": 0.4
+     },
+     "obd_inputs": {
+      "coolant_temp_c": 90.0,
+      "engine_rpm": 850,
+      "fuel_sys_status": "CL",
+      "longft1": 0.0,
+      "longft2": null,
+      "ltft_2500_pct": -5.7,
+      "ltft_idle_pct": -6.0,
+      "miles_since_clear": 737.0,
+      "mode06_min_margin_pct": 91.8,
+      "number_of_banks": 1,
+      "pending_dtc_count": 0.0,
+      "permanent_dtc_count": 0.0,
+      "pid_oxygen_sensor_volts": 0.45,
+      "readiness_supported_complete_bool": true,
+      "shrtft1": 0.0,
+      "shrtft2": null,
+      "stft_2500_pct": 0.2,
+      "stft_idle_pct": -1.5,
+      "stored_dtc_count": 0.0,
+      "warmup_cycles_since_clear": 13.0
+     },
+     "triage": {
+      "csv_primary_symptom": "running_rough",
+      "engine_state": "running",
+      "load_state": "idle",
+      "occurs_during": "always",
+      "tier_1": "rough_idle_shudder",
+      "tier_2": "constant_vibration_shudder"
+     },
+     "vin_dna": {
+      "air_metering_architecture": {
+       "has_maf_sensor": true,
+       "has_map_sensor": false,
+       "primary_load_calculation": "MAF_ONLY"
+      },
+      "air_metering_strategy": "MAF_ONLY",
+      "co2_type_approval": null,
+      "co_high_idle": null,
+      "co_low_idle": null,
+      "co_type_approval": null,
+      "confidence": "PARTIAL",
+      "cylinder_count": 4,
+      "emissions": {
+       "downstream_o2_present": false,
+       "downstream_trim_role": "NONE",
+       "egr_equipped": false,
+       "has_catalyst": true,
+       "upstream_o2_type": "NARROWBAND"
+      },
+      "engine_displacement_liters": 2.0,
+      "euro_emission_category": null,
+      "fuel_delivery_type": "PORT_INJECTION",
+      "hc_nox_type_approval": null,
+      "hc_type_approval": null,
+      "idle_rpm_high": null,
+      "idle_rpm_low": null,
+      "induction_type": "NATURALLY_ASPIRATED",
+      "make": "Mercedes-Benz",
+      "model_year": null,
+      "noise_driving_dba": null,
+      "noise_rpm": null,
+      "noise_stationary_dba": null,
+      "nox_type_approval": null,
+      "number_of_banks": 1,
+      "rated_rpm": null,
+      "resolved_horizon": "HORIZON_LEGACY",
+      "stress_idle_rpm_target": 3750,
+      "target_lambda_v112": null,
+      "vin": "WDD1770441J098476"
+     }
+    },
+    "output": null
+   },
+   "out_of_range_input": {
+    "input": {
+     "obd_inputs": {
+      "coolant_temp_c": 90.0,
+      "engine_rpm": 850,
+      "fuel_sys_status": "CL",
+      "longft1": 0.0,
+      "longft2": null,
+      "ltft_2500_pct": -5.7,
+      "ltft_idle_pct": -6.0,
+      "miles_since_clear": 737.0,
+      "mode06_min_margin_pct": 91.8,
+      "number_of_banks": 1,
+      "pending_dtc_count": 0.0,
+      "permanent_dtc_count": 0.0,
+      "pid_oxygen_sensor_volts": 0.45,
+      "readiness_supported_complete_bool": true,
+      "shrtft1": 0.0,
+      "shrtft2": null,
+      "stft_2500_pct": 0.2,
+      "stft_idle_pct": -1.5,
+      "stored_dtc_count": 0.0,
+      "warmup_cycles_since_clear": 13.0
+     }
+    },
+    "output": null
+   }
+  },
+  "S4": {
+   "input": {
+    "cranking": false,
+    "gas_inputs": {
+     "co": 0.3,
+     "co2": 13.5,
+     "co2_high": 13.8,
+     "co_high": 0.2,
+     "engine_state": "STABILIZED_IDLE",
+     "hc": 180,
+     "hc_high": 150,
+     "lambda_measured": 1.01,
+     "nox": 45,
+     "nox_high": 40,
+     "o2": 0.6,
+     "o2_high": 0.4
+    },
+    "vin_dna": {
+     "air_metering_architecture": {
+      "has_maf_sensor": true,
+      "has_map_sensor": false,
+      "primary_load_calculation": "MAF_ONLY"
+     },
+     "air_metering_strategy": "MAF_ONLY",
+     "co2_type_approval": null,
+     "co_high_idle": null,
+     "co_low_idle": null,
+     "co_type_approval": null,
+     "confidence": "PARTIAL",
+     "cylinder_count": 4,
+     "emissions": {
+      "downstream_o2_present": false,
+      "downstream_trim_role": "NONE",
+      "egr_equipped": false,
+      "has_catalyst": true,
+      "upstream_o2_type": "NARROWBAND"
+     },
+     "engine_displacement_liters": 2.0,
+     "euro_emission_category": null,
+     "fuel_delivery_type": "PORT_INJECTION",
+     "hc_nox_type_approval": null,
+     "hc_type_approval": null,
+     "idle_rpm_high": null,
+     "idle_rpm_low": null,
+     "induction_type": "NATURALLY_ASPIRATED",
+     "make": "Mercedes-Benz",
+     "model_year": null,
+     "noise_driving_dba": null,
+     "noise_rpm": null,
+     "noise_stationary_dba": null,
+     "nox_type_approval": null,
+     "number_of_banks": 1,
+     "rated_rpm": null,
+     "resolved_horizon": "HORIZON_LEGACY",
+     "stress_idle_rpm_target": 3750,
+     "target_lambda_v112": null,
+     "vin": "WDD1770441J098476"
+    }
+   },
+   "output": {
+    "chemical_state": "VVT_FAILURE",
+    "gas_co": 0.3,
+    "gas_co2": 13.5,
+    "gas_hc": 180,
+    "gas_nox": 45,
+    "gas_o2": 0.6,
+    "high_idle_co": 0.2,
+    "high_idle_hc": 150,
+    "high_idle_lambda": 1.0074735624957067,
+    "lambda_chem": 1.0132333487751628,
+    "lambda_measured": 1.01,
+    "pre_post_cat_co_delta_pct": null,
+    "pre_post_cat_hc_delta_ppm": null,
+    "sample_validity": "VALID"
+   }
+  },
+  "S5": {
+   "input": {
+    "obd_inputs": {
+     "active_dtcs": [
+      "P0507"
+     ],
+     "coolant_temp_c": 90.0,
+     "engine_rpm": 850,
+     "fuel_sys_status": "CL",
+     "longft1": 0.0,
+     "longft2": null,
+     "ltft_2500_pct": -5.7,
+     "ltft_idle_pct": -6.0,
+     "miles_since_clear": 737.0,
+     "mode06_min_margin_pct": 91.8,
+     "number_of_banks": 1,
+     "pending_dtc_count": 0.0,
+     "permanent_dtc_count": 0.0,
+     "pid_oxygen_sensor_volts": 0.45,
+     "readiness_supported_complete_bool": true,
+     "shrtft1": 0.0,
+     "shrtft2": null,
+     "stft_2500_pct": 0.2,
+     "stft_idle_pct": -1.5,
+     "stored_dtc_count": 0.0,
+     "warmup_cycles_since_clear": 13.0
+    },
+    "vin_dna": {
+     "air_metering_architecture": {
+      "has_maf_sensor": true,
+      "has_map_sensor": false,
+      "primary_load_calculation": "MAF_ONLY"
+     },
+     "air_metering_strategy": "MAF_ONLY",
+     "co2_type_approval": null,
+     "co_high_idle": null,
+     "co_low_idle": null,
+     "co_type_approval": null,
+     "confidence": "PARTIAL",
+     "cylinder_count": 4,
+     "emissions": {
+      "downstream_o2_present": false,
+      "downstream_trim_role": "NONE",
+      "egr_equipped": false,
+      "has_catalyst": true,
+      "upstream_o2_type": "NARROWBAND"
+     },
+     "engine_displacement_liters": 2.0,
+     "euro_emission_category": null,
+     "fuel_delivery_type": "PORT_INJECTION",
+     "hc_nox_type_approval": null,
+     "hc_type_approval": null,
+     "idle_rpm_high": null,
+     "idle_rpm_low": null,
+     "induction_type": "NATURALLY_ASPIRATED",
+     "make": "Mercedes-Benz",
+     "model_year": null,
+     "noise_driving_dba": null,
+     "noise_rpm": null,
+     "noise_stationary_dba": null,
+     "nox_type_approval": null,
+     "number_of_banks": 1,
+     "rated_rpm": null,
+     "resolved_horizon": "HORIZON_LEGACY",
+     "stress_idle_rpm_target": 3750,
+     "target_lambda_v112": null,
+     "vin": "WDD1770441J098476"
+    }
+   },
+   "output": {
+    "bidirectional_fuel_response_ok_bool": null,
+    "calc_airflow_gps_2500": null,
+    "calc_airflow_gps_idle": null,
+    "calc_load_wot_pct": null,
+    "catalyst_index_ratio": null,
+    "clear_counters_unsupported_bool": null,
+    "co2_idle_pct": null,
+    "control_module_voltage_v": 14.0,
+    "coolant_temp_c": 90.0,
+    "dlc_signal_ground_drop_v": null,
+    "downstream_o2_v": null,
+    "engine_warmed": true,
+    "freeze_frame_pids": null,
+    "fuel_rail_pressure_desired_load_kpa": null,
+    "fuel_rail_pressure_load_kpa": null,
+    "fuel_system_status": "CL",
+    "koeo_map_baro_delta_kpa": null,
+    "longft1": 0.0,
+    "longft2": null,
+    "ltft_2500_pct": -5.7,
+    "ltft_idle_pct": -6.0,
+    "ltft_load_pct": null,
+    "maf_actual_calc_delta_pct_2500": null,
+    "maf_actual_calc_delta_pct_idle": null,
+    "maf_gps_2500": null,
+    "maf_gps_idle": null,
+    "mass_airflow_gps": null,
+    "miles_since_clear": 737,
+    "mode06_catalyst_margin_pct": null,
+    "mode06_min_margin_pct": 91.8,
+    "mode06_o2_response_margin_pct": null,
+    "module_voltage_loaded_v": null,
+    "normalized_obd_lambda": 1.0,
+    "pending_dtc_count": 0,
+    "permanent_dtc_count": 0,
+    "propane_trim_shift_pct": null,
+    "readiness_supported_complete_bool": true,
+    "rpm_state_bucket": "STABILIZED_IDLE",
+    "shrtft1": 0.0,
+    "shrtft2": null,
+    "stft_2500_pct": 0.2,
+    "stft_idle_pct": -1.5,
+    "stft_load_pct": null,
+    "stored_dtc_count": 0,
+    "tailpipe_o2_elevation_pct": null,
+    "total_trim_correction_delta": 0.0,
+    "trim_analytics_gate": "VALID",
+    "warmup_cycles_since_clear": 13,
+    "wideband_lambda_wot": null
+   }
+  },
+  "S6": {
+   "input": {
+    "dtc_inputs": {
+     "active_mil": true,
+     "codes_cleared": false,
+     "raw_dtcs": {
+      "$03": [
+       "P0507"
+      ]
+     },
+     "raw_freeze_frame": {
+      "calculated_load_pct": 15.0,
+      "coolant_temp_c": 90.0,
+      "engine_rpm": 850,
+      "fuel_system_status": "CL",
+      "ignition_advance_deg": 12.0,
+      "intake_air_temp_c": 25.0,
+      "long_term_ft1": 0.0,
+      "maf_gps": 2.0,
+      "manifold_pressure_kpa": 30.0,
+      "short_term_ft1": 0.0,
+      "throttle_pos_pct": 5.0,
+      "vehicle_speed_kmh": 0
+     }
+    },
+    "vin_dna": {
+     "air_metering_architecture": {
+      "has_maf_sensor": true,
+      "has_map_sensor": false,
+      "primary_load_calculation": "MAF_ONLY"
+     },
+     "air_metering_strategy": "MAF_ONLY",
+     "co2_type_approval": null,
+     "co_high_idle": null,
+     "co_low_idle": null,
+     "co_type_approval": null,
+     "confidence": "PARTIAL",
+     "cylinder_count": 4,
+     "emissions": {
+      "downstream_o2_present": false,
+      "downstream_trim_role": "NONE",
+      "egr_equipped": false,
+      "has_catalyst": true,
+      "upstream_o2_type": "NARROWBAND"
+     },
+     "engine_displacement_liters": 2.0,
+     "euro_emission_category": null,
+     "fuel_delivery_type": "PORT_INJECTION",
+     "hc_nox_type_approval": null,
+     "hc_type_approval": null,
+     "idle_rpm_high": null,
+     "idle_rpm_low": null,
+     "induction_type": "NATURALLY_ASPIRATED",
+     "make": "Mercedes-Benz",
+     "model_year": null,
+     "noise_driving_dba": null,
+     "noise_rpm": null,
+     "noise_stationary_dba": null,
+     "nox_type_approval": null,
+     "number_of_banks": 1,
+     "rated_rpm": null,
+     "resolved_horizon": "HORIZON_LEGACY",
+     "stress_idle_rpm_target": 3750,
+     "target_lambda_v112": null,
+     "vin": "WDD1770441J098476"
+    }
+   },
+   "output": {
+    "active_mil": true,
+    "confirmed_dtcs": [
+     "P0507"
+    ],
+    "freeze_frame": {
+     "barometric_pressure_kpa": null,
+     "calculated_load_pct": 15.0,
+     "commanded_egr_pct": null,
+     "coolant_temp_c": 90.0,
+     "engine_rpm": 850,
+     "ff_codes_cleared_invalidated": false,
+     "ff_ect_warmup": false,
+     "ff_fuel_spark_cut_at_crank": false,
+     "ff_iat_ect_biased": false,
+     "ff_load_high_at_low_rpm": false,
+     "ff_open_loop_at_fault": false,
+     "ff_timing_retard_severe": false,
+     "fuel_level_pct": null,
+     "fuel_system_status": "CL",
+     "ignition_advance_deg": 12.0,
+     "intake_air_temp_c": 25.0,
+     "long_term_ft1": 0.0,
+     "long_term_ft2": null,
+     "maf_gps": 2.0,
+     "manifold_pressure_kpa": 30.0,
+     "o2_voltage_b1s1": null,
+     "run_time_since_start_sec": null,
+     "short_term_ft1": 0.0,
+     "short_term_ft2": null,
+     "throttle_pos_pct": 5.0,
+     "vehicle_speed_kmh": 0
+    },
+    "historical_fault_context": "HISTORICAL_IDLE_FAULT",
+    "mil_flashing": false,
+    "mode_06_monitors": {},
+    "pending_dtcs": [],
+    "permanent_dtcs": [],
+    "routing_tags": [
+     "IDLE_CONTROL_HISTORY"
+    ]
+   }
+  },
+  "S7": {
+   "input": {
+    "downstream_trim_role": "NONE",
+    "dtc_lab_output": {
+     "active_mil": true,
+     "confirmed_dtcs": [
+      "P0507"
+     ],
+     "freeze_frame": {
+      "barometric_pressure_kpa": null,
+      "calculated_load_pct": 15.0,
+      "commanded_egr_pct": null,
+      "coolant_temp_c": 90.0,
+      "engine_rpm": 850,
+      "ff_codes_cleared_invalidated": false,
+      "ff_ect_warmup": false,
+      "ff_fuel_spark_cut_at_crank": false,
+      "ff_iat_ect_biased": false,
+      "ff_load_high_at_low_rpm": false,
+      "ff_open_loop_at_fault": false,
+      "ff_timing_retard_severe": false,
+      "fuel_level_pct": null,
+      "fuel_system_status": "CL",
+      "ignition_advance_deg": 12.0,
+      "intake_air_temp_c": 25.0,
+      "long_term_ft1": 0.0,
+      "long_term_ft2": null,
+      "maf_gps": 2.0,
+      "manifold_pressure_kpa": 30.0,
+      "o2_voltage_b1s1": null,
+      "run_time_since_start_sec": null,
+      "short_term_ft1": 0.0,
+      "short_term_ft2": null,
+      "throttle_pos_pct": 5.0,
+      "vehicle_speed_kmh": 0
+     },
+     "historical_fault_context": "HISTORICAL_IDLE_FAULT",
+     "mil_flashing": false,
+     "mode_06_monitors": {},
+     "pending_dtcs": [],
+     "permanent_dtcs": [],
+     "routing_tags": [
+      "IDLE_CONTROL_HISTORY"
+     ]
+    },
+    "gas_lab_output": {
+     "chemical_state": "VVT_FAILURE",
+     "gas_co": 0.3,
+     "gas_co2": 13.5,
+     "gas_hc": 180,
+     "gas_nox": 45,
+     "gas_o2": 0.6,
+     "high_idle_co": 0.2,
+     "high_idle_hc": 150,
+     "high_idle_lambda": 1.0074735624957067,
+     "lambda_chem": 1.0132333487751628,
+     "lambda_measured": 1.01,
+     "pre_post_cat_co_delta_pct": null,
+     "pre_post_cat_hc_delta_ppm": null,
+     "sample_validity": "VALID"
+    },
+    "has_catalyst": true,
+    "metadata": {
+     "cylinder_count": 4,
+     "cylinder_count_decoded": 4,
+     "engine_displacement_liters": 2.0,
+     "fuel_delivery_type": "PORT_INJECTION",
+     "resolved_horizon": "HORIZON_LEGACY",
+     "schema_version": "1.0",
+     "vin_confidence": "PARTIAL",
+     "vin_dna_string": "WDD1770441J098476"
+    },
+    "obd_live_data": {
+     "bidirectional_fuel_response_ok_bool": null,
+     "calc_airflow_gps_2500": null,
+     "calc_airflow_gps_idle": null,
+     "calc_load_wot_pct": null,
+     "catalyst_index_ratio": null,
+     "clear_counters_unsupported_bool": null,
+     "co2_idle_pct": null,
+     "control_module_voltage_v": 14.0,
+     "coolant_temp_c": 90.0,
+     "dlc_signal_ground_drop_v": null,
+     "downstream_o2_v": null,
+     "engine_warmed": true,
+     "freeze_frame_pids": null,
+     "fuel_rail_pressure_desired_load_kpa": null,
+     "fuel_rail_pressure_load_kpa": null,
+     "fuel_system_status": "CL",
+     "koeo_map_baro_delta_kpa": null,
+     "longft1": 0.0,
+     "longft2": null,
+     "ltft_2500_pct": -5.7,
+     "ltft_idle_pct": -6.0,
+     "ltft_load_pct": null,
+     "maf_actual_calc_delta_pct_2500": null,
+     "maf_actual_calc_delta_pct_idle": null,
+     "maf_gps_2500": null,
+     "maf_gps_idle": null,
+     "mass_airflow_gps": null,
+     "miles_since_clear": 737,
+     "mode06_catalyst_margin_pct": null,
+     "mode06_min_margin_pct": 91.8,
+     "mode06_o2_response_margin_pct": null,
+     "module_voltage_loaded_v": null,
+     "normalized_obd_lambda": 1.0,
+     "pending_dtc_count": 0,
+     "permanent_dtc_count": 0,
+     "propane_trim_shift_pct": null,
+     "readiness_supported_complete_bool": true,
+     "rpm_state_bucket": "STABILIZED_IDLE",
+     "shrtft1": 0.0,
+     "shrtft2": null,
+     "stft_2500_pct": 0.2,
+     "stft_idle_pct": -1.5,
+     "stft_load_pct": null,
+     "stored_dtc_count": 0,
+     "tailpipe_o2_elevation_pct": null,
+     "total_trim_correction_delta": 0.0,
+     "trim_analytics_gate": "VALID",
+     "warmup_cycles_since_clear": 13,
+     "wideband_lambda_wot": null
+    },
+    "second_operating_point": null,
+    "symptom_dna": {
+     "_csv_primary_symptom": "running_rough",
+     "environmental_conditions": {
+      "engine_state": "running",
+      "load_state": "idle",
+      "occurs_during": "always"
+     },
+     "free_text_notes": null,
+     "tier_1_primary_symptom": "rough_idle_shudder",
+     "tier_2_subfield_filter": "constant_vibration_shudder"
+    },
+    "user_input_echo_audit": {
+     "groups": [
+      {
+       "fields": {
+        "csv_primary_symptom": "running_rough",
+        "engine_state": "running",
+        "load_state": "idle",
+        "occurs_during": "always",
+        "override_upstream_o2_type": "NARROWBAND",
+        "tier_1": "rough_idle_shudder",
+        "tier_2": "constant_vibration_shudder",
+        "vin": "WDD1770441J098476"
+       },
+       "label": "Vehicle and symptom",
+       "screen_id": "vehicle_context"
+      },
+      {
+       "fields": {
+        "co": 0.3,
+        "co2": 13.5,
+        "co2_high": 13.8,
+        "co_high": 0.2,
+        "engine_state": "STABILIZED_IDLE",
+        "hc": 180,
+        "hc_high": 150,
+        "lambda_measured": 1.01,
+        "nox": 45,
+        "nox_high": 40,
+        "o2": 0.6,
+        "o2_high": 0.4
+       },
+       "label": "Gas readings",
+       "screen_id": "gas"
+      },
+      {
+       "fields": {
+        "coolant_temp_c": 90.0,
+        "engine_rpm": 850,
+        "fuel_sys_status": "CL",
+        "longft1": 0.0,
+        "longft2": null,
+        "ltft_2500_pct": -5.7,
+        "ltft_idle_pct": -6.0,
+        "miles_since_clear": 737.0,
+        "mode06_min_margin_pct": 91.8,
+        "number_of_banks": 1,
+        "pending_dtc_count": 0.0,
+        "permanent_dtc_count": 0.0,
+        "pid_oxygen_sensor_volts": 0.45,
+        "readiness_supported_complete_bool": true,
+        "shrtft1": 0.0,
+        "shrtft2": null,
+        "stft_2500_pct": 0.2,
+        "stft_idle_pct": -1.5,
+        "stored_dtc_count": 0.0,
+        "warmup_cycles_since_clear": 13.0
+       },
+       "label": "OBD live data",
+       "screen_id": "obd"
+      },
+      {
+       "fields": {
+        "active_mil": true,
+        "codes_cleared": false,
+        "raw_dtcs": {
+         "$03": [
+          "P0507"
+         ]
+        },
+        "raw_freeze_frame": {
+         "calculated_load_pct": 15.0,
+         "coolant_temp_c": 90.0,
+         "engine_rpm": 850,
+         "fuel_system_status": "CL",
+         "ignition_advance_deg": 12.0,
+         "intake_air_temp_c": 25.0,
+         "long_term_ft1": 0.0,
+         "maf_gps": 2.0,
+         "manifold_pressure_kpa": 30.0,
+         "short_term_ft1": 0.0,
+         "throttle_pos_pct": 5.0,
+         "vehicle_speed_kmh": 0
+        }
+       },
+       "label": "DTCs and freeze frame",
+       "screen_id": "dtc"
+      }
+     ]
+    },
+    "vehicle_dna": null
+   },
+   "output": {
+    "diagnostic_verdict": {
+     "abstain_reason": null,
+     "abstained": false,
+     "actionable_remediation": "See diagnostic verdict for next steps.",
+     "confidence_score": 0.93,
+     "differential_siblings": [],
+     "display_headline": "Clean stoichiometric no-DTC acceptance: low HC/CO, efficient CO2, low residual O2, moderate NOx, and lambda perception aligned with no confi",
+     "fault_code": "NF-001",
+     "fault_family": "no_fault",
+     "fault_name": "Clean stoichiometric no-DTC acceptance: low HC/CO, efficient CO2, low residual O2, moderate NOx, and lambda perception aligned with no confirmed DTCs",
+     "is_fault_detected": false
+    },
+    "execution_meta": {
+     "degradation_mode": "FULL_FUSION",
+     "lab_routing_directive": {
+      "cold_start_mode": false,
+      "reasons": [],
+      "suppress_gaslab": false,
+      "suppress_mode06_ui": false,
+      "suppress_obd_live_pids": false
+     },
+     "processing_confidence_rating": "HIGH_ASSURANCE",
+     "resolved_horizon": "HORIZON_LEGACY",
+     "vin_confidence": "PARTIAL"
+    },
+    "fault_enrichment": {
+     "component_group": "engine",
+     "editor_severity_hint": null,
+     "impacted_subsystems": [],
+     "mechanical_failure_mode": "Clean stoichiometric no-DTC acceptance: low HC/CO, efficient CO2, low residual O2, moderate NOx, and lambda perception aligned with no confirmed DTCs",
+     "ui_remediation_steps": [
+      "See diagnostic verdict for next steps."
+     ]
+    },
+    "performance_analytics": {
+     "catalyst_efficiency_index_pct": null,
+     "kinetic_power_loss_pct": 0.0,
+     "lambda_perception_delta": -0.013233,
+     "o2_sensor_bias_verdict": null,
+     "severity_level": "OPTIMAL_HEALTH"
+    },
+    "user_input_echo_audit": {
+     "groups": [
+      {
+       "fields": {
+        "csv_primary_symptom": "running_rough",
+        "engine_state": "running",
+        "load_state": "idle",
+        "occurs_during": "always",
+        "override_upstream_o2_type": "NARROWBAND",
+        "tier_1": "rough_idle_shudder",
+        "tier_2": "constant_vibration_shudder",
+        "vin": "WDD1770441J098476"
+       },
+       "label": "Vehicle and symptom",
+       "screen_id": "vehicle_context"
+      },
+      {
+       "fields": {
+        "co": 0.3,
+        "co2": 13.5,
+        "co2_high": 13.8,
+        "co_high": 0.2,
+        "engine_state": "STABILIZED_IDLE",
+        "hc": 180,
+        "hc_high": 150,
+        "lambda_measured": 1.01,
+        "nox": 45,
+        "nox_high": 40,
+        "o2": 0.6,
+        "o2_high": 0.4
+       },
+       "label": "Gas readings",
+       "screen_id": "gas"
+      },
+      {
+       "fields": {
+        "coolant_temp_c": 90.0,
+        "engine_rpm": 850,
+        "fuel_sys_status": "CL",
+        "longft1": 0.0,
+        "longft2": null,
+        "ltft_2500_pct": -5.7,
+        "ltft_idle_pct": -6.0,
+        "miles_since_clear": 737.0,
+        "mode06_min_margin_pct": 91.8,
+        "number_of_banks": 1,
+        "pending_dtc_count": 0.0,
+        "permanent_dtc_count": 0.0,
+        "pid_oxygen_sensor_volts": 0.45,
+        "readiness_supported_complete_bool": true,
+        "shrtft1": 0.0,
+        "shrtft2": null,
+        "stft_2500_pct": 0.2,
+        "stft_idle_pct": -1.5,
+        "stored_dtc_count": 0.0,
+        "warmup_cycles_since_clear": 13.0
+       },
+       "label": "OBD live data",
+       "screen_id": "obd"
+      },
+      {
+       "fields": {
+        "active_mil": true,
+        "codes_cleared": false,
+        "raw_dtcs": {
+         "$03": [
+          "P0507"
+         ]
+        },
+        "raw_freeze_frame": {
+         "calculated_load_pct": 15.0,
+         "coolant_temp_c": 90.0,
+         "engine_rpm": 850,
+         "fuel_system_status": "CL",
+         "ignition_advance_deg": 12.0,
+         "intake_air_temp_c": 25.0,
+         "long_term_ft1": 0.0,
+         "maf_gps": 2.0,
+         "manifold_pressure_kpa": 30.0,
+         "short_term_ft1": 0.0,
+         "throttle_pos_pct": 5.0,
+         "vehicle_speed_kmh": 0
+        }
+       },
+       "label": "DTCs and freeze frame",
+       "screen_id": "dtc"
+      }
+     ]
+    }
+   }
+  },
+  "S8": {
+   "input": {
+    "degradation_mode": "FULL_FUSION",
+    "echo_group_count": 4,
+    "resolved_horizon": "HORIZON_LEGACY",
+    "severity_level": "OPTIMAL_HEALTH",
+    "verdict_fault_code": "NF-001",
+    "verdict_fault_family": "no_fault",
+    "verdict_sibling_count": 0,
+    "vin_confidence": "PARTIAL"
+   },
+   "output": {
+    "abort_banner": "Diagnosis stopped (NF-001): See diagnostic verdict for next steps.",
+    "abort_banner_displayed": false,
+    "basic_mode_notice": "Basic mode (VIN decode confidence PARTIAL): engine data is incomplete or absent, so this is a basic diagnosis that rests mainly on the gas readings and generic OBD data.",
+    "distinct_family_siblings": [],
+    "horizon_meaning": "Euro 1-2 era tuning applied (pre-1997 to about 2001).",
+    "input_echo_rows": [
+     {
+      "fields": [
+       [
+        "vin",
+        "WDD1770441J098476"
+       ],
+       [
+        "tier_1",
+        "rough_idle_shudder"
+       ],
+       [
+        "tier_2",
+        "constant_vibration_shudder"
+       ],
+       [
+        "occurs_during",
+        "always"
+       ],
+       [
+        "engine_state",
+        "running"
+       ],
+       [
+        "load_state",
+        "idle"
+       ],
+       [
+        "csv_primary_symptom",
+        "running_rough"
+       ],
+       [
+        "override_upstream_o2_type",
+        "NARROWBAND"
+       ]
+      ],
+      "label": "Vehicle and symptom"
+     },
+     {
+      "fields": [
+       [
+        "hc",
+        "180"
+       ],
+       [
+        "nox",
+        "45"
+       ],
+       [
+        "co",
+        "0.3"
+       ],
+       [
+        "co2",
+        "13.5"
+       ],
+       [
+        "o2",
+        "0.6"
+       ],
+       [
+        "lambda_measured",
+        "1.01"
+       ],
+       [
+        "hc_high",
+        "150"
+       ],
+       [
+        "nox_high",
+        "40"
+       ],
+       [
+        "co_high",
+        "0.2"
+       ],
+       [
+        "co2_high",
+        "13.8"
+       ],
+       [
+        "o2_high",
+        "0.4"
+       ],
+       [
+        "engine_state",
+        "STABILIZED_IDLE"
+       ]
+      ],
+      "label": "Gas readings"
+     },
+     {
+      "fields": [
+       [
+        "coolant_temp_c",
+        "90.0"
+       ],
+       [
+        "shrtft1",
+        "0.0"
+       ],
+       [
+        "longft1",
+        "0.0"
+       ],
+       [
+        "engine_rpm",
+        "850"
+       ],
+       [
+        "number_of_banks",
+        "1"
+       ],
+       [
+        "shrtft2",
+        "—"
+       ],
+       [
+        "longft2",
+        "—"
+       ],
+       [
+        "pid_oxygen_sensor_volts",
+        "0.45"
+       ],
+       [
+        "fuel_sys_status",
+        "CL"
+       ],
+       [
+        "stft_idle_pct",
+        "-1.5"
+       ],
+       [
+        "ltft_idle_pct",
+        "-6.0"
+       ],
+       [
+        "stft_2500_pct",
+        "0.2"
+       ],
+       [
+        "ltft_2500_pct",
+        "-5.7"
+       ],
+       [
+        "stored_dtc_count",
+        "0.0"
+       ],
+       [
+        "pending_dtc_count",
+        "0.0"
+       ],
+       [
+        "permanent_dtc_count",
+        "0.0"
+       ],
+       [
+        "mode06_min_margin_pct",
+        "91.8"
+       ],
+       [
+        "warmup_cycles_since_clear",
+        "13.0"
+       ],
+       [
+        "miles_since_clear",
+        "737.0"
+       ],
+       [
+        "readiness_supported_complete_bool",
+        "True"
+       ]
+      ],
+      "label": "OBD live data"
+     },
+     {
+      "fields": [
+       [
+        "active_mil",
+        "True"
+       ],
+       [
+        "codes_cleared",
+        "False"
+       ],
+       [
+        "raw_dtcs",
+        "{\"$03\": [\"P0507\"]}"
+       ],
+       [
+        "raw_freeze_frame",
+        "{\"calculated_load_pct\": 15.0, \"engine_rpm\": 850, \"coolant_temp_c\": 90.0, \"short_term_ft1\": 0.0, \"long_term_ft1\": 0.0, \"manifold_pressure_kpa\": 30.0, \"vehicle_speed_kmh\": 0, \"ignition_advance_deg\": 12.0, \"intake_air_temp_c\": 25.0, \"maf_gps\": 2.0, \"throttle_pos_pct\": 5.0, \"fuel_system_status\": \"CL\"}"
+       ]
+      ],
+      "label": "DTCs and freeze frame"
+     }
+    ],
+    "routing_notices": [],
+    "severity_banner": [
+     "success",
+     "No fault detected."
+    ]
+   }
+  }
+ }
+}

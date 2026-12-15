@@ -12,7 +12,7 @@ signals. Goal: the correct fault family is in the engine's top-3 **>= 95%** of t
 (honest abstention where the data can't separate). The full spec is `v3/V3_PLAN.md`; the
 proven constraint behind it is `apps/wired/v7_tasks/reports/V7_REBUILD_FAILURE_AUDIT_2026-06-30.md`;
 the per-case target list is `apps/wired/fl_tasks/reports/FL_LOCALIZATION_2026-06-30.md`.
-Language: Python 3.14 via `/agent_workspace/.venv-wired/bin/python`. Mode: STRICT.
+Language: Python 3.14 via the project venv (see CLAUDE.md). Mode: STRICT.
 
 ## Session bootstrap (MANDATORY — execute before responding to any request)
 Every v3 coding session begins by reading and executing the bootstrap file. **Do not ask
@@ -20,14 +20,14 @@ the user what to work on until the bootstrap is complete.**
 
 | If the session is about… | Read and execute this file first |
 |---|---|
-| 4DLab v3 (wired accuracy) | `/agent_workspace/v3/V3_START_HERE.md` |
+| 4DLab v3 (wired accuracy) | `v3/V3_START_HERE.md` |
 
 "Execute" means: read each mandatory skill the bootstrap names, read `V3_PROGRESS.md`,
 identify the first unblocked `pending` task, and present a one-paragraph scope confirmation
 — all before producing any other output. The bootstrap file is a procedure, not
 documentation. Follow it step by step.
 
-## Non-negotiables (workspace canon — full text in `/agent_workspace/4DLab_CLAUDE.md`)
+## Non-negotiables (workspace canon — full text in `4DLab_CLAUDE.md`)
 - **Never edit `Vault/`** (archived mirror) — edit the live `labs/<lab>/` source.
 - **Never run a `graphify` build subcommand** (`AGENTS.md`: architect lane). Querying a graph
   is fine.

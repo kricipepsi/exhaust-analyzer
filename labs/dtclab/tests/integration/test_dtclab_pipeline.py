@@ -245,7 +245,7 @@ def test_pipeline_historical_context_cold_start():
     ff["coolant_temp_c"] = 15.0  # cold start
 
     payload = sanitizer.sanitize(
-        raw_dtcs=_raw_dtcs_empty(),
+        raw_dtcs=_raw_dtcs_p0420_only(),  # T-AUD-850: context needs a stored DTC (T-AUD-675 D4)
         raw_freeze_frame=ff,
         raw_mode06={},
     )
@@ -262,7 +262,7 @@ def test_pipeline_historical_context_idle():
     ff["calculated_load_pct"] = 10.0
 
     payload = sanitizer.sanitize(
-        raw_dtcs=_raw_dtcs_empty(),
+        raw_dtcs=_raw_dtcs_p0420_only(),  # T-AUD-850: context needs a stored DTC (T-AUD-675 D4)
         raw_freeze_frame=ff,
         raw_mode06={},
     )
@@ -279,7 +279,7 @@ def test_pipeline_historical_context_load():
     ff["calculated_load_pct"] = 75.0
 
     payload = sanitizer.sanitize(
-        raw_dtcs=_raw_dtcs_empty(),
+        raw_dtcs=_raw_dtcs_p0420_only(),  # T-AUD-850: context needs a stored DTC (T-AUD-675 D4)
         raw_freeze_frame=ff,
         raw_mode06={},
     )

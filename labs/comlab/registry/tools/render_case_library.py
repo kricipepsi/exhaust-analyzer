@@ -23,14 +23,15 @@ def escape_html(val: str | None) -> str:
     return html.escape(str(val))
 
 
-def main() -> None:
+def main(output_path: Path | None = None) -> None:
     # Resolve paths relative to script location
     script_dir = Path(__file__).resolve().parent
     registry_dir = script_dir.parent
     csv_path = registry_dir / "corpus_curated.csv"
     meta_path = registry_dir / "corpus_meta.json"
-    output_dir = registry_dir / "docs"
-    output_path = output_dir / "case_library.html"
+    if output_path is None:
+        output_path = registry_dir / "docs" / "case_library.html"
+    output_dir = output_path.parent
 
     # Ensure output directory exists
     output_dir.mkdir(parents=True, exist_ok=True)

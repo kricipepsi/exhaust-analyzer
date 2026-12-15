@@ -41,12 +41,12 @@ source: "labs/gaslab/wiki/04_inter_gas_grammar_validity_gates.md"
 
 ### 4.1 The Exhaust Gas Triangle (Rule of 16 / Rule of 15) {#GATE_TRIANGLE}
 
-In a clean petrol burn the sum `[CO] + [CO₂] + [O₂] ≈ 14 – 16 %` is **invariant** regardless of mixture — the reaction shuffles oxygen between CO and CO₂; the total stays the same.
+In a clean petrol burn the sum `[CO] + [CO₂] + [O₂] ≈ 14 – 17.5 %` stays in a narrow band whatever the mixture (undiluted lean exhaust reaches about 17.2 %, Sun MGA) — the reaction shuffles oxygen between CO and CO₂; the total stays the same.
 
 | Sum value (vol %) | `sample_validity` | Behaviour |
 |---|---|---|
-| 14.0 – 16.0 | `VALID` | proceed |
-| 16.0 – 18.0 | `EXTERNAL_O2_SUSPECT` | warn + run; downstream rules still evaluate |
+| 14.0 – 17.5 | `VALID` | proceed; with a fuel trim reported, high O₂ with CO + CO₂ below 15 % reads `EXTERNAL_O2_SUSPECT` (warn: lean and light air dilution look the same) |
+| 17.5 – 18.0 | `EXTERNAL_O2_SUSPECT` | warn + run; downstream rules still evaluate |
 | < 14.0 | `INVALID` | halt — `chemical_state = SAMPLE_INVALID` |
 | > 18.0 | `INVALID` | halt — likely ambient-air probe / sensor fault |
 
@@ -125,8 +125,8 @@ No combustion → no heat → no NOₓ despite the air looking lean. **Priority 
 
 ```
 CO > tier_max  AND  O₂ > 2.0 %
-  AND triangle 14 – 16 %  ⇒  RICH_MISFIRE
-  AND triangle > 16 %     ⇒  EXHAUST_AIR_LEAK (downstream ingress on rich)
+  AND triangle 14 – 17.5 %  ⇒  RICH_MISFIRE
+  AND CO + CO₂ < ~15 %    ⇒  EXHAUST_AIR_LEAK (air dilution: high O₂ with CO + CO₂ below about 15 %, Bridge TSN 17; a sum above 16 % is no leak flag)
 ```
 
 **Priority 80.**
@@ -142,7 +142,7 @@ HC > 1000 ppm  AND  CO present  AND  O₂ > 2.0 %
   → O₂ 1.2–2.5 %, λ 1.03–1.08, NOₓ RISES at 2500 RPM            ⇒ CAM_TIMING_ADVANCED
 
 # Rich branch (Speed-Density over-fuelling) — Priority 40 fallback
-CO 3.5–7.0 %  AND  O₂ ≈ 0  AND  λ 0.75–0.88
+CO 3.5–7.0 %  AND  O₂ ≈ 0 (a gross mis-timing with misfire reads O₂ above about 5 % instead, Crypton)  AND  λ 0.75–0.88
   AND signature PARTIALLY normalises toward 2500 RPM            ⇒ CAM_TIMING_RETARDED_MAP
   (disambiguated from RICH_MIXTURE by the RPM-normalisation tell + OBD trims −27…−45 %)
 ```
@@ -168,7 +168,7 @@ Most likely candidates: upstream O₂ sensor skewed, exhaust leak upstream of th
 | Divergence scenario | Typical magnitude | Mechanism (perception vs reality) |
 |---|---|---|
 | **Ignition misfire** | up to **Δλ ≈ 0.24** | O₂ spike (~4 % pre-cat, 6-cyl single miss) reads "false lean"; early-era ECUs chase it, adding up to 30–77 % fuel. Tailpipe truth: actual λ ≈ 0.76–0.85 (rich). |
-| **O₂-sensor poisoning / signal bias** | **Δλ ≈ 0.15 – 0.23** | Silicone/silicate/oil contamination skews sensor voltage low (lean); ECU enriches. Tailpipe truth: λ ≈ 0.77–0.85, CO often 5–8 %. |
+| **O₂-sensor poisoning / signal bias** | **Δλ ≈ 0.15 – 0.23** (air-reference side; the sign depends on the side) | Silicone/silicate/oil contamination; the bias depends on the side it reaches (SAE 860478). Exhaust side (ingested silicone, the main path): silica on the sensing electrode filters O₂, sensor voltage skews high (false rich); ECU leans, trims go negative, NOₓ rises. Air-reference side (external RTV or silicone sprays reaching the reference air): sensor voltage skews low or negative (false lean); ECU enriches, trims go positive. Tailpipe truth for the air-reference-side (rich) case: λ ≈ 0.77–0.85, CO often 5–8 %. |
 | **Upstream exhaust air leak** | **Δλ ≈ 0.05 – 0.10** | Tramp O₂ drives sensor lean; ECU enriches ~5 % to re-centre → actual λ ≈ 0.950 against a reported 1.000. |
 | **Wideband calibration-resistor damage** (late-2000s LSU 4.2/4.9) | **Δλ ≈ 0.12 – 0.18** | Corroded pins / damaged trim resistor break the current-to-λ curve; probe may report 1.30 while actual is 1.10, or 0.82 while actual is 0.95 — erratic over-correction. |
 
@@ -176,7 +176,7 @@ Most likely candidates: upstream O₂ sensor skewed, exhaust leak upstream of th
 
 ### 4.13 Cross-channel sanity rails {#RULE_SANITY_RAILS}
 
-- HC/CO/CO₂/O₂ must be physically consistent: triangle sum 14–16 % at idle. Outside that ⇒ sensor problem, air leak, or analyser drift.
+- HC/CO/CO₂/O₂ must be physically consistent: triangle sum 14–17.5 % at idle. Outside that ⇒ sensor problem, air leak, or analyser drift.
 - λ from analyser within ±0.08 of ECU's λ is normal; wider raises perception-contradiction (→ RULE_LAMBDA_MISMATCH).
 - Idle NOₓ > ~1000 ppm is suspicious — confirm load, EGR, cooling.
 - Trims (STFT/LTFT) outside ±25 % at idle indicate a real large mixture issue or sensor rail-out — OBDLab's job, surfaced to COMLab.
@@ -194,6 +194,18 @@ At the `CRANKING` bucket only (GAS_VOCABULARY §7), GASLab skips §4.1 and §4.2
 
 COMLab's `non_starter` rules NS-001..NS-003 gate on these three states. The four running-engine buckets keep §4.1 and §4.2 unchanged.
 
+### 4.15 Design parameters (no primary source)
+
+Values in GASLab code that no wiki section and no source states. Each is set by design.
+
+| name | value | file:line | source |
+|---|---|---|---|
+| `lambda_measured` bounds (λ) | 0.5 – 2.0 | `labs/gaslab/gaslab/contracts.py:185` | no primary source; set by design (T-AUD-750) |
+| `high_idle_lambda` bounds (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/contracts.py:204` | no primary source; set by design (T-AUD-750) |
+| `lambda_val` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:50` | no primary source; set by design (T-AUD-750) |
+| `high_idle_lambda` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:66` | no primary source; set by design (T-AUD-750) |
+| wideband `O2_SENSOR_BIASED_HIGH` O₂ max (vol %) | 3.5 | `labs/gaslab/gaslab/rule_engine.py:208` | no primary source; set by design (T-AUD-750) |
+
 ## Graph relations (explicit)
 
 **GATE_TRIANGLE** VALIDATES **sample_validity** — halts on `INVALID`, warns on `EXTERNAL_O2_SUSPECT`
@@ -210,7 +222,7 @@ COMLab's `non_starter` rules NS-001..NS-003 gate on these three states. The four
 **RULE_HC_NOX_ANTICORR** STATES **high HC + high NOₓ → lean under load or EGR fault**
 **RULE_MASKING** OVERRIDES **all lean verdicts** at priority 85 (HC > 1000, O₂ > 3.0 %, NOₓ < 50 → IGNITION_MISFIRE)
 **RULE_MASKING** CONSUMED_BY **gaslab.rule_engine._definitive_match**
-**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — sum ≈ 15 % → RICH_MISFIRE; sum > 16 % → EXHAUST_AIR_LEAK
+**RULE_COLLISION** DISAMBIGUATED_BY **GATE_TRIANGLE** — CO + CO₂ about 15 % → RICH_MISFIRE; high O₂ with CO + CO₂ below 15 % → EXHAUST_AIR_LEAK
 **RULE_COLLISION** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 80
 **RULE_WVT** MAPS_TO **CAM_TIMING_RETARDED_MAF** (lean/mixed branch, O₂ 2.0–4.5 %, λ 1.08–1.18), **CAM_TIMING_ADVANCED** (lean branch, O₂ 1.2–2.5 %, λ 1.03–1.08), **CAM_TIMING_RETARDED_MAP** (rich branch, CO 3.5–7.0 %, λ 0.75–0.88)
 **RULE_WVT** CONSUMED_BY **gaslab.rule_engine._definitive_match** at priority 82

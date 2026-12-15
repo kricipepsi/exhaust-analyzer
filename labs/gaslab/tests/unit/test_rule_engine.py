@@ -106,12 +106,12 @@ def test_collision_routes_to_external_o2(ontology: dict) -> None:
         hc=50,
         co=3.0,  # wiki: GAS_WIKI §8.5 — > 0.3 %
         co2=11.0,
-        o2=2.5,  # wiki: GAS_WIKI §8.5 — > 2.0 %
+        o2=3.7,  # wiki: GAS_WIKI §8.5 — > 2.0 %; sum in the (17.5, 18] band (T-AUD-555)
         nox=50,
     )
     dna = _dna()
     chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    # Triangle sum = 3.0 + 11.0 + 2.5 = 16.5 > 16 → EXHAUST_AIR_LEAK
+    # Triangle sum = 3.0 + 11.0 + 3.7 = 17.7 > 16 → EXHAUST_AIR_LEAK
     assert chem == ChemicalSignature.EXHAUST_AIR_LEAK, (
         f"collision with sum > 16 should emit EXHAUST_AIR_LEAK, got {chem}"
     )
@@ -203,13 +203,13 @@ def test_cam_timing_emitted_for_canonical_signature(ontology: dict) -> None:
     (co > 0.3 AND o2 > 2.0), but the cam-timing rule at priority 82 fires
     before collision at priority 80.
 
-    Triangle sum = 0.6 + 10.0 + 4.5 = 15.1 -> validity is VALID.
+    Triangle sum = 0.6 + 10.0 + 3.49 = 14.09 -> validity is VALID.
     """
     reading = _reading(
         hc=1200,  # wiki: GAS_WIKI §8.6 — > 1000 ppm
         co=0.6,   # wiki: GAS_WIKI §8.6 — present
         co2=10.0,
-        o2=4.5,   # wiki: GAS_WIKI §8.6 — > 2.0 %
+        o2=3.49,  # wiki: GAS_WIKI §8.6 — > 2.0 %; T-AUD-549: λ 1.130 (GASWIKI-06B MAF idle 1.08–1.18)
         nox=80,
     )
     dna = _dna()
@@ -236,7 +236,7 @@ def test_cam_timing_priority_above_collision(ontology: dict) -> None:
         hc=1200,  # wiki: GAS_WIKI §8.6 — > 1000 ppm
         co=0.6,   # above collision co_tier_max (0.3)
         co2=10.0,
-        o2=4.5,   # above both WVT (2.0) and collision (2.0) thresholds
+        o2=3.49,  # above both WVT (2.0) and collision (2.0) thresholds; T-AUD-549: λ 1.130
         nox=80,
     )
     dna = _dna()
@@ -262,14 +262,14 @@ def test_collision_still_fires_when_hc_low(ontology: dict) -> None:
     """
     reading = _reading(
         hc=300,   # below WVT hc_threshold (1000)
-        co=2.0,   # above collision co_tier_max (0.3)
-        co2=10.0,
-        o2=4.0,   # above collision o2_threshold (2.0), below WVT (5.0)
+        co=4.5,   # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 % (above collision co_tier_max 0.3)
+        co2=9.4,
+        o2=2.1,   # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — O2 > 2.0 %, lambda 0.944 < 1.0
         nox=80,
     )
     dna = _dna()
     chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    # Triangle sum = 2.0 + 10.0 + 4.0 = 16.0 <= 16 → RICH_MISFIRE
+    # Triangle sum = 4.5 + 9.4 + 2.1 = 16.0 (VALID); lambda 0.944 < 1.0, CO > 1.0 % → RICH_MISFIRE
     assert chem == ChemicalSignature.RICH_MISFIRE, (
         f"collision should still fire when hc < 1000, got {chem}"
     )
@@ -295,7 +295,11 @@ def test_specificity_prefers_narrowest_match(ontology: dict) -> None:
 
 
 def test_worn_valve_seals_idle_hc_drops_at_2500(ontology: dict) -> None:
-    """Idle HC elevation in the valve-seal RPM matrix emits WORN_VALVE_SEALS."""
+    """Idle HC elevation that drops at 2500 RPM emits WORN_VALVE_SEALS.
+
+    T-AUD-635: idle-only, this vector also fits the narrower WORN_ENGINE box (same mechanical_wear
+    family); the seal leaf is SPECIFIC via the RPM differential, so the 2500 RPM reading is given.
+    """
     reading = _reading(
         hc=150,  # wiki: GAS_WIKI §7.21 — idle row 75-250 ppm
         co=0.2,  # wiki: GAS_WIKI §7.21 — low
@@ -303,8 +307,13 @@ def test_worn_valve_seals_idle_hc_drops_at_2500(ontology: dict) -> None:
         o2=0.2,  # wiki: GAS_WIKI §7.21 — low
         nox=50,  # wiki: GAS_WIKI §7.21 — low
     )
+    reading_high = _reading(
+        hc=20, co=0.10, co2=15.0, o2=0.0, nox=60,  # wiki: GASWIKI-06A §6A.1 — HC <= 35, CO <= 0.15
+    )
     dna = _dna()
-    chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
+    chem, validity = classify(
+        reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
     assert chem == ChemicalSignature.WORN_VALVE_SEALS
     assert validity == SampleValidity.VALID
 
@@ -400,13 +409,54 @@ def test_valve_seal_route_band_edges_with_2500_cleanup(
     assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
 
 
+@pytest.mark.parametrize("hc", [350, 400, 450])
+def test_t_aud_635_severe_idle_band_with_2500_cleanup_is_valve_seals(ontology: dict, hc: int) -> None:
+    """T-AUD-635 (CK0460): the wiki idle band 300-500 ppm with a clean 2500 RPM row is WORN_VALVE_SEALS."""
+    reading = _reading(
+        hc=hc, co=0.2, co2=14.0, o2=0.2, nox=50,  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle HC 300-500
+    )
+    reading_high = _reading(
+        hc=20, co=0.10, co2=15.0, o2=0.0, nox=60,  # wiki: GASWIKI-06A §6A.1 — HC <= 35, CO <= 0.15
+    )
+    chem, validity = classify(
+        reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
+    assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
+
+
+def test_t_aud_637_seal_idle_co2_band_is_valid_valve_seals(ontology: dict) -> None:
+    """T-AUD-637: the seal idle vector at CO2 14.8 (wiki 14.0-15.0, triangle-valid) is WORN_VALVE_SEALS."""
+    reading = _reading(
+        hc=400, co=0.25, co2=14.8, o2=0.25, nox=50,  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle row
+    )
+    reading_high = _reading(
+        hc=20, co=0.10, co2=15.0, o2=0.0, nox=60,  # wiki: GASWIKI-06A §6A.1 — HC <= 35, CO <= 0.15
+    )
+    chem, validity = classify(
+        reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
+    assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
+
+
+def test_t_aud_635_severe_idle_band_idle_only_stays_mechanical_wear(ontology: dict) -> None:
+    """T-AUD-635: idle-only HC 400 at the seal vector is a mechanical-wear verdict, not cam timing."""
+    from gaslab.family_map import SIGNATURE_TO_FAMILY
+
+    reading = _reading(
+        hc=400, co=0.2, co2=14.0, o2=0.2, nox=50,  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle HC 300-500
+    )
+    chem, validity = classify(reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology)
+    assert validity == SampleValidity.VALID
+    assert SIGNATURE_TO_FAMILY[chem] == "mechanical_wear", chem
+
+
 def test_poa_routes_to_worn_piston_rings_on_rising_hc_loaded_co(ontology: dict) -> None:
     """Idle HC at 120 and high-idle HC > 300 with high CO routes to WORN_PISTON_RINGS."""
     reading = _reading(
         hc=120, co=0.15, co2=14.0, o2=0.2, nox=50,
     )
     reading_high = _reading(
-        hc=350, co=0.8, co2=13.0, o2=0.6, nox=50,
+        hc=350, co=0.8, co2=13.0, o2=0.50, nox=50,  # T-AUD-549: λ 0.985 (GASWIKI-06A rings 2500 RPM)
     )
     dna = _dna()
     chem, validity = classify(
@@ -443,7 +493,7 @@ def test_worn_piston_rings_trim_negative_load_cut(ontology: dict) -> None:
         hc=120, co=0.15, co2=14.0, o2=0.2, nox=50,
     )
     reading_high = _reading(
-        hc=350, co=0.8, co2=13.0, o2=0.6, nox=50,
+        hc=350, co=0.8, co2=13.0, o2=0.50, nox=50,  # T-AUD-549: λ 0.985 (GASWIKI-06A rings 2500 RPM)
     )
     dna = _dna()
     chem, validity = classify(
@@ -502,7 +552,7 @@ def test_worn_routing_unchanged_when_fuel_trim_none(ontology: dict) -> None:
         hc=120, co=0.15, co2=14.0, o2=0.2, nox=50,
     )
     reading_high_rings = _reading(
-        hc=350, co=0.8, co2=13.0, o2=0.6, nox=50,
+        hc=350, co=0.8, co2=13.0, o2=0.50, nox=50,  # T-AUD-549: λ 0.985 (GASWIKI-06A rings 2500 RPM)
     )
     chem_rings, _ = classify(
         reading_rings,
@@ -562,10 +612,11 @@ def test_mechanical_single_candidate_unchanged(ontology: dict) -> None:
 
 def test_turbo_seal_submode_gated_on_forced(ontology: dict) -> None:
     """Extreme HC with stoichiometric lambda and near-zero CO routes to POA_SIGNATURE only when forced-induction."""
-    # Idle: HC 720, CO 0.07, lambda=0.998 (stoich: co2=13.5, o2=1.8) -> POA_SIGNATURE
-    # High: HC 130, CO 0.07, lambda=1.003 (stoich: co2=14.5, o2=0.4)
-    reading = _reading(hc=720, co=0.07, co2=13.5, o2=1.8, nox=50)
-    reading_high = _reading(hc=130, co=0.07, co2=14.5, o2=0.4, nox=50)
+    # Idle: HC 720, CO 0.07, lambda=0.9998 (stoich: co2=13.5, o2=0.65) -> POA_SIGNATURE
+    # High: HC 130, CO 0.07, lambda=0.9999 (stoich: co2=14.5, o2=0.15)
+    # T-AUD-549: excess O2 equals the O2 demand of the oil HC, so full-Brettschneider λ = 1.
+    reading = _reading(hc=720, co=0.07, co2=13.5, o2=0.65, nox=50)
+    reading_high = _reading(hc=130, co=0.07, co2=14.5, o2=0.15, nox=50)
 
     # 1. Gated on forced-induction -> routes to POA_SIGNATURE (turbo-seal sub-mode)
     dna_forced = _dna(induction_type="forced")
@@ -889,13 +940,13 @@ def test_cam_map_hc_window_2500_ignores_euro_class(ontology: dict) -> None:
 
 
 def test_coc_lambda_clamped_to_sane_floor_ceiling() -> None:
-    """CoC lambda edges are clamped to floor 0.85 / ceiling 1.15."""
+    """CoC lambda edges are clamped to floor 0.90 / ceiling 1.15 (T-AUD-629: wiki λ < 0.90)."""
     sig = {"lambda": {"min": 0.995, "max": 1.005}}
     
-    # Extreme low v112 (0.80) -> lo gets clamped to floor 0.85, hi is 0.805
+    # Extreme low v112 (0.80) -> lo gets clamped to floor 0.90, hi is 0.805
     dna_low = _dna(target_lambda_v112=0.80)
     adjusted_low = _coc_adjust_normal_bounds(sig, dna_low)
-    assert adjusted_low["lambda"]["min"] == 0.85  # clamped
+    assert adjusted_low["lambda"]["min"] == 0.90  # clamped
     assert adjusted_low["lambda"]["max"] == pytest.approx(0.805)
 
     # Extreme high v112 (1.20) -> lo is 1.195, hi gets clamped to ceiling 1.15
@@ -907,7 +958,7 @@ def test_coc_lambda_clamped_to_sane_floor_ceiling() -> None:
 
 def test_cam_timing_retarded_maf_persists_at_2500(ontology: dict) -> None:
     """CAM_TIMING_RETARDED_MAF matches when the 2500-RPM reading persists, and rejects otherwise."""
-    reading = _reading(hc=1200, co=0.3, co2=9.5, o2=4.2, nox=80) # lambda is around 1.08
+    reading = _reading(hc=1200, co=0.3, co2=10.38, o2=3.32, nox=80)  # lambda is around 1.130 (T-AUD-549)
     dna = _dna()
     
     # 1. Without reading_high, it should match CAM_TIMING_RETARDED_MAF
@@ -969,7 +1020,7 @@ def test_cam_timing_retarded_map_partially_normalises(ontology: dict) -> None:
 
 
 def test_lean_mixture_vacuum_leak_normalises(ontology: dict) -> None:
-    """LEAN_MIXTURE matches when the 2500-RPM reading normalises, and is rejected otherwise."""
+    """LEAN_MIXTURE matches when the 2500-RPM reading normalises, and is kept when the lean persists (T-AUD-808)."""
     # idle: lean (O2 > 2.5%, lambda > 1.05)
     reading = _reading(hc=100, co=0.05, co2=12.0, o2=3.0, nox=100) # lambda is around 1.15
     dna = _dna()
@@ -983,10 +1034,10 @@ def test_lean_mixture_vacuum_leak_normalises(ontology: dict) -> None:
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high)
     assert chem == ChemicalSignature.LEAN_MIXTURE
     
-    # 3. With non-normalising reading_high, it rejects LEAN_MIXTURE
+    # 3. With non-normalising reading_high and no confirmed timing fault, it keeps LEAN_MIXTURE (GASWIKI-05 §FAULT_LEAN_MIXTURE)
     reading_high_mismatch = _reading(hc=100, co=0.05, co2=12.0, o2=3.0, nox=100) # still lean
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high_mismatch)
-    assert chem != ChemicalSignature.LEAN_MIXTURE
+    assert chem == ChemicalSignature.LEAN_MIXTURE
 
 
 def test_catalyst_precondition_lambda_out_of_bounds(ontology: dict) -> None:
@@ -1017,9 +1068,9 @@ def test_weak_catalyst_delta_routes_to_not_lighting_off(ontology: dict) -> None:
 def test_dead_catalyst_raw_both_speeds_routes_to_overwhelmed(ontology: dict) -> None:
     """Raw engine-out readings at both speeds (idle matches dead, high matches dead) resolves to CATALYST_OVERWHELMED."""
     # Idle matches dead catalyst (raw engine-out)
-    reading = _reading(hc=300, co=1.2, co2=11.5, o2=1.5, nox=500)  # lambda around 1.0129
+    reading = _reading(hc=300, co=1.2, co2=11.8, o2=1.2, nox=500)  # lambda around 1.0117 (T-AUD-549)
     # High idle matches dead catalyst
-    reading_high = _reading(hc=300, co=1.2, co2=11.5, o2=1.5, nox=500)  # lambda around 1.0129
+    reading_high = _reading(hc=300, co=1.2, co2=11.8, o2=1.2, nox=500)  # lambda around 1.0117 (T-AUD-549)
     dna = _dna(has_catalyst=True)
 
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high)
@@ -1079,12 +1130,12 @@ def test_cam_map_flat_rich_rejected(ontology: dict) -> None:
 def test_cam_maf_persists_lean_retained(ontology: dict) -> None:
     """Lean idle persisting lean at 2500 keeps CAM_TIMING_RETARDED_MAF.
 
-    The mechanical phasing error persists across the RPM band (λ 1.157 idle →
-    1.036 at 2500, still lean-side with O₂ 1.2).
+    The mechanical phasing error persists across the RPM band (λ 1.130 idle →
+    1.048 at 2500, still lean-side with O₂ 1.2).
     Source: wikiNEW/06b §FAULT_CAM_TIMING_RETARDED_MAF.
     """
-    reading = _reading(hc=600, co=0.3, co2=10.0, o2=3.5, nox=10)  # lambda around 1.157
-    reading_high = _reading(hc=250, co=0.2, co2=12.7, o2=1.2, nox=300)  # lambda around 1.036
+    reading = _reading(hc=600, co=0.3, co2=10.0, o2=2.67, nox=10)  # lambda around 1.130 (T-AUD-549)
+    reading_high = _reading(hc=250, co=0.2, co2=12.7, o2=1.2, nox=300)  # lambda around 1.048
     result = apply_differentiators(
         ["CAM_TIMING_RETARDED_MAF"], reading, _dna(), ontology,
         reading_high=reading_high,
@@ -1117,8 +1168,8 @@ def test_cam_advanced_nox_rise_retained(ontology: dict) -> None:
     CO 0.5 → 0.3 (dynamic scavenging stabilises combustion).
     Source: wikiNEW/06b §FAULT_CAM_TIMING_ADVANCED.
     """
-    reading = _reading(hc=400, co=0.5, co2=11.0, o2=2.0, nox=20)  # lambda around 1.06
-    reading_high = _reading(hc=200, co=0.3, co2=13.0, o2=1.2, nox=500)  # lambda around 1.042
+    reading = _reading(hc=400, co=0.5, co2=11.0, o2=1.57, nox=20)  # lambda around 1.055 (T-AUD-549)
+    reading_high = _reading(hc=200, co=0.3, co2=13.0, o2=1.2, nox=500)  # lambda around 1.046
     result = apply_differentiators(
         ["CAM_TIMING_ADVANCED"], reading, _dna(), ontology,
         reading_high=reading_high,
@@ -1132,10 +1183,10 @@ def test_ignition_over_advanced_clean_idle_not_cam(ontology: dict) -> None:
     """Clean idle + NOx-only 2500 spike routes to ignition TIMING_OVER_ADVANCED, not cam.
 
     The cam family needs a rough idle with an idle λ-offset; a clean idle
-    (HC 150, λ 1.03) whose only 2500 anomaly is NOx > 1200 is over-advanced
+    (HC 150, λ 1.00) whose only 2500 anomaly is NOx > 1200 is over-advanced
     *ignition* timing.  Source: wikiNEW/05a §FAULT_TIMING_OVER_ADVANCED.
     """
-    reading = _reading(hc=150, co=0.25, co2=13.0, o2=0.9, nox=40)  # lambda around 1.03 — clean idle
+    reading = _reading(hc=150, co=0.25, co2=14.5, o2=0.3, nox=40)  # lambda around 1.00 — clean idle
     reading_high = _reading(hc=50, co=0.3, co2=13.5, o2=0.5, nox=1500)  # NOx-only spike
     result = apply_differentiators(
         ["CAM_TIMING_ADVANCED"], reading, _dna(), ontology,
@@ -1147,6 +1198,17 @@ def test_ignition_over_advanced_clean_idle_not_cam(ontology: dict) -> None:
     assert result == ["TIMING_OVER_ADVANCED"], (
         f"clean idle + NOx-only spike should route to TIMING_OVER_ADVANCED, got {result}"
     )
+
+
+def test_t_aud_541_over_advanced_idle_is_healthy(ontology: dict) -> None:
+    """T-AUD-541 R3: over-advance leaves idle CO2, O2 and λ healthy, so a false-lean idle (λ 1.03) does not route to it."""
+    reading = _reading(hc=150, co=0.25, co2=13.0, o2=0.9, nox=40)  # old false-lean window, λ 1.03
+    reading_high = _reading(hc=50, co=0.3, co2=13.5, o2=0.5, nox=1500)  # NOx-only spike
+    result = apply_differentiators(
+        ["CAM_TIMING_ADVANCED"], reading, _dna(), ontology,
+        reading_high=reading_high,
+    )
+    assert "TIMING_OVER_ADVANCED" not in result, result
 
 
 # ---------------------------------------------------------------------------
@@ -1181,7 +1243,7 @@ def test_true_high_hc_misfire_survives_with_timing(ontology: dict) -> None:
     a generic misfire artefact to prune. Source: GAS_WIKI §8.9 and
     GAS_VOCABULARY §10.1.
     """
-    reading = _reading(hc=1200, co=0.3, co2=10.0, o2=4.5, nox=10)
+    reading = _reading(hc=1200, co=0.3, co2=10.0, o2=3.25, nox=10)  # T-AUD-549: λ 1.130, O2 still > 3.0
     reading_high = _reading(hc=250, co=0.2, co2=12.7, o2=1.2, nox=300)
     result = apply_differentiators(
         ["CAM_TIMING_RETARDED_MAF", "IGNITION_MISFIRE"],
@@ -1290,8 +1352,9 @@ def test_o2_bias_calibrated_by_sensor_type(ontology: dict) -> None:
     assert "O2_SENSOR_BIASED_LOW" in candidates_wb_2
 
     # Reading 3: Fits wideband BIASED_HIGH signature but not default/narrowband
-    # (lambda=1.14 is in wideband [1.12, 1.18] and default [1.0, 2.5])
-    reading_high_wb = _reading(hc=50, co=0.05, co2=13.0, o2=2.0, nox=50)  # lambda is around 1.14
+    # (lambda=1.15 is in wideband [1.12, 1.18] and default [1.0, 2.5]; O2 2.86 is in the
+    # wideband o2 box [0.5, 3.5] (T-AUD-549) but not the default [0.5, 2.0])
+    reading_high_wb = _reading(hc=50, co=0.05, co2=13.0, o2=2.86, nox=50)  # lambda is around 1.150
     candidates_wb_3 = _matching_fault_candidates(reading_high_wb, engine_state, ontology, dna_wb)
     assert "O2_SENSOR_BIASED_HIGH" in candidates_wb_3
 
@@ -1325,7 +1388,7 @@ def test_o2_bias_default_when_type_absent(ontology: dict) -> None:
 
 
 def test_leak_physical_when_fuel_trim_positive(ontology: dict) -> None:
-    """Dilution signature (low CO, high O₂, low HC, triangle in 16–18 band) with fuel_trim = 12.0 -> EXHAUST_AIR_LEAK.
+    """Dilution signature (low CO, high O₂, low HC, triangle in 17.5–18 band) with fuel_trim = 12.0 -> EXHAUST_AIR_LEAK.
 
     Source: GAS_WIKI §4.4, GAS_VOCABULARY §10.8.
     """
@@ -1333,7 +1396,7 @@ def test_leak_physical_when_fuel_trim_positive(ontology: dict) -> None:
         hc=15,
         co=0.2,
         co2=5.0,
-        o2=11.5,
+        o2=12.5,  # sum 17.7, above the undiluted ceiling 17.5 (T-AUD-555)
         nox=10,
     )
     dna = _dna()
@@ -1351,7 +1414,7 @@ def test_leak_sampling_error_when_fuel_trim_in_band(ontology: dict) -> None:
         hc=15,
         co=0.2,
         co2=5.0,
-        o2=11.5,
+        o2=12.5,  # sum 17.7, above the undiluted ceiling 17.5 (T-AUD-555)
         nox=10,
     )
     dna = _dna()
@@ -1369,7 +1432,7 @@ def test_leak_unchanged_when_fuel_trim_none(ontology: dict) -> None:
         hc=15,
         co=0.2,
         co2=5.0,
-        o2=11.5,
+        o2=12.5,  # sum 17.7, above the undiluted ceiling 17.5 (T-AUD-555)
         nox=10,
     )
     dna = _dna()
@@ -1451,7 +1514,7 @@ _CAM_ADV_HIGH = dict(hc=200, co=0.3, co2=13.0, o2=1.2, nox=600)  # wiki: GASWIKI
 
 def test_cam_advanced_atlas_vector_confirmed_at_2500(ontology: dict) -> None:
     """GASWIKI-04 §4.10: priority 82 sits above collision; idle HC 450 is inside the 06B idle vector."""
-    reading = _reading(hc=450, co=0.7, co2=11.5, o2=2.3, nox=25)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle)
+    reading = _reading(hc=450, co=0.7, co2=11.5, o2=1.80, nox=25)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle); T-AUD-549: λ 1.055
     chem, validity = classify(
         reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=_reading(**_CAM_ADV_HIGH)
     )
@@ -1510,17 +1573,17 @@ def test_cam_rule_low_hc_rejects_non_confirming_2500(ontology: dict) -> None:
 # T-GASA-5 — F-C2-7: the rich-branch CAM_TIMING_RETARDED_MAP fallback needs partial normalisation
 # ---------------------------------------------------------------------------
 
-_CAM_MAP_IDLE = dict(hc=400, co=3.5, co2=11.0, o2=0.5, nox=5)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
+_CAM_MAP_IDLE = dict(hc=400, co=3.5, co2=10.5, o2=0.0, nox=5)  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle); T-AUD-549: λ 0.8709
 
 
 @pytest.mark.parametrize(
     ("high", "expected_map"),
     [
-        # λ 0.8549 -> 0.8905, CO 3.5 -> 2.5: partial normalisation toward 2500 RPM.
+        # λ 0.8709 -> 0.9201, CO 3.5 -> 2.5: partial normalisation toward 2500 RPM.
         (dict(hc=200, co=2.5, co2=12.0, o2=0.1, nox=150), True),
-        # λ flat (0.8549 -> 0.8548) and CO rises: the sensor family (GASWIKI-08 §8.9).
+        # λ 0.8709 -> 0.8855 and CO rises: the sensor family (GASWIKI-08 §8.9).
         (dict(hc=200, co=3.6, co2=11.0, o2=0.1, nox=150), False),
-        # λ rises (-> 0.8835) but CO rises 3.5 -> 3.6: CO must fall idle->2500.
+        # λ rises (-> 0.9081) but CO rises 3.5 -> 3.6: CO must fall idle->2500.
         (dict(hc=200, co=3.6, co2=13.0, o2=0.3, nox=150), False),
     ],
 )
@@ -1534,13 +1597,13 @@ def test_cam_map_fallback_needs_partial_normalisation(ontology: dict, high: dict
 
 
 def test_cam_map_fallback_rejects_falling_lambda_on_euro_2(ontology: dict) -> None:
-    """CO falls 3.5 -> 2.62 but λ drops 0.8549 -> 0.8534: no normalisation (seeded scan vector, T-GASA-5).
+    """CO falls 3.5 -> 3.0 but λ drops 0.8709 -> 0.8614 (R1): no normalisation (seeded scan vector, T-GASA-5).
 
-    Euro 2 (2500 HC ceiling 1200) lets HC 517 through; on Euro 3+ the ceiling of 200 rejects it first.
+    Euro 2 (2500 HC ceiling 1200) lets HC 1150 through; on Euro 3+ the ceiling of 200 rejects it first.
     """
     chem, _ = classify(
         _reading(**_CAM_MAP_IDLE), _dna(euro_emission_category="Euro 2"), EngineStateBucket.STABILIZED_IDLE,
-        ontology, reading_high=_reading(hc=517, co=2.62, co2=12.37, o2=0.2, nox=300),
+        ontology, reading_high=_reading(hc=1150, co=3.0, co2=11.0, o2=0.0, nox=300),
     )
     assert chem != ChemicalSignature.CAM_TIMING_RETARDED_MAP
 
@@ -1591,7 +1654,8 @@ def test_collision_tier_max_scales_with_catalyst(
     ontology: dict, co: float, co2: float, euro: str, has_catalyst: bool, collision: bool
 ) -> None:
     """vocab §10.2: tier_max is the active DNA-scaled tier (Euro 4 + cat 0.3, Euro 1 no-cat 1.5)."""
-    reading = _reading(hc=150, co=co, co2=co2, o2=2.4, nox=40)  # O2 > 2.0: wiki: GAS_WIKI §8.5
+    # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %, O2 > 2.0 %, lambda < 1.0 (0.972–0.982); nox=150 avoids Step 3 RICH_MISFIRE
+    reading = _reading(hc=2000, co=co, co2=co2, o2=2.1, nox=150)  # O2 > 2.0: wiki: GAS_WIKI §8.5
     dna = _dna(euro_emission_category=euro, has_catalyst=has_catalyst)
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
     assert (chem == ChemicalSignature.RICH_MISFIRE) is collision
@@ -1603,14 +1667,14 @@ def test_collision_tier_max_scales_with_catalyst(
 
 
 def test_wideband_o2_bias_low_co2_window_follows_triangle(ontology: dict) -> None:
-    """GASWIKI-04 §4.1 sum 14-16 with CO 5-8 and O2 <= 0.3 gives CO2 5.7-11.0."""
+    """GASWIKI-04 §4.1 sum 14-17.5 with CO 5-8 and O2 <= 0.3 gives CO2 5.7-12.5 (T-AUD-555)."""
     from gaslab.rule_engine import _calibrate_o2_bias_low_bounds
 
     sig = ontology["faults"]["O2_SENSOR_BIASED_LOW"]["signature"]
     before = {k: dict(v) for k, v in sig.items()}
     triangle = ontology["validity_gates"]["exhaust_gas_triangle"]
     wb = _calibrate_o2_bias_low_bounds(sig, _dna(upstream_o2_type="WIDEBAND_LAMBDA"), triangle)
-    assert wb["co2"] == {"min": 5.7, "max": 11.0}
+    assert wb["co2"] == {"min": 5.7, "max": 12.5}
     assert sig == before  # the ontology signature is not mutated
     assert _calibrate_o2_bias_low_bounds(sig, _dna(upstream_o2_type="NARROWBAND")) is sig
 
@@ -1683,3 +1747,25 @@ def test_t_aud_374_empty_candidates_unclassified(
     chem, validity = classify(reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology)
     assert chem == ChemicalSignature.UNCLASSIFIED
     assert validity == SampleValidity.VALID
+
+
+def test_t_aud_629_coolant_hc_floor_is_200(ontology: dict) -> None:
+    """T-AUD-629: the coolant rule fires from HC 200 ppm (wiki 06a coolant row HC 200-400), not below."""
+    assert ontology["reasoning_grammar"]["coolant_intrusion_rule"]["hc_threshold"] == 200.0
+    dna = _dna()
+    at_floor = _reading(hc=200, co=0.10, co2=12.0, o2=2.0, nox=10)
+    below = _reading(hc=199, co=0.10, co2=12.0, o2=2.0, nox=10)
+    chem_at, _ = classify(at_floor, dna, EngineStateBucket.STABILIZED_IDLE, ontology, block_test_passed=True)
+    chem_below, _ = classify(below, dna, EngineStateBucket.STABILIZED_IDLE, ontology, block_test_passed=True)
+    assert chem_at == ChemicalSignature.COOLANT_LEAK_INTERNAL
+    assert chem_below != ChemicalSignature.COOLANT_LEAK_INTERNAL
+
+
+def test_t_aud_629_valve_seal_2500_lambda_band_is_closed_loop(ontology: dict) -> None:
+    """T-AUD-629: a 2500 RPM λ of about 1.008 (inside the wiki's ~1.0, 0.99-1.01) still routes to WORN_VALVE_SEALS."""
+    reading = _reading(hc=500, co=0.9, co2=13.0, o2=0.2, nox=50)
+    reading_high = _reading(hc=30, co=0.15, co2=15.2, o2=0.3, nox=50)  # lambda_chem 1.0084
+    chem, validity = classify(
+        reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
+    )
+    assert (chem, validity) == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)

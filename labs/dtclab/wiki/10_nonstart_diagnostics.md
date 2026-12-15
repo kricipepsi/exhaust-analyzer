@@ -54,7 +54,7 @@ the failed crank. Representative patterns:
 
 | Root cause | DTC | Freeze-frame tell | Mode `$06` tell |
 |---|---|---|---|
-| Immobiliser / security lockout (Passlock, PATS, Passkey) | P1626, B2960, B1600/P1260, B3055 | Cranking RPM 150–180, OL-Fault, security active | MID `$00`/`$A1` "Incomplete" — monitors aborted by lockout |
+| Immobiliser / security lockout (Passlock, PATS, Passkey) | P1626, B2960, B1600/P1260, B3055 | Cranking RPM 150–300, OL-Fault, security active | MID `$00`/`$A1` "Incomplete" — monitors aborted by lockout |
 | Crank/cam sensor thermal or solder failure | P0335, P0340, P1604 | **Engine speed 0 RPM while physically cranking** | Misfire MID `$A1` "Incomplete" (no speed profile) |
 | Total power loss (relay/TIPM/fuse solder) | none stored ("No Communication") | none available | all MIDs "Incomplete"/"No Comm" |
 | Fuel pump / FPDM / pump-fuse loss | P0171 (pending), P1233, P025A, P0230 | OL-Fault, low system voltage on long crank | fuel-system MID `$81` over max limit (+28% etc.) |
@@ -88,7 +88,7 @@ identification across `freeze_frame`-derived evidence. (Source:
 | STFT + LTFT (TFT) | reference | worsens → fuel delivery; improves → vacuum leak | Load-dependence of trim |
 | `calculated_load_pct` | 5 – 25% | 40 – 60% (no road load) | CLV validates stress test |
 | MAF g/s | 0.36 – 3.11 g/s per L displacement (OEM warm idle, T-AUD-394) | ≈ 3 – 5 g/s/L | Sensor linearity |
-| MAP kPa | ≈ 30 – 40 (high vacuum) | rising toward ≈ 80 | Restricted exhaust if MAP stays low |
+| MAP kPa | ≈ 30 – 40 (high vacuum) | stays near the idle value with no road load; rises only under load | Restricted exhaust if MAP rises (vacuum falls) as rpm climbs |
 | `ignition_advance_deg` | 5 – 15° BTDC | 25 – 40° BTDC | Knock retard if advance lags |
 | Misfire counters | near zero | may increment under load | Coil arcing under load |
 

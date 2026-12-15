@@ -331,8 +331,8 @@ def apply_differentiators(
             reading_high.o2 < 1.0  # wiki: GAS_WIKI §8.9 - lean normalises at 2500
             and 0.985 <= lchem_high <= 1.015  # wiki: GAS_WIKI §8.9 - lambda normalises toward 1.0
         )
-        if not lean_normalises_at_high_idle:
-            survivors = [c for c in survivors if c != "LEAN_MIXTURE"]
+        # A persistent lean stays LEAN_MIXTURE (GASWIKI-05 §FAULT_LEAN_MIXTURE has no RPM gate);
+        # only a confirmed CAM_TIMING_RETARDED_MAF removes it, in _resolve_lean_timing_cosurvival().
 
     # Timing family — idle→2500 RPM-differential separation.
     # The discriminator is the idle→2500 *behaviour* (normalise / persist /
@@ -421,10 +421,10 @@ def apply_differentiators(
         toa_clean_idle = (
             120 <= reading.hc <= 250  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
             and 0.10 <= reading.co <= 0.30  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-            and 11.5 <= reading.co2 <= 13.0  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-            and 0.8 <= reading.o2 <= 1.5  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+            and 13.0 <= reading.co2 <= 16.0  # ontology TIMING_OVER_ADVANCED co2 (GAS_WIKI §7.12): advance leaves CO2 unchanged (T-AUD-541)
+            and 0.0 <= reading.o2 <= 0.5  # ontology TIMING_OVER_ADVANCED o2 (GAS_WIKI §7.12): advance leaves O2 unchanged (T-AUD-541)
             and 20 <= reading.nox <= 60  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-            and 1.01 <= lchem_idle <= 1.04  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+            and 0.97 <= lchem_idle <= 1.03  # vocab: GAS_VOCABULARY §10.7 stoichiometric; closed loop holds λ (T-AUD-541)
         )
         toa_nox_spike = (
             reading_high.nox > 1200  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED — NOx very high at 2500
@@ -446,7 +446,7 @@ def apply_differentiators(
                 and reading_high.hc <= 35  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.hc < reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.co <= 0.15  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and 0.96 <= lchem_high <= 1.0  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+                and 0.99 <= lchem_high <= 1.01  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS 2500 RPM λ ~ 1.0 (closed loop 0.99–1.01, T-AUD-624/629)
                 and (fuel_trim is None or -8.0 <= fuel_trim <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
             ):
                 routed_leaf = "WORN_VALVE_SEALS"
@@ -504,8 +504,19 @@ def apply_differentiators(
 
         # Precondition: fuel control must be healthy (lambda at both speeds in [0.98, 1.02])
         if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
-            # Fuel control is bad, reject both catalyst states
-            survivors = [c for c in survivors if c not in ("CATALYST_NOT_LIGHTING_OFF", "CATALYST_OVERWHELMED")]
+            # Fuel control is bad: the weak-catalyst check does not apply (GASWIKI-07 §7.6 step 1).
+            # OVERWHELMED has variable lambda (GASWIKI-05); it stays only when the high-idle
+            # reading is also raw engine-out on its ontology bands (no delta, GASWIKI-07 §7.6 routing).
+            overwhelmed_sig = faults["CATALYST_OVERWHELMED"]["signature"]
+            high_is_overwhelmed = all(
+                _value_within_bounds(getattr(reading_high, gas), overwhelmed_sig[gas])
+                for gas in ("hc", "co", "co2", "nox")
+            )
+            survivors = [
+                c for c in survivors
+                if c != "CATALYST_NOT_LIGHTING_OFF"
+                and (c != "CATALYST_OVERWHELMED" or high_is_overwhelmed)
+            ]
         else:
             # Working catalyst at 2500 RPM: CO2 14.5-16.0%, O2 < 0.5%, CO < 0.2%, HC < 35 ppm
             high_is_working = (
@@ -554,6 +565,11 @@ def apply_differentiators(
                         new_survivors.append(c)
                 else:
                     new_survivors.append(c)
+            # Dead at both speeds but no catalyst box matched (dead CO2 < 13.5 is below both boxes)
+            if has_dead_both and not (
+                "CATALYST_NOT_LIGHTING_OFF" in new_survivors or "CATALYST_OVERWHELMED" in new_survivors
+            ):
+                new_survivors.append("CATALYST_OVERWHELMED")
             survivors = new_survivors
 
     return _append_rpm_routes(survivors, reading, ontology, engine_state)

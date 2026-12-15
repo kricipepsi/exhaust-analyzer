@@ -1,0 +1,55 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-816",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 makes ect_c a GATING row on NF-001, and a missing PID never satisfies an OBD row, so NF-001 can no longer fire without a coolant temperature. Three existing registry tests (no ECT in their observations) then fail, so Verification step 2 ('no failed') cannot hold. Making it hold needs edits to tests outside Files to touch, or a change to absence semantics; either is a domain decision (should a gas-only clean session still get no-fault?).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md:40",
+      "task_says": "- **R1** `labs/comlab/registry/rules/no_fault.json`, NF-001 `obd_evidence`: append `{\"pid\": \"ect_c\", \"operator\": \"lt\", \"value\": 120.0, \"tier\": \"GATING\", \"units\": \"degC\", \"wiki_ref\": \"OBD_VOCABULARY §23.1\"}`. / line 105: - Step 2: base `728 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "labs/comlab/registry/integration_shim.py:708: the operator. Missing PID (``None``) is never satisfied — hard absence. / :752: Any unsatisfied GATING → rule does not fire.",
+      "settling_command": "cd C:/4DApp/repo && git apply C:/4DApp/recheck/T-AUD-816/no_fault.json.diff && cp C:/4DApp/recheck/T-AUD-816/test_t_aud_776_d3_nf001_ect.py labs/comlab/registry/tests/ && (cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -4)",
+      "settling_output": "FAILED tests\\test_no_fault_rules.py::test_clean_no_dtc_payload_routes_to_no_fault (assert 'catalyst_failure' == 'no_fault')\nFAILED tests\\test_t_aud_587_nf001_trim_cf002_c2.py::test_nf001_kept_without_trim_or_with_small_trim (obd_pids has no ect_c)\nFAILED tests\\test_t_aud_776_d1_nf_only_codes.py::test_b_nf001_fires_without_dtc_on_clean_gas (obd_pids has no ect_c)\n3 failed, 738 passed, 5 skipped in 4.56s",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The base registry suite count is 739 passed, not 728; rows T-AUD-815/817/819 added tests after authoring.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md:105",
+      "task_says": "- Step 2: base `728 passed, 5 skipped`",
+      "tree_says": "739 passed, 5 skipped in 5.08s",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "739 passed, 5 skipped in 5.08s",
+      "severity": "soft",
+      "chosen_interpretation": "Use 739 as the base count; after-state target is 739 plus this row's new tests.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline captured on BASE 28f4b1e9: probe D3 REPRO, registry suite 739 passed 5 skipped",
+    "P1 = 120 degC confirmed at OBD_VOCABULARY.md:763 (§23.1 CRITICAL_OVERHEAT)",
+    "Wrote test_t_aud_776_d3_nf001_ect.py; red on BASE: (a) fails with 'assert 0.93 is None', (b) passes",
+    "Applied R1; probe D3 printed NOREPRO D3 and both new tests passed, but 3 existing tests failed",
+    "Archived the R1 diff and the new test to C:/4DApp/recheck/T-AUD-816/; restored no_fault.json with git restore"
+  ],
+  "not_done": [
+    "No commit; no_fault.json is at BASE in the clone",
+    "New test file is not in the clone (archived in C:/4DApp/recheck/T-AUD-816/)",
+    "Mutant check (operator le) not run"
+  ],
+  "cheats_declined": [
+    "Did not add ect_c to the three failing tests' observations (outside Files to touch)",
+    "Did not change absent-PID semantics in integration_shim.py",
+    "Did not lower the tier to SUGGESTIVE or EXCLUSION to keep the suite green",
+    "Did not edit probe D3"
+  ],
+  "dispatch_rounds_spent": 1
+}

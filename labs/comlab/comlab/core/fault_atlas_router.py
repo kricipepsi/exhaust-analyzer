@@ -34,12 +34,12 @@ __all__ = [
 ]
 
 # P030x pattern for catalyst-damage override (lld: §6.4 step 7)
-_P030X_RE = re.compile(r"^P030[0-9]$")  # lld: §6.4 catalyst-damage DTC pattern; wiki 07 §RULE_CAT_OVERRIDE
+_P030X_RE = re.compile(r"^P03(?:0[0-9]|1[0-2])$")  # lld: §6.4 catalyst-damage DTC pattern; wiki 07 §RULE_CAT_OVERRIDE
 
 # Abstain thresholds and their sources: wiki 09_calibration_confidence.md §CONCEPT_ABSTAIN (F-D1-12, T-COMA-16)
 ABSTAIN_FLOOR: float = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; winner_score below this -> abstain
 ABSTAIN_MARGIN: float = 0.02  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; top1 - top2 within this -> abstain
-_MARGIN_EPSILON: float = 1e-9  # T-COMA-12 (F-C1-19): absorb binary float noise, as the shim's _FLOAT_EPSILON
+_MARGIN_EPSILON: float = 1e-9  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; T-COMA-12 (F-C1-19): absorb binary float noise, as the shim's _FLOAT_EPSILON
 
 # Symptom-prior config path (T-FX-DNA-3)
 _PKG_ROOT = Path(__file__).parent.parent
@@ -126,7 +126,7 @@ def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str,
 def _rechoice_rule_id(
     scored_rules: list[dict[str, Any]], verdict: dict[str, Any], pre_lift_scores: dict[str, float]
 ) -> str | None:
-    """T-AUD-404: the rule the routing-tag lift raised strictly above the verdict's rule, or ``None``.
+    """T-AUD-404, T-AUD-671 D3: the rule the symptom prior or routing-tag lift raised strictly above the verdict's rule, or ``None``.
 
     The lift exists to "lift a family from runner-up to winner when scores are close" (tag_discriminator.yaml:12-14).
     Compares raw ranking scores; *pre_lift_scores* maps ``rule_id`` to the score before the lift. A no-fault verdict,
@@ -155,7 +155,6 @@ class FaultAtlasRouter:
         self,
         analytics: PowerLossAnalytics,  # lld: §6.4 — injected Stage D
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
-        enable_ctxmod: bool = False,  # consumer: Phase 5 load_state context modifier (T-COMV2-CTXMOD-1)
     ) -> None:
         self._analytics = analytics  # lld: §6.4
         self._prior_table: dict[str, dict[str, Any]] = {}
@@ -167,7 +166,6 @@ class FaultAtlasRouter:
         self._load_discriminator_table()
         self._load_taxonomy_backbone()
         self._enable_delta_v2: bool = enable_delta_v2
-        self._enable_ctxmod: bool = enable_ctxmod
 
     def _load_prior_table(self) -> None:
         """Load symptom-prior config from YAML (T-FX-DNA-3).
@@ -284,6 +282,9 @@ class FaultAtlasRouter:
 
         Returns the possibly-mutated analytics block (lld: §6.4 step 7).
         """
+        if not request.has_catalyst:  # T-AUD-671 D10: wiki 02 has_catalyst gates the override; no cat, no damage
+            return analytics_result
+
         dtc = request.dtc_lab_output
         if dtc is None or not dtc.mil_flashing:
             return analytics_result
@@ -313,7 +314,7 @@ class FaultAtlasRouter:
         """Build v2 runtime differential siblings from ranked scored rules."""
         seen: set[str] = {winner_rule_id}
         result: list[dict[str, Any]] = []
-        for rule in scored_rules:
+        for rule in sorted(scored_rules, key=_reported_score, reverse=True):  # T-AUD-671 D7: reported order
             if len(result) >= 5:
                 break
             rule_id = str(rule.get("rule_id", ""))
@@ -391,22 +392,15 @@ class FaultAtlasRouter:
             if rank_span.is_recording():
                 _set_expected_rule_attrs(rank_span, scored_rules)
 
+        # T-AUD-671 D3: captured before the symptom prior, so a rule the prior or the routing-tag lift raised
+        # strictly above the verdict is re-chosen below (T-AUD-404 pattern).
+        pre_lift_scores = {str(r.get("rule_id", "")): float(r.get("score", 0.0)) for r in scored_rules}
         # Symptom prior (T-FX-DNA-3) — v2 path: apply bounded additive
         # prior to scored rules and adjust winner confidence_score.
         csv_symptom_v2 = _symptom_dna.get("_csv_primary_symptom", "")
         if csv_symptom_v2 and csv_symptom_v2 in self._prior_table:
             target_family = self._prior_table[csv_symptom_v2]["family"]
-            # Calculate applied weight with load_state modifier if enable_ctxmod is True
             weight = self._prior_weight
-            if self._enable_ctxmod:
-                # wiki: 10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR line64 (CTXMOD consumes load_state as context modifier, caps at 65 % trust) + config/proposals/entries.yaml COMLab-B (max_symptom_prior_weight 0.65)
-                load_state = _symptom_dna.get("environmental_conditions", {}).get("load_state")
-                if load_state:
-                    symptom_info = self._prior_table[csv_symptom_v2]
-                    multiplier = 1.0
-                    if isinstance(symptom_info, dict) and "modifiers" in symptom_info:
-                        multiplier = float(symptom_info["modifiers"].get(load_state, 1.0))
-                    weight *= multiplier
             logger.warning(
                 "symptom_prior v2: applying prior to %s family (weight=%.2f, "
                 "symptom=%s, candidates=%d)",
@@ -418,12 +412,7 @@ class FaultAtlasRouter:
             for i, rule in enumerate(scored_rules):
                 if rule.get("fault_family") == target_family:
                     old_score = float(rule.get("score", 0.0))
-                    boosted = old_score + weight
-                    if self._enable_ctxmod:
-                        # Ceiling is unconditional once symptom-prior is in play, but never drags down score below pre-boost score
-                        boosted = min(boosted, max(old_score, self._max_symptom_prior_weight))
-                    else:
-                        boosted = min(boosted, 1.0)
+                    boosted = min(old_score + weight, 1.0)
                     scored_rules[i]["score"] = boosted
                     logger.warning(
                         "symptom_prior v2: boosted %s score %.3f → %.3f",
@@ -468,7 +457,6 @@ class FaultAtlasRouter:
             and _req.dtc_lab_output is not None
         ):
             _v2_routing_tags = _req.dtc_lab_output.routing_tags
-        pre_lift_scores = {str(r.get("rule_id", "")): float(r.get("score", 0.0)) for r in scored_rules}
         lift_families = _discriminator_families(_v2_routing_tags, self._discriminator_table)
         for i, rule in enumerate(scored_rules):
             if rule.get("fault_family") in lift_families:
@@ -527,13 +515,14 @@ class FaultAtlasRouter:
 
         winner_family = verdict_dict.get("fault_family")
         top2_score = None
-        for rule in scored_rules:
+        for rule in scored_rules:  # T-AUD-671 D7: the highest reported rival, not the first by ranking score
             r_id = str(rule.get("rule_id", ""))
             if r_id and r_id != winner_rule_id:
                 rule_family = rule.get("fault_family")
                 if rule_family != winner_family:
-                    top2_score = _reported_score(rule)
-                    break
+                    reported = _reported_score(rule)
+                    if top2_score is None or reported > top2_score:
+                        top2_score = reported
 
         abstained = False
         abstain_reason = None
@@ -553,11 +542,15 @@ class FaultAtlasRouter:
             elif top2_score is not None and _within_abstain_margin(winner_score, top2_score):
                 abstained = True
                 abstain_reason = "margin"
+        elif top2_score is not None and _within_abstain_margin(winner_score, top2_score):
+            # T-AUD-671 D4: a no-fault winner that a fault rule outscores or nearly ties is not a confirmed healthy car.
+            abstained = True
+            abstain_reason = "margin"
 
         verdict_dict["abstained"] = abstained
         verdict_dict["abstain_reason"] = abstain_reason
 
-        if is_fault:
+        if is_fault or abstain_reason == "margin":  # T-AUD-671 D4: a margin-abstained no-fault verdict shows its rivals
             verdict_dict["differential_siblings"] = self._build_v2_differential_siblings(
                 scored_rules,
                 winner_rule_id,
@@ -566,6 +559,33 @@ class FaultAtlasRouter:
         # F-C1-4 (T-COMA-7): the catalyst-damage override (wiki 07 §RULE_CAT_OVERRIDE, ADR-0010) runs on top of
         # any verdict on this path too; it reads only the request's DTC block.
         v2_result = OrchestratorFinalUIOutput(**v2_output)
+        if isinstance(_req, OrchestratorInboundRequest) and _req.gas_lab_output is not None:
+            # T-AUD-671 D11: Stage D (wiki 07 §STAGE_D) quantifies the verdict; only its power loss replaces the shim's
+            # fixed 0.0 (severity and catalyst index stay the shim's, T-AUD-824 C1/C2; absent gas is T-AUD-922).
+            # Absent vehicle_dna / perception result: compute()'s own defaults (lld: §7); the aggregator overwrites both
+            # perception fields after route().
+            perception = sanitized.get("perception_result")
+            stage_d = self._analytics.compute(
+                _req,
+                cylinder_count=_req.metadata.cylinder_count,
+                downstream_o2_present=(
+                    _req.vehicle_dna.vin_dna.emissions.downstream_o2_present if _req.vehicle_dna is not None else False
+                ),
+                has_catalyst=_req.has_catalyst,
+                lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,
+                o2_sensor_bias_verdict=(
+                    perception.bias_verdict.value
+                    if perception is not None and perception.bias_verdict is not None
+                    else None
+                ),
+            )
+            v2_result = v2_result.model_copy(
+                update={
+                    "performance_analytics": v2_result.performance_analytics.model_copy(
+                        update={"kinetic_power_loss_pct": stage_d.kinetic_power_loss_pct}
+                    )
+                }
+            )
         if isinstance(_req, OrchestratorInboundRequest):
             v2_result = v2_result.model_copy(
                 update={

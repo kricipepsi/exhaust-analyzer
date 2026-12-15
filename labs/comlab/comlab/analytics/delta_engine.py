@@ -61,9 +61,7 @@ TrimProfileLit = Literal[
     "ABSTAIN",
 ]
 GasProfileLit = Literal[
-    "WORN_PISTON_RINGS",
     "WORN_VALVE_SEALS",
-    "FLAT_CAM",
     "EGR_STUCK_CLOSED",
     "RICH_ATTENUATING",
     "NONE",
@@ -172,10 +170,7 @@ class DeltaEngine:
     _BACKPRESS_LOW_ABS: float = +5.0  # wiki: delta-relations/05 — backpressure starts ≈ 0 at low idle
 
     # -- Δgas profile thresholds (delta-relations/07; HC ppm, NOx ppm) --
-    _DHC_RINGS_MIN: int = +100  # wiki: delta-relations/07 — worn rings ΔHC ≥ +100 (15→180)
     _DHC_VALVE_MAX: int = -50  # wiki: delta-relations/07 — worn valve seals ΔHC ≤ -50 (120→15)
-    _FLATCAM_ELEV_O2_MIN: float = 2.5  # wiki: delta-relations/07 — flat cam breathing misfire, elevated O2 ≥ ~2.5
-    _DNOX_EGR_MIN: int = +800  # wiki: delta-relations/07 — EGR stuck-closed ΔNOx ≥ +800 (1500→2800)
     _DLAMBDA_RICH_MIN: float = +0.05  # wiki: delta-relations/07 — rich faults attenuate, Δλ ≥ +0.05
 
     # -- architecture (delta-relations/06) --
@@ -488,9 +483,7 @@ class DeltaEngine:
         d_nox = DeltaEngine._isub(frame.gas_nox, gas.gas_nox)
         d_lambda = DeltaEngine._fsub(frame.lambda_chem, gas.lambda_chem)
 
-        profile = DeltaEngine._match_gas_profile(
-            d_hc, d_nox, d_lambda, frame.gas_o2
-        )
+        profile = DeltaEngine._match_gas_profile(d_hc, d_nox, d_lambda, gas.lambda_chem)
         return DeltaGasResult(
             d_hc=d_hc,
             d_co=d_co,
@@ -506,24 +499,22 @@ class DeltaEngine:
         d_hc: int | None,
         d_nox: int | None,
         d_lambda: float | None,
-        elev_o2: float | None,
+        idle_lambda: float | None,
     ) -> GasProfileLit:
         """Classify Δgas by the sign of the change across the step (chunk 07).
 
-        Worn rings (oil burn intensifies) and worn valve seals (oil induction
-        clears) both read "elevated HC" at idle — only the sign of ΔHC resolves them.
+        Worn valve seals are named by a falling ΔHC (oil induction clears at 2500).
+        A rising ΔHC names no fault (T-AUD-611). RICH_ATTENUATING needs a rich idle
+        (lambda < 1.0) as well as the Δλ rise (T-AUD-614).
         """
-        if d_hc is not None:
-            if d_hc >= DeltaEngine._DHC_RINGS_MIN:
-                # Rising HC: flat-cam breathing misfire pushes O₂ up too; rings do not.
-                if elev_o2 is not None and elev_o2 >= DeltaEngine._FLATCAM_ELEV_O2_MIN:
-                    return "FLAT_CAM"  # wiki: delta-relations/07
-                return "WORN_PISTON_RINGS"  # wiki: delta-relations/07
-            if d_hc <= DeltaEngine._DHC_VALVE_MAX:
-                return "WORN_VALVE_SEALS"  # wiki: delta-relations/07
-        if d_nox is not None and d_nox >= DeltaEngine._DNOX_EGR_MIN:
-            return "EGR_STUCK_CLOSED"  # wiki: delta-relations/07
-        if d_lambda is not None and d_lambda >= DeltaEngine._DLAMBDA_RICH_MIN:
+        if d_hc is not None and d_hc <= DeltaEngine._DHC_VALVE_MAX:
+            return "WORN_VALVE_SEALS"  # wiki: delta-relations/07
+        if (
+            d_lambda is not None
+            and d_lambda >= DeltaEngine._DLAMBDA_RICH_MIN
+            and idle_lambda is not None
+            and idle_lambda < 1.0  # rich by definition (T-AUD-614)
+        ):
             return "RICH_ATTENUATING"  # wiki: delta-relations/07
         return "NONE"
 
@@ -555,9 +546,7 @@ class DeltaEngine:
         "EXHAUST_BACKPRESSURE": "exhaust_leak",
     }
     _GAS_FAMILY: dict[str, str] = {
-        "WORN_PISTON_RINGS": "mechanical_wear",
         "WORN_VALVE_SEALS": "mechanical_wear",
-        "FLAT_CAM": "cam_timing",
         "EGR_STUCK_CLOSED": "lean_condition",
     }
 

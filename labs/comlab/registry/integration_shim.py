@@ -268,6 +268,9 @@ class _Observation(BaseModel):
 
     chemistry_state: ChemistryState | None = None
     dtcs: list[str] = Field(default_factory=list)
+    pending_dtcs: list[str] = Field(default_factory=list)
+    permanent_dtcs: list[str] = Field(default_factory=list)
+    active_mil: bool | None = None
     dtc_routing_tags: list[DTCRoutingTag] = Field(default_factory=list)
     obd_pids: dict[str, float | None] = Field(default_factory=dict)
 
@@ -292,10 +295,10 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "co": (("gas", "gas_co"),),  # wiki: GasLabPayload.gas_co (%)
     "co2": (("gas", "gas_co2"),),  # wiki: GasLabPayload.gas_co2 (%)
     "nox": (("gas", "gas_nox"),),  # wiki: GasLabPayload.gas_nox (ppm)
-    "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.high_idle_hc (ppm)
-    "high_idle_co": (("gas", "high_idle_co"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.high_idle_co (%)
-    "high_idle_lambda": (("gas", "high_idle_lambda"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.high_idle_lambda
-    "lambda_chem": (("gas", "lambda_chem"),),  # wiki: OilburnCases.md §PCV/turbo; GasLabPayload.lambda_chem
+    "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_hc (ppm)
+    "high_idle_co": (("gas", "high_idle_co"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_co (%)
+    "high_idle_lambda": (("gas", "high_idle_lambda"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_lambda
+    "lambda_chem": (("gas", "lambda_chem"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.lambda_chem
     # --- OBD live (sanitized["obd_live_data"]) ---
     "obd_lambda": (("obd", "normalized_obd_lambda"),),  # wiki: OBDLiveDataPayload.normalized_obd_lambda
     # --- C2 columns ---
@@ -347,14 +350,17 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     # vacuum_leak, catalyst_failure, exhaust_leak
     "shrtft1": (("obd", "shrtft1"), ("ff", "short_term_ft1")),
     "longft1": (("obd", "longft1"), ("ff", "long_term_ft1")),
+    "shrtft2": (("obd", "shrtft2"),),
+    "longft2": (("obd", "longft2"),),
     # Consumers: cam_timing, non_starter GATING
     "stft_b1": (("obd", "shrtft1"), ("ff", "short_term_ft1")),
     "ltft_b1": (("obd", "longft1"), ("ff", "long_term_ft1")),
+    # T-AUD-801 (D10): live OBD coolant temp and MAF first, freeze-frame fallback.
+    "ect_c": (("obd", "coolant_temp_c"), ("ff", "coolant_temp_c")),  # wiki: OBDLiveDataPayload.coolant_temp_c / FreezeFrameRecord.coolant_temp_c
+    "maf": (("obd", "mass_airflow_gps"), ("ff", "maf_gps")),  # wiki: OBDLiveDataPayload.mass_airflow_gps / FreezeFrameRecord.maf_gps (g/s)
     # --- Freeze-frame only (sanitized["request"].dtc_lab_output.freeze_frame) ---
     "map_kpa": (("ff", "manifold_pressure_kpa"),),  # wiki: FreezeFrameRecord.manifold_pressure_kpa
     "rpm": (("ff", "engine_rpm"),),  # wiki: FreezeFrameRecord.engine_rpm
-    "ect_c": (("ff", "coolant_temp_c"),),  # wiki: FreezeFrameRecord.coolant_temp_c
-    "maf": (("ff", "maf_gps"),),  # wiki: FreezeFrameRecord.maf_gps (g/s)
     "o2_voltage": (("ff", "o2_voltage_b1s1"),),  # wiki: FreezeFrameRecord.o2_voltage_b1s1 (V)
     # Measured post-catalyst channel (OBDLiveDataPayload.downstream_o2_v). No FF fallback:
     # FreezeFrameRecord has no B1S2 voltage and the upstream B1S1 value must not score downstream evidence.
@@ -364,6 +370,20 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     # T-AUD-408: (gas O2 - 0.5 %) x decoded cylinder count (S040); None when the count is unknown.
     "o2_rise_x_cylinders": (("derived", "o2_rise_x_cylinders"),),
 }
+
+
+def _withhold_invalid_gas(payload: dict[str, Any]) -> dict[str, Any]:
+    """T-AUD-672 D7: an INVALID gas sample is a hard abstain gate for its channel (wiki 08 §FUSE σ source).
+
+    Returns *payload* unchanged unless ``gas_lab_output.sample_validity == "INVALID"``; then a copy whose gas fields
+    read by ``_PID_DISPATCH`` are ``None``. ``chemical_state`` and ``sample_validity`` stay, so the
+    SAMPLE_INVALID-gated rules still evaluate (T-AUD-672 D6). Only ``invalid_input`` rules see the raw values.
+    """
+    gas = payload.get("gas_lab_output") or {}
+    if gas.get("sample_validity") != "INVALID":
+        return payload
+    gas_fields = {field for chain in _PID_DISPATCH.values() for source, field in chain if source == "gas"}
+    return {**payload, "gas_lab_output": {k: (None if k in gas_fields else v) for k, v in gas.items()}}
 
 
 def _resolve_pid_from_payload(payload: dict[str, Any], pid_name: str) -> float | None:
@@ -383,12 +403,16 @@ def _resolve_pid_from_payload(payload: dict[str, Any], pid_name: str) -> float |
     return None
 
 
-_GATED_LIVE_TRIMS = frozenset({"shrtft1", "longft1"})
+_GATED_LIVE_TRIMS = frozenset({
+    "shrtft1", "longft1", "shrtft2", "longft2",
+    # T-AUD-672 D9: the workshop trim channels are live trims too (CHARTER B5; wiki 07_pipeline_stages.md:88-89).
+    "stft_idle_pct", "ltft_idle_pct", "stft_2500_pct", "ltft_2500_pct", "stft_load_pct", "ltft_load_pct",
+})
 
 
 _FF_TRIM_FIELDS = frozenset({"short_term_ft1", "long_term_ft1"})
 # Equals OBDLab ECT_WARM_THRESHOLD (OBDLab_KG_Wiki §9); comlab does not import obdlab.
-_FF_WARM_ECT_C = 70.0
+_FF_WARM_ECT_C = 75.0  # T-AUD-672 D8: was 70.0; OBDLab analytics_preconditions.py ECT_WARM_THRESHOLD = 75
 
 
 def _ff_cold(ff: dict[str, Any]) -> bool:
@@ -487,7 +511,8 @@ def _maf_per_litre(
     """
     if maf_gps is None or displacement_l is None or rpm is None or ect_c is None or displacement_l <= 0.0:
         return None
-    if rpm > 1100.0 or ect_c < 70.0:
+    # T-AUD-826: wiki: OBDLab_KG_Wiki.md §Stabilised Idle (SI) 650-900 RPM, warm; below 650 (engine off) abstain.
+    if rpm < 650.0 or rpm > 1100.0 or ect_c < 70.0:
         return None
     return maf_gps / displacement_l
 
@@ -514,10 +539,10 @@ def _resolve_derived(payload: dict[str, Any], field: str) -> float | None:
     litres = (payload.get("metadata") or {}).get("engine_displacement_liters")
     displacement = float(litres) if litres is not None else None
     return _maf_per_litre(
-        _resolve_pid_from_payload(payload, "maf"),
+        _resolve_single_source(payload, "ff", "maf_gps"),
         displacement,
-        _resolve_pid_from_payload(payload, "rpm"),
-        _resolve_pid_from_payload(payload, "ect_c"),
+        _resolve_single_source(payload, "ff", "engine_rpm"),
+        _resolve_single_source(payload, "ff", "coolant_temp_c"),
     )
 
 
@@ -603,10 +628,14 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
 
     Hard-absence rules:
       - ``chemistry_state`` is ``None`` when ``gas_lab_output`` is missing, when
-        ``sample_validity == "INVALID"``, when ``chemical_state`` is not a
+        ``sample_validity == "INVALID"`` (except ``SAMPLE_INVALID`` itself, which the SAMPLE_INVALID-gated
+        rules EF-005, MF-006 and RM-003 read; T-AUD-672 D6), when ``chemical_state`` is not a
         recognised ``ChemistryState`` member, or when it is ``UNCLASSIFIED``
         (no fault box decided the reading; T-AUD-370).
       - ``dtcs`` is ``[]`` when ``dtc_lab_output.confirmed_dtcs`` is missing.
+      - ``pending_dtcs`` is ``[]`` when ``dtc_lab_output.pending_dtcs`` is missing.
+      - ``permanent_dtcs`` is ``[]`` when ``dtc_lab_output.permanent_dtcs`` is missing.
+      - ``active_mil`` is ``None`` when ``dtc_lab_output.active_mil`` is missing.
       - ``obd_pids`` is pre-resolved via ``_resolve_pid_from_payload`` for every
         PID in the dispatch table.
     """
@@ -614,7 +643,7 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     chem_raw = gas.get("chemical_state")
     sample_validity = gas.get("sample_validity")
     chemistry_state: ChemistryState | None = None
-    if chem_raw is not None and sample_validity != "INVALID":
+    if chem_raw is not None and (sample_validity != "INVALID" or chem_raw == ChemistryState.SAMPLE_INVALID.value):
         try:
             chemistry_state = ChemistryState(chem_raw)
         except ValueError:
@@ -624,6 +653,10 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
 
     dtc = payload.get("dtc_lab_output") or {}
     dtcs = list(dtc.get("confirmed_dtcs") or [])
+    pending_dtcs = list(dtc.get("pending_dtcs") or [])
+    permanent_dtcs = list(dtc.get("permanent_dtcs") or [])
+    active_mil_raw = dtc.get("active_mil")
+    active_mil = None if active_mil_raw is None else bool(active_mil_raw)
     dtc_routing_tags = _coerce_dtc_routing_tags(dtc.get("routing_tags") or [])
 
     obd_pids: dict[str, float | None] = {
@@ -633,6 +666,9 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     return _Observation(
         chemistry_state=chemistry_state,
         dtcs=dtcs,
+        pending_dtcs=pending_dtcs,
+        permanent_dtcs=permanent_dtcs,
+        active_mil=active_mil,
         dtc_routing_tags=dtc_routing_tags,
         obd_pids=obd_pids,
     )
@@ -697,6 +733,7 @@ def _check_dtc_evidence(ev: DTCEvidence, obs: _Observation) -> bool:
       ``any_match``    — at least one of ``ev.dtc_codes`` is in ``obs.dtcs``
       ``all_match``    — every code in ``ev.dtc_codes`` is in ``obs.dtcs``
       ``none_present`` — none of ``ev.dtc_codes`` appears in ``obs.dtcs``
+      ``only_codes``   — every code in ``obs.dtcs`` is in ``ev.dtc_codes`` (an empty list means no confirmed DTC)
     """
     observed = set(obs.dtcs)
     expected = set(ev.dtc_codes)
@@ -706,6 +743,8 @@ def _check_dtc_evidence(ev: DTCEvidence, obs: _Observation) -> bool:
         return expected.issubset(observed)
     if ev.strategy == "none_present":
         return not (expected & observed)
+    if ev.strategy == "only_codes":
+        return observed.issubset(expected)
     return False  # pragma: no cover — Literal is closed
 
 
@@ -755,6 +794,10 @@ def _sensor_dynamics_state(obs: _Observation) -> SensorDynamicsState | None:
     mode06_margin = obs.obd_pids.get("mode06_o2_response_margin_pct")
     maf_delta_idle = obs.obd_pids.get("maf_actual_calc_delta_pct_idle")
     maf_delta_2500 = obs.obd_pids.get("maf_actual_calc_delta_pct_2500")
+    maf_gps_idle = obs.obd_pids.get("maf_gps_idle")
+    maf_gps_2500 = obs.obd_pids.get("maf_gps_2500")
+    calc_airflow_gps_idle = obs.obd_pids.get("calc_airflow_gps_idle")
+    calc_airflow_gps_2500 = obs.obd_pids.get("calc_airflow_gps_2500")
 
     has_c6_data = any(
         value is not None
@@ -762,16 +805,30 @@ def _sensor_dynamics_state(obs: _Observation) -> SensorDynamicsState | None:
             mode06_margin,
             maf_delta_idle,
             maf_delta_2500,
-            obs.obd_pids.get("maf_gps_idle"),
-            obs.obd_pids.get("maf_gps_2500"),
-            obs.obd_pids.get("calc_airflow_gps_idle"),
-            obs.obd_pids.get("calc_airflow_gps_2500"),
+            maf_gps_idle,
+            maf_gps_2500,
+            calc_airflow_gps_idle,
+            calc_airflow_gps_2500,
         )
     )
     if not has_c6_data:
         return None
     if mode06_margin is not None and mode06_margin <= 10.0:
         return SensorDynamicsState.O2_LAZY_OR_BIASED
+    if (
+        maf_delta_idle is None
+        and maf_gps_idle is not None
+        and calc_airflow_gps_idle is not None
+        and calc_airflow_gps_idle > 0
+    ):
+        maf_delta_idle = (maf_gps_idle - calc_airflow_gps_idle) / calc_airflow_gps_idle * 100.0
+    if (
+        maf_delta_2500 is None
+        and maf_gps_2500 is not None
+        and calc_airflow_gps_2500 is not None
+        and calc_airflow_gps_2500 > 0
+    ):
+        maf_delta_2500 = (maf_gps_2500 - calc_airflow_gps_2500) / calc_airflow_gps_2500 * 100.0
     if (
         maf_delta_idle is not None
         and maf_delta_2500 is not None
@@ -789,15 +846,19 @@ def _lean_root_cause_state(obs: _Observation) -> LeanRootCauseState | None:
     stft_2500 = obs.obd_pids.get("stft_2500_pct")
     ltft_2500 = obs.obd_pids.get("ltft_2500_pct")
 
-    if stft_idle is None and ltft_idle is None and stft_2500 is None and ltft_2500 is None:
-        return None
-
     stft_load = obs.obd_pids.get("stft_load_pct")
     ltft_load = obs.obd_pids.get("ltft_load_pct")
     calc_load = obs.obd_pids.get("calc_load_wot_pct")
     w_lambda = obs.obd_pids.get("wideband_lambda_wot")
     pressure = obs.obd_pids.get("fuel_rail_pressure_load_kpa")
     desired = obs.obd_pids.get("fuel_rail_pressure_desired_load_kpa")
+
+    # T-AUD-672 D5: None only when all ten C5 columns are absent (a WOT-only test still has C5 evidence).
+    if all(
+        v is None
+        for v in (stft_idle, ltft_idle, stft_2500, ltft_2500, stft_load, ltft_load, calc_load, w_lambda, pressure, desired)
+    ):
+        return None
 
     # 1. VACUUM_LEAK_TRIM_PATTERN
     if stft_idle is not None and ltft_idle is not None and stft_2500 is not None and ltft_2500 is not None:
@@ -826,7 +887,6 @@ def _c4_signal_state(obs: _Observation) -> C4SignalState | None:
     stft_2500 = obs.obd_pids.get("stft_2500_pct")
     co2_val = obs.obd_pids.get("co2_idle_pct")
     o2_elev_val = obs.obd_pids.get("tailpipe_o2_elevation_pct")
-    ds_o2_val = obs.obd_pids.get("downstream_o2_v")
     propane_val = obs.obd_pids.get("propane_trim_shift_pct")
 
     # Check if we have any C4 data (either computed delta_stft or any of the 4 new columns)
@@ -836,7 +896,7 @@ def _c4_signal_state(obs: _Observation) -> C4SignalState | None:
     # If they are completely absent, this is a non-C4 case.
     has_c4_distinct_data = any(
         x is not None
-        for x in (co2_val, o2_elev_val, ds_o2_val, propane_val)
+        for x in (co2_val, o2_elev_val, propane_val)  # T-AUD-672 D4: downstream_o2_v is read by no C4 check (T-AUD-327)
     )
     if not has_c4_distinct_data:
         return None
@@ -883,6 +943,10 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     ):
         return None
 
+    # T-AUD-792: a confirmed, pending or permanent DTC, or the MIL on, never confirms health (the counters can read 0).
+    if obs.dtcs or obs.pending_dtcs or obs.permanent_dtcs or obs.active_mil is True:
+        return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+
     # Readiness supported and complete must be True, DTCs must be 0, margin >= 10.0,
     # warmup >= 5, miles >= 200.0, and trims must be healthy and stable.
     # The 5 / 200 counters are a heuristic (RULING_T-AUD-263): CARB uses them, OR-joined, for heavy-duty trucks only;
@@ -923,6 +987,12 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
 
+def _rich_side(obs: _Observation) -> bool:
+    """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean override boost."""
+    lambda_chem = obs.obd_pids.get("lambda_chem")
+    return lambda_chem is not None and lambda_chem < 0.98
+
+
 def _override_boost(rule: Rule, obs: _Observation) -> float | None:
     """Return the C2-C9 override score: the raw score + 0.10, clamped at 1.0.
 
@@ -954,8 +1024,29 @@ def _report_cap(rule: Rule, obs: _Observation) -> float:
     return lift_cap(raw_score if raw_score is not None else rule.base_weight, rule.confidence_ceiling)
 
 
+def _has_own_strong_evidence(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-568: True when a DEFINITIVE chemistry/OBD row or a positive (any_match/all_match) DTC row is satisfied.
+
+    A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion, not evidence, so it does not count.
+    T-AUD-577: a pending (Mode $07) code counts here only, never as general DTC evidence.
+    """
+    if any(e.tier == EvidenceTier.DEFINITIVE and _check_chemistry_evidence(e, obs) for e in rule.chemistry_evidence):
+        return True
+    if any(e.tier == EvidenceTier.DEFINITIVE and _check_obd_evidence(e, obs) for e in rule.obd_evidence):
+        return True
+    with_pending = obs.model_copy(update={"dtcs": [*obs.dtcs, *obs.pending_dtcs]})
+    return any(
+        e.strategy in ("any_match", "all_match") and _check_dtc_evidence(e, with_pending) for e in rule.dtc_evidence
+    )
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
+    # T-AUD-587: a long-term fuel trim at or past +/-10 % contradicts a no-fault acceptance (the CF-002/LC-001/RM-001 trim edge)
+    if rule.rule_id == "NF-001" and any(
+        (v := obs.obd_pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2")
+    ):
+        return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
     c6_state = _sensor_dynamics_state(obs)
@@ -982,6 +1073,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         # C3 precedence prunes sensor faults unless decisive sensor dynamic evidence exists
         if rule.rule_id in ["SF-001", "SF-002"] and not c6_decisive:
             return None
+        # T-AUD-583: a C3 reference fault outranks misfire/catalyst on SUGGESTIVE gas alone (T-AUD-568 guard widened)
+        if rule.rule_id in ["MF-001", "CF-001"] and not _has_own_strong_evidence(rule, obs):
+            return None
         # C3 precedence also prunes C4 leak and lean rules
         if rule.rule_id in ["EL-001", "EL-003", "LC-001", "LC-002"]:
             return None
@@ -1000,7 +1094,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
     if c5_active_decisive:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
-        if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]:
+        if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"] and not _rich_side(obs):
             return _override_boost(rule, obs)
         # Suppress discordant C4 boosts (LEAK and PERSIST_BIAS rules) under C5 precedence
         if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
@@ -1014,7 +1108,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if rule.rule_id in ["LC-001", "LC-002", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_LEAN:
-            if rule.rule_id in ["LC-001", "LC-002"]:
+            if rule.rule_id in ["LC-001", "LC-002"] and not _rich_side(obs):
                 return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
                 return None
@@ -1027,27 +1121,34 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     # Fall back to C6 sensor dynamics if neither C5 nor C4 is decisive
     if not c5_active_decisive and not c4_active_decisive:
         if c6_decisive:
+            # T-AUD-568: under decisive C6, misfire/catalyst need their own DEFINITIVE or DTC row (MF-001 "with P0300-P0312 DTC confirmation")
+            if rule.rule_id in ["MF-001", "CF-001"] and not _has_own_strong_evidence(rule, obs):
+                return None
             if rule.rule_id in ["SF-005", "SF-008", "SF-001", "SF-002"]:
                 return _override_boost(rule, obs)
             if rule.rule_id in ["NF-001", "NF-002"]:
                 return None
 
 
+    c2_stft_idle = obs.obd_pids.get("stft_idle_pct")
+    c2_ltft_idle = obs.obd_pids.get("ltft_idle_pct")
+    c2_index = obs.obd_pids.get("catalyst_index_ratio")
+    c2_trims_known = c2_stft_idle is not None and c2_ltft_idle is not None
+    c2_index_known = c2_index is not None
+    c2_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+
     if c9_state == HealthConfirmationState.SYSTEM_HEALTH_CONFIRMED:
         if rule.rule_id in ["NF-001", "NF-002"]:
             c3_active = c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT
-            if c3_active or c6_decisive or c4_decisive:
+            # T-AUD-672 D3: decisive C5 and a failing C2 catalyst index are fault evidence too.
+            if c3_active or c6_decisive or c4_decisive or c5_decisive or c2_cat_fail:
                 return None
             return _override_boost(rule, obs)
 
-    c2_stft_idle = obs.obd_pids.get("stft_idle_pct")
-    if c2_stft_idle is not None:
-        c2_ltft_idle = obs.obd_pids.get("ltft_idle_pct") or 0.0
-        c2_index = obs.obd_pids.get("catalyst_index_ratio") or 0.0
-
-        c2_idle_trim = c2_stft_idle + c2_ltft_idle
-        is_rich = c2_idle_trim <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
-        is_cat_fail = c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+    # T-AUD-672 D2: an absent column stays absent (never 0.0); each family is judged only on the columns it needs.
+    if c2_trims_known or c2_index_known:
+        is_rich = c2_trims_known and c2_stft_idle + c2_ltft_idle <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
+        is_cat_fail = c2_cat_fail
 
         if is_rich:
             c2_state = "TRUE_RICH"
@@ -1056,28 +1157,29 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         else:
             c2_state = "NORMAL"
 
-        if rule.rule_id in ["RM-001", "RM-003", "RM-004"]:
+        if rule.rule_id in ["RM-001", "RM-003", "RM-004"] and c2_trims_known:
             if c2_state == "TRUE_RICH":
                 return _override_boost(rule, obs)
             return None
-        if rule.rule_id in ["CF-001", "CF-002", "CF-006", "CF-007"]:
+        if rule.rule_id in ["CF-001", "CF-006", "CF-007"]:  # T-AUD-587: CF-002 (masking) needs a working catalyst
             if c2_state == "LOW_OSC_OR_HIGH_INDEX":
                 return _override_boost(rule, obs)
-            return None
+            if c2_state == "TRUE_RICH" or c2_index_known:
+                return None
 
     return _score_rule_raw(rule, obs)
 
 
 def _strict_support(rule: Rule, obs: _Observation) -> bool:
-    """F-C1-1 (T-COMA-6): on NORMAL_OPERATION chemistry, does the rule have enough support to fire?
+    """F-C1-1 (T-COMA-6): on NORMAL_OPERATION or FLAT_CAMSHAFT chemistry, does the rule have enough support to fire?
 
     True for any other chemistry state (the permissive predicate applies) and for a rule whose rows are all GATING.
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
     all_match), two satisfied non-GATING rows, or a satisfied GATING chemistry row plus one satisfied non-GATING
-    row. A satisfied ``none_present`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
+    row. A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
     reading itself, so neither is support.
     """
-    if obs.chemistry_state is not ChemistryState.NORMAL_OPERATION:
+    if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
         return True
     normal = ChemistryState.NORMAL_OPERATION  # the healthy reading is a row, never evidence of a fault
     rows = [(e.tier, e.state is not normal and _check_chemistry_evidence(e, obs), None) for e in rule.chemistry_evidence]
@@ -1086,7 +1188,7 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     support = [r for r in rows if r[0] != EvidenceTier.GATING]
     if not support:
         return True
-    sat = [r for r in support if r[1] and r[2] != "none_present"]
+    sat = [r for r in support if r[1] and r[2] not in ("none_present", "only_codes")]
     if any(t == EvidenceTier.DEFINITIVE or st in ("any_match", "all_match") for t, _s, st in sat):
         return True
     chem_gate = any(
@@ -1102,7 +1204,7 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
 
     Firing predicate (per algorithm step 1, clarified):
       (a) every GATING evidence row is satisfied, AND
-      (b) at least one evidence row of any tier is satisfied (a none_present DTC row does not count, T-AUD-108).
+      (b) at least one evidence row of any tier is satisfied (a none_present or only_codes DTC row does not count, T-AUD-108).
 
     Score = base_weight
           + 0.10 per satisfied non-GATING DEFINITIVE
@@ -1141,7 +1243,7 @@ def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
         if satisfied:
             # An absent code is not evidence for the fault: a satisfied none_present row gates and scores, but
             # does not by itself make the rule fire (T-AUD-108; MW-006 fired on an empty payload).
-            any_satisfied = any_satisfied or dtc_ev.strategy != "none_present"
+            any_satisfied = any_satisfied or dtc_ev.strategy not in ("none_present", "only_codes")
             if dtc_ev.tier == EvidenceTier.DEFINITIVE:
                 score += _TIER_BONUS_DEFINITIVE
             elif dtc_ev.tier == EvidenceTier.SUGGESTIVE:
@@ -1172,7 +1274,7 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
       - A GATING DTC row fails        → ("missing_evidence", "dtc:<strategy>")
         (first unsatisfied GATING row wins, evaluated chemistry→OBD→DTC, the
          same order as ``_gating_passes``)
-      - GATING passes but no evidence row of any tier is satisfied (a none_present DTC row does not count)
+      - GATING passes but no evidence row of any tier is satisfied (a none_present or only_codes DTC row does not count)
                                       → ("missing_evidence", "no_evidence_satisfied")
 
     This recomputes the evidence checks rather than threading state out of
@@ -1194,7 +1296,8 @@ def _prune_attribution(rule: Rule, obs: _Observation) -> tuple[str, str] | None:
         any(_check_chemistry_evidence(ev, obs) for ev in rule.chemistry_evidence)
         or any(_check_obd_evidence(ev, obs) for ev in rule.obd_evidence)
         or any(
-            ev.strategy != "none_present" and _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence
+            ev.strategy not in ("none_present", "only_codes") and _check_dtc_evidence(ev, obs)
+            for ev in rule.dtc_evidence
         )  # T-AUD-108
     )
     if not any_satisfied:
@@ -1363,9 +1466,13 @@ def _non_starter_gate(payload: dict[str, Any]) -> bool:
 
     ``route_symptom`` sets ``suppress_gaslab`` exactly when ``engine_state ==
     "will_not_start"``. Read with ``getattr`` so the shim keeps its COMLab
-    import firewall; an absent directive is no gate.
+    import firewall; an absent directive is no gate. T-AUD-828: a dict
+    directive is read with ``.get``, as ``_perception_guarded`` does.
     """
-    return bool(getattr(payload.get("routing_directive"), "suppress_gaslab", False))
+    directive = payload.get("routing_directive")
+    if isinstance(directive, dict):
+        return bool(directive.get("suppress_gaslab", False))
+    return bool(getattr(directive, "suppress_gaslab", False))
 
 
 def _translate_to_output(
@@ -1436,7 +1543,7 @@ def _translate_to_output(
             "differential_siblings": [],
         }
         severity = _NO_FAULT_SEVERITY
-        confidence_rating = "HIGH_ASSURANCE"
+        confidence_rating = "LOW_CERTAINTY"
         # Backward-compat alias keys the test suite reads against.
         # ``fault_id`` mirrors ``fault_code``; ``ui_diagnostic_string`` mirrors
         # ``display_headline``; ``confidence`` mirrors ``confidence_score``.
@@ -1547,7 +1654,12 @@ class RegistryV2Router:
     def route_case_with_diagnostics(
         self, payload: dict[str, Any]
     ) -> tuple[dict[str, Any], dict[str, Any]]:
-        obs = _build_observation(payload)
+        obs_raw = _build_observation(payload)
+        obs = _build_observation(_withhold_invalid_gas(payload))  # T-AUD-672 D7: invalid gas withheld
+
+        def rule_obs(rule: Rule) -> _Observation:
+            return obs_raw if rule.fault_family is FaultFamily.INVALID_INPUT else obs
+
         non_starter_gate = _non_starter_gate(payload)
         scored: list[tuple[Rule, float]] = []
         pruned_rules: list[dict[str, str]] = []
@@ -1581,7 +1693,7 @@ class RegistryV2Router:
                     }
                 )
                 continue
-            s = _score_rule(rule, obs)
+            s = _score_rule(rule, rule_obs(rule))
             if s is not None:
                 scored.append((rule, s))
             else:
@@ -1589,7 +1701,7 @@ class RegistryV2Router:
                 # _prune_attribution is the complement of _score_rule_raw's firing
                 # test. None from it here means the rule fires on its own rows and a
                 # C2-C9 override branch suppressed it (T-AUD-111).
-                attribution = _prune_attribution(rule, obs) or (_PRUNE_REASON_OVERRIDE, _GATING_KEY_SIGNAL_PACK)
+                attribution = _prune_attribution(rule, rule_obs(rule)) or (_PRUNE_REASON_OVERRIDE, _GATING_KEY_SIGNAL_PACK)
                 prune_reason, failed_gating_key = attribution
                 pruned_rules.append(
                     {
@@ -1599,7 +1711,7 @@ class RegistryV2Router:
                     }
                 )
         # T-AUD-364: rank on the lifted score; report at most each rule's cap.
-        caps = {rule.rule_id: _report_cap(rule, obs) for rule, _ in scored}
+        caps = {rule.rule_id: _report_cap(rule, rule_obs(rule)) for rule, _ in scored}
         winner = _apply_competition(scored, obs)
         ranked = _rank_with_evidence_tiebreak(scored, obs)
         diagnostics = {

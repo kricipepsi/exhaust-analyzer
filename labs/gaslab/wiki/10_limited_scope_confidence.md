@@ -47,18 +47,18 @@ User decision (2026-05-19): "vehicle without clear DNA profile — there will be
 
 ## 10.2 Scope shrinkage {#CONCEPT_SCOPE_SHRINKAGE}
 
-When `confidence != HIGH`, GASLab restricts the `chemical_state` candidate set. Equipment-gated values fall out unless DNA still confirms the equipment:
+Per Accepted ADR-0005 and ADR-0011, DNA gates are applied **strictly and unconditionally** in `resolution.apply_differentiators` regardless of `confidence`: `PARTIAL` or `NONE` confidence does **not** shrink the `chemical_state` candidate set (including the GDI, catalyst, and EGR gates). A gated fault is admitted whenever its DNA field matches the DNA view and removed whenever it does not. On the `process()` path, `confidence` gates only per-vehicle CoC overrides (`rule_engine._coc_adjust_normal_bounds`, `HIGH` only) and the `ranking.py` confidence ceiling tier:
 
 | `chemical_state` | HIGH | PARTIAL | NONE |
 |---|---|---|---|
 | Chemistry-pure: `NORMAL_OPERATION`, `RICH_MIXTURE`, `LEAN_MIXTURE`, `IGNITION_MISFIRE`*, `LEAN_MISFIRE`, `RICH_MISFIRE`, `EXHAUST_AIR_LEAK`, `HIGH_COMBUSTION_TEMP`, `SAMPLE_INVALID`, `TIMING_OVER_ADVANCED`, `TIMING_RETARDED`, `O2_SENSOR_BIASED_LOW/HIGH`, `WORN_ENGINE`, `FLAT_CAMSHAFT`, `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE`, `WORN_VALVE_SEALS`, `WORN_PISTON_RINGS`, `POA_SIGNATURE`, `CAM_TIMING_RETARDED_MAP`, `CAM_TIMING_RETARDED_MAF`, `CAM_TIMING_ADVANCED`, `VVT_FAILURE`, `EVAP_CANISTER_SATURATED`, `INCOMPLETE_OXIDATION`, `INCOMPLETE_COMBUSTION`, `COOLANT_LEAK_INTERNAL` | ✓ | ✓ | ✓ |
-| `CATALYST_NOT_LIGHTING_OFF`, `CATALYST_OVERWHELMED` | ✓ | ✓ if `has_catalyst` known | ✗ |
-| `GDI_INTAKE_VALVE_CARBON`, `GDI_HPFP_INTERNAL_SEAL_LEAK` | ✓ if `GDI` | ✗ | ✗ |
-| `EGR_STUCK_CLOSED`, `EGR_STUCK_OPEN`, `EGR_DILUTION_MISFIRE` | ✓ if `egr_equipped` | ✗ | ✗ |
+| `CATALYST_NOT_LIGHTING_OFF`, `CATALYST_OVERWHELMED` | ✓ if `has_catalyst` | ✓ if `has_catalyst` | ✓ if `has_catalyst` |
+| `GDI_INTAKE_VALVE_CARBON`, `GDI_HPFP_INTERNAL_SEAL_LEAK` | ✓ if `GDI` | ✓ if `GDI` | ✓ if `GDI` |
+| `EGR_STUCK_CLOSED`, `EGR_STUCK_OPEN`, `EGR_DILUTION_MISFIRE` | ✓ if `egr_equipped` | ✓ if `egr_equipped` | ✓ if `egr_equipped` |
 
 \* `IGNITION_MISFIRE` available at all tiers, but cylinder-count math needs `cylinder_count`.
 
-Rule: at `NONE`, GASLab identifies chemistry-pure faults but cannot name equipment-specific ones; at `PARTIAL`, equipment faults only when DNA confirms the equipment. The shrinkage prevents false-positive identification of e.g. a "GDI HPFP leak" on a port-injected engine.
+Rule: DNA gates are enforced by strict equality on the DNA view at every confidence tier (`HIGH`, `PARTIAL`, `NONE`); the GDI, catalyst, and EGR gates do not shrink at `PARTIAL` or `NONE` (ADR-0005, ADR-0011). False-positive identification of e.g. a "GDI HPFP leak" on a port-injected engine is prevented by the strict `fuel_delivery_type == "GDI"` gate check, not by confidence-based scope shrinkage.
 
 ## 10.3 Threshold widening {#CONCEPT_THRESHOLD_WIDENING}
 
@@ -82,7 +82,7 @@ Licenses the numeric confidence bounds GASLab uses when it emits a ranked **top-
 |---|---|
 | `DEFINITIVE` | a named override fired (masking / collision / coolant-intrusion) or an RPM-differential route resolved — a corroborated multi-gas pattern. The cam-timing override (→ RULE_WVT) now resolves to SPECIFIC, not DEFINITIVE |
 | `SPECIFIC` | one non-catch-all fault won 5-gas + λ bound matching and survived differentiator resolution |
-| `CATCH_ALL` | the winner is a catch-all (`POA_SIGNATURE`, `VVT_FAILURE`) — ranked last by `_candidate_rank` |
+| `CATCH_ALL` | the winner is a catch-all (`POA_SIGNATURE`) — ranked last by `_candidate_rank` |
 | `FALLBACK` | no signature matched; `NORMAL_OPERATION` emitted by absence |
 
 **Ceiling table.** The `HIGH` column holds the four anchors; `PARTIAL`/`NONE` are *derived* — the `HIGH` value ÷ the §10.3 widening factor (`PARTIAL` ÷ 1.30, `NONE` ÷ 1.50). The only free parameters are the four `HIGH` anchors.

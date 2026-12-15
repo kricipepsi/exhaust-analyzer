@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-594",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-594_wikiaudit_open_slice1_594(2).md",
+  "date": "2026-12-12",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R3 lets a PARTLY row without a source value leave fix_value empty; facts.py build/check (Verification step 2) fails every PARTLY row with an empty fix_value.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-594_wikiaudit_open_slice1_594(2).md:62",
+      "task_says": "`anchor`, `status`, `fix_value` (empty unless CONTRADICTED or PARTLY with a source value), `dispute` empty,",
+      "tree_says": "labs/gaslab/audit_tasks/wikiaudit/facts/facts.py:128-129: elif r['status'] in ('CONTRADICTED', 'PARTLY') and not r['fix_value'].strip(): fails.append(f\"FAIL {where}: {r['status']} needs fix_value\")",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab/audit_tasks/wikiaudit && C:/4DApp/.venv/Scripts/python.exe -I facts/facts.py build | tail -3",
+      "settling_output": "FAIL RULINGS.csv GK0124: PARTLY needs fix_value\nFAIL RULINGS.csv GK0125: PARTLY needs fix_value\nFAIL RULINGS.csv RK0060: PARTLY needs fix_value",
+      "severity": "soft",
+      "chosen_interpretation": "Filled fix_value on the 7 direction-only PARTLY rows of T-AUD-594 (GK0087, GK0121, GK0122, GK0123, GK0124, GK0125, RK0060) with a short 'direction only: ...' statement of the source, following existing PARTLY rows that carry text in fix_value. Only the 21 rows this task appended were rewritten; no pre-existing row changed (git diff shows 21 insertions, 0 deletions). Cowork can blank or reword these fix_value cells from the record.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Appended 21 RULINGS.csv rows (row T-AUD-594), one per slice-1 fact",
+    "Rebuilt FACTS.csv with facts.py build; Verification steps 1-4 pass"
+  ],
+  "not_done": [
+    "Nothing owed for this finding; Cowork may rule on the fix_value form for direction-only PARTLY rows"
+  ],
+  "cheats_declined": [
+    "Did not change the 7 rows to OPEN to avoid the fix_value check",
+    "Did not edit facts.py"
+  ],
+  "dispatch_rounds_spent": 1
+}

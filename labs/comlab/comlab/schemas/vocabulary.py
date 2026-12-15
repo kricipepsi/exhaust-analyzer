@@ -190,12 +190,12 @@ class DownstreamTrimRole(StrEnum):
     evidence of a healthy upstream sensor — the downstream loop may be actively
     masking drift.
 
-    Source: O2_MODEL_STRATEGY.md §3; Osensorguide.md §2.
+    Source: no wiki source (cited O2_MODEL_STRATEGY.md and Osensorguide.md do not exist; T-AUD-772).
     """
 
-    NONE = "NONE"  # wiki: O2_MODEL_STRATEGY.md §3 — no downstream sensor or role not assigned
-    CATALYST_MONITOR_ONLY = "CATALYST_MONITOR_ONLY"  # wiki: O2_MODEL_STRATEGY.md §3 — cat efficiency monitor only
-    SECONDARY_FUEL_TRIM = "SECONDARY_FUEL_TRIM"  # wiki: O2_MODEL_STRATEGY.md §3 — downstream drives secondary fuel-trim loop
+    NONE = "NONE"  # wiki: vinlab/docs/VIN_VOCABULARY.md §DownstreamTrimRole — no downstream sensor or role not assigned
+    CATALYST_MONITOR_ONLY = "CATALYST_MONITOR_ONLY"  # wiki: vinlab/docs/VIN_VOCABULARY.md §DownstreamTrimRole — cat efficiency monitor only
+    SECONDARY_FUEL_TRIM = "SECONDARY_FUEL_TRIM"  # wiki: vinlab/docs/VIN_VOCABULARY.md §DownstreamTrimRole — downstream drives secondary fuel-trim loop
 
 
 class EngineStateBucket(StrEnum):
@@ -237,6 +237,10 @@ class FaultFamily(StrEnum):
     CAM_TIMING = "cam_timing"  # lld: §3.1 — chain/belt stretch, phaser failure, CKP/CMP misalignment; T-P6-2c KG family
     NON_STARTER = "non_starter"  # lld: §3.1 — won't start, no exhaust gas; T-P6-2d KG family
     NO_FAULT = "no_fault"  # all diagnostics pass; no anomaly detected
+    INVALID_INPUT = "invalid_input"  # lld: §3.3 — session abort / invalid input; consumer: comlab/core/lab_pipeline_aggregator.py:295, registry/rules/invalid_input.json
+    VACUUM_LEAK = "vacuum_leak"  # lld: §3.3 — v2 registry family; consumer: registry/rules/vacuum_leak.json, comlab/analytics/delta_engine.py:543
+    OVERHEATING = "overheating"  # lld: §3.3 — v2 registry family; consumer: registry/rules/overheating.json, comlab/core/fault_atlas_router.py:324
+    CHARGING_SYSTEM = "charging_system"  # lld: §3.3 — v2 registry family; consumer: registry/rules/charging_system.json, comlab/core/fault_atlas_router.py:324
 
 
 class ChemicalSignature(StrEnum):
@@ -252,8 +256,8 @@ class ChemicalSignature(StrEnum):
     """
 
     NORMAL_OPERATION = "NORMAL_OPERATION"  # all gases within healthy stoichiometric window
-    RICH_MIXTURE = "RICH_MIXTURE"  # lambda < 0.98 — excess fuel
-    LEAN_MIXTURE = "LEAN_MIXTURE"  # lambda > 1.02 — excess air
+    RICH_MIXTURE = "RICH_MIXTURE"  # excess fuel; OBD triage rich branch lambda < 0.98 (gaslab state band < 0.97, T-AUD-660)
+    LEAN_MIXTURE = "LEAN_MIXTURE"  # excess air; OBD triage lean branch lambda > 1.02 (gaslab state band > 1.05, T-AUD-660)
     IGNITION_MISFIRE = "IGNITION_MISFIRE"  # unburned fuel + O2 spike — spark/coil failure
     LEAN_MISFIRE = "LEAN_MISFIRE"  # misfire with lean chemistry signature
     RICH_MISFIRE = "RICH_MISFIRE"  # misfire with rich chemistry signature
@@ -264,7 +268,7 @@ class ChemicalSignature(StrEnum):
     SAMPLE_INVALID = "SAMPLE_INVALID"  # CO+CO2+O2 not in [14,18]% — probe leak or analyzer fault
     TIMING_OVER_ADVANCED = "TIMING_OVER_ADVANCED"  # excessive spark advance — high NOx, knock risk
     TIMING_RETARDED = "TIMING_RETARDED"  # insufficient spark advance — high HC, low power
-    O2_SENSOR_BIASED_LOW = "O2_SENSOR_BIASED_LOW"  # sensor reads artificially lean — silicone poisoning
+    O2_SENSOR_BIASED_LOW = "O2_SENSOR_BIASED_LOW"  # sensor reads artificially lean — e.g. air-reference-side silicone poisoning
     O2_SENSOR_BIASED_HIGH = "O2_SENSOR_BIASED_HIGH"  # sensor reads artificially rich
     WORN_ENGINE = "WORN_ENGINE"  # rings/bore/valve guide wear — POA + low compression
     FLAT_CAMSHAFT = "FLAT_CAMSHAFT"  # worn cam lobe — reduced valve lift, misfire under load
@@ -282,7 +286,7 @@ class ChemicalSignature(StrEnum):
     VVT_FAILURE = "VVT_FAILURE"  # variable valve timing phaser stuck — P0010-P0016
     EVAP_CANISTER_SATURATED = "EVAP_CANISTER_SATURATED"  # charcoal canister saturated — fuel vapor at idle
     EGR_DILUTION_MISFIRE = "EGR_DILUTION_MISFIRE"  # vocab: GAS_VOCABULARY §3 — EGR dilution causing misfire; consumer: fault_atlas_router EGR_HISTORY tag injection
-    INCOMPLETE_OXIDATION = "INCOMPLETE_OXIDATION"  # vocab: GAS_VOCABULARY §3 — incomplete combustion; consumer: fault_atlas_router confidence capping → multi-candidate branch
+    INCOMPLETE_OXIDATION = "INCOMPLETE_OXIDATION"  # vocab: GAS_VOCABULARY §3 — incomplete combustion; consumer: none; no REG-V2 rule routes it (T-COMA-27 ruling R3, F-C1-2)
     INCOMPLETE_COMBUSTION = "INCOMPLETE_COMBUSTION"  # vocab: GAS_VOCABULARY §3 — compression-loss partial combustion; consumer: mechanical_wear + non_starter families
     COOLANT_LEAK_INTERNAL = "COOLANT_LEAK_INTERNAL"  # vocab: GAS_VOCABULARY §3 — coolant-in-combustion-chamber; consumer: ERR-MW-002
     UNCLASSIFIED = "UNCLASSIFIED"  # vocab: GAS_VOCABULARY §3 — valid gas that no fault box decides (T-AUD-370); consumer: registry integration_shim no chemistry evidence
@@ -314,9 +318,9 @@ class O2FailureMode(StrEnum):
     Source: OBD_VOCABULARY.md §12.4.
     """
 
-    NO_FAULT            = "NO_FAULT"            # wiki: §6.7 — healthy baseline, no fault detected
-    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.2 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.85 V (narrowband)
+    NO_FAULT            = "NO_FAULT"            # wiki: OBDLab_KG_Wiki.md §6.7 — healthy baseline, no fault detected
+    STUCK_LEAN          = "STUCK_LEAN"          # wiki: OBDLab_KG_Wiki.md §6.7 — pinned < 0.10 V (narrowband)
+    STUCK_RICH          = "STUCK_RICH"          # wiki: OBDLab_KG_Wiki.md §6.7 — pinned > 0.90 V (narrowband)
     WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
 
 
@@ -364,7 +368,7 @@ class TrimAnalyticsGate(StrEnum):
     """
 
     VALID = "VALID"  # all preconditions satisfied — trim analytics proceed
-    ENGINE_COLD = "ENGINE_COLD"  # coolant_temp_c < 70 — engine not at operating temp
+    ENGINE_COLD = "ENGINE_COLD"  # coolant_temp_c < 75 — engine not at operating temp (OBDLab §4.1, T-AUD-770)
     OPEN_LOOP = "OPEN_LOOP"  # fuel_sys_status != Closed_Loop — no trim feedback
     O2_FAULT_ACTIVE = "O2_FAULT_ACTIVE"  # active P0130–P0161 — O2 sensor fault
     CKP_CMP_FAULT_ACTIVE = "CKP_CMP_FAULT_ACTIVE"  # active P0335 / P0340 — crank/cam sensor
@@ -587,6 +591,7 @@ class SeverityLevel(StrEnum):
     CRITICAL_IMMEDIATE_STOP = "CRITICAL_IMMEDIATE_STOP"  # red — catalyst damage or imminently unsafe
     WARNING_DEGRADED_PERFORMANCE = "WARNING_DEGRADED_PERFORMANCE"  # amber — fault present, driveable
     OPTIMAL_HEALTH = "OPTIMAL_HEALTH"  # green — no fault detected, all systems nominal
+    NOT_ASSESSED = "NOT_ASSESSED"  # grey — session aborted, no verdict (T-AUD-819)
 
 
 @dataclass(frozen=True)
@@ -653,6 +658,7 @@ class LabRoutingDirectiveReason(StrEnum):
     COLD_START_HYPOTHESIS = "COLD_START_HYPOTHESIS"                  # lld: §3.1 — occurs_during == cold_only
     GAS_SAMPLE_INVALID = "GAS_SAMPLE_INVALID"                        # T-COMA-17 — sample_validity == INVALID; scored at LOW_CERTAINTY
     GAS_SAMPLE_O2_SUSPECT = "GAS_SAMPLE_O2_SUSPECT"                  # T-COMA-17 — sample_validity == EXTERNAL_O2_SUSPECT; warn but continue
+    UNKNOWN_ENGINE_STATE = "UNKNOWN_ENGINE_STATE"                    # lld: §6.2 — consumer: symptom_router.route_symptom (T-AUD-716)
 
 
 class PrimaryLoadCalculation(StrEnum):

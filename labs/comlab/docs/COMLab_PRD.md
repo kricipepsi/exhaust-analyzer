@@ -61,7 +61,7 @@ Parts of this document predate the shipped package. Where the text and this tabl
 | PRD says | Shipped code |
 |---|---|
 | §4.2 the COMLab gates run in Stage A on the assembled payload | they run only when `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False`, so the public app raises no `ERR-ABORT-00x` (F-C1-13; any change is T-AUD-3) |
-| §4.2 `ERR-ABORT-001` fires on `sample_validity != "VALID"` | `validity not in ("VALID", "BORDERLINE")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states; any change is T-AUD-3) |
+| §4.2 `ERR-ABORT-001` fires on `sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` | `validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |
 | §4.2 `ERR-ABORT-004` reads `vehicle_dna.vin_dna.confidence` | `request.metadata.vin_confidence == VinConfidence.NONE` raises `ERR-ABORT-004` |
 | §5 `degradation_mode` is `FULL_FUSION` / `GAS_DOMINANT` | `DegradationLit` has four values; the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |
 | §6 the abort banner shows `error_code` and `ui_remediation_message` | an abort returns a full `OrchestratorFinalUIOutput`: `degradation_mode` `FATAL_INCOMPLETE`, the code in `diagnostic_verdict.fault_code`, `fault_name` `Fatal Abort: <code>`, the message in `display_headline` and `actionable_remediation`; there is no `error` block, no `error_code` and no `ui_remediation_message` field |
@@ -249,7 +249,7 @@ require all four labs' data to evaluate.
 |---|---|---|---|
 | Schema/contract drift | Pydantic ValidationError | `ERR-CONTRACT-001` (regex/range) or `ERR-CONTRACT-002` (cross-field) | "Internal payload mismatch. Please re-submit. If the error persists, your wizard version may need updating." |
 | Schema version mismatch | `vehicle_dna.schema_version` older than `MIN_SUPPORTED_SCHEMA_VERSION` | `ERR-ABORT-005` | "Your client app needs updating to communicate with the diagnostic engine." |
-| Sample validity (final guard) | `gas_lab_output.sample_validity != "VALID"` (and GASLab not suppressed) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |
+| Sample validity (final guard) | `gas_lab_output.sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` (and GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |
 | Engine warmed (final guard) | `obd_live_data.engine_warmed == false` (and OBDLab not suppressed) | `ERR-ABORT-002` | Same wording as the OBDLab inline guard. |
 | VIN unresolvable | `vehicle_dna.vin_dna.confidence == "NONE"` | `ERR-ABORT-004` | "Vehicle could not be identified from the VIN. Diagnosis cannot run without vehicle identification." |
 
@@ -500,9 +500,8 @@ COMLab's design must support an offline mode.)
 
 New KG content / new registry rules ship through the standard PR
 process (per the ruling recorded in `docs/adr/`): any qualified domain expert can open a PR
-against `comlab/config/`, an automated build-validation script
-(`COMLab_DLD.md` §7) lints the schemas and the cross-reference between
-registry and KG, and two reviewers must approve before merge. After
+against `registry/rules/` (the REG-V2 rule files; the v1 `comlab/config/` registry and the KG are deleted, ADR-0012),
+the registry tests check the rule schemas, and two reviewers must approve before merge. After
 merge the change rides the normal release train; no hot-patching of
 production COMLab.
 

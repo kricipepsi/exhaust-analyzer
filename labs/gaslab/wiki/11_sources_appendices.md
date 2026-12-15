@@ -83,7 +83,7 @@ Per the v2 decision, the new oil-burn field cases (q4) are **mapped onto existin
 
 | Candidate value | Current v2 mapping | Distinct signature that would justify its own value | DNA gate if added |
 |---|---|---|---|
-| `PCV_STUCK_OPEN` | `POA_SIGNATURE` (clogged-PCV sub-mode) | Heavy rich at closed-throttle idle (CO ~1.9 %, λ ~0.925, HC ~610) that clears as manifold vacuum falls at 2500 RPM (CO ~0.45 %, HC ~170). Distinct from generic POA by the strong idle-only rich offset. | none |
+| `PCV_STUCK_OPEN` | `POA_SIGNATURE` (clogged-PCV sub-mode) | Lean at closed-throttle idle: a stuck-open valve admits unmetered air and drives the trims positive (AA1Car); small effect at 2500 RPM as manifold vacuum falls. The earlier heavy-rich idle figures were CONTRADICTED (T-AUD-542). | none |
 | `TURBO_SEAL_OIL_LEAK` | `POA_SIGNATURE` (turbo-seal sub-mode) | Extreme tailpipe HC (~720 ppm) with **perfectly stoichiometric λ (1.000) and near-zero CO** — oil cracks in the hot exhaust, not the cylinder, so combustion is intact. | `induction_type = forced` |
 | `HEAD_GASKET_OIL_BREACH` | `COOLANT_LEAK_INTERNAL` (oil-to-cylinder breach) | False-lean O₂ (> 2 %) with suppressed NOₓ (< 30 ppm) plus elevated CO and HC and a milky oil/coolant emulsion — an oil-passage breach (often alongside coolant). Distinct from pure coolant leak by oil-emulsion evidence. | none |
 
@@ -96,7 +96,7 @@ Per the v2 decision, the new oil-burn field cases (q4) are **mapped onto existin
 - **CE** — Combustion Efficiency; explicit carbon-oxidation ratio `CO₂/(CO₂+CO)`, with low values marking a combustion-quality deficit (→ CONCEPT_COMBUSTION_INTEGRITY).
 - **Collision** — Physically impossible two-high pattern (CO + O₂, or NOₓ + CO) that names a specific failure mode.
 - **Dual-idle test** — Idle vs 2500 RPM 5-gas comparison; separates weak from dead catalyst and routes RPM-differential faults (→ TEST_DUAL_IDLE_CATALYST, → TEST_RPM_SEPARATION_MATRIX).
-- **Exhaust Gas Triangle** — CO + CO₂ + O₂ ≈ 14–16 % in valid samples.
+- **Exhaust Gas Triangle** — CO + CO₂ + O₂ ≈ 14–17.5 % in valid samples.
 - **GasLabDnaView** — Slim DNA projection consumed by GASLab.
 - **Healthy-catalyst masking / "filter of truth"** — A lit, high-OSC catalyst can scrub a rich or HC-heavy feed so the downstream 5-gas sample looks clean; tailpipe gas cannot exonerate the engine alone (→ CONCEPT_HEALTHY_CAT_MASKING).
 - **Light-off** — Catalyst surface reaching self-sustaining reaction temperature: about 250-300 °C (50 % HC conversion); about 400 °C is the optimum operating temperature (T-AUD-137 sources).

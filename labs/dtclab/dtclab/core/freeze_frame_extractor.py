@@ -13,18 +13,18 @@ from dtclab.schemas.vocabulary import FuelSystemStatus
 logger = logging.getLogger(__name__)
 
 _MANDATORY_PIDS: tuple[str, ...] = (
-    "calculated_load_pct",  # wiki: §12.1
-    "engine_rpm",  # wiki: §12.1
-    "coolant_temp_c",  # wiki: §12.1
-    "short_term_ft1",  # wiki: §12.1
-    "long_term_ft1",  # wiki: §12.1
-    "manifold_pressure_kpa",  # wiki: §12.1
-    "vehicle_speed_kmh",  # wiki: §12.1
-    "ignition_advance_deg",  # wiki: §12.1
-    "intake_air_temp_c",  # wiki: §12.1
-    "maf_gps",  # wiki: §12.1
-    "throttle_pos_pct",  # wiki: §12.1
-    "fuel_system_status",  # wiki: §12.1
+    "calculated_load_pct",  # wiki: 02_freeze_frame_validity.md §2.1
+    "engine_rpm",  # wiki: 02_freeze_frame_validity.md §2.1
+    "coolant_temp_c",  # wiki: 02_freeze_frame_validity.md §2.1
+    "short_term_ft1",  # wiki: 02_freeze_frame_validity.md §2.1
+    "long_term_ft1",  # wiki: 02_freeze_frame_validity.md §2.1
+    "manifold_pressure_kpa",  # wiki: 02_freeze_frame_validity.md §2.1
+    "vehicle_speed_kmh",  # wiki: 02_freeze_frame_validity.md §2.1
+    "ignition_advance_deg",  # wiki: 06_ignition_misfire.md §6.2
+    "intake_air_temp_c",  # wiki: 02_freeze_frame_validity.md §2.5
+    "maf_gps",  # wiki: 10_nonstart_diagnostics.md §10.4
+    "throttle_pos_pct",  # wiki: 03_fuel_trim_grammar.md §3.5
+    "fuel_system_status",  # wiki: 02_freeze_frame_validity.md §2.1
 )
 
 
@@ -95,14 +95,14 @@ def extract_freeze_frame(
             "ff_load_high_at_low_rpm": _derive_load_high_low_rpm(
                 record.calculated_load_pct, record.engine_rpm
             ),
-            "ff_ect_warmup": record.coolant_temp_c < 60,  # wiki: DTC_WIKI.md §3
+            "ff_ect_warmup": record.coolant_temp_c < 60,  # wiki: 02_freeze_frame_validity.md §2.3
             "ff_iat_ect_biased": _derive_iat_ect_bias(
                 record.intake_air_temp_c,
                 record.coolant_temp_c,
                 record.engine_rpm,
             ),
             "ff_timing_retard_severe": record.ignition_advance_deg
-            < -10,  # wiki: DTC_WIKI.md §8.2
+            < -10,  # wiki: 06_ignition_misfire.md (ignition_advance_deg table)
             "ff_codes_cleared_invalidated": bool(codes_cleared),
             "ff_fuel_spark_cut_at_crank": _derive_fuel_spark_cut_at_crank(
                 record.fuel_system_status,
@@ -134,9 +134,9 @@ def _derive_open_loop(fuel_status: FuelSystemStatus) -> bool:
 def _derive_load_high_low_rpm(load_pct: float, rpm: int) -> bool:
     """ff_load_high_at_low_rpm: high load at low RPM.
 
-    wiki: DTC_VOCABULARY.md §12.3; DTC_WIKI.md §2 (70 % CLV threshold)
+    wiki: DTC_VOCABULARY.md §12.3; 02_freeze_frame_validity.md §2.2 (70 % CLV threshold)
     """
-    return load_pct > 70 and rpm < 1500  # wiki: §12.3
+    return load_pct > 70 and rpm < 1500  # wiki: 02_freeze_frame_validity.md §2.2
 
 
 def _derive_iat_ect_bias(
@@ -146,7 +146,7 @@ def _derive_iat_ect_bias(
 
     wiki: DTC_VOCABULARY.md §12.3
     """
-    return (iat_c - ect_c) > 30 and rpm == 0  # wiki: §12.3; TW0135 signed (T-AUD-92)
+    return (iat_c - ect_c) > 30 and rpm == 0  # wiki: 02_freeze_frame_validity.md §2.5; TW0135 signed (T-AUD-92)
 
 
 def _derive_fuel_spark_cut_at_crank(
@@ -157,26 +157,32 @@ def _derive_fuel_spark_cut_at_crank(
     """ff_fuel_spark_cut_at_crank: OL_FAULT in a stationary no-run snapshot.
 
     wiki: 10_nonstart_diagnostics.md §10.3 gives OL_FAULT with cranking
-    RPM 150-180 for immobiliser and RPM 0 for CKP/CMP no-start patterns;
+    RPM 150-300 for immobiliser and RPM 0 for CKP/CMP no-start patterns;
     DTC_VOCABULARY.md §12.1 supplies the computable PID fields.
     """
     return (
         fuel_status == FuelSystemStatus.OL_FAULT
         and speed_kmh == 0
-        and rpm <= 180  # wiki: DTC_VOCABULARY.md §12.3
+        and rpm <= 300  # wiki: DTC_VOCABULARY.md §12.3; Denso normal cranking 200-250 rpm, manuals 200-300 (T-AUD-601)
     )
 
 
 def evaluate_coolant_dtc_context(
     dtc_code: str,
     fuel_status: FuelSystemStatus,
+    coolant_evidence: bool = False,
 ) -> str | None:
     """Evaluate cross-field DTC + fuel status for fluid intrusion signatures.
 
     Returns a DTCRoutingTag value string if a coolant/fluid signature is
     detected, or None otherwise.
 
-    Source: CoolantLeakSig.md §4 (TS51_DTC, TS52_DTC).
+    ``CYLINDER_FLUID_MISFIRE`` requires explicit ``coolant_evidence=True``
+    in addition to a closed-loop ``P030x`` misfire; without coolant evidence
+    the function abstains (returns ``None``) so callers emit
+    ``MISFIRE_HISTORY`` only (F-C3-13 / T-AUD-694).
+
+    Source: DTC_VOCABULARY.md §4.
     """
     if dtc_code in ("P0128", "P0117") and fuel_status == FuelSystemStatus.OL_FAULT:
         logger.warning(
@@ -185,7 +191,11 @@ def evaluate_coolant_dtc_context(
         )
         return "COOLANT_SYSTEM_MALFUNCTION"
 
-    if dtc_code.startswith("P030") and fuel_status == FuelSystemStatus.CL:
+    if (
+        dtc_code.startswith("P030")
+        and fuel_status == FuelSystemStatus.CL
+        and coolant_evidence
+    ):
         logger.info(
             f"DTCLab: Cylinder fluid misfire on {dtc_code} in closed loop. "
             "Liquid quenching spark plug."

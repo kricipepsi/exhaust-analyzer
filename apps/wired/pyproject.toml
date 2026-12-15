@@ -49,7 +49,7 @@ include = ["wired", "tests"]
 exclude = ["_jaeger", "harness"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "v7/tests"]
 pythonpath = [
     ".",
     "../../labs/comlab",

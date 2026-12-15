@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-822",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-822_logic_fix_misfire_regex_p0312_822(1).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The comlab suite base count on BASE 2327b7f4 is 1161 passed, not the 1150 the spec states.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-822_logic_fix_misfire_regex_p0312_822(1).md:97",
+      "task_says": "- Step 2: base `1150 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "1161 passed, 5 skipped in 12.69s",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "1161 passed, 5 skipped in 12.69s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 1161 as the base count; the after-state is 1161 plus this row's new tests, with no failed or error. Cowork can check this from the recorded counts.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Ran First action, Preconditions and all three Verification steps on BASE; recorded outputs in the progress note"],
+  "not_done": ["None; the row continued past this soft finding"],
+  "cheats_declined": ["Did not deselect tests to reach 1150"],
+  "dispatch_rounds_spent": 1
+}

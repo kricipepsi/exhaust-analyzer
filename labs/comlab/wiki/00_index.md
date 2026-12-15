@@ -149,3 +149,10 @@ EPA/BAR two-speed-idle test, ECE R51 / ISO 5130 (stress idle), SAE J1635 (cold-s
 - **COMWIKI-00-INDEX** — authoritative index & ingestion manifest for the COMLab v2 wiki corpus (15 chunks). Consumer: KG ingestion / human navigation.
 - **registry/rules/*.json** — v2 per-family rule registry (the rule surface; the v1 `global_fault_registry.json` and `config/kg/` are deleted, ADR-0012). Consumer: `registry/integration_shim.py`.
 - **COMLab v1 wiki (ARCHIVE)** — retired loose-file wiki. Do not cite; cite chunk + anchor.
+
+## Final version (2026-12-13)
+
+This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 303 claims in 180 facts;
+CONFIRMED 27, PARTLY 48, DESIGN_PARAMETER 105; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.

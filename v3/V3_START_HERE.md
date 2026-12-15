@@ -42,7 +42,7 @@ known problem, new signals are in scope for the cases a single idle snapshot can
   tolerance-wide, `synthetic=true`-flagged, calibrated on real data (`4DLab_CLAUDE.md` §Provisional
   synthetic signals). Cases the research cannot ground stay abstained.
 - **No `Vault/` edits, no `graphify` / frozen-graph rebuild, no secrets.** Edit live
-  `labs/<lab>/`. (Workspace canon — `/agent_workspace/4DLab_CLAUDE.md`.)
+  `labs/<lab>/`. (Workspace canon — `4DLab_CLAUDE.md`.)
 - Run/trace JSON stays untracked (git-excluded), like the v7/FL runs.
 - **Disclosure-first pack (progressive disclosure).** Tasks are ordered so each
   *reveals* what the next decision needs before any task *commits* to it; a task
@@ -65,7 +65,7 @@ known problem, new signals are in scope for the cases a single idle snapshot can
 
 ## Definition of done (pack)
 The acceptance command
-`/agent_workspace/.venv-wired/bin/python apps/wired/fl_tasks/score_v3_yardstick.py score`
+`python apps/wired/fl_tasks/score_v3_yardstick.py score` (from the project venv (see CLAUDE.md))
 reports, against the v3 yardstick: `top3_on_covered >= 95%` at the coverage floor T-V3-0
 sets, **no family regressed** on the single-verdict number vs the frozen 45.24%, and the
 residual misses are only PRODUCER_GAP/DATA_GAP — **abstained, not mis-answered**.

@@ -134,7 +134,7 @@ mirrors. Confirm each by grep before framing a note on it:
 
 ## 6. Follow-ups for the owner (not authored as pack tasks)
 
-- A VINLab-vault-pack row should be added to the bootstrap table in `4DLab/CLAUDE.md` pointing here.
+- A VINLab-vault-pack row should be added to the bootstrap table in `4DLab_CLAUDE.md` pointing here.
 - If the owner later lifts "skip graph testing" for VINLab (as was done for SymptomLab), the prose Pass-3
   graphs (`v2_wiki`/`v2_docs`) + cross-check tier would be authored then — out of scope now.
 - **Out-of-package `pyright` failures (surfaced by the T-VIN-CODEPREP run, 2026-06-12).** The top-level

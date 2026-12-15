@@ -33,7 +33,7 @@ def test_vin_dna_instantiates_with_defaults():
     assert dna.number_of_banks == 1
     assert dna.induction_type == "NATURALLY_ASPIRATED"
     assert dna.fuel_delivery_type == "PORT_INJECTION"
-    assert dna.euro_emission_category == "EURO_1"
+    assert dna.euro_emission_category is None
     assert dna.resolved_horizon == "HORIZON_MODERN"
     assert dna.stress_idle_rpm_target == 3750
     assert dna.confidence == "NONE"
@@ -192,7 +192,7 @@ def test_enum_fields_are_str_enum_instances_with_defaults():
 
     assert isinstance(dna.induction_type, InductionType)
     assert isinstance(dna.fuel_delivery_type, FuelDeliveryType)
-    assert isinstance(dna.euro_emission_category, EuroEmissionCategory)
+    assert dna.euro_emission_category is None
     assert isinstance(dna.confidence, VinConfidence)
     assert isinstance(dna.air_metering_strategy, AirMeteringStrategy)
 

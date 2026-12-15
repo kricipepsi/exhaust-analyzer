@@ -14,15 +14,16 @@ from obdlab.schemas.vocabulary import FuelSystemStatus, TrimAnalyticsGate
 
 logger = logging.getLogger(__name__)
 
-# wiki: §9 — DTC ranges for O2 sensor faults (P0130–P0161)
+# SAE J2012 O2 sensor codes; same set as DTCLab routing_tag_map O2_HISTORY (T-AUD-689)
 O2_FAULT_DTCS: frozenset[str] = frozenset([
     "P0130", "P0131", "P0132", "P0133", "P0134",
     "P0135", "P0136", "P0137", "P0138", "P0139",
     "P0140", "P0141", "P0142", "P0143", "P0144",
-    "P0145", "P0146", "P0147", "P0148", "P0149",
+    "P0145", "P0146", "P0147",
     "P0150", "P0151", "P0152", "P0153", "P0154",
     "P0155", "P0156", "P0157", "P0158", "P0159",
-    "P0160", "P0161",
+    "P0160", "P0161", "P0162", "P0163", "P0164",
+    "P0165", "P0166", "P0167",
 ])
 
 # wiki: §9 — DTC ranges for CKP/CMP sensor faults
@@ -31,11 +32,11 @@ CKP_CMP_FAULT_DTCS: frozenset[str] = frozenset([
     "P0340",  # wiki: §9 — Camshaft Position Sensor circuit
 ])
 
-# wiki: §9 — coolant temp threshold for engine-warm gate (°C)
-ECT_WARM_THRESHOLD = 70  # wiki: §9
+# wiki: OBDLab_KG_Wiki.md §4.1 — coolant temp threshold for engine-warm gate (°C)
+ECT_WARM_THRESHOLD = 75  # wiki: OBDLab_KG_Wiki.md §4.1
 
-# wiki: §9 — throttle position threshold for WOT gate (%)
-WOT_THROTTLE_THRESHOLD = 90  # wiki: §9
+# design parameter, no wiki source (T-AUD-706) — throttle position threshold for WOT gate (%)
+WOT_THROTTLE_THRESHOLD = 90  # design parameter, no wiki source (T-AUD-706)
 
 
 class AnalyticsPreconditions:
@@ -55,14 +56,14 @@ class AnalyticsPreconditions:
         Args:
             sanitized_pids: PID dict with coolant_temp_c, fuel_sys_status,
                 active_dtcs (list[str] or None), drive_cycles_since_clear,
-                throttle_pos, dfco_active.
+                throttle_pos_pct, dfco_active.
             semantic_gates_passed: True if Physics Gates 1–4 all pass (§4).
 
         Returns:
             TrimAnalyticsGate.VALID if all preconditions pass, otherwise
             the first failing gate in priority order.
         """
-        # Gate 1 — wiki: §9 — Engine warm (coolant_temp_c >= 70)
+        # Gate 1 — wiki: OBDLab_KG_Wiki.md §4.1 — Engine warm (coolant_temp_c >= 75)
         ect = sanitized_pids.get("coolant_temp_c")
         if ect is None or ect < ECT_WARM_THRESHOLD:
             return TrimAnalyticsGate.ENGINE_COLD
@@ -91,7 +92,7 @@ class AnalyticsPreconditions:
             return TrimAnalyticsGate.CODES_RECENTLY_CLEARED
 
         # Gate 6 — wiki: §9 — Not WOT
-        throttle = sanitized_pids.get("throttle_pos")
+        throttle = sanitized_pids.get("throttle_pos_pct")
         if throttle is not None and throttle >= WOT_THROTTLE_THRESHOLD:
             return TrimAnalyticsGate.WOT_ACTIVE
 

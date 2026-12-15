@@ -87,7 +87,7 @@ Source: `OBDLab_KG_Wiki.md §3.2`. `{alternate_suffix: (canonical_suffix, fn)}`.
 "_f"     → "_c":   (v - 32.0) * 5.0 / 9.0   # °F → °C
 "_psi"   → "_kpa": v * 6.895                # psi → kPa
 "_inhg"  → "_kpa": v * 3.386                # inHg → kPa
-"_lbmin" → "_gps": v * 7.559                # lb/min → g/s
+"_lbmin" → "_gps": v * 453.59237 / 60.0     # lb/min → g/s (7.5599)
 ```
 
 Canonical key wins: if both `coolant_temp_c` and `coolant_temp_f` are present,

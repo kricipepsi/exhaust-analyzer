@@ -24,10 +24,10 @@ C0022,docs/PRD_GASLab.md,76,c90c344b59,,"- **Competitive advantage:** 34-fault o
 C0023,docs/PRD_GASLab.md,80,864fc86cf7,,## Section 7 — Solution
 C0024,docs/PRD_GASLab.md,82,3b52acbe8e,,### Key Features (all P0 unless noted)
 C0025,docs/PRD_GASLab.md,84,0d123e0b7a,,- P0: Brettschneider 5-gas lambda computation with NOx correction.
-C0026,docs/PRD_GASLab.md,85,d9f2d95ffa,,- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 16 → VALID).
+C0026,docs/PRD_GASLab.md,85,931ea95e9c,,"- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 17.5 → VALID; (17.5, 18] → EXTERNAL_O2_SUSPECT)."
 C0027,docs/PRD_GASLab.md,86,8a1e4156c7,,- P0: Dilution screen (CO+CO₂ > 6.0 vol% → sample not diluted).
 C0028,docs/PRD_GASLab.md,87,0bb8b05db9,,- P0: 34-fault ontology loaded from `gas_lab_ontology.yaml` with version control.
-C0029,docs/PRD_GASLab.md,88,560cd9c066,,"- P0: Priority-override rules (coolant 87, masking 85, cam-timing 82, collision 80, rich-timing 40)."
+C0029,docs/PRD_GASLab.md,88,33565691ab,,"- P0: Sequential definitive-override rules in `rule_engine._definitive_match` (low-triangle air-ingress fast path, `EXTERNAL_O2_SUSPECT` + `fuel_trim` disambiguation, `sample_validity` `INVALID` gate, coolant-intrusion [priority 87], masking [85], cam-timing [82], RPM-differential routes, collision [80], rich cam-timing fallback [40])."
 C0030,docs/PRD_GASLab.md,89,88090a380e,,"- P0: DNA-gated fault suppression (6 gates: `has_catalyst` × 2, `fuel_delivery_type` × 2, `egr_equipped` × 2)."
 C0031,docs/PRD_GASLab.md,90,729cb8d451,,"- P0: Dual-RPM input (`reading_high`) with RPM-differential family separation (cam timing, lean-vs-cam, catalyst weak-vs-dead, mechanical-wear leaves)."
 C0032,docs/PRD_GASLab.md,91,5591a9a66f,,"- P0: Per-vehicle CoC overrides — `target_lambda_v112` λ window, Euro-scaled CO/HC ceilings, wideband O₂-bias calibration."
@@ -45,7 +45,7 @@ C0043,docs/PRD_GASLab.md,121,7ee0f0e2f6,,- Timing taxonomy 32 → 34 (`WRONG_VAL
 C0044,docs/PRD_GASLab.md,123,e6ffbe1ef8,,"- Per-vehicle CoC `target_lambda_v112` window, Euro-class CO/HC scaling, wideband O₂-bias calibration."
 C0045,docs/PRD_GASLab.md,124,1fa5490de7,NON_DOMAIN,- `lambda_measured` payload field (T-FX-7 no-OBD fallback).
 C0046,docs/PRD_GASLab.md,126,3da115b399,NON_DOMAIN,### Explicitly Deferred (v2+)
-C0047,docs/PRD_GASLab.md,128,f42a79b6b2,,- Cross-lab enum mirror: `OBD_VOCABULARY.md §17` / COMLab schema still at 32 — the breaking change is intentionally divergent until coordinated.
+C0047,docs/PRD_GASLab.md,128,f24bb51e15,,- Cross-lab enum mirror: synced — both `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` declare all 35 values (34 fault signatures + `UNCLASSIFIED`).
 C0048,docs/PRD_GASLab.md,129,45a042ea97,,- Full `differentiator_edges` resolution of the near-identical triplet at single-point idle (`FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS`).
 C0049,docs/PRD_GASLab.md,134,6d706c8db6,,1. KR1–KR4 all pass in CI.
 C0050,docs/PRD_GASLab.md,135,dad4e2cafc,,2. `test_ontology.py` confirms 34 faults and the 6 DNA-gated entries; the YAML also declares 1 `requires_dtc` key (read by no code) and 4 catch-alls (T-AUD-16).
@@ -72,8 +72,8 @@ C0070,docs/HLD_GASLab.md,68,902af27b2a,,│  • 34 fault entries with 6-gas sig
 C0071,docs/HLD_GASLab.md,69,73b7b25f2b,,"│  • 6 DNA-gated entries (+ 1 requires_dtc key, read by no code)"
 C0072,docs/HLD_GASLab.md,70,eb8e01549f,,"│  • 4 catch-all entries (VVT_FAILURE, EVAP_CANISTER_SATURATED, POA_SIGNATURE,"
 C0073,docs/HLD_GASLab.md,74,a68c5d057d,,[2]  Validity gates (validity_gates.py)
-C0074,docs/HLD_GASLab.md,75,d204245199,,"│  triangle_gate:  CO + CO₂ + O₂ in [14, 16] → VALID"
-C0075,docs/HLD_GASLab.md,76,f0d22b0176,,"│                  (16, 18]               → EXTERNAL_O2_SUSPECT"
+C0074,docs/HLD_GASLab.md,75,e58b2daa96,,"│  triangle_gate:  CO + CO₂ + O₂ in [14, 17.5] → VALID"
+C0075,docs/HLD_GASLab.md,76,35f717c46e,,"│                  (17.5, 18]                  → EXTERNAL_O2_SUSPECT"
 C0076,docs/HLD_GASLab.md,77,6247c870d8,,│                  < 14 or > 18           → INVALID
 C0077,docs/HLD_GASLab.md,78,9fd62945f8,,│  dilution_gate:  CO + CO₂ > 6.0         → not diluted
 C0078,docs/HLD_GASLab.md,81,c13ecad015,,[3]  Definitive overrides (rule_engine._definitive_match) — first to fire wins
@@ -118,11 +118,11 @@ C0116,docs/HLD_GASLab.md,203,196137d118,,| Boundary coverage | ≥ 95% of the sy
 C0117,docs/HLD_GASLab.md,204,16def71bc0,,| Import isolation | 0 cross-lab Python imports |
 C0118,docs/HLD_GASLab.md,205,47745ce2b9,,| Schema drift | 0 enum drift between ontology and `GAS_VOCABULARY.md` |
 C0119,docs/HLD_GASLab.md,206,48937e6a7d,NON_DOMAIN,"| Determinism | Same inputs → same output always (frozen models; `process()` re-reads `gas_lab_ontology.yaml` on every call, which is file I/O but deterministic while the file is unchanged, T-AUD-16) |"
-C0120,docs/HLD_GASLab.md,210,7b03b03e7c,NON_DOMAIN,## 9. Known Gaps
-C0121,docs/HLD_GASLab.md,214,d3e9b5aaa3,,| Cross-lab enum mirror | `OBD_VOCABULARY.md §17` / COMLab schema still at 32; GASLab side intentionally divergent until the coordinated breaking change lands | Tracked |
-C0122,docs/HLD_GASLab.md,215,4c62a0fa1c,,| T-P5-1b | Near-identical triplet `FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS` — resolved at single-point idle only; full differentiator edges still v2 | Partially addressed via RPM-differential |
-C0123,docs/HLD_GASLab.md,216,8a69088fdc,,"| Ontology header | `gas_lab_ontology.yaml` header comment still reads ""32 fault entries / version 1.0"" while it carries 34 — code-side cleanup, not a doc concern | Tracked (coder) |"
-C0124,docs/HLD_GASLab.md,217,3b9cf466fc,NON_DOMAIN,"| `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` scope | Ontology `operating_state` still `STABILIZED_IDLE` for all faults; high-idle enters via `reading_high` discriminators, not as a separate operating state | v2 |"
+C0120,docs/HLD_GASLab.md,213,7b03b03e7c,NON_DOMAIN,## 9. Known Gaps
+C0121,docs/HLD_GASLab.md,217,39db920b62,,| Cross-lab enum mirror | `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` are in sync at 35 values (34 fault signatures + `UNCLASSIFIED`) | Closed |
+C0122,docs/HLD_GASLab.md,218,4c62a0fa1c,,| T-P5-1b | Near-identical triplet `FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS` — resolved at single-point idle only; full differentiator edges still v2 | Partially addressed via RPM-differential |
+C0123,docs/HLD_GASLab.md,219,8a69088fdc,,"| Ontology header | `gas_lab_ontology.yaml` header comment still reads ""32 fault entries / version 1.0"" while it carries 34 — code-side cleanup, not a doc concern | Tracked (coder) |"
+C0124,docs/HLD_GASLab.md,220,3b9cf466fc,NON_DOMAIN,"| `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` scope | Ontology `operating_state` still `STABILIZED_IDLE` for all faults; high-idle enters via `reading_high` discriminators, not as a separate operating state | v2 |"
 C0125,docs/LLD_GASLab.md,43,62db6cf64a,NON_DOMAIN,**PRD Baseline:** PRD_GASLab v2.1
 C0126,docs/LLD_GASLab.md,44,3c9092d7bb,NON_DOMAIN,**HLD / DLD Reference:** HLD_GASLab v2.1 / DLD_GASLab v2.1
 C0127,docs/LLD_GASLab.md,45,89ed16507c,,**Version:** 2.1
@@ -130,129 +130,129 @@ C0128,docs/LLD_GASLab.md,46,44f993fb07,NON_DOMAIN,**Date:** 2026-06-10
 C0129,docs/LLD_GASLab.md,47,a208bde622,,"**Change note:** Refreshed to the live engine — cam-timing rule (renamed from the retired WVT rule) and its high-idle confirmation vectors, `fuel_trim` leak routing, Euro-class CO/HC scaling, wideband O₂-bias calibration, and the single-value `target_lambda_v112` CoC window. 2026-11-13 (T-GASA-9, F-C2-12): the masking cylinder-count gate (`inferred_cyl >= 1`) was removed; GASWIKI-04 §4.8 states none."
 C0130,docs/LLD_GASLab.md,49,0bd6c79173,NON_DOMAIN,"Convention: numeric literals in `gaslab/` carry a `# wiki:` or `# vocab:` comment citing `GAS_WIKI` / `GAS_VOCABULARY`, often once per condition block rather than on each literal (the rich-timing branch in `rule_engine.py` cites its block on the line above it, T-AUD-16). The literals below are transcribed from source."
 C0131,docs/LLD_GASLab.md,53,e623dabae3,NON_DOMAIN,## 1. Physical Constants
-C0132,docs/LLD_GASLab.md,57,d668624fbf,,"Hcv: float        = 1.85    # vocab: GAS_VOCABULARY §6 — H:C atomic ratio, pump petrol"
-C0133,docs/LLD_GASLab.md,58,7e748d5032,,AFR_STOICH: float = 14.71   # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR
-C0134,docs/LLD_GASLab.md,59,0cd9f274c1,,HC_FACTOR: float  = 0.0025  # vocab: GAS_VOCABULARY §6 — ppm HC → effective vol% in carbon balance
-C0135,docs/LLD_GASLab.md,66,1928eb98ac,NON_DOMAIN,## 2. Brettschneider Lambda — Exact Implementation
-C0136,docs/LLD_GASLab.md,70,9e8c41a2da,NON_DOMAIN,hc_equiv   = reading.hc * HC_FACTOR            # vocab: GAS_VOCABULARY §6
-C0137,docs/LLD_GASLab.md,71,abe880dbaf,,carbon_sum = reading.co2 + reading.co + hc_equiv
-C0138,docs/LLD_GASLab.md,72,aa34823629,,if carbon_sum == 0:
-C0139,docs/LLD_GASLab.md,73,7b2526a38b,,return 1.0                                 # safe sentinel; classify() flags SAMPLE_INVALID
-C0140,docs/LLD_GASLab.md,74,d1f98cbd19,,lambda_4gas = (reading.co2 + reading.co / 2.0 + reading.o2) / carbon_sum
-C0141,docs/LLD_GASLab.md,76,a1dda59ba8,,volumetric_sum = reading.co + reading.co2 + reading.o2
-C0142,docs/LLD_GASLab.md,77,5e706c5e2f,,if volumetric_sum > 0:
-C0143,docs/LLD_GASLab.md,78,4915d4e771,,vol_frac       = volumetric_sum / 100.0
-C0144,docs/LLD_GASLab.md,79,471688f611,,nox_correction = (reading.nox / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
-C0145,docs/LLD_GASLab.md,81,c6ababb137,,nox_correction = 0.0
-C0146,docs/LLD_GASLab.md,82,675163ab4f,,return lambda_4gas + nox_correction
-C0147,docs/LLD_GASLab.md,86,63b9e34b14,,- `carbon_sum == 0`: returns `1.0` safe sentinel. `process()` calls `classify()` first; `classify()` runs the dilution gate (`CO + CO₂ > 6.0`) itself and flags `SAMPLE_INVALID`; `lambda_chem()` runs after it (T-AUD-16).
-C0148,docs/LLD_GASLab.md,87,9008522cac,,- `volumetric_sum == 0`: NOx correction is skipped (no divide-by-zero); 4-gas lambda returned.
-C0149,docs/LLD_GASLab.md,88,4d4694a926,,- `nox == 0`: correction term evaluates to 0; 4-gas lambda returned.
-C0150,docs/LLD_GASLab.md,89,0a400fa14b,,"- The carbon-balance denominator weights HC by `HC_FACTOR` to preserve **misfire-immunity** (`GAS_WIKI §4.3`): raw fuel + raw air from a dead cylinder stay stoichiometric, so λ ≈ 1.000 even with high HC and high O₂."
-C0151,docs/LLD_GASLab.md,93,ae6f40c2e9,NON_DOMAIN,## 3. Exhaust Gas Triangle — Exact Boundary Values
-C0152,docs/LLD_GASLab.md,96,c1d78834fa,NON_DOMAIN,# validity_gates.py — wiki: GAS_WIKI §6.1
-C0153,docs/LLD_GASLab.md,97,8aab592416,,volumetric_sum = co + co2 + o2
-C0154,docs/LLD_GASLab.md,98,1fd0d79b5a,,volumetric_sum < 14.0   → INVALID
-C0155,docs/LLD_GASLab.md,99,be3e6ea799,,volumetric_sum > 18.0   → INVALID
-C0156,docs/LLD_GASLab.md,100,cd589c4f5f,,"volumetric_sum > 16.0   → EXTERNAL_O2_SUSPECT   # (16, 18]"
-C0157,docs/LLD_GASLab.md,101,cc3785b499,,"otherwise               → VALID                 # [14, 16]"
-C0158,docs/LLD_GASLab.md,103,d641d652e1,NON_DOMAIN,# dilution_gate — wiki: GAS_WIKI §6.2
-C0159,docs/LLD_GASLab.md,104,218036f5c4,,co + co2 > 6.0          → True (not diluted)
-C0160,docs/LLD_GASLab.md,111,0a768bd69a,,| `s < 14.0` | INVALID |
-C0161,docs/LLD_GASLab.md,112,ae8f723080,,| `s == 14.0` | VALID (inclusive lower bound) |
-C0162,docs/LLD_GASLab.md,113,8b3f80bf1e,,| `s == 16.0` | VALID (inclusive upper bound) |
-C0163,docs/LLD_GASLab.md,114,ab2b48d9e1,,| `s == 16.0001` | EXTERNAL_O2_SUSPECT |
-C0164,docs/LLD_GASLab.md,115,75dc8d33a7,,| `s == 18.0` | EXTERNAL_O2_SUSPECT (inclusive upper of suspect range) |
-C0165,docs/LLD_GASLab.md,116,4c29cbe9e3,,| `s == 18.0001` | INVALID |
-C0166,docs/LLD_GASLab.md,117,0f202c36e6,,| `s > 18.0` | INVALID |
-C0167,docs/LLD_GASLab.md,119,dd8e9febac,NON_DOMAIN,"`sample_validity` runs the triangle gate first; if it is INVALID it returns immediately, otherwise a failed dilution gate downgrades the verdict to INVALID. `SampleValidity.BORDERLINE` exists in the enum but is collapsed to VALID by the triangle gate in v1."
-C0168,docs/LLD_GASLab.md,123,d195ce55f0,NON_DOMAIN,"## 4. Definitive-Override Thresholds (`_definitive_match`, in firing order)"
-C0169,docs/LLD_GASLab.md,125,6efa5cb29c,,"Most thresholds come from `gas_lab_ontology.yaml §reasoning_grammar`. The exceptions are cited literals in `rule_engine.py`: the `fuel_trim > 8.0` limit, the cam-timing 2500 RPM vector and the rich-timing band (T-AUD-16). For the ontology thresholds, the wiki drift guard enforces they match `GAS_VOCABULARY.md` at every CI run. Evaluation is **strictly sequential** — the first rule to return wins."
-C0170,docs/LLD_GASLab.md,128,21a27ce388,NON_DOMAIN,# 4.0 Low-triangle air ingress (fast path) — wiki: GAS_WIKI §7.7
-C0171,docs/LLD_GASLab.md,129,f1f034c8a9,,#   CO+CO2+O2 < 14 AND HC ≤ leak.max AND leak.co.min ≤ CO ≤ leak.co.max AND O2 > leak.o2.min
-C0172,docs/LLD_GASLab.md,130,e17927d898,,"#   → (EXHAUST_AIR_LEAK, EXTERNAL_O2_SUSPECT)"
-C0173,docs/LLD_GASLab.md,132,ba350d738c,,# 4.1 EXTERNAL_O2_SUSPECT leak + fuel_trim disambiguation (T-GV2-12) — wiki: GAS_WIKI §4.4
-C0174,docs/LLD_GASLab.md,133,2d3b1e90f5,,#   only when fuel_trim is provided AND 16 < CO+CO2+O2 ≤ 18 AND leak chemistry matches:
-C0175,docs/LLD_GASLab.md,134,e63d04b0f1,,"#       fuel_trim > 8.0  → (EXHAUST_AIR_LEAK, EXTERNAL_O2_SUSPECT)   # vocab: §10.8"
-C0176,docs/LLD_GASLab.md,137,be84abb6cc,NON_DOMAIN,"# 4.2 Validity INVALID → (SAMPLE_INVALID, INVALID)"
-C0177,docs/LLD_GASLab.md,139,9a42780a3c,,# 4.3 Coolant intrusion (priority 87) — wiki: GAS_WIKI §8.7
-C0178,docs/LLD_GASLab.md,140,3233fb920c,,COOLANT_CO2_THRESHOLD = 12.0   # vol% — water-vapour dilution floor
-C0179,docs/LLD_GASLab.md,141,c603e18f68,,COOLANT_HC_THRESHOLD  = 300.0  # ppm  — ethylene-glycol HC flash floor
-C0180,docs/LLD_GASLab.md,142,da76050b01,,#   co2 ≤ 12.0 AND hc ≥ 300 AND block_test_passed → COOLANT_LEAK_INTERNAL
-C0181,docs/LLD_GASLab.md,144,baf8a57a80,,# 4.4 Masking rule (priority 85) — wiki: GAS_WIKI §8.4
-C0182,docs/LLD_GASLab.md,145,fc948f40d7,,MASKING_HC_THRESHOLD  = 1000   # ppm
-C0183,docs/LLD_GASLab.md,146,7d3d104db6,,MASKING_O2_THRESHOLD  = 3.0    # vol%
-C0184,docs/LLD_GASLab.md,147,8e7cdc59c5,,MASKING_NOX_THRESHOLD = 50     # ppm
-C0185,docs/LLD_GASLab.md,148,420f2d6606,,#   hc > 1000 AND o2 > 3.0 AND nox < 50 → IGNITION_MISFIRE
-C0186,docs/LLD_GASLab.md,149,265d38b735,NON_DOMAIN,"#   (no cylinder gate: GASWIKI-04 §4.8 states none; the GASWIKI-05 cylinder count is an estimate. T-GASA-9, F-C2-12)"
-C0187,docs/LLD_GASLab.md,151,507823e33b,,# 4.5 Cam-timing rule (priority 82) — wiki: GAS_WIKI §8.6  (was wrong_valve_timing_rule)
-C0188,docs/LLD_GASLab.md,152,d982b5cf04,,CAM_HC_THRESHOLD = 1000  # ppm
-C0189,docs/LLD_GASLab.md,153,8291ee8f75,,CAM_O2_THRESHOLD = 2.0   # vol%
-C0190,docs/LLD_GASLab.md,154,c75b35b512,,#   hc > 1000 AND o2 > 2.0 AND co > 0 →
-C0191,docs/LLD_GASLab.md,155,fb2059ee97,,#     2.0 ≤ o2 ≤ 4.5 AND 1.08 ≤ λ ≤ 1.18 → CAM_TIMING_RETARDED_MAF (lean branch)
-C0192,docs/LLD_GASLab.md,156,35a7c6ebfb,,#     1.2 ≤ o2 ≤ 2.5 AND 1.03 ≤ λ ≤ 1.08 → CAM_TIMING_ADVANCED
-C0193,docs/LLD_GASLab.md,157,4fe7f93907,,"#   When reading_high is present, the idle verdict only fires if the 2500 RPM"
-C0194,docs/LLD_GASLab.md,158,9cf410dbce,NON_DOMAIN,"#   vector also matches (see §6). When absent, the idle verdict fires directly."
-C0195,docs/LLD_GASLab.md,160,f8745eeb09,NON_DOMAIN,# 4.6 RPM-differential routes — wiki: GAS_WIKI §7.23.1  (resolution._append_rpm_routes)
-C0196,docs/LLD_GASLab.md,162,d418025156,,# 4.7 Collision rule (priority 80) — wiki: GAS_WIKI §8.5
-C0197,docs/LLD_GASLab.md,163,f8cc18bf47,,"COLLISION_CO_MAX        = 0.45  # vol% — ""normal_with_cat"" CO ceiling"
-C0198,docs/LLD_GASLab.md,164,3293c39b53,,COLLISION_O2_THRESHOLD  = 2.0   # vol%
-C0199,docs/LLD_GASLab.md,165,0b0e016540,,COLLISION_SUM_THRESHOLD = 16.0  # triangle-sum split
-C0200,docs/LLD_GASLab.md,166,8365565714,,COLLISION_HC_MAX        = 100   # ppm — EXHAUST_AIR_LEAK requires HC Normal
-C0201,docs/LLD_GASLab.md,167,fb70231019,,#   co > 0.45 AND o2 > 2.0 →
-C0202,docs/LLD_GASLab.md,168,5103a3cc18,,#     sum ≤ 16.0          → RICH_MISFIRE
-C0203,docs/LLD_GASLab.md,169,3d05b39e7f,,#     sum > 16.0 AND hc ≤ 100 → EXHAUST_AIR_LEAK
-C0204,docs/LLD_GASLab.md,170,abc2d60098,,#     sum > 16.0 AND hc > 100 → RICH_MISFIRE
-C0205,docs/LLD_GASLab.md,171,13596be312,,#   (both leak verdicts carry SampleValidity.EXTERNAL_O2_SUSPECT)
-C0206,docs/LLD_GASLab.md,173,93a3a2e482,,"# 4.8 Rich-timing branch (priority 40 fallback) — wiki: GAS_WIKI §4.10, §7.24"
-C0207,docs/LLD_GASLab.md,175,b1652aba36,,"#     (400 ≤ hc ≤ 1200, 3.5 ≤ co ≤ 7.0, 0.75 ≤ λ ≤ 0.88, o2 ≤ 0.5)"
-C0208,docs/LLD_GASLab.md,176,8c6cae505d,,#   AND the 2500 vector matches the Speed-Density partial-normalisation pattern
-C0209,docs/LLD_GASLab.md,182,3627c08374,NON_DOMAIN,## 5. Specificity Score — Tie-Breaking
-C0210,docs/LLD_GASLab.md,185,55e452676e,,"_GAS_KEYS = (""hc"", ""co"", ""co2"", ""o2"", ""nox"", ""lambda"")"
-C0211,docs/LLD_GASLab.md,199,8cf9bef780,NON_DOMAIN,## 6. RPM-Differential Family Separation (`resolution.apply_differentiators`)
-C0212,docs/LLD_GASLab.md,205,4dd0e6c53c,,lean_normalises = reading_high.o2 < 1.0 AND 0.985 ≤ λₕ ≤ 1.015
-C0213,docs/LLD_GASLab.md,209,28938abf8f,,**Cam-timing persist/normalise gates** (each drops its own candidate if the 2500 vector fails):
-C0214,docs/LLD_GASLab.md,211,1560bdcd70,,| Candidate | Idle gate | 2500 RPM gate |
-C0215,docs/LLD_GASLab.md,213,8d25ca3c5f,,"| `CAM_TIMING_RETARDED_MAF` | `2.0 ≤ o2 ≤ 4.5`, `1.08 ≤ λᵢ ≤ 1.18` | `1.0 ≤ o2 ≤ 2.5`, `1.03 ≤ λₕ ≤ 1.09`, `150 ≤ hc ≤ 400`, `0.10 ≤ co ≤ 0.30`, `150 ≤ nox ≤ 500` (lean **persists**) |"
-C0216,docs/LLD_GASLab.md,214,70e3e8ccc1,,"| `CAM_TIMING_ADVANCED` | `250 ≤ hc ≤ 600`, `1.03 ≤ λᵢ ≤ 1.08` | NOx rises & HC falls & CO falls idle→2500; `0.80 ≤ o2 ≤ 1.80`, `1.01 ≤ λₕ ≤ 1.05`, `100 ≤ hc ≤ 300`, `0.15 ≤ co ≤ 0.50`, `300 ≤ nox ≤ 900` |"
-C0217,docs/LLD_GASLab.md,215,f5e26c0338,,"| `CAM_TIMING_RETARDED_MAP` | `0.75 ≤ λᵢ ≤ 0.88`, `o2 ≤ 0.5` | λₕ > λᵢ (rises toward 1.0; flat rich rejected), CO falls, `o2 ≤ 0.5`, `0.85 ≤ λₕ ≤ 0.95`, `hc ≥ 200` (≤ Euro `hc_2500_ceiling`), `co_ceiling ≤ co ≤ 4.5`, `100 ≤ nox ≤ 400` |"
-C0218,docs/LLD_GASLab.md,219,55cdfc1ff7,,"**Low-HC misfire pruning:** once a `CAM_TIMING_*` survivor is confirmed and `reading.hc < 1000` (`HC_IGNITION_MISFIRE_FLOOR`), generic misfire-family survivors (`IGNITION_MISFIRE`, `LEAN_MISFIRE`, `RICH_MISFIRE`, `EGR_DILUTION_MISFIRE`, `INCOMPLETE_COMBUSTION`) are dropped as overlap noise; true high-HC misfire remains."
-C0219,docs/LLD_GASLab.md,221,a8de728c16,,"**Ignition over-advance promotion:** a clean idle (`120 ≤ hc ≤ 250`, `0.10 ≤ co ≤ 0.30`, `11.5 ≤ co2 ≤ 13.0`, `0.8 ≤ o2 ≤ 1.5`, `20 ≤ nox ≤ 60`, `1.01 ≤ λᵢ ≤ 1.04`) plus a 2500 NOx-only spike (`nox > 1200`, `1.0 ≤ λₕ ≤ 1.06`, `hc ≤ 100`, `co ≤ 0.45`) appends `TIMING_OVER_ADVANCED`."
-C0220,docs/LLD_GASLab.md,223,92f43b96ad,,"**Mechanical-wear family → leaf** (resolves `POA_SIGNATURE` / `WORN_*` co-survivors by idle→2500 HC direction, load-state CO, λₕ, and optional `fuel_trim`):"
-C0221,docs/LLD_GASLab.md,227,eb5d801e21,,"| `WORN_VALVE_SEALS` | `300 ≤ hcᵢ ≤ 500`, `hcₕ ≤ 35` (HC drops sharply), `coₕ ≤ 0.15`, `0.96 ≤ λₕ ≤ 1.0`, fuel_trim in ±8 if present |"
-C0222,docs/LLD_GASLab.md,228,cddc457f6c,,"| `WORN_PISTON_RINGS` | `100 ≤ hcᵢ ≤ 150`, `hcₕ > 300` (HC rises under load), `coₕ > 0.5`, `λₕ < 0.99`, fuel_trim ≤ −12 if present |"
-C0223,docs/LLD_GASLab.md,229,61e533b193,,"| `WORN_ENGINE` | `150 ≤ hcᵢ ≤ 300`, `150 ≤ hcₕ ≤ 300`, `coₕ ≥ coᵢ`, `1.0 ≤ λₕ ≤ 1.03` |"
-C0224,docs/LLD_GASLab.md,230,5499463a24,,"| `POA_SIGNATURE` | forced induction + `hcᵢ > 500` with clean CO and λ≈1 at both speeds, **or** `hc > 500` at both speeds with `λₕ` outside `[0.95, 1.05]` |"
-C0225,docs/LLD_GASLab.md,234,7d04766253,,**Catalyst dual-idle weak-vs-dead** (only when `dna.has_catalyst` and `reading_high` present): requires healthy fuel control (`0.98 ≤ λ ≤ 1.02` at both speeds) or both catalyst states are rejected. A weak-at-idle / working-at-2500 delta keeps `CATALYST_NOT_LIGHTING_OFF`; dead-at-both routes to `CATALYST_OVERWHELMED`.
-C0226,docs/LLD_GASLab.md,240,625847db27,NON_DOMAIN,## 7. DNA Gate — Exact Branch Logic
-C0227,docs/LLD_GASLab.md,249,c6138b4dd4,NON_DOMAIN,"# differentiator_edges: type ""dna"" → `equals` (or `not_equals`, T-GASA-14) filter; ""rpm_differential"" → engine_state filter;"
-C0228,docs/LLD_GASLab.md,253,27abb918c8,,"`confidence` is **not** consumed by the strict gate. On the `process()` path it gates the per-vehicle CoC overrides only: `_rich_co_ceiling(dna)` uses `co_high_idle`, and `_coc_adjust_normal_bounds` uses `co_low_idle` and `target_lambda_v112`, **only** when `confidence == ""HIGH""` (ADR-0011 amendment, T-GASA-6). Off that path, `ranking._dna_tier` reads it to pick the confidence-ceiling row (T-AUD-16)."
-C0229,docs/LLD_GASLab.md,257,9ca2faf73e,NON_DOMAIN,## 8. `GasLabDnaView` Optional / CoC Fields — Edge Cases
-C0230,docs/LLD_GASLab.md,260,f83661f6ec,,"target_lambda_v112: Optional[float]  # [0.5, 2.5]; certified CoC λ centre"
-C0231,docs/LLD_GASLab.md,261,d076393127,,"co_low_idle:        Optional[float]  # [0, 15];   per-vehicle CoC idle CO ceiling"
-C0232,docs/LLD_GASLab.md,262,0f0a2195f0,,"co_high_idle:       Optional[float]  # [0, 15];   per-vehicle CoC 2500 RPM CO ceiling"
-C0233,docs/LLD_GASLab.md,266,4020371773,,"- When `target_lambda_v112` is present, the λ window becomes `[v112 − 0.005, v112 + 0.005]`, clamped to `[0.85, 1.15]`; absent → generic ±0.005 window centred on 1.000."
-C0234,docs/LLD_GASLab.md,269,b4a0523249,,"`None` values never raise. The single-value `target_lambda_v112` replaces the old `target_lambda_low` / `target_lambda_high` pair (T-FX-DNA-1 CoC-target absorption, revised in v2.1)."
-C0235,docs/LLD_GASLab.md,273,46aea8c2bf,NON_DOMAIN,## 9. Euro-Class Scaling (`resolution._euro_thresholds`)
-C0236,docs/LLD_GASLab.md,278,f47d07835b,,hc_2500_ceiling: int | None
-C0237,docs/LLD_GASLab.md,280,8972eca9c6,NON_DOMAIN,_EURO_THRESHOLDS = {                  # wiki: GASWIKI-02 §2.8
-C0238,docs/LLD_GASLab.md,281,2f0a595d75,,"""1"": (4.5, None),"
-C0239,docs/LLD_GASLab.md,282,83feaac7bd,,"""2"": (0.5, 1200),"
-C0240,docs/LLD_GASLab.md,283,fc622dd074,,"""3"": (0.3, 200),"
-C0241,docs/LLD_GASLab.md,284,1a9334bfa2,,"""4"": (0.2, 200),"
-C0242,docs/LLD_GASLab.md,285,2a76559f5c,,"""5"": (0.2, 200),"
-C0243,docs/LLD_GASLab.md,289,85a37977f8,,"`euro_emission_category` is normalised (upper-cased, `_`/`-`→space) and substring-matched; unknown values default to Euro 4. These ceilings feed the NORMAL_OPERATION CO max and the `CAM_TIMING_RETARDED_MAP` 2500 HC/CO gates."
-C0244,docs/LLD_GASLab.md,293,afa10ee972,NON_DOMAIN,## 10. Wideband O₂-Bias Calibration
-C0245,docs/LLD_GASLab.md,295,96069d4feb,,"When `dna.upstream_o2_type` contains `""wideband""` (case-insensitive), the O₂-sensor-bias signatures are recalibrated before matching:"
-C0246,docs/LLD_GASLab.md,298,52ca79dc66,,# _calibrate_o2_bias_low_bounds  — wiki: GASWIKI-05 §7.14
-C0247,docs/LLD_GASLab.md,299,22c0bee465,,"O2_BIAS_LOW.co     = {min: 5.0, max: 8.0}"
-C0248,docs/LLD_GASLab.md,300,a1fb21ca63,,"O2_BIAS_LOW.lambda = {min: 0.77, max: 0.85}"
-C0249,docs/LLD_GASLab.md,301,e85926baf9,,# _calibrate_o2_bias_high_bounds — wiki: GASWIKI-05 §7.15
-C0250,docs/LLD_GASLab.md,302,881fc4f293,,"O2_BIAS_HIGH.lambda = {min: 1.12, max: 1.18}"
-C0251,docs/LLD_GASLab.md,307,33dcf0f1c9,NON_DOMAIN,## 11. Error Types
-C0252,docs/LLD_GASLab.md,311,a351ad3d21,,"| `OntologyLoadError(RuntimeError)` | YAML missing, malformed, or missing one of the 5 required top-level keys (`version`, `scope`, `validity_gates`, `reasoning_grammar`, `faults`) |"
-C0253,docs/LLD_GASLab.md,317,77a74b3399,NON_DOMAIN,## 12. Forbidden Patterns (GASLab-specific)
-C0254,docs/LLD_GASLab.md,324,524f555eb6,,| Diesel-specific logic | `PRD_4D_App.md §5` scope exclusion |
+C0132,docs/LLD_GASLab.md,57,4497857e44,,Hcv: float        = 1.7261  # Directive 98/69/EC — fuel H/C atomic ratio
+C0133,docs/LLD_GASLab.md,59,7e748d5032,,AFR_STOICH: float = 14.71   # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR
+C0134,docs/LLD_GASLab.md,60,d1d98f04b2,,HC_FACTOR: float  = 0.0006  # OIML R 99 K1 — ppm n-hexane → vol% carbon
+C0135,docs/LLD_GASLab.md,67,1928eb98ac,NON_DOMAIN,## 2. Brettschneider Lambda — Exact Implementation
+C0136,docs/LLD_GASLab.md,72,9e8c41a2da,NON_DOMAIN,hc_equiv   = reading.hc * HC_FACTOR            # vocab: GAS_VOCABULARY §6
+C0137,docs/LLD_GASLab.md,73,abe880dbaf,,carbon_sum = reading.co2 + reading.co + hc_equiv
+C0138,docs/LLD_GASLab.md,74,aa34823629,,if carbon_sum == 0:
+C0139,docs/LLD_GASLab.md,75,3ee6f0cf61,,return math.inf if reading.o2 > 0 else 1.0 # GAS_VOCABULARY §6.1: pure air -> inf; all-zero -> 1.0 sentinel
+C0140,docs/LLD_GASLab.md,78,bbfb01a207,,    lambda_4gas = (reading.co2 + reading.co / 2.0 + reading.o2 + water_term) / ((1.0 + h / 4.0 - OCV / 2.0) * carbon_sum)  # Directive 98/69/EC
+C0141,docs/LLD_GASLab.md,80,a1dda59ba8,,volumetric_sum = reading.co + reading.co2 + reading.o2
+C0142,docs/LLD_GASLab.md,81,5e706c5e2f,,if volumetric_sum > 0:
+C0143,docs/LLD_GASLab.md,82,4915d4e771,,vol_frac       = volumetric_sum / 100.0
+C0144,docs/LLD_GASLab.md,83,471688f611,,nox_correction = (reading.nox / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
+C0145,docs/LLD_GASLab.md,85,c6ababb137,,nox_correction = 0.0
+C0146,docs/LLD_GASLab.md,86,675163ab4f,,return lambda_4gas + nox_correction
+C0147,docs/LLD_GASLab.md,90,857bff37f7,,"- `carbon_sum == 0`: returns `math.inf` when `o2 > 0` (pure air, `GAS_VOCABULARY §6.1`) and `1.0` safe sentinel when `o2 == 0` (all gases ≈ 0, `GAS_VOCABULARY §6.1`). `process()` calls `classify()` first; `classify()` runs the dilution gate (`CO + CO₂ > 6.0`) itself and flags `SAMPLE_INVALID`; `lambda_chem()` runs after it (T-AUD-16)."
+C0148,docs/LLD_GASLab.md,91,9008522cac,,- `volumetric_sum == 0`: NOx correction is skipped (no divide-by-zero); 4-gas lambda returned.
+C0149,docs/LLD_GASLab.md,92,4d4694a926,,- `nox == 0`: correction term evaluates to 0; 4-gas lambda returned.
+C0150,docs/LLD_GASLab.md,93,c5012e496d,,"- The carbon-balance denominator weights HC by `HC_FACTOR` (K1) to preserve **misfire-immunity** (`GAS_WIKI §4.3`): raw fuel + raw air from a dead cylinder stay stoichiometric, so λ ≈ 1.000 even with high HC and high O₂ (survey T-AUD-532 R3: 1.0001; exact when O₂ ≈ 1.4228 × K1 × HC)."
+C0151,docs/LLD_GASLab.md,97,ae6f40c2e9,NON_DOMAIN,## 3. Exhaust Gas Triangle — Exact Boundary Values
+C0152,docs/LLD_GASLab.md,100,c1d78834fa,NON_DOMAIN,# validity_gates.py — wiki: GAS_WIKI §6.1
+C0153,docs/LLD_GASLab.md,101,8aab592416,,volumetric_sum = co + co2 + o2
+C0154,docs/LLD_GASLab.md,102,1fd0d79b5a,,volumetric_sum < 14.0   → INVALID
+C0155,docs/LLD_GASLab.md,103,be3e6ea799,,volumetric_sum > 18.0   → INVALID
+C0156,docs/LLD_GASLab.md,104,cd589c4f5f,,"volumetric_sum > 16.0   → EXTERNAL_O2_SUSPECT   # (16, 18]"
+C0157,docs/LLD_GASLab.md,105,cc3785b499,,"otherwise               → VALID                 # [14, 16]"
+C0158,docs/LLD_GASLab.md,107,d641d652e1,NON_DOMAIN,# dilution_gate — wiki: GAS_WIKI §6.2
+C0159,docs/LLD_GASLab.md,108,218036f5c4,,co + co2 > 6.0          → True (not diluted)
+C0160,docs/LLD_GASLab.md,115,0a768bd69a,,| `s < 14.0` | INVALID |
+C0161,docs/LLD_GASLab.md,116,ae8f723080,,| `s == 14.0` | VALID (inclusive lower bound) |
+C0162,docs/LLD_GASLab.md,117,8b3f80bf1e,,| `s == 16.0` | VALID (inclusive upper bound) |
+C0163,docs/LLD_GASLab.md,118,ab2b48d9e1,,| `s == 16.0001` | EXTERNAL_O2_SUSPECT |
+C0164,docs/LLD_GASLab.md,119,75dc8d33a7,,| `s == 18.0` | EXTERNAL_O2_SUSPECT (inclusive upper of suspect range) |
+C0165,docs/LLD_GASLab.md,120,4c29cbe9e3,,| `s == 18.0001` | INVALID |
+C0166,docs/LLD_GASLab.md,121,0f202c36e6,,| `s > 18.0` | INVALID |
+C0167,docs/LLD_GASLab.md,123,dd8e9febac,NON_DOMAIN,"`sample_validity` runs the triangle gate first; if it is INVALID it returns immediately, otherwise a failed dilution gate downgrades the verdict to INVALID. `SampleValidity.BORDERLINE` exists in the enum but is collapsed to VALID by the triangle gate in v1."
+C0168,docs/LLD_GASLab.md,127,d195ce55f0,NON_DOMAIN,"## 4. Definitive-Override Thresholds (`_definitive_match`, in firing order)"
+C0169,docs/LLD_GASLab.md,129,6efa5cb29c,,"Most thresholds come from `gas_lab_ontology.yaml §reasoning_grammar`. The exceptions are cited literals in `rule_engine.py`: the `fuel_trim > 8.0` limit, the cam-timing 2500 RPM vector and the rich-timing band (T-AUD-16). For the ontology thresholds, the wiki drift guard enforces they match `GAS_VOCABULARY.md` at every CI run. Evaluation is **strictly sequential** — the first rule to return wins."
+C0170,docs/LLD_GASLab.md,132,21a27ce388,NON_DOMAIN,# 4.0 Low-triangle air ingress (fast path) — wiki: GAS_WIKI §7.7
+C0171,docs/LLD_GASLab.md,133,f1f034c8a9,,#   CO+CO2+O2 < 14 AND HC ≤ leak.max AND leak.co.min ≤ CO ≤ leak.co.max AND O2 > leak.o2.min
+C0172,docs/LLD_GASLab.md,134,e17927d898,,"#   → (EXHAUST_AIR_LEAK, EXTERNAL_O2_SUSPECT)"
+C0173,docs/LLD_GASLab.md,136,ba350d738c,,# 4.1 EXTERNAL_O2_SUSPECT leak + fuel_trim disambiguation (T-GV2-12) — wiki: GAS_WIKI §4.4
+C0174,docs/LLD_GASLab.md,137,2d3b1e90f5,,#   only when fuel_trim is provided AND 16 < CO+CO2+O2 ≤ 18 AND leak chemistry matches:
+C0175,docs/LLD_GASLab.md,138,e63d04b0f1,,"#       fuel_trim > 8.0  → (EXHAUST_AIR_LEAK, EXTERNAL_O2_SUSPECT)   # vocab: §10.8"
+C0176,docs/LLD_GASLab.md,141,be84abb6cc,NON_DOMAIN,"# 4.2 Validity INVALID → (SAMPLE_INVALID, INVALID)"
+C0177,docs/LLD_GASLab.md,143,9a42780a3c,,# 4.3 Coolant intrusion (priority 87) — wiki: GAS_WIKI §8.7
+C0178,docs/LLD_GASLab.md,144,3233fb920c,,COOLANT_CO2_THRESHOLD = 12.0   # vol% — water-vapour dilution floor
+C0179,docs/LLD_GASLab.md,145,c603e18f68,,COOLANT_HC_THRESHOLD  = 300.0  # ppm  — ethylene-glycol HC flash floor
+C0180,docs/LLD_GASLab.md,146,da76050b01,,#   co2 ≤ 12.0 AND hc ≥ 300 AND block_test_passed → COOLANT_LEAK_INTERNAL
+C0181,docs/LLD_GASLab.md,148,baf8a57a80,,# 4.4 Masking rule (priority 85) — wiki: GAS_WIKI §8.4
+C0182,docs/LLD_GASLab.md,149,fc948f40d7,,MASKING_HC_THRESHOLD  = 1000   # ppm
+C0183,docs/LLD_GASLab.md,150,7d3d104db6,,MASKING_O2_THRESHOLD  = 3.0    # vol%
+C0184,docs/LLD_GASLab.md,151,8e7cdc59c5,,MASKING_NOX_THRESHOLD = 50     # ppm
+C0185,docs/LLD_GASLab.md,152,420f2d6606,,#   hc > 1000 AND o2 > 3.0 AND nox < 50 → IGNITION_MISFIRE
+C0186,docs/LLD_GASLab.md,153,265d38b735,NON_DOMAIN,"#   (no cylinder gate: GASWIKI-04 §4.8 states none; the GASWIKI-05 cylinder count is an estimate. T-GASA-9, F-C2-12)"
+C0187,docs/LLD_GASLab.md,155,507823e33b,,# 4.5 Cam-timing rule (priority 82) — wiki: GAS_WIKI §8.6  (was wrong_valve_timing_rule)
+C0188,docs/LLD_GASLab.md,156,d982b5cf04,,CAM_HC_THRESHOLD = 1000  # ppm
+C0189,docs/LLD_GASLab.md,157,8291ee8f75,,CAM_O2_THRESHOLD = 2.0   # vol%
+C0190,docs/LLD_GASLab.md,158,c75b35b512,,#   hc > 1000 AND o2 > 2.0 AND co > 0 →
+C0191,docs/LLD_GASLab.md,159,fb2059ee97,,#     2.0 ≤ o2 ≤ 4.5 AND 1.08 ≤ λ ≤ 1.18 → CAM_TIMING_RETARDED_MAF (lean branch)
+C0192,docs/LLD_GASLab.md,160,35a7c6ebfb,,#     1.2 ≤ o2 ≤ 2.5 AND 1.03 ≤ λ ≤ 1.08 → CAM_TIMING_ADVANCED
+C0193,docs/LLD_GASLab.md,161,4fe7f93907,,"#   When reading_high is present, the idle verdict only fires if the 2500 RPM"
+C0194,docs/LLD_GASLab.md,162,9cf410dbce,NON_DOMAIN,"#   vector also matches (see §6). When absent, the idle verdict fires directly."
+C0195,docs/LLD_GASLab.md,164,f8745eeb09,NON_DOMAIN,# 4.6 RPM-differential routes — wiki: GAS_WIKI §7.23.1  (resolution._append_rpm_routes)
+C0196,docs/LLD_GASLab.md,166,d418025156,,# 4.7 Collision rule (priority 80) — wiki: GAS_WIKI §8.5
+C0197,docs/LLD_GASLab.md,167,f8cc18bf47,,"COLLISION_CO_MAX        = 0.45  # vol% — ""normal_with_cat"" CO ceiling"
+C0198,docs/LLD_GASLab.md,168,3293c39b53,,COLLISION_O2_THRESHOLD  = 2.0   # vol%
+C0199,docs/LLD_GASLab.md,169,0b0e016540,,COLLISION_SUM_THRESHOLD = 16.0  # triangle-sum split
+C0200,docs/LLD_GASLab.md,170,8365565714,,COLLISION_HC_MAX        = 100   # ppm — EXHAUST_AIR_LEAK requires HC Normal
+C0201,docs/LLD_GASLab.md,171,fb70231019,,#   co > 0.45 AND o2 > 2.0 →
+C0202,docs/LLD_GASLab.md,172,5103a3cc18,,#     sum ≤ 16.0          → RICH_MISFIRE
+C0203,docs/LLD_GASLab.md,173,3d05b39e7f,,#     sum > 16.0 AND hc ≤ 100 → EXHAUST_AIR_LEAK
+C0204,docs/LLD_GASLab.md,174,abc2d60098,,#     sum > 16.0 AND hc > 100 → RICH_MISFIRE
+C0205,docs/LLD_GASLab.md,175,13596be312,,#   (both leak verdicts carry SampleValidity.EXTERNAL_O2_SUSPECT)
+C0206,docs/LLD_GASLab.md,177,93a3a2e482,,"# 4.8 Rich-timing branch (priority 40 fallback) — wiki: GAS_WIKI §4.10, §7.24"
+C0207,docs/LLD_GASLab.md,179,b1652aba36,,"#     (400 ≤ hc ≤ 1200, 3.5 ≤ co ≤ 7.0, 0.75 ≤ λ ≤ 0.88, o2 ≤ 0.5)"
+C0208,docs/LLD_GASLab.md,180,8c6cae505d,,#   AND the 2500 vector matches the Speed-Density partial-normalisation pattern
+C0209,docs/LLD_GASLab.md,186,3627c08374,NON_DOMAIN,## 5. Specificity Score — Tie-Breaking
+C0210,docs/LLD_GASLab.md,189,55e452676e,,"_GAS_KEYS = (""hc"", ""co"", ""co2"", ""o2"", ""nox"", ""lambda"")"
+C0211,docs/LLD_GASLab.md,203,8cf9bef780,NON_DOMAIN,## 6. RPM-Differential Family Separation (`resolution.apply_differentiators`)
+C0212,docs/LLD_GASLab.md,209,4dd0e6c53c,,lean_normalises = reading_high.o2 < 1.0 AND 0.985 ≤ λₕ ≤ 1.015
+C0213,docs/LLD_GASLab.md,213,28938abf8f,,**Cam-timing persist/normalise gates** (each drops its own candidate if the 2500 vector fails):
+C0214,docs/LLD_GASLab.md,215,1560bdcd70,,| Candidate | Idle gate | 2500 RPM gate |
+C0215,docs/LLD_GASLab.md,217,8d25ca3c5f,,"| `CAM_TIMING_RETARDED_MAF` | `2.0 ≤ o2 ≤ 4.5`, `1.08 ≤ λᵢ ≤ 1.18` | `1.0 ≤ o2 ≤ 2.5`, `1.03 ≤ λₕ ≤ 1.09`, `150 ≤ hc ≤ 400`, `0.10 ≤ co ≤ 0.30`, `150 ≤ nox ≤ 500` (lean **persists**) |"
+C0216,docs/LLD_GASLab.md,218,70e3e8ccc1,,"| `CAM_TIMING_ADVANCED` | `250 ≤ hc ≤ 600`, `1.03 ≤ λᵢ ≤ 1.08` | NOx rises & HC falls & CO falls idle→2500; `0.80 ≤ o2 ≤ 1.80`, `1.01 ≤ λₕ ≤ 1.05`, `100 ≤ hc ≤ 300`, `0.15 ≤ co ≤ 0.50`, `300 ≤ nox ≤ 900` |"
+C0217,docs/LLD_GASLab.md,219,f5e26c0338,,"| `CAM_TIMING_RETARDED_MAP` | `0.75 ≤ λᵢ ≤ 0.88`, `o2 ≤ 0.5` | λₕ > λᵢ (rises toward 1.0; flat rich rejected), CO falls, `o2 ≤ 0.5`, `0.85 ≤ λₕ ≤ 0.95`, `hc ≥ 200` (≤ Euro `hc_2500_ceiling`), `co_ceiling ≤ co ≤ 4.5`, `100 ≤ nox ≤ 400` |"
+C0218,docs/LLD_GASLab.md,223,55cdfc1ff7,,"**Low-HC misfire pruning:** once a `CAM_TIMING_*` survivor is confirmed and `reading.hc < 1000` (`HC_IGNITION_MISFIRE_FLOOR`), generic misfire-family survivors (`IGNITION_MISFIRE`, `LEAN_MISFIRE`, `RICH_MISFIRE`, `EGR_DILUTION_MISFIRE`, `INCOMPLETE_COMBUSTION`) are dropped as overlap noise; true high-HC misfire remains."
+C0219,docs/LLD_GASLab.md,225,a8de728c16,,"**Ignition over-advance promotion:** a clean idle (`120 ≤ hc ≤ 250`, `0.10 ≤ co ≤ 0.30`, `11.5 ≤ co2 ≤ 13.0`, `0.8 ≤ o2 ≤ 1.5`, `20 ≤ nox ≤ 60`, `1.01 ≤ λᵢ ≤ 1.04`) plus a 2500 NOx-only spike (`nox > 1200`, `1.0 ≤ λₕ ≤ 1.06`, `hc ≤ 100`, `co ≤ 0.45`) appends `TIMING_OVER_ADVANCED`."
+C0220,docs/LLD_GASLab.md,227,92f43b96ad,,"**Mechanical-wear family → leaf** (resolves `POA_SIGNATURE` / `WORN_*` co-survivors by idle→2500 HC direction, load-state CO, λₕ, and optional `fuel_trim`):"
+C0221,docs/LLD_GASLab.md,231,eb5d801e21,,"| `WORN_VALVE_SEALS` | `300 ≤ hcᵢ ≤ 500`, `hcₕ ≤ 35` (HC drops sharply), `coₕ ≤ 0.15`, `0.96 ≤ λₕ ≤ 1.0`, fuel_trim in ±8 if present |"
+C0222,docs/LLD_GASLab.md,232,cddc457f6c,,"| `WORN_PISTON_RINGS` | `100 ≤ hcᵢ ≤ 150`, `hcₕ > 300` (HC rises under load), `coₕ > 0.5`, `λₕ < 0.99`, fuel_trim ≤ −12 if present |"
+C0223,docs/LLD_GASLab.md,233,61e533b193,,"| `WORN_ENGINE` | `150 ≤ hcᵢ ≤ 300`, `150 ≤ hcₕ ≤ 300`, `coₕ ≥ coᵢ`, `1.0 ≤ λₕ ≤ 1.03` |"
+C0224,docs/LLD_GASLab.md,234,5499463a24,,"| `POA_SIGNATURE` | forced induction + `hcᵢ > 500` with clean CO and λ≈1 at both speeds, **or** `hc > 500` at both speeds with `λₕ` outside `[0.95, 1.05]` |"
+C0225,docs/LLD_GASLab.md,238,7d04766253,,**Catalyst dual-idle weak-vs-dead** (only when `dna.has_catalyst` and `reading_high` present): requires healthy fuel control (`0.98 ≤ λ ≤ 1.02` at both speeds) or both catalyst states are rejected. A weak-at-idle / working-at-2500 delta keeps `CATALYST_NOT_LIGHTING_OFF`; dead-at-both routes to `CATALYST_OVERWHELMED`.
+C0226,docs/LLD_GASLab.md,244,625847db27,NON_DOMAIN,## 7. DNA Gate — Exact Branch Logic
+C0227,docs/LLD_GASLab.md,253,c6138b4dd4,NON_DOMAIN,"# differentiator_edges: type ""dna"" → `equals` (or `not_equals`, T-GASA-14) filter; ""rpm_differential"" → engine_state filter;"
+C0228,docs/LLD_GASLab.md,257,cff37f6bbf,,"`confidence` is **not** consumed by the strict gate. On the `process()` path it gates the per-vehicle CoC overrides only: `_coc_adjust_normal_bounds` uses `co_low_idle` and `target_lambda_v112` **only** when `confidence == ""HIGH""` (ADR-0011 amendment, T-GASA-6); `co_high_idle` is read by no rule (T-GASA-57). Off that path, `ranking._dna_tier` reads it to pick the confidence-ceiling row (T-AUD-16)."
+C0229,docs/LLD_GASLab.md,261,9ca2faf73e,NON_DOMAIN,## 8. `GasLabDnaView` Optional / CoC Fields — Edge Cases
+C0230,docs/LLD_GASLab.md,264,f83661f6ec,,"target_lambda_v112: Optional[float]  # [0.5, 2.5]; certified CoC λ centre"
+C0231,docs/LLD_GASLab.md,265,d076393127,,"co_low_idle:        Optional[float]  # [0, 15];   per-vehicle CoC idle CO ceiling"
+C0232,docs/LLD_GASLab.md,266,0f0a2195f0,,"co_high_idle:       Optional[float]  # [0, 15];   per-vehicle CoC 2500 RPM CO ceiling"
+C0233,docs/LLD_GASLab.md,270,4020371773,,"- When `target_lambda_v112` is present, the λ window becomes `[v112 − 0.005, v112 + 0.005]`, clamped to `[0.85, 1.15]`; absent → generic ±0.005 window centred on 1.000."
+C0234,docs/LLD_GASLab.md,273,b4a0523249,,"`None` values never raise. The single-value `target_lambda_v112` replaces the old `target_lambda_low` / `target_lambda_high` pair (T-FX-DNA-1 CoC-target absorption, revised in v2.1)."
+C0235,docs/LLD_GASLab.md,277,46aea8c2bf,NON_DOMAIN,## 9. Euro-Class Scaling (`resolution._euro_thresholds`)
+C0236,docs/LLD_GASLab.md,282,f47d07835b,,hc_2500_ceiling: int | None
+C0237,docs/LLD_GASLab.md,284,8972eca9c6,NON_DOMAIN,_EURO_THRESHOLDS = {                  # wiki: GASWIKI-02 §2.8
+C0238,docs/LLD_GASLab.md,285,2f0a595d75,,"""1"": (4.5, None),"
+C0239,docs/LLD_GASLab.md,286,83feaac7bd,,"""2"": (0.5, 1200),"
+C0240,docs/LLD_GASLab.md,287,fc622dd074,,"""3"": (0.3, 200),"
+C0241,docs/LLD_GASLab.md,288,1a9334bfa2,,"""4"": (0.2, 200),"
+C0242,docs/LLD_GASLab.md,289,2a76559f5c,,"""5"": (0.2, 200),"
+C0243,docs/LLD_GASLab.md,293,85a37977f8,,"`euro_emission_category` is normalised (upper-cased, `_`/`-`→space) and substring-matched; unknown values default to Euro 4. These ceilings feed the NORMAL_OPERATION CO max and the `CAM_TIMING_RETARDED_MAP` 2500 HC/CO gates."
+C0244,docs/LLD_GASLab.md,297,afa10ee972,NON_DOMAIN,## 10. Wideband O₂-Bias Calibration
+C0245,docs/LLD_GASLab.md,299,96069d4feb,,"When `dna.upstream_o2_type` contains `""wideband""` (case-insensitive), the O₂-sensor-bias signatures are recalibrated before matching:"
+C0246,docs/LLD_GASLab.md,302,52ca79dc66,,# _calibrate_o2_bias_low_bounds  — wiki: GASWIKI-05 §7.14
+C0247,docs/LLD_GASLab.md,303,22c0bee465,,"O2_BIAS_LOW.co     = {min: 5.0, max: 8.0}"
+C0248,docs/LLD_GASLab.md,304,a1fb21ca63,,"O2_BIAS_LOW.lambda = {min: 0.77, max: 0.85}"
+C0249,docs/LLD_GASLab.md,305,e85926baf9,,# _calibrate_o2_bias_high_bounds — wiki: GASWIKI-05 §7.15
+C0250,docs/LLD_GASLab.md,306,881fc4f293,,"O2_BIAS_HIGH.lambda = {min: 1.12, max: 1.18}"
+C0251,docs/LLD_GASLab.md,311,33dcf0f1c9,NON_DOMAIN,## 11. Error Types
+C0252,docs/LLD_GASLab.md,315,a351ad3d21,,"| `OntologyLoadError(RuntimeError)` | YAML missing, malformed, or missing one of the 5 required top-level keys (`version`, `scope`, `validity_gates`, `reasoning_grammar`, `faults`) |"
+C0253,docs/LLD_GASLab.md,321,77a74b3399,NON_DOMAIN,## 12. Forbidden Patterns (GASLab-specific)
+C0254,docs/LLD_GASLab.md,328,524f555eb6,,| Diesel-specific logic | `PRD_4D_App.md §5` scope exclusion |
 C0255,docs/DLD_GASLab.md,21,703b795384,,"- ""comlab: labs/comlab/comlab/analytics/power_loss_analytics.py gas_co/gas_hc/gas_o2/lambda_chem"""
 C0256,docs/DLD_GASLab.md,42,62db6cf64a,NON_DOMAIN,**PRD Baseline:** PRD_GASLab v2.1
 C0257,docs/DLD_GASLab.md,43,0ca9fc818f,NON_DOMAIN,**HLD Reference:** HLD_GASLab v2.1
@@ -267,7 +267,7 @@ C0265,docs/DLD_GASLab.md,70,7fe3a8e192,,"`family_map.py` and `ranking.py` exist 
 C0266,docs/DLD_GASLab.md,74,b14a380bf1,NON_DOMAIN,## 2. `contracts.py`
 C0267,docs/DLD_GASLab.md,80,3ac6055134,,"| `Hcv` | `1.85` | `GAS_VOCABULARY §6` — H:C ratio, petrol |"
 C0268,docs/DLD_GASLab.md,81,911353097f,,"| `AFR_STOICH` | `14.71` | `GAS_VOCABULARY §6` — stoich AFR, petrol |"
-C0269,docs/DLD_GASLab.md,82,daf6369135,,| `HC_FACTOR` | `0.0025` | `GAS_VOCABULARY §6` — ppm → vol% conversion |
+C0269,docs/DLD_GASLab.md,82,664f40b248,,"| `HC_FACTOR` | `0.0006` | `GAS_VOCABULARY §6` — OIML R 99 K1, ppm n-hexane → vol% carbon |"
 C0270,docs/DLD_GASLab.md,86,1315c60f4d,,**`ChemicalSignature`** — **34** values (`GAS_VOCABULARY §3`):
 C0271,docs/DLD_GASLab.md,87,986d853ad5,,"`NORMAL_OPERATION`, `RICH_MIXTURE`, `LEAN_MIXTURE`, `IGNITION_MISFIRE`, `LEAN_MISFIRE`, `RICH_MISFIRE`, `EXHAUST_AIR_LEAK`, `HIGH_COMBUSTION_TEMP`, `CATALYST_NOT_LIGHTING_OFF`, `CATALYST_OVERWHELMED`, `SAMPLE_INVALID`, `TIMING_OVER_ADVANCED`, `TIMING_RETARDED`, `O2_SENSOR_BIASED_LOW`, `O2_SENSOR_BIASED_HIGH`, `WORN_ENGINE`, `FLAT_CAMSHAFT`, `GDI_INTAKE_VALVE_CARBON`, `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE`, `GDI_HPFP_INTERNAL_SEAL_LEAK`, `WORN_VALVE_SEALS`, `WORN_PISTON_RINGS`, `POA_SIGNATURE`, **`CAM_TIMING_RETARDED_MAP`**, **`CAM_TIMING_RETARDED_MAF`**, **`CAM_TIMING_ADVANCED`**, `EGR_STUCK_CLOSED`, `EGR_STUCK_OPEN`, `VVT_FAILURE`, `EVAP_CANISTER_SATURATED`, `EGR_DILUTION_MISFIRE`, `INCOMPLETE_OXIDATION`, `INCOMPLETE_COMBUSTION`, `COOLANT_LEAK_INTERNAL`"
 C0272,docs/DLD_GASLab.md,89,68ed4bd81b,NON_DOMAIN,"> The three `CAM_TIMING_*` values replace the retired `WRONG_VALVE_TIMING` (v2.1 timing-taxonomy revision, 2026-06-03)."
@@ -300,91 +300,91 @@ C0298,docs/DLD_GASLab.md,131,dd7685cc15,,| `high_idle_lambda` | `float \| None` 
 C0299,docs/DLD_GASLab.md,135,eedde3a98c,NON_DOMAIN,## 3. `brettschneider.py`
 C0300,docs/DLD_GASLab.md,140,1c606eff7b,NON_DOMAIN,hc_equiv   = reading.hc × HC_FACTOR          (GAS_VOCABULARY §6)
 C0301,docs/DLD_GASLab.md,141,08d6a24aac,,carbon_sum = co2 + co + hc_equiv
-C0302,docs/DLD_GASLab.md,142,738075fc0e,,if carbon_sum == 0: return 1.0               (safe sentinel; classify() flags SAMPLE_INVALID)
-C0303,docs/DLD_GASLab.md,143,2e03f4413f,,lambda_4gas = (co2 + co/2 + o2) / carbon_sum
-C0304,docs/DLD_GASLab.md,144,7b3662e260,,vol_sum = co + co2 + o2
-C0305,docs/DLD_GASLab.md,145,7bbff61f9e,,nox_corr = (nox / 1e6) × 0.5 / (vol_sum/100)  if vol_sum > 0 else 0.0
-C0306,docs/DLD_GASLab.md,146,906231fde8,,return lambda_4gas + nox_corr
-C0307,docs/DLD_GASLab.md,153,68073397a0,NON_DOMAIN,## 4. `validity_gates.py`
-C0308,docs/DLD_GASLab.md,157,02835b7ed4,,s = co + co2 + o2
-C0309,docs/DLD_GASLab.md,158,a6a4f9a7dd,,s < 14   → INVALID
-C0310,docs/DLD_GASLab.md,159,29d5f1c428,,s > 18   → INVALID
-C0311,docs/DLD_GASLab.md,160,7cca37b595,,"s > 16   → EXTERNAL_O2_SUSPECT     # (16, 18]"
-C0312,docs/DLD_GASLab.md,161,ecdb0765ba,,"else     → VALID                   # [14, 16]"
-C0313,docs/DLD_GASLab.md,164,749c851bd9,,return (co + co2) > 6.0
-C0314,docs/DLD_GASLab.md,175,cc494b8347,,"## 5. `dna_view.py` — `GasLabDnaView` (frozen Pydantic, 13 fields)"
-C0315,docs/DLD_GASLab.md,179,99b72ab6b3,,| `engine_displacement_liters` | `float` | `> 0` | stored |
-C0316,docs/DLD_GASLab.md,180,6e079001d6,,| `cylinder_count` | `int` | `1–16` | cylinder-count estimate (GASWIKI-05; not a masking gate since T-GASA-9) |
-C0317,docs/DLD_GASLab.md,181,dd3e6449be,,| `number_of_banks` | `int` | `1–4` | no GASLab reader; carried in the view (T-AUD-16) |
-C0318,docs/DLD_GASLab.md,185,fbcf74417b,,"| `upstream_o2_type` | `str` | `""wideband""` / `""narrowband""` | O₂-bias signature calibration |"
-C0319,docs/DLD_GASLab.md,188,cc8cc6e7f6,,"| `target_lambda_v112` | `Optional[float]` | `[0.5, 2.5]` | certified CoC λ centre; `_coc_adjust_normal_bounds` NORMAL λ window `[v112±0.005]` |"
-C0320,docs/DLD_GASLab.md,189,dcb7099745,,"| `co_low_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC idle CO ceiling; NORMAL CO max |"
-C0321,docs/DLD_GASLab.md,190,54c892d1e7,,"| `co_high_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC 2500 RPM CO ceiling; CAM_MAP rich-CO ceiling **when `confidence == HIGH`** |"
-C0322,docs/DLD_GASLab.md,191,7c397a647e,,"| `confidence` | `str` | default `""NONE""` | not a payload field; on the `process()` path gates only the CoC overrides (`co_high_idle`, `co_low_idle`, `target_lambda_v112`; T-GASA-6); off that path `ranking.py` reads it for the ceiling tier (T-AUD-16) |"
-C0323,docs/DLD_GASLab.md,193,41e60b6166,,> Changes from v1: `target_lambda_low` + `target_lambda_high` collapsed to the single `target_lambda_v112`; `co_high_idle` added; `secondary_air_equipped` removed (no consumer).
-C0324,docs/DLD_GASLab.md,197,fa482b1d2e,NON_DOMAIN,## 6. `rule_engine.py`
-C0325,docs/DLD_GASLab.md,202,02f9eef498,,Step 1: validity = sample_validity(reading)
-C0326,docs/DLD_GASLab.md,204,b1a5111f3b,,"Step 2: _definitive_match(...) — first decisive verdict wins, in order:"
-C0327,docs/DLD_GASLab.md,205,c574b7fead,,"a. low-triangle air ingress              → (EXHAUST_AIR_LEAK, EXTERNAL_O2_SUSPECT)"
-C0328,docs/DLD_GASLab.md,206,1deb38d01d,,b. EXTERNAL_O2_SUSPECT leak + fuel_trim   → leak (trim>8) / SAMPLE_INVALID (trim≤8)
-C0329,docs/DLD_GASLab.md,208,9327db5cea,,"d. coolant (87): co2≤12, hc≥300, block_test_passed → COOLANT_LEAK_INTERNAL"
-C0330,docs/DLD_GASLab.md,209,df70f96fd4,,"e. masking (85): hc>1000, o2>3, nox<50 → IGNITION_MISFIRE (no cylinder gate; GASWIKI-04 §4.8, T-GASA-9)"
-C0331,docs/DLD_GASLab.md,210,88ca1c9b5d,,"f. cam-timing (82): hc>1000, o2>2, co>0 → CAM_TIMING_RETARDED_MAF / CAM_TIMING_ADVANCED"
-C0332,docs/DLD_GASLab.md,213,21b187f4a3,,"h. collision (80): co>0.45, o2>2 → RICH_MISFIRE / EXHAUST_AIR_LEAK"
-C0333,docs/DLD_GASLab.md,214,8efbe2b1b3,,"i. rich-timing (40, needs reading_high) → CAM_TIMING_RETARDED_MAP"
-C0334,docs/DLD_GASLab.md,215,e91b1ffb30,,SAMPLE_INVALID and COOLANT_LEAK_INTERNAL are excluded from Step 3.
-C0335,docs/DLD_GASLab.md,217,e0d73c3199,,Step 3: bound matching (_matching_fault_candidates) — faults whose 6-gas signature matches
-C0336,docs/DLD_GASLab.md,220,9081a7c371,,O2_SENSOR_BIASED_LOW   → _calibrate_o2_bias_low_bounds (wideband)
-C0337,docs/DLD_GASLab.md,221,c7e688b23f,,O2_SENSOR_BIASED_HIGH  → _calibrate_o2_bias_high_bounds (wideband)
-C0338,docs/DLD_GASLab.md,223,5c81fd8c0d,,"Step 4: apply_differentiators(...) — DNA gates, dna-type/rpm edges, and the full"
-C0339,docs/DLD_GASLab.md,224,98e13257f6,NON_DOMAIN,RPM-differential family separation (LLD §6) when reading_high is present.
-C0340,docs/DLD_GASLab.md,226,235ea72d30,,"Step 5: rank by _candidate_rank = (signature_type == ""catch_all"", _specificity);"
-C0341,docs/DLD_GASLab.md,230,01746333b3,,"Helper functions: `_specificity`, `_candidate_rank`, `_is_low_triangle_exhaust_air_leak`, `_is_external_o2_suspect_leak`, `_signature_values`, `_signature_matches`, `_coc_adjust_normal_bounds`, `_calibrate_o2_bias_low_bounds`, `_calibrate_o2_bias_high_bounds`, `_matching_fault_candidates`, `_resolve_candidates`, `_definitive_match`."
-C0342,docs/DLD_GASLab.md,234,e75f64c9c2,NON_DOMAIN,## 7. `resolution.py`
-C0343,docs/DLD_GASLab.md,240,0c0d2d7a0e,,"Euro/CoC helpers: `EuroThresholds` NamedTuple, `_euro_thresholds(dna)`, `_rich_co_ceiling(dna)` (`co_high_idle` override gated by `confidence == ""HIGH""`). Family sets: `_CAM_TIMING_SIGNATURES`, `_MISFIRE_FAMILY_SIGNATURES`. `HC_IGNITION_MISFIRE_FLOOR = 1000`."
-C0344,docs/DLD_GASLab.md,244,c5a6914977,NON_DOMAIN,## 8. `ontology_loader.py`
-C0345,docs/DLD_GASLab.md,246,375f895b3d,,"`load_ontology(path=None) → dict` reads `gaslab/data/gas_lab_ontology.yaml`, `yaml.safe_load`, validates the 5 required top-level keys (`version`, `scope`, `validity_gates`, `reasoning_grammar`, `faults`), raises `OntologyLoadError(RuntimeError)` (carrying `path` + `detail`) on any failure."
-C0346,docs/DLD_GASLab.md,250,fb61cea7d0,NON_DOMAIN,## 9. `audits.py`
-C0347,docs/DLD_GASLab.md,252,83c271cc8b,,"`find_uncovered_overlaps(ontology) → list[tuple[str, str]]` — fault pairs overlapping in all 6 gas dimensions with neither `dna_gate` nor `differentiator_edges` (catch-alls and `SAMPLE_INVALID` excluded). `parse_vocabulary_thresholds(vocab_md) → dict` — parses the `### 10.1`–`### 10.7` fenced YAML blocks from `GAS_VOCABULARY.md` for the wiki-drift guard; raises `ValueError` if the table format changes."
-C0348,docs/DLD_GASLab.md,256,91e81a0b54,NON_DOMAIN,## 10. `family_map.py`
-C0349,docs/DLD_GASLab.md,258,08a15c2e9c,,"`CANONICAL_FAMILIES` (frozenset of 13 fusion families mirrored from COMLabSimple) and `SIGNATURE_TO_FAMILY` (exhaustive `ChemicalSignature` → family map across all 34 values). Local mirror, no cross-lab import. Used by `test_family_map.py`, not by `process()`."
-C0350,docs/DLD_GASLab.md,262,dfa594cecd,NON_DOMAIN,## 11. `gas_lab_ontology.yaml` Schema
-C0351,docs/DLD_GASLab.md,265,38aa5d6ae5,,"version: ""1.0""                                # NB: header still reads 32/1.0; carries 34 faults (coder cleanup)"
-C0352,docs/DLD_GASLab.md,266,784812a21b,,"scope: ""Petrol 1990-2020 / 5-gas / warm-only"""
-C0353,docs/DLD_GASLab.md,268,ae9d5c5502,,"exhaust_gas_triangle: { sum_valid_min: 14.0, sum_valid_max: 16.0, sum_external_o2_max: 18.0 }"
-C0354,docs/DLD_GASLab.md,269,93e5d7fb3b,,dilution_screen:      { co_plus_co2_floor: 6.0 }
-C0355,docs/DLD_GASLab.md,271,76dd9877bc,,"collision_rule:    { co_tier_max: 0.45, o2_threshold: 2.0, triangle_sum_threshold: 16.0, hc_max: 100 }"
-C0356,docs/DLD_GASLab.md,272,801ab3dd4e,,"masking_rule:      { hc_threshold: 1000, o2_threshold: 3.0, nox_threshold: 50 }"
-C0357,docs/DLD_GASLab.md,273,4200927b56,,"cam_timing_rule:   { hc_threshold: 1000, o2_threshold: 2.0 }     # was wrong_valve_timing_rule"
-C0358,docs/DLD_GASLab.md,274,51db37f413,,"coolant_intrusion_rule: { co2_threshold: 12.0, hc_threshold: 300.0 }  # priority 87"
-C0359,docs/DLD_GASLab.md,281,17fb5a4b55,,"co2: { min: <float>, max: <float> }"
-C0360,docs/DLD_GASLab.md,282,9e0db2def4,,"o2:  { min: <float>, max: <float> }"
-C0361,docs/DLD_GASLab.md,291,78190b8191,,"All 34 v1/v2 faults carry `operating_state: STABILIZED_IDLE`; the high-idle (2500 RPM) discriminators run off `reading_high`, not a separate operating state."
-C0362,docs/DLD_GASLab.md,295,d02c3e9557,NON_DOMAIN,## 12. Test Coverage
-C0363,docs/DLD_GASLab.md,302,5332a8d212,,"├── unit/            test_brettschneider, test_classify_top3, test_contracts, test_dna_view,"
-C0364,docs/DLD_GASLab.md,305,fe1a4439c9,,"│                    test_t_p8_7_hc_discriminator, test_validators, test_validity_gates"
-C0365,docs/DLD_GASLab.md,311,3194e2f10b,,"| `unit/test_brettschneider.py` | Stoich near-unity, 5-gas, rich/stoich/lean sweep, custom `Hcv`, NOx correction |"
-C0366,docs/DLD_GASLab.md,312,9139118217,,"| `unit/test_contracts.py` | 34 enum values, `GasReading` validation, `GasLabPayload` (incl. `lambda_measured`), constants |"
-C0367,docs/DLD_GASLab.md,313,3c1da53ecc,,"| `unit/test_validity_gates.py` | triangle (VALID/EXT_O2_SUSPECT/INVALID), dilution floor, combined |"
-C0368,docs/DLD_GASLab.md,315,724479e69e,,| `unit/test_rule_engine_reachability.py` | every one of the 34 signatures reachable by some input |
-C0369,docs/DLD_GASLab.md,317,8d1347e107,,| `unit/test_t_p8_7_hc_discriminator.py` | HC-direction discriminator for the timing/misfire family |
-C0370,docs/DLD_GASLab.md,318,660774b3bf,,"| `unit/test_classify_top3.py`, `unit/test_rank_candidates.py` | GASLabSimple ranking path (out-of-scope module) |"
-C0371,docs/DLD_GASLab.md,319,b683908fee,,| `unit/test_family_map.py` | 34-signature → family map exhaustive + family vocabulary |
-C0372,docs/DLD_GASLab.md,321,91ca8d042d,,"| `unit/test_dna_view.py` | 13 required/optional fields, frozen, validation errors |"
-C0373,docs/DLD_GASLab.md,322,54a45b8740,,"| `unit/test_ontology.py` | YAML parses, 34 faults, citations, validity gates match wiki, 6 DNA gates |"
-C0374,docs/DLD_GASLab.md,323,6e33e43e15,,"| `unit/test_validators.py` | collision audit, masking override, boundary grid, wiki-drift guard, DNA gates, 34-value coverage, catch-all flag |"
+C0302,docs/DLD_GASLab.md,142,a04250a317,,if carbon_sum == 0: return inf if o2 > 0 else 1.0   (GAS_VOCABULARY §6.1: pure air → ∞; all-zero → 1.0 sentinel)
+C0303,docs/DLD_GASLab.md,143,e469674474,,water = (Hcv/4 × 3.5·co2/(3.5·co2 + co) − Ocv/2) × (co2 + co)   (0 when co2 + co = 0)
+C0304,docs/DLD_GASLab.md,145,7b3662e260,,vol_sum = co + co2 + o2
+C0305,docs/DLD_GASLab.md,146,7bbff61f9e,,nox_corr = (nox / 1e6) × 0.5 / (vol_sum/100)  if vol_sum > 0 else 0.0
+C0306,docs/DLD_GASLab.md,147,906231fde8,,return lambda_4gas + nox_corr
+C0307,docs/DLD_GASLab.md,154,68073397a0,NON_DOMAIN,## 4. `validity_gates.py`
+C0308,docs/DLD_GASLab.md,158,02835b7ed4,,s = co + co2 + o2
+C0309,docs/DLD_GASLab.md,159,a6a4f9a7dd,,s < 14   → INVALID
+C0310,docs/DLD_GASLab.md,160,29d5f1c428,,s > 18   → INVALID
+C0311,docs/DLD_GASLab.md,161,7cca37b595,,"s > 16   → EXTERNAL_O2_SUSPECT     # (16, 18]"
+C0312,docs/DLD_GASLab.md,162,ecdb0765ba,,"else     → VALID                   # [14, 16]"
+C0313,docs/DLD_GASLab.md,165,749c851bd9,,return (co + co2) > 6.0
+C0314,docs/DLD_GASLab.md,176,cc494b8347,,"## 5. `dna_view.py` — `GasLabDnaView` (frozen Pydantic, 13 fields)"
+C0315,docs/DLD_GASLab.md,180,99b72ab6b3,,| `engine_displacement_liters` | `float` | `> 0` | stored |
+C0316,docs/DLD_GASLab.md,181,6e079001d6,,| `cylinder_count` | `int` | `1–16` | cylinder-count estimate (GASWIKI-05; not a masking gate since T-GASA-9) |
+C0317,docs/DLD_GASLab.md,182,dd3e6449be,,| `number_of_banks` | `int` | `1–4` | no GASLab reader; carried in the view (T-AUD-16) |
+C0318,docs/DLD_GASLab.md,186,fbcf74417b,,"| `upstream_o2_type` | `str` | `""wideband""` / `""narrowband""` | O₂-bias signature calibration |"
+C0319,docs/DLD_GASLab.md,189,cc8cc6e7f6,,"| `target_lambda_v112` | `Optional[float]` | `[0.5, 2.5]` | certified CoC λ centre; `_coc_adjust_normal_bounds` NORMAL λ window `[v112±0.005]` |"
+C0320,docs/DLD_GASLab.md,190,dcb7099745,,"| `co_low_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC idle CO ceiling; NORMAL CO max |"
+C0321,docs/DLD_GASLab.md,191,ffa02ff9b2,,"| `co_high_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC 2500 RPM CO ceiling; read by no rule (the CAM_MAP rich-CO floor is the fixed 1.5 %, T-GASA-57) |"
+C0322,docs/DLD_GASLab.md,192,c3b5f81e70,,"| `confidence` | `str` | default `""NONE""` | not a payload field; on the `process()` path gates only the CoC overrides (`co_low_idle`, `target_lambda_v112`; T-GASA-6); off that path `ranking.py` reads it for the ceiling tier (T-AUD-16) |"
+C0323,docs/DLD_GASLab.md,194,41e60b6166,,> Changes from v1: `target_lambda_low` + `target_lambda_high` collapsed to the single `target_lambda_v112`; `co_high_idle` added; `secondary_air_equipped` removed (no consumer).
+C0324,docs/DLD_GASLab.md,198,fa482b1d2e,NON_DOMAIN,## 6. `rule_engine.py`
+C0325,docs/DLD_GASLab.md,203,02f9eef498,,Step 1: validity = sample_validity(reading)
+C0326,docs/DLD_GASLab.md,205,b1a5111f3b,,"Step 2: _definitive_match(...) — first decisive verdict wins, in order:"
+C0327,docs/DLD_GASLab.md,206,c574b7fead,,"a. low-triangle air ingress              → (EXHAUST_AIR_LEAK, EXTERNAL_O2_SUSPECT)"
+C0328,docs/DLD_GASLab.md,207,1deb38d01d,,b. EXTERNAL_O2_SUSPECT leak + fuel_trim   → leak (trim>8) / SAMPLE_INVALID (trim≤8)
+C0329,docs/DLD_GASLab.md,209,9327db5cea,,"d. coolant (87): co2≤12, hc≥300, block_test_passed → COOLANT_LEAK_INTERNAL"
+C0330,docs/DLD_GASLab.md,210,df70f96fd4,,"e. masking (85): hc>1000, o2>3, nox<50 → IGNITION_MISFIRE (no cylinder gate; GASWIKI-04 §4.8, T-GASA-9)"
+C0331,docs/DLD_GASLab.md,211,88ca1c9b5d,,"f. cam-timing (82): hc>1000, o2>2, co>0 → CAM_TIMING_RETARDED_MAF / CAM_TIMING_ADVANCED"
+C0332,docs/DLD_GASLab.md,214,21b187f4a3,,"h. collision (80): co>0.45, o2>2 → RICH_MISFIRE / EXHAUST_AIR_LEAK"
+C0333,docs/DLD_GASLab.md,215,8efbe2b1b3,,"i. rich-timing (40, needs reading_high) → CAM_TIMING_RETARDED_MAP"
+C0334,docs/DLD_GASLab.md,216,e91b1ffb30,,SAMPLE_INVALID and COOLANT_LEAK_INTERNAL are excluded from Step 3.
+C0335,docs/DLD_GASLab.md,218,e0d73c3199,,Step 3: bound matching (_matching_fault_candidates) — faults whose 6-gas signature matches
+C0336,docs/DLD_GASLab.md,221,9081a7c371,,O2_SENSOR_BIASED_LOW   → _calibrate_o2_bias_low_bounds (wideband)
+C0337,docs/DLD_GASLab.md,222,c7e688b23f,,O2_SENSOR_BIASED_HIGH  → _calibrate_o2_bias_high_bounds (wideband)
+C0338,docs/DLD_GASLab.md,224,5c81fd8c0d,,"Step 4: apply_differentiators(...) — DNA gates, dna-type/rpm edges, and the full"
+C0339,docs/DLD_GASLab.md,225,98e13257f6,NON_DOMAIN,RPM-differential family separation (LLD §6) when reading_high is present.
+C0340,docs/DLD_GASLab.md,227,235ea72d30,,"Step 5: rank by _candidate_rank = (signature_type == ""catch_all"", _specificity);"
+C0341,docs/DLD_GASLab.md,231,01746333b3,,"Helper functions: `_specificity`, `_candidate_rank`, `_is_low_triangle_exhaust_air_leak`, `_is_external_o2_suspect_leak`, `_signature_values`, `_signature_matches`, `_coc_adjust_normal_bounds`, `_calibrate_o2_bias_low_bounds`, `_calibrate_o2_bias_high_bounds`, `_matching_fault_candidates`, `_resolve_candidates`, `_definitive_match`."
+C0342,docs/DLD_GASLab.md,235,e75f64c9c2,NON_DOMAIN,## 7. `resolution.py`
+C0343,docs/DLD_GASLab.md,241,a08471861b,,"Euro/CoC helpers: `EuroThresholds` NamedTuple, `_euro_thresholds(dna)`, `_CAM_MAP_CO_FLOOR_2500 = 1.5` (fixed; no `co_high_idle` override, T-GASA-57). Family sets: `_CAM_TIMING_SIGNATURES`, `_MISFIRE_FAMILY_SIGNATURES`. `HC_IGNITION_MISFIRE_FLOOR = 1000`."
+C0344,docs/DLD_GASLab.md,245,c5a6914977,NON_DOMAIN,## 8. `ontology_loader.py`
+C0345,docs/DLD_GASLab.md,247,375f895b3d,,"`load_ontology(path=None) → dict` reads `gaslab/data/gas_lab_ontology.yaml`, `yaml.safe_load`, validates the 5 required top-level keys (`version`, `scope`, `validity_gates`, `reasoning_grammar`, `faults`), raises `OntologyLoadError(RuntimeError)` (carrying `path` + `detail`) on any failure."
+C0346,docs/DLD_GASLab.md,251,fb61cea7d0,NON_DOMAIN,## 9. `audits.py`
+C0347,docs/DLD_GASLab.md,253,83c271cc8b,,"`find_uncovered_overlaps(ontology) → list[tuple[str, str]]` — fault pairs overlapping in all 6 gas dimensions with neither `dna_gate` nor `differentiator_edges` (catch-alls and `SAMPLE_INVALID` excluded). `parse_vocabulary_thresholds(vocab_md) → dict` — parses the `### 10.1`–`### 10.7` fenced YAML blocks from `GAS_VOCABULARY.md` for the wiki-drift guard; raises `ValueError` if the table format changes."
+C0348,docs/DLD_GASLab.md,257,91e81a0b54,NON_DOMAIN,## 10. `family_map.py`
+C0349,docs/DLD_GASLab.md,259,08a15c2e9c,,"`CANONICAL_FAMILIES` (frozenset of 13 fusion families mirrored from COMLabSimple) and `SIGNATURE_TO_FAMILY` (exhaustive `ChemicalSignature` → family map across all 34 values). Local mirror, no cross-lab import. Used by `test_family_map.py`, not by `process()`."
+C0350,docs/DLD_GASLab.md,263,dfa594cecd,NON_DOMAIN,## 11. `gas_lab_ontology.yaml` Schema
+C0351,docs/DLD_GASLab.md,266,38aa5d6ae5,,"version: ""1.0""                                # NB: header still reads 32/1.0; carries 34 faults (coder cleanup)"
+C0352,docs/DLD_GASLab.md,267,5540e7615b,,"scope: ""Petrol 1990-2010 / 5-gas / warm-only"""
+C0353,docs/DLD_GASLab.md,269,ae9d5c5502,,"exhaust_gas_triangle: { sum_valid_min: 14.0, sum_valid_max: 16.0, sum_external_o2_max: 18.0 }"
+C0354,docs/DLD_GASLab.md,270,93e5d7fb3b,,dilution_screen:      { co_plus_co2_floor: 6.0 }
+C0355,docs/DLD_GASLab.md,272,ace25e43da,,"collision_rule:    { co_tier_max: 0.3, co_tier_max_no_cat: 1.5, o2_threshold: 2.0, leak_co_co2_max: 15.0, rich_lambda_max: 1.0, rich_co_min: 1.0, hc_max: 100 }"
+C0356,docs/DLD_GASLab.md,273,801ab3dd4e,,"masking_rule:      { hc_threshold: 1000, o2_threshold: 3.0, nox_threshold: 50 }"
+C0357,docs/DLD_GASLab.md,274,4200927b56,,"cam_timing_rule:   { hc_threshold: 1000, o2_threshold: 2.0 }     # was wrong_valve_timing_rule"
+C0358,docs/DLD_GASLab.md,275,51db37f413,,"coolant_intrusion_rule: { co2_threshold: 12.0, hc_threshold: 300.0 }  # priority 87"
+C0359,docs/DLD_GASLab.md,282,17fb5a4b55,,"co2: { min: <float>, max: <float> }"
+C0360,docs/DLD_GASLab.md,283,9e0db2def4,,"o2:  { min: <float>, max: <float> }"
+C0361,docs/DLD_GASLab.md,292,78190b8191,,"All 34 v1/v2 faults carry `operating_state: STABILIZED_IDLE`; the high-idle (2500 RPM) discriminators run off `reading_high`, not a separate operating state."
+C0362,docs/DLD_GASLab.md,296,d02c3e9557,NON_DOMAIN,## 12. Test Coverage
+C0363,docs/DLD_GASLab.md,303,5332a8d212,,"├── unit/            test_brettschneider, test_classify_top3, test_contracts, test_dna_view,"
+C0364,docs/DLD_GASLab.md,306,fe1a4439c9,,"│                    test_t_p8_7_hc_discriminator, test_validators, test_validity_gates"
+C0365,docs/DLD_GASLab.md,312,3194e2f10b,,"| `unit/test_brettschneider.py` | Stoich near-unity, 5-gas, rich/stoich/lean sweep, custom `Hcv`, NOx correction |"
+C0366,docs/DLD_GASLab.md,313,9139118217,,"| `unit/test_contracts.py` | 34 enum values, `GasReading` validation, `GasLabPayload` (incl. `lambda_measured`), constants |"
+C0367,docs/DLD_GASLab.md,314,3c1da53ecc,,"| `unit/test_validity_gates.py` | triangle (VALID/EXT_O2_SUSPECT/INVALID), dilution floor, combined |"
+C0368,docs/DLD_GASLab.md,316,724479e69e,,| `unit/test_rule_engine_reachability.py` | every one of the 34 signatures reachable by some input |
+C0369,docs/DLD_GASLab.md,318,8d1347e107,,| `unit/test_t_p8_7_hc_discriminator.py` | HC-direction discriminator for the timing/misfire family |
+C0370,docs/DLD_GASLab.md,319,660774b3bf,,"| `unit/test_classify_top3.py`, `unit/test_rank_candidates.py` | GASLabSimple ranking path (out-of-scope module) |"
+C0371,docs/DLD_GASLab.md,320,b683908fee,,| `unit/test_family_map.py` | 34-signature → family map exhaustive + family vocabulary |
+C0372,docs/DLD_GASLab.md,322,91ca8d042d,,"| `unit/test_dna_view.py` | 13 required/optional fields, frozen, validation errors |"
+C0373,docs/DLD_GASLab.md,323,54a45b8740,,"| `unit/test_ontology.py` | YAML parses, 34 faults, citations, validity gates match wiki, 6 DNA gates |"
+C0374,docs/DLD_GASLab.md,324,6e33e43e15,,"| `unit/test_validators.py` | collision audit, masking override, boundary grid, wiki-drift guard, DNA gates, 34-value coverage, catch-all flag |"
 C0375,docs/BDD_GASLab.md,3,5fc6ba9c94,,**Version:** 1.0
 C0376,docs/BDD_GASLab.md,4,44f993fb07,NON_DOMAIN,**Date:** 2026-06-10
 C0377,docs/BDD_GASLab.md,6,a0622b626f,,"**Code baseline:** GASLab v2.1 (34-value surface, dual-RPM input)"
 C0378,docs/BDD_GASLab.md,8,a02d3d8b76,NON_DOMAIN,"These are **executable specifications** for GASLab's observable behaviour at the `gaslab.process.process()` boundary. Each scenario is declarative — it states what the system does for a given exhaust reading and DNA view, never how. Every feature names the test module that exercises it, so the scenarios stay honest against `pytest`. Numeric values are illustrative of the documented bands (see LLD §4, §6); they are not new thresholds."
 C0379,docs/BDD_GASLab.md,13,52fc7e32f0,,- **A high-idle reading** = an optional second reading taken at 2500 RPM (`reading_high`).
 C0380,docs/BDD_GASLab.md,14,4de4ea5fb1,,- **A DNA view** = the 13-field `GasLabDnaView` slice for the vehicle.
-C0381,docs/BDD_GASLab.md,24,e072bee68c,,Given a reading whose CO + CO2 + O2 sums to between 14 and 16
+C0381,docs/BDD_GASLab.md,24,5318ec71a1,,Given a reading whose CO + CO2 + O2 sums to at least 14 and at most 17.5
 C0382,docs/BDD_GASLab.md,25,624c0af34d,,And CO + CO2 is above the 6% dilution floor
 C0383,docs/BDD_GASLab.md,31,f6c7676fac,,Given a reading whose CO + CO2 + O2 is below 14 or above 18
-C0384,docs/BDD_GASLab.md,32,0c7f8d9a5d,,"And a sum below 14 does not match the EXHAUST_AIR_LEAK bounds for HC, CO and O2"
-C0385,docs/BDD_GASLab.md,33,5b537b3ec6,NON_DOMAIN,"(a matching low-sum reading returns EXHAUST_AIR_LEAK first, T-AUD-16)"
-C0386,docs/BDD_GASLab.md,39,261414a539,,Given a reading whose CO + CO2 + O2 sums to between 16 and 18
+C0384,docs/BDD_GASLab.md,32,711270c54a,,"And a sum below 14 does not match the EXHAUST_AIR_LEAK bounds for HC, CO and O2, or has CO + CO2 at or below 6"
+C0385,docs/BDD_GASLab.md,33,9012268e7e,,"(a matching low-sum reading with CO + CO2 above 6 returns EXHAUST_AIR_LEAK first, T-AUD-16, T-GASA-1)"
+C0386,docs/BDD_GASLab.md,39,92d42c4aa8,,Given a reading whose CO + CO2 + O2 sums to above 17.5 and at most 18
 C0387,docs/BDD_GASLab.md,41,7b2b8cd3b7,,Then sample_validity is EXTERNAL_O2_SUSPECT
 C0388,docs/BDD_GASLab.md,46,cdb2353a8e,,But CO + CO2 is at or below 6%
 C0389,docs/BDD_GASLab.md,60,0e238a2f2c,,Then lambda_chem is approximately 1.000
@@ -465,7 +465,7 @@ C0463,docs/ADR_GASLab.md,158,6bc3c3e4f2,,## ADR-0007: Retire `WRONG_VALVE_TIMING
 C0464,docs/ADR_GASLab.md,160,17d648191c,NON_DOMAIN,**Status:** Accepted (2026-06-03)
 C0465,docs/ADR_GASLab.md,162,06df4e9c9e,,"**Context.** The single `WRONG_VALVE_TIMING` value conflated distinct, separately diagnosable cam-timing states. Source research (the 1990–2010 petrol-timings document) describes five first-class timing states: two ignition (retained) and three cam-system-specific."
 C0466,docs/ADR_GASLab.md,164,b2e4437b54,,"**Decision.** Retire `WRONG_VALVE_TIMING` and add `CAM_TIMING_RETARDED_MAP`, `CAM_TIMING_RETARDED_MAF`, and `CAM_TIMING_ADVANCED`, bringing the contract surface to **34** values. These states are marked `SPECIFIC`, not `DEFINITIVE`: the tailpipe cannot prove cam phase alone. The GASLab enum and ontology are revised first; the canonical `OBD_VOCABULARY.md §17` mirror, `SEMANTIC_CONTRACT.md`, and the COMLab schema are updated in a **coordinated cross-lab change**. Until that lands, the GASLab side is intentionally divergent."
-C0467,docs/ADR_GASLab.md,169,d96231fbd9,,"- Negative: a temporary, deliberate enum divergence between GASLab (34) and the COMLab-side mirror (32) until the breaking change is coordinated — tracked, not silent."
+C0467,docs/ADR_GASLab.md,169,482917702c,,"- Negative: a temporary, deliberate enum divergence between GASLab and the COMLab-side mirror until the breaking change was coordinated — tracked, not silent (resolved: both `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` now declare all 35 values — 34 fault signatures + `UNCLASSIFIED`)."
 C0468,docs/ADR_GASLab.md,173,1b7a632aba,NON_DOMAIN,1. *Keep `WRONG_VALVE_TIMING` and sub-type it with a side field.* Rejected — adds a field with no clean consumer and hides three diagnoses behind one label.
 C0469,docs/ADR_GASLab.md,174,27f6308eb5,NON_DOMAIN,2. *Add the three states but keep `WRONG_VALVE_TIMING` as an alias.* Rejected — leaves a dead enum value and stale routing.
 C0470,docs/ADR_GASLab.md,176,2dd10a9b3f,,"**References.** `wiki/CHANGE_v2.1_timing_taxonomy.md`; `GAS_VOCABULARY §3, §21`; ADR-0008."
@@ -492,12 +492,19 @@ C0490,docs/ADR_GASLab.md,240,388023bbf5,NON_DOMAIN,2. *Make the half-width confi
 C0491,docs/ADR_GASLab.md,242,e75dc7d9c2,NON_DOMAIN,**References.** `LLD_GASLab §8`; `DLD_GASLab §5`; `GAS_VOCABULARY §11`; `rule_engine._coc_adjust_normal_bounds`.
 C0492,docs/ADR_GASLab.md,246,663e5faded,NON_DOMAIN,## ADR-0011: `confidence` is carried and gates only the per-vehicle CoC overrides
 C0493,docs/ADR_GASLab.md,250,36290c8c4b,NON_DOMAIN,**Context.** `GasLabDnaView.confidence` (`HIGH` / `PARTIAL` / `NONE`) describes how trustworthy the DNA projection is. ADR-0005 rules out using it to weaken fault gates. The question remains whether it should be consumed anywhere in GASLab at all.
-C0494,docs/ADR_GASLab.md,252,644541436f,NON_DOMAIN,"**Decision.** `confidence` is **carried in the DNA view** (it is not a `GasLabPayload` field, so it is not forwarded to COMLab, T-AUD-16) and has exactly one functional use on the `process()` path: `_rich_co_ceiling` uses the per-vehicle `co_high_idle` as the rich-CO ceiling for the `CAM_TIMING_RETARDED_MAP` branch **only when `confidence == ""HIGH""`**; otherwise the Euro-scaled default applies. There is no other branching on `confidence` in the canonical pipeline; off it, `ranking.py` reads it for its ceiling tier."
-C0495,docs/ADR_GASLab.md,261,a1da85c1b9,NON_DOMAIN,1. *Ignore `confidence` entirely in GASLab.* Rejected — then `co_high_idle` would be trusted blindly even on a low-confidence lookup.
+C0494,docs/ADR_GASLab.md,252,c993e53a2d,NON_DOMAIN,"**Decision.** `confidence` is **carried in the DNA view** (it is not a `GasLabPayload` field, so it is not forwarded to COMLab, T-AUD-16) and has exactly one functional use on the `process()` path: `_coc_adjust_normal_bounds` applies the per-vehicle `co_low_idle` and `target_lambda_v112` bounds **only when `confidence == ""HIGH""`**; otherwise the §10 defaults apply. `co_high_idle` sets no bound: the `CAM_TIMING_RETARDED_MAP` rich-CO floor is the fixed 1.5 % (T-GASA-57). There is no other branching on `confidence` in the canonical pipeline; off it, `ranking.py` reads it for its ceiling tier."
+C0495,docs/ADR_GASLab.md,261,23ff8af1b2,NON_DOMAIN,"1. *Ignore `confidence` entirely in GASLab.* Rejected — then the per-vehicle CoC bounds (`co_low_idle`, `target_lambda_v112`) would be trusted blindly even on a low-confidence lookup."
 C0496,docs/ADR_GASLab.md,262,7aba1e6c14,NON_DOMAIN,2. *Use `confidence` to weight all per-vehicle overrides.* Rejected — broadens into the heuristic ADR-0005 declines; one explicit gate is enough.
 C0497,docs/ADR_GASLab.md,264,725cb01690,NON_DOMAIN,"**Amendment (2026-11-13, T-GASA-6, F-C2-8).** GAS_VOCABULARY §11 and GASWIKI-02 §2.8 say *all* per-vehicle CoC"
 C0498,docs/ADR_GASLab.md,266,4cbad440ed,,"NORMAL_OPERATION overrides in `rule_engine._coc_adjust_normal_bounds` (`co_low_idle`, `target_lambda_v112`), which"
 C0499,docs/ADR_GASLab.md,267,d1e1cb7bd0,,"before applied at any confidence. This is not alternative 2: it is the one explicit gate, applied to every CoC field,"
 C0500,docs/ADR_GASLab.md,268,acec9e605f,,with no weighting and no effect on fault gates (ADR-0005 stands). Domain truth is the wiki (FIX_PLAN ruling 1).
-C0501,docs/ADR_GASLab.md,270,ee28cc5c60,NON_DOMAIN,"**References.** `LLD_GASLab §7, §9`; `DLD_GASLab §5`; `resolution._rich_co_ceiling`; `rule_engine._coc_adjust_normal_bounds`."
+C0501,docs/ADR_GASLab.md,270,eb7569b8e1,NON_DOMAIN,"**References.** `LLD_GASLab §7, §9`; `DLD_GASLab §5`; `resolution._CAM_MAP_CO_FLOOR_2500` (fixed, T-GASA-57); `rule_engine._coc_adjust_normal_bounds`."
 C0502,docs/ADR_GASLab.md,276,ba72cf90b1,NON_DOMAIN,"New decisions append as **ADR-0012+** with status **Proposed**, then **Accepted** after review. To change an accepted decision, write a new record that **supersedes** the old one (set the old record's status to *Superseded by ADR-####*) — never edit an accepted record in place."
+C0503,docs/LLD_GASLab.md,58,0f21583f6e,,OCV: float        = 0.0175  # Directive 98/69/EC — fuel O/C atomic ratio
+C0504,docs/LLD_GASLab.md,76,c24bdcde46,,co_sum = reading.co2 + reading.co
+C0505,docs/LLD_GASLab.md,77,f0a2522551,,water_term = ((h / 4.0) * 3.5 * reading.co2 / (3.5 * reading.co2 + reading.co) - OCV / 2.0) * co_sum if co_sum > 0 else 0.0
+C0506,docs/DLD_GASLab.md,144,8c4a4e802a,,lambda_4gas = (co2 + co/2 + o2 + water) / ((1 + Hcv/4 − Ocv/2) × carbon_sum)   (Directive 98/69/EC)
+C0507,docs/DLD_GASLab.md,150,263da4ab30,,`hcv` overrides the fuel H/C ratio `Hcv` (1.7261) in the full Brettschneider equation; `None` uses the default.
+C0508,docs/HLD_GASLab.md,208,444e946c12,,- **KR1 (95 % of the synthetic boundary grid):** not enforced yet — tracked in row T-AUD-758.
+C0509,docs/HLD_GASLab.md,209,4655d88049,,- **KR2 (zero cross-lab Python imports):** enforced by `labs/gaslab/tests/unit/test_t_aud_722_kr2_import_isolation.py`.

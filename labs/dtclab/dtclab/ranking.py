@@ -45,10 +45,10 @@ class MatchType(StrEnum):
     Source: DTC_VOCABULARY.md §16 weights → tier mapping.
     """
 
-    DEFINITIVE = "DEFINITIVE"      # wiki: §16 — CONFIRMED / PERMANENT (weight 1.0)
-    INDICATIVE = "INDICATIVE"      # wiki: §16 — PENDING (weight 0.5)
-    MONITOR_WEAK = "MONITOR_WEAK"  # wiki: §16 — Mode $06 CRITICAL_FAIL (0.7) / MARGINAL (0.4)
-    MONITOR_PASS = "MONITOR_PASS"  # wiki: §16 — Mode $06 PASSED (0.0)
+    DEFINITIVE = "DEFINITIVE"      # wiki: 12_ranking_discriminator.md §12.6 — CONFIRMED / PERMANENT (weight 1.0)
+    INDICATIVE = "INDICATIVE"      # wiki: 12_ranking_discriminator.md §12.6 — PENDING (weight 0.5)
+    MONITOR_WEAK = "MONITOR_WEAK"  # wiki: 12_ranking_discriminator.md §12.6 — Mode $06 CRITICAL_FAIL (0.7) / MARGINAL (0.4)
+    MONITOR_PASS = "MONITOR_PASS"  # wiki: 12_ranking_discriminator.md §12.6 — Mode $06 PASSED (0.0)
 
 
 # =============================================================================
@@ -72,9 +72,9 @@ class CandidateScore:
 # DNA gate confidence factors — DTC_VOCABULARY.md §14.2
 # =============================================================================
 
-_DNA_FACTOR_HIGH: float = 1.0     # wiki: §14.2 — gate holds; full confidence
-_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: §14.2 — downgrade (partial DNA)
-_DNA_FACTOR_NONE: float = 0.5     # wiki: §14.2 — pure DTC pattern (no DNA)
+_DNA_FACTOR_HIGH: float = 1.0     # wiki: 12_ranking_discriminator.md §12.6 — gate holds; full confidence
+_DNA_FACTOR_PARTIAL: float = 0.7  # wiki: 12_ranking_discriminator.md §12.6 — downgrade (partial DNA)
+_DNA_FACTOR_NONE: float = 0.5     # wiki: 12_ranking_discriminator.md §12.6 — pure DTC pattern (no DNA)
 
 
 # =============================================================================
@@ -163,7 +163,7 @@ def _dna_factor_for_family(
       - NONE/None → reduced (0.5) — pure DTC-pattern routing
     """
     if family not in family_gates:
-        return 1.0  # wiki: §14.2 — no gate on this family
+        return 1.0  # wiki: 12_ranking_discriminator.md §12.6 — no gate on this family
 
     if dna_view is None:
         return _DNA_FACTOR_NONE  # wiki: §14.3 — None ≡ NONE

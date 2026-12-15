@@ -14,7 +14,7 @@ type it needs is **mirrored locally** as a Pydantic model in
 `comlab/schemas/vocabulary.py`. The cross-lab contract is the **JSON values**, not
 the Python classes; duplicate enum declarations across labs are intentional and
 accepted. The single sanctioned non-lab import is `registry.integration_shim`
-(`fault_atlas_router.py`), a one-way dependency on the repo-root `registry/`
+(`fault_atlas_router.py`), a one-way dependency on `labs/comlab/registry/`
 package — not a sibling lab.
 
 **Consequences.**

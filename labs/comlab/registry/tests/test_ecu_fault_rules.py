@@ -163,16 +163,16 @@ def test_ef003_multi_dtc_coverage():
             assert not missing, f"EF-003: DTC evidence missing codes: {missing}"
 
 
-def test_ef004_p0606_definitive_dtc():
-    """EF-004 must use P0606 DTC at DEFINITIVE tier."""
+def test_ef004_p0606_gating_dtc():
+    """EF-004 must use P0606 DTC at GATING tier."""
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "EF-004":
             found = False
             for dtc in rule.dtc_evidence:
-                if "P0606" in dtc.dtc_codes and dtc.tier == EvidenceTier.DEFINITIVE:
+                if "P0606" in dtc.dtc_codes and dtc.tier == EvidenceTier.GATING:
                     found = True
-            assert found, "EF-004: P0606 DTC not at DEFINITIVE tier"
+            assert found, "EF-004: P0606 DTC not at GATING tier"
 
 
 def test_ef005_multi_dtc_coverage():

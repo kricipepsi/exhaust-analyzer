@@ -118,6 +118,22 @@ def test_mw002_worn_valve_seals_gating():
             assert found, "MW-002: missing WORN_VALVE_SEALS GATING chemistry"
 
 
+def test_t_aud_640_mw001_does_not_reward_low_co2():
+    """T-AUD-640: ring CO2 is 14.5-15.5 % idle, 14.0-15.0 % at 2500 (GASWIKI-06A, T-AUD-639); co2 < 13 is outside the ring band."""
+    rs = _load_ruleset()
+    rule = next(r for r in rs.rules if r.rule_id == "MW-001")
+    low_co2 = [e for e in rule.obd_evidence if e.pid == "co2" and str(e.operator).lower().endswith("lt")]
+    assert low_co2 == [], low_co2
+
+
+def test_t_aud_638_mw002_does_not_reward_low_co2():
+    """T-AUD-638: seal idle CO2 is 14.0-15.0 % (GASWIKI-06A, T-AUD-637); a low-CO2 support marks dilution, not seals."""
+    rs = _load_ruleset()
+    rule = next(r for r in rs.rules if r.rule_id == "MW-002")
+    low_co2 = [e for e in rule.obd_evidence if e.pid == "co2" and str(e.operator).lower().endswith("lt")]
+    assert low_co2 == [], low_co2
+
+
 def test_mw003_coolant_leak_internal_gating():
     """MW-003 must use COOLANT_LEAK_INTERNAL chemistry as GATING."""
     rs = _load_ruleset()

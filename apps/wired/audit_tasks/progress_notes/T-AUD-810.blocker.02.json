@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-810",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-810_logic_fix_overwhelmed_variable_lambda_810(2).md",
+  "date": "2026-12-14",
+  "phase": "implementation",
+  "prior_record": "T-AUD-810.blocker.json",
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification step 3 is not a stable 282. The first after-run printed `1 failed, 281 passed`: the failure was test_p030x_pattern_matches_the_wiki[P0310-False], the wired pin that T-AUD-822 (8f1fd7f7, this row's BASE) broke. Cowork fixed that pin in e4c6589c during the run. The rerun printed `284 passed`. The pre-fix pin still fails against the current tree and does not import gaslab, so this row did not cause the failure.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-810_logic_fix_overwhelmed_variable_lambda_810(2).md:104",
+      "task_says": "- Step 3: `282 passed`, unchanged from the base. A failure is a hand-back stop (b) naming the test.",
+      "tree_says": "FAILED ::test_p030x_pattern_matches_the_wiki[P0310-False] - AssertionError: a...",
+      "settling_command": "cd C:/4DApp/repo && git show 8f1fd7f7:apps/wired/tests/test_t_coma_12_lift_margin_p030x.py > C:/4DApp/recheck/T-AUD-810/wired_old/test_t_coma_12_old.py && cd apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q -rf --rootdir=. C:/4DApp/recheck/T-AUD-810/wired_old/test_t_coma_12_old.py",
+      "settling_output": "FAILED ::test_p030x_pattern_matches_the_wiki[P0310-False] - AssertionError: a...\n1 failed, 12 passed in 0.83s\n(current tree, wired suite with this row's change: 284 passed in 44.39s)",
+      "severity": "soft",
+      "chosen_interpretation": "Did not stop: the failure is T-AUD-822's pin, already fixed by Cowork in e4c6589c. Recorded the wired after-count as 284 passed (282 + the pin's added cases), with no failure caused by this row.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1, R2 and R3(a)-(c) implemented and committed as 15b5acbc; probe NOREPRO D8; gaslab 351 passed, 1 skipped, 4 deselected; wired 284 passed"
+  ],
+  "not_done": [
+    "Cowork ruling on the wired count"
+  ],
+  "cheats_declined": [
+    "Did not edit the probe or the wired pin; did not reword the test asserts to quiet ruff S101"
+  ],
+  "dispatch_rounds_spent": 2
+}

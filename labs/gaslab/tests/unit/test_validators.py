@@ -170,12 +170,11 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("FLAT_CAMSHAFT", "WORN_PISTON_RINGS"),
         ("O2_SENSOR_BIASED_LOW", "WORN_PISTON_RINGS"),
     }
-    # Unresolved in v1, visible since T-GASA-10 (F-C2-13) stopped counting note-only edges.
-    # EGR_DILUTION_MISFIRE's gate is requires_dtc, which resolution.py does not consume in v1
-    # (GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE); its rpm_differential edge is a note. Ledger row T-GASA-F13.
-    KNOWN_UNRESOLVED_V1: set[tuple[str, str]] = {
-        ("EGR_DILUTION_MISFIRE", "INCOMPLETE_COMBUSTION"),
-        ("EGR_DILUTION_MISFIRE", "RICH_MISFIRE"),
+    # DTC-gated faults (requires_dtc: true, today EGR_DILUTION_MISFIRE) cannot collide at
+    # classification: rule_engine._matching_fault_candidates never matches them, and gaslab v1
+    # has no DTC input (GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE). T-AUD-506.
+    dtc_gated = {
+        name for name, entry in ontology.get("faults", {}).items() if entry.get("requires_dtc")
     }
 
     uncovered = find_uncovered_overlaps(ontology)
@@ -186,7 +185,9 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         if name_a in CATCH_ALL_EXEMPT or name_b in CATCH_ALL_EXEMPT:
             continue
         pair = (name_a, name_b) if name_a < name_b else (name_b, name_a)
-        if pair in REASONING_RESOLVED or pair in KNOWN_NEAR_IDENTICAL or pair in KNOWN_UNRESOLVED_V1:
+        if name_a in dtc_gated or name_b in dtc_gated:
+            continue
+        if pair in REASONING_RESOLVED or pair in KNOWN_NEAR_IDENTICAL:
             continue
         spec_a = _specificity(name_a, faults)
         spec_b = _specificity(name_b, faults)
@@ -235,10 +236,9 @@ def test_masking_rule_overrides_all_lean_misfires(ontology: dict) -> None:
         f"Bound matching should produce LEAN_MISFIRE, got {chem_lm}"
     )
 
-    # RICH_MISFIRE pattern — wiki: GAS_WIKI §7.6
-    # co > 0.45 triggers collision rule → RICH_MISFIRE
+    # RICH_MISFIRE pattern — wiki: GASWIKI-05 FAULT_RICH_MISFIRE (HC high, CO > 1.0 %, O2 > 2.0 %, lambda 0.923 < 1.0)
     reading_rm = GasReading(
-        hc=500, co=2.0, co2=10.0, o2=4.0, nox=50,
+        hc=500, co=5.0, co2=8.8, o2=2.2, nox=50,
     )
     chem_rm, _ = classify(reading_rm, dna, engine_state, ontology)
     assert chem_rm == ChemicalSignature.RICH_MISFIRE, (
@@ -495,7 +495,7 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
         # CAM_TIMING_RETARDED_MAF: escape masking rule (nox >= 50) and collision
         # rule (WVT priority 82 fires first).  wiki: GAS_WIKI §8.6
         "CAM_TIMING_RETARDED_MAF": GasReading(
-            hc=1200, co=0.6, co2=10.0, o2=4.5, nox=80,
+            hc=1200, co=0.6, co2=10.0, o2=3.49, nox=80,  # T-AUD-549: λ 1.130
         ),
         # CAM_TIMING_ADVANCED: escape invalid triangle range (vol_sum >= 14.0)
         # and collision rule.  wiki: GAS_WIKI §8.6
@@ -538,12 +538,20 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     chem, _ = classify(coolant_probe, dna_default, engine_state, ontology, block_test_passed=True)  # wiki: GAS_WIKI §8.7
     seen.add(chem.value)
 
+    # 7. UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor.
+    unclassified_probe = GasReading(hc=15000, co=12.0, co2=4.0, o2=0.1, nox=10)
+    chem, _ = classify(unclassified_probe, dna_default, engine_state, ontology)
+    seen.add(chem.value)
+
+    # T-AUD-506: requires_dtc faults are never matched (gaslab v1 has no DTC input), so they
+    # must be exactly the values not emitted.
+    dtc_gated = {name for name, entry in ontology["faults"].items() if entry.get("requires_dtc")}
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
-    assert len(seen) == 35, (
-        f"Only {len(seen)}/35 ChemicalSignature values seen. "
-        f"Missing ({len(missing)}): {sorted(v.value for v in missing)}"
+    assert missing == dtc_gated, (
+        f"Only {len(seen)}/{len(all_values)} ChemicalSignature values seen. "
+        f"Missing ({len(missing)}): {sorted(v.value for v in missing)}; DTC-gated: {sorted(dtc_gated)}"
     )
 
 

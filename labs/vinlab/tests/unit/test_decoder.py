@@ -404,7 +404,7 @@ class TestDbRowPath:
         dna = decoder.decode_vin_payload("WBA4W9C5ZLYYYYYYY")
         assert dna.model_year == 1990
         assert dna.confidence == "PARTIAL"
-        assert dna.euro_emission_category == "EURO_1"
+        assert dna.euro_emission_category is None
         assert dna.rated_rpm is None
         assert dna.idle_rpm_low is None
 
@@ -522,10 +522,10 @@ class TestHeuristicBanks:
     """T-FX-7: heuristic config wires into number_of_banks."""
 
     def test_heuristic_v_engine_emits_two_banks(self, decoder):
-        """SCFDAM2S1A1234567 — Aston Martin, heuristic → V12 → 2 banks."""
+        """SCFDAM2S1A1234567 — Aston Martin, heuristic → V8 (> 5.0 L fallback, T-AUD-429) → 2 banks."""
         dna = decoder.decode_vin_payload("SCFDAM2S1A1234567")
-        assert dna.cylinder_count == 12, (
-            f"expected 12, got {dna.cylinder_count}"
+        assert dna.cylinder_count == 8, (
+            f"expected 8, got {dna.cylinder_count}"
         )
         assert dna.number_of_banks == 2, (
             f"expected 2 banks, got {dna.number_of_banks}"

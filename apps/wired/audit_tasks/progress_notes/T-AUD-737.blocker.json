@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-737",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-737_dtclab_csv_cases_run_737(2).md",
+  "date": "2026-12-13",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Probe F-P3-3 counts rows where the helper _build_ff_from_row returns None, not the test's early return; replacing only the early return leaves it at 64.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-737_dtclab_csv_cases_run_737(2).md:64",
+      "task_says": "1. Step 1 prints early-return 0.",
+      "tree_says": "early = [tc._make_row_id(r) for r in rows if not parse_dtc_cell(r.get(\"dtcs\", \"\")) and tc._build_ff_from_row(r) is None]",
+      "settling_command": "grep -n 'is None' audit/recheck_20261213/probes_P1-P5/F-P3-3.py",
+      "settling_output": "early = [... if not parse_dtc_cell(r.get(\"dtcs\", \"\")) and tc._build_ff_from_row(r) is None]",
+      "severity": "soft",
+      "chosen_interpretation": "_build_ff_from_row returns the empty raw freeze frame {} (the input DTCLab then receives) instead of None; the test runs DTCLab on ([], {}) and asserts FreezeFrameIncompleteError; the case-2 default-FF branch tests `not ff`. Probe not edited.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The dtclab suite base count is 599 passed, not the 594 the task states.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-737_dtclab_csv_cases_run_737(2).md:106",
+      "task_says": "- Step 2: `passed` and no `failed` or `error` (base `594 passed`).",
+      "tree_says": "599 passed in 5.35s",
+      "settling_command": "cd labs/dtclab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "599 passed in 5.35s",
+      "severity": "soft",
+      "chosen_interpretation": "Use 599 as the base; require all passed and no failed/error after the change.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline captured: BASE 8f26aef1, probe 64, suite 599 passed"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit probe F-P3-3", "Did not fill the 64 rows with a default freeze frame to make DTCLab return a payload"],
+  "dispatch_rounds_spent": 1
+}

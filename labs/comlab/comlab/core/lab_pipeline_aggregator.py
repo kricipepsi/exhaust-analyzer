@@ -304,7 +304,7 @@ class LabPipelineAggregator:
             catalyst_efficiency_index_pct=None,
             lambda_perception_delta=0.0,
             o2_sensor_bias_verdict=None,
-            severity_level="OPTIMAL_HEALTH",
+            severity_level="NOT_ASSESSED",
         )
 
         enrichment = FaultEnrichment(
@@ -395,11 +395,15 @@ class LabPipelineAggregator:
         except ValueError:
             horizon = Horizon.MODERN  # lld: §6.1 — safe default
         horizon_lit: HorizonLit = horizon.value  # type: ignore[assignment]
+        # T-AUD-671 D5: a directive that suppresses OBD live PIDs (cranking, will-not-start) makes every downstream
+        # read (perception lambda, trim delta, the sanitized payload) see a no-OBD car, as the fatal gates already do.
+        if request.obd_live_data is not None and route_symptom(request.symptom_dna).suppress_obd_live_pids:
+            request = request.model_copy(update={"obd_live_data": None})
 
         # -- Perception-contradiction detector (runs before Stage B) --
         # WHY: Stage B needs the sensor-bias evidence before router pruning;
         # OBD lambda is the ECU perception channel, with GAS λ only as no-OBD fallback.
-        # wiki: Sensor_Fault_Family.md §Lambda Truth filter
+        # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
         # lld: T-FX-6 — data_flow_report.md §4 OBDLab OUT
         # T-FX-7: OBD lambda wins when present; fall back to GASLab measured λ for no-OBD cars
         era_tolerance = self._lambda_tolerance_for_horizon(horizon)
@@ -411,7 +415,12 @@ class LabPipelineAggregator:
         gas = request.gas_lab_output
         perception_lambda = select_perception_lambda(
             normalized_obd_lambda=obd_lambda_val,
-            lambda_measured=gas.lambda_measured if gas is not None else None,
+            # T-AUD-671 D6: a present OBD channel with a frozen (None) lambda must not fall back to gas.
+            lambda_measured=(
+                gas.lambda_measured
+                if gas is not None and request.obd_live_data is None
+                else None
+            ),
         )
         # T-COMA-2: a non-starter without gas has no chemistry truth, so both lambda detectors are inert.
         perception_result = PerceptionContradictionResult(

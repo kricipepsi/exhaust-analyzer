@@ -1,0 +1,50 @@
+# T-AUD-779 — Logic Audit Area Report: lab contract modules
+
+- **Row:** `T-AUD-779`
+- **Tip SHA:** `00648c3c` (`git rev-parse --short=8 HEAD`); the task pinned P1 on `b2f3636c`, and P1 is equal here (15 files, 1611 lines)
+- **Scope command:** `C:/4DApp/.venv/Scripts/python.exe -X utf8 audit/logic_20261213/check_area.py T-AUD-779 --list` (15 files, 1611 lines)
+- **Charter:** `audit/logic_20261213/CHARTER.md` (boundaries B2, B4, B5, B6; defect classes 1-7; lead L1)
+- **Consumer mirrors read as reference (R1):** `labs/comlab/comlab/schemas/ingestion.py`, `labs/comlab/comlab/schemas/vocabulary.py`, `labs/comlab/registry/shim/payload_mirrors.py`; the projections in `apps/wired/wired/composition.py` (`_build_gas_dna_view`, `_run_obdlab`, `_build_obd_dna_view`, `_build_dtc_dna_view`)
+
+## Modules read
+
+| module | lines | what it decides | boundaries |
+|---|---|---|---|
+| `labs/dnalab/dnalab/models.py` | 108 | `VehicleDNA` (VinDNA + SymptomDNA + session metadata); `to_json_payload` is the dict the composition reads `vin_dna`/`symptom_dna` from; `from_json_payload` gates on `SCHEMA_VERSION == "1.2"` (no production caller). | B2 |
+| `labs/dtclab/dtclab/schemas/__init__.py` | 1 | Package docstring only. | B6 |
+| `labs/dtclab/dtclab/schemas/dna_view.py` | 98 | `DtcLabDnaView` and its mirror enums (`AirMeteringStrategy` MAF/MAP_SPEED_DENSITY/HYBRID, `ResolvedHorizon` with `HORIZON_CLASSIC`, `EuroEmissionCategory` with `UNKNOWN`); the composition maps VINLab values onto them (`composition.py:735-778`). | B2, B6 |
+| `labs/dtclab/dtclab/schemas/freeze_frame.py` | 96 | `FreezeFrameRecord`: 12 mandatory Mode $02 PIDs, 7 optional PIDs, 7 derived `ff_*` flags (default False); field names, bounds and optionality equal the COMLab mirror. | B6 |
+| `labs/dtclab/dtclab/schemas/mode06_result.py` | 30 | `Mode06MonitorResult` and `MID_KEY_PATTERN`; equal to the COMLab mirror (`Mode06MonitorState` is aliased to `Mode06Status` there, same 4 members). | B6 |
+| `labs/dtclab/dtclab/schemas/payload.py` | 110 | `DTCLabPayload`: DTC lists checked with `fullmatch(DTC_REGEX)`, routing tags against the 17-member enum, Mode $06 keys against `MID_KEY_PATTERN`; stricter than the COMLab mirror, which only adds list defaults. | B6 |
+| `labs/dtclab/dtclab/schemas/vocabulary.py` | 118 | `DTCRoutingTag` (17 members, equal to COMLab), `Mode06MonitorState`, `FuelSystemStatus`, `HistoricalFaultContext` (all equal to COMLab), `DTC_REGEX`, `DTC_CONFIDENCE_WEIGHTS`; `DTCSeverityClass` and `DTCState` have no reader. | B6 |
+| `labs/gaslab/gaslab/contracts.py` | 205 | Brettschneider constants, `ChemicalSignature` (35 members, equal to COMLab), `SampleValidity`, `EngineStateBucket` (GASLab input, adds `CRANKING`), `GasReading` envelope checks, `GasLabPayload` bounds (equal to the COMLab mirror; `high_idle_co2/o2/nox` unmirrored by design). | B4 |
+| `labs/gaslab/gaslab/dna_view.py` | 40 | `GasLabDnaView`: 13 fields, string-typed vocabulary fields (`induction_type` is `"forced"` or the VINLab value; `upstream_o2_type` is read only by a `"wideband"` substring test). | B2, B4 |
+| `labs/obdlab/obdlab/schemas/__init__.py` | 39 | Re-exports of the OBDLab DNA view, payload and vocabulary. | B5 |
+| `labs/obdlab/obdlab/schemas/dna_view.py` | 77 | `ObdLabDnaView` (O2 sensor type, air metering, induction, RPM targets, confidence) built by `_build_obd_dna_view`; `ObdEmissionsView` has no reader. | B2, B5 |
+| `labs/obdlab/obdlab/schemas/payload.py` | 125 | `OBDLivePayload` (31 fields): bounds equal to the COMLab mirror and the UI widgets (`engine_rpm` 0-8000, ECT -40..140, MAF 0-655.35, trims -100..99.22); `control_module_voltage_v` defaults to 14.0 and `fuel_system_status` is required. | B5 |
+| `labs/obdlab/obdlab/schemas/vocabulary.py` | 123 | `RpmStateBucket`, `TrimAnalyticsGate`, `FuelSystemStatus` (+ `from_wire`), `O2FailureMode`, `VEValidity`, `NodeMAF/MAPStatus`, `O2NormalizationMode`; every mirrored enum equals its COMLab member set. | B5 |
+| `labs/symptomlab/symptomlab/models.py` | 111 | `SymptomDNA` + `EnvironmentalConditions` enums (`engine_state` `will_not_start` is the COMLab non-starter key, B4); `from_json` checks enum membership only (no production caller). | B4 |
+| `labs/vinlab/vinlab/models.py` | 330 | `VinDNA` dataclass and its 9 enums (member sets equal to COMLab); unknown displacement/cylinders are the `0.0`/`0` sentinels, which `_build_metadata` maps to `None` (B2); `resolved_horizon` is always set by `decoder.py:742`, so `_derive_horizon_from_euro` runs only in `from_json` (no production caller). | B2 |
+
+## Leads
+
+- **L1 — CONFIRMED (D1, D2):** All 22 mirrored enum pairs have equal member sets, and the bounds of `GasLabPayload`, `DTCLabPayload`, `FreezeFrameRecord` and `Mode06MonitorResult` equal their COMLab mirrors (field-by-field diff of `model_fields`). The drift is in `OBDLivePayload`: `labs/obdlab/obdlab/schemas/payload.py:112` declares `control_module_voltage_v: float = 14.0` where the mirror (`labs/comlab/comlab/schemas/ingestion.py:346`) is `float | None = None` (D1), and `labs/obdlab/obdlab/schemas/payload.py:100` declares `fuel_system_status` required where the mirror (`ingestion.py:372`) is `FuelSystemStatus | None = None` (D2). The producer cannot express "unmeasured", so OBDLab fills a value (T-AUD-674 D1, D2 own the fill sites). `registry/shim/payload_mirrors.py` mirrors no lab contract field (only `session_id` and `user_input_echo_audit`), so it has no drift for this area.
+
+## Defects
+
+| id | class | location | severity | repro | summary |
+|---|---|---|---|---|---|
+| D1 | 3 | `labs/obdlab/obdlab/schemas/payload.py:112` | MEDIUM | `audit/logic_20261213/probes/T-AUD-779/D1.py` | Observed: `OBDLivePayload.control_module_voltage_v` is `float` with default `14.0`, so a UI payload with no voltage (the UI has no such widget) reaches the COMLab mirror as `14.0` V through `diagnose`. Expected: an unmeasured rail stays `None`. Source: CHARTER B5 ("Unmeasured `control_module_voltage_v` stays `None`", NOT ENFORCED), the mirror `ingestion.py:346` (`float | None = None`). The verdict does not change: the VPWR gate is off by default (`perception_contradiction.py:134`) and 14.0 V is in band. The translator fill (`sensor_signal_translator.py:258`) is T-AUD-674 D1. |
+| D2 | 5 | `labs/obdlab/obdlab/schemas/payload.py:100` | MEDIUM | `audit/logic_20261213/probes/T-AUD-779/D2.py` | Observed: `OBDLivePayload(fuel_system_status=None)` raises `ValidationError`; the field is required. Expected: `None` accepted, as the COMLab mirror does (`ingestion.py:372`, `FuelSystemStatus | None = None`, read by `integration_shim._open_loop`, which treats `None` as unknown). The required field is why `pid_ingestion_validator.py:222` fabricates `CL` (T-AUD-674 D2, HIGH); a fix there alone fails here. The same non-optional pattern holds for the unmirrored `calculated_engine_load_pct` (`:44`), `intake_air_temp_c` (`:106`) and `throttle_pos_pct` (`:109`). |
+| D3 | 5 | `labs/obdlab/obdlab/schemas/payload.py:9` | LOW | `audit/logic_20261213/probes/T-AUD-779/D3.py` | Observed: the module docstring says COMLab's `OBDLiveDataPayload` has no field named `longft2` or `shrtft2`. Expected: the docstring matches the mirror, which has both since T-AUD-569 (`ingestion.py:355-360`) and receives them from `_run_obdlab` (`composition.py:623-625`). Source: the mirror's own `model_fields`. |
+| D4 | 4 | `labs/dtclab/dtclab/schemas/dna_view.py:92` | LOW | `audit/logic_20261213/probes/T-AUD-779/D4.py` | Observed: `DtcLabDnaView.make` (`:91`) and `model` (`:92`) are required, but no DTCLab module reads them, and `model` is always `""` because `VinDNA` has no `model` field (`composition.py:770` fills `""`). Expected: each field of the "slim VehicleDNA projection consumed by DTCLab" (its docstring) has a reader and a producer. Source: the docstring and the anti-orphan rule (`writing-4dapp-python-code` gate 8). |
+| D5 | 4 | `labs/obdlab/obdlab/schemas/dna_view.py:75` | LOW | `audit/logic_20261213/probes/T-AUD-779/D5.py` | Observed: `ObdEmissionsView` is referenced only by its definition and the package re-export; its docstring says "egr_equipped flag used by composition", but `composition.py` does not import it. Expected: a reader, or no declaration. Source: its docstring and the anti-orphan rule. |
+| D6 | 4 | `labs/gaslab/gaslab/contracts.py:77` | LOW | `audit/logic_20261213/probes/T-AUD-779/D6.py` | Observed: `LambdaBand` (`:77`), `GasBehavior` (`:108`) and `CatalystStatus` (`:119`) are referenced only in `contracts.py` and the `gaslab/__init__.py` re-export; no GASLab module classifies λ, behaviour or catalyst state with them. Expected: a reader for each declared contract enum, or a "reserved" note. Source: the anti-orphan rule. |
+| D7 | 4 | `labs/dtclab/dtclab/schemas/vocabulary.py:42` | LOW | `audit/logic_20261213/probes/T-AUD-779/D7.py` | Observed: `DTCSeverityClass` has no reader in DTCLab or downstream (only its COMLab twin and re-export). Expected: a reader, or the "reserved contract surface, not consumed" note that `DTCState` carries (`:54-62`). Source: the anti-orphan rule and the sibling enum's own convention. |
+
+## Out-of-scope leads
+
+- `labs/comlab/comlab/schemas/ingestion.py:176`: the `GasLabPayload` docstring says `chemical_state` is a "34-value" label; `ChemicalSignature` has 35 members in GASLab and COMLab. Owning row: T-AUD-778.
+- `labs/comlab/comlab/schemas/vocabulary.py:439`: the `DTCRoutingTag` docstring (and the comment at `:466`) says "19-value"; the enum has 17 members, equal to DTCLab's "17-value" set. Owning row: T-AUD-778.
+- `labs/comlab/comlab/schemas/ingestion.py:236`: the `FreezeFrameRecord` docstring says "6 derived symptom flags"; the model (and the DTCLab model) has 7 (`ff_fuel_spark_cut_at_crank` included). Owning row: T-AUD-778.
+- `labs/gaslab/gaslab/rule_engine.py:179`: the `"wideband" in upstream_o2_type.lower()` test also matches `WIDEBAND_NB_SIM`, a sensor that `vinlab/models.py:90-97` says the ECU treats as narrowband. Whether the §7.14/§7.15 wideband O2-bias bounds apply to it is a domain value that needs a source. Owning row: T-AUD-673.

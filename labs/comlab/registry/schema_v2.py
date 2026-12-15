@@ -199,15 +199,24 @@ class DTCEvidence(BaseModel):
     than acting as a mandatory prune gate.
     """
 
-    dtc_codes: list[str] = Field(min_length=1, description="DTC codes, e.g. ['P0171', 'P0174']")
-    strategy: Literal["any_match", "all_match", "none_present"] = Field(
+    dtc_codes: list[str] = Field(
+        description="DTC codes, e.g. ['P0171', 'P0174']; may be empty only for only_codes"
+    )
+    strategy: Literal["any_match", "all_match", "none_present", "only_codes"] = Field(
         default="any_match",
-        description="How to evaluate the dtc_codes set against observed DTCs"
+        description="How to evaluate the dtc_codes set against observed DTCs "
+                    "(only_codes: every confirmed DTC is in dtc_codes; an empty list means no confirmed DTC)"
     )
     tier: EvidenceTier = EvidenceTier.SUGGESTIVE
     wiki_ref: str | None = Field(default=None, description="// wiki: <FILE> §<n>")
 
     model_config: ClassVar[ConfigDict] = {"extra": "forbid"}
+
+    @model_validator(mode="after")
+    def _check_codes_present(self):
+        if not self.dtc_codes and self.strategy != "only_codes":
+            raise ValueError(f"DTC strategy '{self.strategy}' requires at least one code in dtc_codes")
+        return self
 
 
 # =============================================================================

@@ -166,7 +166,7 @@ This file records the standing architectural decisions that shape GASLab. Record
 **Consequences.**
 - Positive: three separately routable cam-timing diagnoses instead of one ambiguous label.
 - Positive: aligns the enum with the five-state timing taxonomy applied across labs later.
-- Negative: a temporary, deliberate enum divergence between GASLab (34) and the COMLab-side mirror (32) until the breaking change is coordinated — tracked, not silent.
+- Negative: a temporary, deliberate enum divergence between GASLab and the COMLab-side mirror until the breaking change was coordinated — tracked, not silent (resolved: both `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` now declare all 35 values — 34 fault signatures + `UNCLASSIFIED`).
 - Negative: a breaking change per the change protocol; consumers must update together.
 
 **Alternatives considered.**

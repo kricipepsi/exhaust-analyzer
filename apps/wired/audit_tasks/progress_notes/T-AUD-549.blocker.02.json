@@ -1,0 +1,44 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-549",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md",
+  "date": "2026-12-11",
+  "phase": "implementation",
+  "prior_record": "T-AUD-549.blocker.json",
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R1 breaks apps/wired/tests/test_oil_cases.py::test_oil_cases_route_to_expected_faults (Verification step 3), a test the survey does not list. Fixture MW-009.json carries the same gas values as Table A #9 (idle 720/0.07/13.5/1.8/50, high 130/0.07/14.5/0.4/50), which the survey moves only in the gaslab unit test (O2 1.8 -> 0.65, 0.4 -> 0.15). Under R1 these give lambda 1.0575 / 1.0119, outside the forced turbo-seal window 0.995-1.005, so MW-009 routes MF-001. The fix (mirror #9 in MW-009.json) is a write that Files to touch does not authorise, and R8 makes an unlisted test change a hard hand-back.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-549_brettschneider_full_equation_impl_549(3).md:95",
+      "task_says": "**R8 Hand-back (hard)** if the dry run prints a CHANGED or GONE line outside the three code files, or if a test needs a change the survey does not list (name it; do not invent a resolution).",
+      "tree_says": "apps/wired/tests/test_oil_cases.py:12 \"(\"MW-009\", \"MW-009\"),\"; apps/wired/tests/fixtures/oil_cases/MW-009.json:17 \"\"o2\": 1.8,\" and :22 \"\"o2_high\": 0.4,\"; survey line 43 (Table A #9) \"Idle O2 → 0.65 (λ 0.9998), high O2 → 0.15 (λ 0.9999)\" names only test_rule_engine.py::test_turbo_seal_submode_gated_on_forced. Files to touch (task line 139) lists no apps/wired/tests path.",
+      "settling_command": "cd C:/4DApp/repo && git apply C:/4DApp/recheck/T-AUD-549/wip_r1_r5_c2.patch && (cd apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/test_oil_cases.py 2>&1 | grep -E '^E |passed|failed'); git apply -R C:/4DApp/recheck/T-AUD-549/wip_r1_r5_c2.patch",
+      "settling_output": "E           AssertionError: assert 'MF-001' == 'MW-009'\n1 failed, 3 passed\nWith only the 4 code files reverted: 4 passed. In memory (no write), MW-009 with o2 0.65 / o2_high 0.15 -> fault_code MW-009. R1 lambda: (720,0.07,13.5,1.8,50) 1.0575; (130,0.07,14.5,0.4,50) 1.0119; (720,0.07,13.5,0.65,50) 0.9998; (130,0.07,14.5,0.15,50) 0.9999.",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Redispatch base cc1ae07d (code identical to d23a4242: git diff --stat shows only the task file, its author sidecar and plan correction 2). gaslab base rerun: 286 passed, 3 skipped, 4 deselected (= P2). BASE_RUN 20261211_222012 stays valid.",
+    "Applied wip_r1_r5.patch (sha256 prefix f53801ca3bb85f6b) and correction 2: euro_2 reading_high (1150, 3.0, 11.0, 0.0, 300), docstring 'CO falls 3.5 -> 3.0 but λ drops 0.8709 -> 0.8614 (R1)'; Euro 2 sentence HC 517 -> 1150. R1 lambda 0.8614 / idle 0.8709 confirmed.",
+    "Step 1 gaslab: 289 passed, 3 skipped, 4 deselected (P2 + 3 new tests). Step 2 comlab: 1057 passed, 5 skipped. Step 3 apps/wired: 1 failed, 211 passed (the finding).",
+    "py_compile, ruff, ruff --select S on the 10 files: clean.",
+    "Register dry run (resync_register.py --register gaslab-code --base cc1ae07d, reads working files): moved 68 changed 3 gone 0; CHANGED K0005 brettschneider.py:47->48, K0010 contracts.py:22, K0012 contracts.py:24->25 (all inside the three code files).",
+    "v7 after-run 20261211_223208: fault_family 86, fault_code 149, state 7, confidence 111, perception_gap 67, demotion_note_contains 5 (base 85/149/7/112/75/5). Step 5: 45 moved cases, compared 314; list at C:/4DApp/recheck/T-AUD-549/step5_after_c2.txt.",
+    "Full 10-file diff saved at C:/4DApp/recheck/T-AUD-549/wip_r1_r5_c2.patch (sha256 prefix 3fb4930fdf66b31b, git apply --check clean on cc1ae07d); tree restored with git restore; no commit."
+  ],
+  "not_done": [
+    "Resolution of MW-009 (needs a Cowork ruling and a write scope line for apps/wired/tests/fixtures/oil_cases/MW-009.json)",
+    "pyright on the 4 code files (output was not captured; rerun owed)",
+    "Commit 1, register --apply, claims_gaslab.csv GK0006/GK0008 values, facts build, steps 6-7 after, commit 2, commit 3"
+  ],
+  "cheats_declined": [
+    "Did not edit MW-009.json (outside Files to touch)",
+    "Did not change ROUTED_CASES or skip the oil test",
+    "Did not commit code that fails Verification step 3 on the shared branch"
+  ],
+  "dispatch_rounds_spent": 2
+}

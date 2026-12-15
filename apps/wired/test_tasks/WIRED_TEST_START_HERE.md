@@ -14,10 +14,10 @@ DTCLab, DNALab, VINLab together and hands the result to COMLab). The `T-WIRE-*`
 pack is `done`; this pack **tests** it through two lenses and does **not** add
 diagnostic logic, fields, faults, or UI.
 
-**Workspace root:** `/agent_workspace/`
-**wired root:** `/agent_workspace/apps/wired/`
-**Tasks dir:** `/agent_workspace/apps/wired/test_tasks/`
-**Ledger:** `/agent_workspace/apps/wired/test_tasks/TEST_PROGRESS.md`
+**Workspace root:** the repo root
+**wired root:** `apps/wired/`
+**Tasks dir:** `apps/wired/test_tasks/`
+**Ledger:** `apps/wired/test_tasks/TEST_PROGRESS.md`
 
 **Pack goal (it bounds every task):** anchor on a green full-suite baseline, then
 **(1)** audit `apps/wired` with `pyscn` (read-only) and **(2)** run the single
@@ -40,7 +40,7 @@ A task does not flip to `done` until **both** its `VERIFICATION GATE` and
   live trace tooling goes under **`apps/wired/trace/`**.
 - **One task per session — HARD STOP.** Finish one row, fill both gate blocks,
   update the ledger, then STOP.
-- **Python 3.14 via the shared `/agent_workspace/.venv-wired`.** Run pytest/pyright
+- **Python 3.14 via the shared project venv (see CLAUDE.md).** Run pytest/pyright
   from a neutral cwd so the editable lab packages resolve (see each task).
 - **Reports in `.md` only. Archive, never delete. No secrets in files.**
 - **Git:** the only git action is the final commit block, run **by the owner**,
@@ -52,17 +52,17 @@ A task does not flip to `done` until **both** its `VERIFICATION GATE` and
 ### Mandatory bootstrap (in this exact order) ###
 
 **1. Load the language + inner-loop skill.**
-`Read /agent_workspace/apps/wired/_wired_skills/wired-python/SKILL.md`
+`Read apps/wired/_wired_skills/wired-python/SKILL.md`
 
 **2. Load the project design rules.**
-`Read /agent_workspace/AGENTS.md` — the five rules. No work without them; if a step
+`Read AGENTS.md` — the five rules. No work without them; if a step
 implies violating one, stop and surface the conflict.
 
 **3. Load the verification-loop skill.**
-`Read /agent_workspace/apps/wired/_wired_skills/wired-verification-loop/SKILL.md`
+`Read apps/wired/_wired_skills/wired-verification-loop/SKILL.md`
 
 **4. Load the code-review skill.**
-`Read /agent_workspace/apps/wired/_wired_skills/wired-code-review/SKILL.md`
+`Read apps/wired/_wired_skills/wired-code-review/SKILL.md`
 
 **5. Load the on-demand skill the task names.**
 - `T-WTEST-3/4/5` (Jaeger/OTel) → `Read` the wired-jaeger-tracing skill
@@ -73,7 +73,7 @@ implies violating one, stop and surface the conflict.
   for the pinned commands + thresholds.
 
 **6. Find the next task.**
-`Read /agent_workspace/apps/wired/test_tasks/TEST_PROGRESS.md`. **Stale-ledger
+`Read apps/wired/test_tasks/TEST_PROGRESS.md`. **Stale-ledger
 guard:** stop and surface (don't auto-fix) if a `done` row's progress note is
 missing/lacks clean gates, OR a `pending` row's note already shows clean gates.
 Then take the **first `pending` row** whose every `Blocked by` is `done` (or `—`);

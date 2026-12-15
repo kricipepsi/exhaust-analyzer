@@ -52,7 +52,7 @@ Compare λ from GASLab (chemistry) with λ from the ECU's upstream sensor — th
 |---|---|---|
 | O₂ high + low NOₓ + low CO | Misfire mask | Heat must have been there to make NOₓ |
 | O₂ high + high NOₓ | Real lean | Heat present → thin, not unlit |
-| CO high + O₂ high | Triangle | Sum > 16 % → ingress; normal → rich misfire |
+| CO high + O₂ high | Triangle | CO + CO₂ < 15 % → ingress; normal → rich misfire |
 | HC > 2000 ppm | Cylinder contribution | Likely mechanical / oil |
 | All four normal + NOₓ high | EGR / cooling / timing | Engine fine but burning hot |
 | Triangle sum > 18 % | Probe not in pipe / engine off | Refuse to diagnose |

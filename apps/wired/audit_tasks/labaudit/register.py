@@ -1,6 +1,7 @@
 """T-AUD-28..46: claim registers for each lab's wiki and docs (Cowork tool).
 
 Extract:  python -I register.py extract --lab comlab --set wiki
+Coverage: python -I register.py coverage --lab comlab --set wiki  (T-AUD-648: fresh extract vs the candidates file; writes nothing)
 Check:    python -I register.py check   --lab comlab --set wiki [--first C0001 --last C0418]  (a slice: coverage
           is required only for candidates in the range; drift and claim checks cover every row)
 
@@ -94,9 +95,10 @@ def mojibake(s: str) -> bool:
         return False
 
 
-def extract(lab: str, kind: str) -> int:
+def extract_rows(lab: str, kind: str) -> list[dict]:
+    """Pure core: every digit-bearing line of the lab's files as a candidate row (ids in file order)."""
     root = lab_root(lab)
-    rows = []
+    rows: list[dict] = []
     for rel in files_for(lab, kind):
         for n, line in enumerate((root / rel).read_text(encoding="utf-8").splitlines(), 1):
             if not re.search(r"\d", line):
@@ -104,6 +106,22 @@ def extract(lab: str, kind: str) -> int:
             auto = "" if re.search(r"\d", NON_DOMAIN_RE.sub(" ", line)) else "NON_DOMAIN"
             rows.append({"cand_id": f"C{len(rows) + 1:04d}", "file": rel, "line": n, "sha": sha(line), "auto": auto,
                          "text": line.strip()})
+    return rows
+
+
+def coverage(lab: str, kind: str) -> int:
+    """T-AUD-648: list domain lines a fresh extract finds that the candidates file lacks (file, line, sha). Exit 1 on a gap."""
+    with (HERE / f"{lab}_{kind}_candidates.csv").open(encoding="utf-8", newline="") as fh:
+        have = {(r["file"], r["line"], r["sha"]) for r in csv.DictReader(fh)}
+    miss = [r for r in extract_rows(lab, kind) if not r["auto"] and (r["file"], str(r["line"]), r["sha"]) not in have]
+    for r in miss:
+        print(f"MISSING {r['file']}:{r['line']} {r['text']}")
+    print(f"COVERAGE {'GAP' if miss else 'OK'} {lab}/{kind} missing {len(miss)}")
+    return 1 if miss else 0
+
+
+def extract(lab: str, kind: str) -> int:
+    rows = extract_rows(lab, kind)
     out = HERE / f"{lab}_{kind}_candidates.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=CAND_FIELDS, lineterminator="\n")
@@ -200,7 +218,7 @@ def check(lab: str, kind: str, first: str | None = None, last: str | None = None
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["extract", "check"])
+    ap.add_argument("mode", choices=["extract", "check", "coverage"])
     ap.add_argument("--lab", required=True)
     ap.add_argument("--set", dest="kind", choices=["wiki", "docs"], required=True)
     ap.add_argument("--first", help="check: first cand_id whose coverage is required (a slice)")
@@ -209,6 +227,8 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     if (a.lab, a.kind) not in PREFIX:
         ap.error(f"no prefix for {a.lab}/{a.kind}: add it to PREFIX (and to SETS for docs)")
+    if a.mode == "coverage":
+        return coverage(a.lab, a.kind)
     return extract(a.lab, a.kind) if a.mode == "extract" else check(a.lab, a.kind, a.first, a.last)
 
 

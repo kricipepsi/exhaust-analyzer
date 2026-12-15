@@ -4,11 +4,11 @@ bash "$(dirname "$0")/scripts/wire_skills.sh" || true  # wire omp skill:// disco
 # omp profile, routed through OpenRouter. Peer of run-codex.sh / run-agy.sh / run-glm.sh.
 #
 # Auth: OpenRouter API key, read from the environment — NEVER stored in-repo (project rule: no secrets in files):
-#   export OPENROUTER_API_KEY=...     # in your shell / secret manager (already in ~/.bashrc)
+#   export OPENROUTER_API_KEY=...     # in your shell / secret manager (already in $HOME/.bashrc)
 # Optional override (default below):
 #   export NEMO_MODEL=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 set -euo pipefail
-WS=/agent_workspace
+WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV="$WS/.venv-wired"   # shared host venv (built on host python3.14 via uv)
 if [ -d "$VENV" ]; then export VIRTUAL_ENV="$VENV"; export PATH="$VENV/bin:$PATH"
 else echo "[run-nemo] note: $VENV not built yet — running without a project venv"; fi

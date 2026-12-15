@@ -34,10 +34,12 @@ import pytest
 
 from registry.integration_shim import (
     RegistryV2Router,
+    SensorDynamicsState,
     _DEFAULT_RULES_DIR,
     _EXPECTED_RULE_FILES,
     _build_observation,
     _resolve_pid_from_payload,
+    _sensor_dynamics_state,
 )
 from registry.schema_v2 import ChemistryState
 
@@ -1132,6 +1134,36 @@ def test_live_trims_both_absent_returns_none(tmp_path: Path) -> None:
     assert out["fault_id"] == "OPTIMAL_HEALTH"
 
 
+def test_live_ect_c_and_maf_resolve_from_obd_live_data() -> None:
+    """T-AUD-801 (D10): ect_c and maf resolve from live OBD first and fall back
+    to freeze-frame when live OBD is absent.
+    """
+    obs_live = _build_observation(
+        {"obd_live_data": {"coolant_temp_c": 120.0, "mass_airflow_gps": 10.0}}
+    )
+    assert obs_live.obd_pids["ect_c"] == 120.0
+    assert obs_live.obd_pids["maf"] == 10.0
+
+    obs_both = _build_observation(
+        {
+            "obd_live_data": {"coolant_temp_c": 120.0, "mass_airflow_gps": 10.0},
+            "dtc_lab_output": {"freeze_frame": {"coolant_temp_c": 90.0, "maf_gps": 4.5}},
+        }
+    )
+    assert obs_both.obd_pids["ect_c"] == 120.0
+    assert obs_both.obd_pids["maf"] == 10.0
+
+    obs_ff = _build_observation(
+        {"dtc_lab_output": {"freeze_frame": {"coolant_temp_c": 90.0, "maf_gps": 4.5}}}
+    )
+    assert obs_ff.obd_pids["ect_c"] == 90.0
+    assert obs_ff.obd_pids["maf"] == 4.5
+
+    obs_none = _build_observation({})
+    assert obs_none.obd_pids["ect_c"] is None
+    assert obs_none.obd_pids["maf"] is None
+
+
 _O2_TWO_SOURCE_PAYLOAD: dict[str, Any] = {
     "obd_live_data": {"downstream_o2_v": 0.10},
     "dtc_lab_output": {"freeze_frame": {"o2_voltage_b1s1": 0.85}},
@@ -1198,10 +1230,13 @@ def test_valid_gate_keeps_live_trims() -> None:
 
 
 @pytest.mark.parametrize(
-    ("ect", "expected"), [(40.0, None), (69.9, None), (70.0, 3.0), (90.0, 3.0)]
+    ("ect", "expected"), [(40.0, None), (72.0, None), (74.9, None), (75.0, 3.0), (90.0, 3.0)]
 )
 def test_freeze_frame_trims_follow_ff_coolant(ect: float, expected: float | None) -> None:
-    """NEW: a freeze frame captured below 70 °C is not scored for trims (T-AUD-4h R2)."""
+    """NEW: a freeze frame captured below 75 °C is not scored for trims (T-AUD-4h R2; edge 70 -> 75 in T-AUD-799).
+
+    72 °C is the T-AUD-672 D8 probe case; 74.9/75.0 kill an edge moved back or made ``<=``.
+    """
     payload: dict[str, Any] = {
         "dtc_lab_output": {
             "freeze_frame": {
@@ -1222,3 +1257,62 @@ def test_t_aud_370_unclassified_is_no_evidence() -> None:
         {"gas_lab_output": {"chemical_state": "UNCLASSIFIED", "sample_validity": "VALID"}}
     )
     assert obs.chemistry_state is None
+
+
+def test_sensor_dynamics_derives_maf_underread_from_raw_airflow() -> None:
+    """T-AUD-802 R3(a): raw idle/2500 airflow with no percentages derives MAF_UNDERREAD."""
+    obs = _build_observation(
+        {
+            "obd_live_data": {
+                "maf_gps_idle": 2.0,
+                "calc_airflow_gps_idle": 4.0,
+                "maf_gps_2500": 6.0,
+                "calc_airflow_gps_2500": 12.0,
+            }
+        }
+    )
+    assert _sensor_dynamics_state(obs) is SensorDynamicsState.MAF_UNDERREAD
+
+
+def test_sensor_dynamics_equal_raw_and_calc_airflow_abstains() -> None:
+    """T-AUD-802 R3(b): equal raw and calculated airflow derives 0 % and abstains."""
+    obs = _build_observation(
+        {
+            "obd_live_data": {
+                "maf_gps_idle": 4.0,
+                "calc_airflow_gps_idle": 4.0,
+                "maf_gps_2500": 12.0,
+                "calc_airflow_gps_2500": 12.0,
+            }
+        }
+    )
+    assert _sensor_dynamics_state(obs) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+
+
+def test_sensor_dynamics_zero_calc_airflow_does_not_divide_or_underread() -> None:
+    """T-AUD-802 R3(c): zero calculated idle airflow skips derivation without ZeroDivisionError."""
+    obs = _build_observation(
+        {
+            "obd_live_data": {
+                "maf_gps_idle": 2.0,
+                "calc_airflow_gps_idle": 0.0,
+                "maf_gps_2500": 6.0,
+                "calc_airflow_gps_2500": 12.0,
+            }
+        }
+    )
+    assert _sensor_dynamics_state(obs) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+
+
+def test_sensor_dynamics_given_delta_pct_wins_over_raw_airflow() -> None:
+    """T-AUD-802 R3(d): an explicit 0.0 % delta wins over raw values that would derive -50 %."""
+    raw = {
+        "maf_gps_idle": 2.0,
+        "calc_airflow_gps_idle": 4.0,
+        "maf_gps_2500": 6.0,
+        "calc_airflow_gps_2500": 12.0,
+    }
+    obs_idle_given = _build_observation({"obd_live_data": {**raw, "maf_actual_calc_delta_pct_idle": 0.0}})
+    obs_2500_given = _build_observation({"obd_live_data": {**raw, "maf_actual_calc_delta_pct_2500": 0.0}})
+    assert _sensor_dynamics_state(obs_idle_given) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
+    assert _sensor_dynamics_state(obs_2500_given) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN

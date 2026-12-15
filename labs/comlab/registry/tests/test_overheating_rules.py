@@ -147,15 +147,15 @@ def test_ov004_chemistry_empty():
 # ---------------------------------------------------------------------------
 
 
-def test_ov001_ect_definitive_108():
+def test_ov001_ect_gating_108():
     rs = _load_ruleset()
     rule = _rule_by_id(rs, "OV-001")
     found = any(
         obd.pid == "ect_c" and obd.operator == "ge"
-        and obd.value == 108.0 and obd.tier == EvidenceTier.DEFINITIVE
+        and obd.value == 108.0 and obd.tier == EvidenceTier.GATING
         for obd in rule.obd_evidence
     )
-    assert found, "OV-001: missing ect_c ge 108.0 DEFINITIVE OBD"
+    assert found, "OV-001: missing ect_c ge 108.0 GATING OBD"
 
 
 def test_ov001_rpm_suggestive_gt_1000():
@@ -215,15 +215,15 @@ def test_ov003_p0117_suggestive():
     assert "P0117" in dtc.dtc_codes, "OV-003: missing P0117 in DTC list"
 
 
-def test_ov004_ect_definitive_110():
+def test_ov004_ect_gating_110():
     rs = _load_ruleset()
     rule = _rule_by_id(rs, "OV-004")
     found = any(
         obd.pid == "ect_c" and obd.operator == "gt"
-        and obd.value == 110.0 and obd.tier == EvidenceTier.DEFINITIVE
+        and obd.value == 110.0 and obd.tier == EvidenceTier.GATING
         for obd in rule.obd_evidence
     )
-    assert found, "OV-004: missing ect_c gt 110.0 DEFINITIVE OBD"
+    assert found, "OV-004: missing ect_c gt 110.0 GATING OBD"
 
 
 def test_t_aud_353_fix_values():

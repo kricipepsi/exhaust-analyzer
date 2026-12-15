@@ -9,7 +9,7 @@ Read this first, every session, before any other action in the UI vault pack.
 **Driving skill:** `4dlab-vault` (`_skills/graph/4dlab-vault/`)
 **Sibling precedent:** the COMLab vault pack (`COM_VAULT_TASKS_START_HERE.md`) — same `4dlab-vault` machinery.
 
-(Paths are relative to the workspace root `/agent_workspace`.)
+(Paths are relative to the workspace root, the repo root.)
 
 > **One rule above all (signal/noise):** nothing — no vault frontmatter key, no framed note —
 > ships unless a **named, existing consumer** reads it on a real code path. "Future use" is not a
@@ -76,7 +76,7 @@ below the ≥3-task trigger for an on-demand skill; both reuse the shared `4dlab
 
 ## 4. Non-negotiables (carry from Vault rules)
 
-- **Python 3.14 ONLY** via the shared venv: call `/agent_workspace/.venv-wired/bin/python` directly
+- **Python 3.14 ONLY** via the shared venv: call the python of the project venv (see CLAUDE.md) directly
   (never bare `python`/`python3` — system default is 3.12). `T-UI-VAULT-SUPPORT-1` runs the
   build-script's own checks (`ruff check` on the edited script); there is no lab inner-loop.
 - **Regression guard on the build script.** Any edit to `build_lab_vault.py` must leave the seven
@@ -100,5 +100,5 @@ below the ≥3-task trigger for an on-demand skill; both reuse the shared `4dlab
 - **StreamliteUI.md currency.** It is rendering-pattern prose, lower drift risk than the FieldMap.
   `T-UI-VAULT` spot-checks it against current `app.py` rendering at frame time; if it has drifted
   materially, route a one-line architect doc fix (out-of-band) rather than enlarging this pack.
-- A UI-vault-pack pointer is **not** added to `/agent_workspace/CLAUDE.md` — this pack is a
+- A UI-vault-pack pointer is **not** added to `CLAUDE.md` — this pack is a
   self-contained paste-doc started from this file, exactly like its lab siblings in `Vault/tasks/`.

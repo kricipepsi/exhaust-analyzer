@@ -437,20 +437,21 @@ def _gas_frame(
     )
 
 
-def test_gas_worn_piston_rings() -> None:
-    """GAS-WPR-001: HC 15→180 (ΔHC +165 ≥ +100), elev O₂ 0.5 < 2.0 → WORN_PISTON_RINGS → mechanical_wear.
+def test_t_aud_611_rising_hc_names_no_fault() -> None:
+    """GAS-WPR-001: a rising HC 15→180 (ΔHC +165) no longer diagnoses worn piston rings.
 
-    # wiki: delta-relations/07 (oil burn intensifies at 2500)"""
+    T-AUD-611 (CK0010 CONTRADICTED): low compression raises HC most at low rpm. Δλ -0.009 fires
+    no other branch, so the profile is NONE.
+    # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
             gas=_low_gas(hc=15, co=0.10, co2=14.8, o2=0.30, nox=0, lam=1.014),
             frame=_gas_frame(hc=180, co=0.30, co2=14.1, o2=0.50, lam=1.005),
         )
     )
-    assert sig.gas.gas_profile == "WORN_PISTON_RINGS"
+    assert sig.gas.gas_profile == "NONE"
     assert sig.gas.d_hc == 165
-    assert sig.target_fault_family == "mechanical_wear"
-    assert sig.confidence == pytest.approx(0.92)
+    assert sig.target_fault_family is None
 
 
 def test_gas_worn_valve_seals() -> None:
@@ -467,10 +468,12 @@ def test_gas_worn_valve_seals() -> None:
     assert sig.target_fault_family == "mechanical_wear"
 
 
-def test_gas_flat_cam() -> None:
-    """GAS-FC-001: HC 30→220 (ΔHC +190) AND elev O₂ 2.5 ≥ 2.0 → FLAT_CAM → cam_timing.
+def test_t_aud_611_elevated_o2_names_no_fault() -> None:
+    """GAS-FC-001: HC 30→220 (ΔHC +190) with elevated O₂ 2.5 no longer diagnoses a flat cam.
 
-    The high elevated O₂ separates a breathing misfire from worn rings.
+    T-AUD-611 (CK0012 CONTRADICTED): sources give O₂ no change for a flat lobe. The case turns
+    leaner (λ 1.020→1.090); only the outcome is pinned here (no family). The profile label is pinned
+    by test_t_aud_614_lean_going_case_is_not_rich_attenuating (rich-idle guard, T-AUD-614).
     # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
@@ -478,23 +481,27 @@ def test_gas_flat_cam() -> None:
             frame=_gas_frame(hc=220, co=0.25, co2=12.2, o2=2.50, lam=1.090),
         )
     )
-    assert sig.gas.gas_profile == "FLAT_CAM"
-    assert sig.target_fault_family == "cam_timing"
+    assert sig.gas.gas_profile != "FLAT_CAM"
+    assert sig.target_fault_family != "cam_timing"
+    assert sig.target_fault_family is None
 
 
 def test_gas_egr_stuck_closed() -> None:
-    """GAS-ESC-001: NOx 1500→2800 (ΔNOx +1300 ≥ +800), no HC signature → EGR_STUCK_CLOSED → lean_condition.
+    """GAS-ESC-001: a no-load NOx rise 1500→2800 (ΔNOx +1300) no longer diagnoses EGR stuck-closed.
 
-    # wiki: delta-relations/07 (no dilution → NOx runaway)"""
+    T-AUD-513 (RULINGS CK0013): NOx at no load is negligible, so an EGR fault shows only in a loaded
+    test. ΔHC -15 and Δλ -0.004 fire no other branch, so the profile is NONE.
+    # wiki: delta-relations/07"""
     sig = DeltaEngine.compute_delta_signature(
         _request(
             gas=_low_gas(hc=50, co=0.30, co2=15.0, o2=0.30, nox=1500, lam=1.006),
             frame=_gas_frame(hc=35, co=0.15, co2=15.2, o2=0.20, nox=2800, lam=1.002),
         )
     )
-    assert sig.gas.gas_profile == "EGR_STUCK_CLOSED"
+    assert sig.gas.gas_profile == "NONE"
     assert sig.gas.d_nox == 1300
-    assert sig.target_fault_family == "lean_condition"
+    assert sig.primary_profile == "NONE"
+    assert sig.target_fault_family is None
 
 
 # ===========================================================================
@@ -606,3 +613,29 @@ def test_forced_induction_inverts_sign_not_na_leak() -> None:
     assert sig.trim.delta_total_trim == pytest.approx(20.0)  # sign flipped
     assert sig.trim.sign == "POSITIVE"
     assert sig.trim.profile not in ("VACUUM_LEAK", "EXHAUST_BACKPRESSURE")
+
+
+def test_t_aud_614_lean_going_case_is_not_rich_attenuating() -> None:
+    """T-AUD-614: RICH_ATTENUATING needs a rich idle (lambda < 1.0); a case that turns leaner is not rich.
+
+    Idle lambda 1.020 -> 1.090 at 2500 rpm (delta +0.070) used to read RICH_ATTENUATING on the delta alone."""
+    sig = DeltaEngine.compute_delta_signature(
+        _request(
+            gas=_low_gas(hc=30, co=0.08, co2=14.0, o2=0.40, nox=0, lam=1.020),
+            frame=_gas_frame(hc=220, co=0.25, co2=12.2, o2=2.50, lam=1.090),
+        )
+    )
+    assert sig.gas.gas_profile == "NONE"
+    assert sig.target_fault_family is None
+
+
+def test_t_aud_614_rich_idle_attenuating() -> None:
+    """T-AUD-614: a rich idle (lambda 0.90) that moves toward stoichiometric (0.97) at 2500 rpm is RICH_ATTENUATING."""
+    sig = DeltaEngine.compute_delta_signature(
+        _request(
+            gas=_low_gas(hc=150, co=2.00, co2=13.0, o2=0.20, nox=0, lam=0.900),
+            frame=_gas_frame(hc=140, co=0.80, co2=14.2, o2=0.30, lam=0.970),
+        )
+    )
+    assert sig.gas.gas_profile == "RICH_ATTENUATING"
+    assert sig.target_fault_family is None

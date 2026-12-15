@@ -182,7 +182,6 @@ labs/comlab/
     ├── e2e/         §9.3 — test_pipeline_round_trip,
     │                       test_error_codes, test_real_routing, test_chemical_signature_surface,
     │                       test_delta_router_wiring
-    ├── integration/ test_truth_perception
     ├── regression/  test_comlab_regression
     └── generative/  test_combinatorial, test_fuzz
 ```
@@ -231,6 +230,9 @@ class LabRoutingDirectiveReason(StrEnum):
     NON_RUNNING_NO_LIVE_PIDS      = "NON_RUNNING_NO_LIVE_PIDS"      # engine_state in {will_not_start, cranking}
     NON_RUNNING_MONITORS_NOT_READY= "NON_RUNNING_MONITORS_NOT_READY"# engine_state == will_not_start
     COLD_START_HYPOTHESIS         = "COLD_START_HYPOTHESIS"         # occurs_during == cold_only
+    GAS_SAMPLE_INVALID            = "GAS_SAMPLE_INVALID"            # gas sample INVALID; scored at LOW_CERTAINTY
+    GAS_SAMPLE_O2_SUSPECT         = "GAS_SAMPLE_O2_SUSPECT"         # gas sample EXTERNAL_O2_SUSPECT; warn but continue
+    UNKNOWN_ENGINE_STATE          = "UNKNOWN_ENGINE_STATE"          # consumer: symptom_router.route_symptom
 ```
 
 **Decision on `FaultEnrichmentSeverity`:** added now because the open
@@ -374,7 +376,7 @@ class DTCLabPayload(BaseModel):
         ...
 ```
 
-The `FreezeFrameRecord` (12 mandatory + 7 optional PIDs + 6 derived symptom
+The `FreezeFrameRecord` (12 mandatory + 7 optional PIDs + 7 derived symptom
 flags, incl. `ff_fuel_spark_cut_at_crank` for the no-start branch) and
 `Mode06MonitorResult` mirror classes are defined in full in `ingestion.py`.
 
@@ -419,7 +421,9 @@ SeverityLit        = Literal["CRITICAL_IMMEDIATE_STOP",
 FaultFamilyLit     = Literal["lean_condition", "rich_mixture", "misfire",
                              "sensor_fault", "ecu_fault", "no_fault",
                              "catalyst_failure", "exhaust_leak", "ignition_fault",
-                             "mechanical_wear", "cam_timing", "non_starter"]
+                             "mechanical_wear", "cam_timing", "non_starter",
+                             "invalid_input", "vacuum_leak", "overheating",
+                             "charging_system"]
 
 
 class LabRoutingDirectiveOut(BaseModel):
@@ -716,7 +720,7 @@ class LabPipelineAggregator:
         request: OrchestratorInboundRequest,
         directive: LabRoutingDirective,
     ) -> DegradationMode:
-        """FULL_FUSION | GAS_DOMINANT — per HLD §4.1 step 5."""
+        """Returns DegradationLit ('GAS_DOMINANT' or 'FULL_FUSION' in Stage A; 'SINGLE_POINT' on delta_engine, 'FATAL_INCOMPLETE' on abort) — per HLD §4.1 step 5."""
         ...
 
     # Stage A steps 6 + 7
@@ -1194,21 +1198,12 @@ by `Horizon` enum value. Documented in OrchestratorLabBP archive.
 
 ```
 tests/fixtures/
-├── vehicle_dna/
-│   ├── vehicle_dna_ford_mustang_2017.json    (HORIZON_MODERN, EURO_6, GDI, WB AFR)
-│   ├── vehicle_dna_volkswagen_1998.json      (HORIZON_LEGACY, EURO_2, port-inj, NB)
-│   └── ...                                   one per representative archetype
-├── inbound/
-│   ├── inbound_full_fusion.json
-│   ├── inbound_gas_dominant_legacy.json
-│   ├── inbound_non_starter_no_gas.json
-│   ├── inbound_cold_engine_aborts.json       (ERR-ABORT-002)
-│   ├── inbound_invalid_gas_sample.json       (ERR-ABORT-001)
-│   ├── inbound_vin_none_aborts.json          (ERR-ABORT-004)
-│   ├── inbound_bad_dtc_string.json           (ERR-CONTRACT-001)
-│   └── inbound_air_metering_drift.json       (ERR-CONTRACT-002)
-└── cases/
-    └── (paired inbound + expected verdict for the e2e regression set)
+├── __init__.py
+├── comlab_cases.csv        (paired test cases for COMLab regression/integration tests)
+├── descriptor.py           (fixture case descriptor loader)
+├── mock_dtc_lab.py         (DTCLab payload builders)
+├── mock_gas_lab.py         (GASLab payload builders)
+└── mock_obd_lab.py         (OBDLab payload builders)
 ```
 
 ### 9.2 `tests/unit/`
@@ -1295,7 +1290,7 @@ introduced by this LLD round.
 | `ERR-CONTRACT-001` | A.1 | Pydantic validation (regex/range/missing) | `validate_payload` |
 | `ERR-CONTRACT-002` | A.1 | Cross-field consistency (`air_metering_strategy` ↔ booleans) | `VinDNA._air_metering_consistency` |
 | `ERR-CONTRACT-003` | A.1 | `downstream_trim_role != NONE` but `downstream_o2_present == False` | `EmissionsConfiguration._downstream_trim_role_implies_sensor` |
-| `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {"VALID", "BORDERLINE"}` (GASLab not suppressed) | `run_fatal_gates_and_routing` |
+| `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {"VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT"}` (GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-002` | A.3 | `obd_live_data.engine_warmed != True` (OBDLab not suppressed) | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-004` | A.3 | `vehicle_dna.vin_dna.confidence == "NONE"` | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-005` | A.2 | `vehicle_dna.schema_version < MIN_SUPPORTED_SCHEMA_VERSION` | `check_schema_version` |

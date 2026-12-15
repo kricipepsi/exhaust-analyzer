@@ -13,7 +13,8 @@ from gaslab.contracts import GasReading, SampleValidity
 def triangle_gate(reading: GasReading) -> SampleValidity:
     """Exhaust Gas Triangle gate — checks CO+CO₂+O₂ invariant.
 
-    In a clean petrol burn the sum is 14–16 %, regardless of mixture.
+    In a clean petrol burn the sum is 14–17.5 %: undiluted lean exhaust reaches
+    about 17.2 % (Sun MGA lean λ 1.10; CALC_T-AUD-528 λ 0.85).
     Values outside this band indicate sample dilution or probe failure.
 
     Source: ``GAS_WIKI §6.1``, ``GAS_VOCABULARY §5``.
@@ -28,9 +29,9 @@ def triangle_gate(reading: GasReading) -> SampleValidity:
         return SampleValidity.INVALID
     if volumetric_sum > 18.0:  # wiki: GAS_WIKI §6.1
         return SampleValidity.INVALID
-    if volumetric_sum > 16.0:  # wiki: GAS_WIKI §6.1 — (16, 18]
+    if volumetric_sum > 17.5:  # wiki: GAS_WIKI §6.1 — (17.5, 18], vocab: GAS_VOCABULARY §10.6 (T-AUD-555)
         return SampleValidity.EXTERNAL_O2_SUSPECT
-    return SampleValidity.VALID  # wiki: GAS_WIKI §6.1 — [14, 16]
+    return SampleValidity.VALID  # wiki: GAS_WIKI §6.1 — [14, 17.5]
 
 
 def dilution_gate(reading: GasReading) -> bool:

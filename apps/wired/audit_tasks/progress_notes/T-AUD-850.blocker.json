@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-850",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-850_logic_fix_historical_context_unknown_850(1).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Three existing integration tests assert the T-AUD-675 D4 defect itself (a classified context with all DTC lists empty); R3 re-pin required.",
+      "task_anchor": "labs/dtclab/tests/integration/test_dtclab_pipeline.py:248",
+      "task_says": "An existing test that asserts the T-AUD-675 D4 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding.",
+      "tree_says": "raw_dtcs=_raw_dtcs_empty(), ... assert payload.historical_fault_context.value == \"COLD_START_TRANSIT_FAULT\" (also _idle :265 HISTORICAL_IDLE_FAULT, _load :282 HISTORICAL_LOAD_FAULT)",
+      "settling_command": "cd labs/dtclab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q (after commit faaca502, before e57c04d7)",
+      "settling_output": "FAILED tests/integration/test_dtclab_pipeline.py::test_pipeline_historical_context_cold_start / ::test_pipeline_historical_context_idle / ::test_pipeline_historical_context_load; 3 failed, 600 passed",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned the three tests in commit e57c04d7 (message names them) by passing the existing helper _raw_dtcs_p0420_only() in place of _raw_dtcs_empty(); assertions unchanged, so each still checks its freeze-frame classification branch with a stored DTC.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1 fix and NEW test committed (faaca502)",
+    "R3 re-pin committed (e57c04d7)",
+    "Verification: NOREPRO D4; dtclab 603 passed; wired 284 passed"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit the probe",
+    "Did not change the re-pinned tests' assertions"
+  ],
+  "dispatch_rounds_spent": 1
+}

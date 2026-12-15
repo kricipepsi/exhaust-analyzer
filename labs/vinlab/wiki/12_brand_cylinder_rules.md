@@ -71,15 +71,19 @@ digit) encodes cylinders:
 
 | Tens digit | Count | Config |
 |---|---|---|
-| 2 | 4 | `I4` |
+| 2 | 6 for an `M` code (M20), else 4 (N20) | `I6` / `I4` |
+| 3 | 3 for a `B` code (B38), else 6 (M30, S38) | `I3` / `I6` |
 | 4 | 4 | `I4` |
 | 5 | 6 | `I6` |
-| 6, 7 | 8 | `V8` |
-| 8 | 12 | `V12` |
-| 3 or other | displacement fallback | — |
+| 6 | 8 | `V8` |
+| 7 | 12 (M70, M73, N73, N74, S70) | `V12` |
+| 8 | 10 (S85) | `V10` |
+| other | displacement fallback | — |
 
-For numeric-first codes (`code[1]` and `code[2]` are digits), displacement is the
-signal: `disp <= 2.0 → I4`; `disp >= 4.0 → V8`; otherwise `I6`.
+For numeric type codes (the first three characters are digits), the third digit is the
+cylinder count: `12` in digits 3-4 → `V12`; `4 → I4`; `6 → I6`; `8 → V8`; any other
+digit → displacement fallback (TecDoc 1Q2019, 54 of 54; T-AUD-214).
+The letter-code table follows the TecDoc 1Q2019 counts (T-AUD-415, T-AUD-429).
 
 **BMW turbo families** (induction → `TURBOCHARGED`): `N54`, `N55`, `B58`, `S55`,
 `S63`. Any `I3` config is also treated as turbo (modern small-displacement engines
@@ -89,37 +93,39 @@ are nearly all turbo).
 
 ## 12.3 Hyundai / Kia {#RULE_HYUNDAI_KIA}
 
-Codes match `G(\d)…`; the digit after `G` is the cylinder count when it is one of
-`{3, 4, 6, 8}` → `I{count}`. Otherwise displacement fallback. Induction `NA`.
+Codes match `G(\d)[A-Z]{2}…` (a G-code such as `G4FC`; `G15B` style numeric codes do not
+match); the digit after `G` is the cylinder count when it is one of `{3, 4, 6, 8}`:
+`3 → I3`, `4 → I4`, `6 → V6`, `8 → V8`. Otherwise displacement fallback. Induction `NA`.
 
 `# source: cylinder_heuristic.py — _infer_hyundai_kia`
 
 ## 12.4 Honda {#RULE_HONDA}
 
-J-series checked first: `J\d…` with `disp >= 3.0 → V6`. The generic Honda I4 family
+J-series checked first: `J\d…` → `V6` at any displacement (J25A is 2.5 L). The generic Honda I4 family
 is the prefix set `D, B, F, K, R, J, L` (`[DBFKRJL]\d…`) → `I4`. Induction `NA`.
 
 `# source: cylinder_heuristic.py — _infer_honda`
 
 ## 12.5 Toyota {#RULE_TOYOTA}
 
-The family prefix is taken from the code (leading digits stripped) and looked up in
-fixed sets:
+The family is the two letters after one optional leading digit (`^\d?([A-Z]{2})`) and is
+looked up in fixed sets:
 
 | Set | Members | Count | Config |
 |---|---|---|---|
 | `_TOYOTA_I4` | `AZ, NR, NZ, ZZ, QR, AR` | 4 | `I4` |
-| `_TOYOTA_V6` | `GR, VZ, JZ, MZ` | 6 | `V6` |
+| `_TOYOTA_I6` | `JZ` | 6 | `I6` |
+| `_TOYOTA_V6` | `GR, VZ, MZ` | 6 | `V6` |
 | `_TOYOTA_V8` | `UZ` | 8 | `V8` |
 
 No match → displacement fallback. Induction `NA`.
 
-`# source: cylinder_heuristic.py — _infer_toyota, _TOYOTA_I4/V6/V8`
+`# source: cylinder_heuristic.py — _infer_toyota, _TOYOTA_I4/I6/V6/V8`
 
 ## 12.6 Volvo {#RULE_VOLVO}
 
 Codes match `B(\d)…`; the digit after `B` is the cylinder count (valid `3–8`).
-Config is `I5` for 5, `I6` for 6, else `I{count}`. A **`T` suffix** on the code
+Config is `I5` for 5, `I6` for 6, `V8` for 8 (B8444S), else `I{count}`. A **`T` suffix** on the code
 sets induction `TURBOCHARGED`; otherwise `NA`.
 
 `# source: cylinder_heuristic.py — _infer_volvo`
@@ -146,6 +152,8 @@ No match → displacement fallback. Induction `NA`.
 
 Alpha-code prefixes are unreliable for this group, so the rule is **displacement
 fallback** (page 11 bands) with brand-aware induction applied on top (`I3` → turbo).
+One exception is checked first: `1.15 <= disp <= 1.2 → I3` (TecDoc 1Q2019: 20 three-cylinder
+against 11 four-cylinder VW-group 1.2 L variants; T-AUD-415).
 This is a deliberate choice from the T-VL-7 notes, not a gap.
 
 `# source: cylinder_heuristic.py — _infer_vw_audi`
@@ -157,8 +165,9 @@ Two-letter prefix lookup:
 | Set | Members | Count | Config | Induction |
 |---|---|---|---|---|
 | `_NISSAN_I4` | `GA, CA, CR, QG, SR, HR, MR` | 4 | `I4` | `NA` |
-| `_NISSAN_V6` | `VQ, VK` | 6 | `V6` | `NA` |
-| `_NISSAN_TURBO_I4` | `TB` | 4 | `I4` | `TURBOCHARGED` |
+| `_NISSAN_V6` | `VQ` | 6 | `V6` | `NA` |
+| `_NISSAN_V8` | `VK` | 8 | `V8` | `NA` |
+| `_NISSAN_I6` | `TB` | 6 | `I6` | `NA` |
 
 No match → displacement fallback.
 
@@ -173,6 +182,7 @@ The **leading digit** is the cylinder count (`4G…` → 4, `6G…` → 6): `3, 
 
 ## 12.11 Mazda {#RULE_MAZDA}
 
+`K8`, `KF`, `KJ` or `KL` with `disp >= 1.8` → `V6` (the K-series V6), checked first.
 Prefix `[BFKP]\d…` → `I4`, induction `NA`. Otherwise displacement fallback.
 
 `# source: cylinder_heuristic.py — _infer_mazda`
@@ -196,8 +206,8 @@ Family lookup on the `[A-Z]\d[A-Z]` head:
 
 | Set | Members | Count | Config |
 |---|---|---|---|
-| `_RENAULT_I4` | `K4M, H4M, K9K, F4R, F4P, K4J` | 4 | `I4` |
-| `_RENAULT_I3` | `H5F, D4F, H4Bt` | 3 | `I3` |
+| `_RENAULT_I4` | `K4M, H4M, K9K, F4R, F4P, K4J, D4F, H5F` | 4 | `I4` |
+| `_RENAULT_I3` | `H4B` | 3 | `I3` |
 
 No match → displacement fallback. Induction `NA`.
 

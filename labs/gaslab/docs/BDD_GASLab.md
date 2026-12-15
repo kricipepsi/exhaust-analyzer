@@ -21,7 +21,7 @@ A shared vocabulary used throughout:
 
 ```gherkin
 Scenario: A clean idle sample is accepted
-  Given a reading whose CO + CO2 + O2 sums to between 14 and 16
+  Given a reading whose CO + CO2 + O2 sums to at least 14 and at most 17.5
     And CO + CO2 is above the 6% dilution floor
   When the reading is classified
   Then sample_validity is VALID
@@ -29,14 +29,14 @@ Scenario: A clean idle sample is accepted
 
 Scenario: A diluted or contaminated sample halts the diagnosis
   Given a reading whose CO + CO2 + O2 is below 14 or above 18
-    And a sum below 14 does not match the EXHAUST_AIR_LEAK bounds for HC, CO and O2
-      (a matching low-sum reading returns EXHAUST_AIR_LEAK first, T-AUD-16)
+    And a sum below 14 does not match the EXHAUST_AIR_LEAK bounds for HC, CO and O2, or has CO + CO2 at or below 6
+      (a matching low-sum reading with CO + CO2 above 6 returns EXHAUST_AIR_LEAK first, T-AUD-16, T-GASA-1)
   When the reading is classified
   Then chemical_state is SAMPLE_INVALID
     And sample_validity is INVALID
 
 Scenario: An air-rich sample is flagged but not rejected
-  Given a reading whose CO + CO2 + O2 sums to between 16 and 18
+  Given a reading whose CO + CO2 + O2 sums to above 17.5 and at most 18
   When the reading is classified
   Then sample_validity is EXTERNAL_O2_SUSPECT
     And the diagnosis continues with that warning
@@ -295,10 +295,10 @@ Scenario: Catch-all signatures are chosen last
   When the verdict is chosen
   Then the specific fault is emitted and the catch-all is not
 
-Scenario: No surviving candidate yields normal operation
+Scenario: No surviving candidate yields an unclassified verdict
   Given a reading that matches no fault signature after resolution
   When the verdict is chosen
-  Then chemical_state is NORMAL_OPERATION
+  Then chemical_state is UNCLASSIFIED (T-AUD-374)
 
 Scenario: Identical candidates resolve deterministically
   Given two candidates that tie on every ranking key

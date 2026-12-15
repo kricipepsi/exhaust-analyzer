@@ -32,7 +32,7 @@ you are reading too wide — stop and narrow.
 
 ## 1. Find the next task, then read only what it names (in order)
 
-1. `TestSuite/harness/HARNESS_PROGRESS.md` — the ledger. **This is the only file
+1. `harness/HARNESS_PROGRESS.md` — the ledger. **This is the only file
    that tells you the next task.** Read the task table; apply the stale-ledger
    guard before proceeding.
 2. The matching task file `harness_tasks/<task-id>_*.md` **end-to-end** (these
@@ -41,7 +41,7 @@ you are reading too wide — stop and narrow.
 3. `TestSuite/PER_MODULE_TESTSUITE_DESIGN_SPEC.md` — read **only** the section
    the task file cites (e.g. §5 GASLab is the pilot consumer's contract), by line
    range. Do not whole-read it.
-4. `TestSuite/harness/HARNESS_PROPOSAL.md` — consult **only** if the task file
+4. `harness/HARNESS_PROPOSAL.md` — consult **only** if the task file
    points at a specific menu item / isolation rule you need; read that span only.
 
 ## 2. Mandatory skills
@@ -102,8 +102,8 @@ paste the whole block into the terminal as one command without a broken line:
 
 ```powershell
 git add `
-  TestSuite/harness/harness/generators/foo.py `
-  TestSuite/harness/harness_tasks/progress_notes/T-TH-N.md
+  harness/harness/generators/foo.py `
+  harness/harness_tasks/progress_notes/T-TH-N.md
 git commit -m "T-TH-N: <one-line summary>"
 ```
 

@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-815",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-815_logic_fix_nf_gate_confirmed_dtc_set_815(2).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The base suite counts in Verification are stale: parallel rows added tests to both suites after authoring.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-815_logic_fix_nf_gate_confirmed_dtc_set_815(2).md:110",
+      "task_says": "- Step 3: base `728 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`. / - Step 5: `282 passed`, unchanged from the base.",
+      "tree_says": "733 passed, 5 skipped in 4.84s / 284 passed in 45.18s",
+      "settling_command": "cd C:/4DApp/repo; (cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1); (cd apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1)  # run at BASE d415eab9",
+      "settling_output": "733 passed, 5 skipped in 4.84s\n284 passed in 45.18s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured base (733/5 and 284) as the reference. After: 739 passed, 5 skipped (733 + 6 new) and 284 passed, unchanged.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Criterion 3 runs over the shared branch: `git diff $BASE --stat` also lists parallel rows' commits (T-AUD-819/823/809) and their uncommitted files, so it can never list only this row's paths.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-815_logic_fix_nf_gate_confirmed_dtc_set_815(2).md:59",
+      "task_says": "3. `git diff $BASE --stat` lists only paths named in `### Files to touch ###`.",
+      "tree_says": "15 files changed, including labs/comlab/comlab/core/fault_atlas_router.py, labs/gaslab/gaslab/resolution.py and apps/wired/audit_tasks/PROGRESS.md (other rows)",
+      "settling_command": "git -C C:/4DApp/repo diff d415eab9 --stat; git -C C:/4DApp/repo show --stat --format=%h 303969a4",
+      "settling_output": "15 files changed, 392 insertions(+), 36 deletions(-)\n303969a4: 4 files changed (integration_shim.py, no_fault.json, schema_v2.py, test_t_aud_776_d1_nf_only_codes.py)",
+      "severity": "soft",
+      "chosen_interpretation": "Check criterion 3 on this row's own commits (`git show --stat` per T-AUD-815 commit): each lists only Files-to-touch paths.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Full implementation and verification; no stop taken"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit the D1/D2 probes", "Did not touch parallel rows' files"],
+  "dispatch_rounds_spent": 1
+}

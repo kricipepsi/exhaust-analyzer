@@ -1,0 +1,69 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-808",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-808_logic_fix_persistent_lean_cosurvival_808(2).md",
+  "date": "2026-12-15",
+  "phase": "implement",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification step 2 base count is 353, not 345. Rows that came before this one (T-AUD-803, T-AUD-809, T-AUD-810) added gaslab tests after the task was written.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-808_logic_fix_persistent_lean_cosurvival_808(2).md:### Verification ###",
+      "task_says": "- Step 2: base `345 passed, 1 skipped, 4 deselected`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "353 passed, 1 skipped, 4 deselected in 23.51s",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "353 passed, 1 skipped, 4 deselected in 23.51s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 353 as the base count; the after count is expected to be 355 (353 + 2 NEW tests).",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification step 3 base count is 284, not 282. Earlier rows added apps/wired tests after the task was written.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-808_logic_fix_persistent_lean_cosurvival_808(2).md:### Verification ###",
+      "task_says": "- Step 3: `282 passed`, unchanged from the base. A failure is a hand-back stop (b) naming the test.",
+      "tree_says": "284 passed in 40.73s",
+      "settling_command": "cd C:/4DApp/repo/apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "284 passed in 40.73s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 284 as the base; the after count must equal it.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 2 says each NEW test fails on BASE, but R2(b) asserts that a confirmed CAM_TIMING_RETARDED_MAF removes LEAN_MIXTURE, which BASE already does (it deletes every persistent lean).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-808_logic_fix_persistent_lean_cosurvival_808(2).md:### Success criteria ###",
+      "task_says": "2. Each NEW test fails on `BASE` for the reason its ruling names (record the failure line in the note).",
+      "tree_says": "BASE: test_d6_persistent_lean_with_confirmed_cam_maf_drops_lean_mixture PASSED; test_d6_persistent_lean_keeps_lean_mixture FAILED",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/unit/test_t_aud_673_d6_persistent_lean.py (on BASE resolution.py)",
+      "settling_output": "1 failed, 1 passed in 0.67s",
+      "severity": "soft",
+      "chosen_interpretation": "R2(a) is the red test on BASE and under the R2 mutant. R2(b) is a guard that passes on BASE; R2 names only (a) as mutant-sensitive.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R1 makes the existing test test_rule_engine.py::test_lean_mixture_vacuum_leak_normalises fail: its step 3 asserts that a persistent lean is NOT LEAN_MIXTURE, which is the D6 defect itself. Verification step 2 needs no `failed`, but test_rule_engine.py is not in ### Files to touch ###.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-808_logic_fix_persistent_lean_cosurvival_808(2).md:### Files to touch ###",
+      "task_says": "- `repo/labs/gaslab/gaslab/resolution.py` (MODIFY: the Rule 8.9 branch only) / - `repo/labs/gaslab/tests/unit/test_t_aud_673_d6_persistent_lean.py` (CREATE)",
+      "tree_says": "labs/gaslab/tests/unit/test_rule_engine.py:1037-1040: '# 3. With non-normalising reading_high, it rejects LEAN_MIXTURE' ... 'assert chem != ChemicalSignature.LEAN_MIXTURE'",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|^E ' (after the R1 edit, before the test edit)",
+      "settling_output": "E       AssertionError: assert <ChemicalSignature.LEAN_MIXTURE: 'LEAN_MIXTURE'> != <ChemicalSignature.LEAN_MIXTURE: 'LEAN_MIXTURE'>\nFAILED tests/unit/test_rule_engine.py::test_lean_mixture_vacuum_leak_normalises",
+      "severity": "soft",
+      "chosen_interpretation": "Flipped step 3 to `assert chem == ChemicalSignature.LEAN_MIXTURE` (the GASWIKI-05/08 behaviour R1 mandates; not weakened) and updated its docstring and comment. Isolated in its own commit b7784b2b so Cowork can revert it with one `git revert` if the edit is refused.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "All work completed; no stop taken"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit the D6 probe; did not delete the failing existing test or its other assertions"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -60,7 +60,7 @@ def iter_edge_probes() -> Iterator[GasReading]:
     yield GasReading(hc=600, co=5.0, co2=9.0, o2=0.15, nox=25)  # wiki: GAS_WIKI §7.19
 
     # WORN_ENGINE — wiki: GAS_WIKI §7.16
-    # Escapes FLAT_CAMSHAFT (hc > 100), WORN_VALVE_SEALS (hc > 250),
+    # Escapes FLAT_CAMSHAFT (hc > 100), WORN_VALVE_SEALS (narrower box wins on specificity),
     # WORN_PISTON_RINGS (hc > 100), and TIMING_RETARDED (nox > 50).
     # co kept low (0.15) to preserve lambda ≈ 0.972 inside co2 11.0-14.4.
     yield GasReading(hc=260, co=0.15, co2=14.0, o2=0.30, nox=65)  # wiki: GAS_WIKI §7.16

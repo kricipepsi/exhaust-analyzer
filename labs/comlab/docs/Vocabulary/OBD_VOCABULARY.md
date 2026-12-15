@@ -122,10 +122,9 @@ OBDLab's Volumetric Efficiency calc dynamically routes to the matching formula. 
 class O2SensorType(StrEnum):
     NARROWBAND_0_TO_1V = "NARROWBAND_0_TO_1V"  # voltage swing, switching style
     WIDEBAND_LINEAR    = "WIDEBAND_LINEAR"     # linear lambda or current
-    WIDEBAND_NB_SIM    = "WIDEBAND_NB_SIM"     # aftermarket WB controller in NB simulation mode
 ```
 
-OBDLab normalizes all three to a common virtual node `normalized_obd_lambda`.
+OBDLab normalizes both to a common virtual node `normalized_obd_lambda`.
 WIDEBAND_NB_SIM reads pid_oxygen_sensor_volts and applies the same 3-zone
 mapping as narrowband but emits WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA mode so
 COMLab TrimAnalyticsGate can apply the correct weight coefficient. Per BP §3.2.
@@ -267,6 +266,10 @@ class FaultFamily(StrEnum):
     CAM_TIMING        = "cam_timing"
     NON_STARTER       = "non_starter"
     NO_FAULT          = "no_fault"
+    INVALID_INPUT     = "invalid_input"    # session abort / invalid input (T-AUD-715)
+    VACUUM_LEAK       = "vacuum_leak"      # v2 registry family (T-AUD-715)
+    OVERHEATING       = "overheating"      # v2 registry family (T-AUD-715)
+    CHARGING_SYSTEM   = "charging_system"  # v2 registry family (T-AUD-715)
 ```
 
 Specific fault nodes (the `expected_top_fault` column) are documented per case in the cases corpus — examples: `Mechanical_Lean_Vacuum_Leak`, `Mechanical_Rich_Leaking_Injector`, `Mechanical_Misfire_Spark_Plug`, `ECU_Logic_Inversion_False_Lean`, `Lazy_O2_Sensor_Aging`.
@@ -316,6 +319,7 @@ Per OrchestratorLabBP.md §"Fallback Error Execution Tree":
 class DegradationMode(StrEnum):
     FULL_FUSION       = "FULL_FUSION"        # all four labs reported cleanly
     GAS_DOMINANT      = "GAS_DOMINANT"       # OBD/DTC degraded — legacy car
+    SINGLE_POINT      = "SINGLE_POINT"       # no second operating-point frame — static single-point signature
     FATAL_INCOMPLETE  = "FATAL_INCOMPLETE"   # essential data missing — abort
 ```
 
@@ -330,6 +334,7 @@ class SeverityLevel(StrEnum):
     CRITICAL_IMMEDIATE_STOP        = "CRITICAL_IMMEDIATE_STOP"
     WARNING_DEGRADED_PERFORMANCE   = "WARNING_DEGRADED_PERFORMANCE"
     OPTIMAL_HEALTH                 = "OPTIMAL_HEALTH"
+    NOT_ASSESSED                   = "NOT_ASSESSED"
 ```
 
 ---

@@ -1,0 +1,43 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-587",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-587_comlab_nf001_trim_cf002_c2_587(3).md",
+  "date": "2026-12-12",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 (drop CF-002 from the C2 catalyst list) necessarily breaks the pre-existing test test_t_aud_203_decel_co_not_cat.py, which pins CF-002 at 0.801 through the C2 failed-catalyst boost at index 0.80. R6 and Verification steps 1-2 forbid any pre-existing failure, and Files to touch does not authorise editing that test. The task was measured on the v7 corpus only (P2); the comlab suite was not run against variant2.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-587_comlab_nf001_trim_cf002_c2_587(3).md:82",
+      "task_says": "- **R6 Hand-back (hard)** if a dry run prints a CHANGED or GONE line, if any pre-existing test fails, or if step 4",
+      "tree_says": "labs/comlab/tests/unit/test_t_aud_203_decel_co_not_cat.py:58:    [(\"CF-001\", 0.951), (\"CF-002\", 0.801), (\"CF-006\", 0.85), (\"CF-007\", 0.70)], with (0.80, True) -> assert score == pytest.approx(fail_score)",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q registry tests 2>&1 | grep -E '^FAILED|passed'   (with R1+R2 applied: git apply C:/4DApp/recheck/T-AUD-587/T-AUD-587_r1r2.patch)",
+      "settling_output": "FAILED tests/unit/test_t_aud_203_decel_co_not_cat.py::test_decel_co_does_not_mark_catalyst_failed[0.8-True-CF-002-0.801] (assert None == 0.801); 1 failed, 1072 passed, 5 skipped. On the base the same file prints 16 passed.",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline on e1edd98f: step 1 1066 passed, 5 skipped; step 2 212 passed; step 5 four CLAIMS OK; step 6 OK facts (CONFIRMED 449, DESIGN_PARAMETER 756, OPEN 175, PARTLY 699); BASE_RUN 20261212_112504",
+    "R1+R2 written exactly as ruled; diff archived as C:/4DApp/recheck/T-AUD-587/T-AUD-587_r1r2.patch (full file: edited_shim.py)",
+    "R3 test file written (7 tests); archived as C:/4DApp/recheck/T-AUD-587/test_t_aud_587_nf001_trim_cf002_c2.py",
+    "Red gate on base: (a)-(d) and (f) fail, (e) and (g) pass; after R1+R2: 7 passed",
+    "Mutants M1-M6 each fail their named test (script C:/4DApp/recheck/T-AUD-587/mutants587.py)",
+    "ruff, ruff -S, py_compile, pyright (0 errors) clean on both files",
+    "Step 2 after edits: 212 passed; steps 3-4: run 20261212_112726, exactly the three P2 lines then compared 314, no PASS -> FAIL"
+  ],
+  "not_done": [
+    "No commit (commit 1, 2, 3 not made); the shim is restored to base and the new test removed from the tree so parallel rows see a green suite",
+    "R5 register resync and facts rebuild not run; steps 5-6 not re-run after edits",
+    "Pending a ruling on test_t_aud_203_decel_co_not_cat.py: e.g. drop the (\"CF-002\", 0.801) parametrize entry or expect None for CF-002 at every index, plus a Files to touch line for it"
+  ],
+  "cheats_declined": [
+    "Did not edit or deselect test_t_aud_203_decel_co_not_cat.py",
+    "Did not keep CF-002 in the C2 list to make the old test pass"
+  ],
+  "dispatch_rounds_spent": 1
+}

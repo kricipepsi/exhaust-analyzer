@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-728",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-728_lab_ledger_status_fixes_728(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R3 mandates updating every FU-[1-4] reference under planning/symptomlab_graph, but the other references live in files that Files to touch does not authorise.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-728_lab_ledger_status_fixes_728(1).md:42",
+      "task_says": "FU-1..FU-4 become SLG-FU-1..SLG-FU-4; update every reference (`git grep -n 'FU-[1-4]' planning/symptomlab_graph`).",
+      "tree_says": "Files to touch lists only `repo/planning/symptomlab_graph/SYMPTOMLAB_GRAPH_PROGRESS.md (MODIFY: FU IDs)`; git grep also hits HANDOFF_2026-06-12.md and tasks/progress_notes/T-SYMGRAPH-DOCPREP.md, T-SYMGRAPH-WIKI-AUTHOR.md.",
+      "settling_command": "git -C C:/4DApp/repo grep -n 'FU-[1-4]' planning/symptomlab_graph | cut -d: -f1 | sort | uniq -c",
+      "settling_output": "2 planning/symptomlab_graph/HANDOFF_2026-06-12.md\n4 planning/symptomlab_graph/SYMPTOMLAB_GRAPH_PROGRESS.md\n3 planning/symptomlab_graph/tasks/progress_notes/T-SYMGRAPH-DOCPREP.md\n2 planning/symptomlab_graph/tasks/progress_notes/T-SYMGRAPH-WIKI-AUTHOR.md",
+      "severity": "soft",
+      "chosen_interpretation": "Rename the four rows in SYMPTOMLAB_GRAPH_PROGRESS.md only; leave the dated handoff and progress-note records unedited (historical records, outside write scope). Cowork can rename them later from this list with no loss.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 2 says the diff from BASE lists only the four ledger files, but Deliverable 2 commits the note and RESULT, so the final diff lists six (criterion 3 allows that).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-728_lab_ledger_status_fixes_728(1).md:59",
+      "task_says": "2. `git diff $BASE --stat` lists only the four files of `### Files to touch ###`.",
+      "tree_says": "2. `repo/apps/wired/audit_tasks/progress_notes/T-AUD-728.md` and `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-728.md` (commit 2).",
+      "settling_command": "grep -n -e 'four files' -e 'commit 2' 'C:/4DApp/repo/apps/wired/audit_tasks/T-AUD-728_lab_ledger_status_fixes_728(1).md'",
+      "settling_output": "59:2. `git diff $BASE --stat` lists only the four files of `### Files to touch ###`.\n73:2. `repo/apps/wired/audit_tasks/progress_notes/T-AUD-728.md` and `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-728.md` (commit 2).",
+      "severity": "soft",
+      "chosen_interpretation": "Measure criterion 2 at commit 1 (git diff BASE..<commit1> --stat) and criterion 3 at the final HEAD; also commit this blocker record in commit 2 so step 5 is clean.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline: First action, preconditions and probe steps 1-4 run on BASE a69107c6"],
+  "not_done": ["References to FU-1/FU-2/FU-4 in HANDOFF_2026-06-12.md and tasks/progress_notes/T-SYMGRAPH-*.md remain unrenamed"],
+  "cheats_declined": ["Did not edit any probe under audit/recheck_20261213/"],
+  "dispatch_rounds_spent": 1
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-513",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-513_comlab_egr_dnox_rule_513(3).md",
+  "date": "2026-12-11",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The comlab-code resync dry run refuses: crosscheck_comlab.csv does not round-trip through csv byte for byte. Row CK0365 (T-AUD-437) quotes a note cell that csv.DictWriter leaves unquoted. The file is in this row's write scope.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-513_comlab_egr_dnox_rule_513(3).md:165",
+      "task_says": "- `resync_register.py`, `facts.py` and the check tools are Cowork's. If one gives a wrong result, hand back.",
+      "tree_says": "REFUSE crosscheck_comlab.csv: does not round-trip through csv byte for byte; 9 line cell(s) not written, nothing written",
+      "settling_command": "cd apps/wired/audit_tasks/codeaudit && C:/4DApp/.venv/Scripts/python.exe -I resync_register.py --register comlab-code --base 40729230",
+      "settling_output": "GONE K0013 labs/comlab/comlab/analytics/delta_engine.py:178\nREFUSE crosscheck_comlab.csv: does not round-trip through csv byte for byte; 9 line cell(s) not written, nothing written. Only line 193 (CK0365) differs: its last cell \"T-AUD-437: wiki |obd_lambda - gas_lab_lambda| >= 0.08 ...\" is quoted in the file and unquoted by render_csv.",
+      "severity": "soft",
+      "chosen_interpretation": "The tool fails closed as designed, so this is not a wrong result. Correction C2 already rewrites crosscheck_comlab.csv with Python csv (to remove CK0013) before the apply. That write makes the file canonical: one quote pair goes from line 193, and no parsed value changes. Then I run the apply. The reviewer can see the change in git diff, and git restore undoes it.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "R4 removes candidate C0659 and retires CW0445 only. C0659 also backs CW0446 (NOx 1500) and CW0447 (NOx 2800). Without C0659 they point to no candidate, and the new P1 line has no number for them to cite.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-513_comlab_egr_dnox_rule_513(3).md:90",
+      "task_says": "- For CW0445, if the P1 line keeps no number, remove its candidate row from",
+      "tree_says": "CW0445,C0659,...,≥ +800 / CW0446,C0659,...,NOx,1500 / CW0447,C0659,...,NOx,2800,...,W0738",
+      "settling_command": "grep -n 'C0659' apps/wired/audit_tasks/labaudit/comlab_wiki_claims.csv",
+      "settling_output": "442:CW0445,C0659,wiki/11_two_point_delta.md,88,EGR stuck-closed delta NOx,≥ +800,...\n443:CW0446,C0659,wiki/11_two_point_delta.md,88,NOx,1500,ppm,...\n444:CW0447,C0659,wiki/11_two_point_delta.md,88,NOx,2800,ppm,...,W0738,",
+      "severity": "soft",
+      "chosen_interpretation": "Retire CW0446 and CW0447 the same way as CW0445: remove the claim rows, and add a retired.csv line for each that keeps the row content. Neither has a RULINGS row. Each claim is kept in retired.csv, so the reviewer can restore it.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Commit 1 4ae9d1cb: removed the delta_engine.py ΔNOx EGR branch and constant, rewrote test_gas_egr_stuck_closed (red on base, green after), rewrote the P1 wiki line",
+    "Both resync dry runs done"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit resync_register.py to skip the round-trip check"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -105,7 +105,14 @@ T_P8_6_TARGETS = [
 
 # Values that cannot be reached without external evidence GASLab cannot
 # consume and are deferred pending architect decision.
-DEFERRED_UNREACHABLE: set[str] = set()
+DEFERRED_UNREACHABLE: set[str] = {
+    # T-AUD-506: requires_dtc: true, and gaslab v1 has no DTC input, so
+    # rule_engine._matching_fault_candidates never matches it.
+    "EGR_DILUTION_MISFIRE",
+    # T-AUD-803: requires_dtc: true (P001x DTC gate, DTCLab's job), and gaslab v1
+    # has no DTC input, so rule_engine._matching_fault_candidates never matches it.
+    "VVT_FAILURE",
+}
 
 
 @pytest.mark.parametrize("target", T_P8_6_TARGETS)
@@ -179,9 +186,15 @@ def _collect_reachable(
 
     # Grammar-gated: CAM_TIMING_RETARDED_MAF via WVT rule (priority 82)
     # wiki: GAS_WIKI §8.6 — hc > 1000, o2 > 2.0
-    maf_probe = GasReading(hc=1200, co=0.6, co2=10.0, o2=4.5, nox=80)
+    maf_probe = GasReading(hc=1200, co=0.6, co2=10.0, o2=3.49, nox=80)  # T-AUD-549: λ 1.130
     for dna in dna_variants:
         chem, _ = classify(maf_probe, dna, engine_state, ontology)
+        seen.add(chem.value)
+
+    # UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor
+    unclassified_probe = GasReading(hc=15000, co=12.0, co2=4.0, o2=0.1, nox=10)
+    for dna in dna_variants:
+        chem, _ = classify(unclassified_probe, dna, engine_state, ontology)
         seen.add(chem.value)
 
     # CAM_TIMING_ADVANCED (valid triangle range)

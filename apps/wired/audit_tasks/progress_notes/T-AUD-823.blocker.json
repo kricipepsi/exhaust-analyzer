@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-823",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-823_logic_fix_cat_override_has_catalyst_823(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The comlab suite base count is 1170 passed, not the 1150 the spec states.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-823_logic_fix_cat_override_has_catalyst_823(1).md:97",
+      "task_says": "- Step 2: base `1150 passed, 5 skipped`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "1170 passed, 5 skipped in 11.00s",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "1170 passed, 5 skipped in 11.00s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 1170 as the base; after-state must be 1172 (1170 + 2 NEW tests), no failed or error.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 3 asks git diff $BASE --stat to list only this row's paths, but parallel rows committed to the same branch after BASE, which Verification step 3 allows.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-823_logic_fix_cat_override_has_catalyst_823(1).md:57",
+      "task_says": "3. `git diff $BASE --stat` lists only paths named in `### Files to touch ###`.",
+      "tree_says": "15b5acbc fix(T-AUD-810): ... labs/gaslab/gaslab/resolution.py | labs/gaslab/tests/unit/test_t_aud_673_d8_overwhelmed_variable_lambda.py",
+      "settling_command": "git -C C:/4DApp/repo log --oneline 0963452f..HEAD",
+      "settling_output": "parallel commits 15b5acbc (T-AUD-810), d415eab9, fb43c37c and others interleave with this row's commits",
+      "severity": "soft",
+      "chosen_interpretation": "Prove scope with git show --stat of this row's own commits and git diff $BASE --stat restricted to this row's paths; name the parallel paths in the RESULT.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["No stop: both findings soft; row implemented and verified"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit probe D10; did not treat 1150 as the base"],
+  "dispatch_rounds_spent": 1
+}

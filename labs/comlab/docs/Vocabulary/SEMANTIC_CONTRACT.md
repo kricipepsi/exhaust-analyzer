@@ -463,6 +463,7 @@ class RpmStateBucket(StrEnum):
     STABILIZED_IDLE         = "STABILIZED_IDLE"
     REGULATORY_HIGH_IDLE    = "REGULATORY_HIGH_IDLE"
     STRESS_IDLE             = "STRESS_IDLE"
+    OFF_TEST_POINT          = "OFF_TEST_POINT"          # warm, RPM matches no test point
     COLD_OPEN_LOOP_INVALID  = "COLD_OPEN_LOOP_INVALID"
 
 class FaultFamily(StrEnum):
@@ -478,6 +479,10 @@ class FaultFamily(StrEnum):
     CAM_TIMING        = "cam_timing"
     NON_STARTER       = "non_starter"
     NO_FAULT          = "no_fault"
+    INVALID_INPUT     = "invalid_input"
+    VACUUM_LEAK       = "vacuum_leak"
+    OVERHEATING       = "overheating"
+    CHARGING_SYSTEM   = "charging_system"
 
 class SampleValidity(StrEnum):
     VALID               = "VALID"
@@ -514,11 +519,11 @@ class VinConfidence(StrEnum):
     PARTIAL  = "PARTIAL"
     NONE     = "NONE"
 
-class ProcessingConfidenceRating(StrEnum):
-    HIGH_ASSURANCE      = "HIGH_ASSURANCE"   # v2: values LOCKED, but semantics redefined as calibrated
-    DEGRADED_ASSURANCE  = "DEGRADED_ASSURANCE"  # posterior / likelihood-ratio bands (not evidence-chain
-    LOW_CERTAINTY       = "LOW_CERTAINTY"    # completeness). See COMWIKI-09. Until the Gate-Data eval
-                                            # subset exists, the bands are expert-set priors, flagged as such.
+# ProcessingConfidenceRating: execution_meta.processing_confidence_rating (comlab/schemas/response.py)
+ConfidenceLit = Literal["HIGH_ASSURANCE", "DEGRADED_ASSURANCE", "LOW_CERTAINTY"]
+# v2: values LOCKED, but semantics redefined as calibrated posterior / likelihood-ratio bands
+# (not evidence-chain completeness). See COMWIKI-09. Until the Gate-Data eval subset exists,
+# the bands are expert-set priors, flagged as such.
 ```
 
 **Three larger enums live in separate files** because they grow per-case:
@@ -646,8 +651,8 @@ To align human-facing documentation with the production implementation, the five
 
 | Case ID | Failure Mode | Live Registry Rule ID | Live Diagnostic Logic |
 |---|---|---|---|
-| **P_NEW_09** | Worn piston rings | `MW-001` | Gated on `WORN_PISTON_RINGS` chemical state; `hc >= 200.0` (definitive), `co2 < 13.0` (suggestive), `o2 <= 0.5` (suggestive) |
-| **P_NEW_10** | Degraded valve stem seals | `MW-002` | Gated on `WORN_VALVE_SEALS` chemical state; `hc >= 200.0` (definitive), `co2 < 13.0` (suggestive) |
+| **P_NEW_09** | Worn piston rings | `MW-001` | Gated on `WORN_PISTON_RINGS` chemical state; `hc >= 200.0` (definitive), `o2 <= 0.5` (suggestive) |
+| **P_NEW_10** | Degraded valve stem seals | `MW-002` | Gated on `WORN_VALVE_SEALS` chemical state; `hc >= 200.0` (definitive) |
 | **P_NEW_12** | Blown head gasket (oil breach) | `MW-003` | Gated on `COOLANT_LEAK_INTERNAL` chemical state; `ect_c > 95.0` (suggestive) |
 | **P_NEW_11** | Faulty PCV (stuck open) | `MW-008` | Gated on `POA_SIGNATURE` chemical state; `hc >= 500.0` (definitive), `high_idle_hc < 250.0` (gating), `lambda_chem < 0.94` (suggestive rich shift at idle) |
 | **P_NEW_13** | Worn turbo turbine seals | `MW-009` | Gated on `POA_SIGNATURE` chemical state; `hc >= 500.0` (definitive), `co < 0.15` (definitive low CO), `lambda_chem ∈ [0.99, 1.01]` (gating stoich λ), `high_idle_hc < 200.0` (gating) |

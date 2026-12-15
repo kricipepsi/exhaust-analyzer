@@ -115,20 +115,23 @@ class DownstreamTrimRole(StrEnum):
     """Role of the downstream O2 sensor in the ECU's closed-loop strategy.
 
     VINLab is the owning lab for this type; COMLab mirrors it via JSON-only
-    boundary.  Source: O2_MODEL_STRATEGY.md §3; Osensorguide.md §2.
+    boundary.  Source: no wiki source (cited O2_MODEL_STRATEGY.md and Osensorguide.md do not exist;
+    T-AUD-773).
     """
 
-    # wiki: O2_MODEL_STRATEGY.md §3
+    # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-773)
     NONE = "NONE"
     CATALYST_MONITOR_ONLY = "CATALYST_MONITOR_ONLY"
     SECONDARY_FUEL_TRIM = "SECONDARY_FUEL_TRIM"
 
 
-def _derive_horizon_from_euro(euro: EuroEmissionCategory) -> Horizon:
+def _derive_horizon_from_euro(euro: EuroEmissionCategory | None) -> Horizon:
     """Back-compat: derive Horizon from euro_emission_category per contract §6.4.
 
     Used only when deserializing a legacy payload that lacks resolved_horizon.
     """
+    if euro is None:
+        return Horizon.MODERN
     euro_str = euro.value if isinstance(euro, EuroEmissionCategory) else str(euro)
     if euro_str in ("EURO_1", "EURO_2"):
         return Horizon.LEGACY
@@ -164,9 +167,9 @@ class Emissions:
 
     upstream_o2_type: UpstreamO2Type = UpstreamO2Type.NARROWBAND
     downstream_o2_present: bool = False
-    # wiki: O2_MODEL_STRATEGY.md §3
+    # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-773)
     downstream_trim_role: DownstreamTrimRole = DownstreamTrimRole.NONE
-    # wiki: O2_MODEL_STRATEGY.md §9.1
+    # wiki: 00_index.md (emissions block, T-DNA-4: has_catalyst)
     has_catalyst: bool = True
     egr_equipped: bool = False
 
@@ -207,7 +210,7 @@ class VinDNA:
     emissions: Emissions = field(default_factory=Emissions)
 
     # -- Era classification (contract §4.1, §6.4) -------------------------
-    euro_emission_category: EuroEmissionCategory = EuroEmissionCategory.EURO_1
+    euro_emission_category: EuroEmissionCategory | None = None
     resolved_horizon: Horizon = Horizon.MODERN  # lld: §6.4 — DNALab-computed
 
     # -- Clinical RPM target (contract §4.1, §6.5) -------------------------
@@ -261,6 +264,8 @@ class VinDNA:
         """
         ama = payload["air_metering_architecture"]
         em = payload["emissions"]
+        raw_euro = payload.get("euro_emission_category")
+        euro = EuroEmissionCategory(raw_euro) if raw_euro is not None else None
         return cls(
             vin=payload["vin"],
             make=payload["make"],
@@ -288,11 +293,11 @@ class VinDNA:
                 has_catalyst=em.get("has_catalyst", True),
                 egr_equipped=em.get("egr_equipped", False),
             ),
-            euro_emission_category=EuroEmissionCategory(payload["euro_emission_category"]),
+            euro_emission_category=euro,
             resolved_horizon=(
                 Horizon(payload["resolved_horizon"])
                 if "resolved_horizon" in payload
-                else _derive_horizon_from_euro(EuroEmissionCategory(payload["euro_emission_category"]))
+                else _derive_horizon_from_euro(euro)
             ),
             stress_idle_rpm_target=payload["stress_idle_rpm_target"],
             rated_rpm=payload.get("rated_rpm"),

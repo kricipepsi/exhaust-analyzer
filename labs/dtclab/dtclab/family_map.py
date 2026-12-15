@@ -55,27 +55,27 @@ CANONICAL_FAMILIES: Final[frozenset[str]] = frozenset(
 
 ROUTING_TAG_TO_FAMILY: Final[dict[DTCRoutingTag, str | None]] = {
     # -- Direct mappings (DESIGN_dtc_percent_sourcing.md §2) ---------------
-    DTCRoutingTag.LEAN_HISTORY: "lean_condition",  # wiki: §4 — P0171, P0174
-    DTCRoutingTag.RICH_HISTORY: "rich_mixture",  # wiki: §4 — P0172, P0175
-    DTCRoutingTag.MISFIRE_HISTORY: "misfire",  # wiki: §4 — P0300–P0312
-    DTCRoutingTag.CATALYST_HISTORY: "catalyst_failure",  # wiki: §4 — P0420, P0430 (DNA-gated)
-    DTCRoutingTag.O2_HISTORY: "sensor_fault",  # wiki: §4 — P0130–P0161
-    DTCRoutingTag.VVT_HISTORY: "cam_timing",  # wiki: §4 — P0010–P0023
+    DTCRoutingTag.LEAN_HISTORY: "lean_condition",  # wiki: 05_fuel_air_metering.md §05 — P0171, P0174
+    DTCRoutingTag.RICH_HISTORY: "rich_mixture",  # wiki: 12_ranking_discriminator.md §12.6 — P0172, P0175
+    DTCRoutingTag.MISFIRE_HISTORY: "misfire",  # wiki: 06_ignition_misfire.md §06 — P0300–P0312
+    DTCRoutingTag.CATALYST_HISTORY: "catalyst_failure",  # wiki: 07_catalyst_egr_evap.md §07 — P0420, P0430 (DNA-gated)
+    DTCRoutingTag.O2_HISTORY: "sensor_fault",  # wiki: 12_ranking_discriminator.md §12.6 — P0130–P0161
+    DTCRoutingTag.VVT_HISTORY: "cam_timing",  # wiki: 05_fuel_air_metering.md §05 — P0010–P0023
     # -- Name-match mappings (family exists in canonical 16) ----------------
-    DTCRoutingTag.ECU_INTERNAL_HISTORY: "ecu_fault",  # wiki: §4 — P0600–P0699
-    DTCRoutingTag.KNOCK_HISTORY: "ignition_fault",  # wiki: §4 — P0325–P0334; DESIGN §2
-    DTCRoutingTag.INJECTOR_HISTORY: "mechanical_wear",  # wiki: §4 — P0200–P0212; GASLab §7.18/7.21/7.22
+    DTCRoutingTag.ECU_INTERNAL_HISTORY: "ecu_fault",  # wiki: 12_ranking_discriminator.md §12.6 — P0600–P0699
+    DTCRoutingTag.KNOCK_HISTORY: "ignition_fault",  # wiki: 06_ignition_misfire.md §06 — P0325–P0334; DESIGN §2
+    DTCRoutingTag.INJECTOR_HISTORY: "mechanical_wear",  # wiki: 05_fuel_air_metering.md §05 — P0200–P0212; GASLab §7.18/7.21/7.22
     # -- Never emitted (COMLab injects from GASLab) ------------------------
-    DTCRoutingTag.POA_HISTORY: None,  # wiki: §4 — gas-chem signature; DESIGN §2
+    DTCRoutingTag.POA_HISTORY: None,  # wiki: 09_gas_reverse_lookup.md §09 — gas-chem signature; DESIGN §2
     # -- Context-only (no single canonical family) --------------------------
-    DTCRoutingTag.EGR_HISTORY: None,  # wiki: §4, §4.1 — P0400–P0409; system, not family
-    DTCRoutingTag.EVAP_HISTORY: None,  # wiki: §4 — P0440–P0459; system, not family
-    DTCRoutingTag.THERMAL_HISTORY: None,  # wiki: §4 — P0116–P0128; sensor vs thermal ambiguous
-    DTCRoutingTag.IDLE_CONTROL_HISTORY: None,  # wiki: §4 — P0505–P0511; system, not family
-    DTCRoutingTag.BOOST_HISTORY: None,  # wiki: §4 — P0234/P0299/P0235–P0245; system, not family
+    DTCRoutingTag.EGR_HISTORY: None,  # wiki: 07_catalyst_egr_evap.md §07 — P0400–P0409; system, not family
+    DTCRoutingTag.EVAP_HISTORY: None,  # wiki: 07_catalyst_egr_evap.md §07 — P0440–P0459; system, not family
+    DTCRoutingTag.THERMAL_HISTORY: None,  # wiki: 05_fuel_air_metering.md §05 — P0116–P0128; sensor vs thermal ambiguous
+    DTCRoutingTag.IDLE_CONTROL_HISTORY: None,  # wiki: 12_ranking_discriminator.md §12.6 — P0505–P0511; system, not family
+    DTCRoutingTag.BOOST_HISTORY: None,  # wiki: 08_forced_induction_gdi.md §08 — P0234/P0299/P0235–P0245; system, not family
 
-    DTCRoutingTag.COOLANT_SYSTEM_MALFUNCTION: None,  # wiki: §4 — cross-field (P0128/P0117 + OL_FAULT)
-    DTCRoutingTag.CYLINDER_FLUID_MISFIRE: None,  # wiki: §4 — cross-field (P030x + CL)
+    DTCRoutingTag.COOLANT_SYSTEM_MALFUNCTION: None,  # wiki: 12_ranking_discriminator.md §12.6 — cross-field (P0128/P0117 + OL_FAULT)
+    DTCRoutingTag.CYLINDER_FLUID_MISFIRE: None,  # wiki: 12_ranking_discriminator.md §12.6 — cross-field (P030x + CL)
 }
 """Every DTCRoutingTag → canonical family | None.  None = context-only / not voted on."""
 

@@ -1,10 +1,10 @@
 # REGISTRY_START_HERE — paste as message 1 of every registry session
 
-> **Linux host, in-mount (rewritten 2026-06-28).** Repo root is `/agent_workspace`.
+> **Linux host, in-mount (rewritten 2026-06-28).** Repo root is the repo root.
 > All paths below are repo-relative. Cowork and the omp coders run **natively on this
-> host and share one venv** (`/agent_workspace/.venv-wired`, Python 3.14) — there is no
+> host and share one venv** (the project venv (see CLAUDE.md), Python 3.14) — there is no
 > separate sandbox interpreter. Canonical env + git ritual: `4DLab_CLAUDE.md` →
-> "Python environment" / "Git". The old Windows bootstrap (PowerShell, `C:\Users\...`,
+> "Python environment" / "Git". The old Windows bootstrap (PowerShell, Windows user-profile paths,
 > a second sandbox python) is retired.
 
 ## ⚡ EXECUTE IMMEDIATELY
@@ -23,7 +23,7 @@ phase (`AUDIT-*`, `REG-V2-*`) is **done** (471 tests green, ledger 2026-06-21). 
 **live front is the vault pack `T-RVAULT-*`**: mirroring the registry into
 `Vault/labs/comlab/registry/` via `planning/LAB_TO_VAULT_PIPELINE_GUIDE.md`.
 
-- **Workstream root:** `/agent_workspace/labs/comlab/registry/`
+- **Workstream root:** `labs/comlab/registry/`
 - **Tasks dir:** `labs/comlab/registry/docs/registry_tasks/`
 - **Ledger:** `labs/comlab/registry/docs/REGISTRY_PROGRESS.md`
 - **Skill bundle:** `labs/comlab/registry/docs/_registry_skills/`
@@ -54,11 +54,11 @@ Non-negotiable (strict mode): **a task does not flip to `done` until both its
 
 ### Python environment (mandatory) ###
 
-One shared venv, already built: **`/agent_workspace/.venv-wired`** (Python 3.14).
+One shared venv, already built: **the project venv (see CLAUDE.md)** (Python 3.14).
 Invoke `python3.14` explicitly — the system default (3.12) breaks on `StrEnum`.
 
 ```bash
-cd /agent_workspace
+cd <repo root>
 .venv-wired/bin/python3.14 -c "import sys,pydantic,pytest;print(sys.version,pydantic.VERSION,pytest.__version__)"
 ```
 
@@ -79,8 +79,8 @@ rebuild the venv (see `4DLab_CLAUDE.md` → "Python environment").
 3. **Load the code-review skill** — `Read
    labs/comlab/registry/docs/_registry_skills/registry-code-review/SKILL.md`
    (→ the `CODE REVIEW` block). Both blocks clean before any `done`.
-4. **Load workspace memory** — `Read /agent_workspace/CLAUDE.md` and (for env/git/canon)
-   `Read /agent_workspace/4DLab_CLAUDE.md`. Your global `~/.claude/CLAUDE.md` loads
+4. **Load workspace memory** — `Read CLAUDE.md` and (for env/git/canon)
+   `Read 4DLab_CLAUDE.md`. Your global user-level Claude memory file loads
    automatically; do not re-read it. There is no `registry/CLAUDE.md`.
 5. **Load the pipeline guide (vault pack only)** — for any `T-RVAULT-*` task, READ-NARROW
    the relevant phase of `planning/LAB_TO_VAULT_PIPELINE_GUIDE.md` (§3 docs, §4 prep,
@@ -137,7 +137,7 @@ rebuild the venv (see `4DLab_CLAUDE.md` → "Python environment").
 5. **Commit — owner-run, explicit paths, bash, on `main`** (per `4DLab_CLAUDE.md` →
    "Git"). The agent does not run git; it emits the block for the owner:
    ```bash
-   cd /agent_workspace
+   cd <repo root>
    git add \
      labs/comlab/registry/<changed-file-1> \
      labs/comlab/registry/docs/registry_tasks/progress_notes/<task-id>.md \

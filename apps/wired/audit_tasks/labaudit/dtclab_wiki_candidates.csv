@@ -67,12 +67,12 @@ C0065,wiki/00_INDEX.md,145,a7bc0e7c0e,,"**Internal case corpus** (under `DTCLab/
 C0066,wiki/00_INDEX.md,147,1f590a18f7,,"`Gas Lab DTC Code Matching (1).md`, `FF+$06DS.md`, `FFFT$06.md`,"
 C0067,wiki/00_INDEX.md,151,3634bf2e88,,"**4DLab anchors:** `docs/DTC_VOCABULARY.md`, `COMLab/docs/wiki/SEMANTIC_CONTRACT.md`,"
 C0068,wiki/00_INDEX.md,153,4839e1822d,,`4DLab/NewArchProposal_ImplementationPlan.md`.
-C0069,wiki/00_INDEX.md,157,ae4c094a83,NON_DOMAIN,**DTCWIKI-00-INDEX** DESCRIBES **DTCWIKI-01** through **DTCWIKI-12**
-C0070,wiki/00_INDEX.md,158,6010e19a53,NON_DOMAIN,**DTC_WIKI v1.0** SUPERSEDED_BY **DTC_WIKI v2.0 chunk corpus**
-C0071,wiki/00_INDEX.md,159,32e4d4c15d,NON_DOMAIN,**DTC_VOCABULARY.md** COMPANION_TO **DTC_WIKI v2.0**
-C0072,wiki/00_INDEX.md,165,b7476f7f72,,- **DTCWIKI-00-INDEX** — Authoritative index & reading map for the DTCLab v2 wiki corpus (13 chunks). Consumer: `T-DTC-GRAPH-AST`.
-C0073,wiki/00_INDEX.md,166,792c0cadc9,NON_DOMAIN,"- **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, and COMLab."
-C0074,wiki/00_INDEX.md,168,9494658c7b,,"- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`."
+C0069,wiki/00_INDEX.md,176,ae4c094a83,NON_DOMAIN,**DTCWIKI-00-INDEX** DESCRIBES **DTCWIKI-01** through **DTCWIKI-12**
+C0070,wiki/00_INDEX.md,177,6010e19a53,NON_DOMAIN,**DTC_WIKI v1.0** SUPERSEDED_BY **DTC_WIKI v2.0 chunk corpus**
+C0071,wiki/00_INDEX.md,178,32e4d4c15d,NON_DOMAIN,**DTC_VOCABULARY.md** COMPANION_TO **DTC_WIKI v2.0**
+C0072,wiki/00_INDEX.md,184,b7476f7f72,,- **DTCWIKI-00-INDEX** — Authoritative index & reading map for the DTCLab v2 wiki corpus (13 chunks). Consumer: `T-DTC-GRAPH-AST`.
+C0073,wiki/00_INDEX.md,185,792c0cadc9,NON_DOMAIN,"- **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, and COMLab."
+C0074,wiki/00_INDEX.md,187,9494658c7b,,"- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`."
 C0075,wiki/01_dtc_state_lifecycle.md,16,52bea9c875,NON_DOMAIN,"source: ""labs/dtclab/wiki/01_dtc_state_lifecycle.md"""
 C0076,wiki/01_dtc_state_lifecycle.md,18,425f736ec9,NON_DOMAIN,# 01 — DTC state lifecycle & monitor readiness
 C0077,wiki/01_dtc_state_lifecycle.md,20,7d21219db0,,"Anchors: `DTC_VOCABULARY.md §6` (`DTCState`), `§7` (`Mode06MonitorState`),"
@@ -119,7 +119,7 @@ C0117,wiki/01_dtc_state_lifecycle.md,152,30780ba813,,| Severe (catalyst-damaging
 C0118,wiki/01_dtc_state_lifecycle.md,153,fb14d219fa,,| Emissions misfire | B | two-trip | Continuous; misfire rate > ~2% over 1000 revs |
 C0119,wiki/01_dtc_state_lifecycle.md,154,88cfccaaa1,,| Fuel-system | variable | one- or two-trip | Continuous once closed-loop (ECT ≥ 75 °C); depends on trim deviation severity |
 C0120,wiki/01_dtc_state_lifecycle.md,155,0bb9bbec53,,"| Catalyst | B | two-trip | Non-continuous; stable closed loop, 30–60 mph, stabilised cat temp |"
-C0121,wiki/01_dtc_state_lifecycle.md,156,3e1d7d8c6b,,"| EVAP (leak check) | B | two-trip | Non-continuous; cold start, > 8 h soak, fuel level 15–85% |"
+C0121,wiki/01_dtc_state_lifecycle.md,156,42825d317f,,"| EVAP (leak check) | B | two-trip | Non-continuous; cold start after about a 6 h soak (Ford 2008; 4–6 h in Ford 2017–2023), fuel level 15–85% |"
 C0122,wiki/01_dtc_state_lifecycle.md,165,a7d823e8a2,,"stay pending/no-code, so they are **under-represented by an estimated ~1.5–2.0×**"
 C0123,wiki/01_dtc_state_lifecycle.md,166,1a6848b113,,(catalyst/EVAP ≈ 50% under-counted in code-only data vs true physical occurrence).
 C0124,wiki/01_dtc_state_lifecycle.md,171,f39ef148b4,NON_DOMAIN,This is the corpus-realism correction behind the §12.1 prevalence figures and the
@@ -159,18 +159,18 @@ C0157,wiki/02_freeze_frame_validity.md,91,5e3c77f8ed,NON_DOMAIN,### 2.4.2 False-
 C0158,wiki/02_freeze_frame_validity.md,93,a70d668c83,,> An active misfire (P0300 – P0312) sends unburned O₂-rich exhaust past the
 C0159,wiki/02_freeze_frame_validity.md,95,3cccd72997,,"> produce P0171 as a secondary code from a primary misfire, not a true lean"
 C0160,wiki/02_freeze_frame_validity.md,98,7322c92eaf,,Resolution: when both `P030x` AND a `LEAN_HISTORY`-tagged DTC are present in the
-C0161,wiki/02_freeze_frame_validity.md,101,e56b39321a,,"`$06` MID `$A1`–`$A9` are incrementing on a specific cylinder, the lean code is"
+C0161,wiki/02_freeze_frame_validity.md,101,8e7d293fd6,,"`$06` MID `$A2`–`$A9` are incrementing on a specific cylinder, the lean code is"
 C0162,wiki/02_freeze_frame_validity.md,104,706652590f,NON_DOMAIN,### 2.4.3 Low-load lean rule
 C0163,wiki/02_freeze_frame_validity.md,106,0834021366,,> `calculated_load_pct < 30%` at idle with `short_term_ft1 > +15%` → the lean
 C0164,wiki/02_freeze_frame_validity.md,116,e15b3621ac,NON_DOMAIN,### 2.4.4 Neutral-trim misfire rule
 C0165,wiki/02_freeze_frame_validity.md,118,f93c6f8511,,"> If STFT and LTFT are both near 0% AND a misfire DTC (P030x) is present, the"
-C0166,wiki/02_freeze_frame_validity.md,127,325110171c,,"**FreezeFrameRecord** ENUMERATES **calculated_load_pct**, **engine_rpm**, **coolant_temp_c**, **short_term_ft1**, **long_term_ft1**, **manifold_pressure_kpa**, **vehicle_speed_kmh**, **ignition_advance_deg**, **intake_air_temp_c**, **maf_gps**, **throttle_pos_pct**, **fuel_system_status**"
-C0167,wiki/02_freeze_frame_validity.md,129,e35f7fbfe3,,**calculated_load_pct** > 70 AND **engine_rpm** < 1500 TRIGGERES **ff_load_high_at_low_rpm**
-C0168,wiki/02_freeze_frame_validity.md,130,3ed2298174,,**coolant_temp_c** < 60°C TRIGGERES **ff_ect_warmup**
-C0169,wiki/02_freeze_frame_validity.md,132,41bbca8d49,,**intake_air_temp_c** − **coolant_temp_c** > 30°C AND **engine_rpm** == 0 TRIGGERES **ff_iat_ect_biased**
-C0170,wiki/02_freeze_frame_validity.md,133,48717e55fb,,**ignition_advance_deg** < -10° TRIGGERES **ff_timing_retard_severe**
-C0171,wiki/02_freeze_frame_validity.md,135,94f6f4be28,,**false-lean rule** RESOLVES **P030x** AND **P0171**
-C0172,wiki/02_freeze_frame_validity.md,141,4fab3fc896,,- **FreezeFrameRecord** — Struct of Mode $02 PID values captured at code trigger. Consumer: `dtclab/schemas/freeze_frame.py`.
+C0166,wiki/02_freeze_frame_validity.md,142,325110171c,,"**FreezeFrameRecord** ENUMERATES **calculated_load_pct**, **engine_rpm**, **coolant_temp_c**, **short_term_ft1**, **long_term_ft1**, **manifold_pressure_kpa**, **vehicle_speed_kmh**, **ignition_advance_deg**, **intake_air_temp_c**, **maf_gps**, **throttle_pos_pct**, **fuel_system_status**"
+C0167,wiki/02_freeze_frame_validity.md,144,e35f7fbfe3,,**calculated_load_pct** > 70 AND **engine_rpm** < 1500 TRIGGERES **ff_load_high_at_low_rpm**
+C0168,wiki/02_freeze_frame_validity.md,145,3ed2298174,,**coolant_temp_c** < 60°C TRIGGERES **ff_ect_warmup**
+C0169,wiki/02_freeze_frame_validity.md,147,41bbca8d49,,**intake_air_temp_c** − **coolant_temp_c** > 30°C AND **engine_rpm** == 0 TRIGGERES **ff_iat_ect_biased**
+C0170,wiki/02_freeze_frame_validity.md,148,48717e55fb,,**ignition_advance_deg** < -10° TRIGGERES **ff_timing_retard_severe**
+C0171,wiki/02_freeze_frame_validity.md,150,94f6f4be28,,**false-lean rule** RESOLVES **P030x** AND **P0171**
+C0172,wiki/02_freeze_frame_validity.md,156,4fab3fc896,,- **FreezeFrameRecord** — Struct of Mode $02 PID values captured at code trigger. Consumer: `dtclab/schemas/freeze_frame.py`.
 C0173,wiki/03_fuel_trim_grammar.md,13,547db9a700,NON_DOMAIN,"source: ""labs/dtclab/wiki/03_fuel_trim_grammar.md"""
 C0174,wiki/03_fuel_trim_grammar.md,15,8d98e8534d,NON_DOMAIN,"# 03 — Fuel-trim formulas, patterns & self-healing"
 C0175,wiki/03_fuel_trim_grammar.md,17,9fb0154100,,"Anchors: `DTC_VOCABULARY.md §12.1` (STFT/LTFT fields), `§13` (`Mode06MonitorResult`)."
@@ -234,12 +234,12 @@ C0232,wiki/04_mode06_monitors.md,43,43163d4826,,compared against data at 4000 RP
 C0233,wiki/04_mode06_monitors.md,46,9956ac4a2e,,`STRESS_IDLE`) do **not** parameterize Mode `$06` readings — COMLab consumes them
 C0234,wiki/04_mode06_monitors.md,51,ee129b835e,NON_DOMAIN,## 4.2 MID/TID early-warning reference
 C0235,wiki/04_mode06_monitors.md,55,a90681d358,,(supplied in the `$06` payload); a value near the limit is the warning.
-C0236,wiki/04_mode06_monitors.md,59,eb531b70ca,,| `$01`–`$0B` (per-cyl) / `$A1`–`$A9` | Misfire (per-cylinder counts) | Cylinder-specific count rising while others near zero isolates the fault before P030x crosses threshold |
-C0237,wiki/04_mode06_monitors.md,60,94406d06a0,,| `$13` | Fuel-system monitor (trim limit) | Value pushing toward max allowed limit ⇒ chronic lean drift before P0171 |
+C0236,wiki/04_mode06_monitors.md,59,bc355afd5e,,| `$A1` / `$A2`–`$A9` | Misfire general (all cylinders) / per-cylinder counts (cyl 1–8) | Cylinder-specific count rising while others near zero isolates the fault before P030x crosses threshold |
+C0237,wiki/04_mode06_monitors.md,60,4d6e353c44,,| `$81` / `$82` | Fuel-system monitor Bank 1 / Bank 2 (trim limit; TIDs maker-defined) | Value pushing toward max allowed limit ⇒ chronic lean drift before P0171 |
 C0238,wiki/04_mode06_monitors.md,61,fc6913647e,,| `$21` (Bank 1) / `$22` (Bank 2) | Catalyst OSC (TID `$81`) | Value near minimum limit ⇒ degrading catalyst before P0420/P0430 |
-C0239,wiki/04_mode06_monitors.md,62,cc741399fc,,| `$31` | VVT / cam-phaser plausibility | Phase-correlation value near limit ⇒ timing drift before P0011/P0016 |
-C0240,wiki/04_mode06_monitors.md,63,4b27616b61,,| `$3B` | EGR / EVAP flow & position | Value at minimum ⇒ valve not moving or passages clogged |
-C0241,wiki/04_mode06_monitors.md,64,73d8aa28c0,,| `$05` | O₂-sensor heater (current) | Heater current below min ⇒ heater fault before P0135 |
+C0239,wiki/04_mode06_monitors.md,62,cfceddf2fe,,| `$35`–`$38` | VVT monitor Bank 1–4 (Ford: camshaft position error) | Position error near limit ⇒ timing drift before P0011/P0016 |
+C0240,wiki/04_mode06_monitors.md,63,a80d8fcaff,,| `$31`–`$34` / `$3B` / `$3C` | EGR monitor / EVAP large and small leak tests | EGR value at minimum ⇒ valve not moving or passages clogged; EVAP bleed-up near limit ⇒ leak before the EVAP DTC |
+C0241,wiki/04_mode06_monitors.md,64,3a211f9eec,,"| `$41` | O₂-sensor heater current B1S1 (Ford; J1979 heater MIDs, not `$05`) | Heater current below min ⇒ heater fault before P0135 |"
 C0242,wiki/04_mode06_monitors.md,65,789a29d290,,| `$71` | Boost-pressure control | Target-vs-actual deviation over limit ⇒ under/overboost before P0299/P0234 |
 C0243,wiki/04_mode06_monitors.md,66,257ef182e2,,| `$00` | Comprehensive Component Monitor | Catch-all driver/range fault flag |
 C0244,wiki/04_mode06_monitors.md,68,0aabc10103,,MID/TID assignments are manufacturer-specific before CAN (pre-2008) and
@@ -251,12 +251,12 @@ C0249,wiki/04_mode06_monitors.md,76,03ce7e1d60,,**PENDING_FAIL_MARGINAL** status
 C0250,wiki/04_mode06_monitors.md,77,0f724ed7ac,,**CRITICAL_FAIL** status MAPS_TO **Mode06MonitorState.CRITICAL_FAIL**
 C0251,wiki/04_mode06_monitors.md,78,9acc57d815,,**Mode06MonitorState** CONSUMED_BY **dtclab/schemas/vocabulary.py**
 C0252,wiki/04_mode06_monitors.md,79,9eba98cf37,,**Mode06MonitorResult** CONSUMED_BY **dtclab/schemas/mode06_result.py**
-C0253,wiki/04_mode06_monitors.md,80,bb7adcced0,,**MID $01-$0B** / **MID $A1-$A9** IDENTIFIES **misfire per-cylinder counts**
-C0254,wiki/04_mode06_monitors.md,81,9350a7afa7,,**MID $13** IDENTIFIES **fuel-system monitor trim limit**
+C0253,wiki/04_mode06_monitors.md,80,fba9521147,,**MID $A1** / **MID $A2-$A9** IDENTIFIES **misfire general / per-cylinder counts**
+C0254,wiki/04_mode06_monitors.md,81,019bf43d6c,,**MID $81** / **MID $82** IDENTIFIES **fuel-system monitor Bank 1 / Bank 2**
 C0255,wiki/04_mode06_monitors.md,82,5c5fda60d7,,**MID $21** / **MID $22** IDENTIFIES **catalyst OSC**
-C0256,wiki/04_mode06_monitors.md,83,5185f98eff,,**MID $31** IDENTIFIES **VVT / cam-phaser plausibility**
-C0257,wiki/04_mode06_monitors.md,84,9b83f850b8,,**MID $3B** IDENTIFIES **EGR / EVAP flow & position**
-C0258,wiki/04_mode06_monitors.md,85,a2e44c18cd,,**MID $05** IDENTIFIES **O₂-sensor heater current**
+C0256,wiki/04_mode06_monitors.md,83,4e919962d4,,**MID $35-$38** IDENTIFIES **VVT monitor Bank 1-4**
+C0257,wiki/04_mode06_monitors.md,84,0f9f4e2818,,**MID $31-$34** / **MID $3B** / **MID $3C** IDENTIFIES **EGR monitor / EVAP leak tests**
+C0258,wiki/04_mode06_monitors.md,85,5e9e775a13,,**MID $41** IDENTIFIES **O₂-sensor heater current**
 C0259,wiki/04_mode06_monitors.md,86,f5952e1370,,**MID $71** IDENTIFIES **boost-pressure control**
 C0260,wiki/04_mode06_monitors.md,87,452131e6cf,,**MID $00** IDENTIFIES **Comprehensive Component Monitor**
 C0261,wiki/04_mode06_monitors.md,88,eea2e68269,,**Mode06MonitorResult** EVALUATED_BY **dtclab/core/mode06_evaluator.py**
@@ -271,15 +271,15 @@ C0269,wiki/05_fuel_air_metering.md,23,fd44d2204f,NON_DOMAIN,## 5.1 Intake vacuum
 C0270,wiki/05_fuel_air_metering.md,30,2ab80894be,,"(`calculated_load_pct < 30%`) but trends back toward normal at stress idle, as"
 C0271,wiki/05_fuel_air_metering.md,34,432609c0ea,,"- DTC pattern: P0171 (Bank 1 lean), P0174 (Bank 2 lean if post-throttle-body);"
 C0272,wiki/05_fuel_air_metering.md,35,14071fef60,,"also P2187 / P2189 (system too lean at idle, Bank 1 / Bank 2)."
-C0273,wiki/05_fuel_air_metering.md,37,54e81616c8,,- Mode `$06`: MID `$13` fuel-system monitor pushing toward maximum allowed limit.
+C0273,wiki/05_fuel_air_metering.md,37,8573f147a2,,- Mode `$06`: MID `$81` / `$82` fuel-system monitor pushing toward maximum allowed limit.
 C0274,wiki/05_fuel_air_metering.md,41,abf0391d9d,NON_DOMAIN,## 5.2 Fuel-delivery deficiency — pump and filter
 C0275,wiki/05_fuel_air_metering.md,47,29af295ede,,**Discriminator:** trims normal at idle but strongly positive at 3000+ RPM. The
 C0276,wiki/05_fuel_air_metering.md,50,59a253faae,,- DTC pattern: P0171; P0087 (fuel rail/system pressure too low) when a pressure
 C0277,wiki/05_fuel_air_metering.md,52,0bf70ae970,,- Freeze frame: elevated RPM and CLV when P0171 confirms.
 C0278,wiki/05_fuel_air_metering.md,53,22e6dbb81f,,- Mode `$06`: misfire counters often show random distribution across all
 C0279,wiki/05_fuel_air_metering.md,58,cff40917f9,NON_DOMAIN,## 5.3 MAF sensor skew — contaminated hot-wire
-C0280,wiki/05_fuel_air_metering.md,65,941935c9a2,,"baseline: healthy sensor reads ≈ 1 g/s per litre of displacement at curb idle,"
-C0281,wiki/05_fuel_air_metering.md,66,2b375d1c15,,scaling to 3–5 g/s/L at stress idle (≈ 4× idle).
+C0280,wiki/05_fuel_air_metering.md,65,5bf684a58c,,"baseline: OEM warm-idle windows span 0.36–3.11 g/s per litre of displacement (T-AUD-394),"
+C0281,wiki/05_fuel_air_metering.md,66,b746af10bf,,scaling to 3–5 g/s/L at stress idle.
 C0282,wiki/05_fuel_air_metering.md,68,d98fd2d273,,"- DTC pattern: P0101 (MAF range/performance), P0102/P0103 (circuit low/high)."
 C0283,wiki/05_fuel_air_metering.md,74,02e5a0a571,NON_DOMAIN,## 5.4 Extended metering DTC inventory (v2)
 C0284,wiki/05_fuel_air_metering.md,76,5d3035966c,,"Reference inventory from `DtcDoc.md` (""25 additional DTCs""). Each entry is the"
@@ -333,7 +333,7 @@ C0331,wiki/06_ignition_misfire.md,21,1cc48f1973,,`AdvAutomotiveFaultDiagnosis_AN
 C0332,wiki/06_ignition_misfire.md,25,01e2566d95,NON_DOMAIN,## 6.1 Secondary ignition breakdown — coil-on-plug arcing
 C0333,wiki/06_ignition_misfire.md,31,63e261857f,,"- DTC pattern: P0301–P0312 (cylinder-specific, up to 12-cylinder); coil-circuit"
 C0334,wiki/06_ignition_misfire.md,32,c5b5773327,,P0351/P0352.
-C0335,wiki/06_ignition_misfire.md,33,1ecc77e66f,,"- Mode `$06` misfire counters (MID `$A1`–`$A9`, per-cylinder CID) record every"
+C0335,wiki/06_ignition_misfire.md,33,b21aac4d51,,"- Mode `$06` misfire counters (MID `$A2`–`$A9` per cylinder, `$A1` all cylinders) record every"
 C0336,wiki/06_ignition_misfire.md,35,9f3d3c6eff,,fault before P030x crosses threshold.
 C0337,wiki/06_ignition_misfire.md,39,02319d917c,NON_DOMAIN,## 6.2 Ignition-timing interpretation
 C0338,wiki/06_ignition_misfire.md,43,1d0d212038,,| 5 – 15° BTDC at curb idle | Normal |
@@ -508,7 +508,7 @@ C0506,wiki/09_gas_reverse_lookup.md,101,e88ceea960,,| `perception_contradiction`
 C0507,wiki/09_gas_reverse_lookup.md,103,4ba803e9cd,,The 0.905 / 1.095 boundaries are the lambda equivalents of ±10% deviation. Inside
 C0508,wiki/09_gas_reverse_lookup.md,107,e7a57582b5,NON_DOMAIN,### 9.6.2 Four gap mechanisms
 C0509,wiki/09_gas_reverse_lookup.md,111,282474ed00,,| Exhaust air leak | Atmospheric O₂ enters pre-cat; sensor reads lean; ECU adds fuel; trims positive — but exhaust is actually rich | P0171 with rich exhaust |
-C0510,wiki/09_gas_reverse_lookup.md,112,0e417ef828,,"| O₂ contamination (silicone, phosphorus) | Sensor biased low; always reads lean; ECU adds fuel; exhaust richens | P0171 with worsening rich chemistry |"
+C0510,wiki/09_gas_reverse_lookup.md,112,192fed84ab,,"| O₂ contamination (silicone, phosphorus) | Exhaust side (ingested silicone, the main path): sensor biased high; reads rich; ECU leans; trims negative; NOₓ rises. Air-reference side (external RTV or silicone sprays): sensor biased low; always reads lean; ECU adds fuel; exhaust richens | P0172 or high-voltage codes (exhaust side); P0171 with worsening rich chemistry (air-reference side) |"
 C0511,wiki/09_gas_reverse_lookup.md,113,cf2b25c63b,,| MAF under-reporting | ECU enriches less than needed; trims positive but lean exhaust | P0171 with anomalous MAF |
 C0512,wiki/09_gas_reverse_lookup.md,114,6ef6ff8d7a,,| Misfire O₂ misinterpretation | Unburned O₂ from misfire reaches sensor; reads lean; trims+; combustion failure not lean | P0171 + P030x; HC very high |
 C0513,wiki/09_gas_reverse_lookup.md,116,a118d604da,,"**""False lean"" worked illustration** (`DtcDoc2.md` EXP-N004): a pre-O₂ exhaust"
@@ -534,7 +534,7 @@ C0532,wiki/10_nonstart_diagnostics.md,49,3526f03838,,## 10.3 Non-start signature
 C0533,wiki/10_nonstart_diagnostics.md,51,5156a108cd,,Distilled from the 30 `DtcDoc.md` era cases. The diagnostic value is the
 C0534,wiki/10_nonstart_diagnostics.md,52,6959be33e2,,"*combination* of code, freeze-frame snapshot, and the Mode `$06` monitor state at"
 C0535,wiki/10_nonstart_diagnostics.md,55,992fe10f76,,| Root cause | DTC | Freeze-frame tell | Mode `$06` tell |
-C0536,wiki/10_nonstart_diagnostics.md,57,f0739c95e3,,"| Immobiliser / security lockout (Passlock, PATS, Passkey) | P1626, B2960, B1600/P1260, B3055 | Cranking RPM 150–180, OL-Fault, security active | MID `$00`/`$A1` ""Incomplete"" — monitors aborted by lockout |"
+C0536,wiki/10_nonstart_diagnostics.md,57,a4289db4c5,,"| Immobiliser / security lockout (Passlock, PATS, Passkey) | P1626, B2960, B1600/P1260, B3055 | Cranking RPM 150–300, OL-Fault, security active | MID `$00`/`$A1` ""Incomplete"" — monitors aborted by lockout |"
 C0537,wiki/10_nonstart_diagnostics.md,58,36daaecab7,,"| Crank/cam sensor thermal or solder failure | P0335, P0340, P1604 | **Engine speed 0 RPM while physically cranking** | Misfire MID `$A1` ""Incomplete"" (no speed profile) |"
 C0538,wiki/10_nonstart_diagnostics.md,60,a6e064831f,,"| Fuel pump / FPDM / pump-fuse loss | P0171 (pending), P1233, P025A, P0230 | OL-Fault, low system voltage on long crank | fuel-system MID `$81` over max limit (+28% etc.) |"
 C0539,wiki/10_nonstart_diagnostics.md,61,0507ac88da,,| Massive unmetered vacuum leak (PCV collapse) | P2187 | **MAP ≈ 98 kPa at crank** (expected 25–35) | fuel-system MID `$81` over max (+32%) |
@@ -552,8 +552,8 @@ C0550,wiki/10_nonstart_diagnostics.md,75,68225cc0a3,,"On restart, expect `CRITIC
 C0551,wiki/10_nonstart_diagnostics.md,80,f9a046a05c,NON_DOMAIN,## 10.4 Extended PID profiles — curb idle vs. stress idle
 C0552,wiki/10_nonstart_diagnostics.md,86,d8685291b3,,"| PID | Curb idle (~800 RPM) | Stress idle (3500–4500 RPM, VIN-dependent) | Discriminator |"
 C0553,wiki/10_nonstart_diagnostics.md,89,8abb91c87c,,| `calculated_load_pct` | 5 – 25% | 40 – 60% (no road load) | CLV validates stress test |
-C0554,wiki/10_nonstart_diagnostics.md,90,0a274f66fc,,| MAF g/s | ≈ 1 g/s per L displacement | ≈ 3 – 5 g/s/L (≈ 4× idle) | Sensor linearity |
-C0555,wiki/10_nonstart_diagnostics.md,91,d042256b11,,| MAP kPa | ≈ 30 – 40 (high vacuum) | rising toward ≈ 80 | Restricted exhaust if MAP stays low |
+C0554,wiki/10_nonstart_diagnostics.md,90,edda4150ea,,"| MAF g/s | 0.36 – 3.11 g/s per L displacement (OEM warm idle, T-AUD-394) | ≈ 3 – 5 g/s/L | Sensor linearity |"
+C0555,wiki/10_nonstart_diagnostics.md,91,cb6abba401,,| MAP kPa | ≈ 30 – 40 (high vacuum) | stays near the idle value with no road load; rises only under load | Restricted exhaust if MAP rises (vacuum falls) as rpm climbs |
 C0556,wiki/10_nonstart_diagnostics.md,92,7de8be21c5,,| `ignition_advance_deg` | 5 – 15° BTDC | 25 – 40° BTDC | Knock retard if advance lags |
 C0557,wiki/10_nonstart_diagnostics.md,99,bcf12f5657,,| `calculated_engine_load_pct` | `$04` | Normalized to 100% at WOT regardless of altitude/boost | Load context in freeze frame |
 C0558,wiki/10_nonstart_diagnostics.md,100,86218978f6,,| `absolute_engine_load_pct` | `$43` | Tracks actual air mass per intake stroke; correlates with VE | Volumetric efficiency monitoring |
@@ -698,11 +698,51 @@ C0696,wiki/12_ranking_discriminator.md,176,28600af6fc,,P0171 (Lean — tier 4)
 C0697,wiki/12_ranking_discriminator.md,179,8f3f0f3899,,P0420 (Catalyst — tier 5)
 C0698,wiki/12_ranking_discriminator.md,184,4b08ba6d05,,"fragments previously scattered across chunks `01` (state), `02.4.2` (misfire-mask),"
 C0699,wiki/12_ranking_discriminator.md,185,1b87f2cba9,,"`06.4` (Type A escalation), and `10` (immobiliser-first)."
-C0700,wiki/12_ranking_discriminator.md,189,1385492d46,,**P1000** INDICATES **readiness incomplete**
-C0701,wiki/12_ranking_discriminator.md,190,633c4e4e6b,,**P1101** INDICATES **MAF out of self-test range**
-C0702,wiki/12_ranking_discriminator.md,191,28db1188ed,,**P1260** INDICATES **immobiliser lockout**
-C0703,wiki/12_ranking_discriminator.md,192,4a86d93afc,,**Priority 1** OVERWRITES **Priority 2** freeze-frame
-C0704,wiki/12_ranking_discriminator.md,196,71e635070a,,**Layer 2 priority hierarchy** RANKS **misfire** ABOVE **ecu_fault** ABOVE **sensor_fault** ABOVE **lean_condition** ABOVE **catalyst_failure**
-C0705,wiki/12_ranking_discriminator.md,201,5a5b665f6a,,- **P1000** — Manufacturer DTC indicating OBD-II monitor status incomplete. Consumer: `dtclab/config/routing_tag_map.yaml`.
-C0706,wiki/12_ranking_discriminator.md,202,1c21a82fbd,,- **P1101** — Manufacturer DTC indicating MAF sensor out of self-test range. Consumer: `dtclab/config/routing_tag_map.yaml`.
-C0707,wiki/12_ranking_discriminator.md,203,f2c12824a2,,- **Layer 2 priority hierarchy** — Five-tier professional ordering for selecting primary DTC. Consumer: COMLab rank/route step.
+C0700,wiki/12_ranking_discriminator.md,211,1385492d46,,**P1000** INDICATES **readiness incomplete**
+C0701,wiki/12_ranking_discriminator.md,212,633c4e4e6b,,**P1101** INDICATES **MAF out of self-test range**
+C0702,wiki/12_ranking_discriminator.md,213,28db1188ed,,**P1260** INDICATES **immobiliser lockout**
+C0703,wiki/12_ranking_discriminator.md,214,4a86d93afc,,**Priority 1** OVERWRITES **Priority 2** freeze-frame
+C0704,wiki/12_ranking_discriminator.md,218,71e635070a,,**Layer 2 priority hierarchy** RANKS **misfire** ABOVE **ecu_fault** ABOVE **sensor_fault** ABOVE **lean_condition** ABOVE **catalyst_failure**
+C0705,wiki/12_ranking_discriminator.md,223,5a5b665f6a,,- **P1000** — Manufacturer DTC indicating OBD-II monitor status incomplete. Consumer: `dtclab/config/routing_tag_map.yaml`.
+C0706,wiki/12_ranking_discriminator.md,224,1c21a82fbd,,- **P1101** — Manufacturer DTC indicating MAF sensor out of self-test range. Consumer: `dtclab/config/routing_tag_map.yaml`.
+C0707,wiki/12_ranking_discriminator.md,225,f2c12824a2,,- **Layer 2 priority hierarchy** — Five-tier professional ordering for selecting primary DTC. Consumer: COMLab rank/route step.
+C0708,wiki/00_INDEX.md,190,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C0709,wiki/00_INDEX.md,192,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C0710,wiki/00_INDEX.md,193,6261d3ee8a,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 309 claims in 210 facts;
+C0711,wiki/00_INDEX.md,194,5f1f570aa0,,"CONFIRMED 47, PARTLY 67, DESIGN_PARAMETER 96; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
+C0712,wiki/12_ranking_discriminator.md,194,f7665f9f48,,"| `MatchType.DEFINITIVE` | `""DEFINITIVE""` | `labs/dtclab/dtclab/ranking.py:48` | no primary source; set by design (T-AUD-708) |"
+C0713,wiki/12_ranking_discriminator.md,195,91ef16c45b,,"| `MatchType.INDICATIVE` | `""INDICATIVE""` | `labs/dtclab/dtclab/ranking.py:49` | no primary source; set by design (T-AUD-708) |"
+C0714,wiki/12_ranking_discriminator.md,196,14b02c8a82,,"| `MatchType.MONITOR_WEAK` | `""MONITOR_WEAK""` | `labs/dtclab/dtclab/ranking.py:50` | no primary source; set by design (T-AUD-708) |"
+C0715,wiki/12_ranking_discriminator.md,197,56a0ba5718,,"| `MatchType.MONITOR_PASS` | `""MONITOR_PASS""` | `labs/dtclab/dtclab/ranking.py:51` | no primary source; set by design (T-AUD-708) |"
+C0716,wiki/12_ranking_discriminator.md,198,6521dde3b2,,| `_DNA_FACTOR_HIGH` | 1.0 | `labs/dtclab/dtclab/ranking.py:75` | no primary source; set by design (T-AUD-708) |
+C0717,wiki/12_ranking_discriminator.md,199,6e0fddd5ac,,| `_DNA_FACTOR_PARTIAL` | 0.7 | `labs/dtclab/dtclab/ranking.py:76` | no primary source; set by design (T-AUD-708) |
+C0718,wiki/12_ranking_discriminator.md,200,326cfda9df,,| `_DNA_FACTOR_NONE` | 0.5 | `labs/dtclab/dtclab/ranking.py:77` | no primary source; set by design (T-AUD-708) |
+C0719,wiki/12_ranking_discriminator.md,201,040fdbbb69,,| `_dna_factor_for_family` ungated-family factor | 1.0 | `labs/dtclab/dtclab/ranking.py:166` | no primary source; set by design (T-AUD-708) |
+C0720,wiki/12_ranking_discriminator.md,202,4ffabe3546,,"| `ROUTING_TAG_TO_FAMILY[RICH_HISTORY]` | `""rich_mixture""` | `labs/dtclab/dtclab/family_map.py:59` | no primary source; set by design (T-AUD-708) |"
+C0721,wiki/12_ranking_discriminator.md,203,f3e07fc795,,"| `ROUTING_TAG_TO_FAMILY[O2_HISTORY]` | `""sensor_fault""` | `labs/dtclab/dtclab/family_map.py:62` | no primary source; set by design (T-AUD-708) |"
+C0722,wiki/12_ranking_discriminator.md,204,d654716f15,,"| `ROUTING_TAG_TO_FAMILY[ECU_INTERNAL_HISTORY]` | `""ecu_fault""` | `labs/dtclab/dtclab/family_map.py:65` | no primary source; set by design (T-AUD-708) |"
+C0723,wiki/12_ranking_discriminator.md,205,40f2d4d545,,| `ROUTING_TAG_TO_FAMILY[IDLE_CONTROL_HISTORY]` | `None` | `labs/dtclab/dtclab/family_map.py:74` | no primary source; set by design (T-AUD-708) |
+C0724,wiki/12_ranking_discriminator.md,206,b83e1f1ba7,,| `ROUTING_TAG_TO_FAMILY[COOLANT_SYSTEM_MALFUNCTION]` | `None` | `labs/dtclab/dtclab/family_map.py:77` | no primary source; set by design (T-AUD-708) |
+C0725,wiki/12_ranking_discriminator.md,207,716f78805b,,| `ROUTING_TAG_TO_FAMILY[CYLINDER_FLUID_MISFIRE]` | `None` | `labs/dtclab/dtclab/family_map.py:78` | no primary source; set by design (T-AUD-708) |
+C0726,wiki/02_freeze_frame_validity.md,129,7227ff1305,,"| `intake_air_temp_c` | mandatory PID `$0F`, °C; negative values legal | `labs/dtclab/dtclab/schemas/freeze_frame.py:53` | no primary source; set by design (T-AUD-759) |"
+C0727,wiki/02_freeze_frame_validity.md,130,a033c89bab,,"| `short_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:67` | no primary source; set by design (T-AUD-759) |"
+C0728,wiki/02_freeze_frame_validity.md,131,c24c3babf2,,"| `long_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:68` | no primary source; set by design (T-AUD-759) |"
+C0729,wiki/02_freeze_frame_validity.md,132,f57f110014,,"| `o2_voltage_b1s1` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:69` | no primary source; set by design (T-AUD-759) |"
+C0730,wiki/02_freeze_frame_validity.md,133,ac9de1e986,,"| `barometric_pressure_kpa` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:70` | no primary source; set by design (T-AUD-759) |"
+C0731,wiki/02_freeze_frame_validity.md,134,4696e6580a,,"| `commanded_egr_pct` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:71` | no primary source; set by design (T-AUD-759) |"
+C0732,wiki/02_freeze_frame_validity.md,135,492b44d1fc,,"| `run_time_since_start_sec` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:72` | no primary source; set by design (T-AUD-759) |"
+C0733,wiki/02_freeze_frame_validity.md,136,59936f44ad,,"| `fuel_level_pct` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:73` | no primary source; set by design (T-AUD-759) |"
+C0734,wiki/02_freeze_frame_validity.md,137,499ab12576,,"| `ff_open_loop_at_fault` | `OL_DRIVE` member of {OL, OL_FAULT, OL_DRIVE} | `labs/dtclab/dtclab/schemas/freeze_frame.py:77` | no primary source; set by design (T-AUD-759) |"
+C0735,wiki/02_freeze_frame_validity.md,138,86d3349dee,,| `ff_iat_ect_biased` | `intake_air_temp_c − coolant_temp_c > 30` (signed) AND `engine_rpm == 0` | `labs/dtclab/dtclab/schemas/freeze_frame.py:86` | no primary source; set by design (T-AUD-759) |
+C0736,wiki/00_INDEX.md,161,45b2fbe0c9,,| `DTCRoutingTag.ECU_INTERNAL_HISTORY` | `P0600–P0699` | `labs/dtclab/dtclab/schemas/vocabulary.py:32` | no primary source; set by design (T-AUD-760) |
+C0737,wiki/00_INDEX.md,162,4dcddcef85,,| `DTCRoutingTag.IDLE_CONTROL_HISTORY` | `P0505–P0511` | `labs/dtclab/dtclab/schemas/vocabulary.py:34` | no primary source; set by design (T-AUD-760) |
+C0738,wiki/00_INDEX.md,163,7b5d80dc19,,| `DTCRoutingTag.KNOCK_HISTORY` | `P0325–P0334` | `labs/dtclab/dtclab/schemas/vocabulary.py:37` | no primary source; set by design (T-AUD-760) |
+C0739,wiki/00_INDEX.md,164,083ca1054a,,| `DTCRoutingTag.COOLANT_SYSTEM_MALFUNCTION` | `P0128/P0117 in OL_FAULT` | `labs/dtclab/dtclab/schemas/vocabulary.py:38` | no primary source; set by design (T-AUD-760) |
+C0740,wiki/00_INDEX.md,165,4993719918,,| `DTC_REGEX` | `^[BCPU][0-3][0-9A-F]{3}$` | `labs/dtclab/dtclab/schemas/vocabulary.py:109` | no primary source; set by design (T-AUD-760) |
+C0741,wiki/00_INDEX.md,166,8c985c98ea,,| `active_mil` | `bool` — MIL illuminated (solid) | `labs/dtclab/dtclab/schemas/payload.py:40` | no primary source; set by design (T-AUD-760) |
+C0742,wiki/00_INDEX.md,167,1ab662ca70,,| `mil_flashing` | `bool` — MIL flashing (Class A misfire active) | `labs/dtclab/dtclab/schemas/payload.py:43` | no primary source; set by design (T-AUD-760) |
+C0743,wiki/00_INDEX.md,168,b6d23e2ebc,,| `permanent_dtcs` | `list[str]` — Mode `$0A` permanent DTCs matching `DTC_REGEX` | `labs/dtclab/dtclab/schemas/payload.py:52` | no primary source; set by design (T-AUD-760) |
+C0744,wiki/00_INDEX.md,169,c2011864b3,,| `routing_tags` | `list[DTCRoutingTag]` — valid `DTCRoutingTag` enum values | `labs/dtclab/dtclab/schemas/payload.py:55` | no primary source; set by design (T-AUD-760) |
+C0745,wiki/00_INDEX.md,170,9c1c72a8e3,,"| `mode_06_monitors` | `dict[str, Mode06MonitorResult]` — keys match `MID_<HEX>_TID_<HEX>` | `labs/dtclab/dtclab/schemas/payload.py:58` | no primary source; set by design (T-AUD-760) |"
+C0746,wiki/00_INDEX.md,171,4233e73d29,,| `historical_fault_context` | `HistoricalFaultContext` — load / thermal context at DTC storage moment | `labs/dtclab/dtclab/schemas/payload.py:61` | no primary source; set by design (T-AUD-760) |
+C0747,wiki/00_INDEX.md,172,86f6361a77,,| `freeze_frame` | `FreezeFrameRecord` — Mode `$02` snapshot at fault confirmation | `labs/dtclab/dtclab/schemas/payload.py:64` | no primary source; set by design (T-AUD-760) |

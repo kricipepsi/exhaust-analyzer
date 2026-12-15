@@ -204,24 +204,23 @@ default                                        → NARROWBAND
 
 ## 12. Cylinder Heuristic Constants (`overlay/cylinder_heuristic.py`)
 
-Displacement-band fallback (`# source: T-VL-7 task spec`):
+Displacement-band fallback (`# source: T-VL-7 task spec`; bands re-cut to the TecDoc 1Q2019 majority, T-AUD-429):
 
 ```python
 disp <= 0    → (0,  unresolved)
-disp <= 1.2  → (3,  "I3")
+disp <= 0.8  → (3,  "I3")
 disp <= 2.5  → (4,  "I4")
 disp <= 3.5  → (6,  "V6")
-disp <= 5.0  → (8,  "V8")
-disp >  5.0  → (12, "V12")
+disp >  3.5  → (8,  "V8")
 ```
 
-Brand family sets (transcribed verbatim from the task spec):
+Brand family sets (from the task spec, corrected to TecDoc 1Q2019 in T-AUD-429):
 
 ```python
-_TOYOTA_I4 = {AZ,NR,NZ,ZZ,QR,AR} ; _TOYOTA_V6 = {GR,VZ,JZ,MZ} ; _TOYOTA_V8 = {UZ}
-_NISSAN_I4 = {GA,CA,CR,QG,SR,HR,MR} ; _NISSAN_V6 = {VQ,VK} ; _NISSAN_TURBO_I4 = {TB}
+_TOYOTA_I4 = {AZ,NR,NZ,ZZ,QR,AR} ; _TOYOTA_I6 = {JZ} ; _TOYOTA_V6 = {GR,VZ,MZ} ; _TOYOTA_V8 = {UZ}
+_NISSAN_I4 = {GA,CA,CR,QG,SR,HR,MR} ; _NISSAN_V6 = {VQ} ; _NISSAN_V8 = {VK} ; _NISSAN_I6 = {TB}
 _SUBARU_BOXER_4 = {EJ,FA,FB,EE} ; _SUBARU_BOXER_6 = {EZ}
-_RENAULT_I4 = {K4M,H4M,K9K,F4R,F4P,K4J} ; _RENAULT_I3 = {H5F,D4F,H4Bt}
+_RENAULT_I4 = {K4M,H4M,K9K,F4R,F4P,K4J,D4F,H5F} ; _RENAULT_I3 = {H4B}
 BMW turbo families = {N54,N55,B58,S55,S63}
 _MERCEDES_TABLE = {M111/M271/M166→I4, M112/M272/M276→V6, M104→I6,
                    M113/M273/M278→V8, M275/M279/M137→V12}

@@ -15,6 +15,7 @@ but step [7] still runs to populate the trim_analytics_gate.
 """
 
 import logging
+import math
 from pathlib import Path
 from typing import Any
 
@@ -135,7 +136,7 @@ class SensorSignalTranslator:
 
         # [4] VE computation (§10) — frozen if thermal gate triggered
         if analytics_frozen:
-            ve_pct_val: float = 0.0  # wiki: §10 — 0.0 sentinel when analytics frozen; ve_validity==UNKNOWN suppresses router use
+            ve_pct_val: float = 0.0  # design parameter, no wiki source (T-AUD-706) — 0.0 sentinel when analytics frozen; ve_validity==UNKNOWN suppresses router use
             maf_status = NodeMAFStatus.REAL_SENSOR_FEED
             map_status = NodeMAPStatus.REAL_SENSOR_FEED
             ve_validity = VEValidity.UNKNOWN
@@ -143,7 +144,7 @@ class SensorSignalTranslator:
             ve_pct_raw, maf_status, map_status, ve_validity = (
                 self._ve_engine.compute_ve(sanitized, rpm_bucket, dna_view)
             )
-            ve_pct_val = ve_pct_raw or 0.0  # wiki: §10 — None guard; 0.0 sentinel when None
+            ve_pct_val = ve_pct_raw or 0.0  # design parameter, no wiki source (T-AUD-706) — None guard; 0.0 sentinel when None
 
         # [5] O2 normalisation (§11) — frozen if thermal gate triggered
         if analytics_frozen:
@@ -174,9 +175,14 @@ class SensorSignalTranslator:
         if dna_view is not None and dna_view.upstream_o2_type == O2SensorType.WIDEBAND_LINEAR:
             cmd_lambda = sanitized.get("commanded_equivalence_ratio")
             if cmd_lambda is not None and normalized_lambda is not None:
-                if not isinstance(cmd_lambda, (int, float)):
+                # bool is not a measurement; NaN/inf poison the delta (T-AUD-674 D12)
+                if isinstance(cmd_lambda, bool) or not isinstance(cmd_lambda, (int, float)):
                     raise PIDValidationError(
                         f"commanded_equivalence_ratio must be numeric, got {type(cmd_lambda).__name__}"
+                    )
+                if isinstance(cmd_lambda, float) and not math.isfinite(cmd_lambda):
+                    raise PIDValidationError(
+                        f"commanded_equivalence_ratio must be finite, got {cmd_lambda}"
                     )
                 lambda_perception_delta = normalized_lambda - cmd_lambda
 

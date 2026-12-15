@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Dev / test
+pytest>=8.0
+ruff>=0.5
+bandit>=1.7
+pyright>=1.1

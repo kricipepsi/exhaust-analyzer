@@ -72,8 +72,8 @@ GasReading (idle) [+ reading_high 2500 RPM] + GasLabContext
        │  • validity-gate thresholds + reasoning-grammar thresholds
        │
   [2]  Validity gates (validity_gates.py)
-       │  triangle_gate:  CO + CO₂ + O₂ in [14, 16] → VALID
-       │                  (16, 18]               → EXTERNAL_O2_SUSPECT
+       │  triangle_gate:  CO + CO₂ + O₂ in [14, 17.5] → VALID
+       │                  (17.5, 18]                  → EXTERNAL_O2_SUSPECT
        │                  < 14 or > 18           → INVALID
        │  dilution_gate:  CO + CO₂ > 6.0         → not diluted
        │  combined:       INVALID → SAMPLE_INVALID (halt)
@@ -205,13 +205,16 @@ When `reading_high` is absent the engine still classifies on the idle reading al
 | Schema drift | 0 enum drift between ontology and `GAS_VOCABULARY.md` |
 | Determinism | Same inputs → same output always (frozen models; `process()` re-reads `gas_lab_ontology.yaml` on every call, which is file I/O but deterministic while the file is unchanged, T-AUD-16) |
 
+- **KR1 (95 % of the synthetic boundary grid):** not enforced yet — tracked in row T-AUD-758.
+- **KR2 (zero cross-lab Python imports):** enforced by `labs/gaslab/tests/unit/test_t_aud_722_kr2_import_isolation.py`.
+
 ---
 
 ## 9. Known Gaps
 
 | ID | Description | Status |
 |----|-------------|--------|
-| Cross-lab enum mirror | `OBD_VOCABULARY.md §17` / COMLab schema still at 32; GASLab side intentionally divergent until the coordinated breaking change lands | Tracked |
+| Cross-lab enum mirror | `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` are in sync at 35 values (34 fault signatures + `UNCLASSIFIED`) | Closed |
 | T-P5-1b | Near-identical triplet `FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS` — resolved at single-point idle only; full differentiator edges still v2 | Partially addressed via RPM-differential |
 | Ontology header | `gas_lab_ontology.yaml` header comment still reads "32 fault entries / version 1.0" while it carries 34 — code-side cleanup, not a doc concern | Tracked (coder) |
 | `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` scope | Ontology `operating_state` still `STABILIZED_IDLE` for all faults; high-idle enters via `reading_high` discriminators, not as a separate operating state | v2 |

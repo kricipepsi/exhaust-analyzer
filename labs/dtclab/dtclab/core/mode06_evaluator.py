@@ -8,6 +8,7 @@ from __future__ import annotations
 import functools
 import json
 import logging
+import math
 import re
 from pathlib import Path
 from typing import Any, Final
@@ -98,13 +99,17 @@ def evaluate_monitor(
 
     Raises:
         ValueError: If *mid_key* does not match the canonical
-            ``MID_<HEX>_TID_<HEX>`` form (wiki §13.1).
+            ``MID_<HEX>_TID_<HEX>`` form (wiki §13.1), or if
+            *margin_pct* is NaN or infinite.
     """
     if not _MID_KEY_REGEX.match(mid_key):
         raise ValueError(
             f"Invalid MID key {mid_key!r}; "
             f"expected form MID_<HEX>_TID_<HEX> (wiki §13.1)"
         )
+    # wiki: §7 — the margin tri-state is defined for finite margins only (T-AUD-675 D5)
+    if not math.isfinite(margin_pct):
+        raise ValueError(f"Non-finite Mode $06 margin {margin_pct!r} for {mid_key!r}")
 
     # wiki: §13.1 — extract the MID portion from the key
     # "MID_A2_TID_0B" → parts = ["MID", "A2", "TID", "0B"]

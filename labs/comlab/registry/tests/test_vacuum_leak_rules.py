@@ -87,16 +87,16 @@ def test_all_case_ids_resolve():
 # ---------------------------------------------------------------------------
 
 
-def test_vl001_lean_mixture_definitive():
+def test_vl001_lean_mixture_gating():
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "VL-001":
             found = any(
                 chem.state == ChemistryState.LEAN_MIXTURE
-                and chem.tier == EvidenceTier.DEFINITIVE
+                and chem.tier == EvidenceTier.GATING
                 for chem in rule.chemistry_evidence
             )
-            assert found, "VL-001: missing LEAN_MIXTURE DEFINITIVE chemistry"
+            assert found, "VL-001: missing LEAN_MIXTURE GATING chemistry (T-AUD-590)"
 
 
 def test_vl002_lean_mixture_suggestive():

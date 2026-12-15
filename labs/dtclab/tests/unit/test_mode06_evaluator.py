@@ -302,3 +302,39 @@ def test_dictionary_loaded_at_most_once(tmp_path: Path) -> None:
     dict_file = str(dict_path)
     n = opens.get(dict_file, 0)
     assert n <= 1, f"dictionary opened {n} times; expected ≤ 1"
+
+
+# -- real dictionary J1979 OBDMID names (T-AUD-602) -----------------------------
+
+
+def test_t_aud_602_real_dictionary_j1979_names() -> None:
+    """The shipped MID dictionary follows the J1979 OBDMID map."""
+    dict_path = (
+        Path(__file__).resolve().parents[2] / "dtclab/config/mode_06_hex_dictionary.json"
+    )
+    data = json.loads(dict_path.read_text(encoding="utf-8"))
+    expected_keys = {
+        "_source_wiki", "_description",
+        "01", "02", "05", "06", "21", "22",
+        "31", "32", "33", "34", "35", "36", "37", "38", "39", "3A", "3B", "3C", "3D",
+        "71", "81", "82",
+        "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9",
+        "E1",
+    }
+    assert set(data) == expected_keys
+    expected_names = {
+        "05": "O2 Sensor Monitor B2S1",
+        "31": "EGR Monitor",
+        "35": "VVT Monitor Bank 1",
+        "3B": 'EVAP Leak Test 0.040"',
+        "3C": 'EVAP Leak Test 0.020"',
+        "A1": "Misfire General (all cylinders)",
+        "A2": "Misfire Cylinder 1",
+        "A9": "Misfire Cylinder 8",
+        "71": "Secondary Air Injection",
+        "81": "Fuel System Monitor Bank 1",
+        "82": "Fuel System Monitor Bank 2",
+        "E1": "Manufacturer Defined (OBDMID $E1-$FF)",
+    }
+    for key, name in expected_names.items():
+        assert data[key]["name"] == name, key

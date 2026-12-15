@@ -3,6 +3,9 @@
 # pinned by constraints.txt. Streamlit pinned to the version smoke-tested in-repo.
 -c constraints.txt
 streamlit==1.59.0
+# OpenTelemetry for apps/wired tracing (wired/tracing.py; tests/test_tracing.py); finding R0-4.
+opentelemetry-api
+opentelemetry-sdk
 -e labs/comlab
 -e labs/dnalab
 -e labs/dtclab

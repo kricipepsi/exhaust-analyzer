@@ -64,7 +64,7 @@ _BOX_DEFS: list[dict[str, Any]] = [
     # -- Lambda perception delta boxes (wideband) --
     {
         "sig": "lambda_delta_rich",
-        "dims": {"pid_wideband_equivalence_ratio": (0.5, 0.949)},
+        "dims": {"pid_wideband_equivalence_ratio": (0.7, 0.949)},
         "channel": "lambda_perception_delta",
         "default": None,
         "predicate": "< 0",
@@ -73,7 +73,7 @@ _BOX_DEFS: list[dict[str, Any]] = [
     },
     {
         "sig": "lambda_delta_lean",
-        "dims": {"pid_wideband_equivalence_ratio": (1.051, 2.0)},
+        "dims": {"pid_wideband_equivalence_ratio": (1.051, 1.3)},
         "channel": "lambda_perception_delta",
         "default": None,
         "predicate": "> 0",

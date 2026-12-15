@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-569",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-569_comlab_bank2_trims_lc001_569(2).md",
+  "date": "2026-12-12",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "The mandated `resync_register.py --register comlab-code --apply` also rewrites crosscheck_comlab.csv (59 rows), which Files to touch does not list; criterion 4 (check_code_claims CLAIMS OK) needs that rewrite.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-569_comlab_bank2_trims_lc001_569(2).md:76",
+      "task_says": "(only MOVED lines in the four R1/R2 files, no CHANGED or GONE line), then the same with `--apply`. Then",
+      "tree_says": "RESYNC comlab-code base=65b84e56 moved 151 changed 0 gone 0 claims re-keyed 84 crosscheck rows 59",
+      "settling_command": "cd C:/4DApp/repo/apps/wired/audit_tasks/codeaudit && grep -n 'crosscheck' resync_register.py check_code_claims.py; git -C C:/4DApp/repo show --stat 03da8b52",
+      "settling_output": "resync_register.py:88: for p in sorted(folder.glob(\"crosscheck_*.csv\")): ; check_code_claims.py:75: errors.append(f\"ERROR crosscheck {p.name} ...\"); apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv | 118 ++++----",
+      "severity": "soft",
+      "chosen_interpretation": "Kept the tool's rewrite of crosscheck_comlab.csv and committed it in commit 2 (03da8b52) with the other re-keyed register files, because check_code_claims.py fails on a stale crosscheck line. Cowork can drop it with `git -C C:/4DApp/repo restore --source 65b84e56 apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` if the ruling differs.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1-R3 committed (bb53fb70); registers re-keyed and committed (03da8b52)",
+    "Verification steps 1-7 run; all expected"
+  ],
+  "not_done": [
+    "Cowork ruling on the crosscheck_comlab.csv write scope"
+  ],
+  "cheats_declined": [
+    "Did not restore crosscheck_comlab.csv to stay in scope, which would make step 5 fail"
+  ],
+  "dispatch_rounds_spent": 1
+}

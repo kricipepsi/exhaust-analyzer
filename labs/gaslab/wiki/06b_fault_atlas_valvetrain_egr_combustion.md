@@ -46,7 +46,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 - **chemical_state:** `CAM_TIMING_RETARDED_MAF` · **dna_gate:** none · **match_class:** SPECIFIC
 - **gas_vector (idle):** HC **300–900 ppm** | CO 0.10–0.50 % | CO₂ 9.0–11.5 % | O₂ **2.0–4.5 %** | NOₓ 0–15 | λ **1.08–1.18 (lean)**
 - **gas_vector (2500 RPM):** HC 150–400 | CO 0.10–0.30 % | CO₂ 11.5–13.5 % | O₂ 1.0–2.5 % | NOₓ 150–500 | λ 1.03–1.09
-- **discriminator:** reversion + late exhaust events leave unburned O₂; a MAF ECU reads lean → positive trims (+22 % to +42 %). **Separation from a vacuum leak:** a vacuum leak's lean / positive trims **normalise** at 2500 RPM (metered air dominates); this cam fault **persists or worsens** across the whole RPM band because the mechanical phasing error persists (→ TEST_RPM_SEPARATION_MATRIX).
+- **discriminator:** reversion + late exhaust events leave unburned O₂; on a MAF engine the retarded bank reads negative trims (about −15 % at idle, −10 % at 2500 RPM) while an unaffected bank reads about +16 to +20 % (VSP case, cam jumped two teeth). **Separation from a vacuum leak:** a vacuum leak's lean / positive trims **normalise** at 2500 RPM (metered air dominates); this cam fault **persists or worsens** across the whole RPM band because the mechanical phasing error persists (→ TEST_RPM_SEPARATION_MATRIX).
 
 ### FAULT_CAM_TIMING_ADVANCED — advanced cam, both load systems {#FAULT_CAM_TIMING_ADVANCED}
 - **chemical_state:** `CAM_TIMING_ADVANCED` · **dna_gate:** none · **match_class:** SPECIFIC
@@ -65,7 +65,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 | State | HC | CO | CO₂ | NOₓ |
 |---|---|---|---|---|
-| Idle | ↑ (rough) | ↑ | ↓ | low |
+| Idle | ↑ (rough) | low–normal | ↓ | low |
 | Under load | normalises | normal | normal | low |
 
 - **discriminator:** EGR opens at idle → inert exhaust crowds out intake air → HC rises, idle rough. Same flow under load is masked by available air.
@@ -85,11 +85,11 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 - **chemical_state:** `EVAP_CANISTER_SATURATED` · **dna_gate:** none · **match_class:** SPECIFIC
 - **gas_vector:** HC moderate | CO **moderate–high** | CO₂ low | O₂ low
 - **discriminator:** saturated canister delivers continuous unmetered vapour; ECU pushes negative trims but cannot fully compensate. Manifests at mid-load (post tip-in), not idle. DTCs P0441–P0458 may or may not be set.
-- **purge-valve-stuck-open dual-idle signature** `[v2.2: casesextra]`: at idle the purge solenoid is commanded closed, so gas reads clean; on rev-up the ECU raises purge duty and a stuck-open valve dumps canister vapour uncontrolled. Result is **rich specifically on rev-up**: λ **1.00 → 0.92 (Δλ ≈ −0.08)**, HC **40 → 250 ppm**, CO **0.12 → 2.0 %** from idle to 2500 RPM; DTC context P0441 + P0172. The **idle-clean→2500-rich delta is the differentiator** from → FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (rich *at idle*, **improves** on rev as vacuum drops) and from a steady fuelling-rich (flat across RPM). **Consumer:** dual-idle delta routing (→ TEST_RPM_SEPARATION_MATRIX, GASWIKI-08). Source: `casesextra` Case 1.
+- **purge-valve-stuck-open dual-idle signature** `[v2.2: casesextra]`: a stuck-open valve flows canister vapour whenever manifold vacuum is high, so the engine is **rich at idle** (negative STFT) and **normalises under load** (VSP; Maryland MDE). The earlier idle-clean, rich-on-rev-up numbers (HC 40 → 250 ppm, CO 0.12 → 2.0 %) were CONTRADICTED (T-AUD-546); DTC context P0441 + P0172. The **idle-clean→2500-rich delta is the differentiator** from → FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (rich *at idle*, **improves** on rev as vacuum drops) and from a steady fuelling-rich (flat across RPM). **Consumer:** dual-idle delta routing (→ TEST_RPM_SEPARATION_MATRIX, GASWIKI-08). Source: `casesextra` Case 1.
 
 ### FAULT_EGR_DILUTION_MISFIRE — EGR over-dilution causing partial misfire {#FAULT_EGR_DILUTION_MISFIRE}
 - **chemical_state:** `EGR_DILUTION_MISFIRE` · **dna_gate:** `requires_dtc: true` (ontology-level gate, not a `dna_gate`; `resolution.py` does not consume `requires_dtc` in v1) · **match_class:** SPECIFIC
-- **gas_vector:** HC moderate–high | CO low–moderate | CO₂ low | O₂ moderate–high | NOₓ low | λ variable
+- **gas_vector:** HC moderate–high | CO low–normal | CO₂ low | O₂ moderate–high | NOₓ low | λ variable
 - **discriminator:** excess EGR dilutes the charge past the flammability limit → partial misfire. Distinct from → FAULT_EGR_STUCK_OPEN in that combustion is intermittently failing, not merely rough.
 
 ### FAULT_INCOMPLETE_OXIDATION — partial combustion, elevated CO + HC {#FAULT_INCOMPLETE_OXIDATION}
@@ -104,7 +104,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 
 ### FAULT_COOLANT_LEAK_INTERNAL — coolant (± oil) ingress into combustion chamber {#FAULT_COOLANT_LEAK_INTERNAL}
 - **chemical_state:** `COOLANT_LEAK_INTERNAL` · **dna_gate:** none · **match_class:** DEFINITIVE (coolant-intrusion override)
-- **gas_vector:** HC moderate (200–400) | CO low–moderate (elevated) | CO₂ **low (< 11.5 %)** | O₂ **high (> 2 %, false lean)** | NOₓ **very low (< 30 ppm, quenched)** | λ **> 1.05 (false lean)**
+- **gas_vector:** HC moderate (200–400) | CO low–moderate (elevated) | CO₂ **low (< 11.5 %)** | O₂ **> 2 % only with a coolant misfire** (the analyser water trap removes steam; water alone does not raise dry O₂) | NOₓ **very low (< 30 ppm, quenched)** | λ **≈ 0.97–1.15**: ≤ 1.00 (reads rich) when coolant has poisoned the O₂ sensor (false-lean signal, positive trim; MOTOR 2/2010), up to ≈ 1.15 only with a coolant misfire (one dead cylinder of four ≈ 5.5 % dry O₂; λ 2.5 would need ≈ 13 % dry O₂, out of reach for a running engine; T-AUD-624 calc)
 - **discriminator:** coolant entering the chamber quenches the flame, suppresses NOₓ, displaces CO₂ with steam, and produces white sweet-smelling exhaust. May present as `SAMPLE_INVALID` if water condenses in the sample line. **Signature persists at 2500 RPM** and crucially **NOₓ fails to rise** with revs (a healthy engine spikes NOₓ at 2500 RPM) — the endothermic vaporisation of entering water keeps temps below the thermal-NOₓ threshold. Confirm with cooling-system pressure test + combustion leak detector.
 - **head-gasket oil-to-cylinder breach sub-mode** `[v2: q4]`: a head-gasket failure between a pressurised **oil** passage and the bore (often alongside a coolant passage) presents with the same false-lean + suppressed-NOₓ fingerprint (HC 340, CO 0.65, O₂ 2.6, NOₓ 18, λ 1.085 at idle; HC 440, O₂ 2.1, NOₓ 38, λ 1.055 at 2500). It routes to `COOLANT_LEAK_INTERNAL` for v2 emit; candidate value `HEAD_GASKET_OIL_BREACH` is recorded in → CONCEPT_PROPOSED_ENUM_ADDITIONS (GASWIKI-11). Tell-tale beyond gases: milky oil/coolant emulsion on the dipstick.
 
@@ -117,18 +117,18 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 | Enum value | Primary signal | Cross-check | DNA gate |
 |---|---|---|---|
 | `NORMAL_OPERATION` | all gases in window | λ 0.99–1.01 | any |
-| `RICH_MIXTURE` | CO > 1.5 %, O₂ low, λ < 0.95 | triangle valid | any |
+| `RICH_MIXTURE` | CO > 1.5 %, O₂ low, λ < 0.97 | triangle valid | any |
 | `LEAN_MIXTURE` | O₂ > 2.5 %, CO < 0.1 %, λ > 1.05 | HC low | any |
 | `IGNITION_MISFIRE` | HC > 1000, O₂ > 3 %, NOₓ < 50 | masking rule | any |
 | `LEAN_MISFIRE` | HC 200–600, O₂ > 4 %, λ > 1.15 | NOₓ variable | any |
 | `RICH_MISFIRE` | CO > 1 % AND O₂ > 2 % AND triangle valid | collision | any |
-| `EXHAUST_AIR_LEAK` | triangle sum > 16 OR < 14 | HC normal; STFT/probe test | any |
+| `EXHAUST_AIR_LEAK` | high O₂ with CO + CO₂ below about 15 % (air dilution, Bridge TSN 17); the triangle sum alone is no leak flag | HC normal; STFT/probe test | any |
 | `HIGH_COMBUSTION_TEMP` | NOₓ > 1000 under load | other gases normal | any |
 | `CATALYST_NOT_LIGHTING_OFF` | HC 75–125 + CO 0.5–0.9 at stoich λ | dual-idle delta | has_catalyst |
 | `CATALYST_OVERWHELMED` | all four gases off + NOₓ > 500 | multi-fault | has_catalyst |
 | `SAMPLE_INVALID` | triangle ∉ [14, 18] | always halts | any |
 | `TIMING_OVER_ADVANCED` | NOₓ very high at 2500, others normal | pinging audible | any |
-| `TIMING_RETARDED` | NOₓ very low, HC high, λ false-lean | cat / exhaust hot | any |
+| `TIMING_RETARDED` | NOₓ very low, HC high, λ ≈ 1 (closed loop) | cat / exhaust hot | any |
 | `O2_SENSOR_BIASED_LOW` | chem rich + ECU perceives lean | OBD trims +ve; Δλ 0.15–0.23 | any |
 | `O2_SENSOR_BIASED_HIGH` | chem lean + ECU perceives rich | OBD trims −ve | any |
 | `WORN_ENGINE` | HC moderate, CO slight, λ ~1, flat across RPM | absence of POA | any |
@@ -140,7 +140,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 | `WORN_PISTON_RINGS` | HC + CO high at 2500, trims ≤ −12 % | RPM-differential | any |
 | `POA_SIGNATURE` | composite oil-burning syndrome (incl. PCV, turbo-seal sub-modes) | secondary signatures | any |
 | `CAM_TIMING_RETARDED_MAP` | retarded cam, rich: CO 3.5–7 %, O₂ ≈ 0, λ 0.75–0.88 | partial normalise at 2500; trims −27…−45 % | any |
-| `CAM_TIMING_RETARDED_MAF` | retarded cam, lean: O₂ 2–4.5 %, HC 300–900, λ 1.08–1.18 | persists across RPM; trims +22…+42 % | any |
+| `CAM_TIMING_RETARDED_MAF` | retarded cam, lean: O₂ 2–4.5 %, HC 300–900, λ 1.08–1.18 | persists across RPM; retarded-bank trims negative (about −10 to −15 %) | any |
 | `CAM_TIMING_ADVANCED` | advanced cam, mild-lean idle (λ 1.03–1.08), NOₓ rises at 2500 | both load systems; rough-idle internal EGR | any |
 | `EGR_STUCK_CLOSED` | NOₓ > 1000 under load | DTC confirms | egr_equipped |
 | `EGR_STUCK_OPEN` | rough idle, HC up at idle, normalises with load | DTC confirms | egr_equipped |
@@ -157,7 +157,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 **FAULT_CAM_TIMING_RETARDED_MAP** INDICATES **CAM_TIMING_RETARDED_MAP** — rich branch (Speed-Density): CO 3.5–7.0 %, O₂ ≈ 0, λ 0.75–0.88, partial normalise at 2500 RPM
 **FAULT_CAM_TIMING_RETARDED_MAP** DISAMBIGUATED_BY **RPM-normalisation** — distinct from FAULT_RICH_MIXTURE (no RPM cleanup)
 **FAULT_CAM_TIMING_RETARDED_MAF** INDICATES **CAM_TIMING_RETARDED_MAF** — lean/mixed branch (MAF): HC 300–900, O₂ 2.0–4.5 %, λ 1.08–1.18, persists at 2500 RPM
-**FAULT_CAM_TIMING_RETARDED_MAF** DISAMBIGUATED_BY **TEST_RPM_SEPARATION_MATRIX** and OBD trims +22…+42 %
+**FAULT_CAM_TIMING_RETARDED_MAF** DISAMBIGUATED_BY **TEST_RPM_SEPARATION_MATRIX** and OBD trims: retarded bank negative (about −10 to −15 %)
 **FAULT_CAM_TIMING_ADVANCED** INDICATES **CAM_TIMING_ADVANCED** — mild-lean idle (λ 1.03–1.08), NOₓ rises at 2500 RPM, rough idle internal EGR
 **FAULT_CAM_TIMING_ADVANCED** DISAMBIGUATED_BY **no NOₓ spike at idle** — distinct from FAULT_TIMING_OVER_ADVANCED (ignition)
 **FAULT_EGR_STUCK_CLOSED** INDICATES **EGR_STUCK_CLOSED** — NOₓ > 1000 under load, idle normal
@@ -190,7 +190,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 - **FAULT_CAM_TIMING_ADVANCED** — `CAM_TIMING_ADVANCED`, SPECIFIC. Mild-lean idle (λ 1.03–1.08), NOₓ rises at 2500 RPM, rough-idle internal EGR. Consumer: `rule_engine._definitive_match` (priority 82, RULE_WVT).
 - **FAULT_EGR_STUCK_CLOSED** — `EGR_STUCK_CLOSED`, SPECIFIC. NOₓ > 1000 under load. Gated by `egr_equipped`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EGR_STUCK_OPEN** — `EGR_STUCK_OPEN`, SPECIFIC. Rough idle, HC up at idle, normalises with load. Gated by `egr_equipped`. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_VVT_FAILURE** — `VVT_FAILURE`, SPECIFIC. HC up at idle OR NOₓ up under load, P001x DTCs. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_VVT_FAILURE** — `VVT_FAILURE`, CATCH_ALL, DTC-gated (T-AUD-803). HC up at idle OR NOₓ up under load, P001x DTCs. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EVAP_CANISTER_SATURATED** — `EVAP_CANISTER_SATURATED`, SPECIFIC. CO mid-load, idle normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EGR_DILUTION_MISFIRE** — `EGR_DILUTION_MISFIRE`, SPECIFIC. Requires DTC gate. Consumer: `rule_engine._matching_fault_candidates` (requires_dtc).
 - **FAULT_INCOMPLETE_OXIDATION** — `INCOMPLETE_OXIDATION`, SPECIFIC. CO + HC moderate-high, O₂ low, λ may be stoich despite CO. Consumer: `rule_engine._matching_fault_candidates`.

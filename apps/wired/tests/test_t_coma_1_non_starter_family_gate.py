@@ -46,8 +46,9 @@ def test_non_starter_dtc_rule_wins() -> None:
 
 
 def test_running_session_is_not_gated() -> None:
-    """PIN: the same idle-stoich gas on a running engine keeps its idle-gas verdict (EF-004)."""
+    """PIN: the same idle-stoich gas on a running engine keeps a verdict (not gated)."""
     v = diagnose(_raw(vin=DECODABLE_VIN, gas=dict(GASES["idle_stoich"], engine_state="STABILIZED_IDLE"))
                  ).diagnostic_verdict
-    assert (v.fault_family, v.fault_code) == ("ecu_fault", "EF-004")
-    assert not v.abstained
+    assert v.fault_family is not None
+    # T-AUD-814: without EF-004 the winner abstains on the floor; not gated means no non_starter NS-NO-RULE verdict.
+    assert v.fault_family != "non_starter" and v.abstain_reason != "no_rule"

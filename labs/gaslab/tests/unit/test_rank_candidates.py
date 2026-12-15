@@ -60,9 +60,11 @@ def test_returns_all_matching_candidates(ontology: dict) -> None:
     assert ChemicalSignature.NORMAL_OPERATION in signatures
     assert ChemicalSignature.TIMING_RETARDED in signatures
     assert ChemicalSignature.FLAT_CAMSHAFT in signatures
-    assert ChemicalSignature.WORN_PISTON_RINGS in signatures
-    assert ChemicalSignature.VVT_FAILURE in signatures
-    assert len(candidates) >= 5
+    # T-AUD-558: the rings idle HC box is 100-300 ppm, so a healthy idle (HC 15) no longer matches worn rings.
+    assert ChemicalSignature.WORN_PISTON_RINGS not in signatures
+    # T-AUD-803: VVT_FAILURE is DTC-gated (requires_dtc), and gaslab v1 has no DTC input, so it never matches.
+    assert ChemicalSignature.VVT_FAILURE not in signatures
+    assert len(candidates) >= 3  # T-AUD-803: was >= 4 while VVT_FAILURE was the fourth survivor
 
 
 def test_match_type_definitive_for_grammar_override(ontology: dict) -> None:
@@ -113,20 +115,20 @@ def test_match_type_fallback_when_no_candidate(ontology: dict) -> None:
 def test_raw_score_monotone_in_corroboration(ontology: dict) -> None:
     """For SPECIFIC candidates, more corroborating channels means higher score."""
     candidates = rank_candidates(
-        _reading(hc=250, co=0.8, co2=13.0, o2=0.4, nox=80),
+        _reading(hc=250, co=0.1, co2=13.0, o2=4.0, nox=50),  # T-AUD-534: EGR_STUCK_OPEN CO box now 0.0–0.5, so pair LEAN_MIXTURE (5) vs EGR_STUCK_OPEN (4)
         _dna(egr_equipped=True),
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
     )
     by_signature = {candidate.signature: candidate for candidate in candidates}
 
-    rich = by_signature[ChemicalSignature.RICH_MIXTURE]
+    lean = by_signature[ChemicalSignature.LEAN_MIXTURE]
     egr_open = by_signature[ChemicalSignature.EGR_STUCK_OPEN]
 
-    assert rich.match_type == MatchType.SPECIFIC
+    assert lean.match_type == MatchType.SPECIFIC
     assert egr_open.match_type == MatchType.SPECIFIC
-    assert rich.corroborating_channels > egr_open.corroborating_channels
-    assert rich.raw_score > egr_open.raw_score
+    assert lean.corroborating_channels > egr_open.corroborating_channels
+    assert lean.raw_score > egr_open.raw_score
 
 
 def test_ordering_deterministic(ontology: dict) -> None:

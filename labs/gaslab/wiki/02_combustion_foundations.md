@@ -64,25 +64,25 @@ GASLab uses λ as the universal mixture axis. AFR is reported for context (`AFR 
 GASLab calculates λ purely from chemistry — no O₂ sensor required:
 
 ```
-                 [CO₂] + [CO]/2 + [O₂]
-λ₄  =  ─────────────────────────────────────────        (gases in vol %, HC in ppm)
-         [CO₂] + [CO] + [HC] · HC_FACTOR
+         [CO₂] + [CO]/2 + [O₂] + (Hcv/4 · 3.5/(3.5 + [CO]/[CO₂]) − Ocv/2) · ([CO₂] + [CO])
+λ₄  =  ──────────────────────────────────────────────────────────────────────────────────    (gases in vol %, HC in ppm)
+         (1 + Hcv/4 − Ocv/2) · ([CO₂] + [CO] + K1 · [HC])
 
-HC_FACTOR = 0.0025   (ppm HC → effective vol % in the carbon balance)
+K1  = HC_FACTOR = 0.0006   (OIML R 99: ppm n-hexane → vol % carbon)
+Hcv = 1.7261   Ocv = 0.0175   (fuel H/C and O/C atomic ratios)
 λ_5gas = λ₄ + (NOₓ_ppm / 1e6) × 0.5 / volumetric_sum_fraction
 ```
 
-This is the implemented definition (`gaslab/brettschneider.lambda_chem`). The formula printed here before
-T-GASA-11 — `([CO₂] + [CO]/2 + [O₂] + (Hcv/4 · [CO₂]/([CO₂]+[CO])) · [CO₂]) / ([CO₂] + [CO] + [HC])` — is **not** a
-definition: it has no `(1 + Hcv/4 …)` denominator normalisation and gives λ ≈ 1.45 for a stoichiometric sample
-(F-C2-14). Adopting the full Brettschneider equation (with `Hcv` and the normalised denominator) would move every
-verdict; it is a deferred design row (T-GASA-F14).
+This is the implemented definition (`gaslab/brettschneider.lambda_chem`): the full Brettschneider equation of
+Directive 98/69/EC with the OIML R 99 K1 factor (T-AUD-549/553). The water term 3.5/(3.5 + CO/CO₂) is written as
+3.5·CO₂/(3.5·CO₂ + CO) in code, so it is defined at CO₂ 0. The earlier 4-gas form (HC_FACTOR 0.0025, no `Hcv`) is
+retired.
 
-`Hcv` is the hydrogen-to-carbon ratio of the fuel (≈ 1.85 for pump petrol; 4 for methane); λ₄ does not use it. NOₓ contributes a small O₂-equivalence term (~0.05 % per 1 000 ppm NOₓ) supplied directly by the 5-gas analyser. Implementation note: `brettschneider.py` uses `hc_equiv = hc * 0.0025`, a standard and valid NDIR-scaling approach `[v2: q1]`.
+`Hcv` is the hydrogen-to-carbon ratio of the fuel (1.7261 in the directive; ≈ 1.85 for some pump petrol; 4 for methane); λ₄ uses it. NOₓ contributes a small O₂-equivalence term (~0.05 % per 1 000 ppm NOₓ) supplied directly by the 5-gas analyser. Implementation note: `brettschneider.py` uses `hc_equiv = hc * 0.0006` (OIML R 99 K1).
 
 **Three diagnostic consequences:**
 
-- **λ is misfire-immune.** Raw fuel and raw air escaping a misfiring cylinder remain in chemical balance, so λ ≈ 1.000 even with HC spiking and CO₂ collapsing. Misfire detection therefore uses HC + CO₂ + NOₓ, not λ.
+- **λ is misfire-immune.** Raw fuel and raw air escaping a misfiring cylinder remain in chemical balance, so λ ≈ 1.000 even with HC spiking and CO₂ collapsing (exact when the O₂ is the dead cylinder's own charge, O₂ ≈ 1.4228 × K1 × HC; an NDIR that under-reads HC biases λ lean). Misfire detection therefore uses HC + CO₂ + NOₓ, not λ.
 - **λ is air-leak sensitive.** A 5 % ambient dilution shifts a true 1.000 to 1.050. Air leaks MUST be ruled out before any "lean" verdict — the triangle gate (→ GATE_TRIANGLE) is the first defence.
 - **Pre-cat and post-cat λ are identical** for a healthy system. The catalyst converts CO + HC into CO₂ + H₂O without changing the oxygen balance; λ alone cannot detect cat failure — the HC / CO axis is required.
 

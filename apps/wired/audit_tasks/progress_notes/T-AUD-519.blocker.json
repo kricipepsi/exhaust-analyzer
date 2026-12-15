@@ -1,0 +1,52 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-519",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-519_si_poisoning_two_pathway_519(2).md",
+  "date": "2026-12-11",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 removes claim W0477 but keeps its RULINGS row; facts.py FAILs a ruling whose anchor is in no fact, so step 6 cannot print OK facts.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-519_si_poisoning_two_pathway_519(2).md:78",
+      "task_says": "  - Remove the RULINGS rows W0476 and W0479.",
+      "tree_says": "W0477,PARTLY,fewer than 8 crossings / 10 s at 2500 rpm is out of specification,,T-AUD-463,... | facts.py:123 fails.append(f'FAIL {where}: anchor is in no fact')",
+      "settling_command": "grep -n -E '^W04(7[6-9]|8[0-2]),' labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv | cut -c1-60; grep -n 'anchor is in no fact' labs/gaslab/audit_tasks/wikiaudit/facts/facts.py",
+      "settling_output": "435:W0476,PARTLY,... 436:W0477,PARTLY,fewer than 8 crossings / 10 s ... 437:W0479,PARTLY,... | 123:            fails.append(f'FAIL {where}: anchor is in no fact')",
+      "severity": "soft",
+      "chosen_interpretation": "Remove the W0477 RULINGS row as well, and keep its status and fix_value in the W0477 retired.csv reason; Cowork can restore the row from git and retired.csv if it rules otherwise.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "Removing claims W0333-W0335 and W0476-W0482 leaves 11 dangling references: 6 same_as cells in claims.csv (in scope) and 5 cells in three files Files to touch does not list (codeaudit/claims_gaslab.csv GK0143-GK0144 same_as, codeaudit/crosscheck_gaslab.csv GK0143-GK0144 wiki_claim, labaudit/obdlab_wiki_claims.csv OW0298 same_as W0478). facts.py build and check FAIL, and check_claims FAILs, so criterion 2 cannot be met inside the write scope.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-519_si_poisoning_two_pathway_519(2).md:84",
+      "task_says": "  - Then run `cd C:/4DApp/repo/labs/gaslab/audit_tasks/wikiaudit && $PY -I facts/facts.py build`. In the RESULT, name",
+      "tree_says": "FAIL claims_gaslab.csv GK0143 same_as: W0335 is in no register | FAIL claims_gaslab.csv GK0144 same_as: W0334 is in no register | FAIL obdlab_wiki_claims.csv OW0298 same_as: W0478 is in no register | FAIL crosscheck_gaslab.csv GK0143 wiki_claim: W0335 is in no register | FAIL crosscheck_gaslab.csv GK0144 wiki_claim: W0334 is in no register (plus claims.csv W0474, W0475, W0517, W1411, W1412, W1413 same_as)",
+      "settling_command": "grep -n -E ',(W0333|W0334|W0335|W047[6-9]|W048[0-2]),' labs/gaslab/audit_tasks/wikiaudit/claims.csv apps/wired/audit_tasks/codeaudit/claims_gaslab.csv apps/wired/audit_tasks/codeaudit/crosscheck_gaslab.csv apps/wired/audit_tasks/labaudit/obdlab_wiki_claims.csv | cut -c1-70",
+      "settling_output": "facts.py build after R2 (saved C:/4DApp/recheck/T-AUD-519/facts_build_fail.txt): exit 1, 11 FAIL lines; check_claims.py --scope wiki: CLAIMS FAIL 6 error(s) (same_as W0333/W0334/W0335 is not a claim_id)",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline steps 1-7 green at BASE 4f56a4c3",
+    "R1 text edits written and committed as 28e57d6e (reproducible by C:/4DApp/recheck/T-AUD-519/r1_edit.py plus one 04:171 wording fix), then reverted by ae001ea7 so the shared branch registers stay consistent; cherry-pick 28e57d6e to restore",
+    "R2 dry runs: wiki changed 4 (C0329, C0402, C0624, C0641), dtclab-wiki changed 1 (C0510), gone 0: only R1 lines",
+    "R2 register script C:/4DApp/recheck/T-AUD-519/r2_register.py: removes 10 claims, RULINGS W0476/W0477/W0479, appends 10 retired.csv lines, sets C0402/C0329 auto NON_DOMAIN; diffs were minimal (no requoting); working changes restored with git restore"
+  ],
+  "not_done": [
+    "Register commit (commit 2): blocked on the 5 out-of-scope dangling references",
+    "Re-pointing the 6 in-scope claims.csv same_as cells (W0474, W0475, W0517, W1411-W1413) needs a ruling on the target (e.g. W1413 -> W0475)"
+  ],
+  "cheats_declined": [
+    "Did not edit facts.py to tolerate the dangling ruling",
+    "Did not edit claims_gaslab.csv, crosscheck_gaslab.csv or obdlab_wiki_claims.csv outside the write scope",
+    "Did not commit a register state that fails facts.py check"
+  ],
+  "dispatch_rounds_spent": 1
+}

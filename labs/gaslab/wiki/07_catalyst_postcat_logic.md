@@ -90,7 +90,7 @@ Converters coated with carbon/sulfur (not physically destroyed) can be revived b
 
 | Agent | Source | Signature (gas + sensor) | Reversible? | DNA / co-signature gate |
 |---|---|---|---|---|
-| **Silicon (Si)** | RTV silicone sealant in intake/exhaust; coolant silicate inhibitors entering the chamber | Glassy SiO₂ on Pt/Pd sites. **O₂ sensor poisoned first** — white/beige glassy deposit on the sensor tip, then HC creeps up and efficiency falls over weeks | **No** (mechanical coating) | `contamination_history.silicone` OR coolant-loss co-signature; pairs with → FAULT_O2_SENSOR_BIASED_LOW (GASWIKI-05) |
+| **Silicon (Si)** | RTV silicone sealant in intake/exhaust; coolant silicate inhibitors entering the chamber | Glassy SiO₂ on Pt/Pd sites. **O₂ sensor poisoned first** — white/beige glassy deposit on the sensor tip, then HC creeps up and efficiency falls over weeks | **No** (mechanical coating) | `contamination_history.silicone` OR coolant-loss co-signature; pairs with → FAULT_O2_SENSOR_BIASED_HIGH (exhaust side) or FAULT_O2_SENSOR_BIASED_LOW (air-reference side) (GASWIKI-05) |
 | **Phosphorus / Zinc (P/Zn, ZDDP)** | ZDDP anti-wear additive in engine oil, entering when oil burns (rings / valve seals) | Oil-burn signature (**HC high, fuel trims ≈ 0 %, within ±10 %**) **plus** progressive efficiency decline. Commonest long-term poison on high-mileage engines | **No** (gradual, months) | **Always gated on an oil-burn co-signature** (→ FAULT_WORN_VALVE_SEALS / FAULT_WORN_PISTON_RINGS / FAULT_POA_SIGNATURE). Fix the oil burn first or the new cat re-poisons |
 | **Sulphur (S)** | High-sulphur fuel | Temporary efficiency loss; **rotten-egg H₂S smell** (a healthy cat converts H₂S → odourless SO₂; a poisoned bed lets H₂S pass). **Intermittent P0420 after high-S fuelling that clears after a desulph event** | **Partial** — desulphurises on sustained high-load (cat > ~600 °C) | `fuel_quality.high_sulphur`; intermittent-P0420-with-no-mechanical-cause prior |
 | **Lead (Pb)** | Leaded fuel / AvGas / aftermarket lead-substitute additives | **Immediate, permanent destruction at any concentration**; **CO and HC spike together**; onset within a single tank / drive cycle | **No** (immediate + irreversible) | `fuel_contamination_history.lead` |
@@ -131,7 +131,7 @@ Converters coated with carbon/sulfur (not physically destroyed) can be revived b
 **TEST_DUAL_IDLE_CATALYST** ROUTES_TO **FAULT_CATALYST_NOT_LIGHTING_OFF** (recoverable) or **FAULT_CATALYST_OVERWHELMED** (catastrophic)
 **TEST_DUAL_IDLE_CATALYST** IS catalyst arm of **TEST_RPM_SEPARATION_MATRIX** (GASWIKI-08)
 **CONCEPT_CATALYST_POISONING_AGENTS** ENUMERATES **Silicon (Si)**, **Phosphorus/Zinc (P/Zn, ZDDP)**, **Sulphur (S)**, **Lead (Pb)**
-**Silicon poisoning** ROUTES_TO **FAULT_O2_SENSOR_BIASED_LOW** — sensor poisoned first, then cat
+**Silicon poisoning** ROUTES_TO **FAULT_O2_SENSOR_BIASED_HIGH** (exhaust side) or **FAULT_O2_SENSOR_BIASED_LOW** (air-reference side) — sensor poisoned first, then cat
 **Silicon poisoning** GATED_BY **contamination_history.silicone** OR coolant-loss co-signature
 **P/Zn poisoning** GATED_BY **oil-burn co-signature** — FAULT_WORN_VALVE_SEALS / FAULT_WORN_PISTON_RINGS / FAULT_POA_SIGNATURE
 **Sulphur poisoning** INDICATED_BY **rotten-egg H₂S**, **intermittent P0420** — partially reversible via desulphurisation

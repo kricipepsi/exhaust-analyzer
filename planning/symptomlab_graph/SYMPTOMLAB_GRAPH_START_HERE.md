@@ -8,7 +8,7 @@ into ≤ 50 %-of-a-session tasks. **Paste this prompt as message 1 of every Symp
 graph session.**
 
 **Mode:** LITE (session-reset + per-task `### Verification ###`; no dual-gate ceremony).
-**Local root:** `C:\Users\muto\claude\4DApp\4DLab\4DLabV2`
+**Local root:** the repo root (the former 4DLabV2 folder on the Windows host)
 **Pack:** `planning\symptomlab_graph\`
 **Tasks dir:** `planning\symptomlab_graph\tasks\`
 **Ledger:** `planning\symptomlab_graph\SYMPTOMLAB_GRAPH_PROGRESS.md`
@@ -103,7 +103,7 @@ can't resolve, (c) a cited path/literal that doesn't exist where the task says.
    explicit paths only, one path per line, PowerShell backtick (`` ` ``) line-continuation,
    last char on the line. **Never** stage `graphify-out/`, `*.egg-info/`, `__pycache__/`.
    ```powershell
-   cd C:\Users\muto\claude\4DApp\4DLab\4DLabV2
+   cd <repo root>
    git add `
      <explicit path 1> `
      <explicit path 2>

@@ -145,7 +145,7 @@ adv_clear_counters_unsupported = False
 
 # Load Mode $06 dictionary for live component lookup
 MODE06_DICT = {}
-DICT_PATH = Path(__file__).parent.parent / "dtclab" / "dtclab" / "config" / "mode_06_hex_dictionary.json"
+DICT_PATH = Path(__file__).resolve().parents[2] / "labs" / "dtclab" / "dtclab" / "config" / "mode_06_hex_dictionary.json"
 if DICT_PATH.exists():
     try:
         with open(DICT_PATH, "r", encoding="utf-8") as f:
@@ -431,40 +431,39 @@ with st.sidebar:
     triage_occurs_during = "Always"
     triage_engine_state = "Running"
     
-    if dna_module:
-        with st.expander("🩺 Primary Symptom", expanded=True):
-            st.caption("Pick the main complaint, then the sub-filter.")
-            triage_tier_1 = st.selectbox(
-                "Primary symptom (Tier 1)",
-                options=["—"] + list(TIER1_UI_TO_INTERNAL.keys()),
-                index=0,
-                help=FIELD_HELP["triage_tier_1"].get_tooltip()
-            )
-            
-            if triage_tier_1 != "—":
-                pad, body = st.columns([0.06, 0.94])
-                with body:
-                    # Filter Tier 2 options by Tier 1 selection
-                    allowed_t2 = ["—"]
-                    if triage_tier_1 == "🚫 Vehicle Won't Start":
-                        allowed_t2 += ["No crank / silent", "Fast crank / whining", "Normal crank / zero RPM (prolonged crank)"]
-                    elif triage_tier_1 == "🔧 Rough Idle / Shudder":
-                        allowed_t2 += ["Constant shudder / vibration", "Surging / hunting idle", "Stalls on cold start"]
-                    elif triage_tier_1 == "⬇️ Lack of Power / Hesitation":
-                        allowed_t2 += ["Flat / sluggish always", "Hesitation at throttle tip-in", "Sudden jerk / stumble"]
-                    elif triage_tier_1 == "⛽ Poor Economy / Fuel Odour":
-                        allowed_t2 += ["Just poor MPG", "Strong fuel smell", "Knock / pinging under load"]
-                    elif triage_tier_1 == "🛑 Engine Dies / Stalls":
-                        allowed_t2 += ["When coasting to stop", "Intermittent / random cutout", "Backfire / loud pop"]
-                    elif triage_tier_1 == "💨 Visible Exhaust Smoke":
-                        allowed_t2 += ["Black smoke", "Blue / oily smell", "White / sweet smell"]
-                    elif triage_tier_1 == "🛢️ Oil Consumption":
-                        allowed_t2 += ["Blue smoke on cold start that clears", "Blue smoke under acceleration", "Oil loss without visible smoke"]
-                    
-                    triage_tier_2 = st.selectbox("Subfield filter (Tier 2)", options=allowed_t2, index=0, help=FIELD_HELP["triage_tier_2"].get_tooltip())
-            
-            triage_occurs_during = _check_radio(["Always", "Cold only", "Hot only", "Intermittent"], "occurs_during", default_index=0, help_text="Occurs during", help_str=FIELD_HELP["triage_occurs_during"].get_tooltip())
-            triage_engine_state = _check_radio(["Running", "Cranking", "Won't start"], "engine_state", default_index=0, help_text="Engine state", help_str=FIELD_HELP["triage_engine_state"].get_tooltip())
+    with st.expander("🩺 Primary Symptom", expanded=True):
+        st.caption("Pick the main complaint, then the sub-filter.")
+        triage_tier_1 = st.selectbox(
+            "Primary symptom (Tier 1)",
+            options=["—"] + list(TIER1_UI_TO_INTERNAL.keys()),
+            index=0,
+            help=FIELD_HELP["triage_tier_1"].get_tooltip()
+        )
+        
+        if triage_tier_1 != "—":
+            pad, body = st.columns([0.06, 0.94])
+            with body:
+                # Filter Tier 2 options by Tier 1 selection
+                allowed_t2 = ["—"]
+                if triage_tier_1 == "🚫 Vehicle Won't Start":
+                    allowed_t2 += ["No crank / silent", "Fast crank / whining", "Normal crank / zero RPM (prolonged crank)"]
+                elif triage_tier_1 == "🔧 Rough Idle / Shudder":
+                    allowed_t2 += ["Constant shudder / vibration", "Surging / hunting idle", "Stalls on cold start"]
+                elif triage_tier_1 == "⬇️ Lack of Power / Hesitation":
+                    allowed_t2 += ["Flat / sluggish always", "Hesitation at throttle tip-in", "Sudden jerk / stumble"]
+                elif triage_tier_1 == "⛽ Poor Economy / Fuel Odour":
+                    allowed_t2 += ["Just poor MPG", "Strong fuel smell", "Knock / pinging under load"]
+                elif triage_tier_1 == "🛑 Engine Dies / Stalls":
+                    allowed_t2 += ["When coasting to stop", "Intermittent / random cutout", "Backfire / loud pop"]
+                elif triage_tier_1 == "💨 Visible Exhaust Smoke":
+                    allowed_t2 += ["Black smoke", "Blue / oily smell", "White / sweet smell"]
+                elif triage_tier_1 == "🛢️ Oil Consumption":
+                    allowed_t2 += ["Blue smoke on cold start that clears", "Blue smoke under acceleration", "Oil loss without visible smoke"]
+                
+                triage_tier_2 = st.selectbox("Subfield filter (Tier 2)", options=allowed_t2, index=0, help=FIELD_HELP["triage_tier_2"].get_tooltip())
+        
+        triage_occurs_during = _check_radio(["Always", "Cold only", "Hot only", "Intermittent"], "occurs_during", default_index=0, help_text="Occurs during", help_str=FIELD_HELP["triage_occurs_during"].get_tooltip())
+        triage_engine_state = _check_radio(["Running", "Cranking", "Won't start"], "engine_state", default_index=0, help_text="Engine state", help_str=FIELD_HELP["triage_engine_state"].get_tooltip())
 
 
 # CENTRAL LAYOUT — Central expanders
@@ -625,7 +624,7 @@ with col_main:
                             ff_stft_b2 = None
                             ff_long_term_ft2 = None
                             
-                        if active_downstream_o2_present:
+                        if active_upstream_o2_type != "NONE":  # T-AUD-856: B1S1 is the upstream sensor
                             ff_o2_voltage_b1s1 = st.number_input("Upstream O₂ B1S1 (V)", min_value=FF_O2_V_B1S1_MIN, max_value=FF_O2_V_B1S1_MAX, value=None, step=0.001, format="%.3f", key="ff_o2_voltage_b1s1", help=FIELD_HELP["ff_o2_voltage_b1s1"].get_tooltip())
                         else:
                             ff_o2_voltage_b1s1 = None
@@ -929,6 +928,17 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
             st.error(f"❌ Diagnostic calculation failed: {e}")
             st.session_state.diagnose_result = None
 
+def _confidence_band_label(score: float, abstained: bool) -> str:
+    """Map verdict confidence score to display band (wiki 09 CONCEPT_CONF_TIER)."""
+    if abstained:
+        return "Low Certainty"
+    if score >= 0.80:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+        return "High Assurance"
+    if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
+        return "Degraded Assurance"
+    return "Low Certainty"
+
+
 # RIGHT VERDICT PANEL
 with col_verdict:
     st.header("📋 Diagnostic Results")
@@ -959,12 +969,14 @@ with col_verdict:
             st.info(basic_notice)
         st.caption(f"Horizon: **{meta.resolved_horizon}** — {horizon_meaning(meta.resolved_horizon)}")
 
-        # Confidence Rating display: band label + score format per contract §3
-        # e.g., "HIGH_ASSURANCE" -> "High Assurance"
-        band_label = str(meta.processing_confidence_rating).replace("_", " ").title()
+        # Confidence Rating display: verdict score band + score (T-AUD-701, R1)
+        # and processing rating on a separate named line (R2)
         score_val = verdict.confidence_score
-        
+        band_label = _confidence_band_label(score_val, verdict.abstained)
+        coverage_label = str(meta.processing_confidence_rating).replace("_", " ").title()
+
         st.markdown(f"**Confidence Rating:** `{band_label}` (Score: `{score_val:.2f}`)")
+        st.markdown(f"**Data coverage:** `{coverage_label}`")
 
         # 2. ABSTAIN outcome rendering per contract §3.2
         if verdict.abstained:

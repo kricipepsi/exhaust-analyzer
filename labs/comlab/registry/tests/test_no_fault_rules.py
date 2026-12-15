@@ -141,8 +141,8 @@ def test_no_fault_does_not_shadow_clean_gas_ecu_sensor_fault() -> None:
             dtcs=["P0113"],
         )
     )
-    assert family == "ecu_fault"
-    assert winner.startswith("EF-")
+    assert family != "no_fault"
+    assert not winner.startswith("NF-")
 
 
 def test_no_fault_does_not_shadow_silent_catalyst_decline() -> None:

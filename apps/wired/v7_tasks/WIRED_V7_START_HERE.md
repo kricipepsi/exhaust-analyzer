@@ -14,12 +14,12 @@ feeds `wired.diagnose()`). You research the owner's curated case libraries, sele
 cases viable for the **current** engine, and build a CSV suite + oracle + driver +
 report. You do **not** add diagnostic logic to `wired/` or any lab.
 
-**Workspace root:** `/agent_workspace/`
-**Tasks dir:** `/agent_workspace/apps/wired/v7_tasks/`
-**Fresh code/data home:** `/agent_workspace/apps/wired/v7/`
-**Ledger:** `/agent_workspace/apps/wired/v7_tasks/V7_PROGRESS.md`
+**Workspace root:** the repo root
+**Tasks dir:** `apps/wired/v7_tasks/`
+**Fresh code/data home:** `apps/wired/v7/`
+**Ledger:** `apps/wired/v7_tasks/V7_PROGRESS.md`
 **Authorized external source (read-only, owner-provided):**
-`/home/m/Desktop/casesextra/` — primary `cases_library_v2.html`; secondary
+the owner's external case-library folder on the former Linux host (not in this clone) — primary `cases_library_v2.html`; secondary
 `cases_library.html`, `cases_library_research.html`, `cases_petrol_era_v1.csv`,
 `cases/cases_petrol_master_v5.csv`. (You read this path **natively**.)
 
@@ -61,21 +61,21 @@ are clean in `v7_tasks/progress_notes/<task-id>.md`.
   fix here. **No `graphify`. Reports `.md` only. Archive, never delete. No secrets.**
 - **One task per session — HARD STOP.** Finish one row, fill both gates, update the
   ledger, STOP.
-- **Python 3.14 via `/agent_workspace/.venv-wired`**; run pytest/pyright from a
+- **Python 3.14 via the project venv (see CLAUDE.md)**; run pytest/pyright from a
   neutral cwd. **Git:** only the final commit block, owner-run, explicit paths.
 
 ---
 
 ### Mandatory bootstrap (in order) ###
-1. `Read /agent_workspace/apps/wired/_wired_skills/wired-python/SKILL.md`.
-2. `Read /agent_workspace/AGENTS.md` (five rules — esp. rule 2 wiki-truth, rule 4
+1. `Read apps/wired/_wired_skills/wired-python/SKILL.md`.
+2. `Read AGENTS.md` (five rules — esp. rule 2 wiki-truth, rule 4
    signal/noise).
-3. `Read /agent_workspace/apps/wired/_wired_skills/wired-verification-loop/SKILL.md`.
-4. `Read /agent_workspace/apps/wired/_wired_skills/wired-code-review/SKILL.md`.
+3. `Read apps/wired/_wired_skills/wired-verification-loop/SKILL.md`.
+4. `Read apps/wired/_wired_skills/wired-code-review/SKILL.md`.
 5. For T-V7-1 (library mining) load the `html-extractor` skill; for the oracle work
    (T-V7-3) the truth sources are the wikis + current atlas/vocabulary (query the lab
    graph first, rule 1).
-6. `Read /agent_workspace/apps/wired/v7_tasks/V7_PROGRESS.md` — **stale-ledger guard**
+6. `Read apps/wired/v7_tasks/V7_PROGRESS.md` — **stale-ledger guard**
    (stop and surface if a `done` row lacks clean gates or a `pending` row already has
    them). Take the **first `pending`** row whose `Blocked by` is `done`/`—`.
 7. Open the matching `v7_tasks/<task-file>.md`; read it end-to-end.

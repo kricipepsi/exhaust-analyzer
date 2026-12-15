@@ -82,10 +82,10 @@ GASLab is the exhaust gas chemistry analysis module of 4DApp. It accepts one or 
 ### Key Features (all P0 unless noted)
 
 - P0: Brettschneider 5-gas lambda computation with NOx correction.
-- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 16 → VALID).
+- P0: Exhaust gas triangle validity gate (14 ≤ CO+CO₂+O₂ ≤ 17.5 → VALID; (17.5, 18] → EXTERNAL_O2_SUSPECT).
 - P0: Dilution screen (CO+CO₂ > 6.0 vol% → sample not diluted).
 - P0: 34-fault ontology loaded from `gas_lab_ontology.yaml` with version control.
-- P0: Priority-override rules (coolant 87, masking 85, cam-timing 82, collision 80, rich-timing 40).
+- P0: Sequential definitive-override rules in `rule_engine._definitive_match` (low-triangle air-ingress fast path, `EXTERNAL_O2_SUSPECT` + `fuel_trim` disambiguation, `sample_validity` `INVALID` gate, coolant-intrusion [priority 87], masking [85], cam-timing [82], RPM-differential routes, collision [80], rich cam-timing fallback [40]).
 - P0: DNA-gated fault suppression (6 gates: `has_catalyst` × 2, `fuel_delivery_type` × 2, `egr_equipped` × 2).
 - P0: Dual-RPM input (`reading_high`) with RPM-differential family separation (cam timing, lean-vs-cam, catalyst weak-vs-dead, mechanical-wear leaves).
 - P0: Per-vehicle CoC overrides — `target_lambda_v112` λ window, Euro-scaled CO/HC ceilings, wideband O₂-bias calibration.
@@ -125,7 +125,7 @@ All P0 features above. Bound matching scoped to `STABILIZED_IDLE`; the high-idle
 
 ### Explicitly Deferred (v2+)
 
-- Cross-lab enum mirror: `OBD_VOCABULARY.md §17` / COMLab schema still at 32 — the breaking change is intentionally divergent until coordinated.
+- Cross-lab enum mirror: synced — both `gaslab.contracts.ChemicalSignature` and `comlab.schemas.vocabulary.ChemicalSignature` declare all 35 values (34 fault signatures + `UNCLASSIFIED`).
 - Full `differentiator_edges` resolution of the near-identical triplet at single-point idle (`FLAT_CAMSHAFT` ↔ `O2_SENSOR_BIASED_LOW` ↔ `WORN_PISTON_RINGS`).
 - `REGULATORY_HIGH_IDLE` / `STRESS_IDLE` as first-class operating states.
 

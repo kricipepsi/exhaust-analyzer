@@ -78,8 +78,8 @@ class OBDLivePayload(BaseModel):
     lambda_perception_delta: float | None = None
     # perception delta = normalized_obd_lambda - commanded_lambda (PID 0x44); null when not wideband/0x44
 
-    ve_pct: float = Field(ge=0.0, le=200.0)  # wiki: §6.4 — max 200 to accommodate thermal shock steam overshoot
-    # wiki: §5 / §10 — calculated volumetric efficiency; 0.0 sentinel when analytics frozen
+    ve_pct: float = Field(ge=0.0, le=200.0)  # design parameter, no wiki source (T-AUD-706) — max 200 to accommodate thermal shock steam overshoot
+    # wiki: OBDLab_KG_Wiki.md §10.1 — calculated volumetric efficiency; 0.0 sentinel when analytics frozen: design parameter, no wiki source (T-AUD-706)
     # (ve_validity==UNKNOWN suppresses all VE-based router decisions)
 
     ve_validity: VEValidity
@@ -97,7 +97,7 @@ class OBDLivePayload(BaseModel):
     o2_failure_mode: O2FailureMode
     # wiki: §5 / §6.7 — O2 sensor failure taxonomy; NO_FAULT when healthy
 
-    fuel_system_status: FuelSystemStatus
+    fuel_system_status: FuelSystemStatus | None = None
     # wiki: §5 — fuel system loop status (CL/OL/OL_DRIVE/OL_FAULT)
 
     freeze_frame_pids: dict = Field(default_factory=dict)
@@ -110,7 +110,7 @@ class OBDLivePayload(BaseModel):
     # wiki: §3.1 / §5 — throttle position percentage (0..100 %)
 
     control_module_voltage_v: float = Field(default=14.0, ge=0, le=18)
-    # wiki: §3.1 / §5 — control module voltage (0..18 V)
+    # wiki: OBDLab_KG_Wiki.md §3.1 — control module voltage (0..18 V); default 14.0: design parameter, no wiki source (T-AUD-706)
 
     per_cylinder_misfire_counts: dict[int, int] | None = Field(default=None)
     # wiki: research/chunks/fuel-trim/17 — per-cylinder misfire counts (dict of cyl -> count); None if pre-CAN

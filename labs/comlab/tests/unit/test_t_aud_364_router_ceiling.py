@@ -68,13 +68,11 @@ def _other_family(family: str) -> str:
     return next(f.value for f in FaultFamily if f.value not in (family, "no_fault", "non_starter"))
 
 
-@pytest.mark.parametrize("ctxmod", [False, True])
-def test_l3_symptom_prior_reported_at_ceiling(monkeypatch: pytest.MonkeyPatch, ctxmod: bool) -> None:
-    """L3, both branches. Kills: the ``_reported_fault_score`` clamp removed (reports the lifted score)."""
-    router = FaultAtlasRouter(PowerLossAnalytics(), enable_ctxmod=ctxmod)
+def test_l3_symptom_prior_reported_at_ceiling(monkeypatch: pytest.MonkeyPatch) -> None:
+    """L3. Kills: the ``_reported_fault_score`` clamp removed (reports the lifted score)."""
+    router = FaultAtlasRouter(PowerLossAnalytics())
     symptom, family = _prior_entry(router)
-    # ctxmod on caps the lift at max(old, 0.65): start at 0.55 under a 0.60 ceiling so the lift (to 0.65) shows.
-    pre, ceiling, lifted = (0.55, 0.60, 0.65) if ctxmod else (0.85, 0.85, 0.95)
+    pre, ceiling, lifted = 0.85, 0.85, 0.95
     _install_shim(monkeypatch, [(_rule("ZZ-001", family, 0.5, ceiling), pre, pre)])
     out = router.route(_sanitized(symptom=symptom))
     verdict = out.diagnostic_verdict

@@ -281,7 +281,7 @@ C0279,docs/LLD_OBDLab.md,84,b5eab44d84,NON_DOMAIN,"Source: `OBDLab_KG_Wiki.md §
 C0280,docs/LLD_OBDLab.md,87,fdf1aa4974,,"""_f""     → ""_c"":   (v - 32.0) * 5.0 / 9.0   # °F → °C"
 C0281,docs/LLD_OBDLab.md,88,a6579e95f1,,"""_psi""   → ""_kpa"": v * 6.895                # psi → kPa"
 C0282,docs/LLD_OBDLab.md,89,741b510f62,,"""_inhg""  → ""_kpa"": v * 3.386                # inHg → kPa"
-C0283,docs/LLD_OBDLab.md,90,9c71f6b0fb,,"""_lbmin"" → ""_gps"": v * 7.559                # lb/min → g/s"
+C0283,docs/LLD_OBDLab.md,90,a2ed7b4f09,,"""_lbmin"" → ""_gps"": v * 453.59237 / 60.0     # lb/min → g/s (7.5599)"
 C0284,docs/LLD_OBDLab.md,98,e165cc3166,NON_DOMAIN,## 4. DNA-RPM Gate (`core/pid_ingestion_validator.py`)
 C0285,docs/LLD_OBDLab.md,101,4fbb69b900,,_DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% redline overshoot headroom
 C0286,docs/LLD_OBDLab.md,110,ba03d3744d,,"(static `[0, 8000]` only)."
@@ -470,7 +470,7 @@ C0468,docs/DLD_OBDLab.md,222,af58f53743,NON_DOMAIN,"1. _apply_unit_conversions  
 C0469,docs/DLD_OBDLab.md,224,daabe88464,,2. _validate_bounds          12 fields; bank-2 fields only when number_of_banks==2;
 C0470,docs/DLD_OBDLab.md,226,5a7b6aca74,,3. _check_dna_rpm            HIGH: engine_rpm > rated_rpm×1.05 → error;
 C0471,docs/DLD_OBDLab.md,228,9aec3151f4,,4. _enforce_bank2_contract   number_of_banks==1 AND (shrtft2 or longft2) not None → error
-C0472,docs/DLD_OBDLab.md,229,59ffe9ce6d,NON_DOMAIN,5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; default CL when absent
+C0472,docs/DLD_OBDLab.md,229,d46b6f9127,NON_DOMAIN,5. _validate_and_map_fuel_system_status  map to FuelSystemStatus; None when absent (Gate 2: OPEN_LOOP)
 C0473,docs/DLD_OBDLab.md,230,f3a1ff80c3,,"6. _validate_per_cylinder_misfire_counts dict[int≥1, int≥0] or None"
 C0474,docs/DLD_OBDLab.md,231,70155b8a89,,"7. _validate_ltft_cell_vector            dict[int≥0, float∈[-100, 99.22]] or None"
 C0475,docs/DLD_OBDLab.md,236,50d27bb0c7,NON_DOMAIN,## 7. `core/state_bucketing.py`
@@ -977,3 +977,6 @@ C0975,docs/OBD_VOCABULARY.md,784,2b6c561e40,,"- SAE J1979 OBD-II PID list — [G
 C0976,docs/OBD_VOCABULARY.md,785,0c61707091,,"- BAR Two-Speed Idle Test (2500 RPM specification) — [smog-tech-training.com](https://www.smog-tech-training.com/Two-Speed-Smog-Inspection.html), [Bureau of Automotive Repair cutpoints](https://www.bar.ca.gov/industry/tsi-cutpoints-table)"
 C0977,docs/OBD_VOCABULARY.md,786,af9fbd015f,,"- Virginia 9VAC5-91-440 two-speed idle spec (2200-2800 band; a US rule, no longer used for the band) — [law.lis.virginia.gov](https://law.lis.virginia.gov/admincode/title9/agency5/chapter91/section440/)"
 C0978,docs/OBD_VOCABULARY.md,788,684780bd9f,,"- Ignition coil under-load testing rationale — [Standard Motor Products](https://www.standardbrand.com/en/products/ignition/ignition-coils/ignition-coil-breakdown-and-testing), [aa1car.com ignition coils](https://www.aa1car.com/library/ignition_coils.htm)"
+C0979,docs/PRD_OBDLab.md,156,50c4320b78,,| 8 | `idle_rpm_low` | `int\|None` | VINLab curb idle (OPSI V10) |
+C0980,docs/PRD_OBDLab.md,157,a4573f5be2,,| 9 | `idle_rpm_high` | `int\|None` | VINLab high idle (OPSI V11) |
+C0981,docs/OBD_VOCABULARY.md,90,2efd9cfa53,,| `OFF_TEST_POINT` | outside all three test-point RPM bands | any | Idle- and band-specific analytics abstain; trims and O2 still run |

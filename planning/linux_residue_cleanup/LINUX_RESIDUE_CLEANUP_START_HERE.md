@@ -11,10 +11,10 @@
 > re-open scope. If the two ever seem to conflict, this file wins on the role question.
 
 **Pack:** Linux Residue Cleanup (cross-cutting) · **Mode:** strict (dual-gate) · **Host:** Linux Mint, native (no sandbox)
-**Local root:** `/agent_workspace`
-**Ledger:** `/agent_workspace/planning/linux_residue_cleanup/LINUX_RESIDUE_CLEANUP_PROGRESS.md`
-**Tasks dir:** `/agent_workspace/planning/linux_residue_cleanup/tasks/`
-**Shared venv (Python tasks only):** `/agent_workspace/.venv-wired` (Python 3.14, already built; run `.venv-wired/bin/python`, `.../bin/ruff`, `.../bin/pyright`, `.../bin/pytest` — never bare `python`/system pip).
+**Local root:** the repo root
+**Ledger:** `planning/linux_residue_cleanup/LINUX_RESIDUE_CLEANUP_PROGRESS.md`
+**Tasks dir:** `planning/linux_residue_cleanup/tasks/`
+**Shared venv (Python tasks only):** the project venv (see CLAUDE.md) (Python 3.14, already built; run `.venv-wired/bin/python`, `.../bin/ruff`, `.../bin/pyright`, `.../bin/pytest` — never bare `python`/system pip).
 
 The non-negotiable success criterion: **a task does not flip to `done` until both its
 `VERIFICATION GATE` and `CODE REVIEW` blocks are clean** in `tasks/progress_notes/<task-id>.md`.
@@ -23,9 +23,9 @@ The non-negotiable success criterion: **a task does not flip to `done` until bot
 
 ### Why this pack exists ###
 The 4DLabV2 tree was migrated from Windows to this native Linux host. Most active
-canon/config was de-Windowsed already (see `/agent_workspace/WINDOWS_RESIDUE_FOLLOWUPS.md`).
+canon/config was de-Windowsed already (see `WINDOWS_RESIDUE_FOLLOWUPS.md` (not in this clone)).
 This pack captures the **remaining** residue as independently-runnable, verified tasks:
-obsolete `.sandbox-py`/PowerShell/`C:\…` examples in the authoring skill, hardcoded
+obsolete `.sandbox-py`/PowerShell/Windows drive-letter path examples in the authoring skill, hardcoded
 Windows dataset paths in lab tools, a Windows-only env script, the systemic stale
 `4DLabV2/` path prefix, and the off-mount registry docs. None of it blocks crank-up.
 
@@ -39,7 +39,7 @@ the first edit; a truncation warning means you read too wide — re-scope.
 ---
 
 ### Mandatory bootstrap (in this exact order) ###
-1. **Read the shared rules.** `/agent_workspace/AGENTS.md` (the five rules + invariants). The root
+1. **Read the shared rules.** `AGENTS.md` (the five rules + invariants). The root
    `CLAUDE.md` already auto-loaded — do not re-read it.
 2. **[Python tasks only] Load the language skill.** `skill://comlab-python` (or the lab's own
    `*-python` skill named on the task's `Load skills:` line). Internalise the inner loop:
@@ -62,9 +62,9 @@ the first edit; a truncation warning means you read too wide — re-scope.
 - **Surgical changes.** Every changed line traces to a Deliverable. Don't fix adjacent residue not in
   this task's scope — log it as a `T##b` row under "Unplanned follow-ups" in the ledger.
 - **GRAPH GUARDRAIL (standing).** Do NOT run `graphify` or rebuild any knowledge graph. Frozen graph
-  `*.json` under `**/graph/` carry `C:\…` source-provenance strings on purpose — never hand-edit them.
+  `*.json` under `**/graph/` carry Windows drive-letter source-provenance strings on purpose — never hand-edit them.
 - **Archive, don't delete.** When a task says to remove a file, move it under
-  `/agent_workspace/ARCHIVE/<date>_<reason>/` (git-ignored), never `rm`.
+  `ARCHIVE/<date>_<reason>/` (not in this clone; git-ignored), never `rm`.
 - **No secrets in files.**
 
 ---
@@ -76,7 +76,7 @@ the first edit; a truncation warning means you read too wide — re-scope.
 3. **Emit the commit block (bash, run by the user in a terminal).** Real explicit paths only — one per
    line, `\` line-continuation, no `git add -A`, no graph/`__pycache__`/`*.egg-info` artefacts:
    ```bash
-   cd /agent_workspace
+   cd <repo root>
    git add \
      planning/linux_residue_cleanup/tasks/<task-id>.md \
      <explicit_path_2>

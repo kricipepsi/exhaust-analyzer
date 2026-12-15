@@ -5,7 +5,7 @@ audit** — a **read-only** check that every framed `consumers`/`drift_guards`/`
 edge in a lab's vault-map resolves to a real code read, **before** `T-WIRE-1` wires the
 labs. **Paste this prompt as message 1 of every fresh Graph-Trust session.**
 
-**Local root:** `/agent_workspace` · **Pack dir:** `apps/vault/audit/`
+**Local root:** the repo root · **Pack dir:** `apps/vault/audit/`
 **You DISCOVER, you do not fix.** You classify edges and write one report. You do **not**
 edit maps, notes, code, or the graph. Fixes are a separate architect-reviewed pass.
 
@@ -33,7 +33,7 @@ read-only inputs. If you think a rebuild is needed, you are off-task — stop. (
 `Read _skills/graph/4dlab-doc-prep/SKILL.md` (Step 4/5 — the orphan-edge rule). These
 define what a valid consumer edge is.
 
-**2. Load the shared rules.** `Read /agent_workspace/AGENTS.md` (five rules; rule 4 =
+**2. Load the shared rules.** `Read AGENTS.md` (five rules; rule 4 =
 signal/noise is what "a real consumer" means). Your identity `.agent/coders/<you>/AGENTS.md`
 auto-frames you as a coder — heed it (you are not the architect).
 
@@ -77,7 +77,7 @@ this lab. The union's value is three independent passes; peeking collapses it.
    disagrees, your method is wrong — fix it before reporting.
 3. **Commit block (hand the user the exact paste):**
    ```bash
-   cd /agent_workspace
+   cd <repo root>
    git add apps/vault/audit/reports/<lab>__<you>.md
    git commit -m "T-GTA-<LAB>·<you>: graph-trust audit of vault-map.<lab>.yaml"
    ```

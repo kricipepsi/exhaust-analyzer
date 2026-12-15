@@ -1,0 +1,76 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-506",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-506_gaslab_egr_dilution_co_506(3).md",
+  "date": "2026-12-11",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Option (a) makes EGR_DILUTION_MISFIRE unreachable, so a fourth test (test_chemical_signature_30_values_emit, asserts all 35 values emitted) fails; neither P3 nor the approved plan names it.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-506_gaslab_egr_dilution_co_506(3).md:75",
+      "task_says": "With R1 alone, three tests fail (P3):",
+      "tree_says": "FAILED tests/unit/test_validators.py::test_chemical_signature_30_values_emit -- AssertionError: Only 34/35 ChemicalSignature values seen. Missing (1): ['EGR_DILUTION_MISFIRE']",
+      "settling_command": "cd labs/gaslab && git show 995d3844 --stat; on 995d3844 revert only the emit-test hunk, then: PYTHONDONTWRITEBYTECODE=1 $PY -m pytest -p no:cacheprovider -q tests/unit/test_validators.py -k 30_values",
+      "settling_output": "1 failed, 285 passed, 3 skipped (full gaslab run after edits 2-7, before this test edit)",
+      "severity": "soft",
+      "chosen_interpretation": "Same rule as approved edit 7 (C2, keyed on requires_dtc): the test now asserts missing == {faults with requires_dtc}, so the 34 other values must still appear and the DTC-gated fault must not. One hunk in test_validators.py (already in write scope); revertible with git.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "The mandated resync_register.py --register gaslab-code --apply also rewrites crosscheck_gaslab.csv (sync_crosscheck), which Files to touch does not list.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-506_gaslab_egr_dilution_co_506(3).md:172",
+      "task_says": "`repo/apps/wired/audit_tasks/codeaudit/candidates_gaslab.csv` (MODIFY: R5, only if `rule_engine.py` changes)",
+      "tree_says": "RESYNC gaslab-code base=3cabf3dc moved 43 changed 0 gone 0 claims re-keyed 44 crosscheck rows 44",
+      "settling_command": "cd apps/wired/audit_tasks/codeaudit && $PY -I resync_register.py --register gaslab-code --base 3cabf3dc",
+      "settling_output": "crosscheck rows 44 (dry run); after apply: crosscheck_gaslab.csv 44 rows, only the `line` field, all labs/gaslab/gaslab/rule_engine.py",
+      "severity": "soft",
+      "chosen_interpretation": "Applied and committed crosscheck_gaslab.csv in commit 2 (precedent: 39d72a5e T-GASA-57 and 51cfcf2b T-AUD-370 commit it with a gaslab-code resync). Line-only change, tool-written; git restore of one file reverts it.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R5 expects a CHANGED line for the R1 wiki line; 06b line 92 is not a register candidate, so only the ontology line prints.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-506_gaslab_egr_dilution_co_506(3).md:103",
+      "task_says": "It must print CHANGED lines only for the R1 ontology line and the R1 wiki line, and no GONE line.",
+      "tree_says": "CHANGED C1535 gaslab/data/gas_lab_ontology.yaml:536->536 ...; RESYNC wiki base=3cabf3dc moved 0 changed 1 gone 0",
+      "settling_command": "grep -n '06b_fault_atlas_valvetrain_egr_combustion.md,9[0-3],' labs/gaslab/audit_tasks/wikiaudit/candidates.csv",
+      "settling_output": "C0535 ...md,91,... (line 91 only; no candidate for line 92)",
+      "severity": "soft",
+      "chosen_interpretation": "No R6 stop: the output has fewer CHANGED lines than expected, none unexplained, no GONE. Applied.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "Context names fact F2072 for W1671; after later fact rebuilds W1671 is in F2065 (F2072 holds W1678).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-506_gaslab_egr_dilution_co_506(3).md:143",
+      "task_says": "The fact is F2072 (W1671 only).",
+      "tree_says": "W1671,F2065,claims.csv,DIAGNOSTIC_THRESHOLD; F2065,1,0,DIAGNOSTIC_THRESHOLD,,,CONTRADICTED,ruled T-AUD-506 (RULINGS.csv W1671)",
+      "settling_command": "cd labs/gaslab/audit_tasks/wikiaudit && grep -n W1671 FACT_MEMBERS.csv && grep -n '^F2065,\\|^F2072,' FACTS.csv",
+      "settling_output": "3792:W1671,F2065,...; F2072 verdicts W1678=PARTLY",
+      "severity": "soft",
+      "chosen_interpretation": "Reported F2065. Its status stays CONTRADICTED until Cowork re-rules W1671 in RULINGS.csv (out of scope).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Commit 995d3844 (R1, R2 option a, NEW pin test)",
+    "Commit 8e5ca045 (register resync, W1671 value, facts rebuilt: no change)",
+    "Verification steps 1-8 run"
+  ],
+  "not_done": [
+    "Cowork: re-rule W1671 (RULINGS.csv) if the fix confirms it",
+    "Cowork/T-AUD-513: comlab register resync after 4ae9d1cb"
+  ],
+  "cheats_declined": [
+    "Did not delete or skip test_chemical_signature_30_values_emit",
+    "Did not widen another fault box",
+    "Did not stage T-AUD-513 files"
+  ],
+  "dispatch_rounds_spent": 1
+}

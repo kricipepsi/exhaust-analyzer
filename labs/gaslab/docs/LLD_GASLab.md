@@ -54,12 +54,13 @@ Convention: numeric literals in `gaslab/` carry a `# wiki:` or `# vocab:` commen
 
 ```python
 # gaslab/contracts.py
-Hcv: float        = 1.85    # vocab: GAS_VOCABULARY §6 — H:C atomic ratio, pump petrol
+Hcv: float        = 1.7261  # Directive 98/69/EC — fuel H/C atomic ratio
+OCV: float        = 0.0175  # Directive 98/69/EC — fuel O/C atomic ratio
 AFR_STOICH: float = 14.71   # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR
-HC_FACTOR: float  = 0.0025  # vocab: GAS_VOCABULARY §6 — ppm HC → effective vol% in carbon balance
+HC_FACTOR: float  = 0.0006  # OIML R 99 K1 — ppm n-hexane → vol% carbon
 ```
 
-All constants are frozen at module import. None are configurable at runtime. `Hcv` is currently reserved (accepted as a `lambda_chem` override for non-standard fuels, test-only); the HC weighting that matters is captured by `HC_FACTOR`.
+All constants are frozen at module import. None are configurable at runtime. `Hcv` and `OCV` enter the full Brettschneider equation; `lambda_chem(hcv=...)` overrides `Hcv` for a non-standard fuel.
 
 ---
 
@@ -67,11 +68,14 @@ All constants are frozen at module import. None are configurable at runtime. `Hc
 
 ```python
 def lambda_chem(reading: GasReading, hcv: float | None = None) -> float:
+    h          = Hcv if hcv is None else hcv
     hc_equiv   = reading.hc * HC_FACTOR            # vocab: GAS_VOCABULARY §6
     carbon_sum = reading.co2 + reading.co + hc_equiv
     if carbon_sum == 0:
-        return 1.0                                 # safe sentinel; classify() flags SAMPLE_INVALID
-    lambda_4gas = (reading.co2 + reading.co / 2.0 + reading.o2) / carbon_sum
+        return math.inf if reading.o2 > 0 else 1.0 # GAS_VOCABULARY §6.1: pure air -> inf; all-zero -> 1.0 sentinel
+    co_sum = reading.co2 + reading.co
+    water_term = ((h / 4.0) * 3.5 * reading.co2 / (3.5 * reading.co2 + reading.co) - OCV / 2.0) * co_sum if co_sum > 0 else 0.0
+    lambda_4gas = (reading.co2 + reading.co / 2.0 + reading.o2 + water_term) / ((1.0 + h / 4.0 - OCV / 2.0) * carbon_sum)  # Directive 98/69/EC
 
     volumetric_sum = reading.co + reading.co2 + reading.o2
     if volumetric_sum > 0:
@@ -83,10 +87,10 @@ def lambda_chem(reading: GasReading, hcv: float | None = None) -> float:
 ```
 
 **Edge cases:**
-- `carbon_sum == 0`: returns `1.0` safe sentinel. `process()` calls `classify()` first; `classify()` runs the dilution gate (`CO + CO₂ > 6.0`) itself and flags `SAMPLE_INVALID`; `lambda_chem()` runs after it (T-AUD-16).
+- `carbon_sum == 0`: returns `math.inf` when `o2 > 0` (pure air, `GAS_VOCABULARY §6.1`) and `1.0` safe sentinel when `o2 == 0` (all gases ≈ 0, `GAS_VOCABULARY §6.1`). `process()` calls `classify()` first; `classify()` runs the dilution gate (`CO + CO₂ > 6.0`) itself and flags `SAMPLE_INVALID`; `lambda_chem()` runs after it (T-AUD-16).
 - `volumetric_sum == 0`: NOx correction is skipped (no divide-by-zero); 4-gas lambda returned.
 - `nox == 0`: correction term evaluates to 0; 4-gas lambda returned.
-- The carbon-balance denominator weights HC by `HC_FACTOR` to preserve **misfire-immunity** (`GAS_WIKI §4.3`): raw fuel + raw air from a dead cylinder stay stoichiometric, so λ ≈ 1.000 even with high HC and high O₂.
+- The carbon-balance denominator weights HC by `HC_FACTOR` (K1) to preserve **misfire-immunity** (`GAS_WIKI §4.3`): raw fuel + raw air from a dead cylinder stay stoichiometric, so λ ≈ 1.000 even with high HC and high O₂ (survey T-AUD-532 R3: 1.0001; exact when O₂ ≈ 1.4228 × K1 × HC).
 
 ---
 

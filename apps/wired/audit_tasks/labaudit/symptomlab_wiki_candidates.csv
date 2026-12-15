@@ -174,3 +174,7 @@ C0172,wiki/04_catalog_changelog.md,168,0a1f455a21,,- **revised_21_pair_catalog**
 C0173,wiki/04_catalog_changelog.md,170,7ac4e8ae3a,,"- **oil_consumption** (Tier-1, live) — CONSUMED_BY **SymptomValidator.validate** (symptomlab/symptomlab/validator.py)"
 C0174,wiki/04_catalog_changelog.md,173,1fa234eefd,,- **SAE J1635** (standard) — SOURCED **cold-start driveability complaints**
 C0175,wiki/04_catalog_changelog.md,174,8f5bd957c9,,- **SAE J2944** (standard) — SOURCED **driving-performance measures**
+C0176,wiki/00_index.md,81,745970794d,NON_DOMAIN,## Final version (2026-12-13)
+C0177,wiki/00_index.md,83,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
+C0178,wiki/00_index.md,84,c07a39ce23,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 28 claims in 5 facts;
+C0179,wiki/00_index.md,85,6f1d2e22e6,,"CONFIRMED 0, PARTLY 0, DESIGN_PARAMETER 5; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"

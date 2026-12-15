@@ -44,6 +44,18 @@ def _candidate_rank(name: str, faults: dict) -> tuple[bool, float]:
     )
 
 
+def _leak_co_floor_waived(reading: GasReading, ontology: dict) -> bool:
+    """Return whether air dilution waives the EXHAUST_AIR_LEAK CO floor.
+
+    Air dilution lowers CO with CO2, so below the dilution edge a CO under the floor is no
+    evidence against a leak. Source: ``GAS_WIKI §7.7`` and T-AUD-528 463/Q02 (T-AUD-575).
+    """
+    edge = ontology.get("faults", {}).get(ChemicalSignature.EXHAUST_AIR_LEAK.value, {}).get(
+        "co_floor_waiver_co_co2_max", 12.0,  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 %
+    )
+    return reading.co + reading.co2 < edge
+
+
 def _is_low_triangle_exhaust_air_leak(reading: GasReading, ontology: dict) -> bool:
     """Return whether a low-triangle sample matches air-ingress chemistry.
 
@@ -62,7 +74,7 @@ def _is_low_triangle_exhaust_air_leak(reading: GasReading, ontology: dict) -> bo
         # wiki: GAS_WIKI §4.2 dilution screen — CO + CO2 <= 6 % is a diluted sample, not leak chemistry (T-GASA-1)
         and reading.co + reading.co2 > 6.0
         and reading.hc <= hc_bounds.get("max", 100)  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max
-        and co_bounds.get("min", 0.1) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7
+        and (0.0 if _leak_co_floor_waived(reading, ontology) else co_bounds.get("min", 0.1)) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7; floor waived for air dilution (T-AUD-575)
         and reading.o2 > o2_bounds.get("min", 2.0)  # wiki: GAS_WIKI §7.7 — O2 > 2 %
     )
 
@@ -78,12 +90,16 @@ def _is_external_o2_suspect_leak(reading: GasReading, ontology: dict) -> bool:
     hc_bounds = leak_signature.get("hc", {})
     co_bounds = leak_signature.get("co", {})
     o2_bounds = leak_signature.get("o2", {})
+    triangle = ontology.get("validity_gates", {}).get("exhaust_gas_triangle", {})
+    sum_max = triangle.get("sum_external_o2_max", 18.0)  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
     volumetric_sum = reading.co + reading.co2 + reading.o2
 
     return (
-        16.0 < volumetric_sum <= 18.0  # wiki: GAS_WIKI §4.4
+        16.0 < volumetric_sum <= sum_max  # wiki: GAS_WIKI §4.4 — dilution-evidence floor
+        # Bridge TSN 17: CO + CO2 on petrol is about 15 %; air dilution shows below it (RULINGS W1438, T-AUD-555)
+        and reading.co + reading.co2 < 15.0
         and reading.hc <= hc_bounds.get("max", 100)  # vocab: GAS_VOCABULARY §10.1
-        and co_bounds.get("min", 0.1) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7
+        and (0.0 if _leak_co_floor_waived(reading, ontology) else co_bounds.get("min", 0.1)) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7; floor waived for air dilution (T-AUD-575)
         and reading.o2 > o2_bounds.get("min", 2.0)  # wiki: GAS_WIKI §7.7
     )
 
@@ -132,7 +148,7 @@ def _coc_adjust_normal_bounds(
 
     Source: ``GAS_VOCABULARY §11``; clamp limits GASWIKI-06A / GASWIKI-05 (F-C2-15).
     """
-    _LAMBDA_FLOOR = 0.85   # wiki: GASWIKI-06A §FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — λ < 0.85 is a gross rich fault (T-GASA-12)
+    _LAMBDA_FLOOR = 0.90   # wiki: GASWIKI-06A §FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — λ < 0.90 (CO ~3 %) is a gross rich fault (T-GASA-12, T-AUD-629)
     _LAMBDA_CEILING = 1.15  # wiki: GASWIKI-05 §FAULT_LEAN_MISFIRE — λ > 1.15 is lean misfire (T-GASA-12)
 
     adjusted = dict(signature)
@@ -188,6 +204,8 @@ def _calibrate_o2_bias_high_bounds(
     if dna.upstream_o2_type and "wideband" in dna.upstream_o2_type.lower():
         adjusted = dict(signature)
         adjusted["lambda"] = {"min": 1.12, "max": 1.18}  # wiki: GASWIKI-05 §7.15
+        # T-AUD-549: under the full Brettschneider λ the §7.15 box (O2 ≤ 2.0) cannot reach λ 1.12; O2 3.42 reaches 1.18
+        adjusted["o2"] = {"min": signature["o2"]["min"], "max": 3.5}  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
         return adjusted
     return signature
 
@@ -213,6 +231,8 @@ def _matching_fault_candidates(
     for name, entry in faults.items():
         if name in ("SAMPLE_INVALID", "COOLANT_LEAK_INTERNAL"):
             continue  # grammar-gated — requires external context (block_test) not available in bound matching
+        if entry.get("requires_dtc"):
+            continue  # T-AUD-506: DTC-gated (EGR_DILUTION_MISFIRE); gaslab v1 has no DTC input — wiki: GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE
         if entry.get("operating_state") != engine_state.value:
             continue
 
@@ -226,6 +246,8 @@ def _matching_fault_candidates(
                 )
             elif name == "O2_SENSOR_BIASED_HIGH":
                 sig = _calibrate_o2_bias_high_bounds(sig, dna)
+        if name == ChemicalSignature.EXHAUST_AIR_LEAK.value and _leak_co_floor_waived(reading, ontology):
+            sig = {**sig, "co": {**sig["co"], "min": 0.0}}  # wiki: GAS_WIKI §7.7 — air dilution lowers CO (T-AUD-575)
 
         if _signature_matches(sig, values):
             candidates.append(name)
@@ -266,6 +288,7 @@ def _definitive_match(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    validity: SampleValidity | None = None,
 ) -> tuple[ChemicalSignature, SampleValidity] | None:
     """Return any pre-bound-match definitive traversal result.
 
@@ -274,7 +297,15 @@ def _definitive_match(
     if _is_low_triangle_exhaust_air_leak(reading, ontology):
         return ChemicalSignature.EXHAUST_AIR_LEAK, SampleValidity.EXTERNAL_O2_SUSPECT
 
-    if fuel_trim is not None and _is_external_o2_suspect_leak(reading, ontology):
+    sum_valid_max = ontology.get("validity_gates", {}).get("exhaust_gas_triangle", {}).get(
+        "sum_valid_max", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
+    )
+    if (
+        fuel_trim is not None
+        and _is_external_o2_suspect_leak(reading, ontology)
+        # undiluted exhaust cannot reach above sum_valid_max, so only there is the trim split a leak test (T-AUD-555)
+        and reading.co + reading.co2 + reading.o2 > sum_valid_max
+    ):
         # wiki: GAS_WIKI §4.4
         # vocab: GAS_VOCABULARY §10.8
         if fuel_trim > 8.0:  # vocab: GAS_VOCABULARY §10.8
@@ -282,7 +313,8 @@ def _definitive_match(
         else:
             return ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID
 
-    validity = sample_validity(reading)
+    if validity is None:  # T-AUD-830: classify() passes its EXTERNAL_O2_SUSPECT upgrade; never recompute it away
+        validity = sample_validity(reading)
     if validity == SampleValidity.INVALID:
         return ChemicalSignature.SAMPLE_INVALID, validity
 
@@ -292,7 +324,7 @@ def _definitive_match(
     coolant = grammar.get("coolant_intrusion_rule", {})
     if (
         reading.co2 <= coolant.get("co2_threshold", 12.0)  # wiki: GAS_WIKI §8.7
-        and reading.hc >= coolant.get("hc_threshold", 300.0)  # wiki: GAS_WIKI §8.7
+        and reading.hc >= coolant.get("hc_threshold", 200.0)  # wiki: GASWIKI-06A coolant row HC 200–400 (T-AUD-629)
         and block_test_passed  # wiki: GAS_WIKI §8.7
     ):
         return ChemicalSignature.COOLANT_LEAK_INTERNAL, validity
@@ -374,14 +406,16 @@ def _definitive_match(
         )
         and reading.o2 > collision.get("o2_threshold", 2.0)  # wiki: GAS_WIKI §8.5
     ):
-        volumetric_sum = reading.co + reading.co2 + reading.o2  # wiki: GAS_WIKI §6.1
-        if volumetric_sum <= collision.get("triangle_sum_threshold", 16.0):  # wiki: GAS_WIKI §8.5 — CO dominates
-            return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
-        # wiki: GAS_WIKI §7.7 — EXHAUST_AIR_LEAK requires HC Normal;
-        # high HC in the collision pattern is RICH_MISFIRE, not a pure leak
-        if reading.hc <= collision.get("hc_max", 100):  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max
+        if (
+            reading.co + reading.co2 < collision.get("leak_co_co2_max", 15.0)  # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 %
+            and reading.hc <= collision.get("hc_max", 100)  # wiki: GASWIKI-05 FAULT_EXHAUST_AIR_LEAK — HC normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max
+        ):
             return ChemicalSignature.EXHAUST_AIR_LEAK, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
-        return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
+        if (
+            lambda_chem(reading) < collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
+            and reading.co > collision.get("rich_co_min", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
+        ):
+            return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
 
     # Rich timing branch rule (Priority 40 fallback) — wiki: GAS_WIKI §4.10, §7.24
     if (
@@ -451,13 +485,18 @@ def classify(
         return ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID
 
     # Step 1: validity gates — wiki: GAS_WIKI §6
+    # wiki: GAS_WIKI §4.4 — leak chemistry inside the VALID band cannot be told from lean exhaust: warn (T-AUD-555)
+    external_o2_warning = fuel_trim is not None and _is_external_o2_suspect_leak(reading, ontology)
     validity = sample_validity(reading)
+    if external_o2_warning and validity == SampleValidity.VALID:
+        validity = SampleValidity.EXTERNAL_O2_SUSPECT
 
     definitive = _definitive_match(
         reading, dna, engine_state, ontology,
         block_test_passed=block_test_passed,
         reading_high=reading_high,
         fuel_trim=fuel_trim,
+        validity=validity,
     )
     if definitive is not None:
         return definitive

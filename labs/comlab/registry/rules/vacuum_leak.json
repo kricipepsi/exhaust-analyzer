@@ -9,7 +9,7 @@
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
-          "tier": "DEFINITIVE",
+          "tier": "GATING",
           "wiki_ref": "GAS_VOCABULARY \u00a73"
         }
       ],

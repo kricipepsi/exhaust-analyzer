@@ -26,7 +26,7 @@ sign-off" in the v1.0 design drafts and have since been settled in code.
 | [ADR-0007](ADR-0007_brettschneider_chemistry_is_ground_truth.md) | Brettschneider chemistry is ground truth; detect ECU perception contradiction | Accepted |
 | [ADR-0008](ADR-0008_emitters_emit_channels_fusion_is_comlab_last.md) | Emitter labs emit channels, not verdicts; fault fusion is COMLab, built last | Accepted |
 | [ADR-0009](ADR-0009_two_point_delta_math_lives_in_comlab.md) | Two-operating-point Δ math lives in COMLab; additive with a single-point fallback | Accepted |
-| [ADR-0010](ADR-0010_deterministic_five_phase_triage.md) | Deterministic 5-phase triage with a confidence floor and a catalyst-damage override | Accepted |
+| [ADR-0010](ADR-0010_deterministic_five_phase_triage.md) | Deterministic 5-phase triage with a confidence floor and a catalyst-damage override | Superseded by ADR-0012 |
 | [ADR-0011](ADR-0011_surface_routing_directive_and_echo_audit.md) | Surface the routing directive and input-echo audit in the outbound contract | Accepted |
 | [ADR-0012](ADR-0012_retire_the_v1_triage_path.md) | Retire the v1 triage path; the v2 registry is the only routing path | Accepted |
 

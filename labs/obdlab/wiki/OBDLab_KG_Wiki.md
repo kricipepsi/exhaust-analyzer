@@ -125,7 +125,7 @@ Values outside these bounds raise `ValueError` and block all downstream processi
 | °F | °C | `(F − 32) × 5/9` |
 | psi | kPa | `× 6.895` |
 | in Hg | kPa | `× 3.386` |
-| lb/min | g/s | `× 7.559` |
+| lb/min | g/s | `× 7.5599` (1 lb = 453.59237 g, /60 s) |
 
 ---
 
@@ -251,9 +251,9 @@ class VEValidity(StrEnum):
 ```python
 class TrimAnalyticsGate(StrEnum):
     VALID                   = "VALID"
-    ENGINE_COLD             = "ENGINE_COLD"             # coolant_temp_c < 70
+    ENGINE_COLD             = "ENGINE_COLD"             # coolant_temp_c < 75 (§4.1)
     OPEN_LOOP               = "OPEN_LOOP"               # fuel_sys_status != Closed_Loop
-    O2_FAULT_ACTIVE         = "O2_FAULT_ACTIVE"         # active P0130–P0161
+    O2_FAULT_ACTIVE         = "O2_FAULT_ACTIVE"         # active P0130–P0147, P0150–P0167 (T-AUD-689)
     CKP_CMP_FAULT_ACTIVE    = "CKP_CMP_FAULT_ACTIVE"    # active P0335 / P0340
     CODES_RECENTLY_CLEARED  = "CODES_RECENTLY_CLEARED"  # < 1 drive cycle since codes_cleared
     WOT_ACTIVE              = "WOT_ACTIVE"              # throttle at wide-open
@@ -391,9 +391,9 @@ Before running any fuel-trim, lambda, or catalyst analytics, ALL gates must retu
 
 | Gate | Condition for VALID | Gate enum on fail |
 |---|---|---|
-| Engine warm | `coolant_temp_c ≥ 70` | `ENGINE_COLD` |
+| Engine warm | `coolant_temp_c ≥ 75` (aligned to §4.1, T-AUD-689) | `ENGINE_COLD` |
 | Closed loop | `fuel_sys_status == "Closed_Loop"` | `OPEN_LOOP` |
-| No O₂ fault | No active P0130–P0161 | `O2_FAULT_ACTIVE` |
+| No O₂ fault | No active P0130–P0147 or P0150–P0167 (SAE J2012 O2 set, same as DTCLab O2_HISTORY; T-AUD-689) | `O2_FAULT_ACTIVE` |
 | No CKP/CMP fault | No active P0335 / P0340 | `CKP_CMP_FAULT_ACTIVE` |
 | Codes not recently cleared | ≥ 1 drive cycle since `codes_cleared` | `CODES_RECENTLY_CLEARED` |
 | Not WOT | Throttle not at wide-open | `WOT_ACTIVE` |
@@ -407,9 +407,9 @@ Before running any fuel-trim, lambda, or catalyst analytics, ALL gates must retu
 ### 10.1 Formula (Speed-Density Ideal Gas)
 
 ```
-VE (%) = [MAF(g/s) × 28.97 × (IAT(°C) + 273.15)]
+VE (%) = [MAF(g/s) × 8.314 × (IAT(°C) + 273.15)]
          ──────────────────────────────────────────── × 100
-         [MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 8.314]
+         [MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 28.97]
 ```
 
 **Inputs:** `mass_airflow_gps`, `intake_air_temp_c`, `manifold_vacuum_kpa`, `engine_rpm`, `engine_displacement_liters` (from VinDNA).
@@ -465,7 +465,7 @@ dependencies:
     - "vin_dna:engine_displacement_liters"
     - "vin_dna:induction_type"
 execution_loop:
-  formula: "((MAF * 28.97 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 8.314)) * 100"
+  formula: "((MAF * 8.314 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 28.97)) * 100"
 ```
 
 ---
@@ -529,7 +529,7 @@ Output: (lambda, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)
 
 | Narrowband reads | Wideband reads | Conclusion | `ChemicalSignature` |
 |---|---|---|---|
-| Lean (< 0.4 V) | Rich (λ < 0.95) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
+| Lean (< 0.4 V) | Rich (λ < 0.97) | Narrowband biased LOW — ECU adds fuel on false-lean signal | `O2_SENSOR_BIASED_LOW` |
 | Rich (> 0.6 V) | Lean (λ > 1.05) | Narrowband biased HIGH — ECU pulls fuel on false-rich signal | `O2_SENSOR_BIASED_HIGH` |
 | Normal switching | `|obd_lambda − gas_lambda| ≥ 0.08` | `perception_contradiction` — suspect catalyst or probe | — |
 
@@ -657,11 +657,11 @@ If rear (B1S2) cross-count rate ≥ 0.5 × front (B1S1) → suspect **catalyst f
 |---|---|
 | Lambda window for conversion | 0.97 – 1.03 |
 | Light-off temperature | ~250 – 300 °C |
-| Misfire damage threshold | > 1 % of combustion events |
+| Misfire damage threshold | OEM-specific: about 4 % (high rpm and load) to 40 % (idle) of combustion events (Ford 2008 OBD summary; trade 8–10 %) |
 
 ### Catalyst monitor enable conditions
 
-- ECT ≥ 70 °C — steady 2000–3000 RPM — closed loop
+- ECT ≥ 70 °C — closed loop — steady cruise: Ford 2008 1000–1600 RPM (variant 1000–2000) at 5–70 mph; CARB 13 CCR 1968.1 steady 20–50 mph
 - No active P0300–P0312 (misfires would damage the catalyst)
 - No active P0171 / P0172 / P0174 / P0175 (mixture imbalance confounds reading)
 - ≥ 1 drive cycle since `codes_cleared`
@@ -765,7 +765,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 |---|---|---|---|
 | STFT | Negative (−10 to −25%) | Negative | ECU pulls fuel |
 | LTFT | Negative drift | Negative | Long-term correction |
-| Wideband λ | < 0.95 | < 0.95 | Actual rich |
+| Wideband λ | < 0.97 | < 0.97 | Actual rich |
 | O₂ (narrowband) | Stuck high (0.7–0.9 V) | High | Excess fuel, low O₂ |
 | Downstream O₂ | High (0.6–0.8 V) | High | Catalyst overwhelmed |
 | MAP | Normal | Normal | No air metering issue |
@@ -931,7 +931,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 | PID | SI | StI | Reasoning |
 |---|---|---|---|
 | O₂ (narrowband) | Stays low (0.1–0.3 V) despite actual rich mixture | Same | Falsely reports lean |
-| Wideband λ (separate) | Shows rich (λ < 0.95) | Rich | Truth is rich |
+| Wideband λ (separate) | Shows rich (λ < 0.97) | Rich | Truth is rich |
 | STFT | Positive (ECU adds fuel believing lean) | Positive, large | Opposite of expected |
 | LTFT | Positive drift | Positive | Long-term wrong adaption |
 | TFT | Combined > +15% | > +15% | Cross-check mismatch |
@@ -984,12 +984,12 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 
 | PID | SI | StI | Reasoning |
 |---|---|---|---|
-| STFT | Positive (5–15%) at idle | Near 0% at stress idle | Carbon disrupts idle mixture; clears at higher airflow |
+| STFT | Negative (rich correction) at idle | Near 0% at stress idle | Carbon chokes airflow and soaks fuel: the idle runs rich (MOTOR 2018); clears at higher airflow |
 | Misfire counters | Random at idle | Disappears at elevated RPM | Flow restriction at low valve lift |
 | MAP | Normal or slightly high | Normal | Carbon reduces effective flow |
-| Wideband λ | Slightly lean (1.05) at idle | Normal (1.00) | Corrects at RPM |
+| Wideband λ | Below 1 (rich) at idle | Normal (1.00) | Corrects at RPM |
 
-*Without DTC: Idle misfire / lean trims that clear at stress idle in GDI engine. True lean (Profile 3) persists across the full RPM range.*
+*Without DTC: Idle misfire with negative (rich) trims that clears at stress idle in a GDI engine. A true lean (Profile 3) gives positive trims across the full RPM range.*
 
 ---
 
@@ -1149,7 +1149,7 @@ Each profile maps one `ChemicalSignature` enum value (`OBD_VOCABULARY.md §17`) 
 |---|---|---|---|---|---|
 | **Rich** | Negative | < 1.0 | Low | High | `rich_mixture` |
 | **Lean** | Positive | > 1.0 | High | Low | `lean_condition` |
-| **Misfire** | Near 0% or erratic | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |
+| **Misfire** | Positive, up to about +15 % (narrowband O₂ reads the unburned O₂ as lean) | ~1.0 (average) | High (dead cylinder O₂) | High (partial burn) | `misfire` |
 | **Perception** | Opposes λ direction | Contradicts TFT | Consistent with gas analyser | Contradicts OBD | `sensor_fault` |
 
 ### Ghost Misfire rule (from `OBD_VOCABULARY.md §18.4`)
@@ -1244,7 +1244,7 @@ Step 3  Healthy:             MAP plunges to ~0" Hg → rebounds 5"+ above idle o
 |---|---|
 | 20–30 | Normal — IAC controlling idle correctly |
 | < 10 (near 0) | Major vacuum leak — IAC closing to compensate for excess unmetered air |
-| > 50 | IAC open wide — engine needs more air than spec |
+| > 50 | IAC above the warm normal (GM about 20–50 counts in park or neutral); near fully open only above about 160 counts |
 
 ### EGR strategy divergence (critical for OBDLab VIN DNA routing)
 
@@ -1327,3 +1327,10 @@ Mode 06 MID `$A1–$A6+`: per-cylinder misfire accumulators. TID `$0B` = cumulat
 *Document version: 5.0 — Reformatted 2026-05-18 to COMLab vocabulary wiki standard*
 *Changes from v4.1: Added StrEnum declarations (§6), alias normalization table (§7), Physics Gate table (§4), explicit OBDLivePayload schema (§5), domain reference provenance headers. Content cross-referenced to OBD_VOCABULARY.md §11–21 rather than duplicated. 28 fault profiles retained in full.*
 *Stress Idle correction: second measurement point is VIN-derived stress idle RPM (typically 3750 RPM), not 2500 RPM.*
+
+## Final version (2026-12-13)
+
+This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 274 claims in 226 facts;
+CONFIRMED 72, PARTLY 110, DESIGN_PARAMETER 44; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.

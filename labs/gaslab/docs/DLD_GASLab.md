@@ -79,7 +79,7 @@ gaslab/
 |------|-------|--------|
 | `Hcv` | `1.85` | `GAS_VOCABULARY §6` — H:C ratio, petrol |
 | `AFR_STOICH` | `14.71` | `GAS_VOCABULARY §6` — stoich AFR, petrol |
-| `HC_FACTOR` | `0.0025` | `GAS_VOCABULARY §6` — ppm → vol% conversion |
+| `HC_FACTOR` | `0.0006` | `GAS_VOCABULARY §6` — OIML R 99 K1, ppm n-hexane → vol% carbon |
 
 ### Enums (`StrEnum`)
 
@@ -139,14 +139,15 @@ Range bounds enforced in `__post_init__` (`GAS_VOCABULARY §2`); out-of-range ra
 ```
 hc_equiv   = reading.hc × HC_FACTOR          (GAS_VOCABULARY §6)
 carbon_sum = co2 + co + hc_equiv
-if carbon_sum == 0: return 1.0               (safe sentinel; classify() flags SAMPLE_INVALID)
-lambda_4gas = (co2 + co/2 + o2) / carbon_sum
+if carbon_sum == 0: return inf if o2 > 0 else 1.0   (GAS_VOCABULARY §6.1: pure air → ∞; all-zero → 1.0 sentinel)
+water = (Hcv/4 × 3.5·co2/(3.5·co2 + co) − Ocv/2) × (co2 + co)   (0 when co2 + co = 0)
+lambda_4gas = (co2 + co/2 + o2 + water) / ((1 + Hcv/4 − Ocv/2) × carbon_sum)   (Directive 98/69/EC)
 vol_sum = co + co2 + o2
 nox_corr = (nox / 1e6) × 0.5 / (vol_sum/100)  if vol_sum > 0 else 0.0
 return lambda_4gas + nox_corr
 ```
 
-`hcv` is accepted but unused (HC weighting captured by `HC_FACTOR`); reserved for non-standard fuels.
+`hcv` overrides the fuel H/C ratio `Hcv` (1.7261) in the full Brettschneider equation; `None` uses the default.
 
 ---
 
@@ -263,12 +264,12 @@ Euro/CoC helpers: `EuroThresholds` NamedTuple, `_euro_thresholds(dna)`, `_CAM_MA
 
 ```yaml
 version: "1.0"                                # NB: header still reads 32/1.0; carries 34 faults (coder cleanup)
-scope: "Petrol 1990-2020 / 5-gas / warm-only"
+scope: "Petrol 1990-2010 / 5-gas / warm-only"
 validity_gates:
   exhaust_gas_triangle: { sum_valid_min: 14.0, sum_valid_max: 16.0, sum_external_o2_max: 18.0 }
   dilution_screen:      { co_plus_co2_floor: 6.0 }
 reasoning_grammar:
-  collision_rule:    { co_tier_max: 0.45, o2_threshold: 2.0, triangle_sum_threshold: 16.0, hc_max: 100 }
+  collision_rule:    { co_tier_max: 0.3, co_tier_max_no_cat: 1.5, o2_threshold: 2.0, leak_co_co2_max: 15.0, rich_lambda_max: 1.0, rich_co_min: 1.0, hc_max: 100 }
   masking_rule:      { hc_threshold: 1000, o2_threshold: 3.0, nox_threshold: 50 }
   cam_timing_rule:   { hc_threshold: 1000, o2_threshold: 2.0 }     # was wrong_valve_timing_rule
   coolant_intrusion_rule: { co2_threshold: 12.0, hc_threshold: 300.0 }  # priority 87

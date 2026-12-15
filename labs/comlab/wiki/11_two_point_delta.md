@@ -82,10 +82,10 @@ master table) — so the engine **abstains rather than guesses**. *Files:*
 
 | Profile | Band | Prov |
 |---|---|---|
-| Worn piston rings | `ΔHC ≥ +100` (15→180) | delta-relations/07 |
+| Worn piston rings | not diagnosed by the two-point delta: sources put the HC rise of low compression at low rpm (T-AUD-611) | library |
 | Worn valve seals | `ΔHC ≤ −50` (120→15) | delta-relations/07 |
-| Flat cam (breathing misfire) | elevated `O₂ ≥ ~2.5` | delta-relations/07 |
-| EGR stuck-closed | `ΔNOx ≥ +800` (1500→2800) | delta-relations/07 |
+| Flat cam | not diagnosed by the two-point delta: sources give O₂ no change for a flat lobe (T-AUD-611) | library |
+| EGR stuck-closed | not diagnosed: a no-load delta cannot see an EGR fault; a loaded test is needed | delta-relations/07 |
 | Rich (attenuating) | `Δλ ≥ +0.05` | delta-relations/07 |
 
 ### Architecture gate (mandatory, runs before any profile) {#CONCEPT_DELTA_BANDS_ARCH}
@@ -106,11 +106,11 @@ cap `0.70` (*prov* delta-relations/06).
 ## Noise floor — within-noise → abstain {#CONCEPT_NOISE_FLOOR}
 
 RSS-derived noise floors are the "within-noise → not diagnostic" thresholds (each literal carries
-its source citation; `Two-Point` §noise floor; OBD trim quantization 0.39 %/bit):
+its source citation; `Two-Point` §noise floor; OBD trim step 0.78 %/bit = 100/128, SAE J1979-DA PIDs 06-09):
 
 | Channel | Noise floor | Source |
 |---|---|---|
-| total fuel trim | **±3 %** | Two-Point §noise floor / OBD 0.39 %/bit |
+| total fuel trim | **±3 %** | Two-Point §noise floor / OBD 0.78 %/bit (J1979-DA) |
 | HC | **±15 ppm** | Two-Point §noise floor |
 | CO | **±0.05 %** | Two-Point §noise floor |
 | O₂ | **±0.20 %** | Two-Point §noise floor |

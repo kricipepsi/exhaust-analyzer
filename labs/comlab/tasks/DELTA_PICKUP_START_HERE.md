@@ -20,7 +20,7 @@ STATE (architect-verified 2026-06-20): schemas done; comlab/analytics/delta_engi
 tests/unit/test_delta_engine.py WRITTEN (22 tests, parses clean) but NOT YET RUN GREEN.
 
 YOUR FIRST ACTION — finish the Pickup-A gate (do not assume the tests pass):
-1. Activate the shared venv: `source /agent_workspace/.venv-wired/bin/activate` (Py 3.14). Do NOT use system python3.12 — StrEnum
+1. Activate the shared venv, the project venv (see CLAUDE.md) (Py 3.14). Do NOT use system python3.12 — StrEnum
    ImportError. Purge stale __pycache__ if a .pyc shadows an edit.
 2. Run:  ruff check . ; pyright comlab/ ; pytest tests/unit/test_delta_engine.py -q
 3. Known-red baseline = ONLY the 2 registry failures in test_fault_atlas_router_v2.py (module
@@ -69,7 +69,7 @@ surface SINGLE_POINT into ExecutionMeta (live-activation follow-up).
 
 ## Environment (carry forward — don't re-investigate)
 
-- **Working venv:** the shared `/agent_workspace/.venv-wired` (Py 3.14.6, pydantic 2.13, pytest 9.1, ruff, pyright). Activate it each bash session: `source /agent_workspace/.venv-wired/bin/activate`.
+- **Working venv:** the shared project venv (see CLAUDE.md) (Py 3.14.6, pydantic 2.13, pytest 9.1, ruff, pyright). Activate it each bash session.
 - **`.venv-wired` in `ARCHIVE/` is broken** (dead uv trampoline) — do not use.
 - **Two pre-existing failures are NOT yours:** `test_fault_atlas_router_v2.py::test_v1/v2_when_explicit` → `ModuleNotFoundError: No module named 'registry'`. The `registry` module is absent from this checkout (same family as the missing `v2-restructure/`). Treat as a known-red baseline; do not chase. **This confirms the wiring target:** the v2 shim can't even run here, so v1 `execute_triage_loop` Phase 5 (`use_v2_registry=False`) is the only runnable — and correct — consumer. Wire there.
 

@@ -91,7 +91,7 @@ The workspace root is an Obsidian vault; the architect navigates it as a graph. 
   `node_type / lab / module / implements / consumers / drift_guards / tags / source` (schema:
   `_skills/graph/4dlab-vault/reference/frontmatter-schema.md`). Never invent `node_type` values.
 - **Never edit `Vault/`.** It is an archived architect mirror — edit the live `labs/<lab>/` source.
-  (Enforced: `.omp/rules/lane-guard-no-vault-edit.md`.)
+  (Enforced: `.omp/rules/lane-guard-no-vault-edit.md`, a local git-ignored omp file, not in the repo.)
 
 ## Domain facts — wiki-first (added 2026-07-06)
 Every lab ships its own `wiki/` and `docs/` folders — **reference them first whenever in doubt**

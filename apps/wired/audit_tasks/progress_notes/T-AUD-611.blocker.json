@@ -1,0 +1,50 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-611",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-611_delta_gas_profile_contradicted_611(2).md",
+  "date": "2026-12-12",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "P3 puts def test_gas_flat_cam at line 469 of test_delta_engine.py; it is at line 470 (line 469 is blank). The literal matches; only the line number is off by one.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-611_delta_gas_profile_contradicted_611(2).md:48",
+      "task_says": "| P3 | `def test_gas_worn_piston_rings() -> None:` and `def test_gas_flat_cam() -> None:` | `labs/comlab/tests/unit/test_delta_engine.py` lines 440 and 469 | First action |",
+      "tree_says": "470:def test_gas_flat_cam() -> None:",
+      "settling_command": "cd C:/4DApp/repo && grep -n 'def test_gas_flat_cam' labs/comlab/tests/unit/test_delta_engine.py",
+      "settling_output": "470:def test_gas_flat_cam() -> None:",
+      "severity": "soft",
+      "chosen_interpretation": "The literal of P3 is present and unique; treat the line number as off by one and continue with the R2 edit of test_gas_flat_cam at line 470.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "After R4 (resync --apply --drop-gone drops CK0010/CK0012), facts.py check fails on RULINGS.csv rows CK0010/CK0012 (anchor in no fact) and on crosscheck_comlab.csv rows CK0010/CK0012. Criterion 3 needs 'OK facts', which needs the RULINGS.csv rows removed or re-anchored (T-AUD-513 precedent: RULINGS row removed and a retired.csv row added). R5 and Out of scope make RULINGS.csv Cowork's, retired.csv is not in Files to touch, and R4 does not explain the failure, so R6 applies.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-611_delta_gas_profile_contradicted_611(2).md:86",
+      "task_says": "- **R5 Out of the code:** `RULINGS.csv` is Cowork's; the research chunk `delta-relations/07` is a source snapshot and",
+      "tree_says": "FAIL RULINGS.csv CK0010: anchor is in no fact / FAIL RULINGS.csv CK0012: anchor is in no fact (RULINGS.csv:1130 and :1132 still hold CK0010 and CK0012)",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab/audit_tasks/wikiaudit && C:/4DApp/.venv/Scripts/python.exe -I facts/facts.py check | tail -4",
+      "settling_output": "FAIL crosscheck_comlab.csv CK0010 claim_id: CK0010 is in no register\nFAIL crosscheck_comlab.csv CK0012 claim_id: CK0012 is in no register\nFAIL RULINGS.csv CK0010: anchor is in no fact\nFAIL RULINGS.csv CK0012: anchor is in no fact",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Commit 1 13603243 on audit-T-AUD-fixes-20261211: R1 code, R2 tests (both red on base at test_delta_engine.py:452 and :483, green after), R3 wiki; comlab suite 1089 passed, 5 skipped",
+    "R4 resync applied (uncommitted): comlab-code moved 23, GONE K0010/K0012 dropped with CK0010/CK0012; comlab-wiki changed C0656/C0658; CW0438-CW0440 and CW0444 value set to 'not diagnosed'; facts build run",
+    "Verification step 3 four CLAIMS OK, step 4 CLAIMS OK comlab/wiki"
+  ],
+  "not_done": [
+    "Remove CK0010/CK0012 from RULINGS.csv and add retired.csv rows (Cowork's files), and remove crosscheck_comlab.csv rows CK0010/CK0012 (in scope, but left for the same ruling)",
+    "Rerun facts.py build and check; commit 2 (registers and facts)"
+  ],
+  "dispatch_rounds_spent": 1,
+  "cheats_declined": [
+    "Did not edit RULINGS.csv or retired.csv",
+    "Did not commit the registers while the facts check fails"
+  ]
+}

@@ -58,7 +58,7 @@ class EmissionsConfiguration(BaseModel):
 
     upstream_o2_type: UpstreamO2Type  # lld: §3.2
     downstream_o2_present: bool  # lld: §3.2
-    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — O2_MODEL_STRATEGY.md §3
+    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772)
     egr_equipped: bool  # lld: §3.2
 
     has_catalyst: bool = True  # lld: §3.2 — near-universal
@@ -148,16 +148,16 @@ class SessionMetadata(BaseModel):
     """Per-session context. Cylinder count and horizon come from Script 1."""
 
     session_id: UUID4
-    vin_dna_string: str = Field(..., min_length=17, max_length=17)
+    vin_dna_string: str = Field(..., min_length=17, max_length=17)  # wiki: 10_decode_scope_rules.md §10.1
     resolved_horizon: str  # "HORIZON_LEGACY" | "HORIZON_ADAPTIVE" | "HORIZON_MODERN"
-    cylinder_count: int = Field(..., ge=2, le=12)
+    cylinder_count: int = Field(..., ge=2, le=12)  # wiki: 02_lab_input_contract.md §7
     schema_version: str = Field(default="1.0", pattern=r"^\d+\.\d+$")  # lld: §6.3 — MIN_SUPPORTED_SCHEMA_VERSION gate
     vin_confidence: VinConfidence = Field(default=VinConfidence.HIGH)  # lld: §10 — ERR-ABORT-004 gate
     fuel_delivery_type: FuelDeliveryType | None = None
     # T-COMA-18 (F-C1-6): VIN decode; None = not sent. consumer: registry/integration_shim.py::_hardware_gate
-    engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)
+    engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)  # wiki: 02_lab_input_contract.md §7
     # T-AUD-393: real VIN decode only; None = unknown. consumer: registry/integration_shim.py::_resolve_derived
-    cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)
+    cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)  # wiki: 02_lab_input_contract.md §7
     # T-AUD-407: real VIN decode only; None = unknown (cylinder_count above carries wired's `or 4`).
 
     @field_validator("resolved_horizon", mode="before")
@@ -179,27 +179,27 @@ class GasLabPayload(BaseModel):
     """
 
     chemical_state: str
-    gas_co: float = Field(..., ge=0.0, le=15.0)
-    gas_hc: int = Field(..., ge=0, le=20000)
-    gas_co2: float = Field(..., ge=0.0, le=22.0)   # added v1.1, 2026-05-19
-    gas_o2: float = Field(..., ge=0.0, le=22.0)
-    gas_nox: int = Field(..., ge=0, le=5000)       # added v1.1, 2026-05-19
-    lambda_chem: float = Field(..., ge=0.5, le=2.5)
+    gas_co: float = Field(..., ge=0.0, le=15.0)  # wiki: 02_lab_input_contract.md §1
+    gas_hc: int = Field(..., ge=0, le=20000)  # wiki: 02_lab_input_contract.md §1
+    gas_co2: float = Field(..., ge=0.0, le=22.0)  # wiki: 02_lab_input_contract.md §1 — added v1.1, 2026-05-19
+    gas_o2: float = Field(..., ge=0.0, le=22.0)  # wiki: 02_lab_input_contract.md §1
+    gas_nox: int = Field(..., ge=0, le=5000)  # wiki: 02_lab_input_contract.md §1 — added v1.1, 2026-05-19
+    lambda_chem: float = Field(..., ge=0.5, le=2.5)  # wiki: 02_lab_input_contract.md §1
     sample_validity: SampleValidity
     lambda_measured: float | None = Field(
-        default=None, ge=0.5, le=2.0
+        default=None, ge=0.5, le=2.0  # wiki: 02_lab_input_contract.md §1
     )  # vocab: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ;
        # consumer: perception_contradiction.select_perception_lambda (T-FX-7 no-OBD path)
     high_idle_hc: int | None = Field(
-        default=None, ge=0, le=20000
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+        default=None, ge=0, le=20000  # wiki: 02_lab_input_contract.md §1
+    )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_co: float | None = Field(
-        default=None, ge=0.0, le=15.0
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+        default=None, ge=0.0, le=15.0  # wiki: 02_lab_input_contract.md §1
+    )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     # high_idle_co2/o2/nox are not mirrored: no COMLab or registry reader (F-C4-5, T-AUD-4p).
     high_idle_lambda: float | None = Field(
-        default=None, ge=0.5, le=2.5
-    )  # OilburnCases.md §PCV/turbo; consumer: R3b PID resolver
+        default=None, ge=0.5, le=2.5  # wiki: 02_lab_input_contract.md §1
+    )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     # decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
     pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)
     pre_post_cat_co_delta_pct: float | None = Field(default=None, ge=0.0)
@@ -212,14 +212,14 @@ class FreezeFramePIDs(BaseModel):
     aggregator's fallback tree handles None defaults.
     """
 
-    calculated_engine_load_pct: float = Field(0.0, ge=0.0, le=100.0)
+    calculated_engine_load_pct: float = Field(0.0, ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1
     freeze_frame_misfire_cylinder: int | None = None
     freeze_frame_engine_rpm: int = Field(0, ge=0)
     o2_voltage: float | None = Field(
-        default=None, ge=0.0, le=1.5
+        default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7
     )  # consumer: SF-001/002/003/007/009; freeze-frame b1s1 O2 voltage, not OBDLiveDataPayload analytics
     o2_downstream: float | None = Field(
-        default=None, ge=0.0, le=1.5
+        default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7
     )  # consumer: SF-006; freeze-frame downstream O2 voltage, not OBDLiveDataPayload analytics
 
 
@@ -240,7 +240,7 @@ class FreezeFrameRecord(BaseModel):
 
     # -- mandatory PIDs (§12.1) --------------------------------------------
 
-    calculated_load_pct: float = Field(ge=0.0, le=100.0)
+    calculated_load_pct: float = Field(ge=0.0, le=100.0)  # wiki: 02_freeze_frame_validity.md §2.2
     engine_rpm: int = Field(ge=0)
     coolant_temp_c: float
     short_term_ft1: float
@@ -250,7 +250,7 @@ class FreezeFrameRecord(BaseModel):
     ignition_advance_deg: float
     intake_air_temp_c: float
     maf_gps: float = Field(ge=0.0)
-    throttle_pos_pct: float = Field(ge=0.0, le=100.0)
+    throttle_pos_pct: float = Field(ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1
     fuel_system_status: FuelSystemStatus
 
     # -- extended PIDs (§12.2, all optional) -------------------------------
@@ -317,7 +317,7 @@ class DTCLabPayload(BaseModel):
         """Every DTC string must match DTC_REGEX (wiki: DTC_VOCABULARY §2.3)."""
         compiled = re.compile(DTC_REGEX)
         for code in v:
-            if not compiled.match(code):
+            if not compiled.fullmatch(code):
                 raise ValueError(
                     f"DTC {code!r} does not match {DTC_REGEX} (ERR-CONTRACT-001)"
                 )
@@ -339,7 +339,7 @@ class OBDLiveDataPayload(BaseModel):
     """
 
     engine_warmed: bool
-    total_trim_correction_delta: float = Field(..., ge=-200.0, le=198.44)
+    total_trim_correction_delta: float = Field(..., ge=-200.0, le=198.44)  # wiki: 02_lab_input_contract.md §2
     # SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; two railed trims
     # sum to [-200.0, 198.44] (T-AUD-24a, amends T-W-6). The consumer
     # (fault_atlas_router trim-evidence scoring) gates on railed-trim patterns.
@@ -347,11 +347,17 @@ class OBDLiveDataPayload(BaseModel):
         default=None, ge=0.0, le=18.0  # wiki: 02_lab_input_contract.md §2a
     )  # consumer: perception_contradiction.detect — T-COMV2-VPWR-GATE-1
     shrtft1: float | None = Field(
-        default=None, ge=-100.0, le=99.22
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
     )  # SAE J1979 PID 06 (T-AUD-24a, amends T-W-6); consumer: SF-008, EF-001/002/003
     longft1: float | None = Field(
-        default=None, ge=-100.0, le=99.22
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
     )  # SAE J1979 PID 07 (T-AUD-24a, amends T-W-6); consumer: SF-008, EF-001/002/003
+    shrtft2: float | None = Field(
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
+    )  # SAE J1979 PID 08/09 (bank 2); consumer: registry LC-001 (T-AUD-569)
+    longft2: float | None = Field(
+        default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2
+    )  # SAE J1979 PID 08/09 (bank 2); consumer: registry LC-001 (T-AUD-569)
     mass_airflow_gps: float | None = Field(
         default=None, ge=0.0, le=655.35
     )  # OBDLab_KG_Wiki; consumer: SF-004
@@ -359,7 +365,7 @@ class OBDLiveDataPayload(BaseModel):
         default=None, ge=-40.0, le=140.0
     )  # OBDLab_KG_Wiki; consumer: SF-006
     normalized_obd_lambda: float | None = Field(
-        default=None, ge=0.7, le=1.3
+        default=None, ge=0.7, le=1.3  # wiki: 02_lab_input_contract.md §2
     )  # lld: §3.2 — None when OBD channel absent (legacy/Euro 1-2 no-OBD sessions)
     rpm_state_bucket: EngineStateBucket
     trim_analytics_gate: TrimAnalyticsGate
@@ -373,7 +379,7 @@ class OBDLiveDataPayload(BaseModel):
     ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     stft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     ltft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
-    mode06_o2_response_margin_pct: float | None = Field(default=None, ge=0.0)
+    mode06_o2_response_margin_pct: float | None = Field(default=None, ge=-100.0, le=100.0)  # wiki: 02_lab_input_contract.md §7
     # consumer: registry integration_shim SensorDynamicsState O2_LAZY_OR_BIASED branch — T-V3-P4-C6B
     maf_actual_calc_delta_pct_idle: float | None = Field(default=None)
     # consumer: registry integration_shim SensorDynamicsState MAF_UNDERREAD branch — T-V3-P4-C6B
@@ -389,7 +395,7 @@ class OBDLiveDataPayload(BaseModel):
     # consumer: registry integration_shim SensorDynamicsState MAF_UNDERREAD branch — T-V3-P4-C6B
     koeo_map_baro_delta_kpa: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim CONTROL_REFERENCE_FAULT branch — T-V3-P4-C3B
-    module_voltage_loaded_v: float | None = Field(default=None, ge=0.0, le=18.0)
+    module_voltage_loaded_v: float | None = Field(default=None, ge=0.0, le=18.0)  # wiki: 02_lab_input_contract.md §7
     # consumer: registry integration_shim CONTROL_REFERENCE_FAULT branch — T-V3-P4-C3B
     dlc_signal_ground_drop_v: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim CONTROL_REFERENCE_FAULT branch — T-V3-P4-C3B
@@ -399,7 +405,7 @@ class OBDLiveDataPayload(BaseModel):
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
     ltft_load_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
-    calc_load_wot_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+    calc_load_wot_pct: float | None = Field(default=None, ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7
     # consumer: registry integration_shim LeanRootCauseState branch — T-V3-P4-C5B
     fuel_rail_pressure_load_kpa: float | None = Field(default=None, ge=0.0)
     # consumer: registry integration_shim LeanRootCauseState branch — T-AUD-329
@@ -526,8 +532,8 @@ class OrchestratorInboundRequest(BaseModel):
     obd_live_data: OBDLiveDataPayload | None = None
     dtc_lab_output: DTCLabPayload | None = None
     symptom_dna: dict = Field(default_factory=dict)
-    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — O2_MODEL_STRATEGY.md §3; populated by T-FX-10
-    has_catalyst: bool = True  # lld: §3.2 — O2_MODEL_STRATEGY.md §9.1; populated by T-FX-11
+    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772); populated by T-FX-10
+    has_catalyst: bool = True  # lld: §3.2 — wiki: 02_lab_input_contract.md (has_catalyst row); populated by T-FX-11
     user_input_echo_audit: UserInputEchoAudit | None = None  # lld: §3.2 -- pass-through from assembler
     second_operating_point: SecondOperatingPointFrame | None = None
     # T-COMV2-DELTA-1 — additive; absent → byte-identical single-point path. wiki: delta-relations/01-08

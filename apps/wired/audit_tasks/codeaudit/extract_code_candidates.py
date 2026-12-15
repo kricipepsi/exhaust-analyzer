@@ -1,6 +1,6 @@
 """T-AUD-22: list the numeric literals of one lab group's production code and data files (Cowork tool).
 
-python -I extract_code_candidates.py --group gaslab|comlab|rest|vinlab
+python -I extract_code_candidates.py --group gaslab|comlab|rest|vinlab [--coverage]
 Writes candidates_<group>.csv beside this file: one row per source line that holds a numeric literal.
 - .py files: literals found by ast (int/float constants). A line whose literals are all trivial (-1, 0, 1, 2), a
   subscript index, a range() argument or round()'s digits gets auto=NON_DOMAIN.
@@ -15,6 +15,7 @@ import ast
 import csv
 import hashlib
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -66,10 +67,9 @@ def py_rows(path: Path) -> list[tuple[int, bool]]:
     return sorted(lines.items())
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--group", choices=sorted(GROUPS), required=True)
-    g = GROUPS[ap.parse_args().group]
+def extract_rows(group: str) -> list[dict[str, object]]:
+    """Pure core: one candidate row per literal-bearing line of the group's code and data files (ids in order)."""
+    g = GROUPS[group]
     rows: list[dict[str, object]] = []
 
     def add(rel: str, n: int, text: str, auto: bool) -> None:
@@ -93,7 +93,35 @@ def main() -> None:
             for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
                 if re.search(r"\d", line):
                     add(rel.as_posix(), n, line, not re.search(r"\d", DATA_NON_DOMAIN.sub(" ", line)))
-    out = HERE / f"candidates_{ap.parse_args().group}.csv"
+    return rows
+
+
+def coverage(group: str) -> int:
+    """T-AUD-655: list domain lines a fresh extract finds that candidates_<group>.csv lacks (file, line, sha).
+
+    Read-only; exit 1 on a gap. A line registered at the same place with another sha prints CHANGED (a resync)."""
+    with (HERE / f"candidates_{group}.csv").open(encoding="utf-8", newline="") as fh:
+        reg = list(csv.DictReader(fh))
+    have = {(r["file"], r["line"], r["sha"]) for r in reg}
+    loc = {(r["file"], r["line"]) for r in reg}
+    miss = [r for r in extract_rows(group) if not r["auto"] and (r["file"], str(r["line"]), r["sha"]) not in have]
+    for r in miss:
+        tag = "CHANGED" if (r["file"], str(r["line"])) in loc else "MISSING"
+        print(f"{tag} {r['file']}:{r['line']} {r['text']}")
+    print(f"COVERAGE {'GAP' if miss else 'OK'} code/{group} missing {len(miss)}")
+    return 1 if miss else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--group", choices=sorted(GROUPS), required=True)
+    ap.add_argument("--coverage", action="store_true", help="read-only: list unregistered domain lines (T-AUD-655)")
+    a = ap.parse_args()
+    if a.coverage:
+        sys.stdout.reconfigure(encoding="utf-8")  # source lines hold non-ASCII text
+        return coverage(a.group)
+    rows = extract_rows(a.group)
+    out = HERE / f"candidates_{a.group}.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["cand_id", "file", "line", "sha", "auto", "text"], lineterminator="\n")
         w.writeheader()
@@ -101,7 +129,8 @@ def main() -> None:
     auto = sum(1 for r in rows if r["auto"])
     files = len({r["file"] for r in rows})
     print(f"files {files} candidates {len(rows)} auto_non_domain {auto} to_classify {len(rows) - auto}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

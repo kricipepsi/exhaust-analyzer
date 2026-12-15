@@ -5,22 +5,25 @@ Source: ``GAS_VOCABULARY §6`` (Lambda from chemistry — formal definition).
 
 from __future__ import annotations
 
-from gaslab.contracts import HC_FACTOR, GasReading
+import math
+
+from gaslab.contracts import HC_FACTOR, OCV, GasReading, Hcv
 
 
 def lambda_chem(reading: GasReading, hcv: float | None = None) -> float:
     """Brettschneider 5-gas lambda from tailpipe chemistry.
 
-    The carbon-balance denominator weights HC by ``HC_FACTOR`` to convert ppm
-    to an effective volume-percent that preserves the misfire-immunity property
-    described in ``GAS_WIKI §4.3``: raw fuel and raw air escaping a misfiring
-    cylinder remain in stoichiometric proportion, so λ ≈ 1.000 even with high
-    HC and high O₂.
+    The full Brettschneider equation (Directive 98/69/EC), with the fuel's
+    hydrogen and oxygen in the numerator's water term and HC weighted by
+    ``HC_FACTOR`` (OIML R 99 K1, ppm n-hexane) in the carbon denominator.
+    Raw fuel and raw air escaping a misfiring cylinder remain in
+    stoichiometric proportion, so λ ≈ 1.000 even with high HC and high O₂
+    (``GAS_WIKI §4.3``).
 
     Args:
         reading: Five raw analyser inputs (hc ppm, co/co2/o2 vol%, nox ppm).
-        hcv: Hydrogen-to-carbon atomic ratio. Reserved for future use;
-            currently unused (HC weighting is captured by HC_FACTOR).
+        hcv: Fuel hydrogen-to-carbon atomic ratio. ``None`` uses
+            ``contracts.Hcv``.
 
     Returns:
         Dimensionless lambda.  ``λ < 1`` → rich; ``λ > 1`` → lean.
@@ -33,18 +36,31 @@ def lambda_chem(reading: GasReading, hcv: float | None = None) -> float:
     hc_ppm = reading.hc
     nox_ppm = reading.nox
 
-    # vocab: GAS_VOCABULARY §6 — carbon-balance λ
-    # HC_FACTOR converts ppm HC to effective vol% in the carbon-balance
-    # denominator; tuned to satisfy misfire-immunity (§4.3 wiki).
-    hc_equiv = hc_ppm * HC_FACTOR  # vocab: GAS_VOCABULARY §6
-    carbon_sum = co2 + co + hc_equiv  # vocab: GAS_VOCABULARY §6
+    h = Hcv if hcv is None else hcv
+
+    # Directive 98/69/EC — Brettschneider λ; HC_FACTOR is K1 (ppm n-hexane → vol% C)
+    hc_equiv = hc_ppm * HC_FACTOR
+    carbon_sum = co2 + co + hc_equiv
 
     if carbon_sum == 0:
-        # Degenerate / all-zero sample (atmospheric air, probe not in tailpipe).
-        # Return a safe sentinel; classify() independently flags SAMPLE_INVALID.
+        # GAS_VOCABULARY §6.1: O₂ near 20.9 %, others ≈ 0 → λ → ∞ (pure air, probe out of tailpipe);
+        # All gases ≈ 0 → 1.0 sentinel (classify() independently flags SAMPLE_INVALID).
+        if o2 > 0:
+            return math.inf
         return 1.0
 
-    lambda_4gas = (co2 + co / 2.0 + o2) / carbon_sum  # vocab: GAS_VOCABULARY §6
+    # Water term: 3.5·CO2/(3.5·CO2 + CO) is the directive's 3.5/(3.5 + CO/CO2),
+    # defined at CO2 0; the term is 0 when CO2 + CO is 0.
+    co_sum = co2 + co
+    if co_sum > 0:
+        water_shift = 3.5 * co2 / (3.5 * co2 + co)  # Directive 98/69/EC — water-gas equilibrium K 3.5
+        water_term = (h / 4.0 * water_shift - OCV / 2.0) * co_sum
+    else:
+        water_term = 0.0
+
+    numerator = co2 + co / 2.0 + o2 + water_term
+    denominator = (1.0 + h / 4.0 - OCV / 2.0) * carbon_sum
+    lambda_4gas = numerator / denominator  # Directive 98/69/EC
 
     # 5-gas NOx correction
     # vocab: GAS_VOCABULARY §6 — λ_5gas = λ_4gas + (NOx_ppm / 1e6) × 0.5 / vol_frac

@@ -200,22 +200,31 @@ _MODE06_FUZZ: list[tuple[str, str, object]] = [
 def test_mode06_fuzz(label: str, mid_key: str, margin: object) -> None:
     """Malformed Mode $06 inputs are fail-closed.
 
+    Mutant killed: the sanitizer returns its input unchanged (fail-open).
+
     gt_source: DTC_VOCABULARY.md §13.1 (MID_<HEX>_TID_<HEX> key form)
     """
     from dtclab.core.data_fusion_sanitizer import DataFusionSanitizer
+    from dtclab.schemas.payload import DTCLabPayload
+
     sanitizer = DataFusionSanitizer(dna_view=None)
     try:
-        sanitizer.sanitize(
+        result = sanitizer.sanitize(
             {"$03": ["P0171"], "$07": [], "$0A": []},
             make_freeze_frame_raw(),
             {mid_key: margin},  # type: ignore[dict-item]
         )
-        # If no exception, the payload must be schema-valid
     except (ValueError, TypeError):
         pass  # fail-closed
-    except Exception:
-        # Any other error type is also acceptable for fuzz inputs
-        pass
+    else:
+        # If no exception, the payload must be schema-valid
+        assert isinstance(result, DTCLabPayload), (
+            f"{label}: expected DTCLabPayload, got {type(result).__name__}"
+        )
+        validated = DTCLabPayload.model_validate(result.model_dump())
+        assert mid_key not in validated.mode_06_monitors, (
+            f"{label}: fuzzed Mode $06 entry {mid_key!r}={margin!r} was not rejected"
+        )
 
 
 # =============================================================================

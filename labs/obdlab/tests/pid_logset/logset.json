@@ -405,16 +405,12 @@
       "active_dtcs": [],
       "drive_cycles_since_clear": 5
     },
-    "expected_obd_signature": {
-      "normalized_obd_lambda": 0.7,
-      "total_trim_correction_delta": 3.0,
-      "ve_validity": "UNKNOWN",
-      "trim_analytics_gate": "VALID",
-      "o2_channel_fault": true,
-      "rpm_state_bucket": "STABILIZED_IDLE"
+    "expected_rejection": {
+      "error_type": "PIDValidationError",
+      "reason": "pid_wideband_equivalence_ratio=0.65 outside valid range [0.7, 1.3]"
     },
     "sources": [
-      "OBDLab_KG_Wiki.md \u00a711.2 wideband clamp logic (ratio < 0.7 -> clamp 0.7)"
+      "T-AUD-692 R1 (F-C3-8): wideband ratio < 0.7 raises PIDValidationError"
     ]
   },
   {
@@ -446,16 +442,12 @@
       "active_dtcs": [],
       "drive_cycles_since_clear": 5
     },
-    "expected_obd_signature": {
-      "normalized_obd_lambda": 1.3,
-      "total_trim_correction_delta": 3.0,
-      "ve_validity": "UNKNOWN",
-      "trim_analytics_gate": "VALID",
-      "o2_channel_fault": true,
-      "rpm_state_bucket": "STABILIZED_IDLE"
+    "expected_rejection": {
+      "error_type": "PIDValidationError",
+      "reason": "pid_wideband_equivalence_ratio=1.35 outside valid range [0.7, 1.3]"
     },
     "sources": [
-      "OBDLab_KG_Wiki.md \u00a711.2 wideband clamp logic (ratio > 1.3 -> clamp 1.3)"
+      "T-AUD-692 R1 (F-C3-8): wideband ratio > 1.3 raises PIDValidationError"
     ]
   },
   {
@@ -687,7 +679,7 @@
     "raw_pids": {
       "engine_rpm": 800,
       "coolant_temp_c": 92.0,
-      "calculated_engine_load_pct": 35.0,
+      "calculated_engine_load_pct": 25.0,
       "mass_airflow_gps": 2.0,
       "manifold_vacuum_kpa": 55.0,
       "intake_air_temp_c": 35.0,
@@ -713,7 +705,7 @@
   },
   {
     "case_id": "pid_case_18_maf_contamination",
-    "description": "2.0L I4 NA \u2014 MAF contamination at regulatory high idle (VE < 65% + positive total trim > 15%)",
+    "description": "2.0L I4 NA \u2014 MAF contamination at stress idle (VE < 65% + positive total trim > 15%)",
     "fault_family": "sensor_fault",
     "vehicle": "Ford/Escort/1998/Zetec-2.0L",
     "dna_view": {
@@ -727,7 +719,7 @@
       "confidence": "HIGH"
     },
     "raw_pids": {
-      "engine_rpm": 2700,
+      "engine_rpm": 4000,
       "coolant_temp_c": 92.0,
       "calculated_engine_load_pct": 25.0,
       "mass_airflow_gps": 10.0,
@@ -747,10 +739,10 @@
       "ve_validity": "FAULT_MAF_CONTAMINATION",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
-      "rpm_state_bucket": "REGULATORY_HIGH_IDLE"
+      "rpm_state_bucket": "STRESS_IDLE"
     },
     "sources": [
-      "OBDLab_KG_Wiki.md \u00a76.4 FAULT_MAF_CONTAMINATION definition (VE < 65% at stress/high idle, TFT > 15%)"
+      "OBDLab_KG_Wiki.md \u00a76.4 / \u00a710.3 FAULT_MAF_CONTAMINATION definition (VE < 65% at STRESS_IDLE, TFT > 15%)"
     ]
   },
   {
@@ -1206,7 +1198,7 @@
       "pid_oxygen_sensor_volts": 0.45,
       "active_dtcs": [],
       "drive_cycles_since_clear": 5,
-      "throttle_pos": 95.0
+      "throttle_pos_pct": 95.0
     },
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,

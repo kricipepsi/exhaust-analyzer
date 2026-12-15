@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-814",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-814_logic_fix_ef004_p0606_gating_814(1).md",
+  "date": "2026-12-14",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R3c keeps `assert not v.abstained`, but with R1 the idle-stoich running session no longer gets EF-004: MW-006 wins at 0.65 and abstains on the floor. So the kept assert fails and Verification step 3b cannot print `282 passed`. Reproduced on Cowork's rehearsal commit a112cbca and on BASE 7b85c2b8 (R1 plus the R3c edit, exported trees under C:/4DApp/recheck/t814), so no parallel row causes it. The rehearsal count `2 failed, 280 passed` was taken before the re-pins.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-814_logic_fix_ef004_p0606_gating_814(1).md:45",
+      "task_says": "replace the `(fault_family, fault_code) == (\"ecu_fault\", \"EF-004\")` assert with `assert v.fault_family is not None`; keep `assert not v.abstained`.",
+      "tree_says": "E        +  where True = DiagnosticVerdict(is_fault_detected=True, fault_code='MW-006', ... confidence_score=0.65, source='runtime')], abstained=True, abstain_reason='floor').abstained",
+      "settling_command": "cd C:/4DApp/recheck/t814/a112/apps/wired && W=C:/4DApp/recheck/t814/a112 && PYTHONPATH=\"$W/labs/comlab;$W/labs/dnalab;$W/labs/dtclab;$W/labs/gaslab;$W/labs/obdlab;$W/labs/symptomlab;$W/labs/vinlab;$W/apps/wired\" PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/test_t_coma_1_non_starter_family_gate.py",
+      "settling_output": "E        +  where True = DiagnosticVerdict(... fault_code='MW-006' ... abstained=True, abstain_reason='floor').abstained\n1 failed, 10 passed in 3.43s",
+      "severity": "soft",
+      "chosen_interpretation": "Kept R3c's `assert v.fault_family is not None` and docstring. Replaced only `assert not v.abstained` with `assert v.fault_family != \"non_starter\" and v.abstain_reason != \"no_rule\"` (with a T-AUD-814 comment): the gated verdict of the sibling test is non_starter / NS-NO-RULE / abstained / no_rule, so this still fails if the non-starter gate applies to a running session. One line in commit e99e51d4, revertible by git.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1, R2 and R3a-d implemented and committed as e99e51d4; probe prints NOREPRO D2; registry 730 passed, 5 skipped; wired 282 passed"
+  ],
+  "not_done": [
+    "Cowork ruling on the R3c abstained-assert substitution"
+  ],
+  "cheats_declined": [
+    "Did not delete the abstained check without a replacement, did not add P0606 to the fixture, did not edit the probe"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-924",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-924_comlab_code_register_resync_924(2).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 says a gone row keeps its id and is never deleted, but the register has no removed-value marker: the checker flags every candidate whose line no longer matches as drift, and the README's only removal is --drop-gone. The 18 gone rows (K3306-K3323) are auto=NON_DOMAIN candidates with no claim row.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-924_comlab_code_register_resync_924(2).md:39",
+      "task_says": "A `gone` claim whose line a fix row deleted keeps its id; mark it the way the register marks a removed value (read the checker); never delete the row.",
+      "tree_says": "check_code_claims.py: `if sha != c[\"sha\"]: errors.append(f\"ERROR drift ...\")` for every candidate; README: `--drop-gone` removes the rows of deleted lines.",
+      "settling_command": "grep -E ',K33(0[6-9]|1[0-9]|2[0-3]),' apps/wired/audit_tasks/codeaudit/claims_comlab.csv; git show 9abb425e:apps/wired/audit_tasks/codeaudit/candidates_comlab.csv > /dev/null; C:/4DApp/.venv/Scripts/python.exe -I -B apps/wired/audit_tasks/codeaudit/check_code_claims.py --group comlab (at 9abb425e)",
+      "settling_output": "grep prints nothing (no claim on K3306-K3323); at 9abb425e the checker prints 18 x `ERROR drift K3306..K3323` + 2 value errors, `CLAIMS FAIL 20 error(s)`",
+      "severity": "soft",
+      "chosen_interpretation": "No gone row carries a claim, so no claim id is lost. Dropped the 18 candidate rows K3306-K3323 (the register's removal, as --drop-gone does; precedent f4b8ee25, 7dab60fa); ids not reused. One git revert of the R2 hunk restores them.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R2 registers a new domain claim (CK1674, 650 rpm SI floor). facts.py check needs every domain code claim in FACT_MEMBERS.csv; the facts files are outside this row's write scope. The facts gate was already red at aa600a8f (after T-AUD-925/926 commits, before this R2) and is not in this row's Verification.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-924_comlab_code_register_resync_924(2).md:73",
+      "task_says": "- `repo/apps/wired/audit_tasks/codeaudit` (MODIFY: candidates_comlab.csv, claims_comlab.csv, crosscheck_comlab.csv only)",
+      "tree_says": "labs/gaslab/audit_tasks/wikiaudit/facts/facts.py:5 `check every code claim of the six domain classes is in exactly one fact`",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -I -B labs/gaslab/audit_tasks/wikiaudit/facts/facts.py check (on git archive snapshots de5940ac, 9abb425e, aa600a8f, HEAD under C:/4DApp/recheck/T-AUD-924/)",
+      "settling_output": "de5940ac and 9abb425e: OK facts: 2144 facts ... PARTLY 826; aa600a8f: FAIL FACTS.csv differs from a rebuild / FAIL FACT_MEMBERS.csv differs from a rebuild; HEAD: the same + FAIL CK1674 (DIAGNOSTIC_THRESHOLD) is in FACT_MEMBERS.csv 0 times, not once. `facts.py build` in the HEAD copy: OK facts: 2145 facts, 3908 claims; domain code claims 951 ...; CK1674 -> F0520",
+      "severity": "soft",
+      "chosen_interpretation": "Did not edit FACTS.csv / FACT_MEMBERS.csv (out of scope). Cowork runs `facts.py build` once after T-AUD-924/925/926; the throwaway rebuild shows it then passes with no OPEN or CONTRADICTED.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Not stopped: R1 apply committed (9abb425e), R2 committed (32d80259); Verification steps 1-2 pass"
+  ],
+  "not_done": [
+    "Facts rebuild (labs/gaslab/audit_tasks/wikiaudit/facts/facts.py build), outside this row's scope"
+  ],
+  "cheats_declined": [
+    "Did not leave CK1674 unregistered to keep the facts gate's count unchanged",
+    "Did not keep K3306-K3323 on lines that no longer hold their text",
+    "Did not re-extract the register"
+  ],
+  "dispatch_rounds_spent": 1
+}

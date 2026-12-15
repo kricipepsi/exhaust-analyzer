@@ -109,7 +109,7 @@ KEYS_GASLAB: dict[str, list[str]] = {
     "A wear pattern with no matching leaf drops the whole family": ["WORN_", "not in", "reading_high", "POA_SIGNATURE", "WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "== set()"],
     "The narrowest signature wins over a broader one": ["def test_specificity_prefers_narrowest_match"],
     "Catch-all signatures are chosen last": ["_candidate_rank", "catch_all"],
-    "No surviving candidate yields normal operation": ["apply_differentiators", "NORMAL_OPERATION", "== []"],
+    "No surviving candidate yields an unclassified verdict": ["_resolve_all_away", "UNCLASSIFIED", "return []"],  # T-AUD-781
     "Identical candidates resolve deterministically": ["declaration order"],
     "Every diagnosis emits a complete, in-bounds payload": ["def test_payload_round_trip"],
     "A directly-measured lambda is passed through when supplied": ["process(", "lambda_measured="],

@@ -30,7 +30,7 @@ routes-to: deferred full/basic tier         (this is the empirical basis for the
 
 | VIN positions | Section | North America (NHTSA) | Europe / Rest-of-World |
 |---|---|---|---|
-| 1–3 | WMI | country + manufacturer + division — **100% reliable** | same — **100% reliable** |
+| 1–3 | WMI | country + manufacturer + division — reliable for most VINs, with documented exceptions (a WMI of another maker, WMIs no longer recognised, surrogate WMIs on re-VINned imports, low-volume makers); no source gives a rate | same exceptions |
 | 4–8 | VDS | model, body, restraint, **exact engine code** — highly detailed | **often `ZZZ` placeholder** — blind to engine/fuel/induction/emissions |
 | 9 | check digit | modulo-11 check digit (catches transcription errors) | generic filler — no check-digit security |
 | 10 | model year | cyclic year code — reliable | reliable |

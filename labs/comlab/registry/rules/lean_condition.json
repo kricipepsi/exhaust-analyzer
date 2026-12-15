@@ -29,6 +29,22 @@
           "tier": "SUGGESTIVE",
           "units": "%",
           "wiki_ref": "OBD_VOCABULARY \u00a72"
+        },
+        {
+          "pid": "longft2",
+          "operator": "ge",
+          "value": 10.0,
+          "tier": "SUGGESTIVE",
+          "units": "%",
+          "wiki_ref": "OBD_VOCABULARY \u00a72"
+        },
+        {
+          "pid": "shrtft2",
+          "operator": "ge",
+          "value": 10.0,
+          "tier": "SUGGESTIVE",
+          "units": "%",
+          "wiki_ref": "OBD_VOCABULARY \u00a72"
         }
       ],
       "dtc_evidence": [

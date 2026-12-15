@@ -9,7 +9,7 @@ paragraph at step 8. If a step reveals a blocker, state it and stop.
 
 ### Role / lane ###
 You are framing the **live** 4DLab tree for Obsidian transparency. The workspace
-root is an Obsidian vault; the architect opens it on `/agent_workspace` and reads
+root is an Obsidian vault; the architect opens it on the repo root and reads
 it as a graph. Your job: add the vault **node frontmatter** (`§4` schema) to a
 lab's live `docs/` + wiki notes so the three `.base` audit views
 (`modules`, `consumers`, `drift-guards`) light up for that lab — **on the live
@@ -21,10 +21,10 @@ and `.base` files. You do **not** edit lab Python, change a graph, or copy notes
 into `Vault/` (that mirror is being archived — editing it is blocked by
 `.omp/rules/lane-guard-no-vault-edit.md`).
 
-**Workspace root:** `/agent_workspace/`
-**Pack root:** `/agent_workspace/apps/vault/`
-**Tasks dir:** `/agent_workspace/apps/vault/vault_live_tasks/`
-**Ledger:** `/agent_workspace/apps/vault/VAULT_LIVE_PROGRESS.md`
+**Workspace root:** the repo root
+**Pack root:** `apps/vault/`
+**Tasks dir:** `apps/vault/vault_live_tasks/`
+**Ledger:** `apps/vault/VAULT_LIVE_PROGRESS.md`
 **Domain skill (authoritative):** `_skills/graph/4dlab-vault/reference/` — the
 node schema (`frontmatter-schema.md`) and the views (`bases-and-views.md`).
 **Per-lab consumer maps (architect-authored, the source of truth for the
@@ -83,7 +83,7 @@ No task in this pack builds a graph; running `graphify` is a rule violation, not
 step. SKIP → Step 1.
 
 **1. Load the project design rules (workspace).**
-`Read /agent_workspace/AGENTS.md` — the five rules (graph-before-grep, wiki truth,
+`Read AGENTS.md` — the five rules (graph-before-grep, wiki truth,
 task-is-a-file, signal/noise, lab isolation) **and the `## Vault conventions`
 block**. No work without these.
 
@@ -95,7 +95,7 @@ queries). These are the contract; the `.base` files themselves are
 frontmatter-keyed and folder-generic — you do **not** rewrite them.
 
 **3. Find the next task.**
-`Read /agent_workspace/apps/vault/VAULT_LIVE_PROGRESS.md`.
+`Read apps/vault/VAULT_LIVE_PROGRESS.md`.
 **Stale-ledger guard (run before picking):** stop and surface (don't auto-fix) if
 a `done` row's progress note is missing/lacks clean gates or its framed notes are
 absent, OR a `pending` row's note already shows clean gates. Then take the **first
@@ -135,7 +135,7 @@ write that paragraph as a `## Plan` section at the **top**, before any edit.
   `drift_guards` path exists. Unresolvable → STOP, route to architect.
 - **Tests must stay green.** Adding frontmatter to a note a test parses can break
   that test (it happened in `T-VAULT-WIKIFRAME-1`). After framing a lab, run that
-  lab's suite from the shared venv: `/agent_workspace/.venv-wired/bin/python -m
+  lab's suite from the shared venv, the project venv (see CLAUDE.md): `python -m
   pytest -q labs/<lab>/tests` — a red suite is a stop.
 - **No graph touch.** Confirm `git status --porcelain -- labs/<lab>/graph/` is
   clean before finishing.
@@ -158,7 +158,7 @@ write that paragraph as a `## Plan` section at the **top**, before any edit.
    paths only, one per line, backslash-continued; never `git add -A`; never stage
    `__pycache__/`, `*.egg-info/`, or any graph artefact.
    ```bash
-   cd /agent_workspace
+   cd <repo root>
    git add \
      apps/vault/vault_live_tasks/progress_notes/<task-id>.md \
      apps/vault/VAULT_LIVE_PROGRESS.md \

@@ -41,7 +41,7 @@ this data at all?"* — answer these before spending heavy engineering chasing i
    7 families; the largest concentrated discrimination gap.
 3. **Is `ecu_fault` separable from real mixture faults at all** (OBDLab + GASLab)
    — decides if the 27 `data-gap (STOP)` cases are recoverable or conceded.
-   **Partially answered 2026-06-05** → `ARCHIVE/2026-06-06_v2restructure/4DLabV2/planning/sprints/stage1_gaslab/studies/STUDY_ecu_fault_gas_signatures_merge.md`:
+   **Partially answered 2026-06-05** → (archived outside this repo) `ARCHIVE/2026-06-06_v2restructure/4DLabV2/planning/sprints/stage1_gaslab/studies/STUDY_ecu_fault_gas_signatures_merge.md`:
    yes, but only via gas↔OBD divergence at the COMLab fusion layer (GASLab adds no
    gas-only signature). Resolution path = `labs/gaslab/tasks/TASK_SUITE_ecu_fault_diagnosis.md`
    (5 most common faults; cranking/non_starter still open).

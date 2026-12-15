@@ -147,7 +147,7 @@ source: labs/comlab/registry/graph/v2_docs/ingest_ready/case_library/ecu_fault.m
 - **Reasoning**: HC 120 ppm: minor inefficiency band (50–250 ppm — pre-cat normal or marginal misfire). CO 2.5%: clear rich (1.5–3% — combustion ran out of oxygen). CO2 13%: healthy without-cat reference (13–14.5%). O2 0.3%: low — rich consumed the oxygen, or perfect stoich. NOx 30 ppm: low — rich quench or idle without thermal load. λ 0.91: rich (≤0.95) — chemistry says excess fuel; OBD λ=1 (Δ=-0.09) — ECU sees leaner than chemistry, perception-contradiction symptom (rule 7). Pattern: CO↑ + O2↓ → classic rich (rule 1).
 
 ### Case: EXP-N002
-- **Description**: RTV silicone poisoned upstream O2; ECU sees lean adds fuel; truth=rich
+- **Description**: RTV silicone poisoned upstream O2; ECU sees lean adds fuel; truth=rich (air-reference-side path)
 - **Gas Chemistry**: HC: 450.0 ppm, CO: 5.5%, CO₂: 12.0%, O₂: 0.3%, NOx: 18.0 ppm, λ Analyser: 0.84
 - **OBD / Air / Engine**: Trims B1 (ST/LT): 25.0% / 25.0%, ECU λ: 1.05
 - **DTCs**: P0171

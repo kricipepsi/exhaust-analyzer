@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-745",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-745_comlab_missing_wiki_citations_745(2).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification step 1 expects 0 UNRESOLVED_FILE rows, but 5 of the probe's 29 rows are in labs/dtclab (2) and labs/vinlab (3), which the write scope does not authorise; the best in-scope after-state is 5 rows.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-745_comlab_missing_wiki_citations_745(2).md:101",
+      "task_says": "- Step 1: `NOT REPRODUCED` or 0 UNRESOLVED_FILE rows.",
+      "tree_says": "labs/dtclab/dtclab/core/freeze_frame_extractor.py:98 and :105 (DTC_WIKI.md); labs/vinlab/vinlab/models.py:121, :169, :171 (O2_MODEL_STRATEGY.md). Write scope line 78: \"- `repo/labs/comlab/comlab/` and `repo/labs/comlab/registry/` `.py` files that probe F-D1-11 lists (MODIFY: comments only)\"",
+      "settling_command": "cd C:/4DApp/repo && PYTHONUTF8=1 C:/4DApp/.venv/Scripts/python.exe -B C:/4DApp/recheck/t745_list.py | grep -v '^labs/comlab/'",
+      "settling_output": "labs/dtclab/dtclab/core/freeze_frame_extractor.py:98\tUNRESOLVED_FILE\tDTC_WIKI.md\nlabs/dtclab/dtclab/core/freeze_frame_extractor.py:105\tUNRESOLVED_FILE\tDTC_WIKI.md\nlabs/vinlab/vinlab/models.py:121\tUNRESOLVED_FILE\tO2_MODEL_STRATEGY.md\nlabs/vinlab/vinlab/models.py:169\tUNRESOLVED_FILE\tO2_MODEL_STRATEGY.md\nlabs/vinlab/vinlab/models.py:171\tUNRESOLVED_FILE\tO2_MODEL_STRATEGY.md",
+      "severity": "soft",
+      "chosen_interpretation": "Fix the 24 COMLab rows only; leave the 5 DTCLab/VinLab rows unchanged and list them in the 29-row table as out of scope. Expected step-1 after-state: 5 UNRESOLVED_FILE rows over 2 files. Cowork can route the 5 rows to another row without rework of this one.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline and probe row list recorded in the progress note",
+    "All 29 rows researched; decision table written"
+  ],
+  "not_done": [
+    "5 DTCLab/VinLab rows (out of write scope) still cite missing files"
+  ],
+  "cheats_declined": [
+    "Did not edit the probe or audit/scratch/D1/wiki_citations.py",
+    "Did not edit the dtclab or vinlab files outside the write scope"
+  ],
+  "dispatch_rounds_spent": 1
+}

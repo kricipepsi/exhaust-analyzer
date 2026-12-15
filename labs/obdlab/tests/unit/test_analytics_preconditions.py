@@ -23,7 +23,7 @@ def _healthy_pids(**overrides):
         "fuel_sys_status": "Closed_Loop",
         "active_dtcs": [],
         "drive_cycles_since_clear": 3,
-        "throttle_pos": 15,
+        "throttle_pos_pct": 15,
         "dfco_active": False,
     }
     pids.update(overrides)
@@ -56,8 +56,8 @@ def test_gate1_engine_cold_at_boundary():
 
 
 def test_gate1_engine_warm_at_boundary():
-    """coolant_temp_c == 70 → gate passes."""
-    pids = _healthy_pids(coolant_temp_c=70)
+    """coolant_temp_c == 75 → gate passes."""
+    pids = _healthy_pids(coolant_temp_c=75)
     result = AnalyticsPreconditions.evaluate(pids)
     assert result == TrimAnalyticsGate.VALID
 
@@ -186,30 +186,30 @@ def test_gate5_drive_cycles_unknown_passes(present):
 # ==================================================================
 
 def test_gate6_not_wot_pass():
-    """throttle_pos < 90 → gate passes."""
-    pids = _healthy_pids(throttle_pos=25)
+    """throttle_pos_pct < 90 → gate passes."""
+    pids = _healthy_pids(throttle_pos_pct=25)
     result = AnalyticsPreconditions.evaluate(pids)
     assert result == TrimAnalyticsGate.VALID
 
 
 def test_gate6_wot_fails():
-    """throttle_pos >= 90 → WOT_ACTIVE."""
-    pids = _healthy_pids(throttle_pos=95)
+    """throttle_pos_pct >= 90 → WOT_ACTIVE."""
+    pids = _healthy_pids(throttle_pos_pct=95)
     result = AnalyticsPreconditions.evaluate(pids)
     assert result == TrimAnalyticsGate.WOT_ACTIVE
 
 
 def test_gate6_wot_boundary():
-    """throttle_pos == 90 → WOT_ACTIVE."""
-    pids = _healthy_pids(throttle_pos=90)
+    """throttle_pos_pct == 90 → WOT_ACTIVE."""
+    pids = _healthy_pids(throttle_pos_pct=90)
     result = AnalyticsPreconditions.evaluate(pids)
     assert result == TrimAnalyticsGate.WOT_ACTIVE
 
 
 def test_gate6_throttle_missing_pass():
-    """Missing throttle_pos → gate passes (treat as not-WOT)."""
+    """Missing throttle_pos_pct → gate passes (treat as not-WOT)."""
     pids = _healthy_pids()
-    del pids["throttle_pos"]
+    del pids["throttle_pos_pct"]
     result = AnalyticsPreconditions.evaluate(pids)
     assert result == TrimAnalyticsGate.VALID
 
@@ -273,7 +273,7 @@ def test_first_failing_gate_wins():
         fuel_sys_status="Open_Loop_Cold",
         active_dtcs=["P0135"],
         drive_cycles_since_clear=0,
-        throttle_pos=95,
+        throttle_pos_pct=95,
         dfco_active=True,
     )
     result = AnalyticsPreconditions.evaluate(pids, semantic_gates_passed=False)
@@ -286,10 +286,11 @@ def test_first_failing_gate_wins():
 # ==================================================================
 
 def test_o2_fault_dtcs_bounds():
-    """Verify P0130 and P0161 are in O2_FAULT_DTCS (range endpoints)."""
+    """Verify P0130, P0161, and P0167 are in O2_FAULT_DTCS (SAE J2012 O2 set)."""
     assert "P0130" in O2_FAULT_DTCS
     assert "P0161" in O2_FAULT_DTCS
-    assert len(O2_FAULT_DTCS) == 32  # P0130–P0161 inclusive
+    assert "P0167" in O2_FAULT_DTCS
+    assert len(O2_FAULT_DTCS) == 36  # P0130–P0147 and P0150–P0167 inclusive
 
 
 def test_ckp_cmp_fault_dtcs_bounds():

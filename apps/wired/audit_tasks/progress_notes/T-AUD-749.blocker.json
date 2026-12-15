@@ -1,0 +1,56 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-749",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-749_comlab_ingestion_cite_b_749(1).md",
+  "date": "2026-12-14",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification step 1 expects no labs/comlab/ key, but 25 uncited literals on ingestion.py 151-253 belong to T-AUD-710 (pending, out of scope here), so the key stays after this row.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-749_comlab_ingestion_cite_b_749(1).md:105",
+      "task_says": "- Step 1: no `labs/comlab/` key.",
+      "tree_says": "rest by file: {'labs/comlab/comlab/core/fault_atlas_router.py': 1, 'labs/comlab/comlab/schemas/ingestion.py': 41, 'labs/comlab/comlab/schemas/response.py': 1}; 25 of the 41 are on lines 151-253",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -X utf8 -I -B audit/recheck_20261213/probes_D1/F-D1-18.py | grep 'rest by file'; grep -n 'T-AUD-710 |' apps/wired/audit_tasks/PROGRESS.md",
+      "settling_output": "ingestion.py: 41 (25 on lines 151-253, 16 on 342-408); ledger: | T-AUD-710 | ... | pending |",
+      "severity": "soft",
+      "chosen_interpretation": "Read step 1 as: no in-scope line left; ingestion.py key falls 41 -> 25, all on lines 151-253; response.py and fault_atlas_router.py keys gone.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "The goal counts 18 literals on ingestion.py 342-408 and 20 in total; the tree has 16 on 9 lines, 18 in total.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-749_comlab_ingestion_cite_b_749(1).md:37",
+      "task_says": "The remaining 20 uncited threshold literals of COMLab carry a `# wiki:` citation of a section that states the value: `ingestion.py` lines 342-408 (18)",
+      "tree_says": "uncited_literals.tsv: ingestion.py lines 342(2), 350(2), 353(2), 356(2), 359(2), 368(2), 382(2), 398(1), 408(1) = 16",
+      "settling_command": "run audit/scratch/D1/wiki_citations.py main() with OUT in a temp dir and filter uncited_literals.tsv on 'comlab'",
+      "settling_output": "16 rows for ingestion.py with line in 342..408; 1 for response.py:127; 1 for fault_atlas_router.py:42",
+      "severity": "soft",
+      "chosen_interpretation": "Cite every uncited literal in 342-408 that the tree holds (16); the count is a spec typo.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Context sends _MARGIN_EPSILON to a design-parameter row, but R2 applies only when no wiki section states the value, and 09_calibration_confidence.md already states it.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-749_comlab_ingestion_cite_b_749(1).md:63",
+      "task_says": "`_MARGIN_EPSILON` is a float-noise guard (T-COMA-12); a design parameter row is its honest source.",
+      "tree_says": "labs/comlab/wiki/09_calibration_confidence.md:76: | `_MARGIN_EPSILON` | 1e-9 | float noise is absorbed at the margin edge (0.82 − 0.80 abstains) | T-COMA-12 (F-C1-19); the shim's `_FLOAT_EPSILON` convention |",
+      "settling_command": "grep -n '_MARGIN_EPSILON' labs/comlab/wiki/09_calibration_confidence.md",
+      "settling_output": "76:| `_MARGIN_EPSILON` | 1e-9 | ... | T-COMA-12 (F-C1-19); the shim's `_FLOAT_EPSILON` convention |",
+      "severity": "soft",
+      "chosen_interpretation": "Cite 09_calibration_confidence.md §CONCEPT_ABSTAIN (the section that states 1e-9, same anchor form as the neighbouring ABSTAIN_FLOOR/ABSTAIN_MARGIN lines); no design row for it.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline recorded (BASE ef616265, probe 41/1/1, comment check clean)",
+    "Per-line uncited population extracted; citation map written in the progress note"
+  ],
+  "not_done": [],
+  "cheats_declined": ["Did not cite lines 151-253 (T-AUD-710) to empty the comlab key", "Did not edit the probe"],
+  "dispatch_rounds_spent": 1
+}

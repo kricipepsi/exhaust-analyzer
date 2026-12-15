@@ -77,13 +77,13 @@ def test_every_fault_has_citation() -> None:
 # ---------------------------------------------------------------------------
 
 def test_validity_gates_match_wiki() -> None:
-    """Triangle valid range == [14.0, 16.0]; dilution floor == 6.0."""
+    """Triangle valid range == [14.0, 17.5]; dilution floor == 6.0."""
     ontology = _load_raw()
     gates = ontology["validity_gates"]
 
     triangle = gates["exhaust_gas_triangle"]
     assert triangle["sum_valid_min"] == 14.0  # wiki: GAS_WIKI §6.1
-    assert triangle["sum_valid_max"] == 16.0  # wiki: GAS_WIKI §6.1
+    assert triangle["sum_valid_max"] == 17.5  # wiki: GAS_WIKI §6.1; Sun MGA lean 17.25 (T-AUD-555)
 
     dilution = gates["dilution_screen"]
     assert dilution["co_plus_co2_floor"] == 6.0  # wiki: GAS_WIKI §6.2
@@ -210,3 +210,34 @@ def test_t_aud_358_normal_nox() -> None:
     """T-AUD-358 R1: NORMAL_OPERATION admits warm-idle NOx up to 50 ppm, the NF-001/NF-002 design band."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["NORMAL_OPERATION"]["signature"]
     assert signature["nox"] == {"min": 0, "max": 50}  # CK0538/CK0547: no-fault oracles admit NOx <= 50 ppm
+
+
+def test_t_aud_506_egr_dilution_co() -> None:
+    """T-AUD-506 R1: EGR_DILUTION_MISFIRE CO box is low or normal (EGR stuck open at idle: high HC, low or normal CO)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_DILUTION_MISFIRE"]["signature"]
+    assert signature["co"] == {"min": 0.0, "max": 0.5}  # W1671: WA Ecology Emission Check Handbook 2016
+
+
+def test_t_aud_534_egr_stuck_open_co() -> None:
+    """T-AUD-534 R1: EGR_STUCK_OPEN CO box is low (stuck-open EGR at idle = misfire: high HC, high O2, low CO)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_STUCK_OPEN"]["signature"]
+    assert signature["co"] == {"min": 0.0, "max": 0.5}  # W1653: Smart Tech (T-AUD-531)
+
+
+def test_t_aud_557_rings_2500_co() -> None:
+    """T-AUD-557 R1: WORN_PISTON_RINGS high-idle route CO box is a mild rich (fuel-diluted oil; 15 % is not petrol exhaust)."""
+    edges = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["differentiator_edges"]
+    (route,) = [e for e in edges if e.get("routes_to") == "WORN_PISTON_RINGS"]
+    assert route["signature"]["co"] == {"min": 0.8, "max": 1.5}  # W1620: GAS_VOCABULARY §10.2 mild_rich.max (T-AUD-539)
+
+
+def test_t_aud_558_rings_idle_hc() -> None:
+    """T-AUD-558 R1: WORN_PISTON_RINGS idle HC box is raised (worn rings raise HC, most at low rpm)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["signature"]
+    assert signature["hc"] == {"min": 100, "max": 300}  # W1611: Smart Tech, Smog Tech (T-AUD-539)
+
+
+def test_t_aud_560_gdi_carbon_rich() -> None:
+    """T-AUD-560 R1: GDI_INTAKE_VALVE_CARBON O2 box is low (intake-valve carbon runs rich with a large negative trim)."""
+    signature = load_ontology(ONTOLOGY_PATH)["faults"]["GDI_INTAKE_VALVE_CARBON"]["signature"]
+    assert signature["o2"] == {"min": 0.0, "max": 0.5}  # W1585: MOTOR 2018; SAE 1999-01-1498 (T-AUD-544)

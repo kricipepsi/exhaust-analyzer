@@ -12,6 +12,7 @@ import csv
 from pathlib import Path
 from typing import Any
 
+from dtclab.core.freeze_frame_extractor import FreezeFrameIncompleteError
 from dtclab.schemas.payload import DTCLabPayload
 from tests.conftest import (
     is_fail_closed,
@@ -44,14 +45,15 @@ def _has_ff_core(row: dict[str, str]) -> bool:
     return all(row.get(col, "").strip() for col in _CORE_FF_COLS)
 
 
-def _build_ff_from_row(row: dict[str, str]) -> dict[str, Any] | None:
+def _build_ff_from_row(row: dict[str, str]) -> dict[str, Any]:
     """Build a freeze-frame dict from CSV row columns.
 
-    Returns None when core FF fields are absent.  Fills missing mandatory
-    PIDs with benign defaults so the pipeline can run on partial-FF rows.
+    Returns an empty dict when core FF fields are absent.  Fills missing
+    mandatory PIDs with benign defaults so the pipeline can run on
+    partial-FF rows.
     """
     if not _has_ff_core(row):
-        return None
+        return {}
 
     ff: dict[str, Any] = {
         "coolant_temp_c": float(row["ff_ect"]),
@@ -116,16 +118,24 @@ def test_csv_cases_dtclab(row: dict[str, str]) -> None:
     dtc_codes = parse_dtc_cell(row.get("dtcs", ""))
     ff = _build_ff_from_row(row)
 
-    # Case 1: no DTCs and no freeze-frame core → nothing to exercise.
-    if not dtc_codes and ff is None:
+    # Case 1: no DTCs and no freeze-frame core → empty input; DTCLab must
+    # raise the typed freeze-frame error naming every mandatory PID.
+    if not dtc_codes and not ff:
+        result, error = run_sanitize([], freeze_frame={})
+        assert result is None
+        assert isinstance(error, FreezeFrameIncompleteError), (
+            f"Row {row['case_id']}: expected FreezeFrameIncompleteError, "
+            f"got {type(error).__name__ if error else 'payload'}"
+        )
+        assert set(error.missing) == set(make_freeze_frame_raw())
         return
 
     # Case 2: DTCs present, no freeze-frame core → use default FF.
-    if dtc_codes and ff is None:
+    if dtc_codes and not ff:
         ff = make_freeze_frame_raw()
 
     # Case 3: no DTCs but freeze-frame core present → empty DTC list.
-    if not dtc_codes and ff is not None:
+    if not dtc_codes and ff:
         dtc_codes = []
 
     assert ff is not None  # guaranteed by cases above

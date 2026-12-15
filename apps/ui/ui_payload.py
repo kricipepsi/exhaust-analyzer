@@ -88,7 +88,7 @@ ADV_VOLTAGE_MIN = 0.0
 ADV_VOLTAGE_MAX = 18.0
 ADV_GND_DROP_MIN = 0.0
 ADV_GND_DROP_MAX = 5.0
-ADV_O2_MARGIN_MIN = 0.0
+ADV_O2_MARGIN_MIN = -100.0  # T-AUD-431: a failed monitor has a negative margin
 ADV_O2_MARGIN_MAX = 100.0
 ADV_MAF_DELTA_MIN = -100.0
 ADV_MAF_DELTA_MAX = 100.0
@@ -1057,11 +1057,12 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
 
     # 2. Triage
     triage = {}
-    if widgets.get("dna_module"):
-        t1_ui = widgets.get("triage_tier_1")
+    t1_ui = widgets.get("triage_tier_1")
+    t1_internal = TIER1_UI_TO_INTERNAL.get(t1_ui) if isinstance(t1_ui, str) else None
+    # T-AUD-818: a selected symptom keeps its triage without DNA / VIN (CHARTER B1)
+    if widgets.get("dna_module") or t1_internal:
         t2_ui = widgets.get("triage_tier_2")
-        
-        t1_internal = TIER1_UI_TO_INTERNAL.get(t1_ui) if isinstance(t1_ui, str) else None
+
         t2_internal = TIER2_UI_TO_INTERNAL.get(t2_ui) if isinstance(t2_ui, str) else None
         
         if t1_internal:
@@ -1240,19 +1241,23 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             "tailpipe_o2_elevation_pct",
             "propane_trim_shift_pct",
             "downstream_o2_v",
-            "stored_dtc_count",
-            "pending_dtc_count",
-            "permanent_dtc_count",
             "mode06_min_margin_pct",
-            "warmup_cycles_since_clear",
         ):
             val = widgets.get(field)
             if val is not None and str(val).strip() != "":
                 obd[field] = float(val)
+        # T-AUD-855: the C9 counters are whole numbers, sent as int; a non-whole value raises like bad text.
+        for field in ("stored_dtc_count", "pending_dtc_count", "permanent_dtc_count", "warmup_cycles_since_clear"):
+            val = widgets.get(field)
+            if val is not None and str(val).strip() != "":
+                num = float(val)
+                if not num.is_integer():
+                    raise ValueError(f"{field} must be a whole number, got {val!r}")
+                obd[field] = int(num)
         # T-AUD-258: PID $31 comes in km; the labs keep the internal key in miles (C9 reset age >= 200 miles).
         km = widgets.get("km_since_clear")
         if km is not None and str(km).strip() != "":
-            obd["miles_since_clear"] = float(round(float(km) / KM_PER_MILE))
+            obd["miles_since_clear"] = round(float(km) / KM_PER_MILE)
                 
         # Advanced booleans (selectbox maps to boolean/None)
         for field in ("bidirectional_fuel_response_ok_bool",):
@@ -1355,7 +1360,8 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
                 show_field = True
                 if ff_key in ("short_term_ft2", "long_term_ft2") and num_banks != 2:
                     show_field = False
-                if ff_key == "o2_voltage_b1s1" and not widgets.get("active_downstream_o2_present"):
+                # T-AUD-856: B1S1 is the upstream sensor (FIELD_HELP ff_o2_voltage_b1s1), so gate on it
+                if ff_key == "o2_voltage_b1s1" and widgets.get("active_upstream_o2_type") == "NONE":
                     show_field = False
                 if ff_key == "commanded_egr_pct" and not widgets.get("active_egr_equipped"):
                     show_field = False
@@ -1400,6 +1406,7 @@ SEVERITY_BANNER: dict[str, tuple[str, str]] = {
     "CRITICAL_IMMEDIATE_STOP": ("error", "Critical: do not drive."),
     "WARNING_DEGRADED_PERFORMANCE": ("warning", "Warning: safe to drive, schedule repair."),
     "OPTIMAL_HEALTH": ("success", "No fault detected."),
+    "NOT_ASSESSED": ("info", "Not assessed: the session stopped before a diagnosis."),
 }
 
 # source: labs/comlab/docs/COMLab_PRD.md 5.6 (lab routing directive panel copy); T-AUD-10d, F-C5-7

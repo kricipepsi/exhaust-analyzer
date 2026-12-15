@@ -62,12 +62,12 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 ### FAULT_RICH_MISFIRE — fuel dumped, partially burnt {#FAULT_RICH_MISFIRE}
 - **chemical_state:** `RICH_MISFIRE` · **dna_gate:** none · **match_class:** DEFINITIVE (via → RULE_COLLISION)
 - **gas_vector:** HC high | CO **> 1.0 %** | CO₂ low | O₂ **> 2.0 %** | NOₓ low | λ < 1.0
-- **discriminator:** collision pattern (CO and O₂ both high). Triangle disambiguates: sum > 16 % ⇒ ingress (→ FAULT_EXHAUST_AIR_LEAK); sum ≈ 15.5 % ⇒ rich misfire.
+- **discriminator:** collision pattern (CO and O₂ both high). Triangle disambiguates: high O₂ with CO + CO₂ below about 15 % ⇒ ingress (→ FAULT_EXHAUST_AIR_LEAK); sum ≈ 15.5 % ⇒ rich misfire.
 
 ### FAULT_EXHAUST_AIR_LEAK — sample dilution {#FAULT_EXHAUST_AIR_LEAK}
 - **chemical_state:** `EXHAUST_AIR_LEAK` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector:** HC normal | CO normal | CO₂ low | O₂ **> 2 %** | NOₓ low | λ falsely **> 1.05**
-- **discriminator:** triangle sum < 14 % or > 16 % is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; HC/CO unaffected (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION).
+- **gas_vector:** HC normal | CO normal, or < 0.1 % when CO + CO₂ < 12 % (air dilution lowers CO) | CO₂ low | O₂ **> 2 %** | NOₓ low | λ falsely **> 1.05**
+- **discriminator:** high O₂ with CO + CO₂ below about 15 % (Bridge TSN 17), or a triangle sum < 14 % or > 17.5 %, is the smoking gun. λ reads lean because Brettschneider sees ambient O₂ dilution; air dilutes HC, CO and CO₂ alike (leak is downstream of combustion). **v2:** a physical leak and a sampling-apparatus leak look identical here — resolve via OBD STFT + probe occlusion (→ CONCEPT_LEAK_VS_SAMPLING, → TEST_PROBE_OCCLUSION).
 
 ### FAULT_HIGH_COMBUSTION_TEMP — EGR / cooling / over-advance {#FAULT_HIGH_COMBUSTION_TEMP}
 - **chemical_state:** `HIGH_COMBUSTION_TEMP` · **dna_gate:** none · **match_class:** SPECIFIC
@@ -90,21 +90,21 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 ### FAULT_TIMING_OVER_ADVANCED — Over-Advanced Ignition Timing (spark firing too early) {#FAULT_TIMING_OVER_ADVANCED}
 - **chemical_state:** `TIMING_OVER_ADVANCED` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector (idle):** HC slight increase (120–250 ppm) | CO slight (0.10–0.30 %) | CO₂ 11.5–13 % | O₂ 0.8–1.5 % | NOₓ 20–60 | λ 1.01–1.04
+- **gas_vector (idle):** HC slight increase (120–250 ppm) | CO slight (0.10–0.30 %) | CO₂ 13–16 % | O₂ 0–0.5 % | NOₓ 20–60 | λ 0.97–1.03 (closed loop holds λ)
 - **gas_vector (2500 RPM):** NOₓ **very high (> 1200 ppm)**, others near normal | λ ≈ 1.0–1.06
 - **discriminator** `[v2: q7]`: the signature is **RPM-dependent** — at idle thermal energy is low so NOₓ barely moves; at 2500 RPM under load peak temps exceed ~1800 K (~1500 °C) and NOₓ spikes hard while the closed loop holds λ ≈ 1.0 with normal MAP. Distinct from → FAULT_HIGH_COMBUSTION_TEMP by the clean idle and the NOₓ-only high-idle spike. Pinging often audible. Carbon deposits / head machining raise effective compression and mimic this. Distinct from the *cam*-timing family (→ FAULT_CAM_TIMING_ADVANCED, → FAULT_CAM_TIMING_RETARDED_MAP, → FAULT_CAM_TIMING_RETARDED_MAF, GASWIKI-06B), which show rough idle and a λ offset *at idle* rather than a clean idle with a NOₓ-only high-idle spike.
 
 ### FAULT_TIMING_RETARDED — Retarded Ignition Timing (spark firing too late) {#FAULT_TIMING_RETARDED}
 - **chemical_state:** `TIMING_RETARDED` · **dna_gate:** none · **match_class:** SPECIFIC
-- **gas_vector (idle):** HC **300–800 ppm** | CO 0.05–0.15 % | CO₂ **< 11 %** | O₂ **1.5–3.5 %** | NOₓ **0–5 ppm** | λ **1.05–1.15 (false lean)**
-- **gas_vector (2500 RPM):** HC 250–600 ppm | CO₂ 9–11.5 % | NOₓ near zero | λ 1.04–1.12
-- **discriminator** `[v2: q7]`: late combustion continues into the exhaust stroke — peak temp and NOₓ collapse, EGT rises, cat/pipe run hot. The excess unreacted O₂ shifts the **calculated** λ artificially lean even though delivered AFR is stoichiometric (a chemistry-reads-lean / engine-is-fine case). HC stays high across both speeds; NOₓ stays near zero at both. Check base timing, cam timing, CKP sensor. This is the *ignition*-retard signature; a mechanically retarded *cam* routes instead to → FAULT_CAM_TIMING_RETARDED_MAP (rich) or → FAULT_CAM_TIMING_RETARDED_MAF (lean) per the load-calc system (GASWIKI-06B).
+- **gas_vector (idle):** HC **300–800 ppm** | CO 0.05–0.15 % | CO₂ 11–16 % (no change; lower only when very retarded) | O₂ **0–0.5 %** | NOₓ **0–5 ppm** | λ **0.97–1.03** (closed loop holds λ)
+- **gas_vector (2500 RPM):** HC 250–600 ppm | CO₂ 9–11.5 % | NOₓ near zero | λ 0.97–1.03
+- **discriminator** `[v2: q7]`: late combustion continues into the exhaust stroke — peak temp and NOₓ collapse, EGT rises, cat/pipe run hot. The closed loop holds λ near 1 (0.97–1.03), so O₂ stays low and the calculated λ does not read lean (FirstFives; EPA Bozek, RULINGS W0464/GK0083). HC stays high across both speeds; NOₓ stays near zero at both. Check base timing, cam timing, CKP sensor. This is the *ignition*-retard signature; a mechanically retarded *cam* routes instead to → FAULT_CAM_TIMING_RETARDED_MAP (rich) or → FAULT_CAM_TIMING_RETARDED_MAF (lean) per the load-calc system (GASWIKI-06B).
 
 ### FAULT_O2_SENSOR_BIASED_LOW — sensor voltage biased low (signals false lean), ECU enriches {#FAULT_O2_SENSOR_BIASED_LOW}
 - **chemical_state:** `O2_SENSOR_BIASED_LOW` · **dna_gate:** none · **match_class:** SPECIFIC (DEFINITIVE when → RULE_LAMBDA_MISMATCH fires)
 - **gas_vector:** HC slight increase | CO **moderate–high increase** | CO₂ slight decrease | O₂ **low** | NOₓ slight decrease | λ(chem) **< 1.0 (rich)**
 - **discriminator:** sensor signals more O₂ than present (low voltage, false lean); ECU enriches. Chemistry λ rich while ECU perceives lean — truth-vs-perception mismatch, positive fuel trims on scan tool. `[v2: q6]` expect Δλ ≈ 0.15–0.23 with CO frequently 5–8 %. Causes: contamination, ageing, heater-circuit failure.
-- **silicone-poisoning sub-case** `[v2.2: casesextra]`: Si from RTV sealant / silicone sprays / silicate coolant glazes the zirconia element and **locks the sensor at ~0.10–0.15 V (stuck lean, switch-rate < 4 / 10 s)** — distinct from a *lazy* sensor, which still switches. The ECU pegs trims (STFT/LTFT **> +15 %**), driving the engine severely rich (**λ(chem) ≈ 0.86, CO 4–5 %, HC ~400 ppm**) while it sets a **lean DTC (P0171)** — a **negative δλ** (gas richer than OBD, e.g. λ_gas 0.86 vs λ_OBD 1.07). The same agent then migrates to the cat → see → CONCEPT_CATALYST_POISONING_AGENTS (GASWIKI-07, Si row). Inspect the sensor tip for white/grey glassy deposit; the catalyst may already be thermally damaged. Source: `casesextra` Case 8.
+- **silicone-poisoning sub-case** `[v2.2: casesextra]`: Si from RTV sealant / silicone sprays / silicate coolant glazes the zirconia element: the poisoned sensor switches slowly (switch-rate < 8 / 10 s is out of specification), and the bias depends on the side it reaches (SAE 860478). **Exhaust side** (ingested silicone, the main path): silica on the sensing electrode filters O₂, the signal reads **high (false rich)**, the ECU leans the mixture, trims go negative and NOₓ rises → FAULT_O2_SENSOR_BIASED_HIGH. **Air-reference side** (external RTV or silicone sprays reaching the reference air): the signal reads **low or negative (false lean)**, the ECU enriches, trims go positive and the tailpipe runs rich while it sets a **lean DTC (P0171)** — a **negative δλ** (gas richer than OBD) → FAULT_O2_SENSOR_BIASED_LOW. The same agent then migrates to the cat → see → CONCEPT_CATALYST_POISONING_AGENTS (GASWIKI-07, Si row). Inspect the sensor tip for white/grey glassy deposit; the catalyst may already be thermally damaged. Source: `casesextra` Case 8.
 
 ### FAULT_O2_SENSOR_BIASED_HIGH — sensor voltage biased high (signals false rich), ECU leans out {#FAULT_O2_SENSOR_BIASED_HIGH}
 - **chemical_state:** `O2_SENSOR_BIASED_HIGH` · **dna_gate:** none · **match_class:** SPECIFIC (DEFINITIVE when → RULE_LAMBDA_MISMATCH fires)
@@ -120,7 +120,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 **FAULT_NORMAL_OPERATION** INDICATES **NORMAL_OPERATION** — healthy idle, all gases in window
 **FAULT_NORMAL_OPERATION** IS **FALLBACK** (match_class) — emitted by absence of any matching fault
-**FAULT_RICH_MIXTURE** INDICATES **RICH_MIXTURE** — CO > 1.5 %, O₂ < 0.5 %, λ < 0.95
+**FAULT_RICH_MIXTURE** INDICATES **RICH_MIXTURE** — CO > 1.5 %, O₂ < 0.5 %, λ < 0.97
 **FAULT_LEAN_MIXTURE** INDICATES **LEAN_MIXTURE** — CO < 0.1 %, O₂ > 2.5 %, λ > 1.05
 **FAULT_IGNITION_MISFIRE** INDICATES **IGNITION_MISFIRE** — HC > 1000, O₂ > 3.0 %, NOₓ < 50
 **FAULT_IGNITION_MISFIRE** VERIFIED_BY **RULE_MASKING** (priority 85, DEFINITIVE)
@@ -141,7 +141,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 **FAULT_TIMING_OVER_ADVANCED** INDICATES **TIMING_OVER_ADVANCED** — clean idle, NOₓ spikes at 2500 RPM (> 1200 ppm)
 **FAULT_TIMING_OVER_ADVANCED** DISAMBIGUATED_BY **RPM-dependence** — distinct from FAULT_HIGH_COMBUSTION_TEMP and CAM_TIMING_* family
 **FAULT_TIMING_OVER_ADVANCED** CONSUMES **GasLabDnaView.cylinder_count** via `inferred_misfiring_cylinder_count`
-**FAULT_TIMING_RETARDED** INDICATES **TIMING_RETARDED** — HC 300–800, CO₂ < 11 %, NOₓ near zero, λ false-lean
+**FAULT_TIMING_RETARDED** INDICATES **TIMING_RETARDED** — HC 300–800, NOₓ near zero, λ ≈ 1 (closed loop)
 **FAULT_TIMING_RETARDED** DISAMBIGUATED_BY **ignition-retard** vs **cam-retard** (routes to CAM_TIMING_RETARDED_MAP/_MAF)
 **FAULT_O2_SENSOR_BIASED_LOW** INDICATES **O2_SENSOR_BIASED_LOW** — λ(chem) rich, ECU perceives lean, Δλ ≈ 0.15–0.23
 **FAULT_O2_SENSOR_BIASED_LOW** VERIFIED_BY **RULE_LAMBDA_MISMATCH** (DEFINITIVE when fires)
@@ -156,18 +156,18 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 ## Core Entities
 
 - **FAULT_NORMAL_OPERATION** — `NORMAL_OPERATION`, FALLBACK. HC 0–35, CO 0–0.3 %, CO₂ 14.5–16 %, O₂ 0–0.5 %, NOₓ ≤ 50, λ 0.97–1.03. Consumer: `rule_engine.classify` (default output).
-- **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.95. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.97. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_LEAN_MIXTURE** — `LEAN_MIXTURE`, SPECIFIC. CO < 0.1 %, O₂ > 2.5 %, λ > 1.05. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_IGNITION_MISFIRE** — `IGNITION_MISFIRE`, DEFINITIVE (via RULE_MASKING). HC > 1000, O₂ > 3.0 %, NOₓ < 50. Consumer: `rule_engine._definitive_match` (priority 85).
 - **FAULT_LEAN_MISFIRE** — `LEAN_MISFIRE`, SPECIFIC. HC 200–600, CO < 0.2 %, O₂ > 4 %, λ > 1.15. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_RICH_MISFIRE** — `RICH_MISFIRE`, DEFINITIVE (via RULE_COLLISION). CO+O₂ both high, triangle ≈ 15 %. Consumer: `rule_engine._definitive_match` (priority 80).
-- **FAULT_EXHAUST_AIR_LEAK** — `EXHAUST_AIR_LEAK`, SPECIFIC. Triangle outside [14,18], O₂ high, HC/CO normal. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_EXHAUST_AIR_LEAK** — `EXHAUST_AIR_LEAK`, SPECIFIC. Triangle inside [14,18] (air raises O₂ as it lowers CO+CO₂), O₂ high, HC/CO normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_HIGH_COMBUSTION_TEMP** — `HIGH_COMBUSTION_TEMP`, SPECIFIC. NOₓ > 1000 under load, all other gases normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_CATALYST_NOT_LIGHTING_OFF** — `CATALYST_NOT_LIGHTING_OFF`, SPECIFIC. HC 75–125, CO 0.5–0.9, λ ≈ 1.0. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_CATALYST_OVERWHELMED** — `CATALYST_OVERWHELMED`, SPECIFIC. Multi-fault escalation to COMLab. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_SAMPLE_INVALID** — `SAMPLE_INVALID`, DEFINITIVE (via GATE_TRIANGLE). Triangle sum outside [14,18]. Consumer: `gaslab.validity_gates.sample_validity`.
 - **FAULT_TIMING_OVER_ADVANCED** — `TIMING_OVER_ADVANCED`, SPECIFIC. Clean idle, NOₓ spike at 2500 RPM > 1200. RPM-dependent; distinct from CAM_TIMING_* family. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_TIMING_RETARDED** — `TIMING_RETARDED`, SPECIFIC. HC 300–800, CO₂ < 11 %, NOₓ near zero, λ false-lean. Ignition-retard; distinct from cam-retard. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_TIMING_RETARDED** — `TIMING_RETARDED`, SPECIFIC. HC 300–800, NOₓ near zero, λ ≈ 1 (closed loop). Ignition-retard; distinct from cam-retard. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_O2_SENSOR_BIASED_LOW** — `O2_SENSOR_BIASED_LOW`, SPECIFIC→DEFINITIVE (via RULE_LAMBDA_MISMATCH). λ(chem) rich, ECU lean, Δλ 0.15–0.23. Consumer: `rule_engine._definitive_match`.
 - **FAULT_O2_SENSOR_BIASED_HIGH** — `O2_SENSOR_BIASED_HIGH`, SPECIFIC→DEFINITIVE (via RULE_LAMBDA_MISMATCH). λ(chem) lean, ECU rich. Consumer: `rule_engine._definitive_match`.
 - **FAULT_WORN_ENGINE** — `WORN_ENGINE`, CATCH_ALL. Flat lazy at both speeds, no RPM cleanup. Consumer: `rule_engine._candidate_rank` (last-ranked fallback).

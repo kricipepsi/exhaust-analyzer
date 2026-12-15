@@ -118,8 +118,9 @@ def _build_vin_dna(raw_inputs: Mapping[str, Any]) -> dict[str, Any]:
         vin_dna = _as_dict(dna_payload["vin_dna"])
 
     if "resolved_horizon" not in vin_dna:
+        raw_euro = vin_dna.get("euro_emission_category")
         vin_dna["resolved_horizon"] = _derive_horizon(
-            str(vin_dna.get("euro_emission_category", "EURO_6")),
+            None if raw_euro is None else str(raw_euro),
         )
     return vin_dna
 

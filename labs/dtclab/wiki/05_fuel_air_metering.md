@@ -34,7 +34,7 @@ behaviour is the definitive vacuum-leak signature.
 - DTC pattern: P0171 (Bank 1 lean), P0174 (Bank 2 lean if post-throttle-body);
   also P2187 / P2189 (system too lean at idle, Bank 1 / Bank 2).
 - Freeze frame: low RPM, low CLV.
-- Mode `$06`: MID `$13` fuel-system monitor pushing toward maximum allowed limit.
+- Mode `$06`: MID `$81` / `$82` fuel-system monitor pushing toward maximum allowed limit.
 
 ---
 

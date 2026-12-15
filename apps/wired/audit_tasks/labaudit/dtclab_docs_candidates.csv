@@ -638,7 +638,7 @@ C0636,docs/DTC_VOCABULARY.md,143,57a1b447cc,NON_DOMAIN,| `CATALYST_HISTORY` | `e
 C0637,docs/DTC_VOCABULARY.md,144,ec0f72d5e9,NON_DOMAIN,| `EGR_HISTORY` | `emissions.egr_equipped = true` | §4.2; DTC_WIKI §9.2 |
 C0638,docs/DTC_VOCABULARY.md,145,550c73f5c2,,| `O2_HISTORY` | none | §4.2; DTC_WIKI §12.4 |
 C0639,docs/DTC_VOCABULARY.md,146,9cc2f0dde1,NON_DOMAIN,| `INJECTOR_HISTORY` | none | §4.2; DTC_WIKI §10.2 |
-C0640,docs/DTC_VOCABULARY.md,147,23e960a1c4,,| `VVT_HISTORY` | none | §4.2; §13.3 (MID $3D) |
+C0640,docs/DTC_VOCABULARY.md,147,2b0e9f3169,,| `VVT_HISTORY` | none | §4.2; §13.3 (MID $35–$38) |
 C0641,docs/DTC_VOCABULARY.md,148,4c3e0a10e1,NON_DOMAIN,| `EVAP_HISTORY` | none | §4.2; DTC_WIKI §10.2 |
 C0642,docs/DTC_VOCABULARY.md,149,47d3b14a71,NON_DOMAIN,| `THERMAL_HISTORY` | none | §4.2; DTC_WIKI §3 |
 C0643,docs/DTC_VOCABULARY.md,150,8b58b4c07c,NON_DOMAIN,| `ECU_INTERNAL_HISTORY` | none | §4.2; DTC_WIKI §13 |
@@ -679,7 +679,7 @@ C0677,docs/DTC_VOCABULARY.md,229,51cf6cea4f,,Margin = 0 is `CRITICAL_FAIL` (boun
 C0678,docs/DTC_VOCABULARY.md,232,eaaaad8d58,,Mode $06 Misfire Monitor `MID_A1_TID_53` when the ECU reports an explicit
 C0679,docs/DTC_VOCABULARY.md,233,cb1325420a,NON_DOMAIN,Incomplete/all-zero monitor state; see `wiki/10_nonstart_diagnostics.md` §10.3.
 C0680,docs/DTC_VOCABULARY.md,235,a40736d8f4,NON_DOMAIN,### 7.1 Universal MID groups (prose anchor)
-C0681,docs/DTC_VOCABULARY.md,237,e0875ff503,,"The full universal MID inventory is in §13.2 (table) and §13.3 (prose); the principal monitor groups are named here, early, as prose so they are unambiguous discrete entities. MID range $A1–$A9 are the per-cylinder misfire accumulator monitors. MID $21 and $22 are the Bank 1 and Bank 2 catalyst oxygen-storage-capacity (OSC) tests. MID $01 and $02 are the upstream and downstream O₂-sensor response monitors. Each MID group reports through a `Mode06MonitorResult` keyed `MID_<HEX>_TID_<HEX>` and carries a `Mode06MonitorState`."
+C0681,docs/DTC_VOCABULARY.md,237,50487bcf98,,"The full universal MID inventory is in §13.2 (table) and §13.3 (prose); the principal monitor groups are named here, early, as prose so they are unambiguous discrete entities. MID $A1 is the general misfire monitor (all cylinders) and MID $A2–$A9 are the cylinder 1–8 misfire monitors. MID $21 and $22 are the Bank 1 and Bank 2 catalyst oxygen-storage-capacity (OSC) tests. MID $01 and $02 are the upstream and downstream O₂-sensor response monitors. Each MID group reports through a `Mode06MonitorResult` keyed `MID_<HEX>_TID_<HEX>` and carries a `Mode06MonitorState`."
 C0682,docs/DTC_VOCABULARY.md,241,d79a93451c,,## 8. `FuelSystemStatus` — 4 values
 C0683,docs/DTC_VOCABULARY.md,251,45b665cf4e,,"The older COMLab vocab uses a single `OPEN_LOOP` token; this 4-value enum supersedes that. DTCLab needs the granularity to apply the open-loop fault rule and the WOT-power-enrichment exception (wiki §12.1, §10.2 of the predecessor wiki)."
 C0684,docs/DTC_VOCABULARY.md,255,ffdd25f4b6,,## 9. `HistoricalFaultContext` — 4 values
@@ -719,7 +719,7 @@ C0717,docs/DTC_VOCABULARY.md,365,6517541143,,| `ff_load_high_at_low_rpm` | `calc
 C0718,docs/DTC_VOCABULARY.md,366,9505426a76,,| `ff_ect_warmup` | `coolant_temp_c < 60` |
 C0719,docs/DTC_VOCABULARY.md,367,9fcfd65282,,| `ff_iat_ect_biased` | `intake_air_temp_c − coolant_temp_c > 30` (signed) AND `engine_rpm == 0` |
 C0720,docs/DTC_VOCABULARY.md,368,ff51d94922,,| `ff_timing_retard_severe` | `ignition_advance_deg < −10` |
-C0721,docs/DTC_VOCABULARY.md,370,a6353db8d4,,| `ff_fuel_spark_cut_at_crank` | `fuel_system_status == OL_FAULT` AND `vehicle_speed_kmh == 0` AND `engine_rpm <= 180` |
+C0721,docs/DTC_VOCABULARY.md,370,201fda33c4,,| `ff_fuel_spark_cut_at_crank` | `fuel_system_status == OL_FAULT` AND `vehicle_speed_kmh == 0` AND `engine_rpm <= 300` |
 C0722,docs/DTC_VOCABULARY.md,374,b3d3cb11e8,,## 13. `Mode06MonitorResult` schema
 C0723,docs/DTC_VOCABULARY.md,377,601cf79b60,,class Mode06MonitorResult(BaseModel):
 C0724,docs/DTC_VOCABULARY.md,379,556fc6d14c,,state:            Mode06MonitorState
@@ -730,103 +730,101 @@ C0728,docs/DTC_VOCABULARY.md,390,cbb873f3cd,,"""MID_A2_TID_0B""   Cylinder 2 mis
 C0729,docs/DTC_VOCABULARY.md,391,efe4832474,,"""MID_21_TID_81""   Bank 1 catalyst OSC test"
 C0730,docs/DTC_VOCABULARY.md,392,d97698a66b,,"""MID_01_TID_01""   Bank 1 upstream O₂ rich→lean response time"
 C0731,docs/DTC_VOCABULARY.md,395,60e227312f,,"### 13.2 Universal MID inventory (CAN-equipped vehicles, 2008+)"
-C0732,docs/DTC_VOCABULARY.md,399,b40dc36dab,,| `$A1`–`$A9` | Misfire per cylinder | `$0B` accumulator count |
+C0732,docs/DTC_VOCABULARY.md,399,edbcd7df24,,| `$A1` / `$A2`–`$A9` | Misfire general (all cylinders) / cylinder 1–8 | `$0B` accumulator count |
 C0733,docs/DTC_VOCABULARY.md,400,553f765dd1,,"| `$21` / `$22` | Catalyst Bank 1 / Bank 2 OSC | `$81` OSC, `$80` light-off |"
 C0734,docs/DTC_VOCABULARY.md,401,21e49f8c68,,"| `$01` / `$02` | O₂ sensor response B1S1 / B1S2 | `$01` rich→lean, `$07` lean→rich, `$08` switch period |"
-C0735,docs/DTC_VOCABULARY.md,402,89cc447f39,,| `$05` / `$06` | O₂ heater performance | `$01` heater current |
-C0736,docs/DTC_VOCABULARY.md,403,b2f470c1f5,,"| `$31`–`$3A` | EVAP leak (size-graded) | `$83` 0.040″, `$84` 0.020″ |"
-C0737,docs/DTC_VOCABULARY.md,404,55ba906554,,| `$3B` / `$3C` | EGR flow / cooler bypass | `$80` flow rate |
-C0738,docs/DTC_VOCABULARY.md,405,a4310c0918,,| `$3D` | VVT phaser accuracy | `$84` phase degree error |
-C0739,docs/DTC_VOCABULARY.md,406,727a85a472,,| `$13` | Fuel system rail pressure | `$80` rail pressure target |
-C0740,docs/DTC_VOCABULARY.md,407,f87f6f11b3,,| `$71` | Secondary air injection | `$80` flow test |
-C0741,docs/DTC_VOCABULARY.md,408,2c8ea68022,,| `$81` / `$82` | Fuel rail pressure (GDI) | `$83` HPFP duty |
-C0742,docs/DTC_VOCABULARY.md,409,adfb1d89b0,,| `$E1` | Thermostat / cooling | `$80` warm-up time vs spec |
-C0743,docs/DTC_VOCABULARY.md,411,e1aadbefa3,,Manufacturer-specific MIDs are layered on top via `dtclab/config/mode_06_hex_dictionary.json`.
-C0744,docs/DTC_VOCABULARY.md,413,0058194235,NON_DOMAIN,### 13.3 Universal MID range reference (prose form)
-C0745,docs/DTC_VOCABULARY.md,415,579150b950,,"The §13.2 table is also restated as prose so each MID range is an extractable concept rather than only a table row. Each `MID range` below is a named entity referenced from `DTC_WIKI.md` §6 (Mode $06 early warning), §8.1 (secondary-ignition breakdown), §9.1 (catalyst efficiency), and §13 (non-start). Mode 06 monitor results for each range arrive in `DTCLabPayload.mode_06_monitors` keyed `MID_<HEX>_TID_<HEX>` and validated against `Mode06MonitorState` (§7)."
-C0746,docs/DTC_VOCABULARY.md,417,903eb34eb7,,"**MID `$A1`–`$A9` — Misfire per cylinder.** Misfire accumulator monitors, one MID per cylinder ($A1 = cyl 1, $A2 = cyl 2, … $A9 = cyl 9 on inline-9 / V-bank configurations). Key TID is `$0B` (accumulator count). These MIDs underpin the false-lean masking rule (`DTC_WIKI.md §4.2`) and the secondary-ignition breakdown isolation in §8.1."
-C0747,docs/DTC_VOCABULARY.md,419,8785d9b909,,**MID `$21` / `$22` — Catalyst OSC Bank 1 / Bank 2.** Catalyst oxygen-storage-capacity tests. Key TIDs are `$81` (OSC test) and `$80` (light-off). MID `$21` TID `$81` is the pre-DTC early warning for P0420 (`DTC_WIKI.md §9.1`). A `CRITICAL_FAIL` on MID `$21` after a flashing-MIL drive is the catalyst-damage signature in non-start cases (`DTC_WIKI.md §13.3`).
-C0748,docs/DTC_VOCABULARY.md,421,337d615d8f,,"**MID `$01` / `$02` — O₂ sensor response B1S1 / B1S2.** Upstream and downstream O₂ sensor response monitors. Key TIDs are `$01` (rich→lean response time), `$07` (lean→rich response time), and `$08` (switch period). MID `$01` failing implies sensor degradation that invalidates fuel-trim evidence per `DTC_WIKI.md §12.4`."
-C0749,docs/DTC_VOCABULARY.md,423,2fd13d74e1,,"**MID `$05` / `$06` — O₂ heater performance.** Heater current monitors for upstream and downstream sensors; TID `$01` reports heater current. A failing heater delays closed-loop entry, extending the `OL` / `OL_FAULT` window covered by `DTC_WIKI.md §4.1` (open-loop fault rule)."
-C0750,docs/DTC_VOCABULARY.md,425,4fe48bf073,,"**MID `$31`–`$3A` — EVAP leak size-graded.** Evaporative-emissions leak tests with TIDs identifying leak orifice size (`$83` 0.040″, `$84` 0.020″). These MIDs are the pre-DTC early warning surface for the P0440–P0459 range routed by `EVAP_HISTORY` (§4.2; `DTC_WIKI.md §10.2`)."
-C0751,docs/DTC_VOCABULARY.md,427,f4c5fd9a9e,,**MID `$3B` / `$3C` — EGR flow / cooler bypass.** EGR-system monitors. Key TID `$80` reports flow rate. MID `$3B` is the pre-DTC pre-monitor for P0400–P0409 routed by `EGR_HISTORY` (§4.2; `DTC_WIKI.md §9.2`).
-C0752,docs/DTC_VOCABULARY.md,429,44e2326b5c,,**MID `$3D` — VVT phaser accuracy.** Variable-valve-timing actuator accuracy monitor. Key TID `$84` reports phase-degree error against commanded position. MID `$3D` is the direct pre-DTC monitor for the P0010–P0023 range routed by `VVT_HISTORY` (§4.2).
-C0753,docs/DTC_VOCABULARY.md,431,eff4396b68,,**MID `$13` — Fuel system rail pressure.** Rail-pressure target-vs-actual monitor. Key TID `$80` reports rail-pressure target. Cross-reference: `DTC_WIKI.md §7.1` mentions MID `$13` as the fuel-system pressure monitor consulted alongside vacuum-leak diagnosis.
-C0754,docs/DTC_VOCABULARY.md,434,a3dc1aeac8,,**MID `$81` / `$82` — Fuel rail pressure (GDI).** Direct-injection high-pressure rail monitors. Key TID `$83` reports HPFP (high-pressure-fuel-pump) duty cycle. These MIDs corroborate `INJECTOR_HISTORY` on GDI vehicles (§4.2; `DTC_WIKI.md §10.2`).
-C0755,docs/DTC_VOCABULARY.md,436,a8ec63c1a8,,**MID `$E1` — Thermostat / cooling.** Warm-up-time-vs-spec monitor. Key TID `$80` reports warm-up time. MID `$E1` is the pre-DTC early warning for the P0116–P0128 range routed by `THERMAL_HISTORY` (§4.2; `DTC_WIKI.md §3`).
-C0756,docs/DTC_VOCABULARY.md,440,46cfafa338,NON_DOMAIN,## 14. `DtcLabDnaView` — DNA-first input contract (NEW)
-C0757,docs/DTC_VOCABULARY.md,442,49bfcd1014,,Per `NewArchProposal_ImplementationPlan.md §4 Step 2`. Slim projection of `VehicleDNA` containing only fields DTCLab consumes. DTCLab does **not** import COMLab — it defines its own mirror of this shape under `dtclab/schemas/dna_view.py`.
-C0758,docs/DTC_VOCABULARY.md,448,2ace37dd94,NON_DOMAIN,Source: this vocab §14; built by the composition (`_build_dtc_dna_view`).
-C0759,docs/DTC_VOCABULARY.md,464,e84cf21111,NON_DOMAIN,### 14.1 Enums referenced by the view
-C0760,docs/DTC_VOCABULARY.md,470,1eb658e326,,"EURO_1 = ""EURO_1"""
-C0761,docs/DTC_VOCABULARY.md,471,3b34d11740,,"EURO_2 = ""EURO_2"""
-C0762,docs/DTC_VOCABULARY.md,472,b971c05953,,"EURO_3 = ""EURO_3"""
-C0763,docs/DTC_VOCABULARY.md,473,bff1d1426c,,"EURO_4 = ""EURO_4"""
-C0764,docs/DTC_VOCABULARY.md,474,41d1dce51f,,"EURO_5 = ""EURO_5"""
-C0765,docs/DTC_VOCABULARY.md,475,35199ee8fe,,"EURO_6 = ""EURO_6"""
-C0766,docs/DTC_VOCABULARY.md,476,adfe34d86d,,"EURO_7 = ""EURO_7"""
-C0767,docs/DTC_VOCABULARY.md,485,9dcae7bf65,,"HORIZON_LEGACY = ""HORIZON_LEGACY""   # Euro 1–2"
-C0768,docs/DTC_VOCABULARY.md,486,eae1d402d9,,"HORIZON_CLASSIC = ""HORIZON_CLASSIC"" # Euro 3–4"
-C0769,docs/DTC_VOCABULARY.md,487,a1f17f9edc,,"HORIZON_MODERN = ""HORIZON_MODERN""   # Euro 5+"
-C0770,docs/DTC_VOCABULARY.md,495,f185f2e3ec,NON_DOMAIN,### 14.2 Confidence-gated behaviour
-C0771,docs/DTC_VOCABULARY.md,503,3e084ec682,NON_DOMAIN,### 14.3 Where the view comes from
-C0772,docs/DTC_VOCABULARY.md,515,70227357f7,NON_DOMAIN,## 15. DTC → routing-tag mapping table
-C0773,docs/DTC_VOCABULARY.md,521,8bdc91165a,,"| P0010–P0023 | VVT / camshaft position actuator circuit, phaser response | `VVT_HISTORY` | B |"
-C0774,docs/DTC_VOCABULARY.md,522,f6f966751b,,| P0100–P0104 | MAF circuit / performance | `LEAN_HISTORY` | B |
-C0775,docs/DTC_VOCABULARY.md,523,410f816db4,,| P0105–P0109 | MAP / BARO circuit | `LEAN_HISTORY` | B |
-C0776,docs/DTC_VOCABULARY.md,524,9fe3d3fb2e,,| P0110–P0115 | IAT circuit | `LEAN_HISTORY` | B |
-C0777,docs/DTC_VOCABULARY.md,525,32fa3965e2,,| P0116–P0128 | ECT circuit / range / thermostat | `THERMAL_HISTORY` | B |
-C0778,docs/DTC_VOCABULARY.md,526,b07e9d2f80,,"| P0130–P0147 | O₂ B1S1 circuit, heater | `O2_HISTORY` | B |"
-C0779,docs/DTC_VOCABULARY.md,527,ec85a0cb98,,"| P0150–P0167 | O₂ B2S1 circuit, heater | `O2_HISTORY` | B |"
-C0780,docs/DTC_VOCABULARY.md,528,266bfbc08a,,| P0171 | Fuel system lean — Bank 1 | `LEAN_HISTORY` | B |
-C0781,docs/DTC_VOCABULARY.md,529,2d3856830f,,| P0172 | Fuel system rich — Bank 1 | `RICH_HISTORY` | B |
-C0782,docs/DTC_VOCABULARY.md,530,18e1d05e3b,,| P0174 | Fuel system lean — Bank 2 | `LEAN_HISTORY` | B |
-C0783,docs/DTC_VOCABULARY.md,531,753f0d2242,,| P0175 | Fuel system rich — Bank 2 | `RICH_HISTORY` | B |
-C0784,docs/DTC_VOCABULARY.md,532,0b3d451129,,| P0200–P0212 | Injector circuit / performance | `INJECTOR_HISTORY` | B–C |
-C0785,docs/DTC_VOCABULARY.md,533,31f2d52d67,,| P0230–P0233 | Fuel pump primary circuit | `LEAN_HISTORY` | B |
-C0786,docs/DTC_VOCABULARY.md,534,1930c21abf,,| P0234 | Turbo overboost | `BOOST_HISTORY` | A |
-C0787,docs/DTC_VOCABULARY.md,535,4cd93fb32b,,| P0235–P0245 | Turbo / boost general | `BOOST_HISTORY` | B |
-C0788,docs/DTC_VOCABULARY.md,536,33f538413d,,| P0299 | Turbo underboost | `BOOST_HISTORY` | B |
-C0789,docs/DTC_VOCABULARY.md,537,6f21096eb6,,| P0300 | Random / multiple misfire | `MISFIRE_HISTORY` | A |
-C0790,docs/DTC_VOCABULARY.md,538,3236c40919,,| P0301–P0312 | Cylinder-specific misfire | `MISFIRE_HISTORY` | A |
-C0791,docs/DTC_VOCABULARY.md,539,e8417ee84b,,| P0325–P0334 | Knock sensor | `KNOCK_HISTORY` | B |
-C0792,docs/DTC_VOCABULARY.md,540,ef6c77e7e5,,"| P0335, P0340 | CKP / CMP position | `MISFIRE_HISTORY` | B |"
-C0793,docs/DTC_VOCABULARY.md,541,01e1191824,,| P0351–P0358 | Ignition coil A–H | `MISFIRE_HISTORY` | B |
-C0794,docs/DTC_VOCABULARY.md,542,490a9470a1,,| P0400–P0409 | EGR flow malfunction | `EGR_HISTORY` | B |
-C0795,docs/DTC_VOCABULARY.md,543,1f469958e8,,| P0420 | Catalyst efficiency — Bank 1 | `CATALYST_HISTORY` | B |
-C0796,docs/DTC_VOCABULARY.md,544,efd8ab7ed7,,| P0430 | Catalyst efficiency — Bank 2 | `CATALYST_HISTORY` | B |
-C0797,docs/DTC_VOCABULARY.md,545,17f5d66865,,| P0440–P0459 | EVAP system | `EVAP_HISTORY` | C |
-C0798,docs/DTC_VOCABULARY.md,546,7b2f401e78,,| P0505–P0511 | Idle air control | `IDLE_CONTROL_HISTORY` | C |
-C0799,docs/DTC_VOCABULARY.md,547,e66ad96583,,"| P0562, P0563 | System voltage low / high | `ECU_INTERNAL_HISTORY` | C |"
-C0800,docs/DTC_VOCABULARY.md,548,00fe4963d0,,| P0600 | Serial communication link | `ECU_INTERNAL_HISTORY` | D |
-C0801,docs/DTC_VOCABULARY.md,549,4e58016252,,"| P0641, P0642, P0643 | Sensor reference voltage | `ECU_INTERNAL_HISTORY` | C |"
-C0802,docs/DTC_VOCABULARY.md,552,5309b92190,,"Transmission DTCs (P0700, P0730, P0741, P0841) are recognised by regex but not mapped to a routing tag — they pass through `confirmed_dtcs` without contributing to routing."
-C0803,docs/DTC_VOCABULARY.md,556,aa95736cd3,NON_DOMAIN,## 16. Confidence weights per DTC state
-C0804,docs/DTC_VOCABULARY.md,560,f1f4388a3f,,| Mode `$03` confirmed | **1.0** | Two-drive-cycle confirmation |
-C0805,docs/DTC_VOCABULARY.md,561,ce33247e64,,"| Mode `$0A` permanent | **1.0** | Emissions-critical, monitor-confirmed |"
-C0806,docs/DTC_VOCABULARY.md,562,0181fb0e44,,| Mode `$07` pending | **0.5** | Single failure |
-C0807,docs/DTC_VOCABULARY.md,563,a29d964e24,,| Mode `$06` `CRITICAL_FAIL` | **0.7** | Test failed |
-C0808,docs/DTC_VOCABULARY.md,564,68c80c6ba7,,| Mode `$06` `PENDING_FAIL_MARGINAL` | **0.4** | Approaching limit |
-C0809,docs/DTC_VOCABULARY.md,565,bcb6d1bd62,,| Mode `$06` `PASSED` | **0.0** | No contribution |
-C0810,docs/DTC_VOCABULARY.md,571,ffb9d39c5e,NON_DOMAIN,## 17. COMLab integration contract (§24 of predecessor wiki)
-C0811,docs/DTC_VOCABULARY.md,573,4b9afc8eef,NON_DOMAIN,### 17.1 Wire entry point
-C0812,docs/DTC_VOCABULARY.md,577,95a9916be1,NON_DOMAIN,### 17.2 Cross-boundary field ownership
-C0813,docs/DTC_VOCABULARY.md,583,a6626f7ee1,,| `mode_06_monitors` | DTCLab | COMLab fault router — pre-DTC early warning |
-C0814,docs/DTC_VOCABULARY.md,588,f416e525c0,NON_DOMAIN,### 17.3 Ingestion failure routing
-C0815,docs/DTC_VOCABULARY.md,590,925a1dcf24,NON_DOMAIN,"Per `NewArchProposal §3.2`: if DTCLab raises an ingestion error (malformed DTC, missing freeze-frame PID, regex violation), the error goes **straight to the UI**, not through COMLab's fallback tree. COMLab's `Fallback_Error_Execution_Tree` is reserved for post-ingestion missing-data cases."
-C0816,docs/DTC_VOCABULARY.md,594,a3a3211769,NON_DOMAIN,## 18. What this vocab explicitly does NOT define
-C0817,docs/DTC_VOCABULARY.md,598,1af3e07066,NON_DOMAIN,"- **Gas Lab `chemical_state` strings** (`POA_SIGNATURE`, `RICH_MIXTURE`, etc.) — owned by `GAS_VOCABULARY.md`; consumed by COMLab (not DTCLab) for `POA_HISTORY` injection per T-FX-3."
-C0818,docs/DTC_VOCABULARY.md,599,a9a28464fd,,"- **OBD live PID canonical names** (`shrtft1`, `longft1`, `absolute_engine_load_pct`, etc.) — owned by `COMLab/docs/wiki/OBD_VOCABULARY.md`."
-C0819,docs/DTC_VOCABULARY.md,600,45d3fc3729,NON_DOMAIN,- **VIN-derived enum content beyond the `DtcLabDnaView` slice** — `VINLab` / `DNALab` own the full `VehicleDNA`; DTCLab consumes the slim view in §14.
-C0820,docs/DTC_VOCABULARY.md,602,30c786ec88,,- **Manufacturer-specific Mode $06 MIDs beyond the universal inventory** — owned by `dtclab/config/mode_06_hex_dictionary.json`.
-C0821,docs/DTC_VOCABULARY.md,604,0a8a8f022a,,- **Self-healing delta math** (`Δ_Healing = |FF_Total_Trim| − |Mode$06_Current_Correction|`) — DTCLab supplies the freeze-frame inputs; the formula lives in COMLab.
-C0822,docs/DTC_VOCABULARY.md,605,897190ea20,NON_DOMAIN,"- **Chemistry math, lambda, power-loss, mechanical-degradation logic** — out of scope per the data-isolation invariant (`DTC_WIKI.md §0`)."
-C0823,docs/DTC_VOCABULARY.md,609,27b4100a8e,NON_DOMAIN,## 19. Standards references (sources)
-C0824,docs/DTC_VOCABULARY.md,611,3b37e13069,,- SAE J2012 / J2012DA — DTC code structure
-C0825,docs/DTC_VOCABULARY.md,612,4ffc85dbba,,- SAE J1979 / J1979DA — OBD-II modes & PIDs
-C0826,docs/DTC_VOCABULARY.md,613,e31acda38d,,- ISO 15031-5 / 15031-6 — international DTC equivalents
-C0827,docs/DTC_VOCABULARY.md,614,88f5a44c9f,,- ISO 14229 (UDS) — Mode $06 MID/TID
-C0828,docs/DTC_VOCABULARY.md,615,40b21af2c9,,- SAE J1699-3 — monitor enable conditions
-C0829,docs/DTC_VOCABULARY.md,617,20150db2b8,,**Anchored 4DLab documents:**
-C0830,docs/DTC_VOCABULARY.md,620,0682a9f62e,,- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` §4.B.8 — catalyst-damage gate
-C0831,docs/DTC_VOCABULARY.md,621,73dfb1ab73,,- `4DLab/NewArchProposal_ImplementationPlan.md` §4 — DNA-first arch & `DtcLabDnaView`
+C0735,docs/DTC_VOCABULARY.md,402,e9928e0268,,| `$05` / `$06` | O₂ sensor monitor B2S1 / B2S2 | as `$01` / `$02` |
+C0736,docs/DTC_VOCABULARY.md,403,d050d34e49,,| `$31`–`$38` | EGR monitor (`$31`–`$34`) / VVT monitor Bank 1–4 (`$35`–`$38`) | manufacturer-defined |
+C0737,docs/DTC_VOCABULARY.md,404,2e710c5ff2,,| `$39`–`$3C` | EVAP monitor (`$39` / `$3A`); leak test 0.040″ (`$3B`) / 0.020″ (`$3C`) | manufacturer-defined (Ford: P0442 / P0456 bleed-up) |
+C0738,docs/DTC_VOCABULARY.md,405,7f1d92b78f,,| `$3D` | EVAP fresh air / purge flow | manufacturer-defined |
+C0740,docs/DTC_VOCABULARY.md,406,f87f6f11b3,,| `$71` | Secondary air injection | `$80` flow test |
+C0741,docs/DTC_VOCABULARY.md,407,8cf8702ba6,,| `$81` / `$82` | Fuel system monitor Bank 1 / Bank 2 (any injection type) | manufacturer-defined (Chrysler 2007-2010: fuel shift trim) |
+C0742,docs/DTC_VOCABULARY.md,408,c8f8052209,,| `$E1` | Manufacturer-defined (`$E1`–`$FF`; Chrysler 2007-2010: EVAP general) | manufacturer-defined |
+C0743,docs/DTC_VOCABULARY.md,410,e1aadbefa3,,Manufacturer-specific MIDs are layered on top via `dtclab/config/mode_06_hex_dictionary.json`.
+C0744,docs/DTC_VOCABULARY.md,412,0058194235,NON_DOMAIN,### 13.3 Universal MID range reference (prose form)
+C0745,docs/DTC_VOCABULARY.md,414,579150b950,,"The §13.2 table is also restated as prose so each MID range is an extractable concept rather than only a table row. Each `MID range` below is a named entity referenced from `DTC_WIKI.md` §6 (Mode $06 early warning), §8.1 (secondary-ignition breakdown), §9.1 (catalyst efficiency), and §13 (non-start). Mode 06 monitor results for each range arrive in `DTCLabPayload.mode_06_monitors` keyed `MID_<HEX>_TID_<HEX>` and validated against `Mode06MonitorState` (§7)."
+C0746,docs/DTC_VOCABULARY.md,416,2aa6175412,,"**MID `$A1` / `$A2`–`$A9` — Misfire general and per cylinder.** MID `$A1` is the general misfire monitor (all cylinders); `$A2`–`$A9` are cylinders 1–8 ($A2 = cyl 1, … $A9 = cyl 8; J1979 continues to `$AD` = cyl 12). Key TID is `$0B` (accumulator count). These MIDs underpin the false-lean masking rule (`DTC_WIKI.md §4.2`) and the secondary-ignition breakdown isolation in §8.1."
+C0747,docs/DTC_VOCABULARY.md,418,8785d9b909,,**MID `$21` / `$22` — Catalyst OSC Bank 1 / Bank 2.** Catalyst oxygen-storage-capacity tests. Key TIDs are `$81` (OSC test) and `$80` (light-off). MID `$21` TID `$81` is the pre-DTC early warning for P0420 (`DTC_WIKI.md §9.1`). A `CRITICAL_FAIL` on MID `$21` after a flashing-MIL drive is the catalyst-damage signature in non-start cases (`DTC_WIKI.md §13.3`).
+C0748,docs/DTC_VOCABULARY.md,420,337d615d8f,,"**MID `$01` / `$02` — O₂ sensor response B1S1 / B1S2.** Upstream and downstream O₂ sensor response monitors. Key TIDs are `$01` (rich→lean response time), `$07` (lean→rich response time), and `$08` (switch period). MID `$01` failing implies sensor degradation that invalidates fuel-trim evidence per `DTC_WIKI.md §12.4`."
+C0749,docs/DTC_VOCABULARY.md,422,092b625f0d,,"**MID `$05` / `$06` — O₂ sensor monitor B2S1 / B2S2.** Bank 2 upstream and downstream O₂ sensor monitors, the Bank 2 counterparts of `$01` / `$02`. O₂ heater monitors are separate MIDs (Ford: `$41`, `$42`, `$45` heater current), outside this inventory."
+C0750,docs/DTC_VOCABULARY.md,424,67d101dcd3,,"**MID `$39`–`$3D` — EVAP monitors.** `$39` / `$3A` are EVAP monitors (Ford `$3A`: phase 0 tank vacuum), `$3B` is the 0.040″ leak test (Ford P0442), `$3C` the 0.020″ leak test (Ford P0456) and `$3D` the fresh-air / purge flow check. These MIDs are the pre-DTC early warning surface for the P0440–P0459 range routed by `EVAP_HISTORY` (§4.2; `DTC_WIKI.md §10.2`)."
+C0751,docs/DTC_VOCABULARY.md,426,c6930da252,,**MID `$31`–`$34` — EGR monitor.** EGR-system monitors (Ford: DPFE delta-pressure tests). They are the pre-DTC pre-monitor for P0400–P0409 routed by `EGR_HISTORY` (§4.2; `DTC_WIKI.md §9.2`).
+C0752,docs/DTC_VOCABULARY.md,428,641de14f31,,**MID `$35`–`$38` — VVT monitor Bank 1–4.** Variable-valve-timing monitors (Ford: camshaft position error per bank). They are the direct pre-DTC monitors for the P0010–P0023 range routed by `VVT_HISTORY` (§4.2).
+C0754,docs/DTC_VOCABULARY.md,431,4e89f58acc,,"**MID `$81` / `$82` — Fuel system monitor Bank 1 / Bank 2.** SAE J1979 / ISO 15031-5 assign these to the fuel system of any injection type; the test IDs are maker-defined (Chrysler 2007-2010: fuel shift trim, GM: injection timing and A/F deviation). On a GDI vehicle a maker may report rail-pressure tests here, which can corroborate `INJECTOR_HISTORY` (§4.2; `DTC_WIKI.md §10.2`)."
+C0755,docs/DTC_VOCABULARY.md,433,26163841e7,,"**MID `$E1` — manufacturer-defined.** SAE J1979 / ISO 15031-5 leave `$E1`–`$FF` to each vehicle maker, so `$E1` names no fixed monitor (Chrysler 2007-2010 uses it for EVAP general). It is no universal thermostat early warning; `THERMAL_HISTORY` (§4.2; `DTC_WIKI.md §3`) needs a maker table to use it."
+C0756,docs/DTC_VOCABULARY.md,437,46cfafa338,NON_DOMAIN,## 14. `DtcLabDnaView` — DNA-first input contract (NEW)
+C0757,docs/DTC_VOCABULARY.md,439,49bfcd1014,,Per `NewArchProposal_ImplementationPlan.md §4 Step 2`. Slim projection of `VehicleDNA` containing only fields DTCLab consumes. DTCLab does **not** import COMLab — it defines its own mirror of this shape under `dtclab/schemas/dna_view.py`.
+C0758,docs/DTC_VOCABULARY.md,445,2ace37dd94,NON_DOMAIN,Source: this vocab §14; built by the composition (`_build_dtc_dna_view`).
+C0759,docs/DTC_VOCABULARY.md,461,e84cf21111,NON_DOMAIN,### 14.1 Enums referenced by the view
+C0760,docs/DTC_VOCABULARY.md,467,1eb658e326,,"EURO_1 = ""EURO_1"""
+C0761,docs/DTC_VOCABULARY.md,468,3b34d11740,,"EURO_2 = ""EURO_2"""
+C0762,docs/DTC_VOCABULARY.md,469,b971c05953,,"EURO_3 = ""EURO_3"""
+C0763,docs/DTC_VOCABULARY.md,470,bff1d1426c,,"EURO_4 = ""EURO_4"""
+C0764,docs/DTC_VOCABULARY.md,471,41d1dce51f,,"EURO_5 = ""EURO_5"""
+C0765,docs/DTC_VOCABULARY.md,472,35199ee8fe,,"EURO_6 = ""EURO_6"""
+C0766,docs/DTC_VOCABULARY.md,473,adfe34d86d,,"EURO_7 = ""EURO_7"""
+C0767,docs/DTC_VOCABULARY.md,482,9dcae7bf65,,"HORIZON_LEGACY = ""HORIZON_LEGACY""   # Euro 1–2"
+C0768,docs/DTC_VOCABULARY.md,483,eae1d402d9,,"HORIZON_CLASSIC = ""HORIZON_CLASSIC"" # Euro 3–4"
+C0769,docs/DTC_VOCABULARY.md,484,a1f17f9edc,,"HORIZON_MODERN = ""HORIZON_MODERN""   # Euro 5+"
+C0770,docs/DTC_VOCABULARY.md,492,f185f2e3ec,NON_DOMAIN,### 14.2 Confidence-gated behaviour
+C0771,docs/DTC_VOCABULARY.md,500,3e084ec682,NON_DOMAIN,### 14.3 Where the view comes from
+C0772,docs/DTC_VOCABULARY.md,512,70227357f7,NON_DOMAIN,## 15. DTC → routing-tag mapping table
+C0773,docs/DTC_VOCABULARY.md,518,8bdc91165a,,"| P0010–P0023 | VVT / camshaft position actuator circuit, phaser response | `VVT_HISTORY` | B |"
+C0774,docs/DTC_VOCABULARY.md,519,f6f966751b,,| P0100–P0104 | MAF circuit / performance | `LEAN_HISTORY` | B |
+C0775,docs/DTC_VOCABULARY.md,520,410f816db4,,| P0105–P0109 | MAP / BARO circuit | `LEAN_HISTORY` | B |
+C0776,docs/DTC_VOCABULARY.md,521,9fe3d3fb2e,,| P0110–P0115 | IAT circuit | `LEAN_HISTORY` | B |
+C0777,docs/DTC_VOCABULARY.md,522,32fa3965e2,,| P0116–P0128 | ECT circuit / range / thermostat | `THERMAL_HISTORY` | B |
+C0778,docs/DTC_VOCABULARY.md,523,b07e9d2f80,,"| P0130–P0147 | O₂ B1S1 circuit, heater | `O2_HISTORY` | B |"
+C0779,docs/DTC_VOCABULARY.md,524,ec85a0cb98,,"| P0150–P0167 | O₂ B2S1 circuit, heater | `O2_HISTORY` | B |"
+C0780,docs/DTC_VOCABULARY.md,525,266bfbc08a,,| P0171 | Fuel system lean — Bank 1 | `LEAN_HISTORY` | B |
+C0781,docs/DTC_VOCABULARY.md,526,2d3856830f,,| P0172 | Fuel system rich — Bank 1 | `RICH_HISTORY` | B |
+C0782,docs/DTC_VOCABULARY.md,527,18e1d05e3b,,| P0174 | Fuel system lean — Bank 2 | `LEAN_HISTORY` | B |
+C0783,docs/DTC_VOCABULARY.md,528,753f0d2242,,| P0175 | Fuel system rich — Bank 2 | `RICH_HISTORY` | B |
+C0784,docs/DTC_VOCABULARY.md,529,0b3d451129,,| P0200–P0212 | Injector circuit / performance | `INJECTOR_HISTORY` | B–C |
+C0785,docs/DTC_VOCABULARY.md,530,31f2d52d67,,| P0230–P0233 | Fuel pump primary circuit | `LEAN_HISTORY` | B |
+C0786,docs/DTC_VOCABULARY.md,531,1930c21abf,,| P0234 | Turbo overboost | `BOOST_HISTORY` | A |
+C0787,docs/DTC_VOCABULARY.md,532,4cd93fb32b,,| P0235–P0245 | Turbo / boost general | `BOOST_HISTORY` | B |
+C0788,docs/DTC_VOCABULARY.md,533,33f538413d,,| P0299 | Turbo underboost | `BOOST_HISTORY` | B |
+C0789,docs/DTC_VOCABULARY.md,534,6f21096eb6,,| P0300 | Random / multiple misfire | `MISFIRE_HISTORY` | A |
+C0790,docs/DTC_VOCABULARY.md,535,3236c40919,,| P0301–P0312 | Cylinder-specific misfire | `MISFIRE_HISTORY` | A |
+C0791,docs/DTC_VOCABULARY.md,536,e8417ee84b,,| P0325–P0334 | Knock sensor | `KNOCK_HISTORY` | B |
+C0792,docs/DTC_VOCABULARY.md,537,ef6c77e7e5,,"| P0335, P0340 | CKP / CMP position | `MISFIRE_HISTORY` | B |"
+C0793,docs/DTC_VOCABULARY.md,538,01e1191824,,| P0351–P0358 | Ignition coil A–H | `MISFIRE_HISTORY` | B |
+C0794,docs/DTC_VOCABULARY.md,539,490a9470a1,,| P0400–P0409 | EGR flow malfunction | `EGR_HISTORY` | B |
+C0795,docs/DTC_VOCABULARY.md,540,1f469958e8,,| P0420 | Catalyst efficiency — Bank 1 | `CATALYST_HISTORY` | B |
+C0796,docs/DTC_VOCABULARY.md,541,efd8ab7ed7,,| P0430 | Catalyst efficiency — Bank 2 | `CATALYST_HISTORY` | B |
+C0797,docs/DTC_VOCABULARY.md,542,17f5d66865,,| P0440–P0459 | EVAP system | `EVAP_HISTORY` | C |
+C0798,docs/DTC_VOCABULARY.md,543,7b2f401e78,,| P0505–P0511 | Idle air control | `IDLE_CONTROL_HISTORY` | C |
+C0799,docs/DTC_VOCABULARY.md,544,e66ad96583,,"| P0562, P0563 | System voltage low / high | `ECU_INTERNAL_HISTORY` | C |"
+C0800,docs/DTC_VOCABULARY.md,545,00fe4963d0,,| P0600 | Serial communication link | `ECU_INTERNAL_HISTORY` | D |
+C0801,docs/DTC_VOCABULARY.md,546,4e58016252,,"| P0641, P0642, P0643 | Sensor reference voltage | `ECU_INTERNAL_HISTORY` | C |"
+C0802,docs/DTC_VOCABULARY.md,549,5309b92190,,"Transmission DTCs (P0700, P0730, P0741, P0841) are recognised by regex but not mapped to a routing tag — they pass through `confirmed_dtcs` without contributing to routing."
+C0803,docs/DTC_VOCABULARY.md,553,aa95736cd3,NON_DOMAIN,## 16. Confidence weights per DTC state
+C0804,docs/DTC_VOCABULARY.md,557,f1f4388a3f,,| Mode `$03` confirmed | **1.0** | Two-drive-cycle confirmation |
+C0805,docs/DTC_VOCABULARY.md,558,ce33247e64,,"| Mode `$0A` permanent | **1.0** | Emissions-critical, monitor-confirmed |"
+C0806,docs/DTC_VOCABULARY.md,559,0181fb0e44,,| Mode `$07` pending | **0.5** | Single failure |
+C0807,docs/DTC_VOCABULARY.md,560,a29d964e24,,| Mode `$06` `CRITICAL_FAIL` | **0.7** | Test failed |
+C0808,docs/DTC_VOCABULARY.md,561,68c80c6ba7,,| Mode `$06` `PENDING_FAIL_MARGINAL` | **0.4** | Approaching limit |
+C0809,docs/DTC_VOCABULARY.md,562,bcb6d1bd62,,| Mode `$06` `PASSED` | **0.0** | No contribution |
+C0810,docs/DTC_VOCABULARY.md,568,ffb9d39c5e,NON_DOMAIN,## 17. COMLab integration contract (§24 of predecessor wiki)
+C0811,docs/DTC_VOCABULARY.md,570,4b9afc8eef,NON_DOMAIN,### 17.1 Wire entry point
+C0812,docs/DTC_VOCABULARY.md,574,95a9916be1,NON_DOMAIN,### 17.2 Cross-boundary field ownership
+C0813,docs/DTC_VOCABULARY.md,580,a6626f7ee1,,| `mode_06_monitors` | DTCLab | COMLab fault router — pre-DTC early warning |
+C0814,docs/DTC_VOCABULARY.md,585,f416e525c0,NON_DOMAIN,### 17.3 Ingestion failure routing
+C0815,docs/DTC_VOCABULARY.md,587,925a1dcf24,NON_DOMAIN,"Per `NewArchProposal §3.2`: if DTCLab raises an ingestion error (malformed DTC, missing freeze-frame PID, regex violation), the error goes **straight to the UI**, not through COMLab's fallback tree. COMLab's `Fallback_Error_Execution_Tree` is reserved for post-ingestion missing-data cases."
+C0816,docs/DTC_VOCABULARY.md,591,a3a3211769,NON_DOMAIN,## 18. What this vocab explicitly does NOT define
+C0817,docs/DTC_VOCABULARY.md,595,1af3e07066,NON_DOMAIN,"- **Gas Lab `chemical_state` strings** (`POA_SIGNATURE`, `RICH_MIXTURE`, etc.) — owned by `GAS_VOCABULARY.md`; consumed by COMLab (not DTCLab) for `POA_HISTORY` injection per T-FX-3."
+C0818,docs/DTC_VOCABULARY.md,596,a9a28464fd,,"- **OBD live PID canonical names** (`shrtft1`, `longft1`, `absolute_engine_load_pct`, etc.) — owned by `COMLab/docs/wiki/OBD_VOCABULARY.md`."
+C0819,docs/DTC_VOCABULARY.md,597,45d3fc3729,NON_DOMAIN,- **VIN-derived enum content beyond the `DtcLabDnaView` slice** — `VINLab` / `DNALab` own the full `VehicleDNA`; DTCLab consumes the slim view in §14.
+C0820,docs/DTC_VOCABULARY.md,599,30c786ec88,,- **Manufacturer-specific Mode $06 MIDs beyond the universal inventory** — owned by `dtclab/config/mode_06_hex_dictionary.json`.
+C0821,docs/DTC_VOCABULARY.md,601,0a8a8f022a,,- **Self-healing delta math** (`Δ_Healing = |FF_Total_Trim| − |Mode$06_Current_Correction|`) — DTCLab supplies the freeze-frame inputs; the formula lives in COMLab.
+C0822,docs/DTC_VOCABULARY.md,602,897190ea20,NON_DOMAIN,"- **Chemistry math, lambda, power-loss, mechanical-degradation logic** — out of scope per the data-isolation invariant (`DTC_WIKI.md §0`)."
+C0823,docs/DTC_VOCABULARY.md,606,27b4100a8e,NON_DOMAIN,## 19. Standards references (sources)
+C0824,docs/DTC_VOCABULARY.md,608,3b37e13069,,- SAE J2012 / J2012DA — DTC code structure
+C0825,docs/DTC_VOCABULARY.md,609,4ffc85dbba,,- SAE J1979 / J1979DA — OBD-II modes & PIDs
+C0826,docs/DTC_VOCABULARY.md,610,e31acda38d,,- ISO 15031-5 / 15031-6 — international DTC equivalents
+C0827,docs/DTC_VOCABULARY.md,611,88f5a44c9f,,- ISO 14229 (UDS) — Mode $06 MID/TID
+C0828,docs/DTC_VOCABULARY.md,612,40b21af2c9,,- SAE J1699-3 — monitor enable conditions
+C0829,docs/DTC_VOCABULARY.md,614,20150db2b8,,**Anchored 4DLab documents:**
+C0830,docs/DTC_VOCABULARY.md,617,0682a9f62e,,- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` §4.B.8 — catalyst-damage gate
+C0831,docs/DTC_VOCABULARY.md,618,73dfb1ab73,,- `4DLab/NewArchProposal_ImplementationPlan.md` §4 — DNA-first arch & `DtcLabDnaView`

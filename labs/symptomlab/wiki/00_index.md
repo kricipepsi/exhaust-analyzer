@@ -77,3 +77,10 @@ incorrect: `labs/dnalab/research/DNAresearch.md` and
 footprints, and the report-trust figure — measured, citation-backed prose. Those
 numbers are now correctly routed to the COMLab proposals registry (above), and the
 vocabulary they key off is authored as the live corpus (SYMWIKI-01..04).
+
+## Final version (2026-12-13)
+
+This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13).
+Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 28 claims in 5 facts;
+CONFIRMED 0, PARTLY 0, DESIGN_PARAMETER 5; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value
+or supports its direction; DESIGN_PARAMETER is a tool choice with its ruling in `RULINGS.csv`.

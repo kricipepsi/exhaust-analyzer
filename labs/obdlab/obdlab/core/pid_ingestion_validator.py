@@ -21,10 +21,13 @@ _UNIT_CONVERSIONS = {
     "_f":     ("_c",   lambda v: (v - 32.0) * 5.0 / 9.0),  # wiki: §3.2 — °F → °C
     "_psi":   ("_kpa", lambda v: v * 6.895),                 # wiki: §3.2 — psi → kPa
     "_inhg":  ("_kpa", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa
-    "_lbmin": ("_gps", lambda v: v * 7.559),                 # wiki: §3.2 — lb/min → g/s
+    "_lbmin": ("_gps", lambda v: v * 453.59237 / 60.0),      # wiki: §3.2 — lb/min → g/s (1 lb = 453.59237 g exactly; T-AUD-610)
 }
 
-_DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% headroom for redline overshoot
+_DNA_RPM_HEADROOM = 1.05  # design parameter, no wiki source (T-AUD-706) — 5% headroom for redline overshoot
+_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
+_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
+_INTEGER_FIELDS = frozenset({"engine_rpm"})  # schema: payload.py `engine_rpm: int` (T-AUD-674 D10)
 
 
 def _is_bool(value: object) -> bool:
@@ -47,6 +50,15 @@ def _require_finite_number(field: str, value: object) -> None:
         raise PIDValidationError(f"{field}: expected numeric, got {type(value).__name__}")
     if isinstance(value, float) and not math.isfinite(value):
         raise PIDValidationError(f"{field}: expected a finite value, got {value}")
+
+
+def _require_integral(field: str, value: object) -> None:
+    """Raise PIDValidationError for a float with a fractional part (T-AUD-674 D10).
+
+    int(...) truncates 1.1 to 1 silently. A whole float (800.0) passes, as pydantic lax int accepts it.
+    """
+    if isinstance(value, float) and not value.is_integer():
+        raise PIDValidationError(f"{field}: expected an integer, got {value}")
 
 
 class PIDIngestionValidator:
@@ -123,6 +135,7 @@ class PIDIngestionValidator:
                 raise PIDValidationError(
                     f"ltft_cell_vector: cell key must be integer, got {cell}"
                 ) from exc
+            _require_integral("ltft_cell_vector: cell key", cell)
 
             try:
                 ltft_val = float(ltft)
@@ -177,6 +190,7 @@ class PIDIngestionValidator:
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: cylinder key must be integer, got {cyl}"
                 ) from exc
+            _require_integral("per_cylinder_misfire_counts: cylinder key", cyl)
 
             try:
                 cnt_val = int(count)
@@ -184,6 +198,7 @@ class PIDIngestionValidator:
                 raise PIDValidationError(
                     f"per_cylinder_misfire_counts: misfire count for cylinder {cyl} must be integer, got {count}"
                 ) from exc
+            _require_integral(f"per_cylinder_misfire_counts: misfire count for cylinder {cyl}", count)
 
             if cyl_idx < 1:  # wiki: research/chunks/fuel-trim/17
                 raise PIDValidationError(
@@ -217,8 +232,8 @@ class PIDIngestionValidator:
             sanitized["fuel_system_status"] = sanitized_fuel_status
             sanitized["fuel_sys_status"] = sanitized_fuel_status
         else:
-            sanitized["fuel_system_status"] = FuelSystemStatus.CL
-            sanitized["fuel_sys_status"] = FuelSystemStatus.CL
+            sanitized["fuel_system_status"] = None
+            sanitized["fuel_sys_status"] = None
 
     # ------------------------------------------------------------------
     # §3.2 — unit normalisation
@@ -236,13 +251,30 @@ class PIDIngestionValidator:
                 result[key] = value
                 continue
 
+            if key == "manifold_vacuum_inhg":
+                if inputs.get("manifold_vacuum_kpa") is None and value is not None:
+                    _require_finite_number(key, value)
+                    try:
+                        converted = _STANDARD_BARO_KPA - value * _INHG_TO_KPA
+                    except OverflowError as exc:  # int too large for float (T-AUD-112)
+                        raise PIDValidationError(f"{key}: value too large to convert") from exc
+                    if not math.isfinite(converted):
+                        raise PIDValidationError(f"{key}: value too large to convert")
+                    if converted <= 0:
+                        raise PIDValidationError(
+                            f"{key}={value} converts to non-positive absolute MAP "
+                            f"{converted:.2f} kPa (must be > 0)"
+                        )
+                    result["manifold_vacuum_kpa"] = converted
+                continue
+
             matched = False
             for alt_suffix, (canon_suffix, convert_fn) in _UNIT_CONVERSIONS.items():
                 if key.endswith(alt_suffix):
                     canon_key = key[: -len(alt_suffix)] + canon_suffix
                     # Only convert if the canonical field is not already present
                     # None means absent, as on a canonical key (T-AUD-112)
-                    if canon_key not in inputs and value is not None:
+                    if inputs.get(canon_key) is None and value is not None:
                         _require_finite_number(key, value)
                         try:
                             converted = convert_fn(value)
@@ -255,7 +287,8 @@ class PIDIngestionValidator:
                     matched = True
                     break
 
-            if not matched:
+            # A canonical None never overwrites a value converted into it (T-AUD-674 D9)
+            if not matched and key not in result:
                 result[key] = value
 
         return result
@@ -282,6 +315,8 @@ class PIDIngestionValidator:
                 continue
 
             _require_finite_number(field, value)
+            if field in _INTEGER_FIELDS:
+                _require_integral(field, value)
 
             if value < bound["min"] or value > bound["max"]:
                 raise PIDValidationError(

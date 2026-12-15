@@ -107,7 +107,7 @@ Free oxygen remaining after combustion. Ambient air is 20.9 %; a healthy idle ta
 
 One dead cylinder on a 4-cyl ≈ 5.25 % O₂ rise; 6-cyl ≈ 3.5 %; 8-cyl ≈ 2.6 %. `cylinder_count` comes from `GasLabDnaView`.
 
-**Air-leak warning.** Manifold cracks and probe-fitting leaks inject ambient O₂ and falsely raise the lean reading without affecting CO or HC. "Lean λ + high O₂ + normal HC + normal CO" is a leak, not a real lean condition (→ FAULT_EXHAUST_AIR_LEAK, → TEST_PROBE_OCCLUSION).
+**Air-leak warning.** Manifold cracks and probe-fitting leaks inject ambient O₂ and falsely raise the lean reading and dilute CO, CO₂ and HC. "Lean λ + high O₂ + normal HC + normal CO" is a leak, not a real lean condition (→ FAULT_EXHAUST_AIR_LEAK, → TEST_PROBE_OCCLUSION).
 
 ## 3.5 NOₓ — Oxides of nitrogen (ppm) {#GAS_NOX}
 
@@ -121,7 +121,7 @@ Thermal NO formation becomes significant above ~1800 K (~1500 °C) peak temperat
 |---|---|
 | Idle, warm, healthy | < 100 ppm |
 | Idle, elevated | 100 – 500 ppm |
-| High-idle (2500 RPM), healthy | 100 – 1000 ppm |
+| High-idle (2500 RPM), healthy | 0 – 200 ppm |
 | Under load, healthy | 500 – 1500 ppm |
 | Under load, EGR / cooling / timing fault | > 1500 ppm |
 
@@ -139,7 +139,7 @@ Thermal NO formation becomes significant above ~1800 K (~1500 °C) peak temperat
 | Carbon dioxide | CO₂ | 14.5 – 16.0 % | Low (< 12 %) | Low (< 12 %) | Very low (< 10 %) |
 | Oxygen | O₂ | 0 – 0.35 % | Low (< 0.2 %) | High (> 1.0 %) | High (> 4.0 %) |
 | Nitric oxide | NOₓ | < 100 ppm | Very low | Very high | Low |
-| Lambda | λ | 0.995 – 1.005 | < 1.000 | > 1.000 | > 1.000 (false-lean) |
+| Lambda | λ | 0.995 – 1.005 | < 1.000 | > 1.000 | ≈ 1.000 (misfire-immune, within ± 5 %; read HC, not λ) |
 
 ## 3.7 Sensor cross-sensitivity reference {#CONCEPT_CROSS_SENSITIVITY}
 

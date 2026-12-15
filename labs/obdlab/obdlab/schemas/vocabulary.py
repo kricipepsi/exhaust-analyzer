@@ -31,7 +31,7 @@ class O2NormalizationMode(StrEnum):
     NARROWBAND_VOLTAGE_TO_LAMBDA       = "NARROWBAND_VOLTAGE_TO_LAMBDA"       # wiki: §6.3 — 0.1–0.9 V → lambda mapping §11.1
     WIDEBAND_PASSTHROUGH               = "WIDEBAND_PASSTHROUGH"                # wiki: §6.3 — direct lambda/AFR value §11.2
     WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA  = "WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA"  # wiki: §6.3 — WB sensor, NB sim output → 3-zone mapping §11.3
-    O2_CHANNEL_FAULT                   = "O2_CHANNEL_FAULT"                   # wiki: §11 — out-of-range input; clamped lambda, payload flagged
+    O2_CHANNEL_FAULT                   = "O2_CHANNEL_FAULT"                   # design parameter, no wiki source (T-AUD-706) — out-of-range input; clamped lambda, payload flagged
 
 
 class VEValidity(StrEnum):
@@ -52,7 +52,7 @@ class TrimAnalyticsGate(StrEnum):
     Source: OBDLab_KG_Wiki.md §6.5.
     """
     VALID                   = "VALID"                   # wiki: §6.5 — all preconditions satisfied
-    ENGINE_COLD             = "ENGINE_COLD"             # wiki: §6.5 — coolant_temp_c < 70
+    ENGINE_COLD             = "ENGINE_COLD"             # wiki: §4.1/§6.5 — coolant_temp_c < 75 (T-AUD-770)
     OPEN_LOOP               = "OPEN_LOOP"               # wiki: §6.5 — fuel_sys_status != Closed_Loop
     O2_FAULT_ACTIVE         = "O2_FAULT_ACTIVE"         # wiki: §6.5 — active P0130–P0161
     CKP_CMP_FAULT_ACTIVE    = "CKP_CMP_FAULT_ACTIVE"    # wiki: §6.5 — active P0335 / P0340
@@ -116,7 +116,7 @@ class O2FailureMode(StrEnum):
 
     Source: OBDLab_KG_Wiki.md §6.7.
     """
-    NO_FAULT            = "NO_FAULT"            # wiki: §6.7 — healthy baseline, no fault detected
+    NO_FAULT            = "NO_FAULT"            # design parameter, no wiki source (T-AUD-706) — healthy baseline, no fault detected
     STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.10 V (narrowband; o2_normalizer _ZONE_MIN_VOLTAGE, Denso swing 0.1–0.9 V)
     STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.90 V (narrowband; o2_normalizer _ZONE_MAX_VOLTAGE, Denso swing 0.1–0.9 V)
     WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08

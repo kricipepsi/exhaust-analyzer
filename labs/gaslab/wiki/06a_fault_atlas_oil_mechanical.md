@@ -41,8 +41,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 ### FAULT_GDI_INTAKE_VALVE_CARBON — carbon on intake valves (GDI only) {#FAULT_GDI_INTAKE_VALVE_CARBON}
 - **chemical_state:** `GDI_INTAKE_VALVE_CARBON` · **dna_gate:** `fuel_delivery_type = GDI` · **match_class:** SPECIFIC
-- **gas_vector:** HC **> 100 ppm at idle** | CO low–moderate | CO₂ low–moderate | O₂ **high** | NOₓ variable | λ **> 1.0 at idle → ≈ 1.0 at 2500 RPM**
-- **discriminator:** no port-wash on GDI → carbon builds on valve backs; localised lean pockets create a lean-misfire look at idle that **clears substantially at 2500 RPM** as air velocity overcomes the restriction. True lean/vacuum-leak faults do not normalise the same way (→ TEST_RPM_SEPARATION_MATRIX). In-scope for 2000–2010 GDI vehicles only.
+- **gas_vector:** HC **> 100 ppm at idle** | CO low–moderate | CO₂ low–moderate | O₂ **low (below 0.5 %)** | NOₓ variable | λ **below 1.0 (rich) at idle → ≈ 1.0 at 2500 RPM**
+- **discriminator:** no port-wash on GDI → carbon builds on valve backs; the deposits choke airflow and soak up fuel, so the idle runs rich with large negative fuel trim (MOTOR 2018) and **clears substantially at 2500 RPM** as air velocity overcomes the restriction. True lean/vacuum-leak faults do not normalise the same way (→ TEST_RPM_SEPARATION_MATRIX). In-scope for 2000–2010 GDI vehicles only.
 
 ### FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — unmetered fuel via FPR vacuum line {#FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE}
 - **chemical_state:** `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE` · **dna_gate:** none (FPR universal) · **match_class:** SPECIFIC
@@ -61,9 +61,9 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 | State | HC | CO | CO₂ | O₂ | NOₓ | λ | Fuel trims |
 |---|---|---|---|---|---|---|---|
-| Idle | **300–500 ppm** | 0.8–1.2 % (rich offset) | 12.5–13.5 % | < 0.5 % | low | **0.95–0.97 (rich)** | ± 8 % (stable) |
+| Idle | **300–500 ppm** (75–250 ppm in a milder case, see physics) | ≤ 0.5 % (loop-corrected; 0.8–1.2 % only with trims at their limit) | 14.0–15.0 % (≈ 15 % at λ 1 by combustion balance; a lower reading means a diluted sample) | < 0.5 % | low | **0.99–1.01** (the loop holds λ; 0.95–0.97 only with trims at their limit) | within ± 8 %, inside the healthy band (oil −, air past worn guides +) |
 | 2500 RPM | **≤ 35 ppm** | ≤ 0.15 % | 14.5–15.5 % (rises) | normal | low | ~ 1.0 | ± 8 % (stable) |
-| Δ direction | **↓ sharply** | ↓ | ↑ | unchanged | unchanged | rich→stoich | unchanged |
+| Δ direction | **↓ sharply** | ↓ | ↑ | unchanged | unchanged | ≈ stoich (rich→stoich only with trims at their limit) | unchanged |
 
 - **physics:** high idle vacuum draws oil down the valve guides onto the intake-valve backs → elevated HC and a rich offset at idle (heavy oil acts as extra fuel). At 2500 RPM vacuum collapses, the oil siphon stops, residual oil burns off, cat heats → **rapid cleanup**. `[v2: q4]` the rich-offset-at-idle refinement (CO ~0.95 %, λ ~0.96) supersedes the v1 "trims stable, HC 75–250" range, which described a milder presentation; both are the same fault at different severities.
 
@@ -72,8 +72,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 | State | HC | CO | CO₂ | O₂ | NOₓ | λ | Fuel trims |
 |---|---|---|---|---|---|---|---|
-| Idle | 100–150 ppm | near normal | normal (~14 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % (within ±10 %) |
-| 2500 RPM | **> 300 ppm** | **0.5–1.0 %** | drops (12.5–13.5 %) | < 0.7 % | normal | **< 0.99 (rich)** | **≤ −12 %** |
+| Idle | 100–150 ppm | near normal | normal (14.5–15.5 %) | < 0.5 % | low | ~ 1.0 | ~ 0 % (within ±10 %) |
+| 2500 RPM | **> 300 ppm** | **0.5–1.0 %** | drops slightly (14.0–15.0 %; about 14.6–15.1 % at λ 0.97–0.99 by combustion balance) | < 0.7 % | normal | **< 0.99 (rich)** | **≤ −12 %** |
 | Δ direction | **↑ spikes, stays elevated** | ↑ | ↓ | unchanged | unchanged | →rich | **↓ ECU cuts fuel hard** |
 
 - **physics:** under load, peak cylinder pressure forces combustion gas and vaporised oil past worn rings into the crankcase; PCV draws the oil-and-fuel vapour into the intake as unmetered fuel — genuine rich at the tailpipe, with the heavy oil thermally cracking and consuming chamber O₂. Negative trims at load + persistent rich distinguish this from simple over-fuelling. **Worsens with RPM** (opposite of valve seals). `[v2: q4]`
@@ -103,7 +103,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 |---|---|---|---|---|
 | Worn piston rings | HC 120, CO 0.15, λ 1.00 | HC 380, CO 0.85, λ 0.985 (worsens) | `WORN_PISTON_RINGS` | — (exists) |
 | Degraded valve-stem seals | HC 450, CO 0.95, λ 0.96 | HC 65, λ 1.00 (cleans up) | `WORN_VALVE_SEALS` | — (exists) |
-| Stuck-open PCV valve | HC 610, CO 1.90, λ 0.925 (heavy rich) | HC 170, CO 0.45, λ 0.988 | `POA_SIGNATURE` (clogged-PCV sub-mode) | `PCV_STUCK_OPEN` |
+| Stuck-open PCV valve | lean at idle: unmetered air, positive trims (AA1Car) | small effect at 2500 RPM | `POA_SIGNATURE` (clogged-PCV sub-mode) | `PCV_STUCK_OPEN` |
 | Head-gasket oil-to-cylinder breach | HC 340, CO 0.65, O₂ 2.6, NOₓ 18, λ 1.085 (false lean) | HC 440, O₂ 2.1, NOₓ 38, λ 1.055 | `COOLANT_LEAK_INTERNAL` (oil+coolant breach, → GASWIKI-06B) | `HEAD_GASKET_OIL_BREACH` |
 | Worn turbo turbine seals | HC 720, CO 0.07, λ 1.000 (stoich) | HC 130, λ 1.002 | `POA_SIGNATURE` (turbo-seal sub-mode); gate on `induction_type` forced | `TURBO_SEAL_OIL_LEAK` |
 
@@ -120,17 +120,17 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 | `WORN_ENGINE` | 150–300 | ~ unchanged | **flat** (no cleanup) | slight increase | ~ 0 % | 1.0–1.03 | FAULT_WORN_ENGINE |
 | `POA_SIGNATURE` (turbo-seal) | > 500, CO ≈ 0 | drops | **↓** but λ stays 1.0 | ≈ 0 | ~ 0 % | **1.0 (stoich)** | turbo sub-mode above |
 | `POA_SIGNATURE` (severe/catastrophic) | > 500 | > 500 (persists) | **flat, high** | variable | variable | λ mismatch | FAULT_POA_SIGNATURE |
-| `COOLANT_LEAK_INTERNAL` | HC 200–400, O₂ > 2, NOₓ < 30 | persists, NOₓ stays < 30 | **flat** | elevated | — | false lean | GASWIKI-06B |
+| `COOLANT_LEAK_INTERNAL` | HC 200–400, NOₓ < 30; O₂ > 2 only when the coolant makes a cylinder misfire | persists, NOₓ stays < 30 | **flat** | elevated | — | analyser λ ≈ 0.97–1.15: ≤ 1.00 (reads rich) when coolant has poisoned the O₂ sensor (false-lean signal, positive trim); up to ≈ 1.15 only with a coolant misfire | GASWIKI-06B |
 
-**Routing precedence:** sharp HC drop at 2500 ⇒ `WORN_VALVE_SEALS`; HC rising/elevated with negative trims and CO > 0.5 % under load ⇒ `WORN_PISTON_RINGS`; moderate HC that neither cleans up nor spikes, only generalised drift, no λ mismatch ⇒ `WORN_ENGINE`; extreme HC with stoich λ and ~0 CO ⇒ turbo-seal `POA_SIGNATURE`; HC > 500 persisting both states with λ mismatch ⇒ leave on `POA_SIGNATURE`; false-lean O₂ + suppressed NOₓ ⇒ `COOLANT_LEAK_INTERNAL`. The CO-@-idle and `RICH_MISFIRE` collision cases are disambiguated upstream (→ FAULT_RICH_MISFIRE, → RULE_COLLISION) before this discriminator runs.
+**Routing precedence:** sharp HC drop at 2500 ⇒ `WORN_VALVE_SEALS`; HC rising/elevated with negative trims and CO > 0.5 % under load ⇒ `WORN_PISTON_RINGS`; moderate HC that neither cleans up nor spikes, only generalised drift, no λ mismatch ⇒ `WORN_ENGINE`; extreme HC with stoich λ and ~0 CO ⇒ turbo-seal `POA_SIGNATURE`; HC > 500 persisting both states with λ mismatch ⇒ leave on `POA_SIGNATURE`; suppressed NOₓ with a false-lean O₂-sensor signal (positive trim; analyser λ ≤ 1.00, or high O₂ only with a coolant misfire) plus a positive chemical block test ⇒ `COOLANT_LEAK_INTERNAL` (the gases alone never route it). The CO-@-idle and `RICH_MISFIRE` collision cases are disambiguated upstream (→ FAULT_RICH_MISFIRE, → RULE_COLLISION) before this discriminator runs.
 
 > Fuel trim is a perception/DNA-context signal, **not** a 5-gas channel (vocabulary home: `GAS_VOCABULARY §10.8`). The HC change-direction and CO-@-2500 columns are the gas-visible primary discriminators; the trim column corroborates only when DNA context supplies it.
 
 ## Graph relations (explicit)
 
-**FAULT_FLAT_CAMSHAFT** INDICATES **FLAT_CAMSHAFT** — HC 150–300, O₂ 1.5–3.0 %, NOₓ near zero, λ false-lean
+**FAULT_FLAT_CAMSHAFT** INDICATES **FLAT_CAMSHAFT** — HC 150–300 (low to moderate), O₂ low, CO₂ low, CO low to moderate (Emissions Digital)
 **FAULT_FLAT_CAMSHAFT** DISAMBIGUATED_BY **persists at both RPMs** — no cleanup
-**FAULT_GDI_INTAKE_VALVE_CARBON** INDICATES **GDI_INTAKE_VALVE_CARBON** — HC 250–600, O₂ 0.8–2.0 %, CO low
+**FAULT_GDI_INTAKE_VALVE_CARBON** INDICATES **GDI_INTAKE_VALVE_CARBON** — HC 250–600, O₂ below 0.5 %, CO low
 **FAULT_GDI_INTAKE_VALVE_CARBON** GATED_BY **fuel_delivery_type = GDI**
 **FAULT_GDI_INTAKE_VALVE_CARBON** DISAMBIGUATED_BY **TEST_RPM_SEPARATION_MATRIX**
 **FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE** INDICATES **VACUUM_REGULATOR_DIAPHRAGM_RUPTURE** — CO 2.0–5.0 %, λ < 0.90, HC moderate
@@ -153,8 +153,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 
 ## Core Entities
 
-- **FAULT_FLAT_CAMSHAFT** — `FLAT_CAMSHAFT`, SPECIFIC. HC 150–300, O₂ 1.5–3.0 %, λ false-lean, persists at both RPMs. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_GDI_INTAKE_VALVE_CARBON** — `GDI_INTAKE_VALVE_CARBON`, SPECIFIC. HC 250–600, O₂ 0.8–2.0 %. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_FLAT_CAMSHAFT** — `FLAT_CAMSHAFT`, SPECIFIC. HC 150–300, O₂ low, λ ≈ 1, persists at both RPMs. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_GDI_INTAKE_VALVE_CARBON** — `GDI_INTAKE_VALVE_CARBON`, SPECIFIC. HC 250–600, O₂ below 0.5 %. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE** — `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE`, SPECIFIC. CO 2.0–5.0 %, λ < 0.90. FPR diaphragm failure draws fuel through vacuum line. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_GDI_HPFP_INTERNAL_SEAL_LEAK** — `GDI_HPFP_INTERNAL_SEAL_LEAK`, SPECIFIC. Fuel dilution into oil. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_WORN_VALVE_SEALS** — `WORN_VALVE_SEALS`, SPECIFIC. HC drops sharply idle→2500. Consumer: `gaslab.resolution.apply_differentiators` + `CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR`.

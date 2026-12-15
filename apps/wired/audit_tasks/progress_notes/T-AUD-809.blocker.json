@@ -1,0 +1,58 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-809",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-809_logic_fix_dead_cat_dual_idle_809(2).md",
+  "date": "2026-12-15",
+  "phase": "implement",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification step 2 base count is 351, not 345. Rows that came before this one (T-AUD-803, T-AUD-810) added gaslab tests after the task was written.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-809_logic_fix_dead_cat_dual_idle_809(2).md:### Verification ###",
+      "task_says": "- Step 2: base `345 passed, 1 skipped, 4 deselected`; after: the base count plus this row's NEW tests passed, no `failed` or `error`.",
+      "tree_says": "351 passed, 1 skipped, 4 deselected in 24.61s",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "351 passed, 1 skipped, 4 deselected in 24.61s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 351 as the base count; the after count is expected to be 353 (351 + 2 NEW tests).",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification step 3 base count is 284, not 282. A parallel or earlier row added apps/wired tests after the task was written.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-809_logic_fix_dead_cat_dual_idle_809(2).md:### Verification ###",
+      "task_says": "- Step 3: `282 passed`, unchanged from the base. A failure is a hand-back stop (b) naming the test.",
+      "tree_says": "284 passed in 42.58s",
+      "settling_command": "cd C:/4DApp/repo/apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "284 passed in 42.58s",
+      "severity": "soft",
+      "chosen_interpretation": "Use the measured 284 as the base; the after count must equal it.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 2 says each NEW test fails on BASE, but R2(b) asserts that a dead-at-idle-only reading does not get CATALYST_OVERWHELMED, which BASE already does (it classifies UNCLASSIFIED).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-809_logic_fix_dead_cat_dual_idle_809(2).md:### Success criteria ###",
+      "task_says": "2. Each NEW test fails on `BASE` for the reason its ruling names (record the failure line in the note).",
+      "tree_says": "classify(dead idle, working high) -> UNCLASSIFIED on BASE",
+      "settling_command": "classify(GasReading(hc=150,co=0.7,co2=12.8,o2=0.8,nox=60), D7 dna, STABILIZED_IDLE, ontology, reading_high=GasReading(hc=20,co=0.1,co2=15.2,o2=0.2,nox=60))",
+      "settling_output": "(<ChemicalSignature.UNCLASSIFIED: 'UNCLASSIFIED'>, <SampleValidity.VALID: 'VALID'>)",
+      "severity": "soft",
+      "chosen_interpretation": "R2(a) is the red test on BASE. R2(b) is a guard recorded as PASS on BASE; its own mutant (append on idle_is_dead alone) makes it fail.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline, preconditions and all four Verification steps run on base; outputs in the progress note",
+    "Planned change dry-run in memory (C:/4DApp/recheck/T-AUD-809/dry_run.py): probe prints NOREPRO D7"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit the probe; did not change the dead bands or the OVERWHELMED box"
+  ],
+  "dispatch_rounds_spent": 1
+}
