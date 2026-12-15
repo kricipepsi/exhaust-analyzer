@@ -654,10 +654,18 @@ with col_main:
             st.caption("Mode $06 on-board monitor results.")
             
             # Render repeating monitor rows
+            # T-AUD-884 (T-AUD-780 D4): widgets are keyed on a stable row id, not the list index,
+            # so a delete does not shift the deleted row's widget state onto the kept rows.
+            row_ids = st.session_state.setdefault("monitor_row_ids", [])
+            while len(row_ids) < len(st.session_state.monitors):
+                next_id = st.session_state.setdefault("monitor_next_row_id", 0)
+                row_ids.append(next_id)
+                st.session_state.monitor_next_row_id = next_id + 1
             for i, mon in enumerate(st.session_state.monitors):
+                rid = row_ids[i]
                 col1, col2, col3, col4 = st.columns([3, 3, 3, 1])
                 with col1:
-                    mon_id_val = st.text_input(f"Monitor ID #{i+1}", value=mon["monitor_id"], key=f"mon_id_{i}", help=FIELD_HELP["mode06_monitor_id"].get_tooltip())
+                    mon_id_val = st.text_input(f"Monitor ID #{i+1}", value=mon["monitor_id"], key=f"mon_id_{rid}", help=FIELD_HELP["mode06_monitor_id"].get_tooltip())
                     mon_id = mon_id_val.strip().upper() if mon_id_val else ""
                     st.session_state.monitors[i]["monitor_id"] = mon_id
                     
@@ -674,12 +682,13 @@ with col_main:
                     # T-AUD-4r (F-C5-10): DTCLab's mode06_evaluator derives the state from the margin.
                     st.caption("Result state: DTCLab derives it from the margin.")
                 with col3:
-                    margin = st.number_input(f"Margin (%) #{i+1}", value=mon["margin_pct"], key=f"mon_margin_{i}", help=FIELD_HELP["mode06_margin_pct"].get_tooltip())
+                    margin = st.number_input(f"Margin (%) #{i+1}", value=mon["margin_pct"], key=f"mon_margin_{rid}", help=FIELD_HELP["mode06_margin_pct"].get_tooltip())
                     st.session_state.monitors[i]["margin_pct"] = margin
                 with col4:
                     st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
-                    if st.button("🗑️", key=f"mon_del_{i}"):
+                    if st.button("🗑️", key=f"mon_del_{rid}"):
                         st.session_state.monitors.pop(i)
+                        row_ids.pop(i)
                         st.rerun()
                         
             if st.button("➕ Add monitor"):
