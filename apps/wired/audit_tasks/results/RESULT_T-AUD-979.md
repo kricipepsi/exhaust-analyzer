@@ -74,5 +74,7 @@ At redispatch start the tree held only this row's own plan-pass files (the note 
 $ git -C repo branch --show-current
 audit-T-AUD-fixes-20261211
 $ git -C repo log --oneline fa8d6657..HEAD
-(filled after the last commit; see below)
+adf32a91 docs(T-AUD-979): progress note, blocker record and RESULT
+0623e895 fix(T-AUD-979): lean idle is LEAN_MIXTURE; O2_SENSOR_BIASED_HIGH needs trim < -5 %
 ```
+One further commit on the same branch pastes this log into the RESULT (docs only).
