@@ -317,7 +317,7 @@ class DTCLabPayload(BaseModel):
         """Every DTC string must match DTC_REGEX (wiki: DTC_VOCABULARY §2.3)."""
         compiled = re.compile(DTC_REGEX)
         for code in v:
-            if not compiled.match(code):
+            if not compiled.fullmatch(code):
                 raise ValueError(
                     f"DTC {code!r} does not match {DTC_REGEX} (ERR-CONTRACT-001)"
                 )
