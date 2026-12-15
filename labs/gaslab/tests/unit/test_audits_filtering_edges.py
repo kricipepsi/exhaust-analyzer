@@ -2,24 +2,32 @@
 
 from __future__ import annotations
 
-from gaslab.audits import _has_resolution, find_uncovered_overlaps
+from gaslab.audits import _separated, find_uncovered_overlaps
 from gaslab.ontology_loader import load_ontology
 from gaslab.resolution import find_overlaps
 
 
-def test_note_only_and_physical_check_edges_do_not_resolve() -> None:
-    """resolution.apply_differentiators: physical_check edges are informational; a note-only edge filters nothing."""
-    assert not _has_resolution({"differentiator_edges": [{"type": "physical_check", "key": "X"}]})
-    assert not _has_resolution({"differentiator_edges": [{"type": "rpm_differential", "note": "clears at RPM"}]})
-    assert not _has_resolution({"differentiator_edges": [{"type": "rpm_differential", "appears_in_states": []}]})
-    assert not _has_resolution({"differentiator_edges": [{"type": "rpm_differential", "route_when_matched": False}]})
+def test_note_only_and_physical_check_edges_do_not_separate() -> None:
+    """resolution.apply_differentiators: physical_check edges are informational; a note-only edge filters nothing.
+
+    Restated by T-AUD-835 against _separated (the old _has_resolution helper is gone). A route edge only adds its
+    target (resolution._append_rpm_routes), so it does not separate a pair either.
+    """
+    for edge in (
+        {"type": "physical_check", "key": "X"},
+        {"type": "rpm_differential", "note": "clears at RPM"},
+        {"type": "rpm_differential", "appears_in_states": []},
+        {"type": "rpm_differential", "route_when_matched": True},
+    ):
+        assert not _separated({"differentiator_edges": [edge]}, {})
 
 
-def test_filtering_edges_and_dna_gate_resolve() -> None:
-    assert _has_resolution({"dna_gate": {"field": "emissions.egr_equipped"}})
-    assert _has_resolution({"differentiator_edges": [{"type": "dna", "field": "f", "equals": True}]})
-    assert _has_resolution({"differentiator_edges": [{"type": "rpm_differential", "appears_in_states": ["S"]}]})
-    assert _has_resolution({"differentiator_edges": [{"type": "rpm_differential", "route_when_matched": True}]})
+def test_disjoint_state_sets_separate() -> None:
+    """Two faults that each appear only in disjoint states never survive together."""
+    a = {"differentiator_edges": [{"type": "rpm_differential", "appears_in_states": ["S1"]}]}
+    b = {"differentiator_edges": [{"type": "rpm_differential", "appears_in_states": ["S2"]}]}
+    assert _separated(a, b)
+    assert not _separated(a, dict(a))
 
 
 def test_egr_dilution_overlaps_are_reported() -> None:

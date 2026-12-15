@@ -36,29 +36,6 @@ def _is_catch_all(entry: dict) -> bool:
     return entry.get("signature_type") == "catch_all"
 
 
-def _is_filtering_edge(edge: dict) -> bool:
-    """Return True if ``resolution.py`` can drop or route a candidate on this edge.
-
-    ``dna`` edges filter on a DNA field; ``rpm_differential`` edges filter on
-    ``appears_in_states`` or route on ``route_when_matched``. ``physical_check``
-    edges and note-only edges are informational and never filter
-    (``resolution.apply_differentiators``). T-GASA-10, F-C2-13.
-    """
-    kind = edge.get("type")
-    if kind == "dna":
-        return True
-    if kind == "rpm_differential":
-        return bool(edge.get("appears_in_states") or edge.get("route_when_matched"))
-    return False
-
-
-def _has_resolution(entry: dict) -> bool:
-    """Return True if the fault entry carries a DNA gate or a filtering differentiator edge."""
-    if entry.get("dna_gate"):
-        return True
-    return any(_is_filtering_edge(e) for e in entry.get("differentiator_edges") or [])
-
-
 def _dna_constraints(entry: dict) -> list[tuple[str, bool, Any]]:
     """Return the entry's DNA constraints as ``(field, must_equal, value)``: its ``dna_gate`` and ``dna`` edges."""
     out: list[tuple[str, bool, Any]] = []
@@ -98,21 +75,15 @@ def _state_set(entry: dict) -> set[str] | None:
     return set().union(*states) if states else None
 
 
-def _routes(entry: dict) -> bool:
-    """True when the entry carries a ``route_when_matched`` edge: the route decides the pair."""
-    return any(
-        edge.get("type") == "rpm_differential" and edge.get("route_when_matched")
-        for edge in entry.get("differentiator_edges") or []
-    )
-
-
 def _separated(entry_a: dict, entry_b: dict) -> bool:
     """True when a gate or edge keeps both faults from surviving together (T-AUD-835, T-AUD-673 D15).
 
     A one-sided or shared gate does not separate: on a vehicle that passes it both faults survive
-    ``resolution.apply_differentiators``.
+    ``resolution.apply_differentiators``. A ``route_when_matched`` edge does not separate either: the route only
+    adds its target (``resolution._append_rpm_routes``) and never drops the other fault (T-AUD-835 review).
+    Note-only and ``physical_check`` edges never filter.
     """
-    if _dna_exclusive(entry_a, entry_b) or _routes(entry_a) or _routes(entry_b):
+    if _dna_exclusive(entry_a, entry_b):
         return True
     states_a, states_b = _state_set(entry_a), _state_set(entry_b)
     return states_a is not None and states_b is not None and not states_a & states_b
