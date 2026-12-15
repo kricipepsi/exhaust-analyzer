@@ -76,10 +76,16 @@ def test_empty_payload_fires_nothing(router) -> None:
         ("SF-001", {"P0131", "P0132"}, "none_present", "GATING"),
         ("SF-002", {"P0131", "P0132"}, "none_present", "GATING"),
         ("SF-003", {"P0132", "P0134"}, "any_match", "SUGGESTIVE"),
-        ("SF-009", {"P0131", "P0134"}, "any_match", "SUGGESTIVE"),
     ],
 )
 def test_o2_circuit_dtc_rows_exact(rule_id, codes, strategy, tier) -> None:
     rule = next(r for r in json.loads(_RULES.read_text(encoding="utf-8"))["rules"] if r["rule_id"] == rule_id)
     rows = [(set(e["dtc_codes"]), e["strategy"], e["tier"]) for e in rule.get("dtc_evidence", [])]
     assert rows == [(codes, strategy, tier)]
+
+
+def test_sf009_dtc_rows_exact() -> None:
+    """T-AUD-871 (T-AUD-776 D7) re-pin: SF-009 keeps its circuit-DTC row and abstains on the heater DTC P0053."""
+    rule = next(r for r in json.loads(_RULES.read_text(encoding="utf-8"))["rules"] if r["rule_id"] == "SF-009")
+    rows = [(set(e["dtc_codes"]), e["strategy"], e["tier"]) for e in rule.get("dtc_evidence", [])]
+    assert rows == [({"P0131", "P0134"}, "any_match", "SUGGESTIVE"), ({"P0053"}, "none_present", "GATING")]
