@@ -15,3 +15,6 @@ medium, read-only headless (`C:/4DApp/recheck/codex/T-AUD-921_plan_review.md`, P
   flip on a band edge and that `rank_candidates` still lists LEAN_MIXTURE first on D3. Cowork registers both rows
   (T-AUD-929, T-AUD-930); this row changes neither.
 - Everything else as planned: `ranking.py` and `test_rule_engine_reachability.py` are not modified.
+
+**Amendment 2026-12-15 (B86):** C2 is withdrawn. `test_t_aud_723_bdd_orphans.py:121` compares the second rank key of a
+catch-all with that of a specific fault, so both groups must stay on one scale. Keep the plan's pooled catch-all form.
