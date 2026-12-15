@@ -37,26 +37,26 @@ K0035,labs/gaslab/gaslab/dna_view.py,38,ce29bdc96d,,"co_low_idle: Optional[float
 K0036,labs/gaslab/gaslab/dna_view.py,39,8da2219913,,"co_high_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
 K0037,labs/gaslab/gaslab/process.py,64,b3e1006d13,,"lambda_val = min(max(lambda_val, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
 K0038,labs/gaslab/gaslab/process.py,80,dacb6786de,,"high_idle_lambda = min(max(high_idle_lambda, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
-K0039,labs/gaslab/gaslab/ranking.py,28,79fd161fee,NON_DOMAIN,_SCORE_ZERO = float(0)  # wiki: GAS_WIKI §10.5 — no-match fallback has no positive evidence
-K0040,labs/gaslab/gaslab/ranking.py,29,e1fd70bb74,NON_DOMAIN,_SCORE_ONE = float(1)  # wiki: GAS_WIKI §10.5 — specificity inverse numerator
-K0041,labs/gaslab/gaslab/ranking.py,30,57a8e936ec,,_TOP3_LIMIT = 3  # wiki: GAS_WIKI §10.5 — top-3 emission contract
-K0042,labs/gaslab/gaslab/ranking.py,86,84ea7aefdb,,"(MatchType.DEFINITIVE, _DNA_HIGH): 0.90,  # wiki: GAS_WIKI §10.5"
-K0043,labs/gaslab/gaslab/ranking.py,87,ca903f0496,,"(MatchType.DEFINITIVE, _DNA_PARTIAL): 0.69,  # wiki: GAS_WIKI §10.5"
-K0044,labs/gaslab/gaslab/ranking.py,88,a30d7feb49,,"(MatchType.DEFINITIVE, _DNA_NONE): 0.60,  # wiki: GAS_WIKI §10.5"
-K0045,labs/gaslab/gaslab/ranking.py,89,28271b3efb,,"(MatchType.SPECIFIC, _DNA_HIGH): 0.80,  # wiki: GAS_WIKI §10.5"
-K0046,labs/gaslab/gaslab/ranking.py,90,c9f5f17c4d,,"(MatchType.SPECIFIC, _DNA_PARTIAL): 0.62,  # wiki: GAS_WIKI §10.5"
-K0047,labs/gaslab/gaslab/ranking.py,91,c942b8d5ba,,"(MatchType.SPECIFIC, _DNA_NONE): 0.53,  # wiki: GAS_WIKI §10.5"
-K0048,labs/gaslab/gaslab/ranking.py,92,c5706300d6,,"(MatchType.CATCH_ALL, _DNA_HIGH): 0.55,  # wiki: GAS_WIKI §10.5"
-K0049,labs/gaslab/gaslab/ranking.py,93,6802e85324,,"(MatchType.CATCH_ALL, _DNA_PARTIAL): 0.42,  # wiki: GAS_WIKI §10.5"
-K0050,labs/gaslab/gaslab/ranking.py,94,29d324e554,,"(MatchType.CATCH_ALL, _DNA_NONE): 0.37,  # wiki: GAS_WIKI §10.5"
-K0051,labs/gaslab/gaslab/ranking.py,95,ef15915922,,"(MatchType.FALLBACK, _DNA_HIGH): 0.50,  # wiki: GAS_WIKI §10.5"
-K0052,labs/gaslab/gaslab/ranking.py,96,5caea49473,,"(MatchType.FALLBACK, _DNA_PARTIAL): 0.38,  # wiki: GAS_WIKI §10.5"
-K0053,labs/gaslab/gaslab/ranking.py,97,6a7ed7e476,,"(MatchType.FALLBACK, _DNA_NONE): 0.33,  # wiki: GAS_WIKI §10.5"
-K0054,labs/gaslab/gaslab/ranking.py,147,bea55d7f72,NON_DOMAIN,return 0
-K0055,labs/gaslab/gaslab/ranking.py,151,af2ca90fe3,NON_DOMAIN,count = 0
-K0056,labs/gaslab/gaslab/ranking.py,161,6d3ac4f69b,NON_DOMAIN,count += 1
-K0057,labs/gaslab/gaslab/ranking.py,205,c165f08261,NON_DOMAIN,"corroborating_channels=0,"
-K0058,labs/gaslab/gaslab/ranking.py,253,85e32ce18f,NON_DOMAIN,"corroborating_channels=0,"
+K0039,labs/gaslab/gaslab/ranking.py,29,79fd161fee,NON_DOMAIN,_SCORE_ZERO = float(0)  # wiki: GAS_WIKI §10.5 — no-match fallback has no positive evidence
+K0040,labs/gaslab/gaslab/ranking.py,30,e1fd70bb74,NON_DOMAIN,_SCORE_ONE = float(1)  # wiki: GAS_WIKI §10.5 — specificity inverse numerator
+K0041,labs/gaslab/gaslab/ranking.py,31,57a8e936ec,,_TOP3_LIMIT = 3  # wiki: GAS_WIKI §10.5 — top-3 emission contract
+K0042,labs/gaslab/gaslab/ranking.py,87,84ea7aefdb,,"(MatchType.DEFINITIVE, _DNA_HIGH): 0.90,  # wiki: GAS_WIKI §10.5"
+K0043,labs/gaslab/gaslab/ranking.py,88,ca903f0496,,"(MatchType.DEFINITIVE, _DNA_PARTIAL): 0.69,  # wiki: GAS_WIKI §10.5"
+K0044,labs/gaslab/gaslab/ranking.py,89,a30d7feb49,,"(MatchType.DEFINITIVE, _DNA_NONE): 0.60,  # wiki: GAS_WIKI §10.5"
+K0045,labs/gaslab/gaslab/ranking.py,90,28271b3efb,,"(MatchType.SPECIFIC, _DNA_HIGH): 0.80,  # wiki: GAS_WIKI §10.5"
+K0046,labs/gaslab/gaslab/ranking.py,91,c9f5f17c4d,,"(MatchType.SPECIFIC, _DNA_PARTIAL): 0.62,  # wiki: GAS_WIKI §10.5"
+K0047,labs/gaslab/gaslab/ranking.py,92,c942b8d5ba,,"(MatchType.SPECIFIC, _DNA_NONE): 0.53,  # wiki: GAS_WIKI §10.5"
+K0048,labs/gaslab/gaslab/ranking.py,93,c5706300d6,,"(MatchType.CATCH_ALL, _DNA_HIGH): 0.55,  # wiki: GAS_WIKI §10.5"
+K0049,labs/gaslab/gaslab/ranking.py,94,6802e85324,,"(MatchType.CATCH_ALL, _DNA_PARTIAL): 0.42,  # wiki: GAS_WIKI §10.5"
+K0050,labs/gaslab/gaslab/ranking.py,95,29d324e554,,"(MatchType.CATCH_ALL, _DNA_NONE): 0.37,  # wiki: GAS_WIKI §10.5"
+K0051,labs/gaslab/gaslab/ranking.py,96,ef15915922,,"(MatchType.FALLBACK, _DNA_HIGH): 0.50,  # wiki: GAS_WIKI §10.5"
+K0052,labs/gaslab/gaslab/ranking.py,97,5caea49473,,"(MatchType.FALLBACK, _DNA_PARTIAL): 0.38,  # wiki: GAS_WIKI §10.5"
+K0053,labs/gaslab/gaslab/ranking.py,98,6a7ed7e476,,"(MatchType.FALLBACK, _DNA_NONE): 0.33,  # wiki: GAS_WIKI §10.5"
+K0054,labs/gaslab/gaslab/ranking.py,148,bea55d7f72,NON_DOMAIN,return 0
+K0055,labs/gaslab/gaslab/ranking.py,152,af2ca90fe3,NON_DOMAIN,count = 0
+K0056,labs/gaslab/gaslab/ranking.py,162,6d3ac4f69b,NON_DOMAIN,count += 1
+K0057,labs/gaslab/gaslab/ranking.py,206,c165f08261,NON_DOMAIN,"corroborating_channels=0,"
+K0058,labs/gaslab/gaslab/ranking.py,257,85e32ce18f,NON_DOMAIN,"corroborating_channels=0,"
 K0059,labs/gaslab/gaslab/resolution.py,28,e829260cea,,HC_IGNITION_MISFIRE_FLOOR = 1000  # vocab: GAS_VOCABULARY §10.1
 K0060,labs/gaslab/gaslab/resolution.py,40,d1a4ff8896,,"""1"": EuroThresholds(0.5),"
 K0061,labs/gaslab/gaslab/resolution.py,41,952a8a9e60,,"""2"": EuroThresholds(0.5),"
