@@ -34,19 +34,17 @@ def calculate_sensor_error_delta(
     w_theo_stress: float,
     maf_idle: float,
     w_theo_idle: float,
-) -> float:
+) -> float | None:
     """Compute the two-point non-linearity delta in percentage deviation.
 
     Formula: ΔSensor_error = |Sensor_Stress - W_theo_Stress|/W_theo_Stress - |Sensor_Idle - W_theo_Idle|/W_theo_Idle
-    """
-    if w_theo_stress == 0.0:  # wiki: research/chunks/pids-protocol/05
-        err_stress = 0.0
-    else:
-        err_stress = abs(maf_stress - w_theo_stress) / w_theo_stress  # wiki: research/chunks/pids-protocol/05
 
-    if w_theo_idle == 0.0:  # wiki: research/chunks/pids-protocol/05
-        err_idle = 0.0
-    else:
-        err_idle = abs(maf_idle - w_theo_idle) / w_theo_idle  # wiki: research/chunks/pids-protocol/05
+    Returns None (abstain) when either theoretical airflow is not positive: the relative error is undefined
+    there, and a 0.0 stand-in would invent a delta (T-AUD-846, T-AUD-674 D14).
+    """
+    if w_theo_stress <= 0.0 or w_theo_idle <= 0.0:
+        return None
+    err_stress = abs(maf_stress - w_theo_stress) / w_theo_stress  # wiki: research/chunks/pids-protocol/05
+    err_idle = abs(maf_idle - w_theo_idle) / w_theo_idle  # wiki: research/chunks/pids-protocol/05
 
     return (err_stress - err_idle) * PERCENT_MULT  # wiki: research/chunks/pids-protocol/05
