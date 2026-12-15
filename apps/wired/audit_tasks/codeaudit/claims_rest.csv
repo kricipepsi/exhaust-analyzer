@@ -36,12 +36,8 @@ RK0037,K0043,labs/obdlab/obdlab/core/sensor_signal_translator.py,139,sentinel VE
 RK0038,K0044,labs/obdlab/obdlab/core/sensor_signal_translator.py,147,None guard fallback for VE%,,,,NON_DOMAIN,"design parameter, no wiki source (T-AUD-706)",,
 RK0039,K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,161,zero fallback total trim,,,,NON_DOMAIN,,,
 RK0040,K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,170,required count of passed semantic gates,,,,NON_DOMAIN,,,
-RK0041,K0049,labs/obdlab/obdlab/core/sensor_signal_translator.py,242,missing engine load dict fallback,,,,NON_DOMAIN,,,
 RK0042,K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,245,missing shrtft1 dict fallback,,,,NON_DOMAIN,,,
 RK0043,K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,246,missing longft1 dict fallback,,,,NON_DOMAIN,,,
-RK0044,K0054,labs/obdlab/obdlab/core/sensor_signal_translator.py,262,default ambient intake air temperature,25.0,°C,fallback IAT when sensor missing,INTERNAL_PARAMETER,,,
-RK0045,K0055,labs/obdlab/obdlab/core/sensor_signal_translator.py,263,missing throttle position dict fallback,,,,NON_DOMAIN,,,
-RK0046,K0056,labs/obdlab/obdlab/core/sensor_signal_translator.py,264,default control module voltage,14.0,V,fallback charging voltage when missing,INTERNAL_PARAMETER,,,
 RK0047,K0057,labs/obdlab/obdlab/core/state_bucketing.py,146,default bucket edge tolerance,10,%,STRESS_IDLE condition tolerance,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §8.2,,
 RK0048,K0058,labs/obdlab/obdlab/core/state_bucketing.py,147,percentage to fraction divisor,100.0,%,tolerance percentage scaling,PHYSICAL_CONSTANT,,RK0006,
 RK0049,K0061,labs/obdlab/obdlab/core/ve_engine.py,27,molar mass of dry air,28.97,g/mol,ideal gas VE/MAF calculation,PHYSICAL_CONSTANT,OBDLab_KG_Wiki.md §10.1,,
@@ -80,7 +76,6 @@ RK0086,K0098,labs/obdlab/obdlab/schemas/payload.py,75,normalized_obd_lambda vali
 RK0087,K0099,labs/obdlab/obdlab/schemas/payload.py,81,ve_pct schema bounds,0.0 - 200.0,%,schema bounds,TYPICAL_RANGE,"design parameter, no wiki source (T-AUD-706)",,OBDLab_KG_Wiki.md §6.4 rejects VE above 100% rather than 200%; cf. CK0189 and COMLab 0-100%
 RK0088,K0100,labs/obdlab/obdlab/schemas/payload.py,106,intake_air_temp_c schema bounds,-40 - 140,°C,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"OBDLab_KG_Wiki.md §3.1 specifies -40 to 80°C for intake_air_temp_c (cf. CK0186); T-AUD-23c: covered by the T-AUD-23b wide-input-bounds ruling (PARTLY, no fix)"
 RK0089,K0101,labs/obdlab/obdlab/schemas/payload.py,109,throttle_pos_pct valid range,0 - 100,%,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
-RK0090,K0102,labs/obdlab/obdlab/schemas/payload.py,112,default control module voltage,14.0,V,schema field default,INTERNAL_PARAMETER,,RK0046,
 RK0091,K0102,labs/obdlab/obdlab/schemas/payload.py,112,control_module_voltage_v valid range,0 - 18,V,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
 RK0092,K0103,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,freeze-frame warmup coolant threshold,< 60,°C,ff_ect_warmup flag,DIAGNOSTIC_THRESHOLD,DTC_WIKI.md §3,,
 RK0093,K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,extreme cold ambient threshold,< -10,°C,cold ambient freeze-frame flag,DIAGNOSTIC_THRESHOLD,DTC_WIKI.md §8.2,,
