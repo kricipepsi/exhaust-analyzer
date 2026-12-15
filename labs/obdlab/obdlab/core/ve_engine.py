@@ -122,13 +122,14 @@ class VEEngine:
         rpm = pids.get("engine_rpm")
         iat = pids.get("intake_air_temp_c")
 
-        if maf is None or map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
+        # T-AUD-840: no IAT, no VE (the 25.0 °C default was invented, T-AUD-674 D7)
+        if maf is None or map_kpa is None or rpm is None or rpm == 0 or iat is None or displacement is None or displacement <= 0:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
         if rpm > 0 and (maf == 0.0 or map_kpa == 0.0):
             return (0.0, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
-        ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)
+        ve_pct = self._calc_ve_standard(maf, map_kpa, rpm, displacement, iat)
         validity = self._classify_validity(ve_pct, pids, bucket, induction)
         return (ve_pct, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.REAL_SENSOR_FEED, validity)
 
@@ -147,7 +148,8 @@ class VEEngine:
         rpm = pids.get("engine_rpm")
         iat = pids.get("intake_air_temp_c")
 
-        if map_kpa is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
+        # T-AUD-840: no IAT, no VE (the 25.0 °C default was invented, T-AUD-674 D7)
+        if map_kpa is None or rpm is None or rpm == 0 or iat is None or displacement is None or displacement <= 0:
             return (None, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
         if rpm > 0 and map_kpa == 0.0:
@@ -157,7 +159,7 @@ class VEEngine:
         if target_ve is None:
             return (None, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, VEValidity.UNKNOWN)
 
-        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)
+        iat_k = iat + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15
         # wiki: §10.2 — MAP_ONLY emulation (corrected units)
         emulated_maf = (
             map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR
@@ -165,7 +167,7 @@ class VEEngine:
             * target_ve
         )
 
-        ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, 25.0 if iat is None else iat)
+        ve_pct = self._calc_ve_standard(emulated_maf, map_kpa, rpm, displacement, iat)
         # wiki: §6.4 UNKNOWN — no independent cross-check possible (emulated MAF algebraically cancels)
         validity = VEValidity.UNKNOWN
         return (ve_pct, NodeMAFStatus.VIRTUAL_EMULATION, NodeMAPStatus.REAL_SENSOR_FEED, validity)
@@ -185,7 +187,8 @@ class VEEngine:
         rpm = pids.get("engine_rpm")
         iat = pids.get("intake_air_temp_c")
 
-        if maf is None or rpm is None or rpm == 0 or displacement is None or displacement <= 0:
+        # T-AUD-840: no IAT, no VE (the 25.0 °C default was invented, T-AUD-674 D7)
+        if maf is None or rpm is None or rpm == 0 or iat is None or displacement is None or displacement <= 0:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)
 
         if rpm > 0 and maf == 0.0:
@@ -195,14 +198,14 @@ class VEEngine:
         if target_ve is None:
             return (None, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, VEValidity.UNKNOWN)
 
-        iat_k = (25.0 if iat is None else iat) + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15; 25.0 °C default: design parameter, no wiki source (T-AUD-706)
+        iat_k = iat + K_OFFSET  # wiki: OBDLab_KG_Wiki.md §10.1 — IAT + 273.15
         # wiki: §10.2 — MAF_ONLY back-calculation (corrected units)
         inferred_map = (
             maf * R_GAS * iat_k
             / ((rpm / 60.0) * (displacement / 2.0) * MM_AIR * target_ve)
         )
 
-        ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, 25.0 if iat is None else iat)
+        ve_pct = self._calc_ve_standard(maf, inferred_map, rpm, displacement, iat)
         # wiki: §6.4 UNKNOWN — no independent cross-check possible (back-calculated MAP algebraically cancels)
         validity = VEValidity.UNKNOWN
         return (ve_pct, NodeMAFStatus.REAL_SENSOR_FEED, NodeMAPStatus.BACK_CALCULATED, validity)
