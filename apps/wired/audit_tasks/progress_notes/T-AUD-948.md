@@ -77,3 +77,13 @@ No code changed. Self-review of the deliverables:
 - No engine run is cited. The checks come from `check_case.py` on a scratch draft that holds only card values.
 - Risk: DROP for all 27 removes the S11 candidates from v7. That follows the Context rule (keep a wrong expected value
   out of v7). LIB-P_005 is the case nearest to viable (U and R only); its line says what would reopen it.
+
+## Finish-line addendum
+
+- A6. Cowork commit `91c52be6` ("SPEC (g) R-IDLE; slice tasks 941-955 (not 948) regenerated") landed on the branch
+  between BASE `2a8b5b6a` and commit 1, so `git log 2a8b5b6a..HEAD` also lists it. It is not mine. My commits are
+  `563bdf89` and `d1587095` (and the addendum commit), and `git show --stat` names only my four paths. R-IDLE sets `rpm`
+  from the case's `vin_idle_rpm_low` as a FIX. S11 candidates have no v6 row and their cards give no VIN data
+  (`grep -c vin_idle_rpm_low cases_petrol.html` = 0), so R-IDLE gives no rpm here. It does not touch the missing ECT
+  or reason U. No verdict changes. `check_slice.py 11` re-run on the new SPEC: `verdicts 27/27 missing 0 dup 0 extra 0`,
+  `csv bad 0`, exit 0.

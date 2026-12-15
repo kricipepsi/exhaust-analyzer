@@ -55,7 +55,7 @@ Scratch, outside the clone and not committed: `C:/4DApp/recheck/T-AUD-948/draft.
 | # | status | evidence |
 |---|---|---|
 | 1 | MET | Steps 1-3 print the after-states above; step 4 prints nothing for this row's files after commit 2. |
-| 2 | MET | `git diff --stat 2a8b5b6a..HEAD` names only the four `### Files to touch ###` paths. |
+| 2 | MET | `git show --stat 563bdf89 d1587095` (and the addendum commit) name only the four `### Files to touch ###` paths. `git diff 2a8b5b6a..HEAD` also shows Cowork's commit `91c52be6`, which is not this row's (see Git). |
 
 ## Decisions the task did not specify
 - The candidates have no v6 row, so R3 step 2 ran on a scratch draft built from the first petrol "Representative
@@ -92,4 +92,17 @@ None existed: `git status --porcelain` was empty at the first action.
   right is a wiki or source question.
 
 ## Git
-Filled in after commit 2 (below).
+BASE `2a8b5b6a`. `git -C repo branch --show-current`:
+```
+audit-T-AUD-fixes-20261211
+```
+`git -C repo log --oneline 2a8b5b6a..HEAD` (before the addendum commit, which adds one more `audit(T-AUD-948)` line):
+```
+d1587095 audit(T-AUD-948): progress note and RESULT for S11 viability
+563bdf89 audit(T-AUD-948): S11 viability verdicts (27 DROP) and header-only S11.csv
+91c52be6 T-AUD-938..940 accepted; SPEC (g) R-IDLE; slice tasks 941-955 (not 948) regenerated; T-AUD-957 registered
+```
+`91c52be6` is Cowork's commit. It landed on the branch while this row ran, and it is not this row's. It adds SPEC (g)
+R-IDLE. That ruling does not change an S11 verdict: candidates have no `vin_idle_rpm_low` (no v6 row, and 0 hits in
+`cases_petrol.html`), and the missing ECT and reason U stay (note A6). `check_slice.py 11` re-run after it:
+`verdicts 27/27 missing 0 dup 0 extra 0`, `csv bad 0`. `git status --porcelain` after commit 2: empty.
