@@ -182,8 +182,8 @@ def test_tie_break_deterministic(monkeypatch: pytest.MonkeyPatch, ontology: dict
     ]
 
 
-def test_fallback_emits_no_fault(ontology: dict) -> None:
-    """A no-match reading emits the no_fault family under the fallback ceiling."""
+def test_fallback_emits_no_family(ontology: dict) -> None:
+    """A no-match reading is UNCLASSIFIED and emits no family (restated by T-AUD-831; was no_fault <= 0.5)."""
     no_match_ontology = deepcopy(ontology)
     no_match_ontology["faults"] = {}
 
@@ -194,9 +194,7 @@ def test_fallback_emits_no_fault(ontology: dict) -> None:
         no_match_ontology,
     )
 
-    assert len(result) == 1
-    assert result[0][0] == "no_fault"
-    assert result[0][1] <= 0.5
+    assert result == []
 
 
 def test_does_not_normalise_to_one(

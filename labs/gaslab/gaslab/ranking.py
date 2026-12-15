@@ -11,12 +11,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
+from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.family_map import SIGNATURE_TO_FAMILY
 from gaslab.rule_engine import (
     _GAS_KEYS,
     _candidate_rank,
+    _cranking_signature,
     _definitive_match,
     _matching_fault_candidates,
     _resolve_candidates,
@@ -182,10 +183,10 @@ def _candidate_score(
 def _fallback_score() -> CandidateScore:
     """Return the absence-of-match fallback candidate.
 
-    Source: ``GAS_WIKI §10.5``.
+    Source: ``GAS_WIKI §10.5``; UNCLASSIFIED as ``classify()`` rule 8 (T-AUD-374, T-AUD-831), not NORMAL_OPERATION.
     """
     return CandidateScore(
-        signature=ChemicalSignature.NORMAL_OPERATION,
+        signature=ChemicalSignature.UNCLASSIFIED,
         match_type=MatchType.FALLBACK,
         specificity=float("inf"),
         corroborating_channels=0,
@@ -220,7 +221,13 @@ def rank_candidates(
     """
     faults = ontology.get("faults", {})
 
-    definitive = _definitive_match(reading, dna, engine_state, ontology, block_test_passed, reading_high)
+    # T-AUD-831: Step 0 as classify() does — wiki: GAS_WIKI §4.14 (cranking), vocab: GAS_VOCABULARY §7 (cold)
+    if engine_state == EngineStateBucket.CRANKING:
+        definitive = _cranking_signature(reading)
+    elif engine_state == EngineStateBucket.COLD_OPEN_LOOP_INVALID:
+        definitive = (ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID)
+    else:
+        definitive = _definitive_match(reading, dna, engine_state, ontology, block_test_passed, reading_high)
     if definitive is not None:
         signature, _validity = definitive
         if signature.value not in faults:
@@ -270,7 +277,9 @@ def classify_top3(
         block_test_passed,
         reading_high,
     ):
-        family = SIGNATURE_TO_FAMILY[candidate.signature]
+        family = SIGNATURE_TO_FAMILY.get(candidate.signature)
+        if family is None:
+            continue  # UNCLASSIFIED has no family: no box decides the reading (T-AUD-831)
         row = (
             _clamped_confidence(candidate, dna_tier),
             candidate.specificity_inverse,
