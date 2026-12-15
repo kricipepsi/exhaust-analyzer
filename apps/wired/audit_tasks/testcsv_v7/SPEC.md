@@ -732,3 +732,13 @@ T-AUD-937 must apply: `basic` (vehicle era 2010-2020, outside the full 1990-2010
 | FF-21 | `library/cases/FFFT$06.md` | Cold-Start-Only Intrinsic Leaks (e.g., Plastic Intake Manifold Shrinkage) | cold-start diagnosis (scope) |
 | FF-35 | `library/cases/FFFT$06.md` | Diesel Particulate Filter (DPF) High Soot Loading Threshold | diesel after-treatment (petrol only) |
 | FF-44 | `library/cases/FFFT$06.md` | Selective Catalytic Reduction (SCR) Reductant Quality Degradation (DEF Fluid) | diesel after-treatment (petrol only) |
+
+## (g) Cowork rulings after the first slices
+
+- **R-IDLE (2026-12-15, at the T-AUD-939 review).** T-AUD-845 rejects an OBD frame without `rpm`; 194 v6 rows with
+  OBD data have no `rpm`, and 125 of them carry `vin_idle_rpm_low` (the vehicle's registry idle speed). When the case
+  document describes an idle reading and states no rpm, set `rpm` to `vin_idle_rpm_low` as a FIX; cite the document's
+  idle statement and the column. `ff_rpm` is never used for this (a freeze frame is another moment). With no
+  `vin_idle_rpm_low`, or a document that gives no idle condition, the case stays DROP for `O_REQUIRED`. Lost
+  alternative: DROP every case without `rpm` (it drops cases that match a primary-cited card in every other value,
+  for example ECU-001).
