@@ -22,8 +22,7 @@ _DROPPED = (
     "pre_post_cat_co_delta_pct",
 )
 
-# T-AUD-984 decides these two keys
-_KNOWN_ORPHANS = {"maf", "downstream_o2_v"}
+_KNOWN_ORPHANS: set[str] = set()
 
 _SHIM_READER = re.compile(r'obs\.obd_pids\.get\("([^"]+)"\)')
 

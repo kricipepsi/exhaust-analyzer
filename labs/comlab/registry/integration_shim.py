@@ -329,7 +329,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     # --- C4 signal pack columns ---
     "co2_idle_pct": (("obd", "co2_idle_pct"),),
     "tailpipe_o2_elevation_pct": (("obd", "tailpipe_o2_elevation_pct"),),
-    "downstream_o2_v": (("obd", "downstream_o2_v"),),
     "propane_trim_shift_pct": (("obd", "propane_trim_shift_pct"),),
     # --- C9 signal pack columns ---
     "readiness_supported_complete_bool": (("obd", "readiness_supported_complete_bool"),),
@@ -352,7 +351,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "ltft_b1": (("obd", "longft1"), ("ff", "long_term_ft1")),
     # T-AUD-801 (D10): live OBD coolant temp and MAF first, freeze-frame fallback.
     "ect_c": (("obd", "coolant_temp_c"), ("ff", "coolant_temp_c")),  # wiki: OBDLiveDataPayload.coolant_temp_c / FreezeFrameRecord.coolant_temp_c
-    "maf": (("obd", "mass_airflow_gps"), ("ff", "maf_gps")),  # wiki: OBDLiveDataPayload.mass_airflow_gps / FreezeFrameRecord.maf_gps (g/s)
     # --- Freeze-frame only (sanitized["request"].dtc_lab_output.freeze_frame) ---
     "map_kpa": (("ff", "manifold_pressure_kpa"),),  # wiki: FreezeFrameRecord.manifold_pressure_kpa
     "rpm": (("ff", "engine_rpm"),),  # wiki: FreezeFrameRecord.engine_rpm
