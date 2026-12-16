@@ -145,11 +145,12 @@ def _deposit_misfire_cleared(
     reading_high: GasReading | None,
     ontology: dict,
 ) -> bool:
-    """Return False when the reading is in the entry's deposit-misfire band with no clearing 2500 RPM reading.
+    """Return True only when the reading is in the entry's deposit-misfire band and a 2500 RPM reading clears it.
 
-    The closed-loop band (``closed_loop_lambda_max``, ``closed_loop_o2_max``) needs no high-idle reading. Above it
-    the candidate stays only when a VALID high-idle reading clears: λ inside the NORMAL_OPERATION band, HC and O2
-    below the idle values. An entry without ``clears_at_2500_rpm`` or the two band keys is not gated.
+    The closed-loop band (``closed_loop_lambda_max``, ``closed_loop_o2_max``) is excluded: idle gas there is not
+    specific, with or without a high-idle reading (T-AUD-988 correction 2, MW-009). Above it the candidate stays only
+    when a VALID high-idle reading clears: λ inside the NORMAL_OPERATION band, HC and O2 below the idle values. An
+    entry without ``clears_at_2500_rpm`` or the two band keys is not gated.
 
     Source: ``GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON`` (T-AUD-988).
     """
@@ -158,7 +159,7 @@ def _deposit_misfire_cleared(
     if not entry.get("clears_at_2500_rpm") or lambda_max is None or o2_max is None:
         return True
     if lambda_chem(reading) <= lambda_max and reading.o2 <= o2_max:
-        return True
+        return False  # T-AUD-988 correction 2: the closed-loop band alone is not specific
     if reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID:
         return False  # T-AUD-988 correction 1 N1: an INVALID high-idle reading is no clearing evidence
     normal_lambda = ontology["faults"]["NORMAL_OPERATION"]["signature"]["lambda"]

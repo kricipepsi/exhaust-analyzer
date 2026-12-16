@@ -223,6 +223,13 @@ def _collect_reachable(
     chem, _ = classify(o2_low_probe, dna_variants[0], engine_state, ontology, fuel_trim=15.0)
     seen.add(chem.value)
 
+    # High-idle-gated: GDI_INTAKE_VALVE_CARBON (T-AUD-988 correction 2). Claimed only in the deposit-misfire band
+    # with a clearing VALID 2500 RPM reading. Idle λ 1.1337, high idle λ 1.0071; GDI DNA.
+    gdi_carbon_probe = GasReading(hc=310, co=0.3, co2=13.0, o2=3.0, nox=300)
+    gdi_carbon_high = GasReading(hc=60, co=0.2, co2=14.8, o2=0.3, nox=400)
+    chem, _ = classify(gdi_carbon_probe, dna_variants[1], engine_state, ontology, reading_high=gdi_carbon_high)
+    seen.add(chem.value)
+
     return seen
 
 

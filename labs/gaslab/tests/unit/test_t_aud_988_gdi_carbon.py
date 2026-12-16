@@ -1,9 +1,10 @@
 """T-AUD-988: GDI_INTAKE_VALVE_CARBON on its T-AUD-968 bounds; the deposit-misfire band needs 2500 RPM evidence.
 
 R1 moves the box to GASWIKI-06A FAULT_GDI_INTAKE_VALVE_CARBON (RULING_963 Q11): o2 max 4.5, lambda 0.98-1.25.
-R2: the closed-loop band (lambda <= 1.03, o2 <= 1.5) matches with idle gas alone; the deposit-misfire band keeps the
-candidate only when a VALID high-idle reading "clears" (lambda inside the NORMAL_OPERATION band, HC and O2 below the
-idle values). Plan: progress note T-AUD-988; correction 1 (S1 hc 310, N1 an INVALID high-idle reading is no evidence).
+R2 (correction 2): the closed-loop band (lambda <= 1.03, o2 <= 1.5) drops the candidate, with or without a high-idle
+reading (MW-009). The deposit-misfire band keeps it only when a VALID high-idle reading "clears" (lambda inside the
+NORMAL_OPERATION band, HC and O2 below the idle values). Plan: progress note T-AUD-988; correction 1 (S1 hc 310, N1 an
+INVALID high-idle reading is no evidence); correction 2 (closed-loop band excluded).
 """
 
 from __future__ import annotations
@@ -55,9 +56,10 @@ def _classify(ontology: dict, fuel: str, reading: GasReading, reading_high: GasR
     return chem
 
 
-@pytest.mark.parametrize(("fuel", "is_gdi_carbon"), [("GDI", True), ("PORT_INJECTION", False)])
-def test_a_closed_loop_band_needs_no_high_idle(ontology: dict, fuel: str, is_gdi_carbon: bool) -> None:
-    assert (_classify(ontology, fuel, _CLOSED_LOOP, None) == _GDI_CARBON) is is_gdi_carbon
+@pytest.mark.parametrize("reading_high", [None, _CLEARING_HIGH], ids=["no_high", "clearing_high"])
+def test_a_closed_loop_band_is_not_gdi_carbon(ontology: dict, reading_high: GasReading | None) -> None:
+    """Correction 2: idle gas in the closed-loop band is not specific, even with a clearing high idle."""
+    assert _classify(ontology, "GDI", _CLOSED_LOOP, reading_high) != _GDI_CARBON
 
 
 @pytest.mark.parametrize(("fuel", "is_gdi_carbon"), [("GDI", True), ("PORT_INJECTION", False)])
