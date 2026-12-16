@@ -270,9 +270,61 @@ recorded as a soft finding for a Cowork ruling.
 - Finding: the apps/wired MW-009 regression (above).
 Verdict: CLEAN for the code; one behavioural finding is open for a ruling.
 
+## Correction 2 (result revision, redispatch 3)
+
+Start state: clean tree, branch `audit-T-AUD-fixes-20261211`, HEAD `f8e912b1` (Cowork's correction commit).
+Ruling: the closed-loop band (λ <= `closed_loop_lambda_max`, o2 <= `closed_loop_o2_max`) drops GDI_INTAKE_VALVE_CARBON,
+with or without a high-idle reading. The fault is claimed only in the deposit-misfire band with a clearing VALID
+high-idle reading.
+
+Changes (commit `f4d4b796`, on top of the earlier commits; no history rewritten):
+- `resolution._deposit_misfire_cleared`: the closed-loop branch returns False, not True. The docstring says why.
+- Ontology: the comments on the two `closed_loop_*` keys now say they mark the excluded band.
+- Test (a) is renamed `test_a_closed_loop_band_is_not_gdi_carbon`. It runs on GDI DNA with no high reading and with the
+  (b) clearing high reading, and expects not GDI_INTAKE_VALVE_CARBON in both. The PORT_INJECTION (a) case was replaced
+  by these two, so n stays 18.
+- One high-idle-gated probe each in `test_rule_engine_reachability._collect_reachable` (`dna_variants[1]`, GDI) and
+  `test_validators.test_chemical_signature_30_values_emit` (`dna_gated`, GDI): the (b) reading with its clearing
+  `reading_high`, labelled like the trim-gated probe. `DEFERRED_UNREACHABLE` is unchanged.
+
+Red gate: with the correction-1 code (closed-loop pass-through, the first mutant below), both (a) cases fail. Before
+the probes were added, the gaslab suite gave `2 failed, 558 passed`: the two reachability tests, as Cowork predicted.
+
+Mutants (in memory):
+- Restore the closed-loop pass-through: 2 failed (both (a) cases).
+- Drop the R2 gate: 5 failed ((a) x2, (c), (d), (g)).
+- Drop the clearing test: 1 failed ((d)).
+- Drop the validity check: 1 failed ((g)).
+- Revert R1: 4 failed ((b)[GDI], 3 x (e)).
+
+## VERIFICATION GATE (after correction 2)
+
+| step | expected after | observed |
+|---|---|---|
+| 1 | `18 passed` | `18 passed in 0.43s` |
+| 2 | `560 passed, 1 skipped, 4 deselected` | `560 passed, 1 skipped, 4 deselected in 32.31s` |
+| 3 | two R1 lines and the R2 keys | lines 337, 338, 343, 345 |
+| 4 | nothing for this row's code files after the commit | empty after `f4d4b796` |
+| 5 | apps/wired `322 passed` | `322 passed in 31.57s` |
+
+No `failed` or `error` line appears in any step. Other consumer suites: `labs/comlab` 1293 passed, 5 skipped;
+`registry/tests` 774 passed, 5 skipped (`case_library.html` restored); `apps/ui tests` 169 passed; `apps/wired
+v7/tests` 61 passed. ruff passes on all four `.py` files. `ruff --select S` reports nothing for `resolution.py`.
+pyright gives 0 errors, the `diagnose` import is ok, and the anti-orphan check is unchanged (the keys are read by the
+helper). The MW-009 regression (blocker 02) is gone: step 5 is `322 passed`.
+Verdict: **CLEAN**.
+
+## CODE REVIEW (after correction 2)
+
+- Scope: each changed line traces to correction 2. The ontology edit is comments only, inside the GDI entry.
+- Provenance: no new literal. The probe readings are the (b) values already pinned in the test file.
+- Tests: the probes follow the trim-gated probe's pattern. Nothing was added to `DEFERRED_UNREACHABLE`.
+Verdict: CLEAN.
+
 ## Time
 
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | precheck + plan | 2026-12-16T09:54:20Z | 2026-12-16T10:00:47Z | 6 | ABSENT |
 | redispatch implement + verify | 2026-12-16T10:03:58Z | 2026-12-16T10:12:50Z | 8 | ABSENT |
+| correction 2 implement + verify | 2026-12-16T10:18:13Z | 2026-12-16T10:22:31Z | 4 | ABSENT |
