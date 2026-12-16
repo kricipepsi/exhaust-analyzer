@@ -205,12 +205,12 @@ faults:
       field: "emissions.has_catalyst"
       value: true                    # vocab: GAS_VOCABULARY §3.1
     signature:
-      hc:  { min: 75,  max: 125 }    # wiki: GAS_WIKI §7.9
-      co:  { min: 0.5, max: 0.9 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band
-      co2: { min: 13.5, max: 14.5 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band
-      o2:  { min: 0.3, max: 0.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band
+      hc:  { min: 75,  max: 400 }    # wiki: GAS_WIKI §7.9; T-AUD-972 (963-Q13)
+      co:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band; T-AUD-972 (963-Q13)
+      co2: { min: 12.5, max: 14.7 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band; T-AUD-972 (963-Q13)
+      o2:  { min: 0.3, max: 1.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band; T-AUD-972 (963-Q13)
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.9 — normal
-      lambda: { min: 0.995, max: 1.005 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency
+      lambda: { min: 0.98, max: 1.02 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-972 (963-Q13)
 
   # --- §7.10 ---------------------------------------------------------------
   CATALYST_OVERWHELMED:

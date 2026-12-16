@@ -198,8 +198,9 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
     # T-AUD-835 (673 D15): a one-sided or shared gate no longer hides a pair. These pairs surfaced; each pair's
     # gate passes on some vehicle where both survive. Resolution (a differentiator edge or a reasoned entry) is owed
     # in row T-AUD-934. Exact match: a new pair fails here, and a resolved pair must leave this set.
+    # T-AUD-972: R1 widened CATALYST_NOT_LIGHTING_OFF (963-Q13); the specificity gap (ratio 0.36 < 0.95) resolves
+    # its TIMING_RETARDED pair, so that pair left this set.
     gate_exposed_t_aud_934 = {
-        ("CATALYST_NOT_LIGHTING_OFF", "TIMING_RETARDED"),
         ("CATALYST_OVERWHELMED", "GDI_INTAKE_VALVE_CARBON"),
         ("COOLANT_LEAK_INTERNAL", "EGR_STUCK_OPEN"),
         ("EGR_STUCK_CLOSED", "TIMING_OVER_ADVANCED"),

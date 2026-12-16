@@ -60,10 +60,12 @@ def iter_edge_probes() -> Iterator[GasReading]:
     yield GasReading(hc=600, co=5.0, co2=9.0, o2=0.15, nox=25)  # wiki: GAS_WIKI §7.19
 
     # WORN_ENGINE — wiki: GAS_WIKI §7.16
-    # Escapes FLAT_CAMSHAFT (hc > 100), WORN_VALVE_SEALS (narrower box wins on specificity),
+    # Escapes FLAT_CAMSHAFT (hc > 100), WORN_VALVE_SEALS (co > 0.5),
     # WORN_PISTON_RINGS (hc > 100), and TIMING_RETARDED (nox > 50).
-    # co kept low (0.15) to preserve lambda ≈ 0.972 inside co2 11.0-14.4.
-    yield GasReading(hc=260, co=0.15, co2=14.0, o2=0.30, nox=65)  # wiki: GAS_WIKI §7.16
+    # T-AUD-972: co 0.6 is the §7.16 slight CO increase, above WORN_VALVE_SEALS co max 0.5 (§7.21 low), so the
+    # probe no longer rests on a specificity tie; o2 0.25 stays below CATALYST_NOT_LIGHTING_OFF o2 min 0.3.
+    # Lambda ≈ 0.984, inside 0.97-1.03.
+    yield GasReading(hc=260, co=0.6, co2=14.0, o2=0.25, nox=65)  # wiki: GAS_WIKI §7.16
 
     # WORN_VALVE_SEALS — wiki: GAS_WIKI §7.21
     # Escapes FLAT_CAMSHAFT and WORN_PISTON_RINGS (hc > 100),
