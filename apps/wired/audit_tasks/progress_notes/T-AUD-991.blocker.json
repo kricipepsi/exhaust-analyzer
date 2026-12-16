@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-991",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-991_ranking_o2_low_trim_991(2).md",
+  "date": "2026-12-16",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "The Verification step 2 after-state (542 passed) needs a write to tests/unit/test_t_aud_673_d12_rank_passes_dna.py, which Files to touch does not list. That test calls classify() with fuel_trim=15.0 but rank_candidates() with no trim, so it relied on the gap R1 closes. After R1 the no-trim ranked list is ['RICH_MIXTURE'], exactly as classify() gives with no trim. Also an UNRUN-GATE: the after-state count was not measured.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-991_ranking_o2_low_trim_991(2).md:112",
+      "task_says": "- Step 2: base `518 passed, 1 skipped, 4 deselected`; after: `542 passed, 1 skipped, 4 deselected`.",
+      "tree_says": "labs/gaslab/tests/unit/test_t_aud_673_d12_rank_passes_dna.py:27:    ranked = [c.signature for c in rank_candidates(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology)]",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|^E  |passed'",
+      "settling_output": "E       AssertionError: assert <ChemicalSignature.O2_SENSOR_BIASED_LOW: 'O2_SENSOR_BIASED_LOW'> in [<ChemicalSignature.RICH_MIXTURE: 'RICH_MIXTURE'>]\nFAILED tests/unit/test_t_aud_673_d12_rank_passes_dna.py::test_ranked_candidates_agree_with_classify\n1 failed, 541 passed, 1 skipped, 4 deselected",
+      "severity": "soft",
+      "chosen_interpretation": "Kept R1 and the new test as specified and did not edit the T-AUD-673 test (outside the write scope). Step 2 is recorded as 1 failed, 541 passed. The likely correction is one argument: pass fuel_trim=15.0 to rank_candidates at test_t_aud_673_d12_rank_passes_dna.py:27. A probe shows that rank_candidates for that reading then gives ['O2_SENSOR_BIASED_LOW'].",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline and base Verification recorded (518 passed, 1 skipped, 4 deselected; parity file absent)",
+    "New test test_t_aud_991_ranking_trim_parity.py: 15 failed, 9 passed on BASE, 24 passed after R1",
+    "R1 import and call in ranking.py; grep count 2",
+    "Probe of the T-AUD-673 reading: no trim -> ['RICH_MIXTURE'], fuel_trim=15.0 -> ['O2_SENSOR_BIASED_LOW']"
+  ],
+  "not_done": [
+    "test_t_aud_673_d12_rank_passes_dna.py still fails; the gaslab suite is 1 failed, 541 passed, not 542 passed"
+  ],
+  "cheats_declined": [
+    "Did not edit or deselect the T-AUD-673 test",
+    "Did not weaken the new parity test"
+  ],
+  "dispatch_rounds_spent": 1
+}
