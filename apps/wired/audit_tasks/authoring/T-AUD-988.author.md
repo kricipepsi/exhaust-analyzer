@@ -29,3 +29,4 @@ T-AUD-988: GDI_INTAKE_VALVE_CARBON at its 963-Q11 bounds; misfire band needs a c
 skipped, plan-gated: Plan REQUIRED.
 
 ### Correction history ###
+- 2026-12-16 plan approved with correction 1: S1 (hc 310) upheld; N1 invalid reading_high is not clearing (case g). Opus 5.5 medium plan review PROCEED. Lost: promotion rule over LEAN_MIXTURE (rank is T-AUD-987).
