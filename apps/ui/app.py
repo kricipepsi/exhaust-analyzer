@@ -294,7 +294,7 @@ if "monitors" not in st.session_state:
 # under "_kept_<key>" while the widget exists, and restore it before the widget is re-created.
 GAS_WIDGET_KEYS = (
     "gas_hc", "gas_co", "gas_co2", "gas_o2", "gas_nox", "gas_lambda",
-    "gas_hc_high", "gas_co_high", "gas_co2_high", "gas_o2_high", "gas_nox_high", "gas_lambda_high",
+    "gas_hc_high", "gas_co_high", "gas_co2_high", "gas_o2_high", "gas_nox_high",
 )
 for _gas_key in GAS_WIDGET_KEYS:
     if _gas_key in st.session_state:
