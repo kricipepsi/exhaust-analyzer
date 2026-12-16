@@ -93,8 +93,8 @@ Three runtime targets bind every release:
    `comlab/config/`).
 3. **Cold-boot time ≤ 1.5 s** from process start to ready-to-serve.
 
-A release that fails any of the three is a release blocker, not a
-warning.
+A release that fails any of the three is a release blocker, not a warning. **Not implemented (T-AUD-18c):**
+no CI job measures the three budgets today; they are targets.
 
 ---
 
@@ -460,7 +460,7 @@ code on the first failure with a one-line "fix this" hint.
 
 The PR cannot merge until:
 
-- the CI workflow (`comlab-validate`) is green, AND
+- the CI workflow (`comlab-validate`) is green (**not implemented, T-AUD-18c**: the workflow does not exist), AND
 - two reviewers approve, AND
 - at least one of the two has `CODEOWNERS` on the file path being
   changed (registry vs. each KG family file gets a different
