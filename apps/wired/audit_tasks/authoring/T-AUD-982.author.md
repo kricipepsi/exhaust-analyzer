@@ -42,3 +42,5 @@ T-AUD-982: EGR_STUCK_OPEN CO 0-2.5 (963-Q18); band above 0.5 only with a normali
 skipped, plan-gated: run only on a trigger (contradiction grep hit or patched task).
 
 ### Correction history ###
+
+- 2026-12-16 plan approved (correction 1): R4 option B; second model PROCEED.
