@@ -73,11 +73,14 @@ def test_l1_no_ceiling_hard_cap(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_l1_never_lower_base_weight_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Pre-lift 0.85 above ceiling 0.80 (VL-003 shape): ranks 0.95, reports 0.85. Kills: cap = bare ceiling."""
-    verdict, scored = _route(monkeypatch, _router([_rule("NF-002", 0.85, 0.80)]))
-    assert scored["NF-002"]["score"] == pytest.approx(0.95)
-    assert scored["NF-002"]["report_cap"] == pytest.approx(0.85)
-    assert verdict["confidence_score"] == pytest.approx(0.85)
+    """Base equal to ceiling 0.80: ranks 0.90, reports 0.80.
+
+    T-AUD-869 re-pin (R3, soft SCOPE): the old input, base 0.85 over ceiling 0.80 (the VL-003 shape), no longer
+    validates as a Rule. The nearest valid input is base equal to the ceiling."""
+    verdict, scored = _route(monkeypatch, _router([_rule("NF-002", 0.80, 0.80)]))
+    assert scored["NF-002"]["score"] == pytest.approx(0.90)
+    assert scored["NF-002"]["report_cap"] == pytest.approx(0.80)
+    assert verdict["confidence_score"] == pytest.approx(0.80)
 
 
 def test_no_winner_reaches_translation_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:

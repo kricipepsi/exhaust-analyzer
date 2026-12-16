@@ -95,10 +95,12 @@ def test_never_lower_router(monkeypatch: pytest.MonkeyPatch) -> None:
     """Pre-lift 0.85 above ceiling 0.80: L1 ranks 0.95, L4 ranks 1.0, the verdict reports 0.85.
 
     Kills: a shim cap from the bare ceiling (0.80), and a router clamp to the bare ceiling.
+    T-AUD-869 re-pin (R3, soft SCOPE): base 0.85 over ceiling 0.80 no longer validates, so the rule has base equal to
+    its ceiling and the 0.85 pre-lift comes from evidence (the raw score), which is how it arises on a valid rule.
     """
     router = FaultAtlasRouter(PowerLossAnalytics())
     tag, family = _discriminator_entry(router)
-    _install_shim(monkeypatch, [(_rule("ZZ-001", family, 0.85, 0.80), None, 0.95)])
+    _install_shim(monkeypatch, [(_rule("ZZ-001", family, 0.80, 0.80), 0.85, 0.95)])
     out = router.route(_sanitized(routing_tags=[tag]))
     assert out.diagnostic_verdict.confidence_score == pytest.approx(0.85)
 
