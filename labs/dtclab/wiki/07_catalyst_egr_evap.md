@@ -123,3 +123,7 @@ secondary P0172/P0175 — at the extreme an AFR below 9:1 that prevents starting
 - **P0455** — Confirmed DTC indicating EVAP System Gross Leak Detected. Consumer: `dtclab/config/routing_tag_map.yaml`.
 
 
+## Purge vapour and lambda (T-AUD-980)
+
+Purge flow must be controlled: a **1% concentration of fuel vapour** in the intake air **shifts lambda by about
+20%** (Denton p. 137, library page marker). This is why an uncontrolled (stuck-open) purge shows as the rich shift above.

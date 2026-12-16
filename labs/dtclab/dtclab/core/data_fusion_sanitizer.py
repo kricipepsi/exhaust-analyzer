@@ -106,12 +106,18 @@ class DataFusionSanitizer:
             historical_context = HistoricalFaultContext.UNKNOWN
 
         # Step 4 — Mode $06 evaluation (T-P0-6)
+        # The DNA era feeds the MONITOR_ABORTED gate; no DNA view keeps the default None (T-AUD-675 D3).
+        # monitor_incomplete stays at its default False: sanitize has no source for it.
+        euro_emission_category = (
+            self._dna_view.euro_emission_category if self._dna_view is not None else None
+        )
         monitors: dict[str, Any] = {}
         for mid_key, margin_pct in raw_mode06.items():
             monitors[mid_key] = evaluate_monitor(
                 mid_key=mid_key,
                 margin_pct=margin_pct,
                 dictionary_path=_MODE06_DICTIONARY_PATH,
+                euro_emission_category=euro_emission_category,
             )
 
         # Step 5 — Routing tag mapping (T-P0-4)

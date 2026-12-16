@@ -296,8 +296,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "co2": (("gas", "gas_co2"),),  # wiki: GasLabPayload.gas_co2 (%)
     "nox": (("gas", "gas_nox"),),  # wiki: GasLabPayload.gas_nox (ppm)
     "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_hc (ppm)
-    "high_idle_co": (("gas", "high_idle_co"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_co (%)
-    "high_idle_lambda": (("gas", "high_idle_lambda"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_lambda
     "lambda_chem": (("gas", "lambda_chem"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.lambda_chem
     # --- OBD live (sanitized["obd_live_data"]) ---
     "obd_lambda": (("obd", "normalized_obd_lambda"),),  # wiki: OBDLiveDataPayload.normalized_obd_lambda
@@ -307,9 +305,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "stft_2500_pct": (("obd", "stft_2500_pct"),),
     "ltft_2500_pct": (("obd", "ltft_2500_pct"),),
     "catalyst_index_ratio": (("obd", "catalyst_index_ratio"),),
-    "mode06_catalyst_margin_pct": (("obd", "mode06_catalyst_margin_pct"),),
-    "pre_post_cat_hc_delta_ppm": (("gas", "pre_post_cat_hc_delta_ppm"),),
-    "pre_post_cat_co_delta_pct": (("gas", "pre_post_cat_co_delta_pct"),),
     "lambda_perception_delta": (("perception", "lambda_perception_delta"),),  # wiki: PerceptionContradictionResult.lambda_perception_delta — OBD λ − GASLab λ (signed)
     # --- C3 electrical-reference columns ---
     "koeo_map_baro_delta_kpa": (("obd", "koeo_map_baro_delta_kpa"),),
@@ -334,7 +329,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     # --- C4 signal pack columns ---
     "co2_idle_pct": (("obd", "co2_idle_pct"),),
     "tailpipe_o2_elevation_pct": (("obd", "tailpipe_o2_elevation_pct"),),
-    "downstream_o2_v": (("obd", "downstream_o2_v"),),
     "propane_trim_shift_pct": (("obd", "propane_trim_shift_pct"),),
     # --- C9 signal pack columns ---
     "readiness_supported_complete_bool": (("obd", "readiness_supported_complete_bool"),),
@@ -357,7 +351,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "ltft_b1": (("obd", "longft1"), ("ff", "long_term_ft1")),
     # T-AUD-801 (D10): live OBD coolant temp and MAF first, freeze-frame fallback.
     "ect_c": (("obd", "coolant_temp_c"), ("ff", "coolant_temp_c")),  # wiki: OBDLiveDataPayload.coolant_temp_c / FreezeFrameRecord.coolant_temp_c
-    "maf": (("obd", "mass_airflow_gps"), ("ff", "maf_gps")),  # wiki: OBDLiveDataPayload.mass_airflow_gps / FreezeFrameRecord.maf_gps (g/s)
     # --- Freeze-frame only (sanitized["request"].dtc_lab_output.freeze_frame) ---
     "map_kpa": (("ff", "manifold_pressure_kpa"),),  # wiki: FreezeFrameRecord.manifold_pressure_kpa
     "rpm": (("ff", "engine_rpm"),),  # wiki: FreezeFrameRecord.engine_rpm

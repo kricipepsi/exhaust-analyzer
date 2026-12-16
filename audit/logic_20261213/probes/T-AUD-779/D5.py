@@ -29,7 +29,14 @@ DEFS = {"labs/obdlab/obdlab/schemas/dna_view.py", "labs/obdlab/obdlab/schemas/__
 
 
 def main() -> int:
-    from obdlab.schemas.dna_view import ObdEmissionsView
+    if str(ROOT / "labs/obdlab") not in sys.path:
+        sys.path.insert(0, str(ROOT / "labs/obdlab"))
+    # Re-cut by Cowork (T-AUD-914): "no declaration" is the area row's other accepted fix.
+    import obdlab.schemas.dna_view as dv
+    if not hasattr(dv, "ObdEmissionsView"):
+        print("NOREPRO D5 ObdEmissionsView is no longer declared")
+        return 1
+    ObdEmissionsView = dv.ObdEmissionsView
 
     hits = references("ObdEmissionsView", DEFS)
     if not hits and "used by composition" in (ObdEmissionsView.__doc__ or ""):

@@ -33,7 +33,7 @@ def test_routing_notices_follow_the_flags() -> None:
         "Gas analyser inputs skipped because the symptom is 'vehicle won't start'.",
         "Live OBD PIDs skipped because the engine was not running.",
         "Mode $06 monitor section skipped — monitors are not ready when the engine is not running.",
-        "Cold-start hypothesis was active — some warm-only rules were down-weighted.",
+        "Cold-start symptom noted — the diagnosis is for a warm engine at idle; no rule was re-weighted.",
     ]
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render case library from curated corpus.
 
-Consumes corpus_curated.csv + corpus_meta.json.
+Consumes corpus_curated.csv.
 Emits a static, self-contained HTML case library grouped by family under docs/case_library.html.
 """
 
@@ -29,24 +29,12 @@ def main(output_path: Path | None = None) -> None:
     script_dir = Path(__file__).resolve().parent
     registry_dir = script_dir.parent
     csv_path = registry_dir / "corpus_curated.csv"
-    meta_path = registry_dir / "corpus_meta.json"
     if output_path is None:
         output_path = registry_dir / "docs" / "case_library.html"
     output_dir = output_path.parent
 
     # Ensure output directory exists
     output_dir.mkdir(parents=True, exist_ok=True)
-
-    # Read metadata to get counts
-    with open(meta_path, "r", encoding="utf-8") as f:
-        meta = json.load(f)
-
-    # Calculate expected family counts from metadata (where disposition is not drop)
-    meta_family_counts = {}
-    for c in meta["cases"]:
-        if c.get("disposition") != "drop":
-            fam = c.get("expected_top_fault_family") or ""
-            meta_family_counts[fam] = meta_family_counts.get(fam, 0) + 1
 
     # Read curated CSV cases
     cases = []

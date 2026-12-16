@@ -22,7 +22,12 @@ def test_ranked_candidates_agree_with_classify() -> None:
     """Kills: the dna argument dropped (ranking then sees no DNA-gated fault)."""
     reading = GasReading(hc=50, co=6.0, co2=9.5, o2=0.1, nox=20)
     ontology = load_ontology()
-    chem, _ = classify(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology)
-    ranked = [c.signature for c in rank_candidates(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology)]
+    # T-AUD-975: the reading is also RICH_MIXTURE; a positive fuel trim picks O2_SENSOR_BIASED_LOW
+    chem, _ = classify(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology, fuel_trim=15.0)
+    # T-AUD-991: rank_candidates applies the same trim rule, so it gets the same trim
+    ranked = [
+        c.signature
+        for c in rank_candidates(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology, fuel_trim=15.0)
+    ]
     assert chem == ChemicalSignature.O2_SENSOR_BIASED_LOW
     assert ChemicalSignature.O2_SENSOR_BIASED_LOW in ranked

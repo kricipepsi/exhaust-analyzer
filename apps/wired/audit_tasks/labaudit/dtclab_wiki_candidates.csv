@@ -746,3 +746,17 @@ C0744,wiki/00_INDEX.md,169,c2011864b3,,| `routing_tags` | `list[DTCRoutingTag]` 
 C0745,wiki/00_INDEX.md,170,9c1c72a8e3,,"| `mode_06_monitors` | `dict[str, Mode06MonitorResult]` — keys match `MID_<HEX>_TID_<HEX>` | `labs/dtclab/dtclab/schemas/payload.py:58` | no primary source; set by design (T-AUD-760) |"
 C0746,wiki/00_INDEX.md,171,4233e73d29,,| `historical_fault_context` | `HistoricalFaultContext` — load / thermal context at DTC storage moment | `labs/dtclab/dtclab/schemas/payload.py:61` | no primary source; set by design (T-AUD-760) |
 C0747,wiki/00_INDEX.md,172,86f6361a77,,| `freeze_frame` | `FreezeFrameRecord` — Mode `$02` snapshot at fault confirmation | `labs/dtclab/dtclab/schemas/payload.py:64` | no primary source; set by design (T-AUD-760) |
+C0748,wiki/05_fuel_air_metering.md,144,3afac149da,,"| Narrowband (zirconia) O₂, pre-cat | swings ≈ 0.2 V (lean) to ≈ 0.8 V (rich) | warm, closed loop | Denton p. 64 |"
+C0749,wiki/05_fuel_air_metering.md,145,fe9ab39c5f,,"| Narrowband O₂, full output span | ≈ 0.1 V to ≈ 0.9 V | warm, closed loop | Mari p. 70; Banish p. 41 |"
+C0750,wiki/05_fuel_air_metering.md,146,8243055d34,,| Narrowband O₂ at λ = 1 | ≈ 0.45 V | warm | Denton p. 110 |
+C0751,wiki/05_fuel_air_metering.md,147,7c23db550a,,"| Narrowband O₂ switching rate | ≈ 1 Hz | warm, closed loop | Denton p. 64 |"
+C0752,wiki/05_fuel_air_metering.md,148,940f81e4bb,,"| Narrowband O₂ switching rate by fuel system | ≈ 1/s feedback carburettor; 2–3/s TBI; 5–7/s multi-port | at 2,500 rpm | Banish p. 41 |"
+C0753,wiki/05_fuel_air_metering.md,149,a03caec1a7,,"| Post-cat O₂ with a healthy catalyst | steady ≈ 0.45 V | warm, closed loop | Mari p. 60 |"
+C0754,wiki/05_fuel_air_metering.md,150,aecc38c756,,| Hot-wire MAF output | 0.4–1 V | idle | Denton p. 109 |
+C0755,wiki/05_fuel_air_metering.md,151,d51d373e00,,| MAP output | ≈ 0.25 V at 0.17 bar to ≈ 4.75 V at 1.05 bar | 5 V supply | Denton p. 142 |
+C0756,wiki/05_fuel_air_metering.md,153,56c5fa0070,,"Sources: Denton, *Advanced Automotive Fault Diagnosis* (2nd ed.); Mari, *Car diagnostics*; Banish, *How to Tune and"
+C0757,wiki/05_fuel_air_metering.md,154,4074b2d368,,Modify Automotive Engine Management Systems* (2013). Library: `library/topics/07_obd_dtc_diagnostics/trade/` and
+C0758,wiki/06_ignition_misfire.md,132,d213e7d7e9,,"Misfire in excess of about **17% of the time** causes permanent catalyst damage (Denton p. 98, library page"
+C0759,wiki/06_ignition_misfire.md,133,229a5dd3a1,,"marker). This is a sustained average; the load-dependent Type A rates (45% idle, 5% at 80% load) stay as above."
+C0760,wiki/07_catalyst_egr_evap.md,128,f1bd326dc7,,Purge flow must be controlled: a **1% concentration of fuel vapour** in the intake air **shifts lambda by about
+C0761,wiki/07_catalyst_egr_evap.md,129,81eac29636,,"20%** (Denton p. 137, library page marker). This is why an uncontrolled (stuck-open) purge shows as the rich shift above."

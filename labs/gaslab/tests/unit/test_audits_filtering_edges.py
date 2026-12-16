@@ -33,13 +33,13 @@ def test_disjoint_state_sets_separate() -> None:
 def test_egr_dilution_overlaps_are_reported() -> None:
     """The F-C2-13 probe pairs are no longer hidden by EGR_DILUTION_MISFIRE's note-only edge.
 
-    T-AUD-506: the EGR CO box is 0.0-0.5 %, so the RICH_MISFIRE pair no longer overlaps.
-    The low-CO pairs are still reported; the rule engine gates the fault on requires_dtc.
+    T-AUD-506: the EGR CO box is 0.0-0.5 %. T-AUD-974 moved the RICH_MISFIRE co min to 0.5 %, so the pair
+    overlaps again on the co == 0.5 face and is reported. The rule engine gates the fault on requires_dtc.
     """
     ontology = load_ontology()
     overlaps = {frozenset(p) for p in find_overlaps(ontology)}
     uncovered = {frozenset(p) for p in find_uncovered_overlaps(ontology)}
-    assert frozenset({"EGR_DILUTION_MISFIRE", "RICH_MISFIRE"}) not in overlaps
-    assert frozenset({"EGR_DILUTION_MISFIRE", "RICH_MISFIRE"}) not in uncovered
+    assert frozenset({"EGR_DILUTION_MISFIRE", "RICH_MISFIRE"}) in overlaps
+    assert frozenset({"EGR_DILUTION_MISFIRE", "RICH_MISFIRE"}) in uncovered
     assert frozenset({"EGR_DILUTION_MISFIRE", "INCOMPLETE_COMBUSTION"}) in uncovered
     assert frozenset({"EGR_DILUTION_MISFIRE", "IGNITION_MISFIRE"}) in uncovered

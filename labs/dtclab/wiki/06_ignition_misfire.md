@@ -127,3 +127,7 @@ chunk `09`.
 - **misfire_severity_class** — Proposed enum classifying misfires by damage threat (Type A vs B). Status: PROPOSAL. Consumer: COMLab misfire fusion.
 - **catalyst_damage_imminent** — Proposed escalation flag triggered by active Type A misfire. Status: PROPOSAL. Consumer: COMLab routing.
 
+## Sustained misfire and catalyst damage (T-AUD-980)
+
+Misfire in excess of about **17% of the time** causes permanent catalyst damage (Denton p. 98, library page
+marker). This is a sustained average; the load-dependent Type A rates (45% idle, 5% at 80% load) stay as above.

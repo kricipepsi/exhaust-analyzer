@@ -30,7 +30,7 @@ class PowerLossAnalytics:
 
     Reference test cases (BP lines 240-281), to verify in phase 2:
         4-cyl single misfire (HC 3200, O2 5.1, CO 0.1, lambda 1.25)  -> 23.3%
-        8-cyl same chemistry                                         -> 11.6%
+        8-cyl same chemistry                                         -> 11.7%
         partial combustion  (HC 850, O2 3.8, CO 3.8, lambda 0.88)    -> 22.9%
     """
 

@@ -214,24 +214,6 @@ class GasLabPayload(BaseModel):
         return v
 
 
-class FreezeFramePIDs(BaseModel):
-    """Snapshot variables captured by the ECU when a DTC was set.
-
-    Modern cars produce these reliably. Legacy cars often do not — the
-    aggregator's fallback tree handles None defaults.
-    """
-
-    calculated_engine_load_pct: float = Field(0.0, ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1
-    freeze_frame_misfire_cylinder: int | None = None
-    freeze_frame_engine_rpm: int = Field(0, ge=0)
-    o2_voltage: float | None = Field(
-        default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7
-    )  # consumer: SF-001/002/003/007/009; freeze-frame b1s1 O2 voltage, not OBDLiveDataPayload analytics
-    o2_downstream: float | None = Field(
-        default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7
-    )  # consumer: SF-006; freeze-frame downstream O2 voltage, not OBDLiveDataPayload analytics
-
-
 # ---------------------------------------------------------------------------
 # DTCLab mirror types — JSON-only boundary, no cross-lab imports
 # ---------------------------------------------------------------------------
@@ -242,7 +224,7 @@ class FreezeFrameRecord(BaseModel):
 
     Mirror of DTCLab's ``FreezeFrameRecord`` (JSON-only boundary).
     12 mandatory PIDs (§12.1), 7 optional extended PIDs (§12.2),
-    6 derived symptom flags (§12.3).
+    7 derived symptom flags (§12.3).
 
     Source: DTC_VOCABULARY.md §12.
     """
@@ -337,9 +319,10 @@ class OBDLiveDataPayload(BaseModel):
     """Output fragment from the OBD Live Lab.
 
     Carries the computed analytics fields OBDLab produces and COMLab's
-    fault-atlas router consumes. Raw STFT/LTFT are replaced by the aggregated
+    fault-atlas router consumes. It also mirrors the raw bank 1 and bank 2 trims
+    (``shrtft1``/``longft1``/``shrtft2``/``longft2``, T-AUD-569) beside the aggregated
     ``total_trim_correction_delta`` — COMLab does not re-aggregate what OBDLab
-    already owns.
+    already owns (T-AUD-912).
 
     Consumers (F-C4-5, T-AUD-4p). ``FaultAtlasRouter.route()`` runs the registry-v2 path
     only; the v1 loop (``execute_triage_loop``) was retired in T-AUD-163:
@@ -381,7 +364,6 @@ class OBDLiveDataPayload(BaseModel):
     fuel_system_status: FuelSystemStatus | None = None
     # consumer: registry/integration_shim._open_loop (v2, T-COMA-13); the v1 fuel-system gate (enable_fuelsys_gate) is deleted
     # maf_status/map_status are not mirrored: no COMLab or registry reader (F-C4-5, T-AUD-4p).
-    freeze_frame_pids: FreezeFramePIDs | None = None
     mode06_catalyst_margin_pct: float | None = Field(default=None)
     catalyst_index_ratio: float | None = Field(default=None, ge=0.0)
     stft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2

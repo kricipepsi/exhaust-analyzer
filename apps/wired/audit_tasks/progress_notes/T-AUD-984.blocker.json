@@ -1,0 +1,29 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-984",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-984_logic_fix_dispatch_drop_alias_orphans_984(1).md",
+  "date": "2026-12-16",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Probe D13 already prints NOREPRO on BASE 131f7a99: it checks only the five keys T-AUD-889 dropped, not maf or downstream_o2_v.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-984_logic_fix_dispatch_drop_alias_orphans_984(1).md:102",
+      "task_says": "- Step 1: base `REPRO D13 ...`; after: `NOREPRO D13`.",
+      "tree_says": "NOREPRO D13",
+      "settling_command": "cd C:/4DApp/repo && C:/4DApp/.venv/Scripts/python.exe -X utf8 -I -B audit/logic_20261213/probes/T-AUD-672/D13.py 2>&1 | tail -1  # run on BASE 131f7a99 before the first edit; the probe source reads only _TARGET_DEAD (five keys, no maf or downstream_o2_v)",
+      "settling_output": "NOREPRO D13",
+      "severity": "soft",
+      "chosen_interpretation": "Use the NEW test test_t_aud_984_dispatch_aliases.py and test_t_aud_672_d13.py::test_only_known_orphans_are_unread (empty orphan set) as the decisive red-to-green check; the probe stays NOREPRO after the fix. The probe is not edited.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": ["Baseline verification run (NOREPRO D13; 772 passed, 5 skipped); red test written; no stop taken"],
+  "not_done": [],
+  "cheats_declined": ["Did not edit probe D13 or D10"],
+  "dispatch_rounds_spent": 1
+}

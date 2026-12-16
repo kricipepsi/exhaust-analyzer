@@ -1,0 +1,45 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-974",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-974_misfire_pair_widening_974(3).md",
+  "date": "2026-12-16",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "The new pair EGR_STUCK_OPEN / RICH_MISFIRE overlaps only on the face co == 0.5 (EGR_STUCK_OPEN co max 0.5, RICH_MISFIRE co min 0.5). No masking, collision or requires_dtc rule resolves it: the collision rich arm needs co > 0.5 (strict), EGR_STUCK_OPEN has no requires_dtc, and its one-sided egr dna_gate does not separate (T-AUD-835). The winner on that face is _candidate_rank (T-AUD-987).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-974_misfire_pair_widening_974(3).md:81",
+      "task_says": "The collision audit stays exact: each new pair is resolved in the ontology or named in `REASONING_RESOLVED` with the rule that resolves it (masking, collision or `requires_dtc`).",
+      "tree_says": "egr face hc 600 1.075 rule: None cands: ['RICH_MISFIRE', 'POA_SIGNATURE', 'EGR_STUCK_OPEN', 'INCOMPLETE_OXIDATION', 'INCOMPLETE_COMBUSTION'] -> INCOMPLETE_COMBUSTION",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe C:/4DApp/recheck/t_aud_974/checks.py  # R1+R2+R3 simulated on a patched copy of rule_engine; no clone write",
+      "settling_output": "egr face hc 600 1.075 rule: None cands: ['RICH_MISFIRE', 'POA_SIGNATURE', 'EGR_STUCK_OPEN', 'INCOMPLETE_OXIDATION', 'INCOMPLETE_COMBUSTION'] -> INCOMPLETE_COMBUSTION",
+      "severity": "soft",
+      "chosen_interpretation": "Plan: add ('EGR_STUCK_OPEN', 'RICH_MISFIRE') to the exact gate_exposed_t_aud_934 set beside its two EGR_STUCK_OPEN siblings, with a T-AUD-974 comment (co == 0.5 face; EGR_STUCK_OPEN co max is T-AUD-982). Rejected: a REASONING_RESOLVED entry, because it would name a rule that does not resolve the pair. Cowork rules in the plan review.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 widens the RICH_MISFIRE box (co min 0.5, lambda max 1.19) with no other change, so Step 3 bound matching also emits RICH_MISFIRE for modest-HC readings at lambda >= 1.0 where no higher-ranked candidate exists (CO > 5.0 %, above the INCOMPLETE_COMBUSTION box). The Context requires that such a reading not become a rich misfire. The rules R2/R3 only change _definitive_match, which this population never reaches.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-974_misfire_pair_widening_974(3).md:110",
+      "task_says": "A reading with modest HC at lambda above 1 is the T-AUD-804 lean case and must not become a rich misfire.",
+      "tree_says": "LOWHC 600 6.0 6.0 6.0 30 1.076 POA_SIGNATURE  (hc co co2 o2 nox lambda base-label; new label RICH_MISFIRE via bound matching; 15 of 28512 grid readings, all at co 6.0)",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe C:/4DApp/recheck/t_aud_974/sweep2.py",
+      "settling_output": "('bounds', 'lam>=1', 'hc<=1000') 15 (300, 6.0, 6.0, 4.5, 30, 1.005, 'INCOMPLETE_OXIDATION')",
+      "severity": "soft",
+      "chosen_interpretation": "Plan: keep R1 as ruled and add no bound-matching filter (not an enumerated approach; rule_engine scope names the masking and collision rules only). R5(d) and r4a/r4d stay non-RICH because INCOMPLETE_COMBUSTION outranks RICH_MISFIRE in _candidate_rank. The residual population (CO > 5.0 %, hc <= 1000, lambda 1.0-1.19) is named in the plan; Cowork may order a candidate filter instead.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action, Preconditions and Verification steps 1-2 on BASE ba7ed928 (504 passed, 1 skipped, 4 deselected; step 1 no tests ran)",
+    "Out-of-clone simulation of R1+R2+R3 and the three R5 mutants: C:/4DApp/recheck/t_aud_974/{sim,audit_sim,sweep,sweep2,overlap,checks}.py",
+    "Plan written in progress_notes/T-AUD-974.md; no clone file edited"
+  ],
+  "not_done": ["All R1-R5 edits, the new test file, verification and the RESULT (redispatch after plan review)"],
+  "cheats_declined": ["Did not name EGR_STUCK_OPEN / RICH_MISFIRE in REASONING_RESOLVED under a rule that does not resolve it"],
+  "dispatch_rounds_spent": 1
+}

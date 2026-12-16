@@ -1,0 +1,40 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-988",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-988_gdi_carbon_widening_988(3).md",
+  "date": "2026-12-16",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R5(b) pinned idle reading is VALID and inside the R1 box, but it also matches LEAN_MIXTURE, which outranks GDI_INTAKE_VALVE_CARBON; with R1+R2 as ruled (a drop, no promotion; _candidate_rank is T-AUD-987) classify gives LEAN_MIXTURE, so case (b) cannot return GDI_INTAKE_VALVE_CARBON. The R5 replacement licence covers only out-of-band or non-VALID readings.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-988_gdi_carbon_widening_988(3).md:82",
+      "task_says": "(b) deposit misfire, hc 300, co 0.3, co2 13.0, o2 3.0, nox 300, with a clearing `reading_high` (hc 60, co 0.2, co2 14.8, o2 0.3, nox 400) -> `GDI_INTAKE_VALVE_CARBON` on GDI;",
+      "tree_says": "LEAN_MIXTURE signature hc 0-300, co 0.0-0.5, co2 0.0-13.6, o2 2.5-22.0, lambda 1.05-2.5 (gas_lab_ontology.yaml:132-137); in-memory R1+R2 classify on GDI with the clearing reading_high -> LEAN_MIXTURE",
+      "settling_command": "cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python -c \"import copy,gaslab.rule_engine as r;from gaslab.contracts import EngineStateBucket as E,GasReading as G;from gaslab.dna_view import GasLabDnaView as D;from gaslab.ontology_loader import load_ontology as L;o=L();s=o['faults']['GDI_INTAKE_VALVE_CARBON']['signature'];s['o2']['max']=4.5;s['lambda']={'min':0.98,'max':1.25};d=D(engine_displacement_liters=2.0,cylinder_count=4,number_of_banks=1,euro_emission_category='Euro 4',fuel_delivery_type='GDI',induction_type='NA',upstream_o2_type='WIDEBAND',has_catalyst=True,egr_equipped=False,confidence='HIGH');b=G(hc=300,co=0.3,co2=13.0,o2=3.0,nox=300);h=G(hc=60,co=0.2,co2=14.8,o2=0.3,nox=400);print(r._matching_fault_candidates(b,E.STABILIZED_IDLE,o,d),r.classify(b,d,E.STABILIZED_IDLE,o,reading_high=h)[0].value)\"",
+      "settling_output": "['LEAN_MIXTURE', 'GDI_INTAKE_VALVE_CARBON'] LEAN_MIXTURE",
+      "severity": "soft",
+      "chosen_interpretation": "Plan replaces the (b) idle reading with the nearest one outside the LEAN_MIXTURE box: hc 300 -> 310 (LEAN_MIXTURE hc max 300). Simulated: BASE UNCLASSIFIED (red), after R1+R2 (b) GDI_INTAKE_VALVE_CARBON, (c) and (d) UNCLASSIFIED. Cowork can rule another reading in the plan review.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline, preconditions and base Verification steps 1-4 recorded in the progress note (BASE eb812fd5, suite 542/1/4)",
+    "In-memory simulation of R1 and R1+R2 on the R5 readings, a 640-reading and a 7008-reading VALID grid, and the full gaslab suite (only test_t_aud_560_gdi_carbon_rich fails, the R1 re-pin)",
+    "R4 new raw overlap pairs (8 added, 1 removed) with specificity ratios and per-pair winners on GDI / GDI with clearing high / PORT",
+    "Reading (a) replacement o2 1.0 -> 0.9 (pinned lambda 1.0323 is outside the closed-loop band; licensed by R5)",
+    "Plan written under PLAN READY in the progress note"
+  ],
+  "not_done": [
+    "No source, ontology or test file edited (plan gate)",
+    "Implementation, red gate, mutants, Verification after-state, RESULT file"
+  ],
+  "cheats_declined": [
+    "Did not change _candidate_rank or drop LEAN_MIXTURE to make the pinned (b) reading pass (T-AUD-987 owns rank; R2 rules a drop only)"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-884",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-884_logic_fix_ui_mode06_stable_row_keys_884(2).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 puts a row_id key in each monitor dict; the acceptance probe (Verification step 1, must print NOREPRO, may not be edited) compares st.session_state.monitors to dicts with only monitor_id and margin_pct, so a row_id in the dict keeps it at REPRO.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-884_logic_fix_ui_mode06_stable_row_keys_884(2).md:40",
+      "task_says": "Give each monitor dict a stable `row_id` when it is created (a counter kept in `st.session_state`; an existing dict without one gets one on first render) and key the three widgets on that `row_id`.",
+      "tree_says": "audit/logic_20261213/probes/T-AUD-780/D4.py:24-25: expected = [{\"monitor_id\": \"MID_21_TID_01\", \"margin_pct\": 30.0}] / if left != expected: print(f\"REPRO D4 ...\")",
+      "settling_command": "grep -n 'expected = \\|if left != expected' audit/logic_20261213/probes/T-AUD-780/D4.py",
+      "settling_output": "24:expected = [{\"monitor_id\": \"MID_21_TID_01\", \"margin_pct\": 30.0}]\n25:if left != expected:",
+      "severity": "soft",
+      "chosen_interpretation": "Keep the stable row ids in a parallel session_state list (monitor_row_ids) beside monitors, fed by a counter in session_state (monitor_next_row_id); a row without an id gets one on first render; the three widgets are keyed on that id, labels stay on the index. The monitor dicts (and so the mode06_monitors payload) keep their two keys. Cowork can move the id into the dict and edit the probe if it prefers R1's literal form; no accepted output depends on the choice.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: probe REPRO, apps/ui suite 165 passed, BASE 28666d97",
+    "NEW test apps/ui/tests/test_t_aud_780_d4.py written and red on BASE for the R1 reason"
+  ],
+  "not_done": [],
+  "cheats_declined": ["Did not edit the probe; did not make the dict equality ignore row_id"],
+  "dispatch_rounds_spent": 1
+}

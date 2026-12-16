@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-893",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-893_logic_fix_sanitizer_forwards_euro_era_893(2).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 wants the EURO_6 case to reach MONITOR_ABORTED, but R1 keeps monitor_incomplete=False and the branch needs monitor_incomplete=True, so the state from sanitize cannot be MONITOR_ABORTED.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-893_logic_fix_sanitizer_forwards_euro_era_893(2).md:41",
+      "task_says": "A EURO_6 DNA view with `MID_A1_TID_53` at margin 0.0 reaches the `MONITOR_ABORTED` branch",
+      "tree_says": "return (\n        monitor_incomplete\n        and mid_key == _NOSTART_ABORTED_MONITOR_KEY\n        and euro_emission_category in _CAN_PORTABLE_EURO_CATEGORIES\n    )",
+      "settling_command": "nl -ba labs/dtclab/dtclab/core/mode06_evaluator.py | sed -n 149,153p; grep -n 'Leave `monitor_incomplete` at its default `False`' 'apps/wired/audit_tasks/T-AUD-893_logic_fix_sanitizer_forwards_euro_era_893(2).md'",
+      "settling_output": "150 monitor_incomplete / 151 and mid_key == _NOSTART_ABORTED_MONITOR_KEY / 152 and euro_emission_category in _CAN_PORTABLE_EURO_CATEGORIES; task :40 'Leave `monitor_incomplete` at its default `False`'",
+      "severity": "soft",
+      "chosen_interpretation": "Read 'reaches the MONITOR_ABORTED branch' as: the branch gate _is_can_portable_monitor_aborted receives euro_emission_category=EURO_6. The test spies on that gate, asserts the EURO_6 era and monitor_incomplete=False reach it, and asserts the state is not MONITOR_ABORTED. Only the new test file depends on this reading.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: probe REPRO D3, dtclab suite 614 passed, BASE 2ae84331",
+    "NEW test written and red on BASE for the R1 reason (gate receives euro_emission_category=None)"
+  ],
+  "not_done": [
+    "None: the row continued on the chosen interpretation"
+  ],
+  "cheats_declined": [
+    "Did not pass monitor_incomplete=True from sanitize to force MONITOR_ABORTED",
+    "Did not edit the probe"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -22,7 +22,6 @@ def warm_idle_baseline(
         "o2_failure_mode": "STUCK_LEAN",  # nominal — no failure active
         "maf_status": "REAL_SENSOR_FEED",
         "map_status": "REAL_SENSOR_FEED",
-        "freeze_frame_pids": None,
     }
 
 
@@ -39,11 +38,6 @@ def hpfp_leak_signature() -> dict:
         "o2_failure_mode": "STUCK_LEAN",
         "maf_status": "REAL_SENSOR_FEED",
         "map_status": "REAL_SENSOR_FEED",
-        "freeze_frame_pids": {
-            "calculated_engine_load_pct": 35.0,
-            "freeze_frame_misfire_cylinder": None,
-            "freeze_frame_engine_rpm": 850,
-        },
     }
 
 
@@ -60,11 +54,6 @@ def coil_arc_under_load(misfire_cylinder: int = 3) -> dict:
         "o2_failure_mode": "STUCK_LEAN",
         "maf_status": "REAL_SENSOR_FEED",
         "map_status": "REAL_SENSOR_FEED",
-        "freeze_frame_pids": {
-            "calculated_engine_load_pct": 82.5,
-            "freeze_frame_misfire_cylinder": misfire_cylinder,
-            "freeze_frame_engine_rpm": 2450,
-        },
     }
 
 
@@ -85,7 +74,6 @@ def legacy_missing_trims() -> dict:
         "o2_failure_mode": "NO_FAULT",
         "maf_status": "VIRTUAL_EMULATION",
         "map_status": "BACK_CALCULATED",
-        "freeze_frame_pids": None,
     }
 
 
@@ -110,7 +98,6 @@ def no_obd_channel() -> dict:
         "o2_failure_mode": "NO_FAULT",
         "maf_status": "VIRTUAL_EMULATION",
         "map_status": "BACK_CALCULATED",
-        "freeze_frame_pids": None,
     }
 
 
@@ -127,7 +114,6 @@ def cold_engine() -> dict:
         "o2_failure_mode": "STUCK_LEAN",
         "maf_status": "REAL_SENSOR_FEED",
         "map_status": "REAL_SENSOR_FEED",
-        "freeze_frame_pids": None,
     }
 
 
@@ -149,7 +135,6 @@ def sensor_biased_high() -> dict:
         "o2_failure_mode": "STUCK_LEAN",
         "maf_status": "REAL_SENSOR_FEED",
         "map_status": "REAL_SENSOR_FEED",
-        "freeze_frame_pids": None,
     }
 
 
@@ -171,5 +156,4 @@ def sensor_biased_low() -> dict:
         "o2_failure_mode": "STUCK_LEAN",
         "maf_status": "REAL_SENSOR_FEED",
         "map_status": "REAL_SENSOR_FEED",
-        "freeze_frame_pids": None,
     }

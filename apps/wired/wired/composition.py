@@ -17,17 +17,16 @@ from comlab.schemas.ingestion import (
     DTCLabPayload as COMDTCLabPayload,
 )
 from comlab.schemas.ingestion import (
-    FreezeFramePIDs,
-    OrchestratorInboundRequest,
-    SessionMetadata,
-    UserInputEchoAudit,
-    UserInputEchoFieldGroup,
-)
-from comlab.schemas.ingestion import (
     GasLabPayload as COMGasLabPayload,
 )
 from comlab.schemas.ingestion import (
     OBDLiveDataPayload as COMOBDLiveDataPayload,
+)
+from comlab.schemas.ingestion import (
+    OrchestratorInboundRequest,
+    SessionMetadata,
+    UserInputEchoAudit,
+    UserInputEchoFieldGroup,
 )
 from comlab.schemas.response import OrchestratorFinalUIOutput
 from comlab.schemas.vocabulary import (
@@ -197,12 +196,6 @@ def _diagnose(
         vin_dna = _build_fallback_vin_dna(vin)
         symptom_dna = _symptom_without_vin(triage)
 
-    if "resolved_horizon" not in vin_dna:
-        raw_euro = vin_dna.get("euro_emission_category")
-        vin_dna["resolved_horizon"] = _derive_horizon(
-            None if raw_euro is None else str(raw_euro)
-        )
-
     # The technician's overrides win over the VIN decode, so they go in before any lab reads vin_dna.
     emissions = vin_dna["emissions"] = _as_dict(vin_dna.get("emissions"))
     overrides = _as_dict(raw_inputs.get("overrides"))
@@ -217,7 +210,11 @@ def _diagnose(
     nb_override = overrides.get("number_of_banks")
     if isinstance(nb_override, int) and not isinstance(nb_override, bool) and nb_override in (1, 2):
         vin_dna["number_of_banks"] = nb_override
-        # consumer: GASLab DNA view number_of_banks (_build_gas_dna_view)
+        # GasLabDnaView.number_of_banks (_build_gas_dna_view); no GASLab rule reads it
+        if obd_inputs is not None:
+            obd_inputs = {**_as_dict(obd_inputs), "number_of_banks": nb_override}
+            # consumer: the bank-2 required-key gate (_obd_required_keys) and OBDLab
+            # PIDIngestionValidator (number_of_banks check, bank-2 bounds)
 
     csv_symptom = triage.get("csv_primary_symptom")
     if csv_symptom:
@@ -679,9 +676,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
     """Run OBDLab and map its output into COMLab's ``OBDLiveDataPayload`` mirror."""
     with span("lab.obdlab.translate"):
         obd_payload = SensorSignalTranslator().translate(obd_inputs, _build_obd_dna_view(vin_dna))
-    freeze_frame = None
-    if obd_payload.freeze_frame_pids:
-        freeze_frame = FreezeFramePIDs(**obd_payload.freeze_frame_pids)
 
     return COMOBDLiveDataPayload(
         engine_warmed=obd_payload.engine_warmed,
@@ -711,8 +705,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         fuel_system_status=_enum_value(obd_payload.fuel_system_status),
         # consumer: registry/integration_shim._open_loop (v2, T-COMA-13)
         # maf_status/map_status: not mirrored, no reader (F-C4-5, T-AUD-4p)
-        freeze_frame_pids=freeze_frame,
-        # consumer: fault_atlas_router SF-001/002/003/006/007/009 O2-voltage evidence
         mode06_catalyst_margin_pct=_raw_obd_value(obd_inputs, "mode06_catalyst_margin_pct"),
         catalyst_index_ratio=_raw_obd_value(obd_inputs, "catalyst_index_ratio"),
         stft_idle_pct=_raw_obd_value(obd_inputs, "stft_idle_pct"),
@@ -841,7 +833,6 @@ def _build_dtc_dna_view(vin_dna: dict[str, Any]) -> DtcLabDnaView | None:
     euro = str(raw_euro) if raw_euro is not None else None
     return DtcLabDnaView(
         make=str(vin_dna.get("make") or ""),
-        model=str(vin_dna.get("model") or ""),
         model_year=int(model_year),
         euro_emission_category=EuroEmissionCategory(euro if euro in _DTC_EURO else "UNKNOWN"),
         air_metering_strategy=DtcAirMeteringStrategy(air),
@@ -869,15 +860,16 @@ def _run_dtclab(dtc_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMDTCLa
 def _build_fallback_vin_dna(vin: str) -> dict[str, Any]:
     """Build the MODERN/NONE fallback DNA dict for undecodable or absent VIN input."""
     safe_vin = vin if len(vin) == 17 else _FALLBACK_VIN
+    euro = "EURO_6"
     return {
         "vin": safe_vin,
         "make": "",
         "model_year": None,
-        "resolved_horizon": "HORIZON_MODERN",
+        "resolved_horizon": _derive_horizon(euro),
         "cylinder_count": 4,
         "number_of_banks": 1,
         "engine_displacement_liters": 2.0,
-        "euro_emission_category": "EURO_6",
+        "euro_emission_category": euro,
         "fuel_delivery_type": "PORT_INJECTION",
         "induction_type": "NATURALLY_ASPIRATED",
         "air_metering_strategy": "MAP_ONLY_SPEED_DENSITY",

@@ -61,7 +61,7 @@ def compute_bucket(
     # T-AUD-841: no ECT, no proof of a warm engine — the cold bucket, as the thermal gate and AnalyticsPreconditions
     if sanitized_pids.get("coolant_temp_c") is None:
         return RpmStateBucket.COLD_OPEN_LOOP_INVALID
-    # Priority rules are evaluated first (sort by priority desc, then order)
+    # Priority rules are evaluated first (sort by priority ascending, then document order)
     priority_rules = [r for r in _BUCKETING if "priority" in r]  # type: ignore
     other_rules = [r for r in _BUCKETING if "priority" not in r]  # type: ignore
 
@@ -84,8 +84,8 @@ def compute_bucket(
         if rpm_conds and all(
             _condition_matches(c, sanitized_pids, dna_view) for c in rpm_conds
         ):
-            logger.info("bucket_load_out_of_band: %s", rule["bucket_id"])
             if load_present:
+                logger.info("bucket_load_out_of_band: %s", rule["bucket_id"])
                 return RpmStateBucket.OFF_TEST_POINT
             return RpmStateBucket(rule["bucket_id"])
 

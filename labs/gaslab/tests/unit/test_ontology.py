@@ -238,6 +238,11 @@ def test_t_aud_558_rings_idle_hc() -> None:
 
 
 def test_t_aud_560_gdi_carbon_rich() -> None:
-    """T-AUD-560 R1: GDI_INTAKE_VALVE_CARBON O2 box is low (intake-valve carbon runs rich with a large negative trim)."""
+    """T-AUD-988 R1 re-pin: RULING_963 Q11 superseded the T-AUD-560 rich box.
+
+    "No published source gives a sustained rich λ 0.85–1.0 at warm idle": the box is the GASWIKI-06A
+    FAULT_GDI_INTAKE_VALVE_CARBON closed-loop plus deposit-misfire band.
+    """
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["GDI_INTAKE_VALVE_CARBON"]["signature"]
-    assert signature["o2"] == {"min": 0.0, "max": 0.5}  # W1585: MOTOR 2018; SAE 1999-01-1498 (T-AUD-544)
+    assert signature["o2"] == {"min": 0.0, "max": 4.5}  # wiki: GASWIKI-06A — O₂ 1–4.5 % with deposit misfire (T-AUD-968)
+    assert signature["lambda"] == {"min": 0.98, "max": 1.25}  # wiki: GASWIKI-06A — λ 0.98–1.25 (T-AUD-968)

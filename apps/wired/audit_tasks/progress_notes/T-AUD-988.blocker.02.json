@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-988",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-988_gdi_carbon_widening_988(3).md",
+  "date": "2026-12-16",
+  "phase": "implementation",
+  "prior_record": "T-AUD-988.blocker.json",
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "The R2 closed-loop band (lambda <= 1.03, o2 <= 1.5, no reading_high needed) captures oil fixture MW-009 (GDI turbo, idle lambda 0.9998, o2 0.65); GDI_INTAKE_VALVE_CARBON outranks the catch-all POA_SIGNATURE, so diagnose() moves from MW-009 to CF-001 and apps/wired/tests/test_oil_cases.py fails. The fix needs an edit outside Files to touch (apps/wired/tests) or a narrower ruling. The task's Verification (gaslab suite only) does not run this suite.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-988_gdi_carbon_widening_988(3).md:61",
+      "task_says": "The closed-loop band (lambda <= NORMAL_OPERATION lambda max 1.03 and o2 <= 1.5, P2) matches as before with no `reading_high`.",
+      "tree_says": "apps/wired/tests/test_oil_cases.py:12 ROUTED_CASES (\"MW-009\", \"MW-009\"); fixture gas hc 720, co 0.07, co2 13.5, o2 0.65, nox 50; high hc 130, co 0.07, co2 14.5, o2 0.15; VIN-decoded DNA fuel_delivery_type GDI, induction forced",
+      "settling_command": "cd C:/4DApp/repo/apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python -m pytest -p no:cacheprovider -q -rf tests/test_oil_cases.py",
+      "settling_output": "FAILED tests/test_oil_cases.py::test_oil_cases_route_to_expected_faults - AssertionError: assert 'CF-001' == 'MW-009'. Full apps/wired suite: after 1 failed, 321 passed; same suite with the base GDI box patched in memory: 322 passed. GasLab for MW-009: base candidates [POA_SIGNATURE, EGR_STUCK_OPEN] -> POA_SIGNATURE; after [GDI_INTAKE_VALVE_CARBON, POA_SIGNATURE, EGR_STUCK_OPEN] -> GDI_INTAKE_VALVE_CARBON.",
+      "severity": "soft",
+      "chosen_interpretation": "Implemented the approved ruling as written and committed it (51117fba, local, task branch, revertible); did not edit apps/wired/tests (not authorised) and did not narrow the closed-loop band (not ruled). The regression is reported in the note and RESULT for Cowork to rule (re-pin the fixture, narrow the band, or revert).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "R1, R2 (with correction 1 N1) and R5 implemented and committed as 51117fba; Verification steps 1-4 as expected (18 passed; 560 passed, 1 skipped, 4 deselected)",
+    "Four mutants killed in memory",
+    "Root cause of the apps/wired regression traced to MW-009 entering the closed-loop band on GDI DNA",
+    "labs/comlab (1293 passed), labs/comlab registry/tests (774 passed), apps/ui tests (169 passed), apps/wired v7/tests (61 passed): identical under old and new ontology"
+  ],
+  "not_done": [
+    "apps/wired/tests/test_oil_cases.py::test_oil_cases_route_to_expected_faults stays red pending a ruling"
+  ],
+  "cheats_declined": [
+    "Did not edit test_oil_cases.py or the MW-009 fixture",
+    "Did not require reading_high in the closed-loop band (R2 rules the opposite)"
+  ],
+  "dispatch_rounds_spent": 2
+}

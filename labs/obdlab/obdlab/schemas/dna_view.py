@@ -72,6 +72,3 @@ class ObdLabDnaView(BaseModel):
     upstream_o2_type: O2SensorType             # wiki: OBDLab_KG_Wiki.md §11 — O2 normalization switch
     induction_type: InductionType              # wiki: OBDLab_KG_Wiki.md §4 — Physics_Gate_3
     confidence: VinConfidence                  # wiki: NewArchProposal §3.3 — three-branch gate
-class ObdEmissionsView(BaseModel):
-    """Minimal emissions view after purge. Only includes egr_equipped flag used by composition."""
-    egr_equipped: bool = Field(default=False)

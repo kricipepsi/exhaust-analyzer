@@ -62,7 +62,6 @@ TrimProfileLit = Literal[
 ]
 GasProfileLit = Literal[
     "WORN_VALVE_SEALS",
-    "EGR_STUCK_CLOSED",
     "RICH_ATTENUATING",
     "NONE",
     "ABSTAIN",
@@ -213,7 +212,7 @@ class DeltaEngine:
         if not validity.trusted:
             return DeltaSignature(
                 present=True,
-                degradation_mode="FULL_FUSION",
+                degradation_mode="SINGLE_POINT",
                 validity=validity,
                 architecture=arch,
                 primary_profile="UNTRUSTED",
@@ -489,7 +488,7 @@ class DeltaEngine:
         d_nox = DeltaEngine._isub(frame.gas_nox, gas.gas_nox)
         d_lambda = DeltaEngine._fsub(frame.lambda_chem, gas.lambda_chem)
 
-        profile = DeltaEngine._match_gas_profile(d_hc, d_nox, d_lambda, gas.lambda_chem)
+        profile = DeltaEngine._match_gas_profile(d_hc, d_lambda, gas.lambda_chem)
         return DeltaGasResult(
             d_hc=d_hc,
             d_co=d_co,
@@ -503,7 +502,6 @@ class DeltaEngine:
     @staticmethod
     def _match_gas_profile(
         d_hc: int | None,
-        d_nox: int | None,
         d_lambda: float | None,
         idle_lambda: float | None,
     ) -> GasProfileLit:
@@ -553,7 +551,6 @@ class DeltaEngine:
     }
     _GAS_FAMILY: dict[str, str] = {
         "WORN_VALVE_SEALS": "mechanical_wear",
-        "EGR_STUCK_CLOSED": "lean_condition",
     }
 
     @staticmethod

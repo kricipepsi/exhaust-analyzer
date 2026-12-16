@@ -25,7 +25,7 @@ def test_view_carries_confidence_and_equipment() -> None:
     assert view.confidence == VinConfidence.HIGH
     assert view.emissions.has_catalyst is True
     assert view.emissions.egr_equipped is False
-    assert view.model == ""
+    assert view.model is None
 
 
 @pytest.mark.parametrize(

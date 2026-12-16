@@ -1,0 +1,66 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-975",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-975_rich_vs_o2_bias_low_975(3).md",
+  "date": "2026-12-15",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R3 readings use hc 150, but R1 keeps the O2_SENSOR_BIASED_LOW hc max at 100, so no R3 reading can enter the low box and case (c) cannot produce O2_SENSOR_BIASED_LOW.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-975_rich_vs_o2_bias_low_975(3).md:69",
+      "task_says": "Dry-mass-balance rich readings (petrol CH1.85, Cowork `recheck/scratch/tools_20261215/gas_balance.py`), hc 150,",
+      "tree_says": "labs/gaslab/gaslab/data/gas_lab_ontology.yaml:271 `hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight increase` (R1: 'hc, o2 and nox stay')",
+      "settling_command": "grep -n 'hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14' labs/gaslab/gaslab/data/gas_lab_ontology.yaml",
+      "settling_output": "271:      hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight increase; copy with R1+R2 at hc 150, NARROWBAND fuel_trim=+15: RICH_MIXTURE, RICH_MIXTURE, RICH_MIXTURE, UNCLASSIFIED",
+      "severity": "soft",
+      "chosen_interpretation": "Use hc 80 (inside both the RICH_MIXTURE and O2_SENSOR_BIASED_LOW hc boxes; the hc of the F-C2-10 probe). The plan records it; Cowork can change the value in the review.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "The λ 0.93 reading has co2 13.63, above the RICH_MIXTURE co2 max 13.0 (out of scope, T-AUD-971), so R3 (a) and (b) cannot give RICH_MIXTURE for it on any sensor.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-975_rich_vs_o2_bias_low_975(3).md:71",
+      "task_says": "(a) no trim -> `RICH_MIXTURE`; (b) `fuel_trim=-15` -> `RICH_MIXTURE`; (c) `fuel_trim=+15` ->",
+      "tree_says": "labs/gaslab/gaslab/data/gas_lab_ontology.yaml:117 `co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.2 — < 13 %` (RICH_MIXTURE)",
+      "settling_command": "grep -n -A9 '^  RICH_MIXTURE:' labs/gaslab/gaslab/data/gas_lab_ontology.yaml",
+      "settling_output": "117-      co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.2 — < 13 %; copy with R1+R2 at hc 80: NARROWBAND λ 0.93 candidates ['O2_SENSOR_BIASED_LOW'], WIDEBAND λ 0.93 candidates [] (UNCLASSIFIED for every trim)",
+      "severity": "soft",
+      "chosen_interpretation": "Run (a)/(b) over λ 0.82/0.85/0.90 only; λ 0.93 is a (c) NARROWBAND case only; WIDEBAND λ 0.93 is not asserted.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Criterion 2: the NARROWBAND (c) case at λ 0.93 already passes on BASE (old box co 0.5-3.0, co2 13.0-16.0, λ 0.5-1.0 holds it), so not every NARROWBAND (c) case can be red on BASE.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-975_rich_vs_o2_bias_low_975(3).md:90",
+      "task_says": "2. The NEW NARROWBAND cases (c) fail on `BASE` (record the failure lines in the note).",
+      "tree_says": "BASE 3e96f021 classify(hc=80, co=2.55, co2=13.63, o2=0.1, nox=50, NARROWBAND, fuel_trim=15.0) -> O2_SENSOR_BIASED_LOW",
+      "settling_command": "cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python -I -c \"<classify the four R3 readings at hc 80, NARROWBAND, fuel_trim=15.0 on the loaded ontology; full one-liner in progress_notes/T-AUD-975.md F3>\"",
+      "settling_output": "80 6.81 10.84 NB+15 RICH_MIXTURE / 80 5.62 11.61 NB+15 RICH_MIXTURE / 80 3.69 12.88 NB+15 RICH_MIXTURE / 80 2.55 13.63 NB+15 O2_SENSOR_BIASED_LOW",
+      "severity": "soft",
+      "chosen_interpretation": "Evidence criterion 2 with the 3 NARROWBAND (c) cases red on BASE (λ 0.82/0.85/0.90); keep λ 0.93 as a regression guard and say so in the RESULT.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: tree clean, branch audit-T-AUD-fixes-20261211, BASE 3e96f021, preconditions 1/1, suite 425 passed, 1 skipped, 4 deselected",
+    "Simulated R1+R2 in a throwaway copy C:/4DApp/recheck/T-AUD-975/gaslab: outcome table for 8 reading x sensor points x 5 trims",
+    "Full suite on the copy: 4 failed, 421 passed; the 4 tests named with their changes in the plan",
+    "Overlap audit: O2_SENSOR_BIASED_LOW overlaps 12 -> 4 faults; find_uncovered_overlaps 94 -> 86; no new pair",
+    "Mutant M2 (separator ignores trim) checked by in-process monkeypatch: 8 (a)/(b) cases fail",
+    "Plan written in progress_notes/T-AUD-975.md, ending PLAN READY"
+  ],
+  "not_done": [
+    "No repo source, ontology or test file edited (plan gate)",
+    "New test file, R1/R2 edits, 4 existing-test updates, Verification, commits and RESULT are owed on redispatch"
+  ],
+  "cheats_declined": [
+    "Did not route around the impl_guard refusal of a draft test write in the recheck copy",
+    "Did not widen RICH_MIXTURE co2 max (out of scope) to make the λ 0.93 (a)/(b) cases pass"
+  ],
+  "dispatch_rounds_spent": 1
+}

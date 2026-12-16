@@ -16,8 +16,9 @@ from typing import NamedTuple
 
 from gaslab.audits import _is_catch_all
 from gaslab.brettschneider import lambda_chem
-from gaslab.contracts import EngineStateBucket, GasReading
+from gaslab.contracts import EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
+from gaslab.validity_gates import sample_validity
 
 
 # ---------------------------------------------------------------------------
@@ -136,6 +137,37 @@ def _resolve_lean_timing_cosurvival(
     if cam_maf_persists_at_high_idle:
         return [c for c in survivors if c != "LEAN_MIXTURE"]
     return survivors
+
+
+def _deposit_misfire_cleared(
+    entry: dict,
+    reading: GasReading,
+    reading_high: GasReading | None,
+    ontology: dict,
+) -> bool:
+    """Return True only when the reading is in the entry's deposit-misfire band and a 2500 RPM reading clears it.
+
+    The closed-loop band (``closed_loop_lambda_max``, ``closed_loop_o2_max``) is excluded: idle gas there is not
+    specific, with or without a high-idle reading (T-AUD-988 correction 2, MW-009). Above it the candidate stays only
+    when a VALID high-idle reading clears: λ inside the NORMAL_OPERATION band, HC and O2 below the idle values. An
+    entry without ``clears_at_2500_rpm`` or the two band keys is not gated.
+
+    Source: ``GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON`` (T-AUD-988).
+    """
+    lambda_max = entry.get("closed_loop_lambda_max")
+    o2_max = entry.get("closed_loop_o2_max")
+    if not entry.get("clears_at_2500_rpm") or lambda_max is None or o2_max is None:
+        return True
+    if lambda_chem(reading) <= lambda_max and reading.o2 <= o2_max:
+        return False  # T-AUD-988 correction 2: the closed-loop band alone is not specific
+    if reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID:
+        return False  # T-AUD-988 correction 1 N1: an INVALID high-idle reading is no clearing evidence
+    normal_lambda = ontology["faults"]["NORMAL_OPERATION"]["signature"]["lambda"]
+    return (
+        _value_within_bounds(lambda_chem(reading_high), normal_lambda)
+        and reading_high.hc < reading.hc
+        and reading_high.o2 < reading.o2
+    )
 
 
 def _rpm_route_matches(
@@ -296,6 +328,10 @@ def apply_differentiators(
             if actual != expected:
                 continue
 
+        # 1b. deposit-misfire band needs a clearing 2500 RPM reading — T-AUD-988
+        if not _deposit_misfire_cleared(entry, reading, reading_high, ontology):
+            continue
+
         # 2. differentiator_edges — dna-type edges must match
         edges: list[dict] | None = entry.get("differentiator_edges")
         if edges:
@@ -349,9 +385,9 @@ def apply_differentiators(
             # leak normalises against metered air; the mechanical phasing error
             # does not.  Source: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF.
             cam_maf_persists_at_high_idle = (
-                2.0 <= reading.o2 <= 4.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle)
-                and 1.08 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle)
-                and 1.0 <= reading_high.o2 <= 2.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+                2.0 <= reading.o2 <= 5.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+                and 1.05 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+                and 0.6 <= reading_high.o2 <= 2.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500); T-AUD-978
                 and 1.03 <= lchem_high <= 1.09  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
                 and 150 <= reading_high.hc <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
                 and 0.10 <= reading_high.co <= 0.30  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
@@ -373,7 +409,7 @@ def apply_differentiators(
                 and reading_high.nox > reading.nox  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — NOx rises idle→2500
                 and reading_high.hc < reading.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — HC falls idle→2500
                 and reading_high.co < reading.co  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED — CO falls idle→2500
-                and 0.80 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+                and 0.2 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500); T-AUD-978
                 and 1.01 <= lchem_high <= 1.05  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
                 and 100 <= reading_high.hc <= 300  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
                 and 0.15 <= reading_high.co <= 0.50  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
@@ -389,7 +425,7 @@ def apply_differentiators(
             # Source: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP.
             co_ceiling = _CAM_MAP_CO_FLOOR_2500  # T-GASA-57: signature floor; a legal limit never moves it
             if not (
-                0.75 <= lchem_idle <= 0.88  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
+                0.82 <= lchem_idle <= 0.91  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle); T-AUD-978
                 and reading.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
                 and lchem_high > lchem_idle  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP — λ rises toward 1.0; flat rich rejected
                 and reading_high.co < reading.co  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP — CO falls idle→2500
@@ -456,6 +492,16 @@ def apply_differentiators(
                 and reading_high.hc > reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.co > 0.5  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and lchem_high < 0.99  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+                and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
+            ) or (
+                # Q12 band, claimed only from a VALID idle->2500 rise of HC and CO; without a trim,
+                # idle HC 150 stays with WORN_ENGINE (its idle band starts at 150).
+                100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+                and (fuel_trim is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
+                and sample_validity(reading_high) != SampleValidity.INVALID
+                and reading_high.hc > reading.hc  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
+                and reading_high.co > reading.co  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
+                and 0.98 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
                 and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
             ):
                 routed_leaf = "WORN_PISTON_RINGS"

@@ -1,0 +1,55 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-889",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-889_logic_fix_shim_pid_dispatch_grounded_889(1).md",
+  "date": "2026-12-15",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "After R1 drops exactly the five named keys, two more _PID_DISPATCH keys (maf, downstream_o2_v) are read by no rule and by no shim reader. So the R2 decisive invariant cannot pass. A fix needs a decision that the spec does not pin: drop them too (outside R1, and it breaks the non-D13 pins at test_integration_shim.py:1145-1164), or allow-list them with no reader (the allow-list must name a real shim reader with file:line).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-889_logic_fix_shim_pid_dispatch_grounded_889(1).md:41",
+      "task_says": "Every `_PID_DISPATCH` key is read by a rule in `labs/comlab/registry/rules/*.json` or is named in a short explicit allow-list of shim readers inside the test (each entry with a `file:line` comment).",
+      "tree_says": "integration_shim.py:337 \"downstream_o2_v\": ((\"obd\", \"downstream_o2_v\"),),  /  :360 \"maf\": ((\"obd\", \"mass_airflow_gps\"), (\"ff\", \"maf_gps\")),  /  :900 # T-AUD-672 D4: downstream_o2_v is read by no C4 check (T-AUD-327)",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && C:/4DApp/.venv/Scripts/python -B -c \"import logging; logging.disable(50); from registry.integration_shim import _DEFAULT_RULES_DIR,_PID_DISPATCH,_load_all_rulesets; rp={ev.pid for r in _load_all_rulesets(_DEFAULT_RULES_DIR) for ev in r.obd_evidence}; print(sorted(set(_PID_DISPATCH)-rp))\" && grep -n 'downstream_o2_v\\|\"maf\"\\|obd_pids\\[' registry/integration_shim.py && grep -rn '\"maf\"\\|downstream_o2_v' registry/rules",
+      "settling_output": "40 non-rule keys; 33 have a shim reader obs.obd_pids.get(\"<key>\") at integration_shim.py:775-934,1136; the five R1 keys have none; maf and downstream_o2_v have none: their only shim hits are the dispatch lines 337/360/367 and the comment at :900; no rule JSON hit. git show 9eea4fb2 (T-AUD-801) replaced the last reader _resolve_pid_from_payload(payload, \"maf\") with _resolve_single_source(payload, \"ff\", \"maf_gps\"). test_integration_shim.py:1145,1154,1160,1164 assert obs.obd_pids[\"maf\"].",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Verification step 2 gives a 600 s timeout; the header limits every command to 5 minutes.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-889_logic_fix_shim_pid_dispatch_grounded_889(1).md:93",
+      "task_says": "(cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 600 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)",
+      "tree_says": "> **Limits:** no command runs longer than 5 minutes. (task file line 10)",
+      "settling_command": "grep -n 'timeout -k 10 600\\|no command runs longer' 'apps/wired/audit_tasks/T-AUD-889_logic_fix_shim_pid_dispatch_grounded_889(1).md'",
+      "settling_output": "10:> **Limits:** no command runs longer than 5 minutes.\n93:(cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 timeout -k 10 600 ...",
+      "severity": "soft",
+      "chosen_interpretation": "Ran step 2 with timeout -k 10 290. The suite finished in 7.61 s, so the result is the same.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read the task, AGENTS.md and writing-4dapp-python-code SKILL.md",
+    "First action: branch audit-T-AUD-fixes-20261211, BASE 1299e7e9; the dirty lines belong to parallel rows only",
+    "Preconditions: checked, no MISSING",
+    "Baseline Verification: step 1 REPRO D13 for the five keys; step 2 767 passed, 5 skipped; step 3 restored the HTML; step 4 parallel-row lines only",
+    "R1 grep: none of the five keys occurs in labs/comlab/registry/rules or in a shim reader; outside the shim, no non-test registry .py/.json file names them",
+    "Reader census of all 62 dispatch keys: 22 rule PIDs, 33 shim readers (integration_shim.py:775-778, 795-801, 845-855, 887-891, 927-934, 1136), 5 R1 keys and 2 orphans (maf, downstream_o2_v)",
+    "test_shim_high_idle_pids.py:28 asserts obd_pids.get('high_idle_co') is None; that test still passes after R1 (.get returns None), so no R3 re-pin is expected"
+  ],
+  "not_done": [
+    "No source or test file was edited; R1 and R2 are not started",
+    "No commit"
+  ],
+  "cheats_declined": [
+    "Did not put maf and downstream_o2_v on the allow-list without a real reader",
+    "Did not drop maf and downstream_o2_v outside R1's five keys",
+    "Did not limit the test to the five R1 keys, which would weaken the R2 invariant"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -163,7 +163,7 @@ CATALYST_HISTORY           ← P0420, P0430              (DNA-gated: has_catalys
 EGR_HISTORY                ← P0400–P0409               (DNA-gated: egr_equipped)
 O2_HISTORY                 ← P0130–P0167
 INJECTOR_HISTORY           ← P0200–P0212
-VVT_HISTORY                ← P0010–P0023
+VVT_HISTORY                ← P0010–P0025
 EVAP_HISTORY               ← P0440–P0459
 THERMAL_HISTORY            ← P0116–P0128
 ECU_INTERNAL_HISTORY       ← P0562/P0563, P0600, P0601–P0606, P0641–P0643

@@ -3,8 +3,6 @@ AUDIT-CORPUS: one-shot curation script.
 
 Reads cases_petrol_master_v6.csv + cvsgaps.md + Jaeger failure blueprint
 and emits corpus_curated.csv + corpus_meta.json.
-
-Idempotent — re-running on the same inputs produces the same outputs.
 """
 from __future__ import annotations
 
@@ -49,7 +47,7 @@ META_JSON = OUT_DIR / "corpus_meta.json"
 # Pydantic models (inline — no registry package dependency)
 # ---------------------------------------------------------------------------
 
-Disposition = Literal["keep", "drop", "relabel", "new"]
+Disposition = Literal["keep", "drop", "new"]
 Source = Literal["cvsgaps", "jaeger", "csv", "new"]
 
 
@@ -496,7 +494,7 @@ def main() -> None:
         meta = classify_case(row, bp, cvsgaps_map)
         metas.append(meta)
 
-        if meta.disposition in ("keep", "relabel"):
+        if meta.disposition == "keep":
             kept_rows.append(row)
             csv_id_set.add(cid)
 
@@ -514,7 +512,7 @@ def main() -> None:
     # 4. Counts
     kept = sum(1 for m in metas if m.disposition == "keep")
     dropped = sum(1 for m in metas if m.disposition == "drop")
-    relabeled = sum(1 for m in metas if m.disposition == "relabel")
+    relabeled = 0  # T-AUD-777 D5: no producer sets a relabel disposition
     new = len(new_metas)
 
     # 5. Write corpus_curated.csv
@@ -547,7 +545,7 @@ def main() -> None:
     with open(CURATED_CSV, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             curated_ids.add(r["case_id"])
-    meta_ids = {m.case_id for m in all_metas if m.disposition in ("keep", "new", "relabel")}
+    meta_ids = {m.case_id for m in all_metas if m.disposition in ("keep", "new")}
     missing_in_meta = curated_ids - meta_ids
     missing_in_csv = meta_ids - curated_ids
     if missing_in_meta:

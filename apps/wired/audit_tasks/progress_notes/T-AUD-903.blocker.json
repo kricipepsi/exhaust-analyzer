@@ -1,0 +1,59 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-903",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-903_logic_fix_registry_routing_tags_equal_dtclab_903(1).md",
+  "date": "2026-12-16",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 mandates a registry test that compares against dtclab.schemas.vocabulary.DTCRoutingTag; the loaded skill forbids cross-lab Python imports inside labs/.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-903_logic_fix_registry_routing_tags_equal_dtclab_903(1).md:41",
+      "task_says": "NEW `labs/comlab/registry/tests/test_t_aud_775_d8.py`: The set of registry `DTCRoutingTag` values equals the set of `dtclab.schemas.vocabulary.DTCRoutingTag` values.",
+      "tree_says": "4. Boundaries (BLOCKING). No cross-lab Python import inside `labs/` (AGENTS.md rule 5).",
+      "settling_command": "grep -n \"No cross-lab Python import\" C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md; C:/4DApp/.venv/Scripts/python.exe audit/tools/isolation.py",
+      "settling_output": "179:4. Boundaries (BLOCKING). No cross-lab Python import inside `labs/` (AGENTS.md rule 5). | violations: 0 (BASE)",
+      "severity": "soft",
+      "chosen_interpretation": "Follow R2 literally: the new test imports dtclab.schemas.vocabulary, as probe D8 does. isolation.py goes 0 -> 1, inside the skill's '4 or fewer' gate. Cowork can swap the import for a literal 17-value set if it rules otherwise.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pin: test_dtc_routing_tag_count asserts the defect (>= 19) and fails after R1; re-pinned to == 17 in a separate commit, as R2/R3 direct.",
+      "task_anchor": "labs/comlab/registry/tests/test_schema_v2.py:40",
+      "task_says": "The existing `test_dtc_routing_tag_count` in `labs/comlab/registry/tests/test_schema_v2.py` (`>= 19`) pins the defect: R3 re-pins it to `== 17`.",
+      "tree_says": "    assert actual >= 19, f\"Expected >= 19, got {actual}\"",
+      "settling_command": "grep -n \"assert actual >= 19\" labs/comlab/registry/tests/test_schema_v2.py",
+      "settling_output": "40:    assert actual >= 19, f\"Expected >= 19, got {actual}\"",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pin the assertion and its docstring to == 17 in a separate commit whose message names test_dtc_routing_tag_count.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "A second test pins the D8 defect count: test_charging_system_rules.py::test_no_routing_tag_added asserts == 19 and fails after R1. The task names only test_dtc_routing_tag_count; treated as an R3 re-pin.",
+      "task_anchor": "labs/comlab/registry/tests/test_charging_system_rules.py:284",
+      "task_says": "An existing test that asserts the T-AUD-775 D8 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding. Any other failing test is a hand-back stop (b) naming it.",
+      "tree_says": "    assert n == 19, (",
+      "settling_command": "cd labs/comlab/registry && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|passed|failed'",
+      "settling_output": "FAILED tests\test_charging_system_rules.py::test_no_routing_tag_added - Asser... | FAILED tests\test_schema_v2.py::test_dtc_routing_tag_count - AssertionError | 2 failed, 770 passed, 5 skipped",
+      "severity": "soft",
+      "chosen_interpretation": "The test asserts the defect count (19) itself, so R3 covers it: re-pinned to == 17 in the same R3 commit, which names it. Cowork can revert that commit if it rules this a stop (b).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline captured: BASE 145aecdf, D8/D11 REPRO, registry 771 passed 5 skipped, comlab 1288 passed 5 skipped",
+    "R1 reader grep: no production reader of GPF_HISTORY or UNKNOWN_FORMAT",
+    "R1 edits, new test, R3 re-pins of test_dtc_routing_tag_count and test_no_routing_tag_added"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not load DTCLab vocabulary via importlib to hide the cross-lab import from isolation.py"
+  ],
+  "dispatch_rounds_spent": 1
+}

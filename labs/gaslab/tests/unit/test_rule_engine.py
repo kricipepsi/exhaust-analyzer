@@ -134,7 +134,7 @@ def test_dna_gate_suppresses_gdi_fault(ontology: dict) -> None:
     rupture survives via its differentiator edge.
     """
     reading = _reading(
-        hc=500,  # wiki: GAS_WIKI §7.19 — > 300 ppm
+        hc=600,  # wiki: GAS_WIKI §7.19 — > 300 ppm; hc 500 is the RICH_MIXTURE edge (T-AUD-971)
         co=5.0,  # wiki: GAS_WIKI §7.19 — > 3.0 %
         co2=10.0,
         o2=0.1,  # wiki: GAS_WIKI §7.19 — very low
@@ -943,17 +943,15 @@ def test_coc_lambda_clamped_to_sane_floor_ceiling() -> None:
     """CoC lambda edges are clamped to floor 0.90 / ceiling 1.15 (T-AUD-629: wiki λ < 0.90)."""
     sig = {"lambda": {"min": 0.995, "max": 1.005}}
     
-    # Extreme low v112 (0.80) -> lo gets clamped to floor 0.90, hi is 0.805
+    # Extreme low v112 (0.80) -> clamped [0.90, 0.805] inverts: the generic window is kept (T-AUD-673 D17)
     dna_low = _dna(target_lambda_v112=0.80)
     adjusted_low = _coc_adjust_normal_bounds(sig, dna_low)
-    assert adjusted_low["lambda"]["min"] == 0.90  # clamped
-    assert adjusted_low["lambda"]["max"] == pytest.approx(0.805)
+    assert adjusted_low["lambda"] == sig["lambda"]
 
-    # Extreme high v112 (1.20) -> lo is 1.195, hi gets clamped to ceiling 1.15
+    # Extreme high v112 (1.20) -> clamped [1.195, 1.15] inverts: the generic window is kept (T-AUD-673 D17)
     dna_high = _dna(target_lambda_v112=1.20)
     adjusted_high = _coc_adjust_normal_bounds(sig, dna_high)
-    assert adjusted_high["lambda"]["min"] == pytest.approx(1.195)
-    assert adjusted_high["lambda"]["max"] == 1.15  # clamped
+    assert adjusted_high["lambda"] == sig["lambda"]
 
 
 def test_cam_timing_retarded_maf_persists_at_2500(ontology: dict) -> None:
@@ -979,7 +977,7 @@ def test_cam_timing_retarded_maf_persists_at_2500(ontology: dict) -> None:
 
 def test_cam_timing_advanced_nox_rises(ontology: dict) -> None:
     """CAM_TIMING_ADVANCED matches when the 2500-RPM reading shows high NOx (300-900), and rejects otherwise."""
-    reading = _reading(hc=400, co=0.5, co2=12.0, o2=2.0, nox=20) # lambda is around 1.06
+    reading = _reading(hc=400, co=0.5, co2=14.0, o2=2.0, nox=20) # lambda is around 1.06; T-AUD-970 re-pin: idle CO2 13.0-15.0
     dna = _dna()
     
     # 1. Without reading_high, it should match CAM_TIMING_ADVANCED
@@ -1000,7 +998,7 @@ def test_cam_timing_advanced_nox_rises(ontology: dict) -> None:
 
 def test_cam_timing_retarded_map_partially_normalises(ontology: dict) -> None:
     """CAM_TIMING_RETARDED_MAP matches when the 2500-RPM reading partially normalises, and rejects otherwise."""
-    reading = _reading(hc=800, co=4.0, co2=11.0, o2=0.2, nox=5) # lambda is around 0.78
+    reading = _reading(hc=800, co=4.0, co2=10.3, o2=0.2, nox=5) # lambda is around 0.85; T-AUD-970 re-pin: below the idle CO2 10.5 floor, so no bound match
     dna = _dna(euro_emission_category="Euro 2")
     
     # 1. Without reading_high, it should NOT match CAM_TIMING_RETARDED_MAP definitively (goes to bound matching)
@@ -1331,8 +1329,8 @@ def test_o2_bias_calibrated_by_sensor_type(ontology: dict) -> None:
     engine_state = EngineStateBucket.STABILIZED_IDLE
 
     # Reading 1: Fits default/narrowband BIASED_LOW signature but not wideband
-    # (co=1.5 is in default [0.5, 3.0] but not wideband [5.0, 8.0])
-    reading_low_nb = _reading(hc=50, co=1.5, co2=14.5, o2=0.1, nox=50)  # lambda is around 0.95
+    # (co=3.69 is in default [1.8, 7.6] but not wideband [5.0, 8.0]; T-AUD-975 box)
+    reading_low_nb = _reading(hc=50, co=3.69, co2=12.88, o2=0.1, nox=50)  # lambda is around 0.90
     dna_nb = _dna(upstream_o2_type="NARROWBAND")
     candidates_nb = _matching_fault_candidates(reading_low_nb, engine_state, ontology, dna_nb)
     assert "O2_SENSOR_BIASED_LOW" in candidates_nb
@@ -1351,16 +1349,16 @@ def test_o2_bias_calibrated_by_sensor_type(ontology: dict) -> None:
     candidates_wb_2 = _matching_fault_candidates(reading_low_wb, engine_state, ontology, dna_wb)
     assert "O2_SENSOR_BIASED_LOW" in candidates_wb_2
 
-    # Reading 3: Fits wideband BIASED_HIGH signature but not default/narrowband
-    # (lambda=1.15 is in wideband [1.12, 1.18] and default [1.0, 2.5]; O2 2.86 is in the
-    # wideband o2 box [0.5, 3.5] (T-AUD-549) but not the default [0.5, 2.0])
+    # Reading 3: Fits wideband BIASED_HIGH signature
+    # (lambda=1.15 is in wideband [1.12, 1.18] and default [1.05, 1.33]; O2 2.86 is in the
+    # wideband o2 box [1.1, 3.5] (T-AUD-549) and the default [1.1, 5.5], T-AUD-979)
     reading_high_wb = _reading(hc=50, co=0.05, co2=13.0, o2=2.86, nox=50)  # lambda is around 1.150
     candidates_wb_3 = _matching_fault_candidates(reading_high_wb, engine_state, ontology, dna_wb)
     assert "O2_SENSOR_BIASED_HIGH" in candidates_wb_3
 
     # Reading 4: Fits default/narrowband BIASED_HIGH signature but not wideband
-    # (lambda=1.024 is in default [1.0, 2.5] but not wideband [1.12, 1.18])
-    reading_high_nb = _reading(hc=50, co=0.05, co2=14.5, o2=0.5, nox=50)  # lambda is around 1.024
+    # (lambda=1.061 is in default [1.05, 1.33] but not wideband [1.12, 1.18]; T-AUD-979 box)
+    reading_high_nb = _reading(hc=50, co=0.05, co2=14.0, o2=1.3, nox=50)  # lambda is around 1.061
     candidates_nb_4 = _matching_fault_candidates(reading_high_nb, engine_state, ontology, dna_nb)
     assert "O2_SENSOR_BIASED_HIGH" in candidates_nb_4
 
@@ -1374,7 +1372,7 @@ def test_o2_bias_default_when_type_absent(ontology: dict) -> None:
     Source: GAS_WIKI §7.14 / §7.15.
     """
     engine_state = EngineStateBucket.STABILIZED_IDLE
-    reading_low = _reading(hc=50, co=1.5, co2=14.5, o2=0.1, nox=50)  # lambda is around 0.95
+    reading_low = _reading(hc=50, co=3.69, co2=12.88, o2=0.1, nox=50)  # lambda is around 0.90; T-AUD-975 box
 
     # With upstream_o2_type="NARROWBAND"
     dna_nb = _dna(upstream_o2_type="NARROWBAND")
@@ -1682,8 +1680,10 @@ def test_wideband_o2_bias_low_co2_window_follows_triangle(ontology: dict) -> Non
 def test_wideband_o2_bias_low_realistic_sample_is_emitted(ontology: dict) -> None:
     """F-C2-10 probe: GASWIKI-04 §4.12 sensor bias (λ 0.80, CO 6 %, sum 15.6) is O2_SENSOR_BIASED_LOW / VALID."""
     reading = _reading(hc=80, co=6.0, co2=9.5, o2=0.1, nox=20)
+    # T-AUD-975: the reading is also RICH_MIXTURE; a positive fuel trim (ECU enriching) picks the sensor fault
     chem, validity = classify(
-        reading, _dna(upstream_o2_type="WIDEBAND_LAMBDA"), EngineStateBucket.STABILIZED_IDLE, ontology
+        reading, _dna(upstream_o2_type="WIDEBAND_LAMBDA"), EngineStateBucket.STABILIZED_IDLE, ontology,
+        fuel_trim=15.0,
     )
     assert (chem, validity) == (ChemicalSignature.O2_SENSOR_BIASED_LOW, SampleValidity.VALID)
 

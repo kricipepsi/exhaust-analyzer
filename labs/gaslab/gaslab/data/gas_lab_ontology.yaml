@@ -40,8 +40,9 @@ reasoning_grammar:
       CO > tier_max and O2 > 2.0 % is physically impossible in a single balanced
       combustion event.  First, CO + CO2 < 15.0 % with HC Normal (<= 100 ppm)
       emits EXHAUST_AIR_LEAK (air dilution, GASWIKI-04 §4.9, GASWIKI-05
-      FAULT_EXHAUST_AIR_LEAK).  Otherwise, lambda_chem < 1.0 and CO > 1.0 %
-      emits RICH_MISFIRE (GASWIKI-05 FAULT_RICH_MISFIRE).  Otherwise the
+      FAULT_EXHAUST_AIR_LEAK).  Otherwise, CO > 0.5 % with lambda_chem < 1.0,
+      or with lambda_chem < 1.19 and HC > 1000 ppm (NDIR under-read, T-AUD-974),
+      emits RICH_MISFIRE (GAS_WIKI §7.6 FAULT_RICH_MISFIRE).  Otherwise the
       collision rule returns nothing and classify continues.  Each return keeps
       the triangle gate's sample_validity (T-GASA-2).
     co_tier_max: 0.3              # vocab: GAS_VOCABULARY §10.2 — Euro 4 with cat; legal idle CO 0.3 % (T-GASA-17 S001)
@@ -49,7 +50,9 @@ reasoning_grammar:
     o2_threshold: 2.0             # wiki: GAS_WIKI §8.5
     leak_co_co2_max: 15.0         # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 % air dilution -> EXHAUST_AIR_LEAK
     rich_lambda_max: 1.0          # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — lambda < 1.0
-    rich_co_min: 1.0              # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
+    rich_co_min: 0.5              # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — CO > 0.5 %; T-AUD-974
+    rich_lambda_ndir_max: 1.19    # wiki: GAS_WIKI §7.6 — NDIR analyser can read λ 0.89–1.19 (only with HC > rich_ndir_hc_min); T-AUD-974
+    rich_ndir_hc_min: 1000        # wiki: GAS_WIKI §7.6 — HC high (> 1000 ppm); T-AUD-974
     hc_max: 100                   # wiki: GAS_WIKI §7.7 — EXHAUST_AIR_LEAK requires HC Normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max
 
   masking_rule:
@@ -57,6 +60,8 @@ reasoning_grammar:
     description: >
       High HC + high O2 + low NOx → IGNITION_MISFIRE override.
       No combustion means no heat, killing NOx despite the air looking lean.
+      Only while CO <= the IGNITION_MISFIRE co max; above it the reading goes on
+      to the collision rule (a global rich misfire, T-AUD-974).
     hc_threshold: 1000        # vocab: GAS_VOCABULARY §10.1 — ignition_misfire_floor
     o2_threshold: 3.0         # wiki: GAS_WIKI §8.4
     nox_threshold: 50         # vocab: GAS_VOCABULARY §10.5 — misfire_suppression max
@@ -112,9 +117,9 @@ faults:
     citation: "GAS_WIKI §7.2"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.2 — normal–moderate
+      hc:  { min: 0,   max: 500 }     # wiki: GAS_WIKI §7.2 — normal–moderate; 350–500 ppm at CO 3–5 % (no misfire); T-AUD-971
       co:  { min: 0.5, max: 15.0 }    # vocab: GAS_VOCABULARY §10.2 mild_rich floor
-      co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.2 — < 13 %
+      co2: { min: 0.0, max: 14.6 }    # wiki: GAS_WIKI §7.2 — ≤ 14.6 % (dry mass balance at the box's λ max 0.97); T-AUD-971
       o2:  { min: 0.0, max: 1.0 }     # vocab: GAS_VOCABULARY §10.4 normal_pre_cat low end — rich mixture may show residual O₂ from incomplete combustion
       nox: { min: 0,   max: 100 }     # vocab: GAS_VOCABULARY §10.5 normal_idle max
       lambda: { min: 0.5, max: 0.97 } # vocab: GAS_VOCABULARY §10.7 borderline_rich max
@@ -125,8 +130,8 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.3 — < 300 ppm
-      co:  { min: 0.0, max: 0.1 }     # wiki: GAS_WIKI §7.3 — < 0.1 %
-      co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.3 — < 13 %
+      co:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.3 — ≤ 0.5 % (0.1–0.45 % with a lit TWC; compensated leaks); T-AUD-971
+      co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — ≤ 13.6 % (dry mass balance at o2 2.5); T-AUD-979
       o2:  { min: 2.5, max: 22.0 }    # wiki: GAS_WIKI §7.3 — > 2.5 %, vocab: GAS_VOCABULARY §10.4 mild_lean
       nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.3 — very high under load; variable at idle
       lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.3 — > 1.05, vocab: GAS_VOCABULARY §10.7
@@ -137,8 +142,8 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 1000, max: 20000 }  # vocab: GAS_VOCABULARY §10.1 ignition_misfire_floor
-      co:  { min: 0.0,  max: 0.5 }    # wiki: GAS_WIKI §7.4 — normal–low
-      co2: { min: 0.0,  max: 10.0 }   # wiki: GAS_WIKI §7.4 — < 10 %
+      co:  { min: 0.0,  max: 2.6 }    # wiki: GAS_WIKI §7.4 — CO 0–2.6 % (a closed-loop catalyst car chases the O₂); T-AUD-974
+      co2: { min: 0.0,  max: 14.0 }   # wiki: GAS_WIKI §7.4 — below the 14.5–15.5 % baseline; T-AUD-974
       o2:  { min: 3.0,  max: 22.0 }   # wiki: GAS_WIKI §7.4 — > 3.0 %
       nox: { min: 0,    max: 50 }     # vocab: GAS_VOCABULARY §10.5 misfire_suppression
       lambda: { min: 1.0, max: 2.5 }  # wiki: GAS_WIKI §7.4 — ≥ 1.0 (false-lean)
@@ -161,11 +166,11 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 300, max: 20000 }   # wiki: GAS_WIKI §7.6 — high, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
-      co:  { min: 1.0, max: 15.0 }    # wiki: GAS_WIKI §7.6 — > 1.0 %
+      co:  { min: 0.5, max: 15.0 }    # wiki: GAS_WIKI §7.6 — > 0.5 % (0.5–1.5 % one-cylinder rich leak); T-AUD-974
       co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.6 — low
       o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.6 — > 2.0 %
       nox: { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.6 — low
-      lambda: { min: 0.5, max: 1.0 }  # wiki: GAS_WIKI §7.6 — < 1.0
+      lambda: { min: 0.5, max: 1.19 } # wiki: GAS_WIKI §7.6 — NDIR analyser can read λ 0.89–1.19; T-AUD-974
 
   # --- §7.7 ----------------------------------------------------------------
   EXHAUST_AIR_LEAK:
@@ -205,12 +210,12 @@ faults:
       field: "emissions.has_catalyst"
       value: true                    # vocab: GAS_VOCABULARY §3.1
     signature:
-      hc:  { min: 75,  max: 125 }    # wiki: GAS_WIKI §7.9
-      co:  { min: 0.5, max: 0.9 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band
-      co2: { min: 13.5, max: 14.5 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band
-      o2:  { min: 0.3, max: 0.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band
+      hc:  { min: 75,  max: 400 }    # wiki: GAS_WIKI §7.9; T-AUD-972 (963-Q13)
+      co:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band; T-AUD-972 (963-Q13)
+      co2: { min: 12.5, max: 14.7 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band; T-AUD-972 (963-Q13)
+      o2:  { min: 0.3, max: 1.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band; T-AUD-972 (963-Q13)
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.9 — normal
-      lambda: { min: 0.995, max: 1.005 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency
+      lambda: { min: 0.98, max: 1.02 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-972 (963-Q13)
 
   # --- §7.10 ---------------------------------------------------------------
   CATALYST_OVERWHELMED:
@@ -269,11 +274,11 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight increase
-      co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich
-      co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.14 — slight decrease
+      co:  { min: 1.8, max: 7.6 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich; T-AUD-975
+      co2: { min: 10.3, max: 14.1 }  # wiki: GAS_WIKI §7.14 — slight decrease; T-AUD-975
       o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.14 — low
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight decrease
-      lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich)
+      lambda: { min: 0.80, max: 0.95 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich); T-AUD-975
     differentiator_edges:
       - type: physical_check
         key: O2_SENSOR_VOLTAGE_SWING_TEST                  # wiki: GAS_WIKI §7.14
@@ -286,11 +291,11 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.15 — slight increase
-      co:  { min: 0.0, max: 0.2 }    # wiki: GAS_WIKI §7.15 — low
-      co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.15 — slight decrease
-      o2:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4
+      co:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.15 — low; T-AUD-979
+      co2: { min: 11.3, max: 14.6 }  # wiki: GAS_WIKI §7.15 — slight decrease; T-AUD-979
+      o2:  { min: 1.1, max: 5.5 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4; T-AUD-979
       nox: { min: 0,   max: 500 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.5 elevated_idle
-      lambda: { min: 1.0, max: 2.5 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean)
+      lambda: { min: 1.05, max: 1.33 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean); T-AUD-979
 
   # --- §7.16 ---------------------------------------------------------------
   WORN_ENGINE:
@@ -329,13 +334,15 @@ faults:
       field: "fuel_delivery_type"
       value: "GDI"                   # vocab: GAS_VOCABULARY §3.1
     clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.18 — clears substantially at 2500 RPM
+    closed_loop_lambda_max: 1.03     # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; excluded band edge, not specific from idle gas (T-AUD-988 correction 2)
+    closed_loop_o2_max: 1.5          # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding; excluded band edge (T-AUD-988 correction 2)
     signature:
       hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
       co:  { min: 0.0, max: 1.5 }    # wiki: GAS_WIKI §7.18 — low–moderate
       co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.18 — low–moderate
-      o2:  { min: 0.0, max: 0.5 }    # T-AUD-560: GDI carbon runs rich, O2 low (W1585; MOTOR 2018)
+      o2:  { min: 0.0, max: 4.5 }    # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding, 1–4.5 % when the deposits cause misfire; T-AUD-988
       nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.18 — variable
-      lambda: { min: 0.85, max: 1.0 } # T-AUD-560: rich, λ < 1; floor above VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (< 0.85)
+      lambda: { min: 0.98, max: 1.25 } # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; 1.03–1.25 with deposit misfire; T-AUD-988
     differentiator_edges:
       - type: rpm_differential
         note: "clears_at_2500_rpm per GAS_WIKI §7.18"    # wiki: GAS_WIKI §7.18
@@ -439,22 +446,22 @@ faults:
     signature:
       hc:  { min: 400, max: 1200 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1
       co:  { min: 3.5, max: 7.0 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2
-      co2: { min: 8.0, max: 10.5 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.3
+      co2: { min: 10.5, max: 13.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3
       o2:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4
       nox: { min: 0,   max: 10 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5
-      lambda: { min: 0.75, max: 0.88 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6
+      lambda: { min: 0.82, max: 0.91 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6
     differentiator_edges: []
 
   CAM_TIMING_RETARDED_MAF:
     citation: "GAS_WIKI §7.24"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 300, max: 900 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1
+      hc:  { min: 300, max: 1500 }    # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.1
       co:  { min: 0.10, max: 0.50 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2
-      co2: { min: 9.0, max: 11.5 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.3
-      o2:  { min: 2.0, max: 4.5 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4
+      co2: { min: 11.5, max: 14.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3
+      o2:  { min: 2.0, max: 5.0 }     # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4
       nox: { min: 0,   max: 15 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5
-      lambda: { min: 1.08, max: 1.18 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6
+      lambda: { min: 1.05, max: 1.18 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6
     differentiator_edges: []
 
   CAM_TIMING_ADVANCED:
@@ -463,8 +470,8 @@ faults:
     signature:
       hc:  { min: 250, max: 600 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1
       co:  { min: 0.20, max: 0.80 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2
-      co2: { min: 10.0, max: 12.5 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.3
-      o2:  { min: 1.20, max: 2.50 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4
+      co2: { min: 13.0, max: 15.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3
+      o2:  { min: 1.00, max: 2.50 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4
       nox: { min: 10,   max: 40 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5
       lambda: { min: 1.03, max: 1.08 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6
     differentiator_edges: []

@@ -109,7 +109,7 @@ C0107,wiki/10_decode_scope_rules.md,197,d52c9032c0,,| Non-petrol fuel | `VINDeco
 C0108,wiki/10_decode_scope_rules.md,198,163e04678c,,"| Year out of [1990, 2010] | `VINDecodeError` | Model year out of supported scope (H2) |"
 C0109,wiki/10_decode_scope_rules.md,206,bf1587acfa,NON_DOMAIN,## 10.8 Era from model year when the euro norm is unknown {#RULE_ERA_FROM_YEAR}
 C0110,wiki/10_decode_scope_rules.md,213,68f21ba5a6,NON_DOMAIN,"euro value, so its horizon fallback applies (LLD § 9). `euro_emission_category`"
-C0111,wiki/10_decode_scope_rules.md,214,d54a7ef6a1,,"stays `EURO_1`: the contract enum has no unknown value, and COMLab reads"
+C0111,wiki/10_decode_scope_rules.md,214,87f0e13a93,,"is `None` (unknown; wired shows `UNKNOWN`): no Euro norm is invented, and COMLab"
 C0112,wiki/10_decode_scope_rules.md,219,0545adabc2,,1990–2000      → HORIZON_LEGACY
 C0113,wiki/10_decode_scope_rules.md,220,de511c72f3,,2001–2010      → HORIZON_ADAPTIVE
 C0114,wiki/10_decode_scope_rules.md,221,7976847176,,2011 and later → HORIZON_MODERN

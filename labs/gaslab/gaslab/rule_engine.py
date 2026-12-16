@@ -89,6 +89,33 @@ def _leak_co_floor_waived(reading: GasReading, ontology: dict) -> bool:
     return reading.co + reading.co2 < edge
 
 
+def _is_undiluted_lean_mixture(reading: GasReading, engine_state: EngineStateBucket, ontology: dict) -> bool:
+    """Return whether a collision-band reading is undiluted lean exhaust, not an exhaust air leak.
+
+    At or above the dilution edge (T-AUD-575) and above the leak box's own CO2 max, a reading inside the
+    LEAN_MIXTURE box, in its operating state, is a closed-loop compensated intake leak (GASWIKI-05
+    FAULT_LEAN_MIXTURE ``[T-AUD-968: 963-Q06]``, CO 0.1-0.45 % with a lit TWC). Source: T-AUD-971 R4.
+    """
+    faults = ontology.get("faults", {})
+    leak_co2_max = faults.get(ChemicalSignature.EXHAUST_AIR_LEAK.value, {}).get("signature", {}).get(
+        "co2", {},
+    ).get("max", 13.0)  # wiki: GAS_WIKI §7.7 — low
+    sum_valid_max = ontology.get("validity_gates", {}).get("exhaust_gas_triangle", {}).get(
+        "sum_valid_max", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
+    )
+    lean = faults.get(ChemicalSignature.LEAN_MIXTURE.value, {})
+    return (
+        "signature" in lean
+        # T-AUD-971 correction 1: outside the LEAN_MIXTURE state no box takes the reading, so the leak arm keeps it
+        and lean.get("operating_state") == engine_state.value
+        and not _leak_co_floor_waived(reading, ontology)
+        # T-AUD-971 correction 2: undiluted exhaust cannot reach above sum_valid_max (T-AUD-555)
+        and reading.co + reading.co2 + reading.o2 <= sum_valid_max
+        and reading.co2 > leak_co2_max
+        and _signature_matches(lean["signature"], _signature_values(reading))
+    )
+
+
 def _is_low_triangle_exhaust_air_leak(reading: GasReading, ontology: dict) -> bool:
     """Return whether a low-triangle sample matches air-ingress chemistry.
 
@@ -189,7 +216,8 @@ def _coc_adjust_normal_bounds(
     if high and dna.target_lambda_v112 is not None:
         lo = max(dna.target_lambda_v112 - 0.005, _LAMBDA_FLOOR)  # vocab: GAS_VOCABULARY §3
         hi = min(dna.target_lambda_v112 + 0.005, _LAMBDA_CEILING)  # vocab: GAS_VOCABULARY §3
-        adjusted["lambda"] = {"min": lo, "max": hi}
+        if lo <= hi:  # target outside the clamp inverts the window: keep the generic one (T-AUD-673 D17)
+            adjusted["lambda"] = {"min": lo, "max": hi}
         # wiki: GAS_WIKI §4.7 — CoC certified window [v112 - 0.005, v112 + 0.005]
     adjusted["co"] = dict(signature.get("co", {}))
     adjusted["co"]["max"] = _euro_thresholds(dna).co_idle_ceiling
@@ -260,8 +288,16 @@ def _matching_fault_candidates(
     faults = ontology.get("faults", {})
     values = _signature_values(reading)
     candidates: list[str] = []
+    collision = ontology.get("reasoning_grammar", {}).get("collision_rule", {})
+    # T-AUD-974 (correction 1 S2): the box obeys the collision rule's HC gate — at λ >= 1.0 a rich misfire needs HC high
+    rich_box_gated = (
+        values["lambda"] >= collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
+        and reading.hc <= collision.get("rich_ndir_hc_min", 1000)  # wiki: GAS_WIKI §7.6 — HC > 1000 ppm
+    )
 
     for name, entry in faults.items():
+        if name == ChemicalSignature.RICH_MISFIRE.value and rich_box_gated:
+            continue
         if name in ("SAMPLE_INVALID", "COOLANT_LEAK_INTERNAL"):
             continue  # grammar-gated — requires external context (block_test) not available in bound matching
         if entry.get("requires_dtc"):
@@ -368,6 +404,10 @@ def _definitive_match(
         reading.hc > masking.get("hc_threshold", 1000)  # wiki: GAS_WIKI §8.4
         and reading.o2 > masking.get("o2_threshold", 3.0)  # wiki: GAS_WIKI §8.4
         and reading.nox < masking.get("nox_threshold", 50)  # wiki: GAS_WIKI §8.4
+        # T-AUD-974 R3: above the IGNITION_MISFIRE co max the reading goes on to the collision rule (rich misfire)
+        and reading.co <= ontology.get("faults", {}).get("IGNITION_MISFIRE", {}).get("signature", {}).get(
+            "co", {}
+        ).get("max", 2.6)  # wiki: GAS_WIKI §7.4 — CO 0–2.6 %
     ):
         # T-GASA-9 (F-C2-12): §4.8 states no cylinder gate; GASWIKI-05's cylinder count is an estimate only.
         return ChemicalSignature.IGNITION_MISFIRE, validity  # wiki: GASWIKI-04 §4.8 — override any LEAN verdict
@@ -445,11 +485,20 @@ def _definitive_match(
         if (
             reading.co + reading.co2 < collision.get("leak_co_co2_max", 15.0)  # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 %
             and reading.hc <= collision.get("hc_max", 100)  # wiki: GASWIKI-05 FAULT_EXHAUST_AIR_LEAK — HC normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max
+            and not _is_undiluted_lean_mixture(reading, engine_state, ontology)  # T-AUD-971 R4: compensated intake leak
         ):
             return ChemicalSignature.EXHAUST_AIR_LEAK, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
+        lchem = lambda_chem(reading)
         if (
-            lambda_chem(reading) < collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
-            and reading.co > collision.get("rich_co_min", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
+            (
+                lchem < collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
+                # T-AUD-974 R2 (963-Q10): NDIR under-counts HC, so a rich misfire can read λ up to 1.19, only with HC high
+                or (
+                    lchem < collision.get("rich_lambda_ndir_max", 1.19)  # wiki: GAS_WIKI §7.6 — NDIR λ 0.89–1.19
+                    and reading.hc > collision.get("rich_ndir_hc_min", 1000)  # wiki: GAS_WIKI §7.6 — HC > 1000 ppm
+                )
+            )
+            and reading.co > collision.get("rich_co_min", 0.5)  # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — CO > 0.5 %
         ):
             return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
 
@@ -478,6 +527,50 @@ def _definitive_match(
             return ChemicalSignature.CAM_TIMING_RETARDED_MAP, validity
 
     return None
+
+
+def _separate_o2_bias_high_by_trim(candidates: list[str], fuel_trim: float | None) -> list[str]:
+    """Keep O2_SENSOR_BIASED_HIGH only when the fuel trim says the ECU leans the engine.
+
+    A sensor biased high reads false rich, so the ECU leans the mixture and the trim goes negative.
+    LEAN_MIXTURE and EXHAUST_AIR_LEAK hold the same lean exhaust: without trim evidence the chemistry
+    state wins; a negative trim drops LEAN_MIXTURE; a flat or positive trim drops the sensor fault.
+    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH ``[T-AUD-969: 963-Q15]`` (T-AUD-979).
+    """
+    high = ChemicalSignature.O2_SENSOR_BIASED_HIGH.value
+    if high not in candidates:
+        return candidates
+    if fuel_trim is None:
+        lean_states = {ChemicalSignature.LEAN_MIXTURE.value, ChemicalSignature.EXHAUST_AIR_LEAK.value}
+        if lean_states.isdisjoint(candidates):
+            return candidates
+        return [c for c in candidates if c != high]
+    if fuel_trim < -5.0:  # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH [T-AUD-969: 963-Q15] (-5 to -25 % trim)
+        return [c for c in candidates if c != ChemicalSignature.LEAN_MIXTURE.value]
+    return [c for c in candidates if c != high]
+
+
+def _separate_o2_bias_low_by_trim(candidates: list[str], fuel_trim: float | None) -> list[str]:
+    """Keep O2_SENSOR_BIASED_LOW only when the fuel trim says the ECU enriches the engine.
+
+    A sensor biased low reads false lean, so the ECU enriches the mixture and the trim goes positive.
+    RICH_MIXTURE holds the same rich exhaust: without trim evidence the chemistry state wins; a
+    positive trim drops RICH_MIXTURE; a flat or negative trim drops the sensor fault.
+    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_LOW ``[T-AUD-969: 963-Q16]`` (T-AUD-975).
+    """
+    low = ChemicalSignature.O2_SENSOR_BIASED_LOW.value
+    rich = ChemicalSignature.RICH_MIXTURE.value
+    if low not in candidates:
+        return candidates
+    if fuel_trim is None:
+        if rich not in candidates:
+            return candidates
+        return [c for c in candidates if c != low]
+    # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_LOW [T-AUD-969: 963-Q16] — box edge λ 0.95 needs at least +5 % fuel;
+    # mirrors the -5 % of GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH (-5 to -25 % trim)
+    if fuel_trim > 5.0:
+        return [c for c in candidates if c != rich]
+    return [c for c in candidates if c != low]
 
 
 def _cranking_signature(reading: GasReading) -> tuple[ChemicalSignature, SampleValidity]:
@@ -545,6 +638,11 @@ def classify(
     candidates = _resolve_candidates(
         candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim
     )
+
+    # T-AUD-979: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_HIGH against lean exhaust
+    candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)
+    # T-AUD-975: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_LOW against rich exhaust
+    candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)
 
     # Step 5: emit — wiki: GAS_WIKI §2.3
     if not candidates:

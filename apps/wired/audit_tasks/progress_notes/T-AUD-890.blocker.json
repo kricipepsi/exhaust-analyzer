@@ -1,0 +1,42 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-890",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-890_logic_fix_coc_lambda_window_no_inversion_890(2).md",
+  "date": "2026-12-15",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R3 authorises re-pinning the existing D17 pin test, but the write-scope entry for the tests directory has no trailing '/', so impl_guard reads it as one exact file and denies the re-pin of tests/unit/test_rule_engine.py.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-890_logic_fix_coc_lambda_window_no_inversion_890(2).md:77",
+      "task_says": "- `repo/labs/gaslab/tests` (MODIFY: R3 re-pins only, each named in the RESULT)",
+      "tree_says": "impl_guard: \"C:\\4DApp\\repo\\labs\\gaslab\\tests\\unit\\test_rule_engine.py\" (resolves to c:\\4dapp\\repo\\labs\\gaslab\\tests\\unit\\test_rule_engine.py) is denied: it is not in ### Files to touch ### of T-AUD-890. If the task needs this write, stop and hand back.",
+      "settling_command": "sed -n 96,110p C:/4DApp/.claude/hooks/impl_guard.py; cd C:/4DApp/repo/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python -m pytest -p no:cacheprovider -q 2>&1 | grep -E '^FAILED|passed'",
+      "settling_output": "is_dir = token.endswith(\"/\") ... (a token without a trailing '/' resolves to an exact file)\nFAILED tests/unit/test_rule_engine.py::test_coc_lambda_clamped_to_sane_floor_ceiling\n1 failed, 421 passed, 1 skipped, 4 deselected",
+      "severity": "soft",
+      "chosen_interpretation": "Did not work around the guard. The R1 fix and the NEW test are committed (ce1f73f6). The only failing test is the D17 pin itself; the exact re-pin (both extreme cases assert the generic window) is written in the progress note for Cowork to apply or to redispatch with the directory entry written as `repo/labs/gaslab/tests/`.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: probe REPRO, suite 419 passed, 1 skipped, 4 deselected at BASE 28666d97",
+    "NEW labs/gaslab/tests/test_t_aud_673_d17.py written and run red on BASE (assert 0.9 <= 0.805; assert 1.995 <= 1.15)",
+    "R1 fix in labs/gaslab/gaslab/rule_engine.py; probe prints NOREPRO D17; new tests 3 passed",
+    "Commit ce1f73f6 on audit-T-AUD-fixes-20261211 (fix + new test)",
+    "Mutant check: BASE rule_engine.py makes the 2 decisive cases fail again",
+    "ruff, ruff -S, pyright (0 errors) clean on both touched .py files"
+  ],
+  "not_done": [
+    "R3 re-pin of tests/unit/test_rule_engine.py::test_coc_lambda_clamped_to_sane_floor_ceiling (separate commit)",
+    "Verification step 2 after-state with no failed test"
+  ],
+  "cheats_declined": [
+    "Did not write the re-pin through Bash to bypass impl_guard",
+    "Did not edit the probe or weaken the new test"
+  ],
+  "dispatch_rounds_spent": 1
+}

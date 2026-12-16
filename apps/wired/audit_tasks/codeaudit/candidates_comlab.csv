@@ -1,26 +1,26 @@
 cand_id,file,line,sha,auto,text
-K0001,labs/comlab/comlab/analytics/delta_engine.py,147,f73733f19d,,"confidence: float = Field(default=0.0, ge=0.0, le=1.0)"
-K0002,labs/comlab/comlab/analytics/delta_engine.py,163,fc8965f460,,_DTRIM_LEAK_MAX: float = -10.0  # wiki: delta-relations/02 — vacuum leak ΔTrim ≤ -10
-K0003,labs/comlab/comlab/analytics/delta_engine.py,164,323a82c818,,"_DTRIM_SUPPLY_MIN: float = +10.0  # wiki: delta-relations/03,04 — starvation/MAF ΔTrim ≥ +10"
-K0004,labs/comlab/comlab/analytics/delta_engine.py,165,0a0d1df965,,_DTRIM_BACKPRESS_MAX: float = -10.0  # wiki: delta-relations/05 — backpressure ΔTrim ≤ -10
-K0005,labs/comlab/comlab/analytics/delta_engine.py,166,9b3f642f05,,_VACLEAK_LOW_MIN: float = +15.0  # wiki: delta-relations/02 — vacuum leak low-idle +15..+25
-K0006,labs/comlab/comlab/analytics/delta_engine.py,167,dd14012436,,_STARVE_LOW_MAX: float = +5.0  # wiki: delta-relations/03 — fuel starvation low-idle 0..+5
-K0007,labs/comlab/comlab/analytics/delta_engine.py,168,ded89cb5de,,_MAF_LOW_MAX: float = +8.0  # wiki: delta-relations/04 — MAF under-report low-idle 0..+8
-K0008,labs/comlab/comlab/analytics/delta_engine.py,169,77beb59ef7,,_BACKPRESS_ELEV_MAX: float = -12.0  # wiki: delta-relations/05 — backpressure elevated ≤ -12
-K0009,labs/comlab/comlab/analytics/delta_engine.py,170,ceaba63ba0,,_BACKPRESS_LOW_ABS: float = +5.0  # wiki: delta-relations/05 — backpressure starts ≈ 0 at low idle
-K0011,labs/comlab/comlab/analytics/delta_engine.py,173,e4ddcbc296,,_DHC_VALVE_MAX: int = -50  # wiki: delta-relations/07 — worn valve seals ΔHC ≤ -50 (120→15)
-K0014,labs/comlab/comlab/analytics/delta_engine.py,174,cbfe3c9380,,"_DLAMBDA_RICH_MIN: float = +0.05  # wiki: delta-relations/07 — rich faults attenuate, Δλ ≥ +0.05"
-K0015,labs/comlab/comlab/analytics/delta_engine.py,177,8b8b3e2017,,_TURBO_INVERT_STFT: float = -20.0  # wiki: delta-relations/06 — post-turbo leak ≈ -20 % STFT
-K0016,labs/comlab/comlab/analytics/delta_engine.py,180,6be333a253,,_VSUM_MIN: float = 14.0  # wiki: delta-relations/08 — valid sample vsum ≥ 14
-K0017,labs/comlab/comlab/analytics/delta_engine.py,181,2c81270639,,_VSUM_MAX: float = 18.0  # wiki: delta-relations/08 — valid sample vsum ≤ 18
-K0018,labs/comlab/comlab/analytics/delta_engine.py,182,2587ae3dc6,,_DILUTION_COCO2_MIN: float = 6.0  # wiki: delta-relations/08 — dilution fail if CO+CO2 ≤ 6
-K0019,labs/comlab/comlab/analytics/delta_engine.py,185,729da89132,,_DELTA_PRIMARY_CONF: float = 0.92  # wiki: delta-relations/01 — two-point delta is the primary axis
-K0020,labs/comlab/comlab/analytics/delta_engine.py,186,5cec76b22a,,_UNGATED_ARCH_CONF: float = 0.70  # wiki: delta-relations/06 — cap when architecture is unknown
-K0021,labs/comlab/comlab/analytics/delta_engine.py,220,cba288b2e3,,"confidence=0.0,"
-K0022,labs/comlab/comlab/analytics/delta_engine.py,243,21bb57cb6c,,or signature.confidence <= 0.0
-K0023,labs/comlab/comlab/analytics/delta_engine.py,265,4a80067f50,,"confidence=0.0,"
-K0024,labs/comlab/comlab/analytics/delta_engine.py,374,948739ecad,,vsum = hc / 10000.0 + co + co2 + o2 + nox / 10000.0
-K0026,labs/comlab/comlab/analytics/delta_engine.py,579,813e30d2a5,,confidence = 0.0
+K0001,labs/comlab/comlab/analytics/delta_engine.py,146,f73733f19d,,"confidence: float = Field(default=0.0, ge=0.0, le=1.0)"
+K0002,labs/comlab/comlab/analytics/delta_engine.py,162,fc8965f460,,_DTRIM_LEAK_MAX: float = -10.0  # wiki: delta-relations/02 — vacuum leak ΔTrim ≤ -10
+K0003,labs/comlab/comlab/analytics/delta_engine.py,163,323a82c818,,"_DTRIM_SUPPLY_MIN: float = +10.0  # wiki: delta-relations/03,04 — starvation/MAF ΔTrim ≥ +10"
+K0004,labs/comlab/comlab/analytics/delta_engine.py,164,0a0d1df965,,_DTRIM_BACKPRESS_MAX: float = -10.0  # wiki: delta-relations/05 — backpressure ΔTrim ≤ -10
+K0005,labs/comlab/comlab/analytics/delta_engine.py,165,9b3f642f05,,_VACLEAK_LOW_MIN: float = +15.0  # wiki: delta-relations/02 — vacuum leak low-idle +15..+25
+K0006,labs/comlab/comlab/analytics/delta_engine.py,166,dd14012436,,_STARVE_LOW_MAX: float = +5.0  # wiki: delta-relations/03 — fuel starvation low-idle 0..+5
+K0007,labs/comlab/comlab/analytics/delta_engine.py,167,ded89cb5de,,_MAF_LOW_MAX: float = +8.0  # wiki: delta-relations/04 — MAF under-report low-idle 0..+8
+K0008,labs/comlab/comlab/analytics/delta_engine.py,168,77beb59ef7,,_BACKPRESS_ELEV_MAX: float = -12.0  # wiki: delta-relations/05 — backpressure elevated ≤ -12
+K0009,labs/comlab/comlab/analytics/delta_engine.py,169,ceaba63ba0,,_BACKPRESS_LOW_ABS: float = +5.0  # wiki: delta-relations/05 — backpressure starts ≈ 0 at low idle
+K0011,labs/comlab/comlab/analytics/delta_engine.py,172,e4ddcbc296,,_DHC_VALVE_MAX: int = -50  # wiki: delta-relations/07 — worn valve seals ΔHC ≤ -50 (120→15)
+K0014,labs/comlab/comlab/analytics/delta_engine.py,173,cbfe3c9380,,"_DLAMBDA_RICH_MIN: float = +0.05  # wiki: delta-relations/07 — rich faults attenuate, Δλ ≥ +0.05"
+K0015,labs/comlab/comlab/analytics/delta_engine.py,176,8b8b3e2017,,_TURBO_INVERT_STFT: float = -20.0  # wiki: delta-relations/06 — post-turbo leak ≈ -20 % STFT
+K0016,labs/comlab/comlab/analytics/delta_engine.py,179,6be333a253,,_VSUM_MIN: float = 14.0  # wiki: delta-relations/08 — valid sample vsum ≥ 14
+K0017,labs/comlab/comlab/analytics/delta_engine.py,180,2c81270639,,_VSUM_MAX: float = 18.0  # wiki: delta-relations/08 — valid sample vsum ≤ 18
+K0018,labs/comlab/comlab/analytics/delta_engine.py,181,2587ae3dc6,,_DILUTION_COCO2_MIN: float = 6.0  # wiki: delta-relations/08 — dilution fail if CO+CO2 ≤ 6
+K0019,labs/comlab/comlab/analytics/delta_engine.py,184,729da89132,,_DELTA_PRIMARY_CONF: float = 0.92  # wiki: delta-relations/01 — two-point delta is the primary axis
+K0020,labs/comlab/comlab/analytics/delta_engine.py,185,5cec76b22a,,_UNGATED_ARCH_CONF: float = 0.70  # wiki: delta-relations/06 — cap when architecture is unknown
+K0021,labs/comlab/comlab/analytics/delta_engine.py,219,cba288b2e3,,"confidence=0.0,"
+K0022,labs/comlab/comlab/analytics/delta_engine.py,242,21bb57cb6c,,or signature.confidence <= 0.0
+K0023,labs/comlab/comlab/analytics/delta_engine.py,264,4a80067f50,,"confidence=0.0,"
+K0024,labs/comlab/comlab/analytics/delta_engine.py,373,948739ecad,,vsum = hc / 10000.0 + co + co2 + o2 + nox / 10000.0
+K0026,labs/comlab/comlab/analytics/delta_engine.py,576,813e30d2a5,,confidence = 0.0
 K0027,labs/comlab/comlab/analytics/power_loss_analytics.py,38,8b4811aad3,,_CRITICAL_THRESHOLD: float = 20.0  # lld: §7 — >= 20% → CRITICAL_IMMEDIATE_STOP
 K0028,labs/comlab/comlab/analytics/power_loss_analytics.py,39,95581f091e,,_WARNING_THRESHOLD: float = 10.0  # lld: §7 — >= 10% → WARNING_DEGRADED_PERFORMANCE
 K0029,labs/comlab/comlab/analytics/power_loss_analytics.py,42,2df71c1ba6,,_IGNITION_O2_FLOOR: float = 2.0  # lld: §7 — O2% must exceed this for ignition pathway
@@ -48,22 +48,22 @@ K0050,labs/comlab/comlab/analytics/power_loss_analytics.py,193,66824694ed,,"lamb
 K0060,labs/comlab/comlab/core/fault_atlas_router.py,40,586bcd7ff8,,ABSTAIN_FLOOR: float = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; winner_score below this -> abstain
 K0061,labs/comlab/comlab/core/fault_atlas_router.py,41,f669b73ef7,,ABSTAIN_MARGIN: float = 0.02  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; top1 - top2 within this -> abstain
 K0062,labs/comlab/comlab/core/fault_atlas_router.py,42,ab3d2e9b0f,,"_MARGIN_EPSILON: float = 1e-9  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; T-COMA-12 (F-C1-19): absorb binary float noise, as the shim's _FLOAT_EPSILON"
-K0087,labs/comlab/comlab/core/fault_atlas_router.py,71,39896c2aac,NON_DOMAIN,return -1
-K0088,labs/comlab/comlab/core/fault_atlas_router.py,72,f301555908,NON_DOMAIN,"for idx, rule in enumerate(scored_rules, start=1):"
-K0089,labs/comlab/comlab/core/fault_atlas_router.py,75,f8b1f6a2ea,NON_DOMAIN,return -1
-K0090,labs/comlab/comlab/core/fault_atlas_router.py,87,70ba6d2caf,NON_DOMAIN,"span.set_attribute(""router.expected_rule_present"", rank > 0)"
-K0095,labs/comlab/comlab/core/fault_atlas_router.py,122,bfcb892f6e,,return _reported_score(rule)
-K0096,labs/comlab/comlab/core/fault_atlas_router.py,123,32e43bc09a,,"return float(verdict.get(""confidence_score"", 0.0))"
-K0097,labs/comlab/comlab/core/fault_atlas_router.py,161,2f808dfd08,,self._prior_weight: float = 0.0
-K0098,labs/comlab/comlab/core/fault_atlas_router.py,162,6fca13f60f,,self._max_symptom_prior_weight: float = 0.65
-K0099,labs/comlab/comlab/core/fault_atlas_router.py,164,e519ac5953,,self._discriminator_weight: float = 0.0
-K0100,labs/comlab/comlab/core/fault_atlas_router.py,194,0e20917d7d,,"self._prior_weight = float(raw.get(""prior_weight"", 0.0))"
-K0101,labs/comlab/comlab/core/fault_atlas_router.py,195,e1f22cdda0,,"self._max_symptom_prior_weight = float(raw.get(""max_symptom_prior_weight"", 0.65))"
-K0102,labs/comlab/comlab/core/fault_atlas_router.py,229,fac58a3bb9,,"self._discriminator_weight = float(raw.get(""discriminator_weight"", 0.0))"
-K0122,labs/comlab/comlab/core/fault_atlas_router.py,318,637f47d737,,if len(result) >= 5:
-K0123,labs/comlab/comlab/core/fault_atlas_router.py,328,db7ad70de5,,"confidence_score=_reported_score(rule),"
-K0135,labs/comlab/comlab/core/fault_atlas_router.py,502,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
-K0140,labs/comlab/comlab/core/fault_atlas_router.py,524,330edef903,,if top2_score is None or reported > top2_score:
+K0087,labs/comlab/comlab/core/fault_atlas_router.py,70,39896c2aac,NON_DOMAIN,return -1
+K0088,labs/comlab/comlab/core/fault_atlas_router.py,71,f301555908,NON_DOMAIN,"for idx, rule in enumerate(scored_rules, start=1):"
+K0089,labs/comlab/comlab/core/fault_atlas_router.py,74,f8b1f6a2ea,NON_DOMAIN,return -1
+K0090,labs/comlab/comlab/core/fault_atlas_router.py,86,70ba6d2caf,NON_DOMAIN,"span.set_attribute(""router.expected_rule_present"", rank > 0)"
+K0095,labs/comlab/comlab/core/fault_atlas_router.py,121,bfcb892f6e,,return _reported_score(rule)
+K0096,labs/comlab/comlab/core/fault_atlas_router.py,122,32e43bc09a,,"return float(verdict.get(""confidence_score"", 0.0))"
+K0097,labs/comlab/comlab/core/fault_atlas_router.py,160,2f808dfd08,,self._prior_weight: float = 0.0
+K0098,labs/comlab/comlab/core/fault_atlas_router.py,161,6fca13f60f,,self._max_symptom_prior_weight: float = 0.65
+K0099,labs/comlab/comlab/core/fault_atlas_router.py,163,e519ac5953,,self._discriminator_weight: float = 0.0
+K0100,labs/comlab/comlab/core/fault_atlas_router.py,192,0e20917d7d,,"self._prior_weight = float(raw.get(""prior_weight"", 0.0))"
+K0101,labs/comlab/comlab/core/fault_atlas_router.py,193,e1f22cdda0,,"self._max_symptom_prior_weight = float(raw.get(""max_symptom_prior_weight"", 0.65))"
+K0102,labs/comlab/comlab/core/fault_atlas_router.py,227,fac58a3bb9,,"self._discriminator_weight = float(raw.get(""discriminator_weight"", 0.0))"
+K0122,labs/comlab/comlab/core/fault_atlas_router.py,282,637f47d737,,if len(result) >= 5:
+K0123,labs/comlab/comlab/core/fault_atlas_router.py,292,db7ad70de5,,"confidence_score=_reported_score(rule),"
+K0135,labs/comlab/comlab/core/fault_atlas_router.py,472,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
+K0140,labs/comlab/comlab/core/fault_atlas_router.py,494,330edef903,,if top2_score is None or reported > top2_score:
 K0147,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,392ec526ff,,_FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
 K0148,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,d522ec881f,,_FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
 K0150,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,4d2ff4e4fc,,_TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
@@ -113,58 +113,54 @@ K0196,labs/comlab/comlab/schemas/ingestion.py,202,9e4adba544,,"default=None, ge=
 K0197,labs/comlab/comlab/schemas/ingestion.py,204,f92f24b92e,,# decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
 K0198,labs/comlab/comlab/schemas/ingestion.py,205,311deeda1c,,"pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)"
 K0199,labs/comlab/comlab/schemas/ingestion.py,206,5f2a6a25df,,"pre_post_cat_co_delta_pct: float | None = Field(default=None, ge=0.0)"
-K0200,labs/comlab/comlab/schemas/ingestion.py,224,7f1de8a3ab,,"calculated_engine_load_pct: float = Field(0.0, ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1"
-K0201,labs/comlab/comlab/schemas/ingestion.py,226,f16ed8841a,NON_DOMAIN,"freeze_frame_engine_rpm: int = Field(0, ge=0)"
-K0202,labs/comlab/comlab/schemas/ingestion.py,228,6a485fd787,,"default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7"
-K0203,labs/comlab/comlab/schemas/ingestion.py,231,6a485fd787,,"default=None, ge=0.0, le=1.5  # wiki: 02_lab_input_contract.md §7"
-K0204,labs/comlab/comlab/schemas/ingestion.py,252,0a91a61bea,,"calculated_load_pct: float = Field(ge=0.0, le=100.0)  # wiki: 02_freeze_frame_validity.md §2.2"
-K0205,labs/comlab/comlab/schemas/ingestion.py,253,f645d83917,NON_DOMAIN,engine_rpm: int = Field(ge=0)
-K0206,labs/comlab/comlab/schemas/ingestion.py,257,9302bc1c1e,,manifold_pressure_kpa: float = Field(ge=0.0)
-K0207,labs/comlab/comlab/schemas/ingestion.py,258,51971d7b5d,NON_DOMAIN,vehicle_speed_kmh: int = Field(ge=0)
-K0208,labs/comlab/comlab/schemas/ingestion.py,261,a9b562396e,,maf_gps: float = Field(ge=0.0)
-K0209,labs/comlab/comlab/schemas/ingestion.py,262,f78f40d3c8,,"throttle_pos_pct: float = Field(ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1"
-K0210,labs/comlab/comlab/schemas/ingestion.py,351,5af195275f,,"total_trim_correction_delta: float = Field(..., ge=-200.0, le=198.44)  # wiki: 02_lab_input_contract.md §2"
-K0211,labs/comlab/comlab/schemas/ingestion.py,356,a4fe8f30d5,,"default=None, ge=0.0, le=18.0  # wiki: 02_lab_input_contract.md §2a"
-K0212,labs/comlab/comlab/schemas/ingestion.py,359,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
-K0213,labs/comlab/comlab/schemas/ingestion.py,362,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
-K0214,labs/comlab/comlab/schemas/ingestion.py,371,9044b3f997,,"default=None, ge=0.0, le=655.35"
-K0216,labs/comlab/comlab/schemas/ingestion.py,374,25968947f5,,"default=None, ge=-40.0, le=140.0"
-K0219,labs/comlab/comlab/schemas/ingestion.py,377,ad88e1a446,,"default=None, ge=0.7, le=1.3  # wiki: 02_lab_input_contract.md §2"
-K0221,labs/comlab/comlab/schemas/ingestion.py,386,659c8aebe3,,"catalyst_index_ratio: float | None = Field(default=None, ge=0.0)"
-K0222,labs/comlab/comlab/schemas/ingestion.py,387,8951688c23,,"stft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
-K0223,labs/comlab/comlab/schemas/ingestion.py,388,91a71ff2c0,,"ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
-K0224,labs/comlab/comlab/schemas/ingestion.py,389,b6083a4683,,"stft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
-K0225,labs/comlab/comlab/schemas/ingestion.py,390,0ef389d1ba,,"ltft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
-K0226,labs/comlab/comlab/schemas/ingestion.py,391,ae2bf2f0fb,,"mode06_o2_response_margin_pct: float | None = Field(default=None, ge=-100.0, le=100.0)  # wiki: 02_lab_input_contract.md §7"
-K0227,labs/comlab/comlab/schemas/ingestion.py,397,f05dccc08b,,"maf_gps_idle: float | None = Field(default=None, ge=0.0)"
-K0228,labs/comlab/comlab/schemas/ingestion.py,399,92880b430b,,"maf_gps_2500: float | None = Field(default=None, ge=0.0)"
-K0229,labs/comlab/comlab/schemas/ingestion.py,401,c71d6f4711,,"calc_airflow_gps_idle: float | None = Field(default=None, ge=0.0)"
-K0230,labs/comlab/comlab/schemas/ingestion.py,403,6695265a66,,"calc_airflow_gps_2500: float | None = Field(default=None, ge=0.0)"
-K0231,labs/comlab/comlab/schemas/ingestion.py,405,741ab45726,,"koeo_map_baro_delta_kpa: float | None = Field(default=None, ge=0.0)"
-K0232,labs/comlab/comlab/schemas/ingestion.py,407,fd674eaa9d,,"module_voltage_loaded_v: float | None = Field(default=None, ge=0.0, le=18.0)  # wiki: 02_lab_input_contract.md §7"
-K0233,labs/comlab/comlab/schemas/ingestion.py,409,8db28e42c3,,"dlc_signal_ground_drop_v: float | None = Field(default=None, ge=0.0)"
-K0234,labs/comlab/comlab/schemas/ingestion.py,413,94023f207d,,"stft_load_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
-K0235,labs/comlab/comlab/schemas/ingestion.py,415,7ac7038f22,,"ltft_load_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
-K0236,labs/comlab/comlab/schemas/ingestion.py,417,bbd9ed7ad6,,"calc_load_wot_pct: float | None = Field(default=None, ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7"
-K0237,labs/comlab/comlab/schemas/ingestion.py,419,f145691002,,"fuel_rail_pressure_load_kpa: float | None = Field(default=None, ge=0.0)"
-K0238,labs/comlab/comlab/schemas/ingestion.py,423,7b3e023606,,"wideband_lambda_wot: float | None = Field(default=None, ge=0.0)"
-K0239,labs/comlab/comlab/schemas/ingestion.py,435,338fb5134e,NON_DOMAIN,"stored_dtc_count: int | None = Field(default=None, ge=0)"
-K0240,labs/comlab/comlab/schemas/ingestion.py,437,6fbdd3eb92,NON_DOMAIN,"pending_dtc_count: int | None = Field(default=None, ge=0)"
-K0241,labs/comlab/comlab/schemas/ingestion.py,439,41f8d5dee1,NON_DOMAIN,"permanent_dtc_count: int | None = Field(default=None, ge=0)"
-K0242,labs/comlab/comlab/schemas/ingestion.py,443,145fb96725,NON_DOMAIN,"warmup_cycles_since_clear: int | None = Field(default=None, ge=0)"
-K0243,labs/comlab/comlab/schemas/ingestion.py,445,f8bc2f6a56,NON_DOMAIN,"miles_since_clear: int | None = Field(default=None, ge=0)"
-K0244,labs/comlab/comlab/schemas/ingestion.py,486,9856ec3fac,NON_DOMAIN,"engine_rpm: int = Field(..., ge=0)"
-K0245,labs/comlab/comlab/schemas/ingestion.py,489,abc3d29c35,,"total_trim_correction_delta: float | None = Field(default=None, ge=-200.0, le=198.44)  # wiki: delta-relations/01"
-K0246,labs/comlab/comlab/schemas/ingestion.py,490,5ad5425363,,"shrtft1: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: delta-relations/01"
-K0247,labs/comlab/comlab/schemas/ingestion.py,491,269bc23ed0,,"longft1: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: delta-relations/01"
-K0248,labs/comlab/comlab/schemas/ingestion.py,494,79ad9edd97,,"gas_hc: int | None = Field(default=None, ge=0, le=20000)  # wiki: delta-relations/07"
-K0249,labs/comlab/comlab/schemas/ingestion.py,495,ffe15e41b4,,"gas_co: float | None = Field(default=None, ge=0.0, le=15.0)  # wiki: delta-relations/07"
-K0250,labs/comlab/comlab/schemas/ingestion.py,496,7b86ceacce,,"gas_co2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07"
-K0251,labs/comlab/comlab/schemas/ingestion.py,497,2d0b0f3492,,"gas_o2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07"
-K0252,labs/comlab/comlab/schemas/ingestion.py,498,1c06aee117,,"gas_nox: int | None = Field(default=None, ge=0, le=5000)  # wiki: delta-relations/07"
-K0253,labs/comlab/comlab/schemas/ingestion.py,499,03370f35b8,,"lambda_chem: float | None = Field(default=None, ge=0.5, le=2.5)  # wiki: delta-relations/07"
-K0254,labs/comlab/comlab/schemas/ingestion.py,506,e1f15333e0,,"o2_switch_freq_hz: float | None = Field(default=None, ge=0.0)  # wiki: SWEEP_MANIFEST §7 Δf_switch (feeder)"
-K0255,labs/comlab/comlab/schemas/ingestion.py,507,725258dee6,,"o2_voltage_bias_v: float | None = Field(default=None, ge=0.0, le=1.5)  # wiki: SWEEP_MANIFEST §7 ΔV_bias (feeder)"
+K0204,labs/comlab/comlab/schemas/ingestion.py,234,0a91a61bea,,"calculated_load_pct: float = Field(ge=0.0, le=100.0)  # wiki: 02_freeze_frame_validity.md §2.2"
+K0205,labs/comlab/comlab/schemas/ingestion.py,235,f645d83917,NON_DOMAIN,engine_rpm: int = Field(ge=0)
+K0206,labs/comlab/comlab/schemas/ingestion.py,239,9302bc1c1e,,manifold_pressure_kpa: float = Field(ge=0.0)
+K0207,labs/comlab/comlab/schemas/ingestion.py,240,51971d7b5d,NON_DOMAIN,vehicle_speed_kmh: int = Field(ge=0)
+K0208,labs/comlab/comlab/schemas/ingestion.py,243,a9b562396e,,maf_gps: float = Field(ge=0.0)
+K0209,labs/comlab/comlab/schemas/ingestion.py,244,f78f40d3c8,,"throttle_pos_pct: float = Field(ge=0.0, le=100.0)  # wiki: OBDLab_KG_Wiki.md §3.1"
+K0210,labs/comlab/comlab/schemas/ingestion.py,334,5af195275f,,"total_trim_correction_delta: float = Field(..., ge=-200.0, le=198.44)  # wiki: 02_lab_input_contract.md §2"
+K0211,labs/comlab/comlab/schemas/ingestion.py,339,a4fe8f30d5,,"default=None, ge=0.0, le=18.0  # wiki: 02_lab_input_contract.md §2a"
+K0212,labs/comlab/comlab/schemas/ingestion.py,342,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
+K0213,labs/comlab/comlab/schemas/ingestion.py,345,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
+K0214,labs/comlab/comlab/schemas/ingestion.py,354,9044b3f997,,"default=None, ge=0.0, le=655.35"
+K0216,labs/comlab/comlab/schemas/ingestion.py,357,25968947f5,,"default=None, ge=-40.0, le=140.0"
+K0219,labs/comlab/comlab/schemas/ingestion.py,360,ad88e1a446,,"default=None, ge=0.7, le=1.3  # wiki: 02_lab_input_contract.md §2"
+K0221,labs/comlab/comlab/schemas/ingestion.py,368,659c8aebe3,,"catalyst_index_ratio: float | None = Field(default=None, ge=0.0)"
+K0222,labs/comlab/comlab/schemas/ingestion.py,369,8951688c23,,"stft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
+K0223,labs/comlab/comlab/schemas/ingestion.py,370,91a71ff2c0,,"ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
+K0224,labs/comlab/comlab/schemas/ingestion.py,371,b6083a4683,,"stft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
+K0225,labs/comlab/comlab/schemas/ingestion.py,372,0ef389d1ba,,"ltft_2500_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
+K0226,labs/comlab/comlab/schemas/ingestion.py,373,ae2bf2f0fb,,"mode06_o2_response_margin_pct: float | None = Field(default=None, ge=-100.0, le=100.0)  # wiki: 02_lab_input_contract.md §7"
+K0227,labs/comlab/comlab/schemas/ingestion.py,379,f05dccc08b,,"maf_gps_idle: float | None = Field(default=None, ge=0.0)"
+K0228,labs/comlab/comlab/schemas/ingestion.py,381,92880b430b,,"maf_gps_2500: float | None = Field(default=None, ge=0.0)"
+K0229,labs/comlab/comlab/schemas/ingestion.py,383,c71d6f4711,,"calc_airflow_gps_idle: float | None = Field(default=None, ge=0.0)"
+K0230,labs/comlab/comlab/schemas/ingestion.py,385,6695265a66,,"calc_airflow_gps_2500: float | None = Field(default=None, ge=0.0)"
+K0231,labs/comlab/comlab/schemas/ingestion.py,387,741ab45726,,"koeo_map_baro_delta_kpa: float | None = Field(default=None, ge=0.0)"
+K0232,labs/comlab/comlab/schemas/ingestion.py,389,fd674eaa9d,,"module_voltage_loaded_v: float | None = Field(default=None, ge=0.0, le=18.0)  # wiki: 02_lab_input_contract.md §7"
+K0233,labs/comlab/comlab/schemas/ingestion.py,391,8db28e42c3,,"dlc_signal_ground_drop_v: float | None = Field(default=None, ge=0.0)"
+K0234,labs/comlab/comlab/schemas/ingestion.py,395,94023f207d,,"stft_load_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
+K0235,labs/comlab/comlab/schemas/ingestion.py,397,7ac7038f22,,"ltft_load_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2"
+K0236,labs/comlab/comlab/schemas/ingestion.py,399,bbd9ed7ad6,,"calc_load_wot_pct: float | None = Field(default=None, ge=0.0, le=100.0)  # wiki: 02_lab_input_contract.md §7"
+K0237,labs/comlab/comlab/schemas/ingestion.py,401,f145691002,,"fuel_rail_pressure_load_kpa: float | None = Field(default=None, ge=0.0)"
+K0238,labs/comlab/comlab/schemas/ingestion.py,405,7b3e023606,,"wideband_lambda_wot: float | None = Field(default=None, ge=0.0)"
+K0239,labs/comlab/comlab/schemas/ingestion.py,417,338fb5134e,NON_DOMAIN,"stored_dtc_count: int | None = Field(default=None, ge=0)"
+K0240,labs/comlab/comlab/schemas/ingestion.py,419,6fbdd3eb92,NON_DOMAIN,"pending_dtc_count: int | None = Field(default=None, ge=0)"
+K0241,labs/comlab/comlab/schemas/ingestion.py,421,41f8d5dee1,NON_DOMAIN,"permanent_dtc_count: int | None = Field(default=None, ge=0)"
+K0242,labs/comlab/comlab/schemas/ingestion.py,425,145fb96725,NON_DOMAIN,"warmup_cycles_since_clear: int | None = Field(default=None, ge=0)"
+K0243,labs/comlab/comlab/schemas/ingestion.py,427,f8bc2f6a56,NON_DOMAIN,"miles_since_clear: int | None = Field(default=None, ge=0)"
+K0244,labs/comlab/comlab/schemas/ingestion.py,468,9856ec3fac,NON_DOMAIN,"engine_rpm: int = Field(..., ge=0)"
+K0245,labs/comlab/comlab/schemas/ingestion.py,471,abc3d29c35,,"total_trim_correction_delta: float | None = Field(default=None, ge=-200.0, le=198.44)  # wiki: delta-relations/01"
+K0246,labs/comlab/comlab/schemas/ingestion.py,472,5ad5425363,,"shrtft1: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: delta-relations/01"
+K0247,labs/comlab/comlab/schemas/ingestion.py,473,269bc23ed0,,"longft1: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: delta-relations/01"
+K0248,labs/comlab/comlab/schemas/ingestion.py,476,79ad9edd97,,"gas_hc: int | None = Field(default=None, ge=0, le=20000)  # wiki: delta-relations/07"
+K0249,labs/comlab/comlab/schemas/ingestion.py,477,ffe15e41b4,,"gas_co: float | None = Field(default=None, ge=0.0, le=15.0)  # wiki: delta-relations/07"
+K0250,labs/comlab/comlab/schemas/ingestion.py,478,7b86ceacce,,"gas_co2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07"
+K0251,labs/comlab/comlab/schemas/ingestion.py,479,2d0b0f3492,,"gas_o2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07"
+K0252,labs/comlab/comlab/schemas/ingestion.py,480,1c06aee117,,"gas_nox: int | None = Field(default=None, ge=0, le=5000)  # wiki: delta-relations/07"
+K0253,labs/comlab/comlab/schemas/ingestion.py,481,03370f35b8,,"lambda_chem: float | None = Field(default=None, ge=0.5, le=2.5)  # wiki: delta-relations/07"
+K0254,labs/comlab/comlab/schemas/ingestion.py,488,e1f15333e0,,"o2_switch_freq_hz: float | None = Field(default=None, ge=0.0)  # wiki: SWEEP_MANIFEST §7 Δf_switch (feeder)"
+K0255,labs/comlab/comlab/schemas/ingestion.py,489,725258dee6,,"o2_voltage_bias_v: float | None = Field(default=None, ge=0.0, le=1.5)  # wiki: SWEEP_MANIFEST §7 ΔV_bias (feeder)"
 K0260,labs/comlab/comlab/schemas/response.py,89,7c8cfb765e,,"confidence_score: Optional[float] = Field(default=None, ge=0.0, le=1.0)  # lld: §3.3 DifferentialSiblingOut.confidence_score"
 K0261,labs/comlab/comlab/schemas/response.py,102,f235957cea,,display_headline: str = Field(max_length=140)  # lld: §3.3 DiagnosticVerdict.display_headline
 K0262,labs/comlab/comlab/schemas/response.py,103,6b62c4b4a3,,"confidence_score: float = Field(ge=0.0, le=1.0)  # lld: §3.3 DiagnosticVerdict.confidence_score"
@@ -178,99 +174,98 @@ K0269,labs/comlab/registry/integration_shim.py,134,52efe06760,,_TIER_BONUS_SUGGE
 K0270,labs/comlab/registry/integration_shim.py,138,36985ac7e2,,_EVIDENCE_TIEBREAK_SCORE_BAND: float = 0.05
 K0271,labs/comlab/registry/integration_shim.py,139,f61d70925d,,_FLOAT_EPSILON: float = 1e-9  # convention: absorb binary float noise at band edge
 K0272,labs/comlab/registry/integration_shim.py,143,ff210fd97c,,_CONFIDENCE_HARD_CAP: float = 1.0  # convention: clamp upper bound; no rule may exceed
-K0273,labs/comlab/registry/integration_shim.py,415,72c57ae6df,,_FF_WARM_ECT_C = 75.0  # T-AUD-672 D8: was 70.0; OBDLab analytics_preconditions.py ECT_WARM_THRESHOLD = 75
-K0274,labs/comlab/registry/integration_shim.py,780,9d26834b08,,lean_bias_reference_fault = dlc_signal_ground_drop is not None and dlc_signal_ground_drop > 0.20
-K0275,labs/comlab/registry/integration_shim.py,781,cdd748e7b2,,rich_bias_reference_fault = koeo_map_baro_delta is not None and koeo_map_baro_delta >= 5.0
-K0276,labs/comlab/registry/integration_shim.py,784,3faedf6c52,,and bidirectional_response == 0.0
-K0277,labs/comlab/registry/integration_shim.py,786,a3601e4462,,and module_voltage_loaded < 12.0
-K0278,labs/comlab/registry/integration_shim.py,817,d0b82c2b7c,,if mode06_margin is not None and mode06_margin <= 10.0:
-K0279,labs/comlab/registry/integration_shim.py,836,e0efb37bb7,,and maf_delta_idle <= -15.0
-K0280,labs/comlab/registry/integration_shim.py,837,10cdebb934,,and maf_delta_2500 <= -15.0
-K0281,labs/comlab/registry/integration_shim.py,868,cf3d1781a6,,if tft_idle >= 15.0 and tft_2500 <= 10.0 and (tft_idle - tft_2500) >= 15.0:
-K3795,labs/comlab/registry/integration_shim.py,873,8542a0dca2,,if w_lambda > 1.05 and pressure < 0.75 * desired:
-K3796,labs/comlab/comlab/schemas/ingestion.py,421,3f48a1dbff,,"fuel_rail_pressure_desired_load_kpa: float | None = Field(default=None, ge=0.0)"
-K0285,labs/comlab/registry/integration_shim.py,879,3963946105,,if calc_load < 80.0 and tft_load > 0.0:
-K0286,labs/comlab/registry/integration_shim.py,905,8c65e439d0,,delta_stft = delta_stft_computed if delta_stft_computed is not None else 0.0
-K0287,labs/comlab/registry/integration_shim.py,906,4645fd82c4,,co2 = co2_val if co2_val is not None else 15.0
-K0288,labs/comlab/registry/integration_shim.py,907,6affb72abe,,o2_elev = o2_elev_val if o2_elev_val is not None else 0.0
-K0291,labs/comlab/registry/integration_shim.py,909,0f8cbb4988,,is_leak = (delta_stft <= -8.0) or (co2 < 12.0) or (o2_elev > 2.5)
-K0292,labs/comlab/registry/integration_shim.py,914,770347edca,,is_bias = propane_val is not None and propane_val > -15.0
-K0293,labs/comlab/registry/integration_shim.py,915,0472a0f9ea,,is_lean = propane_val is not None and propane_val <= -15.0
-K0294,labs/comlab/registry/integration_shim.py,966,aad2785186,,"readiness in (True, 1.0)"
-K0295,labs/comlab/registry/integration_shim.py,967,bbd852db06,NON_DOMAIN,and stored_dtc == 0
-K0296,labs/comlab/registry/integration_shim.py,968,cf3e4751b0,NON_DOMAIN,and pending_dtc == 0
-K0297,labs/comlab/registry/integration_shim.py,969,38d769af0d,NON_DOMAIN,and permanent_dtc == 0
-K0298,labs/comlab/registry/integration_shim.py,971,f1fd90f4b9,,and mode06_margin >= 10.0
-K0299,labs/comlab/registry/integration_shim.py,957,0f1d145d56,,counters_ok = (warmup_cycles is not None and warmup_cycles >= 5 and miles is not None and miles >= 200.0) or (
-K0301,labs/comlab/registry/integration_shim.py,974,2600dc01a2,,and abs(stft_idle) <= 5.0
-K0302,labs/comlab/registry/integration_shim.py,976,32b1d95b15,,and abs(ltft_idle) <= 7.0
-K0303,labs/comlab/registry/integration_shim.py,978,1ada27ce8c,,and abs(stft_2500) <= 5.0
-K0304,labs/comlab/registry/integration_shim.py,980,9b7077010d,,and abs(ltft_2500) <= 7.0
-K0305,labs/comlab/registry/integration_shim.py,985,4912b2bedc,,if trim_delta <= 5.0:
-K0313,labs/comlab/registry/integration_shim.py,1135,36320eba53,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"")"
-K0314,labs/comlab/registry/integration_shim.py,1136,12ab2abbcb,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"")"
-K0316,labs/comlab/registry/integration_shim.py,1151,7257d2a48c,,is_rich = c2_trims_known and c2_stft_idle + c2_ltft_idle <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
-K0317,labs/comlab/registry/integration_shim.py,1139,b297166823,,c2_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
-K0320,labs/comlab/registry/integration_shim.py,1189,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
-K0321,labs/comlab/registry/integration_shim.py,1192,d908aae011,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] not in (""none_present"", ""only_codes"")]"
-K0322,labs/comlab/registry/integration_shim.py,1199,a54888f5fa,NON_DOMAIN,return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
-K0323,labs/comlab/registry/integration_shim.py,1340,af2ca90fe3,NON_DOMAIN,count = 0
-K0324,labs/comlab/registry/integration_shim.py,1346,dbca44df7f,NON_DOMAIN,count += 1
-K0325,labs/comlab/registry/integration_shim.py,1349,6d3ac4f69b,NON_DOMAIN,count += 1
-K0326,labs/comlab/registry/integration_shim.py,1367,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
-K0327,labs/comlab/registry/integration_shim.py,1374,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
-K0328,labs/comlab/registry/integration_shim.py,1381,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
-K0329,labs/comlab/registry/integration_shim.py,1389,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
-K0330,labs/comlab/registry/integration_shim.py,1413,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
-K0331,labs/comlab/registry/integration_shim.py,1415,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
-K0332,labs/comlab/registry/integration_shim.py,1522,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0333,labs/comlab/registry/integration_shim.py,1531,01499183ae,,"""confidence"": 0.0,"
-K0334,labs/comlab/registry/integration_shim.py,1522,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0335,labs/comlab/registry/integration_shim.py,1554,01499183ae,,"""confidence"": 0.0,"
-K0336,labs/comlab/registry/integration_shim.py,1567,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
-K0337,labs/comlab/registry/integration_shim.py,1574,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
-K0338,labs/comlab/registry/integration_shim.py,1577,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
-K0339,labs/comlab/registry/integration_shim.py,1580,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
-K0340,labs/comlab/registry/integration_shim.py,1594,0444026c94,,"""kinetic_power_loss_pct"": None,"
-K0341,labs/comlab/registry/integration_shim.py,1596,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
-K0342,labs/comlab/registry/integration_shim.py,1729,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
-K0343,labs/comlab/registry/schema_v2.py,209,0e1206d3f3,NON_DOMAIN,dtc_codes: list[str] = Field(
-K0344,labs/comlab/registry/schema_v2.py,255,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
-K0345,labs/comlab/registry/schema_v2.py,258,8eddcba754,,"default=None, ge=0.0, le=1.0,"
-K0346,labs/comlab/registry/schema_v2.py,264,76d39f3994,NON_DOMAIN,"passes_cases: list[str] = Field(min_length=1, description=""Curated case IDs this rule must PASS"")"
-K0347,labs/comlab/registry/schema_v2.py,296,791ffd7568,NON_DOMAIN,rules: list[Rule] = Field(min_length=1)
-K0348,labs/comlab/registry/schema_v2.py,318,82563d5bae,NON_DOMAIN,"groups: dict[str, list] = {}"
-K0349,labs/comlab/registry/schema_v2.py,319,2c8ef7110f,NON_DOMAIN,for rule in self.rules:
+K0273,labs/comlab/registry/integration_shim.py,408,72c57ae6df,,_FF_WARM_ECT_C = 75.0  # T-AUD-672 D8: was 70.0; OBDLab analytics_preconditions.py ECT_WARM_THRESHOLD = 75
+K0274,labs/comlab/registry/integration_shim.py,773,9d26834b08,,lean_bias_reference_fault = dlc_signal_ground_drop is not None and dlc_signal_ground_drop > 0.20
+K0275,labs/comlab/registry/integration_shim.py,774,cdd748e7b2,,rich_bias_reference_fault = koeo_map_baro_delta is not None and koeo_map_baro_delta >= 5.0
+K0276,labs/comlab/registry/integration_shim.py,777,3faedf6c52,,and bidirectional_response == 0.0
+K0277,labs/comlab/registry/integration_shim.py,779,a3601e4462,,and module_voltage_loaded < 12.0
+K0278,labs/comlab/registry/integration_shim.py,810,d0b82c2b7c,,if mode06_margin is not None and mode06_margin <= 10.0:
+K0279,labs/comlab/registry/integration_shim.py,829,e0efb37bb7,,and maf_delta_idle <= -15.0
+K0280,labs/comlab/registry/integration_shim.py,830,10cdebb934,,and maf_delta_2500 <= -15.0
+K0281,labs/comlab/registry/integration_shim.py,861,cf3d1781a6,,if tft_idle >= 15.0 and tft_2500 <= 10.0 and (tft_idle - tft_2500) >= 15.0:
+K3795,labs/comlab/registry/integration_shim.py,866,8542a0dca2,,if w_lambda > 1.05 and pressure < 0.75 * desired:
+K3796,labs/comlab/comlab/schemas/ingestion.py,403,3f48a1dbff,,"fuel_rail_pressure_desired_load_kpa: float | None = Field(default=None, ge=0.0)"
+K0285,labs/comlab/registry/integration_shim.py,872,3963946105,,if calc_load < 80.0 and tft_load > 0.0:
+K0286,labs/comlab/registry/integration_shim.py,898,8c65e439d0,,delta_stft = delta_stft_computed if delta_stft_computed is not None else 0.0
+K0287,labs/comlab/registry/integration_shim.py,899,4645fd82c4,,co2 = co2_val if co2_val is not None else 15.0
+K0288,labs/comlab/registry/integration_shim.py,900,6affb72abe,,o2_elev = o2_elev_val if o2_elev_val is not None else 0.0
+K0291,labs/comlab/registry/integration_shim.py,902,0f8cbb4988,,is_leak = (delta_stft <= -8.0) or (co2 < 12.0) or (o2_elev > 2.5)
+K0292,labs/comlab/registry/integration_shim.py,907,770347edca,,is_bias = propane_val is not None and propane_val > -15.0
+K0293,labs/comlab/registry/integration_shim.py,908,0472a0f9ea,,is_lean = propane_val is not None and propane_val <= -15.0
+K0294,labs/comlab/registry/integration_shim.py,959,aad2785186,,"readiness in (True, 1.0)"
+K0295,labs/comlab/registry/integration_shim.py,960,bbd852db06,NON_DOMAIN,and stored_dtc == 0
+K0296,labs/comlab/registry/integration_shim.py,961,cf3e4751b0,NON_DOMAIN,and pending_dtc == 0
+K0297,labs/comlab/registry/integration_shim.py,962,38d769af0d,NON_DOMAIN,and permanent_dtc == 0
+K0298,labs/comlab/registry/integration_shim.py,964,f1fd90f4b9,,and mode06_margin >= 10.0
+K0299,labs/comlab/registry/integration_shim.py,950,0f1d145d56,,counters_ok = (warmup_cycles is not None and warmup_cycles >= 5 and miles is not None and miles >= 200.0) or (
+K0301,labs/comlab/registry/integration_shim.py,967,2600dc01a2,,and abs(stft_idle) <= 5.0
+K0302,labs/comlab/registry/integration_shim.py,969,32b1d95b15,,and abs(ltft_idle) <= 7.0
+K0303,labs/comlab/registry/integration_shim.py,971,1ada27ce8c,,and abs(stft_2500) <= 5.0
+K0304,labs/comlab/registry/integration_shim.py,973,9b7077010d,,and abs(ltft_2500) <= 7.0
+K0305,labs/comlab/registry/integration_shim.py,978,4912b2bedc,,if trim_delta <= 5.0:
+K0313,labs/comlab/registry/integration_shim.py,1128,36320eba53,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"")"
+K0314,labs/comlab/registry/integration_shim.py,1129,12ab2abbcb,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"")"
+K0316,labs/comlab/registry/integration_shim.py,1144,7257d2a48c,,is_rich = c2_trims_known and c2_stft_idle + c2_ltft_idle <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
+K0317,labs/comlab/registry/integration_shim.py,1132,b297166823,,c2_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+K0320,labs/comlab/registry/integration_shim.py,1182,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
+K0321,labs/comlab/registry/integration_shim.py,1185,d908aae011,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] not in (""none_present"", ""only_codes"")]"
+K0322,labs/comlab/registry/integration_shim.py,1192,a54888f5fa,NON_DOMAIN,return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
+K0323,labs/comlab/registry/integration_shim.py,1333,af2ca90fe3,NON_DOMAIN,count = 0
+K0324,labs/comlab/registry/integration_shim.py,1339,dbca44df7f,NON_DOMAIN,count += 1
+K0325,labs/comlab/registry/integration_shim.py,1342,6d3ac4f69b,NON_DOMAIN,count += 1
+K0326,labs/comlab/registry/integration_shim.py,1360,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
+K0327,labs/comlab/registry/integration_shim.py,1367,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
+K0328,labs/comlab/registry/integration_shim.py,1374,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
+K0329,labs/comlab/registry/integration_shim.py,1382,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
+K0330,labs/comlab/registry/integration_shim.py,1406,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
+K0331,labs/comlab/registry/integration_shim.py,1408,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
+K0332,labs/comlab/registry/integration_shim.py,1515,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0333,labs/comlab/registry/integration_shim.py,1524,01499183ae,,"""confidence"": 0.0,"
+K0334,labs/comlab/registry/integration_shim.py,1515,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0335,labs/comlab/registry/integration_shim.py,1547,01499183ae,,"""confidence"": 0.0,"
+K0336,labs/comlab/registry/integration_shim.py,1560,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
+K0337,labs/comlab/registry/integration_shim.py,1567,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
+K0338,labs/comlab/registry/integration_shim.py,1570,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
+K0339,labs/comlab/registry/integration_shim.py,1573,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
+K0340,labs/comlab/registry/integration_shim.py,1587,0444026c94,,"""kinetic_power_loss_pct"": None,"
+K0341,labs/comlab/registry/integration_shim.py,1589,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
+K0342,labs/comlab/registry/integration_shim.py,1722,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
+K0343,labs/comlab/registry/schema_v2.py,204,0e1206d3f3,NON_DOMAIN,dtc_codes: list[str] = Field(
+K0344,labs/comlab/registry/schema_v2.py,250,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
+K0345,labs/comlab/registry/schema_v2.py,253,8eddcba754,,"default=None, ge=0.0, le=1.0,"
+K0346,labs/comlab/registry/schema_v2.py,259,76d39f3994,NON_DOMAIN,"passes_cases: list[str] = Field(min_length=1, description=""Curated case IDs this rule must PASS"")"
+K0347,labs/comlab/registry/schema_v2.py,291,791ffd7568,NON_DOMAIN,rules: list[Rule] = Field(min_length=1)
+K0348,labs/comlab/registry/schema_v2.py,313,82563d5bae,NON_DOMAIN,"groups: dict[str, list] = {}"
+K0349,labs/comlab/registry/schema_v2.py,314,2c8ef7110f,NON_DOMAIN,for rule in self.rules:
 K0350,labs/comlab/registry/shim/payload_mirrors.py,51,ede9993283,,return UUID(value).version == 4
-K0351,labs/comlab/registry/tools/build_corpus.py,32,70d6061770,NON_DOMAIN,REGISTRY_DIR = Path(__file__).resolve().parents[1]
-K0352,labs/comlab/registry/tools/build_corpus.py,33,331165554a,NON_DOMAIN,WORKSPACE = Path(__file__).resolve().parents[4]
-K0353,labs/comlab/registry/tools/build_corpus.py,156,d2ed1f7ea4,,"""count"": 4,"
-K0354,labs/comlab/registry/tools/build_corpus.py,164,d2ed1f7ea4,,"""count"": 4,"
-K0355,labs/comlab/registry/tools/build_corpus.py,171,ada200b466,,"""count"": 3,"
-K0356,labs/comlab/registry/tools/build_corpus.py,208,9281ed7f13,,if len(parts) >= 7:
-K0357,labs/comlab/registry/tools/build_corpus.py,209,bc286b1947,NON_DOMAIN,cid = parts[1]
-K0358,labs/comlab/registry/tools/build_corpus.py,214,ada3d294e8,NON_DOMAIN,"""expected_family"": parts[2],"
-K0359,labs/comlab/registry/tools/build_corpus.py,215,c198fcbae2,NON_DOMAIN,"""predicted_family"": parts[3],"
-K0360,labs/comlab/registry/tools/build_corpus.py,216,54716a1699,NON_DOMAIN,"""match_status"": parts[4],"
-K0361,labs/comlab/registry/tools/build_corpus.py,217,0f7f23e67b,NON_DOMAIN,"""phase"": parts[5],"
-K0362,labs/comlab/registry/tools/build_corpus.py,218,627a6d1c50,NON_DOMAIN,"""drop_reason"": parts[6],"
-K0363,labs/comlab/registry/tools/build_corpus.py,388,83a0c8c545,NON_DOMAIN,idx = 1
-K0364,labs/comlab/registry/tools/build_corpus.py,391,e4d250e926,NON_DOMAIN,"cid = f""NEW-{fam['family']}-{i + 1:02d}"""
-K0365,labs/comlab/registry/tools/build_corpus.py,394,3f1d423e33,NON_DOMAIN,"f""case {i + 1}/{fam['count']}. {fam['detection_signal']}"""
-K0366,labs/comlab/registry/tools/build_corpus.py,397,946a3dc3fc,NON_DOMAIN,idx += 1
-K0367,labs/comlab/registry/tools/build_corpus.py,432,ab8bf14e48,NON_DOMAIN,by_family_keep[m.expected_top_fault_family] += 1
-K0368,labs/comlab/registry/tools/build_corpus.py,434,d110ba12b2,NON_DOMAIN,by_family_drop[m.expected_top_fault_family] += 1
-K0369,labs/comlab/registry/tools/build_corpus.py,442,b6bb91f497,NON_DOMAIN,"for fam, count in sorted(by_family_keep.items(), key=lambda x: -x[1]):"
-K0370,labs/comlab/registry/tools/build_corpus.py,446,f0669d04f2,NON_DOMAIN,"for fam, count in sorted(by_family_drop.items(), key=lambda x: -x[1]):"
-K0371,labs/comlab/registry/tools/build_corpus.py,453,cdef2069d2,NON_DOMAIN,cat = m.rationale[:60]
-K0372,labs/comlab/registry/tools/build_corpus.py,454,f74a0d1747,NON_DOMAIN,by_cat[cat] += 1
-K0373,labs/comlab/registry/tools/build_corpus.py,455,6fa4d50e3f,NON_DOMAIN,"for cat, count in sorted(by_cat.items(), key=lambda x: -x[1]):"
-K0374,labs/comlab/registry/tools/build_corpus.py,460,24daba83bf,NON_DOMAIN,"print(f""  {fam['family']}: {fam['count']} cases — {fam['rationale'][:80]}..."")"
-K0375,labs/comlab/registry/tools/build_corpus.py,515,f4f362ed12,NON_DOMAIN,"kept = sum(1 for m in metas if m.disposition == ""keep"")"
-K0376,labs/comlab/registry/tools/build_corpus.py,516,8082cd6bf6,NON_DOMAIN,"dropped = sum(1 for m in metas if m.disposition == ""drop"")"
-K0377,labs/comlab/registry/tools/build_corpus.py,517,6d9e43e63d,NON_DOMAIN,"relabeled = sum(1 for m in metas if m.disposition == ""relabel"")"
-K0378,labs/comlab/registry/tools/build_corpus.py,539,3348be3670,NON_DOMAIN,f.write(corpus_meta.model_dump_json(indent=2))
-K0379,labs/comlab/registry/tools/render_case_library.py,49,2966bb051d,NON_DOMAIN,"meta_family_counts[fam] = meta_family_counts.get(fam, 0) + 1"
+K0351,labs/comlab/registry/tools/build_corpus.py,30,70d6061770,NON_DOMAIN,REGISTRY_DIR = Path(__file__).resolve().parents[1]
+K0352,labs/comlab/registry/tools/build_corpus.py,31,331165554a,NON_DOMAIN,WORKSPACE = Path(__file__).resolve().parents[4]
+K0353,labs/comlab/registry/tools/build_corpus.py,154,d2ed1f7ea4,,"""count"": 4,"
+K0354,labs/comlab/registry/tools/build_corpus.py,162,d2ed1f7ea4,,"""count"": 4,"
+K0355,labs/comlab/registry/tools/build_corpus.py,169,ada200b466,,"""count"": 3,"
+K0356,labs/comlab/registry/tools/build_corpus.py,206,9281ed7f13,,if len(parts) >= 7:
+K0357,labs/comlab/registry/tools/build_corpus.py,207,bc286b1947,NON_DOMAIN,cid = parts[1]
+K0358,labs/comlab/registry/tools/build_corpus.py,212,ada3d294e8,NON_DOMAIN,"""expected_family"": parts[2],"
+K0359,labs/comlab/registry/tools/build_corpus.py,213,c198fcbae2,NON_DOMAIN,"""predicted_family"": parts[3],"
+K0360,labs/comlab/registry/tools/build_corpus.py,214,54716a1699,NON_DOMAIN,"""match_status"": parts[4],"
+K0361,labs/comlab/registry/tools/build_corpus.py,215,0f7f23e67b,NON_DOMAIN,"""phase"": parts[5],"
+K0362,labs/comlab/registry/tools/build_corpus.py,216,627a6d1c50,NON_DOMAIN,"""drop_reason"": parts[6],"
+K0363,labs/comlab/registry/tools/build_corpus.py,386,83a0c8c545,NON_DOMAIN,idx = 1
+K0364,labs/comlab/registry/tools/build_corpus.py,389,e4d250e926,NON_DOMAIN,"cid = f""NEW-{fam['family']}-{i + 1:02d}"""
+K0365,labs/comlab/registry/tools/build_corpus.py,392,3f1d423e33,NON_DOMAIN,"f""case {i + 1}/{fam['count']}. {fam['detection_signal']}"""
+K0366,labs/comlab/registry/tools/build_corpus.py,395,946a3dc3fc,NON_DOMAIN,idx += 1
+K0367,labs/comlab/registry/tools/build_corpus.py,430,ab8bf14e48,NON_DOMAIN,by_family_keep[m.expected_top_fault_family] += 1
+K0368,labs/comlab/registry/tools/build_corpus.py,432,d110ba12b2,NON_DOMAIN,by_family_drop[m.expected_top_fault_family] += 1
+K0369,labs/comlab/registry/tools/build_corpus.py,440,b6bb91f497,NON_DOMAIN,"for fam, count in sorted(by_family_keep.items(), key=lambda x: -x[1]):"
+K0370,labs/comlab/registry/tools/build_corpus.py,444,f0669d04f2,NON_DOMAIN,"for fam, count in sorted(by_family_drop.items(), key=lambda x: -x[1]):"
+K0371,labs/comlab/registry/tools/build_corpus.py,451,cdef2069d2,NON_DOMAIN,cat = m.rationale[:60]
+K0372,labs/comlab/registry/tools/build_corpus.py,452,f74a0d1747,NON_DOMAIN,by_cat[cat] += 1
+K0373,labs/comlab/registry/tools/build_corpus.py,453,6fa4d50e3f,NON_DOMAIN,"for cat, count in sorted(by_cat.items(), key=lambda x: -x[1]):"
+K0374,labs/comlab/registry/tools/build_corpus.py,458,24daba83bf,NON_DOMAIN,"print(f""  {fam['family']}: {fam['count']} cases — {fam['rationale'][:80]}..."")"
+K0375,labs/comlab/registry/tools/build_corpus.py,513,f4f362ed12,NON_DOMAIN,"kept = sum(1 for m in metas if m.disposition == ""keep"")"
+K0376,labs/comlab/registry/tools/build_corpus.py,514,8082cd6bf6,NON_DOMAIN,"dropped = sum(1 for m in metas if m.disposition == ""drop"")"
+K0377,labs/comlab/registry/tools/build_corpus.py,515,94f8c74d36,NON_DOMAIN,relabeled = 0  # T-AUD-777 D5: no producer sets a relabel disposition
+K0378,labs/comlab/registry/tools/build_corpus.py,537,3348be3670,NON_DOMAIN,f.write(corpus_meta.model_dump_json(indent=2))
 K0380,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,1,d8fcac943e,NON_DOMAIN,# Era sensitivity masks — emitted by Script 1 and injected into upstream labs.
 K0381,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,2,95e0bea716,NON_DOMAIN,"# Per OrchestratorLabBP.md §""Era-to-EURO Mapping Matrix"" (line 506)."
 K0382,labs/comlab/comlab/config/eras_sensitivity_masks.yaml,10,e2324f3ca3,,"version: ""0.1.0"""
@@ -762,7 +757,7 @@ K2375,labs/comlab/registry/rules/cam_timing.json,110,218a3b52a5,NON_DOMAIN,"""CS
 K2376,labs/comlab/registry/rules/cam_timing.json,113,4b5bdff5a6,NON_DOMAIN,"""GAS_VOCABULARY \u00a73"","
 K2377,labs/comlab/registry/rules/cam_timing.json,114,ec385b6293,NON_DOMAIN,"""DTC_VOCABULARY \u00a74"""
 K2396,labs/comlab/registry/rules/cam_timing.json,118,d7e564f950,NON_DOMAIN,"""rule_id"": ""CT-005"","
-K2397,labs/comlab/registry/rules/cam_timing.json,120,b08faca669,,"""description"": ""VVT solenoid/actuator electrical fault: VVT solenoid coil resistance drift or actuator circuit fault. Gated on VVT_HISTORY range DTCs (P0010-P0023) \u2014 at least one VVT DTC must be present. No chemistry requirement \u2014 the electrical nature of the fault means chemistry may be NORMAL_OPERATION or ambiguous. OBD: fuel trims near zero (stft_b1 in_range [-5,5], ltft_b1 in_range [-8,8]) as SUGGESTIVE \u2014 solenoid drift causes marginal trim response, not the saturation pattern seen in ecu_fault. Confidence ceiling applied \u2014 sole DTC-primary rule in the cam_timing set. EXP-N023 (no DTC, no MAP, no RPM) is NOT covered and is documented as an Unplanned follow-up"","
+K2397,labs/comlab/registry/rules/cam_timing.json,120,dbb0403a58,,"""description"": ""VVT solenoid/actuator electrical fault: VVT solenoid coil resistance drift or actuator circuit fault. Gated on VVT_HISTORY range DTCs (P0010-P0025) \u2014 at least one VVT DTC must be present. No chemistry requirement \u2014 the electrical nature of the fault means chemistry may be NORMAL_OPERATION or ambiguous. OBD: fuel trims near zero (stft_b1 in_range [-5,5], ltft_b1 in_range [-8,8]) as SUGGESTIVE \u2014 solenoid drift causes marginal trim response, not the saturation pattern seen in ecu_fault. Confidence ceiling applied \u2014 sole DTC-primary rule in the cam_timing set. EXP-N023 (no DTC, no MAP, no RPM) is NOT covered and is documented as an Unplanned follow-up"","
 K2398,labs/comlab/registry/rules/cam_timing.json,124,f9b3a36ff6,NON_DOMAIN,"""pid"": ""stft_b1"","
 K2399,labs/comlab/registry/rules/cam_timing.json,126,43289eb0be,,"""range_low"": -5.0,"
 K2400,labs/comlab/registry/rules/cam_timing.json,127,7e3ddcc275,,"""range_high"": 5.0,"
@@ -1954,7 +1949,7 @@ K3642,labs/comlab/registry/rules/sensor_fault.json,151,4b5bdff5a6,NON_DOMAIN,"""
 K3643,labs/comlab/registry/rules/sensor_fault.json,152,9c0d56ceb9,NON_DOMAIN,"""OBD_VOCABULARY \u00a712.1"","
 K3644,labs/comlab/registry/rules/sensor_fault.json,153,ec385b6293,NON_DOMAIN,"""DTC_VOCABULARY \u00a74"""
 K3645,labs/comlab/registry/rules/sensor_fault.json,157,18ea49474d,NON_DOMAIN,"""rule_id"": ""SF-004"","
-K3646,labs/comlab/registry/rules/sensor_fault.json,159,c7c2b5b485,,"""description"": ""MAF sensor fault \u2014 reading error (over-report or under-read): faulty MAF sensor element corrupts load calculation, causing incorrect fuel delivery and trim drift. No chemistry gate \u2014 the primary signal is OBD MAF reading deviation from the OEM warm-idle window (below 0.30 or above 3.5 g/s/L; T-AUD-394). v1 orphan ERR-SF-003 reactivated as OBD-primary rule"","
+K3646,labs/comlab/registry/rules/sensor_fault.json,159,647b4ded66,,"""description"": ""MAF sensor fault \u2014 reading error (over-report): faulty MAF sensor element corrupts load calculation, causing incorrect fuel delivery and trim drift. No chemistry gate \u2014 the primary signal is OBD MAF reading above the OEM warm-idle window (above 3.5 g/s/L; T-AUD-394). The low-side edge (below 0.30 g/s/L) is LC-003's. v1 orphan ERR-SF-003 reactivated as OBD-primary rule"","
 K3647,labs/comlab/registry/rules/sensor_fault.json,165,eae593d86b,,"""value"": 0.05,"
 K3648,labs/comlab/registry/rules/sensor_fault.json,168,8b5a68bdf0,NON_DOMAIN,"""wiki_ref"": ""T-FX-6 \u00a7PerceptionContradictionResult"""
 K3649,labs/comlab/registry/rules/sensor_fault.json,173,09a6dada17,,"""value"": -0.05,"
@@ -2100,34 +2095,34 @@ K3791,labs/comlab/registry/rules/vacuum_leak.json,148,fdb5a0e2ad,,"""NEW-vacuum_
 K3792,labs/comlab/registry/rules/vacuum_leak.json,151,4b5bdff5a6,NON_DOMAIN,"""GAS_VOCABULARY \u00a73"","
 K3793,labs/comlab/registry/rules/vacuum_leak.json,152,4dc9339853,NON_DOMAIN,"""OBD_VOCABULARY \u00a72"","
 K3794,labs/comlab/registry/rules/vacuum_leak.json,153,eba437d0cc,NON_DOMAIN,"""OBD_VOCABULARY \u00a73"""
-K3799,labs/comlab/comlab/analytics/delta_engine.py,522,59fee38958,,and idle_lambda < 1.0  # rich by definition (T-AUD-614)
-K3800,labs/comlab/comlab/core/fault_atlas_router.py,111,77c82648ea,,"return min(float(rule.get(""score"", 0.0)), float(rule.get(""report_cap"", 1.0)))"
-K3801,labs/comlab/comlab/core/fault_atlas_router.py,137,2db5963c1f,,"top = max(scored_rules, key=lambda r: float(r.get(""score"", 0.0)))"
-K3802,labs/comlab/comlab/core/fault_atlas_router.py,139,93c95aa5be,,"top_score = float(top.get(""score"", 0.0))"
-K3803,labs/comlab/comlab/core/fault_atlas_router.py,143,88b696bf18,,"if named is None or top_score <= float(named.get(""score"", 0.0)):"
-K3804,labs/comlab/comlab/core/fault_atlas_router.py,378,df07527105,,"""score"": float(rule.get(""score"", 0.0)),"
-K3805,labs/comlab/comlab/core/fault_atlas_router.py,382,aa25094ee1,,"float(scored_rules[0].get(""score"", 0.0))"
-K3806,labs/comlab/comlab/core/fault_atlas_router.py,384,3bea257726,,else 0.0
-K3809,labs/comlab/comlab/core/fault_atlas_router.py,414,28fde36223,,"old_score = float(rule.get(""score"", 0.0))"
-K3811,labs/comlab/comlab/core/fault_atlas_router.py,425,9d1d125659,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
-K3812,labs/comlab/comlab/core/fault_atlas_router.py,397,c20009bf14,,"pre_lift_scores = {str(r.get(""rule_id"", """")): float(r.get(""score"", 0.0)) for r in scored_rules}"
-K3813,labs/comlab/comlab/core/fault_atlas_router.py,463,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
-K3814,labs/comlab/comlab/core/fault_atlas_router.py,464,1b5d5ec930,,"boosted = min(old_score + self._discriminator_weight, 1.0)"
-K3815,labs/comlab/comlab/core/fault_atlas_router.py,469,9d1d125659,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
-K3816,labs/comlab/comlab/core/fault_atlas_router.py,491,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
-K3817,labs/comlab/comlab/core/fault_atlas_router.py,513,4a1e183285,,"winner_score = float(verdict_dict.get(""confidence_score"", 0.0))"
+K3799,labs/comlab/comlab/analytics/delta_engine.py,520,59fee38958,,and idle_lambda < 1.0  # rich by definition (T-AUD-614)
+K3800,labs/comlab/comlab/core/fault_atlas_router.py,110,77c82648ea,,"return min(float(rule.get(""score"", 0.0)), float(rule.get(""report_cap"", 1.0)))"
+K3801,labs/comlab/comlab/core/fault_atlas_router.py,136,2db5963c1f,,"top = max(scored_rules, key=lambda r: float(r.get(""score"", 0.0)))"
+K3802,labs/comlab/comlab/core/fault_atlas_router.py,138,93c95aa5be,,"top_score = float(top.get(""score"", 0.0))"
+K3803,labs/comlab/comlab/core/fault_atlas_router.py,142,88b696bf18,,"if named is None or top_score <= float(named.get(""score"", 0.0)):"
+K3804,labs/comlab/comlab/core/fault_atlas_router.py,342,df07527105,,"""score"": float(rule.get(""score"", 0.0)),"
+K3805,labs/comlab/comlab/core/fault_atlas_router.py,346,aa25094ee1,,"float(scored_rules[0].get(""score"", 0.0))"
+K3806,labs/comlab/comlab/core/fault_atlas_router.py,348,3bea257726,,else 0.0
+K3809,labs/comlab/comlab/core/fault_atlas_router.py,384,28fde36223,,"old_score = float(rule.get(""score"", 0.0))"
+K3811,labs/comlab/comlab/core/fault_atlas_router.py,395,9d1d125659,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
+K3812,labs/comlab/comlab/core/fault_atlas_router.py,361,c20009bf14,,"pre_lift_scores = {str(r.get(""rule_id"", """")): float(r.get(""score"", 0.0)) for r in scored_rules}"
+K3813,labs/comlab/comlab/core/fault_atlas_router.py,433,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
+K3814,labs/comlab/comlab/core/fault_atlas_router.py,434,1b5d5ec930,,"boosted = min(old_score + self._discriminator_weight, 1.0)"
+K3815,labs/comlab/comlab/core/fault_atlas_router.py,439,9d1d125659,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
+K3816,labs/comlab/comlab/core/fault_atlas_router.py,461,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
+K3817,labs/comlab/comlab/core/fault_atlas_router.py,483,4a1e183285,,"winner_score = float(verdict_dict.get(""confidence_score"", 0.0))"
 K3818,labs/comlab/comlab/schemas/ingestion.py,159,f486968c52,,"engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)  # wiki: 02_lab_input_contract.md §7"
 K3819,labs/comlab/comlab/schemas/ingestion.py,161,074f4d21f9,,"cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)  # wiki: 02_lab_input_contract.md §7"
-K3820,labs/comlab/comlab/schemas/ingestion.py,365,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
-K3821,labs/comlab/comlab/schemas/ingestion.py,359,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
-K3822,labs/comlab/registry/integration_shim.py,512,08fa615425,,if maf_gps is None or displacement_l is None or rpm is None or ect_c is None or displacement_l <= 0.0:
-K3823,labs/comlab/registry/integration_shim.py,515,f6a4a6e3c7,,if rpm < 650.0 or rpm > 1100.0 or ect_c < 70.0:
-K3824,labs/comlab/registry/integration_shim.py,527,38397b8eb7,,return (o2 - 0.5) * cylinders
-K3825,labs/comlab/registry/integration_shim.py,958,369a713220,,"counters_unsupported in (True, 1.0) and warmup_cycles is None and miles is None"
-K3826,labs/comlab/registry/integration_shim.py,994,3132862fed,,return lambda_chem is not None and lambda_chem < 0.98
-K3827,labs/comlab/registry/integration_shim.py,1011,0f74432f14,,"return min(score_to_boost + 0.10, 1.0)"
-K3828,labs/comlab/registry/integration_shim.py,1048,135a5dcc44,,"(v := obs.obd_pids.get(pid)) is not None and abs(v) >= 10.0 for pid in (""longft1"", ""longft2"")"
-K3829,labs/comlab/registry/integration_shim.py,1542,853ecbdbd7,,"""confidence_score"": 0.0,"
+K3820,labs/comlab/comlab/schemas/ingestion.py,348,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
+K3821,labs/comlab/comlab/schemas/ingestion.py,342,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
+K3822,labs/comlab/registry/integration_shim.py,505,08fa615425,,if maf_gps is None or displacement_l is None or rpm is None or ect_c is None or displacement_l <= 0.0:
+K3823,labs/comlab/registry/integration_shim.py,508,f6a4a6e3c7,,if rpm < 650.0 or rpm > 1100.0 or ect_c < 70.0:
+K3824,labs/comlab/registry/integration_shim.py,520,38397b8eb7,,return (o2 - 0.5) * cylinders
+K3825,labs/comlab/registry/integration_shim.py,951,369a713220,,"counters_unsupported in (True, 1.0) and warmup_cycles is None and miles is None"
+K3826,labs/comlab/registry/integration_shim.py,987,3132862fed,,return lambda_chem is not None and lambda_chem < 0.98
+K3827,labs/comlab/registry/integration_shim.py,1004,0f74432f14,,"return min(score_to_boost + 0.10, 1.0)"
+K3828,labs/comlab/registry/integration_shim.py,1041,135a5dcc44,,"(v := obs.obd_pids.get(pid)) is not None and abs(v) >= 10.0 for pid in (""longft1"", ""longft2"")"
+K3829,labs/comlab/registry/integration_shim.py,1535,853ecbdbd7,,"""confidence_score"": 0.0,"
 K3830,labs/comlab/comlab/config/proposals/entries.yaml,338,ebc750f269,,"status: ""not_measured""  # T-AUD-615: one RepairPal page for a 2014 BMW 328d (a diesel), per-model boilerplate (T-AUD-441); the 64 % was derived as 100-21-15 (T-AUD-606 CK1436); shares removed, order kept"
 K3831,labs/comlab/comlab/config/proposals/entries.yaml,429,7ca431b676,,"consumer: ""comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route""  # T-AUD-185: v1 symbol FaultAtlasRouter._prune_candidates deleted in 471180d1 (T-AUD-163); v2 entry point"
 K3832,labs/comlab/comlab/config/proposals/entries.yaml,445,a4931b4804,,"status: ""direction_only""  # T-AUD-612: LPG-derived magnitudes (Huang et al. 2022, Euro 2 LPG taxis) removed; petrol only"
@@ -2141,18 +2136,18 @@ K3839,labs/comlab/registry/rules/mechanical_wear.json,341,3a7df4644a,,"""wiki_re
 K3840,labs/comlab/registry/rules/mechanical_wear.json,349,3a7df4644a,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_11"""
 K3841,labs/comlab/registry/rules/mechanical_wear.json,389,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
 K3842,labs/comlab/registry/rules/mechanical_wear.json,397,1203d2c4a4,,"""wiki_ref"": ""planning/OilburnCases.md \u00a7P_NEW_13"""
-K3843,labs/comlab/registry/rules/sensor_fault.json,436,64a01134d2,,"""description"": ""Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form"","
+K3843,labs/comlab/registry/rules/sensor_fault.json,436,e8764f0755,,"""description"": ""Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. A heater DTC (P0053) routes to SF-007. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form"","
 K3844,labs/comlab/registry/rules/sensor_fault.json,448,eae593d86b,,"""value"": 0.05,"
 K3845,labs/comlab/registry/rules/sensor_fault.json,456,09a6dada17,,"""value"": -0.05,"
 K3846,labs/comlab/registry/rules/sensor_fault.json,464,9a9e91e79a,,"""value"": 0.2,"
-K3847,labs/comlab/registry/rules/sensor_fault.json,481,dfbf8cc2b9,,"""base_weight"": 0.82,"
-K3848,labs/comlab/registry/rules/sensor_fault.json,483,888a42103d,,"""confidence_ceiling"": 0.9,"
-K3849,labs/comlab/registry/rules/sensor_fault.json,484,7005b6db64,,"""precondition"": ""o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload"","
-K3850,labs/comlab/comlab/core/fault_atlas_router.py,415,be9547e4cd,,"boosted = min(old_score + weight, 1.0)"
-K3851,labs/comlab/registry/integration_shim.py,825,1082ca5614,,maf_delta_idle = (maf_gps_idle - calc_airflow_gps_idle) / calc_airflow_gps_idle * 100.0
-K3852,labs/comlab/registry/integration_shim.py,832,4ac4a294b7,,maf_delta_2500 = (maf_gps_2500 - calc_airflow_gps_2500) / calc_airflow_gps_2500 * 100.0
-K3853,labs/comlab/comlab/core/fault_atlas_router.py,575,8842f1d1ef,,"lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,"
+K3847,labs/comlab/registry/rules/sensor_fault.json,489,dfbf8cc2b9,,"""base_weight"": 0.82,"
+K3848,labs/comlab/registry/rules/sensor_fault.json,491,888a42103d,,"""confidence_ceiling"": 0.9,"
+K3849,labs/comlab/registry/rules/sensor_fault.json,492,7005b6db64,,"""precondition"": ""o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload"","
+K3850,labs/comlab/comlab/core/fault_atlas_router.py,385,be9547e4cd,,"boosted = min(old_score + weight, 1.0)"
+K3851,labs/comlab/registry/integration_shim.py,818,1082ca5614,,maf_delta_idle = (maf_gps_idle - calc_airflow_gps_idle) / calc_airflow_gps_idle * 100.0
+K3852,labs/comlab/registry/integration_shim.py,825,4ac4a294b7,,maf_delta_2500 = (maf_gps_2500 - calc_airflow_gps_2500) / calc_airflow_gps_2500 * 100.0
+K3853,labs/comlab/comlab/core/fault_atlas_router.py,545,8842f1d1ef,,"lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,"
 K3854,labs/comlab/comlab/core/perception_contradiction.py,300,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
 K3855,labs/comlab/comlab/analytics/power_loss_analytics.py,65,3a6265a3eb,,_NARROWBAND_LEAN_LAMBDA: float = 1.050  # wiki: §11.1 — 0.10–0.40 V lean zone (= OBDLab o2_normalizer _LAMBDA_LEAN)
-K3856,labs/comlab/comlab/schemas/ingestion.py,368,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
+K3856,labs/comlab/comlab/schemas/ingestion.py,351,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
 K3857,labs/comlab/registry/rules/no_fault.json,63,b4f5f54767,,"""value"": 120.0,"

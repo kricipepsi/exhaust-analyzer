@@ -21,6 +21,8 @@ from gaslab.rule_engine import (
     _definitive_match,
     _matching_fault_candidates,
     _resolve_candidates,
+    _separate_o2_bias_high_by_trim,
+    _separate_o2_bias_low_by_trim,
     _signature_values,
     _specificity,
 )
@@ -227,6 +229,7 @@ def rank_candidates(
     ontology: dict,
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
+    fuel_trim: float | None = None,
 ) -> list[CandidateScore]:
     """Return all surviving GASLab candidates ordered by raw evidence score.
 
@@ -240,7 +243,9 @@ def rank_candidates(
     elif engine_state == EngineStateBucket.COLD_OPEN_LOOP_INVALID:
         definitive = (ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID)
     else:
-        definitive = _definitive_match(reading, dna, engine_state, ontology, block_test_passed, reading_high)
+        definitive = _definitive_match(
+            reading, dna, engine_state, ontology, block_test_passed, reading_high, fuel_trim=fuel_trim
+        )
     if definitive is not None:
         signature, _validity = definitive
         match_type = MatchType.SPECIFIC if signature in _SPECIFIC_DEFINITIVE_HITS else MatchType.DEFINITIVE
@@ -257,7 +262,9 @@ def rank_candidates(
         return [_candidate_score(signature.value, match_type, reading, faults)]
 
     candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
-    candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high)
+    candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim)
+    candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)  # T-AUD-983: the trim rule as classify() does
+    candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)  # T-AUD-991: the low-bias trim rule as classify() does
     if not candidates:
         return [_fallback_score()]
 
@@ -275,6 +282,7 @@ def classify_top3(
     ontology: dict,
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
+    fuel_trim: float | None = None,
 ) -> list[tuple[str, float]]:
     """Return up to three canonical families with GASLab confidence scores.
 
@@ -290,6 +298,7 @@ def classify_top3(
         ontology,
         block_test_passed,
         reading_high,
+        fuel_trim=fuel_trim,
     ):
         family = SIGNATURE_TO_FAMILY.get(candidate.signature)
         if family is None:

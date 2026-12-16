@@ -86,10 +86,11 @@ class DtcLabDnaView(BaseModel):
 
     Source: DTC_VOCABULARY.md §14.
     Built by the composition (``apps/wired/wired/composition.py`` ``_build_dtc_dna_view``).
+    ``make`` and ``model``: carried, not read by DTCLab. ``model`` is None when no model is known.
     """
 
     make: str
-    model: str
+    model: str | None = None
     model_year: int
     euro_emission_category: EuroEmissionCategory
     air_metering_strategy: AirMeteringStrategy

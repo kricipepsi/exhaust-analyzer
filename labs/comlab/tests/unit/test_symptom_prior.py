@@ -17,7 +17,6 @@ from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.schemas.ingestion import (
     DTCLabPayload,
-    FreezeFramePIDs,
     FreezeFrameRecord,
     GasLabPayload,
     OBDLiveDataPayload,
@@ -103,10 +102,6 @@ def _make_request(
             longft1=long_term_ft1,
             mass_airflow_gps=0.0,
             coolant_temp_c=coolant_temp_c,
-            freeze_frame_pids=FreezeFramePIDs(
-                calculated_engine_load_pct=0.0,
-                freeze_frame_engine_rpm=0,
-            ),
         ),
         dtc_lab_output=DTCLabPayload(
             active_mil=active_mil,

@@ -32,6 +32,11 @@ NAMES = ("LambdaBand", "GasBehavior", "CatalystStatus")
 def main() -> int:
     found = {n: references(n, DEFS) for n in NAMES}
     dead = [n for n, hits in found.items() if not hits]
+    # Re-cut by Cowork (T-AUD-915): a 'reserved contract surface' note is the area row's other accepted fix.
+    if str(ROOT / "labs/gaslab") not in sys.path:
+        sys.path.insert(0, str(ROOT / "labs/gaslab"))
+    import gaslab.contracts as gc
+    dead = [n for n in dead if "reserved contract surface" not in (getattr(gc, n).__doc__ or "")]
     if dead:
         print(
             f"REPRO D6 {dead}: 0 references outside gaslab/contracts.py and gaslab/__init__.py "

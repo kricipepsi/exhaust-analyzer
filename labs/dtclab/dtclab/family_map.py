@@ -60,7 +60,7 @@ ROUTING_TAG_TO_FAMILY: Final[dict[DTCRoutingTag, str | None]] = {
     DTCRoutingTag.MISFIRE_HISTORY: "misfire",  # wiki: 06_ignition_misfire.md §06 — P0300–P0312
     DTCRoutingTag.CATALYST_HISTORY: "catalyst_failure",  # wiki: 07_catalyst_egr_evap.md §07 — P0420, P0430 (DNA-gated)
     DTCRoutingTag.O2_HISTORY: "sensor_fault",  # wiki: 12_ranking_discriminator.md §12.6 — P0130–P0161
-    DTCRoutingTag.VVT_HISTORY: "cam_timing",  # wiki: 05_fuel_air_metering.md §05 — P0010–P0023
+    DTCRoutingTag.VVT_HISTORY: "cam_timing",  # wiki: 05_fuel_air_metering.md §05 — P0010–P0025
     # -- Name-match mappings (family exists in canonical 16) ----------------
     DTCRoutingTag.ECU_INTERNAL_HISTORY: "ecu_fault",  # wiki: 12_ranking_discriminator.md §12.6 — P0600–P0699
     DTCRoutingTag.KNOCK_HISTORY: "ignition_fault",  # wiki: 06_ignition_misfire.md §06 — P0325–P0334; DESIGN §2

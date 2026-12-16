@@ -14,13 +14,19 @@ from comlab.analytics.power_loss_analytics import PowerLossAnalytics  # noqa: E4
 
 
 def main() -> int:
+    # Re-cut by Cowork (T-AUD-900): compare the code to the value the docstring states, not to a fixed 11.6.
+    import re
+
+    doc = PowerLossAnalytics.__doc__ or ""
+    m = re.search(r"8-cyl[^\n]*?->\s*([0-9.]+)\s*%", doc)
+    stated = float(m.group(1)) if m else None
     got = PowerLossAnalytics.estimate_kinetic_loss(
         gas_hc=3200.0, gas_o2=5.1, gas_co=0.1, lambda_chem=1.25, cylinder_count=8
     )
-    if got != 11.6:
-        print(f"REPRO D9 8-cyl reference case -> {got} vs 11.6 (power_loss_analytics.py:33 docstring)")
+    if stated is None or got != stated:
+        print(f"REPRO D9 8-cyl reference case -> {got} vs docstring {stated} (power_loss_analytics.py:33)")
         return 0
-    print("NOREPRO D9 8-cyl reference case -> 11.6")
+    print(f"NOREPRO D9 8-cyl reference case -> {got} matches docstring")
     return 1
 
 

@@ -5,7 +5,6 @@ from obdlab.schemas.dna_view import (
     InductionType,
     O2SensorType,
     ObdLabDnaView,
-    ObdEmissionsView,
     VinConfidence,
 )
 from obdlab.schemas.payload import OBDLivePayload
@@ -31,7 +30,6 @@ __all__ = [
     "O2SensorType",
     "OBDLivePayload",
     "ObdLabDnaView",
-    "ObdEmissionsView",
     "RpmStateBucket",
     "TrimAnalyticsGate",
     "VEValidity",

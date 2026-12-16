@@ -58,14 +58,14 @@ class TestCaseMeta:
         m = CaseMeta(**{**VALID_CASE, "disposition": "drop"})
         assert m.disposition == "drop"
 
-    def test_valid_relabel(self):
-        m = CaseMeta(**{
-            **VALID_CASE,
-            "disposition": "relabel",
-            "relabel_to": "rich_mixture",
-        })
-        assert m.disposition == "relabel"
-        assert m.relabel_to == "rich_mixture"
+    def test_relabel_disposition_rejected(self):
+        # T-AUD-777 D5: no producer sets "relabel", so the disposition is gone.
+        with pytest.raises(Exception):
+            CaseMeta(**{
+                **VALID_CASE,
+                "disposition": "relabel",
+                "relabel_to": "rich_mixture",
+            })
 
     def test_valid_new(self):
         m = CaseMeta(**{
