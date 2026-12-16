@@ -10,7 +10,7 @@ from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, S
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
 from gaslab.ranking import MatchType, rank_candidates
-from gaslab.rule_engine import classify
+from gaslab.rule_engine import _candidate_rank, classify
 
 
 @pytest.fixture(scope="module")
@@ -132,9 +132,10 @@ def test_raw_score_monotone_in_corroboration(ontology: dict) -> None:
 
 
 def test_ordering_deterministic(ontology: dict) -> None:
-    """Ordering is stable and follows the exact ranking key."""
+    """Ordering is stable and follows rule_engine._candidate_rank (re-pinned by T-AUD-930)."""
     reading = _reading()
     dna = _dna()
+    faults = ontology["faults"]
 
     first = rank_candidates(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
     second = rank_candidates(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
@@ -142,11 +143,7 @@ def test_ordering_deterministic(ontology: dict) -> None:
     assert first == second
     assert first == sorted(
         first,
-        key=lambda candidate: (
-            -candidate.raw_score,
-            -candidate.specificity_inverse,
-            candidate.signature.value,
-        ),
+        key=lambda candidate: _candidate_rank(candidate.signature.value, faults),
     )
 
 

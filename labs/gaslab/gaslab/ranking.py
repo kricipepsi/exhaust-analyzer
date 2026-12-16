@@ -209,19 +209,6 @@ def _fallback_score() -> CandidateScore:
     )
 
 
-def _sort_key(candidate: CandidateScore) -> tuple[bool, float, float, str]:
-    """Return the deterministic candidate ordering key.
-
-    Source: ``GAS_WIKI §10.5``.
-    """
-    return (  # T-AUD-834: CATCH_ALL last first (rule_engine._candidate_rank invariant, GAS_WIKI §10.5), then score
-        candidate.match_type == MatchType.CATCH_ALL,
-        -candidate.raw_score,
-        -candidate.specificity_inverse,
-        candidate.signature.value,
-    )
-
-
 def rank_candidates(
     reading: GasReading,
     dna: GasLabDnaView,
@@ -231,7 +218,7 @@ def rank_candidates(
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
 ) -> list[CandidateScore]:
-    """Return all surviving GASLab candidates ordered by raw evidence score.
+    """Return all surviving GASLab candidates in ``classify()`` candidate-rank order.
 
     Source: ``GAS_WIKI §10.5``.
     """
@@ -272,7 +259,7 @@ def rank_candidates(
         _candidate_score(name, _match_type(name, faults), reading, faults)
         for name in sorted(candidates, key=lambda candidate: _candidate_rank(candidate, faults))
     ]
-    return sorted(ranked, key=_sort_key)
+    return ranked  # T-AUD-930: keep _candidate_rank order (as classify() does, catch-all last)
 
 
 def classify_top3(
