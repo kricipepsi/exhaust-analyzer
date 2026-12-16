@@ -16,7 +16,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-975` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | rich vs o2 bias low 975 |
+| `T-AUD-972` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | catalyst failed box 963 972 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
@@ -26,8 +26,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## What each one does
 
-**`T-AUD-975` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A truly rich idle reading is classified `RICH_MIXTURE`, and `O2_SENSOR_BIASED_LOW` wins only when the fuel trim says the ECU is enriching the engine (positive trim).
-  `repo\apps\wired\audit_tasks/T-AUD-975_rich_vs_o2_bias_low_975(3).md`
+**`T-AUD-972` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A warm-idle reading from a failed catalyst (RULING_963 Q13 band) is classified `CATALYST_NOT_LIGHTING_OFF` on a car with a catalyst, the box moves to that band, and no new unresolved box pair appears.
+  `repo\apps\wired\audit_tasks/T-AUD-972_catalyst_failed_box_963_972(3).md`
 
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
@@ -43,6 +43,6 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-975
+- **3/5** — 1: T-AUD-972
 - **2/5** — 2: T-AUD-756, T-AUD-805
 - **1/5** — 2: T-AUD-816, T-AUD-873
