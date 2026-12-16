@@ -28,3 +28,4 @@ skipped, plan-gated: no trigger fired.
 
 ### Correction history ###
 (none)
+- 2026-12-17 correction 1 (B107, UNSATISFIABLE upheld, Cowork authoring defect): Verification step 1 expected D13 NOREPRO, but D13.py:65 reads lpa.detect_compensated_rich, which R1 removes; step 1 now expects the stale-probe AttributeError; R1 also removes rich_dtc_present and _RICH_DTC_CODES.

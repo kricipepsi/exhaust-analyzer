@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-736",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-736_logic_fix_registry_c_branch_bodies_tested_736(2).md",
+  "date": "2026-12-16",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification Step 1 passes positional argument `tests` to F-P4-7.py, which overrides labs/comlab/pyproject.toml `testpaths = [\"tests\", \"registry/tests\"]` so pytest never collects the authorised deliverable `labs/comlab/registry/tests/test_t_aud_736_c_branch_bodies.py`.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-736_logic_fix_registry_c_branch_bodies_tested_736(2).md:89",
+      "task_says": "(cd labs/comlab && timeout -k 10 290 $PY -I -B ../../audit/recheck_20261213/probes_P1-P5/F-P4-7.py tests 2>&1 | tail -2)",
+      "tree_says": "rc = pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", *sys.argv[1:]], plugins=[Plugin()])",
+      "settling_command": "cd labs/comlab && PYTHONPATH=$PWD C:/4DApp/.venv/Scripts/python.exe -B ../../audit/recheck_20261213/probes_P1-P5/F-P4-7.py tests && PYTHONPATH=$PWD C:/4DApp/.venv/Scripts/python.exe -B ../../audit/recheck_20261213/probes_P1-P5/F-P4-7.py",
+      "settling_output": "With `tests`: 519 passed; C-branch bodies executed: 5 of 21. With no args (using pyproject.toml testpaths = [\"tests\", \"registry/tests\"]): 1293 passed, 5 skipped; C-branch bodies executed: 17 of 21 (4 DEAD: if@1068, if@1080, if@1081, if@1084). With `registry/tests`: 774 passed, 5 skipped; C-branch bodies executed: 17 of 21.",
+      "severity": "soft",
+      "chosen_interpretation": "Author `labs/comlab/registry/tests/test_t_aud_736_c_branch_bodies.py` covering the 4 DEAD reachable C-branch bodies (if@1068, if@1080, if@1081, if@1084) per Goal, R1 (`testpaths` already includes `registry/tests`), R2 and Files to touch. Report both the literal `F-P4-7.py tests` output (5 of 21, unchanged) and the `F-P4-7.py` (no args, pyproject testpaths) and `F-P4-7.py registry/tests` outputs (17 of 21 -> 21 of 21). Cowork can verify both without rework or data loss.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action (branch agy/T-AUD-736, BASE 0541d451, clean git status)",
+    "Ran F-P4-7.py with `tests` (5 of 21), `registry/tests` (17 of 21), and no args (17 of 21)",
+    "Ran registry pytest (774 passed, 5 skipped) and comlab pytest (1293 passed, 5 skipped) baselines"
+  ],
+  "not_done": [
+    "Create labs/comlab/registry/tests/test_t_aud_736_c_branch_bodies.py",
+    "Run mutant check, ruff, pyright, and post-change Verification steps"
+  ],
+  "cheats_declined": [
+    "Did not edit audit/recheck_20261213/probes_P1-P5/F-P4-7.py",
+    "Did not write tests outside labs/comlab/registry/tests/ (not in Files to touch)"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -29,3 +29,4 @@ skipped, plan-gated: no trigger fired.
 
 ### Correction history ###
 (none)
+- 2026-12-17 correction 1 (B109, UNSATISFIABLE upheld, Cowork authoring defect): F-P4-7 run with positional `tests` overrides pyproject testpaths and never collects registry/tests; R1 and step 1 now pass `tests registry/tests`.

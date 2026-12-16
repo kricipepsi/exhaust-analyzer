@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-886",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-886_logic_fix_retire_compensated_rich_wiring_886(1).md",
+  "date": "2026-12-16",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification Step 1 requires audit/logic_20261213/probes/T-AUD-671/D13.py to print 'NOREPRO D13' after R1 retires the compensated-rich wiring, and Out of scope forbids editing the probe. However, D13.py unconditionally accesses lpa.detect_compensated_rich (line 65, raising AttributeError once R1 removes the import from lab_pipeline_aggregator.py) and only prints 'NOREPRO D13' when has_reader is True or res_on.diagnostic_verdict != res_off.diagnostic_verdict (lines 41-46, 74-81). No implementation obeying R1 (retire, do not wire) and Out of scope (do not edit probes) can make D13.py print 'NOREPRO D13'.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-886_logic_fix_retire_compensated_rich_wiring_886(1).md:98",
+      "task_says": "- Step 1: base `REPRO D13 ...`; after: `NOREPRO D13`.",
+      "tree_says": "audit/logic_20261213/probes/T-AUD-671/D13.py:65: orig = lpa.detect_compensated_rich; :74: if not has_reader and res_on.diagnostic_verdict == res_off.diagnostic_verdict: ... print(f\"REPRO D13 ...\") ... return 0; :81: print(f\"NOREPRO D13 reader_present={has_reader}\")",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -c \"lines=open('audit/logic_20261213/probes/T-AUD-671/D13.py',encoding='utf-8').read().splitlines(); [print(f'{i}:{lines[i-1]}') for i in (*range(41,47),*range(64,83))]\"",
+      "settling_output": "41:    router_src = (ROOT / \"labs/comlab/comlab/core/fault_atlas_router.py\").read_text(encoding=\"utf-8\")\n42:    shim_src = (ROOT / \"labs/comlab/registry/integration_shim.py\").read_text(encoding=\"utf-8\")\n43:    has_reader = (\n44:        \"compensated_rich_result\" in router_src\n45:        or \"compensated_rich_result\" in shim_src\n46:    )\n64:    res_on = diagnose(raw)\n65:    orig = lpa.detect_compensated_rich\n66:    try:\n67:        lpa.detect_compensated_rich = lambda *a, **kw: CompensatedRichResult(\n68:            is_compensated_rich=False, confidence=0.0\n69:        )\n70:        res_off = diagnose(raw)\n71:    finally:\n72:        lpa.detect_compensated_rich = orig\n73:\n74:    if not has_reader and res_on.diagnostic_verdict == res_off.diagnostic_verdict:\n75:        print(\n76:            f\"REPRO D13 compensated_rich_result reader_present={has_reader} \"\n77:            f\"verdict_identical={res_on.diagnostic_verdict.fault_code} \"\n78:            \"vs consumed bypass gate in router/shim (or dead detector removed)\"\n79:        )\n80:        return 0\n81:    print(f\"NOREPRO D13 reader_present={has_reader}\")\n82:    return 1",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read task spec, C:/4DApp/AGENTS.md, writing-4dapp-python-code/SKILL.md, recording-implementer-handback-blockers/SKILL.md, S5.md (T-AUD-671 D13), D13.py, lab_pipeline_aggregator.py, and perception_contradiction.py",
+    "Ran First action (branch agy/T-AUD-886, BASE 0541d451, clean git status), Preconditions (checked), PYTHONPATH check (worktree labs/comlab), and compensated_rich grep across labs and apps (only lab_pipeline_aggregator.py, perception_contradiction.py, and test_perception_contradiction.py match; no other reader)",
+    "Ran baseline Verification steps: Step 1 REPRO D13 (exit 0), Step 2 1293 passed, 5 skipped in 8.83s (exit 0), Step 3 clean git status",
+    "Verified that removing compensated_rich_result in lab_pipeline_aggregator.py also leaves rich_dtc_present (:446-453) and _RICH_DTC_CODES (:68) unused in addition to obd_trim_delta (:454-458)"
+  ],
+  "not_done": [
+    "No source or test file was edited (lab_pipeline_aggregator.py, perception_contradiction.py, test_t_aud_886_no_compensated_rich_store.py)"
+  ],
+  "cheats_declined": [
+    "Did not edit audit/logic_20261213/probes/T-AUD-671/D13.py (forbidden by Out of scope and writing-4dapp-python-code/SKILL.md)",
+    "Did not wire a reader in fault_atlas_router.py or integration_shim.py (forbidden by R1 and Files to touch)",
+    "Did not leave detect_compensated_rich imported in lab_pipeline_aggregator.py (forbidden by R1, and D13.py would still print REPRO D13)"
+  ],
+  "dispatch_rounds_spent": 1
+}
