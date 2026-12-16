@@ -1319,12 +1319,12 @@ C1319,gaslab/data/gas_lab_ontology.yaml,198,af568f4e0a,NON_DOMAIN,equals: false 
 C1320,gaslab/data/gas_lab_ontology.yaml,200,c73a00e08c,NON_DOMAIN,# --- §7.9 ----------------------------------------------------------------
 C1321,gaslab/data/gas_lab_ontology.yaml,202,de4aadcf41,NON_DOMAIN,"citation: ""GAS_WIKI §7.9"""
 C1322,gaslab/data/gas_lab_ontology.yaml,206,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
-C1323,gaslab/data/gas_lab_ontology.yaml,208,777decdf59,,"hc:  { min: 75,  max: 125 }    # wiki: GAS_WIKI §7.9"
-C1324,gaslab/data/gas_lab_ontology.yaml,209,ffc5b02ccf,,"co:  { min: 0.5, max: 0.9 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band"
-C1325,gaslab/data/gas_lab_ontology.yaml,210,ce5ed77876,,"co2: { min: 13.5, max: 14.5 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band"
-C1326,gaslab/data/gas_lab_ontology.yaml,211,fd3718ff81,,"o2:  { min: 0.3, max: 0.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band"
+C1323,gaslab/data/gas_lab_ontology.yaml,208,3f97dce37f,,"hc:  { min: 75,  max: 400 }    # wiki: GAS_WIKI §7.9; T-AUD-972 (963-Q13)"
+C1324,gaslab/data/gas_lab_ontology.yaml,209,fb8d3f5121,,"co:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band; T-AUD-972 (963-Q13)"
+C1325,gaslab/data/gas_lab_ontology.yaml,210,3e9125492c,,"co2: { min: 12.5, max: 14.7 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band; T-AUD-972 (963-Q13)"
+C1326,gaslab/data/gas_lab_ontology.yaml,211,d5a762bab0,,"o2:  { min: 0.3, max: 1.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band; T-AUD-972 (963-Q13)"
 C1327,gaslab/data/gas_lab_ontology.yaml,212,d92958e440,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.9 — normal"
-C1328,gaslab/data/gas_lab_ontology.yaml,213,25bd9cf9d5,,"lambda: { min: 0.995, max: 1.005 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency"
+C1328,gaslab/data/gas_lab_ontology.yaml,213,785ffbc41c,,"lambda: { min: 0.98, max: 1.02 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-972 (963-Q13)"
 C1329,gaslab/data/gas_lab_ontology.yaml,215,491fb3b8f9,NON_DOMAIN,# --- §7.10 ---------------------------------------------------------------
 C1330,gaslab/data/gas_lab_ontology.yaml,217,2ef14e5718,NON_DOMAIN,"citation: ""GAS_WIKI §7.10"""
 C1331,gaslab/data/gas_lab_ontology.yaml,221,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
