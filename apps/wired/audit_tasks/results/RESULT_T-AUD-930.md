@@ -52,3 +52,7 @@ In this worktree before promotion: `git restore labs/gaslab/gaslab/ranking.py la
 
 ## Remaining risks or uncertainties
 None. No production code imports `gaslab.ranking` (`labs/gaslab/docs/DLD_GASLab.md:70`), and `classify_top3()` consumes `rank_candidates()`'s `raw_score` and `specificity_inverse` fields which are unchanged.
+
+## Cowork review note (2026-12-17)
+- Second review (Opus 5.5, read-only claude -p): APPROVE, recheck/codex/T-AUD-930_review.md (classify_top3 is order-independent; ties keep ontology order).
+- R3 re-pin of test_rank_candidates.py::test_ordering_deterministic is its own commit (soft SCOPE). Cowork ran the new tests on 0541d451: the decisive test fails (LEAN_MIXTURE ranked first).
