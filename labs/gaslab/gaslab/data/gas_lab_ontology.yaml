@@ -334,13 +334,15 @@ faults:
       field: "fuel_delivery_type"
       value: "GDI"                   # vocab: GAS_VOCABULARY §3.1
     clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.18 — clears substantially at 2500 RPM
+    closed_loop_lambda_max: 1.03     # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; T-AUD-988
+    closed_loop_o2_max: 1.5          # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding; T-AUD-988
     signature:
       hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
       co:  { min: 0.0, max: 1.5 }    # wiki: GAS_WIKI §7.18 — low–moderate
       co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.18 — low–moderate
-      o2:  { min: 0.0, max: 0.5 }    # T-AUD-560: GDI carbon runs rich, O2 low (W1585; MOTOR 2018)
+      o2:  { min: 0.0, max: 4.5 }    # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding, 1–4.5 % when the deposits cause misfire; T-AUD-988
       nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.18 — variable
-      lambda: { min: 0.85, max: 1.0 } # T-AUD-560: rich, λ < 1; floor above VACUUM_REGULATOR_DIAPHRAGM_RUPTURE (< 0.85)
+      lambda: { min: 0.98, max: 1.25 } # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; 1.03–1.25 with deposit misfire; T-AUD-988
     differentiator_edges:
       - type: rpm_differential
         note: "clears_at_2500_rpm per GAS_WIKI §7.18"    # wiki: GAS_WIKI §7.18

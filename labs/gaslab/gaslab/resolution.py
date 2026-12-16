@@ -16,8 +16,9 @@ from typing import NamedTuple
 
 from gaslab.audits import _is_catch_all
 from gaslab.brettschneider import lambda_chem
-from gaslab.contracts import EngineStateBucket, GasReading
+from gaslab.contracts import EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
+from gaslab.validity_gates import sample_validity
 
 
 # ---------------------------------------------------------------------------
@@ -136,6 +137,36 @@ def _resolve_lean_timing_cosurvival(
     if cam_maf_persists_at_high_idle:
         return [c for c in survivors if c != "LEAN_MIXTURE"]
     return survivors
+
+
+def _deposit_misfire_cleared(
+    entry: dict,
+    reading: GasReading,
+    reading_high: GasReading | None,
+    ontology: dict,
+) -> bool:
+    """Return False when the reading is in the entry's deposit-misfire band with no clearing 2500 RPM reading.
+
+    The closed-loop band (``closed_loop_lambda_max``, ``closed_loop_o2_max``) needs no high-idle reading. Above it
+    the candidate stays only when a VALID high-idle reading clears: λ inside the NORMAL_OPERATION band, HC and O2
+    below the idle values. An entry without ``clears_at_2500_rpm`` or the two band keys is not gated.
+
+    Source: ``GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON`` (T-AUD-988).
+    """
+    lambda_max = entry.get("closed_loop_lambda_max")
+    o2_max = entry.get("closed_loop_o2_max")
+    if not entry.get("clears_at_2500_rpm") or lambda_max is None or o2_max is None:
+        return True
+    if lambda_chem(reading) <= lambda_max and reading.o2 <= o2_max:
+        return True
+    if reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID:
+        return False  # T-AUD-988 correction 1 N1: an INVALID high-idle reading is no clearing evidence
+    normal_lambda = ontology["faults"]["NORMAL_OPERATION"]["signature"]["lambda"]
+    return (
+        _value_within_bounds(lambda_chem(reading_high), normal_lambda)
+        and reading_high.hc < reading.hc
+        and reading_high.o2 < reading.o2
+    )
 
 
 def _rpm_route_matches(
@@ -295,6 +326,10 @@ def apply_differentiators(
             actual = _resolve_dna_field(dna, field_path)
             if actual != expected:
                 continue
+
+        # 1b. deposit-misfire band needs a clearing 2500 RPM reading — T-AUD-988
+        if not _deposit_misfire_cleared(entry, reading, reading_high, ontology):
+            continue
 
         # 2. differentiator_edges — dna-type edges must match
         edges: list[dict] | None = entry.get("differentiator_edges")
