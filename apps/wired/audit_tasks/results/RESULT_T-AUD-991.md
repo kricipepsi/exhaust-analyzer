@@ -61,3 +61,15 @@ None existed: `git status --porcelain` was empty at First action.
   `rank_candidates` call (line 27). A probe shows this gives `['O2_SENSOR_BIASED_LOW']`.
 - Out of scope, not fixed: `classify()` passes `validity=` to `_definitive_match`; `rank_candidates()` does not.
 - `classify_top3()` was not probed directly. It reads `rank_candidates()`, so it inherits the fix.
+
+## git
+
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 84e30374..HEAD
+8431ba86 docs(T-AUD-991): progress note, blocker record and result
+1ffd59b5 fix(T-AUD-991): rank_candidates applies the O2_SENSOR_BIASED_LOW trim rule as classify() does
+(plus the commit that adds this block: docs(T-AUD-991): RESULT git block)
+$ git -C repo status --porcelain   (before this block)
+```
