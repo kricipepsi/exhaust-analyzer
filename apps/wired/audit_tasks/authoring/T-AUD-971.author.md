@@ -36,3 +36,4 @@ skipped, plan-gated: Plan REQUIRED.
 
 ### Correction history ###
 - 2026-12-16 plan approved with correction 1 (Opus 5.5 high plan review RETHINK: the R4 guard would turn non-idle leak readings UNCLASSIFIED; fix = engine-state check, case e). Soft S1 (m = 4) and S2 (case b2) accepted: both were authoring errors. Lost: return for a second plan round.
+- 2026-12-16 result correction 2 (Opus 5.5 medium result review REVISE, confirmed): R4 guard lacked the sum_valid_max bound, so no-trim external-O2 readings went LEAN with EXTERNAL_O2_SUSPECT. Fix + case f. Cowork ruling gap, not an implementer deviation. Lost: accept and register a follow-up row.

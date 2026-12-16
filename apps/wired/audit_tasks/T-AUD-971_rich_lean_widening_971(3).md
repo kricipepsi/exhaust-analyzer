@@ -31,7 +31,7 @@
 - **Runs real compute: NO.**
 - **Expected wall-clock: 45 min.** Stop rule: at 60 min, commit what passes, write `## Time` and a partial
   RESULT, then stop.
-- **Plan: APPROVED.** Cowork 2026-12-16, `repo/apps/wired/audit_tasks/corrections/T-AUD-971_plan_correction_1.md` (second-model review RETHINK, one finding folded in). Implement the plan in the note with that correction: the R4 helper also checks the engine state (case e, n = 29, step 2 after-count 500).
+- **Plan: APPROVED.** Cowork 2026-12-16, `repo/apps/wired/audit_tasks/corrections/T-AUD-971_plan_correction_1.md` (second-model review RETHINK, one finding folded in). Implement the plan in the note with that correction: the R4 helper also checks the engine state (case e). Result correction 2 (`repo/apps/wired/audit_tasks/corrections/T-AUD-971_result_correction_2.md`): the R4 helper also requires the triangle sum at or below sum_valid_max (case f, n = 33, step 2 after-count 504).
 - **Overnight:** yes.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
 
