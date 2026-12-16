@@ -180,7 +180,7 @@ class TrimAnalyticsGate(StrEnum):
     CODES_RECENTLY_CLEARED = "CODES_RECENTLY_CLEARED"
     WOT_ACTIVE = "WOT_ACTIVE"
     DFCO_ACTIVE = "DFCO_ACTIVE"
-    SEMANTIC_ERROR = "SEMANTIC_ERROR"
+    SEMANTIC_ERROR = "SEMANTIC_ERROR"  # defensive only: a violated gate raises SemanticConsistencyError, so translate does not return it today (LLD §9, T-AUD-746)
 
 class NodeMAFStatus(StrEnum):
     REAL_SENSOR_FEED = "REAL_SENSOR_FEED"

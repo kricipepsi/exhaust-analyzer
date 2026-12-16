@@ -94,7 +94,7 @@ Truth-vs-Perception framing unchanged: the ECU is **perception**; GASLab Brettsc
 - P0: O2 failure mode classification — 4-value taxonomy: NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE (HLD §5; pruned SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT per ARCH-2).
 - P0: Fuel system status tracking — CL/OL/OL_DRIVE/OL_FAULT, mirrored from DTC_VOCABULARY §8 (T-OBDV2-6).
 - P0: Trim vector aggregation — bank1 and bank2 totals + per-bank delta.
-- P0: Trim analytics gate — 8-condition priority gate (ENGINE_COLD → OPEN_LOOP → O2_FAULT_ACTIVE → CKP_CMP_FAULT_ACTIVE → CODES_RECENTLY_CLEARED → WOT_ACTIVE → DFCO_ACTIVE → SEMANTIC_ERROR), HLD §6.
+- P0: Trim analytics gate — 8-condition priority gate (ENGINE_COLD → OPEN_LOOP → O2_FAULT_ACTIVE → CKP_CMP_FAULT_ACTIVE → CODES_RECENTLY_CLEARED → WOT_ACTIVE → DFCO_ACTIVE → SEMANTIC_ERROR), HLD §6. SEMANTIC_ERROR is defensive only: a violated gate raises `SemanticConsistencyError`, so `translate` does not return it today (LLD §9, T-AUD-746).
 - P0: Guarded emitters — `lambda_perception_delta` (wideband + 0x44 commanded), `w_theo` / `sensor_error_delta` (DUAL strategy + two-point accumulator); emitted only when not frozen and guard satisfied (HLD §3).
 - P0: `OBDLivePayload` Pydantic output model (31 canonical fields per DLD §4).
 
@@ -163,7 +163,7 @@ Truth-vs-Perception framing unchanged: the ECU is **perception**; GASLab Brettsc
 | `RpmStateBucket` | STABILIZED_IDLE, REGULATORY_HIGH_IDLE, STRESS_IDLE, COLD_OPEN_LOOP_INVALID |
 | `O2NormalizationMode` | NARROWBAND_VOLTAGE_TO_LAMBDA, WIDEBAND_PASSTHROUGH, WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA, O2_CHANNEL_FAULT |
 | `VEValidity` | VALID, FAULT_VE_IDLE_COLLAPSE, FAULT_MAF_CONTAMINATION, FAULT_VE_SENSOR_SKEW, UNKNOWN |
-| `TrimAnalyticsGate` | VALID, ENGINE_COLD, OPEN_LOOP, O2_FAULT_ACTIVE, CKP_CMP_FAULT_ACTIVE, CODES_RECENTLY_CLEARED, WOT_ACTIVE, DFCO_ACTIVE, SEMANTIC_ERROR |
+| `TrimAnalyticsGate` | VALID, ENGINE_COLD, OPEN_LOOP, O2_FAULT_ACTIVE, CKP_CMP_FAULT_ACTIVE, CODES_RECENTLY_CLEARED, WOT_ACTIVE, DFCO_ACTIVE, SEMANTIC_ERROR (defensive only: a violated gate raises `SemanticConsistencyError`, so `translate` does not return it today (LLD §9, T-AUD-746)) |
 | `NodeMAFStatus` | REAL_SENSOR_FEED, VIRTUAL_EMULATION |
 | `NodeMAPStatus` | REAL_SENSOR_FEED, BACK_CALCULATED |
 | `FuelSystemStatus` | CL, OL, OL_DRIVE, OL_FAULT (mirrored from DTC_VOCABULARY §8) |

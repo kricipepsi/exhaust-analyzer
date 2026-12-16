@@ -196,7 +196,7 @@ Gate 4: active DTC ∈ {P0335, P0340}        → CKP_CMP_FAULT_ACTIVE
 Gate 5: drive_cycles_since_clear < 1        → CODES_RECENTLY_CLEARED
 Gate 6: throttle_pos ≥ 90                    → WOT_ACTIVE
 Gate 7: dfco_active is True                  → DFCO_ACTIVE
-Gate 8: semantic gates not all passed        → SEMANTIC_ERROR
+Gate 8: semantic gates not all passed        → SEMANTIC_ERROR  # defensive only: a violated gate raises SemanticConsistencyError, so translate does not return it today (LLD §9, T-AUD-746)
 All pass                                      → VALID
 ```
 
