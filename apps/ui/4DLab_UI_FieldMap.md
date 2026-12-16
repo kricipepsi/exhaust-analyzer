@@ -324,13 +324,14 @@ OBDLab is not connected (it becomes the lambda perception source)."*
 
 ---
 
-## 6. CENTRAL 2 — `GASLab (High Idle)` · 6 fields · 3 per row · fixed in all DNA
+## 6. CENTRAL 2 — `GASLab (High Idle)` · 5 fields · 3 per row · fixed in all DNA
 
 **RPM source: V11 High Idle RPM (OPSI).** Readings taken at the V11 high-idle
 measurement point.
 
-Identical 6-field 3×2 grid to §5 (same ranges, same `gaslab_adapter` high-idle
-channel; Measured λ maps to `GasLabPayload.high_idle_lambda` → `R3b PID resolver`).
+5-field grid matching §5 without Measured λ (same ranges, same `gaslab_adapter`
+high-idle channel). High-idle λ is computed by GASLab from the high-idle gases;
+the UI has no measured high-idle λ field (T-AUD-917).
 
 `?` guide: *"Hold at V11 High Idle RPM — the COC stress-idle target
 (`stress_idle_rpm_target` from VIN, target λ ≈ `target_lambda_v112`). Engine fully
