@@ -250,9 +250,31 @@ Verdict: **CLEAN**.
 - Findings: none blocking. Note: `ranking.py` calls `_definitive_match` positionally with `engine_state`, so the ranked
   list gets the same guard.
 
+## Redispatch 2 (result correction 2, `corrections/T-AUD-971_result_correction_2.md`)
+
+- Start state: `git status --porcelain` empty; branch `audit-T-AUD-fixes-20261211`; HEAD `de25493c` (Cowork's
+  correction commit on top of my `e75a57b6`). History is not rewritten; the fix is a new commit.
+- Fix: `_is_undiluted_lean_mixture` also requires `co + co2 + o2 <= sum_valid_max`. The value is read with the same
+  lookup and cited fallback as `_definitive_match` (`validity_gates.exhaust_gas_triangle.sum_valid_max`, 17.5); no
+  new literal.
+- Test (f), added first: hc 60 co 0.31 co2 13.1 o2 4.5 and hc 100 co 0.45 co2 13.2 o2 4.3 (sums 17.91, 17.95), no
+  trim, STABILIZED_IDLE, both sensors → EXHAUST_AIR_LEAK. **Red before the fix** on `de25493c`: `4 failed, 29 passed`,
+  each `assert LEAN_MIXTURE == EXHAUST_AIR_LEAK`.
+- After: step 1 `33 passed in 0.43s`; step 2 `504 passed, 1 skipped, 4 deselected in 35.99s` (467 + 33 + 4); step 3
+  the same three R1 lines; step 4 empty after commit `bbadb8fc`.
+- Mutants (in memory): RICH co2 → 7 failed (a ×6, d); RICH hc → 9 (b ×4, b2 ×4, d); LEAN co → 9 (c ×8, d); state
+  check dropped → 4 (e); R4 condition removed → 4 (c co 0.45); **sum condition dropped (`sum_valid_max` set to 99 in
+  memory) → 4 (f ×4)**, and nothing else fails.
+- Gates on the 2 touched .py files: `ast.parse` ok; ruff `All checks passed!`; ruff S clean on `rule_engine.py`
+  (test file: S101 only, 11); pyright `0 errors, 0 warnings, 0 informations`; `import ok`; isolation `violations: 1`
+  (pre-existing). `baseline.sh`: comlab 1293/5 skipped, dnalab 27, dtclab 618, gaslab 504/1/4, obdlab 667,
+  symptomlab 72, vinlab 448/8, apps/wired 322, apps/ui 169; no failed/error line.
+- Verdict: **CLEAN**.
+
 ## Time
 
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | precheck + simulation + plan | 2026-12-16T08:06:03Z | 2026-12-16T08:19:19Z | 13 | ABSENT (no context meter in this session) |
 | redispatch: implement + verify + docs | 2026-12-16T08:24:25Z | 2026-12-16T08:30:36Z | 6 | ABSENT (no context meter in this session) |
+| redispatch 2: correction 2 fix + verify + docs | 2026-12-16T08:34:15Z | 2026-12-16T08:38:56Z | 4 | ABSENT (no context meter in this session) |
