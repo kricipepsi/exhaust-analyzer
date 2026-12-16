@@ -75,6 +75,12 @@ def test_d_misfire_band_with_non_clearing_high_idle_is_not_gdi_carbon(ontology: 
     assert _classify(ontology, "GDI", _MISFIRE, _MISFIRE) != _GDI_CARBON
 
 
+def test_d2_high_idle_hc_not_below_idle_is_not_gdi_carbon(ontology: dict) -> None:
+    """T-AUD-988 result review: lambda clears but HC rises idle -> high, so the HC part of the clearing test decides."""
+    rising_hc_high = GasReading(hc=400, co=0.2, co2=14.8, o2=0.3, nox=400)
+    assert _classify(ontology, "GDI", _MISFIRE, rising_hc_high) != _GDI_CARBON
+
+
 def test_g_invalid_high_idle_is_not_clearing_evidence(ontology: dict) -> None:
     assert _classify(ontology, "GDI", _MISFIRE, _ZERO_HIGH) != _GDI_CARBON
 
