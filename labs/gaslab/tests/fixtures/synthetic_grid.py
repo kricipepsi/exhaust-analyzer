@@ -55,7 +55,7 @@ def iter_edge_probes() -> Iterator[GasReading]:
     yield GasReading(hc=50, co=0.25, co2=13.75, o2=0.25, nox=75)  # wiki: GAS_WIKI §7.17
 
     # VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — wiki: GAS_WIKI §7.19
-    # Escapes RICH_MIXTURE (hc > 300).  Disambiguated from
+    # Escapes RICH_MIXTURE (hc > 500, T-AUD-971).  Disambiguated from
     # GDI_HPFP_INTERNAL_SEAL_LEAK by dna_gate (NON_GDI vs GDI).
     yield GasReading(hc=600, co=5.0, co2=9.0, o2=0.15, nox=25)  # wiki: GAS_WIKI §7.19
 

@@ -1462,14 +1462,14 @@ W1478,C1259,gaslab/data/gas_lab_ontology.yaml,105,CO2 tailpipe target,14.5 – 1
 W1479,C1260,gaslab/data/gas_lab_ontology.yaml,106,O2 ideal idle,0.0 – 0.5,% vol,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0405,
 W1480,C1261,gaslab/data/gas_lab_ontology.yaml,107,NOx ideal idle,0 – 50,ppm,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0406,
 W1481,C1262,gaslab/data/gas_lab_ontology.yaml,108,lambda ideal idle,0.97 – 1.03,-,NORMAL_OPERATION gas vector,TYPICAL_RANGE,W0407,
-W1482,C1265,gaslab/data/gas_lab_ontology.yaml,115,HC,0 – 300,ppm,"RICH_MIXTURE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1482,C1265,gaslab/data/gas_lab_ontology.yaml,115,HC,0 – 500,ppm,"RICH_MIXTURE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1483,C1266,gaslab/data/gas_lab_ontology.yaml,116,CO,0.5 – 15.0,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,floor 0.5 % differs from the wiki RICH_MIXTURE CO > 1.5 % (W0408)
-W1484,C1267,gaslab/data/gas_lab_ontology.yaml,117,CO2,0.0 – 13.0,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0409,
+W1484,C1267,gaslab/data/gas_lab_ontology.yaml,117,CO2,0.0 – 14.6,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0409,
 W1485,C1268,gaslab/data/gas_lab_ontology.yaml,118,O2,0.0 – 1.0,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,maximum 1.0 % differs from the wiki RICH_MIXTURE O2 < 0.5 % (W0410)
 W1486,C1269,gaslab/data/gas_lab_ontology.yaml,119,NOx,0 – 100,ppm,"RICH_MIXTURE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1487,C1270,gaslab/data/gas_lab_ontology.yaml,120,lambda,0.5 – 0.97,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,,maximum 0.97 differs from the wiki RICH_MIXTURE λ < 0.95 (W0411)
 W1488,C1273,gaslab/data/gas_lab_ontology.yaml,127,HC,0 – 300,ppm,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0412,
-W1489,C1274,gaslab/data/gas_lab_ontology.yaml,128,CO,0.0 – 0.1,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0413,
+W1489,C1274,gaslab/data/gas_lab_ontology.yaml,128,CO,0.0 – 0.5,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0413,
 W1490,C1275,gaslab/data/gas_lab_ontology.yaml,129,CO2,0.0 – 13.6,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0414,
 W1491,C1276,gaslab/data/gas_lab_ontology.yaml,130,O2,2.5 – 22.0,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0415,
 W1492,C1277,gaslab/data/gas_lab_ontology.yaml,131,NOx band (unconstrained),0 – 5000,ppm,"LEAN_MIXTURE, idle baseline",INTERNAL_PARAMETER,,
