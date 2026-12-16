@@ -76,4 +76,5 @@ $ git -C C:/4DApp/repo log --oneline dcaf90f8..HEAD
 90ca0d69 fix(T-AUD-982): EGR_STUCK_OPEN co 0-2.5 behind a normalising 2500 RPM gate; RICH_MISFIRE keeps HC > rich_ndir_hc_min
 9793378e audit: T-AUD-982 plan approved (correction 1; second-model PROCEED)
 ```
-`9793378e` is Cowork's approval commit. `90ca0d69` is the only commit from this task.
+9514fa65 docs(T-AUD-982): progress note and RESULT  (added after the log above was taken)
+`9793378e` is Cowork's approval commit. `90ca0d69` (code) and `9514fa65` (note + RESULT) are this task's commits.
