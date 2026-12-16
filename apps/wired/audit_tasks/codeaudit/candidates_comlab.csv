@@ -64,18 +64,16 @@ K0122,labs/comlab/comlab/core/fault_atlas_router.py,282,637f47d737,,if len(resul
 K0123,labs/comlab/comlab/core/fault_atlas_router.py,292,db7ad70de5,,"confidence_score=_reported_score(rule),"
 K0135,labs/comlab/comlab/core/fault_atlas_router.py,472,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
 K0140,labs/comlab/comlab/core/fault_atlas_router.py,494,330edef903,,if top2_score is None or reported > top2_score:
-K0147,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,392ec526ff,,_FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
-K0148,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,d522ec881f,,_FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
-K0150,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,4d2ff4e4fc,,_TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
-K0151,labs/comlab/comlab/core/lab_pipeline_aggregator.py,72,336b323170,,_TIER_DEGRADED_MIN = 0.50  # wiki: 09 §CONCEPT_CONF_TIER — DEGRADED_ASSURANCE 0.50-0.80 (T-COMA-21)
-K0154,labs/comlab/comlab/core/lab_pipeline_aggregator.py,73,fc0c1a700b,,_DEFAULT_LAMBDA_TOLERANCE = 0.05  # lld: §6.1 — mask fallback when lambda_tolerance absent
-K0155,labs/comlab/comlab/core/lab_pipeline_aggregator.py,74,73cb84ad85,,_ENGINE_WARMED_REMEDIATION_TEMP_C = 75  # wiki: 02_lab_input_contract.md §2 — warmed gate
-K0156,labs/comlab/comlab/core/lab_pipeline_aggregator.py,297,3aa394eac6,,"confidence_score=0.0,"
-K0157,labs/comlab/comlab/core/lab_pipeline_aggregator.py,303,7f470740de,,"kinetic_power_loss_pct=None,"
-K0158,labs/comlab/comlab/core/lab_pipeline_aggregator.py,305,98f4b120b1,,"lambda_perception_delta=0.0,"
-K0159,labs/comlab/comlab/core/lab_pipeline_aggregator.py,427,87dbd4b038,,"lambda_perception_delta=0.0, bias_verdict=None, guard_suppressed=False, qualifiers=()"
-K0160,labs/comlab/comlab/core/lab_pipeline_aggregator.py,457,a70a3666c0,,else 0.0
-K0161,labs/comlab/comlab/core/lab_pipeline_aggregator.py,460,bb7427bedc,,"is_compensated_rich=False, confidence=0.0"
+K0147,labs/comlab/comlab/core/lab_pipeline_aggregator.py,66,392ec526ff,,_FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
+K0148,labs/comlab/comlab/core/lab_pipeline_aggregator.py,67,d522ec881f,,_FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
+K0150,labs/comlab/comlab/core/lab_pipeline_aggregator.py,68,4d2ff4e4fc,,_TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
+K0151,labs/comlab/comlab/core/lab_pipeline_aggregator.py,69,336b323170,,_TIER_DEGRADED_MIN = 0.50  # wiki: 09 §CONCEPT_CONF_TIER — DEGRADED_ASSURANCE 0.50-0.80 (T-COMA-21)
+K0154,labs/comlab/comlab/core/lab_pipeline_aggregator.py,70,fc0c1a700b,,_DEFAULT_LAMBDA_TOLERANCE = 0.05  # lld: §6.1 — mask fallback when lambda_tolerance absent
+K0155,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,73cb84ad85,,_ENGINE_WARMED_REMEDIATION_TEMP_C = 75  # wiki: 02_lab_input_contract.md §2 — warmed gate
+K0156,labs/comlab/comlab/core/lab_pipeline_aggregator.py,294,3aa394eac6,,"confidence_score=0.0,"
+K0157,labs/comlab/comlab/core/lab_pipeline_aggregator.py,300,7f470740de,,"kinetic_power_loss_pct=None,"
+K0158,labs/comlab/comlab/core/lab_pipeline_aggregator.py,302,98f4b120b1,,"lambda_perception_delta=0.0,"
+K0159,labs/comlab/comlab/core/lab_pipeline_aggregator.py,424,87dbd4b038,,"lambda_perception_delta=0.0, bias_verdict=None, guard_suppressed=False, qualifiers=()"
 K0163,labs/comlab/comlab/core/perception_contradiction.py,46,9dff933298,,_VPWR_LOW_V: float = 12.0  # wiki: 02_lab_input_contract.md §2a — low rail boundary
 K0164,labs/comlab/comlab/core/perception_contradiction.py,47,f1d3ac4538,,_VPWR_HIGH_V: float = 15.0  # wiki: 02_lab_input_contract.md §2a — high rail boundary
 K0165,labs/comlab/comlab/core/perception_contradiction.py,48,c795792903,,_LAMBDA_DELTA_PRECISION_DIGITS: int = 6  # no wiki source (cited COMLab_Lab_Input_Reference.md does not exist; T-AUD-745)
