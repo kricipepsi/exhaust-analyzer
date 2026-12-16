@@ -209,7 +209,7 @@ def test_ct005_vvt_history_gating():
 
 
 def test_ct006_vvt_dtc_gating():
-    """CT-006 must use VVT DTCs (P0011-P0024) as GATING evidence with any_match
+    """CT-006 must use VVT DTCs (P0011-P0014, P0021-P0024) as GATING evidence with any_match
     strategy."""
     rs = _load_ruleset()
     for rule in rs.rules:
