@@ -502,9 +502,11 @@ faults:
     dna_gate:
       field: "emissions.egr_equipped"
       value: true                    # vocab: GAS_VOCABULARY §3.1
+    normalises_at_2500_rpm: true     # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — under load HC normalises, CO normal (963-Q18); T-AUD-982
+    ungated_co_max: 0.5              # T-AUD-534 W1653: idle-only CO ceiling; above it a normalising 2500 RPM reading is needed (T-AUD-982)
     signature:
       hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)
-      co:  { min: 0.0, max: 0.5 }    # T-AUD-534: stuck-open EGR at idle = misfire, low CO (W1653; as T-AUD-506)
+      co:  { min: 0.0, max: 2.5 }    # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — idle CO 0.0–2.5 % (963-Q18); T-AUD-982
       co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.26 — ↓
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.26 — inert gas crowds out air; O₂ variable
       nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.26 — low

@@ -170,6 +170,54 @@ def _deposit_misfire_cleared(
     )
 
 
+def _egr_co_band_normalised(
+    entry: dict,
+    reading: GasReading,
+    reading_high: GasReading | None,
+    ontology: dict,
+) -> bool:
+    """Return False when the reading is above the entry's ungated CO band and no 2500 RPM reading normalises it.
+
+    At or below ``ungated_co_max`` the entry matches on idle gas alone. Above it the candidate stays only when a VALID
+    high-idle reading normalises: λ inside the NORMAL_OPERATION band, HC and CO below the idle values. An entry
+    without ``normalises_at_2500_rpm`` or ``ungated_co_max`` is not gated.
+
+    Source: ``GASWIKI-06B §FAULT_EGR_STUCK_OPEN`` (963-Q18; T-AUD-982).
+    """
+    co_max = entry.get("ungated_co_max")
+    if not entry.get("normalises_at_2500_rpm") or co_max is None or reading.co <= co_max:
+        return True
+    if reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID:
+        return False  # an INVALID high-idle reading is no normalising evidence
+    normal_lambda = ontology["faults"]["NORMAL_OPERATION"]["signature"]["lambda"]
+    return (
+        _value_within_bounds(lambda_chem(reading_high), normal_lambda)
+        and reading_high.hc < reading.hc
+        and reading_high.co < reading.co
+    )
+
+
+def _resolve_egr_rich_misfire_cosurvival(
+    survivors: list[str],
+    reading: GasReading,
+    ontology: dict,
+) -> list[str]:
+    """Drop EGR_STUCK_OPEN for RICH_MISFIRE above its ungated CO band when HC is above ``rich_ndir_hc_min``.
+
+    HC above the collision rule's ``rich_ndir_hc_min`` is the RICH_MISFIRE gas vector; there both paths keep
+    RICH_MISFIRE (T-AUD-982 R4).
+
+    Source: ``GAS_WIKI §7.6``.
+    """
+    if "EGR_STUCK_OPEN" not in survivors or "RICH_MISFIRE" not in survivors:
+        return survivors
+    co_max = ontology["faults"]["EGR_STUCK_OPEN"].get("ungated_co_max")
+    hc_min = ontology["reasoning_grammar"]["collision_rule"]["rich_ndir_hc_min"]
+    if co_max is None or reading.co <= co_max or reading.hc <= hc_min:
+        return survivors
+    return [c for c in survivors if c != "EGR_STUCK_OPEN"]
+
+
 def _rpm_route_matches(
     edge: dict,
     reading: GasReading,
@@ -331,6 +379,9 @@ def apply_differentiators(
         # 1b. deposit-misfire band needs a clearing 2500 RPM reading — T-AUD-988
         if not _deposit_misfire_cleared(entry, reading, reading_high, ontology):
             continue
+        # 1b. EGR co band above ungated_co_max needs a normalising 2500 RPM reading — T-AUD-982
+        if not _egr_co_band_normalised(entry, reading, reading_high, ontology):
+            continue
 
         # 2. differentiator_edges — dna-type edges must match
         edges: list[dict] | None = entry.get("differentiator_edges")
@@ -358,6 +409,9 @@ def apply_differentiators(
                 continue
 
         survivors.append(name)
+
+    # T-AUD-982 R4: HC above rich_ndir_hc_min keeps RICH_MISFIRE in the gated EGR co band
+    survivors = _resolve_egr_rich_misfire_cosurvival(survivors, reading, ontology)
 
     # Vacuum leak normalisation check for LEAN_MIXTURE (Rule 8.9)
     lean_normalises_at_high_idle = False

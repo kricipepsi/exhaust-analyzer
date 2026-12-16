@@ -219,9 +219,9 @@ def test_t_aud_506_egr_dilution_co() -> None:
 
 
 def test_t_aud_534_egr_stuck_open_co() -> None:
-    """T-AUD-534 R1: EGR_STUCK_OPEN CO box is low (stuck-open EGR at idle = misfire: high HC, high O2, low CO)."""
+    """T-AUD-982 R1: EGR_STUCK_OPEN CO box is the GASWIKI-06B idle CO 0.0–2.5 % (was 0.0-0.5, T-AUD-534)."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_STUCK_OPEN"]["signature"]
-    assert signature["co"] == {"min": 0.0, "max": 0.5}  # W1653: Smart Tech (T-AUD-531)
+    assert signature["co"] == {"min": 0.0, "max": 2.5}  # 963-Q18: GASWIKI-06B idle CO 0.0–2.5 % (T-AUD-982)
 
 
 def test_t_aud_557_rings_2500_co() -> None:

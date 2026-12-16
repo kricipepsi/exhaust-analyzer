@@ -208,8 +208,9 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("EGR_STUCK_CLOSED", "TIMING_OVER_ADVANCED"),
         ("EGR_STUCK_OPEN", "IGNITION_MISFIRE"),
         ("EGR_STUCK_OPEN", "INCOMPLETE_COMBUSTION"),
-        # T-AUD-974: the RICH_MISFIRE co min 0.5 meets the EGR_STUCK_OPEN co max 0.5 (the co == 0.5 face); no rule
-        # resolves it there. EGR_STUCK_OPEN co max is T-AUD-982.
+        # T-AUD-974: the RICH_MISFIRE co min 0.5 meets the EGR_STUCK_OPEN co band. T-AUD-982: EGR co max 2.5
+        # (963-Q18); above co 0.5 EGR needs a normalising 2500 RPM reading and gives way to RICH_MISFIRE at
+        # HC > rich_ndir_hc_min (R4). The co == 0.5 face and HC <= rich_ndir_hc_min stay open.
         ("EGR_STUCK_OPEN", "RICH_MISFIRE"),
         ("HIGH_COMBUSTION_TEMP", "TIMING_OVER_ADVANCED"),
     }
