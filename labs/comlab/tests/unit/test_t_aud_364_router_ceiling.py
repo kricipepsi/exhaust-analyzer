@@ -96,7 +96,8 @@ def test_never_lower_router(monkeypatch: pytest.MonkeyPatch) -> None:
 
     Kills: a shim cap from the bare ceiling (0.80), and a router clamp to the bare ceiling.
     T-AUD-869 re-pin (R3, soft SCOPE): base 0.85 over ceiling 0.80 no longer validates, so the rule has base equal to
-    its ceiling and the 0.85 pre-lift comes from evidence (the raw score), which is how it arises on a valid rule.
+    its ceiling and the 0.85 pre-lift is injected through the patched raw score. On a valid rule this cannot happen
+    (``_score_rule_raw`` returns ``min(score, ceiling)``), so the test pins the router clamp only (T-AUD-1008).
     """
     router = FaultAtlasRouter(PowerLossAnalytics())
     tag, family = _discriminator_entry(router)
