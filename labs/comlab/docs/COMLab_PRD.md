@@ -423,9 +423,9 @@ acknowledged reduced confidence. Surfaces on the result page as:
 
 - **`GAS_DOMINANT` mode** — yellow info chip in the execution meta
   footer: "Live OBD data was not available (no scanner, or the engine
-  was not running); the diagnosis rests on the gas sample and the
-  trouble codes." (F-D2-14, T-COMA-22: true for a legacy car without
-  a scanner and for a non-starter.)
+  was not running); the diagnosis rests on the trouble codes and,
+  when the engine ran, the gas sample." (F-D2-14, T-AUD-713: true for a
+  legacy car without a scanner and for a non-starter.)
 - **`vin_confidence == PARTIAL`** — yellow banner at the top of
   Screen 6: "Vehicle profile partially resolved — DNA-relative checks
   used best-guess defaults. Verify the VIN and vehicle make/model."
