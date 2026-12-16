@@ -175,8 +175,84 @@ audit-T-AUD-fixes-20261211
 Stopped before the first edit (plan gate). No repo file other than this note and its `.blocker.json` sibling is
 written.
 
+## Redispatch 1 (plan APPROVED, `corrections/T-AUD-971_plan_correction_1.md`)
+
+- Start state: `git status --porcelain` empty; branch `audit-T-AUD-fixes-20261211`; HEAD `7e21c0bb` (Cowork's approval
+  commit on top of BASE `4c6a36af`; it holds only documents). The correction has no `### Plan-time digest ###` table.
+- Correction F1 is implemented: `_is_undiluted_lean_mixture(reading, engine_state, ontology)` returns False unless
+  `engine_state.value` equals the LEAN_MIXTURE `operating_state`. Case (e) is added, so n = 29 and step 2 expects 500.
+
+### Red gate (criterion 2), new file on the BASE ontology and code
+
+`25 failed, 4 passed`: every (a), (b), (b2), (c) and (d) case fails and (e) passes. (e) is a guard that keeps the
+base result; the `no_state` mutant below proves it is live. The failure lines, grouped:
+```
+6 assert UNCLASSIFIED == RICH_MIXTURE            (a)
+4 assert INCOMPLETE_OXIDATION == RICH_MIXTURE    (b)
+2 assert VACUUM_REGULATOR_DIAPHRAGM_RUPTURE == RICH_MIXTURE, 2 assert GDI_HPFP_INTERNAL_SEAL_LEAK == RICH_MIXTURE  (b2)
+4 assert EXHAUST_AIR_LEAK == LEAN_MIXTURE, 3 O2_SENSOR_BIASED_HIGH == LEAN_MIXTURE, 1 UNCLASSIFIED == LEAN_MIXTURE  (c)
+assert 300 == 500; assert 13.0 == 14.6; assert 0.1 == 0.5   (d)
+```
+
+### Mutants (in memory: ontology or helper patched in a stdin script, no file written)
+
+| mutant | new-file result | killed by |
+|---|---|---|
+| RICH co2 max back to 13.0 | 7 failed, 22 passed | (a) ×6, (d) co2 |
+| RICH hc max back to 300 | 9 failed, 20 passed | (b) ×4, (b2) ×4, (d) hc |
+| LEAN co max back to 0.1 | 9 failed, 20 passed | (c) ×8, (d) co |
+| R4 engine-state check dropped | 4 failed, 25 passed | (e) ×4 |
+| R4 condition removed | 4 failed, 25 passed | (c) co 0.45 ×4 |
+
+## VERIFICATION GATE
+
+| step | command | expected | output |
+|---|---|---|---|
+| 1 | new file | 29 passed | `29 passed in 0.53s` |
+| 2 | gaslab suite | 467 + 29 + 4 = 500 | `500 passed, 1 skipped, 4 deselected in 35.93s` |
+| 3 | `grep -n "T-AUD-971" …ontology.yaml` | the three R1 lines | lines 115 (hc), 117 (co2), 128 (co); no R4/R5 YAML line was planned |
+| 4 | `git status --porcelain` | nothing for this row's files after the commits | empty after commit `44ba1231` (before the docs commit) |
+
+Previous decisive failure absent: the 3 R1-only failures (`test_dna_gate_suppresses_gdi_fault`,
+`test_all_chemical_signature_values_reachable`, `test_chemical_signature_30_values_emit`) pass in the 500.
+
+Task-end gates (skill `writing-4dapp-python-code`):
+1. Syntax: `ast.parse` on the 6 touched .py files: all parse. I did not use `py_compile`, because it writes
+   `__pycache__` into the tree. `py -m ruff check`: `All checks passed!`. `ruff --select S`: `rule_engine.py` "All
+   checks passed!"; the test files show only S101 (`assert`, the pytest idiom; 210 hits, the same in the neighbour tests).
+2. `py -m pyright --pythonpath C:/4DApp/.venv/Scripts/python.exe <6 files>`: `0 errors, 0 warnings, 0 informations`.
+3. Import sanity (deployed layout): `import ok`.
+4. Scoped tests: the gaslab suite above (it covers every touched file).
+5. `bash audit/tools/baseline.sh` (2m01s): comlab 1293 passed, 5 skipped; dnalab 27; dtclab 618; gaslab 500 passed,
+   1 skipped, 4 deselected; obdlab 667; symptomlab 72; vinlab 448 passed, 8 skipped; apps/wired 322; apps/ui 169. No
+   `failed` or `error` line. Exit 1 comes from its last command, `isolation.py` (`violations: 1`,
+   `labs\comlab\registry\tests\test_t_aud_775_d8.py:5 comlab -> dtclab.schemas.vocabulary`). That is pre-existing and
+   not in a file I touched.
+6. No audit probe covers this row: NOT RUN (none named).
+7. `audit/tools/isolation.py`: `violations: 1` (≤ 4).
+8. Anti-orphan: `_is_undiluted_lean_mixture` is read at `rule_engine.py:471` (the collision leak arm).
+9. Diff review: done; see CODE REVIEW.
+10. `git status --porcelain`: only this row's paths; `case_library.html` was not touched (the registry suite was not run).
+
+Verdict: **CLEAN**.
+
+## CODE REVIEW
+
+- Scope: 7 paths, all in `### Files to touch ###`. Ontology: the 3 R1 lines only. `rule_engine.py`: one helper and
+  one condition on the collision leak arm (the R4 path the plan names). Tests: R2 (hc 500 → 600), R3 (two trim-gated
+  probes), the VRDR manual probe hc 301 → 600, λ 0.93 in `_RICH_CASES`, and the new file. No out-of-scope item was
+  touched (`_candidate_rank`, EGR_STUCK_OPEN, the misfire pair, the wiki).
+- Contracts: no new payload field.
+- Provenance: the helper adds no new numeric literal except the cited fallback `13.0  # wiki: GAS_WIKI §7.7 — low`
+  (the leak box co2 max). Every changed YAML line keeps its comment, carries the new source text and ends `; T-AUD-971`.
+- Boundaries: no cross-lab import.
+- Tests: no network; every case reads the shipped ontology.
+- Findings: none blocking. Note: `ranking.py` calls `_definitive_match` positionally with `engine_state`, so the ranked
+  list gets the same guard.
+
 ## Time
 
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | precheck + simulation + plan | 2026-12-16T08:06:03Z | 2026-12-16T08:19:19Z | 13 | ABSENT (no context meter in this session) |
+| redispatch: implement + verify + docs | 2026-12-16T08:24:25Z | 2026-12-16T08:30:36Z | 6 | ABSENT (no context meter in this session) |
