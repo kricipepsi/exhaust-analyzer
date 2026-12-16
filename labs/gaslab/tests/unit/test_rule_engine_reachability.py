@@ -217,6 +217,12 @@ def _collect_reachable(
         chem, _ = classify(worn_probe, dna, engine_state, ontology)
         seen.add(chem.value)
 
+    # Trim-gated: O2_SENSOR_BIASED_LOW (T-AUD-975 separator). Its box lies inside RICH_MIXTURE
+    # (T-AUD-971 R3), so it wins only with fuel trim above +5 %. Box midpoint, NARROWBAND DNA.
+    o2_low_probe = GasReading(hc=50, co=4.7, co2=12.2, o2=0.15, nox=50)
+    chem, _ = classify(o2_low_probe, dna_variants[0], engine_state, ontology, fuel_trim=15.0)
+    seen.add(chem.value)
+
     return seen
 
 

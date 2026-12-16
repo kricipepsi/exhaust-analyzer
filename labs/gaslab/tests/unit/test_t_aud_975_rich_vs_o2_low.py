@@ -42,8 +42,7 @@ def _dna(upstream_o2_type: str) -> GasLabDnaView:
 # 0.901, 0.931.
 _L082, _L085, _L090, _L093 = (6.81, 10.84), (5.62, 11.61), (3.69, 12.88), (2.55, 13.63)
 _SENSORS = ("WIDEBAND", "NARROWBAND")
-# λ 0.93 is left out of (a)/(b): its CO2 13.63 is above the RICH_MIXTURE co2 max 13.0 (T-AUD-971 scope).
-_RICH_CASES = [(sensor, co, co2) for sensor in _SENSORS for co, co2 in (_L082, _L085, _L090)]
+_RICH_CASES = [(sensor, co, co2) for sensor in _SENSORS for co, co2 in (_L082, _L085, _L090, _L093)]
 # (c): NARROWBAND for all four; WIDEBAND inside the calibrated box (co 5-8, λ 0.77-0.85) for λ 0.82 only.
 _LOW_CASES = [("NARROWBAND", co, co2) for co, co2 in (_L082, _L085, _L090, _L093)] + [("WIDEBAND", *_L082)]
 # (c): WIDEBAND outside the calibrated box: λ 0.8504 > 0.85, and CO 3.69 < 5.0.

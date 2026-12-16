@@ -89,6 +89,28 @@ def _leak_co_floor_waived(reading: GasReading, ontology: dict) -> bool:
     return reading.co + reading.co2 < edge
 
 
+def _is_undiluted_lean_mixture(reading: GasReading, engine_state: EngineStateBucket, ontology: dict) -> bool:
+    """Return whether a collision-band reading is undiluted lean exhaust, not an exhaust air leak.
+
+    At or above the dilution edge (T-AUD-575) and above the leak box's own CO2 max, a reading inside the
+    LEAN_MIXTURE box, in its operating state, is a closed-loop compensated intake leak (GASWIKI-05
+    FAULT_LEAN_MIXTURE ``[T-AUD-968: 963-Q06]``, CO 0.1-0.45 % with a lit TWC). Source: T-AUD-971 R4.
+    """
+    faults = ontology.get("faults", {})
+    leak_co2_max = faults.get(ChemicalSignature.EXHAUST_AIR_LEAK.value, {}).get("signature", {}).get(
+        "co2", {},
+    ).get("max", 13.0)  # wiki: GAS_WIKI §7.7 — low
+    lean = faults.get(ChemicalSignature.LEAN_MIXTURE.value, {})
+    return (
+        "signature" in lean
+        # T-AUD-971 correction 1: outside the LEAN_MIXTURE state no box takes the reading, so the leak arm keeps it
+        and lean.get("operating_state") == engine_state.value
+        and not _leak_co_floor_waived(reading, ontology)
+        and reading.co2 > leak_co2_max
+        and _signature_matches(lean["signature"], _signature_values(reading))
+    )
+
+
 def _is_low_triangle_exhaust_air_leak(reading: GasReading, ontology: dict) -> bool:
     """Return whether a low-triangle sample matches air-ingress chemistry.
 
@@ -446,6 +468,7 @@ def _definitive_match(
         if (
             reading.co + reading.co2 < collision.get("leak_co_co2_max", 15.0)  # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 %
             and reading.hc <= collision.get("hc_max", 100)  # wiki: GASWIKI-05 FAULT_EXHAUST_AIR_LEAK — HC normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max
+            and not _is_undiluted_lean_mixture(reading, engine_state, ontology)  # T-AUD-971 R4: compensated intake leak
         ):
             return ChemicalSignature.EXHAUST_AIR_LEAK, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
         if (

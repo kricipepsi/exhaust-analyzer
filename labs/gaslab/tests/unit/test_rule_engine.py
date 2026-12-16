@@ -134,7 +134,7 @@ def test_dna_gate_suppresses_gdi_fault(ontology: dict) -> None:
     rupture survives via its differentiator edge.
     """
     reading = _reading(
-        hc=500,  # wiki: GAS_WIKI §7.19 — > 300 ppm
+        hc=600,  # wiki: GAS_WIKI §7.19 — > 300 ppm; hc 500 is the RICH_MIXTURE edge (T-AUD-971)
         co=5.0,  # wiki: GAS_WIKI §7.19 — > 3.0 %
         co2=10.0,
         o2=0.1,  # wiki: GAS_WIKI §7.19 — very low

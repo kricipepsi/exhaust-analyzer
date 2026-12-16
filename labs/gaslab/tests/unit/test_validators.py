@@ -495,10 +495,10 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
         "FLAT_CAMSHAFT": GasReading(
             hc=50, co=0.3, co2=13.5, o2=0.2, nox=75,
         ),
-        # VACUUM_REGULATOR_DIAPHRAGM_RUPTURE: escape RICH_MIXTURE (hc > 300).
-        # hc=301 is just above RICH_MIXTURE's max.  wiki: GAS_WIKI §7.19
+        # VACUUM_REGULATOR_DIAPHRAGM_RUPTURE: escape RICH_MIXTURE (hc > 500, T-AUD-971).
+        # hc=600 is above RICH_MIXTURE's max.  wiki: GAS_WIKI §7.19
         "VACUUM_REGULATOR_DIAPHRAGM_RUPTURE": GasReading(
-            hc=301, co=5.0, co2=9.0, o2=0.2, nox=25,
+            hc=600, co=5.0, co2=9.0, o2=0.2, nox=25,
         ),
         # WORN_ENGINE: escape FLAT_CAMSHAFT + WORN_VALVE_SEALS (hc > 250).
         # hc=260 is above both.  wiki: GAS_WIKI §7.16
@@ -554,6 +554,12 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     # 7. UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor.
     unclassified_probe = GasReading(hc=15000, co=12.0, co2=4.0, o2=0.1, nox=10)
     chem, _ = classify(unclassified_probe, dna_default, engine_state, ontology)
+    seen.add(chem.value)
+
+    # 8. Trim-gated: O2_SENSOR_BIASED_LOW (T-AUD-975 separator). Its box lies inside RICH_MIXTURE
+    #    (T-AUD-971 R3), so it wins only with fuel trim above +5 %. Box midpoint, NARROWBAND DNA.
+    o2_low_probe = GasReading(hc=50, co=4.7, co2=12.2, o2=0.15, nox=50)
+    chem, _ = classify(o2_low_probe, dna_default, engine_state, ontology, fuel_trim=15.0)
     seen.add(chem.value)
 
     # T-AUD-506: requires_dtc faults are never matched (gaslab v1 has no DTC input), so they

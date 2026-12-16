@@ -112,9 +112,9 @@ faults:
     citation: "GAS_WIKI §7.2"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.2 — normal–moderate
+      hc:  { min: 0,   max: 500 }     # wiki: GAS_WIKI §7.2 — normal–moderate; 350–500 ppm at CO 3–5 % (no misfire); T-AUD-971
       co:  { min: 0.5, max: 15.0 }    # vocab: GAS_VOCABULARY §10.2 mild_rich floor
-      co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.2 — < 13 %
+      co2: { min: 0.0, max: 14.6 }    # wiki: GAS_WIKI §7.2 — ≤ 14.6 % (dry mass balance at the box's λ max 0.97); T-AUD-971
       o2:  { min: 0.0, max: 1.0 }     # vocab: GAS_VOCABULARY §10.4 normal_pre_cat low end — rich mixture may show residual O₂ from incomplete combustion
       nox: { min: 0,   max: 100 }     # vocab: GAS_VOCABULARY §10.5 normal_idle max
       lambda: { min: 0.5, max: 0.97 } # vocab: GAS_VOCABULARY §10.7 borderline_rich max
@@ -125,7 +125,7 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.3 — < 300 ppm
-      co:  { min: 0.0, max: 0.1 }     # wiki: GAS_WIKI §7.3 — < 0.1 %
+      co:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.3 — ≤ 0.5 % (0.1–0.45 % with a lit TWC; compensated leaks); T-AUD-971
       co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — ≤ 13.6 % (dry mass balance at o2 2.5); T-AUD-979
       o2:  { min: 2.5, max: 22.0 }    # wiki: GAS_WIKI §7.3 — > 2.5 %, vocab: GAS_VOCABULARY §10.4 mild_lean
       nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.3 — very high under load; variable at idle
