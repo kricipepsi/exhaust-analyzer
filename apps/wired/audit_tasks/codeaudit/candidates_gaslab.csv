@@ -56,7 +56,7 @@ K0054,labs/gaslab/gaslab/ranking.py,149,bea55d7f72,NON_DOMAIN,return 0
 K0055,labs/gaslab/gaslab/ranking.py,153,af2ca90fe3,NON_DOMAIN,count = 0
 K0056,labs/gaslab/gaslab/ranking.py,163,6d3ac4f69b,NON_DOMAIN,count += 1
 K0057,labs/gaslab/gaslab/ranking.py,207,c165f08261,NON_DOMAIN,"corroborating_channels=0,"
-K0058,labs/gaslab/gaslab/ranking.py,258,85e32ce18f,NON_DOMAIN,"corroborating_channels=0,"
+K0058,labs/gaslab/gaslab/ranking.py,245,85e32ce18f,NON_DOMAIN,"corroborating_channels=0,"
 K0059,labs/gaslab/gaslab/resolution.py,29,e829260cea,,HC_IGNITION_MISFIRE_FLOOR = 1000  # vocab: GAS_VOCABULARY §10.1
 K0060,labs/gaslab/gaslab/resolution.py,41,d1a4ff8896,,"""1"": EuroThresholds(0.5),"
 K0061,labs/gaslab/gaslab/resolution.py,42,952a8a9e60,,"""2"": EuroThresholds(0.5),"

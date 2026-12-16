@@ -115,7 +115,7 @@ C0114,docs/COMLab_PRD.md,415,cad6181e84,,| `ERR-ABORT-004` | Vehicle could not b
 C0115,docs/COMLab_PRD.md,416,b2fd9aec2d,,| `ERR-ABORT-005` | Client app needs updating. | Update the 4DApp client to the latest version. |
 C0116,docs/COMLab_PRD.md,417,e66fc975b4,,"| `ERR-VIN-400` | VIN format invalid. | VIN must be 17 alphanumeric characters (no `I`, `O`, `Q`). |"
 C0117,docs/COMLab_PRD.md,419,0eb6a85b9c,NON_DOMAIN,### 6.3 Degraded modes (not errors)
-C0118,docs/COMLab_PRD.md,427,8e85fb7ccf,NON_DOMAIN,"trouble codes."" (F-D2-14, T-COMA-22: true for a legacy car without"
+C0118,docs/COMLab_PRD.md,427,d904e904d4,NON_DOMAIN,"when the engine ran, the gas sample."" (F-D2-14, T-AUD-713: true for a"
 C0119,docs/COMLab_PRD.md,430,86786cab2e,,"Screen 6: ""Vehicle profile partially resolved — DNA-relative checks"
 C0120,docs/COMLab_PRD.md,433,e1a681dcd1,NON_DOMAIN,"confidence band label in §5.1 to ""low"" even if the raw score is"
 C0121,docs/COMLab_PRD.md,438,c52f90c7f0,NON_DOMAIN,## 7. Performance & accessibility
