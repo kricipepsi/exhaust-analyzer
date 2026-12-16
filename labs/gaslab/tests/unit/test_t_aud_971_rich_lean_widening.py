@@ -60,6 +60,15 @@ _LEAN_C = [
 # (e) correction 1: the (c) co 0.45 / co2 13.2 reading outside the LEAN_MIXTURE operating state.
 _LEAK_E = GasReading(hc=100, co=0.45, co2=13.2, o2=2.9, nox=50)
 _OTHER_IDLE = (EngineStateBucket.REGULATORY_HIGH_IDLE, EngineStateBucket.STRESS_IDLE)
+# (f) correction 2: CO + CO2 + O2 above sum_valid_max 17.5 (17.91, 17.95) is air-diluted, so the leak keeps it.
+_LEAK_F = [
+    (sensor, reading)
+    for sensor in _SENSORS
+    for reading in (
+        GasReading(hc=60, co=0.31, co2=13.1, o2=4.5, nox=50),
+        GasReading(hc=100, co=0.45, co2=13.2, o2=4.3, nox=50),
+    )
+]
 
 
 @pytest.mark.parametrize(("sensor", "co", "co2"), _RICH_A)
@@ -98,6 +107,14 @@ def test_e_other_idle_state_stays_exhaust_air_leak(
     ontology: dict, sensor: str, engine_state: EngineStateBucket,
 ) -> None:
     chem, _ = classify(_LEAK_E, _dna(sensor), engine_state, ontology)
+    assert chem == ChemicalSignature.EXHAUST_AIR_LEAK
+
+
+@pytest.mark.parametrize(("sensor", "reading"), _LEAK_F)
+def test_f_triangle_sum_above_valid_max_stays_exhaust_air_leak(
+    ontology: dict, sensor: str, reading: GasReading,
+) -> None:
+    chem, _ = classify(reading, _dna(sensor), _IDLE, ontology)
     assert chem == ChemicalSignature.EXHAUST_AIR_LEAK
 
 

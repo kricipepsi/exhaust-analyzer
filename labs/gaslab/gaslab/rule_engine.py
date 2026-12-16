@@ -100,12 +100,17 @@ def _is_undiluted_lean_mixture(reading: GasReading, engine_state: EngineStateBuc
     leak_co2_max = faults.get(ChemicalSignature.EXHAUST_AIR_LEAK.value, {}).get("signature", {}).get(
         "co2", {},
     ).get("max", 13.0)  # wiki: GAS_WIKI §7.7 — low
+    sum_valid_max = ontology.get("validity_gates", {}).get("exhaust_gas_triangle", {}).get(
+        "sum_valid_max", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
+    )
     lean = faults.get(ChemicalSignature.LEAN_MIXTURE.value, {})
     return (
         "signature" in lean
         # T-AUD-971 correction 1: outside the LEAN_MIXTURE state no box takes the reading, so the leak arm keeps it
         and lean.get("operating_state") == engine_state.value
         and not _leak_co_floor_waived(reading, ontology)
+        # T-AUD-971 correction 2: undiluted exhaust cannot reach above sum_valid_max (T-AUD-555)
+        and reading.co + reading.co2 + reading.o2 <= sum_valid_max
         and reading.co2 > leak_co2_max
         and _signature_matches(lean["signature"], _signature_values(reading))
     )
