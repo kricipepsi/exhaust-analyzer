@@ -216,11 +216,18 @@ Scenario: Thermostat code while in open-loop-fault flags coolant malfunction
   When the full pipeline runs
   Then routing_tags include COOLANT_SYSTEM_MALFUNCTION
 
-Scenario: A misfire code while in closed loop flags a fluid-quench misfire
+Scenario: A misfire code in closed loop flags a fluid-quench misfire only with coolant evidence
+  Given confirmed DTCs include "P0301"
+  And the freeze frame fuel_system_status is CL
+  And explicit coolant evidence is supplied (no production caller does: dormant: no production caller passes coolant_evidence=True (T-AUD-762))
+  When evaluate_coolant_dtc_context runs
+  Then it returns CYLINDER_FLUID_MISFIRE
+
+Scenario: The full pipeline does not flag a fluid-quench misfire without coolant evidence
   Given confirmed DTCs include "P0301"
   And the freeze frame fuel_system_status is CL
   When the full pipeline runs
-  Then routing_tags include CYLINDER_FLUID_MISFIRE
+  Then routing_tags do not include CYLINDER_FLUID_MISFIRE
 
 Scenario: The same misfire code in open loop does NOT flag fluid quench
   Given confirmed DTCs include "P0301"

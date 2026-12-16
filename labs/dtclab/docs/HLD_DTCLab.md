@@ -108,7 +108,7 @@ raw_dtcs + raw_freeze_frame + raw_mode06 + DtcLabDnaView
   [5b] evaluate_coolant_dtc_context(dtc, fuel_system_status)  (× confirmed DTC)
        │  Cross-field signatures (CoolantLeakSig.md §4):
        │    P0128/P0117 in OL_FAULT → COOLANT_SYSTEM_MALFUNCTION
-       │    P030x       in CL       → CYLINDER_FLUID_MISFIRE
+       │    P030x       in CL + coolant evidence → CYLINDER_FLUID_MISFIRE  (dormant: no production caller passes coolant_evidence=True (T-AUD-762))
        │  Appended to routing_tags if not already present
        │
   [6]  DTCLabPayload.model_validate
@@ -172,7 +172,7 @@ IDLE_CONTROL_HISTORY       ← P0505–P0511
 BOOST_HISTORY              ← P0234, P0299, P0235–P0245
 KNOCK_HISTORY              ← P0325–P0334
 COOLANT_SYSTEM_MALFUNCTION ← P0128/P0117 in OL_FAULT   (cross-field, step 5b)
-CYLINDER_FLUID_MISFIRE     ← P030x in CL               (cross-field, step 5b)
+CYLINDER_FLUID_MISFIRE     ← P030x in CL + coolant evidence (cross-field, step 5b; dormant: no production caller passes coolant_evidence=True (T-AUD-762))
 ```
 
 The 16 directly-pattern-matched tags come from `routing_tag_map.yaml`; the last two are

@@ -60,7 +60,7 @@ candidates rather than raw tags.
 
 **What recently became possible.** Two cross-field signatures (`COOLANT_SYSTEM_MALFUNCTION`,
 `CYLINDER_FLUID_MISFIRE`) read DTC + fuel-system status together to flag fluid-intrusion faults
-that no single DTC names.
+that no single DTC names. `CYLINDER_FLUID_MISFIRE` also needs explicit coolant evidence; dormant: no production caller passes coolant_evidence=True (T-AUD-762).
 
 ---
 
@@ -120,7 +120,7 @@ reference database.
 - P0: Mode $06 margin tri-state evaluation (33-MID dictionary, LRU-cached load).
 - P0: DTC routing-tag mapping — 30 entries (27 ungated + 3 DNA-gated).
 - P0: Cross-field coolant/fluid signatures (step 5b) → `COOLANT_SYSTEM_MALFUNCTION`,
-  `CYLINDER_FLUID_MISFIRE`.
+  `CYLINDER_FLUID_MISFIRE` (needs explicit coolant evidence; dormant: no production caller passes coolant_evidence=True (T-AUD-762)).
 - P0: DNA confidence three-branch (HIGH strict / PARTIAL log+emit / NONE emit).
 - P0: `DTCLabPayload` Pydantic output model (9 fields).
 - P0: **Phase-2 scorer** (`ranking.py`) — `rank_candidates` / `classify_top3` → top-3
