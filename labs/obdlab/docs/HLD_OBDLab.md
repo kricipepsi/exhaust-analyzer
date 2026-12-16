@@ -200,6 +200,13 @@ Gate 8: semantic gates not all passed        → SEMANTIC_ERROR  # defensive onl
 All pass                                      → VALID
 ```
 
+Note (T-AUD-747, F-C3-3): no UI request can fire gates 5, 6 or 7; an absent input is unknown and does not fire.
+Gates 5 and 6 are corpus-only: only `apps/wired/v7/load_corpus.py` sends `drive_cycles_since_clear` and a live
+`throttle_pos_pct`. The UI's freeze-frame throttle (`ff_throttle_pos_pct`) goes only into the DTCLab freeze frame
+(`apps/ui/ui_payload.py` `raw_ff`, near `:1336`); `apps/wired/wired/composition.py` `_run_obdlab` passes only the
+OBD live inputs to `SensorSignalTranslator.translate`, so `AnalyticsPreconditions.evaluate` never sees it. Gate 7
+has no producer at all: no code or corpus sets `dfco_active` (it is only read, here and in `o2_normalizer.py`).
+
 `O2_FAULT_DTCS` = P0130–P0161 (32 codes). `CKP_CMP_FAULT_DTCS` = {P0335, P0340}.
 Both frozensets are maintained locally; keeping them in sync with DTCLab routing
 is a COMLab responsibility. The gate **classifies** trim trustworthiness — it
