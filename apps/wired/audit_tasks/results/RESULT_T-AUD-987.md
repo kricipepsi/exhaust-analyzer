@@ -70,3 +70,11 @@ none (the tree was clean at the First action).
   and the order is the same. Not changed, because R2 names only the P2 sentence.
 
 ## Git
+```
+$ git -C repo branch --show-current
+audit-T-AUD-fixes-20261211
+$ git -C repo log --oneline 34855fc0..HEAD
+a02cfe3b docs(T-AUD-987): progress note and RESULT
+2f93f8d2 fix(T-AUD-987): freeze the ranking scale (_RANKING_SCALE_WIDTHS = 02fff193 medians); drop _typical_widths
+```
+The commit above holds this RESULT without these lines; this block is in a third commit.
