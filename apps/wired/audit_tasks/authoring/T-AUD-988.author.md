@@ -30,3 +30,4 @@ skipped, plan-gated: Plan REQUIRED.
 
 ### Correction history ###
 - 2026-12-16 plan approved with correction 1: S1 (hc 310) upheld; N1 invalid reading_high is not clearing (case g). Opus 5.5 medium plan review PROCEED. Lost: promotion rule over LEAN_MIXTURE (rank is T-AUD-987).
+- 2026-12-16 result correction 2: implementer record 02 (MW-009 oil fixture captured by the closed-loop band) upheld; closed-loop band excluded, misfire band + clearing high idle only. Cowork R2 gap. Lost: keep the closed-loop band.

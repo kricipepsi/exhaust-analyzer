@@ -30,7 +30,7 @@
 - **Runs real compute: NO.**
 - **Expected wall-clock: 45 min.** Stop rule: at 60 min, commit what passes, write `## Time` and a partial
   RESULT, then stop.
-- **Plan: APPROVED.** Cowork 2026-12-16, `repo/apps/wired/audit_tasks/corrections/T-AUD-988_plan_correction_1.md` (second-model review PROCEED). Implement the plan in the note with that correction: S1 hc 310 kept; the helper also rejects an INVALID `reading_high` (case g, n = 18, step 2 after-count 560).
+- **Plan: APPROVED.** Cowork 2026-12-16, `repo/apps/wired/audit_tasks/corrections/T-AUD-988_plan_correction_1.md` (second-model review PROCEED). Implement the plan in the note with that correction: S1 hc 310 kept; the helper also rejects an INVALID `reading_high` (case g). Result correction 2 (`repo/apps/wired/audit_tasks/corrections/T-AUD-988_result_correction_2.md`): the closed-loop band alone drops GDI carbon (MW-009); case (a) inverted, two high-idle-gated reachability probes, Verification step 5 runs the apps/wired suite (`322 passed`).
 - **Overnight:** yes.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
 
