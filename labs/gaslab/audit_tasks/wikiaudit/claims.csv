@@ -1536,11 +1536,11 @@ W1552,C1360,gaslab/data/gas_lab_ontology.yaml,263,NOx,0 – 50,ppm,"TIMING_RETAR
 W1553,C1361,gaslab/data/gas_lab_ontology.yaml,264,lambda,0.97 – 1.03,-,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ 1.05–1.15 at idle for this fault (W0466)
 W1554,C1363,gaslab/data/gas_lab_ontology.yaml,267,,,,,NON_DOMAIN,,
 W1555,C1365,gaslab/data/gas_lab_ontology.yaml,271,HC,0 – 100,ppm,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,,the wiki's silicone-poisoned case for this fault reads HC ~400 ppm (W0481)
-W1556,C1366,gaslab/data/gas_lab_ontology.yaml,272,CO,0.5 – 3.0,% vol,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,,"the wiki gives CO 4–5 % for the silicone-poisoned case (W0480) and 5–8 % for O2-sensor poisoning (W0335), above this 3.0 % maximum"
-W1557,C1367,gaslab/data/gas_lab_ontology.yaml,273,CO2,13.0 – 16.0,% vol,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1556,C1366,gaslab/data/gas_lab_ontology.yaml,272,CO,1.8 – 7.6,% vol,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,,"the wiki gives CO 4–5 % for the silicone-poisoned case (W0480) and 5–8 % for O2-sensor poisoning (W0335), above this 3.0 % maximum"
+W1557,C1367,gaslab/data/gas_lab_ontology.yaml,273,CO2,10.3 – 14.1,% vol,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1558,C1368,gaslab/data/gas_lab_ontology.yaml,274,O2,0.0 – 0.3,% vol,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1559,C1369,gaslab/data/gas_lab_ontology.yaml,275,NOx,0 – 100,ppm,"O2_SENSOR_BIASED_LOW, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1560,C1370,gaslab/data/gas_lab_ontology.yaml,276,lambda (chem),0.5 – 1.0,-,O2_SENSOR_BIASED_LOW,DIAGNOSTIC_THRESHOLD,W0473,
+W1560,C1370,gaslab/data/gas_lab_ontology.yaml,276,lambda (chem),0.80 – 0.95,-,O2_SENSOR_BIASED_LOW,DIAGNOSTIC_THRESHOLD,W0473,
 W1561,C1371,gaslab/data/gas_lab_ontology.yaml,279,,,,,NON_DOMAIN,,
 W1562,C1374,gaslab/data/gas_lab_ontology.yaml,284,,,,,NON_DOMAIN,,
 W1563,C1376,gaslab/data/gas_lab_ontology.yaml,288,HC,0 – 100,ppm,"O2_SENSOR_BIASED_HIGH, idle baseline",DIAGNOSTIC_THRESHOLD,,

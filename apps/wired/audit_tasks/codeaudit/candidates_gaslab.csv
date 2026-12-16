@@ -197,9 +197,9 @@ K0195,labs/gaslab/gaslab/rule_engine.py,474,3ec4c7a101,,and 11.0 <= reading_high
 K0196,labs/gaslab/gaslab/rule_engine.py,475,1af1536cc2,,and reading_high.o2 <= 0.5
 K0197,labs/gaslab/gaslab/rule_engine.py,476,40cbb8e2fe,,and 100 <= reading_high.nox <= 400
 K0198,labs/gaslab/gaslab/rule_engine.py,477,a317473673,,and 0.85 <= lchem_high <= 0.95
-K0199,labs/gaslab/gaslab/rule_engine.py,511,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
-K0200,labs/gaslab/gaslab/rule_engine.py,518,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
-K0201,labs/gaslab/gaslab/rule_engine.py,520,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
+K0199,labs/gaslab/gaslab/rule_engine.py,534,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
+K0200,labs/gaslab/gaslab/rule_engine.py,541,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
+K0201,labs/gaslab/gaslab/rule_engine.py,543,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
 K0202,labs/gaslab/gaslab/validity_gates.py,28,4746df3d82,,if volumetric_sum < 14.0:  # wiki: GAS_WIKI §6.1
 K0203,labs/gaslab/gaslab/validity_gates.py,30,9d2bb29f1d,,if volumetric_sum > 18.0:  # wiki: GAS_WIKI §6.1
 K0204,labs/gaslab/gaslab/validity_gates.py,32,1bdab599e6,,"if volumetric_sum > 17.5:  # wiki: GAS_WIKI §6.1 — (17.5, 18], vocab: GAS_VOCABULARY §10.6 (T-AUD-555)"
@@ -220,3 +220,4 @@ K0218,labs/gaslab/gaslab/rule_engine.py,335,0086dd5af3,,"""sum_valid_max"", 17.5
 K0219,labs/gaslab/gaslab/rule_engine.py,452,074a3426af,,"lambda_chem(reading) < collision.get(""rich_lambda_max"", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0"
 K0220,labs/gaslab/gaslab/rule_engine.py,453,b65585c03e,,"and reading.co > collision.get(""rich_co_min"", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %"
 K0221,labs/gaslab/gaslab/rule_engine.py,500,6e52cc93e8,,if fuel_trim < -5.0:  # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH [T-AUD-969: 963-Q15] (-5 to -25 % trim)
+K0222,labs/gaslab/gaslab/rule_engine.py,523,0c2a3cc3f6,,if fuel_trim > 5.0:

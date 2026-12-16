@@ -1362,11 +1362,11 @@ C1362,gaslab/data/gas_lab_ontology.yaml,266,31578eb800,NON_DOMAIN,# --- §7.14 -
 C1363,gaslab/data/gas_lab_ontology.yaml,267,57bf9e630d,,O2_SENSOR_BIASED_LOW:
 C1364,gaslab/data/gas_lab_ontology.yaml,268,c8c2bf908b,NON_DOMAIN,"citation: ""GAS_WIKI §7.14"""
 C1365,gaslab/data/gas_lab_ontology.yaml,271,6edf47dc8b,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight increase"
-C1366,gaslab/data/gas_lab_ontology.yaml,272,cabc4ba37e,,"co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich"
-C1367,gaslab/data/gas_lab_ontology.yaml,273,3c5cf0f06a,,"co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.14 — slight decrease"
+C1366,gaslab/data/gas_lab_ontology.yaml,272,33c22ec3b3,,"co:  { min: 1.8, max: 7.6 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich; T-AUD-975"
+C1367,gaslab/data/gas_lab_ontology.yaml,273,647b1708b7,,"co2: { min: 10.3, max: 14.1 }  # wiki: GAS_WIKI §7.14 — slight decrease; T-AUD-975"
 C1368,gaslab/data/gas_lab_ontology.yaml,274,f59d34662c,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.14 — low"
 C1369,gaslab/data/gas_lab_ontology.yaml,275,7b4c5a1d54,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight decrease"
-C1370,gaslab/data/gas_lab_ontology.yaml,276,315cb57dac,,"lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich)"
+C1370,gaslab/data/gas_lab_ontology.yaml,276,812012682d,,"lambda: { min: 0.80, max: 0.95 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich); T-AUD-975"
 C1371,gaslab/data/gas_lab_ontology.yaml,279,e196b47c58,,key: O2_SENSOR_VOLTAGE_SWING_TEST                  # wiki: GAS_WIKI §7.14
 C1372,gaslab/data/gas_lab_ontology.yaml,281,ba3cb71a41,NON_DOMAIN,"note: ""sensor bias is RPM-flat; mechanical faults vary with load""  # wiki: GAS_WIKI §7.14, §11.2"
 C1373,gaslab/data/gas_lab_ontology.yaml,283,b88ee8433b,NON_DOMAIN,# --- §7.15 ---------------------------------------------------------------
