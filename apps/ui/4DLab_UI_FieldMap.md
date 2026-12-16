@@ -32,7 +32,7 @@ Central expanders, fixed order, with column density:
 | # | Expander | Columns / row | Field count |
 |---|---|---|---|
 | 1 | GASLab (Low Idle) | **3 per row** (2 rows) | 6 (fixed, DNA-independent) |
-| 2 | GASLab (High Idle) | **3 per row** (2 rows) | 6 (fixed, DNA-independent) |
+| 2 | GASLab (High Idle) | **3 per row** (2 rows) | 5 (fixed, DNA-independent; no measured λ, T-AUD-917) |
 | 3 | OBDLab (Low Idle) | **4 per row** | up to 11 (DNA-gated) |
 | 4 | OBDLab (High Idle) | **4 per row** | up to 11 (DNA-gated) |
 | 5 | DTCLab (DTC) | single-column stack | 2 checkboxes + 3 code fields |
@@ -335,7 +335,7 @@ the UI has no measured high-idle λ field (T-AUD-917).
 
 `?` guide: *"Hold at V11 High Idle RPM — the COC stress-idle target
 (`stress_idle_rpm_target` from VIN, target λ ≈ `target_lambda_v112`). Engine fully
-warm (ECT ≥ 75 °C). Same six fields as low idle. Turbo / supercharged: let boost
+warm (ECT ≥ 75 °C). Same fields as low idle except measured λ (five). Turbo / supercharged: let boost
 settle fully before reading."* (RPM / λ caption rendered from `VinDNA` when present.)
 
 ---
