@@ -16,9 +16,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-982` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | egr co normalising gate 982 |
 | `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
+| `T-AUD-987` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | frozen ranking scale 987 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
 
@@ -26,14 +26,14 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## What each one does
 
-**`T-AUD-982` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — `EGR_STUCK_OPEN` takes its 963-Q18 idle CO band (0.0-2.5 %), and the new part of the band (CO above 0.5 %) is claimed only when a VALID high-idle reading (P6) shows the fault "normalises under load" (
-  `repo\apps\wired\audit_tasks/T-AUD-982_egr_co_normalising_gate_982(3).md`
-
 **`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
   `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
+
+**`T-AUD-987` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The ranking scale in `rule_engine._ranking_specificity` is a fixed set of six widths (P1), so an edit to one fault's box no longer rescales every specific fault and flips unrelated pairs.
+  `repo\apps\wired\audit_tasks/T-AUD-987_frozen_ranking_scale_987(2).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
@@ -43,6 +43,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-982
-- **2/5** — 2: T-AUD-756, T-AUD-805
+- **2/5** — 3: T-AUD-756, T-AUD-805, T-AUD-987
 - **1/5** — 2: T-AUD-816, T-AUD-873
