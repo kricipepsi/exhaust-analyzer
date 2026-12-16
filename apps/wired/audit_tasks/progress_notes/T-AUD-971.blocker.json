@@ -1,0 +1,52 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-971",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-971_rich_lean_widening_971(3).md",
+  "date": "2026-12-16",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "Verification step 2 says lambda 0.93 in T-AUD-975 adds 2 cases, but _RICH_CASES parametrises two tests (test_a and test_b), so adding lambda 0.93 for two sensors adds 4.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-971_rich_lean_widening_971(3).md:158",
+      "task_says": "is the plan's count of new parametrised cases outside the new file (λ 0.93 in T-AUD-975 adds 2), no `failed` or",
+      "tree_says": "59:@pytest.mark.parametrize((\"sensor\", \"co\", \"co2\"), _RICH_CASES)\n64:@pytest.mark.parametrize((\"sensor\", \"co\", \"co2\"), _RICH_CASES)",
+      "settling_command": "cd C:/4DApp/repo && grep -n \"_RICH_CASES)\" labs/gaslab/tests/unit/test_t_aud_975_rich_vs_o2_low.py",
+      "settling_output": "59:@pytest.mark.parametrize((\"sensor\", \"co\", \"co2\"), _RICH_CASES)\n64:@pytest.mark.parametrize((\"sensor\", \"co\", \"co2\"), _RICH_CASES)",
+      "severity": "soft",
+      "chosen_interpretation": "Use m = 4 (2 sensors x 2 tests); the expected after-count of step 2 is 467 + 25 + 4 = 496. Both new lambda 0.93 cases were simulated as RICH_MIXTURE with no trim and with -15 trim.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "R6(b) is labelled the R2 test, but its reading (hc 450, co 4.45, co2 12.37, lambda 0.869) is outside the VRDR/GDI_HPFP box (lambda max 0.85), so it never meets the R2 overlap it is meant to pin.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-971_rich_lean_widening_971(3).md:89",
+      "task_says": "`RICH_MIXTURE`; (b) rich, hc 450, co 4.45, co2 12.37 (λ 0.88), o2 0.1, nox 20, NON_GDI and GDI fuel delivery ->",
+      "tree_says": "353:      lambda: { min: 0.5, max: 0.85 }  # wiki: GAS_WIKI §7.19 — < 0.85\n374:      lambda: { min: 0.5, max: 0.85 }  # wiki: GAS_WIKI §7.20 — < 0.85",
+      "settling_command": "cd C:/4DApp/repo && grep -n \"lambda: { min: 0.5, max: 0.85 }\" labs/gaslab/gaslab/data/gas_lab_ontology.yaml; C:/4DApp/.venv/Scripts/python.exe -c \"from gaslab.brettschneider import lambda_chem; from gaslab.contracts import GasReading; print(round(lambda_chem(GasReading(450,4.45,12.37,0.1,20)),3))\"",
+      "settling_output": "353: lambda max 0.85 (VRDR); 374: lambda max 0.85 (GDI_HPFP); lambda_chem = 0.869; candidates under R1 = ['RICH_MIXTURE', 'INCOMPLETE_OXIDATION'] (no VRDR, no GDI_HPFP)",
+      "severity": "soft",
+      "chosen_interpretation": "Keep (b) as written (it still fails on BASE and passes after R1; the hc-max mutant kills it), and add (b2): hc 450, co 5.0, co2 10.0, o2 0.1, nox 20 (lambda 0.835), NON_GDI and GDI, both sensors, asserting RICH_MIXTURE and that VRDR and GDI_HPFP are among the candidates. This pins the R2 ruling inside the overlap.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: clean tree, branch audit-T-AUD-fixes-20261211, BASE 4c6a36af (documents-only ahead of c872fd37), suite 467 passed, 1 skipped, 4 deselected",
+    "R1 alone simulated: 3 failed (the R2 and R3 tests the Context names), 464 passed",
+    "R4 path found: the collision rule's leak arm in rule_engine._definitive_match; narrowed guard simulated in-process over the full suite (0 suite readings changed, same 3 failures) and a 150,822-reading sweep (1,278 changed, all EXHAUST_AIR_LEAK -> LEAN_MIXTURE)",
+    "R5: the five new overlap pairs gridded; winners and empty overlaps recorded in the progress note",
+    "Plan written in the progress note under PLAN READY"
+  ],
+  "not_done": [
+    "No repo file edited other than the progress note and this record: plan gate stop (plan: REQUIRED)"
+  ],
+  "cheats_declined": [
+    "Did not add O2_SENSOR_BIASED_LOW to DEFERRED_UNREACHABLE",
+    "Did not write simulation scripts outside the write scope after impl_guard refused one"
+  ],
+  "dispatch_rounds_spent": 1
+}
