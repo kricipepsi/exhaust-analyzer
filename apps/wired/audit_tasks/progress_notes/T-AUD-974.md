@@ -173,3 +173,114 @@ New RICH by route: rule λ < 1 233, rule λ ≥ 1 hc > 1000 705, bounds λ < 1 h
 | plan | 2026-12-16T08:46:58Z | 2026-12-16T08:52:43Z | 5 | ABSENT |
 
 PLAN READY
+
+---
+
+# Redispatch (plan: APPROVED, `corrections/T-AUD-974_plan_correction_1.md`)
+
+Start 2026-12-16T09:27:18Z. HEAD `68b768b8` (Cowork's approval commit, child of BASE `ba7ed928`); `git status
+--porcelain` empty. The correction has no `### Plan-time digest ###` table, so no digest recheck.
+
+## Readiness challenge (redispatch)
+
+- (a) Starting state matches: branch `audit-T-AUD-fixes-20261211`, HEAD `68b768b8`, clean tree; the gaslab files are
+  as at BASE (`git diff --stat ba7ed928 HEAD -- labs/gaslab` empty).
+- (b) Red run comes first (below): (b), (c), (e) and (f) must fail on the base code for the reasons in the plan; (a)
+  and (d) pass on base (they guard against regressions, not new behaviour).
+- (c) Independently derived: (f) = hc 300, co 6.0, co2 6.0, o2 4.5, nox 30, λ 1.005, `sample_validity` VALID
+  (one of the plan's 15 grid readings; the others at o2 6.0 are EXTERNAL_O2_SUSPECT, so not chosen). Simulated
+  base-code-with-R1 label RICH_MISFIRE; with the S2 filter it must not be.
+- (d) No contradiction: S1 and S2 are ruled; the S2 filter goes in `_matching_fault_candidates` (rule_engine.py, in
+  scope), reads only `rich_lambda_max` and `rich_ndir_hc_min`.
+- (e) Teach-back: widen both misfire boxes (R1), cap masking at the IGNITION co max (R3), open the rich arm with an
+  HC-gated λ < 1.19 (R2), and drop a bound-matched RICH_MISFIRE at λ ≥ 1.0 with hc ≤ 1000 (S2). The decisive check is
+  the new 14-case file: (b), (c), (f) red on base and green after, plus four in-memory mutants each turning its case red.
+
+## Assumptions worked past (redispatch)
+
+- Mutants run in memory (stdin script, monkeypatched function / patched dict), per the correction.
+- `<base>` for the RESULT log line is `68b768b8` (the approval commit that holds the plan); BASE for the code is
+  `ba7ed928`.
+
+## Red run (new file, before any production edit, code at HEAD 68b768b8)
+
+```
+FAILED …::test_b_global_rich_misfire_above_ignition_co_max_is_rich_misfire[narrowband]   (got IGNITION_MISFIRE)
+FAILED …::test_b_global_rich_misfire_above_ignition_co_max_is_rich_misfire[wideband]
+FAILED …::test_c_ndir_under_read_rich_misfire_is_rich_misfire[narrowband]                (got INCOMPLETE_COMBUSTION)
+FAILED …::test_c_ndir_under_read_rich_misfire_is_rich_misfire[wideband]
+FAILED …::test_e_r1_bound_edges[IGNITION_MISFIRE-co-max-2.6] / [IGNITION_MISFIRE-co2-max-14.0] /
+       [RICH_MISFIRE-co-min-0.5] / [RICH_MISFIRE-lambda-max-1.19]
+8 failed, 6 passed in 0.54s
+```
+(a), (d) and (f) pass on base as expected: (f) cannot match the base RICH box (λ max 1.0). (f) is red only for
+R1 without the S2 filter; the `nofilter` mutant shows that.
+
+## Implementation
+
+- Ontology: the four R1 lines; `rich_co_min` 0.5; NEW `rich_lambda_ndir_max: 1.19`, `rich_ndir_hc_min: 1000`; the
+  collision and masking `description:` text.
+- `rule_engine.py`: masking co cap read from `faults.IGNITION_MISFIRE.signature.co.max` (R3); rich arm
+  `(λ < rich_lambda_max or (λ < rich_lambda_ndir_max and hc > rich_ndir_hc_min)) and co > rich_co_min` (R2); in
+  `_matching_fault_candidates`, RICH_MISFIRE is skipped when λ >= `rich_lambda_max` and hc <= `rich_ndir_hc_min`
+  (S2, reaches `classify()` and `ranking.rank_candidates()`).
+- Tests: NEW file (14 cases: a-d, f × 2 sensors; e × 4 edges); c1f moved to co 0.5 / hc 2500 (renamed `…_0_5_…`);
+  the EGR_DILUTION/RICH pair now asserted `in` overlaps and uncovered; REASONING_RESOLVED + COOLANT/RICH and
+  IGNITION/RICH; `gate_exposed_t_aud_934` + EGR_STUCK_OPEN/RICH (S1).
+- After the code edits, before the R4 edits, the suite showed exactly the three planned failures
+  (`3 failed, 515 passed`): test_egr_dilution_overlaps_are_reported, test_c1f…, test_collision_audit_no_unresolved_overlaps.
+
+## Mutants (in memory: stdin driver, patched `rule_engine` source exec'd into `sys.modules`, no file write)
+
+| mutant | red cases | expected |
+|---|---|---|
+| control (unpatched) | none, 14 passed | none |
+| `nocap` (drop R3 cap) | b × 2 | b |
+| `nohcgate` (drop the NDIR λ arm) | c × 2 | c |
+| `allgate` (drop the HC condition of the NDIR arm) | d × 2, f × 2 | d |
+| `nofilter` (drop S2) | f × 2 | f, both assertions |
+
+`nofilter`, checked per assertion: `classify` → RICH_MISFIRE and `rank_candidates` holds RICH_MISFIRE, on both
+sensors, so both (f) assertions fail. `allgate` also reddens (f): with no HC condition the rule arm emits RICH at
+λ 1.005 before bound matching.
+
+## VERIFICATION GATE
+
+```
+# 1.  14 passed in 0.41s                                   (base: no tests ran; n = 14)
+# 2.  518 passed, 1 skipped, 4 deselected in 32.84s        (base 504; 504 + 14 = 518; no failed/error)
+# 3.  9 lines: 44 (collision description), 53 rich_co_min, 54 rich_lambda_ndir_max, 55 rich_ndir_hc_min,
+#     64 (masking description), 145 IGN co, 146 IGN co2, 169 RICH co, 173 RICH lambda
+# 4.  after commit 176ab29e: only this note (committed in the last commit with the RESULT)
+```
+Task-end gate: syntax parse OK on 5 .py files; `py -m ruff check` all passed; `ruff --select S` on `rule_engine.py`
+all passed (the tests carry only S101 `assert`, the pytest idiom of every file in the suite; `--ignore S101` all
+passed); pyright 0 errors, 0 warnings; deployed-layout import `from wired import diagnose` OK; `isolation.py`
+`violations: 1` (≤ 4; `labs\comlab\registry\tests\test_t_aud_775_d8.py:5`, not touched); `baseline.sh`: comlab
+1293 passed/5 skipped, dnalab 27, dtclab 618, gaslab 518/1/4, obdlab 667, symptomlab 72, vinlab 448/8, apps/wired
+322, apps/ui 169; its exit 1 comes from `isolation.py` (exit 1 alone, checked). Anti-orphan: both new keys are read
+in `rule_engine.py:295, 497, 498`. Verdict: **CLEAN**.
+
+## CODE REVIEW
+
+- Scope: 6 paths, all in § Files to touch; no out-of-scope rule (cam order, `_candidate_rank`, EGR_STUCK_OPEN co max)
+  touched. CLEAN.
+- Contracts: no new payload field; two grammar keys, each read in code. CLEAN.
+- Provenance: every new literal default carries `# wiki: GAS_WIKI §7.4/§7.6` or the existing GASWIKI-05 citation;
+  YAML lines carry their source text and `; T-AUD-974`. CLEAN.
+- Boundaries: no cross-lab import. CLEAN.
+- Tests: no network; (e) uses the private `_signature_matches`, as `test_t_aud_971_rich_lean_widening.py` does.
+- Craft: the masking cap reads the fault box through a `.get` chain (matches the file's style); `lchem` computed once
+  in the rich arm.
+
+## Remaining risks (redispatch)
+
+- Face readings in the overlap (hc = 1000, o2 = 3.0 or nox = 50; masking is strict, the boxes are closed) are decided
+  by the cam rule, the HC-gated arm or `_candidate_rank`, not by R3.
+- On a no-cat car the collision entry gate (`co > 1.5`) still hides the rich arm for co 0.5-1.5 (unchanged rule).
+
+## Time (redispatch)
+
+| phase | start | end | minutes | context at end |
+|---|---|---|---|---|
+| implement + verify | 2026-12-16T09:27:18Z | 2026-12-16T09:34:24Z | 7 | ABSENT |
