@@ -64,79 +64,79 @@ K0062,labs/gaslab/gaslab/resolution.py,43,0da5603928,,"""3"": EuroThresholds(0.3
 K0063,labs/gaslab/gaslab/resolution.py,44,9a256eead2,,"""4"": EuroThresholds(0.3),"
 K0064,labs/gaslab/gaslab/resolution.py,45,cf7eeeb1cd,,"""5"": EuroThresholds(0.3),"
 K0065,labs/gaslab/gaslab/resolution.py,83,78753ad7e2,NON_DOMAIN,"attr = field_path.split(""."")[-1]"
-K0066,labs/gaslab/gaslab/resolution.py,258,cdd248242e,NON_DOMAIN,for name_b in names[i + 1:]:
-K0067,labs/gaslab/gaslab/resolution.py,367,13e83b7964,,reading_high.o2 < 1.0  # wiki: GAS_WIKI §8.9 - lean normalises at 2500
-K0068,labs/gaslab/gaslab/resolution.py,368,8dd7ec810e,,and 0.985 <= lchem_high <= 1.015  # wiki: GAS_WIKI §8.9 - lambda normalises toward 1.0
-K0069,labs/gaslab/gaslab/resolution.py,388,e7898d6105,,2.0 <= reading.o2 <= 5.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
-K0070,labs/gaslab/gaslab/resolution.py,389,f95e314c2e,,and 1.05 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
-K0071,labs/gaslab/gaslab/resolution.py,390,43b64eacaf,,and 0.6 <= reading_high.o2 <= 2.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500); T-AUD-978
-K0072,labs/gaslab/gaslab/resolution.py,391,86ca41c484,,and 1.03 <= lchem_high <= 1.09  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
-K0073,labs/gaslab/gaslab/resolution.py,392,4d495a90e3,,and 150 <= reading_high.hc <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
-K0074,labs/gaslab/gaslab/resolution.py,393,1e01af70e4,,and 0.10 <= reading_high.co <= 0.30  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
-K0075,labs/gaslab/gaslab/resolution.py,394,ecdbc2138c,,and 150 <= reading_high.nox <= 500  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
-K0076,labs/gaslab/gaslab/resolution.py,407,0452c924ad,,250 <= reading.hc <= 600  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle)
-K0077,labs/gaslab/gaslab/resolution.py,408,e447e677ac,,and 1.03 <= lchem_idle <= 1.08  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle)
-K0078,labs/gaslab/gaslab/resolution.py,412,c979ac9796,,and 0.2 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500); T-AUD-978
-K0079,labs/gaslab/gaslab/resolution.py,413,2a700b3c74,,and 1.01 <= lchem_high <= 1.05  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
-K0080,labs/gaslab/gaslab/resolution.py,414,f7c5d46e04,,and 100 <= reading_high.hc <= 300  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
-K0081,labs/gaslab/gaslab/resolution.py,415,c00a0ec3c6,,and 0.15 <= reading_high.co <= 0.50  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
-K0082,labs/gaslab/gaslab/resolution.py,416,2bd4433a18,,and 300 <= reading_high.nox <= 900  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
-K0083,labs/gaslab/gaslab/resolution.py,428,26a50b2667,,0.82 <= lchem_idle <= 0.91  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle); T-AUD-978
-K0084,labs/gaslab/gaslab/resolution.py,429,f65e881c78,,and reading.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
-K0085,labs/gaslab/gaslab/resolution.py,432,601607ef53,,and reading_high.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
-K0086,labs/gaslab/gaslab/resolution.py,433,84957bb3f6,,and 0.85 <= lchem_high <= 0.95  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
-K0087,labs/gaslab/gaslab/resolution.py,434,919e6a9544,,and 200 <= reading_high.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
-K0088,labs/gaslab/gaslab/resolution.py,436,194ea48fe4,,and co_ceiling <= reading_high.co <= 4.5  # vocab: GAS_VOCABULARY §10.2
-K0089,labs/gaslab/gaslab/resolution.py,437,015e5fb55b,,and 100 <= reading_high.nox <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
-K0090,labs/gaslab/gaslab/resolution.py,458,cf48dce7b2,,120 <= reading.hc <= 250  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-K0091,labs/gaslab/gaslab/resolution.py,459,519d84cae0,,and 0.10 <= reading.co <= 0.30  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-K0092,labs/gaslab/gaslab/resolution.py,460,adb6e36db1,,and 13.0 <= reading.co2 <= 16.0  # ontology TIMING_OVER_ADVANCED co2 (GAS_WIKI §7.12): advance leaves CO2 unchanged (T-AUD-541)
-K0093,labs/gaslab/gaslab/resolution.py,461,c71516d91c,,and 0.0 <= reading.o2 <= 0.5  # ontology TIMING_OVER_ADVANCED o2 (GAS_WIKI §7.12): advance leaves O2 unchanged (T-AUD-541)
-K0094,labs/gaslab/gaslab/resolution.py,462,d643738f1a,,and 20 <= reading.nox <= 60  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
-K0095,labs/gaslab/gaslab/resolution.py,463,1cf076127b,,and 0.97 <= lchem_idle <= 1.03  # vocab: GAS_VOCABULARY §10.7 stoichiometric; closed loop holds λ (T-AUD-541)
-K0096,labs/gaslab/gaslab/resolution.py,466,97f6f68676,,reading_high.nox > 1200  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED — NOx very high at 2500
-K0097,labs/gaslab/gaslab/resolution.py,467,9673b50314,,and 1.0 <= lchem_high <= 1.06  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (2500)
-K0098,labs/gaslab/gaslab/resolution.py,468,a19e8f0e78,,"and reading_high.hc <= 100  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max — ""others near normal"""
-K0099,labs/gaslab/gaslab/resolution.py,469,3fb466b6de,,"and reading_high.co <= 0.3  # vocab: GAS_VOCABULARY §10.2 normal_with_cat.max — ""others near normal"""
-K0100,labs/gaslab/gaslab/resolution.py,481,dfd985843d,,75 <= reading.hc <= 500  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS physics — v1 75–250 and v2 300–500 are one fault at two severities
-K0101,labs/gaslab/gaslab/resolution.py,482,f5d615446d,,and reading_high.hc <= 35  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0102,labs/gaslab/gaslab/resolution.py,484,c4b63b613f,,and reading_high.co <= 0.15  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0103,labs/gaslab/gaslab/resolution.py,485,8ab417f314,,"and 0.99 <= lchem_high <= 1.01  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS 2500 RPM λ ~ 1.0 (closed loop 0.99–1.01, T-AUD-624/629)"
-K0104,labs/gaslab/gaslab/resolution.py,486,974bd56bb0,,and (fuel_trim is None or -8.0 <= fuel_trim <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
-K0105,labs/gaslab/gaslab/resolution.py,490,d10b09c08b,,100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0106,labs/gaslab/gaslab/resolution.py,491,63824563d4,,and reading_high.hc > 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0107,labs/gaslab/gaslab/resolution.py,493,93146f92fd,,and reading_high.co > 0.5  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0108,labs/gaslab/gaslab/resolution.py,494,094d44a663,,and lchem_high < 0.99  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0109,labs/gaslab/gaslab/resolution.py,495,061d7bf6a9,,and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
-K0110,labs/gaslab/gaslab/resolution.py,509,3a943bcc34,,150 <= reading.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0111,labs/gaslab/gaslab/resolution.py,510,c5cf545f8f,,and 150 <= reading_high.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0112,labs/gaslab/gaslab/resolution.py,512,3106b647e5,,and 1.0 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0113,labs/gaslab/gaslab/resolution.py,517,3843a77a0e,,and reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0114,labs/gaslab/gaslab/resolution.py,519,a6b750baf0,,and reading.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0115,labs/gaslab/gaslab/resolution.py,520,8883679e4a,,and reading_high.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0116,labs/gaslab/gaslab/resolution.py,521,32637e2bf6,,and 0.995 <= lchem_idle <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0117,labs/gaslab/gaslab/resolution.py,522,bb7cdc8b2d,,and 0.995 <= lchem_high <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0118,labs/gaslab/gaslab/resolution.py,526,ecd24a874d,,reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0119,labs/gaslab/gaslab/resolution.py,527,5fdc31f763,,and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0120,labs/gaslab/gaslab/resolution.py,528,9e54402ee5,,and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0121,labs/gaslab/gaslab/resolution.py,552,a6f1c5f68b,,if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
-K0122,labs/gaslab/gaslab/resolution.py,569,51fe0d8b95,,14.5 <= reading_high.co2 <= 16.0  # wiki: GAS_WIKI §7.6
-K0123,labs/gaslab/gaslab/resolution.py,570,913c339176,,and reading_high.o2 < 0.5  # wiki: GAS_WIKI §7.6
-K0124,labs/gaslab/gaslab/resolution.py,571,92efc423dc,,and reading_high.co < 0.2  # wiki: GAS_WIKI §7.6
-K0125,labs/gaslab/gaslab/resolution.py,572,9763b567e0,,and reading_high.hc < 35  # wiki: GAS_WIKI §7.6
-K0126,labs/gaslab/gaslab/resolution.py,576,bf722a0e1f,,13.5 <= reading.co2 <= 14.5  # wiki: GAS_WIKI §7.6
-K0127,labs/gaslab/gaslab/resolution.py,577,d9e7671d63,,and 0.3 <= reading.o2 <= 0.7  # wiki: GAS_WIKI §7.6
-K0128,labs/gaslab/gaslab/resolution.py,578,76970d7941,,and 0.5 <= reading.co <= 0.9  # wiki: GAS_WIKI §7.6
-K0129,labs/gaslab/gaslab/resolution.py,579,2e84713f80,,and 75 <= reading.hc <= 125  # wiki: GAS_WIKI §7.6
-K0130,labs/gaslab/gaslab/resolution.py,583,4dda414147,,reading_high.co2 < 13.5  # wiki: GAS_WIKI §7.6
-K0131,labs/gaslab/gaslab/resolution.py,584,1f5969697a,,and reading_high.hc > 100  # wiki: GAS_WIKI §7.6
-K0132,labs/gaslab/gaslab/resolution.py,585,43a9c25388,,and reading_high.co > 0.5  # wiki: GAS_WIKI §7.6
-K0133,labs/gaslab/gaslab/resolution.py,586,623b505d1c,,and reading_high.o2 > 0.5  # wiki: GAS_WIKI §7.6
-K0134,labs/gaslab/gaslab/resolution.py,590,df13a95d9f,,reading.co2 < 13.5  # wiki: GAS_WIKI §7.6
-K0135,labs/gaslab/gaslab/resolution.py,591,6ab64f86b3,,and reading.hc > 100  # wiki: GAS_WIKI §7.6
-K0136,labs/gaslab/gaslab/resolution.py,592,70ca337d7c,,and reading.co > 0.5  # wiki: GAS_WIKI §7.6
-K0137,labs/gaslab/gaslab/resolution.py,593,973fd50abe,,and reading.o2 > 0.5  # wiki: GAS_WIKI §7.6
-K0138,labs/gaslab/gaslab/resolution.py,626,8d394070f9,NON_DOMAIN,return len(candidates) <= 1
+K0066,labs/gaslab/gaslab/resolution.py,306,cdd248242e,NON_DOMAIN,for name_b in names[i + 1:]:
+K0067,labs/gaslab/gaslab/resolution.py,421,13e83b7964,,reading_high.o2 < 1.0  # wiki: GAS_WIKI §8.9 - lean normalises at 2500
+K0068,labs/gaslab/gaslab/resolution.py,422,8dd7ec810e,,and 0.985 <= lchem_high <= 1.015  # wiki: GAS_WIKI §8.9 - lambda normalises toward 1.0
+K0069,labs/gaslab/gaslab/resolution.py,442,e7898d6105,,2.0 <= reading.o2 <= 5.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+K0070,labs/gaslab/gaslab/resolution.py,443,f95e314c2e,,and 1.05 <= lchem_idle <= 1.18  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (idle); T-AUD-978
+K0071,labs/gaslab/gaslab/resolution.py,444,43b64eacaf,,and 0.6 <= reading_high.o2 <= 2.0  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500); T-AUD-978
+K0072,labs/gaslab/gaslab/resolution.py,445,86ca41c484,,and 1.03 <= lchem_high <= 1.09  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+K0073,labs/gaslab/gaslab/resolution.py,446,4d495a90e3,,and 150 <= reading_high.hc <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+K0074,labs/gaslab/gaslab/resolution.py,447,1e01af70e4,,and 0.10 <= reading_high.co <= 0.30  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+K0075,labs/gaslab/gaslab/resolution.py,448,ecdbc2138c,,and 150 <= reading_high.nox <= 500  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (2500)
+K0076,labs/gaslab/gaslab/resolution.py,461,0452c924ad,,250 <= reading.hc <= 600  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle)
+K0077,labs/gaslab/gaslab/resolution.py,462,e447e677ac,,and 1.03 <= lchem_idle <= 1.08  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (idle)
+K0078,labs/gaslab/gaslab/resolution.py,466,c979ac9796,,and 0.2 <= reading_high.o2 <= 1.80  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500); T-AUD-978
+K0079,labs/gaslab/gaslab/resolution.py,467,2a700b3c74,,and 1.01 <= lchem_high <= 1.05  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+K0080,labs/gaslab/gaslab/resolution.py,468,f7c5d46e04,,and 100 <= reading_high.hc <= 300  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+K0081,labs/gaslab/gaslab/resolution.py,469,c00a0ec3c6,,and 0.15 <= reading_high.co <= 0.50  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+K0082,labs/gaslab/gaslab/resolution.py,470,2bd4433a18,,and 300 <= reading_high.nox <= 900  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (2500)
+K0083,labs/gaslab/gaslab/resolution.py,482,26a50b2667,,0.82 <= lchem_idle <= 0.91  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle); T-AUD-978
+K0084,labs/gaslab/gaslab/resolution.py,483,f65e881c78,,and reading.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (idle)
+K0085,labs/gaslab/gaslab/resolution.py,486,601607ef53,,and reading_high.o2 <= 0.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
+K0086,labs/gaslab/gaslab/resolution.py,487,84957bb3f6,,and 0.85 <= lchem_high <= 0.95  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
+K0087,labs/gaslab/gaslab/resolution.py,488,919e6a9544,,and 200 <= reading_high.hc  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
+K0088,labs/gaslab/gaslab/resolution.py,490,194ea48fe4,,and co_ceiling <= reading_high.co <= 4.5  # vocab: GAS_VOCABULARY §10.2
+K0089,labs/gaslab/gaslab/resolution.py,491,015e5fb55b,,and 100 <= reading_high.nox <= 400  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500)
+K0090,labs/gaslab/gaslab/resolution.py,512,cf48dce7b2,,120 <= reading.hc <= 250  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+K0091,labs/gaslab/gaslab/resolution.py,513,519d84cae0,,and 0.10 <= reading.co <= 0.30  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+K0092,labs/gaslab/gaslab/resolution.py,514,adb6e36db1,,and 13.0 <= reading.co2 <= 16.0  # ontology TIMING_OVER_ADVANCED co2 (GAS_WIKI §7.12): advance leaves CO2 unchanged (T-AUD-541)
+K0093,labs/gaslab/gaslab/resolution.py,515,c71516d91c,,and 0.0 <= reading.o2 <= 0.5  # ontology TIMING_OVER_ADVANCED o2 (GAS_WIKI §7.12): advance leaves O2 unchanged (T-AUD-541)
+K0094,labs/gaslab/gaslab/resolution.py,516,d643738f1a,,and 20 <= reading.nox <= 60  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (idle)
+K0095,labs/gaslab/gaslab/resolution.py,517,1cf076127b,,and 0.97 <= lchem_idle <= 1.03  # vocab: GAS_VOCABULARY §10.7 stoichiometric; closed loop holds λ (T-AUD-541)
+K0096,labs/gaslab/gaslab/resolution.py,520,97f6f68676,,reading_high.nox > 1200  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED — NOx very high at 2500
+K0097,labs/gaslab/gaslab/resolution.py,521,9673b50314,,and 1.0 <= lchem_high <= 1.06  # wiki: GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (2500)
+K0098,labs/gaslab/gaslab/resolution.py,522,a19e8f0e78,,"and reading_high.hc <= 100  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max — ""others near normal"""
+K0099,labs/gaslab/gaslab/resolution.py,523,3fb466b6de,,"and reading_high.co <= 0.3  # vocab: GAS_VOCABULARY §10.2 normal_with_cat.max — ""others near normal"""
+K0100,labs/gaslab/gaslab/resolution.py,535,dfd985843d,,75 <= reading.hc <= 500  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS physics — v1 75–250 and v2 300–500 are one fault at two severities
+K0101,labs/gaslab/gaslab/resolution.py,536,f5d615446d,,and reading_high.hc <= 35  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0102,labs/gaslab/gaslab/resolution.py,538,c4b63b613f,,and reading_high.co <= 0.15  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0103,labs/gaslab/gaslab/resolution.py,539,8ab417f314,,"and 0.99 <= lchem_high <= 1.01  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS 2500 RPM λ ~ 1.0 (closed loop 0.99–1.01, T-AUD-624/629)"
+K0104,labs/gaslab/gaslab/resolution.py,540,974bd56bb0,,and (fuel_trim is None or -8.0 <= fuel_trim <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
+K0105,labs/gaslab/gaslab/resolution.py,544,d10b09c08b,,100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0106,labs/gaslab/gaslab/resolution.py,545,63824563d4,,and reading_high.hc > 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0107,labs/gaslab/gaslab/resolution.py,547,93146f92fd,,and reading_high.co > 0.5  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0108,labs/gaslab/gaslab/resolution.py,548,094d44a663,,and lchem_high < 0.99  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0109,labs/gaslab/gaslab/resolution.py,549,061d7bf6a9,,and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
+K0110,labs/gaslab/gaslab/resolution.py,563,3a943bcc34,,150 <= reading.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0111,labs/gaslab/gaslab/resolution.py,564,c5cf545f8f,,and 150 <= reading_high.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0112,labs/gaslab/gaslab/resolution.py,566,3106b647e5,,and 1.0 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0113,labs/gaslab/gaslab/resolution.py,571,3843a77a0e,,and reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0114,labs/gaslab/gaslab/resolution.py,573,a6b750baf0,,and reading.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0115,labs/gaslab/gaslab/resolution.py,574,8883679e4a,,and reading_high.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0116,labs/gaslab/gaslab/resolution.py,575,32637e2bf6,,and 0.995 <= lchem_idle <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0117,labs/gaslab/gaslab/resolution.py,576,bb7cdc8b2d,,and 0.995 <= lchem_high <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0118,labs/gaslab/gaslab/resolution.py,580,ecd24a874d,,reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0119,labs/gaslab/gaslab/resolution.py,581,5fdc31f763,,and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0120,labs/gaslab/gaslab/resolution.py,582,9e54402ee5,,and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0121,labs/gaslab/gaslab/resolution.py,606,a6f1c5f68b,,if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
+K0122,labs/gaslab/gaslab/resolution.py,623,51fe0d8b95,,14.5 <= reading_high.co2 <= 16.0  # wiki: GAS_WIKI §7.6
+K0123,labs/gaslab/gaslab/resolution.py,624,913c339176,,and reading_high.o2 < 0.5  # wiki: GAS_WIKI §7.6
+K0124,labs/gaslab/gaslab/resolution.py,625,92efc423dc,,and reading_high.co < 0.2  # wiki: GAS_WIKI §7.6
+K0125,labs/gaslab/gaslab/resolution.py,626,9763b567e0,,and reading_high.hc < 35  # wiki: GAS_WIKI §7.6
+K0126,labs/gaslab/gaslab/resolution.py,630,bf722a0e1f,,13.5 <= reading.co2 <= 14.5  # wiki: GAS_WIKI §7.6
+K0127,labs/gaslab/gaslab/resolution.py,631,d9e7671d63,,and 0.3 <= reading.o2 <= 0.7  # wiki: GAS_WIKI §7.6
+K0128,labs/gaslab/gaslab/resolution.py,632,76970d7941,,and 0.5 <= reading.co <= 0.9  # wiki: GAS_WIKI §7.6
+K0129,labs/gaslab/gaslab/resolution.py,633,2e84713f80,,and 75 <= reading.hc <= 125  # wiki: GAS_WIKI §7.6
+K0130,labs/gaslab/gaslab/resolution.py,637,4dda414147,,reading_high.co2 < 13.5  # wiki: GAS_WIKI §7.6
+K0131,labs/gaslab/gaslab/resolution.py,638,1f5969697a,,and reading_high.hc > 100  # wiki: GAS_WIKI §7.6
+K0132,labs/gaslab/gaslab/resolution.py,639,43a9c25388,,and reading_high.co > 0.5  # wiki: GAS_WIKI §7.6
+K0133,labs/gaslab/gaslab/resolution.py,640,623b505d1c,,and reading_high.o2 > 0.5  # wiki: GAS_WIKI §7.6
+K0134,labs/gaslab/gaslab/resolution.py,644,df13a95d9f,,reading.co2 < 13.5  # wiki: GAS_WIKI §7.6
+K0135,labs/gaslab/gaslab/resolution.py,645,6ab64f86b3,,and reading.hc > 100  # wiki: GAS_WIKI §7.6
+K0136,labs/gaslab/gaslab/resolution.py,646,70ca337d7c,,and reading.co > 0.5  # wiki: GAS_WIKI §7.6
+K0137,labs/gaslab/gaslab/resolution.py,647,973fd50abe,,and reading.o2 > 0.5  # wiki: GAS_WIKI §7.6
+K0138,labs/gaslab/gaslab/resolution.py,680,8d394070f9,NON_DOMAIN,return len(candidates) <= 1
 K0139,labs/gaslab/gaslab/rule_engine.py,133,d527df0c78,,volumetric_sum < 14.0  # wiki: GAS_WIKI §6.1; GAS_WIKI §7.7 reachability table
 K0140,labs/gaslab/gaslab/rule_engine.py,135,8e38b47de4,,and reading.co + reading.co2 > 6.0
 K0141,labs/gaslab/gaslab/rule_engine.py,136,32a436854b,,"and reading.hc <= hc_bounds.get(""max"", 100)  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max"
@@ -229,7 +229,7 @@ K0227,labs/gaslab/gaslab/rule_engine.py,410,388b26bb70,,").get(""max"", 2.6)  # 
 K0228,labs/gaslab/gaslab/rule_engine.py,497,4f94b574d6,,"lchem < collision.get(""rich_lambda_ndir_max"", 1.19)  # wiki: GAS_WIKI §7.6 — NDIR λ 0.89–1.19"
 K0229,labs/gaslab/gaslab/rule_engine.py,498,8efc174440,,"and reading.hc > collision.get(""rich_ndir_hc_min"", 1000)  # wiki: GAS_WIKI §7.6 — HC > 1000 ppm"
 K0230,labs/gaslab/gaslab/rule_engine.py,501,4ec28d3668,,"and reading.co > collision.get(""rich_co_min"", 0.5)  # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — CO > 0.5 %"
-K0231,labs/gaslab/gaslab/resolution.py,499,d10b09c08b,,100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0232,labs/gaslab/gaslab/resolution.py,500,bef7d85120,,"and (fuel_trim is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
-K0233,labs/gaslab/gaslab/resolution.py,504,76bc6535f4,,"and 0.98 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
-K0234,labs/gaslab/gaslab/resolution.py,505,061d7bf6a9,,and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
+K0231,labs/gaslab/gaslab/resolution.py,553,d10b09c08b,,100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0232,labs/gaslab/gaslab/resolution.py,554,bef7d85120,,"and (fuel_trim is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
+K0233,labs/gaslab/gaslab/resolution.py,558,76bc6535f4,,"and 0.98 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
+K0234,labs/gaslab/gaslab/resolution.py,559,061d7bf6a9,,and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
