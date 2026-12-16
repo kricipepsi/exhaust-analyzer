@@ -28,10 +28,8 @@ from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from comlab.core.horizon_context_injector import HorizonContextInjector
 from comlab.core.perception_contradiction import (
-    CompensatedRichResult,
     PerceptionContradictionResult,
     detect as detect_perception_contradiction,
-    detect_compensated_rich,
     select_perception_lambda,
 )
 from comlab.core.symptom_router import route_symptom
@@ -65,7 +63,6 @@ logger = logging.getLogger(__name__)
 # lld: §6.4 — default config paths relative to this file
 _PKG_ROOT = Path(__file__).parent.parent
 _DEFAULT_MASKS_YAML = _PKG_ROOT / "config" / "eras_sensitivity_masks.yaml"
-_RICH_DTC_CODES: frozenset[str] = frozenset({"P0172", "P0175"})  # wiki: DTC_VOCABULARY §8
 _FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
 _FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
 _TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
@@ -439,33 +436,6 @@ class LabPipelineAggregator:
             enable_vpwr_gate=self._enable_vpwr_gate,
         )
 
-        # -- Compensated-rich detector (runs after perception contradiction) --
-        # WHY: trim+DTC evidence can expose an ECU-masked fuel leak even when
-        # gas chemistry remains near stoich.
-        # wiki: T-P6-6a
-        rich_dtc_present = bool(
-            _RICH_DTC_CODES
-            & set(
-                request.dtc_lab_output.confirmed_dtcs
-                if request.dtc_lab_output is not None
-                else []
-            )
-        )
-        obd_trim_delta = (
-            request.obd_live_data.total_trim_correction_delta
-            if request.obd_live_data is not None
-            else 0.0
-        )
-        compensated_rich_result = CompensatedRichResult(
-            is_compensated_rich=False, confidence=0.0
-        ) if gas is None else detect_compensated_rich(
-            lambda_chem=gas.lambda_chem,
-            total_trim_correction_delta=obd_trim_delta,
-            obd_lambda=perception_lambda,
-            era_lambda_tolerance=era_tolerance,
-            rich_dtc_present=rich_dtc_present,
-        )
-
         # -- Symptom routing (with optional Stage-A fatal gates) --
         # WHY: fatal gates are default-off so legacy flag-off verdicts stay byte-identical.
         if self._enable_fatal_gates:
@@ -490,7 +460,6 @@ class LabPipelineAggregator:
         sanitized = self._build_sanitized_payload(
             request, directive, horizon, degradation_mode
         )
-        sanitized["compensated_rich_result"] = compensated_rich_result  # wiki: T-P6-6c
         sanitized["perception_result"] = perception_result  # wiki: T-P6-11 — sensor_fault routing
         router_output = self._router.route(sanitized)
 

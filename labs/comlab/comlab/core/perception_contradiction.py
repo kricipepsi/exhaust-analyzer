@@ -262,10 +262,10 @@ def detect_compensated_rich(
     """Detect compensated-rich: ECU masks a fuel leak by pulling trim to the rail.
 
     GASLab sees near-stoich chemistry (the leak is being compensated), but the
-    ECU's railed-negative fuel trim + rich DTC tell a different story.  This
-    detector is the bridge — it does NOT mutate ``chemical_state``; instead it
-    returns a finding that the fault-atlas router uses as a bypass gate in Phase 2
-    chemistry pruning.
+    ECU's railed-negative fuel trim + rich DTC tell a different story.  It does
+    NOT mutate ``chemical_state``; it returns a finding.  No production caller:
+    ADR-0012 retired the Stage C router bypass this finding fed, and T-AUD-886
+    removed the aggregator's call and store.  Kept as a tested pure function.
 
     AND-gate (all must be true):
     1. ``lambda_chem`` ∈ [0.95, 1.05] — true stoich window
