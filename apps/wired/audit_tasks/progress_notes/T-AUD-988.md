@@ -193,8 +193,86 @@ LEAN_MIXTURE overlap, LEAN_MIXTURE wins even with the clearing evidence (rank; T
 
 PLAN READY
 
+## Redispatch (plan APPROVED, correction 1)
+
+Start state: clean tree, branch `audit-T-AUD-fixes-20261211`, HEAD `dfdf0db2` (Cowork's approval commit on top of
+BASE `eb812fd5`). Correction 1 has no `### Plan-time digest ###` table, so no hash check. Correction 1 N1 is
+implemented: the helper rejects an INVALID `reading_high`; case (g) added (n = 18, step 2 after-count 560).
+Deviation from the plan: none, other than N1. The plan's lambda sanity check is not a test (it would make n = 19).
+
+### Red gate (BASE code, new test file only)
+
+`pytest -q tests/unit/test_t_aud_988_gdi_carbon.py` -> `5 failed, 13 passed`: (a)[GDI], (b)[GDI] and the three (e)
+edges fail. (b) is red on BASE (criterion 2). (c), (d), (g) and (f) pass on BASE because BASE never returns GDI carbon
+for these readings; the mutants below show that they test the gate.
+
+### Mutants (in memory, `pytest.main` with a patched `_deposit_misfire_cleared` or `yaml.safe_load`)
+
+- Revert R1: 5 failed ((a)[GDI], (b)[GDI], 3 x (e)).
+- Drop the R2 gate (always keep): 3 failed ((c), (d), (g)).
+- Drop the clearing test (presence + validity only): 1 failed ((d)).
+- Drop the validity check (N1): 1 failed ((g)).
+
+## Consumer regression (soft finding, `T-AUD-988.blocker.02.json`)
+
+`apps/wired` suite: after `1 failed, 321 passed`; with the BASE GDI box patched in memory `322 passed`.
+`tests/test_oil_cases.py::test_oil_cases_route_to_expected_faults`: `assert 'CF-001' == 'MW-009'`.
+- Frame: `apps/wired/tests/test_oil_cases.py:39`, AssertionError.
+- Invariant: oil fixture MW-009 (worn turbo seals) routes to MW-009.
+- Cause: `diagnose()` decodes the VIN as GDI, forced induction. Idle reading hc 720, co 0.07, co2 13.5, o2 0.65,
+  λ 0.9998 is in the new closed-loop band. GasLab candidates go from [POA_SIGNATURE, EGR_STUCK_OPEN] to
+  [GDI_INTAKE_VALVE_CARBON, POA_SIGNATURE, EGR_STUCK_OPEN]. The catch-all POA_SIGNATURE ranks last, so the result
+  moves from POA_SIGNATURE to GDI_INTAKE_VALVE_CARBON, and COMLab picks CF-001. Before the change, only o2 0.65 > 0.5
+  kept the reading out of the box. Its high-idle reading also "clears", so the clearing test would not stop it.
+- Not patched: the fix needs `apps/wired/tests` (not in Files to touch) or a narrower band than R2 rules. Cowork
+  rules.
+The same old/new comparison shows no difference in: `labs/comlab` (1293 passed, 5 skipped), `labs/comlab`
+`registry/tests` (774 passed, 5 skipped; `case_library.html` restored), `apps/ui` `tests` (169 passed), and
+`apps/wired` `v7/tests` (61 passed).
+
+## VERIFICATION GATE
+
+| step | command | expected after | observed |
+|---|---|---|---|
+| 1 | pytest `tests/unit/test_t_aud_988_gdi_carbon.py` | `18 passed` | `18 passed in 0.46s` |
+| 2 | pytest gaslab suite | `560 passed, 1 skipped, 4 deselected` | `560 passed, 1 skipped, 4 deselected in 34.47s` |
+| 3 | `grep -n "T-AUD-988" gas_lab_ontology.yaml` | the two R1 lines and the R2 keys | lines 337, 338 (keys), 343 (o2), 345 (lambda) |
+| 4 | `git status --porcelain` | nothing for this row's code files after the commit | empty for the code files after `51117fba` |
+
+The base had no `failed` or `error` lines, and none appear after the change. Task Verification: CLEAN.
+Task-end gates (skill):
+1. `py_compile` (ast parse) ok. `ruff check` passes. `ruff --select S` gives 0 in `resolution.py`; the S101 hits are
+   pytest asserts in the two test files (37 in `test_ontology.py`, 36 of them pre-existing; 9 in the new file).
+2. pyright: 0 errors on `resolution.py` and the new test.
+3. Import sanity: `from wired import diagnose` ok.
+4. Scoped suites: **apps/wired 1 failed (this change)**. The other consumer suites are unchanged (listed above).
+5. `baseline.sh`: NOT RUN. It gives each package up to 600 s, over the 5-minute command limit. The per-suite runs
+   above replace it.
+7. isolation: `violations: 1` (4 or fewer).
+8. Anti-orphan: `closed_loop_lambda_max`, `closed_loop_o2_max` and `clears_at_2500_rpm` are read by
+   `resolution._deposit_misfire_cleared`.
+10. `git status`: only this note and the blocker record (the commit carries the code).
+Verdict: **BLOCKED** on gate 4. The apps/wired regression is caused by this change, not a pre-existing cause. It is
+recorded as a soft finding for a Cowork ruling.
+
+## CODE REVIEW
+
+- Scope: each changed line traces to R1, R2, N1 or R5. The ontology edit stays inside the GDI entry. `rule_engine.py`
+  is unchanged.
+- Contracts: no new payload field.
+- Provenance: the new keys and bounds cite GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON. The helper adds no numeric
+  literal: its edges come from the entry and from NORMAL_OPERATION.
+- Boundaries: `resolution.py` now imports `gaslab.validity_gates` (inside the lab; no cycle, because validity_gates
+  imports only contracts).
+- Tests: no network; the DNA is built inline.
+- Craft: the gate is data-driven. WORN_VALVE_SEALS carries `clears_at_2500_rpm` without the split keys, so it is not
+  gated (the suite is unchanged for it).
+- Finding: the apps/wired MW-009 regression (above).
+Verdict: CLEAN for the code; one behavioural finding is open for a ruling.
+
 ## Time
 
 | phase | start | end | minutes | context at end |
 |---|---|---|---|---|
 | precheck + plan | 2026-12-16T09:54:20Z | 2026-12-16T10:00:47Z | 6 | ABSENT |
+| redispatch implement + verify | 2026-12-16T10:03:58Z | 2026-12-16T10:12:50Z | 8 | ABSENT |
