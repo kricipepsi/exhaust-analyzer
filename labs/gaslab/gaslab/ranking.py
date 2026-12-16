@@ -22,6 +22,7 @@ from gaslab.rule_engine import (
     _matching_fault_candidates,
     _resolve_candidates,
     _separate_o2_bias_high_by_trim,
+    _separate_o2_bias_low_by_trim,
     _signature_values,
     _specificity,
 )
@@ -263,6 +264,7 @@ def rank_candidates(
     candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
     candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim)
     candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)  # T-AUD-983: the trim rule as classify() does
+    candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)  # T-AUD-991: the low-bias trim rule as classify() does
     if not candidates:
         return [_fallback_score()]
 
