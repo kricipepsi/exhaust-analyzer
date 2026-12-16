@@ -108,35 +108,35 @@ K0106,labs/gaslab/gaslab/resolution.py,491,63824563d4,,and reading_high.hc > 300
 K0107,labs/gaslab/gaslab/resolution.py,493,93146f92fd,,and reading_high.co > 0.5  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0108,labs/gaslab/gaslab/resolution.py,494,094d44a663,,and lchem_high < 0.99  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0109,labs/gaslab/gaslab/resolution.py,495,061d7bf6a9,,and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
-K0110,labs/gaslab/gaslab/resolution.py,499,3a943bcc34,,150 <= reading.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0111,labs/gaslab/gaslab/resolution.py,500,c5cf545f8f,,and 150 <= reading_high.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0112,labs/gaslab/gaslab/resolution.py,502,3106b647e5,,and 1.0 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0113,labs/gaslab/gaslab/resolution.py,507,3843a77a0e,,and reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0114,labs/gaslab/gaslab/resolution.py,509,a6b750baf0,,and reading.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0115,labs/gaslab/gaslab/resolution.py,510,8883679e4a,,and reading_high.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0116,labs/gaslab/gaslab/resolution.py,511,32637e2bf6,,and 0.995 <= lchem_idle <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0117,labs/gaslab/gaslab/resolution.py,512,bb7cdc8b2d,,and 0.995 <= lchem_high <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0118,labs/gaslab/gaslab/resolution.py,516,ecd24a874d,,reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0119,labs/gaslab/gaslab/resolution.py,517,5fdc31f763,,and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0120,labs/gaslab/gaslab/resolution.py,518,9e54402ee5,,and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0121,labs/gaslab/gaslab/resolution.py,542,a6f1c5f68b,,if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
-K0122,labs/gaslab/gaslab/resolution.py,559,51fe0d8b95,,14.5 <= reading_high.co2 <= 16.0  # wiki: GAS_WIKI §7.6
-K0123,labs/gaslab/gaslab/resolution.py,560,913c339176,,and reading_high.o2 < 0.5  # wiki: GAS_WIKI §7.6
-K0124,labs/gaslab/gaslab/resolution.py,561,92efc423dc,,and reading_high.co < 0.2  # wiki: GAS_WIKI §7.6
-K0125,labs/gaslab/gaslab/resolution.py,562,9763b567e0,,and reading_high.hc < 35  # wiki: GAS_WIKI §7.6
-K0126,labs/gaslab/gaslab/resolution.py,566,bf722a0e1f,,13.5 <= reading.co2 <= 14.5  # wiki: GAS_WIKI §7.6
-K0127,labs/gaslab/gaslab/resolution.py,567,d9e7671d63,,and 0.3 <= reading.o2 <= 0.7  # wiki: GAS_WIKI §7.6
-K0128,labs/gaslab/gaslab/resolution.py,568,76970d7941,,and 0.5 <= reading.co <= 0.9  # wiki: GAS_WIKI §7.6
-K0129,labs/gaslab/gaslab/resolution.py,569,2e84713f80,,and 75 <= reading.hc <= 125  # wiki: GAS_WIKI §7.6
-K0130,labs/gaslab/gaslab/resolution.py,573,4dda414147,,reading_high.co2 < 13.5  # wiki: GAS_WIKI §7.6
-K0131,labs/gaslab/gaslab/resolution.py,574,1f5969697a,,and reading_high.hc > 100  # wiki: GAS_WIKI §7.6
-K0132,labs/gaslab/gaslab/resolution.py,575,43a9c25388,,and reading_high.co > 0.5  # wiki: GAS_WIKI §7.6
-K0133,labs/gaslab/gaslab/resolution.py,576,623b505d1c,,and reading_high.o2 > 0.5  # wiki: GAS_WIKI §7.6
-K0134,labs/gaslab/gaslab/resolution.py,580,df13a95d9f,,reading.co2 < 13.5  # wiki: GAS_WIKI §7.6
-K0135,labs/gaslab/gaslab/resolution.py,581,6ab64f86b3,,and reading.hc > 100  # wiki: GAS_WIKI §7.6
-K0136,labs/gaslab/gaslab/resolution.py,582,70ca337d7c,,and reading.co > 0.5  # wiki: GAS_WIKI §7.6
-K0137,labs/gaslab/gaslab/resolution.py,583,973fd50abe,,and reading.o2 > 0.5  # wiki: GAS_WIKI §7.6
-K0138,labs/gaslab/gaslab/resolution.py,616,8d394070f9,NON_DOMAIN,return len(candidates) <= 1
+K0110,labs/gaslab/gaslab/resolution.py,509,3a943bcc34,,150 <= reading.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0111,labs/gaslab/gaslab/resolution.py,510,c5cf545f8f,,and 150 <= reading_high.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0112,labs/gaslab/gaslab/resolution.py,512,3106b647e5,,and 1.0 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0113,labs/gaslab/gaslab/resolution.py,517,3843a77a0e,,and reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0114,labs/gaslab/gaslab/resolution.py,519,a6b750baf0,,and reading.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0115,labs/gaslab/gaslab/resolution.py,520,8883679e4a,,and reading_high.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0116,labs/gaslab/gaslab/resolution.py,521,32637e2bf6,,and 0.995 <= lchem_idle <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0117,labs/gaslab/gaslab/resolution.py,522,bb7cdc8b2d,,and 0.995 <= lchem_high <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0118,labs/gaslab/gaslab/resolution.py,526,ecd24a874d,,reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0119,labs/gaslab/gaslab/resolution.py,527,5fdc31f763,,and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0120,labs/gaslab/gaslab/resolution.py,528,9e54402ee5,,and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0121,labs/gaslab/gaslab/resolution.py,552,a6f1c5f68b,,if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
+K0122,labs/gaslab/gaslab/resolution.py,569,51fe0d8b95,,14.5 <= reading_high.co2 <= 16.0  # wiki: GAS_WIKI §7.6
+K0123,labs/gaslab/gaslab/resolution.py,570,913c339176,,and reading_high.o2 < 0.5  # wiki: GAS_WIKI §7.6
+K0124,labs/gaslab/gaslab/resolution.py,571,92efc423dc,,and reading_high.co < 0.2  # wiki: GAS_WIKI §7.6
+K0125,labs/gaslab/gaslab/resolution.py,572,9763b567e0,,and reading_high.hc < 35  # wiki: GAS_WIKI §7.6
+K0126,labs/gaslab/gaslab/resolution.py,576,bf722a0e1f,,13.5 <= reading.co2 <= 14.5  # wiki: GAS_WIKI §7.6
+K0127,labs/gaslab/gaslab/resolution.py,577,d9e7671d63,,and 0.3 <= reading.o2 <= 0.7  # wiki: GAS_WIKI §7.6
+K0128,labs/gaslab/gaslab/resolution.py,578,76970d7941,,and 0.5 <= reading.co <= 0.9  # wiki: GAS_WIKI §7.6
+K0129,labs/gaslab/gaslab/resolution.py,579,2e84713f80,,and 75 <= reading.hc <= 125  # wiki: GAS_WIKI §7.6
+K0130,labs/gaslab/gaslab/resolution.py,583,4dda414147,,reading_high.co2 < 13.5  # wiki: GAS_WIKI §7.6
+K0131,labs/gaslab/gaslab/resolution.py,584,1f5969697a,,and reading_high.hc > 100  # wiki: GAS_WIKI §7.6
+K0132,labs/gaslab/gaslab/resolution.py,585,43a9c25388,,and reading_high.co > 0.5  # wiki: GAS_WIKI §7.6
+K0133,labs/gaslab/gaslab/resolution.py,586,623b505d1c,,and reading_high.o2 > 0.5  # wiki: GAS_WIKI §7.6
+K0134,labs/gaslab/gaslab/resolution.py,590,df13a95d9f,,reading.co2 < 13.5  # wiki: GAS_WIKI §7.6
+K0135,labs/gaslab/gaslab/resolution.py,591,6ab64f86b3,,and reading.hc > 100  # wiki: GAS_WIKI §7.6
+K0136,labs/gaslab/gaslab/resolution.py,592,70ca337d7c,,and reading.co > 0.5  # wiki: GAS_WIKI §7.6
+K0137,labs/gaslab/gaslab/resolution.py,593,973fd50abe,,and reading.o2 > 0.5  # wiki: GAS_WIKI §7.6
+K0138,labs/gaslab/gaslab/resolution.py,626,8d394070f9,NON_DOMAIN,return len(candidates) <= 1
 K0139,labs/gaslab/gaslab/rule_engine.py,133,d527df0c78,,volumetric_sum < 14.0  # wiki: GAS_WIKI §6.1; GAS_WIKI §7.7 reachability table
 K0140,labs/gaslab/gaslab/rule_engine.py,135,8e38b47de4,,and reading.co + reading.co2 > 6.0
 K0141,labs/gaslab/gaslab/rule_engine.py,136,32a436854b,,"and reading.hc <= hc_bounds.get(""max"", 100)  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max"
@@ -229,3 +229,7 @@ K0227,labs/gaslab/gaslab/rule_engine.py,410,388b26bb70,,").get(""max"", 2.6)  # 
 K0228,labs/gaslab/gaslab/rule_engine.py,497,4f94b574d6,,"lchem < collision.get(""rich_lambda_ndir_max"", 1.19)  # wiki: GAS_WIKI §7.6 — NDIR λ 0.89–1.19"
 K0229,labs/gaslab/gaslab/rule_engine.py,498,8efc174440,,"and reading.hc > collision.get(""rich_ndir_hc_min"", 1000)  # wiki: GAS_WIKI §7.6 — HC > 1000 ppm"
 K0230,labs/gaslab/gaslab/rule_engine.py,501,4ec28d3668,,"and reading.co > collision.get(""rich_co_min"", 0.5)  # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — CO > 0.5 %"
+K0231,labs/gaslab/gaslab/resolution.py,499,d10b09c08b,,100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0232,labs/gaslab/gaslab/resolution.py,500,bef7d85120,,"and (fuel_trim is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
+K0233,labs/gaslab/gaslab/resolution.py,504,76bc6535f4,,"and 0.98 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
+K0234,labs/gaslab/gaslab/resolution.py,505,061d7bf6a9,,and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
