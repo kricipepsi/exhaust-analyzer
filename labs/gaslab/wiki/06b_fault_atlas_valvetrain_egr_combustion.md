@@ -128,7 +128,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 | `RICH_MISFIRE` | CO > 1 % AND O₂ > 2 % AND triangle valid | collision | any |
 | `EXHAUST_AIR_LEAK` | high O₂ with CO + CO₂ below about 15 % (air dilution, Bridge TSN 17); the triangle sum alone is no leak flag | HC normal; STFT/probe test | any |
 | `HIGH_COMBUSTION_TEMP` | NOₓ > 1000 under load | other gases normal | any |
-| `CATALYST_NOT_LIGHTING_OFF` | HC 75–125 + CO 0.5–0.9 at stoich λ | dual-idle delta | has_catalyst |
+| `CATALYST_NOT_LIGHTING_OFF` | HC 75–400 + CO 0.5–2.0 at stoich λ | dual-idle delta | has_catalyst |
 | `CATALYST_OVERWHELMED` | all four gases off + NOₓ > 500 | multi-fault | has_catalyst |
 | `SAMPLE_INVALID` | triangle ∉ [14, 18] | always halts | any |
 | `TIMING_OVER_ADVANCED` | NOₓ very high at 2500, others normal | pinging audible | any |

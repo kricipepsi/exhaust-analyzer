@@ -233,3 +233,4 @@ K0231,labs/gaslab/gaslab/resolution.py,553,d10b09c08b,,100 <= reading.hc <= 150 
 K0232,labs/gaslab/gaslab/resolution.py,554,bef7d85120,,"and (fuel_trim is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
 K0233,labs/gaslab/gaslab/resolution.py,558,76bc6535f4,,"and 0.98 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)"
 K0234,labs/gaslab/gaslab/resolution.py,559,061d7bf6a9,,and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
+K0235,labs/gaslab/gaslab/rule_engine.py,24,5cfe8c6124,,"""hc"": 412.5, ""co"": 0.55, ""co2"": 5.0, ""o2"": 1.45, ""nox"": 100.0, ""lambda"": 0.165,"

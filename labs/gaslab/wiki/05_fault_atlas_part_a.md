@@ -124,7 +124,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 **FAULT_NORMAL_OPERATION** INDICATES **NORMAL_OPERATION** — healthy idle, all gases in window
 **FAULT_NORMAL_OPERATION** IS **FALLBACK** (match_class) — emitted by absence of any matching fault
 **FAULT_RICH_MIXTURE** INDICATES **RICH_MIXTURE** — CO > 1.5 %, O₂ < 0.5 %, λ < 0.97
-**FAULT_LEAN_MIXTURE** INDICATES **LEAN_MIXTURE** — CO < 0.1 %, O₂ > 2.5 %, λ > 1.05
+**FAULT_LEAN_MIXTURE** INDICATES **LEAN_MIXTURE** — CO ≤ 0.5 %, O₂ > 2.5 %, λ > 1.05
 **FAULT_IGNITION_MISFIRE** INDICATES **IGNITION_MISFIRE** — HC > 1000, O₂ > 3.0 %, NOₓ < 50
 **FAULT_IGNITION_MISFIRE** VERIFIED_BY **RULE_MASKING** (priority 85, DEFINITIVE)
 **FAULT_LEAN_MISFIRE** INDICATES **LEAN_MISFIRE** — HC 200–600, CO < 0.2 %, O₂ > 4 %, λ > 1.15
@@ -133,7 +133,7 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 **FAULT_EXHAUST_AIR_LEAK** INDICATES **EXHAUST_AIR_LEAK** — triangle sum outside valid range, λ false-lean
 **FAULT_EXHAUST_AIR_LEAK** DISAMBIGUATED_BY **CONCEPT_LEAK_VS_SAMPLING** and **TEST_PROBE_OCCLUSION**
 **FAULT_HIGH_COMBUSTION_TEMP** INDICATES **HIGH_COMBUSTION_TEMP** — NOₓ > 1000 under load, all other gases normal
-**FAULT_CATALYST_NOT_LIGHTING_OFF** INDICATES **CATALYST_NOT_LIGHTING_OFF** — HC 75–125, CO 0.5–0.9, weak conversion
+**FAULT_CATALYST_NOT_LIGHTING_OFF** INDICATES **CATALYST_NOT_LIGHTING_OFF** — HC 75–400, CO 0.5–2.0, weak conversion
 **FAULT_CATALYST_NOT_LIGHTING_OFF** GATED_BY **emissions.has_catalyst = true**
 **FAULT_CATALYST_NOT_LIGHTING_OFF** DISAMBIGUATED_BY **TEST_DUAL_IDLE_CATALYST** (weak vs dead)
 **FAULT_CATALYST_OVERWHELMED** INDICATES **CATALYST_OVERWHELMED** — HC > 200, CO > 1.0, NOₓ > 500
@@ -141,10 +141,10 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 **FAULT_CATALYST_OVERWHELMED** ROUTES_TO **COMLab** — multi-fault escalation
 **FAULT_SAMPLE_INVALID** INDICATES **SAMPLE_INVALID** — triangle sum outside [14, 18]
 **FAULT_SAMPLE_INVALID** VERIFIED_BY **GATE_TRIANGLE** (DEFINITIVE)
-**FAULT_TIMING_OVER_ADVANCED** INDICATES **TIMING_OVER_ADVANCED** — clean idle, NOₓ spikes at 2500 RPM (> 1200 ppm)
+**FAULT_TIMING_OVER_ADVANCED** INDICATES **TIMING_OVER_ADVANCED** — clean idle; NOₓ 0–80 ppm at 2500 RPM no load with a lit TWC (tailpipe NOₓ > 500 ppm needs road load or a failed TWC)
 **FAULT_TIMING_OVER_ADVANCED** DISAMBIGUATED_BY **RPM-dependence** — distinct from FAULT_HIGH_COMBUSTION_TEMP and CAM_TIMING_* family
 **FAULT_TIMING_OVER_ADVANCED** CONSUMES **GasLabDnaView.cylinder_count** via `inferred_misfiring_cylinder_count`
-**FAULT_TIMING_RETARDED** INDICATES **TIMING_RETARDED** — HC 300–800, NOₓ near zero, λ ≈ 1 (closed loop)
+**FAULT_TIMING_RETARDED** INDICATES **TIMING_RETARDED** — HC 0–150, NOₓ near zero, λ ≈ 1 (closed loop)
 **FAULT_TIMING_RETARDED** DISAMBIGUATED_BY **ignition-retard** vs **cam-retard** (routes to CAM_TIMING_RETARDED_MAP/_MAF)
 **FAULT_O2_SENSOR_BIASED_LOW** INDICATES **O2_SENSOR_BIASED_LOW** — λ(chem) rich, ECU perceives lean, Δλ ≈ 0.15–0.23
 **FAULT_O2_SENSOR_BIASED_LOW** VERIFIED_BY **RULE_LAMBDA_MISMATCH** (DEFINITIVE when fires)
@@ -160,17 +160,17 @@ source: "labs/gaslab/wiki/05_fault_atlas_part_a.md"
 
 - **FAULT_NORMAL_OPERATION** — `NORMAL_OPERATION`, FALLBACK. HC 0–35, CO 0–0.3 %, CO₂ 14.5–16 %, O₂ 0–0.5 %, NOₓ ≤ 50, λ 0.97–1.03. Consumer: `rule_engine.classify` (default output).
 - **FAULT_RICH_MIXTURE** — `RICH_MIXTURE`, SPECIFIC. CO > 1.5 %, O₂ < 0.5 %, λ < 0.97. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_LEAN_MIXTURE** — `LEAN_MIXTURE`, SPECIFIC. CO < 0.1 %, O₂ > 2.5 %, λ > 1.05. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_LEAN_MIXTURE** — `LEAN_MIXTURE`, SPECIFIC. CO ≤ 0.5 %, O₂ > 2.5 %, λ > 1.05. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_IGNITION_MISFIRE** — `IGNITION_MISFIRE`, DEFINITIVE (via RULE_MASKING). HC > 1000, O₂ > 3.0 %, NOₓ < 50. Consumer: `rule_engine._definitive_match` (priority 85).
 - **FAULT_LEAN_MISFIRE** — `LEAN_MISFIRE`, SPECIFIC. HC 200–600, CO < 0.2 %, O₂ > 4 %, λ > 1.15. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_RICH_MISFIRE** — `RICH_MISFIRE`, DEFINITIVE (via RULE_COLLISION). CO+O₂ both high, triangle ≈ 15 %. Consumer: `rule_engine._definitive_match` (priority 80).
 - **FAULT_EXHAUST_AIR_LEAK** — `EXHAUST_AIR_LEAK`, SPECIFIC. Triangle inside [14,18] (air raises O₂ as it lowers CO+CO₂), O₂ high, HC/CO normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_HIGH_COMBUSTION_TEMP** — `HIGH_COMBUSTION_TEMP`, SPECIFIC. NOₓ > 1000 under load, all other gases normal. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_CATALYST_NOT_LIGHTING_OFF** — `CATALYST_NOT_LIGHTING_OFF`, SPECIFIC. HC 75–125, CO 0.5–0.9, λ ≈ 1.0. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_CATALYST_NOT_LIGHTING_OFF** — `CATALYST_NOT_LIGHTING_OFF`, SPECIFIC. HC 75–400, CO 0.5–2.0, λ ≈ 1.0. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_CATALYST_OVERWHELMED** — `CATALYST_OVERWHELMED`, SPECIFIC. Multi-fault escalation to COMLab. Gated by `has_catalyst`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_SAMPLE_INVALID** — `SAMPLE_INVALID`, DEFINITIVE (via GATE_TRIANGLE). Triangle sum outside [14,18]. Consumer: `gaslab.validity_gates.sample_validity`.
-- **FAULT_TIMING_OVER_ADVANCED** — `TIMING_OVER_ADVANCED`, SPECIFIC. Clean idle, NOₓ spike at 2500 RPM > 1200. RPM-dependent; distinct from CAM_TIMING_* family. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_TIMING_RETARDED** — `TIMING_RETARDED`, SPECIFIC. HC 300–800, NOₓ near zero, λ ≈ 1 (closed loop). Ignition-retard; distinct from cam-retard. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_TIMING_OVER_ADVANCED** — `TIMING_OVER_ADVANCED`, SPECIFIC. Clean idle; NOₓ 0–80 ppm at 2500 RPM no load with a lit TWC. RPM-dependent; distinct from CAM_TIMING_* family. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_TIMING_RETARDED** — `TIMING_RETARDED`, SPECIFIC. HC 0–150, NOₓ near zero, λ ≈ 1 (closed loop). Ignition-retard; distinct from cam-retard. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_O2_SENSOR_BIASED_LOW** — `O2_SENSOR_BIASED_LOW`, SPECIFIC→DEFINITIVE (via RULE_LAMBDA_MISMATCH). λ(chem) rich, ECU lean, Δλ 0.15–0.23. Consumer: `rule_engine._definitive_match`.
 - **FAULT_O2_SENSOR_BIASED_HIGH** — `O2_SENSOR_BIASED_HIGH`, SPECIFIC→DEFINITIVE (via RULE_LAMBDA_MISMATCH). λ(chem) lean, ECU rich. Consumer: `rule_engine._definitive_match`.
 - **FAULT_WORN_ENGINE** — `WORN_ENGINE`, CATCH_ALL. Flat lazy at both speeds, no RPM cleanup. Consumer: `rule_engine._candidate_rank` (last-ranked fallback).

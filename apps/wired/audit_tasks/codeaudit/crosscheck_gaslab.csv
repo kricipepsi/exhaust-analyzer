@@ -214,3 +214,4 @@ GK0221,labs/gaslab/gaslab/resolution.py,553,HC,100 – 150,ppm,"WORN_PISTON_RING
 GK0222,labs/gaslab/gaslab/resolution.py,554,HC,< 150,ppm,"WORN_PISTON_RINGS rise arm, idle, no fuel trim (WORN_ENGINE idle band starts at 150)",W0648,150–300,,MATCH,code bound is the WORN_ENGINE idle floor (T-AUD-989 R2)
 GK0223,labs/gaslab/gaslab/resolution.py,558,lambda,0.98 – 1.03,-,"WORN_PISTON_RINGS, 2500 rpm (963-Q12 rise arm)",W0596,0.98–1.03,,MATCH,
 GK0224,labs/gaslab/gaslab/resolution.py,559,fuel trims,≤ -12.0,%,"WORN_PISTON_RINGS, 2500 rpm (963-Q12 rise arm)",W0597,≤ −12,,MATCH,
+GK0225,labs/gaslab/gaslab/rule_engine.py,24,ranking scale widths,"hc 412.5, co 0.55, co2 5.0, o2 1.45, nox 100.0, lambda 0.165",-,non-catch-all median signature widths frozen at 02fff193 (T-AUD-987),,,,CODE_ONLY,T-AUD-987: ranking algorithm scale; no wiki value
