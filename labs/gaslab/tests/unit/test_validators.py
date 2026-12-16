@@ -160,6 +160,8 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("INCOMPLETE_COMBUSTION", "RICH_MISFIRE"),  # collision rule: CO>0.45 + O2>2% → RICH_MISFIRE; O2<2% → INCOMPLETE_COMBUSTION
         ("COOLANT_LEAK_INTERNAL", "IGNITION_MISFIRE"),  # coolant rule (pri-87) fires before masking (pri-85); block_test gate
         ("COOLANT_LEAK_INTERNAL", "INCOMPLETE_COMBUSTION"),  # coolant rule (pri-87) fires before bound matching; block_test gate
+        ("COOLANT_LEAK_INTERNAL", "RICH_MISFIRE"),  # T-AUD-974: coolant rule (pri-87) fires before collision; block_test gate
+        ("IGNITION_MISFIRE", "RICH_MISFIRE"),  # T-AUD-974 R3: masking (co <= IGNITION co max 2.6) → IGNITION; above it collision → RICH
     }
     # Near-identical specificity (ratio ≥ 0.98) — these three faults share
     # very similar tailpipe signatures.  Technicians distinguish them via
@@ -206,6 +208,9 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("EGR_STUCK_CLOSED", "TIMING_OVER_ADVANCED"),
         ("EGR_STUCK_OPEN", "IGNITION_MISFIRE"),
         ("EGR_STUCK_OPEN", "INCOMPLETE_COMBUSTION"),
+        # T-AUD-974: the RICH_MISFIRE co min 0.5 meets the EGR_STUCK_OPEN co max 0.5 (the co == 0.5 face); no rule
+        # resolves it there. EGR_STUCK_OPEN co max is T-AUD-982.
+        ("EGR_STUCK_OPEN", "RICH_MISFIRE"),
         ("HIGH_COMBUSTION_TEMP", "TIMING_OVER_ADVANCED"),
     }
     assert set(truly_unresolved) == gate_exposed_t_aud_934, (

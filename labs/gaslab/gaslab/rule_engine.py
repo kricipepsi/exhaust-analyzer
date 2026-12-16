@@ -288,8 +288,16 @@ def _matching_fault_candidates(
     faults = ontology.get("faults", {})
     values = _signature_values(reading)
     candidates: list[str] = []
+    collision = ontology.get("reasoning_grammar", {}).get("collision_rule", {})
+    # T-AUD-974 (correction 1 S2): the box obeys the collision rule's HC gate — at λ >= 1.0 a rich misfire needs HC high
+    rich_box_gated = (
+        values["lambda"] >= collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
+        and reading.hc <= collision.get("rich_ndir_hc_min", 1000)  # wiki: GAS_WIKI §7.6 — HC > 1000 ppm
+    )
 
     for name, entry in faults.items():
+        if name == ChemicalSignature.RICH_MISFIRE.value and rich_box_gated:
+            continue
         if name in ("SAMPLE_INVALID", "COOLANT_LEAK_INTERNAL"):
             continue  # grammar-gated — requires external context (block_test) not available in bound matching
         if entry.get("requires_dtc"):
@@ -396,6 +404,10 @@ def _definitive_match(
         reading.hc > masking.get("hc_threshold", 1000)  # wiki: GAS_WIKI §8.4
         and reading.o2 > masking.get("o2_threshold", 3.0)  # wiki: GAS_WIKI §8.4
         and reading.nox < masking.get("nox_threshold", 50)  # wiki: GAS_WIKI §8.4
+        # T-AUD-974 R3: above the IGNITION_MISFIRE co max the reading goes on to the collision rule (rich misfire)
+        and reading.co <= ontology.get("faults", {}).get("IGNITION_MISFIRE", {}).get("signature", {}).get(
+            "co", {}
+        ).get("max", 2.6)  # wiki: GAS_WIKI §7.4 — CO 0–2.6 %
     ):
         # T-GASA-9 (F-C2-12): §4.8 states no cylinder gate; GASWIKI-05's cylinder count is an estimate only.
         return ChemicalSignature.IGNITION_MISFIRE, validity  # wiki: GASWIKI-04 §4.8 — override any LEAN verdict
@@ -476,9 +488,17 @@ def _definitive_match(
             and not _is_undiluted_lean_mixture(reading, engine_state, ontology)  # T-AUD-971 R4: compensated intake leak
         ):
             return ChemicalSignature.EXHAUST_AIR_LEAK, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
+        lchem = lambda_chem(reading)
         if (
-            lambda_chem(reading) < collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
-            and reading.co > collision.get("rich_co_min", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
+            (
+                lchem < collision.get("rich_lambda_max", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0
+                # T-AUD-974 R2 (963-Q10): NDIR under-counts HC, so a rich misfire can read λ up to 1.19, only with HC high
+                or (
+                    lchem < collision.get("rich_lambda_ndir_max", 1.19)  # wiki: GAS_WIKI §7.6 — NDIR λ 0.89–1.19
+                    and reading.hc > collision.get("rich_ndir_hc_min", 1000)  # wiki: GAS_WIKI §7.6 — HC > 1000 ppm
+                )
+            )
+            and reading.co > collision.get("rich_co_min", 0.5)  # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — CO > 0.5 %
         ):
             return ChemicalSignature.RICH_MISFIRE, validity  # T-GASA-2 (F-C2-2): the triangle gate's validity
 

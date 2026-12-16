@@ -2,7 +2,7 @@
 
 wiki:
 - GASWIKI-04 §4.9: inside CO > tier_max and O2 > 2.0 %, CO + CO2 < ~15 % with HC normal -> EXHAUST_AIR_LEAK.
-- GASWIKI-05 FAULT_RICH_MISFIRE: CO > 1.0 %, O2 > 2.0 %, lambda < 1.0 -> RICH_MISFIRE.
+- GASWIKI-05 FAULT_RICH_MISFIRE: CO > 0.5 % (T-AUD-974, GAS_WIKI §7.6), O2 > 2.0 %, lambda < 1.0 -> RICH_MISFIRE.
 - GASWIKI-05 FAULT_EXHAUST_AIR_LEAK: HC normal (<= 100 ppm).
 """
 
@@ -83,14 +83,15 @@ def test_c1e_low_hc_at_co_plus_co2_exact_15_0_is_not_exhaust_air_leak(ontology: 
     assert chem != ChemicalSignature.EXHAUST_AIR_LEAK
 
 
-def test_c1f_high_hc_rich_at_co_exact_1_0_is_not_rich_misfire(ontology: dict) -> None:
-    """C1(f): HC > 100, entry gate, CO == 1.0 exactly, lambda < 1.0 -> not RICH_MISFIRE.
+def test_c1f_high_hc_rich_at_co_exact_0_5_is_not_rich_misfire(ontology: dict) -> None:
+    """C1(f): HC > 100, entry gate, CO == 0.5 exactly, lambda < 1.0 -> not RICH_MISFIRE.
 
-    Kills dropping or loosening `co > 1.0` (GASWIKI-05 FAULT_RICH_MISFIRE).
+    Kills dropping or loosening `co > 0.5` (GAS_WIKI §7.6 FAULT_RICH_MISFIRE; T-AUD-974 moved it from 1.0).
+    hc=2500 keeps lambda < 1.0 at CO 0.5, so both lambda gates of the rich arm are open.
     nox=150 keeps Step 3 RICH_MISFIRE (nox <= 100) from matching on fall-through.
     """
-    reading = GasReading(hc=2000, co=1.0, co2=12.0, o2=2.1, nox=150)
-    assert reading.co == 1.0  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — strict > 1.0 boundary
+    reading = GasReading(hc=2500, co=0.5, co2=12.0, o2=2.1, nox=150)
+    assert reading.co == 0.5  # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — strict > 0.5 boundary
     assert lambda_chem(reading) < 1.0
     chem, _ = classify(reading, DNA, EngineStateBucket.STABILIZED_IDLE, ontology)
     assert chem != ChemicalSignature.RICH_MISFIRE

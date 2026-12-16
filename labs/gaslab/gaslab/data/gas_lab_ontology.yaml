@@ -40,8 +40,9 @@ reasoning_grammar:
       CO > tier_max and O2 > 2.0 % is physically impossible in a single balanced
       combustion event.  First, CO + CO2 < 15.0 % with HC Normal (<= 100 ppm)
       emits EXHAUST_AIR_LEAK (air dilution, GASWIKI-04 §4.9, GASWIKI-05
-      FAULT_EXHAUST_AIR_LEAK).  Otherwise, lambda_chem < 1.0 and CO > 1.0 %
-      emits RICH_MISFIRE (GASWIKI-05 FAULT_RICH_MISFIRE).  Otherwise the
+      FAULT_EXHAUST_AIR_LEAK).  Otherwise, CO > 0.5 % with lambda_chem < 1.0,
+      or with lambda_chem < 1.19 and HC > 1000 ppm (NDIR under-read, T-AUD-974),
+      emits RICH_MISFIRE (GAS_WIKI §7.6 FAULT_RICH_MISFIRE).  Otherwise the
       collision rule returns nothing and classify continues.  Each return keeps
       the triangle gate's sample_validity (T-GASA-2).
     co_tier_max: 0.3              # vocab: GAS_VOCABULARY §10.2 — Euro 4 with cat; legal idle CO 0.3 % (T-GASA-17 S001)
@@ -49,7 +50,9 @@ reasoning_grammar:
     o2_threshold: 2.0             # wiki: GAS_WIKI §8.5
     leak_co_co2_max: 15.0         # wiki: GASWIKI-04 §4.9 — CO + CO2 < ~15 % air dilution -> EXHAUST_AIR_LEAK
     rich_lambda_max: 1.0          # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — lambda < 1.0
-    rich_co_min: 1.0              # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — CO > 1.0 %
+    rich_co_min: 0.5              # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — CO > 0.5 %; T-AUD-974
+    rich_lambda_ndir_max: 1.19    # wiki: GAS_WIKI §7.6 — NDIR analyser can read λ 0.89–1.19 (only with HC > rich_ndir_hc_min); T-AUD-974
+    rich_ndir_hc_min: 1000        # wiki: GAS_WIKI §7.6 — HC high (> 1000 ppm); T-AUD-974
     hc_max: 100                   # wiki: GAS_WIKI §7.7 — EXHAUST_AIR_LEAK requires HC Normal; vocab: GAS_VOCABULARY §10.1 normal_borderline.max
 
   masking_rule:
@@ -57,6 +60,8 @@ reasoning_grammar:
     description: >
       High HC + high O2 + low NOx → IGNITION_MISFIRE override.
       No combustion means no heat, killing NOx despite the air looking lean.
+      Only while CO <= the IGNITION_MISFIRE co max; above it the reading goes on
+      to the collision rule (a global rich misfire, T-AUD-974).
     hc_threshold: 1000        # vocab: GAS_VOCABULARY §10.1 — ignition_misfire_floor
     o2_threshold: 3.0         # wiki: GAS_WIKI §8.4
     nox_threshold: 50         # vocab: GAS_VOCABULARY §10.5 — misfire_suppression max
@@ -137,8 +142,8 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 1000, max: 20000 }  # vocab: GAS_VOCABULARY §10.1 ignition_misfire_floor
-      co:  { min: 0.0,  max: 0.5 }    # wiki: GAS_WIKI §7.4 — normal–low
-      co2: { min: 0.0,  max: 10.0 }   # wiki: GAS_WIKI §7.4 — < 10 %
+      co:  { min: 0.0,  max: 2.6 }    # wiki: GAS_WIKI §7.4 — CO 0–2.6 % (a closed-loop catalyst car chases the O₂); T-AUD-974
+      co2: { min: 0.0,  max: 14.0 }   # wiki: GAS_WIKI §7.4 — below the 14.5–15.5 % baseline; T-AUD-974
       o2:  { min: 3.0,  max: 22.0 }   # wiki: GAS_WIKI §7.4 — > 3.0 %
       nox: { min: 0,    max: 50 }     # vocab: GAS_VOCABULARY §10.5 misfire_suppression
       lambda: { min: 1.0, max: 2.5 }  # wiki: GAS_WIKI §7.4 — ≥ 1.0 (false-lean)
@@ -161,11 +166,11 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature:
       hc:  { min: 300, max: 20000 }   # wiki: GAS_WIKI §7.6 — high, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
-      co:  { min: 1.0, max: 15.0 }    # wiki: GAS_WIKI §7.6 — > 1.0 %
+      co:  { min: 0.5, max: 15.0 }    # wiki: GAS_WIKI §7.6 — > 0.5 % (0.5–1.5 % one-cylinder rich leak); T-AUD-974
       co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.6 — low
       o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.6 — > 2.0 %
       nox: { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.6 — low
-      lambda: { min: 0.5, max: 1.0 }  # wiki: GAS_WIKI §7.6 — < 1.0
+      lambda: { min: 0.5, max: 1.19 } # wiki: GAS_WIKI §7.6 — NDIR analyser can read λ 0.89–1.19; T-AUD-974
 
   # --- §7.7 ----------------------------------------------------------------
   EXHAUST_AIR_LEAK:
