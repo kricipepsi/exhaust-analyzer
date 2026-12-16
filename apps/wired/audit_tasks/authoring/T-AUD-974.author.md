@@ -34,3 +34,4 @@ T-AUD-974: IGNITION_MISFIRE and RICH_MISFIRE at their 963-Q09/Q10 bounds, overla
 skipped, plan-gated: Plan REQUIRED.
 
 ### Correction history ###
+- 2026-12-16 plan approved with correction 1: S1 upheld (gate_exposed set); S2 ordered (bound-matching filter for RICH_MISFIRE at lambda >= 1.0 without hc > 1000). Opus 5.5 plan review (first run timed out at 30 min, re-run medium) RETHINK: filter must sit in _matching_fault_candidates so ranking.py sees it; folded in. Pre-existing ranking.py gap registered as T-AUD-991. Lost: leave S2 to T-AUD-987.
