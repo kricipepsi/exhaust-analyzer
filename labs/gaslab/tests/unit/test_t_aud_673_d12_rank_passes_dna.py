@@ -24,6 +24,10 @@ def test_ranked_candidates_agree_with_classify() -> None:
     ontology = load_ontology()
     # T-AUD-975: the reading is also RICH_MIXTURE; a positive fuel trim picks O2_SENSOR_BIASED_LOW
     chem, _ = classify(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology, fuel_trim=15.0)
-    ranked = [c.signature for c in rank_candidates(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology)]
+    # T-AUD-991: rank_candidates applies the same trim rule, so it gets the same trim
+    ranked = [
+        c.signature
+        for c in rank_candidates(reading, _DNA_WB, EngineStateBucket.STABILIZED_IDLE, ontology, fuel_trim=15.0)
+    ]
     assert chem == ChemicalSignature.O2_SENSOR_BIASED_LOW
     assert ChemicalSignature.O2_SENSOR_BIASED_LOW in ranked
