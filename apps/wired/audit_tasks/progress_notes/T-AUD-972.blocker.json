@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-972",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-972_catalyst_failed_box_963_972(3).md",
+  "date": "2026-12-16",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "R2 (a) says R1 makes the collision audit gain the CNLO/TIMING_RETARDED pair; the pair is already expected at BASE, and R1 makes the audit lose it (specificity ratio 0.97 -> 0.36).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-972_catalyst_failed_box_963_972(3).md:57",
+      "task_says": "two tests fail: (a) `test_validators.py::test_collision_audit_no_unresolved_overlaps` gains the pair",
+      "tree_says": "labs/gaslab/tests/unit/test_validators.py:202:        (\"CATALYST_NOT_LIGHTING_OFF\", \"TIMING_RETARDED\"),  [inside gate_exposed_t_aud_934 at BASE 09db1cd9]; R1 copy: \"6 overlapping pairs have no resolution path ... Pairs: [('CATALYST_OVERWHELMED', 'GDI_INTAKE_VALVE_CARBON'), ('COOLANT_LEAK_INTERNAL', 'EGR_STUCK_OPEN'), ('EGR_STUCK_CLOSED', 'TIMING_OVER_ADVANCED'), ('EGR_STUCK_OPEN', 'IGNITION_MISFIRE'), ('EGR_STUCK_OPEN', 'INCOMPLETE_COMBUSTION'), ('HIGH_COMBUSTION_TEMP', 'TIMING_OVER_ADVANCED')]\"",
+      "settling_command": "grep -n '(\"CATALYST_NOT_LIGHTING_OFF\", \"TIMING_RETARDED\")' labs/gaslab/tests/unit/test_validators.py; cd C:/4DApp/recheck/T-AUD-972/labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/unit/test_validators.py::test_collision_audit_no_unresolved_overlaps",
+      "settling_output": "202:        (\"CATALYST_NOT_LIGHTING_OFF\", \"TIMING_RETARDED\"),\nE       AssertionError: 6 overlapping pairs have no resolution path (specificity ratio >= 0.95). ... (CNLO/TIMING_RETARDED absent)",
+      "severity": "soft",
+      "chosen_interpretation": "Plan removes the pair from gate_exposed_t_aud_934 (its comment: 'a resolved pair must leave this set'), with the specificity-gap reason in a comment; no REASONING_RESOLVED entry. Cowork can change this in the plan review before any edit.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline: clean tree, branch audit-T-AUD-fixes-20261211, BASE 09db1cd9, gaslab 452 passed, 1 skipped, 4 deselected",
+    "R1 simulated on a copy under C:/4DApp/recheck/T-AUD-972: 2 failed, 450 passed; causes of both failures measured",
+    "Probe move simulated: 1 failed, 451 passed (only the expected-set entry left)",
+    "Grid verdict-flip census BASE vs R1 (71 280 readings) and 14 test readings measured in memory",
+    "Plan written in progress_notes/T-AUD-972.md, ending PLAN READY"
+  ],
+  "not_done": [
+    "No file in the clone edited except the progress note and this record",
+    "All R1-R4 edits, Verification and RESULT owed at redispatch"
+  ],
+  "cheats_declined": [
+    "Did not loosen the collision-audit assertion to a subset check",
+    "Did not bypass impl_guard with a Bash write after it refused a recheck write"
+  ],
+  "dispatch_rounds_spent": 1
+}
