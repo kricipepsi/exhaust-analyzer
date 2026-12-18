@@ -203,16 +203,13 @@ def test_ov003_ect_definitive_115():
     assert found, "OV-003: missing ect_c gt 115.0 DEFINITIVE OBD"
 
 
-def test_ov003_p0117_suggestive():
+def test_ov003_no_dtc_evidence():
+    """T-AUD-1010 (R3 re-pin; T-AUD-1009 ruling): OV-003 drops P0117 DTC evidence."""
     rs = _load_ruleset()
     rule = _rule_by_id(rs, "OV-003")
-    assert len(rule.dtc_evidence) == 1, (
-        f"OV-003: expected exactly 1 DTC evidence entry, got {len(rule.dtc_evidence)}"
+    assert rule.dtc_evidence == [], (
+        f"OV-003: expected no DTC evidence after T-AUD-1009 ruling, got {rule.dtc_evidence}"
     )
-    dtc = rule.dtc_evidence[0]
-    assert dtc.strategy == "any_match"
-    assert dtc.tier == EvidenceTier.SUGGESTIVE
-    assert "P0117" in dtc.dtc_codes, "OV-003: missing P0117 in DTC list"
 
 
 def test_ov004_ect_gating_110():
