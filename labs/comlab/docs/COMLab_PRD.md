@@ -248,6 +248,7 @@ require all four labs' data to evaluate.
 | Gate | Trigger | Error code | What the user sees on Screen 6 |
 |---|---|---|---|
 | Schema/contract drift | Pydantic ValidationError | `ERR-CONTRACT-001` (regex/range) or `ERR-CONTRACT-002` (cross-field) | "Internal payload mismatch. Please re-submit. If the error persists, your wizard version may need updating." |
+| Emissions sensor-role inconsistency | `downstream_trim_role != NONE` with `downstream_o2_present == False` (raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags) | `ERR-CONTRACT-003` | "Vehicle emissions profile inconsistency. Please re-submit. If the error persists, contact support with the session ID." |
 | Schema version mismatch | `vehicle_dna.schema_version` older than `MIN_SUPPORTED_SCHEMA_VERSION` | `ERR-ABORT-005` | "Your client app needs updating to communicate with the diagnostic engine." |
 | Sample validity (final guard) | `gas_lab_output.sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` (and GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |
 | Engine warmed (final guard) | `obd_live_data.engine_warmed == false` (and OBDLab not suppressed) | `ERR-ABORT-002` | Same wording as the OBDLab inline guard. |
@@ -410,6 +411,7 @@ copy is owned by the PRD:
 |---|---|---|
 | `ERR-CONTRACT-001` | Internal payload mismatch. | Resubmit. If it persists, the wizard app may need an update. |
 | `ERR-CONTRACT-002` | Vehicle profile inconsistency. | Resubmit. If it persists, contact support with the session ID. |
+| `ERR-CONTRACT-003` | Vehicle emissions profile inconsistency (`downstream_trim_role != NONE` with `downstream_o2_present == False`; raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags). | Resubmit. If it persists, contact support with the session ID. |
 | `ERR-ABORT-001` | Gas sample failed validity check. | Re-seat probe in tailpipe; ensure no air leak. Re-sample. |
 | `ERR-ABORT-002` | Engine not at operating temperature. | Warm engine to ≥70 °C, then re-enter trim values. |
 | `ERR-ABORT-004` | Vehicle could not be identified. | Verify the VIN was typed correctly. Try again. |

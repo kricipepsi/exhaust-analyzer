@@ -244,9 +244,12 @@ This pipeline is the HLD-level expansion of
 ### 4.1 Stage A — `lab_pipeline_aggregator.py`
 
 1. **Pydantic gate.** `OrchestratorInboundRequest(**raw_dict)`. Schema
-   violation → reject with `ERR-CONTRACT-001` (regex/range fail) or
+   violation → reject with `ERR-CONTRACT-001` (regex/range fail),
    `ERR-CONTRACT-002` (cross-field inconsistency like
-   `air_metering_strategy` not matching the air-metering booleans).
+   `air_metering_strategy` not matching the air-metering booleans), or
+   `ERR-CONTRACT-003` (`downstream_trim_role` other than `NONE` when
+   `downstream_o2_present` is `False`; raised only on the `vehicle_dna`
+   request shape; the `metadata` shape cannot carry the sensor flags).
 2. **Schema-version gate.** If `vehicle_dna.schema_version` is older than
    COMLab's `MIN_SUPPORTED_SCHEMA_VERSION` constant → `ERR-ABORT-005`.
 3. **Fatal validity gates (ordered).**
