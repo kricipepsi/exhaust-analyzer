@@ -1,0 +1,47 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1004",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1004_logic_fix_ov003_needs_coolant_chemistry_1004(2).md",
+  "date": "2026-12-18",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pin: test_overheating_rules.py::test_ov003_coolant_leak_internal_suggestive pinned OV-003 COOLANT_LEAK_INTERNAL at EvidenceTier.SUGGESTIVE and failed after R1 moved it to GATING.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1004_logic_fix_ov003_needs_coolant_chemistry_1004(2).md:51",
+      "task_says": "- **R3 Pins.** Two tests pin the SUGGESTIVE tier and fail with R1 (measured at authoring): `registry/tests/test_overheating_rules.py::test_ov003_coolant_leak_internal_suggestive` and `registry/tests/test_t_aud_1010_ov003_no_p0117.py::test_ov003_retains_ect_definitive_and_coolant_leak_suggestive`. Re-pin both to `EvidenceTier.GATING` (rename `_suggestive` -> `_gating`, fix the docstring and message) in one separate commit whose message names them; record each as a soft SCOPE finding.",
+      "tree_says": "FAILED registry/tests/test_overheating_rules.py::test_ov003_coolant_leak_internal_suggestive (AssertionError: OV-003: missing COOLANT_LEAK_INTERNAL SUGGESTIVE chemistry)",
+      "settling_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$PWD/labs/comlab C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q --tb=line labs/comlab/registry/tests/test_overheating_rules.py",
+      "settling_output": "FAILED registry/tests/test_overheating_rules.py::test_ov003_coolant_leak_internal_suggestive",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned test_ov003_coolant_leak_internal_suggestive to test_ov003_coolant_leak_internal_gating asserting EvidenceTier.GATING with updated docstring and assertion message per R3.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pin: test_t_aud_1010_ov003_no_p0117.py::test_ov003_retains_ect_definitive_and_coolant_leak_suggestive pinned OV-003 COOLANT_LEAK_INTERNAL at EvidenceTier.SUGGESTIVE and failed after R1 moved it to GATING.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1004_logic_fix_ov003_needs_coolant_chemistry_1004(2).md:51",
+      "task_says": "- **R3 Pins.** Two tests pin the SUGGESTIVE tier and fail with R1 (measured at authoring): `registry/tests/test_overheating_rules.py::test_ov003_coolant_leak_internal_suggestive` and `registry/tests/test_t_aud_1010_ov003_no_p0117.py::test_ov003_retains_ect_definitive_and_coolant_leak_suggestive`. Re-pin both to `EvidenceTier.GATING` (rename `_suggestive` -> `_gating`, fix the docstring and message) in one separate commit whose message names them; record each as a soft SCOPE finding.",
+      "tree_says": "FAILED registry/tests/test_t_aud_1010_ov003_no_p0117.py::test_ov003_retains_ect_definitive_and_coolant_leak_suggestive (AssertionError: OV-003 missing COOLANT_LEAK_INTERNAL SUGGESTIVE row)",
+      "settling_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$PWD/labs/comlab C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q --tb=line labs/comlab/registry/tests/test_t_aud_1010_ov003_no_p0117.py",
+      "settling_output": "FAILED registry/tests/test_t_aud_1010_ov003_no_p0117.py::test_ov003_retains_ect_definitive_and_coolant_leak_suggestive",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned test_ov003_retains_ect_definitive_and_coolant_leak_suggestive to test_ov003_retains_ect_definitive_and_coolant_leak_gating asserting EvidenceTier.GATING with updated docstring and assertion message per R3.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Applied R1 edits to labs/comlab/registry/rules/overheating.json",
+    "Added labs/comlab/registry/tests/test_t_aud_1004_ov003_needs_coolant_chemistry.py",
+    "Re-pinned both R3-named tests to EvidenceTier.GATING"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not weaken assertions or delete the pre-existing SUGGESTIVE tier tests"
+  ],
+  "dispatch_rounds_spent": 1
+}
