@@ -50,7 +50,7 @@ In a clean petrol burn the sum `[CO] + [CO₂] + [O₂] ≈ 14 – 17.5 %` stays
 | < 14.0 | `INVALID` | halt — `chemical_state = SAMPLE_INVALID` |
 | > 18.0 | `INVALID` | halt — likely ambient-air probe / sensor fault |
 
-This is the **only** gate that can halt evaluation outright. The sum drifts outside [14,16] only via (a) ambient-air dilution (sum rises past 16) or (b) probe-insertion failure (sum collapses or spikes to ambient). **Do not relax `SUM_VALID_MIN = 14.0`** for ethanol blends or altitude (→ CONCEPT_FUEL_ALTITUDE) — re-validate with other data instead.
+This is the **only** gate that can halt evaluation outright. The sum drifts outside [14,17.5] only via (a) ambient-air dilution (sum rises past 17.5) or (b) probe-insertion failure (sum collapses or spikes to ambient). **Do not relax `SUM_VALID_MIN = 14.0`** for ethanol blends or altitude (→ CONCEPT_FUEL_ALTITUDE) — re-validate with other data instead.
 
 ### 4.2 The dilution screen {#GATE_DILUTION}
 
@@ -236,7 +236,7 @@ Values in GASLab code that no wiki section and no source states. Each is set by 
 
 ## Core Entities
 
-- **GATE_TRIANGLE** — CO+CO₂+O₂ sum 14.0–16.0 % = VALID; 16.0–18.0 % = EXTERNAL_O2_SUSPECT; <14.0 or >18.0 = INVALID. Consumer: `gaslab.validity_gates.sample_validity`.
+- **GATE_TRIANGLE** — CO+CO₂+O₂ sum 14.0–17.5 % = VALID; 17.5–18.0 % = EXTERNAL_O2_SUSPECT; <14.0 or >18.0 = INVALID. Consumer: `gaslab.validity_gates.sample_validity`.
 - **GATE_DILUTION** — CO+CO₂ > 6 % rapid sanity check. Consumer: `gaslab.validity_gates.sample_validity`.
 - **GATE_CRANKING_SHAPE** — ambient-air signature detection (HC≈0, CO≈0, CO₂≈0.04 %, O₂≈20.9 %). Subsumed by GATE_TRIANGLE.
 - **CONCEPT_LEAK_VS_SAMPLING** — pre-cat exhaust leak vs probe-apparatus leak resolution via STFT + probe-occlusion test. Consumer: `RULE_COLLISION`, `TEST_PROBE_OCCLUSION`.
