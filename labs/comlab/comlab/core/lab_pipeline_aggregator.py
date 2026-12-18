@@ -68,6 +68,7 @@ _TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posteri
 _TIER_DEGRADED_MIN = 0.50  # wiki: 09 §CONCEPT_CONF_TIER — DEGRADED_ASSURANCE 0.50-0.80 (T-COMA-21)
 _DEFAULT_LAMBDA_TOLERANCE = 0.05  # lld: §6.1 — mask fallback when lambda_tolerance absent
 _ENGINE_WARMED_REMEDIATION_TEMP_C = 75  # wiki: 02_lab_input_contract.md §2 — warmed gate
+_ECT_OPEN_CIRCUIT_FLOOR_C = -40.0  # J1979 PID 0105 floor (OBD_VOCABULARY.md)
 
 
 class AggregatorAbort(RuntimeError):
@@ -349,7 +350,9 @@ class LabPipelineAggregator:
 
         # ERR-ABORT-002: engine not warmed (when OBD not suppressed)
         if not directive.suppress_obd_live_pids and request.obd_live_data is not None:
-            if not request.obd_live_data.engine_warmed:
+            ect = request.obd_live_data.coolant_temp_c
+            is_ect_floor = ect is not None and ect <= _ECT_OPEN_CIRCUIT_FLOOR_C
+            if not request.obd_live_data.engine_warmed and not is_ect_floor:
                 raise AggregatorAbort(
                     "ERR-ABORT-002",
                     "Engine not at operating temperature "
