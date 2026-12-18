@@ -155,14 +155,14 @@ _NON_STARTER = "will_not_start"  # the triage engine_state comlab symptom_router
 def diagnose(
     raw_inputs: dict[str, Any],
     *,
-    enable_fatal_gates: bool = False,
+    enable_fatal_gates: bool = True,
 ) -> OrchestratorFinalUIOutput:
     """Run DNALab, GASLab, optional OBDLab/DTCLab, then COMLab aggregation.
 
     Expected ``raw_inputs`` keys are ``vin``, ``triage``, ``gas``, optional
     ``obd``, optional ``dtc``, and optional technician ``overrides``. The return
-    value is the public COMLab ``OrchestratorFinalUIOutput``. Fatal gates stay
-    default-off and are forwarded only when explicitly requested.
+    value is the public COMLab ``OrchestratorFinalUIOutput``. Fatal gates are
+    default-on and forwarded to COMLab unless explicitly disabled.
     """
     with span("wired.diagnose"):
         return _diagnose(raw_inputs, enable_fatal_gates=enable_fatal_gates)

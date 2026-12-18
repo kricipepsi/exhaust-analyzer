@@ -59,7 +59,7 @@ def _reasons(meta) -> list[str]:
 
 
 def test_invalid_sample_is_scored_at_low_certainty_with_reason() -> None:
-    out = LabPipelineAggregator().process(_request("INVALID"))
+    out = LabPipelineAggregator(enable_fatal_gates=False).process(_request("INVALID"))
     meta = out.execution_meta
     assert meta.degradation_mode != "FATAL_INCOMPLETE"
     assert meta.processing_confidence_rating == "LOW_CERTAINTY"

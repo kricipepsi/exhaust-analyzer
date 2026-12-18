@@ -92,7 +92,7 @@ class LabPipelineAggregator:
         masks_yaml_path: str | Path | None = None,
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
-        enable_fatal_gates: bool = False,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
+        enable_fatal_gates: bool = True,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
     ) -> None:
         """Create aggregator with horizon injector and fault router.
 
@@ -428,7 +428,7 @@ class LabPipelineAggregator:
         )
 
         # -- Symptom routing (with optional Stage-A fatal gates) --
-        # WHY: fatal gates are default-off so legacy flag-off verdicts stay byte-identical.
+        # WHY: Stage A fatal gates are default-on per wiki/07_pipeline_stages.md §STAGE_A; pass enable_fatal_gates=False to disable.
         if self._enable_fatal_gates:
             try:
                 directive = self.run_fatal_gates_and_routing(request)
