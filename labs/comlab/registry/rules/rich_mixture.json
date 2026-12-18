@@ -99,16 +99,11 @@
     {
       "rule_id": "RM-003",
       "fault_family": "rich_mixture",
-      "description": "SAMPLE_INVALID-gated rich mixture \u2014 ensures rich mixture can still fire when sample quality is marginal, closing the SAMPLE_INVALID coverage gap",
+      "description": "SAMPLE_INVALID-gated rich mixture \u2014 gated on SAMPLE_INVALID chemistry with negative long-term fuel trim as SUGGESTIVE evidence, closing the SAMPLE_INVALID coverage gap for rich_mixture",
       "chemistry_evidence": [
         {
           "state": "SAMPLE_INVALID",
           "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        },
-        {
-          "state": "RICH_MIXTURE",
-          "tier": "DEFINITIVE",
           "wiki_ref": "GAS_VOCABULARY \u00a73"
         }
       ],

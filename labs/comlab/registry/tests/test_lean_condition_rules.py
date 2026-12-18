@@ -65,14 +65,15 @@ def test_lean_mixture_as_definitive():
 
 
 def test_timing_retarded_as_suggestive():
-    """TIMING_RETARDED must appear as SUGGESTIVE in at least one rule — closes #1 v1 gap."""
+    """LC-002 gates on LEAN_MIXTURE, so a non-GATING TIMING_RETARDED chemistry row is
+    unreachable under single-state chemistry and must stay absent (T-AUD-904)."""
     rs = _load_ruleset()
-    found = False
-    for rule in rs.rules:
-        for chem in rule.chemistry_evidence:
-            if chem.state == ChemistryState.TIMING_RETARDED and chem.tier == EvidenceTier.SUGGESTIVE:
-                found = True
-    assert found, "No rule has TIMING_RETARDED as SUGGESTIVE evidence — #1 v1 gap not closed"
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    dead = any(
+        chem.state == ChemistryState.TIMING_RETARDED
+        for chem in by_id["LC-002"].chemistry_evidence
+    )
+    assert not dead, "LC-002: dead TIMING_RETARDED chemistry row is back"
 
 
 # ---------------------------------------------------------------------------
