@@ -1,0 +1,50 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1018",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1018_data_fix_v7_viable_cases_pass_sample_gate_1018(2).md",
+  "date": "2026-12-18",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Applying R1 edits to apps/wired/v7/data/cases_petrol_v7.csv breaks the frozen V3 yardstick hash lock test (v7/tests/test_yardstick_rebind.py::test_active_v3_hash_lock_accepts_current_corpus), which fails both Verification Step 2 and Step 3. R3 explicitly rules any failing test other than a 28-case verdict re-pin a hand-back stop (b).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1018_data_fix_v7_viable_cases_pass_sample_gate_1018(2).md:47",
+      "task_says": "- **R3 Score.** Run `apps/wired/v7/run_suite.py` on `BASE` and after; paste both summary lines into the RESULT. A change in top-1 or top-3 counts is reported, not tuned. An existing test that pins one of the 28 cases' old verdict may be re-pinned in a separate commit whose message names it (a soft SCOPE finding); any other failing test is a hand-back stop (b).",
+      "tree_says": "FAILED v7/tests/test_yardstick_rebind.py::test_active_v3_hash_lock_accepts_current_corpus — fl_tasks.score_v3_yardstick.YardstickRefusalError: hash-lock refusal: V3_YARDSTICK_2026-12-12-AUD592 mismatch (csv_sha256: expected b83c649fafadbd35ba6436e8d1909f080c420dafc94475ecbfef0cea500e7526 observed 34723cd5c5a9545c3e32cea32dd4bc628d0054a6647d2e9d1e409e291bd4b48c, oracle_subset_sha256: expected 790d9984cbe1c1d47575d2041bdfe107d3eb8b60ca61e4ba3e5820ceab397054 observed dc2dd1e23780ab9faccf770fc3d3c8fffe8cecb39fb445e3c2527f4162517392).",
+      "settling_command": "cd apps/wired && PYTHONPATH=$PWD PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q v7/tests/test_yardstick_rebind.py",
+      "settling_output": "FAILED v7/tests/test_yardstick_rebind.py::test_active_v3_hash_lock_accepts_current_corpus — YardstickRefusalError: hash-lock refusal: V3_YARDSTICK_2026-12-12-AUD592 mismatch (csv_sha256 observed 34723cd5c5a9545c3e32cea32dd4bc628d0054a6647d2e9d1e409e291bd4b48c, oracle_subset_sha256 observed dc2dd1e23780ab9faccf770fc3d3c8fffe8cecb39fb445e3c2527f4162517392).",
+      "severity": "hard",
+      "blocks_first_edit": true,
+      "resolved_by": "correction 1 (2026-12-18): R4 yardstick rebind to V3_YARDSTICK_2026-12-18-AUD1018 in apps/wired/fl_tasks/score_v3_yardstick.py"
+    },
+    {
+      "class": "SCOPE",
+      "gist": "Rebinding the active V3 yardstick hash lock to accept the R1 corpus edits requires modifying apps/wired/fl_tasks/score_v3_yardstick.py (and naming a new yardstick), which is not authorised by ### Files to touch ###.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1018_data_fix_v7_viable_cases_pass_sample_gate_1018(2).md:111",
+      "task_says": "### Files to touch ### — lists only cases_petrol_v7.csv, test_t_aud_1018_viable_cases_pass_gates.py, apps/wired/tests/ (R3 re-pins only), apps/wired/v7/tests/ (R3 re-pins only), progress_notes/T-AUD-1018.md, and results/RESULT_T-AUD-1018.md.",
+      "tree_says": "apps/wired/v7/tests/test_yardstick_rebind.py imports ACTIVE_CSV_SHA256, ACTIVE_ORACLE_SUBSET_SHA256, ACTIVE_SCORER_SHA256, V3_YARDSTICK_NAME, and check_hash_lock from apps/wired/fl_tasks/score_v3_yardstick.py.",
+      "settling_command": "grep -n 'ACTIVE_CSV_SHA256' apps/wired/v7/tests/test_yardstick_rebind.py apps/wired/fl_tasks/score_v3_yardstick.py",
+      "settling_output": "apps/wired/v7/tests/test_yardstick_rebind.py:15:    ACTIVE_CSV_SHA256, imported from fl_tasks.score_v3_yardstick (not in Files to touch).",
+      "severity": "hard",
+      "blocks_first_edit": true,
+      "resolved_by": "correction 1 (2026-12-18): apps/wired/fl_tasks/score_v3_yardstick.py added to Files to touch (R4 rebind constants only)"
+    }
+  ],
+  "work_completed_before_stop": [
+    "Captured clean baseline at BASE 4ad85f7a (wired pytest: 325 passed; v7/tests: 61 passed; v7/run_suite.py: 123/275 accuracy cases passed, 44.73%).",
+    "Wrote apps/wired/v7/tests/test_t_aud_1018_viable_cases_pass_gates.py and confirmed red gate on BASE (1 failed listing all 28 ERR-ABORT-001 viable cases).",
+    "Applied all 29 R1 cell edits across 28 rows of apps/wired/v7/data/cases_petrol_v7.csv (27 P1 gas_co2 values, REAL-001 triage_engine_state=will_not_start, case_002 tag=invalid; era2_012 untouched).",
+    "Verified new test passes (1 passed), ruff check clean, pyright 0 errors, and recorded after-edit v7/run_suite.py summary (122/274 accuracy cases passed, 44.53%).",
+    "Ran full apps/wired and v7/tests suites: 325/326 passed in apps/wired and 61/62 passed in v7/tests; the sole failure in both is v7/tests/test_yardstick_rebind.py::test_active_v3_hash_lock_accepts_current_corpus."
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit apps/wired/fl_tasks/score_v3_yardstick.py outside ### Files to touch ###.",
+    "Did not weaken, skip, or modify apps/wired/v7/tests/test_yardstick_rebind.py."
+  ],
+  "dispatch_rounds_spent": 2
+}
