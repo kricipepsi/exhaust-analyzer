@@ -40,11 +40,13 @@ Every v7 case tagged `viable` passes the Stage A gates (now on by default), beca
   1. Set `gas_co2` of the 27 running cases to the value in `### Pinned values ###` (P1). Keep CO, O2, HC and NOx.
   2. The values come from two rules (Cowork, `recheck/scratch/calc1018.py`): rule 1, sum < 14 %: `gas_co2` = dry-balance CO2 at the case's `gas_lambda_measured` (`burn(L)["CO2"]`); rule 2, sum > 18 % with air O2: stoichiometric carbon diluted by air, `gas_co2` = 15.3 x (20.9 - O2) / 20.9 - CO. Do not recompute them.
   3. **REAL-001** (`non_starter`, cranking gas CO2 0.16 / O2 19.73, triage `engine_state` `running`): set `triage_engine_state` to `will_not_start`; no gas change.
-  4. **era2_012** (ERR-ABORT-002, ECT -40): no data change; T-AUD-1022 owns it.
+  4. **era2_012** (ERR-ABORT-002, ECT -40): no data change; T-AUD-1022 fixed it (done).
   5. **case_002** (`viability_note` "Cold-start enrichment without DTC mimicking rich fault", ECT 5.0 degC): after its P1 CO2 fix it aborts ERR-ABORT-002 (cold engine), which is the right output: the app does not diagnose cold start (operator 2026-12-12). Set its `tag` to `invalid`.
   Record every changed cell (case, column, old, new) in a table in the RESULT. Change no other case and no other column.
 - **R2 Survey.** NEW `apps/wired/v7/tests/test_t_aud_1018_viable_cases_pass_gates.py`: every `viable` row of the CSV, except `era2_012`, through default `diagnose()` (`v7.load_corpus.row_to_raw_inputs`; skip a row whose load or diagnose raises, as `v7/run_suite.py` does) is not `FATAL_INCOMPLETE`. It fails on `BASE` (28 rows).
 - **R3 Score.** Run `apps/wired/v7/run_suite.py` on `BASE` and after; paste both summary lines into the RESULT. A change in top-1 or top-3 counts is reported, not tuned. An existing test that pins one of the 28 cases' old verdict may be re-pinned in a separate commit whose message names it (a soft SCOPE finding); any other failing test is a hand-back stop (b).
+
+- **R4 Yardstick rebind (correction 1, 2026-12-18).** The corpus edit changes the CSV hash, so `v7/tests/test_yardstick_rebind.py::test_active_v3_hash_lock_accepts_current_corpus` refuses (`hash-lock refusal: V3_YARDSTICK_2026-12-12-AUD592 mismatch`). Rebind as T-AUD-592 did, in `apps/wired/fl_tasks/score_v3_yardstick.py` only: add `V3_YARDSTICK_2026_12_18_AUD1018_NAME = "V3_YARDSTICK_2026-12-18-AUD1018"` (comment: `# T-AUD-1018: 27 viable gas_co2 made physical, REAL-001 will_not_start, case_002 invalid`) and point `V3_YARDSTICK_NAME` and `YARDSTICK_NAME` at it; add `V3_CSV_SHA256_2026_12_18_AUD1018` and `V3_ORACLE_SUBSET_SHA256_2026_12_18_AUD1018` with the values `check_hash_lock` reports as found for the edited CSV, and point `ACTIVE_CSV_SHA256` and `ACTIVE_ORACLE_SUBSET_SHA256` at them. Keep every older constant. Do not touch the scorer hash or any other line. Record the old and new hashes in the RESULT.
 
 ### Pinned values ###
 P1, `gas_co2` per case (population: the 27 running viable cases that fail the sample gate on `BASE`; command `recheck/scratch/calc1018.py`):
@@ -111,6 +113,7 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/apps/wired/v7/data/cases_petrol_v7.csv` (MODIFY: R1 cells only)
 - `repo/apps/wired/v7/tests/test_t_aud_1018_viable_cases_pass_gates.py` (CREATE)
+- `repo/apps/wired/fl_tasks/score_v3_yardstick.py` (MODIFY: R4 rebind constants only; correction 1)
 - `repo/apps/wired/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/v7/tests/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-1018.md` (CREATE)
@@ -118,7 +121,7 @@ Expected: `checked`, and no `MISSING` line.
 
 ### Out of scope ###
 - The `enable_fatal_gates=False` re-pin in `apps/wired/tests/test_tunable_reweight.py` (T-AUD-885): Cowork drops it after this row.
-- era2_012: T-AUD-1022.
+- era2_012: fixed by T-AUD-1022 (done; its wired test reads this row, keep it unchanged).
 - GASLab validity gates and any rule weight.
 
 ### Verification ###
