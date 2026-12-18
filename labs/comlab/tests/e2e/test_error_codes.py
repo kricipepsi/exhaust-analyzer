@@ -309,26 +309,28 @@ class TestErrAbort002:
 
 
 # ===================================================================
-# ERR-ABORT-004 — confidence == NONE
+# ERR-ABORT-004 — confidence == NONE (retired by T-AUD-1016: basic mode)
 # ===================================================================
 class TestErrAbort004:
-    """VinConfidence fatal gate (LLD §10).
+    """VinConfidence NONE does not abort (T-AUD-1016).
 
-    ``run_fatal_gates_and_routing`` raises ``AggregatorAbort(ERR-ABORT-004)``
-    when ``SessionMetadata.vin_confidence`` is ``NONE``.
+    ``run_fatal_gates_and_routing`` allows ``SessionMetadata.vin_confidence``
+    of ``NONE`` to proceed in basic mode instead of raising ``ERR-ABORT-004``.
     """
 
     def test_vin_confidence_none_aborts(self) -> None:
-        """ERR-ABORT-004: vin_confidence=NONE raises AggregatorAbort."""
+        """T-AUD-1016: vin_confidence=NONE does not abort or return FATAL_INCOMPLETE."""
         payload = _minimal_valid_payload()
         payload["metadata"]["vin_confidence"] = "NONE"
         request = OrchestratorInboundRequest.model_validate(payload)
 
-        agg = LabPipelineAggregator()
-        with pytest.raises(AggregatorAbort) as exc_info:
-            agg.run_fatal_gates_and_routing(request)
+        agg = LabPipelineAggregator(enable_fatal_gates=True)
+        directive = agg.run_fatal_gates_and_routing(request)
+        assert directive is not None
 
-        assert exc_info.value.error_code == "ERR-ABORT-004"
+        result = agg.process(request)
+        assert result.execution_meta.degradation_mode != "FATAL_INCOMPLETE"
+        assert result.diagnostic_verdict.fault_code != "ERR-ABORT-004"
 
 
 # ===================================================================
