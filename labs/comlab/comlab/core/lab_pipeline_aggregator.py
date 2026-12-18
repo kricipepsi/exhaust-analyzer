@@ -53,7 +53,6 @@ from comlab.schemas.vocabulary import (
     Horizon,
     LabRoutingDirective,
     LabRoutingDirectiveReason,
-    VinConfidence,
 )
 
 __all__ = ["AggregatorAbort", "LabPipelineAggregator"]
@@ -333,7 +332,7 @@ class LabPipelineAggregator:
         """Run Stage A fatal gates honouring suppression flags.
 
         Checks sample_validity (ERR-ABORT-001), engine_warmed (ERR-ABORT-002),
-        vin_confidence (ERR-ABORT-004), and schema_version (ERR-ABORT-005).
+        and schema_version (ERR-ABORT-005).
         Returns the routing directive on success.  # lld: §6.3, §10
         """
         directive = route_symptom(request.symptom_dna)
@@ -357,14 +356,6 @@ class LabPipelineAggregator:
                     f"(ECT < {_ENGINE_WARMED_REMEDIATION_TEMP_C} °C). "
                     "Warm engine to full operating temperature and re-test.",
                 )
-
-        # ERR-ABORT-004: VIN confidence == NONE
-        if request.metadata.vin_confidence == VinConfidence.NONE:
-            raise AggregatorAbort(
-                "ERR-ABORT-004",
-                "VIN could not be decoded. "
-                "Enter vehicle details manually before proceeding.",
-            )
 
         # ERR-ABORT-005: schema_version < MIN_SUPPORTED
         self.check_schema_version(request.metadata.schema_version)
