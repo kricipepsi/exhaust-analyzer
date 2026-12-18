@@ -58,5 +58,5 @@ def test_each_sink_rejects_the_other_sinks_chemistry(rules) -> None:
 def test_gating_tiers(rules) -> None:
     lc = {c.state.value: c.tier.value for c in rules["LC-002"].chemistry_evidence}
     mf = {c.state.value: c.tier.value for c in rules["MF-005"].chemistry_evidence}
-    assert lc == {"LEAN_MIXTURE": "GATING", "TIMING_RETARDED": "SUGGESTIVE"}
+    assert lc == {"LEAN_MIXTURE": "GATING"}  # T-AUD-904: dead non-GATING TIMING_RETARDED row removed
     assert mf == {"IGNITION_MISFIRE": "GATING"}
