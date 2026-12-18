@@ -131,6 +131,7 @@ Scenario: Unread symptom fields route nothing
   Given a symptom DNA carrying only tier_1 and free_text_notes
   When the symptom is routed
   Then no suppression flags are set
+    And the only reason is UNKNOWN_ENGINE_STATE
 ```
 
 ---

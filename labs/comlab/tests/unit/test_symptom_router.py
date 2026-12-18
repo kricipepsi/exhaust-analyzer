@@ -111,6 +111,16 @@ class TestRouteSymptom:
         assert directive.reasons == (LabRoutingDirectiveReason.UNKNOWN_ENGINE_STATE,)
         assert "engine_state missing" in caplog.text
 
+    def test_unread_symptom_fields_route_nothing(self) -> None:
+        """BDD 'Unread symptom fields route nothing' (T-AUD-1011): tier_1 and free_text_notes only ->
+        no suppression flags; the only reason is UNKNOWN_ENGINE_STATE (T-AUD-716)."""
+        directive = route_symptom({"tier_1": "rough idle", "free_text_notes": "shakes at lights"})
+        assert directive.suppress_gaslab is False
+        assert directive.suppress_obd_live_pids is False
+        assert directive.suppress_mode06_ui is False
+        assert directive.cold_start_mode is False
+        assert directive.reasons == (LabRoutingDirectiveReason.UNKNOWN_ENGINE_STATE,)
+
     def test_missing_engine_state(self, caplog: pytest.LogCaptureFixture) -> None:
         """environmental_conditions present but engine_state missing -> all False, UNKNOWN_ENGINE_STATE."""
         caplog.set_level(logging.WARNING)

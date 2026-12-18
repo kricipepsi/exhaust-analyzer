@@ -39,7 +39,7 @@ KEYS: dict[str, list[str]] = {
     "A no-start engine suppresses gas, live PIDs, and monitors": ["will_not_start", "NON_STARTER_NO_EXHAUST"],
     "A cranking engine suppresses live PIDs only": ["cranking", "suppress_obd_live_pids"],
     "A cold-only complaint activates the cold-start hypothesis": ["cold_only", "COLD_START_HYPOTHESIS"],
-    "Unread symptom fields route nothing": ["route_symptom({})", "reasons == ()"],  # nearest: empty dict, not tier_1+free_text
+    "Unread symptom fields route nothing": ["tier_1", "free_text_notes", "UNKNOWN_ENGINE_STATE"],  # T-AUD-1011: reasons is (UNKNOWN_ENGINE_STATE,) since T-AUD-716
     "A biased-lean sensor is surfaced against near-normal chemistry": ["O2_SENSOR_BIASED_LOW", "normalized_obd_lambda=1.1"],
     "Agreement within tolerance reports no bias": ["bias_verdict is None"],
     "A no-OBD session falls back to the measured analyser lambda": ["lambda_measured", "select_perception_lambda"],
