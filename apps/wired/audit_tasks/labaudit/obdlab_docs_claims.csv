@@ -160,7 +160,7 @@ OD0158,C0163,docs/HLD_OBDLab.md,98,Physics_Gate_1 engine speed threshold,< 400,r
 OD0159,C0164,docs/HLD_OBDLab.md,99,Physics_Gate_2 coolant temp threshold,≥ 80,°C,open-loop fuel status contradiction,DIAGNOSTIC_THRESHOLD,OW0035,
 OD0160,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim lower bound,-100,%,trim safety limit,INTERNAL_PARAMETER,,"differs from OW0038 (< −100); RESOLVED doc edit T-AUD-166: now -100, agrees with OW0038 (SAE J1979)"
 OD0161,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim upper bound,99.22,%,trim safety limit,INTERNAL_PARAMETER,,"differs from OW0039 (> 99.22); RESOLVED doc edit T-AUD-166: now 99.22, agrees with OW0039 (SAE J1979)"
-OD0162,C0166,docs/HLD_OBDLab.md,101,closed-loop sanity gate coolant floor,≥ 75,°C,non-closed-loop fault,DIAGNOSTIC_THRESHOLD,CW0185,
+OD0162,C0166,docs/HLD_OBDLab.md,101,closed-loop sanity gate coolant floor,,,non-closed-loop fault,NON_DOMAIN,CW0185,RESOLVED T-AUD-891 (closed-loop gate retired; the line names no number)
 OD0163,C0167,docs/HLD_OBDLab.md,102,,,,,NON_DOMAIN,,
 OD0164,C0168,docs/HLD_OBDLab.md,106,ve_pct frozen value,0.0,%,"analytics frozen, ve_validity UNKNOWN",INTERNAL_PARAMETER,,
 OD0165,C0169,docs/HLD_OBDLab.md,107,,,,,NON_DOMAIN,,
@@ -463,7 +463,7 @@ OD0467,C0480,docs/DLD_OBDLab.md,255,Physics_Gate_1 engine speed threshold,< 400,
 OD0468,C0481,docs/DLD_OBDLab.md,256,Physics_Gate_2 coolant temp threshold,≥ 80,°C,open-loop fuel status contradiction,DIAGNOSTIC_THRESHOLD,OD0159,
 OD0469,C0482,docs/DLD_OBDLab.md,257,Physics_Gate_4 trim lower bound,-100,%,trim safety limit,INTERNAL_PARAMETER,OD0160,"differs from OW0038 (< −100); RESOLVED doc edit T-AUD-166: now -100, agrees with OW0038 (SAE J1979)"
 OD0470,C0482,docs/DLD_OBDLab.md,257,Physics_Gate_4 trim upper bound,99.22,%,trim safety limit,INTERNAL_PARAMETER,OD0161,"differs from OW0039 (> 99.22); RESOLVED doc edit T-AUD-166: now 99.22, agrees with OW0039 (SAE J1979)"
-OD0471,C0483,docs/DLD_OBDLab.md,258,closed-loop sanity gate coolant floor,≥ 75,°C,non-closed-loop fault,DIAGNOSTIC_THRESHOLD,OD0162,
+OD0471,C0483,docs/DLD_OBDLab.md,258,closed-loop sanity gate coolant floor,,,non-closed-loop fault,NON_DOMAIN,OD0162,RESOLVED T-AUD-891 (closed-loop gate retired; the line names no number)
 OD0472,C0484,docs/DLD_OBDLab.md,260,semantic physics gate count,3,count,semantic_gates_passed,INTERNAL_PARAMETER,OD0358,
 OD0473,C0485,docs/DLD_OBDLab.md,261,semantic physics gate count,== 3,count,semantic_gates_passed,INTERNAL_PARAMETER,OD0358,
 OD0474,C0486,docs/DLD_OBDLab.md,262,,,,,NON_DOMAIN,,
