@@ -53,7 +53,7 @@ def test_tunable_reweight_recovered_cases() -> None:
         if case_id in recovered_case_ids:
             found_cases += 1
             raw_inputs = row_to_raw_inputs(row)
-            verdict = diagnose(raw_inputs, enable_fatal_gates=False)
+            verdict = diagnose(raw_inputs)
             verdict_dict = verdict.model_dump()
             dv = verdict_dict.get("diagnostic_verdict", {})
             winner_family = dv.get("fault_family", "")
@@ -99,7 +99,7 @@ def test_tunable_reweight_neighbour_cases() -> None:
         if case_id in neighbours:
             found_cases += 1
             raw_inputs = row_to_raw_inputs(row)
-            verdict = diagnose(raw_inputs, enable_fatal_gates=False)
+            verdict = diagnose(raw_inputs)
             verdict_dict = verdict.model_dump()
             dv = verdict_dict.get("diagnostic_verdict", {})
             winner_family = dv.get("fault_family", "")
