@@ -119,24 +119,24 @@ K0117,labs/gaslab/gaslab/resolution.py,576,bb7cdc8b2d,,and 0.995 <= lchem_high <
 K0118,labs/gaslab/gaslab/resolution.py,580,ecd24a874d,,reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0119,labs/gaslab/gaslab/resolution.py,581,5fdc31f763,,and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0120,labs/gaslab/gaslab/resolution.py,582,9e54402ee5,,and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0121,labs/gaslab/gaslab/resolution.py,606,a6f1c5f68b,,if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
-K0122,labs/gaslab/gaslab/resolution.py,623,51fe0d8b95,,14.5 <= reading_high.co2 <= 16.0  # wiki: GAS_WIKI §7.6
-K0123,labs/gaslab/gaslab/resolution.py,624,913c339176,,and reading_high.o2 < 0.5  # wiki: GAS_WIKI §7.6
-K0124,labs/gaslab/gaslab/resolution.py,625,92efc423dc,,and reading_high.co < 0.2  # wiki: GAS_WIKI §7.6
-K0125,labs/gaslab/gaslab/resolution.py,626,9763b567e0,,and reading_high.hc < 35  # wiki: GAS_WIKI §7.6
-K0126,labs/gaslab/gaslab/resolution.py,630,bf722a0e1f,,13.5 <= reading.co2 <= 14.5  # wiki: GAS_WIKI §7.6
-K0127,labs/gaslab/gaslab/resolution.py,631,d9e7671d63,,and 0.3 <= reading.o2 <= 0.7  # wiki: GAS_WIKI §7.6
-K0128,labs/gaslab/gaslab/resolution.py,632,76970d7941,,and 0.5 <= reading.co <= 0.9  # wiki: GAS_WIKI §7.6
-K0129,labs/gaslab/gaslab/resolution.py,633,2e84713f80,,and 75 <= reading.hc <= 125  # wiki: GAS_WIKI §7.6
-K0130,labs/gaslab/gaslab/resolution.py,637,4dda414147,,reading_high.co2 < 13.5  # wiki: GAS_WIKI §7.6
-K0131,labs/gaslab/gaslab/resolution.py,638,1f5969697a,,and reading_high.hc > 100  # wiki: GAS_WIKI §7.6
-K0132,labs/gaslab/gaslab/resolution.py,639,43a9c25388,,and reading_high.co > 0.5  # wiki: GAS_WIKI §7.6
-K0133,labs/gaslab/gaslab/resolution.py,640,623b505d1c,,and reading_high.o2 > 0.5  # wiki: GAS_WIKI §7.6
-K0134,labs/gaslab/gaslab/resolution.py,644,df13a95d9f,,reading.co2 < 13.5  # wiki: GAS_WIKI §7.6
-K0135,labs/gaslab/gaslab/resolution.py,645,6ab64f86b3,,and reading.hc > 100  # wiki: GAS_WIKI §7.6
-K0136,labs/gaslab/gaslab/resolution.py,646,70ca337d7c,,and reading.co > 0.5  # wiki: GAS_WIKI §7.6
-K0137,labs/gaslab/gaslab/resolution.py,647,973fd50abe,,and reading.o2 > 0.5  # wiki: GAS_WIKI §7.6
-K0138,labs/gaslab/gaslab/resolution.py,680,8d394070f9,NON_DOMAIN,return len(candidates) <= 1
+K0121,labs/gaslab/gaslab/resolution.py,607,a6f1c5f68b,,if not (0.98 <= lchem <= 1.02 and 0.98 <= lchem_high <= 1.02):  # wiki: GAS_WIKI §7.6
+K0122,labs/gaslab/gaslab/resolution.py,624,51fe0d8b95,,14.5 <= reading_high.co2 <= 16.0  # wiki: GAS_WIKI §7.6
+K0123,labs/gaslab/gaslab/resolution.py,625,913c339176,,and reading_high.o2 < 0.5  # wiki: GAS_WIKI §7.6
+K0124,labs/gaslab/gaslab/resolution.py,626,92efc423dc,,and reading_high.co < 0.2  # wiki: GAS_WIKI §7.6
+K0125,labs/gaslab/gaslab/resolution.py,627,9763b567e0,,and reading_high.hc < 35  # wiki: GAS_WIKI §7.6
+K0126,labs/gaslab/gaslab/resolution.py,631,bf722a0e1f,,13.5 <= reading.co2 <= 14.5  # wiki: GAS_WIKI §7.6
+K0127,labs/gaslab/gaslab/resolution.py,632,d9e7671d63,,and 0.3 <= reading.o2 <= 0.7  # wiki: GAS_WIKI §7.6
+K0128,labs/gaslab/gaslab/resolution.py,633,76970d7941,,and 0.5 <= reading.co <= 0.9  # wiki: GAS_WIKI §7.6
+K0129,labs/gaslab/gaslab/resolution.py,634,2e84713f80,,and 75 <= reading.hc <= 125  # wiki: GAS_WIKI §7.6
+K0130,labs/gaslab/gaslab/resolution.py,638,4dda414147,,reading_high.co2 < 13.5  # wiki: GAS_WIKI §7.6
+K0131,labs/gaslab/gaslab/resolution.py,639,1f5969697a,,and reading_high.hc > 100  # wiki: GAS_WIKI §7.6
+K0132,labs/gaslab/gaslab/resolution.py,640,43a9c25388,,and reading_high.co > 0.5  # wiki: GAS_WIKI §7.6
+K0133,labs/gaslab/gaslab/resolution.py,641,623b505d1c,,and reading_high.o2 > 0.5  # wiki: GAS_WIKI §7.6
+K0134,labs/gaslab/gaslab/resolution.py,645,df13a95d9f,,reading.co2 < 13.5  # wiki: GAS_WIKI §7.6
+K0135,labs/gaslab/gaslab/resolution.py,646,6ab64f86b3,,and reading.hc > 100  # wiki: GAS_WIKI §7.6
+K0136,labs/gaslab/gaslab/resolution.py,647,70ca337d7c,,and reading.co > 0.5  # wiki: GAS_WIKI §7.6
+K0137,labs/gaslab/gaslab/resolution.py,648,973fd50abe,,and reading.o2 > 0.5  # wiki: GAS_WIKI §7.6
+K0138,labs/gaslab/gaslab/resolution.py,681,8d394070f9,NON_DOMAIN,return len(candidates) <= 1
 K0139,labs/gaslab/gaslab/rule_engine.py,123,d527df0c78,,volumetric_sum < 14.0  # wiki: GAS_WIKI §6.1; GAS_WIKI §7.7 reachability table
 K0140,labs/gaslab/gaslab/rule_engine.py,125,8e38b47de4,,and reading.co + reading.co2 > 6.0
 K0141,labs/gaslab/gaslab/rule_engine.py,126,32a436854b,,"and reading.hc <= hc_bounds.get(""max"", 100)  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max"
