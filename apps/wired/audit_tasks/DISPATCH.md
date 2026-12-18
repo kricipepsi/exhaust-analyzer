@@ -17,29 +17,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-891` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | logic fix obd trim suspect reaches payload or retired 891 |
-| `T-AUD-717` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix err contract 003 tested and listed 717 |
-| `T-AUD-736` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix registry c branch bodies tested 736 |
-| `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-870` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix ov003 leads with full evidence 870 |
-| `T-AUD-872` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix vl003 ceiling above base 872 |
-| `T-AUD-904` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix registry dead chemistry rows 904 |
-| `T-AUD-930` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix rank candidates follows classify order 930 |
-| `T-AUD-1002` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix obd ve engine dead strategy sets 1002 |
-| `T-AUD-713` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix prd gas dominant copy non starter 713 |
-| `T-AUD-719` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix dld gates marked not implemented 719 |
-| `T-AUD-742` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix adr pillow under streamlit cap 742 |
-| `T-AUD-746` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix obd semantic error documented defensive 746 |
-| `T-AUD-747` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix obd gates 5 7 ui inputs documented 747 |
-| `T-AUD-748` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix adr bare first party dep names 748 |
-| `T-AUD-762` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix cylinder fluid misfire documented dormant 762 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
-| `T-AUD-867` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix ct006 description matches gating list 867 |
-| `T-AUD-869` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix schema rejects base above ceiling 869 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
-| `T-AUD-886` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix retire compensated rich wiring 886 |
-| `T-AUD-917` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix ui drop dead lambda high key 917 |
-| `T-AUD-920` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix wiki 06b catch all flags 920 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -48,77 +28,17 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-891` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — OBDLab's `trim_analytics_suspect` either reaches `OBDLivePayload` with a named reader, or its producer is retired.
   `repo\apps\wired\audit_tasks/T-AUD-891_logic_fix_obd_trim_suspect_reaches_payload_or_retired_891(3).md`
 
-**`T-AUD-717` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — ERR-CONTRACT-003 has a test, and the HLD/PRD error taxonomy lists it with the request shape that can raise it.
-  `repo\apps\wired\audit_tasks/T-AUD-717_logic_fix_err_contract_003_tested_and_listed_717(2).md`
-
-**`T-AUD-736` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every reachable C-branch body of the registry `_score_rule` override cascade is executed by a registry test.
-  `repo\apps\wired\audit_tasks/T-AUD-736_logic_fix_registry_c_branch_bodies_tested_736(2).md`
-
-**`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
-  `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
-
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
-
-**`T-AUD-870` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OV-003 (head gasket) leads the overheating group when ECT > 115, P0117 and COOLANT_LEAK_INTERNAL all hold.
-  `repo\apps\wired\audit_tasks/T-AUD-870_logic_fix_ov003_leads_with_full_evidence_870(2).md`
-
-**`T-AUD-872` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — VL-003's `confidence_ceiling` is above its base weight, so VL-003 leads VL-001 when its own full lean evidence holds.
-  `repo\apps\wired\audit_tasks/T-AUD-872_logic_fix_vl003_ceiling_above_base_872(2).md`
-
-**`T-AUD-904` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — No registry rule has a non-GATING chemistry row whose state differs from its GATING chemistry state.
-  `repo\apps\wired\audit_tasks/T-AUD-904_logic_fix_registry_dead_chemistry_rows_904(2).md`
-
-**`T-AUD-930` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab `rank_candidates` orders candidates as `classify` does, so on the T-AUD-673 D3 reading LEAN_MISFIRE is first.
-  `repo\apps\wired\audit_tasks/T-AUD-930_logic_fix_rank_candidates_follows_classify_order_930(2).md`
-
-**`T-AUD-1002` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — OBDLab `ve_engine.py` has no unused `_MAP_ONLY_STRATEGIES`/`_MAF_ONLY_STRATEGIES` constants.
-  `repo\apps\wired\audit_tasks/T-AUD-1002_logic_fix_obd_ve_engine_dead_strategy_sets_1002(1).md`
-
-**`T-AUD-713` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The COMLab PRD `GAS_DOMINANT` chip copy is true for a non-starter, whose gas inputs are skipped.
-  `repo\apps\wired\audit_tasks/T-AUD-713_logic_fix_prd_gas_dominant_copy_non_starter_713(1).md`
-
-**`T-AUD-719` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — COMLab DLD no longer calls unimplemented gates a release blocker or a merge condition without saying they do not exist.
-  `repo\apps\wired\audit_tasks/T-AUD-719_logic_fix_dld_gates_marked_not_implemented_719(1).md`
-
-**`T-AUD-742` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — An ADR records the accepted pillow 12.3.0 advisory risk under streamlit's `pillow<13` cap and the trigger to lift it.
-  `repo\apps\wired\audit_tasks/T-AUD-742_logic_fix_adr_pillow_under_streamlit_cap_742(1).md`
-
-**`T-AUD-746` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — No OBDLab or vocabulary doc lists `SEMANTIC_ERROR` as a normal gate outcome; each says it is a defensive path.
-  `repo\apps\wired\audit_tasks/T-AUD-746_logic_fix_obd_semantic_error_documented_defensive_746(1).md`
-
-**`T-AUD-747` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The OBDLab HLD says which of gates 5-7 get a value on a UI request and which are corpus-only.
-  `repo\apps\wired\audit_tasks/T-AUD-747_logic_fix_obd_gates_5_7_ui_inputs_documented_747(1).md`
-
-**`T-AUD-748` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — An ADR records the accepted risk of the bare `fourdapp-*` dependency names and the test that guards it.
-  `repo\apps\wired\audit_tasks/T-AUD-748_logic_fix_adr_bare_first_party_dep_names_748(1).md`
-
-**`T-AUD-762` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — DTCLab docs say `CYLINDER_FLUID_MISFIRE` needs coolant evidence that no production caller supplies, so the tag does not fire today.
-  `repo\apps\wired\audit_tasks/T-AUD-762_logic_fix_cylinder_fluid_misfire_documented_dormant_762(1).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
 
-**`T-AUD-867` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The CT-006 description names exactly the VVT DTCs its GATING list holds.
-  `repo\apps\wired\audit_tasks/T-AUD-867_logic_fix_ct006_description_matches_gating_list_867(1).md`
-
-**`T-AUD-869` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Registry `Rule` rejects `base_weight > confidence_ceiling` with a `ValueError`.
-  `repo\apps\wired\audit_tasks/T-AUD-869_logic_fix_schema_rejects_base_above_ceiling_869(1).md`
-
 **`T-AUD-873` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Non-starter: NS-001 and NS-002 gate on `rpm lt 400`.
   `repo\apps\wired\audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md`
-
-**`T-AUD-886` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The aggregator no longer computes and stores a `compensated_rich_result` that nothing reads.
-  `repo\apps\wired\audit_tasks/T-AUD-886_logic_fix_retire_compensated_rich_wiring_886(1).md`
-
-**`T-AUD-917` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Every key of the UI `GAS_WIDGET_KEYS` names a rendered widget, and FieldMap §6 lists the 5 high-idle fields the UI has.
-  `repo\apps\wired\audit_tasks/T-AUD-917_logic_fix_ui_drop_dead_lambda_high_key_917(1).md`
-
-**`T-AUD-920` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — GASLab wiki 06b marks EVAP_CANISTER_SATURATED and INCOMPLETE_OXIDATION CATCH_ALL, as the ontology does.
-  `repo\apps\wired\audit_tasks/T-AUD-920_logic_fix_wiki_06b_catch_all_flags_920(1).md`
 
 ## Distribution
 
 - **3/5** — 1: T-AUD-891
-- **2/5** — 8: T-AUD-717, T-AUD-736, T-AUD-756, T-AUD-805, T-AUD-870, T-AUD-872, T-AUD-904, T-AUD-930
-- **1/5** — 15: T-AUD-1002, T-AUD-713, T-AUD-719, T-AUD-742, T-AUD-746, T-AUD-747, T-AUD-748, T-AUD-762, T-AUD-816, T-AUD-867, T-AUD-869, T-AUD-873, T-AUD-886, T-AUD-917, T-AUD-920
+- **2/5** — 1: T-AUD-805
+- **1/5** — 2: T-AUD-816, T-AUD-873
