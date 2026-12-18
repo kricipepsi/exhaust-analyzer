@@ -160,7 +160,7 @@ class SensorSignalTranslator:
             normalized_lambda: float | None = None
             o2_failure_mode_result: O2FailureMode = O2FailureMode.NO_FAULT
         else:
-            normalized_lambda, _o2_mode, o2_failure_mode_result = self._o2_normalizer.normalize(
+            normalized_lambda, _, o2_failure_mode_result = self._o2_normalizer.normalize(
                 sanitized, dna_view,
             )
 
