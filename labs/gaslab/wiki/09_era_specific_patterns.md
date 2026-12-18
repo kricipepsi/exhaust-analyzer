@@ -38,7 +38,7 @@ Source: `data/CommonFaults.md` Era 1.
 | Fault | Gas pattern | `chemical_state` |
 |---|---|---|
 | Stuck-open EGR valve | CO₂ down, O₂ up, HC up; rough idle | `EGR_STUCK_OPEN` |
-| Blown head gasket (coolant → cylinder) | White sweet smoke; O₂ spikes; NOₓ suppressed | `COOLANT_LEAK_INTERNAL` (or `SAMPLE_INVALID` if water in line) |
+| Blown head gasket (coolant → cylinder) | White sweet smoke; NOₓ suppressed; O₂ high only with a coolant misfire (confirm with a cooling-system headspace CO/CO₂ test, RULING_22_23 022-Q01) | `COOLANT_LEAK_INTERNAL` (or `SAMPLE_INVALID` if water in line) |
 | Leaky / stuck-open FPR | CO > 6 %, HC up, O₂ → 0 | `VACUUM_REGULATOR_DIAPHRAGM_RUPTURE` |
 | Worn distributor cap / rotor | HC > 2000 ppm, O₂ spikes, CO low | `IGNITION_MISFIRE` |
 | Clogged fuel filter | Lean misfire under load; O₂ + HC up, CO down | `LEAN_MISFIRE` |

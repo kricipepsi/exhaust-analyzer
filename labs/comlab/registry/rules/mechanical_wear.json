@@ -79,7 +79,7 @@
     {
       "rule_id": "MW-003",
       "fault_family": "mechanical_wear",
-      "description": "Coolant in combustion / head gasket breach: coolant enters combustion chamber through failed head gasket, quenching combustion. Produces COOLANT_LEAK_INTERNAL chemistry \u2014 elevated HC + elevated O2 + depressed CO2 simultaneously. OBD: ect_c > 110.0 degC (S037 OEM normal upper edge) as SUGGESTIVE (coolant loss concentrates heat in remaining coolant, raising sensor reading). v1 ERR-MW-002 expanded",
+      "description": "Coolant in combustion / head gasket breach: coolant enters combustion chamber through failed head gasket, quenching combustion. Produces COOLANT_LEAK_INTERNAL chemistry \u2014 elevated HC + depressed CO2 (O2 elevated only with a coolant misfire; a tailpipe box is no general coolant sign, RULING_22_23 022-Q01). OBD: ect_c > 110.0 degC (S037 OEM normal upper edge) as SUGGESTIVE (coolant loss concentrates heat in remaining coolant, raising sensor reading). v1 ERR-MW-002 expanded",
       "chemistry_evidence": [
         {
           "state": "COOLANT_LEAK_INTERNAL",
