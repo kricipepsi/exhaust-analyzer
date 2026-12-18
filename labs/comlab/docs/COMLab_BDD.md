@@ -131,6 +131,7 @@ Scenario: Unread symptom fields route nothing
   Given a symptom DNA carrying only tier_1 and free_text_notes
   When the symptom is routed
   Then no suppression flags are set
+    And the only reason is UNKNOWN_ENGINE_STATE
 ```
 
 ---
@@ -217,7 +218,7 @@ Scenario: The winning fault is enriched from its KG node
 ---
 
 ## Feature: Two-operating-point delta diagnosis
-*Tests: `unit/test_delta_engine.py`, `e2e/test_delta_router_wiring.py`*
+*Tests: `unit/test_delta_engine.py`, `unit/test_t_aud_756_bdd_orphans.py`, `e2e/test_delta_router_wiring.py`*
 
 ```gherkin
 Scenario: A second operating point promotes the delta-matched family
@@ -246,15 +247,11 @@ Scenario: A delta frame measured at the wrong RPM bucket abstains
 ---
 
 ## Feature: Evidence gates suppress unreliable findings
-*Tests: `unit/test_ve_evidence_gate.py`, `unit/test_fuel_system_gate.py`, `unit/test_ltft_cell_classification.py`*
-*The VE scenario is RETIRED: `ve_validity` and its test were removed in T-AUD-186 (no v2 reader); kept as history.*
+*Tests: `unit/test_fuel_system_gate.py`, `unit/test_t_aud_756_bdd_orphans.py`*
+
+*(Retired in T-AUD-756: VE evidence gate scenario removed — `ve_validity` reader and `unit/test_ve_evidence_gate.py` were deleted in T-AUD-186.)*
 
 ```gherkin
-Scenario: VE evidence is gated to valid cross-checks
-  Given an OBD payload whose ve_validity is FAULT_MAF_CONTAMINATION
-  When the VE evidence gate runs
-  Then full VE evidence weight is withheld from the verdict
-
 Scenario: Trim evidence is suppressed outside closed loop
   Given an OBD payload whose fuel_system_status is OL_FAULT
   When the fuel-system gate runs
@@ -268,27 +265,15 @@ Scenario: Trim analytics blocked upstream are not used
 
 ---
 
-## Feature: ECU hardware digital-lie detection — RETIRED (checker and test deleted in T-AUD-188; kept as history)
-*Tests: `unit/test_ecu_hardware_checker.py`*
+## Feature: ECU hardware digital-lie detection — RETIRED (checker and test deleted in T-AUD-188)
+*Tests: none.*
 
-```gherkin
-Scenario: Railed sensors with broken bank symmetry flag an ECU hardware fault
-  Given intake_air_temp_c railed to its floor
-    And throttle_pos_pct railed to 100
-    And trims railed beyond 25 percent with bank symmetry broken beyond 5 percent
-  When the ECU hardware checker runs
-  Then is_ecu_hardware_fault is true with confidence 0.80
-
-Scenario: Plausible sensor values report no ECU hardware fault
-  Given intake_air_temp_c and throttle_pos_pct within normal bands
-  When the ECU hardware checker runs
-  Then is_ecu_hardware_fault is false
-```
+*(Retired in T-AUD-756: both ECU hardware digital-lie scenarios removed — checker and `unit/test_ecu_hardware_checker.py` were deleted in T-AUD-188.)*
 
 ---
 
 ## Feature: Degradation classification and graceful fallback
-*Tests: `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*
+*Tests: `unit/test_t_aud_756_bdd_orphans.py`, `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*
 
 ```gherkin
 Scenario: All four labs reporting cleanly is full fusion

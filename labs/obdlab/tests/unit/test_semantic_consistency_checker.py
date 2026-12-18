@@ -173,19 +173,20 @@ def test_thermal_gate_exactly_at_cutoff():
 
 
 # ======================================================================
-# Closed-loop sanity gate (§4.2)
+# Closed-loop sanity gate (§4.2) — retired in T-AUD-891 (R3 re-pins)
 # ======================================================================
 
 def test_closed_loop_sanity_warm_closed():
-    """ECT=90, Closed_Loop → trim_analytics_suspect=false."""
+    """ECT=90, Closed_Loop → engine_warmed=true and retired trim_analytics_suspect key absent."""
     checker = _make_checker()
     pids = _pids(coolant_temp_c=90, fuel_sys_status="Closed_Loop")
     result = checker.evaluate(pids, None)
-    assert result["trim_analytics_suspect"] is False
+    assert "trim_analytics_suspect" not in result
+    assert result["engine_warmed"] is True
 
 
 def test_closed_loop_sanity_warm_open_loop():
-    """ECT=90, Open_Loop_Fault → trim_analytics_suspect=true.
+    """ECT=90, Open_Loop_Fault → non-blocking, engine_warmed=true, retired key absent.
 
     Uses a non-"Open_Loop_Cold" fuel status to avoid triggering
     Physics_Gate_2 (which specifically catches Open_Loop_Cold above 80 °C).
@@ -193,15 +194,17 @@ def test_closed_loop_sanity_warm_open_loop():
     checker = _make_checker()
     pids = _pids(coolant_temp_c=90, fuel_sys_status="Open_Loop_Fault")
     result = checker.evaluate(pids, None)
-    assert result["trim_analytics_suspect"] is True
+    assert "trim_analytics_suspect" not in result
+    assert result["engine_warmed"] is True
 
 
 def test_closed_loop_sanity_cold_open_loop():
-    """ECT=40, Open_Loop_Cold → trim_analytics_suspect=false (engine cold, expected)."""
+    """ECT=40, Open_Loop_Cold → engine_warmed=false and retired trim_analytics_suspect key absent."""
     checker = _make_checker()
     pids = _pids(coolant_temp_c=40, fuel_sys_status="Open_Loop_Cold")
     result = checker.evaluate(pids, None)
-    assert result["trim_analytics_suspect"] is False
+    assert "trim_analytics_suspect" not in result
+    assert result["engine_warmed"] is False
 
 
 # ======================================================================
@@ -216,7 +219,7 @@ def test_all_gates_pass_healthy_engine():
     result = checker.evaluate(pids, dna)
     assert result["rpm_state_bucket_override"] is None
     assert result["engine_warmed"] is True
-    assert result["trim_analytics_suspect"] is False
+    assert "trim_analytics_suspect" not in result
     assert result["gates_passed"] == [
         "Physics_Gate_1", "Physics_Gate_2",
         "Physics_Gate_4",

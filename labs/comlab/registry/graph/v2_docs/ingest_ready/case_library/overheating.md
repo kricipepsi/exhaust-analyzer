@@ -47,14 +47,14 @@ source: labs/comlab/registry/graph/v2_docs/ingest_ready/case_library/overheating
 - **Reasoning**: P0128 gating; ECT 108C = OVERHEATING_THRESHOLD. RPM 950 NORMAL_HOT_IDLE - DTC stored but no cooling-idle yet.
 
 ### Case: NEW-overheating-03
-- **Description**: Head gasket failure - internal coolant leak; SEVERE_OVERHEAT ECT plus P0117 from sensor in steam pockets; gas shows steam-quench pattern.
+- **Description**: Head gasket failure - internal coolant leak; SEVERE_OVERHEAT ECT; gas shows steam-quench pattern.
 - **Gas Chemistry**: HC: 30 ppm, CO: 0.25%, CO₂: 12.5%, O₂: 2.0%, NOx: 200 ppm, λ Analyser: 1.03
 - **OBD / Air / Engine**: MAP: 35 kPa, RPM: 1100, ECT: 120°C
-- **DTCs**: P0117
+- **DTCs**: none
 - **Expected Fault**: overheating_head_gasket
 - **Expected State**: named_fault
 - **Confidence Range**: 0.65 – 0.90
-- **Reasoning**: ECT 120C = CRITICAL_OVERHEAT; P0117 suggestive of internal coolant loss. Gas: CO2 displaced, NOx suppressed, HC raised - COOLANT_LEAK_INTERNAL fingerprint per GAS_WIKI 7.32.
+- **Reasoning**: ECT 120C = CRITICAL_OVERHEAT. Gas: CO2 displaced, NOx suppressed, HC raised - COOLANT_LEAK_INTERNAL fingerprint per GAS_WIKI 7.32.
 
 ### Case: NEW-overheating-04
 - **Description**: Electric radiator fan failure - ECT elevated above NORMAL_OPERATING but ECU has not detected (sensor misses radiator-side hot spot); no DTC, no idle elevation.

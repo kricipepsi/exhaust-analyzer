@@ -292,7 +292,7 @@ Source: `CoolantLeakSig.md §4` (`evaluate_coolant_dtc_context`).
 ```python
 if dtc_code in ("P0128", "P0117") and fuel_status == FuelSystemStatus.OL_FAULT:
     return "COOLANT_SYSTEM_MALFUNCTION"   # heat lost to boiling coolant; logger.warning
-if dtc_code.startswith("P030") and fuel_status == FuelSystemStatus.CL:
+if dtc_code.startswith("P030") and fuel_status == FuelSystemStatus.CL and coolant_evidence:  # dormant: no production caller passes coolant_evidence=True (T-AUD-762)
     return "CYLINDER_FLUID_MISFIRE"       # liquid quenching spark; logger.info
 return None
 ```

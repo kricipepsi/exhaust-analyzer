@@ -85,7 +85,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 - **phaser-lag dual-idle signature** `[v2.2: casesextra]`: a sluggish/mechanically-retarded phaser (worn phaser, low oil pressure, OCV-passage sludge) holds the cam at max retard **at idle** → poor scavenging, partial burn: HC **400 ppm**, CO₂ **12.2 %**, O₂ **1.1 %**, λ **1.04** at idle. At 2500 RPM oil pressure rises, the phaser reaches commanded angle and scavenging normalises: HC **→ 50 ppm (Δ ≈ −350 ppm)**, CO₂ **→ 14.0 %**, O₂ **→ 0.3 %**, λ **→ 1.005**. The **HC reversal on rev-up is the defining signature — a misfire does not clear this way**. DTC context P0011 / P0021. **Consumer:** dual-idle delta routing (→ TEST_RPM_SEPARATION_MATRIX, GASWIKI-08). Source: `casesextra` Case 3.
 
 ### FAULT_EVAP_CANISTER_SATURATED {#FAULT_EVAP_CANISTER_SATURATED}
-- **chemical_state:** `EVAP_CANISTER_SATURATED` · **dna_gate:** none · **match_class:** SPECIFIC
+- **chemical_state:** `EVAP_CANISTER_SATURATED` · **dna_gate:** none · **match_class:** CATCH_ALL
 - **gas_vector:** HC moderate | CO **moderate–high** | CO₂ low | O₂ low
 - **discriminator:** saturated canister delivers continuous unmetered vapour; ECU pushes negative trims but cannot fully compensate. Manifests at mid-load (post tip-in), not idle. DTCs P0441–P0458 may or may not be set.
 - **canister-load dependence** `[T-AUD-969: 963-Q17]`: the effect of a stuck-open purge valve is **bimodal by canister vapour load**: loaded → rich, trims toward −25 %, CO 0.1–2.0 %, HC 100–350 ppm; empty → extra air only, trims +10 to +25 %, gases near normal. The trim is largest at idle and fades toward 0 % at about 2500 rpm; with the trims compensating, idle gases can read normal and a trim-cell transition can show a rise on rev-up (published case HC 180 → 350 ppm, CO 0.8 → 1.9 %) (RULING_963, `external_research/RULING_963_20261215.md`). Do not require a rich idle.
@@ -97,7 +97,7 @@ source: "labs/gaslab/wiki/06b_fault_atlas_valvetrain_egr_combustion.md"
 - **discriminator:** excess EGR dilutes the charge past the flammability limit → partial misfire. Distinct from → FAULT_EGR_STUCK_OPEN in that combustion is intermittently failing, not merely rough.
 
 ### FAULT_INCOMPLETE_OXIDATION — partial combustion, elevated CO + HC {#FAULT_INCOMPLETE_OXIDATION}
-- **chemical_state:** `INCOMPLETE_OXIDATION` · **dna_gate:** none · **match_class:** SPECIFIC
+- **chemical_state:** `INCOMPLETE_OXIDATION` · **dna_gate:** none · **match_class:** CATCH_ALL
 - **gas_vector:** HC moderate | CO **moderate–high** | CO₂ low–moderate | O₂ low | NOₓ low | λ variable
 - **discriminator:** combustion initiated but oxidation did not complete — CO stays elevated with HC while O₂ is consumed. Distinguished from → FAULT_RICH_MIXTURE by the λ band (may be stoich/lean despite elevated CO). Common in cold-start, worn plugs, borderline coil energy.
 
@@ -128,7 +128,7 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 | `RICH_MISFIRE` | CO > 1 % AND O₂ > 2 % AND triangle valid | collision | any |
 | `EXHAUST_AIR_LEAK` | high O₂ with CO + CO₂ below about 15 % (air dilution, Bridge TSN 17); the triangle sum alone is no leak flag | HC normal; STFT/probe test | any |
 | `HIGH_COMBUSTION_TEMP` | NOₓ > 1000 under load | other gases normal | any |
-| `CATALYST_NOT_LIGHTING_OFF` | HC 75–125 + CO 0.5–0.9 at stoich λ | dual-idle delta | has_catalyst |
+| `CATALYST_NOT_LIGHTING_OFF` | HC 75–400 + CO 0.5–2.0 at stoich λ | dual-idle delta | has_catalyst |
 | `CATALYST_OVERWHELMED` | all four gases off + NOₓ > 500 | multi-fault | has_catalyst |
 | `SAMPLE_INVALID` | triangle ∉ [14, 18] | always halts | any |
 | `TIMING_OVER_ADVANCED` | NOₓ very high at 2500, others normal | pinging audible | any |
@@ -195,9 +195,9 @@ The v2.1 contract surface. `chemical_state` ← one of these 35. (Candidate v2.x
 - **FAULT_EGR_STUCK_CLOSED** — `EGR_STUCK_CLOSED`, SPECIFIC. NOₓ > 1000 under load. Gated by `egr_equipped`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EGR_STUCK_OPEN** — `EGR_STUCK_OPEN`, SPECIFIC. Rough idle, HC up at idle, normalises with load. Gated by `egr_equipped`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_VVT_FAILURE** — `VVT_FAILURE`, CATCH_ALL, DTC-gated (T-AUD-803). HC up at idle OR NOₓ up under load, P001x DTCs. Consumer: `rule_engine._matching_fault_candidates`.
-- **FAULT_EVAP_CANISTER_SATURATED** — `EVAP_CANISTER_SATURATED`, SPECIFIC. CO mid-load, idle normal. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_EVAP_CANISTER_SATURATED** — `EVAP_CANISTER_SATURATED`, CATCH_ALL. CO mid-load, idle normal. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_EGR_DILUTION_MISFIRE** — `EGR_DILUTION_MISFIRE`, SPECIFIC. Requires DTC gate. Consumer: `rule_engine._matching_fault_candidates` (requires_dtc).
-- **FAULT_INCOMPLETE_OXIDATION** — `INCOMPLETE_OXIDATION`, SPECIFIC. CO + HC moderate-high, O₂ low, λ may be stoich despite CO. Consumer: `rule_engine._matching_fault_candidates`.
+- **FAULT_INCOMPLETE_OXIDATION** — `INCOMPLETE_OXIDATION`, CATCH_ALL. CO + HC moderate-high, O₂ low, λ may be stoich despite CO. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_INCOMPLETE_COMBUSTION** — `INCOMPLETE_COMBUSTION`, SPECIFIC. HC high, O₂ high, CO₂ collapsed. Distinct from IGNITION_MISFIRE (partial-burn vs no-burn). Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_COOLANT_LEAK_INTERNAL** — `COOLANT_LEAK_INTERNAL`, SPECIFIC. CO₂ displaced, NOₓ suppressed, false lean, white smoke. Consumer: `rule_engine._matching_fault_candidates`.
 - **CONCEPT_ENUM_SUMMARY_TABLE** — 35-value `ChemicalSignature` contract surface (v2.1 + UNCLASSIFIED, T-AUD-370). Consumer: `gaslab.contracts.ChemicalSignature`.

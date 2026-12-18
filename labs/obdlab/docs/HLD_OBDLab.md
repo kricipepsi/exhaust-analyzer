@@ -98,7 +98,7 @@ raw_user_inputs + ObdLabDnaView (may be None) + LinearityAccumulator (optional)
        │  Physics_Gate_1:  VSS > 10 AND RPM < 400 → SemanticConsistencyError
        │  Physics_Gate_2:  ECT ≥ 80 AND fuel_status == OL → SemanticConsistencyError
        │  Physics_Gate_4:  trim outside [-100, 99.22] → SemanticConsistencyError
-       │  Closed-loop gate: ECT ≥ 75 AND fuel_status != CL → trim_analytics_suspect (non-blocking)
+       │  (Closed-loop gate / trim_analytics_suspect was REMOVED — T-AUD-891; superseded by AnalyticsPreconditions OPEN_LOOP + fuel_system_status)
        │  (Physics_Gate_3 was REMOVED — FIX-1 Option B; superseded by FAULT_VE_SENSOR_SKEW)
        │
   thermal override → analytics_frozen = (bucket == COLD_OPEN_LOOP_INVALID)
@@ -196,9 +196,16 @@ Gate 4: active DTC ∈ {P0335, P0340}        → CKP_CMP_FAULT_ACTIVE
 Gate 5: drive_cycles_since_clear < 1        → CODES_RECENTLY_CLEARED
 Gate 6: throttle_pos ≥ 90                    → WOT_ACTIVE
 Gate 7: dfco_active is True                  → DFCO_ACTIVE
-Gate 8: semantic gates not all passed        → SEMANTIC_ERROR
+Gate 8: semantic gates not all passed        → SEMANTIC_ERROR  # defensive only: a violated gate raises SemanticConsistencyError, so translate does not return it today (LLD §9, T-AUD-746)
 All pass                                      → VALID
 ```
+
+Note (T-AUD-747, F-C3-3): no UI request can fire gates 5, 6 or 7; an absent input is unknown and does not fire.
+Gates 5 and 6 are corpus-only: only `apps/wired/v7/load_corpus.py` sends `drive_cycles_since_clear` and a live
+`throttle_pos_pct`. The UI's freeze-frame throttle (`ff_throttle_pos_pct`) goes only into the DTCLab freeze frame
+(`apps/ui/ui_payload.py` `raw_ff`, near `:1336`); `apps/wired/wired/composition.py` `_run_obdlab` passes only the
+OBD live inputs to `SensorSignalTranslator.translate`, so `AnalyticsPreconditions.evaluate` never sees it. Gate 7
+has no producer at all: no code or corpus sets `dfco_active` (it is only read, here and in `o2_normalizer.py`).
 
 `O2_FAULT_DTCS` = P0130–P0161 (32 codes). `CKP_CMP_FAULT_DTCS` = {P0335, P0340}.
 Both frozensets are maintained locally; keeping them in sync with DTCLab routing

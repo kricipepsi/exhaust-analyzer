@@ -16,8 +16,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-972` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | catalyst failed box 963 972 |
-| `T-AUD-756` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | comlab bdd orphans b 756 |
+| `T-AUD-1016` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix vin none no fatal abort 1016 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
@@ -26,11 +25,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## What each one does
 
-**`T-AUD-972` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A warm-idle reading from a failed catalyst (RULING_963 Q13 band) is classified `CATALYST_NOT_LIGHTING_OFF` on a car with a catalyst, the box moves to that band, and no new unresolved box pair appears.
-  `repo\apps\wired\audit_tasks/T-AUD-972_catalyst_failed_box_963_972(3).md`
-
-**`T-AUD-756` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 8 orphan scenarios at `labs/comlab/docs/COMLab_BDD.md` lines 262, 268, 292, 297, 302, 314, 321 and 339 (line numbers at ffdc5aa1) is either backed by a test that the BDD trace finds, or re
-  `repo\apps\wired\audit_tasks/T-AUD-756_comlab_bdd_orphans_b_756(2).md`
+**`T-AUD-1016` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — With Stage A fatal gates on, a VIN of confidence NONE does not abort the session; it is diagnosed in basic mode.
+  `repo\apps\wired\audit_tasks/T-AUD-1016_logic_fix_vin_none_no_fatal_abort_1016(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
@@ -43,6 +39,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-972
-- **2/5** — 2: T-AUD-756, T-AUD-805
+- **2/5** — 2: T-AUD-1016, T-AUD-805
 - **1/5** — 2: T-AUD-816, T-AUD-873

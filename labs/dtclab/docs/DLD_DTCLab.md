@@ -243,7 +243,7 @@ Cross-field coolant/fluid signature detector (CoolantLeakSig.md §4):
 
 ```
 dtc_code in ("P0128","P0117") AND fuel_status == OL_FAULT → "COOLANT_SYSTEM_MALFUNCTION"
-dtc_code.startswith("P030")   AND fuel_status == CL       → "CYLINDER_FLUID_MISFIRE"
+dtc_code.startswith("P030")   AND fuel_status == CL AND coolant_evidence → "CYLINDER_FLUID_MISFIRE"  # dormant: no production caller passes coolant_evidence=True (T-AUD-762)
 otherwise                                                  → None
 ```
 

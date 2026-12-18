@@ -1007,7 +1007,9 @@ def _override_boost(rule: Rule, obs: _Observation) -> float | None:
 def lift_cap(pre_lift: float, ceiling: float | None) -> float:
     """T-AUD-364: the most a post-engine lift may report: ``max(pre_lift, ceiling)``, 1.0 when there is no ceiling.
 
-    A lift never lowers a score, so a pre-lift score above the ceiling stays.
+    A lift never lowers a score, so a pre-lift score above the ceiling stays. Defensive only (T-AUD-1008): on a
+    valid rule the pre-lift is at most the ceiling (``_score_rule_raw`` returns ``min(score, ceiling)`` and T-AUD-869
+    rejects base_weight above the ceiling), so ``_report_cap`` returns the ceiling.
     """
     return max(pre_lift, ceiling if ceiling is not None else _CONFIDENCE_HARD_CAP)
 

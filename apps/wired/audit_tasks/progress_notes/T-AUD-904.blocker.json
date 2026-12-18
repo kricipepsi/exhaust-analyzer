@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-904",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-904_logic_fix_registry_dead_chemistry_rows_904(2).md",
+  "date": "2026-12-18",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Four existing registry tests asserted the dead non-GATING chemistry rows removed by R1 (R1 named test_cam_timing_rules.py:95-106; three additional tests in test_lean_condition_rules.py, test_mechanical_wear_rules.py, and test_misfire_rules.py also asserted the removed rows). All four were re-pinned under R3.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-904_logic_fix_registry_dead_chemistry_rows_904(2).md:42",
+      "task_says": "- **R3 Pins.** An existing test that asserts the T-AUD-776 D10, D11, D12 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding. Any other failing test is a hand-back stop (b) naming it.",
+      "tree_says": "4 failed after R1 rule edits: tests/test_cam_timing_rules.py::test_ct002_ct006_timing_retarded_suggestive, tests/test_lean_condition_rules.py::test_timing_retarded_as_suggestive, tests/test_mechanical_wear_rules.py::test_mw004_incomplete_combustion_definitive, tests/test_misfire_rules.py::test_timing_retarded_as_suggestive",
+      "settling_command": "Push-Location labs/comlab/registry; $env:PYTHONPATH=\"$PWD\\..\\..\"; $env:PYTHONDONTWRITEBYTECODE='1'; C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q; Pop-Location",
+      "settling_output": "FAILED tests\\test_cam_timing_rules.py::test_ct002_ct006_timing_retarded_suggestive\nFAILED tests\\test_lean_condition_rules.py::test_timing_retarded_as_suggestive\nFAILED tests\\test_mechanical_wear_rules.py::test_mw004_incomplete_combustion_definitive\nFAILED tests\\test_misfire_rules.py::test_timing_retarded_as_suggestive\n4 failed, 780 passed, 5 skipped in 6.97s",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned all four tests under R3 (within the authorized labs/comlab/registry/tests/ write scope) to assert the dead rows remain absent while preserving CT-006 TIMING_RETARDED SUGGESTIVE; Cowork can inspect the four test diffs directly.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Completed R1 rule edits on MW-004, MF-006, RM-003, CT-002, LC-002",
+    "Added R2 invariant test labs/comlab/registry/tests/test_t_aud_904_no_dead_chemistry_rows.py",
+    "Re-pinned all four R3 tests under labs/comlab/registry/tests/"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit any probe under audit/logic_20261213/probes/",
+    "Did not delete or weaken CT-006 TIMING_RETARDED SUGGESTIVE check in test_cam_timing_rules.py"
+  ],
+  "dispatch_rounds_spent": 1
+}

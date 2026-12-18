@@ -482,7 +482,7 @@ W0490,C0407,wiki/05_fault_atlas_part_a.md,119,lambda,≈ 1.0–1.03,-,WORN_ENGIN
 W0491,C0409,wiki/05_fault_atlas_part_a.md,126,CO,> 1.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0408,
 W0492,C0409,wiki/05_fault_atlas_part_a.md,126,O2,< 0.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0410,
 W0493,C0409,wiki/05_fault_atlas_part_a.md,126,lambda,< 0.97,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0411,
-W0494,C0410,wiki/05_fault_atlas_part_a.md,127,CO,< 0.1,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0413,stale after RULING_963: root W0413 is now ≤ 0.5; line text fix T-AUD-977
+W0494,C0410,wiki/05_fault_atlas_part_a.md,127,CO,≤ 0.5,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0413,
 W0495,C0410,wiki/05_fault_atlas_part_a.md,127,O2,> 2.5,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0415,
 W0496,C0410,wiki/05_fault_atlas_part_a.md,127,lambda,> 1.05,-,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0416,
 W0497,C0411,wiki/05_fault_atlas_part_a.md,128,HC,> 1000,ppm,IGNITION_MISFIRE,DIAGNOSTIC_THRESHOLD,W0417,
@@ -496,14 +496,14 @@ W0504,C0413,wiki/05_fault_atlas_part_a.md,130,lambda,> 1.15,-,LEAN_MISFIRE,DIAGN
 W0505,C0414,wiki/05_fault_atlas_part_a.md,131,triangle sum for rich misfire,≈ 15.5,% vol,CO and O2 both high (COLLISION),DIAGNOSTIC_THRESHOLD,W0434,"wiki 04 and the summary in the same file give ≈ 15 % (W0297, W0542)"
 W0506,C0415,wiki/05_fault_atlas_part_a.md,132,RULE_COLLISION priority,80,-,rule engine,INTERNAL_PARAMETER,W0307,
 W0507,C0416,wiki/05_fault_atlas_part_a.md,135,NOx,> 1000,ppm,"HIGH_COMBUSTION_TEMP, under load",DIAGNOSTIC_THRESHOLD,W0438,as W0438: wiki 03 calls 500–1500 ppm healthy under load (W0226)
-W0508,C0417,wiki/05_fault_atlas_part_a.md,136,HC,75–125,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,stale after RULING_963: root W0440 is now 75–400; line text fix T-AUD-977
-W0509,C0417,wiki/05_fault_atlas_part_a.md,136,CO,0.5–0.9,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,stale after RULING_963: root W0441 is now 0.5–2.0; line text fix T-AUD-977
+W0508,C0417,wiki/05_fault_atlas_part_a.md,136,HC,75–400,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,
+W0509,C0417,wiki/05_fault_atlas_part_a.md,136,CO,0.5–2.0,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,
 W0510,C0418,wiki/05_fault_atlas_part_a.md,139,HC,> 200,ppm,CATALYST_OVERWHELMED,DIAGNOSTIC_THRESHOLD,W0445,
 W0511,C0418,wiki/05_fault_atlas_part_a.md,139,CO,> 1.0,% vol,CATALYST_OVERWHELMED,DIAGNOSTIC_THRESHOLD,W0446,
 W0512,C0418,wiki/05_fault_atlas_part_a.md,139,NOx,> 500,ppm,CATALYST_OVERWHELMED,DIAGNOSTIC_THRESHOLD,W0448,
 W0513,C0419,wiki/05_fault_atlas_part_a.md,142,triangle sum outside,"[14, 18]",% vol,SAMPLE_INVALID,DIAGNOSTIC_THRESHOLD,W0449,
-W0514,C0420,wiki/05_fault_atlas_part_a.md,144,NOx,> 1200,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,W0456,stale after RULING_963: root W0456 is now 0–80; line text fix T-AUD-977
-W0515,C0421,wiki/05_fault_atlas_part_a.md,147,HC,300–800,ppm,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,W0461,stale after RULING_963: root W0461 is now 0–150; line text fix T-AUD-977
+W0514,C0420,wiki/05_fault_atlas_part_a.md,144,NOx,0–80,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,W0456,
+W0515,C0421,wiki/05_fault_atlas_part_a.md,147,HC,0–150,ppm,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,W0461,
 W0516,C0421,wiki/05_fault_atlas_part_a.md,147,lambda,≈ 1,-,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,W0466,
 W0517,C0422,wiki/05_fault_atlas_part_a.md,149,ECU vs tailpipe divergence,≈ 0.15–0.23,- (Δλ),O2-sensor poisoning / bias,RULE_OF_THUMB,W0333,
 W0518,C0423,wiki/05_fault_atlas_part_a.md,150,,,,,NON_DOMAIN,,
@@ -519,7 +519,7 @@ W0527,C0429,wiki/05_fault_atlas_part_a.md,161,lambda ideal idle,0.97–1.03,-,NO
 W0528,C0430,wiki/05_fault_atlas_part_a.md,162,CO,> 1.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0408,
 W0529,C0430,wiki/05_fault_atlas_part_a.md,162,O2,< 0.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0410,
 W0530,C0430,wiki/05_fault_atlas_part_a.md,162,lambda,< 0.97,-,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0411,
-W0531,C0431,wiki/05_fault_atlas_part_a.md,163,CO,< 0.1,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0413,stale after RULING_963: root W0413 is now ≤ 0.5; line text fix T-AUD-977
+W0531,C0431,wiki/05_fault_atlas_part_a.md,163,CO,≤ 0.5,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0413,
 W0532,C0431,wiki/05_fault_atlas_part_a.md,163,O2,> 2.5,% vol,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0415,
 W0533,C0431,wiki/05_fault_atlas_part_a.md,163,lambda,> 1.05,-,LEAN_MIXTURE,DIAGNOSTIC_THRESHOLD,W0416,
 W0534,C0432,wiki/05_fault_atlas_part_a.md,164,HC,> 1000,ppm,IGNITION_MISFIRE,DIAGNOSTIC_THRESHOLD,W0417,
@@ -534,12 +534,12 @@ W0542,C0434,wiki/05_fault_atlas_part_a.md,166,triangle sum for rich misfire,≈ 
 W0543,C0434,wiki/05_fault_atlas_part_a.md,166,RULE_COLLISION priority,80,-,rule engine,INTERNAL_PARAMETER,W0307,
 W0544,C0435,wiki/05_fault_atlas_part_a.md,167,triangle sum for air leak,"inside [14,18]",% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,"contradicts the leak discriminator < 14 or > 16 % (W0437); outside [14,18] is also the SAMPLE_INVALID definition (W0449), so the gate would halt before EXHAUST_AIR_LEAK"
 W0545,C0436,wiki/05_fault_atlas_part_a.md,168,NOx,> 1000,ppm,"HIGH_COMBUSTION_TEMP, under load",DIAGNOSTIC_THRESHOLD,W0438,as W0438: wiki 03 calls 500–1500 ppm healthy under load (W0226)
-W0546,C0437,wiki/05_fault_atlas_part_a.md,169,HC,75–125,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,stale after RULING_963: root W0440 is now 75–400; line text fix T-AUD-977
-W0547,C0437,wiki/05_fault_atlas_part_a.md,169,CO,0.5–0.9,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,stale after RULING_963: root W0441 is now 0.5–2.0; line text fix T-AUD-977
+W0546,C0437,wiki/05_fault_atlas_part_a.md,169,HC,75–400,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,
+W0547,C0437,wiki/05_fault_atlas_part_a.md,169,CO,0.5–2.0,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,
 W0548,C0437,wiki/05_fault_atlas_part_a.md,169,lambda,≈ 1.0,-,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,,
 W0549,C0438,wiki/05_fault_atlas_part_a.md,171,triangle sum outside,"[14,18]",% vol,SAMPLE_INVALID,DIAGNOSTIC_THRESHOLD,W0449,
-W0550,C0439,wiki/05_fault_atlas_part_a.md,172,NOx,> 1200,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,W0456,stale after RULING_963: root W0456 is now 0–80; line text fix T-AUD-977
-W0551,C0440,wiki/05_fault_atlas_part_a.md,173,HC,300–800,ppm,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,W0461,stale after RULING_963: root W0461 is now 0–150; line text fix T-AUD-977
+W0550,C0439,wiki/05_fault_atlas_part_a.md,172,NOx,0–80,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,W0456,
+W0551,C0440,wiki/05_fault_atlas_part_a.md,173,HC,0–150,ppm,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,W0461,
 W0552,C0440,wiki/05_fault_atlas_part_a.md,173,lambda,≈ 1,-,"TIMING_RETARDED, idle",DIAGNOSTIC_THRESHOLD,W0466,
 W0553,C0441,wiki/05_fault_atlas_part_a.md,174,ECU vs tailpipe divergence,0.15–0.23,- (Δλ),O2-sensor poisoning / bias,RULE_OF_THUMB,W0373,
 W0554,C0442,wiki/05_fault_atlas_part_a.md,175,,,,,NON_DOMAIN,,
@@ -779,8 +779,8 @@ W0787,C0546,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,128,CO,> 1,% vol,R
 W0788,C0546,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,128,O2,> 2,% vol,RICH_MISFIRE,DIAGNOSTIC_THRESHOLD,,
 W0789,C0547,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,129,CO + CO2 for air leak (high O2),< 15,% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,
 W0790,C0548,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,130,NOx,> 1000,ppm,"HIGH_COMBUSTION_TEMP, under load",DIAGNOSTIC_THRESHOLD,W0438,as W0438: wiki 03 calls 500–1500 ppm healthy under load (W0226)
-W0791,C0549,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,131,HC,75–125,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,
-W0792,C0549,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,131,CO,0.5–0.9,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,
+W0791,C0549,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,131,HC,75–400,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0440,
+W0792,C0549,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,131,CO,0.5–2.0,% vol,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,W0441,
 W0793,C0550,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,132,NOx,> 500,ppm,CATALYST_OVERWHELMED,DIAGNOSTIC_THRESHOLD,W0448,
 W0794,C0551,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,133,triangle sum outside,"[14, 18]",% vol,SAMPLE_INVALID,DIAGNOSTIC_THRESHOLD,W0449,
 W0795,C0552,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,134,RPM-differential test high speed,2500,rpm,RPM separation matrix,DIAGNOSTIC_THRESHOLD,W0121,
@@ -953,7 +953,7 @@ W0961,C0674,wiki/08_diagnostic_tactics.md,70,CO2,< 10,% vol,"misfire family, low
 W0962,C0675,wiki/08_diagnostic_tactics.md,71,HC,120–250,ppm,"ignition timing advanced, low idle",DIAGNOSTIC_THRESHOLD,,
 W0963,C0675,wiki/08_diagnostic_tactics.md,71,CO,< 0.2,% vol,"ignition timing advanced, low idle",DIAGNOSTIC_THRESHOLD,,wiki 05 gives 0.10–0.30 % for the same idle state (W0451)
 W0964,C0675,wiki/08_diagnostic_tactics.md,71,NOx,~ 0,ppm,"ignition timing advanced, low idle",DIAGNOSTIC_THRESHOLD,,wiki 05 gives 20–60 ppm for the same idle state (W0454)
-W0965,C0675,wiki/08_diagnostic_tactics.md,71,NOx,> 1200,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,W0456,
+W0965,C0675,wiki/08_diagnostic_tactics.md,71,NOx,0–80,ppm,"TIMING_OVER_ADVANCED, 2500 rpm",DIAGNOSTIC_THRESHOLD,W0456,
 W0966,C0675,wiki/08_diagnostic_tactics.md,71,lambda,~ 1.0,-,"ignition timing advanced, 2500 rpm",DIAGNOSTIC_THRESHOLD,,
 W0967,C0676,wiki/08_diagnostic_tactics.md,72,HC,> 500,ppm,"burnt valve, low idle",DIAGNOSTIC_THRESHOLD,,
 W0968,C0676,wiki/08_diagnostic_tactics.md,72,O2,> 2,% vol,"burnt valve, low idle",DIAGNOSTIC_THRESHOLD,,
@@ -1632,48 +1632,48 @@ W1648,C1497,gaslab/data/gas_lab_ontology.yaml,489,CO2,14.5 – 16.0,% vol,"EGR_S
 W1649,C1498,gaslab/data/gas_lab_ontology.yaml,490,O2,0.0 – 0.5,% vol,"EGR_STUCK_CLOSED, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1650,C1499,gaslab/data/gas_lab_ontology.yaml,491,NOx,1000 – 5000,ppm,"EGR_STUCK_CLOSED, under load",DIAGNOSTIC_THRESHOLD,W0738,"as W0738; the vocabulary band the comment cites, high_combustion_temp, is ≥ 1500 ppm (W1322)"
 W1651,C1500,gaslab/data/gas_lab_ontology.yaml,492,lambda,0.97 – 1.03,-,"EGR_STUCK_CLOSED, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1652,C1505,gaslab/data/gas_lab_ontology.yaml,506,HC,100 – 20000,ppm,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1653,C1506,gaslab/data/gas_lab_ontology.yaml,507,CO,0.0 – 0.5,% vol,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1654,C1507,gaslab/data/gas_lab_ontology.yaml,508,CO2,0.0 – 14.5,% vol,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1655,C1508,gaslab/data/gas_lab_ontology.yaml,509,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_STUCK_OPEN, idle baseline",INTERNAL_PARAMETER,,
-W1656,C1509,gaslab/data/gas_lab_ontology.yaml,510,NOx,0 – 100,ppm,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1657,C1510,gaslab/data/gas_lab_ontology.yaml,511,lambda band (unconstrained),0.5 – 2.5,-,"EGR_STUCK_OPEN, idle baseline",INTERNAL_PARAMETER,,
-W1658,C1515,gaslab/data/gas_lab_ontology.yaml,524,HC band (unconstrained),0 – 20000,ppm,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
-W1659,C1516,gaslab/data/gas_lab_ontology.yaml,525,CO band (unconstrained),0.0 – 15.0,% vol,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
-W1660,C1517,gaslab/data/gas_lab_ontology.yaml,526,CO2 band (unconstrained),0.0 – 16.0,% vol,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
-W1661,C1518,gaslab/data/gas_lab_ontology.yaml,527,O2 band (unconstrained),0.0 – 22.0,% vol,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
-W1662,C1519,gaslab/data/gas_lab_ontology.yaml,528,NOx band (unconstrained),0 – 5000,ppm,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
-W1663,C1520,gaslab/data/gas_lab_ontology.yaml,529,lambda band (unconstrained),0.5 – 2.5,-,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
-W1664,C1525,gaslab/data/gas_lab_ontology.yaml,538,HC,100 – 500,ppm,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads HC 40 ppm at idle (W0756), below this 100 ppm floor"
-W1665,C1526,gaslab/data/gas_lab_ontology.yaml,539,CO,0.5 – 3.0,% vol,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads CO 0.12 % at idle (W0757), below this 0.5 % floor"
-W1666,C1527,gaslab/data/gas_lab_ontology.yaml,540,CO2,0.0 – 13.0,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1667,C1528,gaslab/data/gas_lab_ontology.yaml,541,O2,0.0 – 0.5,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1668,C1529,gaslab/data/gas_lab_ontology.yaml,542,NOx band (unconstrained),0 – 5000,ppm,"EVAP_CANISTER_SATURATED, idle baseline",INTERNAL_PARAMETER,,
-W1669,C1530,gaslab/data/gas_lab_ontology.yaml,543,lambda,0.5 – 1.0,-,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1670,C1534,gaslab/data/gas_lab_ontology.yaml,551,HC,500 – 20000,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1671,C1535,gaslab/data/gas_lab_ontology.yaml,552,CO,0.0 – 0.5,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1672,C1536,gaslab/data/gas_lab_ontology.yaml,553,CO2,0.0 – 14.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1673,C1537,gaslab/data/gas_lab_ontology.yaml,554,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",INTERNAL_PARAMETER,,
-W1674,C1538,gaslab/data/gas_lab_ontology.yaml,555,NOx,0 – 100,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1675,C1539,gaslab/data/gas_lab_ontology.yaml,556,lambda,0.97 – 1.03,-,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1676,C1544,gaslab/data/gas_lab_ontology.yaml,567,HC,200 – 20000,ppm,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1677,C1545,gaslab/data/gas_lab_ontology.yaml,568,CO,0.5 – 15.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1678,C1546,gaslab/data/gas_lab_ontology.yaml,569,CO2,0.0 – 13.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1679,C1547,gaslab/data/gas_lab_ontology.yaml,570,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
-W1680,C1548,gaslab/data/gas_lab_ontology.yaml,571,NOx band (unconstrained),0 – 5000,ppm,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
-W1681,C1549,gaslab/data/gas_lab_ontology.yaml,572,lambda band (unconstrained),0.5 – 2.5,-,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
-W1682,C1553,gaslab/data/gas_lab_ontology.yaml,580,HC,200 – 20000,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1683,C1554,gaslab/data/gas_lab_ontology.yaml,581,CO,0.5 – 5.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1684,C1555,gaslab/data/gas_lab_ontology.yaml,582,CO2,0.0 – 13.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1685,C1556,gaslab/data/gas_lab_ontology.yaml,583,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",INTERNAL_PARAMETER,,
-W1686,C1557,gaslab/data/gas_lab_ontology.yaml,584,NOx,0 – 100,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1687,C1558,gaslab/data/gas_lab_ontology.yaml,585,lambda,0.97 – 1.50,-,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1688,C1563,gaslab/data/gas_lab_ontology.yaml,594,HC,300 – 20000,ppm,"COOLANT_LEAK_INTERNAL, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives HC 200–400 ppm for this fault (W0656); a 300 ppm floor excludes the lower part
-W1689,C1564,gaslab/data/gas_lab_ontology.yaml,595,CO,0.0 – 0.5,% vol,"COOLANT_LEAK_INTERNAL, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1690,C1565,gaslab/data/gas_lab_ontology.yaml,596,CO2,0.0 – 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 < 11.5 % for this fault (W0759)
-W1691,C1566,gaslab/data/gas_lab_ontology.yaml,597,O2 band (one dead cylinder of four),0.0 – 6.0,% vol,"COOLANT_LEAK_INTERNAL, idle",INTERNAL_PARAMETER,,the wiki gives O2 > 2 % for this fault (W0657); this band does not constrain O2
-W1692,C1567,gaslab/data/gas_lab_ontology.yaml,598,NOx,0 – 100,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives NOx < 30 ppm at idle and 2500 rpm for this fault (W0658)
-W1693,C1568,gaslab/data/gas_lab_ontology.yaml,599,lambda,0.97 – 1.15,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ > 1.05 for this fault (W0762)
+W1652,C1505,gaslab/data/gas_lab_ontology.yaml,508,HC,100 – 20000,ppm,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1653,C1506,gaslab/data/gas_lab_ontology.yaml,509,CO,0.0 – 2.5,% vol,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1654,C1507,gaslab/data/gas_lab_ontology.yaml,510,CO2,0.0 – 14.5,% vol,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1655,C1508,gaslab/data/gas_lab_ontology.yaml,511,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_STUCK_OPEN, idle baseline",INTERNAL_PARAMETER,,
+W1656,C1509,gaslab/data/gas_lab_ontology.yaml,512,NOx,0 – 100,ppm,"EGR_STUCK_OPEN, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1657,C1510,gaslab/data/gas_lab_ontology.yaml,513,lambda band (unconstrained),0.5 – 2.5,-,"EGR_STUCK_OPEN, idle baseline",INTERNAL_PARAMETER,,
+W1658,C1515,gaslab/data/gas_lab_ontology.yaml,526,HC band (unconstrained),0 – 20000,ppm,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
+W1659,C1516,gaslab/data/gas_lab_ontology.yaml,527,CO band (unconstrained),0.0 – 15.0,% vol,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
+W1660,C1517,gaslab/data/gas_lab_ontology.yaml,528,CO2 band (unconstrained),0.0 – 16.0,% vol,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
+W1661,C1518,gaslab/data/gas_lab_ontology.yaml,529,O2 band (unconstrained),0.0 – 22.0,% vol,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
+W1662,C1519,gaslab/data/gas_lab_ontology.yaml,530,NOx band (unconstrained),0 – 5000,ppm,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
+W1663,C1520,gaslab/data/gas_lab_ontology.yaml,531,lambda band (unconstrained),0.5 – 2.5,-,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
+W1664,C1525,gaslab/data/gas_lab_ontology.yaml,540,HC,100 – 500,ppm,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads HC 40 ppm at idle (W0756), below this 100 ppm floor"
+W1665,C1526,gaslab/data/gas_lab_ontology.yaml,541,CO,0.5 – 3.0,% vol,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads CO 0.12 % at idle (W0757), below this 0.5 % floor"
+W1666,C1527,gaslab/data/gas_lab_ontology.yaml,542,CO2,0.0 – 13.0,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1667,C1528,gaslab/data/gas_lab_ontology.yaml,543,O2,0.0 – 0.5,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1668,C1529,gaslab/data/gas_lab_ontology.yaml,544,NOx band (unconstrained),0 – 5000,ppm,"EVAP_CANISTER_SATURATED, idle baseline",INTERNAL_PARAMETER,,
+W1669,C1530,gaslab/data/gas_lab_ontology.yaml,545,lambda,0.5 – 1.0,-,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1670,C1534,gaslab/data/gas_lab_ontology.yaml,553,HC,500 – 20000,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1671,C1535,gaslab/data/gas_lab_ontology.yaml,554,CO,0.0 – 0.5,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1672,C1536,gaslab/data/gas_lab_ontology.yaml,555,CO2,0.0 – 14.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1673,C1537,gaslab/data/gas_lab_ontology.yaml,556,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",INTERNAL_PARAMETER,,
+W1674,C1538,gaslab/data/gas_lab_ontology.yaml,557,NOx,0 – 100,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1675,C1539,gaslab/data/gas_lab_ontology.yaml,558,lambda,0.97 – 1.03,-,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1676,C1544,gaslab/data/gas_lab_ontology.yaml,569,HC,200 – 20000,ppm,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1677,C1545,gaslab/data/gas_lab_ontology.yaml,570,CO,0.5 – 15.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1678,C1546,gaslab/data/gas_lab_ontology.yaml,571,CO2,0.0 – 13.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1679,C1547,gaslab/data/gas_lab_ontology.yaml,572,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
+W1680,C1548,gaslab/data/gas_lab_ontology.yaml,573,NOx band (unconstrained),0 – 5000,ppm,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
+W1681,C1549,gaslab/data/gas_lab_ontology.yaml,574,lambda band (unconstrained),0.5 – 2.5,-,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
+W1682,C1553,gaslab/data/gas_lab_ontology.yaml,582,HC,200 – 20000,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1683,C1554,gaslab/data/gas_lab_ontology.yaml,583,CO,0.5 – 5.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1684,C1555,gaslab/data/gas_lab_ontology.yaml,584,CO2,0.0 – 13.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1685,C1556,gaslab/data/gas_lab_ontology.yaml,585,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",INTERNAL_PARAMETER,,
+W1686,C1557,gaslab/data/gas_lab_ontology.yaml,586,NOx,0 – 100,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1687,C1558,gaslab/data/gas_lab_ontology.yaml,587,lambda,0.97 – 1.50,-,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1688,C1563,gaslab/data/gas_lab_ontology.yaml,596,HC,300 – 20000,ppm,"COOLANT_LEAK_INTERNAL, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives HC 200–400 ppm for this fault (W0656); a 300 ppm floor excludes the lower part
+W1689,C1564,gaslab/data/gas_lab_ontology.yaml,597,CO,0.0 – 0.5,% vol,"COOLANT_LEAK_INTERNAL, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1690,C1565,gaslab/data/gas_lab_ontology.yaml,598,CO2,0.0 – 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 < 11.5 % for this fault (W0759)
+W1691,C1566,gaslab/data/gas_lab_ontology.yaml,599,O2 band (one dead cylinder of four),0.0 – 6.0,% vol,"COOLANT_LEAK_INTERNAL, idle",INTERNAL_PARAMETER,,the wiki gives O2 > 2 % for this fault (W0657); this band does not constrain O2
+W1692,C1567,gaslab/data/gas_lab_ontology.yaml,600,NOx,0 – 100,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives NOx < 30 ppm at idle and 2500 rpm for this fault (W0658)
+W1693,C1568,gaslab/data/gas_lab_ontology.yaml,601,lambda,0.97 – 1.15,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ > 1.05 for this fault (W0762)
 W1694,C1024,docs/GAS_VOCABULARY.md,372,"CO idle legal limit, catalyst cars",0.5,% vol,"idle, cat cars first used 1995-08-01 to 2002-08-31",LEGAL_LIMIT,,
 W1695,C1024,docs/GAS_VOCABULARY.md,372,CO idle band that is not a fault,0.3 – 0.5,% vol,"idle, cat cars first used 1995-08-01 to 2002-08-31",DIAGNOSTIC_THRESHOLD,,
 W1696,C0127,wiki/02_combustion_foundations.md,77,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda,PHYSICAL_CONSTANT,,
@@ -1708,7 +1708,7 @@ W1724,C1224,gaslab/data/gas_lab_ontology.yaml,43,CO,> 0.5,% vol,"RULE_COLLISION,
 W1725,C1228,gaslab/data/gas_lab_ontology.yaml,51,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< 15.0,% vol,"RULE_COLLISION, EXHAUST_AIR_LEAK branch",DIAGNOSTIC_THRESHOLD,W0306,
 W1726,C1588,gaslab/data/gas_lab_ontology.yaml,52,lambda,< 1.0,-,"RULE_COLLISION, RICH_MISFIRE branch",DIAGNOSTIC_THRESHOLD,W0432,
 W1727,C1589,gaslab/data/gas_lab_ontology.yaml,53,CO,> 0.5,% vol,"RULE_COLLISION, RICH_MISFIRE branch",DIAGNOSTIC_THRESHOLD,W0430,
-W1728,C1590,gaslab/data/gas_lab_ontology.yaml,522,,,,,NON_DOMAIN,,
+W1728,C1590,gaslab/data/gas_lab_ontology.yaml,524,,,,,NON_DOMAIN,,
 W1729,C0378,wiki/05_fault_atlas_part_a.md,44,HC,50–350,ppm,"RICH_MIXTURE, no misfire, CO < 3 %",DIAGNOSTIC_THRESHOLD,,
 W1730,C0378,wiki/05_fault_atlas_part_a.md,44,HC,350–500,ppm,"RICH_MIXTURE, no misfire, CO 3–5 %",DIAGNOSTIC_THRESHOLD,,
 W1731,C0378,wiki/05_fault_atlas_part_a.md,44,CO above which a steep HC rise marks rich misfire,3–4,% vol,RICH_MIXTURE,RULE_OF_THUMB,,
@@ -1801,3 +1801,5 @@ W1817,C1603,gaslab/data/gas_lab_ontology.yaml,54,lambda,< 1.19,-,"RULE_COLLISION
 W1818,C1604,gaslab/data/gas_lab_ontology.yaml,55,HC,> 1000,ppm,"RULE_COLLISION, RICH_MISFIRE NDIR branch",DIAGNOSTIC_THRESHOLD,W1816,
 W1819,C1605,gaslab/data/gas_lab_ontology.yaml,337,lambda,<= 1.03,-,"GDI_INTAKE_VALVE_CARBON closed-loop band edge (excluded, T-AUD-988)",DIAGNOSTIC_THRESHOLD,W0562,
 W1820,C1606,gaslab/data/gas_lab_ontology.yaml,338,O2,<= 1.5,% vol,"GDI_INTAKE_VALVE_CARBON closed-loop band edge (excluded, T-AUD-988)",DIAGNOSTIC_THRESHOLD,W1777,
+W1821,C1607,gaslab/data/gas_lab_ontology.yaml,505,,,,,NON_DOMAIN,,
+W1822,C1608,gaslab/data/gas_lab_ontology.yaml,506,CO,0.5,% vol,"EGR_STUCK_OPEN, idle: ungated CO band edge (above it a normalising 2500 RPM reading is needed, T-AUD-982)",INTERNAL_PARAMETER,,

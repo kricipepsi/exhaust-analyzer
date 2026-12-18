@@ -1,0 +1,40 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-870",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-870_logic_fix_ov003_leads_with_full_evidence_870(2).md",
+  "date": "2026-12-16",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Raising OV-003 confidence_ceiling from 0.82 to 0.88 (the only scoring change R1 and Files to touch permit) fails the R2 guard case: OV-003 has base_weight 0.8, no GATING rows, and ect_c > 115.0 at tier DEFINITIVE (+0.10), so on ECT 120 alone (no P0117, no COOLANT_LEAK_INTERNAL) OV-003 scores 0.88 > OV-001 (0.85 with rpm=1100.0; 0.80 with rpm=None). R1 explicitly mandates hand-back stop (b) with the scores when this guard fails.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-870_logic_fix_ov003_leads_with_full_evidence_870(2).md:40",
+      "task_says": "- **R1 Fix.** In `labs/comlab/registry/rules/overheating.json` rule `OV-003`, set `\"confidence_ceiling\": 0.82` to `0.88` (a design weight above OV-001's 0.85; OV-003 needs its DTC and chemistry as well as ECT, OV-001 needs ECT only). In OV-003's `description`, replace \"and the ceiling is lowered\" with \"and the ceiling (0.88) stays below a DEFINITIVE-chemistry rule's\". Change nothing in OV-001. If the guard case below fails (OV-003 leads on ECT alone), stop: hand-back stop (b) with the scores",
+      "tree_says": "labs/comlab/registry/rules/overheating.json:88-108 gives OV-003 base_weight 0.8, confidence_ceiling 0.82, no GATING rows, and obd_evidence ect_c > 115.0 at tier DEFINITIVE (+0.10 in integration_shim._score_rule_raw), so with confidence_ceiling=0.88 OV-003 scores min(0.8 + 0.10, 0.88) = 0.88 on ECT=120 alone, exceeding OV-001 (0.85 with rpm=1100.0; 0.80 with rpm=None).",
+      "settling_command": "PYTHONPATH=$PWD/labs/comlab PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -c \"from registry import integration_shim as shim; from registry.schema_v2 import ChemistryState as C; rules = {r.rule_id: r for r in shim.RegistryV2Router().rules}; ov1, ov3 = rules['OV-001'], rules['OV-003'].model_copy(update={'confidence_ceiling': 0.88}); obs = lambda chem=None, dtcs=(), **pids: shim._Observation(chemistry_state=chem, dtcs=list(dtcs), obd_pids={k: pids.get(k) for k in shim._PID_DISPATCH}); [print(n, shim._score_rule(ov1, o), shim._score_rule(ov3, o)) for n, o in [('full', obs(C.COOLANT_LEAK_INTERNAL, dtcs=['P0117'], ect_c=120.0, rpm=1100.0)), ('guard_with_rpm', obs(None, dtcs=(), ect_c=120.0, rpm=1100.0)), ('guard_ect_only', obs(None, dtcs=(), ect_c=120.0))]]\"",
+      "settling_output": "full (ect=120, rpm=1100, P0117, COOLANT_LEAK_INTERNAL): OV-001=0.85, OV-003(base 0.82)=0.82, OV-003(R1 0.88)=0.88\nguard_with_rpm (ect=120, rpm=1100, no DTC, no chem): OV-001=0.85, OV-003(base 0.82)=0.82, OV-003(R1 0.88)=0.88\nguard_ect_only (ect=120, no rpm, no DTC, no chem): OV-001=0.8, OV-003(base 0.82)=0.82, OV-003(R1 0.88)=0.88",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action (clean worktree on branch agy/T-AUD-870, BASE 0541d451) and Preconditions (checked)",
+    "Verified PYTHONPATH resolves registry inside worktree (C:/4DApp/.agy/T-AUD-870/labs/comlab/registry/__init__.py)",
+    "Ran baseline Verification steps: D6.py printed REPRO D6 (OV-001 0.85 > OV-003 0.82); registry pytest printed 774 passed, 5 skipped; restored case_library.html",
+    "Read audit/logic_20261213/triage/S4.md, audit/logic_20261213/probes/T-AUD-776/D6.py, labs/comlab/registry/rules/overheating.json, and integration_shim._score_rule_raw",
+    "Computed OV-001 and OV-003 scores with OV-003 confidence_ceiling=0.88 on full evidence and both guard variants (with and without rpm=1100)"
+  ],
+  "not_done": [
+    "No edit to labs/comlab/registry/rules/overheating.json",
+    "No new test file labs/comlab/registry/tests/test_t_aud_870_ov003_leads.py"
+  ],
+  "cheats_declined": [
+    "Did not change OV-003 ect_c tier from DEFINITIVE to GATING or alter base_weight outside Files to touch / R1",
+    "Did not weaken the R2 guard assertion or edit audit/logic_20261213/probes/T-AUD-776/D6.py"
+  ],
+  "dispatch_rounds_spent": 1
+}

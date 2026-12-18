@@ -342,21 +342,11 @@
     {
       "rule_id": "MF-006",
       "fault_family": "misfire",
-      "description": "Marginal-sample misfire with retarded timing \u2014 sample quality is borderline AND gas signature shows ignition-misfire-like chemistry with knock-avoidance timing pull; closes SAMPLE_INVALID and TIMING_RETARDED gaps for misfire family",
+      "description": "Marginal-sample misfire \u2014 gated on SAMPLE_INVALID chemistry with P0300-P0312 misfire DTCs as SUGGESTIVE evidence; closes the SAMPLE_INVALID coverage gap for misfire family",
       "chemistry_evidence": [
         {
           "state": "SAMPLE_INVALID",
           "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        },
-        {
-          "state": "IGNITION_MISFIRE",
-          "tier": "DEFINITIVE",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        },
-        {
-          "state": "TIMING_RETARDED",
-          "tier": "SUGGESTIVE",
           "wiki_ref": "GAS_VOCABULARY \u00a73"
         }
       ],

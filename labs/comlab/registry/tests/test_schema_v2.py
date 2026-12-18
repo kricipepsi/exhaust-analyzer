@@ -57,7 +57,7 @@ MINIMAL_VALID_RULE = {
     ],
     "base_weight": 0.85,
     "competition_group": "lean_condition",
-    "confidence_ceiling": 0.70,
+    "confidence_ceiling": 0.85,  # T-AUD-869: a ceiling below base_weight no longer validates
     "passes_cases": ["CSV-016", "CSV-068"],
     "source_wiki_refs": ["GAS_VOCABULARY §3"],
 }
@@ -233,7 +233,7 @@ def test_ruleset_rejects_solo_rule_without_confidence_ceiling():
 
 def test_ruleset_solo_rule_with_ceiling_passes():
     solo_rule = dict(VALID_RULESET["rules"][0])
-    solo_rule["confidence_ceiling"] = 0.65
+    solo_rule["confidence_ceiling"] = 0.70  # T-AUD-869: not below base_weight 0.70
     data = dict(VALID_RULESET, rules=[solo_rule])
     rs = RuleSet.model_validate(data)
     assert len(rs.rules) == 1

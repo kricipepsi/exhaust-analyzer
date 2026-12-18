@@ -68,7 +68,7 @@ Compare λ from GASLab (chemistry) with λ from the ECU's upstream sensor — th
 | **Catalyst (failing)** | CO₂ > 12 %, CO 0.5–1.5 %, HC 100–300, λ 0.995–1.005 | same | λ stays perfectly stoich; high CO₂ proves in-cylinder combustion is fine → cat-only fault |
 | **Sensor (biased O₂/MAF)** | rich bias: CO > 3 %, O₂ < 0.2 %, λ < 0.85 | CO stays > 3 %, λ < 0.85 | Sensor offsets are flat/continuous → **do not normalise** with RPM |
 | **Misfire (electrical)** | HC > 1000, O₂ > 3 %, CO < 0.2 %, CO₂ < 10 % | persists | Raw air+fuel in strict ratio; CO stays low (no combustion in that cylinder) |
-| **ECU timing (adv/ret)** | advanced: HC 120–250, CO < 0.2 %, NOₓ ~ 0 | advanced: NOₓ > 1200, λ ~ 1.0, MAP normal | Vacuum stays healthy; λ held at 1.0 by closed loop → no trim corrections |
+| **ECU timing (adv/ret)** | advanced: HC 120–250, CO < 0.2 %, NOₓ ~ 0 | advanced: NOₓ 0–80 (no load, lit TWC), λ ~ 1.0, MAP normal | Vacuum stays healthy; λ held at 1.0 by closed loop → no trim corrections |
 | **Mechanical (valve/rings)** | burnt valve: HC > 500, O₂ > 2 %, CO₂ < 11 % | burnt valve: HC drops > 50 %, CO₂ rises | Localised fixed leak masked by velocity at speed; jumped cam affects all cylinders continuously |
 
 **Oil-burn sub-cut** (once misfire is ruled out by HC magnitude): **HC drops sharply** at 2500 ⇒ worn valve seals; **HC + CO rise** at 2500 ⇒ worn piston rings; **HC flat, moderate** ⇒ generally worn engine; **HC extreme but λ perfectly stoich, CO ≈ 0** ⇒ turbo turbine-seal oil leak; **NOₓ fails to rise** with high O₂ ⇒ internal coolant/head-gasket leak. See → CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR (GASWIKI-06A).

@@ -151,7 +151,8 @@ the DTC **and** the freeze-frame fuel-system status together.
 
 **Decision.** `evaluate_coolant_dtc_context(dtc, fuel_status)` runs as pipeline **step 5b**, after
 routing-tag mapping and after the freeze frame is extracted, appending
-`COOLANT_SYSTEM_MALFUNCTION` / `CYLINDER_FLUID_MISFIRE` when both conditions hold. These two tags
+`COOLANT_SYSTEM_MALFUNCTION` / `CYLINDER_FLUID_MISFIRE` when both conditions hold (`CYLINDER_FLUID_MISFIRE` also needs
+explicit coolant evidence; dormant: no production caller passes coolant_evidence=True, T-AUD-762). These two tags
 have no YAML entry because they are not single-pattern matches.
 
 **Consequences.**

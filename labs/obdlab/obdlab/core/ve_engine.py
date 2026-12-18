@@ -51,10 +51,6 @@ _CUTOFF_VE_SKEW = 85.0         # wiki: §6.4 (T-AUD-96) — VE% above which sens
 _VE_PCT_MIN = 0.0              # wiki: §6.4 — lower payload bound (payload.py ve_pct ge=0.0)
 _VE_PCT_MAX = 200.0            # wiki: §6.4 — upper payload bound (payload.py ve_pct le=200.0)
 
-# wiki: §10.2 — branches that do not use MAF sensor
-_MAP_ONLY_STRATEGIES = frozenset({AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY.value})
-_MAF_ONLY_STRATEGIES = frozenset({AirMeteringStrategy.MAF_ONLY.value})
-
 
 class VEEngine:
     """VE computation engine with 3-branch polymorphic routing per §10.2.

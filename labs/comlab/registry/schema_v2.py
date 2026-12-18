@@ -273,6 +273,16 @@ class Rule(BaseModel):
 
     model_config: ClassVar[ConfigDict] = {"extra": "forbid"}
 
+    @model_validator(mode="after")
+    def _base_weight_within_ceiling(self):
+        """Reject a rule whose base_weight is above its confidence_ceiling (T-AUD-869, T-AUD-775 D7)."""
+        if self.confidence_ceiling is not None and self.base_weight > self.confidence_ceiling:
+            raise ValueError(
+                f"Rule {self.rule_id}: base_weight {self.base_weight} > confidence_ceiling "
+                f"{self.confidence_ceiling} (T-AUD-869)"
+            )
+        return self
+
 
 # =============================================================================
 # RuleSet — collection with cross-rule validation

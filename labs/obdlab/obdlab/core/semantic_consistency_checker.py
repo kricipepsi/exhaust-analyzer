@@ -2,7 +2,7 @@
 
 Applies after §3 PID validation and before §10-§12 computation.
 Raises SemanticConsistencyError on Physics Gate violations.
-Source: OBDLab_KG_Wiki.md §4, §4.1, §4.2.
+Source: OBDLab_KG_Wiki.md §4, §4.1.
 """
 
 import logging
@@ -25,7 +25,7 @@ _CUTOFF_RPM_STALLED = 400     # wiki: §4 — stalled engine RPM for Physics_Gat
 
 
 class SemanticConsistencyChecker:
-    """Enforces 4 Physics Gates (§4), thermal gate (§4.1), and closed-loop sanity (§4.2).
+    """Enforces 4 Physics Gates (§4) and thermal gate (§4.1).
 
     Run after PIDIngestionValidator.validate_and_convert() and before
     VEEngine / O2Normalizer / TrimVectorAggregator.
@@ -36,13 +36,12 @@ class SemanticConsistencyChecker:
     ) -> dict[str, Any]:
         """Run all consistency gates and return a result dict.
 
-        Physics Gates 1-4 raise on violation. Thermal and closed-loop
-        gates set internal state only.
+        Physics Gates 1-4 raise on violation. Thermal gate sets internal
+        state only.
 
         Returns:
             rpm_state_bucket_override: RpmStateBucket | None
             engine_warmed: bool
-            trim_analytics_suspect: bool
             gates_passed: list[str]
         """
         rpm_override, engine_warmed = self._thermal_gate(sanitized_pids)
@@ -57,13 +56,9 @@ class SemanticConsistencyChecker:
         self._physics_gate_4(sanitized_pids)
         gates_passed.append("Physics_Gate_4")
 
-
-        trim_suspect = self._closed_loop_gate(sanitized_pids)
-
         return {
             "rpm_state_bucket_override": rpm_override,
             "engine_warmed": engine_warmed,
-            "trim_analytics_suspect": trim_suspect,
             "gates_passed": gates_passed,
         }
 
@@ -156,7 +151,7 @@ class SemanticConsistencyChecker:
         return (None, True)
 
     # ------------------------------------------------------------------
-    # Closed-loop sanity gate (§4.2)
+    # Fuel system status helper
     # ------------------------------------------------------------------
 
     def _get_fuel_status(self, sanitized_pids: dict) -> FuelSystemStatus | None:
@@ -165,20 +160,4 @@ class SemanticConsistencyChecker:
         if fuel_status is None:
             fuel_status = sanitized_pids.get("fuel_sys_status")
         return FuelSystemStatus.from_wire(fuel_status)
-
-    def _closed_loop_gate(self, sanitized_pids: dict) -> bool:
-        """Closed-loop sanity gate — wiki: §4.2.
-
-        Warm engine (ECT >= 75 °C) but fuel_system_status != CL
-        → flag trim analytics as suspect. Does NOT block payload emission.
-
-        Returns True when trim analytics are suspect.
-        """
-        ect: float | None = sanitized_pids.get("coolant_temp_c")
-        fuel_status = self._get_fuel_status(sanitized_pids)
-
-        if ect is None or fuel_status is None:
-            return False
-
-        return ect >= _CUTOFF_ECT_COLD and fuel_status != FuelSystemStatus.CL
 
