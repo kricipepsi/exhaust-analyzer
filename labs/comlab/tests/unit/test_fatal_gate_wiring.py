@@ -151,17 +151,15 @@ def test_fatal_gate_engine_not_warmed() -> None:
 
 
 def test_fatal_gate_vin_none() -> None:
-    """Flag-on: vin_confidence=NONE → FATAL_INCOMPLETE with ERR-ABORT-004."""
+    """Flag-on: vin_confidence=NONE proceeds in basic mode (not FATAL_INCOMPLETE, T-AUD-1016)."""
     payload = _minimal_valid_payload()
     payload["metadata"]["vin_confidence"] = "NONE"
     request = OrchestratorInboundRequest.model_validate(payload)
 
     result = LabPipelineAggregator(enable_fatal_gates=True).process(request)
 
-    assert result.execution_meta.degradation_mode == "FATAL_INCOMPLETE"
-    assert result.diagnostic_verdict.fault_code == "ERR-ABORT-004"
-    assert result.diagnostic_verdict.fault_family == "invalid_input"
-    assert "VIN" in result.diagnostic_verdict.actionable_remediation
+    assert result.execution_meta.degradation_mode != "FATAL_INCOMPLETE"
+    assert result.diagnostic_verdict.fault_code != "ERR-ABORT-004"
 
 
 # ===================================================================
