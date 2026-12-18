@@ -98,7 +98,7 @@ raw_user_inputs + ObdLabDnaView (may be None) + LinearityAccumulator (optional)
        │  Physics_Gate_1:  VSS > 10 AND RPM < 400 → SemanticConsistencyError
        │  Physics_Gate_2:  ECT ≥ 80 AND fuel_status == OL → SemanticConsistencyError
        │  Physics_Gate_4:  trim outside [-100, 99.22] → SemanticConsistencyError
-       │  Closed-loop gate: ECT ≥ 75 AND fuel_status != CL → trim_analytics_suspect (non-blocking)
+       │  (Closed-loop gate / trim_analytics_suspect was REMOVED — T-AUD-891; superseded by AnalyticsPreconditions OPEN_LOOP + fuel_system_status)
        │  (Physics_Gate_3 was REMOVED — FIX-1 Option B; superseded by FAULT_VE_SENSOR_SKEW)
        │
   thermal override → analytics_frozen = (bucket == COLD_OPEN_LOOP_INVALID)

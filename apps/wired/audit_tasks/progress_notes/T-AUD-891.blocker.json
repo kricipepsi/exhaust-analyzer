@@ -1,0 +1,63 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-891",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-891_logic_fix_obd_trim_suspect_reaches_payload_or_retired_891(3).md",
+  "date": "2026-12-18",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R1 Fix under Option (B) mandates marking DLD_OBDLab.md near :250/:258 and HLD_OBDLab.md near :101 accordingly, but neither labs/obdlab/docs/DLD_OBDLab.md nor labs/obdlab/docs/HLD_OBDLab.md was listed in ### Files to touch ### (settled by Cowork C1 at plan approval).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-891_logic_fix_obd_trim_suspect_reaches_payload_or_retired_891(3).md:42",
+      "task_says": "or (B) retire the producer (`_closed_loop_gate` and the dict key) and mark DLD_OBDLab.md near `:250`/`:258` and HLD_OBDLab.md near `:101` accordingly.",
+      "tree_says": "### Files to touch ### (lines 76-83) lists only sensor_signal_translator.py, payload.py, semantic_consistency_checker.py, test_t_aud_891_trim_suspect.py, labs/obdlab/tests/unit/, T-AUD-891.md, and RESULT_T-AUD-891.md; DLD_OBDLab.md and HLD_OBDLab.md are absent.",
+      "settling_command": "Select-String -Path \"apps/wired/audit_tasks/T-AUD-891_logic_fix_obd_trim_suspect_reaches_payload_or_retired_891(3).md\" -Pattern \"DLD_OBDLab|HLD_OBDLab|Files to touch\"",
+      "settling_output": "T-AUD-891...md:42: ... mark DLD_OBDLab.md near `:250`/`:258` and HLD_OBDLab.md near `:101` accordingly.\nT-AUD-891...md:76: ### Files to touch ### (lines 77-83 contain no DLD_OBDLab.md or HLD_OBDLab.md)",
+      "severity": "soft",
+      "chosen_interpretation": "Raised at plan stop and settled by Cowork Correction C1, which added labs/obdlab/docs/DLD_OBDLab.md (:250, :258) and labs/obdlab/docs/HLD_OBDLab.md (:101) to write scope; both doc edits were applied at implementation.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification Step 3 expects the labs/comlab pytest suite to have 0 failures (base 1293 passed, 5 skipped at authoring), but on BASE 1050dd6d it has 1 pre-existing failure (test_t_coma_28_sink_chemistry_gate.py::test_gating_tiers) introduced by commit b0f7378b (T-AUD-904).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-891_logic_fix_obd_trim_suspect_reaches_payload_or_retired_891(3).md:105",
+      "task_says": "- Step 3: base `1293 passed, 5 skipped` at authoring; after: the base count plus this row's NEW tests passed, no `failed` or `error` (re-pins only under R3).",
+      "tree_says": "FAILED tests/unit/test_t_coma_28_sink_chemistry_gate.py::test_gating_tiers - AssertionError: assert {'LEAN_MIXTURE': 'GATING'} == {'LEAN_MIXTURE': 'GATING', 'TIMING_RETARDED': 'SUGGESTIVE'} (1 failed, 1319 passed, 5 skipped on BASE 1050dd6d and unchanged after Option B edits)",
+      "settling_command": "Push-Location labs/comlab; $env:PYTHONPATH=\"$PWD\"; $env:PYTHONDONTWRITEBYTECODE='1'; C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/unit/test_t_coma_28_sink_chemistry_gate.py; Pop-Location",
+      "settling_output": "FAILED tests\\unit\\test_t_coma_28_sink_chemistry_gate.py::test_gating_tiers - AssertionError: assert {'LEAN_MIXTURE': 'GATING'} == {'LEAN_MIXTURE': 'GATING', 'TIMING_RETARDED': 'SUGGESTIVE'}\n1 failed, 7 passed in 0.42s",
+      "severity": "soft",
+      "chosen_interpretation": "Option (B) touches zero COMLab files, so COMLab tests were left untouched (out of scope); Step 3 is reported unchanged from BASE 1050dd6d with the named pre-existing cause (commit b0f7378b / T-AUD-904).",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pins of 4 existing unit tests in labs/obdlab/tests/unit/test_semantic_consistency_checker.py that asserted the retired trim_analytics_suspect dict key (T-AUD-674 D15 defect): test_closed_loop_sanity_warm_closed, test_closed_loop_sanity_warm_open_loop, test_closed_loop_sanity_cold_open_loop, and test_all_gates_pass_healthy_engine.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-891_logic_fix_obd_trim_suspect_reaches_payload_or_retired_891(3).md:44",
+      "task_says": "- **R3 Pins.** An existing test that asserts the T-AUD-674 D15 defect itself may be re-pinned in a separate commit whose message names it; record it as a soft SCOPE finding. Any other failing test is a hand-back stop (b) naming it.",
+      "tree_says": "HEAD:labs/obdlab/tests/unit/test_semantic_consistency_checker.py asserted result[\"trim_analytics_suspect\"] is False/True in 4 tests (lines 184, 196, 204, 219).",
+      "settling_command": "git show HEAD:labs/obdlab/tests/unit/test_semantic_consistency_checker.py | Select-String -Pattern \"trim_analytics_suspect\"",
+      "settling_output": "assert result[\"trim_analytics_suspect\"] is False (warm_closed)\nassert result[\"trim_analytics_suspect\"] is True (warm_open_loop)\nassert result[\"trim_analytics_suspect\"] is False (cold_open_loop)\nassert result[\"trim_analytics_suspect\"] is False (all_gates_pass_healthy_engine)",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned all 4 tests in-place in labs/obdlab/tests/unit/test_semantic_consistency_checker.py to assert '\"trim_analytics_suspect\" not in result' while preserving engine_warmed and warm OL_FAULT non-blocking assertions (base count 667 preserved; Cowork commits per agy worktree lane rule).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline First action, Preconditions, PYTHONPATH worktree checks, and BASE Verification steps 1-4 recorded in T-AUD-891.md (BASE 1050dd6d)",
+    "Plan approved by Cowork (C1-C3); red gate verified on BASE (6 failed, 2 passed in test_t_aud_891_trim_suspect.py)",
+    "Implemented Option (B) in semantic_consistency_checker.py, removed unused _o2_mode in sensor_signal_translator.py, kept payload.py untouched, applied C1 doc edits to DLD_OBDLab.md and HLD_OBDLab.md, and applied R3 re-pins to test_semantic_consistency_checker.py",
+    "Passed py_compile, ruff check, ruff check --select S (prod files), pyright (0 errors), mutant check (killed, rc=1), D15.py (NOREPRO D15), and labs/obdlab pytest (675 passed)"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit DLD_OBDLab.md or HLD_OBDLab.md prior to Cowork C1 authorization",
+    "Did not invent a redundant COMLab reader to force Option (A)",
+    "Did not touch COMLab tests to mask the pre-existing T-AUD-904 failure",
+    "Did not edit audit/logic_20261213/probes/T-AUD-674/D15.py"
+  ],
+  "dispatch_rounds_spent": 2
+}

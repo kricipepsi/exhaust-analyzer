@@ -247,7 +247,7 @@ Operators: `LESS_THAN`, `BETWEEN`, `APPROXIMATELY` (`tolerance_pct`, default 10)
 ## 8. `core/semantic_consistency_checker.py` — `SemanticConsistencyChecker`
 
 `evaluate(sanitized_pids, dna_view) → dict` returns
-`{rpm_state_bucket_override, engine_warmed, trim_analytics_suspect, gates_passed}`.
+`{rpm_state_bucket_override, engine_warmed, gates_passed}`.
 
 | Gate | Condition | Effect |
 |------|-----------|--------|
@@ -255,7 +255,7 @@ Operators: `LESS_THAN`, `BETWEEN`, `APPROXIMATELY` (`tolerance_pct`, default 10)
 | Physics_Gate_1 | `VSS > 10 AND RPM < 400` | `SemanticConsistencyError` |
 | Physics_Gate_2 | `ECT ≥ 80 AND fuel_status == OL` | `SemanticConsistencyError` |
 | Physics_Gate_4 | trim outside `[-100, 99.22]` | `SemanticConsistencyError` |
-| Closed-loop | `ECT ≥ 75 AND fuel_status != CL` | `trim_analytics_suspect=True` (non-blocking) |
+| Closed-loop *(retired, T-AUD-891)* | — | Retired (`_closed_loop_gate` and `trim_analytics_suspect` removed; superseded by `AnalyticsPreconditions` `OPEN_LOOP` + `fuel_system_status`) |
 
 `gates_passed` lists the 3 physics gates that passed; the orchestrator derives
 `semantic_gates_passed = (len(gates_passed) == 3)`. **Physics_Gate_3 (the NA VE
