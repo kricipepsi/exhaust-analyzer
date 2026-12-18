@@ -77,6 +77,8 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/obdlab/obdlab/core/sensor_signal_translator.py` (MODIFY: per the approved plan)
 - `repo/labs/obdlab/obdlab/schemas/payload.py` (MODIFY: per the approved plan)
 - `repo/labs/obdlab/obdlab/core/semantic_consistency_checker.py` (MODIFY: per the approved plan)
+- `repo/labs/obdlab/docs/DLD_OBDLab.md` (MODIFY under (B): the returned-dict line near `:250` and the closed-loop row near `:258` only; correction 1)
+- `repo/labs/obdlab/docs/HLD_OBDLab.md` (MODIFY under (B): the closed-loop gate line near `:101` only; correction 1)
 - `repo/labs/obdlab/tests/unit/test_t_aud_891_trim_suspect.py` (CREATE)
 - `repo/labs/obdlab/tests/unit/` (MODIFY: R3 re-pins only, each named in the RESULT)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-891.md` (CREATE)

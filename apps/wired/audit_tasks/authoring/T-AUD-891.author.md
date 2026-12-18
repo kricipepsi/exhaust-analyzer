@@ -29,3 +29,4 @@ skipped, plan-gated: no trigger fired.
 
 ### Correction history ###
 (none)
+- Correction 1 (2026-12-18, plan review): R1(B) names DLD_OBDLab.md :250/:258 and HLD_OBDLab.md :101, but Files to touch omitted them (implementer soft SCOPE finding at the plan gate). Added both paths, scoped to those lines. Plan approved (Cowork + Opus claude -p PROCEED, recheck/codex/T-AUD-891_plan_review.md).
