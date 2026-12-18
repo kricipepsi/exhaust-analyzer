@@ -580,6 +580,7 @@ def apply_differentiators(
                 reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+                # off-stoich lambda here is a misfire / fouled-sensor cue of severe oil fouling, not oil itself (RULING_22_23 023-Q01)
             ):
                 routed_leaf = "POA_SIGNATURE"
 

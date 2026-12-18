@@ -91,8 +91,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 | Worn piston rings | High HC + CO at high RPM; blue smoke on accel; load-dependent trim direction |
 | Clogged / stuck-open PCV | High HC + heavy rich at idle, rough running, clears as vacuum falls |
 | Turbo turbine-seal oil leak | Extreme tailpipe HC with **stoichiometric λ** (oil cracks in the exhaust, not the cylinder) |
-| Severe oil burning | HC > 500 ppm persists across RPM, λ mismatch + P0420 |
-| Catastrophic | HC > 2000 ppm, continuous λ mismatch, dead cat |
+| Severe oil burning | HC > 500 ppm persists across RPM, λ mismatch (a misfire / fouled-sensor cue that oil fouling causes, not a sign of oil itself; RULING_22_23 023-Q01) + P0420 |
+| Catastrophic | HC > 2000 ppm, continuous λ mismatch (misfire / fouled-sensor cue), dead cat |
 
 - **detection caveat:** workshop analysers cannot see the oil molecule directly — GASLab sees only the secondary signatures.
 - **repair caveat:** high CO contaminates the oil with fuel. After fixing a rich condition the oil must be changed, or fuel in the oil is pulled through PCV and perpetuates the fault.
@@ -121,7 +121,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 | `WORN_PISTON_RINGS` | 100–150 | > 300, or above the idle HC `[T-AUD-989: 963-Q12]` | **↑ stays elevated** | > 0.5 %, or above the idle CO | ≤ −12 % (none given: idle HC below 150) | →< 0.99, or 0.98–1.03 with the HC and CO rise | FAULT_WORN_PISTON_RINGS |
 | `WORN_ENGINE` | 150–300 | ~ unchanged | **flat** (no cleanup) | slight increase | ~ 0 % | 1.0–1.03 | FAULT_WORN_ENGINE |
 | `POA_SIGNATURE` (turbo-seal) | > 500, CO ≈ 0 | drops | **↓** but λ stays 1.0 | ≈ 0 | ~ 0 % | **1.0 (stoich)** | turbo sub-mode above |
-| `POA_SIGNATURE` (severe/catastrophic) | > 500 | > 500 (persists) | **flat, high** | variable | variable | λ mismatch | FAULT_POA_SIGNATURE |
+| `POA_SIGNATURE` (severe/catastrophic) | > 500 | > 500 (persists) | **flat, high** | variable | variable | λ mismatch (misfire / fouled-sensor cue, RULING_22_23 023-Q01) | FAULT_POA_SIGNATURE |
 | `COOLANT_LEAK_INTERNAL` | HC 200–400, NOₓ < 30; O₂ > 2 only when the coolant makes a cylinder misfire | persists, NOₓ stays < 30 | **flat** | elevated | — | analyser λ ≈ 0.97–1.15: ≤ 1.00 (reads rich) when coolant has poisoned the O₂ sensor (false-lean signal, positive trim); up to ≈ 1.15 only with a coolant misfire | GASWIKI-06B |
 
 **Routing precedence:** sharp HC drop at 2500 ⇒ `WORN_VALVE_SEALS`; HC rising/elevated with negative trims and CO > 0.5 % under load, or HC and CO both rising from idle at λ 0.98–1.03 (963-Q12) ⇒ `WORN_PISTON_RINGS`; moderate HC that neither cleans up nor spikes, only generalised drift, no λ mismatch ⇒ `WORN_ENGINE`; extreme HC with stoich λ and ~0 CO ⇒ turbo-seal `POA_SIGNATURE`; HC > 500 persisting both states with λ mismatch ⇒ leave on `POA_SIGNATURE`; suppressed NOₓ with a false-lean O₂-sensor signal (positive trim; analyser λ ≤ 1.00, or high O₂ only with a coolant misfire) plus a positive chemical block test ⇒ `COOLANT_LEAK_INTERNAL` (the gases alone never route it). The CO-@-idle and `RICH_MISFIRE` collision cases are disambiguated upstream (→ FAULT_RICH_MISFIRE, → RULE_COLLISION) before this discriminator runs.
@@ -143,7 +143,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 **FAULT_WORN_VALVE_SEALS** SUB_MODE_OF **CONCEPT_OILBURN_SUBMODES** (RPM-cleanup pattern)
 **FAULT_WORN_PISTON_RINGS** INDICATES **WORN_PISTON_RINGS** — HC 100–150 at idle, rises > 300 at 2500 RPM, CO > 0.5 %; or HC and CO both rise idle→2500 at λ 0.98–1.03 (963-Q12)
 **FAULT_WORN_PISTON_RINGS** SUB_MODE_OF **CONCEPT_OILBURN_SUBMODES** (RPM-worsening pattern)
-**FAULT_POA_SIGNATURE** INDICATES **POA_SIGNATURE** — oil-burn catch-all, HC > 500, λ mismatch
+**FAULT_POA_SIGNATURE** INDICATES **POA_SIGNATURE** — oil-burn catch-all, HC > 500; a λ mismatch is a secondary misfire / fouled-sensor cue, not oil itself
 **FAULT_POA_SIGNATURE** SUB_MODE_OF **CONCEPT_OILBURN_SUBMODES** (turbo-seal, PCV, head-gasket routes)
 **CONCEPT_OILBURN_SUBMODES** ENUMERATES **worn valve seals**, **worn piston rings**, **stuck-open PCV**, **head-gasket oil breach**, **turbo turbine-seal leak**
 **CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR** DISAMBIGUATED_BY **HC change direction at idle→2500 RPM** — ↓ sharply → valve seals, ↑ stays elevated → rings, flat → worn engine, stoich λ + ~0 CO → turbo seal
@@ -161,7 +161,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 - **FAULT_GDI_HPFP_INTERNAL_SEAL_LEAK** — `GDI_HPFP_INTERNAL_SEAL_LEAK`, SPECIFIC. Fuel dilution into oil. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_WORN_VALVE_SEALS** — `WORN_VALVE_SEALS`, SPECIFIC. HC drops sharply idle→2500. Consumer: `gaslab.resolution.apply_differentiators` + `CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR`.
 - **FAULT_WORN_PISTON_RINGS** — `WORN_PISTON_RINGS`, SPECIFIC. HC rises/elevated at 2500, CO > 0.5 % or rising from idle (963-Q12). Consumer: `gaslab.resolution.apply_differentiators` + `CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR`.
-- **FAULT_POA_SIGNATURE** — `POA_SIGNATURE`, oil-burn catch-all. HC > 500, λ mismatch. Routes to specific wear fault via RPM-differential discriminator. Consumer: `gaslab.resolution.apply_differentiators`.
+- **FAULT_POA_SIGNATURE** — `POA_SIGNATURE`, oil-burn catch-all. HC > 500; a λ mismatch (a misfire / fouled-sensor cue that oil fouling causes, not a sign of oil itself; RULING_22_23 023-Q01). Routes to specific wear fault via RPM-differential discriminator. Consumer: `gaslab.resolution.apply_differentiators`.
 - **CONCEPT_OILBURN_SUBMODES** — five oil-burn failure modes: valve seals, rings, PCV, head gasket, turbo seal. Consumer: `FAULT_POA_SIGNATURE` discriminator routing.
 - **CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR** — idle vs 2500 RPM HC/CO/λ comparison for oil-burn fault routing. Consumer: `gaslab.resolution.apply_differentiators`.
 - **PCV_STUCK_OPEN** (proposed), **HEAD_GASKET_OIL_BREACH** (proposed), **TURBO_SEAL_OIL_LEAK** (proposed) — candidate v2.x enum additions. Consumer: `CONCEPT_PROPOSED_ENUM_ADDITIONS` (GASWIKI-11).
