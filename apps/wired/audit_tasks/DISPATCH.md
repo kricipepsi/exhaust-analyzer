@@ -16,8 +16,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
+| `T-AUD-1004` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix ov003 needs coolant chemistry 1004 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-885` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix production runs fatal gates 885 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
 
@@ -25,11 +25,11 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## What each one does
 
+**`T-AUD-1004` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OV-003 (head gasket, internal coolant leak) fires only on its own chemistry, and a severe ECT with no coolant chemistry routes to OV-001.
+  `repo\apps\wired\audit_tasks/T-AUD-1004_logic_fix_ov003_needs_coolant_chemistry_1004(2).md`
+
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
-
-**`T-AUD-885` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Production `diagnose()` and a default `LabPipelineAggregator()` run the Stage A fatal gates.
-  `repo\apps\wired\audit_tasks/T-AUD-885_logic_fix_production_runs_fatal_gates_885(2).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
@@ -39,5 +39,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-805, T-AUD-885
+- **2/5** — 2: T-AUD-1004, T-AUD-805
 - **1/5** — 2: T-AUD-816, T-AUD-873
