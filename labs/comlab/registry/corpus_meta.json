@@ -3511,10 +3511,8 @@
       "rationale": "Cooling system faults are a leading engine problem. Minimal dedicated testing exists in the current corpus.",
       "source": "new",
       "chemistry_signature": "COOLANT_LEAK_INTERNAL",
-      "dtcs": [
-        "P0117"
-      ],
-      "notes": "Populated during REG-V2-AUTHOR-overheating \u00e2\u20ac\u201d head gasket / internal coolant leak, ECT 120C CRITICAL_OVERHEAT, P0117 from steam-exposed sensor, steam-quench gas fingerprint."
+      "dtcs": [],
+      "notes": "Populated during REG-V2-AUTHOR-overheating \u00e2\u20ac\u201d head gasket / internal coolant leak, ECT 120C CRITICAL_OVERHEAT, steam-quench gas fingerprint."
     },
     {
       "case_id": "NEW-overheating-04",
