@@ -75,7 +75,7 @@
     {
       "rule_id": "OV-003",
       "fault_family": "overheating",
-      "description": "Coolant loss / head gasket internal leak \u2014 SEVERE_OVERHEAT ECT plus P0117 (ECT circuit low; coolant loss exposes the sensor to steam pockets). Chemistry SUGGESTIVE COOLANT_LEAK_INTERNAL: the gas fingerprint (CO\u2082 displaced by steam, NOx suppressed by steam quench) is consistent but emission by GASLab's engine is not guaranteed at these synthetic values, so the tier is SUGGESTIVE not DEFINITIVE and the ceiling is lowered.",
+      "description": "Coolant loss / head gasket internal leak \u2014 SEVERE_OVERHEAT ECT. Chemistry SUGGESTIVE COOLANT_LEAK_INTERNAL: the gas fingerprint (CO\u2082 displaced by steam, NOx suppressed by steam quench) is consistent but emission by GASLab's engine is not guaranteed at these synthetic values, so the tier is SUGGESTIVE not DEFINITIVE and the ceiling is lowered.",
       "chemistry_evidence": [
         {
           "state": "COOLANT_LEAK_INTERNAL",
@@ -93,16 +93,7 @@
           "wiki_ref": "OBD_VOCABULARY \u00a723.1"
         }
       ],
-      "dtc_evidence": [
-        {
-          "dtc_codes": [
-            "P0117"
-          ],
-          "strategy": "any_match",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "DTC_VOCABULARY \u00a74"
-        }
-      ],
+      "dtc_evidence": [],
       "base_weight": 0.8,
       "competition_group": "overheating",
       "confidence_ceiling": 0.82,
@@ -111,8 +102,7 @@
       ],
       "source_wiki_refs": [
         "GAS_VOCABULARY \u00a73",
-        "OBD_VOCABULARY \u00a723.1",
-        "DTC_VOCABULARY \u00a74"
+        "OBD_VOCABULARY \u00a723.1"
       ]
     },
     {
