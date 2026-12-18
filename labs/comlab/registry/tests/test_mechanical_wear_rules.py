@@ -161,16 +161,16 @@ def test_mw004_worn_engine_gating():
 
 
 def test_mw004_incomplete_combustion_definitive():
-    """MW-004 promotes INCOMPLETE_COMBUSTION to DEFINITIVE for FT-10 differentiation."""
+    """MW-004 gates on WORN_ENGINE, so INCOMPLETE_COMBUSTION DEFINITIVE was unreachable
+    under single-state chemistry and must stay absent (T-AUD-904 / T-AUD-776 D10;
+    MW-005 owns INCOMPLETE_COMBUSTION GATING)."""
     rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-004":
-            found = any(
-                chem.state == ChemistryState.INCOMPLETE_COMBUSTION
-                and chem.tier == EvidenceTier.DEFINITIVE
-                for chem in rule.chemistry_evidence
-            )
-            assert found, "MW-004: missing INCOMPLETE_COMBUSTION DEFINITIVE chemistry"
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    dead = any(
+        chem.state == ChemistryState.INCOMPLETE_COMBUSTION
+        for chem in by_id["MW-004"].chemistry_evidence
+    )
+    assert not dead, "MW-004: dead INCOMPLETE_COMBUSTION chemistry row is back"
 
 
 def test_mw005_incomplete_combustion_gating():

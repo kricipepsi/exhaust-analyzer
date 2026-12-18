@@ -78,16 +78,11 @@
     {
       "rule_id": "LC-002",
       "fault_family": "lean_condition",
-      "description": "Lean condition with retarded timing \u2014 knock-avoidance timing pull causes lean chemistry without DTC confirmation. LEAN_MIXTURE is GATING (T-COMA-28, F-C1-2): without lean chemistry the rule does not fire on normal idle vacuum alone",
+      "description": "Lean condition without DTC confirmation \u2014 gated on LEAN_MIXTURE chemistry (T-COMA-28, F-C1-2) with positive long-term fuel trim and elevated MAP as SUGGESTIVE evidence; without lean chemistry the rule does not fire on normal idle vacuum alone",
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
           "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        },
-        {
-          "state": "TIMING_RETARDED",
-          "tier": "SUGGESTIVE",
           "wiki_ref": "GAS_VOCABULARY \u00a73"
         }
       ],

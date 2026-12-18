@@ -93,17 +93,22 @@ def test_ct002_vvt_failure_gating():
 
 
 def test_ct002_ct006_timing_retarded_suggestive():
-    """CT-002 and CT-006 must carry TIMING_RETARDED as SUGGESTIVE evidence —
-    closes the ~3-case Tier B gap for cam_timing."""
+    """CT-006 carries TIMING_RETARDED as SUGGESTIVE evidence; CT-002 does not,
+    because CT-002 gates on VVT_FAILURE and single-state chemistry cannot satisfy both
+    (T-AUD-904 / T-AUD-776 D10)."""
     rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id in ("CT-002", "CT-006"):
-            found = any(
-                chem.state == ChemistryState.TIMING_RETARDED
-                and chem.tier == EvidenceTier.SUGGESTIVE
-                for chem in rule.chemistry_evidence
-            )
-            assert found, f"{rule.rule_id}: missing TIMING_RETARDED SUGGESTIVE chemistry"
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    ct006_found = any(
+        chem.state == ChemistryState.TIMING_RETARDED
+        and chem.tier == EvidenceTier.SUGGESTIVE
+        for chem in by_id["CT-006"].chemistry_evidence
+    )
+    assert ct006_found, "CT-006: missing TIMING_RETARDED SUGGESTIVE chemistry"
+    ct002_dead = any(
+        chem.state == ChemistryState.TIMING_RETARDED
+        for chem in by_id["CT-002"].chemistry_evidence
+    )
+    assert not ct002_dead, "CT-002: dead TIMING_RETARDED chemistry row is back"
 
 
 def test_ct005_empty_chemistry():

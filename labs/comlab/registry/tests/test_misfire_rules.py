@@ -106,14 +106,17 @@ def test_sample_invalid_as_gating():
 
 
 def test_timing_retarded_as_suggestive():
-    """TIMING_RETARDED must appear as SUGGESTIVE — closes TIMING_RETARDED gap for misfire family."""
+    """MF-006 gates on SAMPLE_INVALID, so non-GATING TIMING_RETARDED and IGNITION_MISFIRE
+    chemistry rows were unreachable under single-state chemistry and must stay absent
+    (T-AUD-904 / T-AUD-776 D11)."""
     rs = _load_ruleset()
-    found = False
-    for rule in rs.rules:
-        for chem in rule.chemistry_evidence:
-            if chem.state == ChemistryState.TIMING_RETARDED and chem.tier == EvidenceTier.SUGGESTIVE:
-                found = True
-    assert found, "No rule has TIMING_RETARDED as SUGGESTIVE evidence — gap not closed"
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    dead = [
+        chem.state
+        for chem in by_id["MF-006"].chemistry_evidence
+        if chem.state in (ChemistryState.TIMING_RETARDED, ChemistryState.IGNITION_MISFIRE)
+    ]
+    assert not dead, f"MF-006: dead chemistry rows are back: {dead}"
 
 
 # ---------------------------------------------------------------------------
