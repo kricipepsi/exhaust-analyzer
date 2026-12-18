@@ -16,7 +16,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1010` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix ov003 drops p0117 1010 |
+| `T-AUD-1016` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix vin none no fatal abort 1016 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
@@ -25,8 +25,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## What each one does
 
-**`T-AUD-1010` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OV-003 (head gasket) and its case NEW-overheating-03 no longer use P0117 as evidence.
-  `repo\apps\wired\audit_tasks/T-AUD-1010_logic_fix_ov003_drops_p0117_1010(2).md`
+**`T-AUD-1016` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — With Stage A fatal gates on, a VIN of confidence NONE does not abort the session; it is diagnosed in basic mode.
+  `repo\apps\wired\audit_tasks/T-AUD-1016_logic_fix_vin_none_no_fatal_abort_1016(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
@@ -39,5 +39,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-1010, T-AUD-805
+- **2/5** — 2: T-AUD-1016, T-AUD-805
 - **1/5** — 2: T-AUD-816, T-AUD-873
