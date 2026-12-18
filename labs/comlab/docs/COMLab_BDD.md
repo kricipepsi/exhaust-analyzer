@@ -36,7 +36,7 @@ Parts of this document predate the shipped package. Where the text and this tabl
 
 | BDD says | Shipped code |
 |---|---|
-| Feature "Stage-A fatal gates honour suppression" | the scenarios hold with `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False` |
+| Feature "Stage-A fatal gates honour suppression" | the scenarios hold with `enable_fatal_gates=True`, the default of `LabPipelineAggregator` and `wired.composition.diagnose()` (T-AUD-885) |
 | "All four labs reporting cleanly is full fusion": `processing_confidence_rating is HIGH_ASSURANCE` | the rating is the band of the verdict's own score (wiki 09 CONCEPT_CONF_TIER: ≥ 0.80 HIGH, ≥ 0.50 DEGRADED, else LOW), capped at `DEGRADED_ASSURANCE` under `GAS_DOMINANT` and `LOW_CERTAINTY` for an abstained verdict or an INVALID gas sample (T-COMA-21, T-COMA-17); a clean request is HIGH when its score is ≥ 0.80 |
 
 ---
@@ -90,10 +90,11 @@ Scenario: A cold engine aborts the session
   When the fatal gates run
   Then the session aborts with ERR-ABORT-002
 
-Scenario: An undecodable VIN aborts the session
+Scenario: An undecodable VIN goes to basic mode
   Given a request whose vin_confidence is NONE
   When the fatal gates run
-  Then the session aborts with ERR-ABORT-004
+  Then the session is not aborted
+    And it is diagnosed in basic mode
 
 Scenario: A non-start engine does not abort on missing gas data
   Given a request whose symptom engine_state is will_not_start

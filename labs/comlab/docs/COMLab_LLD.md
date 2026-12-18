@@ -710,7 +710,8 @@ class LabPipelineAggregator:
         fatal checks apply). Then run the three fatal gates honouring
         the suppression flags.
         
-        Raises AggregatorAbort(ERR-ABORT-001 | ERR-ABORT-002 | ERR-ABORT-004).
+        Raises AggregatorAbort(ERR-ABORT-001 | ERR-ABORT-002 | ERR-ABORT-005).
+        A VIN of confidence NONE does not abort (ERR-ABORT-004 retired, T-AUD-1016).
         """
         ...
 
@@ -1292,7 +1293,7 @@ introduced by this LLD round.
 | `ERR-CONTRACT-003` | A.1 | `downstream_trim_role != NONE` but `downstream_o2_present == False` | `EmissionsConfiguration._downstream_trim_role_implies_sensor` |
 | `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {"VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT"}` (GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-002` | A.3 | `obd_live_data.engine_warmed != True` (OBDLab not suppressed) | `run_fatal_gates_and_routing` |
-| `ERR-ABORT-004` | A.3 | `vehicle_dna.vin_dna.confidence == "NONE"` | `run_fatal_gates_and_routing` |
+| `ERR-ABORT-004` | — | retired (T-AUD-1016): a VIN of confidence `NONE` goes to basic mode, no abort | — |
 | `ERR-ABORT-005` | A.2 | `vehicle_dna.schema_version < MIN_SUPPORTED_SCHEMA_VERSION` | `check_schema_version` |
 | `ERR-VIN-400` | A.1 | VIN format invalid (raised inside VinDNA pydantic gate) | `validate_payload` |
 

@@ -75,10 +75,10 @@ also fills `fault_enrichment`. There is no Stage C. Sections marked RETIRED and 
 
 | HLD says | Shipped code |
 |---|---|
-| §4 step 2: the schema-version gate runs second and reads `vehicle_dna.schema_version` | `check_schema_version(request.metadata.schema_version)` runs last, after `ERR-ABORT-001`, `-002` and `-004` (`run_fatal_gates_and_routing`) |
-| §4 step 3: Stage A runs the fatal validity gates | they run only when `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False`, so the public app raises no `ERR-ABORT-00x` (F-C1-13; any change is T-AUD-3) |
+| §4 step 2: the schema-version gate runs second and reads `vehicle_dna.schema_version` | `check_schema_version(request.metadata.schema_version)` runs last, after `ERR-ABORT-001` and `-002` (`run_fatal_gates_and_routing`) |
+| §4 step 3: Stage A runs the fatal validity gates | they run by default: `LabPipelineAggregator` and `wired.composition.diagnose()` default `enable_fatal_gates` to `True` (T-AUD-885); a caller may pass `False` (the v7 harness does for a non-invalid case) |
 | §4 step 3: `sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` gives `ERR-ABORT-001` | `validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |
-| §4 step 3: `vehicle_dna.vin_dna.confidence != "NONE"` else `ERR-ABORT-004` | `request.metadata.vin_confidence == VinConfidence.NONE` raises `ERR-ABORT-004` |
+| §4 step 3: `vehicle_dna.vin_dna.confidence != "NONE"` else `ERR-ABORT-004` | retired (T-AUD-1016): a VIN of confidence `NONE` does not abort; the session goes on in basic mode (operator scope 2026-12-08; UI `basic_mode_notice`) |
 | §4 step 5: `PARTIAL` VIN confidence or a scanner without freeze-frame gives `GAS_DOMINANT` | `_map_degradation` returns `GAS_DOMINANT` when the directive suppresses GASLab or OBD, or OBD live data is absent (T-COMA-21); VIN confidence and freeze-frame presence do not change it; every other session is `FULL_FUSION` |
 | §4 step 8: no second frame gives the `SINGLE_POINT` degradation mode | the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |
 | §7.3 `run_fallback_tree` consumes the directive | the stub was removed (T-COMA-25: no production caller); `process()` reads the directive through `_map_degradation` and `_gas_sample_reasons` |
@@ -260,7 +260,8 @@ This pipeline is the HLD-level expansion of
      GASLab data is expected, not fatal.
    - `obd_live_data.engine_warmed == true` else `ERR-ABORT-002`. Same
      suppression rule applies when `suppress_obd_live_pids=True`.
-   - `vehicle_dna.vin_dna.confidence != "NONE"` else `ERR-ABORT-004`.
+   - A VIN of confidence `NONE` does not abort: the session goes on in basic
+     mode (`ERR-ABORT-004` retired, T-AUD-1016).
 4. **Routing directive.** `symptom_router.route_symptom(symptom_dna)` →
    `LabRoutingDirective(suppress_gaslab, suppress_obd_live_pids,
    suppress_mode06_ui, cold_start_mode)`. This is the only piece of

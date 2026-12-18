@@ -60,14 +60,14 @@ Parts of this document predate the shipped package. Where the text and this tabl
 
 | PRD says | Shipped code |
 |---|---|
-| §4.2 the COMLab gates run in Stage A on the assembled payload | they run only when `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False`, so the public app raises no `ERR-ABORT-00x` (F-C1-13; any change is T-AUD-3) |
+| §4.2 the COMLab gates run in Stage A on the assembled payload | they run by default: `LabPipelineAggregator` and `wired.composition.diagnose()` default `enable_fatal_gates` to `True` (T-AUD-885); a caller may pass `False` (the v7 harness does for a non-invalid case) |
 | §4.2 `ERR-ABORT-001` fires on `sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` | `validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |
-| §4.2 `ERR-ABORT-004` reads `vehicle_dna.vin_dna.confidence` | `request.metadata.vin_confidence == VinConfidence.NONE` raises `ERR-ABORT-004` |
+| §4.2 `ERR-ABORT-004` reads `vehicle_dna.vin_dna.confidence` | retired (T-AUD-1016): a VIN of confidence `NONE` does not abort; the session goes on in basic mode |
 | §5 `degradation_mode` is `FULL_FUSION` / `GAS_DOMINANT` | `DegradationLit` has four values; the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |
 | §6 the abort banner shows `error_code` and `ui_remediation_message` | an abort returns a full `OrchestratorFinalUIOutput`: `degradation_mode` `FATAL_INCOMPLETE`, the code in `diagnostic_verdict.fault_code`, `fault_name` `Fatal Abort: <code>`, the message in `display_headline` and `actionable_remediation`; there is no `error` block, no `error_code` and no `ui_remediation_message` field |
 | §6 `ERR-ABORT-001` action | message: "Gas sample is invalid. Check probe connections, verify sample line integrity, and re-sample." |
 | §6 `ERR-ABORT-002` action "Warm engine to ≥70 °C" | the gate fires on `engine_warmed == False` (OBDLab sets it at ECT ≥ 70 °C); message: "Engine not at operating temperature (ECT < 75 °C). Warm engine to full operating temperature and re-test." (`_ENGINE_WARMED_REMEDIATION_TEMP_C = 75`) |
-| §6 `ERR-ABORT-004` action | message: "VIN could not be decoded. Enter vehicle details manually before proceeding." |
+| §6 `ERR-ABORT-004` action | retired (T-AUD-1016): no abort; the UI shows the basic-mode notice (`basic_mode_notice`) |
 | §6 `ERR-ABORT-005` action | message: "Schema version is too old. Update the client to a version that supports schema v1.0 or later." (`MIN_SUPPORTED_SCHEMA_VERSION = "1.0"`) |
 
 ---
@@ -252,7 +252,7 @@ require all four labs' data to evaluate.
 | Schema version mismatch | `vehicle_dna.schema_version` older than `MIN_SUPPORTED_SCHEMA_VERSION` | `ERR-ABORT-005` | "Your client app needs updating to communicate with the diagnostic engine." |
 | Sample validity (final guard) | `gas_lab_output.sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` (and GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |
 | Engine warmed (final guard) | `obd_live_data.engine_warmed == false` (and OBDLab not suppressed) | `ERR-ABORT-002` | Same wording as the OBDLab inline guard. |
-| VIN unresolvable | `vehicle_dna.vin_dna.confidence == "NONE"` | `ERR-ABORT-004` | "Vehicle could not be identified from the VIN. Diagnosis cannot run without vehicle identification." |
+| VIN unresolvable | `vehicle_dna.vin_dna.confidence == "NONE"` | none (`ERR-ABORT-004` retired, T-AUD-1016) | No abort: the session goes on in basic mode and the UI shows the basic-mode notice (operator scope 2026-12-08). |
 
 COMLab's gates are intentionally a thin safety net behind the producer
 gates. The user should almost never see a COMLab-level abort if the
@@ -414,7 +414,7 @@ copy is owned by the PRD:
 | `ERR-CONTRACT-003` | Vehicle emissions profile inconsistency (`downstream_trim_role != NONE` with `downstream_o2_present == False`; raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags). | Resubmit. If it persists, contact support with the session ID. |
 | `ERR-ABORT-001` | Gas sample failed validity check. | Re-seat probe in tailpipe; ensure no air leak. Re-sample. |
 | `ERR-ABORT-002` | Engine not at operating temperature. | Warm engine to ≥70 °C, then re-enter trim values. |
-| `ERR-ABORT-004` | Vehicle could not be identified. | Verify the VIN was typed correctly. Try again. |
+| `ERR-ABORT-004` | Retired (T-AUD-1016): an unidentified vehicle gets the basic diagnosis, no abort. | — |
 | `ERR-ABORT-005` | Client app needs updating. | Update the 4DApp client to the latest version. |
 | `ERR-VIN-400` | VIN format invalid. | VIN must be 17 alphanumeric characters (no `I`, `O`, `Q`). |
 
