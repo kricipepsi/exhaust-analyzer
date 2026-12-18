@@ -17,6 +17,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-1022` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | logic fix ect floor is no cold engine 1022 |
+| `T-AUD-1018` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | data fix v7 viable cases pass sample gate 1018 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
@@ -27,6 +28,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 **`T-AUD-1022` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — An ECT reading at the SAE J1979 floor (-40 degC, the open-circuit reading of PID 0105) does not abort the session as a cold engine (ERR-ABORT-002); the session is diagnosed.
   `repo\apps\wired\audit_tasks/T-AUD-1022_logic_fix_ect_floor_is_no_cold_engine_1022(3).md`
+
+**`T-AUD-1018` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Every v7 case tagged `viable` passes the Stage A gates (now on by default), because its gas triplet is chemically possible; the v7 score is measured before and after, never tuned.
+  `repo\apps\wired\audit_tasks/T-AUD-1018_data_fix_v7_viable_cases_pass_sample_gate_1018(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
@@ -40,5 +44,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 ## Distribution
 
 - **3/5** — 1: T-AUD-1022
-- **2/5** — 1: T-AUD-805
+- **2/5** — 2: T-AUD-1018, T-AUD-805
 - **1/5** — 2: T-AUD-816, T-AUD-873
