@@ -42,8 +42,8 @@ def test_new_overheating_03_corpus_meta_has_no_p0117() -> None:
     assert "P0117" not in dtcs, f"NEW-overheating-03 still lists P0117 in dtcs: {dtcs}"
 
 
-def test_ov003_retains_ect_definitive_and_coolant_leak_suggestive() -> None:
-    """Guard: OV-003 keeps ect_c gt 115.0 DEFINITIVE and COOLANT_LEAK_INTERNAL SUGGESTIVE."""
+def test_ov003_retains_ect_definitive_and_coolant_leak_gating() -> None:
+    """Guard: OV-003 keeps ect_c gt 115.0 DEFINITIVE and COOLANT_LEAK_INTERNAL GATING (T-AUD-1004 R3 re-pin)."""
     rule = _load_ov003()
     has_ect = any(
         obd.pid == "ect_c"
@@ -56,7 +56,7 @@ def test_ov003_retains_ect_definitive_and_coolant_leak_suggestive() -> None:
 
     has_chem = any(
         chem.state == ChemistryState.COOLANT_LEAK_INTERNAL
-        and chem.tier == EvidenceTier.SUGGESTIVE
+        and chem.tier == EvidenceTier.GATING
         for chem in rule.chemistry_evidence
     )
-    assert has_chem, "OV-003 missing COOLANT_LEAK_INTERNAL SUGGESTIVE row"
+    assert has_chem, "OV-003 missing COOLANT_LEAK_INTERNAL GATING row"

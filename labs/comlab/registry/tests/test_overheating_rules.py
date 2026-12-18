@@ -119,17 +119,18 @@ def test_ov002_chemistry_empty():
     )
 
 
-def test_ov003_coolant_leak_internal_suggestive():
+def test_ov003_coolant_leak_internal_gating():
+    """T-AUD-1004 (R3 re-pin): OV-003 requires COOLANT_LEAK_INTERNAL as GATING chemistry."""
     rs = _load_ruleset()
     rule = _rule_by_id(rs, "OV-003")
     found = any(
         chem.state == ChemistryState.COOLANT_LEAK_INTERNAL
-        and chem.tier == EvidenceTier.SUGGESTIVE
+        and chem.tier == EvidenceTier.GATING
         for chem in rule.chemistry_evidence
     )
     assert found, (
-        "OV-003: missing COOLANT_LEAK_INTERNAL SUGGESTIVE chemistry "
-        "(emission not guaranteed at these synthetic values, so SUGGESTIVE not DEFINITIVE)"
+        "OV-003: missing COOLANT_LEAK_INTERNAL GATING chemistry "
+        "(required so severe ECT without coolant chemistry does not fire OV-003)"
     )
 
 
