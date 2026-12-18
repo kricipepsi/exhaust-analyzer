@@ -13,17 +13,17 @@ FATAL_DEGRADATION = "FATAL_INCOMPLETE"
 INVALID_SAMPLE_ABORT = "ERR-ABORT-001"
 
 
-def test_default_off_verdict_unchanged() -> None:
-    """Fatal gates are default-off and preserve the existing verdict bytes."""
+def test_default_on_verdict_unchanged() -> None:
+    """Fatal gates are default-on and match explicit enable_fatal_gates=True."""
     raw_inputs = load_case(NORMAL_CASE_ID)
 
     default_verdict = diagnose(deepcopy(raw_inputs)).diagnostic_verdict.model_dump_json()
-    explicit_off_verdict = diagnose(
+    explicit_on_verdict = diagnose(
         deepcopy(raw_inputs),
-        enable_fatal_gates=False,
+        enable_fatal_gates=True,
     ).diagnostic_verdict.model_dump_json()
 
-    assert explicit_off_verdict == default_verdict
+    assert explicit_on_verdict == default_verdict
 
 
 def test_invalid_reaches_fatal_incomplete() -> None:

@@ -100,21 +100,21 @@ def test_fatal_gates_inert_when_off() -> None:
     invalid_payload = _minimal_valid_payload()
     invalid_payload["gas_lab_output"]["sample_validity"] = "INVALID"
     invalid_request = OrchestratorInboundRequest.model_validate(invalid_payload)
-    flag_off_invalid = LabPipelineAggregator().process(invalid_request)
+    flag_off_invalid = LabPipelineAggregator(enable_fatal_gates=False).process(invalid_request)
     assert flag_off_invalid.execution_meta.degradation_mode != "FATAL_INCOMPLETE"
 
     # Cold engine
     cold_payload = _minimal_valid_payload()
     cold_payload["obd_live_data"]["engine_warmed"] = False
     cold_request = OrchestratorInboundRequest.model_validate(cold_payload)
-    flag_off_cold = LabPipelineAggregator().process(cold_request)
+    flag_off_cold = LabPipelineAggregator(enable_fatal_gates=False).process(cold_request)
     assert flag_off_cold.execution_meta.degradation_mode != "FATAL_INCOMPLETE"
 
     # VIN NONE
     vin_payload = _minimal_valid_payload()
     vin_payload["metadata"]["vin_confidence"] = "NONE"
     vin_request = OrchestratorInboundRequest.model_validate(vin_payload)
-    flag_off_vin = LabPipelineAggregator().process(vin_request)
+    flag_off_vin = LabPipelineAggregator(enable_fatal_gates=False).process(vin_request)
     assert flag_off_vin.execution_meta.degradation_mode != "FATAL_INCOMPLETE"
 
 
