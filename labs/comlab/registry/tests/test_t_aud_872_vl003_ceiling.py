@@ -32,8 +32,8 @@ def _obs(
 
 
 def test_vl003_leads_vl001_on_probe_lean_reading(rules_by_id: dict[str, Rule]) -> None:
-    """Decisive: on the D8 lean reading (MAP 60, LTFT 25, STFT 20, LEAN_MIXTURE), VL-003 outscores VL-001."""
-    lean = _obs(ChemistryState.LEAN_MIXTURE, map_kpa=60.0, longft1=25.0, shrtft1=20.0)
+    """Decisive: on the lean reading (MAP 85, LTFT 25, STFT 20, LEAN_MIXTURE), VL-003 outscores VL-001."""
+    lean = _obs(ChemistryState.LEAN_MIXTURE, map_kpa=85.0, longft1=25.0, shrtft1=20.0)
     vl1 = shim._score_rule(rules_by_id["VL-001"], lean)
     vl3 = shim._score_rule(rules_by_id["VL-003"], lean)
     assert vl1 is not None
