@@ -31,7 +31,7 @@ HC_FACTOR: float = 0.0006  # wiki: 02_combustion_foundations.md §2.3 — OIML R
 
 
 class ChemicalSignature(StrEnum):
-    """The 35-value canonical fault label emitted by GASLab.
+    """The 36-value canonical fault label emitted by GASLab.
 
     Mirror of ``OBD_VOCABULARY.md §17``, declared locally so GASLab has no
     cross-lab Python imports.  Source: ``GAS_VOCABULARY §3``.
@@ -44,6 +44,7 @@ class ChemicalSignature(StrEnum):
     LEAN_MISFIRE = "LEAN_MISFIRE"
     RICH_MISFIRE = "RICH_MISFIRE"
     EXHAUST_AIR_LEAK = "EXHAUST_AIR_LEAK"
+    EXHAUST_AIR_LEAK_UPSTREAM = "EXHAUST_AIR_LEAK_UPSTREAM"  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
     HIGH_COMBUSTION_TEMP = "HIGH_COMBUSTION_TEMP"
     CATALYST_NOT_LIGHTING_OFF = "CATALYST_NOT_LIGHTING_OFF"
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"

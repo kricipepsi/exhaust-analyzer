@@ -244,7 +244,7 @@ class FaultFamily(StrEnum):
 
 
 class ChemicalSignature(StrEnum):
-    """35 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
+    """36 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
 
     COMLab consumes these as opaque labels and routes through the fault registry
     per the DTC reverse-lookup table in DTC_VOCABULARY.md §13.
@@ -262,6 +262,7 @@ class ChemicalSignature(StrEnum):
     LEAN_MISFIRE = "LEAN_MISFIRE"  # misfire with lean chemistry signature
     RICH_MISFIRE = "RICH_MISFIRE"  # misfire with rich chemistry signature
     EXHAUST_AIR_LEAK = "EXHAUST_AIR_LEAK"  # post-combustion air ingress — pre-probe exhaust leak
+    EXHAUST_AIR_LEAK_UPSTREAM = "EXHAUST_AIR_LEAK_UPSTREAM"  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (963-Q14) — pre-O2-sensor exhaust leak with ECU enrichment; consumer: registry/rules/exhaust_leak.json EL-001
     HIGH_COMBUSTION_TEMP = "HIGH_COMBUSTION_TEMP"  # elevated NOx — over-advanced timing, cooling issue
     CATALYST_NOT_LIGHTING_OFF = "CATALYST_NOT_LIGHTING_OFF"  # cat below light-off temp post-warmup
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"  # raw fuel hitting cat — misfire upstream

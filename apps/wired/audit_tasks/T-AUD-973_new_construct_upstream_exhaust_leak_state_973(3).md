@@ -31,7 +31,12 @@ exists.
 - **Runs real compute: NO.**
 - **Expected wall-clock: 45 min.** Stop rule: at 60 min, commit what passes, write `## Time` and a partial
   RESULT, then stop.
-- **Plan: REQUIRED.** Survey first, then write the plan in the progress note and stop for approval before the first
+- **Plan: APPROVED.** (Cowork 2026-12-19, plan correction 1; second plan review `recheck/reviews/T-AUD-973-P_review.md` PROCEED WITH CORRECTIONS, both findings upheld.) Implement the plan in the progress note with these changes:
+  - **C1 (chased misfire).** `_is_upstream_exhaust_air_leak` also requires `reading.hc <= collision["rich_ndir_hc_min"]` (the existing `gas_lab_ontology.yaml` key `rich_ndir_hc_min: 1000`, cited GAS_WIKI §7.6 / GASWIKI-05 §FAULT_IGNITION_MISFIRE; no new number): wiki 05 says a misfire's O2 spike makes the ECU add fuel, so positive trim alone does not separate a chased misfire. NEW gaslab test (d): `hc=1500, co=3.0, o2=2.5, co2=11.5, nox=30`, `fuel_trim=15.0` keeps `RICH_MISFIRE`. Record the HC 300-1000 rich-misfire sliver as a known residual false-pass risk in the RESULT (Cowork ruling: accepted, no new number).
+  - **C2 (slow generative tests).** Drop plan items 16-17: `tests/generative/test_noise.py`, `test_overlap.py` and `test_combinatorial.py` count `tests/fixtures/descriptor.py` `_BOX_DEFS` (34), not the ontology; leave all three and `descriptor.py` unchanged.
+  - **C3.** Also update the `schema_v2.py` `ChemistryState` docstring count (35 -> 36 values) with the enum.
+  The plan's other listed files are approved as `### Files to touch ###` entries (plan-listed).
+- **Plan (original): REQUIRED.** Survey first, then write the plan in the progress note and stop for approval before the first
   edit.
 - **Overnight:** yes.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.

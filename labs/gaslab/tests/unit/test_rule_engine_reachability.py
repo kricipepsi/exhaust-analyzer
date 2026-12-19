@@ -230,6 +230,12 @@ def _collect_reachable(
     chem, _ = classify(gdi_carbon_probe, dna_variants[1], engine_state, ontology, reading_high=gdi_carbon_high)
     seen.add(chem.value)
 
+    # Trim-gated: EXHAUST_AIR_LEAK_UPSTREAM (T-AUD-973, GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK 963-Q14).
+    # Fires in _definitive_match only with fuel_trim >= +10 % and hc <= rich_ndir_hc_min.
+    upstream_leak_probe = GasReading(hc=350, co=3.5, co2=11.0, o2=2.5, nox=30)
+    chem, _ = classify(upstream_leak_probe, dna_variants[0], engine_state, ontology, fuel_trim=15.0)
+    seen.add(chem.value)
+
     return seen
 
 

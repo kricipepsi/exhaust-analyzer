@@ -21,8 +21,8 @@ from registry.schema_v2 import (
 
 
 def test_chemistry_state_count():
-    """Mirror must have all 35 GASLab ChemicalSignature values."""
-    assert len(ChemistryState) == 35, f"Expected 35, got {len(ChemistryState)}"
+    """Mirror must have all 36 GASLab ChemicalSignature values."""
+    assert len(ChemistryState) == 36, f"Expected 36, got {len(ChemistryState)}"
 
 
 def test_fault_family_count():
