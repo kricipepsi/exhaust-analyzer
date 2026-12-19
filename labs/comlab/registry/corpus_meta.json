@@ -3031,7 +3031,8 @@
       "source": "jaeger",
       "chemistry_signature": null,
       "dtcs": [
-        "P0171|P0300"
+        "P0171",
+        "P0300"
       ],
       "notes": null
     },
@@ -3392,7 +3393,8 @@
       "source": "csv",
       "chemistry_signature": null,
       "dtcs": [
-        "P0455|P0171"
+        "P0455",
+        "P0171"
       ],
       "notes": null
     },
@@ -3405,7 +3407,8 @@
       "source": "csv",
       "chemistry_signature": null,
       "dtcs": [
-        "P0171|P0174"
+        "P0171",
+        "P0174"
       ],
       "notes": null
     },
@@ -3431,7 +3434,8 @@
       "source": "csv",
       "chemistry_signature": null,
       "dtcs": [
-        "P0171|P0102"
+        "P0171",
+        "P0102"
       ],
       "notes": null
     },
