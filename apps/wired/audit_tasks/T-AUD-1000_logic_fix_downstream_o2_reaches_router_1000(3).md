@@ -62,6 +62,12 @@ sensor is present reaches `FaultAtlasRouter`. Done is `### Verification ###` as 
   sensor-equipped car is re-pinned in a separate commit whose message names it; any other failing test is a
   hand-back stop (b).
 
+- **R5 Copy the index (correction 1, Cowork 2026-12-19, B119).** `fault_atlas_router.py` copies only
+  `kinetic_power_loss_pct` from `stage_d` into `v2_result.performance_analytics` (the `model_copy(update={...})` after
+  Stage D), and the shim emits `catalyst_efficiency_index_pct: None` as a placeholder. Add
+  `"catalyst_efficiency_index_pct": stage_d.catalyst_efficiency_index_pct` to that same update dict. Do not edit the
+  shim: the router copy overwrites its placeholder. The plan states the line it edits.
+
 ### First action ###
 ```bash
 cd C:/4DApp/repo && git status --porcelain && git branch --show-current && git rev-parse --short HEAD
@@ -95,7 +101,7 @@ Expected: `checked`, and no `MISSING` line.
 
 ### Files to touch ###
 - `repo/labs/comlab/comlab/schemas/ingestion.py` (MODIFY: the new request field only)
-- `repo/labs/comlab/comlab/core/fault_atlas_router.py` (MODIFY: the `downstream_o2_present=` argument only)
+- `repo/labs/comlab/comlab/core/fault_atlas_router.py` (MODIFY: the `downstream_o2_present=` argument and the R5 `performance_analytics` copy only)
 - `repo/apps/wired/wired/composition.py` (MODIFY: the request build only)
 - `repo/apps/wired/tests/test_t_aud_1000_downstream_o2_catalyst_index.py` (CREATE)
 - `repo/labs/comlab/tests/unit/test_t_aud_1000_request_downstream_o2.py` (CREATE)
