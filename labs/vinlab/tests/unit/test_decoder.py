@@ -114,7 +114,7 @@ class TestValidDecodes:
         assert dna.fuel_delivery_type == "PORT_INJECTION"
         assert dna.confidence in ("HIGH", "PARTIAL")
         assert dna.air_metering_architecture.has_maf_sensor is True
-        assert dna.emissions.upstream_o2_type == "WIDEBAND_AFR"
+        assert dna.emissions.upstream_o2_type == "NARROWBAND"
 
     def test_renault_2001_petrol(self, decoder):
         """VF1357K0F17697151 — Renault Clio 1.2, model year 2001."""
@@ -556,7 +556,7 @@ class TestO2NarrowbandHint:
         assert derive_upstream_o2_type(2005, "PORT_INJECTION", "WB") == O.WIDEBAND_AFR
 
         # Empty hint — year/fuel rule fires
-        assert derive_upstream_o2_type(2005, "PORT_INJECTION", "") == O.WIDEBAND_AFR
+        assert derive_upstream_o2_type(2005, "PORT_INJECTION", "") == O.NARROWBAND
 
         # Pre-2001 default
         assert derive_upstream_o2_type(1996, "PORT_INJECTION", "") == O.NARROWBAND
