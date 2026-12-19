@@ -228,6 +228,7 @@ _CHEMISTRY_FAMILY_HINTS: dict[ChemistryState, frozenset[FaultFamily]] = {
     ChemistryState.RICH_MISFIRE: frozenset({FaultFamily.MISFIRE}),
     ChemistryState.EGR_DILUTION_MISFIRE: frozenset({FaultFamily.MISFIRE}),
     ChemistryState.EXHAUST_AIR_LEAK: frozenset({FaultFamily.EXHAUST_LEAK}),
+    ChemistryState.EXHAUST_AIR_LEAK_UPSTREAM: frozenset({FaultFamily.EXHAUST_LEAK}),
     ChemistryState.CATALYST_NOT_LIGHTING_OFF: frozenset({FaultFamily.CATALYST_FAILURE}),
     ChemistryState.CATALYST_OVERWHELMED: frozenset({FaultFamily.CATALYST_FAILURE}),
     ChemistryState.INCOMPLETE_OXIDATION: frozenset({FaultFamily.CATALYST_FAILURE}),

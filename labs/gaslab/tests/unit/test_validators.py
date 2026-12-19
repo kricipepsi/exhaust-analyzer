@@ -164,6 +164,8 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("COOLANT_LEAK_INTERNAL", "EGR_STUCK_OPEN"),  # T-AUD-934: rule_engine._definitive_match coolant rule (pri-87: co2<=12, hc>=200, block_test_passed) fires before bound matching; _matching_fault_candidates skips COOLANT_LEAK_INTERNAL when block_test_passed=False
         ("IGNITION_MISFIRE", "RICH_MISFIRE"),  # T-AUD-974 R3: masking (co <= IGNITION co max 2.6) → IGNITION; above it collision → RICH
         ("EGR_STUCK_OPEN", "IGNITION_MISFIRE"),  # T-AUD-934: rule_engine._definitive_match masking rule (pri-85: hc>1000, o2>3%, nox<50, co<=2.6) fires before bound matching across the overlap interior (EGR co max 2.5<=2.6); on the faces hc == 1000, o2 == 3.0, nox == 50 masking does not fire and _candidate_rank gives IGNITION_MISFIRE (Cowork review correction)
+        ("CATALYST_OVERWHELMED", "EXHAUST_AIR_LEAK_UPSTREAM"),  # T-AUD-973: rule_engine._definitive_match fires on fuel_trim >= +10 % (and hc <= rich_ndir_hc_min); _matching_fault_candidates skips EXHAUST_AIR_LEAK_UPSTREAM otherwise
+        ("EXHAUST_AIR_LEAK_UPSTREAM", "GDI_INTAKE_VALVE_CARBON"),  # T-AUD-973: rule_engine._definitive_match fires on fuel_trim >= +10 % (and hc <= rich_ndir_hc_min); _matching_fault_candidates skips EXHAUST_AIR_LEAK_UPSTREAM otherwise
     }
     # Near-identical specificity (ratio ≥ 0.98) — these three faults share
     # very similar tailpipe signatures.  Technicians distinguish them via
@@ -581,6 +583,11 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     gdi_carbon_probe = GasReading(hc=310, co=0.3, co2=13.0, o2=3.0, nox=300)
     gdi_carbon_high = GasReading(hc=60, co=0.2, co2=14.8, o2=0.3, nox=400)
     chem, _ = classify(gdi_carbon_probe, dna_gated, engine_state, ontology, reading_high=gdi_carbon_high)
+    seen.add(chem.value)
+
+    # 10. Trim-gated EXHAUST_AIR_LEAK_UPSTREAM (T-AUD-973, GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK 963-Q14).
+    upstream_leak_probe = GasReading(hc=350, co=3.5, co2=11.0, o2=2.5, nox=30)
+    chem, _ = classify(upstream_leak_probe, dna, engine_state, ontology, fuel_trim=15.0)
     seen.add(chem.value)
 
     # T-AUD-506: requires_dtc faults are never matched (gaslab v1 has no DTC input), so they

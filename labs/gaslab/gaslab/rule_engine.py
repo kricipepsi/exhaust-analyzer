@@ -288,8 +288,12 @@ def _matching_fault_candidates(
     for name, entry in faults.items():
         if name == ChemicalSignature.RICH_MISFIRE.value and rich_box_gated:
             continue
-        if name in ("SAMPLE_INVALID", "COOLANT_LEAK_INTERNAL"):
-            continue  # grammar-gated — requires external context (block_test) not available in bound matching
+        if name in (
+            "SAMPLE_INVALID",
+            "COOLANT_LEAK_INTERNAL",
+            ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM.value,
+        ):
+            continue  # grammar-gated — requires external context (block_test / fuel_trim) not available in bound matching
         if entry.get("requires_dtc"):
             continue  # T-AUD-506: DTC-gated (EGR_DILUTION_MISFIRE); gaslab v1 has no DTC input — wiki: GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE
         if entry.get("operating_state") != engine_state.value:
@@ -337,6 +341,38 @@ def _resolve_candidates(
         reading_high=reading_high,
         fuel_trim=fuel_trim,
     )
+
+
+def _is_upstream_exhaust_air_leak(
+    reading: GasReading,
+    engine_state: EngineStateBucket,
+    ontology: dict,
+    fuel_trim: float | None,
+) -> bool:
+    """Return True when a reading matches an exhaust leak upstream of the O2 sensor.
+
+    An upstream exhaust leak draws air ahead of the upstream O2 sensor; the ECU
+    enriches against the false-lean reading, producing simultaneous high CO and
+    elevated O2 with positive fuel trim.  Readings above ``rich_ndir_hc_min``
+    are excluded so a chased rich misfire (whose O2 spike also drives positive
+    trim) falls through to the collision rule's ``RICH_MISFIRE`` branch.
+
+    Source: ``GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK`` (``RULING_963`` 963-Q14);
+    ``GAS_WIKI §7.6`` / ``GASWIKI-05 §FAULT_IGNITION_MISFIRE``.
+    """
+    if fuel_trim is None:
+        return False
+    upstream = ontology.get("faults", {}).get(ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM.value, {})
+    if "signature" not in upstream:
+        return False
+    if upstream.get("operating_state") != engine_state.value:
+        return False
+    if fuel_trim < upstream.get("fuel_trim_min", 10.0):  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14) — fuel trims +10 to +25 %
+        return False
+    collision = ontology.get("reasoning_grammar", {}).get("collision_rule", {})
+    if reading.hc > collision.get("rich_ndir_hc_min", 1000):  # wiki: GAS_WIKI §7.6 / GASWIKI-05 §FAULT_IGNITION_MISFIRE — chased misfire keeps RICH_MISFIRE
+        return False
+    return _signature_matches(upstream["signature"], _signature_values(reading))
 
 
 def _definitive_match(
@@ -460,6 +496,10 @@ def _definitive_match(
     )
     if rpm_routed:
         return ChemicalSignature(rpm_routed[0]), validity
+
+    # Upstream exhaust air leak (pre-O2 sensor) — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14)
+    if _is_upstream_exhaust_air_leak(reading, engine_state, ontology, fuel_trim):
+        return ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM, validity
 
     # Collision rule — wiki: GAS_WIKI §8.5 (priority 80)
     collision = grammar.get("collision_rule", {})

@@ -173,7 +173,7 @@ def test_no_orphan_after_resolution(ontology: dict) -> None:
         assert name.value in faults, (
             f"{name.value}: missing from ontology faults — orphaned"
         )
-    assert len(faults) == 34, f"expected 34 faults, got {len(faults)}"
+    assert len(faults) == 35, f"expected 35 faults, got {len(faults)}"
 
 
 # ---------------------------------------------------------------------------

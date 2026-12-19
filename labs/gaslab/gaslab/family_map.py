@@ -33,6 +33,7 @@ SIGNATURE_TO_FAMILY: dict[ChemicalSignature, str] = {
     ChemicalSignature.LEAN_MISFIRE: "misfire",  # wiki: GAS_WIKI §7.5
     ChemicalSignature.RICH_MISFIRE: "misfire",  # wiki: GAS_WIKI §7.6
     ChemicalSignature.EXHAUST_AIR_LEAK: "exhaust_leak",  # wiki: GAS_WIKI §7.7
+    ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM: "exhaust_leak",  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14)
     ChemicalSignature.HIGH_COMBUSTION_TEMP: "lean_condition",  # wiki: GAS_WIKI §7.8
     ChemicalSignature.CATALYST_NOT_LIGHTING_OFF: "catalyst_failure",  # wiki: GAS_WIKI §7.9
     ChemicalSignature.CATALYST_OVERWHELMED: "catalyst_failure",  # wiki: GAS_WIKI §7.10

@@ -33,10 +33,10 @@ class EvidenceTier(StrEnum):
 
 
 class ChemistryState(StrEnum):
-    """Mirror of GASLab ``ChemicalSignature`` (35 values).
+    """Mirror of GASLab ``ChemicalSignature`` (36 values).
 
     Source: ``GASLab/gaslab/contracts.py``; vocabulary: ``GAS_VOCABULARY §3``.
-    Updated: 2026-06-21.
+    Updated: 2026-12-19.
     """
 
     NORMAL_OPERATION = "NORMAL_OPERATION"
@@ -46,6 +46,7 @@ class ChemistryState(StrEnum):
     LEAN_MISFIRE = "LEAN_MISFIRE"
     RICH_MISFIRE = "RICH_MISFIRE"
     EXHAUST_AIR_LEAK = "EXHAUST_AIR_LEAK"
+    EXHAUST_AIR_LEAK_UPSTREAM = "EXHAUST_AIR_LEAK_UPSTREAM"
     HIGH_COMBUSTION_TEMP = "HIGH_COMBUSTION_TEMP"
     CATALYST_NOT_LIGHTING_OFF = "CATALYST_NOT_LIGHTING_OFF"
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"

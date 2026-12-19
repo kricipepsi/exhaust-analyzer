@@ -186,6 +186,18 @@ faults:
     # air dilution lowers CO: below this CO + CO2 the signature CO floor is waived (T-AUD-575)
     co_floor_waiver_co_co2_max: 12.0  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 % (T-AUD-528 463/Q02), E sits below
 
+  EXHAUST_AIR_LEAK_UPSTREAM:
+    citation: "GAS_WIKI §7.7"
+    operating_state: "STABILIZED_IDLE"
+    fuel_trim_min: 10.0  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14) — fuel trims +10 to +25 %
+    signature:
+      hc:     { min: 0,    max: 20000 }  # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (normal to high); RULING_963 (963-Q14)
+      co:     { min: 0.9,  max: 5.5 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+      co2:    { min: 9.9,  max: 14.2 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+      o2:     { min: 0.6,  max: 3.1 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+      nox:    { min: 0,    max: 5000 }   # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (not specified); RULING_963 (963-Q14)
+      lambda: { min: 0.87, max: 1.12 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+
   # --- §7.8 ----------------------------------------------------------------
   HIGH_COMBUSTION_TEMP:
     citation: "GAS_WIKI §7.8"

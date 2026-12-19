@@ -11,6 +11,11 @@
           "state": "EXHAUST_AIR_LEAK",
           "tier": "DEFINITIVE",
           "wiki_ref": "GAS_VOCABULARY \u00a73"
+        },
+        {
+          "state": "EXHAUST_AIR_LEAK_UPSTREAM",
+          "tier": "DEFINITIVE",
+          "wiki_ref": "GASWIKI-05 \u00a7FAULT_EXHAUST_AIR_LEAK (963-Q14)"
         }
       ],
       "obd_evidence": [
@@ -43,6 +48,7 @@
       ],
       "source_wiki_refs": [
         "GAS_VOCABULARY \u00a73",
+        "GASWIKI-05 \u00a7FAULT_EXHAUST_AIR_LEAK (963-Q14)",
         "OBD_VOCABULARY \u00a72",
         "DTC_VOCABULARY \u00a74"
       ]
