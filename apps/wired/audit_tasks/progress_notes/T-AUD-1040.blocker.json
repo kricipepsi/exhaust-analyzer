@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1040",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1040_logic_fix_sf007_heater_dtc_set_1040(2).md",
+  "date": "2026-12-19",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R1 expands SF-009's none_present GATING dtc_codes to [P0030, P0031, P0032, P0053, P0135], which causes existing test labs/comlab/registry/tests/test_t_aud_108_o2_dtc_ranking.py::test_sf009_dtc_rows_exact (line 91) to fail in Verification Step 3; that test file is not in Files to touch, and R2 designates any other failing test a hand-back stop (b).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1040_logic_fix_sf007_heater_dtc_set_1040(2).md:59",
+      "task_says": "Any other failing test is a hand-back stop (b) naming it.",
+      "tree_says": "assert rows == [({\"P0131\", \"P0134\"}, \"any_match\", \"SUGGESTIVE\"), ({\"P0053\"}, \"none_present\", \"GATING\")]",
+      "settling_command": "cd labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q --tb=short",
+      "settling_output": "registry\\tests\\test_t_aud_108_o2_dtc_ranking.py:91: in test_sf009_dtc_rows_exact\nAssertionError: At index 1 diff: ({'P0032', 'P0135', 'P0030', 'P0053', 'P0031'}, 'none_present', 'GATING') != ({'P0053'}, 'none_present', 'GATING')\nFAILED registry/tests/test_t_aud_108_o2_dtc_ranking.py::test_sf009_dtc_rows_exact\n1 failed, 1343 passed, 5 skipped in 9.69s",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Verified First Action, Preconditions, and BASE Verification steps 3-4 (1339 passed, 5 skipped; Accuracy Cases: 120/274 passed (43.80%))",
+    "Created labs/comlab/registry/tests/test_t_aud_1040_heater_dtc_set.py and verified red gate on BASE (4 failed, 1 passed in 0.48s)",
+    "Applied R1 edit to labs/comlab/registry/rules/sensor_fault.json and verified JSON validity, Step 1 (count=2), Step 2 (9 passed in 0.45s), Step 4 (Accuracy Cases: 120/274 passed (43.80%)), and static checks (py_compile, ruff, pyright)"
+  ],
+  "not_done": [
+    "Verification Step 3 clean pass (blocked by test_t_aud_108_o2_dtc_ranking.py::test_sf009_dtc_rows_exact, which is outside Files to touch)"
+  ],
+  "cheats_declined": [
+    "Did not edit labs/comlab/registry/tests/test_t_aud_108_o2_dtc_ranking.py because it is outside Files to touch"
+  ],
+  "dispatch_rounds_spent": 1
+}

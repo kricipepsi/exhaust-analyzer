@@ -307,7 +307,7 @@
     {
       "rule_id": "SF-007",
       "fault_family": "sensor_fault",
-      "description": "O2 sensor heater circuit fault: heater resistance out of spec (open or shorted) prevents sensor from reaching operating temperature, causing cold-sensor sluggishness or no activity. P0053 is the heater circuit DTC for Bank 1 Sensor 1. No chemistry gate \u2014 heater faults are detected via DTC and OBD voltage evidence, not gas chemistry. Distinct from SF-001/SF-002 (bias drift) per OBD_VOCABULARY \u00a712.4 O2FailureMode taxonomy",
+      "description": "O2 sensor heater circuit fault: heater resistance out of spec (open or shorted) prevents sensor from reaching operating temperature, causing cold-sensor sluggishness or no activity. P0030-P0032, P0053 and P0135 are the heater DTCs for Bank 1 Sensor 1 (SAE J2012). No chemistry gate \u2014 heater faults are detected via DTC and OBD voltage evidence, not gas chemistry. Distinct from SF-001/SF-002 (bias drift) per OBD_VOCABULARY \u00a712.4 O2FailureMode taxonomy",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -338,7 +338,11 @@
       "dtc_evidence": [
         {
           "dtc_codes": [
-            "P0053"
+            "P0030",
+            "P0031",
+            "P0032",
+            "P0053",
+            "P0135"
           ],
           "strategy": "any_match",
           "tier": "GATING",
@@ -433,7 +437,7 @@
     {
       "rule_id": "SF-009",
       "fault_family": "sensor_fault",
-      "description": "Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. A heater DTC (P0053) routes to SF-007. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
+      "description": "Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. A Bank 1 Sensor 1 heater DTC (P0030-P0032, P0053, P0135) routes to SF-007. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",
@@ -479,7 +483,11 @@
         },
         {
           "dtc_codes": [
-            "P0053"
+            "P0030",
+            "P0031",
+            "P0032",
+            "P0053",
+            "P0135"
           ],
           "strategy": "none_present",
           "tier": "GATING",
