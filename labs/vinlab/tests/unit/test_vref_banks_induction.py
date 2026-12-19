@@ -139,7 +139,7 @@ def test_vref_count_with_blank_map_count_skips_the_heuristic(vref_copy, displace
 @pytest.mark.parametrize(
     ("vin", "cylinders", "banks"),
     [
-        ("JSAFTD62V00115689", 6, 2),  # H25A: row inserted by T-VINA-16, TecDoc 6 and is_v_engine 1, map blank
+        ("SAJAF51S73YD29577", 6, 2),  # YB (2003 Jaguar): TecDoc 6 and is_v_engine 1, map blank (T-AUD-858 R3)
     ],
 )
 def test_real_vin_takes_the_tecdoc_count(decoder, vin, cylinders, banks):
