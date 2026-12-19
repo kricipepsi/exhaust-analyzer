@@ -1,0 +1,51 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1000",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1000_logic_fix_downstream_o2_reaches_router_1000(3).md",
+  "date": "2026-12-19",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "Files to touch restricts fault_atlas_router.py to modifying the downstream_o2_present= argument only, but line 555 only copies kinetic_power_loss_pct from stage_d into v2_result.performance_analytics (dropping stage_d.catalyst_efficiency_index_pct while integration_shim.py:1590 hardcodes None). No implementation obeying line 98 can satisfy Goal and R3(a).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1000_logic_fix_downstream_o2_reaches_router_1000(3).md:98",
+      "task_says": "- `repo/labs/comlab/comlab/core/fault_atlas_router.py` (MODIFY: the `downstream_o2_present=` argument only)",
+      "tree_says": "labs/comlab/comlab/core/fault_atlas_router.py:534:            # fixed 0.0 (severity and catalyst index stay the shim's, T-AUD-824 C1/C2; absent gas is T-AUD-922).\nlabs/comlab/comlab/core/fault_atlas_router.py:555:                        update={\"kinetic_power_loss_pct\": stage_d.kinetic_power_loss_pct}\nlabs/comlab/registry/integration_shim.py:1590:            \"catalyst_efficiency_index_pct\": None,",
+      "settling_command": "git grep -n -E \"T-AUD-824|stage_d = self._analytics.compute|downstream_o2_present=|kinetic_power_loss_pct\" -- labs/comlab/comlab/core/fault_atlas_router.py; git grep -n \"catalyst_efficiency_index_pct\" -- labs/comlab/registry/integration_shim.py",
+      "settling_output": "labs/comlab/comlab/core/fault_atlas_router.py:262:            kinetic_power_loss_pct=analytics_result.kinetic_power_loss_pct,\nlabs/comlab/comlab/core/fault_atlas_router.py:534:            # fixed 0.0 (severity and catalyst index stay the shim's, T-AUD-824 C1/C2; absent gas is T-AUD-922).\nlabs/comlab/comlab/core/fault_atlas_router.py:538:            stage_d = self._analytics.compute(\nlabs/comlab/comlab/core/fault_atlas_router.py:541:                downstream_o2_present=(\nlabs/comlab/comlab/core/fault_atlas_router.py:555:                        update={\"kinetic_power_loss_pct\": stage_d.kinetic_power_loss_pct}\nlabs/comlab/registry/integration_shim.py:1590:            \"catalyst_efficiency_index_pct\": None,",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "BASE cb48606d comlab suite runs 1331 passed, 5 skipped vs authoring baseline 1332 passed, 5 skipped (1 test retired by T-AUD-1003 at commit 6c5ffc06).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1000_logic_fix_downstream_o2_reaches_router_1000(3).md:134",
+      "task_says": "- Step 3: base `1332 passed, 5 skipped` at authoring; after: base plus NEW, no `failed` or `error`.",
+      "tree_says": "1331 passed, 5 skipped in 11.87s",
+      "settling_command": "cd labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -1",
+      "settling_output": "1331 passed, 5 skipped in 11.87s",
+      "severity": "soft",
+      "chosen_interpretation": "Take the measured BASE cb48606d count (1331 passed, 5 skipped; 1 test retired by T-AUD-1003 at commit 6c5ffc06) as the baseline; after-state is 1331 plus this row's new comlab tests.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, PYTHONPATH import check, and Verification steps 3-6 on BASE cb48606d (comlab 1331/5, wired 327, ui 171, v7 Accuracy Cases: 122/274 passed (44.53%))",
+    "Audited ingestion.py, fault_atlas_router.py, power_loss_analytics.py, integration_shim.py, lab_pipeline_aggregator.py, composition.py, ui_payload.py, app.py, and existing test suites",
+    "Independently derived decisive CHI=20.4 for WVWZZZ1JZXW000001 with GAS fixture (gas_co=0.3, gas_hc=80, lambda_chem=1.0022125458506295) and verified BASE diagnose() returns None",
+    "Wrote full Readiness Challenge and Plan (choices C1-C4, edit sites, signatures, boundary cases, gates, verification commands) in apps/wired/audit_tasks/progress_notes/T-AUD-1000.md"
+  ],
+  "not_done": [
+    "No production or test file edited",
+    "Cowork ruling owed on expanding fault_atlas_router.py write scope to also copy catalyst_efficiency_index_pct from stage_d at line 555 (and confirming C2/C3/C4 in the Plan)"
+  ],
+  "cheats_declined": [
+    "Did not silently edit fault_atlas_router.py:555 outside the task's stated 'downstream_o2_present= argument only' write scope",
+    "Did not weaken R3(a) to assert compute() was called while leaving performance_analytics.catalyst_efficiency_index_pct as None"
+  ],
+  "dispatch_rounds_spent": 1
+}
