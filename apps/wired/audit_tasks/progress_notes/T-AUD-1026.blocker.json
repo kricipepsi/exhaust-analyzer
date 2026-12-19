@@ -1,0 +1,51 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1026",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1026_logic_fix_schema_drops_unread_catalyst_inputs_1026(2).md",
+  "date": "2026-12-19",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R1 deletes \"mode06_catalyst_margin_pct\" from _OBD_RAW_RANGES (reducing its length from 32 to 31), which causes apps/wired/tests/test_t_aud_4s_raw_obd_checked.py:45 (assert len(wc._OBD_RAW_RANGES) == 32) to fail in Verification Step 4, but apps/wired/tests/test_t_aud_4s_raw_obd_checked.py is not in ### Files to touch ###.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1026_logic_fix_schema_drops_unread_catalyst_inputs_1026(2).md:115",
+      "task_says": "- Step 4: base `327 passed` at authoring (before 986/1027); after: no `failed` or `error`.",
+      "tree_says": "apps/wired/tests/test_t_aud_4s_raw_obd_checked.py:45: assert len(wc._OBD_RAW_RANGES) == 32 (fails with AssertionError: assert 31 == 32 after R1).",
+      "settling_command": "cd apps/wired && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q tests/test_t_aud_4s_raw_obd_checked.py",
+      "settling_output": "FAILED tests/test_t_aud_4s_raw_obd_checked.py::test_run_obdlab_accepts_every_range_edge\nAssertionError: assert 31 == 32\n1 failed, 11 passed in 1.34s",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification Step 1 greps recursively under apps/ui, which matches 8 lines in out-of-scope regression tests under apps/ui/tests/ (T-AUD-4s, T-AUD-780, T-AUD-986) even though apps/ui/*.py production files have 0 matches.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1026_logic_fix_schema_drops_unread_catalyst_inputs_1026(2).md:112",
+      "task_says": "- Step 1: base: lines in composition.py and ingestion.py only; after: no output.",
+      "tree_says": "apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py:50, apps/ui/tests/test_t_aud_780_d2.py:15, and apps/ui/tests/test_t_aud_986_no_unread_catalyst_inputs.py:10,11,26,28,29 reference the three names in regression tests outside ### Files to touch ###.",
+      "settling_command": "grep -rn \"mode06_catalyst_margin_pct\\|pre_post_cat_hc_delta_ppm\\|pre_post_cat_co_delta_pct\" apps/wired/wired labs/comlab/comlab apps/ui apps/wired/v7/load_corpus.py --include=*.py",
+      "settling_output": "apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py:50:    assert {k: v for k, v in got.items() if k not in {\"mode06_min_margin_pct\", \"mode06_catalyst_margin_pct\"}} == _UI_RANGES  # T-AUD-986: the catalyst margin has no UI field\napps/ui/tests/test_t_aud_780_d2.py:15:GAS_KEYS = {\"adv_pre_post_cat_hc_delta_ppm\", \"adv_pre_post_cat_co_delta_pct\"}\napps/ui/tests/test_t_aud_986_no_unread_catalyst_inputs.py:10:UNREAD_GAS_KEYS = (\"pre_post_cat_hc_delta_ppm\", \"pre_post_cat_co_delta_pct\")\napps/ui/tests/test_t_aud_986_no_unread_catalyst_inputs.py:11:UNREAD_OBD_KEYS = (\"mode06_catalyst_margin_pct\",)",
+      "severity": "soft",
+      "chosen_interpretation": "Do not edit apps/ui/tests/ (out of scope and contains T-AUD-986 regression tests). Verify 0 matches in production code (apps/wired/wired, labs/comlab/comlab, apps/ui/*.py, apps/wired/v7/load_corpus.py) and report the exact Step 1 output showing only apps/ui/tests/ matches remain.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, and baseline Verification steps 1, 3, 4, 5 on BASE 20a46e1e",
+    "Created labs/comlab/tests/unit/test_t_aud_1026_schema_drops_catalyst_inputs.py and verified red gate on BASE (3 failed in 0.69s)",
+    "Applied R1 edits to apps/wired/wired/composition.py (-6 lines) and labs/comlab/comlab/schemas/ingestion.py (-3 lines)",
+    "Applied R2 edit to apps/wired/tests/test_t_aud_676_d1_gas_range_gate.py (-1 line)",
+    "Ran py_compile, ruff check, ruff check --select S, pyright, and Verification steps 1-5: Step 2 (3 passed), Step 3 (1347 passed, 5 skipped), Step 5 (Accuracy Cases: 120/274 passed (43.80%) unchanged)"
+  ],
+  "not_done": [
+    "Update apps/wired/tests/test_t_aud_4s_raw_obd_checked.py:45 from 32 to 31 (and docstring) once authorised in ### Files to touch ###, then re-run Step 4"
+  ],
+  "cheats_declined": [
+    "Did not edit apps/wired/tests/test_t_aud_4s_raw_obd_checked.py because it is outside ### Files to touch ###",
+    "Did not edit out-of-scope apps/ui/tests/ files to silence recursive grep"
+  ],
+  "dispatch_rounds_spent": 1
+}

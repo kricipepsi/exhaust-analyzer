@@ -116,7 +116,6 @@ _FREEZE_FRAME_KEYS = (
 # OBDLab. Each range equals the UI form's (apps/ui/ui_payload.py constants; mode06_min_margin_pct
 # is app.py's literal) — pinned by apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py.
 _OBD_RAW_RANGES: dict[str, tuple[float, float, type]] = {
-    "mode06_catalyst_margin_pct": (-1000.0, 100.0, float),
     "catalyst_index_ratio": (0.0, 2.0, float),
     "stft_idle_pct": (-100.0, 99.22, float),
     "ltft_idle_pct": (-100.0, 99.22, float),
@@ -414,8 +413,6 @@ def _gas_out_of_range_input(triage: dict[str, Any], gas_inputs: dict[str, Any]) 
             problems.append(f"{'high idle' if keys is _GAS_HIGH_IDLE_KEYS else 'low idle'}: {exc}")
     for model, key in (
         (GASGasLabPayload, "lambda_measured"),
-        (COMGasLabPayload, "pre_post_cat_hc_delta_ppm"),
-        (COMGasLabPayload, "pre_post_cat_co_delta_pct"),
     ):
         try:
             _parse_bounded_number(key, gas_inputs.get(key), *_field_bounds(model, key), float)
@@ -630,8 +627,6 @@ def _run_gaslab(gas_inputs: dict[str, Any], vin_dna: dict[str, Any], cranking: b
         # high_idle_co2/o2/nox: not mirrored, no reader (F-C4-5, T-AUD-4p)
         high_idle_lambda=gas_payload.high_idle_lambda,
         # consumer: registry REG-V2 shim PID resolver -> MW-008/MW-009 high-idle lambda
-        pre_post_cat_hc_delta_ppm=float(gas_inputs["pre_post_cat_hc_delta_ppm"]) if gas_inputs.get("pre_post_cat_hc_delta_ppm") is not None and str(gas_inputs["pre_post_cat_hc_delta_ppm"]).strip() != "" else None,
-        pre_post_cat_co_delta_pct=float(gas_inputs["pre_post_cat_co_delta_pct"]) if gas_inputs.get("pre_post_cat_co_delta_pct") is not None and str(gas_inputs["pre_post_cat_co_delta_pct"]).strip() != "" else None,
     )
 
 
@@ -713,7 +708,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         fuel_system_status=_enum_value(obd_payload.fuel_system_status),
         # consumer: registry/integration_shim._open_loop (v2, T-COMA-13)
         # maf_status/map_status: not mirrored, no reader (F-C4-5, T-AUD-4p)
-        mode06_catalyst_margin_pct=_raw_obd_value(obd_inputs, "mode06_catalyst_margin_pct"),
         catalyst_index_ratio=_raw_obd_value(obd_inputs, "catalyst_index_ratio"),
         stft_idle_pct=_raw_obd_value(obd_inputs, "stft_idle_pct"),
         ltft_idle_pct=_raw_obd_value(obd_inputs, "ltft_idle_pct"),

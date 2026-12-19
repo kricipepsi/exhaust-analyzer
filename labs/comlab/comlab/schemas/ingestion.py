@@ -202,8 +202,6 @@ class GasLabPayload(BaseModel):
         default=None, ge=0.5, le=2.5  # wiki: 02_lab_input_contract.md §1
     )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     # decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
-    pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)
-    pre_post_cat_co_delta_pct: float | None = Field(default=None, ge=0.0)
 
     @field_validator("chemical_state")
     @classmethod
@@ -364,7 +362,6 @@ class OBDLiveDataPayload(BaseModel):
     fuel_system_status: FuelSystemStatus | None = None
     # consumer: registry/integration_shim._open_loop (v2, T-COMA-13); the v1 fuel-system gate (enable_fuelsys_gate) is deleted
     # maf_status/map_status are not mirrored: no COMLab or registry reader (F-C4-5, T-AUD-4p).
-    mode06_catalyst_margin_pct: float | None = Field(default=None)
     catalyst_index_ratio: float | None = Field(default=None, ge=0.0)
     stft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
