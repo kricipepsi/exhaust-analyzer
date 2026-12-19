@@ -66,3 +66,16 @@ Gate blocks go in `progress_notes/<ID>.md`. Cells stay under 120 characters and 
 | Date | File | Patch (≤ 120 chars) | Reason (≤ 120 chars) |
 |---|---|---|---|
 | — | — | — | — |
+
+## Legacy VINLab specs (before this pack; registered by T-AUD-1054, audit F-D3-15)
+
+Statuses as their progress notes record them (2026-07); not re-verified. History only; no new work here.
+
+| ID | Task file | Status | Note |
+|---|---|---|---|
+| T-VIN-ENG-1 | `T-VIN-ENG-1_engine_map_rebuild.md` | done | no progress note; done asserted by T-VIN-VREF-1:8 only |
+| T-VIN-ENG-2 | `T-VIN-ENG-2_normalized_join_ambiguity.md` | done | note says done; no gate blocks |
+| T-VIN-FIX-1 | `T-VIN-FIX-1_brand_join_integrity.md` | done | note says done; no gate blocks |
+| T-VIN-FIX-2 | `T-VIN-FIX-2_vref_equipment_coverage.md` | done | note says done; no gate blocks |
+| T-VIN-FIX-3 | `T-VIN-FIX-3_decoder_integrity.md` | done | note says done; no gate blocks |
+| T-VIN-VREF-1 | `T-VIN-VREF-1_vref_equipment_coverage.md` | done | note says done; both gate blocks |
