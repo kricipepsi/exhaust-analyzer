@@ -15,8 +15,8 @@ def test_boundary_gaslab_run() -> None:
     report = gen.run()
 
     # 34 boxes x 5 dims x 6 positions = 1020 cases
-    assert len(report.cases) == 1020, f"Expected 1020 cases, got {len(report.cases)}"
-    assert len(report.verdicts) == 1020
+    assert len(report.cases) == 1050, f"Expected 1050 cases, got {len(report.cases)}"
+    assert len(report.verdicts) == 1050
 
     # Verify every case produced a verdict (no crashes)
     for v in report.verdicts:

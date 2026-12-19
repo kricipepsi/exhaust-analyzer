@@ -14,9 +14,9 @@ def test_gaslab_overlap_run() -> None:
     analyzer = OverlapAnalyzer(desc)
     report = analyzer.run()
 
-    # 34 boxes -> 34*33/2 = 561 unordered pairs
-    assert report.box_count == 34, f"Expected 34 boxes, got {report.box_count}"
-    assert report.total_pairs == 561, f"Expected 561 pairs, got {report.total_pairs}"
+    # 35 boxes -> 35*34/2 = 595 unordered pairs
+    assert report.box_count == 35, f"Expected 35 boxes, got {report.box_count}"
+    assert report.total_pairs == 595, f"Expected 595 pairs, got {report.total_pairs}"
     assert report.overlapping_count >= 0
     assert report.overlapping_count <= report.total_pairs
 
