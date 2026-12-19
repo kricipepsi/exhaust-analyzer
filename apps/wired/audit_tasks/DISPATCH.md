@@ -16,28 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1046` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix c3 ef gate polarity 1046 |
-| `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
-| `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
+| `T-AUD-1047` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey kr1 boundary grid 1047 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1046` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A C3 control-reference fault boosts only the EF rule that its own gate names: the DLC signal-ground drop names EF-001 (lean bias), the KOEO MAP-baro delta names EF-002 (rich bias), the processor gate
-  `repo\apps\wired\audit_tasks/T-AUD-1046_logic_fix_c3_ef_gate_polarity_1046(2).md`
-
-**`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
-  `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
-
-**`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
-  `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
-
-**`T-AUD-873` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Non-starter: NS-001 and NS-002 gate on `rpm lt 400`.
-  `repo\apps\wired\audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md`
+**`T-AUD-1047` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `apps/wired/audit_tasks/results/T-AUD-1047_kr1_grid_survey.md` gives Cowork the measured facts to rule how GASLab KR1 ("correctly classifies >= 95% of synthetic boundary-grid samples", `labs/gaslab/do
+  `repo\apps\wired\audit_tasks/T-AUD-1047_survey_kr1_boundary_grid_1047(2).md`
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-1046, T-AUD-805
-- **1/5** — 2: T-AUD-816, T-AUD-873
+- **2/5** — 1: T-AUD-1047
