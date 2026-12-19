@@ -161,7 +161,9 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("COOLANT_LEAK_INTERNAL", "IGNITION_MISFIRE"),  # coolant rule (pri-87) fires before masking (pri-85); block_test gate
         ("COOLANT_LEAK_INTERNAL", "INCOMPLETE_COMBUSTION"),  # coolant rule (pri-87) fires before bound matching; block_test gate
         ("COOLANT_LEAK_INTERNAL", "RICH_MISFIRE"),  # T-AUD-974: coolant rule (pri-87) fires before collision; block_test gate
+        ("COOLANT_LEAK_INTERNAL", "EGR_STUCK_OPEN"),  # T-AUD-934: rule_engine._definitive_match coolant rule (pri-87: co2<=12, hc>=200, block_test_passed) fires before bound matching; _matching_fault_candidates skips COOLANT_LEAK_INTERNAL when block_test_passed=False
         ("IGNITION_MISFIRE", "RICH_MISFIRE"),  # T-AUD-974 R3: masking (co <= IGNITION co max 2.6) → IGNITION; above it collision → RICH
+        ("EGR_STUCK_OPEN", "IGNITION_MISFIRE"),  # T-AUD-934: rule_engine._definitive_match masking rule (pri-85: hc>1000, o2>3%, nox<50, co<=2.6) fires before bound matching across the overlap interior (EGR co max 2.5<=2.6); on the faces hc == 1000, o2 == 3.0, nox == 50 masking does not fire and _candidate_rank gives IGNITION_MISFIRE (Cowork review correction)
     }
     # Near-identical specificity (ratio ≥ 0.98) — these three faults share
     # very similar tailpipe signatures.  Technicians distinguish them via
@@ -204,9 +206,7 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
     # its TIMING_RETARDED pair, so that pair left this set.
     gate_exposed_t_aud_934 = {
         ("CATALYST_OVERWHELMED", "GDI_INTAKE_VALVE_CARBON"),
-        ("COOLANT_LEAK_INTERNAL", "EGR_STUCK_OPEN"),
         ("EGR_STUCK_CLOSED", "TIMING_OVER_ADVANCED"),
-        ("EGR_STUCK_OPEN", "IGNITION_MISFIRE"),
         ("EGR_STUCK_OPEN", "INCOMPLETE_COMBUSTION"),
         # T-AUD-974: the RICH_MISFIRE co min 0.5 meets the EGR_STUCK_OPEN co band. T-AUD-982: EGR co max 2.5
         # (963-Q18); above co 0.5 EGR needs a normalising 2500 RPM reading and gives way to RICH_MISFIRE at
