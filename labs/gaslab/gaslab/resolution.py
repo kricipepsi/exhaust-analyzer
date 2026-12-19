@@ -332,7 +332,7 @@ def apply_differentiators(
     ontology: dict,
     engine_state: EngineStateBucket | None = None,
     reading_high: GasReading | None = None,
-    fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> list[str]:
     """Filter candidates by ``dna_gate`` and ``differentiator_edges`` declarations.
 
@@ -354,7 +354,7 @@ def apply_differentiators(
         engine_state: RPM-bucket label for rpm_differential edge filtering.
             Default ``None`` preserves backwards compatibility.
         reading_high: Optional high-idle (2500 RPM) gas reading.
-        fuel_trim: Optional short-term fuel trim context input (2500 RPM / high-idle).
+        fuel_trim_high: Optional total fuel trim (STFT+LTFT, %) at 2500 RPM / high idle (GAS_VOCABULARY §10.8).
 
     Returns:
         Candidates that survive all applicable gates and differentiators.
@@ -537,7 +537,7 @@ def apply_differentiators(
                 and reading_high.hc < reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.co <= 0.15  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and 0.99 <= lchem_high <= 1.01  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS 2500 RPM λ ~ 1.0 (closed loop 0.99–1.01, T-AUD-624/629)
-                and (fuel_trim is None or -8.0 <= fuel_trim <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
+                and (fuel_trim_high is None or -8.0 <= fuel_trim_high <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
             ):
                 routed_leaf = "WORN_VALVE_SEALS"
             elif (
@@ -546,17 +546,17 @@ def apply_differentiators(
                 and reading_high.hc > reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.co > 0.5  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and lchem_high < 0.99  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
+                and (fuel_trim_high is None or fuel_trim_high <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
             ) or (
                 # Q12 band, claimed only from a VALID idle->2500 rise of HC and CO; without a trim,
                 # idle HC 150 stays with WORN_ENGINE (its idle band starts at 150).
                 100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and (fuel_trim is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
+                and (fuel_trim_high is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
                 and sample_validity(reading_high) != SampleValidity.INVALID
                 and reading_high.hc > reading.hc  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
                 and reading_high.co > reading.co  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
                 and 0.98 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
-                and (fuel_trim is None or fuel_trim <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
+                and (fuel_trim_high is None or fuel_trim_high <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
             ):
                 routed_leaf = "WORN_PISTON_RINGS"
             elif (

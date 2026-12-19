@@ -34,7 +34,8 @@ class GasLabContext:
                                           # consumer: COMLab perception-contradiction detector (T-FX-7 no-OBD path)
     block_test_passed: bool = False  # wiki: GAS_WIKI §8.7 — chemical block test for combustion gases in coolant
     reading_high: GasReading | None = None  # wiki: GAS_WIKI §8.9 — optional high-idle (2500 RPM) reading (T-GV2-4)
-    fuel_trim: float | None = None  # vocab: GAS_VOCABULARY §10.8 — short-term fuel trim context input (T-GV2-12)
+    fuel_trim: float | None = None  # total fuel trim (STFT+LTFT, %) at stabilized idle; consumers: rule_engine leak and O2-bias rules (T-AUD-1043)
+    fuel_trim_high: float | None = None  # vocab: GAS_VOCABULARY §10.8 — total fuel trim (STFT+LTFT, %) at 2500 RPM / high idle (T-AUD-1043)
 
 
 def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
@@ -55,6 +56,7 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
         block_test_passed=context.block_test_passed,
         reading_high=reading_high,
         fuel_trim=context.fuel_trim,
+        fuel_trim_high=context.fuel_trim_high,
     )
     lambda_val = lambda_chem(reading)
     # Clamp to Pydantic bounds; classify() already gates via chemical_state +

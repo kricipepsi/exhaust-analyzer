@@ -481,7 +481,7 @@ def test_worn_valve_seals_trim_in_stable_band(ontology: dict) -> None:
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
         reading_high=reading_high,
-        fuel_trim=2.0,
+        fuel_trim_high=2.0,
     )
     assert chem == ChemicalSignature.WORN_VALVE_SEALS
     assert validity == SampleValidity.VALID
@@ -502,7 +502,7 @@ def test_worn_piston_rings_trim_negative_load_cut(ontology: dict) -> None:
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
         reading_high=reading_high,
-        fuel_trim=-15.0,
+        fuel_trim_high=-15.0,
     )
     assert chem == ChemicalSignature.WORN_PISTON_RINGS
     assert validity == SampleValidity.VALID
@@ -523,7 +523,7 @@ def test_valve_seal_hc_but_negative_trim_falls_through(ontology: dict) -> None:
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
         reading_high=reading_high,
-        fuel_trim=-15.0,
+        fuel_trim_high=-15.0,
     )
     assert chem != ChemicalSignature.WORN_VALVE_SEALS
     assert validity == SampleValidity.VALID
@@ -544,7 +544,7 @@ def test_worn_routing_unchanged_when_fuel_trim_none(ontology: dict) -> None:
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
         reading_high=reading_high_valve,
-        fuel_trim=None,
+        fuel_trim_high=None,
     )
     assert chem_valve == ChemicalSignature.WORN_VALVE_SEALS
 
@@ -560,7 +560,7 @@ def test_worn_routing_unchanged_when_fuel_trim_none(ontology: dict) -> None:
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
         reading_high=reading_high_rings,
-        fuel_trim=None,
+        fuel_trim_high=None,
     )
     assert chem_rings == ChemicalSignature.WORN_PISTON_RINGS
 

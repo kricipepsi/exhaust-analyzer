@@ -71,7 +71,7 @@ def _dna() -> GasLabDnaView:
 
 def _classify(ontology: dict, case: str) -> ChemicalSignature:
     idle, high, trim = _PAIRS[case]
-    chem, _ = classify(idle, _dna(), _IDLE, ontology, reading_high=high, fuel_trim=trim)
+    chem, _ = classify(idle, _dna(), _IDLE, ontology, reading_high=high, fuel_trim_high=trim)
     return chem
 
 
@@ -103,5 +103,5 @@ def test_lone_high_idle_route_keeps_its_band(ontology: dict, case: str, is_rings
 @pytest.mark.parametrize("case", ["a", "b", "e", "f", "f2"])
 def test_h_rank_candidates_agrees_with_classify(ontology: dict, case: str) -> None:
     idle, high, trim = _PAIRS[case]
-    ranked = rank_candidates(idle, _dna(), _IDLE, ontology, reading_high=high, fuel_trim=trim)
+    ranked = rank_candidates(idle, _dna(), _IDLE, ontology, reading_high=high, fuel_trim_high=trim)
     assert ranked[0].signature == _classify(ontology, case)

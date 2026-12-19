@@ -325,7 +325,7 @@ def _resolve_candidates(
     ontology: dict,
     engine_state: EngineStateBucket,
     reading_high: GasReading | None = None,
-    fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> list[str]:
     """Apply DNA, physical, and RPM differentiators to matched candidates.
 
@@ -339,7 +339,7 @@ def _resolve_candidates(
         ontology,
         engine_state,
         reading_high=reading_high,
-        fuel_trim=fuel_trim,
+        fuel_trim_high=fuel_trim_high,
     )
 
 
@@ -383,6 +383,7 @@ def _definitive_match(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
     validity: SampleValidity | None = None,
 ) -> tuple[ChemicalSignature, SampleValidity] | None:
     """Return any pre-bound-match definitive traversal result.
@@ -492,7 +493,7 @@ def _definitive_match(
 
     # RPM-differential routes — wiki: GAS_WIKI §7.23.1
     rpm_routed = _resolve_candidates(
-        [], reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim
+        [], reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
     )
     if rpm_routed:
         return ChemicalSignature(rpm_routed[0]), validity
@@ -631,6 +632,7 @@ def classify(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> tuple[ChemicalSignature, SampleValidity]:
     """Run the 5-step diagnostic traversal.
 
@@ -655,6 +657,7 @@ def classify(
         block_test_passed=block_test_passed,
         reading_high=reading_high,
         fuel_trim=fuel_trim,
+        fuel_trim_high=fuel_trim_high,
         validity=validity,
     )
     if definitive is not None:
@@ -666,7 +669,7 @@ def classify(
 
     # Step 4: resolution — wiki: GAS_WIKI §7.19/§7.20, §7.8/§7.25
     candidates = _resolve_candidates(
-        candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim
+        candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
     )
 
     # T-AUD-979: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_HIGH against lean exhaust
