@@ -5,7 +5,10 @@ import pytest
 from vinlab.models import Emissions, FuelDeliveryType, InductionType
 
 
-@pytest.mark.parametrize("vin", ["JF1BH9LJB2G051603", "JF1BP9LKB4G011913"])
+@pytest.mark.parametrize("vin", [
+    "JF1BH9LJB2G051603",  # Subaru EJ25
+    "W0L0AHM7552202659",  # Opel Z18XER 2005, Nio registry (T-AUD-1041: a second engine; real 1ZZ-FE VINs carry no model year)
+])
 def test_real_vin_on_a_zero_zero_row_has_a_sensor(decoder, vin):
     # real VINs whose engine row stores has_maf=0, has_map=0 (MAP_ONLY with no sensor before T-VINA-15)
     dna = decoder.decode_vin_payload(vin)
