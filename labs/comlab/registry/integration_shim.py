@@ -764,8 +764,8 @@ def _gating_passes(rule: Rule, obs: _Observation) -> bool:
 # =============================================================================
 
 
-def _control_plausibility_state(obs: _Observation) -> ControlPlausibilityState | None:
-    """Return the C3 Scenario-1 electrical-reference state, or ``None`` when gates are quiet."""
+def _c3_ef_gates(obs: _Observation) -> dict[str, bool]:
+    """T-AUD-1001: each C3 Scenario-1 gate keyed by the EF rule it names (lean -> EF-001, rich -> EF-002, processor -> EF-003)."""
     koeo_map_baro_delta = obs.obd_pids.get("koeo_map_baro_delta_kpa")
     module_voltage_loaded = obs.obd_pids.get("module_voltage_loaded_v")
     dlc_signal_ground_drop = obs.obd_pids.get("dlc_signal_ground_drop_v")
@@ -779,7 +779,12 @@ def _control_plausibility_state(obs: _Observation) -> ControlPlausibilityState |
         and module_voltage_loaded is not None
         and module_voltage_loaded < 12.0
     )
-    if lean_bias_reference_fault or rich_bias_reference_fault or processor_reference_fault:
+    return {"EF-001": lean_bias_reference_fault, "EF-002": rich_bias_reference_fault, "EF-003": processor_reference_fault}
+
+
+def _control_plausibility_state(obs: _Observation) -> ControlPlausibilityState | None:
+    """Return the C3 Scenario-1 electrical-reference state, or ``None`` when gates are quiet."""
+    if any(_c3_ef_gates(obs).values()):
         return ControlPlausibilityState.CONTROL_REFERENCE_FAULT
     return None
 
@@ -1065,7 +1070,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     }
 
     if c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT:
-        if rule.rule_id in ["EF-001", "EF-002", "EF-003"]:
+        if _c3_ef_gates(obs).get(rule.rule_id, False):
             return _override_boost(rule, obs)
         # C3 precedence prunes sensor faults unless decisive sensor dynamic evidence exists
         if rule.rule_id in ["SF-001", "SF-002"] and not c6_decisive:
