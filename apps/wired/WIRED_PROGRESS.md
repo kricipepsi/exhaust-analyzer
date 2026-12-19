@@ -19,7 +19,7 @@ under ~120 lines. Bulk notes (verification + code-review blocks) go in
 | ID | Task file | Status | Blocked by | Date | Commit | Verification | Notes |
 |---|---|---|---|---|---|---|---|
 | T-GV2-2 | `labs/gaslab/tasks/T-GV2-2_chemsig_consumer_mirror_reconcile.md` | **done** | — | 2026-06-28 | (owner commit pending) | COMLab mirror 34-value; CT-001/003 re-pointed to CAM_TIMING_RETARDED_MAP; 510 passed | **DONE 2026-06-28 (Cowork, owner-authorized).** Unblocks T-WIRE-1. MAF-variant coverage → `T-COM-CAMTIMING-MAF-1` (comlab ledger). |
-| T-PREP-WIRE-1 | `wiring_prep_tasks/T-PREP-WIRE-1_rings_pcv_chemistry_triage.md` | **done** | — | 2026-06-28 | (owner commit pending) | Ruling authored (`RINGS_PCV_TRIAGE_RULING.md`); both ACCEPT-KNOWN-BLOCKED + cross-lab reconciles forward-registered | DONE 2026-06-28 (Cowork). Rings/PCV expectations pinned for T-WIRE-2. |
+| T-PREP-WIRE-1 | `wiring_prep_tasks/T-PREP-WIRE-1_rings_pcv_chemistry_triage.md` | **done** | — | 2026-06-28 | (owner commit pending) | Ruling authored (`RINGS_PCV_TRIAGE_RULING.md`); both ACCEPT-KNOWN-BLOCKED + cross-lab reconciles forward-registered | DONE 2026-06-28 (Cowork). Rings/PCV expectations pinned for T-WIRE-2. Audit F-D3-14 (T-AUD-754, 2026-12-19): progress note has neither gate block. History kept; nothing recreated. |
 
 ## Task log
 | ID | Task file | Status | Blocked by | Date | Commit | Verification | Notes |
