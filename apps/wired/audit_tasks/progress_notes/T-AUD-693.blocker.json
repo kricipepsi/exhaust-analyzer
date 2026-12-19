@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-693",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-693_logic_fix_retire_dtclab_phase2_scorer_693(2).md",
+  "date": "2026-12-19",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "The R2 / Verification step 1 grep uses unqualified rank_candidates and classify_top3 across labs apps --include=*.py, which matches 15 unrelated files in labs/gaslab/ (gaslab.ranking.rank_candidates and gaslab.ranking.classify_top3) both on BASE and after deleting the 6 R1 dtclab files.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-693_logic_fix_retire_dtclab_phase2_scorer_693(2).md:62",
+      "task_says": "2. The R2 grep on `BASE` lists only the six R1 files; after the delete it prints nothing.",
+      "tree_says": "15 files under labs/gaslab/ define or test gaslab.ranking.rank_candidates and gaslab.ranking.classify_top3 (with zero imports of dtclab), so the literal R2 grep matches 21 files on BASE (the 6 R1 dtclab files plus 15 gaslab files) and still matches the 15 gaslab files after the R1 deletion.",
+      "settling_command": "grep -rl \"dtclab.ranking\\|dtclab.family_map\\|rank_candidates\\|classify_top3\\|ROUTING_TAG_TO_FAMILY\\|families_for_tags\" labs apps --include=*.py",
+      "settling_output": "labs/dtclab/dtclab/family_map.py\nlabs/dtclab/dtclab/ranking.py\nlabs/dtclab/tests/unit/test_classify_top3.py\nlabs/dtclab/tests/unit/test_family_map.py\nlabs/dtclab/tests/unit/test_rank_candidates.py\nlabs/dtclab/tests/unit/test_t_aud_675_d2_ranking_dna_gate.py\nlabs/gaslab/gaslab/ranking.py\nlabs/gaslab/tests/unit/test_classify_top3.py\nlabs/gaslab/tests/unit/test_rank_candidates.py\nlabs/gaslab/tests/unit/test_t_aud_673_d11_rank_step0.py\nlabs/gaslab/tests/unit/test_t_aud_673_d12_rank_passes_dna.py\nlabs/gaslab/tests/unit/test_t_aud_673_d13_timing_specific.py\nlabs/gaslab/tests/unit/test_t_aud_673_d14_catch_all_last.py\nlabs/gaslab/tests/unit/test_t_aud_930_rank_follows_classify.py\nlabs/gaslab/tests/unit/test_t_aud_974_misfire_pair.py\nlabs/gaslab/tests/unit/test_t_aud_982_egr_co_gate.py\nlabs/gaslab/tests/unit/test_t_aud_983_rank_trim.py\nlabs/gaslab/tests/unit/test_t_aud_988_gdi_carbon.py\nlabs/gaslab/tests/unit/test_t_aud_989_ring_route.py\nlabs/gaslab/tests/unit/test_t_aud_990_cam_maf_advanced_separation.py\nlabs/gaslab/tests/unit/test_t_aud_991_ranking_trim_parity.py",
+      "severity": "soft",
+      "chosen_interpretation": "Confirm via dtclab-scoped grep and gaslab dtclab-import grep that zero files outside the 6 R1 dtclab files reference dtclab.ranking, dtclab.family_map, ROUTING_TAG_TO_FAMILY, families_for_tags, or dtclab's rank_candidates/classify_top3; exclude labs/gaslab/ (unrelated gaslab.ranking) when evaluating R2 / Verification step 1 and proceed with the R1 deletion so Cowork can verify from the recorded grep outputs without rework or data loss.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Checked First action baseline (branch agy/T-AUD-693, BASE 508e0b41, clean tree)",
+    "Verified all 6 R1 files present (Preconditions) and dtclab/__init__.py exports only DataFusionSanitizer",
+    "Ran R2 grep and dtclab-scoped grep confirming 0 callers of dtclab ranking/family_map outside the 6 R1 files",
+    "Ran baseline pytest suites: labs/dtclab (618 passed), labs/comlab (1332 passed, 5 skipped), apps/wired (327 passed)"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not touch any labs/gaslab/ files",
+    "Did not omit the literal R2 grep output from the progress note or RESULT"
+  ],
+  "dispatch_rounds_spent": 1
+}
