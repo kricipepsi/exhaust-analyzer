@@ -282,7 +282,7 @@ C0281,wiki/04_inter_gas_grammar_validity_gates.md,48,a1141b1e21,,"| 14.0 – 17.
 C0282,wiki/04_inter_gas_grammar_validity_gates.md,49,0e538fc8e9,,| 17.5 – 18.0 | `EXTERNAL_O2_SUSPECT` | warn + run; downstream rules still evaluate |
 C0283,wiki/04_inter_gas_grammar_validity_gates.md,50,525429b0d5,,| < 14.0 | `INVALID` | halt — `chemical_state = SAMPLE_INVALID` |
 C0284,wiki/04_inter_gas_grammar_validity_gates.md,51,453366a8ba,,| > 18.0 | `INVALID` | halt — likely ambient-air probe / sensor fault |
-C0285,wiki/04_inter_gas_grammar_validity_gates.md,53,1b57834b21,,"This is the **only** gate that can halt evaluation outright. The sum drifts outside [14,16] only via (a) ambient-air dilution (sum rises past 16) or (b) probe-insertion failure (sum collapses or spikes to ambient). **Do not relax `SUM_VALID_MIN = 14.0`** for ethanol blends or altitude (→ CONCEPT_FUEL_ALTITUDE) — re-validate with other data instead."
+C0285,wiki/04_inter_gas_grammar_validity_gates.md,53,6569b8b247,,"This is the **only** gate that can halt evaluation outright. The sum drifts outside [14,17.5] only via (a) ambient-air dilution (sum rises past 17.5) or (b) probe-insertion failure (sum collapses or spikes to ambient). **Do not relax `SUM_VALID_MIN = 14.0`** for ethanol blends or altitude (→ CONCEPT_FUEL_ALTITUDE) — re-validate with other data instead."
 C0286,wiki/04_inter_gas_grammar_validity_gates.md,55,b28d888ea0,NON_DOMAIN,### 4.2 The dilution screen {#GATE_DILUTION}
 C0287,wiki/04_inter_gas_grammar_validity_gates.md,57,31bbbb481b,,Rapid sanity check: `[CO] + [CO₂] > 6 %`. An undiluted sample always satisfies it; ≤ 6 % indicates heavy dilution.
 C0288,wiki/04_inter_gas_grammar_validity_gates.md,59,d5908a27fa,NON_DOMAIN,### 4.3 The cranking / ambient-air shape {#GATE_CRANKING_SHAPE}
@@ -354,7 +354,7 @@ C0353,wiki/04_inter_gas_grammar_validity_gates.md,228,76db9e1fbc,,**RULE_WVT** C
 C0354,wiki/04_inter_gas_grammar_validity_gates.md,230,655fbbca82,,**RULE_LAMBDA_MISMATCH** INDICATES **O2_SENSOR_BIASED_LOW** or **O2_SENSOR_BIASED_HIGH** when Δλ > 0.08
 C0355,wiki/04_inter_gas_grammar_validity_gates.md,231,d9976ec36b,,"**CONCEPT_DIVERGENCE_MAGNITUDE** QUANTIFIES **Δλ per fault type** — misfire up to ~0.24, O₂-sensor bias ~0.15–0.23, air leak ~0.05–0.10, wideband damage ~0.12–0.18"
 C0356,wiki/04_inter_gas_grammar_validity_gates.md,233,6d8897c547,,"**RULE_SANITY_RAILS** FLAGS **OBD trims outside ±25 %**, **idle NOₓ > 1000 ppm**, **λ mismatch > 0.08**"
-C0357,wiki/04_inter_gas_grammar_validity_gates.md,239,019a8bf279,,- **GATE_TRIANGLE** — CO+CO₂+O₂ sum 14.0–16.0 % = VALID; 16.0–18.0 % = EXTERNAL_O2_SUSPECT; <14.0 or >18.0 = INVALID. Consumer: `gaslab.validity_gates.sample_validity`.
+C0357,wiki/04_inter_gas_grammar_validity_gates.md,239,e6a12079c1,,- **GATE_TRIANGLE** — CO+CO₂+O₂ sum 14.0–17.5 % = VALID; 17.5–18.0 % = EXTERNAL_O2_SUSPECT; <14.0 or >18.0 = INVALID. Consumer: `gaslab.validity_gates.sample_validity`.
 C0358,wiki/04_inter_gas_grammar_validity_gates.md,240,8173f3c22e,,- **GATE_DILUTION** — CO+CO₂ > 6 % rapid sanity check. Consumer: `gaslab.validity_gates.sample_validity`.
 C0359,wiki/04_inter_gas_grammar_validity_gates.md,241,4fcfca6711,,"- **GATE_CRANKING_SHAPE** — ambient-air signature detection (HC≈0, CO≈0, CO₂≈0.04 %, O₂≈20.9 %). Subsumed by GATE_TRIANGLE."
 C0360,wiki/04_inter_gas_grammar_validity_gates.md,244,f345afb340,,- **RULE_HC_O2_CO_TRUTH_TABLE** — eight-pattern truth table mapping HC/O₂/CO combinations to outcomes. Consumer: `gaslab.rule_engine._matching_fault_candidates`.
@@ -1605,3 +1605,4 @@ C1605,gaslab/data/gas_lab_ontology.yaml,337,fd7bd8f34c,,"closed_loop_lambda_max:
 C1606,gaslab/data/gas_lab_ontology.yaml,338,1762ed1b44,,closed_loop_o2_max: 1.5          # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding; excluded band edge (T-AUD-988 correction 2)
 C1607,gaslab/data/gas_lab_ontology.yaml,505,aa82e6b58d,,"normalises_at_2500_rpm: true     # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — under load HC normalises, CO normal (963-Q18); T-AUD-982"
 C1608,gaslab/data/gas_lab_ontology.yaml,506,e4024ab0bb,,ungated_co_max: 0.5              # T-AUD-534 W1653: idle-only CO ceiling; above it a normalising 2500 RPM reading is needed (T-AUD-982)
+C1609,wiki/09_era_specific_patterns.md,41,b168c7d577,,"| Blown head gasket (coolant → cylinder) | White sweet smoke; NOₓ suppressed; O₂ high only with a coolant misfire (confirm with a cooling-system headspace CO/CO₂ test, RULING_22_23 022-Q01) | `COOLANT_LEAK_INTERNAL` (or `SAMPLE_INVALID` if water in line) |"

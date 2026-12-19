@@ -71,8 +71,8 @@ C0069,wiki/00_INDEX.md,176,ae4c094a83,NON_DOMAIN,**DTCWIKI-00-INDEX** DESCRIBES 
 C0070,wiki/00_INDEX.md,177,6010e19a53,NON_DOMAIN,**DTC_WIKI v1.0** SUPERSEDED_BY **DTC_WIKI v2.0 chunk corpus**
 C0071,wiki/00_INDEX.md,178,32e4d4c15d,NON_DOMAIN,**DTC_VOCABULARY.md** COMPANION_TO **DTC_WIKI v2.0**
 C0072,wiki/00_INDEX.md,184,b7476f7f72,,- **DTCWIKI-00-INDEX** — Authoritative index & reading map for the DTCLab v2 wiki corpus (13 chunks). Consumer: `T-DTC-GRAPH-AST`.
-C0073,wiki/00_INDEX.md,185,792c0cadc9,NON_DOMAIN,"- **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, and COMLab."
-C0074,wiki/00_INDEX.md,187,9494658c7b,,"- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`."
+C0073,wiki/00_INDEX.md,185,28416a7551,NON_DOMAIN,"- **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py` and COMLab (`family_map.py` retired by T-AUD-693)."
+C0074,wiki/00_INDEX.md,187,9954c50eb5,,"- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `dtclab/core/routing_tag_mapper.py` (`family_map.py` retired by T-AUD-693)."
 C0075,wiki/01_dtc_state_lifecycle.md,16,52bea9c875,NON_DOMAIN,"source: ""labs/dtclab/wiki/01_dtc_state_lifecycle.md"""
 C0076,wiki/01_dtc_state_lifecycle.md,18,425f736ec9,NON_DOMAIN,# 01 — DTC state lifecycle & monitor readiness
 C0077,wiki/01_dtc_state_lifecycle.md,20,7d21219db0,,"Anchors: `DTC_VOCABULARY.md §6` (`DTCState`), `§7` (`Mode06MonitorState`),"
@@ -615,115 +615,100 @@ C0613,wiki/11_proposals_register.md,98,923c287c60,,**Pin-5** REFINES **EVAP leak
 C0614,wiki/11_proposals_register.md,102,8b5149854a,,- **P-DTC-1** — Proposed misfire severity classification task. Status: PROPOSAL. Consumer: COMLab misfire-severity.
 C0615,wiki/11_proposals_register.md,103,6921040457,,- **P-DTC-2** — Proposed monitor readiness trust gating task. Status: PROPOSAL. Consumer: COMLab confidence-weighting.
 C0616,wiki/11_proposals_register.md,104,0851fea8df,,- **P-DTC-3** — Proposed FMEM/limp-home perception-trust task. Status: PROPOSAL (weak). Consumer: OBDLab/COMLab.
-C0617,wiki/12_ranking_discriminator.md,11,49e6bbdcfe,,"- ""labs/dtclab/tests/unit/test_classify_top3.py"""
-C0618,wiki/12_ranking_discriminator.md,14,ddec8a7785,NON_DOMAIN,"source: ""labs/dtclab/wiki/12_ranking_discriminator.md"""
-C0619,wiki/12_ranking_discriminator.md,16,178c16371c,NON_DOMAIN,"# 12 — Ranking discriminator: prevalence, fan-out & priority"
-C0620,wiki/12_ranking_discriminator.md,18,c1eff5d2f3,,"This chunk closes the DTC10 ""starved discriminator"" questions: how often a DTC is"
-C0621,wiki/12_ranking_discriminator.md,19,ae02f1c625,,"even present (Q1), how reliably a generic code points to one family (Q2), which"
-C0622,wiki/12_ranking_discriminator.md,20,00b41ceca6,,"manufacturer codes are usable without per-OEM databases (Q3), and how to pick the"
-C0623,wiki/12_ranking_discriminator.md,21,5732d7e856,,primary code among several (Q10). The monitor-maturation skew (Q9) lives with the
-C0624,wiki/12_ranking_discriminator.md,22,e19fcb99a2,NON_DOMAIN,lifecycle in `01_dtc_state_lifecycle.md §1.4`.
-C0625,wiki/12_ranking_discriminator.md,24,922539f052,,**Provenance:** web-research synthesis in `DTCanswers.md` / `DTCansw2.md`
-C0626,wiki/12_ranking_discriminator.md,25,7cd96680ba,,"(2026-06-11, 1990–2010 / Euro 1–5 petrol, SAE J1979) reconciled against the"
-C0627,wiki/12_ranking_discriminator.md,26,1570278aae,,internal `DTCLab/cases/` corpus (n = 90). All figures here are **reference
-C0628,wiki/12_ranking_discriminator.md,28,e911622fbd,,"step, they do not add schema. See `00_INDEX.md §2`."
-C0629,wiki/12_ranking_discriminator.md,32,1869ae31be,,## 12.1 DTC prevalence at intake (Q1) — the discriminator is starved
-C0630,wiki/12_ranking_discriminator.md,35,0ef3b18567,,data puts ~**60–65%** of emissions/driveability faults as a confirmed (MIL-on)
-C0631,wiki/12_ranking_discriminator.md,39,28596dcff0,,| Code status at intake | Published industry avg | Corpus count (n = 90) | Corpus share | Primary driver |
-C0632,wiki/12_ranking_discriminator.md,41,9286d30f86,,"| Confirmed DTC (MIL-on) | 60 – 65% | 21 | 23.3% | Two-trip monitor matured, or one-trip circuit/rationality failure |"
-C0633,wiki/12_ranking_discriminator.md,42,75276c9e7d,,| Pending only (MIL-off) | 15 – 20% | 5 | 5.6% | Intermittent / single-trip fail of a two-trip monitor / interrupted cycle |
-C0634,wiki/12_ranking_discriminator.md,43,6c925d6cf8,,"| **No stored code (MIL-off)** | 15 – 20% | **64** | **71.1%** | Mechanical faults (compression loss, minor vacuum leak, restricted injector) or memory clears |"
-C0635,wiki/12_ranking_discriminator.md,49,b20980b958,,degrade combustion without crossing a circuit-voltage limit or the **+25% LTFT**
-C0636,wiki/12_ranking_discriminator.md,50,4a06531944,,limit needed to set P0171.
-C0637,wiki/12_ranking_discriminator.md,52,76041f1b40,,**Routing implication (consumer).** This corroborates the chunk `04` thesis: with
-C0638,wiki/12_ranking_discriminator.md,53,1910014e62,,"~71% of corpus cases code-less, the rank step **cannot lean on DTC presence** — it"
-C0639,wiki/12_ranking_discriminator.md,54,f38930bc77,,"must weight fuel-trim, freeze-frame, and Mode `$06` evidence as first-class, and"
-C0640,wiki/12_ranking_discriminator.md,55,43f683b563,,"treat a present DTC as a bonus discriminator, not a precondition. The 64/90 figure"
-C0641,wiki/12_ranking_discriminator.md,56,c780d0d980,,is the same one DTC10 flagged as the core problem.
-C0642,wiki/12_ranking_discriminator.md,60,adc3a3b5f2,NON_DOMAIN,## 12.2 Downstream-artifact mechanics — a stored code is often a symptom
-C0643,wiki/12_ranking_discriminator.md,63,da438274b3,,"fault, not the root cause. The classic chain: a primary misfire (P030x) pumps"
-C0644,wiki/12_ranking_discriminator.md,65,93e9ac4e38,,the positive limit → **P0171**; the same raw charge combusts on the catalyst →
-C0645,wiki/12_ranking_discriminator.md,66,d9f17f5edd,,overheating → **P0420**. Both the lean and catalyst codes are artifacts of the
-C0646,wiki/12_ranking_discriminator.md,71,e2c3503ef6,,| P0171 / P0174 (lean) | Misfire (P030x) or exhaust leak | Moderate (~30%) | Unburned O₂ fools the upstream sensor; exhaust venturi draws atmospheric air |
-C0647,wiki/12_ranking_discriminator.md,72,6c6bd39ee9,,| P0420 / P0430 (catalyst) | Upstream misfire (P030x) or rich bias (P0172) | High (~40%) | Exothermic combustion of raw fuel sinters the substrate |
-C0648,wiki/12_ranking_discriminator.md,73,766e899873,,| P0101 (MAF perf.) | Downstream vacuum leak or sticking EGR | Low–moderate (~20%) | Calculated-load vs measured-air-mass divergence from unmetered air |
-C0649,wiki/12_ranking_discriminator.md,75,7c910a71f7,NON_DOMAIN,"This is *why* §12.6 ranks upstream sensor/source codes above downstream outcomes,"
-C0650,wiki/12_ranking_discriminator.md,76,8ade5d67a2,,and why chunk `02.4.2` prefers the misfire reading when P030x co-occurs with a
-C0651,wiki/12_ranking_discriminator.md,81,c4f7ecec82,,## 12.3 Generic-code fan-out matrix (Q2) — how weak each code is
-C0652,wiki/12_ranking_discriminator.md,84,1f63351f45,,behind it. Low fan-out ⇒ near-1:1 with a subsystem (strong). High fan-out ⇒ an
-C0653,wiki/12_ranking_discriminator.md,86,0ef4ddd9a3,,"tie-breakers, ECT ≥ 75 °C, RPM)."
-C0654,wiki/12_ranking_discriminator.md,88,251054b829,,| Generic DTC | Root-cause distribution (industry) | Corpus cases (of 21) | Corpus share | Discriminator strength |
-C0655,wiki/12_ranking_discriminator.md,90,f010a9b81e,,"| **P0171 / P0174** (lean) | Vacuum leak **45%**, MAF contamination **30%**, fuel pressure/delivery **15%**, pre-O₂ exhaust leak **10%** | 6 | 28.6% | **High fan-out — weak.** High trim at idle that corrects at 3500 RPM ⇒ vacuum leak |"
-C0656,wiki/12_ranking_discriminator.md,91,3447b4065b,,"| **P0300 / P030x** (misfire) | Secondary ignition **55%**, fuel injection/delivery **25%**, mechanical (compression/valves) **15%**, EGR/vacuum **5%** | 8 | 38.1% | **Moderate.** Per-cylinder P0301–P0308 + Mode `$06` counts localise it |"
-C0657,wiki/12_ranking_discriminator.md,92,5666f5f361,,"| **P0420** (catalyst) | Substrate failure **65%**, upstream misfire/trim bias **25%**, downstream-O₂ drift **8%**, calibration **2%** | 4 | 19.0% | **High fan-out — outcome code.** Post-cat O₂ mirroring pre-cat confirms true substrate failure |"
-C0658,wiki/12_ranking_discriminator.md,93,959f2fbcd5,,"| **P0401 / P0402** (EGR flow) | Carbon-blocked passages **60%**, vacuum solenoid/modulator **25%**, transducer drift (DPFE/temp) **15%** | 2 | 9.5% | **Low fan-out — discriminating (~1:1 with EGR).** Commanded-vs-actual EGR position divergence |"
-C0659,wiki/12_ranking_discriminator.md,94,954f11ff14,,"| **P0101** (MAF perf.) | Dirty/contaminated MAF **50%**, downstream intake leak **35%**, sensor hardware **15%** | 1 | 4.8% | **Moderate — rationality.** Signal out of range vs calculated volumetric efficiency |"
-C0660,wiki/12_ranking_discriminator.md,96,b75cd7432a,,(Corpus cases sum to 21 confirmed-DTC cases.) **Split rule for the outcome codes
-C0661,wiki/12_ranking_discriminator.md,97,c4eeacd73a,,"(P0171, P0420):** trim strongly positive (**+25%**) at curb idle but correcting"
-C0662,wiki/12_ranking_discriminator.md,98,63ab206a8b,,toward nominal (**< +10%**) at ~3500 RPM ⇒ vacuum leak (load dilutes the unmetered
-C0663,wiki/12_ranking_discriminator.md,104,0251c126bc,,## 12.4 Manufacturer P1xxx usability without per-OEM databases (Q3)
-C0664,wiki/12_ranking_discriminator.md,106,03481c0a59,,"Under SAE J2012 the 2nd digit governs the code: `0` = generic, `1` ="
-C0665,wiki/12_ranking_discriminator.md,107,a130fce2f3,,"manufacturer-specific. P1xxx codes generally vary by make/model/year, so they are"
-C0666,wiki/12_ranking_discriminator.md,109,a392f82f45,,cross-OEM consistency in 1990–2010 and can be hard-coded:
-C0667,wiki/12_ranking_discriminator.md,111,b686b58e2e,,| Stable P1xxx | Meaning | Cross-OEM coverage | Maps to |
-C0668,wiki/12_ranking_discriminator.md,113,6c59db417c,,"| **P1000** | OBD-II monitor status / drive cycle incomplete (status flag, not a fault) | Ford, Jaguar, Mazda, Land Rover | System-status family — readiness incomplete |"
-C0669,wiki/12_ranking_discriminator.md,114,493c49bfcb,,"| **P1260** | Theft detected — vehicle immobilised (PATS handshake failed) | Ford, Mazda, Jaguar (PATS) | Security/immobiliser — explains a non-start (chunk `10`) |"
-C0670,wiki/12_ranking_discriminator.md,115,62e31f1954,,"| **P1101** | MAF out of self-test (KOEO/KOER) range | GM, Ford, Opel | Air-metering family — MAF rationality |"
-C0671,wiki/12_ranking_discriminator.md,118,16509a4c77,,P1000 ──> System status      ──> Emissions readiness incomplete
-C0672,wiki/12_ranking_discriminator.md,119,3278a695d9,,P1260 ──> Security/immobiliser ──> PATS key-handshake failure
-C0673,wiki/12_ranking_discriminator.md,120,3eae246aa5,,P1101 ──> Air metering        ──> MAF signal out of rationality range
-C0674,wiki/12_ranking_discriminator.md,123,780f3f0300,,**Everything else is unstable.** e.g. P1404 = EGR closed-position error on GM/
-C0675,wiki/12_ranking_discriminator.md,127,49b2c58ca3,,**Feasibility verdict (Q3):** implementing P1xxx generically is **unfeasible**
-C0676,wiki/12_ranking_discriminator.md,128,6be432dd7a,,"except the restricted Ford-Mazda-Jaguar PATS/readiness subset plus P1101 above,"
-C0677,wiki/12_ranking_discriminator.md,129,c3b4403bd0,,where the mapping is functionally standardized. P1260 is the highest-value entry —
-C0678,wiki/12_ranking_discriminator.md,134,93ec923e71,,## 12.5 Primary-code priority hierarchy (Q10)
-C0679,wiki/12_ranking_discriminator.md,138,e6b6d6f92a,,"**Layer 1 — the ECM's own freeze-frame priority (SAE J1979, Mode `$02`).** Only one"
-C0680,wiki/12_ranking_discriminator.md,141,344048eb0f,,- **Priority 1 (highest):** fuel-system monitors (P0171/P0174…) **and** misfire
-C0681,wiki/12_ranking_discriminator.md,142,76e8660090,,monitors (P0300/P030x).
-C0682,wiki/12_ranking_discriminator.md,143,1afcb37d60,,"- **Priority 2:** all other non-continuous emissions monitors (EGR, catalyst,"
-C0683,wiki/12_ranking_discriminator.md,146,200b24263f,,A Priority-1 event **overwrites** a stored Priority-2 freeze frame; an equal-
-C0684,wiki/12_ranking_discriminator.md,150,bcc00b2c75,,**Layer 2 — the professional five-tier hierarchy** (root-level → downstream):
-C0685,wiki/12_ranking_discriminator.md,154,fbe1ae3914,,"| 1 | Severe safety / catalyst-damage | Flashing MIL ⇒ immediate stop, protect the catalyst | P0300 (Type A misfire — chunk `06`) |"
-C0686,wiki/12_ranking_discriminator.md,155,93c5016201,,"| 2 | Module power, ground & comms | Bad ECM voltage / bus failure skews every reading | U0100 (lost comms), P0562 (low system voltage) |"
-C0687,wiki/12_ranking_discriminator.md,156,4a9fc8658a,,"| 3 | Sensor circuit hard faults (CCM) | A shorted/open circuit must be fixed before its rationality means anything | P0102 (MAF low), P0112 (IAT low), P0117 (ECT low) |"
-C0688,wiki/12_ranking_discriminator.md,157,8b07977da1,,"| 4 | Systemic air/fuel rationality | Loop-level feedback across the bank | P0171/P0174 (lean), P0101 (MAF perf.) |"
-C0689,wiki/12_ranking_discriminator.md,158,92aae266e3,,"| 5 | Downstream outcomes / non-continuous | Post-combustion/tank results; prone to false positives | P0420 (catalyst), P0401 (EGR flow), P0442 (EVAP) |"
-C0690,wiki/12_ranking_discriminator.md,162,b123a8be55,,1. **Freeze-frame anchor** — the code holding the Mode `$02` freeze frame is the
-C0691,wiki/12_ranking_discriminator.md,164,8e74b64282,,2. **Confirmed `$03` > pending `$07`** — a matured code outranks an intermittent
-C0692,wiki/12_ranking_discriminator.md,166,720474fab9,NON_DOMAIN,3. **Upstream sensor > downstream outcome** — with both an air/fuel sensor code
-C0693,wiki/12_ranking_discriminator.md,167,a1da7ca98d,,"and an emissions outcome code (e.g. P0101 + P0171), treat the upstream sensor"
-C0694,wiki/12_ranking_discriminator.md,170,655c9b567e,,**Worked chain** (resolve top-down; fixing rank 1 collapses the artifacts):
-C0695,wiki/12_ranking_discriminator.md,173,7294052a46,,P0300 (Misfire — Priority 1)
-C0696,wiki/12_ranking_discriminator.md,176,28600af6fc,,P0171 (Lean — tier 4)
-C0697,wiki/12_ranking_discriminator.md,179,8f3f0f3899,,P0420 (Catalyst — tier 5)
-C0698,wiki/12_ranking_discriminator.md,184,4b08ba6d05,,"fragments previously scattered across chunks `01` (state), `02.4.2` (misfire-mask),"
-C0699,wiki/12_ranking_discriminator.md,185,1b87f2cba9,,"`06.4` (Type A escalation), and `10` (immobiliser-first)."
-C0700,wiki/12_ranking_discriminator.md,211,1385492d46,,**P1000** INDICATES **readiness incomplete**
-C0701,wiki/12_ranking_discriminator.md,212,633c4e4e6b,,**P1101** INDICATES **MAF out of self-test range**
-C0702,wiki/12_ranking_discriminator.md,213,28db1188ed,,**P1260** INDICATES **immobiliser lockout**
-C0703,wiki/12_ranking_discriminator.md,214,4a86d93afc,,**Priority 1** OVERWRITES **Priority 2** freeze-frame
-C0704,wiki/12_ranking_discriminator.md,218,71e635070a,,**Layer 2 priority hierarchy** RANKS **misfire** ABOVE **ecu_fault** ABOVE **sensor_fault** ABOVE **lean_condition** ABOVE **catalyst_failure**
-C0705,wiki/12_ranking_discriminator.md,223,5a5b665f6a,,- **P1000** — Manufacturer DTC indicating OBD-II monitor status incomplete. Consumer: `dtclab/config/routing_tag_map.yaml`.
-C0706,wiki/12_ranking_discriminator.md,224,1c21a82fbd,,- **P1101** — Manufacturer DTC indicating MAF sensor out of self-test range. Consumer: `dtclab/config/routing_tag_map.yaml`.
-C0707,wiki/12_ranking_discriminator.md,225,f2c12824a2,,- **Layer 2 priority hierarchy** — Five-tier professional ordering for selecting primary DTC. Consumer: COMLab rank/route step.
+C0618,wiki/12_ranking_discriminator.md,12,ddec8a7785,NON_DOMAIN,"source: ""labs/dtclab/wiki/12_ranking_discriminator.md"""
+C0619,wiki/12_ranking_discriminator.md,14,178c16371c,NON_DOMAIN,"# 12 — Ranking discriminator: prevalence, fan-out & priority"
+C0620,wiki/12_ranking_discriminator.md,16,c1eff5d2f3,,"This chunk closes the DTC10 ""starved discriminator"" questions: how often a DTC is"
+C0621,wiki/12_ranking_discriminator.md,17,ae02f1c625,,"even present (Q1), how reliably a generic code points to one family (Q2), which"
+C0622,wiki/12_ranking_discriminator.md,18,00b41ceca6,,"manufacturer codes are usable without per-OEM databases (Q3), and how to pick the"
+C0623,wiki/12_ranking_discriminator.md,19,5732d7e856,,primary code among several (Q10). The monitor-maturation skew (Q9) lives with the
+C0624,wiki/12_ranking_discriminator.md,20,e19fcb99a2,NON_DOMAIN,lifecycle in `01_dtc_state_lifecycle.md §1.4`.
+C0625,wiki/12_ranking_discriminator.md,22,922539f052,,**Provenance:** web-research synthesis in `DTCanswers.md` / `DTCansw2.md`
+C0626,wiki/12_ranking_discriminator.md,23,7cd96680ba,,"(2026-06-11, 1990–2010 / Euro 1–5 petrol, SAE J1979) reconciled against the"
+C0627,wiki/12_ranking_discriminator.md,24,1570278aae,,internal `DTCLab/cases/` corpus (n = 90). All figures here are **reference
+C0628,wiki/12_ranking_discriminator.md,26,e911622fbd,,"step, they do not add schema. See `00_INDEX.md §2`."
+C0629,wiki/12_ranking_discriminator.md,30,1869ae31be,,## 12.1 DTC prevalence at intake (Q1) — the discriminator is starved
+C0630,wiki/12_ranking_discriminator.md,33,0ef3b18567,,data puts ~**60–65%** of emissions/driveability faults as a confirmed (MIL-on)
+C0631,wiki/12_ranking_discriminator.md,37,28596dcff0,,| Code status at intake | Published industry avg | Corpus count (n = 90) | Corpus share | Primary driver |
+C0632,wiki/12_ranking_discriminator.md,39,9286d30f86,,"| Confirmed DTC (MIL-on) | 60 – 65% | 21 | 23.3% | Two-trip monitor matured, or one-trip circuit/rationality failure |"
+C0633,wiki/12_ranking_discriminator.md,40,75276c9e7d,,| Pending only (MIL-off) | 15 – 20% | 5 | 5.6% | Intermittent / single-trip fail of a two-trip monitor / interrupted cycle |
+C0634,wiki/12_ranking_discriminator.md,41,6c925d6cf8,,"| **No stored code (MIL-off)** | 15 – 20% | **64** | **71.1%** | Mechanical faults (compression loss, minor vacuum leak, restricted injector) or memory clears |"
+C0635,wiki/12_ranking_discriminator.md,47,b20980b958,,degrade combustion without crossing a circuit-voltage limit or the **+25% LTFT**
+C0636,wiki/12_ranking_discriminator.md,48,4a06531944,,limit needed to set P0171.
+C0637,wiki/12_ranking_discriminator.md,50,76041f1b40,,**Routing implication (consumer).** This corroborates the chunk `04` thesis: with
+C0638,wiki/12_ranking_discriminator.md,51,1910014e62,,"~71% of corpus cases code-less, the rank step **cannot lean on DTC presence** — it"
+C0639,wiki/12_ranking_discriminator.md,52,f38930bc77,,"must weight fuel-trim, freeze-frame, and Mode `$06` evidence as first-class, and"
+C0640,wiki/12_ranking_discriminator.md,53,43f683b563,,"treat a present DTC as a bonus discriminator, not a precondition. The 64/90 figure"
+C0641,wiki/12_ranking_discriminator.md,54,c780d0d980,,is the same one DTC10 flagged as the core problem.
+C0642,wiki/12_ranking_discriminator.md,58,adc3a3b5f2,NON_DOMAIN,## 12.2 Downstream-artifact mechanics — a stored code is often a symptom
+C0643,wiki/12_ranking_discriminator.md,61,da438274b3,,"fault, not the root cause. The classic chain: a primary misfire (P030x) pumps"
+C0644,wiki/12_ranking_discriminator.md,63,93e9ac4e38,,the positive limit → **P0171**; the same raw charge combusts on the catalyst →
+C0645,wiki/12_ranking_discriminator.md,64,d9f17f5edd,,overheating → **P0420**. Both the lean and catalyst codes are artifacts of the
+C0646,wiki/12_ranking_discriminator.md,69,e2c3503ef6,,| P0171 / P0174 (lean) | Misfire (P030x) or exhaust leak | Moderate (~30%) | Unburned O₂ fools the upstream sensor; exhaust venturi draws atmospheric air |
+C0647,wiki/12_ranking_discriminator.md,70,6c6bd39ee9,,| P0420 / P0430 (catalyst) | Upstream misfire (P030x) or rich bias (P0172) | High (~40%) | Exothermic combustion of raw fuel sinters the substrate |
+C0648,wiki/12_ranking_discriminator.md,71,766e899873,,| P0101 (MAF perf.) | Downstream vacuum leak or sticking EGR | Low–moderate (~20%) | Calculated-load vs measured-air-mass divergence from unmetered air |
+C0649,wiki/12_ranking_discriminator.md,73,7c910a71f7,NON_DOMAIN,"This is *why* §12.6 ranks upstream sensor/source codes above downstream outcomes,"
+C0650,wiki/12_ranking_discriminator.md,74,8ade5d67a2,,and why chunk `02.4.2` prefers the misfire reading when P030x co-occurs with a
+C0651,wiki/12_ranking_discriminator.md,79,c4f7ecec82,,## 12.3 Generic-code fan-out matrix (Q2) — how weak each code is
+C0652,wiki/12_ranking_discriminator.md,82,1f63351f45,,behind it. Low fan-out ⇒ near-1:1 with a subsystem (strong). High fan-out ⇒ an
+C0653,wiki/12_ranking_discriminator.md,84,0ef4ddd9a3,,"tie-breakers, ECT ≥ 75 °C, RPM)."
+C0654,wiki/12_ranking_discriminator.md,86,251054b829,,| Generic DTC | Root-cause distribution (industry) | Corpus cases (of 21) | Corpus share | Discriminator strength |
+C0655,wiki/12_ranking_discriminator.md,88,f010a9b81e,,"| **P0171 / P0174** (lean) | Vacuum leak **45%**, MAF contamination **30%**, fuel pressure/delivery **15%**, pre-O₂ exhaust leak **10%** | 6 | 28.6% | **High fan-out — weak.** High trim at idle that corrects at 3500 RPM ⇒ vacuum leak |"
+C0656,wiki/12_ranking_discriminator.md,89,3447b4065b,,"| **P0300 / P030x** (misfire) | Secondary ignition **55%**, fuel injection/delivery **25%**, mechanical (compression/valves) **15%**, EGR/vacuum **5%** | 8 | 38.1% | **Moderate.** Per-cylinder P0301–P0308 + Mode `$06` counts localise it |"
+C0657,wiki/12_ranking_discriminator.md,90,5666f5f361,,"| **P0420** (catalyst) | Substrate failure **65%**, upstream misfire/trim bias **25%**, downstream-O₂ drift **8%**, calibration **2%** | 4 | 19.0% | **High fan-out — outcome code.** Post-cat O₂ mirroring pre-cat confirms true substrate failure |"
+C0658,wiki/12_ranking_discriminator.md,91,959f2fbcd5,,"| **P0401 / P0402** (EGR flow) | Carbon-blocked passages **60%**, vacuum solenoid/modulator **25%**, transducer drift (DPFE/temp) **15%** | 2 | 9.5% | **Low fan-out — discriminating (~1:1 with EGR).** Commanded-vs-actual EGR position divergence |"
+C0659,wiki/12_ranking_discriminator.md,92,954f11ff14,,"| **P0101** (MAF perf.) | Dirty/contaminated MAF **50%**, downstream intake leak **35%**, sensor hardware **15%** | 1 | 4.8% | **Moderate — rationality.** Signal out of range vs calculated volumetric efficiency |"
+C0660,wiki/12_ranking_discriminator.md,94,b75cd7432a,,(Corpus cases sum to 21 confirmed-DTC cases.) **Split rule for the outcome codes
+C0661,wiki/12_ranking_discriminator.md,95,c4eeacd73a,,"(P0171, P0420):** trim strongly positive (**+25%**) at curb idle but correcting"
+C0662,wiki/12_ranking_discriminator.md,96,63ab206a8b,,toward nominal (**< +10%**) at ~3500 RPM ⇒ vacuum leak (load dilutes the unmetered
+C0663,wiki/12_ranking_discriminator.md,102,0251c126bc,,## 12.4 Manufacturer P1xxx usability without per-OEM databases (Q3)
+C0664,wiki/12_ranking_discriminator.md,104,03481c0a59,,"Under SAE J2012 the 2nd digit governs the code: `0` = generic, `1` ="
+C0665,wiki/12_ranking_discriminator.md,105,a130fce2f3,,"manufacturer-specific. P1xxx codes generally vary by make/model/year, so they are"
+C0666,wiki/12_ranking_discriminator.md,107,a392f82f45,,cross-OEM consistency in 1990–2010 and can be hard-coded:
+C0667,wiki/12_ranking_discriminator.md,109,b686b58e2e,,| Stable P1xxx | Meaning | Cross-OEM coverage | Maps to |
+C0668,wiki/12_ranking_discriminator.md,111,6c59db417c,,"| **P1000** | OBD-II monitor status / drive cycle incomplete (status flag, not a fault) | Ford, Jaguar, Mazda, Land Rover | System-status family — readiness incomplete |"
+C0669,wiki/12_ranking_discriminator.md,112,493c49bfcb,,"| **P1260** | Theft detected — vehicle immobilised (PATS handshake failed) | Ford, Mazda, Jaguar (PATS) | Security/immobiliser — explains a non-start (chunk `10`) |"
+C0670,wiki/12_ranking_discriminator.md,113,62e31f1954,,"| **P1101** | MAF out of self-test (KOEO/KOER) range | GM, Ford, Opel | Air-metering family — MAF rationality |"
+C0671,wiki/12_ranking_discriminator.md,116,16509a4c77,,P1000 ──> System status      ──> Emissions readiness incomplete
+C0672,wiki/12_ranking_discriminator.md,117,3278a695d9,,P1260 ──> Security/immobiliser ──> PATS key-handshake failure
+C0673,wiki/12_ranking_discriminator.md,118,3eae246aa5,,P1101 ──> Air metering        ──> MAF signal out of rationality range
+C0674,wiki/12_ranking_discriminator.md,121,780f3f0300,,**Everything else is unstable.** e.g. P1404 = EGR closed-position error on GM/
+C0675,wiki/12_ranking_discriminator.md,125,49b2c58ca3,,**Feasibility verdict (Q3):** implementing P1xxx generically is **unfeasible**
+C0676,wiki/12_ranking_discriminator.md,126,6be432dd7a,,"except the restricted Ford-Mazda-Jaguar PATS/readiness subset plus P1101 above,"
+C0677,wiki/12_ranking_discriminator.md,127,c3b4403bd0,,where the mapping is functionally standardized. P1260 is the highest-value entry —
+C0678,wiki/12_ranking_discriminator.md,132,93ec923e71,,## 12.5 Primary-code priority hierarchy (Q10)
+C0679,wiki/12_ranking_discriminator.md,136,e6b6d6f92a,,"**Layer 1 — the ECM's own freeze-frame priority (SAE J1979, Mode `$02`).** Only one"
+C0680,wiki/12_ranking_discriminator.md,139,344048eb0f,,- **Priority 1 (highest):** fuel-system monitors (P0171/P0174…) **and** misfire
+C0681,wiki/12_ranking_discriminator.md,140,76e8660090,,monitors (P0300/P030x).
+C0682,wiki/12_ranking_discriminator.md,141,1afcb37d60,,"- **Priority 2:** all other non-continuous emissions monitors (EGR, catalyst,"
+C0683,wiki/12_ranking_discriminator.md,144,200b24263f,,A Priority-1 event **overwrites** a stored Priority-2 freeze frame; an equal-
+C0684,wiki/12_ranking_discriminator.md,148,bcc00b2c75,,**Layer 2 — the professional five-tier hierarchy** (root-level → downstream):
+C0685,wiki/12_ranking_discriminator.md,152,fbe1ae3914,,"| 1 | Severe safety / catalyst-damage | Flashing MIL ⇒ immediate stop, protect the catalyst | P0300 (Type A misfire — chunk `06`) |"
+C0686,wiki/12_ranking_discriminator.md,153,93c5016201,,"| 2 | Module power, ground & comms | Bad ECM voltage / bus failure skews every reading | U0100 (lost comms), P0562 (low system voltage) |"
+C0687,wiki/12_ranking_discriminator.md,154,4a9fc8658a,,"| 3 | Sensor circuit hard faults (CCM) | A shorted/open circuit must be fixed before its rationality means anything | P0102 (MAF low), P0112 (IAT low), P0117 (ECT low) |"
+C0688,wiki/12_ranking_discriminator.md,155,8b07977da1,,"| 4 | Systemic air/fuel rationality | Loop-level feedback across the bank | P0171/P0174 (lean), P0101 (MAF perf.) |"
+C0689,wiki/12_ranking_discriminator.md,156,92aae266e3,,"| 5 | Downstream outcomes / non-continuous | Post-combustion/tank results; prone to false positives | P0420 (catalyst), P0401 (EGR flow), P0442 (EVAP) |"
+C0690,wiki/12_ranking_discriminator.md,160,b123a8be55,,1. **Freeze-frame anchor** — the code holding the Mode `$02` freeze frame is the
+C0691,wiki/12_ranking_discriminator.md,162,8e74b64282,,2. **Confirmed `$03` > pending `$07`** — a matured code outranks an intermittent
+C0692,wiki/12_ranking_discriminator.md,164,720474fab9,NON_DOMAIN,3. **Upstream sensor > downstream outcome** — with both an air/fuel sensor code
+C0693,wiki/12_ranking_discriminator.md,165,a1da7ca98d,,"and an emissions outcome code (e.g. P0101 + P0171), treat the upstream sensor"
+C0694,wiki/12_ranking_discriminator.md,168,655c9b567e,,**Worked chain** (resolve top-down; fixing rank 1 collapses the artifacts):
+C0695,wiki/12_ranking_discriminator.md,171,7294052a46,,P0300 (Misfire — Priority 1)
+C0696,wiki/12_ranking_discriminator.md,174,28600af6fc,,P0171 (Lean — tier 4)
+C0697,wiki/12_ranking_discriminator.md,177,8f3f0f3899,,P0420 (Catalyst — tier 5)
+C0698,wiki/12_ranking_discriminator.md,182,0282213801,,"remains reference domain knowledge consolidating the fragments across chunks `01` (state),"
+C0699,wiki/12_ranking_discriminator.md,183,870ee14fb5,,"`02.4.2` (misfire-mask), `06.4` (Type A escalation), and `10` (immobiliser-first)."
+C0700,wiki/12_ranking_discriminator.md,191,1385492d46,,**P1000** INDICATES **readiness incomplete**
+C0701,wiki/12_ranking_discriminator.md,192,633c4e4e6b,,**P1101** INDICATES **MAF out of self-test range**
+C0702,wiki/12_ranking_discriminator.md,193,28db1188ed,,**P1260** INDICATES **immobiliser lockout**
+C0703,wiki/12_ranking_discriminator.md,194,4a86d93afc,,**Priority 1** OVERWRITES **Priority 2** freeze-frame
+C0704,wiki/12_ranking_discriminator.md,198,71e635070a,,**Layer 2 priority hierarchy** RANKS **misfire** ABOVE **ecu_fault** ABOVE **sensor_fault** ABOVE **lean_condition** ABOVE **catalyst_failure**
+C0705,wiki/12_ranking_discriminator.md,203,5a5b665f6a,,- **P1000** — Manufacturer DTC indicating OBD-II monitor status incomplete. Consumer: `dtclab/config/routing_tag_map.yaml`.
+C0706,wiki/12_ranking_discriminator.md,204,1c21a82fbd,,- **P1101** — Manufacturer DTC indicating MAF sensor out of self-test range. Consumer: `dtclab/config/routing_tag_map.yaml`.
+C0707,wiki/12_ranking_discriminator.md,205,f2c12824a2,,- **Layer 2 priority hierarchy** — Five-tier professional ordering for selecting primary DTC. Consumer: COMLab rank/route step.
 C0708,wiki/00_INDEX.md,190,745970794d,NON_DOMAIN,## Final version (2026-12-13)
 C0709,wiki/00_INDEX.md,192,270011ec15,NON_DOMAIN,"This wiki, with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
 C0710,wiki/00_INDEX.md,193,6261d3ee8a,,Verification from `labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 309 claims in 210 facts;
 C0711,wiki/00_INDEX.md,194,5f1f570aa0,,"CONFIRMED 47, PARTLY 67, DESIGN_PARAMETER 96; OPEN 0, CONTRADICTED 0. PARTLY means a source range overlaps the value"
-C0712,wiki/12_ranking_discriminator.md,194,f7665f9f48,,"| `MatchType.DEFINITIVE` | `""DEFINITIVE""` | `labs/dtclab/dtclab/ranking.py:48` | no primary source; set by design (T-AUD-708) |"
-C0713,wiki/12_ranking_discriminator.md,195,91ef16c45b,,"| `MatchType.INDICATIVE` | `""INDICATIVE""` | `labs/dtclab/dtclab/ranking.py:49` | no primary source; set by design (T-AUD-708) |"
-C0714,wiki/12_ranking_discriminator.md,196,14b02c8a82,,"| `MatchType.MONITOR_WEAK` | `""MONITOR_WEAK""` | `labs/dtclab/dtclab/ranking.py:50` | no primary source; set by design (T-AUD-708) |"
-C0715,wiki/12_ranking_discriminator.md,197,56a0ba5718,,"| `MatchType.MONITOR_PASS` | `""MONITOR_PASS""` | `labs/dtclab/dtclab/ranking.py:51` | no primary source; set by design (T-AUD-708) |"
-C0716,wiki/12_ranking_discriminator.md,198,6521dde3b2,,| `_DNA_FACTOR_HIGH` | 1.0 | `labs/dtclab/dtclab/ranking.py:75` | no primary source; set by design (T-AUD-708) |
-C0717,wiki/12_ranking_discriminator.md,199,6e0fddd5ac,,| `_DNA_FACTOR_PARTIAL` | 0.7 | `labs/dtclab/dtclab/ranking.py:76` | no primary source; set by design (T-AUD-708) |
-C0718,wiki/12_ranking_discriminator.md,200,326cfda9df,,| `_DNA_FACTOR_NONE` | 0.5 | `labs/dtclab/dtclab/ranking.py:77` | no primary source; set by design (T-AUD-708) |
-C0719,wiki/12_ranking_discriminator.md,201,040fdbbb69,,| `_dna_factor_for_family` ungated-family factor | 1.0 | `labs/dtclab/dtclab/ranking.py:166` | no primary source; set by design (T-AUD-708) |
-C0720,wiki/12_ranking_discriminator.md,202,4ffabe3546,,"| `ROUTING_TAG_TO_FAMILY[RICH_HISTORY]` | `""rich_mixture""` | `labs/dtclab/dtclab/family_map.py:59` | no primary source; set by design (T-AUD-708) |"
-C0721,wiki/12_ranking_discriminator.md,203,f3e07fc795,,"| `ROUTING_TAG_TO_FAMILY[O2_HISTORY]` | `""sensor_fault""` | `labs/dtclab/dtclab/family_map.py:62` | no primary source; set by design (T-AUD-708) |"
-C0722,wiki/12_ranking_discriminator.md,204,d654716f15,,"| `ROUTING_TAG_TO_FAMILY[ECU_INTERNAL_HISTORY]` | `""ecu_fault""` | `labs/dtclab/dtclab/family_map.py:65` | no primary source; set by design (T-AUD-708) |"
-C0723,wiki/12_ranking_discriminator.md,205,40f2d4d545,,| `ROUTING_TAG_TO_FAMILY[IDLE_CONTROL_HISTORY]` | `None` | `labs/dtclab/dtclab/family_map.py:74` | no primary source; set by design (T-AUD-708) |
-C0724,wiki/12_ranking_discriminator.md,206,b83e1f1ba7,,| `ROUTING_TAG_TO_FAMILY[COOLANT_SYSTEM_MALFUNCTION]` | `None` | `labs/dtclab/dtclab/family_map.py:77` | no primary source; set by design (T-AUD-708) |
-C0725,wiki/12_ranking_discriminator.md,207,716f78805b,,| `ROUTING_TAG_TO_FAMILY[CYLINDER_FLUID_MISFIRE]` | `None` | `labs/dtclab/dtclab/family_map.py:78` | no primary source; set by design (T-AUD-708) |
 C0726,wiki/02_freeze_frame_validity.md,129,7227ff1305,,"| `intake_air_temp_c` | mandatory PID `$0F`, °C; negative values legal | `labs/dtclab/dtclab/schemas/freeze_frame.py:53` | no primary source; set by design (T-AUD-759) |"
 C0727,wiki/02_freeze_frame_validity.md,130,a033c89bab,,"| `short_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:67` | no primary source; set by design (T-AUD-759) |"
 C0728,wiki/02_freeze_frame_validity.md,131,c24c3babf2,,"| `long_term_ft2` | optional extended PID, default `None` | `labs/dtclab/dtclab/schemas/freeze_frame.py:68` | no primary source; set by design (T-AUD-759) |"
@@ -760,3 +745,4 @@ C0758,wiki/06_ignition_misfire.md,132,d213e7d7e9,,"Misfire in excess of about **
 C0759,wiki/06_ignition_misfire.md,133,229a5dd3a1,,"marker). This is a sustained average; the load-dependent Type A rates (45% idle, 5% at 80% load) stay as above."
 C0760,wiki/07_catalyst_egr_evap.md,128,f1bd326dc7,,Purge flow must be controlled: a **1% concentration of fuel vapour** in the intake air **shifts lambda by about
 C0761,wiki/07_catalyst_egr_evap.md,129,81eac29636,,"20%** (Denton p. 137, library page marker). This is why an uncontrolled (stuck-open) purge shows as the rich shift above."
+C0762,wiki/12_ranking_discriminator.md,180,816da40476,,**Consumer.** The Phase-2 scorer was retired by T-AUD-693 (2026-12-19); no code applies this

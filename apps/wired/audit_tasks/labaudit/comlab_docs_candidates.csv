@@ -3,174 +3,174 @@ C0001,docs/COMLab_PRD.md,9,3ff14891da,NON_DOMAIN,- 'wired (pending T-WIRE-1): ap
 C0002,docs/COMLab_PRD.md,25,e498fd2ea4,NON_DOMAIN,"**Status:** v2.0 — **as-built**, reconciled to the shipped `comlab/` package"
 C0003,docs/COMLab_PRD.md,26,7336330067,NON_DOMAIN,"(2026-06-21). Supersedes the v1.0 draft (2026-05-21), archived at"
 C0004,docs/COMLab_PRD.md,27,9a73b3f2a5,,`docs/ARCHIVE/COMLab_PRD_v1.0_2026-05-21.md`. Screen-6 commitments are reconciled
-C0005,docs/COMLab_PRD.md,31,c756574ef8,,"**Scope (binding, per `wiki/04_horizon_eras.md`):** petrol **1990–2010, Euro"
-C0006,docs/COMLab_PRD.md,32,e899f7b398,,"1–5**, manual-input, no hardware pairing. Post-2010 Euro 6+ technology —"
-C0007,docs/COMLab_PRD.md,49,dbef9e1474,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `10_differential_and_symptom_prior`).
-C0008,docs/COMLab_PRD.md,51,838a1dfd0a,NON_DOMAIN,"- The six v1.0 rulings, now settled in code and recorded in `docs/adr/`"
-C0009,docs/COMLab_PRD.md,52,5fd88b4ba0,,(siblings cap 5; KG per-family directory; `user_input_echo_audit` kept;
-C0010,docs/COMLab_PRD.md,57,15dc79031d,NON_DOMAIN,## 0. Shipped-code deltas (T-AUD-18e)
-C0011,docs/COMLab_PRD.md,59,ccd97e3692,NON_DOMAIN,"Parts of this document predate the shipped package. Where the text and this table disagree, the table states the code (measured by T-AUD-11g, re-checked on `fix/T-AUD-18d`). The behaviour decisions are T-AUD-3's; when it changes the code, it updates this table."
-C0012,docs/COMLab_PRD.md,63,eb2e08fe08,,| §4.2 the COMLab gates run in Stage A on the assembled payload | they run by default: `LabPipelineAggregator` and `wired.composition.diagnose()` default `enable_fatal_gates` to `True` (T-AUD-885); a caller may pass `False` (the v7 harness does for a non-invalid case) |
-C0013,docs/COMLab_PRD.md,64,7ae196281c,,"| §4.2 `ERR-ABORT-001` fires on `sample_validity not in (""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT"")` | `validity not in (""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT"")`: a `BORDERLINE` sample passes (as the BDD scenario ""A borderline gas sample is allowed through"" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |"
-C0014,docs/COMLab_PRD.md,65,5f7aa34215,,| §4.2 `ERR-ABORT-004` reads `vehicle_dna.vin_dna.confidence` | retired (T-AUD-1016): a VIN of confidence `NONE` does not abort; the session goes on in basic mode |
-C0015,docs/COMLab_PRD.md,66,557577af32,NON_DOMAIN,"| §5 `degradation_mode` is `FULL_FUSION` / `GAS_DOMINANT` | `DegradationLit` has four values; the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |"
-C0016,docs/COMLab_PRD.md,67,135cba73d6,NON_DOMAIN,"| §6 the abort banner shows `error_code` and `ui_remediation_message` | an abort returns a full `OrchestratorFinalUIOutput`: `degradation_mode` `FATAL_INCOMPLETE`, the code in `diagnostic_verdict.fault_code`, `fault_name` `Fatal Abort: <code>`, the message in `display_headline` and `actionable_remediation`; there is no `error` block, no `error_code` and no `ui_remediation_message` field |"
-C0017,docs/COMLab_PRD.md,68,ef9c3b57aa,,"| §6 `ERR-ABORT-001` action | message: ""Gas sample is invalid. Check probe connections, verify sample line integrity, and re-sample."" |"
-C0018,docs/COMLab_PRD.md,69,72fa5fe5bd,,"| §6 `ERR-ABORT-002` action ""Warm engine to ≥70 °C"" | the gate fires on `engine_warmed == False` (OBDLab sets it at ECT ≥ 70 °C); message: ""Engine not at operating temperature (ECT < 75 °C). Warm engine to full operating temperature and re-test."" (`_ENGINE_WARMED_REMEDIATION_TEMP_C = 75`) |"
-C0019,docs/COMLab_PRD.md,70,7fd4224f7e,,| §6 `ERR-ABORT-004` action | retired (T-AUD-1016): no abort; the UI shows the basic-mode notice (`basic_mode_notice`) |
-C0020,docs/COMLab_PRD.md,71,ecc1b0f072,,"| §6 `ERR-ABORT-005` action | message: ""Schema version is too old. Update the client to a version that supports schema v1.0 or later."" (`MIN_SUPPORTED_SCHEMA_VERSION = ""1.0""`) |"
-C0021,docs/COMLab_PRD.md,75,218b203904,NON_DOMAIN,## 1. Product vision & strategic value
-C0022,docs/COMLab_PRD.md,77,08623735d8,NON_DOMAIN,"### 1.1 What COMLab is, from the user's perspective"
-C0023,docs/COMLab_PRD.md,79,a63068f52e,,COMLab is the **diagnostic verdict engine** behind 4DApp's petrol-vehicle
-C0024,docs/COMLab_PRD.md,87,d35c619b96,,The product is petrol-only in v1 (no diesel — `PRD_4D_App.md` §5). Every
-C0025,docs/COMLab_PRD.md,92,d7a9f2bd79,NON_DOMAIN,### 1.2 Strategic value
-C0026,docs/COMLab_PRD.md,107,a3fb2f0a05,NON_DOMAIN,deliberately excluded from v1; COMLab can be tuned aggressively for
-C0027,docs/COMLab_PRD.md,110,c87942f8e9,NON_DOMAIN,### 1.3 What COMLab is *not*
-C0028,docs/COMLab_PRD.md,117,940d8cf843,NON_DOMAIN,- It is not a repair-cost estimator. v1 does not surface labour hours
-C0029,docs/COMLab_PRD.md,118,b2bb976471,NON_DOMAIN,or parts cost bands (HLD §5.2 explicitly drops these fields).
-C0030,docs/COMLab_PRD.md,120,403aa1e2fd,,"a fixed two-tier picker (`tier_1_primary_symptom`,"
-C0031,docs/COMLab_PRD.md,121,1a1018b63f,,`tier_2_subfield_filter`) backed by SymptomLab; free text is logged
-C0032,docs/COMLab_PRD.md,122,9d481a22cd,NON_DOMAIN,but not analysed in v1.
-C0033,docs/COMLab_PRD.md,126,b797293175,NON_DOMAIN,## 2. Users
-C0034,docs/COMLab_PRD.md,134,9b2b2a1081,,"| **Workshop technician** (primary) | Diagnosing a customer car, paid by the job. Needs to commit to a repair quote in under 5 minutes. | Verdict + remediation steps with enough specificity to skip re-diagnosis (""replace valve stem seals — measure clearance"" is good; ""engine problem"" is not). Runner-up panel reads as ""I considered these too and ruled them out"". |"
-C0035,docs/COMLab_PRD.md,139,5d957eaf95,NON_DOMAIN,"- The same wizard for both. No ""expert mode"" toggle in v1."
-C0036,docs/COMLab_PRD.md,146,e29a7f8a68,NON_DOMAIN,## 3. The wizard ingestion flow
-C0037,docs/COMLab_PRD.md,152,3bff248bab,NON_DOMAIN,"`data_flow_report.md` §8 — referenced, not duplicated here)."
-C0038,docs/COMLab_PRD.md,156,e1857e80e6,,│ Screen 1 — VEHICLE CONTEXT                                                  │
-C0039,docs/COMLab_PRD.md,157,4a96e4c8e3,,"│  • VIN (17 char, uppercase auto-normalised)                                 │"
-C0040,docs/COMLab_PRD.md,158,35df8848a5,,│  • Two-tier symptom picker (Tier 1 → Tier 2 cascade)                        │
-C0041,docs/COMLab_PRD.md,165,813de57835,,│ Screen 2 — GAS-ANALYSER READINGS                                            │
-C0042,docs/COMLab_PRD.md,174,f036e9cd29,,│ Screen 3 — OBD LIVE PIDS                                                    │
-C0043,docs/COMLab_PRD.md,177,0aa26963e5,,│  • Fuel trims (Bank 1 always; Bank 2 only if number_of_banks >= 2)          │
-C0044,docs/COMLab_PRD.md,178,27806f59d6,,│  • O₂ inputs vary by upstream_o2_type (per the UpstreamO2Type enum)         │
-C0045,docs/COMLab_PRD.md,185,1a14b1d3d5,,│ Screen 4 — DTC & MIL                                                        │
-C0046,docs/COMLab_PRD.md,189,8dfccaa23d,,"│    SAI / GPF / Boost are out of scope, Euro 6+ perks)                       │"
-C0047,docs/COMLab_PRD.md,192,d69e65f62f,,│  • Mode $06 monitors (advanced expander) — suppressed when will_not_start   │
-C0048,docs/COMLab_PRD.md,197,c4f62a2aa9,,│ Screen 5 — REVIEW & SUBMIT                                                  │
-C0049,docs/COMLab_PRD.md,198,928a801ee7,,│  • Read-only summary of every value entered across screens 1–4              │
-C0050,docs/COMLab_PRD.md,201,e5676cce3d,,│ ──► POST to COMLab → OrchestratorFinalUIOutput → render Screen 6            │
-C0051,docs/COMLab_PRD.md,205,82f0db795d,,│ Screen 6 — RESULT (the only screen COMLab's payload directly shapes)        │
-C0052,docs/COMLab_PRD.md,209,c17a3724d4,,│  • Differential siblings panel (up to 5 runner-ups)                         │
-C0053,docs/COMLab_PRD.md,217,b9e36cfa67,,**Horizontal-DNA implication for screens 2–4:** Each producer lab
-C0054,docs/COMLab_PRD.md,220,7b2fe11959,,"relevant screen, not on Screen 6. Example: if OBDLab rejects `engine_rpm:"
-C0055,docs/COMLab_PRD.md,221,768cda0402,,"7200` because the vehicle's `rated_rpm` from DNA is 5200, the user sees"
-C0056,docs/COMLab_PRD.md,222,df137f6039,,the error inline on Screen 3 — they never get to Screen 5. COMLab's
-C0057,docs/COMLab_PRD.md,228,15cda35213,NON_DOMAIN,## 4. Defensive input gates — who runs which check
-C0058,docs/COMLab_PRD.md,235,23ecff437a,,"### 4.1 Producer-lab gates (run on submit of screens 2, 3, 4 — not COMLab)"
-C0059,docs/COMLab_PRD.md,239,6e3eca10a9,,"| DNA-relative RPM ceiling | OBDLab | `engine_rpm > rated_rpm` from DNA | Inline error on Screen 3: ""Entered RPM exceeds this engine's redline (rated 5200). Re-check value."" |"
-C0060,docs/COMLab_PRD.md,240,fc7fbf5d81,,"| Decimal-misplacement sentinel | OBDLab / GASLab | Value > 10× plausible bound | Inline error on the relevant screen: ""Value 140 is unusually high for CO%. Did you mean 1.40?"" |"
-C0061,docs/COMLab_PRD.md,241,a02d025028,,"| Thermal gate (ECT < 70 °C for trim analytics; ECT < 75 °C for engine-state bucket) | OBDLab | `coolant_temp_c < 70` and analytics needed | Inline warning on Screen 3: ""Engine is cold (ECT 62 °C). Warm to ≥70 °C before reading fuel trims."" Wizard offers ""skip trim analytics"" or ""go back"". Two thresholds coexist: 70 °C gates trim analytics (`ENGINE_COLD`), 75 °C gates the `COLD_OPEN_LOOP_INVALID` engine-state bucket. Both must be satisfied before closed-loop diagnostics run. |"
-C0062,docs/COMLab_PRD.md,242,552a546454,,"| Gas sample validity | GASLab | `gas_co + gas_co2 + gas_o2` outside 14–18% | Inline error on Screen 2: ""Gas sample fails validity check — likely air leak at probe. Re-seat and re-sample."" |"
-C0063,docs/COMLab_PRD.md,243,61edeb6b89,,"| Single-bank Bank 2 enforcement | OBDLab | Bank 2 trim values entered when `number_of_banks == 1` from DNA | Fields hidden by DNA gating; if somehow submitted, OBDLab strips them and warns. |"
-C0064,docs/COMLab_PRD.md,244,05f3f6d30b,,| DTC format | DTCLab | DTC string fails `^[BCPU][0-3][0-9A-F]{3}$` (`vocabulary.DTC_REGEX`) | Inline error on Screen 4 next to the offending row. |
-C0065,docs/COMLab_PRD.md,246,54c76e0626,NON_DOMAIN,"### 4.2 COMLab gates (run in Stage A of the pipeline, on the assembled payload)"
-C0066,docs/COMLab_PRD.md,248,8b5e7264fd,,| Gate | Trigger | Error code | What the user sees on Screen 6 |
-C0067,docs/COMLab_PRD.md,250,1b3c9a8756,,"| Schema/contract drift | Pydantic ValidationError | `ERR-CONTRACT-001` (regex/range) or `ERR-CONTRACT-002` (cross-field) | ""Internal payload mismatch. Please re-submit. If the error persists, your wizard version may need updating."" |"
-C0068,docs/COMLab_PRD.md,252,9f6c84cde2,,"| Schema version mismatch | `vehicle_dna.schema_version` older than `MIN_SUPPORTED_SCHEMA_VERSION` | `ERR-ABORT-005` | ""Your client app needs updating to communicate with the diagnostic engine."" |"
-C0069,docs/COMLab_PRD.md,253,8efc752a70,,"| Sample validity (final guard) | `gas_lab_output.sample_validity not in (""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT"")` (and GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |"
-C0070,docs/COMLab_PRD.md,254,a57fd4cc7c,,| Engine warmed (final guard) | `obd_live_data.engine_warmed == false` (and OBDLab not suppressed) | `ERR-ABORT-002` | Same wording as the OBDLab inline guard. |
-C0071,docs/COMLab_PRD.md,255,f4e3a9a9f6,,"| VIN unresolvable | `vehicle_dna.vin_dna.confidence == ""NONE""` | none (`ERR-ABORT-004` retired, T-AUD-1016) | No abort: the session goes on in basic mode and the UI shows the basic-mode notice (operator scope 2026-12-08). |"
-C0072,docs/COMLab_PRD.md,262,58a461a8cc,NON_DOMAIN,### 4.3 Null vs zero — the integrity rule
-C0073,docs/COMLab_PRD.md,265,9f204ffc38,,"(`0.0`) as different facts, especially for fuel trims. The wizard never"
-C0074,docs/COMLab_PRD.md,266,193ee970ea,,auto-fills numeric fields with `0`. When the technician leaves a field
-C0075,docs/COMLab_PRD.md,267,0c7ec74326,,"blank, the payload carries `null`; when the technician types `0`, the"
-C0076,docs/COMLab_PRD.md,268,c61fdbe389,,payload carries `0.0`. COMLab's degradation classifier (Stage A step 5
-C0077,docs/COMLab_PRD.md,269,586179a4f8,,of HLD §4.1) reads `null`s as missing-evidence; readers of `0.0` treat
-C0078,docs/COMLab_PRD.md,276,b5690f7cc6,,## 5. The result page — what's on Screen 6
-C0079,docs/COMLab_PRD.md,279,5c288bb4d5,NON_DOMAIN,JSON (HLD §7.4). Every block on the screen corresponds to one named
-C0080,docs/COMLab_PRD.md,283,754acb89a4,NON_DOMAIN,### 5.1 Verdict header
-C0081,docs/COMLab_PRD.md,285,67e69aefe6,,"- Plain-language `display_headline` (one sentence, ≤ 140 chars)."
-C0082,docs/COMLab_PRD.md,289,14809a7530,,"- `confidence_score` (0.00–1.00), with a copy-friendly band label:"
-C0083,docs/COMLab_PRD.md,290,c57f2ccb73,,"≥ 0.85 ""high"", 0.60–0.85 ""medium"", < 0.60 ""low""."
-C0084,docs/COMLab_PRD.md,297,7d7d63a36a,NON_DOMAIN,### 5.2 Fault enrichment block
-C0085,docs/COMLab_PRD.md,304,812160387f,,- `mechanical_failure_mode` as a 1–3 sentence explanation paragraph.
-C0086,docs/COMLab_PRD.md,305,406d8f959e,,- `ui_remediation_steps` as a numbered list (1..8 items). The wizard
-C0087,docs/COMLab_PRD.md,308,963b3cd577,NON_DOMAIN,### 5.3 Differential siblings panel
-C0088,docs/COMLab_PRD.md,310,cdfcd06494,,Sourced from `diagnostic_verdict.differential_siblings[]`. Up to **5
-C0089,docs/COMLab_PRD.md,311,c823b9d27e,,total slots** (HLD answer-set Q1):
-C0090,docs/COMLab_PRD.md,313,d1dc4a8295,,- Up to **5 runtime-derived** runner-ups (the next-highest scoring v2
-C0092,docs/COMLab_PRD.md,321,f4ab2898bd,NON_DOMAIN,### 5.4 Performance analytics
-C0093,docs/COMLab_PRD.md,323,da58e8fded,,- `kinetic_power_loss_pct` as a circular gauge or bar (0–100 %).
-C0094,docs/COMLab_PRD.md,325,75db9c3748,,`vehicle_dna.vin_dna.emissions.downstream_o2_present == true`
-C0095,docs/COMLab_PRD.md,330,d0924db3ca,,### 5.5 User-input echo audit (Q4 ruling)
-C0096,docs/COMLab_PRD.md,333,08cd68e635,,Screen 6 because the mobile wizard wipes per-screen state on view
-C0097,docs/COMLab_PRD.md,345,800d956763,NON_DOMAIN,v1.0 ships with bolding only).
-C0098,docs/COMLab_PRD.md,349,46d3e29e18,,### 5.6 Lab routing directive panel (Q6 ruling)
-C0099,docs/COMLab_PRD.md,359,721c7bc53c,,"- `suppress_mode06_ui: true` → ""Mode $06 monitor section skipped —"
-C0100,docs/COMLab_PRD.md,366,d3b7dcbbab,NON_DOMAIN,### 5.7 Execution meta footer
-C0101,docs/COMLab_PRD.md,368,bc2145aa9f,,"Small, low-emphasis (italic, light grey) at the bottom of Screen 6:"
-C0102,docs/COMLab_PRD.md,371,a5bbbf37c7,,"what it means for this car (""Euro-3-era tuning applied"")."
-C0103,docs/COMLab_PRD.md,377,39e44b7fb9,NON_DOMAIN,"- `schema_version`: not shipped. The output carries no such field (F-D2-6, T-COMA-30)."
-C0104,docs/COMLab_PRD.md,379,1cbaf1f21f,NON_DOMAIN,### 5.8 Result-page layout when a fatal abort fires
-C0105,docs/COMLab_PRD.md,381,388b791ba6,,"If COMLab returns the abort-shape payload (HLD §7.5), Screen 6 changes:"
-C0106,docs/COMLab_PRD.md,393,38d60091cf,NON_DOMAIN,## 6. Error & abort UX
-C0107,docs/COMLab_PRD.md,395,086fd00649,NON_DOMAIN,### 6.1 Error message principles
-C0108,docs/COMLab_PRD.md,405,317e5fc6b1,NON_DOMAIN,### 6.2 Error code → user-facing copy map
-C0109,docs/COMLab_PRD.md,407,b031eb99a4,NON_DOMAIN,The full code taxonomy lives in `COMLab_LLD.md` §10. The user-facing
-C0110,docs/COMLab_PRD.md,412,8588929f08,,"| `ERR-CONTRACT-001` | Internal payload mismatch. | Resubmit. If it persists, the wizard app may need an update. |"
-C0111,docs/COMLab_PRD.md,413,c480e5ef29,,"| `ERR-CONTRACT-002` | Vehicle profile inconsistency. | Resubmit. If it persists, contact support with the session ID. |"
-C0112,docs/COMLab_PRD.md,415,a3c58fd8d8,,| `ERR-ABORT-001` | Gas sample failed validity check. | Re-seat probe in tailpipe; ensure no air leak. Re-sample. |
-C0113,docs/COMLab_PRD.md,416,e735a07788,,"| `ERR-ABORT-002` | Engine not at operating temperature. | Warm engine to ≥70 °C, then re-enter trim values. |"
-C0114,docs/COMLab_PRD.md,417,638985773a,,"| `ERR-ABORT-004` | Retired (T-AUD-1016): an unidentified vehicle gets the basic diagnosis, no abort. | — |"
-C0115,docs/COMLab_PRD.md,418,b2fd9aec2d,,| `ERR-ABORT-005` | Client app needs updating. | Update the 4DApp client to the latest version. |
-C0116,docs/COMLab_PRD.md,419,e66fc975b4,,"| `ERR-VIN-400` | VIN format invalid. | VIN must be 17 alphanumeric characters (no `I`, `O`, `Q`). |"
-C0117,docs/COMLab_PRD.md,421,0eb6a85b9c,NON_DOMAIN,### 6.3 Degraded modes (not errors)
-C0118,docs/COMLab_PRD.md,429,d904e904d4,NON_DOMAIN,"when the engine ran, the gas sample."" (F-D2-14, T-AUD-713: true for a"
-C0119,docs/COMLab_PRD.md,432,86786cab2e,,"Screen 6: ""Vehicle profile partially resolved — DNA-relative checks"
-C0120,docs/COMLab_PRD.md,435,e1a681dcd1,NON_DOMAIN,"confidence band label in §5.1 to ""low"" even if the raw score is"
-C0121,docs/COMLab_PRD.md,440,c52f90c7f0,NON_DOMAIN,## 7. Performance & accessibility
-C0122,docs/COMLab_PRD.md,442,4ac564f89e,NON_DOMAIN,### 7.1 Latency commitment to the user
-C0123,docs/COMLab_PRD.md,444,691eab2e34,,"- The wizard's ""Submit"" button returns a result in **under 300 ms** on"
-C0124,docs/COMLab_PRD.md,445,32fdd09078,,a warm server (250 ms COMLab budget per DLD + 50 ms transport
-C0125,docs/COMLab_PRD.md,447,12a9d16326,,"- A spinner appears immediately on submit; if no response by 1.5 s,"
-C0126,docs/COMLab_PRD.md,452,c54f267bc3,NON_DOMAIN,### 7.2 Accessibility
-C0127,docs/COMLab_PRD.md,454,5c10bda942,,- Screen 6 is fully usable with a screen reader: every section has a
-C0128,docs/COMLab_PRD.md,462,4aa51b48be,NON_DOMAIN,### 7.3 Mobile-first
-C0129,docs/COMLab_PRD.md,464,7963b772c5,,The wizard targets mobile browsers and the 4DApp native mobile
-C0130,docs/COMLab_PRD.md,465,9906376c7b,,container as primary surfaces. Layout adapts down to 360 px wide;
-C0131,docs/COMLab_PRD.md,466,1809b44542,,Screen 6 sections stack vertically with no horizontal scroll required.
-C0132,docs/COMLab_PRD.md,470,aa7c3b8a2d,NON_DOMAIN,## 8. Operational requirements
-C0133,docs/COMLab_PRD.md,472,732fe72f4b,NON_DOMAIN,### 8.1 Session audit trail
-C0134,docs/COMLab_PRD.md,487,ca7a5cf20c,,derived facts. (Raw inputs are echoed only on Screen 6 to the
-C0135,docs/COMLab_PRD.md,491,a039c5fc2c,NON_DOMAIN,### 8.2 No network requirement after launch
-C0136,docs/COMLab_PRD.md,498,223c5d46be,,"4DApp client-server architecture is owned outside this PRD, but"
-C0137,docs/COMLab_PRD.md,501,c8ea3e52b8,NON_DOMAIN,### 8.3 Config update flow
-C0138,docs/COMLab_PRD.md,506,3ac923dff0,NON_DOMAIN,"the registry tests check the rule schemas, and two reviewers must approve before merge. After"
-C0139,docs/COMLab_PRD.md,510,9e7cbcb30a,NON_DOMAIN,### 8.4 Observability surfaces
-C0140,docs/COMLab_PRD.md,512,d5f925eb30,NON_DOMAIN,"The product team gets the following dashboards, fed by §8.1 audit"
-C0141,docs/COMLab_PRD.md,513,7d973e7ad6,NON_DOMAIN,records (specified in detail in `COMLab_DLD.md` §6):
-C0142,docs/COMLab_PRD.md,519,221e68b71f,,- 95th-percentile latency
-C0143,docs/COMLab_PRD.md,520,a9d0b6fa32,,- top-10 fired registry rules
-C0144,docs/COMLab_PRD.md,524,98b8be6ffe,NON_DOMAIN,## 9. Out of scope for v1 (candidates for v2+)
-C0145,docs/COMLab_PRD.md,531,be6e1da4aa,NON_DOMAIN,| Diesel powertrains | Lambda chemistry differs; AFR target differs; would require parallel rule set | Sufficient v1 telemetry to design a clean diesel pipeline (estimated v2.0) |
-C0146,docs/COMLab_PRD.md,532,7d9bdec77e,,| Cold-start fault analysis | Closed-loop assumptions break below ECT 70 °C; requires open-loop rule track | When OBDLab models cranking/cold-running PIDs |
-C0147,docs/COMLab_PRD.md,533,a4ecba40e6,NON_DOMAIN,"| Real-time / streaming live data | Wizard-based manual input is the v1 contract | Live-Bluetooth path designed for a separate ""Live mode"" alongside wizard, not replacing it |"
-C0148,docs/COMLab_PRD.md,535,2e5e2fde79,,| Free-text symptom AI parser | SymptomLab v1 is tier_1 + tier_2 only; free-text logged but not analysed | LLM-side pricing/latency justifies adding it |
-C0149,docs/COMLab_PRD.md,537,fad38d82be,NON_DOMAIN,| Persistent user accounts / session history | v1 is stateless beyond audit | Product decision (privacy/account model) |
-C0150,docs/COMLab_PRD.md,542,bd4322185c,NON_DOMAIN,## 10. Success metrics (how we know it works)
-C0151,docs/COMLab_PRD.md,544,ee1a24fb99,NON_DOMAIN,These metrics gate the v1 launch.
-C0152,docs/COMLab_PRD.md,546,992637b391,,- **Fatal abort rate < 5 %** of submitted sessions in production.
-C0153,docs/COMLab_PRD.md,548,6581f20d19,,- **`vin_confidence == NONE` rate < 2 %** of submitted sessions.
-C0154,docs/COMLab_PRD.md,550,557b5197d9,,- **`degradation_mode == FULL_FUSION` rate > 70 %** of submitted
-C0155,docs/COMLab_PRD.md,554,a29f293ade,,- **95th-percentile end-to-end latency < 500 ms** wizard-submit to
-C0156,docs/COMLab_PRD.md,555,1d411da8e7,,Screen-6-render. The 250 ms COMLab budget + transport + render
-C0157,docs/COMLab_PRD.md,557,cc7479fabc,,- **Verdict-vs-mechanic-truth agreement ≥ 80 %** on a curated
-C0158,docs/COMLab_PRD.md,558,7e5bbd3a86,,regression set of 50+ real-world cases with confirmed
-C0159,docs/COMLab_PRD.md,565,c62ac0e7e7,NON_DOMAIN,## 11. Open questions for product sign-off
-C0160,docs/COMLab_PRD.md,570,2a941269a4,NON_DOMAIN,1. **`processing_confidence_rating == LOW_CERTAINTY` — should the
-C0161,docs/COMLab_PRD.md,575,f32071fe74,NON_DOMAIN,own judgement will be annoyed. Recommend: no gate in v1; surface
-C0162,docs/COMLab_PRD.md,577,c83d3aff1d,NON_DOMAIN,2. **Differential-siblings click-through opens a modal in v1.**
-C0163,docs/COMLab_PRD.md,580,9357befc9f,NON_DOMAIN,"richer. Recommend: modal in v1, revisit if usage data shows"
-C0164,docs/COMLab_PRD.md,582,62e8184a6d,NON_DOMAIN,3. **User-input echo audit — should the support ticket flow
-C0165,docs/COMLab_PRD.md,586,f3c9f807f9,NON_DOMAIN,4. **Severity ribbon copy when `severity_level == OPTIMAL_HEALTH`** —
-C0166,docs/COMLab_PRD.md,589,96e30cfda7,,"the longer copy if power_loss_pct > 5, the shorter otherwise."
-C0167,docs/COMLab_PRD.md,590,173fa5dc65,,5. **Mode $06 monitor results on Screen 6** — `fault_enrichment` does not
-C0168,docs/COMLab_PRD.md,592,bd11d6e2c7,,"Health"" section pulled from `dtc_lab_output.mode_06_monitors`?"
-C0169,docs/COMLab_PRD.md,598,6bab5dda4b,NON_DOMAIN,## 12. References
-C0170,docs/COMLab_PRD.md,603,2cc83b2def,,- `COMLab_BDD.md` — behavioural scenarios for the Screen-6 contract.
-C0171,docs/COMLab_PRD.md,604,fb6c5cbadf,NON_DOMAIN,- `docs/adr/` — the six v1.0 rulings now recorded as decision records.
-C0172,docs/COMLab_PRD.md,605,dbef9e1474,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `10_differential_and_symptom_prior`).
-C0173,docs/COMLab_PRD.md,607,c0aa2abe3c,NON_DOMAIN,schema fields named in §5).
+C0005,docs/COMLab_PRD.md,36,c756574ef8,,"**Scope (binding, per `wiki/04_horizon_eras.md`):** petrol **1990–2010, Euro"
+C0006,docs/COMLab_PRD.md,37,e899f7b398,,"1–5**, manual-input, no hardware pairing. Post-2010 Euro 6+ technology —"
+C0007,docs/COMLab_PRD.md,54,dbef9e1474,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `10_differential_and_symptom_prior`).
+C0008,docs/COMLab_PRD.md,56,838a1dfd0a,NON_DOMAIN,"- The six v1.0 rulings, now settled in code and recorded in `docs/adr/`"
+C0009,docs/COMLab_PRD.md,57,5fd88b4ba0,,(siblings cap 5; KG per-family directory; `user_input_echo_audit` kept;
+C0010,docs/COMLab_PRD.md,62,15dc79031d,NON_DOMAIN,## 0. Shipped-code deltas (T-AUD-18e)
+C0011,docs/COMLab_PRD.md,64,ccd97e3692,NON_DOMAIN,"Parts of this document predate the shipped package. Where the text and this table disagree, the table states the code (measured by T-AUD-11g, re-checked on `fix/T-AUD-18d`). The behaviour decisions are T-AUD-3's; when it changes the code, it updates this table."
+C0012,docs/COMLab_PRD.md,68,727fae228e,,| PRD-002: §4.2 the COMLab gates run in Stage A on the assembled payload | they run by default: `LabPipelineAggregator` and `wired.composition.diagnose()` default `enable_fatal_gates` to `True` (T-AUD-885); a caller may pass `False` (the v7 harness does for a non-invalid case) |
+C0013,docs/COMLab_PRD.md,69,9ce01e16e8,,"| PRD-003: §4.2 `ERR-ABORT-001` fires on `sample_validity not in (""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT"")` | `validity not in (""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT"")`: a `BORDERLINE` sample passes (as the BDD scenario ""A borderline gas sample is allowed through"" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |"
+C0014,docs/COMLab_PRD.md,70,8d1a765563,,| PRD-004: §4.2 `ERR-ABORT-004` reads `vehicle_dna.vin_dna.confidence` | retired (T-AUD-1016): a VIN of confidence `NONE` does not abort; the session goes on in basic mode |
+C0015,docs/COMLab_PRD.md,71,2ff97d2a46,NON_DOMAIN,"| PRD-005: §5 `degradation_mode` is `FULL_FUSION` / `GAS_DOMINANT` | `DegradationLit` has four values; the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |"
+C0016,docs/COMLab_PRD.md,72,a9ccad0df8,NON_DOMAIN,"| PRD-006: §6 the abort banner shows `error_code` and `ui_remediation_message` | an abort returns a full `OrchestratorFinalUIOutput`: `degradation_mode` `FATAL_INCOMPLETE`, the code in `diagnostic_verdict.fault_code`, `fault_name` `Fatal Abort: <code>`, the message in `display_headline` and `actionable_remediation`; there is no `error` block, no `error_code` and no `ui_remediation_message` field |"
+C0017,docs/COMLab_PRD.md,73,5406820fb7,,"| PRD-007: §6 `ERR-ABORT-001` action | message: ""Gas sample is invalid. Check probe connections, verify sample line integrity, and re-sample."" |"
+C0018,docs/COMLab_PRD.md,74,f92babfeb9,,"| PRD-008: §6 `ERR-ABORT-002` action ""Warm engine to ≥70 °C"" | the gate fires on `engine_warmed == False` (OBDLab sets it at ECT ≥ 70 °C); message: ""Engine not at operating temperature (ECT < 75 °C). Warm engine to full operating temperature and re-test."" (`_ENGINE_WARMED_REMEDIATION_TEMP_C = 75`) |"
+C0019,docs/COMLab_PRD.md,75,910d5b8832,,| PRD-009: §6 `ERR-ABORT-004` action | retired (T-AUD-1016): no abort; the UI shows the basic-mode notice (`basic_mode_notice`) |
+C0020,docs/COMLab_PRD.md,76,fadb8e0e2e,,"| PRD-010: §6 `ERR-ABORT-005` action | message: ""Schema version is too old. Update the client to a version that supports schema v1.0 or later."" (`MIN_SUPPORTED_SCHEMA_VERSION = ""1.0""`) |"
+C0021,docs/COMLab_PRD.md,80,218b203904,NON_DOMAIN,## 1. Product vision & strategic value
+C0022,docs/COMLab_PRD.md,82,08623735d8,NON_DOMAIN,"### 1.1 What COMLab is, from the user's perspective"
+C0023,docs/COMLab_PRD.md,84,a63068f52e,,COMLab is the **diagnostic verdict engine** behind 4DApp's petrol-vehicle
+C0024,docs/COMLab_PRD.md,92,d35c619b96,,The product is petrol-only in v1 (no diesel — `PRD_4D_App.md` §5). Every
+C0025,docs/COMLab_PRD.md,97,d7a9f2bd79,NON_DOMAIN,### 1.2 Strategic value
+C0026,docs/COMLab_PRD.md,112,a3fb2f0a05,NON_DOMAIN,deliberately excluded from v1; COMLab can be tuned aggressively for
+C0027,docs/COMLab_PRD.md,115,c87942f8e9,NON_DOMAIN,### 1.3 What COMLab is *not*
+C0028,docs/COMLab_PRD.md,122,0ce0312a7d,NON_DOMAIN,- PRD-017: It is not a repair-cost estimator. v1 does not surface labour hours
+C0029,docs/COMLab_PRD.md,123,b2bb976471,NON_DOMAIN,or parts cost bands (HLD §5.2 explicitly drops these fields).
+C0030,docs/COMLab_PRD.md,125,403aa1e2fd,,"a fixed two-tier picker (`tier_1_primary_symptom`,"
+C0031,docs/COMLab_PRD.md,126,1a1018b63f,,`tier_2_subfield_filter`) backed by SymptomLab; free text is logged
+C0032,docs/COMLab_PRD.md,127,9d481a22cd,NON_DOMAIN,but not analysed in v1.
+C0033,docs/COMLab_PRD.md,131,b797293175,NON_DOMAIN,## 2. Users
+C0034,docs/COMLab_PRD.md,139,9b2b2a1081,,"| **Workshop technician** (primary) | Diagnosing a customer car, paid by the job. Needs to commit to a repair quote in under 5 minutes. | Verdict + remediation steps with enough specificity to skip re-diagnosis (""replace valve stem seals — measure clearance"" is good; ""engine problem"" is not). Runner-up panel reads as ""I considered these too and ruled them out"". |"
+C0035,docs/COMLab_PRD.md,144,5d957eaf95,NON_DOMAIN,"- The same wizard for both. No ""expert mode"" toggle in v1."
+C0036,docs/COMLab_PRD.md,151,e29a7f8a68,NON_DOMAIN,## 3. The wizard ingestion flow
+C0037,docs/COMLab_PRD.md,157,3bff248bab,NON_DOMAIN,"`data_flow_report.md` §8 — referenced, not duplicated here)."
+C0038,docs/COMLab_PRD.md,161,e1857e80e6,,│ Screen 1 — VEHICLE CONTEXT                                                  │
+C0039,docs/COMLab_PRD.md,162,4a96e4c8e3,,"│  • VIN (17 char, uppercase auto-normalised)                                 │"
+C0040,docs/COMLab_PRD.md,163,35df8848a5,,│  • Two-tier symptom picker (Tier 1 → Tier 2 cascade)                        │
+C0041,docs/COMLab_PRD.md,170,813de57835,,│ Screen 2 — GAS-ANALYSER READINGS                                            │
+C0042,docs/COMLab_PRD.md,179,f036e9cd29,,│ Screen 3 — OBD LIVE PIDS                                                    │
+C0043,docs/COMLab_PRD.md,182,0aa26963e5,,│  • Fuel trims (Bank 1 always; Bank 2 only if number_of_banks >= 2)          │
+C0044,docs/COMLab_PRD.md,183,27806f59d6,,│  • O₂ inputs vary by upstream_o2_type (per the UpstreamO2Type enum)         │
+C0045,docs/COMLab_PRD.md,190,1a14b1d3d5,,│ Screen 4 — DTC & MIL                                                        │
+C0046,docs/COMLab_PRD.md,194,8dfccaa23d,,"│    SAI / GPF / Boost are out of scope, Euro 6+ perks)                       │"
+C0047,docs/COMLab_PRD.md,197,d69e65f62f,,│  • Mode $06 monitors (advanced expander) — suppressed when will_not_start   │
+C0048,docs/COMLab_PRD.md,202,c4f62a2aa9,,│ Screen 5 — REVIEW & SUBMIT                                                  │
+C0049,docs/COMLab_PRD.md,203,928a801ee7,,│  • Read-only summary of every value entered across screens 1–4              │
+C0050,docs/COMLab_PRD.md,206,e5676cce3d,,│ ──► POST to COMLab → OrchestratorFinalUIOutput → render Screen 6            │
+C0051,docs/COMLab_PRD.md,210,82f0db795d,,│ Screen 6 — RESULT (the only screen COMLab's payload directly shapes)        │
+C0052,docs/COMLab_PRD.md,214,c17a3724d4,,│  • Differential siblings panel (up to 5 runner-ups)                         │
+C0053,docs/COMLab_PRD.md,222,b9e36cfa67,,**Horizontal-DNA implication for screens 2–4:** Each producer lab
+C0054,docs/COMLab_PRD.md,225,7b2fe11959,,"relevant screen, not on Screen 6. Example: if OBDLab rejects `engine_rpm:"
+C0055,docs/COMLab_PRD.md,226,768cda0402,,"7200` because the vehicle's `rated_rpm` from DNA is 5200, the user sees"
+C0056,docs/COMLab_PRD.md,227,df137f6039,,the error inline on Screen 3 — they never get to Screen 5. COMLab's
+C0057,docs/COMLab_PRD.md,233,15cda35213,NON_DOMAIN,## 4. Defensive input gates — who runs which check
+C0058,docs/COMLab_PRD.md,240,23ecff437a,,"### 4.1 Producer-lab gates (run on submit of screens 2, 3, 4 — not COMLab)"
+C0059,docs/COMLab_PRD.md,244,1afea88d7c,,"| PRD-019: DNA-relative RPM ceiling | OBDLab | `engine_rpm > rated_rpm` from DNA | Inline error on Screen 3: ""Entered RPM exceeds this engine's redline (rated 5200). Re-check value."" |"
+C0060,docs/COMLab_PRD.md,245,88d3f806d1,,"| PRD-020: Decimal-misplacement sentinel | OBDLab / GASLab | Value > 10× plausible bound | Inline error on the relevant screen: ""Value 140 is unusually high for CO%. Did you mean 1.40?"" |"
+C0061,docs/COMLab_PRD.md,246,8d8e8a0235,,"| PRD-021: Thermal gate (ECT < 70 °C for trim analytics; ECT < 75 °C for engine-state bucket) | OBDLab | `coolant_temp_c < 70` and analytics needed | Inline warning on Screen 3: ""Engine is cold (ECT 62 °C). Warm to ≥70 °C before reading fuel trims."" Wizard offers ""skip trim analytics"" or ""go back"". Two thresholds coexist: 70 °C gates trim analytics (`ENGINE_COLD`), 75 °C gates the `COLD_OPEN_LOOP_INVALID` engine-state bucket. Both must be satisfied before closed-loop diagnostics run. |"
+C0062,docs/COMLab_PRD.md,247,fb3ef856bb,,"| PRD-022: Gas sample validity | GASLab | `gas_co + gas_co2 + gas_o2` outside 14–18% | Inline error on Screen 2: ""Gas sample fails validity check — likely air leak at probe. Re-seat and re-sample."" |"
+C0063,docs/COMLab_PRD.md,248,def06c0c6d,,"| PRD-023: Single-bank Bank 2 enforcement | OBDLab | Bank 2 trim values entered when `number_of_banks == 1` from DNA | Fields hidden by DNA gating; if somehow submitted, OBDLab strips them and warns. |"
+C0064,docs/COMLab_PRD.md,249,d719325040,,| PRD-024: DTC format | DTCLab | DTC string fails `^[BCPU][0-3][0-9A-F]{3}$` (`vocabulary.DTC_REGEX`) | Inline error on Screen 4 next to the offending row. |
+C0065,docs/COMLab_PRD.md,251,54c76e0626,NON_DOMAIN,"### 4.2 COMLab gates (run in Stage A of the pipeline, on the assembled payload)"
+C0066,docs/COMLab_PRD.md,253,8b5e7264fd,,| Gate | Trigger | Error code | What the user sees on Screen 6 |
+C0067,docs/COMLab_PRD.md,255,ab2dcb35ef,,"| PRD-025: Schema/contract drift | Pydantic ValidationError | `ERR-CONTRACT-001` (regex/range) or `ERR-CONTRACT-002` (cross-field) | ""Internal payload mismatch. Please re-submit. If the error persists, your wizard version may need updating."" |"
+C0068,docs/COMLab_PRD.md,257,825fea5e63,,"| PRD-027: Schema version mismatch | `vehicle_dna.schema_version` older than `MIN_SUPPORTED_SCHEMA_VERSION` | `ERR-ABORT-005` | ""Your client app needs updating to communicate with the diagnostic engine."" |"
+C0069,docs/COMLab_PRD.md,258,6a7dfce94e,,"| PRD-028: Sample validity (final guard) | `gas_lab_output.sample_validity not in (""VALID"", ""BORDERLINE"", ""EXTERNAL_O2_SUSPECT"")` (and GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |"
+C0070,docs/COMLab_PRD.md,259,14757dd203,,| PRD-029: Engine warmed (final guard) | `obd_live_data.engine_warmed == false` (and OBDLab not suppressed) | `ERR-ABORT-002` | Same wording as the OBDLab inline guard. |
+C0071,docs/COMLab_PRD.md,260,d3a0d00760,,"| PRD-030: VIN unresolvable | `vehicle_dna.vin_dna.confidence == ""NONE""` | none (`ERR-ABORT-004` retired, T-AUD-1016) | No abort: the session goes on in basic mode and the UI shows the basic-mode notice (operator scope 2026-12-08). |"
+C0072,docs/COMLab_PRD.md,267,58a461a8cc,NON_DOMAIN,### 4.3 Null vs zero — the integrity rule
+C0073,docs/COMLab_PRD.md,270,9f204ffc38,,"(`0.0`) as different facts, especially for fuel trims. The wizard never"
+C0074,docs/COMLab_PRD.md,271,193ee970ea,,auto-fills numeric fields with `0`. When the technician leaves a field
+C0075,docs/COMLab_PRD.md,272,0c7ec74326,,"blank, the payload carries `null`; when the technician types `0`, the"
+C0076,docs/COMLab_PRD.md,273,c61fdbe389,,payload carries `0.0`. COMLab's degradation classifier (Stage A step 5
+C0077,docs/COMLab_PRD.md,274,586179a4f8,,of HLD §4.1) reads `null`s as missing-evidence; readers of `0.0` treat
+C0078,docs/COMLab_PRD.md,281,b5690f7cc6,,## 5. The result page — what's on Screen 6
+C0079,docs/COMLab_PRD.md,284,5c288bb4d5,NON_DOMAIN,JSON (HLD §7.4). Every block on the screen corresponds to one named
+C0080,docs/COMLab_PRD.md,288,754acb89a4,NON_DOMAIN,### 5.1 Verdict header
+C0081,docs/COMLab_PRD.md,290,6e788e69a0,,"- PRD-031: Plain-language `display_headline` (one sentence, ≤ 140 chars)."
+C0082,docs/COMLab_PRD.md,294,5e2e65dab2,,"- PRD-035: `confidence_score` (0.00–1.00), with a copy-friendly band label:"
+C0083,docs/COMLab_PRD.md,295,c57f2ccb73,,"≥ 0.85 ""high"", 0.60–0.85 ""medium"", < 0.60 ""low""."
+C0084,docs/COMLab_PRD.md,302,7d7d63a36a,NON_DOMAIN,### 5.2 Fault enrichment block
+C0085,docs/COMLab_PRD.md,309,43cb332e59,,- PRD-042: `mechanical_failure_mode` as a 1–3 sentence explanation paragraph.
+C0086,docs/COMLab_PRD.md,310,955d60f5aa,,- PRD-043: `ui_remediation_steps` as a numbered list (1..8 items). The wizard
+C0087,docs/COMLab_PRD.md,313,963b3cd577,NON_DOMAIN,### 5.3 Differential siblings panel
+C0088,docs/COMLab_PRD.md,315,cdfcd06494,,Sourced from `diagnostic_verdict.differential_siblings[]`. Up to **5
+C0089,docs/COMLab_PRD.md,316,c823b9d27e,,total slots** (HLD answer-set Q1):
+C0090,docs/COMLab_PRD.md,318,f1b66ace11,,- PRD-044: Up to **5 runtime-derived** runner-ups (the next-highest scoring v2
+C0092,docs/COMLab_PRD.md,326,f4ab2898bd,NON_DOMAIN,### 5.4 Performance analytics
+C0093,docs/COMLab_PRD.md,328,681ef89f1c,,- PRD-046: `kinetic_power_loss_pct` as a circular gauge or bar (0–100 %).
+C0094,docs/COMLab_PRD.md,330,75db9c3748,,`vehicle_dna.vin_dna.emissions.downstream_o2_present == true`
+C0095,docs/COMLab_PRD.md,335,d0924db3ca,,### 5.5 User-input echo audit (Q4 ruling)
+C0096,docs/COMLab_PRD.md,338,08cd68e635,,Screen 6 because the mobile wizard wipes per-screen state on view
+C0097,docs/COMLab_PRD.md,350,800d956763,NON_DOMAIN,v1.0 ships with bolding only).
+C0098,docs/COMLab_PRD.md,354,46d3e29e18,,### 5.6 Lab routing directive panel (Q6 ruling)
+C0099,docs/COMLab_PRD.md,364,d9b8546d70,,"- PRD-055: `suppress_mode06_ui: true` → ""Mode $06 monitor section skipped —"
+C0100,docs/COMLab_PRD.md,371,d3b7dcbbab,NON_DOMAIN,### 5.7 Execution meta footer
+C0101,docs/COMLab_PRD.md,373,bc2145aa9f,,"Small, low-emphasis (italic, light grey) at the bottom of Screen 6:"
+C0102,docs/COMLab_PRD.md,376,a5bbbf37c7,,"what it means for this car (""Euro-3-era tuning applied"")."
+C0103,docs/COMLab_PRD.md,382,7b028eb773,NON_DOMAIN,"- PRD-062: `schema_version`: not shipped. The output carries no such field (F-D2-6, T-COMA-30)."
+C0104,docs/COMLab_PRD.md,384,1cbaf1f21f,NON_DOMAIN,### 5.8 Result-page layout when a fatal abort fires
+C0105,docs/COMLab_PRD.md,386,388b791ba6,,"If COMLab returns the abort-shape payload (HLD §7.5), Screen 6 changes:"
+C0106,docs/COMLab_PRD.md,398,38d60091cf,NON_DOMAIN,## 6. Error & abort UX
+C0107,docs/COMLab_PRD.md,400,086fd00649,NON_DOMAIN,### 6.1 Error message principles
+C0108,docs/COMLab_PRD.md,410,317e5fc6b1,NON_DOMAIN,### 6.2 Error code → user-facing copy map
+C0109,docs/COMLab_PRD.md,412,b031eb99a4,NON_DOMAIN,The full code taxonomy lives in `COMLab_LLD.md` §10. The user-facing
+C0110,docs/COMLab_PRD.md,417,b2cd3d038d,,"| PRD-070: `ERR-CONTRACT-001` | Internal payload mismatch. | Resubmit. If it persists, the wizard app may need an update. |"
+C0111,docs/COMLab_PRD.md,418,dfdca9761a,,"| PRD-071: `ERR-CONTRACT-002` | Vehicle profile inconsistency. | Resubmit. If it persists, contact support with the session ID. |"
+C0112,docs/COMLab_PRD.md,420,4b49a53088,,| PRD-073: `ERR-ABORT-001` | Gas sample failed validity check. | Re-seat probe in tailpipe; ensure no air leak. Re-sample. |
+C0113,docs/COMLab_PRD.md,421,2f77a5a783,,"| PRD-074: `ERR-ABORT-002` | Engine not at operating temperature. | Warm engine to ≥70 °C, then re-enter trim values. |"
+C0114,docs/COMLab_PRD.md,422,4a381e5adb,,"| PRD-075: `ERR-ABORT-004` | Retired (T-AUD-1016): an unidentified vehicle gets the basic diagnosis, no abort. | — |"
+C0115,docs/COMLab_PRD.md,423,77e76a40a8,,| PRD-076: `ERR-ABORT-005` | Client app needs updating. | Update the 4DApp client to the latest version. |
+C0116,docs/COMLab_PRD.md,424,f2fe5840e1,,"| PRD-077: `ERR-VIN-400` | VIN format invalid. | VIN must be 17 alphanumeric characters (no `I`, `O`, `Q`). |"
+C0117,docs/COMLab_PRD.md,426,0eb6a85b9c,NON_DOMAIN,### 6.3 Degraded modes (not errors)
+C0118,docs/COMLab_PRD.md,434,d904e904d4,NON_DOMAIN,"when the engine ran, the gas sample."" (F-D2-14, T-AUD-713: true for a"
+C0119,docs/COMLab_PRD.md,437,86786cab2e,,"Screen 6: ""Vehicle profile partially resolved — DNA-relative checks"
+C0120,docs/COMLab_PRD.md,440,e1a681dcd1,NON_DOMAIN,"confidence band label in §5.1 to ""low"" even if the raw score is"
+C0121,docs/COMLab_PRD.md,445,c52f90c7f0,NON_DOMAIN,## 7. Performance & accessibility
+C0122,docs/COMLab_PRD.md,447,4ac564f89e,NON_DOMAIN,### 7.1 Latency commitment to the user
+C0123,docs/COMLab_PRD.md,449,1db4e3b14e,,"- PRD-081: The wizard's ""Submit"" button returns a result in **under 300 ms** on"
+C0124,docs/COMLab_PRD.md,450,32fdd09078,,a warm server (250 ms COMLab budget per DLD + 50 ms transport
+C0125,docs/COMLab_PRD.md,452,c4b13f2178,,"- PRD-082: A spinner appears immediately on submit; if no response by 1.5 s,"
+C0126,docs/COMLab_PRD.md,457,c54f267bc3,NON_DOMAIN,### 7.2 Accessibility
+C0127,docs/COMLab_PRD.md,459,bec89b4197,,- PRD-083: Screen 6 is fully usable with a screen reader: every section has a
+C0128,docs/COMLab_PRD.md,467,4aa51b48be,NON_DOMAIN,### 7.3 Mobile-first
+C0129,docs/COMLab_PRD.md,469,7963b772c5,,The wizard targets mobile browsers and the 4DApp native mobile
+C0130,docs/COMLab_PRD.md,470,9906376c7b,,container as primary surfaces. Layout adapts down to 360 px wide;
+C0131,docs/COMLab_PRD.md,471,1809b44542,,Screen 6 sections stack vertically with no horizontal scroll required.
+C0132,docs/COMLab_PRD.md,475,aa7c3b8a2d,NON_DOMAIN,## 8. Operational requirements
+C0133,docs/COMLab_PRD.md,477,732fe72f4b,NON_DOMAIN,### 8.1 Session audit trail
+C0134,docs/COMLab_PRD.md,492,ca7a5cf20c,,derived facts. (Raw inputs are echoed only on Screen 6 to the
+C0135,docs/COMLab_PRD.md,496,a039c5fc2c,NON_DOMAIN,### 8.2 No network requirement after launch
+C0136,docs/COMLab_PRD.md,503,223c5d46be,,"4DApp client-server architecture is owned outside this PRD, but"
+C0137,docs/COMLab_PRD.md,506,c8ea3e52b8,NON_DOMAIN,### 8.3 Config update flow
+C0138,docs/COMLab_PRD.md,511,3ac923dff0,NON_DOMAIN,"the registry tests check the rule schemas, and two reviewers must approve before merge. After"
+C0139,docs/COMLab_PRD.md,515,9e7cbcb30a,NON_DOMAIN,### 8.4 Observability surfaces
+C0140,docs/COMLab_PRD.md,517,d5f925eb30,NON_DOMAIN,"The product team gets the following dashboards, fed by §8.1 audit"
+C0141,docs/COMLab_PRD.md,518,7d973e7ad6,NON_DOMAIN,records (specified in detail in `COMLab_DLD.md` §6):
+C0142,docs/COMLab_PRD.md,524,7823d96dff,,- PRD-097: 95th-percentile latency
+C0143,docs/COMLab_PRD.md,525,3e66fdb957,,- PRD-098: top-10 fired registry rules
+C0144,docs/COMLab_PRD.md,529,98b8be6ffe,NON_DOMAIN,## 9. Out of scope for v1 (candidates for v2+)
+C0145,docs/COMLab_PRD.md,536,be6e1da4aa,NON_DOMAIN,| Diesel powertrains | Lambda chemistry differs; AFR target differs; would require parallel rule set | Sufficient v1 telemetry to design a clean diesel pipeline (estimated v2.0) |
+C0146,docs/COMLab_PRD.md,537,7d9bdec77e,,| Cold-start fault analysis | Closed-loop assumptions break below ECT 70 °C; requires open-loop rule track | When OBDLab models cranking/cold-running PIDs |
+C0147,docs/COMLab_PRD.md,538,a4ecba40e6,NON_DOMAIN,"| Real-time / streaming live data | Wizard-based manual input is the v1 contract | Live-Bluetooth path designed for a separate ""Live mode"" alongside wizard, not replacing it |"
+C0148,docs/COMLab_PRD.md,540,2e5e2fde79,,| Free-text symptom AI parser | SymptomLab v1 is tier_1 + tier_2 only; free-text logged but not analysed | LLM-side pricing/latency justifies adding it |
+C0149,docs/COMLab_PRD.md,542,fad38d82be,NON_DOMAIN,| Persistent user accounts / session history | v1 is stateless beyond audit | Product decision (privacy/account model) |
+C0150,docs/COMLab_PRD.md,547,bd4322185c,NON_DOMAIN,## 10. Success metrics (how we know it works)
+C0151,docs/COMLab_PRD.md,549,ee1a24fb99,NON_DOMAIN,These metrics gate the v1 launch.
+C0152,docs/COMLab_PRD.md,551,017475d658,,- PRD-099: **Fatal abort rate < 5 %** of submitted sessions in production.
+C0153,docs/COMLab_PRD.md,553,58ba7ffb6d,,- PRD-100: **`vin_confidence == NONE` rate < 2 %** of submitted sessions.
+C0154,docs/COMLab_PRD.md,555,bdfd467792,,- PRD-101: **`degradation_mode == FULL_FUSION` rate > 70 %** of submitted
+C0155,docs/COMLab_PRD.md,559,412acb7f9d,,- PRD-102: **95th-percentile end-to-end latency < 500 ms** wizard-submit to
+C0156,docs/COMLab_PRD.md,560,1d411da8e7,,Screen-6-render. The 250 ms COMLab budget + transport + render
+C0157,docs/COMLab_PRD.md,562,1fa9f2667c,,- PRD-103: **Verdict-vs-mechanic-truth agreement ≥ 80 %** on a curated
+C0158,docs/COMLab_PRD.md,563,7e5bbd3a86,,regression set of 50+ real-world cases with confirmed
+C0159,docs/COMLab_PRD.md,570,c62ac0e7e7,NON_DOMAIN,## 11. Open questions for product sign-off
+C0160,docs/COMLab_PRD.md,575,2a941269a4,NON_DOMAIN,1. **`processing_confidence_rating == LOW_CERTAINTY` — should the
+C0161,docs/COMLab_PRD.md,580,f32071fe74,NON_DOMAIN,own judgement will be annoyed. Recommend: no gate in v1; surface
+C0162,docs/COMLab_PRD.md,582,c83d3aff1d,NON_DOMAIN,2. **Differential-siblings click-through opens a modal in v1.**
+C0163,docs/COMLab_PRD.md,585,9357befc9f,NON_DOMAIN,"richer. Recommend: modal in v1, revisit if usage data shows"
+C0164,docs/COMLab_PRD.md,587,62e8184a6d,NON_DOMAIN,3. **User-input echo audit — should the support ticket flow
+C0165,docs/COMLab_PRD.md,591,f3c9f807f9,NON_DOMAIN,4. **Severity ribbon copy when `severity_level == OPTIMAL_HEALTH`** —
+C0166,docs/COMLab_PRD.md,594,96e30cfda7,,"the longer copy if power_loss_pct > 5, the shorter otherwise."
+C0167,docs/COMLab_PRD.md,595,173fa5dc65,,5. **Mode $06 monitor results on Screen 6** — `fault_enrichment` does not
+C0168,docs/COMLab_PRD.md,597,bd11d6e2c7,,"Health"" section pulled from `dtc_lab_output.mode_06_monitors`?"
+C0169,docs/COMLab_PRD.md,603,6bab5dda4b,NON_DOMAIN,## 12. References
+C0170,docs/COMLab_PRD.md,608,2cc83b2def,,- `COMLab_BDD.md` — behavioural scenarios for the Screen-6 contract.
+C0171,docs/COMLab_PRD.md,609,fb6c5cbadf,NON_DOMAIN,- `docs/adr/` — the six v1.0 rulings now recorded as decision records.
+C0172,docs/COMLab_PRD.md,610,dbef9e1474,NON_DOMAIN,- `wiki/` — domain truth (esp. `04_horizon_eras` scope; `10_differential_and_symptom_prior`).
+C0173,docs/COMLab_PRD.md,612,c0aa2abe3c,NON_DOMAIN,schema fields named in §5).
 C0174,docs/COMLab_HLD.md,26,e498fd2ea4,NON_DOMAIN,"**Status:** v2.0 — **as-built**, reconciled to the shipped `comlab/` package"
 C0175,docs/COMLab_HLD.md,27,7336330067,NON_DOMAIN,"(2026-06-21). Supersedes the v1.0 draft (2026-05-21), archived at"
 C0176,docs/COMLab_HLD.md,28,e75bdc6337,,"`docs/ARCHIVE/COMLab_HLD_v1.0_2026-05-21.md`. The v1.0 ""open questions for"
@@ -990,9 +990,9 @@ C1036,docs/COMLab_BDD.md,209,c4a3338597,,"mechanical_failure_mode, and 1..8 ui_r
 C1039,docs/COMLab_BDD.md,222,6205542a5d,,"*Tests: `unit/test_delta_engine.py`, `unit/test_t_aud_756_bdd_orphans.py`, `e2e/test_delta_router_wiring.py`*"
 C1040,docs/COMLab_BDD.md,229,4db228fc6b,,And Phase 5 ranks the delta-matched fault family above static signatures
 C1044,docs/COMLab_BDD.md,277,4fc01bc22a,,"*Tests: `unit/test_t_aud_756_bdd_orphans.py`, `e2e/test_pipeline_round_trip.py`, `regression/test_comlab_regression.py`*"
-C1045,docs/COMLab_BDD.md,303,fbd829d56d,NON_DOMAIN,"- `COMLab_HLD.md` §4 (pipeline stages), `COMLab_LLD.md` §6–§7 (module contracts)."
-C1046,docs/COMLab_BDD.md,304,409fc20cf5,NON_DOMAIN,"- `docs/adr/` — the decisions these behaviours implement (esp. ADR-0007, ADR-0009,"
-C1047,docs/COMLab_BDD.md,305,b3fcaea0ab,NON_DOMAIN,"ADR-0010, ADR-0011)."
+C1045,docs/COMLab_BDD.md,478,fbd829d56d,NON_DOMAIN,"- `COMLab_HLD.md` §4 (pipeline stages), `COMLab_LLD.md` §6–§7 (module contracts)."
+C1046,docs/COMLab_BDD.md,479,409fc20cf5,NON_DOMAIN,"- `docs/adr/` — the decisions these behaviours implement (esp. ADR-0007, ADR-0009,"
+C1047,docs/COMLab_BDD.md,480,b3fcaea0ab,NON_DOMAIN,"ADR-0010, ADR-0011)."
 C1048,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,1,3e70bc647f,NON_DOMAIN,# ADR-0001: COMLab is the read-only prune→rank fusion spine
 C1049,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,5,7266648135,,"**Context.** 4DLab has four upstream producers (VINLab/DNALab, GASLab, OBDLab,"
 C1050,docs/adr/ADR-0001_comlab_is_the_read_only_fusion_spine.md,27,df7ca96ae7,NON_DOMAIN,(no persistent state — see DLD §2.3).
@@ -1897,7 +1897,7 @@ C1948,docs/Vocabulary/SEMANTIC_CONTRACT.md,726,f25b8250ab,,"- The measured achie
 C1949,docs/Vocabulary/SEMANTIC_CONTRACT.md,727,b7fe3403bd,,"85 %** (provable ~9.6 % irreducible floor). Set the product target from Gate-Data, not from 85 %"
 C1950,docs/Vocabulary/SEMANTIC_CONTRACT.md,728,6899f693fd,NON_DOMAIN,(`COMWIKI-12`).
 C1951,docs/Vocabulary/SEMANTIC_CONTRACT.md,731,7765d4a2d3,,fund real data collection). See `COMWIKI-14` §human gates and §11 actions 15–16.
-C1952,docs/COMLab_PRD.md,314,7b0e78bff7,,"rules from this session, `_build_v2_differential_siblings`) — each shows"
+C1952,docs/COMLab_PRD.md,319,7b0e78bff7,,"rules from this session, `_build_v2_differential_siblings`) — each shows"
 C1953,docs/COMLab_HLD.md,797,cc5ca7a5b6,,architecturally significant ones lives in `docs/adr/`. Items 2 and 3 (the KG) were later retired (§0).
 C1954,docs/COMLab_LLD.md,98,84bc55586a,,(`registry.integration_shim`); `enable_delta_v2` applies the delta engine as a rank boost on the v2 scored rules.
 C1955,docs/COMLab_LLD.md,399,926d231017,,> - `DTCLabPayload.routing_tags` is the 17-value `DTCRoutingTag` set. **`SAI_HISTORY`
@@ -1906,7 +1906,7 @@ C1957,docs/COMLab_DLD.md,187,a72fddd86f,,"Phases 2b-2d and 3, and the `kg` argum
 C1958,docs/COMLab_DLD.md,413,bf1676a84a,,Steps 1-3 and 5 name the retired v1 registry and KG files (top note).
 C1959,docs/CROSS_LAB_DEPENDENCIES.md,37,23598a69d0,,"**COMLab side removed (T-AUD-186/187/188, 2026-12-07; no v2 reader):** the COMLab mirror of `ve_pct`/`ve_validity` (DEP-6), `o2_failure_mode` (DEP-7), `intake_air_temp_c`/`throttle_pos_pct` and `ECUHardwareChecker` (DEP-9; `fuel_system_status` stays, read by `integration_shim._open_loop`), `w_theo`/`sensor_error_delta` (DEP-11) and `ltft_cell_vector` (DEP-12). OBDLab still emits them; a new v2 rule that needs one re-adds the mirror."
 C1960,docs/Vocabulary/SEMANTIC_CONTRACT.md,215,f9ed495497,,"// (T-AUD-186/188: COMLab reads only fuel_system_status, coolant_temp_c, control_module_voltage_v of these)"
-C1961,docs/COMLab_PRD.md,505,fcf1d45139,,"against `registry/rules/` (the REG-V2 rule files; the v1 `comlab/config/` registry and the KG are deleted, ADR-0012),"
+C1961,docs/COMLab_PRD.md,510,fcf1d45139,,"against `registry/rules/` (the REG-V2 rule files; the v1 `comlab/config/` registry and the KG are deleted, ADR-0012),"
 C1962,docs/adr/ADR-0010_deterministic_five_phase_triage.md,4,8375819e43,,confidence floor are deleted; the REG-V2 shim (`registry/integration_shim.py`) applies no 0.70 floor and bands the
 C1963,docs/adr/ADR-0010_deterministic_five_phase_triage.md,5,41fb2e4202,,"verdict at 0.80 (wiki 09 CW0375). Still live: `apply_catalyst_damage_override`, called from"
 C1964,docs/adr/ADR-0012_retire_the_v1_triage_path.md,16,01157c25b6,,- ADR-0008 keeps its decision; ADR-0010 is superseded by this ADR (its v1 0.70 floor is gone; its catalyst-damage override stays live in `FaultAtlasRouter.route`; T-AUD-711). The `execute_triage_loop` host they name is gone.
@@ -1917,8 +1917,112 @@ C1968,docs/COMLab_HLD.md,347,ee90d61565,,"(`labs/comlab/comlab/core/fault_atlas_
 C1969,docs/COMLab_HLD.md,348,a2b0abbfa0,,"to 5 slim `{fault_id, fault_name, fault_family, confidence_score, source}`"
 C1970,docs/COMLab_HLD.md,776,ad32ab50fc,,"| `orchestrator_skg_map.json` JSON shape | **Retired** (originally adopted as `comlab/config/kg/`, deleted in T-AUD-172/173). | Enrichment is now served from `labs/comlab/registry/rules/*.json` via `labs/comlab/registry/integration_shim.py`. |"
 C1971,docs/COMLab_BDD.md,217,9f86ffdd41,,"*(Retired in T-AUD-718: v1 KG editor-curated siblings and `_merge_differential_siblings` were deleted in T-AUD-163, T-AUD-170, T-AUD-172 and T-AUD-173; v2 emits runtime-only siblings via `_build_v2_differential_siblings`.)*"
-C1972,docs/COMLab_PRD.md,251,db837a644b,,"| Emissions sensor-role inconsistency | `downstream_trim_role != NONE` with `downstream_o2_present == False` (raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags) | `ERR-CONTRACT-003` | ""Vehicle emissions profile inconsistency. Please re-submit. If the error persists, contact support with the session ID."" |"
-C1973,docs/COMLab_PRD.md,414,2c0e878859,,"| `ERR-CONTRACT-003` | Vehicle emissions profile inconsistency (`downstream_trim_role != NONE` with `downstream_o2_present == False`; raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags). | Resubmit. If it persists, contact support with the session ID. |"
+C1972,docs/COMLab_PRD.md,256,274cbb8266,,"| PRD-026: Emissions sensor-role inconsistency | `downstream_trim_role != NONE` with `downstream_o2_present == False` (raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags) | `ERR-CONTRACT-003` | ""Vehicle emissions profile inconsistency. Please re-submit. If the error persists, contact support with the session ID."" |"
+C1973,docs/COMLab_PRD.md,419,be6ae9f63e,,"| PRD-072: `ERR-CONTRACT-003` | Vehicle emissions profile inconsistency (`downstream_trim_role != NONE` with `downstream_o2_present == False`; raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags). | Resubmit. If it persists, contact support with the session ID. |"
 C1974,docs/COMLab_HLD.md,250,b488026da7,,   `ERR-CONTRACT-003` (`downstream_trim_role` other than `NONE` when
 C1975,docs/COMLab_HLD.md,251,43caa8d61c,,   `downstream_o2_present` is `False`; raised only on the `vehicle_dna`
 C1976,docs/COMLab_BDD.md,251,3bf4145414,,"*Tests: `unit/test_fuel_system_gate.py`, `unit/test_t_aud_756_bdd_orphans.py`*"
+C1977,docs/COMLab_HLD.md,264,943c417b67,,"     mode (`ERR-ABORT-004` retired, T-AUD-1016)."
+C1978,docs/COMLab_PRD.md,66,43ac28ee01,,| PRD-001: PRD says | Shipped code |
+C1979,docs/COMLab_PRD.md,99,04df3976a0,,- PRD-011: **Workshop-grade diagnosis without OE-tool capital.** Standard gas
+C1980,docs/COMLab_PRD.md,103,99137ef42c,,- PRD-012: **No live data stream required.** Entirely manual input. Works in
+C1981,docs/COMLab_PRD.md,107,72494f625e,,- PRD-013: **Domain-expert maintainability.** Diagnostic rules and the
+C1982,docs/COMLab_PRD.md,111,2c70f4cc85,,- PRD-014: **Petrol-first focus.** Diesel and cold-start hybrid logic are
+C1983,docs/COMLab_PRD.md,117,dab4163c8b,,"- PRD-015: It is not a real-time live-data logger. There is no streaming, no"
+C1984,docs/COMLab_PRD.md,119,a9975f139e,,- PRD-016: It is not a parts catalogue. The Fault-Atlas KG names component
+C1985,docs/COMLab_PRD.md,124,8bda5c3d9d,,- PRD-018: It is not an AI free-text symptom interpreter. Symptom selection is
+C1986,docs/COMLab_PRD.md,291,14c3c7a76d,,"- PRD-032: `fault_code` (small, monospace, for service-record cross-reference)."
+C1987,docs/COMLab_PRD.md,292,b1fa5f96f1,,"- PRD-033: `fault_name` (snake_case, for cross-reference to KG and registry)."
+C1988,docs/COMLab_PRD.md,293,7f94430538,,"- PRD-034: `fault_family` chip (small badge: `rich_mixture`, `misfire`, etc.)."
+C1989,docs/COMLab_PRD.md,296,46b32f9fb0,,- PRD-036: `severity_level` ribbon at the top:
+C1990,docs/COMLab_PRD.md,297,aa810552f4,,"  - PRD-037: `CRITICAL_IMMEDIATE_STOP` → red, with ""do not drive"" copy."
+C1991,docs/COMLab_PRD.md,298,ff25aa6dac,,"  - PRD-038: `WARNING_DEGRADED_PERFORMANCE` → amber, with ""safe to drive,"
+C1992,docs/COMLab_PRD.md,300,0866058a80,,"  - PRD-039: `OPTIMAL_HEALTH` → green, with ""no fault detected"" copy."
+C1993,docs/COMLab_PRD.md,306,2bbaec2663,,"- PRD-040: `component_group` as a section heading (e.g. ""Engine Cylinder Head"
+C1994,docs/COMLab_PRD.md,308,fdd0d18da6,,- PRD-041: `impacted_subsystems` as a badge list under the heading.
+C1995,docs/COMLab_PRD.md,321,9cbdec6bd9,,- PRD-045: No editor-curated siblings and no per-sibling KG enrichment block: both
+C1996,docs/COMLab_PRD.md,329,c954f628b8,,"- PRD-047: `catalyst_efficiency_index_pct` as a second gauge, shown only when"
+C1997,docs/COMLab_PRD.md,332,c66ccdc904,,- PRD-048: `severity_level` — duplicated as the result-page top ribbon; here as
+C1998,docs/COMLab_PRD.md,343,af2a8d4d67,,"- PRD-049: Collapsible expander, collapsed by default (""Show what I typed →"")."
+C1999,docs/COMLab_PRD.md,344,8fa63a410d,,- PRD-050: When expanded: a two-column table of `field_label : value` grouped by
+C2000,docs/COMLab_PRD.md,347,f0e134153c,,- PRD-051: Visual cue when an entered value materially influenced the verdict
+C2001,docs/COMLab_PRD.md,351,4d5a80d8fc,,"- PRD-052: A ""Was this value wrong?"" link next to each row, which jumps back to"
+C2002,docs/COMLab_PRD.md,360,ca6a049ee3,,"- PRD-053: `suppress_gaslab: true` → ""Gas analyser inputs skipped because the"
+C2003,docs/COMLab_PRD.md,362,49b54789d4,,"- PRD-054: `suppress_obd_live_pids: true` → ""Live OBD PIDs skipped because the"
+C2004,docs/COMLab_PRD.md,366,271235fba6,,"- PRD-056: `cold_start_mode: true` → ""Cold-start hypothesis was active — some"
+C2005,docs/COMLab_PRD.md,375,74b2ac3037,,- PRD-057: `resolved_horizon` (`HORIZON_LEGACY` / `_ADAPTIVE` / `_MODERN`) and
+C2006,docs/COMLab_PRD.md,377,a2d497507b,,- PRD-058: `degradation_mode` (`FULL_FUSION` / `GAS_DOMINANT`).
+C2007,docs/COMLab_PRD.md,378,2a70765996,,- PRD-059: `processing_confidence_rating` (`HIGH_ASSURANCE` /
+C2008,docs/COMLab_PRD.md,380,6acc7fb533,,- PRD-060: `vin_confidence` (`HIGH` / `PARTIAL` / `NONE`).
+C2009,docs/COMLab_PRD.md,381,e8390f290b,,- PRD-061: `session_id` (copy button next to it for support tickets).
+C2010,docs/COMLab_PRD.md,388,73faba84a5,,- PRD-063: Top: red banner with the `error_code` and `ui_remediation_message`.
+C2011,docs/COMLab_PRD.md,389,5ec1af7617,,- PRD-064: Below: the user-input echo audit (collapsed by default) — so the
+C2012,docs/COMLab_PRD.md,391,f4ffd0005e,,"- PRD-065: Below: a single ""Edit and resubmit"" button that returns the user to"
+C2013,docs/COMLab_PRD.md,393,96b58f2bfe,,"- PRD-066: No verdict, no enrichment, no analytics, no runner-ups — because"
+C2014,docs/COMLab_PRD.md,402,ddfd911d8f,,- PRD-067: Every COMLab error message names the **specific failed condition** and
+C2015,docs/COMLab_PRD.md,405,909ce261fc,,- PRD-068: Error codes are visible (small monospace) but the human-readable
+C2016,docs/COMLab_PRD.md,407,ca60fbdf43,,"- PRD-069: If the user fixes the upstream cause and resubmits, the session"
+C2017,docs/COMLab_PRD.md,431,f82eed18d6,,- PRD-078: **`GAS_DOMINANT` mode** — yellow info chip in the execution meta
+C2018,docs/COMLab_PRD.md,436,76da0dfd0e,,- PRD-079: **`vin_confidence == PARTIAL`** — yellow banner at the top of
+C2019,docs/COMLab_PRD.md,439,fe36335d63,,- PRD-080: **`processing_confidence_rating == LOW_CERTAINTY`** — overrides the
+C2020,docs/COMLab_PRD.md,461,7d23a01e43,,- PRD-084: Severity ribbons use both colour and icon (do not rely on colour
+C2021,docs/COMLab_PRD.md,463,971d62e11a,,- PRD-085: All text passes WCAG AA contrast at the default theme.
+C2022,docs/COMLab_PRD.md,464,cab25181b9,,- PRD-086: Keyboard navigation: every wizard field is reachable in tab order;
+C2023,docs/COMLab_PRD.md,482,c5f1b9301a,,- PRD-087: `session_id`
+C2024,docs/COMLab_PRD.md,483,63b8ef2dd5,,- PRD-088: timestamp
+C2025,docs/COMLab_PRD.md,484,28ece8e91c,,"- PRD-089: `vin_confidence`, `resolved_horizon`, `degradation_mode`"
+C2026,docs/COMLab_PRD.md,485,b6ec10e444,,- PRD-090: `fault_id` (or `OPTIMAL_HEALTH` sentinel)
+C2027,docs/COMLab_PRD.md,486,d5c382798f,,- PRD-091: `confidence_score`
+C2028,docs/COMLab_PRD.md,487,87cdedb2e9,,"- PRD-092: which fatal gate fired, if any (`error_code`)"
+C2029,docs/COMLab_PRD.md,488,247847220b,,- PRD-093: which v2 registry rules (`registry/rules/`) evaluated truthy (rule
+C2030,docs/COMLab_PRD.md,520,d00c402272,,- PRD-094: session count by `fault_family` per day
+C2031,docs/COMLab_PRD.md,521,ef6a3b2607,,"- PRD-095: fatal-abort rate per day, broken down by `error_code`"
+C2032,docs/COMLab_PRD.md,522,4eb26a2903,,- PRD-096: `degradation_mode` distribution (catch a sudden GAS_DOMINANT spike
+C2033,docs/COMLab_BDD.md,305,6c5dd05572,,Scenario: PRD-019 DNA-relative RPM ceiling rejects values above redline
+C2034,docs/COMLab_BDD.md,307,f2989b5ac0,,    And an OBDLab submission on Screen 3 where `engine_rpm` exceeds `rated_rpm`
+C2035,docs/COMLab_BDD.md,308,f182fe10a0,,  When Screen 3 input validation runs
+C2036,docs/COMLab_BDD.md,311,9abb72b9e1,,Scenario: PRD-021 Thermal gate warns on a cold engine and enforces both thresholds
+C2037,docs/COMLab_BDD.md,312,fce1e2fc06,,  Given an OBDLab submission on Screen 3 with `coolant_temp_c` below `70 °C` when trim analytics are needed
+C2038,docs/COMLab_BDD.md,313,6ae367c015,,  When Screen 3 thermal gating runs
+C2039,docs/COMLab_BDD.md,315,d006d69b0d,,    And `70 °C` gates trim analytics (`ENGINE_COLD`) while `75 °C` gates the `COLD_OPEN_LOOP_INVALID` engine-state bucket
+C2040,docs/COMLab_BDD.md,318,b1ad298e69,,Scenario: PRD-022 Gas sample validity rejects totals outside 14–18%
+C2041,docs/COMLab_BDD.md,319,1cad20764b,,  Given a GASLab submission on Screen 2 where `gas_co` + `gas_co2` + `gas_o2` falls outside 14–`18%`
+C2042,docs/COMLab_BDD.md,320,eff1ba6144,,  When Screen 2 input validation runs
+C2043,docs/COMLab_BDD.md,323,0faa8a77d8,,Scenario: PRD-023 Single-bank enforcement hides or strips Bank 2 trims
+C2044,docs/COMLab_BDD.md,324,fd4172ad32,,  Given a vehicle DNA with `number_of_banks` equal to 1
+C2045,docs/COMLab_BDD.md,325,dc25201539,,    And Bank 2 trim values are submitted to OBDLab
+C2046,docs/COMLab_BDD.md,326,57896bb579,,  When Bank 2 enforcement runs
+C2047,docs/COMLab_BDD.md,327,6cbaacd465,,  Then Bank 2 fields are hidden by DNA gating and any submitted Bank 2 trim values are stripped with a warning
+C2048,docs/COMLab_BDD.md,333,c0b0372999,,"*Tests: `unit/test_fault_atlas_router_v2.py`, `unit/test_abstain_emit.py`, `unit/test_t_aud_756_bdd_orphans.py`, `apps/ui/tests/test_t_aud_10d_result_panels.py`, `apps/ui/tests/test_t_aud_701_confidence_label.py`, `apps/wired/tests/test_t_coma_5_no_fault_winner.py`*"
+C2049,docs/COMLab_BDD.md,336,640f47c1e9,,Scenario: PRD-031 Verdict header carries a concise plain-language display headline
+C2050,docs/COMLab_BDD.md,339,a058712e9b,,  Then it displays a plain-language `display_headline` of one sentence at most 140 characters
+C2051,docs/COMLab_BDD.md,341,51f911155c,,Scenario: PRD-032 Verdict header shows fault_code for service-record cross-reference
+C2052,docs/COMLab_BDD.md,346,719369f1ff,,Scenario: PRD-033 Verdict header shows snake_case fault_name for registry cross-reference
+C2053,docs/COMLab_BDD.md,351,4d16b8966a,,Scenario: PRD-038 Degraded performance severity renders an amber banner
+C2054,docs/COMLab_BDD.md,356,bf6c62d51d,,Scenario: PRD-039 Optimal health severity renders a green banner
+C2055,docs/COMLab_BDD.md,365,8ed69b7e4e,,"*Tests: `unit/test_power_loss_analytics.py`, `unit/test_fault_atlas_router_v2.py`, `unit/test_t_aud_671_d10_override_no_cat.py`*"
+C2056,docs/COMLab_BDD.md,368,9cdf5c57ee,,Scenario: PRD-046 Kinetic power loss is displayed as a 0–100 % gauge
+C2057,docs/COMLab_BDD.md,371,8ad731ac72,,  Then `kinetic_power_loss_pct` is displayed as a circular gauge or bar from 0 to `100 %`
+C2058,docs/COMLab_BDD.md,373,5b5d6071c4,,Scenario: PRD-047 Catalyst efficiency gauge is shown only when a downstream O2 sensor is present
+C2059,docs/COMLab_BDD.md,376,3d3f07f8e4,,  Then `catalyst_efficiency_index_pct` is shown as a second gauge only when `downstream_o2_present` is true
+C2060,docs/COMLab_BDD.md,383,f13ca8c04e,,"*Tests: `apps/ui/tests/test_t_aud_10e_input_echo.py`, `apps/wired/tests/test_t_aud_10e_echo_audit.py`*"
+C2061,docs/COMLab_BDD.md,386,d746722f04,,Scenario: PRD-050 Expanded echo audit lists every submitted input grouped by screen origin
+C2062,docs/COMLab_BDD.md,396,75c33904d4,,"*Tests: `e2e/test_pipeline_round_trip.py`, `apps/ui/tests/test_t_aud_701_confidence_label.py`*"
+C2063,docs/COMLab_BDD.md,399,605dab3d16,,Scenario: PRD-061 Execution meta footer displays session_id with a copy action
+C2064,docs/COMLab_BDD.md,411,acafc000dd,,Scenario: PRD-062 Output omits schema_version because it is not shipped
+C2065,docs/COMLab_BDD.md,423,2c7ce29f1e,,Scenario: PRD-081 Warm-server wizard submission completes under 300 ms
+C2066,docs/COMLab_BDD.md,426,a8aa516c69,,  Then a result is returned in under `300 ms` (250 ms COMLab budget plus 50 ms transport allowance)
+C2067,docs/COMLab_BDD.md,428,297b291c34,,Scenario: PRD-082 Slow response after 1.5 s replaces the spinner with support copy
+C2068,docs/COMLab_BDD.md,430,e54c4a04c1,,  When no response has arrived by `1.5 s`
+C2069,docs/COMLab_BDD.md,441,64be14b327,,Scenario: PRD-087 Session audit record records session_id for the operations dashboard
+C2070,docs/COMLab_BDD.md,446,591838f164,,Scenario: PRD-094 Observability dashboard tracks daily session counts by fault_family
+C2071,docs/COMLab_BDD.md,458,4abfd191a2,,Scenario: PRD-099 Production fatal abort rate stays below 5 %
+C2072,docs/COMLab_BDD.md,461,62655ca34e,,  Then the fatal abort rate is under `5 %` of submitted sessions
+C2073,docs/COMLab_BDD.md,463,8d78aa5e56,,Scenario: PRD-102 End-to-end 95th-percentile latency stays below 500 ms
+C2074,docs/COMLab_BDD.md,464,c415002483,,  Given wizard-submit to Screen-6-render timings in production
+C2075,docs/COMLab_BDD.md,465,4c1587bffe,,  When the 95th-percentile end-to-end latency metric is evaluated
+C2076,docs/COMLab_BDD.md,466,b075b72afa,,  Then it is under `500 ms`
+C2077,docs/COMLab_BDD.md,468,87165fc314,,Scenario: PRD-103 Verdict agreement with mechanic truth is at least 80 %
+C2078,docs/COMLab_BDD.md,469,56224aba7d,,  Given a curated regression set of 50+ real-world cases with confirmed post-repair-success outcomes
+C2079,docs/COMLab_BDD.md,471,c883da6ed5,,  Then agreement is at least `80 %`
+C2080,docs/COMLab_LLD.md,714,3443aa5828,,"        A VIN of confidence NONE does not abort (ERR-ABORT-004 retired, T-AUD-1016)."
