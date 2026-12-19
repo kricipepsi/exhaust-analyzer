@@ -113,10 +113,10 @@ class FaultEnrichment(BaseModel):
     Consumer: PRD §5.2; populated by ``FaultAtlasRouter.route()`` on the v2 path.
     """
 
-    component_group: str  # lld: §3.3 FaultEnrichment.component_group
-    impacted_subsystems: list[str]  # lld: §3.3 FaultEnrichment.impacted_subsystems
+    component_group: Optional[str] = None  # lld: §3.3 FaultEnrichment.component_group
+    impacted_subsystems: list[str] = Field(default_factory=list)  # lld: §3.3 FaultEnrichment.impacted_subsystems
     mechanical_failure_mode: str = Field(max_length=280)  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
-    ui_remediation_steps: list[str] = Field(min_length=1, max_length=8)  # lld: §3.3 FaultEnrichment.ui_remediation_steps
+    ui_remediation_steps: list[str] = Field(default_factory=list, max_length=8)  # lld: §3.3 FaultEnrichment.ui_remediation_steps
     editor_severity_hint: Optional[FaultEnrichmentSeverity] = None  # lld: §3.3 FaultEnrichment.editor_severity_hint
 
 
