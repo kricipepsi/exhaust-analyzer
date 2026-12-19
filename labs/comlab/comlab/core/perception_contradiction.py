@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from comlab.schemas.vocabulary import ChemicalSignature, DownstreamTrimRole
+from comlab.schemas.vocabulary import ChemicalSignature
 
 __all__ = [
     "CompensatedRichResult",
@@ -113,8 +113,6 @@ def detect(
     lambda_chem: float,
     normalized_obd_lambda: float | None,
     era_lambda_tolerance: float,
-    downstream_trim_role: DownstreamTrimRole = DownstreamTrimRole.NONE,
-    has_catalyst: bool = True,
     *,
     control_module_voltage_v: float | None = None,
     enable_vpwr_gate: bool = False,
@@ -128,10 +126,6 @@ def detect(
         era_lambda_tolerance: Active era's ``lambda_tolerance`` from
             ``eras_sensitivity_masks.yaml`` (e.g. MODERN=0.02, ADAPTIVE=0.05,
             LEGACY=0.10).
-        downstream_trim_role: Role of the downstream O2 sensor in the ECU's
-            closed-loop strategy. Retained for caller compatibility.
-        has_catalyst: Whether the vehicle has a catalytic converter. Retained
-            for caller compatibility.
         control_module_voltage_v: OBD control-module supply voltage, or ``None``
             when the OBD channel or PID is unavailable.
         enable_vpwr_gate: Whether to suppress sensor-bias routing when the

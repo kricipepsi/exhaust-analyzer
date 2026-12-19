@@ -420,8 +420,6 @@ class LabPipelineAggregator:
             lambda_chem=gas.lambda_chem,
             normalized_obd_lambda=perception_lambda,
             era_lambda_tolerance=era_tolerance,
-            downstream_trim_role=request.downstream_trim_role,
-            has_catalyst=request.has_catalyst,
             control_module_voltage_v=(
                 request.obd_live_data.control_module_voltage_v
                 if request.obd_live_data is not None

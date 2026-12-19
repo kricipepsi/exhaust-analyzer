@@ -1,0 +1,47 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1033",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1033_logic_fix_perception_detect_drops_unread_params_1033(2).md",
+  "date": "2026-12-19",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "First action grep -c 'Retained for caller compatibility' returns 1 instead of 2 because the second Args entry wraps across two lines.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1033_logic_fix_perception_detect_drops_unread_params_1033(2).md:61",
+      "task_says": "Expected: no `git status` line; branch `audit-T-AUD-fixes-20261211`; a short sha (record it as `BASE`); count `2`.",
+      "tree_says": "1 (line 132 has 'Retained for caller compatibility.'; lines 133-134 wrap 'Retained\\n            for caller compatibility.')",
+      "settling_command": "(Select-String -Path labs/comlab/comlab/core/perception_contradiction.py -Pattern 'Retained for caller compatibility').Count",
+      "settling_output": "1",
+      "severity": "soft",
+      "chosen_interpretation": "Both Args entries are present and end with 'Retained for caller compatibility.' (the second is line-wrapped); proceed with R1 deletion of both parameters and both Args entries.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Verification Step 4 (apps/wired pytest) collects and passes 337 tests on BASE 6cdc7410 rather than the 420 noted at authoring.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1033_logic_fix_perception_detect_drops_unread_params_1033(2).md:117",
+      "task_says": "- Step 4: base `420 passed` at authoring; after: `420 passed`, no `failed` or `error`.",
+      "tree_says": "337 passed in 90.95s (0:01:30)",
+      "settling_command": "$env:PYTHONPATH=\"$PWD\\labs\\comlab;$PWD\\apps\\wired\"; $env:PYTHONDONTWRITEBYTECODE=\"1\"; cd apps/wired; C:\\4DApp\\.venv\\Scripts\\python.exe -m pytest -p no:cacheprovider -q",
+      "settling_output": "337 passed in 90.95s (0:01:30)",
+      "severity": "soft",
+      "chosen_interpretation": "Treat 337 passed (0 failed, 0 errors) as the live BASE denominator for apps/wired and verify after-state matches 337 passed with no failed or error.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, PYTHONPATH import check, and Verification steps 1, 3, and 4 on BASE 6cdc7410"
+  ],
+  "not_done": [
+    "R1-R3 edits, NEW test, and post-edit verification (continuing since all findings are soft)"
+  ],
+  "cheats_declined": [
+    "Did not silently ignore the count=1 vs 2 and 337 vs 420 baseline differences"
+  ],
+  "dispatch_rounds_spent": 1
+}
