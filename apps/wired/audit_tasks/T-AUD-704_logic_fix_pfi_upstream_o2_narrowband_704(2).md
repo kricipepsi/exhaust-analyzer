@@ -56,6 +56,65 @@ WIDEBAND_AFR. Done is `### Verification ###` as expected.
   (c) PIN: `(2005, "GDI", "")` is WIDEBAND_AFR; (d) PIN: `(2011, "PORT_INJECTION", "")` is WIDEBAND_AFR;
   (e) PIN: `(2005, "PORT_INJECTION", "WB")` is WIDEBAND_AFR.
   Mutant: revert R1; (a) and (b) fail.
+- **R3 Re-pins.** These tests pin the old default for 2001-2010 port-injection cars with no hint. Re-pin each, in one
+  separate commit whose message names each, and record each as a soft SCOPE finding:
+  (a) `labs/vinlab/tests/unit/test_switches.py::test_post_2001_injected_petrol_defaults_to_wideband` (year 2001 PFI:
+  expect NARROWBAND; rename the test to say narrowband);
+  (b) `labs/vinlab/tests/unit/test_decoder.py`: in `TestO2NarrowbandHint`, the `(2005, "PORT_INJECTION", "")` assert
+  expects NARROWBAND; in `TestValidDecodes::test_renault_2002_petrol` (VIN `VF1CB05CF25935016`, D4F, no vref row) the
+  `upstream_o2_type == "WIDEBAND_AFR"` assert expects `"NARROWBAND"`;
+  (c) the golden files `labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1357K0F17697151.json`,
+  `VF1BB0FCF23935016.json` and `VF1CB05CF25935016.json`: change only the `upstream_o2_type` value from
+  `"WIDEBAND_AFR"` to `"NARROWBAND"`, nothing else in the files.
+  Any other test that fails in steps 2-5 is a hand-back stop (b) naming it and its assert: Cowork rules on it.
+
+### First action ###` baseline. **Triage test:** can reviewer detect and correct without data loss or rework? YES → SOFT: record in blocker JSON with chosen interpretation and continue; NO → HARD: stop. All-soft stops and continuing past hard findings are review findings. Other ambiguities: record in note and continue.
+>
+> **Ask no questions — there is no channel.** Choose, record under `Assumptions worked past` in `repo/apps/wired/audit_tasks/progress_notes/T-AUD-704.md`, and continue. If you hand back, one further write is authorised BY THIS HEADER and needs no line in `### Files to touch ###`: the sibling of `repo/apps/wired/audit_tasks/progress_notes/T-AUD-704.md` with `.blocker.json` in place of `.md`, written per `C:/4DApp/.claude/skills/recording-implementer-handback-blockers/SKILL.md`.
+>
+> **Readiness challenge (write five lines in `repo/apps/wired/audit_tasks/progress_notes/T-AUD-704.md` before first edit, stop on any):** (a) starting state matches task; (b) test fails for intended reason; (c) independently derived decisive expected value compared with test; (d) no contradiction or missing decision prevents implementation; (e) teach-back: the deliverable and its decisive check, restated in two sentences. Also record any assumption worked past.
+>
+> **Finish line:** run `### Verification ###`; produce clean `VERIFICATION GATE` and `CODE REVIEW` blocks in `repo/apps/wired/audit_tasks/progress_notes/T-AUD-704.md`; record `## Time` per `AGENTS.md` § Time; write `results/RESULT_T-AUD-704.md` beside the note's folder; when you committed, paste `git -C <repo> branch --show-current` and `git -C <repo> log --oneline <base>..HEAD` into the RESULT, and every commit must be on this task's branch. Never edit the ledger — staying `pending` is expected end state.
+
+>
+> **Load before starting:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`
+<!-- END DISPATCH-HEADER -->
+
+### Routing ###
+`audit`, row T-AUD-704 (ledger `repo/apps/wired/audit_tasks/PROGRESS.md`; finding F-C6-6 of `repo/audit/FINDINGS.md`).
+Code-and-test row in the app clone `C:/4DApp/repo`, on branch `audit-T-AUD-fixes-20261211`, which already exists.
+- **Test length: 2/5.** The vinlab, obdlab and gaslab suites (each under 1 min), the harness fast suite (about 65 s)
+  and the row's probe.
+- **Runs real compute: NO.**
+- **Expected wall-clock: 30 min.** Stop rule: at 60 min, commit what passes, write `## Time` and a partial
+  RESULT, then stop.
+- **Plan: NONE.**
+- **Overnight:** yes.
+- **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
+
+### Goal ###
+A model-year 2001-2010 port-injection petrol car with no `o2_type` hint gets a NARROWBAND upstream O2 sensor, not
+WIDEBAND_AFR. Done is `### Verification ###` as expected.
+
+### Pinned values ###
+| id | value | population | command |
+|---|---|---|---|
+| P1 | `real VIN decodes dated >=2001: 431; WIDEBAND_AFR: 430` | probe F-C6-6 at authoring (`745b2c3c`) | Verification step 1 |
+| P2 | vinlab `452 passed, 8 skipped`; obdlab `675 passed`; gaslab `672 passed, 1 skipped` | suites at authoring | Verification steps 2-4 |
+| P3 | narrowband upstream common on MY 2001-2010 PFI cars | answer 31 (704-Q01): CARB executive orders certify switching HO2S upstream on MY 2010 PFI cars (GM 2.4L A-006-1599; Ford Fusion/Milan 2.5L A-010-1587); no source gives a share | ledger row T-AUD-704 ruling |
+
+### Rulings that bind ###
+- **R1 Fix.** In `labs/vinlab/vinlab/overlay/switches.py::derive_upstream_o2_type`, the no-hint branch
+  `if year >= 2001 and fuel_delivery in {"GDI", "PORT_INJECTION"}:` returns WIDEBAND_AFR only for `GDI` from 2001
+  and for `PORT_INJECTION` from 2011; `PORT_INJECTION` 2001-2010 without a hint falls through to NARROWBAND. The
+  `WB`/`NB` hint branches stay first and unchanged. Replace the comment above the branch with one line citing P3
+  (answer 31, T-AUD-704). Change nothing else in the file.
+- **R2 Tests.** NEW `labs/vinlab/tests/unit/test_t_aud_704_pfi_o2_default.py`:
+  (a) decisive: `derive_upstream_o2_type(2005, "PORT_INJECTION", "")` is NARROWBAND;
+  (b) decisive: `derive_upstream_o2_type(2010, "PORT_INJECTION", "")` is NARROWBAND;
+  (c) PIN: `(2005, "GDI", "")` is WIDEBAND_AFR; (d) PIN: `(2011, "PORT_INJECTION", "")` is WIDEBAND_AFR;
+  (e) PIN: `(2005, "PORT_INJECTION", "WB")` is WIDEBAND_AFR.
+  Mutant: revert R1; (a) and (b) fail.
 - **R3 Re-pins.** These tests pin the old default and are re-pinned in one separate commit whose message names
   each; record each as a soft SCOPE finding:
   `labs/vinlab/tests/unit/test_switches.py::test_post_2001_injected_petrol_defaults_to_wideband` (year 2001 PFI:
@@ -102,6 +161,9 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/labs/vinlab/tests/unit/test_t_aud_704_pfi_o2_default.py` (CREATE)
 - `repo/labs/vinlab/tests/unit/test_switches.py` (MODIFY: R3 re-pin only)
 - `repo/labs/vinlab/tests/unit/test_decoder.py` (MODIFY: R3 re-pin only)
+- `repo/labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1357K0F17697151.json` (MODIFY: R3(c) only)
+- `repo/labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1BB0FCF23935016.json` (MODIFY: R3(c) only)
+- `repo/labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1CB05CF25935016.json` (MODIFY: R3(c) only)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-704.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-704.md` (CREATE)
 

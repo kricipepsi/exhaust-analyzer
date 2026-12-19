@@ -37,7 +37,11 @@ labs/vinlab/vinlab/overlay/switches.py; the three vinlab test files in Files to 
 T-AUD-704: no-hint PFI 2001-2010 upstream O2 is NARROWBAND (answer 31, CARB EOs).
 
 ### Cold read ###
-skipped, plan-gated: no trigger fired.
+arm reader (trigger: patched task, B127): DELTA read by spec-cold-reader, `recheck/scratch/coldread_T-AUD-704.md`: 0 findings. Its one unsettled item (does the roundtrip test compare the full JSON) is settled: `test_vindna_roundtrip.py:23` asserts `json.dumps(actual, sort_keys=True) == json.dumps(expected, sort_keys=True)`.
 
 ### Correction history ###
-(none)
+- 2026-12-19, after hand-back B127 (hard UNSATISFIABLE, upheld): R3 named only two pins. A simulation of R1 on a vinlab copy
+  (`recheck/scratch/sim704/`) fails 6 vinlab tests: the two named, `test_renault_2002_petrol`, and three Renault
+  golden JSON fixtures in `test_vindna_roundtrip.py`. R3 now names all six; Files to touch adds the three fixtures.
+  apps/ui suite (172 passed), dnalab (27) and `test_t_aud_692_wideband_abort.py` pass on the simulation.
+  Domain: Renault D4F/K4M PFI engines used switching upstream sensors (answer 31 cites K4M), so NARROWBAND is right.
