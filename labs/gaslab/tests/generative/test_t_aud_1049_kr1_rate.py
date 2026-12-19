@@ -56,7 +56,7 @@ def test_kr1_rate_ratchet() -> None:
     n = 0
     correct = 0
     for case, verdict in zip(report.cases, report.verdicts, strict=True):
-        row = gen._build_row(case.point)
+        row = gen._build_row(case.point, desc.boxes[case.box_signature].context)
         try:
             reading, _ctx = desc.build_args(row)
         except ValueError:

@@ -242,6 +242,70 @@ def test_build_row_formats_int_dims():
     assert row["gas_o2"] == "0.25"  # float
 
 
+def test_boundary_box_context_and_point_precedence():
+    """Box context is included on generated rows and point dimensions win over context."""
+    seen_rows: list[dict[str, str]] = []
+    box = FaultBox(
+        signature="CTX_BOX",
+        dimensions={
+            "gas_hc": (0, 100),
+            "gas_co": (0.0, 0.5),
+            "gas_co2": (13.0, 16.0),
+            "gas_o2": (0.0, 0.5),
+            "gas_nox": (0, 100),
+        },
+        source="stub $1",
+        context={"extra": "x"},
+    )
+
+    def _build_args(row: dict[str, str]) -> tuple[dict[str, str]]:
+        seen_rows.append(dict(row))
+        return (row,)
+
+    def _entry_point(row: dict[str, str]) -> object:
+        return type(
+            "Result",
+            (),
+            {"chemical_state": type("CS", (), {"value": "CTX_BOX"})()},
+        )()
+
+    desc = ModuleDescriptor(
+        name="ctx_stub",
+        fields=[
+            FieldRange("gas_hc", "int", 0, 20000),
+            FieldRange("gas_co", "float", 0.0, 15.0),
+            FieldRange("gas_co2", "float", 0.0, 22.0),
+            FieldRange("gas_o2", "float", 0.0, 22.0),
+            FieldRange("gas_nox", "int", 0, 5000),
+        ],
+        boxes={"CTX_BOX": box},
+        build_args=_build_args,
+        entry_point=_entry_point,
+        extract_expected=lambda row: {},
+        diff=lambda actual, expected: [],
+    )
+    gen = BoundaryGenerator(desc)
+    report = gen.run()
+
+    assert len(seen_rows) == len(report.cases) == 30
+    for case, row in zip(report.cases, seen_rows, strict=True):
+        assert row["extra"] == "x"
+        assert row["gas_hc"] == str(int(round(case.point["gas_hc"])))
+        assert row["gas_co"] == str(case.point["gas_co"])
+        assert row["gas_co2"] == str(case.point["gas_co2"])
+        assert row["gas_o2"] == str(case.point["gas_o2"])
+        assert row["gas_nox"] == str(int(round(case.point["gas_nox"])))
+
+    # A point dimension named in context is overwritten by the point's value.
+    ctx = {"extra": "x", "gas_hc": "9999", "gas_co": "9.99"}
+    point = {"gas_hc": 50.0, "gas_co": 0.25, "gas_co2": 14.5, "gas_o2": 0.25, "gas_nox": 30.0}
+    row = gen._build_row(point, ctx)
+    assert row["extra"] == "x"
+    assert row["gas_hc"] == "50"
+    assert row["gas_co"] == "0.25"
+    assert ctx["gas_hc"] == "9999"  # caller dict not mutated
+
+
 # ---------------------------------------------------------------------------
 # Epsilon configurability
 # ---------------------------------------------------------------------------

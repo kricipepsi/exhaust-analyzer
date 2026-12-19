@@ -217,22 +217,6 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
         FieldRange("dna_confidence", "str"),
     ]
 
-    # --- Box table ---
-    # T-AUD-1048: gas ranges come from the ontology the classifier reads (STABILIZED_IDLE signatures), never a copy
-    from gaslab.ontology_loader import load_ontology
-
-    sources = {bd["sig"]: bd["src"] for bd in _BOX_DEFS}
-    boxes: dict[str, FaultBox] = {}
-    for sig, entry in load_ontology()["faults"].items():
-        if entry.get("operating_state") != "STABILIZED_IDLE" or "signature" not in entry:
-            continue
-        osig = entry["signature"]
-        boxes[sig] = FaultBox(
-            signature=sig,
-            dimensions={f"gas_{gas}": (osig[gas]["min"], osig[gas]["max"]) for gas in ("hc", "co", "co2", "o2", "nox")},
-            source=sources.get(sig, "gas_lab_ontology.yaml"),
-        )
-
     # --- Row parser helpers (mirror gaslab_suite_runner.py) ---
     BASIC_DNA_DEFAULTS = {
         "engine_displacement_liters": 1.6,
@@ -249,6 +233,33 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
         "co_high_idle": None,
         "confidence": "NONE",
     }
+
+    # --- Box table ---
+    # T-AUD-1048: gas ranges come from the ontology the classifier reads (STABILIZED_IDLE signatures), never a copy
+    from gaslab.ontology_loader import load_ontology
+
+    sources = {bd["sig"]: bd["src"] for bd in _BOX_DEFS}
+    boxes: dict[str, FaultBox] = {}
+    for sig, entry in load_ontology()["faults"].items():
+        if entry.get("operating_state") != "STABILIZED_IDLE" or "signature" not in entry:
+            continue
+        osig = entry["signature"]
+        gate = entry.get("dna_gate")
+        box_context: dict[str, str] = {}
+        if gate is not None:
+            box_context = {
+                f"dna_{k}": "" if v is None else str(v)
+                for k, v in BASIC_DNA_DEFAULTS.items()
+            }
+            gate_field = gate["field"].split(".")[-1]
+            gate_val = gate["value"]
+            box_context[f"dna_{gate_field}"] = "" if gate_val is None else str(gate_val)
+        boxes[sig] = FaultBox(
+            signature=sig,
+            dimensions={f"gas_{gas}": (osig[gas]["min"], osig[gas]["max"]) for gas in ("hc", "co", "co2", "o2", "nox")},
+            source=sources.get(sig, "gas_lab_ontology.yaml"),
+            context=box_context,
+        )
 
     def _parse_float(raw: str) -> float | None:
         s = raw.strip()
