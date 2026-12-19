@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1047` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey kr1 boundary grid 1047 |
+| `T-AUD-1048` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | fix kr1 grid boxes from ontology 1048 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1047` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `apps/wired/audit_tasks/results/T-AUD-1047_kr1_grid_survey.md` gives Cowork the measured facts to rule how GASLab KR1 ("correctly classifies >= 95% of synthetic boundary-grid samples", `labs/gaslab/do
-  `repo\apps\wired\audit_tasks/T-AUD-1047_survey_kr1_boundary_grid_1047(2).md`
+**`T-AUD-1048` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The GASLab harness descriptor builds its box table from the ontology the classifier reads, so the KR1 boundary grid (and the combinatorial, noise and overlap generators) test the real boxes, not a han
+  `repo\apps\wired\audit_tasks/T-AUD-1048_fix_kr1_grid_boxes_from_ontology_1048(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1047
+- **2/5** — 1: T-AUD-1048
