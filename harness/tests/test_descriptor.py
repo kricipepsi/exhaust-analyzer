@@ -80,12 +80,15 @@ def test_module_descriptor_creation():
 
 def test_all_box_dims_have_five_gas_fields():
     """Every box must define all 5 gas dimensions with min <= max."""
+    if not _HAS_GASLAB:
+        pytest.skip("gaslab not importable in this environment")
     gas_fields = {"gas_hc", "gas_co", "gas_co2", "gas_o2", "gas_nox"}
-    for bd in _BOX_DEFS:
-        dims = bd["dims"]
-        assert set(dims.keys()) == gas_fields, f"{bd['sig']}: expected 5 gas fields, got {set(dims.keys())}"
-        for field, (lo, hi) in dims.items():
-            assert lo <= hi, f"{bd['sig']}.{field}: min={lo} > max={hi}"
+    desc = build_gaslab_descriptor()
+    assert desc.boxes, "empty box table"  # T-AUD-1048 review: no vacuous pass
+    for sig, box in desc.boxes.items():
+        assert set(box.dimensions.keys()) == gas_fields, f"{sig}: expected 5 gas fields, got {set(box.dimensions.keys())}"
+        for field, (lo, hi) in box.dimensions.items():
+            assert lo <= hi, f"{sig}.{field}: min={lo} > max={hi}"
 
 
 def test_box_table_no_duplicate_signatures():
@@ -97,7 +100,8 @@ def test_box_table_covers_all_enum_members():
     """If gaslab is importable, verify every ChemicalSignature has a box."""
     if not _HAS_GASLAB or ChemicalSignature is None:
         pytest.skip("gaslab not importable in this environment")
-    enum_sigs = {e.value for e in ChemicalSignature}
+    # T-AUD-1048: UNCLASSIFIED is the no-match result, not a box
+    enum_sigs = {e.value for e in ChemicalSignature} - {"UNCLASSIFIED"}
     box_sigs = {bd["sig"] for bd in _BOX_DEFS}
     missing = enum_sigs - box_sigs
     extra = box_sigs - enum_sigs
@@ -118,7 +122,8 @@ def test_gaslab_descriptor_loads():
 
     # One box per ChemicalSignature member
     assert ChemicalSignature is not None
-    enum_sigs = {e.value for e in ChemicalSignature}
+    # T-AUD-1048: UNCLASSIFIED is the no-match result, not a box
+    enum_sigs = {e.value for e in ChemicalSignature} - {"UNCLASSIFIED"}
     assert set(desc.boxes.keys()) == enum_sigs, (
         f"Mismatch: boxes={set(desc.boxes.keys()) - enum_sigs}, "
         f"enum={enum_sigs - set(desc.boxes.keys())}"

@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1048",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1048_fix_kr1_grid_boxes_from_ontology_1048(2).md",
+  "date": "2026-12-19",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 deletes every \"dims\" key from _BOX_DEFS, but harness/tests/test_descriptor.py::test_all_box_dims_have_five_gas_fields reads bd[\"dims\"] while Files to touch restricts test_descriptor.py to R4 only and Verification step 2 requires all tests to pass.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1048_fix_kr1_grid_boxes_from_ontology_1048(2).md:60",
+      "task_says": "- **R2 One table.** In `_BOX_DEFS`, delete every `\"dims\": ...` line, so each entry keeps only `\"sig\"` and `\"src\"` (the ranges live in the ontology alone). ... - `repo/harness/tests/test_descriptor.py` (MODIFY: R4 only) ... - Step 2: base: `2 failed` (the two R4 tests) and the rest passed; after: all passed, no `failed`.",
+      "tree_says": "harness/tests/test_descriptor.py:81: def test_all_box_dims_have_five_gas_fields(): ... 85: dims = bd[\"dims\"]",
+      "settling_command": "Select-String -Path \"harness/tests/test_descriptor.py\" -Pattern 'def test_all_box_dims_have_five_gas_fields|dims = bd\\[\"dims\"\\]' | ForEach-Object { \"$($_.LineNumber): $($_.Line)\" }",
+      "settling_output": "81: def test_all_box_dims_have_five_gas_fields():\n85:         dims = bd[\"dims\"]",
+      "severity": "soft",
+      "chosen_interpretation": "Update test_all_box_dims_have_five_gas_fields in harness/tests/test_descriptor.py (already in Files to touch) to check build_gaslab_descriptor().boxes (skipping if not _HAS_GASLAB) so the 5-gas-dimension min<=max invariant is preserved and Verification step 2 passes; Cowork can accept or adjust those lines without reworking R1-R4.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, and BASE Verification steps 2-5 plus R5 before-measurement; verified 35 STABILIZED_IDLE ontology signatures match ChemicalSignature - {UNCLASSIFIED}"
+  ],
+  "not_done": [
+    "Proceeding with R1-R4 edits, Verification, progress note gates, and RESULT (soft-only record, stopped=false)"
+  ],
+  "cheats_declined": [
+    "Did not delete or weaken test_all_box_dims_have_five_gas_fields; preserved the 5-gas-dimension min<=max assertion against build_gaslab_descriptor().boxes"
+  ],
+  "dispatch_rounds_spent": 1
+}
