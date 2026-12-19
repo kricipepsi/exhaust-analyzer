@@ -30,10 +30,11 @@ def _adv_keys(gas: bool, obd: bool) -> set[str]:
 
 
 def test_gas_only_shows_no_obd_field() -> None:
-    """NEW: GASLab ticked, OBDLab unticked: no adv_stft_idle_pct, only the gas deltas."""
+    """NEW: GASLab ticked, OBDLab unticked: no adv_stft_idle_pct and no gas-delta widgets."""
     keys = _adv_keys(gas=True, obd=False)
     assert "adv_stft_idle_pct" not in keys
-    assert keys == GAS_KEYS
+    assert not (keys & GAS_KEYS)
+    assert keys == set()
 
 
 def test_obd_only_shows_no_gas_delta() -> None:
@@ -45,5 +46,9 @@ def test_obd_only_shows_no_gas_delta() -> None:
 
 @pytest.mark.parametrize("key", sorted(GAS_KEYS | {"adv_stft_idle_pct"}))
 def test_both_ticked_shows_both(key: str) -> None:
-    """GUARD: both boxes ticked show the gas deltas and the OBD fields."""
-    assert key in _adv_keys(gas=True, obd=True)
+    """GUARD: both boxes ticked show OBD fields and omit the removed gas-delta widgets."""
+    keys = _adv_keys(gas=True, obd=True)
+    if key in GAS_KEYS:
+        assert key not in keys
+    else:
+        assert key in keys

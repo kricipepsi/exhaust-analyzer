@@ -38,9 +38,8 @@ from ui_payload import (
     UPSTREAM_O2_NARROWBAND_MIN, UPSTREAM_O2_NARROWBAND_MAX,
     UPSTREAM_O2_WIDEBAND_LAMBDA_MIN, UPSTREAM_O2_WIDEBAND_LAMBDA_MAX,
     UPSTREAM_O2_WIDEBAND_AFR_MIN, UPSTREAM_O2_WIDEBAND_AFR_MAX,
-    ADV_CAT_MARGIN_MIN, ADV_CAT_MARGIN_MAX, ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
-    ADV_DELTA_HC_MIN, ADV_DELTA_HC_MAX,
-    ADV_DELTA_CO_MIN, ADV_DELTA_CO_MAX, ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
+    ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
+    ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
     ADV_VOLTAGE_MIN, ADV_VOLTAGE_MAX, ADV_GND_DROP_MIN, ADV_GND_DROP_MAX,
     ADV_O2_MARGIN_MIN, ADV_O2_MARGIN_MAX, ADV_MAF_DELTA_MIN, ADV_MAF_DELTA_MAX,
     ADV_MAF_GPS_MIN, ADV_MAF_GPS_MAX, ADV_PRESSURE_MIN, ADV_PRESSURE_MAX,
@@ -105,14 +104,11 @@ ff_egr = None
 ff_runtime = None
 ff_fuel_level = None
 
-adv_mode06_catalyst_margin_pct = None
 adv_catalyst_index_ratio = None
 adv_stft_idle_pct = None
 adv_ltft_idle_pct = None
 adv_stft_2500_pct = None
 adv_ltft_2500_pct = None
-adv_pre_post_cat_hc_delta_ppm = None
-adv_pre_post_cat_co_delta_pct = None
 adv_koeo_map_baro_delta_kpa = None
 adv_module_voltage_loaded_v = None
 adv_dlc_signal_ground_drop_v = None
@@ -705,16 +701,11 @@ with col_main:
             ac2_1, ac2_2, ac2_3 = st.columns(3)
             with ac2_1:
                 if obd_module:
-                    adv_mode06_catalyst_margin_pct = st.number_input("mode06_catalyst_margin_pct (%)", min_value=ADV_CAT_MARGIN_MIN, max_value=ADV_CAT_MARGIN_MAX, value=None, key="adv_mode06_catalyst_margin_pct", help=FIELD_HELP["mode06_catalyst_margin_pct"].get_tooltip())
                     adv_ltft_idle_pct = st.number_input("ltft_idle_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_ltft_idle_pct", help=FIELD_HELP["ltft_idle_pct"].get_tooltip())
-                if gas_module:
-                    adv_pre_post_cat_hc_delta_ppm = st.number_input("pre_post_cat_hc_delta_ppm (ppm)", min_value=ADV_DELTA_HC_MIN, max_value=ADV_DELTA_HC_MAX, value=None, key="adv_pre_post_cat_hc_delta_ppm", help=FIELD_HELP["pre_post_cat_hc_delta_ppm"].get_tooltip())
             with ac2_2:
                 if obd_module:
                     adv_catalyst_index_ratio = st.number_input("catalyst_index_ratio", min_value=ADV_CAT_INDEX_MIN, max_value=ADV_CAT_INDEX_MAX, value=None, key="adv_catalyst_index_ratio", help=FIELD_HELP["catalyst_index_ratio"].get_tooltip())
                     adv_stft_2500_pct = st.number_input("stft_2500_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_2500_pct", help=FIELD_HELP["stft_2500_pct"].get_tooltip())
-                if gas_module:
-                    adv_pre_post_cat_co_delta_pct = st.number_input("pre_post_cat_co_delta_pct (%)", min_value=ADV_DELTA_CO_MIN, max_value=ADV_DELTA_CO_MAX, value=None, key="adv_pre_post_cat_co_delta_pct", help=FIELD_HELP["pre_post_cat_co_delta_pct"].get_tooltip())
             with ac2_3:
                 if obd_module:
                     adv_stft_idle_pct = st.number_input("stft_idle_pct (%)", min_value=OBD_TRIM_MIN, max_value=OBD_TRIM_MAX, value=None, key="adv_stft_idle_pct", help=FIELD_HELP["stft_idle_pct"].get_tooltip())
@@ -890,14 +881,11 @@ if st.button("🔬 Run Diagnostic Seam", type="primary", use_container_width=Tru
         "ff_fuel_level_pct": ff_fuel_level,
         
         # 36 columns / Advanced expander
-        "mode06_catalyst_margin_pct": adv_mode06_catalyst_margin_pct,
         "catalyst_index_ratio": adv_catalyst_index_ratio,
         "stft_idle_pct": adv_stft_idle_pct,
         "ltft_idle_pct": adv_ltft_idle_pct,
         "stft_2500_pct": adv_stft_2500_pct,
         "ltft_2500_pct": adv_ltft_2500_pct,
-        "pre_post_cat_hc_delta_ppm": adv_pre_post_cat_hc_delta_ppm,
-        "pre_post_cat_co_delta_pct": adv_pre_post_cat_co_delta_pct,
         "koeo_map_baro_delta_kpa": adv_koeo_map_baro_delta_kpa,
         "module_voltage_loaded_v": adv_module_voltage_loaded_v,
         "dlc_signal_ground_drop_v": adv_dlc_signal_ground_drop_v,

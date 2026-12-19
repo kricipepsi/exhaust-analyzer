@@ -17,7 +17,6 @@ APP = Path(__file__).resolve().parents[1] / "app.py"
 _TRIMS = ("stft_idle_pct", "ltft_idle_pct", "stft_2500_pct", "ltft_2500_pct", "stft_load_pct", "ltft_load_pct")
 _UI_RANGES = {
     **{k: (U.OBD_TRIM_MIN, U.OBD_TRIM_MAX) for k in _TRIMS},
-    "mode06_catalyst_margin_pct": (U.ADV_CAT_MARGIN_MIN, U.ADV_CAT_MARGIN_MAX),
     "catalyst_index_ratio": (U.ADV_CAT_INDEX_MIN, U.ADV_CAT_INDEX_MAX),
     "mode06_o2_response_margin_pct": (U.ADV_O2_MARGIN_MIN, U.ADV_O2_MARGIN_MAX),
     "maf_actual_calc_delta_pct_idle": (U.ADV_MAF_DELTA_MIN, U.ADV_MAF_DELTA_MAX),
@@ -48,7 +47,7 @@ _UI_RANGES = {
 def test_ranges_equal_the_ui_form() -> None:
     """NEW: every composition range equals the UI constant's range."""
     got = {k: (lo, hi) for k, (lo, hi, _kind) in wc._OBD_RAW_RANGES.items()}
-    assert {k: v for k, v in got.items() if k != "mode06_min_margin_pct"} == _UI_RANGES
+    assert {k: v for k, v in got.items() if k not in {"mode06_min_margin_pct", "mode06_catalyst_margin_pct"}} == _UI_RANGES  # T-AUD-986: the catalyst margin has no UI field
 
 
 def test_mode06_min_margin_equals_the_app_literal() -> None:
