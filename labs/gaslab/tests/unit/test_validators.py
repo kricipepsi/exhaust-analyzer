@@ -205,6 +205,14 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
     # T-AUD-972: R1 widened CATALYST_NOT_LIGHTING_OFF (963-Q13); the specificity gap (ratio 0.36 < 0.95) resolves
     # its TIMING_RETARDED pair, so that pair left this set.
     gate_exposed_t_aud_934 = {
+        # T-AUD-1030 (C, correction C1): outside collision/cam rules, resolution.apply_differentiators decides
+        # idle-only (reading_high None/INVALID), the closed-loop band (lambda<=1.03, o2<=1.5), and non-clearing
+        # 2500 RPM readings (_deposit_misfire_cleared drops GDI_INTAKE_VALVE_CARBON), plus clearing 2500 RPM
+        # readings where the catalyst dual-idle block drops CATALYST_OVERWHELMED. A positive-volume corner stays
+        # open and is decided only by _candidate_rank (ratio 0.977): idle in the overlap box and deposit band
+        # (lambda>1.03 or o2>1.5, not caught by collision/cam rules), VALID reading_high with lambda_high in
+        # [0.97, 1.03] and hc_high < hc and o2_high < o2 (resolution.py:166-170), and the catalyst block keeping
+        # CATALYST_OVERWHELMED via high_is_overwhelmed (resolution.py:612-619) or has_dead_both (resolution.py:637-653, 665).
         ("CATALYST_OVERWHELMED", "GDI_INTAKE_VALVE_CARBON"),
         ("EGR_STUCK_CLOSED", "TIMING_OVER_ADVANCED"),
         ("EGR_STUCK_OPEN", "INCOMPLETE_COMBUSTION"),
