@@ -16,93 +16,32 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1000` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | logic fix downstream o2 reaches router 1000 |
-| `T-AUD-1020` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 35 min | logic fix obd primary rules strict support 1020 |
-| `T-AUD-1021` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | logic fix turbo seal combustion lambda 1021 |
-| `T-AUD-712` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | logic fix verdict enrichment not placeholder 712 |
-| `T-AUD-858` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 40 min | logic fix unknown year is basic mode 858 |
 | `T-AUD-973` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 45 min | new construct upstream exhaust leak state 973 |
-| `T-AUD-1003` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | logic fix retire dead trim qualifiers 1003 |
-| `T-AUD-1019` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | survey coolant leak reachable band 1019 |
-| `T-AUD-1025` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | docs fix dtclab docs retire phase2 scorer 1025 |
-| `T-AUD-1026` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix schema drops unread catalyst inputs 1026 |
-| `T-AUD-1028` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | docs fix comlab bdd covers prd units 1028 |
-| `T-AUD-1029` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix timing over advanced pairs separated 1029 |
-| `T-AUD-1030` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix catalyst overwhelmed gdi carbon separated 1030 |
-| `T-AUD-682` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 40 min | survey source strength triage 682 |
-| `T-AUD-693` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | logic fix retire dtclab phase2 scorer 693 |
+| `T-AUD-1033` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix perception detect drops unread params 1033 |
+| `T-AUD-1034` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix weak diesel row does not reject 1034 |
+| `T-AUD-1038` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix sf007 needs heater dtc 1038 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
-| `T-AUD-934` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 40 min | logic fix egr open pairs separated 934 |
-| `T-AUD-986` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 25 min | logic fix remove unread catalyst inputs ui 986 |
-| `T-AUD-1027` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix v7 loader drops unread catalyst inputs 1027 |
-| `T-AUD-1031` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 10 min | docs fix gaslab wiki04 triangle band text 1031 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
-| `T-AUD-999` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 30 min | docs fix comlab prd requirement ids 999 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1000` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A production request for a car with a downstream O2 sensor gets a catalyst efficiency index: the fact that the sensor is present reaches `FaultAtlasRouter`.
-  `repo\apps\wired\audit_tasks/T-AUD-1000_logic_fix_downstream_o2_reaches_router_1000(3).md`
-
-**`T-AUD-1020` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A hot engine with clean gas is not called healthy: with NORMAL_OPERATION gas, ECT 110 degC and rpm 1200, an overheating rule wins.
-  `repo\apps\wired\audit_tasks/T-AUD-1020_logic_fix_obd_primary_rules_strict_support_1020(3).md`
-
-**`T-AUD-1021` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A turbo-seal oil leak with no stray O2 (idle HC 720 ppm, CO 0.07 %, CO2 14.8 %, O2 0) on a forced-induction engine routes to the GASLab turbo-seal sub-mode (`POA_SIGNATURE`) and to COMLab MW-009.
-  `repo\apps\wired\audit_tasks/T-AUD-1021_logic_fix_turbo_seal_combustion_lambda_1021(3).md`
-
-**`T-AUD-712` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — On the production path a verdict's `fault_enrichment` carries the verdict's own component group, subsystems and steps, or the UI shows nothing for a field the pipeline does not know; never the fixed `
-  `repo\apps\wired\audit_tasks/T-AUD-712_logic_fix_verdict_enrichment_not_placeholder_712(3).md`
-
-**`T-AUD-858` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — A VIN whose model year cannot be decoded goes to basic mode, as a year outside 1990-2010 does: no guessed horizon (no silent `HORIZON_LEGACY`) and no upstream O2 type derived from an invented year 200
-  `repo\apps\wired\audit_tasks/T-AUD-858_logic_fix_unknown_year_is_basic_mode_858(3).md`
-
 **`T-AUD-973` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — GASLab tells an exhaust leak upstream of the O2 sensor (the ECU enriches against the leak air, so CO and O2 are high at once) from the downstream air leak (`EXHAUST_AIR_LEAK`) and from `RICH_MISFIRE`,
   `repo\apps\wired\audit_tasks/T-AUD-973_new_construct_upstream_exhaust_leak_state_973(3).md`
 
-**`T-AUD-1003` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The two perception qualifiers that no code reads, `MASKED_BY_DOWNSTREAM_TRIM` and `DECAT_SECONDARY_TRIM_INCOHERENT`, are no longer produced.
-  `repo\apps\wired\audit_tasks/T-AUD-1003_logic_fix_retire_dead_trim_qualifiers_1003(2).md`
+**`T-AUD-1033` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `perception_contradiction.detect()` no longer takes `downstream_trim_role` and `has_catalyst`, which it does not read, and no test describes the retired masked or incoherent qualifiers.
+  `repo\apps\wired\audit_tasks/T-AUD-1033_logic_fix_perception_detect_drops_unread_params_1033(2).md`
 
-**`T-AUD-1019` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A measured map of which gas readings GASLab can call `COOLANT_LEAK_INTERNAL` today, set against the wiki's head-gasket readings and the corpus coolant cases, so Cowork can rule on the triangle gate ve
-  `repo\apps\wired\audit_tasks/T-AUD-1019_survey_coolant_leak_reachable_band_1019(2).md`
+**`T-AUD-1034` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A weak VDS engine-map row (`majority_share` below 0.50) no longer rejects a VIN as "Fuel type out of scope": the weak row is dropped first, and the H1 fuel guard reads only rows that are applied.
+  `repo\apps\wired\audit_tasks/T-AUD-1034_logic_fix_weak_diesel_row_does_not_reject_1034(2).md`
 
-**`T-AUD-1025` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The DTCLab documents no longer describe the Phase-2 scorer (`ranking.py`, `family_map.py`, `rank_candidates`, `classify_top3`, `ROUTING_TAG_TO_FAMILY`) as live code; each place says it was retired by
-  `repo\apps\wired\audit_tasks/T-AUD-1025_docs_fix_dtclab_docs_retire_phase2_scorer_1025(2).md`
-
-**`T-AUD-1026` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The wired composition and the COMLab request schema no longer carry `mode06_catalyst_margin_pct`, `pre_post_cat_hc_delta_ppm` and `pre_post_cat_co_delta_pct`, which nothing reads.
-  `repo\apps\wired\audit_tasks/T-AUD-1026_logic_fix_schema_drops_unread_catalyst_inputs_1026(2).md`
-
-**`T-AUD-1028` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each of the 21 keyed COMLab PRD requirements that no BDD scenario names gets a scenario in `labs/comlab/docs/COMLab_BDD.md`.
-  `repo\apps\wired\audit_tasks/T-AUD-1028_docs_fix_comlab_bdd_covers_prd_units_1028(2).md`
-
-**`T-AUD-1029` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each GASLab state pair of this slice either has a recorded way to tell the two states apart, or is named in the RESULT as needing an outside source: the two TIMING_OVER_ADVANCED pairs.
-  `repo\apps\wired\audit_tasks/T-AUD-1029_logic_fix_timing_over_advanced_pairs_separated_1029(2).md`
-
-**`T-AUD-1030` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each GASLab state pair of this slice either has a recorded way to tell the two states apart, or is named in the RESULT as needing an outside source: CATALYST_OVERWHELMED and GDI_INTAKE_VALVE_CARBON.
-  `repo\apps\wired\audit_tasks/T-AUD-1030_logic_fix_catalyst_overwhelmed_gdi_carbon_separated_1030(2).md`
-
-**`T-AUD-682` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A ranked list of the weakly sourced domain numbers that decide verdicts: of the facts ruled `PARTLY` or `DESIGN_PARAMETER`, those whose code claim is a threshold in a COMLab rule JSON, the GASLab onto
-  `repo\apps\wired\audit_tasks/T-AUD-682_survey_source_strength_triage_682(2).md`
-
-**`T-AUD-693` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The DTCLab Phase-2 scorer, which no production path calls, is removed, so its alphabetical tie-break (F-C3-11) and its family map that disagrees with COMLab (F-C3-12) can no longer mislead a reader.
-  `repo\apps\wired\audit_tasks/T-AUD-693_logic_fix_retire_dtclab_phase2_scorer_693(2).md`
+**`T-AUD-1038` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — SF-007 (O2 sensor heater circuit) fires only when the heater DTC `P0053` is confirmed.
+  `repo\apps\wired\audit_tasks/T-AUD-1038_logic_fix_sf007_needs_heater_dtc_1038(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
-
-**`T-AUD-934` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Each GASLab state pair of this slice either has a recorded way to tell the two states apart, or is named in the RESULT as needing an outside source: the four EGR_STUCK_OPEN pairs.
-  `repo\apps\wired\audit_tasks/T-AUD-934_logic_fix_egr_open_pairs_separated_934(2).md`
-
-**`T-AUD-986` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The UI no longer asks for three values that no diagnosis reads: `mode06_catalyst_margin_pct`, `pre_post_cat_hc_delta_ppm`, `pre_post_cat_co_delta_pct`.
-  `repo\apps\wired\audit_tasks/T-AUD-986_logic_fix_remove_unread_catalyst_inputs_ui_986(2).md`
-
-**`T-AUD-1027` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — The v7 corpus loader no longer ferries `mode06_catalyst_margin_pct`, `pre_post_cat_hc_delta_ppm` and `pre_post_cat_co_delta_pct` into the diagnosis inputs, and the v7 score does not move.
-  `repo\apps\wired\audit_tasks/T-AUD-1027_logic_fix_v7_loader_drops_unread_catalyst_inputs_1027(1).md`
-
-**`T-AUD-1031` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — GASLab wiki 04 states one triangle band everywhere, the one its own table and the code use: 14.0-17.5 % VALID, 17.5-18.0 % EXTERNAL_O2_SUSPECT, below 14.0 or above 18.0 INVALID.
-  `repo\apps\wired\audit_tasks/T-AUD-1031_docs_fix_gaslab_wiki04_triangle_band_text_1031(1).md`
 
 **`T-AUD-816` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — NF-001 carries a GATING row `ect_c lt` P1, so a critical coolant temperature (OBD_VOCABULARY §23.1 CRITICAL_OVERHEAT, at or above P1) never gives a no-fault verdict.
   `repo\apps\wired\audit_tasks/T-AUD-816_logic_fix_nf001_critical_ect_816(1).md`
@@ -110,11 +49,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-873` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Non-starter: NS-001 and NS-002 gate on `rpm lt 400`.
   `repo\apps\wired\audit_tasks/T-AUD-873_logic_fix_ns_rpm_gate_873(1).md`
 
-**`T-AUD-999` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — Every requirement unit of `labs/comlab/docs/COMLab_PRD.md` carries a unique ID, so the HLD, LLD, DLD and BDD can cite it.
-  `repo\apps\wired\audit_tasks/T-AUD-999_docs_fix_comlab_prd_requirement_ids_999(1).md`
-
 ## Distribution
 
-- **3/5** — 6: T-AUD-1000, T-AUD-1020, T-AUD-1021, T-AUD-712, T-AUD-858, T-AUD-973
-- **2/5** — 12: T-AUD-1003, T-AUD-1019, T-AUD-1025, T-AUD-1026, T-AUD-1028, T-AUD-1029, T-AUD-1030, T-AUD-682, T-AUD-693, T-AUD-805, T-AUD-934, T-AUD-986
-- **1/5** — 5: T-AUD-1027, T-AUD-1031, T-AUD-816, T-AUD-873, T-AUD-999
+- **3/5** — 1: T-AUD-973
+- **2/5** — 4: T-AUD-1033, T-AUD-1034, T-AUD-1038, T-AUD-805
+- **1/5** — 2: T-AUD-816, T-AUD-873
