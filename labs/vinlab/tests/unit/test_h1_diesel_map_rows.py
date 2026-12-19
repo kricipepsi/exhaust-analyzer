@@ -90,6 +90,7 @@ def test_diesel_vin_rejected_by_h1(vin: str) -> None:
 @pytest.mark.parametrize("vin", [
     "WBA4W9C5ZLYYYYYYY",  # BMW B58B30 (petrol), same brand as four diesel keys
     "WVWZZZ1KZAP012480",  # Volkswagen BSE (petrol), same brand as two diesel keys
+    "4USFE43527LY77280",  # real petrol BMW, MSV80, cylinder_count_resolved.md; weak diesel key FE435 0.333
 ])
 def test_petrol_vin_still_decodes(vin: str) -> None:
     """NEW (revision 02): a petrol VIN of a brand with diesel keys still decodes."""

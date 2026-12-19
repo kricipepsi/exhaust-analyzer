@@ -624,13 +624,14 @@ class RobustVINDecoder:
 
         # H1: petrol-only guard — check fuel_system_type from CSV
         if engine_row is not None:
-            csv_fuel = engine_row.get("fuel_system_type", "")
-            if _is_non_petrol(csv_fuel):
-                raise VINDecodeError("Fuel type out of scope")
-            # T-VINA-11c: H1 reads a weak row first (a diesel key stays out of scope); its engine is not applied.
+            # T-AUD-1034: a weak row is dropped before H1 (a 0.333 diesel key rejected a real petrol BMW); H1 reads only applied rows.
             if _weak_share(engine_row):
                 conf_flags.append("vds_engine_weak")
                 engine_row = None
+            if engine_row is not None:
+                csv_fuel = engine_row.get("fuel_system_type", "")
+                if _is_non_petrol(csv_fuel):
+                    raise VINDecodeError("Fuel type out of scope")
 
         # 5. vref.db lookup for tech-mask + CoC
         db_row = None
