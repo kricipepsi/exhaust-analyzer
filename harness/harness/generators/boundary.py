@@ -133,13 +133,19 @@ class BoundaryGenerator:
 
         return cases
 
-    def _build_row(self, point: dict[str, float]) -> dict[str, str]:
+    def _build_row(
+        self,
+        point: dict[str, float],
+        context: dict[str, str] | None = None,
+    ) -> dict[str, str]:
         """Convert a gas point to a row dict for descriptor.build_args.
 
-        Uses FieldRange type info from the descriptor to format values
-        correctly (ints without decimal point, floats as-is).
+        Starts from a copy of context (when given), then writes the point's
+        dimensions so gas values always take precedence. Uses FieldRange type
+        info from the descriptor to format values correctly (ints without
+        decimal point, floats as-is).
         """
-        row: dict[str, str] = {}
+        row: dict[str, str] = dict(context) if context else {}
         for dim, val in point.items():
             fld = self.descriptor.get_field(dim)
             if fld is not None and fld.type_ == "int":
@@ -159,7 +165,10 @@ class BoundaryGenerator:
         failures = 0
 
         for case in cases:
-            row = self._build_row(case.point)
+            row = self._build_row(
+                case.point,
+                self.descriptor.boxes[case.box_signature].context,
+            )
 
             try:
                 args = self.descriptor.build_args(row)
