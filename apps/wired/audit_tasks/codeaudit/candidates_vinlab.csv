@@ -25,24 +25,24 @@ K0025,labs/vinlab/vinlab/decoder.py,516,09802e7111,NON_DOMAIN,if number_of_banks
 K0026,labs/vinlab/vinlab/decoder.py,517,d98ab30ce9,NON_DOMAIN,"hint.config[:1] in (""V"", ""W"") or hint.config.startswith(""BOXER"")"
 K0027,labs/vinlab/vinlab/decoder.py,519,c5e9997780,NON_DOMAIN,number_of_banks = 2
 K0028,labs/vinlab/vinlab/decoder.py,591,50426a2b9c,,if len(vin) != 17:
-K0029,labs/vinlab/vinlab/decoder.py,701,4092cc82e4,NON_DOMAIN,"if isinstance(vref_cylinders, int) and vref_cylinders > 0:"
-K0030,labs/vinlab/vinlab/decoder.py,786,898de7c7d8,NON_DOMAIN,if vin[:3] in _OPSI_CHECKSUM_CORRUPT_PREFIXES:
-K0031,labs/vinlab/vinlab/decoder.py,794,b0ed83e34d,NON_DOMAIN,"if vin[8] not in ""123456789X"":"
-K0032,labs/vinlab/vinlab/decoder.py,797,089c6a310d,NON_DOMAIN,total = 0
-K0033,labs/vinlab/vinlab/decoder.py,802,60e39d4c90,NON_DOMAIN,"val = _TRANSLITERATION.get(char, 0)"
-K0034,labs/vinlab/vinlab/decoder.py,805,f7c900edc2,,remainder = total % 11
-K0035,labs/vinlab/vinlab/decoder.py,806,72e2938d21,,"expected = ""X"" if remainder == 10 else str(remainder)"
-K0036,labs/vinlab/vinlab/decoder.py,807,8e3fccdc68,NON_DOMAIN,return expected == vin[8]
-K0037,labs/vinlab/vinlab/decoder.py,833,29c17c3a7b,NON_DOMAIN,vds_slice = vin[3:8]
-K0038,labs/vinlab/vinlab/decoder.py,834,6c972cea4e,NON_DOMAIN,pos_8_char = vin[7]
-K0039,labs/vinlab/vinlab/decoder.py,848,3629113803,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
-K0040,labs/vinlab/vinlab/decoder.py,865,81aa2fb928,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
-K0041,labs/vinlab/vinlab/decoder.py,881,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
-K0042,labs/vinlab/vinlab/decoder.py,882,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
-K0043,labs/vinlab/vinlab/decoder.py,887,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
-K0044,labs/vinlab/vinlab/decoder.py,907,438ba6edc2,NON_DOMAIN,year_char = vin[9]
-K0045,labs/vinlab/vinlab/decoder.py,910,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
-K0046,labs/vinlab/vinlab/decoder.py,917,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
+K0029,labs/vinlab/vinlab/decoder.py,702,4092cc82e4,NON_DOMAIN,"if isinstance(vref_cylinders, int) and vref_cylinders > 0:"
+K0030,labs/vinlab/vinlab/decoder.py,787,898de7c7d8,NON_DOMAIN,if vin[:3] in _OPSI_CHECKSUM_CORRUPT_PREFIXES:
+K0031,labs/vinlab/vinlab/decoder.py,795,b0ed83e34d,NON_DOMAIN,"if vin[8] not in ""123456789X"":"
+K0032,labs/vinlab/vinlab/decoder.py,798,089c6a310d,NON_DOMAIN,total = 0
+K0033,labs/vinlab/vinlab/decoder.py,803,60e39d4c90,NON_DOMAIN,"val = _TRANSLITERATION.get(char, 0)"
+K0034,labs/vinlab/vinlab/decoder.py,806,f7c900edc2,,remainder = total % 11
+K0035,labs/vinlab/vinlab/decoder.py,807,72e2938d21,,"expected = ""X"" if remainder == 10 else str(remainder)"
+K0036,labs/vinlab/vinlab/decoder.py,808,8e3fccdc68,NON_DOMAIN,return expected == vin[8]
+K0037,labs/vinlab/vinlab/decoder.py,834,29c17c3a7b,NON_DOMAIN,vds_slice = vin[3:8]
+K0038,labs/vinlab/vinlab/decoder.py,835,6c972cea4e,NON_DOMAIN,pos_8_char = vin[7]
+K0039,labs/vinlab/vinlab/decoder.py,849,3629113803,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
+K0040,labs/vinlab/vinlab/decoder.py,866,81aa2fb928,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
+K0041,labs/vinlab/vinlab/decoder.py,882,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
+K0042,labs/vinlab/vinlab/decoder.py,883,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
+K0043,labs/vinlab/vinlab/decoder.py,888,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
+K0044,labs/vinlab/vinlab/decoder.py,908,438ba6edc2,NON_DOMAIN,year_char = vin[9]
+K0045,labs/vinlab/vinlab/decoder.py,911,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
+K0046,labs/vinlab/vinlab/decoder.py,918,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
 K0047,labs/vinlab/vinlab/models.py,196,9bdfefa849,,engine_displacement_liters: float = 0.0
 K0048,labs/vinlab/vinlab/models.py,197,b38f0550fe,NON_DOMAIN,cylinder_count: int = 0
 K0049,labs/vinlab/vinlab/models.py,198,8cf63861fa,NON_DOMAIN,number_of_banks: int = 1

@@ -85,10 +85,10 @@ K0170,labs/comlab/comlab/core/perception_contradiction.py,42,2b9abc4c66,,_COMPEN
 K0171,labs/comlab/comlab/core/perception_contradiction.py,43,36a1b86df2,,_COMPENSATED_RICH_BASE_CONFIDENCE: float = 0.75  # wiki: T-P6-6a — 3-gate baseline
 K0172,labs/comlab/comlab/core/perception_contradiction.py,44,aae2d787b0,,_COMPENSATED_RICH_CONFIRMED_CONFIDENCE: float = 0.90  # wiki: T-P6-6a — perception axis confirms
 K0173,labs/comlab/comlab/core/perception_contradiction.py,62,e83108c88b,,confidence: float = 0.0
-K0174,labs/comlab/comlab/core/perception_contradiction.py,165,98f4b120b1,,"lambda_perception_delta=0.0,"
-K0175,labs/comlab/comlab/core/perception_contradiction.py,261,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
-K0176,labs/comlab/comlab/core/perception_contradiction.py,261,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
-K0177,labs/comlab/comlab/core/perception_contradiction.py,266,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
+K0174,labs/comlab/comlab/core/perception_contradiction.py,159,98f4b120b1,,"lambda_perception_delta=0.0,"
+K0175,labs/comlab/comlab/core/perception_contradiction.py,255,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
+K0176,labs/comlab/comlab/core/perception_contradiction.py,255,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
+K0177,labs/comlab/comlab/core/perception_contradiction.py,260,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
 K0178,labs/comlab/comlab/schemas/ingestion.py,89,4483570fa6,,"vin: str = Field(min_length=17, max_length=17, pattern=r""^[A-HJ-NPR-Z0-9]{17}$"")  # lld: §3.2"
 K0179,labs/comlab/comlab/schemas/ingestion.py,92,d2b70df600,,"model_year: int = Field(ge=1980, le=2099)  # lld: §3.2"
 K0180,labs/comlab/comlab/schemas/ingestion.py,93,62b4b69300,,"engine_displacement_liters: float = Field(gt=0, le=10.0)  # lld: §3.2"
@@ -2139,7 +2139,7 @@ K3850,labs/comlab/comlab/core/fault_atlas_router.py,385,be9547e4cd,,"boosted = m
 K3851,labs/comlab/registry/integration_shim.py,818,1082ca5614,,maf_delta_idle = (maf_gps_idle - calc_airflow_gps_idle) / calc_airflow_gps_idle * 100.0
 K3852,labs/comlab/registry/integration_shim.py,825,4ac4a294b7,,maf_delta_2500 = (maf_gps_2500 - calc_airflow_gps_2500) / calc_airflow_gps_2500 * 100.0
 K3853,labs/comlab/comlab/core/fault_atlas_router.py,552,8842f1d1ef,,"lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,"
-K3854,labs/comlab/comlab/core/perception_contradiction.py,271,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
+K3854,labs/comlab/comlab/core/perception_contradiction.py,265,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
 K3855,labs/comlab/comlab/analytics/power_loss_analytics.py,65,3a6265a3eb,,_NARROWBAND_LEAN_LAMBDA: float = 1.050  # wiki: §11.1 — 0.10–0.40 V lean zone (= OBDLab o2_normalizer _LAMBDA_LEAN)
 K3856,labs/comlab/comlab/schemas/ingestion.py,349,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
 K3857,labs/comlab/registry/rules/no_fault.json,63,b4f5f54767,,"""value"": 120.0,"
