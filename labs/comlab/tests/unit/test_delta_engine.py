@@ -10,7 +10,7 @@ into the router (T-COMV2-DELTA-1D):
     - validity gate (delta-relations/08): vsum out-of-band / dilution / rpm-unstable
 
   1C (per-signal profiles / abstain):
-    - ΔTrim @ STRESS_IDLE (delta-relations/02-05): vacuum leak, fuel starvation,
+    - ΔTrim @ REGULATORY_HIGH_IDLE (delta-relations/02-05): vacuum leak, fuel starvation,
       MAF under-report, exhaust backpressure
     - Δgas @ REGULATORY_HIGH_IDLE (delta-relations/07): worn rings, worn valve
       seals, flat cam, EGR stuck closed
@@ -54,7 +54,7 @@ from comlab.schemas.vocabulary import (
 )
 
 # Per-signal bands (locked decision — SWEEP_MANIFEST §7).
-_TRIM_BAND = EngineStateBucket.STRESS_IDLE  # wiki: delta-relations/01
+_TRIM_BAND = EngineStateBucket.REGULATORY_HIGH_IDLE  # wiki: delta-relations/01
 _GAS_BAND = EngineStateBucket.REGULATORY_HIGH_IDLE  # wiki: delta-relations/07
 
 
@@ -517,7 +517,7 @@ def test_gas_egr_stuck_closed() -> None:
     ],
 )
 def test_trim_abstains_on_band_mismatch(bucket: EngineStateBucket, rpm: int) -> None:
-    """ΔTrim is only defined at STRESS_IDLE; a frame at any other band ABSTAINS
+    """ΔTrim is only defined at REGULATORY_HIGH_IDLE; a frame at any other band ABSTAINS
     rather than differencing against a baseline at a different RPM.
 
     # wiki: SWEEP_MANIFEST §7 (per-signal bands — no silent mixing)"""

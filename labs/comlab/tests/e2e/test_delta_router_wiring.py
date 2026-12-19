@@ -241,7 +241,7 @@ def test_delta_v2_architecture_null_and_inversion(
     speed_density = base.model_copy(update={
         "obd_live_data": obd,
         "second_operating_point": SecondOperatingPointFrame(
-            rpm_state_bucket=EngineStateBucket.STRESS_IDLE,
+            rpm_state_bucket=EngineStateBucket.REGULATORY_HIGH_IDLE,
             engine_rpm=4000,
             total_trim_correction_delta=2.0,
             sample_validity=SampleValidity.VALID,
@@ -258,7 +258,7 @@ def test_delta_v2_architecture_null_and_inversion(
 
     forced = base.model_copy(update={
         "second_operating_point": SecondOperatingPointFrame(
-            rpm_state_bucket=EngineStateBucket.STRESS_IDLE,
+            rpm_state_bucket=EngineStateBucket.REGULATORY_HIGH_IDLE,
             engine_rpm=4000,
             total_trim_correction_delta=-20.0,
             sample_validity=SampleValidity.VALID,
