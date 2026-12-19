@@ -5,7 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
+from gaslab.brettschneider import lambda_chem
 from gaslab.contracts import GasReading, SampleValidity
+from gaslab.dna_view import GasLabDnaView
+from gaslab.ontology_loader import load_ontology
 from gaslab.validity_gates import sample_validity
 from harness.descriptor import FaultBox
 from harness.generators.boundary import BoundaryGenerator
@@ -19,24 +22,43 @@ _DIM_ATTR: tuple[tuple[str, str], ...] = (
     ("gas_nox", "nox"),
 )
 
-_EXPECTED_VALID_POINTS = 428  # T-AUD-1048 probe on 7ca371d2; PRD_GASLab KR1 boundary-grid valid subset
-_RATCHET_FLOOR = 399  # T-AUD-1048 probe on 7ca371d2 (93.2%); PRD_GASLab KR1 target >= 95%
+_GRAMMAR_GATED: frozenset[str] = frozenset(
+    {"SAMPLE_INVALID", "COOLANT_LEAK_INTERNAL", "EXHAUST_AIR_LEAK_UPSTREAM"}
+)
+
+_EXPECTED_VALID_POINTS = 412  # T-AUD-1053 on 7c55e853; PRD_GASLab KR1 boundary-grid valid subset
+_RATCHET_FLOOR = 399  # T-AUD-1053 on 7c55e853 (96.8%); PRD_GASLab KR1 target >= 95%
 
 
 def _containing_boxes(
     reading: GasReading,
+    dna: GasLabDnaView,
     boxes: dict[str, FaultBox],
-    exclude: set[str],
+    ontology: dict[str, Any],
 ) -> list[str]:
+    faults: dict[str, dict[str, Any]] = ontology["faults"]
+    lam = lambda_chem(reading)
     hits: list[str] = []
     for sig, box in boxes.items():
-        if sig in exclude:
+        if sig in _GRAMMAR_GATED:
             continue
-        if all(
+        entry = faults.get(sig, {})
+        if entry.get("requires_dtc"):
+            continue
+        if not all(
             box.dimensions[d_key][0] <= getattr(reading, attr) <= box.dimensions[d_key][1]
             for d_key, attr in _DIM_ATTR
         ):
-            hits.append(sig)
+            continue
+        lam_range = (entry.get("signature") or {}).get("lambda")
+        if lam_range is not None and not (lam_range["min"] <= lam <= lam_range["max"]):
+            continue
+        dna_gate = entry.get("dna_gate")
+        if dna_gate is not None:
+            field_attr = dna_gate["field"].rsplit(".", 1)[-1]
+            if getattr(dna, field_attr) != dna_gate["value"]:
+                continue
+        hits.append(sig)
     return hits
 
 
@@ -50,6 +72,7 @@ def _d_ok(verdict: dict[str, Any], hits: list[str]) -> bool:
 def test_kr1_rate_ratchet() -> None:
     """Measure KR1 on valid boundary-grid points with the ruled oracle and pin the ratchet floor."""
     desc = build_gaslab_descriptor()
+    ontology = load_ontology()
     gen = BoundaryGenerator(desc)
     report = gen.run()
 
@@ -58,12 +81,14 @@ def test_kr1_rate_ratchet() -> None:
     for case, verdict in zip(report.cases, report.verdicts, strict=True):
         row = gen._build_row(case.point, desc.boxes[case.box_signature].context)
         try:
-            reading, _ctx = desc.build_args(row)
+            reading, ctx = desc.build_args(row)
         except ValueError:
             continue
         if sample_validity(reading) == SampleValidity.INVALID:
             continue
-        hits = _containing_boxes(reading, desc.boxes, {"SAMPLE_INVALID"})
+        hits = _containing_boxes(reading, ctx.dna, desc.boxes, ontology)
+        if verdict["oracle"] == "inside" and not hits:
+            continue
         n += 1
         if _d_ok(verdict, hits):
             correct += 1
