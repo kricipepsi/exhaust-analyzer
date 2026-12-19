@@ -17,6 +17,7 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-1036` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix poa co2 max 1036 |
+| `T-AUD-898` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix trim band fast idle 898 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
@@ -25,6 +26,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-1036` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The POA_SIGNATURE co2 window admits a healthy warm-idle CO2 up to 16.0 %, so the wiki 06a turbo-seal reading (idle CO2 14.8 %) at the stoichiometric analyser lambda reaches the turbo-seal route.
   `repo\apps\wired\audit_tasks/T-AUD-1036_logic_fix_poa_co2_max_1036(2).md`
 
+**`T-AUD-898` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab delta engine reads the raised-speed fuel trim at the same operating point as the gases, the fast idle of about 2,500 rpm (`REGULATORY_HIGH_IDLE`), so one second frame gives both a ΔTrim and
+  `repo\apps\wired\audit_tasks/T-AUD-898_logic_fix_trim_band_fast_idle_898(2).md`
+
 ## Distribution
 
-- **2/5** — 1: T-AUD-1036
+- **2/5** — 2: T-AUD-1036, T-AUD-898
