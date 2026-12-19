@@ -47,7 +47,7 @@
     {
       "rule_id": "OV-002",
       "fault_family": "overheating",
-      "description": "DTC-driven thermostat failure \u2014 P0128 (coolant thermostat malfunction) gates the rule, with ELEVATED_TEMP ECT confirming. The ECU has detected the thermostat problem and stored the code, but idle may not yet be elevated. No chemistry \u2014 overheating diagnostics are OBD/DTC-primary at idle.",
+      "description": "DTC-driven overheating: P0217 (engine coolant over temperature condition) gates the rule, with ELEVATED_TEMP ECT confirming. The ECU has stored the over-temperature code, but idle may not yet be elevated. No chemistry: overheating diagnostics are OBD/DTC-primary at idle.",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -62,7 +62,7 @@
       "dtc_evidence": [
         {
           "dtc_codes": [
-            "P0128"
+            "P0217"
           ],
           "strategy": "any_match",
           "tier": "GATING",
