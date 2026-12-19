@@ -28,8 +28,8 @@ GK0029,labs/gaslab/gaslab/dna_view.py,30,number of banks bound,1 – 4,count,Gas
 GK0030,labs/gaslab/gaslab/dna_view.py,37,lambda_chem envelope,0.5 – 2.5,-,GasLabDnaView target_lambda_v112 bound,W1191,0.5 – 2.5,,MATCH,
 GK0031,labs/gaslab/gaslab/dna_view.py,38,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_low_idle bound,W0061,0–15,,MATCH,
 GK0032,labs/gaslab/gaslab/dna_view.py,39,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_high_idle bound,W0061,0–15,,MATCH,
-GK0033,labs/gaslab/gaslab/process.py,64,lambda_chem envelope,0.5 – 2.5,-,payload clamp of idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
-GK0034,labs/gaslab/gaslab/process.py,80,lambda_chem envelope,0.5 – 2.5,-,payload clamp of high-idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
+GK0033,labs/gaslab/gaslab/process.py,66,lambda_chem envelope,0.5 – 2.5,-,payload clamp of idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
+GK0034,labs/gaslab/gaslab/process.py,82,lambda_chem envelope,0.5 – 2.5,-,payload clamp of high-idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
 GK0035,labs/gaslab/gaslab/ranking.py,32,top-N confidence emission length,3,count,ranked emission,W1029,3,,MATCH,
 GK0036,labs/gaslab/gaslab/ranking.py,88,confidence ceiling,0.90,-,"DEFINITIVE, DNA HIGH",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
 GK0037,labs/gaslab/gaslab/ranking.py,89,confidence ceiling,0.69,-,"DEFINITIVE, DNA PARTIAL",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
@@ -103,24 +103,24 @@ GK0108,labs/gaslab/gaslab/resolution.py,576,lambda,0.995 – 1.005,-,"POA turbo-
 GK0109,labs/gaslab/gaslab/resolution.py,580,HC,> 500,ppm,"POA severe oil burning, idle",W0600,> 500,,MATCH,
 GK0110,labs/gaslab/gaslab/resolution.py,581,HC,> 500,ppm,"POA severe oil burning, 2500 rpm",W0600,> 500,,MATCH,
 GK0111,labs/gaslab/gaslab/resolution.py,582,lambda,< 0.95 or > 1.05,-,"POA severe oil burning, 2500 rpm (λ mismatch)",,,,CODE_ONLY,the wiki says only 'λ mismatch' for severe POA (06a line 122); grep '^lambda' + 'oil|POA' and 'lambda' + '0\.95.*1\.05' find no stated value
-GK0112,labs/gaslab/gaslab/resolution.py,607,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, idle",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
-GK0113,labs/gaslab/gaslab/resolution.py,607,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, 2500 rpm",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
-GK0114,labs/gaslab/gaslab/resolution.py,624,CO2,14.5 – 16.0,% vol,"weak catalyst, 2500 rpm hot",W0887,14.0–15.5 % CO2,FIX_SOURCED,MATCH,"T-AUD-628: code 14.5-16.0 overlaps the sourced 14.0-15.5 (tired-cat 14.4 %, dry max 15.5); ranges rule 2026-12-11. Was: closing FIX_SOURCED: tired-cat case 14.4 % (MOTOR 2001); dry maximum 15.5"
-GK0115,labs/gaslab/gaslab/resolution.py,625,O2,< 0.5,% vol,"weak catalyst, 2500 rpm hot",W0888,< 0.5,,MATCH,
-GK0116,labs/gaslab/gaslab/resolution.py,626,CO,< 0.2,% vol,"weak catalyst, 2500 rpm hot",W0889,< 0.2,,MATCH,
-GK0117,labs/gaslab/gaslab/resolution.py,627,HC,< 35,ppm,"weak catalyst, 2500 rpm hot",W0890,< 35,,MATCH,
-GK0118,labs/gaslab/gaslab/resolution.py,631,CO2,13.5 – 14.5,% vol,"weak catalyst, low idle cooled",W0891,13.5–14.5,,MATCH,
-GK0119,labs/gaslab/gaslab/resolution.py,632,O2,0.3 – 0.7,% vol,"weak catalyst, low idle cooled",W0892,0.3–0.7,,MATCH,
-GK0120,labs/gaslab/gaslab/resolution.py,633,CO,0.5 – 0.9,% vol,"weak catalyst, low idle cooled",W0893,0.5–0.9,,MATCH,
-GK0121,labs/gaslab/gaslab/resolution.py,634,HC,75 – 125,ppm,"weak catalyst, low idle cooled",W0894,75–125,,MATCH,
-GK0122,labs/gaslab/gaslab/resolution.py,638,CO2,< 13.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0896,< 13.5,,MATCH,
-GK0123,labs/gaslab/gaslab/resolution.py,639,HC,> 100,ppm,"dead / poisoned catalyst, 2500 rpm",W0897,> 100,,MATCH,
-GK0124,labs/gaslab/gaslab/resolution.py,640,CO,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0898,> 0.5,,MATCH,
-GK0125,labs/gaslab/gaslab/resolution.py,641,O2,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0899,> 0.5,,MATCH,
-GK0126,labs/gaslab/gaslab/resolution.py,645,CO2,< 13.5,% vol,"dead / poisoned catalyst, idle",W0896,< 13.5,,MATCH,
-GK0127,labs/gaslab/gaslab/resolution.py,646,HC,> 100,ppm,"dead / poisoned catalyst, idle",W0897,> 100,,MATCH,
-GK0128,labs/gaslab/gaslab/resolution.py,647,CO,> 0.5,% vol,"dead / poisoned catalyst, idle",W0898,> 0.5,,MATCH,
-GK0129,labs/gaslab/gaslab/resolution.py,648,O2,> 0.5,% vol,"dead / poisoned catalyst, idle",W0899,> 0.5,,MATCH,
+GK0112,labs/gaslab/gaslab/resolution.py,615,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, idle",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
+GK0113,labs/gaslab/gaslab/resolution.py,615,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, 2500 rpm",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
+GK0114,labs/gaslab/gaslab/resolution.py,632,CO2,14.5 – 16.0,% vol,"weak catalyst, 2500 rpm hot",W0887,14.0–15.5 % CO2,FIX_SOURCED,MATCH,"T-AUD-628: code 14.5-16.0 overlaps the sourced 14.0-15.5 (tired-cat 14.4 %, dry max 15.5); ranges rule 2026-12-11. Was: closing FIX_SOURCED: tired-cat case 14.4 % (MOTOR 2001); dry maximum 15.5"
+GK0115,labs/gaslab/gaslab/resolution.py,633,O2,< 0.5,% vol,"weak catalyst, 2500 rpm hot",W0888,< 0.5,,MATCH,
+GK0116,labs/gaslab/gaslab/resolution.py,634,CO,< 0.2,% vol,"weak catalyst, 2500 rpm hot",W0889,< 0.2,,MATCH,
+GK0117,labs/gaslab/gaslab/resolution.py,635,HC,< 35,ppm,"weak catalyst, 2500 rpm hot",W0890,< 35,,MATCH,
+GK0118,labs/gaslab/gaslab/resolution.py,639,CO2,13.5 – 14.5,% vol,"weak catalyst, low idle cooled",W0891,13.5–14.5,,MATCH,
+GK0119,labs/gaslab/gaslab/resolution.py,640,O2,0.3 – 0.7,% vol,"weak catalyst, low idle cooled",W0892,0.3–0.7,,MATCH,
+GK0120,labs/gaslab/gaslab/resolution.py,641,CO,0.5 – 0.9,% vol,"weak catalyst, low idle cooled",W0893,0.5–0.9,,MATCH,
+GK0121,labs/gaslab/gaslab/resolution.py,642,HC,75 – 125,ppm,"weak catalyst, low idle cooled",W0894,75–125,,MATCH,
+GK0122,labs/gaslab/gaslab/resolution.py,646,CO2,< 13.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0896,< 13.5,,MATCH,
+GK0123,labs/gaslab/gaslab/resolution.py,647,HC,> 100,ppm,"dead / poisoned catalyst, 2500 rpm",W0897,> 100,,MATCH,
+GK0124,labs/gaslab/gaslab/resolution.py,648,CO,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0898,> 0.5,,MATCH,
+GK0125,labs/gaslab/gaslab/resolution.py,649,O2,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0899,> 0.5,,MATCH,
+GK0126,labs/gaslab/gaslab/resolution.py,653,CO2,< 13.5,% vol,"dead / poisoned catalyst, idle",W0896,< 13.5,,MATCH,
+GK0127,labs/gaslab/gaslab/resolution.py,654,HC,> 100,ppm,"dead / poisoned catalyst, idle",W0897,> 100,,MATCH,
+GK0128,labs/gaslab/gaslab/resolution.py,655,CO,> 0.5,% vol,"dead / poisoned catalyst, idle",W0898,> 0.5,,MATCH,
+GK0129,labs/gaslab/gaslab/resolution.py,656,O2,> 0.5,% vol,"dead / poisoned catalyst, idle",W0899,> 0.5,,MATCH,
 GK0130,labs/gaslab/gaslab/rule_engine.py,123,triangle INVALID low,< 14.0,% vol,low-triangle EXHAUST_AIR_LEAK pre-gate,W0283,< 14.0,,MATCH,
 GK0131,labs/gaslab/gaslab/rule_engine.py,125,dilution gate CO+CO2,> 6.0,% vol,low-triangle EXHAUST_AIR_LEAK pre-gate (undiluted sample),W0287,> 6,,MATCH,
 GK0132,labs/gaslab/gaslab/rule_engine.py,126,HC,≤ 100,ppm,low-triangle EXHAUST_AIR_LEAK pre-gate (default when ontology lacks the bound),W1080,35 – 100,,MATCH,code numbers are part of the wiki value
@@ -139,49 +139,49 @@ GK0144,labs/gaslab/gaslab/rule_engine.py,233,tailpipe lambda truth,0.77 – 0.85
 GK0145,labs/gaslab/gaslab/rule_engine.py,236,SUM_VALID_MIN triangle gate,14.0,% vol,O2_SENSOR_BIASED_LOW wideband CO2 derivation (default),W0138,14.0,,MATCH,
 GK0146,labs/gaslab/gaslab/rule_engine.py,237,triangle VALID band upper edge,16.0,% vol,O2_SENSOR_BIASED_LOW wideband CO2 derivation (default),W0281,14.0 – 17.5,,MATCH,code numbers are part of the wiki value
 GK0147,labs/gaslab/gaslab/rule_engine.py,257,lambda (chem),1.12 – 1.18,-,"O2_SENSOR_BIASED_HIGH, wideband upstream sensor",W0485,> 1.0,,MATCH,"T-AUD-628: code wideband sub-band 1.12-1.18 lies inside wiki lambda(chem) > 1.0. Was: the wiki gives λ(chem) > 1.0 for O2_SENSOR_BIASED_HIGH with no wideband sub-band, the code uses 1.12–1.18 for a wideband sensor"
-GK0148,labs/gaslab/gaslab/rule_engine.py,406,fuel trims,> 8.0,%,EXTERNAL_O2_SUSPECT leak confirmed by positive trim (outside stable band),W0583,± 8,,MATCH,code numbers are part of the wiki value
-GK0149,labs/gaslab/gaslab/rule_engine.py,421,coolant rule CO2 dilution ceiling,≤ 12.0,% vol,COOLANT_LEAK_INTERNAL (default when ontology lacks the key),W1468,≤ 12.0,KEEP,MATCH,"suspect (W0759 < 11.5) is settled by closing KEEP ≤ 12.0, which aligns W0759 to 12.0; the code equals the kept value"
-GK0150,labs/gaslab/gaslab/rule_engine.py,422,coolant rule HC floor,≥ 200.0,ppm,COOLANT_LEAK_INTERNAL (default when ontology lacks the key),W1469,≥ 200 ppm HC,FIX_ESTIMATE,MATCH,T-AUD-629: code default and ontology hc_threshold 300 → 200 per wiki 06a/06b coolant HC 200–400
-GK0151,labs/gaslab/gaslab/rule_engine.py,430,masking rule HC,> 1000,ppm,RULE_MASKING (default when ontology lacks the key),W0299,> 1000,,MATCH,
-GK0152,labs/gaslab/gaslab/rule_engine.py,431,masking rule O2,> 3.0,% vol,RULE_MASKING (default when ontology lacks the key),W0300,> 3.0,,MATCH,
-GK0153,labs/gaslab/gaslab/rule_engine.py,432,masking rule NOx,< 50,ppm,RULE_MASKING (default when ontology lacks the key),W0301,< 50,,MATCH,
-GK0154,labs/gaslab/gaslab/rule_engine.py,446,WVT lean/mixed HC,> 1000,ppm,RULE_WVT lean/mixed branch (default when ontology lacks the key),W0310,> 1000,,MATCH,
-GK0155,labs/gaslab/gaslab/rule_engine.py,448,WVT HC atlas floor,≥ 250,ppm,"RULE_WVT, CAM_TIMING_ADVANCED idle, with 2500 rpm reading (default)",W0725,250–600,,MATCH,code numbers are part of the wiki value
-GK0156,labs/gaslab/gaslab/rule_engine.py,454,WVT lean/mixed O2,≥ 1.2,% vol,RULE_WVT lean/mixed outer gate = lowest arm floor (default when ontology lacks the key),W0311,≥ 1.2,,MATCH,T-AUD-829: gate lowered from > 2.0 to the ADVANCED idle floor (W0728 1.20-2.50); wiki §4.10 aligned
-GK0157,labs/gaslab/gaslab/rule_engine.py,455,CO present,> 0.0,% vol,RULE_WVT lean/mixed branch,,,,CODE_ONLY,the wiki says only 'CO present' (04 line 140; W0310/W0311 register HC and O2 only); grep '^CO' + 'VALVE_TIM|WVT|CAM_TIMING_ADV' and 'present' find no stated value
-GK0158,labs/gaslab/gaslab/rule_engine.py,458,WVT lean/mixed HC,> 1000,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF branch (default)",W0310,> 1000,,MATCH,
-GK0159,labs/gaslab/gaslab/rule_engine.py,459,WVT HC atlas floor,≥ 300,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF idle (default)",W0712,300–900,,MATCH,code numbers are part of the wiki value
-GK0160,labs/gaslab/gaslab/rule_engine.py,461,O2 band,2.0 – 4.5,% vol,"RULE_WVT, CAM_TIMING_RETARDED_MAF, idle",W0312,2.0–4.5,,MATCH,
-GK0161,labs/gaslab/gaslab/rule_engine.py,461,lambda band,1.08 – 1.18,-,"RULE_WVT, CAM_TIMING_RETARDED_MAF, idle",W0313,1.08–1.18,,MATCH,
-GK0162,labs/gaslab/gaslab/rule_engine.py,467,O2,1.0 – 2.5,% vol,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0721,1.0–2.5,INTERNAL,MATCH,"suspect is on the wiki 'persists or worsens' text, not the value: closing INTERNAL keeps 1.0–2.5 and the code equals it"
-GK0163,labs/gaslab/gaslab/rule_engine.py,468,lambda,1.03 – 1.09,-,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0723,1.03–1.09,INTERNAL,MATCH,"suspect is on the wiki 'persists or worsens' text, not the value: closing INTERNAL keeps 1.03–1.09 and the code equals it"
-GK0164,labs/gaslab/gaslab/rule_engine.py,469,HC,150 – 400,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0718,150–400,,MATCH,
-GK0165,labs/gaslab/gaslab/rule_engine.py,470,CO,0.10 – 0.30,% vol,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0719,0.10–0.30,,MATCH,
-GK0166,labs/gaslab/gaslab/rule_engine.py,471,NOx,150 – 500,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0722,150–500,,MATCH,
-GK0167,labs/gaslab/gaslab/rule_engine.py,476,O2 band,1.2 – 2.5,% vol,"RULE_WVT, CAM_TIMING_ADVANCED, idle",W0314,1.2–2.5,,MATCH,
-GK0168,labs/gaslab/gaslab/rule_engine.py,476,lambda band,1.03 – 1.08,-,"RULE_WVT, CAM_TIMING_ADVANCED, idle",W0315,1.03–1.08,,MATCH,
-GK0169,labs/gaslab/gaslab/rule_engine.py,482,O2,0.80 – 1.80,% vol,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0734,0.80–1.80,,MATCH,
-GK0170,labs/gaslab/gaslab/rule_engine.py,483,lambda,1.01 – 1.05,-,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0736,1.01–1.05,,MATCH,
-GK0171,labs/gaslab/gaslab/rule_engine.py,484,NOx,300 – 900,ppm,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0735,300–900,,MATCH,
-GK0172,labs/gaslab/gaslab/rule_engine.py,486,HC,100 – 300,ppm,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0731,100–300,,MATCH,
-GK0173,labs/gaslab/gaslab/rule_engine.py,487,CO,0.15 – 0.50,% vol,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0732,0.15–0.50,,MATCH,
-GK0174,labs/gaslab/gaslab/rule_engine.py,509,collision rule CO tier max,0.3,% vol,"RULE_COLLISION, has_catalyst true (Euro 4 + cat), default",W1303,0.3,,MATCH,W1303 states 0.3; the suspect is out of date: T-GASA-18 changed the code from 0.45 to 0.3
-GK0175,labs/gaslab/gaslab/rule_engine.py,511,collision rule CO tier max (no cat),1.5,% vol,"RULE_COLLISION, has_catalyst false (Euro 1 no-cat), default",W1304,1.5,,MATCH,
-GK0176,labs/gaslab/gaslab/rule_engine.py,513,collision rule O2,> 2.0,% vol,"RULE_COLLISION, CO > tier_max (default)",W0304,> 2.0,,MATCH,
-GK0178,labs/gaslab/gaslab/rule_engine.py,517,collision rule HC max for EXHAUST_AIR_LEAK,≤ 100,ppm,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W1080,35 – 100,,MATCH,code numbers are part of the wiki value
-GK0179,labs/gaslab/gaslab/rule_engine.py,538,HC,400 – 1200,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0697,400–1200,,MATCH,
-GK0180,labs/gaslab/gaslab/rule_engine.py,539,CO band,3.5 – 7.0,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0317,3.5–7.0,,MATCH,
-GK0181,labs/gaslab/gaslab/rule_engine.py,540,lambda band,0.75 – 0.88,-,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0319,0.75–0.88,,MATCH,
-GK0182,labs/gaslab/gaslab/rule_engine.py,541,O2,≤ 0.5,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0700,< 0.5,,MATCH,
-GK0183,labs/gaslab/gaslab/rule_engine.py,549,HC,≥ 200,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm (upper bound _CAM_MAP_HC_MAX_2500 = 600)",W0703,200–600,,MATCH,200 is the lower end of the wiki 200–600 window; the suspect is out of date: the code caps at _CAM_MAP_HC_MAX_2500 = 600 (T-GASA-19)
-GK0184,labs/gaslab/gaslab/rule_engine.py,551,CO upper bound,≤ 4.5,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm (lower bound _CAM_MAP_CO_FLOOR_2500: 1.5, W0704)",W0704,1.5–4.5,,MATCH,4.5 is the upper end of the wiki 1.5–4.5 window; the suspect is out of date: _rich_co_ceiling now defaults to the 1.5 floor (T-GASA-19); T-GASA-57: no co_high_idle override
-GK0185,labs/gaslab/gaslab/rule_engine.py,552,CO2,11.0 – 13.0,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0705,11.0–13.0,,MATCH,
-GK0186,labs/gaslab/gaslab/rule_engine.py,553,O2,≤ 0.5,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0706,< 0.5,,MATCH,
-GK0187,labs/gaslab/gaslab/rule_engine.py,554,NOx,100 – 400,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0707,100–400,,MATCH,
-GK0188,labs/gaslab/gaslab/rule_engine.py,555,lambda,0.85 – 0.95,-,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0708,0.85–0.95,,MATCH,
-GK0189,labs/gaslab/gaslab/rule_engine.py,612,cranking CO2 invalid,≥ 8.0,% vol,CRANKING bucket (will not start),W0348,≥ 8.0,,MATCH,
-GK0190,labs/gaslab/gaslab/rule_engine.py,619,CO band clear rich (lower edge),≥ 1.5,% vol,"CRANKING bucket, RICH_MISFIRE",W0190,1.5–3,,MATCH,code numbers are part of the wiki value
-GK0191,labs/gaslab/gaslab/rule_engine.py,621,CO2 band total quench,< 5.0,% vol,"CRANKING bucket, LEAN_MISFIRE",W1311,≤ 5.0,,MATCH,
+GK0148,labs/gaslab/gaslab/rule_engine.py,407,fuel trims,> 8.0,%,EXTERNAL_O2_SUSPECT leak confirmed by positive trim (outside stable band),W0583,± 8,,MATCH,code numbers are part of the wiki value
+GK0149,labs/gaslab/gaslab/rule_engine.py,422,coolant rule CO2 dilution ceiling,≤ 12.0,% vol,COOLANT_LEAK_INTERNAL (default when ontology lacks the key),W1468,≤ 12.0,KEEP,MATCH,"suspect (W0759 < 11.5) is settled by closing KEEP ≤ 12.0, which aligns W0759 to 12.0; the code equals the kept value"
+GK0150,labs/gaslab/gaslab/rule_engine.py,423,coolant rule HC floor,≥ 200.0,ppm,COOLANT_LEAK_INTERNAL (default when ontology lacks the key),W1469,≥ 200 ppm HC,FIX_ESTIMATE,MATCH,T-AUD-629: code default and ontology hc_threshold 300 → 200 per wiki 06a/06b coolant HC 200–400
+GK0151,labs/gaslab/gaslab/rule_engine.py,431,masking rule HC,> 1000,ppm,RULE_MASKING (default when ontology lacks the key),W0299,> 1000,,MATCH,
+GK0152,labs/gaslab/gaslab/rule_engine.py,432,masking rule O2,> 3.0,% vol,RULE_MASKING (default when ontology lacks the key),W0300,> 3.0,,MATCH,
+GK0153,labs/gaslab/gaslab/rule_engine.py,433,masking rule NOx,< 50,ppm,RULE_MASKING (default when ontology lacks the key),W0301,< 50,,MATCH,
+GK0154,labs/gaslab/gaslab/rule_engine.py,447,WVT lean/mixed HC,> 1000,ppm,RULE_WVT lean/mixed branch (default when ontology lacks the key),W0310,> 1000,,MATCH,
+GK0155,labs/gaslab/gaslab/rule_engine.py,449,WVT HC atlas floor,≥ 250,ppm,"RULE_WVT, CAM_TIMING_ADVANCED idle, with 2500 rpm reading (default)",W0725,250–600,,MATCH,code numbers are part of the wiki value
+GK0156,labs/gaslab/gaslab/rule_engine.py,455,WVT lean/mixed O2,≥ 1.2,% vol,RULE_WVT lean/mixed outer gate = lowest arm floor (default when ontology lacks the key),W0311,≥ 1.2,,MATCH,T-AUD-829: gate lowered from > 2.0 to the ADVANCED idle floor (W0728 1.20-2.50); wiki §4.10 aligned
+GK0157,labs/gaslab/gaslab/rule_engine.py,456,CO present,> 0.0,% vol,RULE_WVT lean/mixed branch,,,,CODE_ONLY,the wiki says only 'CO present' (04 line 140; W0310/W0311 register HC and O2 only); grep '^CO' + 'VALVE_TIM|WVT|CAM_TIMING_ADV' and 'present' find no stated value
+GK0158,labs/gaslab/gaslab/rule_engine.py,459,WVT lean/mixed HC,> 1000,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF branch (default)",W0310,> 1000,,MATCH,
+GK0159,labs/gaslab/gaslab/rule_engine.py,460,WVT HC atlas floor,≥ 300,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF idle (default)",W0712,300–900,,MATCH,code numbers are part of the wiki value
+GK0160,labs/gaslab/gaslab/rule_engine.py,462,O2 band,2.0 – 4.5,% vol,"RULE_WVT, CAM_TIMING_RETARDED_MAF, idle",W0312,2.0–4.5,,MATCH,
+GK0161,labs/gaslab/gaslab/rule_engine.py,462,lambda band,1.08 – 1.18,-,"RULE_WVT, CAM_TIMING_RETARDED_MAF, idle",W0313,1.08–1.18,,MATCH,
+GK0162,labs/gaslab/gaslab/rule_engine.py,468,O2,1.0 – 2.5,% vol,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0721,1.0–2.5,INTERNAL,MATCH,"suspect is on the wiki 'persists or worsens' text, not the value: closing INTERNAL keeps 1.0–2.5 and the code equals it"
+GK0163,labs/gaslab/gaslab/rule_engine.py,469,lambda,1.03 – 1.09,-,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0723,1.03–1.09,INTERNAL,MATCH,"suspect is on the wiki 'persists or worsens' text, not the value: closing INTERNAL keeps 1.03–1.09 and the code equals it"
+GK0164,labs/gaslab/gaslab/rule_engine.py,470,HC,150 – 400,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0718,150–400,,MATCH,
+GK0165,labs/gaslab/gaslab/rule_engine.py,471,CO,0.10 – 0.30,% vol,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0719,0.10–0.30,,MATCH,
+GK0166,labs/gaslab/gaslab/rule_engine.py,472,NOx,150 – 500,ppm,"RULE_WVT, CAM_TIMING_RETARDED_MAF, 2500 rpm",W0722,150–500,,MATCH,
+GK0167,labs/gaslab/gaslab/rule_engine.py,477,O2 band,1.2 – 2.5,% vol,"RULE_WVT, CAM_TIMING_ADVANCED, idle",W0314,1.2–2.5,,MATCH,
+GK0168,labs/gaslab/gaslab/rule_engine.py,477,lambda band,1.03 – 1.08,-,"RULE_WVT, CAM_TIMING_ADVANCED, idle",W0315,1.03–1.08,,MATCH,
+GK0169,labs/gaslab/gaslab/rule_engine.py,483,O2,0.80 – 1.80,% vol,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0734,0.80–1.80,,MATCH,
+GK0170,labs/gaslab/gaslab/rule_engine.py,484,lambda,1.01 – 1.05,-,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0736,1.01–1.05,,MATCH,
+GK0171,labs/gaslab/gaslab/rule_engine.py,485,NOx,300 – 900,ppm,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0735,300–900,,MATCH,
+GK0172,labs/gaslab/gaslab/rule_engine.py,487,HC,100 – 300,ppm,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0731,100–300,,MATCH,
+GK0173,labs/gaslab/gaslab/rule_engine.py,488,CO,0.15 – 0.50,% vol,"RULE_WVT, CAM_TIMING_ADVANCED, 2500 rpm",W0732,0.15–0.50,,MATCH,
+GK0174,labs/gaslab/gaslab/rule_engine.py,510,collision rule CO tier max,0.3,% vol,"RULE_COLLISION, has_catalyst true (Euro 4 + cat), default",W1303,0.3,,MATCH,W1303 states 0.3; the suspect is out of date: T-GASA-18 changed the code from 0.45 to 0.3
+GK0175,labs/gaslab/gaslab/rule_engine.py,512,collision rule CO tier max (no cat),1.5,% vol,"RULE_COLLISION, has_catalyst false (Euro 1 no-cat), default",W1304,1.5,,MATCH,
+GK0176,labs/gaslab/gaslab/rule_engine.py,514,collision rule O2,> 2.0,% vol,"RULE_COLLISION, CO > tier_max (default)",W0304,> 2.0,,MATCH,
+GK0178,labs/gaslab/gaslab/rule_engine.py,518,collision rule HC max for EXHAUST_AIR_LEAK,≤ 100,ppm,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W1080,35 – 100,,MATCH,code numbers are part of the wiki value
+GK0179,labs/gaslab/gaslab/rule_engine.py,539,HC,400 – 1200,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0697,400–1200,,MATCH,
+GK0180,labs/gaslab/gaslab/rule_engine.py,540,CO band,3.5 – 7.0,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0317,3.5–7.0,,MATCH,
+GK0181,labs/gaslab/gaslab/rule_engine.py,541,lambda band,0.75 – 0.88,-,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0319,0.75–0.88,,MATCH,
+GK0182,labs/gaslab/gaslab/rule_engine.py,542,O2,≤ 0.5,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, idle",W0700,< 0.5,,MATCH,
+GK0183,labs/gaslab/gaslab/rule_engine.py,550,HC,≥ 200,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm (upper bound _CAM_MAP_HC_MAX_2500 = 600)",W0703,200–600,,MATCH,200 is the lower end of the wiki 200–600 window; the suspect is out of date: the code caps at _CAM_MAP_HC_MAX_2500 = 600 (T-GASA-19)
+GK0184,labs/gaslab/gaslab/rule_engine.py,552,CO upper bound,≤ 4.5,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm (lower bound _CAM_MAP_CO_FLOOR_2500: 1.5, W0704)",W0704,1.5–4.5,,MATCH,4.5 is the upper end of the wiki 1.5–4.5 window; the suspect is out of date: _rich_co_ceiling now defaults to the 1.5 floor (T-GASA-19); T-GASA-57: no co_high_idle override
+GK0185,labs/gaslab/gaslab/rule_engine.py,553,CO2,11.0 – 13.0,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0705,11.0–13.0,,MATCH,
+GK0186,labs/gaslab/gaslab/rule_engine.py,554,O2,≤ 0.5,% vol,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0706,< 0.5,,MATCH,
+GK0187,labs/gaslab/gaslab/rule_engine.py,555,NOx,100 – 400,ppm,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0707,100–400,,MATCH,
+GK0188,labs/gaslab/gaslab/rule_engine.py,556,lambda,0.85 – 0.95,-,"CAM_TIMING_RETARDED_MAP rich fallback, 2500 rpm",W0708,0.85–0.95,,MATCH,
+GK0189,labs/gaslab/gaslab/rule_engine.py,613,cranking CO2 invalid,≥ 8.0,% vol,CRANKING bucket (will not start),W0348,≥ 8.0,,MATCH,
+GK0190,labs/gaslab/gaslab/rule_engine.py,620,CO band clear rich (lower edge),≥ 1.5,% vol,"CRANKING bucket, RICH_MISFIRE",W0190,1.5–3,,MATCH,code numbers are part of the wiki value
+GK0191,labs/gaslab/gaslab/rule_engine.py,622,CO2 band total quench,< 5.0,% vol,"CRANKING bucket, LEAN_MISFIRE",W1311,≤ 5.0,,MATCH,
 GK0192,labs/gaslab/gaslab/validity_gates.py,28,triangle INVALID low,< 14.0,% vol,running-engine sample,W0283,< 14.0,,MATCH,
 GK0193,labs/gaslab/gaslab/validity_gates.py,30,triangle INVALID high,> 18.0,% vol,running-engine sample,W0284,> 18.0,,MATCH,
 GK0194,labs/gaslab/gaslab/validity_gates.py,32,triangle EXTERNAL_O2_SUSPECT band,17.5 – 18.0,% vol,running-engine sample,W0282,17.5 – 18.0,,MATCH,
@@ -197,19 +197,19 @@ GK0204,labs/gaslab/gaslab/rule_engine.py,144,triangle EXTERNAL_O2_SUSPECT band u
 GK0205,labs/gaslab/gaslab/rule_engine.py,150,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< 15.0,% vol,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK,W0306,< ~15,,MATCH,
 GK0206,labs/gaslab/gaslab/rule_engine.py,259,O2,≤ 3.5,% vol,"O2_SENSOR_BIASED_HIGH, wideband upstream sensor",,,,CODE_ONLY,"T-AUD-549: under the full Brettschneider lambda the wiki §7.15 box (O2 <= 2.0) cannot reach lambda 1.18; O2 3.42 does, so the wideband sub-box widens O2 to 3.5. No wiki claim states it (ruled DESIGN_PARAMETER, T-AUD-658)."
 GK0207,labs/gaslab/gaslab/rule_engine.py,313,CO floor under air dilution,0.0,% vol,"EXHAUST_AIR_LEAK, CO + CO2 below the waiver edge",W1715,< 0.1,,MATCH,"floor 0.0 lets CO fall below the 0.1 % signature floor under air dilution, as W1715 allows"
-GK0208,labs/gaslab/gaslab/rule_engine.py,396,triangle VALID band upper edge,17.5,% vol,running-engine sample (default when ontology lacks the key),W1438,17.5,,MATCH,
-GK0209,labs/gaslab/gaslab/rule_engine.py,516,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< 15.0,% vol,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W0306,< ~15,,MATCH,
-GK0210,labs/gaslab/gaslab/rule_engine.py,524,lambda,< 1.0,-,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0432,< 1.0,,MATCH,
-GK0211,labs/gaslab/gaslab/rule_engine.py,531,CO,> 0.5,% vol,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0430,> 0.5,,MATCH,
-GK0212,labs/gaslab/gaslab/rule_engine.py,578,fuel trim for O2_SENSOR_BIASED_HIGH,< -5.0,%,classify separator vs LEAN_MIXTURE / EXHAUST_AIR_LEAK (T-AUD-979),W1772,−5 to −25,,MATCH,threshold is the lean (−5 %) edge of the wiki trim range −5 to −25 % (963-Q15); T-AUD-979
-GK0213,labs/gaslab/gaslab/rule_engine.py,601,fuel trim for O2_SENSOR_BIASED_LOW,> 5.0,%,classify separator vs RICH_MIXTURE (T-AUD-975),W0473,,,CODE_ONLY,"wiki 963-Q16 gives the direction (trims positive) and lambda 0.80-0.95, no trim magnitude; +5.0 derived from the lambda 0.95 edge; T-AUD-975"
+GK0208,labs/gaslab/gaslab/rule_engine.py,397,triangle VALID band upper edge,17.5,% vol,running-engine sample (default when ontology lacks the key),W1438,17.5,,MATCH,
+GK0209,labs/gaslab/gaslab/rule_engine.py,517,CO + CO2 for EXHAUST_AIR_LEAK (high O2),< 15.0,% vol,"RULE_COLLISION, EXHAUST_AIR_LEAK branch (default)",W0306,< ~15,,MATCH,
+GK0210,labs/gaslab/gaslab/rule_engine.py,525,lambda,< 1.0,-,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0432,< 1.0,,MATCH,
+GK0211,labs/gaslab/gaslab/rule_engine.py,532,CO,> 0.5,% vol,"RULE_COLLISION, RICH_MISFIRE branch (default)",W0430,> 0.5,,MATCH,
+GK0212,labs/gaslab/gaslab/rule_engine.py,579,fuel trim for O2_SENSOR_BIASED_HIGH,< -5.0,%,classify separator vs LEAN_MIXTURE / EXHAUST_AIR_LEAK (T-AUD-979),W1772,−5 to −25,,MATCH,threshold is the lean (−5 %) edge of the wiki trim range −5 to −25 % (963-Q15); T-AUD-979
+GK0213,labs/gaslab/gaslab/rule_engine.py,602,fuel trim for O2_SENSOR_BIASED_LOW,> 5.0,%,classify separator vs RICH_MIXTURE (T-AUD-975),W0473,,,CODE_ONLY,"wiki 963-Q16 gives the direction (trims positive) and lambda 0.80-0.95, no trim magnitude; +5.0 derived from the lambda 0.95 edge; T-AUD-975"
 GK0214,labs/gaslab/gaslab/rule_engine.py,92,EXHAUST_AIR_LEAK CO2 max above which undiluted lean exhaust is LEAN_MIXTURE,13.0,% vol,"collision leak arm guard, T-AUD-971 R4 (default when ontology lacks the key)",W1514,13.0,,MATCH,
 GK0215,labs/gaslab/gaslab/rule_engine.py,94,triangle VALID band upper edge,17.5,% vol,"collision leak arm guard, T-AUD-971 correction 2 (default when ontology lacks the key)",W1438,17.5,,MATCH,
 GK0216,labs/gaslab/gaslab/rule_engine.py,284,lambda,>= 1.0,-,"RICH_MISFIRE bound-matching gate, needs HC high above it (T-AUD-974, default)",W0432,< 1.0,,MATCH,
 GK0217,labs/gaslab/gaslab/rule_engine.py,285,HC,<= 1000,ppm,"RICH_MISFIRE bound-matching gate at lambda >= 1.0 (T-AUD-974, default)",,,,CODE_ONLY,wiki line 65 HC > 1000 ppm (963-Q10); no separate register claim
-GK0218,labs/gaslab/gaslab/rule_engine.py,436,CO,<= 2.6,% vol,"RULE_MASKING, IGNITION_MISFIRE co cap (T-AUD-974, default)",W1738,0–2.6,,MATCH,
-GK0219,labs/gaslab/gaslab/rule_engine.py,527,analyser lambda,< 1.19,-,"RULE_COLLISION, RICH_MISFIRE NDIR branch (T-AUD-974, default)",W1743,0.89–1.19,,MATCH,
-GK0220,labs/gaslab/gaslab/rule_engine.py,528,HC,> 1000,ppm,"RULE_COLLISION, RICH_MISFIRE NDIR branch (T-AUD-974, default)",,,,CODE_ONLY,wiki line 65 HC > 1000 ppm (963-Q10); no separate register claim
+GK0218,labs/gaslab/gaslab/rule_engine.py,437,CO,<= 2.6,% vol,"RULE_MASKING, IGNITION_MISFIRE co cap (T-AUD-974, default)",W1738,0–2.6,,MATCH,
+GK0219,labs/gaslab/gaslab/rule_engine.py,528,analyser lambda,< 1.19,-,"RULE_COLLISION, RICH_MISFIRE NDIR branch (T-AUD-974, default)",W1743,0.89–1.19,,MATCH,
+GK0220,labs/gaslab/gaslab/rule_engine.py,529,HC,> 1000,ppm,"RULE_COLLISION, RICH_MISFIRE NDIR branch (T-AUD-974, default)",,,,CODE_ONLY,wiki line 65 HC > 1000 ppm (963-Q10); no separate register claim
 GK0221,labs/gaslab/gaslab/resolution.py,553,HC,100 – 150,ppm,"WORN_PISTON_RINGS, idle (963-Q12 rise arm)",W0587,100–150,,MATCH,
 GK0222,labs/gaslab/gaslab/resolution.py,554,HC,< 150,ppm,"WORN_PISTON_RINGS rise arm, idle, no fuel trim (WORN_ENGINE idle band starts at 150)",W0648,150–300,,MATCH,code bound is the WORN_ENGINE idle floor (T-AUD-989 R2)
 GK0223,labs/gaslab/gaslab/resolution.py,558,lambda,0.98 – 1.03,-,"WORN_PISTON_RINGS, 2500 rpm (963-Q12 rise arm)",W0596,0.98–1.03,,MATCH,
