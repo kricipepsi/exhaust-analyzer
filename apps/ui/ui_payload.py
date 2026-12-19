@@ -1462,7 +1462,7 @@ def horizon_meaning(horizon: str) -> str:
 # T-AUD-257 (operator ruling 2026-12-08): full mode needs a HIGH decode, which only a 1990-2010 car in the VIN + DNA
 # database can give; a PARTIAL or NONE decode and every car outside 1990-2010 run in basic mode.
 OUT_OF_ERA_NOTICE = (
-    "Model year outside 1990-2010: no engine data for this car. Basic mode: "
+    "Model year unknown or outside 1990-2010: no engine data for this car. Basic mode: "
     "basic diagnosis from the gas readings and generic OBD data only."
 )
 BASIC_MODE_RESULT_NOTICE = (
