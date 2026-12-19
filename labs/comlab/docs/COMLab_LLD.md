@@ -466,10 +466,10 @@ class DiagnosticVerdict(BaseModel):
 class FaultEnrichment(BaseModel):
     """KG node values projected into the payload.
     Consumer: PRD §5.2."""
-    component_group:           str
-    impacted_subsystems:       list[str]
+    component_group:           Optional[str] = None  # None when the verdict has no description (T-AUD-712)
+    impacted_subsystems:       list[str] = []        # empty when unknown (T-AUD-712)
     mechanical_failure_mode:   str = Field(max_length=280)  # wiki: KG node spec §fault_profile
-    ui_remediation_steps:      list[str] = Field(min_length=1, max_length=8)  # wiki: KG node spec §fault_profile
+    ui_remediation_steps:      list[str] = Field(default_factory=list, max_length=8)  # empty when unknown (T-AUD-712)
     editor_severity_hint:      Optional[FaultEnrichmentSeverity] = None   # see §3.1 decision
 
 

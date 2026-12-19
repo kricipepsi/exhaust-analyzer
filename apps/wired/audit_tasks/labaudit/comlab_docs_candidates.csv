@@ -291,7 +291,7 @@ C0291,docs/COMLab_HLD.md,407,4585fe93ea,NON_DOMAIN,"""see `GAS_WIKI.md` §6 for 
 C0292,docs/COMLab_HLD.md,410,fa242f6fb1,NON_DOMAIN,### 5.2 What a node carries — the consumer-justified field set
 C0293,docs/COMLab_HLD.md,420,47821f7eb4,NON_DOMAIN,| `fault_family` | enum (`FaultFamily`) | `response.diagnostic_verdict.fault_family` | Already in the response shape per `DNALab_TO_COMLab_FLOW.md` §5. KG owns the grouping. |
 C0294,docs/COMLab_HLD.md,423,79a6ece377,,"| `mechanical_failure_mode` | str (≤ 280 chars) | `response.fault_enrichment.mechanical_failure_mode` → UI ""what is happening"" line | Replaces the unstructured `display_headline` for the ""explanation"" slot specifically. |"
-C0295,docs/COMLab_HLD.md,424,76ef3b88c4,,| `ui_remediation_steps` | list[str] (1..8) | `response.fault_enrichment.ui_remediation_steps` → UI numbered steps | Replaces the single `actionable_remediation: str` field with a structured list the UI can render as numbered steps. |
+C0295,docs/COMLab_HLD.md,424,e0ebe16ef5,,"| `ui_remediation_steps` | list[str] (0..8; empty when unknown, T-AUD-712) | `response.fault_enrichment.ui_remediation_steps` → UI numbered steps | Replaces the single `actionable_remediation: str` field with a structured list the UI can render as numbered steps. |"
 C0296,docs/COMLab_HLD.md,425,53ef1008d0,,| `differential_siblings` | list[DifferentialSiblingOut] (0..5) | `fault_atlas_router` Stage B step 9 (`_build_v2_differential_siblings`) + `response.diagnostic_verdict.differential_siblings[]` → UI runner-up panel | Runtime-derived runner-ups (up to 5 ranked `scored_rules` from the v2 registry). |
 C0297,docs/COMLab_HLD.md,434,ec8f0072e5,,and the override path in §4.2 step 7 can change it. A static
 C0298,docs/COMLab_HLD.md,439,c1672cee3e,NON_DOMAIN,current UI consumer in v1; can be added in a future bump if and
@@ -544,7 +544,7 @@ C0559,docs/COMLab_LLD.md,462,49325ea44e,,"confidence_score:         float = Fiel
 C0560,docs/COMLab_LLD.md,463,cb1ce3f7de,,"differential_siblings:    list[DifferentialSiblingOut] = Field(default_factory=list, max_length=5)  # ADR-0011 (cap 5)"
 C0561,docs/COMLab_LLD.md,468,caa5a22224,NON_DOMAIN,"Consumer: PRD §5.2."""""""
 C0562,docs/COMLab_LLD.md,471,cfcdc9d43d,,mechanical_failure_mode:   str = Field(max_length=280)  # wiki: KG node spec §fault_profile
-C0563,docs/COMLab_LLD.md,472,78492ce3d7,,"ui_remediation_steps:      list[str] = Field(min_length=1, max_length=8)  # wiki: KG node spec §fault_profile"
+C0563,docs/COMLab_LLD.md,472,8c49ddbc2d,,"ui_remediation_steps:      list[str] = Field(default_factory=list, max_length=8)  # empty when unknown (T-AUD-712)"
 C0564,docs/COMLab_LLD.md,473,6096df0ead,NON_DOMAIN,editor_severity_hint:      Optional[FaultEnrichmentSeverity] = None   # see §3.1 decision
 C0565,docs/COMLab_LLD.md,477,13d7e7d300,,"kinetic_power_loss_pct:           float = Field(ge=0.0, le=100.0)  # wiki: OBD_VOCABULARY §18 power-loss bands"
 C0566,docs/COMLab_LLD.md,478,a5a58c54fb,,"catalyst_efficiency_index_pct:    Optional[float] = Field(default=None, ge=0.0, le=100.0)  # wiki: OBD_VOCABULARY §19 catalyst index"

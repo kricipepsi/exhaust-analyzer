@@ -418,10 +418,10 @@ strikes any field without one.
 | `fault_id` | str | the v2 registry shim's winning rule (`registry/integration_shim.py`) | Was the v1 join key into the KG (retired, §0). |
 | `fault_name` | str | `response.diagnostic_verdict.fault_name` | Already in `OrchestratorFinalUIOutput`. KG is the authoritative source so registry rows do not duplicate the string. |
 | `fault_family` | enum (`FaultFamily`) | `response.diagnostic_verdict.fault_family` | Already in the response shape per `DNALab_TO_COMLab_FLOW.md` §5. KG owns the grouping. |
-| `component_group` | str | `response.fault_enrichment.component_group` → UI grouping chip | Lets UI group runner-up faults by physical assembly without parsing fault names. |
+| `component_group` | str or null (null when unknown, T-AUD-712) | `response.fault_enrichment.component_group` → UI grouping chip | Lets UI group runner-up faults by physical assembly without parsing fault names. |
 | `impacted_subsystems` | list[str] | `response.fault_enrichment.impacted_subsystems` → UI badge list | Lets UI render "this fault touches X, Y, Z" badges. |
 | `mechanical_failure_mode` | str (≤ 280 chars) | `response.fault_enrichment.mechanical_failure_mode` → UI "what is happening" line | Replaces the unstructured `display_headline` for the "explanation" slot specifically. |
-| `ui_remediation_steps` | list[str] (1..8) | `response.fault_enrichment.ui_remediation_steps` → UI numbered steps | Replaces the single `actionable_remediation: str` field with a structured list the UI can render as numbered steps. |
+| `ui_remediation_steps` | list[str] (0..8; empty when unknown, T-AUD-712) | `response.fault_enrichment.ui_remediation_steps` → UI numbered steps | Replaces the single `actionable_remediation: str` field with a structured list the UI can render as numbered steps. |
 | `differential_siblings` | list[DifferentialSiblingOut] (0..5) | `fault_atlas_router` Stage B step 9 (`_build_v2_differential_siblings`) + `response.diagnostic_verdict.differential_siblings[]` → UI runner-up panel | Runtime-derived runner-ups (up to 5 ranked `scored_rules` from the v2 registry). |
 
 **Fields explicitly rejected during this design pass** (no consumer
