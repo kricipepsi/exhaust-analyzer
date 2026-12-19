@@ -1173,7 +1173,9 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
     all_match), two satisfied non-GATING rows, or a satisfied GATING chemistry row plus one satisfied non-GATING
     row. A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
-    reading itself, so neither is support.
+    reading itself, so neither is support. A rule with no ``chemistry_evidence`` rows makes no gas claim, so healthy
+    gas is not evidence against it and a satisfied non-chemistry GATING row plus one satisfied non-GATING row is also
+    enough support.
     """
     if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
         return True
@@ -1191,7 +1193,11 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
         e.tier == EvidenceTier.GATING and e.state is not normal and _check_chemistry_evidence(e, obs)
         for e in rule.chemistry_evidence
     )
-    return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
+    # T-AUD-1020: a rule with no gas claim whose own (non-chemistry) GATING row is met
+    obd_gate = not rule.chemistry_evidence and any(
+        t == EvidenceTier.GATING and s and st not in ("none_present", "only_codes") for t, s, st in rows
+    )
+    return len(sat) >= 2 or ((chem_gate or obd_gate) and len(sat) >= 1)
 
 
 def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:

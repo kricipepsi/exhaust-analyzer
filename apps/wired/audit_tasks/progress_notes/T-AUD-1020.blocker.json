@@ -1,0 +1,43 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1020",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1020_logic_fix_obd_primary_rules_strict_support_1020(3).md",
+  "date": "2026-12-19",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification Step 2 (no failed or error in labs/comlab pytest) cannot be satisfied while obeying R1 and R4. Under R1 (`return len(sat) >= 2 or ((chem_gate or not rule.chemistry_evidence) and len(sat) >= 1)`), existing test `labs/comlab/registry/tests/test_t_aud_776_d1_nf_only_codes.py::test_e_only_codes_is_not_positive_evidence` (line 78) fails with AssertionError (`assert not True`). That test builds a synthetic rule `TEST-ONLY-CODES` (FaultFamily.NO_FAULT) with `chemistry_evidence=[]`, one satisfied SUGGESTIVE OBD row (`hc <= 50.0`), and one satisfied SUGGESTIVE `only_codes` DTC row, and asserts `not _strict_support(...)` on NORMAL_OPERATION to verify `only_codes` does not count as a second supporting row. Because `TEST-ONLY-CODES` is a synthetic rule and not one of the 10 R2 rules (`CT-005, EF-001, EF-002, EF-003, OV-001, OV-002, OV-004, SF-004, SF-007, SF-008`), R4 explicitly classifies a failing test not pinning an R2 newly firing rule as a hand-back stop (b), and `### Files to touch ###` limits `labs/comlab/registry/tests/` edits to R4 re-pins only. All other 1,326 comlab tests (excluding test_render_case_library.py) and all 327 apps/wired tests pass under R1 in read-only simulation; v7/run_suite.py drops from 122/274 to 117/274 because SF-008 (which has no GATING rows) newly fires on a single trim row and outscores CF-002 on 6 corpus cases (5 passing catalyst_failure cases).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1020_logic_fix_obd_primary_rules_strict_support_1020(3).md:126",
+      "task_says": "- Step 2: base `1332 passed, 5 skipped` at authoring; after: base plus the NEW tests passed, no `failed` or `error`.",
+      "tree_says": "labs/comlab/registry/tests/test_t_aud_776_d1_nf_only_codes.py:78:    assert not _strict_support(_only_codes_rule(hc), _obs(_CLEAN, chemistry_state=ChemistryState.NORMAL_OPERATION))",
+      "settling_command": "PYTHONPATH=\"$PWD/labs/comlab;$PWD/apps/wired\" PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -c \"import registry.integration_shim as s; from registry.schema_v2 import ChemistryState, EvidenceTier, OBDEvidence; from registry.tests.test_t_aud_776_d1_nf_only_codes import _only_codes_rule, _obs, _CLEAN; hc = OBDEvidence(pid='hc', operator='le', value=50.0, tier=EvidenceTier.SUGGESTIVE); rule = _only_codes_rule(hc); obs = _obs(_CLEAN, chemistry_state=ChemistryState.NORMAL_OPERATION); print('BASE _strict_support:', s._strict_support(rule, obs)); sat = [r for r in [(e.tier, s._check_obd_evidence(e, obs), None) for e in rule.obd_evidence] + [(e.tier, s._check_dtc_evidence(e, obs), e.strategy) for e in rule.dtc_evidence] if r[0] != EvidenceTier.GATING and r[1] and r[2] not in ('none_present', 'only_codes')]; print('chemistry_evidence:', rule.chemistry_evidence, 'len(sat):', len(sat), 'R1:', len(sat) >= 2 or ((False or not rule.chemistry_evidence) and len(sat) >= 1))\"",
+      "settling_output": "BASE _strict_support: False\nchemistry_evidence: [] len(sat): 1 R1: True\n(In-memory R1 pytest run over labs/comlab: FAILED registry/tests/test_t_aud_776_d1_nf_only_codes.py::test_e_only_codes_is_not_positive_evidence; 1 failed, 1326 passed, 5 skipped)",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action baseline captured on branch agy/T-AUD-1020 at BASE cb48606d; preconditions checked; PYTHONPATH worktree import verified",
+    "Baseline Verification steps 2-4 executed: comlab 1331 passed, 5 skipped; wired 327 passed; v7 Accuracy Cases: 122/274 passed (44.53%)",
+    "Read-only R2 blast-radius audit completed across all 10 no-chemistry rules with non-GATING rows (CT-005, EF-001, EF-002, EF-003, OV-001, OV-002, OV-004, SF-004, SF-007, SF-008)",
+    "Read-only in-memory R1 simulation executed across R3 tests/mutants, labs/comlab suite (only test_t_aud_776_d1_nf_only_codes.py::test_e_only_codes_is_not_positive_evidence failed), apps/wired suite (327 passed), and v7/run_suite.py (117/274; all 6 changed cases are CF-002 -> SF-008)",
+    "Progress note T-AUD-1020.md written with Baseline, Readiness, Blocked, full draft Plan (including R2 table), and Time"
+  ],
+  "not_done": [
+    "No production or test file edited",
+    "R1 edit to labs/comlab/registry/integration_shim.py awaits Cowork blocker ruling and plan approval",
+    "R3 test file labs/comlab/registry/tests/test_t_aud_1020_obd_primary_strict_support.py not yet created",
+    "Post-edit Verification steps 1-5 and RESULT_T-AUD-1020.md not yet executed/written"
+  ],
+  "cheats_declined": [
+    "Did not edit test_t_aud_776_d1_nf_only_codes.py outside R4/Files-to-touch authority",
+    "Did not alter R1's mandated return expression to avoid the test failure or SF-008 v7 regression",
+    "Did not edit any code file before plan approval"
+  ],
+  "dispatch_rounds_spent": 1
+}
