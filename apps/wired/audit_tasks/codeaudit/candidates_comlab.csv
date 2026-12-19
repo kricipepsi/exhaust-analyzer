@@ -2073,7 +2073,7 @@ K3777,labs/comlab/registry/rules/vacuum_leak.json,104,ec385b6293,NON_DOMAIN,"""D
 K3778,labs/comlab/registry/rules/vacuum_leak.json,108,a1381a8dfa,NON_DOMAIN,"""rule_id"": ""VL-003"","
 K3779,labs/comlab/registry/rules/vacuum_leak.json,110,e785ea80a8,NON_DOMAIN,"""description"": ""Large-bore vacuum leak \u2014 extreme MAP elevation at idle (near atmospheric) with LEAN_MIXTURE chemistry and very high fuel trims"","
 K3780,labs/comlab/registry/rules/vacuum_leak.json,115,9de51da520,NON_DOMAIN,"""wiki_ref"": ""GAS_VOCABULARY \u00a73"""
-K3781,labs/comlab/registry/rules/vacuum_leak.json,122,6555f00168,,"""value"": 50.0,"
+K3781,labs/comlab/registry/rules/vacuum_leak.json,122,6c7b1b2477,,"""value"": 80.0,"
 K3782,labs/comlab/registry/rules/vacuum_leak.json,125,8a82f83549,NON_DOMAIN,"""wiki_ref"": ""OBD_VOCABULARY \u00a73"""
 K3783,labs/comlab/registry/rules/vacuum_leak.json,128,6a48612a30,NON_DOMAIN,"""pid"": ""longft1"","
 K3784,labs/comlab/registry/rules/vacuum_leak.json,130,dceabd74f9,,"""value"": 15.0,"

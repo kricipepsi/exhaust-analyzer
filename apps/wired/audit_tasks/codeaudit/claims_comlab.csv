@@ -558,7 +558,7 @@ CK0683,K3767,labs/comlab/registry/rules/vacuum_leak.json,78,shrtft1,≥ 3.0,%,"V
 CK0684,K3772,labs/comlab/registry/rules/vacuum_leak.json,95,rule base_weight,0.75,score,VL-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0685,K3773,labs/comlab/registry/rules/vacuum_leak.json,97,rule confidence_ceiling,0.8,score,VL-002,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
 CK0686,K3774,labs/comlab/registry/rules/vacuum_leak.json,99,,,,,NON_DOMAIN,,,
-CK0687,K3781,labs/comlab/registry/rules/vacuum_leak.json,122,map_kpa,> 50.0,kPa,"VL-003 LEAN_MIXTURE, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §3,,
+CK0687,K3781,labs/comlab/registry/rules/vacuum_leak.json,122,map_kpa,> 80.0,kPa,"VL-003 LEAN_MIXTURE, GATING",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §3; answer 30 (T-AUD-998),,
 CK0688,K3784,labs/comlab/registry/rules/vacuum_leak.json,130,longft1,≥ 15.0,%,"VL-003 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0689,K3787,labs/comlab/registry/rules/vacuum_leak.json,138,shrtft1,≥ 10.0,%,"VL-003 LEAN_MIXTURE, SUGGESTIVE",DIAGNOSTIC_THRESHOLD,OBD_VOCABULARY §2,,
 CK0690,K3789,labs/comlab/registry/rules/vacuum_leak.json,144,rule base_weight,0.85,score,VL-003,INTERNAL_PARAMETER,GAS_VOCABULARY §3,,
