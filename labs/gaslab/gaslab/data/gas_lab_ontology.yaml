@@ -446,7 +446,7 @@ faults:
     signature:
       hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.23 — > 500 ppm persists across RPM, vocab: GAS_VOCABULARY §10.1 severe_misfire
       co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.23 — variable across sub-modes
-      co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.23 — variable; λ mismatch
+      co2: { min: 0.0, max: 16.0 }  # T-AUD-1036 (answer 29, 1036-Q01): oil burning leaves combustion intact, CO2 stays in the healthy warm-idle band 14.0–16.0 %
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.23 — variable
       nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.23 — variable
       lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.23 — variable; λ mismatch
