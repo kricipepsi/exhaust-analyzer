@@ -1,0 +1,35 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-898",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-898_logic_fix_trim_band_fast_idle_898(2).md",
+  "date": "2026-12-19",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "Success criterion 2 requires R4(b) to pass on BASE, but R4(b) asserts sig.trim.profile == 'ABSTAIN' at STRESS_IDLE, which is DeltaEngine._TRIM_BAND on BASE (returns 'VACUUM_LEAK').",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-898_logic_fix_trim_band_fast_idle_898(2).md:72",
+      "task_says": "2. NEW (a) fails on `BASE`; (b) passes on `BASE`.",
+      "tree_says": "    _TRIM_BAND = EngineStateBucket.STRESS_IDLE  # wiki: delta-relations/01 — ΔTrim @ STRESS_IDLE (VIN stress_idle_rpm_target ±10 %)",
+      "settling_command": "(cd labs/comlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -v tests/unit/test_t_aud_898_trim_band_fast_idle.py)",
+      "settling_output": "FAILED tests/unit/test_t_aud_898_trim_band_fast_idle.py::test_fast_idle_evaluates_both_trim_and_gas_profiles (assert 'ABSTAIN' != 'ABSTAIN'); FAILED tests/unit/test_t_aud_898_trim_band_fast_idle.py::test_stress_idle_abstains_on_trim_profile (assert 'VACUUM_LEAK' == 'ABSTAIN')",
+      "severity": "soft",
+      "chosen_interpretation": "Implement R4(b) literally (STRESS_IDLE -> sig.trim.profile == 'ABSTAIN'), recording that both R4(a) and R4(b) fail on BASE and both pass after R1; Cowork can verify from the recorded BASE and post-R1 outputs without data loss or rework.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, and baseline Verification steps 2-4 on BASE db891055",
+    "Wrote Readiness challenge in progress note",
+    "Wrote R4 test and confirmed red gate on BASE"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not weaken R4(b) or substitute a different bucket to force it to pass on BASE"
+  ],
+  "dispatch_rounds_spent": 1
+}

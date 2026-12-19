@@ -452,7 +452,7 @@ class SecondOperatingPointFrame(BaseModel):
 
     Per-signal bands (the frame carries its own ``rpm_state_bucket`` so each check can ABSTAIN on
     a band mismatch rather than differencing against a baseline measured at a different RPM):
-      - ΔTrim is validated against ``STRESS_IDLE`` (VIN ``stress_idle_rpm_target`` ±10 %).      # wiki: delta-relations/01
+      - ΔTrim is validated against ``REGULATORY_HIGH_IDLE`` (~2500 rpm, T-AUD-898).      # wiki: delta-relations/01
       - Δgas / ΔO2 are validated against ``REGULATORY_HIGH_IDLE``.   # wiki: delta-relations/07
 
     Mirror-typed over the JSON boundary — no cross-lab imports. The emitters stay stateless and

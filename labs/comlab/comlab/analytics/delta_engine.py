@@ -19,7 +19,7 @@ Diagnostic order (mandatory — `delta-relations/06`):
        branching on air-metering / induction *creates* misclassifications.
     2. validity gate — vsum 14-18 % / dilution / RPM-settle must hold on BOTH
        frames before a delta is trusted (`delta-relations/08`).
-    3. per-signal band checks — ΔTrim is only read at STRESS_IDLE; Δgas/ΔO₂ only
+    3. per-signal band checks — ΔTrim is only read at REGULATORY_HIGH_IDLE (~2500 rpm); Δgas/ΔO₂ only
        at REGULATORY_HIGH_IDLE; a band mismatch ABSTAINS rather than differencing
        against a baseline measured at a different RPM (SWEEP_MANIFEST §7).
 
@@ -155,7 +155,7 @@ class DeltaEngine:
     """
 
     # -- per-signal bands (SWEEP_MANIFEST §7 — do not silently mix) --
-    _TRIM_BAND = EngineStateBucket.STRESS_IDLE  # wiki: delta-relations/01 — ΔTrim @ STRESS_IDLE (VIN stress_idle_rpm_target ±10 %)
+    _TRIM_BAND = EngineStateBucket.REGULATORY_HIGH_IDLE  # T-AUD-898 (answer 30, 898-Q01): ΔTrim @ fast idle ~2500 rpm, same frame as Δgas
     _GAS_BAND = EngineStateBucket.REGULATORY_HIGH_IDLE  # wiki: delta-relations/07 — Δgas @ ~2500
 
     # -- ΔTrim profile thresholds (delta-relations/02-05; trims in %) --
@@ -380,7 +380,7 @@ class DeltaEngine:
         return True, "valid"
 
     # ------------------------------------------------------------------
-    # Step 3a — ΔTrim (delta-relations/01-05); validated @ STRESS_IDLE
+    # Step 3a — ΔTrim (delta-relations/01-05); validated @ REGULATORY_HIGH_IDLE (~2500 rpm)
     # ------------------------------------------------------------------
 
     @staticmethod
@@ -390,7 +390,7 @@ class DeltaEngine:
         arch: ArchitectureGateVerdict,
     ) -> DeltaTrimResult:
         """ΔTrim = TotalTrim(elevated) − TotalTrim(low), architecture-gated."""
-        # Per-signal band: ΔTrim is only defined at STRESS_IDLE (VIN stress_idle_rpm_target ±10 %).
+        # Per-signal band: ΔTrim is only defined at REGULATORY_HIGH_IDLE (~2500 rpm).
         if frame.rpm_state_bucket != DeltaEngine._TRIM_BAND:
             return DeltaTrimResult(profile="ABSTAIN")  # wiki: SWEEP_MANIFEST §7 — band mismatch
 
