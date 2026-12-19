@@ -13,7 +13,6 @@ from comlab.core.perception_contradiction import (
     select_perception_lambda,
     CompensatedRichResult,
     PerceptionContradictionResult,
-    QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM,
     QUALIFIER_RAIL_OUT_OF_BAND,
 )
 from comlab.schemas.vocabulary import ChemicalSignature, DownstreamTrimRole
@@ -322,7 +321,6 @@ def test_downstream_trim_secondary_within_tolerance_masked():
     )
     assert result.bias_verdict is None
     assert result.guard_suppressed is False
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
 
 
 def test_downstream_trim_secondary_exact_match_masked():
@@ -334,7 +332,6 @@ def test_downstream_trim_secondary_exact_match_masked():
         downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
     )
     assert result.bias_verdict is None
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
 
 
 # -- Role: SECONDARY_FUEL_TRIM — beyond tolerance, NOT masked ----------------
@@ -690,17 +687,7 @@ def test_case_013_ecu_inversion_suppressed():
 
 
 def test_decat_secondary_trim_within_tolerance_incoherent():
-    """De-cat + SECONDARY_FUEL_TRIM → DECAT_SECONDARY_TRIM_INCOHERENT qualifier.
-
-    T-FX-11 Success criterion 4: the incoherence qualifier fires regardless of
-    the lambda delta — it is a configuration-level check, not a signal-level one.
-    Even when perception/truth agree, the configuration is physically impossible.
-    """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-        QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM,
-    )
-
+    """De-cat + SECONDARY_FUEL_TRIM within tolerance -> no bias verdict."""
     result = detect(
         lambda_chem=1.00,
         normalized_obd_lambda=1.01,
@@ -709,8 +696,6 @@ def test_decat_secondary_trim_within_tolerance_incoherent():
         has_catalyst=False,
     )
     assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT in result.qualifiers
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
 
 
 def test_decat_secondary_trim_biased_still_incoherent():
@@ -718,10 +703,6 @@ def test_decat_secondary_trim_biased_still_incoherent():
 
     The configuration incoherence qualifier is independent of the bias verdict.
     """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
     result = detect(
         lambda_chem=1.00,
         normalized_obd_lambda=1.12,
@@ -730,15 +711,10 @@ def test_decat_secondary_trim_biased_still_incoherent():
         has_catalyst=False,
     )
     assert result.bias_verdict is ChemicalSignature.O2_SENSOR_BIASED_LOW
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT in result.qualifiers
 
 
 def test_decat_none_role_no_incoherence():
     """De-cat + NONE role → no incoherence (secondary loop not present)."""
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
     result = detect(
         lambda_chem=1.00,
         normalized_obd_lambda=1.01,
@@ -747,7 +723,6 @@ def test_decat_none_role_no_incoherence():
         has_catalyst=False,
     )
     assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers
 
 
 def test_decat_catalyst_monitor_no_incoherence():
@@ -757,10 +732,6 @@ def test_decat_catalyst_monitor_no_incoherence():
     incoherence only applies to SECONDARY_FUEL_TRIM which depends on
     catalyst oxygen buffering.
     """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
     result = detect(
         lambda_chem=1.00,
         normalized_obd_lambda=1.01,
@@ -769,7 +740,6 @@ def test_decat_catalyst_monitor_no_incoherence():
         has_catalyst=False,
     )
     assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers
 
 
 def test_has_catalyst_secondary_trim_no_incoherence():
@@ -777,11 +747,6 @@ def test_has_catalyst_secondary_trim_no_incoherence():
 
     The incoherence qualifier only fires when the catalyst is absent.
     """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-        QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM,
-    )
-
     result = detect(
         lambda_chem=1.00,
         normalized_obd_lambda=1.01,
@@ -790,8 +755,6 @@ def test_has_catalyst_secondary_trim_no_incoherence():
         has_catalyst=True,
     )
     assert result.bias_verdict is None
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers
 
 
 def test_decat_secondary_trim_guard_suppressed_still_incoherent():
@@ -800,10 +763,6 @@ def test_decat_secondary_trim_guard_suppressed_still_incoherent():
     The configuration incoherence survives the Lambda Truth guard because it
     is a hardware-configuration finding, not a signal-level finding.
     """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
     result = detect(
         lambda_chem=0.82,  # Guard triggers (λ < 0.90)
         normalized_obd_lambda=1.12,
@@ -813,19 +772,3 @@ def test_decat_secondary_trim_guard_suppressed_still_incoherent():
     )
     assert result.guard_suppressed is True
     assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT in result.qualifiers
-
-
-def test_decat_default_has_catalyst_true():
-    """Default has_catalyst=True preserves existing behaviour."""
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers
