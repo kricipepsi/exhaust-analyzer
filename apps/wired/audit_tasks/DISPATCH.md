@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1053` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | test kr1 oracle full signature 1053 |
+| `T-AUD-998` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix vl003 near atmospheric gate 998 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1053` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The KR1 test's inside oracle counts a box as containing a point only when the point could be that fault for the classifier's inputs: all five gas ranges, the signature lambda range, the box's DNA gate
-  `repo\apps\wired\audit_tasks/T-AUD-1053_test_kr1_oracle_full_signature_1053(2).md`
+**`T-AUD-998` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — VL-003 (large-bore vacuum leak, "near atmospheric" MAP) scores only on LEAN_MIXTURE chemistry and only when MAP is near atmospheric (above 80 kPa), not at the 50 kPa "elevated MAP" value it shares wit
+  `repo\apps\wired\audit_tasks/T-AUD-998_logic_fix_vl003_near_atmospheric_gate_998(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1053
+- **2/5** — 1: T-AUD-998
