@@ -88,4 +88,6 @@ def test_sf009_dtc_rows_exact() -> None:
     """T-AUD-871 (T-AUD-776 D7) re-pin: SF-009 keeps its circuit-DTC row and abstains on the heater DTC P0053."""
     rule = next(r for r in json.loads(_RULES.read_text(encoding="utf-8"))["rules"] if r["rule_id"] == "SF-009")
     rows = [(set(e["dtc_codes"]), e["strategy"], e["tier"]) for e in rule.get("dtc_evidence", [])]
-    assert rows == [({"P0131", "P0134"}, "any_match", "SUGGESTIVE"), ({"P0053"}, "none_present", "GATING")]
+    # T-AUD-1040 re-pin (Cowork): SF-009 abstains on every B1S1 heater DTC (SAE J2012).
+    heater = {"P0030", "P0031", "P0032", "P0053", "P0135"}
+    assert rows == [({"P0131", "P0134"}, "any_match", "SUGGESTIVE"), (heater, "none_present", "GATING")]
