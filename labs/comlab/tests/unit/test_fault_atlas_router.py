@@ -366,7 +366,7 @@ def test_route_populates_performance_analytics(router_v2: FaultAtlasRouter) -> N
 
 
 def test_route_populates_fault_enrichment(router_v2: FaultAtlasRouter) -> None:
-    """route() includes fault enrichment for the winning fault."""
+    """route() includes fault enrichment without emitting the 'engine' placeholder (T-AUD-712)."""
     req = _make_request(
         chemical_state="IGNITION_MISFIRE",
         horizon="HORIZON_MODERN",
@@ -375,8 +375,9 @@ def test_route_populates_fault_enrichment(router_v2: FaultAtlasRouter) -> None:
         short_term_ft1=18.0,
     )
     result = router_v2.route(_sanitized(req))
-    assert result.fault_enrichment.component_group
-    assert len(result.fault_enrichment.ui_remediation_steps) >= 1
+    assert result.fault_enrichment.mechanical_failure_mode
+    assert result.fault_enrichment.component_group is None
+    assert result.fault_enrichment.ui_remediation_steps != ["See diagnostic verdict for next steps."]
 
 
 def test_obd_live_data_payload_mirrors_named_obd_evidence() -> None:

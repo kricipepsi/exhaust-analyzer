@@ -1077,13 +1077,15 @@ with col_verdict:
 
             # Knowledge graph enrichment details
             with st.expander("🔬 Knowledge Graph Enrichment", expanded=True):
-                st.markdown(f"**Component Group:** `{enrichment.component_group}`")
+                if enrichment.component_group:
+                    st.markdown(f"**Component Group:** `{enrichment.component_group}`")
                 if enrichment.impacted_subsystems:  # PRD 5.2 badge list; T-AUD-10d
                     st.markdown("**Impacted Subsystems:** " + " ".join(f"`{s}`" for s in enrichment.impacted_subsystems))
                 st.markdown(f"**Mechanical Failure Mode:** {enrichment.mechanical_failure_mode}")
-                st.markdown("**UI Remediation Steps:**")
-                for step in enrichment.ui_remediation_steps:
-                    st.write(f"- {step}")
+                if enrichment.ui_remediation_steps:
+                    st.markdown("**UI Remediation Steps:**")
+                    for step in enrichment.ui_remediation_steps:
+                        st.write(f"- {step}")
 
             # Performance analytics details
             with st.expander("📊 Performance & Perception Analytics", expanded=False):

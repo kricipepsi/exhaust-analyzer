@@ -1579,7 +1579,7 @@ def _translate_to_output(
             "confidence": clamped_score,
         }
         mechanical_failure_mode = verdict["fault_name"][:280]  # wiki: v1 mechanical_failure_mode 280-char cap
-        ui_remediation_steps = ["See diagnostic verdict for next steps."]
+        ui_remediation_steps = []
 
     return {
         "session_id": session_id,
@@ -1599,7 +1599,7 @@ def _translate_to_output(
             "severity_level": severity,
         },
         "fault_enrichment": {
-            "component_group": "engine",
+            "component_group": None,
             "impacted_subsystems": [],
             "mechanical_failure_mode": mechanical_failure_mode,
             "ui_remediation_steps": ui_remediation_steps,

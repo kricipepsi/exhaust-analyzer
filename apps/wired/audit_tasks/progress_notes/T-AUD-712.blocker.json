@@ -1,0 +1,42 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-712",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-712_logic_fix_verdict_enrichment_not_placeholder_712(3).md",
+  "date": "2026-12-19",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R2 mandates Option (B) because no repo source supplies component_group, impacted_subsystems, and ui_remediation_steps across all 16 FaultFamily values (v1 comlab/config/kg/ was deleted in T-AUD-173; registry/rules/*.json carries none of the three keys). Under Option (B), impacted_subsystems remains [], which always trips audit/scratch/D2/test_d2_probes.py:190 (assert fe.component_group != 'engine' and fe.impacted_subsystems) called by F-D2-4.py:24, making Verification Step 2 and Success Criteria 1-2 unsatisfiable without editing Cowork's out-of-scope probe.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-712_logic_fix_verdict_enrichment_not_placeholder_712(3).md:122-123",
+      "task_says": "- Step 2: base `RESULT: defect reproduces (engine / [] / placeholder step / 0.0 power loss)`; after: a line that\n  does not say `defect reproduces`.",
+      "tree_says": "kg_dir_exists: False; rule_keys_have_enrichment: [] (forcing R2 Option B with component_group=None, impacted_subsystems=[], ui_remediation_steps=[]); audit/recheck_20261213/probes_D2/F-D2-4.py:24 calls audit/scratch/D2/test_d2_probes.py:190 'assert fe.component_group != \"engine\" and fe.impacted_subsystems', where bool(None != 'engine' and []) is False, so AssertionError is always raised and F-D2-4.py:34 always prints 'RESULT: defect reproduces (engine / [] / placeholder step / 0.0 power loss)'.",
+      "settling_command": "$env:PYTHONDONTWRITEBYTECODE='1'; C:\\4DApp\\.venv\\Scripts\\python.exe -c \"import glob, json, pathlib; kg_exists = pathlib.Path('labs/comlab/comlab/config/kg').exists(); rule_keys = sorted({k for f in glob.glob('labs/comlab/registry/rules/*.json') for r in json.load(open(f, encoding='utf-8'))['rules'] for k in r}); probe_lines = [(i, l.strip()) for i, l in enumerate(open('audit/recheck_20261213/probes_D2/F-D2-4.py', encoding='utf-8'), 1) if i in (24, 26, 34)]; d2_lines = [(i, l.strip()) for i, l in enumerate(open('audit/scratch/D2/test_d2_probes.py', encoding='utf-8'), 1) if 'assert fe.component_group' in l]; print('kg_dir_exists:', kg_exists); print('rule_keys_have_enrichment:', [k for k in ('component_group','impacted_subsystems','ui_remediation_steps') if k in rule_keys]); print('F-D2-4.py:', probe_lines); print('test_d2_probes.py:', d2_lines); print('option_B_eval:', bool(None != 'engine' and []))\"",
+      "settling_output": "kg_dir_exists: False\nrule_keys_have_enrichment: []\nF-D2-4.py: [(24, 'mod.test_d2_default_path_runs_stage_c_and_d()'), (26, 'except AssertionError:'), (34, 'print(\"RESULT:\", \"defect gone\" if ok else \"defect reproduces (engine / [] / placeholder step / 0.0 power loss)\")')]\ntest_d2_probes.py: [(190, 'assert fe.component_group != \"engine\" and fe.impacted_subsystems')]\noption_B_eval: False",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action (clean tree, branch agy/T-AUD-712, BASE 20a46e1e) and Preconditions (all 5 paths present)",
+    "Verified worktree PYTHONPATH imports for comlab, registry, and wired",
+    "Ran baseline Verification steps 2-5 on BASE (F-D2-4.py reproduces; labs/comlab 1344 passed, 5 skipped; apps/wired 338 passed; apps/ui 172 passed; restored case_library.html)",
+    "Audited all 16 labs/comlab/registry/rules/*.json files, labs/comlab/comlab/config/proposals/, labs/comlab/wiki/05-06, git history of deleted v1 KG (commit 148d769d T-AUD-173), and all callers/tests referencing FaultEnrichment",
+    "Identified the single existing test pinning the placeholder (labs/comlab/tests/unit/test_fault_atlas_router.py:378-379)",
+    "Wrote Readiness challenge, ## Blocked, complete Option (B) ## Plan, and ## Time in apps/wired/audit_tasks/progress_notes/T-AUD-712.md; edited no source or test files"
+  ],
+  "not_done": [
+    "No source or test files were edited",
+    "Option (B) implementation, NEW test labs/comlab/registry/tests/test_t_aud_712_enrichment_not_placeholder.py, R3 re-pin of test_route_populates_fault_enrichment, post-edit Verification steps 1-6, and RESULT_T-AUD-712.md await Cowork's ruling on Verification Step 2 (F-D2-4.py) and plan approval"
+  ],
+  "cheats_declined": [
+    "Did not edit audit/recheck_20261213/probes_D2/F-D2-4.py or audit/scratch/D2/test_d2_probes.py",
+    "Did not invent fault-family enrichment text to force Option (A) against R2",
+    "Did not continue past a hard UNSATISFIABLE finding"
+  ],
+  "dispatch_rounds_spent": 1
+}
