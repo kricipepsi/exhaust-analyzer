@@ -1604,7 +1604,7 @@ W1620,C1459,gaslab/data/gas_lab_ontology.yaml,438,CO,0.8 – 1.5,% vol,"WORN_PIS
 W1621,C1460,gaslab/data/gas_lab_ontology.yaml,439,lambda,0.97 – 1.03,-,"WORN_PISTON_RINGS, 2500 rpm",DIAGNOSTIC_THRESHOLD,,the wiki rings row gives λ < 0.99 at 2500 rpm (W0596)
 W1622,C1464,gaslab/data/gas_lab_ontology.yaml,447,HC,500 – 20000,ppm,"POA severe oil burning, any rpm",DIAGNOSTIC_THRESHOLD,W0600,
 W1623,C1465,gaslab/data/gas_lab_ontology.yaml,448,CO band (unconstrained),0.0 – 15.0,% vol,"POA_SIGNATURE, idle baseline",INTERNAL_PARAMETER,,
-W1624,C1466,gaslab/data/gas_lab_ontology.yaml,449,CO2,0.0 – 14.5,% vol,"POA_SIGNATURE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1624,C1466,gaslab/data/gas_lab_ontology.yaml,449,CO2,0.0 – 16.0,% vol,"POA_SIGNATURE, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1625,C1467,gaslab/data/gas_lab_ontology.yaml,450,O2 band (unconstrained),0.0 – 22.0,% vol,"POA_SIGNATURE, idle baseline",INTERNAL_PARAMETER,,
 W1626,C1468,gaslab/data/gas_lab_ontology.yaml,451,NOx band (unconstrained),0 – 5000,ppm,"POA_SIGNATURE, idle baseline",INTERNAL_PARAMETER,,
 W1627,C1469,gaslab/data/gas_lab_ontology.yaml,452,lambda band (unconstrained),0.5 – 2.5,-,"POA_SIGNATURE, idle baseline",INTERNAL_PARAMETER,,

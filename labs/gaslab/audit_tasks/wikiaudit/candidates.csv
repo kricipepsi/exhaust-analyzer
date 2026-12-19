@@ -1462,7 +1462,7 @@ C1462,gaslab/data/gas_lab_ontology.yaml,443,4b273680d5,NON_DOMAIN,"citation: ""G
 C1463,gaslab/data/gas_lab_ontology.yaml,445,8776b52e6c,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.23 — catch-all for lower-RPM artefacts
 C1464,gaslab/data/gas_lab_ontology.yaml,447,498b9fda52,,"hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.23 — > 500 ppm persists across RPM, vocab: GAS_VOCABULARY §10.1 severe_misfire"
 C1465,gaslab/data/gas_lab_ontology.yaml,448,a6b6fef1dd,,"co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.23 — variable across sub-modes"
-C1466,gaslab/data/gas_lab_ontology.yaml,449,3e36489cb0,,"co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.23 — variable; λ mismatch"
+C1466,gaslab/data/gas_lab_ontology.yaml,449,fa158b8ebd,,"co2: { min: 0.0, max: 16.0 }  # T-AUD-1036 (answer 29, 1036-Q01): oil burning leaves combustion intact, CO2 stays in the healthy warm-idle band 14.0–16.0 %"
 C1467,gaslab/data/gas_lab_ontology.yaml,450,6233ae6b24,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.23 — variable"
 C1468,gaslab/data/gas_lab_ontology.yaml,451,25ce95b03b,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.23 — variable"
 C1469,gaslab/data/gas_lab_ontology.yaml,452,ab3aef0b5b,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.23 — variable; λ mismatch"
