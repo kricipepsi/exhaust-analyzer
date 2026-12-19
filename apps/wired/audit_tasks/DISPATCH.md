@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-998` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix vl003 near atmospheric gate 998 |
+| `T-AUD-704` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix pfi upstream o2 narrowband 704 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-998` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — VL-003 (large-bore vacuum leak, "near atmospheric" MAP) scores only on LEAN_MIXTURE chemistry and only when MAP is near atmospheric (above 80 kPa), not at the 50 kPa "elevated MAP" value it shares wit
-  `repo\apps\wired\audit_tasks/T-AUD-998_logic_fix_vl003_near_atmospheric_gate_998(2).md`
+**`T-AUD-704` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A model-year 2001-2010 port-injection petrol car with no `o2_type` hint gets a NARROWBAND upstream O2 sensor, not WIDEBAND_AFR.
+  `repo\apps\wired\audit_tasks/T-AUD-704_logic_fix_pfi_upstream_o2_narrowband_704(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-998
+- **2/5** — 1: T-AUD-704
