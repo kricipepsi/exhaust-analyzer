@@ -530,8 +530,9 @@ class FaultAtlasRouter:
         # any verdict on this path too; it reads only the request's DTC block.
         v2_result = OrchestratorFinalUIOutput(**v2_output)
         if isinstance(_req, OrchestratorInboundRequest) and _req.gas_lab_output is not None:
-            # T-AUD-671 D11: Stage D (wiki 07 §STAGE_D) quantifies the verdict; only its power loss replaces the shim's
-            # fixed 0.0 (severity and catalyst index stay the shim's, T-AUD-824 C1/C2; absent gas is T-AUD-922).
+            # T-AUD-671 D11: Stage D (wiki 07 §STAGE_D) quantifies the verdict; power loss and catalyst index
+            # replace the shim's placeholders (severity stays the shim's, T-AUD-824 C2; catalyst index copied
+            # per T-AUD-1000 R5; absent gas is T-AUD-922).
             # Absent vehicle_dna / perception result: compute()'s own defaults (lld: §7); the aggregator overwrites both
             # perception fields after route().
             perception = sanitized.get("perception_result")
@@ -539,7 +540,13 @@ class FaultAtlasRouter:
                 _req,
                 cylinder_count=_req.metadata.cylinder_count,
                 downstream_o2_present=(
-                    _req.vehicle_dna.vin_dna.emissions.downstream_o2_present if _req.vehicle_dna is not None else False
+                    _req.downstream_o2_present
+                    if _req.downstream_o2_present is not None
+                    else (
+                        _req.vehicle_dna.vin_dna.emissions.downstream_o2_present
+                        if _req.vehicle_dna is not None
+                        else False
+                    )
                 ),
                 has_catalyst=_req.has_catalyst,
                 lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,
@@ -552,7 +559,10 @@ class FaultAtlasRouter:
             v2_result = v2_result.model_copy(
                 update={
                     "performance_analytics": v2_result.performance_analytics.model_copy(
-                        update={"kinetic_power_loss_pct": stage_d.kinetic_power_loss_pct}
+                        update={
+                            "kinetic_power_loss_pct": stage_d.kinetic_power_loss_pct,
+                            "catalyst_efficiency_index_pct": stage_d.catalyst_efficiency_index_pct,
+                        }
                     )
                 }
             )

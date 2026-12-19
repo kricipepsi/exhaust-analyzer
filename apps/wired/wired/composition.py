@@ -243,6 +243,12 @@ def _diagnose(
     )
     dtc_output = _run_dtclab(_as_dict(dtc_inputs), vin_dna) if dtc_inputs is not None else None
 
+    if vin_dna.get("confidence") == "HIGH" and isinstance(emissions.get("downstream_o2_present"), bool):
+        downstream_o2_present = emissions["downstream_o2_present"]
+    else:
+        # T-AUD-1000 (C1): PARTIAL/NONE is UI basic mode (apps/ui/app.py:345-350); PID $13 gates downstream_o2_v.
+        downstream_o2_present = obd_output is not None and obd_output.downstream_o2_v is not None
+
     request = OrchestratorInboundRequest(
         metadata=metadata,
         gas_lab_output=gas_output,
@@ -253,6 +259,8 @@ def _diagnose(
         # consumer: perception_contradiction O2-health verdict qualification (T-FX-9)
         has_catalyst=bool(emissions.get("has_catalyst", True)),
         # consumer: power_loss_analytics catalyst index gate + perception_contradiction de-cat check
+        downstream_o2_present=downstream_o2_present,
+        # consumer: fault_atlas_router.py:FaultAtlasRouter.route -> PowerLossAnalytics.compute catalyst index gate
         user_input_echo_audit=echo,
         # consumer: apps/ui/app.py "Show what I typed" expander via ui_payload.input_echo_rows (PRD 5.5)
     )
