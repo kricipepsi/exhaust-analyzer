@@ -540,6 +540,9 @@ class OrchestratorInboundRequest(BaseModel):
     symptom_dna: dict = Field(default_factory=dict)
     downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772); populated by T-FX-10
     has_catalyst: bool = True  # lld: §3.2 — wiki: 02_lab_input_contract.md (has_catalyst row); populated by T-FX-11
+    downstream_o2_present: bool | None = None
+    # T-AUD-1000 — additive; None falls back to vehicle_dna.vin_dna.emissions.downstream_o2_present or False.
+    # consumer: comlab/core/fault_atlas_router.py:FaultAtlasRouter.route -> PowerLossAnalytics.compute
     user_input_echo_audit: UserInputEchoAudit | None = None  # lld: §3.2 -- pass-through from assembler
     second_operating_point: SecondOperatingPointFrame | None = None
     # T-COMV2-DELTA-1 — additive; absent → byte-identical single-point path. wiki: delta-relations/01-08
@@ -588,4 +591,19 @@ class OrchestratorInboundRequest(BaseModel):
             env = self.symptom_dna.get("environmental_conditions") or {}
             if env.get("engine_state") != "will_not_start":
                 raise ValueError("gas_lab_output is required unless engine_state is will_not_start")
+        return self
+
+    @model_validator(mode="after")
+    def _downstream_o2_consistent_with_vehicle_dna(self) -> "OrchestratorInboundRequest":
+        """Fail closed when explicit downstream_o2_present contradicts vehicle_dna (T-AUD-1000; ERR-CONTRACT-002)."""
+        if (
+            self.vehicle_dna is not None
+            and self.downstream_o2_present is not None
+            and self.downstream_o2_present != self.vehicle_dna.vin_dna.emissions.downstream_o2_present
+        ):
+            raise ValueError(
+                f"downstream_o2_present={self.downstream_o2_present} conflicts with "
+                f"vehicle_dna.vin_dna.emissions.downstream_o2_present="
+                f"{self.vehicle_dna.vin_dna.emissions.downstream_o2_present} (ERR-CONTRACT-002)"
+            )
         return self
