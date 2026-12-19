@@ -876,7 +876,6 @@ class PerceptionContradictionResult:
     bias_verdict: ChemicalSignature | None   # O2_SENSOR_BIASED_LOW/HIGH or None
 
 def detect(*, lambda_chem, normalized_obd_lambda, era_lambda_tolerance,
-           downstream_trim_role, has_catalyst,
            control_module_voltage_v=None, enable_vpwr_gate=False
            ) -> PerceptionContradictionResult: ...
 
@@ -886,9 +885,8 @@ def detect_compensated_rich(*, lambda_chem, total_trim_correction_delta,
 ```
 
 Surfaces an `O2_SENSOR_BIASED_*` verdict only when λ diverges beyond the era
-tolerance while gas chemistry is near-normal (Lambda-Truth filter). A
-`SECONDARY_FUEL_TRIM` downstream role qualifies "healthy sensor" agreement as
-weak evidence. The optional VPWR gate (`_VPWR_LOW_V=12.0` / `_VPWR_HIGH_V=15.0`)
+tolerance while gas chemistry is near-normal (Lambda-Truth filter).
+The optional VPWR gate (`_VPWR_LOW_V=12.0` / `_VPWR_HIGH_V=15.0`)
 rules out a drifting rail before attributing bias (DEP-10). Outputs populate
 `PerformanceAnalytics.lambda_perception_delta` / `o2_sensor_bias_verdict`.
 
