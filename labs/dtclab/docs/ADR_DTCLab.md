@@ -17,9 +17,10 @@ every record: a field, tag, or enum value ships only with a named, existing cons
 | ADR-0004 | Routing-tag mapping in external YAML, not code | Accepted |
 | ADR-0005 | `POA_HISTORY` injected by COMLab, never emitted by DTCLab | Accepted |
 | ADR-0006 | Cross-field coolant/fluid signatures as a post-mapping step (5b) | Accepted |
-| ADR-0007 | Phase-2 scorer reuses §16 weights — no new numeric literal, no normalisation | Accepted |
+| ADR-0007 | Phase-2 scorer reuses §16 weights — no new numeric literal, no normalisation | Superseded by ADR-0010 (retired by T-AUD-693) |
 | ADR-0008 | Drop `SAI_HISTORY` / secondary-air from the routing surface | Accepted |
 | ADR-0009 | Surface Mode $06 monitor-aborted / no-start state (`EP-DTC-NOSTART-1`) | Proposed |
+| ADR-0010 | Retire the Phase-2 scorer (`ranking.py`, `family_map.py`) (T-AUD-693) | Accepted |
 
 ---
 
@@ -110,7 +111,7 @@ them at construction. Adding coverage is a data edit with a citation, not a code
 
 **Consequences.**
 - (+) Coverage changes are reviewable as data diffs with provenance; no recompile of logic.
-- (+) The same YAML feeds both the mapper and the Phase-2 scorer's rule set.
+- (+) The same YAML feeds the mapper (the Phase-2 scorer was retired by T-AUD-693).
 - (−) A malformed YAML surfaces only at load time (`FileNotFoundError` / parse error at import) —
   accepted as fail-at-startup over fail-at-runtime.
 
@@ -132,7 +133,7 @@ fault-atlas router injects it when `GASLab.chemical_state == POA_SIGNATURE` (T-F
 
 **Consequences.**
 - (+) Chemistry-truth ownership stays with GASLab; DTCLab does not fabricate a signal it cannot see.
-- (+) `family_map.py` maps `POA_HISTORY → None` so the Phase-2 scorer never votes on it.
+- (+) `family_map.py` (retired by T-AUD-693) mapped `POA_HISTORY → None` so the Phase-2 scorer never voted on it.
 - (−) The "never emitted" guarantee is convention-enforced in v1 (no automated test) — tracked as
   an open gap; if it ever appears in mapper output, that is a DTCLab bug.
 
@@ -157,7 +158,7 @@ have no YAML entry because they are not single-pattern matches.
 
 **Consequences.**
 - (+) Captures fluid-intrusion faults no single DTC names; both tags carry a named COMLab
-  fault-atlas consumer (context-only in `family_map.py`).
+  fault-atlas consumer (formerly context-only in `family_map.py`, retired by T-AUD-693).
 - (−) The two tags can appear at the tail out of strict enum order (appended after the ordered
   mapper output) — documented in LLD §8, harmless to consumers.
 
@@ -167,17 +168,17 @@ it inside the mapper — rejected: the mapper has no freeze-frame input by desig
 
 ---
 
-## ADR-0007: Phase-2 scorer reuses §16 weights — no new literal, no normalisation
+## ADR-0007: Phase-2 scorer reuses §16 weights — no new literal, no normalisation (retired by T-AUD-693)
 
-**Status:** Accepted
+**Status:** Superseded by ADR-0010 (retired by T-AUD-693)
 
 **Context.** COMLab's Bayesian fusion (`combine()`, FU-1) wants ranked `(fault_family, confidence)`
 candidates, not raw tags. DTCLab is the natural place to rank DTC evidence, but must not invent a
 parallel scoring scheme or pre-empt COMLab's normalisation.
 
-**Decision.** `ranking.py` computes per-family confidence purely from the existing
-`DTC_CONFIDENCE_WEIGHTS` (§16) and the §14.2 DNA factors (1.0/0.7/0.5). `rank_candidates` takes the
-max contributing weight per family and tags evidence strength via `MatchType`. `classify_top3`
+**Decision.** (Retired by T-AUD-693; COMLab's registry ranks the verdict.) `ranking.py` computed per-family confidence purely from the existing
+`DTC_CONFIDENCE_WEIGHTS` (§16) and the §14.2 DNA factors (1.0/0.7/0.5). `rank_candidates` (retired by T-AUD-693) took the
+max contributing weight per family and tagged evidence strength via `MatchType`. `classify_top3` (retired by T-AUD-693)
 clamps to the unit interval, dedups, and returns the top 3 — with **no sum-1 normalisation** and
 **no `LabResult` construction** (those belong to COMLab `combine()` and the Wired adapter `T-DTW-1`).
 
@@ -243,3 +244,29 @@ no positive evidence. (2) Deferring with no consumer — rejected: a consumer *c
 
 > This record's DTC side has shipped: `Mode06MonitorState.MONITOR_ABORTED`,
 > `evaluate_monitor(monitor_incomplete=…)` and `ff_fuel_spark_cut_at_crank` (T-AUD-15).
+
+---
+
+## ADR-0010: Retire the Phase-2 scorer (`ranking.py`, `family_map.py`) (T-AUD-693)
+
+**Status:** Accepted
+
+**Context.** DTCLab shipped a standalone Phase-2 scorer (`ranking.py` and `family_map.py`, retired by T-AUD-693)
+intended to rank fault-family candidates for COMLab Bayesian fusion. In production, the composition
+never called it (no production caller), and `family_map.py` (retired by T-AUD-693) maintained a
+second routing-tag-to-family map that disagreed with COMLab's registry on 7 tags. COMLab's registry
+already ranks the verdict.
+
+**Decision.** Retire and remove the Phase-2 scorer (`ranking.py`, `family_map.py`, `rank_candidates`) in T-AUD-693
+along with `classify_top3` and their unit tests (retired by T-AUD-693). `DTCLabPayload` remains DTCLab's sole output
+surface, and COMLab's registry ranks the verdict. Supersedes ADR-0007.
+
+**Consequences.**
+- (+) Removes dead code with no production caller and eliminates a second family map that disagreed
+  with COMLab on 7 tags.
+- (+) Clarifies lab ownership: DTCLab emits `DTCLabPayload`; COMLab's registry ranks the verdict.
+- (−) DTCLab no longer ships a standalone candidate-ranking surface.
+
+**Alternatives considered.** Wire the Phase-2 scorer (`ranking.py` / `family_map.py`, retired by T-AUD-693)
+into COMLab via the unbuilt Wired adapter (`T-DTW-1`) — rejected: would require reconciling the 7-tag
+family-map divergence and maintaining a duplicate ranking path alongside COMLab's registry.

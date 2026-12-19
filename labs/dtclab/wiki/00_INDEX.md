@@ -182,9 +182,9 @@ registry (`comlab/config/proposals/`), never silently in the live KG/registry.
 ## Core Entities
 
 - **DTCWIKI-00-INDEX** — Authoritative index & reading map for the DTCLab v2 wiki corpus (13 chunks). Consumer: `T-DTC-GRAPH-AST`.
-- **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, and COMLab.
+- **DTC_VOCABULARY.md** — Companion vocabulary contract (v1.0), located at `labs/dtclab/docs/DTC_VOCABULARY.md`. Consumer: `dtclab/schemas/vocabulary.py` and COMLab (`family_map.py` retired by T-AUD-693).
 - **DTCLabPayload** — Canonical output payload emitted by DTCLab to COMLab. Consumer: `dtclab/schemas/payload.py`, COMLab ingestion.
-- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `family_map.py`, `dtclab/core/routing_tag_mapper.py`.
+- **DTCRoutingTag** — 17-value routing tag enum for pre-pruning candidates. Consumer: `dtclab/schemas/vocabulary.py`, `dtclab/core/routing_tag_mapper.py` (`family_map.py` retired by T-AUD-693).
 
 
 ## Final version (2026-12-13)

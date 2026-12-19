@@ -23,8 +23,7 @@ source: "labs/dtclab/docs/HLD_DTCLab.md"
 > surface is **17** `DTCRoutingTag` values (`SAI_HISTORY` was never shipped;
 > `COOLANT_SYSTEM_MALFUNCTION` and `CYLINDER_FLUID_MISFIRE` are added); `DtcEmissionsView`
 > carries **2** flags (`has_catalyst`, `egr_equipped`); the routing map has **3** DNA-gated
-> entries; and the **Phase-2 scorer** (`ranking.py`) and **family map**
-> (`family_map.py`) are now documented.
+> entries; the former **Phase-2 scorer** (`ranking.py`) and **family map** (`family_map.py`) were retired by T-AUD-693 (COMLab's registry ranks the verdict).
 
 ---
 
@@ -32,9 +31,8 @@ source: "labs/dtclab/docs/HLD_DTCLab.md"
 
 DTCLab validates raw DTC lists, extracts and annotates freeze-frame data, classifies
 historical fault context, evaluates Mode $06 monitor margins, and maps confirmed DTCs to
-routing tags. It emits a typed `DTCLabPayload` consumed by COMLab. A second, optional
-surface — the **Phase-2 scorer** — turns that payload into ranked `(fault_family, confidence)`
-candidates for COMLab's Bayesian fusion.
+routing tags. It emits a typed `DTCLabPayload` consumed by COMLab. (The former
+**Phase-2 scorer** was retired by T-AUD-693: no production caller; COMLab's registry ranks the verdict.)
 
 DTCLab covers OBD-II layers L3 (stored DTCs), L4 (freeze-frame snapshot), and the Mode $06
 on-board monitor data.
@@ -63,10 +61,7 @@ dtclab.DataFusionSanitizer.sanitize(raw_dtcs, raw_freeze_frame, raw_mode06, ...)
   ├──────────────► COMLab fault-atlas router (routing_tags, mode_06_monitors,
   │                historical_fault_context, freeze_frame)
   │
-  └─ ranking.classify_top3(payload, dna_view=...)  — OPTIONAL Phase-2 scorer
-        │  top-3 (canonical_family, confidence ∈ [0,1])
-        ▼
-     COMLab Bayesian combine() (FU-1), — the Wired adapter (T-DTW-1) is not built: no production caller
+  └─ (Phase-2 scorer retired by T-AUD-693: no production caller; COMLab's registry ranks the verdict)
 ```
 
 Zero cross-lab Python imports. DTCLab mirrors the DNA-view types it needs locally. Isolation
@@ -119,35 +114,9 @@ raw_dtcs + raw_freeze_frame + raw_mode06 + DtcLabDnaView
 
 ---
 
-## 4. Phase-2 Scorer (`ranking.py`) — optional candidate ranking
+## 4. Phase-2 Scorer (`ranking.py`) — retired by T-AUD-693
 
-`rank_candidates()` / `classify_top3()` turn a `DTCLabPayload` into ranked fault-family
-candidates. This surface is **not** called by `sanitize`, and the composition does not call
-it either (no production caller, T-AUD-15). The design was that the Wired layer (`T-DTW-1`) calls it directly and adapts the result into COMLab's `LabResult` for Bayesian
-fusion (`combine()`, FU-1). Its consumers are therefore real and existing once the Wired
-adapter is wired.
-
-```
-classify_top3(payload, dna_view=…)
-  │
-  rank_candidates(payload, dna_view=…)
-     1. Seed each canonical family reachable from payload.routing_tags
-        (family map: routing tag → one of the 16 canonical families | None).
-     2. Per family, take the MAX §16 confidence weight across contributing
-        DTCs (confirmed/permanent = 1.0, pending = 0.5) and the global-max
-        Mode $06 monitor weight (CRITICAL_FAIL = 0.7, MARGINAL = 0.4, PASSED = 0.0).
-     3. Multiply by the §14.2 DNA confidence factor for DNA-gated families
-        (HIGH = 1.0, PARTIAL = 0.7, NONE/None = 0.5).
-     4. Tag each candidate with a MatchType evidence tier from its strongest source.
-  │  → CandidateScore(family, raw_confidence, match_type), sorted (-confidence, family)
-  ▼
-  clamp each raw_confidence to [0,1], dedup families (keep max), return top 3
-  → list[(canonical_family, confidence)]   (no sum-1 normalisation — combine() does that)
-```
-
-`MatchType` evidence tiers: `DEFINITIVE` (1.0), `INDICATIVE` (0.5), `MONITOR_WEAK` (0.7/0.4),
-`MONITOR_PASS` (0.0). The scorer adds **no new numeric literal** — every value is sourced from
-`DTC_CONFIDENCE_WEIGHTS` (§16) and the §14.2 DNA factors.
+Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ---
 
@@ -204,9 +173,7 @@ HIGH-confidence gate checks (the only two named gates in shipped code, plus the 
 | `egr_equipped` | `emissions.egr_equipped` |
 | unknown gate | Fail-open + `logger.warning("unknown_dna_gate")` |
 
-**(b) Scorer factor — confidence multiplier (`ranking.py`, §14.2).** DNA-gated families are
-multiplied by `HIGH = 1.0`, `PARTIAL = 0.7`, `NONE/None = 0.5`. Ungated families always
-multiply by 1.0.
+**(b) Scorer factor (`ranking.py`).** Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ---
 
@@ -227,7 +194,7 @@ evaluate_monitor(mid_key, margin_pct, dictionary_path, *, monitor_incomplete=Fal
   └─ Mode06MonitorResult { monitor_id, state, margin_pct, target_component }
 ```
 
-`DTC_CONFIDENCE_WEIGHTS` for COMLab scoring and the Phase-2 scorer:
+`DTC_CONFIDENCE_WEIGHTS` for COMLab scoring (Phase-2 scorer retired by T-AUD-693):
 
 ```python
 "confirmed": 1.0   "permanent": 1.0   "pending": 0.5
@@ -246,7 +213,7 @@ evaluate_monitor(mid_key, margin_pct, dictionary_path, *, monitor_incomplete=Fal
 | `freeze_frame` | `short_term_ft1 + long_term_ft1` for healing delta; PIDs forwarded to OBDLab as `freeze_frame_pids` |
 | `confirmed_dtcs` | Passed to OBDLab `AnalyticsPreconditions` gating in COMLab |
 | `active_mil` / `mil_flashing` | MIL severity context in COMLab report |
-| `classify_top3()` → `(family, confidence)` | COMLab Bayesian `combine()` (FU-1), via Wired adapter `T-DTW-1` |
+| `classify_top3()` (retired by T-AUD-693) | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
 
 ---
 
@@ -259,7 +226,7 @@ evaluate_monitor(mid_key, margin_pct, dictionary_path, *, monitor_incomplete=Fal
 | POA_HISTORY | Never emitted by `RoutingTagMapper` (convention; no automated test in v1) |
 | Determinism | Same DTC input → same routing tag order (enum-definition order); scorer sorts `(-confidence, family)` |
 | Mode $06 cache | At most 1 dictionary file open per distinct path (LRU-cache maxsize=4) |
-| Scorer purity | No new numeric literal; all confidence from §16 weights × §14.2 DNA factor; no clamp before `classify_top3` |
+| Scorer purity (`classify_top3`) | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
 
 ---
 

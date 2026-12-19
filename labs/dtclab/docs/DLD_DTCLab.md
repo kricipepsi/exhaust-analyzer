@@ -10,8 +10,6 @@ implements:
   - "labs/dtclab/dtclab/core/freeze_frame_extractor.py"
   - "labs/dtclab/dtclab/core/routing_tag_mapper.py"
   - "labs/dtclab/dtclab/core/data_fusion_sanitizer.py"
-  - "labs/dtclab/dtclab/family_map.py"
-  - "labs/dtclab/dtclab/ranking.py"
   - "labs/dtclab/dtclab/schemas/vocabulary.py"
   - "labs/dtclab/dtclab/schemas/dna_view.py"
   - "labs/dtclab/dtclab/schemas/payload.py"
@@ -30,9 +28,6 @@ drift_guards:
   - "labs/dtclab/tests/unit/test_historical_context_classifier.py"
   - "labs/dtclab/tests/unit/test_mode06_evaluator.py"
   - "labs/dtclab/tests/unit/test_routing_tag_mapper.py"
-  - "labs/dtclab/tests/unit/test_classify_top3.py"
-  - "labs/dtclab/tests/unit/test_rank_candidates.py"
-  - "labs/dtclab/tests/unit/test_family_map.py"
   - "labs/dtclab/tests/unit/test_payload.py"
   - "labs/dtclab/tests/unit/test_vocabulary.py"
   - "labs/dtclab/tests/unit/test_dna_view.py"
@@ -50,8 +45,7 @@ source: "labs/dtclab/docs/DLD_DTCLab.md"
 > **v2.0 reconciliation note.** Reconciled to the shipped `dtclab/` package. Material
 > changes from v1.0: `DTCRoutingTag` is **17** members (drop `SAI_HISTORY`; add
 > `COOLANT_SYSTEM_MALFUNCTION`, `CYLINDER_FLUID_MISFIRE`); `DtcEmissionsView` has **2**
-> fields; **3** DNA-gated YAML entries; new package-root modules `family_map.py` and
-> `ranking.py` documented (§15–§16).
+> fields; **3** DNA-gated YAML entries; former package-root modules `family_map.py` and `ranking.py` were retired by T-AUD-693 (COMLab's registry ranks the verdict).
 
 ---
 
@@ -60,8 +54,8 @@ source: "labs/dtclab/docs/DLD_DTCLab.md"
 ```
 dtclab/
 ├── __init__.py                          ← exports DataFusionSanitizer
-├── family_map.py                        ← routing-tag → canonical-family map (Phase-2 input)
-├── ranking.py                           ← Phase-2 scorer (rank_candidates / classify_top3)
+├── family_map.py                        ← retired by T-AUD-693 (COMLab's registry ranks the verdict)
+├── ranking.py                           ← retired by T-AUD-693 (COMLab's registry ranks the verdict)
 ├── core/
 │   ├── data_fusion_sanitizer.py         ← public entry point (sanitize)
 │   ├── dtc_ingestion_gate.py
@@ -81,7 +75,7 @@ dtclab/
 ```
 
 `__init__.py` re-exports only `DataFusionSanitizer` (`__all__ = ["DataFusionSanitizer"]`). The
-Phase-2 scorer is importable from `dtclab.ranking`; the Phase-2 scorer (`rank_candidates` / `classify_top3`) has no production caller: the composition does not call it (T-AUD-15).
+The Phase-2 scorer (`rank_candidates` / `classify_top3`) was retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ---
 
@@ -113,8 +107,7 @@ DTC_CONFIDENCE_WEIGHTS: Final[Mapping[str, float]] = {
 }
 ```
 
-`DTC_CONFIDENCE_WEIGHTS` is consumed by COMLab's aggregator **and** by the Phase-2 scorer
-(`ranking.py`). No `core/` module reads it.
+`DTC_CONFIDENCE_WEIGHTS` is consumed by COMLab's aggregator (the Phase-2 scorer `ranking.py` was retired by T-AUD-693). No `core/` module reads it.
 
 ---
 
@@ -156,7 +149,7 @@ DTC_CONFIDENCE_WEIGHTS: Final[Mapping[str, float]] = {
 | `confirmed_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Routing; OBD analytics gating |
 | `pending_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Stored |
 | `permanent_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Stored |
-| `routing_tags` | `list[DTCRoutingTag]` | Valid member → `ERR-CONTRACT-002` | Fault-atlas routing; Phase-2 scorer seed |
+| `routing_tags` | `list[DTCRoutingTag]` | Valid member → `ERR-CONTRACT-002` | Fault-atlas routing (Phase-2 scorer retired by T-AUD-693) |
 | `mode_06_monitors` | `dict[str, Mode06MonitorResult]` | Key matches `MID_KEY_PATTERN` | Confidence scoring |
 | `historical_fault_context` | `HistoricalFaultContext` | | Temporal fault ranking |
 | `freeze_frame` | `FreezeFrameRecord` | | Healing delta; OBDLab forwarding |
@@ -351,68 +344,15 @@ logs `dtclab_payload_emitted`.
 
 ---
 
-## 13. `family_map.py` — Routing-tag → canonical-family map  *(Phase-2 input)*
+## 13. `family_map.py` — Routing-tag → canonical-family map *(retired by T-AUD-693)*
 
-`CANONICAL_FAMILIES` is the 16-family set mirrored from COMLabSimple (no cross-lab import):
-`lean_condition`, `rich_mixture`, `misfire`, `sensor_fault`, `ecu_fault`, `catalyst_failure`,
-`exhaust_leak`, `ignition_fault`, `mechanical_wear`, `cam_timing`, `non_starter`, `no_fault`,
-`invalid_input`, `vacuum_leak`, `overheating`, `charging_system`.
-
-`ROUTING_TAG_TO_FAMILY: dict[DTCRoutingTag, str | None]` maps each tag to one canonical family
-or `None` (context-only / not voted on):
-
-| Routing tag | Canonical family |
-|---|---|
-| `LEAN_HISTORY` | `lean_condition` |
-| `RICH_HISTORY` | `rich_mixture` |
-| `MISFIRE_HISTORY` | `misfire` |
-| `CATALYST_HISTORY` | `catalyst_failure` |
-| `O2_HISTORY` | `sensor_fault` |
-| `VVT_HISTORY` | `cam_timing` |
-| `ECU_INTERNAL_HISTORY` | `ecu_fault` |
-| `KNOCK_HISTORY` | `ignition_fault` |
-| `INJECTOR_HISTORY` | `mechanical_wear` |
-| `POA_HISTORY` | `None` — COMLab injects from GASLab |
-| `EGR_HISTORY`, `EVAP_HISTORY`, `THERMAL_HISTORY`, `IDLE_CONTROL_HISTORY`, `BOOST_HISTORY`, `COOLANT_SYSTEM_MALFUNCTION`, `CYLINDER_FLUID_MISFIRE` | `None` — context-only |
-
-`families_for_tags(tags) → list[str]` strips `None`, dedups, preserves insertion order.
+Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ---
 
-## 14. `ranking.py` — Phase-2 scorer
+## 14. `ranking.py` — Phase-2 scorer *(retired by T-AUD-693)*
 
-### `MatchType(StrEnum)`
-
-`DEFINITIVE` (weight 1.0 — CONFIRMED/PERMANENT), `INDICATIVE` (0.5 — PENDING),
-`MONITOR_WEAK` (0.7/0.4 — Mode $06 CRITICAL_FAIL/MARGINAL), `MONITOR_PASS` (0.0 — Mode $06 PASSED).
-
-### `CandidateScore` (frozen dataclass)
-
-`family: str`, `raw_confidence: float`, `match_type: MatchType`.
-
-### DNA confidence factors (`§14.2`)
-
-`_DNA_FACTOR_HIGH = 1.0`, `_DNA_FACTOR_PARTIAL = 0.7`, `_DNA_FACTOR_NONE = 0.5`.
-
-### `rank_candidates(payload, *, dna_view=None) → list[CandidateScore]`
-
-```
-1. Seed each family reachable from payload.routing_tags (via ROUTING_TAG_TO_FAMILY)
-   at the PASSED weight (0.0).
-2. DTC evidence: for confirmed(1.0)/permanent(1.0)/pending(0.5), match each DTC
-   against the routing rules; take per-family MAX weight; record MatchType.
-3. Mode $06 evidence: global-max monitor weight across all monitors, applied to
-   every active family if it raises the family's max.
-4. raw_confidence = max_weight × DNA factor (gated families only); no clamp.
-5. Sort by (-raw_confidence, family).
-```
-
-### `classify_top3(payload, *, dna_view=None) → list[tuple[str, float]]`
-
-Clamps each `raw_confidence` to `[0,1]`, dedups families (keep max), re-sorts
-`(-confidence, family)`, returns at most 3. **No sum-1 normalisation** — COMLab `combine()`
-does fusion/normalisation (FU-1). No `LabResult` construction — that is the Wired adapter
-(`T-DTW-1`).
+Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ---
 
@@ -449,8 +389,8 @@ the first is injected by COMLab (T-FX-3); the latter two come from step 5b
 | `test_historical_context_classifier.py` | Priority order, ECT=60 boundary, both-conditions-required |
 | `test_mode06_evaluator.py` | margin boundaries, valid/invalid keys, component lookup, LRU-cache ≤ 1 open |
 | `test_routing_tag_mapper.py` | fan-out, DNA gates (HIGH/PARTIAL/NONE), POA never emitted, `dna_view=None` |
-| `test_classify_top3.py` / `test_rank_candidates.py` | Phase-2 scorer: weight selection, DNA factor, clamp, dedup, top-3 ordering |
-| `test_family_map.py` | tag→family map, `None` handling, `families_for_tags` dedup/order |
+| `test_classify_top3.py` / `test_rank_candidates.py` | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
+| `test_family_map.py` | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
 | `test_payload.py` | Round-trip, JSON, malformed DTC, lowercase rejection, ERR-CONTRACT-001/002 |
 | `test_vocabulary.py` | enum drift guards vs `DTC_VOCABULARY.md`, `DTC_REGEX` exact string |
 | `test_dna_view.py` | field sets (8 + 2), enum counts, drift guard, round-trips, import isolation |
