@@ -131,7 +131,8 @@ K0133,labs/vinlab/vinlab/overlay/stress_rpm.py,31,ddcbb57187,,r51 = round(0.75 *
 K0134,labs/vinlab/vinlab/overlay/stress_rpm.py,32,353874d08c,,elif rated_rpm < 7500:  # wiki: 11_engine_resolution.md §11.7
 K0135,labs/vinlab/vinlab/overlay/stress_rpm.py,33,cb188f485e,,r51 = 3750
 K0136,labs/vinlab/vinlab/overlay/stress_rpm.py,35,1f3f33ec63,,r51 = round(0.5 * rated_rpm)
-K0137,labs/vinlab/vinlab/overlay/switches.py,27,ef5b0c0e40,,"if year >= 2001 and fuel_delivery in {""GDI"", ""PORT_INJECTION""}:"
+K0137,labs/vinlab/vinlab/overlay/switches.py,28,23af040a8d,,"if (fuel_delivery == ""GDI"" and year >= 2001) or ("
+K0190,labs/vinlab/vinlab/overlay/switches.py,29,08f989310d,,"fuel_delivery == ""PORT_INJECTION"" and year >= 2011"
 K0138,labs/vinlab/vinlab/data/years.csv,2,5df87cf5b8,,"L,1990,ERA_1"
 K0139,labs/vinlab/vinlab/data/years.csv,3,2ad2662ad8,,"M,1991,ERA_1"
 K0140,labs/vinlab/vinlab/data/years.csv,4,b059da14ff,,"N,1992,ERA_1"
