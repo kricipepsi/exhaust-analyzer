@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 import vinlab.decoder
-from vinlab.decoder import RobustVINDecoder
+from vinlab.decoder import RobustVINDecoder, YearOutOfScopeError
 from vinlab.models import EuroEmissionCategory, Horizon, VinConfidence, VinDNA
 from vinlab.overlay.horizon import _year_to_horizon
 
@@ -87,12 +87,10 @@ def test_no_row_1995_stays_legacy(vref_copy, monkeypatch):
     assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
 
 
-def test_no_year_no_row_stays_legacy_with_flag(vref_copy, monkeypatch):
-    dna, flags = _decode(vref_copy(), NO_YEAR_VIN, monkeypatch)
-    assert dna.model_year is None
-    assert dna.resolved_horizon == Horizon.LEGACY
-    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
-    assert "euro_unknown" in flags
+def test_no_year_no_row_raises_year_out_of_scope(vref_copy):
+    # T-AUD-858 R2: unknown model year routes to basic mode (YearOutOfScopeError), not HORIZON_LEGACY.
+    with pytest.raises(YearOutOfScopeError, match="(?i)unknown"):
+        vref_copy().decode_vin_payload(NO_YEAR_VIN)
 
 
 def test_euro4_row_gives_adaptive_without_flag(vref_copy, monkeypatch):
@@ -147,14 +145,11 @@ def test_euro_norm_is_matched_after_strip_and_lower(vref_copy, monkeypatch, euro
     assert ("euro_unknown" in flags) is flagged
 
 
-def test_no_year_euro5_row_gives_modern(vref_copy, monkeypatch):
-    # no model year, but the applied row states euro5: the euro decides, not the no-year LEGACY default
+def test_no_year_euro5_row_raises_year_out_of_scope(vref_copy):
+    # T-AUD-858 R2: H2 rejects unknown model year before vref/euro lookup, even when the engine row states euro5.
     decoder = vref_copy("UPDATE engine_ref SET euro_norm = 'euro5' WHERE engine_code = '1KR-FE'")
-    dna, flags = _decode(decoder, NO_YEAR_ROW_VIN, monkeypatch)
-    assert dna.model_year is None
-    assert dna.euro_emission_category == EuroEmissionCategory.EURO_5
-    assert dna.resolved_horizon == Horizon.MODERN
-    assert "euro_unknown" not in flags
+    with pytest.raises(YearOutOfScopeError, match="(?i)unknown"):
+        decoder.decode_vin_payload(NO_YEAR_ROW_VIN)
 
 
 def test_null_euro_row_takes_year(vref_copy, monkeypatch):

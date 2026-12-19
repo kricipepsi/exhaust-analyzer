@@ -24,7 +24,6 @@ from vinlab.models import (
     Emissions,
     EuroEmissionCategory,
     FuelDeliveryType,
-    Horizon,
     InductionType,
     VinConfidence,
     VinDNA,
@@ -324,7 +323,7 @@ class RobustVINDecoder:
         self,
         db_row: dict[str, Any] | None,
         engine_row: dict[str, str] | None,
-        model_year: int | None,
+        model_year: int,
         engine_displacement_liters: float,
         induction_type: InductionType,
         fuel_delivery_type: FuelDeliveryType,
@@ -411,7 +410,7 @@ class RobustVINDecoder:
             # emissions equipment
             emissions = Emissions(
                 upstream_o2_type=derive_upstream_o2_type(
-                    model_year if model_year is not None else 2000,
+                    model_year,
                     fuel_delivery,
                     (db_dict.get("o2_type") or "").strip(),
                 ),
@@ -453,7 +452,7 @@ class RobustVINDecoder:
                     fuel_delivery = FuelDeliveryType(csv_fuel)
             emissions = Emissions(
                 upstream_o2_type=derive_upstream_o2_type(
-                    model_year if model_year is not None else 2000,
+                    model_year,
                     fuel_delivery, "",
                 ),
                 downstream_o2_present=(model_year is not None and model_year >= 1996),  # source: OBD-II mandate
@@ -608,15 +607,17 @@ class RobustVINDecoder:
         # 3. resolve model year
         model_year, year_flag = self._resolve_year(vin, wmi_record)
 
-        # H2: year within supported scope — only enforced for known years
-        if model_year is not None and not _YEAR_MIN <= model_year <= _YEAR_MAX:
+        # H2: year within supported scope — unknown year is not known to be in 1990-2010 (T-AUD-858)
+        if model_year is None:
+            raise YearOutOfScopeError(
+                f"Model year unknown; supported scope is {_YEAR_MIN}-{_YEAR_MAX}"
+            )
+        if not _YEAR_MIN <= model_year <= _YEAR_MAX:
             raise YearOutOfScopeError(f"Year out of supported scope {_YEAR_MIN}-{_YEAR_MAX}")
 
         conf_flags: list[str] = []  # track confidence downgrades
         if year_flag:
             conf_flags.append(year_flag)
-        if model_year is None:  # T-AUD-861: a passthrough or type-code year is unknown, so the decode is not HIGH
-            conf_flags.append("model_year_unknown")
 
         # 4. resolve engine from VDS (may be None)
         engine_row = self._resolve_engine(vin, brand, conf_flags)
@@ -639,7 +640,7 @@ class RobustVINDecoder:
                 db_row = lookup_engine_ref(self.db_path, engine_code)
                 if db_row is None:
                     conf_flags.append("engine_not_in_vref")
-                elif model_year is not None and not (
+                elif not (
                     int(db_row["my_start"]) <= model_year <= int(db_row["my_end"])
                 ):
                     # source: vref.db engine_ref my_start/my_end (F-C6-4): the row's tech-mask holds only inside its window
@@ -723,8 +724,8 @@ class RobustVINDecoder:
             horizon = euro_to_horizon(_euro_emission_category)
         else:
             conf_flags.append("euro_unknown")
-            # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8 — era from the model year; no year stays LEGACY
-            horizon = _year_to_horizon(model_year) if model_year is not None else Horizon.LEGACY
+            # wiki: labs/vinlab/wiki/10_decode_scope_rules.md §10.8 — era from the model year (T-AUD-858)
+            horizon = _year_to_horizon(model_year)
         _stress_idle_rpm_target = stress_idle_rpm(noise_rpm=_noise_rpm, rated_rpm=_rated_rpm)
 
         _confidence = self._compute_confidence(conf_flags)

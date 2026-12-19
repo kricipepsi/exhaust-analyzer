@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from vinlab import VINDecodeError
+from vinlab import VINDecodeError, YearOutOfScopeError
 
 # The real VINs quoted in labs/vinlab/*.md|*.csv: the same corpus as audit/scratch/C6/c6_lib.py::real_vins.
 LAB_DIR = Path(__file__).resolve().parents[2]
@@ -57,9 +57,23 @@ def _real_vins(wmi: str) -> list[str]:
     return sorted(v for v in vins if v.startswith(wmi))
 
 
+YEARLESS_TRUE_MAKE_VINS = frozenset({
+    "WDB1290601F037844",  # Mercedes type code (no model year; T-AUD-858 R2)
+    "JSAEAB35S00110744",  # pos[9]='0' passthrough (T-AUD-858 R2)
+    "JTMBD31V005157989",  # pos[9]='0' passthrough (T-AUD-858 R2)
+    "5TDLB3CH70S077701",  # pos[9]='0' passthrough (T-AUD-858 R2)
+    "3N1FCAC11UK431122",  # pos[9]='U' passthrough (T-AUD-858 R2)
+})
+
+
 @pytest.mark.parametrize("vin,make", TRUE_MAKE_VINS, ids=[v[:3] for v, _ in TRUE_MAKE_VINS])
 def test_real_vin_decodes_true_make(decoder, vin, make):
-    assert decoder.decode_vin_payload(vin).make == make
+    if vin in YEARLESS_TRUE_MAKE_VINS:
+        assert decoder._resolve_wmi(vin)["brand"] == make
+        with pytest.raises(YearOutOfScopeError, match="(?i)unknown"):
+            decoder.decode_vin_payload(vin)
+    else:
+        assert decoder.decode_vin_payload(vin).make == make
 
 
 @pytest.mark.parametrize("wmi", sorted(DECODED))
@@ -68,10 +82,19 @@ def test_engine_resolved_not_below_base(decoder, wmi):
     for vin in _real_vins(wmi):
         try:
             dna = decoder.decode_vin_payload(vin)
+        except YearOutOfScopeError:
+            # T-AUD-858 C1: unknown-year VINs now raise YearOutOfScopeError; engine resolution does not
+            # read the year, so keep counting unknown-year VINs against the BASE floor.
+            wmi_rec = decoder._resolve_wmi(vin)
+            if decoder._resolve_year(vin, wmi_rec)[0] is not None:
+                continue
+            decoded += 1
+            row = decoder._resolve_engine(vin, wmi_rec["brand"], [])
         except VINDecodeError:
             continue
-        decoded += 1
-        row = decoder._resolve_engine(dna.vin, dna.make, [])
+        else:
+            decoded += 1
+            row = decoder._resolve_engine(dna.vin, dna.make, [])
         if row and row.get("engine_code"):
             resolved += 1
     assert decoded == DECODED[wmi], f"{wmi}: decoded {decoded}, P3 {DECODED[wmi]}"

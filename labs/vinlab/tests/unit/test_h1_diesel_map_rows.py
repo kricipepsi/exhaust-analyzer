@@ -80,7 +80,6 @@ def test_diesel_keys_carry_diesel() -> None:
 
 @pytest.mark.parametrize("vin", [
     "WBA3E11009E123456",  # synthetic: VDS resolves to BMW N47D20C
-    "JT111GJ9000023441",  # real registry VIN: Toyota 1KZ-TE
 ])
 def test_diesel_vin_rejected_by_h1(vin: str) -> None:
     """NEW: a VIN whose VDS resolves to a TecDoc-diesel key is rejected (wiki 10.4)."""
