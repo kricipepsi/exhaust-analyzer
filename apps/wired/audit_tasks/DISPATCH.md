@@ -16,19 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1049` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | test kr1 rate ratchet 1049 |
-| `T-AUD-1050` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 30 min | survey kr1 inside misses 1050 |
+| `T-AUD-1052` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | fix kr1 grid box dna 1052 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1049` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A GASLab test measures KR1 (`labs/gaslab/docs/PRD_GASLab.md`, ">= 95%" of synthetic boundary-grid samples) by the ruled oracle and pins today's rate as a ratchet, so the rate can rise and never silent
-  `repo\apps\wired\audit_tasks/T-AUD-1049_test_kr1_rate_ratchet_1049(2).md`
-
-**`T-AUD-1050` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `apps/wired/audit_tasks/results/T-AUD-1050_kr1_misses_survey.md` explains each of the 29 inside points that the KR1 grid scores wrong under the ruled oracle, grouped by cause, so Cowork can register f
-  `repo\apps\wired\audit_tasks/T-AUD-1050_survey_kr1_inside_misses_1050(2).md`
+**`T-AUD-1052` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The KR1 boundary grid builds each point with the vehicle DNA that its generating box's ontology `dna_gate` names, so a GDI or EGR fault box can classify as itself.
+  `repo\apps\wired\audit_tasks/T-AUD-1052_fix_kr1_grid_box_dna_1052(2).md`
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-1049, T-AUD-1050
+- **2/5** — 1: T-AUD-1052
