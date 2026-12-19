@@ -598,6 +598,10 @@ def apply_differentiators(
             else:
                 survivors = [c for c in survivors if c not in mechanical_wear_family]
 
+    # T-AUD-996: idle-only, the cam state has no 2500 RPM evidence; the rich chemistry state keeps the reading
+    if (reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID) and "RICH_MIXTURE" in survivors:
+        survivors = [c for c in survivors if c != "CAM_TIMING_RETARDED_MAP"]
+
     # Catalyst dual-idle weak-vs-dead logic (Rule 7.6)
     if dna.has_catalyst and reading_high is not None:
         lchem = lambda_chem(reading)
