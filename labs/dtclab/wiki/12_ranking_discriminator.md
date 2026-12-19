@@ -8,8 +8,6 @@ implements:
 consumers:
   - "comlab: labs/comlab/comlab/core/fault_atlas_router.py routing-tag discriminator rank step"
 drift_guards:
-  - "labs/dtclab/tests/unit/test_classify_top3.py"
-  - "labs/dtclab/tests/unit/test_rank_candidates.py"
 tags: [dtclab, wiki, fault-ranking]
 source: "labs/dtclab/wiki/12_ranking_discriminator.md"
 ---
@@ -179,32 +177,14 @@ preserved). So the freeze frame itself is a clue to the primary fault.
         P0420 (Catalyst — tier 5)
 ```
 
-**Consumer.** This ordering + tie-break set is the convention the COMLab rank step
-adopts to pick the primary code and demote artifacts; it consolidates the
-fragments previously scattered across chunks `01` (state), `02.4.2` (misfire-mask),
-`06.4` (Type A escalation), and `10` (immobiliser-first).
+**Consumer.** The Phase-2 scorer was retired by T-AUD-693 (2026-12-19); no code applies this
+priority order today (COMLab's registry ranks the verdict). This ordering + tie-break set
+remains reference domain knowledge consolidating the fragments across chunks `01` (state),
+`02.4.2` (misfire-mask), `06.4` (Type A escalation), and `10` (immobiliser-first).
 
 ## 12.6 Design parameters (no primary source)
 
-No section of this wiki states these ranking names and values. They are set by design. The code cites this
-section so that the citation does not point to a section that does not state the value (F-D1-9, F-D1-17).
-
-| name | value | file:line | source |
-|---|---|---|---|
-| `MatchType.DEFINITIVE` | `"DEFINITIVE"` | `labs/dtclab/dtclab/ranking.py:48` | no primary source; set by design (T-AUD-708) |
-| `MatchType.INDICATIVE` | `"INDICATIVE"` | `labs/dtclab/dtclab/ranking.py:49` | no primary source; set by design (T-AUD-708) |
-| `MatchType.MONITOR_WEAK` | `"MONITOR_WEAK"` | `labs/dtclab/dtclab/ranking.py:50` | no primary source; set by design (T-AUD-708) |
-| `MatchType.MONITOR_PASS` | `"MONITOR_PASS"` | `labs/dtclab/dtclab/ranking.py:51` | no primary source; set by design (T-AUD-708) |
-| `_DNA_FACTOR_HIGH` | 1.0 | `labs/dtclab/dtclab/ranking.py:75` | no primary source; set by design (T-AUD-708) |
-| `_DNA_FACTOR_PARTIAL` | 0.7 | `labs/dtclab/dtclab/ranking.py:76` | no primary source; set by design (T-AUD-708) |
-| `_DNA_FACTOR_NONE` | 0.5 | `labs/dtclab/dtclab/ranking.py:77` | no primary source; set by design (T-AUD-708) |
-| `_dna_factor_for_family` ungated-family factor | 1.0 | `labs/dtclab/dtclab/ranking.py:166` | no primary source; set by design (T-AUD-708) |
-| `ROUTING_TAG_TO_FAMILY[RICH_HISTORY]` | `"rich_mixture"` | `labs/dtclab/dtclab/family_map.py:59` | no primary source; set by design (T-AUD-708) |
-| `ROUTING_TAG_TO_FAMILY[O2_HISTORY]` | `"sensor_fault"` | `labs/dtclab/dtclab/family_map.py:62` | no primary source; set by design (T-AUD-708) |
-| `ROUTING_TAG_TO_FAMILY[ECU_INTERNAL_HISTORY]` | `"ecu_fault"` | `labs/dtclab/dtclab/family_map.py:65` | no primary source; set by design (T-AUD-708) |
-| `ROUTING_TAG_TO_FAMILY[IDLE_CONTROL_HISTORY]` | `None` | `labs/dtclab/dtclab/family_map.py:74` | no primary source; set by design (T-AUD-708) |
-| `ROUTING_TAG_TO_FAMILY[COOLANT_SYSTEM_MALFUNCTION]` | `None` | `labs/dtclab/dtclab/family_map.py:77` | no primary source; set by design (T-AUD-708) |
-| `ROUTING_TAG_TO_FAMILY[CYLINDER_FLUID_MISFIRE]` | `None` | `labs/dtclab/dtclab/family_map.py:78` | no primary source; set by design (T-AUD-708) |
+Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ## Graph relations (explicit)
 
