@@ -11,10 +11,10 @@ import copy
 import pytest
 
 import gaslab.rule_engine as rule_engine
-from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
+from gaslab.contracts import EngineStateBucket
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.rule_engine import _ranking_specificity, classify
+from gaslab.rule_engine import _ranking_specificity
 
 _IDLE = EngineStateBucket.STABILIZED_IDLE
 _DNA = GasLabDnaView(
@@ -50,9 +50,10 @@ def test_box_edit_does_not_rescale_unrelated_fault(ontology: dict, probe_ontolog
 
 def test_box_edit_does_not_flip_worn_pair(ontology: dict, probe_ontology: dict) -> None:
     """Kills: live medians (probe classify WORN_ENGINE)."""
-    reading = GasReading(hc=120, co=0.2, co2=13.5, o2=0.3, nox=20)
-    assert classify(reading, _DNA, _IDLE, ontology)[0] == ChemicalSignature.WORN_VALVE_SEALS
-    assert classify(reading, _DNA, _IDLE, probe_ontology)[0] == ChemicalSignature.WORN_VALVE_SEALS
+    # T-AUD-994: idle-only the rule (not the scale) now keeps WORN_ENGINE, so the pin reads the rank order itself
+    pair = ["WORN_ENGINE", "WORN_VALVE_SEALS"]
+    for onto in (ontology, probe_ontology):
+        assert min(pair, key=lambda name: rule_engine._candidate_rank(name, onto["faults"])) == "WORN_VALVE_SEALS"
 
 
 def test_scale_is_p1() -> None:
