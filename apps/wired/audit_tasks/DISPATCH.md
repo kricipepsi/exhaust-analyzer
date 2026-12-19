@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-704` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix pfi upstream o2 narrowband 704 |
+| `T-AUD-1036` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix poa co2 max 1036 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-704` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A model-year 2001-2010 port-injection petrol car with no `o2_type` hint gets a NARROWBAND upstream O2 sensor, not WIDEBAND_AFR.
-  `repo\apps\wired\audit_tasks/T-AUD-704_logic_fix_pfi_upstream_o2_narrowband_704(2).md`
+**`T-AUD-1036` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The POA_SIGNATURE co2 window admits a healthy warm-idle CO2 up to 16.0 %, so the wiki 06a turbo-seal reading (idle CO2 14.8 %) at the stoichiometric analyser lambda reaches the turbo-seal route.
+  `repo\apps\wired\audit_tasks/T-AUD-1036_logic_fix_poa_co2_max_1036(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-704
+- **2/5** — 1: T-AUD-1036
