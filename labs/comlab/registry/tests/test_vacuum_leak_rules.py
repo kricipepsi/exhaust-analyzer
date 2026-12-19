@@ -117,10 +117,10 @@ def test_vl003_lean_mixture_definitive():
         if rule.rule_id == "VL-003":
             found = any(
                 chem.state == ChemistryState.LEAN_MIXTURE
-                and chem.tier == EvidenceTier.DEFINITIVE
+                and chem.tier == EvidenceTier.GATING
                 for chem in rule.chemistry_evidence
             )
-            assert found, "VL-003: missing LEAN_MIXTURE DEFINITIVE chemistry"
+            assert found, "VL-003: missing LEAN_MIXTURE GATING chemistry"
 
 
 # ---------------------------------------------------------------------------
@@ -194,10 +194,10 @@ def test_vl003_map_gating():
         if rule.rule_id == "VL-003":
             found = any(
                 obd.pid == "map_kpa" and obd.operator == "gt"
-                and obd.value == 50.0 and obd.tier == EvidenceTier.GATING
+                and obd.value == 80.0 and obd.tier == EvidenceTier.GATING
                 for obd in rule.obd_evidence
             )
-            assert found, "VL-003: missing map_kpa gt 50.0 GATING OBD"
+            assert found, "VL-003: missing map_kpa gt 80.0 GATING OBD"
 
 
 def test_vl003_longft1_suggestive():

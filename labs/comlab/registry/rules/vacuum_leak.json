@@ -111,7 +111,7 @@
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
-          "tier": "DEFINITIVE",
+          "tier": "GATING",
           "wiki_ref": "GAS_VOCABULARY \u00a73"
         }
       ],
@@ -119,7 +119,7 @@
         {
           "pid": "map_kpa",
           "operator": "gt",
-          "value": 50.0,
+          "value": 80.0,
           "tier": "GATING",
           "units": "kPa",
           "wiki_ref": "OBD_VOCABULARY \u00a73"

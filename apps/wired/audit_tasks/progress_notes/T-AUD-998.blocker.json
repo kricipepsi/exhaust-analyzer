@@ -1,0 +1,60 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-998",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-998_logic_fix_vl003_near_atmospheric_gate_998(2).md",
+  "date": "2026-12-19",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "Baseline D8.py probe already prints NOREPRO D8 on BASE (06a30e4b) because T-AUD-872 already fixed the vl1 > vl3 conjunct; the T-AUD-998 VL-003 defect (P2 and map_kpa gt 50.0 / LEAN_MIXTURE DEFINITIVE) is still live.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-998_logic_fix_vl003_near_atmospheric_gate_998(2).md:77",
+      "task_says": "Then run Verification steps on the base and paste their output into the note as the baseline (probe prints `REPRO`).",
+      "tree_says": "NOREPRO D8",
+      "settling_command": "PYTHONPATH=C:/4DApp/.agy/T-AUD-998/labs/comlab PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe audit/logic_20261213/probes/T-AUD-776/D8.py",
+      "settling_output": "NOREPRO D8",
+      "severity": "soft",
+      "chosen_interpretation": "Proceed with R1, R2, and R3 because P1 (829 passed, 5 skipped), P2 (VL-003 scores 0.9 on RICH_MIXTURE MAP 60 trims 25/20), and both decisive NEW tests R2(a) and R2(b) fail on BASE for the intended reason.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "Existing test labs/comlab/registry/tests/test_vacuum_leak_rules.py pinned VL-003 to map_kpa gt 50.0 GATING and LEAN_MIXTURE DEFINITIVE; re-pinned per R3.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-998_logic_fix_vl003_near_atmospheric_gate_998(2).md:63",
+      "task_says": "`labs/comlab/registry/tests/test_vacuum_leak_rules.py` (the VL-003 asserts \"missing map_kpa gt 50.0 GATING OBD\" and \"missing LEAN_MIXTURE DEFINITIVE chemistry\": re-pin to 80.0 and GATING);",
+      "tree_says": "assert found, \"VL-003: missing LEAN_MIXTURE DEFINITIVE chemistry\" / assert found, \"VL-003: missing map_kpa gt 50.0 GATING OBD\"",
+      "settling_command": "Select-String -Path labs/comlab/registry/tests/test_vacuum_leak_rules.py -Pattern 'missing LEAN_MIXTURE DEFINITIVE|missing map_kpa gt 50.0 GATING'",
+      "settling_output": "labs/comlab/registry/tests/test_vacuum_leak_rules.py:123: assert found, \"VL-003: missing LEAN_MIXTURE DEFINITIVE chemistry\"\nlabs/comlab/registry/tests/test_vacuum_leak_rules.py:200: assert found, \"VL-003: missing map_kpa gt 50.0 GATING OBD\"",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned the two VL-003 assertions in test_vacuum_leak_rules.py to 80.0 and EvidenceTier.GATING per R3.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "Existing test labs/comlab/registry/tests/test_t_aud_872_vl003_ceiling.py used map_kpa=60.0 for its decisive VL-003 > VL-001 reading; re-pinned to map_kpa=85.0 per R3.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-998_logic_fix_vl003_near_atmospheric_gate_998(2).md:65",
+      "task_says": "`labs/comlab/registry/tests/test_t_aud_872_vl003_ceiling.py` (its decisive reading uses MAP 60: change the MAP to 85, keep the assert `vl3 > vl1`).",
+      "tree_says": "lean = _obs(ChemistryState.LEAN_MIXTURE, map_kpa=60.0, longft1=25.0, shrtft1=20.0)",
+      "settling_command": "Select-String -Path labs/comlab/registry/tests/test_t_aud_872_vl003_ceiling.py -Pattern 'map_kpa=60.0'",
+      "settling_output": "labs/comlab/registry/tests/test_t_aud_872_vl003_ceiling.py:36: lean = _obs(ChemistryState.LEAN_MIXTURE, map_kpa=60.0, longft1=25.0, shrtft1=20.0)",
+      "severity": "soft",
+      "chosen_interpretation": "Changed map_kpa=60.0 to map_kpa=85.0 in test_t_aud_872_vl003_ceiling.py while keeping assert vl3 > vl1 per R3.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, preconditions, and baseline verification on BASE 06a30e4b",
+    "Verified red gate on new tests R2(a) and R2(b) before editing vacuum_leak.json",
+    "Applied R1 edits to vacuum_leak.json and R3 re-pins to test_vacuum_leak_rules.py and test_t_aud_872_vl003_ceiling.py"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit audit/logic_20261213/probes/T-AUD-776/D8.py",
+    "Did not touch VL-001 or any rule other than VL-003 in vacuum_leak.json"
+  ],
+  "dispatch_rounds_spent": 1
+}
