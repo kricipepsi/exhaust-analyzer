@@ -437,13 +437,15 @@ thresholds:
   heavily_lean:                { min: 1.07 }
 ```
 
-### 10.8 `fuel_trim` (%) — RPM-differential discriminator only
+### 10.8 `fuel_trim_high` (%) — RPM-differential discriminator only
 
 Fuel trim is a **perception/DNA-context** signal, not a 5-gas analyser channel.
 These bands exist solely to give the §7.23.1 RPM-differential discriminator a
 vocabulary home for its trim column; they are read at the **2500 RPM / high-idle**
 state, not the §10 `STABILIZED_IDLE` baseline. Values inherited from the wiki
 RPM matrices — no new numbers.
+
+The idle total trim travels as the separate context input `fuel_trim` (read by the GAS_WIKI §4.4 leak split and the O2-bias and upstream-exhaust-leak rules); these bands do not apply to it (T-AUD-1043).
 
 ```yaml
 thresholds:
@@ -708,6 +710,7 @@ Verdicts for PCV and turbocharger seals are determined on the live path by the r
 | (concept) | 2026-06-10 | **Healthy-catalyst masking limitation.** Added GASWIKI-07 §7.8 `CONCEPT_HEALTHY_CAT_MASKING` plus the §9 `CatalystStatus` caveat: `LIT_AND_WORKING` names the catalyst state, not an engine-health verdict. `Catalyst_Masking_Rich` remains a COMLab candidate named in prose, not a GASLab `ChemicalSignature` value. No enum member, threshold, payload field, or 34-value contract surface changed. |
 | **v2.3** | **2026-11-06** | **Cranking bucket (T-COMA-3b).** `EngineStateBucket` gains the GASLab-only `CRANKING` (§7), set by the composition for a `will_not_start` session; wiki §4.3/§4.14 define the cranking-shape rule. No `ChemicalSignature` value, payload field or 34-value contract surface changed; OBDLab's and COMLab's bucket enums are unchanged. |
 | (doc) | 2026-06-10 | **Single-file `GAS_WIKI.md` mirror retired to ARCHIVE.** The chunked set (`wiki/00`–`11`) is now the sole canonical wiki form; references updated in §Status, §Anchored-to, §17 sources, and the §18.3 no-drift rule. No vocabulary member, threshold, or contract surface changed (no version bump). |
+| (doc) | 2026-12-19 | `fuel_trim` split: idle total `fuel_trim`, 2500 RPM total `fuel_trim_high` (§10.8) (T-AUD-1043). No threshold or contract surface changed. |
 
 ---
 

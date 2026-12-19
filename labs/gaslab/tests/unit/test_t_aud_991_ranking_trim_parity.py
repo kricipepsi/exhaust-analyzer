@@ -45,8 +45,7 @@ def test_ranked_first_matches_classify(
 
     resolved = _resolve_candidates(
         _matching_fault_candidates(reading, _STATE, ontology, dna), reading, dna, ontology, _STATE, None,
-        fuel_trim=fuel_trim,
-    )
+    )  # T-AUD-1043: the resolver reads only fuel_trim_high (None here, as in classify)
     if _PAIR <= set(resolved):
         assert signature.value in _PAIR
         (dropped,) = _PAIR - {signature.value}
