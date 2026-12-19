@@ -163,17 +163,17 @@ def test_ns001_rpm_suggestive():
             assert found, "NS-001: missing rpm < 400 SUGGESTIVE OBD evidence"
 
 
-def test_ns001_co2_suggestive():
-    """NS-001 must carry co2 < 5.0 as SUGGESTIVE OBD evidence."""
+def test_ns001_co2_gating():
+    """NS-001 must carry co2 < 5.0 as GATING OBD evidence (T-AUD-927)."""
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "NS-001":
             found = any(
                 obd.pid == "co2" and obd.operator == "lt"
-                and obd.value == 5.0 and obd.tier == EvidenceTier.SUGGESTIVE
+                and obd.value == 5.0 and obd.tier == EvidenceTier.GATING
                 for obd in rule.obd_evidence
             )
-            assert found, "NS-001: missing co2 < 5.0 SUGGESTIVE OBD evidence"
+            assert found, "NS-001: missing co2 < 5.0 GATING OBD evidence"
 
 
 def test_ns001_frozen_trims_suggestive():
