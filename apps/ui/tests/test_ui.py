@@ -212,14 +212,11 @@ def test_advanced_fields_mapping():
         "gas_module": True,
         "obd_module": True,
         # Catalyst C2
-        "mode06_catalyst_margin_pct": 12.5,
         "catalyst_index_ratio": 0.25,
         "stft_idle_pct": 2.0,
         "ltft_idle_pct": 4.5,
         "stft_2500_pct": 1.5,
         "ltft_2500_pct": 3.0,
-        "pre_post_cat_hc_delta_ppm": 90.0,
-        "pre_post_cat_co_delta_pct": 0.8,
         "decel_co_pct": 0.05,
         # ECU electrical C3
         "koeo_map_baro_delta_kpa": 1.2,
@@ -259,13 +256,10 @@ def test_advanced_fields_mapping():
     payload = build_diagnose_payload(widgets)
 
     # Verify Gas delta fields
-    assert payload["gas"].get("pre_post_cat_hc_delta_ppm") == 90.0
-    assert payload["gas"].get("pre_post_cat_co_delta_pct") == 0.8
-    assert "decel_co_pct" not in payload["gas"]
+    assert "decel_co_pct" not in payload.get("gas", {})
 
     # Verify OBD advanced fields
     obd = payload["obd"]
-    assert obd["mode06_catalyst_margin_pct"] == 12.5
     assert obd["catalyst_index_ratio"] == 0.25
     assert obd["stft_idle_pct"] == 2.0
     assert obd["ltft_idle_pct"] == 4.5
@@ -304,11 +298,10 @@ def test_advanced_fields_mapping():
     assert obd["warmup_cycles_since_clear"] == 40.0
     assert obd["miles_since_clear"] == 320.0
 
-    # Verify there are 35 fields mapped
-    # 2 in gas + 31 in obd + 2 booleans (already in obd) = 2 in gas + 33 in obd = 35 total advanced columns
-    advanced_gas_keys = {"pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"}
+    # Verify there are 32 fields mapped
+    # 30 in obd + 2 booleans (already in obd) = 32 total advanced columns
     advanced_obd_keys = {
-        "mode06_catalyst_margin_pct", "catalyst_index_ratio", "stft_idle_pct", "ltft_idle_pct", "stft_2500_pct", "ltft_2500_pct",
+        "catalyst_index_ratio", "stft_idle_pct", "ltft_idle_pct", "stft_2500_pct", "ltft_2500_pct",
         "koeo_map_baro_delta_kpa", "module_voltage_loaded_v", "dlc_signal_ground_drop_v", "bidirectional_fuel_response_ok_bool",
         "mode06_o2_response_margin_pct", "maf_actual_calc_delta_pct_idle", "maf_actual_calc_delta_pct_2500",
         "maf_gps_idle", "maf_gps_2500", "calc_airflow_gps_idle", "calc_airflow_gps_2500",
@@ -317,12 +310,10 @@ def test_advanced_fields_mapping():
         "readiness_supported_complete_bool", "stored_dtc_count", "pending_dtc_count", "permanent_dtc_count",
         "mode06_min_margin_pct", "warmup_cycles_since_clear", "miles_since_clear"
     }
-    assert len(advanced_gas_keys) == 2
-    assert len(advanced_obd_keys) == 33
+    assert len(advanced_obd_keys) == 32
     
-    mapped_gas = [k for k in advanced_gas_keys if k in payload["gas"]]
     mapped_obd = [k for k in advanced_obd_keys if k in payload["obd"]]
-    assert len(mapped_gas) + len(mapped_obd) == 35
+    assert len(mapped_obd) == 32
 
 
 
@@ -385,9 +376,8 @@ def test_field_help_numeric_bounds():
         FF_IGNITION_MIN, FF_IGNITION_MAX, FF_IAT_MIN, FF_IAT_MAX, FF_MAF_MIN, FF_MAF_MAX,
         FF_THROTTLE_MIN, FF_THROTTLE_MAX, FF_O2_V_B1S1_MIN, FF_O2_V_B1S1_MAX,
         FF_RUNTIME_MIN, FF_RUNTIME_MAX, FF_FUEL_LEVEL_MIN, FF_FUEL_LEVEL_MAX,
-        ADV_CAT_MARGIN_MIN, ADV_CAT_MARGIN_MAX, ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
-        ADV_DELTA_HC_MIN, ADV_DELTA_HC_MAX,
-        ADV_DELTA_CO_MIN, ADV_DELTA_CO_MAX, ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
+        ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
+        ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
         ADV_VOLTAGE_MIN, ADV_VOLTAGE_MAX, ADV_GND_DROP_MIN, ADV_GND_DROP_MAX,
         ADV_O2_MARGIN_MIN, ADV_O2_MARGIN_MAX, ADV_MAF_DELTA_MIN, ADV_MAF_DELTA_MAX,
         ADV_MAF_GPS_MIN, ADV_MAF_GPS_MAX, ADV_PRESSURE_MIN, ADV_PRESSURE_MAX,
@@ -483,8 +473,6 @@ def test_field_help_numeric_bounds():
     assert FIELD_HELP["ff_fuel_level_pct"].max_val == FF_FUEL_LEVEL_MAX
 
     # Advanced workshop signals C2..C9
-    assert FIELD_HELP["mode06_catalyst_margin_pct"].min_val == ADV_CAT_MARGIN_MIN
-    assert FIELD_HELP["mode06_catalyst_margin_pct"].max_val == ADV_CAT_MARGIN_MAX
     assert FIELD_HELP["catalyst_index_ratio"].min_val == ADV_CAT_INDEX_MIN
     assert FIELD_HELP["catalyst_index_ratio"].max_val == ADV_CAT_INDEX_MAX
     assert FIELD_HELP["stft_idle_pct"].min_val == OBD_TRIM_MIN
@@ -495,10 +483,6 @@ def test_field_help_numeric_bounds():
     assert FIELD_HELP["stft_2500_pct"].max_val == OBD_TRIM_MAX
     assert FIELD_HELP["ltft_2500_pct"].min_val == OBD_TRIM_MIN
     assert FIELD_HELP["ltft_2500_pct"].max_val == OBD_TRIM_MAX
-    assert FIELD_HELP["pre_post_cat_hc_delta_ppm"].min_val == ADV_DELTA_HC_MIN
-    assert FIELD_HELP["pre_post_cat_hc_delta_ppm"].max_val == ADV_DELTA_HC_MAX
-    assert FIELD_HELP["pre_post_cat_co_delta_pct"].min_val == ADV_DELTA_CO_MIN
-    assert FIELD_HELP["pre_post_cat_co_delta_pct"].max_val == ADV_DELTA_CO_MAX
     assert FIELD_HELP["koeo_map_baro_delta_kpa"].min_val == ADV_MAP_BARO_MIN
     assert FIELD_HELP["koeo_map_baro_delta_kpa"].max_val == ADV_MAP_BARO_MAX
     assert FIELD_HELP["module_voltage_loaded_v"].min_val == ADV_VOLTAGE_MIN
