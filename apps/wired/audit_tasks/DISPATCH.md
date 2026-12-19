@@ -17,9 +17,8 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-973` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 45 min | new construct upstream exhaust leak state 973 |
-| `T-AUD-1033` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix perception detect drops unread params 1033 |
-| `T-AUD-1034` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix weak diesel row does not reject 1034 |
-| `T-AUD-1038` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix sf007 needs heater dtc 1038 |
+| `T-AUD-1037` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix ov002 gates on p0217 1037 |
+| `T-AUD-1040` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix sf007 heater dtc set 1040 |
 | `T-AUD-805` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | logic fix specificity normalised 805 |
 | `T-AUD-816` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix nf001 critical ect 816 |
 | `T-AUD-873` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 20 min | logic fix ns rpm gate 873 |
@@ -31,14 +30,11 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-973` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — GASLab tells an exhaust leak upstream of the O2 sensor (the ECU enriches against the leak air, so CO and O2 are high at once) from the downstream air leak (`EXHAUST_AIR_LEAK`) and from `RICH_MISFIRE`,
   `repo\apps\wired\audit_tasks/T-AUD-973_new_construct_upstream_exhaust_leak_state_973(3).md`
 
-**`T-AUD-1033` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `perception_contradiction.detect()` no longer takes `downstream_trim_role` and `has_catalyst`, which it does not read, and no test describes the retired masked or incoherent qualifiers.
-  `repo\apps\wired\audit_tasks/T-AUD-1033_logic_fix_perception_detect_drops_unread_params_1033(2).md`
+**`T-AUD-1037` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — OV-002 (overheating) gates on the over-temperature DTC `P0217`, not on `P0128`, which means the engine runs too cold.
+  `repo\apps\wired\audit_tasks/T-AUD-1037_logic_fix_ov002_gates_on_p0217_1037(2).md`
 
-**`T-AUD-1034` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A weak VDS engine-map row (`majority_share` below 0.50) no longer rejects a VIN as "Fuel type out of scope": the weak row is dropped first, and the H1 fuel guard reads only rows that are applied.
-  `repo\apps\wired\audit_tasks/T-AUD-1034_logic_fix_weak_diesel_row_does_not_reject_1034(2).md`
-
-**`T-AUD-1038` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — SF-007 (O2 sensor heater circuit) fires only when the heater DTC `P0053` is confirmed.
-  `repo\apps\wired\audit_tasks/T-AUD-1038_logic_fix_sf007_needs_heater_dtc_1038(2).md`
+**`T-AUD-1040` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — SF-007 (bank 1 sensor 1 O2 heater) accepts every SAE heater code of that sensor, not only `P0053`, and SF-009 (stuck lean) abstains on the same set, so a heater fault coded `P0135` routes to SF-007.
+  `repo\apps\wired\audit_tasks/T-AUD-1040_logic_fix_sf007_heater_dtc_set_1040(2).md`
 
 **`T-AUD-805` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `rule_engine.py::_specificity` sums each gas's interval width divided by that gas's full-envelope width, so ppm channels no longer outweigh vol% channels and a box that is tighter on every gas ranks f
   `repo\apps\wired\audit_tasks/T-AUD-805_logic_fix_specificity_normalised_805(2).md`
@@ -52,5 +48,5 @@ operator starts it detached and the agent reads the verdict from the manifest.
 ## Distribution
 
 - **3/5** — 1: T-AUD-973
-- **2/5** — 4: T-AUD-1033, T-AUD-1034, T-AUD-1038, T-AUD-805
+- **2/5** — 3: T-AUD-1037, T-AUD-1040, T-AUD-805
 - **1/5** — 2: T-AUD-816, T-AUD-873
