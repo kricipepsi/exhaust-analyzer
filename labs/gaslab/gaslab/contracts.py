@@ -64,7 +64,7 @@ class ChemicalSignature(StrEnum):
     CAM_TIMING_RETARDED_MAP = "CAM_TIMING_RETARDED_MAP"  # vocab: GAS_VOCABULARY §3
     CAM_TIMING_RETARDED_MAF = "CAM_TIMING_RETARDED_MAF"  # vocab: GAS_VOCABULARY §3
     CAM_TIMING_ADVANCED = "CAM_TIMING_ADVANCED"  # vocab: GAS_VOCABULARY §3
-    CAM_TIMING_DIRECTION_UNKNOWN = "CAM_TIMING_DIRECTION_UNKNOWN"  # T-AUD-1063: idle-only reading in both cam direction boxes; no ontology box (derived, emitted by T-AUD-1058)
+    CAM_TIMING_DIRECTION_UNKNOWN = "CAM_TIMING_DIRECTION_UNKNOWN"  # T-AUD-1063: idle-only reading in both cam direction boxes; no ontology box (derived; emitted by rule_engine.classify, T-AUD-1058)
     EGR_STUCK_CLOSED = "EGR_STUCK_CLOSED"
     EGR_STUCK_OPEN = "EGR_STUCK_OPEN"
     VVT_FAILURE = "VVT_FAILURE"

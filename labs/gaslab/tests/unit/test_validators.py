@@ -567,6 +567,10 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     chem, _ = classify(coolant_probe, dna_default, engine_state, ontology, block_test_passed=True)  # wiki: GAS_WIKI §8.7
     seen.add(chem.value)
 
+    # CAM_TIMING_DIRECTION_UNKNOWN witness (T-AUD-1058): idle-only, inside both cam direction boxes.
+    chem, _ = classify(GasReading(hc=400, co=0.4, co2=13.9, o2=2.0, nox=14), dna_default, engine_state, ontology)
+    seen.add(chem.value)
+
     # 7. UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor.
     unclassified_probe = GasReading(hc=15000, co=12.0, co2=4.0, o2=0.1, nox=10)
     chem, _ = classify(unclassified_probe, dna_default, engine_state, ontology)
@@ -596,8 +600,6 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
-    # T-AUD-1063: CAM_TIMING_DIRECTION_UNKNOWN is in the contract but not emitted until T-AUD-1058 (which removes it here).
-    missing.discard(ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN)
     assert missing == dtc_gated, (
         f"Only {len(seen)}/{len(all_values)} ChemicalSignature values seen. "
         f"Missing ({len(missing)}): {sorted(v.value for v in missing)}; DTC-gated: {sorted(dtc_gated)}"

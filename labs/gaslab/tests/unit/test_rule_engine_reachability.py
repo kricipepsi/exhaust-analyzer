@@ -112,8 +112,6 @@ DEFERRED_UNREACHABLE: set[str] = {
     # T-AUD-803: requires_dtc: true (P001x DTC gate, DTCLab's job), and gaslab v1
     # has no DTC input, so rule_engine._matching_fault_candidates never matches it.
     "VVT_FAILURE",
-    # T-AUD-1063: the state exists in the contract; T-AUD-1058 makes classify emit it and removes this entry.
-    "CAM_TIMING_DIRECTION_UNKNOWN",
 }
 
 
@@ -191,6 +189,12 @@ def _collect_reachable(
     maf_probe = GasReading(hc=1200, co=0.6, co2=10.0, o2=3.49, nox=80)  # T-AUD-549: λ 1.130
     for dna in dna_variants:
         chem, _ = classify(maf_probe, dna, engine_state, ontology)
+        seen.add(chem.value)
+
+    # CAM_TIMING_DIRECTION_UNKNOWN witness (T-AUD-1058): idle-only, inside both the RETARDED_MAF and ADVANCED boxes
+    cam_unknown_probe = GasReading(hc=400, co=0.4, co2=13.9, o2=2.0, nox=14)
+    for dna in dna_variants:
+        chem, _ = classify(cam_unknown_probe, dna, engine_state, ontology)
         seen.add(chem.value)
 
     # UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor
