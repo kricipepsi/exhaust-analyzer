@@ -41,7 +41,7 @@ that routes it to family `cam_timing`. Nothing emits the state yet: T-AUD-1058 m
 | id | value | population | command |
 |---|---|---|---|
 | P1 | gaslab suite `690 passed, 1 skipped, 5 deselected` before and after | `labs/gaslab` at `e1347a07` | Verification step 1 |
-| P2 | comlab suite `1372 passed, 5 skipped` before; `1374 passed, 5 skipped` after (2 NEW cases) | `labs/comlab` at `e1347a07` | Verification step 2 |
+| P2 | comlab suite `1371 passed, 5 skipped` before (corrected at review from 1372: the enum-parametrized `test_every_signature_validates` adds one case); `1374 passed, 5 skipped` after (2 NEW cases) | `labs/comlab` at `e1347a07` | Verification step 2 |
 | P3 | resyncs: gaslab-code `moved 18 changed 0 gone 0`; comlab-code `moved 7 changed 0 gone 0` | R1-R5 edits on `e1347a07` | Verification steps 3, 4 |
 | P4 | facts `OK facts: 2225 facts, 4024 claims; ... CONFIRMED 594, DESIGN_PARAMETER 821, PARTLY 810` | after step 5 | Verification step 6 |
 | P5 | register sweep `49 passed` | `test_t_aud_654_register_sweep.py` | Verification step 7 |
