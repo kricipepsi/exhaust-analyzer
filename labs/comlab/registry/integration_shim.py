@@ -1000,7 +1000,8 @@ def _override_boost(rule: Rule, obs: _Observation) -> float | None:
 
     The override never fires a rule whose GATING DTC row fails (T-AUD-110): a code that must be present or absent
     is a hard exclusion, such as the O2 circuit DTC on SF-001/SF-002 (T-AUD-108). Chemistry and OBD GATING rows
-    stay overridable: the signal-pack state is newer evidence than those rows. When the rule's own rows do not
+    stay overridable: the signal-pack state is newer evidence than those rows. Under C5 a failing OBD GATING row
+    blocks the boost (T-AUD-1055), because the trim pattern does not measure MAP. When the rule's own rows do not
     make it fire, the boost starts at ``base_weight``.
     """
     if any(ev.tier == EvidenceTier.GATING and not _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence):
@@ -1096,7 +1097,11 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
     if c5_active_decisive:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
-        if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"] and not _rich_side(obs):
+        if (
+            rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]
+            and not _rich_side(obs)
+            and all(_check_obd_evidence(e, obs) for e in rule.obd_evidence if e.tier == EvidenceTier.GATING)
+        ):
             return _override_boost(rule, obs)
         # Suppress discordant C4 boosts (LEAK and PERSIST_BIAS rules) under C5 precedence
         if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:

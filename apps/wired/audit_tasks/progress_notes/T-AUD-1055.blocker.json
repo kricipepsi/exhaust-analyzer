@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1055",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1055_logic_fix_c5_boost_obd_gating_1055(2).md",
+  "date": "2026-12-20",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Existing PIN test test_c5_boost_kept_at_stoichiometric in labs/comlab/registry/tests/test_t_aud_588_lean_boost_rich_side.py tested VL-003 under C5 without map_kpa; re-pinned to add map_kpa=85.0 per R3(a).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1055_logic_fix_c5_boost_obd_gating_1055(2).md:59",
+      "task_says": "  (a) re-pin `test_c5_boost_kept_at_stoichiometric` (reading `{**_C5, \"lambda_chem\": 1.0}`) to `map_kpa` 85.0 added,",
+      "tree_says": "    assert _score_rule(rules[\"VL-003\"], _obs({**_C5, \"lambda_chem\": 1.0})) == pytest.approx(0.95)",
+      "settling_command": "Select-String -Path labs/comlab/registry/tests/test_t_aud_588_lean_boost_rich_side.py -Pattern 'test_c5_boost_kept_at_stoichiometric|lambda_chem.*1\\.0'",
+      "settling_output": "labs/comlab/registry/tests/test_t_aud_588_lean_boost_rich_side.py:67:def test_c5_boost_kept_at_stoichiometric(rules) -> None:\nlabs/comlab/registry/tests/test_t_aud_588_lean_boost_rich_side.py:69:    assert _score_rule(rules[\"VL-003\"], _obs({**_C5, \"lambda_chem\": 1.0})) == pytest.approx(0.95)",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned test_c5_boost_kept_at_stoichiometric to {**_C5, \"lambda_chem\": 1.0, \"map_kpa\": 85.0} while keeping expected score pytest.approx(0.95) per R3(a).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, preconditions, import check, and baseline registry pytest on BASE 5c02cccd",
+    "Verified red gate on R3(b) and R3(c) and pass on R3(d) on BASE before editing integration_shim.py",
+    "Applied R1 and R2 edits to labs/comlab/registry/integration_shim.py and R3 tests to labs/comlab/registry/tests/test_t_aud_588_lean_boost_rich_side.py"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not hardcode rule IDs in the R1 condition",
+    "Did not touch C2, C3, C4, or C6 branches, _override_boost code, or any rule JSON"
+  ],
+  "dispatch_rounds_spent": 1
+}
