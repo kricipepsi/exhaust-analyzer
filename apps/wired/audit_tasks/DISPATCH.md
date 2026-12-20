@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1055` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix c5 boost obd gating 1055 |
+| `T-AUD-1059` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic wire gas air metering 1059 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1055` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Under the C5 `VACUUM_LEAK_TRIM_PATTERN` state, a lean or vacuum-leak rule gets the C5 override boost only when every OBD `GATING` row of that rule passes.
-  `repo\apps\wired\audit_tasks/T-AUD-1055_logic_fix_c5_boost_obd_gating_1055(2).md`
+**`T-AUD-1059` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `GasLabDnaView` carries the VIN's air-metering strategy, so a later GASLab rule (T-AUD-1060) can tell MAF engines from MAP (speed-density) engines.
+  `repo\apps\wired\audit_tasks/T-AUD-1059_logic_wire_gas_air_metering_1059(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1055
+- **2/5** — 1: T-AUD-1059
