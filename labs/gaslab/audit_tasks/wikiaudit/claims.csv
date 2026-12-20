@@ -1644,36 +1644,36 @@ W1660,C1517,gaslab/data/gas_lab_ontology.yaml,541,CO2 band (unconstrained),0.0 �
 W1661,C1518,gaslab/data/gas_lab_ontology.yaml,542,O2 band (unconstrained),0.0 – 22.0,% vol,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
 W1662,C1519,gaslab/data/gas_lab_ontology.yaml,543,NOx band (unconstrained),0 – 5000,ppm,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
 W1663,C1520,gaslab/data/gas_lab_ontology.yaml,544,lambda band (unconstrained),0.5 – 2.5,-,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
-W1664,C1525,gaslab/data/gas_lab_ontology.yaml,553,HC,100 – 500,ppm,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads HC 40 ppm at idle (W0756), below this 100 ppm floor"
-W1665,C1526,gaslab/data/gas_lab_ontology.yaml,554,CO,0.5 – 3.0,% vol,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads CO 0.12 % at idle (W0757), below this 0.5 % floor"
-W1666,C1527,gaslab/data/gas_lab_ontology.yaml,555,CO2,0.0 – 15.0,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1667,C1528,gaslab/data/gas_lab_ontology.yaml,556,O2,0.0 – 0.5,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1668,C1529,gaslab/data/gas_lab_ontology.yaml,557,NOx band (unconstrained),0 – 5000,ppm,"EVAP_CANISTER_SATURATED, idle baseline",INTERNAL_PARAMETER,,
-W1669,C1530,gaslab/data/gas_lab_ontology.yaml,558,lambda,0.5 – 1.0,-,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1670,C1534,gaslab/data/gas_lab_ontology.yaml,566,HC,500 – 20000,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1671,C1535,gaslab/data/gas_lab_ontology.yaml,567,CO,0.0 – 0.5,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1672,C1536,gaslab/data/gas_lab_ontology.yaml,568,CO2,0.0 – 14.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1673,C1537,gaslab/data/gas_lab_ontology.yaml,569,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",INTERNAL_PARAMETER,,
-W1674,C1538,gaslab/data/gas_lab_ontology.yaml,570,NOx,0 – 100,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1675,C1539,gaslab/data/gas_lab_ontology.yaml,571,lambda,0.97 – 1.03,-,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1676,C1544,gaslab/data/gas_lab_ontology.yaml,582,HC,200 – 20000,ppm,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1677,C1545,gaslab/data/gas_lab_ontology.yaml,583,CO,0.5 – 15.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1678,C1546,gaslab/data/gas_lab_ontology.yaml,584,CO2,0.0 – 13.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1679,C1547,gaslab/data/gas_lab_ontology.yaml,585,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
-W1680,C1548,gaslab/data/gas_lab_ontology.yaml,586,NOx band (unconstrained),0 – 5000,ppm,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
-W1681,C1549,gaslab/data/gas_lab_ontology.yaml,587,lambda band (unconstrained),0.5 – 2.5,-,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
-W1682,C1553,gaslab/data/gas_lab_ontology.yaml,595,HC,200 – 20000,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1683,C1554,gaslab/data/gas_lab_ontology.yaml,596,CO,0.5 – 5.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1684,C1555,gaslab/data/gas_lab_ontology.yaml,597,CO2,0.0 – 13.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1685,C1556,gaslab/data/gas_lab_ontology.yaml,598,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",INTERNAL_PARAMETER,,
-W1686,C1557,gaslab/data/gas_lab_ontology.yaml,599,NOx,0 – 100,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1687,C1558,gaslab/data/gas_lab_ontology.yaml,600,lambda,0.97 – 1.50,-,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1688,C1563,gaslab/data/gas_lab_ontology.yaml,609,HC,300 – 20000,ppm,"COOLANT_LEAK_INTERNAL, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives HC 200–400 ppm for this fault (W0656); a 300 ppm floor excludes the lower part
-W1689,C1564,gaslab/data/gas_lab_ontology.yaml,610,CO,0.0 – 0.5,% vol,"COOLANT_LEAK_INTERNAL, idle baseline",DIAGNOSTIC_THRESHOLD,,
-W1690,C1565,gaslab/data/gas_lab_ontology.yaml,611,CO2,0.0 – 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 < 11.5 % for this fault (W0759)
-W1691,C1566,gaslab/data/gas_lab_ontology.yaml,612,O2 band (one dead cylinder of four),0.0 – 6.0,% vol,"COOLANT_LEAK_INTERNAL, idle",INTERNAL_PARAMETER,,the wiki gives O2 > 2 % for this fault (W0657); this band does not constrain O2
-W1692,C1567,gaslab/data/gas_lab_ontology.yaml,613,NOx,0 – 100,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives NOx < 30 ppm at idle and 2500 rpm for this fault (W0658)
-W1693,C1568,gaslab/data/gas_lab_ontology.yaml,614,lambda,0.97 – 1.15,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ > 1.05 for this fault (W0762)
+W1664,C1525,gaslab/data/gas_lab_ontology.yaml,555,HC,100 – 500,ppm,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads HC 40 ppm at idle (W0756), below this 100 ppm floor"
+W1665,C1526,gaslab/data/gas_lab_ontology.yaml,556,CO,0.5 – 3.0,% vol,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads CO 0.12 % at idle (W0757), below this 0.5 % floor"
+W1666,C1527,gaslab/data/gas_lab_ontology.yaml,557,CO2,0.0 – 15.0,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1667,C1528,gaslab/data/gas_lab_ontology.yaml,558,O2,0.0 – 0.5,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1668,C1529,gaslab/data/gas_lab_ontology.yaml,559,NOx band (unconstrained),0 – 5000,ppm,"EVAP_CANISTER_SATURATED, idle baseline",INTERNAL_PARAMETER,,
+W1669,C1530,gaslab/data/gas_lab_ontology.yaml,560,lambda,0.5 – 1.0,-,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1670,C1534,gaslab/data/gas_lab_ontology.yaml,568,HC,500 – 20000,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1671,C1535,gaslab/data/gas_lab_ontology.yaml,569,CO,0.0 – 0.5,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1672,C1536,gaslab/data/gas_lab_ontology.yaml,570,CO2,0.0 – 14.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1673,C1537,gaslab/data/gas_lab_ontology.yaml,571,O2 band (unconstrained),0.0 – 22.0,% vol,"EGR_DILUTION_MISFIRE, idle baseline",INTERNAL_PARAMETER,,
+W1674,C1538,gaslab/data/gas_lab_ontology.yaml,572,NOx,0 – 100,ppm,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1675,C1539,gaslab/data/gas_lab_ontology.yaml,573,lambda,0.97 – 1.03,-,"EGR_DILUTION_MISFIRE, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1676,C1544,gaslab/data/gas_lab_ontology.yaml,584,HC,200 – 20000,ppm,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1677,C1545,gaslab/data/gas_lab_ontology.yaml,585,CO,0.5 – 15.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1678,C1546,gaslab/data/gas_lab_ontology.yaml,586,CO2,0.0 – 13.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1679,C1547,gaslab/data/gas_lab_ontology.yaml,587,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
+W1680,C1548,gaslab/data/gas_lab_ontology.yaml,588,NOx band (unconstrained),0 – 5000,ppm,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
+W1681,C1549,gaslab/data/gas_lab_ontology.yaml,589,lambda band (unconstrained),0.5 – 2.5,-,"INCOMPLETE_OXIDATION, idle baseline",INTERNAL_PARAMETER,,
+W1682,C1553,gaslab/data/gas_lab_ontology.yaml,597,HC,200 – 20000,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1683,C1554,gaslab/data/gas_lab_ontology.yaml,598,CO,0.5 – 5.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1684,C1555,gaslab/data/gas_lab_ontology.yaml,599,CO2,0.0 – 13.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1685,C1556,gaslab/data/gas_lab_ontology.yaml,600,O2 band (unconstrained),0.0 – 22.0,% vol,"INCOMPLETE_COMBUSTION, idle baseline",INTERNAL_PARAMETER,,
+W1686,C1557,gaslab/data/gas_lab_ontology.yaml,601,NOx,0 – 100,ppm,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1687,C1558,gaslab/data/gas_lab_ontology.yaml,602,lambda,0.97 – 1.50,-,"INCOMPLETE_COMBUSTION, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1688,C1563,gaslab/data/gas_lab_ontology.yaml,611,HC,300 – 20000,ppm,"COOLANT_LEAK_INTERNAL, idle",DIAGNOSTIC_THRESHOLD,,the wiki gives HC 200–400 ppm for this fault (W0656); a 300 ppm floor excludes the lower part
+W1689,C1564,gaslab/data/gas_lab_ontology.yaml,612,CO,0.0 – 0.5,% vol,"COOLANT_LEAK_INTERNAL, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1690,C1565,gaslab/data/gas_lab_ontology.yaml,613,CO2,0.0 – 12.0,% vol,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives CO2 < 11.5 % for this fault (W0759)
+W1691,C1566,gaslab/data/gas_lab_ontology.yaml,614,O2 band (one dead cylinder of four),0.0 – 6.0,% vol,"COOLANT_LEAK_INTERNAL, idle",INTERNAL_PARAMETER,,the wiki gives O2 > 2 % for this fault (W0657); this band does not constrain O2
+W1692,C1567,gaslab/data/gas_lab_ontology.yaml,615,NOx,0 – 100,ppm,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives NOx < 30 ppm at idle and 2500 rpm for this fault (W0658)
+W1693,C1568,gaslab/data/gas_lab_ontology.yaml,616,lambda,0.97 – 1.15,-,COOLANT_LEAK_INTERNAL,DIAGNOSTIC_THRESHOLD,,the wiki gives a false-lean λ > 1.05 for this fault (W0762)
 W1694,C1024,docs/GAS_VOCABULARY.md,372,"CO idle legal limit, catalyst cars",0.5,% vol,"idle, cat cars first used 1995-08-01 to 2002-08-31",LEGAL_LIMIT,,
 W1695,C1024,docs/GAS_VOCABULARY.md,372,CO idle band that is not a fault,0.3 – 0.5,% vol,"idle, cat cars first used 1995-08-01 to 2002-08-31",DIAGNOSTIC_THRESHOLD,,
 W1696,C0127,wiki/02_combustion_foundations.md,77,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda,PHYSICAL_CONSTANT,,
@@ -1812,3 +1812,5 @@ W1828,C1614,gaslab/data/gas_lab_ontology.yaml,197,O2,0.6 – 3.1,% vol,"EXHAUST_
 W1829,C1615,gaslab/data/gas_lab_ontology.yaml,198,NOx,0 – 5000,ppm,"EXHAUST_AIR_LEAK_UPSTREAM, STABILIZED_IDLE (ontology box, T-AUD-973)",ANALYSER_SPEC,W1190,
 W1830,C1616,gaslab/data/gas_lab_ontology.yaml,199,lambda,0.87 – 1.12,-,"EXHAUST_AIR_LEAK_UPSTREAM, STABILIZED_IDLE (ontology box, T-AUD-973)",DIAGNOSTIC_THRESHOLD,W1752,
 W1831,C1619,gaslab/data/gas_lab_ontology.yaml,519,fuel trim,-12.0,%,"EGR_STUCK_OPEN vs EVAP_CANISTER_SATURATED, MAF_ONLY engine, idle total trim at or below (T-AUD-1060)",DIAGNOSTIC_THRESHOLD,,
+W1832,C1620,gaslab/data/gas_lab_ontology.yaml,552,fuel trim,-12.0,%,"EVAP_CANISTER_SATURATED vs generic rich states, idle total trim at or below, fading at 2500 (T-AUD-1068)",DIAGNOSTIC_THRESHOLD,,
+W1833,C1621,gaslab/data/gas_lab_ontology.yaml,553,fuel trim ratio,0.5,-,"EVAP_CANISTER_SATURATED, 2500 RPM trim at most this fraction of the idle trim (T-AUD-1068)",DIAGNOSTIC_THRESHOLD,,

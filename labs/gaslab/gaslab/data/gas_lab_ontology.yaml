@@ -549,6 +549,8 @@ faults:
     citation: "GAS_WIKI §7.28"
     operating_state: "STABILIZED_IDLE"
     signature_type: catch_all         # wiki: GAS_WIKI §7.28 — catch-all for wide evaporative bands
+    evap_idle_trim_max: -12.0        # T-AUD-1068: idle total trim at or below this, fading at 2500, favours EVAP over generic rich states (answer 26:114, loaded canister idle cell -25 %, ECU authority -20 to -25 %; GAS_VOCABULARY 10.8 negative band edge)
+    evap_trim_fade_ratio: 0.5        # T-AUD-1068: the 2500 trim must be at most this fraction of the idle trim (answer 26:114: Ford GSB G0000017 -25 % idle to ~0 % at 2500; mass balance -18.8 % to -7.9 %, ratio 0.42; FFFT$06 total -25 % idle, -2 % at 3500)
     signature:
       hc:  { min: 100, max: 500 }    # wiki: GAS_WIKI §7.28 — moderate, vocab: GAS_VOCABULARY §10.1 minor_inefficiency
       co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.28 — moderate–high, vocab: GAS_VOCABULARY §10.2 mild_rich

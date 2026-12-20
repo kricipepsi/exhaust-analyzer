@@ -605,6 +605,32 @@ def _separate_egr_evap_by_maf_trim(
     return candidates
 
 
+def _separate_evap_by_trim_fade(
+    candidates: list[str],
+    fuel_trim: float | None,
+    fuel_trim_high: float | None,
+    ontology: dict,
+) -> list[str]:
+    """Favour EVAP_CANISTER_SATURATED when a strongly negative idle trim fades at 2500 RPM.
+
+    A loaded canister adds a near-fixed vapour flow: the trim error is largest at warm idle and falls toward
+    0 % at about 2500 RPM as airflow rises (answer 26:114, 963-Q17, RULING_963; Ford GSB G0000017 cells).
+    A steady fuelling fault trims flat across RPM. EGR_STUCK_OPEN stays for the MAF/MAP separator (T-AUD-1060).
+    """
+    evap = ChemicalSignature.EVAP_CANISTER_SATURATED.value
+    if evap not in candidates or fuel_trim is None or fuel_trim_high is None:
+        return candidates
+    entry = ontology["faults"][evap]
+    trim_max = entry.get("evap_idle_trim_max")
+    fade_ratio = entry.get("evap_trim_fade_ratio")
+    if trim_max is None or fade_ratio is None:
+        return candidates
+    if fuel_trim <= trim_max and fuel_trim_high >= fuel_trim * fade_ratio:
+        keep = {evap, ChemicalSignature.EGR_STUCK_OPEN.value}
+        return [c for c in candidates if c in keep]
+    return candidates
+
+
 _CAM_IDLE_OVERLAP: frozenset[str] = frozenset(
     {ChemicalSignature.CAM_TIMING_RETARDED_MAF.value, ChemicalSignature.CAM_TIMING_ADVANCED.value}
 )
@@ -715,6 +741,8 @@ def classify(
     candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)
     # T-AUD-975: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_LOW against rich exhaust
     candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)
+    # T-AUD-1068: a strongly negative idle trim that fades at 2500, not the rank, decides EVAP against generic rich states
+    candidates = _separate_evap_by_trim_fade(candidates, fuel_trim, fuel_trim_high, ontology)
     # T-AUD-1060: on a MAF engine a strongly negative idle trim, not the rank, decides EVAP against EGR
     candidates = _separate_egr_evap_by_maf_trim(candidates, dna, fuel_trim, ontology)
 
