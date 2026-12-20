@@ -605,6 +605,21 @@ def _separate_egr_evap_by_maf_trim(
     return candidates
 
 
+_CAM_IDLE_OVERLAP: frozenset[str] = frozenset(
+    {ChemicalSignature.CAM_TIMING_RETARDED_MAF.value, ChemicalSignature.CAM_TIMING_ADVANCED.value}
+)
+
+
+def _cam_direction_unknown(best: str, candidates: list[str], reading_high: GasReading | None) -> bool:
+    """Return True when an idle-only reading lies in both the retarded (MAF) and the advanced cam boxes.
+
+    Idle gases do not give the cam direction (RULING_963 963-Q01/Q05); a 2500 RPM reading does (T-AUD-990,
+    resolution timing gate). With no ``reading_high`` and both directions surviving, the rank alone would pick one,
+    so the caller emits ``CAM_TIMING_DIRECTION_UNKNOWN`` instead (T-AUD-1058).
+    """
+    return reading_high is None and best in _CAM_IDLE_OVERLAP and _CAM_IDLE_OVERLAP <= set(candidates)
+
+
 def _separate_o2_bias_low_by_trim(candidates: list[str], fuel_trim: float | None) -> list[str]:
     """Keep O2_SENSOR_BIASED_LOW only when the fuel trim says the ECU enriches the engine.
 
@@ -708,4 +723,7 @@ def classify(
         return ChemicalSignature.UNCLASSIFIED, validity  # rule 8: no box decides the reading (T-AUD-374)
 
     best = min(candidates, key=lambda n: _candidate_rank(n, faults))
+    # T-AUD-1058: idle-only and both cam directions survive -> no rank-only direction
+    if _cam_direction_unknown(best, candidates, reading_high):
+        return ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN, validity
     return ChemicalSignature(best), validity
