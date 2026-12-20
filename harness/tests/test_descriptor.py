@@ -101,7 +101,8 @@ def test_box_table_covers_all_enum_members():
     if not _HAS_GASLAB or ChemicalSignature is None:
         pytest.skip("gaslab not importable in this environment")
     # T-AUD-1048: UNCLASSIFIED is the no-match result, not a box
-    enum_sigs = {e.value for e in ChemicalSignature} - {"UNCLASSIFIED"}
+    # T-AUD-1064: CAM_TIMING_DIRECTION_UNKNOWN is derived from two cam boxes (T-AUD-1063), not a box
+    enum_sigs = {e.value for e in ChemicalSignature} - {"UNCLASSIFIED", "CAM_TIMING_DIRECTION_UNKNOWN"}
     box_sigs = {bd["sig"] for bd in _BOX_DEFS}
     missing = enum_sigs - box_sigs
     extra = box_sigs - enum_sigs
@@ -123,7 +124,8 @@ def test_gaslab_descriptor_loads():
     # One box per ChemicalSignature member
     assert ChemicalSignature is not None
     # T-AUD-1048: UNCLASSIFIED is the no-match result, not a box
-    enum_sigs = {e.value for e in ChemicalSignature} - {"UNCLASSIFIED"}
+    # T-AUD-1064: CAM_TIMING_DIRECTION_UNKNOWN is derived from two cam boxes (T-AUD-1063), not a box
+    enum_sigs = {e.value for e in ChemicalSignature} - {"UNCLASSIFIED", "CAM_TIMING_DIRECTION_UNKNOWN"}
     assert set(desc.boxes.keys()) == enum_sigs, (
         f"Mismatch: boxes={set(desc.boxes.keys()) - enum_sigs}, "
         f"enum={enum_sigs - set(desc.boxes.keys())}"
