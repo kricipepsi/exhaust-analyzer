@@ -110,8 +110,8 @@ weak or missing trim keeps today's result; EGR_STUCK_OPEN stays for the T-AUD-10
   2-6: two resyncs; then append these rows (each file ends with a newline; keep it) with Python `csv.writer`
   (`lineterminator="\n"`); `C:/4DApp/recheck/scratch/sim1062/rows1068.py <repo root>` writes exactly these rows:
   - `labs/gaslab/audit_tasks/wikiaudit/candidates.csv`:
-    `C1620,gaslab/data/gas_lab_ontology.yaml,552,8f21fe5056,,"<line 552 text without its leading 4 spaces>"` and
-    `C1621,gaslab/data/gas_lab_ontology.yaml,553,52aa27b4d9,,"<line 553 text without its leading 4 spaces>"`
+    `C1620,gaslab/data/gas_lab_ontology.yaml,552,1efbd3bfed,,"<line 552 text without its leading 4 spaces>"` and
+    `C1621,gaslab/data/gas_lab_ontology.yaml,553,2839fff9bb,,"<line 553 text without its leading 4 spaces>"`
   - `labs/gaslab/audit_tasks/wikiaudit/claims.csv`:
     `W1832,C1620,gaslab/data/gas_lab_ontology.yaml,552,fuel trim,-12.0,%,"EVAP_CANISTER_SATURATED vs generic rich states, idle total trim at or below, fading at 2500 (T-AUD-1068)",DIAGNOSTIC_THRESHOLD,,`
     `W1833,C1621,gaslab/data/gas_lab_ontology.yaml,553,fuel trim ratio,0.5,-,"EVAP_CANISTER_SATURATED, 2500 RPM trim at most this fraction of the idle trim (T-AUD-1068)",DIAGNOSTIC_THRESHOLD,,`
