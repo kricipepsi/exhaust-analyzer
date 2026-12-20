@@ -1,7 +1,7 @@
 claim_id,file,line,quantity,code_value,unit,condition,wiki_claim,wiki_value,closing_status,verdict,note
-GK0001,labs/gaslab/gaslab/brettschneider.py,50,lambda_chem sentinel,1.0,-,all-zero sample (carbon_sum 0),W1267,1.0,,MATCH,
-GK0002,labs/gaslab/gaslab/brettschneider.py,61,lambda4 numerator CO weighting,2.0,-,GASLab lambda4 formula (CO/2),W0084,CO/2,,MATCH,
-GK0004,labs/gaslab/gaslab/brettschneider.py,70,NOx O2-equivalence weight in lambda5gas,0.5,-,GASLab lambda5gas formula,W0086,0.5,,MATCH,
+GK0001,labs/gaslab/gaslab/brettschneider.py,51,lambda_chem sentinel,1.0,-,all-zero sample (carbon_sum 0),W1267,1.0,,MATCH,
+GK0002,labs/gaslab/gaslab/brettschneider.py,62,lambda4 numerator CO weighting,2.0,-,GASLab lambda4 formula (CO/2),W0084,CO/2,,MATCH,
+GK0004,labs/gaslab/gaslab/brettschneider.py,71,NOx O2-equivalence weight in lambda5gas,0.5,-,GASLab lambda5gas formula,W0086,0.5,,MATCH,
 GK0006,labs/gaslab/gaslab/contracts.py,22,Hcv (H/C ratio),1.7261,-,pump petrol,W0090,1.7261,FIX_SOURCED,MATCH,T-AUD-628: code now 1.7261 = W0090 (OIML R 99 Hcv). Was: closing FIX_SOURCED: OIML R 99 default Hcv
 GK0007,labs/gaslab/gaslab/contracts.py,24,stoichiometric AFR,14.71,mass ratio,pump petrol,W0083,14.71,,MATCH,
 GK0008,labs/gaslab/gaslab/contracts.py,25,HC_FACTOR (ppm HC to vol % carbon term),0.0006,per ppm,GASLab lambda4 formula,W0085,0.0006 per ppm,FIX_SOURCED,MATCH,T-AUD-628: code now 0.0006 = W0085 (OIML R 99 K1 6e-4). Was: closing FIX_SOURCED: OIML R 99 Annex D and Kane: K1 = 6 × 10⁻⁴ (code: contracts.py HC_FACTOR)
@@ -186,9 +186,9 @@ GK0192,labs/gaslab/gaslab/validity_gates.py,28,triangle INVALID low,< 14.0,% vol
 GK0193,labs/gaslab/gaslab/validity_gates.py,30,triangle INVALID high,> 18.0,% vol,running-engine sample,W0284,> 18.0,,MATCH,
 GK0194,labs/gaslab/gaslab/validity_gates.py,32,triangle EXTERNAL_O2_SUSPECT band,17.5 – 18.0,% vol,running-engine sample,W0282,17.5 – 18.0,,MATCH,
 GK0195,labs/gaslab/gaslab/validity_gates.py,49,dilution gate CO+CO2,> 6.0,% vol,undiluted sample,W0287,> 6,,MATCH,
-GK0196,labs/gaslab/gaslab/brettschneider.py,56,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda (code form),W1696,3.5,,MATCH,
-GK0197,labs/gaslab/gaslab/brettschneider.py,57,"lambda4 fuel divisors (Hcv/4, Ocv/2)","4.0, 2.0",-,GASLab lambda4 water term,W1702,1 + Hcv/4 − Ocv/2,,MATCH,code numbers are part of the wiki value
-GK0199,labs/gaslab/gaslab/brettschneider.py,62,lambda4 denominator fuel term,1.0 + h / 4.0 - OCV / 2.0,-,GASLab lambda4 formula,W1702,1 + Hcv/4 − Ocv/2,,MATCH,
+GK0196,labs/gaslab/gaslab/brettschneider.py,57,Brettschneider water-gas equilibrium constant,3.5,-,Directive 98/69/EC lambda (code form),W1696,3.5,,MATCH,
+GK0197,labs/gaslab/gaslab/brettschneider.py,58,"lambda4 fuel divisors (Hcv/4, Ocv/2)","4.0, 2.0",-,GASLab lambda4 water term,W1702,1 + Hcv/4 − Ocv/2,,MATCH,code numbers are part of the wiki value
+GK0199,labs/gaslab/gaslab/brettschneider.py,63,lambda4 denominator fuel term,1.0 + h / 4.0 - OCV / 2.0,-,GASLab lambda4 formula,W1702,1 + Hcv/4 − Ocv/2,,MATCH,
 GK0200,labs/gaslab/gaslab/contracts.py,23,Ocv (O/C ratio),0.0175,-,Directive 98/69/EC fuel,W1704,0.0175,,MATCH,
 GK0201,labs/gaslab/gaslab/resolution.py,97,CO floor,1.5,% vol,"CAM_TIMING_RETARDED_MAP, 2500 rpm",W0704,1.5–4.5,,MATCH,code numbers are part of the wiki value
 GK0202,labs/gaslab/gaslab/resolution.py,98,HC ceiling,600,ppm,"CAM_TIMING_RETARDED_MAP, 2500 rpm",W0703,200–600,,MATCH,code numbers are part of the wiki value
