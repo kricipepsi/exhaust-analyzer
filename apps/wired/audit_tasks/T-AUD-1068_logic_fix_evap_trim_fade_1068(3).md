@@ -45,7 +45,7 @@ weak or missing trim keeps today's result; EGR_STUCK_OPEN stays for the T-AUD-10
 | P2 | idle HC 250, CO 1.5, CO2 13.5, O2 0.2, NOx 10 + 2500 HC 80, CO 0.3, CO2 14.8, O2 0.3, NOx 50, `egr_equipped` False: `RICH_MIXTURE` for MAF and MAP at every trim pair; `egr_equipped` True, MAP: `RICH_MIXTURE` | base | sidecar Verified context 2 |
 | P3 | register sweep `49 passed` | `test_t_aud_654_register_sweep.py` at authoring | Verification step 6 |
 | P4 | resyncs: gaslab-code `moved 4 changed 0 gone 0`; wiki `moved 44 changed 0 gone 0` | R1-R2 edits on `76c79165` | Verification steps 2, 3 |
-| P5 | `git diff $BASE HEAD -- <ontology> <rule_engine> \| sha1sum` = `aefcdc61b47b7c293bfc9f29ea2c19d548c40a58` | the R1 and R2 edits exactly as written below | Verification step 8 |
+| P5 | `git diff $BASE -- <ontology> <rule_engine> \| sha1sum` = `aefcdc61b47b7c293bfc9f29ea2c19d548c40a58` | the R1 and R2 edits exactly as written below | Verification step 8 |
 
 ### Rulings that bind ###
 - **R1 Ontology.** In `labs/gaslab/gaslab/data/gas_lab_ontology.yaml`, entry `EVAP_CANISTER_SATURATED`, insert two lines
@@ -195,8 +195,8 @@ timeout -k 10 200 $PY apps/wired/audit_tasks/codeaudit/resync_register.py --regi
 PYTHONDONTWRITEBYTECODE=1 timeout -k 10 200 $PY -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py 2>&1 | tail -1
 # 7.
 git status --porcelain
-# 8. (after commit 1)
-git diff $BASE HEAD -- labs/gaslab/gaslab/data/gas_lab_ontology.yaml labs/gaslab/gaslab/rule_engine.py | sha1sum
+# 8.
+git diff $BASE -- labs/gaslab/gaslab/data/gas_lab_ontology.yaml labs/gaslab/gaslab/rule_engine.py | sha1sum
 ```
 Expected:
 - Step 1: base P1; after `719 passed, 1 skipped, 5 deselected` (P1 plus the 14 NEW test cases), no `failed` or
