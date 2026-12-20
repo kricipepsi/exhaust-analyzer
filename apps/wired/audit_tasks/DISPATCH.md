@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1060` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 30 min | logic fix egr evap maf trim 1060 |
+| `T-AUD-1063` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | contract cam direction unknown 1063 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1060` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — On a MAF-only engine, a strongly negative idle fuel trim makes GASLab report EVAP_CANISTER_SATURATED instead of EGR_STUCK_OPEN where both survive.
-  `repo\apps\wired\audit_tasks/T-AUD-1060_logic_fix_egr_evap_maf_trim_1060(3).md`
+**`T-AUD-1063` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Add the chemical state `CAM_TIMING_DIRECTION_UNKNOWN` to the GASLab and COMLab contracts, with the COMLab rule CT-011 that routes it to family `cam_timing`.
+  `repo\apps\wired\audit_tasks/T-AUD-1063_contract_cam_direction_unknown_1063(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-1060
+- **2/5** — 1: T-AUD-1063
