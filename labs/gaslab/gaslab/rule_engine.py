@@ -581,6 +581,30 @@ def _separate_o2_bias_high_by_trim(candidates: list[str], fuel_trim: float | Non
     return [c for c in candidates if c != high]
 
 
+def _separate_egr_evap_by_maf_trim(
+    candidates: list[str],
+    dna: GasLabDnaView,
+    fuel_trim: float | None,
+    ontology: dict,
+) -> list[str]:
+    """Favour EVAP_CANISTER_SATURATED over EGR_STUCK_OPEN on MAF_ONLY engines with strong negative idle trim.
+
+    MAP engines over-fuel on a stuck-open EGR (26:133), a MAF meters the recirculated gas out
+    (trade lib 'Diagnostic Dilemmas ... Vacuum Tests.md':259-268), and a loaded canister trims
+    strongly negative at idle (26:114).
+    """
+    egr = ChemicalSignature.EGR_STUCK_OPEN.value
+    evap = ChemicalSignature.EVAP_CANISTER_SATURATED.value
+    if egr not in candidates or evap not in candidates:
+        return candidates
+    if dna.air_metering_strategy != "MAF_ONLY" or fuel_trim is None:
+        return candidates
+    maf_evap_trim_max = ontology["faults"][egr].get("maf_evap_trim_max")
+    if maf_evap_trim_max is not None and fuel_trim <= maf_evap_trim_max:
+        return [c for c in candidates if c != egr]
+    return candidates
+
+
 def _separate_o2_bias_low_by_trim(candidates: list[str], fuel_trim: float | None) -> list[str]:
     """Keep O2_SENSOR_BIASED_LOW only when the fuel trim says the ECU enriches the engine.
 
@@ -676,6 +700,8 @@ def classify(
     candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)
     # T-AUD-975: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_LOW against rich exhaust
     candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)
+    # T-AUD-1060: on a MAF engine a strongly negative idle trim, not the rank, decides EVAP against EGR
+    candidates = _separate_egr_evap_by_maf_trim(candidates, dna, fuel_trim, ontology)
 
     # Step 5: emit — wiki: GAS_WIKI §2.3
     if not candidates:

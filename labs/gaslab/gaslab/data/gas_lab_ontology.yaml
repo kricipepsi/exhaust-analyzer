@@ -516,6 +516,7 @@ faults:
       value: true                    # vocab: GAS_VOCABULARY §3.1
     normalises_at_2500_rpm: true     # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — under load HC normalises, CO normal (963-Q18); T-AUD-982
     ungated_co_max: 0.5              # T-AUD-534 W1653: idle-only CO ceiling; above it a normalising 2500 RPM reading is needed (T-AUD-982)
+    maf_evap_trim_max: -12.0         # T-AUD-1060: on MAF_ONLY engines an idle total trim at or below this favours EVAP_CANISTER_SATURATED (answer 26:114, loaded canister idle trim -25 %, ECU authority -20 to -25 %; MAF meters EGR gas, trade lib Vacuum Tests 259-268); MAP or unknown keep EGR (26:133, SD engine LTFT <= -21.1 %)
     signature:
       hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)
       co:  { min: 0.0, max: 2.5 }    # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — idle CO 0.0–2.5 % (963-Q18); T-AUD-982
