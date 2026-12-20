@@ -14,7 +14,7 @@ from gaslab.dna_view import GasLabDnaView
 
 
 def test_gas_lab_dna_view_required_fields() -> None:
-    """All 13 fields from GAS_WIKI §1.4 table are present and typed."""
+    """All 14 fields from GAS_WIKI §1.4 table are present and typed."""
     view = GasLabDnaView(
         engine_displacement_liters=2.0,
         cylinder_count=4,
@@ -65,7 +65,7 @@ def test_gas_lab_dna_view_optional_fields_default() -> None:
 
 
 def test_view_matches_wiki_s1_4() -> None:
-    """Assert that GasLabDnaView fields exactly match the 13 fields in wiki §1.4."""
+    """Assert that GasLabDnaView fields exactly match the 14 fields in wiki §1.4."""
     fields = set(GasLabDnaView.model_fields.keys())
     assert "target_lambda_v112" in fields
     assert "co_high_idle" in fields
@@ -82,6 +82,7 @@ def test_view_matches_wiki_s1_4() -> None:
         "upstream_o2_type",
         "has_catalyst",
         "egr_equipped",
+        "air_metering_strategy",
         "target_lambda_v112",
         "co_low_idle",
         "co_high_idle",

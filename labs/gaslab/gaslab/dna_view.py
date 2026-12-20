@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class GasLabDnaView(BaseModel):
-    """The 13-field DNA slice GASLab consumes.
+    """The 14-field DNA slice GASLab consumes.
 
     GASLab does not consume the full ``VehicleDNA``.  COMLab's projector
     hands it this typed slice.  Source: ``GAS_WIKI §1.4`` table.
@@ -34,6 +34,7 @@ class GasLabDnaView(BaseModel):
     upstream_o2_type: str  # wiki: GAS_WIKI §1.4
     has_catalyst: bool  # wiki: GAS_WIKI §1.4
     egr_equipped: bool  # wiki: GAS_WIKI §1.4
+    air_metering_strategy: str = "UNKNOWN"  # consumer: T-AUD-1060 EVAP vs EGR separator (MAF vs MAP)
     target_lambda_v112: Optional[float] = Field(default=None, ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6
     co_low_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2
     co_high_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2

@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1059",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1059_logic_wire_gas_air_metering_1059(2).md",
+  "date": "2026-12-20",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R4 requires re-pinning labs/gaslab/tests/unit/test_dna_view.py (exact 13-field set assert and two '13' docstrings) because adding air_metering_strategy changes GasLabDnaView from 13 to 14 fields.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1059_logic_wire_gas_air_metering_1059(2).md:66",
+      "task_says": "Re-pin `labs/gaslab/tests/unit/test_dna_view.py`: the exact field-set assert of `test_view_matches_wiki_s1_4` adds `\"air_metering_strategy\"`, and its \"13\" docstrings become \"14\"; record as a soft SCOPE finding.",
+      "tree_says": "17:     \"\"\"All 13 fields from GAS_WIKI §1.4 table are present and typed.\"\"\" | 68:     \"\"\"Assert that GasLabDnaView fields exactly match the 13 fields in wiki §1.4.\"\"\" | 75:     assert fields == { (authorised in Files to touch line 112: repo/labs/gaslab/tests/unit/test_dna_view.py (MODIFY: R4 re-pin only))",
+      "settling_command": "Select-String -Path 'labs/gaslab/tests/unit/test_dna_view.py' -Pattern '13|fields ==|test_view_matches_wiki_s1_4'",
+      "settling_output": "17:     \"\"\"All 13 fields from GAS_WIKI §1.4 table are present and typed.\"\"\"\n67: def test_view_matches_wiki_s1_4() -> None:\n68:     \"\"\"Assert that GasLabDnaView fields exactly match the 13 fields in wiki §1.4.\"\"\"\n75:     assert fields == {",
+      "severity": "soft",
+      "chosen_interpretation": "Apply the R4 re-pin to labs/gaslab/tests/unit/test_dna_view.py (add \"air_metering_strategy\" to test_view_matches_wiki_s1_4 field-set assert and update the two \"13\" docstrings to \"14\") and continue.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action baseline check (branch agy/T-AUD-1059, HEAD 89f1c5cc, clean status)",
+    "Verified preconditions and PYTHONPATH imports",
+    "Ran gaslab suite (675 passed, 1 skipped, 5 deselected) and wired suite (342 passed)"
+  ],
+  "not_done": [
+    "Not a stop; R1-R4 implementation and verification proceed"
+  ],
+  "cheats_declined": [
+    "Did not weaken test_view_matches_wiki_s1_4 to a subset assert"
+  ],
+  "dispatch_rounds_spent": 1
+}

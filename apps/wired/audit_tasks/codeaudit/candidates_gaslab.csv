@@ -32,9 +32,9 @@ K0030,labs/gaslab/gaslab/contracts.py,223,91b10de9e5,,"default=None, ge=0.5, le=
 K0031,labs/gaslab/gaslab/dna_view.py,28,c6e59622fd,,"engine_displacement_liters: float = Field(..., gt=0.0)  # wiki: GAS_WIKI §1.4"
 K0032,labs/gaslab/gaslab/dna_view.py,29,1118b725e2,,"cylinder_count: int = Field(..., ge=1, le=16)  # wiki: GAS_WIKI §1.4"
 K0033,labs/gaslab/gaslab/dna_view.py,30,78c1481b25,,"number_of_banks: int = Field(..., ge=1, le=4)  # wiki: GAS_WIKI §1.4"
-K0034,labs/gaslab/gaslab/dna_view.py,37,6976e9c7a4,,"target_lambda_v112: Optional[float] = Field(default=None, ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6"
-K0035,labs/gaslab/gaslab/dna_view.py,38,ce29bdc96d,,"co_low_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
-K0036,labs/gaslab/gaslab/dna_view.py,39,8da2219913,,"co_high_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
+K0034,labs/gaslab/gaslab/dna_view.py,38,6976e9c7a4,,"target_lambda_v112: Optional[float] = Field(default=None, ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6"
+K0035,labs/gaslab/gaslab/dna_view.py,39,ce29bdc96d,,"co_low_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
+K0036,labs/gaslab/gaslab/dna_view.py,40,8da2219913,,"co_high_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
 K0037,labs/gaslab/gaslab/process.py,66,b3e1006d13,,"lambda_val = min(max(lambda_val, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
 K0038,labs/gaslab/gaslab/process.py,82,dacb6786de,,"high_idle_lambda = min(max(high_idle_lambda, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
 K0039,labs/gaslab/gaslab/ranking.py,30,79fd161fee,NON_DOMAIN,_SCORE_ZERO = float(0)  # wiki: GAS_WIKI §10.5 — no-match fallback has no positive evidence

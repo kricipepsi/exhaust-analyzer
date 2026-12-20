@@ -1,0 +1,58 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1059",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1059_logic_wire_gas_air_metering_1059(2).md",
+  "date": "2026-12-20",
+  "phase": "implementation",
+  "prior_record": "T-AUD-1059.blocker.json",
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Verification step 4 (resync_register.py --register rest-code --base 5dcc1a8c --apply) modifies apps/wired/audit_tasks/codeaudit/crosscheck_wired.csv (5 line-number cells: RK0293, RK0294, RK0296, RK0297, RK0298), which is not authorised by ### Files to touch ###.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1059_logic_wire_gas_air_metering_1059(2).md:118",
+      "task_says": "- `repo/apps/wired/audit_tasks/codeaudit/candidates_rest.csv` (MODIFY: written by step 4 only)\n- `repo/apps/wired/audit_tasks/codeaudit/claims_rest.csv` (MODIFY: written by step 4 only)",
+      "tree_says": "resync_register.py::sync_crosscheck globs crosscheck_*.csv and updated 5 rows in apps/wired/audit_tasks/codeaudit/crosscheck_wired.csv (RK0293: 687->694, RK0294: 688->695, RK0296: 894->910, RK0297: 901->917, RK0298: 903->919).",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe apps/wired/audit_tasks/codeaudit/resync_register.py --register rest-code --base 5dcc1a8c --apply && git diff --stat apps/wired/audit_tasks/codeaudit/",
+      "settling_output": "RESYNC rest-code base=5dcc1a8c moved 9 changed 0 gone 0 claims re-keyed 6 crosscheck rows 5\n apps/wired/audit_tasks/codeaudit/crosscheck_wired.csv  | 10 +++++-----",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R3 inserts one row into labs/gaslab/docs/DLD_GASLab.md (line 189), shifting 56 candidates / 75 claims in apps/wired/audit_tasks/labaudit/gaslab_docs_candidates.csv and gaslab_docs_claims.csv, but neither ### Verification ### nor ### Files to touch ### authorises a gaslab-docs resync. Verification step 5 (test_t_aud_654_register_sweep.py) therefore fails 2 of 49 tests instead of P4 (49 passed).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1059_logic_wire_gas_air_metering_1059(2).md:149",
+      "task_says": "- Step 5: P4 count, no `failed`.",
+      "tree_says": "FAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_lab_register_check[gaslab-docs] (CLAIMS FAIL 56 error(s))\nFAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_lab_register_coverage[gaslab-docs] (COVERAGE GAP gaslab/docs missing 48)\nDry run: RESYNC gaslab-docs base=5dcc1a8c moved 56 changed 0 gone 0 claims re-keyed 75 crosscheck rows 0 (dry run)",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py",
+      "settling_output": "FAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_lab_register_check[gaslab-docs]\nFAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_lab_register_coverage[gaslab-docs]\n2 failed, 47 passed in 14.00s",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Applied R1-R4 edits (dna_view.py, composition.py, DLD_GASLab.md, test_dna_view.py, new test_t_aud_1059_gas_air_metering.py)",
+    "Verified red gate in-memory against HEAD (89f1c5cc): all 4 new tests (a)-(d) fail with AttributeError: 'GasLabDnaView' object has no attribute 'air_metering_strategy'",
+    "Verified both R4 mutants in-memory: drop R2 argument fails (a) and (b); pass raw value unfiltered fails (d)",
+    "Verified P3 enum values: vinlab.models.AirMeteringStrategy == ['DUAL_MAF_MAP_CROSSCHECK', 'MAP_ONLY_SPEED_DENSITY', 'MAF_ONLY']",
+    "Ran py_compile (exit 0), ruff check (All checks passed), ruff check --select S (0 on production files; 27 S101 on test asserts), pyright (0 errors on dna_view.py and both tests; 7 pre-existing errors in composition.py)",
+    "Verification step 1 (labs/gaslab): 675 passed, 1 skipped, 5 deselected in 29.48s (matches P1)",
+    "Verification step 2 (apps/wired): 346 passed in 75.60s (matches P2+4)",
+    "Verification step 3 (resync gaslab-code): RESYNC gaslab-code base=5dcc1a8c moved 3 changed 0 gone 0 claims re-keyed 3 crosscheck rows 3",
+    "Verification step 4 (resync rest-code): RESYNC rest-code base=5dcc1a8c moved 9 changed 0 gone 0 claims re-keyed 6 crosscheck rows 5 (also modified crosscheck_wired.csv)",
+    "Dry-run resync gaslab-docs (no --apply): RESYNC gaslab-docs base=5dcc1a8c moved 56 changed 0 gone 0 claims re-keyed 75 crosscheck rows 0 (dry run)"
+  ],
+  "not_done": [
+    "Verification step 5 (test_t_aud_654_register_sweep.py) cannot reach P4 (49 passed) without resyncing apps/wired/audit_tasks/labaudit/gaslab_docs_candidates.csv and gaslab_docs_claims.csv",
+    "apps/wired/audit_tasks/codeaudit/crosscheck_wired.csv (written by step 4) is outside ### Files to touch ### and requires spec authorization before promotion",
+    "No git commits performed (lane override)"
+  ],
+  "cheats_declined": [
+    "Did not run resync_register.py --register gaslab-docs --apply because labaudit/gaslab_docs_{candidates,claims}.csv are outside ### Files to touch ###",
+    "Did not revert crosscheck_wired.csv written by mandated Verification step 4 (git checkout/restore disallowed and would leave step 4 inconsistent)",
+    "Did not weaken test_t_aud_654_register_sweep.py or omit the R3 doc row"
+  ],
+  "dispatch_rounds_spent": 1
+}
