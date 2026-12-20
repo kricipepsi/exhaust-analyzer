@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1059` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic wire gas air metering 1059 |
+| `T-AUD-1056` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 25 min | logic fix turbo seal combustion lambda 1056 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1059` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `GasLabDnaView` carries the VIN's air-metering strategy, so a later GASLab rule (T-AUD-1060) can tell MAF engines from MAP (speed-density) engines.
-  `repo\apps\wired\audit_tasks/T-AUD-1059_logic_wire_gas_air_metering_1059(2).md`
+**`T-AUD-1056` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The GASLab turbo-seal route accepts a stoichiometric combustion lambda (Brettschneider with HC left out) beside `lambda_chem`, so a turbine-seal oil leak with no stray O2 routes to `POA_SIGNATURE` ins
+  `repo\apps\wired\audit_tasks/T-AUD-1056_logic_fix_turbo_seal_combustion_lambda_1056(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1059
+- **3/5** — 1: T-AUD-1056
