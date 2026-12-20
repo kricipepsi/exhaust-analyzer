@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1056` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 25 min | logic fix turbo seal combustion lambda 1056 |
+| `T-AUD-1060` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 30 min | logic fix egr evap maf trim 1060 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1056` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — The GASLab turbo-seal route accepts a stoichiometric combustion lambda (Brettschneider with HC left out) beside `lambda_chem`, so a turbine-seal oil leak with no stray O2 routes to `POA_SIGNATURE` ins
-  `repo\apps\wired\audit_tasks/T-AUD-1056_logic_fix_turbo_seal_combustion_lambda_1056(3).md`
+**`T-AUD-1060` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — On a MAF-only engine, a strongly negative idle fuel trim makes GASLab report EVAP_CANISTER_SATURATED instead of EGR_STUCK_OPEN where both survive.
+  `repo\apps\wired\audit_tasks/T-AUD-1060_logic_fix_egr_evap_maf_trim_1060(3).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-1056
+- **3/5** — 1: T-AUD-1060
