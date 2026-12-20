@@ -65,5 +65,20 @@ def test_rich_side_keeps_raw_score(rules) -> None:
 
 
 def test_c5_boost_kept_at_stoichiometric(rules) -> None:
-    """(f) PIN: lambda_chem 1.0 keeps the C5 boost."""
-    assert _score_rule(rules["VL-003"], _obs({**_C5, "lambda_chem": 1.0})) == pytest.approx(0.95)
+    """(f) PIN: lambda_chem 1.0 with passing OBD GATING map_kpa keeps the C5 boost (T-AUD-1055 re-pin)."""
+    assert _score_rule(rules["VL-003"], _obs({**_C5, "lambda_chem": 1.0, "map_kpa": 85.0})) == pytest.approx(0.95)
+
+
+def test_c5_boost_blocked_when_obd_gating_pid_missing(rules) -> None:
+    """T-AUD-1055 NEW (b): C5 with no map_kpa does not boost VL-003 (OBD GATING map_kpa gt 80.0)."""
+    assert _score_rule(rules["VL-003"], _obs({**_C5, "lambda_chem": 1.0})) is None
+
+
+def test_c5_boost_blocked_when_obd_gating_pid_fails(rules) -> None:
+    """T-AUD-1055 NEW (c): C5 with map_kpa 79.0 (<= 80.0) does not boost VL-003."""
+    assert _score_rule(rules["VL-003"], _obs({**_C5, "map_kpa": 79.0})) is None
+
+
+def test_c5_boost_kept_for_rule_without_obd_gating(rules) -> None:
+    """T-AUD-1055 PIN (d): C5 alone keeps the boost for VL-001 (no OBD GATING rows)."""
+    assert _score_rule(rules["VL-001"], _obs(_C5)) == pytest.approx(0.9)
