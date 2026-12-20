@@ -25,13 +25,13 @@ from gaslab.contracts import (
 
 def test_chemical_signature_has_36_values() -> None:
     """The enum must have exactly 36 members — the contract surface (EXHAUST_AIR_LEAK_UPSTREAM added by T-AUD-973)."""
-    assert len(ChemicalSignature) == 36  # vocab: GAS_VOCABULARY §3
+    assert len(ChemicalSignature) == 37  # vocab: GAS_VOCABULARY §3; T-AUD-1063 CAM_TIMING_DIRECTION_UNKNOWN
 
 
 def test_chemical_signature_is_36_value() -> None:
     """Assert 36 values, WRONG_VALVE_TIMING absent, and three new cam states + upstream leak present."""
     vals = {m.value for m in ChemicalSignature}
-    assert len(ChemicalSignature) == 36  # vocab: GAS_VOCABULARY §3
+    assert len(ChemicalSignature) == 37  # vocab: GAS_VOCABULARY §3; T-AUD-1063 CAM_TIMING_DIRECTION_UNKNOWN
     assert "WRONG_VALVE_TIMING" not in vals
     assert "EXHAUST_AIR_LEAK_UPSTREAM" in vals  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (963-Q14)
     assert {

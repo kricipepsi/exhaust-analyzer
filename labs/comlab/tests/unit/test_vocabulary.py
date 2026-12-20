@@ -39,7 +39,7 @@ DRIFT_CASES: list[tuple[type[StrEnum], str, int]] = [
     (V.O2SensorType, OBD, 2),
     (V.EngineStateBucket, OBD, 5),  # T-AUD-197 — OFF_TEST_POINT
     (V.FaultFamily, OBD, 16),  # lld: §3.1/§3.3 — 12 original + invalid_input/vacuum_leak/overheating/charging_system (T-AUD-715)
-    (V.ChemicalSignature, OBD, 36),
+    (V.ChemicalSignature, OBD, 37),  # T-AUD-1063
     (V.O2FailureMode, OBD, 4),
     (V.HistoricalFaultContext, OBD, 4),
     (V.DTCRoutingTag, DTC, 17),
@@ -84,6 +84,7 @@ _WIKI_PENDING: set[str] = {
     "CAM_TIMING_RETARDED_MAP",  # T-GV2-2 — GASLab 34-value split; OBD_VOCABULARY §17 sync pending (FU-2)
     "CAM_TIMING_RETARDED_MAF",  # T-GV2-2 — GASLab 34-value split; OBD_VOCABULARY §17 sync pending (FU-2)
     "CAM_TIMING_ADVANCED",      # T-GV2-2 — GASLab 34-value split; OBD_VOCABULARY §17 sync pending (FU-2)
+    "CAM_TIMING_DIRECTION_UNKNOWN",  # T-AUD-1063 — idle-only cam overlap, direction unknown; OBD_VOCABULARY §17 sync out of scope
     "EXHAUST_AIR_LEAK_UPSTREAM",  # T-AUD-973 — GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (963-Q14); wiki unchanged out of scope
 }
 

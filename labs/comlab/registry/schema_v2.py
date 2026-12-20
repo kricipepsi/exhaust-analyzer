@@ -33,7 +33,7 @@ class EvidenceTier(StrEnum):
 
 
 class ChemistryState(StrEnum):
-    """Mirror of GASLab ``ChemicalSignature`` (36 values).
+    """Mirror of GASLab ``ChemicalSignature`` (37 values).
 
     Source: ``GASLab/gaslab/contracts.py``; vocabulary: ``GAS_VOCABULARY §3``.
     Updated: 2026-12-19.
@@ -66,6 +66,7 @@ class ChemistryState(StrEnum):
     CAM_TIMING_RETARDED_MAP = "CAM_TIMING_RETARDED_MAP"
     CAM_TIMING_RETARDED_MAF = "CAM_TIMING_RETARDED_MAF"
     CAM_TIMING_ADVANCED = "CAM_TIMING_ADVANCED"
+    CAM_TIMING_DIRECTION_UNKNOWN = "CAM_TIMING_DIRECTION_UNKNOWN"  # T-AUD-1063
     EGR_STUCK_CLOSED = "EGR_STUCK_CLOSED"
     EGR_STUCK_OPEN = "EGR_STUCK_OPEN"
     VVT_FAILURE = "VVT_FAILURE"
