@@ -138,7 +138,7 @@ CK0272,labs/comlab/registry/integration_shim.py,984,trim delta idle to 2500 rpm,
 CK0283,labs/comlab/registry/integration_shim.py,1157,idle trim (rich),≤ -15.0,%,C2 rich vs catalyst,,,,CODE_ONLY,C2 rich idle trim ≤ -10.0 %; grep 'C2' and 'TRUE_RICH' find no wiki claim T-AUD-345: now <= -15.0 (S029/S030).
 CK0284,labs/comlab/registry/integration_shim.py,1145,catalyst index ratio,> 0.75,-,C2 catalyst failure,,,,CODE_ONLY,C2 catalyst index ratio > 0.75 (T-AUD-328: S037 bank-monitor edge; RULINGS.csv CK0284); grep 'catalyst.*index' and 'index ratio' find no wiki claim
 CK0292,labs/comlab/registry/integration_shim.py,1586,HIGH_ASSURANCE / routing confidence floor,0.80,-,winner_score,CW0375,≳ 0.80,,MATCH,RESOLVED T-AUD-94 (code was 0.70) (T-AUD-218)
-CK0295,labs/comlab/registry/schema_v2.py,251,rule base_weight default,0.70,-,registry v2 rule schema,,,,INTERNAL,internal scoring parameter rule base_weight default (0.70) for registry v2 rule schema in schema_v2.py
+CK0295,labs/comlab/registry/schema_v2.py,252,rule base_weight default,0.70,-,registry v2 rule schema,,,,INTERNAL,internal scoring parameter rule base_weight default (0.70) for registry v2 rule schema in schema_v2.py
 CK0303,labs/comlab/registry/rules/cam_timing.json,18,rule base_weight,0.8,score,CT-001,,,,INTERNAL,bounds base_weight (0.8) for CT-001 in cam_timing.json
 CK0305,labs/comlab/registry/rules/cam_timing.json,31,NOx,> 800,ppm,"lean_condition, as the CT-002 discriminator",,,,CODE_ONLY,"no wiki claim for NOx (> 800 ppm, lean_condition, as the CT-002 discriminator); grep: 'lean_condition', 'NOx.*800'"
 CK0308,labs/comlab/registry/rules/cam_timing.json,51,rule base_weight,0.8,score,CT-002,,,,INTERNAL,bounds base_weight (0.8) for CT-002 in cam_timing.json
@@ -621,3 +621,4 @@ CK1678,labs/comlab/comlab/schemas/ingestion.py,349,fuel trim schema bound,-100.0
 CK1679,labs/comlab/registry/rules/no_fault.json,63,NF-001 coolant temperature gate,120.0,degC,"ect_c lt 120, absent_ok",,,,CODE_ONLY,T-AUD-923 gate; no wiki row states an ECT ceiling for a no-fault verdict
 CK1680,labs/comlab/registry/rules/overheating.json,22,ect_c,115.0,degC,OV-001 DEFINITIVE (ect_c gt 115),,,,CODE_ONLY,T-AUD-1024 hand row; no wiki claim; OBD_VOCABULARY SEVERE_OVERHEAT >= 115 degC
 CK1681,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,ECT open-circuit floor,-40.0,degC,_ECT_OPEN_CIRCUIT_FLOOR_C,,,,CODE_ONLY,T-AUD-1024 hand row; SAE J1979 PID 05 range floor (A - 40)
+CK1682,labs/comlab/registry/rules/cam_timing.json,399,rule base_weight,0.9,score,CT-011,,,,INTERNAL,bounds base_weight (0.9) for CT-011 in cam_timing.json

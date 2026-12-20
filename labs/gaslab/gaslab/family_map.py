@@ -53,6 +53,7 @@ SIGNATURE_TO_FAMILY: dict[ChemicalSignature, str] = {
     ChemicalSignature.CAM_TIMING_RETARDED_MAP: "cam_timing",  # wiki: GAS_WIKI §7.24
     ChemicalSignature.CAM_TIMING_RETARDED_MAF: "cam_timing",  # wiki: GAS_WIKI §7.24
     ChemicalSignature.CAM_TIMING_ADVANCED: "cam_timing",  # wiki: GAS_WIKI §7.24
+    ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN: "cam_timing",  # T-AUD-1063: direction unknown, same family
     ChemicalSignature.EGR_STUCK_CLOSED: "lean_condition",  # wiki: GAS_WIKI §7.25
     ChemicalSignature.EGR_STUCK_OPEN: "misfire",  # wiki: GAS_WIKI §7.26
     ChemicalSignature.VVT_FAILURE: "cam_timing",  # wiki: GAS_WIKI §7.27

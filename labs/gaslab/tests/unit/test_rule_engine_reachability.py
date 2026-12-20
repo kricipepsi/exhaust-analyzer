@@ -112,6 +112,8 @@ DEFERRED_UNREACHABLE: set[str] = {
     # T-AUD-803: requires_dtc: true (P001x DTC gate, DTCLab's job), and gaslab v1
     # has no DTC input, so rule_engine._matching_fault_candidates never matches it.
     "VVT_FAILURE",
+    # T-AUD-1063: the state exists in the contract; T-AUD-1058 makes classify emit it and removes this entry.
+    "CAM_TIMING_DIRECTION_UNKNOWN",
 }
 
 

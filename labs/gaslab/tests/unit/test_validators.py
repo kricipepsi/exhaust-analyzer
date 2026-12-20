@@ -596,6 +596,8 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
+    # T-AUD-1063: CAM_TIMING_DIRECTION_UNKNOWN is in the contract but not emitted until T-AUD-1058 (which removes it here).
+    missing.discard(ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN)
     assert missing == dtc_gated, (
         f"Only {len(seen)}/{len(all_values)} ChemicalSignature values seen. "
         f"Missing ({len(missing)}): {sorted(v.value for v in missing)}; DTC-gated: {sorted(dtc_gated)}"

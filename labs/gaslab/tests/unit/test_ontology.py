@@ -11,6 +11,10 @@ import pytest
 import yaml
 
 from gaslab.contracts import ChemicalSignature
+
+# T-AUD-1063: signatures emitted with no ontology box (UNCLASSIFIED: no box decides; CAM_TIMING_DIRECTION_UNKNOWN:
+# derived from the two cam direction boxes on an idle-only reading, T-AUD-1058).
+DERIVED_SIGNATURES = {"UNCLASSIFIED", "CAM_TIMING_DIRECTION_UNKNOWN"}
 from gaslab.ontology_loader import OntologyLoadError, load_ontology
 
 
@@ -46,7 +50,7 @@ def test_35_fault_entries() -> None:
     """Ontology contains exactly 35 fault entries matching ``ChemicalSignature``."""
     ontology = _load_raw()
     fault_keys = list(ontology["faults"].keys())
-    expected = {e.value for e in ChemicalSignature if e is not ChemicalSignature.UNCLASSIFIED}
+    expected = {e.value for e in ChemicalSignature} - DERIVED_SIGNATURES
     assert len(fault_keys) == 35, f"expected 35 faults, got {len(fault_keys)}"
     assert set(fault_keys) == expected, (
         f"fault keys must match ChemicalSignature values exactly.\n"

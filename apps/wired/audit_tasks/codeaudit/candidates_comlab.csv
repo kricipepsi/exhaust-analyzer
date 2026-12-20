@@ -226,13 +226,13 @@ K0339,labs/comlab/registry/integration_shim.py,1592,4cefae52a7,NON_DOMAIN,"mecha
 K0340,labs/comlab/registry/integration_shim.py,1606,0444026c94,,"""kinetic_power_loss_pct"": None,"
 K0341,labs/comlab/registry/integration_shim.py,1608,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
 K0342,labs/comlab/registry/integration_shim.py,1741,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
-K0343,labs/comlab/registry/schema_v2.py,205,0e1206d3f3,NON_DOMAIN,dtc_codes: list[str] = Field(
-K0344,labs/comlab/registry/schema_v2.py,251,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
-K0345,labs/comlab/registry/schema_v2.py,254,8eddcba754,,"default=None, ge=0.0, le=1.0,"
-K0346,labs/comlab/registry/schema_v2.py,260,76d39f3994,NON_DOMAIN,"passes_cases: list[str] = Field(min_length=1, description=""Curated case IDs this rule must PASS"")"
-K0347,labs/comlab/registry/schema_v2.py,302,791ffd7568,NON_DOMAIN,rules: list[Rule] = Field(min_length=1)
-K0348,labs/comlab/registry/schema_v2.py,324,82563d5bae,NON_DOMAIN,"groups: dict[str, list] = {}"
-K0349,labs/comlab/registry/schema_v2.py,325,2c8ef7110f,NON_DOMAIN,for rule in self.rules:
+K0343,labs/comlab/registry/schema_v2.py,206,0e1206d3f3,NON_DOMAIN,dtc_codes: list[str] = Field(
+K0344,labs/comlab/registry/schema_v2.py,252,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
+K0345,labs/comlab/registry/schema_v2.py,255,8eddcba754,,"default=None, ge=0.0, le=1.0,"
+K0346,labs/comlab/registry/schema_v2.py,261,76d39f3994,NON_DOMAIN,"passes_cases: list[str] = Field(min_length=1, description=""Curated case IDs this rule must PASS"")"
+K0347,labs/comlab/registry/schema_v2.py,303,791ffd7568,NON_DOMAIN,rules: list[Rule] = Field(min_length=1)
+K0348,labs/comlab/registry/schema_v2.py,325,82563d5bae,NON_DOMAIN,"groups: dict[str, list] = {}"
+K0349,labs/comlab/registry/schema_v2.py,326,2c8ef7110f,NON_DOMAIN,for rule in self.rules:
 K0350,labs/comlab/registry/shim/payload_mirrors.py,51,ede9993283,,return UUID(value).version == 4
 K0351,labs/comlab/registry/tools/build_corpus.py,30,70d6061770,NON_DOMAIN,REGISTRY_DIR = Path(__file__).resolve().parents[1]
 K0352,labs/comlab/registry/tools/build_corpus.py,31,331165554a,NON_DOMAIN,WORKSPACE = Path(__file__).resolve().parents[4]
@@ -2147,3 +2147,4 @@ K3858,labs/comlab/registry/rules/overheating.json,22,d6b80454ae,,"          ""va
 K3859,labs/comlab/comlab/core/lab_pipeline_aggregator.py,71,db505ae3c9,,_ECT_OPEN_CIRCUIT_FLOOR_C = -40.0  # J1979 PID 0105 floor (OBD_VOCABULARY.md)
 K3860,labs/comlab/registry/rules/exhaust_leak.json,18,2978d73c0b,NON_DOMAIN,"          ""wiki_ref"": ""GASWIKI-05 \u00a7FAULT_EXHAUST_AIR_LEAK (963-Q14)"""
 K3861,labs/comlab/registry/rules/exhaust_leak.json,51,d9e7e4c93a,NON_DOMAIN,"        ""GASWIKI-05 \u00a7FAULT_EXHAUST_AIR_LEAK (963-Q14)"","
+K3862,labs/comlab/registry/rules/cam_timing.json,399,8423c48607,,"""base_weight"": 0.9,"

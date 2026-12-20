@@ -382,6 +382,29 @@
         "GAS_WIKI \u00a77.24",
         "gaslab/gaslab/family_map.py"
       ]
+    },
+    {
+      "rule_id": "CT-011",
+      "fault_family": "cam_timing",
+      "description": "Cam timing fault, direction not known: GASLab CAM_TIMING_DIRECTION_UNKNOWN chemistry (an idle-only reading inside both the retarded (MAF) and the advanced cam boxes; idle gases do not give the direction). Take a high-idle reading to tell retarded from advanced.",
+      "chemistry_evidence": [
+        {
+          "state": "CAM_TIMING_DIRECTION_UNKNOWN",
+          "tier": "GATING",
+          "wiki_ref": "GAS_WIKI \u00a77.24"
+        }
+      ],
+      "obd_evidence": [],
+      "dtc_evidence": [],
+      "base_weight": 0.9,
+      "competition_group": "cam_timing",
+      "passes_cases": [
+        "UNIT-T-AUD-1063-CAM_TIMING_DIRECTION_UNKNOWN"
+      ],
+      "source_wiki_refs": [
+        "GAS_WIKI \u00a77.24",
+        "gaslab/gaslab/family_map.py"
+      ]
     }
   ]
 }
