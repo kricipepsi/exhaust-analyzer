@@ -392,7 +392,7 @@
           "wiki_ref": "planning/OilburnCases.md \u00a7P_NEW_13"
         },
         {
-          "pid": "lambda_chem",
+          "pid": "lambda_combustion",
           "operator": "ge",
           "value": 0.99,
           "tier": "GATING",
