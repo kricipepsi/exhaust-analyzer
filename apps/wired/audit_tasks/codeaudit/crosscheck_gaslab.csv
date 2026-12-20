@@ -29,7 +29,7 @@ GK0030,labs/gaslab/gaslab/dna_view.py,38,lambda_chem envelope,0.5 – 2.5,-,GasL
 GK0031,labs/gaslab/gaslab/dna_view.py,39,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_low_idle bound,W0061,0–15,,MATCH,
 GK0032,labs/gaslab/gaslab/dna_view.py,40,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_high_idle bound,W0061,0–15,,MATCH,
 GK0033,labs/gaslab/gaslab/process.py,66,lambda_chem envelope,0.5 – 2.5,-,payload clamp of idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
-GK0034,labs/gaslab/gaslab/process.py,82,lambda_chem envelope,0.5 – 2.5,-,payload clamp of high-idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
+GK0034,labs/gaslab/gaslab/process.py,84,lambda_chem envelope,0.5 – 2.5,-,payload clamp of high-idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
 GK0035,labs/gaslab/gaslab/ranking.py,32,top-N confidence emission length,3,count,ranked emission,W1029,3,,MATCH,
 GK0036,labs/gaslab/gaslab/ranking.py,88,confidence ceiling,0.90,-,"DEFINITIVE, DNA HIGH",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
 GK0037,labs/gaslab/gaslab/ranking.py,89,confidence ceiling,0.69,-,"DEFINITIVE, DNA PARTIAL",W1045,0.90 / 0.69 / 0.60,,MATCH,code numbers are part of the wiki value
@@ -217,3 +217,5 @@ GK0224,labs/gaslab/gaslab/resolution.py,559,fuel trims,≤ -12.0,%,"WORN_PISTON_
 GK0225,labs/gaslab/gaslab/rule_engine.py,24,ranking scale widths,"hc 412.5, co 0.55, co2 5.0, o2 1.45, nox 100.0, lambda 0.165",-,non-catch-all median signature widths frozen at 02fff193 (T-AUD-987),,,,CODE_ONLY,T-AUD-987: ranking algorithm scale; no wiki value
 GK0226,labs/gaslab/gaslab/rule_engine.py,370,fuel trim floor,10.0,%,"EXHAUST_AIR_LEAK_UPSTREAM, STABILIZED_IDLE (default when ontology lacks fuel_trim_min)",W1747,+10 to +25,,MATCH,T-AUD-973 hand row
 GK0227,labs/gaslab/gaslab/rule_engine.py,373,HC,1000,ppm,EXHAUST_AIR_LEAK_UPSTREAM excluded above (chased misfire keeps RICH_MISFIRE); default when ontology lacks rich_ndir_hc_min,W1816,> 1000,,MATCH,T-AUD-973 hand row
+GK0228,labs/gaslab/gaslab/contracts.py,227,lambda_chem envelope,0.5 – 2.5,-,GasLabPayload lambda_combustion bound,W1191,0.5 – 2.5,,MATCH,
+GK0229,labs/gaslab/gaslab/process.py,68,lambda_chem envelope,0.5 – 2.5,-,payload clamp of idle combustion lambda,W1191,0.5 – 2.5,,MATCH,

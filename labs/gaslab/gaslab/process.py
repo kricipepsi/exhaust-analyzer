@@ -11,7 +11,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from gaslab.brettschneider import lambda_chem
+from gaslab.brettschneider import lambda_chem, lambda_combustion
 from gaslab.contracts import EngineStateBucket, GasLabPayload, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
@@ -64,6 +64,8 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
     # are a chemical reality but must stay within the payload contract.
     # consumer: COMLab perception-contradiction detector (gated by sample_validity)
     lambda_val = min(max(lambda_val, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
+    # T-AUD-1061: combustion λ (HC left out) for the COMLab MW-009 turbo-seal gate (RULING_22_23 023-Q02)
+    lambda_comb = min(max(lambda_combustion(reading), 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
 
     high_idle_hc = None
     high_idle_co = None
@@ -97,4 +99,5 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
         high_idle_o2=high_idle_o2,
         high_idle_nox=high_idle_nox,
         high_idle_lambda=high_idle_lambda,
+        lambda_combustion=lambda_comb,
     )

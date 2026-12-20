@@ -657,6 +657,8 @@ def _run_gaslab(
         # high_idle_co2/o2/nox: not mirrored, no reader (F-C4-5, T-AUD-4p)
         high_idle_lambda=gas_payload.high_idle_lambda,
         # consumer: registry REG-V2 shim PID resolver -> MW-008/MW-009 high-idle lambda
+        lambda_combustion=gas_payload.lambda_combustion,
+        # consumer: registry REG-V2 shim PID resolver -> MW-009 turbo-seal gate (T-AUD-1061)
     )
 
 

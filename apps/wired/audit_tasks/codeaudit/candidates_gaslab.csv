@@ -36,7 +36,7 @@ K0034,labs/gaslab/gaslab/dna_view.py,38,6976e9c7a4,,"target_lambda_v112: Optiona
 K0035,labs/gaslab/gaslab/dna_view.py,39,ce29bdc96d,,"co_low_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
 K0036,labs/gaslab/gaslab/dna_view.py,40,8da2219913,,"co_high_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2"
 K0037,labs/gaslab/gaslab/process.py,66,b3e1006d13,,"lambda_val = min(max(lambda_val, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
-K0038,labs/gaslab/gaslab/process.py,82,dacb6786de,,"high_idle_lambda = min(max(high_idle_lambda, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
+K0038,labs/gaslab/gaslab/process.py,84,dacb6786de,,"high_idle_lambda = min(max(high_idle_lambda, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"
 K0039,labs/gaslab/gaslab/ranking.py,30,79fd161fee,NON_DOMAIN,_SCORE_ZERO = float(0)  # wiki: GAS_WIKI §10.5 — no-match fallback has no positive evidence
 K0040,labs/gaslab/gaslab/ranking.py,31,e1fd70bb74,NON_DOMAIN,_SCORE_ONE = float(1)  # wiki: GAS_WIKI §10.5 — specificity inverse numerator
 K0041,labs/gaslab/gaslab/ranking.py,32,57a8e936ec,,_TOP3_LIMIT = 3  # wiki: GAS_WIKI §10.5 — top-3 emission contract
@@ -236,3 +236,5 @@ K0234,labs/gaslab/gaslab/resolution.py,559,d12f09707d,,and (fuel_trim_high is No
 K0235,labs/gaslab/gaslab/rule_engine.py,24,5cfe8c6124,,"""hc"": 412.5, ""co"": 0.55, ""co2"": 5.0, ""o2"": 1.45, ""nox"": 100.0, ""lambda"": 0.165,"
 K0236,labs/gaslab/gaslab/rule_engine.py,370,430200b9d3,,"    if fuel_trim < upstream.get(""fuel_trim_min"", 10.0):  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14) — fuel trims +10 to +25 %"
 K0237,labs/gaslab/gaslab/rule_engine.py,373,e57b3dc96f,,"    if reading.hc > collision.get(""rich_ndir_hc_min"", 1000):  # wiki: GAS_WIKI §7.6 / GASWIKI-05 §FAULT_IGNITION_MISFIRE — chased misfire keeps RICH_MISFIRE"
+K0238,labs/gaslab/gaslab/contracts.py,227,91b10de9e5,,"default=None, ge=0.5, le=2.5"
+K0239,labs/gaslab/gaslab/process.py,68,f444e0d08b,,"lambda_comb = min(max(lambda_combustion(reading), 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15"

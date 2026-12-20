@@ -298,6 +298,8 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "nox": (("gas", "gas_nox"),),  # wiki: GasLabPayload.gas_nox (ppm)
     "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_hc (ppm)
     "lambda_chem": (("gas", "lambda_chem"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.lambda_chem
+    # T-AUD-1061: combustion λ (HC left out, >= lambda_chem); falls back to lambda_chem when a payload lacks it
+    "lambda_combustion": (("gas", "lambda_combustion"), ("gas", "lambda_chem")),  # wiki: GasLabPayload.lambda_combustion
     # --- OBD live (sanitized["obd_live_data"]) ---
     "obd_lambda": (("obd", "normalized_obd_lambda"),),  # wiki: OBDLiveDataPayload.normalized_obd_lambda
     # --- C2 columns ---
