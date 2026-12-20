@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1063` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | contract cam direction unknown 1063 |
+| `T-AUD-1058` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 30 min | logic fix cam direction unknown 1058 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1063` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Add the chemical state `CAM_TIMING_DIRECTION_UNKNOWN` to the GASLab and COMLab contracts, with the COMLab rule CT-011 that routes it to family `cam_timing`.
-  `repo\apps\wired\audit_tasks/T-AUD-1063_contract_cam_direction_unknown_1063(2).md`
+**`T-AUD-1058` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — An idle-only reading that lies in both the CAM_TIMING_RETARDED_MAF and CAM_TIMING_ADVANCED boxes makes `rule_engine.classify` emit `CAM_TIMING_DIRECTION_UNKNOWN` (added by T-AUD-1063) instead of the r
+  `repo\apps\wired\audit_tasks/T-AUD-1058_logic_fix_cam_direction_unknown_1058(3).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1063
+- **3/5** — 1: T-AUD-1058
