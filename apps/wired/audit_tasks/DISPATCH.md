@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1058` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 30 min | logic fix cam direction unknown 1058 |
+| `T-AUD-1068` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 30 min | logic fix evap trim fade 1068 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1058` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — An idle-only reading that lies in both the CAM_TIMING_RETARDED_MAF and CAM_TIMING_ADVANCED boxes makes `rule_engine.classify` emit `CAM_TIMING_DIRECTION_UNKNOWN` (added by T-AUD-1063) instead of the r
-  `repo\apps\wired\audit_tasks/T-AUD-1058_logic_fix_cam_direction_unknown_1058(3).md`
+**`T-AUD-1068` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — When EVAP_CANISTER_SATURATED is a candidate and the idle fuel trim is strongly negative and fades at the high-RPM reading, GASLab reports EVAP_CANISTER_SATURATED instead of a generic rich state (RICH_
+  `repo\apps\wired\audit_tasks/T-AUD-1068_logic_fix_evap_trim_fade_1068(3).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-1058
+- **3/5** — 1: T-AUD-1068
