@@ -16,19 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1036` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix poa co2 max 1036 |
-| `T-AUD-898` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix trim band fast idle 898 |
+| `T-AUD-1055` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix c5 boost obd gating 1055 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1036` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The POA_SIGNATURE co2 window admits a healthy warm-idle CO2 up to 16.0 %, so the wiki 06a turbo-seal reading (idle CO2 14.8 %) at the stoichiometric analyser lambda reaches the turbo-seal route.
-  `repo\apps\wired\audit_tasks/T-AUD-1036_logic_fix_poa_co2_max_1036(2).md`
-
-**`T-AUD-898` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — The COMLab delta engine reads the raised-speed fuel trim at the same operating point as the gases, the fast idle of about 2,500 rpm (`REGULATORY_HIGH_IDLE`), so one second frame gives both a ΔTrim and
-  `repo\apps\wired\audit_tasks/T-AUD-898_logic_fix_trim_band_fast_idle_898(2).md`
+**`T-AUD-1055` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — Under the C5 `VACUUM_LEAK_TRIM_PATTERN` state, a lean or vacuum-leak rule gets the C5 override boost only when every OBD `GATING` row of that rule passes.
+  `repo\apps\wired\audit_tasks/T-AUD-1055_logic_fix_c5_boost_obd_gating_1055(2).md`
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-1036, T-AUD-898
+- **2/5** — 1: T-AUD-1055
