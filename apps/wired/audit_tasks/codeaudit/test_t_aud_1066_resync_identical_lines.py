@@ -76,3 +76,25 @@ def test_unchanged_file_keeps_rows(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     got = _lines(root)
     assert [got[k] for k in ("K0004", "K0005", "K0006")] == [("g.py", 2), ("g.py", 3), ("g.py", 4)]
     assert "moved 3 changed 0 gone 0" in capsys.readouterr().out
+
+
+def test_non_ascii_path_is_mapped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                  capsys: pytest.CaptureFixture[str]) -> None:
+    """T-AUD-1067: git quotes non-ASCII paths unless -z; the row must still go through the base diff."""
+    root = _repo(tmp_path, monkeypatch, {"café.py": OLD})
+    (root / "café.py").write_text("\n".join(NEW) + "\n", encoding="utf-8")
+    _run(monkeypatch)
+    assert sorted(line for _, line in _lines(root).values()) == [3, 4, 5]
+
+
+def test_file_added_since_base_keeps_its_rows(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                              capsys: pytest.CaptureFixture[str]) -> None:
+    """T-AUD-1067: a staged file with no base blob keeps its rows instead of failing git show."""
+    root = _repo(tmp_path, monkeypatch, {"f.py": OLD})
+    (root / "h.py").write_text("\n".join(OLD) + "\n", encoding="utf-8")
+    _git(root, "add", "h.py")
+    with (root / "candidates.csv").open("a", encoding="utf-8", newline="") as fh:
+        csv.writer(fh, lineterminator="\n").writerow(["K0009", "h.py", "2", _sha(X), "", X.strip()])
+    _run(monkeypatch)
+    assert _lines(root)["K0009"] == ("h.py", 2)
+    assert "moved 0 changed 0 gone 0" in capsys.readouterr().out

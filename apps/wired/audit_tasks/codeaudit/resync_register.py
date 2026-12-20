@@ -122,9 +122,10 @@ def main() -> int:
     rel_root = root.relative_to(REPO).as_posix()
     # T-AUD-1066: files changed since --base; their rows always go through the base diff
     relative = [] if rel_root == "." else [f"--relative={rel_root}"]
-    diff_cmd = ["git", "-C", str(REPO), "diff", "--name-only", *relative, a.base]
-    changed_files = set(subprocess.run(diff_cmd, capture_output=True, text=True, encoding="utf-8",
-                                       check=True).stdout.splitlines())
+    # T-AUD-1067: -z gives raw (unquoted) paths; files added since --base have no base blob and keep the fast path
+    diff_cmd = ["git", "-C", str(REPO), "diff", "--name-only", "-z", "--diff-filter=a", *relative, a.base]
+    changed_files = set(filter(None, subprocess.run(diff_cmd, capture_output=True, text=True, encoding="utf-8",
+                                                    check=True).stdout.split("\0")))
     new_lines: dict[str, list[str]] = {}
     maps: dict[str, dict[int, tuple[str, int]]] = {}
     moved = changed = gone = 0
