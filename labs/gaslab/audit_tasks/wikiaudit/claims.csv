@@ -1646,7 +1646,7 @@ W1662,C1519,gaslab/data/gas_lab_ontology.yaml,543,NOx band (unconstrained),0 –
 W1663,C1520,gaslab/data/gas_lab_ontology.yaml,544,lambda band (unconstrained),0.5 – 2.5,-,"VVT_FAILURE, idle baseline",INTERNAL_PARAMETER,,
 W1664,C1525,gaslab/data/gas_lab_ontology.yaml,553,HC,100 – 500,ppm,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads HC 40 ppm at idle (W0756), below this 100 ppm floor"
 W1665,C1526,gaslab/data/gas_lab_ontology.yaml,554,CO,0.5 – 3.0,% vol,"EVAP_CANISTER_SATURATED, idle",DIAGNOSTIC_THRESHOLD,,"the wiki says idle reads normal for this fault and its purge-valve case reads CO 0.12 % at idle (W0757), below this 0.5 % floor"
-W1666,C1527,gaslab/data/gas_lab_ontology.yaml,555,CO2,0.0 – 13.0,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
+W1666,C1527,gaslab/data/gas_lab_ontology.yaml,555,CO2,0.0 – 15.0,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1667,C1528,gaslab/data/gas_lab_ontology.yaml,556,O2,0.0 – 0.5,% vol,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,
 W1668,C1529,gaslab/data/gas_lab_ontology.yaml,557,NOx band (unconstrained),0 – 5000,ppm,"EVAP_CANISTER_SATURATED, idle baseline",INTERNAL_PARAMETER,,
 W1669,C1530,gaslab/data/gas_lab_ontology.yaml,558,lambda,0.5 – 1.0,-,"EVAP_CANISTER_SATURATED, idle baseline",DIAGNOSTIC_THRESHOLD,,

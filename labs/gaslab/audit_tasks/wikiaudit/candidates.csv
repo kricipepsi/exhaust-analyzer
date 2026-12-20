@@ -1523,7 +1523,7 @@ C1523,gaslab/data/gas_lab_ontology.yaml,549,686e6f38e9,NON_DOMAIN,"citation: ""G
 C1524,gaslab/data/gas_lab_ontology.yaml,551,453110f56d,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.28 — catch-all for wide evaporative bands
 C1525,gaslab/data/gas_lab_ontology.yaml,553,3a47dd3098,,"hc:  { min: 100, max: 500 }    # wiki: GAS_WIKI §7.28 — moderate, vocab: GAS_VOCABULARY §10.1 minor_inefficiency"
 C1526,gaslab/data/gas_lab_ontology.yaml,554,a9eddb6fdf,,"co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.28 — moderate–high, vocab: GAS_VOCABULARY §10.2 mild_rich"
-C1527,gaslab/data/gas_lab_ontology.yaml,555,fade858682,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.28 — low"
+C1527,gaslab/data/gas_lab_ontology.yaml,555,d5d0085b28,,"co2: { min: 0.0, max: 15.0 }   # T-AUD-1062: dry stoichiometric ceiling (petrol ~15 %); the triangle gate (CO+CO2+O2 >= 14.0) needs CO2 >= 10.5 here, so 13.0 cut valid rich readings; wiki GAS_WIKI §7.28 ""low"" is a direction"
 C1528,gaslab/data/gas_lab_ontology.yaml,556,a66ca7bb04,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.28 — low"
 C1529,gaslab/data/gas_lab_ontology.yaml,557,131702e545,,"nox: { min: 0, max: 5000 }     # wiki: GAS_WIKI §7.28 — not specified"
 C1530,gaslab/data/gas_lab_ontology.yaml,558,499bcff041,,"lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.28 — unmetered fuel vapour → rich-side"

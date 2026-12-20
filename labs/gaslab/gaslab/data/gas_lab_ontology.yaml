@@ -552,7 +552,7 @@ faults:
     signature:
       hc:  { min: 100, max: 500 }    # wiki: GAS_WIKI §7.28 — moderate, vocab: GAS_VOCABULARY §10.1 minor_inefficiency
       co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.28 — moderate–high, vocab: GAS_VOCABULARY §10.2 mild_rich
-      co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.28 — low
+      co2: { min: 0.0, max: 15.0 }   # T-AUD-1062: dry stoichiometric ceiling (petrol ~15 %); the triangle gate (CO+CO2+O2 >= 14.0) needs CO2 >= 10.5 here, so 13.0 cut valid rich readings; wiki GAS_WIKI §7.28 "low" is a direction
       o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.28 — low
       nox: { min: 0, max: 5000 }     # wiki: GAS_WIKI §7.28 — not specified
       lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.28 — unmetered fuel vapour → rich-side
