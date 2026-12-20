@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import NamedTuple
 
 from gaslab.audits import _is_catch_all
-from gaslab.brettschneider import lambda_chem
+from gaslab.brettschneider import lambda_chem, lambda_combustion
 from gaslab.contracts import EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.validity_gates import sample_validity
@@ -572,8 +572,8 @@ def apply_differentiators(
                 and reading_high.hc < reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
                 and reading_high.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and 0.995 <= lchem_idle <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and 0.995 <= lchem_high <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+                and (0.995 <= lchem_idle <= 1.005 or 0.995 <= lambda_combustion(reading) <= 1.005)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR; combustion λ, HC left out (RULING_22_23 023-Q02)
+                and (0.995 <= lchem_high <= 1.005 or 0.995 <= lambda_combustion(reading_high) <= 1.005)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR; combustion λ, HC left out (RULING_22_23 023-Q02)
             ):
                 routed_leaf = "POA_SIGNATURE"
             elif (

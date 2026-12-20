@@ -1,13 +1,13 @@
 cand_id,file,line,sha,auto,text
 K0001,labs/gaslab/gaslab/audits.py,116,0ea6b105dd,NON_DOMAIN,"for j in range(i + 1, len(names)):"
 K0002,labs/gaslab/gaslab/audits.py,180,69dc6ca5ee,NON_DOMAIN,yaml_text = match.group(1)
-K0003,labs/gaslab/gaslab/brettschneider.py,45,aa34823629,NON_DOMAIN,if carbon_sum == 0:
-K0004,labs/gaslab/gaslab/brettschneider.py,50,fb5404f0bf,,return 1.0
-K0005,labs/gaslab/gaslab/brettschneider.py,61,50a4de1f6e,,    numerator = co2 + co / 2.0 + o2 + water_term
-K0006,labs/gaslab/gaslab/brettschneider.py,68,5e706c5e2f,NON_DOMAIN,if volumetric_sum > 0:
-K0007,labs/gaslab/gaslab/brettschneider.py,69,0b41b7d985,,vol_frac = volumetric_sum / 100.0  # vocab: GAS_VOCABULARY §6
-K0008,labs/gaslab/gaslab/brettschneider.py,70,4dd49caa04,,nox_correction = (nox_ppm / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
-K0009,labs/gaslab/gaslab/brettschneider.py,72,c6ababb137,,nox_correction = 0.0
+K0003,labs/gaslab/gaslab/brettschneider.py,46,aa34823629,NON_DOMAIN,if carbon_sum == 0:
+K0004,labs/gaslab/gaslab/brettschneider.py,51,fb5404f0bf,,return 1.0
+K0005,labs/gaslab/gaslab/brettschneider.py,62,50a4de1f6e,,    numerator = co2 + co / 2.0 + o2 + water_term
+K0006,labs/gaslab/gaslab/brettschneider.py,69,5e706c5e2f,NON_DOMAIN,if volumetric_sum > 0:
+K0007,labs/gaslab/gaslab/brettschneider.py,70,0b41b7d985,,vol_frac = volumetric_sum / 100.0  # vocab: GAS_VOCABULARY §6
+K0008,labs/gaslab/gaslab/brettschneider.py,71,4dd49caa04,,nox_correction = (nox_ppm / 1_000_000.0) * 0.5 / vol_frac  # vocab: GAS_VOCABULARY §6
+K0009,labs/gaslab/gaslab/brettschneider.py,73,c6ababb137,,nox_correction = 0.0
 K0010,labs/gaslab/gaslab/contracts.py,22,601461de03,,Hcv: float = 1.7261  # Directive 98/69/EC — fuel H/C atomic ratio; two analyser-recorded corpus λ values match it to four places
 K0011,labs/gaslab/gaslab/contracts.py,24,18bbb04f26,,AFR_STOICH: float = 14.71  # vocab: GAS_VOCABULARY §6 — stoichiometric petrol AFR (kg air / kg fuel)
 K0012,labs/gaslab/gaslab/contracts.py,25,11b55ab5ca,,HC_FACTOR: float = 0.0006  # wiki: 02_combustion_foundations.md §2.3 — OIML R 99 K1 — ppm n-hexane → vol% carbon in the Brettschneider denominator (T-AUD-549)
@@ -114,8 +114,8 @@ K0112,labs/gaslab/gaslab/resolution.py,566,3106b647e5,,and 1.0 <= lchem_high <= 
 K0113,labs/gaslab/gaslab/resolution.py,571,3843a77a0e,,and reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0114,labs/gaslab/gaslab/resolution.py,573,a6b750baf0,,and reading.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0115,labs/gaslab/gaslab/resolution.py,574,8883679e4a,,and reading_high.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0116,labs/gaslab/gaslab/resolution.py,575,32637e2bf6,,and 0.995 <= lchem_idle <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-K0117,labs/gaslab/gaslab/resolution.py,576,bb7cdc8b2d,,and 0.995 <= lchem_high <= 1.005  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
+K0116,labs/gaslab/gaslab/resolution.py,575,f9e1ee80c4,,"and (0.995 <= lchem_idle <= 1.005 or 0.995 <= lambda_combustion(reading) <= 1.005)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR; combustion λ, HC left out (RULING_22_23 023-Q02)"
+K0117,labs/gaslab/gaslab/resolution.py,576,25af2b57d9,,"and (0.995 <= lchem_high <= 1.005 or 0.995 <= lambda_combustion(reading_high) <= 1.005)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR; combustion λ, HC left out (RULING_22_23 023-Q02)"
 K0118,labs/gaslab/gaslab/resolution.py,580,ecd24a874d,,reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0119,labs/gaslab/gaslab/resolution.py,581,5fdc31f763,,and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
 K0120,labs/gaslab/gaslab/resolution.py,582,9e54402ee5,,and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
@@ -204,10 +204,10 @@ K0202,labs/gaslab/gaslab/validity_gates.py,28,4746df3d82,,if volumetric_sum < 14
 K0203,labs/gaslab/gaslab/validity_gates.py,30,9d2bb29f1d,,if volumetric_sum > 18.0:  # wiki: GAS_WIKI §6.1
 K0204,labs/gaslab/gaslab/validity_gates.py,32,1bdab599e6,,"if volumetric_sum > 17.5:  # wiki: GAS_WIKI §6.1 — (17.5, 18], vocab: GAS_VOCABULARY §10.6 (T-AUD-555)"
 K0205,labs/gaslab/gaslab/validity_gates.py,49,e1ba204418,,return carbon_sum > 6.0  # wiki: GAS_WIKI §6.2
-K0206,labs/gaslab/gaslab/brettschneider.py,56,e755c58587,,water_shift = 3.5 * co2 / (3.5 * co2 + co)  # Directive 98/69/EC — water-gas equilibrium K 3.5
-K0207,labs/gaslab/gaslab/brettschneider.py,57,cbeee2d3d7,,water_term = (h / 4.0 * water_shift - OCV / 2.0) * co_sum
-K0208,labs/gaslab/gaslab/brettschneider.py,59,96c4b39d15,,water_term = 0.0
-K0209,labs/gaslab/gaslab/brettschneider.py,62,6612b6695f,,denominator = (1.0 + h / 4.0 - OCV / 2.0) * carbon_sum
+K0206,labs/gaslab/gaslab/brettschneider.py,57,e755c58587,,water_shift = 3.5 * co2 / (3.5 * co2 + co)  # Directive 98/69/EC — water-gas equilibrium K 3.5
+K0207,labs/gaslab/gaslab/brettschneider.py,58,cbeee2d3d7,,water_term = (h / 4.0 * water_shift - OCV / 2.0) * co_sum
+K0208,labs/gaslab/gaslab/brettschneider.py,60,96c4b39d15,,water_term = 0.0
+K0209,labs/gaslab/gaslab/brettschneider.py,63,6612b6695f,,denominator = (1.0 + h / 4.0 - OCV / 2.0) * carbon_sum
 K0210,labs/gaslab/gaslab/contracts.py,23,bf1f1c1091,,OCV: float = 0.0175  # wiki: 02_combustion_foundations.md §2.3 — Directive 98/69/EC — fuel O/C atomic ratio (Brettschneider water/oxygen term)
 K0211,labs/gaslab/gaslab/resolution.py,97,6aeac1557f,,_CAM_MAP_CO_FLOOR_2500 = 1.5  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500) CO 1.5-4.5 %; vocab: GAS_VOCABULARY §10.2 mild_rich.max
 K0212,labs/gaslab/gaslab/resolution.py,98,2682fb64ff,,_CAM_MAP_HC_MAX_2500 = 600  # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500) HC 200-600 ppm

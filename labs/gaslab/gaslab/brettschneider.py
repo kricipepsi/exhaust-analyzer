@@ -5,6 +5,7 @@ Source: ``GAS_VOCABULARY §6`` (Lambda from chemistry — formal definition).
 
 from __future__ import annotations
 
+import dataclasses
 import math
 
 from gaslab.contracts import HC_FACTOR, OCV, GasReading, Hcv
@@ -72,3 +73,15 @@ def lambda_chem(reading: GasReading, hcv: float | None = None) -> float:
         nox_correction = 0.0
 
     return lambda_4gas + nox_correction
+
+
+def lambda_combustion(reading: GasReading, hcv: float | None = None) -> float:
+    """Brettschneider combustion lambda with tailpipe HC left out.
+
+    Post-combustion HC (oil cracking in the turbine housing) enters the carbon
+    denominator of ``lambda_chem``, so the analyser lambda reads below 1.00 in
+    proportion to HC while combustion stays stoichiometric.  For HC 720 ppm,
+    CO 0.07 %, CO2 14.8 %, O2 0 %, NOx 50 ppm: ``lambda_chem`` is 0.9699 while
+    ``lambda_combustion`` (HC left out) is 0.9981 (RULING_22_23 023-Q02).
+    """
+    return lambda_chem(dataclasses.replace(reading, hc=0), hcv)
