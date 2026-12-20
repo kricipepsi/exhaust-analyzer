@@ -260,8 +260,8 @@ def test_noise_gaslab_run():
     report = char.run()
 
     # 34 boxes, all defining 5 gas dims → 34 retention curves
-    assert len(report.retention) == 34, (
-        f"Expected 34 box curves, got {len(report.retention)}"
+    assert len(report.retention) == 35, (
+        f"Expected 35 box curves, got {len(report.retention)}"
     )
     # Every box has a retention value at every level
     for sig, curve in report.retention.items():

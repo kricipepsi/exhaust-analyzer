@@ -121,6 +121,8 @@ _WIDEBAND_RAW = {
         "ltft_2500_pct": 1.9,
         "pid_wideband_equivalence_ratio": 0.95,
     },
+    # T-AUD-1057: this 2010 PFI VIN decodes NARROWBAND since T-AUD-704; the override keeps the case wideband.
+    "overrides": {"upstream_o2_type": "WIDEBAND_AFR"},
 }
 
 

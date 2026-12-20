@@ -21,6 +21,8 @@ from gaslab.rule_engine import (
     _definitive_match,
     _matching_fault_candidates,
     _resolve_candidates,
+    _separate_egr_evap_by_maf_trim,
+    _separate_evap_by_trim_fade,
     _separate_o2_bias_high_by_trim,
     _separate_o2_bias_low_by_trim,
     _signature_values,
@@ -217,6 +219,7 @@ def rank_candidates(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> list[CandidateScore]:
     """Return all surviving GASLab candidates in ``classify()`` candidate-rank order.
 
@@ -231,7 +234,8 @@ def rank_candidates(
         definitive = (ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID)
     else:
         definitive = _definitive_match(
-            reading, dna, engine_state, ontology, block_test_passed, reading_high, fuel_trim=fuel_trim
+            reading, dna, engine_state, ontology, block_test_passed, reading_high, fuel_trim=fuel_trim,
+            fuel_trim_high=fuel_trim_high,
         )
     if definitive is not None:
         signature, _validity = definitive
@@ -249,9 +253,13 @@ def rank_candidates(
         return [_candidate_score(signature.value, match_type, reading, faults)]
 
     candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
-    candidates = _resolve_candidates(candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim)
+    candidates = _resolve_candidates(
+        candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
+    )
     candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)  # T-AUD-983: the trim rule as classify() does
     candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)  # T-AUD-991: the low-bias trim rule as classify() does
+    candidates = _separate_evap_by_trim_fade(candidates, fuel_trim, fuel_trim_high, ontology)  # T-AUD-1069: as classify() does (T-AUD-1068)
+    candidates = _separate_egr_evap_by_maf_trim(candidates, dna, fuel_trim, ontology)  # T-AUD-1069: as classify() does (T-AUD-1060)
     if not candidates:
         return [_fallback_score()]
 
@@ -270,6 +278,7 @@ def classify_top3(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> list[tuple[str, float]]:
     """Return up to three canonical families with GASLab confidence scores.
 
@@ -286,6 +295,7 @@ def classify_top3(
         block_test_passed,
         reading_high,
         fuel_trim=fuel_trim,
+        fuel_trim_high=fuel_trim_high,
     ):
         family = SIGNATURE_TO_FAMILY.get(candidate.signature)
         if family is None:

@@ -186,6 +186,7 @@ sample_validity(reading) → SampleValidity:
 | `upstream_o2_type` | `str` | `"wideband"` / `"narrowband"` | O₂-bias signature calibration |
 | `has_catalyst` | `bool` | | catalyst-gated suppression + dual-idle logic |
 | `egr_equipped` | `bool` | | EGR-gated suppression |
+| `air_metering_strategy` | `str` | `"MAF_ONLY"`, `"MAP_ONLY_SPEED_DENSITY"`, `"DUAL_MAF_MAP_CROSSCHECK"` or `"UNKNOWN"` | no GASLab reader yet; T-AUD-1060 |
 | `target_lambda_v112` | `Optional[float]` | `[0.5, 2.5]` | certified CoC λ centre; `_coc_adjust_normal_bounds` NORMAL λ window `[v112±0.005]` |
 | `co_low_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC idle CO ceiling; NORMAL CO max |
 | `co_high_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC 2500 RPM CO ceiling; read by no rule (the CAM_MAP rich-CO floor is the fixed 1.5 %, T-GASA-57) |

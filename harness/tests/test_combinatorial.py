@@ -327,8 +327,8 @@ def test_combinatorial_gaslab_run():
     report = gen.run()
 
     # 34 boxes x C(5,2)=10 pairs x 4 corners = 1360 cases
-    assert len(report.cases) == 1360, f"Expected 1360 cases, got {len(report.cases)}"
-    assert len(report.verdicts) == 1360
+    assert len(report.cases) == 1400, f"Expected 1400 cases, got {len(report.cases)}"
+    assert len(report.verdicts) == 1400
 
     notes_dir = Path(__file__).resolve().parent.parent / "harness_tasks" / "progress_notes"
     notes_dir.mkdir(parents=True, exist_ok=True)

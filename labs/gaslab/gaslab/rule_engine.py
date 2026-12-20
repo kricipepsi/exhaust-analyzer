@@ -288,8 +288,12 @@ def _matching_fault_candidates(
     for name, entry in faults.items():
         if name == ChemicalSignature.RICH_MISFIRE.value and rich_box_gated:
             continue
-        if name in ("SAMPLE_INVALID", "COOLANT_LEAK_INTERNAL"):
-            continue  # grammar-gated — requires external context (block_test) not available in bound matching
+        if name in (
+            "SAMPLE_INVALID",
+            "COOLANT_LEAK_INTERNAL",
+            ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM.value,
+        ):
+            continue  # grammar-gated — requires external context (block_test / fuel_trim) not available in bound matching
         if entry.get("requires_dtc"):
             continue  # T-AUD-506: DTC-gated (EGR_DILUTION_MISFIRE); gaslab v1 has no DTC input — wiki: GASWIKI-06B §FAULT_EGR_DILUTION_MISFIRE
         if entry.get("operating_state") != engine_state.value:
@@ -321,7 +325,7 @@ def _resolve_candidates(
     ontology: dict,
     engine_state: EngineStateBucket,
     reading_high: GasReading | None = None,
-    fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> list[str]:
     """Apply DNA, physical, and RPM differentiators to matched candidates.
 
@@ -335,8 +339,40 @@ def _resolve_candidates(
         ontology,
         engine_state,
         reading_high=reading_high,
-        fuel_trim=fuel_trim,
+        fuel_trim_high=fuel_trim_high,
     )
+
+
+def _is_upstream_exhaust_air_leak(
+    reading: GasReading,
+    engine_state: EngineStateBucket,
+    ontology: dict,
+    fuel_trim: float | None,
+) -> bool:
+    """Return True when a reading matches an exhaust leak upstream of the O2 sensor.
+
+    An upstream exhaust leak draws air ahead of the upstream O2 sensor; the ECU
+    enriches against the false-lean reading, producing simultaneous high CO and
+    elevated O2 with positive fuel trim.  Readings above ``rich_ndir_hc_min``
+    are excluded so a chased rich misfire (whose O2 spike also drives positive
+    trim) falls through to the collision rule's ``RICH_MISFIRE`` branch.
+
+    Source: ``GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK`` (``RULING_963`` 963-Q14);
+    ``GAS_WIKI §7.6`` / ``GASWIKI-05 §FAULT_IGNITION_MISFIRE``.
+    """
+    if fuel_trim is None:
+        return False
+    upstream = ontology.get("faults", {}).get(ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM.value, {})
+    if "signature" not in upstream:
+        return False
+    if upstream.get("operating_state") != engine_state.value:
+        return False
+    if fuel_trim < upstream.get("fuel_trim_min", 10.0):  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14) — fuel trims +10 to +25 %
+        return False
+    collision = ontology.get("reasoning_grammar", {}).get("collision_rule", {})
+    if reading.hc > collision.get("rich_ndir_hc_min", 1000):  # wiki: GAS_WIKI §7.6 / GASWIKI-05 §FAULT_IGNITION_MISFIRE — chased misfire keeps RICH_MISFIRE
+        return False
+    return _signature_matches(upstream["signature"], _signature_values(reading))
 
 
 def _definitive_match(
@@ -347,6 +383,7 @@ def _definitive_match(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
     validity: SampleValidity | None = None,
 ) -> tuple[ChemicalSignature, SampleValidity] | None:
     """Return any pre-bound-match definitive traversal result.
@@ -456,10 +493,14 @@ def _definitive_match(
 
     # RPM-differential routes — wiki: GAS_WIKI §7.23.1
     rpm_routed = _resolve_candidates(
-        [], reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim
+        [], reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
     )
     if rpm_routed:
         return ChemicalSignature(rpm_routed[0]), validity
+
+    # Upstream exhaust air leak (pre-O2 sensor) — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14)
+    if _is_upstream_exhaust_air_leak(reading, engine_state, ontology, fuel_trim):
+        return ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM, validity
 
     # Collision rule — wiki: GAS_WIKI §8.5 (priority 80)
     collision = grammar.get("collision_rule", {})
@@ -540,6 +581,71 @@ def _separate_o2_bias_high_by_trim(candidates: list[str], fuel_trim: float | Non
     return [c for c in candidates if c != high]
 
 
+def _separate_egr_evap_by_maf_trim(
+    candidates: list[str],
+    dna: GasLabDnaView,
+    fuel_trim: float | None,
+    ontology: dict,
+) -> list[str]:
+    """Favour EVAP_CANISTER_SATURATED over EGR_STUCK_OPEN on MAF_ONLY engines with strong negative idle trim.
+
+    MAP engines over-fuel on a stuck-open EGR (26:133), a MAF meters the recirculated gas out
+    (trade lib 'Diagnostic Dilemmas ... Vacuum Tests.md':259-268), and a loaded canister trims
+    strongly negative at idle (26:114).
+    """
+    egr = ChemicalSignature.EGR_STUCK_OPEN.value
+    evap = ChemicalSignature.EVAP_CANISTER_SATURATED.value
+    if egr not in candidates or evap not in candidates:
+        return candidates
+    if dna.air_metering_strategy != "MAF_ONLY" or fuel_trim is None:
+        return candidates
+    maf_evap_trim_max = ontology["faults"][egr].get("maf_evap_trim_max")
+    if maf_evap_trim_max is not None and fuel_trim <= maf_evap_trim_max:
+        return [c for c in candidates if c != egr]
+    return candidates
+
+
+def _separate_evap_by_trim_fade(
+    candidates: list[str],
+    fuel_trim: float | None,
+    fuel_trim_high: float | None,
+    ontology: dict,
+) -> list[str]:
+    """Favour EVAP_CANISTER_SATURATED when a strongly negative idle trim fades at 2500 RPM.
+
+    A loaded canister adds a near-fixed vapour flow: the trim error is largest at warm idle and falls toward
+    0 % at about 2500 RPM as airflow rises (answer 26:114, 963-Q17, RULING_963; Ford GSB G0000017 cells).
+    A steady fuelling fault trims flat across RPM. EGR_STUCK_OPEN stays for the MAF/MAP separator (T-AUD-1060).
+    """
+    evap = ChemicalSignature.EVAP_CANISTER_SATURATED.value
+    if evap not in candidates or fuel_trim is None or fuel_trim_high is None:
+        return candidates
+    entry = ontology["faults"][evap]
+    trim_max = entry.get("evap_idle_trim_max")
+    fade_ratio = entry.get("evap_trim_fade_ratio")
+    if trim_max is None or fade_ratio is None:
+        return candidates
+    if fuel_trim <= trim_max and fuel_trim_high >= fuel_trim * fade_ratio:
+        keep = {evap, ChemicalSignature.EGR_STUCK_OPEN.value}
+        return [c for c in candidates if c in keep]
+    return candidates
+
+
+_CAM_IDLE_OVERLAP: frozenset[str] = frozenset(
+    {ChemicalSignature.CAM_TIMING_RETARDED_MAF.value, ChemicalSignature.CAM_TIMING_ADVANCED.value}
+)
+
+
+def _cam_direction_unknown(best: str, candidates: list[str], reading_high: GasReading | None) -> bool:
+    """Return True when an idle-only reading lies in both the retarded (MAF) and the advanced cam boxes.
+
+    Idle gases do not give the cam direction (RULING_963 963-Q01/Q05); a 2500 RPM reading does (T-AUD-990,
+    resolution timing gate). With no ``reading_high`` and both directions surviving, the rank alone would pick one,
+    so the caller emits ``CAM_TIMING_DIRECTION_UNKNOWN`` instead (T-AUD-1058).
+    """
+    return reading_high is None and best in _CAM_IDLE_OVERLAP and _CAM_IDLE_OVERLAP <= set(candidates)
+
+
 def _separate_o2_bias_low_by_trim(candidates: list[str], fuel_trim: float | None) -> list[str]:
     """Keep O2_SENSOR_BIASED_LOW only when the fuel trim says the ECU enriches the engine.
 
@@ -591,6 +697,7 @@ def classify(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> tuple[ChemicalSignature, SampleValidity]:
     """Run the 5-step diagnostic traversal.
 
@@ -615,6 +722,7 @@ def classify(
         block_test_passed=block_test_passed,
         reading_high=reading_high,
         fuel_trim=fuel_trim,
+        fuel_trim_high=fuel_trim_high,
         validity=validity,
     )
     if definitive is not None:
@@ -626,17 +734,24 @@ def classify(
 
     # Step 4: resolution — wiki: GAS_WIKI §7.19/§7.20, §7.8/§7.25
     candidates = _resolve_candidates(
-        candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim=fuel_trim
+        candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
     )
 
     # T-AUD-979: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_HIGH against lean exhaust
     candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)
     # T-AUD-975: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_LOW against rich exhaust
     candidates = _separate_o2_bias_low_by_trim(candidates, fuel_trim)
+    # T-AUD-1068: a strongly negative idle trim that fades at 2500, not the rank, decides EVAP against generic rich states
+    candidates = _separate_evap_by_trim_fade(candidates, fuel_trim, fuel_trim_high, ontology)
+    # T-AUD-1060: on a MAF engine a strongly negative idle trim, not the rank, decides EVAP against EGR
+    candidates = _separate_egr_evap_by_maf_trim(candidates, dna, fuel_trim, ontology)
 
     # Step 5: emit — wiki: GAS_WIKI §2.3
     if not candidates:
         return ChemicalSignature.UNCLASSIFIED, validity  # rule 8: no box decides the reading (T-AUD-374)
 
     best = min(candidates, key=lambda n: _candidate_rank(n, faults))
+    # T-AUD-1058: idle-only and both cam directions survive -> no rank-only direction
+    if _cam_direction_unknown(best, candidates, reading_high):
+        return ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN, validity
     return ChemicalSignature(best), validity

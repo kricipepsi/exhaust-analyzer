@@ -228,6 +228,7 @@ _CHEMISTRY_FAMILY_HINTS: dict[ChemistryState, frozenset[FaultFamily]] = {
     ChemistryState.RICH_MISFIRE: frozenset({FaultFamily.MISFIRE}),
     ChemistryState.EGR_DILUTION_MISFIRE: frozenset({FaultFamily.MISFIRE}),
     ChemistryState.EXHAUST_AIR_LEAK: frozenset({FaultFamily.EXHAUST_LEAK}),
+    ChemistryState.EXHAUST_AIR_LEAK_UPSTREAM: frozenset({FaultFamily.EXHAUST_LEAK}),
     ChemistryState.CATALYST_NOT_LIGHTING_OFF: frozenset({FaultFamily.CATALYST_FAILURE}),
     ChemistryState.CATALYST_OVERWHELMED: frozenset({FaultFamily.CATALYST_FAILURE}),
     ChemistryState.INCOMPLETE_OXIDATION: frozenset({FaultFamily.CATALYST_FAILURE}),
@@ -297,6 +298,8 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "nox": (("gas", "gas_nox"),),  # wiki: GasLabPayload.gas_nox (ppm)
     "high_idle_hc": (("gas", "high_idle_hc"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.high_idle_hc (ppm)
     "lambda_chem": (("gas", "lambda_chem"),),  # wiki: gaslab/docs/DLD_GASLab.md §GasLabPayload; GasLabPayload.lambda_chem
+    # T-AUD-1061: combustion λ (HC left out, >= lambda_chem); falls back to lambda_chem when a payload lacks it
+    "lambda_combustion": (("gas", "lambda_combustion"), ("gas", "lambda_chem")),  # wiki: GasLabPayload.lambda_combustion
     # --- OBD live (sanitized["obd_live_data"]) ---
     "obd_lambda": (("obd", "normalized_obd_lambda"),),  # wiki: OBDLiveDataPayload.normalized_obd_lambda
     # --- C2 columns ---
@@ -763,8 +766,8 @@ def _gating_passes(rule: Rule, obs: _Observation) -> bool:
 # =============================================================================
 
 
-def _control_plausibility_state(obs: _Observation) -> ControlPlausibilityState | None:
-    """Return the C3 Scenario-1 electrical-reference state, or ``None`` when gates are quiet."""
+def _c3_ef_gates(obs: _Observation) -> dict[str, bool]:
+    """T-AUD-1001: each C3 Scenario-1 gate keyed by the EF rule it names (lean -> EF-001, rich -> EF-002, processor -> EF-003)."""
     koeo_map_baro_delta = obs.obd_pids.get("koeo_map_baro_delta_kpa")
     module_voltage_loaded = obs.obd_pids.get("module_voltage_loaded_v")
     dlc_signal_ground_drop = obs.obd_pids.get("dlc_signal_ground_drop_v")
@@ -778,7 +781,12 @@ def _control_plausibility_state(obs: _Observation) -> ControlPlausibilityState |
         and module_voltage_loaded is not None
         and module_voltage_loaded < 12.0
     )
-    if lean_bias_reference_fault or rich_bias_reference_fault or processor_reference_fault:
+    return {"EF-001": lean_bias_reference_fault, "EF-002": rich_bias_reference_fault, "EF-003": processor_reference_fault}
+
+
+def _control_plausibility_state(obs: _Observation) -> ControlPlausibilityState | None:
+    """Return the C3 Scenario-1 electrical-reference state, or ``None`` when gates are quiet."""
+    if any(_c3_ef_gates(obs).values()):
         return ControlPlausibilityState.CONTROL_REFERENCE_FAULT
     return None
 
@@ -994,7 +1002,8 @@ def _override_boost(rule: Rule, obs: _Observation) -> float | None:
 
     The override never fires a rule whose GATING DTC row fails (T-AUD-110): a code that must be present or absent
     is a hard exclusion, such as the O2 circuit DTC on SF-001/SF-002 (T-AUD-108). Chemistry and OBD GATING rows
-    stay overridable: the signal-pack state is newer evidence than those rows. When the rule's own rows do not
+    stay overridable: the signal-pack state is newer evidence than those rows. Under C5 a failing OBD GATING row
+    blocks the boost (T-AUD-1055), because the trim pattern does not measure MAP. When the rule's own rows do not
     make it fire, the boost starts at ``base_weight``.
     """
     if any(ev.tier == EvidenceTier.GATING and not _check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence):
@@ -1064,7 +1073,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     }
 
     if c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT:
-        if rule.rule_id in ["EF-001", "EF-002", "EF-003"]:
+        if _c3_ef_gates(obs).get(rule.rule_id, False):
             return _override_boost(rule, obs)
         # C3 precedence prunes sensor faults unless decisive sensor dynamic evidence exists
         if rule.rule_id in ["SF-001", "SF-002"] and not c6_decisive:
@@ -1090,7 +1099,11 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
 
     if c5_active_decisive:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
-        if rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"] and not _rich_side(obs):
+        if (
+            rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]
+            and not _rich_side(obs)
+            and all(_check_obd_evidence(e, obs) for e in rule.obd_evidence if e.tier == EvidenceTier.GATING)
+        ):
             return _override_boost(rule, obs)
         # Suppress discordant C4 boosts (LEAK and PERSIST_BIAS rules) under C5 precedence
         if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
@@ -1173,7 +1186,9 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
     all_match), two satisfied non-GATING rows, or a satisfied GATING chemistry row plus one satisfied non-GATING
     row. A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
-    reading itself, so neither is support.
+    reading itself, so neither is support. A rule with no ``chemistry_evidence`` rows makes no gas claim, so healthy
+    gas is not evidence against it and a satisfied non-chemistry GATING row plus one satisfied non-GATING row is also
+    enough support.
     """
     if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
         return True
@@ -1191,7 +1206,11 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
         e.tier == EvidenceTier.GATING and e.state is not normal and _check_chemistry_evidence(e, obs)
         for e in rule.chemistry_evidence
     )
-    return len(sat) >= 2 or (chem_gate and len(sat) >= 1)
+    # T-AUD-1020: a rule with no gas claim whose own (non-chemistry) GATING row is met
+    obd_gate = not rule.chemistry_evidence and any(
+        t == EvidenceTier.GATING and s and st not in ("none_present", "only_codes") for t, s, st in rows
+    )
+    return len(sat) >= 2 or ((chem_gate or obd_gate) and len(sat) >= 1)
 
 
 def _score_rule_raw(rule: Rule, obs: _Observation) -> float | None:
@@ -1573,7 +1592,7 @@ def _translate_to_output(
             "confidence": clamped_score,
         }
         mechanical_failure_mode = verdict["fault_name"][:280]  # wiki: v1 mechanical_failure_mode 280-char cap
-        ui_remediation_steps = ["See diagnostic verdict for next steps."]
+        ui_remediation_steps = []
 
     return {
         "session_id": session_id,
@@ -1593,7 +1612,7 @@ def _translate_to_output(
             "severity_level": severity,
         },
         "fault_enrichment": {
-            "component_group": "engine",
+            "component_group": None,
             "impacted_subsystems": [],
             "mechanical_failure_mode": mechanical_failure_mode,
             "ui_remediation_steps": ui_remediation_steps,

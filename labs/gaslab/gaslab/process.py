@@ -11,7 +11,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from gaslab.brettschneider import lambda_chem
+from gaslab.brettschneider import lambda_chem, lambda_combustion
 from gaslab.contracts import EngineStateBucket, GasLabPayload, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
@@ -34,7 +34,8 @@ class GasLabContext:
                                           # consumer: COMLab perception-contradiction detector (T-FX-7 no-OBD path)
     block_test_passed: bool = False  # wiki: GAS_WIKI §8.7 — chemical block test for combustion gases in coolant
     reading_high: GasReading | None = None  # wiki: GAS_WIKI §8.9 — optional high-idle (2500 RPM) reading (T-GV2-4)
-    fuel_trim: float | None = None  # vocab: GAS_VOCABULARY §10.8 — short-term fuel trim context input (T-GV2-12)
+    fuel_trim: float | None = None  # total fuel trim (STFT+LTFT, %) at stabilized idle; consumers: rule_engine leak and O2-bias rules (T-AUD-1043)
+    fuel_trim_high: float | None = None  # vocab: GAS_VOCABULARY §10.8 — total fuel trim (STFT+LTFT, %) at 2500 RPM / high idle (T-AUD-1043)
 
 
 def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
@@ -55,6 +56,7 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
         block_test_passed=context.block_test_passed,
         reading_high=reading_high,
         fuel_trim=context.fuel_trim,
+        fuel_trim_high=context.fuel_trim_high,
     )
     lambda_val = lambda_chem(reading)
     # Clamp to Pydantic bounds; classify() already gates via chemical_state +
@@ -62,6 +64,8 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
     # are a chemical reality but must stay within the payload contract.
     # consumer: COMLab perception-contradiction detector (gated by sample_validity)
     lambda_val = min(max(lambda_val, 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
+    # T-AUD-1061: combustion λ (HC left out) for the COMLab MW-009 turbo-seal gate (RULING_22_23 023-Q02)
+    lambda_comb = min(max(lambda_combustion(reading), 0.5), 2.5)  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15
 
     high_idle_hc = None
     high_idle_co = None
@@ -95,4 +99,5 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
         high_idle_o2=high_idle_o2,
         high_idle_nox=high_idle_nox,
         high_idle_lambda=high_idle_lambda,
+        lambda_combustion=lambda_comb,
     )

@@ -644,7 +644,7 @@ C0646,wiki/11_two_point_delta.md,49,79f4e0f0d7,NON_DOMAIN,This is a hard require
 C0647,wiki/11_two_point_delta.md,50,b14818522d,,(gate before profile). [v2: D.Q4]
 C0648,wiki/11_two_point_delta.md,56,21ba366d3e,,"fault, ECU fault, catalyst failure, mechanical wear, non-starter** (`DeltaRes1 Q2`, `Two-Point`"
 C0649,wiki/11_two_point_delta.md,66,34b6f5d71b,NON_DOMAIN,"> disagree, that is a drift bug to reconcile (architect). (Added 2026-06-21.)"
-C0650,wiki/11_two_point_delta.md,69,bdab9d8b77,,"`ΔTrim @ STRESS_IDLE` (3500–4500 RPM, *prov* delta-relations/01) · `Δgas / ΔO₂ @ REGULATORY_HIGH_IDLE`"
+C0650,wiki/11_two_point_delta.md,69,a168e672ad,,"`ΔTrim @ REGULATORY_HIGH_IDLE` (fast idle ~2500 RPM, T-AUD-898 answer 30; was STRESS_IDLE 3500–4500) · `Δgas / ΔO₂ @ REGULATORY_HIGH_IDLE`"
 C0651,wiki/11_two_point_delta.md,70,b860f9de5b,,"(~2500 RPM, *prov* /07)."
 C0652,wiki/11_two_point_delta.md,76,91c80444be,,| Vacuum leak | `≤ −10` | `+15 … +25` | delta-relations/02 |
 C0653,wiki/11_two_point_delta.md,77,925eecf019,,| Fuel starvation | `≥ +10` | `0 … +5` | delta-relations/03 |

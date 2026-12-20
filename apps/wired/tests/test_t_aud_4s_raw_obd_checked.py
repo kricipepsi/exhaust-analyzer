@@ -42,7 +42,7 @@ def test_run_obdlab_rejects_bad_raw_channel(field: str, value: Any) -> None:
 
 def test_run_obdlab_accepts_every_range_edge() -> None:
     """NEW: each channel at its low and its high edge passes through unchanged (32 channels)."""
-    assert len(wc._OBD_RAW_RANGES) == 32
+    assert len(wc._OBD_RAW_RANGES) == 31  # T-AUD-1026: mode06_catalyst_margin_pct removed
     for edge in (0, 1):
         values = {key: rng[edge] for key, rng in wc._OBD_RAW_RANGES.items()}
         out = _run(**values)

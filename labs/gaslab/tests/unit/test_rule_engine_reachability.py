@@ -191,6 +191,12 @@ def _collect_reachable(
         chem, _ = classify(maf_probe, dna, engine_state, ontology)
         seen.add(chem.value)
 
+    # CAM_TIMING_DIRECTION_UNKNOWN witness (T-AUD-1058): idle-only, inside both the RETARDED_MAF and ADVANCED boxes
+    cam_unknown_probe = GasReading(hc=400, co=0.4, co2=13.9, o2=2.0, nox=14)
+    for dna in dna_variants:
+        chem, _ = classify(cam_unknown_probe, dna, engine_state, ontology)
+        seen.add(chem.value)
+
     # UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor
     unclassified_probe = GasReading(hc=15000, co=12.0, co2=4.0, o2=0.1, nox=10)
     for dna in dna_variants:
@@ -228,6 +234,12 @@ def _collect_reachable(
     gdi_carbon_probe = GasReading(hc=310, co=0.3, co2=13.0, o2=3.0, nox=300)
     gdi_carbon_high = GasReading(hc=60, co=0.2, co2=14.8, o2=0.3, nox=400)
     chem, _ = classify(gdi_carbon_probe, dna_variants[1], engine_state, ontology, reading_high=gdi_carbon_high)
+    seen.add(chem.value)
+
+    # Trim-gated: EXHAUST_AIR_LEAK_UPSTREAM (T-AUD-973, GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK 963-Q14).
+    # Fires in _definitive_match only with fuel_trim >= +10 % and hc <= rich_ndir_hc_min.
+    upstream_leak_probe = GasReading(hc=350, co=3.5, co2=11.0, o2=2.5, nox=30)
+    chem, _ = classify(upstream_leak_probe, dna_variants[0], engine_state, ontology, fuel_trim=15.0)
     seen.add(chem.value)
 
     return seen

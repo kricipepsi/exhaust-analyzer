@@ -37,14 +37,14 @@ source: labs/comlab/registry/graph/v2_docs/ingest_ready/case_library/overheating
 - **Reasoning**: ECT 112C exceeds OVERHEATING_THRESHOLD (108C); RPM 1050 = ECU_COOLING_IDLE band. NOx 550 ppm below HIGH_COMBUSTION_TEMP (1500 ppm) - OBD-primary.
 
 ### Case: NEW-overheating-02
-- **Description**: Thermostat failure - P0128 DTC stored but ECU has not (yet) elevated idle; ECT at OVERHEATING_THRESHOLD boundary.
+- **Description**: Over-temperature DTC P0217 stored but ECU has not (yet) elevated idle; ECT at OVERHEATING_THRESHOLD boundary.
 - **Gas Chemistry**: HC: 10 ppm, CO: 0.10%, CO₂: 15.0%, O₂: 0.3%, NOx: 400 ppm, λ Analyser: 1.00
 - **OBD / Air / Engine**: MAP: 30 kPa, RPM: 950, ECT: 108°C
-- **DTCs**: P0128
+- **DTCs**: P0217
 - **Expected Fault**: overheating_thermostat_p0128
 - **Expected State**: named_fault
 - **Confidence Range**: 0.65 – 0.90
-- **Reasoning**: P0128 gating; ECT 108C = OVERHEATING_THRESHOLD. RPM 950 NORMAL_HOT_IDLE - DTC stored but no cooling-idle yet.
+- **Reasoning**: P0217 gating; ECT 108C = OVERHEATING_THRESHOLD. RPM 950 NORMAL_HOT_IDLE - DTC stored but no cooling-idle yet.
 
 ### Case: NEW-overheating-03
 - **Description**: Head gasket failure - internal coolant leak; SEVERE_OVERHEAT ECT; gas shows steam-quench pattern.

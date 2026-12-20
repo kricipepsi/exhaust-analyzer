@@ -186,6 +186,18 @@ faults:
     # air dilution lowers CO: below this CO + CO2 the signature CO floor is waived (T-AUD-575)
     co_floor_waiver_co_co2_max: 12.0  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 % (T-AUD-528 463/Q02), E sits below
 
+  EXHAUST_AIR_LEAK_UPSTREAM:
+    citation: "GAS_WIKI §7.7"
+    operating_state: "STABILIZED_IDLE"
+    fuel_trim_min: 10.0  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14) — fuel trims +10 to +25 %
+    signature:
+      hc:     { min: 0,    max: 20000 }  # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (normal to high); RULING_963 (963-Q14)
+      co:     { min: 0.9,  max: 5.5 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+      co2:    { min: 9.9,  max: 14.2 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+      o2:     { min: 0.6,  max: 3.1 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+      nox:    { min: 0,    max: 5000 }   # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (not specified); RULING_963 (963-Q14)
+      lambda: { min: 0.87, max: 1.12 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
+
   # --- §7.8 ----------------------------------------------------------------
   HIGH_COMBUSTION_TEMP:
     citation: "GAS_WIKI §7.8"
@@ -434,7 +446,7 @@ faults:
     signature:
       hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.23 — > 500 ppm persists across RPM, vocab: GAS_VOCABULARY §10.1 severe_misfire
       co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.23 — variable across sub-modes
-      co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.23 — variable; λ mismatch
+      co2: { min: 0.0, max: 16.0 }  # T-AUD-1036 (answer 29, 1036-Q01): oil burning leaves combustion intact, CO2 stays in the healthy warm-idle band 14.0–16.0 %
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.23 — variable
       nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.23 — variable
       lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.23 — variable; λ mismatch
@@ -504,6 +516,7 @@ faults:
       value: true                    # vocab: GAS_VOCABULARY §3.1
     normalises_at_2500_rpm: true     # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — under load HC normalises, CO normal (963-Q18); T-AUD-982
     ungated_co_max: 0.5              # T-AUD-534 W1653: idle-only CO ceiling; above it a normalising 2500 RPM reading is needed (T-AUD-982)
+    maf_evap_trim_max: -12.0         # T-AUD-1060: on MAF_ONLY engines an idle total trim at or below this favours EVAP_CANISTER_SATURATED (answer 26:114, loaded canister idle trim -25 %, ECU authority -20 to -25 %; MAF meters EGR gas, trade lib Vacuum Tests 259-268); MAP or unknown keep EGR (26:133, SD engine LTFT <= -21.1 %)
     signature:
       hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)
       co:  { min: 0.0, max: 2.5 }    # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — idle CO 0.0–2.5 % (963-Q18); T-AUD-982
@@ -536,10 +549,12 @@ faults:
     citation: "GAS_WIKI §7.28"
     operating_state: "STABILIZED_IDLE"
     signature_type: catch_all         # wiki: GAS_WIKI §7.28 — catch-all for wide evaporative bands
+    evap_idle_trim_max: -12.0        # T-AUD-1068: idle total trim at or below this, fading at 2500, favours EVAP over generic rich states (answer 26:114, loaded canister idle cell -25 %, ECU authority -20 to -25 %; GAS_VOCABULARY 10.8 negative band edge)
+    evap_trim_fade_ratio: 0.5        # T-AUD-1068: the 2500 trim must be at most this fraction of the idle trim (answer 26:114: Ford GSB G0000017 -25 % idle to ~0 % at 2500; mass balance -18.8 % to -7.9 %, ratio 0.42; FFFT$06 total -25 % idle, -2 % at 3500)
     signature:
       hc:  { min: 100, max: 500 }    # wiki: GAS_WIKI §7.28 — moderate, vocab: GAS_VOCABULARY §10.1 minor_inefficiency
       co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.28 — moderate–high, vocab: GAS_VOCABULARY §10.2 mild_rich
-      co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.28 — low
+      co2: { min: 0.0, max: 15.0 }   # T-AUD-1062: dry stoichiometric ceiling (petrol ~15 %); the triangle gate (CO+CO2+O2 >= 14.0) needs CO2 >= 10.5 here, so 13.0 cut valid rich readings; wiki GAS_WIKI §7.28 "low" is a direction
       o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.28 — low
       nox: { min: 0, max: 5000 }     # wiki: GAS_WIKI §7.28 — not specified
       lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.28 — unmetered fuel vapour → rich-side

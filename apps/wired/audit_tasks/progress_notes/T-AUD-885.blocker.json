@@ -1,0 +1,73 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-885",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-885_logic_fix_production_runs_fatal_gates_885(2).md",
+  "date": "2026-12-18",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pin: test_fatal_gates_inert_when_off relied on LabPipelineAggregator() defaulting enable_fatal_gates=False.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-885_logic_fix_production_runs_fatal_gates_885(2).md:43",
+      "task_says": "  - `labs/comlab/tests/unit/test_fatal_gate_wiring.py::test_fatal_gates_inert_when_off`: pass `enable_fatal_gates=False` to its three `LabPipelineAggregator()` calls.",
+      "tree_says": "flag_off_invalid = LabPipelineAggregator().process(invalid_request)",
+      "settling_command": "grep -n 'LabPipelineAggregator()' labs/comlab/tests/unit/test_fatal_gate_wiring.py",
+      "settling_output": "103:    flag_off_invalid = LabPipelineAggregator().process(invalid_request)\n110:    flag_off_cold = LabPipelineAggregator().process(cold_request)\n117:    flag_off_vin = LabPipelineAggregator().process(vin_request)",
+      "severity": "soft",
+      "chosen_interpretation": "Passed enable_fatal_gates=False to the three LabPipelineAggregator() calls in test_fatal_gates_inert_when_off per R3.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pin: test_invalid_sample_is_scored_at_low_certainty_with_reason relied on LabPipelineAggregator() defaulting enable_fatal_gates=False.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-885_logic_fix_production_runs_fatal_gates_885(2).md:44",
+      "task_says": "  - `labs/comlab/tests/unit/test_t_coma_17_gas_sample_reasons.py::test_invalid_sample_is_scored_at_low_certainty_with_reason`: pass `enable_fatal_gates=False`.",
+      "tree_says": "out = LabPipelineAggregator().process(_request(\"INVALID\"))",
+      "settling_command": "grep -n 'LabPipelineAggregator()' labs/comlab/tests/unit/test_t_coma_17_gas_sample_reasons.py",
+      "settling_output": "62:    out = LabPipelineAggregator().process(_request(\"INVALID\"))",
+      "severity": "soft",
+      "chosen_interpretation": "Passed enable_fatal_gates=False to LabPipelineAggregator() in test_invalid_sample_is_scored_at_low_certainty_with_reason per R3.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pin: test_tunable_reweight.py called diagnose(raw_inputs) without enable_fatal_gates=False; case CSV-095 fails the sample gate (corpus data is T-AUD-1018's).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-885_logic_fix_production_runs_fatal_gates_885(2).md:45",
+      "task_says": "  - `apps/wired/tests/test_tunable_reweight.py`: the two `diagnose(raw_inputs)` calls get `enable_fatal_gates=False`, the convention of `fl_tasks/score_v3_yardstick.py` for a non-`invalid` case. Reason: case CSV-095 (CO 0.1, CO2 15.0, O2 6.0, sum 21.1 %) fails the sample gate; the corpus data is T-AUD-1018's.",
+      "tree_says": "verdict = diagnose(raw_inputs)",
+      "settling_command": "grep -n 'diagnose(raw_inputs)' apps/wired/tests/test_tunable_reweight.py",
+      "settling_output": "56:            verdict = diagnose(raw_inputs)\n102:            verdict = diagnose(raw_inputs)",
+      "severity": "soft",
+      "chosen_interpretation": "Passed enable_fatal_gates=False to both diagnose(raw_inputs) calls in test_tunable_reweight.py per R3.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 re-pin: test_default_off_verdict_unchanged asserted default-off behaviour against enable_fatal_gates=False.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-885_logic_fix_production_runs_fatal_gates_885(2).md:46",
+      "task_says": "  - `apps/wired/tests/test_fatal_gate.py::test_default_off_verdict_unchanged`: rename to `test_default_on_verdict_unchanged`, compare the default verdict with `enable_fatal_gates=True`, and fix its docstring.",
+      "tree_says": "def test_default_off_verdict_unchanged() -> None:",
+      "settling_command": "grep -n 'test_default_off_verdict_unchanged' apps/wired/tests/test_fatal_gate.py",
+      "settling_output": "16:def test_default_off_verdict_unchanged() -> None:",
+      "severity": "soft",
+      "chosen_interpretation": "Renamed to test_default_on_verdict_unchanged, compared default verdict with enable_fatal_gates=True, and updated docstring per R3.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Applied R1 default flips in composition.py and lab_pipeline_aggregator.py",
+    "Added R2 test apps/wired/tests/test_t_aud_885_default_fatal_gates.py (red-gated on BASE)",
+    "Applied all four R3 test re-pins"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit audit/logic_20261213/probes/T-AUD-671/D2.py",
+    "Did not edit apps/wired/v7/data/ corpus fixtures (T-AUD-1018 out of scope)",
+    "Did not touch enable_delta_v2 or enable_vpwr_gate defaults"
+  ],
+  "dispatch_rounds_spent": 1
+}

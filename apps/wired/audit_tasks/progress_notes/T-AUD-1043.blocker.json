@@ -1,0 +1,38 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1043",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1043_logic_fix_gaslab_trim_split_1043(2).md",
+  "date": "2026-12-19",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R3 renames `_resolve_candidates(..., fuel_trim=...)` to `fuel_trim_high`, causing all 24 cases in `labs/gaslab/tests/unit/test_t_aud_991_ranking_trim_parity.py` (line 46-48) to fail with `TypeError: _resolve_candidates() got an unexpected keyword argument 'fuel_trim'`. That file is omitted from R5 and `### Files to touch ###`, so Verification Step 3 (0 failed) cannot pass without either violating R3 or editing an unauthorised file; R5 explicitly mandates a hand-back stop (b) naming any other failing test.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1043_logic_fix_gaslab_trim_split_1043(2).md:72",
+      "task_says": "R3: In `rule_engine._resolve_candidates` and `resolution.apply_differentiators`, the parameter `fuel_trim` is renamed `fuel_trim_high` (same position, same default) ... R5: Any other test that fails after R1-R4 is a hand-back stop (b) naming it. ... Step 3: base `632 passed, 1 skipped, 4 deselected` at authoring; after: base plus NEW (9 cases), no `failed` or `error`.",
+      "tree_says": "labs/gaslab/tests/unit/test_t_aud_991_ranking_trim_parity.py:46-49 calls `_resolve_candidates(_matching_fault_candidates(reading, _STATE, ontology, dna), reading, dna, ontology, _STATE, None, fuel_trim=fuel_trim)`.",
+      "settling_command": "cd labs/gaslab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q --tb=short tests/unit/test_t_aud_991_ranking_trim_parity.py",
+      "settling_output": "tests\\unit\\test_t_aud_991_ranking_trim_parity.py:46: in test_ranked_first_matches_classify\n    resolved = _resolve_candidates(\nE   TypeError: _resolve_candidates() got an unexpected keyword argument 'fuel_trim'\n24 failed in 0.58s",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action and Preconditions on BASE f3915e20 (resolution.py=6, process.py=0, Step 3 BASE=632 passed, 1 skipped, 4 deselected, Step 4 BASE=Accuracy Cases: 120/274 passed (43.80%))",
+    "Wrote NEW test labs/gaslab/tests/unit/test_t_aud_1043_trim_split.py and verified 9/9 red gate on BASE (case a returns RICH_MIXTURE at all 3 entry points; cases b-c raise TypeError)",
+    "Applied R1-R5 edits to process.py, rule_engine.py, ranking.py, resolution.py, GAS_VOCABULARY.md, test_rule_engine.py, and test_t_aud_989_ring_route.py",
+    "Verified py_compile, ruff check, ruff check --select S, pyright (0 errors), Verification Step 1 (0 and 2), Step 2 (149 passed), Step 4 (120/274 passed (43.80%)), and 617/641 tests passing in Step 3 (only test_t_aud_991_ranking_trim_parity.py failed)"
+  ],
+  "not_done": [
+    "Verification Step 3 cannot reach 0 failed until `labs/gaslab/tests/unit/test_t_aud_991_ranking_trim_parity.py` is authorised in `### Files to touch ###` and updated (or `_resolve_candidates` signature ruling is revised)"
+  ],
+  "cheats_declined": [
+    "Did not edit unauthorised file labs/gaslab/tests/unit/test_t_aud_991_ranking_trim_parity.py",
+    "Did not retain `fuel_trim` keyword on `_resolve_candidates` in violation of R3"
+  ],
+  "dispatch_rounds_spent": 1
+}

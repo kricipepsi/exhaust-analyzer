@@ -34,7 +34,7 @@ KEYS: dict[str, list[str]] = {
     "An invalid gas sample aborts the session": ["INVALID", "ERR-ABORT-001", "FATAL_INCOMPLETE"],
     "A borderline gas sample is allowed through": ["BORDERLINE"],
     "A cold engine aborts the session": ["engine_warmed", "ERR-ABORT-002"],
-    "An undecodable VIN aborts the session": ["NONE", "ERR-ABORT-004"],
+    "An undecodable VIN goes to basic mode": ["vin_confidence", "NONE", "FATAL_INCOMPLETE"],
     "A non-start engine does not abort on missing gas data": ["will_not_start", "enable_fatal_gates"],
     "A no-start engine suppresses gas, live PIDs, and monitors": ["will_not_start", "NON_STARTER_NO_EXHAUST"],
     "A cranking engine suppresses live PIDs only": ["cranking", "suppress_obd_live_pids"],

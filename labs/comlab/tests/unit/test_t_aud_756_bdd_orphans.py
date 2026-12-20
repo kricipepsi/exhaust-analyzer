@@ -48,7 +48,7 @@ def _delta_request(*, with_second_point: bool) -> OrchestratorInboundRequest:
     second_point: SecondOperatingPointFrame | None = None
     if with_second_point:
         second_point = SecondOperatingPointFrame(
-            rpm_state_bucket=EngineStateBucket.STRESS_IDLE,
+            rpm_state_bucket=EngineStateBucket.REGULATORY_HIGH_IDLE,
             engine_rpm=4000,  # wiki: delta-relations/01 — ΔTrim stress-idle band
             total_trim_correction_delta=-20.0,
             sample_validity=SampleValidity.VALID,

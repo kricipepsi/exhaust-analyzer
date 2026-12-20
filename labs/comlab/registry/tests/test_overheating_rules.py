@@ -119,17 +119,18 @@ def test_ov002_chemistry_empty():
     )
 
 
-def test_ov003_coolant_leak_internal_suggestive():
+def test_ov003_coolant_leak_internal_gating():
+    """T-AUD-1004 (R3 re-pin): OV-003 requires COOLANT_LEAK_INTERNAL as GATING chemistry."""
     rs = _load_ruleset()
     rule = _rule_by_id(rs, "OV-003")
     found = any(
         chem.state == ChemistryState.COOLANT_LEAK_INTERNAL
-        and chem.tier == EvidenceTier.SUGGESTIVE
+        and chem.tier == EvidenceTier.GATING
         for chem in rule.chemistry_evidence
     )
     assert found, (
-        "OV-003: missing COOLANT_LEAK_INTERNAL SUGGESTIVE chemistry "
-        "(emission not guaranteed at these synthetic values, so SUGGESTIVE not DEFINITIVE)"
+        "OV-003: missing COOLANT_LEAK_INTERNAL GATING chemistry "
+        "(required so severe ECT without coolant chemistry does not fire OV-003)"
     )
 
 
@@ -180,7 +181,8 @@ def test_ov002_ect_suggestive_105():
     assert found, "OV-002: missing ect_c gt 105.0 SUGGESTIVE OBD"
 
 
-def test_ov002_p0128_gating():
+def test_ov002_p0217_gating():
+    """T-AUD-1037 (R3 re-pin): OV-002 gates on over-temperature DTC P0217, not P0128."""
     rs = _load_ruleset()
     rule = _rule_by_id(rs, "OV-002")
     assert len(rule.dtc_evidence) == 1, (
@@ -189,7 +191,8 @@ def test_ov002_p0128_gating():
     dtc = rule.dtc_evidence[0]
     assert dtc.strategy == "any_match"
     assert dtc.tier == EvidenceTier.GATING
-    assert "P0128" in dtc.dtc_codes, "OV-002: missing P0128 in DTC list"
+    assert "P0217" in dtc.dtc_codes, "OV-002: missing P0217 in DTC list"
+    assert "P0128" not in dtc.dtc_codes, "OV-002: P0128 must not gate overheating"
 
 
 def test_ov003_ect_definitive_115():

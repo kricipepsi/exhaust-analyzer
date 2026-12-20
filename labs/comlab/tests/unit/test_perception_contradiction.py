@@ -13,10 +13,9 @@ from comlab.core.perception_contradiction import (
     select_perception_lambda,
     CompensatedRichResult,
     PerceptionContradictionResult,
-    QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM,
     QUALIFIER_RAIL_OUT_OF_BAND,
 )
-from comlab.schemas.vocabulary import ChemicalSignature, DownstreamTrimRole
+from comlab.schemas.vocabulary import ChemicalSignature
 
 
 # -- Case 1: within tolerance → no bias, delta reported --------------------
@@ -29,6 +28,7 @@ def test_no_bias_when_within_tolerance():
     assert result.lambda_perception_delta == pytest.approx(0.01)
     assert result.bias_verdict is None
     assert result.guard_suppressed is False
+    assert result.qualifiers == ()  # T-AUD-1033 review: no retired qualifier comes back
 
 
 def test_no_bias_exact_match():
@@ -72,6 +72,7 @@ def test_biased_high_when_obd_rich():
     assert result.lambda_perception_delta == pytest.approx(-0.12)
     assert result.bias_verdict is ChemicalSignature.O2_SENSOR_BIASED_HIGH
     assert result.guard_suppressed is False
+    assert result.qualifiers == ()  # T-AUD-1033 review: no retired qualifier comes back
 
 
 def test_biased_high_legacy_wide_tolerance():
@@ -94,6 +95,7 @@ def test_guard_suppresses_when_lambda_chem_low():
     assert result.bias_verdict is None
     # delta still reported for UI transparency
     assert result.lambda_perception_delta == pytest.approx(0.30)
+    assert result.qualifiers == ()  # T-AUD-1033 review: no retired qualifier comes back
 
 
 def test_guard_suppresses_when_lambda_chem_high():
@@ -127,6 +129,7 @@ def test_inert_when_obd_absent():
     assert result.lambda_perception_delta == pytest.approx(0.0)
     assert result.bias_verdict is None
     assert result.guard_suppressed is False
+    assert result.qualifiers == ()  # T-AUD-1033 review: no retired qualifier comes back
 
 
 # -- T-COMV2-VPWR-GATE-1: control-module rail pre-check -------------------
@@ -260,167 +263,6 @@ def test_result_is_frozen():
     result = detect(lambda_chem=1.00, normalized_obd_lambda=1.00, era_lambda_tolerance=0.02)
     with pytest.raises(Exception):
         result.lambda_perception_delta = 99.0  # type: ignore[misc]
-
-
-# ===========================================================================
-# Downstream-trim-aware perception detector — T-FX-9
-# ===========================================================================
-
-
-# -- Role: NONE (default) — within tolerance, no masking --------------------
-
-
-def test_downstream_trim_none_within_tolerance():
-    """NONE role + within tolerance -> no bias, qualifiers empty."""
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.NONE,
-    )
-    assert result.bias_verdict is None
-    assert result.qualifiers == ()
-
-
-def test_downstream_trim_none_default_within_tolerance():
-    """Default (omitted) role -> qualifiers empty (same as NONE)."""
-    result = detect(lambda_chem=1.00, normalized_obd_lambda=1.01, era_lambda_tolerance=0.05)
-    assert result.bias_verdict is None
-    assert result.qualifiers == ()
-
-
-# -- Role: CATALYST_MONITOR_ONLY — within tolerance, no masking --------------
-
-
-def test_downstream_trim_catalyst_monitor_within_tolerance():
-    """CATALYST_MONITOR_ONLY + within tolerance -> no bias, qualifiers empty."""
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.CATALYST_MONITOR_ONLY,
-    )
-    assert result.bias_verdict is None
-    assert result.qualifiers == ()
-
-
-# -- Role: SECONDARY_FUEL_TRIM — within tolerance, MASKED --------------------
-
-
-def test_downstream_trim_secondary_within_tolerance_masked():
-    """SECONDARY_FUEL_TRIM + within tolerance -> no bias BUT masked qualifier.
-
-    Success criterion 4: the in-tolerance agreement is distinguishable from
-    CATALYST_MONITOR_ONLY / NONE — the verdict carries a masked-by-downstream-trim
-    caveat.
-    """
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert result.bias_verdict is None
-    assert result.guard_suppressed is False
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
-
-
-def test_downstream_trim_secondary_exact_match_masked():
-    """SECONDARY_FUEL_TRIM + exact match -> masked (delta=0 within tolerance)."""
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.00,
-        era_lambda_tolerance=0.02,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert result.bias_verdict is None
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
-
-
-# -- Role: SECONDARY_FUEL_TRIM — beyond tolerance, NOT masked ----------------
-
-
-def test_downstream_trim_secondary_biased_low_not_masked():
-    """SECONDARY_FUEL_TRIM + beyond tolerance (biased high) -> bias fires, qualifiers empty.
-
-    Success criterion 4: a delta beyond tolerance is unaffected by the role —
-    a contradiction stays a contradiction.
-    """
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.12,
-        era_lambda_tolerance=0.02,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert result.bias_verdict is ChemicalSignature.O2_SENSOR_BIASED_LOW
-    assert result.qualifiers == ()
-
-
-def test_downstream_trim_secondary_biased_high_not_masked():
-    """SECONDARY_FUEL_TRIM + beyond tolerance (biased low) -> bias fires, qualifiers empty."""
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=0.88,
-        era_lambda_tolerance=0.02,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert result.bias_verdict is ChemicalSignature.O2_SENSOR_BIASED_HIGH
-    assert result.qualifiers == ()
-
-
-# -- Role: SECONDARY_FUEL_TRIM — guard suppressed, NOT masked ----------------
-
-
-def test_downstream_trim_secondary_guard_suppressed_not_masked():
-    """SECONDARY_FUEL_TRIM + guard suppressed -> no bias, qualifiers empty.
-
-    The guard fires because gas chemistry is deeply abnormal — the downstream
-    trim loop is irrelevant when the mixture itself is way off.
-    """
-    result = detect(
-        lambda_chem=0.82,
-        normalized_obd_lambda=1.12,
-        era_lambda_tolerance=0.02,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert result.guard_suppressed is True
-    assert result.bias_verdict is None
-    assert result.qualifiers == ()
-
-
-# -- Role: SECONDARY_FUEL_TRIM — OBD absent, NOT masked ----------------------
-
-
-def test_downstream_trim_secondary_obd_absent_not_masked():
-    """SECONDARY_FUEL_TRIM + OBD absent -> detector inert, qualifiers empty."""
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=None,
-        era_lambda_tolerance=0.02,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert result.bias_verdict is None
-    assert result.lambda_perception_delta == pytest.approx(0.0)
-    assert result.qualifiers == ()
-
-
-# -- Consistency: all three roles produce same bias verdict for same delta ----
-
-
-def test_downstream_trim_all_roles_same_bias_verdict():
-    """All three roles produce O2_SENSOR_BIASED_LOW for the same beyond-tolerance delta.
-
-    The role only qualifies the in-tolerance case; it does not change the verdict.
-    """
-    for role in DownstreamTrimRole:
-        result = detect(
-            lambda_chem=1.00,
-            normalized_obd_lambda=1.12,
-            era_lambda_tolerance=0.02,
-            downstream_trim_role=role,
-        )
-        assert result.bias_verdict is ChemicalSignature.O2_SENSOR_BIASED_LOW
-        assert result.qualifiers == ()
 
 
 # ===========================================================================
@@ -682,150 +524,3 @@ def test_case_013_ecu_inversion_suppressed():
         rich_dtc_present=True,
     )
     assert result.is_compensated_rich is False
-
-
-# ===========================================================================
-# De-cat + secondary trim incoherence — T-FX-11
-# ===========================================================================
-
-
-def test_decat_secondary_trim_within_tolerance_incoherent():
-    """De-cat + SECONDARY_FUEL_TRIM → DECAT_SECONDARY_TRIM_INCOHERENT qualifier.
-
-    T-FX-11 Success criterion 4: the incoherence qualifier fires regardless of
-    the lambda delta — it is a configuration-level check, not a signal-level one.
-    Even when perception/truth agree, the configuration is physically impossible.
-    """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-        QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM,
-    )
-
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-        has_catalyst=False,
-    )
-    assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT in result.qualifiers
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
-
-
-def test_decat_secondary_trim_biased_still_incoherent():
-    """De-cat + SECONDARY_FUEL_TRIM → incoherent even when bias fires.
-
-    The configuration incoherence qualifier is independent of the bias verdict.
-    """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.12,
-        era_lambda_tolerance=0.02,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-        has_catalyst=False,
-    )
-    assert result.bias_verdict is ChemicalSignature.O2_SENSOR_BIASED_LOW
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT in result.qualifiers
-
-
-def test_decat_none_role_no_incoherence():
-    """De-cat + NONE role → no incoherence (secondary loop not present)."""
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.NONE,
-        has_catalyst=False,
-    )
-    assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers
-
-
-def test_decat_catalyst_monitor_no_incoherence():
-    """De-cat + CATALYST_MONITOR_ONLY → no incoherence.
-
-    CATALYST_MONITOR_ONLY is a monitoring role, not a trim loop — the
-    incoherence only applies to SECONDARY_FUEL_TRIM which depends on
-    catalyst oxygen buffering.
-    """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.CATALYST_MONITOR_ONLY,
-        has_catalyst=False,
-    )
-    assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers
-
-
-def test_has_catalyst_secondary_trim_no_incoherence():
-    """Catalyst present + SECONDARY_FUEL_TRIM → MASKED but NOT incoherent.
-
-    The incoherence qualifier only fires when the catalyst is absent.
-    """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-        QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM,
-    )
-
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-        has_catalyst=True,
-    )
-    assert result.bias_verdict is None
-    assert QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers
-
-
-def test_decat_secondary_trim_guard_suppressed_still_incoherent():
-    """De-cat + SECONDARY_FUEL_TRIM → incoherent even with guard suppressed.
-
-    The configuration incoherence survives the Lambda Truth guard because it
-    is a hardware-configuration finding, not a signal-level finding.
-    """
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
-    result = detect(
-        lambda_chem=0.82,  # Guard triggers (λ < 0.90)
-        normalized_obd_lambda=1.12,
-        era_lambda_tolerance=0.02,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-        has_catalyst=False,
-    )
-    assert result.guard_suppressed is True
-    assert result.bias_verdict is None
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT in result.qualifiers
-
-
-def test_decat_default_has_catalyst_true():
-    """Default has_catalyst=True preserves existing behaviour."""
-    from comlab.core.perception_contradiction import (
-        QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT,
-    )
-
-    result = detect(
-        lambda_chem=1.00,
-        normalized_obd_lambda=1.01,
-        era_lambda_tolerance=0.05,
-        downstream_trim_role=DownstreamTrimRole.SECONDARY_FUEL_TRIM,
-    )
-    assert QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT not in result.qualifiers

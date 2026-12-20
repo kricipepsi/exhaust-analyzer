@@ -2,6 +2,8 @@
 
 import pytest
 
+from vinlab.decoder import YearOutOfScopeError
+
 TYPE_CODE_VINS = [
     "WDB1240261A102470",  # W124, type 124.026
     "WDD1690321J749046",  # W169, type 169.032
@@ -23,7 +25,10 @@ NORTH_AMERICAN_VINS = [
 
 @pytest.mark.parametrize("vin", TYPE_CODE_VINS)
 def test_type_code_vin_has_no_year(decoder, vin):
-    assert decoder.decode_vin_payload(vin).model_year is None
+    # T-VINA-2 / T-VINA-17 guard + T-AUD-858 R2: no year at position 10 -> YearOutOfScopeError (basic mode).
+    assert decoder._resolve_year(vin, {})[0] is None
+    with pytest.raises(YearOutOfScopeError, match="(?i)unknown"):
+        decoder.decode_vin_payload(vin)
 
 
 @pytest.mark.parametrize("vin,year", NORTH_AMERICAN_VINS)
@@ -33,7 +38,10 @@ def test_north_american_form_keeps_the_year(decoder, vin, year):
 
 def test_type_code_vin_with_other_position_10_has_no_year(decoder):
     # WDF44770323287218: digit form, "2" at position 10, first registered 2017 (registry), T-VINA-17
-    assert decoder.decode_vin_payload("WDF44770323287218").model_year is None
+    # T-AUD-858 R2: unknown year -> YearOutOfScopeError (basic mode).
+    assert decoder._resolve_year("WDF44770323287218", {})[0] is None
+    with pytest.raises(YearOutOfScopeError, match="(?i)unknown"):
+        decoder.decode_vin_payload("WDF44770323287218")
 
 
 def test_other_wmis_keep_position_10(decoder):

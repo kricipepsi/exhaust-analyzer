@@ -1,0 +1,61 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-704",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-704_logic_fix_pfi_upstream_o2_narrowband_704(2).md",
+  "date": "2026-12-19",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Existing test labs/vinlab/tests/unit/test_switches.py::test_post_2001_injected_petrol_defaults_to_wideband pinned year 2001 PORT_INJECTION without hint to WIDEBAND_AFR; re-pinned to NARROWBAND and renamed to test_post_2001_injected_petrol_defaults_to_narrowband per R3(a).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-704_logic_fix_pfi_upstream_o2_narrowband_704(2).md:61",
+      "task_says": "(a) `labs/vinlab/tests/unit/test_switches.py::test_post_2001_injected_petrol_defaults_to_wideband` (year 2001 PFI: expect NARROWBAND; rename the test to say narrowband);",
+      "tree_says": "def test_post_2001_injected_petrol_defaults_to_wideband(make_switch_profile) -> None: ... assert result == UpstreamO2Type.WIDEBAND_AFR",
+      "settling_command": "git show 0dc72776:labs/vinlab/tests/unit/test_switches.py | Select-String -Pattern 'test_post_2001_injected_petrol_defaults_to_wideband|WIDEBAND_AFR'",
+      "settling_output": "def test_post_2001_injected_petrol_defaults_to_wideband(make_switch_profile) -> None:\n    assert result == UpstreamO2Type.WIDEBAND_AFR",
+      "severity": "soft",
+      "chosen_interpretation": "Renamed test to test_post_2001_injected_petrol_defaults_to_narrowband and re-pinned assertion to UpstreamO2Type.NARROWBAND per R3(a).",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "Existing tests in labs/vinlab/tests/unit/test_decoder.py (TestO2NarrowbandHint and TestValidDecodes::test_renault_2002_petrol) pinned 2002/2005 PORT_INJECTION without hint to WIDEBAND_AFR; re-pinned both to NARROWBAND per R3(b).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-704_logic_fix_pfi_upstream_o2_narrowband_704(2).md:63",
+      "task_says": "(b) `labs/vinlab/tests/unit/test_decoder.py`: in `TestO2NarrowbandHint`, the `(2005, \"PORT_INJECTION\", \"\")` assert expects NARROWBAND; in `TestValidDecodes::test_renault_2002_petrol` (VIN `VF1CB05CF25935016`, D4F, no vref row) the `upstream_o2_type == \"WIDEBAND_AFR\"` assert expects `\"NARROWBAND\"`;",
+      "tree_says": "assert dna.emissions.upstream_o2_type == \"WIDEBAND_AFR\" / assert derive_upstream_o2_type(2005, \"PORT_INJECTION\", \"\") == O.WIDEBAND_AFR",
+      "settling_command": "git show 0dc72776:labs/vinlab/tests/unit/test_decoder.py | Select-String -Pattern 'upstream_o2_type == \"WIDEBAND_AFR\"|derive_upstream_o2_type\\(2005, \"PORT_INJECTION\", \"\"\\)'",
+      "settling_output": "assert dna.emissions.upstream_o2_type == \"WIDEBAND_AFR\"\nassert derive_upstream_o2_type(2005, \"PORT_INJECTION\", \"\") == O.WIDEBAND_AFR",
+      "severity": "soft",
+      "chosen_interpretation": "Re-pinned both assertions in test_decoder.py to NARROWBAND / O.NARROWBAND per R3(b).",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "Three pre-refactor golden JSON fixtures (VF1357K0F17697151.json, VF1BB0FCF23935016.json, VF1CB05CF25935016.json) pinned MY 2001-2002 Renault PFI upstream_o2_type to WIDEBAND_AFR; re-pinned to NARROWBAND per R3(c).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-704_logic_fix_pfi_upstream_o2_narrowband_704(2).md:66",
+      "task_says": "(c) the golden files `labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1357K0F17697151.json`, `VF1BB0FCF23935016.json` and `VF1CB05CF25935016.json`: change only the `upstream_o2_type` value from `\"WIDEBAND_AFR\"` to `\"NARROWBAND\"`, nothing else in the files.",
+      "tree_says": "\"upstream_o2_type\": \"WIDEBAND_AFR\" in VF1357K0F17697151.json, VF1BB0FCF23935016.json, and VF1CB05CF25935016.json",
+      "settling_command": "git show 0dc72776:labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1357K0F17697151.json 0dc72776:labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1BB0FCF23935016.json 0dc72776:labs/vinlab/tests/fixtures/vindna_pre_refactor/VF1CB05CF25935016.json | Select-String -Pattern 'upstream_o2_type'",
+      "settling_output": "    \"upstream_o2_type\": \"WIDEBAND_AFR\" (x3)",
+      "severity": "soft",
+      "chosen_interpretation": "Changed only upstream_o2_type from \"WIDEBAND_AFR\" to \"NARROWBAND\" in all three fixture JSON files per R3(c).",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, preconditions, and baseline verification steps 1-5 on BASE 0dc72776",
+    "Verified red gate on new R2 tests (a) and (b) before editing switches.py",
+    "Applied R1 fix to labs/vinlab/vinlab/overlay/switches.py and R3(a)-(c) re-pins",
+    "Verified all post-edit checks (probe F-C6-6, vinlab, obdlab, gaslab, harness fast)"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not edit audit/recheck_20261213/probes_C5_C6/F-C6-6.py",
+    "Did not modify Vault/labs/vinlab/ or decoder.py/04_horizon_eras.md"
+  ],
+  "dispatch_rounds_spent": 1
+}

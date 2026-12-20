@@ -31,7 +31,7 @@ HC_FACTOR: float = 0.0006  # wiki: 02_combustion_foundations.md §2.3 — OIML R
 
 
 class ChemicalSignature(StrEnum):
-    """The 35-value canonical fault label emitted by GASLab.
+    """The 37-value canonical fault label emitted by GASLab.
 
     Mirror of ``OBD_VOCABULARY.md §17``, declared locally so GASLab has no
     cross-lab Python imports.  Source: ``GAS_VOCABULARY §3``.
@@ -44,6 +44,7 @@ class ChemicalSignature(StrEnum):
     LEAN_MISFIRE = "LEAN_MISFIRE"
     RICH_MISFIRE = "RICH_MISFIRE"
     EXHAUST_AIR_LEAK = "EXHAUST_AIR_LEAK"
+    EXHAUST_AIR_LEAK_UPSTREAM = "EXHAUST_AIR_LEAK_UPSTREAM"  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
     HIGH_COMBUSTION_TEMP = "HIGH_COMBUSTION_TEMP"
     CATALYST_NOT_LIGHTING_OFF = "CATALYST_NOT_LIGHTING_OFF"
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"
@@ -63,6 +64,7 @@ class ChemicalSignature(StrEnum):
     CAM_TIMING_RETARDED_MAP = "CAM_TIMING_RETARDED_MAP"  # vocab: GAS_VOCABULARY §3
     CAM_TIMING_RETARDED_MAF = "CAM_TIMING_RETARDED_MAF"  # vocab: GAS_VOCABULARY §3
     CAM_TIMING_ADVANCED = "CAM_TIMING_ADVANCED"  # vocab: GAS_VOCABULARY §3
+    CAM_TIMING_DIRECTION_UNKNOWN = "CAM_TIMING_DIRECTION_UNKNOWN"  # T-AUD-1063: idle-only reading in both cam direction boxes; no ontology box (derived; emitted by rule_engine.classify, T-AUD-1058)
     EGR_STUCK_CLOSED = "EGR_STUCK_CLOSED"
     EGR_STUCK_OPEN = "EGR_STUCK_OPEN"
     VVT_FAILURE = "VVT_FAILURE"
@@ -221,3 +223,6 @@ class GasLabPayload(BaseModel):
     high_idle_lambda: float | None = Field(
         default=None, ge=0.5, le=2.5
     )  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
+    lambda_combustion: float | None = Field(
+        default=None, ge=0.5, le=2.5
+    )  # vocab: GAS_VOCABULARY §6 — combustion λ, HC left out (RULING_22_23 023-Q02); consumer: registry MW-009 turbo-seal gate (T-AUD-1061)

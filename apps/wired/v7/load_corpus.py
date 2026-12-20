@@ -146,11 +146,6 @@ def row_to_raw_inputs(row: dict[str, str]) -> dict[str, Any]:
         if val:
             gas[f] = float(val)
 
-    for f in ("pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"):
-        val = row.get(f, "").strip()
-        if val:
-            gas[f] = float(val)
-
     raw_inputs["gas"] = gas
 
     obd = {}
@@ -228,7 +223,6 @@ def row_to_raw_inputs(row: dict[str, str]) -> dict[str, Any]:
                 obd[f] = parsed
 
         for f in (
-            "mode06_catalyst_margin_pct",
             "catalyst_index_ratio",
             "stft_idle_pct",
             "ltft_idle_pct",

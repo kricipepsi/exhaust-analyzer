@@ -244,7 +244,7 @@ class FaultFamily(StrEnum):
 
 
 class ChemicalSignature(StrEnum):
-    """35 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
+    """37 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
 
     COMLab consumes these as opaque labels and routes through the fault registry
     per the DTC reverse-lookup table in DTC_VOCABULARY.md §13.
@@ -262,6 +262,7 @@ class ChemicalSignature(StrEnum):
     LEAN_MISFIRE = "LEAN_MISFIRE"  # misfire with lean chemistry signature
     RICH_MISFIRE = "RICH_MISFIRE"  # misfire with rich chemistry signature
     EXHAUST_AIR_LEAK = "EXHAUST_AIR_LEAK"  # post-combustion air ingress — pre-probe exhaust leak
+    EXHAUST_AIR_LEAK_UPSTREAM = "EXHAUST_AIR_LEAK_UPSTREAM"  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (963-Q14) — pre-O2-sensor exhaust leak with ECU enrichment; consumer: registry/rules/exhaust_leak.json EL-001
     HIGH_COMBUSTION_TEMP = "HIGH_COMBUSTION_TEMP"  # elevated NOx — over-advanced timing, cooling issue
     CATALYST_NOT_LIGHTING_OFF = "CATALYST_NOT_LIGHTING_OFF"  # cat below light-off temp post-warmup
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"  # raw fuel hitting cat — misfire upstream
@@ -281,6 +282,7 @@ class ChemicalSignature(StrEnum):
     CAM_TIMING_RETARDED_MAP = "CAM_TIMING_RETARDED_MAP"  # vocab: GAS_VOCABULARY §3 — cam phasing retarded, MAP-sensed; consumer: fault_atlas_router cam_timing family (ERR-CT-001)
     CAM_TIMING_RETARDED_MAF = "CAM_TIMING_RETARDED_MAF"  # vocab: GAS_VOCABULARY §3 — cam phasing retarded, MAF-sensed; consumer: fault_atlas_router cam_timing family (MAF follow-up T-COM-CAMTIMING-MAF-1)
     CAM_TIMING_ADVANCED = "CAM_TIMING_ADVANCED"  # vocab: GAS_VOCABULARY §3 — cam phasing advanced; consumer: fault_atlas_router cam_timing family
+    CAM_TIMING_DIRECTION_UNKNOWN = "CAM_TIMING_DIRECTION_UNKNOWN"  # T-AUD-1063: idle-only cam overlap, direction not known; consumer: registry/rules/cam_timing.json CT-011
     EGR_STUCK_CLOSED = "EGR_STUCK_CLOSED"  # EGR valve not opening — high NOx, normal HC/CO
     EGR_STUCK_OPEN = "EGR_STUCK_OPEN"  # EGR valve not closing — rough idle, lean at cruise
     VVT_FAILURE = "VVT_FAILURE"  # variable valve timing phaser stuck — P0010-P0016

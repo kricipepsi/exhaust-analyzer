@@ -6,7 +6,7 @@ ModuleDescriptor via a builder function (e.g. build_gaslab_descriptor()).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Callable
 
 
@@ -32,6 +32,7 @@ class FaultBox:
     signature: str
     dimensions: dict[str, tuple[float, float]]
     source: str  # wiki citation
+    context: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass

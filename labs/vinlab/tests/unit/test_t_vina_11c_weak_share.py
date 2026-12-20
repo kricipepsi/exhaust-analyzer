@@ -1,4 +1,4 @@
-"""T-VINA-11c: a VDS engine-map row below majority_share 0.50 is not applied; the H1 fuel guard still reads it.
+"""T-VINA-11c: a VDS engine-map row below majority_share 0.50 is not applied; dropped before the H1 fuel guard (T-AUD-1034).
 
 Held-out evidence (Cowork, C:/4DApp/recheck/T-VINA-11c/heldout_disp.py): below 0.50 the row's engine code matches
 the registry 0.336 and its displacement (+-0.1 L) 0.497 of 39,867 petrol VINs. Tags: NEW fails on the base (the
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from vinlab.decoder import RobustVINDecoder, VINDecodeError
+from vinlab.decoder import RobustVINDecoder
 from vinlab.models import VinConfidence
 
 # AUDI ZZZ4B: engine AEB, 2.4 L V6/6, majority_share 0.230 (a VAG ZZZ filler key holds the model code only).
@@ -38,12 +38,15 @@ def test_the_same_row_above_the_floor_is_applied(data_dir):
     assert dna.cylinder_count == 4
 
 
-def test_h1_reads_a_weak_row_first(data_dir):
-    """PIN: a weak row that says DIESEL still puts the VIN out of scope (H1 runs before the floor)."""
+def test_weak_diesel_row_does_not_reject(data_dir):
+    """PIN (re-pinned, T-AUD-1034): a weak row that says DIESEL is dropped before H1 and does not reject."""
     decoder = RobustVINDecoder(data_dir)
     decoder.vds_full_exact_index[WEAK_KEY]["fuel_system_type"] = "DIESEL"
-    with pytest.raises(VINDecodeError, match="Fuel type out of scope"):
-        decoder.decode_vin_payload(AEB_VIN)
+    dna = decoder.decode_vin_payload(AEB_VIN)
+    assert dna.engine_displacement_liters == 0.0
+    assert dna.cylinder_count == 0
+    assert dna.confidence == VinConfidence.PARTIAL
+    assert dna.make == "Audi"
 
 
 @pytest.mark.parametrize(

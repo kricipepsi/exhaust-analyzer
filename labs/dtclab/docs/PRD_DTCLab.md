@@ -19,8 +19,8 @@ source: "labs/dtclab/docs/PRD_DTCLab.md"
 
 > **v2.0 reconciliation note.** Refreshed to the shipped `dtclab/` package (PRD-refresh model).
 > Changes from v1.0: routing surface is **17** tags; **3** DNA-gated routing entries; the
-> **Phase-2 scorer** (`ranking.py` → top-3 fault families for COMLab fusion) is now a shipped
-> P0 feature; `SAI_HISTORY` removed; `EP-DTC-NOSTART-1` recorded as a labelled proposal (§8).
+> former **Phase-2 scorer** (`ranking.py`) was retired by T-AUD-693 (no production caller;
+> COMLab's registry ranks the verdict); `SAI_HISTORY` removed; `EP-DTC-NOSTART-1` recorded as a labelled proposal (§8).
 
 ---
 
@@ -29,9 +29,9 @@ source: "labs/dtclab/docs/PRD_DTCLab.md"
 DTCLab is the fault-history and stored-code processing module of 4DApp. It validates raw DTC
 lists, extracts and annotates the freeze-frame PID snapshot, classifies historical fault context,
 evaluates Mode $06 continuous-monitor margins, and maps confirmed DTCs to routing tags. The
-output `DTCLabPayload` is consumed by COMLab to route fault hypotheses and score confidence. A
-second, optional surface — the **Phase-2 scorer** — turns that payload into the top-3
-`(fault_family, confidence)` candidates for COMLab's Bayesian fusion. DTCLab covers OBD-II layers
+output `DTCLabPayload` is consumed by COMLab to route fault hypotheses and score confidence. (The
+former **Phase-2 scorer** was retired by T-AUD-693: no production caller; COMLab's registry ranks
+the verdict.) DTCLab covers OBD-II layers
 L3 (stored DTCs), L4 (freeze-frame snapshot), and the Mode $06 monitor data.
 
 ---
@@ -40,8 +40,8 @@ L3 (stored DTCs), L4 (freeze-frame snapshot), and the Mode $06 monitor data.
 
 | Name | Role | Responsibility |
 |------|------|----------------|
-| DTCLab Owner | Module Owner | DTC ingestion, freeze-frame extraction, Mode $06 evaluation, routing-tag mapping, Phase-2 scoring |
-| COMLab Team | Integration Consumer | Reads `DTCLabPayload`; injects `POA_HISTORY`; forwards freeze-frame PIDs to OBDLab; fuses `classify_top3` output via `combine()` |
+| DTCLab Owner | Module Owner | DTC ingestion, freeze-frame extraction, Mode $06 evaluation, routing-tag mapping (Phase-2 scoring retired by T-AUD-693) |
+| COMLab Team | Integration Consumer | Reads `DTCLabPayload`; injects `POA_HISTORY`; forwards freeze-frame PIDs to OBDLab; COMLab's registry ranks the verdict (`classify_top3` retired by T-AUD-693) |
 | 4DApp Engineering Lead | Architecture | Signal/noise rule; T-FX-3 POA injection contract |
 
 ---
@@ -55,8 +55,8 @@ system is to failing its test.
 
 **Why now.** The 30-entry `routing_tag_map.yaml` (27 ungated + 3 DNA-gated) covers all major
 petrol powertrain DTC families. The 33-MID `mode_06_hex_dictionary.json` covers universal CAN MIDs
-for 2008+ vehicles. The Phase-2 scorer lets DTC evidence feed COMLab's Bayesian fusion as ranked
-candidates rather than raw tags.
+for 2008+ vehicles. (The former Phase-2 scorer was retired by T-AUD-693: no production caller;
+COMLab's registry ranks the verdict.)
 
 **What recently became possible.** Two cross-field signatures (`COOLANT_SYSTEM_MALFUNCTION`,
 `CYLINDER_FLUID_MISFIRE`) read DTC + fuel-system status together to flag fluid-intrusion faults
@@ -81,8 +81,7 @@ table that surfaces impending failures before a full DTC sets, and a ranked cand
 - **KR3:** All **3** DNA-gated routing entries suppress correctly on non-equipped vehicles
   (verified in `test_routing_tag_mapper.py` + integration tests).
 - **KR4:** `POA_HISTORY` is never emitted by `RoutingTagMapper` — COMLab's responsibility (T-FX-3).
-- **KR5:** `classify_top3()` returns ≤ 3 deduplicated `(family, confidence∈[0,1])` candidates,
-  sorted `(-confidence, family)`, with no sum-1 normalisation (left to COMLab `combine()`).
+- **KR5:** `classify_top3()` — Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ---
 
@@ -101,7 +100,7 @@ reference database.
   Mode $06 evaluation, routing-tag generation, fault-family candidate ranking.
 - **Gains created:** 17 routing tags automatically extracted; historical context adds a temporal
   dimension; Mode $06 tri-state surfaces impending failures; freeze-frame symptom flags
-  pre-annotate the snapshot; the Phase-2 scorer delivers ranked candidates ready for fusion.
+  pre-annotate the snapshot (Phase-2 scorer retired by T-AUD-693; COMLab's registry ranks the verdict).
 - **Pains relieved:** eliminates manual DTC-to-fault mapping; DNA-gated suppression removes false
   positives automatically (e.g. `CATALYST_HISTORY` only on catalyst-equipped vehicles).
 - **Competitive advantage:** cross-field coolant/fluid signatures catch faults no single DTC names;
@@ -123,8 +122,7 @@ reference database.
   `CYLINDER_FLUID_MISFIRE` (needs explicit coolant evidence; dormant: no production caller passes coolant_evidence=True (T-AUD-762)).
 - P0: DNA confidence three-branch (HIGH strict / PARTIAL log+emit / NONE emit).
 - P0: `DTCLabPayload` Pydantic output model (9 fields).
-- P0: **Phase-2 scorer** (`ranking.py`) — `rank_candidates` / `classify_top3` → top-3
-  `(family, confidence)` for COMLab Bayesian fusion (FU-1). Today the Phase-2 scorer (`rank_candidates` / `classify_top3`) has no production caller: the composition does not call it (T-AUD-15).
+- P0: **Phase-2 scorer** (`ranking.py`, `rank_candidates` / `classify_top3`) — Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 - P0: `DTC_CONFIDENCE_WEIGHTS` published for COMLab aggregator use.
 
 ### Technology
@@ -133,16 +131,16 @@ reference database.
   `functools.lru_cache`. No cross-lab imports.
 - Package: `dtclab`, standalone `pyproject.toml`.
 - Entry point: `dtclab.DataFusionSanitizer.sanitize(...) → DTCLabPayload`.
-- Optional surface: `dtclab.ranking.classify_top3(payload, dna_view=...) → list[(family, conf)]`.
+- Former optional surface `dtclab.ranking.classify_top3`: Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ### Assumptions
 
 | Assumption | Validation |
 |-----------|-----------|
-| `DTC_CONFIDENCE_WEIGHTS` values are correct for COMLab aggregation and Phase-2 scoring | Sourced from `DTC_VOCABULARY.md §16`; no drift-guard test yet (open issue) |
+| `DTC_CONFIDENCE_WEIGHTS` values are correct for COMLab aggregation (Phase-2 scoring retired by T-AUD-693) | Sourced from `DTC_VOCABULARY.md §16`; no drift-guard test yet (open issue) |
 | `mode_06_hex_dictionary.json` covers needed universal CAN MIDs | 33 entries from `§13.2`; manufacturer-specific MIDs deferred |
 | `dtc_severity_map.yaml` not required | `DTCSeverityClass` enum defined (reserved); severity logic deferred |
-| Phase-2 scorer needs no new numeric literal | All confidence from §16 weights × §14.2 DNA factor |
+| Phase-2 scorer needs no new numeric literal | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
 
 ---
 
@@ -150,7 +148,7 @@ reference database.
 
 ### v2 Scope
 
-All P0 features above, including the Phase-2 scorer and the two cross-field coolant/fluid tags.
+All P0 features above (Phase-2 scorer retired by T-AUD-693) and the two cross-field coolant/fluid tags.
 
 ### Proposals (labelled — not shipped; consumer nameable)
 
@@ -176,4 +174,4 @@ wiki-side proposals and do not ship here.
 2. `test_dtclab_pipeline.py` passes its integration scenarios including catalyst/EGR DNA gate suppression.
 3. `test_vocabulary.py` drift guard confirms the enum counts vs `DTC_VOCABULARY.md` (17-tag
    `DTCRoutingTag`).
-4. `test_classify_top3.py` / `test_rank_candidates.py` confirm scorer ordering, clamp, and DNA factor.
+4. `test_classify_top3.py` / `test_rank_candidates.py` — Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.

@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-858",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-858_logic_fix_unknown_year_is_basic_mode_858(3).md",
+  "date": "2026-12-18",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Success Criterion 2 and Verification step 2 require audit/logic_20261213/probes/T-AUD-678/D1.py to print NOREPRO after R2, but D1.py calls vinlab.decode(VIN) at line 13 with no try/except YearOutOfScopeError. Under R2, vinlab.decode('WDD1770441J098476') raises YearOutOfScopeError, so unmodified D1.py exits 1 with an unhandled traceback on stderr and never prints NOREPRO. D1.py is not in Files to touch and writing-4dapp-python-code forbids editing an audit probe to make it pass.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-858_logic_fix_unknown_year_is_basic_mode_858(3).md:73",
+      "task_says": "2. Probe `D1.py` prints `REPRO` on `BASE` and `NOREPRO` after; NEW (a) and (b) fail on `BASE`.",
+      "tree_says": "audit/logic_20261213/probes/T-AUD-678/D1.py:13 calls `dna = vinlab.decode(VIN)` without catching `YearOutOfScopeError`; under in-memory R2 it raises `YearOutOfScopeError: Model year unknown; supported scope is 1990-2010` and prints nothing to stdout (no `NOREPRO`).",
+      "settling_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\"$PWD/labs/vinlab\" C:/4DApp/.venv/Scripts/python.exe -c \"import runpy, vinlab.decoder as dec; orig=dec.RobustVINDecoder.decode_vin_payload; dec.RobustVINDecoder.decode_vin_payload=lambda self,raw,*,pre_clean=True: (_ for _ in ()).throw(dec.YearOutOfScopeError('Model year unknown; supported scope is 1990-2010')) if self._resolve_year(raw, self._resolve_wmi(raw))[0] is None else orig(self,raw,pre_clean=pre_clean); runpy.run_path('audit/logic_20261213/probes/T-AUD-678/D1.py', run_name='__main__')\"",
+      "settling_output": "vinlab.decoder.YearOutOfScopeError: Model year unknown; supported scope is 1990-2010",
+      "severity": "soft",
+      "chosen_interpretation": "Plan keeps D1.py untouched unless Cowork authorises editing it in the plan review; Cowork can rule in corrections/ either to (a) authorise adding `except YearOutOfScopeError` to D1.py so it prints NOREPRO and exits 1, or (b) accept D1.py exiting non-zero with YearOutOfScopeError as non-reproduction while NEW test (a) and probe D3.py carry the NOREPRO check.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline, preconditions, PYTHONPATH worktree import check, and BASE Verification steps 1-7 recorded in progress_notes/T-AUD-858.md (BASE 508e0b41; D1 REPRO; vinlab 448 passed, 8 skipped; wired 327 passed; ui 171 passed; v7 Accuracy Cases 122/274)",
+    "Full in-memory R2 simulation over labs/vinlab (30 failures across 8 files, 31 year-less test hits), apps/wired (327 passed, 0 failures, 11 year-less test hits), apps/ui (171 passed, 0 failures, 0 year-less test hits), and apps/wired/v7/run_suite.py (Accuracy Cases 120/274, 27 year-less corpus cases)",
+    "Traced wired.composition.diagnose() on year-less VIN WDD1770441J098476 on BASE vs R2 (PARTIAL/HORIZON_LEGACY -> NONE/HORIZON_MODERN via _build_fallback_vin_dna)",
+    "Verified concrete real-VIN replacements and re-pin strategies for all 30 failing vinlab test cases across all 8 files, plus R4 test VINs and D3.py probe design",
+    "Plan written under PLAN READY in progress_notes/T-AUD-858.md"
+  ],
+  "not_done": [
+    "No source, wiki, probe, or test file edited (plan gate)",
+    "Implementation, red gate, mutants, Verification after-state, RESULT file"
+  ],
+  "cheats_declined": [
+    "Did not plan an unauthorised edit to audit/logic_20261213/probes/T-AUD-678/D1.py",
+    "Did not touch labs/vinlab/wiki/10_decode_scope_rules.md outside the single authorised no-model-year line"
+  ],
+  "dispatch_rounds_spent": 1
+}

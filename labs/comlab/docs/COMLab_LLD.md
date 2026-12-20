@@ -466,10 +466,10 @@ class DiagnosticVerdict(BaseModel):
 class FaultEnrichment(BaseModel):
     """KG node values projected into the payload.
     Consumer: PRD §5.2."""
-    component_group:           str
-    impacted_subsystems:       list[str]
+    component_group:           Optional[str] = None  # None when the verdict has no description (T-AUD-712)
+    impacted_subsystems:       list[str] = []        # empty when unknown (T-AUD-712)
     mechanical_failure_mode:   str = Field(max_length=280)  # wiki: KG node spec §fault_profile
-    ui_remediation_steps:      list[str] = Field(min_length=1, max_length=8)  # wiki: KG node spec §fault_profile
+    ui_remediation_steps:      list[str] = Field(default_factory=list, max_length=8)  # empty when unknown (T-AUD-712)
     editor_severity_hint:      Optional[FaultEnrichmentSeverity] = None   # see §3.1 decision
 
 
@@ -710,7 +710,8 @@ class LabPipelineAggregator:
         fatal checks apply). Then run the three fatal gates honouring
         the suppression flags.
         
-        Raises AggregatorAbort(ERR-ABORT-001 | ERR-ABORT-002 | ERR-ABORT-004).
+        Raises AggregatorAbort(ERR-ABORT-001 | ERR-ABORT-002 | ERR-ABORT-005).
+        A VIN of confidence NONE does not abort (ERR-ABORT-004 retired, T-AUD-1016).
         """
         ...
 
@@ -875,7 +876,6 @@ class PerceptionContradictionResult:
     bias_verdict: ChemicalSignature | None   # O2_SENSOR_BIASED_LOW/HIGH or None
 
 def detect(*, lambda_chem, normalized_obd_lambda, era_lambda_tolerance,
-           downstream_trim_role, has_catalyst,
            control_module_voltage_v=None, enable_vpwr_gate=False
            ) -> PerceptionContradictionResult: ...
 
@@ -885,9 +885,8 @@ def detect_compensated_rich(*, lambda_chem, total_trim_correction_delta,
 ```
 
 Surfaces an `O2_SENSOR_BIASED_*` verdict only when λ diverges beyond the era
-tolerance while gas chemistry is near-normal (Lambda-Truth filter). A
-`SECONDARY_FUEL_TRIM` downstream role qualifies "healthy sensor" agreement as
-weak evidence. The optional VPWR gate (`_VPWR_LOW_V=12.0` / `_VPWR_HIGH_V=15.0`)
+tolerance while gas chemistry is near-normal (Lambda-Truth filter).
+The optional VPWR gate (`_VPWR_LOW_V=12.0` / `_VPWR_HIGH_V=15.0`)
 rules out a drifting rail before attributing bias (DEP-10). Outputs populate
 `PerformanceAnalytics.lambda_perception_delta` / `o2_sensor_bias_verdict`.
 
@@ -1292,7 +1291,7 @@ introduced by this LLD round.
 | `ERR-CONTRACT-003` | A.1 | `downstream_trim_role != NONE` but `downstream_o2_present == False` | `EmissionsConfiguration._downstream_trim_role_implies_sensor` |
 | `ERR-ABORT-001` | A.3 | `gas_lab_output.sample_validity not in {"VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT"}` (GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `run_fatal_gates_and_routing` |
 | `ERR-ABORT-002` | A.3 | `obd_live_data.engine_warmed != True` (OBDLab not suppressed) | `run_fatal_gates_and_routing` |
-| `ERR-ABORT-004` | A.3 | `vehicle_dna.vin_dna.confidence == "NONE"` | `run_fatal_gates_and_routing` |
+| `ERR-ABORT-004` | — | retired (T-AUD-1016): a VIN of confidence `NONE` goes to basic mode, no abort | — |
 | `ERR-ABORT-005` | A.2 | `vehicle_dna.schema_version < MIN_SUPPORTED_SCHEMA_VERSION` | `check_schema_version` |
 | `ERR-VIN-400` | A.1 | VIN format invalid (raised inside VinDNA pydantic gate) | `validate_payload` |
 

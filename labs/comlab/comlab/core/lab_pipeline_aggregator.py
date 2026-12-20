@@ -68,6 +68,7 @@ _TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posteri
 _TIER_DEGRADED_MIN = 0.50  # wiki: 09 §CONCEPT_CONF_TIER — DEGRADED_ASSURANCE 0.50-0.80 (T-COMA-21)
 _DEFAULT_LAMBDA_TOLERANCE = 0.05  # lld: §6.1 — mask fallback when lambda_tolerance absent
 _ENGINE_WARMED_REMEDIATION_TEMP_C = 75  # wiki: 02_lab_input_contract.md §2 — warmed gate
+_ECT_OPEN_CIRCUIT_FLOOR_C = -40.0  # J1979 PID 0105 floor (OBD_VOCABULARY.md)
 
 
 class AggregatorAbort(RuntimeError):
@@ -92,7 +93,7 @@ class LabPipelineAggregator:
         masks_yaml_path: str | Path | None = None,
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
-        enable_fatal_gates: bool = False,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
+        enable_fatal_gates: bool = True,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
     ) -> None:
         """Create aggregator with horizon injector and fault router.
 
@@ -349,7 +350,9 @@ class LabPipelineAggregator:
 
         # ERR-ABORT-002: engine not warmed (when OBD not suppressed)
         if not directive.suppress_obd_live_pids and request.obd_live_data is not None:
-            if not request.obd_live_data.engine_warmed:
+            ect = request.obd_live_data.coolant_temp_c
+            is_ect_floor = ect is not None and ect <= _ECT_OPEN_CIRCUIT_FLOOR_C
+            if not request.obd_live_data.engine_warmed and not is_ect_floor:
                 raise AggregatorAbort(
                     "ERR-ABORT-002",
                     "Engine not at operating temperature "
@@ -417,8 +420,6 @@ class LabPipelineAggregator:
             lambda_chem=gas.lambda_chem,
             normalized_obd_lambda=perception_lambda,
             era_lambda_tolerance=era_tolerance,
-            downstream_trim_role=request.downstream_trim_role,
-            has_catalyst=request.has_catalyst,
             control_module_voltage_v=(
                 request.obd_live_data.control_module_voltage_v
                 if request.obd_live_data is not None
@@ -428,7 +429,7 @@ class LabPipelineAggregator:
         )
 
         # -- Symptom routing (with optional Stage-A fatal gates) --
-        # WHY: fatal gates are default-off so legacy flag-off verdicts stay byte-identical.
+        # WHY: Stage A fatal gates are default-on per wiki/07_pipeline_stages.md §STAGE_A; pass enable_fatal_gates=False to disable.
         if self._enable_fatal_gates:
             try:
                 directive = self.run_fatal_gates_and_routing(request)

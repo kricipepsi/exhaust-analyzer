@@ -4,16 +4,16 @@ C0002,docs/PRD_DTCLab.md,17,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
 C0003,docs/PRD_DTCLab.md,18,df4be9f482,,"**Scope:** Petrol-only, v2 — DTC / freeze-frame / Mode $06 processing + Phase-2 candidate scoring"
 C0004,docs/PRD_DTCLab.md,20,61a9314f8e,NON_DOMAIN,> **v2.0 reconciliation note.** Refreshed to the shipped `dtclab/` package (PRD-refresh model).
 C0005,docs/PRD_DTCLab.md,21,eba2d488ab,,> Changes from v1.0: routing surface is **17** tags; **3** DNA-gated routing entries; the
-C0006,docs/PRD_DTCLab.md,22,06968e1168,,> **Phase-2 scorer** (`ranking.py` → top-3 fault families for COMLab fusion) is now a shipped
-C0007,docs/PRD_DTCLab.md,23,b714f15eca,,> P0 feature; `SAI_HISTORY` removed; `EP-DTC-NOSTART-1` recorded as a labelled proposal (§8).
+C0006,docs/PRD_DTCLab.md,22,870371b53b,,> former **Phase-2 scorer** (`ranking.py`) was retired by T-AUD-693 (no production caller;
+C0007,docs/PRD_DTCLab.md,23,1e8c49c473,,> COMLab's registry ranks the verdict); `SAI_HISTORY` removed; `EP-DTC-NOSTART-1` recorded as a labelled proposal (§8).
 C0008,docs/PRD_DTCLab.md,27,1bc535ba51,,## Section 1 — Summary
 C0009,docs/PRD_DTCLab.md,29,fb1b827e73,,DTCLab is the fault-history and stored-code processing module of 4DApp. It validates raw DTC
 C0010,docs/PRD_DTCLab.md,31,bb6b9eaff4,,"evaluates Mode $06 continuous-monitor margins, and maps confirmed DTCs to routing tags. The"
-C0011,docs/PRD_DTCLab.md,33,42b71d570c,,"second, optional surface — the **Phase-2 scorer** — turns that payload into the top-3"
+C0011,docs/PRD_DTCLab.md,33,0b2819591f,,former **Phase-2 scorer** was retired by T-AUD-693: no production caller; COMLab's registry ranks
 C0012,docs/PRD_DTCLab.md,35,546fe8de34,,"L3 (stored DTCs), L4 (freeze-frame snapshot), and the Mode $06 monitor data."
 C0013,docs/PRD_DTCLab.md,39,0f8f96d9cc,,## Section 2 — Contacts
-C0014,docs/PRD_DTCLab.md,43,45fc471542,,"| DTCLab Owner | Module Owner | DTC ingestion, freeze-frame extraction, Mode $06 evaluation, routing-tag mapping, Phase-2 scoring |"
-C0015,docs/PRD_DTCLab.md,44,bd944a1093,,| COMLab Team | Integration Consumer | Reads `DTCLabPayload`; injects `POA_HISTORY`; forwards freeze-frame PIDs to OBDLab; fuses `classify_top3` output via `combine()` |
+C0014,docs/PRD_DTCLab.md,43,2fbcd57adf,,"| DTCLab Owner | Module Owner | DTC ingestion, freeze-frame extraction, Mode $06 evaluation, routing-tag mapping (Phase-2 scoring retired by T-AUD-693) |"
+C0015,docs/PRD_DTCLab.md,44,1ea5e4f745,,| COMLab Team | Integration Consumer | Reads `DTCLabPayload`; injects `POA_HISTORY`; forwards freeze-frame PIDs to OBDLab; COMLab's registry ranks the verdict (`classify_top3` retired by T-AUD-693) |
 C0016,docs/PRD_DTCLab.md,45,e23051bef9,,| 4DApp Engineering Lead | Architecture | Signal/noise rule; T-FX-3 POA injection contract |
 C0017,docs/PRD_DTCLab.md,49,6f88ce23ac,,## Section 3 — Background
 C0018,docs/PRD_DTCLab.md,51,9c877ba240,,"**Context.** OBD-II stores up to three DTC lists: confirmed (mode `$03`), pending (mode `$07`),"
@@ -21,52 +21,50 @@ C0019,docs/PRD_DTCLab.md,52,4bc91d80e9,,permanent (mode `$0A`). Each confirmed D
 C0020,docs/PRD_DTCLab.md,53,b5e6dcd2aa,,the fault was set. Mode $06 continuous monitors provide a margin percentage showing how close each
 C0021,docs/PRD_DTCLab.md,56,7e9d3acc23,,**Why now.** The 30-entry `routing_tag_map.yaml` (27 ungated + 3 DNA-gated) covers all major
 C0022,docs/PRD_DTCLab.md,57,62e5d405f3,,petrol powertrain DTC families. The 33-MID `mode_06_hex_dictionary.json` covers universal CAN MIDs
-C0023,docs/PRD_DTCLab.md,58,8c29f47e6b,,for 2008+ vehicles. The Phase-2 scorer lets DTC evidence feed COMLab's Bayesian fusion as ranked
+C0023,docs/PRD_DTCLab.md,58,1642ccb21b,,for 2008+ vehicles. (The former Phase-2 scorer was retired by T-AUD-693: no production caller;
 C0024,docs/PRD_DTCLab.md,67,977d78b510,,## Section 4 — Objective
 C0025,docs/PRD_DTCLab.md,73,48407f8e3f,,"**Customer benefit.** Technicians receive a clear historical fault context, a Mode $06 margin"
 C0026,docs/PRD_DTCLab.md,78,0c8eb758d2,,- **KR1:** `DataFusionSanitizer.sanitize()` returns a valid `DTCLabPayload` for all named
 C0027,docs/PRD_DTCLab.md,80,8cd1352948,,- **KR2:** Zero cross-lab Python imports (import-isolation audit in `test_dna_view.py`).
 C0028,docs/PRD_DTCLab.md,81,dc954763d4,,- **KR3:** All **3** DNA-gated routing entries suppress correctly on non-equipped vehicles
 C0029,docs/PRD_DTCLab.md,83,c0375d6079,,- **KR4:** `POA_HISTORY` is never emitted by `RoutingTagMapper` — COMLab's responsibility (T-FX-3).
-C0030,docs/PRD_DTCLab.md,84,80f26a1f4d,,"- **KR5:** `classify_top3()` returns ≤ 3 deduplicated `(family, confidence∈[0,1])` candidates,"
-C0031,docs/PRD_DTCLab.md,85,850f0f4806,,"sorted `(-confidence, family)`, with no sum-1 normalisation (left to COMLab `combine()`)."
-C0032,docs/PRD_DTCLab.md,89,0ae3cd0bc2,,## Section 5 — Market Segment
-C0033,docs/PRD_DTCLab.md,92,46626afe8b,,"freeze-frame data, and Mode $06 monitor results and need a tool that cross-references them, scores"
-C0034,docs/PRD_DTCLab.md,98,22c5ad4bc4,,## Section 6 — Value Proposition
-C0035,docs/PRD_DTCLab.md,101,8d93348ba0,,"Mode $06 evaluation, routing-tag generation, fault-family candidate ranking."
-C0036,docs/PRD_DTCLab.md,102,6ffc235334,,- **Gains created:** 17 routing tags automatically extracted; historical context adds a temporal
-C0037,docs/PRD_DTCLab.md,103,aa4d5e2b46,,dimension; Mode $06 tri-state surfaces impending failures; freeze-frame symptom flags
-C0038,docs/PRD_DTCLab.md,104,2235b2b3be,,pre-annotate the snapshot; the Phase-2 scorer delivers ranked candidates ready for fusion.
-C0039,docs/PRD_DTCLab.md,112,864fc86cf7,,## Section 7 — Solution
-C0040,docs/PRD_DTCLab.md,114,2b0a978629,,### Key Features (all P0)
-C0041,docs/PRD_DTCLab.md,116,872fac1f9b,,"- P0: DTC format validation (`^[BCPU][0-3][0-9A-F]{3}$`) for modes `$03`, `$07`, `$0A`."
-C0042,docs/PRD_DTCLab.md,118,961a8e9950,,"- P0: Freeze-frame extraction (12 mandatory PIDs, 7 optional, 7 derived symptom flags)."
-C0043,docs/PRD_DTCLab.md,119,8ecb8819ee,,"- P0: Historical fault-context classification (4 states, strict priority order)."
-C0044,docs/PRD_DTCLab.md,120,871af22f23,,"- P0: Mode $06 margin tri-state evaluation (33-MID dictionary, LRU-cached load)."
-C0045,docs/PRD_DTCLab.md,121,8d4a8c2927,,- P0: DTC routing-tag mapping — 30 entries (27 ungated + 3 DNA-gated).
-C0046,docs/PRD_DTCLab.md,122,70b1d6cc69,,"- P0: Cross-field coolant/fluid signatures (step 5b) → `COOLANT_SYSTEM_MALFUNCTION`,"
-C0047,docs/PRD_DTCLab.md,124,ab510d7f42,,- P0: DNA confidence three-branch (HIGH strict / PARTIAL log+emit / NONE emit).
-C0048,docs/PRD_DTCLab.md,125,4066fb916e,,- P0: `DTCLabPayload` Pydantic output model (9 fields).
-C0049,docs/PRD_DTCLab.md,126,411ff29431,,- P0: **Phase-2 scorer** (`ranking.py`) — `rank_candidates` / `classify_top3` → top-3
-C0050,docs/PRD_DTCLab.md,127,05ce50c75a,,"`(family, confidence)` for COMLab Bayesian fusion (FU-1). Today the Phase-2 scorer (`rank_candidates` / `classify_top3`) has no production caller: the composition does not call it (T-AUD-15)."
-C0051,docs/PRD_DTCLab.md,128,4d7323685a,,- P0: `DTC_CONFIDENCE_WEIGHTS` published for COMLab aggregator use.
-C0052,docs/PRD_DTCLab.md,132,d52170921e,,- Python 3.14 (workspace standard; `StrEnum` requires ≥ 3.11). Pydantic ≥ 2.5. PyYAML.
-C0053,docs/PRD_DTCLab.md,136,b0536b9941,,"- Optional surface: `dtclab.ranking.classify_top3(payload, dna_view=...) → list[(family, conf)]`."
-C0054,docs/PRD_DTCLab.md,142,daa835bf37,,| `DTC_CONFIDENCE_WEIGHTS` values are correct for COMLab aggregation and Phase-2 scoring | Sourced from `DTC_VOCABULARY.md §16`; no drift-guard test yet (open issue) |
-C0055,docs/PRD_DTCLab.md,143,a291d802ed,,| `mode_06_hex_dictionary.json` covers needed universal CAN MIDs | 33 entries from `§13.2`; manufacturer-specific MIDs deferred |
-C0056,docs/PRD_DTCLab.md,145,d19c6dac26,,| Phase-2 scorer needs no new numeric literal | All confidence from §16 weights × §14.2 DNA factor |
-C0057,docs/PRD_DTCLab.md,149,382c4253a7,,## Section 8 — Release
-C0058,docs/PRD_DTCLab.md,151,28e7ab2db7,NON_DOMAIN,### v2 Scope
-C0059,docs/PRD_DTCLab.md,153,67832a36c1,,"All P0 features above, including the Phase-2 scorer and the two cross-field coolant/fluid tags."
-C0060,docs/PRD_DTCLab.md,159,79b255e2ed,,"| **EP-DTC-NOSTART-1** | Surface Mode $06 monitor-aborted / Incomplete state (MID $A1 / TID $53) and freeze-frame fuel/spark-cut state for no-start diagnosis. CAN-era gated. | COMLab `T-COMV2-NOSTART-1` reads the new monitor state; extends `mode06_evaluator.py` + Mode-06 schemas. Registered by `T-OBDV2-5`; tracked as `T-DTCV2-NOSTART-1`. | **Shipped (DTC side):** `Mode06MonitorState.MONITOR_ABORTED`, `evaluate_monitor(monitor_incomplete=…)`, `ff_fuel_spark_cut_at_crank` |"
-C0061,docs/PRD_DTCLab.md,161,5b380c2250,,Wiki `11_proposals_register.md` carries the broader DTCLab proposal slate (P-DTC-1 misfire
-C0062,docs/PRD_DTCLab.md,162,e2a0a8ad54,,"Type A/B severity, P-DTC-2 monitor-readiness trust gate, P-DTC-3 FMEM trust flag). Those remain"
-C0063,docs/PRD_DTCLab.md,165,6211b66d0e,NON_DOMAIN,### Explicitly Deferred (v2 backlog)
-C0064,docs/PRD_DTCLab.md,168,dfb252704c,,- Manufacturer-specific Mode $06 MID overlays.
-C0065,docs/PRD_DTCLab.md,175,f29e3fa7e2,,1. KR1–KR5 all pass in CI.
-C0066,docs/PRD_DTCLab.md,176,ef0e525a35,NON_DOMAIN,2. `test_dtclab_pipeline.py` passes its integration scenarios including catalyst/EGR DNA gate suppression.
-C0067,docs/PRD_DTCLab.md,177,aff1ee5d40,,3. `test_vocabulary.py` drift guard confirms the enum counts vs `DTC_VOCABULARY.md` (17-tag
-C0068,docs/PRD_DTCLab.md,179,7a10129576,,"4. `test_classify_top3.py` / `test_rank_candidates.py` confirm scorer ordering, clamp, and DNA factor."
+C0030,docs/PRD_DTCLab.md,84,cca2dc3287,,- **KR5:** `classify_top3()` — Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
+C0032,docs/PRD_DTCLab.md,88,0ae3cd0bc2,,## Section 5 — Market Segment
+C0033,docs/PRD_DTCLab.md,91,46626afe8b,,"freeze-frame data, and Mode $06 monitor results and need a tool that cross-references them, scores"
+C0034,docs/PRD_DTCLab.md,97,22c5ad4bc4,,## Section 6 — Value Proposition
+C0035,docs/PRD_DTCLab.md,100,8d93348ba0,,"Mode $06 evaluation, routing-tag generation, fault-family candidate ranking."
+C0036,docs/PRD_DTCLab.md,101,6ffc235334,,- **Gains created:** 17 routing tags automatically extracted; historical context adds a temporal
+C0037,docs/PRD_DTCLab.md,102,aa4d5e2b46,,dimension; Mode $06 tri-state surfaces impending failures; freeze-frame symptom flags
+C0038,docs/PRD_DTCLab.md,103,67dacc946d,,pre-annotate the snapshot (Phase-2 scorer retired by T-AUD-693; COMLab's registry ranks the verdict).
+C0039,docs/PRD_DTCLab.md,111,864fc86cf7,,## Section 7 — Solution
+C0040,docs/PRD_DTCLab.md,113,2b0a978629,,### Key Features (all P0)
+C0041,docs/PRD_DTCLab.md,115,872fac1f9b,,"- P0: DTC format validation (`^[BCPU][0-3][0-9A-F]{3}$`) for modes `$03`, `$07`, `$0A`."
+C0042,docs/PRD_DTCLab.md,117,961a8e9950,,"- P0: Freeze-frame extraction (12 mandatory PIDs, 7 optional, 7 derived symptom flags)."
+C0043,docs/PRD_DTCLab.md,118,8ecb8819ee,,"- P0: Historical fault-context classification (4 states, strict priority order)."
+C0044,docs/PRD_DTCLab.md,119,871af22f23,,"- P0: Mode $06 margin tri-state evaluation (33-MID dictionary, LRU-cached load)."
+C0045,docs/PRD_DTCLab.md,120,8d4a8c2927,,- P0: DTC routing-tag mapping — 30 entries (27 ungated + 3 DNA-gated).
+C0046,docs/PRD_DTCLab.md,121,70b1d6cc69,,"- P0: Cross-field coolant/fluid signatures (step 5b) → `COOLANT_SYSTEM_MALFUNCTION`,"
+C0047,docs/PRD_DTCLab.md,123,ab510d7f42,,- P0: DNA confidence three-branch (HIGH strict / PARTIAL log+emit / NONE emit).
+C0048,docs/PRD_DTCLab.md,124,4066fb916e,,- P0: `DTCLabPayload` Pydantic output model (9 fields).
+C0049,docs/PRD_DTCLab.md,125,a687e5e9ff,,"- P0: **Phase-2 scorer** (`ranking.py`, `rank_candidates` / `classify_top3`) — Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict."
+C0051,docs/PRD_DTCLab.md,126,4d7323685a,,- P0: `DTC_CONFIDENCE_WEIGHTS` published for COMLab aggregator use.
+C0052,docs/PRD_DTCLab.md,130,d52170921e,,- Python 3.14 (workspace standard; `StrEnum` requires ≥ 3.11). Pydantic ≥ 2.5. PyYAML.
+C0053,docs/PRD_DTCLab.md,134,1695a9a87d,,- Former optional surface `dtclab.ranking.classify_top3`: Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
+C0054,docs/PRD_DTCLab.md,140,5aa10f3cbf,,| `DTC_CONFIDENCE_WEIGHTS` values are correct for COMLab aggregation (Phase-2 scoring retired by T-AUD-693) | Sourced from `DTC_VOCABULARY.md §16`; no drift-guard test yet (open issue) |
+C0055,docs/PRD_DTCLab.md,141,a291d802ed,,| `mode_06_hex_dictionary.json` covers needed universal CAN MIDs | 33 entries from `§13.2`; manufacturer-specific MIDs deferred |
+C0056,docs/PRD_DTCLab.md,143,599ea9961b,,| Phase-2 scorer needs no new numeric literal | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
+C0057,docs/PRD_DTCLab.md,147,382c4253a7,,## Section 8 — Release
+C0058,docs/PRD_DTCLab.md,149,28e7ab2db7,NON_DOMAIN,### v2 Scope
+C0059,docs/PRD_DTCLab.md,151,3ee2e4c6be,,All P0 features above (Phase-2 scorer retired by T-AUD-693) and the two cross-field coolant/fluid tags.
+C0060,docs/PRD_DTCLab.md,157,79b255e2ed,,"| **EP-DTC-NOSTART-1** | Surface Mode $06 monitor-aborted / Incomplete state (MID $A1 / TID $53) and freeze-frame fuel/spark-cut state for no-start diagnosis. CAN-era gated. | COMLab `T-COMV2-NOSTART-1` reads the new monitor state; extends `mode06_evaluator.py` + Mode-06 schemas. Registered by `T-OBDV2-5`; tracked as `T-DTCV2-NOSTART-1`. | **Shipped (DTC side):** `Mode06MonitorState.MONITOR_ABORTED`, `evaluate_monitor(monitor_incomplete=…)`, `ff_fuel_spark_cut_at_crank` |"
+C0061,docs/PRD_DTCLab.md,159,5b380c2250,,Wiki `11_proposals_register.md` carries the broader DTCLab proposal slate (P-DTC-1 misfire
+C0062,docs/PRD_DTCLab.md,160,e2a0a8ad54,,"Type A/B severity, P-DTC-2 monitor-readiness trust gate, P-DTC-3 FMEM trust flag). Those remain"
+C0063,docs/PRD_DTCLab.md,163,6211b66d0e,NON_DOMAIN,### Explicitly Deferred (v2 backlog)
+C0064,docs/PRD_DTCLab.md,166,dfb252704c,,- Manufacturer-specific Mode $06 MID overlays.
+C0065,docs/PRD_DTCLab.md,173,f29e3fa7e2,,1. KR1–KR5 all pass in CI.
+C0066,docs/PRD_DTCLab.md,174,ef0e525a35,NON_DOMAIN,2. `test_dtclab_pipeline.py` passes its integration scenarios including catalyst/EGR DNA gate suppression.
+C0067,docs/PRD_DTCLab.md,175,aff1ee5d40,,3. `test_vocabulary.py` drift guard confirms the enum counts vs `DTC_VOCABULARY.md` (17-tag
+C0068,docs/PRD_DTCLab.md,177,a16e6c25a0,,4. `test_classify_top3.py` / `test_rank_candidates.py` — Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 C0069,docs/HLD_DTCLab.md,17,2038ee02f8,NON_DOMAIN,**PRD Baseline:** PRD_DTCLab v2.0
 C0070,docs/HLD_DTCLab.md,18,8f762e7272,,**Version:** 2.0
 C0071,docs/HLD_DTCLab.md,19,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
@@ -74,360 +72,307 @@ C0072,docs/HLD_DTCLab.md,21,a019ac3e16,NON_DOMAIN,> **v2.0 reconciliation note.*
 C0073,docs/HLD_DTCLab.md,22,a1d00bd803,,"> `dtclab/` package (AST ground truth, June 2026). Changes from v1.0: the routing"
 C0074,docs/HLD_DTCLab.md,23,c7b7f15b58,,> surface is **17** `DTCRoutingTag` values (`SAI_HISTORY` was never shipped;
 C0075,docs/HLD_DTCLab.md,25,a6883c3c9e,,"> carries **2** flags (`has_catalyst`, `egr_equipped`); the routing map has **3** DNA-gated"
-C0076,docs/HLD_DTCLab.md,26,c55b980717,,> entries; and the **Phase-2 scorer** (`ranking.py`) and **family map**
-C0077,docs/HLD_DTCLab.md,31,9f3219460c,NON_DOMAIN,## 1. Responsibility
-C0078,docs/HLD_DTCLab.md,34,3e1a3e6cec,,"historical fault context, evaluates Mode $06 monitor margins, and maps confirmed DTCs to"
-C0079,docs/HLD_DTCLab.md,36,3f2bfe4046,,"surface — the **Phase-2 scorer** — turns that payload into ranked `(fault_family, confidence)`"
-C0080,docs/HLD_DTCLab.md,39,a45bfdd2d2,,"DTCLab covers OBD-II layers L3 (stored DTCs), L4 (freeze-frame snapshot), and the Mode $06"
-C0081,docs/HLD_DTCLab.md,44,6726ba6fcf,NON_DOMAIN,## 2. Architecture Position
-C0082,docs/HLD_DTCLab.md,49,d9dd8f40d4,,"│  supplies raw DTC dict, raw freeze-frame dict, raw Mode $06 dict"
-C0083,docs/HLD_DTCLab.md,51,42a1bd953c,,"dtclab.DataFusionSanitizer.sanitize(raw_dtcs, raw_freeze_frame, raw_mode06, ...)"
-C0084,docs/HLD_DTCLab.md,53,16f81ebffa,,├─ dtc_ingestion_gate.validate_dtc_list       — format validation × 3 modes
-C0085,docs/HLD_DTCLab.md,54,98daac268a,,├─ freeze_frame_extractor.extract_freeze_frame — 12 PIDs + 6 flags
-C0086,docs/HLD_DTCLab.md,55,d7203227ad,,├─ historical_context_classifier              — 4-state temporal context
-C0087,docs/HLD_DTCLab.md,56,713b342daa,,├─ mode06_evaluator.evaluate_monitor × N      — tri-state per MID
-C0088,docs/HLD_DTCLab.md,57,2d30013e85,,├─ RoutingTagMapper.map(confirmed_dtcs)        — 17-tag routing (DNA-gated)
-C0089,docs/HLD_DTCLab.md,61,3c61e52d78,,DTCLabPayload (9 fields)
-C0090,docs/HLD_DTCLab.md,63,685608c7cc,,"├──────────────► COMLab fault-atlas router (routing_tags, mode_06_monitors,"
-C0091,docs/HLD_DTCLab.md,66,168708634d,,"└─ ranking.classify_top3(payload, dna_view=...)  — OPTIONAL Phase-2 scorer"
-C0092,docs/HLD_DTCLab.md,67,4fc903a597,,"│  top-3 (canonical_family, confidence ∈ [0,1])"
-C0093,docs/HLD_DTCLab.md,69,958685b50e,,"COMLab Bayesian combine() (FU-1), — the Wired adapter (T-DTW-1) is not built: no production caller"
-C0094,docs/HLD_DTCLab.md,77,37b986eb35,,## 3. Internal Pipeline (Phase 1 — `sanitize`)
-C0095,docs/HLD_DTCLab.md,80,d80ad13973,,raw_dtcs + raw_freeze_frame + raw_mode06 + DtcLabDnaView
-C0096,docs/HLD_DTCLab.md,82,7d2f250e04,,[1]  validate_dtc_list  (× 3 modes)
-C0097,docs/HLD_DTCLab.md,83,ce70c4bfa5,,"│  mode ""$03"" confirmed, ""$07"" pending, ""$0A"" permanent"
-C0098,docs/HLD_DTCLab.md,84,0c0a37baeb,,│  Regex: ^[BCPU][0-3][0-9A-F]{3}$
-C0099,docs/HLD_DTCLab.md,87,a6119efabc,,"[2]  extract_freeze_frame(raw_freeze_frame, codes_cleared)"
-C0100,docs/HLD_DTCLab.md,88,f5e9ed1e9f,,│  12 mandatory PIDs checked → FreezeFrameIncompleteError if any absent
-C0101,docs/HLD_DTCLab.md,90,98b952aab1,,"│  7 derived symptom flags (open-loop, load@low-rpm, ECT warm-up,"
-C0102,docs/HLD_DTCLab.md,94,8653d79f23,,"[3]  classify_historical_context(ECT, RPM, load)"
-C0103,docs/HLD_DTCLab.md,98,d2cd40a47b,,"[4]  evaluate_monitor(mid_key, margin_pct)  (× N monitors in raw_mode06)"
-C0104,docs/HLD_DTCLab.md,99,3c55c83805,,"│  LRU-cached dictionary load (mode_06_hex_dictionary.json, 33 MIDs)"
-C0105,docs/HLD_DTCLab.md,100,5dd32c1632,,│  Tri-state: CRITICAL_FAIL (≤0) / PENDING_FAIL_MARGINAL (1–15) / PASSED (≥16)
-C0106,docs/HLD_DTCLab.md,102,7f19f80fe3,,[5]  RoutingTagMapper.map(confirmed_dtcs)
-C0107,docs/HLD_DTCLab.md,103,d23d9353cc,,│  Loads routing_tag_map.yaml: 30 entries (27 ungated + 3 DNA-gated)
-C0108,docs/HLD_DTCLab.md,106,00592c6c04,NON_DOMAIN,"│  NOTE: POA_HISTORY never emitted here (injected by COMLab, T-FX-3)"
-C0109,docs/HLD_DTCLab.md,108,7fd52496f8,,"[5b] evaluate_coolant_dtc_context(dtc, fuel_system_status)  (× confirmed DTC)"
-C0110,docs/HLD_DTCLab.md,109,95137e40d9,NON_DOMAIN,│  Cross-field signatures (CoolantLeakSig.md §4):
-C0111,docs/HLD_DTCLab.md,110,8d129a6b5d,,│    P0128/P0117 in OL_FAULT → COOLANT_SYSTEM_MALFUNCTION
-C0112,docs/HLD_DTCLab.md,111,1163de7fb2,,│    P030x       in CL + coolant evidence → CYLINDER_FLUID_MISFIRE  (dormant: no production caller passes coolant_evidence=True (T-AUD-762))
-C0113,docs/HLD_DTCLab.md,114,9ce8792cf4,,[6]  DTCLabPayload.model_validate
-C0114,docs/HLD_DTCLab.md,115,42dfeef400,,│  Pydantic field validation + ERR-CONTRACT-001 / ERR-CONTRACT-002 error codes
-C0115,docs/HLD_DTCLab.md,122,08dbf72de9,,## 4. Phase-2 Scorer (`ranking.py`) — optional candidate ranking
-C0116,docs/HLD_DTCLab.md,124,1d614a556b,,`rank_candidates()` / `classify_top3()` turn a `DTCLabPayload` into ranked fault-family
-C0117,docs/HLD_DTCLab.md,126,f3709240f1,NON_DOMAIN,"it either (no production caller, T-AUD-15). The design was that the Wired layer (`T-DTW-1`) calls it directly and adapts the result into COMLab's `LabResult` for Bayesian"
-C0118,docs/HLD_DTCLab.md,127,f8ae578a30,,"fusion (`combine()`, FU-1). Its consumers are therefore real and existing once the Wired"
-C0119,docs/HLD_DTCLab.md,131,dced9aca77,,"classify_top3(payload, dna_view=…)"
-C0120,docs/HLD_DTCLab.md,134,eb6c939f38,NON_DOMAIN,1. Seed each canonical family reachable from payload.routing_tags
-C0121,docs/HLD_DTCLab.md,135,9bde14c1ce,,(family map: routing tag → one of the 16 canonical families | None).
-C0122,docs/HLD_DTCLab.md,136,c69c9d24cb,NON_DOMAIN,"2. Per family, take the MAX §16 confidence weight across contributing"
-C0123,docs/HLD_DTCLab.md,137,193d767336,,"DTCs (confirmed/permanent = 1.0, pending = 0.5) and the global-max"
-C0124,docs/HLD_DTCLab.md,138,7977251625,,"Mode $06 monitor weight (CRITICAL_FAIL = 0.7, MARGINAL = 0.4, PASSED = 0.0)."
-C0125,docs/HLD_DTCLab.md,139,c7948b328c,NON_DOMAIN,3. Multiply by the §14.2 DNA confidence factor for DNA-gated families
-C0126,docs/HLD_DTCLab.md,140,ae32c04d5b,,"(HIGH = 1.0, PARTIAL = 0.7, NONE/None = 0.5)."
-C0127,docs/HLD_DTCLab.md,141,05fbe03238,NON_DOMAIN,4. Tag each candidate with a MatchType evidence tier from its strongest source.
-C0128,docs/HLD_DTCLab.md,144,213b64c0b0,,"clamp each raw_confidence to [0,1], dedup families (keep max), return top 3"
-C0129,docs/HLD_DTCLab.md,145,263703875e,,"→ list[(canonical_family, confidence)]   (no sum-1 normalisation — combine() does that)"
-C0130,docs/HLD_DTCLab.md,148,5658402511,,"`MatchType` evidence tiers: `DEFINITIVE` (1.0), `INDICATIVE` (0.5), `MONITOR_WEAK` (0.7/0.4),"
-C0131,docs/HLD_DTCLab.md,149,be6a91bb0e,,`MONITOR_PASS` (0.0). The scorer adds **no new numeric literal** — every value is sourced from
-C0132,docs/HLD_DTCLab.md,150,cd8cb83da1,NON_DOMAIN,`DTC_CONFIDENCE_WEIGHTS` (§16) and the §14.2 DNA factors.
-C0133,docs/HLD_DTCLab.md,154,426dbb0b6d,NON_DOMAIN,## 5. Routing Tag Architecture
-C0134,docs/HLD_DTCLab.md,156,d43a3e07b5,,17 `DTCRoutingTag` values map DTC families to COMLab fault-atlas nodes:
-C0135,docs/HLD_DTCLab.md,159,1fc91c678f,,"LEAN_HISTORY               ← P0171, P0174, P0100–P0115, P0230–P0233"
-C0136,docs/HLD_DTCLab.md,160,638915b21d,,"RICH_HISTORY               ← P0172, P0175"
-C0137,docs/HLD_DTCLab.md,161,b337ba124e,,"MISFIRE_HISTORY            ← P0300–P0312, P0335/P0340, P0351–P0358"
-C0138,docs/HLD_DTCLab.md,162,4ea1e46b87,,"CATALYST_HISTORY           ← P0420, P0430              (DNA-gated: has_catalyst)"
-C0139,docs/HLD_DTCLab.md,163,f67cc5a5c7,,EGR_HISTORY                ← P0400–P0409               (DNA-gated: egr_equipped)
-C0140,docs/HLD_DTCLab.md,164,e71fefcafd,,O2_HISTORY                 ← P0130–P0167
-C0141,docs/HLD_DTCLab.md,165,a825d203a7,,INJECTOR_HISTORY           ← P0200–P0212
-C0142,docs/HLD_DTCLab.md,166,3147823b1b,,VVT_HISTORY                ← P0010–P0025
-C0143,docs/HLD_DTCLab.md,167,e0a634ffa2,,EVAP_HISTORY               ← P0440–P0459
-C0144,docs/HLD_DTCLab.md,168,82937057e4,,THERMAL_HISTORY            ← P0116–P0128
-C0145,docs/HLD_DTCLab.md,169,a47f144f0b,,"ECU_INTERNAL_HISTORY       ← P0562/P0563, P0600, P0601–P0606, P0641–P0643"
-C0146,docs/HLD_DTCLab.md,170,c257d3f49a,NON_DOMAIN,"POA_HISTORY                ← (COMLab-injected, T-FX-3 — never emitted by DTCLab)"
-C0147,docs/HLD_DTCLab.md,171,335125f295,,IDLE_CONTROL_HISTORY       ← P0505–P0511
-C0148,docs/HLD_DTCLab.md,172,17938f4447,,"BOOST_HISTORY              ← P0234, P0299, P0235–P0245"
-C0149,docs/HLD_DTCLab.md,173,2d339347dc,,KNOCK_HISTORY              ← P0325–P0334
-C0150,docs/HLD_DTCLab.md,174,39edeefb8e,,"COOLANT_SYSTEM_MALFUNCTION ← P0128/P0117 in OL_FAULT   (cross-field, step 5b)"
-C0151,docs/HLD_DTCLab.md,175,0961115607,,"CYLINDER_FLUID_MISFIRE     ← P030x in CL + coolant evidence (cross-field, step 5b; dormant: no production caller passes coolant_evidence=True (T-AUD-762))"
-C0152,docs/HLD_DTCLab.md,178,563988cf10,,The 16 directly-pattern-matched tags come from `routing_tag_map.yaml`; the last two are
-C0153,docs/HLD_DTCLab.md,179,3fc3ec97bd,,cross-field signatures from `evaluate_coolant_dtc_context` (step 5b). `POA_HISTORY` carries no
-C0154,docs/HLD_DTCLab.md,184,ef7e4f2bbd,NON_DOMAIN,## 6. DNA-Gate Architecture
-C0155,docs/HLD_DTCLab.md,207,a9f435ca4b,NON_DOMAIN,"**(b) Scorer factor — confidence multiplier (`ranking.py`, §14.2).** DNA-gated families are"
-C0156,docs/HLD_DTCLab.md,208,b02e7b78a8,,"multiplied by `HIGH = 1.0`, `PARTIAL = 0.7`, `NONE/None = 0.5`. Ungated families always"
-C0157,docs/HLD_DTCLab.md,209,89f0996beb,,multiply by 1.0.
-C0158,docs/HLD_DTCLab.md,213,4bd6bf5937,,## 7. Mode $06 Architecture
-C0159,docs/HLD_DTCLab.md,216,6f9f390b5e,,"raw_mode06: dict[str, float]    e.g. {""MID_21_TID_81"": 45.2, ""MID_A1_TID_01"": -3.0}"
-C0160,docs/HLD_DTCLab.md,220,0fdf0127b6,,│  Validate: mid_key must match ^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$
-C0161,docs/HLD_DTCLab.md,221,b71e43acc4,,│  Load dict (LRU-cached): mode_06_hex_dictionary.json (33 universal CAN MIDs)
-C0162,docs/HLD_DTCLab.md,222,1a83627846,,"│  Extract MID hex from key: ""MID_21_TID_81"" → ""21"" → ""Catalyst OSC Bank 1"""
-C0163,docs/HLD_DTCLab.md,224,1957329b81,,│    ≤ 0    → CRITICAL_FAIL
-C0164,docs/HLD_DTCLab.md,225,e882d43cab,,│    1–15   → PENDING_FAIL_MARGINAL
-C0165,docs/HLD_DTCLab.md,226,20be699e07,,│    ≥ 16   → PASSED
-C0166,docs/HLD_DTCLab.md,227,8ee6999005,,"└─ Mode06MonitorResult { monitor_id, state, margin_pct, target_component }"
-C0167,docs/HLD_DTCLab.md,230,d7bcac3ee4,,`DTC_CONFIDENCE_WEIGHTS` for COMLab scoring and the Phase-2 scorer:
-C0168,docs/HLD_DTCLab.md,233,276bb3f817,,"""confirmed"": 1.0   ""permanent"": 1.0   ""pending"": 0.5"
-C0169,docs/HLD_DTCLab.md,234,5fac7edff6,,"""mode06_critical_fail"": 0.7   ""mode06_marginal"": 0.4   ""mode06_passed"": 0.0"
-C0170,docs/HLD_DTCLab.md,239,250e4f2c05,NON_DOMAIN,## 8. COMLab Integration Points
-C0171,docs/HLD_DTCLab.md,243,6869677b51,NON_DOMAIN,| `routing_tags` | Fault-atlas routing; `POA_HISTORY` appended by COMLab when `GASLab.chemical_state == POA_SIGNATURE` (T-FX-3) |
-C0172,docs/HLD_DTCLab.md,244,47907e588b,,| `mode_06_monitors` | `DTC_CONFIDENCE_WEIGHTS` applied to produce per-monitor confidence |
-C0173,docs/HLD_DTCLab.md,246,892ed4e882,,| `freeze_frame` | `short_term_ft1 + long_term_ft1` for healing delta; PIDs forwarded to OBDLab as `freeze_frame_pids` |
-C0174,docs/HLD_DTCLab.md,249,7e2f2a57a1,,"| `classify_top3()` → `(family, confidence)` | COMLab Bayesian `combine()` (FU-1), via Wired adapter `T-DTW-1` |"
-C0175,docs/HLD_DTCLab.md,253,f9975a0c1c,NON_DOMAIN,## 9. Non-Functional Requirements
-C0176,docs/HLD_DTCLab.md,257,c71063fac7,,| Import isolation | 0 cross-lab Python imports (audited in `test_dna_view.py`) |
-C0177,docs/HLD_DTCLab.md,258,c1e681b96a,,| DTC format | 100% of valid OBD-II codes pass regex; 100% of invalid forms rejected |
-C0178,docs/HLD_DTCLab.md,259,7ea56a9cf0,NON_DOMAIN,| POA_HISTORY | Never emitted by `RoutingTagMapper` (convention; no automated test in v1) |
-C0179,docs/HLD_DTCLab.md,261,8656a68700,,| Mode $06 cache | At most 1 dictionary file open per distinct path (LRU-cache maxsize=4) |
-C0180,docs/HLD_DTCLab.md,262,59f6512c9b,,| Scorer purity | No new numeric literal; all confidence from §16 weights × §14.2 DNA factor; no clamp before `classify_top3` |
-C0181,docs/HLD_DTCLab.md,266,919e5a10e2,NON_DOMAIN,## 10. Known Gaps & Proposals
-C0182,docs/HLD_DTCLab.md,270,8df367c4e6,NON_DOMAIN,| `dtc_severity_map.yaml` | File does not exist; `DTCSeverityClass` enum defined but unused (reserved contract surface) | v2 backlog |
-C0183,docs/HLD_DTCLab.md,272,97a52a4df8,NON_DOMAIN,| Manufacturer-specific MIDs | No overlay mechanism in current API | v2 backlog |
-C0184,docs/HLD_DTCLab.md,273,b083cedef8,NON_DOMAIN,| T-FX-3 enforcement | `POA_HISTORY` injection is convention; not enforced by DTCLab | Open |
-C0185,docs/HLD_DTCLab.md,274,ad030b9a4b,,"| **EP-DTC-NOSTART-1** | **PROPOSAL** — surface Mode $06 monitor-aborted/Incomplete state (MID $A1/TID $53) + freeze-frame fuel/spark-cut state. Consumer: COMLab `T-COMV2-NOSTART-1`; extends `mode06_evaluator.py` + Mode-06 schemas; CAN-era gated. Registered by `T-OBDV2-5`, tracked as `T-DTCV2-NOSTART-1`. | Shipped (DTC side): `MONITOR_ABORTED`, `ff_fuel_spark_cut_at_crank` |"
+C0076,docs/HLD_DTCLab.md,26,f062583680,,> entries; the former **Phase-2 scorer** (`ranking.py`) and **family map** (`family_map.py`) were retired by T-AUD-693 (COMLab's registry ranks the verdict).
+C0077,docs/HLD_DTCLab.md,30,9f3219460c,NON_DOMAIN,## 1. Responsibility
+C0078,docs/HLD_DTCLab.md,33,3e1a3e6cec,,"historical fault context, evaluates Mode $06 monitor margins, and maps confirmed DTCs to"
+C0079,docs/HLD_DTCLab.md,35,ada74d9016,,**Phase-2 scorer** was retired by T-AUD-693: no production caller; COMLab's registry ranks the verdict.)
+C0080,docs/HLD_DTCLab.md,37,a45bfdd2d2,,"DTCLab covers OBD-II layers L3 (stored DTCs), L4 (freeze-frame snapshot), and the Mode $06"
+C0081,docs/HLD_DTCLab.md,42,6726ba6fcf,NON_DOMAIN,## 2. Architecture Position
+C0082,docs/HLD_DTCLab.md,47,d9dd8f40d4,,"│  supplies raw DTC dict, raw freeze-frame dict, raw Mode $06 dict"
+C0083,docs/HLD_DTCLab.md,49,42a1bd953c,,"dtclab.DataFusionSanitizer.sanitize(raw_dtcs, raw_freeze_frame, raw_mode06, ...)"
+C0084,docs/HLD_DTCLab.md,51,16f81ebffa,,├─ dtc_ingestion_gate.validate_dtc_list       — format validation × 3 modes
+C0085,docs/HLD_DTCLab.md,52,98daac268a,,├─ freeze_frame_extractor.extract_freeze_frame — 12 PIDs + 6 flags
+C0086,docs/HLD_DTCLab.md,53,d7203227ad,,├─ historical_context_classifier              — 4-state temporal context
+C0087,docs/HLD_DTCLab.md,54,713b342daa,,├─ mode06_evaluator.evaluate_monitor × N      — tri-state per MID
+C0088,docs/HLD_DTCLab.md,55,2d30013e85,,├─ RoutingTagMapper.map(confirmed_dtcs)        — 17-tag routing (DNA-gated)
+C0089,docs/HLD_DTCLab.md,59,3c61e52d78,,DTCLabPayload (9 fields)
+C0090,docs/HLD_DTCLab.md,61,685608c7cc,,"├──────────────► COMLab fault-atlas router (routing_tags, mode_06_monitors,"
+C0091,docs/HLD_DTCLab.md,64,2ea3f0b03b,,└─ (Phase-2 scorer retired by T-AUD-693: no production caller; COMLab's registry ranks the verdict)
+C0094,docs/HLD_DTCLab.md,72,37b986eb35,,## 3. Internal Pipeline (Phase 1 — `sanitize`)
+C0095,docs/HLD_DTCLab.md,75,d80ad13973,,raw_dtcs + raw_freeze_frame + raw_mode06 + DtcLabDnaView
+C0096,docs/HLD_DTCLab.md,77,7d2f250e04,,[1]  validate_dtc_list  (× 3 modes)
+C0097,docs/HLD_DTCLab.md,78,ce70c4bfa5,,"│  mode ""$03"" confirmed, ""$07"" pending, ""$0A"" permanent"
+C0098,docs/HLD_DTCLab.md,79,0c0a37baeb,,│  Regex: ^[BCPU][0-3][0-9A-F]{3}$
+C0099,docs/HLD_DTCLab.md,82,a6119efabc,,"[2]  extract_freeze_frame(raw_freeze_frame, codes_cleared)"
+C0100,docs/HLD_DTCLab.md,83,f5e9ed1e9f,,│  12 mandatory PIDs checked → FreezeFrameIncompleteError if any absent
+C0101,docs/HLD_DTCLab.md,85,98b952aab1,,"│  7 derived symptom flags (open-loop, load@low-rpm, ECT warm-up,"
+C0102,docs/HLD_DTCLab.md,89,8653d79f23,,"[3]  classify_historical_context(ECT, RPM, load)"
+C0103,docs/HLD_DTCLab.md,93,d2cd40a47b,,"[4]  evaluate_monitor(mid_key, margin_pct)  (× N monitors in raw_mode06)"
+C0104,docs/HLD_DTCLab.md,94,3c55c83805,,"│  LRU-cached dictionary load (mode_06_hex_dictionary.json, 33 MIDs)"
+C0105,docs/HLD_DTCLab.md,95,5dd32c1632,,│  Tri-state: CRITICAL_FAIL (≤0) / PENDING_FAIL_MARGINAL (1–15) / PASSED (≥16)
+C0106,docs/HLD_DTCLab.md,97,7f19f80fe3,,[5]  RoutingTagMapper.map(confirmed_dtcs)
+C0107,docs/HLD_DTCLab.md,98,d23d9353cc,,│  Loads routing_tag_map.yaml: 30 entries (27 ungated + 3 DNA-gated)
+C0108,docs/HLD_DTCLab.md,101,00592c6c04,NON_DOMAIN,"│  NOTE: POA_HISTORY never emitted here (injected by COMLab, T-FX-3)"
+C0109,docs/HLD_DTCLab.md,103,7fd52496f8,,"[5b] evaluate_coolant_dtc_context(dtc, fuel_system_status)  (× confirmed DTC)"
+C0110,docs/HLD_DTCLab.md,104,95137e40d9,NON_DOMAIN,│  Cross-field signatures (CoolantLeakSig.md §4):
+C0111,docs/HLD_DTCLab.md,105,8d129a6b5d,,│    P0128/P0117 in OL_FAULT → COOLANT_SYSTEM_MALFUNCTION
+C0112,docs/HLD_DTCLab.md,106,1163de7fb2,,│    P030x       in CL + coolant evidence → CYLINDER_FLUID_MISFIRE  (dormant: no production caller passes coolant_evidence=True (T-AUD-762))
+C0113,docs/HLD_DTCLab.md,109,9ce8792cf4,,[6]  DTCLabPayload.model_validate
+C0114,docs/HLD_DTCLab.md,110,42dfeef400,,│  Pydantic field validation + ERR-CONTRACT-001 / ERR-CONTRACT-002 error codes
+C0115,docs/HLD_DTCLab.md,117,e2d1b7d3ec,,## 4. Phase-2 Scorer (`ranking.py`) — retired by T-AUD-693
+C0116,docs/HLD_DTCLab.md,119,458751308f,,Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
+C0133,docs/HLD_DTCLab.md,123,426dbb0b6d,NON_DOMAIN,## 5. Routing Tag Architecture
+C0134,docs/HLD_DTCLab.md,125,d43a3e07b5,,17 `DTCRoutingTag` values map DTC families to COMLab fault-atlas nodes:
+C0135,docs/HLD_DTCLab.md,128,1fc91c678f,,"LEAN_HISTORY               ← P0171, P0174, P0100–P0115, P0230–P0233"
+C0136,docs/HLD_DTCLab.md,129,638915b21d,,"RICH_HISTORY               ← P0172, P0175"
+C0137,docs/HLD_DTCLab.md,130,b337ba124e,,"MISFIRE_HISTORY            ← P0300–P0312, P0335/P0340, P0351–P0358"
+C0138,docs/HLD_DTCLab.md,131,4ea1e46b87,,"CATALYST_HISTORY           ← P0420, P0430              (DNA-gated: has_catalyst)"
+C0139,docs/HLD_DTCLab.md,132,f67cc5a5c7,,EGR_HISTORY                ← P0400–P0409               (DNA-gated: egr_equipped)
+C0140,docs/HLD_DTCLab.md,133,e71fefcafd,,O2_HISTORY                 ← P0130–P0167
+C0141,docs/HLD_DTCLab.md,134,a825d203a7,,INJECTOR_HISTORY           ← P0200–P0212
+C0142,docs/HLD_DTCLab.md,135,3147823b1b,,VVT_HISTORY                ← P0010–P0025
+C0143,docs/HLD_DTCLab.md,136,e0a634ffa2,,EVAP_HISTORY               ← P0440–P0459
+C0144,docs/HLD_DTCLab.md,137,82937057e4,,THERMAL_HISTORY            ← P0116–P0128
+C0145,docs/HLD_DTCLab.md,138,a47f144f0b,,"ECU_INTERNAL_HISTORY       ← P0562/P0563, P0600, P0601–P0606, P0641–P0643"
+C0146,docs/HLD_DTCLab.md,139,c257d3f49a,NON_DOMAIN,"POA_HISTORY                ← (COMLab-injected, T-FX-3 — never emitted by DTCLab)"
+C0147,docs/HLD_DTCLab.md,140,335125f295,,IDLE_CONTROL_HISTORY       ← P0505–P0511
+C0148,docs/HLD_DTCLab.md,141,17938f4447,,"BOOST_HISTORY              ← P0234, P0299, P0235–P0245"
+C0149,docs/HLD_DTCLab.md,142,2d339347dc,,KNOCK_HISTORY              ← P0325–P0334
+C0150,docs/HLD_DTCLab.md,143,39edeefb8e,,"COOLANT_SYSTEM_MALFUNCTION ← P0128/P0117 in OL_FAULT   (cross-field, step 5b)"
+C0151,docs/HLD_DTCLab.md,144,0961115607,,"CYLINDER_FLUID_MISFIRE     ← P030x in CL + coolant evidence (cross-field, step 5b; dormant: no production caller passes coolant_evidence=True (T-AUD-762))"
+C0152,docs/HLD_DTCLab.md,147,563988cf10,,The 16 directly-pattern-matched tags come from `routing_tag_map.yaml`; the last two are
+C0153,docs/HLD_DTCLab.md,148,3fc3ec97bd,,cross-field signatures from `evaluate_coolant_dtc_context` (step 5b). `POA_HISTORY` carries no
+C0154,docs/HLD_DTCLab.md,153,ef7e4f2bbd,NON_DOMAIN,## 6. DNA-Gate Architecture
+C0155,docs/HLD_DTCLab.md,176,bc49d80315,NON_DOMAIN,**(b) Scorer factor (`ranking.py`).** Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
+C0158,docs/HLD_DTCLab.md,180,4bd6bf5937,,## 7. Mode $06 Architecture
+C0159,docs/HLD_DTCLab.md,183,6f9f390b5e,,"raw_mode06: dict[str, float]    e.g. {""MID_21_TID_81"": 45.2, ""MID_A1_TID_01"": -3.0}"
+C0160,docs/HLD_DTCLab.md,187,0fdf0127b6,,│  Validate: mid_key must match ^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$
+C0161,docs/HLD_DTCLab.md,188,b71e43acc4,,│  Load dict (LRU-cached): mode_06_hex_dictionary.json (33 universal CAN MIDs)
+C0162,docs/HLD_DTCLab.md,189,1a83627846,,"│  Extract MID hex from key: ""MID_21_TID_81"" → ""21"" → ""Catalyst OSC Bank 1"""
+C0163,docs/HLD_DTCLab.md,191,1957329b81,,│    ≤ 0    → CRITICAL_FAIL
+C0164,docs/HLD_DTCLab.md,192,e882d43cab,,│    1–15   → PENDING_FAIL_MARGINAL
+C0165,docs/HLD_DTCLab.md,193,20be699e07,,│    ≥ 16   → PASSED
+C0166,docs/HLD_DTCLab.md,194,8ee6999005,,"└─ Mode06MonitorResult { monitor_id, state, margin_pct, target_component }"
+C0167,docs/HLD_DTCLab.md,197,c23e2b4978,,`DTC_CONFIDENCE_WEIGHTS` for COMLab scoring (Phase-2 scorer retired by T-AUD-693):
+C0168,docs/HLD_DTCLab.md,200,276bb3f817,,"""confirmed"": 1.0   ""permanent"": 1.0   ""pending"": 0.5"
+C0169,docs/HLD_DTCLab.md,201,5fac7edff6,,"""mode06_critical_fail"": 0.7   ""mode06_marginal"": 0.4   ""mode06_passed"": 0.0"
+C0170,docs/HLD_DTCLab.md,206,250e4f2c05,NON_DOMAIN,## 8. COMLab Integration Points
+C0171,docs/HLD_DTCLab.md,210,6869677b51,NON_DOMAIN,| `routing_tags` | Fault-atlas routing; `POA_HISTORY` appended by COMLab when `GASLab.chemical_state == POA_SIGNATURE` (T-FX-3) |
+C0172,docs/HLD_DTCLab.md,211,47907e588b,,| `mode_06_monitors` | `DTC_CONFIDENCE_WEIGHTS` applied to produce per-monitor confidence |
+C0173,docs/HLD_DTCLab.md,213,892ed4e882,,| `freeze_frame` | `short_term_ft1 + long_term_ft1` for healing delta; PIDs forwarded to OBDLab as `freeze_frame_pids` |
+C0174,docs/HLD_DTCLab.md,216,b66b084c46,,| `classify_top3()` (retired by T-AUD-693) | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
+C0175,docs/HLD_DTCLab.md,220,f9975a0c1c,NON_DOMAIN,## 9. Non-Functional Requirements
+C0176,docs/HLD_DTCLab.md,224,c71063fac7,,| Import isolation | 0 cross-lab Python imports (audited in `test_dna_view.py`) |
+C0177,docs/HLD_DTCLab.md,225,c1e681b96a,,| DTC format | 100% of valid OBD-II codes pass regex; 100% of invalid forms rejected |
+C0178,docs/HLD_DTCLab.md,226,7ea56a9cf0,NON_DOMAIN,| POA_HISTORY | Never emitted by `RoutingTagMapper` (convention; no automated test in v1) |
+C0179,docs/HLD_DTCLab.md,228,8656a68700,,| Mode $06 cache | At most 1 dictionary file open per distinct path (LRU-cache maxsize=4) |
+C0180,docs/HLD_DTCLab.md,229,48b289819a,,| Scorer purity (`classify_top3`) | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
+C0181,docs/HLD_DTCLab.md,233,919e5a10e2,NON_DOMAIN,## 10. Known Gaps & Proposals
+C0182,docs/HLD_DTCLab.md,237,8df367c4e6,NON_DOMAIN,| `dtc_severity_map.yaml` | File does not exist; `DTCSeverityClass` enum defined but unused (reserved contract surface) | v2 backlog |
+C0183,docs/HLD_DTCLab.md,239,97a52a4df8,NON_DOMAIN,| Manufacturer-specific MIDs | No overlay mechanism in current API | v2 backlog |
+C0184,docs/HLD_DTCLab.md,240,b083cedef8,NON_DOMAIN,| T-FX-3 enforcement | `POA_HISTORY` injection is convention; not enforced by DTCLab | Open |
+C0185,docs/HLD_DTCLab.md,241,ad030b9a4b,,"| **EP-DTC-NOSTART-1** | **PROPOSAL** — surface Mode $06 monitor-aborted/Incomplete state (MID $A1/TID $53) + freeze-frame fuel/spark-cut state. Consumer: COMLab `T-COMV2-NOSTART-1`; extends `mode06_evaluator.py` + Mode-06 schemas; CAN-era gated. Registered by `T-OBDV2-5`, tracked as `T-DTCV2-NOSTART-1`. | Shipped (DTC side): `MONITOR_ABORTED`, `ff_fuel_spark_cut_at_crank` |"
 C0186,docs/LLD_DTCLab.md,9,52ab10982b,,"- ""labs/dtclab/dtclab/core/mode06_evaluator.py"""
-C0187,docs/LLD_DTCLab.md,19,b558d6f76c,,"- ""labs/dtclab/dtclab/schemas/mode06_result.py"""
-C0188,docs/LLD_DTCLab.md,21,fac25c566b,,"- ""labs/dtclab/dtclab/config/mode_06_hex_dictionary.json"""
-C0189,docs/LLD_DTCLab.md,26,0e2b1c7922,,"- ""comlab: labs/comlab/comlab/core/perception_contradiction.py rich_dtc_present (P0172/P0175) gate"""
-C0190,docs/LLD_DTCLab.md,32,c9f0931f1c,,"- ""labs/dtclab/tests/unit/test_mode06_evaluator.py"""
-C0191,docs/LLD_DTCLab.md,34,49e6bbdcfe,,"- ""labs/dtclab/tests/unit/test_classify_top3.py"""
-C0192,docs/LLD_DTCLab.md,46,2038ee02f8,NON_DOMAIN,**PRD Baseline:** PRD_DTCLab v2.0
-C0193,docs/LLD_DTCLab.md,47,dcfe417b46,NON_DOMAIN,**HLD / DLD Reference:** HLD_DTCLab v2.0 / DLD_DTCLab v2.0
-C0194,docs/LLD_DTCLab.md,48,8f762e7272,,**Version:** 2.0
-C0195,docs/LLD_DTCLab.md,49,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
-C0196,docs/LLD_DTCLab.md,53,9cf20d0b72,NON_DOMAIN,> **v2.0 reconciliation note.** Reconciled to shipped `dtclab/`. Material changes from v1.0:
-C0197,docs/LLD_DTCLab.md,55,11e8509caf,NON_DOMAIN,"> (`egr_equipped`, `has_catalyst`; no `secondary_air_equipped`, §7); `RoutingTagMapper.map` returns enum-definition order via a"
-C0198,docs/LLD_DTCLab.md,56,4cf9a00fc4,,> comprehension (§8); the Phase-2 scorer boundaries are added (§16).
-C0199,docs/LLD_DTCLab.md,60,563c6fd128,NON_DOMAIN,## 1. DTC Format Regex — Exact String
-C0200,docs/LLD_DTCLab.md,62,f93b155d94,NON_DOMAIN,"Source: `DTC_VOCABULARY.md §2.3, §10`."
-C0201,docs/LLD_DTCLab.md,65,a81b467e8e,,"DTC_REGEX: Final[str] = r""^[BCPU][0-3][0-9A-F]{3}$"""
-C0202,docs/LLD_DTCLab.md,70,67fb4c98d9,,"| 1 | `[BCPU]` | System: Body, Chassis, Powertrain, Network/Unknown |"
-C0203,docs/LLD_DTCLab.md,71,9dbc82e498,,"| 2 | `[0-3]` | Sub-category: 0=SAE/generic, 1=mfr-specific, 2=SAE reserved, 3=mfr-specific |"
-C0204,docs/LLD_DTCLab.md,72,76c92b66d4,,| 3–5 | `[0-9A-F]{3}` | Hex fault code (uppercase only) |
-C0205,docs/LLD_DTCLab.md,75,f7a2a38a33,,"lowercase (`p0171`), too short (`P017`), too long (`P01711`), wrong system byte (`X0171`),"
-C0206,docs/LLD_DTCLab.md,76,f8dc14b6d3,,lowercase hex (`P0a71`).
-C0207,docs/LLD_DTCLab.md,80,2b9b254f2d,NON_DOMAIN,## 2. Historical Context Classifier — Exact Boundary Values
-C0208,docs/LLD_DTCLab.md,82,504c06fb3e,NON_DOMAIN,Source: `DTC_VOCABULARY.md §9`. All comparisons are **strict inequalities**.
-C0209,docs/LLD_DTCLab.md,86,ce357c2dd8,,| `ECT == 60.0` | boundary | NOT COLD (exclusive) |
-C0210,docs/LLD_DTCLab.md,87,08b6e4cdc6,,| `ECT == 59.9` | | COLD_START_TRANSIT_FAULT |
-C0211,docs/LLD_DTCLab.md,88,8871aecf02,,| `RPM == 1000` | boundary | NOT HISTORICAL_IDLE |
-C0212,docs/LLD_DTCLab.md,89,8315f496b0,,| `RPM == 999 AND load == 24.9` | | HISTORICAL_IDLE_FAULT |
-C0213,docs/LLD_DTCLab.md,90,7f4f640927,,| `RPM == 2000` | boundary | NOT HISTORICAL_LOAD |
-C0214,docs/LLD_DTCLab.md,91,df6c8d02f3,,| `RPM == 2001 AND load == 45.1` | | HISTORICAL_LOAD_FAULT |
-C0215,docs/LLD_DTCLab.md,93,87a0ae4a98,,Priority 1 (cold) always dominates: `ECT < 60` returns `COLD_START_TRANSIT_FAULT` before idle/load
-C0216,docs/LLD_DTCLab.md,98,dd86b53c06,,## 3. Mode $06 Margin Tri-State — Exact Boundaries
-C0217,docs/LLD_DTCLab.md,103,0fba634cdb,NON_DOMAIN,Source: `DTC_VOCABULARY.md §7`.
-C0218,docs/LLD_DTCLab.md,106,7f220d3648,,def classify_margin(margin_pct: float) -> Mode06MonitorState:
-C0219,docs/LLD_DTCLab.md,107,0ca83ad3d0,,if margin_pct <= 0:    return Mode06MonitorState.CRITICAL_FAIL
-C0220,docs/LLD_DTCLab.md,108,2c695e037f,,if margin_pct <= 15:   return Mode06MonitorState.PENDING_FAIL_MARGINAL
-C0221,docs/LLD_DTCLab.md,109,f2a5320362,,return Mode06MonitorState.PASSED
-C0222,docs/LLD_DTCLab.md,114,9f7b82c58b,,| `margin == 0.0` | CRITICAL_FAIL (boundary owned by fail side) |
-C0223,docs/LLD_DTCLab.md,115,48b46228cc,,| `margin == 0.001` | PENDING_FAIL_MARGINAL |
-C0224,docs/LLD_DTCLab.md,116,c446c27326,,| `margin == 15.0` | PENDING_FAIL_MARGINAL (inclusive) |
-C0225,docs/LLD_DTCLab.md,117,eeab3bdb81,,| `margin == 15.001` | PASSED |
-C0226,docs/LLD_DTCLab.md,118,63b2ef2302,,| `margin < 0` | CRITICAL_FAIL |
-C0227,docs/LLD_DTCLab.md,122,9150f44202,NON_DOMAIN,## 4. Freeze-Frame Symptom Flags — Exact Thresholds
-C0228,docs/LLD_DTCLab.md,124,5b8f094af4,NON_DOMAIN,Source: `DTC_VOCABULARY.md §12.3`.
-C0229,docs/LLD_DTCLab.md,128,6af87384cb,,ff_load_high_at_low_rpm      = (calculated_load_pct > 70) and (engine_rpm < 1500)
-C0230,docs/LLD_DTCLab.md,129,e4af27c903,,ff_ect_warmup                = coolant_temp_c < 60
-C0231,docs/LLD_DTCLab.md,130,ae4a81c038,,ff_iat_ect_biased            = (abs(intake_air_temp_c - coolant_temp_c) > 30) and (engine_rpm == 0)
-C0232,docs/LLD_DTCLab.md,131,fc6d644c9c,,ff_timing_retard_severe      = ignition_advance_deg < -10
-C0233,docs/LLD_DTCLab.md,133,ff8310bb4a,,ff_fuel_spark_cut_at_crank   = fuel_system_status == OL_FAULT and vehicle_speed_kmh == 0 and engine_rpm <= 180
-C0234,docs/LLD_DTCLab.md,136,02afbd180d,,"Thresholds are strict (`<`, `>`) except `engine_rpm == 0` (equality). `ff_ect_warmup` and the"
-C0235,docs/LLD_DTCLab.md,137,6dd0b09c8c,,historical-context cold gate share the `< 60` boundary.
-C0236,docs/LLD_DTCLab.md,141,e9d54a95fd,NON_DOMAIN,## 5. DTC Confidence Weights — Exact Values
-C0237,docs/LLD_DTCLab.md,143,88f00d1ec6,NON_DOMAIN,Source: `DTC_VOCABULARY.md §16`. Consumed by COMLab aggregator **and** by `ranking.py`
-C0238,docs/LLD_DTCLab.md,144,14ba602bfe,,(Phase-2 scorer). Not read by any `core/` module.
-C0239,docs/LLD_DTCLab.md,148,a821ed7a9b,,"""confirmed"": 1.0, ""permanent"": 1.0, ""pending"": 0.5,"
-C0240,docs/LLD_DTCLab.md,149,fd82363b82,,"""mode06_critical_fail"": 0.7, ""mode06_marginal"": 0.4, ""mode06_passed"": 0.0,"
-C0241,docs/LLD_DTCLab.md,157,2ef693d7ad,NON_DOMAIN,## 6. MID Key Pattern — Exact Regex
-C0242,docs/LLD_DTCLab.md,159,3446aba94c,NON_DOMAIN,Source: `DTC_VOCABULARY.md §13.1`.
-C0243,docs/LLD_DTCLab.md,162,5bcdeb0b12,,"MID_KEY_PATTERN: str = r""^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$"""
-C0244,docs/LLD_DTCLab.md,165,97e4752cf8,,"Valid: `""MID_A2_TID_0B""`, `""MID_21_TID_81""`. Invalid: lowercase, missing TID, TID too long, extra"
-C0245,docs/LLD_DTCLab.md,166,f316bc081b,,"chars. MID hex is extracted by `mid_key.split(""_"")[1]`."
-C0246,docs/LLD_DTCLab.md,170,93d7a9ff22,NON_DOMAIN,## 7. DNA-Gate Dispatch — `_check_high_confidence_gate`
-C0247,docs/LLD_DTCLab.md,172,cd11aa74c5,NON_DOMAIN,Source: `DTC_VOCABULARY.md §4.1`. Reached only on `confidence == HIGH`.
-C0248,docs/LLD_DTCLab.md,178,6fc90aa205,NON_DOMAIN,return emissions.has_catalyst                 # wiki: §4.1
-C0249,docs/LLD_DTCLab.md,180,c9aa23f62c,NON_DOMAIN,return emissions.egr_equipped                 # wiki: §4.1
-C0250,docs/LLD_DTCLab.md,186,dc00e9183e,NON_DOMAIN,§3). Unknown gate names fail **open** (emit) and log a warning.
-C0251,docs/LLD_DTCLab.md,190,70a56d772b,NON_DOMAIN,## 8. RoutingTagMapper — Output Ordering
-C0252,docs/LLD_DTCLab.md,202,f5525d5a86,,Deterministic regardless of DTC input order — `StrEnum` preserves definition order. Step 5b
-C0253,docs/LLD_DTCLab.md,208,18c0dd1bba,,## 9. LRU Cache — Mode $06 Dictionary
-C0254,docs/LLD_DTCLab.md,211,a56f65ea41,,@functools.lru_cache(maxsize=4)
-C0255,docs/LLD_DTCLab.md,213,588ba39f29,,"with open(path, encoding=""utf-8"") as fh:"
-C0256,docs/LLD_DTCLab.md,217,53aa95a1e6,,`maxsize=4` = at most 4 distinct paths cached. In practice one path
-C0257,docs/LLD_DTCLab.md,218,cea1fa95db,,"(`mode_06_hex_dictionary.json`). `_lookup_component` returns `""UNKNOWN""` when the MID hex is"
-C0258,docs/LLD_DTCLab.md,220,393ead76ec,,2-hex MIDs so they never collide.
-C0259,docs/LLD_DTCLab.md,224,f383d65455,NON_DOMAIN,## 10. Config Path Resolution
-C0260,docs/LLD_DTCLab.md,235,81551801e3,NON_DOMAIN,## 11. Error Contracts
-C0261,docs/LLD_DTCLab.md,254,e44c2d54ea,NON_DOMAIN,## 12. POA_HISTORY Injection — Exact Contract (COMLab side)
-C0262,docs/LLD_DTCLab.md,256,a7a27ccfb7,NON_DOMAIN,Source: T-FX-3. `POA_HISTORY` is **never** produced inside DTCLab.
-C0263,docs/LLD_DTCLab.md,271,39f0f9ed03,NON_DOMAIN,## 13. `AirMeteringStrategy` and `ResolvedHorizon` Divergence
-C0264,docs/LLD_DTCLab.md,288,0e225c2289,,## 14. Cross-Field Coolant/Fluid Signatures (step 5b)
-C0265,docs/LLD_DTCLab.md,290,3a01713a8d,NON_DOMAIN,Source: `CoolantLeakSig.md §4` (`evaluate_coolant_dtc_context`).
-C0266,docs/LLD_DTCLab.md,293,e0f6959333,,"if dtc_code in (""P0128"", ""P0117"") and fuel_status == FuelSystemStatus.OL_FAULT:"
-C0267,docs/LLD_DTCLab.md,295,2ab3a98fc5,,"if dtc_code.startswith(""P030"") and fuel_status == FuelSystemStatus.CL and coolant_evidence:  # dormant: no production caller passes coolant_evidence=True (T-AUD-762)"
-C0268,docs/LLD_DTCLab.md,305,659a0448ff,,## 15. Phase-2 Scorer Boundaries (`ranking.py`)
-C0269,docs/LLD_DTCLab.md,310,8d71f02f38,,weight == 1.0  (confirmed/permanent)     → DEFINITIVE
-C0270,docs/LLD_DTCLab.md,311,101c9d0317,,weight == 0.5  (pending)                  → INDICATIVE
-C0271,docs/LLD_DTCLab.md,312,c54929dc87,,"weight ∈ {0.7, 0.4} (critical/marginal)   → MONITOR_WEAK"
-C0272,docs/LLD_DTCLab.md,313,2638647b45,,"else (0.0, passed)                        → MONITOR_PASS"
-C0273,docs/LLD_DTCLab.md,316,467193a41a,NON_DOMAIN,### DNA confidence factor (`§14.2`)
-C0274,docs/LLD_DTCLab.md,319,08916b8e95,,_DNA_FACTOR_HIGH = 1.0    # gate holds; full confidence
-C0275,docs/LLD_DTCLab.md,320,bfea37d2ae,,_DNA_FACTOR_PARTIAL = 0.7 # logged downgrade
-C0276,docs/LLD_DTCLab.md,321,4f1c43f371,,_DNA_FACTOR_NONE = 0.5    # pure DTC-pattern (dna_view None ≡ NONE)
-C0277,docs/LLD_DTCLab.md,324,dacc677c40,,Applied to DNA-gated families only; ungated families multiply by 1.0.
-C0278,docs/LLD_DTCLab.md,330,f319dfa3b0,,"confidence     = min(max(raw_confidence, 0.0), 1.0)      # classify_top3 — unit-interval clamp only"
-C0279,docs/LLD_DTCLab.md,333,332da63a73,,No family-keyed or tier-keyed ceiling constant (DESIGN §6). No sum-1 normalisation — COMLab
-C0280,docs/LLD_DTCLab.md,334,470f471dd9,,"`combine()` owns that (DESIGN §4). Sort key throughout: `(-confidence, family)`; `classify_top3`"
-C0281,docs/LLD_DTCLab.md,335,ffd1fdfe53,,returns at most 3 deduplicated families.
-C0282,docs/LLD_DTCLab.md,339,4cfc7cb319,NON_DOMAIN,## 16. Error Types and Codes
-C0283,docs/LLD_DTCLab.md,345,96b67358bc,,"| `ValueError` | Invalid mode string (`""$03""`, `""$07""`, `""$0A""` only); invalid MID key |"
-C0284,docs/LLD_DTCLab.md,346,e02d5cb829,,"| Pydantic `ValidationError` | `DTCLabPayload` field constraint; error codes `ERR-CONTRACT-001`, `ERR-CONTRACT-002` |"
-C0285,docs/LLD_DTCLab.md,350,20bab2f646,NON_DOMAIN,## 17. Forbidden Patterns (DTCLab-specific)
-C0286,docs/LLD_DTCLab.md,357,ceacbcf57f,,| `secondary_air_equipped` / `SAI_HISTORY` | Dropped from 4DLab (`wiki §11.4`); must not reappear |
-C0287,docs/LLD_DTCLab.md,358,0be2171cb9,,| Diesel-specific DTC patterns | `PRD_4D_App.md §5` scope exclusion |
+C0187,docs/LLD_DTCLab.md,17,b558d6f76c,,"- ""labs/dtclab/dtclab/schemas/mode06_result.py"""
+C0188,docs/LLD_DTCLab.md,19,fac25c566b,,"- ""labs/dtclab/dtclab/config/mode_06_hex_dictionary.json"""
+C0189,docs/LLD_DTCLab.md,24,0e2b1c7922,,"- ""comlab: labs/comlab/comlab/core/perception_contradiction.py rich_dtc_present (P0172/P0175) gate"""
+C0190,docs/LLD_DTCLab.md,30,c9f0931f1c,,"- ""labs/dtclab/tests/unit/test_mode06_evaluator.py"""
+C0192,docs/LLD_DTCLab.md,41,2038ee02f8,NON_DOMAIN,**PRD Baseline:** PRD_DTCLab v2.0
+C0193,docs/LLD_DTCLab.md,42,dcfe417b46,NON_DOMAIN,**HLD / DLD Reference:** HLD_DTCLab v2.0 / DLD_DTCLab v2.0
+C0194,docs/LLD_DTCLab.md,43,8f762e7272,,**Version:** 2.0
+C0195,docs/LLD_DTCLab.md,44,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
+C0196,docs/LLD_DTCLab.md,48,9cf20d0b72,NON_DOMAIN,> **v2.0 reconciliation note.** Reconciled to shipped `dtclab/`. Material changes from v1.0:
+C0197,docs/LLD_DTCLab.md,50,11e8509caf,NON_DOMAIN,"> (`egr_equipped`, `has_catalyst`; no `secondary_air_equipped`, §7); `RoutingTagMapper.map` returns enum-definition order via a"
+C0198,docs/LLD_DTCLab.md,51,1b9141722a,,> comprehension (§8); the Phase-2 scorer boundaries (§15) were retired by T-AUD-693.
+C0199,docs/LLD_DTCLab.md,55,563c6fd128,NON_DOMAIN,## 1. DTC Format Regex — Exact String
+C0200,docs/LLD_DTCLab.md,57,f93b155d94,NON_DOMAIN,"Source: `DTC_VOCABULARY.md §2.3, §10`."
+C0201,docs/LLD_DTCLab.md,60,a81b467e8e,,"DTC_REGEX: Final[str] = r""^[BCPU][0-3][0-9A-F]{3}$"""
+C0202,docs/LLD_DTCLab.md,65,67fb4c98d9,,"| 1 | `[BCPU]` | System: Body, Chassis, Powertrain, Network/Unknown |"
+C0203,docs/LLD_DTCLab.md,66,9dbc82e498,,"| 2 | `[0-3]` | Sub-category: 0=SAE/generic, 1=mfr-specific, 2=SAE reserved, 3=mfr-specific |"
+C0204,docs/LLD_DTCLab.md,67,76c92b66d4,,| 3–5 | `[0-9A-F]{3}` | Hex fault code (uppercase only) |
+C0205,docs/LLD_DTCLab.md,70,f7a2a38a33,,"lowercase (`p0171`), too short (`P017`), too long (`P01711`), wrong system byte (`X0171`),"
+C0206,docs/LLD_DTCLab.md,71,f8dc14b6d3,,lowercase hex (`P0a71`).
+C0207,docs/LLD_DTCLab.md,75,2b9b254f2d,NON_DOMAIN,## 2. Historical Context Classifier — Exact Boundary Values
+C0208,docs/LLD_DTCLab.md,77,504c06fb3e,NON_DOMAIN,Source: `DTC_VOCABULARY.md §9`. All comparisons are **strict inequalities**.
+C0209,docs/LLD_DTCLab.md,81,ce357c2dd8,,| `ECT == 60.0` | boundary | NOT COLD (exclusive) |
+C0210,docs/LLD_DTCLab.md,82,08b6e4cdc6,,| `ECT == 59.9` | | COLD_START_TRANSIT_FAULT |
+C0211,docs/LLD_DTCLab.md,83,8871aecf02,,| `RPM == 1000` | boundary | NOT HISTORICAL_IDLE |
+C0212,docs/LLD_DTCLab.md,84,8315f496b0,,| `RPM == 999 AND load == 24.9` | | HISTORICAL_IDLE_FAULT |
+C0213,docs/LLD_DTCLab.md,85,7f4f640927,,| `RPM == 2000` | boundary | NOT HISTORICAL_LOAD |
+C0214,docs/LLD_DTCLab.md,86,df6c8d02f3,,| `RPM == 2001 AND load == 45.1` | | HISTORICAL_LOAD_FAULT |
+C0215,docs/LLD_DTCLab.md,88,87a0ae4a98,,Priority 1 (cold) always dominates: `ECT < 60` returns `COLD_START_TRANSIT_FAULT` before idle/load
+C0216,docs/LLD_DTCLab.md,93,dd86b53c06,,## 3. Mode $06 Margin Tri-State — Exact Boundaries
+C0217,docs/LLD_DTCLab.md,98,0fba634cdb,NON_DOMAIN,Source: `DTC_VOCABULARY.md §7`.
+C0218,docs/LLD_DTCLab.md,101,7f220d3648,,def classify_margin(margin_pct: float) -> Mode06MonitorState:
+C0219,docs/LLD_DTCLab.md,102,0ca83ad3d0,,if margin_pct <= 0:    return Mode06MonitorState.CRITICAL_FAIL
+C0220,docs/LLD_DTCLab.md,103,2c695e037f,,if margin_pct <= 15:   return Mode06MonitorState.PENDING_FAIL_MARGINAL
+C0221,docs/LLD_DTCLab.md,104,f2a5320362,,return Mode06MonitorState.PASSED
+C0222,docs/LLD_DTCLab.md,109,9f7b82c58b,,| `margin == 0.0` | CRITICAL_FAIL (boundary owned by fail side) |
+C0223,docs/LLD_DTCLab.md,110,48b46228cc,,| `margin == 0.001` | PENDING_FAIL_MARGINAL |
+C0224,docs/LLD_DTCLab.md,111,c446c27326,,| `margin == 15.0` | PENDING_FAIL_MARGINAL (inclusive) |
+C0225,docs/LLD_DTCLab.md,112,eeab3bdb81,,| `margin == 15.001` | PASSED |
+C0226,docs/LLD_DTCLab.md,113,63b2ef2302,,| `margin < 0` | CRITICAL_FAIL |
+C0227,docs/LLD_DTCLab.md,117,9150f44202,NON_DOMAIN,## 4. Freeze-Frame Symptom Flags — Exact Thresholds
+C0228,docs/LLD_DTCLab.md,119,5b8f094af4,NON_DOMAIN,Source: `DTC_VOCABULARY.md §12.3`.
+C0229,docs/LLD_DTCLab.md,123,6af87384cb,,ff_load_high_at_low_rpm      = (calculated_load_pct > 70) and (engine_rpm < 1500)
+C0230,docs/LLD_DTCLab.md,124,e4af27c903,,ff_ect_warmup                = coolant_temp_c < 60
+C0231,docs/LLD_DTCLab.md,125,ae4a81c038,,ff_iat_ect_biased            = (abs(intake_air_temp_c - coolant_temp_c) > 30) and (engine_rpm == 0)
+C0232,docs/LLD_DTCLab.md,126,fc6d644c9c,,ff_timing_retard_severe      = ignition_advance_deg < -10
+C0233,docs/LLD_DTCLab.md,128,ff8310bb4a,,ff_fuel_spark_cut_at_crank   = fuel_system_status == OL_FAULT and vehicle_speed_kmh == 0 and engine_rpm <= 180
+C0234,docs/LLD_DTCLab.md,131,02afbd180d,,"Thresholds are strict (`<`, `>`) except `engine_rpm == 0` (equality). `ff_ect_warmup` and the"
+C0235,docs/LLD_DTCLab.md,132,6dd0b09c8c,,historical-context cold gate share the `< 60` boundary.
+C0236,docs/LLD_DTCLab.md,136,e9d54a95fd,NON_DOMAIN,## 5. DTC Confidence Weights — Exact Values
+C0237,docs/LLD_DTCLab.md,138,dcaee5a507,NON_DOMAIN,Source: `DTC_VOCABULARY.md §16`. Consumed by COMLab aggregator (`ranking.py` / Phase-2 scorer retired by T-AUD-693). Not read by any `core/` module.
+C0239,docs/LLD_DTCLab.md,142,a821ed7a9b,,"""confirmed"": 1.0, ""permanent"": 1.0, ""pending"": 0.5,"
+C0240,docs/LLD_DTCLab.md,143,fd82363b82,,"""mode06_critical_fail"": 0.7, ""mode06_marginal"": 0.4, ""mode06_passed"": 0.0,"
+C0241,docs/LLD_DTCLab.md,151,2ef693d7ad,NON_DOMAIN,## 6. MID Key Pattern — Exact Regex
+C0242,docs/LLD_DTCLab.md,153,3446aba94c,NON_DOMAIN,Source: `DTC_VOCABULARY.md §13.1`.
+C0243,docs/LLD_DTCLab.md,156,5bcdeb0b12,,"MID_KEY_PATTERN: str = r""^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$"""
+C0244,docs/LLD_DTCLab.md,159,97e4752cf8,,"Valid: `""MID_A2_TID_0B""`, `""MID_21_TID_81""`. Invalid: lowercase, missing TID, TID too long, extra"
+C0245,docs/LLD_DTCLab.md,160,f316bc081b,,"chars. MID hex is extracted by `mid_key.split(""_"")[1]`."
+C0246,docs/LLD_DTCLab.md,164,93d7a9ff22,NON_DOMAIN,## 7. DNA-Gate Dispatch — `_check_high_confidence_gate`
+C0247,docs/LLD_DTCLab.md,166,cd11aa74c5,NON_DOMAIN,Source: `DTC_VOCABULARY.md §4.1`. Reached only on `confidence == HIGH`.
+C0248,docs/LLD_DTCLab.md,172,6fc90aa205,NON_DOMAIN,return emissions.has_catalyst                 # wiki: §4.1
+C0249,docs/LLD_DTCLab.md,174,c9aa23f62c,NON_DOMAIN,return emissions.egr_equipped                 # wiki: §4.1
+C0250,docs/LLD_DTCLab.md,180,dc00e9183e,NON_DOMAIN,§3). Unknown gate names fail **open** (emit) and log a warning.
+C0251,docs/LLD_DTCLab.md,184,70a56d772b,NON_DOMAIN,## 8. RoutingTagMapper — Output Ordering
+C0252,docs/LLD_DTCLab.md,196,f5525d5a86,,Deterministic regardless of DTC input order — `StrEnum` preserves definition order. Step 5b
+C0253,docs/LLD_DTCLab.md,202,18c0dd1bba,,## 9. LRU Cache — Mode $06 Dictionary
+C0254,docs/LLD_DTCLab.md,205,a56f65ea41,,@functools.lru_cache(maxsize=4)
+C0255,docs/LLD_DTCLab.md,207,588ba39f29,,"with open(path, encoding=""utf-8"") as fh:"
+C0256,docs/LLD_DTCLab.md,211,53aa95a1e6,,`maxsize=4` = at most 4 distinct paths cached. In practice one path
+C0257,docs/LLD_DTCLab.md,212,cea1fa95db,,"(`mode_06_hex_dictionary.json`). `_lookup_component` returns `""UNKNOWN""` when the MID hex is"
+C0258,docs/LLD_DTCLab.md,214,393ead76ec,,2-hex MIDs so they never collide.
+C0259,docs/LLD_DTCLab.md,218,f383d65455,NON_DOMAIN,## 10. Config Path Resolution
+C0260,docs/LLD_DTCLab.md,229,81551801e3,NON_DOMAIN,## 11. Error Contracts
+C0261,docs/LLD_DTCLab.md,248,e44c2d54ea,NON_DOMAIN,## 12. POA_HISTORY Injection — Exact Contract (COMLab side)
+C0262,docs/LLD_DTCLab.md,250,a7a27ccfb7,NON_DOMAIN,Source: T-FX-3. `POA_HISTORY` is **never** produced inside DTCLab.
+C0263,docs/LLD_DTCLab.md,265,39f0f9ed03,NON_DOMAIN,## 13. `AirMeteringStrategy` and `ResolvedHorizon` Divergence
+C0264,docs/LLD_DTCLab.md,282,0e225c2289,,## 14. Cross-Field Coolant/Fluid Signatures (step 5b)
+C0265,docs/LLD_DTCLab.md,284,3a01713a8d,NON_DOMAIN,Source: `CoolantLeakSig.md §4` (`evaluate_coolant_dtc_context`).
+C0266,docs/LLD_DTCLab.md,287,e0f6959333,,"if dtc_code in (""P0128"", ""P0117"") and fuel_status == FuelSystemStatus.OL_FAULT:"
+C0267,docs/LLD_DTCLab.md,289,2ab3a98fc5,,"if dtc_code.startswith(""P030"") and fuel_status == FuelSystemStatus.CL and coolant_evidence:  # dormant: no production caller passes coolant_evidence=True (T-AUD-762)"
+C0268,docs/LLD_DTCLab.md,299,c0ea0ac945,,## 15. Phase-2 Scorer Boundaries (`ranking.py`) — retired by T-AUD-693
+C0282,docs/LLD_DTCLab.md,305,4cfc7cb319,NON_DOMAIN,## 16. Error Types and Codes
+C0283,docs/LLD_DTCLab.md,311,96b67358bc,,"| `ValueError` | Invalid mode string (`""$03""`, `""$07""`, `""$0A""` only); invalid MID key |"
+C0284,docs/LLD_DTCLab.md,312,e02d5cb829,,"| Pydantic `ValidationError` | `DTCLabPayload` field constraint; error codes `ERR-CONTRACT-001`, `ERR-CONTRACT-002` |"
+C0285,docs/LLD_DTCLab.md,316,20bab2f646,NON_DOMAIN,## 17. Forbidden Patterns (DTCLab-specific)
+C0286,docs/LLD_DTCLab.md,323,ceacbcf57f,,| `secondary_air_equipped` / `SAI_HISTORY` | Dropped from 4DLab (`wiki §11.4`); must not reappear |
+C0287,docs/LLD_DTCLab.md,324,0be2171cb9,,| Diesel-specific DTC patterns | `PRD_4D_App.md §5` scope exclusion |
 C0288,docs/DLD_DTCLab.md,9,52ab10982b,,"- ""labs/dtclab/dtclab/core/mode06_evaluator.py"""
-C0289,docs/DLD_DTCLab.md,19,b558d6f76c,,"- ""labs/dtclab/dtclab/schemas/mode06_result.py"""
-C0290,docs/DLD_DTCLab.md,21,fac25c566b,,"- ""labs/dtclab/dtclab/config/mode_06_hex_dictionary.json"""
-C0291,docs/DLD_DTCLab.md,25,0e2b1c7922,,"- ""comlab: labs/comlab/comlab/core/perception_contradiction.py rich_dtc_present (P0172/P0175) gate"""
-C0292,docs/DLD_DTCLab.md,31,c9f0931f1c,,"- ""labs/dtclab/tests/unit/test_mode06_evaluator.py"""
-C0293,docs/DLD_DTCLab.md,33,49e6bbdcfe,,"- ""labs/dtclab/tests/unit/test_classify_top3.py"""
-C0294,docs/DLD_DTCLab.md,45,2038ee02f8,NON_DOMAIN,**PRD Baseline:** PRD_DTCLab v2.0
-C0295,docs/DLD_DTCLab.md,46,104e1f49e0,NON_DOMAIN,**HLD Reference:** HLD_DTCLab v2.0
-C0296,docs/DLD_DTCLab.md,47,8f762e7272,,**Version:** 2.0
-C0297,docs/DLD_DTCLab.md,48,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
-C0298,docs/DLD_DTCLab.md,50,d0b86a9900,NON_DOMAIN,> **v2.0 reconciliation note.** Reconciled to the shipped `dtclab/` package. Material
-C0299,docs/DLD_DTCLab.md,51,7fc56f24c2,,> changes from v1.0: `DTCRoutingTag` is **17** members (drop `SAI_HISTORY`; add
-C0300,docs/DLD_DTCLab.md,52,2faf4e1540,,"> `COOLANT_SYSTEM_MALFUNCTION`, `CYLINDER_FLUID_MISFIRE`); `DtcEmissionsView` has **2**"
-C0301,docs/DLD_DTCLab.md,53,a7f3465274,,> fields; **3** DNA-gated YAML entries; new package-root modules `family_map.py` and
-C0302,docs/DLD_DTCLab.md,54,21357cc3dd,NON_DOMAIN,> `ranking.py` documented (§15–§16).
-C0303,docs/DLD_DTCLab.md,58,32bbaa8860,NON_DOMAIN,## 1. Module Map
-C0304,docs/DLD_DTCLab.md,63,8337a12c8c,,├── family_map.py                        ← routing-tag → canonical-family map (Phase-2 input)
-C0305,docs/DLD_DTCLab.md,64,f687fe77a1,,├── ranking.py                           ← Phase-2 scorer (rank_candidates / classify_top3)
-C0306,docs/DLD_DTCLab.md,68,cfb7443033,,│   ├── freeze_frame_extractor.py        ← incl. evaluate_coolant_dtc_context (step 5b)
-C0307,docs/DLD_DTCLab.md,70,da250d71c2,,│   ├── mode06_evaluator.py
-C0308,docs/DLD_DTCLab.md,75,3e7b495cbd,,│   ├── mode06_result.py
-C0309,docs/DLD_DTCLab.md,79,ffc6897fb5,,├── mode_06_hex_dictionary.json
-C0310,docs/DLD_DTCLab.md,84,d7d66dc52b,,Phase-2 scorer is importable from `dtclab.ranking`; the Phase-2 scorer (`rank_candidates` / `classify_top3`) has no production caller: the composition does not call it (T-AUD-15).
-C0311,docs/DLD_DTCLab.md,88,dd1503e7a3,NON_DOMAIN,## 2. `schemas/vocabulary.py` — Enums and Constants
-C0312,docs/DLD_DTCLab.md,94,5ac5ac445a,,"| `DTCRoutingTag` | `LEAN_HISTORY`, `RICH_HISTORY`, `MISFIRE_HISTORY`, `CATALYST_HISTORY`, `EGR_HISTORY`, `O2_HISTORY`, `INJECTOR_HISTORY`, `VVT_HISTORY`, `EVAP_HISTORY`, `THERMAL_HISTORY`, `ECU_INTERNAL_HISTORY`, `POA_HISTORY`, `IDLE_CONTROL_HISTORY`, `BOOST_HISTORY`, `KNOCK_HISTORY`, `COOLANT_SYSTEM_MALFUNCTION`, `CYLINDER_FLUID_MISFIRE` (**17**) |"
-C0313,docs/DLD_DTCLab.md,95,5c5ecfd504,,"| `DTCSeverityClass` | `A`, `B`, `C`, `D` (SAE J2012) — enum only; no loader (reserved) |"
-C0314,docs/DLD_DTCLab.md,97,5eb72c4535,,"| `Mode06MonitorState` | `PASSED`, `PENDING_FAIL_MARGINAL`, `CRITICAL_FAIL`, `MONITOR_ABORTED` |"
-C0315,docs/DLD_DTCLab.md,104,1caf39417f,,"DTC_REGEX: Final[str] = r""^[BCPU][0-3][0-9A-F]{3}$""   # wiki: §2.3, §10"
-C0316,docs/DLD_DTCLab.md,107,350f20bcac,,"""confirmed"":            1.0,   # wiki: §16"
-C0317,docs/DLD_DTCLab.md,108,0ea2699014,,"""permanent"":            1.0,   # wiki: §16"
-C0318,docs/DLD_DTCLab.md,109,02488e4c23,,"""pending"":              0.5,   # wiki: §16"
-C0319,docs/DLD_DTCLab.md,110,9773b8e18c,,"""mode06_critical_fail"": 0.7,   # wiki: §16"
-C0320,docs/DLD_DTCLab.md,111,e270344073,,"""mode06_marginal"":      0.4,   # wiki: §16"
-C0321,docs/DLD_DTCLab.md,112,49379c0470,,"""mode06_passed"":        0.0,   # wiki: §16"
-C0322,docs/DLD_DTCLab.md,116,4bde80d1e0,,`DTC_CONFIDENCE_WEIGHTS` is consumed by COMLab's aggregator **and** by the Phase-2 scorer
-C0323,docs/DLD_DTCLab.md,121,d03845baad,NON_DOMAIN,## 3. `schemas/dna_view.py`
-C0324,docs/DLD_DTCLab.md,127,225aa87158,,"| `EuroEmissionCategory` | `EURO_1`–`EURO_7`, `UNKNOWN` | Local mirror (no `dnalab` import) |"
-C0325,docs/DLD_DTCLab.md,132,e2cf9528a6,,### `DtcEmissionsView` (3 fields)
-C0326,docs/DLD_DTCLab.md,140,86e70f620b,,> 4DLab (`wiki/11_proposals_register.md §11.4`): cold-start light-off (~260 °C) is unreadable at
-C0327,docs/DLD_DTCLab.md,141,0d2b6823e5,,> the ≥ 75 °C read-floor.
-C0328,docs/DLD_DTCLab.md,143,4dcf10daf1,,### `DtcLabDnaView` (8 fields)
-C0329,docs/DLD_DTCLab.md,150,e6e2a84613,,## 4. `schemas/payload.py` — `DTCLabPayload` (9 fields)
-C0330,docs/DLD_DTCLab.md,156,9ee33a0d8f,,| `confirmed_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Routing; OBD analytics gating |
-C0331,docs/DLD_DTCLab.md,157,562b781132,,| `pending_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Stored |
-C0332,docs/DLD_DTCLab.md,158,eee232e4f6,,| `permanent_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Stored |
-C0333,docs/DLD_DTCLab.md,159,81d853a4d6,,| `routing_tags` | `list[DTCRoutingTag]` | Valid member → `ERR-CONTRACT-002` | Fault-atlas routing; Phase-2 scorer seed |
-C0334,docs/DLD_DTCLab.md,160,a31dd31635,,"| `mode_06_monitors` | `dict[str, Mode06MonitorResult]` | Key matches `MID_KEY_PATTERN` | Confidence scoring |"
-C0335,docs/DLD_DTCLab.md,165,365000db86,,`_validate_monitor_keys` (Mode $06 keys).
-C0336,docs/DLD_DTCLab.md,169,658225436d,NON_DOMAIN,## 5. `schemas/freeze_frame.py` — `FreezeFrameRecord`
-C0337,docs/DLD_DTCLab.md,171,0e18cd3a17,,12 mandatory PIDs:
-C0338,docs/DLD_DTCLab.md,175,ccd4bbd2da,,"| `calculated_load_pct` | `float` | `[0, 100]` |"
-C0339,docs/DLD_DTCLab.md,176,1306f03dcf,,| `engine_rpm` | `int` | `≥ 0` |
-C0340,docs/DLD_DTCLab.md,178,eb35277e22,,| `short_term_ft1` | `float` | |
-C0341,docs/DLD_DTCLab.md,179,816c811d1f,,| `long_term_ft1` | `float` | |
-C0342,docs/DLD_DTCLab.md,180,e88a907a21,,| `manifold_pressure_kpa` | `float` | `≥ 0` |
-C0343,docs/DLD_DTCLab.md,181,bcfd9b8398,,| `vehicle_speed_kmh` | `int` | `≥ 0` |
-C0344,docs/DLD_DTCLab.md,184,3ff8334a31,,| `maf_gps` | `float` | `≥ 0` |
-C0345,docs/DLD_DTCLab.md,185,b3f3c624e5,,"| `throttle_pos_pct` | `float` | `[0, 100]` |"
-C0346,docs/DLD_DTCLab.md,188,506c4ab91f,,"7 optional extended PIDs: `short_term_ft2`, `long_term_ft2`, `o2_voltage_b1s1`,"
-C0347,docs/DLD_DTCLab.md,191,48677ce05b,,"7 derived symptom flags (all `bool`, default `False`): `ff_open_loop_at_fault`,"
-C0348,docs/DLD_DTCLab.md,197,0540f93309,,## 6. `schemas/mode06_result.py`
-C0349,docs/DLD_DTCLab.md,200,5bcdeb0b12,,"MID_KEY_PATTERN: str = r""^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$"""
-C0350,docs/DLD_DTCLab.md,203,b7b6f60547,,"`Mode06MonitorResult` (4 fields): `monitor_id` (pattern-validated), `state`"
-C0351,docs/DLD_DTCLab.md,204,60a708f525,,"(`Mode06MonitorState`), `margin_pct` (`float`), `target_component` (`str`)."
-C0352,docs/DLD_DTCLab.md,208,3185008b1a,NON_DOMAIN,## 7. `core/dtc_ingestion_gate.py`
-C0353,docs/DLD_DTCLab.md,213,9c112fe875,,"1. If mode not in (""$03"", ""$07"", ""$0A""): raise ValueError"
-C0354,docs/DLD_DTCLab.md,214,77ed232eef,NON_DOMAIN,2. For each code in codes:
-C0355,docs/DLD_DTCLab.md,216,119fd05bf0,NON_DOMAIN,3. Return codes unchanged (pass-through)
-C0356,docs/DLD_DTCLab.md,223,0932585338,NON_DOMAIN,## 8. `core/freeze_frame_extractor.py`
-C0357,docs/DLD_DTCLab.md,228,0c90e05f90,,1. Check all 12 mandatory keys — None or absent → FreezeFrameIncompleteError(missing=[...])
-C0358,docs/DLD_DTCLab.md,229,b75665d219,,"2. Pydantic construction with coercion: ""800"" → 800; ""OL_FAULT"" → FuelSystemStatus.OL_FAULT"
-C0359,docs/DLD_DTCLab.md,230,46ec0bc663,,3. Derive 6 symptom flags via model_copy(update={...}):
-C0360,docs/DLD_DTCLab.md,232,3f80ced5ee,,ff_load_high_at_low_rpm      ← calculated_load_pct > 70 AND engine_rpm < 1500
-C0361,docs/DLD_DTCLab.md,233,82db1a18cf,,ff_ect_warmup                ← coolant_temp_c < 60
-C0362,docs/DLD_DTCLab.md,234,a7b2c8178f,,ff_iat_ect_biased            ← (iat - ect) > 30 AND engine_rpm == 0
-C0363,docs/DLD_DTCLab.md,235,6175812f0b,,ff_timing_retard_severe      ← ignition_advance_deg < -10
-C0364,docs/DLD_DTCLab.md,237,f8f904836f,NON_DOMAIN,4. Return FreezeFrameRecord with flags populated
-C0365,docs/DLD_DTCLab.md,240,5ad9adaa17,,"### `evaluate_coolant_dtc_context(dtc_code, fuel_status) → str | None`  *(step 5b)*"
-C0366,docs/DLD_DTCLab.md,242,7218f9d44f,NON_DOMAIN,Cross-field coolant/fluid signature detector (CoolantLeakSig.md §4):
-C0367,docs/DLD_DTCLab.md,245,27f88d94cb,,"dtc_code in (""P0128"",""P0117"") AND fuel_status == OL_FAULT → ""COOLANT_SYSTEM_MALFUNCTION"""
-C0368,docs/DLD_DTCLab.md,246,542055ec03,,"dtc_code.startswith(""P030"")   AND fuel_status == CL AND coolant_evidence → ""CYLINDER_FLUID_MISFIRE""  # dormant: no production caller passes coolant_evidence=True (T-AUD-762)"
-C0369,docs/DLD_DTCLab.md,255,7f2246f7ef,NON_DOMAIN,## 9. `core/historical_context_classifier.py`
-C0370,docs/DLD_DTCLab.md,260,73ec969a02,,Priority 1: coolant_temp_c < 60                               → COLD_START_TRANSIT_FAULT
-C0371,docs/DLD_DTCLab.md,261,eb12ea4de4,,Priority 2: engine_rpm < 1000 AND calculated_load_pct < 30    → HISTORICAL_IDLE_FAULT
-C0372,docs/DLD_DTCLab.md,262,ef7f17a33f,,Priority 3: engine_rpm > 2000 AND calculated_load_pct > 70    → HISTORICAL_LOAD_FAULT
-C0373,docs/DLD_DTCLab.md,266,807991e7e8,NON_DOMAIN,All comparisons are strict inequalities. Source: `DTC_VOCABULARY.md §9`.
-C0374,docs/DLD_DTCLab.md,270,d0dd8f8f1c,,## 10. `core/mode06_evaluator.py`
-C0375,docs/DLD_DTCLab.md,272,11513aa9e6,,### `classify_margin(margin_pct: float) → Mode06MonitorState`
-C0376,docs/DLD_DTCLab.md,275,11c0786f51,,margin_pct ≤ 0    → CRITICAL_FAIL
-C0377,docs/DLD_DTCLab.md,276,b158d29495,,0 < margin ≤ 15   → PENDING_FAIL_MARGINAL
-C0378,docs/DLD_DTCLab.md,277,e41f16862e,,margin > 15       → PASSED
-C0379,docs/DLD_DTCLab.md,280,2ae152b6e5,,"### `evaluate_monitor(mid_key, margin_pct, dictionary_path) → Mode06MonitorResult`"
-C0380,docs/DLD_DTCLab.md,283,88e658bb32,NON_DOMAIN,1. Validate mid_key against MID_KEY_PATTERN → ValueError on miss
-C0381,docs/DLD_DTCLab.md,284,fb154459d3,NON_DOMAIN,2. state = MONITOR_ABORTED if monitor_incomplete else classify_margin(margin_pct)
-C0382,docs/DLD_DTCLab.md,285,178f8fbfe6,,"3. mid_hex = mid_key.split(""_"")[1]            # ""MID_21_TID_81"" → ""21"""
-C0383,docs/DLD_DTCLab.md,286,ad16e1291e,,4. dictionary = _load_dictionary(dictionary_path)   # @lru_cache(maxsize=4)
-C0384,docs/DLD_DTCLab.md,287,6e287f0091,NON_DOMAIN,"5. component = _lookup_component(mid_hex, dictionary)   # ""UNKNOWN"" if absent"
-C0385,docs/DLD_DTCLab.md,288,8f316158e6,,"6. Return Mode06MonitorResult(monitor_id, state, margin_pct, target_component)"
-C0386,docs/DLD_DTCLab.md,291,cfa34a8d0d,,"`_load_dictionary` uses `@functools.lru_cache(maxsize=4)`. Metadata keys (`_source_wiki`,"
-C0387,docs/DLD_DTCLab.md,292,cab39a6511,,`_description`) are absent from MID lookups because they are not valid 2-hex MIDs.
-C0388,docs/DLD_DTCLab.md,296,3567b2ec96,NON_DOMAIN,## 11. `core/routing_tag_mapper.py` — `RoutingTagMapper`
-C0389,docs/DLD_DTCLab.md,336,d697141c0a,NON_DOMAIN,## 12. `core/data_fusion_sanitizer.py` — `DataFusionSanitizer`
-C0390,docs/DLD_DTCLab.md,343,9e0d22bf9c,,"_MODE06_DICTIONARY_PATH = _CONFIG_DIR / ""mode_06_hex_dictionary.json"""
-C0391,docs/DLD_DTCLab.md,346,4b7e37755c,,"### `sanitize(raw_dtcs, raw_freeze_frame, raw_mode06, *, codes_cleared=False, active_mil=False, mil_flashing=False) → DTCLabPayload`"
-C0392,docs/DLD_DTCLab.md,348,0c4e33103a,,"Executes the pipeline (HLD §3), including **step 5b** (`evaluate_coolant_dtc_context` over each"
-C0393,docs/DLD_DTCLab.md,354,f4201382cf,,## 13. `family_map.py` — Routing-tag → canonical-family map  *(Phase-2 input)*
-C0394,docs/DLD_DTCLab.md,356,23bfd70609,,`CANONICAL_FAMILIES` is the 16-family set mirrored from COMLabSimple (no cross-lab import):
-C0395,docs/DLD_DTCLab.md,370,89658e40dc,,| `O2_HISTORY` | `sensor_fault` |
-C0396,docs/DLD_DTCLab.md,382,eaba03c7be,,## 14. `ranking.py` — Phase-2 scorer
-C0397,docs/DLD_DTCLab.md,386,0d175aa52e,,"`DEFINITIVE` (weight 1.0 — CONFIRMED/PERMANENT), `INDICATIVE` (0.5 — PENDING),"
-C0398,docs/DLD_DTCLab.md,387,2c6f468781,,"`MONITOR_WEAK` (0.7/0.4 — Mode $06 CRITICAL_FAIL/MARGINAL), `MONITOR_PASS` (0.0 — Mode $06 PASSED)."
-C0399,docs/DLD_DTCLab.md,393,ab8f9a21b0,NON_DOMAIN,### DNA confidence factors (`§14.2`)
-C0400,docs/DLD_DTCLab.md,395,3dfd5c7a27,,"`_DNA_FACTOR_HIGH = 1.0`, `_DNA_FACTOR_PARTIAL = 0.7`, `_DNA_FACTOR_NONE = 0.5`."
-C0401,docs/DLD_DTCLab.md,400,445596c074,NON_DOMAIN,1. Seed each family reachable from payload.routing_tags (via ROUTING_TAG_TO_FAMILY)
-C0402,docs/DLD_DTCLab.md,401,2f0f0f1e29,,at the PASSED weight (0.0).
-C0403,docs/DLD_DTCLab.md,402,ddc3f55108,,"2. DTC evidence: for confirmed(1.0)/permanent(1.0)/pending(0.5), match each DTC"
-C0404,docs/DLD_DTCLab.md,404,e6c09f13aa,,"3. Mode $06 evidence: global-max monitor weight across all monitors, applied to"
-C0405,docs/DLD_DTCLab.md,406,66e5a6c0f2,NON_DOMAIN,4. raw_confidence = max_weight × DNA factor (gated families only); no clamp.
-C0406,docs/DLD_DTCLab.md,407,9643d5adfd,NON_DOMAIN,"5. Sort by (-raw_confidence, family)."
-C0407,docs/DLD_DTCLab.md,410,d3a54ad21b,,"### `classify_top3(payload, *, dna_view=None) → list[tuple[str, float]]`"
-C0408,docs/DLD_DTCLab.md,412,8219b8c032,,"Clamps each `raw_confidence` to `[0,1]`, dedups families (keep max), re-sorts"
-C0409,docs/DLD_DTCLab.md,413,b5e1e7208a,,"`(-confidence, family)`, returns at most 3. **No sum-1 normalisation** — COMLab `combine()`"
-C0410,docs/DLD_DTCLab.md,414,7a72007185,,does fusion/normalisation (FU-1). No `LabResult` construction — that is the Wired adapter
-C0411,docs/DLD_DTCLab.md,415,3277c3266a,NON_DOMAIN,(`T-DTW-1`).
-C0412,docs/DLD_DTCLab.md,419,23590bebe6,NON_DOMAIN,## 15. `config/routing_tag_map.yaml` — Schema and DNA-Gated Entries
-C0413,docs/DLD_DTCLab.md,425,d2f0c38fd7,NON_DOMAIN,"source_wiki: ""DTC_VOCABULARY.md §15"""
-C0414,docs/DLD_DTCLab.md,429,c00935d4fb,,"**30 entries total — 27 ungated, 3 DNA-gated:**"
-C0415,docs/DLD_DTCLab.md,433,50821d51dd,,| `^P040[0-9]$` | `EGR_HISTORY` | `egr_equipped` |
-C0416,docs/DLD_DTCLab.md,434,daad4cba19,,| `^P0420$` | `CATALYST_HISTORY` | `has_catalyst` |
-C0417,docs/DLD_DTCLab.md,435,f397740fc5,,| `^P0430$` | `CATALYST_HISTORY` | `has_catalyst` |
-C0418,docs/DLD_DTCLab.md,438,ce1f9400fd,,the first is injected by COMLab (T-FX-3); the latter two come from step 5b
-C0419,docs/DLD_DTCLab.md,443,b4288a1e81,NON_DOMAIN,## 16. Test Coverage
-C0420,docs/DLD_DTCLab.md,447,5880c432cd,,"| `test_dtc_ingestion_gate.py` | valid/invalid codes, 3 modes, fail-on-first, empty list, unknown-mode `ValueError` |"
-C0421,docs/DLD_DTCLab.md,448,21e82d9ac2,,"| `test_freeze_frame_extractor.py` | 12-PID happy path, all 6 flags at boundary, missing PID error, extended PIDs, string coercion, Pydantic constraint failures |"
-C0422,docs/DLD_DTCLab.md,449,bd3c56b2a0,,"| `test_historical_context_classifier.py` | Priority order, ECT=60 boundary, both-conditions-required |"
-C0423,docs/DLD_DTCLab.md,450,2919e42f0c,,"| `test_mode06_evaluator.py` | margin boundaries, valid/invalid keys, component lookup, LRU-cache ≤ 1 open |"
-C0424,docs/DLD_DTCLab.md,452,8e2f8053c9,,"| `test_classify_top3.py` / `test_rank_candidates.py` | Phase-2 scorer: weight selection, DNA factor, clamp, dedup, top-3 ordering |"
-C0425,docs/DLD_DTCLab.md,454,d6daa8429c,,"| `test_payload.py` | Round-trip, JSON, malformed DTC, lowercase rejection, ERR-CONTRACT-001/002 |"
-C0426,docs/DLD_DTCLab.md,456,e91276aaa1,,"| `test_dna_view.py` | field sets (8 + 2), enum counts, drift guard, round-trips, import isolation |"
+C0289,docs/DLD_DTCLab.md,17,b558d6f76c,,"- ""labs/dtclab/dtclab/schemas/mode06_result.py"""
+C0290,docs/DLD_DTCLab.md,19,fac25c566b,,"- ""labs/dtclab/dtclab/config/mode_06_hex_dictionary.json"""
+C0291,docs/DLD_DTCLab.md,23,0e2b1c7922,,"- ""comlab: labs/comlab/comlab/core/perception_contradiction.py rich_dtc_present (P0172/P0175) gate"""
+C0292,docs/DLD_DTCLab.md,29,c9f0931f1c,,"- ""labs/dtclab/tests/unit/test_mode06_evaluator.py"""
+C0294,docs/DLD_DTCLab.md,40,2038ee02f8,NON_DOMAIN,**PRD Baseline:** PRD_DTCLab v2.0
+C0295,docs/DLD_DTCLab.md,41,104e1f49e0,NON_DOMAIN,**HLD Reference:** HLD_DTCLab v2.0
+C0296,docs/DLD_DTCLab.md,42,8f762e7272,,**Version:** 2.0
+C0297,docs/DLD_DTCLab.md,43,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
+C0298,docs/DLD_DTCLab.md,45,d0b86a9900,NON_DOMAIN,> **v2.0 reconciliation note.** Reconciled to the shipped `dtclab/` package. Material
+C0299,docs/DLD_DTCLab.md,46,7fc56f24c2,,> changes from v1.0: `DTCRoutingTag` is **17** members (drop `SAI_HISTORY`; add
+C0300,docs/DLD_DTCLab.md,47,2faf4e1540,,"> `COOLANT_SYSTEM_MALFUNCTION`, `CYLINDER_FLUID_MISFIRE`); `DtcEmissionsView` has **2**"
+C0301,docs/DLD_DTCLab.md,48,0ea9d593e5,,> fields; **3** DNA-gated YAML entries; former package-root modules `family_map.py` and `ranking.py` were retired by T-AUD-693 (COMLab's registry ranks the verdict).
+C0303,docs/DLD_DTCLab.md,52,32bbaa8860,NON_DOMAIN,## 1. Module Map
+C0304,docs/DLD_DTCLab.md,57,f2d2cd9297,,├── family_map.py                        ← retired by T-AUD-693 (COMLab's registry ranks the verdict)
+C0305,docs/DLD_DTCLab.md,58,47e5b92fdb,,├── ranking.py                           ← retired by T-AUD-693 (COMLab's registry ranks the verdict)
+C0306,docs/DLD_DTCLab.md,62,cfb7443033,,│   ├── freeze_frame_extractor.py        ← incl. evaluate_coolant_dtc_context (step 5b)
+C0307,docs/DLD_DTCLab.md,64,da250d71c2,,│   ├── mode06_evaluator.py
+C0308,docs/DLD_DTCLab.md,69,3e7b495cbd,,│   ├── mode06_result.py
+C0309,docs/DLD_DTCLab.md,73,ffc6897fb5,,├── mode_06_hex_dictionary.json
+C0310,docs/DLD_DTCLab.md,78,3bd66d7d3f,,The Phase-2 scorer (`rank_candidates` / `classify_top3`) was retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
+C0311,docs/DLD_DTCLab.md,82,dd1503e7a3,NON_DOMAIN,## 2. `schemas/vocabulary.py` — Enums and Constants
+C0312,docs/DLD_DTCLab.md,88,5ac5ac445a,,"| `DTCRoutingTag` | `LEAN_HISTORY`, `RICH_HISTORY`, `MISFIRE_HISTORY`, `CATALYST_HISTORY`, `EGR_HISTORY`, `O2_HISTORY`, `INJECTOR_HISTORY`, `VVT_HISTORY`, `EVAP_HISTORY`, `THERMAL_HISTORY`, `ECU_INTERNAL_HISTORY`, `POA_HISTORY`, `IDLE_CONTROL_HISTORY`, `BOOST_HISTORY`, `KNOCK_HISTORY`, `COOLANT_SYSTEM_MALFUNCTION`, `CYLINDER_FLUID_MISFIRE` (**17**) |"
+C0313,docs/DLD_DTCLab.md,89,5c5ecfd504,,"| `DTCSeverityClass` | `A`, `B`, `C`, `D` (SAE J2012) — enum only; no loader (reserved) |"
+C0314,docs/DLD_DTCLab.md,91,5eb72c4535,,"| `Mode06MonitorState` | `PASSED`, `PENDING_FAIL_MARGINAL`, `CRITICAL_FAIL`, `MONITOR_ABORTED` |"
+C0315,docs/DLD_DTCLab.md,98,1caf39417f,,"DTC_REGEX: Final[str] = r""^[BCPU][0-3][0-9A-F]{3}$""   # wiki: §2.3, §10"
+C0316,docs/DLD_DTCLab.md,101,350f20bcac,,"""confirmed"":            1.0,   # wiki: §16"
+C0317,docs/DLD_DTCLab.md,102,0ea2699014,,"""permanent"":            1.0,   # wiki: §16"
+C0318,docs/DLD_DTCLab.md,103,02488e4c23,,"""pending"":              0.5,   # wiki: §16"
+C0319,docs/DLD_DTCLab.md,104,9773b8e18c,,"""mode06_critical_fail"": 0.7,   # wiki: §16"
+C0320,docs/DLD_DTCLab.md,105,e270344073,,"""mode06_marginal"":      0.4,   # wiki: §16"
+C0321,docs/DLD_DTCLab.md,106,49379c0470,,"""mode06_passed"":        0.0,   # wiki: §16"
+C0322,docs/DLD_DTCLab.md,110,7e6884edfd,,`DTC_CONFIDENCE_WEIGHTS` is consumed by COMLab's aggregator (the Phase-2 scorer `ranking.py` was retired by T-AUD-693). No `core/` module reads it.
+C0323,docs/DLD_DTCLab.md,114,d03845baad,NON_DOMAIN,## 3. `schemas/dna_view.py`
+C0324,docs/DLD_DTCLab.md,120,225aa87158,,"| `EuroEmissionCategory` | `EURO_1`–`EURO_7`, `UNKNOWN` | Local mirror (no `dnalab` import) |"
+C0325,docs/DLD_DTCLab.md,125,e2cf9528a6,,### `DtcEmissionsView` (3 fields)
+C0326,docs/DLD_DTCLab.md,133,86e70f620b,,> 4DLab (`wiki/11_proposals_register.md §11.4`): cold-start light-off (~260 °C) is unreadable at
+C0327,docs/DLD_DTCLab.md,134,0d2b6823e5,,> the ≥ 75 °C read-floor.
+C0328,docs/DLD_DTCLab.md,136,4dcf10daf1,,### `DtcLabDnaView` (8 fields)
+C0329,docs/DLD_DTCLab.md,143,e6e2a84613,,## 4. `schemas/payload.py` — `DTCLabPayload` (9 fields)
+C0330,docs/DLD_DTCLab.md,149,9ee33a0d8f,,| `confirmed_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Routing; OBD analytics gating |
+C0331,docs/DLD_DTCLab.md,150,562b781132,,| `pending_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Stored |
+C0332,docs/DLD_DTCLab.md,151,eee232e4f6,,| `permanent_dtcs` | `list[str]` | `DTC_REGEX` per item → `ERR-CONTRACT-001` | Stored |
+C0333,docs/DLD_DTCLab.md,152,f4f20f6934,,| `routing_tags` | `list[DTCRoutingTag]` | Valid member → `ERR-CONTRACT-002` | Fault-atlas routing (Phase-2 scorer retired by T-AUD-693) |
+C0334,docs/DLD_DTCLab.md,153,a31dd31635,,"| `mode_06_monitors` | `dict[str, Mode06MonitorResult]` | Key matches `MID_KEY_PATTERN` | Confidence scoring |"
+C0335,docs/DLD_DTCLab.md,158,365000db86,,`_validate_monitor_keys` (Mode $06 keys).
+C0336,docs/DLD_DTCLab.md,162,658225436d,NON_DOMAIN,## 5. `schemas/freeze_frame.py` — `FreezeFrameRecord`
+C0337,docs/DLD_DTCLab.md,164,0e18cd3a17,,12 mandatory PIDs:
+C0338,docs/DLD_DTCLab.md,168,ccd4bbd2da,,"| `calculated_load_pct` | `float` | `[0, 100]` |"
+C0339,docs/DLD_DTCLab.md,169,1306f03dcf,,| `engine_rpm` | `int` | `≥ 0` |
+C0340,docs/DLD_DTCLab.md,171,eb35277e22,,| `short_term_ft1` | `float` | |
+C0341,docs/DLD_DTCLab.md,172,816c811d1f,,| `long_term_ft1` | `float` | |
+C0342,docs/DLD_DTCLab.md,173,e88a907a21,,| `manifold_pressure_kpa` | `float` | `≥ 0` |
+C0343,docs/DLD_DTCLab.md,174,bcfd9b8398,,| `vehicle_speed_kmh` | `int` | `≥ 0` |
+C0344,docs/DLD_DTCLab.md,177,3ff8334a31,,| `maf_gps` | `float` | `≥ 0` |
+C0345,docs/DLD_DTCLab.md,178,b3f3c624e5,,"| `throttle_pos_pct` | `float` | `[0, 100]` |"
+C0346,docs/DLD_DTCLab.md,181,506c4ab91f,,"7 optional extended PIDs: `short_term_ft2`, `long_term_ft2`, `o2_voltage_b1s1`,"
+C0347,docs/DLD_DTCLab.md,184,48677ce05b,,"7 derived symptom flags (all `bool`, default `False`): `ff_open_loop_at_fault`,"
+C0348,docs/DLD_DTCLab.md,190,0540f93309,,## 6. `schemas/mode06_result.py`
+C0349,docs/DLD_DTCLab.md,193,5bcdeb0b12,,"MID_KEY_PATTERN: str = r""^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$"""
+C0350,docs/DLD_DTCLab.md,196,b7b6f60547,,"`Mode06MonitorResult` (4 fields): `monitor_id` (pattern-validated), `state`"
+C0351,docs/DLD_DTCLab.md,197,60a708f525,,"(`Mode06MonitorState`), `margin_pct` (`float`), `target_component` (`str`)."
+C0352,docs/DLD_DTCLab.md,201,3185008b1a,NON_DOMAIN,## 7. `core/dtc_ingestion_gate.py`
+C0353,docs/DLD_DTCLab.md,206,9c112fe875,,"1. If mode not in (""$03"", ""$07"", ""$0A""): raise ValueError"
+C0354,docs/DLD_DTCLab.md,207,77ed232eef,NON_DOMAIN,2. For each code in codes:
+C0355,docs/DLD_DTCLab.md,209,119fd05bf0,NON_DOMAIN,3. Return codes unchanged (pass-through)
+C0356,docs/DLD_DTCLab.md,216,0932585338,NON_DOMAIN,## 8. `core/freeze_frame_extractor.py`
+C0357,docs/DLD_DTCLab.md,221,0c90e05f90,,1. Check all 12 mandatory keys — None or absent → FreezeFrameIncompleteError(missing=[...])
+C0358,docs/DLD_DTCLab.md,222,b75665d219,,"2. Pydantic construction with coercion: ""800"" → 800; ""OL_FAULT"" → FuelSystemStatus.OL_FAULT"
+C0359,docs/DLD_DTCLab.md,223,46ec0bc663,,3. Derive 6 symptom flags via model_copy(update={...}):
+C0360,docs/DLD_DTCLab.md,225,3f80ced5ee,,ff_load_high_at_low_rpm      ← calculated_load_pct > 70 AND engine_rpm < 1500
+C0361,docs/DLD_DTCLab.md,226,82db1a18cf,,ff_ect_warmup                ← coolant_temp_c < 60
+C0362,docs/DLD_DTCLab.md,227,a7b2c8178f,,ff_iat_ect_biased            ← (iat - ect) > 30 AND engine_rpm == 0
+C0363,docs/DLD_DTCLab.md,228,6175812f0b,,ff_timing_retard_severe      ← ignition_advance_deg < -10
+C0364,docs/DLD_DTCLab.md,230,f8f904836f,NON_DOMAIN,4. Return FreezeFrameRecord with flags populated
+C0365,docs/DLD_DTCLab.md,233,5ad9adaa17,,"### `evaluate_coolant_dtc_context(dtc_code, fuel_status) → str | None`  *(step 5b)*"
+C0366,docs/DLD_DTCLab.md,235,7218f9d44f,NON_DOMAIN,Cross-field coolant/fluid signature detector (CoolantLeakSig.md §4):
+C0367,docs/DLD_DTCLab.md,238,27f88d94cb,,"dtc_code in (""P0128"",""P0117"") AND fuel_status == OL_FAULT → ""COOLANT_SYSTEM_MALFUNCTION"""
+C0368,docs/DLD_DTCLab.md,239,542055ec03,,"dtc_code.startswith(""P030"")   AND fuel_status == CL AND coolant_evidence → ""CYLINDER_FLUID_MISFIRE""  # dormant: no production caller passes coolant_evidence=True (T-AUD-762)"
+C0369,docs/DLD_DTCLab.md,248,7f2246f7ef,NON_DOMAIN,## 9. `core/historical_context_classifier.py`
+C0370,docs/DLD_DTCLab.md,253,73ec969a02,,Priority 1: coolant_temp_c < 60                               → COLD_START_TRANSIT_FAULT
+C0371,docs/DLD_DTCLab.md,254,eb12ea4de4,,Priority 2: engine_rpm < 1000 AND calculated_load_pct < 30    → HISTORICAL_IDLE_FAULT
+C0372,docs/DLD_DTCLab.md,255,ef7f17a33f,,Priority 3: engine_rpm > 2000 AND calculated_load_pct > 70    → HISTORICAL_LOAD_FAULT
+C0373,docs/DLD_DTCLab.md,259,807991e7e8,NON_DOMAIN,All comparisons are strict inequalities. Source: `DTC_VOCABULARY.md §9`.
+C0374,docs/DLD_DTCLab.md,263,d0dd8f8f1c,,## 10. `core/mode06_evaluator.py`
+C0375,docs/DLD_DTCLab.md,265,11513aa9e6,,### `classify_margin(margin_pct: float) → Mode06MonitorState`
+C0376,docs/DLD_DTCLab.md,268,11c0786f51,,margin_pct ≤ 0    → CRITICAL_FAIL
+C0377,docs/DLD_DTCLab.md,269,b158d29495,,0 < margin ≤ 15   → PENDING_FAIL_MARGINAL
+C0378,docs/DLD_DTCLab.md,270,e41f16862e,,margin > 15       → PASSED
+C0379,docs/DLD_DTCLab.md,273,2ae152b6e5,,"### `evaluate_monitor(mid_key, margin_pct, dictionary_path) → Mode06MonitorResult`"
+C0380,docs/DLD_DTCLab.md,276,88e658bb32,NON_DOMAIN,1. Validate mid_key against MID_KEY_PATTERN → ValueError on miss
+C0381,docs/DLD_DTCLab.md,277,fb154459d3,NON_DOMAIN,2. state = MONITOR_ABORTED if monitor_incomplete else classify_margin(margin_pct)
+C0382,docs/DLD_DTCLab.md,278,178f8fbfe6,,"3. mid_hex = mid_key.split(""_"")[1]            # ""MID_21_TID_81"" → ""21"""
+C0383,docs/DLD_DTCLab.md,279,ad16e1291e,,4. dictionary = _load_dictionary(dictionary_path)   # @lru_cache(maxsize=4)
+C0384,docs/DLD_DTCLab.md,280,6e287f0091,NON_DOMAIN,"5. component = _lookup_component(mid_hex, dictionary)   # ""UNKNOWN"" if absent"
+C0385,docs/DLD_DTCLab.md,281,8f316158e6,,"6. Return Mode06MonitorResult(monitor_id, state, margin_pct, target_component)"
+C0386,docs/DLD_DTCLab.md,284,cfa34a8d0d,,"`_load_dictionary` uses `@functools.lru_cache(maxsize=4)`. Metadata keys (`_source_wiki`,"
+C0387,docs/DLD_DTCLab.md,285,cab39a6511,,`_description`) are absent from MID lookups because they are not valid 2-hex MIDs.
+C0388,docs/DLD_DTCLab.md,289,3567b2ec96,NON_DOMAIN,## 11. `core/routing_tag_mapper.py` — `RoutingTagMapper`
+C0389,docs/DLD_DTCLab.md,329,d697141c0a,NON_DOMAIN,## 12. `core/data_fusion_sanitizer.py` — `DataFusionSanitizer`
+C0390,docs/DLD_DTCLab.md,336,9e0d22bf9c,,"_MODE06_DICTIONARY_PATH = _CONFIG_DIR / ""mode_06_hex_dictionary.json"""
+C0391,docs/DLD_DTCLab.md,339,4b7e37755c,,"### `sanitize(raw_dtcs, raw_freeze_frame, raw_mode06, *, codes_cleared=False, active_mil=False, mil_flashing=False) → DTCLabPayload`"
+C0392,docs/DLD_DTCLab.md,341,0c4e33103a,,"Executes the pipeline (HLD §3), including **step 5b** (`evaluate_coolant_dtc_context` over each"
+C0393,docs/DLD_DTCLab.md,347,4eca0758bc,,## 13. `family_map.py` — Routing-tag → canonical-family map *(retired by T-AUD-693)*
+C0394,docs/DLD_DTCLab.md,349,458751308f,,Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
+C0396,docs/DLD_DTCLab.md,353,501ac1da3d,,## 14. `ranking.py` — Phase-2 scorer *(retired by T-AUD-693)*
+C0412,docs/DLD_DTCLab.md,359,23590bebe6,NON_DOMAIN,## 15. `config/routing_tag_map.yaml` — Schema and DNA-Gated Entries
+C0413,docs/DLD_DTCLab.md,365,d2f0c38fd7,NON_DOMAIN,"source_wiki: ""DTC_VOCABULARY.md §15"""
+C0414,docs/DLD_DTCLab.md,369,c00935d4fb,,"**30 entries total — 27 ungated, 3 DNA-gated:**"
+C0415,docs/DLD_DTCLab.md,373,50821d51dd,,| `^P040[0-9]$` | `EGR_HISTORY` | `egr_equipped` |
+C0416,docs/DLD_DTCLab.md,374,daad4cba19,,| `^P0420$` | `CATALYST_HISTORY` | `has_catalyst` |
+C0417,docs/DLD_DTCLab.md,375,f397740fc5,,| `^P0430$` | `CATALYST_HISTORY` | `has_catalyst` |
+C0418,docs/DLD_DTCLab.md,378,ce1f9400fd,,the first is injected by COMLab (T-FX-3); the latter two come from step 5b
+C0419,docs/DLD_DTCLab.md,383,b4288a1e81,NON_DOMAIN,## 16. Test Coverage
+C0420,docs/DLD_DTCLab.md,387,5880c432cd,,"| `test_dtc_ingestion_gate.py` | valid/invalid codes, 3 modes, fail-on-first, empty list, unknown-mode `ValueError` |"
+C0421,docs/DLD_DTCLab.md,388,21e82d9ac2,,"| `test_freeze_frame_extractor.py` | 12-PID happy path, all 6 flags at boundary, missing PID error, extended PIDs, string coercion, Pydantic constraint failures |"
+C0422,docs/DLD_DTCLab.md,389,bd3c56b2a0,,"| `test_historical_context_classifier.py` | Priority order, ECT=60 boundary, both-conditions-required |"
+C0423,docs/DLD_DTCLab.md,390,2919e42f0c,,"| `test_mode06_evaluator.py` | margin boundaries, valid/invalid keys, component lookup, LRU-cache ≤ 1 open |"
+C0424,docs/DLD_DTCLab.md,392,d8728d40bb,,| `test_classify_top3.py` / `test_rank_candidates.py` | Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict |
+C0425,docs/DLD_DTCLab.md,394,d6daa8429c,,"| `test_payload.py` | Round-trip, JSON, malformed DTC, lowercase rejection, ERR-CONTRACT-001/002 |"
+C0426,docs/DLD_DTCLab.md,396,e91276aaa1,,"| `test_dna_view.py` | field sets (8 + 2), enum counts, drift guard, round-trips, import isolation |"
 C0427,docs/BDD_DTCLab.md,3,5fc6ba9c94,,**Version:** 1.0
 C0428,docs/BDD_DTCLab.md,4,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
-C0429,docs/BDD_DTCLab.md,5,b95b7c3f53,,**Scope:** Behaviour specification for the DTCLab v2 pipeline and Phase-2 scorer
+C0429,docs/BDD_DTCLab.md,5,1501a88a30,,**Scope:** Behaviour specification for the DTCLab v2 pipeline (Phase-2 scorer retired by T-AUD-693)
 C0430,docs/BDD_DTCLab.md,22,622e3a5896,,"Given a Mode ""$03"" list [""P0171"", ""P0300"", ""U0100""]"
 C0431,docs/BDD_DTCLab.md,23,ddfdec7681,,"When the ingestion gate validates the list for mode ""$03"""
 C0432,docs/BDD_DTCLab.md,27,1c982b90cf,,"Given a Mode ""$03"" list [""P0171"", ""p0300"", ""P0420""]"
@@ -482,15 +427,7 @@ C0480,docs/BDD_DTCLab.md,251,75fd5b771a,,"Given a payload whose confirmed_dtcs c
 C0481,docs/BDD_DTCLab.md,253,3732d42d0f,,Then validation fails with ERR-CONTRACT-001
 C0482,docs/BDD_DTCLab.md,258,280483b59f,,Then validation fails with ERR-CONTRACT-002
 C0483,docs/BDD_DTCLab.md,263,640f56608e,,## Feature: Phase-2 candidate scoring
-C0484,docs/BDD_DTCLab.md,264,6e1803199f,,"*Backing tests: `tests/unit/test_rank_candidates.py`, `tests/unit/test_classify_top3.py`.*"
-C0485,docs/BDD_DTCLab.md,270,7e76a91fca,,Then lean_condition has raw_confidence 1.0
-C0486,docs/BDD_DTCLab.md,276,7c4fec1e8b,,Then misfire has raw_confidence 0.5
-C0487,docs/BDD_DTCLab.md,280,11f33dfb0b,,Given a catalyst_failure candidate at weight 1.0
-C0488,docs/BDD_DTCLab.md,283,85550b4ada,,Then catalyst_failure raw_confidence is 0.7   # 1.0 x 0.7 DNA factor
-C0489,docs/BDD_DTCLab.md,285,79c5c71f77,,"Scenario: classify_top3 clamps, dedups, and caps at three families"
-C0490,docs/BDD_DTCLab.md,287,ce78b4856b,,When classify_top3 is called
-C0491,docs/BDD_DTCLab.md,289,ff129d6ce8,,"And every confidence is within [0, 1]"
-C0492,docs/BDD_DTCLab.md,291,0faa10b2a8,,And the confidences are NOT normalised to sum to 1
+C0484,docs/BDD_DTCLab.md,264,458751308f,,Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 C0493,docs/ADR_DTCLab.md,3,5fc6ba9c94,,**Version:** 1.0
 C0494,docs/ADR_DTCLab.md,4,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
 C0495,docs/ADR_DTCLab.md,5,f85171c9eb,NON_DOMAIN,**Scope:** Architecture Decision Records for the DTCLab v2 module (`labs/dtclab/`)
@@ -501,76 +438,76 @@ C0499,docs/ADR_DTCLab.md,16,494512f54d,NON_DOMAIN,"| ADR-0003 | DNA gate as a *f
 C0500,docs/ADR_DTCLab.md,17,80a209b6fc,NON_DOMAIN,"| ADR-0004 | Routing-tag mapping in external YAML, not code | Accepted |"
 C0501,docs/ADR_DTCLab.md,18,6efe94f173,NON_DOMAIN,"| ADR-0005 | `POA_HISTORY` injected by COMLab, never emitted by DTCLab | Accepted |"
 C0502,docs/ADR_DTCLab.md,19,db4f37aace,,| ADR-0006 | Cross-field coolant/fluid signatures as a post-mapping step (5b) | Accepted |
-C0503,docs/ADR_DTCLab.md,20,0c91f427c7,,"| ADR-0007 | Phase-2 scorer reuses §16 weights — no new numeric literal, no normalisation | Accepted |"
+C0503,docs/ADR_DTCLab.md,20,924193a118,,"| ADR-0007 | Phase-2 scorer reuses §16 weights — no new numeric literal, no normalisation | Superseded by ADR-0010 (retired by T-AUD-693) |"
 C0504,docs/ADR_DTCLab.md,21,b9ac435ca2,NON_DOMAIN,| ADR-0008 | Drop `SAI_HISTORY` / secondary-air from the routing surface | Accepted |
 C0505,docs/ADR_DTCLab.md,22,88ff1f6dbc,,| ADR-0009 | Surface Mode $06 monitor-aborted / no-start state (`EP-DTC-NOSTART-1`) | Proposed |
-C0506,docs/ADR_DTCLab.md,26,41532fef16,NON_DOMAIN,## ADR-0001: Strict lab isolation via a locally-mirrored DNA view
-C0507,docs/ADR_DTCLab.md,45,bbab42508c,NON_DOMAIN,maintain an explicit mapping (see LLD §13). This is accepted as the cost of isolation.
-C0508,docs/ADR_DTCLab.md,47,07c13951a6,,**Alternatives considered.** (1) Direct import of COMLab types — rejected: violates the isolation
-C0509,docs/ADR_DTCLab.md,48,ceabfd54c3,,"rule and creates a build-time cycle. (2) Passing a loose `dict` — rejected: no type safety, no"
-C0510,docs/ADR_DTCLab.md,49,baf1d1e3b2,NON_DOMAIN,"Pydantic validation, was the prior shape replaced per `NewArchProposal_ImplementationPlan.md §4`."
-C0511,docs/ADR_DTCLab.md,53,1800287c43,NON_DOMAIN,## ADR-0002: Typed `DTCLabPayload` as the single COMLab boundary contract
-C0512,docs/ADR_DTCLab.md,57,53a6af969f,,"**Context.** DTCLab produces several heterogeneous outputs (three DTC lists, routing tags, Mode $06"
-C0513,docs/ADR_DTCLab.md,60,1cadf46077,,"**Decision.** All output is assembled into a single Pydantic model, `DTCLabPayload` (9 fields),"
-C0514,docs/ADR_DTCLab.md,61,cfdfabcdbc,,"validated at the boundary. Field validators enforce the DTC regex (`ERR-CONTRACT-001`), routing-tag"
-C0515,docs/ADR_DTCLab.md,62,96ccddf7ee,,"membership (`ERR-CONTRACT-002`), and the Mode $06 MID-key pattern. COMLab consumes it at the"
-C0516,docs/ADR_DTCLab.md,63,d2658b045b,NON_DOMAIN,`dtc_lab_output` key of its inbound request (vocab §17).
-C0517,docs/ADR_DTCLab.md,70,cf957b57f6,,**Alternatives considered.** (1) Returning a tuple/dict of parts — rejected: no single validation
-C0518,docs/ADR_DTCLab.md,71,984342f5d0,,"point, no typed contract. (2) Multiple return surfaces — rejected: multiplies the integration"
-C0519,docs/ADR_DTCLab.md,76,1a8655cb68,NON_DOMAIN,"## ADR-0003: DNA gate as a *filter*, not a *requirement* (three-branch confidence)"
-C0520,docs/ADR_DTCLab.md,94,2e2d6f8149,,**Alternatives considered.** (1) Hard requirement (suppress unless hardware proven) — rejected:
-C0521,docs/ADR_DTCLab.md,95,90861347c2,,drops evidence whenever VIN is missing. (2) No gating — rejected: floods COMLab with
-C0522,docs/ADR_DTCLab.md,100,05eb6dd572,NON_DOMAIN,"## ADR-0004: Routing-tag mapping lives in external YAML, not code"
-C0523,docs/ADR_DTCLab.md,104,f9d0fe193c,,"**Context.** The DTC-range → routing-tag relation is large (30 entries), churns as coverage grows,"
-C0524,docs/ADR_DTCLab.md,105,c6ec00fe81,NON_DOMAIN,and must be auditable against the wiki (`DTC_VOCABULARY.md §15`).
-C0525,docs/ADR_DTCLab.md,113,a923b432c5,,- (+) The same YAML feeds both the mapper and the Phase-2 scorer's rule set.
-C0526,docs/ADR_DTCLab.md,117,be2641a2e3,,"**Alternatives considered.** (1) Hard-coded `if/elif` ladder — rejected: unreviewable, no"
-C0527,docs/ADR_DTCLab.md,118,7d59f334df,,"provenance. (2) A database — rejected: over-engineered for a static, version-controlled table."
-C0528,docs/ADR_DTCLab.md,122,585f6021da,NON_DOMAIN,"## ADR-0005: `POA_HISTORY` is injected by COMLab, never emitted by DTCLab"
-C0529,docs/ADR_DTCLab.md,127,029e47bc22,,"CO low, λ ≈ 1.00) but **no direct DTC**. Its truth source is GASLab chemistry, not the DTC list."
-C0530,docs/ADR_DTCLab.md,131,dbca49a76d,NON_DOMAIN,fault-atlas router injects it when `GASLab.chemical_state == POA_SIGNATURE` (T-FX-3).
-C0531,docs/ADR_DTCLab.md,135,1a3b8f742e,,- (+) `family_map.py` maps `POA_HISTORY → None` so the Phase-2 scorer never votes on it.
-C0532,docs/ADR_DTCLab.md,136,b0d977792e,NON_DOMAIN,"- (−) The ""never emitted"" guarantee is convention-enforced in v1 (no automated test) — tracked as"
-C0533,docs/ADR_DTCLab.md,139,d651534e47,,**Alternatives considered.** (1) DTCLab inferring POA from P0300 fallout — rejected: P0300 is
-C0534,docs/ADR_DTCLab.md,140,97eca544cf,,"downstream noise, not a primary POA marker; the older ""P250C + P0300"" reading is superseded."
-C0535,docs/ADR_DTCLab.md,144,f0ab9a68a4,,## ADR-0006: Cross-field coolant/fluid signatures as a post-mapping step (5b)
-C0536,docs/ADR_DTCLab.md,149,2fafd3ccef,,(P0128/P0117 *while in* `OL_FAULT`) and fluid-quench misfire (P030x *while in* `CL`). Each needs
-C0537,docs/ADR_DTCLab.md,152,2e9b313280,,"**Decision.** `evaluate_coolant_dtc_context(dtc, fuel_status)` runs as pipeline **step 5b**, after"
-C0538,docs/ADR_DTCLab.md,162,c59194d890,NON_DOMAIN,"mapper output) — documented in LLD §8, harmless to consumers."
-C0539,docs/ADR_DTCLab.md,164,098d9ef44f,,**Alternatives considered.** (1) Encoding the cross-field rule in the YAML — rejected: the YAML
-C0540,docs/ADR_DTCLab.md,165,47f0c33c69,,schema is single-axis (DTC pattern → tag) and cannot express a fuel-status precondition. (2) Doing
-C0541,docs/ADR_DTCLab.md,170,91a1e3c977,,"## ADR-0007: Phase-2 scorer reuses §16 weights — no new literal, no normalisation"
-C0542,docs/ADR_DTCLab.md,174,2e85b51934,,"**Context.** COMLab's Bayesian fusion (`combine()`, FU-1) wants ranked `(fault_family, confidence)`"
-C0543,docs/ADR_DTCLab.md,179,faacaf1500,,`DTC_CONFIDENCE_WEIGHTS` (§16) and the §14.2 DNA factors (1.0/0.7/0.5). `rank_candidates` takes the
-C0544,docs/ADR_DTCLab.md,180,7173ae4d34,,max contributing weight per family and tags evidence strength via `MatchType`. `classify_top3`
-C0545,docs/ADR_DTCLab.md,181,834773b2db,,"clamps to the unit interval, dedups, and returns the top 3 — with **no sum-1 normalisation** and"
-C0546,docs/ADR_DTCLab.md,182,7f527337bd,NON_DOMAIN,**no `LabResult` construction** (those belong to COMLab `combine()` and the Wired adapter `T-DTW-1`).
-C0547,docs/ADR_DTCLab.md,188,a14dcc3f3b,NON_DOMAIN,does not exist yet: the composition does not call the scorer (T-AUD-15).
-C0548,docs/ADR_DTCLab.md,190,70ee8ee7c4,,**Alternatives considered.** (1) Normalising to sum-1 in DTCLab — rejected: double-normalisation
-C0549,docs/ADR_DTCLab.md,191,a93df2543d,,corrupts the Bayesian fusion. (2) Introducing family/tier confidence ceilings — rejected: adds
-C0550,docs/ADR_DTCLab.md,192,a0afb811bc,NON_DOMAIN,unsourced numeric literals (DESIGN §6 forbids it).
-C0551,docs/ADR_DTCLab.md,196,18735099f8,NON_DOMAIN,## ADR-0008: Drop `SAI_HISTORY` / secondary-air from the routing surface
-C0552,docs/ADR_DTCLab.md,200,63832fc68e,,**Context.** Earlier DTCLab design carried `SAI_HISTORY` (P0411) gated by a
-C0553,docs/ADR_DTCLab.md,202,63bb9fedd0,,"light-off (~260 °C), below 4DLab's ≥ 75 °C read-floor — so the SAI signal is unreadable in the idle"
-C0554,docs/ADR_DTCLab.md,203,55b7c6b10b,,window 4DLab actually ingests.
-C0555,docs/ADR_DTCLab.md,205,1ae5871218,,"**Decision.** `SAI_HISTORY`, the `secondary_air_equipped` flag, the P0411 YAML entry, and the"
-C0556,docs/ADR_DTCLab.md,206,dbb39d4104,,`secondary_air_equipped` gate branch are all removed from shipped code. `DTCRoutingTag` is 17
-C0557,docs/ADR_DTCLab.md,207,01b4c9888d,,values; `DtcEmissionsView` is 2 flags; the routing map has 3 DNA-gated entries. The decision is
-C0558,docs/ADR_DTCLab.md,208,2b4d5ac004,NON_DOMAIN,recorded in `wiki/11_proposals_register.md §11.4`.
-C0559,docs/ADR_DTCLab.md,211,c04bc14255,,- (+) No dead signal in the contract; every routing tag is something 4DLab can actually observe.
-C0560,docs/ADR_DTCLab.md,213,eddb3addb3,,4DLab's read window anyway.
-C0561,docs/ADR_DTCLab.md,220,7da6e2c1bc,,## ADR-0009: Surface Mode $06 monitor-aborted / no-start state (`EP-DTC-NOSTART-1`)
-C0562,docs/ADR_DTCLab.md,224,fe28cf1633,,**Context.** A non-starting engine often leaves Mode $06 monitors in a *monitor-aborted /
-C0563,docs/ADR_DTCLab.md,225,68f53f3df9,,"Incomplete* state (e.g. MID $A1 / TID $53) rather than pass/fail, and the freeze frame may show"
-C0564,docs/ADR_DTCLab.md,229,51e7da062c,,"**Decision (proposed, not shipped).** Extend `mode06_evaluator.py` and the Mode-06 schemas to"
-C0565,docs/ADR_DTCLab.md,231,4943671046,NON_DOMAIN,"gated. This ships **with** its consumer — COMLab `T-COMV2-NOSTART-1` — as a co-shipped proposal,"
-C0566,docs/ADR_DTCLab.md,232,b8706f1f31,NON_DOMAIN,not as a speculative field. Registered by `T-OBDV2-5`; tracked as `T-DTCV2-NOSTART-1`.
-C0567,docs/ADR_DTCLab.md,237,73ba5d9977,,- (−) Adds a fourth Mode $06 state and a freeze-frame field — both must be drift-guarded and
-C0568,docs/ADR_DTCLab.md,240,104059c435,,"**Alternatives considered.** (1) Inferring no-start from the absence of DTCs — rejected: ambiguous,"
-C0569,docs/ADR_DTCLab.md,241,ae1c09b45f,,no positive evidence. (2) Deferring with no consumer — rejected: a consumer *can* be named
-C0570,docs/ADR_DTCLab.md,242,1c02a4c644,NON_DOMAIN,"(`T-COMV2-NOSTART-1`), so the forward-progress rule makes this a proposal, not a deferral."
-C0571,docs/ADR_DTCLab.md,244,9a46a3aa83,,"> This record's DTC side has shipped: `Mode06MonitorState.MONITOR_ABORTED`,"
-C0572,docs/ADR_DTCLab.md,245,7f40773305,NON_DOMAIN,> `evaluate_monitor(monitor_incomplete=…)` and `ff_fuel_spark_cut_at_crank` (T-AUD-15).
+C0506,docs/ADR_DTCLab.md,27,41532fef16,NON_DOMAIN,## ADR-0001: Strict lab isolation via a locally-mirrored DNA view
+C0507,docs/ADR_DTCLab.md,46,bbab42508c,NON_DOMAIN,maintain an explicit mapping (see LLD §13). This is accepted as the cost of isolation.
+C0508,docs/ADR_DTCLab.md,48,07c13951a6,,**Alternatives considered.** (1) Direct import of COMLab types — rejected: violates the isolation
+C0509,docs/ADR_DTCLab.md,49,ceabfd54c3,,"rule and creates a build-time cycle. (2) Passing a loose `dict` — rejected: no type safety, no"
+C0510,docs/ADR_DTCLab.md,50,baf1d1e3b2,NON_DOMAIN,"Pydantic validation, was the prior shape replaced per `NewArchProposal_ImplementationPlan.md §4`."
+C0511,docs/ADR_DTCLab.md,54,1800287c43,NON_DOMAIN,## ADR-0002: Typed `DTCLabPayload` as the single COMLab boundary contract
+C0512,docs/ADR_DTCLab.md,58,53a6af969f,,"**Context.** DTCLab produces several heterogeneous outputs (three DTC lists, routing tags, Mode $06"
+C0513,docs/ADR_DTCLab.md,61,1cadf46077,,"**Decision.** All output is assembled into a single Pydantic model, `DTCLabPayload` (9 fields),"
+C0514,docs/ADR_DTCLab.md,62,cfdfabcdbc,,"validated at the boundary. Field validators enforce the DTC regex (`ERR-CONTRACT-001`), routing-tag"
+C0515,docs/ADR_DTCLab.md,63,96ccddf7ee,,"membership (`ERR-CONTRACT-002`), and the Mode $06 MID-key pattern. COMLab consumes it at the"
+C0516,docs/ADR_DTCLab.md,64,d2658b045b,NON_DOMAIN,`dtc_lab_output` key of its inbound request (vocab §17).
+C0517,docs/ADR_DTCLab.md,71,cf957b57f6,,**Alternatives considered.** (1) Returning a tuple/dict of parts — rejected: no single validation
+C0518,docs/ADR_DTCLab.md,72,984342f5d0,,"point, no typed contract. (2) Multiple return surfaces — rejected: multiplies the integration"
+C0519,docs/ADR_DTCLab.md,77,1a8655cb68,NON_DOMAIN,"## ADR-0003: DNA gate as a *filter*, not a *requirement* (three-branch confidence)"
+C0520,docs/ADR_DTCLab.md,95,2e2d6f8149,,**Alternatives considered.** (1) Hard requirement (suppress unless hardware proven) — rejected:
+C0521,docs/ADR_DTCLab.md,96,90861347c2,,drops evidence whenever VIN is missing. (2) No gating — rejected: floods COMLab with
+C0522,docs/ADR_DTCLab.md,101,05eb6dd572,NON_DOMAIN,"## ADR-0004: Routing-tag mapping lives in external YAML, not code"
+C0523,docs/ADR_DTCLab.md,105,f9d0fe193c,,"**Context.** The DTC-range → routing-tag relation is large (30 entries), churns as coverage grows,"
+C0524,docs/ADR_DTCLab.md,106,c6ec00fe81,NON_DOMAIN,and must be auditable against the wiki (`DTC_VOCABULARY.md §15`).
+C0525,docs/ADR_DTCLab.md,114,8e75c5f844,,- (+) The same YAML feeds the mapper (the Phase-2 scorer was retired by T-AUD-693).
+C0526,docs/ADR_DTCLab.md,118,be2641a2e3,,"**Alternatives considered.** (1) Hard-coded `if/elif` ladder — rejected: unreviewable, no"
+C0527,docs/ADR_DTCLab.md,119,7d59f334df,,"provenance. (2) A database — rejected: over-engineered for a static, version-controlled table."
+C0528,docs/ADR_DTCLab.md,123,585f6021da,NON_DOMAIN,"## ADR-0005: `POA_HISTORY` is injected by COMLab, never emitted by DTCLab"
+C0529,docs/ADR_DTCLab.md,128,029e47bc22,,"CO low, λ ≈ 1.00) but **no direct DTC**. Its truth source is GASLab chemistry, not the DTC list."
+C0530,docs/ADR_DTCLab.md,132,dbca49a76d,NON_DOMAIN,fault-atlas router injects it when `GASLab.chemical_state == POA_SIGNATURE` (T-FX-3).
+C0531,docs/ADR_DTCLab.md,136,4438b40b65,,- (+) `family_map.py` (retired by T-AUD-693) mapped `POA_HISTORY → None` so the Phase-2 scorer never voted on it.
+C0532,docs/ADR_DTCLab.md,137,b0d977792e,NON_DOMAIN,"- (−) The ""never emitted"" guarantee is convention-enforced in v1 (no automated test) — tracked as"
+C0533,docs/ADR_DTCLab.md,140,d651534e47,,**Alternatives considered.** (1) DTCLab inferring POA from P0300 fallout — rejected: P0300 is
+C0534,docs/ADR_DTCLab.md,141,97eca544cf,,"downstream noise, not a primary POA marker; the older ""P250C + P0300"" reading is superseded."
+C0535,docs/ADR_DTCLab.md,145,f0ab9a68a4,,## ADR-0006: Cross-field coolant/fluid signatures as a post-mapping step (5b)
+C0536,docs/ADR_DTCLab.md,150,2fafd3ccef,,(P0128/P0117 *while in* `OL_FAULT`) and fluid-quench misfire (P030x *while in* `CL`). Each needs
+C0537,docs/ADR_DTCLab.md,153,2e9b313280,,"**Decision.** `evaluate_coolant_dtc_context(dtc, fuel_status)` runs as pipeline **step 5b**, after"
+C0538,docs/ADR_DTCLab.md,163,c59194d890,NON_DOMAIN,"mapper output) — documented in LLD §8, harmless to consumers."
+C0539,docs/ADR_DTCLab.md,165,098d9ef44f,,**Alternatives considered.** (1) Encoding the cross-field rule in the YAML — rejected: the YAML
+C0540,docs/ADR_DTCLab.md,166,47f0c33c69,,schema is single-axis (DTC pattern → tag) and cannot express a fuel-status precondition. (2) Doing
+C0541,docs/ADR_DTCLab.md,171,abf289269c,,"## ADR-0007: Phase-2 scorer reuses §16 weights — no new literal, no normalisation (retired by T-AUD-693)"
+C0542,docs/ADR_DTCLab.md,175,2e85b51934,,"**Context.** COMLab's Bayesian fusion (`combine()`, FU-1) wants ranked `(fault_family, confidence)`"
+C0543,docs/ADR_DTCLab.md,180,170bc2ad54,,`DTC_CONFIDENCE_WEIGHTS` (§16) and the §14.2 DNA factors (1.0/0.7/0.5). `rank_candidates` (retired by T-AUD-693) took the
+C0544,docs/ADR_DTCLab.md,181,42eb2eb0a5,,max contributing weight per family and tagged evidence strength via `MatchType`. `classify_top3` (retired by T-AUD-693)
+C0545,docs/ADR_DTCLab.md,182,834773b2db,,"clamps to the unit interval, dedups, and returns the top 3 — with **no sum-1 normalisation** and"
+C0546,docs/ADR_DTCLab.md,183,7f527337bd,NON_DOMAIN,**no `LabResult` construction** (those belong to COMLab `combine()` and the Wired adapter `T-DTW-1`).
+C0547,docs/ADR_DTCLab.md,189,a14dcc3f3b,NON_DOMAIN,does not exist yet: the composition does not call the scorer (T-AUD-15).
+C0548,docs/ADR_DTCLab.md,191,70ee8ee7c4,,**Alternatives considered.** (1) Normalising to sum-1 in DTCLab — rejected: double-normalisation
+C0549,docs/ADR_DTCLab.md,192,a93df2543d,,corrupts the Bayesian fusion. (2) Introducing family/tier confidence ceilings — rejected: adds
+C0550,docs/ADR_DTCLab.md,193,a0afb811bc,NON_DOMAIN,unsourced numeric literals (DESIGN §6 forbids it).
+C0551,docs/ADR_DTCLab.md,197,18735099f8,NON_DOMAIN,## ADR-0008: Drop `SAI_HISTORY` / secondary-air from the routing surface
+C0552,docs/ADR_DTCLab.md,201,63832fc68e,,**Context.** Earlier DTCLab design carried `SAI_HISTORY` (P0411) gated by a
+C0553,docs/ADR_DTCLab.md,203,63bb9fedd0,,"light-off (~260 °C), below 4DLab's ≥ 75 °C read-floor — so the SAI signal is unreadable in the idle"
+C0554,docs/ADR_DTCLab.md,204,55b7c6b10b,,window 4DLab actually ingests.
+C0555,docs/ADR_DTCLab.md,206,1ae5871218,,"**Decision.** `SAI_HISTORY`, the `secondary_air_equipped` flag, the P0411 YAML entry, and the"
+C0556,docs/ADR_DTCLab.md,207,dbb39d4104,,`secondary_air_equipped` gate branch are all removed from shipped code. `DTCRoutingTag` is 17
+C0557,docs/ADR_DTCLab.md,208,01b4c9888d,,values; `DtcEmissionsView` is 2 flags; the routing map has 3 DNA-gated entries. The decision is
+C0558,docs/ADR_DTCLab.md,209,2b4d5ac004,NON_DOMAIN,recorded in `wiki/11_proposals_register.md §11.4`.
+C0559,docs/ADR_DTCLab.md,212,c04bc14255,,- (+) No dead signal in the contract; every routing tag is something 4DLab can actually observe.
+C0560,docs/ADR_DTCLab.md,214,eddb3addb3,,4DLab's read window anyway.
+C0561,docs/ADR_DTCLab.md,221,7da6e2c1bc,,## ADR-0009: Surface Mode $06 monitor-aborted / no-start state (`EP-DTC-NOSTART-1`)
+C0562,docs/ADR_DTCLab.md,225,fe28cf1633,,**Context.** A non-starting engine often leaves Mode $06 monitors in a *monitor-aborted /
+C0563,docs/ADR_DTCLab.md,226,68f53f3df9,,"Incomplete* state (e.g. MID $A1 / TID $53) rather than pass/fail, and the freeze frame may show"
+C0564,docs/ADR_DTCLab.md,230,51e7da062c,,"**Decision (proposed, not shipped).** Extend `mode06_evaluator.py` and the Mode-06 schemas to"
+C0565,docs/ADR_DTCLab.md,232,4943671046,NON_DOMAIN,"gated. This ships **with** its consumer — COMLab `T-COMV2-NOSTART-1` — as a co-shipped proposal,"
+C0566,docs/ADR_DTCLab.md,233,b8706f1f31,NON_DOMAIN,not as a speculative field. Registered by `T-OBDV2-5`; tracked as `T-DTCV2-NOSTART-1`.
+C0567,docs/ADR_DTCLab.md,238,73ba5d9977,,- (−) Adds a fourth Mode $06 state and a freeze-frame field — both must be drift-guarded and
+C0568,docs/ADR_DTCLab.md,241,104059c435,,"**Alternatives considered.** (1) Inferring no-start from the absence of DTCs — rejected: ambiguous,"
+C0569,docs/ADR_DTCLab.md,242,ae1c09b45f,,no positive evidence. (2) Deferring with no consumer — rejected: a consumer *can* be named
+C0570,docs/ADR_DTCLab.md,243,1c02a4c644,NON_DOMAIN,"(`T-COMV2-NOSTART-1`), so the forward-progress rule makes this a proposal, not a deferral."
+C0571,docs/ADR_DTCLab.md,245,9a46a3aa83,,"> This record's DTC side has shipped: `Mode06MonitorState.MONITOR_ABORTED`,"
+C0572,docs/ADR_DTCLab.md,246,7f40773305,NON_DOMAIN,> `evaluate_monitor(monitor_incomplete=…)` and `ff_fuel_spark_cut_at_crank` (T-AUD-15).
 C0573,docs/DTC_VOCABULARY.md,20,ed2445d1d7,,"**Purpose:** the authoritative vocabulary DTCLab uses internally and exposes to COMLab. Every enum, canonical DTC name, freeze-frame field, Mode $06 monitor key, confidence weight, and DNA-derived gate in the DTCLab codebase derives from this file."
 C0574,docs/DTC_VOCABULARY.md,22,cd7be9f9af,,**Status:** v1.0 (2026-05-19). Replaces and supersedes `DTCLab/docs/_archive/master_wiki_v1_pre_split.md` (the prior monolithic `DTCLab_Master_Wiki.md`) and the older `COMLab/docs/wiki/DTC_VOCABULARY.md` v1.0 (2026-05-16) where they drift. Companion to `DTC_WIKI.md` — wiki is the reasoning grammar; this is the contract layer.
 C0575,docs/DTC_VOCABULARY.md,24,72cdc7dc4a,,"**Scope:** petrol vehicles 1990 – 2020 (Euro 1 – Euro 6/7), manually entered diagnostic data, SAE J1979 OBD-II. DTC classes processed: `P` (powertrain). Classes `B`, `C`, `U` are recognised by the regex and pass the ingestion gate (`validate_dtc_list` returns every valid code); they are routed only when their DTCs appear in §13, otherwise they carry no tag."
@@ -829,3 +766,12 @@ C0829,docs/DTC_VOCABULARY.md,614,20150db2b8,,**Anchored 4DLab documents:**
 C0830,docs/DTC_VOCABULARY.md,617,0682a9f62e,,- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` §4.B.8 — catalyst-damage gate
 C0831,docs/DTC_VOCABULARY.md,618,73dfb1ab73,,- `4DLab/NewArchProposal_ImplementationPlan.md` §4 — DNA-first arch & `DtcLabDnaView`
 C0832,docs/BDD_DTCLab.md,227,ec6393248f,,"  Given confirmed DTCs include ""P0301"""
+C0833,docs/ADR_DTCLab.md,23,cd481ab9fa,,"| ADR-0010 | Retire the Phase-2 scorer (`ranking.py`, `family_map.py`) (T-AUD-693) | Accepted |"
+C0834,docs/ADR_DTCLab.md,250,168611efa0,,"## ADR-0010: Retire the Phase-2 scorer (`ranking.py`, `family_map.py`) (T-AUD-693)"
+C0835,docs/ADR_DTCLab.md,254,ee1d0317c0,,"**Context.** DTCLab shipped a standalone Phase-2 scorer (`ranking.py` and `family_map.py`, retired by T-AUD-693)"
+C0836,docs/ADR_DTCLab.md,257,02ddf9ccb1,,second routing-tag-to-family map that disagreed with COMLab's registry on 7 tags. COMLab's registry
+C0837,docs/ADR_DTCLab.md,260,2d8ce72a00,,"**Decision.** Retire and remove the Phase-2 scorer (`ranking.py`, `family_map.py`, `rank_candidates`) in T-AUD-693"
+C0838,docs/ADR_DTCLab.md,261,452c685af3,,along with `classify_top3` and their unit tests (retired by T-AUD-693). `DTCLabPayload` remains DTCLab's sole output
+C0839,docs/ADR_DTCLab.md,266,32cc8be438,,  with COMLab on 7 tags.
+C0840,docs/ADR_DTCLab.md,270,85e16074fc,,"**Alternatives considered.** Wire the Phase-2 scorer (`ranking.py` / `family_map.py`, retired by T-AUD-693)"
+C0841,docs/ADR_DTCLab.md,271,da8dceff15,,into COMLab via the unbuilt Wired adapter (`T-DTW-1`) — rejected: would require reconciling the 7-tag

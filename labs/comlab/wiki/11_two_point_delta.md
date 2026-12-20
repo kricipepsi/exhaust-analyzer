@@ -66,7 +66,7 @@ master table) — so the engine **abstains rather than guesses**. *Files:*
 > disagree, that is a drift bug to reconcile (architect). (Added 2026-06-21.)
 
 **Validation frames** (which RPM bucket each channel is differenced at):
-`ΔTrim @ STRESS_IDLE` (3500–4500 RPM, *prov* delta-relations/01) · `Δgas / ΔO₂ @ REGULATORY_HIGH_IDLE`
+`ΔTrim @ REGULATORY_HIGH_IDLE` (fast idle ~2500 RPM, T-AUD-898 answer 30; was STRESS_IDLE 3500–4500) · `Δgas / ΔO₂ @ REGULATORY_HIGH_IDLE`
 (~2500 RPM, *prov* /07).
 
 ### ΔTrim profile thresholds (% trim) {#CONCEPT_DELTA_BANDS_TRIM}

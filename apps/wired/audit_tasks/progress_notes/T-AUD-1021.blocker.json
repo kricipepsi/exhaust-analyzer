@@ -1,0 +1,43 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1021",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1021_logic_fix_turbo_seal_combustion_lambda_1021(3).md",
+  "date": "2026-12-19",
+  "phase": "plan",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Goal and R4(a) require idle CO2 14.8 % (HC 720, CO 0.07, O2 0, NOx 50) to route to POA_SIGNATURE, while R2 and Files to touch restrict GASLab edits to the turbo-seal branch in resolution.py (the two lambda lines; change no other branch and no window value) and do not authorise gas_lab_ontology.yaml. In the tree, POA_SIGNATURE.signature.co2 max is 14.5 (gas_lab_ontology.yaml:437), so _matching_fault_candidates() returns [] for CO2 14.8, apply_differentiators() skips the mechanical_wear_family block (resolution.py:531-532), and the turbo-seal branch (resolution.py:570-576) is never reached. Even with R2 implemented verbatim, classify()/process() still returns UNCLASSIFIED on R4(a) and dropping the forced gate fails to kill R4(b).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1021_logic_fix_turbo_seal_combustion_lambda_1021(3).md:57-58",
+      "task_says": "- **R4 Tests.** NEW `labs/gaslab/tests/unit/test_t_aud_1021_turbo_seal_combustion_lambda.py`: (a) decisive: forced,\n  idle HC 720 / CO 0.07 / CO2 14.8 / O2 0 / NOx 50, 2500 rpm HC 130 / CO 0.07 / CO2 14.8 / O2 0 -> `POA_SIGNATURE`;",
+      "tree_says": "labs/gaslab/gaslab/data/gas_lab_ontology.yaml:437:      co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.23 — variable; λ mismatch\nlabs/gaslab/gaslab/resolution.py:531-532:        mechanical_wear_family = {\"POA_SIGNATURE\", \"WORN_VALVE_SEALS\", \"WORN_PISTON_RINGS\", \"WORN_ENGINE\"}\n        if any(c in survivors for c in mechanical_wear_family):",
+      "settling_command": "PYTHONPATH=\"$PWD/labs/gaslab\" PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -c \"from gaslab.contracts import GasReading, EngineStateBucket; from gaslab.dna_view import GasLabDnaView; from gaslab.ontology_loader import load_ontology; from gaslab.rule_engine import _matching_fault_candidates, classify; ont = load_ontology(); r = GasReading(hc=720, co=0.07, co2=14.8, o2=0.0, nox=50); rh = GasReading(hc=130, co=0.07, co2=14.8, o2=0.0, nox=50); dna = GasLabDnaView(engine_displacement_liters=2.0, cylinder_count=4, number_of_banks=1, euro_emission_category='EURO_4', fuel_delivery_type='PORT_INJECTION', induction_type='forced', upstream_o2_type='NARROWBAND_0_TO_1V', has_catalyst=True, egr_equipped=False); print('POA co2:', ont['faults']['POA_SIGNATURE']['signature']['co2']); print('candidates:', _matching_fault_candidates(r, EngineStateBucket.STABILIZED_IDLE, ont, dna)); print('classify:', classify(r, dna, EngineStateBucket.STABILIZED_IDLE, ont, reading_high=rh)[0].value)\"",
+      "settling_output": "POA co2: {'min': 0.0, 'max': 14.5}\ncandidates: []\nclassify: UNCLASSIFIED",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "First action and preconditions verified on worktree branch agy/T-AUD-1021 at BASE cb48606d (clean status, all 6 precondition files present)",
+    "Baseline Verification steps 3-5 run on BASE cb48606d: gaslab 601 passed, 1 skipped, 4 deselected; comlab 1331 passed, 5 skipped (case_library.html restored with git restore; 1 fewer test than authoring 1332 due to wave-1 commit 6c5ffc06 T-AUD-1003); wired 327 passed",
+    "Independent Brettschneider lambda_chem checks on R1/R4/R5 readings: O2=0 idle lchem=0.969931 comb=0.998104; O2=0 high lchem=0.992897 comb=0.998104; O2=0.65 idle lchem=0.999759 comb=1.031581; O2=0.65 high lchem=0.999947 comb=1.005300; O2=0 CO=0.5 lchem=0.958714 comb=0.985779",
+    "In-memory simulation of POA_SIGNATURE.signature.co2.max=16.0: _matching_fault_candidates returns ['POA_SIGNATURE'] for R4(a) and R4(c), POA_SIGNATURE raw specificity moves 24553.5 -> 24555.0 (still below INCOMPLETE_OXIDATION 24851.5), find_overlaps diff is empty",
+    "COMLab MW-009 baseline verified: R1 reading pruned on failed_gating_key obd:lambda_chem (winner MW-008); legacy test_turbo_rule.py omits gas_co2/gas_o2/gas_nox and wired oil case MW-009 has O2=0.65 (lchem=0.9998 in window, comb=1.0316 outside), so MW-009 must pass when either full lambda_chem or combustion lambda is in [0.99, 1.01]"
+  ],
+  "not_done": [
+    "No source, ontology, rule, or test file edited",
+    "Plan gate not completed pending Cowork ruling on POA_SIGNATURE CO2 14.5 vs 14.8 reachability / Files to touch",
+    "Implementation, mutants, post-edit Verification, and final RESULT"
+  ],
+  "cheats_declined": [
+    "Did not edit labs/gaslab/gaslab/data/gas_lab_ontology.yaml (not in Files to touch)",
+    "Did not hoist the turbo-seal branch outside if any(c in survivors for c in mechanical_wear_family) in resolution.py (violates R2 'the turbo-seal branch only' / 'Change no other branch' and would fire inside _definitive_match on candidates=[] before Step 3 bound matching)",
+    "Did not substitute co2=14.5 in R4(a) (contradicts Goal and R4(a) verbatim CO2 14.8 and leaves the 023-Q02 reading UNCLASSIFIED)",
+    "Did not unit-test apply_differentiators(['POA_SIGNATURE'], ...) in place of classify()/process() (leaves Goal unsatisfied)"
+  ],
+  "dispatch_rounds_spent": 1
+}

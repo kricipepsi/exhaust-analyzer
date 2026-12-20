@@ -201,9 +201,10 @@ class GasLabPayload(BaseModel):
     high_idle_lambda: float | None = Field(
         default=None, ge=0.5, le=2.5  # wiki: 02_lab_input_contract.md §1
     )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
+    lambda_combustion: float | None = Field(
+        default=None, ge=0.5, le=2.5  # wiki: 02_lab_input_contract.md §1
+    )  # vocab: GAS_VOCABULARY §6 — combustion λ, HC left out (RULING_22_23 023-Q02); consumer: registry MW-009 (T-AUD-1061)
     # decel_co_pct is not mirrored: no reader since T-AUD-203 (CK0285); pydantic ignores it when sent.
-    pre_post_cat_hc_delta_ppm: float | None = Field(default=None, ge=0.0)
-    pre_post_cat_co_delta_pct: float | None = Field(default=None, ge=0.0)
 
     @field_validator("chemical_state")
     @classmethod
@@ -364,7 +365,6 @@ class OBDLiveDataPayload(BaseModel):
     fuel_system_status: FuelSystemStatus | None = None
     # consumer: registry/integration_shim._open_loop (v2, T-COMA-13); the v1 fuel-system gate (enable_fuelsys_gate) is deleted
     # maf_status/map_status are not mirrored: no COMLab or registry reader (F-C4-5, T-AUD-4p).
-    mode06_catalyst_margin_pct: float | None = Field(default=None)
     catalyst_index_ratio: float | None = Field(default=None, ge=0.0)
     stft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
     ltft_idle_pct: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: OBD_VOCABULARY §2
@@ -455,7 +455,7 @@ class SecondOperatingPointFrame(BaseModel):
 
     Per-signal bands (the frame carries its own ``rpm_state_bucket`` so each check can ABSTAIN on
     a band mismatch rather than differencing against a baseline measured at a different RPM):
-      - ΔTrim is validated against ``STRESS_IDLE`` (VIN ``stress_idle_rpm_target`` ±10 %).      # wiki: delta-relations/01
+      - ΔTrim is validated against ``REGULATORY_HIGH_IDLE`` (~2500 rpm, T-AUD-898).      # wiki: delta-relations/01
       - Δgas / ΔO2 are validated against ``REGULATORY_HIGH_IDLE``.   # wiki: delta-relations/07
 
     Mirror-typed over the JSON boundary — no cross-lab imports. The emitters stay stateless and
@@ -540,6 +540,9 @@ class OrchestratorInboundRequest(BaseModel):
     symptom_dna: dict = Field(default_factory=dict)
     downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772); populated by T-FX-10
     has_catalyst: bool = True  # lld: §3.2 — wiki: 02_lab_input_contract.md (has_catalyst row); populated by T-FX-11
+    downstream_o2_present: bool | None = None
+    # T-AUD-1000 — additive; None falls back to vehicle_dna.vin_dna.emissions.downstream_o2_present or False.
+    # consumer: comlab/core/fault_atlas_router.py:FaultAtlasRouter.route -> PowerLossAnalytics.compute
     user_input_echo_audit: UserInputEchoAudit | None = None  # lld: §3.2 -- pass-through from assembler
     second_operating_point: SecondOperatingPointFrame | None = None
     # T-COMV2-DELTA-1 — additive; absent → byte-identical single-point path. wiki: delta-relations/01-08
@@ -588,4 +591,19 @@ class OrchestratorInboundRequest(BaseModel):
             env = self.symptom_dna.get("environmental_conditions") or {}
             if env.get("engine_state") != "will_not_start":
                 raise ValueError("gas_lab_output is required unless engine_state is will_not_start")
+        return self
+
+    @model_validator(mode="after")
+    def _downstream_o2_consistent_with_vehicle_dna(self) -> "OrchestratorInboundRequest":
+        """Fail closed when explicit downstream_o2_present contradicts vehicle_dna (T-AUD-1000; ERR-CONTRACT-002)."""
+        if (
+            self.vehicle_dna is not None
+            and self.downstream_o2_present is not None
+            and self.downstream_o2_present != self.vehicle_dna.vin_dna.emissions.downstream_o2_present
+        ):
+            raise ValueError(
+                f"downstream_o2_present={self.downstream_o2_present} conflicts with "
+                f"vehicle_dna.vin_dna.emissions.downstream_o2_present="
+                f"{self.vehicle_dna.vin_dna.emissions.downstream_o2_present} (ERR-CONTRACT-002)"
+            )
         return self

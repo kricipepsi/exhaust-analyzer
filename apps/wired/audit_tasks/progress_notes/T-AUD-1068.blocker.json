@@ -1,0 +1,37 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1068",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1068_logic_fix_evap_trim_fade_1068(3).md",
+  "date": "2026-12-20",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R4 prose lines 113-114 list literal SHA-1 prefixes 8f21fe5056 and 52aa27b4d9 for the two R1 lines (552-553) in gas_lab_ontology.yaml, whereas sha1(raw_line)[:10] of the exact R1 lines (verified byte-for-byte via P5) are 1efbd3bfed and 2839fff9bb, which rows1068.py, extract_candidates.py, and check_claims.py compute.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1068_logic_fix_evap_trim_fade_1068(3).md:113",
+      "task_says": "`C1620,gaslab/data/gas_lab_ontology.yaml,552,8f21fe5056,,\"<line 552 text without its leading 4 spaces>\"` and `C1621,gaslab/data/gas_lab_ontology.yaml,553,52aa27b4d9,,\"<line 553 text without its leading 4 spaces>\"`",
+      "tree_says": "sha1(line 552)[:10] = 1efbd3bfed; sha1(line 553)[:10] = 2839fff9bb",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -c \"import hashlib, pathlib; ls = pathlib.Path('labs/gaslab/gaslab/data/gas_lab_ontology.yaml').read_text(encoding='utf-8').splitlines(); print(hashlib.sha1(ls[551].encode('utf-8')).hexdigest()[:10], hashlib.sha1(ls[552].encode('utf-8')).hexdigest()[:10])\"",
+      "settling_output": "1efbd3bfed 2839fff9bb",
+      "severity": "soft",
+      "chosen_interpretation": "Follow R4 line 111 (rows1068.py), R4 line 122 ('The sha is sha1 of the raw line (with its indent), first 10 hex'), and the lane instruction to run rows1068.py, writing 1efbd3bfed and 2839fff9bb so extract_candidates.py coverage and check_claims.py pass.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, preconditions, and baseline verification on BASE f8ce222d (P1 matched: 705 passed, 1 skipped, 5 deselected)",
+    "Verified P2 baseline behavior and red gate on BASE + R1 (7 failed, 7 passed)",
+    "Applied R1 and R2 edits and verified exact P5 diff SHA-1 aefcdc61b47b7c293bfc9f29ea2c19d548c40a58",
+    "Ran Verification steps 2-5 (resyncs matched P4, rows1068.py wrote C1620/C1621/W1832/W1833, facts.py build matched DESIGN_PARAMETER 823)"
+  ],
+  "not_done": [],
+  "cheats_declined": [
+    "Did not alter R1 text to try to match stale prose SHAs (which would break P5)",
+    "Did not hardcode stale SHAs 8f21fe5056/52aa27b4d9 into candidates.csv (which would fail check_claims.py)"
+  ],
+  "dispatch_rounds_spent": 1
+}

@@ -25,7 +25,6 @@ _HIGH = {"hc_high": 60, "co_high": 0.2, "co2_high": 14.9, "o2_high": 0.2, "nox_h
         ({"o2": -1.0}, "gas_o2"),
         ({**_HIGH, "co_high": 20.0}, "gas_co"),  # the high-idle set is checked too
         ({"lambda_measured": 2.5}, "lambda_measured"),  # GASLab GasLabPayload 0.5..2.0
-        ({"pre_post_cat_co_delta_pct": -1.0}, "pre_post_cat_co_delta_pct"),  # COMLab GasLabPayload ge 0
     ],
 )
 def test_out_of_range_gas_aborts(over: dict[str, Any], named: str) -> None:

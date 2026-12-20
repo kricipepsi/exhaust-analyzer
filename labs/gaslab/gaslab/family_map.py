@@ -33,6 +33,7 @@ SIGNATURE_TO_FAMILY: dict[ChemicalSignature, str] = {
     ChemicalSignature.LEAN_MISFIRE: "misfire",  # wiki: GAS_WIKI §7.5
     ChemicalSignature.RICH_MISFIRE: "misfire",  # wiki: GAS_WIKI §7.6
     ChemicalSignature.EXHAUST_AIR_LEAK: "exhaust_leak",  # wiki: GAS_WIKI §7.7
+    ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM: "exhaust_leak",  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14)
     ChemicalSignature.HIGH_COMBUSTION_TEMP: "lean_condition",  # wiki: GAS_WIKI §7.8
     ChemicalSignature.CATALYST_NOT_LIGHTING_OFF: "catalyst_failure",  # wiki: GAS_WIKI §7.9
     ChemicalSignature.CATALYST_OVERWHELMED: "catalyst_failure",  # wiki: GAS_WIKI §7.10
@@ -52,6 +53,7 @@ SIGNATURE_TO_FAMILY: dict[ChemicalSignature, str] = {
     ChemicalSignature.CAM_TIMING_RETARDED_MAP: "cam_timing",  # wiki: GAS_WIKI §7.24
     ChemicalSignature.CAM_TIMING_RETARDED_MAF: "cam_timing",  # wiki: GAS_WIKI §7.24
     ChemicalSignature.CAM_TIMING_ADVANCED: "cam_timing",  # wiki: GAS_WIKI §7.24
+    ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN: "cam_timing",  # T-AUD-1063: direction unknown, same family
     ChemicalSignature.EGR_STUCK_CLOSED: "lean_condition",  # wiki: GAS_WIKI §7.25
     ChemicalSignature.EGR_STUCK_OPEN: "misfire",  # wiki: GAS_WIKI §7.26
     ChemicalSignature.VVT_FAILURE: "cam_timing",  # wiki: GAS_WIKI §7.27

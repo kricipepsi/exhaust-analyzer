@@ -219,7 +219,7 @@ _year_to_horizon(model_year)                          # overlay/horizon.py
 1990–2000      → HORIZON_LEGACY
 2001–2010      → HORIZON_ADAPTIVE
 2011 and later → HORIZON_MODERN
-no model year  → HORIZON_LEGACY                       # decoder.py
+no model year  → basic mode (YearOutOfScopeError; T-AUD-858)  # decoder.py
 ```
 
 The bands settle the overlapping edges of `repo/labs/comlab/wiki/04_horizon_eras.md`

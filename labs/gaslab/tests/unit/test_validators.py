@@ -161,7 +161,11 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         ("COOLANT_LEAK_INTERNAL", "IGNITION_MISFIRE"),  # coolant rule (pri-87) fires before masking (pri-85); block_test gate
         ("COOLANT_LEAK_INTERNAL", "INCOMPLETE_COMBUSTION"),  # coolant rule (pri-87) fires before bound matching; block_test gate
         ("COOLANT_LEAK_INTERNAL", "RICH_MISFIRE"),  # T-AUD-974: coolant rule (pri-87) fires before collision; block_test gate
+        ("COOLANT_LEAK_INTERNAL", "EGR_STUCK_OPEN"),  # T-AUD-934: rule_engine._definitive_match coolant rule (pri-87: co2<=12, hc>=200, block_test_passed) fires before bound matching; _matching_fault_candidates skips COOLANT_LEAK_INTERNAL when block_test_passed=False
         ("IGNITION_MISFIRE", "RICH_MISFIRE"),  # T-AUD-974 R3: masking (co <= IGNITION co max 2.6) → IGNITION; above it collision → RICH
+        ("EGR_STUCK_OPEN", "IGNITION_MISFIRE"),  # T-AUD-934: rule_engine._definitive_match masking rule (pri-85: hc>1000, o2>3%, nox<50, co<=2.6) fires before bound matching across the overlap interior (EGR co max 2.5<=2.6); on the faces hc == 1000, o2 == 3.0, nox == 50 masking does not fire and _candidate_rank gives IGNITION_MISFIRE (Cowork review correction)
+        ("CATALYST_OVERWHELMED", "EXHAUST_AIR_LEAK_UPSTREAM"),  # T-AUD-973: rule_engine._definitive_match fires on fuel_trim >= +10 % (and hc <= rich_ndir_hc_min); _matching_fault_candidates skips EXHAUST_AIR_LEAK_UPSTREAM otherwise
+        ("EXHAUST_AIR_LEAK_UPSTREAM", "GDI_INTAKE_VALVE_CARBON"),  # T-AUD-973: rule_engine._definitive_match fires on fuel_trim >= +10 % (and hc <= rich_ndir_hc_min); _matching_fault_candidates skips EXHAUST_AIR_LEAK_UPSTREAM otherwise
     }
     # Near-identical specificity (ratio ≥ 0.98) — these three faults share
     # very similar tailpipe signatures.  Technicians distinguish them via
@@ -203,10 +207,16 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
     # T-AUD-972: R1 widened CATALYST_NOT_LIGHTING_OFF (963-Q13); the specificity gap (ratio 0.36 < 0.95) resolves
     # its TIMING_RETARDED pair, so that pair left this set.
     gate_exposed_t_aud_934 = {
+        # T-AUD-1030 (C, correction C1): outside collision/cam rules, resolution.apply_differentiators decides
+        # idle-only (reading_high None/INVALID), the closed-loop band (lambda<=1.03, o2<=1.5), and non-clearing
+        # 2500 RPM readings (_deposit_misfire_cleared drops GDI_INTAKE_VALVE_CARBON), plus clearing 2500 RPM
+        # readings where the catalyst dual-idle block drops CATALYST_OVERWHELMED. A positive-volume corner stays
+        # open and is decided only by _candidate_rank (ratio 0.977): idle in the overlap box and deposit band
+        # (lambda>1.03 or o2>1.5, not caught by collision/cam rules), VALID reading_high with lambda_high in
+        # [0.97, 1.03] and hc_high < hc and o2_high < o2 (resolution.py:166-170), and the catalyst block keeping
+        # CATALYST_OVERWHELMED via high_is_overwhelmed (resolution.py:612-619) or has_dead_both (resolution.py:637-653, 665).
         ("CATALYST_OVERWHELMED", "GDI_INTAKE_VALVE_CARBON"),
-        ("COOLANT_LEAK_INTERNAL", "EGR_STUCK_OPEN"),
         ("EGR_STUCK_CLOSED", "TIMING_OVER_ADVANCED"),
-        ("EGR_STUCK_OPEN", "IGNITION_MISFIRE"),
         ("EGR_STUCK_OPEN", "INCOMPLETE_COMBUSTION"),
         # T-AUD-974: the RICH_MISFIRE co min 0.5 meets the EGR_STUCK_OPEN co band. T-AUD-982: EGR co max 2.5
         # (963-Q18); above co 0.5 EGR needs a normalising 2500 RPM reading and gives way to RICH_MISFIRE at
@@ -557,6 +567,10 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     chem, _ = classify(coolant_probe, dna_default, engine_state, ontology, block_test_passed=True)  # wiki: GAS_WIKI §8.7
     seen.add(chem.value)
 
+    # CAM_TIMING_DIRECTION_UNKNOWN witness (T-AUD-1058): idle-only, inside both cam direction boxes.
+    chem, _ = classify(GasReading(hc=400, co=0.4, co2=13.9, o2=2.0, nox=14), dna_default, engine_state, ontology)
+    seen.add(chem.value)
+
     # 7. UNCLASSIFIED witness (T-AUD-549): λ 0.3846 is below every box's λ floor.
     unclassified_probe = GasReading(hc=15000, co=12.0, co2=4.0, o2=0.1, nox=10)
     chem, _ = classify(unclassified_probe, dna_default, engine_state, ontology)
@@ -573,6 +587,11 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     gdi_carbon_probe = GasReading(hc=310, co=0.3, co2=13.0, o2=3.0, nox=300)
     gdi_carbon_high = GasReading(hc=60, co=0.2, co2=14.8, o2=0.3, nox=400)
     chem, _ = classify(gdi_carbon_probe, dna_gated, engine_state, ontology, reading_high=gdi_carbon_high)
+    seen.add(chem.value)
+
+    # 10. Trim-gated EXHAUST_AIR_LEAK_UPSTREAM (T-AUD-973, GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK 963-Q14).
+    upstream_leak_probe = GasReading(hc=350, co=3.5, co2=11.0, o2=2.5, nox=30)
+    chem, _ = classify(upstream_leak_probe, dna, engine_state, ontology, fuel_trim=15.0)
     seen.add(chem.value)
 
     # T-AUD-506: requires_dtc faults are never matched (gaslab v1 has no DTC input), so they

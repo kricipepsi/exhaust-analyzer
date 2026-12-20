@@ -116,7 +116,6 @@ _FREEZE_FRAME_KEYS = (
 # OBDLab. Each range equals the UI form's (apps/ui/ui_payload.py constants; mode06_min_margin_pct
 # is app.py's literal) — pinned by apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py.
 _OBD_RAW_RANGES: dict[str, tuple[float, float, type]] = {
-    "mode06_catalyst_margin_pct": (-1000.0, 100.0, float),
     "catalyst_index_ratio": (0.0, 2.0, float),
     "stft_idle_pct": (-100.0, 99.22, float),
     "ltft_idle_pct": (-100.0, 99.22, float),
@@ -155,14 +154,14 @@ _NON_STARTER = "will_not_start"  # the triage engine_state comlab symptom_router
 def diagnose(
     raw_inputs: dict[str, Any],
     *,
-    enable_fatal_gates: bool = False,
+    enable_fatal_gates: bool = True,
 ) -> OrchestratorFinalUIOutput:
     """Run DNALab, GASLab, optional OBDLab/DTCLab, then COMLab aggregation.
 
     Expected ``raw_inputs`` keys are ``vin``, ``triage``, ``gas``, optional
     ``obd``, optional ``dtc``, and optional technician ``overrides``. The return
-    value is the public COMLab ``OrchestratorFinalUIOutput``. Fatal gates stay
-    default-off and are forwarded only when explicitly requested.
+    value is the public COMLab ``OrchestratorFinalUIOutput``. Fatal gates are
+    default-on and forwarded to COMLab unless explicitly disabled.
     """
     with span("wired.diagnose"):
         return _diagnose(raw_inputs, enable_fatal_gates=enable_fatal_gates)
@@ -233,15 +232,26 @@ def _diagnose(
         return LabPipelineAggregator(enable_fatal_gates=enable_fatal_gates).abort_incomplete(
             metadata, error_code, message, echo=echo
         )
-    gas_output = None if _gasless_non_starter(triage, gas_inputs) else _run_gaslab(
-        gas_inputs, vin_dna, cranking=triage.get("engine_state") == _NON_STARTER
-    )
     obd_output = (
         _run_obdlab(_with_user_dtcs(_as_dict(obd_inputs), dtc_inputs), vin_dna)
         if obd_inputs is not None
         else None
     )
+    fuel_trim, fuel_trim_high = _gaslab_trims(_as_dict(obd_inputs), obd_output)
+    gas_output = None if _gasless_non_starter(triage, gas_inputs) else _run_gaslab(
+        gas_inputs,
+        vin_dna,
+        cranking=triage.get("engine_state") == _NON_STARTER,
+        fuel_trim=fuel_trim,
+        fuel_trim_high=fuel_trim_high,
+    )
     dtc_output = _run_dtclab(_as_dict(dtc_inputs), vin_dna) if dtc_inputs is not None else None
+
+    if vin_dna.get("confidence") == "HIGH" and isinstance(emissions.get("downstream_o2_present"), bool):
+        downstream_o2_present = emissions["downstream_o2_present"]
+    else:
+        # T-AUD-1000 (C1): PARTIAL/NONE is UI basic mode (apps/ui/app.py:345-350); PID $13 gates downstream_o2_v.
+        downstream_o2_present = obd_output is not None and obd_output.downstream_o2_v is not None
 
     request = OrchestratorInboundRequest(
         metadata=metadata,
@@ -253,6 +263,8 @@ def _diagnose(
         # consumer: perception_contradiction O2-health verdict qualification (T-FX-9)
         has_catalyst=bool(emissions.get("has_catalyst", True)),
         # consumer: power_loss_analytics catalyst index gate + perception_contradiction de-cat check
+        downstream_o2_present=downstream_o2_present,
+        # consumer: fault_atlas_router.py:FaultAtlasRouter.route -> PowerLossAnalytics.compute catalyst index gate
         user_input_echo_audit=echo,
         # consumer: apps/ui/app.py "Show what I typed" expander via ui_payload.input_echo_rows (PRD 5.5)
     )
@@ -370,6 +382,24 @@ def _raw_obd_value(obd_inputs: dict[str, Any], key: str) -> float | int | None:
     return _parse_bounded_number(key, obd_inputs.get(key), low, high, kind)
 
 
+def _gaslab_trims(
+    obd_inputs: dict[str, Any], obd_output: COMOBDLiveDataPayload | None
+) -> tuple[float | None, float | None]:
+    """Return GASLab's (idle, 2500 RPM) total fuel trims, STFT + LTFT in %, from the raw OBD inputs (T-AUD-1044).
+
+    ``None`` when OBDLab did not run, when its ``trim_analytics_gate`` is not ``VALID`` (cold engine, open loop:
+    COMLab drops the same trims, registry/integration_shim ``_GATED_LIVE_TRIMS``), or when either half is absent.
+    """
+    if obd_output is None or _enum_value(obd_output.trim_analytics_gate) != "VALID":
+        return None, None
+    totals: list[float | None] = []
+    for stft_key, ltft_key in (("stft_idle_pct", "ltft_idle_pct"), ("stft_2500_pct", "ltft_2500_pct")):
+        stft = _raw_obd_value(obd_inputs, stft_key)
+        ltft = _raw_obd_value(obd_inputs, ltft_key)
+        totals.append(None if stft is None or ltft is None else float(stft) + float(ltft))
+    return totals[0], totals[1]
+
+
 def _field_bounds(model: Any, name: str) -> tuple[float, float]:
     """Return the ``(low, high)`` of a pydantic field's ge/le constraints; an absent side is unbounded."""
     low, high = -math.inf, math.inf
@@ -406,8 +436,6 @@ def _gas_out_of_range_input(triage: dict[str, Any], gas_inputs: dict[str, Any]) 
             problems.append(f"{'high idle' if keys is _GAS_HIGH_IDLE_KEYS else 'low idle'}: {exc}")
     for model, key in (
         (GASGasLabPayload, "lambda_measured"),
-        (COMGasLabPayload, "pre_post_cat_hc_delta_ppm"),
-        (COMGasLabPayload, "pre_post_cat_co_delta_pct"),
     ):
         try:
             _parse_bounded_number(key, gas_inputs.get(key), *_field_bounds(model, key), float)
@@ -564,7 +592,13 @@ def _build_metadata(vin_dna: dict[str, Any]) -> SessionMetadata:
     )
 
 
-def _run_gaslab(gas_inputs: dict[str, Any], vin_dna: dict[str, Any], cranking: bool = False) -> COMGasLabPayload:
+def _run_gaslab(
+    gas_inputs: dict[str, Any],
+    vin_dna: dict[str, Any],
+    cranking: bool = False,
+    fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
+) -> COMGasLabPayload:
     """Run GASLab and map its output into COMLab's ``GasLabPayload`` mirror."""
     reading = _gas_reading(gas_inputs, _GAS_LOW_IDLE_KEYS)
     high_reading = None if _missing(gas_inputs, _GAS_HIGH_IDLE_KEYS) else _gas_reading(gas_inputs, _GAS_HIGH_IDLE_KEYS)
@@ -591,7 +625,8 @@ def _run_gaslab(gas_inputs: dict[str, Any], vin_dna: dict[str, Any], cranking: b
         ),
         block_test_passed=bool(gas_inputs.get("block_test_passed", False)),
         reading_high=high_reading,
-        fuel_trim=gas_inputs.get("fuel_trim"),
+        fuel_trim=fuel_trim,
+        fuel_trim_high=fuel_trim_high,
     )
     with span("lab.gaslab.process"):
         gas_payload = process(reading, context)
@@ -622,8 +657,8 @@ def _run_gaslab(gas_inputs: dict[str, Any], vin_dna: dict[str, Any], cranking: b
         # high_idle_co2/o2/nox: not mirrored, no reader (F-C4-5, T-AUD-4p)
         high_idle_lambda=gas_payload.high_idle_lambda,
         # consumer: registry REG-V2 shim PID resolver -> MW-008/MW-009 high-idle lambda
-        pre_post_cat_hc_delta_ppm=float(gas_inputs["pre_post_cat_hc_delta_ppm"]) if gas_inputs.get("pre_post_cat_hc_delta_ppm") is not None and str(gas_inputs["pre_post_cat_hc_delta_ppm"]).strip() != "" else None,
-        pre_post_cat_co_delta_pct=float(gas_inputs["pre_post_cat_co_delta_pct"]) if gas_inputs.get("pre_post_cat_co_delta_pct") is not None and str(gas_inputs["pre_post_cat_co_delta_pct"]).strip() != "" else None,
+        lambda_combustion=gas_payload.lambda_combustion,
+        # consumer: registry REG-V2 shim PID resolver -> MW-009 turbo-seal gate (T-AUD-1061)
     )
 
 
@@ -650,6 +685,13 @@ def _build_gas_dna_view(
     if induction in {"TURBOCHARGED", "SUPERCHARGED"}:
         induction = "forced"
 
+    raw_air = vin_dna.get("air_metering_strategy")
+    air_metering_strategy = (
+        str(raw_air)
+        if isinstance(raw_air, str) and raw_air in _GAS_AIR_METERING
+        else "UNKNOWN"
+    )
+
     return GasLabDnaView(
         engine_displacement_liters=float(vin_dna.get("engine_displacement_liters") or 2.0),
         cylinder_count=int(vin_dna.get("cylinder_count") or 4),
@@ -660,6 +702,8 @@ def _build_gas_dna_view(
         upstream_o2_type=str(emissions.get("upstream_o2_type", "NARROWBAND_0_TO_1V")),
         has_catalyst=bool(emissions.get("has_catalyst", True)),
         egr_equipped=bool(emissions.get("egr_equipped", False)),
+        air_metering_strategy=air_metering_strategy,
+        # consumer: T-AUD-1060 EVAP vs EGR separator (MAF vs MAP)
         target_lambda_v112=target_lambda,
         # consumer: GASLab rule_engine._coc_adjust_normal_bounds lambda target window
         co_low_idle=coc_co_low_idle if coc_co_low_idle is not None else vin_dna.get("co_low_idle"),
@@ -705,7 +749,6 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         fuel_system_status=_enum_value(obd_payload.fuel_system_status),
         # consumer: registry/integration_shim._open_loop (v2, T-COMA-13)
         # maf_status/map_status: not mirrored, no reader (F-C4-5, T-AUD-4p)
-        mode06_catalyst_margin_pct=_raw_obd_value(obd_inputs, "mode06_catalyst_margin_pct"),
         catalyst_index_ratio=_raw_obd_value(obd_inputs, "catalyst_index_ratio"),
         stft_idle_pct=_raw_obd_value(obd_inputs, "stft_idle_pct"),
         ltft_idle_pct=_raw_obd_value(obd_inputs, "ltft_idle_pct"),
@@ -803,6 +846,13 @@ _DTC_AIR_METERING = {
     "MAP_ONLY_SPEED_DENSITY": "MAP_SPEED_DENSITY",
     "DUAL_MAF_MAP_CROSSCHECK": "HYBRID",
 }  # DTC_VOCABULARY.md §14.1
+_GAS_AIR_METERING = frozenset(
+    {
+        "MAF_ONLY",
+        "MAP_ONLY_SPEED_DENSITY",
+        "DUAL_MAF_MAP_CROSSCHECK",
+    }
+)  # vinlab.models.AirMeteringStrategy; consumer: T-AUD-1060 EVAP vs EGR separator
 _DTC_HORIZON = {
     "HORIZON_LEGACY": "HORIZON_LEGACY",
     "HORIZON_ADAPTIVE": "HORIZON_CLASSIC",

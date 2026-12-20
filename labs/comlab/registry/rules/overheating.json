@@ -17,6 +17,14 @@
           "wiki_ref": "OBD_VOCABULARY \u00a723.1"
         },
         {
+          "pid": "ect_c",
+          "operator": "gt",
+          "value": 115.0,
+          "tier": "DEFINITIVE",
+          "units": "degC",
+          "wiki_ref": "OBD_VOCABULARY \u00a723.1"
+        },
+        {
           "pid": "rpm",
           "operator": "gt",
           "value": 1000.0,
@@ -39,7 +47,7 @@
     {
       "rule_id": "OV-002",
       "fault_family": "overheating",
-      "description": "DTC-driven thermostat failure \u2014 P0128 (coolant thermostat malfunction) gates the rule, with ELEVATED_TEMP ECT confirming. The ECU has detected the thermostat problem and stored the code, but idle may not yet be elevated. No chemistry \u2014 overheating diagnostics are OBD/DTC-primary at idle.",
+      "description": "DTC-driven overheating: P0217 (engine coolant over temperature condition) gates the rule, with ELEVATED_TEMP ECT confirming. The ECU has stored the over-temperature code, but idle may not yet be elevated. No chemistry: overheating diagnostics are OBD/DTC-primary at idle.",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -54,7 +62,7 @@
       "dtc_evidence": [
         {
           "dtc_codes": [
-            "P0128"
+            "P0217"
           ],
           "strategy": "any_match",
           "tier": "GATING",
@@ -75,11 +83,11 @@
     {
       "rule_id": "OV-003",
       "fault_family": "overheating",
-      "description": "Coolant loss / head gasket internal leak \u2014 SEVERE_OVERHEAT ECT. Chemistry SUGGESTIVE COOLANT_LEAK_INTERNAL: the gas fingerprint (CO\u2082 displaced by steam, NOx suppressed by steam quench) is consistent but emission by GASLab's engine is not guaranteed at these synthetic values, so the tier is SUGGESTIVE not DEFINITIVE and the ceiling is lowered.",
+      "description": "Coolant loss / head gasket internal leak \u2014 SEVERE_OVERHEAT ECT. Chemistry GATING COOLANT_LEAK_INTERNAL is required so severe ECT without coolant chemistry does not claim a head gasket, and the 0.88 ceiling sits above OV-001's 0.85 (below raw 0.90) so a confirmed coolant leak outscores classic overheating.",
       "chemistry_evidence": [
         {
           "state": "COOLANT_LEAK_INTERNAL",
-          "tier": "SUGGESTIVE",
+          "tier": "GATING",
           "wiki_ref": "GAS_VOCABULARY \u00a73"
         }
       ],
@@ -96,7 +104,7 @@
       "dtc_evidence": [],
       "base_weight": 0.8,
       "competition_group": "overheating",
-      "confidence_ceiling": 0.82,
+      "confidence_ceiling": 0.88,
       "passes_cases": [
         "NEW-overheating-03"
       ],

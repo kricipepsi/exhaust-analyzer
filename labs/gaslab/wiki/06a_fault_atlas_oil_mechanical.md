@@ -91,8 +91,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 | Worn piston rings | High HC + CO at high RPM; blue smoke on accel; load-dependent trim direction |
 | Clogged / stuck-open PCV | High HC + heavy rich at idle, rough running, clears as vacuum falls |
 | Turbo turbine-seal oil leak | Extreme tailpipe HC with **stoichiometric λ** (oil cracks in the exhaust, not the cylinder) |
-| Severe oil burning | HC > 500 ppm persists across RPM, λ mismatch + P0420 |
-| Catastrophic | HC > 2000 ppm, continuous λ mismatch, dead cat |
+| Severe oil burning | HC > 500 ppm persists across RPM, λ mismatch (a misfire / fouled-sensor cue that oil fouling causes, not a sign of oil itself; RULING_22_23 023-Q01) + P0420 |
+| Catastrophic | HC > 2000 ppm, continuous λ mismatch (misfire / fouled-sensor cue), dead cat |
 
 - **detection caveat:** workshop analysers cannot see the oil molecule directly — GASLab sees only the secondary signatures.
 - **repair caveat:** high CO contaminates the oil with fuel. After fixing a rich condition the oil must be changed, or fuel in the oil is pulled through PCV and perpetuates the fault.
@@ -107,9 +107,9 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 | Degraded valve-stem seals | HC 450, CO 0.95, λ 0.96 | HC 65, λ 1.00 (cleans up) | `WORN_VALVE_SEALS` | — (exists) |
 | Stuck-open PCV valve | lean at idle: unmetered air, positive trims (AA1Car) | small effect at 2500 RPM | `POA_SIGNATURE` (clogged-PCV sub-mode) | `PCV_STUCK_OPEN` |
 | Head-gasket oil-to-cylinder breach | HC 340, CO 0.65, O₂ 2.6, NOₓ 18, λ 1.085 (false lean) | HC 440, O₂ 2.1, NOₓ 38, λ 1.055 | `COOLANT_LEAK_INTERNAL` (oil+coolant breach, → GASWIKI-06B) | `HEAD_GASKET_OIL_BREACH` |
-| Worn turbo turbine seals | HC 720, CO 0.07, λ 1.000 (stoich) | HC 130, λ 1.002 | `POA_SIGNATURE` (turbo-seal sub-mode); gate on `induction_type` forced | `TURBO_SEAL_OIL_LEAK` |
+| Worn turbo turbine seals | HC 720, CO 0.07, λ 1.000 (published field case; combustion stoich, see the note below the table on HC in λ) | HC 130, λ 1.002 | `POA_SIGNATURE` (turbo-seal sub-mode); gate on `induction_type` forced | `TURBO_SEAL_OIL_LEAK` |
 
-**Disambiguating logic** `[v2: q4]`: *high tailpipe HC with perfect stoichiometric λ and near-zero CO* ⇒ oil cracking **outside** the cylinder (turbo turbine seal) — combustion is intact, so it cannot be a mixture or misfire fault. *Heavy rich at closed-throttle idle that clears as manifold vacuum falls* ⇒ stuck-open PCV drawing crankcase oil aerosol. *False-lean O₂ with suppressed NOₓ and white steam* ⇒ coolant/oil head-gasket breach (route to `COOLANT_LEAK_INTERNAL`). Always **inspect/replace the PCV valve before authorising ring or short-block work** — a stuck-open PCV replicates severe ring-failure emissions at idle.
+**Disambiguating logic** `[v2: q4]`: *high tailpipe HC with near-zero CO and stoichiometric combustion* ⇒ oil cracking **outside** the cylinder (turbo turbine seal) — combustion is intact, so it cannot be a mixture or misfire fault. The analyser Brettschneider λ counts the post-combustion HC, so with O₂ ≈ 0 it reads below 1.00 in proportion to HC (720 ppm ⇒ ≈ 0.970); a reading of 1.000 at 720 ppm implies O₂ ≈ 0.65–0.70 % or an analyser that leaves HC out (RULING_22_23 023-Q02). Total fuel trim ≈ 0 % at 2500 holds only with the upstream O₂ sensor before the turbine or for an acute leak; with the sensor after the turbine (most 1990–2010 turbo petrol cars) oil fouling drifts the trim (RULING_22_23 023-Q03). *Heavy rich at closed-throttle idle that clears as manifold vacuum falls* ⇒ stuck-open PCV drawing crankcase oil aerosol. *False-lean O₂ with suppressed NOₓ and white steam* ⇒ coolant/oil head-gasket breach (route to `COOLANT_LEAK_INTERNAL`). Always **inspect/replace the PCV valve before authorising ring or short-block work** — a stuck-open PCV replicates severe ring-failure emissions at idle.
 
 #### 6A.1 RPM-differential discriminator — resolving POA_SIGNATURE to a leaf {#CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR}
 
@@ -120,8 +120,8 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 | `WORN_VALVE_SEALS` | 300–500 (rich offset) | ≤ 35 | **↓ sharply** | low | ± 8 % | 0.96→1.0 | FAULT_WORN_VALVE_SEALS |
 | `WORN_PISTON_RINGS` | 100–150 | > 300, or above the idle HC `[T-AUD-989: 963-Q12]` | **↑ stays elevated** | > 0.5 %, or above the idle CO | ≤ −12 % (none given: idle HC below 150) | →< 0.99, or 0.98–1.03 with the HC and CO rise | FAULT_WORN_PISTON_RINGS |
 | `WORN_ENGINE` | 150–300 | ~ unchanged | **flat** (no cleanup) | slight increase | ~ 0 % | 1.0–1.03 | FAULT_WORN_ENGINE |
-| `POA_SIGNATURE` (turbo-seal) | > 500, CO ≈ 0 | drops | **↓** but λ stays 1.0 | ≈ 0 | ~ 0 % | **1.0 (stoich)** | turbo sub-mode above |
-| `POA_SIGNATURE` (severe/catastrophic) | > 500 | > 500 (persists) | **flat, high** | variable | variable | λ mismatch | FAULT_POA_SIGNATURE |
+| `POA_SIGNATURE` (turbo-seal) | > 500, CO ≈ 0 | drops | **↓** but λ stays near 1.0 | ≈ 0 | ~ 0 % only with the O₂ sensor before the turbine (023-Q03) | **combustion stoich; analyser λ < 1.00 in proportion to HC unless O₂ is present (023-Q02)** | turbo sub-mode above |
+| `POA_SIGNATURE` (severe/catastrophic) | > 500 | > 500 (persists) | **flat, high** | variable | variable | λ mismatch (misfire / fouled-sensor cue, RULING_22_23 023-Q01) | FAULT_POA_SIGNATURE |
 | `COOLANT_LEAK_INTERNAL` | HC 200–400, NOₓ < 30; O₂ > 2 only when the coolant makes a cylinder misfire | persists, NOₓ stays < 30 | **flat** | elevated | — | analyser λ ≈ 0.97–1.15: ≤ 1.00 (reads rich) when coolant has poisoned the O₂ sensor (false-lean signal, positive trim); up to ≈ 1.15 only with a coolant misfire | GASWIKI-06B |
 
 **Routing precedence:** sharp HC drop at 2500 ⇒ `WORN_VALVE_SEALS`; HC rising/elevated with negative trims and CO > 0.5 % under load, or HC and CO both rising from idle at λ 0.98–1.03 (963-Q12) ⇒ `WORN_PISTON_RINGS`; moderate HC that neither cleans up nor spikes, only generalised drift, no λ mismatch ⇒ `WORN_ENGINE`; extreme HC with stoich λ and ~0 CO ⇒ turbo-seal `POA_SIGNATURE`; HC > 500 persisting both states with λ mismatch ⇒ leave on `POA_SIGNATURE`; suppressed NOₓ with a false-lean O₂-sensor signal (positive trim; analyser λ ≤ 1.00, or high O₂ only with a coolant misfire) plus a positive chemical block test ⇒ `COOLANT_LEAK_INTERNAL` (the gases alone never route it). The CO-@-idle and `RICH_MISFIRE` collision cases are disambiguated upstream (→ FAULT_RICH_MISFIRE, → RULE_COLLISION) before this discriminator runs.
@@ -143,7 +143,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 **FAULT_WORN_VALVE_SEALS** SUB_MODE_OF **CONCEPT_OILBURN_SUBMODES** (RPM-cleanup pattern)
 **FAULT_WORN_PISTON_RINGS** INDICATES **WORN_PISTON_RINGS** — HC 100–150 at idle, rises > 300 at 2500 RPM, CO > 0.5 %; or HC and CO both rise idle→2500 at λ 0.98–1.03 (963-Q12)
 **FAULT_WORN_PISTON_RINGS** SUB_MODE_OF **CONCEPT_OILBURN_SUBMODES** (RPM-worsening pattern)
-**FAULT_POA_SIGNATURE** INDICATES **POA_SIGNATURE** — oil-burn catch-all, HC > 500, λ mismatch
+**FAULT_POA_SIGNATURE** INDICATES **POA_SIGNATURE** — oil-burn catch-all, HC > 500; a λ mismatch is a secondary misfire / fouled-sensor cue, not oil itself
 **FAULT_POA_SIGNATURE** SUB_MODE_OF **CONCEPT_OILBURN_SUBMODES** (turbo-seal, PCV, head-gasket routes)
 **CONCEPT_OILBURN_SUBMODES** ENUMERATES **worn valve seals**, **worn piston rings**, **stuck-open PCV**, **head-gasket oil breach**, **turbo turbine-seal leak**
 **CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR** DISAMBIGUATED_BY **HC change direction at idle→2500 RPM** — ↓ sharply → valve seals, ↑ stays elevated → rings, flat → worn engine, stoich λ + ~0 CO → turbo seal
@@ -161,7 +161,7 @@ source: "labs/gaslab/wiki/06a_fault_atlas_oil_mechanical.md"
 - **FAULT_GDI_HPFP_INTERNAL_SEAL_LEAK** — `GDI_HPFP_INTERNAL_SEAL_LEAK`, SPECIFIC. Fuel dilution into oil. Gated by `fuel_delivery_type = GDI`. Consumer: `rule_engine._matching_fault_candidates`.
 - **FAULT_WORN_VALVE_SEALS** — `WORN_VALVE_SEALS`, SPECIFIC. HC drops sharply idle→2500. Consumer: `gaslab.resolution.apply_differentiators` + `CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR`.
 - **FAULT_WORN_PISTON_RINGS** — `WORN_PISTON_RINGS`, SPECIFIC. HC rises/elevated at 2500, CO > 0.5 % or rising from idle (963-Q12). Consumer: `gaslab.resolution.apply_differentiators` + `CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR`.
-- **FAULT_POA_SIGNATURE** — `POA_SIGNATURE`, oil-burn catch-all. HC > 500, λ mismatch. Routes to specific wear fault via RPM-differential discriminator. Consumer: `gaslab.resolution.apply_differentiators`.
+- **FAULT_POA_SIGNATURE** — `POA_SIGNATURE`, oil-burn catch-all. HC > 500; a λ mismatch (a misfire / fouled-sensor cue that oil fouling causes, not a sign of oil itself; RULING_22_23 023-Q01). Routes to specific wear fault via RPM-differential discriminator. Consumer: `gaslab.resolution.apply_differentiators`.
 - **CONCEPT_OILBURN_SUBMODES** — five oil-burn failure modes: valve seals, rings, PCV, head gasket, turbo seal. Consumer: `FAULT_POA_SIGNATURE` discriminator routing.
 - **CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR** — idle vs 2500 RPM HC/CO/λ comparison for oil-burn fault routing. Consumer: `gaslab.resolution.apply_differentiators`.
 - **PCV_STUCK_OPEN** (proposed), **HEAD_GASKET_OIL_BREACH** (proposed), **TURBO_SEAL_OIL_LEAK** (proposed) — candidate v2.x enum additions. Consumer: `CONCEPT_PROPOSED_ENUM_ADDITIONS` (GASWIKI-11).

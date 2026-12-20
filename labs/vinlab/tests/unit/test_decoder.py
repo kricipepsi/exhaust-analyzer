@@ -8,6 +8,7 @@ from vinlab.decoder import (
     ChassisNumberError,
     RobustVINDecoder,
     VINDecodeError,
+    YearOutOfScopeError,
     _fold_brand,
     _is_non_petrol,
     pre_clean_vin,
@@ -113,7 +114,7 @@ class TestValidDecodes:
         assert dna.fuel_delivery_type == "PORT_INJECTION"
         assert dna.confidence in ("HIGH", "PARTIAL")
         assert dna.air_metering_architecture.has_maf_sensor is True
-        assert dna.emissions.upstream_o2_type == "WIDEBAND_AFR"
+        assert dna.emissions.upstream_o2_type == "NARROWBAND"
 
     def test_renault_2001_petrol(self, decoder):
         """VF1357K0F17697151 — Renault Clio 1.2, model year 2001."""
@@ -335,7 +336,7 @@ class TestEuropeanChecksumBypass:
 
     EU_VINS = [
         # VIN, expected make, expected year (from vin[9] year code)
-        ("WDD1690321J749046", "Mercedes-Benz", None),  # vin[9]='1' is a code that is not a model year (T-VINA-2)
+        ("W0L0TGF672B013571", "Opel", 2002),             # vin[8]='7' fails NHTSA mod-11, Germany (T-AUD-858 R3)
         ("VF12R051560978004", "Renault", 2006),          # vin[9]='6', France
     ]
 
@@ -360,7 +361,7 @@ class TestEuropeanChecksumBypass:
 
 
 class TestYearPassthrough:
-    """T-FX-2: VINs with pos[9] in {0, U, Z} decode with model_year=None."""
+    """T-FX-2 (re-pinned by T-AUD-858 R2/R3): VINs with pos[9] in {0, U, Z} have unknown year -> basic mode."""
 
     PASSTHROUGH_VINS = [
         ("JTDKGNEC50N036354", "Toyota", None),   # pos[9]='0', JDM
@@ -370,12 +371,11 @@ class TestYearPassthrough:
 
     @pytest.mark.parametrize("vin,expected_make,expected_year", PASSTHROUGH_VINS)
     def test_passthrough_year_vins_decode(self, decoder, vin, expected_make, expected_year):
-        """VINs with passthrough year chars decode with model_year=None."""
-        dna = decoder.decode_vin_payload(vin)
-        assert dna.make == expected_make
-        assert dna.model_year is expected_year, (
-            f"{vin}: expected model_year=None, got {dna.model_year}"
-        )
+        """VINs with passthrough year chars resolve to None and raise YearOutOfScopeError (basic mode)."""
+        assert decoder._resolve_wmi(vin)["brand"] == expected_make
+        assert decoder._resolve_year(vin, {})[0] is expected_year
+        with pytest.raises(YearOutOfScopeError, match="(?i)unknown"):
+            decoder.decode_vin_payload(vin)
 
     def test_standard_vin_still_resolves_year(self, decoder):
         """Regression guard: standard VIN must still resolve to concrete int."""
@@ -556,7 +556,7 @@ class TestO2NarrowbandHint:
         assert derive_upstream_o2_type(2005, "PORT_INJECTION", "WB") == O.WIDEBAND_AFR
 
         # Empty hint — year/fuel rule fires
-        assert derive_upstream_o2_type(2005, "PORT_INJECTION", "") == O.WIDEBAND_AFR
+        assert derive_upstream_o2_type(2005, "PORT_INJECTION", "") == O.NARROWBAND
 
         # Pre-2001 default
         assert derive_upstream_o2_type(1996, "PORT_INJECTION", "") == O.NARROWBAND

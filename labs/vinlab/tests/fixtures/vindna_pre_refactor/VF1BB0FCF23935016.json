@@ -16,7 +16,7 @@
     "downstream_trim_role": "NONE",
     "egr_equipped": false,
     "has_catalyst": true,
-    "upstream_o2_type": "WIDEBAND_AFR"
+    "upstream_o2_type": "NARROWBAND"
   },
   "engine_displacement_liters": 1.1,
   "euro_emission_category": null,

@@ -26,7 +26,7 @@
           "pid": "co2",
           "operator": "lt",
           "value": 5.0,
-          "tier": "SUGGESTIVE",
+          "tier": "GATING",
           "units": "%",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
         },
@@ -80,7 +80,7 @@
           "pid": "co2",
           "operator": "lt",
           "value": 5.0,
-          "tier": "SUGGESTIVE",
+          "tier": "GATING",
           "units": "%",
           "wiki_ref": "GAS_VOCABULARY \u00a72"
         },

@@ -71,7 +71,7 @@ Compare λ from GASLab (chemistry) with λ from the ECU's upstream sensor — th
 | **ECU timing (adv/ret)** | advanced: HC 120–250, CO < 0.2 %, NOₓ ~ 0 | advanced: NOₓ 0–80 (no load, lit TWC), λ ~ 1.0, MAP normal | Vacuum stays healthy; λ held at 1.0 by closed loop → no trim corrections |
 | **Mechanical (valve/rings)** | burnt valve: HC > 500, O₂ > 2 %, CO₂ < 11 % | burnt valve: HC drops > 50 %, CO₂ rises | Localised fixed leak masked by velocity at speed; jumped cam affects all cylinders continuously |
 
-**Oil-burn sub-cut** (once misfire is ruled out by HC magnitude): **HC drops sharply** at 2500 ⇒ worn valve seals; **HC + CO rise** at 2500 ⇒ worn piston rings; **HC flat, moderate** ⇒ generally worn engine; **HC extreme but λ perfectly stoich, CO ≈ 0** ⇒ turbo turbine-seal oil leak; **NOₓ fails to rise** with high O₂ ⇒ internal coolant/head-gasket leak. See → CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR (GASWIKI-06A).
+**Oil-burn sub-cut** (once misfire is ruled out by HC magnitude): **HC drops sharply** at 2500 ⇒ worn valve seals; **HC + CO rise** at 2500 ⇒ worn piston rings; **HC flat, moderate** ⇒ generally worn engine; **HC extreme, CO ≈ 0, combustion stoich (analyser λ reads below 1.00 in proportion to HC unless O₂ is present; RULING_22_23 023-Q02)** ⇒ turbo turbine-seal oil leak; **NOₓ fails to rise** with high O₂ ⇒ internal coolant/head-gasket leak. See → CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR (GASWIKI-06A).
 
 > Deeper OBD-II isolation for timing faults — DTC correlation (P0016–P0019), Mode `$06` MID/TID, freeze-frame, and in-cylinder pressure waveform (EVO/IVO/IVC phasing) — sits outside GASLab's tailpipe-only emit boundary and is owned by **OBDLab / DTCLab**. GASLab consumes their verdicts as corroboration, not as inputs to `chemical_state`.
 

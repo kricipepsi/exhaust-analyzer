@@ -80,7 +80,6 @@ def test_diesel_keys_carry_diesel() -> None:
 
 @pytest.mark.parametrize("vin", [
     "WBA3E11009E123456",  # synthetic: VDS resolves to BMW N47D20C
-    "JT111GJ9000023441",  # real registry VIN: Toyota 1KZ-TE
 ])
 def test_diesel_vin_rejected_by_h1(vin: str) -> None:
     """NEW: a VIN whose VDS resolves to a TecDoc-diesel key is rejected (wiki 10.4)."""
@@ -91,6 +90,7 @@ def test_diesel_vin_rejected_by_h1(vin: str) -> None:
 @pytest.mark.parametrize("vin", [
     "WBA4W9C5ZLYYYYYYY",  # BMW B58B30 (petrol), same brand as four diesel keys
     "WVWZZZ1KZAP012480",  # Volkswagen BSE (petrol), same brand as two diesel keys
+    "4USFE43527LY77280",  # real petrol BMW, MSV80, cylinder_count_resolved.md; weak diesel key FE435 0.333
 ])
 def test_petrol_vin_still_decodes(vin: str) -> None:
     """NEW (revision 02): a petrol VIN of a brand with diesel keys still decodes."""

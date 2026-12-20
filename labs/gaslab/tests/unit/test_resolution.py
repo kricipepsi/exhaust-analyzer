@@ -168,12 +168,12 @@ def test_no_orphan_after_resolution(ontology: dict) -> None:
     """
     faults = ontology["faults"]
     for name in ChemicalSignature:
-        if name is ChemicalSignature.UNCLASSIFIED:
+        if name in (ChemicalSignature.UNCLASSIFIED, ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN):  # T-AUD-1063: no box
             continue
         assert name.value in faults, (
             f"{name.value}: missing from ontology faults — orphaned"
         )
-    assert len(faults) == 34, f"expected 34 faults, got {len(faults)}"
+    assert len(faults) == 35, f"expected 35 faults, got {len(faults)}"
 
 
 # ---------------------------------------------------------------------------

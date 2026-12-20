@@ -10,8 +10,6 @@ implements:
   - "labs/dtclab/dtclab/core/freeze_frame_extractor.py"
   - "labs/dtclab/dtclab/core/routing_tag_mapper.py"
   - "labs/dtclab/dtclab/core/data_fusion_sanitizer.py"
-  - "labs/dtclab/dtclab/family_map.py"
-  - "labs/dtclab/dtclab/ranking.py"
   - "labs/dtclab/dtclab/schemas/vocabulary.py"
   - "labs/dtclab/dtclab/schemas/dna_view.py"
   - "labs/dtclab/dtclab/schemas/payload.py"
@@ -31,9 +29,6 @@ drift_guards:
   - "labs/dtclab/tests/unit/test_historical_context_classifier.py"
   - "labs/dtclab/tests/unit/test_mode06_evaluator.py"
   - "labs/dtclab/tests/unit/test_routing_tag_mapper.py"
-  - "labs/dtclab/tests/unit/test_classify_top3.py"
-  - "labs/dtclab/tests/unit/test_rank_candidates.py"
-  - "labs/dtclab/tests/unit/test_family_map.py"
   - "labs/dtclab/tests/unit/test_payload.py"
   - "labs/dtclab/tests/unit/test_vocabulary.py"
   - "labs/dtclab/tests/unit/test_dna_view.py"
@@ -53,7 +48,7 @@ Convention: every numeric literal carries a `# wiki: <source> §<section>` comme
 > **v2.0 reconciliation note.** Reconciled to shipped `dtclab/`. Material changes from v1.0:
 > the DNA gate dispatch is `_check_high_confidence_gate` with two named gates
 > (`egr_equipped`, `has_catalyst`; no `secondary_air_equipped`, §7); `RoutingTagMapper.map` returns enum-definition order via a
-> comprehension (§8); the Phase-2 scorer boundaries are added (§16).
+> comprehension (§8); the Phase-2 scorer boundaries (§15) were retired by T-AUD-693.
 
 ---
 
@@ -140,8 +135,7 @@ historical-context cold gate share the `< 60` boundary.
 
 ## 5. DTC Confidence Weights — Exact Values
 
-Source: `DTC_VOCABULARY.md §16`. Consumed by COMLab aggregator **and** by `ranking.py`
-(Phase-2 scorer). Not read by any `core/` module.
+Source: `DTC_VOCABULARY.md §16`. Consumed by COMLab aggregator (`ranking.py` / Phase-2 scorer retired by T-AUD-693). Not read by any `core/` module.
 
 ```python
 DTC_CONFIDENCE_WEIGHTS: Final[Mapping[str, float]] = {
@@ -302,37 +296,9 @@ sanitizer re-wraps into `DTCRoutingTag` and de-dups against existing tags.
 
 ---
 
-## 15. Phase-2 Scorer Boundaries (`ranking.py`)
+## 15. Phase-2 Scorer Boundaries (`ranking.py`) — retired by T-AUD-693
 
-### MatchType ← weight mapping
-
-```python
-weight == 1.0  (confirmed/permanent)     → DEFINITIVE
-weight == 0.5  (pending)                  → INDICATIVE
-weight ∈ {0.7, 0.4} (critical/marginal)   → MONITOR_WEAK
-else (0.0, passed)                        → MONITOR_PASS
-```
-
-### DNA confidence factor (`§14.2`)
-
-```python
-_DNA_FACTOR_HIGH = 1.0    # gate holds; full confidence
-_DNA_FACTOR_PARTIAL = 0.7 # logged downgrade
-_DNA_FACTOR_NONE = 0.5    # pure DTC-pattern (dna_view None ≡ NONE)
-```
-
-Applied to DNA-gated families only; ungated families multiply by 1.0.
-
-### Confidence assembly
-
-```python
-raw_confidence = max_family_weight * dna_factor          # rank_candidates — NO clamp
-confidence     = min(max(raw_confidence, 0.0), 1.0)      # classify_top3 — unit-interval clamp only
-```
-
-No family-keyed or tier-keyed ceiling constant (DESIGN §6). No sum-1 normalisation — COMLab
-`combine()` owns that (DESIGN §4). Sort key throughout: `(-confidence, family)`; `classify_top3`
-returns at most 3 deduplicated families.
+Retired by T-AUD-693 (2026-12-19): no production caller; COMLab's registry ranks the verdict.
 
 ---
 

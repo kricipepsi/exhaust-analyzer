@@ -28,6 +28,11 @@ operational context.
 to the `OrchestratorFinalUIOutput` contract; UI-side screen behaviour remains a
 front-end commitment.
 
+**Requirement IDs:** Every requirement unit in this PRD carries a unique plain-text
+identifier of the form PRD-NNN (three digits, numbered sequentially in document
+order; never backticked). IDs are never renumbered: if a requirement is removed,
+its number remains retired.
+
 **Scope (binding, per `wiki/04_horizon_eras.md`):** petrol **1990–2010, Euro
 1–5**, manual-input, no hardware pairing. Post-2010 Euro 6+ technology —
 secondary-air injection (SAI), GPF/DPF, LSPI, boost-era perks — is **out of
@@ -58,17 +63,17 @@ architectural decision from them and does not re-litigate them.
 
 Parts of this document predate the shipped package. Where the text and this table disagree, the table states the code (measured by T-AUD-11g, re-checked on `fix/T-AUD-18d`). The behaviour decisions are T-AUD-3's; when it changes the code, it updates this table.
 
-| PRD says | Shipped code |
+| PRD-001: PRD says | Shipped code |
 |---|---|
-| §4.2 the COMLab gates run in Stage A on the assembled payload | they run only when `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False`, so the public app raises no `ERR-ABORT-00x` (F-C1-13; any change is T-AUD-3) |
-| §4.2 `ERR-ABORT-001` fires on `sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` | `validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |
-| §4.2 `ERR-ABORT-004` reads `vehicle_dna.vin_dna.confidence` | `request.metadata.vin_confidence == VinConfidence.NONE` raises `ERR-ABORT-004` |
-| §5 `degradation_mode` is `FULL_FUSION` / `GAS_DOMINANT` | `DegradationLit` has four values; the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |
-| §6 the abort banner shows `error_code` and `ui_remediation_message` | an abort returns a full `OrchestratorFinalUIOutput`: `degradation_mode` `FATAL_INCOMPLETE`, the code in `diagnostic_verdict.fault_code`, `fault_name` `Fatal Abort: <code>`, the message in `display_headline` and `actionable_remediation`; there is no `error` block, no `error_code` and no `ui_remediation_message` field |
-| §6 `ERR-ABORT-001` action | message: "Gas sample is invalid. Check probe connections, verify sample line integrity, and re-sample." |
-| §6 `ERR-ABORT-002` action "Warm engine to ≥70 °C" | the gate fires on `engine_warmed == False` (OBDLab sets it at ECT ≥ 70 °C); message: "Engine not at operating temperature (ECT < 75 °C). Warm engine to full operating temperature and re-test." (`_ENGINE_WARMED_REMEDIATION_TEMP_C = 75`) |
-| §6 `ERR-ABORT-004` action | message: "VIN could not be decoded. Enter vehicle details manually before proceeding." |
-| §6 `ERR-ABORT-005` action | message: "Schema version is too old. Update the client to a version that supports schema v1.0 or later." (`MIN_SUPPORTED_SCHEMA_VERSION = "1.0"`) |
+| PRD-002: §4.2 the COMLab gates run in Stage A on the assembled payload | they run by default: `LabPipelineAggregator` and `wired.composition.diagnose()` default `enable_fatal_gates` to `True` (T-AUD-885); a caller may pass `False` (the v7 harness does for a non-invalid case) |
+| PRD-003: §4.2 `ERR-ABORT-001` fires on `sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` | `validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")`: a `BORDERLINE` sample passes (as the BDD scenario "A borderline gas sample is allowed through" states), and an `EXTERNAL_O2_SUSPECT` sample warns (`GAS_SAMPLE_O2_SUSPECT`) and continues (F-C1-14); any change is T-AUD-3 |
+| PRD-004: §4.2 `ERR-ABORT-004` reads `vehicle_dna.vin_dna.confidence` | retired (T-AUD-1016): a VIN of confidence `NONE` does not abort; the session goes on in basic mode |
+| PRD-005: §5 `degradation_mode` is `FULL_FUSION` / `GAS_DOMINANT` | `DegradationLit` has four values; the output's `execution_meta.degradation_mode` is `FULL_FUSION`, `GAS_DOMINANT` (the routing directive suppresses GASLab or OBD, or OBD live data is absent; T-COMA-21) or `FATAL_INCOMPLETE` (an abort); `SINGLE_POINT` is set only on the delta engine's own result (`analytics/delta_engine.py`) |
+| PRD-006: §6 the abort banner shows `error_code` and `ui_remediation_message` | an abort returns a full `OrchestratorFinalUIOutput`: `degradation_mode` `FATAL_INCOMPLETE`, the code in `diagnostic_verdict.fault_code`, `fault_name` `Fatal Abort: <code>`, the message in `display_headline` and `actionable_remediation`; there is no `error` block, no `error_code` and no `ui_remediation_message` field |
+| PRD-007: §6 `ERR-ABORT-001` action | message: "Gas sample is invalid. Check probe connections, verify sample line integrity, and re-sample." |
+| PRD-008: §6 `ERR-ABORT-002` action "Warm engine to ≥70 °C" | the gate fires on `engine_warmed == False` (OBDLab sets it at ECT ≥ 70 °C); message: "Engine not at operating temperature (ECT < 75 °C). Warm engine to full operating temperature and re-test." (`_ENGINE_WARMED_REMEDIATION_TEMP_C = 75`) |
+| PRD-009: §6 `ERR-ABORT-004` action | retired (T-AUD-1016): no abort; the UI shows the basic-mode notice (`basic_mode_notice`) |
+| PRD-010: §6 `ERR-ABORT-005` action | message: "Schema version is too old. Update the client to a version that supports schema v1.0 or later." (`MIN_SUPPORTED_SCHEMA_VERSION = "1.0"`) |
 
 ---
 
@@ -91,32 +96,32 @@ verdict, so a typo can be caught without re-running the session.
 
 ### 1.2 Strategic value
 
-- **Workshop-grade diagnosis without OE-tool capital.** Standard gas
+- PRD-011: **Workshop-grade diagnosis without OE-tool capital.** Standard gas
   analyser + basic scan tool + COMLab → an output that competes with
   factory diagnostic equipment. No proprietary OEM dongles, no Bluetooth
   pairing, no firmware-update hoops.
-- **No live data stream required.** Entirely manual input. Works in
+- PRD-012: **No live data stream required.** Entirely manual input. Works in
   environments without OBD-II Bluetooth coverage, on older vehicles
   whose ECUs do not stream cleanly, or for owner-operators who do not
   have a live scanner.
-- **Domain-expert maintainability.** Diagnostic rules and the
+- PRD-013: **Domain-expert maintainability.** Diagnostic rules and the
   fault-to-component mapping (the Fault-Atlas KG) live in flat JSON
   config files. A qualified automotive expert can add a new fault, fix
   a remediation step, or tune a threshold without touching Python.
-- **Petrol-first focus.** Diesel and cold-start hybrid logic are
+- PRD-014: **Petrol-first focus.** Diesel and cold-start hybrid logic are
   deliberately excluded from v1; COMLab can be tuned aggressively for
   the petrol-running-warm operating envelope without compromise.
 
 ### 1.3 What COMLab is *not*
 
-- It is not a real-time live-data logger. There is no streaming, no
+- PRD-015: It is not a real-time live-data logger. There is no streaming, no
   graphing, no continuous monitor. One session in, one verdict out.
-- It is not a parts catalogue. The Fault-Atlas KG names component
+- PRD-016: It is not a parts catalogue. The Fault-Atlas KG names component
   groups and subsystems for grouping and explanation, not part numbers
   or supplier links.
-- It is not a repair-cost estimator. v1 does not surface labour hours
+- PRD-017: It is not a repair-cost estimator. v1 does not surface labour hours
   or parts cost bands (HLD §5.2 explicitly drops these fields).
-- It is not an AI free-text symptom interpreter. Symptom selection is
+- PRD-018: It is not an AI free-text symptom interpreter. Symptom selection is
   a fixed two-tier picker (`tier_1_primary_symptom`,
   `tier_2_subfield_filter`) backed by SymptomLab; free text is logged
   but not analysed in v1.
@@ -236,23 +241,23 @@ require all four labs' data to evaluate.
 
 | Gate | Producer | Trigger | What the user sees |
 |---|---|---|---|
-| DNA-relative RPM ceiling | OBDLab | `engine_rpm > rated_rpm` from DNA | Inline error on Screen 3: "Entered RPM exceeds this engine's redline (rated 5200). Re-check value." |
-| Decimal-misplacement sentinel | OBDLab / GASLab | Value > 10× plausible bound | Inline error on the relevant screen: "Value 140 is unusually high for CO%. Did you mean 1.40?" |
-| Thermal gate (ECT < 70 °C for trim analytics; ECT < 75 °C for engine-state bucket) | OBDLab | `coolant_temp_c < 70` and analytics needed | Inline warning on Screen 3: "Engine is cold (ECT 62 °C). Warm to ≥70 °C before reading fuel trims." Wizard offers "skip trim analytics" or "go back". Two thresholds coexist: 70 °C gates trim analytics (`ENGINE_COLD`), 75 °C gates the `COLD_OPEN_LOOP_INVALID` engine-state bucket. Both must be satisfied before closed-loop diagnostics run. |
-| Gas sample validity | GASLab | `gas_co + gas_co2 + gas_o2` outside 14–18% | Inline error on Screen 2: "Gas sample fails validity check — likely air leak at probe. Re-seat and re-sample." |
-| Single-bank Bank 2 enforcement | OBDLab | Bank 2 trim values entered when `number_of_banks == 1` from DNA | Fields hidden by DNA gating; if somehow submitted, OBDLab strips them and warns. |
-| DTC format | DTCLab | DTC string fails `^[BCPU][0-3][0-9A-F]{3}$` (`vocabulary.DTC_REGEX`) | Inline error on Screen 4 next to the offending row. |
+| PRD-019: DNA-relative RPM ceiling | OBDLab | `engine_rpm > rated_rpm` from DNA | Inline error on Screen 3: "Entered RPM exceeds this engine's redline (rated 5200). Re-check value." |
+| PRD-020: Decimal-misplacement sentinel | OBDLab / GASLab | Value > 10× plausible bound | Inline error on the relevant screen: "Value 140 is unusually high for CO%. Did you mean 1.40?" |
+| PRD-021: Thermal gate (ECT < 70 °C for trim analytics; ECT < 75 °C for engine-state bucket) | OBDLab | `coolant_temp_c < 70` and analytics needed | Inline warning on Screen 3: "Engine is cold (ECT 62 °C). Warm to ≥70 °C before reading fuel trims." Wizard offers "skip trim analytics" or "go back". Two thresholds coexist: 70 °C gates trim analytics (`ENGINE_COLD`), 75 °C gates the `COLD_OPEN_LOOP_INVALID` engine-state bucket. Both must be satisfied before closed-loop diagnostics run. |
+| PRD-022: Gas sample validity | GASLab | `gas_co + gas_co2 + gas_o2` outside 14–18% | Inline error on Screen 2: "Gas sample fails validity check — likely air leak at probe. Re-seat and re-sample." |
+| PRD-023: Single-bank Bank 2 enforcement | OBDLab | Bank 2 trim values entered when `number_of_banks == 1` from DNA | Fields hidden by DNA gating; if somehow submitted, OBDLab strips them and warns. |
+| PRD-024: DTC format | DTCLab | DTC string fails `^[BCPU][0-3][0-9A-F]{3}$` (`vocabulary.DTC_REGEX`) | Inline error on Screen 4 next to the offending row. |
 
 ### 4.2 COMLab gates (run in Stage A of the pipeline, on the assembled payload)
 
 | Gate | Trigger | Error code | What the user sees on Screen 6 |
 |---|---|---|---|
-| Schema/contract drift | Pydantic ValidationError | `ERR-CONTRACT-001` (regex/range) or `ERR-CONTRACT-002` (cross-field) | "Internal payload mismatch. Please re-submit. If the error persists, your wizard version may need updating." |
-| Emissions sensor-role inconsistency | `downstream_trim_role != NONE` with `downstream_o2_present == False` (raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags) | `ERR-CONTRACT-003` | "Vehicle emissions profile inconsistency. Please re-submit. If the error persists, contact support with the session ID." |
-| Schema version mismatch | `vehicle_dna.schema_version` older than `MIN_SUPPORTED_SCHEMA_VERSION` | `ERR-ABORT-005` | "Your client app needs updating to communicate with the diagnostic engine." |
-| Sample validity (final guard) | `gas_lab_output.sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` (and GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |
-| Engine warmed (final guard) | `obd_live_data.engine_warmed == false` (and OBDLab not suppressed) | `ERR-ABORT-002` | Same wording as the OBDLab inline guard. |
-| VIN unresolvable | `vehicle_dna.vin_dna.confidence == "NONE"` | `ERR-ABORT-004` | "Vehicle could not be identified from the VIN. Diagnosis cannot run without vehicle identification." |
+| PRD-025: Schema/contract drift | Pydantic ValidationError | `ERR-CONTRACT-001` (regex/range) or `ERR-CONTRACT-002` (cross-field) | "Internal payload mismatch. Please re-submit. If the error persists, your wizard version may need updating." |
+| PRD-026: Emissions sensor-role inconsistency | `downstream_trim_role != NONE` with `downstream_o2_present == False` (raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags) | `ERR-CONTRACT-003` | "Vehicle emissions profile inconsistency. Please re-submit. If the error persists, contact support with the session ID." |
+| PRD-027: Schema version mismatch | `vehicle_dna.schema_version` older than `MIN_SUPPORTED_SCHEMA_VERSION` | `ERR-ABORT-005` | "Your client app needs updating to communicate with the diagnostic engine." |
+| PRD-028: Sample validity (final guard) | `gas_lab_output.sample_validity not in ("VALID", "BORDERLINE", "EXTERNAL_O2_SUSPECT")` (and GASLab not suppressed); `EXTERNAL_O2_SUSPECT` warns and continues (F-C1-14) | `ERR-ABORT-001` | Same wording as the GASLab inline guard — surfaces the same root cause if it somehow slipped through. |
+| PRD-029: Engine warmed (final guard) | `obd_live_data.engine_warmed == false` (and OBDLab not suppressed) | `ERR-ABORT-002` | Same wording as the OBDLab inline guard. |
+| PRD-030: VIN unresolvable | `vehicle_dna.vin_dna.confidence == "NONE"` | none (`ERR-ABORT-004` retired, T-AUD-1016) | No abort: the session goes on in basic mode and the UI shows the basic-mode notice (operator scope 2026-12-08). |
 
 COMLab's gates are intentionally a thin safety net behind the producer
 gates. The user should almost never see a COMLab-level abort if the
@@ -282,27 +287,27 @@ visible UI consumer.
 
 ### 5.1 Verdict header
 
-- Plain-language `display_headline` (one sentence, ≤ 140 chars).
-- `fault_code` (small, monospace, for service-record cross-reference).
-- `fault_name` (snake_case, for cross-reference to KG and registry).
-- `fault_family` chip (small badge: `rich_mixture`, `misfire`, etc.).
-- `confidence_score` (0.00–1.00), with a copy-friendly band label:
+- PRD-031: Plain-language `display_headline` (one sentence, ≤ 140 chars).
+- PRD-032: `fault_code` (small, monospace, for service-record cross-reference).
+- PRD-033: `fault_name` (snake_case, for cross-reference to KG and registry).
+- PRD-034: `fault_family` chip (small badge: `rich_mixture`, `misfire`, etc.).
+- PRD-035: `confidence_score` (0.00–1.00), with a copy-friendly band label:
   ≥ 0.85 "high", 0.60–0.85 "medium", < 0.60 "low".
-- `severity_level` ribbon at the top:
-  - `CRITICAL_IMMEDIATE_STOP` → red, with "do not drive" copy.
-  - `WARNING_DEGRADED_PERFORMANCE` → amber, with "safe to drive,
+- PRD-036: `severity_level` ribbon at the top:
+  - PRD-037: `CRITICAL_IMMEDIATE_STOP` → red, with "do not drive" copy.
+  - PRD-038: `WARNING_DEGRADED_PERFORMANCE` → amber, with "safe to drive,
     schedule repair" copy.
-  - `OPTIMAL_HEALTH` → green, with "no fault detected" copy.
+  - PRD-039: `OPTIMAL_HEALTH` → green, with "no fault detected" copy.
 
 ### 5.2 Fault enrichment block
 
 Sourced from `fault_enrichment` in the payload (KG node values).
 
-- `component_group` as a section heading (e.g. "Engine Cylinder Head
+- PRD-040: `component_group` as a section heading (e.g. "Engine Cylinder Head
   Assembly").
-- `impacted_subsystems` as a badge list under the heading.
-- `mechanical_failure_mode` as a 1–3 sentence explanation paragraph.
-- `ui_remediation_steps` as a numbered list (1..8 items). The wizard
+- PRD-041: `impacted_subsystems` as a badge list under the heading.
+- PRD-042: `mechanical_failure_mode` as a 1–3 sentence explanation paragraph.
+- PRD-043: `ui_remediation_steps` as a numbered list (1..8 items). The wizard
   renders these verbatim; no editorial truncation.
 
 ### 5.3 Differential siblings panel
@@ -310,21 +315,21 @@ Sourced from `fault_enrichment` in the payload (KG node values).
 Sourced from `diagnostic_verdict.differential_siblings[]`. Up to **5
 total slots** (HLD answer-set Q1):
 
-- Up to **5 runtime-derived** runner-ups (the next-highest scoring v2
+- PRD-044: Up to **5 runtime-derived** runner-ups (the next-highest scoring v2
   rules from this session, `_build_v2_differential_siblings`) — each shows
   `confidence_score`.
-- No editor-curated siblings and no per-sibling KG enrichment block: both
+- PRD-045: No editor-curated siblings and no per-sibling KG enrichment block: both
   came from the v1 Fault-Atlas KG, deleted in T-AUD-172.
 
 If the verdict is `OPTIMAL_HEALTH`, this panel is hidden.
 
 ### 5.4 Performance analytics
 
-- `kinetic_power_loss_pct` as a circular gauge or bar (0–100 %).
-- `catalyst_efficiency_index_pct` as a second gauge, shown only when
+- PRD-046: `kinetic_power_loss_pct` as a circular gauge or bar (0–100 %).
+- PRD-047: `catalyst_efficiency_index_pct` as a second gauge, shown only when
   `vehicle_dna.vin_dna.emissions.downstream_o2_present == true`
   (otherwise the value would be meaningless; suppress).
-- `severity_level` — duplicated as the result-page top ribbon; here as
+- PRD-048: `severity_level` — duplicated as the result-page top ribbon; here as
   a small badge for clarity.
 
 ### 5.5 User-input echo audit (Q4 ruling)
@@ -335,15 +340,15 @@ switch and cannot reliably re-emit the typed values from local cache.
 
 Layout:
 
-- Collapsible expander, collapsed by default ("Show what I typed →").
-- When expanded: a two-column table of `field_label : value` grouped by
+- PRD-049: Collapsible expander, collapsed by default ("Show what I typed →").
+- PRD-050: When expanded: a two-column table of `field_label : value` grouped by
   screen origin. Includes VIN, symptom selection, every gas reading,
   every OBD PID, every DTC.
-- Visual cue when an entered value materially influenced the verdict
+- PRD-051: Visual cue when an entered value materially influenced the verdict
   (e.g. the trim value the router used) — the value is bold + linked
   to the relevant rule explanation modal (a stretch enhancement;
   v1.0 ships with bolding only).
-- A "Was this value wrong?" link next to each row, which jumps back to
+- PRD-052: A "Was this value wrong?" link next to each row, which jumps back to
   the originating wizard screen for correction and re-submit.
 
 ### 5.6 Lab routing directive panel (Q6 ruling)
@@ -352,13 +357,13 @@ Per the ruling recorded in `docs/adr/`, the four `LabRoutingDirective` booleans 
 inside `execution_meta.lab_routing_directive`. The result page renders
 them as a small "what was skipped and why" disclosure:
 
-- `suppress_gaslab: true` → "Gas analyser inputs skipped because the
+- PRD-053: `suppress_gaslab: true` → "Gas analyser inputs skipped because the
   symptom is 'vehicle won't start'."
-- `suppress_obd_live_pids: true` → "Live OBD PIDs skipped because the
+- PRD-054: `suppress_obd_live_pids: true` → "Live OBD PIDs skipped because the
   engine was not running."
-- `suppress_mode06_ui: true` → "Mode $06 monitor section skipped —
+- PRD-055: `suppress_mode06_ui: true` → "Mode $06 monitor section skipped —
   monitors are not ready when the engine is not running."
-- `cold_start_mode: true` → "Cold-start hypothesis was active — some
+- PRD-056: `cold_start_mode: true` → "Cold-start hypothesis was active — some
   warm-only rules were down-weighted."
 
 Hidden if all four are false (the FULL_FUSION common case).
@@ -367,25 +372,25 @@ Hidden if all four are false (the FULL_FUSION common case).
 
 Small, low-emphasis (italic, light grey) at the bottom of Screen 6:
 
-- `resolved_horizon` (`HORIZON_LEGACY` / `_ADAPTIVE` / `_MODERN`) and
+- PRD-057: `resolved_horizon` (`HORIZON_LEGACY` / `_ADAPTIVE` / `_MODERN`) and
   what it means for this car ("Euro-3-era tuning applied").
-- `degradation_mode` (`FULL_FUSION` / `GAS_DOMINANT`).
-- `processing_confidence_rating` (`HIGH_ASSURANCE` /
+- PRD-058: `degradation_mode` (`FULL_FUSION` / `GAS_DOMINANT`).
+- PRD-059: `processing_confidence_rating` (`HIGH_ASSURANCE` /
   `DEGRADED_ASSURANCE` / `LOW_CERTAINTY`).
-- `vin_confidence` (`HIGH` / `PARTIAL` / `NONE`).
-- `session_id` (copy button next to it for support tickets).
-- `schema_version`: not shipped. The output carries no such field (F-D2-6, T-COMA-30).
+- PRD-060: `vin_confidence` (`HIGH` / `PARTIAL` / `NONE`).
+- PRD-061: `session_id` (copy button next to it for support tickets).
+- PRD-062: `schema_version`: not shipped. The output carries no such field (F-D2-6, T-COMA-30).
 
 ### 5.8 Result-page layout when a fatal abort fires
 
 If COMLab returns the abort-shape payload (HLD §7.5), Screen 6 changes:
 
-- Top: red banner with the `error_code` and `ui_remediation_message`.
-- Below: the user-input echo audit (collapsed by default) — so the
+- PRD-063: Top: red banner with the `error_code` and `ui_remediation_message`.
+- PRD-064: Below: the user-input echo audit (collapsed by default) — so the
   technician can see what was sent.
-- Below: a single "Edit and resubmit" button that returns the user to
+- PRD-065: Below: a single "Edit and resubmit" button that returns the user to
   the wizard with all values preserved.
-- No verdict, no enrichment, no analytics, no runner-ups — because
+- PRD-066: No verdict, no enrichment, no analytics, no runner-ups — because
   there is no verdict to show.
 
 ---
@@ -394,12 +399,12 @@ If COMLab returns the abort-shape payload (HLD §7.5), Screen 6 changes:
 
 ### 6.1 Error message principles
 
-- Every COMLab error message names the **specific failed condition** and
+- PRD-067: Every COMLab error message names the **specific failed condition** and
   **one actionable next step**. No stack traces, no `RuntimeError`
   echoes.
-- Error codes are visible (small monospace) but the human-readable
+- PRD-068: Error codes are visible (small monospace) but the human-readable
   remediation is the primary affordance.
-- If the user fixes the upstream cause and resubmits, the session
+- PRD-069: If the user fixes the upstream cause and resubmits, the session
   continues — no full restart.
 
 ### 6.2 Error code → user-facing copy map
@@ -409,29 +414,29 @@ copy is owned by the PRD:
 
 | Code | Headline | Action |
 |---|---|---|
-| `ERR-CONTRACT-001` | Internal payload mismatch. | Resubmit. If it persists, the wizard app may need an update. |
-| `ERR-CONTRACT-002` | Vehicle profile inconsistency. | Resubmit. If it persists, contact support with the session ID. |
-| `ERR-CONTRACT-003` | Vehicle emissions profile inconsistency (`downstream_trim_role != NONE` with `downstream_o2_present == False`; raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags). | Resubmit. If it persists, contact support with the session ID. |
-| `ERR-ABORT-001` | Gas sample failed validity check. | Re-seat probe in tailpipe; ensure no air leak. Re-sample. |
-| `ERR-ABORT-002` | Engine not at operating temperature. | Warm engine to ≥70 °C, then re-enter trim values. |
-| `ERR-ABORT-004` | Vehicle could not be identified. | Verify the VIN was typed correctly. Try again. |
-| `ERR-ABORT-005` | Client app needs updating. | Update the 4DApp client to the latest version. |
-| `ERR-VIN-400` | VIN format invalid. | VIN must be 17 alphanumeric characters (no `I`, `O`, `Q`). |
+| PRD-070: `ERR-CONTRACT-001` | Internal payload mismatch. | Resubmit. If it persists, the wizard app may need an update. |
+| PRD-071: `ERR-CONTRACT-002` | Vehicle profile inconsistency. | Resubmit. If it persists, contact support with the session ID. |
+| PRD-072: `ERR-CONTRACT-003` | Vehicle emissions profile inconsistency (`downstream_trim_role != NONE` with `downstream_o2_present == False`; raised only on the `vehicle_dna` request shape; the `metadata` shape cannot carry the sensor flags). | Resubmit. If it persists, contact support with the session ID. |
+| PRD-073: `ERR-ABORT-001` | Gas sample failed validity check. | Re-seat probe in tailpipe; ensure no air leak. Re-sample. |
+| PRD-074: `ERR-ABORT-002` | Engine not at operating temperature. | Warm engine to ≥70 °C, then re-enter trim values. |
+| PRD-075: `ERR-ABORT-004` | Retired (T-AUD-1016): an unidentified vehicle gets the basic diagnosis, no abort. | — |
+| PRD-076: `ERR-ABORT-005` | Client app needs updating. | Update the 4DApp client to the latest version. |
+| PRD-077: `ERR-VIN-400` | VIN format invalid. | VIN must be 17 alphanumeric characters (no `I`, `O`, `Q`). |
 
 ### 6.3 Degraded modes (not errors)
 
 Degradation is a quieter signal: the diagnosis still runs, but with
 acknowledged reduced confidence. Surfaces on the result page as:
 
-- **`GAS_DOMINANT` mode** — yellow info chip in the execution meta
+- PRD-078: **`GAS_DOMINANT` mode** — yellow info chip in the execution meta
   footer: "Live OBD data was not available (no scanner, or the engine
   was not running); the diagnosis rests on the trouble codes and,
   when the engine ran, the gas sample." (F-D2-14, T-AUD-713: true for a
   legacy car without a scanner and for a non-starter.)
-- **`vin_confidence == PARTIAL`** — yellow banner at the top of
+- PRD-079: **`vin_confidence == PARTIAL`** — yellow banner at the top of
   Screen 6: "Vehicle profile partially resolved — DNA-relative checks
   used best-guess defaults. Verify the VIN and vehicle make/model."
-- **`processing_confidence_rating == LOW_CERTAINTY`** — overrides the
+- PRD-080: **`processing_confidence_rating == LOW_CERTAINTY`** — overrides the
   confidence band label in §5.1 to "low" even if the raw score is
   numerically higher.
 
@@ -441,22 +446,22 @@ acknowledged reduced confidence. Surfaces on the result page as:
 
 ### 7.1 Latency commitment to the user
 
-- The wizard's "Submit" button returns a result in **under 300 ms** on
+- PRD-081: The wizard's "Submit" button returns a result in **under 300 ms** on
   a warm server (250 ms COMLab budget per DLD + 50 ms transport
   allowance).
-- A spinner appears immediately on submit; if no response by 1.5 s,
+- PRD-082: A spinner appears immediately on submit; if no response by 1.5 s,
   the spinner is replaced with "Engine taking longer than expected —
   please wait" and a session-id-with-copy-button so the user can file
   a support note. (Operational threshold; not a normal occurrence.)
 
 ### 7.2 Accessibility
 
-- Screen 6 is fully usable with a screen reader: every section has a
+- PRD-083: Screen 6 is fully usable with a screen reader: every section has a
   heading, every chip has aria-label, every number has a textual unit.
-- Severity ribbons use both colour and icon (do not rely on colour
+- PRD-084: Severity ribbons use both colour and icon (do not rely on colour
   alone for the critical-stop signal).
-- All text passes WCAG AA contrast at the default theme.
-- Keyboard navigation: every wizard field is reachable in tab order;
+- PRD-085: All text passes WCAG AA contrast at the default theme.
+- PRD-086: Keyboard navigation: every wizard field is reachable in tab order;
   every result-page expander is keyboard-toggleable.
 
 ### 7.3 Mobile-first
@@ -474,13 +479,13 @@ Screen 6 sections stack vertically with no horizontal scroll required.
 Every COMLab session generates an audit record consumed by the
 operations dashboard:
 
-- `session_id`
-- timestamp
-- `vin_confidence`, `resolved_horizon`, `degradation_mode`
-- `fault_id` (or `OPTIMAL_HEALTH` sentinel)
-- `confidence_score`
-- which fatal gate fired, if any (`error_code`)
-- which v2 registry rules (`registry/rules/`) evaluated truthy (rule
+- PRD-087: `session_id`
+- PRD-088: timestamp
+- PRD-089: `vin_confidence`, `resolved_horizon`, `degradation_mode`
+- PRD-090: `fault_id` (or `OPTIMAL_HEALTH` sentinel)
+- PRD-091: `confidence_score`
+- PRD-092: which fatal gate fired, if any (`error_code`)
+- PRD-093: which v2 registry rules (`registry/rules/`) evaluated truthy (rule
   IDs only — the audit is anonymous beyond the session ID)
 
 The audit record does not include the raw user inputs — only the
@@ -512,12 +517,12 @@ production COMLab.
 The product team gets the following dashboards, fed by §8.1 audit
 records (specified in detail in `COMLab_DLD.md` §6):
 
-- session count by `fault_family` per day
-- fatal-abort rate per day, broken down by `error_code`
-- `degradation_mode` distribution (catch a sudden GAS_DOMINANT spike
+- PRD-094: session count by `fault_family` per day
+- PRD-095: fatal-abort rate per day, broken down by `error_code`
+- PRD-096: `degradation_mode` distribution (catch a sudden GAS_DOMINANT spike
   → indicates a producer-lab regression)
-- 95th-percentile latency
-- top-10 fired registry rules
+- PRD-097: 95th-percentile latency
+- PRD-098: top-10 fired registry rules
 
 ---
 
@@ -543,18 +548,18 @@ conditions under which it would graduate into a future release.
 
 These metrics gate the v1 launch.
 
-- **Fatal abort rate < 5 %** of submitted sessions in production.
+- PRD-099: **Fatal abort rate < 5 %** of submitted sessions in production.
   Higher means the wizard is letting bad payloads through.
-- **`vin_confidence == NONE` rate < 2 %** of submitted sessions.
+- PRD-100: **`vin_confidence == NONE` rate < 2 %** of submitted sessions.
   Higher means VINLab's decoder coverage has gaps.
-- **`degradation_mode == FULL_FUSION` rate > 70 %** of submitted
+- PRD-101: **`degradation_mode == FULL_FUSION` rate > 70 %** of submitted
   sessions (excluding non-starter symptom paths). Lower means
   technicians are routinely skipping fuel-trim entry — investigate
   wizard UX.
-- **95th-percentile end-to-end latency < 500 ms** wizard-submit to
+- PRD-102: **95th-percentile end-to-end latency < 500 ms** wizard-submit to
   Screen-6-render. The 250 ms COMLab budget + transport + render
   must add up to this.
-- **Verdict-vs-mechanic-truth agreement ≥ 80 %** on a curated
+- PRD-103: **Verdict-vs-mechanic-truth agreement ≥ 80 %** on a curated
   regression set of 50+ real-world cases with confirmed
   post-repair-success outcomes. (Methodology defined separately;
   this is the "is the diagnosis actually right" metric and the only

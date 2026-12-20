@@ -3031,7 +3031,8 @@
       "source": "jaeger",
       "chemistry_signature": null,
       "dtcs": [
-        "P0171|P0300"
+        "P0171",
+        "P0300"
       ],
       "notes": null
     },
@@ -3392,7 +3393,8 @@
       "source": "csv",
       "chemistry_signature": null,
       "dtcs": [
-        "P0455|P0171"
+        "P0455",
+        "P0171"
       ],
       "notes": null
     },
@@ -3405,7 +3407,8 @@
       "source": "csv",
       "chemistry_signature": null,
       "dtcs": [
-        "P0171|P0174"
+        "P0171",
+        "P0174"
       ],
       "notes": null
     },
@@ -3431,7 +3434,8 @@
       "source": "csv",
       "chemistry_signature": null,
       "dtcs": [
-        "P0171|P0102"
+        "P0171",
+        "P0102"
       ],
       "notes": null
     },
@@ -3499,9 +3503,9 @@
       "source": "new",
       "chemistry_signature": null,
       "dtcs": [
-        "P0128"
+        "P0217"
       ],
-      "notes": "Populated during REG-V2-AUTHOR-overheating \u00e2\u20ac\u201d thermostat failure with P0128 DTC, ECT 108C at OVERHEATING_THRESHOLD boundary, RPM 950 normal."
+      "notes": "Populated during REG-V2-AUTHOR-overheating \u00e2\u20ac\u201d over-temperature P0217 DTC, ECT 108C at OVERHEATING_THRESHOLD boundary, RPM 950 normal."
     },
     {
       "case_id": "NEW-overheating-03",

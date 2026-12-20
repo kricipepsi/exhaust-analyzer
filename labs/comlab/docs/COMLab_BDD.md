@@ -36,7 +36,7 @@ Parts of this document predate the shipped package. Where the text and this tabl
 
 | BDD says | Shipped code |
 |---|---|
-| Feature "Stage-A fatal gates honour suppression" | the scenarios hold with `enable_fatal_gates=True`; `LabPipelineAggregator` and `wired.composition.diagnose()` default it to `False` |
+| Feature "Stage-A fatal gates honour suppression" | the scenarios hold with `enable_fatal_gates=True`, the default of `LabPipelineAggregator` and `wired.composition.diagnose()` (T-AUD-885) |
 | "All four labs reporting cleanly is full fusion": `processing_confidence_rating is HIGH_ASSURANCE` | the rating is the band of the verdict's own score (wiki 09 CONCEPT_CONF_TIER: ≥ 0.80 HIGH, ≥ 0.50 DEGRADED, else LOW), capped at `DEGRADED_ASSURANCE` under `GAS_DOMINANT` and `LOW_CERTAINTY` for an abstained verdict or an INVALID gas sample (T-COMA-21, T-COMA-17); a clean request is HIGH when its score is ≥ 0.80 |
 
 ---
@@ -90,10 +90,11 @@ Scenario: A cold engine aborts the session
   When the fatal gates run
   Then the session aborts with ERR-ABORT-002
 
-Scenario: An undecodable VIN aborts the session
+Scenario: An undecodable VIN goes to basic mode
   Given a request whose vin_confidence is NONE
   When the fatal gates run
-  Then the session aborts with ERR-ABORT-004
+  Then the session is not aborted
+    And it is diagnosed in basic mode
 
 Scenario: A non-start engine does not abort on missing gas data
   Given a request whose symptom engine_state is will_not_start
@@ -293,6 +294,181 @@ Scenario: The result always carries the routing directive and echo audit
   When the final output is assembled
   Then execution_meta.lab_routing_directive is present with its reasons
     And user_input_echo_audit is present (a sentinel when none was supplied)
+```
+
+---
+
+## Feature: Producer-lab input gates on wizard screens
+*Tests: none (gap, T-AUD-1028)*
+
+```gherkin
+Scenario: PRD-019 DNA-relative RPM ceiling rejects values above redline
+  Given a vehicle DNA with a known `rated_rpm`
+    And an OBDLab submission on Screen 3 where `engine_rpm` exceeds `rated_rpm`
+  When Screen 3 input validation runs
+  Then an inline error is shown stating the entered RPM exceeds the engine's redline
+
+Scenario: PRD-021 Thermal gate warns on a cold engine and enforces both thresholds
+  Given an OBDLab submission on Screen 3 with `coolant_temp_c` below `70 °C` when trim analytics are needed
+  When Screen 3 thermal gating runs
+  Then an inline cold-engine warning is shown offering "skip trim analytics" or "go back"
+    And `70 °C` gates trim analytics (`ENGINE_COLD`) while `75 °C` gates the `COLD_OPEN_LOOP_INVALID` engine-state bucket
+    And both thresholds must be satisfied before closed-loop diagnostics run
+
+Scenario: PRD-022 Gas sample validity rejects totals outside 14–18%
+  Given a GASLab submission on Screen 2 where `gas_co` + `gas_co2` + `gas_o2` falls outside 14–`18%`
+  When Screen 2 input validation runs
+  Then an inline error is shown reporting that the gas sample fails the validity check due to a likely air leak at the probe
+
+Scenario: PRD-023 Single-bank enforcement hides or strips Bank 2 trims
+  Given a vehicle DNA with `number_of_banks` equal to 1
+    And Bank 2 trim values are submitted to OBDLab
+  When Bank 2 enforcement runs
+  Then Bank 2 fields are hidden by DNA gating and any submitted Bank 2 trim values are stripped with a warning
+```
+
+---
+
+## Feature: Verdict header fields and severity banners
+*Tests: `unit/test_fault_atlas_router_v2.py`, `unit/test_abstain_emit.py`, `unit/test_t_aud_756_bdd_orphans.py`, `apps/ui/tests/test_t_aud_10d_result_panels.py`, `apps/ui/tests/test_t_aud_701_confidence_label.py`, `apps/wired/tests/test_t_coma_5_no_fault_winner.py`*
+
+```gherkin
+Scenario: PRD-031 Verdict header carries a concise plain-language display headline
+  Given a completed diagnostic verdict
+  When the verdict header is rendered
+  Then it displays a plain-language `display_headline` of one sentence at most 140 characters
+
+Scenario: PRD-032 Verdict header shows fault_code for service-record cross-reference
+  Given a completed diagnostic verdict
+  When the verdict header is rendered
+  Then it displays `fault_code` in small monospace text for service-record cross-reference
+
+Scenario: PRD-033 Verdict header shows snake_case fault_name for registry cross-reference
+  Given a completed diagnostic verdict
+  When the verdict header is rendered
+  Then it displays `fault_name` in snake_case for cross-reference to the KG and registry
+
+Scenario: PRD-038 Degraded performance severity renders an amber banner
+  Given a verdict whose severity level is `WARNING_DEGRADED_PERFORMANCE`
+  When the verdict header is rendered
+  Then the severity banner is amber with "safe to drive, schedule repair" copy
+
+Scenario: PRD-039 Optimal health severity renders a green banner
+  Given a verdict whose severity level is `OPTIMAL_HEALTH`
+  When the verdict header is rendered
+  Then the severity banner is green with "no fault detected" copy
+```
+
+---
+
+## Feature: Performance analytics gauges
+*Tests: `unit/test_power_loss_analytics.py`, `unit/test_fault_atlas_router_v2.py`, `unit/test_t_aud_671_d10_override_no_cat.py`*
+
+```gherkin
+Scenario: PRD-046 Kinetic power loss is displayed as a 0–100 % gauge
+  Given a completed diagnostic result with performance analytics
+  When the performance analytics panel is rendered
+  Then `kinetic_power_loss_pct` is displayed as a circular gauge or bar from 0 to `100 %`
+
+Scenario: PRD-047 Catalyst efficiency gauge is shown only when a downstream O2 sensor is present
+  Given a completed diagnostic result with performance analytics
+  When the performance analytics panel is rendered
+  Then `catalyst_efficiency_index_pct` is shown as a second gauge only when `downstream_o2_present` is true
+    And it is suppressed otherwise
+```
+
+---
+
+## Feature: User-input echo audit panel
+*Tests: `apps/ui/tests/test_t_aud_10e_input_echo.py`, `apps/wired/tests/test_t_aud_10e_echo_audit.py`*
+
+```gherkin
+Scenario: PRD-050 Expanded echo audit lists every submitted input grouped by screen origin
+  Given a completed session with a user-input echo audit
+  When the echo audit panel is expanded
+  Then it displays a two-column table of `field_label` and value grouped by screen origin
+    And the table includes VIN, symptom selection, every gas reading, every OBD PID, and every DTC
+```
+
+---
+
+## Feature: Execution meta footer
+*Tests: `e2e/test_pipeline_round_trip.py`, `apps/ui/tests/test_t_aud_701_confidence_label.py`*
+
+```gherkin
+Scenario: PRD-061 Execution meta footer displays session_id with a copy action
+  Given a completed diagnostic session
+  When the execution meta footer is rendered
+  Then it displays `session_id` with a copy button next to it for support tickets
+```
+
+---
+
+## Feature: Unshipped output metadata fields
+*Tests: none (gap, T-AUD-1028)*
+
+```gherkin
+Scenario: PRD-062 Output omits schema_version because it is not shipped
+  Given a completed diagnostic session output
+  When the execution meta output payload is inspected
+  Then `schema_version` is absent because the field is not shipped (F-D2-6, T-COMA-30)
+```
+
+---
+
+## Feature: Latency commitment and slow-response feedback
+*Tests: none (gap, T-AUD-1028)*
+
+```gherkin
+Scenario: PRD-081 Warm-server wizard submission completes under 300 ms
+  Given a warm server receiving a wizard "Submit" request
+  When the diagnostic request is processed
+  Then a result is returned in under `300 ms` (250 ms COMLab budget plus 50 ms transport allowance)
+
+Scenario: PRD-082 Slow response after 1.5 s replaces the spinner with support copy
+  Given a wizard submission showing an immediate spinner
+  When no response has arrived by `1.5 s`
+  Then the spinner is replaced with "Engine taking longer than expected — please wait"
+    And a session-id-with-copy-button is shown for filing a support note
+```
+
+---
+
+## Feature: Session audit trail and observability surfaces
+*Tests: none (gap, T-AUD-1028)*
+
+```gherkin
+Scenario: PRD-087 Session audit record records session_id for the operations dashboard
+  Given a completed COMLab session
+  When the session audit record is emitted
+  Then the audit record includes `session_id` and omits raw user inputs
+
+Scenario: PRD-094 Observability dashboard tracks daily session counts by fault_family
+  Given emitted session audit records for the operations dashboard
+  When the daily observability view is aggregated
+  Then it reports session count by `fault_family` per day
+```
+
+---
+
+## Feature: Production success metrics
+*Tests: none (gap, T-AUD-1028)*
+
+```gherkin
+Scenario: PRD-099 Production fatal abort rate stays below 5 %
+  Given submitted diagnostic sessions in production
+  When the fatal abort rate metric is evaluated
+  Then the fatal abort rate is under `5 %` of submitted sessions
+
+Scenario: PRD-102 End-to-end 95th-percentile latency stays below 500 ms
+  Given wizard-submit to Screen-6-render timings in production
+  When the 95th-percentile end-to-end latency metric is evaluated
+  Then it is under `500 ms`
+
+Scenario: PRD-103 Verdict agreement with mechanic truth is at least 80 %
+  Given a curated regression set of 50+ real-world cases with confirmed post-repair-success outcomes
+  When verdict-vs-mechanic-truth agreement is evaluated
+  Then agreement is at least `80 %`
 ```
 
 ---

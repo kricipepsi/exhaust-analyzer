@@ -74,8 +74,6 @@ UPSTREAM_O2_WIDEBAND_AFR_MAX = 20.0
 # A wideband AFR display is lambda x 14.7 (petrol scale); GASLab's AFR_STOICH is 14.71.
 WIDEBAND_AFR_STOICH = 14.7
 
-ADV_CAT_MARGIN_MIN = -1000.0
-ADV_CAT_MARGIN_MAX = 100.0
 ADV_CAT_INDEX_MIN = 0.0
 ADV_CAT_INDEX_MAX = 2.0
 ADV_DELTA_HC_MIN = 0
@@ -544,12 +542,6 @@ FIELD_HELP: dict[str, FieldHelp] = {
         unit="%"
     ),
     # Advanced workshop signals C2..C9
-    "mode06_catalyst_margin_pct": FieldHelp(
-        explanation="Mode $06 catalyst monitor pass margin percentage.",
-        min_val=ADV_CAT_MARGIN_MIN,
-        max_val=ADV_CAT_MARGIN_MAX,
-        unit="%"
-    ),
     "catalyst_index_ratio": FieldHelp(
         explanation="Mode $06 catalyst switch ratio between upstream and downstream oxygen sensors.",
         min_val=ADV_CAT_INDEX_MIN,
@@ -578,18 +570,6 @@ FIELD_HELP: dict[str, FieldHelp] = {
         explanation="Long-term fuel trim deviation at 2500 RPM used to identify fuel delivery skew.",
         min_val=OBD_TRIM_MIN,
         max_val=OBD_TRIM_MAX,
-        unit="%"
-    ),
-    "pre_post_cat_hc_delta_ppm": FieldHelp(
-        explanation="Difference between pre-catalyst and post-catalyst hydrocarbon concentrations.",
-        min_val=ADV_DELTA_HC_MIN,
-        max_val=ADV_DELTA_HC_MAX,
-        unit="ppm"
-    ),
-    "pre_post_cat_co_delta_pct": FieldHelp(
-        explanation="Difference between pre-catalyst and post-catalyst carbon monoxide concentrations.",
-        min_val=ADV_DELTA_CO_MIN,
-        max_val=ADV_DELTA_CO_MAX,
         unit="%"
     ),
     "koeo_map_baro_delta_kpa": FieldHelp(
@@ -1145,12 +1125,6 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             gas["engine_state"] = str(widgets.get("gas_engine_state"))
         if widgets.get("gas_block_test_passed"):
             gas["block_test_passed"] = True
-            
-        # Advanced C2/C4 delta fields
-        for field in ("pre_post_cat_hc_delta_ppm", "pre_post_cat_co_delta_pct"):
-            val = widgets.get(field)
-            if val is not None and str(val).strip() != "":
-                gas[field] = float(val)
                 
     if gas:
         raw_inputs["gas"] = gas
@@ -1219,7 +1193,6 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             
         # Advanced C2..C9 columns (ferried straight to obd)
         for field in (
-            "mode06_catalyst_margin_pct",
             "catalyst_index_ratio",
             "stft_idle_pct",
             "ltft_idle_pct",
@@ -1462,7 +1435,7 @@ def horizon_meaning(horizon: str) -> str:
 # T-AUD-257 (operator ruling 2026-12-08): full mode needs a HIGH decode, which only a 1990-2010 car in the VIN + DNA
 # database can give; a PARTIAL or NONE decode and every car outside 1990-2010 run in basic mode.
 OUT_OF_ERA_NOTICE = (
-    "Model year outside 1990-2010: no engine data for this car. Basic mode: "
+    "Model year unknown or outside 1990-2010: no engine data for this car. Basic mode: "
     "basic diagnosis from the gas readings and generic OBD data only."
 )
 BASIC_MODE_RESULT_NOTICE = (

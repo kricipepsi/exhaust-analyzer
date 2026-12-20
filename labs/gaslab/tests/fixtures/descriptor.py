@@ -5,218 +5,180 @@ from __future__ import annotations
 from typing import Any
 from harness.descriptor import FaultBox, FieldRange, ModuleDescriptor
 
-_ENVELOPE = {
-    "gas_hc": (0.0, 20000.0),
-    "gas_co": (0.0, 15.0),
-    "gas_co2": (0.0, 22.0),
-    "gas_o2": (0.0, 22.0),
-    "gas_nox": (0.0, 5000.0),
-}
-
-# Map each ChemicalSignature to its documented gas-dimension bounds.
+# Map each ChemicalSignature to its documented citation (gas ranges live in gas_lab_ontology.yaml).
 _BOX_DEFS: list[dict[str, Any]] = [
     # --- §7.1 NORMAL_OPERATION ---
     {
         "sig": "NORMAL_OPERATION",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.5), "gas_co2": (13, 16), "gas_o2": (0, 0.5), "gas_nox": (0, 100)},
         "src": "GAS_WIKI §7.1; GAS_VOCABULARY §10.1-10.5",
     },
     # --- §7.2 RICH_MIXTURE ---
     {
         "sig": "RICH_MIXTURE",
-        "dims": {"gas_hc": (0, 500), "gas_co": (1.5, 15), "gas_co2": (0, 14), "gas_o2": (0, 0.5), "gas_nox": (0, 500)},
         "src": "GAS_WIKI §7.2; GAS_VOCABULARY §10.2 clear_rich",
     },
     # --- §7.3 LEAN_MIXTURE ---
     {
         "sig": "LEAN_MIXTURE",
-        "dims": {"gas_hc": (0, 200), "gas_co": (0, 0.1), "gas_co2": (0, 14), "gas_o2": (2.5, 22), "gas_nox": (0, 500)},
         "src": "GAS_WIKI §7.3; GAS_VOCABULARY §10.4 mild_lean",
     },
     # --- §7.4 IGNITION_MISFIRE (pri-85 masking rule) ---
     {
         "sig": "IGNITION_MISFIRE",
-        "dims": {"gas_hc": (1000, 20000), "gas_co": (0, 15), "gas_co2": (0, 16), "gas_o2": (3.0, 22), "gas_nox": (0, 50)},
         "src": "GAS_WIKI §7.4 §8.4; GAS_VOCABULARY §10.1 ignition_misfire_floor",
     },
     # --- §7.5 LEAN_MISFIRE ---
     {
         "sig": "LEAN_MISFIRE",
-        "dims": {"gas_hc": (200, 600), "gas_co": (0, 0.2), "gas_co2": (0, 12), "gas_o2": (4.0, 22), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.5; GAS_VOCABULARY §10.4 severe_lean_or_misfire",
     },
     # --- §7.6 RICH_MISFIRE (collision-rule branch, vsum <= 16) ---
     {
         "sig": "RICH_MISFIRE",
-        "dims": {"gas_hc": (200, 20000), "gas_co": (0.45, 15), "gas_co2": (5, 15), "gas_o2": (2.0, 22), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.6 §8.5; GAS_VOCABULARY §10.1-10.5",
     },
     # --- §7.7 EXHAUST_AIR_LEAK (collision-rule branch, vsum > 16) ---
     {
         "sig": "EXHAUST_AIR_LEAK",
-        "dims": {"gas_hc": (0, 20000), "gas_co": (0.45, 15), "gas_co2": (0, 16), "gas_o2": (2.0, 22), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.7 §8.5; GAS_VOCABULARY §10.1-10.5",
+    },
+    {
+        "sig": "EXHAUST_AIR_LEAK_UPSTREAM",
+        "src": "GAS_WIKI §7.7; gas_lab_ontology.yaml (T-AUD-973)",
     },
     # --- §7.8 HIGH_COMBUSTION_TEMP ---
     {
         "sig": "HIGH_COMBUSTION_TEMP",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.5), "gas_co2": (13, 16), "gas_o2": (0, 0.5), "gas_nox": (1000, 5000)},
         "src": "GAS_WIKI §7.8; GAS_VOCABULARY §10.5 high_combustion_temp",
     },
     # --- §7.9 CATALYST_NOT_LIGHTING_OFF ---
     {
         "sig": "CATALYST_NOT_LIGHTING_OFF",
-        "dims": {"gas_hc": (75, 125), "gas_co": (0.5, 0.9), "gas_co2": (13.5, 14.5), "gas_o2": (0.3, 0.7), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.9; GAS_VOCABULARY §10.2 cat_not_lit_band §3.1 dna_gate",
     },
     # --- §7.10 CATALYST_OVERWHELMED ---
     {
         "sig": "CATALYST_OVERWHELMED",
-        "dims": {"gas_hc": (200, 20000), "gas_co": (1.0, 15), "gas_co2": (0, 12), "gas_o2": (0, 2.0), "gas_nox": (500, 5000)},
         "src": "GAS_WIKI §7.10; GAS_VOCABULARY §10.5 elevated_idle §3.1 dna_gate",
     },
     # --- SAMPLE_INVALID (validity-gate pre-empt; no gas signature of its own) ---
     {
         "sig": "SAMPLE_INVALID",
-        "dims": dict(_ENVELOPE),
         "src": "GAS_WIKI §6.1-6.2; GAS_VOCABULARY §5 (validity gate — not a gas-signature box)",
     },
     # --- §7.12 TIMING_OVER_ADVANCED (unreachable in v1 — audit AF-1) ---
     {
         "sig": "TIMING_OVER_ADVANCED",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.5), "gas_co2": (13, 16), "gas_o2": (0, 0.5), "gas_nox": (1000, 5000)},
         "src": "GAS_WIKI §7.12; GAS_VOCABULARY §10.5 high_combustion_temp (identical gas signature to HCT; unreachable in v1 — audit AF-1)",
     },
     # --- §7.13 TIMING_RETARDED ---
     {
         "sig": "TIMING_RETARDED",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.5), "gas_co2": (13, 16), "gas_o2": (0, 0.5), "gas_nox": (0, 50)},
         "src": "GAS_WIKI §7.13; GAS_VOCABULARY §10.5 misfire_suppression",
     },
     # --- §7.14 O2_SENSOR_BIASED_LOW ---
     {
         "sig": "O2_SENSOR_BIASED_LOW",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0.5, 3.0), "gas_co2": (13, 16), "gas_o2": (0, 0.3), "gas_nox": (0, 500)},
         "src": "GAS_WIKI §7.14; GAS_VOCABULARY §10.2 mild_rich",
     },
     # --- §7.15 O2_SENSOR_BIASED_HIGH ---
     {
         "sig": "O2_SENSOR_BIASED_HIGH",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.2), "gas_co2": (13, 16), "gas_o2": (0.5, 2.0), "gas_nox": (0, 500)},
         "src": "GAS_WIKI §7.15; GAS_VOCABULARY §10.1-10.5",
     },
     # --- §7.16 WORN_ENGINE (unreachable in v1 — audit AF-3) ---
     {
         "sig": "WORN_ENGINE",
-        "dims": {"gas_hc": (35, 300), "gas_co": (0.1, 1.0), "gas_co2": (11, 14.4), "gas_o2": (0, 0.3), "gas_nox": (0, 100)},
         "src": "GAS_WIKI §7.16; GAS_VOCABULARY §10.1-10.5 (unreachable in v1 — audit AF-3)",
     },
     # --- §7.17 FLAT_CAMSHAFT ---
     {
         "sig": "FLAT_CAMSHAFT",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.5), "gas_co2": (13, 16), "gas_o2": (0, 0.5), "gas_nox": (0, 100)},
         "src": "GAS_WIKI §7.17; GAS_VOCABULARY §10.1-10.5",
     },
     # --- §7.18 GDI_INTAKE_VALVE_CARBON ---
     {
         "sig": "GDI_INTAKE_VALVE_CARBON",
-        "dims": {"gas_hc": (100, 20000), "gas_co": (0, 0.45), "gas_co2": (0, 16), "gas_o2": (2.0, 22), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.18; GAS_VOCABULARY §10.1 real_combustion_fault §3.1 dna_gate",
     },
     # --- §7.19 VACUUM_REGULATOR_DIAPHRAGM_RUPTURE ---
     {
         "sig": "VACUUM_REGULATOR_DIAPHRAGM_RUPTURE",
-        "dims": {"gas_hc": (300, 20000), "gas_co": (3.0, 15), "gas_co2": (0, 14), "gas_o2": (0, 0.3), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.19; GAS_VOCABULARY §10.2 very_rich",
     },
     # --- §7.20 GDI_HPFP_INTERNAL_SEAL_LEAK ---
     {
         "sig": "GDI_HPFP_INTERNAL_SEAL_LEAK",
-        "dims": {"gas_hc": (300, 20000), "gas_co": (3.0, 15), "gas_co2": (0, 14), "gas_o2": (0, 0.3), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.20; GAS_VOCABULARY §10.2 very_rich §3.1 dna_gate (same gas as VAC; differentiated by fuel_delivery_type=GDI)",
     },
     # --- §7.21 WORN_VALVE_SEALS ---
     {
         "sig": "WORN_VALVE_SEALS",
-        "dims": {"gas_hc": (75, 500), "gas_co": (0, 0.5), "gas_co2": (11, 15.0), "gas_o2": (0, 0.5), "gas_nox": (0, 5000)},
         "src": "GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 300–500 (75–250 milder case); GK0091 (T-AUD-635)",
     },
     # --- §7.22 WORN_PISTON_RINGS ---
     {
         "sig": "WORN_PISTON_RINGS",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.5), "gas_co2": (14.5, 16), "gas_o2": (0, 0.5), "gas_nox": (0, 100)},
         "src": "GAS_WIKI §7.22; GAS_VOCABULARY §10.1-10.5",
     },
     # --- §7.23 POA_SIGNATURE (catch-all) ---
     {
         "sig": "POA_SIGNATURE",
-        "dims": {"gas_hc": (500, 20000), "gas_co": (0, 15), "gas_co2": (0, 14.5), "gas_o2": (0, 22), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.23; GAS_VOCABULARY §10.1 severe_misfire",
     },
     # --- CAM_TIMING_RETARDED_MAP (gas bounds TBD — use envelope) ---
     {
         "sig": "CAM_TIMING_RETARDED_MAP",
-        "dims": dict(_ENVELOPE),
         "src": "GAS_VOCABULARY §3 (bounds not yet documented in wiki; using measurement envelope)",
     },
     # --- CAM_TIMING_RETARDED_MAF (gas bounds TBD — use envelope) ---
     {
         "sig": "CAM_TIMING_RETARDED_MAF",
-        "dims": dict(_ENVELOPE),
         "src": "GAS_VOCABULARY §3 (bounds not yet documented in wiki; using measurement envelope)",
     },
     # --- CAM_TIMING_ADVANCED (gas bounds TBD — use envelope) ---
     {
         "sig": "CAM_TIMING_ADVANCED",
-        "dims": dict(_ENVELOPE),
         "src": "GAS_VOCABULARY §3 (bounds not yet documented in wiki; using measurement envelope)",
     },
     # --- §7.25 EGR_STUCK_CLOSED (same gas as HCT; differentiated by DNA) ---
     {
         "sig": "EGR_STUCK_CLOSED",
-        "dims": {"gas_hc": (0, 100), "gas_co": (0, 0.5), "gas_co2": (13, 16), "gas_o2": (0, 0.5), "gas_nox": (1000, 5000)},
         "src": "GAS_WIKI §7.25; GAS_VOCABULARY §10.5 high_combustion_temp §3.1 dna_gate (same gas as HCT; differentiated by egr_equipped=True)",
     },
     # --- §7.26 EGR_STUCK_OPEN ---
     {
         "sig": "EGR_STUCK_OPEN",
-        "dims": {"gas_hc": (100, 20000), "gas_co": (0.5, 15), "gas_co2": (0, 14), "gas_o2": (0, 2.0), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.26; GAS_VOCABULARY §10.1-10.5 §3.1 dna_gate",
     },
     # --- §7.27 VVT_FAILURE (catch-all for elevated nox) ---
     {
         "sig": "VVT_FAILURE",
-        "dims": {"gas_hc": (0, 500), "gas_co": (0, 15), "gas_co2": (0, 22), "gas_o2": (0, 22), "gas_nox": (500, 5000)},
         "src": "GAS_WIKI §7.27; GAS_VOCABULARY §10.5 elevated_idle",
     },
     # --- §7.28 EVAP_CANISTER_SATURATED ---
     {
         "sig": "EVAP_CANISTER_SATURATED",
-        "dims": {"gas_hc": (100, 500), "gas_co": (0.5, 3.0), "gas_co2": (0, 13), "gas_o2": (0, 0.5), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.28; GAS_VOCABULARY §10.2 mild_rich",
     },
     # --- §7.29 EGR_DILUTION_MISFIRE (unreachable in v1 — audit AF-2) ---
     {
         "sig": "EGR_DILUTION_MISFIRE",
-        "dims": {"gas_hc": (500, 20000), "gas_co": (0, 15), "gas_co2": (0, 14.5), "gas_o2": (0, 22), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.29 (unreachable in v1 — requires DTC evidence; audit AF-2)",
     },
     # --- §7.30 INCOMPLETE_OXIDATION ---
     {
         "sig": "INCOMPLETE_OXIDATION",
-        "dims": {"gas_hc": (200, 20000), "gas_co": (0.5, 15), "gas_co2": (0, 13), "gas_o2": (0, 22), "gas_nox": (0, 5000)},
         "src": "GAS_WIKI §7.30; GAS_VOCABULARY §10.1-10.5",
     },
     # --- INCOMPLETE_COMBUSTION (bounds TBD — use envelope) ---
     {
         "sig": "INCOMPLETE_COMBUSTION",
-        "dims": dict(_ENVELOPE),
         "src": "GAS_VOCABULARY §3 (bounds not yet documented in wiki; using measurement envelope)",
     },
     # --- COOLANT_LEAK_INTERNAL (bounds TBD — use envelope) ---
     {
         "sig": "COOLANT_LEAK_INTERNAL",
-        "dims": dict(_ENVELOPE),
         "src": "GAS_VOCABULARY §3 (bounds not yet documented in wiki; using measurement envelope)",
     },
 ]
@@ -255,15 +217,6 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
         FieldRange("dna_confidence", "str"),
     ]
 
-    # --- Box table ---
-    boxes: dict[str, FaultBox] = {}
-    for bd in _BOX_DEFS:
-        boxes[bd["sig"]] = FaultBox(
-            signature=bd["sig"],
-            dimensions=bd["dims"],
-            source=bd["src"],
-        )
-
     # --- Row parser helpers (mirror gaslab_suite_runner.py) ---
     BASIC_DNA_DEFAULTS = {
         "engine_displacement_liters": 1.6,
@@ -280,6 +233,33 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
         "co_high_idle": None,
         "confidence": "NONE",
     }
+
+    # --- Box table ---
+    # T-AUD-1048: gas ranges come from the ontology the classifier reads (STABILIZED_IDLE signatures), never a copy
+    from gaslab.ontology_loader import load_ontology
+
+    sources = {bd["sig"]: bd["src"] for bd in _BOX_DEFS}
+    boxes: dict[str, FaultBox] = {}
+    for sig, entry in load_ontology()["faults"].items():
+        if entry.get("operating_state") != "STABILIZED_IDLE" or "signature" not in entry:
+            continue
+        osig = entry["signature"]
+        gate = entry.get("dna_gate")
+        box_context: dict[str, str] = {}
+        if gate is not None:
+            box_context = {
+                f"dna_{k}": "" if v is None else str(v)
+                for k, v in BASIC_DNA_DEFAULTS.items()
+            }
+            gate_field = gate["field"].split(".")[-1]
+            gate_val = gate["value"]
+            box_context[f"dna_{gate_field}"] = "" if gate_val is None else str(gate_val)
+        boxes[sig] = FaultBox(
+            signature=sig,
+            dimensions={f"gas_{gas}": (osig[gas]["min"], osig[gas]["max"]) for gas in ("hc", "co", "co2", "o2", "nox")},
+            source=sources.get(sig, "gas_lab_ontology.yaml"),
+            context=box_context,
+        )
 
     def _parse_float(raw: str) -> float | None:
         s = raw.strip()

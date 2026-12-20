@@ -172,7 +172,7 @@ C0170,docs/HLD_VINLab.md,155,3f45b62d4b,,VDS (`vin[3:8]`) keyed `BRAND_VDS`; Pat
 C0171,docs/HLD_VINLab.md,156,d105a3ab3d,,"position-8 (`vin[7]`) keyed `BRAND_POS8`; the shipped map has no `pos_8_only` row, so Path B"
 C0172,docs/HLD_VINLab.md,157,93b38fd712,NON_DOMAIN,never matches in production (F-C6-10). Returns the CSV row or `None`. A Path-A row
 C0173,docs/HLD_VINLab.md,158,90447692dd,,whose `majority_share` is below 0.70 adds the flag `vds_engine_ambiguous`; below 0.50 the
-C0174,docs/HLD_VINLab.md,159,f8a64e24a8,,"row is not applied after the H1 fuel check (`vds_engine_weak`, PARTIAL; T-VINA-11c)."
+C0174,docs/HLD_VINLab.md,159,5dd2d9c1d9,,"row is dropped before the H1 fuel check (`vds_engine_weak`, PARTIAL; T-VINA-11c)."
 C0175,docs/HLD_VINLab.md,168,a6cadcf83b,,"| Stress RPM | `overlay/stress_rpm.py` | `(noise_rpm, rated_rpm)` → `int` (U.2, else R51, else 3750) |"
 C0176,docs/HLD_VINLab.md,169,8c10a42bb9,,"| Upstream O2 | `overlay/switches.py` | `(year, fuel_delivery, o2_hint)` → `UpstreamO2Type` |"
 C0177,docs/HLD_VINLab.md,173,ee90589bfc,NON_DOMAIN,and induction heuristics (see DLD §6). The classifier (T-FX-2) is a single deep module
@@ -530,7 +530,7 @@ C0529,docs/VIN_VOCABULARY.md,119,87ac5b62a8,NON_DOMAIN,## 4. Confidence flag voc
 C0530,docs/VIN_VOCABULARY.md,126,45bcf82fff,,| `engine_not_in_csv` | no `vds_full`/`pos_8_only` match | NONE |
 C0531,docs/VIN_VOCABULARY.md,130,555a57fbe9,NON_DOMAIN,| `euro_unknown` | no applied `vref.db` row states a recognised `euro_norm`; era from the model year (wiki §10.8) | PARTIAL |
 C0532,docs/VIN_VOCABULARY.md,132,b0e5169627,,| `vds_engine_ambiguous` | the Path-A VDS row's `majority_share` is below 0.70 | PARTIAL |
-C0533,docs/VIN_VOCABULARY.md,133,a5c3066bef,,"| `vds_engine_weak` | the VDS row's `majority_share` is below 0.50: the H1 fuel guard reads it, then the row is not applied (no engine code, displacement or cylinders) | PARTIAL |"
+C0533,docs/VIN_VOCABULARY.md,133,b03f4c55c2,,"| `vds_engine_weak` | the VDS row's `majority_share` is below 0.50: the row is dropped before the H1 fuel guard and is not applied (no engine code, displacement or cylinders) | PARTIAL |"
 C0534,docs/VIN_VOCABULARY.md,134,a0654f6eb3,,| `coc_null_<field>` | a core CoC field is NULL (first of 9 checked) | PARTIAL |
 C0535,docs/VIN_VOCABULARY.md,136,fc261e3276,,"The 9 CoC fields that drive the downgrade: `target_lambda_v112`, `idle_rpm_high`,"
 C0536,docs/VIN_VOCABULARY.md,138,b3115a9a52,,"`nox_type_approval`, `co2_type_approval`. The `hc_nox` and three noise fields do **not**"

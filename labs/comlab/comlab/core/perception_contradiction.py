@@ -12,13 +12,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from comlab.schemas.vocabulary import ChemicalSignature, DownstreamTrimRole
+from comlab.schemas.vocabulary import ChemicalSignature
 
 __all__ = [
     "CompensatedRichResult",
     "PerceptionContradictionResult",
-    "QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT",
-    "QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM",
     "QUALIFIER_RAIL_OUT_OF_BAND",
     "detect",
     "detect_compensated_rich",
@@ -30,15 +28,6 @@ __all__ = [
 # wiki: DTC_VOCABULARY §8 — RICH_HISTORY routing tag
 _RICH_DTC_CODES: frozenset[str] = frozenset({"P0172", "P0175"})
 
-# Perception-contradiction qualifier constants — extensible tuple of caveats
-# that qualify (but do not change) the bias_verdict. Downstream consumers
-# check membership: ``QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers``.
-# wiki: COMLab_LLD.md §6.6
-QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM: str = "MASKED_BY_DOWNSTREAM_TRIM"
-# no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-745) — de-cat + secondary trim is incoherent:
-# the secondary loop depends on catalyst oxygen buffering which a de-cat
-# vehicle cannot provide.
-QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT: str = "DECAT_SECONDARY_TRIM_INCOHERENT"
 # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS;
 # 13_proposals_register.md line 47 (EP-OBD-IN-04)
 QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"
@@ -90,9 +79,6 @@ class PerceptionContradictionResult:
     bias_verdict: ChemicalSignature | None  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
     guard_suppressed: bool
     qualifiers: tuple[str, ...] = ()
-    # wiki: COMLab_LLD.md §6.6 — operational caveats that qualify but
-    # do not change the bias_verdict. Downstream consumers check membership:
-    # ``QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM in result.qualifiers``.
     # Tuple is extensible — future qualifiers (VOLTAGE_SAG_WARNING, etc.)
     # can be appended without breaking existing verdict checks.
 
@@ -127,8 +113,6 @@ def detect(
     lambda_chem: float,
     normalized_obd_lambda: float | None,
     era_lambda_tolerance: float,
-    downstream_trim_role: DownstreamTrimRole = DownstreamTrimRole.NONE,
-    has_catalyst: bool = True,
     *,
     control_module_voltage_v: float | None = None,
     enable_vpwr_gate: bool = False,
@@ -142,15 +126,6 @@ def detect(
         era_lambda_tolerance: Active era's ``lambda_tolerance`` from
             ``eras_sensitivity_masks.yaml`` (e.g. MODERN=0.02, ADAPTIVE=0.05,
             LEGACY=0.10).
-        downstream_trim_role: Role of the downstream O2 sensor in the ECU's
-            closed-loop strategy. When ``SECONDARY_FUEL_TRIM``, an in-tolerance
-            perception/truth agreement is qualified as weak evidence (the
-            downstream loop may be masking upstream O2 drift). Default ``NONE``
-            preserves existing behaviour.
-        has_catalyst: Whether the vehicle has a catalytic converter. When
-            ``False`` (de-cat) AND ``downstream_trim_role == SECONDARY_FUEL_TRIM``,
-            the configuration is flagged as incoherent — the secondary loop
-            depends on catalyst oxygen buffering.  # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-745)
         control_module_voltage_v: OBD control-module supply voltage, or ``None``
             when the OBD channel or PID is unavailable.
         enable_vpwr_gate: Whether to suppress sensor-bias routing when the
@@ -160,12 +135,7 @@ def detect(
         ``PerceptionContradictionResult`` with the signed delta, bias verdict,
         guard-suppressed flag, and qualifiers.
     """
-    # WHY: configuration caveats are reported even when the OBD lambda
-    # channel is absent; de-cat + secondary trim is physically incoherent.
-    # no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-745)
     config_qualifiers: list[str] = []
-    if not has_catalyst and downstream_trim_role == DownstreamTrimRole.SECONDARY_FUEL_TRIM:
-        config_qualifiers.append(QUALIFIER_DECAT_SECONDARY_TRIM_INCOHERENT)
 
     # WHY: an out-of-band module rail can mimic sensor bias, so the default-off
     # VPWR gate qualifies the result without making a chemical/routing claim.
@@ -239,11 +209,6 @@ def detect(
         )
 
     # -- Within tolerance -> no bias --
-    # WHY: secondary-fuel-trim ECUs can mask upstream O2 drift by actively
-    # biasing fuel, so in-tolerance agreement is only weak healthy-sensor evidence.
-    # wiki: COMLab_LLD.md §6.6
-    if downstream_trim_role == DownstreamTrimRole.SECONDARY_FUEL_TRIM:
-        config_qualifiers.append(QUALIFIER_MASKED_BY_DOWNSTREAM_TRIM)
     return PerceptionContradictionResult(
         lambda_perception_delta=delta,
         bias_verdict=None,
