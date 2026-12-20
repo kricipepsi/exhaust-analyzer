@@ -120,6 +120,11 @@ def main() -> int:
     cfields, cands = read_csv(cand_p)
     kfields, claims = read_csv(claim_p)
     rel_root = root.relative_to(REPO).as_posix()
+    # T-AUD-1066: files changed since --base; their rows always go through the base diff
+    relative = [] if rel_root == "." else [f"--relative={rel_root}"]
+    diff_cmd = ["git", "-C", str(REPO), "diff", "--name-only", *relative, a.base]
+    changed_files = set(subprocess.run(diff_cmd, capture_output=True, text=True, encoding="utf-8",
+                                       check=True).stdout.splitlines())
     new_lines: dict[str, list[str]] = {}
     maps: dict[str, dict[int, tuple[str, int]]] = {}
     moved = changed = gone = 0
@@ -132,7 +137,8 @@ def main() -> int:
             new_lines[f] = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
         cur = new_lines[f]
         n = int(c["line"])
-        if n <= len(cur) and sha(cur[n - 1]) == c["sha"]:
+        # an unchanged file keeps its rows; in a changed file a run of identical lines can shift (T-AUD-1066)
+        if f not in changed_files and n <= len(cur) and sha(cur[n - 1]) == c["sha"]:
             continue
         if f not in maps:
             gpath = f if rel_root == "." else f"{rel_root}/{f}"
@@ -146,6 +152,8 @@ def main() -> int:
             dropped.add(c["cand_id"])
             continue
         kind, m = hit
+        if kind == "same" and m == n and sha(cur[m - 1]) == c["sha"]:
+            continue  # the line did not move
         if kind == "same" and sha(cur[m - 1]) == c["sha"]:
             moved += 1
         else:
