@@ -25,9 +25,9 @@ GK0025,labs/gaslab/gaslab/contracts.py,220,analyser NOx measurement range,0 – 
 GK0026,labs/gaslab/gaslab/contracts.py,223,lambda_chem envelope,0.5 – 2.5,-,GasLabPayload high_idle_lambda bound,W1191,0.5 – 2.5,,MATCH,
 GK0028,labs/gaslab/gaslab/dna_view.py,29,cylinder count bound,1 – 16,count,GasLabDnaView input validation,,,,INTERNAL,bounds GasLabDnaView.cylinder_count to 1–16 (input validation); grep 'cylinder' and 'bank' find no wiki bound
 GK0029,labs/gaslab/gaslab/dna_view.py,30,number of banks bound,1 – 4,count,GasLabDnaView input validation,,,,INTERNAL,bounds GasLabDnaView.number_of_banks to 1–4 (input validation); grep 'bank' and 'cylinder' find no wiki bound
-GK0030,labs/gaslab/gaslab/dna_view.py,37,lambda_chem envelope,0.5 – 2.5,-,GasLabDnaView target_lambda_v112 bound,W1191,0.5 – 2.5,,MATCH,
-GK0031,labs/gaslab/gaslab/dna_view.py,38,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_low_idle bound,W0061,0–15,,MATCH,
-GK0032,labs/gaslab/gaslab/dna_view.py,39,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_high_idle bound,W0061,0–15,,MATCH,
+GK0030,labs/gaslab/gaslab/dna_view.py,38,lambda_chem envelope,0.5 – 2.5,-,GasLabDnaView target_lambda_v112 bound,W1191,0.5 – 2.5,,MATCH,
+GK0031,labs/gaslab/gaslab/dna_view.py,39,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_low_idle bound,W0061,0–15,,MATCH,
+GK0032,labs/gaslab/gaslab/dna_view.py,40,analyser CO measurement range,0.0 – 15.0,% vol,GasLabDnaView co_high_idle bound,W0061,0–15,,MATCH,
 GK0033,labs/gaslab/gaslab/process.py,66,lambda_chem envelope,0.5 – 2.5,-,payload clamp of idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
 GK0034,labs/gaslab/gaslab/process.py,82,lambda_chem envelope,0.5 – 2.5,-,payload clamp of high-idle lambda_chem,W1191,0.5 – 2.5,,MATCH,
 GK0035,labs/gaslab/gaslab/ranking.py,32,top-N confidence emission length,3,count,ranked emission,W1029,3,,MATCH,

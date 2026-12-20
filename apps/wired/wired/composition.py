@@ -683,6 +683,13 @@ def _build_gas_dna_view(
     if induction in {"TURBOCHARGED", "SUPERCHARGED"}:
         induction = "forced"
 
+    raw_air = vin_dna.get("air_metering_strategy")
+    air_metering_strategy = (
+        str(raw_air)
+        if isinstance(raw_air, str) and raw_air in _GAS_AIR_METERING
+        else "UNKNOWN"
+    )
+
     return GasLabDnaView(
         engine_displacement_liters=float(vin_dna.get("engine_displacement_liters") or 2.0),
         cylinder_count=int(vin_dna.get("cylinder_count") or 4),
@@ -693,6 +700,8 @@ def _build_gas_dna_view(
         upstream_o2_type=str(emissions.get("upstream_o2_type", "NARROWBAND_0_TO_1V")),
         has_catalyst=bool(emissions.get("has_catalyst", True)),
         egr_equipped=bool(emissions.get("egr_equipped", False)),
+        air_metering_strategy=air_metering_strategy,
+        # consumer: T-AUD-1060 EVAP vs EGR separator (MAF vs MAP)
         target_lambda_v112=target_lambda,
         # consumer: GASLab rule_engine._coc_adjust_normal_bounds lambda target window
         co_low_idle=coc_co_low_idle if coc_co_low_idle is not None else vin_dna.get("co_low_idle"),
@@ -835,6 +844,13 @@ _DTC_AIR_METERING = {
     "MAP_ONLY_SPEED_DENSITY": "MAP_SPEED_DENSITY",
     "DUAL_MAF_MAP_CROSSCHECK": "HYBRID",
 }  # DTC_VOCABULARY.md §14.1
+_GAS_AIR_METERING = frozenset(
+    {
+        "MAF_ONLY",
+        "MAP_ONLY_SPEED_DENSITY",
+        "DUAL_MAF_MAP_CROSSCHECK",
+    }
+)  # vinlab.models.AirMeteringStrategy; consumer: T-AUD-1060 EVAP vs EGR separator
 _DTC_HORIZON = {
     "HORIZON_LEGACY": "HORIZON_LEGACY",
     "HORIZON_ADAPTIVE": "HORIZON_CLASSIC",
