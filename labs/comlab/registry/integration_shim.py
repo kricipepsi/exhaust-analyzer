@@ -1176,6 +1176,14 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if c2_state == "TRUE_RICH" or c2_index_known:
                 return None
 
+    # T-AUD-1091: low CO2 alone is no catalyst evidence (rich, lean and misfire gas lower it too)
+    if (
+        rule.rule_id == "CF-001"
+        and not _has_own_strong_evidence(rule, obs)
+        and not any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
+    ):
+        return None
+
     return _score_rule_raw(rule, obs)
 
 
