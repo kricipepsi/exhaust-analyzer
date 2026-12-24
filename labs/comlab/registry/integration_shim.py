@@ -1277,7 +1277,8 @@ def _speaks_alone(rule: Rule, obs: _Observation) -> bool:
         return _gross_misfire_hc(obs)
     if rule.rule_id == "CF-001":  # T-AUD-1091: NOx past a catalyst
         return any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
-    if rule.rule_id in ("EL-001", "RM-001"):  # rich gas is the second fact: false lean (T-AUD-1085) or a rich mixture
+    # rich gas is the second fact: false lean (T-AUD-1085) or a rich mixture (RM-002: T-AUD-1103)
+    if rule.rule_id in ("EL-001", "RM-001", "RM-002"):
         return _rich_side(obs)
     if rule.rule_id == "LC-001":  # T-AUD-1098: lean gas and a positive trim agree
         return _lean_side(obs)
@@ -1294,15 +1295,16 @@ def _zero_trims_alone(rule: Rule, obs: _Observation) -> bool:
 
 
 def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
-    """T-AUD-1096: True when one SUGGESTIVE gas or OBD row is all the evidence the rule has.
+    """T-AUD-1096: True when one SUGGESTIVE row is all the evidence the rule has.
 
-    Such a row names no fault: low CO2, high HC or a negative trim each fits several faults. A satisfied chemistry
-    row, a positive DTC row (a pending code counts, T-AUD-577), a GATING or DEFINITIVE OBD row, or a second OBD row
-    is more than that.
+    Such a row names no fault: low CO2, high HC or a negative trim each fits several faults, and so does a chemistry
+    state that several fault families share (T-AUD-1103). A positive DTC row (a pending code counts, T-AUD-577), a
+    GATING or DEFINITIVE row, or a second row is more than that.
     """
-    if _has_own_strong_evidence(rule, obs) or any(_check_chemistry_evidence(e, obs) for e in rule.chemistry_evidence):
+    if _has_own_strong_evidence(rule, obs):
         return False
-    met = [e.tier for e in rule.obd_evidence if not e.absent_ok and _check_obd_evidence(e, obs)]
+    met = [e.tier for e in rule.chemistry_evidence if _check_chemistry_evidence(e, obs)]
+    met += [e.tier for e in rule.obd_evidence if not e.absent_ok and _check_obd_evidence(e, obs)]
     return met == [EvidenceTier.SUGGESTIVE] and not _speaks_alone(rule, obs)
 
 
