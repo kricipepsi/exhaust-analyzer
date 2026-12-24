@@ -38,7 +38,8 @@ def test_tunable_reweight_recovered_cases() -> None:
         "CSV-095": "exhaust_leak",
         "era1_016": "exhaust_leak",
         "era3_019": "exhaust_leak",
-        "EXP-N027": "rich_mixture",
+        # EXP-N027 removed by T-AUD-1096: a cold-only case whose measured gas is not rich (CO 1.5 %, O2 1.5 %); rich
+        # reached its top 3 only through a lone STFT at the -10 % edge.
         "EXP-N010": "rich_mixture",
         # era3_007 removed by T-COMA-28: its gas is SAMPLE_INVALID; lean reached its top 3 only through LC-002
         # firing on idle map_kpa with no lean chemistry (F-C1-2).

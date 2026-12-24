@@ -1011,14 +1011,19 @@ def _rich_side(obs: _Observation) -> bool:
 _GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
 
 
+def _gross_misfire_hc(obs: _Observation) -> bool:
+    """T-AUD-1095: idle HC at or above the gross-misfire floor."""
+    hc = obs.obd_pids.get("hc")
+    return hc is not None and hc >= _GROSS_MISFIRE_HC_PPM
+
+
 def _misfire_gas(rule: Rule, obs: _Observation) -> bool:
     """T-AUD-1095: a dead cylinder pumps out its fuel and its air, so HC and O2 rise together.
 
     High HC alone is also rich gas, a worn engine or a car without a catalyst; high O2 alone is also lean gas or an
     exhaust leak. Only HC at the gross-misfire floor speaks for itself (an EGR-diluted misfire keeps O2 low).
     """
-    hc = obs.obd_pids.get("hc")
-    if hc is not None and hc >= _GROSS_MISFIRE_HC_PPM:
+    if _gross_misfire_hc(obs):
         return True
     return all(_check_obd_evidence(e, obs) for e in rule.obd_evidence)
 
@@ -1244,10 +1249,35 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     return _score_rule_raw(rule, obs)
 
 
+def _speaks_alone(rule: Rule, obs: _Observation) -> bool:
+    """The rulings under which one SUGGESTIVE row is enough (T-AUD-1096)."""
+    if rule.rule_id == "MF-001":  # T-AUD-1095: gross HC
+        return _gross_misfire_hc(obs)
+    if rule.rule_id == "CF-001":  # T-AUD-1091: NOx past a catalyst
+        return any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
+    if rule.rule_id in ("EL-001", "RM-001"):  # rich gas is the second fact: false lean (T-AUD-1085) or a rich mixture
+        return _rich_side(obs)
+    return False
+
+
+def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-1096: True when one SUGGESTIVE gas or OBD row is all the evidence the rule has.
+
+    Such a row names no fault: low CO2, high HC or a negative trim each fits several faults. A satisfied chemistry
+    row, a positive DTC row (a pending code counts, T-AUD-577), a GATING or DEFINITIVE OBD row, or a second OBD row
+    is more than that.
+    """
+    if _has_own_strong_evidence(rule, obs) or any(_check_chemistry_evidence(e, obs) for e in rule.chemistry_evidence):
+        return False
+    met = [e.tier for e in rule.obd_evidence if not e.absent_ok and _check_obd_evidence(e, obs)]
+    return met == [EvidenceTier.SUGGESTIVE] and not _speaks_alone(rule, obs)
+
+
 def _strict_support(rule: Rule, obs: _Observation) -> bool:
     """F-C1-1 (T-COMA-6): on NORMAL_OPERATION or FLAT_CAMSHAFT chemistry, does the rule have enough support to fire?
 
-    True for any other chemistry state (the permissive predicate applies) and for a rule whose rows are all GATING.
+    On any other chemistry state only a lone weak row is too little (T-AUD-1096).
+    True for a rule whose rows are all GATING.
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
     all_match), two satisfied non-GATING rows, or a satisfied GATING chemistry row plus one satisfied non-GATING
     row. A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
@@ -1256,7 +1286,7 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     enough support.
     """
     if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
-        return True
+        return not _lone_weak_row(rule, obs)
     normal = ChemistryState.NORMAL_OPERATION  # the healthy reading is a row, never evidence of a fault
     rows = [(e.tier, e.state is not normal and _check_chemistry_evidence(e, obs), None) for e in rule.chemistry_evidence]
     rows += [(e.tier, _check_obd_evidence(e, obs), None) for e in rule.obd_evidence]

@@ -42,6 +42,6 @@ def test_lean_gas_rule_needs_gas_that_is_not_rich(rules, rule_id) -> None:
 @pytest.mark.parametrize("rule_id", ["EL-001", "SF-008"])
 def test_c5_does_not_suppress_false_lean_causes_on_rich_gas(rules, rule_id) -> None:
     """NEW: C5 suppressed the leak and sensor rules on rich gas. PIN: it still does at 0.98."""
-    pids = {**_C5, "o2": 2.5, "o2_voltage_b1s1": 0.1}
+    pids = {**_C5, "o2": 2.5, "o2_voltage_b1s1": 0.1, "lambda_perception_delta": 0.06}  # SF-008 needs the delta (T-AUD-1096)
     assert _score_rule(rules[rule_id], _obs({**pids, **_EDGE}, None)) is None
     assert _score_rule(rules[rule_id], _obs({**pids, **_RICH}, None)) is not None

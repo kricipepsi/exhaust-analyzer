@@ -53,4 +53,4 @@ def test_own_evidence_keeps_the_co2_reading(cf001, extra, score) -> None:
 
 def test_failing_catalyst_index_still_boosts(cf001) -> None:
     """PIN: a failing C2 index is catalyst evidence of its own."""
-    assert _score_rule(cf001, _obs({"co2": 13.0, "catalyst_index_ratio": 0.9})) == pytest.approx(1.0)
+    assert _score_rule(cf001, _obs({"co2": 13.0, "catalyst_index_ratio": 0.9})) == pytest.approx(0.951)  # T-AUD-1096: base weight + boost
