@@ -1006,6 +1006,11 @@ _LEAN_GAS_RULES = frozenset({"LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "
 _RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
 
 
+# T-AUD-1104: rules that name one fault inside a wider gas state. The state alone is not that fault, so one of the
+# rule's own DEFINITIVE gas rows must be met too (CT-008: HC 250-300 ppm or CO2 below 12 %).
+_OWN_ROW_RULES = frozenset({"CT-008"})
+
+
 def _rich_side(obs: _Observation) -> bool:
     """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean-gas rule."""
     lambda_chem = obs.obd_pids.get("lambda_chem")
@@ -1133,6 +1138,8 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         return None
     # T-AUD-1101: rich gas while the ECU reads lean is a false-lean fault (EF-001, SF-002, EL-001); RM-002 still names the gas
     if rule.rule_id == "RM-001" and _rich_side(obs) and _ecu_reads_lean(obs):
+        return None
+    if rule.rule_id in _OWN_ROW_RULES and not _has_own_strong_evidence(rule, obs):
         return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
