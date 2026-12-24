@@ -1268,6 +1268,15 @@ def _speaks_alone(rule: Rule, obs: _Observation) -> bool:
     return False
 
 
+def _zero_trims_alone(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-1099: True when EF-003 (trims frozen) has only its two GATING trim rows.
+
+    Trims near 0 % are also what a healthy or barely compensating car reads, so they open the rule and prove nothing;
+    it needs its code or a lambda gap. Other gates stay evidence: a stuck O2 voltage (SF-003, SF-009) is abnormal.
+    """
+    return rule.rule_id == "EF-003" and not _has_own_strong_evidence(rule, obs)
+
+
 def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
     """T-AUD-1096: True when one SUGGESTIVE gas or OBD row is all the evidence the rule has.
 
@@ -1284,7 +1293,7 @@ def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
 def _strict_support(rule: Rule, obs: _Observation) -> bool:
     """F-C1-1 (T-COMA-6): on NORMAL_OPERATION or FLAT_CAMSHAFT chemistry, does the rule have enough support to fire?
 
-    On any other chemistry state only a lone weak row is too little (T-AUD-1096).
+    On any other chemistry state only a lone weak row or zero trims alone are too little (T-AUD-1096, T-AUD-1099).
     True for a rule whose rows are all GATING.
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
     all_match), two satisfied non-GATING rows, or a satisfied GATING chemistry row plus one satisfied non-GATING
@@ -1294,7 +1303,7 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     enough support.
     """
     if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
-        return not _lone_weak_row(rule, obs)
+        return not (_lone_weak_row(rule, obs) or _zero_trims_alone(rule, obs))
     normal = ChemistryState.NORMAL_OPERATION  # the healthy reading is a row, never evidence of a fault
     rows = [(e.tier, e.state is not normal and _check_chemistry_evidence(e, obs), None) for e in rule.chemistry_evidence]
     rows += [(e.tier, _check_obd_evidence(e, obs), None) for e in rule.obd_evidence]
