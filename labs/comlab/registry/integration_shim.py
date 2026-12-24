@@ -1002,6 +1002,10 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
 _LEAN_GAS_RULES = frozenset({"LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003", "MF-002"})
 
 
+# T-AUD-1100: rules whose fault leaves rich exhaust gas. RM-003 reads an invalid sample; RM-005/RM-006 gate on their own state.
+_RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
+
+
 def _rich_side(obs: _Observation) -> bool:
     """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean-gas rule."""
     lambda_chem = obs.obd_pids.get("lambda_chem")
@@ -1117,6 +1121,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):
         return None
     if rule.rule_id == "MF-001" and not _has_own_strong_evidence(rule, obs) and not _misfire_gas(rule, obs):
+        return None
+    # T-AUD-1100: the mirror case, a negative trim or P0172 against lean measured gas is a false-rich reading
+    if rule.rule_id in _RICH_GAS_RULES and _lean_side(obs):
         return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
