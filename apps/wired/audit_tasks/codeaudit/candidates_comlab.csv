@@ -2129,3 +2129,6 @@ K3866,labs/comlab/registry/integration_shim.py,1143,64e26aad6e,,(stft := pids.ge
 K3867,labs/comlab/registry/integration_shim.py,1062,79d631c1d1,,_GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
 K3868,labs/comlab/registry/integration_shim.py,1047,6780a53b74,,return lambda_chem is not None and lambda_chem > 1.02
 K3869,labs/comlab/registry/integration_shim.py,1053,3366b3f86f,,"return any(v is not None and v >= 10.0 for v in trims) or bool({""P0171"", ""P0174""} & set(obs.dtcs))"
+K3870,labs/comlab/registry/rules/lean_condition.json,221,8332c5827c,,"""description"": ""EGR flow too low, confirmed by the ECU: a stored P0401 with NOx at or above 1000 ppm. The code-backed twin of LC-004 for gas outside the EGR_STUCK_CLOSED box (T-AUD-1114). A stuck-open valve leaves NOx near 0, so the NOx row keeps it out"","
+K3871,labs/comlab/registry/rules/lean_condition.json,227,1d93892947,,"""value"": 1000.0,"
+K3872,labs/comlab/registry/rules/lean_condition.json,243,8423c48607,,"""base_weight"": 0.9,"

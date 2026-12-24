@@ -847,3 +847,6 @@ CK1686,K3866,labs/comlab/registry/integration_shim.py,1143,total fuel trim magni
 CK1687,K3867,labs/comlab/registry/integration_shim.py,1062,HC,1000.0,ppm,gross-misfire floor: MF-001 fires on HC alone at or above it (T-AUD-1095),DIAGNOSTIC_THRESHOLD,vocab: GAS_VOCABULARY §10.1,W1296,
 CK1688,K3868,labs/comlab/registry/integration_shim.py,1047,lambda_chem lean-side edge,> 1.02,-,LC-001 fires on one positive trim above it (T-AUD-1098),DIAGNOSTIC_THRESHOLD,T-AUD-1098 (docstring: healthy window 0.98-1.02),,
 CK1689,K3869,labs/comlab/registry/integration_shim.py,1053,"positive fuel trim (STFT or LTFT, bank 1 or 2)",≥ 10.0,%,any live trim at or past it means the ECU reads lean; RM-001 steps back on rich gas (T-AUD-1101),DIAGNOSTIC_THRESHOLD,T-AUD-1101 (LC-001 trim edge),,
+CK1690,K3870,labs/comlab/registry/rules/lean_condition.json,221,"idle NOx, EGR flow too low",≥ 1000,ppm,LC-006 description,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §10.5,,
+CK1691,K3871,labs/comlab/registry/rules/lean_condition.json,227,nox,≥ 1000.0,ppm,"LC-006 with a stored P0401, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §10.5,,
+CK1692,K3872,labs/comlab/registry/rules/lean_condition.json,243,rule base_weight,0.9,score,LC-006,INTERNAL_PARAMETER,GAS_WIKI §7.25,,
