@@ -62,8 +62,7 @@ vinlab/
 │   ├── stress_rpm.py      ← stress_idle_rpm()
 │   ├── switches.py        ← derive_upstream_o2_type()
 │   └── cylinder_heuristic.py ← infer_cylinder() + per-brand rules (T-VL-7)
-└── data/                  ← wmi.csv, years.csv, vds_engine_map.csv, vref.db (baked at build);
-                             vref_db1.db is also present, with no reader
+└── data/                  ← wmi.csv, years.csv, vds_engine_map.csv, vref.db (baked at build)
 ```
 
 The public `decode()` wraps a `lru_cache`d `RobustVINDecoder` per `data_dir`. There is
