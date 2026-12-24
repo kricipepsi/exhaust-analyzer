@@ -151,6 +151,14 @@ _NO_FAULT_SEVERITY: str = "OPTIMAL_HEALTH"  # wiki: matches v1 PerformanceAnalyt
 _NO_FAULT_HEADLINE: str = "No fault detected"  # wiki: matches v1 L810 (KG-overridable, default form)
 _NO_FAULT_REMEDIATION: str = "No repair action required."  # wiki: matches v1 L811
 
+# T-AUD-1094: no rule fires and nothing shows a healthy car either. The code stays the OPTIMAL_HEALTH sentinel (wiki 07);
+# the severity and the text do not claim health.
+_UNKNOWN_NAME: str = "The readings match no known fault or healthy pattern"
+_UNKNOWN_SEVERITY: str = "NOT_ASSESSED"  # consumer: ui_payload.SEVERITY_BANNER, app.py abstain block
+_UNKNOWN_REMEDIATION: str = (
+    "Check the probe and the sample line, repeat the gas reading on a warm engine, and add the fuel trims and stored DTCs."
+)
+
 # T-COMA-1 (F-C1-7): a will_not_start session that no non_starter rule matches abstains with this verdict.
 NON_STARTER_NO_RULE_CODE: str = "NS-NO-RULE"  # consumer: fault_atlas_router.py route() abstain "no_rule"
 _NON_STARTER_NO_RULE_NAME: str = "Engine does not start: no non-start rule matches the inputs"
@@ -1065,6 +1073,15 @@ def _trims_contradict_health(obs: _Observation) -> bool:
     )
 
 
+def _reads_healthy(obs: _Observation) -> bool:
+    """T-AUD-1094: healthy gas with no stored code, no MIL and no compensating trim; anything less is unknown."""
+    return (
+        obs.chemistry_state is ChemistryState.NORMAL_OPERATION
+        and not (obs.dtcs or obs.pending_dtcs or obs.permanent_dtcs or obs.active_mil)
+        and not _trims_contradict_health(obs)
+    )
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
     if rule.rule_id == "NF-001" and _trims_contradict_health(obs):
@@ -1524,12 +1541,14 @@ def _translate_to_output(
     winner: tuple[Rule, float] | None,
     payload: dict[str, Any],
     non_starter_gate: bool = False,
+    reads_healthy: bool = False,
 ) -> dict[str, Any]:
     """Build a v1-shaped ``OrchestratorFinalUIOutput`` dict.
 
     On no-fire, matches v1's no-fault sentinel (``fault_atlas_router.py``
     L806-836): ``fault_code = "OPTIMAL_HEALTH"``, ``fault_family = "no_fault"``,
-    ``severity_level = "OPTIMAL_HEALTH"``. On no-fire under the non_starter
+    ``severity_level = "OPTIMAL_HEALTH"``. Without ``reads_healthy`` the severity is
+    ``NOT_ASSESSED`` and the text claims no health (T-AUD-1094). On no-fire under the non_starter
     family gate (T-COMA-1), returns the ``NS-NO-RULE`` verdict instead, which
     COMLab marks abstained with reason ``no_rule``. Returns a plain dict; reconstruction
     into the Pydantic ``OrchestratorFinalUIOutput`` happens at the COMLab
@@ -1577,28 +1596,31 @@ def _translate_to_output(
         mechanical_failure_mode = _NON_STARTER_NO_RULE_NAME
         ui_remediation_steps = [_NON_STARTER_NO_RULE_REMEDIATION]
     elif winner is None:
+        headline = _NO_FAULT_HEADLINE if reads_healthy else _UNKNOWN_NAME
         verdict = {
             "is_fault_detected": False,
             "fault_code": _NO_FAULT_FAULT_CODE,
-            "fault_name": _NO_FAULT_FAULT_NAME,
+            "fault_name": _NO_FAULT_FAULT_NAME if reads_healthy else _UNKNOWN_NAME,
             "fault_family": _NO_FAULT_FAMILY,
-            "display_headline": _NO_FAULT_HEADLINE,
+            "display_headline": headline,
             "confidence_score": 0.0,
-            "actionable_remediation": _NO_FAULT_REMEDIATION,
+            "actionable_remediation": _NO_FAULT_REMEDIATION if reads_healthy else _UNKNOWN_REMEDIATION,
             "differential_siblings": [],
         }
-        severity = _NO_FAULT_SEVERITY
+        severity = _NO_FAULT_SEVERITY if reads_healthy else _UNKNOWN_SEVERITY
         confidence_rating = "LOW_CERTAINTY"
         # Backward-compat alias keys the test suite reads against.
         # ``fault_id`` mirrors ``fault_code``; ``ui_diagnostic_string`` mirrors
         # ``display_headline``; ``confidence`` mirrors ``confidence_score``.
         verdict_aliases = {
             "fault_id": _NO_FAULT_FAULT_CODE,
-            "ui_diagnostic_string": _NO_FAULT_HEADLINE,
+            "ui_diagnostic_string": headline,
             "confidence": 0.0,
         }
-        mechanical_failure_mode = "No fault detected — all diagnostics within specification"
-        ui_remediation_steps = ["Continue routine maintenance"]
+        mechanical_failure_mode = (
+            "No fault detected — all diagnostics within specification" if reads_healthy else _UNKNOWN_NAME
+        )
+        ui_remediation_steps = ["Continue routine maintenance"] if reads_healthy else []
     else:
         rule, clamped_score = winner
         # F-C1-3 (T-COMA-5): a no-fault rule (NF-001/NF-002) that wins is a healthy verdict, not a fault
@@ -1773,7 +1795,7 @@ class RegistryV2Router:
             "winner_rule_id": winner[0].rule_id if winner is not None else "__NONE__",
         }
         reported = (winner[0], min(winner[1], caps[winner[0].rule_id])) if winner is not None else None
-        return _translate_to_output(reported, payload, non_starter_gate), diagnostics
+        return _translate_to_output(reported, payload, non_starter_gate, _reads_healthy(obs)), diagnostics
 
     def render_ranked_rule(
         self,

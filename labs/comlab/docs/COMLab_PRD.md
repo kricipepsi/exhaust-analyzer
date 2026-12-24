@@ -298,6 +298,7 @@ visible UI consumer.
   - PRD-038: `WARNING_DEGRADED_PERFORMANCE` → amber, with "safe to drive,
     schedule repair" copy.
   - PRD-039: `OPTIMAL_HEALTH` → green, with "no fault detected" copy.
+  - `NOT_ASSESSED` → grey, with "match no known pattern" copy (T-AUD-1094).
 
 ### 5.2 Fault enrichment block
 

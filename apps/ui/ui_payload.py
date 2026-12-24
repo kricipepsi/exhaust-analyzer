@@ -1405,7 +1405,7 @@ SEVERITY_BANNER: dict[str, tuple[str, str]] = {
     "CRITICAL_IMMEDIATE_STOP": ("error", "Critical: do not drive."),
     "WARNING_DEGRADED_PERFORMANCE": ("warning", "Warning: safe to drive, schedule repair."),
     "OPTIMAL_HEALTH": ("success", "No fault detected."),
-    "NOT_ASSESSED": ("info", "Not assessed: the session stopped before a diagnosis."),
+    "NOT_ASSESSED": ("info", "Not assessed: the readings match no known fault or healthy pattern."),
 }
 
 # source: labs/comlab/docs/COMLab_PRD.md 5.6 (lab routing directive panel copy); T-AUD-10d, F-C5-7
@@ -1435,6 +1435,19 @@ HORIZON_MEANING: dict[str, str] = {
 def severity_banner(level: str) -> tuple[str, str]:
     """Return the Streamlit call name and the copy for a severity_level (PRD 5.1)."""
     return SEVERITY_BANNER[level]
+
+
+def no_rule_texts(verdict: Any, severity_level: str) -> tuple[str, str, str]:
+    """Return the heading, the reason and the card title of a verdict abstained with ``no_rule`` (T-AUD-1094).
+
+    The OPTIMAL_HEALTH code is COMLab's no-rule sentinel, so it is never shown for a reading that is not healthy.
+    """
+    if verdict.fault_code != "OPTIMAL_HEALTH":
+        title = f"{verdict.fault_code} — {verdict.fault_name}"
+        return "No confident non-start verdict:", "no non-start rule matches the inputs", title
+    if severity_level == "OPTIMAL_HEALTH":
+        return "No fault rule matches, and the gas reads healthy:", "no rule certifies this car as healthy", verdict.display_headline
+    return "No diagnosis for these readings:", "no fault rule matches, and the readings are not a healthy pattern", verdict.display_headline
 
 
 def abort_banner(verdict: Any) -> str:

@@ -17,6 +17,7 @@ from ui_payload import (
     horizon_meaning,
     input_echo_rows,
     routing_notices,
+    no_rule_texts,
     severity_banner,
     validate_widgets,
     TIER1_UI_TO_INTERNAL,
@@ -995,20 +996,23 @@ with col_verdict:
         # 2. ABSTAIN outcome rendering per contract §3.2
         if verdict.abstained:
             if verdict.abstain_reason == "no_rule":
-                st.info("ℹ️ No confident non-start verdict:")
-                st.caption("Reason: no non-start rule matches the inputs")
+                heading, reason_str, card_title = no_rule_texts(verdict, analytics.severity_level)
+                st.info(f"ℹ️ {heading}")
+                st.caption(f"Reason: {reason_str}")
             else:
+                card_title = f"{verdict.fault_code} — {verdict.fault_name}"
                 st.info("ℹ️ No single confident verdict — top candidates:")
                 reason_str = "below floor" if verdict.abstain_reason == "floor" else "within margin"
                 st.caption(f"Reason: candidates are {reason_str}")
 
+            card_badge = "not assessed" if analytics.severity_level == "NOT_ASSESSED" else verdict.fault_family
             # Top candidate (Winner card styled neutrally)
             st.markdown(
                 f"""
                 <div class="dx-card dx-card-top2">
                     <div class="dx-card-header">
-                        <span class="dx-fault-name">{verdict.fault_code} — {verdict.fault_name}</span>
-                        <span class="dx-badge">{verdict.fault_family}</span>
+                        <span class="dx-fault-name">{card_title}</span>
+                        <span class="dx-badge">{card_badge}</span>
                     </div>
                     <div class="dx-confidence-bar">
                         <div class="dx-confidence-bar-fill dx-confidence-bar-fill-secondary" style="width: {verdict.confidence_score * 100}%;"></div>
