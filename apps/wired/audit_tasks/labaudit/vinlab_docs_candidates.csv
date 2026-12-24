@@ -302,87 +302,86 @@ C0301,docs/DLD_VINLab.md,56,f8facf4653,,"│   ├── __init__.py        ← 
 C0302,docs/DLD_VINLab.md,60,b07adfc07a,NON_DOMAIN,"│   ├── air_metering.py    ← classify_air_metering() (single deep module, T-FX-2)"
 C0303,docs/DLD_VINLab.md,63,4dcb01fd88,,│   ├── switches.py        ← derive_upstream_o2_type()
 C0304,docs/DLD_VINLab.md,64,92d5562a9b,NON_DOMAIN,│   └── cylinder_heuristic.py ← infer_cylinder() + per-brand rules (T-VL-7)
-C0305,docs/DLD_VINLab.md,66,532f5ffed5,,"vref_db1.db is also present, with no reader"
-C0306,docs/DLD_VINLab.md,74,e889218892,,## 2. `models.py` — Enums (9 StrEnums)
-C0307,docs/DLD_VINLab.md,77,e4b1574640,NON_DOMAIN,breaking changes. Locked to `SEMANTIC_CONTRACT.md §8` (future: import from
-C0308,docs/DLD_VINLab.md,78,e63b18ee24,,`comlab.schemas.vocabulary` when Phase 0b ships — currently a local copy).
-C0309,docs/DLD_VINLab.md,82,72dc51946a,NON_DOMAIN,"| `Horizon` | `HORIZON_LEGACY`, `HORIZON_ADAPTIVE`, `HORIZON_MODERN` | §6.4 |"
-C0310,docs/DLD_VINLab.md,83,06b74053a8,,| `EuroEmissionCategory` | `EURO_1` … `EURO_7` (7) | §4.1 |
-C0311,docs/DLD_VINLab.md,84,bddd1cf614,NON_DOMAIN,"| `InductionType` | `NATURALLY_ASPIRATED`, `TURBOCHARGED`, `SUPERCHARGED` | §6.1 |"
-C0312,docs/DLD_VINLab.md,85,84e06d60e4,NON_DOMAIN,"| `AirMeteringStrategy` | `DUAL_MAF_MAP_CROSSCHECK`, `MAP_ONLY_SPEED_DENSITY`, `MAF_ONLY` | §6.2 |"
-C0313,docs/DLD_VINLab.md,86,7acda63481,NON_DOMAIN,"| `PrimaryLoadCalculation` | `HYBRID_MAF_MAP`, `MAP_ONLY`, `MAF_ONLY` | §6.2 |"
-C0314,docs/DLD_VINLab.md,87,ac9bfa7449,NON_DOMAIN,"| `FuelDeliveryType` | `GDI`, `PORT_INJECTION`, `CARBURETOR` | §8 |"
-C0315,docs/DLD_VINLab.md,88,62e4935b3f,,"| `UpstreamO2Type` | `NARROWBAND`, `WIDEBAND_AFR`, `WIDEBAND_LAMBDA`, `WIDEBAND_NB_SIM`, `NONE` | §6.3 |"
-C0316,docs/DLD_VINLab.md,89,8913773319,NON_DOMAIN,"| `VinConfidence` | `HIGH`, `PARTIAL`, `NONE` | §8 |"
-C0317,docs/DLD_VINLab.md,90,455deaa320,,"| `DownstreamTrimRole` | `NONE`, `CATALYST_MONITOR_ONLY`, `SECONDARY_FUEL_TRIM` | O2_MODEL_STRATEGY.md §3 |"
-C0318,docs/DLD_VINLab.md,92,c04293eb1e,,> **Vocabulary divergence note:** `UpstreamO2Type` in VINLab carries five members
-C0319,docs/DLD_VINLab.md,94,2943592e7e,,> OBDLab's mirror uses `NARROWBAND_0_TO_1V`/`WIDEBAND_LINEAR`/`WIDEBAND_NB_SIM`. The
-C0320,docs/DLD_VINLab.md,100,162e01564a,NON_DOMAIN,## 3. `models.py` — Nested dataclasses
-C0321,docs/DLD_VINLab.md,114,42d8e69861,,| `upstream_o2_type` | `UpstreamO2Type` | `NARROWBAND` | §4.1 |
-C0322,docs/DLD_VINLab.md,115,4a7e66e438,,| `downstream_o2_present` | `bool` | `False` | year ≥ 1996 rule |
-C0323,docs/DLD_VINLab.md,116,8286e1b0c6,,| `downstream_trim_role` | `DownstreamTrimRole` | `NONE` | O2_MODEL_STRATEGY.md §3 |
-C0324,docs/DLD_VINLab.md,117,2f0da95044,,| `has_catalyst` | `bool` | `True` | O2_MODEL_STRATEGY.md §9.1 |
-C0325,docs/DLD_VINLab.md,120,b28193b349,NON_DOMAIN,"> **Contract reconciliation (T-DNA-4, done):** the `Emissions` block above is the"
-C0326,docs/DLD_VINLab.md,125,538bc04aa6,,> flags at top level — that path fix is the paired COMLab-C change at Stage 4.
-C0327,docs/DLD_VINLab.md,129,e5be3b59f9,NON_DOMAIN,## 4. `models.py` — `VinDNA` (frozen dataclass)
-C0328,docs/DLD_VINLab.md,131,2458aff141,NON_DOMAIN,Schema governed by `SEMANTIC_CONTRACT.md §4.1`. `to_json()` walks via
-C0329,docs/DLD_VINLab.md,136,6752a6c9d5,,### Core fields (16)
-C0330,docs/DLD_VINLab.md,140,193bf0e8be,,"| 1 | `vin` | `str` | `""""` |"
-C0331,docs/DLD_VINLab.md,141,e6496dabc0,,"| 2 | `make` | `str` | `""""` |"
-C0332,docs/DLD_VINLab.md,142,239662368c,,| 3 | `model_year` | `int \| None` | `None` |
-C0333,docs/DLD_VINLab.md,143,8ef44154ae,,| 4 | `engine_displacement_liters` | `float` | `0.0` |
-C0334,docs/DLD_VINLab.md,144,8804b3b4aa,,| 5 | `cylinder_count` | `int` | `0` |
-C0335,docs/DLD_VINLab.md,145,3b03b5b9e5,,| 6 | `number_of_banks` | `int` | `1` |
-C0336,docs/DLD_VINLab.md,146,c85d72e1e7,,| 7 | `induction_type` | `InductionType` | `NATURALLY_ASPIRATED` |
-C0337,docs/DLD_VINLab.md,147,ceaa53cdd4,,| 8 | `fuel_delivery_type` | `FuelDeliveryType` | `PORT_INJECTION` |
-C0338,docs/DLD_VINLab.md,148,61d32e829e,,| 9 | `air_metering_architecture` | `AirMeteringArchitecture` | factory |
-C0339,docs/DLD_VINLab.md,149,f82984faad,,| 10 | `emissions` | `Emissions` | factory |
-C0340,docs/DLD_VINLab.md,150,1f4cefff5f,,| 11 | `euro_emission_category` | `EuroEmissionCategory` | `EURO_1` |
-C0341,docs/DLD_VINLab.md,151,1a623d90af,,| 12 | `resolved_horizon` | `Horizon` | `MODERN` |
-C0342,docs/DLD_VINLab.md,152,4e74da8af5,,| 13 | `stress_idle_rpm_target` | `int` | `3750` |
-C0343,docs/DLD_VINLab.md,153,b9b00c2243,,"| 14 | `rated_rpm` | `int \| None` | `None` (source `P14_rated_rpm`, T-DNA-3) |"
-C0344,docs/DLD_VINLab.md,154,081b06edbb,,| 15 | `confidence` | `VinConfidence` | `NONE` |
-C0345,docs/DLD_VINLab.md,155,228fff32f9,,| 16 | `air_metering_strategy` | `AirMeteringStrategy` | `MAP_ONLY_SPEED_DENSITY` |
-C0346,docs/DLD_VINLab.md,157,9ac94c6c82,,"### CoC empirical overlay fields (13, all `| None`)"
-C0347,docs/DLD_VINLab.md,161,0f4e6f40c3,,| `target_lambda_v112` | `float \| None` | GASLab lambda target (formalized T-DNA-4; projector path fix = COMLab-C) |
-C0348,docs/DLD_VINLab.md,170,a45dde53d7,,| `co2_type_approval` | `float \| None` | type-approval CO₂ |
-C0349,docs/DLD_VINLab.md,175,dc662df199,NON_DOMAIN,> The CoC fields are **top-level** on `VinDNA` (formalized by T-DNA-4). The projector
-C0350,docs/DLD_VINLab.md,177,2edef1164c,,"> path change at Stage 4 (read CoC at top level, emissions flags at `emissions.*`). That"
-C0351,docs/DLD_VINLab.md,182,f7c6b29afe,NON_DOMAIN,## 5. `decoder.py` — `RobustVINDecoder`
-C0352,docs/DLD_VINLab.md,191,3b2fbd75ea,,vds_pos8_exact_index: {BRAND_POS8 → row}     exact brand        (vds_engine_map.csv)
-C0353,docs/DLD_VINLab.md,193,02f1a9cd84,,vds_pos8_index:   {BRAND_POS8 → row}     brand folded by _fold_brand (vds_engine_map.csv)
-C0354,docs/DLD_VINLab.md,198,f51aa91ec9,,(HLD §3). **`validate_vin_checksum(vin) → bool`** — NHTSA mod-11 with three bypass
-C0355,docs/DLD_VINLab.md,199,92331bb86f,NON_DOMAIN,paths (LLD §3). **`_resolve_wmi` / `_resolve_year` / `_resolve_engine`** — the three
-C0356,docs/DLD_VINLab.md,200,c2d16fb9e2,NON_DOMAIN,resolvers (HLD §5–§6).
-C0357,docs/DLD_VINLab.md,202,1f968c8881,,"**Module-level functions:** `pre_clean_vin(raw)` (I→1, O→0), `_normalise_euro(raw)`"
-C0358,docs/DLD_VINLab.md,203,ce118abccc,,"(maps `euro N` → `EURO_N`), `_is_non_petrol(*values)` (H1 keyword scan)."
-C0359,docs/DLD_VINLab.md,207,70a64781fb,NON_DOMAIN,## 6. Air-metering derivation (`decoder.py` + `overlay/air_metering.py`)
-C0360,docs/DLD_VINLab.md,212,51325671bb,,"# a stored 0/0 (has_maf, has_map) pair on an injected engine is not a fact: both become unknown"
-C0361,docs/DLD_VINLab.md,225,2fe0ae1a01,NON_DOMAIN,"(T-FX-2 closed the ""two parallel switches"" defect)."
-C0362,docs/DLD_VINLab.md,229,85d0f2e520,NON_DOMAIN,## 7. `overlay/cylinder_heuristic.py` — `infer_cylinder`
-C0363,docs/DLD_VINLab.md,231,464071f8e7,,"Returns a frozen `CylinderHint(count, config, induction, source)`; `count == 0` means"
-C0364,docs/DLD_VINLab.md,232,20fc285994,,unresolved. Fires only when `cylinder_count == 0` after CSV + `vref.db`. Brand dispatch
-C0365,docs/DLD_VINLab.md,237,4495aff35b,,"| BMW | `[NBMS]XX` tens digit: 2 → 6 (M) or 4; 3 → 3 (B) or 6; 4 → 4; 5 → 6; 6 → 8; 7 → 12; 8 → 10; numeric code: 3rd digit = cyl, `12` → V12; turbo families {N54,N55,B58,S55,S63} |"
-C0366,docs/DLD_VINLab.md,239,fe8136dfde,,| Honda | J-series → V6 at any displacement; D/B/F/K/R/J/L → I4 |
-C0367,docs/DLD_VINLab.md,240,097dc80ee4,,| Toyota | family-prefix sets (I4/I6/V6/V8) |
-C0368,docs/DLD_VINLab.md,244,9572aed58a,,| Nissan | family-prefix sets (I4/V6/V8/I6) |
-C0369,docs/DLD_VINLab.md,246,cbfbf59f0b,,| Mazda | `K8/KF/KJ/KL` with ≥ 1.8 L → V6; `[BFKP]n` → I4 |
-C0370,docs/DLD_VINLab.md,247,72aeadb958,,| Subaru | `EJ/FA/FB/EE` → BOXER_4; `EZ` → BOXER_6 |
-C0371,docs/DLD_VINLab.md,248,4d309913e1,,"| Renault/Dacia | family table (I4/I3; D4F, H5F → I4, H4B → I3) |"
-C0372,docs/DLD_VINLab.md,249,ebc74d9755,,| PSA (Peugeot/Citroen) | `ES` → V6 (checked first); `XU/EW` → I4 |
-C0373,docs/DLD_VINLab.md,252,8e1bc187e1,,"Displacement fallback bands (`_displacement_fallback`): ≤0.8 → I3, ≤2.5 → I4, ≤3.5 →"
-C0374,docs/DLD_VINLab.md,253,2c3226d49d,,"V6, >3.5 → V8 (TecDoc 1Q2019 band majority, T-AUD-429). Config vocabulary `_CONFIG_VOCAB` (I3/I4/I5/I6/V6/V8/V10/V12/"
-C0375,docs/DLD_VINLab.md,254,3b6e053138,,BOXER_4/BOXER_6/ROTARY/W12) is aux data — `config` is **not** stored on `VinDNA`; it
-C0376,docs/DLD_VINLab.md,255,1f99111f6b,,feeds only `number_of_banks` (V/W/Boxer → 2) and the induction default.
-C0377,docs/DLD_VINLab.md,259,005e79455d,,## 8. `db/tecdoc_query.py` — SQL isolation (H8)
-C0378,docs/DLD_VINLab.md,265,1222dda758,,open_vref_readonly(db_path) → sqlite3.Connection
-C0379,docs/DLD_VINLab.md,273,a2eaa2ecf6,NON_DOMAIN,## 9. Confidence grading (`decoder.py`)
-C0380,docs/DLD_VINLab.md,280,5466fb132d,,coc:     coc_null_<field>   (first NULL among 9 core CoC fields)
-C0381,docs/DLD_VINLab.md,292,221d582dcb,NON_DOMAIN,## 10. Error Types
-C0382,docs/DLD_VINLab.md,296,61f1453766,,| `VINDecodeError` | `ValueError` | invalid charset; checksum fail; WMI not found; year char not found; year out of scope (H2); fuel out of scope (H1) |
-C0383,docs/DLD_VINLab.md,297,393044ff34,,| `ChassisNumberError` | `VINDecodeError` | `len(vin) != 17` — likely a pre-VIN chassis/frame number |
-C0384,docs/DLD_VINLab.md,304,f4de0ceacc,NON_DOMAIN,## 11. Test Coverage (current)
-C0385,docs/DLD_VINLab.md,310,d73867ddc1,,| Graph artefacts | `graph/v1_baseline` vs `graph/v2_current` (off-runtime; no code reads them) |
+C0306,docs/DLD_VINLab.md,73,e889218892,,## 2. `models.py` — Enums (9 StrEnums)
+C0307,docs/DLD_VINLab.md,76,e4b1574640,NON_DOMAIN,breaking changes. Locked to `SEMANTIC_CONTRACT.md §8` (future: import from
+C0308,docs/DLD_VINLab.md,77,e63b18ee24,,`comlab.schemas.vocabulary` when Phase 0b ships — currently a local copy).
+C0309,docs/DLD_VINLab.md,81,72dc51946a,NON_DOMAIN,"| `Horizon` | `HORIZON_LEGACY`, `HORIZON_ADAPTIVE`, `HORIZON_MODERN` | §6.4 |"
+C0310,docs/DLD_VINLab.md,82,06b74053a8,,| `EuroEmissionCategory` | `EURO_1` … `EURO_7` (7) | §4.1 |
+C0311,docs/DLD_VINLab.md,83,bddd1cf614,NON_DOMAIN,"| `InductionType` | `NATURALLY_ASPIRATED`, `TURBOCHARGED`, `SUPERCHARGED` | §6.1 |"
+C0312,docs/DLD_VINLab.md,84,84e06d60e4,NON_DOMAIN,"| `AirMeteringStrategy` | `DUAL_MAF_MAP_CROSSCHECK`, `MAP_ONLY_SPEED_DENSITY`, `MAF_ONLY` | §6.2 |"
+C0313,docs/DLD_VINLab.md,85,7acda63481,NON_DOMAIN,"| `PrimaryLoadCalculation` | `HYBRID_MAF_MAP`, `MAP_ONLY`, `MAF_ONLY` | §6.2 |"
+C0314,docs/DLD_VINLab.md,86,ac9bfa7449,NON_DOMAIN,"| `FuelDeliveryType` | `GDI`, `PORT_INJECTION`, `CARBURETOR` | §8 |"
+C0315,docs/DLD_VINLab.md,87,62e4935b3f,,"| `UpstreamO2Type` | `NARROWBAND`, `WIDEBAND_AFR`, `WIDEBAND_LAMBDA`, `WIDEBAND_NB_SIM`, `NONE` | §6.3 |"
+C0316,docs/DLD_VINLab.md,88,8913773319,NON_DOMAIN,"| `VinConfidence` | `HIGH`, `PARTIAL`, `NONE` | §8 |"
+C0317,docs/DLD_VINLab.md,89,455deaa320,,"| `DownstreamTrimRole` | `NONE`, `CATALYST_MONITOR_ONLY`, `SECONDARY_FUEL_TRIM` | O2_MODEL_STRATEGY.md §3 |"
+C0318,docs/DLD_VINLab.md,91,c04293eb1e,,> **Vocabulary divergence note:** `UpstreamO2Type` in VINLab carries five members
+C0319,docs/DLD_VINLab.md,93,2943592e7e,,> OBDLab's mirror uses `NARROWBAND_0_TO_1V`/`WIDEBAND_LINEAR`/`WIDEBAND_NB_SIM`. The
+C0320,docs/DLD_VINLab.md,99,162e01564a,NON_DOMAIN,## 3. `models.py` — Nested dataclasses
+C0321,docs/DLD_VINLab.md,113,42d8e69861,,| `upstream_o2_type` | `UpstreamO2Type` | `NARROWBAND` | §4.1 |
+C0322,docs/DLD_VINLab.md,114,4a7e66e438,,| `downstream_o2_present` | `bool` | `False` | year ≥ 1996 rule |
+C0323,docs/DLD_VINLab.md,115,8286e1b0c6,,| `downstream_trim_role` | `DownstreamTrimRole` | `NONE` | O2_MODEL_STRATEGY.md §3 |
+C0324,docs/DLD_VINLab.md,116,2f0da95044,,| `has_catalyst` | `bool` | `True` | O2_MODEL_STRATEGY.md §9.1 |
+C0325,docs/DLD_VINLab.md,119,b28193b349,NON_DOMAIN,"> **Contract reconciliation (T-DNA-4, done):** the `Emissions` block above is the"
+C0326,docs/DLD_VINLab.md,124,538bc04aa6,,> flags at top level — that path fix is the paired COMLab-C change at Stage 4.
+C0327,docs/DLD_VINLab.md,128,e5be3b59f9,NON_DOMAIN,## 4. `models.py` — `VinDNA` (frozen dataclass)
+C0328,docs/DLD_VINLab.md,130,2458aff141,NON_DOMAIN,Schema governed by `SEMANTIC_CONTRACT.md §4.1`. `to_json()` walks via
+C0329,docs/DLD_VINLab.md,135,6752a6c9d5,,### Core fields (16)
+C0330,docs/DLD_VINLab.md,139,193bf0e8be,,"| 1 | `vin` | `str` | `""""` |"
+C0331,docs/DLD_VINLab.md,140,e6496dabc0,,"| 2 | `make` | `str` | `""""` |"
+C0332,docs/DLD_VINLab.md,141,239662368c,,| 3 | `model_year` | `int \| None` | `None` |
+C0333,docs/DLD_VINLab.md,142,8ef44154ae,,| 4 | `engine_displacement_liters` | `float` | `0.0` |
+C0334,docs/DLD_VINLab.md,143,8804b3b4aa,,| 5 | `cylinder_count` | `int` | `0` |
+C0335,docs/DLD_VINLab.md,144,3b03b5b9e5,,| 6 | `number_of_banks` | `int` | `1` |
+C0336,docs/DLD_VINLab.md,145,c85d72e1e7,,| 7 | `induction_type` | `InductionType` | `NATURALLY_ASPIRATED` |
+C0337,docs/DLD_VINLab.md,146,ceaa53cdd4,,| 8 | `fuel_delivery_type` | `FuelDeliveryType` | `PORT_INJECTION` |
+C0338,docs/DLD_VINLab.md,147,61d32e829e,,| 9 | `air_metering_architecture` | `AirMeteringArchitecture` | factory |
+C0339,docs/DLD_VINLab.md,148,f82984faad,,| 10 | `emissions` | `Emissions` | factory |
+C0340,docs/DLD_VINLab.md,149,1f4cefff5f,,| 11 | `euro_emission_category` | `EuroEmissionCategory` | `EURO_1` |
+C0341,docs/DLD_VINLab.md,150,1a623d90af,,| 12 | `resolved_horizon` | `Horizon` | `MODERN` |
+C0342,docs/DLD_VINLab.md,151,4e74da8af5,,| 13 | `stress_idle_rpm_target` | `int` | `3750` |
+C0343,docs/DLD_VINLab.md,152,b9b00c2243,,"| 14 | `rated_rpm` | `int \| None` | `None` (source `P14_rated_rpm`, T-DNA-3) |"
+C0344,docs/DLD_VINLab.md,153,081b06edbb,,| 15 | `confidence` | `VinConfidence` | `NONE` |
+C0345,docs/DLD_VINLab.md,154,228fff32f9,,| 16 | `air_metering_strategy` | `AirMeteringStrategy` | `MAP_ONLY_SPEED_DENSITY` |
+C0346,docs/DLD_VINLab.md,156,9ac94c6c82,,"### CoC empirical overlay fields (13, all `| None`)"
+C0347,docs/DLD_VINLab.md,160,0f4e6f40c3,,| `target_lambda_v112` | `float \| None` | GASLab lambda target (formalized T-DNA-4; projector path fix = COMLab-C) |
+C0348,docs/DLD_VINLab.md,169,a45dde53d7,,| `co2_type_approval` | `float \| None` | type-approval CO₂ |
+C0349,docs/DLD_VINLab.md,174,dc662df199,NON_DOMAIN,> The CoC fields are **top-level** on `VinDNA` (formalized by T-DNA-4). The projector
+C0350,docs/DLD_VINLab.md,176,2edef1164c,,"> path change at Stage 4 (read CoC at top level, emissions flags at `emissions.*`). That"
+C0351,docs/DLD_VINLab.md,181,f7c6b29afe,NON_DOMAIN,## 5. `decoder.py` — `RobustVINDecoder`
+C0352,docs/DLD_VINLab.md,190,3b2fbd75ea,,vds_pos8_exact_index: {BRAND_POS8 → row}     exact brand        (vds_engine_map.csv)
+C0353,docs/DLD_VINLab.md,192,02f1a9cd84,,vds_pos8_index:   {BRAND_POS8 → row}     brand folded by _fold_brand (vds_engine_map.csv)
+C0354,docs/DLD_VINLab.md,197,f51aa91ec9,,(HLD §3). **`validate_vin_checksum(vin) → bool`** — NHTSA mod-11 with three bypass
+C0355,docs/DLD_VINLab.md,198,92331bb86f,NON_DOMAIN,paths (LLD §3). **`_resolve_wmi` / `_resolve_year` / `_resolve_engine`** — the three
+C0356,docs/DLD_VINLab.md,199,c2d16fb9e2,NON_DOMAIN,resolvers (HLD §5–§6).
+C0357,docs/DLD_VINLab.md,201,1f968c8881,,"**Module-level functions:** `pre_clean_vin(raw)` (I→1, O→0), `_normalise_euro(raw)`"
+C0358,docs/DLD_VINLab.md,202,ce118abccc,,"(maps `euro N` → `EURO_N`), `_is_non_petrol(*values)` (H1 keyword scan)."
+C0359,docs/DLD_VINLab.md,206,70a64781fb,NON_DOMAIN,## 6. Air-metering derivation (`decoder.py` + `overlay/air_metering.py`)
+C0360,docs/DLD_VINLab.md,211,51325671bb,,"# a stored 0/0 (has_maf, has_map) pair on an injected engine is not a fact: both become unknown"
+C0361,docs/DLD_VINLab.md,224,2fe0ae1a01,NON_DOMAIN,"(T-FX-2 closed the ""two parallel switches"" defect)."
+C0362,docs/DLD_VINLab.md,228,85d0f2e520,NON_DOMAIN,## 7. `overlay/cylinder_heuristic.py` — `infer_cylinder`
+C0363,docs/DLD_VINLab.md,230,464071f8e7,,"Returns a frozen `CylinderHint(count, config, induction, source)`; `count == 0` means"
+C0364,docs/DLD_VINLab.md,231,20fc285994,,unresolved. Fires only when `cylinder_count == 0` after CSV + `vref.db`. Brand dispatch
+C0365,docs/DLD_VINLab.md,236,4495aff35b,,"| BMW | `[NBMS]XX` tens digit: 2 → 6 (M) or 4; 3 → 3 (B) or 6; 4 → 4; 5 → 6; 6 → 8; 7 → 12; 8 → 10; numeric code: 3rd digit = cyl, `12` → V12; turbo families {N54,N55,B58,S55,S63} |"
+C0366,docs/DLD_VINLab.md,238,fe8136dfde,,| Honda | J-series → V6 at any displacement; D/B/F/K/R/J/L → I4 |
+C0367,docs/DLD_VINLab.md,239,097dc80ee4,,| Toyota | family-prefix sets (I4/I6/V6/V8) |
+C0368,docs/DLD_VINLab.md,243,9572aed58a,,| Nissan | family-prefix sets (I4/V6/V8/I6) |
+C0369,docs/DLD_VINLab.md,245,cbfbf59f0b,,| Mazda | `K8/KF/KJ/KL` with ≥ 1.8 L → V6; `[BFKP]n` → I4 |
+C0370,docs/DLD_VINLab.md,246,72aeadb958,,| Subaru | `EJ/FA/FB/EE` → BOXER_4; `EZ` → BOXER_6 |
+C0371,docs/DLD_VINLab.md,247,4d309913e1,,"| Renault/Dacia | family table (I4/I3; D4F, H5F → I4, H4B → I3) |"
+C0372,docs/DLD_VINLab.md,248,ebc74d9755,,| PSA (Peugeot/Citroen) | `ES` → V6 (checked first); `XU/EW` → I4 |
+C0373,docs/DLD_VINLab.md,251,8e1bc187e1,,"Displacement fallback bands (`_displacement_fallback`): ≤0.8 → I3, ≤2.5 → I4, ≤3.5 →"
+C0374,docs/DLD_VINLab.md,252,2c3226d49d,,"V6, >3.5 → V8 (TecDoc 1Q2019 band majority, T-AUD-429). Config vocabulary `_CONFIG_VOCAB` (I3/I4/I5/I6/V6/V8/V10/V12/"
+C0375,docs/DLD_VINLab.md,253,3b6e053138,,BOXER_4/BOXER_6/ROTARY/W12) is aux data — `config` is **not** stored on `VinDNA`; it
+C0376,docs/DLD_VINLab.md,254,1f99111f6b,,feeds only `number_of_banks` (V/W/Boxer → 2) and the induction default.
+C0377,docs/DLD_VINLab.md,258,005e79455d,,## 8. `db/tecdoc_query.py` — SQL isolation (H8)
+C0378,docs/DLD_VINLab.md,264,1222dda758,,open_vref_readonly(db_path) → sqlite3.Connection
+C0379,docs/DLD_VINLab.md,272,a2eaa2ecf6,NON_DOMAIN,## 9. Confidence grading (`decoder.py`)
+C0380,docs/DLD_VINLab.md,279,5466fb132d,,coc:     coc_null_<field>   (first NULL among 9 core CoC fields)
+C0381,docs/DLD_VINLab.md,291,221d582dcb,NON_DOMAIN,## 10. Error Types
+C0382,docs/DLD_VINLab.md,295,61f1453766,,| `VINDecodeError` | `ValueError` | invalid charset; checksum fail; WMI not found; year char not found; year out of scope (H2); fuel out of scope (H1) |
+C0383,docs/DLD_VINLab.md,296,393044ff34,,| `ChassisNumberError` | `VINDecodeError` | `len(vin) != 17` — likely a pre-VIN chassis/frame number |
+C0384,docs/DLD_VINLab.md,303,f4de0ceacc,NON_DOMAIN,## 11. Test Coverage (current)
+C0385,docs/DLD_VINLab.md,309,d73867ddc1,,| Graph artefacts | `graph/v1_baseline` vs `graph/v2_current` (off-runtime; no code reads them) |
 C0386,docs/BDD_VINLab.md,1,bb6dd8316c,NON_DOMAIN,# BDD — VINLab (v2)
 C0387,docs/BDD_VINLab.md,4,064228586c,NON_DOMAIN,**Reference:** HLD_VINLab v2.0 / DLD_VINLab v2.0 / LLD_VINLab v2.0
 C0388,docs/BDD_VINLab.md,5,5c7b8df06a,NON_DOMAIN,**Date:** 2026-06-11
@@ -544,7 +543,7 @@ C0543,docs/VIN_VOCABULARY.md,157,6e572ce184,,| SQL outside `db/tecdoc_query.py` 
 C0544,docs/VIN_VOCABULARY.md,159,63bc98af02,,| `rated_rpm` on `VinDNA` | **emitted** since T-DNA-3 (source `P14_rated_rpm`) |
 C0545,docs/VIN_VOCABULARY.md,160,ad068ec2d8,NON_DOMAIN,"| `model` on `VinDNA` | **kept-empty** (no field) — T-DNA-5: DBS shows no within-engine-code variance, so no diagnostic signal; DTCLab mirror relaxed via COMLab-D |"
 C0546,docs/VIN_VOCABULARY.md,161,979abbe8a0,,"| `fuel_type` / `altitude_band` on `VinDNA` | proposal-only (COMLab-E) — not in the live schema; `fuel_type` → future `GasLabDnaView` (E5/E10), `altitude_band` stays session/context (lambda is altitude-invariant) |"
-C0547,docs/DLD_VINLab.md,238,796621fedf,,"| Hyundai/Kia | `G[n]XX` (two letters after the digit) → n = cyl; 6 → V6, 8 → V8 |"
-C0548,docs/DLD_VINLab.md,241,0b5b457d50,,| Volvo | `B[n]` digit = cyl (8 → V8); `T` suffix → turbo |
-C0549,docs/DLD_VINLab.md,243,873b39e312,,| VW/Audi/Skoda/Seat | 1.15-1.2 L → I3; else displacement bands + brand-aware induction |
+C0547,docs/DLD_VINLab.md,237,796621fedf,,"| Hyundai/Kia | `G[n]XX` (two letters after the digit) → n = cyl; 6 → V6, 8 → V8 |"
+C0548,docs/DLD_VINLab.md,240,0b5b457d50,,| Volvo | `B[n]` digit = cyl (8 → V8); `T` suffix → turbo |
+C0549,docs/DLD_VINLab.md,242,873b39e312,,| VW/Audi/Skoda/Seat | 1.15-1.2 L → I3; else displacement bands + brand-aware induction |
 C0550,docs/LLD_VINLab.md,217,a5fa763b8b,,"Brand family sets (from the task spec, corrected to TecDoc 1Q2019 in T-AUD-429):"
