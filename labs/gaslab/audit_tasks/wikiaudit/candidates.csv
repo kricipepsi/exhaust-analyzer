@@ -1259,312 +1259,312 @@ C1259,gaslab/data/gas_lab_ontology.yaml,110,80d5ad6359,,"co2: { min: 14.5, max: 
 C1260,gaslab/data/gas_lab_ontology.yaml,111,f32202f081,,"o2:  { min: 0.0, max: 0.5 }    # vocab: GAS_VOCABULARY §10.4 normal_post_cat; T-AUD-372"
 C1261,gaslab/data/gas_lab_ontology.yaml,112,c66646ce29,,"nox: { min: 0,   max: 50 }     # vocab: GAS_VOCABULARY §10.5 normal_idle; T-AUD-358"
 C1262,gaslab/data/gas_lab_ontology.yaml,113,07d9b2bbc5,,"lambda: { min: 0.97, max: 1.03 }  # vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-369"
-C1263,gaslab/data/gas_lab_ontology.yaml,115,254a02dc4a,NON_DOMAIN,# --- §7.2 ----------------------------------------------------------------
-C1264,gaslab/data/gas_lab_ontology.yaml,117,a491c95c3b,NON_DOMAIN,"citation: ""GAS_WIKI §7.2"""
-C1265,gaslab/data/gas_lab_ontology.yaml,120,5260ff5e2f,,"hc:  { min: 0,   max: 500 }     # wiki: GAS_WIKI §7.2 — normal–moderate; 350–500 ppm at CO 3–5 % (no misfire); T-AUD-971"
-C1266,gaslab/data/gas_lab_ontology.yaml,121,a6820cd4b1,,"co:  { min: 0.5, max: 15.0 }    # vocab: GAS_VOCABULARY §10.2 mild_rich floor"
-C1267,gaslab/data/gas_lab_ontology.yaml,122,63d1f76955,,"co2: { min: 0.0, max: 14.6 }    # wiki: GAS_WIKI §7.2 — ≤ 14.6 % (dry mass balance at the box's λ max 0.97); T-AUD-971"
-C1268,gaslab/data/gas_lab_ontology.yaml,123,157f40f91d,,"o2:  { min: 0.0, max: 1.0 }     # vocab: GAS_VOCABULARY §10.4 normal_pre_cat low end — rich mixture may show residual O₂ from incomplete combustion"
-C1269,gaslab/data/gas_lab_ontology.yaml,124,3a9ea13bc6,,"nox: { min: 0,   max: 100 }     # vocab: GAS_VOCABULARY §10.5 normal_idle max"
-C1270,gaslab/data/gas_lab_ontology.yaml,125,e0876a85a5,,"lambda: { min: 0.5, max: 0.97 } # vocab: GAS_VOCABULARY §10.7 borderline_rich max"
-C1271,gaslab/data/gas_lab_ontology.yaml,127,c8bd298128,NON_DOMAIN,# --- §7.3 ----------------------------------------------------------------
-C1272,gaslab/data/gas_lab_ontology.yaml,129,897b171ffc,NON_DOMAIN,"citation: ""GAS_WIKI §7.3"""
-C1273,gaslab/data/gas_lab_ontology.yaml,132,c533ff6e19,,"hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.3 — < 300 ppm"
-C1274,gaslab/data/gas_lab_ontology.yaml,133,4502657650,,"co:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.3 — ≤ 0.5 % (0.1–0.45 % with a lit TWC; compensated leaks); T-AUD-971"
-C1275,gaslab/data/gas_lab_ontology.yaml,134,936ceca7d9,,"co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — ≤ 13.6 % (dry mass balance at o2 2.5); T-AUD-979"
-C1276,gaslab/data/gas_lab_ontology.yaml,135,e8d2a87efd,,"o2:  { min: 2.5, max: 22.0 }    # wiki: GAS_WIKI §7.3 — > 2.5 %, vocab: GAS_VOCABULARY §10.4 mild_lean"
-C1277,gaslab/data/gas_lab_ontology.yaml,136,2b55ee0596,,"nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.3 — very high under load; variable at idle"
-C1278,gaslab/data/gas_lab_ontology.yaml,137,77f138d150,,"lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.3 — > 1.05, vocab: GAS_VOCABULARY §10.7"
-C1279,gaslab/data/gas_lab_ontology.yaml,139,40727080e0,NON_DOMAIN,# --- §7.4 ----------------------------------------------------------------
-C1280,gaslab/data/gas_lab_ontology.yaml,141,bb073a750e,NON_DOMAIN,"citation: ""GAS_WIKI §7.4"""
-C1281,gaslab/data/gas_lab_ontology.yaml,144,00990cc889,,"hc:  { min: 1000, max: 20000 }  # vocab: GAS_VOCABULARY §10.1 ignition_misfire_floor"
-C1282,gaslab/data/gas_lab_ontology.yaml,145,7941cfc868,,"co:  { min: 0.0,  max: 2.6 }    # wiki: GAS_WIKI §7.4 — CO 0–2.6 % (a closed-loop catalyst car chases the O₂); T-AUD-974"
-C1283,gaslab/data/gas_lab_ontology.yaml,146,45f01549ec,,"co2: { min: 0.0,  max: 14.0 }   # wiki: GAS_WIKI §7.4 — below the 14.5–15.5 % baseline; T-AUD-974"
-C1284,gaslab/data/gas_lab_ontology.yaml,147,f143b72b05,,"o2:  { min: 3.0,  max: 22.0 }   # wiki: GAS_WIKI §7.4 — > 3.0 %"
-C1285,gaslab/data/gas_lab_ontology.yaml,148,15f5d547d2,,"nox: { min: 0,    max: 50 }     # vocab: GAS_VOCABULARY §10.5 misfire_suppression"
-C1286,gaslab/data/gas_lab_ontology.yaml,149,774e2377e3,,"lambda: { min: 1.0, max: 2.5 }  # wiki: GAS_WIKI §7.4 — ≥ 1.0 (false-lean)"
-C1287,gaslab/data/gas_lab_ontology.yaml,151,5195e2dd69,NON_DOMAIN,# --- §7.5 ----------------------------------------------------------------
-C1288,gaslab/data/gas_lab_ontology.yaml,153,cb94f19b02,NON_DOMAIN,"citation: ""GAS_WIKI §7.5"""
-C1289,gaslab/data/gas_lab_ontology.yaml,156,19f0b7ccef,,"hc:  { min: 200, max: 600 }     # wiki: GAS_WIKI §7.5, vocab: GAS_VOCABULARY §10.1 lean_misfire_range"
-C1290,gaslab/data/gas_lab_ontology.yaml,157,fd30c4e777,,"co:  { min: 0.0, max: 0.2 }     # wiki: GAS_WIKI §7.5 — < 0.2 %"
-C1291,gaslab/data/gas_lab_ontology.yaml,158,f006622caa,,"co2: { min: 0.0, max: 12.0 }    # wiki: GAS_WIKI §7.5 — < 12 %"
-C1292,gaslab/data/gas_lab_ontology.yaml,159,c7d091a058,,"o2:  { min: 4.0, max: 22.0 }    # wiki: GAS_WIKI §7.5 — > 4 %, vocab: GAS_VOCABULARY §10.4 severe_lean_or_misfire"
-C1293,gaslab/data/gas_lab_ontology.yaml,160,1a7217554e,,"nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.5 — variable"
-C1294,gaslab/data/gas_lab_ontology.yaml,161,4c3716fa24,,"lambda: { min: 1.15, max: 2.5 } # wiki: GAS_WIKI §7.5 — > 1.15"
-C1295,gaslab/data/gas_lab_ontology.yaml,163,a1bcb2c5bb,NON_DOMAIN,# --- §7.6 ----------------------------------------------------------------
-C1296,gaslab/data/gas_lab_ontology.yaml,165,de8b4f0930,NON_DOMAIN,"citation: ""GAS_WIKI §7.6"""
-C1297,gaslab/data/gas_lab_ontology.yaml,168,8eacfab80b,,"hc:  { min: 300, max: 20000 }   # wiki: GAS_WIKI §7.6 — high, vocab: GAS_VOCABULARY §10.1 real_combustion_fault"
-C1298,gaslab/data/gas_lab_ontology.yaml,169,1c991b6ad2,,"co:  { min: 0.5, max: 15.0 }    # wiki: GAS_WIKI §7.6 — > 0.5 % (0.5–1.5 % one-cylinder rich leak); T-AUD-974"
-C1299,gaslab/data/gas_lab_ontology.yaml,170,d771dae0ad,,"co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.6 — low"
-C1300,gaslab/data/gas_lab_ontology.yaml,171,fd8b74cff6,,"o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.6 — > 2.0 %"
-C1301,gaslab/data/gas_lab_ontology.yaml,172,0630686f3e,,"nox: { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.6 — low"
-C1302,gaslab/data/gas_lab_ontology.yaml,173,f79677b22e,,"lambda: { min: 0.5, max: 1.19 } # wiki: GAS_WIKI §7.6 — NDIR analyser can read λ 0.89–1.19; T-AUD-974"
-C1303,gaslab/data/gas_lab_ontology.yaml,175,e2d552c439,NON_DOMAIN,# --- §7.7 ----------------------------------------------------------------
-C1304,gaslab/data/gas_lab_ontology.yaml,177,2bfa669e68,NON_DOMAIN,"citation: ""GAS_WIKI §7.7"""
-C1305,gaslab/data/gas_lab_ontology.yaml,180,80d753d58e,,"hc:  { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.7 — normal"
-C1306,gaslab/data/gas_lab_ontology.yaml,181,6da97bb016,,"co:  { min: 0.1, max: 0.5 }     # wiki: GAS_WIKI §7.7 — normal"
-C1307,gaslab/data/gas_lab_ontology.yaml,182,75d2c17974,,"co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.7 — low"
-C1308,gaslab/data/gas_lab_ontology.yaml,183,7194170a66,,"o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.7 — > 2 %"
-C1309,gaslab/data/gas_lab_ontology.yaml,184,d00a8acc85,,"nox: { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.7 — low"
-C1310,gaslab/data/gas_lab_ontology.yaml,185,92eec775ff,,"lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.7 — falsely > 1.05"
-C1311,gaslab/data/gas_lab_ontology.yaml,201,1385cd0515,NON_DOMAIN,# --- §7.8 ----------------------------------------------------------------
-C1312,gaslab/data/gas_lab_ontology.yaml,203,b8ef4523e3,NON_DOMAIN,"citation: ""GAS_WIKI §7.8"""
-C1313,gaslab/data/gas_lab_ontology.yaml,206,b1e9bc87d3,,"hc:  { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.8 — normal"
-C1314,gaslab/data/gas_lab_ontology.yaml,207,7de424df74,,"co:  { min: 0.1, max: 0.5 }     # wiki: GAS_WIKI §7.8 — normal"
-C1315,gaslab/data/gas_lab_ontology.yaml,208,0dd1d28d23,,"co2: { min: 13.0, max: 16.0 }   # wiki: GAS_WIKI §7.8 — normal–high"
-C1316,gaslab/data/gas_lab_ontology.yaml,209,5936827f38,,"o2:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.8 — normal"
-C1317,gaslab/data/gas_lab_ontology.yaml,210,c1eb517481,,"nox: { min: 1000, max: 5000 }   # vocab: GAS_VOCABULARY §10.5 high_combustion_temp"
-C1318,gaslab/data/gas_lab_ontology.yaml,211,118262e640,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.8 — ≈ 1.0, vocab: GAS_VOCABULARY §10.7 stoichiometric"
-C1319,gaslab/data/gas_lab_ontology.yaml,215,af568f4e0a,NON_DOMAIN,equals: false                                     # wiki: GAS_WIKI §7.25 — overlap disambiguation vs EGR_STUCK_CLOSED
-C1320,gaslab/data/gas_lab_ontology.yaml,217,c73a00e08c,NON_DOMAIN,# --- §7.9 ----------------------------------------------------------------
-C1321,gaslab/data/gas_lab_ontology.yaml,219,de4aadcf41,NON_DOMAIN,"citation: ""GAS_WIKI §7.9"""
-C1322,gaslab/data/gas_lab_ontology.yaml,223,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
-C1323,gaslab/data/gas_lab_ontology.yaml,225,3f97dce37f,,"hc:  { min: 75,  max: 400 }    # wiki: GAS_WIKI §7.9; T-AUD-972 (963-Q13)"
-C1324,gaslab/data/gas_lab_ontology.yaml,226,fb8d3f5121,,"co:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band; T-AUD-972 (963-Q13)"
-C1325,gaslab/data/gas_lab_ontology.yaml,227,3e9125492c,,"co2: { min: 12.5, max: 14.7 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band; T-AUD-972 (963-Q13)"
-C1326,gaslab/data/gas_lab_ontology.yaml,228,d5a762bab0,,"o2:  { min: 0.3, max: 1.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band; T-AUD-972 (963-Q13)"
-C1327,gaslab/data/gas_lab_ontology.yaml,229,d92958e440,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.9 — normal"
-C1328,gaslab/data/gas_lab_ontology.yaml,230,785ffbc41c,,"lambda: { min: 0.98, max: 1.02 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-972 (963-Q13)"
-C1329,gaslab/data/gas_lab_ontology.yaml,232,491fb3b8f9,NON_DOMAIN,# --- §7.10 ---------------------------------------------------------------
-C1330,gaslab/data/gas_lab_ontology.yaml,234,2ef14e5718,NON_DOMAIN,"citation: ""GAS_WIKI §7.10"""
-C1331,gaslab/data/gas_lab_ontology.yaml,238,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
-C1332,gaslab/data/gas_lab_ontology.yaml,240,5ae8a84d1b,,"hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.10 — > 200 ppm, vocab: GAS_VOCABULARY §10.1 real_combustion_fault"
-C1333,gaslab/data/gas_lab_ontology.yaml,241,46d8912a31,,"co:  { min: 1.0, max: 15.0 }   # wiki: GAS_WIKI §7.10 — > 1.0 %"
-C1334,gaslab/data/gas_lab_ontology.yaml,242,b2649a8350,,"co2: { min: 0.0, max: 12.0 }   # wiki: GAS_WIKI §7.10 — < 12 %"
-C1335,gaslab/data/gas_lab_ontology.yaml,243,637b0cf3ca,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.10 — variable"
-C1336,gaslab/data/gas_lab_ontology.yaml,244,cb9ae9b113,,"nox: { min: 500, max: 5000 }   # wiki: GAS_WIKI §7.10 — > 500 ppm, vocab: GAS_VOCABULARY §10.5 elevated_idle"
-C1337,gaslab/data/gas_lab_ontology.yaml,245,93fc27d398,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.10 — variable"
-C1338,gaslab/data/gas_lab_ontology.yaml,247,db265b1f49,NON_DOMAIN,# --- §7.11 ---------------------------------------------------------------
-C1339,gaslab/data/gas_lab_ontology.yaml,249,728cd56fba,NON_DOMAIN,"citation: ""GAS_WIKI §7.11"""
-C1340,gaslab/data/gas_lab_ontology.yaml,252,d4f1c7ec1e,,"hc:  { min: 0, max: 20000 }    # wiki: GAS_WIKI §7.11 — no specific signature; gate-halted"
-C1341,gaslab/data/gas_lab_ontology.yaml,253,c78ef45763,,"co:  { min: 0.0, max: 15.0 }"
-C1342,gaslab/data/gas_lab_ontology.yaml,254,a1d4823cde,,"co2: { min: 0.0, max: 22.0 }"
-C1343,gaslab/data/gas_lab_ontology.yaml,255,1d01aadb5e,,"o2:  { min: 0.0, max: 22.0 }"
-C1344,gaslab/data/gas_lab_ontology.yaml,256,d7314a0e7e,,"nox: { min: 0, max: 5000 }"
-C1345,gaslab/data/gas_lab_ontology.yaml,257,71200449ef,,"lambda: { min: 0.5, max: 2.5 }"
-C1346,gaslab/data/gas_lab_ontology.yaml,259,9064db0c3a,NON_DOMAIN,# --- §7.12 ---------------------------------------------------------------
-C1347,gaslab/data/gas_lab_ontology.yaml,261,daf4e953fe,NON_DOMAIN,"citation: ""GAS_WIKI §7.12"""
-C1348,gaslab/data/gas_lab_ontology.yaml,264,ba4724f1fc,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.12 — slight increase"
-C1349,gaslab/data/gas_lab_ontology.yaml,265,77e200cda2,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.12 — no change / slight decrease"
-C1350,gaslab/data/gas_lab_ontology.yaml,266,b86d2f1805,,"co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.12 — no change"
-C1351,gaslab/data/gas_lab_ontology.yaml,267,0cea4a0ab0,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.12 — no change"
-C1352,gaslab/data/gas_lab_ontology.yaml,268,d472a265e6,,"nox: { min: 1000, max: 5000 }  # wiki: GAS_WIKI §7.12 — very high, vocab: GAS_VOCABULARY §10.5 high_combustion_temp"
-C1353,gaslab/data/gas_lab_ontology.yaml,269,708c1dc27a,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.12 — ≈ 1.0"
-C1354,gaslab/data/gas_lab_ontology.yaml,271,dfd4ca1fe9,NON_DOMAIN,# --- §7.13 ---------------------------------------------------------------
-C1355,gaslab/data/gas_lab_ontology.yaml,273,724a3296ce,NON_DOMAIN,"citation: ""GAS_WIKI §7.13"""
-C1356,gaslab/data/gas_lab_ontology.yaml,276,db090a90d2,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.13 — slight increase"
-C1357,gaslab/data/gas_lab_ontology.yaml,277,7c6773c11b,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.13 — no change / slight increase"
-C1358,gaslab/data/gas_lab_ontology.yaml,278,1bb7c778ee,,"co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.13 — no change to moderate drop, vocab: GAS_VOCABULARY §10.3 combustion_deficit"
-C1359,gaslab/data/gas_lab_ontology.yaml,279,e4d6570ee2,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.13 — no change"
-C1360,gaslab/data/gas_lab_ontology.yaml,280,f83d433696,,"nox: { min: 0,   max: 50 }     # wiki: GAS_WIKI §7.13 — very low, vocab: GAS_VOCABULARY §10.5 misfire_suppression"
-C1361,gaslab/data/gas_lab_ontology.yaml,281,28aed9b8e8,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.13 — ≈ 1.0"
-C1362,gaslab/data/gas_lab_ontology.yaml,283,31578eb800,NON_DOMAIN,# --- §7.14 ---------------------------------------------------------------
-C1363,gaslab/data/gas_lab_ontology.yaml,284,57bf9e630d,,O2_SENSOR_BIASED_LOW:
-C1364,gaslab/data/gas_lab_ontology.yaml,285,c8c2bf908b,NON_DOMAIN,"citation: ""GAS_WIKI §7.14"""
-C1365,gaslab/data/gas_lab_ontology.yaml,288,6edf47dc8b,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight increase"
-C1366,gaslab/data/gas_lab_ontology.yaml,289,33c22ec3b3,,"co:  { min: 1.8, max: 7.6 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich; T-AUD-975"
-C1367,gaslab/data/gas_lab_ontology.yaml,290,647b1708b7,,"co2: { min: 10.3, max: 14.1 }  # wiki: GAS_WIKI §7.14 — slight decrease; T-AUD-975"
-C1368,gaslab/data/gas_lab_ontology.yaml,291,f59d34662c,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.14 — low"
-C1369,gaslab/data/gas_lab_ontology.yaml,292,7b4c5a1d54,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight decrease"
-C1370,gaslab/data/gas_lab_ontology.yaml,293,812012682d,,"lambda: { min: 0.80, max: 0.95 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich); T-AUD-975"
-C1371,gaslab/data/gas_lab_ontology.yaml,296,e196b47c58,,key: O2_SENSOR_VOLTAGE_SWING_TEST                  # wiki: GAS_WIKI §7.14
-C1372,gaslab/data/gas_lab_ontology.yaml,298,ba3cb71a41,NON_DOMAIN,"note: ""sensor bias is RPM-flat; mechanical faults vary with load""  # wiki: GAS_WIKI §7.14, §11.2"
-C1373,gaslab/data/gas_lab_ontology.yaml,300,b88ee8433b,NON_DOMAIN,# --- §7.15 ---------------------------------------------------------------
-C1374,gaslab/data/gas_lab_ontology.yaml,301,12614655ea,,O2_SENSOR_BIASED_HIGH:
-C1375,gaslab/data/gas_lab_ontology.yaml,302,dd402cda3b,NON_DOMAIN,"citation: ""GAS_WIKI §7.15"""
-C1376,gaslab/data/gas_lab_ontology.yaml,305,7ec224d3bc,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.15 — slight increase"
-C1377,gaslab/data/gas_lab_ontology.yaml,306,5c9562dbb2,,"co:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.15 — low; T-AUD-979"
-C1378,gaslab/data/gas_lab_ontology.yaml,307,0bd2fb8fa4,,"co2: { min: 11.3, max: 14.6 }  # wiki: GAS_WIKI §7.15 — slight decrease; T-AUD-979"
-C1379,gaslab/data/gas_lab_ontology.yaml,308,7e3b131fb2,,"o2:  { min: 1.1, max: 5.5 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4; T-AUD-979"
-C1380,gaslab/data/gas_lab_ontology.yaml,309,9222c006fb,,"nox: { min: 0,   max: 500 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.5 elevated_idle"
-C1381,gaslab/data/gas_lab_ontology.yaml,310,150800030f,,"lambda: { min: 1.05, max: 1.33 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean); T-AUD-979"
-C1382,gaslab/data/gas_lab_ontology.yaml,312,7c03ab63b8,NON_DOMAIN,# --- §7.16 ---------------------------------------------------------------
-C1383,gaslab/data/gas_lab_ontology.yaml,314,caf384d465,NON_DOMAIN,"citation: ""GAS_WIKI §7.16"""
-C1384,gaslab/data/gas_lab_ontology.yaml,317,2506ef4d8d,,"hc:  { min: 35,  max: 300 }    # wiki: GAS_WIKI §7.16 — slight–moderate increase, vocab: GAS_VOCABULARY §10.1 minor_inefficiency"
-C1385,gaslab/data/gas_lab_ontology.yaml,318,f72f4996f0,,"co:  { min: 0.1, max: 1.0 }    # wiki: GAS_WIKI §7.16 — slight increase"
-C1386,gaslab/data/gas_lab_ontology.yaml,319,7a018ba38a,,"co2: { min: 11.0, max: 14.4 }  # T-AUD-157: below NORMAL_OPERATION co2 min 14.5 (Walker: healthy idle 14.5-16 %); Smog Tech: combustion problem < 12 %"
-C1387,gaslab/data/gas_lab_ontology.yaml,320,61426968d0,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.16 — slight decrease"
-C1388,gaslab/data/gas_lab_ontology.yaml,321,b3eede7eec,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.16 — no change / slight decrease"
-C1389,gaslab/data/gas_lab_ontology.yaml,322,dd3b3c980f,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.16 — ≈ 1.0"
-C1390,gaslab/data/gas_lab_ontology.yaml,324,9395bd3528,NON_DOMAIN,# --- §7.17 ---------------------------------------------------------------
-C1391,gaslab/data/gas_lab_ontology.yaml,326,b768901443,NON_DOMAIN,"citation: ""GAS_WIKI §7.17"""
-C1392,gaslab/data/gas_lab_ontology.yaml,329,72e8683110,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease"
-C1393,gaslab/data/gas_lab_ontology.yaml,330,88687efb40,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.17 — slight decrease"
-C1394,gaslab/data/gas_lab_ontology.yaml,331,7823c23bd4,,"co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.17 — slight decrease"
-C1395,gaslab/data/gas_lab_ontology.yaml,332,e6ce08e46f,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease"
-C1396,gaslab/data/gas_lab_ontology.yaml,333,a96c2fa4ae,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease"
-C1397,gaslab/data/gas_lab_ontology.yaml,334,c3bba1ad4d,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.17 — ≈ 1.0"
-C1398,gaslab/data/gas_lab_ontology.yaml,337,13c41d5077,NON_DOMAIN,key: CYLINDER_CONTRIBUTION_TEST                   # wiki: GAS_WIKI §7.17
-C1399,gaslab/data/gas_lab_ontology.yaml,339,0d9fe17881,NON_DOMAIN,"note: ""cam timing degrades across RPM bands; flat at low idle""  # wiki: GAS_WIKI §7.17, §11.2"
-C1400,gaslab/data/gas_lab_ontology.yaml,341,d29d1e283b,NON_DOMAIN,# --- §7.18 ---------------------------------------------------------------
-C1401,gaslab/data/gas_lab_ontology.yaml,343,27957f9a0c,NON_DOMAIN,"citation: ""GAS_WIKI §7.18"""
-C1402,gaslab/data/gas_lab_ontology.yaml,347,8e57e61a10,NON_DOMAIN,"value: ""GDI""                   # vocab: GAS_VOCABULARY §3.1"
-C1403,gaslab/data/gas_lab_ontology.yaml,348,3844d848fb,,clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.18 — clears substantially at 2500 RPM
-C1404,gaslab/data/gas_lab_ontology.yaml,352,fb2acda339,,"hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault"
-C1405,gaslab/data/gas_lab_ontology.yaml,353,64931567ed,,"co:  { min: 0.0, max: 1.5 }    # wiki: GAS_WIKI §7.18 — low–moderate"
-C1406,gaslab/data/gas_lab_ontology.yaml,354,6106dff983,,"co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.18 — low–moderate"
-C1407,gaslab/data/gas_lab_ontology.yaml,355,bc2f77fbec,,"o2:  { min: 0.0, max: 4.5 }    # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding, 1–4.5 % when the deposits cause misfire; T-AUD-988"
-C1408,gaslab/data/gas_lab_ontology.yaml,356,ddd756221f,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.18 — variable"
-C1409,gaslab/data/gas_lab_ontology.yaml,357,8f2782959d,,"lambda: { min: 0.98, max: 1.25 } # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; 1.03–1.25 with deposit misfire; T-AUD-988"
-C1410,gaslab/data/gas_lab_ontology.yaml,360,8ba7939d2d,,"note: ""clears_at_2500_rpm per GAS_WIKI §7.18""    # wiki: GAS_WIKI §7.18"
-C1411,gaslab/data/gas_lab_ontology.yaml,362,77e57331d6,NON_DOMAIN,# --- §7.19 ---------------------------------------------------------------
-C1412,gaslab/data/gas_lab_ontology.yaml,364,4d51dfc83b,NON_DOMAIN,"citation: ""GAS_WIKI §7.19"""
-C1413,gaslab/data/gas_lab_ontology.yaml,367,cdcef88fda,,"hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §7.19 — high"
-C1414,gaslab/data/gas_lab_ontology.yaml,368,33fdf3838a,,"co:  { min: 3.0, max: 15.0 }   # wiki: GAS_WIKI §7.19 — > 3.0 %, vocab: GAS_VOCABULARY §10.2 very_rich"
-C1415,gaslab/data/gas_lab_ontology.yaml,369,89dc779365,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.19 — low"
-C1416,gaslab/data/gas_lab_ontology.yaml,370,1fd386a727,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.19 — very low"
-C1417,gaslab/data/gas_lab_ontology.yaml,371,50fa4d2875,,"nox: { min: 0,   max: 50 }     # wiki: GAS_WIKI §7.19 — very low, vocab: GAS_VOCABULARY §10.5 misfire_suppression"
-C1418,gaslab/data/gas_lab_ontology.yaml,372,0221f355cf,,"lambda: { min: 0.5, max: 0.85 }  # wiki: GAS_WIKI §7.19 — < 0.85"
-C1419,gaslab/data/gas_lab_ontology.yaml,376,158ad9a9eb,NON_DOMAIN,not_equals: GDI                                   # wiki: GAS_WIKI §7.19 — overlap disambiguation vs GDI_HPFP_INTERNAL_SEAL_LEAK
-C1420,gaslab/data/gas_lab_ontology.yaml,377,a7b86ff1b2,NON_DOMAIN,# GASWIKI-06A says FPR universal; this edge is a deliberate exception: on GDI the
-C1421,gaslab/data/gas_lab_ontology.yaml,378,8e0cc1a582,,"# identical tailpipe goes to GDI_HPFP (06A: ""tailpipe identical to FPR rupture""). T-GASA-14"
-C1422,gaslab/data/gas_lab_ontology.yaml,380,4ea8fbd5ab,NON_DOMAIN,# --- §7.20 ---------------------------------------------------------------
-C1423,gaslab/data/gas_lab_ontology.yaml,382,9697c6f386,NON_DOMAIN,"citation: ""GAS_WIKI §7.20"""
-C1424,gaslab/data/gas_lab_ontology.yaml,386,8e57e61a10,NON_DOMAIN,"value: ""GDI""                   # vocab: GAS_VOCABULARY §3.1"
-C1425,gaslab/data/gas_lab_ontology.yaml,388,8424675c23,,"hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §7.20 — high (same tailpipe as §7.19)"
-C1426,gaslab/data/gas_lab_ontology.yaml,389,f803ddce1c,,"co:  { min: 3.0, max: 15.0 }   # wiki: GAS_WIKI §7.20 — > 3.0 %"
-C1427,gaslab/data/gas_lab_ontology.yaml,390,9e85d79b7c,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.20 — low"
-C1428,gaslab/data/gas_lab_ontology.yaml,391,7a18c994da,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.20 — very low"
-C1429,gaslab/data/gas_lab_ontology.yaml,392,25727e05ae,,"nox: { min: 0,   max: 50 }     # wiki: GAS_WIKI §7.20 — very low"
-C1430,gaslab/data/gas_lab_ontology.yaml,393,064585e884,,"lambda: { min: 0.5, max: 0.85 }  # wiki: GAS_WIKI §7.20 — < 0.85"
-C1431,gaslab/data/gas_lab_ontology.yaml,397,ca09a026a9,NON_DOMAIN,equals: GDI                                       # wiki: GAS_WIKI §7.20 — overlap disambiguation vs VACUUM_REGULATOR_DIAPHRAGM_RUPTURE
-C1432,gaslab/data/gas_lab_ontology.yaml,399,015cbfa407,NON_DOMAIN,key: OIL_DIPSTICK_FUEL_SMELL                      # wiki: GAS_WIKI §7.20
-C1433,gaslab/data/gas_lab_ontology.yaml,401,cac1f097a3,NON_DOMAIN,# --- §7.21 ---------------------------------------------------------------
-C1434,gaslab/data/gas_lab_ontology.yaml,403,0b589b0536,NON_DOMAIN,"citation: ""GAS_WIKI §7.21"""
-C1435,gaslab/data/gas_lab_ontology.yaml,405,29b2946755,,rpm_dependent: true              # wiki: GAS_WIKI §7.21 — idle vs 2500 RPM matrix
-C1436,gaslab/data/gas_lab_ontology.yaml,406,bb8b9680c8,,clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.21 — HC drops sharply at 2500 RPM
-C1437,gaslab/data/gas_lab_ontology.yaml,408,dc458c6874,,"hc:  { min: 75,  max: 500 }    # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 300–500 (75–250 milder case), one fault at two severities (GK0091, T-AUD-635)"
-C1438,gaslab/data/gas_lab_ontology.yaml,409,7a0b462dca,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low"
-C1439,gaslab/data/gas_lab_ontology.yaml,410,95f3629e40,,"co2: { min: 11.0, max: 15.0 }  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 14.0–15.0 (T-AUD-637)"
-C1440,gaslab/data/gas_lab_ontology.yaml,411,f1aed57bbe,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low"
-C1441,gaslab/data/gas_lab_ontology.yaml,412,96600b6e44,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.21 — low"
-C1442,gaslab/data/gas_lab_ontology.yaml,413,575a69afbe,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.21 — ~ 1.0"
-C1443,gaslab/data/gas_lab_ontology.yaml,414,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
-C1444,gaslab/data/gas_lab_ontology.yaml,416,fbdd759611,NON_DOMAIN,# --- §7.22 ---------------------------------------------------------------
-C1445,gaslab/data/gas_lab_ontology.yaml,418,3da6c17fac,NON_DOMAIN,"citation: ""GAS_WIKI §7.22"""
-C1446,gaslab/data/gas_lab_ontology.yaml,420,243da8249e,,rpm_dependent: true              # wiki: GAS_WIKI §7.22 — worsens at 2500 RPM
-C1447,gaslab/data/gas_lab_ontology.yaml,422,e00c96ede3,,"hc:  { min: 100, max: 300 }    # wiki: 06a FAULT_WORN_PISTON_RINGS idle 100–150 ppm; max below the 2500 RPM row's > 300 (W1611, T-AUD-558)"
-C1448,gaslab/data/gas_lab_ontology.yaml,423,53bb696a5b,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — low–normal at idle"
-C1449,gaslab/data/gas_lab_ontology.yaml,424,d6f75ca4c2,,"co2: { min: 14.5, max: 16.0 }  # wiki: GAS_WIKI §7.22 — normal at idle"
-C1450,gaslab/data/gas_lab_ontology.yaml,425,50a3ea1735,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — normal at idle"
-C1451,gaslab/data/gas_lab_ontology.yaml,426,27b95b40bb,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.22 — low"
-C1452,gaslab/data/gas_lab_ontology.yaml,427,01cf6648f5,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.22 — ~ 1.0"
-C1453,gaslab/data/gas_lab_ontology.yaml,430,ea36c284e2,NON_DOMAIN,key: CYLINDER_CONTRIBUTION_TEST                   # wiki: GAS_WIKI §7.22
-C1454,gaslab/data/gas_lab_ontology.yaml,432,05ce9e1b35,,"note: ""rings worse at high idle (2500 RPM); cam flat at low idle""  # wiki: GAS_WIKI §7.22, §11.2"
-C1455,gaslab/data/gas_lab_ontology.yaml,433,b9746b9bf6,NON_DOMAIN,route_when_matched: true                          # wiki: GAS_WIKI §7.23.1 — route oil-burning high-idle load row to WORN_PISTON_RINGS
-C1456,gaslab/data/gas_lab_ontology.yaml,434,062aa2220c,NON_DOMAIN,routes_to: WORN_PISTON_RINGS                      # vocab: GAS_VOCABULARY §3
-C1457,gaslab/data/gas_lab_ontology.yaml,435,fbd7da032a,,route_appears_in_states: [REGULATORY_HIGH_IDLE]   # vocab: GAS_VOCABULARY §7 — 2500 RPM / high-idle bucket
-C1458,gaslab/data/gas_lab_ontology.yaml,437,8cf909c7bd,,"hc: { min: 250, max: 20000 }                    # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 250 ppm; vocab: GAS_VOCABULARY §2 analyser max"
-C1459,gaslab/data/gas_lab_ontology.yaml,438,30cc185d67,,"co: { min: 0.8, max: 1.5 }                      # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 0.8 %; vocab: GAS_VOCABULARY §10.2 mild_rich.max (W1620, T-AUD-557)"
-C1460,gaslab/data/gas_lab_ontology.yaml,439,de3ff6b43f,,"lambda: { min: 0.97, max: 1.03 }                # wiki: GAS_WIKI §7.23.1 — λ ~ 1.0"
-C1461,gaslab/data/gas_lab_ontology.yaml,441,4be7e75c08,NON_DOMAIN,# --- §7.23 ---------------------------------------------------------------
-C1462,gaslab/data/gas_lab_ontology.yaml,443,4b273680d5,NON_DOMAIN,"citation: ""GAS_WIKI §7.23"""
-C1463,gaslab/data/gas_lab_ontology.yaml,445,8776b52e6c,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.23 — catch-all for lower-RPM artefacts
-C1464,gaslab/data/gas_lab_ontology.yaml,447,498b9fda52,,"hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.23 — > 500 ppm persists across RPM, vocab: GAS_VOCABULARY §10.1 severe_misfire"
-C1465,gaslab/data/gas_lab_ontology.yaml,448,a6b6fef1dd,,"co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.23 — variable across sub-modes"
-C1466,gaslab/data/gas_lab_ontology.yaml,449,fa158b8ebd,,"co2: { min: 0.0, max: 16.0 }  # T-AUD-1036 (answer 29, 1036-Q01): oil burning leaves combustion intact, CO2 stays in the healthy warm-idle band 14.0–16.0 %"
-C1467,gaslab/data/gas_lab_ontology.yaml,450,6233ae6b24,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.23 — variable"
-C1468,gaslab/data/gas_lab_ontology.yaml,451,25ce95b03b,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.23 — variable"
-C1469,gaslab/data/gas_lab_ontology.yaml,452,ab3aef0b5b,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.23 — variable; λ mismatch"
-C1470,gaslab/data/gas_lab_ontology.yaml,454,0cec3c71cf,NON_DOMAIN,# --- §7.24 ---------------------------------------------------------------
-C1471,gaslab/data/gas_lab_ontology.yaml,456,b75d04eb86,NON_DOMAIN,"citation: ""GAS_WIKI §7.24"""
-C1472,gaslab/data/gas_lab_ontology.yaml,459,d4bedba3e8,,"hc:  { min: 400, max: 1200 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1"
-C1473,gaslab/data/gas_lab_ontology.yaml,460,4f60712d89,,"co:  { min: 3.5, max: 7.0 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2"
-C1474,gaslab/data/gas_lab_ontology.yaml,461,0912de2c20,,"co2: { min: 10.5, max: 13.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3"
-C1475,gaslab/data/gas_lab_ontology.yaml,462,3bff315f91,,"o2:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4"
-C1476,gaslab/data/gas_lab_ontology.yaml,463,4ca002475f,,"nox: { min: 0,   max: 10 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5"
-C1477,gaslab/data/gas_lab_ontology.yaml,464,acb0f62e7f,,"lambda: { min: 0.82, max: 0.91 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6"
-C1478,gaslab/data/gas_lab_ontology.yaml,456,b75d04eb86,NON_DOMAIN,"citation: ""GAS_WIKI §7.24"""
-C1479,gaslab/data/gas_lab_ontology.yaml,471,9a320e317e,,"hc:  { min: 300, max: 1500 }    # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.1"
-C1480,gaslab/data/gas_lab_ontology.yaml,472,3f290c8fe9,,"co:  { min: 0.10, max: 0.50 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2"
-C1481,gaslab/data/gas_lab_ontology.yaml,473,458a9edae2,,"co2: { min: 11.5, max: 14.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3"
-C1482,gaslab/data/gas_lab_ontology.yaml,474,eb5a75a906,,"o2:  { min: 2.0, max: 5.0 }     # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4"
-C1483,gaslab/data/gas_lab_ontology.yaml,475,a4cb97effb,,"nox: { min: 0,   max: 15 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5"
-C1484,gaslab/data/gas_lab_ontology.yaml,476,dbea648757,,"lambda: { min: 1.05, max: 1.18 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6"
-C1485,gaslab/data/gas_lab_ontology.yaml,468,b75d04eb86,NON_DOMAIN,"citation: ""GAS_WIKI §7.24"""
-C1486,gaslab/data/gas_lab_ontology.yaml,483,cfcf23a457,,"hc:  { min: 250, max: 600 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1"
-C1487,gaslab/data/gas_lab_ontology.yaml,484,5512c051f0,,"co:  { min: 0.20, max: 0.80 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2"
-C1488,gaslab/data/gas_lab_ontology.yaml,485,4c549dc494,,"co2: { min: 13.0, max: 15.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3"
-C1489,gaslab/data/gas_lab_ontology.yaml,486,753d9ef4b6,,"o2:  { min: 1.00, max: 2.50 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4"
-C1490,gaslab/data/gas_lab_ontology.yaml,487,2b1855183f,,"nox: { min: 10,   max: 40 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5"
-C1491,gaslab/data/gas_lab_ontology.yaml,488,36d460eb5f,,"lambda: { min: 1.03, max: 1.08 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6"
-C1492,gaslab/data/gas_lab_ontology.yaml,491,c752b1ac2e,NON_DOMAIN,# --- §7.25 ---------------------------------------------------------------
-C1493,gaslab/data/gas_lab_ontology.yaml,493,0df3e491e4,NON_DOMAIN,"citation: ""GAS_WIKI §7.25"""
-C1494,gaslab/data/gas_lab_ontology.yaml,497,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
-C1495,gaslab/data/gas_lab_ontology.yaml,499,106ed11770,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.25 — normal"
-C1496,gaslab/data/gas_lab_ontology.yaml,500,34c9a14c8e,,"co:  { min: 0.1, max: 0.5 }    # wiki: GAS_WIKI §7.25 — normal"
-C1497,gaslab/data/gas_lab_ontology.yaml,501,e09634d911,,"co2: { min: 14.5, max: 16.0 }  # wiki: GAS_WIKI §7.25 — normal"
-C1498,gaslab/data/gas_lab_ontology.yaml,502,d1fd65b0a4,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.25 — normal"
-C1499,gaslab/data/gas_lab_ontology.yaml,503,943d33129c,,"nox: { min: 1000, max: 5000 }  # wiki: GAS_WIKI §7.25 — > 1000 ppm under load, vocab: GAS_VOCABULARY §10.5 high_combustion_temp"
-C1500,gaslab/data/gas_lab_ontology.yaml,504,830f036a3a,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.25 — same pattern as §7.8"
-C1501,gaslab/data/gas_lab_ontology.yaml,508,145b11d020,NON_DOMAIN,equals: true                                      # wiki: GAS_WIKI §7.25 — overlap disambiguation vs HIGH_COMBUSTION_TEMP
-C1502,gaslab/data/gas_lab_ontology.yaml,510,997e240ec3,NON_DOMAIN,# --- §7.26 ---------------------------------------------------------------
-C1503,gaslab/data/gas_lab_ontology.yaml,512,c2e5be6a3c,NON_DOMAIN,"citation: ""GAS_WIKI §7.26"""
-C1504,gaslab/data/gas_lab_ontology.yaml,516,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
-C1505,gaslab/data/gas_lab_ontology.yaml,521,4ac8bc15f3,,"hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)"
-C1506,gaslab/data/gas_lab_ontology.yaml,522,224977d366,,"co:  { min: 0.0, max: 2.5 }    # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — idle CO 0.0–2.5 % (963-Q18); T-AUD-982"
-C1507,gaslab/data/gas_lab_ontology.yaml,523,4f55a797ca,,"co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.26 — ↓"
-C1508,gaslab/data/gas_lab_ontology.yaml,524,ae82efd6cf,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.26 — inert gas crowds out air; O₂ variable"
-C1509,gaslab/data/gas_lab_ontology.yaml,525,53ee9816c2,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.26 — low"
-C1510,gaslab/data/gas_lab_ontology.yaml,526,1cf508ee10,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.26 — variable"
-C1511,gaslab/data/gas_lab_ontology.yaml,530,eafdd6ccf5,NON_DOMAIN,equals: true                                      # wiki: GAS_WIKI §7.26
-C1512,gaslab/data/gas_lab_ontology.yaml,532,91f5cc9c0e,NON_DOMAIN,# --- §7.27 ---------------------------------------------------------------
-C1513,gaslab/data/gas_lab_ontology.yaml,534,ae026d0cbf,NON_DOMAIN,"citation: ""GAS_WIKI §7.27"""
-C1514,gaslab/data/gas_lab_ontology.yaml,536,587ef3c326,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.27 — catch-all for variable valve-timing patterns
-C1515,gaslab/data/gas_lab_ontology.yaml,539,0f8403e128,,"hc:  { min: 0, max: 20000 }    # wiki: GAS_WIKI §7.27 — up at idle OR normal"
-C1516,gaslab/data/gas_lab_ontology.yaml,540,ad3f2d06b7,,"co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.27 — variable by mode"
-C1517,gaslab/data/gas_lab_ontology.yaml,541,b205f2e7e9,,"co2: { min: 0.0, max: 16.0 }   # wiki: GAS_WIKI §7.27 — variable"
-C1518,gaslab/data/gas_lab_ontology.yaml,542,a31b393615,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.27 — variable"
-C1519,gaslab/data/gas_lab_ontology.yaml,543,8b39c31f9d,,"nox: { min: 0, max: 5000 }     # wiki: GAS_WIKI §7.27 — up under load OR normal"
-C1520,gaslab/data/gas_lab_ontology.yaml,544,18bd53d612,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.27 — variable"
-C1521,gaslab/data/gas_lab_ontology.yaml,545,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
-C1522,gaslab/data/gas_lab_ontology.yaml,547,8b775f375a,NON_DOMAIN,# --- §7.28 ---------------------------------------------------------------
-C1523,gaslab/data/gas_lab_ontology.yaml,549,686e6f38e9,NON_DOMAIN,"citation: ""GAS_WIKI §7.28"""
-C1524,gaslab/data/gas_lab_ontology.yaml,551,453110f56d,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.28 — catch-all for wide evaporative bands
-C1525,gaslab/data/gas_lab_ontology.yaml,555,3a47dd3098,,"hc:  { min: 100, max: 500 }    # wiki: GAS_WIKI §7.28 — moderate, vocab: GAS_VOCABULARY §10.1 minor_inefficiency"
-C1526,gaslab/data/gas_lab_ontology.yaml,556,a9eddb6fdf,,"co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.28 — moderate–high, vocab: GAS_VOCABULARY §10.2 mild_rich"
-C1527,gaslab/data/gas_lab_ontology.yaml,557,d5d0085b28,,"co2: { min: 0.0, max: 15.0 }   # T-AUD-1062: dry stoichiometric ceiling (petrol ~15 %); the triangle gate (CO+CO2+O2 >= 14.0) needs CO2 >= 10.5 here, so 13.0 cut valid rich readings; wiki GAS_WIKI §7.28 ""low"" is a direction"
-C1528,gaslab/data/gas_lab_ontology.yaml,558,a66ca7bb04,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.28 — low"
-C1529,gaslab/data/gas_lab_ontology.yaml,559,131702e545,,"nox: { min: 0, max: 5000 }     # wiki: GAS_WIKI §7.28 — not specified"
-C1530,gaslab/data/gas_lab_ontology.yaml,560,499bcff041,,"lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.28 — unmetered fuel vapour → rich-side"
-C1531,gaslab/data/gas_lab_ontology.yaml,562,a9e8a5b029,NON_DOMAIN,# --- §7.29 ---------------------------------------------------------------
-C1532,gaslab/data/gas_lab_ontology.yaml,564,bcd7b10778,NON_DOMAIN,"citation: ""GAS_WIKI §7.29"""
-C1533,gaslab/data/gas_lab_ontology.yaml,566,7090d7ce4a,NON_DOMAIN,requires_dtc: true               # wiki: GAS_WIKI §7.29 — EGR dilution misfire requires EGR_HISTORY DTC evidence
-C1534,gaslab/data/gas_lab_ontology.yaml,568,bd13effbdd,,"hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.29 — elevated from dilution-induced incomplete burn"
-C1535,gaslab/data/gas_lab_ontology.yaml,569,a490f412fc,,"co:  { min: 0.0, max: 0.5 }    # T-AUD-506: EGR dilution = high HC, low or normal CO (W1671)"
-C1536,gaslab/data/gas_lab_ontology.yaml,570,1492531bd8,,"co2: { min: 0.0, max: 14.0 }   # wiki: GAS_WIKI §7.29 — diluted by inert exhaust gas"
-C1537,gaslab/data/gas_lab_ontology.yaml,571,c33ab8a4ea,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.29 — variable; inert gas crowds out fresh air"
-C1538,gaslab/data/gas_lab_ontology.yaml,572,e0434f5c08,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.29 — flame temp suppressed by inert gas dilution"
-C1539,gaslab/data/gas_lab_ontology.yaml,573,f9e08e199b,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.29 — AFR correct; dilution not mixture problem"
-C1540,gaslab/data/gas_lab_ontology.yaml,576,a71a62d411,NON_DOMAIN,"note: ""EGR dilution misfire clears at high RPM (EGR flow proportionally smaller); rich misfire persists across RPM""  # wiki: GAS_WIKI §7.29"
-C1541,gaslab/data/gas_lab_ontology.yaml,578,6988f19f0e,NON_DOMAIN,# --- §7.30 ---------------------------------------------------------------
-C1542,gaslab/data/gas_lab_ontology.yaml,580,611d41f6c5,NON_DOMAIN,"citation: ""GAS_WIKI §7.30"""
-C1543,gaslab/data/gas_lab_ontology.yaml,582,30e45a6da8,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.30 — catch-all for partial-burn patterns
-C1544,gaslab/data/gas_lab_ontology.yaml,584,cd1cd3e1a4,,"hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.30 — unburned fuel from incomplete combustion"
-C1545,gaslab/data/gas_lab_ontology.yaml,585,452ad8e985,,"co:  { min: 0.5, max: 15.0 }   # wiki: GAS_WIKI §7.30 — partial oxidation; CO→CO₂ conversion incomplete"
-C1546,gaslab/data/gas_lab_ontology.yaml,586,fd9b24db5d,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.30 — low; incomplete conversion efficiency"
-C1547,gaslab/data/gas_lab_ontology.yaml,587,a944d894dc,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.30 — variable; some consumed, some passes through"
-C1548,gaslab/data/gas_lab_ontology.yaml,588,aacc2bb364,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.30 — variable; depends on peak combustion temp"
-C1549,gaslab/data/gas_lab_ontology.yaml,589,da299b791f,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.30 — variable; depends on underlying cause"
-C1550,gaslab/data/gas_lab_ontology.yaml,590,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
-C1551,gaslab/data/gas_lab_ontology.yaml,592,af049870a7,NON_DOMAIN,# --- §7.31 ---------------------------------------------------------------
-C1552,gaslab/data/gas_lab_ontology.yaml,594,dd7991525b,NON_DOMAIN,"citation: ""GAS_WIKI §7.31"""
-C1553,gaslab/data/gas_lab_ontology.yaml,597,8c36d71878,,"hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.31 — elevated from partial burn; compression loss"
-C1554,gaslab/data/gas_lab_ontology.yaml,598,c8223184b6,,"co:  { min: 0.5, max: 5.0 }    # wiki: GAS_WIKI §7.31 — partial oxidation; combustion occurring, differentiator from dead misfire"
-C1555,gaslab/data/gas_lab_ontology.yaml,599,4e89469d25,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.31 — depressed; incomplete conversion efficiency"
-C1556,gaslab/data/gas_lab_ontology.yaml,600,32d8105a23,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.31 — variable; some consumed, some passes through unburned"
-C1557,gaslab/data/gas_lab_ontology.yaml,601,95a9aebd60,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.31 — low; peak combustion temperature suppressed by compression loss"
-C1558,gaslab/data/gas_lab_ontology.yaml,602,2f06d71dab,,"lambda: { min: 0.97, max: 1.50 }  # wiki: GAS_WIKI §7.31 — mixture correct or slightly lean; not a mixture fault"
-C1559,gaslab/data/gas_lab_ontology.yaml,603,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
-C1560,gaslab/data/gas_lab_ontology.yaml,605,d82780d6f8,NON_DOMAIN,# --- §7.32 ---------------------------------------------------------------
-C1561,gaslab/data/gas_lab_ontology.yaml,607,4f672a2a88,NON_DOMAIN,"citation: ""GAS_WIKI §8.7"""
-C1562,gaslab/data/gas_lab_ontology.yaml,609,82d761bb8c,NON_DOMAIN,requires_block_test: true        # wiki: GAS_WIKI §8.7 — grammar-gated; requires positive chemical block test
-C1563,gaslab/data/gas_lab_ontology.yaml,611,cd948be2b3,,"hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §8.7 — ethylene-glycol HC flash floor; CoolantLeakSig.md §3"
-C1564,gaslab/data/gas_lab_ontology.yaml,612,64a3289f9c,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §8.7 — low; not a fueling issue; CoolantLeakSig.md §2"
-C1565,gaslab/data/gas_lab_ontology.yaml,613,d0dac95a1c,,"co2: { min: 0.0, max: 12.0 }   # wiki: GAS_WIKI §8.7 — depressed by water-vapour dilution; CoolantLeakSig.md §2"
-C1566,gaslab/data/gas_lab_ontology.yaml,614,8e1fcd40b0,,"o2:  { min: 0.0, max: 6.0 }    # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — high only with a coolant misfire; one dead cylinder of four ≈ 5.5 % dry O2 (T-AUD-624 calc)"
-C1567,gaslab/data/gas_lab_ontology.yaml,615,435060e46b,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §8.7 — low; combustion temp suppressed by water vapour; CoolantLeakSig.md §2"
-C1568,gaslab/data/gas_lab_ontology.yaml,616,6b518bac1c,,"lambda: { min: 0.97, max: 1.15 } # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — rich with a coolant-poisoned O2 sensor, lean only with a coolant misfire (T-AUD-624)"
+C1263,gaslab/data/gas_lab_ontology.yaml,124,254a02dc4a,NON_DOMAIN,# --- §7.2 ----------------------------------------------------------------
+C1264,gaslab/data/gas_lab_ontology.yaml,126,a491c95c3b,NON_DOMAIN,"citation: ""GAS_WIKI §7.2"""
+C1265,gaslab/data/gas_lab_ontology.yaml,129,5260ff5e2f,,"hc:  { min: 0,   max: 500 }     # wiki: GAS_WIKI §7.2 — normal–moderate; 350–500 ppm at CO 3–5 % (no misfire); T-AUD-971"
+C1266,gaslab/data/gas_lab_ontology.yaml,130,a6820cd4b1,,"co:  { min: 0.5, max: 15.0 }    # vocab: GAS_VOCABULARY §10.2 mild_rich floor"
+C1267,gaslab/data/gas_lab_ontology.yaml,131,63d1f76955,,"co2: { min: 0.0, max: 14.6 }    # wiki: GAS_WIKI §7.2 — ≤ 14.6 % (dry mass balance at the box's λ max 0.97); T-AUD-971"
+C1268,gaslab/data/gas_lab_ontology.yaml,132,157f40f91d,,"o2:  { min: 0.0, max: 1.0 }     # vocab: GAS_VOCABULARY §10.4 normal_pre_cat low end — rich mixture may show residual O₂ from incomplete combustion"
+C1269,gaslab/data/gas_lab_ontology.yaml,133,3a9ea13bc6,,"nox: { min: 0,   max: 100 }     # vocab: GAS_VOCABULARY §10.5 normal_idle max"
+C1270,gaslab/data/gas_lab_ontology.yaml,134,e0876a85a5,,"lambda: { min: 0.5, max: 0.97 } # vocab: GAS_VOCABULARY §10.7 borderline_rich max"
+C1271,gaslab/data/gas_lab_ontology.yaml,136,c8bd298128,NON_DOMAIN,# --- §7.3 ----------------------------------------------------------------
+C1272,gaslab/data/gas_lab_ontology.yaml,138,897b171ffc,NON_DOMAIN,"citation: ""GAS_WIKI §7.3"""
+C1273,gaslab/data/gas_lab_ontology.yaml,141,c533ff6e19,,"hc:  { min: 0,   max: 300 }     # wiki: GAS_WIKI §7.3 — < 300 ppm"
+C1274,gaslab/data/gas_lab_ontology.yaml,142,4502657650,,"co:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.3 — ≤ 0.5 % (0.1–0.45 % with a lit TWC; compensated leaks); T-AUD-971"
+C1275,gaslab/data/gas_lab_ontology.yaml,143,936ceca7d9,,"co2: { min: 0.0, max: 13.6 }    # wiki: GAS_WIKI §7.3 — ≤ 13.6 % (dry mass balance at o2 2.5); T-AUD-979"
+C1276,gaslab/data/gas_lab_ontology.yaml,144,e8d2a87efd,,"o2:  { min: 2.5, max: 22.0 }    # wiki: GAS_WIKI §7.3 — > 2.5 %, vocab: GAS_VOCABULARY §10.4 mild_lean"
+C1277,gaslab/data/gas_lab_ontology.yaml,145,2b55ee0596,,"nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.3 — very high under load; variable at idle"
+C1278,gaslab/data/gas_lab_ontology.yaml,146,77f138d150,,"lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.3 — > 1.05, vocab: GAS_VOCABULARY §10.7"
+C1279,gaslab/data/gas_lab_ontology.yaml,148,40727080e0,NON_DOMAIN,# --- §7.4 ----------------------------------------------------------------
+C1280,gaslab/data/gas_lab_ontology.yaml,150,bb073a750e,NON_DOMAIN,"citation: ""GAS_WIKI §7.4"""
+C1281,gaslab/data/gas_lab_ontology.yaml,153,00990cc889,,"hc:  { min: 1000, max: 20000 }  # vocab: GAS_VOCABULARY §10.1 ignition_misfire_floor"
+C1282,gaslab/data/gas_lab_ontology.yaml,154,7941cfc868,,"co:  { min: 0.0,  max: 2.6 }    # wiki: GAS_WIKI §7.4 — CO 0–2.6 % (a closed-loop catalyst car chases the O₂); T-AUD-974"
+C1283,gaslab/data/gas_lab_ontology.yaml,155,45f01549ec,,"co2: { min: 0.0,  max: 14.0 }   # wiki: GAS_WIKI §7.4 — below the 14.5–15.5 % baseline; T-AUD-974"
+C1284,gaslab/data/gas_lab_ontology.yaml,156,f143b72b05,,"o2:  { min: 3.0,  max: 22.0 }   # wiki: GAS_WIKI §7.4 — > 3.0 %"
+C1285,gaslab/data/gas_lab_ontology.yaml,157,15f5d547d2,,"nox: { min: 0,    max: 50 }     # vocab: GAS_VOCABULARY §10.5 misfire_suppression"
+C1286,gaslab/data/gas_lab_ontology.yaml,158,774e2377e3,,"lambda: { min: 1.0, max: 2.5 }  # wiki: GAS_WIKI §7.4 — ≥ 1.0 (false-lean)"
+C1287,gaslab/data/gas_lab_ontology.yaml,160,5195e2dd69,NON_DOMAIN,# --- §7.5 ----------------------------------------------------------------
+C1288,gaslab/data/gas_lab_ontology.yaml,162,cb94f19b02,NON_DOMAIN,"citation: ""GAS_WIKI §7.5"""
+C1289,gaslab/data/gas_lab_ontology.yaml,165,19f0b7ccef,,"hc:  { min: 200, max: 600 }     # wiki: GAS_WIKI §7.5, vocab: GAS_VOCABULARY §10.1 lean_misfire_range"
+C1290,gaslab/data/gas_lab_ontology.yaml,166,fd30c4e777,,"co:  { min: 0.0, max: 0.2 }     # wiki: GAS_WIKI §7.5 — < 0.2 %"
+C1291,gaslab/data/gas_lab_ontology.yaml,167,f006622caa,,"co2: { min: 0.0, max: 12.0 }    # wiki: GAS_WIKI §7.5 — < 12 %"
+C1292,gaslab/data/gas_lab_ontology.yaml,168,c7d091a058,,"o2:  { min: 4.0, max: 22.0 }    # wiki: GAS_WIKI §7.5 — > 4 %, vocab: GAS_VOCABULARY §10.4 severe_lean_or_misfire"
+C1293,gaslab/data/gas_lab_ontology.yaml,169,1a7217554e,,"nox: { min: 0,   max: 5000 }    # wiki: GAS_WIKI §7.5 — variable"
+C1294,gaslab/data/gas_lab_ontology.yaml,170,4c3716fa24,,"lambda: { min: 1.15, max: 2.5 } # wiki: GAS_WIKI §7.5 — > 1.15"
+C1295,gaslab/data/gas_lab_ontology.yaml,172,a1bcb2c5bb,NON_DOMAIN,# --- §7.6 ----------------------------------------------------------------
+C1296,gaslab/data/gas_lab_ontology.yaml,174,de8b4f0930,NON_DOMAIN,"citation: ""GAS_WIKI §7.6"""
+C1297,gaslab/data/gas_lab_ontology.yaml,177,8eacfab80b,,"hc:  { min: 300, max: 20000 }   # wiki: GAS_WIKI §7.6 — high, vocab: GAS_VOCABULARY §10.1 real_combustion_fault"
+C1298,gaslab/data/gas_lab_ontology.yaml,178,1c991b6ad2,,"co:  { min: 0.5, max: 15.0 }    # wiki: GAS_WIKI §7.6 — > 0.5 % (0.5–1.5 % one-cylinder rich leak); T-AUD-974"
+C1299,gaslab/data/gas_lab_ontology.yaml,179,d771dae0ad,,"co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.6 — low"
+C1300,gaslab/data/gas_lab_ontology.yaml,180,fd8b74cff6,,"o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.6 — > 2.0 %"
+C1301,gaslab/data/gas_lab_ontology.yaml,181,0630686f3e,,"nox: { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.6 — low"
+C1302,gaslab/data/gas_lab_ontology.yaml,182,f79677b22e,,"lambda: { min: 0.5, max: 1.19 } # wiki: GAS_WIKI §7.6 — NDIR analyser can read λ 0.89–1.19; T-AUD-974"
+C1303,gaslab/data/gas_lab_ontology.yaml,184,e2d552c439,NON_DOMAIN,# --- §7.7 ----------------------------------------------------------------
+C1304,gaslab/data/gas_lab_ontology.yaml,186,2bfa669e68,NON_DOMAIN,"citation: ""GAS_WIKI §7.7"""
+C1305,gaslab/data/gas_lab_ontology.yaml,189,80d753d58e,,"hc:  { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.7 — normal"
+C1306,gaslab/data/gas_lab_ontology.yaml,190,6da97bb016,,"co:  { min: 0.1, max: 0.5 }     # wiki: GAS_WIKI §7.7 — normal"
+C1307,gaslab/data/gas_lab_ontology.yaml,191,75d2c17974,,"co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.7 — low"
+C1308,gaslab/data/gas_lab_ontology.yaml,192,7194170a66,,"o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.7 — > 2 %"
+C1309,gaslab/data/gas_lab_ontology.yaml,193,d00a8acc85,,"nox: { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.7 — low"
+C1310,gaslab/data/gas_lab_ontology.yaml,194,92eec775ff,,"lambda: { min: 1.05, max: 2.5 } # wiki: GAS_WIKI §7.7 — falsely > 1.05"
+C1311,gaslab/data/gas_lab_ontology.yaml,210,1385cd0515,NON_DOMAIN,# --- §7.8 ----------------------------------------------------------------
+C1312,gaslab/data/gas_lab_ontology.yaml,212,b8ef4523e3,NON_DOMAIN,"citation: ""GAS_WIKI §7.8"""
+C1313,gaslab/data/gas_lab_ontology.yaml,215,b1e9bc87d3,,"hc:  { min: 0,   max: 100 }     # wiki: GAS_WIKI §7.8 — normal"
+C1314,gaslab/data/gas_lab_ontology.yaml,216,7de424df74,,"co:  { min: 0.1, max: 0.5 }     # wiki: GAS_WIKI §7.8 — normal"
+C1315,gaslab/data/gas_lab_ontology.yaml,217,0dd1d28d23,,"co2: { min: 13.0, max: 16.0 }   # wiki: GAS_WIKI §7.8 — normal–high"
+C1316,gaslab/data/gas_lab_ontology.yaml,218,5936827f38,,"o2:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.8 — normal"
+C1317,gaslab/data/gas_lab_ontology.yaml,219,c1eb517481,,"nox: { min: 1000, max: 5000 }   # vocab: GAS_VOCABULARY §10.5 high_combustion_temp"
+C1318,gaslab/data/gas_lab_ontology.yaml,220,118262e640,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.8 — ≈ 1.0, vocab: GAS_VOCABULARY §10.7 stoichiometric"
+C1319,gaslab/data/gas_lab_ontology.yaml,224,af568f4e0a,NON_DOMAIN,equals: false                                     # wiki: GAS_WIKI §7.25 — overlap disambiguation vs EGR_STUCK_CLOSED
+C1320,gaslab/data/gas_lab_ontology.yaml,226,c73a00e08c,NON_DOMAIN,# --- §7.9 ----------------------------------------------------------------
+C1321,gaslab/data/gas_lab_ontology.yaml,228,de4aadcf41,NON_DOMAIN,"citation: ""GAS_WIKI §7.9"""
+C1322,gaslab/data/gas_lab_ontology.yaml,232,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
+C1323,gaslab/data/gas_lab_ontology.yaml,234,3f97dce37f,,"hc:  { min: 75,  max: 400 }    # wiki: GAS_WIKI §7.9; T-AUD-972 (963-Q13)"
+C1324,gaslab/data/gas_lab_ontology.yaml,235,fb8d3f5121,,"co:  { min: 0.5, max: 2.0 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.2 cat_not_lit_band; T-AUD-972 (963-Q13)"
+C1325,gaslab/data/gas_lab_ontology.yaml,236,3e9125492c,,"co2: { min: 12.5, max: 14.7 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.3 cat_not_lit_band; T-AUD-972 (963-Q13)"
+C1326,gaslab/data/gas_lab_ontology.yaml,237,d5a762bab0,,"o2:  { min: 0.3, max: 1.7 }    # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.4 cat_not_lit_band; T-AUD-972 (963-Q13)"
+C1327,gaslab/data/gas_lab_ontology.yaml,238,d92958e440,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.9 — normal"
+C1328,gaslab/data/gas_lab_ontology.yaml,239,785ffbc41c,,"lambda: { min: 0.98, max: 1.02 }  # wiki: GAS_WIKI §7.9, vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-972 (963-Q13)"
+C1329,gaslab/data/gas_lab_ontology.yaml,241,491fb3b8f9,NON_DOMAIN,# --- §7.10 ---------------------------------------------------------------
+C1330,gaslab/data/gas_lab_ontology.yaml,243,2ef14e5718,NON_DOMAIN,"citation: ""GAS_WIKI §7.10"""
+C1331,gaslab/data/gas_lab_ontology.yaml,247,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
+C1332,gaslab/data/gas_lab_ontology.yaml,249,5ae8a84d1b,,"hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.10 — > 200 ppm, vocab: GAS_VOCABULARY §10.1 real_combustion_fault"
+C1333,gaslab/data/gas_lab_ontology.yaml,250,46d8912a31,,"co:  { min: 1.0, max: 15.0 }   # wiki: GAS_WIKI §7.10 — > 1.0 %"
+C1334,gaslab/data/gas_lab_ontology.yaml,251,b2649a8350,,"co2: { min: 0.0, max: 12.0 }   # wiki: GAS_WIKI §7.10 — < 12 %"
+C1335,gaslab/data/gas_lab_ontology.yaml,252,637b0cf3ca,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.10 — variable"
+C1336,gaslab/data/gas_lab_ontology.yaml,253,cb9ae9b113,,"nox: { min: 500, max: 5000 }   # wiki: GAS_WIKI §7.10 — > 500 ppm, vocab: GAS_VOCABULARY §10.5 elevated_idle"
+C1337,gaslab/data/gas_lab_ontology.yaml,254,93fc27d398,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.10 — variable"
+C1338,gaslab/data/gas_lab_ontology.yaml,256,db265b1f49,NON_DOMAIN,# --- §7.11 ---------------------------------------------------------------
+C1339,gaslab/data/gas_lab_ontology.yaml,258,728cd56fba,NON_DOMAIN,"citation: ""GAS_WIKI §7.11"""
+C1340,gaslab/data/gas_lab_ontology.yaml,261,d4f1c7ec1e,,"hc:  { min: 0, max: 20000 }    # wiki: GAS_WIKI §7.11 — no specific signature; gate-halted"
+C1341,gaslab/data/gas_lab_ontology.yaml,262,c78ef45763,,"co:  { min: 0.0, max: 15.0 }"
+C1342,gaslab/data/gas_lab_ontology.yaml,263,a1d4823cde,,"co2: { min: 0.0, max: 22.0 }"
+C1343,gaslab/data/gas_lab_ontology.yaml,264,1d01aadb5e,,"o2:  { min: 0.0, max: 22.0 }"
+C1344,gaslab/data/gas_lab_ontology.yaml,265,d7314a0e7e,,"nox: { min: 0, max: 5000 }"
+C1345,gaslab/data/gas_lab_ontology.yaml,266,71200449ef,,"lambda: { min: 0.5, max: 2.5 }"
+C1346,gaslab/data/gas_lab_ontology.yaml,268,9064db0c3a,NON_DOMAIN,# --- §7.12 ---------------------------------------------------------------
+C1347,gaslab/data/gas_lab_ontology.yaml,270,daf4e953fe,NON_DOMAIN,"citation: ""GAS_WIKI §7.12"""
+C1348,gaslab/data/gas_lab_ontology.yaml,273,ba4724f1fc,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.12 — slight increase"
+C1349,gaslab/data/gas_lab_ontology.yaml,274,77e200cda2,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.12 — no change / slight decrease"
+C1350,gaslab/data/gas_lab_ontology.yaml,275,b86d2f1805,,"co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.12 — no change"
+C1351,gaslab/data/gas_lab_ontology.yaml,276,0cea4a0ab0,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.12 — no change"
+C1352,gaslab/data/gas_lab_ontology.yaml,277,d472a265e6,,"nox: { min: 1000, max: 5000 }  # wiki: GAS_WIKI §7.12 — very high, vocab: GAS_VOCABULARY §10.5 high_combustion_temp"
+C1353,gaslab/data/gas_lab_ontology.yaml,278,708c1dc27a,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.12 — ≈ 1.0"
+C1354,gaslab/data/gas_lab_ontology.yaml,280,dfd4ca1fe9,NON_DOMAIN,# --- §7.13 ---------------------------------------------------------------
+C1355,gaslab/data/gas_lab_ontology.yaml,282,724a3296ce,NON_DOMAIN,"citation: ""GAS_WIKI §7.13"""
+C1356,gaslab/data/gas_lab_ontology.yaml,285,db090a90d2,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.13 — slight increase"
+C1357,gaslab/data/gas_lab_ontology.yaml,286,7c6773c11b,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.13 — no change / slight increase"
+C1358,gaslab/data/gas_lab_ontology.yaml,287,1bb7c778ee,,"co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.13 — no change to moderate drop, vocab: GAS_VOCABULARY §10.3 combustion_deficit"
+C1359,gaslab/data/gas_lab_ontology.yaml,288,e4d6570ee2,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.13 — no change"
+C1360,gaslab/data/gas_lab_ontology.yaml,289,f83d433696,,"nox: { min: 0,   max: 50 }     # wiki: GAS_WIKI §7.13 — very low, vocab: GAS_VOCABULARY §10.5 misfire_suppression"
+C1361,gaslab/data/gas_lab_ontology.yaml,290,28aed9b8e8,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.13 — ≈ 1.0"
+C1362,gaslab/data/gas_lab_ontology.yaml,292,31578eb800,NON_DOMAIN,# --- §7.14 ---------------------------------------------------------------
+C1363,gaslab/data/gas_lab_ontology.yaml,293,57bf9e630d,,O2_SENSOR_BIASED_LOW:
+C1364,gaslab/data/gas_lab_ontology.yaml,294,c8c2bf908b,NON_DOMAIN,"citation: ""GAS_WIKI §7.14"""
+C1365,gaslab/data/gas_lab_ontology.yaml,297,6edf47dc8b,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight increase"
+C1366,gaslab/data/gas_lab_ontology.yaml,298,33c22ec3b3,,"co:  { min: 1.8, max: 7.6 }    # wiki: GAS_WIKI §7.14 — moderate–high increase, vocab: GAS_VOCABULARY §10.2 mild_rich; T-AUD-975"
+C1367,gaslab/data/gas_lab_ontology.yaml,299,647b1708b7,,"co2: { min: 10.3, max: 14.1 }  # wiki: GAS_WIKI §7.14 — slight decrease; T-AUD-975"
+C1368,gaslab/data/gas_lab_ontology.yaml,300,f59d34662c,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.14 — low"
+C1369,gaslab/data/gas_lab_ontology.yaml,301,7b4c5a1d54,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.14 — slight decrease"
+C1370,gaslab/data/gas_lab_ontology.yaml,302,812012682d,,"lambda: { min: 0.80, max: 0.95 } # wiki: GAS_WIKI §7.14 — < 1.0 (rich); T-AUD-975"
+C1371,gaslab/data/gas_lab_ontology.yaml,305,e196b47c58,,key: O2_SENSOR_VOLTAGE_SWING_TEST                  # wiki: GAS_WIKI §7.14
+C1372,gaslab/data/gas_lab_ontology.yaml,307,ba3cb71a41,NON_DOMAIN,"note: ""sensor bias is RPM-flat; mechanical faults vary with load""  # wiki: GAS_WIKI §7.14, §11.2"
+C1373,gaslab/data/gas_lab_ontology.yaml,309,b88ee8433b,NON_DOMAIN,# --- §7.15 ---------------------------------------------------------------
+C1374,gaslab/data/gas_lab_ontology.yaml,310,12614655ea,,O2_SENSOR_BIASED_HIGH:
+C1375,gaslab/data/gas_lab_ontology.yaml,311,dd402cda3b,NON_DOMAIN,"citation: ""GAS_WIKI §7.15"""
+C1376,gaslab/data/gas_lab_ontology.yaml,314,7ec224d3bc,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.15 — slight increase"
+C1377,gaslab/data/gas_lab_ontology.yaml,315,5c9562dbb2,,"co:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.15 — low; T-AUD-979"
+C1378,gaslab/data/gas_lab_ontology.yaml,316,0bd2fb8fa4,,"co2: { min: 11.3, max: 14.6 }  # wiki: GAS_WIKI §7.15 — slight decrease; T-AUD-979"
+C1379,gaslab/data/gas_lab_ontology.yaml,317,7e3b131fb2,,"o2:  { min: 1.1, max: 5.5 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4; T-AUD-979"
+C1380,gaslab/data/gas_lab_ontology.yaml,318,9222c006fb,,"nox: { min: 0,   max: 500 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.5 elevated_idle"
+C1381,gaslab/data/gas_lab_ontology.yaml,319,150800030f,,"lambda: { min: 1.05, max: 1.33 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean); T-AUD-979"
+C1382,gaslab/data/gas_lab_ontology.yaml,321,7c03ab63b8,NON_DOMAIN,# --- §7.16 ---------------------------------------------------------------
+C1383,gaslab/data/gas_lab_ontology.yaml,323,caf384d465,NON_DOMAIN,"citation: ""GAS_WIKI §7.16"""
+C1384,gaslab/data/gas_lab_ontology.yaml,326,2506ef4d8d,,"hc:  { min: 35,  max: 300 }    # wiki: GAS_WIKI §7.16 — slight–moderate increase, vocab: GAS_VOCABULARY §10.1 minor_inefficiency"
+C1385,gaslab/data/gas_lab_ontology.yaml,327,f72f4996f0,,"co:  { min: 0.1, max: 1.0 }    # wiki: GAS_WIKI §7.16 — slight increase"
+C1386,gaslab/data/gas_lab_ontology.yaml,328,7a018ba38a,,"co2: { min: 11.0, max: 14.4 }  # T-AUD-157: below NORMAL_OPERATION co2 min 14.5 (Walker: healthy idle 14.5-16 %); Smog Tech: combustion problem < 12 %"
+C1387,gaslab/data/gas_lab_ontology.yaml,329,61426968d0,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.16 — slight decrease"
+C1388,gaslab/data/gas_lab_ontology.yaml,330,b3eede7eec,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.16 — no change / slight decrease"
+C1389,gaslab/data/gas_lab_ontology.yaml,331,dd3b3c980f,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.16 — ≈ 1.0"
+C1390,gaslab/data/gas_lab_ontology.yaml,333,9395bd3528,NON_DOMAIN,# --- §7.17 ---------------------------------------------------------------
+C1391,gaslab/data/gas_lab_ontology.yaml,335,b768901443,NON_DOMAIN,"citation: ""GAS_WIKI §7.17"""
+C1392,gaslab/data/gas_lab_ontology.yaml,338,72e8683110,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease"
+C1393,gaslab/data/gas_lab_ontology.yaml,339,88687efb40,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.17 — slight decrease"
+C1394,gaslab/data/gas_lab_ontology.yaml,340,7823c23bd4,,"co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.17 — slight decrease"
+C1395,gaslab/data/gas_lab_ontology.yaml,341,e6ce08e46f,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease"
+C1396,gaslab/data/gas_lab_ontology.yaml,342,a96c2fa4ae,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease"
+C1397,gaslab/data/gas_lab_ontology.yaml,343,c3bba1ad4d,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.17 — ≈ 1.0"
+C1398,gaslab/data/gas_lab_ontology.yaml,346,13c41d5077,NON_DOMAIN,key: CYLINDER_CONTRIBUTION_TEST                   # wiki: GAS_WIKI §7.17
+C1399,gaslab/data/gas_lab_ontology.yaml,348,0d9fe17881,NON_DOMAIN,"note: ""cam timing degrades across RPM bands; flat at low idle""  # wiki: GAS_WIKI §7.17, §11.2"
+C1400,gaslab/data/gas_lab_ontology.yaml,350,d29d1e283b,NON_DOMAIN,# --- §7.18 ---------------------------------------------------------------
+C1401,gaslab/data/gas_lab_ontology.yaml,352,27957f9a0c,NON_DOMAIN,"citation: ""GAS_WIKI §7.18"""
+C1402,gaslab/data/gas_lab_ontology.yaml,356,8e57e61a10,NON_DOMAIN,"value: ""GDI""                   # vocab: GAS_VOCABULARY §3.1"
+C1403,gaslab/data/gas_lab_ontology.yaml,357,3844d848fb,,clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.18 — clears substantially at 2500 RPM
+C1404,gaslab/data/gas_lab_ontology.yaml,361,fb2acda339,,"hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault"
+C1405,gaslab/data/gas_lab_ontology.yaml,362,64931567ed,,"co:  { min: 0.0, max: 1.5 }    # wiki: GAS_WIKI §7.18 — low–moderate"
+C1406,gaslab/data/gas_lab_ontology.yaml,363,6106dff983,,"co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.18 — low–moderate"
+C1407,gaslab/data/gas_lab_ontology.yaml,364,bc2f77fbec,,"o2:  { min: 0.0, max: 4.5 }    # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding, 1–4.5 % when the deposits cause misfire; T-AUD-988"
+C1408,gaslab/data/gas_lab_ontology.yaml,365,ddd756221f,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.18 — variable"
+C1409,gaslab/data/gas_lab_ontology.yaml,366,8f2782959d,,"lambda: { min: 0.98, max: 1.25 } # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; 1.03–1.25 with deposit misfire; T-AUD-988"
+C1410,gaslab/data/gas_lab_ontology.yaml,369,8ba7939d2d,,"note: ""clears_at_2500_rpm per GAS_WIKI §7.18""    # wiki: GAS_WIKI §7.18"
+C1411,gaslab/data/gas_lab_ontology.yaml,371,77e57331d6,NON_DOMAIN,# --- §7.19 ---------------------------------------------------------------
+C1412,gaslab/data/gas_lab_ontology.yaml,373,4d51dfc83b,NON_DOMAIN,"citation: ""GAS_WIKI §7.19"""
+C1413,gaslab/data/gas_lab_ontology.yaml,376,cdcef88fda,,"hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §7.19 — high"
+C1414,gaslab/data/gas_lab_ontology.yaml,377,33fdf3838a,,"co:  { min: 3.0, max: 15.0 }   # wiki: GAS_WIKI §7.19 — > 3.0 %, vocab: GAS_VOCABULARY §10.2 very_rich"
+C1415,gaslab/data/gas_lab_ontology.yaml,378,89dc779365,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.19 — low"
+C1416,gaslab/data/gas_lab_ontology.yaml,379,1fd386a727,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.19 — very low"
+C1417,gaslab/data/gas_lab_ontology.yaml,380,50fa4d2875,,"nox: { min: 0,   max: 50 }     # wiki: GAS_WIKI §7.19 — very low, vocab: GAS_VOCABULARY §10.5 misfire_suppression"
+C1418,gaslab/data/gas_lab_ontology.yaml,381,0221f355cf,,"lambda: { min: 0.5, max: 0.85 }  # wiki: GAS_WIKI §7.19 — < 0.85"
+C1419,gaslab/data/gas_lab_ontology.yaml,385,158ad9a9eb,NON_DOMAIN,not_equals: GDI                                   # wiki: GAS_WIKI §7.19 — overlap disambiguation vs GDI_HPFP_INTERNAL_SEAL_LEAK
+C1420,gaslab/data/gas_lab_ontology.yaml,386,a7b86ff1b2,NON_DOMAIN,# GASWIKI-06A says FPR universal; this edge is a deliberate exception: on GDI the
+C1421,gaslab/data/gas_lab_ontology.yaml,387,8e0cc1a582,,"# identical tailpipe goes to GDI_HPFP (06A: ""tailpipe identical to FPR rupture""). T-GASA-14"
+C1422,gaslab/data/gas_lab_ontology.yaml,389,4ea8fbd5ab,NON_DOMAIN,# --- §7.20 ---------------------------------------------------------------
+C1423,gaslab/data/gas_lab_ontology.yaml,391,9697c6f386,NON_DOMAIN,"citation: ""GAS_WIKI §7.20"""
+C1424,gaslab/data/gas_lab_ontology.yaml,395,8e57e61a10,NON_DOMAIN,"value: ""GDI""                   # vocab: GAS_VOCABULARY §3.1"
+C1425,gaslab/data/gas_lab_ontology.yaml,397,8424675c23,,"hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §7.20 — high (same tailpipe as §7.19)"
+C1426,gaslab/data/gas_lab_ontology.yaml,398,f803ddce1c,,"co:  { min: 3.0, max: 15.0 }   # wiki: GAS_WIKI §7.20 — > 3.0 %"
+C1427,gaslab/data/gas_lab_ontology.yaml,399,9e85d79b7c,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.20 — low"
+C1428,gaslab/data/gas_lab_ontology.yaml,400,7a18c994da,,"o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.20 — very low"
+C1429,gaslab/data/gas_lab_ontology.yaml,401,25727e05ae,,"nox: { min: 0,   max: 50 }     # wiki: GAS_WIKI §7.20 — very low"
+C1430,gaslab/data/gas_lab_ontology.yaml,402,064585e884,,"lambda: { min: 0.5, max: 0.85 }  # wiki: GAS_WIKI §7.20 — < 0.85"
+C1431,gaslab/data/gas_lab_ontology.yaml,406,ca09a026a9,NON_DOMAIN,equals: GDI                                       # wiki: GAS_WIKI §7.20 — overlap disambiguation vs VACUUM_REGULATOR_DIAPHRAGM_RUPTURE
+C1432,gaslab/data/gas_lab_ontology.yaml,408,015cbfa407,NON_DOMAIN,key: OIL_DIPSTICK_FUEL_SMELL                      # wiki: GAS_WIKI §7.20
+C1433,gaslab/data/gas_lab_ontology.yaml,410,cac1f097a3,NON_DOMAIN,# --- §7.21 ---------------------------------------------------------------
+C1434,gaslab/data/gas_lab_ontology.yaml,412,0b589b0536,NON_DOMAIN,"citation: ""GAS_WIKI §7.21"""
+C1435,gaslab/data/gas_lab_ontology.yaml,414,29b2946755,,rpm_dependent: true              # wiki: GAS_WIKI §7.21 — idle vs 2500 RPM matrix
+C1436,gaslab/data/gas_lab_ontology.yaml,415,bb8b9680c8,,clears_at_2500_rpm: true         # wiki: GAS_WIKI §7.21 — HC drops sharply at 2500 RPM
+C1437,gaslab/data/gas_lab_ontology.yaml,417,dc458c6874,,"hc:  { min: 75,  max: 500 }    # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 300–500 (75–250 milder case), one fault at two severities (GK0091, T-AUD-635)"
+C1438,gaslab/data/gas_lab_ontology.yaml,418,7a0b462dca,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low"
+C1439,gaslab/data/gas_lab_ontology.yaml,419,95f3629e40,,"co2: { min: 11.0, max: 15.0 }  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle 14.0–15.0 (T-AUD-637)"
+C1440,gaslab/data/gas_lab_ontology.yaml,420,f1aed57bbe,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.21 — low"
+C1441,gaslab/data/gas_lab_ontology.yaml,421,96600b6e44,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.21 — low"
+C1442,gaslab/data/gas_lab_ontology.yaml,422,575a69afbe,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.21 — ~ 1.0"
+C1443,gaslab/data/gas_lab_ontology.yaml,423,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
+C1444,gaslab/data/gas_lab_ontology.yaml,425,fbdd759611,NON_DOMAIN,# --- §7.22 ---------------------------------------------------------------
+C1445,gaslab/data/gas_lab_ontology.yaml,427,3da6c17fac,NON_DOMAIN,"citation: ""GAS_WIKI §7.22"""
+C1446,gaslab/data/gas_lab_ontology.yaml,429,243da8249e,,rpm_dependent: true              # wiki: GAS_WIKI §7.22 — worsens at 2500 RPM
+C1447,gaslab/data/gas_lab_ontology.yaml,431,e00c96ede3,,"hc:  { min: 100, max: 300 }    # wiki: 06a FAULT_WORN_PISTON_RINGS idle 100–150 ppm; max below the 2500 RPM row's > 300 (W1611, T-AUD-558)"
+C1448,gaslab/data/gas_lab_ontology.yaml,432,53bb696a5b,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — low–normal at idle"
+C1449,gaslab/data/gas_lab_ontology.yaml,433,d6f75ca4c2,,"co2: { min: 14.5, max: 16.0 }  # wiki: GAS_WIKI §7.22 — normal at idle"
+C1450,gaslab/data/gas_lab_ontology.yaml,434,50a3ea1735,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.22 — normal at idle"
+C1451,gaslab/data/gas_lab_ontology.yaml,435,27b95b40bb,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.22 — low"
+C1452,gaslab/data/gas_lab_ontology.yaml,436,01cf6648f5,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.22 — ~ 1.0"
+C1453,gaslab/data/gas_lab_ontology.yaml,439,ea36c284e2,NON_DOMAIN,key: CYLINDER_CONTRIBUTION_TEST                   # wiki: GAS_WIKI §7.22
+C1454,gaslab/data/gas_lab_ontology.yaml,441,05ce9e1b35,,"note: ""rings worse at high idle (2500 RPM); cam flat at low idle""  # wiki: GAS_WIKI §7.22, §11.2"
+C1455,gaslab/data/gas_lab_ontology.yaml,442,b9746b9bf6,NON_DOMAIN,route_when_matched: true                          # wiki: GAS_WIKI §7.23.1 — route oil-burning high-idle load row to WORN_PISTON_RINGS
+C1456,gaslab/data/gas_lab_ontology.yaml,443,062aa2220c,NON_DOMAIN,routes_to: WORN_PISTON_RINGS                      # vocab: GAS_VOCABULARY §3
+C1457,gaslab/data/gas_lab_ontology.yaml,444,fbd7da032a,,route_appears_in_states: [REGULATORY_HIGH_IDLE]   # vocab: GAS_VOCABULARY §7 — 2500 RPM / high-idle bucket
+C1458,gaslab/data/gas_lab_ontology.yaml,446,8cf909c7bd,,"hc: { min: 250, max: 20000 }                    # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 250 ppm; vocab: GAS_VOCABULARY §2 analyser max"
+C1459,gaslab/data/gas_lab_ontology.yaml,447,30cc185d67,,"co: { min: 0.8, max: 1.5 }                      # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 0.8 %; vocab: GAS_VOCABULARY §10.2 mild_rich.max (W1620, T-AUD-557)"
+C1460,gaslab/data/gas_lab_ontology.yaml,448,de3ff6b43f,,"lambda: { min: 0.97, max: 1.03 }                # wiki: GAS_WIKI §7.23.1 — λ ~ 1.0"
+C1461,gaslab/data/gas_lab_ontology.yaml,450,4be7e75c08,NON_DOMAIN,# --- §7.23 ---------------------------------------------------------------
+C1462,gaslab/data/gas_lab_ontology.yaml,452,4b273680d5,NON_DOMAIN,"citation: ""GAS_WIKI §7.23"""
+C1463,gaslab/data/gas_lab_ontology.yaml,454,8776b52e6c,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.23 — catch-all for lower-RPM artefacts
+C1464,gaslab/data/gas_lab_ontology.yaml,456,498b9fda52,,"hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.23 — > 500 ppm persists across RPM, vocab: GAS_VOCABULARY §10.1 severe_misfire"
+C1465,gaslab/data/gas_lab_ontology.yaml,457,a6b6fef1dd,,"co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.23 — variable across sub-modes"
+C1466,gaslab/data/gas_lab_ontology.yaml,458,fa158b8ebd,,"co2: { min: 0.0, max: 16.0 }  # T-AUD-1036 (answer 29, 1036-Q01): oil burning leaves combustion intact, CO2 stays in the healthy warm-idle band 14.0–16.0 %"
+C1467,gaslab/data/gas_lab_ontology.yaml,459,6233ae6b24,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.23 — variable"
+C1468,gaslab/data/gas_lab_ontology.yaml,460,25ce95b03b,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.23 — variable"
+C1469,gaslab/data/gas_lab_ontology.yaml,461,ab3aef0b5b,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.23 — variable; λ mismatch"
+C1470,gaslab/data/gas_lab_ontology.yaml,463,0cec3c71cf,NON_DOMAIN,# --- §7.24 ---------------------------------------------------------------
+C1471,gaslab/data/gas_lab_ontology.yaml,465,b75d04eb86,NON_DOMAIN,"citation: ""GAS_WIKI §7.24"""
+C1472,gaslab/data/gas_lab_ontology.yaml,468,d4bedba3e8,,"hc:  { min: 400, max: 1200 }    # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1"
+C1473,gaslab/data/gas_lab_ontology.yaml,469,4f60712d89,,"co:  { min: 3.5, max: 7.0 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2"
+C1474,gaslab/data/gas_lab_ontology.yaml,470,0912de2c20,,"co2: { min: 10.5, max: 13.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3"
+C1475,gaslab/data/gas_lab_ontology.yaml,471,3bff315f91,,"o2:  { min: 0.0, max: 0.5 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.4"
+C1476,gaslab/data/gas_lab_ontology.yaml,472,4ca002475f,,"nox: { min: 0,   max: 10 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5"
+C1477,gaslab/data/gas_lab_ontology.yaml,473,acb0f62e7f,,"lambda: { min: 0.82, max: 0.91 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6"
+C1478,gaslab/data/gas_lab_ontology.yaml,465,b75d04eb86,NON_DOMAIN,"citation: ""GAS_WIKI §7.24"""
+C1479,gaslab/data/gas_lab_ontology.yaml,480,9a320e317e,,"hc:  { min: 300, max: 1500 }    # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.1"
+C1480,gaslab/data/gas_lab_ontology.yaml,481,3f290c8fe9,,"co:  { min: 0.10, max: 0.50 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2"
+C1481,gaslab/data/gas_lab_ontology.yaml,482,458a9edae2,,"co2: { min: 11.5, max: 14.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3"
+C1482,gaslab/data/gas_lab_ontology.yaml,483,eb5a75a906,,"o2:  { min: 2.0, max: 5.0 }     # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4"
+C1483,gaslab/data/gas_lab_ontology.yaml,484,a4cb97effb,,"nox: { min: 0,   max: 15 }      # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5"
+C1484,gaslab/data/gas_lab_ontology.yaml,485,dbea648757,,"lambda: { min: 1.05, max: 1.18 } # wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAF (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §6"
+C1485,gaslab/data/gas_lab_ontology.yaml,477,b75d04eb86,NON_DOMAIN,"citation: ""GAS_WIKI §7.24"""
+C1486,gaslab/data/gas_lab_ontology.yaml,492,cfcf23a457,,"hc:  { min: 250, max: 600 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.1"
+C1487,gaslab/data/gas_lab_ontology.yaml,493,5512c051f0,,"co:  { min: 0.20, max: 0.80 }   # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.2"
+C1488,gaslab/data/gas_lab_ontology.yaml,494,4c549dc494,,"co2: { min: 13.0, max: 15.0 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.3"
+C1489,gaslab/data/gas_lab_ontology.yaml,495,753d9ef4b6,,"o2:  { min: 1.00, max: 2.50 }   # wiki: GASWIKI-06B §FAULT_CAM_TIMING_ADVANCED (severe idle vector, T-AUD-967; RULING_963), vocab: GAS_VOCABULARY §10.4"
+C1490,gaslab/data/gas_lab_ontology.yaml,496,2b1855183f,,"nox: { min: 10,   max: 40 }     # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §10.5"
+C1491,gaslab/data/gas_lab_ontology.yaml,497,36d460eb5f,,"lambda: { min: 1.03, max: 1.08 } # wiki: GAS_WIKI §7.24, vocab: GAS_VOCABULARY §6"
+C1492,gaslab/data/gas_lab_ontology.yaml,500,c752b1ac2e,NON_DOMAIN,# --- §7.25 ---------------------------------------------------------------
+C1493,gaslab/data/gas_lab_ontology.yaml,502,0df3e491e4,NON_DOMAIN,"citation: ""GAS_WIKI §7.25"""
+C1494,gaslab/data/gas_lab_ontology.yaml,506,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
+C1495,gaslab/data/gas_lab_ontology.yaml,508,106ed11770,,"hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.25 — normal"
+C1496,gaslab/data/gas_lab_ontology.yaml,509,34c9a14c8e,,"co:  { min: 0.1, max: 0.5 }    # wiki: GAS_WIKI §7.25 — normal"
+C1497,gaslab/data/gas_lab_ontology.yaml,510,e09634d911,,"co2: { min: 14.5, max: 16.0 }  # wiki: GAS_WIKI §7.25 — normal"
+C1498,gaslab/data/gas_lab_ontology.yaml,511,d1fd65b0a4,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.25 — normal"
+C1499,gaslab/data/gas_lab_ontology.yaml,512,943d33129c,,"nox: { min: 1000, max: 5000 }  # wiki: GAS_WIKI §7.25 — > 1000 ppm under load, vocab: GAS_VOCABULARY §10.5 high_combustion_temp"
+C1500,gaslab/data/gas_lab_ontology.yaml,513,830f036a3a,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.25 — same pattern as §7.8"
+C1501,gaslab/data/gas_lab_ontology.yaml,517,145b11d020,NON_DOMAIN,equals: true                                      # wiki: GAS_WIKI §7.25 — overlap disambiguation vs HIGH_COMBUSTION_TEMP
+C1502,gaslab/data/gas_lab_ontology.yaml,519,997e240ec3,NON_DOMAIN,# --- §7.26 ---------------------------------------------------------------
+C1503,gaslab/data/gas_lab_ontology.yaml,521,c2e5be6a3c,NON_DOMAIN,"citation: ""GAS_WIKI §7.26"""
+C1504,gaslab/data/gas_lab_ontology.yaml,525,967b6d3789,NON_DOMAIN,value: true                    # vocab: GAS_VOCABULARY §3.1
+C1505,gaslab/data/gas_lab_ontology.yaml,530,4ac8bc15f3,,"hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)"
+C1506,gaslab/data/gas_lab_ontology.yaml,531,224977d366,,"co:  { min: 0.0, max: 2.5 }    # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — idle CO 0.0–2.5 % (963-Q18); T-AUD-982"
+C1507,gaslab/data/gas_lab_ontology.yaml,532,4f55a797ca,,"co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.26 — ↓"
+C1508,gaslab/data/gas_lab_ontology.yaml,533,ae82efd6cf,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.26 — inert gas crowds out air; O₂ variable"
+C1509,gaslab/data/gas_lab_ontology.yaml,534,53ee9816c2,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.26 — low"
+C1510,gaslab/data/gas_lab_ontology.yaml,535,1cf508ee10,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.26 — variable"
+C1511,gaslab/data/gas_lab_ontology.yaml,539,eafdd6ccf5,NON_DOMAIN,equals: true                                      # wiki: GAS_WIKI §7.26
+C1512,gaslab/data/gas_lab_ontology.yaml,541,91f5cc9c0e,NON_DOMAIN,# --- §7.27 ---------------------------------------------------------------
+C1513,gaslab/data/gas_lab_ontology.yaml,543,ae026d0cbf,NON_DOMAIN,"citation: ""GAS_WIKI §7.27"""
+C1514,gaslab/data/gas_lab_ontology.yaml,545,587ef3c326,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.27 — catch-all for variable valve-timing patterns
+C1515,gaslab/data/gas_lab_ontology.yaml,548,0f8403e128,,"hc:  { min: 0, max: 20000 }    # wiki: GAS_WIKI §7.27 — up at idle OR normal"
+C1516,gaslab/data/gas_lab_ontology.yaml,549,ad3f2d06b7,,"co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.27 — variable by mode"
+C1517,gaslab/data/gas_lab_ontology.yaml,550,b205f2e7e9,,"co2: { min: 0.0, max: 16.0 }   # wiki: GAS_WIKI §7.27 — variable"
+C1518,gaslab/data/gas_lab_ontology.yaml,551,a31b393615,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.27 — variable"
+C1519,gaslab/data/gas_lab_ontology.yaml,552,8b39c31f9d,,"nox: { min: 0, max: 5000 }     # wiki: GAS_WIKI §7.27 — up under load OR normal"
+C1520,gaslab/data/gas_lab_ontology.yaml,553,18bd53d612,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.27 — variable"
+C1521,gaslab/data/gas_lab_ontology.yaml,554,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
+C1522,gaslab/data/gas_lab_ontology.yaml,556,8b775f375a,NON_DOMAIN,# --- §7.28 ---------------------------------------------------------------
+C1523,gaslab/data/gas_lab_ontology.yaml,558,686e6f38e9,NON_DOMAIN,"citation: ""GAS_WIKI §7.28"""
+C1524,gaslab/data/gas_lab_ontology.yaml,560,453110f56d,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.28 — catch-all for wide evaporative bands
+C1525,gaslab/data/gas_lab_ontology.yaml,564,3a47dd3098,,"hc:  { min: 100, max: 500 }    # wiki: GAS_WIKI §7.28 — moderate, vocab: GAS_VOCABULARY §10.1 minor_inefficiency"
+C1526,gaslab/data/gas_lab_ontology.yaml,565,a9eddb6fdf,,"co:  { min: 0.5, max: 3.0 }    # wiki: GAS_WIKI §7.28 — moderate–high, vocab: GAS_VOCABULARY §10.2 mild_rich"
+C1527,gaslab/data/gas_lab_ontology.yaml,566,d5d0085b28,,"co2: { min: 0.0, max: 15.0 }   # T-AUD-1062: dry stoichiometric ceiling (petrol ~15 %); the triangle gate (CO+CO2+O2 >= 14.0) needs CO2 >= 10.5 here, so 13.0 cut valid rich readings; wiki GAS_WIKI §7.28 ""low"" is a direction"
+C1528,gaslab/data/gas_lab_ontology.yaml,567,a66ca7bb04,,"o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.28 — low"
+C1529,gaslab/data/gas_lab_ontology.yaml,568,131702e545,,"nox: { min: 0, max: 5000 }     # wiki: GAS_WIKI §7.28 — not specified"
+C1530,gaslab/data/gas_lab_ontology.yaml,569,499bcff041,,"lambda: { min: 0.5, max: 1.0 } # wiki: GAS_WIKI §7.28 — unmetered fuel vapour → rich-side"
+C1531,gaslab/data/gas_lab_ontology.yaml,571,a9e8a5b029,NON_DOMAIN,# --- §7.29 ---------------------------------------------------------------
+C1532,gaslab/data/gas_lab_ontology.yaml,573,bcd7b10778,NON_DOMAIN,"citation: ""GAS_WIKI §7.29"""
+C1533,gaslab/data/gas_lab_ontology.yaml,575,7090d7ce4a,NON_DOMAIN,requires_dtc: true               # wiki: GAS_WIKI §7.29 — EGR dilution misfire requires EGR_HISTORY DTC evidence
+C1534,gaslab/data/gas_lab_ontology.yaml,577,bd13effbdd,,"hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.29 — elevated from dilution-induced incomplete burn"
+C1535,gaslab/data/gas_lab_ontology.yaml,578,a490f412fc,,"co:  { min: 0.0, max: 0.5 }    # T-AUD-506: EGR dilution = high HC, low or normal CO (W1671)"
+C1536,gaslab/data/gas_lab_ontology.yaml,579,1492531bd8,,"co2: { min: 0.0, max: 14.0 }   # wiki: GAS_WIKI §7.29 — diluted by inert exhaust gas"
+C1537,gaslab/data/gas_lab_ontology.yaml,580,c33ab8a4ea,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.29 — variable; inert gas crowds out fresh air"
+C1538,gaslab/data/gas_lab_ontology.yaml,581,e0434f5c08,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.29 — flame temp suppressed by inert gas dilution"
+C1539,gaslab/data/gas_lab_ontology.yaml,582,f9e08e199b,,"lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.29 — AFR correct; dilution not mixture problem"
+C1540,gaslab/data/gas_lab_ontology.yaml,585,a71a62d411,NON_DOMAIN,"note: ""EGR dilution misfire clears at high RPM (EGR flow proportionally smaller); rich misfire persists across RPM""  # wiki: GAS_WIKI §7.29"
+C1541,gaslab/data/gas_lab_ontology.yaml,587,6988f19f0e,NON_DOMAIN,# --- §7.30 ---------------------------------------------------------------
+C1542,gaslab/data/gas_lab_ontology.yaml,589,611d41f6c5,NON_DOMAIN,"citation: ""GAS_WIKI §7.30"""
+C1543,gaslab/data/gas_lab_ontology.yaml,591,30e45a6da8,NON_DOMAIN,signature_type: catch_all         # wiki: GAS_WIKI §7.30 — catch-all for partial-burn patterns
+C1544,gaslab/data/gas_lab_ontology.yaml,593,cd1cd3e1a4,,"hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.30 — unburned fuel from incomplete combustion"
+C1545,gaslab/data/gas_lab_ontology.yaml,594,452ad8e985,,"co:  { min: 0.5, max: 15.0 }   # wiki: GAS_WIKI §7.30 — partial oxidation; CO→CO₂ conversion incomplete"
+C1546,gaslab/data/gas_lab_ontology.yaml,595,fd9b24db5d,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.30 — low; incomplete conversion efficiency"
+C1547,gaslab/data/gas_lab_ontology.yaml,596,a944d894dc,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.30 — variable; some consumed, some passes through"
+C1548,gaslab/data/gas_lab_ontology.yaml,597,aacc2bb364,,"nox: { min: 0,   max: 5000 }   # wiki: GAS_WIKI §7.30 — variable; depends on peak combustion temp"
+C1549,gaslab/data/gas_lab_ontology.yaml,598,da299b791f,,"lambda: { min: 0.5, max: 2.5 } # wiki: GAS_WIKI §7.30 — variable; depends on underlying cause"
+C1550,gaslab/data/gas_lab_ontology.yaml,599,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
+C1551,gaslab/data/gas_lab_ontology.yaml,601,af049870a7,NON_DOMAIN,# --- §7.31 ---------------------------------------------------------------
+C1552,gaslab/data/gas_lab_ontology.yaml,603,dd7991525b,NON_DOMAIN,"citation: ""GAS_WIKI §7.31"""
+C1553,gaslab/data/gas_lab_ontology.yaml,606,8c36d71878,,"hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.31 — elevated from partial burn; compression loss"
+C1554,gaslab/data/gas_lab_ontology.yaml,607,c8223184b6,,"co:  { min: 0.5, max: 5.0 }    # wiki: GAS_WIKI §7.31 — partial oxidation; combustion occurring, differentiator from dead misfire"
+C1555,gaslab/data/gas_lab_ontology.yaml,608,4e89469d25,,"co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.31 — depressed; incomplete conversion efficiency"
+C1556,gaslab/data/gas_lab_ontology.yaml,609,32d8105a23,,"o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.31 — variable; some consumed, some passes through unburned"
+C1557,gaslab/data/gas_lab_ontology.yaml,610,95a9aebd60,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.31 — low; peak combustion temperature suppressed by compression loss"
+C1558,gaslab/data/gas_lab_ontology.yaml,611,2f06d71dab,,"lambda: { min: 0.97, max: 1.50 }  # wiki: GAS_WIKI §7.31 — mixture correct or slightly lean; not a mixture fault"
+C1559,gaslab/data/gas_lab_ontology.yaml,612,1a673bc128,NON_DOMAIN,differentiator_edges: []         # T-P3-1 populates
+C1560,gaslab/data/gas_lab_ontology.yaml,614,d82780d6f8,NON_DOMAIN,# --- §7.32 ---------------------------------------------------------------
+C1561,gaslab/data/gas_lab_ontology.yaml,616,4f672a2a88,NON_DOMAIN,"citation: ""GAS_WIKI §8.7"""
+C1562,gaslab/data/gas_lab_ontology.yaml,618,82d761bb8c,NON_DOMAIN,requires_block_test: true        # wiki: GAS_WIKI §8.7 — grammar-gated; requires positive chemical block test
+C1563,gaslab/data/gas_lab_ontology.yaml,620,cd948be2b3,,"hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §8.7 — ethylene-glycol HC flash floor; CoolantLeakSig.md §3"
+C1564,gaslab/data/gas_lab_ontology.yaml,621,64a3289f9c,,"co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §8.7 — low; not a fueling issue; CoolantLeakSig.md §2"
+C1565,gaslab/data/gas_lab_ontology.yaml,622,d0dac95a1c,,"co2: { min: 0.0, max: 12.0 }   # wiki: GAS_WIKI §8.7 — depressed by water-vapour dilution; CoolantLeakSig.md §2"
+C1566,gaslab/data/gas_lab_ontology.yaml,623,8e1fcd40b0,,"o2:  { min: 0.0, max: 6.0 }    # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — high only with a coolant misfire; one dead cylinder of four ≈ 5.5 % dry O2 (T-AUD-624 calc)"
+C1567,gaslab/data/gas_lab_ontology.yaml,624,435060e46b,,"nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §8.7 — low; combustion temp suppressed by water vapour; CoolantLeakSig.md §2"
+C1568,gaslab/data/gas_lab_ontology.yaml,625,6b518bac1c,,"lambda: { min: 0.97, max: 1.15 } # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — rich with a coolant-poisoned O2 sensor, lean only with a coolant misfire (T-AUD-624)"
 C1569,wiki/00_index.md,91,745970794d,NON_DOMAIN,## Final version (2026-12-13)
 C1570,wiki/00_index.md,93,5f495789fd,NON_DOMAIN,"This wiki, v2.0 with the audit corrections through T-AUD-640, is the final audited version (operator order 2026-12-13)."
 C1571,wiki/00_index.md,94,db9bd1760c,,Verification from `audit_tasks/wikiaudit/FACTS.csv` over the domain claims of these files: 967 claims in 625 facts;
@@ -1577,8 +1577,8 @@ C1577,docs/GAS_VOCABULARY.md,237,fb9e3f9e4b,,Hcv = 1.7261   Ocv = 0.0175   (fuel
 C1578,docs/GAS_VOCABULARY.md,251,dc462c6ea4,,| `Ocv` | 0.0175 | Fuel oxygen-to-carbon atomic ratio (Directive 98/69/EC) |
 C1579,docs/GAS_VOCABULARY.md,252,8f44d8392c,,| `K1` (`HC_FACTOR`) | 0.0006 | OIML R 99: ppm n-hexane → vol % carbon |
 C1580,docs/GAS_VOCABULARY.md,268,800adff354,,"| HC very high, CO₂ low | λ stays ≈ 1 when the O₂ is the dead cylinder's own charge (O₂ ≈ 1.4228 × K1 × HC); extra air reads lean |"
-C1581,gaslab/data/gas_lab_ontology.yaml,186,4c805086c7,,# air dilution lowers CO: below this CO + CO2 the signature CO floor is waived (T-AUD-575)
-C1582,gaslab/data/gas_lab_ontology.yaml,187,9843130892,,"co_floor_waiver_co_co2_max: 12.0  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 % (T-AUD-528 463/Q02), E sits below"
+C1581,gaslab/data/gas_lab_ontology.yaml,195,4c805086c7,,# air dilution lowers CO: below this CO + CO2 the signature CO floor is waived (T-AUD-575)
+C1582,gaslab/data/gas_lab_ontology.yaml,196,9843130892,,"co_floor_waiver_co_co2_max: 12.0  # wiki: GAS_WIKI §7.7; undiluted CO2 at lambda 1.05-1.15 is 12.53-14.31 % (T-AUD-528 463/Q02), E sits below"
 C1583,wiki/04_inter_gas_grammar_validity_gates.md,203,28d61e20bd,,| `lambda_measured` bounds (λ) | 0.5 – 2.0 | `labs/gaslab/gaslab/contracts.py:185` | no primary source; set by design (T-AUD-750) |
 C1584,wiki/04_inter_gas_grammar_validity_gates.md,204,f77ae1978b,,| `high_idle_lambda` bounds (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/contracts.py:204` | no primary source; set by design (T-AUD-750) |
 C1585,wiki/04_inter_gas_grammar_validity_gates.md,205,0c26a401be,,| `lambda_val` clamp (λ) | 0.5 – 2.5 | `labs/gaslab/gaslab/process.py:50` | no primary source; set by design (T-AUD-750) |
@@ -1586,7 +1586,7 @@ C1586,wiki/04_inter_gas_grammar_validity_gates.md,206,5dff1d4efe,,| `high_idle_l
 C1587,wiki/04_inter_gas_grammar_validity_gates.md,207,49879eaadf,,| wideband `O2_SENSOR_BIASED_HIGH` O₂ max (vol %) | 3.5 | `labs/gaslab/gaslab/rule_engine.py:208` | no primary source; set by design (T-AUD-750) |
 C1588,gaslab/data/gas_lab_ontology.yaml,52,400e948db7,,rich_lambda_max: 1.0          # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — lambda < 1.0
 C1589,gaslab/data/gas_lab_ontology.yaml,53,e59b8b99eb,,rich_co_min: 0.5              # wiki: GAS_WIKI §7.6 FAULT_RICH_MISFIRE — CO > 0.5 %; T-AUD-974
-C1590,gaslab/data/gas_lab_ontology.yaml,537,62c7aac558,,requires_dtc: true               # T-AUD-803: P001x DTC gate (GASWIKI-06B FAULT_VVT_FAILURE discriminator: solenoid faults post P0011-P0014 — DTCLab's job); gaslab v1 has no DTC input
+C1590,gaslab/data/gas_lab_ontology.yaml,546,62c7aac558,,requires_dtc: true               # T-AUD-803: P001x DTC gate (GASWIKI-06B FAULT_VVT_FAILURE discriminator: solenoid faults post P0011-P0014 — DTCLab's job); gaslab v1 has no DTC input
 C1591,wiki/05_fault_atlas_part_a.md,104,4c6cde4111,,"- **discriminator** `[v2: q7]`: late combustion continues into the exhaust stroke — peak temp and NOₓ collapse, EGT rises, cat/pipe run hot. The closed loop holds λ near 1 (0.97–1.03), so O₂ stays low and the calculated λ does not read lean (FirstFives; EPA Bozek, RULINGS W0464/GK0083). At a fixed air-fuel ratio spark retard **lowers** HC (more post-flame oxidation) until the misfire limit, and dry CO₂ does not move with timing (RULING_963 2026-12-15, `external_research/RULING_963_20261215.md`); the gas signature is weak: NOₓ near zero with otherwise near-normal gases and a hot exhaust. NOₓ stays near zero at both speeds. Check base timing, cam timing, CKP sensor. This is the *ignition*-retard signature; a mechanically retarded *cam* routes instead to → FAULT_CAM_TIMING_RETARDED_MAP (rich) or → FAULT_CAM_TIMING_RETARDED_MAF (lean) per the load-calc system (GASWIKI-06B)."
 C1592,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,43,2044dbbf83,,"- **gas_vector (2500 RPM, severe):** HC 200–600 | CO 1.5–4.5 % | CO₂ 11.5–14.0 % | O₂ < 0.5 % | NOₓ 100–400 | λ 0.85–0.95"
 C1593,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,50,3ba609daee,,"- **gas_vector (2500 RPM, severe):** HC 150–400 | CO 0.10–0.30 % | CO₂ 13.5–15.0 % | O₂ 0.6–2.0 % | NOₓ 150–500 | λ 1.03–1.09"
@@ -1601,20 +1601,27 @@ C1601,wiki/06b_fault_atlas_valvetrain_egr_combustion.md,91,3ece1b03fd,,"- **cani
 C1602,gaslab/data/gas_lab_ontology.yaml,44,51865cab5f,,"or with lambda_chem < 1.19 and HC > 1000 ppm (NDIR under-read, T-AUD-974),"
 C1603,gaslab/data/gas_lab_ontology.yaml,54,ac598ba52c,,rich_lambda_ndir_max: 1.19    # wiki: GAS_WIKI §7.6 — NDIR analyser can read λ 0.89–1.19 (only with HC > rich_ndir_hc_min); T-AUD-974
 C1604,gaslab/data/gas_lab_ontology.yaml,55,8b33b8b7ab,,rich_ndir_hc_min: 1000        # wiki: GAS_WIKI §7.6 — HC high (> 1000 ppm); T-AUD-974
-C1605,gaslab/data/gas_lab_ontology.yaml,349,fd7bd8f34c,,"closed_loop_lambda_max: 1.03     # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; excluded band edge, not specific from idle gas (T-AUD-988 correction 2)"
-C1606,gaslab/data/gas_lab_ontology.yaml,350,1762ed1b44,,closed_loop_o2_max: 1.5          # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding; excluded band edge (T-AUD-988 correction 2)
-C1607,gaslab/data/gas_lab_ontology.yaml,517,aa82e6b58d,,"normalises_at_2500_rpm: true     # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — under load HC normalises, CO normal (963-Q18); T-AUD-982"
-C1608,gaslab/data/gas_lab_ontology.yaml,518,e4024ab0bb,,ungated_co_max: 0.5              # T-AUD-534 W1653: idle-only CO ceiling; above it a normalising 2500 RPM reading is needed (T-AUD-982)
+C1605,gaslab/data/gas_lab_ontology.yaml,358,fd7bd8f34c,,"closed_loop_lambda_max: 1.03     # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; excluded band edge, not specific from idle gas (T-AUD-988 correction 2)"
+C1606,gaslab/data/gas_lab_ontology.yaml,359,1762ed1b44,,closed_loop_o2_max: 1.5          # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding; excluded band edge (T-AUD-988 correction 2)
+C1607,gaslab/data/gas_lab_ontology.yaml,526,aa82e6b58d,,"normalises_at_2500_rpm: true     # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — under load HC normalises, CO normal (963-Q18); T-AUD-982"
+C1608,gaslab/data/gas_lab_ontology.yaml,527,e4024ab0bb,,ungated_co_max: 0.5              # T-AUD-534 W1653: idle-only CO ceiling; above it a normalising 2500 RPM reading is needed (T-AUD-982)
 C1609,wiki/09_era_specific_patterns.md,41,b168c7d577,,"| Blown head gasket (coolant → cylinder) | White sweet smoke; NOₓ suppressed; O₂ high only with a coolant misfire (confirm with a cooling-system headspace CO/CO₂ test, RULING_22_23 022-Q01) | `COOLANT_LEAK_INTERNAL` (or `SAMPLE_INVALID` if water in line) |"
-C1610,gaslab/data/gas_lab_ontology.yaml,192,b908393d80,,    fuel_trim_min: 10.0  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14) — fuel trims +10 to +25 %
-C1611,gaslab/data/gas_lab_ontology.yaml,194,622e51d9ec,,"      hc:     { min: 0,    max: 20000 }  # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (normal to high); RULING_963 (963-Q14)"
-C1612,gaslab/data/gas_lab_ontology.yaml,195,376156a6ec,,"      co:     { min: 0.9,  max: 5.5 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
-C1613,gaslab/data/gas_lab_ontology.yaml,196,091dfaa75c,,"      co2:    { min: 9.9,  max: 14.2 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
-C1614,gaslab/data/gas_lab_ontology.yaml,197,5c41a1ee6e,,"      o2:     { min: 0.6,  max: 3.1 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
-C1615,gaslab/data/gas_lab_ontology.yaml,198,0c7b0c1097,,"      nox:    { min: 0,    max: 5000 }   # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (not specified); RULING_963 (963-Q14)"
-C1616,gaslab/data/gas_lab_ontology.yaml,199,0d81648957,,"      lambda: { min: 0.87, max: 1.12 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
+C1610,gaslab/data/gas_lab_ontology.yaml,201,b908393d80,,    fuel_trim_min: 10.0  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14) — fuel trims +10 to +25 %
+C1611,gaslab/data/gas_lab_ontology.yaml,203,622e51d9ec,,"      hc:     { min: 0,    max: 20000 }  # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (normal to high); RULING_963 (963-Q14)"
+C1612,gaslab/data/gas_lab_ontology.yaml,204,376156a6ec,,"      co:     { min: 0.9,  max: 5.5 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
+C1613,gaslab/data/gas_lab_ontology.yaml,205,091dfaa75c,,"      co2:    { min: 9.9,  max: 14.2 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
+C1614,gaslab/data/gas_lab_ontology.yaml,206,5c41a1ee6e,,"      o2:     { min: 0.6,  max: 3.1 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
+C1615,gaslab/data/gas_lab_ontology.yaml,207,0c7b0c1097,,"      nox:    { min: 0,    max: 5000 }   # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (not specified); RULING_963 (963-Q14)"
+C1616,gaslab/data/gas_lab_ontology.yaml,208,0d81648957,,"      lambda: { min: 0.87, max: 1.12 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)"
 C1617,docs/GAS_VOCABULARY.md,448,af5c61d027,NON_DOMAIN,The idle total trim travels as the separate context input `fuel_trim` (read by the GAS_WIKI §4.4 leak split and the O2-bias and upstream-exhaust-leak rules); these bands do not apply to it (T-AUD-1043).
 C1618,docs/GAS_VOCABULARY.md,713,40a3c9bf59,NON_DOMAIN,"| (doc) | 2026-12-19 | `fuel_trim` split: idle total `fuel_trim`, 2500 RPM total `fuel_trim_high` (§10.8) (T-AUD-1043). No threshold or contract surface changed. |"
-C1619,gaslab/data/gas_lab_ontology.yaml,519,5ef6e876a9,,"maf_evap_trim_max: -12.0         # T-AUD-1060: on MAF_ONLY engines an idle total trim at or below this favours EVAP_CANISTER_SATURATED (answer 26:114, loaded canister idle trim -25 %, ECU authority -20 to -25 %; MAF meters EGR gas, trade lib Vacuum Tests 259-268); MAP or unknown keep EGR (26:133, SD engine LTFT <= -21.1 %)"
-C1620,gaslab/data/gas_lab_ontology.yaml,552,1efbd3bfed,,"evap_idle_trim_max: -12.0        # T-AUD-1068: idle total trim at or below this, fading at 2500, favours EVAP over generic rich states (answer 26:114, loaded canister idle cell -25 %, ECU authority -20 to -25 %; GAS_VOCABULARY 10.8 negative band edge)"
-C1621,gaslab/data/gas_lab_ontology.yaml,553,2839fff9bb,,"evap_trim_fade_ratio: 0.5        # T-AUD-1068: the 2500 trim must be at most this fraction of the idle trim (answer 26:114: Ford GSB G0000017 -25 % idle to ~0 % at 2500; mass balance -18.8 % to -7.9 %, ratio 0.42; FFFT$06 total -25 % idle, -2 % at 3500)"
+C1619,gaslab/data/gas_lab_ontology.yaml,528,5ef6e876a9,,"maf_evap_trim_max: -12.0         # T-AUD-1060: on MAF_ONLY engines an idle total trim at or below this favours EVAP_CANISTER_SATURATED (answer 26:114, loaded canister idle trim -25 %, ECU authority -20 to -25 %; MAF meters EGR gas, trade lib Vacuum Tests 259-268); MAP or unknown keep EGR (26:133, SD engine LTFT <= -21.1 %)"
+C1620,gaslab/data/gas_lab_ontology.yaml,561,1efbd3bfed,,"evap_idle_trim_max: -12.0        # T-AUD-1068: idle total trim at or below this, fading at 2500, favours EVAP over generic rich states (answer 26:114, loaded canister idle cell -25 %, ECU authority -20 to -25 %; GAS_VOCABULARY 10.8 negative band edge)"
+C1621,gaslab/data/gas_lab_ontology.yaml,562,2839fff9bb,,"evap_trim_fade_ratio: 0.5        # T-AUD-1068: the 2500 trim must be at most this fraction of the idle trim (answer 26:114: Ford GSB G0000017 -25 % idle to ~0 % at 2500; mass balance -18.8 % to -7.9 %, ratio 0.42; FFFT$06 total -25 % idle, -2 % at 3500)"
+C1622,gaslab/data/gas_lab_ontology.yaml,116,1c419e076c,,"hc:  { min: 75,  max: 125 }    # external_research/answers/26.answer.md:41 (Walker, converter not lighting off, healthy engine)"
+C1623,gaslab/data/gas_lab_ontology.yaml,117,d0b3bb85da,,"co:  { min: 0.5, max: 0.9 }    # external_research/answers/26.answer.md:41; vocab: GAS_VOCABULARY §10.2 cat_not_lit_band"
+C1624,gaslab/data/gas_lab_ontology.yaml,118,79ea29f777,,"co2: { min: 13.5, max: 14.7 }  # external_research/answers/26.answer.md:41-42 (Walker 13.5-14.5; textbook before-cat 14.7)"
+C1625,gaslab/data/gas_lab_ontology.yaml,119,1de942b0e9,,"o2:  { min: 0.3, max: 0.7 }    # external_research/answers/26.answer.md:41-42; vocab: GAS_VOCABULARY §10.4 cat_not_lit_band"
+C1626,gaslab/data/gas_lab_ontology.yaml,120,17bdf8c2fe,,"nox: { min: 0,   max: 100 }    # vocab: GAS_VOCABULARY §10.5 normal_idle"
+C1627,gaslab/data/gas_lab_ontology.yaml,121,1304d78e9d,,"lambda: { min: 0.98, max: 1.02 }  # vocab: GAS_VOCABULARY §10.7 catalyst_light_off (closed loop)"
+C1628,gaslab/data/gas_lab_ontology.yaml,122,1155dc4897,,no_catalyst_trim_limit: 10.0     # as EXHAUST_AIR_LEAK_UPSTREAM fuel_trim_min: from 10 % the trim compensates a fault
