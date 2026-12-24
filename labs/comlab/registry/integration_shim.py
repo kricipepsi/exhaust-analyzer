@@ -1018,6 +1018,12 @@ def _lean_side(obs: _Observation) -> bool:
     return lambda_chem is not None and lambda_chem > 1.02
 
 
+def _ecu_reads_lean(obs: _Observation) -> bool:
+    """T-AUD-1101: the ECU adds fuel (a live trim at or past +10 %, the LC-001 edge) or stores P0171/P0174."""
+    trims = (obs.obd_pids.get(pid) for pid in ("longft1", "shrtft1", "longft2", "shrtft2"))
+    return any(v is not None and v >= 10.0 for v in trims) or bool({"P0171", "P0174"} & set(obs.dtcs))
+
+
 _GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
 
 
@@ -1124,6 +1130,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         return None
     # T-AUD-1100: the mirror case, a negative trim or P0172 against lean measured gas is a false-rich reading
     if rule.rule_id in _RICH_GAS_RULES and _lean_side(obs):
+        return None
+    # T-AUD-1101: rich gas while the ECU reads lean is a false-lean fault (EF-001, SF-002, EL-001); RM-002 still names the gas
+    if rule.rule_id == "RM-001" and _rich_side(obs) and _ecu_reads_lean(obs):
         return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
