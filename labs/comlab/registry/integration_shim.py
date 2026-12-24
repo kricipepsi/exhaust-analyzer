@@ -1025,6 +1025,15 @@ _RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
 # T-AUD-1105: MW-001 (worn rings, HC from 200 ppm); idle HC of real ring wear can be lower when it climbs at 2500 rpm.
 _OWN_ROW_RULES = frozenset({"CT-008", "MW-001"})
 
+_CAM_GAS_STATES = frozenset(
+    {
+        ChemistryState.CAM_TIMING_RETARDED_MAF,
+        ChemistryState.CAM_TIMING_RETARDED_MAP,
+        ChemistryState.CAM_TIMING_ADVANCED,
+        ChemistryState.CAM_TIMING_DIRECTION_UNKNOWN,
+    }
+)
+
 
 def _rich_side(obs: _Observation) -> bool:
     """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean-gas rule."""
@@ -1168,6 +1177,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         return None
     # T-AUD-1105: a stored cam-timing code names the cause of the same gas (CT-007), so the ring-wear rule steps back
     if rule.rule_id == "MW-001" and DTCRoutingTag.VVT_HISTORY in obs.dtc_routing_tags:
+        return None
+    # T-AUD-1113: gas that names a cam fault itself goes to its own rule (CT-001, 009, 010, 011); CT-007 knows no direction
+    if rule.rule_id == "CT-007" and obs.chemistry_state in _CAM_GAS_STATES:
         return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
