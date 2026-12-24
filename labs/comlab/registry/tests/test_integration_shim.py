@@ -105,10 +105,10 @@ def _minimal_rule(
 
 def test_shim_loads_all_16_rule_files() -> None:
     """Real-registry test. Constructing against the production rules dir
-    loads exactly 85 rules across the 16 expected family files (NS-005, T-COMA-3a; +SF-009 T-AUD-105; -CT-004 T-AUD-326; +CT-011 T-AUD-1063; -MW-006 T-AUD-1107; +LC-006 T-AUD-1114).
+    loads exactly 86 rules across the 16 expected family files (NS-005, T-COMA-3a; +SF-009 T-AUD-105; -CT-004 T-AUD-326; +CT-011 T-AUD-1063; -MW-006 T-AUD-1107; +LC-006 T-AUD-1114; +SF-010 T-AUD-1118).
     """
     router = RegistryV2Router()
-    assert len(router.rules) == 85
+    assert len(router.rules) == 86
     families_seen = {rule.fault_family.value for rule in router.rules}
     # 16 family files; sanity-check a few canonical members.
     assert "charging_system" in families_seen

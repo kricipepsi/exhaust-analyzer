@@ -27,7 +27,7 @@ def _verdict(state="TIMING_RETARDED", **dtc):
     ("dtc", "codes"),
     [
         ({"confirmed_dtcs": ["P0299"]}, "P0299"),
-        ({"confirmed_dtcs": ["P0507", "P0106"]}, "P0507, P0106"),
+        ({"confirmed_dtcs": ["P0507", "P0299"]}, "P0507, P0299"),
         ({"confirmed_dtcs": ["P0299"], "permanent_dtcs": ["P0299", "P2452"]}, "P0299, P2452"),
     ],
 )

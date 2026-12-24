@@ -506,6 +506,35 @@
         "OBD_VOCABULARY \u00a712.1",
         "DTC_VOCABULARY \u00a74"
       ]
+    },
+    {
+      "rule_id": "SF-010",
+      "fault_family": "sensor_fault",
+      "description": "MAP sensor fault reported by the ECU: a stored P0105-P0109 (circuit low, circuit high, or a reading that disagrees with the ECU estimate). The code-backed twin of SF-005 (T-AUD-1118). A wrong MAP signal can lean or enrich the mixture, so there is no gas row, and a gas rule that fires on its own evidence scores higher",
+      "chemistry_evidence": [],
+      "obd_evidence": [],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0105",
+            "P0106",
+            "P0107",
+            "P0108",
+            "P0109"
+          ],
+          "strategy": "any_match",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a715"
+        }
+      ],
+      "base_weight": 0.8,
+      "competition_group": "sensor_fault",
+      "passes_cases": [
+        "era2_010"
+      ],
+      "source_wiki_refs": [
+        "DTC_VOCABULARY \u00a715"
+      ]
     }
   ]
 }
