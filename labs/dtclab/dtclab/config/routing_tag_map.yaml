@@ -15,9 +15,8 @@ entries:
     source_wiki: "DTC_VOCABULARY.md §15"
 
   # --- MAP / BARO circuit ---
-  - patterns: ["^P010[5-9]$"]
-    tag: LEAN_HISTORY
-    source_wiki: "DTC_VOCABULARY.md §15"
+  # P0105-P0109 carry no tag (T-AUD-1115): a wrong MAP signal can lean or enrich the mixture, so the code is no
+  # evidence of a lean one. The code itself still reaches the rules.
 
   # --- IAT circuit ---
   - patterns: ["^P011[0-5]$"]
