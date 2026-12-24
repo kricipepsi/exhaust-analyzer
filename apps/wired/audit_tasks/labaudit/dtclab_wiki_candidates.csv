@@ -309,7 +309,7 @@ C0307,wiki/05_fuel_air_metering.md,109,8275313b59,,**P0100** through **P0104** R
 C0308,wiki/05_fuel_air_metering.md,110,765b7def1b,,**P0101** ROUTES_TO **DTCRoutingTag.LEAN_HISTORY**
 C0309,wiki/05_fuel_air_metering.md,111,c03725b8aa,,**P0102** ROUTES_TO **DTCRoutingTag.LEAN_HISTORY**
 C0310,wiki/05_fuel_air_metering.md,112,31f21658ff,,**P0103** ROUTES_TO **DTCRoutingTag.LEAN_HISTORY**
-C0311,wiki/05_fuel_air_metering.md,113,36bcf0aac7,,**P0106** ROUTES_TO **DTCRoutingTag.LEAN_HISTORY**
+C0311,wiki/05_fuel_air_metering.md,113,e5a8989361,,"**P0106** ROUTES_TO no tag (MAP signal fault, lean or rich; T-AUD-1115)"
 C0312,wiki/05_fuel_air_metering.md,114,2ae11fe99a,,**P0113** ROUTES_TO **DTCRoutingTag.LEAN_HISTORY**
 C0313,wiki/05_fuel_air_metering.md,115,9a4d59a307,,**P0116** ROUTES_TO **DTCRoutingTag.THERMAL_HISTORY**
 C0314,wiki/05_fuel_air_metering.md,116,f6abe0ca8b,,**P0121** ROUTES_TO **DTCRoutingTag.LEAN_HISTORY**
