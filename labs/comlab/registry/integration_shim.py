@@ -1008,6 +1008,12 @@ def _rich_side(obs: _Observation) -> bool:
     return lambda_chem is not None and lambda_chem < 0.98
 
 
+def _lean_side(obs: _Observation) -> bool:
+    """T-AUD-1098: gaslab lambda_chem above 1.02 (lean of the healthy window 0.98-1.02), the mirror of ``_rich_side``."""
+    lambda_chem = obs.obd_pids.get("lambda_chem")
+    return lambda_chem is not None and lambda_chem > 1.02
+
+
 _GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
 
 
@@ -1257,6 +1263,8 @@ def _speaks_alone(rule: Rule, obs: _Observation) -> bool:
         return any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
     if rule.rule_id in ("EL-001", "RM-001"):  # rich gas is the second fact: false lean (T-AUD-1085) or a rich mixture
         return _rich_side(obs)
+    if rule.rule_id == "LC-001":  # T-AUD-1098: lean gas and a positive trim agree
+        return _lean_side(obs)
     return False
 
 

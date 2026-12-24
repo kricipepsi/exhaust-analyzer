@@ -38,6 +38,8 @@ _LONE = [
     ("MF-003", {"longft1": -12.0}),
     ("EL-001", {"longft1": 12.0}),
     ("RM-001", {"longft1": -12.0, "lambda_chem": 0.98}),
+    ("LC-001", {"longft1": 12.0, "lambda_chem": 1.02}),
+    ("LC-001", {"longft1": 12.0}),
 ]
 
 
@@ -64,6 +66,7 @@ def test_lone_weak_row_fires_nothing(rules, rule_id, pids, chem) -> None:
         ("MF-001", {"hc": 1000.0, "o2": 1.2}, 0.901),  # T-AUD-1095
         ("EL-001", {"longft1": 12.0, "lambda_chem": 0.97}, 0.901),  # T-AUD-1085
         ("RM-001", {"longft1": -12.0, "lambda_chem": 0.97}, 0.95),  # rich gas and a negative trim
+        ("LC-001", {"longft1": 10.0, "lambda_chem": 1.021}, 0.90),  # T-AUD-1098: lean gas and a positive trim
     ],
 )
 def test_second_piece_of_evidence_fires(rules, rule_id, kw, score) -> None:
