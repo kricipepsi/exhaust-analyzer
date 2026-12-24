@@ -43,3 +43,4 @@ def test_zero_trims_alone_fire_nothing(ef003, pids) -> None:
 def test_zero_trims_with_evidence_fire(ef003, kw, score) -> None:
     """PIN: an ECU code or a lambda gap past 0.05 still fires EF-003."""
     assert _score_rule(ef003, _obs(**kw)) == pytest.approx(score)
+    assert _prune_attribution(ef003, _obs(**kw)) is None

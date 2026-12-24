@@ -72,3 +72,4 @@ def test_lone_weak_row_fires_nothing(rules, rule_id, pids, chem) -> None:
 def test_second_piece_of_evidence_fires(rules, rule_id, kw, score) -> None:
     """PIN: one weak row plus anything else, or a ruling that it speaks alone, still fires."""
     assert _score_rule(rules[rule_id], _obs(**kw)) == pytest.approx(score)
+    assert _prune_attribution(rules[rule_id], _obs(**kw)) is None
