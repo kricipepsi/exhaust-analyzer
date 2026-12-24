@@ -1363,6 +1363,9 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     """
     if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
         return not (_lone_weak_row(rule, obs) or _zero_trims_alone(rule, obs))
+    # T-AUD-1110: P0606 (EF-004's GATING row) is the ECU reporting its own internal fault; healthy gas does not contradict it
+    if rule.rule_id == "EF-004":
+        return True
     normal = ChemistryState.NORMAL_OPERATION  # the healthy reading is a row, never evidence of a fault
     rows = [(e.tier, e.state is not normal and _check_chemistry_evidence(e, obs), None) for e in rule.chemistry_evidence]
     rows += [(e.tier, _check_obd_evidence(e, obs), None) for e in rule.obd_evidence]
