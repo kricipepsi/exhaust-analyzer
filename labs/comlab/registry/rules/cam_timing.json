@@ -214,7 +214,7 @@
     {
       "rule_id": "CT-007",
       "fault_family": "cam_timing",
-      "description": "VVT-DTC bridge for shared bad-combustion chemistry: GASLab can emit INCOMPLETE_COMBUSTION, SAMPLE_INVALID, or VVT_FAILURE on cam timing cases that carry P0011/P0012. The VVT DTC is GATING so this rule cannot fire on generic misfire-like chemistry without cam timing evidence. FT-10",
+      "description": "VVT-DTC bridge for shared bad-combustion chemistry: GASLab can emit INCOMPLETE_COMBUSTION, SAMPLE_INVALID, or VVT_FAILURE on cam timing cases that carry P0011/P0012 or a crank/cam correlation code (P0016-P0019, T-AUD-1113). The DTC is GATING so this rule cannot fire on generic misfire-like chemistry without cam timing evidence. FT-10",
       "chemistry_evidence": [
         {
           "state": "INCOMPLETE_COMBUSTION",
@@ -254,7 +254,11 @@
         {
           "dtc_codes": [
             "P0011",
-            "P0012"
+            "P0012",
+            "P0016",
+            "P0017",
+            "P0018",
+            "P0019"
           ],
           "strategy": "any_match",
           "tier": "GATING",
