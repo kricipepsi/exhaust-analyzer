@@ -1286,3 +1286,4 @@ W1838,DESIGN_PARAMETER,,,T-AUD-1071,"Limit from GAS_VOCABULARY 10.5 normal_idle.
 W1839,DESIGN_PARAMETER,,,T-AUD-1071,Closed-loop band of GAS_VOCABULARY 10.7 catalyst_light_off. It holds the source band 0.995-1.005 (26.answer.md:41) and the computed lambda of the box corners.
 W1840,DESIGN_PARAMETER,,,T-AUD-1071,"Same cut as EXHAUST_AIR_LEAK_UPSTREAM fuel_trim_min 10.0: from 10 % the trim compensates a fault, so stoichiometric gas is no proof of health."
 CK1686,DESIGN_PARAMETER,,,T-AUD-1092,"Same edge as the C2 total trim (CK0283, T-AUD-345): between the 10 % single-trim edge and the 20 % total that S029 still calls normal. Past it the tool withholds the healthy verdict; it names no fault."
+CK1688,DESIGN_PARAMETER,,,T-AUD-1098,"Top of the healthy window 0.98-1.02, the mirror of CK1647: past it a positive trim and the gas agree on lean."
