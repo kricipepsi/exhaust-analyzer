@@ -360,6 +360,8 @@ class OBDLiveDataPayload(BaseModel):
     normalized_obd_lambda: float | None = Field(
         default=None, ge=0.7, le=1.3  # wiki: 02_lab_input_contract.md §2
     )  # lld: §3.2 — None when OBD channel absent (legacy/Euro 1-2 no-OBD sessions)
+    o2_reading_is_zone: bool = False
+    # consumer: perception_contradiction.detect — True when OBD lambda comes from a narrowband / NB-sim zone mapping
     rpm_state_bucket: EngineStateBucket
     trim_analytics_gate: TrimAnalyticsGate
     fuel_system_status: FuelSystemStatus | None = None

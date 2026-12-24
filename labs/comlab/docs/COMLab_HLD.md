@@ -281,7 +281,10 @@ This pipeline is the HLD-level expansion of
    `comlab/core/perception_contradiction.py` (T-FX-6). Divergence beyond
    the active era's `lambda_tolerance`, with near-normal gas chemistry
    (Lambda Truth filter: 0.90 ≤ `lambda_chem` ≤ 1.10), surfaces an
-   `O2_SENSOR_BIASED_LOW` or `O2_SENSOR_BIASED_HIGH` verdict. The signed
+   `O2_SENSOR_BIASED_LOW` or `O2_SENSOR_BIASED_HIGH` verdict. A zone-mapped
+   reading (narrowband or NB-sim volts) gives a verdict only when the gas is on
+   the opposite side of stoichiometric (OBDLab wiki, sensor bias detection
+   rule). The signed
    delta and bias verdict populate `PerformanceAnalytics.lambda_perception_delta`
    and `o2_sensor_bias_verdict`. Inert when no OBD lambda is present (no-OBD
    sessions fall back to GASLab measured λ per T-FX-7).

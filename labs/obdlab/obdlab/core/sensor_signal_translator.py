@@ -34,6 +34,7 @@ from obdlab.schemas.vocabulary import (
     NodeMAFStatus,
     NodeMAPStatus,
     O2FailureMode,
+    O2NormalizationMode,
     RpmStateBucket,
     VEValidity,
 )
@@ -158,9 +159,10 @@ class SensorSignalTranslator:
         if analytics_frozen:
             # wiki: OBDLab_KG_Wiki.md §4.1 — FREEZE blocks ALL downstream trim, lambda, VE analytics; no made-up λ
             normalized_lambda: float | None = None
+            o2_normalization_mode: O2NormalizationMode | None = None
             o2_failure_mode_result: O2FailureMode = O2FailureMode.NO_FAULT
         else:
-            normalized_lambda, _, o2_failure_mode_result = self._o2_normalizer.normalize(
+            normalized_lambda, o2_normalization_mode, o2_failure_mode_result = self._o2_normalizer.normalize(
                 sanitized, dna_view,
             )
 
@@ -259,6 +261,7 @@ class SensorSignalTranslator:
             per_bank_trim_delta=per_bank_trim_delta,
             normalized_obd_lambda=normalized_lambda,
             lambda_perception_delta=lambda_perception_delta,
+            o2_normalization_mode=o2_normalization_mode,
             ve_pct=ve_pct_val,
             ve_validity=ve_validity,
             trim_analytics_gate=trim_gate,

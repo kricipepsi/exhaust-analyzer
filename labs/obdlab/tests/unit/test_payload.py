@@ -61,7 +61,7 @@ def test_canonical_construction_round_trip():
         "shrtft1", "longft1", "shrtft2", "longft2",
         "total_trim_correction_delta", "total_trim_correction_delta_b2",
         "per_bank_trim_delta",
-        "normalized_obd_lambda", "lambda_perception_delta",
+        "normalized_obd_lambda", "lambda_perception_delta", "o2_normalization_mode",
         "ve_pct", "ve_validity", "trim_analytics_gate",
         "maf_status", "map_status", "o2_failure_mode",
         "fuel_system_status", "freeze_frame_pids",

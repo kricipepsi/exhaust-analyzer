@@ -17,6 +17,7 @@ from obdlab.schemas.vocabulary import (
     NodeMAFStatus,
     NodeMAPStatus,
     O2FailureMode,
+    O2NormalizationMode,
     RpmStateBucket,
     TrimAnalyticsGate,
     VEValidity,
@@ -78,6 +79,9 @@ class OBDLivePayload(BaseModel):
 
     lambda_perception_delta: float | None = None
     # perception delta = normalized_obd_lambda - commanded_lambda (PID 0x44); null when not wideband/0x44
+
+    o2_normalization_mode: O2NormalizationMode | None = None
+    # wiki: §6.3 / §11 — O2 normalisation mode; None when analytics are frozen (§4.1)
 
     ve_pct: float = Field(ge=0.0, le=200.0)  # design parameter, no wiki source (T-AUD-706) — max 200 to accommodate thermal shock steam overshoot
     # wiki: OBDLab_KG_Wiki.md §10.1 — calculated volumetric efficiency; 0.0 sentinel when analytics frozen: design parameter, no wiki source (T-AUD-706)
