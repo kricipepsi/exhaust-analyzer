@@ -39,14 +39,18 @@ def test_nox_row_fires(cf001) -> None:
 
 
 @pytest.mark.parametrize(
-    "extra",
-    [{"dtcs": ["P0420"]}, {"pending": ["P0430"]}, {"state": ChemistryState.CATALYST_OVERWHELMED}],
+    ("extra", "score"),
+    [
+        ({"dtcs": ["P0420"]}, 0.951),
+        ({"pending": ["P0430"]}, 0.901),
+        ({"state": ChemistryState.CATALYST_OVERWHELMED}, 1.0),
+    ],
 )
-def test_own_evidence_keeps_the_co2_reading(cf001, extra) -> None:
-    """PIN: a catalyst code or the DEFINITIVE chemistry row still fires the rule on low-CO2 gas."""
-    assert _score_rule(cf001, _obs({"co2": 13.0}, **extra)) is not None
+def test_own_evidence_keeps_the_co2_reading(cf001, extra, score) -> None:
+    """PIN: a catalyst code or the DEFINITIVE chemistry row still fires the rule on low-CO2 gas, at the base score."""
+    assert _score_rule(cf001, _obs({"co2": 13.0}, **extra)) == pytest.approx(score)
 
 
 def test_failing_catalyst_index_still_boosts(cf001) -> None:
     """PIN: a failing C2 index is catalyst evidence of its own."""
-    assert _score_rule(cf001, _obs({"co2": 13.0, "catalyst_index_ratio": 0.9})) is not None
+    assert _score_rule(cf001, _obs({"co2": 13.0, "catalyst_index_ratio": 0.9})) == pytest.approx(1.0)
