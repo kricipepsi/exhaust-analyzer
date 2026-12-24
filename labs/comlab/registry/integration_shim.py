@@ -1007,6 +1007,21 @@ def _rich_side(obs: _Observation) -> bool:
     return lambda_chem is not None and lambda_chem < 0.98
 
 
+_GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
+
+
+def _misfire_gas(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-1095: a dead cylinder pumps out its fuel and its air, so HC and O2 rise together.
+
+    High HC alone is also rich gas, a worn engine or a car without a catalyst; high O2 alone is also lean gas or an
+    exhaust leak. Only HC at the gross-misfire floor speaks for itself (an EGR-diluted misfire keeps O2 low).
+    """
+    hc = obs.obd_pids.get("hc")
+    if hc is not None and hc >= _GROSS_MISFIRE_HC_PPM:
+        return True
+    return all(_check_obd_evidence(e, obs) for e in rule.obd_evidence)
+
+
 def _override_boost(rule: Rule, obs: _Observation) -> float | None:
     """Return the C2-C9 override score: the raw score + 0.10, clamped at 1.0.
 
@@ -1088,6 +1103,8 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         return None
     # T-AUD-1085: a high trim is only the ECU's belief; rich measured gas rules out a lean-gas fault
     if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):
+        return None
+    if rule.rule_id == "MF-001" and not _has_own_strong_evidence(rule, obs) and not _misfire_gas(rule, obs):
         return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)

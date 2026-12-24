@@ -36,7 +36,7 @@ def test_rich_reading_stores_no_compensated_rich_result() -> None:
     ("dtc", "fault_code", "confidence"),
     [
         (mock_dtc_lab.fuel_system_rich(), "RM-001", 1.0),
-        (mock_dtc_lab.no_codes(), "MF-001", 0.901),  # T-AUD-1091: was CF-001 on low CO2 alone
+        (mock_dtc_lab.no_codes(), "CF-003", 0.85),  # T-AUD-1095: was MF-001 on HC alone; CF-003 on CO2 alone is T-AUD-1096
     ],
 )
 def test_rich_reading_verdict_unchanged(dtc: dict, fault_code: str, confidence: float) -> None:

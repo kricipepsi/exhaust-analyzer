@@ -14,7 +14,7 @@ ROUTED_CASES = (
 )
 
 KNOWN_BLOCKED_CASES = (
-    ("MW-008", "MF-001"),  # T-AUD-1091: was CF-001 on low CO2 alone; HC 610 ppm fires MF-001
+    ("MW-008", "CF-003"),  # T-AUD-1095: was MF-001 on HC alone; CO2 10.0 % alone fires CF-003 (T-AUD-1096)
 )
 
 
@@ -53,4 +53,4 @@ def test_pcv_captures_gaslab_chemical_state() -> None:
     gas_output = _run_gaslab(raw_inputs["gas"], _build_fallback_vin_dna(raw_inputs["vin"]))
 
     assert gas_output.chemical_state == "INCOMPLETE_OXIDATION"
-    assert diagnose(raw_inputs).diagnostic_verdict.fault_code == "MF-001"
+    assert diagnose(raw_inputs).diagnostic_verdict.fault_code == "CF-003"  # T-AUD-1095: was MF-001 on HC alone
