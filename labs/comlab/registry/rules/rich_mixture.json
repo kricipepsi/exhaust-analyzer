@@ -43,6 +43,7 @@
         }
       ],
       "base_weight": 0.9,
+      "shim_conditions": ["_RICH_GAS_RULES", "_score_rule", "_speaks_alone"],
       "competition_group": "rich_mixture",
       "passes_cases": [
         "CSV-018",
@@ -84,6 +85,7 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": ["_RICH_GAS_RULES", "_speaks_alone"],
       "competition_group": "rich_mixture",
       "confidence_ceiling": 0.8,
       "passes_cases": [
@@ -118,6 +120,7 @@
         }
       ],
       "base_weight": 0.7,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "rich_mixture",
       "confidence_ceiling": 0.75,
       "passes_cases": [
@@ -167,6 +170,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_RICH_GAS_RULES", "_score_rule"],
       "competition_group": "rich_mixture",
       "precondition": "gdi_equipped: true",
       "passes_cases": [

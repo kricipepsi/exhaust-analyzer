@@ -35,6 +35,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "perception_flag": "O2_SENSOR_BIASED_HIGH",
       "passes_cases": [
@@ -81,6 +82,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "perception_flag": "O2_SENSOR_BIASED_LOW",
       "passes_cases": [
@@ -243,6 +245,7 @@
         }
       ],
       "base_weight": 0.65,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "confidence_ceiling": 0.8,
       "passes_cases": [
@@ -420,6 +423,7 @@
         }
       ],
       "base_weight": 0.76,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "confidence_ceiling": 0.88,
       "passes_cases": [

@@ -43,6 +43,7 @@
         }
       ],
       "base_weight": 0.851,
+      "shim_conditions": ["_score_rule", "_speaks_alone"],
       "competition_group": "catalyst_failure",
       "passes_cases": [
         "REAL-005",
@@ -306,6 +307,7 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "catalyst_failure",
       "perception_flag": "perception_only",
       "passes_cases": [
@@ -353,6 +355,7 @@
         }
       ],
       "base_weight": 0.6,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "catalyst_failure",
       "confidence_ceiling": 0.75,
       "passes_cases": [

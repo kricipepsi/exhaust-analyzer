@@ -272,6 +272,13 @@ class Rule(BaseModel):
     source_wiki_refs: list[str] = Field(
         default_factory=list, description="Wiki sources for this rule's thresholds"
     )
+    shim_conditions: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Pointer only (T-AUD-1116): the names in integration_shim.py that add a condition to this rule by its ID. "
+            "Search them for the rule ID. No code reads this; a test keeps it equal to the shim"
+        ),
+    )
 
     model_config: ClassVar[ConfigDict] = {"extra": "forbid"}
 

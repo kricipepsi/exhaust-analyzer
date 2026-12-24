@@ -44,6 +44,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_c3_ef_gates"],
       "competition_group": "ecu_fault",
       "confidence_ceiling": 0.9,
       "precondition": "longft1 and shrtft1 prefer live OBD (OBDLivePayload), fall back to freeze-frame",
@@ -104,6 +105,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_c3_ef_gates"],
       "competition_group": "ecu_fault",
       "confidence_ceiling": 0.9,
       "precondition": "longft1 and shrtft1 prefer live OBD (OBDLivePayload), fall back to freeze-frame",
@@ -178,6 +180,7 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": ["_c3_ef_gates", "_zero_trims_alone"],
       "competition_group": "ecu_fault",
       "confidence_ceiling": 0.85,
       "precondition": "longft1 and shrtft1 prefer live OBD (OBDLivePayload), fall back to freeze-frame",
@@ -228,6 +231,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_strict_support"],
       "competition_group": "ecu_fault",
       "passes_cases": [
         "CSV-072",

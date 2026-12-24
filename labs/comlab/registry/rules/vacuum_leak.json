@@ -40,6 +40,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "vacuum_leak",
       "confidence_ceiling": 0.85,
       "passes_cases": [
@@ -93,6 +94,7 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "vacuum_leak",
       "confidence_ceiling": 0.8,
       "passes_cases": [
@@ -142,6 +144,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "vacuum_leak",
       "confidence_ceiling": 0.9,
       "passes_cases": [

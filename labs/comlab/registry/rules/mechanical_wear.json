@@ -33,6 +33,7 @@
       ],
       "dtc_evidence": [],
       "base_weight": 0.8,
+      "shim_conditions": ["_OWN_ROW_RULES", "_score_rule"],
       "competition_group": "mechanical_wear",
       "passes_cases": [
         "MECH-001",

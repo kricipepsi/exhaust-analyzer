@@ -54,6 +54,7 @@
         }
       ],
       "base_weight": 0.851,
+      "shim_conditions": ["_score_rule", "_speaks_alone"],
       "competition_group": "misfire",
       "passes_cases": [
         "CSV-101",
@@ -131,6 +132,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_LEAN_GAS_RULES"],
       "competition_group": "misfire",
       "passes_cases": [
         "EXP-N021",
@@ -197,6 +199,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_RICH_GAS_RULES"],
       "competition_group": "misfire",
       "passes_cases": [
         "PDF-4G-02",

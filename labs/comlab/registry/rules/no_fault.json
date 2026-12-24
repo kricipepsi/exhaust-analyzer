@@ -76,6 +76,7 @@
         }
       ],
       "base_weight": 0.93,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "no_fault",
       "confidence_ceiling": 0.93,
       "passes_cases": [
@@ -173,6 +174,7 @@
         }
       ],
       "base_weight": 0.96,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "no_fault",
       "confidence_ceiling": 0.96,
       "passes_cases": [

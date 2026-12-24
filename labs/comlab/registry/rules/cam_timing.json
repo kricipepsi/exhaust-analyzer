@@ -266,6 +266,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "cam_timing",
       "passes_cases": [
         "CSV-115",
@@ -331,6 +332,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_OWN_ROW_RULES"],
       "competition_group": "cam_timing",
       "passes_cases": [
         "MECH-004"

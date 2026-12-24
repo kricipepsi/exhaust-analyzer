@@ -40,6 +40,7 @@
         }
       ],
       "base_weight": 0.851,
+      "shim_conditions": ["_score_rule", "_speaks_alone"],
       "competition_group": "exhaust_leak",
       "passes_cases": [
         "CSV-095",
@@ -119,6 +120,7 @@
         }
       ],
       "base_weight": 0.65,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "exhaust_leak",
       "confidence_ceiling": 0.8,
       "passes_cases": [

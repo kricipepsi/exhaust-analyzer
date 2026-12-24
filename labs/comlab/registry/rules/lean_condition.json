@@ -59,6 +59,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule", "_speaks_alone"],
       "competition_group": "lean_condition",
       "passes_cases": [
         "CSV-016",
@@ -105,6 +106,7 @@
         }
       ],
       "base_weight": 0.91,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "lean_condition",
       "passes_cases": [
         "REAL-002",
@@ -157,6 +159,7 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "lean_condition",
       "passes_cases": [
         "CASE-027",
