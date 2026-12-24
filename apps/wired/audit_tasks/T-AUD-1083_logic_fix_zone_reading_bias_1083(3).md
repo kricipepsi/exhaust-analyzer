@@ -102,7 +102,8 @@ A healthy engine whose narrowband sensor voltage reads 0.66 V or 0.75 V at the m
   in the format of the existing rows. The two R4 constants copy the shape of claims `CK0139` and `CK0140` (class
   `DIAGNOSTIC_THRESHOLD`, citation `wiki: OBDLab_KG_Wiki.md §11.4`) and also get a row each in `crosscheck_comlab.csv`
   with verdict `CODE_ONLY` and the note `OBDLab wiki 11.4, OW0157` (1.05) or `OW0155` (0.97). Any other listed line is
-  `NON_DOMAIN` when it holds no physical value.
+  `NON_DOMAIN` when it holds no physical value. When the sweep reports a facts line, run
+  `(cd labs/gaslab/audit_tasks/wikiaudit/facts && $PY -I facts.py build)`; do not edit its output by hand.
 
 ### First action ###
 ```bash
@@ -164,6 +165,8 @@ Expected: `checked`, and no `MISSING` line.
 - `repo/apps/wired/audit_tasks/codeaudit/crosscheck_wired.csv` (MODIFY: R7)
 - `repo/apps/wired/audit_tasks/labaudit/comlab_docs_candidates.csv` (MODIFY: R7)
 - `repo/apps/wired/audit_tasks/labaudit/comlab_docs_claims.csv` (MODIFY: R7)
+- `repo/labs/gaslab/audit_tasks/wikiaudit/FACTS.csv` (MODIFY: R7, `facts.py build` only)
+- `repo/labs/gaslab/audit_tasks/wikiaudit/FACT_MEMBERS.csv` (MODIFY: R7, `facts.py build` only)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-1083.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-1083.md` (CREATE)
 
