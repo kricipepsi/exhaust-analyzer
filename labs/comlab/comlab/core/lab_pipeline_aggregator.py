@@ -426,6 +426,11 @@ class LabPipelineAggregator:
                 else None
             ),
             enable_vpwr_gate=self._enable_vpwr_gate,
+            reading_is_zone=(
+                request.obd_live_data.o2_reading_is_zone
+                if request.obd_live_data is not None
+                else False
+            ),
         )
 
         # -- Symptom routing (with optional Stage-A fatal gates) --

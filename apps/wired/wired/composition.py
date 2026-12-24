@@ -80,6 +80,7 @@ from obdlab.schemas.dna_view import (
 from obdlab.schemas.dna_view import (
     VinConfidence as OBDVinConfidence,
 )
+from obdlab.schemas.vocabulary import O2NormalizationMode
 from symptomlab import SymptomValidationError
 from symptomlab import resolve as resolve_symptom
 from vinlab import VINDecodeError, VinDNA
@@ -742,6 +743,11 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: fault_atlas_router SF-006 evidence
         normalized_obd_lambda=obd_payload.normalized_obd_lambda,
         # consumer: perception_contradiction cross-check vs lambda_chem
+        o2_reading_is_zone=obd_payload.o2_normalization_mode in (
+            O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA,
+            O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA,
+        ),
+        # consumer: perception_contradiction.detect — zone-mapped reading bias suppression
         rpm_state_bucket=EngineStateBucket(_enum_value(obd_payload.rpm_state_bucket)),
         # consumer: fault_atlas_router evidence weighting per operating regime
         trim_analytics_gate=TrimAnalyticsGate(_enum_value(obd_payload.trim_analytics_gate)),
