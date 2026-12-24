@@ -41,3 +41,24 @@ def test_non_starter_text_is_unchanged() -> None:
     green, _info, text = _show(non_starter=True)
     assert GREEN not in green
     assert "No confident non-start verdict:" in text and "NS-NO-RULE —" in text
+
+
+def test_stored_code_is_named_on_the_page() -> None:
+    """T-AUD-1109: the result page names the stored code and does not ask for codes that were entered."""
+    from streamlit.testing.v1 import AppTest
+
+    out = _translate_to_output(None, {}, False, False, ("P0299",))
+    out["diagnostic_verdict"].update(abstained=True, abstain_reason="no_rule")
+    at = AppTest.from_file(str(APP), default_timeout=120)
+    at.session_state["diagnose_result"] = OrchestratorFinalUIOutput(**out)
+    at.run()
+    assert not at.exception
+    text = " ".join(str(e.value) for e in [*at.info, *at.caption, *at.markdown])
+    assert "but the ECU stored P0299" in text and "Start with the stored codes (P0299)" in text
+    assert "add the fuel trims and stored DTCs" not in text
+
+
+def test_advice_is_shown_except_on_healthy_gas() -> None:
+    """T-AUD-1109: an abstained page says what to do next; the healthy no-rule page asks for nothing."""
+    assert "add the fuel trims and stored DTCs" in _show()[2]
+    assert "No repair action required" not in _show(reads_healthy=True)[2]

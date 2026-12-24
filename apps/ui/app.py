@@ -999,6 +999,8 @@ with col_verdict:
                 heading, reason_str, card_title = no_rule_texts(verdict, analytics.severity_level)
                 st.info(f"ℹ️ {heading}")
                 st.caption(f"Reason: {reason_str}")
+                if analytics.severity_level != "OPTIMAL_HEALTH":  # T-AUD-1109: what to do next; healthy gas needs nothing
+                    st.write(verdict.actionable_remediation)
             else:
                 card_title = f"{verdict.fault_code} — {verdict.fault_name}"
                 st.info("ℹ️ No single confident verdict — top candidates:")

@@ -159,6 +159,20 @@ _UNKNOWN_REMEDIATION: str = (
     "Check the probe and the sample line, repeat the gas reading on a warm engine, and add the fuel trims and stored DTCs."
 )
 
+
+
+def _unknown_text(stored_codes: tuple[str, ...]) -> tuple[str, str]:
+    """T-AUD-1109: headline and advice when no rule fires. A stored code is named, never asked for again."""
+    if not stored_codes:
+        return _UNKNOWN_NAME, _UNKNOWN_REMEDIATION
+    codes = ", ".join(stored_codes)
+    return (
+        f"{_UNKNOWN_NAME}, but the ECU stored {codes}",
+        f"Start with the stored codes ({codes}): test the circuit or part that each code names. "
+        "Then repeat the gas reading on a warm engine.",
+    )
+
+
 # T-COMA-1 (F-C1-7): a will_not_start session that no non_starter rule matches abstains with this verdict.
 NON_STARTER_NO_RULE_CODE: str = "NS-NO-RULE"  # consumer: fault_atlas_router.py route() abstain "no_rule"
 _NON_STARTER_NO_RULE_NAME: str = "Engine does not start: no non-start rule matches the inputs"
@@ -1671,13 +1685,14 @@ def _translate_to_output(
     payload: dict[str, Any],
     non_starter_gate: bool = False,
     reads_healthy: bool = False,
+    stored_codes: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Build a v1-shaped ``OrchestratorFinalUIOutput`` dict.
 
     On no-fire, matches v1's no-fault sentinel (``fault_atlas_router.py``
     L806-836): ``fault_code = "OPTIMAL_HEALTH"``, ``fault_family = "no_fault"``,
     ``severity_level = "OPTIMAL_HEALTH"``. Without ``reads_healthy`` the severity is
-    ``NOT_ASSESSED`` and the text claims no health (T-AUD-1094). On no-fire under the non_starter
+    ``NOT_ASSESSED``, the text claims no health (T-AUD-1094) and names ``stored_codes`` (T-AUD-1109). On no-fire under the non_starter
     family gate (T-COMA-1), returns the ``NS-NO-RULE`` verdict instead, which
     COMLab marks abstained with reason ``no_rule``. Returns a plain dict; reconstruction
     into the Pydantic ``OrchestratorFinalUIOutput`` happens at the COMLab
@@ -1725,15 +1740,16 @@ def _translate_to_output(
         mechanical_failure_mode = _NON_STARTER_NO_RULE_NAME
         ui_remediation_steps = [_NON_STARTER_NO_RULE_REMEDIATION]
     elif winner is None:
-        headline = _NO_FAULT_HEADLINE if reads_healthy else _UNKNOWN_NAME
+        unknown_name, unknown_remediation = _unknown_text(stored_codes)
+        headline = _NO_FAULT_HEADLINE if reads_healthy else unknown_name
         verdict = {
             "is_fault_detected": False,
             "fault_code": _NO_FAULT_FAULT_CODE,
-            "fault_name": _NO_FAULT_FAULT_NAME if reads_healthy else _UNKNOWN_NAME,
+            "fault_name": _NO_FAULT_FAULT_NAME if reads_healthy else unknown_name,
             "fault_family": _NO_FAULT_FAMILY,
             "display_headline": headline,
             "confidence_score": 0.0,
-            "actionable_remediation": _NO_FAULT_REMEDIATION if reads_healthy else _UNKNOWN_REMEDIATION,
+            "actionable_remediation": _NO_FAULT_REMEDIATION if reads_healthy else unknown_remediation,
             "differential_siblings": [],
         }
         severity = _NO_FAULT_SEVERITY if reads_healthy else _UNKNOWN_SEVERITY
@@ -1747,7 +1763,7 @@ def _translate_to_output(
             "confidence": 0.0,
         }
         mechanical_failure_mode = (
-            "No fault detected — all diagnostics within specification" if reads_healthy else _UNKNOWN_NAME
+            "No fault detected — all diagnostics within specification" if reads_healthy else unknown_name
         )
         ui_remediation_steps = ["Continue routine maintenance"] if reads_healthy else []
     else:
@@ -1933,7 +1949,8 @@ class RegistryV2Router:
             "winner_rule_id": winner[0].rule_id if winner is not None else "__NONE__",
         }
         reported = (winner[0], min(winner[1], caps[winner[0].rule_id])) if winner is not None else None
-        return _translate_to_output(reported, payload, non_starter_gate, _reads_healthy(obs)), diagnostics
+        stored_codes = tuple(dict.fromkeys([*obs.dtcs, *obs.permanent_dtcs]))
+        return _translate_to_output(reported, payload, non_starter_gate, _reads_healthy(obs), stored_codes), diagnostics
 
     def render_ranked_rule(
         self,
