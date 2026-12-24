@@ -111,6 +111,15 @@ faults:
       o2:  { min: 0.0, max: 0.5 }    # vocab: GAS_VOCABULARY §10.4 normal_post_cat; T-AUD-372
       nox: { min: 0,   max: 50 }     # vocab: GAS_VOCABULARY §10.5 normal_idle; T-AUD-358
       lambda: { min: 0.97, max: 1.03 }  # vocab: GAS_VOCABULARY §10.7 catalyst_peak_efficiency; T-AUD-369
+    # T-AUD-1071: healthy closed-loop engine without a catalyst; read by rule_engine._matching_fault_candidates only
+    signature_no_catalyst:
+      hc:  { min: 75,  max: 125 }    # external_research/answers/26.answer.md:41 (Walker, converter not lighting off, healthy engine)
+      co:  { min: 0.5, max: 0.9 }    # external_research/answers/26.answer.md:41; vocab: GAS_VOCABULARY §10.2 cat_not_lit_band
+      co2: { min: 13.5, max: 14.7 }  # external_research/answers/26.answer.md:41-42 (Walker 13.5-14.5; textbook before-cat 14.7)
+      o2:  { min: 0.3, max: 0.7 }    # external_research/answers/26.answer.md:41-42; vocab: GAS_VOCABULARY §10.4 cat_not_lit_band
+      nox: { min: 0,   max: 100 }    # vocab: GAS_VOCABULARY §10.5 normal_idle
+      lambda: { min: 0.98, max: 1.02 }  # vocab: GAS_VOCABULARY §10.7 catalyst_light_off (closed loop)
+    no_catalyst_trim_limit: 10.0     # as EXHAUST_AIR_LEAK_UPSTREAM fuel_trim_min: from 10 % the trim compensates a fault
 
   # --- §7.2 ----------------------------------------------------------------
   RICH_MIXTURE:

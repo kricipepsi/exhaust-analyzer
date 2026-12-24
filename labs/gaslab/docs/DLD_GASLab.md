@@ -218,7 +218,7 @@ Step 2: _definitive_match(...) — first decisive verdict wins, in order:
 
 Step 3: bound matching (_matching_fault_candidates) — faults whose 6-gas signature matches
         AND operating_state == engine_state. DNA-driven bound adjustment:
-          NORMAL_OPERATION       → _coc_adjust_normal_bounds (λ window + CO ceiling)
+          NORMAL_OPERATION       → _coc_adjust_normal_bounds (λ window + CO ceiling); or signature_no_catalyst (T-AUD-1071)
           O2_SENSOR_BIASED_LOW   → _calibrate_o2_bias_low_bounds (wideband)
           O2_SENSOR_BIASED_HIGH  → _calibrate_o2_bias_high_bounds (wideband)
 

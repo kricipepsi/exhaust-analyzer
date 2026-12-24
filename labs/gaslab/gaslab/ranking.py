@@ -252,7 +252,9 @@ def rank_candidates(
             ]
         return [_candidate_score(signature.value, match_type, reading, faults)]
 
-    candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
+    candidates = _matching_fault_candidates(  # T-AUD-832: as classify() does
+        reading, engine_state, ontology, dna, reading_high, fuel_trim, fuel_trim_high
+    )
     candidates = _resolve_candidates(
         candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
     )

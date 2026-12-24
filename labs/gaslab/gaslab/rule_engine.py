@@ -261,11 +261,44 @@ def _calibrate_o2_bias_high_bounds(
     return signature
 
 
+def _is_healthy_without_catalyst(
+    reading: GasReading,
+    dna: GasLabDnaView,
+    entry: dict,
+    reading_high: GasReading | None,
+    fuel_trim: float | None,
+    fuel_trim_high: float | None,
+) -> bool:
+    """Return whether a closed-loop car without a catalyst reads as a healthy engine-out sample at warm idle.
+
+    An upstream O2 sensor marks closed loop. A known trim at or beyond the limit compensates a fault. A 2500 RPM
+    reading, when present, must be valid, stoichiometric and not above the idle HC and CO maxima.
+
+    Source: ``signature_no_catalyst`` and ``no_catalyst_trim_limit`` in the ontology (T-AUD-1071).
+    """
+    if dna.has_catalyst or dna.upstream_o2_type.upper() == "NONE":
+        return False
+    if any(trim is not None and abs(trim) >= entry["no_catalyst_trim_limit"] for trim in (fuel_trim, fuel_trim_high)):
+        return False
+    signature = entry["signature_no_catalyst"]
+    if reading_high is not None and not (
+        sample_validity(reading_high) != SampleValidity.INVALID
+        and reading_high.hc <= signature["hc"]["max"]
+        and reading_high.co <= signature["co"]["max"]
+        and signature["lambda"]["min"] <= lambda_chem(reading_high) <= signature["lambda"]["max"]
+    ):
+        return False
+    return _signature_matches(signature, _signature_values(reading))
+
+
 def _matching_fault_candidates(
     reading: GasReading,
     engine_state: EngineStateBucket,
     ontology: dict,
     dna: GasLabDnaView | None = None,
+    reading_high: GasReading | None = None,
+    fuel_trim: float | None = None,
+    fuel_trim_high: float | None = None,
 ) -> list[str]:
     """Return ontology fault names whose six-channel signature matches.
 
@@ -312,7 +345,13 @@ def _matching_fault_candidates(
         if name == ChemicalSignature.EXHAUST_AIR_LEAK.value and _leak_co_floor_waived(reading, ontology):
             sig = {**sig, "co": {**sig["co"], "min": 0.0}}  # wiki: GAS_WIKI §7.7 — air dilution lowers CO (T-AUD-575)
 
-        if _signature_matches(sig, values):
+        if _signature_matches(sig, values) or (
+            name == "NORMAL_OPERATION"
+            and dna is not None
+            and _is_healthy_without_catalyst(
+                reading, dna, entry, reading_high, fuel_trim, fuel_trim_high
+            )
+        ):
             candidates.append(name)
 
     return candidates
@@ -730,7 +769,9 @@ def classify(
 
     # Step 3: fault bound matching — wiki: GAS_WIKI §7
     faults = ontology.get("faults", {})
-    candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)
+    candidates = _matching_fault_candidates(
+        reading, engine_state, ontology, dna, reading_high, fuel_trim, fuel_trim_high
+    )
 
     # Step 4: resolution — wiki: GAS_WIKI §7.19/§7.20, §7.8/§7.25
     candidates = _resolve_candidates(
