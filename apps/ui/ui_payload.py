@@ -69,8 +69,8 @@ UPSTREAM_O2_NARROWBAND_MIN = 0.0
 UPSTREAM_O2_NARROWBAND_MAX = 1.0
 UPSTREAM_O2_WIDEBAND_LAMBDA_MIN = 0.7
 UPSTREAM_O2_WIDEBAND_LAMBDA_MAX = 1.3
-UPSTREAM_O2_WIDEBAND_AFR_MIN = 10.0
-UPSTREAM_O2_WIDEBAND_AFR_MAX = 20.0
+UPSTREAM_O2_WIDEBAND_AFR_MIN = 10.3  # T-AUD-1084: lambda 0.7 x 14.7, rounded inward (a wider AFR aborts the session)
+UPSTREAM_O2_WIDEBAND_AFR_MAX = 19.1  # T-AUD-1084: lambda 1.3 x 14.7, rounded inward
 # A wideband AFR display is lambda x 14.7 (petrol scale); GASLab's AFR_STOICH is 14.71.
 WIDEBAND_AFR_STOICH = 14.7
 
@@ -1196,7 +1196,7 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
                 elif o2_type == "WIDEBAND_LAMBDA":
                     obd["pid_wideband_equivalence_ratio"] = float(val_o2)
                 elif o2_type == "WIDEBAND_AFR":
-                    # The widget reads AFR (10-20); OBDLab takes lambda (wiki §5, clamp 0.7-1.3).
+                    # The widget reads AFR (10.3-19.1); OBDLab takes lambda (wiki §5, clamp 0.7-1.3).
                     obd["pid_wideband_equivalence_ratio"] = round(float(val_o2) / WIDEBAND_AFR_STOICH, 4)
                     
         # Downstream O2 present

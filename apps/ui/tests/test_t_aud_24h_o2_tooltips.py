@@ -36,7 +36,7 @@ def test_upstream_o2_tooltip_suffixes():
     expected_suffixes = {
         "obd_upstream_o2_val": "Range: 0.0\u20131.0 V",
         "obd_upstream_o2_lambda": "Range: 0.7\u20131.3 \u03bb",
-        "obd_upstream_o2_afr": "Range: 10.0\u201320.0 AFR",
+        "obd_upstream_o2_afr": "Range: 10.3\u201319.1 AFR",
     }
     for key, suffix in expected_suffixes.items():
         assert FIELD_HELP[key].get_tooltip().endswith(suffix)

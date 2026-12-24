@@ -371,7 +371,7 @@ O₂ normalised by `o2_normalizer`, trims by `trim_vector_aggregator`).
 |---|---|---|
 | NARROWBAND / WIDEBAND_NB_SIM | Upstream O₂ (V) | 0.0–1.0 V |
 | WIDEBAND_LAMBDA | Upstream O₂ (λ) | 0.7–1.3 λ |
-| WIDEBAND_AFR | Upstream O₂ (AFR) | ~10–20 :1 |
+| WIDEBAND_AFR | Upstream O₂ (AFR) | 10.3–19.1 :1 (λ 0.7–1.3 × 14.7) |
 | NONE | *hidden* | — |
 
 `?` guide: *"Capture at V10 Low Idle RPM — stabilised, closed-loop, ECT ≥ 75 °C.

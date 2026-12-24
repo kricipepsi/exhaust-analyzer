@@ -381,8 +381,8 @@ RK0404,K0568,apps/ui/ui_payload.py,68,UPSTREAM_O2_NARROWBAND_MIN,0.0,V,input min
 RK0405,K0569,apps/ui/ui_payload.py,69,UPSTREAM_O2_NARROWBAND_MAX,1.0,V,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §7,,"Differs from OBDLab RK0016 (narrowband O2 maximum valid voltage 0.90 V in o2_normalizer.py); T-AUD-23c: covered by the T-AUD-23b wide-input-bounds ruling (PARTLY, no fix)"
 RK0406,K0570,apps/ui/ui_payload.py,70,UPSTREAM_O2_WIDEBAND_LAMBDA_MIN,0.7,-,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §7,RK0020,
 RK0407,K0571,apps/ui/ui_payload.py,71,UPSTREAM_O2_WIDEBAND_LAMBDA_MAX,1.3,-,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §7,RK0021,
-RK0408,K0572,apps/ui/ui_payload.py,72,UPSTREAM_O2_WIDEBAND_AFR_MIN,10.0,AFR,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §7,,
-RK0409,K0573,apps/ui/ui_payload.py,73,UPSTREAM_O2_WIDEBAND_AFR_MAX,20.0,AFR,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §7,,
+RK0408,K0572,apps/ui/ui_payload.py,72,UPSTREAM_O2_WIDEBAND_AFR_MIN,10.3,AFR,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §7,,
+RK0409,K0573,apps/ui/ui_payload.py,73,UPSTREAM_O2_WIDEBAND_AFR_MAX,19.1,AFR,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §7,,
 RK0410,K0574,apps/ui/ui_payload.py,75,wideband AFR petrol stoichiometric factor,14.7,mass ratio,wideband AFR display scaling (lambda * 14.7),PHYSICAL_CONSTANT,labs/gaslab/docs/GAS_VOCABULARY.md §6,,"Own comment notes GASLab AFR_STOICH is 14.71 (W0083, W1193, W1264, GAS_VOCABULARY.md §6); 14.7 is commercial wideband petrol scale (cf. W1102)"
 RK0413,K0577,apps/ui/ui_payload.py,87,ADV_CAT_INDEX_MIN,0.0,-,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §9; apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py,RK0230,
 RK0414,K0578,apps/ui/ui_payload.py,88,ADV_CAT_INDEX_MAX,2.0,-,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §9; apps/ui/tests/test_t_aud_4s_raw_obd_ranges.py,RK0231,
