@@ -565,13 +565,13 @@ C0567,wiki/09_calibration_confidence.md,74,fd5189431c,,"| `ABSTAIN_FLOOR` | 0.80
 C0568,wiki/09_calibration_confidence.md,75,eabc0f46f7,,"| `ABSTAIN_MARGIN` | 0.02 | the winner and the best rule of a **different** family are within the margin: abstain, reason `margin` | owner-picked operating point of T-V3-3D (`v3/V3_PROGRESS.md`), from the margin sweep in `v3/reports/V3_ABSTAIN_CHECKPOINT_2026-07-01.md` Tier 3 (0.02: coverage 77.89 %, 229 of 294) |"
 C0569,wiki/09_calibration_confidence.md,76,bca52162d5,,| `_MARGIN_EPSILON` | 1e-9 | float noise is absorbed at the margin edge (0.82 − 0.80 abstains) | T-COMA-12 (F-C1-19); the shim's `_FLOAT_EPSILON` convention |
 C0570,wiki/09_calibration_confidence.md,78,a69f3f8bb7,NON_DOMAIN,"A run where no rule fires at all keeps the no-fault verdict and abstains with reason `no_rule` (T-COMA-6, F-C1-1)."
-C0571,wiki/09_calibration_confidence.md,79,73a7531a03,,The engine certifies health only when NF-001/NF-002 fires. The V3 checkpoint measured the floor as inert (0 of 297
-C0572,wiki/09_calibration_confidence.md,80,632ec7a4dd,,cases below 0.80); margin drives almost all abstention.
-C0573,wiki/09_calibration_confidence.md,84,a8971f7a52,NON_DOMAIN,A confidence claim ships only with the calibration evidence (`COMWIKI-12` success criteria):
-C0574,wiki/09_calibration_confidence.md,91,b2005f4d7d,NON_DOMAIN,subset (`COMWIKI-12`).
-C0575,wiki/09_calibration_confidence.md,95,6828266366,NON_DOMAIN,**CONCEPT_CALIBRATION** MAPS **fused score (COMWIKI-08)** TO **calibrated posterior**
-C0576,wiki/09_calibration_confidence.md,97,30c3ee6f7f,NON_DOMAIN,**CONCEPT_CALIBRATION** DEPENDS_ON **GATE_DATA eval subset (COMWIKI-12)**
-C0577,wiki/09_calibration_confidence.md,99,e5858f5903,NON_DOMAIN,**CONCEPT_CONFORMAL** GUARANTEES **finite-sample coverage** FOR **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
+C0571,wiki/09_calibration_confidence.md,81,73a7531a03,,The engine certifies health only when NF-001/NF-002 fires. The V3 checkpoint measured the floor as inert (0 of 297
+C0572,wiki/09_calibration_confidence.md,82,632ec7a4dd,,cases below 0.80); margin drives almost all abstention.
+C0573,wiki/09_calibration_confidence.md,86,a8971f7a52,NON_DOMAIN,A confidence claim ships only with the calibration evidence (`COMWIKI-12` success criteria):
+C0574,wiki/09_calibration_confidence.md,93,b2005f4d7d,NON_DOMAIN,subset (`COMWIKI-12`).
+C0575,wiki/09_calibration_confidence.md,97,6828266366,NON_DOMAIN,**CONCEPT_CALIBRATION** MAPS **fused score (COMWIKI-08)** TO **calibrated posterior**
+C0576,wiki/09_calibration_confidence.md,99,30c3ee6f7f,NON_DOMAIN,**CONCEPT_CALIBRATION** DEPENDS_ON **GATE_DATA eval subset (COMWIKI-12)**
+C0577,wiki/09_calibration_confidence.md,101,e5858f5903,NON_DOMAIN,**CONCEPT_CONFORMAL** GUARANTEES **finite-sample coverage** FOR **CONCEPT_DIFFERENTIAL (COMWIKI-10)**
 C0578,wiki/10_differential_and_symptom_prior.md,2,3778a80fae,NON_DOMAIN,chunk_id: COMWIKI-10
 C0579,wiki/10_differential_and_symptom_prior.md,5,14b00bf991,NON_DOMAIN,version: v2.0
 C0580,wiki/10_differential_and_symptom_prior.md,6,3d4471fcc6,NON_DOMAIN,date: 2026-06-20
