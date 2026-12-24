@@ -187,6 +187,7 @@ _GATING_KEY_WILL_NOT_START: str = "engine_state:will_not_start"  # wiki: 07 RULE
 _PRUNE_REASON_HARDWARE_GATE: str = "hardware_gate"  # T-COMA-18 (F-C1-6); consumer: as _PRUNE_REASON_FAMILY_GATE
 _GDI_PRECONDITION: str = "gdi_equipped: true"  # RM-004 (rules/rich_mixture.json)
 _GATING_KEY_GDI: str = "precondition:gdi_equipped"
+_GATING_KEY_NO_CATALYST: str = "has_catalyst:false"  # T-AUD-1093
 _GATING_KEY_VPWR: str = "control_module_voltage_v:out_of_band"
 _QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"  # mirrors comlab/core/perception_contradiction.py:45
 
@@ -1513,6 +1514,17 @@ def _hardware_gate(rule: Rule, payload: dict[str, Any]) -> bool:
     return horizon is not None and str(horizon) != "HORIZON_MODERN"
 
 
+def _catalyst_gate(rule: Rule, payload: dict[str, Any]) -> bool:
+    """T-AUD-1093: True when a catalyst fault cannot apply because the car has no catalyst.
+
+    Only a sent ``False`` (de-cat, or a VIN decode without a catalyst) prunes; an absent value is unknown and keeps
+    the rule.
+    """
+    if rule.fault_family is not FaultFamily.CATALYST_FAILURE:
+        return False
+    return (payload.get("metadata") or {}).get("has_catalyst") is False
+
+
 def _vpwr_gate(rule: Rule, payload: dict[str, Any]) -> bool:
     """True when a sensor-fault rule must be suppressed on an out-of-band rail.
 
@@ -1765,6 +1777,15 @@ class RegistryV2Router:
                         "rule_id": rule.rule_id,
                         "prune_reason": _PRUNE_REASON_HARDWARE_GATE,
                         "failed_gating_key": _GATING_KEY_GDI,
+                    }
+                )
+                continue
+            if _catalyst_gate(rule, payload):
+                pruned_rules.append(
+                    {
+                        "rule_id": rule.rule_id,
+                        "prune_reason": _PRUNE_REASON_HARDWARE_GATE,
+                        "failed_gating_key": _GATING_KEY_NO_CATALYST,
                     }
                 )
                 continue
