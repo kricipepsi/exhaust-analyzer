@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from registry.integration_shim import RegistryV2Router, _Observation, _score_rule
+from registry.integration_shim import EvidenceTier, RegistryV2Router, _Observation, _score_rule
 
 
 @pytest.fixture(scope="module")
@@ -45,4 +45,15 @@ def test_stronger_chemistry_tiers_still_speak_alone(rules) -> None:
     """PIN: a DEFINITIVE or GATING chemistry row is not a weak row."""
     assert _score(rules["RM-002"], "RICH_MIXTURE", lambda_chem=0.9) == pytest.approx(0.8)
     assert _score(rules["CF-004"], "CATALYST_NOT_LIGHTING_OFF", lambda_chem=1.0) == pytest.approx(0.8)
-    assert _score(rules["MW-004"], "WORN_ENGINE", lambda_chem=1.0) == pytest.approx(0.8)
+    # the same shared state on a GATING row is a claim of its own rule
+    row = next(e for e in rules["RM-002"].chemistry_evidence if e.state == "POA_SIGNATURE")
+    gated = rules["RM-002"].model_copy(
+        update={"chemistry_evidence": [row.model_copy(update={"tier": EvidenceTier.GATING})]}
+    )
+    assert _score(gated, "POA_SIGNATURE", lambda_chem=1.0) == pytest.approx(0.75)
+
+
+def test_state_of_one_family_still_speaks_alone(rules) -> None:
+    """PIN: a SUGGESTIVE state that only one fault family uses names that fault."""
+    assert _score(rules["RM-004"], "GDI_HPFP_INTERNAL_SEAL_LEAK", lambda_chem=0.9) == pytest.approx(0.85)
+    assert _score(rules["CF-005"], "CATALYST_OVERWHELMED", lambda_chem=1.0) is not None

@@ -1294,16 +1294,22 @@ def _zero_trims_alone(rule: Rule, obs: _Observation) -> bool:
     return rule.rule_id == "EF-003" and not _has_own_strong_evidence(rule, obs)
 
 
+# T-AUD-1103: gas states whose bands fit several fault families, so the state names no fault by itself. A state of one
+# family (GDI_HPFP_INTERNAL_SEAL_LEAK, CATALYST_OVERWHELMED) does name it.
+_SHARED_GAS_STATES = frozenset({ChemistryState.TIMING_RETARDED, ChemistryState.POA_SIGNATURE})
+
+
 def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
     """T-AUD-1096: True when one SUGGESTIVE row is all the evidence the rule has.
 
     Such a row names no fault: low CO2, high HC or a negative trim each fits several faults, and so does a chemistry
-    state that several fault families share (T-AUD-1103). A positive DTC row (a pending code counts, T-AUD-577), a
-    GATING or DEFINITIVE row, or a second row is more than that.
+    state in ``_SHARED_GAS_STATES``. Any other satisfied chemistry row, a positive DTC row (a pending code counts,
+    T-AUD-577), a GATING or DEFINITIVE row, or a second row is more than that.
     """
-    if _has_own_strong_evidence(rule, obs):
+    chem = [e for e in rule.chemistry_evidence if _check_chemistry_evidence(e, obs)]
+    if _has_own_strong_evidence(rule, obs) or any(e.state not in _SHARED_GAS_STATES for e in chem):
         return False
-    met = [e.tier for e in rule.chemistry_evidence if _check_chemistry_evidence(e, obs)]
+    met = [e.tier for e in chem]
     met += [e.tier for e in rule.obd_evidence if not e.absent_ok and _check_obd_evidence(e, obs)]
     return met == [EvidenceTier.SUGGESTIVE] and not _speaks_alone(rule, obs)
 
