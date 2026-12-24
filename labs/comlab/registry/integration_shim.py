@@ -1526,6 +1526,11 @@ def _is_evidence_corroborated(rule: Rule, obs: _Observation) -> bool:
     return rule.fault_family in _observation_implied_families(obs)
 
 
+def _has_stored_code(rule: Rule, obs: _Observation) -> bool:
+    """True when a positive DTC row of the rule is met by a stored code."""
+    return any(e.strategy in ("any_match", "all_match") and _check_dtc_evidence(e, obs) for e in rule.dtc_evidence)
+
+
 def _rank_with_evidence_tiebreak(
     candidates: list[tuple[Rule, float]],
     obs: _Observation,
@@ -1549,6 +1554,9 @@ def _rank_with_evidence_tiebreak(
         rule, score = item
         score_gap = top_score - score
         has_exact_score = score_gap <= _FLOAT_EPSILON
+        # T-AUD-1106: the gas state alone does not lift a rule over an equal one that has its own stored code
+        if _has_stored_code(top_rule, obs) and not _has_stored_code(rule, obs):
+            has_exact_score = False
         has_multi_signal_gap = _corroboration_count(rule, obs) >= 2
         if _is_evidence_corroborated(rule, obs) and (
             has_exact_score or has_multi_signal_gap
