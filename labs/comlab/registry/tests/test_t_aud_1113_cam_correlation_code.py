@@ -9,7 +9,7 @@ import pytest
 
 from registry.integration_shim import RegistryV2Router
 
-_CAM_GAS = {"gas_hc": 400.0, "gas_co": 0.5, "gas_co2": 13.5, "gas_o2": 1.2}  # below the misfire rows
+_CAM_GAS = {"gas_hc": 400.0, "gas_co": 0.5, "gas_co2": 12.5, "gas_o2": 1.2}  # below the misfire rows
 
 
 def _winner(codes, state="INCOMPLETE_COMBUSTION", **gas):
