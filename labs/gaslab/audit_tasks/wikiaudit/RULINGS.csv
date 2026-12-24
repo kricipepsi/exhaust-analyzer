@@ -1285,3 +1285,4 @@ W1837,CONFIRMED,,,T-AUD-1071,"O2 0.3-0.7 %: external_research/answers/26.answer.
 W1838,DESIGN_PARAMETER,,,T-AUD-1071,"Limit from GAS_VOCABULARY 10.5 normal_idle. DEFRA idle NOx without a catalyst is 62 ppm (W1528, answer 03 470-Q05), inside the band."
 W1839,DESIGN_PARAMETER,,,T-AUD-1071,Closed-loop band of GAS_VOCABULARY 10.7 catalyst_light_off. It holds the source band 0.995-1.005 (26.answer.md:41) and the computed lambda of the box corners.
 W1840,DESIGN_PARAMETER,,,T-AUD-1071,"Same cut as EXHAUST_AIR_LEAK_UPSTREAM fuel_trim_min 10.0: from 10 % the trim compensates a fault, so stoichiometric gas is no proof of health."
+CK1686,DESIGN_PARAMETER,,,T-AUD-1092,"Same edge as the C2 total trim (CK0283, T-AUD-345): between the 10 % single-trim edge and the 20 % total that S029 still calls normal. Past it the tool withholds the healthy verdict; it names no fault."

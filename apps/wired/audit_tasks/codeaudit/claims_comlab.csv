@@ -809,7 +809,7 @@ CK1645,K3824,labs/comlab/registry/integration_shim.py,523,normal idle O2,0.5,% v
 CK1646,K3825,labs/comlab/registry/integration_shim.py,959,,,,,NON_DOMAIN,,,
 CK1647,K3826,labs/comlab/registry/integration_shim.py,999,lambda_chem rich-side edge,< 0.98,-,skips the LC/VL lean override boost (T-AUD-588),DIAGNOSTIC_THRESHOLD,T-AUD-588 (docstring: RICH_MIXTURE edge),,
 CK1648,K3827,labs/comlab/registry/integration_shim.py,1017,lean override boost,+0.10,score,"C4/C5 override, capped at 1.0",INTERNAL_PARAMETER,,,
-CK1649,K3828,labs/comlab/registry/integration_shim.py,1056,long-term fuel trim magnitude,≥ 10.0,%,|longft1| or |longft2| contradicts NF-001 (T-AUD-587),DIAGNOSTIC_THRESHOLD,T-AUD-587,,
+CK1649,K3828,labs/comlab/registry/integration_shim.py,1060,long-term fuel trim magnitude,≥ 10.0,%,"|longft1|, |longft2| or |ltft_idle_pct| contradicts NF-001 (T-AUD-587, T-AUD-1092)",DIAGNOSTIC_THRESHOLD,T-AUD-587,,
 CK1650,K3829,labs/comlab/registry/integration_shim.py,1586,,,,,NON_DOMAIN,,,
 CK1651,K3830,labs/comlab/comlab/config/proposals/entries.yaml,338,,,,,NON_DOMAIN,,,
 CK1652,K3831,labs/comlab/comlab/config/proposals/entries.yaml,429,,,,,NON_DOMAIN,,,
@@ -846,3 +846,4 @@ CK1682,K3862,labs/comlab/registry/rules/cam_timing.json,399,rule base_weight,0.9
 CK1683,K3863,labs/comlab/comlab/schemas/ingestion.py,205,lambda_chem envelope,0.5 – 2.5,-,GasLabPayload lambda_combustion bound,INTERNAL_PARAMETER,no wiki source (T-AUD-745),W1191,
 CK1684,K3864,labs/comlab/comlab/core/perception_contradiction.py,40,zone bias high min lambda,1.05,-,perception vs truth,DIAGNOSTIC_THRESHOLD,wiki: OBDLab_KG_Wiki.md §11.4,W0416,
 CK1685,K3865,labs/comlab/comlab/core/perception_contradiction.py,41,zone bias low max lambda,0.97,-,perception vs truth,DIAGNOSTIC_THRESHOLD,wiki: OBDLab_KG_Wiki.md §11.4,W0411,
+CK1686,K3866,labs/comlab/registry/integration_shim.py,1063,total fuel trim magnitude (STFT + LTFT),≥ 15.0,%,"live bank 1, live bank 2 or workshop idle total contradicts NF-001 (T-AUD-1092)",DIAGNOSTIC_THRESHOLD,T-AUD-345,,
