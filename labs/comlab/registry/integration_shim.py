@@ -1008,7 +1008,8 @@ _RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
 
 # T-AUD-1104: rules that name one fault inside a wider gas state. The state alone is not that fault, so one of the
 # rule's own DEFINITIVE gas rows must be met too (CT-008: HC 250-300 ppm or CO2 below 12 %).
-_OWN_ROW_RULES = frozenset({"CT-008"})
+# T-AUD-1105: MW-001 (worn rings, HC from 200 ppm); idle HC of real ring wear can be lower when it climbs at 2500 rpm.
+_OWN_ROW_RULES = frozenset({"CT-008", "MW-001"})
 
 
 def _rich_side(obs: _Observation) -> bool:
@@ -1027,6 +1028,12 @@ def _ecu_reads_lean(obs: _Observation) -> bool:
     """T-AUD-1101: the ECU adds fuel (a live trim at or past +10 %, the LC-001 edge) or stores P0171/P0174."""
     trims = (obs.obd_pids.get(pid) for pid in ("longft1", "shrtft1", "longft2", "shrtft2"))
     return any(v is not None and v >= 10.0 for v in trims) or bool({"P0171", "P0174"} & set(obs.dtcs))
+
+
+def _hc_climbs(obs: _Observation) -> bool:
+    """T-AUD-1105: HC at 2500 rpm above the idle HC, the worn-ring pattern (gaslab BDD, GAS_WIKI 7.22)."""
+    idle, high = obs.obd_pids.get("hc"), obs.obd_pids.get("high_idle_hc")
+    return idle is not None and high is not None and high > idle
 
 
 _GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
@@ -1139,7 +1146,14 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     # T-AUD-1101: rich gas while the ECU reads lean is a false-lean fault (EF-001, SF-002, EL-001); RM-002 still names the gas
     if rule.rule_id == "RM-001" and _rich_side(obs) and _ecu_reads_lean(obs):
         return None
-    if rule.rule_id in _OWN_ROW_RULES and not _has_own_strong_evidence(rule, obs):
+    if (
+        rule.rule_id in _OWN_ROW_RULES
+        and not _has_own_strong_evidence(rule, obs)
+        and not (rule.rule_id == "MW-001" and _hc_climbs(obs))
+    ):
+        return None
+    # T-AUD-1105: a stored cam-timing code names the cause of the same gas (CT-007), so the ring-wear rule steps back
+    if rule.rule_id == "MW-001" and DTCRoutingTag.VVT_HISTORY in obs.dtc_routing_tags:
         return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
