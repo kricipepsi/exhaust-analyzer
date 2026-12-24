@@ -2132,3 +2132,5 @@ K3869,labs/comlab/registry/integration_shim.py,1053,3366b3f86f,,"return any(v is
 K3870,labs/comlab/registry/rules/lean_condition.json,221,8332c5827c,,"""description"": ""EGR flow too low, confirmed by the ECU: a stored P0401 with NOx at or above 1000 ppm. The code-backed twin of LC-004 for gas outside the EGR_STUCK_CLOSED box (T-AUD-1114). A stuck-open valve leaves NOx near 0, so the NOx row keeps it out"","
 K3871,labs/comlab/registry/rules/lean_condition.json,227,1d93892947,,"""value"": 1000.0,"
 K3872,labs/comlab/registry/rules/lean_condition.json,243,8423c48607,,"""base_weight"": 0.9,"
+K3873,labs/comlab/registry/rules/sensor_fault.json,513,164e1a6b5a,,"""description"": ""MAP sensor fault reported by the ECU: a stored P0105-P0109 (circuit low, circuit high, or a reading that disagrees with the ECU estimate). The code-backed twin of SF-005 (T-AUD-1118). A wrong MAP signal can lean or enrich the mixture, so there is no gas row, and a gas rule that fires on its own evidence scores higher"","
+K3874,labs/comlab/registry/rules/sensor_fault.json,530,614b7c997e,,"""base_weight"": 0.8,"

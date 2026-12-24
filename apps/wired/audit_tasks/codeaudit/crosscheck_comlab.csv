@@ -629,3 +629,5 @@ CK1689,labs/comlab/registry/integration_shim.py,1053,"positive fuel trim (STFT o
 CK1690,labs/comlab/registry/rules/lean_condition.json,221,"idle NOx, EGR flow too low",≥ 1000,ppm,LC-006 description,W0346,> ~1000,,MATCH,Restates the LC-006 GATING row.
 CK1691,labs/comlab/registry/rules/lean_condition.json,227,nox,≥ 1000.0,ppm,"LC-006 with a stored P0401, GATING",W0346,> ~1000,,MATCH,Edge of suspicious idle NOx; the EGR_STUCK_CLOSED box starts there too.
 CK1692,labs/comlab/registry/rules/lean_condition.json,243,rule base_weight,0.9,score,LC-006,,,,INTERNAL,bounds base_weight (0.9) for LC-006 in lean_condition.json
+CK1693,labs/comlab/registry/rules/sensor_fault.json,513,MAP sensor DTC range,P0105-P0109,DTC,SF-010 description,,,,INTERNAL,"names the codes of the SF-010 gate; meaning per S037 (Ford OBD), no measured value"
+CK1694,labs/comlab/registry/rules/sensor_fault.json,530,rule base_weight,0.8,score,SF-010,,,,INTERNAL,bounds base_weight (0.8) for SF-010 in sensor_fault.json

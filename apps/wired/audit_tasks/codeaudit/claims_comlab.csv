@@ -850,3 +850,5 @@ CK1689,K3869,labs/comlab/registry/integration_shim.py,1053,"positive fuel trim (
 CK1690,K3870,labs/comlab/registry/rules/lean_condition.json,221,"idle NOx, EGR flow too low",≥ 1000,ppm,LC-006 description,DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §10.5,,
 CK1691,K3871,labs/comlab/registry/rules/lean_condition.json,227,nox,≥ 1000.0,ppm,"LC-006 with a stored P0401, GATING",DIAGNOSTIC_THRESHOLD,GAS_VOCABULARY §10.5,,
 CK1692,K3872,labs/comlab/registry/rules/lean_condition.json,243,rule base_weight,0.9,score,LC-006,INTERNAL_PARAMETER,GAS_WIKI §7.25,,
+CK1693,K3873,labs/comlab/registry/rules/sensor_fault.json,513,MAP sensor DTC range,P0105-P0109,DTC,SF-010 description,INTERNAL_PARAMETER,DTC_VOCABULARY §15,,
+CK1694,K3874,labs/comlab/registry/rules/sensor_fault.json,530,rule base_weight,0.8,score,SF-010,INTERNAL_PARAMETER,DTC_VOCABULARY §15,,
