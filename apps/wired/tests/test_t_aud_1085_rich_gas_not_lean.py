@@ -11,8 +11,8 @@ from wired import diagnose
 from test_composition import _WIDEBAND_RAW
 
 
-@pytest.mark.parametrize(("hc", "co2", "family"), [(100, 12.2, "sensor_fault"), (200, 12.5, "exhaust_leak")])
-def test_rich_gas_with_high_idle_trims_is_not_lean(hc, co2, family) -> None:
+@pytest.mark.parametrize(("hc", "co2", "code", "score"), [(100, 12.2, "SF-002", 0.95), (200, 12.5, "EL-001", 0.901)])
+def test_rich_gas_with_high_idle_trims_is_not_lean(hc, co2, code, score) -> None:
     raw = copy.deepcopy(_WIDEBAND_RAW)
     gas = {"hc": hc, "co": 4.0, "co2": co2, "o2": 0.2, "nox": 30}
     raw["gas"].update(gas, lambda_measured=0.88, lambda_2500=0.88, **{f"{k}_high": v for k, v in gas.items()})
@@ -23,5 +23,6 @@ def test_rich_gas_with_high_idle_trims_is_not_lean(hc, co2, family) -> None:
     )
     raw.setdefault("overrides", {})["upstream_o2_type"] = "NARROWBAND"
     verdict = diagnose(raw).diagnostic_verdict
-    assert verdict.fault_family == family
+    assert verdict.fault_code == code
+    assert verdict.confidence_score == pytest.approx(score)
     assert not any(s.fault_family == "lean_condition" for s in verdict.differential_siblings)
