@@ -54,7 +54,7 @@ def test_gas_that_names_the_cam_fault_keeps_its_own_rule(state, rule, code) -> N
 
 @pytest.mark.parametrize("code", ["P0011", "P0016"])
 def test_generic_rule_steps_back_on_retarded_maf_gas(code) -> None:  # NEW for P0011; P0016 PIN
-    assert _winner([code], "CAM_TIMING_RETARDED_MAF", **_CAM_GAS) in {"CT-001", "CT-005"}
+    assert _winner([code], "CAM_TIMING_RETARDED_MAF", **_CAM_GAS) == "CT-001"
 
 
 @pytest.mark.parametrize("code", ["P0011", "P0016"])
