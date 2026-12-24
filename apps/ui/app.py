@@ -38,7 +38,7 @@ from ui_payload import (
     UPSTREAM_O2_NARROWBAND_MIN, UPSTREAM_O2_NARROWBAND_MAX,
     UPSTREAM_O2_WIDEBAND_LAMBDA_MIN, UPSTREAM_O2_WIDEBAND_LAMBDA_MAX,
     UPSTREAM_O2_WIDEBAND_AFR_MIN, UPSTREAM_O2_WIDEBAND_AFR_MAX,
-    UPSTREAM_O2_OEM_CHOICES, UPSTREAM_O2_OVERRIDE_CHOICES,
+    UPSTREAM_O2_BASIC_CHOICES, UPSTREAM_O2_OVERRIDE_CHOICES,
     ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
     ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
     ADV_VOLTAGE_MIN, ADV_VOLTAGE_MAX, ADV_GND_DROP_MIN, ADV_GND_DROP_MAX,
@@ -357,7 +357,7 @@ with st.sidebar:
 
     # R1 (T-AUD-260): Mode $01 PID $13 O2 sensor checkboxes render only in basic mode before gate determination.
     pid13_values: dict[str, bool] = {key: False for key, _ in PID13_SENSOR_KEYS}
-    basic_o2_label: str = next(iter(UPSTREAM_O2_OEM_CHOICES))
+    basic_o2_label: str = next(iter(UPSTREAM_O2_BASIC_CHOICES))
     if not (dna_module and use_decoded_dna and dna):
         st.caption("O2 sensors present (Mode $01 PID $13)")
         pid13_tip = FIELD_HELP["pid13_o2_present"].get_tooltip()
@@ -372,7 +372,7 @@ with st.sidebar:
                 )
         basic_o2_label = st.selectbox(
             "Upstream O₂ sensor type",
-            options=list(UPSTREAM_O2_OEM_CHOICES),
+            options=list(UPSTREAM_O2_BASIC_CHOICES),
             index=0,
             key="basic_upstream_o2_type",
             help=FIELD_HELP["basic_upstream_o2_type"].get_tooltip(),
@@ -395,7 +395,7 @@ with st.sidebar:
         active_number_of_banks, active_downstream_o2_present = derive_pid13_o2_gates(pid13_values)
         active_has_maf_sensor = False
         active_has_map_sensor = False
-        active_upstream_o2_type = UPSTREAM_O2_OEM_CHOICES[basic_o2_label]
+        active_upstream_o2_type = UPSTREAM_O2_BASIC_CHOICES[basic_o2_label]
         active_egr_equipped = False
         active_cylinder_count = 4
         active_induction_type = "NATURALLY_ASPIRATED"

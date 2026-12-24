@@ -74,13 +74,13 @@ UPSTREAM_O2_WIDEBAND_AFR_MAX = 20.0
 # A wideband AFR display is lambda x 14.7 (petrol scale); GASLab's AFR_STOICH is 14.71.
 WIDEBAND_AFR_STOICH = 14.7
 
-UPSTREAM_O2_OEM_CHOICES: dict[str, str] = {
+UPSTREAM_O2_BASIC_CHOICES: dict[str, str] = {
     "Narrowband 0-1V (OEM)": "NARROWBAND",
-    "Wideband lambda (OEM)": "WIDEBAND_LAMBDA",
-    "Wideband AFR (OEM)": "WIDEBAND_AFR",
+    "Wideband lambda": "WIDEBAND_LAMBDA",
+    "Wideband AFR": "WIDEBAND_AFR",
 }
 UPSTREAM_O2_OVERRIDE_CHOICES: dict[str, str] = {
-    **UPSTREAM_O2_OEM_CHOICES,
+    **UPSTREAM_O2_BASIC_CHOICES,
     "Wideband NB-Sim (Aftermarket)": "WIDEBAND_NB_SIM",
 }
 
@@ -190,7 +190,8 @@ CLEAR_DTC_WARNING = (
 # T-AUD-1082: shared scan-tool PID guidance for basic-mode and override upstream O2 selectors.
 UPSTREAM_O2_TYPE_HINT = (
     "Scan tool PIDs $14-$1B (volts) mean narrowband; $24-$2B or $34-$3B mean factory wideband. "
-    "Choose lambda or AFR to match the value the tool shows (1.00 or 14.7 when warm)."
+    "Choose lambda or AFR to match the value the tool shows (1.00 or 14.7 when warm). "
+    "With a standalone ECU or an aftermarket wideband gauge, enter the lambda or AFR that its software or display shows."
 )
 
 FIELD_HELP: dict[str, FieldHelp] = {
@@ -226,7 +227,7 @@ FIELD_HELP: dict[str, FieldHelp] = {
     ),
     "basic_upstream_o2_type": FieldHelp(
         explanation=f"Upstream oxygen sensor type for basic mode (narrowband by default). {UPSTREAM_O2_TYPE_HINT}",
-        options=list(UPSTREAM_O2_OEM_CHOICES),
+        options=list(UPSTREAM_O2_BASIC_CHOICES),
     ),
     "override_upstream_o2_type": FieldHelp(
         explanation=(
@@ -1111,7 +1112,7 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
 
     else:
         active_o2 = widgets.get("active_upstream_o2_type")
-        if active_o2 in UPSTREAM_O2_OEM_CHOICES.values():
+        if active_o2 in UPSTREAM_O2_BASIC_CHOICES.values():
             # Basic mode (FieldMap §1.6): the labs read the O2 type the form was gated with, not a fresh decode.
             overrides["upstream_o2_type"] = active_o2
         if any(bool(widgets.get(key)) for key, _ in PID13_SENSOR_KEYS):

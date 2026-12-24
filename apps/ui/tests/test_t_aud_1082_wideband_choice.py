@@ -97,17 +97,17 @@ def test_override_payload_narrowband() -> None:
 
 
 def test_override_payload_wideband_lambda() -> None:
-    """NEW: HIGH decode override 'Wideband lambda (OEM)' sends overrides.upstream_o2_type WIDEBAND_LAMBDA."""
+    """NEW: HIGH decode override 'Wideband lambda' sends overrides.upstream_o2_type WIDEBAND_LAMBDA."""
     payload = up.build_diagnose_payload(
-        _high_widgets(override_upstream_o2_type="Wideband lambda (OEM)")
+        _high_widgets(override_upstream_o2_type="Wideband lambda")
     )
     assert payload["overrides"] == {"upstream_o2_type": "WIDEBAND_LAMBDA"}
 
 
 def test_override_payload_wideband_afr() -> None:
-    """NEW: HIGH decode override 'Wideband AFR (OEM)' sends overrides.upstream_o2_type WIDEBAND_AFR."""
+    """NEW: HIGH decode override 'Wideband AFR' sends overrides.upstream_o2_type WIDEBAND_AFR."""
     payload = up.build_diagnose_payload(
-        _high_widgets(override_upstream_o2_type="Wideband AFR (OEM)")
+        _high_widgets(override_upstream_o2_type="Wideband AFR")
     )
     assert payload["overrides"] == {"upstream_o2_type": "WIDEBAND_AFR"}
 
@@ -149,13 +149,13 @@ def test_apptest_basic_mode_switch_clears_value() -> None:
     at.run()
     assert not at.exception
 
-    at.selectbox(key="basic_upstream_o2_type").select("Wideband lambda (OEM)")
+    at.selectbox(key="basic_upstream_o2_type").select("Wideband lambda")
     at.run()
     assert not at.exception
     up_fields = [n for n in at.number_input if n.label.startswith("Upstream O₂")]
     assert [(n.label, n.value) for n in up_fields] == [("Upstream O₂ (λ)", None)]
 
-    at.selectbox(key="basic_upstream_o2_type").select("Wideband AFR (OEM)")
+    at.selectbox(key="basic_upstream_o2_type").select("Wideband AFR")
     at.run()
     assert not at.exception
     up_fields = [n for n in at.number_input if n.label.startswith("Upstream O₂")]
@@ -179,12 +179,12 @@ def test_apptest_high_decode_override_options() -> None:
     assert list(overrides[0].options) == [
         "Auto (VIN-decoded)",
         "Narrowband 0-1V (OEM)",
-        "Wideband lambda (OEM)",
-        "Wideband AFR (OEM)",
+        "Wideband lambda",
+        "Wideband AFR",
         "Wideband NB-Sim (Aftermarket)",
     ]
 
-    overrides[0].select("Wideband AFR (OEM)")
+    overrides[0].select("Wideband AFR")
     at.run()
     assert not at.exception
     up_fields = [n for n in at.number_input if n.label.startswith("Upstream O₂")]
@@ -193,8 +193,9 @@ def test_apptest_high_decode_override_options() -> None:
 
 # (f) Help tooltips name the scan-tool PIDs — 1 NEW case
 def test_help_tooltips_name_scan_tool_pids() -> None:
-    """NEW: basic and override upstream O₂ tooltips both contain $14-$1B, $24-$2B and $34-$3B."""
+    """NEW: both upstream O₂ tooltips contain $14-$1B, $24-$2B and $34-$3B, and name a standalone ECU (T-AUD-1087)."""
     for key in ("basic_upstream_o2_type", "override_upstream_o2_type"):
         tip = up.FIELD_HELP[key].get_tooltip()
         for token in ("$14-$1B", "$24-$2B", "$34-$3B"):
             assert token in tip
+        assert "standalone ECU" in tip
