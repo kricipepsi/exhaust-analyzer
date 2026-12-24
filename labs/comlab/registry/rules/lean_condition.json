@@ -214,6 +214,42 @@
         "GAS_WIKI \u00a77.8",
         "gaslab/gaslab/family_map.py"
       ]
+    },
+    {
+      "rule_id": "LC-006",
+      "fault_family": "lean_condition",
+      "description": "EGR flow too low, confirmed by the ECU: a stored P0401 with NOx at or above 1000 ppm. The code-backed twin of LC-004 for gas outside the EGR_STUCK_CLOSED box (T-AUD-1114). A stuck-open valve leaves NOx near 0, so the NOx row keeps it out",
+      "chemistry_evidence": [],
+      "obd_evidence": [
+        {
+          "pid": "nox",
+          "operator": "ge",
+          "value": 1000.0,
+          "tier": "GATING",
+          "units": "ppm",
+          "wiki_ref": "GAS_VOCABULARY \u00a710.5"
+        }
+      ],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0401"
+          ],
+          "strategy": "any_match",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
+        }
+      ],
+      "base_weight": 0.9,
+      "competition_group": "lean_condition",
+      "passes_cases": [
+        "era2_006",
+        "era3_007"
+      ],
+      "source_wiki_refs": [
+        "GAS_WIKI \u00a77.25",
+        "GAS_VOCABULARY \u00a710.5"
+      ]
     }
   ]
 }
