@@ -199,33 +199,33 @@ K0302,labs/comlab/registry/integration_shim.py,986,32b1d95b15,,and abs(ltft_idle
 K0303,labs/comlab/registry/integration_shim.py,988,1ada27ce8c,,and abs(stft_2500) <= 5.0
 K0304,labs/comlab/registry/integration_shim.py,990,9b7077010d,,and abs(ltft_2500) <= 7.0
 K0305,labs/comlab/registry/integration_shim.py,995,4912b2bedc,,if trim_delta <= 5.0:
-K0313,labs/comlab/registry/integration_shim.py,1234,36320eba53,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"")"
-K0314,labs/comlab/registry/integration_shim.py,1235,12ab2abbcb,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"")"
-K0316,labs/comlab/registry/integration_shim.py,1250,7257d2a48c,,is_rich = c2_trims_known and c2_stft_idle + c2_ltft_idle <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
-K0317,labs/comlab/registry/integration_shim.py,1238,b297166823,,c2_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
-K0320,labs/comlab/registry/integration_shim.py,1342,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
-K0321,labs/comlab/registry/integration_shim.py,1345,d908aae011,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] not in (""none_present"", ""only_codes"")]"
-K0322,labs/comlab/registry/integration_shim.py,1352,709bbd9a12,NON_DOMAIN,# T-AUD-1020: a rule with no gas claim whose own (non-chemistry) GATING row is met
-K0323,labs/comlab/registry/integration_shim.py,1497,af2ca90fe3,NON_DOMAIN,count = 0
-K0324,labs/comlab/registry/integration_shim.py,1503,dbca44df7f,NON_DOMAIN,count += 1
-K0325,labs/comlab/registry/integration_shim.py,1506,6d3ac4f69b,NON_DOMAIN,count += 1
-K0326,labs/comlab/registry/integration_shim.py,1524,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
-K0327,labs/comlab/registry/integration_shim.py,1531,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
-K0328,labs/comlab/registry/integration_shim.py,1538,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
-K0329,labs/comlab/registry/integration_shim.py,1546,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
-K0330,labs/comlab/registry/integration_shim.py,1570,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
-K0331,labs/comlab/registry/integration_shim.py,1572,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
-K0332,labs/comlab/registry/integration_shim.py,1692,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0333,labs/comlab/registry/integration_shim.py,1701,01499183ae,,"""confidence"": 0.0,"
-K0334,labs/comlab/registry/integration_shim.py,1692,853ecbdbd7,,"""confidence_score"": 0.0,"
-K0335,labs/comlab/registry/integration_shim.py,1725,01499183ae,,"""confidence"": 0.0,"
-K0336,labs/comlab/registry/integration_shim.py,1740,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
-K0337,labs/comlab/registry/integration_shim.py,1747,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
-K0338,labs/comlab/registry/integration_shim.py,1750,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
-K0339,labs/comlab/registry/integration_shim.py,1753,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
-K0340,labs/comlab/registry/integration_shim.py,1767,0444026c94,,"""kinetic_power_loss_pct"": None,"
-K0341,labs/comlab/registry/integration_shim.py,1769,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
-K0342,labs/comlab/registry/integration_shim.py,1911,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
+K0313,labs/comlab/registry/integration_shim.py,1248,36320eba53,,"c2_ltft_idle = obs.obd_pids.get(""ltft_idle_pct"")"
+K0314,labs/comlab/registry/integration_shim.py,1249,12ab2abbcb,,"c2_index = obs.obd_pids.get(""catalyst_index_ratio"")"
+K0316,labs/comlab/registry/integration_shim.py,1264,7257d2a48c,,is_rich = c2_trims_known and c2_stft_idle + c2_ltft_idle <= -15.0  # S029/S030: between -10 % per trim and -20 % total; mirrors the +15 % lean edge (T-AUD-345)
+K0317,labs/comlab/registry/integration_shim.py,1252,b297166823,,c2_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
+K0320,labs/comlab/registry/integration_shim.py,1356,c4c914de0f,NON_DOMAIN,support = [r for r in rows if r[0] != EvidenceTier.GATING]
+K0321,labs/comlab/registry/integration_shim.py,1359,d908aae011,NON_DOMAIN,"sat = [r for r in support if r[1] and r[2] not in (""none_present"", ""only_codes"")]"
+K0322,labs/comlab/registry/integration_shim.py,1366,709bbd9a12,NON_DOMAIN,# T-AUD-1020: a rule with no gas claim whose own (non-chemistry) GATING row is met
+K0323,labs/comlab/registry/integration_shim.py,1511,af2ca90fe3,NON_DOMAIN,count = 0
+K0324,labs/comlab/registry/integration_shim.py,1517,dbca44df7f,NON_DOMAIN,count += 1
+K0325,labs/comlab/registry/integration_shim.py,1520,6d3ac4f69b,NON_DOMAIN,count += 1
+K0326,labs/comlab/registry/integration_shim.py,1538,87f09c7c25,NON_DOMAIN,"top_rule, top_score = ranked[0]"
+K0327,labs/comlab/registry/integration_shim.py,1545,ad3f894ba1,NON_DOMAIN,if top_score - item[1] <= _EVIDENCE_TIEBREAK_SCORE_BAND + _FLOAT_EPSILON
+K0328,labs/comlab/registry/integration_shim.py,1552,17f9fc0891,NON_DOMAIN,"has_multi_signal_gap = _corroboration_count(rule, obs) >= 2"
+K0329,labs/comlab/registry/integration_shim.py,1560,63de888465,NON_DOMAIN,"promoted = sorted(corroborated, key=_tiebreak_key)[0]"
+K0330,labs/comlab/registry/integration_shim.py,1584,93d7a692b1,NON_DOMAIN,"group_winners.append(_rank_with_evidence_tiebreak(group_members, obs)[0])"
+K0331,labs/comlab/registry/integration_shim.py,1586,633d81a030,NON_DOMAIN,"return _rank_with_evidence_tiebreak(group_winners, obs)[0]"
+K0332,labs/comlab/registry/integration_shim.py,1706,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0333,labs/comlab/registry/integration_shim.py,1715,01499183ae,,"""confidence"": 0.0,"
+K0334,labs/comlab/registry/integration_shim.py,1706,853ecbdbd7,,"""confidence_score"": 0.0,"
+K0335,labs/comlab/registry/integration_shim.py,1739,01499183ae,,"""confidence"": 0.0,"
+K0336,labs/comlab/registry/integration_shim.py,1754,eddbf417f5,NON_DOMAIN,"""display_headline"": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)"
+K0337,labs/comlab/registry/integration_shim.py,1761,24c869010f,,"confidence_rating = ""HIGH_ASSURANCE"" if clamped_score >= 0.80 else ""DEGRADED_ASSURANCE""  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR"
+K0338,labs/comlab/registry/integration_shim.py,1764,64fb31c67b,NON_DOMAIN,"""ui_diagnostic_string"": rule.description[:140],"
+K0339,labs/comlab/registry/integration_shim.py,1767,4cefae52a7,NON_DOMAIN,"mechanical_failure_mode = verdict[""fault_name""][:280]  # wiki: v1 mechanical_failure_mode 280-char cap"
+K0340,labs/comlab/registry/integration_shim.py,1781,0444026c94,,"""kinetic_power_loss_pct"": None,"
+K0341,labs/comlab/registry/integration_shim.py,1783,4a7b2d2836,,"""lambda_perception_delta"": 0.0,"
+K0342,labs/comlab/registry/integration_shim.py,1925,2d79a3490a,NON_DOMAIN,"""winner_rule_id"": winner[0].rule_id if winner is not None else ""__NONE__"","
 K0343,labs/comlab/registry/schema_v2.py,206,0e1206d3f3,NON_DOMAIN,dtc_codes: list[str] = Field(
 K0344,labs/comlab/registry/schema_v2.py,252,838ff0d4ff,,"base_weight: float = Field(default=0.70, ge=0.0, le=1.0)"
 K0345,labs/comlab/registry/schema_v2.py,255,8eddcba754,,"default=None, ge=0.0, le=1.0,"
@@ -1329,7 +1329,7 @@ K2977,labs/comlab/registry/rules/lean_condition.json,211,9a381bd79b,NON_DOMAIN,"
 K2978,labs/comlab/registry/rules/lean_condition.json,214,7308b333b6,NON_DOMAIN,"""GAS_WIKI \u00a77.8"","
 K2979,labs/comlab/registry/rules/mechanical_wear.json,2,6f95f14900,NON_DOMAIN,"""version"": ""2.0"","
 K2980,labs/comlab/registry/rules/mechanical_wear.json,6,ad116dc47c,NON_DOMAIN,"""rule_id"": ""MW-001"","
-K2981,labs/comlab/registry/rules/mechanical_wear.json,8,2e57b738e3,,"""description"": ""Worn piston rings / oil consumption: oil slips past rings into combustion chamber, elevating HC. At higher RPM ring flutter improves sealing and HC drops \u2014 the opposite pattern of lean_condition where HC rises with RPM. Chemistry-primary rule: WORN_PISTON_RINGS as GATING evidence. v1 ERR-MW-003 reactivated with the shrtft1 IN_RANGE [-10,10] constraint removed \u2014 oil burning can foul O2 sensors, making trim-based constraints unreliable for ring-wear detection. OBD: hc > 200 ppm DEFINITIVE \u2014 ring-wear HC elevation exceeds the misfire hc>200 SUGGESTIVE, giving MW a structural advantage on high-HC cases (FT-10)"","
+K2981,labs/comlab/registry/rules/mechanical_wear.json,8,f79e57105b,,"""description"": ""Worn piston rings / oil consumption: oil slips past rings into combustion chamber, elevating HC. Idle HC can be only slightly high and climbs under load and at 2500 rpm; HC that drops there points to valve seals. Chemistry-primary rule: WORN_PISTON_RINGS as GATING evidence. v1 ERR-MW-003 reactivated with the shrtft1 IN_RANGE [-10,10] constraint removed \u2014 oil burning can foul O2 sensors, making trim-based constraints unreliable for ring-wear detection. OBD: hc > 200 ppm DEFINITIVE \u2014 ring-wear HC elevation exceeds the misfire hc>200 SUGGESTIVE, giving MW a structural advantage on high-HC cases (FT-10)"","
 K2982,labs/comlab/registry/rules/mechanical_wear.json,13,9de51da520,NON_DOMAIN,"""wiki_ref"": ""GAS_VOCABULARY \u00a73"""
 K2983,labs/comlab/registry/rules/mechanical_wear.json,20,fd3bf8f88c,,"""value"": 200.0,"
 K2984,labs/comlab/registry/rules/mechanical_wear.json,23,1ffc5c069a,NON_DOMAIN,"""wiki_ref"": ""GAS_VOCABULARY \u00a72"""
@@ -2111,10 +2111,10 @@ K3822,labs/comlab/registry/integration_shim.py,517,08fa615425,,if maf_gps is Non
 K3823,labs/comlab/registry/integration_shim.py,520,f6a4a6e3c7,,if rpm < 650.0 or rpm > 1100.0 or ect_c < 70.0:
 K3824,labs/comlab/registry/integration_shim.py,532,38397b8eb7,,return (o2 - 0.5) * cylinders
 K3825,labs/comlab/registry/integration_shim.py,968,369a713220,,"counters_unsupported in (True, 1.0) and warmup_cycles is None and miles is None"
-K3826,labs/comlab/registry/integration_shim.py,1017,3132862fed,,return lambda_chem is not None and lambda_chem < 0.98
-K3827,labs/comlab/registry/integration_shim.py,1067,0f74432f14,,"return min(score_to_boost + 0.10, 1.0)"
-K3828,labs/comlab/registry/integration_shim.py,1110,e3a0609829,,"if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in (""longft1"", ""longft2"", ""ltft_idle_pct"")):"
-K3829,labs/comlab/registry/integration_shim.py,1713,853ecbdbd7,,"""confidence_score"": 0.0,"
+K3826,labs/comlab/registry/integration_shim.py,1018,3132862fed,,return lambda_chem is not None and lambda_chem < 0.98
+K3827,labs/comlab/registry/integration_shim.py,1074,0f74432f14,,"return min(score_to_boost + 0.10, 1.0)"
+K3828,labs/comlab/registry/integration_shim.py,1117,e3a0609829,,"if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in (""longft1"", ""longft2"", ""ltft_idle_pct"")):"
+K3829,labs/comlab/registry/integration_shim.py,1727,853ecbdbd7,,"""confidence_score"": 0.0,"
 K3830,labs/comlab/comlab/config/proposals/entries.yaml,338,ebc750f269,,"status: ""not_measured""  # T-AUD-615: one RepairPal page for a 2014 BMW 328d (a diesel), per-model boilerplate (T-AUD-441); the 64 % was derived as 100-21-15 (T-AUD-606 CK1436); shares removed, order kept"
 K3831,labs/comlab/comlab/config/proposals/entries.yaml,429,7ca431b676,,"consumer: ""comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter.route""  # T-AUD-185: v1 symbol FaultAtlasRouter._prune_candidates deleted in 471180d1 (T-AUD-163); v2 entry point"
 K3832,labs/comlab/comlab/config/proposals/entries.yaml,445,a4931b4804,,"status: ""direction_only""  # T-AUD-612: LPG-derived magnitudes (Huang et al. 2022, Euro 2 LPG taxis) removed; petrol only"
@@ -2151,7 +2151,7 @@ K3862,labs/comlab/registry/rules/cam_timing.json,399,8423c48607,,"""base_weight"
 K3863,labs/comlab/comlab/schemas/ingestion.py,205,9e4adba544,,"default=None, ge=0.5, le=2.5  # wiki: 02_lab_input_contract.md §1"
 K3864,labs/comlab/comlab/core/perception_contradiction.py,40,8fdc8656ac,,_ZONE_BIAS_HIGH_MIN_LAMBDA: float = 1.05  # wiki: OBDLab_KG_Wiki.md §11.4
 K3865,labs/comlab/comlab/core/perception_contradiction.py,41,463e15e7fc,,_ZONE_BIAS_LOW_MAX_LAMBDA: float = 0.97  # wiki: OBDLab_KG_Wiki.md §11.4
-K3866,labs/comlab/registry/integration_shim.py,1113,64e26aad6e,,(stft := pids.get(st)) is not None and (ltft := pids.get(lt)) is not None and abs(stft + ltft) >= 15.0
-K3867,labs/comlab/registry/integration_shim.py,1032,79d631c1d1,,_GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
-K3868,labs/comlab/registry/integration_shim.py,1023,6780a53b74,,return lambda_chem is not None and lambda_chem > 1.02
-K3869,labs/comlab/registry/integration_shim.py,1029,3366b3f86f,,"return any(v is not None and v >= 10.0 for v in trims) or bool({""P0171"", ""P0174""} & set(obs.dtcs))"
+K3866,labs/comlab/registry/integration_shim.py,1120,64e26aad6e,,(stft := pids.get(st)) is not None and (ltft := pids.get(lt)) is not None and abs(stft + ltft) >= 15.0
+K3867,labs/comlab/registry/integration_shim.py,1039,79d631c1d1,,_GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
+K3868,labs/comlab/registry/integration_shim.py,1024,6780a53b74,,return lambda_chem is not None and lambda_chem > 1.02
+K3869,labs/comlab/registry/integration_shim.py,1030,3366b3f86f,,"return any(v is not None and v >= 10.0 for v in trims) or bool({""P0171"", ""P0174""} & set(obs.dtcs))"
