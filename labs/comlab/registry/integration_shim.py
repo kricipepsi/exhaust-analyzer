@@ -1049,12 +1049,25 @@ def _has_own_strong_evidence(rule: Rule, obs: _Observation) -> bool:
     )
 
 
+def _trims_contradict_health(obs: _Observation) -> bool:
+    """Return whether the fuel trims contradict a no-fault acceptance: the ECU is compensating a fault.
+
+    T-AUD-587: a long-term trim at or past +/-10 % (the CF-002/LC-001/RM-001 trim edge).
+    T-AUD-1092: a total trim (STFT + LTFT) at or past +/-15 % (the C2 TRUE_RICH and lean edge, T-AUD-345). The short-term
+    trim swings, so it counts only in the total; an absent half gives no total.
+    """
+    pids = obs.obd_pids
+    if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2", "ltft_idle_pct")):
+        return True
+    return any(
+        (stft := pids.get(st)) is not None and (ltft := pids.get(lt)) is not None and abs(stft + ltft) >= 15.0
+        for st, lt in (("shrtft1", "longft1"), ("shrtft2", "longft2"), ("stft_idle_pct", "ltft_idle_pct"))
+    )
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
-    # T-AUD-587: a long-term fuel trim at or past +/-10 % contradicts a no-fault acceptance (the CF-002/LC-001/RM-001 trim edge)
-    if rule.rule_id == "NF-001" and any(
-        (v := obs.obd_pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2")
-    ):
+    if rule.rule_id == "NF-001" and _trims_contradict_health(obs):
         return None
     # T-AUD-1085: a high trim is only the ECU's belief; rich measured gas rules out a lean-gas fault
     if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):
