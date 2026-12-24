@@ -74,6 +74,16 @@ UPSTREAM_O2_WIDEBAND_AFR_MAX = 20.0
 # A wideband AFR display is lambda x 14.7 (petrol scale); GASLab's AFR_STOICH is 14.71.
 WIDEBAND_AFR_STOICH = 14.7
 
+UPSTREAM_O2_OEM_CHOICES: dict[str, str] = {
+    "Narrowband 0-1V (OEM)": "NARROWBAND",
+    "Wideband lambda (OEM)": "WIDEBAND_LAMBDA",
+    "Wideband AFR (OEM)": "WIDEBAND_AFR",
+}
+UPSTREAM_O2_OVERRIDE_CHOICES: dict[str, str] = {
+    **UPSTREAM_O2_OEM_CHOICES,
+    "Wideband NB-Sim (Aftermarket)": "WIDEBAND_NB_SIM",
+}
+
 ADV_CAT_INDEX_MIN = 0.0
 ADV_CAT_INDEX_MAX = 2.0
 ADV_DELTA_HC_MIN = 0
@@ -177,6 +187,12 @@ CLEAR_DTC_WARNING = (
     "the $05 and $06 test results and the distance and time counters (PIDs $21, $30, $31, $4D, $4E)."
 )
 
+# T-AUD-1082: shared scan-tool PID guidance for basic-mode and override upstream O2 selectors.
+UPSTREAM_O2_TYPE_HINT = (
+    "Scan tool PIDs $14-$1B (volts) mean narrowband; $24-$2B or $34-$3B mean factory wideband. "
+    "Choose lambda or AFR to match the value the tool shows (1.00 or 14.7 when warm)."
+)
+
 FIELD_HELP: dict[str, FieldHelp] = {
     # Sidebar control fields
     "vin": FieldHelp(
@@ -208,9 +224,16 @@ FIELD_HELP: dict[str, FieldHelp] = {
         explanation="Locks the decoded vehicle specification for active field gating.",
         options=["Checked", "Unchecked"]
     ),
+    "basic_upstream_o2_type": FieldHelp(
+        explanation=f"Upstream oxygen sensor type for basic mode (narrowband by default). {UPSTREAM_O2_TYPE_HINT}",
+        options=list(UPSTREAM_O2_OEM_CHOICES),
+    ),
     "override_upstream_o2_type": FieldHelp(
-        explanation="Overrides the decoded upstream oxygen sensor type for aftermarket setups.",
-        options=["Auto (VIN-decoded)", "Narrowband 0-1V (OEM)", "Wideband NB-Sim (Aftermarket)"]
+        explanation=(
+            "Overrides the decoded upstream oxygen sensor type for factory wideband or aftermarket setups. "
+            f"{UPSTREAM_O2_TYPE_HINT}"
+        ),
+        options=["Auto (VIN-decoded)", *UPSTREAM_O2_OVERRIDE_CHOICES],
     ),
     "override_de_cat": FieldHelp(
         explanation="Flags the vehicle as having its catalytic converter physically removed.",
@@ -1080,18 +1103,17 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
     )
     if is_high_decode:
         o2_override = widgets.get("override_upstream_o2_type")
-        if o2_override == "Narrowband 0-1V (OEM)":
-            overrides["upstream_o2_type"] = "NARROWBAND"
-        elif o2_override == "Wideband NB-Sim (Aftermarket)":
-            overrides["upstream_o2_type"] = "WIDEBAND_NB_SIM"
+        if isinstance(o2_override, str) and o2_override in UPSTREAM_O2_OVERRIDE_CHOICES:
+            overrides["upstream_o2_type"] = UPSTREAM_O2_OVERRIDE_CHOICES[o2_override]
 
         if widgets.get("override_de_cat"):
             overrides["de_cat"] = True
 
     else:
-        if widgets.get("active_upstream_o2_type") == "NARROWBAND":
+        active_o2 = widgets.get("active_upstream_o2_type")
+        if active_o2 in UPSTREAM_O2_OEM_CHOICES.values():
             # Basic mode (FieldMap §1.6): the labs read the O2 type the form was gated with, not a fresh decode.
-            overrides["upstream_o2_type"] = "NARROWBAND"
+            overrides["upstream_o2_type"] = active_o2
         if any(bool(widgets.get(key)) for key, _ in PID13_SENSOR_KEYS):
             overrides["number_of_banks"] = int(widgets.get("active_number_of_banks") or 1)
     if overrides:

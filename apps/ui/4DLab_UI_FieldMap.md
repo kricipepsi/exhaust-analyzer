@@ -110,9 +110,10 @@ Without DNA we cannot know banks/sensors/O₂ type, so render only the safe,
 DNA-independent minimum:
 
 - **GASLab:** all 6 fields (DNA-independent anyway — unchanged).
-- **OBDLab:** Bank-1 only — Engine RPM, ECT, Calc load, STFT B1, LTFT B1, and a
-  generic **Upstream O₂ (V)** (narrowband default). Hide Bank-2 trims, MAF, MAP,
-  downstream O₂.
+- **OBDLab:** Bank-1 only — Engine RPM, ECT, Calc load, STFT B1, LTFT B1, and one
+  hardware choice: **Upstream O₂ sensor type** (three OEM options: Narrowband 0-1V (OEM),
+  Wideband lambda (OEM), Wideband AFR (OEM); narrowband default). Hide Bank-2 trims, MAF,
+  MAP, downstream O₂.
 - **DTCLab (DTC):** unchanged (codes + MIL are DNA-independent).
 - **DTCLab (FF):** 12 mandatory PIDs only; hide all extended/DNA-gated PIDs.
 - **DTCLab ($06):** unchanged (monitor rows are DNA-independent).
@@ -178,10 +179,11 @@ their safe, narrowband-default form."*
 
 ### 4.2 No-DNA fallback (decode fails or DNA/VIN unticked)
 
-No manual override input fields. When VIN decode returns PARTIAL or NONE confidence,
-or the DNA/VIN module box is unticked, the UI drops straight to **basic mode** (§1.6)
-with no prompts to fill in hardware details manually. The sidebar shows a brief
-inline notice: *"VIN decode unavailable — using basic input mode."*
+Basic mode has one hardware choice: the **Upstream O₂ sensor type** (three OEM options:
+Narrowband 0-1V (OEM), Wideband lambda (OEM), Wideband AFR (OEM); narrowband default).
+When VIN decode returns PARTIAL or NONE confidence, or the DNA/VIN module box is unticked,
+the UI drops straight to **basic mode** (§1.6) with no other hardware prompts. The sidebar
+shows a brief inline notice: *"VIN decode unavailable — using basic input mode."*
 
 This keeps the signal/noise principle clean: without a confirmed `VinDNA`, we cannot
 know which hardware-specific fields are meaningful, so the safe minimum is presented
@@ -195,7 +197,7 @@ decode is committed.
 
 | Label | Widget | Options / Range | Default | Consumer |
 |---|---|---|---|---|
-| Upstream O₂ type override | `st.selectbox` | Auto (VIN-decoded) · Narrowband 0-1V (OEM) · Wideband NB-Sim (Aftermarket) | Auto (VIN-decoded) | OBDLab `O2SensorType` → `normalized_obd_lambda` + `perception_contradiction` upstream-type branch (WIDEBAND_NB_SIM resolved by T-FX-4) |
+| Upstream O₂ type override | `st.selectbox` | Auto (VIN-decoded) · Narrowband 0-1V (OEM) · Wideband lambda (OEM) · Wideband AFR (OEM) · Wideband NB-Sim (Aftermarket) | Auto (VIN-decoded) | OBDLab `O2SensorType` → `normalized_obd_lambda` + `perception_contradiction` upstream-type branch (WIDEBAND_NB_SIM resolved by T-FX-4) |
 | De-catted vehicle | `st.checkbox` | bool | unchecked (catalyst present) | `VINLab/Emissions.has_catalyst` → `COMLab EmissionsConfiguration.has_catalyst` → `power_loss_analytics` catalyst index gate + `perception_contradiction` de-cat incoherence check (T-FX-11) |
 
 **Override injection path:** both values travel via `raw_inputs["overrides"]` into
