@@ -20,24 +20,24 @@ def _show(reads_healthy: bool = False, non_starter: bool = False):
     at.run()
     assert not at.exception
     text = " ".join(str(e.value) for e in [*at.info, *at.caption, *at.markdown])
-    return [str(s.value) for s in at.success], text
+    return [str(s.value) for s in at.success], [str(i.value) for i in at.info], text
 
 
 def test_unknown_reading_is_grey() -> None:
-    green, text = _show()
+    green, info, text = _show()
     assert GREEN not in green
-    assert "Not assessed: the readings match no known fault or healthy pattern." in text
+    assert "Not assessed: the readings match no known fault or healthy pattern." in info
     assert "No diagnosis for these readings:" in text
     assert "OPTIMAL_HEALTH —" not in text and "non-start" not in text and '<span class="dx-badge">no_fault' not in text
 
 
 def test_healthy_reading_stays_green() -> None:
-    green, text = _show(reads_healthy=True)
+    green, _info, text = _show(reads_healthy=True)
     assert GREEN in green
     assert "the gas reads healthy:" in text and "non-start" not in text
 
 
 def test_non_starter_text_is_unchanged() -> None:
-    green, text = _show(non_starter=True)
+    green, _info, text = _show(non_starter=True)
     assert GREEN not in green
     assert "No confident non-start verdict:" in text and "NS-NO-RULE —" in text
