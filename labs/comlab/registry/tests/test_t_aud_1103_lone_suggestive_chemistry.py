@@ -22,7 +22,7 @@ def _score(rule, state, dtcs=(), **pids):
     )
 
 
-@pytest.mark.parametrize("rule_id", ["MW-006", "SF-005", "RM-002"])
+@pytest.mark.parametrize("rule_id", ["SF-005", "SF-006", "CF-005", "RM-002"])
 def test_lone_suggestive_chemistry_fires_nothing(rules, rule_id) -> None:
     """NEW: the shared chemistry state alone is not enough."""
     state = "POA_SIGNATURE" if rule_id == "RM-002" else "TIMING_RETARDED"
