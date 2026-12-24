@@ -2,7 +2,7 @@
 
 CASE-020, EXT-211 and EXT-212 read CO 1.8-2.0 % and lambda_chem near 0.93, yet a C4 PERSIST_LEAN signal pack boosted
 LC-002 to 1.0 over MF-001. Ruling: the C5 lean block and the C4 PERSIST_LEAN branch boost LC/VL rules only when
-lambda_chem is absent or at/above 0.98; otherwise the rule keeps its raw score.
+lambda_chem is absent or at/above 0.98. T-AUD-1085: otherwise the rule does not fire at all (it kept its raw score).
 Tags: NEW (a) and (b) fail on the base.
 """
 
@@ -59,9 +59,9 @@ def test_c4_boost_kept_without_lambda_chem(rules) -> None:
     assert _score_rule(rules["LC-002"], _obs(_C4)) == pytest.approx(1.0)
 
 
-def test_rich_side_keeps_raw_score(rules) -> None:
-    """(e): a rich-side lean rule falls through to its raw score; it is not pruned."""
-    assert _score_rule(rules["LC-001"], _obs({**_C4, **_RICH})) == pytest.approx(0.9)
+def test_rich_side_blocks_raw_score(rules) -> None:
+    """(e): T-AUD-1085 replaced the raw score 0.9: a lean rule does not fire on rich gas."""
+    assert _score_rule(rules["LC-001"], _obs({**_C4, **_RICH})) is None
 
 
 def test_c5_boost_kept_at_stoichiometric(rules) -> None:

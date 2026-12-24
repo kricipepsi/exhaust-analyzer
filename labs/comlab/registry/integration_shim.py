@@ -989,8 +989,12 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
 
+# T-AUD-1085: rules whose fault leaves lean exhaust gas. LC-004/LC-005 are NOx states, not lean gas.
+_LEAN_GAS_RULES = frozenset({"LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003", "MF-002"})
+
+
 def _rich_side(obs: _Observation) -> bool:
-    """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean override boost."""
+    """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean-gas rule."""
     lambda_chem = obs.obd_pids.get("lambda_chem")
     return lambda_chem is not None and lambda_chem < 0.98
 
@@ -1052,6 +1056,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         (v := obs.obd_pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2")
     ):
         return None
+    # T-AUD-1085: a high trim is only the ECU's belief; rich measured gas rules out a lean-gas fault
+    if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):
+        return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
     c6_state = _sensor_dynamics_state(obs)
@@ -1085,7 +1092,10 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         if rule.rule_id in ["EL-001", "EL-003", "LC-001", "LC-002"]:
             return None
 
-    c5_active_decisive = c5_decisive and c3_state != ControlPlausibilityState.CONTROL_REFERENCE_FAULT
+    # T-AUD-1085: C5 names the cause of a lean mixture, so it decides nothing on rich measured gas
+    c5_active_decisive = (
+        c5_decisive and c3_state != ControlPlausibilityState.CONTROL_REFERENCE_FAULT and not _rich_side(obs)
+    )
     c4_active_decisive = c4_decisive and c3_state != ControlPlausibilityState.CONTROL_REFERENCE_FAULT
 
     if c5_active_decisive and c4_active_decisive:
@@ -1101,7 +1111,6 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
         if (
             rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]
-            and not _rich_side(obs)
             and all(_check_obd_evidence(e, obs) for e in rule.obd_evidence if e.tier == EvidenceTier.GATING)
         ):
             return _override_boost(rule, obs)
@@ -1117,7 +1126,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if rule.rule_id in ["LC-001", "LC-002", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_LEAN:
-            if rule.rule_id in ["LC-001", "LC-002"] and not _rich_side(obs):
+            if rule.rule_id in ["LC-001", "LC-002"]:
                 return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
                 return None
