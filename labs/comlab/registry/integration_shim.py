@@ -1296,10 +1296,14 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
                 return None
 
     # T-AUD-1091: low CO2 alone is no catalyst evidence (rich, lean and misfire gas lower it too)
+    # T-AUD-1112: NOx is none on lean gas either; a three-way catalyst cannot reduce NOx there
     if (
         rule.rule_id == "CF-001"
         and not _has_own_strong_evidence(rule, obs)
-        and not any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
+        and (
+            _lean_side(obs)
+            or not any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
+        )
     ):
         return None
 
