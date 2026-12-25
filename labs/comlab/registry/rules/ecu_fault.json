@@ -6,7 +6,7 @@
       "rule_id": "EF-001",
       "fault_family": "ecu_fault",
       "description": "Fuel trim saturated \u2014 positive (max enrichment): ECU has adapted fuel trims to maximum positive limit, adding fuel against a perceived lean condition that contradicts the gas analyser. Long-term and short-term trims both pegged high. Typically accompanied by P0171 (System Too Lean) but the gas analyser shows rich or stoichiometric \u2014 the ECU is being deceived. Truth-vs-perception: ECU perceives lean, gas analyser shows rich or normal. v1 orphan ERR-EF-001 (fuel_trim_saturated) reactivated, positive polarity",
-      "display_name": "Fuel trims at the rich limit, but the gas reading is not lean",
+      "display_name": "ECU adding maximum fuel, but the gas reading is not lean",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -68,7 +68,7 @@
       "rule_id": "EF-002",
       "fault_family": "ecu_fault",
       "description": "Fuel trim saturated \u2014 negative (max enleanment): ECU has adapted fuel trims to maximum negative limit, pulling fuel against a perceived rich condition that contradicts the gas analyser. Long-term and short-term trims both pegged low. Typically accompanied by P0172 (System Too Rich) but the gas analyser shows lean or stoichiometric \u2014 the ECU is being deceived by a biased sensor. Truth-vs-perception: ECU perceives rich, gas analyser shows lean or normal. v1 orphan ERR-EF-001 (fuel_trim_saturated) reactivated, negative polarity",
-      "display_name": "Fuel trims at the lean limit, but the gas reading is not rich",
+      "display_name": "ECU removing maximum fuel, but the gas reading is not rich",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
