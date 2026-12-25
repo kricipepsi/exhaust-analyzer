@@ -268,15 +268,17 @@ def _is_healthy_without_catalyst(
     reading_high: GasReading | None,
     fuel_trim: float | None,
     fuel_trim_high: float | None,
+    closed_loop_proven: bool = False,
 ) -> bool:
     """Return whether a closed-loop car without a catalyst reads as a healthy engine-out sample at warm idle.
 
-    An upstream O2 sensor marks closed loop. A known trim at or beyond the limit compensates a fault. A 2500 RPM
-    reading, when present, must be valid, stoichiometric and not above the idle HC and CO maxima.
+    OBDLab must prove closed loop (closed_loop_proven); an upstream O2 sensor alone is no proof (T-AUD-1144). A known
+    trim at or beyond the limit compensates a fault. A 2500 RPM reading, when present, must be valid, stoichiometric and
+    not above the idle HC and CO maxima.
 
     Source: ``signature_no_catalyst`` and ``no_catalyst_trim_limit`` in the ontology (T-AUD-1071).
     """
-    if dna.has_catalyst or dna.upstream_o2_type.upper() == "NONE":
+    if dna.has_catalyst or dna.upstream_o2_type.upper() == "NONE" or not closed_loop_proven:
         return False
     if any(trim is not None and abs(trim) >= entry["no_catalyst_trim_limit"] for trim in (fuel_trim, fuel_trim_high)):
         return False
@@ -299,6 +301,7 @@ def _matching_fault_candidates(
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
     fuel_trim_high: float | None = None,
+    closed_loop_proven: bool = False,
 ) -> list[str]:
     """Return ontology fault names whose six-channel signature matches.
 
@@ -349,7 +352,7 @@ def _matching_fault_candidates(
             name == "NORMAL_OPERATION"
             and dna is not None
             and _is_healthy_without_catalyst(
-                reading, dna, entry, reading_high, fuel_trim, fuel_trim_high
+                reading, dna, entry, reading_high, fuel_trim, fuel_trim_high, closed_loop_proven
             )
         ):
             candidates.append(name)
@@ -737,6 +740,7 @@ def classify(
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
     fuel_trim_high: float | None = None,
+    closed_loop_proven: bool = False,
 ) -> tuple[ChemicalSignature, SampleValidity]:
     """Run the 5-step diagnostic traversal.
 
@@ -770,7 +774,7 @@ def classify(
     # Step 3: fault bound matching — wiki: GAS_WIKI §7
     faults = ontology.get("faults", {})
     candidates = _matching_fault_candidates(
-        reading, engine_state, ontology, dna, reading_high, fuel_trim, fuel_trim_high
+        reading, engine_state, ontology, dna, reading_high, fuel_trim, fuel_trim_high, closed_loop_proven
     )
 
     # Step 4: resolution — wiki: GAS_WIKI §7.19/§7.20, §7.8/§7.25

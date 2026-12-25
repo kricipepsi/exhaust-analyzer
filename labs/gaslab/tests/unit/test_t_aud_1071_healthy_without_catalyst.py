@@ -26,7 +26,7 @@ def _dna(**changes) -> GasLabDnaView:
 
 
 def _state(reading: GasReading = _HEALTHY, dna: GasLabDnaView | None = None, **context) -> ChemicalSignature:
-    return classify(reading, dna or _dna(), _IDLE, load_ontology(), **context)[0]
+    return classify(reading, dna or _dna(), _IDLE, load_ontology(), **{"closed_loop_proven": True, **context})[0]
 
 
 @pytest.mark.parametrize("reading", [
@@ -45,8 +45,8 @@ def test_healthy_two_speed_with_small_trims_is_normal():
 
 def test_ranking_agrees_with_classify():
     ontology = load_ontology()
-    assert rank_candidates(_HEALTHY, _dna(), _IDLE, ontology)[0].signature is _NORMAL
-    assert rank_candidates(_HEALTHY, _dna(), _IDLE, ontology, fuel_trim=-20.0)[0].signature is not _NORMAL
+    assert rank_candidates(_HEALTHY, _dna(), _IDLE, ontology, closed_loop_proven=True)[0].signature is _NORMAL
+    assert rank_candidates(_HEALTHY, _dna(), _IDLE, ontology, fuel_trim=-20.0, closed_loop_proven=True)[0].signature is not _NORMAL
 
 
 @pytest.mark.parametrize("dna", [_dna(has_catalyst=True), _dna(upstream_o2_type="NONE")])
