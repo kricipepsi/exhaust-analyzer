@@ -19,7 +19,9 @@ _CODES = tuple(f"P0{n}" for n in range(300, 316))
 def test_fit_text_cuts_at_a_list_boundary() -> None:
     """NEW: the cut ends at a separator, adds " ...", and stays within the limit."""
     text = "aaaa, bbbb, cccc, dddd"
-    assert shim._fit_text(text, 15) == "aaaa ..."
+    assert shim._fit_text(text, 15) == "aaaa, bbbb ..."
+    assert shim._fit_text("aa; bb, cc, ddddd", 16) == "aa; bb, cc ..."  # the later comma wins over the semicolon
+    assert shim._fit_text("abcdefghijklmnopqrstuvwxyz", 12) == "abcdefgh ..."  # no separator: hard cut
     assert shim._fit_text(text, 100) == text
 
 

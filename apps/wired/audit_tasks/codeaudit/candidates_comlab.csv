@@ -2091,3 +2091,4 @@ K3874,labs/comlab/registry/rules/sensor_fault.json,544,614b7c997e,,"""base_weigh
 K3875,labs/comlab/registry/schema_v2.py,253,52f582ebca,,"default=None, min_length=1, max_length=80,"
 K3876,labs/comlab/registry/integration_shim.py,164,1b9c081fb8,,_HEADLINE_MAX: int = 140  # consumer: comlab/schemas/response.py DiagnosticVerdict.display_headline max_length
 K3877,labs/comlab/registry/integration_shim.py,165,82848f8090,,_FAILURE_MODE_MAX: int = 280  # consumer: comlab/schemas/response.py FaultEnrichment.mechanical_failure_mode max_length
+K3878,labs/comlab/registry/integration_shim.py,172,49c1bd8a5b,,"room = limit - 4  # room for "" ..."""

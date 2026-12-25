@@ -166,15 +166,15 @@ _FAILURE_MODE_MAX: int = 280  # consumer: comlab/schemas/response.py FaultEnrich
 
 
 def _fit_text(text: str, limit: int) -> str:
-    """T-AUD-1262: ``text`` cut to ``limit`` characters at the last "; " or ", " (else a space), ending " ..."."""
+    """T-AUD-1262: ``text`` cut to ``limit`` at the latest "; " or ", " that fits (else a space), plus " ..."."""
     if len(text) <= limit:
         return text
-    cut = text[: limit - 4]
-    for sep in ("; ", ", ", " "):
-        i = cut.rfind(sep)
-        if i > 0:
-            return cut[:i] + " ..."
-    return cut + " ..."
+    room = limit - 4  # room for " ..."
+    window = text[: room + 2]  # a separator may start at ``room``
+    i = max(window.rfind("; "), window.rfind(", "))
+    if i <= 0:
+        i = text.rfind(" ", 0, room + 1)
+    return (text[:i] if i > 0 else text[:room]) + " ..."
 
 
 def _unknown_text(stored_codes: tuple[str, ...], open_signs: tuple[str, ...] = ()) -> tuple[str, str]:

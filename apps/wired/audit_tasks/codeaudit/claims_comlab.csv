@@ -825,3 +825,4 @@ CK1694,K3874,labs/comlab/registry/rules/sensor_fault.json,544,rule base_weight,0
 CK1695,K3875,labs/comlab/registry/schema_v2.py,253,rule display_name max length,80,characters,registry v2 rule schema,INTERNAL_PARAMETER,T-AUD-1253 (card name length),,
 CK1696,K3876,labs/comlab/registry/integration_shim.py,164,no-rule headline max length (display_headline field),140,characters,COMLab response schema (comlab/schemas/response.py),INTERNAL_PARAMETER,T-AUD-1262 (mirrors the schema max_length),,
 CK1697,K3877,labs/comlab/registry/integration_shim.py,165,no-rule failure-mode max length (mechanical_failure_mode field),280,characters,COMLab response schema (comlab/schemas/response.py),INTERNAL_PARAMETER,T-AUD-1262 (mirrors the schema max_length),,
+CK1698,K3878,labs/comlab/registry/integration_shim.py,172,length of the ' ...' cut marker,4,characters,no-rule headline fit,INTERNAL_PARAMETER,T-AUD-1262 (len(' ...')),,
