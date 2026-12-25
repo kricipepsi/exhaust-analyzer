@@ -297,6 +297,7 @@ class _Observation(BaseModel):
     active_mil: bool | None = None
     dtc_routing_tags: list[DTCRoutingTag] = Field(default_factory=list)
     obd_pids: dict[str, float | None] = Field(default_factory=dict)
+    trims_blocked: bool = False  # consumer: _trims_contradict_health
 
 
 # =============================================================================
@@ -681,6 +682,8 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     obd_pids: dict[str, float | None] = {
         pid: _resolve_pid_from_payload(payload, pid) for pid in _PID_DISPATCH
     }
+    obd = payload.get("obd_live_data")
+    trims_blocked = isinstance(obd, dict) and bool(obd) and (_trims_blocked(obd) or _open_loop(obd))
 
     return _Observation(
         chemistry_state=chemistry_state,
@@ -690,6 +693,7 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         active_mil=active_mil,
         dtc_routing_tags=dtc_routing_tags,
         obd_pids=obd_pids,
+        trims_blocked=trims_blocked,
     )
 
 
@@ -1136,6 +1140,8 @@ def _trims_contradict_health(obs: _Observation) -> bool:
     T-AUD-1092: a total trim (STFT + LTFT) at or past +/-15 % (the C2 TRUE_RICH and lean edge, T-AUD-345). The short-term
     trim swings, so it counts only in the total; an absent half gives no total.
     """
+    if obs.trims_blocked:
+        return True
     pids = obs.obd_pids
     if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2", "ltft_idle_pct")):
         return True
