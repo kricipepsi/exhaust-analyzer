@@ -16,15 +16,93 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1171` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix blocked trims not healthy 1171 |
+| `T-AUD-1127` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 30 min | logic fix low supply withholds health 1127 |
+| `T-AUD-1120` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey rm001 wrong verdicts 1120 |
+| `T-AUD-1123` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey cf002 positive ltft 1123 |
+| `T-AUD-1124` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix vvt circuit codes only 1124 |
+| `T-AUD-1125` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey ef003 code list 1125 |
+| `T-AUD-1131` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey nf002 lean code 1131 |
+| `T-AUD-1132` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix own fault state withholds health 1132 |
+| `T-AUD-1134` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey sf001 bias direction 1134 |
+| `T-AUD-1135` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey lc002 c5 states 1135 |
+| `T-AUD-1136` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey el001 c4 leak 1136 |
+| `T-AUD-1137` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix p2096 alone names no located leak 1137 |
+| `T-AUD-1138` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | logic fix p0101 alone names no direction 1138 |
+| `T-AUD-1139` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix partial 2500 sample refused 1139 |
+| `T-AUD-1141` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey synthetic nox cases 1141 |
+| `T-AUD-1146` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 40 min | audit unreached rules slice1 1146 |
+| `T-AUD-1147` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 40 min | audit unreached rules slice2 1147 |
+| `T-AUD-1151` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 35 min | survey full mode vin map 1151 |
+| `T-AUD-1158` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix positive block test withholds health 1158 |
+| `T-AUD-1133` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix 2500 and load trims contradict health 1133 |
+| `T-AUD-1150` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 2 | NO | 15 min | logic fix two bank trims required 1150 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1171` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — When OBDLab blocks the trims (a `trim_analytics_gate` other than `VALID`) or the fuel loop is open, COMLab no longer certifies the car healthy: NF-001 is not scored and `_reads_healthy` is False.
-  `repo\apps\wired\audit_tasks/T-AUD-1171_logic_fix_blocked_trims_not_healthy_1171(2).md`
+**`T-AUD-1127` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — F7: an ECU supply of 11.0 V under load with the engine running is certified healthy (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1127_logic_fix_low_supply_withholds_health_1127(3).md`
+
+**`T-AUD-1120` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — RM-001 (rich mixture) is the largest source of wrong verdicts (11 of 314: 3 sensor_fault, 2 lean_condition, 2 ecu_fault, 1 each misfire, no_fault, mechanical_wear, invalid_input), then SF-001 (5) and
+  `repo\apps\wired\audit_tasks/T-AUD-1120_survey_rm001_wrong_verdicts_1120(2).md`
+
+**`T-AUD-1123` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — F3: CF-002 calls a positive LTFT on healthy gas a catalyst failure.
+  `repo\apps\wired\audit_tasks/T-AUD-1123_survey_cf002_positive_ltft_1123(2).md`
+
+**`T-AUD-1124` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — F4/A13/B2: P0016-P0019 (crank/cam correlation) and P0011 (timing over-advanced) on healthy gas give CT-005, a VVT solenoid or wiring fault, also in basic mode (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1124_logic_fix_vvt_circuit_codes_only_1124(2).md`
+
+**`T-AUD-1125` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — F5/A8: EF-003 calls P0128 (thermostat), P0201-P0206 (injector circuit) and P0113 (intake air temperature circuit) with trims near 0 an ECU fault with closed loop disabled, also when the status says CL
+  `repo\apps\wired\audit_tasks/T-AUD-1125_survey_ef003_code_list_1125(2).md`
+
+**`T-AUD-1131` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A4: NF-002 calls a stored P0171 a false lean code on clean idle gas (green banner), also with trims +19 % or a freeze frame with +35 %; adding U0100 or P1131 gives LC-001 1.0.
+  `repo\apps\wired\audit_tasks/T-AUD-1131_survey_nf002_lean_code_1131(2).md`
+
+**`T-AUD-1132` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A5: a ground drop of 0.35 V, a KOEO MAP/baro difference of 8 kPa or a coolant temperature of 118 C fires the app's own fault gate and still loses to NF-001 (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1132_logic_fix_own_fault_state_withholds_health_1132(2).md`
+
+**`T-AUD-1134` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A10: a MAF 20 % low, a weak O2 response margin or a small propane response gives SF-001, O2 sensor biased high; none of them has a bias direction.
+  `repo\apps\wired\audit_tasks/T-AUD-1134_survey_sf001_bias_direction_1134(2).md`
+
+**`T-AUD-1135` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A11: rail pressure at 60 % of target, a vacuum-leak trim pattern and a load trim of +0.8 % all give LC-002 1.0.
+  `repo\apps\wired\audit_tasks/T-AUD-1135_survey_lc002_c5_states_1135(2).md`
+
+**`T-AUD-1136` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A12: STFT +9 % at idle and 0 at 2500 rpm on clean gas gives EL-001, a pre-cat exhaust leak; the same pattern fits an intake leak.
+  `repo\apps\wired\audit_tasks/T-AUD-1136_survey_el001_c4_leak_1136(2).md`
+
+**`T-AUD-1137` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A13: P2096 alone gives EL-002, a post-cat exhaust leak, with no dilution or downstream reading (P1); DNALab D9 gives the same on a car with no catalyst.
+  `repo\apps\wired\audit_tasks/T-AUD-1137_logic_fix_p2096_alone_names_no_located_leak_1137(2).md`
+
+**`T-AUD-1138` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A13: P0101 alone gives LC-003, a dirty or under-reading MAF with lean gas, on clean gas with no airflow comparison (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1138_logic_fix_p0101_alone_names_no_direction_1138(2).md`
+
+**`T-AUD-1139` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A14: one blank 2500 rpm field drops the other four unsaid (`composition.py` `_GAS_HIGH_IDLE_KEYS`), and HC 900 / O2 4.5 at 2500 rpm with NOx blank is certified healthy (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1139_logic_fix_partial_2500_sample_refused_1139(2).md`
+
+**`T-AUD-1141` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — 4-gas cases in v7 (operator 2026-12-24: strictly 5-gas): PDF-4G-02 to 05 and YAML-PDF_4G_01 to 05 are viable with NOx 0, a filled-in value.
+  `repo\apps\wired\audit_tasks/T-AUD-1141_survey_synthetic_nox_cases_1141(2).md`
+
+**`T-AUD-1146` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab C4/C5 slice 1: 20 rules win no seed or mutation in 7574 runs: CF-005, CF-006, CF-007, CS-001, CS-002, CT-001, CT-002, CT-003, CT-005, CT-006, CT-009, CT-010, CT-011, EF-005, EL-003, IF-001, II-
+  `repo\apps\wired\audit_tasks/T-AUD-1146_audit_unreached_rules_slice1_1146(2).md`
+
+**`T-AUD-1147` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab C4/C5/C6 slice 2: MF-006, MF-007, MF-008, MW-001, MW-003, MW-004, MW-007, MW-008, MW-009, MW-010, NS-003, OV-002, OV-003, SF-003, SF-005, SF-006, SF-007, SF-009, VL-001, VL-002, VL-003 win no s
+  `repo\apps\wired\audit_tasks/T-AUD-1147_audit_unreached_rules_slice2_1147(2).md`
+
+**`T-AUD-1151` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — B4: 0 of 293 viable v7 cases run in full mode (257 PARTIAL, 37 NONE), so no score sees the HIGH-decode path.
+  `repo\apps\wired\audit_tasks/T-AUD-1151_survey_full_mode_vin_map_1151(2).md`
+
+**`T-AUD-1158` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab G6: a ticked block test (combustion gases in the coolant) gives NF-001 on clean gas; the flag is read only at CO2 <= 12.0 and HC >= 200 (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1158_logic_fix_positive_block_test_withholds_health_1158(2).md`
+
+**`T-AUD-1133` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — A6: `_trims_contradict_health` reads no 2500 rpm and no load trims, so +27 % at 2500 rpm or +30 % under load is certified healthy (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1133_logic_fix_2500_and_load_trims_contradict_health_1133(1).md`
+
+**`T-AUD-1150` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — B3: a two-bank decode with blank STFT B2 / LTFT B2 passes `validate_widgets` and then aborts `OBD_INPUT_INCOMPLETE` (P1).
+  `repo\apps\wired\audit_tasks/T-AUD-1150_logic_fix_two_bank_trims_required_1150(1).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1171
+- **3/5** — 1: T-AUD-1127
+- **2/5** — 17: T-AUD-1120, T-AUD-1123, T-AUD-1124, T-AUD-1125, T-AUD-1131, T-AUD-1132, T-AUD-1134, T-AUD-1135, T-AUD-1136, T-AUD-1137, T-AUD-1138, T-AUD-1139, T-AUD-1141, T-AUD-1146, T-AUD-1147, T-AUD-1151, T-AUD-1158
+- **1/5** — 2: T-AUD-1133, T-AUD-1150
