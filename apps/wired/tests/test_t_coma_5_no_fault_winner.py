@@ -14,6 +14,7 @@ OBD = {
     "longft1": 0.0,
     "engine_rpm": 800,
     "coolant_temp_c": 90.0,
+    "fuel_sys_status": "CL",
     "number_of_banks": 1,
     "shrtft2": None,
     "longft2": None,
