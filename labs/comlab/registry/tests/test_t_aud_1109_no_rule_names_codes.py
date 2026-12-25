@@ -40,9 +40,15 @@ def test_stored_codes_are_named(dtc, codes) -> None:
     assert v["is_fault_detected"] is False and v["confidence_score"] == 0.0
 
 
-@pytest.mark.parametrize("dtc", [{"confirmed_dtcs": []}, {"confirmed_dtcs": [], "pending_dtcs": ["P0299"]}])
+@pytest.mark.parametrize("dtc", [{"confirmed_dtcs": []}])
 def test_without_a_stored_code_the_text_stays(dtc) -> None:
-    """PIN: no stored code (a pending one is not stored) keeps the old text."""
+    """PIN: no stored code keeps the old text."""
     v = _verdict(**dtc)
     assert v["display_headline"] == _NAME
     assert "stored DTCs" in v["actionable_remediation"]
+
+
+def test_pending_code_is_named_as_open_sign() -> None:
+    """T-AUD-1259 re-pin: a pending code is not stored, but it is an open sign (T-AUD-1129) and is named."""
+    v = _verdict(confirmed_dtcs=[], pending_dtcs=["P0299"])
+    assert v["display_headline"] == f"{_NAME}, but the car reports pending code P0299"
