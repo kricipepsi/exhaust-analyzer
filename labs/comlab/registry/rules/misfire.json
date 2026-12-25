@@ -6,6 +6,7 @@
       "rule_id": "MF-001",
       "fault_family": "misfire",
       "description": "Classic ignition misfire from failed coil/plug/wire \u2014 high HC + high O2 with P0300-P0312 DTC confirmation",
+      "display_name": "Ignition misfire: failed coil, plug or lead",
       "chemistry_evidence": [
         {
           "state": "IGNITION_MISFIRE",
@@ -75,6 +76,7 @@
       "rule_id": "MF-002",
       "fault_family": "misfire",
       "description": "Lean-induced misfire from vacuum leak or fuel starvation \u2014 lean chemistry with positive fuel trims and cylinder-fluid misfire evidence",
+      "display_name": "Lean misfire from a vacuum leak or fuel starvation",
       "chemistry_evidence": [
         {
           "state": "LEAN_MISFIRE",
@@ -150,6 +152,7 @@
       "rule_id": "MF-003",
       "fault_family": "misfire",
       "description": "Rich misfire from injector leak or compression loss \u2014 rich chemistry with negative fuel trims",
+      "display_name": "Rich misfire from a leaking injector or low compression",
       "chemistry_evidence": [
         {
           "state": "RICH_MISFIRE",
@@ -217,6 +220,7 @@
       "rule_id": "MF-004",
       "fault_family": "misfire",
       "description": "Ghost misfire \u2014 ECU hallucinates P0300 from electrical noise, loose ground, or flywheel play despite pristine combustion chemistry",
+      "display_name": "False misfire code with clean combustion",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",
@@ -279,6 +283,7 @@
       "rule_id": "MF-005",
       "fault_family": "misfire",
       "description": "ECU blindness \u2014 gas chemistry ground-truth shows misfire but ECU misfire counter reads zero; Brettschneider override: chemistry is truth, ECU counter is perception. IGNITION_MISFIRE is GATING (T-COMA-28, F-C1-2): no misfire chemistry, no ECU-blindness verdict",
+      "display_name": "Misfire the ECU does not count",
       "chemistry_evidence": [
         {
           "state": "IGNITION_MISFIRE",
@@ -346,6 +351,7 @@
       "rule_id": "MF-006",
       "fault_family": "misfire",
       "description": "Marginal-sample misfire \u2014 gated on SAMPLE_INVALID chemistry with P0300-P0312 misfire DTCs as SUGGESTIVE evidence; closes the SAMPLE_INVALID coverage gap for misfire family",
+      "display_name": "Possible misfire, gas sample doubtful",
       "chemistry_evidence": [
         {
           "state": "SAMPLE_INVALID",
@@ -395,6 +401,7 @@
       "rule_id": "MF-007",
       "fault_family": "misfire",
       "description": "Misfire from excess EGR dilution: GASLab EGR_DILUTION_MISFIRE chemistry.",
+      "display_name": "Misfire from too much EGR",
       "chemistry_evidence": [
         {
           "state": "EGR_DILUTION_MISFIRE",
@@ -418,6 +425,7 @@
       "rule_id": "MF-008",
       "fault_family": "misfire",
       "description": "EGR valve stuck open, idle dilution misfire: GASLab EGR_STUCK_OPEN chemistry.",
+      "display_name": "EGR valve stuck open: misfire at idle",
       "chemistry_evidence": [
         {
           "state": "EGR_STUCK_OPEN",

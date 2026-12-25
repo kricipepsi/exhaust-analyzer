@@ -53,7 +53,8 @@ def test_display_name_rejects_internal_text(bad, reason):
 
 def test_rule_without_display_name_shows_the_description():
     """PIN: a rule without display_name is unchanged (fault_name and headline from the description)."""
-    rule = _rule()
+    named = _rule()
+    rule = type(named).model_validate({**named.model_dump(), "display_name": None})
     out = _translate_to_output((rule, 0.9), {})
     verdict = out["diagnostic_verdict"]
     assert verdict["fault_name"] == rule.description
