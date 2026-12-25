@@ -1302,6 +1302,9 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             # T-AUD-672 D3: decisive C5 and a failing C2 catalyst index are fault evidence too.
             if c3_active or c6_decisive or c4_decisive or c5_decisive or c2_cat_fail:
                 return None
+            # T-AUD-1130: C9 confirms health only on gas that passes the rule's own gates (never on base_weight)
+            if _score_rule_raw(rule, obs) is None:
+                return None
             return _override_boost(rule, obs)
 
     # T-AUD-672 D2: an absent column stays absent (never 0.0); each family is judged only on the columns it needs.

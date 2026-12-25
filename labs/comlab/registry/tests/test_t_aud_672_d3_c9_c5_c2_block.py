@@ -18,6 +18,8 @@ from registry.integration_shim import (
 from .test_t_aud_672_d5_c5_wot_only import _WOT_SHORTFALL
 from .test_t_aud_792_c9_dtc_block import _HEALTHY
 
+_CLEAN = {"hc": 18.0, "co": 0.1, "co2": 15.0, "o2": 0.25, "nox": 20.0, "obd_lambda": 1.0}  # T-AUD-1130: C9 confirms NF-001 only on gas that passes its gates
+
 
 @pytest.fixture(scope="module")
 def nf001():
@@ -27,7 +29,7 @@ def nf001():
 
 
 def _obs(extra: dict[str, float]) -> _Observation:
-    obs = _Observation(chemistry_state=None, dtcs=[], dtc_routing_tags=[], obd_pids={**_HEALTHY, **extra})
+    obs = _Observation(chemistry_state=None, dtcs=[], dtc_routing_tags=[], obd_pids={**_CLEAN, **_HEALTHY, **extra})
     assert _health_confirmation_state(obs) == HealthConfirmationState.SYSTEM_HEALTH_CONFIRMED
     return obs
 
