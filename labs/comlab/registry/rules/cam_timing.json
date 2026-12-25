@@ -6,6 +6,7 @@
       "rule_id": "CT-001",
       "fault_family": "cam_timing",
       "description": "Mechanical base timing error (non-VVT): physical camshaft timing is incorrect due to belt/chain misalignment, independent of VVT system. Produces CAM_TIMING_RETARDED_MAF chemistry \u2014 elevated HC + CO with depressed CO2. No cam sensor DTC expected on non-VVT engines. v1 ERR-CT-001 reactivated, map_kpa constraint removed (no MAP data in curated corpus for any cam_timing case). This is the only cam_timing rule without a VVT precondition \u2014 closes the v1 gap where 4 of 5 rules required vvt_equipped",
+      "display_name": "Cam timing off: timing belt or chain out of place",
       "chemistry_evidence": [
         {
           "state": "CAM_TIMING_RETARDED_MAF",
@@ -29,6 +30,7 @@
       "rule_id": "CT-002",
       "fault_family": "cam_timing",
       "description": "VVT phaser malfunction \u2014 retard / lag pattern: VVT phaser is sluggish, stuck retarded, or lagging under load. Produces VVT_FAILURE chemistry \u2014 elevated HC, depressed CO2, lower NOx (no fixed idle floor: healthy warm-idle NOx is about 0 ppm, S028). Low NOx differentiates cam_timing from lean_condition (NOx >800 ppm). Typically accompanied by P0011 (cam over-advanced) or P0012 (cam over-retarded). Gated on VVT_FAILURE chemistry only (TIMING_RETARDED is handled by CT-006; single-state chemistry cannot satisfy both). No fuel trim evidence: cam faults leave trims normal unless misfire occurs (S019; phase 5 ruling CK0306/CK0307, operator decision 2026-12-09, T-AUD-325). v1 ERR-CT-003 reactivated",
+      "display_name": "Variable valve timing stuck retarded or slow to respond",
       "chemistry_evidence": [
         {
           "state": "VVT_FAILURE",
@@ -69,6 +71,7 @@
       "rule_id": "CT-003",
       "fault_family": "cam_timing",
       "description": "IGNITION_MISFIRE chemistry with cam timing: VVT phaser malfunction produces late combustion \u2192 incomplete burn \u2192 IGNITION_MISFIRE chemistry. The cam timing fault mimics misfire emissions (high HC, elevated CO, normal O2) but the root cause is valve timing, not ignition. Differentiated from misfire family by VVT DTC presence (P0011/P0012) as DEFINITIVE \u2014 the DTC is the key discriminator when chemistry is shared (FT-10). v1 ERR-CT-002 reactivated",
+      "display_name": "Variable valve timing fault that looks like a misfire",
       "chemistry_evidence": [
         {
           "state": "IGNITION_MISFIRE",
@@ -113,6 +116,7 @@
       "rule_id": "CT-005",
       "fault_family": "cam_timing",
       "description": "VVT solenoid/actuator electrical fault: VVT solenoid coil resistance drift or actuator circuit fault. Gated on VVT_HISTORY range DTCs (P0010-P0025) \u2014 at least one VVT DTC must be present. No chemistry requirement \u2014 the electrical nature of the fault means chemistry may be NORMAL_OPERATION or ambiguous. OBD: fuel trims near zero (stft_b1 in_range [-5,5], ltft_b1 in_range [-8,8]) as SUGGESTIVE \u2014 solenoid drift causes marginal trim response, not the saturation pattern seen in ecu_fault. Confidence ceiling applied \u2014 sole DTC-primary rule in the cam_timing set. EXP-N023 (no DTC, no MAP, no RPM) is NOT covered and is documented as an Unplanned follow-up",
+      "display_name": "Variable valve timing solenoid or wiring fault",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -174,6 +178,7 @@
       "rule_id": "CT-006",
       "fault_family": "cam_timing",
       "description": "TIMING_RETARDED chemistry with cam timing DTCs \u2014 Tier B gap closer: GASLab emits TIMING_RETARDED chemistry (elevated HC, depressed CO2, combustion phasing delayed) as a secondary effect of VVT phaser malfunction. Gated on VVT_HISTORY DTCs (P0011-P0014, P0021-P0024) \u2014 at least one VVT DTC must be present for this rule to evaluate. TIMING_RETARDED chemistry is SUGGESTIVE evidence, not a GATING condition \u2014 this rule competes with CT-002 on TIMING_RETARDED cases where VVT DTCs are also present. Confidence ceiling applied because TIMING_RETARDED chemistry is shared across 7 families and cam_timing is not the only consumer",
+      "display_name": "Variable valve timing fault with late combustion",
       "chemistry_evidence": [
         {
           "state": "TIMING_RETARDED",
@@ -215,6 +220,7 @@
       "rule_id": "CT-007",
       "fault_family": "cam_timing",
       "description": "VVT-DTC bridge for shared bad-combustion chemistry: GASLab can emit INCOMPLETE_COMBUSTION, SAMPLE_INVALID, or VVT_FAILURE on cam timing cases that carry P0011/P0012 or a crank/cam correlation code (P0016-P0019, T-AUD-1113). The DTC is GATING so this rule cannot fire on generic misfire-like chemistry without cam timing evidence. FT-10",
+      "display_name": "Cam timing or cam/crank correlation fault with poor combustion",
       "chemistry_evidence": [
         {
           "state": "INCOMPLETE_COMBUSTION",
@@ -287,6 +293,7 @@
       "rule_id": "CT-008",
       "fault_family": "cam_timing",
       "description": "No-DTC non-VVT cam timing bridge: mechanical base timing error can surface as INCOMPLETE_COMBUSTION instead of CAM_TIMING_RETARDED_MAF. This rule is tightly bounded to the observed non-VVT gas window and gates out lean, misfire, and VVT DTC paths so it does not become a generic incomplete-combustion catch-all. FT-10",
+      "display_name": "Cam timing off with poor combustion (no variable valve timing)",
       "chemistry_evidence": [
         {
           "state": "INCOMPLETE_COMBUSTION",
@@ -347,6 +354,7 @@
       "rule_id": "CT-009",
       "fault_family": "cam_timing",
       "description": "Cam phasing retarded on a MAP-sensed (speed-density) engine: GASLab CAM_TIMING_RETARDED_MAP chemistry. The MAP-system twin of CT-001.",
+      "display_name": "Cam timing retarded (MAP-sensor engine)",
       "chemistry_evidence": [
         {
           "state": "CAM_TIMING_RETARDED_MAP",
@@ -370,6 +378,7 @@
       "rule_id": "CT-010",
       "fault_family": "cam_timing",
       "description": "Cam phasing advanced: GASLab CAM_TIMING_ADVANCED chemistry (HC 250-600 ppm at idle, NOx rising and HC falling idle to 2500).",
+      "display_name": "Cam timing advanced",
       "chemistry_evidence": [
         {
           "state": "CAM_TIMING_ADVANCED",
@@ -393,6 +402,7 @@
       "rule_id": "CT-011",
       "fault_family": "cam_timing",
       "description": "Cam timing fault, direction not known: GASLab CAM_TIMING_DIRECTION_UNKNOWN chemistry (an idle-only reading inside both the retarded (MAF) and the advanced cam boxes; idle gases do not give the direction). Take a high-idle reading to tell retarded from advanced.",
+      "display_name": "Cam timing off, direction unknown: take a high-idle reading",
       "chemistry_evidence": [
         {
           "state": "CAM_TIMING_DIRECTION_UNKNOWN",
