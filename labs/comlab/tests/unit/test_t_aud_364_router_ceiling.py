@@ -54,11 +54,6 @@ def _sanitized(symptom: str = "", routing_tags: list[str] | None = None) -> dict
     return {"request": request}
 
 
-def _prior_entry(router: FaultAtlasRouter) -> tuple[str, str]:
-    symptom, entry = next((s, e) for s, e in router._prior_table.items() if e["family"] not in ("no_fault",))
-    return symptom, entry["family"]
-
-
 def _discriminator_entry(router: FaultAtlasRouter) -> tuple[str, str]:
     tag, entry = next(iter(router._discriminator_table.items()))
     return tag, entry["family"]
@@ -66,19 +61,6 @@ def _discriminator_entry(router: FaultAtlasRouter) -> tuple[str, str]:
 
 def _other_family(family: str) -> str:
     return next(f.value for f in FaultFamily if f.value not in (family, "no_fault", "non_starter"))
-
-
-def test_l3_symptom_prior_reported_at_ceiling(monkeypatch: pytest.MonkeyPatch) -> None:
-    """L3. Kills: the ``_reported_fault_score`` clamp removed (reports the lifted score)."""
-    router = FaultAtlasRouter(PowerLossAnalytics())
-    symptom, family = _prior_entry(router)
-    pre, ceiling, lifted = 0.85, 0.85, 0.95
-    _install_shim(monkeypatch, [(_rule("ZZ-001", family, 0.5, ceiling), pre, pre)])
-    out = router.route(_sanitized(symptom=symptom))
-    verdict = out.diagnostic_verdict
-    assert verdict.fault_code == "ZZ-001"
-    assert verdict.confidence_score == pytest.approx(ceiling)
-    assert lifted > ceiling
 
 
 def test_l4_discriminator_reported_at_ceiling(monkeypatch: pytest.MonkeyPatch) -> None:

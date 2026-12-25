@@ -316,7 +316,7 @@
 
 - id: "COMLab-F"
   family: "symptom-prior-bands"
-  consumer: "comlab/comlab/core/fault_atlas_router.py:FaultAtlasRouter._load_prior_table"
+  consumer: "none (proposed)"  # T-AUD-1226: the symptom prior is removed from the router
   iso_sae_citation: "SAE J1635 Cold Start Driveability / SAE J2944 Driving Performance Measures"
   status: "proposed"
   owning_ledger: "symptomlab_graph T-SYMGRAPH-WIKI-AUTHOR"
@@ -646,5 +646,5 @@
     consumer_path: "comlab/analytics/delta_engine.py:DeltaEngine.compute_delta_signature -> fault_atlas_router.py v2 scored_rules re-rank (T-COMV2-DELTA-2)"
 
 # Added by T-SYMGRAPH-WIKI-AUTHOR (2026-06-12): COMLab-F (per-Tier-1 weighting bands,
-# consumer FaultAtlasRouter._load_prior_table) and COMLab-G (exhaust-chemistry
+# its router consumer removed by T-AUD-1226) and COMLab-G (exhaust-chemistry
 # footprints, consumer FaultAtlasRouter.route since T-AUD-185; the v1 _prune_candidates is deleted). Reconcile with COMLab-A/B.
