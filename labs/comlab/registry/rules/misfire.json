@@ -351,7 +351,7 @@
       "rule_id": "MF-006",
       "fault_family": "misfire",
       "description": "Marginal-sample misfire \u2014 gated on SAMPLE_INVALID chemistry with P0300-P0312 misfire DTCs as SUGGESTIVE evidence; closes the SAMPLE_INVALID coverage gap for misfire family",
-      "display_name": "Misfire code with a doubtful gas sample",
+      "display_name": "Possible misfire, gas sample doubtful",
       "chemistry_evidence": [
         {
           "state": "SAMPLE_INVALID",
