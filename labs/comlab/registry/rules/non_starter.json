@@ -6,6 +6,7 @@
       "rule_id": "NS-001",
       "fault_family": "non_starter",
       "description": "LEAN_MISFIRE no-start: engine cranks but won't fire because insufficient or no fuel reaches the chamber. CO2 below 5% while cranking shows little or no combustion (air holds about 0.04% CO2; a no-spark no-start reads about 0.2%, a fuel-starved no-start about 3%) \u2014 too little fuel arrived, or it did not light. Differentiated from misfire-family LEAN_MISFIRE by rpm < 400 and CO2 < 5% (running misfire cases have CO2 >= 10%). v1 had no equivalent LEAN_MISFIRE-gated rule for non_starter (ERR-NS-004 only gated on INCOMPLETE_COMBUSTION)",
+      "display_name": "Cranks but will not start: no fuel or too little fuel",
       "chemistry_evidence": [
         {
           "state": "LEAN_MISFIRE",
@@ -60,6 +61,7 @@
       "rule_id": "NS-002",
       "fault_family": "non_starter",
       "description": "RICH_MISFIRE no-start (flooded): extreme cold enrichment floods the engine \u2014 fuel dumps into the chamber but won't light. CO2 below 5% while cranking shows little or no combustion. ECT < 10 degC as SUGGESTIVE (REAL-003 is extreme cold enrichment). Differentiated from misfire-family RICH_MISFIRE by rpm < 400 and CO2 < 5% (running rich-misfire cases have CO2 >= 8% because some combustion IS occurring). v1 had no RICH_MISFIRE-gated rule for non_starter",
+      "display_name": "Cranks but will not start: flooded with fuel",
       "chemistry_evidence": [
         {
           "state": "RICH_MISFIRE",
@@ -121,6 +123,7 @@
       "rule_id": "NS-003",
       "fault_family": "non_starter",
       "description": "INCOMPLETE_COMBUSTION no-start: partial/near-zero combustion yields incomplete combustion products. Chemistry-primary rule with rpm < 400 as GATING \u2014 this is the mechanical_wear differentiator (MW-005 gates on INCOMPLETE_COMBUSTION with rpm > 400 GATING). The rpm gate creates a clean binary split: engine running \u2192 mechanical_wear; engine not running \u2192 non_starter. v1 ERR-NS-004 reactivated with the rpm GATING gate added (v1 had no OBD evidence and no cross-family competition awareness)",
+      "display_name": "Cranks but will not start: almost no combustion",
       "chemistry_evidence": [
         {
           "state": "INCOMPLETE_COMBUSTION",
@@ -164,6 +167,7 @@
       "rule_id": "NS-004",
       "fault_family": "non_starter",
       "description": "DTC-driven fuel-delivery no-start: fuel pump circuit failure (P0230), low rail pressure (P0087), or rail pressure sensor fault (P0190) directly explains a no-start. DTC-primary rule \u2014 the DTC any_match is GATING, no chemistry gate. Chemistry LEAN_MISFIRE accepted as SUGGESTIVE (lean no-start is consistent with fuel starvation). base_weight 0.8 and confidence_ceiling 0.9 (T-COMA-3b): a DTC that names the failed component outranks the generic lean no-start NS-001 (ceiling 0.85), whose chemistry it shares. v1 had no equivalent DTC-driven non_starter rule",
+      "display_name": "Will not start: fuel pump or fuel pressure fault (fault code stored)",
       "chemistry_evidence": [
         {
           "state": "LEAN_MISFIRE",
@@ -209,6 +213,7 @@
       "rule_id": "NS-005",
       "fault_family": "non_starter",
       "description": "DTC-driven crank-sync no-start: crankshaft position sensor circuit (P0335) or range/performance (P0336). Without a crank signal the ECU fires neither spark nor injectors, so the engine cranks but never fires. DTC-primary rule: the DTC any_match is GATING; LEAN_MISFIRE is SUGGESTIVE (a dead CKP leaves near-atmospheric exhaust). base_weight and confidence_ceiling as NS-004 (T-COMA-3b): the component DTC outranks the generic NS-001. P0340 (CMP) is not listed: many engines start on crank sync alone (T-COMA-3a).",
+      "display_name": "Will not start: no crankshaft position signal (fault code stored)",
       "chemistry_evidence": [
         {
           "state": "LEAN_MISFIRE",

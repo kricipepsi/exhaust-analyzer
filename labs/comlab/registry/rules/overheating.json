@@ -6,6 +6,7 @@
       "rule_id": "OV-001",
       "fault_family": "overheating",
       "description": "Classic overheating \u2014 thermostat stuck closed (no DTC required). OBD-primary: elevated ECT above the OVERHEATING_THRESHOLD with ECU-elevated idle RPM indicating the ECU has detected the heat and entered the cooling-idle target. No chemistry signal \u2014 HIGH_COMBUSTION_TEMP requires NOx \u2265 1500 ppm which is unreachable at idle on a street engine (GAS_VOCABULARY \u00a710.5).",
+      "display_name": "Overheating: thermostat stuck closed",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -48,6 +49,7 @@
       "rule_id": "OV-002",
       "fault_family": "overheating",
       "description": "DTC-driven overheating: P0217 (engine coolant over temperature condition) gates the rule, with ELEVATED_TEMP ECT confirming. The ECU has stored the over-temperature code, but idle may not yet be elevated. No chemistry: overheating diagnostics are OBD/DTC-primary at idle.",
+      "display_name": "Overheating (fault code stored)",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -84,6 +86,7 @@
       "rule_id": "OV-003",
       "fault_family": "overheating",
       "description": "Coolant loss / head gasket internal leak \u2014 SEVERE_OVERHEAT ECT. Chemistry GATING COOLANT_LEAK_INTERNAL is required so severe ECT without coolant chemistry does not claim a head gasket, and the 0.88 ceiling sits above OV-001's 0.85 (below raw 0.90) so a confirmed coolant leak outscores classic overheating.",
+      "display_name": "Severe overheating with coolant burning: head gasket leak",
       "chemistry_evidence": [
         {
           "state": "COOLANT_LEAK_INTERNAL",
@@ -117,6 +120,7 @@
       "rule_id": "OV-004",
       "fault_family": "overheating",
       "description": "Silent fan failure \u2014 ELEVATED_TEMP ECT but RPM stays in NORMAL_HOT_IDLE because the ECU has not detected the overheat (radiator-side fan failure where the ECT sensor position misses the hot spot, or gradual coolant loss below sensor threshold). No DTC, no idle elevation \u2014 RPM lt 1000 is the discriminator from OV-001's ECU_COOLING_IDLE pattern. Weakest signal of the four, lowest ceiling.",
+      "display_name": "Running hot: cooling fan not working",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
