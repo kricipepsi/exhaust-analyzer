@@ -216,10 +216,6 @@ def _diagnose(
             # consumer: the bank-2 required-key gate (_obd_required_keys) and OBDLab
             # PIDIngestionValidator (number_of_banks check, bank-2 bounds)
 
-    csv_symptom = triage.get("csv_primary_symptom")
-    if csv_symptom:
-        symptom_dna["_csv_primary_symptom"] = csv_symptom
-
     metadata = _build_metadata(vin_dna)
     incomplete = _incomplete_input(triage, gas_inputs, obd_inputs, dtc_inputs, vin_dna)
     if incomplete is not None:
