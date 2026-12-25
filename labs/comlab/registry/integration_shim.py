@@ -161,6 +161,22 @@ _UNKNOWN_REMEDIATION: str = (
 
 
 
+_HEADLINE_MAX: int = 140  # consumer: comlab/schemas/response.py DiagnosticVerdict.display_headline max_length
+_FAILURE_MODE_MAX: int = 280  # consumer: comlab/schemas/response.py FaultEnrichment.mechanical_failure_mode max_length
+
+
+def _fit_text(text: str, limit: int) -> str:
+    """T-AUD-1262: ``text`` cut to ``limit`` characters at the last "; " or ", " (else a space), ending " ..."."""
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 4]
+    for sep in ("; ", ", ", " "):
+        i = cut.rfind(sep)
+        if i > 0:
+            return cut[:i] + " ..."
+    return cut + " ..."
+
+
 def _unknown_text(stored_codes: tuple[str, ...], open_signs: tuple[str, ...] = ()) -> tuple[str, str]:
     """T-AUD-1109: headline and advice when no rule fires. A stored code is named, never asked for again.
 
@@ -1823,7 +1839,7 @@ def _translate_to_output(
         ui_remediation_steps = [_NON_STARTER_NO_RULE_REMEDIATION]
     elif winner is None:
         unknown_name, unknown_remediation = _unknown_text(stored_codes, open_signs)
-        headline = _NO_FAULT_HEADLINE if reads_healthy else unknown_name
+        headline = _NO_FAULT_HEADLINE if reads_healthy else _fit_text(unknown_name, _HEADLINE_MAX)  # T-AUD-1262
         verdict = {
             "is_fault_detected": False,
             "fault_code": _NO_FAULT_FAULT_CODE,
@@ -1845,7 +1861,9 @@ def _translate_to_output(
             "confidence": 0.0,
         }
         mechanical_failure_mode = (
-            "No fault detected — all diagnostics within specification" if reads_healthy else unknown_name
+            "No fault detected — all diagnostics within specification"
+            if reads_healthy
+            else _fit_text(unknown_name, _FAILURE_MODE_MAX)
         )
         ui_remediation_steps = ["Continue routine maintenance"] if reads_healthy else []
     else:
