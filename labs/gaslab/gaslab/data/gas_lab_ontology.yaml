@@ -501,6 +501,7 @@ faults:
   EGR_STUCK_CLOSED:
     citation: "GAS_WIKI §7.25"
     operating_state: "STABILIZED_IDLE"
+    requires_dtc: true               # its NOx band is a load value (the wiki says idle normal): no idle sample meets it; the stored EGR code names the fault in COMLab
     dna_gate:
       field: "emissions.egr_equipped"
       value: true                    # vocab: GAS_VOCABULARY §3.1

@@ -216,7 +216,6 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
         # [0.97, 1.03] and hc_high < hc and o2_high < o2 (resolution.py:166-170), and the catalyst block keeping
         # CATALYST_OVERWHELMED via high_is_overwhelmed (resolution.py:612-619) or has_dead_both (resolution.py:637-653, 665).
         ("CATALYST_OVERWHELMED", "GDI_INTAKE_VALVE_CARBON"),
-        ("EGR_STUCK_CLOSED", "TIMING_OVER_ADVANCED"),
         ("EGR_STUCK_OPEN", "INCOMPLETE_COMBUSTION"),
         # T-AUD-974: the RICH_MISFIRE co min 0.5 meets the EGR_STUCK_OPEN co band. T-AUD-982: EGR co max 2.5
         # (963-Q18); above co 0.5 EGR needs a normalising 2500 RPM reading and gives way to RICH_MISFIRE at
