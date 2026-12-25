@@ -261,6 +261,19 @@ def _calibrate_o2_bias_high_bounds(
     return signature
 
 
+def _high_idle_reads_normal(reading_high: GasReading | None, signature: dict) -> bool:
+    """Return whether a 2500 RPM reading, when present, is valid, stoichiometric and not above the idle HC and CO maxima.
+
+    No reading is no evidence against health. Shared by both healthy boxes (T-AUD-1071, T-AUD-1121).
+    """
+    return reading_high is None or (
+        sample_validity(reading_high) != SampleValidity.INVALID
+        and reading_high.hc <= signature["hc"]["max"]
+        and reading_high.co <= signature["co"]["max"]
+        and signature["lambda"]["min"] <= lambda_chem(reading_high) <= signature["lambda"]["max"]
+    )
+
+
 def _is_healthy_without_catalyst(
     reading: GasReading,
     dna: GasLabDnaView,
@@ -283,12 +296,7 @@ def _is_healthy_without_catalyst(
     if any(trim is not None and abs(trim) >= entry["no_catalyst_trim_limit"] for trim in (fuel_trim, fuel_trim_high)):
         return False
     signature = entry["signature_no_catalyst"]
-    if reading_high is not None and not (
-        sample_validity(reading_high) != SampleValidity.INVALID
-        and reading_high.hc <= signature["hc"]["max"]
-        and reading_high.co <= signature["co"]["max"]
-        and signature["lambda"]["min"] <= lambda_chem(reading_high) <= signature["lambda"]["max"]
-    ):
+    if not _high_idle_reads_normal(reading_high, signature):
         return False
     return _signature_matches(signature, _signature_values(reading))
 
@@ -348,7 +356,11 @@ def _matching_fault_candidates(
         if name == ChemicalSignature.EXHAUST_AIR_LEAK.value and _leak_co_floor_waived(reading, ontology):
             sig = {**sig, "co": {**sig["co"], "min": 0.0}}  # wiki: GAS_WIKI §7.7 — air dilution lowers CO (T-AUD-575)
 
-        if _signature_matches(sig, values) or (
+        # T-AUD-1121: a healthy idle box also needs the 2500 RPM reading, when given, to read normal
+        if (
+            _signature_matches(sig, values)
+            and (name != "NORMAL_OPERATION" or _high_idle_reads_normal(reading_high, sig))
+        ) or (
             name == "NORMAL_OPERATION"
             and dna is not None
             and _is_healthy_without_catalyst(
