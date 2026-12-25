@@ -202,7 +202,9 @@ class FaultAtlasRouter:
         request: OrchestratorInboundRequest,
         analytics_result: PerformanceAnalytics,
     ) -> PerformanceAnalytics:
-        """Force CRITICAL_IMMEDIATE_STOP when mil_flashing + P030x DTC present.
+        """Force CRITICAL_IMMEDIATE_STOP when the MIL flashes, with or without a code (T-AUD-1148).
+
+        The flashing MI is the catalyst-damage misfire warning (98/69/EC Annex XI 3.3.3).
 
         Returns the possibly-mutated analytics block (lld: §6.4 step 7).
         """
@@ -211,10 +213,6 @@ class FaultAtlasRouter:
 
         dtc = request.dtc_lab_output
         if dtc is None or not dtc.mil_flashing:
-            return analytics_result
-
-        has_p030x = any(_P030X_RE.match(code) for code in dtc.confirmed_dtcs)
-        if not has_p030x:
             return analytics_result
 
         # Force severity to CRITICAL_IMMEDIATE_STOP (lld: §6.4)
