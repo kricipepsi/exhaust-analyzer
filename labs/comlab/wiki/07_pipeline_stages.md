@@ -128,10 +128,10 @@ If no row scores above zero → `OPTIMAL_HEALTH`.
 
 ### Catalyst-damage-imminent override {#RULE_CAT_OVERRIDE}
 
-If `mil_flashing == true` **and** any confirmed DTC matches `^P03(?:0[0-9]|1[0-2])$` (random or
-cylinder 1-12 misfire, P0300-P0312; T-AUD-822), `severity_level` is forced to `CRITICAL_IMMEDIATE_STOP` regardless of the winning
-fault's normal severity. Physical reason: a flashing MIL with a live misfire code means raw fuel
-is hitting the catalyst, which can destroy it within minutes. Fires on top of any verdict.
+If `mil_flashing == true` on a car with a catalyst, `severity_level` is forced to `CRITICAL_IMMEDIATE_STOP` regardless
+of the winning fault's normal severity, with or without a stored misfire code (T-AUD-1148). The flashing MI is the
+catalyst-damage misfire warning (98/69/EC Annex XI 3.3.3): raw fuel is hitting the catalyst, which can destroy it
+within minutes. Fires on top of any verdict.
 
 ## Stage C — KG enrichment {#STAGE_C}
 

@@ -19,7 +19,7 @@ bonuses, plus the gated DEP fusion evidence). A rule had to clear
 the v1 floor `MIN_CONFIDENCE_THRESHOLD` (0.70) to win; open-loop trim evidence is capped
 (`_OPEN_LOOP_TRIM_CONFIDENCE_CAP = 0.60`). Ranking is deterministic. Independently,
 `apply_catalyst_damage_override` forces `severity_level = CRITICAL_IMMEDIATE_STOP`
-when `mil_flashing` is set with a `P030x` misfire code — a safety escalation that
+when `mil_flashing` is set, with or without a misfire code (T-AUD-1148) — a safety escalation that
 overrides the confidence ranking.
 
 **Consequences.**

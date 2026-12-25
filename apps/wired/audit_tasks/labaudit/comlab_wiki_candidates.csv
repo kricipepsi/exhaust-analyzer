@@ -471,7 +471,7 @@ C0473,wiki/07_pipeline_stages.md,123,2cc6dc5cde,,> **This tie-break is the measu
 C0474,wiki/07_pipeline_stages.md,124,9fdb0bbd55,,"> the correct specific rule, and the intended tie-breaker (the DTC routing tag, weight 0.10) is"
 C0475,wiki/07_pipeline_stages.md,125,d0a6051bad,,> *starved* — 64/90 OUTRANKED cases carry no DTC. Bounded-additive nudges have moved **0 pp**.
 C0476,wiki/07_pipeline_stages.md,127,adc52c0286,,> (`COMWIKI-08`). [v2: AUDIT Part 1 §1.1]
-C0477,wiki/07_pipeline_stages.md,131,993a5ba890,,If `mil_flashing == true` **and** any confirmed DTC matches `^P03(?:0[0-9]|1[0-2])$` (random or
+C0477,wiki/07_pipeline_stages.md,131,b45059b7f6,,"If `mil_flashing == true` on a car with a catalyst, `severity_level` is forced to `CRITICAL_IMMEDIATE_STOP` regardless"
 C0478,wiki/07_pipeline_stages.md,145,639eec7134,,"`catalyst_efficiency_index_pct` (only when `downstream_o2_present`), `severity_level`. Analytics"
 C0479,wiki/07_pipeline_stages.md,155,b325ad2d10,,above runs unchanged. The rework's seams are inert in this mode (`COMWIKI-08`/`11`).
 C0480,wiki/07_pipeline_stages.md,157,6ac0410ecf,,`OPEN_LEVERS M2` measures the `FULL_FUSION` vs `GAS_DOMINANT` split to decide whether the ceiling
@@ -870,4 +870,5 @@ C0873,wiki/02_lab_input_contract.md,277,a163747ac6,,| `engine_displacement_liter
 C0874,wiki/02_lab_input_contract.md,278,0b05130431,,| `cylinder_count_decoded` bounds | 2 – 12 | `labs/comlab/comlab/schemas/ingestion.py:160` | no primary source; set by design (T-AUD-710) |
 C0875,wiki/02_lab_input_contract.md,279,dadb4ce2ae,,| `o2_voltage` bounds (V) | 0.0 – 1.5 | `labs/comlab/comlab/schemas/ingestion.py:219` | no primary source; set by design (T-AUD-710) |
 C0876,wiki/02_lab_input_contract.md,280,e981108fcf,,| `o2_downstream` bounds (V) | 0.0 – 1.5 | `labs/comlab/comlab/schemas/ingestion.py:222` | no primary source; set by design (T-AUD-710) |
-C0877,wiki/07_pipeline_stages.md,132,4ea11b855d,,"cylinder 1-12 misfire, P0300-P0312; T-AUD-822), `severity_level` is forced to `CRITICAL_IMMEDIATE_STOP` regardless of the winning"
+C0877,wiki/07_pipeline_stages.md,132,14e80bb96b,,"of the winning fault's normal severity, with or without a stored misfire code (T-AUD-1148). The flashing MI is the"
+C0878,wiki/07_pipeline_stages.md,133,7bac31624e,,"catalyst-damage misfire warning (98/69/EC Annex XI 3.3.3): raw fuel is hitting the catalyst, which can destroy it"

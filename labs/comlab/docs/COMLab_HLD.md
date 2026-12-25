@@ -323,8 +323,8 @@ record the v1 design.
    math via `vin_dna.air_metering_strategy` per the canonical mapping
    in `SEMANTIC_CONTRACT.md` §6.2 / §6.3.
 7. **Catalyst-damage-imminent override.** If
-   `dtc_lab_output.mil_flashing == true` AND any `confirmed_dtcs`
-   matches `^P030[0-8]$` (`_P030X_RE`; P0309 is not matched, T-AUD-18a), force `severity_level =
+   `dtc_lab_output.mil_flashing == true` on a car with a catalyst, with or
+   without a confirmed misfire code (T-AUD-1148; 98/69/EC Annex XI 3.3.3), force `severity_level =
    CRITICAL_IMMEDIATE_STOP` regardless of confidence ranking.
 8. **Two-operating-point Δ (optional).** When the request carries a
    `second_operating_point` frame, `analytics/delta_engine.py` differences it

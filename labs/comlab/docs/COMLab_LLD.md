@@ -785,7 +785,7 @@ class FaultAtlasRouter:
         request: OrchestratorInboundRequest,
         analytics_result: PerformanceAnalytics,
     ) -> PerformanceAnalytics:
-        """If mil_flashing && any P030x in confirmed_dtcs:
+        """If has_catalyst && mil_flashing (with or without a code, T-AUD-1148):
         force severity_level = CRITICAL_IMMEDIATE_STOP. Returns the
         possibly-mutated analytics block."""
         ...

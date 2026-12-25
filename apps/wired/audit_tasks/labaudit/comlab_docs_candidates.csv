@@ -259,7 +259,7 @@ C0259,docs/COMLab_HLD.md,321,b35e338429,,6. **Polymorphic O₂ math** via `vin_d
 C0260,docs/COMLab_HLD.md,322,0a6329fc20,,(5-value enum incl. `WIDEBAND_NB_SIM` per T-FX-4 and `NONE`); polymorphic VE
 C0261,docs/COMLab_HLD.md,324,67917e9a9c,NON_DOMAIN,in `SEMANTIC_CONTRACT.md` §6.2 / §6.3.
 C0262,docs/COMLab_HLD.md,325,7dde08419c,NON_DOMAIN,7. **Catalyst-damage-imminent override.** If
-C0263,docs/COMLab_HLD.md,327,30cf1ee5ef,,"matches `^P030[0-8]$` (`_P030X_RE`; P0309 is not matched, T-AUD-18a), force `severity_level ="
+C0263,docs/COMLab_HLD.md,327,66dad4acdf,,"without a confirmed misfire code (T-AUD-1148; 98/69/EC Annex XI 3.3.3), force `severity_level ="
 C0264,docs/COMLab_HLD.md,329,2bcd9b64ce,NON_DOMAIN,8. **Two-operating-point Δ (optional).** When the request carries a
 C0265,docs/COMLab_HLD.md,332,b5414fcf38,,that Phase 5 reads as a **primary** rank term (the Δ-matched fault family is
 C0266,docs/COMLab_HLD.md,336,a3e4b44fd3,,"fuelsys-gate, ECU-hw, O2-offset, no-start, …) wiring the DEP-2…DEP-10 fusion"
@@ -604,7 +604,7 @@ C0619,docs/COMLab_LLD.md,758,1fdc719430,,# §4.2 step 6 — relational operators
 C0620,docs/COMLab_LLD.md,768,f7120050ae,,# §4.2 steps 2 + 3 + 4
 C0621,docs/COMLab_LLD.md,778,8664a517df,,# §4.2 step 5 + scoring
 C0622,docs/COMLab_LLD.md,781,b509fe9860,,# §4.2 step 7 — catalyst-damage-imminent override
-C0623,docs/COMLab_LLD.md,788,21ba8642eb,,"""""""If mil_flashing && any P030x in confirmed_dtcs:"
+C0623,docs/COMLab_LLD.md,788,e07dc9a5a9,,"""""""If has_catalyst && mil_flashing (with or without a code, T-AUD-1148):"
 C0624,docs/COMLab_LLD.md,793,18fdfe6c41,NON_DOMAIN,# §4.4 → §4.5 — end-to-end
 C0625,docs/COMLab_LLD.md,796,e8d9526864,NON_DOMAIN,1. execute_triage_loop
 C0626,docs/COMLab_LLD.md,797,2b617ea827,NON_DOMAIN,2. fault_atlas_kg.resolve(winner.fault_id) → FaultEnrichment
@@ -982,7 +982,7 @@ C1028,docs/COMLab_BDD.md,148,6cdaa443da,,Then o2_sensor_bias_verdict is O2_SENSO
 C1029,docs/COMLab_BDD.md,154,465e90717c,,Then o2_sensor_bias_verdict is None
 C1030,docs/COMLab_BDD.md,171,75c1dd6487,,"*Tests: `unit/test_fault_atlas_router.py`, `unit/test_t_aud_718_bdd_orphans.py`, `e2e/test_real_routing.py`*"
 C1032,docs/COMLab_BDD.md,183,ea985cfe8b,,"*Tests: `unit/test_fault_atlas_router.py`, `e2e/test_error_codes.py`*"
-C1033,docs/COMLab_BDD.md,188,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
+C1033,docs/COMLab_BDD.md,188,84be1ea35b,,And the car has a catalyst
 C1034,docs/COMLab_BDD.md,194,5cde6a274c,,And confirmed_dtcs contains a P030x misfire code
 C1035,docs/COMLab_BDD.md,202,0a99315196,,"*Tests: none; `unit/test_fault_atlas_kg.py`, `unit/test_kg_schema.py` and `e2e/test_kg_registry_consistency.py` were deleted with the v1 KG. The v2 shim fills `fault_enrichment`.*"
 C1036,docs/COMLab_BDD.md,209,c4a3338597,,"mechanical_failure_mode, and 1..8 ui_remediation_steps for that fault"
@@ -1082,7 +1082,7 @@ C1134,docs/adr/ADR-0010_deterministic_five_phase_triage.md,16,224436cf66,,relati
 C1135,docs/adr/ADR-0010_deterministic_five_phase_triage.md,17,c5411d4279,,`DTCFallbackStrategy` → **(5) Confidence scoring** (base weight + corroboration
 C1136,docs/adr/ADR-0010_deterministic_five_phase_triage.md,19,42d22fb1bb,,the v1 floor `MIN_CONFIDENCE_THRESHOLD` (0.70) to win; open-loop trim evidence is capped
 C1137,docs/adr/ADR-0010_deterministic_five_phase_triage.md,20,2732d5f94f,,"(`_OPEN_LOOP_TRIM_CONFIDENCE_CAP = 0.60`). Ranking is deterministic. Independently,"
-C1138,docs/adr/ADR-0010_deterministic_five_phase_triage.md,22,820fa081af,,when `mil_flashing` is set with a `P030x` misfire code — a safety escalation that
+C1138,docs/adr/ADR-0010_deterministic_five_phase_triage.md,22,37bed7260e,,"when `mil_flashing` is set, with or without a misfire code (T-AUD-1148) — a safety escalation that"
 C1139,docs/adr/ADR-0010_deterministic_five_phase_triage.md,36,0ca3409cc9,NON_DOMAIN,1. *Emit all matches and let the UI choose.* Rejected — pushes disambiguation to
 C1140,docs/adr/ADR-0010_deterministic_five_phase_triage.md,37,968963e475,NON_DOMAIN,"the UI and breaks the ""one verdict"" contract (ADR-0001)."
 C1141,docs/adr/ADR-0010_deterministic_five_phase_triage.md,38,c13665d8d4,NON_DOMAIN,2. *A single learned/weighted score with no phase order.* Rejected — a tuning
@@ -1117,7 +1117,7 @@ C1169,docs/Vocabulary/DTC_VOCABULARY.md,3,ed2445d1d7,,"**Purpose:** the authorit
 C1170,docs/Vocabulary/DTC_VOCABULARY.md,5,cd7be9f9af,,**Status:** v1.0 (2026-05-19). Replaces and supersedes `DTCLab/docs/_archive/master_wiki_v1_pre_split.md` (the prior monolithic `DTCLab_Master_Wiki.md`) and the older `COMLab/docs/wiki/DTC_VOCABULARY.md` v1.0 (2026-05-16) where they drift. Companion to `DTC_WIKI.md` — wiki is the reasoning grammar; this is the contract layer.
 C1171,docs/Vocabulary/DTC_VOCABULARY.md,7,b653112634,,"**Scope:** petrol vehicles 1990 – 2010 (Euro 1 – Euro 5), manually entered diagnostic data, SAE J1979 OBD-II. DTC classes processed: `P` (powertrain). Classes `B`, `C`, `U` are recognised by the regex and pass the ingestion gate (`validate_dtc_list` returns every valid code); they are routed only when their DTCs appear in §13, otherwise they carry no tag."
 C1172,docs/Vocabulary/DTC_VOCABULARY.md,11,573c814f62,,"- `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` — boundary protocol; reserves the names `DTCLabPayload`, `DTCRoutingTag`, `Mode06MonitorState`."
-C1173,docs/Vocabulary/DTC_VOCABULARY.md,12,e06f3222d9,,- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` — DNA flow; reserves the `mil_flashing` + `P030x` → `CRITICAL_IMMEDIATE_STOP` catalyst-damage gate (§4.B.8).
+C1173,docs/Vocabulary/DTC_VOCABULARY.md,12,8cdb0c869f,,- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` — DNA flow; reserves the `mil_flashing` → `CRITICAL_IMMEDIATE_STOP` catalyst-damage gate (§4.B.8; a code is not needed since T-AUD-1148).
 C1174,docs/Vocabulary/DTC_VOCABULARY.md,13,699f48f5d9,,- `4DLab/NewArchProposal_ImplementationPlan.md §4 Step 2` — `DtcLabDnaView` shape (see §14 below).
 C1175,docs/Vocabulary/DTC_VOCABULARY.md,18,e5ac0f4f81,NON_DOMAIN,## 1. Standards anchored
 C1176,docs/Vocabulary/DTC_VOCABULARY.md,22,c8417765ac,,"| **ISO 15031-6 (≡ SAE J2012 / J2012DA)** | DTC code structure, numbering conventions | Canonical regex, system class characters, subgroup digit |"
@@ -1199,11 +1199,11 @@ C1251,docs/Vocabulary/DTC_VOCABULARY.md,152,681f1145ba,,"All 17 `DTCRoutingTag` 
 C1252,docs/Vocabulary/DTC_VOCABULARY.md,156,1821edec19,,## 5. `DTCSeverityClass` — 4 values
 C1253,docs/Vocabulary/DTC_VOCABULARY.md,158,486c17d7ec,,Per ISO 15031-6 §6 (≡ SAE J2012). Determines MIL behavior and urgency of repair.
 C1254,docs/Vocabulary/DTC_VOCABULARY.md,163,8dba4e63d5,,"B = ""B""  # emission-relevant — MIL solid after 2 consecutive drive cycles"
-C1255,docs/Vocabulary/DTC_VOCABULARY.md,170,0ce3f686ed,,| `A` | P0300 (active random misfire) | Catalyst-damage path; force `CRITICAL_IMMEDIATE_STOP` when paired with `mil_flashing=true` |
+C1255,docs/Vocabulary/DTC_VOCABULARY.md,170,4c53096b0f,,| `A` | P0300 (active random misfire) | Catalyst-damage path; `mil_flashing=true` forces `CRITICAL_IMMEDIATE_STOP` with or without this code (T-AUD-1148) |
 C1256,docs/Vocabulary/DTC_VOCABULARY.md,171,e2892c9941,,"| `B` | P0171, P0172, P0420 | Standard MIL confirmation cycle |"
 C1257,docs/Vocabulary/DTC_VOCABULARY.md,172,17a59b2f00,,"| `C` | P0505, P0507, P0562 | Reduced performance; no catalyst risk |"
 C1258,docs/Vocabulary/DTC_VOCABULARY.md,173,46aea028ee,,"| `D` | P0600, P0641, U-codes | Internal monitors, network faults |"
-C1259,docs/Vocabulary/DTC_VOCABULARY.md,175,426f3fb0d6,,**Catalyst-damage gate (wiki §5):** `mil_flashing == true` AND any confirmed DTC matches `P030[0-9]` → COMLab forces `severity_level = CRITICAL_IMMEDIATE_STOP` regardless of confidence ranking. DTCLab supplies the inputs; COMLab applies the gate.
+C1259,docs/Vocabulary/DTC_VOCABULARY.md,175,7f6ba4636c,,"**Catalyst-damage gate (wiki §5):** `mil_flashing == true` on a car with a catalyst, with or without a confirmed misfire code (T-AUD-1148; 98/69/EC Annex XI 3.3.3) → COMLab forces `severity_level = CRITICAL_IMMEDIATE_STOP` regardless of confidence ranking. DTCLab supplies the inputs; COMLab applies the gate."
 C1260,docs/Vocabulary/DTC_VOCABULARY.md,179,7b207f75aa,,## 6. `DTCState` — 3 values
 C1261,docs/Vocabulary/DTC_VOCABULARY.md,183,2f4b3ff792,,"PENDING   = ""PENDING""     # Mode $07 — failed once, awaiting confirmation"
 C1262,docs/Vocabulary/DTC_VOCABULARY.md,184,9d1111310b,,"CONFIRMED = ""CONFIRMED""   # Mode $03 — confirmed across drive cycles; MIL on"
@@ -1237,7 +1237,7 @@ C1289,docs/Vocabulary/DTC_VOCABULARY.md,292,939331c65d,,"mode_06_monitors:      
 C1290,docs/Vocabulary/DTC_VOCABULARY.md,299,707236e454,,- Each string in `confirmed_dtcs` / `pending_dtcs` / `permanent_dtcs` matches `DTC_REGEX` (`ERR-CONTRACT-001` on violation).
 C1291,docs/Vocabulary/DTC_VOCABULARY.md,300,354e546eb8,,- `routing_tags` items are valid `DTCRoutingTag` enum values (`ERR-CONTRACT-002` on violation).
 C1292,docs/Vocabulary/DTC_VOCABULARY.md,301,b031d8bfe8,,- `mode_06_monitors` keys match `^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$`.
-C1293,docs/Vocabulary/DTC_VOCABULARY.md,302,962264fc96,,- `mil_flashing = true` ∧ any `P030[0-9]` in `confirmed_dtcs` → COMLab applies `CRITICAL_IMMEDIATE_STOP` (DTCLab supplies inputs; does not apply).
+C1293,docs/Vocabulary/DTC_VOCABULARY.md,302,2cf5527122,,"- `mil_flashing = true` (with or without a `P030[0-9]` in `confirmed_dtcs`, T-AUD-1148) → COMLab applies `CRITICAL_IMMEDIATE_STOP` (DTCLab supplies inputs; does not apply)."
 C1294,docs/Vocabulary/DTC_VOCABULARY.md,306,44516e7cbb,NON_DOMAIN,## 12. `FreezeFrameRecord` schema (§10 of predecessor wiki)
 C1295,docs/Vocabulary/DTC_VOCABULARY.md,308,c0f1610446,,Mode `$02` snapshot at fault confirmation. **All freeze-frame field names are bare** (no `freeze_frame_` prefix — the older COMLab convention is superseded here).
 C1296,docs/Vocabulary/DTC_VOCABULARY.md,310,14c8174120,,### 12.1 Mandatory PIDs — 12 fields

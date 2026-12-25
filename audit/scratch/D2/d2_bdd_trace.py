@@ -48,7 +48,7 @@ KEYS: dict[str, list[str]] = {
     "The same request always produces the same verdict": ["twice"],
     "No rule clearing the confidence floor yields no fault": ["MIN_CONFIDENCE_THRESHOLD"],
     "A POA chemistry state injects the POA routing tag": ["POA_SIGNATURE", "POA_HISTORY"],
-    "A flashing MIL with a misfire code forces a critical stop": ["mil_flashing", "CRITICAL_IMMEDIATE_STOP"],
+    "A flashing MIL forces a critical stop, with or without a misfire code (T-AUD-1148)": ["mil_flashing", "CRITICAL_IMMEDIATE_STOP"],
     "A solid MIL with the same misfire code does not force a stop": ["mil_flashing", "False", "P030"],
     "The winning fault is enriched from its KG node": ["fault_enrichment", "component_group", "ui_remediation_steps"],
     "Every registry fault has a KG node and vice versa": ["global_fault_registry", "all_fault_ids"],

@@ -183,9 +183,9 @@ Scenario: The same request always produces the same verdict
 *Tests: `unit/test_fault_atlas_router.py`, `e2e/test_error_codes.py`*
 
 ```gherkin
-Scenario: A flashing MIL with a misfire code forces a critical stop
+Scenario: A flashing MIL forces a critical stop, with or without a misfire code (T-AUD-1148)
   Given dtc_lab_output.mil_flashing is true
-    And confirmed_dtcs contains a P030x misfire code
+    And the car has a catalyst
   When the catalyst-damage override is applied
   Then severity_level is forced to CRITICAL_IMMEDIATE_STOP
 

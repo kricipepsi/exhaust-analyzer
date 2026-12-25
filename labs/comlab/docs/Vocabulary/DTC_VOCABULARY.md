@@ -9,7 +9,7 @@
 **Anchored to:**
 
 - `COMLab/docs/wiki/SEMANTIC_CONTRACT.md` — boundary protocol; reserves the names `DTCLabPayload`, `DTCRoutingTag`, `Mode06MonitorState`.
-- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` — DNA flow; reserves the `mil_flashing` + `P030x` → `CRITICAL_IMMEDIATE_STOP` catalyst-damage gate (§4.B.8).
+- `COMLab/docs/wiki/DNALab_TO_COMLab_FLOW.md` — DNA flow; reserves the `mil_flashing` → `CRITICAL_IMMEDIATE_STOP` catalyst-damage gate (§4.B.8; a code is not needed since T-AUD-1148).
 - `4DLab/NewArchProposal_ImplementationPlan.md §4 Step 2` — `DtcLabDnaView` shape (see §14 below).
 - `DTC_WIKI.md` — section-cited throughout.
 
@@ -167,12 +167,12 @@ class DTCSeverityClass(StrEnum):
 
 | Class | Examples | Implication |
 |---|---|---|
-| `A` | P0300 (active random misfire) | Catalyst-damage path; force `CRITICAL_IMMEDIATE_STOP` when paired with `mil_flashing=true` |
+| `A` | P0300 (active random misfire) | Catalyst-damage path; `mil_flashing=true` forces `CRITICAL_IMMEDIATE_STOP` with or without this code (T-AUD-1148) |
 | `B` | P0171, P0172, P0420 | Standard MIL confirmation cycle |
 | `C` | P0505, P0507, P0562 | Reduced performance; no catalyst risk |
 | `D` | P0600, P0641, U-codes | Internal monitors, network faults |
 
-**Catalyst-damage gate (wiki §5):** `mil_flashing == true` AND any confirmed DTC matches `P030[0-9]` → COMLab forces `severity_level = CRITICAL_IMMEDIATE_STOP` regardless of confidence ranking. DTCLab supplies the inputs; COMLab applies the gate.
+**Catalyst-damage gate (wiki §5):** `mil_flashing == true` on a car with a catalyst, with or without a confirmed misfire code (T-AUD-1148; 98/69/EC Annex XI 3.3.3) → COMLab forces `severity_level = CRITICAL_IMMEDIATE_STOP` regardless of confidence ranking. DTCLab supplies the inputs; COMLab applies the gate.
 
 ---
 
@@ -299,7 +299,7 @@ class DTCLabPayload(BaseModel):
 - Each string in `confirmed_dtcs` / `pending_dtcs` / `permanent_dtcs` matches `DTC_REGEX` (`ERR-CONTRACT-001` on violation).
 - `routing_tags` items are valid `DTCRoutingTag` enum values (`ERR-CONTRACT-002` on violation).
 - `mode_06_monitors` keys match `^MID_[0-9A-F]{2}_TID_[0-9A-F]{2}$`.
-- `mil_flashing = true` ∧ any `P030[0-9]` in `confirmed_dtcs` → COMLab applies `CRITICAL_IMMEDIATE_STOP` (DTCLab supplies inputs; does not apply).
+- `mil_flashing = true` (with or without a `P030[0-9]` in `confirmed_dtcs`, T-AUD-1148) → COMLab applies `CRITICAL_IMMEDIATE_STOP` (DTCLab supplies inputs; does not apply).
 
 ---
 
