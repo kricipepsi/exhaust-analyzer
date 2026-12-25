@@ -754,12 +754,12 @@ def _check_obd_evidence(ev: OBDEvidence, obs: _Observation) -> bool:
 
 def _check_dtc_evidence(ev: DTCEvidence, obs: _Observation) -> bool:
     """A DTC evidence row is satisfied per its strategy:
-      ``any_match``    — at least one of ``ev.dtc_codes`` is in ``obs.dtcs``
-      ``all_match``    — every code in ``ev.dtc_codes`` is in ``obs.dtcs``
-      ``none_present`` — none of ``ev.dtc_codes`` appears in ``obs.dtcs``
-      ``only_codes``   — every code in ``obs.dtcs`` is in ``ev.dtc_codes`` (an empty list means no confirmed DTC)
+      ``any_match``    — at least one of ``ev.dtc_codes`` is in the confirmed or permanent codes
+      ``all_match``    — every code in ``ev.dtc_codes`` is in the confirmed or permanent codes
+      ``none_present`` — none of ``ev.dtc_codes`` appears in the confirmed or permanent codes
+      ``only_codes``   — every code in the confirmed or permanent codes is in ``ev.dtc_codes`` (an empty list means no confirmed or permanent DTC)
     """
-    observed = set(obs.dtcs)
+    observed = set(obs.dtcs) | set(obs.permanent_dtcs)  # T-AUD-1186: a permanent code is a stored fault
     expected = set(ev.dtc_codes)
     if ev.strategy == "any_match":
         return bool(expected & observed)
