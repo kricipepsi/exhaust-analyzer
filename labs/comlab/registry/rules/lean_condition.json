@@ -6,6 +6,7 @@
       "rule_id": "LC-001",
       "fault_family": "lean_condition",
       "description": "Classic lean condition from unmetered air \u2014 Brettschneider lambda > 1.05 with positive fuel trims",
+      "display_name": "Lean mixture from unmetered air",
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
@@ -80,6 +81,7 @@
       "rule_id": "LC-002",
       "fault_family": "lean_condition",
       "description": "Lean condition without DTC confirmation \u2014 gated on LEAN_MIXTURE chemistry (T-COMA-28, F-C1-2) with positive long-term fuel trim and elevated MAP as SUGGESTIVE evidence; without lean chemistry the rule does not fire on normal idle vacuum alone",
+      "display_name": "Lean mixture, no fault code",
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
@@ -122,6 +124,7 @@
       "rule_id": "LC-003",
       "fault_family": "lean_condition",
       "description": "MAF sensor contamination or under-reading \u2014 low airflow signal causes ECU to under-fuel producing lean exhaust",
+      "display_name": "Air flow sensor dirty or reading low (lean mixture)",
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
@@ -176,6 +179,7 @@
       "rule_id": "LC-004",
       "fault_family": "lean_condition",
       "description": "EGR valve stuck closed, high combustion temperature lean-side signature: GASLab EGR_STUCK_CLOSED chemistry.",
+      "display_name": "EGR valve stuck closed: hot, lean-side combustion",
       "chemistry_evidence": [
         {
           "state": "EGR_STUCK_CLOSED",
@@ -199,6 +203,7 @@
       "rule_id": "LC-005",
       "fault_family": "lean_condition",
       "description": "High combustion temperature (high NOx) lean-side signature: GASLab HIGH_COMBUSTION_TEMP chemistry.",
+      "display_name": "Combustion too hot (high NOx), lean side",
       "chemistry_evidence": [
         {
           "state": "HIGH_COMBUSTION_TEMP",
@@ -222,6 +227,7 @@
       "rule_id": "LC-006",
       "fault_family": "lean_condition",
       "description": "EGR flow too low, confirmed by the ECU: a stored P0401 (insufficient EGR flow). The code-backed twin of LC-004 for gas outside the EGR_STUCK_CLOSED box (T-AUD-1114). No NOx row: idle NOx stays low with too little EGR too (T-AUD-1143)",
+      "display_name": "EGR flow too low (fault code stored)",
       "chemistry_evidence": [],
       "obd_evidence": [],
       "dtc_evidence": [
