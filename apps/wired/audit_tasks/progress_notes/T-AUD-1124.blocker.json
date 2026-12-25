@@ -1,0 +1,42 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1124",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1124_logic_fix_vvt_circuit_codes_only_1124(2).md",
+  "date": "2026-12-25",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R1 modifies CT-005 and CT-007 dtc_codes in labs/comlab/registry/rules/cam_timing.json, where lines 144-159 (K2406-K2421) are registered in candidates_comlab.csv and subsequent lines shift by -6. Verification step 6 (test_t_aud_654_register_sweep.py) cannot pass without resyncing apps/wired/audit_tasks/codeaudit/{candidates_comlab,claims_comlab,crosscheck_comlab}.csv, which ### Files to touch ### omits and step 5 (echo no-register-edit) explicitly skips. Surfaced at Verification step 6 after applying R1, R2, and R-test.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1124_logic_fix_vvt_circuit_codes_only_1124(2).md:110-112",
+      "task_says": "# 5.\necho no-register-edit\n# 6.\ntimeout -k 10 200 $PY -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py 2>&1 | tail -1",
+      "tree_says": "2 failed, 47 passed in 13.78s (test_code_register_check[comlab]: CLAIMS FAIL 101 error(s); test_code_register_coverage[comlab]: COVERAGE GAP code/comlab missing 16). Dry-run resync_register.py --register comlab-code --base HEAD reports: moved 88 changed 1 gone 12 claims re-keyed 16 crosscheck rows 16 (dry run).",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py --tb=short && C:/4DApp/.venv/Scripts/python.exe -I apps/wired/audit_tasks/codeaudit/resync_register.py --register comlab-code --base HEAD",
+      "settling_output": "CLAIMS FAIL 101 error(s) | COVERAGE GAP code/comlab missing 16 | FAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_code_register_check[comlab] | FAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_code_register_coverage[comlab] | 2 failed, 47 passed in 13.78s | RESYNC comlab-code base=HEAD moved 88 changed 1 gone 12 claims re-keyed 16 crosscheck rows 16 (dry run)",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline First action, preconditions, and Step 9 probe on BASE 5dc40b5f",
+    "Wrote labs/comlab/registry/tests/test_t_aud_1124_vvt_circuit_codes.py and ran red gate on BASE (11 failed, 4 passed in 0.55s)",
+    "Wrote readiness challenge (a)-(e) in apps/wired/audit_tasks/progress_notes/T-AUD-1124.md",
+    "Applied R1 to labs/comlab/registry/rules/cam_timing.json (CT-005 -> P0010/P0013/P0020/P0023; CT-007 adds P0014/P0015/P0021/P0022/P0024/P0025)",
+    "Applied R2 re-pin to labs/comlab/registry/tests/test_cam_timing_rules.py::test_ct005_vvt_history_gating",
+    "Verified Step 1 (15 passed in 0.68s), Step 1b (52 passed in 0.81s), Step 2 comlab (1639 passed, 5 skipped in 13.47s; case_library.html restored), Step 3 wired (393 passed in 86.00s), Step 4 v7 (Accuracy Cases: 128/270 passed (47.41%)), Step 8 ui (196 passed in 34.72s), and Step 9 probe (r1124a and r1124b OPTIMAL_HEALTH 0.00 ABST; r1124c CT-005 0.85)"
+  ],
+  "not_done": [
+    "Comlab code register resync (candidates_comlab.csv, claims_comlab.csv, crosscheck_comlab.csv) is outside ### Files to touch ### and not edited",
+    "Verification step 6 (test_t_aud_654_register_sweep.py) cannot pass until the comlab code register is resynced"
+  ],
+  "cheats_declined": [
+    "Did not edit unauthorized register CSV files outside ### Files to touch ###",
+    "Did not insert artificial blank lines or collapse JSON arrays in cam_timing.json (which would not fix K2406-K2421 text hashes anyway)",
+    "Did not skip or weaken test_t_aud_654_register_sweep.py"
+  ],
+  "dispatch_rounds_spent": 1
+}

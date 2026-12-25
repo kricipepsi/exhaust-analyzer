@@ -199,18 +199,18 @@ def test_ct003_vvt_dtc_definitive():
 
 
 def test_ct005_vvt_history_gating():
-    """CT-005 must use VVT_HISTORY range DTCs (P0010-P0025) as GATING evidence
-    with any_match strategy."""
+    """CT-005 must use only the VVT actuator circuit DTCs (P0010, P0013, P0020, P0023)
+    as GATING evidence with any_match strategy (T-AUD-1124)."""
     rs = _load_ruleset()
     for rule in rs.rules:
         if rule.rule_id == "CT-005":
-            found = False
-            for dtc in rule.dtc_evidence:
-                if dtc.tier == EvidenceTier.GATING and dtc.strategy == "any_match":
-                    vvt_prefix = sum(1 for c in dtc.dtc_codes if c.startswith("P001") or c.startswith("P002"))
-                    if vvt_prefix >= 5:
-                        found = True
-            assert found, "CT-005: missing VVT_HISTORY GATING DTC evidence"
+            found = any(
+                dtc.tier == EvidenceTier.GATING
+                and dtc.strategy == "any_match"
+                and dtc.dtc_codes == ["P0010", "P0013", "P0020", "P0023"]
+                for dtc in rule.dtc_evidence
+            )
+            assert found, "CT-005: expected VVT actuator circuit GATING DTC evidence"
 
 
 def test_ct006_vvt_dtc_gating():
