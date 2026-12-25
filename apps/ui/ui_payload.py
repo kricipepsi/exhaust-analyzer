@@ -898,6 +898,13 @@ GAS_LOW_IDLE_FIELDS = {
     "gas_o2": "Low-idle O₂ (%)",
     "gas_nox": "Low-idle NOx (ppm)",
 }
+GAS_HIGH_IDLE_FIELDS = {
+    "gas_hc_high": "High-idle HC (ppm)",
+    "gas_co_high": "High-idle CO (%)",
+    "gas_co2_high": "High-idle CO₂ (%)",
+    "gas_o2_high": "High-idle O₂ (%)",
+    "gas_nox_high": "High-idle NOx (ppm)",
+}
 OBD_REQUIRED_FIELDS = {
     "obd_upstream_o2_val": "Upstream O₂",
     "obd_shrtft1": "STFT B1 (%)",
@@ -962,7 +969,8 @@ def _mode06_rows(widgets: dict[str, Any]) -> tuple[dict[str, float], list[str]]:
 def validate_widgets(widgets: dict[str, Any]) -> list[FieldIssue]:
     """Return one ``FieldIssue`` per field that blocks a run; empty when the form can run.
 
-    GASLab ticked: the 5 low-idle values. A complete triage: SymptomLab's own check via
+    GASLab ticked: the 5 low-idle values, and any partial 2500 rpm gas set (1-4 of 5 values).
+    A complete triage: SymptomLab's own check via
     ``wired.validate_triage``. OBD values typed: the 5 required OBD fields and an upstream
     O₂ sensor. DTC text and Mode 06 rows: every invalid token. Any DTC data: the 12
     freeze-frame fields. Never raises on widget input.
@@ -976,6 +984,12 @@ def validate_widgets(widgets: dict[str, Any]) -> list[FieldIssue]:
         for key, label in GAS_LOW_IDLE_FIELDS.items():
             if _is_blank(widgets.get(key)):
                 issues.append(FieldIssue(key, f"{label} is required when GASLab is ticked."))
+        blank_high_idle = [
+            (key, label) for key, label in GAS_HIGH_IDLE_FIELDS.items() if _is_blank(widgets.get(key))
+        ]
+        if 0 < len(blank_high_idle) < len(GAS_HIGH_IDLE_FIELDS):
+            for key, label in blank_high_idle:
+                issues.append(FieldIssue(key, f"{label} is required once any 2500 rpm gas value is entered."))
 
     triage_error = validate_triage(payload.get("triage") or {})
     if triage_error is not None:

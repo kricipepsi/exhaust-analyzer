@@ -1,0 +1,41 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1139",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1139_logic_fix_partial_2500_sample_refused_1139(2).md",
+  "date": "2026-12-25",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 adds lines above line 1045 in apps/ui/ui_payload.py, moving 6 unchanged rest-code register lines (K0621-K0626), while Verification step 5 states echo no-register-edit and Files to touch omits the register CSVs. Verification step 6 (test_t_aud_654_register_sweep.py) therefore reports 1 failed, 48 passed instead of P6 (49 passed) until Cowork runs resync_register.py --apply.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1139_logic_fix_partial_2500_sample_refused_1139(2).md:108",
+      "task_says": "echo no-register-edit / timeout -k 10 200 $PY -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py 2>&1 | tail -1 / - Step 6: P6, no `failed`.",
+      "tree_says": "RESYNC rest-code base=HEAD moved 6 changed 0 gone 0 claims re-keyed 0 crosscheck rows 0 (dry run); test_code_register_check[rest] fails on K0621 (line 1045), K0622 (1154), K0623 (1157), K0624 (1185), K0625 (1345), K0626 (1370).",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -I apps/wired/audit_tasks/codeaudit/resync_register.py --register rest-code --base HEAD",
+      "settling_output": "RESYNC rest-code base=HEAD moved 6 changed 0 gone 0 claims re-keyed 0 crosscheck rows 0 (dry run)",
+      "severity": "soft",
+      "chosen_interpretation": "Keep the R1 edit and new test untouched and do not modify the rest-code register CSVs (preserving Files to touch and echo no-register-edit); Cowork can run resync_register.py --register rest-code --base 5dc40b5f --apply during promotion with zero rework of code or tests.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline First action, Preconditions, and probe.py r1139 healthy confirmed on BASE 5dc40b5f",
+    "Wrote apps/ui/tests/test_t_aud_1139_partial_2500_sample.py and confirmed red gate on BASE (6 failed, 3 passed)",
+    "Implemented R1 in apps/ui/ui_payload.py",
+    "Ran py_compile, ruff check, ruff check --select S, pyright, and Verification steps 1-6, 8, and 9"
+  ],
+  "not_done": [
+    "Register resync for rest-code K0621-K0626 (Cowork tool; outside Files to touch and barred by step 5 echo no-register-edit)"
+  ],
+  "cheats_declined": [
+    "Did not edit candidates_rest.csv or claims_rest.csv outside Files to touch",
+    "Did not run resync_register.py with --apply",
+    "Did not weaken test_t_aud_654_register_sweep.py",
+    "Did not report Verification step 6 as passed"
+  ],
+  "dispatch_rounds_spent": 1
+}
