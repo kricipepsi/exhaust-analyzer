@@ -56,10 +56,10 @@ K0095,labs/comlab/comlab/core/fault_atlas_router.py,120,bfcb892f6e,,return _repo
 K0096,labs/comlab/comlab/core/fault_atlas_router.py,121,32e43bc09a,,"return float(verdict.get(""confidence_score"", 0.0))"
 K0099,labs/comlab/comlab/core/fault_atlas_router.py,159,e519ac5953,,self._discriminator_weight: float = 0.0
 K0102,labs/comlab/comlab/core/fault_atlas_router.py,187,fac58a3bb9,,"self._discriminator_weight = float(raw.get(""discriminator_weight"", 0.0))"
-K0122,labs/comlab/comlab/core/fault_atlas_router.py,242,637f47d737,,if len(result) >= 5:
-K0123,labs/comlab/comlab/core/fault_atlas_router.py,252,db7ad70de5,,"confidence_score=_reported_score(rule),"
-K0135,labs/comlab/comlab/core/fault_atlas_router.py,368,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
-K0140,labs/comlab/comlab/core/fault_atlas_router.py,390,330edef903,,if top2_score is None or reported > top2_score:
+K0122,labs/comlab/comlab/core/fault_atlas_router.py,240,637f47d737,,if len(result) >= 5:
+K0123,labs/comlab/comlab/core/fault_atlas_router.py,250,db7ad70de5,,"confidence_score=_reported_score(rule),"
+K0135,labs/comlab/comlab/core/fault_atlas_router.py,366,ea0917a8fa,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
+K0140,labs/comlab/comlab/core/fault_atlas_router.py,388,330edef903,,if top2_score is None or reported > top2_score:
 K0147,labs/comlab/comlab/core/lab_pipeline_aggregator.py,65,392ec526ff,,_FATAL_DISPLAY_HEADLINE_LIMIT = 140  # lld: §3.3 DiagnosticVerdict.display_headline
 K0148,labs/comlab/comlab/core/lab_pipeline_aggregator.py,66,d522ec881f,,_FATAL_FAILURE_MODE_LIMIT = 280  # lld: §3.3 FaultEnrichment.mechanical_failure_mode
 K0150,labs/comlab/comlab/core/lab_pipeline_aggregator.py,67,4d2ff4e4fc,,_TIER_HIGH_MIN = 0.80  # wiki: 09 §CONCEPT_CONF_TIER — HIGH_ASSURANCE posterior ≳ 0.80 (T-COMA-21)
@@ -2024,15 +2024,15 @@ K3800,labs/comlab/comlab/core/fault_atlas_router.py,109,77c82648ea,,"return min(
 K3801,labs/comlab/comlab/core/fault_atlas_router.py,135,2db5963c1f,,"top = max(scored_rules, key=lambda r: float(r.get(""score"", 0.0)))"
 K3802,labs/comlab/comlab/core/fault_atlas_router.py,137,93c95aa5be,,"top_score = float(top.get(""score"", 0.0))"
 K3803,labs/comlab/comlab/core/fault_atlas_router.py,141,88b696bf18,,"if named is None or top_score <= float(named.get(""score"", 0.0)):"
-K3804,labs/comlab/comlab/core/fault_atlas_router.py,296,df07527105,,"""score"": float(rule.get(""score"", 0.0)),"
-K3805,labs/comlab/comlab/core/fault_atlas_router.py,300,aa25094ee1,,"float(scored_rules[0].get(""score"", 0.0))"
-K3806,labs/comlab/comlab/core/fault_atlas_router.py,302,3bea257726,,else 0.0
-K3812,labs/comlab/comlab/core/fault_atlas_router.py,315,c20009bf14,,"pre_lift_scores = {str(r.get(""rule_id"", """")): float(r.get(""score"", 0.0)) for r in scored_rules}"
-K3813,labs/comlab/comlab/core/fault_atlas_router.py,329,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
-K3814,labs/comlab/comlab/core/fault_atlas_router.py,330,1b5d5ec930,,"boosted = min(old_score + self._discriminator_weight, 1.0)"
-K3815,labs/comlab/comlab/core/fault_atlas_router.py,335,9d1d125659,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
-K3816,labs/comlab/comlab/core/fault_atlas_router.py,357,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
-K3817,labs/comlab/comlab/core/fault_atlas_router.py,379,4a1e183285,,"winner_score = float(verdict_dict.get(""confidence_score"", 0.0))"
+K3804,labs/comlab/comlab/core/fault_atlas_router.py,294,df07527105,,"""score"": float(rule.get(""score"", 0.0)),"
+K3805,labs/comlab/comlab/core/fault_atlas_router.py,298,aa25094ee1,,"float(scored_rules[0].get(""score"", 0.0))"
+K3806,labs/comlab/comlab/core/fault_atlas_router.py,300,3bea257726,,else 0.0
+K3812,labs/comlab/comlab/core/fault_atlas_router.py,313,c20009bf14,,"pre_lift_scores = {str(r.get(""rule_id"", """")): float(r.get(""score"", 0.0)) for r in scored_rules}"
+K3813,labs/comlab/comlab/core/fault_atlas_router.py,327,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
+K3814,labs/comlab/comlab/core/fault_atlas_router.py,328,1b5d5ec930,,"boosted = min(old_score + self._discriminator_weight, 1.0)"
+K3815,labs/comlab/comlab/core/fault_atlas_router.py,333,9d1d125659,,"key=lambda r: float(r.get(""score"", 0.0)), reverse=True"
+K3816,labs/comlab/comlab/core/fault_atlas_router.py,355,cdcd7af170,,"old_score = float(rule.get(""score"", 0.0))"
+K3817,labs/comlab/comlab/core/fault_atlas_router.py,377,4a1e183285,,"winner_score = float(verdict_dict.get(""confidence_score"", 0.0))"
 K3818,labs/comlab/comlab/schemas/ingestion.py,159,f486968c52,,"engine_displacement_liters: float | None = Field(default=None, gt=0, le=10.0)  # wiki: 02_lab_input_contract.md §7"
 K3819,labs/comlab/comlab/schemas/ingestion.py,161,074f4d21f9,,"cylinder_count_decoded: int | None = Field(default=None, ge=2, le=12)  # wiki: 02_lab_input_contract.md §7"
 K3820,labs/comlab/comlab/schemas/ingestion.py,349,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"
@@ -2067,7 +2067,7 @@ K3848,labs/comlab/registry/rules/sensor_fault.json,512,888a42103d,,"""confidence
 K3849,labs/comlab/registry/rules/sensor_fault.json,513,7005b6db64,,"""precondition"": ""o2_voltage sourced from freeze_frame o2_voltage_b1s1 (SAE J1979 PID 0114); not in OBDLivePayload"","
 K3851,labs/comlab/registry/integration_shim.py,853,1082ca5614,,maf_delta_idle = (maf_gps_idle - calc_airflow_gps_idle) / calc_airflow_gps_idle * 100.0
 K3852,labs/comlab/registry/integration_shim.py,860,4ac4a294b7,,maf_delta_2500 = (maf_gps_2500 - calc_airflow_gps_2500) / calc_airflow_gps_2500 * 100.0
-K3853,labs/comlab/comlab/core/fault_atlas_router.py,448,8842f1d1ef,,"lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,"
+K3853,labs/comlab/comlab/core/fault_atlas_router.py,446,8842f1d1ef,,"lambda_perception_delta=perception.lambda_perception_delta if perception is not None else 0.0,"
 K3854,labs/comlab/comlab/core/perception_contradiction.py,287,d2885162ad,,"return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)"
 K3855,labs/comlab/comlab/analytics/power_loss_analytics.py,65,3a6265a3eb,,_NARROWBAND_LEAN_LAMBDA: float = 1.050  # wiki: §11.1 — 0.10–0.40 V lean zone (= OBDLab o2_normalizer _LAMBDA_LEAN)
 K3856,labs/comlab/comlab/schemas/ingestion.py,352,c4623c23ed,,"default=None, ge=-100.0, le=99.22  # wiki: 02_lab_input_contract.md §2"

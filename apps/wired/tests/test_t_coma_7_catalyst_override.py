@@ -29,7 +29,12 @@ def test_flashing_mil_with_misfire_code_forces_critical(code):
     assert _severity([code], flashing=True) == "CRITICAL_IMMEDIATE_STOP"
 
 
-@pytest.mark.parametrize(("codes", "flashing"), [(["P0301"], False), (["P0171"], True), ([], True)])
-def test_override_needs_both_conditions(codes, flashing):
-    """PIN: a steady MIL with P0301, or a flashing MIL without a P030x code, is not forced to CRITICAL."""
-    assert _severity(codes, flashing) != "CRITICAL_IMMEDIATE_STOP"
+def test_steady_mil_is_not_forced_to_critical():
+    """PIN: a steady MIL with P0301 is not forced to CRITICAL."""
+    assert _severity(["P0301"], flashing=False) != "CRITICAL_IMMEDIATE_STOP"
+
+
+@pytest.mark.parametrize("codes", [["P0171"], []])
+def test_flashing_mil_without_misfire_code_forces_critical(codes):
+    """NEW (T-AUD-1148): the flashing MIL alone is the catalyst-damage warning (98/69/EC Annex XI 3.3.3)."""
+    assert _severity(codes, flashing=True) == "CRITICAL_IMMEDIATE_STOP"
