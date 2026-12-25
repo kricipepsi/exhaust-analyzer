@@ -64,6 +64,7 @@ _C9_HEALTHY = {
     "permanent_dtc_count": 0, "mode06_min_margin_pct": 20.0, "warmup_cycles_since_clear": 10,
     "miles_since_clear": 500.0, "stft_idle_pct": 0.0, "ltft_idle_pct": 0.0, "stft_2500_pct": 0.0, "ltft_2500_pct": 0.0,
 }
+_C9_CLEAN = {**_C9_HEALTHY, **{"hc": 18.0, "co": 0.1, "co2": 15.0, "o2": 0.25, "nox": 20.0, "obd_lambda": 1.0}}  # T-AUD-1130: C9 confirms NF-001 only on clean gas
 # C5 VACUUM_LEAK_TRIM_PATTERN: idle trim sum >= 15, 2500 rpm sum <= 10, gap >= 15.
 _C5_VACUUM = {"stft_idle_pct": 10.0, "ltft_idle_pct": 10.0, "stft_2500_pct": 2.0, "ltft_2500_pct": 2.0}
 
@@ -74,7 +75,7 @@ _C5_VACUUM = {"stft_idle_pct": 10.0, "ltft_idle_pct": 10.0, "stft_2500_pct": 2.0
         (_C9_HEALTHY, "NF-002", [], False),        # NEW: "false lean DTC" fired with no P0171 (any_match GATING)
         (_C9_HEALTHY, "NF-002", ["P0171"], False),  # T-AUD-792: a confirmed DTC blocks the C9 override; NF-002 still fires on its own rows
         (_C9_HEALTHY, "NF-001", ["P0172"], False),  # NEW: "no-DTC acceptance" fired with P0172 (none_present GATING)
-        (_C9_HEALTHY, "NF-001", [], True),
+        (_C9_CLEAN, "NF-001", [], True),
         (_C5_VACUUM, "VL-002", [], False),          # NEW: "DTC-driven vacuum leak" fired with no P0171/P0174
         (_C5_VACUUM, "VL-002", ["P0174"], True),
     ],

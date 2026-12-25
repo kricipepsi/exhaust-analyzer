@@ -19,7 +19,7 @@ from registry.integration_shim import (  # noqa: E402
     _score_rule,
     _score_rule_raw,
 )
-from registry.schema_v2 import FaultFamily, Rule  # noqa: E402
+from registry.schema_v2 import EvidenceTier, FaultFamily, OBDEvidence, Rule  # noqa: E402
 
 
 def _obs(**pids: float | bool | None) -> _Observation:
@@ -38,6 +38,7 @@ def _rule(rule_id: str, family: FaultFamily = FaultFamily.NO_FAULT) -> Rule:
         base_weight=0.42,
         competition_group=family.value,
         confidence_ceiling=None,
+        obd_evidence=[OBDEvidence(pid="hc", operator="le", value=50.0, tier=EvidenceTier.GATING)],  # T-AUD-1130
         passes_cases=["UNIT-C9"],
     )
 
@@ -57,6 +58,7 @@ def test_c9_emit_paths() -> None:
         ltft_idle_pct=-5.8,
         stft_2500_pct=-0.8,
         ltft_2500_pct=-2.0,
+        hc=18.0,  # T-AUD-1130: the rule's own gate passes
     )
     assert _health_confirmation_state(obs_healthy) is HealthConfirmationState.SYSTEM_HEALTH_CONFIRMED
     assert _score_rule(_rule("NF-001"), obs_healthy) == pytest.approx(0.52)

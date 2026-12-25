@@ -6,7 +6,7 @@ import pytest
 
 import registry.integration_shim as shim
 from registry.integration_shim import RegistryV2Router, _Observation, _score_rule
-from registry.schema_v2 import FaultFamily, Rule
+from registry.schema_v2 import EvidenceTier, FaultFamily, OBDEvidence, Rule
 
 # C9 SYSTEM_HEALTH_CONFIRMED observation, as in apps/wired/v7/tests/test_c9_health_confirm.py.
 _OBS_HEALTHY = _Observation(
@@ -22,6 +22,7 @@ _OBS_HEALTHY = _Observation(
         "ltft_idle_pct": -5.8,
         "stft_2500_pct": -0.8,
         "ltft_2500_pct": -2.0,
+        **{"hc": 18.0, "co": 0.1, "co2": 15.0, "o2": 0.25, "nox": 20.0, "obd_lambda": 1.0},  # T-AUD-1130: clean gas
     }
 )
 
@@ -34,6 +35,10 @@ def _rule(rule_id: str, base_weight: float, ceiling: float | None) -> Rule:
         base_weight=base_weight,
         competition_group="no_fault",
         confidence_ceiling=ceiling,
+        # T-AUD-1130: an NF rule fires under C9 only when its own gate passes
+        obd_evidence=[OBDEvidence(pid="hc", operator="le", value=50.0, tier=EvidenceTier.GATING)]
+        if rule_id in ("NF-001", "NF-002")
+        else [],
         passes_cases=["UNIT-364"],
     )
 
