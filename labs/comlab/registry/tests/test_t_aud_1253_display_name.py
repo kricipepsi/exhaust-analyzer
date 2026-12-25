@@ -41,11 +41,11 @@ def test_description_stays_the_engineering_note():
 @pytest.mark.parametrize(
     ("bad", "reason"),
     [("x" * 81, "at most 80"), ("Fix from T-AUD-1243", "internal token"),
-     ("EGR_STUCK_OPEN chemistry", "internal token"), ("", "at least 1")],
-    ids=["too_long", "task_id", "state_name", "empty"],
+     ("EGR_STUCK_OPEN chemistry", "internal token"), ("", "at least 1"), (" \t ", "blank")],
+    ids=["too_long", "task_id", "state_name", "empty", "blank"],
 )
 def test_display_name_rejects_internal_text(bad, reason):
-    """NEW: over 80 characters, a task id, a GASLab state name or an empty name is refused at load, for that reason."""
+    """NEW: over 80 characters, a task id, a GASLab state name, an empty or a blank name is refused at load (T-AUD-1258)."""
     rule = _rule()
     with pytest.raises(pydantic.ValidationError, match=reason):
         type(rule).model_validate({**rule.model_dump(), "display_name": bad})

@@ -297,6 +297,8 @@ class Rule(BaseModel):
     @model_validator(mode="after")
     def _display_name_has_no_internal_tokens(self):
         """Reject a display_name with a task id or a SCREAMING_SNAKE state name (T-AUD-1253)."""
+        if self.display_name is not None and not self.display_name.strip():
+            raise ValueError(f"Rule {self.rule_id}: display_name is blank")
         if self.display_name is not None and _INTERNAL_TOKEN.search(self.display_name):
             raise ValueError(f"Rule {self.rule_id}: display_name carries an internal token (T-AUD-1253)")
         return self
