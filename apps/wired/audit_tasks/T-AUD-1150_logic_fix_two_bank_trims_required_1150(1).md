@@ -84,6 +84,8 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/apps/ui/ui_payload.py` (MODIFY: R1)
 - `repo/apps/ui/tests/test_t_aud_1150_two_bank_trims.py` (CREATE)
+- `repo/apps/wired/audit_tasks/codeaudit/candidates_rest.csv` (MODIFY: by step 5 only)
+- `repo/apps/wired/audit_tasks/codeaudit/claims_rest.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-1150.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-1150.md` (CREATE)
 
@@ -104,7 +106,7 @@ cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe; BASE=$(git rev-parse HEA
 # 4.
 (cd apps/wired && timeout -k 10 290 $PY v7/run_suite.py 2>&1 | grep "Accuracy Cases")
 # 5.
-echo no-register-edit
+PYTHONIOENCODING=utf-8 timeout -k 10 90 $PY -I apps/wired/audit_tasks/codeaudit/resync_register.py --register rest-code --base $BASE --apply | tail -1
 # 6.
 timeout -k 10 200 $PY -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py 2>&1 | tail -1
 # 7.
@@ -119,7 +121,7 @@ Expected:
 - Step 2: P3 after, no `failed` or `error`; the case library restored.
 - Step 3: P4, no `failed`.
 - Step 4: P5; below `128/270` is a hand-back stop (b).
-- Step 5: `no-register-edit`.
+- Step 5: one `RESYNC rest-code` line (revision 1, B136: new lines in `ui_payload.py` move registered rest-code lines).
 - Step 6: P6, no `failed`.
 - Step 7: only paths of `### Files to touch ###` and the files of rows running in parallel (see the dispatch note). Never commit others.
 - Step 8: P7, no `failed`.
