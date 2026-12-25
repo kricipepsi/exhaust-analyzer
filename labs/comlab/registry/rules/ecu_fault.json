@@ -6,6 +6,7 @@
       "rule_id": "EF-001",
       "fault_family": "ecu_fault",
       "description": "Fuel trim saturated \u2014 positive (max enrichment): ECU has adapted fuel trims to maximum positive limit, adding fuel against a perceived lean condition that contradicts the gas analyser. Long-term and short-term trims both pegged high. Typically accompanied by P0171 (System Too Lean) but the gas analyser shows rich or stoichiometric \u2014 the ECU is being deceived. Truth-vs-perception: ECU perceives lean, gas analyser shows rich or normal. v1 orphan ERR-EF-001 (fuel_trim_saturated) reactivated, positive polarity",
+      "display_name": "ECU adding maximum fuel, but the gas reading is not lean",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -67,6 +68,7 @@
       "rule_id": "EF-002",
       "fault_family": "ecu_fault",
       "description": "Fuel trim saturated \u2014 negative (max enleanment): ECU has adapted fuel trims to maximum negative limit, pulling fuel against a perceived rich condition that contradicts the gas analyser. Long-term and short-term trims both pegged low. Typically accompanied by P0172 (System Too Rich) but the gas analyser shows lean or stoichiometric \u2014 the ECU is being deceived by a biased sensor. Truth-vs-perception: ECU perceives rich, gas analyser shows lean or normal. v1 orphan ERR-EF-001 (fuel_trim_saturated) reactivated, negative polarity",
+      "display_name": "ECU removing maximum fuel, but the gas reading is not rich",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -123,6 +125,7 @@
       "rule_id": "EF-003",
       "fault_family": "ecu_fault",
       "description": "Closed-loop fuel control disabled / trims frozen: ECU has disabled closed-loop fuel control \u2014 both long-term and short-term fuel trims are frozen at or near zero because the ECU cannot trust its sensor inputs. Accompanied by DTCs indicating ECU-level faults (P0606 ECU internal), sensor circuit faults that force open-loop (P0113 IAT circuit high, P0118 ECT circuit high), injector driver faults (P0201-P0206), or coolant thermostat faults (P0128). The ECU has given up adapting \u2014 the trims tell the story. v1 orphan ERR-EF-002 (closed_loop_fuel_control_disabled) reactivated",
+      "display_name": "Closed-loop fuel control off: fuel trims frozen",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -212,6 +215,7 @@
       "rule_id": "EF-004",
       "fault_family": "ecu_fault",
       "description": "ECU internal fault \u2014 DTC-driven: ECU has logged an internal hardware or software fault (P0600-P0699 range, ECU_INTERNAL_HISTORY). These are processor, memory, or calibration integrity faults detected by the ECU's own self-diagnostics. TIMING_RETARDED chemistry may appear as a secondary symptom when the ECU limits ignition timing in response to the internal fault (~10 ecu_fault cases produce this chemistry in the curated corpus). No OBD gate \u2014 the ECU internal DTC alone gates this rule. This is the only ecu_fault rule that carries a chemistry evidence slot (TIMING_RETARDED SUGGESTIVE), closing the Tier B gap for ecu_fault",
+      "display_name": "Engine control unit internal fault",
       "chemistry_evidence": [
         {
           "state": "TIMING_RETARDED",
@@ -247,6 +251,7 @@
       "rule_id": "EF-005",
       "fault_family": "ecu_fault",
       "description": "SAMPLE_INVALID with ECU fault: GASLab's triangle-gate rejects the sample as unphysical (CO+CO2+O2 outside [14,18], or a sampling-leak sum in (16,18] with fuel trim <= 8 %), typically because the ECU fault has corrupted sensor data or caused a measurement anomaly. SAMPLE_INVALID chemistry gates this rule \u2014 it only evaluates when GASLab emits SAMPLE_INVALID. When the triangle fails AND ECU-fault-indicative DTCs are present (P0171/P0172 fuel trim codes or P0606 ECU internal), the unphysical gas reading is attributed to ECU control failure rather than an analyser problem. Covers the ~2 SAMPLE_INVALID ecu_fault cases identified in the chemistry coverage matrix",
+      "display_name": "Gas sample not valid, with an engine control unit fault",
       "chemistry_evidence": [
         {
           "state": "SAMPLE_INVALID",

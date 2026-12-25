@@ -6,6 +6,7 @@
       "rule_id": "EL-001",
       "fault_family": "exhaust_leak",
       "description": "Pre-cat exhaust leak \u2014 false air enters before upstream O2 sensor at manifold flange or header gasket: O2 sensor reads lean, ECU compensates with positive LTFT, chemistry confirms air dilution via elevated O2. Collapses v1's four LTFT-threshold variants (ERR-EL-001/002/003/005) into one evidence-accumulation rule",
+      "display_name": "Exhaust leak before the front oxygen sensor",
       "chemistry_evidence": [
         {
           "state": "EXHAUST_AIR_LEAK",
@@ -58,6 +59,7 @@
       "rule_id": "EL-002",
       "fault_family": "exhaust_leak",
       "description": "Post-cat exhaust leak \u2014 leak between upstream and downstream O2 sensors: downstream O2 sees excess oxygen (lean), confounds catalyst efficiency diagnosis, P2096/P2098 'Post Catalyst Fuel Trim System Too Lean' DTC sets. Chemistry confirms air dilution; downstream O2 lean signal is the anatomical differentiator from pre-cat leaks",
+      "display_name": "Exhaust leak between the two oxygen sensors",
       "chemistry_evidence": [
         {
           "state": "EXHAUST_AIR_LEAK",
@@ -102,6 +104,7 @@
       "rule_id": "EL-003",
       "fault_family": "exhaust_leak",
       "description": "Probe-tip or manifold leak \u2014 false air enters at sample probe, header flange, or exhaust joint: ambient air dilutes the exhaust sample, so HC, CO and CO2 fall and O2 rises (S032). No DTC required \u2014 the gas chemistry is the primary signal. Differentiated from EL-001 by the absence of mandatory LTFT or DTC evidence",
+      "display_name": "Air leak at the sample probe or an exhaust joint",
       "chemistry_evidence": [
         {
           "state": "EXHAUST_AIR_LEAK",
