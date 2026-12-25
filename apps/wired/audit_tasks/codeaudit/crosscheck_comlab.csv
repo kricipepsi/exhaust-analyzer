@@ -135,8 +135,8 @@ CK0271,labs/comlab/registry/integration_shim.py,1008,|LTFT|,≤ 7.0,%,"2500 rpm,
 CK0272,labs/comlab/registry/integration_shim.py,1013,trim delta idle to 2500 rpm,≤ 5.0,%,"C9 health confirmation, stable trims",,,,CODE_ONLY,C9 trim delta idle to 2500 rpm ≤ 5.0 %; grep 'C9' and 'trim.*delta.*5' find no wiki claim
 CK0283,labs/comlab/registry/integration_shim.py,1296,idle trim (rich),≤ -15.0,%,C2 rich vs catalyst,,,,CODE_ONLY,C2 rich idle trim ≤ -10.0 %; grep 'C2' and 'TRUE_RICH' find no wiki claim T-AUD-345: now <= -15.0 (S029/S030).
 CK0284,labs/comlab/registry/integration_shim.py,1284,catalyst index ratio,> 0.75,-,C2 catalyst failure,,,,CODE_ONLY,C2 catalyst index ratio > 0.75 (T-AUD-328: S037 bank-monitor edge; RULINGS.csv CK0284); grep 'catalyst.*index' and 'index ratio' find no wiki claim
-CK0292,labs/comlab/registry/integration_shim.py,1812,HIGH_ASSURANCE / routing confidence floor,0.80,-,winner_score,CW0375,≳ 0.80,,MATCH,RESOLVED T-AUD-94 (code was 0.70) (T-AUD-218)
-CK0295,labs/comlab/registry/schema_v2.py,252,rule base_weight default,0.70,-,registry v2 rule schema,,,,INTERNAL,internal scoring parameter rule base_weight default (0.70) for registry v2 rule schema in schema_v2.py
+CK0292,labs/comlab/registry/integration_shim.py,1813,HIGH_ASSURANCE / routing confidence floor,0.80,-,winner_score,CW0375,≳ 0.80,,MATCH,RESOLVED T-AUD-94 (code was 0.70) (T-AUD-218)
+CK0295,labs/comlab/registry/schema_v2.py,264,rule base_weight default,0.70,-,registry v2 rule schema,,,,INTERNAL,internal scoring parameter rule base_weight default (0.70) for registry v2 rule schema in schema_v2.py
 CK0303,labs/comlab/registry/rules/cam_timing.json,18,rule base_weight,0.8,score,CT-001,,,,INTERNAL,bounds base_weight (0.8) for CT-001 in cam_timing.json
 CK0305,labs/comlab/registry/rules/cam_timing.json,31,NOx,> 800,ppm,"lean_condition, as the CT-002 discriminator",,,,CODE_ONLY,"no wiki claim for NOx (> 800 ppm, lean_condition, as the CT-002 discriminator); grep: 'lean_condition', 'NOx.*800'"
 CK0308,labs/comlab/registry/rules/cam_timing.json,51,rule base_weight,0.8,score,CT-002,,,,INTERNAL,bounds base_weight (0.8) for CT-002 in cam_timing.json
@@ -605,3 +605,4 @@ CK1689,labs/comlab/registry/integration_shim.py,1057,"positive fuel trim (STFT o
 CK1692,labs/comlab/registry/rules/lean_condition.json,237,rule base_weight,0.9,score,LC-006,,,,INTERNAL,bounds base_weight (0.9) for LC-006 in lean_condition.json
 CK1693,labs/comlab/registry/rules/sensor_fault.json,517,MAP sensor DTC range,P0105-P0109,DTC,SF-010 description,,,,INTERNAL,"names the codes of the SF-010 gate; meaning per S037 (Ford OBD), no measured value"
 CK1694,labs/comlab/registry/rules/sensor_fault.json,534,rule base_weight,0.8,score,SF-010,,,,INTERNAL,bounds base_weight (0.8) for SF-010 in sensor_fault.json
+CK1695,labs/comlab/registry/schema_v2.py,253,rule display_name max length,80,characters,registry v2 rule schema,,,,INTERNAL,internal UI parameter rule display_name max length (80) for registry v2 rule schema in schema_v2.py
