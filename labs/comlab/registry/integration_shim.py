@@ -1797,12 +1797,13 @@ def _translate_to_output(
         rule, clamped_score = winner
         # F-C1-3 (T-COMA-5): a no-fault rule (NF-001/NF-002) that wins is a healthy verdict, not a fault
         no_fault_winner = rule.fault_family == FaultFamily.NO_FAULT
+        shown_name = rule.display_name or rule.description  # T-AUD-1253: the mechanic-facing name, else the description
         verdict = {
             "is_fault_detected": not no_fault_winner,
             "fault_code": rule.rule_id,
-            "fault_name": rule.description,
+            "fault_name": shown_name,
             "fault_family": rule.fault_family.value,
-            "display_headline": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)
+            "display_headline": shown_name[:140],  # wiki: v1 L843 (140-char ceiling)
             "confidence_score": clamped_score,
             "actionable_remediation": "See diagnostic verdict for next steps.",
             "differential_siblings": [],
@@ -1812,10 +1813,10 @@ def _translate_to_output(
         confidence_rating = "HIGH_ASSURANCE" if clamped_score >= 0.80 else "DEGRADED_ASSURANCE"  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR
         verdict_aliases = {
             "fault_id": rule.rule_id,
-            "ui_diagnostic_string": rule.description[:140],
+            "ui_diagnostic_string": shown_name[:140],
             "confidence": clamped_score,
         }
-        mechanical_failure_mode = verdict["fault_name"][:280]  # wiki: v1 mechanical_failure_mode 280-char cap
+        mechanical_failure_mode = rule.description[:280]  # wiki: v1 mechanical_failure_mode 280-char cap; the engineering note (T-AUD-1253)
         ui_remediation_steps = []
 
     return {
