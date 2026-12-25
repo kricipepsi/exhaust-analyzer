@@ -161,13 +161,24 @@ _UNKNOWN_REMEDIATION: str = (
 
 
 
-def _unknown_text(stored_codes: tuple[str, ...]) -> tuple[str, str]:
-    """T-AUD-1109: headline and advice when no rule fires. A stored code is named, never asked for again."""
+def _unknown_text(stored_codes: tuple[str, ...], open_signs: tuple[str, ...] = ()) -> tuple[str, str]:
+    """T-AUD-1109: headline and advice when no rule fires. A stored code is named, never asked for again.
+
+    T-AUD-1259: an open sign (``_open_signs``) that withheld the clean verdict is named too.
+    """
+    signs = ", ".join(open_signs)
     if not stored_codes:
-        return _UNKNOWN_NAME, _UNKNOWN_REMEDIATION
+        if not open_signs:
+            return _UNKNOWN_NAME, _UNKNOWN_REMEDIATION
+        return (
+            f"{_UNKNOWN_NAME}, but the car reports {signs}",
+            f"The car itself reports a fault ({signs}): read the codes and the monitor results and test what they "
+            "name. Then repeat the gas reading on a warm engine.",
+        )
     codes = ", ".join(stored_codes)
+    also = f"; the car also reports {signs}" if open_signs else ""
     return (
-        f"{_UNKNOWN_NAME}, but the ECU stored {codes}",
+        f"{_UNKNOWN_NAME}, but the ECU stored {codes}{also}",
         f"Start with the stored codes ({codes}): test the circuit or part that each code names. "
         "Then repeat the gas reading on a warm engine.",
     )
@@ -1163,6 +1174,33 @@ def _health_contradicted(obs: _Observation) -> bool:
     return margin is not None and margin < 0
 
 
+def _count_text(n: float) -> str:
+    """Format an integer count without a trailing ``.0`` (T-AUD-1259)."""
+    return str(int(n)) if float(n).is_integer() else f"{n:g}"
+
+
+def _open_signs(obs: _Observation) -> tuple[str, ...]:
+    """T-AUD-1259: the open signs of ``_health_contradicted`` (T-AUD-1129), in words, for the no-rule text."""
+    signs: list[str] = []
+    if obs.pending_dtcs:
+        signs.append("pending code " + ", ".join(obs.pending_dtcs))
+    if obs.active_mil is True:
+        signs.append("the MIL on")
+    pids = obs.obd_pids
+    for key, word in (
+        ("stored_dtc_count", "stored"),
+        ("pending_dtc_count", "pending"),
+        ("permanent_dtc_count", "permanent"),
+    ):
+        n = pids.get(key)
+        if n is not None and n > 0:
+            signs.append(f"{_count_text(n)} {word} code(s) counted")
+    margin = pids.get("mode06_min_margin_pct")
+    if margin is not None and margin < 0:
+        signs.append(f"a failed monitor (Mode $06 margin {_count_text(margin)} %)")
+    return tuple(signs)
+
+
 def _reads_healthy(obs: _Observation) -> bool:
     """T-AUD-1094: healthy gas with no stored code, no MIL and no compensating trim; anything less is unknown."""
     return (
@@ -1729,6 +1767,7 @@ def _translate_to_output(
     non_starter_gate: bool = False,
     reads_healthy: bool = False,
     stored_codes: tuple[str, ...] = (),
+    open_signs: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Build a v1-shaped ``OrchestratorFinalUIOutput`` dict.
 
@@ -1783,7 +1822,7 @@ def _translate_to_output(
         mechanical_failure_mode = _NON_STARTER_NO_RULE_NAME
         ui_remediation_steps = [_NON_STARTER_NO_RULE_REMEDIATION]
     elif winner is None:
-        unknown_name, unknown_remediation = _unknown_text(stored_codes)
+        unknown_name, unknown_remediation = _unknown_text(stored_codes, open_signs)
         headline = _NO_FAULT_HEADLINE if reads_healthy else unknown_name
         verdict = {
             "is_fault_detected": False,
@@ -1994,7 +2033,10 @@ class RegistryV2Router:
         }
         reported = (winner[0], min(winner[1], caps[winner[0].rule_id])) if winner is not None else None
         stored_codes = tuple(dict.fromkeys([*obs.dtcs, *obs.permanent_dtcs]))
-        return _translate_to_output(reported, payload, non_starter_gate, _reads_healthy(obs), stored_codes), diagnostics
+        out = _translate_to_output(
+            reported, payload, non_starter_gate, _reads_healthy(obs), stored_codes, _open_signs(obs)
+        )
+        return out, diagnostics
 
     def render_ranked_rule(
         self,
