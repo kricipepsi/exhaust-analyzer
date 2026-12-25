@@ -628,44 +628,6 @@ K2246,labs/comlab/comlab/config/proposals/taxonomy_backbone.yaml,28,afc6a34dca,,
 K2247,labs/comlab/comlab/config/proposals/taxonomy_backbone.yaml,29,a548c668c8,,"description: ""ECU internal checksums, PCM driver circuits, and 5V sensor reference voltage faults attach here."""
 K2248,labs/comlab/comlab/config/proposals/taxonomy_backbone.yaml,30,43a7d078e6,NON_DOMAIN,"- id: ""P07XX_P08XX_P09XX"""
 K2249,labs/comlab/comlab/config/proposals/taxonomy_backbone.yaml,32,55ba07317c,,"citation: ""ISO 15031-6 §5.6.1 / SAE J2012 Table D8/D9/D10"""
-K2250,labs/comlab/comlab/config/symptom_prior.yaml,1,dca68ed034,NON_DOMAIN,# Symptom Prior Table — T-FX-DNA-3
-K2251,labs/comlab/comlab/config/symptom_prior.yaml,4,afddd3ed60,NON_DOMAIN,# COMLab Phase 5 (confidence scoring).  Each entry carries a provenance
-K2252,labs/comlab/comlab/config/symptom_prior.yaml,5,f0ad126e3f,NON_DOMAIN,# comment citing the P0 audit purity data.
-K2253,labs/comlab/comlab/config/symptom_prior.yaml,10,04a783a9ee,NON_DOMAIN,# Prior weight rationale (0.10):
-K2254,labs/comlab/comlab/config/symptom_prior.yaml,11,ba5a1265f3,NON_DOMAIN,#   Small enough that a contradicting candidate with >= 0.10 score advantage
-K2255,labs/comlab/comlab/config/symptom_prior.yaml,13,0d233d0db2,NON_DOMAIN,#   to winner when scores are close.  Derived from P0 audit: running_rough
-K2256,labs/comlab/comlab/config/symptom_prior.yaml,14,588009d5e6,NON_DOMAIN,#   → misfire at 90% purity (42/281 cases).
-K2257,labs/comlab/comlab/config/symptom_prior.yaml,16,4634d45f01,NON_DOMAIN,# Source: P0 audit purity table (2026-06-02).
-K2258,labs/comlab/comlab/config/symptom_prior.yaml,17,4a48cc8230,NON_DOMAIN,# Consumer: FaultAtlasRouter.route() symptom prior (bounded additive; the v1 execute_triage_loop is deleted).
-K2259,labs/comlab/comlab/config/symptom_prior.yaml,18,151d116df1,NON_DOMAIN,# wiki: data_flow_report.md §5.3
-K2260,labs/comlab/comlab/config/symptom_prior.yaml,20,abeb823182,,prior_weight: 0.10
-K2261,labs/comlab/comlab/config/symptom_prior.yaml,21,82247a4f2d,,max_symptom_prior_weight: 0.65
-K2262,labs/comlab/comlab/config/symptom_prior.yaml,26,e5b2236480,NON_DOMAIN,"# wiki: P0 audit — 42/281 cases (14.9%), 90% purity to misfire family."
-K2263,labs/comlab/comlab/config/symptom_prior.yaml,27,10229e8194,NON_DOMAIN,#        Blank rows sit at 23% misfire base rate; the prior amplifies
-K2264,labs/comlab/comlab/config/symptom_prior.yaml,30,0e122f0f7b,,idle: 1.0
-K2265,labs/comlab/comlab/config/symptom_prior.yaml,31,fd87283dfa,,steady_cruise: 1.0
-K2266,labs/comlab/comlab/config/symptom_prior.yaml,32,27bb7c872a,,transient_acceleration: 1.5
-K2267,labs/comlab/comlab/config/symptom_prior.yaml,33,8a0602aec5,,coasting_deceleration: 0.8
-K2268,labs/comlab/comlab/config/symptom_prior.yaml,36,1b514f6e5e,NON_DOMAIN,"# wiki: P0 audit — 4/281 cases (1.4%), non-starter diagnosis."
-K2269,labs/comlab/comlab/config/symptom_prior.yaml,39,0e122f0f7b,,idle: 1.0
-K2270,labs/comlab/comlab/config/symptom_prior.yaml,40,7442391150,,steady_cruise: 0.5
-K2271,labs/comlab/comlab/config/symptom_prior.yaml,41,5622930e7d,,transient_acceleration: 0.5
-K2272,labs/comlab/comlab/config/symptom_prior.yaml,42,8b23af5bda,,coasting_deceleration: 0.5
-K2273,labs/comlab/comlab/config/symptom_prior.yaml,45,c449845ea7,NON_DOMAIN,"# wiki: P0 audit — 2/281 cases (0.7%), cold-start enrichment pattern."
-K2274,labs/comlab/comlab/config/symptom_prior.yaml,48,0e122f0f7b,,idle: 1.0
-K2275,labs/comlab/comlab/config/symptom_prior.yaml,49,fd87283dfa,,steady_cruise: 1.0
-K2276,labs/comlab/comlab/config/symptom_prior.yaml,50,01580d1a4f,,transient_acceleration: 1.0
-K2277,labs/comlab/comlab/config/symptom_prior.yaml,51,7ba5fa5c81,,coasting_deceleration: 1.0
-K2278,labs/comlab/comlab/config/symptom_prior.yaml,54,1a37408ccd,NON_DOMAIN,"# wiki: T-FX-DNA-5 enrichment — 3 cases, 67% purity to ignition_fault."
-K2279,labs/comlab/comlab/config/symptom_prior.yaml,57,3d74afb2e6,,idle: 0.5
-K2280,labs/comlab/comlab/config/symptom_prior.yaml,58,fd87283dfa,,steady_cruise: 1.0
-K2281,labs/comlab/comlab/config/symptom_prior.yaml,59,5ae58e3017,,transient_acceleration: 2.0
-K2282,labs/comlab/comlab/config/symptom_prior.yaml,60,8b23af5bda,,coasting_deceleration: 0.5
-K2283,labs/comlab/comlab/config/symptom_prior.yaml,63,b72e3fa4a5,NON_DOMAIN,"# wiki: T-FX-DNA-5 enrichment — 4 cases, 75% purity to cam_timing"
-K2284,labs/comlab/comlab/config/symptom_prior.yaml,67,3d74afb2e6,,idle: 0.5
-K2285,labs/comlab/comlab/config/symptom_prior.yaml,68,3eb6d4b5b0,,steady_cruise: 1.5
-K2286,labs/comlab/comlab/config/symptom_prior.yaml,69,27bb7c872a,,transient_acceleration: 1.5
-K2287,labs/comlab/comlab/config/symptom_prior.yaml,70,8b23af5bda,,coasting_deceleration: 0.5
 K2288,labs/comlab/comlab/config/tag_discriminator.yaml,1,60e549e670,NON_DOMAIN,# Routing-Tag Discriminator Table — T-FX-REG-3
 K2289,labs/comlab/comlab/config/tag_discriminator.yaml,4,5ed39f6290,NON_DOMAIN,# Phase 5 (confidence scoring).  Each entry carries a provenance comment
 K2290,labs/comlab/comlab/config/tag_discriminator.yaml,5,33d9c8200b,NON_DOMAIN,# citing the REG-1 OUTRANKED manifest.

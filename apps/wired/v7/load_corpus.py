@@ -106,7 +106,7 @@ def row_to_raw_inputs(row: dict[str, str]) -> dict[str, Any]:
     raw_inputs: dict[str, Any] = {"vin": row["vin"]}
 
     triage = {}
-    for f in ("tier_1", "tier_2", "occurs_during", "engine_state", "load_state", "csv_primary_symptom"):
+    for f in ("tier_1", "tier_2", "occurs_during", "engine_state", "load_state"):
         val = row.get(f"triage_{f}", "").strip()
         if val:
             triage[f] = val
