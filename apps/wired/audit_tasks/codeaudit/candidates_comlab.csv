@@ -2122,8 +2122,7 @@ K3866,labs/comlab/registry/integration_shim.py,1149,64e26aad6e,,(stft := pids.ge
 K3867,labs/comlab/registry/integration_shim.py,1066,79d631c1d1,,_GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
 K3868,labs/comlab/registry/integration_shim.py,1051,6780a53b74,,return lambda_chem is not None and lambda_chem > 1.02
 K3869,labs/comlab/registry/integration_shim.py,1057,3366b3f86f,,"return any(v is not None and v >= 10.0 for v in trims) or bool({""P0171"", ""P0174""} & set(obs.dtcs))"
-K3870,labs/comlab/registry/rules/lean_condition.json,224,8332c5827c,,"""description"": ""EGR flow too low, confirmed by the ECU: a stored P0401 with NOx at or above 1000 ppm. The code-backed twin of LC-004 for gas outside the EGR_STUCK_CLOSED box (T-AUD-1114). A stuck-open valve leaves NOx near 0, so the NOx row keeps it out"","
-K3871,labs/comlab/registry/rules/lean_condition.json,230,1d93892947,,"""value"": 1000.0,"
-K3872,labs/comlab/registry/rules/lean_condition.json,246,8423c48607,,"""base_weight"": 0.9,"
+K3870,labs/comlab/registry/rules/lean_condition.json,224,26756a6930,,"""description"": ""EGR flow too low, confirmed by the ECU: a stored P0401 (insufficient EGR flow). The code-backed twin of LC-004 for gas outside the EGR_STUCK_CLOSED box (T-AUD-1114). No NOx row: idle NOx stays low with too little EGR too (T-AUD-1143)"","
+K3872,labs/comlab/registry/rules/lean_condition.json,237,8423c48607,,"""base_weight"": 0.9,"
 K3873,labs/comlab/registry/rules/sensor_fault.json,517,164e1a6b5a,,"""description"": ""MAP sensor fault reported by the ECU: a stored P0105-P0109 (circuit low, circuit high, or a reading that disagrees with the ECU estimate). The code-backed twin of SF-005 (T-AUD-1118). A wrong MAP signal can lean or enrich the mixture, so there is no gas row, and a gas rule that fires on its own evidence scores higher"","
 K3874,labs/comlab/registry/rules/sensor_fault.json,534,614b7c997e,,"""base_weight"": 0.8,"

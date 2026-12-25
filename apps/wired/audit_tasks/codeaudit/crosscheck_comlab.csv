@@ -624,8 +624,6 @@ CK1686,labs/comlab/registry/integration_shim.py,1149,total fuel trim magnitude (
 CK1687,labs/comlab/registry/integration_shim.py,1066,HC,1000.0,ppm,gross-misfire floor: MF-001 fires on HC alone at or above it (T-AUD-1095),W0417,> 1000,,MATCH,Same floor as gaslab HC_IGNITION_MISFIRE_FLOOR (GK0048).
 CK1688,labs/comlab/registry/integration_shim.py,1051,lambda_chem lean-side edge,> 1.02,-,LC-001 fires on one positive trim above it (T-AUD-1098),,,,CODE_ONLY,"Top of the healthy window 0.98-1.02, the mirror of CK1647."
 CK1689,labs/comlab/registry/integration_shim.py,1057,"positive fuel trim (STFT or LTFT, bank 1 or 2)",≥ 10.0,%,any live trim at or past it means the ECU reads lean; RM-001 steps back on rich gas (T-AUD-1101),CW0088,≥ ±10,,MATCH,Same edge as the LC-001 trim rows and CK1649.
-CK1690,labs/comlab/registry/rules/lean_condition.json,224,"idle NOx, EGR flow too low",≥ 1000,ppm,LC-006 description,W0346,> ~1000,,MATCH,Restates the LC-006 GATING row.
-CK1691,labs/comlab/registry/rules/lean_condition.json,230,nox,≥ 1000.0,ppm,"LC-006 with a stored P0401, GATING",W0346,> ~1000,,MATCH,Edge of suspicious idle NOx; the EGR_STUCK_CLOSED box starts there too.
-CK1692,labs/comlab/registry/rules/lean_condition.json,246,rule base_weight,0.9,score,LC-006,,,,INTERNAL,bounds base_weight (0.9) for LC-006 in lean_condition.json
+CK1692,labs/comlab/registry/rules/lean_condition.json,237,rule base_weight,0.9,score,LC-006,,,,INTERNAL,bounds base_weight (0.9) for LC-006 in lean_condition.json
 CK1693,labs/comlab/registry/rules/sensor_fault.json,517,MAP sensor DTC range,P0105-P0109,DTC,SF-010 description,,,,INTERNAL,"names the codes of the SF-010 gate; meaning per S037 (Ford OBD), no measured value"
 CK1694,labs/comlab/registry/rules/sensor_fault.json,534,rule base_weight,0.8,score,SF-010,,,,INTERNAL,bounds base_weight (0.8) for SF-010 in sensor_fault.json
