@@ -44,6 +44,7 @@ today's result. Done is `### Verification ###` as expected.
 | P2 | wired `370 passed` before and after | `apps/wired` at `e8fcad60` | Verification step 3 |
 | P3 | `Accuracy Cases: 132/274` before and after | v7 suite at `e8fcad60` | Verification step 4 |
 | P4 | register sweep `49 passed` before and after | `test_t_aud_654_register_sweep.py` | Verification step 6 |
+| P5 | ui `193 passed` before and after | `apps/ui` at `e8fcad60` | Verification step 8 |
 
 ### Rulings that bind ###
 - **R1 Meaning.** Trims that OBDLab blocked, or trims read in an open loop, are unknown, and unknown is never healthy.
@@ -67,6 +68,9 @@ today's result. Done is `### Verification ###` as expected.
   (b) PIN, `VALID` + `CL`, trims 0.0 / 0.0: `"NF-001"` is scored and `_reads_healthy` is True;
   (c) PIN, `VALID` + `CL`, trims 12.0 / 13.0: `"NF-001"` is not scored and `_reads_healthy` is False.
   Mutant: delete the R2(c) line and the 5 (a) cases fail.
+- **R5 Existing test.** `repo/apps/wired/tests/test_t_coma_5_no_fault_winner.py` builds its healthy car with no fuel
+  status, which OBDLab reads as `OPEN_LOOP` (T-AUD-674 D2), so R2 makes it unknown. In its `OBD` dict, after
+  `"coolant_temp_c": 90.0,`, add `"fuel_sys_status": "CL",`; nothing else in that file changes.
 - **R4 Register.** `integration_shim.py` is tracked by the `comlab-code` register: run Verification step 5 once, after
   the last source edit.
 
@@ -97,13 +101,14 @@ cd C:/4DApp/repo && for p in labs/comlab/registry/integration_shim.py apps/wired
 Expected: `checked`, and no `MISSING` line.
 
 ### Deliverables ###
-1. The R2 edit, the R3 tests and the register resync (commit 1).
+1. The R2 edit, the R3 tests, the R5 test edit and the register resync (commit 1).
 2. `repo/apps/wired/audit_tasks/progress_notes/T-AUD-1171.md` and `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-1171.md`
    (commit 2).
 
 ### Files to touch ###
 - `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R2)
 - `repo/apps/wired/tests/test_t_aud_1171_blocked_trims_not_healthy.py` (CREATE)
+- `repo/apps/wired/tests/test_t_coma_5_no_fault_winner.py` (MODIFY: R5)
 - `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` (MODIFY: by step 5 only)
@@ -135,6 +140,8 @@ PYTHONIOENCODING=utf-8 timeout -k 10 90 $PY -I apps/wired/audit_tasks/codeaudit/
 timeout -k 10 200 $PY -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py 2>&1 | tail -1
 # 7.
 git status --porcelain
+# 8.
+(cd apps/ui && timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q tests 2>&1 | tail -1)
 ```
 Expected:
 - Step 1: after: `7 passed`.
@@ -144,3 +151,4 @@ Expected:
 - Step 5: a line that starts `RESYNC comlab-code` and contains `changed 0 gone 0`.
 - Step 6: P4, no `failed`.
 - Step 7: only paths of `### Files to touch ###`. No parallel row runs with this one.
+- Step 8: P5, no `failed`.
