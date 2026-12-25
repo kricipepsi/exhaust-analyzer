@@ -1151,18 +1151,31 @@ def _trims_contradict_health(obs: _Observation) -> bool:
     )
 
 
+def _health_contradicted(obs: _Observation) -> bool:
+    """A pending code, the MIL on, a stored, pending or permanent count above zero or a failed monitor (T-AUD-1129)."""
+    if obs.pending_dtcs or obs.active_mil is True:
+        return True
+    pids = obs.obd_pids
+    counts = ("stored_dtc_count", "pending_dtc_count", "permanent_dtc_count")
+    if any((n := pids.get(k)) is not None and n > 0 for k in counts):
+        return True
+    margin = pids.get("mode06_min_margin_pct")
+    return margin is not None and margin < 0
+
+
 def _reads_healthy(obs: _Observation) -> bool:
     """T-AUD-1094: healthy gas with no stored code, no MIL and no compensating trim; anything less is unknown."""
     return (
         obs.chemistry_state is ChemistryState.NORMAL_OPERATION
         and not (obs.dtcs or obs.pending_dtcs or obs.permanent_dtcs or obs.active_mil)
         and not _trims_contradict_health(obs)
+        and not _health_contradicted(obs)
     )
 
 
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
-    if rule.rule_id == "NF-001" and _trims_contradict_health(obs):
+    if rule.rule_id == "NF-001" and (_trims_contradict_health(obs) or _health_contradicted(obs)):
         return None
     # T-AUD-1085: a high trim is only the ECU's belief; rich measured gas rules out a lean-gas fault
     if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):
