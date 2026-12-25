@@ -6,6 +6,7 @@
       "rule_id": "CS-001",
       "fault_family": "charging_system",
       "description": "System voltage fault (low or high) \u2014 P0562 (system voltage low) or P0563 (system voltage high) is the pathognomonic charging-system DTC. DTC-only diagnosis; the schema does not capture battery voltage telemetry.",
+      "display_name": "System voltage too low or too high (charging system)",
       "chemistry_evidence": [],
       "obd_evidence": [],
       "dtc_evidence": [
@@ -34,6 +35,7 @@
       "rule_id": "CS-002",
       "fault_family": "charging_system",
       "description": "Charging-induced ghost misfire \u2014 ECU reports P0300 random misfire on a vehicle with a charging-system DTC and clean combustion chemistry. The misfire is electrical-sensor noise from voltage instability, not a real combustion failure. NORMAL_OPERATION chemistry at tier GATING is the discriminator from misfire-family rule MF-004 (which gates on NORMAL chemistry DEFINITIVE without requiring a charging DTC).",
+      "display_name": "False misfire codes from unstable charging voltage",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",

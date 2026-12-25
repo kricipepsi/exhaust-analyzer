@@ -6,6 +6,7 @@
       "rule_id": "RM-001",
       "fault_family": "rich_mixture",
       "description": "Classic rich mixture \u2014 Brettschneider lambda < 0.97 with negative fuel trims and P0172/P0175 DTC evidence",
+      "display_name": "Rich mixture, fuel trims pulling fuel",
       "chemistry_evidence": [
         {
           "state": "RICH_MIXTURE",
@@ -43,6 +44,7 @@
         }
       ],
       "base_weight": 0.9,
+      "shim_conditions": ["_RICH_GAS_RULES", "_score_rule", "_speaks_alone"],
       "competition_group": "rich_mixture",
       "passes_cases": [
         "CSV-018",
@@ -61,6 +63,7 @@
       "rule_id": "RM-002",
       "fault_family": "rich_mixture",
       "description": "POA-aware rich detection \u2014 products-of-abnormal-combustion signature with rich-mix exhaust chemistry, competes with catalyst_failure family",
+      "display_name": "Rich mixture with abnormal combustion",
       "chemistry_evidence": [
         {
           "state": "RICH_MIXTURE",
@@ -84,6 +87,7 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": ["_RICH_GAS_RULES", "_speaks_alone"],
       "competition_group": "rich_mixture",
       "confidence_ceiling": 0.8,
       "passes_cases": [
@@ -100,6 +104,7 @@
       "rule_id": "RM-003",
       "fault_family": "rich_mixture",
       "description": "SAMPLE_INVALID-gated rich mixture \u2014 gated on SAMPLE_INVALID chemistry with negative long-term fuel trim as SUGGESTIVE evidence, closing the SAMPLE_INVALID coverage gap for rich_mixture",
+      "display_name": "Rich mixture suspected, gas sample doubtful",
       "chemistry_evidence": [
         {
           "state": "SAMPLE_INVALID",
@@ -118,6 +123,7 @@
         }
       ],
       "base_weight": 0.7,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "rich_mixture",
       "confidence_ceiling": 0.75,
       "passes_cases": [
@@ -134,6 +140,7 @@
       "rule_id": "RM-004",
       "fault_family": "rich_mixture",
       "description": "GDI high-pressure fuel pump internal seal leak \u2014 fuel leaks past HPFP seal into crankcase producing rich-appearing exhaust signature on GDI engines",
+      "display_name": "Direct-injection high-pressure pump leaking fuel into the oil",
       "chemistry_evidence": [
         {
           "state": "GDI_HPFP_INTERNAL_SEAL_LEAK",
@@ -167,6 +174,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_RICH_GAS_RULES", "_score_rule"],
       "competition_group": "rich_mixture",
       "precondition": "gdi_equipped: true",
       "passes_cases": [
@@ -182,6 +190,7 @@
       "rule_id": "RM-005",
       "fault_family": "rich_mixture",
       "description": "Saturated EVAP canister purging fuel vapour: GASLab EVAP_CANISTER_SATURATED chemistry.",
+      "display_name": "Charcoal canister saturated: fuel vapour purging into the engine",
       "chemistry_evidence": [
         {
           "state": "EVAP_CANISTER_SATURATED",
@@ -205,6 +214,7 @@
       "rule_id": "RM-006",
       "fault_family": "rich_mixture",
       "description": "Ruptured fuel-pressure regulator diaphragm drawing fuel into the intake: GASLab VACUUM_REGULATOR_DIAPHRAGM_RUPTURE chemistry.",
+      "display_name": "Fuel pressure regulator diaphragm split: fuel drawn into the intake",
       "chemistry_evidence": [
         {
           "state": "VACUUM_REGULATOR_DIAPHRAGM_RUPTURE",

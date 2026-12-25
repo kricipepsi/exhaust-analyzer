@@ -10,4 +10,4 @@ import ui_payload as U
 
 def test_not_assessed_banner_is_info() -> None:
     """NEW: severity_banner("NOT_ASSESSED") is the info call with the not-assessed copy."""
-    assert U.severity_banner("NOT_ASSESSED") == ("info", "Not assessed: the session stopped before a diagnosis.")
+    assert U.severity_banner("NOT_ASSESSED") == ("info", "Not assessed: the readings match no known fault or healthy pattern.")

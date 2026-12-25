@@ -6,6 +6,7 @@
       "rule_id": "VL-001",
       "fault_family": "vacuum_leak",
       "description": "Classic vacuum leak \u2014 LEAN_MIXTURE chemistry with elevated fuel trims at idle and elevated MAP (weak manifold vacuum)",
+      "display_name": "Vacuum leak",
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
@@ -40,6 +41,7 @@
         }
       ],
       "base_weight": 0.8,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "vacuum_leak",
       "confidence_ceiling": 0.85,
       "passes_cases": [
@@ -56,6 +58,7 @@
       "rule_id": "VL-002",
       "fault_family": "vacuum_leak",
       "description": "DTC-driven vacuum leak \u2014 P0171/P0174 system-too-lean DTC with confirming LEAN_MIXTURE chemistry and fuel-trim evidence",
+      "display_name": "Vacuum leak (lean fault code stored)",
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
@@ -93,6 +96,7 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "vacuum_leak",
       "confidence_ceiling": 0.8,
       "passes_cases": [
@@ -108,6 +112,7 @@
       "rule_id": "VL-003",
       "fault_family": "vacuum_leak",
       "description": "Large-bore vacuum leak \u2014 extreme MAP elevation at idle (near atmospheric) with LEAN_MIXTURE chemistry and very high fuel trims",
+      "display_name": "Large vacuum leak",
       "chemistry_evidence": [
         {
           "state": "LEAN_MIXTURE",
@@ -142,6 +147,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "vacuum_leak",
       "confidence_ceiling": 0.9,
       "passes_cases": [

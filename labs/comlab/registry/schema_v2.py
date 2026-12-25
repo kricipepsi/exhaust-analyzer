@@ -8,6 +8,7 @@ Source-of-truth mirrors (maintained manually — the registry never imports labs
   DTCRoutingTag   ← DTCLab/code/dtclab/schemas/vocabulary.py DTCRoutingTag
 """
 
+import re
 from enum import StrEnum
 from typing import ClassVar, Literal
 
@@ -228,6 +229,10 @@ class DTCEvidence(BaseModel):
 # =============================================================================
 
 
+# T-AUD-1253: a task id (T-AUD-12) or an all-caps state name with an underscore (EGR_STUCK_OPEN)
+_INTERNAL_TOKEN = re.compile(r"\bT-[A-Z0-9]+-\d+|\b[A-Z0-9]+_[A-Z0-9_]+\b")
+
+
 class Rule(BaseModel):
     """A single v2 diagnostic rule.
 
@@ -244,6 +249,13 @@ class Rule(BaseModel):
     rule_id: str = Field(description="Unique rule identifier, e.g. 'LC-001'")
     fault_family: FaultFamily
     description: str = Field(description="One-sentence description of what this rule detects")
+    display_name: str | None = Field(
+        default=None, min_length=1, max_length=80,
+        description=(
+            "Mechanic-facing fault name in plain words (T-AUD-1253); consumer: integration_shim._translate_to_output "
+            "(fault_name, display_headline, ui_diagnostic_string). Absent: the description is shown"
+        ),
+    )
 
     chemistry_evidence: list[ChemistryEvidence] = Field(default_factory=list)
     obd_evidence: list[OBDEvidence] = Field(default_factory=list)
@@ -272,8 +284,24 @@ class Rule(BaseModel):
     source_wiki_refs: list[str] = Field(
         default_factory=list, description="Wiki sources for this rule's thresholds"
     )
+    shim_conditions: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Pointer only (T-AUD-1116): the names in integration_shim.py that add a condition to this rule by its ID. "
+            "Search them for the rule ID. No code reads this; a test keeps it equal to the shim"
+        ),
+    )
 
     model_config: ClassVar[ConfigDict] = {"extra": "forbid"}
+
+    @model_validator(mode="after")
+    def _display_name_has_no_internal_tokens(self):
+        """Reject a display_name with a task id or a SCREAMING_SNAKE state name (T-AUD-1253)."""
+        if self.display_name is not None and not self.display_name.strip():
+            raise ValueError(f"Rule {self.rule_id}: display_name is blank")
+        if self.display_name is not None and _INTERNAL_TOKEN.search(self.display_name):
+            raise ValueError(f"Rule {self.rule_id}: display_name carries an internal token (T-AUD-1253)")
+        return self
 
     @model_validator(mode="after")
     def _base_weight_within_ceiling(self):

@@ -145,7 +145,7 @@ def test_e2e_mw002_fixture():
         "dtc_module": False,
         
         # Triage: T-AUD-918 - no symptom-prior key. Worn valve stem seals give a transient HC plume, not a
-        # constant shudder; with "Rough Idle / Constant shudder" the running_rough prior rightly lifts MF-001.
+        # constant shudder (the symptom prior that lifted MF-001 here is gone, T-AUD-1226).
         "triage_occurs_during": "Always",
         "triage_engine_state": "Running",
         

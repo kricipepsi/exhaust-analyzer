@@ -80,6 +80,7 @@ from obdlab.schemas.dna_view import (
 from obdlab.schemas.dna_view import (
     VinConfidence as OBDVinConfidence,
 )
+from obdlab.schemas.vocabulary import O2NormalizationMode
 from symptomlab import SymptomValidationError
 from symptomlab import resolve as resolve_symptom
 from vinlab import VINDecodeError, VinDNA
@@ -215,10 +216,6 @@ def _diagnose(
             # consumer: the bank-2 required-key gate (_obd_required_keys) and OBDLab
             # PIDIngestionValidator (number_of_banks check, bank-2 bounds)
 
-    csv_symptom = triage.get("csv_primary_symptom")
-    if csv_symptom:
-        symptom_dna["_csv_primary_symptom"] = csv_symptom
-
     metadata = _build_metadata(vin_dna)
     incomplete = _incomplete_input(triage, gas_inputs, obd_inputs, dtc_inputs, vin_dna)
     if incomplete is not None:
@@ -238,12 +235,18 @@ def _diagnose(
         else None
     )
     fuel_trim, fuel_trim_high = _gaslab_trims(_as_dict(obd_inputs), obd_output)
+    closed_loop_proven = (  # T-AUD-1144: only OBDLab proves closed loop for GASLab's no-catalyst healthy exception
+        obd_output is not None
+        and _enum_value(obd_output.trim_analytics_gate) == "VALID"
+        and _enum_value(obd_output.fuel_system_status) == "CL"
+    )
     gas_output = None if _gasless_non_starter(triage, gas_inputs) else _run_gaslab(
         gas_inputs,
         vin_dna,
         cranking=triage.get("engine_state") == _NON_STARTER,
         fuel_trim=fuel_trim,
         fuel_trim_high=fuel_trim_high,
+        closed_loop_proven=closed_loop_proven,
     )
     dtc_output = _run_dtclab(_as_dict(dtc_inputs), vin_dna) if dtc_inputs is not None else None
 
@@ -598,6 +601,7 @@ def _run_gaslab(
     cranking: bool = False,
     fuel_trim: float | None = None,
     fuel_trim_high: float | None = None,
+    closed_loop_proven: bool = False,
 ) -> COMGasLabPayload:
     """Run GASLab and map its output into COMLab's ``GasLabPayload`` mirror."""
     reading = _gas_reading(gas_inputs, _GAS_LOW_IDLE_KEYS)
@@ -627,6 +631,7 @@ def _run_gaslab(
         reading_high=high_reading,
         fuel_trim=fuel_trim,
         fuel_trim_high=fuel_trim_high,
+        closed_loop_proven=closed_loop_proven,
     )
     with span("lab.gaslab.process"):
         gas_payload = process(reading, context)
@@ -742,6 +747,11 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
         # consumer: fault_atlas_router SF-006 evidence
         normalized_obd_lambda=obd_payload.normalized_obd_lambda,
         # consumer: perception_contradiction cross-check vs lambda_chem
+        o2_reading_is_zone=obd_payload.o2_normalization_mode in (
+            O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA,
+            O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA,
+        ),
+        # consumer: perception_contradiction.detect — zone-mapped reading bias suppression
         rpm_state_bucket=EngineStateBucket(_enum_value(obd_payload.rpm_state_bucket)),
         # consumer: fault_atlas_router evidence weighting per operating regime
         trim_analytics_gate=TrimAnalyticsGate(_enum_value(obd_payload.trim_analytics_gate)),

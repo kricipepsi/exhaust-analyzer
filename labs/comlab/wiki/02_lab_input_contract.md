@@ -233,7 +233,7 @@ re-derives the horizon from the VIN. Full pruning mechanics: `COMWIKI-03`.
 | `has_maf_sensor` / `has_map_sensor` | bool | gate MAF/MAP sensor faults |
 | `egr_equipped` / `secondary_air_equipped` / `downstream_o2_present` | bool | gate `ERR-LC-005` / `ERR-LC-007` / `ERR-SF-006` + cat-eff calc |
 | `upstream_o2_type` | Enum (5 values) | polymorphic λ normalisation |
-| `has_catalyst` | bool | catalyst-damage override gate |
+| `has_catalyst` | bool | catalyst-damage override gate; `False` prunes every `CF-*` rule (T-AUD-1093) |
 | `stress_idle_rpm_target` | int 2800–5000 | distinguishes STABILISED_IDLE from STRESS_IDLE; the elevated delta point |
 | `confidence` | Enum: HIGH / PARTIAL / NONE | degradation-mode classification; NONE → Stage-A abort |
 

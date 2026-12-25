@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1083",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1083_logic_fix_zone_reading_bias_1083(3).md",
+  "date": "2026-12-24",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "Verification step 2 after-state (P1: 675 passed, no failed or error) requires updating labs/obdlab/tests/unit/test_payload.py::test_canonical_construction_round_trip, which asserts an exact 31-key set on OBDLivePayload.model_dump() and is omitted from Files to touch. Adding R2's o2_normalization_mode field adds a 32nd key ('o2_normalization_mode') so test_payload.py fails while the other 674 obdlab tests pass.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1083_logic_fix_zone_reading_bias_1083(3).md:208",
+      "task_says": "- Step 2: P1, no `failed` or `error`.",
+      "tree_says": "labs/obdlab/tests/unit/test_payload.py:57:    assert set(dumped.keys()) == { ... \"normalized_obd_lambda\", \"lambda_perception_delta\", ... }  # 31 keys, omits \"o2_normalization_mode\"",
+      "settling_command": "cd labs/obdlab && PYTHONDONTWRITEBYTECODE=1 C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q 2>&1 | tail -10",
+      "settling_output": "E       AssertionError: assert {'calculated_...me_pids', ...} == {'calculated_...me_pids', ...}\nE         Extra items in the left set:\nE         'o2_normalization_mode'\nFAILED tests/unit/test_payload.py::test_canonical_construction_round_trip\n1 failed, 674 passed in 2.40s",
+      "severity": "soft",
+      "chosen_interpretation": "Implemented R2-R7 completely within Files to touch and did not edit labs/obdlab/tests/unit/test_payload.py (outside write scope). Step 2 is recorded honestly as 1 failed, 674 passed. Cowork can add \"o2_normalization_mode\" to the expected key set at labs/obdlab/tests/unit/test_payload.py:64 inline on promotion with zero rework of accepted output.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Verified BASE 6e612397 preconditions and all six pinned baselines (P1-P6)",
+    "Verified red gate on BASE for R5(a) (3 failed, 4 passed) and R5(b) (5 failed, 1 passed)",
+    "Implemented R2 (OBDLab), R3 (COMLab ingestion + wired composition), R4 (perception_contradiction + lab_pipeline_aggregator), R6 (COMLab_HLD), and R7 (resync + comlab register/crosscheck rows + facts rebuild)",
+    "Verified both R5 mutants (m1 and m2) fail as specified, static checks (py_compile, ruff, pyright), and Verification steps 1, 3, 4, 5, 6 (125/274), 7, 8 (49 passed), 9"
+  ],
+  "not_done": [
+    "labs/obdlab/tests/unit/test_payload.py::test_canonical_construction_round_trip still fails (1 failed, 674 passed in Step 2) until Cowork adds 'o2_normalization_mode' to its expected key set"
+  ],
+  "cheats_declined": [
+    "Did not edit labs/obdlab/tests/unit/test_payload.py outside Files to touch",
+    "Did not mark OBDLivePayload.o2_normalization_mode with exclude=True (would break JSON round-trip and violate R2)"
+  ],
+  "dispatch_rounds_spent": 1
+}

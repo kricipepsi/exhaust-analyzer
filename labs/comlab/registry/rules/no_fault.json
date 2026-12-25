@@ -6,6 +6,7 @@
       "rule_id": "NF-001",
       "fault_family": "no_fault",
       "description": "Clean stoichiometric no-DTC acceptance: low HC/CO, efficient CO2, low residual O2, moderate NOx, and lambda perception aligned with no confirmed DTCs",
+      "display_name": "No fault found: clean combustion",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -76,6 +77,7 @@
         }
       ],
       "base_weight": 0.93,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "no_fault",
       "confidence_ceiling": 0.93,
       "passes_cases": [
@@ -102,6 +104,7 @@
       "rule_id": "NF-002",
       "fault_family": "no_fault",
       "description": "Clean combustion with false lean DTC: pristine gas and aligned lambda override a lone lean-history code when there is no chemical lean consequence",
+      "display_name": "No fault found: clean combustion despite a lean fault code",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -173,6 +176,7 @@
         }
       ],
       "base_weight": 0.96,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "no_fault",
       "confidence_ceiling": 0.96,
       "passes_cases": [

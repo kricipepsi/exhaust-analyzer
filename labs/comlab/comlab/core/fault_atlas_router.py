@@ -41,9 +41,8 @@ ABSTAIN_FLOOR: float = 0.80  # wiki: 09_calibration_confidence.md §CONCEPT_ABST
 ABSTAIN_MARGIN: float = 0.02  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; top1 - top2 within this -> abstain
 _MARGIN_EPSILON: float = 1e-9  # wiki: 09_calibration_confidence.md §CONCEPT_ABSTAIN; T-COMA-12 (F-C1-19): absorb binary float noise, as the shim's _FLOAT_EPSILON
 
-# Symptom-prior config path (T-FX-DNA-3)
+# Routing-tag discriminator config path (T-FX-REG-3)
 _PKG_ROOT = Path(__file__).parent.parent
-_DEFAULT_PRIOR_PATH = _PKG_ROOT / "config" / "symptom_prior.yaml"
 _DEFAULT_DISCRIMINATOR_PATH = _PKG_ROOT / "config" / "tag_discriminator.yaml"
 
 
@@ -125,7 +124,7 @@ def _reported_fault_score(scored_rules: list[dict[str, Any]], verdict: dict[str,
 def _rechoice_rule_id(
     scored_rules: list[dict[str, Any]], verdict: dict[str, Any], pre_lift_scores: dict[str, float]
 ) -> str | None:
-    """T-AUD-404, T-AUD-671 D3: the rule the symptom prior or routing-tag lift raised strictly above the verdict's rule, or ``None``.
+    """T-AUD-404, T-AUD-671 D3: the rule the routing-tag lift raised strictly above the verdict's rule, or ``None``.
 
     The lift exists to "lift a family from runner-up to winner when scores are close" (tag_discriminator.yaml:12-14).
     Compares raw ranking scores; *pre_lift_scores* maps ``rule_id`` to the score before the lift. A no-fault verdict,
@@ -156,49 +155,10 @@ class FaultAtlasRouter:
         enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
     ) -> None:
         self._analytics = analytics  # lld: §6.4
-        self._prior_table: dict[str, dict[str, Any]] = {}
-        self._prior_weight: float = 0.0
-        self._max_symptom_prior_weight: float = 0.65
         self._discriminator_table: dict[str, dict[str, Any]] = {}
         self._discriminator_weight: float = 0.0
-        self._load_prior_table()
         self._load_discriminator_table()
         self._enable_delta_v2: bool = enable_delta_v2
-
-    def _load_prior_table(self) -> None:
-        """Load symptom-prior config from YAML (T-FX-DNA-3).
-
-        Graceful degrade: missing or malformed config → empty table (no prior).
-        """
-        try:
-            raw = yaml.safe_load(
-                _DEFAULT_PRIOR_PATH.read_text(encoding="utf-8")
-            )
-        except FileNotFoundError:
-            logger.warning(
-                "Symptom-prior config not found at %s — prior disabled",
-                _DEFAULT_PRIOR_PATH,
-            )
-            return
-        except (yaml.YAMLError, OSError) as exc:
-            logger.warning(
-                "Symptom-prior config unparseable at %s: %s — prior disabled",
-                _DEFAULT_PRIOR_PATH,
-                exc,
-            )
-            return
-        if raw is None:
-            return
-        self._prior_weight = float(raw.get("prior_weight", 0.0))
-        self._max_symptom_prior_weight = float(raw.get("max_symptom_prior_weight", 0.65))
-        self._prior_table = raw.get("mappings", {})
-        logger.info(
-            "FaultAtlasRouter loaded %d symptom-prior mappings (weight=%.2f, max_weight=%.2f) from %s",
-            len(self._prior_table),
-            self._prior_weight,
-            self._max_symptom_prior_weight,
-            _DEFAULT_PRIOR_PATH,
-        )
 
     def _load_discriminator_table(self) -> None:
         """Load routing-tag discriminator config from YAML (T-FX-REG-3).
@@ -242,7 +202,9 @@ class FaultAtlasRouter:
         request: OrchestratorInboundRequest,
         analytics_result: PerformanceAnalytics,
     ) -> PerformanceAnalytics:
-        """Force CRITICAL_IMMEDIATE_STOP when mil_flashing + P030x DTC present.
+        """Force CRITICAL_IMMEDIATE_STOP when the MIL flashes, with or without a code (T-AUD-1148).
+
+        The flashing MI is the catalyst-damage misfire warning (98/69/EC Annex XI 3.3.3).
 
         Returns the possibly-mutated analytics block (lld: §6.4 step 7).
         """
@@ -251,10 +213,6 @@ class FaultAtlasRouter:
 
         dtc = request.dtc_lab_output
         if dtc is None or not dtc.mil_flashing:
-            return analytics_result
-
-        has_p030x = any(_P030X_RE.match(code) for code in dtc.confirmed_dtcs)
-        if not has_p030x:
             return analytics_result
 
         # Force severity to CRITICAL_IMMEDIATE_STOP (lld: §6.4)
@@ -311,13 +269,7 @@ class FaultAtlasRouter:
         v2_output, diagnostics = _v2_route_case_with_diagnostics(sanitized)
         scored_rules = diagnostics.get("scored_rules", [])
         pruned_rules = diagnostics.get("pruned_rules", [])
-        # Symptom dna may arrive via OrchestratorInboundRequest or raw dict
         _req = sanitized.get("request")
-        _symptom_dna: dict = (
-            _req.symptom_dna
-            if _req is not None and hasattr(_req, "symptom_dna")
-            else sanitized.get("symptom_dna", {})
-        )
         # FT-3: replay the shim's pre-scoring prune attributions as a
         # phase.prune span, mirroring the v1 rule_pruned event contract so
         # 4DLabWired/_jaeger/analyse_failure_modes.py:_prune_event_buckets
@@ -356,67 +308,9 @@ class FaultAtlasRouter:
             if rank_span.is_recording():
                 _set_expected_rule_attrs(rank_span, scored_rules)
 
-        # T-AUD-671 D3: captured before the symptom prior, so a rule the prior or the routing-tag lift raised
+        # T-AUD-671 D3: captured before the routing-tag lift, so a rule the lift raised
         # strictly above the verdict is re-chosen below (T-AUD-404 pattern).
         pre_lift_scores = {str(r.get("rule_id", "")): float(r.get("score", 0.0)) for r in scored_rules}
-        # Symptom prior (T-FX-DNA-3) — v2 path: apply bounded additive
-        # prior to scored rules and adjust winner confidence_score.
-        csv_symptom_v2 = _symptom_dna.get("_csv_primary_symptom", "")
-        if csv_symptom_v2 and csv_symptom_v2 in self._prior_table:
-            target_family = self._prior_table[csv_symptom_v2]["family"]
-            # T-AUD-671 D15: load_state context modifier, then the cap
-            # (wiki: 10_differential_and_symptom_prior.md §RULE_SYMPTOM_PRIOR, T-COMV2-CTXMOD-1).
-            # An absent or unmapped load_state keeps the unmodified weight.
-            _load_state = (_symptom_dna.get("environmental_conditions") or {}).get("load_state")
-            _modifier = (self._prior_table[csv_symptom_v2].get("modifiers") or {}).get(_load_state)
-            weight = self._prior_weight if _modifier is None else self._prior_weight * float(_modifier)
-            weight = min(weight, self._max_symptom_prior_weight)
-            logger.warning(
-                "symptom_prior v2: applying prior to %s family (weight=%.2f, "
-                "symptom=%s, candidates=%d)",
-                target_family,
-                weight,
-                csv_symptom_v2,
-                len(scored_rules),
-            )
-            for i, rule in enumerate(scored_rules):
-                if rule.get("fault_family") == target_family:
-                    old_score = float(rule.get("score", 0.0))
-                    boosted = min(old_score + weight, 1.0)
-                    scored_rules[i]["score"] = boosted
-                    logger.warning(
-                        "symptom_prior v2: boosted %s score %.3f → %.3f",
-                        rule.get("rule_id", "?"),
-                        old_score,
-                        boosted,
-                    )
-            # Re-sort by score descending
-            scored_rules.sort(
-                key=lambda r: float(r.get("score", 0.0)), reverse=True
-            )
-            # Update winner_score in output if top rule is the winner
-            if scored_rules and v2_output.get("diagnostic_verdict", {}).get(
-                "is_fault_detected"
-            ):
-                new_top_score = _reported_fault_score(scored_rules, v2_output["diagnostic_verdict"])
-                new_top = scored_rules[0]
-                v2_output["diagnostic_verdict"]["confidence_score"] = new_top_score
-                v2_output["diagnostic_verdict"]["confidence"] = new_top_score  # alias
-                logger.warning(
-                    "symptom_prior v2: new winner=%s score=%.3f family=%s",
-                    new_top.get("rule_id", "?"),
-                    new_top_score,
-                    new_top.get("fault_family", "?"),
-                )
-        else:
-            logger.warning(
-                "symptom_prior v2: skipped — symptom=%r in_table=%s table_size=%d weight=%.2f",
-                csv_symptom_v2,
-                csv_symptom_v2 in self._prior_table if csv_symptom_v2 else "N/A (empty)",
-                len(self._prior_table),
-                self._prior_weight,
-            )
-
         # Routing-tag discriminator (T-FX-REG-3) — v2 path.
         # Apply bounded additive lift for each routing_tag whose mapped
         # family appears in scored_rules.

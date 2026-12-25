@@ -151,6 +151,28 @@ _NO_FAULT_SEVERITY: str = "OPTIMAL_HEALTH"  # wiki: matches v1 PerformanceAnalyt
 _NO_FAULT_HEADLINE: str = "No fault detected"  # wiki: matches v1 L810 (KG-overridable, default form)
 _NO_FAULT_REMEDIATION: str = "No repair action required."  # wiki: matches v1 L811
 
+# T-AUD-1094: no rule fires and nothing shows a healthy car either. The code stays the OPTIMAL_HEALTH sentinel (wiki 07);
+# the severity and the text do not claim health.
+_UNKNOWN_NAME: str = "The readings match no known fault or healthy pattern"
+_UNKNOWN_SEVERITY: str = "NOT_ASSESSED"  # consumer: ui_payload.SEVERITY_BANNER, app.py abstain block
+_UNKNOWN_REMEDIATION: str = (
+    "Check the probe and the sample line, repeat the gas reading on a warm engine, and add the fuel trims and stored DTCs."
+)
+
+
+
+def _unknown_text(stored_codes: tuple[str, ...]) -> tuple[str, str]:
+    """T-AUD-1109: headline and advice when no rule fires. A stored code is named, never asked for again."""
+    if not stored_codes:
+        return _UNKNOWN_NAME, _UNKNOWN_REMEDIATION
+    codes = ", ".join(stored_codes)
+    return (
+        f"{_UNKNOWN_NAME}, but the ECU stored {codes}",
+        f"Start with the stored codes ({codes}): test the circuit or part that each code names. "
+        "Then repeat the gas reading on a warm engine.",
+    )
+
+
 # T-COMA-1 (F-C1-7): a will_not_start session that no non_starter rule matches abstains with this verdict.
 NON_STARTER_NO_RULE_CODE: str = "NS-NO-RULE"  # consumer: fault_atlas_router.py route() abstain "no_rule"
 _NON_STARTER_NO_RULE_NAME: str = "Engine does not start: no non-start rule matches the inputs"
@@ -179,6 +201,7 @@ _GATING_KEY_WILL_NOT_START: str = "engine_state:will_not_start"  # wiki: 07 RULE
 _PRUNE_REASON_HARDWARE_GATE: str = "hardware_gate"  # T-COMA-18 (F-C1-6); consumer: as _PRUNE_REASON_FAMILY_GATE
 _GDI_PRECONDITION: str = "gdi_equipped: true"  # RM-004 (rules/rich_mixture.json)
 _GATING_KEY_GDI: str = "precondition:gdi_equipped"
+_GATING_KEY_NO_CATALYST: str = "has_catalyst:false"  # T-AUD-1093
 _GATING_KEY_VPWR: str = "control_module_voltage_v:out_of_band"
 _QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"  # mirrors comlab/core/perception_contradiction.py:45
 
@@ -274,6 +297,7 @@ class _Observation(BaseModel):
     active_mil: bool | None = None
     dtc_routing_tags: list[DTCRoutingTag] = Field(default_factory=list)
     obd_pids: dict[str, float | None] = Field(default_factory=dict)
+    trims_blocked: bool = False  # consumer: _trims_contradict_health
 
 
 # =============================================================================
@@ -658,6 +682,8 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     obd_pids: dict[str, float | None] = {
         pid: _resolve_pid_from_payload(payload, pid) for pid in _PID_DISPATCH
     }
+    obd = payload.get("obd_live_data")
+    trims_blocked = isinstance(obd, dict) and bool(obd) and (_trims_blocked(obd) or _open_loop(obd))
 
     return _Observation(
         chemistry_state=chemistry_state,
@@ -667,6 +693,7 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         active_mil=active_mil,
         dtc_routing_tags=dtc_routing_tags,
         obd_pids=obd_pids,
+        trims_blocked=trims_blocked,
     )
 
 
@@ -727,12 +754,12 @@ def _check_obd_evidence(ev: OBDEvidence, obs: _Observation) -> bool:
 
 def _check_dtc_evidence(ev: DTCEvidence, obs: _Observation) -> bool:
     """A DTC evidence row is satisfied per its strategy:
-      ``any_match``    — at least one of ``ev.dtc_codes`` is in ``obs.dtcs``
-      ``all_match``    — every code in ``ev.dtc_codes`` is in ``obs.dtcs``
-      ``none_present`` — none of ``ev.dtc_codes`` appears in ``obs.dtcs``
-      ``only_codes``   — every code in ``obs.dtcs`` is in ``ev.dtc_codes`` (an empty list means no confirmed DTC)
+      ``any_match``    — at least one of ``ev.dtc_codes`` is in the confirmed or permanent codes
+      ``all_match``    — every code in ``ev.dtc_codes`` is in the confirmed or permanent codes
+      ``none_present`` — none of ``ev.dtc_codes`` appears in the confirmed or permanent codes
+      ``only_codes``   — every code in the confirmed or permanent codes is in ``ev.dtc_codes`` (an empty list means no confirmed or permanent DTC)
     """
-    observed = set(obs.dtcs)
+    observed = set(obs.dtcs) | set(obs.permanent_dtcs)  # T-AUD-1186: a permanent code is a stored fault
     expected = set(ev.dtc_codes)
     if ev.strategy == "any_match":
         return bool(expected & observed)
@@ -989,10 +1016,71 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
     return HealthConfirmationState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
 
 
+# T-AUD-1085: rules whose fault leaves lean exhaust gas. LC-004/LC-005 are NOx states, not lean gas.
+_LEAN_GAS_RULES = frozenset({"LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003", "MF-002"})
+
+
+# T-AUD-1100: rules whose fault leaves rich exhaust gas. RM-003 reads an invalid sample; RM-005/RM-006 gate on their own state.
+_RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
+
+
+# T-AUD-1104: rules that name one fault inside a wider gas state. The state alone is not that fault, so one of the
+# rule's own DEFINITIVE gas rows must be met too (CT-008: HC 250-300 ppm or CO2 below 12 %).
+# T-AUD-1105: MW-001 (worn rings, HC from 200 ppm); idle HC of real ring wear can be lower when it climbs at 2500 rpm.
+_OWN_ROW_RULES = frozenset({"CT-008", "MW-001"})
+
+_CAM_GAS_STATES = frozenset(
+    {
+        ChemistryState.CAM_TIMING_RETARDED_MAF,
+        ChemistryState.CAM_TIMING_RETARDED_MAP,
+        ChemistryState.CAM_TIMING_ADVANCED,
+        ChemistryState.CAM_TIMING_DIRECTION_UNKNOWN,
+    }
+)
+
+
 def _rich_side(obs: _Observation) -> bool:
-    """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean override boost."""
+    """T-AUD-588: gaslab lambda_chem below 0.98 (rich of the healthy window 0.98-1.02) contradicts a lean-gas rule."""
     lambda_chem = obs.obd_pids.get("lambda_chem")
     return lambda_chem is not None and lambda_chem < 0.98
+
+
+def _lean_side(obs: _Observation) -> bool:
+    """T-AUD-1098: gaslab lambda_chem above 1.02 (lean of the healthy window 0.98-1.02), the mirror of ``_rich_side``."""
+    lambda_chem = obs.obd_pids.get("lambda_chem")
+    return lambda_chem is not None and lambda_chem > 1.02
+
+
+def _ecu_reads_lean(obs: _Observation) -> bool:
+    """T-AUD-1101: the ECU adds fuel (a live trim at or past +10 %, the LC-001 edge) or stores P0171/P0174."""
+    trims = (obs.obd_pids.get(pid) for pid in ("longft1", "shrtft1", "longft2", "shrtft2"))
+    return any(v is not None and v >= 10.0 for v in trims) or bool({"P0171", "P0174"} & set(obs.dtcs))
+
+
+def _hc_climbs(obs: _Observation) -> bool:
+    """T-AUD-1105: HC at 2500 rpm above the idle HC, the worn-ring pattern (gaslab BDD, GAS_WIKI 7.22)."""
+    idle, high = obs.obd_pids.get("hc"), obs.obd_pids.get("high_idle_hc")
+    return idle is not None and high is not None and high > idle
+
+
+_GROSS_MISFIRE_HC_PPM = 1000.0  # the gaslab HC_IGNITION_MISFIRE_FLOOR (GAS_VOCABULARY 10.1)
+
+
+def _gross_misfire_hc(obs: _Observation) -> bool:
+    """T-AUD-1095: idle HC at or above the gross-misfire floor."""
+    hc = obs.obd_pids.get("hc")
+    return hc is not None and hc >= _GROSS_MISFIRE_HC_PPM
+
+
+def _misfire_gas(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-1095: a dead cylinder pumps out its fuel and its air, so HC and O2 rise together.
+
+    High HC alone is also rich gas, a worn engine or a car without a catalyst; high O2 alone is also lean gas or an
+    exhaust leak. Only HC at the gross-misfire floor speaks for itself (an EGR-diluted misfire keeps O2 low).
+    """
+    if _gross_misfire_hc(obs):
+        return True
+    return all(_check_obd_evidence(e, obs) for e in rule.obd_evidence)
 
 
 def _override_boost(rule: Rule, obs: _Observation) -> float | None:
@@ -1045,12 +1133,72 @@ def _has_own_strong_evidence(rule: Rule, obs: _Observation) -> bool:
     )
 
 
+def _trims_contradict_health(obs: _Observation) -> bool:
+    """Return whether the fuel trims contradict a no-fault acceptance: the ECU is compensating a fault.
+
+    T-AUD-587: a long-term trim at or past +/-10 % (the CF-002/LC-001/RM-001 trim edge).
+    T-AUD-1092: a total trim (STFT + LTFT) at or past +/-15 % (the C2 TRUE_RICH and lean edge, T-AUD-345). The short-term
+    trim swings, so it counts only in the total; an absent half gives no total.
+    """
+    if obs.trims_blocked:
+        return True
+    pids = obs.obd_pids
+    if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2", "ltft_idle_pct")):
+        return True
+    return any(
+        (stft := pids.get(st)) is not None and (ltft := pids.get(lt)) is not None and abs(stft + ltft) >= 15.0
+        for st, lt in (("shrtft1", "longft1"), ("shrtft2", "longft2"), ("stft_idle_pct", "ltft_idle_pct"))
+    )
+
+
+def _health_contradicted(obs: _Observation) -> bool:
+    """A pending code, the MIL on, a stored, pending or permanent count above zero or a failed monitor (T-AUD-1129)."""
+    if obs.pending_dtcs or obs.active_mil is True:
+        return True
+    pids = obs.obd_pids
+    counts = ("stored_dtc_count", "pending_dtc_count", "permanent_dtc_count")
+    if any((n := pids.get(k)) is not None and n > 0 for k in counts):
+        return True
+    margin = pids.get("mode06_min_margin_pct")
+    return margin is not None and margin < 0
+
+
+def _reads_healthy(obs: _Observation) -> bool:
+    """T-AUD-1094: healthy gas with no stored code, no MIL and no compensating trim; anything less is unknown."""
+    return (
+        obs.chemistry_state is ChemistryState.NORMAL_OPERATION
+        and not (obs.dtcs or obs.pending_dtcs or obs.permanent_dtcs or obs.active_mil)
+        and not _trims_contradict_health(obs)
+        and not _health_contradicted(obs)
+    )
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
-    # T-AUD-587: a long-term fuel trim at or past +/-10 % contradicts a no-fault acceptance (the CF-002/LC-001/RM-001 trim edge)
-    if rule.rule_id == "NF-001" and any(
-        (v := obs.obd_pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2")
+    if rule.rule_id == "NF-001" and (_trims_contradict_health(obs) or _health_contradicted(obs)):
+        return None
+    # T-AUD-1085: a high trim is only the ECU's belief; rich measured gas rules out a lean-gas fault
+    if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):
+        return None
+    if rule.rule_id == "MF-001" and not _has_own_strong_evidence(rule, obs) and not _misfire_gas(rule, obs):
+        return None
+    # T-AUD-1100: the mirror case, a negative trim or P0172 against lean measured gas is a false-rich reading
+    if rule.rule_id in _RICH_GAS_RULES and _lean_side(obs):
+        return None
+    # T-AUD-1101: rich gas while the ECU reads lean is a false-lean fault (EF-001, SF-002, EL-001); RM-002 still names the gas
+    if rule.rule_id == "RM-001" and _rich_side(obs) and _ecu_reads_lean(obs):
+        return None
+    if (
+        rule.rule_id in _OWN_ROW_RULES
+        and not _has_own_strong_evidence(rule, obs)
+        and not (rule.rule_id == "MW-001" and _hc_climbs(obs))
     ):
+        return None
+    # T-AUD-1105: a stored cam-timing code names the cause of the same gas (CT-007), so the ring-wear rule steps back
+    if rule.rule_id == "MW-001" and DTCRoutingTag.VVT_HISTORY in obs.dtc_routing_tags:
+        return None
+    # T-AUD-1113: gas that names a cam fault itself goes to its own rule (CT-001, 009, 010, 011); CT-007 knows no direction
+    if rule.rule_id == "CT-007" and obs.chemistry_state in _CAM_GAS_STATES:
         return None
     c9_state = _health_confirmation_state(obs)
     c3_state = _control_plausibility_state(obs)
@@ -1085,7 +1233,10 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         if rule.rule_id in ["EL-001", "EL-003", "LC-001", "LC-002"]:
             return None
 
-    c5_active_decisive = c5_decisive and c3_state != ControlPlausibilityState.CONTROL_REFERENCE_FAULT
+    # T-AUD-1085: C5 names the cause of a lean mixture, so it decides nothing on rich measured gas
+    c5_active_decisive = (
+        c5_decisive and c3_state != ControlPlausibilityState.CONTROL_REFERENCE_FAULT and not _rich_side(obs)
+    )
     c4_active_decisive = c4_decisive and c3_state != ControlPlausibilityState.CONTROL_REFERENCE_FAULT
 
     if c5_active_decisive and c4_active_decisive:
@@ -1101,7 +1252,6 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
         if (
             rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]
-            and not _rich_side(obs)
             and all(_check_obd_evidence(e, obs) for e in rule.obd_evidence if e.tier == EvidenceTier.GATING)
         ):
             return _override_boost(rule, obs)
@@ -1117,7 +1267,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if rule.rule_id in ["LC-001", "LC-002", "SF-001", "SF-002", "SF-008"]:
                 return None
         elif c4_state == C4SignalState.PERSIST_LEAN:
-            if rule.rule_id in ["LC-001", "LC-002"] and not _rich_side(obs):
+            if rule.rule_id in ["LC-001", "LC-002"]:
                 return _override_boost(rule, obs)
             if rule.rule_id in ["EL-001", "EL-003", "SF-001", "SF-002", "SF-008"]:
                 return None
@@ -1176,13 +1326,71 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if c2_state == "TRUE_RICH" or c2_index_known:
                 return None
 
+    # T-AUD-1091: low CO2 alone is no catalyst evidence (rich, lean and misfire gas lower it too)
+    # T-AUD-1112: NOx is none on lean gas either; a three-way catalyst cannot reduce NOx there
+    # T-AUD-1114, T-AUD-1143: nor with a stored P0401; the code names the EGR flow fault (LC-006)
+    if (
+        rule.rule_id == "CF-001"
+        and not _has_own_strong_evidence(rule, obs)
+        and (
+            _lean_side(obs)
+            or "P0401" in obs.dtcs
+            or not any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
+        )
+    ):
+        return None
+
     return _score_rule_raw(rule, obs)
+
+
+def _speaks_alone(rule: Rule, obs: _Observation) -> bool:
+    """The rulings under which one SUGGESTIVE row is enough (T-AUD-1096)."""
+    if rule.rule_id == "MF-001":  # T-AUD-1095: gross HC
+        return _gross_misfire_hc(obs)
+    if rule.rule_id == "CF-001":  # T-AUD-1091: NOx past a catalyst
+        return any(e.pid == "nox" and _check_obd_evidence(e, obs) for e in rule.obd_evidence)
+    # rich gas is the second fact: false lean (T-AUD-1085) or a rich mixture (RM-002: T-AUD-1103)
+    if rule.rule_id in ("EL-001", "RM-001", "RM-002"):
+        return _rich_side(obs)
+    if rule.rule_id == "LC-001":  # T-AUD-1098: lean gas and a positive trim agree
+        return _lean_side(obs)
+    return False
+
+
+def _zero_trims_alone(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-1099: True when EF-003 (trims frozen) has only its two GATING trim rows.
+
+    Trims near 0 % are also what a healthy or barely compensating car reads, so they open the rule and prove nothing;
+    it needs its code or a lambda gap. Other gates stay evidence: a stuck O2 voltage (SF-003, SF-009) is abnormal.
+    """
+    return rule.rule_id == "EF-003" and not _has_own_strong_evidence(rule, obs)
+
+
+# T-AUD-1103: gas states whose bands fit several fault families, so the state names no fault by itself. A state of one
+# family (GDI_HPFP_INTERNAL_SEAL_LEAK, CATALYST_OVERWHELMED) does name it.
+_SHARED_GAS_STATES = frozenset({ChemistryState.TIMING_RETARDED, ChemistryState.POA_SIGNATURE})
+
+
+def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-1096: True when one SUGGESTIVE row is all the evidence the rule has.
+
+    Such a row names no fault: low CO2, high HC or a negative trim each fits several faults, and so does a chemistry
+    state in ``_SHARED_GAS_STATES``. Any other satisfied chemistry row, a positive DTC row (a pending code counts,
+    T-AUD-577), a GATING or DEFINITIVE row, or a second row is more than that.
+    """
+    chem = [e for e in rule.chemistry_evidence if _check_chemistry_evidence(e, obs)]
+    if _has_own_strong_evidence(rule, obs) or any(e.state not in _SHARED_GAS_STATES for e in chem):
+        return False
+    met = [e.tier for e in chem]
+    met += [e.tier for e in rule.obd_evidence if not e.absent_ok and _check_obd_evidence(e, obs)]
+    return met == [EvidenceTier.SUGGESTIVE] and not _speaks_alone(rule, obs)
 
 
 def _strict_support(rule: Rule, obs: _Observation) -> bool:
     """F-C1-1 (T-COMA-6): on NORMAL_OPERATION or FLAT_CAMSHAFT chemistry, does the rule have enough support to fire?
 
-    True for any other chemistry state (the permissive predicate applies) and for a rule whose rows are all GATING.
+    On any other chemistry state only a lone weak row or zero trims alone are too little (T-AUD-1096, T-AUD-1099).
+    True for a rule whose rows are all GATING.
     Otherwise the rule needs one of: a satisfied DEFINITIVE row, a satisfied positive DTC row (any_match or
     all_match), two satisfied non-GATING rows, or a satisfied GATING chemistry row plus one satisfied non-GATING
     row. A satisfied ``none_present`` or ``only_codes`` DTC row is an exclusion and a NORMAL_OPERATION chemistry row is the healthy
@@ -1191,6 +1399,9 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     enough support.
     """
     if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
+        return not (_lone_weak_row(rule, obs) or _zero_trims_alone(rule, obs))
+    # T-AUD-1110: P0606 (EF-004's GATING row) is the ECU reporting its own internal fault; healthy gas does not contradict it
+    if rule.rule_id == "EF-004":
         return True
     normal = ChemistryState.NORMAL_OPERATION  # the healthy reading is a row, never evidence of a fault
     rows = [(e.tier, e.state is not normal and _check_chemistry_evidence(e, obs), None) for e in rule.chemistry_evidence]
@@ -1369,6 +1580,11 @@ def _is_evidence_corroborated(rule: Rule, obs: _Observation) -> bool:
     return rule.fault_family in _observation_implied_families(obs)
 
 
+def _has_stored_code(rule: Rule, obs: _Observation) -> bool:
+    """True when a positive DTC row of the rule is met by a stored code."""
+    return any(e.strategy in ("any_match", "all_match") and _check_dtc_evidence(e, obs) for e in rule.dtc_evidence)
+
+
 def _rank_with_evidence_tiebreak(
     candidates: list[tuple[Rule, float]],
     obs: _Observation,
@@ -1392,6 +1608,9 @@ def _rank_with_evidence_tiebreak(
         rule, score = item
         score_gap = top_score - score
         has_exact_score = score_gap <= _FLOAT_EPSILON
+        # T-AUD-1106: the gas state alone does not lift a rule over an equal one that has its own stored code
+        if _has_stored_code(top_rule, obs) and not _has_stored_code(rule, obs):
+            has_exact_score = False
         has_multi_signal_gap = _corroboration_count(rule, obs) >= 2
         if _is_evidence_corroborated(rule, obs) and (
             has_exact_score or has_multi_signal_gap
@@ -1449,6 +1668,17 @@ def _hardware_gate(rule: Rule, payload: dict[str, Any]) -> bool:
     return horizon is not None and str(horizon) != "HORIZON_MODERN"
 
 
+def _catalyst_gate(rule: Rule, payload: dict[str, Any]) -> bool:
+    """T-AUD-1093: True when a catalyst fault cannot apply because the car has no catalyst.
+
+    Only a sent ``False`` (de-cat, or a VIN decode without a catalyst) prunes; an absent value is unknown and keeps
+    the rule.
+    """
+    if rule.fault_family is not FaultFamily.CATALYST_FAILURE:
+        return False
+    return (payload.get("metadata") or {}).get("has_catalyst") is False
+
+
 def _vpwr_gate(rule: Rule, payload: dict[str, Any]) -> bool:
     """True when a sensor-fault rule must be suppressed on an out-of-band rail.
 
@@ -1494,12 +1724,15 @@ def _translate_to_output(
     winner: tuple[Rule, float] | None,
     payload: dict[str, Any],
     non_starter_gate: bool = False,
+    reads_healthy: bool = False,
+    stored_codes: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Build a v1-shaped ``OrchestratorFinalUIOutput`` dict.
 
     On no-fire, matches v1's no-fault sentinel (``fault_atlas_router.py``
     L806-836): ``fault_code = "OPTIMAL_HEALTH"``, ``fault_family = "no_fault"``,
-    ``severity_level = "OPTIMAL_HEALTH"``. On no-fire under the non_starter
+    ``severity_level = "OPTIMAL_HEALTH"``. Without ``reads_healthy`` the severity is
+    ``NOT_ASSESSED``, the text claims no health (T-AUD-1094) and names ``stored_codes`` (T-AUD-1109). On no-fire under the non_starter
     family gate (T-COMA-1), returns the ``NS-NO-RULE`` verdict instead, which
     COMLab marks abstained with reason ``no_rule``. Returns a plain dict; reconstruction
     into the Pydantic ``OrchestratorFinalUIOutput`` happens at the COMLab
@@ -1547,38 +1780,43 @@ def _translate_to_output(
         mechanical_failure_mode = _NON_STARTER_NO_RULE_NAME
         ui_remediation_steps = [_NON_STARTER_NO_RULE_REMEDIATION]
     elif winner is None:
+        unknown_name, unknown_remediation = _unknown_text(stored_codes)
+        headline = _NO_FAULT_HEADLINE if reads_healthy else unknown_name
         verdict = {
             "is_fault_detected": False,
             "fault_code": _NO_FAULT_FAULT_CODE,
-            "fault_name": _NO_FAULT_FAULT_NAME,
+            "fault_name": _NO_FAULT_FAULT_NAME if reads_healthy else unknown_name,
             "fault_family": _NO_FAULT_FAMILY,
-            "display_headline": _NO_FAULT_HEADLINE,
+            "display_headline": headline,
             "confidence_score": 0.0,
-            "actionable_remediation": _NO_FAULT_REMEDIATION,
+            "actionable_remediation": _NO_FAULT_REMEDIATION if reads_healthy else unknown_remediation,
             "differential_siblings": [],
         }
-        severity = _NO_FAULT_SEVERITY
+        severity = _NO_FAULT_SEVERITY if reads_healthy else _UNKNOWN_SEVERITY
         confidence_rating = "LOW_CERTAINTY"
         # Backward-compat alias keys the test suite reads against.
         # ``fault_id`` mirrors ``fault_code``; ``ui_diagnostic_string`` mirrors
         # ``display_headline``; ``confidence`` mirrors ``confidence_score``.
         verdict_aliases = {
             "fault_id": _NO_FAULT_FAULT_CODE,
-            "ui_diagnostic_string": _NO_FAULT_HEADLINE,
+            "ui_diagnostic_string": headline,
             "confidence": 0.0,
         }
-        mechanical_failure_mode = "No fault detected — all diagnostics within specification"
-        ui_remediation_steps = ["Continue routine maintenance"]
+        mechanical_failure_mode = (
+            "No fault detected — all diagnostics within specification" if reads_healthy else unknown_name
+        )
+        ui_remediation_steps = ["Continue routine maintenance"] if reads_healthy else []
     else:
         rule, clamped_score = winner
         # F-C1-3 (T-COMA-5): a no-fault rule (NF-001/NF-002) that wins is a healthy verdict, not a fault
         no_fault_winner = rule.fault_family == FaultFamily.NO_FAULT
+        shown_name = rule.display_name or rule.description  # T-AUD-1253: the mechanic-facing name, else the description
         verdict = {
             "is_fault_detected": not no_fault_winner,
             "fault_code": rule.rule_id,
-            "fault_name": rule.description,
+            "fault_name": shown_name,
             "fault_family": rule.fault_family.value,
-            "display_headline": rule.description[:140],  # wiki: v1 L843 (140-char ceiling)
+            "display_headline": shown_name[:140],  # wiki: v1 L843 (140-char ceiling)
             "confidence_score": clamped_score,
             "actionable_remediation": "See diagnostic verdict for next steps.",
             "differential_siblings": [],
@@ -1588,10 +1826,10 @@ def _translate_to_output(
         confidence_rating = "HIGH_ASSURANCE" if clamped_score >= 0.80 else "DEGRADED_ASSURANCE"  # wiki: 09 CW0375 (T-AUD-94), = ABSTAIN_FLOOR
         verdict_aliases = {
             "fault_id": rule.rule_id,
-            "ui_diagnostic_string": rule.description[:140],
+            "ui_diagnostic_string": shown_name[:140],
             "confidence": clamped_score,
         }
-        mechanical_failure_mode = verdict["fault_name"][:280]  # wiki: v1 mechanical_failure_mode 280-char cap
+        mechanical_failure_mode = rule.description[:280]  # wiki: v1 mechanical_failure_mode 280-char cap; the engineering note (T-AUD-1253)
         ui_remediation_steps = []
 
     return {
@@ -1699,6 +1937,15 @@ class RegistryV2Router:
                     }
                 )
                 continue
+            if _catalyst_gate(rule, payload):
+                pruned_rules.append(
+                    {
+                        "rule_id": rule.rule_id,
+                        "prune_reason": _PRUNE_REASON_HARDWARE_GATE,
+                        "failed_gating_key": _GATING_KEY_NO_CATALYST,
+                    }
+                )
+                continue
             if _vpwr_gate(rule, payload):
                 pruned_rules.append(
                     {
@@ -1743,7 +1990,8 @@ class RegistryV2Router:
             "winner_rule_id": winner[0].rule_id if winner is not None else "__NONE__",
         }
         reported = (winner[0], min(winner[1], caps[winner[0].rule_id])) if winner is not None else None
-        return _translate_to_output(reported, payload, non_starter_gate), diagnostics
+        stored_codes = tuple(dict.fromkeys([*obs.dtcs, *obs.permanent_dtcs]))
+        return _translate_to_output(reported, payload, non_starter_gate, _reads_healthy(obs), stored_codes), diagnostics
 
     def render_ranked_rule(
         self,

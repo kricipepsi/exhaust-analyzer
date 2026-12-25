@@ -309,10 +309,10 @@ def test_catalyst_override_no_trigger_without_flashing(
     assert result.severity_level == "WARNING_DEGRADED_PERFORMANCE"
 
 
-def test_catalyst_override_no_trigger_without_p030x(
+def test_catalyst_override_triggers_without_p030x(
     router_v2: FaultAtlasRouter,
 ) -> None:
-    """mil_flashing without P030x does NOT trigger override."""
+    """mil_flashing without a P030x code still triggers the override (T-AUD-1148)."""
     from comlab.schemas.response import PerformanceAnalytics
 
     req = _make_request(
@@ -332,7 +332,7 @@ def test_catalyst_override_no_trigger_without_p030x(
     result = router_v2.apply_catalyst_damage_override(
         req, analytics
     )
-    assert result.severity_level == "WARNING_DEGRADED_PERFORMANCE"
+    assert result.severity_level == "CRITICAL_IMMEDIATE_STOP"
 
 
 # ===================================================================

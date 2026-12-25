@@ -5,7 +5,8 @@
     {
       "rule_id": "MW-001",
       "fault_family": "mechanical_wear",
-      "description": "Worn piston rings / oil consumption: oil slips past rings into combustion chamber, elevating HC. At higher RPM ring flutter improves sealing and HC drops \u2014 the opposite pattern of lean_condition where HC rises with RPM. Chemistry-primary rule: WORN_PISTON_RINGS as GATING evidence. v1 ERR-MW-003 reactivated with the shrtft1 IN_RANGE [-10,10] constraint removed \u2014 oil burning can foul O2 sensors, making trim-based constraints unreliable for ring-wear detection. OBD: hc > 200 ppm DEFINITIVE \u2014 ring-wear HC elevation exceeds the misfire hc>200 SUGGESTIVE, giving MW a structural advantage on high-HC cases (FT-10)",
+      "description": "Worn piston rings / oil consumption: oil slips past rings into combustion chamber, elevating HC. Idle HC can be only slightly high and climbs under load and at 2500 rpm; HC that drops there points to valve seals. Chemistry-primary rule: WORN_PISTON_RINGS as GATING evidence. v1 ERR-MW-003 reactivated with the shrtft1 IN_RANGE [-10,10] constraint removed \u2014 oil burning can foul O2 sensors, making trim-based constraints unreliable for ring-wear detection. OBD: hc > 200 ppm DEFINITIVE \u2014 ring-wear HC elevation exceeds the misfire hc>200 SUGGESTIVE, giving MW a structural advantage on high-HC cases (FT-10)",
+      "display_name": "Worn piston rings burning oil",
       "chemistry_evidence": [
         {
           "state": "WORN_PISTON_RINGS",
@@ -33,6 +34,7 @@
       ],
       "dtc_evidence": [],
       "base_weight": 0.8,
+      "shim_conditions": ["_OWN_ROW_RULES", "_score_rule"],
       "competition_group": "mechanical_wear",
       "passes_cases": [
         "MECH-001",
@@ -48,6 +50,7 @@
       "rule_id": "MW-002",
       "fault_family": "mechanical_wear",
       "description": "Worn valve stem seals: oil leaks past valve stem seals into combustion chamber under high vacuum (snap-throttle closed / deceleration). Produces WORN_VALVE_SEALS chemistry \u2014 transient HC plume, not steady-state elevation. Differentiated from ring wear (MW-001) by the transient/snap-throttle HC pattern vs steady elevated HC. v1 ERR-MW-004 reactivated (v1 was GAS_ONLY at 0.70). confidence_ceiling applied because this is the only WORN_VALVE_SEALS-gated rule in the competition group",
+      "display_name": "Worn valve stem seals burning oil",
       "chemistry_evidence": [
         {
           "state": "WORN_VALVE_SEALS",
@@ -80,6 +83,7 @@
       "rule_id": "MW-003",
       "fault_family": "mechanical_wear",
       "description": "Coolant in combustion / head gasket breach: coolant enters combustion chamber through failed head gasket, quenching combustion. Produces COOLANT_LEAK_INTERNAL chemistry \u2014 elevated HC + depressed CO2 (O2 elevated only with a coolant misfire; a tailpipe box is no general coolant sign, RULING_22_23 022-Q01). OBD: ect_c > 110.0 degC (S037 OEM normal upper edge) as SUGGESTIVE (coolant loss concentrates heat in remaining coolant, raising sensor reading). v1 ERR-MW-002 expanded",
+      "display_name": "Coolant burning in the cylinders: head gasket leak",
       "chemistry_evidence": [
         {
           "state": "COOLANT_LEAK_INTERNAL",
@@ -115,6 +119,7 @@
       "rule_id": "MW-004",
       "fault_family": "mechanical_wear",
       "description": "Low compression / worn engine (general wear): cylinder sealing failure from worn rings, scored bores, or burned valves produces WORN_ENGINE chemistry \u2014 slightly low CO2 from incomplete combustion. No OBD evidence: the former map_kpa < 30.0 kPa row tested strong vacuum, the opposite of weak cylinders (T-COMA-32); a weak-vacuum MAP floor needs a verified value. v1 ERR-MW-006 expanded with MAP evidence (v1 had no OBD constraints). Gated on WORN_ENGINE only (INCOMPLETE_COMBUSTION is owned by MW-005; single-state chemistry cannot satisfy both). MW-005 competes",
+      "display_name": "Low compression from general engine wear",
       "chemistry_evidence": [
         {
           "state": "WORN_ENGINE",
@@ -139,6 +144,7 @@
       "rule_id": "MW-005",
       "fault_family": "mechanical_wear",
       "description": "INCOMPLETE_COMBUSTION chemistry with running-engine precondition: combustion is occurring but is inefficient due to mechanical sealing failure. Differentiated from non_starter family (which shares INCOMPLETE_COMBUSTION chemistry) by the running-engine gate \u2014 OBD rpm > 400 as GATING (non_starter cases never reach running RPM). confidence_ceiling applied because INCOMPLETE_COMBUSTION chemistry is shared with non_starter. v1 ERR-MW-001 reactivated with running-engine gate and non_starter competition awareness",
+      "display_name": "Poor combustion from a cylinder sealing fault",
       "chemistry_evidence": [
         {
           "state": "INCOMPLETE_COMBUSTION",
@@ -194,58 +200,10 @@
       ]
     },
     {
-      "rule_id": "MW-006",
-      "fault_family": "mechanical_wear",
-      "description": "TIMING_RETARDED chemistry overlap \u2014 Tier B gap closer: low compression from mechanical wear causes late/incomplete combustion \u2192 TIMING_RETARDED chemistry as a secondary effect. Chemistry: TIMING_RETARDED as SUGGESTIVE evidence. Gated on DTC none_present for VVT_HISTORY range (P0010-P0025) \u2014 NO VVT DTCs may be present. This is the cam_timing differentiator: cam_timing TIMING_RETARDED cases carry VVT codes; mechanical_wear TIMING_RETARDED cases do not (the timing retardation is from sealing failure, not VVT malfunction). confidence_ceiling applied because TIMING_RETARDED chemistry is shared across 7 families. v1 had no equivalent rule (TIMING_RETARDED had zero v1 registrations)",
-      "chemistry_evidence": [
-        {
-          "state": "TIMING_RETARDED",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
-      "obd_evidence": [],
-      "dtc_evidence": [
-        {
-          "dtc_codes": [
-            "P0010",
-            "P0011",
-            "P0012",
-            "P0013",
-            "P0014",
-            "P0015",
-            "P0016",
-            "P0017",
-            "P0018",
-            "P0019",
-            "P0020",
-            "P0021",
-            "P0022",
-            "P0023",
-            "P0024",
-            "P0025"
-          ],
-          "strategy": "none_present",
-          "tier": "GATING",
-          "wiki_ref": "DTC_VOCABULARY \u00a74"
-        }
-      ],
-      "base_weight": 0.7,
-      "competition_group": "mechanical_wear",
-      "confidence_ceiling": 0.85,
-      "passes_cases": [
-        "MECH-006",
-        "EXT-222"
-      ],
-      "source_wiki_refs": [
-        "GAS_VOCABULARY \u00a73",
-        "DTC_VOCABULARY \u00a74"
-      ]
-    },
-    {
       "rule_id": "MW-007",
       "fault_family": "mechanical_wear",
       "description": "IGNITION_MISFIRE chemistry with mechanical-wear discriminators: GASLab classifies the combustion as misfire-type, but absence of P030x DTCs and depressed CO2 point to mechanical sealing failure, not ignition. Differentiated from misfire by P0300-P0314 and P0316 none_present GATING, hc > 200 DEFINITIVE, and (o2 - 0.5) x cylinders < 21.0 GATING (S040; 4.0 % at 6 cylinders; abstains when the count is unknown); the O2 gate excludes high-O2 no-DTC true misfire while preserving the CSV-120 mechanical-wear signature. FT-10",
+      "display_name": "Misfire from worn engine sealing, not ignition",
       "chemistry_evidence": [
         {
           "state": "IGNITION_MISFIRE",
@@ -319,6 +277,7 @@
       "rule_id": "MW-008",
       "fault_family": "mechanical_wear",
       "description": "Faulty PCV (stuck open) / oil consumption: Stuck-open PCV valve draws crankcase gases directly under high intake vacuum (idle), burning oil and enriching the mixture. Differentiated from piston rings by the low-idle to high-idle HC drop and rich lambda at idle.",
+      "display_name": "PCV valve stuck open: engine burning crankcase oil",
       "chemistry_evidence": [
         {
           "state": "POA_SIGNATURE",
@@ -367,6 +326,7 @@
       "rule_id": "MW-009",
       "fault_family": "mechanical_wear",
       "description": "Worn turbocharger turbine seals / oil consumption: oil leaks directly into the hot exhaust turbine housing, where it cracks post-cylinder in the hot exhaust. Combustion in-cylinder remains stoichiometric. Differentiated from PCV (MW-008) by stoichiometric lambda and low carbon monoxide, and from piston rings by the low-idle to high-idle HC drop.",
+      "display_name": "Worn turbocharger seals: oil in the exhaust",
       "chemistry_evidence": [
         {
           "state": "POA_SIGNATURE",
@@ -431,6 +391,7 @@
       "rule_id": "MW-010",
       "fault_family": "mechanical_wear",
       "description": "Carbon on GDI intake valves: GASLab GDI_INTAKE_VALVE_CARBON chemistry.",
+      "display_name": "Carbon build-up on direct-injection intake valves",
       "chemistry_evidence": [
         {
           "state": "GDI_INTAKE_VALVE_CARBON",

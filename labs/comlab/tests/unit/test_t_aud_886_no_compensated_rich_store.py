@@ -36,11 +36,11 @@ def test_rich_reading_stores_no_compensated_rich_result() -> None:
     ("dtc", "fault_code", "confidence"),
     [
         (mock_dtc_lab.fuel_system_rich(), "RM-001", 1.0),
-        (mock_dtc_lab.no_codes(), "CF-001", 0.901),
+        (mock_dtc_lab.no_codes(), "RM-004", 0.85),  # T-AUD-1096: rich gas reads rich; was CF-003 on CO2 alone
     ],
 )
 def test_rich_reading_verdict_unchanged(dtc: dict, fault_code: str, confidence: float) -> None:
-    """Guard: the verdict equals the one measured on the base 0541d451 tree (no reader used the stored value)."""
+    """Guard: the verdict equals the measured one (no reader used the stored value)."""
     verdict, _ = _process(mock_gas_lab.rich_unmetered_intrusion(), dtc)
     assert verdict.fault_code == fault_code
     assert verdict.confidence_score == pytest.approx(confidence)

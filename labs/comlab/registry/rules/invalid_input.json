@@ -6,6 +6,7 @@
       "rule_id": "II-001",
       "fault_family": "invalid_input",
       "description": "CO2 over physical maximum \u2014 exceeds 16 % (theory about 14.7 % for petrol; analysers read up to about 16 % at a healthy idle); physically impossible, therefore input data is invalid",
+      "display_name": "Gas reading not possible: carbon dioxide above the physical maximum",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -35,6 +36,7 @@
       "rule_id": "II-002",
       "fault_family": "invalid_input",
       "description": "Near-atmospheric oxygen with depleted CO2 \u2014 open-air or false-air signature indicating sample contamination, not combustion exhaust",
+      "display_name": "Gas sample diluted by outside air: check the probe and exhaust",
       "chemistry_evidence": [],
       "obd_evidence": [
         {

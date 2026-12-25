@@ -37,6 +37,8 @@ _VPWR_HIGH_V: float = 15.0  # wiki: 02_lab_input_contract.md §2a — high rail 
 _LAMBDA_DELTA_PRECISION_DIGITS: int = 6  # no wiki source (cited COMLab_Lab_Input_Reference.md does not exist; T-AUD-745)
 _LAMBDA_TRUTH_FILTER_LOW: float = 0.90  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
 _LAMBDA_TRUTH_FILTER_HIGH: float = 1.10  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
+_ZONE_BIAS_HIGH_MIN_LAMBDA: float = 1.05  # wiki: OBDLab_KG_Wiki.md §11.4
+_ZONE_BIAS_LOW_MAX_LAMBDA: float = 0.97  # wiki: OBDLab_KG_Wiki.md §11.4
 _COMPENSATED_RICH_STOICH_LOW: float = 0.95  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
 _COMPENSATED_RICH_STOICH_HIGH: float = 1.05  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
 _COMPENSATED_RICH_RAILED_TRIM_PCT: float = -15.0  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
@@ -69,8 +71,10 @@ class PerceptionContradictionResult:
     Attributes:
         lambda_perception_delta: Signed ``normalized_obd_lambda - lambda_chem``.
         bias_verdict: ``None``, ``O2_SENSOR_BIASED_LOW``, or ``O2_SENSOR_BIASED_HIGH``.
-        guard_suppressed: ``True`` when the Lambda Truth filter suppressed a bias
-            verdict because gas chemistry itself is deeply abnormal.
+        guard_suppressed: ``True`` when a bias verdict was suppressed either by
+            the Lambda Truth filter (gas chemistry itself is deeply abnormal) or
+            because a zone-mapped O2 reading did not have opposite-side gas
+            chemistry.
         qualifiers: Operational caveats that qualify but do not change
             ``bias_verdict``; consumers check tuple membership.
     """
@@ -116,6 +120,7 @@ def detect(
     *,
     control_module_voltage_v: float | None = None,
     enable_vpwr_gate: bool = False,
+    reading_is_zone: bool = False,
 ) -> PerceptionContradictionResult:
     """Compare ECU-perceived lambda against Brettschneider ground truth.
 
@@ -130,6 +135,9 @@ def detect(
             when the OBD channel or PID is unavailable.
         enable_vpwr_gate: Whether to suppress sensor-bias routing when the
             control-module rail is outside the COMLab-local healthy band.
+        reading_is_zone: ``True`` when ``normalized_obd_lambda`` came from a
+            narrowband or wideband NB-sim zone mapping rather than a linear
+            wideband reading or an out-of-range channel fault.
 
     Returns:
         ``PerceptionContradictionResult`` with the signed delta, bias verdict,
@@ -190,6 +198,13 @@ def detect(
     # (0.05-0.08 band: gaslab/wiki/04_inter_gas_grammar_validity_gates.md §4.11)
     # lld: eras_sensitivity_masks.yaml lambda_tolerance per horizon
     if delta > era_lambda_tolerance:
+        if reading_is_zone and lambda_chem >= _ZONE_BIAS_LOW_MAX_LAMBDA:
+            return PerceptionContradictionResult(
+                lambda_perception_delta=delta,
+                bias_verdict=None,
+                guard_suppressed=True,
+                qualifiers=tuple(config_qualifiers),
+            )
         # OBD lambda leaner than truth -> the sensor reads artificially lean: biased LOW (F-D2-1, T-COMA-15;
         # vocabulary.py O2_SENSOR_BIASED_LOW, COMLab_BDD "A biased-lean sensor ... O2_SENSOR_BIASED_LOW")
         return PerceptionContradictionResult(
@@ -200,6 +215,13 @@ def detect(
         )
 
     if -delta > era_lambda_tolerance:
+        if reading_is_zone and lambda_chem <= _ZONE_BIAS_HIGH_MIN_LAMBDA:
+            return PerceptionContradictionResult(
+                lambda_perception_delta=delta,
+                bias_verdict=None,
+                guard_suppressed=True,
+                qualifiers=tuple(config_qualifiers),
+            )
         # OBD lambda richer than truth -> the sensor reads artificially rich: biased HIGH (F-D2-1, T-COMA-15)
         return PerceptionContradictionResult(
             lambda_perception_delta=delta,

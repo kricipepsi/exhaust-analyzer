@@ -35,9 +35,9 @@ def test_ruleset_validates():
     assert rs.fault_family.value == "sensor_fault"
 
 
-def test_exactly_nine_rules():
+def test_exactly_ten_rules():
     rs = _load_ruleset()
-    assert len(rs.rules) == 9, f"Expected 9 rules, got {len(rs.rules)}"
+    assert len(rs.rules) == 10, f"Expected 10 rules, got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -362,11 +362,11 @@ def test_all_v1_subtypes_reactivated():
     corresponding v2 rule.  SF-001/SF-002 = ERR-SF-001 (two perception paths),
     SF-003 + SF-009 = ERR-SF-002 (stuck rich / stuck lean, split T-AUD-105), SF-004 = ERR-SF-003, SF-005 = ERR-SF-004,
     SF-006 = ERR-SF-005 + ERR-SF-006 merged, SF-007 = heater (new v2),
-    SF-008 = catch-all for cases without chemistry/o2_voltage (FT-8).
+    SF-008 = catch-all for cases without chemistry/o2_voltage (FT-8), SF-010 = stored MAP code (T-AUD-1118).
     """
     rs = _load_ruleset()
     ids = {r.rule_id for r in rs.rules}
-    expected = {f"SF-{n:03d}" for n in range(1, 10)}
+    expected = {f"SF-{n:03d}" for n in range(1, 11)}
     assert ids == expected, f"Rule IDs: {sorted(ids)} — expected {sorted(expected)}"
 
 
@@ -426,16 +426,16 @@ def test_no_invented_evidence_tiers():
 
 
 def test_total_passes_cases_count():
-    """19 curated sensor_fault cases assigned to rules (was 19; +1 from SF-008:
+    """20 curated sensor_fault cases assigned to rules (was 19; +1 from SF-008:
     case_046 which was previously unassigned; -1 T-AUD-105: case_039, stuck at
-    0.45 V, passes neither the SF-003 nor the SF-009 voltage gate)."""
+    0.45 V, passes neither the SF-003 nor the SF-009 voltage gate; +1 T-AUD-1118: era2_010)."""
     rs = _load_ruleset()
     all_cases = set()
     for rule in rs.rules:
         for cid in rule.passes_cases:
             all_cases.add(cid)
-    assert len(all_cases) == 19, (
-        f"Expected 19 distinct case IDs across all rules, got {len(all_cases)}: {sorted(all_cases)}"
+    assert len(all_cases) == 20, (
+        f"Expected 20 distinct case IDs across all rules, got {len(all_cases)}: {sorted(all_cases)}"
     )
 
 

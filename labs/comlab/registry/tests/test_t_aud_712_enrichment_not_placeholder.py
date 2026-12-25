@@ -110,7 +110,7 @@ def test_production_lean_verdict_enrichment_is_not_placeholder() -> None:
 
 def test_shim_no_fault_and_non_starter_omit_engine_placeholder() -> None:
     """Non-winning shim branches omit 'engine' while keeping domain-specific step texts."""
-    opt = _translate_to_output(None, {}, non_starter_gate=False)["fault_enrichment"]
+    opt = _translate_to_output(None, {}, non_starter_gate=False, reads_healthy=True)["fault_enrichment"]
     assert opt["component_group"] is None
     assert opt["impacted_subsystems"] == []
     assert opt["ui_remediation_steps"] == ["Continue routine maintenance"]

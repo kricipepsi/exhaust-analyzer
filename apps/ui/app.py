@@ -17,6 +17,7 @@ from ui_payload import (
     horizon_meaning,
     input_echo_rows,
     routing_notices,
+    no_rule_texts,
     severity_banner,
     validate_widgets,
     TIER1_UI_TO_INTERNAL,
@@ -38,6 +39,7 @@ from ui_payload import (
     UPSTREAM_O2_NARROWBAND_MIN, UPSTREAM_O2_NARROWBAND_MAX,
     UPSTREAM_O2_WIDEBAND_LAMBDA_MIN, UPSTREAM_O2_WIDEBAND_LAMBDA_MAX,
     UPSTREAM_O2_WIDEBAND_AFR_MIN, UPSTREAM_O2_WIDEBAND_AFR_MAX,
+    UPSTREAM_O2_BASIC_CHOICES, UPSTREAM_O2_OVERRIDE_CHOICES,
     ADV_CAT_INDEX_MIN, ADV_CAT_INDEX_MAX,
     ADV_MAP_BARO_MIN, ADV_MAP_BARO_MAX,
     ADV_VOLTAGE_MIN, ADV_VOLTAGE_MAX, ADV_GND_DROP_MIN, ADV_GND_DROP_MAX,
@@ -356,6 +358,7 @@ with st.sidebar:
 
     # R1 (T-AUD-260): Mode $01 PID $13 O2 sensor checkboxes render only in basic mode before gate determination.
     pid13_values: dict[str, bool] = {key: False for key, _ in PID13_SENSOR_KEYS}
+    basic_o2_label: str = next(iter(UPSTREAM_O2_BASIC_CHOICES))
     if not (dna_module and use_decoded_dna and dna):
         st.caption("O2 sensors present (Mode $01 PID $13)")
         pid13_tip = FIELD_HELP["pid13_o2_present"].get_tooltip()
@@ -368,6 +371,13 @@ with st.sidebar:
                     key=pid13_key,
                     help=pid13_tip,
                 )
+        basic_o2_label = st.selectbox(
+            "Upstream O₂ sensor type",
+            options=list(UPSTREAM_O2_BASIC_CHOICES),
+            index=0,
+            key="basic_upstream_o2_type",
+            help=FIELD_HELP["basic_upstream_o2_type"].get_tooltip(),
+        )
 
     # FALLBACK ATTR & GATES DETERMINATION
     if dna_module and use_decoded_dna and dna:
@@ -386,7 +396,7 @@ with st.sidebar:
         active_number_of_banks, active_downstream_o2_present = derive_pid13_o2_gates(pid13_values)
         active_has_maf_sensor = False
         active_has_map_sensor = False
-        active_upstream_o2_type = "NARROWBAND"
+        active_upstream_o2_type = UPSTREAM_O2_BASIC_CHOICES[basic_o2_label]
         active_egr_equipped = False
         active_cylinder_count = 4
         active_induction_type = "NATURALLY_ASPIRATED"
@@ -404,17 +414,15 @@ with st.sidebar:
             )
             o2_override = st.selectbox(
                 "Upstream O₂ type override",
-                options=["Auto (VIN-decoded)", "Narrowband 0-1V (OEM)", "Wideband NB-Sim (Aftermarket)"],
+                options=["Auto (VIN-decoded)", *UPSTREAM_O2_OVERRIDE_CHOICES],
                 index=0,
                 help=FIELD_HELP["override_upstream_o2_type"].get_tooltip()
             )
             de_cat_override = st.checkbox("De-catted vehicle", value=False, help=FIELD_HELP["override_de_cat"].get_tooltip())
             
             # Apply overrides to active visibility states
-            if o2_override == "Narrowband 0-1V (OEM)":
-                active_upstream_o2_type = "NARROWBAND"
-            elif o2_override == "Wideband NB-Sim (Aftermarket)":
-                active_upstream_o2_type = "WIDEBAND_NB_SIM"
+            if o2_override in UPSTREAM_O2_OVERRIDE_CHOICES:
+                active_upstream_o2_type = UPSTREAM_O2_OVERRIDE_CHOICES[o2_override]
             if de_cat_override:
                 active_has_catalyst = False
 
@@ -548,9 +556,9 @@ with col_main:
                     if active_upstream_o2_type in ("NARROWBAND", "WIDEBAND_NB_SIM"):
                         obd_low_o2_up = st.number_input("Upstream O₂ (V)", min_value=UPSTREAM_O2_NARROWBAND_MIN, max_value=UPSTREAM_O2_NARROWBAND_MAX, value=None, step=0.01, key="obd_o2_up", help=FIELD_HELP["obd_upstream_o2_val"].get_tooltip())
                     elif active_upstream_o2_type == "WIDEBAND_LAMBDA":
-                        obd_low_o2_up = st.number_input("Upstream O₂ (λ)", min_value=UPSTREAM_O2_WIDEBAND_LAMBDA_MIN, max_value=UPSTREAM_O2_WIDEBAND_LAMBDA_MAX, value=None, step=0.001, format="%.3f", key="obd_o2_up", help=FIELD_HELP["obd_upstream_o2_lambda"].get_tooltip())
+                        obd_low_o2_up = st.number_input("Upstream O₂ (λ)", min_value=UPSTREAM_O2_WIDEBAND_LAMBDA_MIN, max_value=UPSTREAM_O2_WIDEBAND_LAMBDA_MAX, value=None, step=0.001, format="%.3f", key="obd_o2_up_lambda", help=FIELD_HELP["obd_upstream_o2_lambda"].get_tooltip())
                     elif active_upstream_o2_type == "WIDEBAND_AFR":
-                        obd_low_o2_up = st.number_input("Upstream O₂ (AFR)", min_value=UPSTREAM_O2_WIDEBAND_AFR_MIN, max_value=UPSTREAM_O2_WIDEBAND_AFR_MAX, value=None, step=0.1, format="%.1f", key="obd_o2_up", help=FIELD_HELP["obd_upstream_o2_afr"].get_tooltip())
+                        obd_low_o2_up = st.number_input("Upstream O₂ (AFR)", min_value=UPSTREAM_O2_WIDEBAND_AFR_MIN, max_value=UPSTREAM_O2_WIDEBAND_AFR_MAX, value=None, step=0.1, format="%.1f", key="obd_o2_up_afr", help=FIELD_HELP["obd_upstream_o2_afr"].get_tooltip())
                 
                 # Gated downstream O2
                 if active_downstream_o2_present:
@@ -988,20 +996,25 @@ with col_verdict:
         # 2. ABSTAIN outcome rendering per contract §3.2
         if verdict.abstained:
             if verdict.abstain_reason == "no_rule":
-                st.info("ℹ️ No confident non-start verdict:")
-                st.caption("Reason: no non-start rule matches the inputs")
+                heading, reason_str, card_title = no_rule_texts(verdict, analytics.severity_level)
+                st.info(f"ℹ️ {heading}")
+                st.caption(f"Reason: {reason_str}")
+                if analytics.severity_level != "OPTIMAL_HEALTH":  # T-AUD-1109: what to do next; healthy gas needs nothing
+                    st.write(verdict.actionable_remediation)
             else:
+                card_title = f"{verdict.fault_code} — {verdict.fault_name}"
                 st.info("ℹ️ No single confident verdict — top candidates:")
                 reason_str = "below floor" if verdict.abstain_reason == "floor" else "within margin"
                 st.caption(f"Reason: candidates are {reason_str}")
 
+            card_badge = "not assessed" if analytics.severity_level == "NOT_ASSESSED" else verdict.fault_family
             # Top candidate (Winner card styled neutrally)
             st.markdown(
                 f"""
                 <div class="dx-card dx-card-top2">
                     <div class="dx-card-header">
-                        <span class="dx-fault-name">{verdict.fault_code} — {verdict.fault_name}</span>
-                        <span class="dx-badge">{verdict.fault_family}</span>
+                        <span class="dx-fault-name">{card_title}</span>
+                        <span class="dx-badge">{card_badge}</span>
                     </div>
                     <div class="dx-confidence-bar">
                         <div class="dx-confidence-bar-fill dx-confidence-bar-fill-secondary" style="width: {verdict.confidence_score * 100}%;"></div>

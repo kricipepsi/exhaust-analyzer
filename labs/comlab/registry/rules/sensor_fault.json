@@ -6,6 +6,7 @@
       "rule_id": "SF-001",
       "fault_family": "sensor_fault",
       "description": "Upstream O2 sensor slow/lazy response \u2014 biased high: gas analyser reads lean chemistry (lambda above 1.0) while the O2 voltage is biased high (sensor reads falsely rich, so OBD lambda reads below GASLab lambda; ECU under-fuels). Sensor still switches but cross-counts are sluggish. No voltage-circuit DTC (P0131/P0132; P0134 no-activity stays compatible) \u2014 the sensor works, just too slowly. v1 ERR-SF-001 perception_flag path, v2 evidence-tier form",
+      "display_name": "Front oxygen sensor slow and reading falsely rich",
       "chemistry_evidence": [
         {
           "state": "O2_SENSOR_BIASED_HIGH",
@@ -35,6 +36,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "perception_flag": "O2_SENSOR_BIASED_HIGH",
       "passes_cases": [
@@ -52,6 +54,7 @@
       "rule_id": "SF-002",
       "fault_family": "sensor_fault",
       "description": "Upstream O2 sensor slow/lazy response \u2014 biased low: gas analyser reads rich chemistry (lambda below 1.0) while the O2 voltage is biased low (sensor reads falsely lean, so OBD lambda reads above GASLab lambda; ECU over-fuels). Sensor still switches but cross-counts are sluggish. No voltage-circuit DTC (P0131/P0132; P0134 no-activity stays compatible). v1 ERR-SF-001 second perception-flag variant, v2 evidence-tier form",
+      "display_name": "Front oxygen sensor slow and reading falsely lean",
       "chemistry_evidence": [
         {
           "state": "O2_SENSOR_BIASED_LOW",
@@ -81,6 +84,7 @@
         }
       ],
       "base_weight": 0.85,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "perception_flag": "O2_SENSOR_BIASED_LOW",
       "passes_cases": [
@@ -96,6 +100,7 @@
       "rule_id": "SF-003",
       "fault_family": "sensor_fault",
       "description": "Upstream O2 sensor stuck rich / dead element: sensor output is pegged high with no switching. Circuit DTC (P0132/P0134) confirms electrical failure. Gate: pegged > 0.90 V. Stuck lean is SF-009 (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
+      "display_name": "Front oxygen sensor stuck rich or dead",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",
@@ -157,6 +162,7 @@
       "rule_id": "SF-004",
       "fault_family": "sensor_fault",
       "description": "MAF sensor fault \u2014 reading error (over-report): faulty MAF sensor element corrupts load calculation, causing incorrect fuel delivery and trim drift. No chemistry gate \u2014 the primary signal is OBD MAF reading above the OEM warm-idle window (above 3.5 g/s/L; T-AUD-394). The low-side edge (below 0.30 g/s/L) is LC-003's. v1 orphan ERR-SF-003 reactivated as OBD-primary rule",
+      "display_name": "Air flow sensor reading too high",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -209,6 +215,7 @@
       "rule_id": "SF-005",
       "fault_family": "sensor_fault",
       "description": "MAP sensor calibration drift: MAP reads incorrect absolute pressure, causing ECU to calculate wrong load, leading to timing and fuel adaptation. TIMING_RETARDED chemistry may appear as a secondary symptom when the ECU retards timing in response to incorrect load. v1 orphan ERR-SF-004 reactivated",
+      "display_name": "MAP sensor reading drifted",
       "chemistry_evidence": [
         {
           "state": "TIMING_RETARDED",
@@ -243,6 +250,7 @@
         }
       ],
       "base_weight": 0.65,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "confidence_ceiling": 0.8,
       "passes_cases": [
@@ -259,6 +267,7 @@
       "rule_id": "SF-006",
       "fault_family": "sensor_fault",
       "description": "ECT sensor stuck cold / downstream O2 sensor contaminated: coolant temp sensor reads stuck cold causing permanent enrichment, or downstream O2 sensor signal is contaminated giving false post-cat readings. OBD-primary rule \u2014 chemistry is a secondary signal. v1 orphans ERR-SF-005 and ERR-SF-006 merged into one OBD-driven rule (both share the stuck/wrong sensor reading pattern)",
+      "display_name": "Coolant temperature sensor stuck cold, or rear oxygen sensor contaminated",
       "chemistry_evidence": [
         {
           "state": "TIMING_RETARDED",
@@ -308,6 +317,7 @@
       "rule_id": "SF-007",
       "fault_family": "sensor_fault",
       "description": "O2 sensor heater circuit fault: heater resistance out of spec (open or shorted) prevents sensor from reaching operating temperature, causing cold-sensor sluggishness or no activity. P0030-P0032, P0053 and P0135 are the heater DTCs for Bank 1 Sensor 1 (SAE J2012). No chemistry gate \u2014 heater faults are detected via DTC and OBD voltage evidence, not gas chemistry. Distinct from SF-001/SF-002 (bias drift) per OBD_VOCABULARY \u00a712.4 O2FailureMode taxonomy",
+      "display_name": "Oxygen sensor heater circuit fault",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -368,6 +378,7 @@
       "rule_id": "SF-008",
       "fault_family": "sensor_fault",
       "description": "Sensor fault \u2014 perception contradiction with trim response: OBD lambda diverges from GASLab ground truth (perception-contradiction detector confirmed), and ECU fuel trims are actively compensating. No chemistry or O2-voltage gate \u2014 catches sensor fault cases where freeze-frame o2_voltage is absent and GASLab cannot classify the mixture. v2-only catch-all for the no-evidence sensor_fault gap identified in FT-8",
+      "display_name": "ECU sensor reading disagrees with the gas analyser",
       "chemistry_evidence": [],
       "obd_evidence": [
         {
@@ -420,6 +431,7 @@
         }
       ],
       "base_weight": 0.76,
+      "shim_conditions": ["_score_rule"],
       "competition_group": "sensor_fault",
       "confidence_ceiling": 0.88,
       "passes_cases": [
@@ -438,6 +450,7 @@
       "rule_id": "SF-009",
       "fault_family": "sensor_fault",
       "description": "Upstream O2 sensor stuck lean / dead element: sensor output is pegged low with no switching. Circuit DTC (P0131/P0134) confirms electrical failure. A Bank 1 Sensor 1 heater DTC (P0030-P0032, P0053, P0135) routes to SF-007. Gate: pegged < 0.20 V. Split from SF-003, whose two GATING rows on one o2_voltage could never both hold (T-AUD-105). v1 ERR-SF-002, v2 evidence-tier form",
+      "display_name": "Front oxygen sensor stuck lean or dead",
       "chemistry_evidence": [
         {
           "state": "NORMAL_OPERATION",
@@ -505,6 +518,36 @@
         "GAS_VOCABULARY \u00a73",
         "OBD_VOCABULARY \u00a712.1",
         "DTC_VOCABULARY \u00a74"
+      ]
+    },
+    {
+      "rule_id": "SF-010",
+      "fault_family": "sensor_fault",
+      "description": "MAP sensor fault reported by the ECU: a stored P0105-P0109 (circuit low, circuit high, or a reading that disagrees with the ECU estimate). The code-backed twin of SF-005 (T-AUD-1118). A wrong MAP signal can lean or enrich the mixture, so there is no gas row, and a gas rule that fires on its own evidence scores higher",
+      "display_name": "MAP sensor fault (fault code stored)",
+      "chemistry_evidence": [],
+      "obd_evidence": [],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0105",
+            "P0106",
+            "P0107",
+            "P0108",
+            "P0109"
+          ],
+          "strategy": "any_match",
+          "tier": "GATING",
+          "wiki_ref": "DTC_VOCABULARY \u00a715"
+        }
+      ],
+      "base_weight": 0.8,
+      "competition_group": "sensor_fault",
+      "passes_cases": [
+        "era2_010"
+      ],
+      "source_wiki_refs": [
+        "DTC_VOCABULARY \u00a715"
       ]
     }
   ]

@@ -47,10 +47,10 @@ def test_ruleset_validates():
     assert rs.fault_family == FaultFamily.MECHANICAL_WEAR
 
 
-def test_exactly_ten_rules():
-    """9 curated rules plus MW-010 (T-COMA-27)."""
+def test_exactly_nine_rules():
+    """8 curated rules plus MW-010 (T-COMA-27); T-AUD-1107 removed MW-006, which could never fire."""
     rs = _load_ruleset()
-    assert len(rs.rules) == 10, f"Expected 10 rules, got {len(rs.rules)}"
+    assert len(rs.rules) == 9, f"Expected 9 rules, got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -186,19 +186,6 @@ def test_mw005_incomplete_combustion_gating():
             assert found, "MW-005: missing INCOMPLETE_COMBUSTION GATING chemistry"
 
 
-def test_mw006_timing_retarded_suggestive():
-    """MW-006 must use TIMING_RETARDED chemistry as SUGGESTIVE evidence."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-006":
-            found = any(
-                chem.state == ChemistryState.TIMING_RETARDED
-                and chem.tier == EvidenceTier.SUGGESTIVE
-                for chem in rule.chemistry_evidence
-            )
-            assert found, "MW-006: missing TIMING_RETARDED SUGGESTIVE chemistry"
-
-
 def test_mw007_ignition_misfire_gating():
     """MW-007 bridges GASLab IGNITION_MISFIRE chemistry to mechanical_wear only with discriminators."""
     rs = _load_ruleset()
@@ -284,42 +271,6 @@ def test_mw007_o2_ceiling_discriminator():
 # ---------------------------------------------------------------------------
 # DTC evidence coverage
 # ---------------------------------------------------------------------------
-
-
-def test_mw006_vvt_none_present_dtc_gating():
-    """MW-006 must gate on VVT_HISTORY DTCs with strategy none_present."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-006":
-            found = any(
-                dtc.strategy == "none_present"
-                and dtc.tier == EvidenceTier.GATING
-                and any("P001" in code or "P002" in code for code in dtc.dtc_codes)
-                for dtc in rule.dtc_evidence
-            )
-            assert found, (
-                "MW-006: missing VVT_HISTORY DTC none_present GATING evidence"
-            )
-
-
-def test_mw006_no_vvt_codes_in_dtc_evidence():
-    """MW-006 DTC none_present list must include P0010-P0025 range (VVT codes)."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-006":
-            assert len(rule.dtc_evidence) == 1, (
-                f"MW-006: expected exactly 1 DTC evidence entry, got {len(rule.dtc_evidence)}"
-            )
-            dtc = rule.dtc_evidence[0]
-            assert dtc.strategy == "none_present"
-            # Must include the P001x and P002x VVT ranges
-            codes = dtc.dtc_codes
-            assert "P0011" in codes, "MW-006: missing P0011 in none_present DTC list"
-            assert "P0012" in codes, "MW-006: missing P0012 in none_present DTC list"
-            assert "P0021" in codes, "MW-006: missing P0021 in none_present DTC list"
-            assert len(codes) >= 12, (
-                f"MW-006: expected >=12 VVT DTC codes, got {len(codes)}"
-            )
 
 
 def test_mw007_misfire_codes_none_present_gating():

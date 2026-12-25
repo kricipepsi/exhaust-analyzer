@@ -112,6 +112,9 @@ DEFERRED_UNREACHABLE: set[str] = {
     # T-AUD-803: requires_dtc: true (P001x DTC gate, DTCLab's job), and gaslab v1
     # has no DTC input, so rule_engine._matching_fault_candidates never matches it.
     "VVT_FAILURE",
+    # T-AUD-1240: requires_dtc: true (its NOx band is a load value, no idle sample meets it), so
+    # rule_engine._matching_fault_candidates never matches it.
+    "EGR_STUCK_CLOSED",
 }
 
 

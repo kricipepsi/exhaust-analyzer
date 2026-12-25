@@ -426,6 +426,11 @@ class LabPipelineAggregator:
                 else None
             ),
             enable_vpwr_gate=self._enable_vpwr_gate,
+            reading_is_zone=(
+                request.obd_live_data.o2_reading_is_zone
+                if request.obd_live_data is not None
+                else False
+            ),
         )
 
         # -- Symptom routing (with optional Stage-A fatal gates) --
@@ -526,6 +531,7 @@ class LabPipelineAggregator:
                 "cylinder_count_decoded": request.metadata.cylinder_count_decoded,  # T-AUD-407; None = unknown
                 "degradation_mode": degradation_mode,
                 "fuel_delivery_type": request.metadata.fuel_delivery_type,  # consumer: integration_shim._hardware_gate
+                "has_catalyst": request.has_catalyst,  # consumer: integration_shim._catalyst_gate
             },
             "gas_lab_output": (
                 request.gas_lab_output.model_dump() if request.gas_lab_output is not None else None

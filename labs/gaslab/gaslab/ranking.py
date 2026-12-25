@@ -220,6 +220,7 @@ def rank_candidates(
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
     fuel_trim_high: float | None = None,
+    closed_loop_proven: bool = False,
 ) -> list[CandidateScore]:
     """Return all surviving GASLab candidates in ``classify()`` candidate-rank order.
 
@@ -252,7 +253,9 @@ def rank_candidates(
             ]
         return [_candidate_score(signature.value, match_type, reading, faults)]
 
-    candidates = _matching_fault_candidates(reading, engine_state, ontology, dna)  # T-AUD-832: as classify() does
+    candidates = _matching_fault_candidates(  # T-AUD-832: as classify() does
+        reading, engine_state, ontology, dna, reading_high, fuel_trim, fuel_trim_high, closed_loop_proven
+    )
     candidates = _resolve_candidates(
         candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
     )
@@ -279,6 +282,7 @@ def classify_top3(
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
     fuel_trim_high: float | None = None,
+    closed_loop_proven: bool = False,
 ) -> list[tuple[str, float]]:
     """Return up to three canonical families with GASLab confidence scores.
 
@@ -296,6 +300,7 @@ def classify_top3(
         reading_high,
         fuel_trim=fuel_trim,
         fuel_trim_high=fuel_trim_high,
+        closed_loop_proven=closed_loop_proven,
     ):
         family = SIGNATURE_TO_FAMILY.get(candidate.signature)
         if family is None:

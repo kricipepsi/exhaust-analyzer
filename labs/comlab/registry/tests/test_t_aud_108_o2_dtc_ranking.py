@@ -64,10 +64,10 @@ def test_p0134_does_not_exclude_biased_rule() -> None:
 
 
 def test_empty_payload_fires_nothing(router) -> None:
-    """A rule needs a satisfied positive row: absent DTCs alone fire neither MW-006 nor SF-001/SF-002."""
+    """A rule needs a satisfied positive row: absent DTCs alone do not fire SF-001/SF-002."""
     winner, scored = _route(router)
     assert winner == "__NONE__"
-    assert not scored & {"MW-006", "SF-001", "SF-002"}
+    assert not scored & {"SF-001", "SF-002"}
 
 
 @pytest.mark.parametrize(

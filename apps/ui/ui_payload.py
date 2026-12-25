@@ -69,10 +69,20 @@ UPSTREAM_O2_NARROWBAND_MIN = 0.0
 UPSTREAM_O2_NARROWBAND_MAX = 1.0
 UPSTREAM_O2_WIDEBAND_LAMBDA_MIN = 0.7
 UPSTREAM_O2_WIDEBAND_LAMBDA_MAX = 1.3
-UPSTREAM_O2_WIDEBAND_AFR_MIN = 10.0
-UPSTREAM_O2_WIDEBAND_AFR_MAX = 20.0
+UPSTREAM_O2_WIDEBAND_AFR_MIN = 10.3  # T-AUD-1084: lambda 0.7 x 14.7, rounded inward (a wider AFR aborts the session)
+UPSTREAM_O2_WIDEBAND_AFR_MAX = 19.1  # T-AUD-1084: lambda 1.3 x 14.7, rounded inward
 # A wideband AFR display is lambda x 14.7 (petrol scale); GASLab's AFR_STOICH is 14.71.
 WIDEBAND_AFR_STOICH = 14.7
+
+UPSTREAM_O2_BASIC_CHOICES: dict[str, str] = {
+    "Narrowband 0-1V (OEM)": "NARROWBAND",
+    "Wideband lambda": "WIDEBAND_LAMBDA",
+    "Wideband AFR": "WIDEBAND_AFR",
+}
+UPSTREAM_O2_OVERRIDE_CHOICES: dict[str, str] = {
+    **UPSTREAM_O2_BASIC_CHOICES,
+    "Wideband NB-Sim (Aftermarket)": "WIDEBAND_NB_SIM",
+}
 
 ADV_CAT_INDEX_MIN = 0.0
 ADV_CAT_INDEX_MAX = 2.0
@@ -177,6 +187,13 @@ CLEAR_DTC_WARNING = (
     "the $05 and $06 test results and the distance and time counters (PIDs $21, $30, $31, $4D, $4E)."
 )
 
+# T-AUD-1082: shared scan-tool PID guidance for basic-mode and override upstream O2 selectors.
+UPSTREAM_O2_TYPE_HINT = (
+    "Scan tool PIDs $14-$1B (volts) mean narrowband; $24-$2B or $34-$3B mean factory wideband. "
+    "Choose lambda or AFR to match the value the tool shows (1.00 or 14.7 when warm). "
+    "With a standalone ECU or an aftermarket wideband gauge, enter the lambda or AFR that its software or display shows."
+)
+
 FIELD_HELP: dict[str, FieldHelp] = {
     # Sidebar control fields
     "vin": FieldHelp(
@@ -208,9 +225,16 @@ FIELD_HELP: dict[str, FieldHelp] = {
         explanation="Locks the decoded vehicle specification for active field gating.",
         options=["Checked", "Unchecked"]
     ),
+    "basic_upstream_o2_type": FieldHelp(
+        explanation=f"Upstream oxygen sensor type for basic mode (narrowband by default). {UPSTREAM_O2_TYPE_HINT}",
+        options=list(UPSTREAM_O2_BASIC_CHOICES),
+    ),
     "override_upstream_o2_type": FieldHelp(
-        explanation="Overrides the decoded upstream oxygen sensor type for aftermarket setups.",
-        options=["Auto (VIN-decoded)", "Narrowband 0-1V (OEM)", "Wideband NB-Sim (Aftermarket)"]
+        explanation=(
+            "Overrides the decoded upstream oxygen sensor type for factory wideband or aftermarket setups. "
+            f"{UPSTREAM_O2_TYPE_HINT}"
+        ),
+        options=["Auto (VIN-decoded)", *UPSTREAM_O2_OVERRIDE_CHOICES],
     ),
     "override_de_cat": FieldHelp(
         explanation="Flags the vehicle as having its catalytic converter physically removed.",
@@ -988,16 +1012,6 @@ def validate_widgets(widgets: dict[str, Any]) -> list[FieldIssue]:
     return issues
 
 
-def _csv_primary_symptom(tier_1: str | None, tier_2: str | None, engine_state: str | None) -> str | None:
-    """The symptom-prior key for a tier pair, or None when the prior has no key for it."""
-    # consumer: COMLab symptom prior (labs/comlab/comlab/config/symptom_prior.yaml mappings)
-    if (tier_1, tier_2) == ("rough_idle_shudder", "constant_vibration_shudder"):
-        return "running_rough"
-    if (tier_1, tier_2) == ("vehicle_starting_issues", "prolonged_crank_hard_start"):
-        return "non_starter" if engine_state == "will_not_start" else "hard_start_cold"
-    return None
-
-
 def _echo_value(value: Any) -> str:
     """One echo cell: ``—`` for an empty value, JSON for a list or dict, else ``str``."""
     if value is None:
@@ -1062,11 +1076,6 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
             
         # load_state is always "idle" for stationary diagnostics
         triage["load_state"] = "idle"
-        
-        # The tag is a symptom-prior key, as the v7 corpus tags these pairs
-        csv_symptom = _csv_primary_symptom(t1_internal, t2_internal, eng_internal)
-        if csv_symptom:
-            triage["csv_primary_symptom"] = csv_symptom
             
     if triage:
         raw_inputs["triage"] = triage
@@ -1080,18 +1089,17 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
     )
     if is_high_decode:
         o2_override = widgets.get("override_upstream_o2_type")
-        if o2_override == "Narrowband 0-1V (OEM)":
-            overrides["upstream_o2_type"] = "NARROWBAND"
-        elif o2_override == "Wideband NB-Sim (Aftermarket)":
-            overrides["upstream_o2_type"] = "WIDEBAND_NB_SIM"
+        if isinstance(o2_override, str) and o2_override in UPSTREAM_O2_OVERRIDE_CHOICES:
+            overrides["upstream_o2_type"] = UPSTREAM_O2_OVERRIDE_CHOICES[o2_override]
 
         if widgets.get("override_de_cat"):
             overrides["de_cat"] = True
 
     else:
-        if widgets.get("active_upstream_o2_type") == "NARROWBAND":
+        active_o2 = widgets.get("active_upstream_o2_type")
+        if active_o2 in UPSTREAM_O2_BASIC_CHOICES.values():
             # Basic mode (FieldMap §1.6): the labs read the O2 type the form was gated with, not a fresh decode.
-            overrides["upstream_o2_type"] = "NARROWBAND"
+            overrides["upstream_o2_type"] = active_o2
         if any(bool(widgets.get(key)) for key, _ in PID13_SENSOR_KEYS):
             overrides["number_of_banks"] = int(widgets.get("active_number_of_banks") or 1)
     if overrides:
@@ -1173,7 +1181,7 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
                 elif o2_type == "WIDEBAND_LAMBDA":
                     obd["pid_wideband_equivalence_ratio"] = float(val_o2)
                 elif o2_type == "WIDEBAND_AFR":
-                    # The widget reads AFR (10-20); OBDLab takes lambda (wiki §5, clamp 0.7-1.3).
+                    # The widget reads AFR (10.3-19.1); OBDLab takes lambda (wiki §5, clamp 0.7-1.3).
                     obd["pid_wideband_equivalence_ratio"] = round(float(val_o2) / WIDEBAND_AFR_STOICH, 4)
                     
         # Downstream O2 present
@@ -1382,7 +1390,7 @@ SEVERITY_BANNER: dict[str, tuple[str, str]] = {
     "CRITICAL_IMMEDIATE_STOP": ("error", "Critical: do not drive."),
     "WARNING_DEGRADED_PERFORMANCE": ("warning", "Warning: safe to drive, schedule repair."),
     "OPTIMAL_HEALTH": ("success", "No fault detected."),
-    "NOT_ASSESSED": ("info", "Not assessed: the session stopped before a diagnosis."),
+    "NOT_ASSESSED": ("info", "Not assessed: the readings match no known fault or healthy pattern."),
 }
 
 # source: labs/comlab/docs/COMLab_PRD.md 5.6 (lab routing directive panel copy); T-AUD-10d, F-C5-7
@@ -1412,6 +1420,19 @@ HORIZON_MEANING: dict[str, str] = {
 def severity_banner(level: str) -> tuple[str, str]:
     """Return the Streamlit call name and the copy for a severity_level (PRD 5.1)."""
     return SEVERITY_BANNER[level]
+
+
+def no_rule_texts(verdict: Any, severity_level: str) -> tuple[str, str, str]:
+    """Return the heading, the reason and the card title of a verdict abstained with ``no_rule`` (T-AUD-1094).
+
+    The OPTIMAL_HEALTH code is COMLab's no-rule sentinel, so it is never shown for a reading that is not healthy.
+    """
+    if verdict.fault_code != "OPTIMAL_HEALTH":
+        title = f"{verdict.fault_code} — {verdict.fault_name}"
+        return "No confident non-start verdict:", "no non-start rule matches the inputs", title
+    if severity_level == "OPTIMAL_HEALTH":
+        return "No fault rule matches, and the gas reads healthy:", "no rule certifies this car as healthy", verdict.display_headline
+    return "No diagnosis for these readings:", "no fault rule matches, and the readings are not a healthy pattern", verdict.display_headline
 
 
 def abort_banner(verdict: Any) -> str:

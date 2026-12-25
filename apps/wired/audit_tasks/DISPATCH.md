@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1068` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **3** | 2 | NO | 30 min | logic fix evap trim fade 1068 |
+| `T-AUD-1171` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix blocked trims not healthy 1171 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1068` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 3/5** — When EVAP_CANISTER_SATURATED is a candidate and the idle fuel trim is strongly negative and fades at the high-RPM reading, GASLab reports EVAP_CANISTER_SATURATED instead of a generic rich state (RICH_
-  `repo\apps\wired\audit_tasks/T-AUD-1068_logic_fix_evap_trim_fade_1068(3).md`
+**`T-AUD-1171` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — When OBDLab blocks the trims (a `trim_analytics_gate` other than `VALID`) or the fuel loop is open, COMLab no longer certifies the car healthy: NF-001 is not scored and `_reads_healthy` is False.
+  `repo\apps\wired\audit_tasks/T-AUD-1171_logic_fix_blocked_trims_not_healthy_1171(2).md`
 
 ## Distribution
 
-- **3/5** — 1: T-AUD-1068
+- **2/5** — 1: T-AUD-1171

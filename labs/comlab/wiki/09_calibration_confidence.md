@@ -76,6 +76,8 @@ them, like the tier bands above.
 | `_MARGIN_EPSILON` | 1e-9 | float noise is absorbed at the margin edge (0.82 − 0.80 abstains) | T-COMA-12 (F-C1-19); the shim's `_FLOAT_EPSILON` convention |
 
 A run where no rule fires at all keeps the no-fault verdict and abstains with reason `no_rule` (T-COMA-6, F-C1-1).
+Its severity is `OPTIMAL_HEALTH` only when the gas is `NORMAL_OPERATION` with no DTC, no MIL and no compensating trim;
+otherwise it is `NOT_ASSESSED` (T-AUD-1094).
 The engine certifies health only when NF-001/NF-002 fires. The V3 checkpoint measured the floor as inert (0 of 297
 cases below 0.80); margin drives almost all abstention.
 

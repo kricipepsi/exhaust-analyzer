@@ -12,7 +12,7 @@ import logging
 from dataclasses import dataclass
 
 from gaslab.brettschneider import lambda_chem, lambda_combustion
-from gaslab.contracts import EngineStateBucket, GasLabPayload, GasReading, SampleValidity
+from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasLabPayload, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
 from gaslab.rule_engine import classify
@@ -36,12 +36,14 @@ class GasLabContext:
     reading_high: GasReading | None = None  # wiki: GAS_WIKI §8.9 — optional high-idle (2500 RPM) reading (T-GV2-4)
     fuel_trim: float | None = None  # total fuel trim (STFT+LTFT, %) at stabilized idle; consumers: rule_engine leak and O2-bias rules (T-AUD-1043)
     fuel_trim_high: float | None = None  # vocab: GAS_VOCABULARY §10.8 — total fuel trim (STFT+LTFT, %) at 2500 RPM / high idle (T-AUD-1043)
+    closed_loop_proven: bool = False  # OBDLab proved closed loop (fuel status CL, trim gate VALID); consumer: rule_engine._is_healthy_without_catalyst (T-AUD-1144)
 
 
 def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
     """Run the 5-gas diagnostic pipeline.  Source: ``GAS_WIKI §2.1``."""
     ontology = load_ontology()
     reading_high = context.reading_high
+    high_dropped = False
     if reading_high is not None:
         high_validity = sample_validity(reading_high)
         if high_validity == SampleValidity.INVALID:
@@ -50,6 +52,7 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
                 high_validity.value,
             )
             reading_high = None
+            high_dropped = True
 
     chem_state, validity = classify(
         reading, context.dna, context.engine_state, ontology,
@@ -57,7 +60,11 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
         reading_high=reading_high,
         fuel_trim=context.fuel_trim,
         fuel_trim_high=context.fuel_trim_high,
+        closed_loop_proven=context.closed_loop_proven,
     )
+    # T-AUD-1121: a 2500 RPM sample that was given but dropped as invalid cannot confirm health
+    if high_dropped and chem_state == ChemicalSignature.NORMAL_OPERATION:
+        chem_state = ChemicalSignature.UNCLASSIFIED
     lambda_val = lambda_chem(reading)
     # Clamp to Pydantic bounds; classify() already gates via chemical_state +
     # sample_validity.  Extreme lambda values (non-starters, ambient-air samples)
