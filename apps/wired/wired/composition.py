@@ -239,12 +239,18 @@ def _diagnose(
         else None
     )
     fuel_trim, fuel_trim_high = _gaslab_trims(_as_dict(obd_inputs), obd_output)
+    closed_loop_proven = (  # T-AUD-1144: only OBDLab proves closed loop for GASLab's no-catalyst healthy exception
+        obd_output is not None
+        and _enum_value(obd_output.trim_analytics_gate) == "VALID"
+        and _enum_value(obd_output.fuel_system_status) == "CL"
+    )
     gas_output = None if _gasless_non_starter(triage, gas_inputs) else _run_gaslab(
         gas_inputs,
         vin_dna,
         cranking=triage.get("engine_state") == _NON_STARTER,
         fuel_trim=fuel_trim,
         fuel_trim_high=fuel_trim_high,
+        closed_loop_proven=closed_loop_proven,
     )
     dtc_output = _run_dtclab(_as_dict(dtc_inputs), vin_dna) if dtc_inputs is not None else None
 
@@ -599,6 +605,7 @@ def _run_gaslab(
     cranking: bool = False,
     fuel_trim: float | None = None,
     fuel_trim_high: float | None = None,
+    closed_loop_proven: bool = False,
 ) -> COMGasLabPayload:
     """Run GASLab and map its output into COMLab's ``GasLabPayload`` mirror."""
     reading = _gas_reading(gas_inputs, _GAS_LOW_IDLE_KEYS)
@@ -628,6 +635,7 @@ def _run_gaslab(
         reading_high=high_reading,
         fuel_trim=fuel_trim,
         fuel_trim_high=fuel_trim_high,
+        closed_loop_proven=closed_loop_proven,
     )
     with span("lab.gaslab.process"):
         gas_payload = process(reading, context)

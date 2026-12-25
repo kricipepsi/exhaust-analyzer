@@ -36,6 +36,7 @@ class GasLabContext:
     reading_high: GasReading | None = None  # wiki: GAS_WIKI §8.9 — optional high-idle (2500 RPM) reading (T-GV2-4)
     fuel_trim: float | None = None  # total fuel trim (STFT+LTFT, %) at stabilized idle; consumers: rule_engine leak and O2-bias rules (T-AUD-1043)
     fuel_trim_high: float | None = None  # vocab: GAS_VOCABULARY §10.8 — total fuel trim (STFT+LTFT, %) at 2500 RPM / high idle (T-AUD-1043)
+    closed_loop_proven: bool = False  # OBDLab proved closed loop (fuel status CL, trim gate VALID); consumer: rule_engine._is_healthy_without_catalyst (T-AUD-1144)
 
 
 def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
@@ -57,6 +58,7 @@ def process(reading: GasReading, context: GasLabContext) -> GasLabPayload:
         reading_high=reading_high,
         fuel_trim=context.fuel_trim,
         fuel_trim_high=context.fuel_trim_high,
+        closed_loop_proven=context.closed_loop_proven,
     )
     lambda_val = lambda_chem(reading)
     # Clamp to Pydantic bounds; classify() already gates via chemical_state +
