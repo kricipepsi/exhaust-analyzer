@@ -1,0 +1,40 @@
+# T-AUD-1146 — Slice 1 Unreached Rules Audit
+
+Scope: 20 COMLab v2 registry rules with no winning seed/mutation in 7574 runs (`BASE` = `5dc40b5f`).
+Method: each rule's JSON rows in `labs/comlab/registry/rules/` were inspected and probed through `RegistryV2Router().route_case_with_diagnostics` (and, where relevant, end-to-end through `apps/ui/ui_payload.py` + `apps/wired/wired/composition.py::diagnose`). At most 3 tries per rule. No rule is retired in this row.
+
+## Rule classification (20 lines)
+
+CF-005 REACHED `gas_lab_output={chemical_state: TIMING_RETARDED, sample_validity: VALID, gas_hc: 80, gas_co: 0.2, gas_co2: 14.5, gas_o2: 0.3, gas_nox: 160}` -> CF-005 0.70 (form caveat: `gas_lab_ontology.yaml` caps `TIMING_RETARDED` at `nox <= 50`, so `diagnose()` returns `OPTIMAL_HEALTH` 0.00)
+CF-006 UNREACHABLE integration_shim.py::_apply_competition dominated by CF-001 (bw 0.851 vs 0.75); mutually exclusive `lambda_perception_delta` rows cap CF-006 at 0.95 without C2 (CF-001 1.00) and tie 1.00 with C2 where CF-001 wins tiebreak on `base_weight` (`0.851 > 0.75`)
+CF-007 UNREACHABLE integration_shim.py::_apply_competition dominated by CF-001 (bw 0.851 vs 0.60, ceiling 0.75): any `CATALYST_OVERWHELMED` or `P0420/P0430` gives CF-001 >= 0.901; lone `hc >= 150` is pruned by `integration_shim.py::_lone_weak_row` (`weak_support_only`)
+CS-001 REACHED `dtc_lab_output={confirmed_dtcs: [P0562]}` -> CS-001 0.75 (form `diagnose()` with `FF, dtc_confirmed="P0562"` -> CS-001 0.75)
+CS-002 UNREACHABLE integration_shim.py::_apply_competition needs `P0300` to pass `integration_shim.py::_strict_support` (`NORMAL_OPERATION` is excluded from support), and `P0300` also satisfies MF-001's positive DTC row so MF-001 fires at 0.901 > CS-002 ceiling 0.75
+CT-001 REACHED `gas_lab_output={chemical_state: CAM_TIMING_RETARDED_MAF, sample_validity: VALID, gas_hc: 400, gas_co: 0.5, gas_co2: 12.5, gas_o2: 1.2}` -> CT-001 0.80 (form caveat: GASLab `rule_engine.py::classify` requires `o2 >= 2.0` and `hc >= 300`, triggering MF-001 at 0.951 > 0.80)
+CT-002 REACHED `gas_lab_output={chemical_state: VVT_FAILURE, sample_validity: VALID, gas_hc: 300, gas_co: 0.3, gas_co2: 12.5, gas_o2: 1.0, gas_nox: 50}` -> CT-002 0.80 (form caveat: GASLab has no emitting rule for `VVT_FAILURE`; `gas_lab_ontology.yaml` carries an all-wildcard stub)
+CT-003 UNREACHABLE integration_shim.py::_apply_competition needs `IGNITION_MISFIRE` GATING, which satisfies MF-001's DEFINITIVE chemistry row so MF-001 always fires at >= 0.951 > CT-003 ceiling 0.85
+CT-005 REACHED `obd_live_data={shrtft1: 0.0, longft1: 0.0}, dtc_lab_output={confirmed_dtcs: [P0010]}` -> CT-005 0.80 (form `diagnose()` with `FF, dtc_confirmed="P0010"` -> CT-005 0.85)
+CT-006 REACHED `gas_lab_output={chemical_state: TIMING_RETARDED, sample_validity: VALID, gas_hc: 50, gas_co: 0.2, gas_co2: 14.2, gas_o2: 0.3, gas_nox: 20}, obd_live_data={shrtft1: 8.0, longft1: 10.0}, dtc_lab_output={confirmed_dtcs: [P0013]}` -> CT-006 0.75 (form `diagnose()` with `FF, dtc_confirmed="P0013", obd_shrtft1=8, obd_longft1=10` -> CT-006 0.85)
+CT-009 REACHED `gas_lab_output={chemical_state: CAM_TIMING_RETARDED_MAP, sample_validity: VALID, gas_hc: 400, gas_co: 0.5, gas_co2: 12.5, gas_o2: 1.2}` -> CT-009 0.90 (form `diagnose()` with idle `hc=600, co=5.0, co2=11.5, o2=0.2, nox=5` + high-idle `hc=300, co=3.0, co2=12.2, o2=0.2, nox=200` -> CT-009 0.90)
+CT-010 REACHED `gas_lab_output={chemical_state: CAM_TIMING_ADVANCED, sample_validity: VALID, gas_hc: 400, gas_co: 0.4, gas_co2: 14.0, gas_o2: 1.35, gas_nox: 25}` -> CT-010 0.90 (form `diagnose()` with `o2=1.35 < 1.5` + high-idle `hc=200, co=0.3, co2=14.2, o2=1.2, nox=500` -> CT-010 0.90)
+CT-011 REACHED `gas_lab_output={chemical_state: CAM_TIMING_DIRECTION_UNKNOWN, sample_validity: VALID, gas_hc: 400, gas_co: 0.5, gas_co2: 12.5, gas_o2: 1.2}` -> CT-011 0.90 (form caveat: GASLab `rule_engine.py::classify` requires `hc > 1000`, which fires MF-001 via `_gross_misfire_hc` at 0.901 > 0.90)
+EF-005 UNREACHABLE lab_pipeline_aggregator.py::LabPipelineAggregator.run_fatal_gates_and_routing Stage A raises `ERR-ABORT-001` for every `SAMPLE_INVALID` input before routing (and in direct `route_case_with_diagnostics`, with any of its DTCs: `P0171` -> EL-001 0.901, `P0172` -> RM-001 0.95, `P0606` -> EF-004 0.85; only with no DTCs does it tie RM-003 at 0.70 and win alphabetically)
+EL-003 UNREACHABLE integration_shim.py::_apply_competition dominated by EL-001 (bw 0.851 vs 0.65, ceiling 0.80): all C3/C4/C5 branches handle EL-001 and EL-003 identically, so `EXHAUST_AIR_LEAK` always yields EL-001 >= 0.951; lone `o2 >= 3.0` is pruned by `integration_shim.py::_lone_weak_row`
+IF-001 REACHED `gas_lab_output={chemical_state: IGNITION_MISFIRE, sample_validity: VALID, gas_hc: 150, gas_co: 0.3, gas_co2: 12.5, gas_o2: 1.0}, obd_live_data={shrtft1: 12.0}, dtc_lab_output={confirmed_dtcs: [P0351]}` -> IF-001 1.00 (form caveat: GASLab `rule_engine.py::classify` requires `hc > 1000` and `o2 > 3.0`, so MF-001 ties 1.00 and wins tiebreak on `base_weight` `0.851 > 0.85`)
+II-001 REACHED `gas_lab_output={chemical_state: SAMPLE_INVALID, sample_validity: INVALID, gas_hc: 15, gas_co: 0.05, gas_co2: 17.0, gas_o2: 0.2}` -> II-001 0.95 (form `diagnose()` with `co2=17.0, co=0.05, o2=0.2`, sum 17.25 -> II-001 0.95)
+II-002 REACHED `gas_lab_output={chemical_state: SAMPLE_INVALID, sample_validity: INVALID, gas_hc: 10, gas_co: 0.01, gas_co2: 2.0, gas_o2: 19.0}` -> II-002 0.95 (form caveat: `o2 > 18.0` forces `CO + CO2 + O2 > 18.0`, so `validity_gates.py::sample_validity` returns `INVALID` and Stage A raises `ERR-ABORT-001`)
+LC-004 REACHED `gas_lab_output={chemical_state: EGR_STUCK_CLOSED, sample_validity: VALID, gas_hc: 50, gas_co: 0.05, gas_co2: 14.5, gas_o2: 0.5, gas_nox: 200}` -> LC-004 0.90 (form caveat: `gas_lab_ontology.yaml` requires `nox >= 1000` for `EGR_STUCK_CLOSED`, which fires CF-001 via `nox >= 250` at 0.901 > 0.90; `classify()` emitted `TIMING_OVER_ADVANCED` at `nox=1500`)
+MF-005 UNREACHABLE integration_shim.py::_apply_competition dominated by MF-001 (bw 0.851 vs 0.85): needs `IGNITION_MISFIRE` GATING, which always fires MF-001 at 0.951-1.00; on every `(hc >= 200, o2 >= 1.5)` combination with no P0300-P0312, MF-001 either outscores MF-005 or ties at 1.00 and wins tiebreak on `base_weight` (`0.851 > 0.85`)
+
+## Proposed retirements
+
+No rule is retired in T-AUD-1146. Candidate follow-up rows for architect ruling:
+
+- `CF-006` — strictly dominated by `CF-001` in `integration_shim.py::_apply_competition`; either retire or raise/gate perception-gap precedence above `CF-001`.
+- `CF-007` — strictly dominated by `CF-001` (`ceiling 0.75 < 0.901`); retire or re-scope to non-overlapping evidence.
+- `CS-002` — strictly dominated by `MF-001` whenever `P0300` is present (`0.75 < 0.901`); retire or give `CS-002` precedence over `MF-001` on `NORMAL_OPERATION` + `P0562/P0563`.
+- `CT-003` — strictly dominated by `MF-001` on `IGNITION_MISFIRE` (`0.85 < 0.951`); retire or suppress `MF-001` when `P0011/P0012` is stored.
+- `EF-005` — blocked by Stage A `ERR-ABORT-001` in `lab_pipeline_aggregator.py::LabPipelineAggregator.run_fatal_gates_and_routing` (and dominated by `EL-001`/`RM-001`/`EF-004` whenever its DTCs are present); retire or route `SAMPLE_INVALID` + DTC past Stage A.
+- `EL-003` — strictly dominated by `EL-001` (`ceiling 0.80 < 0.951`) with identical C3/C4/C5 handling; retire.
+- `MF-005` — strictly dominated by `MF-001` (`base_weight 0.85 < 0.851`, same `hc`/`o2` rows); retire or boost `MF-005` when `P0300-P0312` is absent.
+- Form-only follow-ups (router-REACHED, form-blocked — keep rules, fix gating/precedence instead of retiring): `CF-005` (`TIMING_RETARDED` NOx <= 50 vs >= 150), `CT-001` (`MF-001` beats `CAM_TIMING_RETARDED_MAF` when `o2 >= 2.0`), `CT-002` (GASLab never emits `VVT_FAILURE`), `CT-011` (`MF-001` `_gross_misfire_hc` beats `CAM_TIMING_DIRECTION_UNKNOWN`), `IF-001` (`MF-001` beats `P0351` coil DTC on tiebreak `0.851 > 0.85`), `II-002` (`o2 > 18.0` triggers Stage A `ERR-ABORT-001`), `LC-004` (`CF-001` beats `EGR_STUCK_CLOSED` when `nox >= 1000`).
