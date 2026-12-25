@@ -279,37 +279,37 @@ C0278,wiki/04_horizon_eras.md,50,81e0810d06,,"| `HORIZON_LEGACY` | Euro 1–2 | 
 C0279,wiki/04_horizon_eras.md,51,74c1709554,,"| `HORIZON_ADAPTIVE` | Euro 3–4 | 2001–2010 | O₂ closed-loop (narrowband or wideband upstream; wideband spreads through the era), OBD-II mandatory | multi-point port injection |"
 C0280,wiki/04_horizon_eras.md,52,29939e1131,,"| `HORIZON_MODERN` | Euro 5–6 | 2011+ (in scope only as Euro 5 to MY2010) | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |"
 C0281,wiki/04_horizon_eras.md,54,efa11123a9,,> Scope reminder: the engine targets **petrol 1990–2010 (Euro 1–5)**. `HORIZON_MODERN` content
-C0282,wiki/04_horizon_eras.md,55,08f6881ada,,"> tied to post-2010 Euro 6+ tech (GPF inference, LSPI, secondary-air inference) is out of scope;"
-C0283,wiki/04_horizon_eras.md,56,abc8642867,,> GDI / early-turbo are in scope only for vehicles sold within 1990–2010.
-C0284,wiki/04_horizon_eras.md,64,91173bb503,,- EGR failures (`ERR-LC-005`) most prevalent here — `target_horizons = LEGACY` only.
-C0285,wiki/04_horizon_eras.md,65,189e974b18,,- Valve-stem-seal / ring wear (`ERR-RM-001/002`) highest-incidence (high-mileage fleet).
-C0286,wiki/04_horizon_eras.md,70,7cd370cf2f,,"Euro 3–4, OBD-II mandatory, narrowband or wideband upstream O₂ as primary feedback (wideband spreads through the era), downstream O₂ for cat"
-C0287,wiki/04_horizon_eras.md,71,01fc9f92f3,,"monitoring, MAF standard, EVAP mandatory from Euro 3, COP ignition emerging."
-C0288,wiki/04_horizon_eras.md,73,2232a7d11b,,- Closed-loop trims reliable → standard ±15 % thresholds apply.
-C0289,wiki/04_horizon_eras.md,74,15e1a93dda,,"- MAF contamination (`ERR-LC-002`, `ERR-SF-003`), EVAP purge (`ERR-RM-004`), COP arc"
-C0290,wiki/04_horizon_eras.md,75,1601e2e3c6,,(`ERR-MF-001`) become relevant. GDI still rare (`ERR-RM-005`/`ERR-MF-007` uncommon).
-C0291,wiki/04_horizon_eras.md,79,bfbd9ed726,,"Euro 5–6, wideband (or NB-simulated-wideband) upstream O₂, tight emission windows, GDI common."
-C0292,wiki/04_horizon_eras.md,82,fd32c41786,,"- GDI faults apply (`ERR-RM-005` HPFP, `ERR-MF-007` intake carbon)."
-C0293,wiki/04_horizon_eras.md,83,85a1fd713f,,- Tighter thresholds: +12 % trim may set P0171 in MODERN where LEGACY would not; cat-efficiency
-C0294,wiki/04_horizon_eras.md,84,b1ea39479e,,(P0420/P0430) most sensitive.
-C0295,wiki/04_horizon_eras.md,92,0ecf0740b6,,"HORIZON_LEGACY:   { lambda_tolerance: 0.10, routing_rigor: relaxed,  model_year_range: 1980–2001 }"
-C0296,wiki/04_horizon_eras.md,93,ce89afe587,,"HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_range: 2001–2010 }"
-C0297,wiki/04_horizon_eras.md,94,f7a380f362,,"HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–2020 }"
-C0298,wiki/04_horizon_eras.md,97,782716a92d,,"> **v2 reconciliation note.** One ""engine-warmed"" threshold, **75 °C**, gates trim analytics"
-C0299,wiki/04_horizon_eras.md,98,4240369509,,> (OBDLab `ENGINE_COLD`) and defines the 75 °C `COLD_OPEN_LOOP_INVALID` bucket for
-C0300,wiki/04_horizon_eras.md,100,8273eb5f5b,,"> (`OPEN_LEVERS F3`, Phase-0 — `COMWIKI-12`; T-AUD-689, OBDLab wiki §4.1)."
-C0301,wiki/04_horizon_eras.md,101,f3c3129bb4,,> [v2: OPEN_LEVERS F3]
-C0302,wiki/04_horizon_eras.md,107,6c7df55554,,"| ALL | universal mechanical/sensor phenomena | ERR-RM-001/002, ERR-LC-001, ERR-MF-002 |"
-C0303,wiki/04_horizon_eras.md,108,14422e8426,,"| LEGACY only | era-specific tech (basic EGR, carb) | ERR-LC-005 |"
-C0304,wiki/04_horizon_eras.md,109,92e9816645,,"| ADAPTIVE + MODERN | OBD-II closed-loop dependent | ERR-LC-002, ERR-MF-001, ERR-RM-004 |"
-C0305,wiki/04_horizon_eras.md,110,3282f04079,,"| MODERN only | GDI / tight-window Euro 5–6 | ERR-RM-005, ERR-MF-007 |"
-C0306,wiki/04_horizon_eras.md,112,28fb92d830,NON_DOMAIN,COMLab reads `resolved_horizon` directly; if absent on a v1.0 payload it falls back to
-C0307,wiki/04_horizon_eras.md,117,8d2c48017d,,**resolved_horizon** GATES **registry rows** VIA **RULE_HORIZON_PRUNE (Pass 1)**
-C0308,wiki/04_horizon_eras.md,119,a241525637,NON_DOMAIN,**RULE_HORIZON_PRUNE** RUNS_BEFORE **RULE_HW_PRUNE (COMWIKI-03)**
-C0309,wiki/04_horizon_eras.md,120,507726058c,,"**75 °C warmed threshold (one gate)** RECONCILED_BY **OPEN_LEVERS F3 (COMWIKI-12), T-AUD-689**"
-C0310,wiki/04_horizon_eras.md,124,05a2f751f6,,- **CONCEPT_LEGACY** — Pre-catalyst/early single-catalyst vehicle profile (Euro 1–2). Consumer: `comlab/core/horizon_context_injector.py`.
-C0311,wiki/04_horizon_eras.md,125,79ab735c76,,- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband or wideband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
-C0312,wiki/04_horizon_eras.md,126,60bbd5b303,,- **CONCEPT_MODERN** — Euro 5–6 vehicle profile with wideband feedback and GDI. Consumer: `comlab/core/horizon_context_injector.py`.
+C0282,wiki/04_horizon_eras.md,55,d6238bc368,,"> tied to post-2010 Euro 6+ tech (GPF inference, LSPI) is out of scope. Secondary-air inference is out of scope too;"
+C0283,wiki/04_horizon_eras.md,58,abc8642867,,> GDI / early-turbo are in scope only for vehicles sold within 1990–2010.
+C0284,wiki/04_horizon_eras.md,66,91173bb503,,- EGR failures (`ERR-LC-005`) most prevalent here — `target_horizons = LEGACY` only.
+C0285,wiki/04_horizon_eras.md,67,189e974b18,,- Valve-stem-seal / ring wear (`ERR-RM-001/002`) highest-incidence (high-mileage fleet).
+C0286,wiki/04_horizon_eras.md,72,7cd370cf2f,,"Euro 3–4, OBD-II mandatory, narrowband or wideband upstream O₂ as primary feedback (wideband spreads through the era), downstream O₂ for cat"
+C0287,wiki/04_horizon_eras.md,73,01fc9f92f3,,"monitoring, MAF standard, EVAP mandatory from Euro 3, COP ignition emerging."
+C0288,wiki/04_horizon_eras.md,75,2232a7d11b,,- Closed-loop trims reliable → standard ±15 % thresholds apply.
+C0289,wiki/04_horizon_eras.md,76,15e1a93dda,,"- MAF contamination (`ERR-LC-002`, `ERR-SF-003`), EVAP purge (`ERR-RM-004`), COP arc"
+C0290,wiki/04_horizon_eras.md,77,1601e2e3c6,,(`ERR-MF-001`) become relevant. GDI still rare (`ERR-RM-005`/`ERR-MF-007` uncommon).
+C0291,wiki/04_horizon_eras.md,81,bfbd9ed726,,"Euro 5–6, wideband (or NB-simulated-wideband) upstream O₂, tight emission windows, GDI common."
+C0292,wiki/04_horizon_eras.md,84,fd32c41786,,"- GDI faults apply (`ERR-RM-005` HPFP, `ERR-MF-007` intake carbon)."
+C0293,wiki/04_horizon_eras.md,85,85a1fd713f,,- Tighter thresholds: +12 % trim may set P0171 in MODERN where LEGACY would not; cat-efficiency
+C0294,wiki/04_horizon_eras.md,86,b1ea39479e,,(P0420/P0430) most sensitive.
+C0295,wiki/04_horizon_eras.md,94,0ecf0740b6,,"HORIZON_LEGACY:   { lambda_tolerance: 0.10, routing_rigor: relaxed,  model_year_range: 1980–2001 }"
+C0296,wiki/04_horizon_eras.md,95,ce89afe587,,"HORIZON_ADAPTIVE: { lambda_tolerance: 0.05, routing_rigor: standard, model_year_range: 2001–2010 }"
+C0297,wiki/04_horizon_eras.md,96,f7a380f362,,"HORIZON_MODERN:   { lambda_tolerance: 0.02, routing_rigor: strict,   model_year_range: 2011–2020 }"
+C0298,wiki/04_horizon_eras.md,99,782716a92d,,"> **v2 reconciliation note.** One ""engine-warmed"" threshold, **75 °C**, gates trim analytics"
+C0299,wiki/04_horizon_eras.md,100,4240369509,,> (OBDLab `ENGINE_COLD`) and defines the 75 °C `COLD_OPEN_LOOP_INVALID` bucket for
+C0300,wiki/04_horizon_eras.md,102,8273eb5f5b,,"> (`OPEN_LEVERS F3`, Phase-0 — `COMWIKI-12`; T-AUD-689, OBDLab wiki §4.1)."
+C0301,wiki/04_horizon_eras.md,103,f3c3129bb4,,> [v2: OPEN_LEVERS F3]
+C0302,wiki/04_horizon_eras.md,109,6c7df55554,,"| ALL | universal mechanical/sensor phenomena | ERR-RM-001/002, ERR-LC-001, ERR-MF-002 |"
+C0303,wiki/04_horizon_eras.md,110,14422e8426,,"| LEGACY only | era-specific tech (basic EGR, carb) | ERR-LC-005 |"
+C0304,wiki/04_horizon_eras.md,111,92e9816645,,"| ADAPTIVE + MODERN | OBD-II closed-loop dependent | ERR-LC-002, ERR-MF-001, ERR-RM-004 |"
+C0305,wiki/04_horizon_eras.md,112,3282f04079,,"| MODERN only | GDI / tight-window Euro 5–6 | ERR-RM-005, ERR-MF-007 |"
+C0306,wiki/04_horizon_eras.md,114,28fb92d830,NON_DOMAIN,COMLab reads `resolved_horizon` directly; if absent on a v1.0 payload it falls back to
+C0307,wiki/04_horizon_eras.md,119,8d2c48017d,,**resolved_horizon** GATES **registry rows** VIA **RULE_HORIZON_PRUNE (Pass 1)**
+C0308,wiki/04_horizon_eras.md,121,a241525637,NON_DOMAIN,**RULE_HORIZON_PRUNE** RUNS_BEFORE **RULE_HW_PRUNE (COMWIKI-03)**
+C0309,wiki/04_horizon_eras.md,122,507726058c,,"**75 °C warmed threshold (one gate)** RECONCILED_BY **OPEN_LEVERS F3 (COMWIKI-12), T-AUD-689**"
+C0310,wiki/04_horizon_eras.md,126,05a2f751f6,,- **CONCEPT_LEGACY** — Pre-catalyst/early single-catalyst vehicle profile (Euro 1–2). Consumer: `comlab/core/horizon_context_injector.py`.
+C0311,wiki/04_horizon_eras.md,127,79ab735c76,,- **CONCEPT_ADAPTIVE** — Euro 3–4 vehicle profile with narrowband or wideband feedback. Consumer: `comlab/core/horizon_context_injector.py`.
+C0312,wiki/04_horizon_eras.md,128,60bbd5b303,,- **CONCEPT_MODERN** — Euro 5–6 vehicle profile with wideband feedback and GDI. Consumer: `comlab/core/horizon_context_injector.py`.
 C0313,wiki/05_fault_taxonomy.md,2,852a6c6571,NON_DOMAIN,chunk_id: COMWIKI-05
 C0314,wiki/05_fault_taxonomy.md,3,db7b3d4ec8,,title: Fault Taxonomy — 16 v2 families (v1 30-node table retired)
 C0315,wiki/05_fault_taxonomy.md,5,14b00bf991,NON_DOMAIN,version: v2.0

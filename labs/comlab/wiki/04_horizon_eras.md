@@ -52,7 +52,9 @@ This is Stage-B Pass 1 — the first elimination, before hardware pruning.
 | `HORIZON_MODERN` | Euro 5–6 | 2011+ (in scope only as Euro 5 to MY2010) | wideband O₂, tight windows, GPF, GDI common | GDI + MPI combined |
 
 > Scope reminder: the engine targets **petrol 1990–2010 (Euro 1–5)**. `HORIZON_MODERN` content
-> tied to post-2010 Euro 6+ tech (GPF inference, LSPI, secondary-air inference) is out of scope;
+> tied to post-2010 Euro 6+ tech (GPF inference, LSPI) is out of scope. Secondary-air inference is out of scope too;
+> the reason is that the system works only after a cold start, which the app does not diagnose. It is not modern
+> tech: older systems use a belt-driven pump (Denton, Advanced Automotive Fault Diagnosis, Secondary air monitor);
 > GDI / early-turbo are in scope only for vehicles sold within 1990–2010.
 
 ## HORIZON_LEGACY {#CONCEPT_LEGACY}
