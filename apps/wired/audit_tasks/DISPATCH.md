@@ -16,19 +16,28 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1263` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix bad 2500 sample withholds health 1263 |
-| `T-AUD-1281` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix block test reaches comlab withholds health 1281 |
+| `T-AUD-1285` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | cleanup ranking asserts slice a 1285 |
+| `T-AUD-1286` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | cleanup ranking asserts slice b 1286 |
+| `T-AUD-1287` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | cleanup delete gaslab ranking 1287 |
+| `T-AUD-1288` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 15 min | docs drop gaslab ranking refs 1288 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1263` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A complete high-idle sample far off a healthy box (HC 900, CO 0.2, CO2 12.0, O2 4.5) with clean idle gas still gives a green NF-001 (P1; probe r1139b).
-  `repo\apps\wired\audit_tasks/T-AUD-1263_logic_fix_bad_2500_sample_withholds_health_1263(2).md`
+**`T-AUD-1285` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/gaslab/ranking.py` (`rank_candidates`, `classify_top3`) is dead: no app or lab code imports it, only tests (T-AUD-1119).
+  `repo\apps\wired\audit_tasks/T-AUD-1285_cleanup_ranking_asserts_slice_a_1285(2).md`
 
-**`T-AUD-1281` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab G6: a ticked block test (combustion gases in the coolant) gives NF-001 on clean gas; the flag is read only at CO2 <= 12.0 and HC >= 200 (P1).
-  `repo\apps\wired\audit_tasks/T-AUD-1281_logic_fix_block_test_reaches_comlab_withholds_health_1281(2).md`
+**`T-AUD-1286` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/gaslab/ranking.py` (`rank_candidates`, `classify_top3`) is dead: no app or lab code imports it, only tests (T-AUD-1119).
+  `repo\apps\wired\audit_tasks/T-AUD-1286_cleanup_ranking_asserts_slice_b_1286(2).md`
+
+**`T-AUD-1287` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/gaslab/ranking.py` (316 lines: `rank_candidates`, `classify_top3`, the top-3 path that `DECISIONS.md` D-V2-10 calls dead) has no reader in app or lab code.
+  `repo\apps\wired\audit_tasks/T-AUD-1287_cleanup_delete_gaslab_ranking_1287(2).md`
+
+**`T-AUD-1288` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — T-AUD-1287 deleted `labs/gaslab/gaslab/ranking.py` (`rank_candidates`, `classify_top3`) and its test files.
+  `repo\apps\wired\audit_tasks/T-AUD-1288_docs_drop_gaslab_ranking_refs_1288(1).md`
 
 ## Distribution
 
-- **2/5** — 2: T-AUD-1263, T-AUD-1281
+- **2/5** — 3: T-AUD-1285, T-AUD-1286, T-AUD-1287
+- **1/5** — 1: T-AUD-1288
