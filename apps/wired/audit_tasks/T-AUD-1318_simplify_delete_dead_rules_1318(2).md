@@ -42,15 +42,16 @@ as expected.
 ### Pinned values ###
 | id | value | population | command |
 |---|---|---|---|
-| P1 | the twelve rule IDs deleted: CT-003, CF-006, CF-007, CS-002, EF-005, EL-003, MF-005, MF-006, MF-007, MW-007, OV-003, VL-001; VL-002 stays | `registry/rules/*.json` | Verification step 1 |
+| P1 | the eleven rule IDs deleted: CT-003, CF-006, CF-007, CS-002, EF-005, MF-005, MF-006, MF-007, MW-007, OV-003, VL-001; EL-003 and VL-002 stay (correction 1) | `registry/rules/*.json` | Verification step 1 |
 | P2 | comlab `1725 passed, 5 skipped` at BASE; after: no `failed`, no `error` (the count falls by the deleted tests) | `labs/comlab` | step 2 |
 | P3 | wired `393 passed`, ui `210 passed` at BASE; after: no `failed` (wired falls by the deleted parametrize entries) | two suites | steps 3, 4 |
 | P4 | v7 `Accuracy Cases: 128/270` at BASE; after: `128/270` (the simplification run measured 0 verdicts moved, both modes) | v7 suite | step 5 |
 | P5 | `git apply -p2 --stat` of the diff: `10 files changed, 8 insertions(+), 591 deletions(-)` | the diff | First action |
 
 ### Rulings that bind ###
-- **R1 Code.** Apply `C:/4DApp/recheck/scratch/simp_comlab_20261226/g6.diff` with `git apply -p2` from `C:/4DApp/repo`. It deletes
-  the twelve rules of P1 from nine `labs/comlab/registry/rules/*.json` files and the `o2_rise_x_cylinders` field and helper from
+- **R1 Code.** Apply `C:/4DApp/recheck/scratch/simp_comlab_20261226/g6.diff` with `git apply -p2` from `C:/4DApp/repo`, then restore
+  EL-003: `git checkout HEAD -- labs/comlab/registry/rules/exhaust_leak.json` and put back every `EL-003` entry the diff removed from
+  `integration_shim.py` (correction 1). It deletes the eleven rules of P1 from nine `labs/comlab/registry/rules/*.json` files and the `o2_rise_x_cylinders` field and helper from
   `labs/comlab/registry/integration_shim.py`. Change nothing else in those files.
 - **R2 Tests that pin a deleted rule.** After R1, run step 2. For each failing or erroring test:
   1. If it asserts that a deleted rule fires, wins, scores, is listed or is loaded (by its ID, or through `o2_rise_x_cylinders`):
@@ -58,6 +59,11 @@ as expected.
   2. If a collection error comes from a deleted ID in a module-level list or fixture: remove the ID from that list.
   3. Any other failure (a test whose verdict now comes from a different rule, or that does not name a deleted rule): do not change it;
      record it in the note under `Unexpected failures` with the test ID and its assertion message, and count it as SOFT.
+  4. A test that now passes without checking anything (its assertions sit only inside `if rule.rule_id == "<deleted ID>"`): delete
+     that branch, or the test if nothing is left (correction 1; review lists `test_cam_timing_rules.py:68,189`, `test_ecu_fault_rules.py:179,223,311`,
+     `test_mechanical_wear_rules.py:189,245,258,276`, `test_vacuum_leak_rules.py:91,132,144,156,253`).
+  5. Coverage tests: add `NEW-vacuum_leak-04` to VL-002 `passes_cases` and `NEW-overheating-03` to OV-001 `passes_cases` in their test
+     files instead of excluding them; only `NEW-vacuum_leak-01` may be excluded (correction 1).
   Each edit carries a comment or commit line naming T-AUD-1318. Known failing files (from the run): 21 under
   `labs/comlab/registry/tests/` and `labs/comlab/tests/`, and `apps/wired/tests/test_t_coma_6_firing_predicate.py` (MF-005 entry).
   `apps/wired/tests/test_t_aud_1b_manifests.py` failed only in the run's export and must pass unchanged here.
@@ -74,7 +80,9 @@ Expected:
 - the P5 stat line. Then run steps 2-5 on BASE and record the counts.
 
 ### Success criteria ###
-1. Step 1 prints `0` for each of the twelve IDs and `>0` for VL-002.
+1. Step 1 prints `0` for each of the eleven IDs and `>0` for EL-003 and VL-002.
+1b. Probe (correction 1): NORMAL_OPERATION gas, stored P0171, `tailpipe_o2_elevation_pct` 4.0 still gives `EL-003` (review
+    `C:/4DApp/recheck/codex/T-AUD-1318_review.md` finding 1); record the probe and output in the note.
 2. Steps 2-4: P2, P3. Step 5: P4.
 3. Every R2 edit follows R2.1 or R2.2; each R2.3 case is in the note.
 4. This row's changes touch only paths named in `### Files to touch ###`.
@@ -121,7 +129,7 @@ In-scope gates (blocking). Run in Git Bash from `C:/4DApp/repo`; `$PY` is `C:/4D
 ```bash
 cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe; export PYTHONDONTWRITEBYTECODE=1
 # 1.
-for id in CT-003 CF-006 CF-007 CS-002 EF-005 EL-003 MF-005 MF-006 MF-007 MW-007 OV-003 VL-001 VL-002; do printf "%s %s\n" $id $(cat labs/comlab/registry/rules/*.json | grep -c "\"$id\""); done
+for id in CT-003 CF-006 CF-007 CS-002 EF-005 MF-005 MF-006 MF-007 MW-007 OV-003 VL-001 EL-003 VL-002; do printf "%s %s\n" $id $(cat labs/comlab/registry/rules/*.json | grep -c "\"$id\""); done
 # 2.
 (cd labs/comlab && timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1); git restore labs/comlab/registry/docs/case_library.html
 # 3.
@@ -134,6 +142,6 @@ for id in CT-003 CF-006 CF-007 CS-002 EF-005 EL-003 MF-005 MF-006 MF-007 MW-007 
 git status --porcelain
 ```
 Expected:
-- Step 1: `0` for the twelve IDs, a number above `0` for VL-002.
+- Step 1: `0` for the eleven IDs, a number above `0` for EL-003 and VL-002.
 - Steps 2-4: P2, P3. Step 5: P4.
 - Step 6: only paths of `### Files to touch ###`, and the paths of rows running in parallel (none named at authoring).
