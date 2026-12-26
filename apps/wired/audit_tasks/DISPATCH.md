@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1161` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | logic fix o2 bias needs trim 1161 |
+| `T-AUD-1160` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix idle only names no wear part 1160 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1161` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab G3 (report `C:/4DApp/recheck/scratch/gaslab_20261224/REPORT.md`): healthy exhaust diluted by about 10 % air (CO2 13.7, O2 2.3) with no fuel trim gives `O2_SENSOR_BIASED_HIGH`.
-  `repo\apps\wired\audit_tasks/T-AUD-1161_logic_fix_o2_bias_needs_trim_1161(2).md`
+**`T-AUD-1160` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab G8 (report `C:/4DApp/recheck/scratch/gaslab_20261224/REPORT.md`): with no VALID high-idle reading, the P1 readings give `WORN_PISTON_RINGS` or `WORN_VALVE_SEALS` across a 0.1 % CO2 step, each a
+  `repo\apps\wired\audit_tasks/T-AUD-1160_logic_fix_idle_only_names_no_wear_part_1160(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1161
+- **2/5** — 1: T-AUD-1160
