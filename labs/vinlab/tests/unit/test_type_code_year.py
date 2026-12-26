@@ -16,7 +16,6 @@ TYPE_CODE_VINS = [
 ]
 
 NORTH_AMERICAN_VINS = [
-    ("WDBED30DXLB097097", 1990),  # letters at 4-9: the year code L
     ("WDBSK74F75F093354", 2005),  # the year code 5
     ("WME01MC011H080963", 2001),  # smart, letters at 4-9: the year code 1
     ("4JGBF71EX7A107518", 2007),  # letters at 4-9: the year code 7, T-VINA-17
@@ -34,6 +33,13 @@ def test_type_code_vin_has_no_year(decoder, vin):
 @pytest.mark.parametrize("vin,year", NORTH_AMERICAN_VINS)
 def test_north_american_form_keeps_the_year(decoder, vin, year):
     assert decoder.decode_vin_payload(vin).model_year == year
+
+
+def test_north_american_form_code_l_without_vref_row_raises(decoder):
+    # T-AUD-1331: letters at 4-9 keep the year code L, but 1990 or 2020 is not known (engine 103,983 not in vref.db)
+    assert decoder._resolve_year("WDBED30DXLB097097", {})[0] == 1990
+    with pytest.raises(YearOutOfScopeError, match="Unresolved model-year cycle"):
+        decoder.decode_vin_payload("WDBED30DXLB097097")
 
 
 def test_type_code_vin_with_other_position_10_has_no_year(decoder):

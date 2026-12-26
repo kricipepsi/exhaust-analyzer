@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from vinlab import VINDecodeError, YearOutOfScopeError
+from vinlab.decoder import _YEAR_MAX, _YEAR_MIN
 
 # The real VINs quoted in labs/vinlab/*.md|*.csv: the same corpus as audit/scratch/C6/c6_lib.py::real_vins.
 LAB_DIR = Path(__file__).resolve().parents[2]
@@ -13,7 +14,7 @@ VIN_RE = re.compile(r"\b[A-HJ-NPR-Z0-9]{17}\b")
 
 TRUE_MAKE_VINS = [
     ("WDB1290601F037844", "MERCEDES-BENZ"),  # R129 SL, real OPSI VIN (was "Maybach")
-    ("KMHBF31SPMU250917", "HYUNDAI"),  # 1991 Sonata, real OPSI VIN (was "Genesis")
+    ("KMHJG21RPVU047784", "HYUNDAI"),  # 1997, real C6 VIN (was "Genesis")
     ("JSAEAB35S00110744", "SUZUKI"),  # 1.3 Swift, real OPSI VIN (was "Kawasaki")
     ("JN1BCAN1480756536", "NISSAN"),  # 2008 Note 1.4, real OPSI VIN (was "Datsun")
     ("SAXXNNAZRWD148244", "ROVER"),  # 1998 Rover, real OPSI VIN (was "Sterling Motor Car")
@@ -23,12 +24,12 @@ TRUE_MAKE_VINS = [
     ("KNEDA2322WK092123", "KIA"),  # real C6 VIN (was "Hyundai")
     ("VF8DE0T0626385395", "RENAULT"),  # real C6 VIN (was "MATRA")
     ("5TDLB3CH70S077701", "TOYOTA"),  # registry file 1 (was "Lexus")
-    ("ZACNJEC14MPR78826", "JEEP"),  # registry file 1 (was "Ram")
-    ("1C4BU0000LPL97445", "JEEP"),  # registry file 1 (was "Lancia")
-    ("3C4NJCBH0LT120685", "JEEP"),  # registry file 2 (was "Lancia")
+    ("ZACNJEC14APR78826", "JEEP"),  # registry file 1, year code M set to A (T-AUD-1331; was "Ram")
+    ("1C4GCB4L9YU518831", "JEEP"),  # 2000, real C6 VIN (was "Lancia")
+    ("3C4NJCBH0AT120685", "JEEP"),  # registry file 2, year code L set to A (T-AUD-1331; was "Lancia")
     ("1C3ANE9L34X009518", "CHRYSLER"),  # registry file 1 (was "Lancia")
     ("3N1FCAC11UK431122", "NISSAN"),  # registry file 1 (was "Infiniti")
-    ("LSJA24U96PN032073", "MG"),  # registry file 1 (WMI was absent)
+    ("LSJA24U96AN032073", "MG"),  # registry file 1, year code P set to A (T-AUD-1331; WMI was absent)
 ]
 
 # P3 (task T-VINA-5) and P4 (task T-VINA-12): decoded VINs per WMI, and engine-resolved VINs before the fix.
@@ -85,8 +86,10 @@ def test_engine_resolved_not_below_base(decoder, wmi):
         except YearOutOfScopeError:
             # T-AUD-858 C1: unknown-year VINs now raise YearOutOfScopeError; engine resolution does not
             # read the year, so keep counting unknown-year VINs against the BASE floor.
+            # T-AUD-1331: the same holds for an unresolved L-T cycle, whose older year is in scope.
             wmi_rec = decoder._resolve_wmi(vin)
-            if decoder._resolve_year(vin, wmi_rec)[0] is not None:
+            year = decoder._resolve_year(vin, wmi_rec)[0]
+            if year is not None and not _YEAR_MIN <= year <= _YEAR_MAX:
                 continue
             decoded += 1
             row = decoder._resolve_engine(vin, wmi_rec["brand"], [])

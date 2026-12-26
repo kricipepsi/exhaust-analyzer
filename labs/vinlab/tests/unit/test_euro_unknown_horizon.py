@@ -19,8 +19,8 @@ from vinlab.overlay.horizon import _year_to_horizon
 
 # F20C2 not in vref.db, model year 2005, NATURALLY_ASPIRATED 2.0 L.
 NO_ROW_2005_VIN = "JHMAP11305S202318"
-# G15SF not in vref.db, model year 1995.
-NO_ROW_1995_VIN = "KLATF19T1SB604957"
+# G15SF not in vref.db, year code S (1995 or 2025).
+NO_ROW_CODE_S_VIN = "KLATF19T1SB604957"
 # Z5 not in vref.db, no model year (position 10 is "0").
 NO_YEAR_VIN = "JMZBA145201537959"
 # EJ20 row 1998-2010 euro4, model year 2003, HIGH with no flag on the shipped db.
@@ -80,11 +80,10 @@ def test_no_row_2005_takes_adaptive_from_year(vref_copy, monkeypatch):
     assert "euro_unknown" in flags
 
 
-def test_no_row_1995_stays_legacy(vref_copy, monkeypatch):
-    # PIN
-    dna, _ = _decode(vref_copy(), NO_ROW_1995_VIN, monkeypatch)
-    assert dna.resolved_horizon == Horizon.LEGACY
-    assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT
+def test_no_row_code_s_raises_year_out_of_scope(vref_copy):
+    # T-AUD-1331: code S is 1995 or 2025 and no row covers it, so the era is not known (was HORIZON_LEGACY).
+    with pytest.raises(YearOutOfScopeError, match="Unresolved model-year cycle"):
+        vref_copy().decode_vin_payload(NO_ROW_CODE_S_VIN)
 
 
 def test_no_year_no_row_raises_year_out_of_scope(vref_copy):

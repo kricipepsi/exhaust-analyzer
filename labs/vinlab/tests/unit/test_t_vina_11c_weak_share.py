@@ -15,7 +15,7 @@ from vinlab.models import VinConfidence
 # AUDI ZZZ4B: engine AEB, 2.4 L V6/6, majority_share 0.230 (a VAG ZZZ filler key holds the model code only).
 AEB_VIN = "WAUZZZ4BZYN125879"
 # AUDI ZZZ8G: engine NG, 2.8 L V6/6, majority_share 0.286.
-NG_VIN = "WAUZZZ8GZNA003486"
+NG_VIN = "WAUZZZ8GZWA003486"
 WEAK_KEY = "AUDI_ZZZ4B"
 
 

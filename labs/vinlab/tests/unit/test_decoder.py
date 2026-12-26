@@ -13,7 +13,6 @@ from vinlab.decoder import (
     _is_non_petrol,
     pre_clean_vin,
 )
-from vinlab.overlay.horizon import _year_to_horizon
 
 
 class TestValidDecodes:
@@ -214,25 +213,23 @@ class TestDecoderLoading:
 
 class TestLYearDisambiguation:
     def test_l_year_legacy_wmi(self, decoder):
-        """VIN with vin[9]='L' and legacy WMI → resolves to 1990."""
+        """VIN with vin[9]='L', legacy WMI and no engine row → 1990 or 2020 is not known (T-AUD-1331)."""
         # WMI '101' has era_hint=legacy; vin[8]='Z' bypasses checksum
-        dna = decoder.decode_vin_payload("101ZZZZZZLZZZZZZZ")
-        assert dna.model_year == 1990
-        assert _year_to_horizon(dna.model_year) == "HORIZON_LEGACY"
+        with pytest.raises(YearOutOfScopeError, match="Unresolved model-year cycle"):
+            decoder.decode_vin_payload("101ZZZZZZLZZZZZZZ")
 
     def test_l_year_modern_wmi(self, decoder):
-        """VIN with vin[9]='L' and modern WMI → 1990 (2020 is outside the 1990-2010 scope)."""
+        """VIN with vin[9]='L', modern WMI and no engine row → 1990 or 2020 is not known (T-AUD-1331)."""
         # WMI '102' has era_hint=modern; vin[8]='Z' bypasses checksum
-        dna = decoder.decode_vin_payload("102ZZZZZZLZZZZZZZ")
-        assert dna.model_year == 1990
-        assert _year_to_horizon(dna.model_year) == "HORIZON_LEGACY"
+        with pytest.raises(YearOutOfScopeError, match="Unresolved model-year cycle"):
+            decoder.decode_vin_payload("102ZZZZZZLZZZZZZZ")
 
 
 class TestLowVolumeManufacturer:
     def test_low_volume_extended_wmi(self, decoder):
         """VIN with vin[2]='9' consults extended 6-char WMI (SAE J853)."""
         # WMI '109013' is the extended entry for '109' with pos 12-14='013'
-        dna = decoder.decode_vin_payload("109ZZZZZZLZ013ZZZ")
+        dna = decoder.decode_vin_payload("109ZZZZZZ5Z013ZZZ")
         assert dna.make == "Odom's Manufacturers"
 
 
@@ -379,9 +376,9 @@ class TestDbRowPath:
         assert dna.co_low_idle == 0.5
 
     def test_vin_with_vref_match_out_of_window(self, decoder):
-        """WBA4W9C5ZLYYYYYYY decodes as 1990, outside its engine row's window: the row is not applied."""
-        dna = decoder.decode_vin_payload("WBA4W9C5ZLYYYYYYY")
-        assert dna.model_year == 1990
+        """JF1BG5LJ4VG009089 decodes as 1997, outside its engine row's window (EJ20 1998-2010): the row is not applied."""
+        dna = decoder.decode_vin_payload("JF1BG5LJ4VG009089")
+        assert dna.model_year == 1997
         assert dna.confidence == "PARTIAL"
         assert dna.euro_emission_category is None
         assert dna.rated_rpm is None

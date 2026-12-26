@@ -605,7 +605,7 @@ class RobustVINDecoder:
         brand = wmi_record.get("brand", "")
 
         # 3. resolve model year
-        model_year, year_flag = self._resolve_year(vin, wmi_record)
+        model_year, _ = self._resolve_year(vin, wmi_record)
 
         # H2: year within supported scope — unknown year is not known to be in 1990-2010 (T-AUD-858)
         if model_year is None:
@@ -616,8 +616,6 @@ class RobustVINDecoder:
             raise YearOutOfScopeError(f"Year out of supported scope {_YEAR_MIN}-{_YEAR_MAX}")
 
         conf_flags: list[str] = []  # track confidence downgrades
-        if year_flag:
-            conf_flags.append(year_flag)
 
         # 4. resolve engine from VDS (may be None)
         engine_row = self._resolve_engine(vin, brand, conf_flags)
@@ -651,6 +649,10 @@ class RobustVINDecoder:
                 conf_flags.append("no_engine_code")
         elif "wmi_brand_missing" not in conf_flags and "vds_engine_weak" not in conf_flags:
             conf_flags.append("engine_not_in_csv")
+
+        # T-AUD-1331: a cyclic code L-T (1990-1996 or 2020-2026) holds only when the applied engine reference covers the year
+        if db_row is None and vin[9] in "LMNPRST":
+            raise YearOutOfScopeError("Unresolved model-year cycle")
 
         # H1: secondary petrol-only check against vref.db fuel_delivery_type
         if db_row is not None:

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import pytest
-from vinlab.decoder import _YEAR_MAX, _YEAR_MIN, VINDecodeError
+from vinlab.decoder import _YEAR_MAX, _YEAR_MIN, VINDecodeError, YearOutOfScopeError
 
 
 def test_scope_is_1990_to_2010():
@@ -10,8 +10,10 @@ def test_scope_is_1990_to_2010():
 
 
 @pytest.mark.parametrize("vin", ["101ZZZZZZLZZZZZZZ", "102ZZZZZZLZZZZZZZ"])
-def test_l_is_1990_for_every_era_hint(decoder, vin):
-    assert decoder.decode_vin_payload(vin).model_year == 1990
+def test_l_without_vref_row_raises_for_every_era_hint(decoder, vin):
+    # T-AUD-1331: 1990 or 2020, and no engine row decides
+    with pytest.raises(YearOutOfScopeError, match="Unresolved model-year cycle"):
+        decoder.decode_vin_payload(vin)
 
 
 @pytest.mark.parametrize("code,year", [("Y", 2000), ("1", 2001), ("9", 2009), ("A", 2010)])
@@ -25,11 +27,13 @@ def test_codes_after_2010_are_out_of_scope(decoder, code):
         decoder.decode_vin_payload(f"102ZZZZZZ{code}ZZZZZZZ")
 
 
-def test_l_is_1990_whatever_the_row_order(decoder, monkeypatch):
+def test_l_without_vref_row_raises_whatever_the_row_order(decoder, monkeypatch):
     reversed_rows = list(reversed(decoder.year_index["L"]))
     assert [r["calendar_year"] for r in reversed_rows] == ["2020", "1990"]
     monkeypatch.setitem(decoder.year_index, "L", reversed_rows)
-    assert decoder.decode_vin_payload("102ZZZZZZLZZZZZZZ").model_year == 1990
+    # the in-scope 1990 is still the candidate: 2020 would raise the "1990-2010" message (T-AUD-1331)
+    with pytest.raises(YearOutOfScopeError, match="Unresolved model-year cycle"):
+        decoder.decode_vin_payload("102ZZZZZZLZZZZZZZ")
 
 
 @pytest.mark.parametrize("code", list("BCDEFGHJK"))

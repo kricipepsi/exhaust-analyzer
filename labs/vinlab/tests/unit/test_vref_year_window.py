@@ -7,8 +7,8 @@ import pytest
 from vinlab.models import EuroEmissionCategory, VinConfidence
 
 OUT_OF_WINDOW = [
-    "JF1BG5LJ4SG009089",  # Subaru, decoded 1995, EJ20 row 1998-2010
-    "JF1GF8LJ4TG036967",  # Subaru, decoded 1996, EJ20 row 1998-2010
+    "JF1BG5LJ4VG009089",  # Subaru, decoded 1997, EJ20 row 1998-2010
+    "JF1GF8LJ4VG036967",  # Subaru, decoded 1997, EJ20 row 1998-2010
 ]
 
 
