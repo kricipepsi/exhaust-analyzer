@@ -105,7 +105,7 @@ def fake_resolve_returning(symptom_dna: SymptomDNA) -> Callable[..., SymptomDNA]
 
 @pytest.fixture(scope="session")
 def sample_vin() -> str:
-    return "VF1CB05CF25935016"
+    return "VF7SA5FR8AW511081"  # T-AUD-1299: VF1 position 10 gives no year
 
 
 @pytest.fixture(scope="session")

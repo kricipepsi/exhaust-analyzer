@@ -33,13 +33,15 @@ The review counted 12 broken tests; the measured count in a copy of `labs/vinlab
 ### Success criteria ###
 1. vinlab: `462 passed, 8 skipped`, no `failed` (HEAD `461 passed, 8 skipped`: minus 2 tests, 1 param and 3 fixtures, plus 7).
 2. wired `391 passed`; ui `214 passed`; v7 `Accuracy Cases: 128/270` (all equal to HEAD; measured in the rehearsal).
-3. Only the files of the patch change.
+3. dnalab `27 passed`, no skip (correction 1).
+4. Only the files of the patch and `labs/dnalab/tests/conftest.py` change.
 
 ### Verification ###
 ```bash
 cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe; export PYTHONDONTWRITEBYTECODE=1
 (cd labs/vinlab && timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q tests 2>&1 | tail -1)
 (cd apps/wired && timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
+(cd labs/dnalab && timeout -k 10 200 $PY -m pytest -p no:cacheprovider -q -rs tests 2>&1 | tail -1)
 (cd apps/ui && timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
 (cd apps/wired && timeout -k 10 290 $PY v7/run_suite.py 2>&1 | grep "Accuracy Cases")
 git status --porcelain
@@ -48,3 +50,9 @@ git status --porcelain
 ### Out of scope ###
 - Other WMIs with a high wrong-year rate after the row (`JMZ` 40.7 %, `3MZ`, `VNV`, `3MD`; review "Other"): not members of T-AUD-1211.
 - `VF6` is a Renault WMI that stays unguarded; no measurement of its position 10 exists.
+
+### Correction history ###
+- Correction 1 (2026-12-26, Opus 5.6 review REJECT, `recheck/codex/T-AUD-1299_review.md`): `labs/dnalab/tests/conftest.py:108`
+  `sample_vin` was `VF1CB05CF25935016`; `test_real_pipeline_smoke` catches `VINDecodeError` and skipped silently (27 passed -> 26 + 1
+  skipped). It is a decodable-fixture use under R2: now `VF7SA5FR8AW511081`; dnalab added to the Verification. Cowork re-derived it
+  (grep: no other fixture of the five WMIs in labs or apps tests) and measured `27 passed`.
