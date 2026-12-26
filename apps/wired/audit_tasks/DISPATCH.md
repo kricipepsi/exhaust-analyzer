@@ -16,15 +16,19 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
+| `T-AUD-1297` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | vin mode one owner 1297 |
 | `T-AUD-1318` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | simplify delete dead rules 1318 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
+**`T-AUD-1297` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — VINLab simplification G1 merged with DNALab simplification G3 and its review narrowing (reports `C:/4DApp/recheck/scratch/simp_vinlab_20261226/REPORT.md` § G1 and `simp_dnalab_20261226/REPORT.md` § G3
+  `repo\apps\wired\audit_tasks/T-AUD-1297_vin_mode_one_owner_1297(2).md`
+
 **`T-AUD-1318` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab simplification group G6 (report `C:/4DApp/recheck/scratch/simp_comlab_20261226/REPORT.md`, review `neon_review.md` there: CONFIRM).
   `repo\apps\wired\audit_tasks/T-AUD-1318_simplify_delete_dead_rules_1318(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1318
+- **2/5** — 2: T-AUD-1297, T-AUD-1318
