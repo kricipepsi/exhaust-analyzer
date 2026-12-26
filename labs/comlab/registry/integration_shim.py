@@ -230,11 +230,13 @@ _GDI_PRECONDITION: str = "gdi_equipped: true"  # RM-004 (rules/rich_mixture.json
 _GATING_KEY_GDI: str = "precondition:gdi_equipped"
 _GATING_KEY_NO_CATALYST: str = "has_catalyst:false"  # T-AUD-1093
 _GATING_KEY_VPWR: str = "control_module_voltage_v:out_of_band"
+_GATING_KEY_BLOCK_TEST: str = "block_test_passed:true"  # T-AUD-1281
 # T-AUD-1127: OEM running ranges start at 12.5-13.1 V (GM RVC) and 12.6 V (GM, accessories off); 12.0 V is below all
 _SUPPLY_LOW_V: float = 12.0
 # T-AUD-1132: OV-001 DEFINITIVE row in labs/comlab/registry/rules/overheating.json (wiki: OBD_VOCABULARY §23.1)
 _OVERHEAT_DEFINITIVE_C: float = 115.0
 _RAIL_SIGN: str = "an ECU supply outside 12.0-15.0 V (check battery and charging)"
+_BLOCK_TEST_SIGN: str = "a positive block test (combustion gases in the coolant)"  # T-AUD-1281
 _QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"  # mirrors comlab/core/perception_contradiction.py:45
 
 class ControlPlausibilityState(StrEnum):
@@ -1816,6 +1818,20 @@ def _rail_out_of_band(payload: dict[str, Any]) -> bool:
         return False
 
 
+def _block_test_positive(payload: dict[str, Any]) -> bool:
+    """True when gas_lab_output.block_test_passed is literally True (T-AUD-1281: mirrors ``_rail_out_of_band``)."""
+    gas = payload.get("gas_lab_output")
+    if gas is None:
+        return False
+    if hasattr(gas, "block_test_passed"):
+        val = getattr(gas, "block_test_passed")
+    elif isinstance(gas, dict):
+        val = gas.get("block_test_passed")
+    else:
+        return False
+    return val is True
+
+
 def _non_starter_gate(payload: dict[str, Any]) -> bool:
     """True when the routing directive marks a will_not_start session (wiki 07 RULE_LAB_SUPPRESSION).
 
@@ -2027,6 +2043,7 @@ class RegistryV2Router:
             return obs_raw if rule.fault_family is FaultFamily.INVALID_INPUT else obs
 
         non_starter_gate = _non_starter_gate(payload)
+        block_test_bad = _block_test_positive(payload)  # T-AUD-1281
         scored: list[tuple[Rule, float]] = []
         pruned_rules: list[dict[str, str]] = []
         for rule in self._rules:
@@ -2065,6 +2082,15 @@ class RegistryV2Router:
                         "rule_id": rule.rule_id,
                         "prune_reason": _PRUNE_REASON_FAMILY_GATE,
                         "failed_gating_key": _GATING_KEY_VPWR,
+                    }
+                )
+                continue
+            if block_test_bad and rule.fault_family is FaultFamily.NO_FAULT:  # T-AUD-1281
+                pruned_rules.append(
+                    {
+                        "rule_id": rule.rule_id,
+                        "prune_reason": _PRUNE_REASON_FAMILY_GATE,
+                        "failed_gating_key": _GATING_KEY_BLOCK_TEST,
                     }
                 )
                 continue
@@ -2109,9 +2135,11 @@ class RegistryV2Router:
             reported,
             payload,
             non_starter_gate,
-            _reads_healthy(obs) and not rail_bad,
+            _reads_healthy(obs) and not rail_bad and not block_test_bad,
             stored_codes,
-            _open_signs(obs) + ((_RAIL_SIGN,) if rail_bad else ()),
+            _open_signs(obs)
+            + ((_RAIL_SIGN,) if rail_bad else ())
+            + ((_BLOCK_TEST_SIGN,) if block_test_bad else ()),
         )
         return out, diagnostics
 
