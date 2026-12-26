@@ -14,7 +14,6 @@ implements:
   - "labs/gaslab/gaslab/dna_view.py"
   - "labs/gaslab/gaslab/process.py"
   - "labs/gaslab/gaslab/family_map.py"
-  - "labs/gaslab/gaslab/ranking.py"
   - "labs/gaslab/gaslab/data/gas_lab_ontology.yaml"
 consumers:
   - "comlab: labs/comlab/comlab/core/fault_atlas_router.py chemical_state routing"
@@ -62,12 +61,11 @@ gaslab/
 ├── dna_view.py          — GasLabDnaView input model (13 fields)
 ├── process.py           — public entry point + GasLabContext
 ├── family_map.py        — ChemicalSignature → canonical fusion family (local mirror)
-├── ranking.py           — GASLabSimple top-3 ranking (NOT on the process() path)
 └── data/
     └── gas_lab_ontology.yaml
 ```
 
-`family_map.py` and `ranking.py` exist in the package but are **not** invoked by `process()`. `ranking.py` is the out-of-scope GASLabSimple top-3 path: `rank_candidates` scores every surviving candidate by match type (definitive, specific, catch-all, fallback), clamps it with the 12-entry `_CEILING` table (match type × DNA confidence tier HIGH / PARTIAL / NONE, 0.90 down to 0.33, `GAS_WIKI §10.5`), and `classify_top3` keeps the first three (T-AUD-16); `family_map.SIGNATURE_TO_FAMILY` is a COMLab-facing convenience mirror used by `test_family_map.py`, not by classification.
+`family_map.py` exists in the package, but `process()` does not call it. `family_map.SIGNATURE_TO_FAMILY` is a COMLab-facing convenience mirror used by `test_family_map.py`, not by classification. The GASLabSimple top-3 path (`ranking.py`) was removed in T-AUD-1287.
 
 ---
 
@@ -190,7 +188,7 @@ sample_validity(reading) → SampleValidity:
 | `target_lambda_v112` | `Optional[float]` | `[0.5, 2.5]` | certified CoC λ centre; `_coc_adjust_normal_bounds` NORMAL λ window `[v112±0.005]` |
 | `co_low_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC idle CO ceiling; NORMAL CO max |
 | `co_high_idle` | `Optional[float]` | `[0, 15]` | per-vehicle CoC 2500 RPM CO ceiling; read by no rule (the CAM_MAP rich-CO floor is the fixed 1.5 %, T-GASA-57) |
-| `confidence` | `str` | default `"NONE"` | not a payload field; on the `process()` path gates only the CoC overrides (`co_low_idle`, `target_lambda_v112`; T-GASA-6); off that path `ranking.py` reads it for the ceiling tier (T-AUD-16) |
+| `confidence` | `str` | default `"NONE"` | not a payload field; on the `process()` path gates only the CoC overrides (`co_low_idle`, `target_lambda_v112`; T-GASA-6) |
 
 > Changes from v1: `target_lambda_low` + `target_lambda_high` collapsed to the single `target_lambda_v112`; `co_high_idle` added; `secondary_air_equipped` removed (no consumer).
 
@@ -301,8 +299,8 @@ tests/
 ├── conftest.py
 ├── test_cases.py
 ├── fixtures/        descriptor.py, synthetic_grid.py, test_synthetic_grid_probes.py
-├── unit/            test_brettschneider, test_classify_top3, test_contracts, test_dna_view,
-│                    test_family_map, test_ontology, test_process, test_rank_candidates,
+├── unit/            test_brettschneider, test_contracts, test_dna_view,
+│                    test_family_map, test_ontology, test_process,
 │                    test_resolution, test_rule_engine, test_rule_engine_reachability,
 │                    test_t_p8_7_hc_discriminator, test_validators, test_validity_gates
 └── generative/      test_boundary, test_combinatorial, test_fuzz, test_noise, test_overlap
@@ -317,7 +315,6 @@ tests/
 | `unit/test_rule_engine_reachability.py` | every one of the 34 signatures reachable by some input |
 | `unit/test_resolution.py` | overlaps, GDI vs non-GDI, RPM-differential cam/lean/mechanical/catalyst separation |
 | `unit/test_t_p8_7_hc_discriminator.py` | HC-direction discriminator for the timing/misfire family |
-| `unit/test_classify_top3.py`, `unit/test_rank_candidates.py` | GASLabSimple ranking path (out-of-scope module) |
 | `unit/test_family_map.py` | 34-signature → family map exhaustive + family vocabulary |
 | `unit/test_process.py` | end-to-end payload round-trip (idle and idle+high-idle) |
 | `unit/test_dna_view.py` | 13 required/optional fields, frozen, validation errors |
