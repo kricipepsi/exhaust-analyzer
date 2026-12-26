@@ -17,7 +17,6 @@ from gaslab.brettschneider import lambda_chem
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import _signature_matches, classify
 
 _IDLE = EngineStateBucket.STABILIZED_IDLE
@@ -101,11 +100,9 @@ def test_e_r1_bound_edges(ontology: dict, fault: str, gas: str, side: str, edge:
 @_SENSORS
 def test_f_low_hc_high_co_at_lambda_above_one_is_not_rich_misfire(ontology: dict, dna: GasLabDnaView) -> None:
     """(f) HC 300 <= 1000, CO 6.0 % (above the INCOMPLETE_COMBUSTION box), lambda 1.005: bound matching drops
-    RICH_MISFIRE in classify() and in rank_candidates() alike (correction 1 S2)."""
+    RICH_MISFIRE in classify() (correction 1 S2)."""
     reading = GasReading(hc=300, co=6.0, co2=6.0, o2=4.5, nox=30)
     assert 1.0 <= lambda_chem(reading) < 1.19
     chem, validity = classify(reading, dna, _IDLE, ontology)
     assert validity == SampleValidity.VALID
     assert chem != ChemicalSignature.RICH_MISFIRE
-    ranked = rank_candidates(reading, dna, _IDLE, ontology)
-    assert ChemicalSignature.RICH_MISFIRE not in [candidate.signature for candidate in ranked]

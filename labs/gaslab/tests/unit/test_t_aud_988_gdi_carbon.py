@@ -14,7 +14,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import _signature_matches, classify
 
 _GDI_CARBON = ChemicalSignature.GDI_INTAKE_VALVE_CARBON
@@ -99,20 +98,3 @@ def test_e_r1_bound_edges(ontology: dict, gas: str, side: str, expected: float, 
     assert edge == expected
     assert _signature_matches(signature, {**_INSIDE, gas: edge})
     assert not _signature_matches(signature, {**_INSIDE, gas: edge + step})
-
-
-_PARITY_CASES = [
-    ("a", _CLOSED_LOOP, None),
-    ("b", _MISFIRE, _CLEARING_HIGH),
-    ("c", _MISFIRE, None),
-    ("d", _MISFIRE, _MISFIRE),
-]
-
-
-@pytest.mark.parametrize("fuel", ["GDI", "PORT_INJECTION"])
-@pytest.mark.parametrize(("case", "reading", "reading_high"), _PARITY_CASES, ids=[c[0] for c in _PARITY_CASES])
-def test_f_rank_candidates_agrees_with_classify(
-    ontology: dict, fuel: str, case: str, reading: GasReading, reading_high: GasReading | None
-) -> None:
-    ranked = rank_candidates(reading, _dna(fuel), _IDLE, ontology, reading_high=reading_high)
-    assert ranked[0].signature == _classify(ontology, fuel, reading, reading_high), case

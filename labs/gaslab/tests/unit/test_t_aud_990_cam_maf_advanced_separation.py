@@ -17,7 +17,6 @@ from gaslab.brettschneider import lambda_chem
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 
 _DNA = GasLabDnaView(
@@ -43,9 +42,13 @@ _HIGH = {
 }
 _MAF = ChemicalSignature.CAM_TIMING_RETARDED_MAF
 _ADV = ChemicalSignature.CAM_TIMING_ADVANCED
-_EXPECTED = {None: _ADV, "maf": _MAF, "adv": _ADV, "both": _ADV}  # rank_candidates order
-# T-AUD-1058: classify emits the direction-neutral state on the idle-only reading; the rank order is unchanged.
-_EXPECTED_CLASSIFY = _EXPECTED | {None: ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN}
+# T-AUD-1058: classify emits the direction-neutral state on the idle-only reading.
+_EXPECTED_CLASSIFY = {
+    None: ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN,
+    "maf": _MAF,
+    "adv": _ADV,
+    "both": _ADV,
+}
 
 
 @pytest.fixture(scope="module")
@@ -70,5 +73,3 @@ def test_high_idle_behaviour_separates_the_pair(ontology: dict, high: str | None
     reading_high = _HIGH[high] if high else None
     chem, _ = classify(_IDLE, _DNA, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high)
     assert chem == _EXPECTED_CLASSIFY[high]
-    ranked = rank_candidates(_IDLE, _DNA, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high)
-    assert ranked[0].signature == _EXPECTED[high]

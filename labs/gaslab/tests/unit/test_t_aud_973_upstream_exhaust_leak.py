@@ -17,7 +17,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import classify_top3, rank_candidates
 from gaslab.rule_engine import classify
 
 
@@ -70,16 +69,6 @@ def test_r4a_upstream_leak_with_positive_trim(ontology: dict, reading: GasReadin
     )
     assert sig is ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM
     assert validity is SampleValidity.VALID
-
-    ranked = rank_candidates(
-        reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, fuel_trim=15.0
-    )
-    assert ranked[0].signature is ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM
-
-    top3 = classify_top3(
-        reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, fuel_trim=15.0
-    )
-    assert top3[0][0] == "exhaust_leak"
 
 
 @pytest.mark.parametrize("trim", [10.0, 15.0, 25.0])

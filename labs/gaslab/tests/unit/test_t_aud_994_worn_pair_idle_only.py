@@ -7,7 +7,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 
 
@@ -47,12 +46,8 @@ def test_a_idle_only_overlap_keeps_worn_engine(ontology: dict, reading: GasReadi
     """R3(a): idle-only overlap of WORN_ENGINE and WORN_VALVE_SEALS keeps WORN_ENGINE."""
     dna = _dna()
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    ranked = rank_candidates(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    ranked_sigs = [c.signature for c in ranked]
 
     assert chem == ChemicalSignature.WORN_ENGINE
-    assert ranked_sigs[0] == ChemicalSignature.WORN_ENGINE
-    assert ChemicalSignature.WORN_VALVE_SEALS not in ranked_sigs
 
 
 def test_b_worn_valve_seals_with_2500_rpm_reading_still_holds(ontology: dict) -> None:

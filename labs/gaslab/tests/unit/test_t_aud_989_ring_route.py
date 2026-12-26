@@ -13,7 +13,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 from gaslab.validity_gates import sample_validity
 
@@ -98,10 +97,3 @@ def test_i_invalid_high_reading_is_no_rise_evidence(ontology: dict) -> None:
 def test_lone_high_idle_route_keeps_its_band(ontology: dict, case: str, is_rings: bool) -> None:
     chem, _ = classify(_LONE_HIGH[case], _dna(), _HIGH_IDLE, ontology)
     assert (chem == _RINGS) is is_rings
-
-
-@pytest.mark.parametrize("case", ["a", "b", "e", "f", "f2"])
-def test_h_rank_candidates_agrees_with_classify(ontology: dict, case: str) -> None:
-    idle, high, trim = _PAIRS[case]
-    ranked = rank_candidates(idle, _dna(), _IDLE, ontology, reading_high=high, fuel_trim_high=trim)
-    assert ranked[0].signature == _classify(ontology, case)
