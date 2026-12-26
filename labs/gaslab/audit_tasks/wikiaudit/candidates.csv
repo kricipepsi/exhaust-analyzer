@@ -91,7 +91,7 @@ C0089,wiki/01_role_boundaries_dna_ingestion.md,110,6bf9584590,,| `altitude_band`
 C0090,wiki/01_role_boundaries_dna_ingestion.md,111,ad79caf919,NON_DOMAIN,| `confidence` | `vin_dna.confidence` | gates limited-scope fallback (→ GASWIKI-10) |
 C0091,wiki/01_role_boundaries_dna_ingestion.md,113,c09ececb7b,NON_DOMAIN,"Code-side type lives in `gaslab/dna_view.py` (`GasLabDnaView`); the composition's `_build_gas_dna_view` builds it. The two proposed v2 fields (`fuel_type`, `altitude_band`) are context-only — see GASWIKI-02 §2.8 for why neither relaxes any gate."
 C0092,wiki/01_role_boundaries_dna_ingestion.md,115,da636f05fe,NON_DOMAIN,## 1.5 DNA-gated ingestion model {#CONCEPT_DNA_GATED_INGESTION}
-C0093,wiki/01_role_boundaries_dna_ingestion.md,119,53dbe67461,,"**Consequence for GASLab.** GASLab does **not** maintain its own per-vehicle physical-bound table. It assumes incoming readings sit within the analyser measurement envelope (HC 0–20 000 ppm, CO 0–15 %, CO₂ 0–22 %, O₂ 0–22 %, NOₓ 0–5 000 ppm). What GASLab still owns:"
+C0093,wiki/01_role_boundaries_dna_ingestion.md,119,e5be3be5aa,,"**Consequence for GASLab.** GASLab does **not** maintain its own per-vehicle physical-bound table. It assumes incoming readings sit within the analyser measurement envelope (HC 0–30 000 ppm, CO 0–15 %, CO₂ 0–22 %, O₂ 0–22 %, NOₓ 0–5 000 ppm). What GASLab still owns:"
 C0094,wiki/01_role_boundaries_dna_ingestion.md,121,16b65da48a,NON_DOMAIN,"- **chemistry-level validity gates** — the Exhaust Gas Triangle and dilution screen (→ GATE_TRIANGLE, GATE_DILUTION in GASWIKI-04). These are physics, not vehicle-specific."
 C0095,wiki/01_role_boundaries_dna_ingestion.md,122,e57589fd91,,- **internal sanity rails** — values that pass the UI bound but are chemically impossible (e.g. CO > 12 % at idle with valid CO₂) raise `SAMPLE_INVALID`.
 C0096,wiki/01_role_boundaries_dna_ingestion.md,124,1af69d07a7,,**What it replaces.** The old static `physical_sensor_bounds.json` pattern (no DNA awareness) is gone; the blindspot it caused (e.g. RPM allowed 0–8000 regardless of redline) is resolved at the UI before any value reaches GASLab.
@@ -887,7 +887,7 @@ C0888,docs/GAS_VOCABULARY.md,47,d124aef66d,NON_DOMAIN,| **UK MOT (catalyst-equip
 C0889,docs/GAS_VOCABULARY.md,48,58f7642a0c,,| **BAR Two-Speed Idle (SAE J1667)** | 2500-RPM test point | RPM bucket alignment with `OBD_VOCABULARY.md` §3 |
 C0890,docs/GAS_VOCABULARY.md,52,6fc803de7a,NON_DOMAIN,## 2. Canonical gas identifiers
 C0891,docs/GAS_VOCABULARY.md,56,86a5928686,,| 4DLab canonical name | Description | Unit | Range (analyser envelope) | Source |
-C0892,docs/GAS_VOCABULARY.md,58,d41e761438,,| `gas_hc` | Hydrocarbons (unburned fuel) | ppm | 0 – 20 000 | NDIR ~3.4 µm |
+C0892,docs/GAS_VOCABULARY.md,58,5e50734276,,| `gas_hc` | Hydrocarbons (unburned fuel) | ppm | 0 – 30 000 | NDIR ~3.4 µm |
 C0893,docs/GAS_VOCABULARY.md,59,b93e527cd5,,| `gas_co` | Carbon monoxide (partial oxidation) | vol % | 0 – 15 | NDIR ~4.7 µm |
 C0894,docs/GAS_VOCABULARY.md,60,0f7ba1215f,,| `gas_co2` | Carbon dioxide (complete combustion) | vol % | 0 – 22 | NDIR ~4.3 µm |
 C0895,docs/GAS_VOCABULARY.md,61,30c071daca,,"| `gas_o2` | Oxygen (free, un-reacted) | vol % | 0 – 22 | Electrochemical / paramagnetic |"
@@ -1107,13 +1107,13 @@ C1109,docs/GAS_VOCABULARY.md,531,05ad8d290f,,"""high_idle_nox"":    45,         
 C1110,docs/GAS_VOCABULARY.md,532,33fc5b9410,,"""high_idle_lambda"": 0.99               // dimensionless, optional"
 C1111,docs/GAS_VOCABULARY.md,536,ef876c577f,NON_DOMAIN,### 12.1 Pydantic schema (proposed for `gaslab/schemas.py`)
 C1112,docs/GAS_VOCABULARY.md,545,26b3e5e039,,"gas_co:          float = Field(..., ge=0.0, le=15.0)"
-C1113,docs/GAS_VOCABULARY.md,546,1004b723fe,,"gas_hc:          int   = Field(..., ge=0,  le=20_000)"
+C1113,docs/GAS_VOCABULARY.md,546,342b1878c9,,"gas_hc:          int   = Field(..., ge=0,  le=30_000)"
 C1114,docs/GAS_VOCABULARY.md,547,e5d3833d87,,"gas_co2:         float = Field(..., ge=0.0, le=22.0)"
 C1115,docs/GAS_VOCABULARY.md,548,c98a7da820,,"gas_o2:          float = Field(..., ge=0.0, le=22.0)"
 C1116,docs/GAS_VOCABULARY.md,549,0c743793b6,,"gas_nox:         int   = Field(..., ge=0,  le=5_000)"
 C1117,docs/GAS_VOCABULARY.md,550,fabca277bf,,"lambda_chem:     float = Field(..., ge=0.5, le=2.5)"
 C1118,docs/GAS_VOCABULARY.md,552,b4d5bf2b35,,"lambda_measured: float | None = Field(default=None, ge=0.5, le=2.0)  # optional directly-measured analyser λ"
-C1119,docs/GAS_VOCABULARY.md,553,6dd1a34448,,"high_idle_hc:     Optional[int]   = Field(default=None, ge=0, le=20_000)"
+C1119,docs/GAS_VOCABULARY.md,553,1970da64e3,,"high_idle_hc:     Optional[int]   = Field(default=None, ge=0, le=30_000)"
 C1120,docs/GAS_VOCABULARY.md,554,3d953f61d4,,"high_idle_co:     Optional[float] = Field(default=None, ge=0.0, le=15.0)"
 C1121,docs/GAS_VOCABULARY.md,555,d511cd4c9f,,"high_idle_co2:    Optional[float] = Field(default=None, ge=0.0, le=22.0)"
 C1122,docs/GAS_VOCABULARY.md,556,ade0ccf2cf,,"high_idle_o2:     Optional[float] = Field(default=None, ge=0.0, le=22.0)"
