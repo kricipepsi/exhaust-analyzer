@@ -382,7 +382,8 @@ def test_mild_valve_seals_keep_verdict_when_2500_confirms(ontology: dict) -> Non
     confirmed = classify(
         reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology, reading_high=reading_high
     )
-    assert idle_only == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
+    # T-AUD-1160: idle-only names no wear part; 2500 RPM confirmation still routes to WORN_VALVE_SEALS.
+    assert idle_only == (ChemicalSignature.UNCLASSIFIED, SampleValidity.VALID)
     assert confirmed == (ChemicalSignature.WORN_VALVE_SEALS, SampleValidity.VALID)
 
 
@@ -439,15 +440,12 @@ def test_t_aud_637_seal_idle_co2_band_is_valid_valve_seals(ontology: dict) -> No
 
 
 def test_t_aud_635_severe_idle_band_idle_only_stays_mechanical_wear(ontology: dict) -> None:
-    """T-AUD-635: idle-only HC 400 at the seal vector is a mechanical-wear verdict, not cam timing."""
-    from gaslab.family_map import SIGNATURE_TO_FAMILY
-
+    """T-AUD-635, T-AUD-1160: idle-only HC 400 at the seal vector is UNCLASSIFIED (no wear part, not cam timing)."""
     reading = _reading(
         hc=400, co=0.2, co2=14.0, o2=0.2, nox=50,  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS idle HC 300-500
     )
     chem, validity = classify(reading, _dna(), EngineStateBucket.STABILIZED_IDLE, ontology)
-    assert validity == SampleValidity.VALID
-    assert SIGNATURE_TO_FAMILY[chem] == "mechanical_wear", chem
+    assert (chem, validity) == (ChemicalSignature.UNCLASSIFIED, SampleValidity.VALID), (chem, validity)
 
 
 def test_poa_routes_to_worn_piston_rings_on_rising_hc_loaded_co(ontology: dict) -> None:

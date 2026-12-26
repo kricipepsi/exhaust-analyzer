@@ -52,7 +52,7 @@ _HARD_SIGNATURES: list[tuple[str, dict[str, object] | None]] = [
     ("FLAT_CAMSHAFT", None),                       # wiki: GAS_WIKI §7.17
     ("VACUUM_REGULATOR_DIAPHRAGM_RUPTURE", None),  # wiki: GAS_WIKI §7.19 — needs NON_GDI
     ("WORN_ENGINE", None),                          # wiki: GAS_WIKI §7.16
-    ("WORN_VALVE_SEALS", None),                     # wiki: GAS_WIKI §7.21
+    # T-AUD-1160: WORN_VALVE_SEALS removed (edge probes are idle-only; dual-idle test covers the leaf).
     ("INCOMPLETE_COMBUSTION", None),                # wiki: GAS_WIKI §7.31 — compression-loss partial combustion
 ]
 

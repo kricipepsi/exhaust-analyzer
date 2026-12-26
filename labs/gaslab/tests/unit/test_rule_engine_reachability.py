@@ -245,6 +245,19 @@ def _collect_reachable(
     chem, _ = classify(gdi_carbon_probe, dna_variants[1], engine_state, ontology, reading_high=gdi_carbon_high)
     seen.add(chem.value)
 
+    # High-idle-gated: WORN_VALVE_SEALS and WORN_PISTON_RINGS (T-AUD-1160). Idle-only samples name neither wear part;
+    # dual-idle probes with a VALID 2500 RPM reading and WIDEBAND DNA reach both leaves.
+    wear_dna = _dna(upstream_o2_type="WIDEBAND")
+    valve_seals_probe = GasReading(hc=500, co=0.9, co2=13.0, o2=0.2, nox=50)
+    valve_seals_high = GasReading(hc=30, co=0.15, co2=15.2, o2=0.1, nox=50)
+    chem, _ = classify(valve_seals_probe, wear_dna, engine_state, ontology, reading_high=valve_seals_high)
+    seen.add(chem.value)
+
+    piston_rings_probe = GasReading(hc=120, co=0.15, co2=14.0, o2=0.2, nox=50)
+    piston_rings_high = GasReading(hc=350, co=0.8, co2=13.0, o2=0.50, nox=50)
+    chem, _ = classify(piston_rings_probe, wear_dna, engine_state, ontology, reading_high=piston_rings_high)
+    seen.add(chem.value)
+
     # Trim-gated: EXHAUST_AIR_LEAK_UPSTREAM (T-AUD-973, GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK 963-Q14).
     # Fires in _definitive_match only with fuel_trim >= +10 % and hc <= rich_ndir_hc_min.
     upstream_leak_probe = GasReading(hc=350, co=3.5, co2=11.0, o2=2.5, nox=30)
