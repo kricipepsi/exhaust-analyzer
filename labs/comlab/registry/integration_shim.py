@@ -1061,6 +1061,9 @@ _RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
 # T-AUD-1105: MW-001 (worn rings, HC from 200 ppm); idle HC of real ring wear can be lower when it climbs at 2500 rpm.
 _OWN_ROW_RULES = frozenset({"CT-008", "MW-001"})
 
+# T-AUD-1137: rules whose stored DTC alone names no located fault without chemistry or OBD signal evidence.
+_CODE_ALONE_NOT_ENOUGH: frozenset[str] = frozenset({"EL-002"})
+
 _CAM_GAS_STATES = frozenset(
     {
         ChemistryState.CAM_TIMING_RETARDED_MAF,
@@ -1257,9 +1260,19 @@ def _reads_healthy(obs: _Observation) -> bool:
     )
 
 
+def _has_signal_evidence(rule: Rule, obs: _Observation) -> bool:
+    """T-AUD-1137: True when any chemistry or OBD row of ``rule`` is satisfied (a code alone is not enough)."""
+    return any(_check_chemistry_evidence(ev, obs) for ev in rule.chemistry_evidence) or any(
+        not ev.absent_ok and _check_obd_evidence(ev, obs) for ev in rule.obd_evidence
+    )
+
+
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
     if rule.rule_id == "NF-001" and (_trims_contradict_health(obs) or _health_contradicted(obs)):
+        return None
+    # T-AUD-1137: a stored code alone names no located fault without chemistry or OBD signal evidence
+    if rule.rule_id in _CODE_ALONE_NOT_ENOUGH and not _has_signal_evidence(rule, obs):
         return None
     # T-AUD-1085: a high trim is only the ECU's belief; rich measured gas rules out a lean-gas fault
     if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):

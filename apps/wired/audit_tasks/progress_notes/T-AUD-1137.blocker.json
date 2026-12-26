@@ -1,0 +1,40 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1137",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1137_logic_fix_p2096_alone_names_no_located_leak_1137(2).md",
+  "date": "2026-12-26",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R1 adds _CODE_ALONE_NOT_ENOUGH: frozenset[str] = frozenset({\"EL-002\"}) to integration_shim.py, which triggers AST gate test_t_aud_1116_shim_conditions_named.py because labs/comlab/registry/rules/exhaust_leak.json lacks \"shim_conditions\": [\"_CODE_ALONE_NOT_ENOUGH\"] on EL-002 and is not in Files to touch.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1137_logic_fix_p2096_alone_names_no_located_leak_1137(2).md:50",
+      "task_says": "- **R1 Code.** In the shim add `_CODE_ALONE_NOT_ENOUGH: frozenset[str] = frozenset({\"EL-002\"})` and a pure `_has_signal_evidence(rule, obs) -> bool` (any chemistry row or any OBD row of the rule satisfied, through `_check_chemistry_evidence` and `_check_obd_evidence`). In `_score_rule`, with the other early returns: a rule in the set without signal evidence returns `None`. Docstrings name T-AUD-1137.",
+      "tree_says": "labs/comlab/registry/tests/test_t_aud_1116_shim_conditions_named.py:32-34 asserts in_files == _named_in_shim(); labs/comlab/registry/rules/exhaust_leak.json EL-002 has no shim_conditions key and is absent from ### Files to touch ###.",
+      "settling_command": "cd labs/comlab && C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q registry/tests/test_t_aud_1116_shim_conditions_named.py",
+      "settling_output": "FAILED registry/tests/test_t_aud_1116_shim_conditions_named.py::test_rule_files_name_their_shim_conditions\nRight contains 1 more item:\n{'EL-002': ['_CODE_ALONE_NOT_ENOUGH']}\n(full labs/comlab suite: 1 failed, 1698 passed, 5 skipped in 14.06s)",
+      "severity": "soft",
+      "chosen_interpretation": "Implemented R1 literally without modifying out-of-scope labs/comlab/registry/rules/exhaust_leak.json and without obfuscating \"EL-002\" from the AST check. Cowork can add \"shim_conditions\": [\"_CODE_ALONE_NOT_ENOUGH\"] to EL-002 in exhaust_leak.json on promote so Step 2 passes with zero rework of accepted output.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline git/preconditions/import/probe.py checks on BASE aad4b072",
+    "Authored labs/comlab/registry/tests/test_t_aud_1137_code_alone_not_enough.py and confirmed Red gate (2 failed, 2 passed on BASE)",
+    "Implemented R1 in labs/comlab/registry/integration_shim.py (_CODE_ALONE_NOT_ENOUGH, _has_signal_evidence, early return in _score_rule)",
+    "Inner loop passed (py_compile exit 0, ruff check exit 0, ruff --select S clean on shim, pyright 0 errors in touched lines)",
+    "Verification step 1 (4 passed), step 2 (1698 passed, 5 skipped, 1 failed solely on test_t_aud_1116_shim_conditions_named), step 5 (gone 0 on all 3 registers), step 6 (49 passed), step 9 (P1 after met)"
+  ],
+  "not_done": [
+    "Add \"shim_conditions\": [\"_CODE_ALONE_NOT_ENOUGH\"] to EL-002 in labs/comlab/registry/rules/exhaust_leak.json (outside Files to touch; Cowork on promote)"
+  ],
+  "cheats_declined": [
+    "Did not edit out-of-scope labs/comlab/registry/rules/exhaust_leak.json",
+    "Did not obfuscate or construct \"EL-002\" dynamically to bypass test_t_aud_1116_shim_conditions_named.py"
+  ],
+  "dispatch_rounds_spent": 1
+}
