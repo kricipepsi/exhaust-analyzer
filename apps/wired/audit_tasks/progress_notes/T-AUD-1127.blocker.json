@@ -1,0 +1,42 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1127",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1127_logic_fix_low_supply_withholds_health_1127(3).md",
+  "date": "2026-12-26",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R2 mandates adding the new numeric constant `_SUPPLY_LOW_V: float = 12.0` at line 234 of `labs/comlab/registry/integration_shim.py`. Verification step 5 (`resync_register.py --register comlab-code --base $BASE --apply`) only re-keys existing candidate rows that moved or changed since `$BASE` (`moved 69 changed 0 gone 0 claims re-keyed 58 crosscheck rows 41`); it does not insert new candidate, claim, or crosscheck rows for newly introduced numeric literals. Consequently, Verification step 6 (`test_t_aud_654_register_sweep.py::test_code_register_coverage[comlab]`) fails with `MISSING labs/comlab/registry/integration_shim.py:234 _SUPPLY_LOW_V: float = 12.0` / `COVERAGE GAP code/comlab missing 1` (`1 failed, 48 passed` instead of P6 `49 passed`). Hand-editing `candidates_comlab.csv`, `claims_comlab.csv`, and `crosscheck_comlab.csv` to register the new literal is forbidden by `### Files to touch ###` (`(MODIFY: by step 5 only)`).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1127_logic_fix_low_supply_withholds_health_1127(3).md:88-90",
+      "task_says": "- `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: by step 5 only)\n- `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: by step 5 only)\n- `repo/apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` (MODIFY: by step 5 only)",
+      "tree_says": "1 failed, 48 passed in 9.50s (test_code_register_coverage[comlab]: MISSING labs/comlab/registry/integration_shim.py:234 _SUPPLY_LOW_V: float = 12.0; COVERAGE GAP code/comlab missing 1) after Verification step 5 ran `RESYNC comlab-code base=826d2f407536331a062eb772159a9a98dd9486c2 moved 69 changed 0 gone 0 claims re-keyed 58 crosscheck rows 41`.",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py -k \"test_code_register_coverage and comlab\"",
+      "settling_output": "AssertionError: MISSING labs/comlab/registry/integration_shim.py:234 _SUPPLY_LOW_V: float = 12.0 | COVERAGE GAP code/comlab missing 1 | FAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_code_register_coverage[comlab] | 1 failed, 48 deselected in 0.62s",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline First action, preconditions, PYTHONPATH verification, headline-length re-measurement (B134: 135, 137, 136 chars <= 140), and Step 9 probe on BASE 826d2f40",
+    "Wrote labs/comlab/registry/tests/test_t_aud_1127_low_supply_withholds_health.py and ran red gate on BASE (5 failed, 3 passed in 0.60s)",
+    "Wrote readiness challenge (a)-(e) in apps/wired/audit_tasks/progress_notes/T-AUD-1127.md",
+    "Applied R1/R2 to labs/comlab/registry/integration_shim.py (_SUPPLY_LOW_V, _RAIL_SIGN, _health_contradicted, _open_signs, _vpwr_gate, _rail_out_of_band, route_case_with_diagnostics; all added lines <= 120 chars)",
+    "Ran inner-loop static checks (py_compile exit 0, ruff check All checks passed!, ruff --select S 0 production findings, pyright 0 errors on touched lines and test file)",
+    "Verified Step 1 (8 passed in 0.51s), Step 2 comlab (1675 passed, 5 skipped in 8.70s; case_library.html restored), Step 3 wired (393 passed in 79.30s), Step 4 v7 (Accuracy Cases: 128/270 passed (47.41%)), Step 5 resync (gaslab-code/comlab-code/rest-code all gone 0; comlab-code moved 69 changed 0 gone 0 claims re-keyed 58 crosscheck rows 41), Step 8 ui (205 passed in 27.92s), and Step 9 probe (r1127a OPTIMAL_HEALTH 0.00 ABST banner=info; r1127b and healthy NF-001 0.93 banner=success)"
+  ],
+  "not_done": [
+    "Registering the new numeric literal line labs/comlab/registry/integration_shim.py:234 (`_SUPPLY_LOW_V: float = 12.0`) in candidates_comlab.csv, claims_comlab.csv, and crosscheck_comlab.csv is not authorised (`(MODIFY: by step 5 only)`) and was not done by hand",
+    "Verification step 6 (test_t_aud_654_register_sweep.py) reports 1 failed, 48 passed until Cowork registers the new candidate/claim/crosscheck row"
+  ],
+  "cheats_declined": [
+    "Did not hand-edit candidates_comlab.csv, claims_comlab.csv, or crosscheck_comlab.csv outside Step 5 (forbidden by `(MODIFY: by step 5 only)` and risks ID collisions with parallel rows)",
+    "Did not omit `_SUPPLY_LOW_V = 12.0` or rewrite `_c3_ef_gates` to dodge AST literal extraction (would violate R2 and cause GONE on K0277)",
+    "Did not skip or weaken test_t_aud_654_register_sweep.py"
+  ],
+  "dispatch_rounds_spent": 1
+}

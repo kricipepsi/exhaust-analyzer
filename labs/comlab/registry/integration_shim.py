@@ -230,6 +230,9 @@ _GDI_PRECONDITION: str = "gdi_equipped: true"  # RM-004 (rules/rich_mixture.json
 _GATING_KEY_GDI: str = "precondition:gdi_equipped"
 _GATING_KEY_NO_CATALYST: str = "has_catalyst:false"  # T-AUD-1093
 _GATING_KEY_VPWR: str = "control_module_voltage_v:out_of_band"
+# T-AUD-1127: OEM running ranges start at 12.5-13.1 V (GM RVC) and 12.6 V (GM, accessories off); 12.0 V is below all
+_SUPPLY_LOW_V: float = 12.0
+_RAIL_SIGN: str = "an ECU supply outside 12.0-15.0 V (check battery and charging)"
 _QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"  # mirrors comlab/core/perception_contradiction.py:45
 
 class ControlPlausibilityState(StrEnum):
@@ -1187,7 +1190,10 @@ def _health_contradicted(obs: _Observation) -> bool:
     if any((n := pids.get(k)) is not None and n > 0 for k in counts):
         return True
     margin = pids.get("mode06_min_margin_pct")
-    return margin is not None and margin < 0
+    if margin is not None and margin < 0:
+        return True
+    loaded = pids.get("module_voltage_loaded_v")  # T-AUD-1127: below every running charging range (RESEARCH 413b OP06)
+    return loaded is not None and loaded < _SUPPLY_LOW_V
 
 
 def _count_text(n: float) -> str:
@@ -1214,6 +1220,9 @@ def _open_signs(obs: _Observation) -> tuple[str, ...]:
     margin = pids.get("mode06_min_margin_pct")
     if margin is not None and margin < 0:
         signs.append(f"a failed monitor (Mode $06 margin {_count_text(margin)} %)")
+    loaded = pids.get("module_voltage_loaded_v")
+    if loaded is not None and loaded < _SUPPLY_LOW_V:
+        signs.append(f"an ECU supply of {_count_text(loaded)} V under load (check battery and charging)")
     return tuple(signs)
 
 
@@ -1737,15 +1746,20 @@ def _catalyst_gate(rule: Rule, payload: dict[str, Any]) -> bool:
 
 
 def _vpwr_gate(rule: Rule, payload: dict[str, Any]) -> bool:
-    """True when a sensor-fault rule must be suppressed on an out-of-band rail.
+    """True when a sensor-fault or no-fault rule must be suppressed on an out-of-band rail.
 
     T-COMV2-VPWR-GATE-1: suppress sensor-fault routing on bad rail
     (wiki 08_scoring_to_fusion_rework.md:101, 02_lab_input_contract.md:142).
     Reads ``perception_result.qualifiers`` via ``getattr`` or ``dict.get`` to
     keep the shim's COMLab import firewall.
     """
-    if rule.fault_family is not FaultFamily.SENSOR_FAULT:
+    if rule.fault_family not in (FaultFamily.SENSOR_FAULT, FaultFamily.NO_FAULT):  # T-AUD-1127: no health on a bad rail
         return False
+    return _rail_out_of_band(payload)
+
+
+def _rail_out_of_band(payload: dict[str, Any]) -> bool:
+    """True when COMLab's perception qualifiers carry RAIL_OUT_OF_BAND (T-AUD-1127: split out of ``_vpwr_gate``)."""
     pr = payload.get("perception_result")
     if pr is None:
         return False
@@ -2051,8 +2065,14 @@ class RegistryV2Router:
         }
         reported = (winner[0], min(winner[1], caps[winner[0].rule_id])) if winner is not None else None
         stored_codes = tuple(dict.fromkeys([*obs.dtcs, *obs.permanent_dtcs]))
+        rail_bad = _rail_out_of_band(payload)  # T-AUD-1127
         out = _translate_to_output(
-            reported, payload, non_starter_gate, _reads_healthy(obs), stored_codes, _open_signs(obs)
+            reported,
+            payload,
+            non_starter_gate,
+            _reads_healthy(obs) and not rail_bad,
+            stored_codes,
+            _open_signs(obs) + ((_RAIL_SIGN,) if rail_bad else ()),
         )
         return out, diagnostics
 
