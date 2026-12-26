@@ -5,8 +5,8 @@
     {
       "rule_id": "NS-001",
       "fault_family": "non_starter",
-      "description": "LEAN_MISFIRE no-start: engine cranks but won't fire because insufficient or no fuel reaches the chamber. CO2 below 5% while cranking shows little or no combustion (air holds about 0.04% CO2; a no-spark no-start reads about 0.2%, a fuel-starved no-start about 3%) \u2014 too little fuel arrived, or it did not light. Differentiated from misfire-family LEAN_MISFIRE by rpm < 400 and CO2 < 5% (running misfire cases have CO2 >= 10%). v1 had no equivalent LEAN_MISFIRE-gated rule for non_starter (ERR-NS-004 only gated on INCOMPLETE_COMBUSTION)",
-      "display_name": "Cranks but will not start: no fuel or too little fuel",
+      "description": "LEAN_MISFIRE no-start: the engine cranks but does not fire. CO2 below 5% while cranking shows little or no combustion (air holds about 0.04% CO2; a no-spark no-start reads about 0.2%, a fuel-starved no-start about 3%). The gas does not separate a missing spark, wrong timing or missing fuel (no spark HC about 20,200 ppm, timing error 16,490 ppm, failed fuel pump 2,937 ppm), so check all three. Differentiated from misfire-family LEAN_MISFIRE by rpm < 400 and CO2 < 5% (running misfire cases have CO2 >= 10%). v1 had no equivalent LEAN_MISFIRE-gated rule for non_starter (ERR-NS-004 only gated on INCOMPLETE_COMBUSTION)",
+      "display_name": "Cranks but will not start: no fire. Check spark, timing and fuel delivery",
       "chemistry_evidence": [
         {
           "state": "LEAN_MISFIRE",
