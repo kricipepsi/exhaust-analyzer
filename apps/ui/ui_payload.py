@@ -875,6 +875,8 @@ ENGINE_STATE_UI_TO_INTERNAL = {
     "Won't start": "will_not_start",
 }
 
+UNTOUCHED_TRIAGE = {"occurs_during": "always", "engine_state": "running"}  # the default radios, no symptom selected
+
 
 @dataclass(frozen=True)
 class FieldIssue:
@@ -972,7 +974,7 @@ def validate_widgets(widgets: dict[str, Any]) -> list[FieldIssue]:
     """Return one ``FieldIssue`` per field that blocks a run; empty when the form can run.
 
     GASLab ticked: the 5 low-idle values, and any partial 2500 rpm gas set (1-4 of 5 values).
-    A complete triage: SymptomLab's own check via
+    A no-crank or fast-crank complaint with a running engine. A complete triage: SymptomLab's own check via
     ``wired.validate_triage``. OBD values typed: the 5 required OBD fields and an upstream
     O₂ sensor. DTC text and Mode 06 rows: every invalid token. Any DTC data: the 12
     freeze-frame fields. Never raises on widget input.
@@ -993,7 +995,10 @@ def validate_widgets(widgets: dict[str, Any]) -> list[FieldIssue]:
             for key, label in blank_high_idle:
                 issues.append(FieldIssue(key, f"{label} is required once any 2500 rpm gas value is entered."))
 
-    triage_error = validate_triage(payload.get("triage") or {})
+    triage = payload.get("triage") or {}
+    if triage.get("engine_state") == "running" and triage.get("tier_2") in ("no_crank_silent", "fast_crank_whining"):
+        issues.append(FieldIssue("triage_engine_state", "Check the engine state for this starting complaint."))
+    triage_error = validate_triage(triage)
     if triage_error is not None:
         issues.append(FieldIssue("triage_tier_2", f"Symptom selection is not valid: {triage_error}"))
 
@@ -1070,35 +1075,21 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
     raw_inputs["vin"] = vin if (vin and widgets.get("dna_module")) else "UNKNOWNVIN0000000"
 
     # 2. Triage
+    fields = {
+        "tier_1": TIER1_UI_TO_INTERNAL,
+        "tier_2": TIER2_UI_TO_INTERNAL,
+        "occurs_during": OCCURS_UI_TO_INTERNAL,
+        "engine_state": ENGINE_STATE_UI_TO_INTERNAL,
+    }
     triage = {}
-    t1_ui = widgets.get("triage_tier_1")
-    t1_internal = TIER1_UI_TO_INTERNAL.get(t1_ui) if isinstance(t1_ui, str) else None
-    # T-AUD-818: a selected symptom keeps its triage without DNA / VIN (CHARTER B1)
-    if widgets.get("dna_module") or t1_internal:
-        t2_ui = widgets.get("triage_tier_2")
-
-        t2_internal = TIER2_UI_TO_INTERNAL.get(t2_ui) if isinstance(t2_ui, str) else None
-        
-        if t1_internal:
-            triage["tier_1"] = t1_internal
-        if t2_internal:
-            triage["tier_2"] = t2_internal
-            
-        occurs_ui = widgets.get("triage_occurs_during")
-        occurs_internal = OCCURS_UI_TO_INTERNAL.get(occurs_ui) if isinstance(occurs_ui, str) else None
-        if occurs_internal:
-            triage["occurs_during"] = occurs_internal
-            
-        eng_ui = widgets.get("triage_engine_state")
-        eng_internal = ENGINE_STATE_UI_TO_INTERNAL.get(eng_ui) if isinstance(eng_ui, str) else None
-        if eng_internal:
-            triage["engine_state"] = eng_internal
-            
+    for key, choices in fields.items():
+        value = choices.get(str(widgets.get("triage_" + key)))
+        if value is not None:
+            triage[key] = value
+    # T-AUD-818, T-AUD-1304: a selected symptom or engine state keeps its triage without DNA / VIN (CHARTER B1)
+    if triage and (widgets.get("dna_module") or triage != UNTOUCHED_TRIAGE):
         # load_state is always "idle" for stationary diagnostics
-        triage["load_state"] = "idle"
-            
-    if triage:
-        raw_inputs["triage"] = triage
+        raw_inputs["triage"] = {**triage, "load_state": "idle"}
 
     # 3. Overrides
     overrides: dict[str, Any] = {}

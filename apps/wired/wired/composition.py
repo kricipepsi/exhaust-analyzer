@@ -176,6 +176,8 @@ def _diagnose(
     """Run the wired composition pipeline under the public diagnose span."""
     vin = str(raw_inputs.get("vin", ""))
     triage = _as_dict(raw_inputs.get("triage"))
+    if triage.get("engine_state") == "cranking":
+        triage = {**triage, "engine_state": _NON_STARTER}  # T-AUD-1304: an engine that only cranks does not start
     gas_inputs = _as_dict(raw_inputs.get("gas"))
     obd_inputs = raw_inputs.get("obd")
     dtc_inputs = raw_inputs.get("dtc")
@@ -195,6 +197,14 @@ def _diagnose(
     except VINDecodeError:
         vin_dna = _build_fallback_vin_dna(vin)
         symptom_dna = _symptom_without_vin(triage)
+    if not symptom_dna and triage.get("engine_state") == _NON_STARTER:
+        # T-AUD-1304: an incomplete triage still says that the engine does not start
+        symptom_dna = {
+            "environmental_conditions": {
+                key: triage[key] for key in ("engine_state", "occurs_during") if triage.get(key)
+            }
+        }
+        # consumer: comlab symptom_router (lld §6.2) via request.symptom_dna
 
     # The technician's overrides win over the VIN decode, so they go in before any lab reads vin_dna.
     emissions = vin_dna["emissions"] = _as_dict(vin_dna.get("emissions"))
