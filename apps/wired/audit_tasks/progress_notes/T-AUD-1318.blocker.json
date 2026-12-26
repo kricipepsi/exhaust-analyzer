@@ -1,0 +1,47 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1318",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1318_simplify_delete_dead_rules_1318(2).md",
+  "date": "2026-12-26",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2.3 forbids changing a failing test that does not name a deleted rule; P2 and P3 require no failed test. Rule-count tests and family-coverage tests fail without naming a deleted rule.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1318_simplify_delete_dead_rules_1318(2).md:60",
+      "task_says": "3. Any other failure (a test whose verdict now comes from a different rule, or that does not name a deleted rule): do not change it;",
+      "tree_says": "assert len(router.rules) == 85",
+      "settling_command": "git -C C:/4DApp/repo show b6e6c5b0:labs/comlab/registry/tests/test_integration_shim.py | grep -n 'len(router.rules)'",
+      "settling_output": "After R1: AssertionError: assert 74 == 85 (test_integration_shim.py:111); the same shape in the per-family count tests; 'Expected at least 7 misfire lists, found 4' (test_t_aud_24c_misfire_range.py:35)",
+      "severity": "soft",
+      "chosen_interpretation": "A count, or a property that only a deleted rule had, asserts that the deleted rule is loaded (R2.1). Counts were updated to the new number; two misfire property tests were deleted. Each case is listed in the note.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2.5 orders two case IDs added to passes_cases in the test files, but passes_cases is a field of the rule JSON files, and R1 forbids any other change there.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1318_simplify_delete_dead_rules_1318(2).md:65",
+      "task_says": "5. Coverage tests: add `NEW-vacuum_leak-04` to VL-002 `passes_cases` and `NEW-overheating-03` to OV-001 `passes_cases` in their test",
+      "tree_says": "\"passes_cases\": [",
+      "settling_command": "grep -n passes_cases labs/comlab/registry/rules/vacuum_leak.json labs/comlab/registry/rules/overheating.json",
+      "settling_output": "vacuum_leak.json:50, :101; overheating.json:40, :77, :112",
+      "severity": "soft",
+      "chosen_interpretation": "The coverage tests add each case to its rule's passes_cases through a small map keyed on the rule ID, so the case is uncovered again if that rule goes. The rule JSON files carry only the R1 change.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "No stop: R1 and R2 are complete and steps 1 to 6 were run"
+  ],
+  "not_done": [
+    "passes_cases in the rule JSON files is unchanged"
+  ],
+  "cheats_declined": [
+    "Did not exclude NEW-vacuum_leak-04 or NEW-overheating-03 from the coverage tests"
+  ],
+  "dispatch_rounds_spent": 1
+}
