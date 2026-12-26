@@ -1,0 +1,36 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1304",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1304_sym_one_engine_state_decision_1304(2).md",
+  "date": "2026-12-26",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "Narrowing 1's condition alone sends a triage for the live form's untouched radios (Always, Running), which R2's untouched-form case and an existing ui test forbid.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1304_sym_one_engine_state_decision_1304(2).md:47",
+      "task_says": "`raw_inputs[\"triage\"]` is set (with `load_state: \"idle\"`) only when at least one of the four triage widgets maps to a non-`None` value",
+      "tree_says": "assert \"triage\" not in build_diagnose_payload(_widgets())",
+      "settling_command": "grep -n 'triage\" not in' apps/ui/tests/*.py; C:/4DApp/.venv/Scripts/python.exe -c \"import sys; sys.path.insert(0,'apps/ui'); import ui_payload as u; print(u.OCCURS_UI_TO_INTERNAL['Always'], u.ENGINE_STATE_UI_TO_INTERNAL['Running'])\"",
+      "settling_output": "apps/ui/tests/test_t_aud_780_d5_symptom_without_dna.py:57:    assert \"triage\" not in build_diagnose_payload(_widgets())\napps/ui/tests/test_ui.py:21:    assert \"triage\" not in payload\nalways running",
+      "severity": "soft",
+      "chosen_interpretation": "Apply narrowing 1's condition and also omit the triage when DNA is unticked and the mapped values are exactly the two default radio values. Both existing tests stay unchanged.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read the task, the report and review sections for G1, and the target code",
+    "Ran all six Verification steps on BASE 5199677f"
+  ],
+  "not_done": [
+    "Code change, tests, register resync and RESULT (continued after this record)"
+  ],
+  "cheats_declined": [
+    "Did not change test_t_aud_780_d5_symptom_without_dna.py::test_c_no_symptom_without_dna_no_triage to fit the literal condition"
+  ],
+  "dispatch_rounds_spent": 1
+}
