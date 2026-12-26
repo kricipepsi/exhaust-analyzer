@@ -16,28 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1285` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | cleanup ranking asserts slice a 1285 |
-| `T-AUD-1286` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 1 | NO | 20 min | cleanup ranking asserts slice b 1286 |
-| `T-AUD-1287` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | cleanup delete gaslab ranking 1287 |
-| `T-AUD-1288` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **1** | 1 | NO | 15 min | docs drop gaslab ranking refs 1288 |
+| `T-AUD-1161` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 15 min | logic fix o2 bias needs trim 1161 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1285` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/gaslab/ranking.py` (`rank_candidates`, `classify_top3`) is dead: no app or lab code imports it, only tests (T-AUD-1119).
-  `repo\apps\wired\audit_tasks/T-AUD-1285_cleanup_ranking_asserts_slice_a_1285(2).md`
-
-**`T-AUD-1286` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/gaslab/ranking.py` (`rank_candidates`, `classify_top3`) is dead: no app or lab code imports it, only tests (T-AUD-1119).
-  `repo\apps\wired\audit_tasks/T-AUD-1286_cleanup_ranking_asserts_slice_b_1286(2).md`
-
-**`T-AUD-1287` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — `labs/gaslab/gaslab/ranking.py` (316 lines: `rank_candidates`, `classify_top3`, the top-3 path that `DECISIONS.md` D-V2-10 calls dead) has no reader in app or lab code.
-  `repo\apps\wired\audit_tasks/T-AUD-1287_cleanup_delete_gaslab_ranking_1287(2).md`
-
-**`T-AUD-1288` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 1/5** — T-AUD-1287 deleted `labs/gaslab/gaslab/ranking.py` (`rank_candidates`, `classify_top3`) and its test files.
-  `repo\apps\wired\audit_tasks/T-AUD-1288_docs_drop_gaslab_ranking_refs_1288(1).md`
+**`T-AUD-1161` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab G3 (report `C:/4DApp/recheck/scratch/gaslab_20261224/REPORT.md`): healthy exhaust diluted by about 10 % air (CO2 13.7, O2 2.3) with no fuel trim gives `O2_SENSOR_BIASED_HIGH`.
+  `repo\apps\wired\audit_tasks/T-AUD-1161_logic_fix_o2_bias_needs_trim_1161(2).md`
 
 ## Distribution
 
-- **2/5** — 3: T-AUD-1285, T-AUD-1286, T-AUD-1287
-- **1/5** — 1: T-AUD-1288
+- **2/5** — 1: T-AUD-1161
