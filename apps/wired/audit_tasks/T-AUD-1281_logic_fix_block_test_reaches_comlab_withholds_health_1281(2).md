@@ -84,11 +84,16 @@ Expected: `checked`, and no `MISSING` line.
    (commit 2).
 
 ### Files to touch ###
-- `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R1/R2)
+- `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R2)
+- `repo/labs/comlab/comlab/schemas/ingestion.py` (MODIFY: R1, the `GasLabPayload` field only)
+- `repo/apps/wired/wired/composition.py` (MODIFY: R1, the `COMGasLabPayload(...)` call only)
 - `repo/labs/comlab/registry/tests/test_t_aud_1281_block_test_open_sign.py` (CREATE)
 - `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/codeaudit/crosscheck_comlab.csv` (MODIFY: by step 5 only)
+- `repo/apps/wired/audit_tasks/codeaudit/candidates_rest.csv` (MODIFY: by step 5 only)
+- `repo/apps/wired/audit_tasks/codeaudit/claims_rest.csv` (MODIFY: by step 5 only)
+- `repo/apps/wired/audit_tasks/codeaudit/crosscheck_wired.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/progress_notes/T-AUD-1281.md` (CREATE)
 - `repo/apps/wired/audit_tasks/results/RESULT_T-AUD-1281.md` (CREATE)
 
