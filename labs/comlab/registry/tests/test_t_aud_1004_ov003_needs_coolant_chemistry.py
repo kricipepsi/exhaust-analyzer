@@ -1,4 +1,4 @@
-"""T-AUD-1004: OV-003 requires COOLANT_LEAK_INTERNAL chemistry; severe ECT without it routes to OV-001."""
+"""T-AUD-1004: severe ECT without coolant-leak chemistry routes to OV-001. T-AUD-1318 deleted OV-003."""
 
 from __future__ import annotations
 
@@ -40,13 +40,11 @@ def _scores_by_rule_id(diagnostics: dict[str, Any]) -> dict[str, float]:
     }
 
 
-def test_severe_ect_without_chemistry_routes_to_ov001_not_ov003() -> None:
-    """(a) Decisive: no chemical_state, ECT 120, no rpm -> OV-003 absent, winner OV-001."""
+def test_severe_ect_without_chemistry_routes_to_ov001() -> None:
+    """(a) Decisive: no chemical_state, ECT 120, no rpm -> winner OV-001."""
     output, diagnostics = RegistryV2Router().route_case_with_diagnostics(
         _payload(ect_c=120.0)  # wiki: OBD_VOCABULARY §23.1 (SEVERE_OVERHEAT > 115 degC)
     )
-    scores = _scores_by_rule_id(diagnostics)
-    assert "OV-003" not in scores, f"OV-003 must not score without coolant chemistry: {scores}"
     assert diagnostics["winner_rule_id"] == "OV-001"
     assert output["diagnostic_verdict"]["fault_code"] == "OV-001"
 
@@ -64,8 +62,8 @@ def test_severe_ect_with_normal_operation_and_rpm_routes_to_ov001() -> None:
     assert output["diagnostic_verdict"]["fault_code"] == "OV-001"
 
 
-def test_coolant_leak_internal_outscores_ov001() -> None:
-    """(c) COOLANT_LEAK_INTERNAL, ECT 120, rpm 1200 -> OV-003 (0.88) > OV-001 (0.85)."""
+def test_coolant_leak_internal_scores_ov001() -> None:
+    """(c) COOLANT_LEAK_INTERNAL, ECT 120, rpm 1200 -> OV-001 scores 0.85."""
     _output, diagnostics = RegistryV2Router().route_case_with_diagnostics(
         _payload(
             ect_c=120.0,  # wiki: OBD_VOCABULARY §23.1 (SEVERE_OVERHEAT > 115 degC)
@@ -74,9 +72,7 @@ def test_coolant_leak_internal_outscores_ov001() -> None:
         )
     )
     scores = _scores_by_rule_id(diagnostics)
-    assert scores["OV-003"] == pytest.approx(0.88)  # design weight: R1 ceiling above OV-001 (0.85)
     assert scores["OV-001"] == pytest.approx(0.85)  # design weight: OV-001 confidence_ceiling
-    assert scores["OV-003"] > scores["OV-001"]
 
 
 def test_normal_operation_ect_110_no_rpm_scores_no_ov_rule() -> None:

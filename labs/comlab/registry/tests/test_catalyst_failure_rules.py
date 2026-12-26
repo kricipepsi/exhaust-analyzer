@@ -96,7 +96,7 @@ def test_timing_retarded_as_suggestive():
 
 
 def test_catalyst_overwhelmed_as_suggestive():
-    """CATALYST_OVERWHELMED as SUGGESTIVE — marginal degradation path via CF-005/CF-007."""
+    """CATALYST_OVERWHELMED as SUGGESTIVE — marginal degradation path via CF-005."""
     rs = _load_ruleset()
     found = False
     for rule in rs.rules:
@@ -166,15 +166,6 @@ def test_catalyst_masking_ltft_evidence():
             if obd.pid == "longft1" and obd.operator == "ge" and obd.value is not None and obd.value >= 10.0:
                 found = True
     assert found, "No rule uses LTFT >= 10%% OBD evidence — catalyst-masking gap not covered"
-
-
-def test_perception_delta_evidence():
-    """CF-006 must use lambda_perception_delta evidence and have no obd_lambda row."""
-    rs = _load_ruleset()
-    cf006 = next(rule for rule in rs.rules if rule.rule_id == "CF-006")
-    pids = [obd.pid for obd in cf006.obd_evidence]
-    assert "lambda_perception_delta" in pids, "CF-006 missing lambda_perception_delta OBD evidence"
-    assert "obd_lambda" not in pids, "CF-006 must not use unreachable obd_lambda OBD evidence"
 
 
 # ---------------------------------------------------------------------------

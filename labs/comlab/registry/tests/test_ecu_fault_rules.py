@@ -35,9 +35,9 @@ def test_ruleset_validates():
     assert rs.fault_family.value == "ecu_fault"
 
 
-def test_exactly_five_rules():
+def test_exactly_four_rules():
     rs = _load_ruleset()
-    assert len(rs.rules) == 5, f"Expected 5 rules, got {len(rs.rules)}"
+    assert len(rs.rules) == 4, f"Expected 4 rules, got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -77,11 +77,11 @@ def test_ef001_ef002_ef003_use_shrtft1_obd():
     assert not missing, f"Rules missing shrtft1 GATING OBD evidence: {missing}"
 
 
-def test_ef004_ef005_no_obd_evidence():
-    """EF-004 and EF-005 are DTC-primary / chemistry-gated - no OBD evidence."""
+def test_ef004_no_obd_evidence():
+    """EF-004 is DTC-primary - no OBD evidence."""
     rs = _load_ruleset()
     for rule in rs.rules:
-        if rule.rule_id in ("EF-004", "EF-005"):
+        if rule.rule_id == "EF-004":
             assert rule.obd_evidence == [], (
                 f"{rule.rule_id}: expected empty obd_evidence, "
                 f"got {len(rule.obd_evidence)} entries"
@@ -175,19 +175,6 @@ def test_ef004_p0606_gating_dtc():
             assert found, "EF-004: P0606 DTC not at GATING tier"
 
 
-def test_ef005_multi_dtc_coverage():
-    """EF-005 must cover P0171, P0172, P0606 in DTC evidence."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "EF-005":
-            all_codes = set()
-            for dtc in rule.dtc_evidence:
-                all_codes.update(dtc.dtc_codes)
-            required = {"P0171", "P0172", "P0606"}
-            missing = required - all_codes
-            assert not missing, f"EF-005: DTC evidence missing codes: {missing}"
-
-
 # ---------------------------------------------------------------------------
 # Chemistry evidence coverage
 # ---------------------------------------------------------------------------
@@ -217,20 +204,6 @@ def test_ef004_timing_retarded_suggestive():
                 for chem in rule.chemistry_evidence
             )
             assert found, "EF-004: missing TIMING_RETARDED SUGGESTIVE chemistry"
-
-
-def test_ef005_sample_invalid_gating():
-    """EF-005 must carry SAMPLE_INVALID as GATING chemistry evidence —
-    the rule only evaluates when GASLab emits SAMPLE_INVALID."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "EF-005":
-            found = any(
-                chem.state == ChemistryState.SAMPLE_INVALID
-                and chem.tier == EvidenceTier.GATING
-                for chem in rule.chemistry_evidence
-            )
-            assert found, "EF-005: missing SAMPLE_INVALID GATING chemistry"
 
 
 # ---------------------------------------------------------------------------
@@ -307,7 +280,6 @@ def test_pre_ft8_weights_and_confidence_ceilings_restored():
         "EF-002": (0.80, 0.90),
         "EF-003": (0.75, 0.85),
         "EF-004": (0.85, None),
-        "EF-005": (0.70, 0.80),
     }
     for rule in rs.rules:
         assert (rule.base_weight, rule.confidence_ceiling) == expected[rule.rule_id]

@@ -1,7 +1,7 @@
-"""T-COMA-28 (F-C1-2, F2 half): LC-002 and MF-005 fire only on their own chemistry.
+"""T-COMA-28 (F-C1-2, F2 half): LC-002 fires only on its own chemistry.
 
-Before, LC-002 fired on `map_kpa < 40` (normal idle vacuum) and MF-005 on `none_present` (no misfire DTC), with no
-chemistry match, and took verdicts as sinks. Their chemistry is now GATING.
+Before, LC-002 fired on `map_kpa < 40` (normal idle vacuum) with no chemistry match, and took verdicts as a sink. Its
+chemistry is now GATING. T-AUD-1318 deleted the other sink, MF-005.
 """
 
 from __future__ import annotations
@@ -32,10 +32,9 @@ def _obs(state: str, map_kpa: float = 35.0):
 
 
 @pytest.mark.parametrize("state", ["NORMAL_OPERATION", "CAM_TIMING_ADVANCED", "TIMING_RETARDED"])
-def test_sinks_do_not_fire_without_their_chemistry(rules, state: str) -> None:
+def test_lc002_does_not_fire_without_its_chemistry(rules, state: str) -> None:
     obs = _obs(state)
     assert _score_rule(rules["LC-002"], obs) is None
-    assert _score_rule(rules["MF-005"], obs) is None
 
 
 @pytest.mark.parametrize(("map_kpa", "score"), [(35.0, 0.91), (55.0, 0.96)])
@@ -44,19 +43,11 @@ def test_lc002_map_gate_needs_weak_vacuum(rules, map_kpa: float, score: float) -
     assert _score_rule(rules["LC-002"], _obs("LEAN_MIXTURE", map_kpa)) == pytest.approx(score)
 
 
-def test_mf005_fires_on_misfire_chemistry_at_its_old_score(rules) -> None:
-    """T-COMA-29 (REVIEW_T-COMA-28 M2): base 0.85 + none_present SUGGESTIVE 0.05 = 0.90, the pre-gate 0.75 + 0.10 + 0.05."""
-    assert _score_rule(rules["MF-005"], _obs("IGNITION_MISFIRE")) == pytest.approx(0.90)
-
-
-def test_each_sink_rejects_the_other_sinks_chemistry(rules) -> None:
+def test_lc002_rejects_misfire_chemistry(rules) -> None:
     """T-COMA-29 (REVIEW_T-COMA-28 L2): the gate is the rule's own state, not any fault state."""
     assert _score_rule(rules["LC-002"], _obs("IGNITION_MISFIRE")) is None
-    assert _score_rule(rules["MF-005"], _obs("LEAN_MIXTURE")) is None
 
 
 def test_gating_tiers(rules) -> None:
     lc = {c.state.value: c.tier.value for c in rules["LC-002"].chemistry_evidence}
-    mf = {c.state.value: c.tier.value for c in rules["MF-005"].chemistry_evidence}
     assert lc == {"LEAN_MIXTURE": "GATING"}  # T-AUD-904: dead non-GATING TIMING_RETARDED row removed
-    assert mf == {"IGNITION_MISFIRE": "GATING"}

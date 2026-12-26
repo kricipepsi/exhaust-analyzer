@@ -40,5 +40,5 @@ def test_no_rule_scores_on_raw_invalid_gas() -> None:
     scored = {r["rule_id"]: r["fault_family"] for r in diag["scored_rules"]}
     assert "MF-001" not in scored
     assert all(fam == "invalid_input" or rid in gated for rid, fam in scored.items()), scored
-    # Measured 2026-12-14: the three SAMPLE_INVALID-gated rules (T-AUD-797) still score; not an empty list.
-    assert set(scored) == {"EF-005", "RM-003", "MF-006"}
+    # T-AUD-1318 deleted EF-005 and MF-006; RM-003 (T-AUD-797) still scores, so the list is not empty.
+    assert set(scored) == {"RM-003"}

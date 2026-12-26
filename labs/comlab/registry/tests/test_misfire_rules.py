@@ -94,31 +94,6 @@ def test_normal_operation_as_definitive():
     assert found, "No rule has NORMAL_OPERATION as DEFINITIVE — ghost-misfire gap not covered"
 
 
-def test_sample_invalid_as_gating():
-    """SAMPLE_INVALID must appear as GATING — closes #2 v1 gap for misfire family."""
-    rs = _load_ruleset()
-    found = False
-    for rule in rs.rules:
-        for chem in rule.chemistry_evidence:
-            if chem.state == ChemistryState.SAMPLE_INVALID and chem.tier == EvidenceTier.GATING:
-                found = True
-    assert found, "No rule has SAMPLE_INVALID as GATING evidence — gap not closed"
-
-
-def test_timing_retarded_as_suggestive():
-    """MF-006 gates on SAMPLE_INVALID, so non-GATING TIMING_RETARDED and IGNITION_MISFIRE
-    chemistry rows were unreachable under single-state chemistry and must stay absent
-    (T-AUD-904 / T-AUD-776 D11)."""
-    rs = _load_ruleset()
-    by_id = {rule.rule_id: rule for rule in rs.rules}
-    dead = [
-        chem.state
-        for chem in by_id["MF-006"].chemistry_evidence
-        if chem.state in (ChemistryState.TIMING_RETARDED, ChemistryState.IGNITION_MISFIRE)
-    ]
-    assert not dead, f"MF-006: dead chemistry rows are back: {dead}"
-
-
 # ---------------------------------------------------------------------------
 # DTC evidence coverage
 # ---------------------------------------------------------------------------
@@ -133,18 +108,6 @@ def test_misfire_history_dtc():
             if any(code.startswith("P030") for code in dtc.dtc_codes):
                 found = True
     assert found, "No rule uses P030x DTC evidence"
-
-
-def test_misfire_history_none_present():
-    """At least one rule must use MISFIRE_HISTORY with strategy none_present — ECU blindness gap."""
-    rs = _load_ruleset()
-    found = False
-    for rule in rs.rules:
-        for dtc in rule.dtc_evidence:
-            codes = dtc.dtc_codes
-            if any(c.startswith("P030") for c in codes) and dtc.strategy == "none_present":
-                found = True
-    assert found, "No rule uses MISFIRE_HISTORY with strategy none_present — ECU blindness gap not covered"
 
 
 def test_perception_flag_present():

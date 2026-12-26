@@ -77,8 +77,3 @@ def test_c5_boost_blocked_when_obd_gating_pid_missing(rules) -> None:
 def test_c5_boost_blocked_when_obd_gating_pid_fails(rules) -> None:
     """T-AUD-1055 NEW (c): C5 with map_kpa 79.0 (<= 80.0) does not boost VL-003."""
     assert _score_rule(rules["VL-003"], _obs({**_C5, "map_kpa": 79.0})) is None
-
-
-def test_c5_boost_kept_for_rule_without_obd_gating(rules) -> None:
-    """T-AUD-1055 PIN (d): C5 alone keeps the boost for VL-001 (no OBD GATING rows)."""
-    assert _score_rule(rules["VL-001"], _obs(_C5)) == pytest.approx(0.9)

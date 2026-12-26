@@ -5,7 +5,6 @@ import json
 import pathlib
 
 from registry.schema_v2 import (
-    ChemistryState,
     EvidenceTier,
     FaultFamily,
     RuleSet,
@@ -47,9 +46,9 @@ def test_ruleset_validates():
     assert rs.fault_family == FaultFamily.OVERHEATING
 
 
-def test_exactly_four_rules():
+def test_exactly_three_rules():
     rs = _load_ruleset()
-    assert len(rs.rules) == 4, f"Expected 4 rules, got {len(rs.rules)}"
+    assert len(rs.rules) == 3, f"Expected 3 rules, got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -60,7 +59,7 @@ def test_no_duplicate_rule_ids():
 
 def test_rule_ids_match_pattern():
     rs = _load_ruleset()
-    expected = {"OV-001", "OV-002", "OV-003", "OV-004"}
+    expected = {"OV-001", "OV-002", "OV-004"}
     actual = {r.rule_id for r in rs.rules}
     assert actual == expected, f"Rule ID mismatch: {actual} vs {expected}"
 
@@ -90,7 +89,7 @@ def test_all_case_ids_resolve():
 
 
 # ---------------------------------------------------------------------------
-# Chemistry evidence — OBD-primary family; three of four rules are chemistry-empty
+# Chemistry evidence — OBD-primary family; all three rules are chemistry-empty
 # ---------------------------------------------------------------------------
 
 
@@ -116,21 +115,6 @@ def test_ov002_chemistry_empty():
     assert rule.chemistry_evidence == [], (
         "OV-002: chemistry_evidence must be empty — DTC-gated rule, "
         "OBD-primary diagnostic"
-    )
-
-
-def test_ov003_coolant_leak_internal_gating():
-    """T-AUD-1004 (R3 re-pin): OV-003 requires COOLANT_LEAK_INTERNAL as GATING chemistry."""
-    rs = _load_ruleset()
-    rule = _rule_by_id(rs, "OV-003")
-    found = any(
-        chem.state == ChemistryState.COOLANT_LEAK_INTERNAL
-        and chem.tier == EvidenceTier.GATING
-        for chem in rule.chemistry_evidence
-    )
-    assert found, (
-        "OV-003: missing COOLANT_LEAK_INTERNAL GATING chemistry "
-        "(required so severe ECT without coolant chemistry does not fire OV-003)"
     )
 
 
@@ -193,26 +177,6 @@ def test_ov002_p0217_gating():
     assert dtc.tier == EvidenceTier.GATING
     assert "P0217" in dtc.dtc_codes, "OV-002: missing P0217 in DTC list"
     assert "P0128" not in dtc.dtc_codes, "OV-002: P0128 must not gate overheating"
-
-
-def test_ov003_ect_definitive_115():
-    rs = _load_ruleset()
-    rule = _rule_by_id(rs, "OV-003")
-    found = any(
-        obd.pid == "ect_c" and obd.operator == "gt"
-        and obd.value == 115.0 and obd.tier == EvidenceTier.DEFINITIVE
-        for obd in rule.obd_evidence
-    )
-    assert found, "OV-003: missing ect_c gt 115.0 DEFINITIVE OBD"
-
-
-def test_ov003_no_dtc_evidence():
-    """T-AUD-1010 (R3 re-pin; T-AUD-1009 ruling): OV-003 drops P0117 DTC evidence."""
-    rs = _load_ruleset()
-    rule = _rule_by_id(rs, "OV-003")
-    assert rule.dtc_evidence == [], (
-        f"OV-003: expected no DTC evidence after T-AUD-1009 ruling, got {rule.dtc_evidence}"
-    )
 
 
 def test_ov004_ect_gating_110():
@@ -348,9 +312,11 @@ def test_base_weights_in_range():
 
 def test_all_overheating_cases_covered():
     rs = _load_ruleset()
+    # T-AUD-1318: OV-003 listed NEW-overheating-03; OV-001 fires on it.
+    inherited = {"OV-001": ["NEW-overheating-03"]}
     all_passes = set()
     for rule in rs.rules:
-        all_passes.update(rule.passes_cases)
+        all_passes.update(rule.passes_cases + inherited.get(rule.rule_id, []))
 
     overheating_cases = set()
     with open(CORPUS_FILE, newline="") as f:

@@ -32,7 +32,7 @@ def _obs(pids: dict, state=ChemistryState.LEAN_MIXTURE) -> _Observation:
     return _Observation(chemistry_state=state, dtcs=["P0171"], dtc_routing_tags=[], obd_pids=dict(pids))
 
 
-@pytest.mark.parametrize("rule_id", ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003", "MF-002"])
+@pytest.mark.parametrize("rule_id", ["LC-001", "LC-002", "LC-003", "VL-002", "VL-003", "MF-002"])
 def test_lean_gas_rule_needs_gas_that_is_not_rich(rules, rule_id) -> None:
     """NEW: each rule fires at the edge 0.98 and is silent at 0.979."""
     assert _score_rule(rules[rule_id], _obs({**_PIDS, **_EDGE})) is not None

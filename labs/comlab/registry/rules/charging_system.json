@@ -30,49 +30,6 @@
       "source_wiki_refs": [
         "DTC_VOCABULARY \u00a715"
       ]
-    },
-    {
-      "rule_id": "CS-002",
-      "fault_family": "charging_system",
-      "description": "Charging-induced ghost misfire \u2014 ECU reports P0300 random misfire on a vehicle with a charging-system DTC and clean combustion chemistry. The misfire is electrical-sensor noise from voltage instability, not a real combustion failure. NORMAL_OPERATION chemistry at tier GATING is the discriminator from misfire-family rule MF-004 (which gates on NORMAL chemistry DEFINITIVE without requiring a charging DTC).",
-      "display_name": "False misfire codes from unstable charging voltage",
-      "chemistry_evidence": [
-        {
-          "state": "NORMAL_OPERATION",
-          "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
-      "obd_evidence": [],
-      "dtc_evidence": [
-        {
-          "dtc_codes": [
-            "P0562",
-            "P0563"
-          ],
-          "strategy": "any_match",
-          "tier": "GATING",
-          "wiki_ref": "DTC_VOCABULARY \u00a715"
-        },
-        {
-          "dtc_codes": [
-            "P0300"
-          ],
-          "strategy": "any_match",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "DTC_VOCABULARY \u00a715"
-        }
-      ],
-      "base_weight": 0.7,
-      "competition_group": "charging_system",
-      "confidence_ceiling": 0.75,
-      "passes_cases": [
-        "NEW-charging_system-03"
-      ],
-      "source_wiki_refs": [
-        "DTC_VOCABULARY \u00a715",
-        "GAS_VOCABULARY \u00a73"
-      ]
     }
   ]
 }

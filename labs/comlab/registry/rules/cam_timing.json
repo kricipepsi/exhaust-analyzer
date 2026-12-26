@@ -68,51 +68,6 @@
       ]
     },
     {
-      "rule_id": "CT-003",
-      "fault_family": "cam_timing",
-      "description": "IGNITION_MISFIRE chemistry with cam timing: VVT phaser malfunction produces late combustion \u2192 incomplete burn \u2192 IGNITION_MISFIRE chemistry. The cam timing fault mimics misfire emissions (high HC, elevated CO, normal O2) but the root cause is valve timing, not ignition. Differentiated from misfire family by VVT DTC presence (P0011/P0012) as DEFINITIVE \u2014 the DTC is the key discriminator when chemistry is shared (FT-10). v1 ERR-CT-002 reactivated",
-      "display_name": "Variable valve timing fault that looks like a misfire",
-      "chemistry_evidence": [
-        {
-          "state": "IGNITION_MISFIRE",
-          "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
-      "obd_evidence": [
-        {
-          "pid": "stft_b1",
-          "operator": "ge",
-          "value": 10.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a710.3"
-        }
-      ],
-      "dtc_evidence": [
-        {
-          "dtc_codes": [
-            "P0011",
-            "P0012"
-          ],
-          "strategy": "any_match",
-          "tier": "DEFINITIVE",
-          "wiki_ref": "DTC_VOCABULARY \u00a74"
-        }
-      ],
-      "base_weight": 0.75,
-      "competition_group": "cam_timing",
-      "confidence_ceiling": 0.85,
-      "passes_cases": [
-        "CSV-115",
-        "CSV-116"
-      ],
-      "source_wiki_refs": [
-        "GAS_VOCABULARY \u00a73",
-        "DTC_VOCABULARY \u00a74"
-      ]
-    },
-    {
       "rule_id": "CT-005",
       "fault_family": "cam_timing",
       "description": "VVT solenoid/actuator electrical fault: VVT solenoid coil resistance drift or actuator circuit fault. Gated on VVT_HISTORY range DTCs (P0010-P0025) \u2014 at least one VVT DTC must be present. No chemistry requirement \u2014 the electrical nature of the fault means chemistry may be NORMAL_OPERATION or ambiguous. OBD: fuel trims near zero (stft_b1 in_range [-5,5], ltft_b1 in_range [-8,8]) as SUGGESTIVE \u2014 solenoid drift causes marginal trim response, not the saturation pattern seen in ecu_fault. Confidence ceiling applied \u2014 sole DTC-primary rule in the cam_timing set. EXP-N023 (no DTC, no MAP, no RPM) is NOT covered and is documented as an Unplanned follow-up",

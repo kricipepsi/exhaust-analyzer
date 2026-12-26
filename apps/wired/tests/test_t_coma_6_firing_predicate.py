@@ -27,20 +27,12 @@ def _rule_and_obs(rule_id: str, dtcs: tuple[str, ...] = (), **pids: float):
     return next(r for r in RegistryV2Router().rules if r.rule_id == rule_id), obs
 
 
-@pytest.mark.parametrize("rule_id", ["LC-002", "LC-003", "CF-002", "CF-004", "MF-004", "MF-005", "OV-004"])
+@pytest.mark.parametrize("rule_id", ["LC-002", "LC-003", "CF-002", "CF-004", "MF-004", "OV-004"])
 def test_one_weak_row_does_not_fire_on_healthy_gas(rule_id):
-    """NEW: seven rules that fired on the healthy car (one SUGGESTIVE row, none_present, or the NORMAL row) do not."""
+    """NEW: six rules that fired on the healthy car (one SUGGESTIVE row, none_present, or the NORMAL row) do not."""
     from registry.integration_shim import _score_rule
 
     rule, obs = _rule_and_obs(rule_id)
-    assert _score_rule(rule, obs) is None
-
-
-def test_none_present_is_not_a_second_row():
-    """NEW: MF-005 with HC 210 ppm and no misfire code has one support row, not two: it does not fire on healthy gas."""
-    from registry.integration_shim import _score_rule
-
-    rule, obs = _rule_and_obs("MF-005", hc=210.0)
     assert _score_rule(rule, obs) is None
 
 

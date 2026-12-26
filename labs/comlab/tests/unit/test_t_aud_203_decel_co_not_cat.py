@@ -55,7 +55,7 @@ def _obs(decel_co_pct: float, catalyst_index_ratio: float):
 
 @pytest.mark.parametrize(
     ("rule_id", "fail_score"),
-    [("CF-001", 0.951), ("CF-006", 0.85), ("CF-007", 0.70)],
+    [("CF-001", 0.951)],
 )
 @pytest.mark.parametrize(
     ("index", "fires"), [(0.10, False), (0.30, False), (0.75, False), (0.80, True)]

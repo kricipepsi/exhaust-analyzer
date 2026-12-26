@@ -423,8 +423,6 @@ _PID_DISPATCH: dict[str, tuple[tuple[str, str], ...]] = {
     "o2_downstream": (("obd", "downstream_o2_v"),),
     # T-AUD-393: freeze-frame MAF g/s per litre of decoded displacement; None when the displacement is unknown.
     "maf_per_litre": (("derived", "maf_per_litre"),),
-    # T-AUD-408: (gas O2 - 0.5 %) x decoded cylinder count (S040); None when the count is unknown.
-    "o2_rise_x_cylinders": (("derived", "o2_rise_x_cylinders"),),
 }
 
 
@@ -573,23 +571,9 @@ def _maf_per_litre(
     return maf_gps / displacement_l
 
 
-def _o2_rise_x_cylinders(o2: float | None, cylinders: int | None) -> float | None:
-    """T-AUD-408: (o2 - 0.5) x cylinders; ``None`` when either input is unknown or cylinders < 2.
-
-    S040: one dead cylinder adds 21 % divided by the cylinder count, added to the normal 0.5 %.
-    """
-    if o2 is None or cylinders is None or cylinders < 2:
-        return None
-    return (o2 - 0.5) * cylinders
-
-
 def _resolve_derived(payload: dict[str, Any], field: str) -> float | None:
     """Resolve a pid computed from other payload values: ``maf_per_litre`` (T-AUD-393) and
     ``o2_rise_x_cylinders`` (T-AUD-408). No default litre or cylinder count: unknown stays ``None``."""
-    if field == "o2_rise_x_cylinders":
-        # Never ``cylinder_count``: that field carries wired's ``or 4`` default.
-        cylinders = (payload.get("metadata") or {}).get("cylinder_count_decoded")
-        return _o2_rise_x_cylinders(_resolve_pid_from_payload(payload, "o2"), cylinders)
     if field != "maf_per_litre":
         return None
     litres = (payload.get("metadata") or {}).get("engine_displacement_liters")
@@ -1058,7 +1042,7 @@ def _health_confirmation_state(obs: _Observation) -> HealthConfirmationState | N
 
 
 # T-AUD-1085: rules whose fault leaves lean exhaust gas. LC-004/LC-005 are NOx states, not lean gas.
-_LEAN_GAS_RULES = frozenset({"LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003", "MF-002"})
+_LEAN_GAS_RULES = frozenset({"LC-001", "LC-002", "LC-003", "VL-002", "VL-003", "MF-002"})
 
 
 # T-AUD-1100: rules whose fault leaves rich exhaust gas. RM-003 reads an invalid sample; RM-005/RM-006 gate on their own state.
@@ -1419,7 +1403,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     if c5_active_decisive:
         # C5 is decisive. If C4 is discordant (LEAK or PERSIST_BIAS), C5 (better grounded) wins, suppressing C4.
         if (
-            rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-001", "VL-002", "VL-003"]
+            rule.rule_id in ["LC-001", "LC-002", "LC-003", "VL-002", "VL-003"]
             and all(_check_obd_evidence(e, obs) for e in rule.obd_evidence if e.tier == EvidenceTier.GATING)
         ):
             return _override_boost(rule, obs)
@@ -1491,7 +1475,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if c2_state == "TRUE_RICH":
                 return _override_boost(rule, obs)
             return None
-        if rule.rule_id in ["CF-001", "CF-006", "CF-007"]:  # T-AUD-587: CF-002 (masking) needs a working catalyst
+        if rule.rule_id in ["CF-001"]:  # T-AUD-587: CF-002 (masking) needs a working catalyst
             if c2_state == "LOW_OSC_OR_HIGH_INDEX":
                 return _override_boost(rule, obs)
             if c2_state == "TRUE_RICH" or c2_index_known:

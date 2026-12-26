@@ -3,58 +3,6 @@
   "fault_family": "vacuum_leak",
   "rules": [
     {
-      "rule_id": "VL-001",
-      "fault_family": "vacuum_leak",
-      "description": "Classic vacuum leak \u2014 LEAN_MIXTURE chemistry with elevated fuel trims at idle and elevated MAP (weak manifold vacuum)",
-      "display_name": "Vacuum leak",
-      "chemistry_evidence": [
-        {
-          "state": "LEAN_MIXTURE",
-          "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
-      "obd_evidence": [
-        {
-          "pid": "longft1",
-          "operator": "ge",
-          "value": 10.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a72"
-        },
-        {
-          "pid": "shrtft1",
-          "operator": "ge",
-          "value": 5.0,
-          "tier": "SUGGESTIVE",
-          "units": "%",
-          "wiki_ref": "OBD_VOCABULARY \u00a72"
-        },
-        {
-          "pid": "map_kpa",
-          "operator": "gt",
-          "value": 50.0,
-          "tier": "SUGGESTIVE",
-          "units": "kPa",
-          "wiki_ref": "OBD_VOCABULARY \u00a73"
-        }
-      ],
-      "base_weight": 0.8,
-      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
-      "competition_group": "vacuum_leak",
-      "confidence_ceiling": 0.85,
-      "passes_cases": [
-        "NEW-vacuum_leak-01",
-        "NEW-vacuum_leak-04"
-      ],
-      "source_wiki_refs": [
-        "GAS_VOCABULARY \u00a73",
-        "OBD_VOCABULARY \u00a72",
-        "OBD_VOCABULARY \u00a73"
-      ]
-    },
-    {
       "rule_id": "VL-002",
       "fault_family": "vacuum_leak",
       "description": "DTC-driven vacuum leak \u2014 P0171/P0174 system-too-lean DTC with confirming LEAN_MIXTURE chemistry and fuel-trim evidence",

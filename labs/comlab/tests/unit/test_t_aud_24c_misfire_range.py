@@ -32,7 +32,8 @@ def test_misfire_dtc_lists_extend_to_p0312() -> None:
         for dtc_list in found:
             matched_lists.append((path.name, dtc_list))
 
-    assert len(matched_lists) >= 7, f"Expected at least 7 misfire lists, found {len(matched_lists)}"
+    # T-AUD-1318: 7 -> 4, three lists went with the deleted misfire and mechanical_wear rules.
+    assert len(matched_lists) >= 4, f"Expected at least 4 misfire lists, found {len(matched_lists)}"
     for filename, dtc_list in matched_lists:
         missing = [code for code in _EXTENDED_CYLINDER_CODES if code not in dtc_list]
         assert not missing, f"{filename} list missing extended misfire codes: {missing}"

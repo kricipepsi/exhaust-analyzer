@@ -1,15 +1,8 @@
 """Targeted tests for registry/rules/charging_system.json — v2 charging_system rule file.
 
-Family ships with 2 rules (CS-001 + CS-002). All DTC codes are grounded in
+Family ships with 1 rule, CS-001 (T-AUD-1318 deleted CS-002). All DTC codes are grounded in
 DTC_VOCABULARY §15: only P0562, P0563, and P0300 are cited. P0620-P0626
 (generator/regulator) are NOT in the wiki and are explicitly forbidden here.
-
-CS-002 is the first rule in the registry to gate on NORMAL_OPERATION chemistry
-— a positive evidence-of-absence pattern used to discriminate from misfire-family
-rule MF-004. The test_cs_002_ceiling_dominates_mf_004 test reads MF-004 from
-rules/misfire.json and asserts CS-002's ceiling is strictly greater; it pins
-MF-004's rule_id before comparing so a future renumber of MF-004 fails loudly
-rather than silently.
 """
 
 import csv
@@ -18,7 +11,6 @@ import pathlib
 import re
 
 from registry.schema_v2 import (
-    ChemistryState,
     DTCRoutingTag,
     EvidenceTier,
     FaultFamily,
@@ -71,9 +63,9 @@ def test_ruleset_validates():
     assert rs.fault_family == FaultFamily.CHARGING_SYSTEM
 
 
-def test_exactly_two_rules():
+def test_exactly_one_rule():
     rs = _load_ruleset()
-    assert len(rs.rules) == 2, f"Expected 2 rules (CS-001 + CS-002), got {len(rs.rules)}"
+    assert len(rs.rules) == 1, f"Expected 1 rule (CS-001), got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -176,95 +168,6 @@ def test_cs_001_ceiling_matches_overheating_precedent():
     cs_001 = _get_rule(rs, "CS-001")
     assert cs_001.confidence_ceiling == 0.85, (
         f"CS-001 ceiling is {cs_001.confidence_ceiling}, expected 0.85 (matches OV-002 precedent)"
-    )
-
-
-# ---------------------------------------------------------------------------
-# CS-002 specifics — the novel NORMAL_OPERATION-GATING pattern + MF-004
-# competition discipline
-# ---------------------------------------------------------------------------
-
-
-def test_cs_002_has_two_dtc_entries():
-    rs = _load_ruleset()
-    cs_002 = _get_rule(rs, "CS-002")
-    assert len(cs_002.dtc_evidence) == 2, (
-        f"CS-002 should have exactly 2 DTCEvidence entries, got {len(cs_002.dtc_evidence)}"
-    )
-
-
-def test_cs_002_charging_dtc_gating():
-    rs = _load_ruleset()
-    cs_002 = _get_rule(rs, "CS-002")
-    gating = [d for d in cs_002.dtc_evidence if d.tier == EvidenceTier.GATING]
-    assert len(gating) == 1, f"CS-002 should have exactly 1 GATING DTC entry, got {len(gating)}"
-    assert gating[0].dtc_codes == ["P0562", "P0563"], (
-        f"CS-002 GATING dtc_codes are {gating[0].dtc_codes}, expected ['P0562', 'P0563']"
-    )
-
-
-def test_cs_002_p0300_suggestive():
-    rs = _load_ruleset()
-    cs_002 = _get_rule(rs, "CS-002")
-    suggestive = [d for d in cs_002.dtc_evidence if d.tier == EvidenceTier.SUGGESTIVE]
-    assert len(suggestive) == 1, (
-        f"CS-002 should have exactly 1 SUGGESTIVE DTC entry, got {len(suggestive)}"
-    )
-    assert suggestive[0].dtc_codes == ["P0300"], (
-        f"CS-002 SUGGESTIVE dtc_codes are {suggestive[0].dtc_codes}, expected ['P0300']"
-    )
-
-
-def test_cs_002_chemistry_normal_gating():
-    """The novel pattern: NORMAL_OPERATION at tier GATING.
-
-    This is the first rule in the registry to gate on NORMAL_OPERATION (as
-    opposed to gating on an anomalous chemistry state).  It is the
-    discriminator from MF-004.
-    """
-    rs = _load_ruleset()
-    cs_002 = _get_rule(rs, "CS-002")
-    assert len(cs_002.chemistry_evidence) == 1, (
-        f"CS-002 should have exactly 1 ChemistryEvidence entry, got {len(cs_002.chemistry_evidence)}"
-    )
-    ce = cs_002.chemistry_evidence[0]
-    assert ce.state == ChemistryState.NORMAL_OPERATION, (
-        f"CS-002 chemistry state is {ce.state}, expected NORMAL_OPERATION"
-    )
-    assert ce.tier == EvidenceTier.GATING, (
-        f"CS-002 chemistry tier is {ce.tier}, expected GATING"
-    )
-
-
-def test_cs_002_ceiling_dominates_mf_004():
-    """CS-002 must strictly outscore MF-004 on the ghost-misfire ambiguity.
-
-    Reads MF-004 directly from rules/misfire.json.  Asserts the fetched rule
-    actually has rule_id 'MF-004' before comparing — guards against a silent
-    pass if MF-004 is renumbered.
-    """
-    rs = _load_ruleset()
-    cs_002 = _get_rule(rs, "CS-002")
-    assert cs_002.confidence_ceiling is not None  # for type narrowing
-
-    mf_data = json.loads(MISFIRE_FILE.read_text())
-    mf_004 = None
-    for r in mf_data["rules"]:
-        if r["rule_id"] == "MF-004":
-            mf_004 = r
-            break
-    assert mf_004 is not None, (
-        "MF-004 not found in rules/misfire.json — CS-002 competition discipline "
-        "assumes MF-004 exists.  If MF-004 has been renumbered, update CS-002's "
-        "ceiling discipline accordingly."
-    )
-    assert mf_004["rule_id"] == "MF-004"  # pin the rule_id explicitly
-    mf_004_ceiling = mf_004.get("confidence_ceiling")
-    assert mf_004_ceiling is not None, "MF-004 has no confidence_ceiling"
-    assert cs_002.confidence_ceiling > mf_004_ceiling, (
-        f"CS-002 ceiling ({cs_002.confidence_ceiling}) must be strictly greater "
-        f"than MF-004 ceiling ({mf_004_ceiling}) to dominate the ghost-misfire "
-        f"ambiguity discriminator"
     )
 
 

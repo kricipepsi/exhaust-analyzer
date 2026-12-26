@@ -83,40 +83,6 @@
       ]
     },
     {
-      "rule_id": "OV-003",
-      "fault_family": "overheating",
-      "description": "Coolant loss / head gasket internal leak \u2014 SEVERE_OVERHEAT ECT. Chemistry GATING COOLANT_LEAK_INTERNAL is required so severe ECT without coolant chemistry does not claim a head gasket, and the 0.88 ceiling sits above OV-001's 0.85 (below raw 0.90) so a confirmed coolant leak outscores classic overheating.",
-      "display_name": "Severe overheating with coolant burning: head gasket leak",
-      "chemistry_evidence": [
-        {
-          "state": "COOLANT_LEAK_INTERNAL",
-          "tier": "GATING",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
-      "obd_evidence": [
-        {
-          "pid": "ect_c",
-          "operator": "gt",
-          "value": 115.0,
-          "tier": "DEFINITIVE",
-          "units": "degC",
-          "wiki_ref": "OBD_VOCABULARY \u00a723.1"
-        }
-      ],
-      "dtc_evidence": [],
-      "base_weight": 0.8,
-      "competition_group": "overheating",
-      "confidence_ceiling": 0.88,
-      "passes_cases": [
-        "NEW-overheating-03"
-      ],
-      "source_wiki_refs": [
-        "GAS_VOCABULARY \u00a73",
-        "OBD_VOCABULARY \u00a723.1"
-      ]
-    },
-    {
       "rule_id": "OV-004",
       "fault_family": "overheating",
       "description": "Silent fan failure \u2014 ELEVATED_TEMP ECT but RPM stays in NORMAL_HOT_IDLE because the ECU has not detected the overheat (radiator-side fan failure where the ECT sensor position misses the hot spot, or gradual coolant loss below sensor threshold). No DTC, no idle elevation \u2014 RPM lt 1000 is the discriminator from OV-001's ECU_COOLING_IDLE pattern. Weakest signal of the four, lowest ceiling.",

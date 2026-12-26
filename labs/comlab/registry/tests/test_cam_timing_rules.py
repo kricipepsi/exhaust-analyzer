@@ -35,10 +35,11 @@ def test_ruleset_validates():
     assert rs.fault_family.value == "cam_timing"
 
 
-def test_exactly_ten_rules():
-    """8 curated rules plus CT-009 and CT-010 (T-COMA-27) and CT-011 (T-AUD-1063), less CT-004 (retired, T-AUD-326)."""
+def test_exactly_nine_rules():
+    """8 curated rules plus CT-009 and CT-010 (T-COMA-27) and CT-011 (T-AUD-1063), less CT-004 (retired, T-AUD-326)
+    and CT-003 (T-AUD-1318)."""
     rs = _load_ruleset()
-    assert len(rs.rules) == 10, f"Expected 10 rules, got {len(rs.rules)}"
+    assert len(rs.rules) == 9, f"Expected 9 rules, got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -63,19 +64,6 @@ def test_ct001_cam_timing_retarded_maf_gating():
                 for chem in rule.chemistry_evidence
             )
             assert found, "CT-001: missing CAM_TIMING_RETARDED_MAF GATING chemistry"
-
-
-def test_ct003_ignition_misfire_gating():
-    """CT-003 must use IGNITION_MISFIRE chemistry as GATING."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "CT-003":
-            found = any(
-                chem.state == ChemistryState.IGNITION_MISFIRE
-                and chem.tier == EvidenceTier.GATING
-                for chem in rule.chemistry_evidence
-            )
-            assert found, "CT-003: missing IGNITION_MISFIRE GATING chemistry"
 
 
 def test_ct002_vvt_failure_gating():
@@ -184,18 +172,6 @@ def test_ct002_vvt_dtc_suggestive():
                 for dtc in rule.dtc_evidence
             )
             assert found, f"{rule.rule_id}: missing P0011/P0012 SUGGESTIVE DTC evidence"
-
-
-def test_ct003_vvt_dtc_definitive():
-    """CT-003 promotes VVT DTCs to DEFINITIVE as the FT-10 shared-chemistry discriminator."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "CT-003":
-            found = any(
-                "P0011" in dtc.dtc_codes and dtc.tier == EvidenceTier.DEFINITIVE
-                for dtc in rule.dtc_evidence
-            )
-            assert found, "CT-003: missing P0011/P0012 DEFINITIVE DTC evidence"
 
 
 def test_ct005_vvt_history_gating():
@@ -440,15 +416,14 @@ def test_no_invented_evidence_tiers():
             )
 
 
-def test_no_idle_nox_floor_and_ct003_stft_edge():
+def test_no_idle_nox_floor():
     """No cam_timing rule gates on idle NOx: healthy warm-idle NOx is about 0 ppm (S028), so a floor separates nothing
-    (CK0304/0309/0334/0342). CT-003 stft_b1 >= 10.0 %, past the S030 +/-8-10 % normal band (CK0310). T-AUD-339."""
+    (CK0304/0309/0334/0342). T-AUD-339."""
     rs = _load_ruleset()
     by_id = {rule.rule_id: rule for rule in rs.rules}
-    assert {"CT-002", "CT-003", "CT-007", "CT-008"} <= set(by_id)
+    assert {"CT-002", "CT-007", "CT-008"} <= set(by_id)
     for rid, rule in by_id.items():
         assert "nox" not in {o.pid for o in rule.obd_evidence}, rid
-    assert [(o.operator, o.value) for o in by_id["CT-003"].obd_evidence if o.pid == "stft_b1"] == [("ge", 10.0)]
     assert "<80 ppm" not in by_id["CT-002"].description
 
 

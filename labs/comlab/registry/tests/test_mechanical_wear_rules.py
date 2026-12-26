@@ -47,10 +47,10 @@ def test_ruleset_validates():
     assert rs.fault_family == FaultFamily.MECHANICAL_WEAR
 
 
-def test_exactly_nine_rules():
-    """8 curated rules plus MW-010 (T-COMA-27); T-AUD-1107 removed MW-006, which could never fire."""
+def test_exactly_eight_rules():
+    """8 curated rules plus MW-010 (T-COMA-27); T-AUD-1107 removed MW-006 and T-AUD-1318 MW-007."""
     rs = _load_ruleset()
-    assert len(rs.rules) == 9, f"Expected 9 rules, got {len(rs.rules)}"
+    assert len(rs.rules) == 8, f"Expected 8 rules, got {len(rs.rules)}"
 
 
 def test_no_duplicate_rule_ids():
@@ -186,19 +186,6 @@ def test_mw005_incomplete_combustion_gating():
             assert found, "MW-005: missing INCOMPLETE_COMBUSTION GATING chemistry"
 
 
-def test_mw007_ignition_misfire_gating():
-    """MW-007 bridges GASLab IGNITION_MISFIRE chemistry to mechanical_wear only with discriminators."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-007":
-            found = any(
-                chem.state == ChemistryState.IGNITION_MISFIRE
-                and chem.tier == EvidenceTier.GATING
-                for chem in rule.chemistry_evidence
-            )
-            assert found, "MW-007: missing IGNITION_MISFIRE GATING chemistry"
-
-
 # ---------------------------------------------------------------------------
 # OBD evidence coverage
 # ---------------------------------------------------------------------------
@@ -240,52 +227,6 @@ def test_mw005_rpm_gating_obd_evidence():
                 for obd in rule.obd_evidence
             )
             assert found, "MW-005: missing rpm > 400 GATING OBD evidence"
-
-
-def test_mw007_high_hc_definitive_obd_evidence():
-    """MW-007 must require high HC as DEFINITIVE evidence."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-007":
-            found = any(
-                obd.pid == "hc" and obd.operator == "ge"
-                and obd.value == 200.0 and obd.tier == EvidenceTier.DEFINITIVE
-                for obd in rule.obd_evidence
-            )
-            assert found, "MW-007: missing hc >= 200 DEFINITIVE OBD evidence"
-
-
-def test_mw007_o2_ceiling_discriminator():
-    """MW-007 must exclude high-O2 no-DTC true misfire with the S040 edge (o2 - 0.5) x cylinders < 21.0 (T-AUD-408)."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-007":
-            found = any(
-                obd.pid == "o2_rise_x_cylinders" and obd.operator == "lt"
-                and obd.value == 21.0 and obd.tier == EvidenceTier.GATING
-                for obd in rule.obd_evidence
-            )
-            assert found, "MW-007: missing (o2 - 0.5) x cylinders < 21.0 GATING discriminator (T-AUD-408, S040)"
-
-
-# ---------------------------------------------------------------------------
-# DTC evidence coverage
-# ---------------------------------------------------------------------------
-
-
-def test_mw007_misfire_codes_none_present_gating():
-    """MW-007 is excluded by any P030x DTC: none_present GATING (T-AUD-408)."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "MW-007":
-            found = any(
-                dtc.strategy == "none_present"
-                and dtc.tier == EvidenceTier.GATING
-                and "P0300" in dtc.dtc_codes
-                and "P0304" in dtc.dtc_codes
-                for dtc in rule.dtc_evidence
-            )
-            assert found, "MW-007: missing P0300-P0304 none_present GATING evidence"
 
 
 # ---------------------------------------------------------------------------
@@ -417,12 +358,8 @@ def test_mw_cases_have_competing_rules():
 
 def test_t_aud_340_fix_values():
     """T-AUD-340 FIX values: MW-003 ect_c > 110.0 degC, the S037 OEM normal upper edge (CK0464); MW-009 co < 0.10 %,
-    below the S023 healthy idle band (CK0502); no MW-007 idle NOx row, healthy warm-idle NOx is about 0 ppm (S028,
-    CK0487); MW-007 none_present adds P0313, P0314, P0316 (S013, CK0482)."""
+    below the S023 healthy idle band (CK0502)."""
     rs = _load_ruleset()
     by_id = {rule.rule_id: rule for rule in rs.rules}
     assert [(o.operator, o.value) for o in by_id["MW-003"].obd_evidence if o.pid == "ect_c"] == [("gt", 110.0)]
     assert [(o.operator, o.value) for o in by_id["MW-009"].obd_evidence if o.pid == "co"] == [("lt", 0.10)]
-    assert "nox" not in {o.pid for o in by_id["MW-007"].obd_evidence}
-    misfire = [f"P{n:04d}" for n in range(300, 315)] + ["P0316"]
-    assert [d.dtc_codes for d in by_id["MW-007"].dtc_evidence if d.strategy == "none_present"] == [misfire]

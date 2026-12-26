@@ -1,8 +1,8 @@
-"""T-COMA-27 (F-C1-2): each of the ten states T-COMA-27 routed reaches its new rule, not a sink.
+"""T-COMA-27 (F-C1-2): each state T-COMA-27 routed reaches its new rule, not a sink.
 
 Each rule added by T-COMA-27 names `UNIT-COMA27-<STATE>` in `passes_cases`; this file is the case that executes it.
 The family is GASLab's own (`labs/gaslab/gaslab/family_map.py`). FLAT_CAMSHAFT and INCOMPLETE_OXIDATION stay
-unrouted by ruling: their corpus labels do not match the GASLab family.
+unrouted by ruling: their corpus labels do not match the GASLab family. EGR_DILUTION_MISFIRE lost its rule MF-007 in T-AUD-1318.
 """
 
 from __future__ import annotations
@@ -18,7 +18,6 @@ from tests.fixtures import mock_dtc_lab, mock_gas_lab, mock_obd_lab
 ROUTED = {  # state -> (rule, family)
     "CAM_TIMING_RETARDED_MAP": ("CT-009", "cam_timing"),
     "CAM_TIMING_ADVANCED": ("CT-010", "cam_timing"),
-    "EGR_DILUTION_MISFIRE": ("MF-007", "misfire"),
     "EGR_STUCK_OPEN": ("MF-008", "misfire"),
     "EGR_STUCK_CLOSED": ("LC-004", "lean_condition"),
     "HIGH_COMBUSTION_TEMP": ("LC-005", "lean_condition"),
@@ -30,7 +29,7 @@ ROUTED = {  # state -> (rule, family)
 
 
 # The F-C1-2 probe's gas numbers (audit/scratch/C1/c1_builders.py `gas`): CO 0.3 % sits outside NF-001's clean band,
-# so the no-fault rules stay out and the contest is the new rule against the LC-002 / MF-005 sinks.
+# so the no-fault rules stay out and the contest is the new rule against the LC-002 sink.
 PROBE_GAS = {"gas_co": 0.3, "gas_hc": 80, "gas_co2": 14.8, "gas_o2": 0.4, "gas_nox": 50, "lambda_chem": 1.0}
 
 
