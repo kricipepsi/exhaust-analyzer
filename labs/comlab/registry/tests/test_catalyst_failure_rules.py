@@ -96,7 +96,7 @@ def test_timing_retarded_as_suggestive():
 
 
 def test_catalyst_overwhelmed_as_suggestive():
-    """CATALYST_OVERWHELMED as SUGGESTIVE — marginal degradation path via CF-005."""
+    """CATALYST_OVERWHELMED as SUGGESTIVE — marginal degradation path via CF-005/CF-007."""
     rs = _load_ruleset()
     found = False
     for rule in rs.rules:

@@ -270,6 +270,53 @@
         "GAS_VOCABULARY \u00a72",
         "DTC_VOCABULARY \u00a74"
       ]
+    },
+    {
+      "rule_id": "CF-007",
+      "fault_family": "catalyst_failure",
+      "description": "Marginal HC breakthrough \u2014 early-stage catalyst degradation where HC rises under load but cat hasn't fully collapsed; includes freeze-frame-only evidence where idle gases are pristine but drive-cycle freeze frame shows cat failure",
+      "display_name": "Catalytic converter starting to fail (HC rises under load)",
+      "chemistry_evidence": [
+        {
+          "state": "CATALYST_OVERWHELMED",
+          "tier": "SUGGESTIVE",
+          "wiki_ref": "GAS_VOCABULARY \u00a73"
+        }
+      ],
+      "obd_evidence": [
+        {
+          "pid": "hc",
+          "operator": "ge",
+          "value": 150.0,
+          "tier": "SUGGESTIVE",
+          "units": "ppm",
+          "wiki_ref": "GAS_VOCABULARY \u00a72"
+        }
+      ],
+      "dtc_evidence": [
+        {
+          "dtc_codes": [
+            "P0420",
+            "P0430"
+          ],
+          "strategy": "any_match",
+          "tier": "SUGGESTIVE",
+          "wiki_ref": "DTC_VOCABULARY \u00a74"
+        }
+      ],
+      "base_weight": 0.6,
+      "shim_conditions": ["_score_rule"],
+      "competition_group": "catalyst_failure",
+      "confidence_ceiling": 0.75,
+      "passes_cases": [
+        "CASE-016",
+        "case_024"
+      ],
+      "source_wiki_refs": [
+        "GAS_VOCABULARY \u00a72",
+        "GAS_VOCABULARY \u00a73",
+        "DTC_VOCABULARY \u00a74"
+      ]
     }
   ]
 }

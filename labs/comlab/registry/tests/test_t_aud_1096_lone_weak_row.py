@@ -34,6 +34,7 @@ def _obs(dtcs=(), pending=(), chem=None, **pids) -> _Observation:
 _LONE = [
     ("CF-003", {"co2": 10.0, "o2": 1.0}),
     ("CF-003", {"co2": 14.0, "o2": 4.0}),
+    ("CF-007", {"hc": 610.0}),
     ("MF-003", {"longft1": -12.0}),
     ("EL-001", {"longft1": 12.0}),
     ("RM-001", {"longft1": -12.0, "lambda_chem": 0.98}),
@@ -60,6 +61,8 @@ def test_lone_weak_row_fires_nothing(rules, rule_id, pids, chem) -> None:
         ("CF-003", {"dtcs": ["P0420"], "co2": 10.0}, 0.90),  # a stored code
         ("CF-003", {"pending": ["P0420"], "co2": 10.0}, 0.85),  # a pending code (T-AUD-577)
         ("CF-003", {"chem": ChemistryState.CATALYST_OVERWHELMED, "co2": 10.0}, 0.95),  # its own gas state
+        ("CF-007", {"chem": ChemistryState.CATALYST_OVERWHELMED, "hc": 610.0}, 0.70),  # a SUGGESTIVE gas state
+        ("CF-007", {"pending": ["P0420"], "hc": 160.0}, 0.65),  # T-AUD-1318 correction 2: the live win kept
         ("CF-001", {"nox": 250.0}, 0.901),  # T-AUD-1091
         ("MF-001", {"hc": 1000.0, "o2": 1.2}, 0.901),  # T-AUD-1095
         ("EL-001", {"longft1": 12.0, "lambda_chem": 0.97}, 0.901),  # T-AUD-1085

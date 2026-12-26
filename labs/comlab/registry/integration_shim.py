@@ -1475,7 +1475,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
             if c2_state == "TRUE_RICH":
                 return _override_boost(rule, obs)
             return None
-        if rule.rule_id in ["CF-001"]:  # T-AUD-587: CF-002 (masking) needs a working catalyst
+        if rule.rule_id in ["CF-001", "CF-007"]:  # T-AUD-587: CF-002 (masking) needs a working catalyst
             if c2_state == "LOW_OSC_OR_HIGH_INDEX":
                 return _override_boost(rule, obs)
             if c2_state == "TRUE_RICH" or c2_index_known:
