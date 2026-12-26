@@ -34,6 +34,6 @@ def test_diluted_sample_is_invalid_not_a_leak(reading, label) -> None:
     assert _run(*reading) == (ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID), label
 
 
-def test_leak_chemistry_with_real_combustion_is_still_a_leak() -> None:
-    """Sum 13.3 %, CO + CO2 10.3 %: the leak route still fires."""
-    assert _run(50, 0.3, 10.0, 3.0, 20) == (ChemicalSignature.EXHAUST_AIR_LEAK, SampleValidity.EXTERNAL_O2_SUSPECT)
+def test_low_sum_with_real_combustion_is_invalid() -> None:
+    """T-AUD-1164: sum 13.3 % < 14 is an invalid sample, not a leak (air raises the sum)."""
+    assert _run(50, 0.3, 10.0, 3.0, 20) == (ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID)

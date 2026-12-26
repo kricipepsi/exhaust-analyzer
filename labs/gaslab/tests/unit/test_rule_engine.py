@@ -170,8 +170,8 @@ def test_sample_invalid_halts(ontology: dict) -> None:
     assert validity == SampleValidity.INVALID
 
 
-def test_exhaust_air_leak_low_triangle_sum_routes_before_gate(ontology: dict) -> None:
-    """Low triangle sum with HC-normal air ingress routes to EXHAUST_AIR_LEAK."""
+def test_low_triangle_sum_is_invalid_not_leak(ontology: dict) -> None:
+    """T-AUD-1164: a triangle sum below 14 % is an invalid sample; air dilution raises the sum (W0437, Bridge TSN 17)."""
     reading = _reading(
         hc=50,  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max
         co=0.2,  # wiki: GAS_WIKI §7.7 — normal/low CO
@@ -181,8 +181,8 @@ def test_exhaust_air_leak_low_triangle_sum_routes_before_gate(ontology: dict) ->
     )
     dna = _dna()
     chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    assert chem == ChemicalSignature.EXHAUST_AIR_LEAK
-    assert validity == SampleValidity.EXTERNAL_O2_SUSPECT
+    assert chem == ChemicalSignature.SAMPLE_INVALID
+    assert validity == SampleValidity.INVALID
 
 
 # ---------------------------------------------------------------------------

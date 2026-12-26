@@ -75,10 +75,10 @@ def test_e_d40_with_flat_trim_is_sampling_leak(ontology: dict) -> None:
     assert _classify(ontology, fuel_trim=2.0, **_D40) == (ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID)
 
 
-def test_f_low_triangle_diluted_sample_is_leak(ontology: dict) -> None:
-    """Sum 13.03 < 14, CO + CO2 9.03: the low-triangle leak screen."""
+def test_f_low_triangle_sample_is_invalid(ontology: dict) -> None:
+    """T-AUD-1164: sum 13.03 < 14 is an invalid sample, not a leak (air raises the sum)."""
     assert _classify(ontology, hc=50, co=0.03, co2=9.0, o2=4.0, nox=30) == (
-        ChemicalSignature.EXHAUST_AIR_LEAK, SampleValidity.EXTERNAL_O2_SUSPECT,
+        ChemicalSignature.SAMPLE_INVALID, SampleValidity.INVALID,
     )
 
 

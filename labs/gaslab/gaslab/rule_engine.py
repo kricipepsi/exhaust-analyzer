@@ -106,29 +106,6 @@ def _is_undiluted_lean_mixture(reading: GasReading, engine_state: EngineStateBuc
     )
 
 
-def _is_low_triangle_exhaust_air_leak(reading: GasReading, ontology: dict) -> bool:
-    """Return whether a low-triangle sample matches air-ingress chemistry.
-
-    Source: ``GAS_WIKI §7.7``, ``GAS_WIKI §4.2`` (dilution screen, T-GASA-1) and ``GAS_VOCABULARY §10.1``.
-    """
-    leak_signature = ontology.get("faults", {}).get(
-        ChemicalSignature.EXHAUST_AIR_LEAK.value, {},
-    ).get("signature", {})
-    hc_bounds = leak_signature.get("hc", {})
-    co_bounds = leak_signature.get("co", {})
-    o2_bounds = leak_signature.get("o2", {})
-    volumetric_sum = reading.co + reading.co2 + reading.o2  # wiki: GAS_WIKI §6.1
-
-    return (
-        volumetric_sum < 14.0  # wiki: GAS_WIKI §6.1; GAS_WIKI §7.7 reachability table
-        # wiki: GAS_WIKI §4.2 dilution screen — CO + CO2 <= 6 % is a diluted sample, not leak chemistry (T-GASA-1)
-        and reading.co + reading.co2 > 6.0
-        and reading.hc <= hc_bounds.get("max", 100)  # vocab: GAS_VOCABULARY §10.1 normal_borderline.max
-        and (0.0 if _leak_co_floor_waived(reading, ontology) else co_bounds.get("min", 0.1)) <= reading.co <= co_bounds.get("max", 0.5)  # wiki: GAS_WIKI §7.7; floor waived for air dilution (T-AUD-575)
-        and reading.o2 > o2_bounds.get("min", 2.0)  # wiki: GAS_WIKI §7.7 — O2 > 2 %
-    )
-
-
 def _is_external_o2_suspect_leak(reading: GasReading, ontology: dict) -> bool:
     """Return whether an EXTERNAL_O2_SUSPECT-band sample matches leak chemistry.
 
@@ -444,9 +421,6 @@ def _definitive_match(
 
     Source: ``GAS_WIKI §6`` and ``GAS_WIKI §8``.
     """
-    if _is_low_triangle_exhaust_air_leak(reading, ontology):
-        return ChemicalSignature.EXHAUST_AIR_LEAK, SampleValidity.EXTERNAL_O2_SUSPECT
-
     sum_valid_max = ontology.get("validity_gates", {}).get("exhaust_gas_triangle", {}).get(
         "sum_valid_max", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6
     )
