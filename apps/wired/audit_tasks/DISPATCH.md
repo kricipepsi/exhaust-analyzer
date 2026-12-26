@@ -17,7 +17,6 @@ operator starts it detached and the agent reads the verdict from the manifest.
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
 | `T-AUD-1263` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix bad 2500 sample withholds health 1263 |
-| `T-AUD-1264` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 35 min | logic fix retire nf002 lean code green 1264 |
 | `T-AUD-1281` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 25 min | logic fix block test reaches comlab withholds health 1281 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
@@ -27,12 +26,9 @@ operator starts it detached and the agent reads the verdict from the manifest.
 **`T-AUD-1263` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — A complete high-idle sample far off a healthy box (HC 900, CO 0.2, CO2 12.0, O2 4.5) with clean idle gas still gives a green NF-001 (P1; probe r1139b).
   `repo\apps\wired\audit_tasks/T-AUD-1263_logic_fix_bad_2500_sample_withholds_health_1263(2).md`
 
-**`T-AUD-1264` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — NF-002 ("No fault found: clean combustion despite a lean fault code") gives a green verdict to a car with a stored P0171, with the MIL on, and with an LTFT of +15 % (P1; survey `apps/wired/audit_tasks
-  `repo\apps\wired\audit_tasks/T-AUD-1264_logic_fix_retire_nf002_lean_code_green_1264(2).md`
-
 **`T-AUD-1281` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab G6: a ticked block test (combustion gases in the coolant) gives NF-001 on clean gas; the flag is read only at CO2 <= 12.0 and HC >= 200 (P1).
   `repo\apps\wired\audit_tasks/T-AUD-1281_logic_fix_block_test_reaches_comlab_withholds_health_1281(2).md`
 
 ## Distribution
 
-- **2/5** — 3: T-AUD-1263, T-AUD-1264, T-AUD-1281
+- **2/5** — 2: T-AUD-1263, T-AUD-1281
