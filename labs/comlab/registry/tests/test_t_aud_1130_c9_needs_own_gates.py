@@ -64,5 +64,5 @@ def test_c9_still_boosts_clean_gas(nf001) -> None:
 
 
 def test_c9_ect_just_below_gate_boosts(nf001) -> None:
-    """PIN: ECT 119 passes the lt-120 gate, so C9 still boosts."""
-    assert _score_rule(nf001, _obs({"ect_c": 119.0})) == pytest.approx(1.0)
+    """PIN: ECT 114 passes the lt-120 gate and stays below the T-AUD-1132 overheat sign (115 C), so C9 still boosts."""
+    assert _score_rule(nf001, _obs({"ect_c": 114.0})) == pytest.approx(1.0)
