@@ -16,15 +16,15 @@ operator starts it detached and the agent reads the verdict from the manifest.
 
 | ID | Owner | Diff | Test | Compute | Wall-clock | Task |
 |---|---|---|---|---|---|---|
-| `T-AUD-1160` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 20 min | logic fix idle only names no wear part 1160 |
+| `T-AUD-1318` | `repo\apps\wired\audit_tasks\PROGRESS.md` | **2** | 2 | NO | 30 min | simplify delete dead rules 1318 |
 
 ⚠ = test length 4-5: detached runner, operator-started. Not an agent session.
 
 ## What each one does
 
-**`T-AUD-1160` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — GASLab G8 (report `C:/4DApp/recheck/scratch/gaslab_20261224/REPORT.md`): with no VALID high-idle reading, the P1 readings give `WORN_PISTON_RINGS` or `WORN_VALVE_SEALS` across a 0.1 % CO2 step, each a
-  `repo\apps\wired\audit_tasks/T-AUD-1160_logic_fix_idle_only_names_no_wear_part_1160(2).md`
+**`T-AUD-1318` · owner: `repo\apps\wired\audit_tasks\PROGRESS.md` · 2/5** — COMLab simplification group G6 (report `C:/4DApp/recheck/scratch/simp_comlab_20261226/REPORT.md`, review `neon_review.md` there: CONFIRM).
+  `repo\apps\wired\audit_tasks/T-AUD-1318_simplify_delete_dead_rules_1318(2).md`
 
 ## Distribution
 
-- **2/5** — 1: T-AUD-1160
+- **2/5** — 1: T-AUD-1318
