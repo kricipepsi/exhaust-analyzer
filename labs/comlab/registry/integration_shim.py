@@ -207,6 +207,18 @@ _NON_STARTER_NO_RULE_REMEDIATION: str = (
     "Read the stored DTCs and the freeze frame, then check fuel delivery, spark and crank sensing."
 )
 
+
+def _non_starter_text(stored_codes: tuple[str, ...], open_signs: tuple[str, ...] = ()) -> str:
+    """T-AUD-1306 (T-AUD-1236): NS-NO-RULE advice names what the car reports, as _unknown_text does; else the fixed text."""
+    if not stored_codes and not open_signs:
+        return _NON_STARTER_NO_RULE_REMEDIATION
+    reported = ", ".join((*stored_codes, *open_signs))
+    return (
+        f"Start with what the car reports ({reported}): test the circuit or part that each code names, "
+        "then check the freeze frame, fuel delivery, spark and crank sensing."
+    )
+
+
 # Prune-attribution vocabulary (FT-3). These mirror the v1 prune contract the
 # Jaeger analyser already consumes (fault_atlas_router.py:343-394 → prune_reason
 # in {"horizon", "chemistry", "missing_evidence"}; consumer:
@@ -1935,6 +1947,7 @@ def _translate_to_output(
     }
 
     if winner is None and non_starter_gate:
+        remediation = _non_starter_text(stored_codes, open_signs)
         verdict = {
             "is_fault_detected": True,
             "fault_code": NON_STARTER_NO_RULE_CODE,
@@ -1942,7 +1955,7 @@ def _translate_to_output(
             "fault_family": FaultFamily.NON_STARTER.value,
             "display_headline": _NON_STARTER_NO_RULE_NAME,
             "confidence_score": 0.0,
-            "actionable_remediation": _NON_STARTER_NO_RULE_REMEDIATION,
+            "actionable_remediation": remediation,
             "differential_siblings": [],
         }
         severity = "WARNING_DEGRADED_PERFORMANCE"
@@ -1953,7 +1966,7 @@ def _translate_to_output(
             "confidence": 0.0,
         }
         mechanical_failure_mode = _NON_STARTER_NO_RULE_NAME
-        ui_remediation_steps = [_NON_STARTER_NO_RULE_REMEDIATION]
+        ui_remediation_steps = [remediation]
     elif winner is None:
         unknown_name, unknown_remediation = _unknown_text(stored_codes, open_signs)
         headline = _NO_FAULT_HEADLINE if reads_healthy else _fit_text(unknown_name, _HEADLINE_MAX)  # T-AUD-1262
