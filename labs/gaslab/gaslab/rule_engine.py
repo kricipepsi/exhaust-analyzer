@@ -28,7 +28,7 @@ _RANKING_SCALE_WIDTHS: dict[str, float] = {
 def _specificity(name: str, faults: dict) -> float:
     """Total width of a fault's signature ranges — lower is more specific.
 
-    Raw sum across units, so the ppm gases dominate. ``ranking._raw_score`` reads it;
+    Raw sum across units, so the ppm gases dominate.
     ``_candidate_rank`` uses ``_ranking_specificity`` instead.
     """
     sig = faults[name]["signature"]
