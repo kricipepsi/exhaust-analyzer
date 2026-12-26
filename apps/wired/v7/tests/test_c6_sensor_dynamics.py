@@ -75,8 +75,8 @@ def test_c6_healthy_pdf_style_row_emits_no_boost_or_prune() -> None:
 
     assert _sensor_dynamics_state(obs) is SensorDynamicsState.SENSOR_HEALTH_UNPROVEN_ABSTAIN
     assert _score_rule(_rule("SF-001"), obs) == _score_rule_raw(_rule("SF-001"), obs)
-    assert _score_rule(_rule("NF-002", FaultFamily.NO_FAULT), obs) == _score_rule_raw(
-        _rule("NF-002", FaultFamily.NO_FAULT), obs
+    assert _score_rule(_rule("NF-001", FaultFamily.NO_FAULT), obs) == _score_rule_raw(
+        _rule("NF-001", FaultFamily.NO_FAULT), obs
     )
 
 def test_c3_precedence_prunes_static_c6_but_decisive_c6_reenables_sensor_rules() -> None:

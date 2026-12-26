@@ -150,7 +150,8 @@ def test_abort_rows_untouched():
 
 
 def test_optimal_health_no_fault_untouched():
-    """OPTIMAL_HEALTH and no_fault rows have expected_* columns unchanged."""
+    """OPTIMAL_HEALTH and no_fault rows stay pinned (NF-001 at 0.90+, retired NF-002 abstain rows at 0.00)."""
+    retired_nf002_abstain = {'CSV-068', 'YAML-CSV68'}  # T-AUD-1264
     rows = load_csv()
     for row in rows:
         code = row['expected_fault_code']
@@ -159,8 +160,14 @@ def test_optimal_health_no_fault_untouched():
         if code == 'OPTIMAL_HEALTH' or family == 'no_fault':
             conf_min = float(row['expected_confidence_min'])
             conf_max = float(row['expected_confidence_max'])
-            # T-AUD-378 (T-AUD-377 ruling): health is certified by NF-001/NF-002 at high confidence (wiki 09:79).
-            assert code in ('NF-001', 'NF-002'), f"{row['case_id']}: no_fault oracle code {code} is not NF-001/NF-002"
+            if row['case_id'] in retired_nf002_abstain:
+                assert family == 'no_fault'
+                assert code == 'OPTIMAL_HEALTH'
+                assert row['expected_state'] == 'insufficient_evidence'
+                assert conf_min == 0.0 and conf_max == 0.0
+                continue
+            # T-AUD-378 (T-AUD-377 ruling) / T-AUD-1264 (NF-002 retired): health is certified by NF-001 only.
+            assert code in ('NF-001',), f"{row['case_id']}: no_fault oracle code {code} is not NF-001"
             assert conf_min >= 0.9, \
                 f"{row['case_id']}: no_fault row has low confidence band {conf_min}-{conf_max}"
 

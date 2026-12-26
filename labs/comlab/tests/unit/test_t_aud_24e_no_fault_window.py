@@ -20,8 +20,6 @@ def test_no_fault_gas_window_matches_sourced_healthy_values() -> None:
     rules_by_id = {rule["rule_id"]: rule for rule in data["rules"]}
 
     nf001_values = _obd_evidence_values(rules_by_id["NF-001"])
-    nf002_values = _obd_evidence_values(rules_by_id["NF-002"])
 
     assert nf001_values[("co", "le")] == 0.3  # wiki: §2 / S001 DVSA MOT 8.2.1
     assert nf001_values[("o2", "le")] == 0.5  # wiki: §2 / S023 working catalyst ceiling
-    assert nf002_values[("nox", "le")] == 50.0  # wiki: §8.5 / S028 idle NOx cap
