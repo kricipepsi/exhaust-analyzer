@@ -1,0 +1,48 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1317",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1317_com_delete_delta_engine_1317(2).md",
+  "date": "2026-12-26",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "Verification step 1 restores a path git does not know; the tracked file is under registry/docs/.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1317_com_delete_delta_engine_1317(2).md:128",
+      "task_says": "git checkout -- labs/comlab/registry/case_library.html",
+      "tree_says": "labs/comlab/registry/docs/case_library.html",
+      "settling_command": "git ls-files | grep case_library.html; git checkout -- labs/comlab/registry/case_library.html",
+      "settling_output": "labs/comlab/registry/docs/case_library.html\nerror: pathspec 'labs/comlab/registry/case_library.html' did not match any file(s) known to git",
+      "severity": "soft",
+      "chosen_interpretation": "Restore labs/comlab/registry/docs/case_library.html instead, as AGENTS.md states.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "The register sweep is not all passed before this row's first edit: the rest-code register is red while T-AUD-1304 edits composition.py in the shared tree.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1317_com_delete_delta_engine_1317(2).md:142",
+      "task_says": "Step 5: all passed.",
+      "tree_says": "2 failed, 47 passed on the shared tree with T-AUD-1304's uncommitted composition.py",
+      "settling_command": "python -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py",
+      "settling_output": "FAILED test_code_register_check[rest]\nFAILED test_code_register_coverage[rest]\n2 failed, 47 passed",
+      "severity": "soft",
+      "chosen_interpretation": "Continue; judge the sweep on the comlab, facts and crosscheck parts, name any remaining rest failure with its cause, and leave the rest register to T-AUD-1304.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions and the six baseline steps",
+    "Grepped every delta-engine name in labs and apps: no production reader outside the four R1 files"
+  ],
+  "not_done": [
+    "R1 code cut, R2 tests, R3 register resync, RESULT"
+  ],
+  "cheats_declined": [
+    "Did not touch the rest-code register or composition.py"
+  ],
+  "dispatch_rounds_spent": 1
+}
