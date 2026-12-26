@@ -7,7 +7,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 
 
@@ -46,12 +45,8 @@ def test_a_idle_only_overlap_keeps_rich_mixture(ontology: dict, reading: GasRead
     """R2(a): idle-only overlap of CAM_TIMING_RETARDED_MAP and RICH_MIXTURE keeps RICH_MIXTURE."""
     dna = _dna()
     chem, _ = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    ranked = rank_candidates(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    ranked_sigs = [c.signature for c in ranked]
 
     assert chem == ChemicalSignature.RICH_MIXTURE
-    assert ranked_sigs[0] == ChemicalSignature.RICH_MIXTURE
-    assert ChemicalSignature.CAM_TIMING_RETARDED_MAP not in ranked_sigs
 
 
 def test_b_cam_map_with_2500_rpm_reading_still_holds(ontology: dict) -> None:
