@@ -89,6 +89,9 @@
         }
       ],
       "base_weight": 0.75,
+      "shim_conditions": [
+        "_CODE_ALONE_NOT_ENOUGH"
+      ],
       "competition_group": "exhaust_leak",
       "confidence_ceiling": 0.85,
       "passes_cases": [
