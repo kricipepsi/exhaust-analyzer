@@ -47,7 +47,7 @@ A13: P0101 alone gives LC-003, a dirty or under-reading MAF with lean gas, on cl
 | P7 | ui `196 passed` at `c5930e09`; after: the same or more passed, no `failed` | `apps/ui` | Verification step 8 |
 
 ### Rulings that bind ###
-- **R1 Code.** Add `"LC-003"` to `_CODE_ALONE_NOT_ENOUGH` (made by T-AUD-1137). Nothing else in the shim.
+- **R1 Code.** Add `"LC-003"` to `_CODE_ALONE_NOT_ENOUGH` (made by T-AUD-1137). Nothing else in the shim. Add `"_CODE_ALONE_NOT_ENOUGH"` to LC-003's `shim_conditions` list in `labs/comlab/registry/rules/lean_condition.json` (sorted, beside the names already there): `registry/tests/test_t_aud_1116_shim_conditions_named.py` pins that list against the shim (B140, T-AUD-1137).
 - **R2 Precondition.** T-AUD-1137 is accepted (`_CODE_ALONE_NOT_ENOUGH` exists). If not, hand back (d).
 - **R-test.** New file `repo/labs/comlab/registry/tests/test_t_aud_1138_p0101_alone.py`. NEW: P0101 and P0102 alone on healthy gas give no `LC-003`. PIN: P0101 with LTFT +12 keeps `LC-003`. Write the tests first and run step 1 on `BASE`.
 - **R-register.** `integration_shim.py` is in the `comlab-code` register: after the last source edit, run Verification step 5 once, then step 6.
@@ -84,6 +84,7 @@ Expected: `checked`, and no `MISSING` line.
 
 ### Files to touch ###
 - `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R1/R2)
+- `repo/labs/comlab/registry/rules/lean_condition.json` (MODIFY: R1, the `shim_conditions` list only)
 - `repo/labs/comlab/registry/tests/test_t_aud_1138_p0101_alone.py` (CREATE)
 - `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: by step 5 only)

@@ -47,7 +47,7 @@ A lone P0174 (and, once T-AUD-1264 retires NF-002, a lone P0171) on clean gas gi
 | P7 | ui `196 passed` at `c5930e09`; after: the same or more passed, no `failed` | `apps/ui` | Verification step 8 |
 
 ### Rulings that bind ###
-- **R1 Code.** Add `"LC-001"` to `_CODE_ALONE_NOT_ENOUGH` (made by T-AUD-1137, joined by LC-003 in T-AUD-1138). Nothing else in the shim.
+- **R1 Code.** Add `"LC-001"` to `_CODE_ALONE_NOT_ENOUGH` (made by T-AUD-1137, joined by LC-003 in T-AUD-1138). Nothing else in the shim. Add `"_CODE_ALONE_NOT_ENOUGH"` to LC-001's `shim_conditions` list in `labs/comlab/registry/rules/lean_condition.json` (sorted, beside the names already there): `registry/tests/test_t_aud_1116_shim_conditions_named.py` pins that list against the shim (B140, T-AUD-1137).
 - **R2 Precondition.** T-AUD-1137 and T-AUD-1138 are accepted (`_CODE_ALONE_NOT_ENOUGH` exists and holds `LC-003`). If not, hand back (d).
 - **R-test.** New file `repo/labs/comlab/registry/tests/test_t_aud_1279_lean_code_alone.py`, calling the router as the T-AUD-1137 and T-AUD-1138 tests do. NEW: P0174 alone and P0171 + P0174 alone on healthy gas give no `LC-001`. PIN: P0174 with LTFT +15 keeps `LC-001`. Write the tests first and run step 1 on `BASE`.
 - **R-register.** `integration_shim.py` is in the `comlab-code` register: after the last source edit, run Verification step 5 once, then step 6.
@@ -84,6 +84,7 @@ Expected: `checked`, and no `MISSING` line.
 
 ### Files to touch ###
 - `repo/labs/comlab/registry/integration_shim.py` (MODIFY: R1/R2)
+- `repo/labs/comlab/registry/rules/lean_condition.json` (MODIFY: R1, the `shim_conditions` list only)
 - `repo/labs/comlab/registry/tests/test_t_aud_1279_lean_code_alone.py` (CREATE)
 - `repo/apps/wired/audit_tasks/codeaudit/candidates_comlab.csv` (MODIFY: by step 5 only)
 - `repo/apps/wired/audit_tasks/codeaudit/claims_comlab.csv` (MODIFY: by step 5 only)
