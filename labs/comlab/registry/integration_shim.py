@@ -1062,7 +1062,8 @@ _RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
 _OWN_ROW_RULES = frozenset({"CT-008", "MW-001"})
 
 # T-AUD-1137: rules whose stored DTC alone names no located fault without chemistry or OBD signal evidence.
-_CODE_ALONE_NOT_ENOUGH: frozenset[str] = frozenset({"EL-002", "LC-003"})
+# T-AUD-1279: LC-001, EL-001 and MF-002 take P0171/P0174 as SUGGESTIVE; the code alone names no located cause.
+_CODE_ALONE_NOT_ENOUGH: frozenset[str] = frozenset({"EL-001", "EL-002", "LC-001", "LC-003", "MF-002"})
 
 _CAM_GAS_STATES = frozenset(
     {
@@ -1271,8 +1272,12 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
     if rule.rule_id == "NF-001" and (_trims_contradict_health(obs) or _health_contradicted(obs)):
         return None
-    # T-AUD-1137: a stored code alone names no located fault without chemistry or OBD signal evidence
-    if rule.rule_id in _CODE_ALONE_NOT_ENOUGH and not _has_signal_evidence(rule, obs):
+    # T-AUD-1137 / T-AUD-1282: a stored code alone names no located fault without chemistry or OBD signal evidence
+    if (
+        rule.rule_id in _CODE_ALONE_NOT_ENOUGH
+        and any(_check_dtc_evidence(ev, obs) for ev in rule.dtc_evidence)
+        and not _has_signal_evidence(rule, obs)
+    ):
         return None
     # T-AUD-1085: a high trim is only the ECU's belief; rich measured gas rules out a lean-gas fault
     if rule.rule_id in _LEAN_GAS_RULES and _rich_side(obs):

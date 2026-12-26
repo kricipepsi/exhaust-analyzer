@@ -60,7 +60,7 @@
         }
       ],
       "base_weight": 0.85,
-      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule", "_speaks_alone"],
+      "shim_conditions": ["_CODE_ALONE_NOT_ENOUGH", "_LEAN_GAS_RULES", "_score_rule", "_speaks_alone"],
       "competition_group": "lean_condition",
       "passes_cases": [
         "CSV-016",
