@@ -35,14 +35,13 @@ K0035,labs/vinlab/vinlab/decoder.py,807,72e2938d21,,"expected = ""X"" if remaind
 K0036,labs/vinlab/vinlab/decoder.py,808,8e3fccdc68,NON_DOMAIN,return expected == vin[8]
 K0037,labs/vinlab/vinlab/decoder.py,834,29c17c3a7b,NON_DOMAIN,vds_slice = vin[3:8]
 K0038,labs/vinlab/vinlab/decoder.py,835,6c972cea4e,NON_DOMAIN,pos_8_char = vin[7]
-K0039,labs/vinlab/vinlab/decoder.py,849,3629113803,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
-K0040,labs/vinlab/vinlab/decoder.py,866,81aa2fb928,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
-K0041,labs/vinlab/vinlab/decoder.py,882,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
-K0042,labs/vinlab/vinlab/decoder.py,883,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
-K0043,labs/vinlab/vinlab/decoder.py,888,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
-K0044,labs/vinlab/vinlab/decoder.py,908,438ba6edc2,NON_DOMAIN,year_char = vin[9]
-K0045,labs/vinlab/vinlab/decoder.py,911,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
-K0046,labs/vinlab/vinlab/decoder.py,918,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
+K0039,labs/vinlab/vinlab/decoder.py,853,3629113803,,if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
+K0041,labs/vinlab/vinlab/decoder.py,868,e7dceb020a,NON_DOMAIN,"if vin[2] == ""9"":"
+K0042,labs/vinlab/vinlab/decoder.py,869,8d03131fd8,NON_DOMAIN,extended = vin[0:3] + vin[11:14]
+K0043,labs/vinlab/vinlab/decoder.py,874,5ad3c54d12,NON_DOMAIN,wmi_key = vin[0:3]
+K0044,labs/vinlab/vinlab/decoder.py,894,438ba6edc2,NON_DOMAIN,year_char = vin[9]
+K0045,labs/vinlab/vinlab/decoder.py,899,f1d2631409,NON_DOMAIN,if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
+K0046,labs/vinlab/vinlab/decoder.py,906,96e0f9e77b,NON_DOMAIN,row = in_scope[0] if in_scope else candidates[0]
 K0047,labs/vinlab/vinlab/models.py,196,9bdfefa849,,engine_displacement_liters: float = 0.0
 K0048,labs/vinlab/vinlab/models.py,197,b38f0550fe,NON_DOMAIN,cylinder_count: int = 0
 K0049,labs/vinlab/vinlab/models.py,198,8cf63861fa,NON_DOMAIN,number_of_banks: int = 1
