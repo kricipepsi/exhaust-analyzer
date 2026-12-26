@@ -1171,15 +1171,16 @@ def _trims_contradict_health(obs: _Observation) -> bool:
     T-AUD-587: a long-term trim at or past +/-10 % (the CF-002/LC-001/RM-001 trim edge).
     T-AUD-1092: a total trim (STFT + LTFT) at or past +/-15 % (the C2 TRUE_RICH and lean edge, T-AUD-345). The short-term
     trim swings, so it counts only in the total; an absent half gives no total.
+    T-AUD-1133: 2500 rpm and load trims reuse the same +/-10 % LTFT and +/-15 % total trim edges.
     """
     if obs.trims_blocked:
         return True
     pids = obs.obd_pids
-    if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2", "ltft_idle_pct")):
+    if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2", "ltft_idle_pct", "ltft_2500_pct", "ltft_load_pct")):
         return True
     return any(
         (stft := pids.get(st)) is not None and (ltft := pids.get(lt)) is not None and abs(stft + ltft) >= 15.0
-        for st, lt in (("shrtft1", "longft1"), ("shrtft2", "longft2"), ("stft_idle_pct", "ltft_idle_pct"))
+        for st, lt in (("shrtft1", "longft1"), ("shrtft2", "longft2"), ("stft_idle_pct", "ltft_idle_pct"), ("stft_2500_pct", "ltft_2500_pct"), ("stft_load_pct", "ltft_load_pct"))
     )
 
 
