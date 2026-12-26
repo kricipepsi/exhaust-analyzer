@@ -494,7 +494,7 @@ K0517,apps/ui/ui_payload.py,16,6e6a1591dd,,GAS_CO_MAX = 15.0
 K0518,apps/ui/ui_payload.py,17,ee44cbdf3d,,GAS_CO2_MIN = 0.0
 K0519,apps/ui/ui_payload.py,18,57a9a959a3,,GAS_CO2_MAX = 22.0
 K0520,apps/ui/ui_payload.py,19,83931399d4,NON_DOMAIN,GAS_HC_MIN = 0
-K0521,apps/ui/ui_payload.py,20,8c7764d01f,,GAS_HC_MAX = 20000
+K0521,apps/ui/ui_payload.py,20,911f0ee72a,,GAS_HC_MAX = 30000
 K0522,apps/ui/ui_payload.py,21,34ba180e9e,,GAS_O2_MIN = 0.0
 K0523,apps/ui/ui_payload.py,22,f8bc1fff8b,,GAS_O2_MAX = 22.0
 K0524,apps/ui/ui_payload.py,23,614005a1ea,NON_DOMAIN,GAS_NOX_MIN = 0
@@ -548,52 +548,50 @@ K0573,apps/ui/ui_payload.py,73,3d936bc6c9,,"UPSTREAM_O2_WIDEBAND_AFR_MAX = 19.1 
 K0574,apps/ui/ui_payload.py,75,68a27a0cf3,,WIDEBAND_AFR_STOICH = 14.7
 K0577,apps/ui/ui_payload.py,87,8bf7849c08,,ADV_CAT_INDEX_MIN = 0.0
 K0578,apps/ui/ui_payload.py,88,c66c283241,,ADV_CAT_INDEX_MAX = 2.0
-K0581,apps/ui/ui_payload.py,89,2221c12118,NON_DOMAIN,ADV_DELTA_HC_MIN = 0
-K0582,apps/ui/ui_payload.py,90,c819ba2b9b,,ADV_DELTA_HC_MAX = 20000
-K0583,apps/ui/ui_payload.py,91,7c4fc3e2d5,,ADV_DELTA_CO_MIN = 0.0
-K0584,apps/ui/ui_payload.py,92,e5ce9a85b6,,ADV_DELTA_CO_MAX = 15.0
-K0585,apps/ui/ui_payload.py,93,ba102a40f4,,ADV_MAP_BARO_MIN = 0.0
-K0586,apps/ui/ui_payload.py,94,baf058355e,,ADV_MAP_BARO_MAX = 50.0
-K0587,apps/ui/ui_payload.py,95,280a80c1c5,,ADV_VOLTAGE_MIN = 0.0
-K0588,apps/ui/ui_payload.py,96,8a82714120,,ADV_VOLTAGE_MAX = 18.0
-K0589,apps/ui/ui_payload.py,97,d92e642189,,ADV_GND_DROP_MIN = 0.0
-K0590,apps/ui/ui_payload.py,98,3cbff70d26,,ADV_GND_DROP_MAX = 5.0
-K0591,apps/ui/ui_payload.py,99,3f7a29b190,,ADV_O2_MARGIN_MIN = -100.0  # T-AUD-431: a failed monitor has a negative margin
-K0592,apps/ui/ui_payload.py,100,8d408ccdc4,,ADV_O2_MARGIN_MAX = 100.0
-K0593,apps/ui/ui_payload.py,101,717fb536e9,,ADV_MAF_DELTA_MIN = -100.0
-K0594,apps/ui/ui_payload.py,102,413c2b493b,,ADV_MAF_DELTA_MAX = 100.0
-K0595,apps/ui/ui_payload.py,103,e1ec214c94,,ADV_MAF_GPS_MIN = 0.0
-K0596,apps/ui/ui_payload.py,104,d35c210815,,ADV_MAF_GPS_MAX = 500.0
-K0597,apps/ui/ui_payload.py,105,a497eea467,,ADV_PRESSURE_MIN = 0.0
-K0598,apps/ui/ui_payload.py,106,535cfdf763,,ADV_PRESSURE_MAX = 250000.0
-K0599,apps/ui/ui_payload.py,107,44ef0162f9,,ADV_LAMBDA_WOT_MIN = 0.0
-K0600,apps/ui/ui_payload.py,108,99805da76a,,ADV_LAMBDA_WOT_MAX = 3.0
-K0601,apps/ui/ui_payload.py,109,438816e904,,ADV_CO2_MIN = 0.0
-K0602,apps/ui/ui_payload.py,110,9d6d663564,,ADV_CO2_MAX = 22.0
-K0603,apps/ui/ui_payload.py,111,f50b3c1844,,ADV_O2_ELEV_MIN = 0.0
-K0604,apps/ui/ui_payload.py,112,c226262c9b,,ADV_O2_ELEV_MAX = 22.0
-K0605,apps/ui/ui_payload.py,113,eb0962dc58,NON_DOMAIN,ADV_DTC_COUNT_MIN = 0
-K0606,apps/ui/ui_payload.py,114,fd945d525d,,ADV_DTC_COUNT_MAX = 100
-K0607,apps/ui/ui_payload.py,115,dbc91411e4,NON_DOMAIN,ADV_WARMUP_MIN = 0
-K0608,apps/ui/ui_payload.py,116,d17d93156f,,ADV_WARMUP_MAX = 255
-K0609,apps/ui/ui_payload.py,117,9f8ba31979,NON_DOMAIN,ADV_MILES_MIN = 0
-K0610,apps/ui/ui_payload.py,118,e43cd0145a,,ADV_MILES_MAX = 65535
-K0611,apps/ui/ui_payload.py,204,8784c1fe42,,"min_val=17,"
-K0612,apps/ui/ui_payload.py,205,347738de4d,,"max_val=17,"
-K0613,apps/ui/ui_payload.py,390,23e9fb7b86,,"min_val=UPSTREAM_O2_NARROWBAND_MIN,"
-K0614,apps/ui/ui_payload.py,391,aa5598f4d5,,"max_val=UPSTREAM_O2_NARROWBAND_MAX,"
-K0615,apps/ui/ui_payload.py,447,7de2611bc1,,"min_val=-100.0,"
-K0616,apps/ui/ui_payload.py,448,41d2fe977f,,"max_val=100.0,"
-K0617,apps/ui/ui_payload.py,747,7de2611bc1,,"min_val=-100.0,"
-K0618,apps/ui/ui_payload.py,748,41d2fe977f,,"max_val=100.0,"
-K0619,apps/ui/ui_payload.py,798,c5b29bd622,NON_DOMAIN,"min_val=1,"
-K0620,apps/ui/ui_payload.py,799,13fb402fc3,,"max_val=12,"
-K0621,apps/ui/ui_payload.py,1066,5095889cb0,NON_DOMAIN,"num_banks = int(widgets.get(""active_number_of_banks"") or 1)"
-K0622,apps/ui/ui_payload.py,1175,811c8d78ca,NON_DOMAIN,"num_banks = int(widgets.get(""active_number_of_banks"") or 1)"
-K0623,apps/ui/ui_payload.py,1178,409ca2e787,NON_DOMAIN,if num_banks == 2:
-K0624,apps/ui/ui_payload.py,1206,b7b9464e34,NON_DOMAIN,"obd[""pid_wideband_equivalence_ratio""] = round(float(val_o2) / WIDEBAND_AFR_STOICH, 4)"
-K0625,apps/ui/ui_payload.py,1366,28b5d09de3,NON_DOMAIN,"if ff_key in (""short_term_ft2"", ""long_term_ft2"") and num_banks != 2:"
-K0626,apps/ui/ui_payload.py,1391,ed745c7aac,NON_DOMAIN,"def distinct_family_siblings(verdict: Any, limit: int = 2) -> list[Any]:"
+K0583,apps/ui/ui_payload.py,89,7c4fc3e2d5,,ADV_DELTA_CO_MIN = 0.0
+K0584,apps/ui/ui_payload.py,90,e5ce9a85b6,,ADV_DELTA_CO_MAX = 15.0
+K0585,apps/ui/ui_payload.py,91,ba102a40f4,,ADV_MAP_BARO_MIN = 0.0
+K0586,apps/ui/ui_payload.py,92,baf058355e,,ADV_MAP_BARO_MAX = 50.0
+K0587,apps/ui/ui_payload.py,93,280a80c1c5,,ADV_VOLTAGE_MIN = 0.0
+K0588,apps/ui/ui_payload.py,94,8a82714120,,ADV_VOLTAGE_MAX = 18.0
+K0589,apps/ui/ui_payload.py,95,d92e642189,,ADV_GND_DROP_MIN = 0.0
+K0590,apps/ui/ui_payload.py,96,3cbff70d26,,ADV_GND_DROP_MAX = 5.0
+K0591,apps/ui/ui_payload.py,97,3f7a29b190,,ADV_O2_MARGIN_MIN = -100.0  # T-AUD-431: a failed monitor has a negative margin
+K0592,apps/ui/ui_payload.py,98,8d408ccdc4,,ADV_O2_MARGIN_MAX = 100.0
+K0593,apps/ui/ui_payload.py,99,717fb536e9,,ADV_MAF_DELTA_MIN = -100.0
+K0594,apps/ui/ui_payload.py,100,413c2b493b,,ADV_MAF_DELTA_MAX = 100.0
+K0595,apps/ui/ui_payload.py,101,e1ec214c94,,ADV_MAF_GPS_MIN = 0.0
+K0596,apps/ui/ui_payload.py,102,d35c210815,,ADV_MAF_GPS_MAX = 500.0
+K0597,apps/ui/ui_payload.py,103,a497eea467,,ADV_PRESSURE_MIN = 0.0
+K0598,apps/ui/ui_payload.py,104,535cfdf763,,ADV_PRESSURE_MAX = 250000.0
+K0599,apps/ui/ui_payload.py,105,44ef0162f9,,ADV_LAMBDA_WOT_MIN = 0.0
+K0600,apps/ui/ui_payload.py,106,99805da76a,,ADV_LAMBDA_WOT_MAX = 3.0
+K0601,apps/ui/ui_payload.py,107,438816e904,,ADV_CO2_MIN = 0.0
+K0602,apps/ui/ui_payload.py,108,9d6d663564,,ADV_CO2_MAX = 22.0
+K0603,apps/ui/ui_payload.py,109,f50b3c1844,,ADV_O2_ELEV_MIN = 0.0
+K0604,apps/ui/ui_payload.py,110,c226262c9b,,ADV_O2_ELEV_MAX = 22.0
+K0605,apps/ui/ui_payload.py,111,eb0962dc58,NON_DOMAIN,ADV_DTC_COUNT_MIN = 0
+K0606,apps/ui/ui_payload.py,112,fd945d525d,,ADV_DTC_COUNT_MAX = 100
+K0607,apps/ui/ui_payload.py,113,dbc91411e4,NON_DOMAIN,ADV_WARMUP_MIN = 0
+K0608,apps/ui/ui_payload.py,114,d17d93156f,,ADV_WARMUP_MAX = 255
+K0609,apps/ui/ui_payload.py,115,9f8ba31979,NON_DOMAIN,ADV_MILES_MIN = 0
+K0610,apps/ui/ui_payload.py,116,e43cd0145a,,ADV_MILES_MAX = 65535
+K0611,apps/ui/ui_payload.py,202,8784c1fe42,,"min_val=17,"
+K0612,apps/ui/ui_payload.py,203,347738de4d,,"max_val=17,"
+K0613,apps/ui/ui_payload.py,388,23e9fb7b86,,"min_val=UPSTREAM_O2_NARROWBAND_MIN,"
+K0614,apps/ui/ui_payload.py,389,aa5598f4d5,,"max_val=UPSTREAM_O2_NARROWBAND_MAX,"
+K0615,apps/ui/ui_payload.py,445,7de2611bc1,,"min_val=-100.0,"
+K0616,apps/ui/ui_payload.py,446,41d2fe977f,,"max_val=100.0,"
+K0617,apps/ui/ui_payload.py,745,7de2611bc1,,"min_val=-100.0,"
+K0618,apps/ui/ui_payload.py,746,41d2fe977f,,"max_val=100.0,"
+K0619,apps/ui/ui_payload.py,796,c5b29bd622,NON_DOMAIN,"min_val=1,"
+K0620,apps/ui/ui_payload.py,797,13fb402fc3,,"max_val=12,"
+K0621,apps/ui/ui_payload.py,1064,5095889cb0,NON_DOMAIN,"num_banks = int(widgets.get(""active_number_of_banks"") or 1)"
+K0622,apps/ui/ui_payload.py,1174,811c8d78ca,NON_DOMAIN,"num_banks = int(widgets.get(""active_number_of_banks"") or 1)"
+K0623,apps/ui/ui_payload.py,1177,409ca2e787,NON_DOMAIN,if num_banks == 2:
+K0624,apps/ui/ui_payload.py,1205,b7b9464e34,NON_DOMAIN,"obd[""pid_wideband_equivalence_ratio""] = round(float(val_o2) / WIDEBAND_AFR_STOICH, 4)"
+K0625,apps/ui/ui_payload.py,1365,28b5d09de3,NON_DOMAIN,"if ff_key in (""short_term_ft2"", ""long_term_ft2"") and num_banks != 2:"
+K0626,apps/ui/ui_payload.py,1390,ed745c7aac,NON_DOMAIN,"def distinct_family_siblings(verdict: Any, limit: int = 2) -> list[Any]:"
 K0627,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,2,1008d42274,NON_DOMAIN,"""_source_wiki"": ""DTC_VOCABULARY.md §13.2"","
 K0628,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,3,f9c274a609,,"""_description"": ""Universal Mode $06 MID inventory — CAN-equipped vehicles, 2008+. Manufacturer-specific MIDs are layered on top by the caller."","
 K0629,labs/dtclab/dtclab/config/mode_06_hex_dictionary.json,4,c1b1f0a8f7,,"""01"": {""name"": ""O2 Sensor Response B1S1"", ""source_wiki"": ""DTC_VOCABULARY.md §13.2""},"
@@ -757,8 +755,8 @@ K0788,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,35,40b9ff7e2f,NO
 K0789,labs/symptomlab/symptomlab/data/allowed_combinations.yaml,36,51e90313a7,NON_DOMAIN,- oil_loss_no_visible_smoke         # PCV stuck-open / slow consumption: oil loss without obvious smoke (P_NEW_11)
 K3798,apps/wired/wired/composition.py,575,15f7905289,,"if vin_dna.get(""confidence"") != ""NONE"" and isinstance(litres, (int, float)) and 0 < float(litres) <= 10.0:"
 K3799,apps/wired/wired/composition.py,581,8ed31e80ea,,"if vin_dna.get(""confidence"") != ""NONE"" and type(count) is int and 2 <= count <= 12:"
-K3800,apps/ui/ui_payload.py,121,218e44d7af,,ADV_KM_SINCE_CLEAR_MAX = 65535
-K3801,apps/ui/ui_payload.py,122,617cf0088e,,KM_PER_MILE = 1.609344
+K3800,apps/ui/ui_payload.py,119,218e44d7af,,ADV_KM_SINCE_CLEAR_MAX = 65535
+K3801,apps/ui/ui_payload.py,120,617cf0088e,,KM_PER_MILE = 1.609344
 K3802,labs/obdlab/obdlab/config/obd_translation_rules.yaml,17,c0e032350c,,tolerance_pct: 10
 K3803,labs/obdlab/obdlab/config/obd_translation_rules.yaml,28,c0e032350c,,tolerance_pct: 10
 K3804,labs/obdlab/obdlab/config/obd_translation_rules.yaml,32,6d9391bda8,,value: 2000
