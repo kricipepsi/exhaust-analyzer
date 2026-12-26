@@ -356,9 +356,9 @@ def test_flat_camshaft_vs_worn_piston_rings_resolves_deterministic(
     dna = _dna()
     result = apply_differentiators(candidates, reading, dna, ontology)
 
-    # Both survive — informational edges only.
-    assert set(result) == set(candidates), (
-        f"expected both candidates to survive, got {result}"
+    # T-AUD-1160: idle-only (no reading_high), WORN_PISTON_RINGS is dropped; FLAT_CAMSHAFT survives.
+    assert result == ["FLAT_CAMSHAFT"], (
+        f"expected ['FLAT_CAMSHAFT'], got {result}"
     )
 
     faults = ontology["faults"]
@@ -384,10 +384,9 @@ def test_o2_sensor_vs_worn_piston_rings_resolves_deterministic(
     dna = _dna()
     result = apply_differentiators(candidates, reading, dna, ontology)
 
-    # Both survive — informational edges only (rpm_differential edges lack
-    # appears_in_states, so they remain informational per T-P6-5).
-    assert set(result) == set(candidates), (
-        f"expected both candidates to survive, got {result}"
+    # T-AUD-1160: idle-only (no reading_high), WORN_PISTON_RINGS is dropped; O2_SENSOR_BIASED_LOW survives.
+    assert result == ["O2_SENSOR_BIASED_LOW"], (
+        f"expected ['O2_SENSOR_BIASED_LOW'], got {result}"
     )
 
     faults = ontology["faults"]

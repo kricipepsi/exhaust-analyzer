@@ -602,9 +602,10 @@ def apply_differentiators(
     if (reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID) and "RICH_MIXTURE" in survivors:
         survivors = [c for c in survivors if c != "CAM_TIMING_RETARDED_MAP"]
 
-    # T-AUD-994: idle-only, the valve-seal leaf has no idle->2500 RPM HC evidence; the generic wear state keeps the reading
-    if (reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID) and "WORN_ENGINE" in survivors:
-        survivors = [c for c in survivors if c != "WORN_VALVE_SEALS"]
+    # T-AUD-994, T-AUD-1160: idle-only, rings and seals have no idle->high-idle evidence: neither part is named; the
+    # generic wear state stays only where its own signature matched
+    if reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID:
+        survivors = [c for c in survivors if c not in ("WORN_PISTON_RINGS", "WORN_VALVE_SEALS")]
 
     # Catalyst dual-idle weak-vs-dead logic (Rule 7.6)
     if dna.has_catalyst and reading_high is not None:

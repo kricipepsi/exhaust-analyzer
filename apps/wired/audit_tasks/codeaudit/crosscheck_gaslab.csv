@@ -90,24 +90,24 @@ GK0108,labs/gaslab/gaslab/resolution.py,576,lambda,0.995 – 1.005,-,"POA turbo-
 GK0109,labs/gaslab/gaslab/resolution.py,580,HC,> 500,ppm,"POA severe oil burning, idle",W0600,> 500,,MATCH,
 GK0110,labs/gaslab/gaslab/resolution.py,581,HC,> 500,ppm,"POA severe oil burning, 2500 rpm",W0600,> 500,,MATCH,
 GK0111,labs/gaslab/gaslab/resolution.py,582,lambda,< 0.95 or > 1.05,-,"POA severe oil burning, 2500 rpm (λ mismatch)",,,,CODE_ONLY,the wiki says only 'λ mismatch' for severe POA (06a line 122); grep '^lambda' + 'oil|POA' and 'lambda' + '0\.95.*1\.05' find no stated value
-GK0112,labs/gaslab/gaslab/resolution.py,615,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, idle",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
-GK0113,labs/gaslab/gaslab/resolution.py,615,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, 2500 rpm",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
-GK0114,labs/gaslab/gaslab/resolution.py,632,CO2,14.5 – 16.0,% vol,"weak catalyst, 2500 rpm hot",W0887,14.0–15.5 % CO2,FIX_SOURCED,MATCH,"T-AUD-628: code 14.5-16.0 overlaps the sourced 14.0-15.5 (tired-cat 14.4 %, dry max 15.5); ranges rule 2026-12-11. Was: closing FIX_SOURCED: tired-cat case 14.4 % (MOTOR 2001); dry maximum 15.5"
-GK0115,labs/gaslab/gaslab/resolution.py,633,O2,< 0.5,% vol,"weak catalyst, 2500 rpm hot",W0888,< 0.5,,MATCH,
-GK0116,labs/gaslab/gaslab/resolution.py,634,CO,< 0.2,% vol,"weak catalyst, 2500 rpm hot",W0889,< 0.2,,MATCH,
-GK0117,labs/gaslab/gaslab/resolution.py,635,HC,< 35,ppm,"weak catalyst, 2500 rpm hot",W0890,< 35,,MATCH,
-GK0118,labs/gaslab/gaslab/resolution.py,639,CO2,13.5 – 14.5,% vol,"weak catalyst, low idle cooled",W0891,13.5–14.5,,MATCH,
-GK0119,labs/gaslab/gaslab/resolution.py,640,O2,0.3 – 0.7,% vol,"weak catalyst, low idle cooled",W0892,0.3–0.7,,MATCH,
-GK0120,labs/gaslab/gaslab/resolution.py,641,CO,0.5 – 0.9,% vol,"weak catalyst, low idle cooled",W0893,0.5–0.9,,MATCH,
-GK0121,labs/gaslab/gaslab/resolution.py,642,HC,75 – 125,ppm,"weak catalyst, low idle cooled",W0894,75–125,,MATCH,
-GK0122,labs/gaslab/gaslab/resolution.py,646,CO2,< 13.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0896,< 13.5,,MATCH,
-GK0123,labs/gaslab/gaslab/resolution.py,647,HC,> 100,ppm,"dead / poisoned catalyst, 2500 rpm",W0897,> 100,,MATCH,
-GK0124,labs/gaslab/gaslab/resolution.py,648,CO,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0898,> 0.5,,MATCH,
-GK0125,labs/gaslab/gaslab/resolution.py,649,O2,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0899,> 0.5,,MATCH,
-GK0126,labs/gaslab/gaslab/resolution.py,653,CO2,< 13.5,% vol,"dead / poisoned catalyst, idle",W0896,< 13.5,,MATCH,
-GK0127,labs/gaslab/gaslab/resolution.py,654,HC,> 100,ppm,"dead / poisoned catalyst, idle",W0897,> 100,,MATCH,
-GK0128,labs/gaslab/gaslab/resolution.py,655,CO,> 0.5,% vol,"dead / poisoned catalyst, idle",W0898,> 0.5,,MATCH,
-GK0129,labs/gaslab/gaslab/resolution.py,656,O2,> 0.5,% vol,"dead / poisoned catalyst, idle",W0899,> 0.5,,MATCH,
+GK0112,labs/gaslab/gaslab/resolution.py,616,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, idle",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
+GK0113,labs/gaslab/gaslab/resolution.py,616,lambda,0.98 – 1.02,-,"dual-idle catalyst test precondition, 2500 rpm",W0110,0.98 – 1.02,KEEP,MATCH,"suspect is on the wiki 'light-off' label, not the value: closing KEEP keeps 0.98–1.02 as the operating window, the code's fuel-control precondition"
+GK0114,labs/gaslab/gaslab/resolution.py,633,CO2,14.5 – 16.0,% vol,"weak catalyst, 2500 rpm hot",W0887,14.0–15.5 % CO2,FIX_SOURCED,MATCH,"T-AUD-628: code 14.5-16.0 overlaps the sourced 14.0-15.5 (tired-cat 14.4 %, dry max 15.5); ranges rule 2026-12-11. Was: closing FIX_SOURCED: tired-cat case 14.4 % (MOTOR 2001); dry maximum 15.5"
+GK0115,labs/gaslab/gaslab/resolution.py,634,O2,< 0.5,% vol,"weak catalyst, 2500 rpm hot",W0888,< 0.5,,MATCH,
+GK0116,labs/gaslab/gaslab/resolution.py,635,CO,< 0.2,% vol,"weak catalyst, 2500 rpm hot",W0889,< 0.2,,MATCH,
+GK0117,labs/gaslab/gaslab/resolution.py,636,HC,< 35,ppm,"weak catalyst, 2500 rpm hot",W0890,< 35,,MATCH,
+GK0118,labs/gaslab/gaslab/resolution.py,640,CO2,13.5 – 14.5,% vol,"weak catalyst, low idle cooled",W0891,13.5–14.5,,MATCH,
+GK0119,labs/gaslab/gaslab/resolution.py,641,O2,0.3 – 0.7,% vol,"weak catalyst, low idle cooled",W0892,0.3–0.7,,MATCH,
+GK0120,labs/gaslab/gaslab/resolution.py,642,CO,0.5 – 0.9,% vol,"weak catalyst, low idle cooled",W0893,0.5–0.9,,MATCH,
+GK0121,labs/gaslab/gaslab/resolution.py,643,HC,75 – 125,ppm,"weak catalyst, low idle cooled",W0894,75–125,,MATCH,
+GK0122,labs/gaslab/gaslab/resolution.py,647,CO2,< 13.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0896,< 13.5,,MATCH,
+GK0123,labs/gaslab/gaslab/resolution.py,648,HC,> 100,ppm,"dead / poisoned catalyst, 2500 rpm",W0897,> 100,,MATCH,
+GK0124,labs/gaslab/gaslab/resolution.py,649,CO,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0898,> 0.5,,MATCH,
+GK0125,labs/gaslab/gaslab/resolution.py,650,O2,> 0.5,% vol,"dead / poisoned catalyst, 2500 rpm",W0899,> 0.5,,MATCH,
+GK0126,labs/gaslab/gaslab/resolution.py,654,CO2,< 13.5,% vol,"dead / poisoned catalyst, idle",W0896,< 13.5,,MATCH,
+GK0127,labs/gaslab/gaslab/resolution.py,655,HC,> 100,ppm,"dead / poisoned catalyst, idle",W0897,> 100,,MATCH,
+GK0128,labs/gaslab/gaslab/resolution.py,656,CO,> 0.5,% vol,"dead / poisoned catalyst, idle",W0898,> 0.5,,MATCH,
+GK0129,labs/gaslab/gaslab/resolution.py,657,O2,> 0.5,% vol,"dead / poisoned catalyst, idle",W0899,> 0.5,,MATCH,
 GK0135,labs/gaslab/gaslab/rule_engine.py,125,triangle EXTERNAL_O2_SUSPECT band,> 16.0,% vol,EXHAUST_AIR_LEAK with fuel trim,W0282,17.5 – 18.0,,MATCH,"16.0 is the warning floor inside VALID (high O2, CO+CO2 < 15; T-AUD-555 C2); the trim split runs only above sum_valid_max 17.5, matching W0282 17.5-18.0 (T-AUD-576)"
 GK0136,labs/gaslab/gaslab/rule_engine.py,128,HC,≤ 100,ppm,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W1080,35 – 100,,MATCH,code numbers are part of the wiki value
 GK0137,labs/gaslab/gaslab/rule_engine.py,129,CO,0.1 – 0.5,% vol,EXTERNAL_O2_SUSPECT EXHAUST_AIR_LEAK (default when ontology lacks the bound),W1513,0.1 – 0.5,,MATCH,
