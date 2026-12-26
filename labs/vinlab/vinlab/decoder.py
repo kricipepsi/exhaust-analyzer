@@ -840,6 +840,10 @@ class RobustVINDecoder:
         row = self.vds_full_exact_index.get(f"{exact_brand}_{vds_slice}")
         if row is None:
             row = self.vds_full_index.get(f"{folded_brand}_{vds_slice}")
+        if row is None:  # Path B — legacy position-8 fallback (T-AUD-1300: one ambiguity check for both paths)
+            row = self.vds_pos8_exact_index.get(f"{exact_brand}_{pos_8_char}")
+            if row is None:
+                row = self.vds_pos8_index.get(f"{folded_brand}_{pos_8_char}")
         if row is not None:
             # Check ambiguity flag from majority_share column
             ms_raw = row.get("majority_share", "").strip()
@@ -851,24 +855,6 @@ class RobustVINDecoder:
                 except ValueError:
                     pass
             return dict(row)
-
-        # Path B — legacy single-character position-8 fallback
-        if pos_8_char:
-            row = self.vds_pos8_exact_index.get(f"{exact_brand}_{pos_8_char}")
-            if row is None:
-                row = self.vds_pos8_index.get(f"{folded_brand}_{pos_8_char}")
-            if row is not None:
-                # Check ambiguity flag from majority_share column
-                ms_raw = row.get("majority_share", "").strip()
-                if ms_raw:
-                    try:
-                        ms = float(ms_raw)
-                        if ms < 0.70:  # wiki: 11_engine_resolution.md §11.7 — threshold from ENG-1 majority-share distribution (median ~0.71)
-                            conf_flags.append("vds_engine_ambiguous")
-                    except ValueError:
-                        pass
-                return dict(row)
-
         return None
 
     def _resolve_wmi(self, vin: str) -> dict[str, str]:
