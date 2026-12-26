@@ -102,7 +102,7 @@ Range bounds enforced in `__post_init__` (`GAS_VOCABULARY §2`); out-of-range ra
 
 | Field | Type | Constraint |
 |-------|------|-----------|
-| `hc` | `int` | ppm; `0 ≤ hc ≤ 20 000` |
+| `hc` | `int` | ppm; `0 ≤ hc ≤ 30 000` |
 | `co` | `float` | vol%; `0 ≤ co ≤ 15.0` |
 | `co2` | `float` | vol%; `0 ≤ co2 ≤ 22.0` |
 | `o2` | `float` | vol%; `0 ≤ o2 ≤ 22.0` |
@@ -114,14 +114,14 @@ Range bounds enforced in `__post_init__` (`GAS_VOCABULARY §2`); out-of-range ra
 |-------|------|----------------|
 | `chemical_state` | `ChemicalSignature` | POA_HISTORY injection (T-FX-3); fault atlas |
 | `gas_co` | `float` (0–15) | Stored in COMLab report |
-| `gas_hc` | `int` (0–20 000) | Stored in COMLab report |
+| `gas_hc` | `int` (0–30 000) | Stored in COMLab report |
 | `gas_co2` | `float` (0–22) | Stored in COMLab report |
 | `gas_o2` | `float` (0–22) | Stored in COMLab report |
 | `gas_nox` | `int` (0–5 000) | Stored in COMLab report |
 | `lambda_chem` | `float` (0.5–2.5) | Ground-truth λ; delta vs `normalized_obd_lambda` |
 | `sample_validity` | `SampleValidity` | Gates downstream trust |
 | `lambda_measured` | `float \| None` (0.5–2.0) | Optional directly-measured analyser λ; no-OBD fallback for the perception-contradiction detector (T-FX-7) |
-| `high_idle_hc` | `int \| None` (0–20 000) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
+| `high_idle_hc` | `int \| None` (0–30 000) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
 | `high_idle_co` | `float \| None` (0–15) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
 | `high_idle_co2` | `float \| None` (0–22) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
 | `high_idle_o2` | `float \| None` (0–22) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |

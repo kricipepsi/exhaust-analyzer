@@ -336,7 +336,7 @@ class EnvironmentalConditions(BaseModel):
 class GasLabPayload(BaseModel):
     chemical_state:   str   # canonical ChemicalSignature label (opaque string at this boundary)
     gas_co:           float = Field(ge=0.0, le=15.0)        # wiki: GAS_VOCABULARY §3
-    gas_hc:           int   = Field(ge=0,   le=20000)       # wiki: GAS_VOCABULARY §3
+    gas_hc:           int   = Field(ge=0,   le=30000)       # wiki: GAS_VOCABULARY §3
     gas_co2:          float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3
     gas_o2:           float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3
     gas_nox:          int   = Field(ge=0,   le=5000)        # wiki: GAS_VOCABULARY §3

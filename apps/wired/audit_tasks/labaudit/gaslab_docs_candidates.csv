@@ -276,7 +276,7 @@ C0275,docs/DLD_GASLab.md,93,bc406ba125,,"**`EngineStateBucket`** — 5 values: `
 C0276,docs/DLD_GASLab.md,95,e07cd3d99e,,"**`GasBehavior`** — 6 values (`GAS_VOCABULARY §8`): `POSITIVE_SPIKE`, `POSITIVE_SHIFT`, `NORMAL`, `SUPPRESSED`, `INVERSE_CORRELATION`, `COLLISION`"
 C0277,docs/DLD_GASLab.md,97,8b051a8fbc,,"**`CatalystStatus`** — 4 values (internal-only, `GAS_VOCABULARY §9`): `LIT_AND_WORKING`, `NOT_LIT`, `OVERWHELMED`, `NOT_EVALUABLE`"
 C0278,docs/DLD_GASLab.md,101,2ad62f2966,NON_DOMAIN,Range bounds enforced in `__post_init__` (`GAS_VOCABULARY §2`); out-of-range raises `ValueError`.
-C0279,docs/DLD_GASLab.md,105,ba08565b56,,| `hc` | `int` | ppm; `0 ≤ hc ≤ 20 000` |
+C0279,docs/DLD_GASLab.md,105,1494300db6,,| `hc` | `int` | ppm; `0 ≤ hc ≤ 30 000` |
 C0280,docs/DLD_GASLab.md,106,f4e5d3da6c,,| `co` | `float` | vol%; `0 ≤ co ≤ 15.0` |
 C0281,docs/DLD_GASLab.md,107,41b6969cb8,,| `co2` | `float` | vol%; `0 ≤ co2 ≤ 22.0` |
 C0282,docs/DLD_GASLab.md,108,d19a89ee3b,,| `o2` | `float` | vol%; `0 ≤ o2 ≤ 22.0` |
@@ -284,13 +284,13 @@ C0283,docs/DLD_GASLab.md,109,aab3656d34,,| `nox` | `int` | ppm; `0 ≤ nox ≤ 5
 C0284,docs/DLD_GASLab.md,111,f69b8d30ae,,"### `GasLabPayload` (Pydantic BaseModel, 15 fields)"
 C0285,docs/DLD_GASLab.md,115,fd3b90b5cc,NON_DOMAIN,| `chemical_state` | `ChemicalSignature` | POA_HISTORY injection (T-FX-3); fault atlas |
 C0286,docs/DLD_GASLab.md,116,3f2de3af61,,| `gas_co` | `float` (0–15) | Stored in COMLab report |
-C0287,docs/DLD_GASLab.md,117,f477f8238a,,| `gas_hc` | `int` (0–20 000) | Stored in COMLab report |
+C0287,docs/DLD_GASLab.md,117,d41d61f89d,,| `gas_hc` | `int` (0–30 000) | Stored in COMLab report |
 C0288,docs/DLD_GASLab.md,118,4a6ca8c9b5,,| `gas_co2` | `float` (0–22) | Stored in COMLab report |
 C0289,docs/DLD_GASLab.md,119,23c4fe879a,,| `gas_o2` | `float` (0–22) | Stored in COMLab report |
 C0290,docs/DLD_GASLab.md,120,cb39d59f07,,| `gas_nox` | `int` (0–5 000) | Stored in COMLab report |
 C0291,docs/DLD_GASLab.md,121,4d1879fe9e,,| `lambda_chem` | `float` (0.5–2.5) | Ground-truth λ; delta vs `normalized_obd_lambda` |
 C0292,docs/DLD_GASLab.md,123,58bf500d32,,| `lambda_measured` | `float \| None` (0.5–2.0) | Optional directly-measured analyser λ; no-OBD fallback for the perception-contradiction detector (T-FX-7) |
-C0293,docs/DLD_GASLab.md,124,04e4fb41f6,,| `high_idle_hc` | `int \| None` (0–20 000) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
+C0293,docs/DLD_GASLab.md,124,4d0f37372c,,| `high_idle_hc` | `int \| None` (0–30 000) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
 C0294,docs/DLD_GASLab.md,125,4f116832bd,,| `high_idle_co` | `float \| None` (0–15) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
 C0295,docs/DLD_GASLab.md,126,de33484648,,| `high_idle_co2` | `float \| None` (0–22) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |
 C0296,docs/DLD_GASLab.md,127,1c22ef45e9,,| `high_idle_o2` | `float \| None` (0–22) | R3b PID resolver (2500 RPM reading; OilburnCases.md §PCV/turbo) |

@@ -505,7 +505,7 @@ C0520,docs/COMLab_LLD.md,325,e7c0e5ab3a,,tier_1_primary_symptom: str   # enum so
 C0521,docs/COMLab_LLD.md,326,31fb5ab1dc,,tier_2_subfield_filter: str
 C0522,docs/COMLab_LLD.md,328,e720f4fb24,NON_DOMAIN,"free_text_notes:        Optional[str] = None   # logged, not analysed in v1"
 C0523,docs/COMLab_LLD.md,338,133a81777e,,"gas_co:           float = Field(ge=0.0, le=15.0)        # wiki: GAS_VOCABULARY §3"
-C0524,docs/COMLab_LLD.md,339,bd809e5553,,"gas_hc:           int   = Field(ge=0,   le=20000)       # wiki: GAS_VOCABULARY §3"
+C0524,docs/COMLab_LLD.md,339,6854ab7e0b,,"gas_hc:           int   = Field(ge=0,   le=30000)       # wiki: GAS_VOCABULARY §3"
 C0525,docs/COMLab_LLD.md,340,ce491f352d,,"gas_co2:          float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3"
 C0526,docs/COMLab_LLD.md,341,fcc59dcbe4,,"gas_o2:           float = Field(ge=0.0, le=22.0)        # wiki: GAS_VOCABULARY §3"
 C0527,docs/COMLab_LLD.md,342,512b12c684,,"gas_nox:          int   = Field(ge=0,   le=5000)        # wiki: GAS_VOCABULARY §3"
