@@ -14,7 +14,6 @@ implements:
   - "labs/gaslab/gaslab/dna_view.py"
   - "labs/gaslab/gaslab/process.py"
   - "labs/gaslab/gaslab/family_map.py"
-  - "labs/gaslab/gaslab/ranking.py"
   - "labs/gaslab/gaslab/data/gas_lab_ontology.yaml"
 consumers:
   - "dld: labs/gaslab/docs/DLD_GASLab.md"
@@ -33,7 +32,6 @@ drift_guards:
   - "labs/gaslab/tests/unit/test_dna_view.py"
   - "labs/gaslab/tests/unit/test_process.py"
   - "labs/gaslab/tests/unit/test_family_map.py"
-  - "labs/gaslab/tests/unit/test_rank_candidates.py"
 tags: ["gaslab", "low-level-design", "lld"]
 source: "labs/gaslab/docs/LLD_GASLab.md"
 ---

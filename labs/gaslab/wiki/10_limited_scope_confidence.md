@@ -13,16 +13,12 @@ lab: "gaslab"
 module: "gaslab"
 subsystem: "confidence-ranking"
 implements:
-  - "labs/gaslab/gaslab/ranking.py"
   - "labs/gaslab/gaslab/dna_view.py"
   - "labs/gaslab/gaslab/rule_engine.py"
   - "labs/gaslab/gaslab/resolution.py"
 consumers:
-  - "gaslab: labs/gaslab/gaslab/ranking.py top-3 confidence ceiling"
   - "gaslab: labs/gaslab/gaslab/rule_engine.py DNA-scoped candidate suppression"
 drift_guards:
-  - "labs/gaslab/tests/unit/test_rank_candidates.py"
-  - "labs/gaslab/tests/unit/test_classify_top3.py"
   - "labs/gaslab/tests/unit/test_dna_view.py"
   - "labs/gaslab/tests/unit/test_rule_engine.py"
 tags: ["gaslab", "confidence-ranking", "wiki"]
@@ -47,7 +43,7 @@ User decision (2026-05-19): "vehicle without clear DNA profile — there will be
 
 ## 10.2 Scope shrinkage {#CONCEPT_SCOPE_SHRINKAGE}
 
-Per Accepted ADR-0005 and ADR-0011, DNA gates are applied **strictly and unconditionally** in `resolution.apply_differentiators` regardless of `confidence`: `PARTIAL` or `NONE` confidence does **not** shrink the `chemical_state` candidate set (including the GDI, catalyst, and EGR gates). A gated fault is admitted whenever its DNA field matches the DNA view and removed whenever it does not. On the `process()` path, `confidence` gates only per-vehicle CoC overrides (`rule_engine._coc_adjust_normal_bounds`, `HIGH` only) and the `ranking.py` confidence ceiling tier:
+Per Accepted ADR-0005 and ADR-0011, DNA gates are applied **strictly and unconditionally** in `resolution.apply_differentiators` regardless of `confidence`: `PARTIAL` or `NONE` confidence does **not** shrink the `chemical_state` candidate set (including the GDI, catalyst, and EGR gates). A gated fault is admitted whenever its DNA field matches the DNA view and removed whenever it does not. On the `process()` path, `confidence` gates only the CoC bound gate (`rule_engine._coc_adjust_normal_bounds`, `HIGH` only):
 
 | `chemical_state` | HIGH | PARTIAL | NONE |
 |---|---|---|---|
@@ -71,6 +67,8 @@ When `target_lambda_v112` / `co_low_idle` / `co_high_idle` are absent, GASLab us
 Known confidence limit: when `has_catalyst` is true / known, a clean tailpipe downstream of a healthy catalyst cannot exonerate the engine on gas alone. The healthy-cat masking trap routes to → CONCEPT_HEALTHY_CAT_MASKING (GASWIKI-07 §7.8) and needs OBDLab/COMLab evidence to resolve.
 
 ## 10.5 Confidence ceiling for the top-3 emission {#CONCEPT_CONFIDENCE_CEILING}
+
+Status: no code reads this ceiling since T-AUD-1287 removed ranking.py (the top-3 path).
 
 Licenses the numeric confidence bounds GASLab uses when it emits a ranked **top-3** `(family, confidence)` list (the statistical-architecture exit). It is the gas-chemistry grounding for those literals.
 

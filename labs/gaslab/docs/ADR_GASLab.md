@@ -127,7 +127,7 @@ This file records the standing architectural decisions that shape GASLab. Record
 
 **Alternatives considered.**
 1. *Confidence-weighted gates (relax when DNA is PARTIAL/NONE).* Rejected for the canonical pipeline — it trades a clear, testable rule for a tunable heuristic and risks emitting impossible faults.
-2. *Top-N ranked output that keeps gated candidates as low-confidence options.* Not implemented: the out-of-scope `ranking.py` (GASLabSimple) ranks top-N but drops gated candidates through `_resolve_candidates`, as the pipeline does (T-AUD-16).
+2. *Top-N ranked output that keeps gated candidates as low-confidence options.* Not implemented: the top-N path (`ranking.py`, GASLabSimple) was removed in T-AUD-1287.
 
 **References.** `LLD_GASLab §7`; `HLD_GASLab §5`; `resolution.py`.
 
@@ -249,7 +249,7 @@ This file records the standing architectural decisions that shape GASLab. Record
 
 **Context.** `GasLabDnaView.confidence` (`HIGH` / `PARTIAL` / `NONE`) describes how trustworthy the DNA projection is. ADR-0005 rules out using it to weaken fault gates. The question remains whether it should be consumed anywhere in GASLab at all.
 
-**Decision.** `confidence` is **carried in the DNA view** (it is not a `GasLabPayload` field, so it is not forwarded to COMLab, T-AUD-16) and has exactly one functional use on the `process()` path: `_coc_adjust_normal_bounds` applies the per-vehicle `co_low_idle` and `target_lambda_v112` bounds **only when `confidence == "HIGH"`**; otherwise the §10 defaults apply. `co_high_idle` sets no bound: the `CAM_TIMING_RETARDED_MAP` rich-CO floor is the fixed 1.5 % (T-GASA-57). There is no other branching on `confidence` in the canonical pipeline; off it, `ranking.py` reads it for its ceiling tier.
+**Decision.** `confidence` is **carried in the DNA view** (it is not a `GasLabPayload` field, so it is not forwarded to COMLab, T-AUD-16) and has exactly one functional use on the `process()` path: `_coc_adjust_normal_bounds` applies the per-vehicle `co_low_idle` and `target_lambda_v112` bounds **only when `confidence == "HIGH"`**; otherwise the §10 defaults apply. `co_high_idle` sets no bound: the `CAM_TIMING_RETARDED_MAP` rich-CO floor is the fixed 1.5 % (T-GASA-57). There is no other branching on `confidence` in the canonical pipeline.
 
 **Consequences.**
 - Positive: a per-vehicle CoC limit is trusted only when the lookup is high-confidence; otherwise a safe class default is used.

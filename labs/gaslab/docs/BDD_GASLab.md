@@ -281,7 +281,7 @@ Scenario: A wear pattern with no matching leaf drops the whole family
 ---
 
 ## Feature: Deterministic candidate ranking
-*Tests: `unit/test_rank_candidates.py`, `unit/test_rule_engine.py`*
+*Tests: `unit/test_rule_engine.py`*
 
 ```gherkin
 Scenario: The narrowest signature wins over a broader one

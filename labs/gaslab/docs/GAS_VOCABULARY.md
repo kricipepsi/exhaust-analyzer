@@ -175,7 +175,7 @@ class ChemicalSignature(StrEnum):
 | `COOLANT_LEAK_INTERNAL` | none | 7.32 |
 | `UNCLASSIFIED` | none (no fault box decides the reading; T-AUD-370) | — |
 
-DNA gates are applied strictly and unconditionally at every DNA confidence tier (`HIGH`, `PARTIAL`, `NONE`) in `resolution.apply_differentiators` (ADR-0005, ADR-0011): `PARTIAL` or `NONE` confidence does not shrink the candidate set (including the GDI, catalyst, and EGR gates); a gated fault is emitted whenever its DNA field matches and removed whenever it does not. On the `process()` path `confidence` gates only per-vehicle CoC overrides (`rule_engine._coc_adjust_normal_bounds` at `HIGH`, §11) and the ranking ceiling tier (`ranking.py`). See wiki §10 and §13 invariant 7.
+DNA gates are applied strictly and unconditionally at every DNA confidence tier (`HIGH`, `PARTIAL`, `NONE`) in `resolution.apply_differentiators` (ADR-0005, ADR-0011): `PARTIAL` or `NONE` confidence does not shrink the candidate set (including the GDI, catalyst, and EGR gates); a gated fault is emitted whenever its DNA field matches and removed whenever it does not. On the `process()` path `confidence` gates only the CoC bound gate (`rule_engine._coc_adjust_normal_bounds` at `HIGH`, §11). See wiki §10 and §13 invariant 7.
 
 ---
 
@@ -580,7 +580,7 @@ Range bounds match the analyser measurement envelope from §2. The Pydantic vali
 4. **Output never exceeds Pydantic bounds.** The values in `GasLabPayload` are pre-validated against §12.1 ranges before emission. If the rule engine would produce out-of-bound values, that is a code bug.
 5. **DNA gates are honoured.** A `ChemicalSignature` value with a DNA gate in §3.1 cannot be emitted unless the gate evaluates to `true` against the current `GasLabDnaView`.
 6. **No COMLab imports.** GASLab declares its own enums (this file is the spec). COMLab independently mirrors them in `comlab/schemas/vocabulary.py`. Two independent declarations of the same StrEnum are intentional — JSON values are the cross-lab contract, not Python classes.
-7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read by the ranking ceiling clamp (`ranking.py`) and by the CoC bound gate (`rule_engine._coc_adjust_normal_bounds`, §11: overrides apply only at `HIGH`); the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied.
+7. **Confidence does not shrink the candidate set (T-AUD-16).** The DNA gate applies strictly at every confidence. On the `process()` path `confidence` is read only by the CoC bound gate (`rule_engine._coc_adjust_normal_bounds`, §11: overrides apply only at `HIGH`); the wiki §10 candidate-set restriction for `PARTIAL`/`NONE` is not applied.
 
 ---
 
