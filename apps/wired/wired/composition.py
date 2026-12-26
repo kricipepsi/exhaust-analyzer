@@ -664,6 +664,8 @@ def _run_gaslab(
         # consumer: registry REG-V2 shim PID resolver -> MW-008/MW-009 high-idle lambda
         lambda_combustion=gas_payload.lambda_combustion,
         # consumer: registry REG-V2 shim PID resolver -> MW-009 turbo-seal gate (T-AUD-1061)
+        block_test_passed=bool(gas_inputs.get("block_test_passed", False)),
+        # consumer: registry/integration_shim._block_test_positive (T-AUD-1281)
     )
 
 
