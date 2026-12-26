@@ -77,7 +77,7 @@
         }
       ],
       "base_weight": 0.93,
-      "shim_conditions": ["_score_rule"],
+      "shim_conditions": ["_nf001_high_idle_limits", "_score_rule"],
       "competition_group": "no_fault",
       "confidence_ceiling": 0.93,
       "passes_cases": [

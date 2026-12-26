@@ -1203,9 +1203,7 @@ _NO_HIGH_IDLE_LIMITS: _HighIdleLimits = (None, None, None, None)
 
 def _nf001_high_idle_limits(rules: list[Rule]) -> _HighIdleLimits:
     """Return NF-001's ``(hc_max, co_max, lambda_low, lambda_high)`` from its ``obd_evidence`` rows (T-AUD-1263)."""
-    # Match FaultFamily.NO_FAULT (only NF-001 in no_fault.json) to mirror _vpwr_gate / block_test_bad
-    # and keep shim_conditions in no_fault.json aligned (test_t_aud_1116_shim_conditions_named.py).
-    nf001 = next((r for r in rules if r.fault_family is FaultFamily.NO_FAULT), None)
+    nf001 = next((r for r in rules if r.rule_id == "NF-001"), None)
     if nf001 is None:
         return _NO_HIGH_IDLE_LIMITS
     by_pid = {ev.pid: ev for ev in nf001.obd_evidence}
