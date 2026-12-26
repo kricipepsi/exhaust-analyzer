@@ -77,8 +77,11 @@ faeffae9 T-AUD-1333: ...                        parallel row
 ## Pre-existing changes preserved
 Files of the parallel rows (T-AUD-1333, 1334, 1304, 1317) were in `git status` at different times. None was staged or edited.
 
+Shared-index mix-up: this row's note, blocker record and RESULT were staged when the parallel T-AUD-1317 session committed, so
+they are inside its commit `4e4b354d`. Their content is intact. The history was not rewritten, because the branch is shared.
+
 ## Rollback
-`git revert 961da680 c65928e3`
+`git revert 961da680 c65928e3`. Do not revert `4e4b354d` for this row: it is T-AUD-1317's work.
 
 ## Remaining risks or uncertainties
 - v7 no longer exercises a decoded car in 259 of its 314 cases, so 125 is not a like-for-like score against 128. The verdict
