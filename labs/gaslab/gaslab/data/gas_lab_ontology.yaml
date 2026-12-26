@@ -150,7 +150,7 @@ faults:
     citation: "GAS_WIKI §7.4"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 1000, max: 20000 }  # vocab: GAS_VOCABULARY §10.1 ignition_misfire_floor
+      hc:  { min: 1000, max: 30000 }  # vocab: GAS_VOCABULARY §10.1 ignition_misfire_floor
       co:  { min: 0.0,  max: 2.6 }    # wiki: GAS_WIKI §7.4 — CO 0–2.6 % (a closed-loop catalyst car chases the O₂); T-AUD-974
       co2: { min: 0.0,  max: 14.0 }   # wiki: GAS_WIKI §7.4 — below the 14.5–15.5 % baseline; T-AUD-974
       o2:  { min: 3.0,  max: 22.0 }   # wiki: GAS_WIKI §7.4 — > 3.0 %
@@ -174,7 +174,7 @@ faults:
     citation: "GAS_WIKI §7.6"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 300, max: 20000 }   # wiki: GAS_WIKI §7.6 — high, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
+      hc:  { min: 300, max: 30000 }   # wiki: GAS_WIKI §7.6 — high, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
       co:  { min: 0.5, max: 15.0 }    # wiki: GAS_WIKI §7.6 — > 0.5 % (0.5–1.5 % one-cylinder rich leak); T-AUD-974
       co2: { min: 0.0, max: 13.0 }    # wiki: GAS_WIKI §7.6 — low
       o2:  { min: 2.0, max: 22.0 }    # wiki: GAS_WIKI §7.6 — > 2.0 %
@@ -200,7 +200,7 @@ faults:
     operating_state: "STABILIZED_IDLE"
     fuel_trim_min: 10.0  # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14) — fuel trims +10 to +25 %
     signature:
-      hc:     { min: 0,    max: 20000 }  # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (normal to high); RULING_963 (963-Q14)
+      hc:     { min: 0,    max: 30000 }  # vocab: GAS_VOCABULARY §2 analyser envelope — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (normal to high); RULING_963 (963-Q14)
       co:     { min: 0.9,  max: 5.5 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
       co2:    { min: 9.9,  max: 14.2 }   # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
       o2:     { min: 0.6,  max: 3.1 }    # wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK (leak upstream of O2 sensor); RULING_963 (963-Q14)
@@ -246,7 +246,7 @@ faults:
       field: "emissions.has_catalyst"
       value: true                    # vocab: GAS_VOCABULARY §3.1
     signature:
-      hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.10 — > 200 ppm, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
+      hc:  { min: 200, max: 30000 }  # wiki: GAS_WIKI §7.10 — > 200 ppm, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
       co:  { min: 1.0, max: 15.0 }   # wiki: GAS_WIKI §7.10 — > 1.0 %
       co2: { min: 0.0, max: 12.0 }   # wiki: GAS_WIKI §7.10 — < 12 %
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.10 — variable
@@ -258,7 +258,7 @@ faults:
     citation: "GAS_WIKI §7.11"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 0, max: 20000 }    # wiki: GAS_WIKI §7.11 — no specific signature; gate-halted
+      hc:  { min: 0, max: 30000 }    # wiki: GAS_WIKI §7.11 — no specific signature; gate-halted
       co:  { min: 0.0, max: 15.0 }
       co2: { min: 0.0, max: 22.0 }
       o2:  { min: 0.0, max: 22.0 }
@@ -358,7 +358,7 @@ faults:
     closed_loop_lambda_max: 1.03     # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — λ 0.98–1.03 at a closed-loop idle; excluded band edge, not specific from idle gas (T-AUD-988 correction 2)
     closed_loop_o2_max: 1.5          # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding; excluded band edge (T-AUD-988 correction 2)
     signature:
-      hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
+      hc:  { min: 100, max: 30000 }  # wiki: GAS_WIKI §7.18 — > 100 ppm at idle, vocab: GAS_VOCABULARY §10.1 real_combustion_fault
       co:  { min: 0.0, max: 1.5 }    # wiki: GAS_WIKI §7.18 — low–moderate
       co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.18 — low–moderate
       o2:  { min: 0.0, max: 4.5 }    # wiki: GASWIKI-06A §FAULT_GDI_INTAKE_VALVE_CARBON — O₂ 0.3–1.5 % with the closed loop holding, 1–4.5 % when the deposits cause misfire; T-AUD-988
@@ -373,7 +373,7 @@ faults:
     citation: "GAS_WIKI §7.19"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §7.19 — high
+      hc:  { min: 300, max: 30000 }  # wiki: GAS_WIKI §7.19 — high
       co:  { min: 3.0, max: 15.0 }   # wiki: GAS_WIKI §7.19 — > 3.0 %, vocab: GAS_VOCABULARY §10.2 very_rich
       co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.19 — low
       o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.19 — very low
@@ -394,7 +394,7 @@ faults:
       field: "fuel_delivery_type"
       value: "GDI"                   # vocab: GAS_VOCABULARY §3.1
     signature:
-      hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §7.20 — high (same tailpipe as §7.19)
+      hc:  { min: 300, max: 30000 }  # wiki: GAS_WIKI §7.20 — high (same tailpipe as §7.19)
       co:  { min: 3.0, max: 15.0 }   # wiki: GAS_WIKI §7.20 — > 3.0 %
       co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.20 — low
       o2:  { min: 0.0, max: 0.3 }    # wiki: GAS_WIKI §7.20 — very low
@@ -443,7 +443,7 @@ faults:
         routes_to: WORN_PISTON_RINGS                      # vocab: GAS_VOCABULARY §3
         route_appears_in_states: [REGULATORY_HIGH_IDLE]   # vocab: GAS_VOCABULARY §7 — 2500 RPM / high-idle bucket
         signature:
-          hc: { min: 250, max: 20000 }                    # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 250 ppm; vocab: GAS_VOCABULARY §2 analyser max
+          hc: { min: 250, max: 30000 }                    # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 250 ppm; vocab: GAS_VOCABULARY §2 analyser max
           co: { min: 0.8, max: 1.5 }                      # wiki: GAS_WIKI §7.23.1 — 2500 RPM row > 0.8 %; vocab: GAS_VOCABULARY §10.2 mild_rich.max (W1620, T-AUD-557)
           lambda: { min: 0.97, max: 1.03 }                # wiki: GAS_WIKI §7.23.1 — λ ~ 1.0
 
@@ -453,7 +453,7 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature_type: catch_all         # wiki: GAS_WIKI §7.23 — catch-all for lower-RPM artefacts
     signature:
-      hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.23 — > 500 ppm persists across RPM, vocab: GAS_VOCABULARY §10.1 severe_misfire
+      hc:  { min: 500, max: 30000 }  # wiki: GAS_WIKI §7.23 — > 500 ppm persists across RPM, vocab: GAS_VOCABULARY §10.1 severe_misfire
       co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.23 — variable across sub-modes
       co2: { min: 0.0, max: 16.0 }  # T-AUD-1036 (answer 29, 1036-Q01): oil burning leaves combustion intact, CO2 stays in the healthy warm-idle band 14.0–16.0 %
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.23 — variable
@@ -528,7 +528,7 @@ faults:
     ungated_co_max: 0.5              # T-AUD-534 W1653: idle-only CO ceiling; above it a normalising 2500 RPM reading is needed (T-AUD-982)
     maf_evap_trim_max: -12.0         # T-AUD-1060: on MAF_ONLY engines an idle total trim at or below this favours EVAP_CANISTER_SATURATED (answer 26:114, loaded canister idle trim -25 %, ECU authority -20 to -25 %; MAF meters EGR gas, trade lib Vacuum Tests 259-268); MAP or unknown keep EGR (26:133, SD engine LTFT <= -21.1 %)
     signature:
-      hc:  { min: 100, max: 20000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)
+      hc:  { min: 100, max: 30000 }  # wiki: GAS_WIKI §7.26 — ↑ (rough idle)
       co:  { min: 0.0, max: 2.5 }    # wiki: GASWIKI-06B §FAULT_EGR_STUCK_OPEN — idle CO 0.0–2.5 % (963-Q18); T-AUD-982
       co2: { min: 0.0, max: 14.5 }   # wiki: GAS_WIKI §7.26 — ↓
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.26 — inert gas crowds out air; O₂ variable
@@ -546,7 +546,7 @@ faults:
     signature_type: catch_all         # wiki: GAS_WIKI §7.27 — catch-all for variable valve-timing patterns
     requires_dtc: true               # T-AUD-803: P001x DTC gate (GASWIKI-06B FAULT_VVT_FAILURE discriminator: solenoid faults post P0011-P0014 — DTCLab's job); gaslab v1 has no DTC input
     signature:
-      hc:  { min: 0, max: 20000 }    # wiki: GAS_WIKI §7.27 — up at idle OR normal
+      hc:  { min: 0, max: 30000 }    # wiki: GAS_WIKI §7.27 — up at idle OR normal
       co:  { min: 0.0, max: 15.0 }   # wiki: GAS_WIKI §7.27 — variable by mode
       co2: { min: 0.0, max: 16.0 }   # wiki: GAS_WIKI §7.27 — variable
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.27 — variable
@@ -575,7 +575,7 @@ faults:
     operating_state: "STABILIZED_IDLE"
     requires_dtc: true               # wiki: GAS_WIKI §7.29 — EGR dilution misfire requires EGR_HISTORY DTC evidence
     signature:
-      hc:  { min: 500, max: 20000 }  # wiki: GAS_WIKI §7.29 — elevated from dilution-induced incomplete burn
+      hc:  { min: 500, max: 30000 }  # wiki: GAS_WIKI §7.29 — elevated from dilution-induced incomplete burn
       co:  { min: 0.0, max: 0.5 }    # T-AUD-506: EGR dilution = high HC, low or normal CO (W1671)
       co2: { min: 0.0, max: 14.0 }   # wiki: GAS_WIKI §7.29 — diluted by inert exhaust gas
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.29 — variable; inert gas crowds out fresh air
@@ -591,7 +591,7 @@ faults:
     operating_state: "STABILIZED_IDLE"
     signature_type: catch_all         # wiki: GAS_WIKI §7.30 — catch-all for partial-burn patterns
     signature:
-      hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.30 — unburned fuel from incomplete combustion
+      hc:  { min: 200, max: 30000 }  # wiki: GAS_WIKI §7.30 — unburned fuel from incomplete combustion
       co:  { min: 0.5, max: 15.0 }   # wiki: GAS_WIKI §7.30 — partial oxidation; CO→CO₂ conversion incomplete
       co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.30 — low; incomplete conversion efficiency
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.30 — variable; some consumed, some passes through
@@ -604,7 +604,7 @@ faults:
     citation: "GAS_WIKI §7.31"
     operating_state: "STABILIZED_IDLE"
     signature:
-      hc:  { min: 200, max: 20000 }  # wiki: GAS_WIKI §7.31 — elevated from partial burn; compression loss
+      hc:  { min: 200, max: 30000 }  # wiki: GAS_WIKI §7.31 — elevated from partial burn; compression loss
       co:  { min: 0.5, max: 5.0 }    # wiki: GAS_WIKI §7.31 — partial oxidation; combustion occurring, differentiator from dead misfire
       co2: { min: 0.0, max: 13.0 }   # wiki: GAS_WIKI §7.31 — depressed; incomplete conversion efficiency
       o2:  { min: 0.0, max: 22.0 }   # wiki: GAS_WIKI §7.31 — variable; some consumed, some passes through unburned
@@ -618,7 +618,7 @@ faults:
     operating_state: "STABILIZED_IDLE"
     requires_block_test: true        # wiki: GAS_WIKI §8.7 — grammar-gated; requires positive chemical block test
     signature:
-      hc:  { min: 300, max: 20000 }  # wiki: GAS_WIKI §8.7 — ethylene-glycol HC flash floor; CoolantLeakSig.md §3
+      hc:  { min: 300, max: 30000 }  # wiki: GAS_WIKI §8.7 — ethylene-glycol HC flash floor; CoolantLeakSig.md §3
       co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §8.7 — low; not a fueling issue; CoolantLeakSig.md §2
       co2: { min: 0.0, max: 12.0 }   # wiki: GAS_WIKI §8.7 — depressed by water-vapour dilution; CoolantLeakSig.md §2
       o2:  { min: 0.0, max: 6.0 }    # wiki: GASWIKI-06B §COOLANT_LEAK_INTERNAL — high only with a coolant misfire; one dead cylinder of four ≈ 5.5 % dry O2 (T-AUD-624 calc)
