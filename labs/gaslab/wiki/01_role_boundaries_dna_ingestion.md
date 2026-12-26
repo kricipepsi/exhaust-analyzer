@@ -116,7 +116,7 @@ Code-side type lives in `gaslab/dna_view.py` (`GasLabDnaView`); the composition'
 
 **Principle.** The UI is responsible for constraining technician input to physically plausible ranges for the specific vehicle. When DNALab decodes the VIN + triage it emits a `ui_input_bounds` block (one entry per editable field) that the UI uses to bound numeric inputs, reject out-of-range entries inline, and never let raw out-of-range values reach GASLab.
 
-**Consequence for GASLab.** GASLab does **not** maintain its own per-vehicle physical-bound table. It assumes incoming readings sit within the analyser measurement envelope (HC 0–20 000 ppm, CO 0–15 %, CO₂ 0–22 %, O₂ 0–22 %, NOₓ 0–5 000 ppm). What GASLab still owns:
+**Consequence for GASLab.** GASLab does **not** maintain its own per-vehicle physical-bound table. It assumes incoming readings sit within the analyser measurement envelope (HC 0–30 000 ppm, CO 0–15 %, CO₂ 0–22 %, O₂ 0–22 %, NOₓ 0–5 000 ppm). What GASLab still owns:
 
 - **chemistry-level validity gates** — the Exhaust Gas Triangle and dilution screen (→ GATE_TRIANGLE, GATE_DILUTION in GASWIKI-04). These are physics, not vehicle-specific.
 - **internal sanity rails** — values that pass the UI bound but are chemically impossible (e.g. CO > 12 % at idle with valid CO₂) raise `SAMPLE_INVALID`.

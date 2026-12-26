@@ -55,7 +55,7 @@ The names GASLab uses across code, schemas, and the rule engine. These are the c
 
 | 4DLab canonical name | Description | Unit | Range (analyser envelope) | Source |
 |---|---|---|---|---|
-| `gas_hc` | Hydrocarbons (unburned fuel) | ppm | 0 – 20 000 | NDIR ~3.4 µm |
+| `gas_hc` | Hydrocarbons (unburned fuel) | ppm | 0 – 30 000 | NDIR ~3.4 µm |
 | `gas_co` | Carbon monoxide (partial oxidation) | vol % | 0 – 15 | NDIR ~4.7 µm |
 | `gas_co2` | Carbon dioxide (complete combustion) | vol % | 0 – 22 | NDIR ~4.3 µm |
 | `gas_o2` | Oxygen (free, un-reacted) | vol % | 0 – 22 | Electrochemical / paramagnetic |
