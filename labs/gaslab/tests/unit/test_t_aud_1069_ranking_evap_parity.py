@@ -1,4 +1,4 @@
-"""T-AUD-1069: rank_candidates() applies the classify() EVAP separators (T-AUD-1060 metering, T-AUD-1068 trim fade).
+"""T-AUD-1069: classify() EVAP separators (T-AUD-1060 metering, T-AUD-1068 trim fade); the ranking twin went in T-AUD-1285.
 
 Before the fix the ranked list led with EGR_STUCK_OPEN or RICH_MIXTURE where classify() gives EVAP_CANISTER_SATURATED.
 The rules have one home each: rule_engine._separate_egr_evap_by_maf_trim and _separate_evap_by_trim_fade.
@@ -8,10 +8,9 @@ from __future__ import annotations
 
 import pytest
 
-from gaslab.contracts import EngineStateBucket, GasReading
+from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 
 _STATE = EngineStateBucket.STABILIZED_IDLE
@@ -30,16 +29,16 @@ def _dna(strategy: str, egr: bool) -> GasLabDnaView:
 
 _CASES = [
     # T-AUD-1060 decisive and guard: MAF + idle trim <= -12 -> EVAP; MAP keeps EGR
-    (_IDLE_1060, "MAF_ONLY", True, -20.0, None),
-    (_IDLE_1060, "MAF_ONLY", True, -12.0, None),
-    (_IDLE_1060, "MAF_ONLY", True, -11.9, None),
-    (_IDLE_1060, "MAP_ONLY_SPEED_DENSITY", True, -20.0, None),
+    (_IDLE_1060, "MAF_ONLY", True, -20.0, None, ChemicalSignature.EVAP_CANISTER_SATURATED),
+    (_IDLE_1060, "MAF_ONLY", True, -12.0, None, ChemicalSignature.EVAP_CANISTER_SATURATED),
+    (_IDLE_1060, "MAF_ONLY", True, -11.9, None, ChemicalSignature.EGR_STUCK_OPEN),
+    (_IDLE_1060, "MAP_ONLY_SPEED_DENSITY", True, -20.0, None, ChemicalSignature.EGR_STUCK_OPEN),
     # T-AUD-1068 decisive and guard: fading trim -> EVAP; flat or missing keeps RICH_MIXTURE; MAP + EGR keeps EGR
-    (_IDLE_1068, "MAF_ONLY", False, -20.0, -5.0),
-    (_IDLE_1068, "MAP_ONLY_SPEED_DENSITY", False, -12.0, -6.0),
-    (_IDLE_1068, "MAF_ONLY", False, -20.0, -18.0),
-    (_IDLE_1068, "MAF_ONLY", False, None, None),
-    (_IDLE_1068, "MAP_ONLY_SPEED_DENSITY", True, -20.0, -5.0),
+    (_IDLE_1068, "MAF_ONLY", False, -20.0, -5.0, ChemicalSignature.EVAP_CANISTER_SATURATED),
+    (_IDLE_1068, "MAP_ONLY_SPEED_DENSITY", False, -12.0, -6.0, ChemicalSignature.EVAP_CANISTER_SATURATED),
+    (_IDLE_1068, "MAF_ONLY", False, -20.0, -18.0, ChemicalSignature.RICH_MIXTURE),
+    (_IDLE_1068, "MAF_ONLY", False, None, None, ChemicalSignature.RICH_MIXTURE),
+    (_IDLE_1068, "MAP_ONLY_SPEED_DENSITY", True, -20.0, -5.0, ChemicalSignature.EGR_STUCK_OPEN),
 ]
 
 
@@ -48,13 +47,12 @@ def ontology() -> dict:
     return load_ontology()
 
 
-@pytest.mark.parametrize(("idle", "strategy", "egr", "trim", "trim_high"), _CASES)
-def test_ranked_first_matches_classify(
-    ontology: dict, idle: GasReading, strategy: str, egr: bool, trim: float | None, trim_high: float | None
+@pytest.mark.parametrize(("idle", "strategy", "egr", "trim", "trim_high", "expected"), _CASES)
+def test_classify_evap_separators(
+    ontology: dict, idle: GasReading, strategy: str, egr: bool, trim: float | None, trim_high: float | None,
+    expected: ChemicalSignature,
 ) -> None:
-    """NEW: the ranked first signature is classify()'s signature for the 1060 and 1068 cases."""
+    """PIN: classify() gives the signature each case comment names (T-AUD-1060, T-AUD-1068)."""
     dna = _dna(strategy, egr)
     kwargs = {"reading_high": _HIGH_1060, "fuel_trim": trim, "fuel_trim_high": trim_high}
-    expected = classify(idle, dna, _STATE, ontology, **kwargs)[0]
-    ranked = rank_candidates(idle, dna, _STATE, ontology, **kwargs)
-    assert ranked[0].signature == expected
+    assert classify(idle, dna, _STATE, ontology, **kwargs)[0] == expected

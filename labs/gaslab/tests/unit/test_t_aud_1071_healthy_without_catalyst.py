@@ -7,7 +7,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 
 _IDLE = EngineStateBucket.STABILIZED_IDLE
@@ -45,8 +44,8 @@ def test_healthy_two_speed_with_small_trims_is_normal():
 
 def test_ranking_agrees_with_classify():
     ontology = load_ontology()
-    assert rank_candidates(_HEALTHY, _dna(), _IDLE, ontology, closed_loop_proven=True)[0].signature is _NORMAL
-    assert rank_candidates(_HEALTHY, _dna(), _IDLE, ontology, fuel_trim=-20.0, closed_loop_proven=True)[0].signature is not _NORMAL
+    assert classify(_HEALTHY, _dna(), _IDLE, ontology, closed_loop_proven=True)[0] is _NORMAL
+    assert classify(_HEALTHY, _dna(), _IDLE, ontology, fuel_trim=-20.0, closed_loop_proven=True)[0] is not _NORMAL
 
 
 @pytest.mark.parametrize("dna", [_dna(has_catalyst=True), _dna(upstream_o2_type="NONE")])

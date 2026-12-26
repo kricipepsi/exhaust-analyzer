@@ -17,7 +17,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.resolution import apply_differentiators
 from gaslab.rule_engine import _matching_fault_candidates, _signature_matches, _signature_values, classify
 from gaslab.validity_gates import sample_validity
@@ -76,7 +75,6 @@ def test_overlap_idle_only_decided_by_deposit_misfire_gate(ontology: dict) -> No
     chem, validity = classify(_OVERLAP_MISFIRE, dna, _IDLE, ontology, reading_high=None)
     assert chem == ChemicalSignature.CATALYST_OVERWHELMED
     assert validity == SampleValidity.VALID
-    assert rank_candidates(_OVERLAP_MISFIRE, dna, _IDLE, ontology, reading_high=None)[0].signature == chem
 
 
 @pytest.mark.parametrize(
@@ -94,7 +92,6 @@ def test_overlap_closed_loop_band_decided_by_deposit_misfire_gate(
     chem, validity = classify(_OVERLAP_CLOSED_LOOP, dna, _IDLE, ontology, reading_high=reading_high)
     assert chem == ChemicalSignature.CATALYST_OVERWHELMED
     assert validity == SampleValidity.VALID
-    assert rank_candidates(_OVERLAP_CLOSED_LOOP, dna, _IDLE, ontology, reading_high=reading_high)[0].signature == chem
 
 
 def test_overlap_clearing_high_idle_decided_by_dual_idle_gates(ontology: dict) -> None:
@@ -111,7 +108,6 @@ def test_overlap_clearing_high_idle_decided_by_dual_idle_gates(ontology: dict) -
     chem, validity = classify(_OVERLAP_MISFIRE, dna, _IDLE, ontology, reading_high=_CLEARING_HIGH)
     assert chem == ChemicalSignature.GDI_INTAKE_VALVE_CARBON
     assert validity == SampleValidity.VALID
-    assert rank_candidates(_OVERLAP_MISFIRE, dna, _IDLE, ontology, reading_high=_CLEARING_HIGH)[0].signature == chem
 
 
 def test_overlap_persisting_overwhelmed_high_idle_gives_catalyst_overwhelmed(ontology: dict) -> None:
@@ -130,7 +126,3 @@ def test_overlap_persisting_overwhelmed_high_idle_gives_catalyst_overwhelmed(ont
     chem, validity = classify(_OVERLAP_MISFIRE, dna, _IDLE, ontology, reading_high=_PERSISTING_OVERWHELMED_HIGH)
     assert chem == ChemicalSignature.CATALYST_OVERWHELMED
     assert validity == SampleValidity.VALID
-    assert (
-        rank_candidates(_OVERLAP_MISFIRE, dna, _IDLE, ontology, reading_high=_PERSISTING_OVERWHELMED_HIGH)[0].signature
-        == chem
-    )

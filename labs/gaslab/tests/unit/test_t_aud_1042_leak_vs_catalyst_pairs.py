@@ -17,7 +17,6 @@ import pytest
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 
 _STATE = EngineStateBucket.STABILIZED_IDLE
@@ -56,7 +55,6 @@ def test_no_positive_trim_keeps_catalyst_state(
     ontology: dict, reading: GasReading, catalyst_state: ChemicalSignature, trim: float | None
 ) -> None:
     assert classify(reading, _dna(), _STATE, ontology, fuel_trim=trim)[0] == catalyst_state
-    assert rank_candidates(reading, _dna(), _STATE, ontology, fuel_trim=trim)[0].signature == catalyst_state
 
 
 @pytest.mark.parametrize(("reading", "catalyst_state"), _CASES)
@@ -66,4 +64,3 @@ def test_positive_trim_names_upstream_leak(
 ) -> None:
     leak = ChemicalSignature.EXHAUST_AIR_LEAK_UPSTREAM
     assert classify(reading, _dna(), _STATE, ontology, fuel_trim=trim)[0] == leak
-    assert rank_candidates(reading, _dna(), _STATE, ontology, fuel_trim=trim)[0].signature == leak

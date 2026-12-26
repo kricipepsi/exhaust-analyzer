@@ -4,7 +4,7 @@ R1-R3: ``fuel_trim`` is the stabilized-idle total fuel trim (leak and O2-bias ru
 ``fuel_trim_high`` is the 2500 RPM / high-idle total fuel trim read only by the
 mechanical-wear branch of ``resolution.apply_differentiators`` (GAS_VOCABULARY §10.8).
 
-All three public/internal entry points (``classify``, ``rank_candidates``, ``process``)
+Both public/internal entry points (``classify``, ``process``)
 must agree on cases (a), (b), and (c).
 """
 
@@ -16,7 +16,6 @@ from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
 from gaslab.process import GasLabContext, process
-from gaslab.ranking import rank_candidates
 from gaslab.rule_engine import classify
 
 IDLE = GasReading(hc=500, co=0.9, co2=13.0, o2=0.2, nox=50)
@@ -61,15 +60,13 @@ def _run_entry_point(
 
     if entry_point == "classify":
         return classify(IDLE, dna, _STATE, ontology, **kwargs)[0]  # type: ignore[arg-type]
-    if entry_point == "rank_candidates":
-        return rank_candidates(IDLE, dna, _STATE, ontology, **kwargs)[0].signature  # type: ignore[arg-type]
     if entry_point == "process":
         ctx = GasLabContext(dna=dna, engine_state=_STATE, **kwargs)  # type: ignore[arg-type]
         return process(IDLE, ctx).chemical_state
     raise ValueError(f"Unknown entry_point: {entry_point}")
 
 
-@pytest.mark.parametrize("entry_point", ["classify", "rank_candidates", "process"])
+@pytest.mark.parametrize("entry_point", ["classify", "process"])
 @pytest.mark.parametrize(
     ("case_id", "fuel_trim", "fuel_trim_high", "expected"),
     [
