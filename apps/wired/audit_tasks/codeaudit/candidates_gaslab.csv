@@ -172,9 +172,9 @@ K0195,labs/gaslab/gaslab/rule_engine.py,581,3ec4c7a101,,and 11.0 <= reading_high
 K0196,labs/gaslab/gaslab/rule_engine.py,582,1af1536cc2,,and reading_high.o2 <= 0.5
 K0197,labs/gaslab/gaslab/rule_engine.py,583,40cbb8e2fe,,and 100 <= reading_high.nox <= 400
 K0198,labs/gaslab/gaslab/rule_engine.py,584,a317473673,,and 0.85 <= lchem_high <= 0.95
-K0199,labs/gaslab/gaslab/rule_engine.py,706,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
-K0200,labs/gaslab/gaslab/rule_engine.py,713,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
-K0201,labs/gaslab/gaslab/rule_engine.py,715,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
+K0199,labs/gaslab/gaslab/rule_engine.py,701,8202d7c8a3,,"if reading.co2 >= 8.0:  # wiki: GAS_WIKI §4.14 — running-engine combustion, not a cranking sample"
+K0200,labs/gaslab/gaslab/rule_engine.py,708,7d64a9ba2b,,"if reading.co >= 1.5:  # vocab: GAS_VOCABULARY §10.2 clear_rich.min — fuel arrives, does not burn"
+K0201,labs/gaslab/gaslab/rule_engine.py,710,acc005821c,,if reading.co2 < 5.0:  # vocab: GAS_VOCABULARY §10.3 total_quench.max — no or too little fuel burns
 K0202,labs/gaslab/gaslab/validity_gates.py,28,4746df3d82,,if volumetric_sum < 14.0:  # wiki: GAS_WIKI §6.1
 K0203,labs/gaslab/gaslab/validity_gates.py,30,9d2bb29f1d,,if volumetric_sum > 18.0:  # wiki: GAS_WIKI §6.1
 K0204,labs/gaslab/gaslab/validity_gates.py,32,1bdab599e6,,"if volumetric_sum > 17.5:  # wiki: GAS_WIKI §6.1 — (17.5, 18], vocab: GAS_VOCABULARY §10.6 (T-AUD-555)"
@@ -194,8 +194,8 @@ K0217,labs/gaslab/gaslab/rule_engine.py,334,99d5681704,,"sig = {**sig, ""co"": {
 K0218,labs/gaslab/gaslab/rule_engine.py,425,0086dd5af3,,"""sum_valid_max"", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6"
 K0219,labs/gaslab/gaslab/rule_engine.py,552,becc0198d1,NON_DOMAIN,(
 K0220,labs/gaslab/gaslab/rule_engine.py,553,85e7e6c609,,"lchem < collision.get(""rich_lambda_max"", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0"
-K0221,labs/gaslab/gaslab/rule_engine.py,607,6e52cc93e8,,if fuel_trim < -5.0:  # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH [T-AUD-969: 963-Q15] (-5 to -25 % trim)
-K0222,labs/gaslab/gaslab/rule_engine.py,695,0c2a3cc3f6,,if fuel_trim > 5.0:
+K0221,labs/gaslab/gaslab/rule_engine.py,604,6e52cc93e8,,if fuel_trim < -5.0:  # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH [T-AUD-969: 963-Q15] (-5 to -25 % trim)
+K0222,labs/gaslab/gaslab/rule_engine.py,690,0c2a3cc3f6,,if fuel_trim > 5.0:
 K0223,labs/gaslab/gaslab/rule_engine.py,92,8dac20da78,,").get(""max"", 13.0)  # wiki: GAS_WIKI §7.7 — low"
 K0224,labs/gaslab/gaslab/rule_engine.py,94,0086dd5af3,,"""sum_valid_max"", 17.5,  # wiki: GAS_WIKI §6.1, vocab: GAS_VOCABULARY §10.6"
 K0225,labs/gaslab/gaslab/rule_engine.py,305,b8aa9ff4ca,,"values[""lambda""] >= collision.get(""rich_lambda_max"", 1.0)  # wiki: GASWIKI-05 FAULT_RICH_MISFIRE — λ < 1.0"
