@@ -431,7 +431,7 @@ W0433,C0385,wiki/05_fault_atlas_part_a.md,66,CO + CO2 for downstream ingress (hi
 W0434,C0385,wiki/05_fault_atlas_part_a.md,66,triangle sum for rich misfire,≈ 15.5,% vol,CO and O2 both high (COLLISION),DIAGNOSTIC_THRESHOLD,,"wiki 04 and the summary in the same file give ≈ 15 % (W0297, W0542)"
 W0435,C0386,wiki/05_fault_atlas_part_a.md,70,O2,> 2,% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,
 W0436,C0386,wiki/05_fault_atlas_part_a.md,70,lambda (false),> 1.05,-,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,
-W0437,C0387,wiki/05_fault_atlas_part_a.md,72,"air leak: CO + CO2 (high O2), or triangle sum",< ~15; < 14 or > 17.5,% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,
+W0437,C0387,wiki/05_fault_atlas_part_a.md,72,"air leak: CO + CO2 (high O2), or triangle sum",< ~15; > 17.5,% vol,EXHAUST_AIR_LEAK,DIAGNOSTIC_THRESHOLD,,
 W0438,C0388,wiki/05_fault_atlas_part_a.md,76,NOx,> 1000,ppm,"HIGH_COMBUSTION_TEMP, under load",DIAGNOSTIC_THRESHOLD,,wiki 03 gives 500–1500 ppm as healthy under load (W0226) and > 1500 ppm as the fault band (W0227)
 W0439,C0388,wiki/05_fault_atlas_part_a.md,76,lambda,≈ 1.0,-,HIGH_COMBUSTION_TEMP,DIAGNOSTIC_THRESHOLD,,
 W0440,C0389,wiki/05_fault_atlas_part_a.md,81,HC,75–400,ppm,CATALYST_NOT_LIGHTING_OFF,DIAGNOSTIC_THRESHOLD,,
