@@ -80,69 +80,68 @@ C0078,wiki/10_decode_scope_rules.md,137,1e6690b0d1,,`# source: decoder.py — _N
 C0079,wiki/10_decode_scope_rules.md,139,1e5adf580b,,"## 10.5 Model-year scope guard (H2) — [1990, 2010] {#RULE_YEAR_BOUND}"
 C0080,wiki/10_decode_scope_rules.md,141,53f515c96e,,VINLab supports model years **1990 through 2010 inclusive**. When a year is
 C0081,wiki/10_decode_scope_rules.md,142,b32a6adef4,,"resolved (see page 11 for *how*), a value outside that closed window raises"
-C0082,wiki/10_decode_scope_rules.md,143,1f2cb737a5,,"`VINDecodeError(""Year out of supported scope 1990-2010"")`."
-C0083,wiki/10_decode_scope_rules.md,146,80486c1bee,,"if model_year is not None and not _YEAR_MIN <= model_year <= _YEAR_MAX:     # 1990, 2010"
-C0084,wiki/10_decode_scope_rules.md,150,2d009aa95d,,The window is the project scope (`repo/labs/comlab/wiki/04_horizon_eras.md:54`:
-C0085,wiki/10_decode_scope_rules.md,151,42aabb1c7d,,"petrol 1990–2010, Euro 1–5), not a VINLab-owned choice. Note the guard fires only"
-C0086,wiki/10_decode_scope_rules.md,155,0b0e3a5149,,"`# source: decoder.py — H2 year-bound guard [1990, 2010]; labs/comlab/wiki/04_horizon_eras.md:54`"
-C0087,wiki/10_decode_scope_rules.md,157,4565f80119,NON_DOMAIN,## 10.6 Year passthrough — unknown is not an error {#RULE_YEAR_PASSTHROUGH}
-C0088,wiki/10_decode_scope_rules.md,159,326e35d8df,,"Three position-10 characters are treated as **placeholders, not years**: when"
-C0089,wiki/10_decode_scope_rules.md,160,c422a3abe0,,"`vin[9]` is one of these, the decoder returns `model_year = None` (and no"
-C0090,wiki/10_decode_scope_rules.md,164,5e86d823f6,,"_YEAR_PASSTHROUGH = frozenset({""0"", ""U"", ""Z""})        # decoder.py"
-C0091,wiki/10_decode_scope_rules.md,167,4d5431d46a,,"`U` and `Z` are excluded from the SAE J853 year alphabet, and `0` is unused;"
-C0092,wiki/10_decode_scope_rules.md,169,d1c1058cde,,"*unknown* (`None`, allowed) from *out-of-scope* (a real year outside 1990–2010,"
-C0093,wiki/10_decode_scope_rules.md,170,0fa1c28011,NON_DOMAIN,rejected by §10.5) is deliberate — it keeps a decodable VIN with an unstamped year
-C0094,wiki/10_decode_scope_rules.md,172,768183ffa4,,confidence grade is page-04 / VIN_VOCABULARY territory; this page only owns the
-C0095,wiki/10_decode_scope_rules.md,175,eee949a278,,"`# source: decoder.py — _YEAR_PASSTHROUGH {0, U, Z}`"
-C0096,wiki/10_decode_scope_rules.md,177,805e08255d,,A Mercedes-Benz or smart VIN (`_TYPE_CODE_WMIS`) whose positions 4-9 are digits
-C0097,wiki/10_decode_scope_rules.md,178,cbfaa549f3,,"carries the numeric type code there and, at position 10, a code that is not a model year, so the"
-C0098,wiki/10_decode_scope_rules.md,179,3c5f8816b3,,decoder returns `model_year = None`. The North American form (letters at 4-9)
-C0099,wiki/10_decode_scope_rules.md,182,9552bc79ed,,"The set also holds the Mercedes-Benz WMIs `VSA`, `WDF`, `WMX`, `4JG` and `VDB`. In the Slovenian registry their"
-C0100,wiki/10_decode_scope_rules.md,183,4cde2aba1b,,"digit-form VINs carry ""1"" at position 10 (VSA 443 of 443, WDF 4536 of 4541, WMX 25 of 26, 4JG 2 of 2, VDB 1 of 1)."
-C0101,wiki/10_decode_scope_rules.md,184,9fdf726e0b,,"Most were first registered outside 2000-2002 (VSA 286 of 443, WDF 4458 of 4536), which the model year 2001 cannot"
-C0102,wiki/10_decode_scope_rules.md,185,66e7538f27,,"explain. A VIN registered in 2000-2002 stays ambiguous, and the decoder returns `model_year = None` for it too."
-C0103,wiki/10_decode_scope_rules.md,187,44bb1b478b,,`# source: decoder.py — _TYPE_CODE_WMIS; C:/4DApp/recheck/T-VINA-2/measure3.py; C:/4DApp/recheck/T-VINA-17/registry.py`
-C0104,wiki/10_decode_scope_rules.md,189,43c007a30f,NON_DOMAIN,## 10.7 Exception taxonomy (what each gate raises) {#RULE_EXCEPTIONS}
-C0105,wiki/10_decode_scope_rules.md,193,ca1644ca85,,"| Length ≠ 17 | `ChassisNumberError` | Probably a pre-VIN chassis/frame number, not a VIN |"
-C0106,wiki/10_decode_scope_rules.md,196,e41a640d44,,| WMI miss | `VINDecodeError` | Manufacturer prefix not in `wmi.csv` (page 11) |
-C0107,wiki/10_decode_scope_rules.md,197,d52c9032c0,,| Non-petrol fuel | `VINDecodeError` | Fuel out of scope (H1) |
-C0108,wiki/10_decode_scope_rules.md,198,163e04678c,,"| Year out of [1990, 2010] | `VINDecodeError` | Model year out of supported scope (H2) |"
-C0109,wiki/10_decode_scope_rules.md,206,bf1587acfa,NON_DOMAIN,## 10.8 Era from model year when the euro norm is unknown {#RULE_ERA_FROM_YEAR}
-C0110,wiki/10_decode_scope_rules.md,213,68f21ba5a6,NON_DOMAIN,"euro value, so its horizon fallback applies (LLD § 9). `euro_emission_category`"
-C0111,wiki/10_decode_scope_rules.md,214,87f0e13a93,,"is `None` (unknown; wired shows `UNKNOWN`): no Euro norm is invented, and COMLab"
-C0112,wiki/10_decode_scope_rules.md,219,0545adabc2,,1990–2000      → HORIZON_LEGACY
-C0113,wiki/10_decode_scope_rules.md,220,de511c72f3,,2001–2010      → HORIZON_ADAPTIVE
-C0114,wiki/10_decode_scope_rules.md,221,7976847176,,2011 and later → HORIZON_MODERN
-C0115,wiki/10_decode_scope_rules.md,225,c75c89a69d,NON_DOMAIN,The bands settle the overlapping edges of `repo/labs/comlab/wiki/04_horizon_eras.md`
-C0116,wiki/10_decode_scope_rules.md,226,afe4641fd3,,"(LEGACY ""pre-1997 → ~2001"", ADAPTIVE ""~2001–2011""):"
-C0117,wiki/10_decode_scope_rules.md,228,aaede2407e,,- **2001 is ADAPTIVE.** Euro 3 is compulsory for new petrol passenger cars
-C0118,wiki/10_decode_scope_rules.md,229,76d8913f83,,registered from 2001-01-01 (Directive 98/69/EC). This is the general EU
-C0119,wiki/10_decode_scope_rules.md,230,8bec9af94b,,"deadline. The directive gives a later date to passenger cars above 2,500 kg."
-C0120,wiki/10_decode_scope_rules.md,231,7e6f86eff7,,- **2011 is MODERN.** Euro 5 is compulsory for new passenger cars registered from
-C0121,wiki/10_decode_scope_rules.md,232,6e8a6240f7,,2011-01-01 (Regulation (EC) No 715/2007). This is the general EU deadline.
-C0122,wiki/10_decode_scope_rules.md,233,6fa7268a3c,,Article 10(3) gives vehicles designed for specific social needs until 2012.
-C0123,wiki/10_decode_scope_rules.md,235,fe0a8f6343,,"2001 and 2011 are the decoder's heuristic edges, not the legal date for every"
-C0124,wiki/10_decode_scope_rules.md,236,9e6b895abf,,vehicle. A model year is not a registration date. A car of model year 2001 can be
-C0125,wiki/10_decode_scope_rules.md,237,3235e9e63d,,"registered in 2000, and one of model year 2010 in 2011, so each edge carries a"
-C0126,wiki/10_decode_scope_rules.md,238,086254e788,,1-year fuzz.
-C0127,wiki/10_decode_scope_rules.md,241,6e15c2f3fb,,H2 guard (§10.5) caps a decoded year at 2010. A recognised euro5 or later on the
-C0128,wiki/10_decode_scope_rules.md,242,546b6892fb,NON_DOMAIN,"applied row still gives MODERN (`euro_to_horizon`, contract §6.4)."
-C0129,wiki/10_decode_scope_rules.md,248,92195e28fe,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN length gate**
-C0130,wiki/10_decode_scope_rules.md,249,1988fe807b,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN charset gate**
-C0131,wiki/10_decode_scope_rules.md,250,29d4e328f5,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN checksum gate**
-C0132,wiki/10_decode_scope_rules.md,251,566c6bcbea,,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **H1 petrol-only guard**
-C0133,wiki/10_decode_scope_rules.md,252,b0110cbf9d,,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **H2 model-year scope guard**
-C0134,wiki/10_decode_scope_rules.md,257,308f16121a,,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **H1 petrol-only guard**
-C0135,wiki/10_decode_scope_rules.md,258,c2b2f1cdf5,,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **H2 model-year scope guard**
-C0136,wiki/10_decode_scope_rules.md,259,a1826c247f,,**labs/vinlab/tests/unit/test_decoder.py::TestH1PetrolOnly.test_is_non_petrol_detects_diesel** VERIFIES **vinlab.decoder._is_non_petrol**
-C0137,wiki/10_decode_scope_rules.md,260,554cd98656,,**labs/vinlab/tests/unit/test_decoder.py::TestH2YearBounds.test_year_below_1990_raises** VERIFIES **H2 model-year scope guard**
-C0138,wiki/10_decode_scope_rules.md,264,aab6a92ba3,,- **VIN length gate** - Exactly-17-character VIN requirement. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
-C0139,wiki/10_decode_scope_rules.md,265,a4a8fdd87b,,- **VIN charset gate** - `_VIN_PATTERN` and SAE J853 character exclusion enforcement. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
-C0140,wiki/10_decode_scope_rules.md,266,1932cf7b25,,- **VIN checksum gate** - NHTSA modulo-11 validation plus the three documented bypass paths. Consumer: `vinlab.decoder.validate_vin_checksum`.
-C0141,wiki/10_decode_scope_rules.md,267,d86ae3e82e,,- **H1 petrol-only guard** - Non-petrol keyword rejection across CSV and `vref.db` fuel fields. Consumer: `vinlab.decoder._is_non_petrol`.
-C0142,wiki/10_decode_scope_rules.md,269,9ab0366ab3,,- **H2 model-year scope guard** - Inclusive 1990-2010 model-year bound. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
-C0143,wiki/10_decode_scope_rules.md,270,2dd1cd0668,,"- **_YEAR_PASSTHROUGH** - `{0, U, Z}` unknown-year passthrough set. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
-C0144,wiki/10_decode_scope_rules.md,271,f38c63c737,,"- **_TYPE_CODE_WMIS** - `{WDB, WDC, WDD, WME, W1K, W1N, VSA, WDF, WMX, 4JG, VDB}` Mercedes-Benz/smart WMIs whose numeric type code at positions 4-9 means position 10 is not a year. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
+C0082,wiki/10_decode_scope_rules.md,143,2b2f8bd1c1,,"`YearOutOfScopeError(""Year out of supported scope 1990-2010"")`. An unresolved year (`None`) is not known to be"
+C0083,wiki/10_decode_scope_rules.md,149,c58ca672bf,,"if not _YEAR_MIN <= model_year <= _YEAR_MAX:     # 1990, 2010"
+C0084,wiki/10_decode_scope_rules.md,153,2d009aa95d,,The window is the project scope (`repo/labs/comlab/wiki/04_horizon_eras.md:54`:
+C0085,wiki/10_decode_scope_rules.md,154,9262c3125f,,"petrol 1990–2010, Euro 1–5), not a VINLab-owned choice. `YearOutOfScopeError` subclasses"
+C0086,wiki/10_decode_scope_rules.md,161,0b0e3a5149,,"`# source: decoder.py — H2 year-bound guard [1990, 2010]; labs/comlab/wiki/04_horizon_eras.md:54`"
+C0087,wiki/10_decode_scope_rules.md,163,d0e24725d9,NON_DOMAIN,## 10.6 Year passthrough — no model year at position 10 {#RULE_YEAR_PASSTHROUGH}
+C0088,wiki/10_decode_scope_rules.md,165,326e35d8df,,"Three position-10 characters are treated as **placeholders, not years**: when"
+C0089,wiki/10_decode_scope_rules.md,166,8e5ea9a7be,,"`vin[9]` is one of these, `_resolve_year` returns `model_year = None`, which the H2 guard (§10.5) turns into"
+C0090,wiki/10_decode_scope_rules.md,170,5e86d823f6,,"_YEAR_PASSTHROUGH = frozenset({""0"", ""U"", ""Z""})        # decoder.py"
+C0091,wiki/10_decode_scope_rules.md,173,4d5431d46a,,"`U` and `Z` are excluded from the SAE J853 year alphabet, and `0` is unused;"
+C0092,wiki/10_decode_scope_rules.md,175,7516fefff7,,and for `VF3` and `VF7` when position 10 is a digit: position 10 carries no model year there (T-AUD-1299). In both
+C0093,wiki/10_decode_scope_rules.md,176,4cd5b368e6,NON_DOMAIN,"cases the year is unknown, so the car gets basic mode rather than the diagnosis of a guessed era."
+C0095,wiki/10_decode_scope_rules.md,178,eee949a278,,"`# source: decoder.py — _YEAR_PASSTHROUGH {0, U, Z}`"
+C0096,wiki/10_decode_scope_rules.md,180,805e08255d,,A Mercedes-Benz or smart VIN (`_TYPE_CODE_WMIS`) whose positions 4-9 are digits
+C0097,wiki/10_decode_scope_rules.md,181,cbfaa549f3,,"carries the numeric type code there and, at position 10, a code that is not a model year, so the"
+C0098,wiki/10_decode_scope_rules.md,182,3c5f8816b3,,decoder returns `model_year = None`. The North American form (letters at 4-9)
+C0099,wiki/10_decode_scope_rules.md,185,9552bc79ed,,"The set also holds the Mercedes-Benz WMIs `VSA`, `WDF`, `WMX`, `4JG` and `VDB`. In the Slovenian registry their"
+C0100,wiki/10_decode_scope_rules.md,186,4cde2aba1b,,"digit-form VINs carry ""1"" at position 10 (VSA 443 of 443, WDF 4536 of 4541, WMX 25 of 26, 4JG 2 of 2, VDB 1 of 1)."
+C0101,wiki/10_decode_scope_rules.md,187,9fdf726e0b,,"Most were first registered outside 2000-2002 (VSA 286 of 443, WDF 4458 of 4536), which the model year 2001 cannot"
+C0102,wiki/10_decode_scope_rules.md,188,66e7538f27,,"explain. A VIN registered in 2000-2002 stays ambiguous, and the decoder returns `model_year = None` for it too."
+C0103,wiki/10_decode_scope_rules.md,190,44bb1b478b,,`# source: decoder.py — _TYPE_CODE_WMIS; C:/4DApp/recheck/T-VINA-2/measure3.py; C:/4DApp/recheck/T-VINA-17/registry.py`
+C0104,wiki/10_decode_scope_rules.md,192,43c007a30f,NON_DOMAIN,## 10.7 Exception taxonomy (what each gate raises) {#RULE_EXCEPTIONS}
+C0105,wiki/10_decode_scope_rules.md,196,ca1644ca85,,"| Length ≠ 17 | `ChassisNumberError` | Probably a pre-VIN chassis/frame number, not a VIN |"
+C0106,wiki/10_decode_scope_rules.md,199,e41a640d44,,| WMI miss | `VINDecodeError` | Manufacturer prefix not in `wmi.csv` (page 11) |
+C0107,wiki/10_decode_scope_rules.md,200,d52c9032c0,,| Non-petrol fuel | `VINDecodeError` | Fuel out of scope (H1) |
+C0108,wiki/10_decode_scope_rules.md,201,87f3ca800e,,"| Year out of [1990, 2010], unknown, or an unresolved L-T cycle | `YearOutOfScopeError` (a `VINDecodeError`) | Basic mode only (H2) |"
+C0109,wiki/10_decode_scope_rules.md,209,bf1587acfa,NON_DOMAIN,## 10.8 Era from model year when the euro norm is unknown {#RULE_ERA_FROM_YEAR}
+C0110,wiki/10_decode_scope_rules.md,216,68f21ba5a6,NON_DOMAIN,"euro value, so its horizon fallback applies (LLD § 9). `euro_emission_category`"
+C0111,wiki/10_decode_scope_rules.md,217,87f0e13a93,,"is `None` (unknown; wired shows `UNKNOWN`): no Euro norm is invented, and COMLab"
+C0112,wiki/10_decode_scope_rules.md,222,0545adabc2,,1990–2000      → HORIZON_LEGACY
+C0113,wiki/10_decode_scope_rules.md,223,de511c72f3,,2001–2010      → HORIZON_ADAPTIVE
+C0114,wiki/10_decode_scope_rules.md,224,7976847176,,2011 and later → HORIZON_MODERN
+C0115,wiki/10_decode_scope_rules.md,228,c75c89a69d,NON_DOMAIN,The bands settle the overlapping edges of `repo/labs/comlab/wiki/04_horizon_eras.md`
+C0116,wiki/10_decode_scope_rules.md,229,afe4641fd3,,"(LEGACY ""pre-1997 → ~2001"", ADAPTIVE ""~2001–2011""):"
+C0117,wiki/10_decode_scope_rules.md,231,aaede2407e,,- **2001 is ADAPTIVE.** Euro 3 is compulsory for new petrol passenger cars
+C0118,wiki/10_decode_scope_rules.md,232,76d8913f83,,registered from 2001-01-01 (Directive 98/69/EC). This is the general EU
+C0119,wiki/10_decode_scope_rules.md,233,8bec9af94b,,"deadline. The directive gives a later date to passenger cars above 2,500 kg."
+C0120,wiki/10_decode_scope_rules.md,234,7e6f86eff7,,- **2011 is MODERN.** Euro 5 is compulsory for new passenger cars registered from
+C0121,wiki/10_decode_scope_rules.md,235,6e8a6240f7,,2011-01-01 (Regulation (EC) No 715/2007). This is the general EU deadline.
+C0122,wiki/10_decode_scope_rules.md,236,6fa7268a3c,,Article 10(3) gives vehicles designed for specific social needs until 2012.
+C0123,wiki/10_decode_scope_rules.md,238,fe0a8f6343,,"2001 and 2011 are the decoder's heuristic edges, not the legal date for every"
+C0124,wiki/10_decode_scope_rules.md,239,9e6b895abf,,vehicle. A model year is not a registration date. A car of model year 2001 can be
+C0125,wiki/10_decode_scope_rules.md,240,3235e9e63d,,"registered in 2000, and one of model year 2010 in 2011, so each edge carries a"
+C0126,wiki/10_decode_scope_rules.md,241,086254e788,,1-year fuzz.
+C0127,wiki/10_decode_scope_rules.md,244,6e15c2f3fb,,H2 guard (§10.5) caps a decoded year at 2010. A recognised euro5 or later on the
+C0128,wiki/10_decode_scope_rules.md,245,546b6892fb,NON_DOMAIN,"applied row still gives MODERN (`euro_to_horizon`, contract §6.4)."
+C0129,wiki/10_decode_scope_rules.md,251,92195e28fe,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN length gate**
+C0130,wiki/10_decode_scope_rules.md,252,1988fe807b,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN charset gate**
+C0131,wiki/10_decode_scope_rules.md,253,29d4e328f5,NON_DOMAIN,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **VIN checksum gate**
+C0132,wiki/10_decode_scope_rules.md,254,566c6bcbea,,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **H1 petrol-only guard**
+C0133,wiki/10_decode_scope_rules.md,255,b0110cbf9d,,**VINWIKI-10-DECODE_SCOPE_RULES** DESCRIBES **H2 model-year scope guard**
+C0134,wiki/10_decode_scope_rules.md,260,308f16121a,,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **H1 petrol-only guard**
+C0135,wiki/10_decode_scope_rules.md,261,c2b2f1cdf5,,**vinlab.decoder.RobustVINDecoder.decode_vin_payload** CONSUMES **H2 model-year scope guard**
+C0136,wiki/10_decode_scope_rules.md,262,a1826c247f,,**labs/vinlab/tests/unit/test_decoder.py::TestH1PetrolOnly.test_is_non_petrol_detects_diesel** VERIFIES **vinlab.decoder._is_non_petrol**
+C0137,wiki/10_decode_scope_rules.md,263,554cd98656,,**labs/vinlab/tests/unit/test_decoder.py::TestH2YearBounds.test_year_below_1990_raises** VERIFIES **H2 model-year scope guard**
+C0138,wiki/10_decode_scope_rules.md,267,aab6a92ba3,,- **VIN length gate** - Exactly-17-character VIN requirement. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
+C0139,wiki/10_decode_scope_rules.md,268,a4a8fdd87b,,- **VIN charset gate** - `_VIN_PATTERN` and SAE J853 character exclusion enforcement. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
+C0140,wiki/10_decode_scope_rules.md,269,1932cf7b25,,- **VIN checksum gate** - NHTSA modulo-11 validation plus the three documented bypass paths. Consumer: `vinlab.decoder.validate_vin_checksum`.
+C0141,wiki/10_decode_scope_rules.md,270,d86ae3e82e,,- **H1 petrol-only guard** - Non-petrol keyword rejection across CSV and `vref.db` fuel fields. Consumer: `vinlab.decoder._is_non_petrol`.
+C0142,wiki/10_decode_scope_rules.md,272,9ab0366ab3,,- **H2 model-year scope guard** - Inclusive 1990-2010 model-year bound. Consumer: `vinlab.decoder.RobustVINDecoder.decode_vin_payload`.
+C0143,wiki/10_decode_scope_rules.md,273,2dd1cd0668,,"- **_YEAR_PASSTHROUGH** - `{0, U, Z}` unknown-year passthrough set. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
+C0144,wiki/10_decode_scope_rules.md,274,f38c63c737,,"- **_TYPE_CODE_WMIS** - `{WDB, WDC, WDD, WME, W1K, W1N, VSA, WDF, WMX, 4JG, VDB}` Mercedes-Benz/smart WMIs whose numeric type code at positions 4-9 means position 10 is not a year. Consumer: `vinlab.decoder.RobustVINDecoder._resolve_year`."
 C0145,wiki/11_engine_resolution.md,25,ff59be973a,NON_DOMAIN,"source: ""labs/vinlab/wiki/11_engine_resolution.md"""
 C0146,wiki/11_engine_resolution.md,28,62366e55a3,NON_DOMAIN,date: 2026-06-12
 C0147,wiki/11_engine_resolution.md,29,0576df8ae5,,"companion_docset: ""docs/ (HLD §5–6, DLD); VINlookup.md; decypher.md"""
@@ -326,3 +325,5 @@ C0324,wiki/11_engine_resolution.md,189,6f5f4cc470,,| `STRESS_MAX` | 5000 | `vinl
 C0325,wiki/11_engine_resolution.md,190,62fc2dea1f,,| `STRESS_DEFAULT` | 3750 | `vinlab/overlay/stress_rpm.py:14` | no primary source; set by design (T-AUD-751) |
 C0326,wiki/11_engine_resolution.md,191,d2845caabf,,| `rated_rpm` upper bound of the 0.75 x rated band | 5000 | `vinlab/overlay/stress_rpm.py:30` | no primary source; set by design (T-AUD-751) |
 C0327,wiki/11_engine_resolution.md,192,31b2ae6e79,,| `rated_rpm` upper bound of the fixed 3750 band | 7500 | `vinlab/overlay/stress_rpm.py:32` | no primary source; set by design (T-AUD-751) |
+C0328,wiki/10_decode_scope_rules.md,157,3897df4696,,A year code `L` to `T` repeats every 30 years (1990-1996 or 2020-2026). The decoder keeps the older year only when the
+C0329,wiki/10_decode_scope_rules.md,174,f0f0889a46,,"manufacturers assign them to non-year-coded market variants. The same holds for the WMIs `VF1`, `WF0` and `UU1`,"

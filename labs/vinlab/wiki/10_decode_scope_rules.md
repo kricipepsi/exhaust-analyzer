@@ -140,37 +140,40 @@ rejected whichever source first reveals it.
 
 VINLab supports model years **1990 through 2010 inclusive**. When a year is
 resolved (see page 11 for *how*), a value outside that closed window raises
-`VINDecodeError("Year out of supported scope 1990-2010")`.
+`YearOutOfScopeError("Year out of supported scope 1990-2010")`. An unresolved year (`None`) is not known to be
+inside the window, so it raises `YearOutOfScopeError` too (T-AUD-858).
 
 ```
-if model_year is not None and not _YEAR_MIN <= model_year <= _YEAR_MAX:     # 1990, 2010
-    raise VINDecodeError(f"Year out of supported scope {_YEAR_MIN}-{_YEAR_MAX}")     # decoder.py
+if model_year is None:
+    raise YearOutOfScopeError(f"Model year unknown; supported scope is {_YEAR_MIN}-{_YEAR_MAX}")
+if not _YEAR_MIN <= model_year <= _YEAR_MAX:     # 1990, 2010
+    raise YearOutOfScopeError(f"Year out of supported scope {_YEAR_MIN}-{_YEAR_MAX}")     # decoder.py
 ```
 
 The window is the project scope (`repo/labs/comlab/wiki/04_horizon_eras.md:54`:
-petrol 1990–2010, Euro 1–5), not a VINLab-owned choice. Note the guard fires only
-when the year is **known** — an unresolved year (next section) is *unknown, not
-out of scope*, and is allowed through with reduced confidence.
+petrol 1990–2010, Euro 1–5), not a VINLab-owned choice. `YearOutOfScopeError` subclasses
+`VINDecodeError`; the car is still diagnosed, in basic mode only (operator ruling 2026-12-08, T-AUD-257).
+
+A year code `L` to `T` repeats every 30 years (1990-1996 or 2020-2026). The decoder keeps the older year only when the
+applied engine reference (a vref.db row, applied only inside its year window) covers it; with no applied row it raises
+`YearOutOfScopeError("Unresolved model-year cycle")` (T-AUD-1331).
 
 `# source: decoder.py — H2 year-bound guard [1990, 2010]; labs/comlab/wiki/04_horizon_eras.md:54`
 
-## 10.6 Year passthrough — unknown is not an error {#RULE_YEAR_PASSTHROUGH}
+## 10.6 Year passthrough — no model year at position 10 {#RULE_YEAR_PASSTHROUGH}
 
 Three position-10 characters are treated as **placeholders, not years**: when
-`vin[9]` is one of these, the decoder returns `model_year = None` (and no
-confidence flag from this step) rather than rejecting the VIN:
+`vin[9]` is one of these, `_resolve_year` returns `model_year = None`, which the H2 guard (§10.5) turns into
+`YearOutOfScopeError` (basic mode):
 
 ```
 _YEAR_PASSTHROUGH = frozenset({"0", "U", "Z"})        # decoder.py
 ```
 
 `U` and `Z` are excluded from the SAE J853 year alphabet, and `0` is unused;
-manufacturers assign them to non-year-coded market variants. Distinguishing
-*unknown* (`None`, allowed) from *out-of-scope* (a real year outside 1990–2010,
-rejected by §10.5) is deliberate — it keeps a decodable VIN with an unstamped year
-in scope at `PARTIAL`/`HIGH` rather than throwing it away. The downstream
-confidence grade is page-04 / VIN_VOCABULARY territory; this page only owns the
-passthrough set itself.
+manufacturers assign them to non-year-coded market variants. The same holds for the WMIs `VF1`, `WF0` and `UU1`,
+and for `VF3` and `VF7` when position 10 is a digit: position 10 carries no model year there (T-AUD-1299). In both
+cases the year is unknown, so the car gets basic mode rather than the diagnosis of a guessed era.
 
 `# source: decoder.py — _YEAR_PASSTHROUGH {0, U, Z}`
 
@@ -195,7 +198,7 @@ explain. A VIN registered in 2000-2002 stays ambiguous, and the decoder returns 
 | Checksum fail (no bypass) | `VINDecodeError` | Check digit does not validate |
 | WMI miss | `VINDecodeError` | Manufacturer prefix not in `wmi.csv` (page 11) |
 | Non-petrol fuel | `VINDecodeError` | Fuel out of scope (H1) |
-| Year out of [1990, 2010] | `VINDecodeError` | Model year out of supported scope (H2) |
+| Year out of [1990, 2010], unknown, or an unresolved L-T cycle | `YearOutOfScopeError` (a `VINDecodeError`) | Basic mode only (H2) |
 
 `ChassisNumberError` subclasses `VINDecodeError`, so a caller that only catches the
 base class still handles wrong-length input; one that wants the distinction catches

@@ -3,7 +3,7 @@
 Adaptive VIN decoder implementing:
   - NHTSA modulo-11 checksum validation with European legacy bypass
   - Low-volume manufacturer rule (SAE J853, vin[2] == '9')
-  - Model year from vin[9] within the 1990-2010 scope (L is 1990)
+  - Model year from vin[9] within the 1990-2010 scope (L-T need an applied engine reference)
   - Two-path engine resolution (vds_full / pos_8_only fallback)
   - vref.db tech-mask + CoC overlay
   - H1 petrol-only guard, H2 1990-2010 year bound
@@ -890,8 +890,9 @@ class RobustVINDecoder:
         These return None — year unknown, not an error.
 
         A year code repeats every 30 years. Within the 1990-2010 scope each code
-        has at most one year (L is 1990, never 2020). A code with no in-scope
-        year returns its first candidate, which the H2 gate refuses.
+        has at most one year; for L-T (1990-1996 or 2020-2026) decode_vin_payload
+        keeps it only when an applied vref.db row covers it (T-AUD-1331). A code
+        with no in-scope year returns its first candidate, which the H2 gate refuses.
         """
         year_char = vin[9]
         if year_char in _YEAR_PASSTHROUGH or vin[:3] in {"VF1", "WF0", "UU1"}:
