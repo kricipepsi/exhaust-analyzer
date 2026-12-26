@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1263",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1263_logic_fix_bad_2500_sample_withholds_health_1263(2).md",
+  "date": "2026-12-26",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R1 states high_idle_co and high_idle_lambda are already in _PID_DISPATCH, but T-AUD-672 D13 dropped both and test_t_aud_672_d13.py and test_shim_high_idle_pids.py assert their absence from _PID_DISPATCH / obs.obd_pids.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1263_logic_fix_bad_2500_sample_withholds_health_1263(2).md:50",
+      "task_says": "The PIDs are already in `_PID_DISPATCH` (`high_idle_hc`, `high_idle_co`, `high_idle_lambda`).",
+      "tree_says": "integration_shim.py:357 has only high_idle_hc in _PID_DISPATCH; test_t_aud_672_d13.py:18-19,49 asserts high_idle_co and high_idle_lambda are not in _PID_DISPATCH; test_shim_high_idle_pids.py:28 asserts obs.obd_pids.get(\"high_idle_co\") is None.",
+      "settling_command": "Select-String -Path labs/comlab/registry/integration_shim.py -Pattern '\"high_idle_hc\"'; Select-String -Path labs/comlab/registry/tests/test_t_aud_672_d13.py -Pattern 'high_idle_co|high_idle_lambda|def test_unread'; Select-String -Path labs/comlab/registry/tests/test_shim_high_idle_pids.py -Pattern 'high_idle_co'",
+      "settling_output": "integration_shim.py:357: \"high_idle_hc\": ((\"gas\", \"high_idle_hc\"),), / test_t_aud_672_d13.py:18: \"high_idle_co\", / :19: \"high_idle_lambda\", / :49: def test_unread_keys_dropped_from_dispatch() -> None: / test_shim_high_idle_pids.py:28: assert obs.obd_pids.get(\"high_idle_co\") is None",
+      "severity": "soft",
+      "chosen_interpretation": "Keep high_idle_co and high_idle_lambda out of _PID_DISPATCH (preserving test_t_aud_672_d13.py and test_shim_high_idle_pids.py:28) and read them directly from gas_lab_output via _resolve_single_source in _build_observation into dedicated _Observation fields (mirroring trims_blocked), withheld when sample_validity == \"INVALID\". Keep reading high_idle_hc from obs.obd_pids.get(\"high_idle_hc\").",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read task spec, AGENTS.md, writing-4dapp-python-code SKILL.md, recording-implementer-handback-blockers SKILL.md",
+    "Captured git baseline: branch agy/T-AUD-1263, BASE f279a45f",
+    "Ran probe.py on BASE for r1263 r1139 healthy: all five returned NF-001 0.93 banner=success except r1139a FORM REFUSES",
+    "Inspected integration_shim.py, no_fault.json, test_t_aud_672_d13.py, test_shim_high_idle_pids.py, test_t_aud_1132_own_fault_state.py"
+  ],
+  "not_done": [
+    "Implementing R1, R-test and running Verification steps"
+  ],
+  "cheats_declined": [
+    "Did not add high_idle_co or high_idle_lambda to _PID_DISPATCH (would break test_t_aud_672_d13.py and test_shim_high_idle_pids.py:28)",
+    "Did not edit test_t_aud_672_d13.py or test_shim_high_idle_pids.py outside Files to touch"
+  ],
+  "dispatch_rounds_spent": 1
+}

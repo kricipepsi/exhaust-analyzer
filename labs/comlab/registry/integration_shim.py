@@ -332,6 +332,8 @@ class _Observation(BaseModel):
     dtc_routing_tags: list[DTCRoutingTag] = Field(default_factory=list)
     obd_pids: dict[str, float | None] = Field(default_factory=dict)
     trims_blocked: bool = False  # consumer: _trims_contradict_health
+    high_idle_co: float | None = None  # consumer: _high_idle_signs (T-AUD-1263)
+    high_idle_lambda: float | None = None  # consumer: _high_idle_signs (T-AUD-1263)
 
 
 # =============================================================================
@@ -718,6 +720,9 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
     }
     obd = payload.get("obd_live_data")
     trims_blocked = isinstance(obd, dict) and bool(obd) and (_trims_blocked(obd) or _open_loop(obd))
+    gas_valid = sample_validity != "INVALID"
+    high_idle_co = _resolve_single_source(payload, "gas", "high_idle_co") if gas_valid else None
+    high_idle_lambda = _resolve_single_source(payload, "gas", "high_idle_lambda") if gas_valid else None
 
     return _Observation(
         chemistry_state=chemistry_state,
@@ -728,6 +733,8 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         dtc_routing_tags=dtc_routing_tags,
         obd_pids=obd_pids,
         trims_blocked=trims_blocked,
+        high_idle_co=high_idle_co,
+        high_idle_lambda=high_idle_lambda,
     )
 
 
@@ -1190,8 +1197,56 @@ def _trims_contradict_health(obs: _Observation) -> bool:
     )
 
 
-def _health_contradicted(obs: _Observation) -> bool:
-    """A pending code, the MIL on, a stored, pending or permanent count above zero or a failed monitor (T-AUD-1129)."""
+_HighIdleLimits = tuple[float | None, float | None, float | None, float | None]
+_NO_HIGH_IDLE_LIMITS: _HighIdleLimits = (None, None, None, None)
+
+
+def _nf001_high_idle_limits(rules: list[Rule]) -> _HighIdleLimits:
+    """Return NF-001's ``(hc_max, co_max, lambda_low, lambda_high)`` from its ``obd_evidence`` rows (T-AUD-1263)."""
+    # Match FaultFamily.NO_FAULT (only NF-001 in no_fault.json) to mirror _vpwr_gate / block_test_bad
+    # and keep shim_conditions in no_fault.json aligned (test_t_aud_1116_shim_conditions_named.py).
+    nf001 = next((r for r in rules if r.fault_family is FaultFamily.NO_FAULT), None)
+    if nf001 is None:
+        return _NO_HIGH_IDLE_LIMITS
+    by_pid = {ev.pid: ev for ev in nf001.obd_evidence}
+    hc_ev = by_pid.get("hc")
+    co_ev = by_pid.get("co")
+    lam_ev = by_pid.get("obd_lambda")
+    return (
+        hc_ev.value if hc_ev is not None else None,
+        co_ev.value if co_ev is not None else None,
+        lam_ev.range_low if lam_ev is not None else None,
+        lam_ev.range_high if lam_ev is not None else None,
+    )
+
+
+def _high_idle_signs(
+    obs: _Observation,
+    high_idle_limits: _HighIdleLimits = _NO_HIGH_IDLE_LIMITS,
+) -> tuple[str, ...]:
+    """Return 2500 rpm gas signs outside NF-001's own limits; a missing value is no sign (T-AUD-1263)."""
+    hc_max, co_max, lam_low, lam_high = high_idle_limits
+    signs: list[str] = []
+    hi_hc = obs.obd_pids.get("high_idle_hc")
+    if hi_hc is not None and hc_max is not None and hi_hc > hc_max:
+        signs.append(f"a 2500 rpm sample of HC {_count_text(hi_hc)} ppm")
+    hi_co = obs.high_idle_co
+    if hi_co is not None and co_max is not None and hi_co > co_max:
+        signs.append(f"a 2500 rpm sample of CO {_count_text(hi_co)} %")
+    hi_lam = obs.high_idle_lambda
+    if hi_lam is not None and (
+        (lam_low is not None and hi_lam < lam_low) or (lam_high is not None and hi_lam > lam_high)
+    ):
+        signs.append(f"a 2500 rpm lambda of {_count_text(hi_lam)}")
+    return tuple(signs)
+
+
+def _health_contradicted(
+    obs: _Observation,
+    high_idle_limits: _HighIdleLimits = _NO_HIGH_IDLE_LIMITS,
+) -> bool:
+    """A pending code, the MIL on, a stored, pending or permanent count above zero, a failed monitor (T-AUD-1129),
+    low loaded supply (T-AUD-1127), C3/overheat gates (T-AUD-1132), or a bad 2500 rpm gas sample (T-AUD-1263)."""
     if obs.pending_dtcs or obs.active_mil is True:
         return True
     pids = obs.obd_pids
@@ -1207,7 +1262,9 @@ def _health_contradicted(obs: _Observation) -> bool:
     if any(_c3_ef_gates(obs).values()):  # T-AUD-1132: app's own C3 electrical-reference gates
         return True
     ect = pids.get("ect_c")
-    return ect is not None and ect > _OVERHEAT_DEFINITIVE_C
+    if ect is not None and ect > _OVERHEAT_DEFINITIVE_C:
+        return True
+    return bool(_high_idle_signs(obs, high_idle_limits))
 
 
 def _count_text(n: float) -> str:
@@ -1215,8 +1272,11 @@ def _count_text(n: float) -> str:
     return str(int(n)) if float(n).is_integer() else f"{n:g}"
 
 
-def _open_signs(obs: _Observation) -> tuple[str, ...]:
-    """T-AUD-1259: the open signs of ``_health_contradicted`` (T-AUD-1129), in words, for the no-rule text."""
+def _open_signs(
+    obs: _Observation,
+    high_idle_limits: _HighIdleLimits = _NO_HIGH_IDLE_LIMITS,
+) -> tuple[str, ...]:
+    """T-AUD-1259: the open signs of ``_health_contradicted`` (T-AUD-1129, T-AUD-1263), in words, for the no-rule text."""
     signs: list[str] = []
     if obs.pending_dtcs:
         signs.append("pending code " + ", ".join(obs.pending_dtcs))
@@ -1250,16 +1310,20 @@ def _open_signs(obs: _Observation) -> tuple[str, ...]:
     ect = pids.get("ect_c")
     if ect is not None and ect > _OVERHEAT_DEFINITIVE_C:
         signs.append(f"a coolant temperature of {_count_text(ect)} C")
+    signs.extend(_high_idle_signs(obs, high_idle_limits))
     return tuple(signs)
 
 
-def _reads_healthy(obs: _Observation) -> bool:
+def _reads_healthy(
+    obs: _Observation,
+    high_idle_limits: _HighIdleLimits = _NO_HIGH_IDLE_LIMITS,
+) -> bool:
     """T-AUD-1094: healthy gas with no stored code, no MIL and no compensating trim; anything less is unknown."""
     return (
         obs.chemistry_state is ChemistryState.NORMAL_OPERATION
         and not (obs.dtcs or obs.pending_dtcs or obs.permanent_dtcs or obs.active_mil)
         and not _trims_contradict_health(obs)
-        and not _health_contradicted(obs)
+        and not _health_contradicted(obs, high_idle_limits)
     )
 
 
@@ -1272,7 +1336,9 @@ def _has_signal_evidence(rule: Rule, obs: _Observation) -> bool:
 
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
-    if rule.rule_id == "NF-001" and (_trims_contradict_health(obs) or _health_contradicted(obs)):
+    if rule.rule_id == "NF-001" and (
+        _trims_contradict_health(obs) or _health_contradicted(obs, _nf001_high_idle_limits([rule]))
+    ):
         return None
     # T-AUD-1137 / T-AUD-1282: a stored code alone names no located fault without chemistry or OBD signal evidence
     if (
@@ -2044,6 +2110,7 @@ class RegistryV2Router:
 
         non_starter_gate = _non_starter_gate(payload)
         block_test_bad = _block_test_positive(payload)  # T-AUD-1281
+        nf001_limits = _nf001_high_idle_limits(self._rules)  # T-AUD-1263
         scored: list[tuple[Rule, float]] = []
         pruned_rules: list[dict[str, str]] = []
         for rule in self._rules:
@@ -2135,9 +2202,9 @@ class RegistryV2Router:
             reported,
             payload,
             non_starter_gate,
-            _reads_healthy(obs) and not rail_bad and not block_test_bad,
+            _reads_healthy(obs, nf001_limits) and not rail_bad and not block_test_bad,
             stored_codes,
-            _open_signs(obs)
+            _open_signs(obs, nf001_limits)
             + ((_RAIL_SIGN,) if rail_bad else ())
             + ((_BLOCK_TEST_SIGN,) if block_test_bad else ()),
         )
