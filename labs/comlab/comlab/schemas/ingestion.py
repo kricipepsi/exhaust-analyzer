@@ -181,7 +181,7 @@ class GasLabPayload(BaseModel):
 
     chemical_state: str
     gas_co: float = Field(..., ge=0.0, le=15.0)  # wiki: 02_lab_input_contract.md §1
-    gas_hc: int = Field(..., ge=0, le=20000)  # wiki: 02_lab_input_contract.md §1
+    gas_hc: int = Field(..., ge=0, le=30000)  # wiki: 02_lab_input_contract.md §1
     gas_co2: float = Field(..., ge=0.0, le=22.0)  # wiki: 02_lab_input_contract.md §1 — added v1.1, 2026-05-19
     gas_o2: float = Field(..., ge=0.0, le=22.0)  # wiki: 02_lab_input_contract.md §1
     gas_nox: int = Field(..., ge=0, le=5000)  # wiki: 02_lab_input_contract.md §1 — added v1.1, 2026-05-19
@@ -192,7 +192,7 @@ class GasLabPayload(BaseModel):
     )  # vocab: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ;
        # consumer: perception_contradiction.select_perception_lambda (T-FX-7 no-OBD path)
     high_idle_hc: int | None = Field(
-        default=None, ge=0, le=20000  # wiki: 02_lab_input_contract.md §1
+        default=None, ge=0, le=30000  # wiki: 02_lab_input_contract.md §1
     )  # planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_co: float | None = Field(
         default=None, ge=0.0, le=15.0  # wiki: 02_lab_input_contract.md §1
@@ -476,7 +476,7 @@ class SecondOperatingPointFrame(BaseModel):
     longft1: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: delta-relations/01
 
     # -- Δgas channel (delta-relations/07); bounds mirror GasLabPayload --
-    gas_hc: int | None = Field(default=None, ge=0, le=20000)  # wiki: delta-relations/07
+    gas_hc: int | None = Field(default=None, ge=0, le=30000)  # wiki: delta-relations/07
     gas_co: float | None = Field(default=None, ge=0.0, le=15.0)  # wiki: delta-relations/07
     gas_co2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07
     gas_o2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07

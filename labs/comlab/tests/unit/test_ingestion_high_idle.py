@@ -51,7 +51,7 @@ def test_gaslab_payload_backward_compatibility() -> None:
     "field,bad_value",
     [
         ("high_idle_hc", -1),
-        ("high_idle_hc", 20001),
+        ("high_idle_hc", 30001),
         ("high_idle_co", -0.1),
         ("high_idle_co", 15.1),
         ("high_idle_lambda", 0.49),

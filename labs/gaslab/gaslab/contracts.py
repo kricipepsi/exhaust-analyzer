@@ -168,7 +168,7 @@ class GasReading:
 
         Source: ``GAS_VOCABULARY §2`` range column.
         """
-        if not (0 <= self.hc <= 20_000):  # vocab: GAS_VOCABULARY §2
+        if not (0 <= self.hc <= 30_000):  # vocab: GAS_VOCABULARY §2
             raise ValueError(f"gas_hc out of range: {self.hc}")
         if not (0.0 <= self.co <= 15.0):  # vocab: GAS_VOCABULARY §2
             raise ValueError(f"gas_co out of range: {self.co}")
@@ -195,7 +195,7 @@ class GasLabPayload(BaseModel):
 
     chemical_state: ChemicalSignature
     gas_co: float = Field(..., ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2
-    gas_hc: int = Field(..., ge=0, le=20_000)  # vocab: GAS_VOCABULARY §2
+    gas_hc: int = Field(..., ge=0, le=30_000)  # vocab: GAS_VOCABULARY §2
     gas_co2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2
     gas_o2: float = Field(..., ge=0.0, le=22.0)  # vocab: GAS_VOCABULARY §2
     gas_nox: int = Field(..., ge=0, le=5_000)  # vocab: GAS_VOCABULARY §2
@@ -206,7 +206,7 @@ class GasLabPayload(BaseModel):
     )  # wiki: 04_inter_gas_grammar_validity_gates.md §4.15 — vocab: GAS_VOCABULARY §2/§6 — optional directly-measured analyser λ;
        # consumer: COMLab perception-contradiction detector (T-FX-7 no-OBD path)
     high_idle_hc: int | None = Field(
-        default=None, ge=0, le=20_000
+        default=None, ge=0, le=30_000
     )  # wiki: 01_role_boundaries_dna_ingestion.md §1.5 — planning/OilburnCases.md §P_NEW_11/§P_NEW_13 (PCV/turbo); consumer: R3b PID resolver
     high_idle_co: float | None = Field(
         default=None, ge=0.0, le=15.0

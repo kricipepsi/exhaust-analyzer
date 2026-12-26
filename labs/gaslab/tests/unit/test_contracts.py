@@ -114,7 +114,7 @@ def test_gas_reading_rejects_missing_nox() -> None:
     "field,value",
     [
         ("hc", -1),
-        ("hc", 20_001),
+        ("hc", 30_001),
         ("co", -0.1),
         ("co", 15.1),
         ("co2", -0.1),

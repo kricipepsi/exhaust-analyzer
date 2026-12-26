@@ -67,7 +67,7 @@ The tailpipe chemistry; `chemical_state` is the **primary route key** into the f
 |---|---|---|---|
 | `chemical_state` | Enum (34 values, v2.1) | — | primary route key into the registry; see GAS_VOCABULARY §3/§21 |
 | `lambda_chem` | float | 0.5–2.5 | Brettschneider equivalence ratio; λ<0.97 rich, >1.03 lean. **Ground truth** for perception-vs-truth. |
-| `gas_hc` | int ppm | 0–20000 | unburned HC; >120 ppm at idle = misfire/oil trace |
+| `gas_hc` | int ppm | 0–30000 | unburned HC; >120 ppm at idle = misfire/oil trace |
 | `gas_co` | float % | 0–15 | CO; >1.5 % = rich |
 | `gas_co2` | float % | 0–22 | combustion-efficiency proxy; <13 % = deficit |
 | `gas_o2` | float % | 0–22 | free O₂; >4 % = severe lean or air leak |

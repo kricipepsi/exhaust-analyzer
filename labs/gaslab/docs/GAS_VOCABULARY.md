@@ -543,14 +543,14 @@ class GasLabPayload(BaseModel):
     """Output fragment GASLab hands to COMLab."""
     chemical_state:  ChemicalSignature
     gas_co:          float = Field(..., ge=0.0, le=15.0)
-    gas_hc:          int   = Field(..., ge=0,  le=20_000)
+    gas_hc:          int   = Field(..., ge=0,  le=30_000)
     gas_co2:         float = Field(..., ge=0.0, le=22.0)
     gas_o2:          float = Field(..., ge=0.0, le=22.0)
     gas_nox:         int   = Field(..., ge=0,  le=5_000)
     lambda_chem:     float = Field(..., ge=0.5, le=2.5)
     sample_validity: SampleValidity
     lambda_measured: float | None = Field(default=None, ge=0.5, le=2.0)  # optional directly-measured analyser λ
-    high_idle_hc:     Optional[int]   = Field(default=None, ge=0, le=20_000)
+    high_idle_hc:     Optional[int]   = Field(default=None, ge=0, le=30_000)
     high_idle_co:     Optional[float] = Field(default=None, ge=0.0, le=15.0)
     high_idle_co2:    Optional[float] = Field(default=None, ge=0.0, le=22.0)
     high_idle_o2:     Optional[float] = Field(default=None, ge=0.0, le=22.0)

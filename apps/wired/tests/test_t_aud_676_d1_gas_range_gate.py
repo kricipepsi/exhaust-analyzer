@@ -21,7 +21,7 @@ _HIGH = {"hc_high": 60, "co_high": 0.2, "co2_high": 14.9, "o2_high": 0.2, "nox_h
 @pytest.mark.parametrize(
     ("over", "named"),
     [
-        ({"hc": 25000}, "gas_hc"),  # GasReading 0..20000 ppm
+        ({"hc": 35000}, "gas_hc"),  # GasReading 0..30000 ppm (T-AUD-1307)
         ({"o2": -1.0}, "gas_o2"),
         ({**_HIGH, "co_high": 20.0}, "gas_co"),  # the high-idle set is checked too
         ({"lambda_measured": 2.5}, "lambda_measured"),  # GASLab GasLabPayload 0.5..2.0
