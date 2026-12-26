@@ -124,7 +124,7 @@ C0122,wiki/02_lab_input_contract.md,58,9292649175,NON_DOMAIN,Stage B (`fault_atl
 C0123,wiki/02_lab_input_contract.md,62,aec111b8bf,NON_DOMAIN,## 1. GASLab — `GasLabPayload` {#CONCEPT_GAS_INPUT}
 C0124,wiki/02_lab_input_contract.md,68,c36d4dc81a,,"| `chemical_state` | Enum (34 values, v2.1) | — | primary route key into the registry; see GAS_VOCABULARY §3/§21 |"
 C0125,wiki/02_lab_input_contract.md,69,799160927e,,"| `lambda_chem` | float | 0.5–2.5 | Brettschneider equivalence ratio; λ<0.97 rich, >1.03 lean. **Ground truth** for perception-vs-truth. |"
-C0126,wiki/02_lab_input_contract.md,70,6fed6483cb,,| `gas_hc` | int ppm | 0–20000 | unburned HC; >120 ppm at idle = misfire/oil trace |
+C0126,wiki/02_lab_input_contract.md,70,7920636203,,| `gas_hc` | int ppm | 0–30000 | unburned HC; >120 ppm at idle = misfire/oil trace |
 C0127,wiki/02_lab_input_contract.md,71,d11419d81d,,| `gas_co` | float % | 0–15 | CO; >1.5 % = rich |
 C0128,wiki/02_lab_input_contract.md,72,29029a4bc3,,| `gas_co2` | float % | 0–22 | combustion-efficiency proxy; <13 % = deficit |
 C0129,wiki/02_lab_input_contract.md,73,1a439db3ea,,| `gas_o2` | float % | 0–22 | free O₂; >4 % = severe lean or air leak |

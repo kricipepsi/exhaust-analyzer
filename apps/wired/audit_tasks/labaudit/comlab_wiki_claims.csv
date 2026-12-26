@@ -59,7 +59,7 @@ CW0057,C0124,wiki/02_lab_input_contract.md,68,ChemicalSignature enum size,34,cou
 CW0058,C0125,wiki/02_lab_input_contract.md,69,lambda_chem envelope,0.5–2.5,-,"derived lambda, payload range",INTERNAL_PARAMETER,W1191,
 CW0059,C0125,wiki/02_lab_input_contract.md,69,lambda rich threshold,< 0.97,-,Brettschneider equivalence ratio,DIAGNOSTIC_THRESHOLD,W0112,
 CW0060,C0125,wiki/02_lab_input_contract.md,69,lambda lean threshold,> 1.03,-,Brettschneider equivalence ratio,DIAGNOSTIC_THRESHOLD,W0111,
-CW0061,C0126,wiki/02_lab_input_contract.md,70,gas_hc envelope,0–20000,ppm,payload range,ANALYSER_SPEC,W0060,
+CW0061,C0126,wiki/02_lab_input_contract.md,70,gas_hc envelope,0–30000,ppm,payload range,ANALYSER_SPEC,W0060,
 CW0062,C0126,wiki/02_lab_input_contract.md,70,HC misfire/oil threshold,> 120,ppm,idle,DIAGNOSTIC_THRESHOLD,,differs from W0177 (≤ 50 ppm)
 CW0063,C0127,wiki/02_lab_input_contract.md,71,gas_co envelope,0–15,% vol,payload range,ANALYSER_SPEC,W0061,
 CW0064,C0127,wiki/02_lab_input_contract.md,71,CO rich threshold,> 1.5,% vol,RICH_MIXTURE,DIAGNOSTIC_THRESHOLD,W0408,
