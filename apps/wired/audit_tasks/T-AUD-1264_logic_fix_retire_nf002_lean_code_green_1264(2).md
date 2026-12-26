@@ -33,7 +33,7 @@ on branch `audit-T-AUD-fixes-20261211`, which already exists.
 - **Skills:** `C:/4DApp/.claude/skills/writing-4dapp-python-code/SKILL.md`.
 
 ### Goal ###
-NF-002 ("No fault found: clean combustion despite a lean fault code") gives a green verdict to a car with a stored P0171, with the MIL on, and with an LTFT of +15 % (P1; survey `apps/wired/audit_tasks/surveys/T-AUD-1131_nf002_lean_code.md`). A stored lean code is a fault the idle gas cannot clear. After the row NF-002 is gone; a lone P0171 on clean gas falls to the no-rule text that names the code (LC-001 needs its own signal since T-AUD-1279). Done is `### Verification ###` as expected.
+NF-002 ("No fault found: clean combustion despite a lean fault code") gives a green verdict to a car with a stored P0171, with the MIL on, and with an LTFT of +15 % (P1; survey `apps/wired/audit_tasks/surveys/T-AUD-1131_nf002_lean_code.md`). A stored lean code is a fault the idle gas cannot clear. After the row NF-002 is gone; a lone P0171 on clean gas falls to the no-rule text that names the code (LC-001 needs its own signal since T-AUD-1282). Done is `### Verification ###` as expected.
 
 ### Pinned values ###
 | id | value | population | command |
@@ -51,7 +51,7 @@ NF-002 ("No fault found: clean combustion despite a lean fault code") gives a gr
 - **R2 Shim.** In `labs/comlab/registry/integration_shim.py` drop `"NF-002"` from the two `rule.rule_id in ["NF-001", "NF-002"]` lists (C6 decisive and C9 health branches). Comments that name NF-002 as history stay.
 - **R3 Tests that pin NF-002.** Measured on a copy without NF-002 (sidecar): 11 comlab failures in `registry/tests/test_integration_shim.py`, `test_no_fault_rules.py`, `test_t_aud_110_override_dtc_gating.py`, `test_t_aud_1116_shim_conditions_named.py`, `test_t_aud_776_d1_nf_only_codes.py`, `tests/unit/test_t_aud_24e_no_fault_window.py`, `tests/test_t_aud_95_g14_align.py`; plus `test_t_aud_364_ceiling.py` and the v7 tests `test_c6_sensor_dynamics.py` and `test_oracle_repin.py` name it. A test that asserts NF-002 fires is deleted; a test that uses NF-002 only as a stand-in no-fault rule uses NF-001; a count of rules or rule files moves by one. Never weaken an assertion about NF-001.
 - **R4 Oracles.** In `apps/wired/v7/data/cases_petrol_v7.csv` the rows `CSV-068` and `YAML-CSV68` expect `no_fault` / `NF-002`. Set them to what the corrected engine reports for a lone P0171 on clean gas (an abstain that names the code); take the field values from the run, keep `expected_state` `insufficient_evidence`, and name T-AUD-1264 in `oracle_source_ref` if the column takes text. `test_oracle_repin.py` line 163 accepts only NF-001/NF-002 for a `no_fault` oracle: make it accept NF-001 only.
-- **R5 Precondition.** T-AUD-1279 is accepted (`"LC-001"` is in `_CODE_ALONE_NOT_ENOUGH`). If not, hand back (d): without it a lone P0171 moves to LC-001 1.00 "unmetered air".
+- **R5 Precondition.** T-AUD-1282 is accepted (`"LC-001"` is in `_CODE_ALONE_NOT_ENOUGH`). If not, hand back (d): without it a lone P0171 moves to LC-001 1.00 "unmetered air".
 - **R-test.** New file `repo/labs/comlab/registry/tests/test_t_aud_1264_nf002_retired.py`. NEW: the rule set has no NF-002; a lone P0171 with MIL on, clean gas, gives no `no_fault` family and no NF rule; the same with LTFT +15 gives `LC-001`. PIN: the healthy car (no code) gives NF-001. Write the tests first and run step 1 on `BASE`.
 - **R-register.** `no_fault.json` and `integration_shim.py` are in the `comlab-code` register: after the last source edit, run Verification step 5 once, then step 6.
 
