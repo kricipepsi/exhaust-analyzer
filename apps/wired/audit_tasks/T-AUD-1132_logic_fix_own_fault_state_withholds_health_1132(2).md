@@ -125,7 +125,7 @@ Expected:
 - Step 3: P4, no `failed`.
 - Step 4: P5; below `128/270` is a hand-back stop (b).
 - Step 5: three `RESYNC` lines, each with `gone 0`.
-- Step 6: P6, no `failed`.
+- Step 6: P6, no `failed`. Exception (B137): a `MISSING <file>:<line>` / `COVERAGE GAP ... missing N` line that names only lines this row added (a new numeric literal) is Cowork's to register after promote: record it in the note as a soft finding, not a hand-back.
 - Step 7: only paths of `### Files to touch ###` and the files of rows running in parallel (see the dispatch note). Never commit others.
 - Step 8: P7, no `failed`.
 - Step 9: P1 after.
