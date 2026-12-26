@@ -232,6 +232,12 @@ def _collect_reachable(
     chem, _ = classify(o2_low_probe, dna_variants[0], engine_state, ontology, fuel_trim=15.0)
     seen.add(chem.value)
 
+    # Trim-gated: O2_SENSOR_BIASED_HIGH (T-AUD-1161). Without trim it is always dropped,
+    # so it wins only with fuel trim below -5 %. G3 reading, NARROWBAND DNA.
+    o2_high_probe = GasReading(hc=30, co=0.05, co2=13.7, o2=2.3, nox=60)
+    chem, _ = classify(o2_high_probe, dna_variants[0], engine_state, ontology, fuel_trim=-10.0)
+    seen.add(chem.value)
+
     # High-idle-gated: GDI_INTAKE_VALVE_CARBON (T-AUD-988 correction 2). Claimed only in the deposit-misfire band
     # with a clearing VALID 2500 RPM reading. Idle λ 1.1337, high idle λ 1.0071; GDI DNA.
     gdi_carbon_probe = GasReading(hc=310, co=0.3, co2=13.0, o2=3.0, nox=300)

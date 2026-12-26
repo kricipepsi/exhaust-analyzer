@@ -592,17 +592,14 @@ def _separate_o2_bias_high_by_trim(candidates: list[str], fuel_trim: float | Non
     """Keep O2_SENSOR_BIASED_HIGH only when the fuel trim says the ECU leans the engine.
 
     A sensor biased high reads false rich, so the ECU leans the mixture and the trim goes negative.
-    LEAN_MIXTURE and EXHAUST_AIR_LEAK hold the same lean exhaust: without trim evidence the chemistry
-    state wins; a negative trim drops LEAN_MIXTURE; a flat or positive trim drops the sensor fault.
-    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH ``[T-AUD-969: 963-Q15]`` (T-AUD-979).
+    LEAN_MIXTURE and EXHAUST_AIR_LEAK hold the same lean exhaust: without trim evidence the sensor state
+    never wins; a negative trim drops LEAN_MIXTURE; a flat or positive trim drops the sensor fault.
+    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH ``[T-AUD-969: 963-Q15]`` (T-AUD-979, T-AUD-1161).
     """
     high = ChemicalSignature.O2_SENSOR_BIASED_HIGH.value
     if high not in candidates:
         return candidates
     if fuel_trim is None:
-        lean_states = {ChemicalSignature.LEAN_MIXTURE.value, ChemicalSignature.EXHAUST_AIR_LEAK.value}
-        if lean_states.isdisjoint(candidates):
-            return candidates
         return [c for c in candidates if c != high]
     if fuel_trim < -5.0:  # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH [T-AUD-969: 963-Q15] (-5 to -25 % trim)
         return [c for c in candidates if c != ChemicalSignature.LEAN_MIXTURE.value]
@@ -678,17 +675,15 @@ def _separate_o2_bias_low_by_trim(candidates: list[str], fuel_trim: float | None
     """Keep O2_SENSOR_BIASED_LOW only when the fuel trim says the ECU enriches the engine.
 
     A sensor biased low reads false lean, so the ECU enriches the mixture and the trim goes positive.
-    RICH_MIXTURE holds the same rich exhaust: without trim evidence the chemistry state wins; a
+    RICH_MIXTURE holds the same rich exhaust: without trim evidence the sensor state never wins; a
     positive trim drops RICH_MIXTURE; a flat or negative trim drops the sensor fault.
-    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_LOW ``[T-AUD-969: 963-Q16]`` (T-AUD-975).
+    Source: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_LOW ``[T-AUD-969: 963-Q16]`` (T-AUD-975, T-AUD-1161).
     """
     low = ChemicalSignature.O2_SENSOR_BIASED_LOW.value
     rich = ChemicalSignature.RICH_MIXTURE.value
     if low not in candidates:
         return candidates
     if fuel_trim is None:
-        if rich not in candidates:
-            return candidates
         return [c for c in candidates if c != low]
     # wiki: GASWIKI-05 §FAULT_O2_SENSOR_BIASED_LOW [T-AUD-969: 963-Q16] — box edge λ 0.95 needs at least +5 % fuel;
     # mirrors the -5 % of GASWIKI-05 §FAULT_O2_SENSOR_BIASED_HIGH (-5 to -25 % trim)
