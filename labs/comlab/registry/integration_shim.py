@@ -232,6 +232,8 @@ _GATING_KEY_NO_CATALYST: str = "has_catalyst:false"  # T-AUD-1093
 _GATING_KEY_VPWR: str = "control_module_voltage_v:out_of_band"
 # T-AUD-1127: OEM running ranges start at 12.5-13.1 V (GM RVC) and 12.6 V (GM, accessories off); 12.0 V is below all
 _SUPPLY_LOW_V: float = 12.0
+# T-AUD-1132: OV-001 DEFINITIVE row in labs/comlab/registry/rules/overheating.json (wiki: OBD_VOCABULARY §23.1)
+_OVERHEAT_DEFINITIVE_C: float = 115.0
 _RAIL_SIGN: str = "an ECU supply outside 12.0-15.0 V (check battery and charging)"
 _QUALIFIER_RAIL_OUT_OF_BAND: str = "RAIL_OUT_OF_BAND"  # mirrors comlab/core/perception_contradiction.py:45
 
@@ -1193,7 +1195,12 @@ def _health_contradicted(obs: _Observation) -> bool:
     if margin is not None and margin < 0:
         return True
     loaded = pids.get("module_voltage_loaded_v")  # T-AUD-1127: below every running charging range (RESEARCH 413b OP06)
-    return loaded is not None and loaded < _SUPPLY_LOW_V
+    if loaded is not None and loaded < _SUPPLY_LOW_V:
+        return True
+    if any(_c3_ef_gates(obs).values()):  # T-AUD-1132: app's own C3 electrical-reference gates
+        return True
+    ect = pids.get("ect_c")
+    return ect is not None and ect > _OVERHEAT_DEFINITIVE_C
 
 
 def _count_text(n: float) -> str:
@@ -1223,6 +1230,19 @@ def _open_signs(obs: _Observation) -> tuple[str, ...]:
     loaded = pids.get("module_voltage_loaded_v")
     if loaded is not None and loaded < _SUPPLY_LOW_V:
         signs.append(f"an ECU supply of {_count_text(loaded)} V under load (check battery and charging)")
+    ef_signs = (
+        ("dlc_signal_ground_drop_v", "a ground drop of {v} V at the diagnostic socket"),
+        ("koeo_map_baro_delta_kpa", "a KOEO MAP/baro difference of {v} kPa"),
+        ("module_voltage_loaded_v", "a failed fuel response at {v} V loaded supply"),
+    )
+    # T-AUD-1132: zip values in _c3_ef_gates order (EF-001, EF-002, EF-003) without repeating rule IDs in _open_signs
+    for is_open, (key, template) in zip(_c3_ef_gates(obs).values(), ef_signs, strict=True):
+        val = pids.get(key)
+        if is_open and val is not None:
+            signs.append(template.format(v=_count_text(val)))
+    ect = pids.get("ect_c")
+    if ect is not None and ect > _OVERHEAT_DEFINITIVE_C:
+        signs.append(f"a coolant temperature of {_count_text(ect)} C")
     return tuple(signs)
 
 

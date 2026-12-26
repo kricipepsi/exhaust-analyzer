@@ -1,0 +1,54 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1132",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1132_logic_fix_own_fault_state_withholds_health_1132(2).md",
+  "date": "2026-12-26",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 lowers the NF-001 ECT cutoff to > 115.0 C, contradicting existing PIN test test_c9_ect_just_below_gate_boosts (ECT 119.0 must score 1.0), which is outside Files to touch; P3 (no failed in labs/comlab) cannot pass without modifying that test or changing R1.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1132_logic_fix_own_fault_state_withholds_health_1132(2).md:50",
+      "task_says": "- **R1 Meaning.** Open signs are added to `_health_contradicted` and named in `_open_signs`, in this order after the existing ones: any value of `_c3_ef_gates(obs)` true (call it, never copy its limits), and `ect_c` above `_OVERHEAT_DEFINITIVE_C = 115.0` (a new constant whose comment names the OV-001 DEFINITIVE row of `labs/comlab/registry/rules/overheating.json`).",
+      "tree_says": "labs/comlab/registry/tests/test_t_aud_1130_c9_needs_own_gates.py:66-68: def test_c9_ect_just_below_gate_boosts(nf001) -> None: \"\"\"PIN: ECT 119 passes the lt-120 gate, so C9 still boosts.\"\"\" assert _score_rule(nf001, _obs({\"ect_c\": 119.0})) == pytest.approx(1.0)",
+      "settling_command": "cd labs/comlab && C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q --tb=short registry/tests/test_t_aud_1130_c9_needs_own_gates.py",
+      "settling_output": "FAILED registry/tests/test_t_aud_1130_c9_needs_own_gates.py::test_c9_ect_just_below_gate_boosts\nE assert None == 1.0 +- 1.0e-06\n(full labs/comlab suite: 1 failed, 1686 passed, 5 skipped in 10.12s)",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Exception (B137): Verification step 6 flags the newly added constant _OVERHEAT_DEFINITIVE_C: float = 115.0 because resync_register.py only re-keys existing candidates from BASE; Cowork registers the new literal row after promote.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1132_logic_fix_own_fault_state_withholds_health_1132(2).md:128",
+      "task_says": "Step 6: P6, no `failed`. Exception (B137): a `MISSING <file>:<line>` / `COVERAGE GAP ... missing N` line that names only lines this row added (a new numeric literal) is Cowork's to register after promote: record it in the note as a soft finding, not a hand-back.",
+      "tree_says": "MISSING labs/comlab/registry/integration_shim.py:236 _OVERHEAT_DEFINITIVE_C: float = 115.0 / COVERAGE GAP code/comlab missing 1",
+      "settling_command": "C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q apps/wired/audit_tasks/test_t_aud_654_register_sweep.py",
+      "settling_output": "FAILED apps\\wired\\audit_tasks\\test_t_aud_654_register_sweep.py::test_code_register_coverage[comlab]\nAssertionError: MISSING labs/comlab/registry/integration_shim.py:236 _OVERHEAT_DEFINITIVE_C: float = 115.0\nCOVERAGE GAP code/comlab missing 1\n1 failed, 48 passed in 9.62s",
+      "severity": "soft",
+      "chosen_interpretation": "Per Exception (B137), did not hand-edit the comlab register CSVs outside step 5; recorded for Cowork to register after promote.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline git/preconditions/import/probe.py checks on BASE 6c7a72eb",
+    "Authored labs/comlab/registry/tests/test_t_aud_1132_own_fault_state.py and confirmed Red gate (8 failed, 4 passed on BASE)",
+    "Implemented R1/R2 in labs/comlab/registry/integration_shim.py (_OVERHEAT_DEFINITIVE_C = 115.0, _health_contradicted, _open_signs with zip(..., strict=True) so test_t_aud_1116 passes)",
+    "Inner loop passed (py_compile, ruff check, ruff --select S on shim, pyright 0 new errors, 0 lines > 120 chars)",
+    "Verification step 1 (12 passed), step 3 (393 passed), step 4 (128/270), step 5 (single clean run, gone 0 on all 3 registers), step 8 (210 passed), step 9 (P1 after met)"
+  ],
+  "not_done": [
+    "Reconciliation of existing PIN test labs/comlab/registry/tests/test_t_aud_1130_c9_needs_own_gates.py::test_c9_ect_just_below_gate_boosts (119.0 C) with R1 (> 115.0 C) — outside Files to touch",
+    "Registering newly added literal _OVERHEAT_DEFINITIVE_C: float = 115.0 in comlab codeaudit register (Cowork after promote per B137)"
+  ],
+  "cheats_declined": [
+    "Did not edit or weaken labs/comlab/registry/tests/test_t_aud_1130_c9_needs_own_gates.py (outside Files to touch)",
+    "Did not raise _OVERHEAT_DEFINITIVE_C above 119.0 C (would violate R1 and fail r1132a at 118 C)",
+    "Did not hand-edit comlab register CSVs outside step 5",
+    "Did not edit _translate_to_output else branch (unruled by R1)"
+  ],
+  "dispatch_rounds_spent": 1
+}
