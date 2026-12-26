@@ -38,7 +38,7 @@ NF-002 ("No fault found: clean combustion despite a lean fault code") gives a gr
 ### Pinned values ###
 | id | value | population | command |
 |---|---|---|---|
-| P1 | `r1264a`, `r1264b`, `r1264c`, `r1279a`, `r1279c`, `r1131a` all `NF-002 0.96 ABST banner=success` (base); after: none is `NF-002`, none has banner `success`; `r1264a`, `r1264b`, `r1264c`, `r1279a`, `r1131a` headline contains `P0171`; `r1279c` gives `LC-001`; `healthy` stays `NF-001 0.93` | form end to end | Verification step 9 |
+| P1 | `r1264a`, `r1264b`, `r1264c`, `r1279a`, `r1131a` all `NF-002 0.96 banner=success` and `r1279c` `NF-002 0.96 ABST banner=success` (base at `4bce12b9`, after T-AUD-1282 cleared the ABST flag); after: none is `NF-002`, none has banner `success`; `r1264a`, `r1264b`, `r1264c`, `r1279a`, `r1131a` headline contains `P0171`; `r1279c` gives `LC-001`; `healthy` stays `NF-001 0.93` | form end to end | Verification step 9 |
 | P2 | the R-test file: NEW cases fail on `BASE`, PIN cases pass on both; after `<n> passed`, no `failed` | `test_t_aud_1264_nf002_retired.py` | Verification step 1 |
 | P3 | comlab `1687 passed, 5 skipped` at `e326a811`; after: no `failed` (the count may fall by the removed NF-002 cases) | `labs/comlab` | Verification step 2 |
 | P4 | wired `393 passed` at `e326a811`; after: no `failed` | `apps/wired` | Verification step 3 |
