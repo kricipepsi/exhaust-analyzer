@@ -212,6 +212,12 @@ def _non_starter_text(stored_codes: tuple[str, ...], open_signs: tuple[str, ...]
     """T-AUD-1306 (T-AUD-1236): NS-NO-RULE advice names what the car reports, as _unknown_text does; else the fixed text."""
     if not stored_codes and not open_signs:
         return _NON_STARTER_NO_RULE_REMEDIATION
+    if not stored_codes:
+        # T-AUD-1333: a sign names no code (the MIL on), so the stored codes are still to be read
+        return (
+            f"The car itself reports a fault ({', '.join(open_signs)}): read the stored DTCs and the freeze frame, "
+            "then check fuel delivery, spark and crank sensing."
+        )
     reported = ", ".join((*stored_codes, *open_signs))
     return (
         f"Start with what the car reports ({reported}): test the circuit or part that each code names, "

@@ -22,7 +22,19 @@ from registry.integration_shim import (
         (
             (),
             ("pending code P0230",),
-            "Start with what the car reports (pending code P0230): test the circuit or part that each code names, "
+            "The car itself reports a fault (pending code P0230): read the stored DTCs and the freeze frame, "
+            "then check fuel delivery, spark and crank sensing.",
+        ),
+        (
+            (),
+            ("the MIL on",),
+            "The car itself reports a fault (the MIL on): read the stored DTCs and the freeze frame, "
+            "then check fuel delivery, spark and crank sensing.",
+        ),
+        (
+            ("P0340",),
+            ("the MIL on",),
+            "Start with what the car reports (P0340, the MIL on): test the circuit or part that each code names, "
             "then check the freeze frame, fuel delivery, spark and crank sensing.",
         ),
         (
