@@ -162,7 +162,7 @@
         }
       ],
       "base_weight": 0.75,
-      "shim_conditions": ["_LEAN_GAS_RULES", "_score_rule"],
+      "shim_conditions": ["_CODE_ALONE_NOT_ENOUGH", "_LEAN_GAS_RULES", "_score_rule"],
       "competition_group": "lean_condition",
       "passes_cases": [
         "CASE-027",

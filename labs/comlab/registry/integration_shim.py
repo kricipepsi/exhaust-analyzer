@@ -1062,7 +1062,7 @@ _RICH_GAS_RULES = frozenset({"RM-001", "RM-002", "RM-004", "MF-003"})
 _OWN_ROW_RULES = frozenset({"CT-008", "MW-001"})
 
 # T-AUD-1137: rules whose stored DTC alone names no located fault without chemistry or OBD signal evidence.
-_CODE_ALONE_NOT_ENOUGH: frozenset[str] = frozenset({"EL-002"})
+_CODE_ALONE_NOT_ENOUGH: frozenset[str] = frozenset({"EL-002", "LC-003"})
 
 _CAM_GAS_STATES = frozenset(
     {
