@@ -1068,7 +1068,8 @@ def build_diagnose_payload(widgets: dict[str, Any]) -> dict[str, Any]:
     # 1. VIN
     # Always present in raw_inputs per composition.py, defaults to fallback
     vin = str(widgets.get("vin") or "").strip().upper()
-    raw_inputs["vin"] = vin if vin else "UNKNOWNVIN0000000"
+    # T-AUD-1297 (DNA G3 narrowing): with the DNA module off, the VIN does not reach the labs.
+    raw_inputs["vin"] = vin if (vin and widgets.get("dna_module")) else "UNKNOWNVIN0000000"
 
     # 2. Triage
     triage = {}

@@ -335,13 +335,13 @@ with st.sidebar:
             if len(vin_input) == 17:
                 try:
                     dna = decode_vehicle(vin_input)
-                    st.success(
-                        f"Decoded: {dna.make} {dna.model_year or ''} "
-                        f"{dna.engine_displacement_liters}L {dna.cylinder_count}cyl "
-                        f"{dna.induction_type} {dna.fuel_delivery_type}"
-                    )
                     if dna.confidence.value == "HIGH":
+                        # T-AUD-1297 (VIN G1): only a HIGH decode is shown as decoded; PARTIAL/NONE specs are defaults.
+                        st.success(f"Decoded: {dna.make} {dna.model_year}")
                         use_decoded_dna = st.checkbox("✅ Use this decoded DNA", value=True, help=FIELD_HELP["use_decoded_dna"].get_tooltip())
+                        if not use_decoded_dna:
+                            # T-AUD-1297 (DNA G3): a rejected HIGH decode is basic mode, as with no VIN.
+                            vin_input = ""
                     else:
                         # FieldMap §1.2: only a HIGH decode gates fields; PARTIAL or NONE is basic mode.
                         st.info(f"Decode confidence {dna.confidence.value} — basic input mode.")
