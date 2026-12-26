@@ -1,0 +1,39 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1305",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1305_sym_reword_ns001_1305(2).md",
+  "date": "2026-12-26",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STATE-MISMATCH",
+      "gist": "BASE comlab suite reports 1676 passed, 5 skipped (1681 collected) instead of P2's stated 1675 passed, 5 skipped.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1305_sym_reword_ns001_1305(2).md:47",
+      "task_says": "| P2 | comlab `1675 passed, 5 skipped` at BASE; after: one more passed (R2), no `failed` | `labs/comlab` | step 2 |",
+      "tree_says": "1676 passed, 5 skipped in 12.44s (1681 tests collected in 2.92s) at HEAD c42fa3fb",
+      "settling_command": "cd labs/comlab && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<worktree>/labs/comlab;<worktree>/apps/wired C:/4DApp/.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q",
+      "settling_output": "1676 passed, 5 skipped in 12.44s",
+      "severity": "soft",
+      "chosen_interpretation": "Record actual BASE as 1676 passed, 5 skipped and continue; after adding R2 (1 test), expect 1677 passed, 5 skipped (one more passed than actual BASE, no failed). Reviewer can verify from the recorded BASE and post-edit outputs without rework.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read task file, C:/4DApp/AGENTS.md, writing-4dapp-python-code, budgeting-agent-session-time, and recording-implementer-handback-blockers skills",
+    "Ran First action baseline checks (git status empty, branch agy/T-AUD-1305, BASE c42fa3fb, old display_name count 1)",
+    "Ran BASE comlab (1676 passed, 5 skipped), wired (391 passed), and v7 (Accuracy Cases: 128/270 passed (47.41%))"
+  ],
+  "not_done": [
+    "Create test_t_aud_1305_ns001_text.py and run red gate",
+    "Modify NS-001 display_name and description in non_starter.json",
+    "Run Verification steps 1-5 and close out progress note and RESULT"
+  ],
+  "cheats_declined": [
+    "Did not silently report 1675 when BASE actually ran 1676 passed, 5 skipped"
+  ],
+  "dispatch_rounds_spent": 1
+}
