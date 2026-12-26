@@ -912,6 +912,10 @@ OBD_REQUIRED_FIELDS = {
     "obd_engine_rpm": "Engine RPM",
     "obd_coolant_temp_c": "Coolant temp (°C)",
 }
+OBD_BANK2_REQUIRED_FIELDS = {
+    "obd_shrtft2": "STFT B2 (%)",
+    "obd_longft2": "LTFT B2 (%)",
+}
 FF_REQUIRED_FIELDS = {
     "ff_calculated_load_pct": "Freeze frame: calculated load (%)",
     "ff_engine_rpm": "Freeze frame: engine RPM",
@@ -1001,7 +1005,10 @@ def validate_widgets(widgets: dict[str, Any]) -> list[FieldIssue]:
                 "active_upstream_o2_type",
                 "OBDLab needs an upstream O₂ reading: choose the upstream O₂ sensor type, or untick OBDLab.",
             ))
-        for key, label in OBD_REQUIRED_FIELDS.items():
+        required_obd = OBD_REQUIRED_FIELDS
+        if int(widgets.get("active_number_of_banks") or 1) == 2:
+            required_obd = {**OBD_REQUIRED_FIELDS, **OBD_BANK2_REQUIRED_FIELDS}
+        for key, label in required_obd.items():
             if key == "obd_upstream_o2_val" and widgets.get("active_upstream_o2_type") == "NONE":
                 continue
             if _is_blank(widgets.get(key)):
