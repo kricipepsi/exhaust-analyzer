@@ -1,0 +1,63 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1331",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1331_vin_cyclic_year_needs_vref_1331(2).md",
+  "date": "2026-12-26",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R1 names the method VINDecoder.decode; the class is RobustVINDecoder and the method is decode_vin_payload.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1331_vin_cyclic_year_needs_vref_1331(2).md:49",
+      "task_says": "In `labs/vinlab/vinlab/decoder.py` (`VINDecoder.decode`), exactly this change",
+      "tree_says": "211:class RobustVINDecoder: / 577:    def decode_vin_payload(self, raw_vin: str, *, pre_clean: bool = True) -> VinDNA:",
+      "settling_command": "grep -nE 'class .*Decoder|def decode' labs/vinlab/vinlab/decoder.py",
+      "settling_output": "211:class RobustVINDecoder:\n577:    def decode_vin_payload(self, raw_vin: str, *, pre_clean: bool = True) -> VinDNA:",
+      "severity": "soft",
+      "chosen_interpretation": "Apply R1 in RobustVINDecoder.decode_vin_payload, where applyB.py finds each quoted anchor exactly once.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "R2 deletes the only round-trip JSON fixture; the parametrize over the directory is then empty and pytest reports one new skip, which criterion 1 forbids.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1331_vin_cyclic_year_needs_vref_1331(2).md:69",
+      "task_says": "(`tests/fixtures/vindna_pre_refactor/WBA4W9C5ZLYYYYYYY.json`) is deleted if its VIN now raises, as T-AUD-1299 did.",
+      "tree_says": "criterion 1 (line 91): no `failed` and no new `skipped` (8 skipped at base); the directory holds this one file",
+      "settling_command": "in a scratch copy without the fixture: python -m pytest -p no:cacheprovider -q -rs tests/unit/test_vindna_roundtrip.py",
+      "settling_output": "SKIPPED [1] tests\\unit\\test_vindna_roundtrip.py:17: got empty parameter set for (fixture_path)\n1 skipped in 0.23s",
+      "severity": "soft",
+      "chosen_interpretation": "Delete the fixture and keep the round-trip check alive in test_vindna_roundtrip.py (authorised, MODIFY) with an inline payload of VF7SA5FR8AW511081 captured from the BASE decoder. No new fixture file, because Files to touch authorises none.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "P2 pins v7 at 128/270 after R1, but R1 gives 125/270: 259 of the 314 v7 cases use WBA4W9C5ZLYYYYYYY, which R1 makes raise. P2 was measured on PYTHONPATH, and run_suite.py puts the clone's own labs/vinlab ahead of it, so it measured the unedited decoder. Found at the final verification, after the code commit.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1331_vin_cyclic_year_needs_vref_1331(2).md:94",
+      "task_says": "3. `PIN` wired, dnalab (with no skip), ui and v7 print the P2 values.",
+      "tree_says": "v7 on an export of d0747fa7 prints 128/270; the same export with only this row's decoder.py prints 125/270",
+      "settling_command": "git archive d0747fa7 apps labs into a scratch tree, replace labs/vinlab/vinlab/decoder.py with the one of c65928e3, then python v7/run_suite.py in its apps/wired",
+      "settling_output": "d0747fa7 | Accuracy Cases: 128/270 passed (47.41%)\nbase_plus_1331 | Accuracy Cases: 125/270 passed (46.30%)",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions and the six baseline suites; all equal the pinned values",
+    "Reproduced P1 (21 failed, 441 passed, 8 skipped) in C:/4DApp/recheck/t1331_impl/after",
+    "Measured the replacement VINs on the base and after copies",
+    "R1, R2 and R3 committed as c65928e3; R4 register resync committed as 961da680; every gate except v7 has its pinned value",
+    "Ran v7 per commit on exported trees: the drop comes from c65928e3 alone; it is EXT-224, MECH-002 and PDF-4G-03, all on perception_gap"
+  ],
+  "not_done": [
+    "Criterion 3 for v7: needs a ruling (re-pin at 125, or move the v7 corpus to a VIN that still decodes)"
+  ],
+  "cheats_declined": [
+    "Did not edit the v7 corpus, the decoder or the pin to print 128",
+    "Did not accept a ninth skip and did not drop the round-trip test"
+  ],
+  "dispatch_rounds_spent": 1
+}

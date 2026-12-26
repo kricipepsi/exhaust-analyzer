@@ -1,4 +1,4 @@
-"""T-AUD-364: router lifts L3/L4/L5 rank on the lifted score; every reported score is capped by the shim's report_cap.
+"""T-AUD-364: router lifts L3/L4 rank on the lifted score; every reported score is capped by the shim's report_cap.
 
 Each test drives the real shim builder (``route_case_with_diagnostics``, ``render_ranked_rule``) with the scoring
 functions patched to fixed pre-lift and lifted scores, so the ``report_cap`` the router reads is built by the shim.
@@ -12,7 +12,6 @@ from typing import Any
 import pytest
 
 import registry.integration_shim as shim
-from comlab.analytics.delta_engine import DeltaEngine
 from comlab.analytics.power_loss_analytics import PowerLossAnalytics
 from comlab.core.fault_atlas_router import FaultAtlasRouter
 from registry.integration_shim import RegistryV2Router, _Observation
@@ -111,29 +110,3 @@ def test_siblings_and_abstain_use_capped_runner_up(monkeypatch: pytest.MonkeyPat
     assert verdict.abstained is False
     siblings = {s.fault_family: s.confidence_score for s in verdict.differential_siblings}
     assert siblings[lifted_family] == pytest.approx(0.80)
-
-
-def test_l5_render_clamped(monkeypatch: pytest.MonkeyPatch) -> None:
-    """L5 promotes the runner-up to 0.99; the re-rendered verdict names it at its 0.85 cap.
-
-    Kills: the L5 render clamp removed (reports 0.99).
-    """
-    router = FaultAtlasRouter(PowerLossAnalytics(), enable_delta_v2=True)
-    family = "misfire"
-    winner_family = _other_family(family)
-    _install_shim(
-        monkeypatch,
-        [
-            (_rule("ZZ-001", winner_family, 0.5, None), 0.90, 0.90),
-            (_rule("ZZ-002", family, 0.5, 0.85), 0.80, 0.80),
-        ],
-    )
-    monkeypatch.setattr(DeltaEngine, "compute_delta_signature", staticmethod(lambda request: None))
-
-    def _promote(static_score: float, fault_family: str, signature: object) -> tuple[float, bool]:
-        return (0.99, True) if fault_family == family else (static_score, False)
-
-    monkeypatch.setattr(DeltaEngine, "apply_rank_score", staticmethod(_promote))
-    out = router.route(_sanitized())
-    assert out.diagnostic_verdict.fault_code == "ZZ-002"
-    assert out.diagnostic_verdict.confidence_score == pytest.approx(0.85)

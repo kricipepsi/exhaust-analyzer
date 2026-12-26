@@ -152,13 +152,11 @@ class FaultAtlasRouter:
     def __init__(
         self,
         analytics: PowerLossAnalytics,  # lld: §6.4 — injected Stage D
-        enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank (T-COMV2-DELTA-2)
     ) -> None:
         self._analytics = analytics  # lld: §6.4
         self._discriminator_table: dict[str, dict[str, Any]] = {}
         self._discriminator_weight: float = 0.0
         self._load_discriminator_table()
-        self._enable_delta_v2: bool = enable_delta_v2
 
     def _load_discriminator_table(self) -> None:
         """Load routing-tag discriminator config from YAML (T-FX-REG-3).
@@ -259,7 +257,6 @@ class FaultAtlasRouter:
 
     def route(self, sanitized: dict[str, Any]) -> OrchestratorFinalUIOutput:
         """Stage B → E entry point: delegate to the v2 registry shim (lld: §6.4)."""
-        from comlab.analytics.delta_engine import DeltaEngine
         from registry.integration_shim import (
             NON_STARTER_NO_RULE_CODE as _V2_NS_NO_RULE,
             render_ranked_rule as _v2_render_ranked_rule,
@@ -343,34 +340,6 @@ class FaultAtlasRouter:
         if rechosen_id is not None:
             rechosen = next(r for r in scored_rules if r.get("rule_id") == rechosen_id)
             v2_output = _v2_render_ranked_rule(sanitized, rechosen_id, _reported_score(rechosen))
-
-        # Two-point delta signature (T-COMV2-DELTA-2) — production-default
-        # v2 scored_rules re-rank. The independent default-off flag contains
-        # blast radius; DeltaEngine owns all band/architecture/validity gates.
-        if self._enable_delta_v2:
-            request: OrchestratorInboundRequest = sanitized["request"]
-            delta_signature = DeltaEngine.compute_delta_signature(request)
-            delta_applied = False
-            for rule in scored_rules:
-                old_score = float(rule.get("score", 0.0))
-                boosted, applied = DeltaEngine.apply_rank_score(
-                    old_score,
-                    str(rule.get("fault_family", "")),
-                    delta_signature,
-                )
-                if applied:
-                    rule["score"] = boosted
-                    delta_applied = True
-            if delta_applied:
-                scored_rules.sort(
-                    key=lambda r: float(r.get("score", 0.0)), reverse=True
-                )
-                top_rule = scored_rules[0]
-                v2_output = _v2_render_ranked_rule(
-                    sanitized,
-                    str(top_rule.get("rule_id", "")),
-                    _reported_score(top_rule),
-                )
 
         verdict_dict = v2_output.get("diagnostic_verdict", {})
         is_fault = verdict_dict.get("is_fault_detected", False)

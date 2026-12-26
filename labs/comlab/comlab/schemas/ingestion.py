@@ -448,56 +448,6 @@ class OBDLiveDataPayload(BaseModel):
         return v
 
 
-class SecondOperatingPointFrame(BaseModel):
-    """Optional elevated/"stress" operating-point snapshot for two-point delta diagnosis.
-
-    Additive and default-absent: when ``OrchestratorInboundRequest.second_operating_point``
-    is ``None`` the engine takes the byte-identical single-point path. When present, COMLab's
-    stateless ``analytics/delta_engine.py`` differences this frame against the primary (low-idle)
-    channels carried on ``gas_lab_output`` / ``obd_live_data`` and emits a ``delta_signature``.
-
-    Per-signal bands (the frame carries its own ``rpm_state_bucket`` so each check can ABSTAIN on
-    a band mismatch rather than differencing against a baseline measured at a different RPM):
-      - ΔTrim is validated against ``REGULATORY_HIGH_IDLE`` (~2500 rpm, T-AUD-898).      # wiki: delta-relations/01
-      - Δgas / ΔO2 are validated against ``REGULATORY_HIGH_IDLE``.   # wiki: delta-relations/07
-
-    Mirror-typed over the JSON boundary — no cross-lab imports. The emitters stay stateless and
-    single-point; the cross-state delta math is COMLab's (T-COMV2-DELTA-1).
-
-    Source: delta-relations/01-08; research/PROPOSAL_DeltaLab_cross_lab_delta_module.md.
-    """
-
-    rpm_state_bucket: EngineStateBucket  # wiki: delta-relations/01 (ΔTrim @STRESS_IDLE) + /07 (Δgas @~2500)
-    engine_rpm: int = Field(..., ge=0)
-
-    # -- ΔTrim channel (delta-relations/01-05); bounds mirror OBDLiveDataPayload --
-    total_trim_correction_delta: float | None = Field(default=None, ge=-200.0, le=198.44)  # wiki: delta-relations/01
-    shrtft1: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: delta-relations/01
-    longft1: float | None = Field(default=None, ge=-100.0, le=99.22)  # wiki: delta-relations/01
-
-    # -- Δgas channel (delta-relations/07); bounds mirror GasLabPayload --
-    gas_hc: int | None = Field(default=None, ge=0, le=30000)  # wiki: delta-relations/07
-    gas_co: float | None = Field(default=None, ge=0.0, le=15.0)  # wiki: delta-relations/07
-    gas_co2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07
-    gas_o2: float | None = Field(default=None, ge=0.0, le=22.0)  # wiki: delta-relations/07
-    gas_nox: int | None = Field(default=None, ge=0, le=5000)  # wiki: delta-relations/07
-    lambda_chem: float | None = Field(default=None, ge=0.5, le=2.5)  # wiki: delta-relations/07
-
-    # -- validity inputs for the second reading (delta-relations/08) --
-    sample_validity: SampleValidity | None = None  # wiki: delta-relations/08 — vsum/dilution gate on this frame
-    rpm_stable: bool = True  # wiki: delta-relations/08 — RPM must have settled before a delta is trusted
-
-    # -- ΔO2 components (named-only; o2-logic deltas not yet quantified — passthrough, never set a profile) --
-    o2_switch_freq_hz: float | None = Field(default=None, ge=0.0)  # wiki: SWEEP_MANIFEST §7 Δf_switch (feeder)
-    o2_voltage_bias_v: float | None = Field(default=None, ge=0.0, le=1.5)  # wiki: SWEEP_MANIFEST §7 ΔV_bias (feeder)
-    o2_downstream_response: float | None = None  # wiki: SWEEP_MANIFEST §7 ΔTI_downstream (feeder)
-
-    # -- architecture-gate inputs (delta-relations/06): carried here because the router's request
-    #    has no VinDNA, and the gate is MANDATORY before any ΔTrim profile is applied --
-    air_metering_strategy: AirMeteringStrategy | None = None  # wiki: delta-relations/06 — MAP-only nulls ΔTrim for a real leak
-    induction_type: InductionType | None = None  # wiki: delta-relations/06 — forced induction inverts ΔTrim sign
-
-
 class UserInputEchoFieldGroup(BaseModel):
     """One wizard screen's worth of typed values.
 
@@ -547,9 +497,6 @@ class OrchestratorInboundRequest(BaseModel):
     # T-AUD-1000 — additive; None falls back to vehicle_dna.vin_dna.emissions.downstream_o2_present or False.
     # consumer: comlab/core/fault_atlas_router.py:FaultAtlasRouter.route -> PowerLossAnalytics.compute
     user_input_echo_audit: UserInputEchoAudit | None = None  # lld: §3.2 -- pass-through from assembler
-    second_operating_point: SecondOperatingPointFrame | None = None
-    # T-COMV2-DELTA-1 — additive; absent → byte-identical single-point path. wiki: delta-relations/01-08
-    # consumer: comlab/analytics/delta_engine.py:DeltaEngine.compute_delta_signature -> fault_atlas_router Phase 5
 
     @model_validator(mode="before")
     @classmethod

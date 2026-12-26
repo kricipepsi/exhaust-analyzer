@@ -91,7 +91,6 @@ class LabPipelineAggregator:
     def __init__(
         self,
         masks_yaml_path: str | Path | None = None,
-        enable_delta_v2: bool = False,  # consumer: v2 scored_rules re-rank
         enable_vpwr_gate: bool = False,  # consumer: perception-contradiction rail pre-check
         enable_fatal_gates: bool = True,  # consumer: Stage-A fatal gates (ERR-ABORT-00x → FATAL_INCOMPLETE)
     ) -> None:
@@ -107,7 +106,6 @@ class LabPipelineAggregator:
         self._analytics = PowerLossAnalytics()
         self._router = FaultAtlasRouter(
             self._analytics,
-            enable_delta_v2=enable_delta_v2,
         )
 
     # ------------------------------------------------------------------
@@ -136,7 +134,7 @@ class LabPipelineAggregator:
 
         wiki 07 CONCEPT_DEGRADATION_MODE. The gate reads gas and OBD only; DTC output does not change the mode.
 
-        T-COMA-21 (F-C1-11). SINGLE_POINT stays on the delta engine's own result (COMLab_BDD deviation table).
+        T-COMA-21 (F-C1-11). SINGLE_POINT has no producer: the delta engine is deleted (T-AUD-1317).
         """
         if directive.suppress_gaslab or directive.suppress_obd_live_pids or request.obd_live_data is None:
             return "GAS_DOMINANT"  # lld: §3.3 DegradationLit

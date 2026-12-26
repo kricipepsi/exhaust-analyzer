@@ -10,7 +10,6 @@ from pydantic import ValidationError
 from comlab.schemas.ingestion import (
     EngineStateBucket,
     OBDLiveDataPayload,
-    SecondOperatingPointFrame,
     TrimAnalyticsGate,
 )
 
@@ -47,18 +46,7 @@ def test_ingestion_accepts_j1979_total_trim_limits() -> None:
 
 
 def test_ingestion_accepts_j1979_per_trim_limits() -> None:
-    """Per-trim channels and SecondOperatingPointFrame accept [-100.0, 99.22]."""
+    """Per-trim channels accept [-100.0, 99.22]."""
     p = OBDLiveDataPayload(**_obd_kwargs(stft_idle_pct=-100.0, ltft_idle_pct=99.22))
     assert p.stft_idle_pct == -100.0
     assert p.ltft_idle_pct == 99.22
-
-    frame = SecondOperatingPointFrame(
-        rpm_state_bucket=EngineStateBucket.STRESS_IDLE,
-        engine_rpm=3800,
-        total_trim_correction_delta=198.44,
-        shrtft1=99.22,
-        longft1=-100.0,
-    )
-    assert frame.total_trim_correction_delta == 198.44
-    assert frame.shrtft1 == 99.22
-    assert frame.longft1 == -100.0

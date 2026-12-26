@@ -60,7 +60,7 @@ def _mock_v2_output(is_fault: bool, code: str, score: float) -> dict[str, Any]:
 
 def test_v2_family_aware_margin(monkeypatch):
     """V2 path: margin is computed against the first rule with a different family."""
-    router = FaultAtlasRouter(PowerLossAnalytics(), enable_delta_v2=False)
+    router = FaultAtlasRouter(PowerLossAnalytics())
     
     mock_out = _mock_v2_output(True, "ERR-CF-001", 0.85)
     

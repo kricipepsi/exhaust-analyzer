@@ -57,7 +57,6 @@ def test_v2_family_aware_margin_002_boundary(monkeypatch: Any) -> None:
     """V2 path abstains at a different-family margin <= 0.02 and not above it."""
     router = FaultAtlasRouter(
         PowerLossAnalytics(),
-        enable_delta_v2=False,
     )
     mock_out = _mock_v2_output(True, "ERR-CF-001", 0.82)
     req = _make_request()
