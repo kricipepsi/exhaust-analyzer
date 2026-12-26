@@ -44,16 +44,6 @@ def test_b_nf001_fires_without_dtc_on_clean_gas(rules) -> None:
     assert _score_rule(rules["NF-001"], _obs(_CLEAN)) is not None
 
 
-def test_c_nf002_blocked_by_second_confirmed_dtc(rules) -> None:
-    """NEW (c): P0171 with P0301 is not a lone lean-history code, so NF-002 does not score."""
-    assert _score_rule(rules["NF-002"], _obs(_CLEAN, ["P0171", "P0301"])) is None
-
-
-def test_d_nf002_fires_on_lone_p0171_with_clean_gas(rules) -> None:
-    """(d): P0171 alone with clean gas scores NF-002."""
-    assert _score_rule(rules["NF-002"], _obs(_CLEAN, ["P0171"])) is not None
-
-
 def _only_codes_rule(*obd: OBDEvidence) -> Rule:
     return Rule(
         rule_id="TEST-ONLY-CODES",

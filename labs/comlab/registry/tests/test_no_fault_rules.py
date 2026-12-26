@@ -63,7 +63,7 @@ def test_ruleset_validates() -> None:
     rs = _load_ruleset()
     assert rs.version == "2.0"
     assert rs.fault_family.value == "no_fault"
-    assert len(rs.rules) >= 2
+    assert len(rs.rules) >= 1
 
 
 def test_every_rule_is_gating_tight() -> None:
@@ -93,23 +93,6 @@ def test_clean_no_dtc_payload_routes_to_no_fault() -> None:
     )
     assert family == "no_fault"
     assert winner == "NF-001"
-
-
-def test_clean_false_lean_dtc_payload_routes_to_no_fault() -> None:
-    family, winner = _route(
-        _payload(
-            chemical_state="TIMING_RETARDED",
-            hc=10.0,
-            co=0.01,
-            co2=14.8,
-            o2=0.3,
-            nox=0.0,
-            dtcs=["P0171"],
-            tags=["LEAN_HISTORY"],
-        )
-    )
-    assert family == "no_fault"
-    assert winner == "NF-002"
 
 
 def test_no_fault_does_not_shadow_lean_condition() -> None:
@@ -178,13 +161,12 @@ def test_no_fault_does_not_shadow_rich_mixture() -> None:
 
 
 def test_t_aud_352_fix_values() -> None:
-    """T-AUD-352: the NF-002 CO edge sits at the S023 healthy lower edge (0.10 %), above the S014 analyser MPE."""
+    """T-AUD-352: NF-001 CO and O2 edges (NF-002 retired in T-AUD-1264)."""
     data = json.loads(NO_FAULT_FILE.read_text(encoding="utf-8"))
     rules = {r["rule_id"]: r for r in data["rules"]}
     expected = {
         ("NF-001", "co"): ("le", 0.3),  # CK0535 kept
         ("NF-001", "o2"): ("le", 0.5),  # CK0537 kept
-        ("NF-002", "co"): ("le", 0.1),  # CK0544
     }
     for (rule_id, pid), edge in expected.items():
         rows = [e for e in rules[rule_id]["obd_evidence"] if e["pid"] == pid]

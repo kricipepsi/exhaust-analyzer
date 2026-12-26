@@ -1,0 +1,40 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1264",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1264_logic_fix_retire_nf002_lean_code_green_1264(2).md",
+  "date": "2026-12-26",
+  "phase": "implementation",
+  "prior_record": "T-AUD-1264.blocker.json",
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "SCOPE",
+      "gist": "R4 requires editing apps/wired/v7/data/cases_petrol_v7.csv (CSV-068 and YAML-CSV68), which trips the V3 yardstick hash lock in apps/wired/fl_tasks/score_v3_yardstick.py (not in Files to touch), causing 1 failure in apps/wired pytest step 3.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1264_logic_fix_retire_nf002_lean_code_green_1264(2).md:53",
+      "task_says": "In `apps/wired/v7/data/cases_petrol_v7.csv` the rows `CSV-068` and `YAML-CSV68` expect `no_fault` / `NF-002`. Set them to what the corrected engine reports for a lone P0171 on clean gas (an abstain that names the code); take the field values from the run, keep `expected_state` `insufficient_evidence`, and name T-AUD-1264 in `oracle_source_ref` if the column takes text.",
+      "tree_says": "apps/wired/fl_tasks/score_v3_yardstick.py:69 V3_YARDSTICK_NAME = V3_YARDSTICK_2026_12_25_AUD1261_NAME; line 135 ACTIVE_CSV_SHA256 = V3_CSV_SHA256_2026_12_25_AUD1261; line 136 ACTIVE_ORACLE_SUBSET_SHA256 = V3_ORACLE_SUBSET_SHA256_2026_12_25_AUD1261",
+      "settling_command": "Select-String -Path \"apps\\wired\\fl_tasks\\score_v3_yardstick.py\" -Pattern \"V3_YARDSTICK_NAME =|ACTIVE_CSV_SHA256 =|ACTIVE_ORACLE_SUBSET_SHA256 =\"",
+      "settling_output": "69: V3_YARDSTICK_NAME = V3_YARDSTICK_2026_12_25_AUD1261_NAME\n135: ACTIVE_CSV_SHA256 = V3_CSV_SHA256_2026_12_25_AUD1261\n136: ACTIVE_ORACLE_SUBSET_SHA256 = V3_ORACLE_SUBSET_SHA256_2026_12_25_AUD1261",
+      "severity": "soft",
+      "chosen_interpretation": "Did not edit apps/wired/fl_tasks/score_v3_yardstick.py because it is outside Files to touch. Kept the R4 edits to cases_petrol_v7.csv and recorded the exact observed SHA-256 values (csv_sha256=1c050c4320ce719d33aef7be6724f95c0f34b601aeb4bb6e0404db9c65f81f10, oracle_subset_sha256=6e8ffdcbbe51e30143100ffc5e163752ade38128974e5fccc92abf6085e9390e) so Cowork can rebind the V3 yardstick during promote without rework.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Applied R1, R2, R3, R4, and R-test edits within Files to touch",
+    "Verified step 1 (4 passed), step 2 (1704 passed, 5 skipped), step 4 (128/270), step 5 (comlab-code dropped 24 rows / 9 NF-002 claims), step 8 (210 passed), step 9 (P1 after met)",
+    "Confirmed step 3 has 392 passed and 1 failure strictly from V3 yardstick hash lock mismatch on the R4 CSV update",
+    "Confirmed step 6 has 47 passed and 2 failures strictly from B137 dangling crosscheck rows CK0543-CK0551"
+  ],
+  "not_done": [
+    "Cowork to rebind V3 yardstick in apps/wired/fl_tasks/score_v3_yardstick.py for the updated cases_petrol_v7.csv",
+    "Cowork to remove dangling crosscheck_comlab.csv rows CK0543-CK0551 and rebuild FACTS.csv / FACT_MEMBERS.csv (B137 exception)"
+  ],
+  "cheats_declined": [
+    "Did not edit apps/wired/fl_tasks/score_v3_yardstick.py outside Files to touch",
+    "Did not revert R4 CSV-068/YAML-CSV68 oracle updates to hide the hash-lock mismatch"
+  ],
+  "dispatch_rounds_spent": 1
+}

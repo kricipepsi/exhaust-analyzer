@@ -37,7 +37,7 @@ def _rule(rule_id: str, base_weight: float, ceiling: float | None) -> Rule:
         confidence_ceiling=ceiling,
         # T-AUD-1130: an NF rule fires under C9 only when its own gate passes
         obd_evidence=[OBDEvidence(pid="hc", operator="le", value=50.0, tier=EvidenceTier.GATING)]
-        if rule_id in ("NF-001", "NF-002")
+        if rule_id in ("NF-001",)
         else [],
         passes_cases=["UNIT-364"],
     )
@@ -82,9 +82,9 @@ def test_l1_never_lower_base_weight_fallback(monkeypatch: pytest.MonkeyPatch) ->
 
     T-AUD-869 re-pin (R3, soft SCOPE): the old input, base 0.85 over ceiling 0.80 (the VL-003 shape), no longer
     validates as a Rule. The nearest valid input is base equal to the ceiling."""
-    verdict, scored = _route(monkeypatch, _router([_rule("NF-002", 0.80, 0.80)]))
-    assert scored["NF-002"]["score"] == pytest.approx(0.90)
-    assert scored["NF-002"]["report_cap"] == pytest.approx(0.80)
+    verdict, scored = _route(monkeypatch, _router([_rule("NF-001", 0.80, 0.80)]))
+    assert scored["NF-001"]["score"] == pytest.approx(0.90)
+    assert scored["NF-001"]["report_cap"] == pytest.approx(0.80)
     assert verdict["confidence_score"] == pytest.approx(0.80)
 
 

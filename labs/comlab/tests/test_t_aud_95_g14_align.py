@@ -15,8 +15,5 @@ def _rule(name: str, rule_id: str) -> dict:
 
 
 def test_rules_aligned() -> None:
-    nf2 = _rule("no_fault.json", "NF-002")
-    co2 = [e for k, v in nf2.items() if k.endswith("_evidence") for e in v if e.get("pid") == "co2"]
-    assert [e["value"] for e in co2] == [14.5]
     assert "lambda > 1.05" in _rule("lean_condition.json", "LC-001")["description"]
     assert "~16% theoretical" not in _rule("invalid_input.json", "II-001")["description"]

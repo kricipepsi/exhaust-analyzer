@@ -1387,7 +1387,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
                 return None
             if rule.rule_id in ["SF-005", "SF-008", "SF-001", "SF-002"]:
                 return _override_boost(rule, obs)
-            if rule.rule_id in ["NF-001", "NF-002"]:
+            if rule.rule_id in ["NF-001"]:
                 return None
 
 
@@ -1399,7 +1399,7 @@ def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     c2_cat_fail = c2_index_known and c2_index > 0.75  # S037 Ford bank monitor: index ratio <= 0.75 passes (T-AUD-328)
 
     if c9_state == HealthConfirmationState.SYSTEM_HEALTH_CONFIRMED:
-        if rule.rule_id in ["NF-001", "NF-002"]:
+        if rule.rule_id in ["NF-001"]:
             c3_active = c3_state == ControlPlausibilityState.CONTROL_REFERENCE_FAULT
             # T-AUD-672 D3: decisive C5 and a failing C2 catalyst index are fault evidence too.
             if c3_active or c6_decisive or c4_decisive or c5_decisive or c2_cat_fail:

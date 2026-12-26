@@ -1,0 +1,50 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1264",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1264_logic_fix_retire_nf002_lean_code_green_1264(2).md",
+  "date": "2026-12-26",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R4 sets CSV-068 and YAML-CSV68 to no_fault / OPTIMAL_HEALTH / 0.00 (insufficient_evidence), which fails test_oracle_repin.py:163-164 if line 163 is literally changed to ('NF-001',) without carving out those two retired-NF-002 abstain rows.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1264_logic_fix_retire_nf002_lean_code_green_1264(2).md:53",
+      "task_says": "Set them to what the corrected engine reports for a lone P0171 on clean gas (an abstain that names the code); take the field values from the run, keep `expected_state` `insufficient_evidence`, and name T-AUD-1264 in `oracle_source_ref` if the column takes text. `test_oracle_repin.py` line 163 accepts only NF-001/NF-002 for a `no_fault` oracle: make it accept NF-001 only.",
+      "tree_says": "if code == 'OPTIMAL_HEALTH' or family == 'no_fault': ... assert code in ('NF-001', 'NF-002') ... assert conf_min >= 0.9",
+      "settling_command": "Select-String -Path apps\\wired\\v7\\tests\\test_oracle_repin.py -Pattern \"if code ==|assert code in|assert conf_min\"",
+      "settling_output": "159: if code == 'OPTIMAL_HEALTH' or family == 'no_fault':\n163: assert code in ('NF-001', 'NF-002'), f\"{row['case_id']}: no_fault oracle code {code} is not NF-001/NF-002\"\n164: assert conf_min >= 0.9, \\",
+      "severity": "soft",
+      "chosen_interpretation": "Keep CSV-068 and YAML-CSV68 as no_fault / OPTIMAL_HEALTH / insufficient_evidence / 0.00-0.00 in cases_petrol_v7.csv, and in test_oracle_repin.py assert those two rows match that abstain oracle while requiring ('NF-001',) only with conf_min >= 0.9 for all other no_fault / OPTIMAL_HEALTH rows.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "R-test asks for no no_fault family on lone P0171 and LC-001 on P0171 + LTFT +15 in the direct registry test, whereas the shim's no-rule sentinel always emits fault_family='no_fault' (OPTIMAL_HEALTH, winner='__NONE__') and the direct router ranks EL-001 (0.951) above LC-001 (0.950) on clean gas (same as T-AUD-1282).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1264_logic_fix_retire_nf002_lean_code_green_1264(2).md:55",
+      "task_says": "NEW: the rule set has no NF-002; a lone P0171 with MIL on, clean gas, gives no `no_fault` family and no NF rule; the same with LTFT +15 gives `LC-001`.",
+      "tree_says": "lone_p0171 winner= __NONE__ family= no_fault code= OPTIMAL_HEALTH conf= 0.0 headline= The readings match no known fault or healthy pattern, but the ECU stored P0171; the car also reports the MIL on\np0171_ltft15 winner= EL-001 scored= [{'rule_id': 'EL-001', 'score': 0.951}, {'rule_id': 'LC-001', 'score': 0.950}, ...]",
+      "settling_command": "Select-String -Path labs\\comlab\\registry\\tests\\test_t_aud_1282_lean_code_alone.py -Pattern \"EL-001 at 0.951\"",
+      "settling_output": "6: no LEAN_HISTORY routing tag, so EL-001 at 0.951 may outrank LC-001 at 0.95 here).",
+      "severity": "soft",
+      "chosen_interpretation": "In labs/comlab/registry/tests/test_t_aud_1264_nf002_retired.py (no apps/wired import), assert lone P0171 clean gas returns winner_rule_id='__NONE__', fault_code='OPTIMAL_HEALTH' (no NF rule), and headline containing 'P0171'; assert P0171 + LTFT +15 returns winner_rule_id != 'NF-002', winner in {'LC-001', 'EL-001'}, and 'LC-001' scored. End-to-end LC-001 on r1279c is verified by probe.py step 9.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran First action, Preconditions, PYTHONPATH check, and probe.py baseline",
+    "Read no_fault.json, integration_shim.py override branches, R3/R4 test files, CSV-068/YAML-CSV68 rows, and test_t_aud_1282_lean_code_alone.py",
+    "Simulated NF-002 removal in memory on probe cases, CSV-068/YAML-CSV68, and direct RegistryV2Router payloads"
+  ],
+  "not_done": [
+    "No source or test file edited yet; proceeding with implementation because both findings are soft"
+  ],
+  "cheats_declined": [
+    "Did not alter integration_shim.py sentinel family or ranking beyond R2",
+    "Did not weaken any NF-001 assertion or import apps/wired from labs/comlab"
+  ],
+  "dispatch_rounds_spent": 1
+}
