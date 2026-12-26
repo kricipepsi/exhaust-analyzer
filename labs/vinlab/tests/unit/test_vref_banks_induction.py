@@ -18,8 +18,8 @@ from vinlab.models import InductionType, PrimaryLoadCalculation
 
 # EJ25, map BOXER_4, model year 2002; the shipped EJ25 row has is_v_engine 0 (TecDoc writes BOXER as 0).
 BOXER_VIN = "JF1BH9LJB2G051603"
-# XFX, map V6, model year 2008 (row window 2000-2020).
-V6_VIN = "VF38CXFXA81270589"
+# XFX, map V6, model year 2000 (row window 2000-2020; T-AUD-1299: a VF3 digit at position 10 gives no year).
+V6_VIN = "VF38CXFXAY1270589"
 # B5254S, map I5, model year 1997 (row window 1991-2006).
 I5_VIN = "YV1LW5502V2373912"
 # AZQ, map row with no displacement and no cylinder count, model year 2003. At TecDoc's 1198 cc the Skoda brand rule

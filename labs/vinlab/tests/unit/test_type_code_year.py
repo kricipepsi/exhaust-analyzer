@@ -45,8 +45,8 @@ def test_type_code_vin_with_other_position_10_has_no_year(decoder):
 
 
 def test_other_wmis_keep_position_10(decoder):
-    # VF1CB05CF25935016: Renault, year code 2 (out of this row: Renault is not in the type-code set)
-    assert decoder.decode_vin_payload("VF1CB05CF25935016").model_year == 2002
+    # VF7SA5FR8AW511081: Citroen, year code A (T-AUD-1299: VF1 position 10 is no year)
+    assert decoder.decode_vin_payload("VF7SA5FR8AW511081").model_year == 2010
 
 
 def test_type_code_set_is_the_measured_one():
@@ -58,5 +58,5 @@ def test_type_code_set_is_the_measured_one():
 
 
 def test_numeric_positions_outside_the_set_keep_the_year(decoder):
-    # VF1 is not in the set, so digits at 4-9 do not suppress the year: code 2 is 2002
-    assert decoder._resolve_year("VF11234562A123456", {})[0] == 2002
+    # WVW is not in the set, so digits at 4-9 do not suppress the year: code 2 is 2002
+    assert decoder._resolve_year("WVW1234562A123456", {})[0] == 2002

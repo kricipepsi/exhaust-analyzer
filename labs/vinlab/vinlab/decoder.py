@@ -906,7 +906,9 @@ class RobustVINDecoder:
         year returns its first candidate, which the H2 gate refuses.
         """
         year_char = vin[9]
-        if year_char in _YEAR_PASSTHROUGH:
+        if year_char in _YEAR_PASSTHROUGH or vin[:3] in {"VF1", "WF0", "UU1"}:
+            return None, None
+        if vin[:3] in {"VF3", "VF7"} and year_char.isdigit():
             return None, None
         if vin[:3] in _TYPE_CODE_WMIS and vin[3:9].isdigit():
             return None, None

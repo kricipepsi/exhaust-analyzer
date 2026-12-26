@@ -27,7 +27,7 @@ REQUIRED_EMISSIONS_KEYS = {
 
 def test_schema_top_keys(decoder):
     """§9.1: to_json() includes all required top-level keys."""
-    dna = decoder.decode_vin_payload("VF1CB05CF25935016")
+    dna = decoder.decode_vin_payload("VF7SA5FR8AW511081")
     payload = dna.to_json_payload()
     missing = REQUIRED_TOP_KEYS - set(payload.keys())
     assert not missing, f"Missing top-level keys: {missing}"
@@ -36,14 +36,14 @@ def test_schema_top_keys(decoder):
 
 def test_schema_air_metering_architecture_shape(decoder):
     """§9.1: air_metering_architecture is a dict with exactly 3 keys."""
-    dna = decoder.decode_vin_payload("VF1CB05CF25935016")
+    dna = decoder.decode_vin_payload("VF7SA5FR8AW511081")
     arch = dna.to_json_payload()["air_metering_architecture"]
     assert set(arch.keys()) == REQUIRED_ARCH_KEYS
 
 
 def test_schema_emissions_shape(decoder):
     """§9.1: emissions is a dict with exactly 7 keys."""
-    dna = decoder.decode_vin_payload("VF1CB05CF25935016")
+    dna = decoder.decode_vin_payload("VF7SA5FR8AW511081")
     emissions = dna.to_json_payload()["emissions"]
     assert set(emissions.keys()) == REQUIRED_EMISSIONS_KEYS
 
@@ -111,7 +111,7 @@ def test_enum_induction_type(decoder, sample_vins):
 
 def test_enum_confidence(decoder):
     """§9.2: confidence is always a contract enum value."""
-    dna = decoder.decode_vin_payload("VF1CB05CF25935016")
+    dna = decoder.decode_vin_payload("VF7SA5FR8AW511081")
     assert dna.confidence in VALID_CONFIDENCE
 
 
@@ -192,8 +192,8 @@ def test_air_metering_consistency(decoder, sample_vins):
 
 def test_emissions_downstream_o2_post_1996(decoder):
     """§9.3: downstream_o2_present is True for model year >= 1996 (OBD-II mandate)."""
-    # VF1CB05CF25935016 → model_year=2002
-    dna = decoder.decode_vin_payload("VF1CB05CF25935016")
+    # VF7SA5FR8AW511081 → model_year=2010
+    dna = decoder.decode_vin_payload("VF7SA5FR8AW511081")
     assert dna.emissions.downstream_o2_present is True
 
 

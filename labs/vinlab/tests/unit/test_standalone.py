@@ -60,6 +60,6 @@ def test_decode_without_network_dependencies():
             del sys.modules[m]
 
         from vinlab import VinDNA, decode
-        dna = decode("VF1CB05CF25935016")
+        dna = decode("VF7SA5FR8AW511081")
         assert isinstance(dna, VinDNA)
         assert dna.confidence in ("HIGH", "PARTIAL")

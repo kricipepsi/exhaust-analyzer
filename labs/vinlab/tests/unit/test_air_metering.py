@@ -39,7 +39,7 @@ class TestDecoderIntegration:
     def test_contract_round_trip_identical(self) -> None:
         from vinlab import decode
 
-        dna = decode("VF1CB05CF25935016")
+        dna = decode("VF7SA5FR8AW511081")
         j = dna.to_json_payload()
         assert "primary_load_calculation" in j["air_metering_architecture"]
         assert "air_metering_strategy" in j

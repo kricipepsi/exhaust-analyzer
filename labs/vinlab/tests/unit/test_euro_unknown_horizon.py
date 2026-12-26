@@ -33,8 +33,8 @@ NO_YEAR_ROW_VIN = "JTDJG18C40N041061"
 F16D3_VIN = "KL1NF356J8K002340"
 # 14K4F row 1991-2006, model year 2010: the row is outside its window.
 OUT_OF_WINDOW_VIN = "SARRFMNHMAD141869"
-# RFK row 2003-2020, model year 2008.
-RFK_VIN = "VF33BRFKC83559254"
+# RFK row 2003-2020, model year 2010 (T-AUD-1299: a VF3 digit at position 10 gives no year).
+RFK_VIN = "VF33BRFKCA3559254"
 
 
 @pytest.fixture()
@@ -175,7 +175,7 @@ def test_out_of_window_row_year_decides(vref_copy, monkeypatch):
 def test_unrecognised_euro_string_is_unknown(vref_copy, monkeypatch):
     decoder = vref_copy("UPDATE engine_ref SET euro_norm = 'Euro IV' WHERE engine_code = 'RFK'")
     dna, flags = _decode(decoder, RFK_VIN, monkeypatch)
-    assert dna.model_year == 2008
+    assert dna.model_year == 2010
     assert dna.resolved_horizon == Horizon.ADAPTIVE
     assert dna.euro_emission_category is None
     assert dna.stress_idle_rpm_target == 3750  # no noise_rpm or rated_rpm on the row: STRESS_DEFAULT

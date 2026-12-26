@@ -34,9 +34,9 @@ def test_different_mini_data_dirs_return_independent_instances(
 
 
 def test_decode_uses_mini_data_dir_without_packaged_data(mini_data_dir: Path) -> None:
-    dna = decode("VF1CB05CF25935016", data_dir=mini_data_dir)
+    dna = decode("VF6CB05CF25935016", data_dir=mini_data_dir)
 
-    assert dna.vin == "VF1CB05CF25935016"
+    assert dna.vin == "VF6CB05CF25935016"
     assert dna.make == "Renault"
     assert dna.model_year == 2002  # source: mini_data/years.csv row year_code=2.
     assert dna.engine_displacement_liters == 1.149  # source: mini_data/seed.sql D4F row.
