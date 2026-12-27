@@ -38,6 +38,18 @@ names from GASLab and bring the harness pins and HC range in line with the curre
 as expected: harness fast suite 0 failed.
 
 ### Rulings that bind ###
+- **Correction 1 (Cowork, 2026-12-27, B153; binds over R1, R2, R4, R5 and Files to touch).**
+  (a) **R1 proceeds.** COMLab's CT-006 row and its own `ChemistryState`/`ChemicalSignature` member `TIMING_RETARDED` stay
+  (T-AUD-1353 correction 1; decision T-AUD-1363). `labs/comlab` imports nothing from GASLab, so the GASLab deletion does not
+  touch them: that known reader is not a hard stop. Run the comlab suite once after the cut (Verification step 1b) to show it.
+  (b) `repo/harness/tests/test_descriptor.py:128`: also exclude the four T-AUD-1323 signatures with no box (`WORN_ENGINE`,
+  `WORN_VALVE_SEALS`, `WORN_PISTON_RINGS`, `POA_SIGNATURE`), the same set as `NO_BOX_WEAR_SIGNATURES` in
+  `repo/labs/gaslab/tests/unit/test_ontology.py:18`, with a T-AUD-1323 comment.
+  (c) `repo/labs/gaslab/tests/unit/test_contracts.py:28` and `:34`: re-pin the member count 37 -> 35.
+  (d) `repo/harness/tests/test_overlap.py:209` and `:222`: the HC maximum of the full-envelope boxes 20000 -> 30000 (R3).
+  (e) The overlap pins are at `repo/harness/tests/test_overlap.py:354-356`: comment, box count 29, pair count 406.
+  (f) R5: the harness is in no register; resync only `gaslab-code` (no `rest-code` step).
+  Files to touch: `repo/labs/gaslab/tests/unit/` and `repo/harness/tests/` cover R2/R4 **and** correction 1.
 - **R1 GASLab names.** Delete `TIMING_RETARDED` and `FLAT_CAMSHAFT` from `ChemicalSignature` in
   `labs/gaslab/gaslab/contracts.py` and their two entries in `labs/gaslab/gaslab/family_map.py`. Before the cut, grep both
   names with `grep -rnw` in `labs` and `apps` (not `Vault/`, `graph/`, `*.md`, `*.json` reports): a production reader outside
@@ -101,10 +113,10 @@ Expected: `checked`, and no `MISSING` line.
 ### Files to touch ###
 - `repo/labs/gaslab/gaslab/contracts.py` (MODIFY)
 - `repo/labs/gaslab/gaslab/family_map.py` (MODIFY)
-- `repo/labs/gaslab/tests/unit/` (MODIFY: R2 only)
+- `repo/labs/gaslab/tests/unit/` (MODIFY: R2 and correction 1 only)
 - `repo/labs/gaslab/tests/fixtures/descriptor.py` (MODIFY)
 - `repo/harness/harness/generators/overlap.py` (MODIFY)
-- `repo/harness/tests/` (MODIFY: R4 only)
+- `repo/harness/tests/` (MODIFY: R4 and correction 1 only)
 - `repo/apps/wired/audit_tasks/codeaudit/` (MODIFY: candidates, claims and crosscheck CSVs of gaslab and rest only)
 - `repo/apps/wired/audit_tasks/labaudit/` (MODIFY: only a `same_as` of a dropped claim)
 - `repo/labs/gaslab/audit_tasks/wikiaudit/RULINGS.csv` (MODIFY)
@@ -123,6 +135,8 @@ In-scope gates (blocking). Run in Git Bash; `$PY` is `C:/4DApp/.venv/Scripts/pyt
 cd C:/4DApp/repo; PY=C:/4DApp/.venv/Scripts/python.exe; export PYTHONDONTWRITEBYTECODE=1
 # 1.
 (cd labs/gaslab && timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1)
+# 1b.
+(cd labs/comlab && timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q 2>&1 | tail -1); git checkout -- labs/comlab/registry/docs/case_library.html
 # 2.
 (PYTHONPATH='C:/4DApp/repo/harness;C:/4DApp/repo/labs/gaslab' timeout -k 10 290 $PY -m pytest -p no:cacheprovider -q harness/tests --deselect harness/tests/test_noise.py::test_noise_gaslab_run --deselect harness/tests/test_combinatorial.py::test_combinatorial_gaslab_run 2>&1 | tail -1); git checkout -- harness/harness_tasks/progress_notes/T-TH-1_boundary_report.md harness/harness_tasks/progress_notes/T-TH-2_overlap_report.md
 # 3.
@@ -139,6 +153,7 @@ grep -rnw "TIMING_RETARDED\|FLAT_CAMSHAFT" labs/gaslab/gaslab; echo grep-done
 git status --porcelain
 ```
 Expected:
+- Step 1b: comlab 1585 passed, 5 skipped (equal to base).
 - Steps 1-5: per Success criteria 1-3 against the baseline you recorded (step 5 on an exported tree).
 - Step 6: only `grep-done`.
 - Step 7: all passed.
