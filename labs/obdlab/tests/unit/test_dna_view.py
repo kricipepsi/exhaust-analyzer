@@ -1,10 +1,8 @@
 """Drift-guard tests for obdlab.schemas.dna_view against canonical wiki sources.
 
 OBDLab DNA-view enums source from two wikis:
-- obdlab-vocabulary enums (AirMeteringStrategy, O2SensorType, EuroEmissionCategory)
-  anchor to OBD_VOCABULARY.md §4.
-- cross-contract enums (InductionType, ResolvedHorizon, VinConfidence)
-  anchor to SEMANTIC_CONTRACT.md §8.
+- obdlab-vocabulary enum (O2SensorType) anchors to OBD_VOCABULARY.md §4.
+- cross-contract enum (VinConfidence) anchors to SEMANTIC_CONTRACT.md §8.
 """
 
 from pathlib import Path

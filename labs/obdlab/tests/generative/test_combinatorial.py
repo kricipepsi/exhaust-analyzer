@@ -24,9 +24,7 @@ _BASELINE: dict[str, Any] = {
     "number_of_banks": 1,
 }
 
-_BOX_META: dict[str, dict[str, Any]] = {
-    "ve_idle_collapse": {"air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK"},
-}
+_BOX_META: dict[str, dict[str, Any]] = {}
 
 GATED = {"trim_positive", "trim_negative"}
 

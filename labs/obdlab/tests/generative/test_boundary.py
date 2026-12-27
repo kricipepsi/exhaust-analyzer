@@ -31,9 +31,7 @@ _BASELINE: dict[str, Any] = {
 
 # Box definitions from descriptor.py _BOX_DEFS — replicated here for
 # the per-box dna_meta hints (narrowband vs wideband, etc.).
-_BOX_META: dict[str, dict[str, Any]] = {
-    "ve_idle_collapse": {"air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK"},
-}
+_BOX_META: dict[str, dict[str, Any]] = {}
 
 
 def _is_continuous_dim(dim: str, lo: float, hi: float) -> bool:
@@ -125,8 +123,7 @@ def test_boundary_channel_move_rate() -> None:
     )
 
     # Gated boxes: well-calibrated, geometric oracle applies.  Must pass ≥95%.
-    # Characterization boxes: approximate (VE) or complex (bank_asym) —
-    # reported but not gated.
+    # Only trim_positive and trim_negative remain; both are gated.
     _gated = {"trim_positive", "trim_negative"}
     gated_interior = sum(per_box[s]["interior"] for s in _gated)
     gated_moved = sum(per_box[s]["moved"] for s in _gated)
