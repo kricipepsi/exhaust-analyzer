@@ -1196,21 +1196,6 @@
  "dep_rows": [],
  "doc_drift": [
   {
-   "doc": "labs/obdlab/docs/ADR_OBDLab.md",
-   "line": 170,
-   "name": "dead_read"
-  },
-  {
-   "doc": "labs/obdlab/docs/ADR_OBDLab.md",
-   "line": 173,
-   "name": "semantic_gates_passed"
-  },
-  {
-   "doc": "labs/obdlab/docs/ADR_OBDLab.md",
-   "line": 203,
-   "name": "AirMeteringStrategyError"
-  },
-  {
    "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
    "line": 42,
    "name": "map_idle"
@@ -1274,21 +1259,6 @@
    "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
    "line": 558,
    "name": "knock_retard_deg"
-  },
-  {
-   "doc": "labs/obdlab/docs/PRD_OBDLab.md",
-   "line": 106,
-   "name": "LinearityAccumulator"
-  },
-  {
-   "doc": "labs/obdlab/docs/PRD_OBDLab.md",
-   "line": 224,
-   "name": "case_01"
-  },
-  {
-   "doc": "labs/obdlab/docs/PRD_OBDLab.md",
-   "line": 224,
-   "name": "case_06"
   }
  ],
  "docs_read": [
