@@ -2,11 +2,11 @@
 
 Canonical fields (15 original + total_trim_correction_delta_b2 per T-FX-1
 + lambda_perception_delta per T-OBDV2-ECU-PERCEPT-1 + per_bank_trim_delta per T-OBDV2-BANK-ASYM-1
-+ 6 analytics fields per T-OBD-WIRE-1 + intake_air_temp_c & throttle_pos_pct per T-OBDV2-7
++ 2 analytics fields per T-OBD-WIRE-1 + intake_air_temp_c & throttle_pos_pct per T-OBDV2-7
 + control_module_voltage_v per T-OBDV2-8 + per_cylinder_misfire_counts per T-OBDV2-9
 + ltft_cell_vector per T-OBDV2-11).
 All internally-computed analytics are emitted. COMLab's OBDLiveDataPayload mirror has no field named
-calculated_engine_load_pct, engine_rpm, maf_status or map_status (F-C4-10, T-AUD-17); it mirrors the raw bank 1 and
+calculated_engine_load_pct or engine_rpm (F-C4-10, T-AUD-17); it mirrors the raw bank 1 and
 bank 2 trims shrtft1, longft1, shrtft2 and longft2 (T-AUD-569, T-AUD-912).
 """
 
@@ -14,13 +14,10 @@ from pydantic import BaseModel, Field
 
 from obdlab.schemas.vocabulary import (
     FuelSystemStatus,
-    NodeMAFStatus,
-    NodeMAPStatus,
     O2FailureMode,
     O2NormalizationMode,
     RpmStateBucket,
     TrimAnalyticsGate,
-    VEValidity,
 )
 
 
@@ -83,21 +80,8 @@ class OBDLivePayload(BaseModel):
     o2_normalization_mode: O2NormalizationMode | None = None
     # wiki: §6.3 / §11 — O2 normalisation mode; None when analytics are frozen (§4.1)
 
-    ve_pct: float = Field(ge=0.0, le=200.0)  # design parameter, no wiki source (T-AUD-706) — max 200 to accommodate thermal shock steam overshoot
-    # wiki: OBDLab_KG_Wiki.md §10.1 — calculated volumetric efficiency; 0.0 sentinel when analytics frozen: design parameter, no wiki source (T-AUD-706)
-    # (ve_validity==UNKNOWN suppresses all VE-based router decisions)
-
-    ve_validity: VEValidity
-    # wiki: §5 / §10 — VE cross-check validity per §6.4; replaces ve_state_isValid
-
     trim_analytics_gate: TrimAnalyticsGate
     # wiki: §5 / §9 — analytics precondition gate; suppresses trim findings unless VALID
-
-    maf_status: NodeMAFStatus
-    # wiki: §5 / §10 — MAF sensor data provenance (REAL_SENSOR_FEED / VIRTUAL_EMULATION)
-
-    map_status: NodeMAPStatus
-    # wiki: §5 / §10 — MAP sensor data provenance (REAL_SENSOR_FEED / BACK_CALCULATED)
 
     o2_failure_mode: O2FailureMode
     # wiki: §5 / §6.7 — O2 sensor failure taxonomy; NO_FAULT when healthy

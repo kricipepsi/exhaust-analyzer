@@ -22,12 +22,9 @@ from obdlab.schemas.dna_view import (
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
     FuelSystemStatus,
-    NodeMAFStatus,
-    NodeMAPStatus,
     O2FailureMode,
     RpmStateBucket,
     TrimAnalyticsGate,
-    VEValidity,
 )
 
 # ── helpers ────────────────────────────────────────────────────────────
@@ -89,11 +86,6 @@ def test_warm_idle_high_dna(translator):
     assert payload.longft1 == -5.0
     assert payload.shrtft2 is None  # bank-2 null contract
     assert payload.longft2 is None
-    # VE should be valid for this healthy setup
-    assert payload.ve_validity == VEValidity.VALID
-    assert payload.ve_pct >= 0.0
-    assert payload.maf_status == NodeMAFStatus.REAL_SENSOR_FEED
-    assert payload.map_status == NodeMAPStatus.REAL_SENSOR_FEED
     # Analytics gate should be VALID for healthy warm idle
     assert payload.trim_analytics_gate == TrimAnalyticsGate.VALID
     # O2 failure should be NO_FAULT for healthy sensor
@@ -124,8 +116,6 @@ def test_null_dna_still_emits_payload(translator):
     assert isinstance(payload, OBDLivePayload)
     assert payload.engine_warmed is True
     assert payload.rpm_state_bucket == RpmStateBucket.STABILIZED_IDLE
-    # VE returns UNKNOWN without displacement (dna_view=None)
-    assert payload.ve_validity == VEValidity.UNKNOWN
     # Lambda normalized (narrowband 0.45 V)
     assert payload.normalized_obd_lambda == pytest.approx(1.0)
     # O2 failure mode is NO_FAULT for healthy narrowband
@@ -154,8 +144,6 @@ def test_cold_engine_bucket_override(translator):
     # Analytics frozen
     assert payload.normalized_obd_lambda is None  # wiki: OBDLab §4.1 — frozen analytics emit no lambda
     assert payload.total_trim_correction_delta == 0.0
-    assert payload.ve_validity == VEValidity.UNKNOWN
-    assert payload.ve_pct == 0.0  # wiki: §10 — 0.0 sentinel when analytics frozen
     assert payload.o2_failure_mode == O2FailureMode.NO_FAULT
     # Payload still emitted with engine RPM etc.
     assert payload.engine_rpm == 800
@@ -298,7 +286,7 @@ def test_public_import():
 
 
 def test_iat_tps_inputs_and_ground_trace(translator):
-    """Test IAT and TPS validate, IAT flows into VE, and ground trace passes without OBD verdict."""
+    """Test IAT and TPS validate, and ground trace passes without OBD verdict."""
     dna = _dna_high()
 
     # 1. Verify bounds and emit
@@ -312,14 +300,6 @@ def test_iat_tps_inputs_and_ground_trace(translator):
         translator.translate(_warm_idle_input(intake_air_temp_c=141.0), dna)
     with pytest.raises(PIDValidationError):
         translator.translate(_warm_idle_input(throttle_pos_pct=100.1), dna)
-
-    # 2. Verify IAT flows into ve_engine VE calculations
-    # Changing IAT should change ve_pct (as air density changes)
-    payload_cool = translator.translate(_warm_idle_input(intake_air_temp_c=0.0), dna)
-    payload_hot = translator.translate(_warm_idle_input(intake_air_temp_c=80.0), dna)
-    assert payload_cool.ve_pct is not None
-    assert payload_hot.ve_pct is not None
-    assert payload_cool.ve_pct != payload_hot.ve_pct
 
     # 3. Ground-trace fixture: IAT/ECT/TPS = -40 / -40 / 100 carries through
     # without OBD raising a verdict (OBDLab does not emit diagnostic verdicts, only fields)

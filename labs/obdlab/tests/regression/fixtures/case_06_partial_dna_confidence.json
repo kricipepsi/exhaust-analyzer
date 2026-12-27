@@ -30,7 +30,6 @@
     "engine_warmed": true,
     "rpm_state_bucket": "STABILIZED_IDLE",
     "normalized_obd_lambda": 1.05,
-    "total_trim_correction_delta": 29.0,
-    "ve_validity": "FAULT_VE_IDLE_COLLAPSE"
+    "total_trim_correction_delta": 29.0
   }
 }

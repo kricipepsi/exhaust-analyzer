@@ -25,7 +25,7 @@ from obdlab.schemas.dna_view import (  # noqa: E402
     VinConfidence,
 )
 from obdlab.schemas.payload import OBDLivePayload  # noqa: E402
-from obdlab.schemas.vocabulary import O2FailureMode, VEValidity  # noqa: E402
+from obdlab.schemas.vocabulary import O2FailureMode  # noqa: E402
 
 
 def is_default_shape(payload: OBDLivePayload) -> bool:
@@ -40,8 +40,6 @@ def is_default_shape(payload: OBDLivePayload) -> bool:
     return (
         payload.o2_failure_mode == O2FailureMode.NO_FAULT
         and payload.normalized_obd_lambda is None
-        and payload.ve_pct == 0.0
-        and payload.ve_validity == VEValidity.UNKNOWN
         and payload.total_trim_correction_delta == 0.0
         and payload.total_trim_correction_delta_b2 is None
         and payload.per_bank_trim_delta is None
@@ -92,12 +90,6 @@ def is_signal_bearing(row: dict[str, str]) -> bool:
     # Values inside this zone map to 0.45V (stoich) → no channel moves.
     obd_lambda = _parse_float(row.get("obd_lambda", ""))
     if obd_lambda is not None and (obd_lambda < 0.99 or obd_lambda > 1.01):
-        return True
-
-    # VE signal: airflow or manifold pressure present
-    maf = _parse_float(row.get("mass_airflow_gps", ""))
-    map_kpa = _parse_float(row.get("manifold_vacuum_kpa", ""))
-    if maf is not None or map_kpa is not None:
         return True
 
     # Bank-2 signal: bank-2 trims present on a dual-bank configuration
@@ -264,7 +256,7 @@ def channel_moved_for_box(payload: Any, box_sig: str) -> bool:
 
     Each box signature maps to a specific channel predicate.
     """
-    from obdlab.schemas.vocabulary import O2FailureMode, VEValidity
+    from obdlab.schemas.vocabulary import O2FailureMode
 
     if box_sig == "trim_positive":
         return bool(payload.total_trim_correction_delta >= 5.0)
@@ -284,8 +276,6 @@ def channel_moved_for_box(payload: Any, box_sig: str) -> bool:
             payload.lambda_perception_delta is not None
             and payload.lambda_perception_delta > 0
         )
-    if box_sig == "ve_idle_collapse":
-        return bool(payload.ve_validity == VEValidity.FAULT_VE_IDLE_COLLAPSE)
     if box_sig == "bank_asym":
         return bool(payload.per_bank_trim_delta is not None)
     return False

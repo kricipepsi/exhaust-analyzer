@@ -35,7 +35,6 @@
     "shrtft2": null,
     "longft2": null,
     "normalized_obd_lambda": 1.05,
-    "total_trim_correction_delta": 29.0,
-    "ve_validity": "FAULT_VE_IDLE_COLLAPSE"
+    "total_trim_correction_delta": 29.0
   }
 }

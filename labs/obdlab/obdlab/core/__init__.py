@@ -12,7 +12,6 @@ from obdlab.core.semantic_consistency_checker import SemanticConsistencyChecker
 from obdlab.core.sensor_signal_translator import SensorSignalTranslator
 from obdlab.core.state_bucketing import compute_bucket
 from obdlab.core.trim_vector_aggregator import TrimVectorAggregator
-from obdlab.core.ve_engine import VEEngine
 
 __all__ = [
     "AnalyticsPreconditions",
@@ -24,6 +23,5 @@ __all__ = [
     "SemanticConsistencyChecker",
     "SensorSignalTranslator",
     "TrimVectorAggregator",
-    "VEEngine",
     "compute_bucket",
 ]

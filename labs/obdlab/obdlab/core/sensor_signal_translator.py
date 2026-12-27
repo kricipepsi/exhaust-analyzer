@@ -4,14 +4,13 @@ Wires together the full §3–§12 processing chain:
   [1] PIDIngestionValidator     (§3)  → sanitized PIDs
   [2] State bucketing            (§8.2) → rpm_state_bucket (before semantic check — F-O7 fix)
   [3] SemanticConsistencyChecker (§4)  → thermal gate override
-  [4] VEEngine.compute_ve        (§10) → ve_pct, maf_status, map_status, ve_validity
-  [5] O2Normalizer.normalize     (§11) → normalized_obd_lambda, o2_mode, o2_failure_mode
-  [6] TrimVectorAggregator       (§12) → total_trim_correction_delta
-  [7] AnalyticsPreconditions     (§9)  → trim_analytics_gate
+  [4] O2Normalizer.normalize     (§11) → normalized_obd_lambda, o2_mode, o2_failure_mode
+  [5] TrimVectorAggregator       (§12) → total_trim_correction_delta
+  [6] AnalyticsPreconditions     (§9)  → trim_analytics_gate
   ASSEMBLE OBDLivePayload        (§5)  → all analytics fields surfaced
 
-Thermal gate at step [3] short-circuits steps [4]–[6] (analytics frozen)
-but step [7] still runs to populate the trim_analytics_gate.
+Thermal gate at step [3] short-circuits steps [4]–[5] (analytics frozen)
+but step [6] still runs to populate the trim_analytics_gate.
 """
 
 import logging
@@ -26,16 +25,12 @@ from obdlab.core.pid_ingestion_validator import PIDIngestionValidator
 from obdlab.core.semantic_consistency_checker import SemanticConsistencyChecker
 from obdlab.core.state_bucketing import compute_bucket
 from obdlab.core.trim_vector_aggregator import TrimVectorAggregator
-from obdlab.core.ve_engine import VEEngine
 from obdlab.schemas.dna_view import O2SensorType, ObdLabDnaView
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
-    NodeMAFStatus,
-    NodeMAPStatus,
     O2FailureMode,
     O2NormalizationMode,
     RpmStateBucket,
-    VEValidity,
 )
 
 logger = logging.getLogger(__name__)
@@ -60,7 +55,6 @@ class SensorSignalTranslator:
     def __init__(self) -> None:
         self._validator = PIDIngestionValidator(_BOUNDS_PATH)
         self._semantic = SemanticConsistencyChecker()
-        self._ve_engine = VEEngine()
         self._o2_normalizer = O2Normalizer()
         self._analytics = AnalyticsPreconditions()
 
@@ -76,16 +70,15 @@ class SensorSignalTranslator:
           2. State bucketing (§8.2) — computed before semantic check so
              Physics Gate 3 can read rpm_state_bucket (F-O7 fix).
           3. SemanticConsistencyChecker — Physics Gates + thermal gate (§4)
-          4. VEEngine.compute_ve (§10) — frozen if thermal gate triggered
-          5. O2Normalizer.normalize (§11) — frozen if thermal gate triggered
-          6. TrimVectorAggregator (§12) — frozen if thermal gate triggered
-          7. AnalyticsPreconditions (§9) — always runs
+          4. O2Normalizer.normalize (§11) — frozen if thermal gate triggered
+          5. TrimVectorAggregator (§12) — frozen if thermal gate triggered
+          6. AnalyticsPreconditions (§9) — always runs
 
         Args:
             raw_user_inputs: dict of manually-entered PID values (may include
                 alternate-unit fields like coolant_temp_f, manifold_vacuum_psi).
-            dna_view: typed DNA view or None (defaults to DUAL_MAF_MAP CROSSCHECK
-                VE routing + NARROWBAND O2 + confidence NONE equivalent).
+            dna_view: typed DNA view or None (defaults to
+                NARROWBAND O2 + confidence NONE equivalent).
 
         Returns:
             OBDLivePayload with all canonical fields populated.
@@ -110,10 +103,6 @@ class SensorSignalTranslator:
         rpm_bucket = compute_bucket(sanitized, dna_view)
         sanitized["rpm_state_bucket"] = rpm_bucket.value
 
-        # Store induction_type for VE fault classifier
-        if dna_view is not None:
-            sanitized["induction_type"] = dna_view.induction_type.value
-
         # [3] Semantic consistency — Physics Gates + thermal gate (§4)
         # Physics Gate 3 reads rpm_state_bucket from sanitized (now present).
         # Thermal gate may override the bucket (cold engine → COLD_OPEN_LOOP_INVALID).
@@ -133,19 +122,7 @@ class SensorSignalTranslator:
 
         analytics_frozen = rpm_bucket == RpmStateBucket.COLD_OPEN_LOOP_INVALID
 
-        # [4] VE computation (§10) — frozen if thermal gate triggered
-        if analytics_frozen:
-            ve_pct_val: float = 0.0  # design parameter, no wiki source (T-AUD-706) — 0.0 sentinel when analytics frozen; ve_validity==UNKNOWN suppresses router use
-            maf_status = NodeMAFStatus.REAL_SENSOR_FEED
-            map_status = NodeMAPStatus.REAL_SENSOR_FEED
-            ve_validity = VEValidity.UNKNOWN
-        else:
-            ve_pct_raw, maf_status, map_status, ve_validity = (
-                self._ve_engine.compute_ve(sanitized, rpm_bucket, dna_view)
-            )
-            ve_pct_val = ve_pct_raw or 0.0  # design parameter, no wiki source (T-AUD-706) — None guard; 0.0 sentinel when None
-
-        # [5] O2 normalisation (§11) — frozen if thermal gate triggered
+        # [4] O2 normalisation (§11) — frozen if thermal gate triggered
         if analytics_frozen:
             # wiki: OBDLab_KG_Wiki.md §4.1 — FREEZE blocks ALL downstream trim, lambda, VE analytics; no made-up λ
             normalized_lambda: float | None = None
@@ -156,7 +133,7 @@ class SensorSignalTranslator:
                 sanitized, dna_view,
             )
 
-        # [6] Trim vector aggregation (§12) — frozen if thermal gate triggered
+        # [5] Trim vector aggregation (§12) — frozen if thermal gate triggered
         if analytics_frozen:
             total_trim = 0.0
             total_trim_b2 = None  # wiki: §12.1 — frozen, no bank-2 computation
@@ -164,7 +141,7 @@ class SensorSignalTranslator:
         else:
             total_trim, total_trim_b2, per_bank_trim_delta = TrimVectorAggregator.aggregate(sanitized)
 
-        # [7] Analytics preconditions (§9) — always runs
+        # [6] Analytics preconditions (§9) — always runs
         trim_gate = self._analytics.evaluate(
             sanitized,
             semantic_gates_passed=(len(gates_passed) == 3),
@@ -207,11 +184,7 @@ class SensorSignalTranslator:
             normalized_obd_lambda=normalized_lambda,
             lambda_perception_delta=lambda_perception_delta,
             o2_normalization_mode=o2_normalization_mode,
-            ve_pct=ve_pct_val,
-            ve_validity=ve_validity,
             trim_analytics_gate=trim_gate,
-            maf_status=maf_status,
-            map_status=map_status,
             o2_failure_mode=o2_failure_mode_result,
             fuel_system_status=sanitized["fuel_system_status"],
             freeze_frame_pids=sanitized.get("freeze_frame_pids", {}),

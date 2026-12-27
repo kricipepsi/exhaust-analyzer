@@ -20,7 +20,7 @@ from obdlab.schemas.dna_view import (
     VinConfidence,
 )
 from obdlab.schemas.payload import OBDLivePayload
-from obdlab.schemas.vocabulary import RpmStateBucket, VEValidity
+from obdlab.schemas.vocabulary import RpmStateBucket
 
 
 @pytest.fixture(scope="module")
@@ -182,8 +182,6 @@ def test_smoke_cold_engine_none_dna(translator):
     assert payload.rpm_state_bucket == RpmStateBucket.COLD_OPEN_LOOP_INVALID
     assert payload.normalized_obd_lambda is None
     assert payload.total_trim_correction_delta == 0.0
-    assert payload.ve_validity == VEValidity.UNKNOWN
-    assert payload.ve_pct == 0.0  # wiki: §10 — 0.0 sentinel when analytics frozen
     # Payload still emitted
     assert payload.engine_rpm == 800
     assert payload.coolant_temp_c == 40.0

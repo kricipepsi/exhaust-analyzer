@@ -6,12 +6,9 @@ from pydantic import ValidationError
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
     FuelSystemStatus,
-    NodeMAFStatus,
-    NodeMAPStatus,
     O2FailureMode,
     RpmStateBucket,
     TrimAnalyticsGate,
-    VEValidity,
 )
 
 # ── canonical 16-field dict ────────────────────────────────────────────
@@ -31,11 +28,7 @@ def _canonical_kwargs(**overrides):
         "longft2": None,
         "total_trim_correction_delta": -8.0,
         "normalized_obd_lambda": 1.0,
-        "ve_pct": 62.0,
-        "ve_validity": VEValidity.VALID,
         "trim_analytics_gate": TrimAnalyticsGate.VALID,
-        "maf_status": NodeMAFStatus.REAL_SENSOR_FEED,
-        "map_status": NodeMAPStatus.REAL_SENSOR_FEED,
         "o2_failure_mode": O2FailureMode.NO_FAULT,
         "fuel_system_status": FuelSystemStatus.CL,
         "freeze_frame_pids": {},
@@ -62,8 +55,8 @@ def test_canonical_construction_round_trip():
         "total_trim_correction_delta", "total_trim_correction_delta_b2",
         "per_bank_trim_delta",
         "normalized_obd_lambda", "lambda_perception_delta", "o2_normalization_mode",
-        "ve_pct", "ve_validity", "trim_analytics_gate",
-        "maf_status", "map_status", "o2_failure_mode",
+        "trim_analytics_gate",
+        "o2_failure_mode",
         "fuel_system_status", "freeze_frame_pids",
         "intake_air_temp_c", "throttle_pos_pct",
         "control_module_voltage_v", "per_cylinder_misfire_counts",
@@ -238,16 +231,6 @@ def test_o2_failure_mode_stuck_lean_round_trip():
     assert reloaded.o2_failure_mode == O2FailureMode.STUCK_LEAN
 
 
-def test_ve_validity_unknown_when_analytics_frozen():
-    """ve_pct=0.0 + ve_validity=UNKNOWN when analytics frozen (wiki: §10)."""
-    payload = OBDLivePayload(**_canonical_kwargs(
-        ve_pct=0.0,
-        ve_validity=VEValidity.UNKNOWN,
-    ))
-    assert payload.ve_pct == 0.0
-    assert payload.ve_validity == VEValidity.UNKNOWN
-
-
 # ── intake_air_temp_c & throttle_pos_pct boundaries ───────────────────
 
 def test_iat_and_tps_at_boundaries():
@@ -288,4 +271,3 @@ def test_vpwr_out_of_bounds_rejected():
         OBDLivePayload(**_canonical_kwargs(control_module_voltage_v=-0.1))
     with pytest.raises(ValidationError):
         OBDLivePayload(**_canonical_kwargs(control_module_voltage_v=18.1))
-

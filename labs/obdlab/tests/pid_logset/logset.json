@@ -32,7 +32,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": -6.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -74,7 +73,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 3.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -116,7 +114,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -159,7 +156,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.05,
       "total_trim_correction_delta": 20.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -201,7 +197,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 0.95,
       "total_trim_correction_delta": -18.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -242,7 +237,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.15,
       "total_trim_correction_delta": 25.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -283,7 +277,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 0.85,
       "total_trim_correction_delta": -25.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -325,7 +318,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.05,
       "total_trim_correction_delta": 6.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": true,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -367,7 +359,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 0.95,
       "total_trim_correction_delta": -6.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": true,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -482,7 +473,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.05,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": true,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -523,7 +513,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 0.95,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": true,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -565,7 +554,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 25.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -607,7 +595,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": -25.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -651,7 +638,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 5.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -694,7 +680,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "FAULT_VE_IDLE_COLLAPSE",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -736,7 +721,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 20.0,
-      "ve_validity": "FAULT_MAF_CONTAMINATION",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STRESS_IDLE"
@@ -778,7 +762,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "FAULT_VE_SENSOR_SKEW",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -820,7 +803,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -862,7 +844,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "REGULATORY_HIGH_IDLE"
@@ -904,7 +885,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STRESS_IDLE"
@@ -946,7 +926,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": null,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "ENGINE_COLD",
       "o2_channel_fault": false,
       "rpm_state_bucket": "COLD_OPEN_LOOP_INVALID"
@@ -988,7 +967,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": null,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "UNKNOWN",
       "trim_analytics_gate": "ENGINE_COLD",
       "o2_channel_fault": false,
       "rpm_state_bucket": "COLD_OPEN_LOOP_INVALID"
@@ -1030,7 +1008,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "OPEN_LOOP",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1074,7 +1051,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "O2_FAULT_ACTIVE",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1118,7 +1094,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "CKP_CMP_FAULT_ACTIVE",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1160,7 +1135,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "CODES_RECENTLY_CLEARED",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1203,7 +1177,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "WOT_ACTIVE",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1246,7 +1219,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "DFCO_ACTIVE",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1558,7 +1530,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "FAULT_VE_SENSOR_SKEW",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1602,7 +1573,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1647,7 +1617,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1691,7 +1660,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1735,7 +1703,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1779,7 +1746,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1823,7 +1789,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1867,7 +1832,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1911,7 +1875,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1955,7 +1918,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -1997,7 +1959,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -2039,7 +2000,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
@@ -2081,7 +2041,6 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "ve_validity": "VALID",
       "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"

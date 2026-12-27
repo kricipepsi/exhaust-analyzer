@@ -6,7 +6,8 @@ import pytest
 from obdlab.core.exceptions import PIDValidationError, SemanticConsistencyError
 from obdlab.core.sensor_signal_translator import SensorSignalTranslator
 from obdlab.schemas.dna_view import ObdLabDnaView
-from obdlab.schemas.vocabulary import O2FailureMode, VEValidity
+from obdlab.schemas.vocabulary import O2FailureMode
+from tests.conftest import is_default_shape
 
 _LOGSET_PATH = Path(__file__).resolve().parent / "logset.json"
 
@@ -75,9 +76,6 @@ def test_pid_logset_case(case):
         assert payload.rpm_state_bucket.value == sig["rpm_state_bucket"], (
             f"rpm_state_bucket mismatch: expected {sig['rpm_state_bucket']}, got {payload.rpm_state_bucket.value}"
         )
-        assert payload.ve_validity.value == sig["ve_validity"], (
-            f"ve_validity mismatch: expected {sig['ve_validity']}, got {payload.ve_validity.value}"
-        )
         assert payload.trim_analytics_gate.value == sig["trim_analytics_gate"], (
             f"trim_analytics_gate mismatch: expected {sig['trim_analytics_gate']}, got {payload.trim_analytics_gate.value}"
         )
@@ -138,12 +136,6 @@ def test_coverage_matrix_and_aggregate_rate():
     assert any(isinstance(t, (int, float)) and t > 15.0 for t in trims)    # large positive
     assert any(isinstance(t, (int, float)) and t < -15.0 for t in trims)   # large negative
 
-    # 5. VE validity faults (collapse, contamination, skew)
-    ve_validities = {c["expected_obd_signature"]["ve_validity"] for c in non_rejections}
-    assert "FAULT_VE_IDLE_COLLAPSE" in ve_validities
-    assert "FAULT_MAF_CONTAMINATION" in ve_validities
-    assert "FAULT_VE_SENSOR_SKEW" in ve_validities
-
     # 6. RPM/thermal states (stabilized, regulatory high, stress, cold start)
     buckets = {c["expected_obd_signature"]["rpm_state_bucket"] for c in non_rejections}
     assert "STABILIZED_IDLE" in buckets
@@ -183,12 +175,7 @@ def test_coverage_matrix_and_aggregate_rate():
     default_count = 0
     for case in non_rejections:
         payload = translator.translate(case["raw_pids"], ObdLabDnaView.model_validate(case["dna_view"]))
-        if (
-            payload.o2_failure_mode == O2FailureMode.NO_FAULT
-            and payload.ve_pct == 0.0
-            and payload.ve_validity == VEValidity.UNKNOWN
-            and payload.total_trim_correction_delta == 0.0
-        ):
+        if is_default_shape(payload):
             default_count += 1
 
     default_pct = (default_count / len(non_rejections)) * 100.0

@@ -24,8 +24,6 @@
     "calculated_engine_load_pct": 22.0,
     "shrtft2": null,
     "longft2": null,
-    "ve_validity": "UNKNOWN",
-    "ve_pct": 0.0,
     "normalized_obd_lambda": null,
     "total_trim_correction_delta": 0.0
   }

@@ -80,20 +80,6 @@ _BOX_DEFS: list[dict[str, Any]] = [
         "src": "obdlab/core/sensor_signal_translator.py:172-180",
         "dna": {"upstream_o2_type": "WIDEBAND_LINEAR"},
     },
-    # -- VE validity boxes --
-    {
-        "sig": "ve_idle_collapse",
-        "dims": {
-            "mass_airflow_gps": (0.0, 30.0),
-            "manifold_vacuum_kpa": (46.0, 100.0),
-            "engine_rpm": (650, 900),
-        },
-        "channel": "ve_validity",
-        "default": "UNKNOWN",
-        "predicate": "== FAULT_VE_IDLE_COLLAPSE",
-        "src": "obdlab/core/ve_engine.py:89-118",
-        "dna": {"air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK"},
-    },
     # -- Bank asymmetry box --
     {
         "sig": "bank_asym",

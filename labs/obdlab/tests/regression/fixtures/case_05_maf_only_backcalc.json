@@ -33,8 +33,6 @@
     "manifold_vacuum_kpa": null,
     "shrtft2": null,
     "longft2": null,
-    "ve_validity": "UNKNOWN",
-    "map_status": "BACK_CALCULATED",
     "normalized_obd_lambda": 1.0,
     "total_trim_correction_delta": -8.0
   }

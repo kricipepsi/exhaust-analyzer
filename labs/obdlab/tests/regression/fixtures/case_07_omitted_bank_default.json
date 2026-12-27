@@ -37,7 +37,6 @@
     "longft1": -5.0,
     "shrtft2": null,
     "longft2": null,
-    "ve_validity": "VALID",
     "o2_failure_mode": "NO_FAULT",
     "normalized_obd_lambda": 1.0
   }

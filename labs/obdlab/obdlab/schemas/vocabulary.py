@@ -34,18 +34,6 @@ class O2NormalizationMode(StrEnum):
     O2_CHANNEL_FAULT                   = "O2_CHANNEL_FAULT"                   # design parameter, no wiki source (T-AUD-706) — out-of-range input; clamped lambda, payload flagged
 
 
-class VEValidity(StrEnum):
-    """VE cross-check validity per OBDLab_KG_Wiki.md §6.4 / §10.3.
-
-    Source: OBDLab_KG_Wiki.md §6.4.
-    """
-    VALID                    = "VALID"                    # wiki: §6.4 — VE within expected range
-    FAULT_VE_IDLE_COLLAPSE   = "FAULT_VE_IDLE_COLLAPSE"   # wiki: §6.4 — VE < 50% at STABILIZED_IDLE
-    FAULT_MAF_CONTAMINATION  = "FAULT_MAF_CONTAMINATION"  # wiki: §6.4 — VE < 65% at STRESS_IDLE + positive TFT
-    FAULT_VE_SENSOR_SKEW     = "FAULT_VE_SENSOR_SKEW"     # wiki: §6.4 — VE > 85% at idle on NA engine
-    UNKNOWN                  = "UNKNOWN"                  # wiki: §6.4 — insufficient inputs to compute
-
-
 class TrimAnalyticsGate(StrEnum):
     """Analytics precondition gate per OBDLab_KG_Wiki.md §6.5 / §9.
 
@@ -60,24 +48,6 @@ class TrimAnalyticsGate(StrEnum):
     WOT_ACTIVE              = "WOT_ACTIVE"              # wiki: §6.5 — throttle at wide-open
     DFCO_ACTIVE             = "DFCO_ACTIVE"             # wiki: §6.5 — decel fuel cut-off
     SEMANTIC_ERROR          = "SEMANTIC_ERROR"          # wiki: §6.5 — Physics Gate violation (§4)
-
-
-class NodeMAFStatus(StrEnum):
-    """MAF sensor data provenance per OBDLab_KG_Wiki.md §6.6.
-
-    Source: OBDLab_KG_Wiki.md §6.6.
-    """
-    REAL_SENSOR_FEED   = "REAL_SENSOR_FEED"    # wiki: §6.6 — MAF sensor physically present and reading
-    VIRTUAL_EMULATION  = "VIRTUAL_EMULATION"   # wiki: §6.6 — MAP_ONLY route, MAF value is computed
-
-
-class NodeMAPStatus(StrEnum):
-    """MAP sensor data provenance per OBDLab_KG_Wiki.md §6.6.
-
-    Source: OBDLab_KG_Wiki.md §6.6.
-    """
-    REAL_SENSOR_FEED   = "REAL_SENSOR_FEED"    # wiki: §6.6 — MAP sensor physically present and reading
-    BACK_CALCULATED    = "BACK_CALCULATED"     # wiki: §6.6 — MAF_ONLY route, MAP value is inferred
 
 
 class FuelSystemStatus(StrEnum):
