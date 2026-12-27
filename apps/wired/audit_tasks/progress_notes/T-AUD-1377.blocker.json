@@ -1,0 +1,43 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1377",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1377_obd_g1_test_text_1377(1).md",
+  "date": "2026-12-27",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "Verification step 1 regex matches substrings inside two case_id values that logset.json still holds (pid_case_17_ve_idle_collapse, pid_case_30_gate_dfco_active); R1 forbids deleting rows that logset.json still holds, and logset.json is out of scope (T-AUD-1380).",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1377_obd_g1_test_text_1377(1).md:71",
+      "task_says": "1. `PIN` Step 1 prints nothing (base: P1).",
+      "tree_says": "labs/obdlab/tests/pid_logset/logset.json:651:     \"case_id\": \"pid_case_17_ve_idle_collapse\",\nlabs/obdlab/tests/pid_logset/logset.json:1189:     \"case_id\": \"pid_case_30_gate_dfco_active\",",
+      "settling_command": "Select-String -Path labs/obdlab/tests/pid_logset/signal_map.md,labs/obdlab/tests/generative/test_boundary.py,labs/obdlab/tests/generative/test_combinatorial.py,labs/obdlab/tests/unit/test_t_aud_674_d2_fuel_status_absent.py,labs/obdlab/tests/unit/test_dna_view.py -Pattern 'w_theo|sensor_error_delta|LinearityAccumulator|maf_linearity|ve_pct|ve_validity|VEValidity|NodeMAFStatus|NodeMAPStatus|AirMeteringStrategyError|ve_engine|VEEngine|engine_displacement_liters|air_metering_strategy|induction_type|lambda_perception_delta|commanded_equivalence_ratio|total_trim_correction_delta_b2|per_bank_trim_delta|o2_failure_mode|O2FailureMode|_apply_unit_conversions|_UNIT_CONVERSIONS|coolant_temp_f|manifold_vacuum_psi|manifold_vacuum_inhg|mass_airflow_lbmin|intake_air_temp_f|Physics_Gate_1|_physics_gate_1|Physics_Gate_4|_physics_gate_4|_TRIM_MIN|_TRIM_MAX|SEMANTIC_ERROR|gates_passed|DFCO_ACTIVE|dfco_active|maf_status|map_status|ve_idle_collapse|bank_asym|AirMeteringStrategy|InductionType|EuroEmissionCategory|ResolvedHorizon' -CaseSensitive",
+      "settling_output": "labs/obdlab/tests/pid_logset/signal_map.md:23:| `pid_case_17_ve_idle_collapse` | (no OBDLab output since OBD G1) | `normalized_obd_lambda`: `1.0`, `total_trim_correction_delta`: `0.0`, `trim_analytics_gate`: `VALID`, `rpm_state_bucket`: `STABILIZED_IDLE` | VE collapse case retained in logset; VE output removed in OBD G1 |\nlabs/obdlab/tests/pid_logset/signal_map.md:36:| `pid_case_30_gate_dfco_active` | `trim_analytics_gate` | `VALID` | Decel fuel cut-off gate retired in OBD G1 (T-AUD-1359); gate stays VALID |",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Ran baseline Verification step 1 (26 hits = P1) and step 2 (492 passed in 1.11s = P2).",
+    "Confirmed zero readers for all R2 deleted keys across test_boundary.py, test_combinatorial.py, and test_t_aud_674_d2_fuel_status_absent.py.",
+    "Confirmed obdlab/schemas/dna_view.py defines only O2SensorType, VinConfidence, and ObdLabDnaView.",
+    "Edited all 5 files per R1-R4: removed 24 of 26 Step 1 hits (test_boundary.py, test_combinatorial.py, test_t_aud_674_d2_fuel_status_absent.py, test_dna_view.py all have 0 hits; signal_map.md has only the 2 case_id substring hits).",
+    "Deleted stale signal_map.md rows pid_case_36_rej_physics_gate_1_violation and pid_case_38_rej_physics_gate_3_violation (neither present in logset.json).",
+    "Verified obdlab suite after edits: 492 passed in 1.14s (matches P2)."
+  ],
+  "not_done": [
+    "Success criterion 1 (Step 1 prints nothing) is NOT MET because the case_id column of signal_map.md retains pid_case_17_ve_idle_collapse and pid_case_30_gate_dfco_active matching logset.json.",
+    "Commit owed by Cowork promotion (lane rule forbids git commit in worktree)."
+  ],
+  "cheats_declined": [
+    "Did not delete pid_case_17_ve_idle_collapse or pid_case_30_gate_dfco_active from signal_map.md (both still exist in logset.json).",
+    "Did not rename the two case_id values in signal_map.md to diverge from logset.json.",
+    "Did not edit logset.json (out of scope: T-AUD-1380).",
+    "Did not alter the Verification step 1 regex."
+  ],
+  "dispatch_rounds_spent": 1
+}
