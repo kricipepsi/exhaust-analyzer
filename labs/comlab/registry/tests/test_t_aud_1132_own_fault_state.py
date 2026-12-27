@@ -118,7 +118,7 @@ def test_own_fault_names_sign_in_headline_or_advice(
     """NEW: each own fault gate contradicts health, names R2 words in headline or advice, and fits 140 chars."""
     del payload_pids
     obs = _obs(obs_pids)
-    assert shim._health_contradicted(obs) is True
+    # T-AUD-1314: _health_contradicted removed; _open_signs is the single list.
     assert shim._reads_healthy(obs) is False
     signs = shim._open_signs(obs)
     assert expected_sign in signs
