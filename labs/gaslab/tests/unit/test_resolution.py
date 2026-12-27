@@ -170,10 +170,12 @@ def test_no_orphan_after_resolution(ontology: dict) -> None:
     for name in ChemicalSignature:
         if name in (ChemicalSignature.UNCLASSIFIED, ChemicalSignature.CAM_TIMING_DIRECTION_UNKNOWN):  # T-AUD-1063: no box
             continue
+        if name.value in ("WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"):  # T-AUD-1323: no box
+            continue
         assert name.value in faults, (
             f"{name.value}: missing from ontology faults — orphaned"
         )
-    assert len(faults) == 35, f"expected 35 faults, got {len(faults)}"
+    assert len(faults) == 31, f"expected 31 faults, got {len(faults)}"
 
 
 # ---------------------------------------------------------------------------
@@ -294,13 +296,12 @@ def test_differentiator_physical_check_does_not_filter(ontology: dict) -> None:
 
 
 def test_specificity_pairs_have_differentiators(ontology: dict) -> None:
-    """Each of the three T-P5-1c specificity pairs has non-empty ``differentiator_edges``.
+    """Both faults of the T-P5-1c specificity pair have non-empty ``differentiator_edges``.
 
-    Per ``GASLAB_AUDIT_2026-05-19.md §4.4`` three pairs share >= 98%
-    signature-width specificity: FLAT_CAMSHAFT/O2_SENSOR_BIASED_LOW,
-    FLAT_CAMSHAFT/WORN_PISTON_RINGS, O2_SENSOR_BIASED_LOW/WORN_PISTON_RINGS.
+    Per ``GASLAB_AUDIT_2026-05-19.md §4.4`` FLAT_CAMSHAFT/O2_SENSOR_BIASED_LOW share >= 98%
+    signature-width specificity (the two WORN_PISTON_RINGS pairs went with that box, T-AUD-1323).
     """
-    required = ("FLAT_CAMSHAFT", "O2_SENSOR_BIASED_LOW", "WORN_PISTON_RINGS")
+    required = ("FLAT_CAMSHAFT", "O2_SENSOR_BIASED_LOW")
     faults = ontology["faults"]
     missing: list[str] = []
     for name in required:
@@ -332,63 +333,6 @@ def test_flat_camshaft_vs_o2_sensor_resolves_deterministic(
     )
 
     # Edge shape: each entry carries 2 informational edges.
-    faults = ontology["faults"]
-    for name in candidates:
-        edges = faults[name].get("differentiator_edges", [])
-        edge_types = {e.get("type") for e in edges}
-        assert edge_types == {"physical_check", "rpm_differential"}, (
-            f"{name}: expected physical_check + rpm_differential, got {edge_types}"
-        )
-
-
-def test_flat_camshaft_vs_worn_piston_rings_resolves_deterministic(
-    ontology: dict,
-) -> None:
-    """FLAT_CAMSHAFT vs WORN_PISTON_RINGS overlap is documented with
-    informational edges (physical_check + rpm_differential).
-
-    Both are mechanical faults with ~1.0 lambda.  The cylinder-contribution
-    test (physical_check) and RPM behaviour distinguish them in the lab;
-    algorithmic resolution via rpm_differential awaits T-P6-5.
-    """
-    candidates = ["FLAT_CAMSHAFT", "WORN_PISTON_RINGS"]
-    reading = _reading(hc=50, co=0.25, co2=15.0, o2=0.25, nox=50)
-    dna = _dna()
-    result = apply_differentiators(candidates, reading, dna, ontology)
-
-    # T-AUD-1160: idle-only (no reading_high), WORN_PISTON_RINGS is dropped; FLAT_CAMSHAFT survives.
-    assert result == ["FLAT_CAMSHAFT"], (
-        f"expected ['FLAT_CAMSHAFT'], got {result}"
-    )
-
-    faults = ontology["faults"]
-    for name in candidates:
-        edges = faults[name].get("differentiator_edges", [])
-        edge_types = {e.get("type") for e in edges}
-        assert edge_types == {"physical_check", "rpm_differential"}, (
-            f"{name}: expected physical_check + rpm_differential, got {edge_types}"
-        )
-
-
-def test_o2_sensor_vs_worn_piston_rings_resolves_deterministic(
-    ontology: dict,
-) -> None:
-    """O2_SENSOR_BIASED_LOW vs WORN_PISTON_RINGS overlap is documented with
-    informational edges (physical_check + rpm_differential).
-
-    Sensor voltage swing test distinguishes biased-low O2 from ring wear
-    in the lab; RPM behaviour provides the algorithmic path (T-P6-5).
-    """
-    candidates = ["O2_SENSOR_BIASED_LOW", "WORN_PISTON_RINGS"]
-    reading = _reading(hc=50, co=0.5, co2=15.0, o2=0.15, nox=50)
-    dna = _dna()
-    result = apply_differentiators(candidates, reading, dna, ontology)
-
-    # T-AUD-1160: idle-only (no reading_high), WORN_PISTON_RINGS is dropped; O2_SENSOR_BIASED_LOW survives.
-    assert result == ["O2_SENSOR_BIASED_LOW"], (
-        f"expected ['O2_SENSOR_BIASED_LOW'], got {result}"
-    )
-
     faults = ontology["faults"]
     for name in candidates:
         edges = faults[name].get("differentiator_edges", [])

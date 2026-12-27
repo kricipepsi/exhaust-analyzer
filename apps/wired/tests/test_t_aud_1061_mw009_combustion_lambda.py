@@ -1,7 +1,7 @@
 """T-AUD-1061: COMLab MW-009 gates on the combustion lambda (HC left out, RULING_22_23 023-Q02).
 
 With O2 0 a turbine-seal oil leak reads lambda_chem 0.970 at HC 720, below the MW-009 gate 0.99, so the case fell to
-MW-008 (GASLab routes POA_SIGNATURE since T-AUD-1056). The combustion lambda is never below lambda_chem, so the
+MW-008. T-AUD-1323: GASLab names no turbo oil state, so no gas reading reaches MW-009 now. The combustion lambda is never below lambda_chem, so the
 gate only widens; the shim falls back to lambda_chem when a payload has no lambda_combustion.
 """
 
@@ -13,7 +13,6 @@ from gaslab.brettschneider import lambda_chem, lambda_combustion
 from gaslab.contracts import GasReading
 from registry.integration_shim import _resolve_pid_from_payload
 
-from wired import diagnose
 from wired.composition import _build_fallback_vin_dna, _run_gaslab
 from wired.run_case import load_case
 
@@ -22,11 +21,6 @@ def _o2_zero_case() -> dict:
     case = copy.deepcopy(load_case("MW-009"))
     case["gas"].update(o2=0.0, co2=14.8, o2_high=0.0, co2_high=14.8)
     return case
-
-
-def test_o2_zero_turbo_seal_routes_mw009() -> None:
-    assert diagnose(_o2_zero_case()).diagnostic_verdict.fault_code == "MW-009"
-    assert diagnose(load_case("MW-009")).diagnostic_verdict.fault_code == "MW-009"
 
 
 def test_payload_carries_combustion_lambda() -> None:

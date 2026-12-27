@@ -1,7 +1,7 @@
 """T-AUD-835 (logic defect T-AUD-673 D15): find_uncovered_overlaps reports pairs a one-sided or shared gate keeps.
 
 Before the fix any dna_gate or filtering edge on either fault hid the pair. EGR_STUCK_OPEN (gated egr_equipped=True)
-and WORN_VALVE_SEALS (no gate) both survive apply_differentiators on an EGR car, so the pair is uncovered.
+and INCOMPLETE_COMBUSTION (no gate) both survive apply_differentiators on an EGR car, so the pair is uncovered.
 Tags: NEW fails on the base; PIN passes there and after.
 """
 
@@ -15,7 +15,7 @@ _EGR = {"dna_gate": {"field": "emissions.egr_equipped", "value": True}}
 
 def test_one_sided_gate_pair_is_reported() -> None:
     """NEW: the probe pair is an uncovered overlap."""
-    assert ("EGR_STUCK_OPEN", "WORN_VALVE_SEALS") in find_uncovered_overlaps(load_ontology())
+    assert ("EGR_STUCK_OPEN", "INCOMPLETE_COMBUSTION") in find_uncovered_overlaps(load_ontology())
 
 
 def test_one_sided_and_shared_gates_do_not_separate() -> None:

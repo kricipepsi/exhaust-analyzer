@@ -15,6 +15,7 @@ from gaslab.contracts import ChemicalSignature
 # T-AUD-1063: signatures emitted with no ontology box (UNCLASSIFIED: no box decides; CAM_TIMING_DIRECTION_UNKNOWN:
 # derived from the two cam direction boxes on an idle-only reading, T-AUD-1058).
 DERIVED_SIGNATURES = {"UNCLASSIFIED", "CAM_TIMING_DIRECTION_UNKNOWN"}
+NO_BOX_WEAR_SIGNATURES = {"WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"}  # T-AUD-1323: gas names no worn part
 from gaslab.ontology_loader import OntologyLoadError, load_ontology
 
 
@@ -46,12 +47,12 @@ def test_yaml_parses() -> None:
 # 2. 30 fault entries
 # ---------------------------------------------------------------------------
 
-def test_35_fault_entries() -> None:
-    """Ontology contains exactly 35 fault entries matching ``ChemicalSignature``."""
+def test_31_fault_entries() -> None:
+    """Ontology contains exactly 31 fault entries matching ``ChemicalSignature``."""
     ontology = _load_raw()
     fault_keys = list(ontology["faults"].keys())
-    expected = {e.value for e in ChemicalSignature} - DERIVED_SIGNATURES
-    assert len(fault_keys) == 35, f"expected 35 faults, got {len(fault_keys)}"
+    expected = {e.value for e in ChemicalSignature} - DERIVED_SIGNATURES - NO_BOX_WEAR_SIGNATURES
+    assert len(fault_keys) == 31, f"expected 31 faults, got {len(fault_keys)}"
     assert set(fault_keys) == expected, (
         f"fault keys must match ChemicalSignature values exactly.\n"
         f"Missing: {expected - set(fault_keys)}\n"
@@ -194,7 +195,7 @@ def test_loader_default_path_works() -> None:
     ontology = load_ontology()
     assert isinstance(ontology, dict)
     assert "faults" in ontology
-    assert len(ontology["faults"]) == 35
+    assert len(ontology["faults"]) == 31
 
 
 def test_t_aud_369_normal_band() -> None:
@@ -226,19 +227,6 @@ def test_t_aud_534_egr_stuck_open_co() -> None:
     """T-AUD-982 R1: EGR_STUCK_OPEN CO box is the GASWIKI-06B idle CO 0.0–2.5 % (was 0.0-0.5, T-AUD-534)."""
     signature = load_ontology(ONTOLOGY_PATH)["faults"]["EGR_STUCK_OPEN"]["signature"]
     assert signature["co"] == {"min": 0.0, "max": 2.5}  # 963-Q18: GASWIKI-06B idle CO 0.0–2.5 % (T-AUD-982)
-
-
-def test_t_aud_557_rings_2500_co() -> None:
-    """T-AUD-557 R1: WORN_PISTON_RINGS high-idle route CO box is a mild rich (fuel-diluted oil; 15 % is not petrol exhaust)."""
-    edges = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["differentiator_edges"]
-    (route,) = [e for e in edges if e.get("routes_to") == "WORN_PISTON_RINGS"]
-    assert route["signature"]["co"] == {"min": 0.8, "max": 1.5}  # W1620: GAS_VOCABULARY §10.2 mild_rich.max (T-AUD-539)
-
-
-def test_t_aud_558_rings_idle_hc() -> None:
-    """T-AUD-558 R1: WORN_PISTON_RINGS idle HC box is raised (worn rings raise HC, most at low rpm)."""
-    signature = load_ontology(ONTOLOGY_PATH)["faults"]["WORN_PISTON_RINGS"]["signature"]
-    assert signature["hc"] == {"min": 100, "max": 300}  # W1611: Smart Tech, Smog Tech (T-AUD-539)
 
 
 def test_t_aud_560_gdi_carbon_rich() -> None:

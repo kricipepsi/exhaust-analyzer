@@ -459,14 +459,14 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     Uses three probe sources:
     1. Boundary-permutation grid (coarse coverage of analyser envelope).
     2. Midpoint + min/max-corner fault probes per ontology signature.
-    3. Hand-tuned edge probes for four hard-to-reach signatures whose
+    3. Hand-tuned edge probes for three hard-to-reach signatures whose
        boxes are near-subsets of narrower competitors (see
        ``iter_edge_probes()`` in ``tests/fixtures/synthetic_grid.py``).
 
     Gaps closed by T-P6-3 (CAM_TIMING_RETARDED_MAF via cam-timing rule),
     T-P6-5 (rpm_differential via engine_state), and T-P6-6 (four
-    edge probes for FLAT_CAMSHAFT, VRDR, WORN_ENGINE, WORN_VALVE_SEALS).
-    Final slack: 0 — all 31 values must appear.
+    edge probes; T-AUD-1323 deleted the two wear ones with their boxes).
+    The only values that must not appear are the DTC-gated ones and the four wear values without a box.
     """
     dna_default = _dna()
     dna_gated = _dna(
@@ -505,8 +505,7 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     #    narrower competitors' bounds so only the target fault matches.
     _MANUAL_PROBES: dict[str, GasReading] = {
         # FLAT_CAMSHAFT: escape NORMAL_OPERATION (hc > 35), TIMING_RETARDED
-        # (nox > 50), O2_SENSOR_BIASED_LOW (co < 0.5), WORN_PISTON_RINGS
-        # (co2 < 14.5).  wiki: GAS_WIKI §7.17
+        # (nox > 50), O2_SENSOR_BIASED_LOW (co < 0.5).  wiki: GAS_WIKI §7.17
         "FLAT_CAMSHAFT": GasReading(
             hc=50, co=0.3, co2=13.5, o2=0.2, nox=75,
         ),
@@ -514,11 +513,6 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
         # hc=600 is above RICH_MIXTURE's max.  wiki: GAS_WIKI §7.19
         "VACUUM_REGULATOR_DIAPHRAGM_RUPTURE": GasReading(
             hc=600, co=5.0, co2=9.0, o2=0.2, nox=25,
-        ),
-        # WORN_ENGINE: escape FLAT_CAMSHAFT + WORN_VALVE_SEALS (hc > 250).
-        # hc=260 is above both.  wiki: GAS_WIKI §7.16
-        "WORN_ENGINE": GasReading(
-            hc=260, co=0.15, co2=14.0, o2=0.3, nox=75,
         ),
         # CAM_TIMING_RETARDED_MAF: escape masking rule (nox >= 50) and collision
         # rule (WVT priority 82 fires first).  wiki: GAS_WIKI §8.6
@@ -550,10 +544,10 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     #    (priority 82, GAS_VOCABULARY §14) implemented in T-P6-3.  Added
     #    manual probe above to ensure it appears in the verdict set.
 
-    # 5. Hand-tuned edge probes for four hard-to-reach signatures
-    #    (FLAT_CAMSHAFT, VRDR, WORN_ENGINE, WORN_VALVE_SEALS) whose
+    # 5. Hand-tuned edge probes for three hard-to-reach signatures
+    #    (FLAT_CAMSHAFT, VRDR, INCOMPLETE_COMBUSTION) whose
     #    boxes are near-subsets of narrower competitors.  Closes T-P5-1d
-    #    → T-P6-6.  Each probe is tuned per GAS_WIKI §7.16/§7.17/§7.19/§7.21.
+    #    → T-P6-6.  Each probe is tuned per GAS_WIKI §7.17/§7.19/§7.31.
     for reading in iter_edge_probes():
         for dna in (dna_default, dna_gated):
             chem, _ = classify(reading, dna, engine_state, ontology)
@@ -594,19 +588,6 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     chem, _ = classify(gdi_carbon_probe, dna_gated, engine_state, ontology, reading_high=gdi_carbon_high)
     seen.add(chem.value)
 
-    # High-idle-gated: WORN_VALVE_SEALS and WORN_PISTON_RINGS (T-AUD-1160). Idle-only samples name neither wear part;
-    # dual-idle probes with a VALID 2500 RPM reading and WIDEBAND DNA reach both leaves.
-    wear_dna = _dna(upstream_o2_type="WIDEBAND")
-    valve_seals_probe = GasReading(hc=500, co=0.9, co2=13.0, o2=0.2, nox=50)
-    valve_seals_high = GasReading(hc=30, co=0.15, co2=15.2, o2=0.1, nox=50)
-    chem, _ = classify(valve_seals_probe, wear_dna, engine_state, ontology, reading_high=valve_seals_high)
-    seen.add(chem.value)
-
-    piston_rings_probe = GasReading(hc=120, co=0.15, co2=14.0, o2=0.2, nox=50)
-    piston_rings_high = GasReading(hc=350, co=0.8, co2=13.0, o2=0.50, nox=50)
-    chem, _ = classify(piston_rings_probe, wear_dna, engine_state, ontology, reading_high=piston_rings_high)
-    seen.add(chem.value)
-
     # 10. Trim-gated EXHAUST_AIR_LEAK_UPSTREAM (T-AUD-973, GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK 963-Q14).
     upstream_leak_probe = GasReading(hc=350, co=3.5, co2=11.0, o2=2.5, nox=30)
     chem, _ = classify(upstream_leak_probe, dna, engine_state, ontology, fuel_trim=15.0)
@@ -615,10 +596,12 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     # T-AUD-506: requires_dtc faults are never matched (gaslab v1 has no DTC input), so they
     # must be exactly the values not emitted.
     dtc_gated = {name for name, entry in ontology["faults"].items() if entry.get("requires_dtc")}
+    # T-AUD-1323: gas names no worn-engine part, so these four values have no box and no route.
+    wear = {"WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"}
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
-    assert missing == dtc_gated, (
+    assert missing == dtc_gated | wear, (
         f"Only {len(seen)}/{len(all_values)} ChemicalSignature values seen. "
         f"Missing ({len(missing)}): {sorted(v.value for v in missing)}; DTC-gated: {sorted(dtc_gated)}"
     )
@@ -630,16 +613,16 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
 
 
 def test_catch_all_flag_present(ontology: dict) -> None:
-    """VVT_FAILURE, EVAP_CANISTER_SATURATED, and POA_SIGNATURE each carry
+    """VVT_FAILURE and EVAP_CANISTER_SATURATED each carry
     ``signature_type: catch_all`` in the ontology.
 
-    These three faults have deliberately broad signatures that serve as
+    These two faults have deliberately broad signatures that serve as
     last-resort labels when narrower faults do not match.  The flag tells
     the overlap-detection helpers to skip them when pairing.
     """
     faults = ontology["faults"]
 
-    for name in ("VVT_FAILURE", "EVAP_CANISTER_SATURATED", "POA_SIGNATURE"):
+    for name in ("VVT_FAILURE", "EVAP_CANISTER_SATURATED"):
         entry = faults[name]
         assert entry.get("signature_type") == "catch_all", (
             f"{name}: expected signature_type: catch_all, "

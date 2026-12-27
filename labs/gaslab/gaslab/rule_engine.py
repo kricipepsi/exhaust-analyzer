@@ -349,31 +349,6 @@ def _matching_fault_candidates(
     return candidates
 
 
-def _resolve_candidates(
-    candidates: list[str],
-    reading: GasReading,
-    dna: GasLabDnaView,
-    ontology: dict,
-    engine_state: EngineStateBucket,
-    reading_high: GasReading | None = None,
-    fuel_trim_high: float | None = None,
-) -> list[str]:
-    """Apply DNA, physical, and RPM differentiators to matched candidates.
-
-    Source: ``GAS_WIKI §7.19/§7.20``, ``GAS_WIKI §7.23.1``,
-    ``GAS_WIKI §7.8/§7.25``.
-    """
-    return apply_differentiators(
-        candidates,
-        reading,
-        dna,
-        ontology,
-        engine_state,
-        reading_high=reading_high,
-        fuel_trim_high=fuel_trim_high,
-    )
-
-
 def _is_upstream_exhaust_air_leak(
     reading: GasReading,
     engine_state: EngineStateBucket,
@@ -414,7 +389,6 @@ def _definitive_match(
     block_test_passed: bool = False,
     reading_high: GasReading | None = None,
     fuel_trim: float | None = None,
-    fuel_trim_high: float | None = None,
     validity: SampleValidity | None = None,
 ) -> tuple[ChemicalSignature, SampleValidity] | None:
     """Return any pre-bound-match definitive traversal result.
@@ -519,12 +493,11 @@ def _definitive_match(
             else:
                 return ChemicalSignature.CAM_TIMING_ADVANCED, validity
 
-    # RPM-differential routes — wiki: GAS_WIKI §7.23.1
-    rpm_routed = _resolve_candidates(
-        [], reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
-    )
-    if rpm_routed:
-        return ChemicalSignature(rpm_routed[0]), validity
+    # With no candidates only two states can be added: a catalyst dead at both speeds and the ignition over-advance spike.
+    # They decide before bound matching — wiki: GAS_WIKI §7.6, GASWIKI-05 §FAULT_TIMING_OVER_ADVANCED (T-AUD-1323)
+    two_speed = apply_differentiators([], reading, dna, ontology, engine_state, reading_high=reading_high)
+    if two_speed:
+        return ChemicalSignature(two_speed[0]), validity
 
     # Upstream exhaust air leak (pre-O2 sensor) — wiki: GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK; RULING_963 (963-Q14)
     if _is_upstream_exhaust_air_leak(reading, engine_state, ontology, fuel_trim):
@@ -746,7 +719,6 @@ def classify(
         block_test_passed=block_test_passed,
         reading_high=reading_high,
         fuel_trim=fuel_trim,
-        fuel_trim_high=fuel_trim_high,
         validity=validity,
     )
     if definitive is not None:
@@ -759,9 +731,7 @@ def classify(
     )
 
     # Step 4: resolution — wiki: GAS_WIKI §7.19/§7.20, §7.8/§7.25
-    candidates = _resolve_candidates(
-        candidates, reading, dna, ontology, engine_state, reading_high, fuel_trim_high=fuel_trim_high
-    )
+    candidates = apply_differentiators(candidates, reading, dna, ontology, engine_state, reading_high=reading_high)
 
     # T-AUD-979: the fuel trim, not the specificity rank, decides O2_SENSOR_BIASED_HIGH against lean exhaust
     candidates = _separate_o2_bias_high_by_trim(candidates, fuel_trim)

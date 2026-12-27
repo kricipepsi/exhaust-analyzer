@@ -18,7 +18,7 @@ from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
 from gaslab.process import GasLabContext, process
 from gaslab.resolution import apply_differentiators
-from gaslab.rule_engine import _candidate_rank, _matching_fault_candidates, _resolve_candidates, classify
+from gaslab.rule_engine import _candidate_rank, _matching_fault_candidates, classify
 
 _IDLE = EngineStateBucket.STABILIZED_IDLE
 
@@ -84,30 +84,11 @@ def test_no_catalyst_fault_survives_without_catalyst(
     assert catalyst_fault in _matching_fault_candidates(reading, _IDLE, ontology, no_cat)
     assert classify(reading, with_cat, _IDLE, ontology)[0] == ChemicalSignature(catalyst_fault)
 
-    survivors = _resolve_candidates(
+    survivors = apply_differentiators(
         _matching_fault_candidates(reading, _IDLE, ontology, no_cat), reading, no_cat, ontology, _IDLE,
     )
     assert [c for c in survivors if c.startswith("CATALYST_")] == []
     assert not classify(reading, no_cat, _IDLE, ontology)[0].value.startswith("CATALYST_")
-
-
-# BDD_GASLab.md:274 — A wear pattern with no matching leaf drops the whole family
-def test_wear_family_dropped_when_no_leaf_matches(ontology: dict) -> None:
-    """Co-surviving WORN_* and POA_SIGNATURE with no idle→2500 leaf pattern are all removed."""
-    family = {"POA_SIGNATURE", "WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS"}
-    candidates = ["NORMAL_OPERATION", "POA_SIGNATURE", "WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS"]
-    reading = GasReading(hc=200, co=0.2, co2=15.0, o2=0.2, nox=50)
-
-    # Control: a valve-seal pattern (HC drops to <= 35 ppm at 2500, λ ≈ 1.0) keeps one leaf.
-    seals_high = GasReading(hc=20, co=0.1, co2=15.0, o2=0.15, nox=50)
-    routed = apply_differentiators(candidates, reading, _dna(), ontology, _IDLE, reading_high=seals_high)
-    assert [c for c in routed if c in family] == ["WORN_VALVE_SEALS"]
-
-    # HC 200 → 100 matches no leaf: not seals (HC > 35), rings (idle HC > 150), engine (2500 HC < 150) or POA.
-    no_leaf_high = GasReading(hc=100, co=0.2, co2=15.0, o2=0.2, nox=50)
-    survivors = apply_differentiators(candidates, reading, _dna(), ontology, _IDLE, reading_high=no_leaf_high)
-    assert {c for c in survivors if c.startswith("WORN_") or c == "POA_SIGNATURE"} == set()
-    assert [c for c in survivors if c not in family] == ["NORMAL_OPERATION"]
 
 
 # BDD_GASLab.md:293 — Catch-all signatures are chosen last
@@ -123,7 +104,7 @@ def test_catch_all_ranked_after_specific_fault(ontology: dict) -> None:
 
     reading = GasReading(hc=250, co=1.0, co2=13.0, o2=0.4, nox=20)
     dna = _dna()
-    survivors = _resolve_candidates(
+    survivors = apply_differentiators(
         _matching_fault_candidates(reading, _IDLE, ontology, dna), reading, dna, ontology, _IDLE,
     )
     assert {catch_all, specific} <= set(survivors)
@@ -201,7 +182,7 @@ def test_no_survivor_after_resolution_unclassified(ontology: dict, monkeypatch: 
         seen.append(list(candidates))
         return []
 
-    monkeypatch.setattr(_re, "_resolve_candidates", _resolve_all_away)
+    monkeypatch.setattr(_re, "apply_differentiators", _resolve_all_away)
     chem, validity = classify(reading, _dna(), _IDLE, ontology)
     assert seen and seen[-1] != []  # the matching step found candidates; resolution removed them
     assert chem == ChemicalSignature.UNCLASSIFIED

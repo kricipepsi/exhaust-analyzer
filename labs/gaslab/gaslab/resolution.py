@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import NamedTuple
 
 from gaslab.audits import _is_catch_all
-from gaslab.brettschneider import lambda_chem, lambda_combustion
+from gaslab.brettschneider import lambda_chem
 from gaslab.contracts import EngineStateBucket, GasReading, SampleValidity
 from gaslab.dna_view import GasLabDnaView
 from gaslab.validity_gates import sample_validity
@@ -218,61 +218,6 @@ def _resolve_egr_rich_misfire_cosurvival(
     return [c for c in survivors if c != "EGR_STUCK_OPEN"]
 
 
-def _rpm_route_matches(
-    edge: dict,
-    reading: GasReading,
-    engine_state: EngineStateBucket | None,
-) -> bool:
-    """Return whether an ``rpm_differential`` route edge matches this reading.
-
-    Source: ``GAS_WIKI §7.23.1``.
-    """
-    if edge.get("type") != "rpm_differential" or not edge.get("route_when_matched"):
-        return False
-    if engine_state is None:
-        return False
-
-    allowed = edge.get("route_appears_in_states", edge.get("appears_in_states", []))
-    if allowed and engine_state.value not in allowed:
-        return False
-
-    signature = edge.get("signature", {})
-    values = {
-        "hc": float(reading.hc),
-        "co": reading.co,
-        "co2": reading.co2,
-        "o2": reading.o2,
-        "nox": float(reading.nox),
-        "lambda": lambda_chem(reading),
-    }
-    return all(
-        gas_key in values and _value_within_bounds(values[gas_key], bounds)
-        for gas_key, bounds in signature.items()
-    )
-
-
-def _append_rpm_routes(
-    candidates: list[str],
-    reading: GasReading,
-    ontology: dict,
-    engine_state: EngineStateBucket | None,
-) -> list[str]:
-    """Append ontology-declared RPM-differential route targets.
-
-    Source: ``GAS_WIKI §7.23.1``.
-    """
-    routed = list(candidates)
-    faults = ontology["faults"]
-    for name, entry in faults.items():
-        for edge in entry.get("differentiator_edges") or []:
-            if not _rpm_route_matches(edge, reading, engine_state):
-                continue
-            target = edge.get("routes_to", name)
-            if target in faults and target not in routed:
-                routed.append(target)
-    return routed
-
-
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -332,7 +277,6 @@ def apply_differentiators(
     ontology: dict,
     engine_state: EngineStateBucket | None = None,
     reading_high: GasReading | None = None,
-    fuel_trim_high: float | None = None,
 ) -> list[str]:
     """Filter candidates by ``dna_gate`` and ``differentiator_edges`` declarations.
 
@@ -354,7 +298,6 @@ def apply_differentiators(
         engine_state: RPM-bucket label for rpm_differential edge filtering.
             Default ``None`` preserves backwards compatibility.
         reading_high: Optional high-idle (2500 RPM) gas reading.
-        fuel_trim_high: Optional total fuel trim (STFT+LTFT, %) at 2500 RPM / high idle (GAS_VOCABULARY §10.8).
 
     Returns:
         Candidates that survive all applicable gates and differentiators.
@@ -525,87 +468,9 @@ def apply_differentiators(
         if toa_clean_idle and toa_nox_spike and "TIMING_OVER_ADVANCED" not in survivors:
             survivors.append("TIMING_OVER_ADVANCED")
 
-        # Mechanical wear family — idle→2500 HC change direction + load-state CO + λ.
-        # Resolves POA_SIGNATURE (catch-all) and co-surviving WORN_* to a specific leaf.
-        # Source: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR.
-        mechanical_wear_family = {"POA_SIGNATURE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "WORN_ENGINE"}
-        if any(c in survivors for c in mechanical_wear_family):
-            routed_leaf = None
-            if (
-                75 <= reading.hc <= 500  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS physics — v1 75–250 and v2 300–500 are one fault at two severities
-                and reading_high.hc <= 35  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.hc < reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.co <= 0.15  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and 0.99 <= lchem_high <= 1.01  # wiki: GASWIKI-06A §FAULT_WORN_VALVE_SEALS 2500 RPM λ ~ 1.0 (closed loop 0.99–1.01, T-AUD-624/629)
-                and (fuel_trim_high is None or -8.0 <= fuel_trim_high <= 8.0)  # vocab: GAS_VOCABULARY §10.8 stable_band
-            ):
-                routed_leaf = "WORN_VALVE_SEALS"
-            elif (
-                100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.hc > 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.hc > reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.co > 0.5  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and lchem_high < 0.99  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and (fuel_trim_high is None or fuel_trim_high <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
-            ) or (
-                # Q12 band, claimed only from a VALID idle->2500 rise of HC and CO; without a trim,
-                # idle HC 150 stays with WORN_ENGINE (its idle band starts at 150).
-                100 <= reading.hc <= 150  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and (fuel_trim_high is not None or reading.hc < 150)  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
-                and sample_validity(reading_high) != SampleValidity.INVALID
-                and reading_high.hc > reading.hc  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
-                and reading_high.co > reading.co  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
-                and 0.98 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §FAULT_WORN_PISTON_RINGS 2500 RPM row (963-Q12, T-AUD-989)
-                and (fuel_trim_high is None or fuel_trim_high <= -12.0)  # vocab: GAS_VOCABULARY §10.8 negative_load_cut
-            ):
-                routed_leaf = "WORN_PISTON_RINGS"
-            elif (
-                150 <= reading.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and 150 <= reading_high.hc <= 300  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.co >= reading.co  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and 1.0 <= lchem_high <= 1.03  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-            ):
-                routed_leaf = "WORN_ENGINE"
-            elif (
-                dna.induction_type == "forced"  # wiki: GASWIKI-01 §CONCEPT_GASLABDNAVIEW
-                and reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.hc < reading.hc  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.co <= 0.10  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and (0.995 <= lchem_idle <= 1.005 or 0.995 <= lambda_combustion(reading) <= 1.005)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR; combustion λ, HC left out (RULING_22_23 023-Q02)
-                and (0.995 <= lchem_high <= 1.005 or 0.995 <= lambda_combustion(reading_high) <= 1.005)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR; combustion λ, HC left out (RULING_22_23 023-Q02)
-            ):
-                routed_leaf = "POA_SIGNATURE"
-            elif (
-                reading.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and reading_high.hc > 500  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                and (lchem_high < 0.95 or lchem_high > 1.05)  # wiki: GASWIKI-06A §CONCEPT_RPM_DIFFERENTIAL_DISCRIMINATOR
-                # off-stoich lambda here is a misfire / fouled-sensor cue of severe oil fouling, not oil itself (RULING_22_23 023-Q01)
-            ):
-                routed_leaf = "POA_SIGNATURE"
-
-            if routed_leaf is not None:
-                new_survivors = []
-                inserted = False
-                for c in survivors:
-                    if c in mechanical_wear_family:
-                        if not inserted:
-                            new_survivors.append(routed_leaf)
-                            inserted = True
-                    else:
-                        new_survivors.append(c)
-                survivors = new_survivors
-            else:
-                survivors = [c for c in survivors if c not in mechanical_wear_family]
-
     # T-AUD-996: idle-only, the cam state has no 2500 RPM evidence; the rich chemistry state keeps the reading
     if (reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID) and "RICH_MIXTURE" in survivors:
         survivors = [c for c in survivors if c != "CAM_TIMING_RETARDED_MAP"]
-
-    # T-AUD-994, T-AUD-1160: idle-only, rings and seals have no idle->high-idle evidence: neither part is named; the
-    # generic wear state stays only where its own signature matched
-    if reading_high is None or sample_validity(reading_high) == SampleValidity.INVALID:
-        survivors = [c for c in survivors if c not in ("WORN_PISTON_RINGS", "WORN_VALVE_SEALS")]
 
     # Catalyst dual-idle weak-vs-dead logic (Rule 7.6)
     if dna.has_catalyst and reading_high is not None:
@@ -682,7 +547,7 @@ def apply_differentiators(
                 new_survivors.append("CATALYST_OVERWHELMED")
             survivors = new_survivors
 
-    return _append_rpm_routes(survivors, reading, ontology, engine_state)
+    return survivors
 
 
 def is_resolved(candidates: list[str]) -> bool:

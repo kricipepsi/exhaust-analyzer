@@ -10,7 +10,8 @@ import pytest
 
 from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading
 from gaslab.ontology_loader import load_ontology
-from gaslab.rule_engine import _matching_fault_candidates, _resolve_candidates, classify
+from gaslab.resolution import apply_differentiators
+from gaslab.rule_engine import _matching_fault_candidates, classify
 
 from .test_t_aud_975_rich_vs_o2_low import _L082, _L085, _L090, _L093, _dna
 
@@ -38,8 +39,8 @@ def test_ranked_first_matches_classify(
     dna = _dna(sensor)
     signature, _ = classify(reading, dna, _STATE, ontology, fuel_trim=fuel_trim)
 
-    resolved = _resolve_candidates(
+    resolved = apply_differentiators(
         _matching_fault_candidates(reading, _STATE, ontology, dna), reading, dna, ontology, _STATE, None,
-    )  # T-AUD-1043: the resolver reads only fuel_trim_high (None here, as in classify)
+    )  # T-AUD-1043: the resolver reads no fuel trim
     if _PAIR <= set(resolved):
         assert signature.value in _PAIR

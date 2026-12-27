@@ -32,11 +32,11 @@ def _hc_maxima(node: object) -> list[float]:
 def test_no_hc_box_ends_at_the_old_cap() -> None:
     maxima = _hc_maxima(load_ontology())
     assert 20000 not in maxima
-    assert maxima.count(30000) == 16
+    assert maxima.count(30000) == 14
 
 
 @pytest.mark.parametrize("gas", [
-    {"co": 1.0, "co2": 12.0, "o2": 1.0, "nox": 1000},  # review F1: CF-001 lost POA_SIGNATURE at 20,001
+    {"co": 1.0, "co2": 12.0, "o2": 1.0, "nox": 1000},  # review F1: CF-001 lost its state at 20,001
     {"co": 3.0, "co2": 12.0, "o2": 0.3, "nox": 20},
 ])
 def test_state_at_20001_equals_state_at_20000(gas: dict) -> None:

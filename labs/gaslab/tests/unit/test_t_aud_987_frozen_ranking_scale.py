@@ -1,7 +1,7 @@
 """T-AUD-987: the ranking scale is frozen, so a box edit on one fault does not rescale every specific fault.
 
 The live median widths (T-AUD-673 D3) moved when any box changed, and flipped unrelated pairs: the P3 probe edit
-below narrows four non-WORN faults and moved the WORN reading from WORN_VALVE_SEALS to WORN_ENGINE.
+below narrows four other faults and moves the rank of every fault under live medians.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ def ontology() -> dict:
 
 @pytest.fixture(scope="module")
 def probe_ontology(ontology: dict) -> dict:
-    """P3: narrow o2 and hc on four non-WORN faults; the live medians become hc 375, o2 0.75."""
+    """P3: narrow o2 and hc on four other faults; the live medians become hc 400, o2 1.5."""
     probe = copy.deepcopy(ontology)
     for name in _PROBE_FAULTS:
         sig = probe["faults"][name]["signature"]
@@ -41,19 +41,11 @@ def probe_ontology(ontology: dict) -> dict:
     return probe
 
 
-@pytest.mark.parametrize(("name", "expected"), [("WORN_ENGINE", 4.5293), ("WORN_VALVE_SEALS", 4.4479)])
+@pytest.mark.parametrize(("name", "expected"), [("FLAT_CAMSHAFT", 3.46), ("TIMING_RETARDED", 3.36)])
 def test_box_edit_does_not_rescale_unrelated_fault(ontology: dict, probe_ontology: dict, name: str, expected: float) -> None:
-    """Kills: live medians (probe 4.7867 / 4.8727)."""
+    """Kills: live medians (probe 3.2567 / 3.1567)."""
     assert _ranking_specificity(name, ontology["faults"]) == pytest.approx(expected, abs=1e-4)
     assert _ranking_specificity(name, probe_ontology["faults"]) == pytest.approx(expected, abs=1e-4)
-
-
-def test_box_edit_does_not_flip_worn_pair(ontology: dict, probe_ontology: dict) -> None:
-    """Kills: live medians (probe classify WORN_ENGINE)."""
-    # T-AUD-994: idle-only the rule (not the scale) now keeps WORN_ENGINE, so the pin reads the rank order itself
-    pair = ["WORN_ENGINE", "WORN_VALVE_SEALS"]
-    for onto in (ontology, probe_ontology):
-        assert min(pair, key=lambda name: rule_engine._candidate_rank(name, onto["faults"])) == "WORN_VALVE_SEALS"
 
 
 def test_scale_is_p1() -> None:

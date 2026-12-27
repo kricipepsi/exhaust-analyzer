@@ -72,7 +72,7 @@ def test_invalid_diluted_reading_high_is_dropped_and_high_idle_fields_none(
 
 
 def test_valid_reading_high_is_preserved_for_classification_and_payload() -> None:
-    """R4(b): valid high-idle reading keeps WORN_VALVE_SEALS and populates high_idle_hc."""
+    """R4(b): valid high-idle reading is UNCLASSIFIED (T-AUD-1323: no wear part) and populates high_idle_hc."""
     dna = _d5_dna()
     idle = _d5_idle()
     valid_high = GasReading(hc=20, co=0.1, co2=14.8, o2=0.1, nox=30)
@@ -83,7 +83,7 @@ def test_valid_reading_high_is_preserved_for_classification_and_payload() -> Non
         GasLabContext(dna=dna, engine_state=EngineStateBucket.STABILIZED_IDLE, reading_high=valid_high),
     )
 
-    assert payload.chemical_state == ChemicalSignature.WORN_VALVE_SEALS
+    assert payload.chemical_state == ChemicalSignature.UNCLASSIFIED
     assert payload.sample_validity == SampleValidity.VALID
     assert payload.high_idle_hc == 20
 

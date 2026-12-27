@@ -7,7 +7,6 @@ midpoints for narrow-window values.
 
 Created for T-P8-6.  References:
 - ``GAS_WIKI §7.12`` (TIMING_OVER_ADVANCED)
-- ``GAS_WIKI §7.16`` (WORN_ENGINE)
 - ``GAS_WIKI §7.29`` (EGR_DILUTION_MISFIRE)
 - ``GASLAB_AUDIT_2026-05-19.md`` (AF-1, AF-2, AF-3)
 """
@@ -100,7 +99,6 @@ def dna_variants() -> list[GasLabDnaView]:
 T_P8_6_TARGETS = [
     "TIMING_OVER_ADVANCED",   # AF-1
     "EGR_DILUTION_MISFIRE",   # AF-2
-    "WORN_ENGINE",            # AF-3
 ]
 
 # Values that cannot be reached without external evidence GASLab cannot
@@ -115,6 +113,11 @@ DEFERRED_UNREACHABLE: set[str] = {
     # T-AUD-1240: requires_dtc: true (its NOx band is a load value, no idle sample meets it), so
     # rule_engine._matching_fault_candidates never matches it.
     "EGR_STUCK_CLOSED",
+    # T-AUD-1323: no ontology box and no route; five gases cannot separate the worn-engine parts.
+    "WORN_ENGINE",
+    "WORN_VALVE_SEALS",
+    "WORN_PISTON_RINGS",
+    "POA_SIGNATURE",
 }
 
 
@@ -135,7 +138,6 @@ def test_t_p8_6_target_reachable(
     probe_readings = (
         _probe_grid()
         + [r for _, r in _fault_midpoint_readings(ontology)]
-        + [GasReading(hc=260, co=0.15, co2=14.0, o2=0.30, nox=65)]  # wiki: GAS_WIKI §7.16
     )
 
     seen = False
@@ -220,12 +222,6 @@ def _collect_reachable(
         chem, _ = classify(mask_probe, dna, engine_state, ontology)
         seen.add(chem.value)
 
-    # WORN_ENGINE edge probe (escapes WORN_VALVE_SEALS via hc > 250)
-    worn_probe = GasReading(hc=260, co=0.15, co2=14.0, o2=0.30, nox=65)  # wiki: GAS_WIKI §7.16
-    for dna in dna_variants:
-        chem, _ = classify(worn_probe, dna, engine_state, ontology)
-        seen.add(chem.value)
-
     # Trim-gated: O2_SENSOR_BIASED_LOW (T-AUD-975 separator). Its box lies inside RICH_MIXTURE
     # (T-AUD-971 R3), so it wins only with fuel trim above +5 %. Box midpoint, NARROWBAND DNA.
     o2_low_probe = GasReading(hc=50, co=4.7, co2=12.2, o2=0.15, nox=50)
@@ -243,19 +239,6 @@ def _collect_reachable(
     gdi_carbon_probe = GasReading(hc=310, co=0.3, co2=13.0, o2=3.0, nox=300)
     gdi_carbon_high = GasReading(hc=60, co=0.2, co2=14.8, o2=0.3, nox=400)
     chem, _ = classify(gdi_carbon_probe, dna_variants[1], engine_state, ontology, reading_high=gdi_carbon_high)
-    seen.add(chem.value)
-
-    # High-idle-gated: WORN_VALVE_SEALS and WORN_PISTON_RINGS (T-AUD-1160). Idle-only samples name neither wear part;
-    # dual-idle probes with a VALID 2500 RPM reading and WIDEBAND DNA reach both leaves.
-    wear_dna = _dna(upstream_o2_type="WIDEBAND")
-    valve_seals_probe = GasReading(hc=500, co=0.9, co2=13.0, o2=0.2, nox=50)
-    valve_seals_high = GasReading(hc=30, co=0.15, co2=15.2, o2=0.1, nox=50)
-    chem, _ = classify(valve_seals_probe, wear_dna, engine_state, ontology, reading_high=valve_seals_high)
-    seen.add(chem.value)
-
-    piston_rings_probe = GasReading(hc=120, co=0.15, co2=14.0, o2=0.2, nox=50)
-    piston_rings_high = GasReading(hc=350, co=0.8, co2=13.0, o2=0.50, nox=50)
-    chem, _ = classify(piston_rings_probe, wear_dna, engine_state, ontology, reading_high=piston_rings_high)
     seen.add(chem.value)
 
     # Trim-gated: EXHAUST_AIR_LEAK_UPSTREAM (T-AUD-973, GASWIKI-05 §FAULT_EXHAUST_AIR_LEAK 963-Q14).

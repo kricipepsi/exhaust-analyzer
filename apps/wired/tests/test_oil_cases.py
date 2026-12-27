@@ -7,13 +7,11 @@ from wired import diagnose
 from wired.composition import _build_fallback_vin_dna, _run_gaslab
 from wired.run_case import load_case, main
 
-ROUTED_CASES = (
-    ("MW-001", "MW-001"),  # T-AUD-1091: CF-001 no longer wins on low CO2 alone
-    ("MW-002", "MW-002"),
-    ("MW-009", "MW-009"),
-)
-
 KNOWN_BLOCKED_CASES = (
+    # T-AUD-1323: gas names no worn part, so the three oil fixtures no longer reach their MW code
+    ("MW-001", "OPTIMAL_HEALTH"),
+    ("MW-002", "RM-001"),  # idle CO 0.9 % with a clean 2500 RPM reading
+    ("MW-009", "OPTIMAL_HEALTH"),
     ("MW-008", "OPTIMAL_HEALTH"),  # T-AUD-1096: no rule fires (shown as not assessed); was MF-001 on HC alone
 )
 
@@ -27,20 +25,12 @@ def test_run_case_cli_prints_fault_code() -> None:
 
     output = stdout.getvalue()
     assert exit_code == 0
-    assert "fault_code=MW-002" in output
+    assert "fault_code=RM-001" in output  # T-AUD-1323: no longer MW-002
     assert "confidence=" in output
 
 
-def test_oil_cases_route_to_expected_faults() -> None:
-    """Routed oil fixtures reach their live mechanical-wear verdicts."""
-    for case_id, expected_fault_code in ROUTED_CASES:
-        result = diagnose(load_case(case_id))
-
-        assert result.diagnostic_verdict.fault_code == expected_fault_code
-
-
 def test_known_blocked_oil_cases_document_current_non_route() -> None:
-    """PCV asserts its documented non-route."""
+    """Each oil fixture asserts its documented non-route."""
     for case_id, expected_non_route in KNOWN_BLOCKED_CASES:
         result = diagnose(load_case(case_id))
 

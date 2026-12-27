@@ -33,14 +33,6 @@ def test_d3_lean_misfire_beats_lean_mixture(ontology: dict) -> None:
     assert chem == ChemicalSignature.LEAN_MISFIRE
 
 
-def test_poa_reading_keeps_poa_signature(ontology: dict) -> None:
-    """Catch-all against catch-all keeps the raw order (POA_SIGNATURE 24553.5 < INCOMPLETE_OXIDATION 24851.5)."""
-    reading = GasReading(hc=600, co=3.0, co2=10.0, o2=1.0, nox=50)
-    reading_high = GasReading(hc=650, co=2.5, co2=10.0, o2=1.2, nox=50)
-    chem, _ = classify(reading, _DNA, _IDLE, ontology, reading_high=reading_high)
-    assert chem == ChemicalSignature.POA_SIGNATURE
-
-
 def test_timing_retarded_reading_keeps_timing_retarded(ontology: dict) -> None:
     """TIMING_RETARDED stays reachable: scaled 3.797 < FLAT_CAMSHAFT 3.897."""
     reading = GasReading(hc=50, co=0.2, co2=14.0, o2=0.2, nox=20)
