@@ -44,7 +44,7 @@ def _ranking_specificity(name: str, faults: dict) -> float:
     A specific fault sums each gas width over that gas's median width (``_RANKING_SCALE_WIDTHS``),
     so the ppm gases no longer dominate (T-AUD-673 D3, T-AUD-921: LEAN_MISFIRE 86.05 beats
     LEAN_MIXTURE 88.39). A catch-all uses the raw sum on the same scale, ``|K| * sum(w) / sum(m)``,
-    which keeps the raw order among catch-alls (POA_SIGNATURE before INCOMPLETE_OXIDATION).
+    which keeps the raw order among catch-alls.
 
     ``_RANKING_SCALE_WIDTHS`` freezes the medians of the shipped ontology at 02fff193: hc 412.5, co 0.55,
     co2 5, o2 1.45, nox 100, lambda 0.165. A box edit does not move them, so it reorders no other fault (T-AUD-987).
