@@ -168,7 +168,8 @@ def test_e2e_mw002_fixture():
     res = diagnose(raw_inputs)
     
     assert res.diagnostic_verdict.is_fault_detected is True
-    assert res.diagnostic_verdict.fault_code == "MW-002"
+    # T-AUD-1323: five gases cannot separate worn seals (rows 1241-1248); this gas reads rich at idle (lambda 0.961)
+    assert res.diagnostic_verdict.fault_code == "RM-001"
     # T-AUD-918: no abstained pin; the old abstention came from the prior-lifted MF-001 runner-up.
 
 
