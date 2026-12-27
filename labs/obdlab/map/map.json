@@ -1194,73 +1194,7 @@
   }
  },
  "dep_rows": [],
- "doc_drift": [
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 42,
-   "name": "map_idle"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 119,
-   "name": "upstream_o2_sensor_type"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 376,
-   "name": "fuel_trim_invalid"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 431,
-   "name": "perception_contradiction"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 528,
-   "name": "absolute_engine_load_pct"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 529,
-   "name": "iac_step"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 529,
-   "name": "iac_counts"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 530,
-   "name": "timing_advance_deg_btdc"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 531,
-   "name": "knock_retard_deg"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 533,
-   "name": "fuel_rail_pressure_kpa"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 534,
-   "name": "o2_sensor_voltage_b1s1"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 558,
-   "name": "timing_advance_deg_btdc"
-  },
-  {
-   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
-   "line": 558,
-   "name": "knock_retard_deg"
-  }
- ],
+ "doc_drift": [],
  "docs_read": [
   "labs/obdlab/README.md",
   "labs/obdlab/docs/ADR_OBDLab.md",
