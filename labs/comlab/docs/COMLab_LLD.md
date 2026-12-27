@@ -227,7 +227,7 @@ class LabRoutingDirectiveReason(StrEnum):
     copy in PRD §5.6.
     """
     NON_STARTER_NO_EXHAUST        = "NON_STARTER_NO_EXHAUST"        # engine_state == will_not_start
-    NON_RUNNING_NO_LIVE_PIDS      = "NON_RUNNING_NO_LIVE_PIDS"      # engine_state in {will_not_start, cranking}
+    NON_RUNNING_NO_LIVE_PIDS      = "NON_RUNNING_NO_LIVE_PIDS"      # engine_state == will_not_start; cranking routes as will_not_start (T-AUD-1341)
     NON_RUNNING_MONITORS_NOT_READY= "NON_RUNNING_MONITORS_NOT_READY"# engine_state == will_not_start
     COLD_START_HYPOTHESIS         = "COLD_START_HYPOTHESIS"         # occurs_during == cold_only
     GAS_SAMPLE_INVALID            = "GAS_SAMPLE_INVALID"            # gas sample INVALID; scored at LOW_CERTAINTY
@@ -652,8 +652,8 @@ def route_symptom(symptom_dna: SymptomDNA | dict) -> LabRoutingDirective:
     Routing rules (verbatim from data_flow_report §5.3 / DNALab_TO_COMLab §4 Stage B):
       engine_state == will_not_start  → suppress_gaslab, suppress_obd_live_pids,
                                        suppress_mode06_ui + reason NON_STARTER_NO_EXHAUST
-      engine_state == cranking       → suppress_obd_live_pids
-                                       + reason NON_RUNNING_NO_LIVE_PIDS
+      engine_state == cranking       → routes as will_not_start (T-AUD-1341): the same
+                                       suppression flags and reasons
       occurs_during == cold_only     → cold_start_mode
                                        + reason COLD_START_HYPOTHESIS
     """

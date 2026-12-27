@@ -45,17 +45,19 @@ class TestRouteSymptom:
         )
 
     def test_cranking(self) -> None:
-        """engine_state=cranking -> only suppress_obd_live_pids True,
-        reason: NON_RUNNING_NO_LIVE_PIDS."""
+        """engine_state=cranking -> the will_not_start directive (T-AUD-1341): all suppress True,
+        cold_start False, the 3 will_not_start reasons."""
         directive = route_symptom(
             _make_symptom_dna(engine_state="cranking", occurs_during="always")
         )
-        assert directive.suppress_gaslab is False
+        assert directive.suppress_gaslab is True
         assert directive.suppress_obd_live_pids is True
-        assert directive.suppress_mode06_ui is False
+        assert directive.suppress_mode06_ui is True
         assert directive.cold_start_mode is False
         assert directive.reasons == (
+            LabRoutingDirectiveReason.NON_STARTER_NO_EXHAUST,
             LabRoutingDirectiveReason.NON_RUNNING_NO_LIVE_PIDS,
+            LabRoutingDirectiveReason.NON_RUNNING_MONITORS_NOT_READY,
         )
 
     def test_running_hot(self) -> None:
@@ -147,16 +149,18 @@ class TestRouteSymptom:
 
     def test_cranking_cold(self) -> None:
         """engine_state=cranking + occurs_during=cold_only
-        -> suppress_obd_live_pids + cold_start_mode, 2 reasons."""
+        -> the will_not_start directive (T-AUD-1341) + cold_start True, all 4 reasons."""
         directive = route_symptom(
             _make_symptom_dna(engine_state="cranking", occurs_during="cold_only")
         )
-        assert directive.suppress_gaslab is False
+        assert directive.suppress_gaslab is True
         assert directive.suppress_obd_live_pids is True
-        assert directive.suppress_mode06_ui is False
+        assert directive.suppress_mode06_ui is True
         assert directive.cold_start_mode is True
         assert directive.reasons == (
+            LabRoutingDirectiveReason.NON_STARTER_NO_EXHAUST,
             LabRoutingDirectiveReason.NON_RUNNING_NO_LIVE_PIDS,
+            LabRoutingDirectiveReason.NON_RUNNING_MONITORS_NOT_READY,
             LabRoutingDirectiveReason.COLD_START_HYPOTHESIS,
         )
 

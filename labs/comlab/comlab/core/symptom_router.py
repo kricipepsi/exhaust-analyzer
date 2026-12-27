@@ -45,8 +45,7 @@ def route_symptom(symptom_dna: Mapping[str, Any]) -> LabRoutingDirective:
                                        + reasons NON_STARTER_NO_EXHAUST,
                                          NON_RUNNING_NO_LIVE_PIDS,
                                          NON_RUNNING_MONITORS_NOT_READY
-      engine_state == cranking      → suppress_obd_live_pids
-                                       + reason NON_RUNNING_NO_LIVE_PIDS
+      engine_state == cranking      → routes as will_not_start (T-AUD-1341)
       engine_state unknown/missing  → neutral flags
                                        + reason UNKNOWN_ENGINE_STATE (WARNING logged)
       occurs_during == cold_only    → cold_start_mode
@@ -62,13 +61,12 @@ def route_symptom(symptom_dna: Mapping[str, Any]) -> LabRoutingDirective:
     """
     env = symptom_dna.get("environmental_conditions") or {}
     engine_state = env.get("engine_state", "")
+    if engine_state == _ENGINE_STATE_CRANKING:  # T-AUD-1341: a cranking engine that does not start is a no-start
+        engine_state = _ENGINE_STATE_NON_STARTER
     occurs_during = env.get("occurs_during", "")
 
     suppress_gaslab = engine_state == _ENGINE_STATE_NON_STARTER
-    suppress_obd_live_pids = engine_state in (
-        _ENGINE_STATE_NON_STARTER,
-        _ENGINE_STATE_CRANKING,
-    )
+    suppress_obd_live_pids = engine_state == _ENGINE_STATE_NON_STARTER
     suppress_mode06_ui = engine_state == _ENGINE_STATE_NON_STARTER
     cold_start_mode = occurs_during == _OCCURS_COLD_ONLY
 
@@ -79,8 +77,6 @@ def route_symptom(symptom_dna: Mapping[str, Any]) -> LabRoutingDirective:
         reasons.append(LabRoutingDirectiveReason.NON_STARTER_NO_EXHAUST)
         reasons.append(LabRoutingDirectiveReason.NON_RUNNING_NO_LIVE_PIDS)
         reasons.append(LabRoutingDirectiveReason.NON_RUNNING_MONITORS_NOT_READY)
-    elif engine_state == _ENGINE_STATE_CRANKING:
-        reasons.append(LabRoutingDirectiveReason.NON_RUNNING_NO_LIVE_PIDS)
     elif engine_state != _ENGINE_STATE_RUNNING:
         if not engine_state:
             logger.warning(
