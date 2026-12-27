@@ -15,7 +15,7 @@ class TestChemicalSignatureGuard:
         from comlab.schemas.vocabulary import ChemicalSignature
 
         values = {m.value for m in ChemicalSignature}
-        assert len(ChemicalSignature) == 37, len(ChemicalSignature)  # T-AUD-1063
+        assert len(ChemicalSignature) == 36, len(ChemicalSignature)  # T-AUD-1063; T-AUD-1353: FLAT_CAMSHAFT gone
         assert "UNCLASSIFIED" in values
         assert "EXHAUST_AIR_LEAK_UPSTREAM" in values
         assert "WRONG_VALVE_TIMING" not in values
