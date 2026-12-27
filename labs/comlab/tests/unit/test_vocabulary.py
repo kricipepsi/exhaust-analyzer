@@ -39,7 +39,7 @@ DRIFT_CASES: list[tuple[type[StrEnum], str, int]] = [
     (V.O2SensorType, OBD, 2),
     (V.EngineStateBucket, OBD, 5),  # T-AUD-197 — OFF_TEST_POINT
     (V.FaultFamily, OBD, 16),  # lld: §3.1/§3.3 — 12 original + invalid_input/vacuum_leak/overheating/charging_system (T-AUD-715)
-    (V.ChemicalSignature, OBD, 35),  # T-AUD-1353
+    (V.ChemicalSignature, OBD, 36),  # T-AUD-1353
     (V.O2FailureMode, OBD, 4),
     (V.HistoricalFaultContext, OBD, 4),
     (V.DTCRoutingTag, DTC, 17),

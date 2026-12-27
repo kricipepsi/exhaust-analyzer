@@ -34,7 +34,7 @@ class EvidenceTier(StrEnum):
 
 
 class ChemistryState(StrEnum):
-    """Mirror of GASLab ``ChemicalSignature`` (35 values).
+    """Mirror of GASLab ``ChemicalSignature`` (36 values).
 
     Source: ``GASLab/gaslab/contracts.py``; vocabulary: ``GAS_VOCABULARY §3``.
     Updated: 2026-12-19.
@@ -53,6 +53,7 @@ class ChemistryState(StrEnum):
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"
     SAMPLE_INVALID = "SAMPLE_INVALID"
     TIMING_OVER_ADVANCED = "TIMING_OVER_ADVANCED"
+    TIMING_RETARDED = "TIMING_RETARDED"
     O2_SENSOR_BIASED_LOW = "O2_SENSOR_BIASED_LOW"
     O2_SENSOR_BIASED_HIGH = "O2_SENSOR_BIASED_HIGH"
     WORN_ENGINE = "WORN_ENGINE"

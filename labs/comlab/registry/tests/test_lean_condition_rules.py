@@ -64,6 +64,18 @@ def test_lean_mixture_as_definitive():
     assert found, "No rule has LEAN_MIXTURE as DEFINITIVE evidence"
 
 
+def test_timing_retarded_as_suggestive():
+    """LC-002 gates on LEAN_MIXTURE, so a non-GATING TIMING_RETARDED chemistry row is
+    unreachable under single-state chemistry and must stay absent (T-AUD-904)."""
+    rs = _load_ruleset()
+    by_id = {rule.rule_id: rule for rule in rs.rules}
+    dead = any(
+        chem.state == ChemistryState.TIMING_RETARDED
+        for chem in by_id["LC-002"].chemistry_evidence
+    )
+    assert not dead, "LC-002: dead TIMING_RETARDED chemistry row is back"
+
+
 # ---------------------------------------------------------------------------
 # Rule contract integrity
 # ---------------------------------------------------------------------------

@@ -59,6 +59,24 @@ _REACHED_CASES = [
         id="CT-005",
     ),
     pytest.param(
+        "CT-006",
+        0.75,
+        {
+            "gas_lab_output": {
+                "chemical_state": "TIMING_RETARDED",
+                "sample_validity": "VALID",
+                "gas_hc": 50.0,
+                "gas_co": 0.2,
+                "gas_co2": 14.2,
+                "gas_o2": 0.3,
+                "gas_nox": 20.0,
+            },
+            "obd_live_data": {"shrtft1": 8.0, "longft1": 10.0},
+            "dtc_lab_output": {"confirmed_dtcs": ["P0013"]},
+        },
+        id="CT-006",
+    ),
+    pytest.param(
         "CT-009",
         0.90,
         {
