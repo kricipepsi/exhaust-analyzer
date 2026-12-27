@@ -42,7 +42,7 @@ than at base `8f9e66cf`.
 | F9 | v7 suite aggregate (axis: `v7/run_suite.py` pass count of 270) | 128 (12-26) → 125 (12-27, after VIN G3 B) | `handoffs/HANDOFF_20261226_1014.md:28`, `HANDOFF_20261227_1000.md:18`, MEMORY.md B148 | MEASURED |
 | F10 | v7 right family at base (axis: 293 cases, per mode; not the F9 axis) | 238 basic / 235 full | `comlab/REPORT.md:8` | MEASURED |
 | F11 | New false-healthy on v7, each group alone from base | 0 in every accepted group | each REPORT group table | MEASURED |
-| F12 | Groups landed (rows done) | VIN G1 1297, G2 1298, G3 1299+1331, G5 1300; SYM G1 1304+1341, G3 1305, G4 1306, G6 1307; COM G5 1317+1343+1344, G6 1318; GAS G1 1322, G2 1323; OBD G1 1308, 1355-1359, 1364 | ledger `PROGRESS.md`, `PROGRESS_ERA16.md` | MEASURED |
+| F12 | Groups landed (rows done) | VIN G1 1297, G2 1298, G3 1299+1331, G5 1300; SYM G1 1304+1341, G3 1305, G4 1306, G6 1307; COM G2 1314, G5 1317+1343+1344, G6 1318; GAS G1 1322, G2 1323; OBD G1 1308, 1355-1359, 1364 | ledger `PROGRESS.md`, `PROGRESS_ERA16.md` | MEASURED |
 | F13 | Groups refuted or rejected (members stay open as ordinary rows) | COM G8, COM G10 (Neon); OBD G3 (report), OBD G4 (astra); SYM G2, SYM G5 (Neon); DNA G4 (report) | `comlab/neon_review.md:96,129`, `obdlab/astra_review.md:53`, `symptomlab/neon_review.md:19,62`, `dnalab/REPORT.md` | MEASURED |
 | F14 | Same members in two labs, merged at authoring | GAS G4 = COM G11 (T-AUD-1272); DTC G1 ~ COM G4 (1311/1316); DNA G2 = COM G7 (1303/1319); DNA G3 = VIN G1 (1297) | `gaslab/REPORT.md` notes; ledger rows 1303, 1316, 1319 | MEASURED |
 | F15 | `v7/run_suite.py` puts the clone's labs first and ignores PYTHONPATH | measure on an exported tree | MEMORY.md (T-AUD-1331, B148) | MEASURED |
@@ -58,7 +58,7 @@ than at base `8f9e66cf`.
 | Q3 | OBD G2: no lambda from a narrowband voltage | Q2 | T-AUD-1309 | open |
 | Q4 | OBD G5: rear O2 codes stop blocking trims | Q2 | T-AUD-1310 | open |
 | Q5 | OBD G1 docs after slice 8 | — | T-AUD-1360 | open |
-| Q6 | COM G1: drop the patch branches (closes 1270, 1271, 1276, 1223, 1224) | — | T-AUD-1313 | open |
+| Q6 | COM G1: drop the patch branches (closes 1270, 1271, 1276, 1223, 1224); G2 landed (T-AUD-1314), re-cut G1 on it | — | T-AUD-1313 | open |
 | Q7 | COM G2: one owner of clear and Mode 06 state | — | T-AUD-1314 | open |
 | Q8 | COM G3: unsourced code-row edges | — | T-AUD-1315 | open |
 | Q9 | COM G4 + DTC G1: one owner of tag meaning (one row) | — | T-AUD-1316 + 1311 | open |
