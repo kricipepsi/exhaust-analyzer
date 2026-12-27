@@ -85,26 +85,26 @@ K0137,labs/symptomlab/symptomlab/validator.py,36,606a8f7440,,if len(self._allowe
 K0138,apps/wired/v7/load_corpus.py,20,f262874aa2,NON_DOMAIN,WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 K0139,apps/wired/v7/load_corpus.py,21,9e7f124fdf,NON_DOMAIN,"sys.path.insert(0, str(WORKSPACE_ROOT / 'apps/wired'))"
 K0140,apps/wired/v7/load_corpus.py,33,f22bbdcd25,NON_DOMAIN,"sys.path.insert(0, path)"
-K0141,apps/wired/v7/load_corpus.py,274,9e64e2d2cd,,"obd[""engine_rpm""] = 800"
-K0142,apps/wired/v7/load_corpus.py,276,c93f22d779,,"obd[""coolant_temp_c""] = 85.0"
-K0143,apps/wired/v7/load_corpus.py,281,1fce5d50cf,,"obd[""shrtft1""] = 0.0"
-K0144,apps/wired/v7/load_corpus.py,283,7d88dfd5ec,,"obd[""longft1""] = 0.0"
-K0145,apps/wired/v7/load_corpus.py,285,bb752c57f0,NON_DOMAIN,"if obd.get(""number_of_banks"", 1) == 2:"
-K0146,apps/wired/v7/load_corpus.py,301,4378a4179b,,if v_num > 1.01:
-K0147,apps/wired/v7/load_corpus.py,302,bbdbf55907,,"obd[""pid_oxygen_sensor_volts""] = 0.25"
-K0148,apps/wired/v7/load_corpus.py,303,69e70a5c08,,elif v_num < 0.99:
-K0149,apps/wired/v7/load_corpus.py,304,18c98eb601,,"obd[""pid_oxygen_sensor_volts""] = 0.70"
-K0150,apps/wired/v7/load_corpus.py,306,797f69ed71,,"obd[""pid_oxygen_sensor_volts""] = 0.45"
-K0151,apps/wired/v7/load_corpus.py,309,4cbae9dbb5,,"obd[""pid_wideband_equivalence_ratio""] = 1.0"
-K0152,apps/wired/v7/load_corpus.py,311,382403ef71,,"obd[""pid_oxygen_sensor_volts""] = 0.45"
-K0153,apps/wired/v7/load_corpus.py,371,7d3f62625f,NON_DOMAIN,success_count = 0
-K0154,apps/wired/v7/load_corpus.py,372,a6d7794e79,NON_DOMAIN,total_count = 0
-K0155,apps/wired/v7/load_corpus.py,375,09fcccdd48,NON_DOMAIN,total_count += 1
-K0156,apps/wired/v7/load_corpus.py,406,eb6b59f376,NON_DOMAIN,success_count += 1
-K0157,apps/wired/v7/load_corpus.py,410,76da06b4be,NON_DOMAIN,success_count += 1
-K0158,apps/wired/v7/load_corpus.py,418,e460c363a8,NON_DOMAIN,for err in errors[:10]:
-K0159,apps/wired/v7/load_corpus.py,432,bd1bf62270,NON_DOMAIN,sys.exit(0 if validate_corpus() else 1)
-K0160,apps/wired/v7/load_corpus.py,436,c1951c0e40,NON_DOMAIN,"for idx, (case_id, _, category, source_ref, tag) in enumerate(load_corpus(), start=1):"
+K0141,apps/wired/v7/load_corpus.py,269,9e64e2d2cd,,"obd[""engine_rpm""] = 800"
+K0142,apps/wired/v7/load_corpus.py,271,c93f22d779,,"obd[""coolant_temp_c""] = 85.0"
+K0143,apps/wired/v7/load_corpus.py,276,1fce5d50cf,,"obd[""shrtft1""] = 0.0"
+K0144,apps/wired/v7/load_corpus.py,278,7d88dfd5ec,,"obd[""longft1""] = 0.0"
+K0145,apps/wired/v7/load_corpus.py,280,bb752c57f0,NON_DOMAIN,"if obd.get(""number_of_banks"", 1) == 2:"
+K0146,apps/wired/v7/load_corpus.py,296,4378a4179b,,if v_num > 1.01:
+K0147,apps/wired/v7/load_corpus.py,297,bbdbf55907,,"obd[""pid_oxygen_sensor_volts""] = 0.25"
+K0148,apps/wired/v7/load_corpus.py,298,69e70a5c08,,elif v_num < 0.99:
+K0149,apps/wired/v7/load_corpus.py,299,18c98eb601,,"obd[""pid_oxygen_sensor_volts""] = 0.70"
+K0150,apps/wired/v7/load_corpus.py,301,797f69ed71,,"obd[""pid_oxygen_sensor_volts""] = 0.45"
+K0151,apps/wired/v7/load_corpus.py,304,4cbae9dbb5,,"obd[""pid_wideband_equivalence_ratio""] = 1.0"
+K0152,apps/wired/v7/load_corpus.py,306,382403ef71,,"obd[""pid_oxygen_sensor_volts""] = 0.45"
+K0153,apps/wired/v7/load_corpus.py,366,7d3f62625f,NON_DOMAIN,success_count = 0
+K0154,apps/wired/v7/load_corpus.py,367,a6d7794e79,NON_DOMAIN,total_count = 0
+K0155,apps/wired/v7/load_corpus.py,370,09fcccdd48,NON_DOMAIN,total_count += 1
+K0156,apps/wired/v7/load_corpus.py,401,eb6b59f376,NON_DOMAIN,success_count += 1
+K0157,apps/wired/v7/load_corpus.py,405,76da06b4be,NON_DOMAIN,success_count += 1
+K0158,apps/wired/v7/load_corpus.py,413,e460c363a8,NON_DOMAIN,for err in errors[:10]:
+K0159,apps/wired/v7/load_corpus.py,427,bd1bf62270,NON_DOMAIN,sys.exit(0 if validate_corpus() else 1)
+K0160,apps/wired/v7/load_corpus.py,431,c1951c0e40,NON_DOMAIN,"for idx, (case_id, _, category, source_ref, tag) in enumerate(load_corpus(), start=1):"
 K0161,apps/wired/v7/run_suite.py,21,f262874aa2,NON_DOMAIN,WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 K0162,apps/wired/v7/run_suite.py,22,814d6cdd7a,NON_DOMAIN,"sys.path.insert(0, str(WORKSPACE_ROOT / ""apps/wired""))"
 K0163,apps/wired/v7/run_suite.py,32,f22bbdcd25,NON_DOMAIN,"sys.path.insert(0, path)"
