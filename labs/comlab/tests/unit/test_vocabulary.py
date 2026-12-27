@@ -52,10 +52,7 @@ DRIFT_CASES: list[tuple[type[StrEnum], str, int]] = [
     (V.DegradationMode, OBD, 4),  # +SINGLE_POINT (T-COMV2-DELTA-1; wiki pending)
     (V.SeverityLevel, OBD, 4),
     (V.SampleValidity, OBD, 4),
-    (V.VEValidity, OBD, 5),
     (V.TrimAnalyticsGate, OBD, 9),
-    (V.NodeMAFStatus, OBD, 2),
-    (V.NodeMAPStatus, OBD, 2),
     (V.DownstreamTrimRole, OBD, 3),  # T-FX-9 — O2_MODEL_STRATEGY.md §3; wiki pending
     (V.FuelSystemStatus, DTC, 4),
     (V.Mode06MonitorState, DTC, 4),  # MONITOR_ABORTED added (T-COMV2-NOSTART-1)

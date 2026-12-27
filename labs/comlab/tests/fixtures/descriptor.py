@@ -24,12 +24,9 @@ from comlab.schemas.vocabulary import (  # noqa: E402
     DTCRoutingTag,
     EngineStateBucket,
     HistoricalFaultContext,
-    NodeMAFStatus,
-    NodeMAPStatus,
     O2FailureMode,
     SampleValidity,
     TrimAnalyticsGate,
-    VEValidity,
 )
 from harness.descriptor import FieldRange, ModuleDescriptor  # noqa: E402
 from tests.fixtures import mock_dtc_lab, mock_gas_lab, mock_obd_lab  # noqa: E402
@@ -205,21 +202,6 @@ def build_comlab_descriptor() -> ModuleDescriptor:
             "obd_o2_failure_mode",
             "str",
             enum_values=[member.value for member in O2FailureMode],
-        ),
-        FieldRange(
-            "obd_ve_validity",
-            "str",
-            enum_values=[member.value for member in VEValidity],
-        ),
-        FieldRange(
-            "obd_maf_status",
-            "str",
-            enum_values=[member.value for member in NodeMAFStatus],
-        ),
-        FieldRange(
-            "obd_map_status",
-            "str",
-            enum_values=[member.value for member in NodeMAPStatus],
         ),
         FieldRange(
             "dtc_routing_tag",
