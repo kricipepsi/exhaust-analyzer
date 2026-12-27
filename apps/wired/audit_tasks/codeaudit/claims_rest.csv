@@ -316,7 +316,7 @@ RK0390,K0553,apps/ui/ui_payload.py,52,FF_SPEED_MAX,255,km/h,input max,ANALYSER_S
 RK0391,K0554,apps/ui/ui_payload.py,53,FF_IGNITION_MIN,-64.0,deg BTDC,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,,
 RK0392,K0555,apps/ui/ui_payload.py,54,FF_IGNITION_MAX,63.5,deg BTDC,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,,
 RK0393,K0556,apps/ui/ui_payload.py,55,FF_IAT_MIN,-40.0,°C,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,RK0203,
-RK0394,K0557,apps/ui/ui_payload.py,56,FF_IAT_MAX,215.0,°C,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,,"SAE J1979 PID 0x0F freeze-frame encoding range (-40 to 215 °C); differs from OBDLab RK0204 (intake_air_temp_c plausible max 140.0 °C; cf. RK0088 -40-140 °C, OBDLab_KG_Wiki.md §3.1 80 °C)"
+RK0394,K0557,apps/ui/ui_payload.py,56,FF_IAT_MAX,215.0,°C,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,,"SAE J1979 PID 0x0F freeze-frame encoding range (-40 to 215 °C); differs from OBDLab RK0204 (intake_air_temp_c plausible max 140.0 °C; OBDLab_KG_Wiki.md §3.1 80 °C)"
 RK0395,K0558,apps/ui/ui_payload.py,57,FF_MAF_MIN,0.0,g/s,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,RK0187,
 RK0396,K0559,apps/ui/ui_payload.py,58,FF_MAF_MAX,655.35,g/s,input max,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,RK0188,
 RK0397,K0560,apps/ui/ui_payload.py,59,FF_THROTTLE_MIN,0.0,%,input min,ANALYSER_SPEC,apps/ui/4DLab_UI_FieldMap.md §10,RK0205,

@@ -44,7 +44,7 @@ OW0042,C0058,wiki/OBDLab_KG_Wiki.md,172,engine_warmed coolant threshold,>= 70,°
 OW0043,C0060,wiki/OBDLab_KG_Wiki.md,174,example engine_rpm,4500,rpm,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
 OW0044,C0061,wiki/OBDLab_KG_Wiki.md,175,example coolant_temp_c,92,°C,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
 OW0045,C0062,wiki/OBDLab_KG_Wiki.md,176,example calculated_engine_load_pct,55,%,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
-OW0046,C0062,wiki/OBDLab_KG_Wiki.md,176,calculated_engine_load_pct envelope,0–100,%,OBDLivePayload range,INTERNAL_PARAMETER,,
+OW0046,C0062,wiki/OBDLab_KG_Wiki.md,176,calculated_engine_load_pct envelope,0–100,%,input range,INTERNAL_PARAMETER,,
 OW0047,C0063,wiki/OBDLab_KG_Wiki.md,177,example mass_airflow_gps,12.5,g/s,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
 OW0048,C0064,wiki/OBDLab_KG_Wiki.md,178,example manifold_vacuum_kpa,68,kPa,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
 OW0049,C0065,wiki/OBDLab_KG_Wiki.md,179,example shrtft1,-10.0,%,illustrative OBDLivePayload,INTERNAL_PARAMETER,,
