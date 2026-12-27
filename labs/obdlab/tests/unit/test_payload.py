@@ -6,7 +6,6 @@ from pydantic import ValidationError
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
     FuelSystemStatus,
-    O2FailureMode,
     RpmStateBucket,
     TrimAnalyticsGate,
 )
@@ -29,7 +28,6 @@ def _canonical_kwargs(**overrides):
         "total_trim_correction_delta": -8.0,
         "normalized_obd_lambda": 1.0,
         "trim_analytics_gate": TrimAnalyticsGate.VALID,
-        "o2_failure_mode": O2FailureMode.NO_FAULT,
         "fuel_system_status": FuelSystemStatus.CL,
         "freeze_frame_pids": {},
         "intake_air_temp_c": 25.0,
@@ -55,7 +53,6 @@ def test_canonical_construction_round_trip():
         "total_trim_correction_delta",
         "normalized_obd_lambda", "o2_normalization_mode",
         "trim_analytics_gate",
-        "o2_failure_mode",
         "fuel_system_status", "freeze_frame_pids",
         "intake_air_temp_c", "throttle_pos_pct",
         "control_module_voltage_v", "per_cylinder_misfire_counts",
@@ -211,23 +208,6 @@ def test_manifold_vacuum_negative_rejected():
     """manifold_vacuum_kpa < 0 raises ValidationError."""
     with pytest.raises(ValidationError):
         OBDLivePayload(**_canonical_kwargs(manifold_vacuum_kpa=-0.1))
-
-
-# ── o2_failure_mode field ────────────────────────────────────────────
-
-def test_o2_failure_mode_defaults_to_no_fault():
-    """o2_failure_mode defaults to NO_FAULT when not provided (field is required)."""
-    payload = OBDLivePayload(**_canonical_kwargs())
-    assert payload.o2_failure_mode == O2FailureMode.NO_FAULT
-
-
-def test_o2_failure_mode_stuck_lean_round_trip():
-    """o2_failure_mode=STUCK_LEAN round-trips through model_dump_json."""
-    payload = OBDLivePayload(**_canonical_kwargs(o2_failure_mode=O2FailureMode.STUCK_LEAN))
-    assert payload.o2_failure_mode == O2FailureMode.STUCK_LEAN
-    json_str = payload.model_dump_json()
-    reloaded = OBDLivePayload.model_validate_json(json_str)
-    assert reloaded.o2_failure_mode == O2FailureMode.STUCK_LEAN
 
 
 # ── intake_air_temp_c & throttle_pos_pct boundaries ───────────────────

@@ -8,7 +8,6 @@ from obdlab.schemas.dna_view import (
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
     FuelSystemStatus,
-    O2FailureMode,
     O2NormalizationMode,
     RpmStateBucket,
     TrimAnalyticsGate,
@@ -16,7 +15,6 @@ from obdlab.schemas.vocabulary import (
 
 __all__ = [
     "FuelSystemStatus",
-    "O2FailureMode",
     "O2NormalizationMode",
     "O2SensorType",
     "OBDLivePayload",

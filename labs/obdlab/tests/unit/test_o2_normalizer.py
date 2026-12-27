@@ -12,8 +12,6 @@ from obdlab.schemas.dna_view import (
     VinConfidence,
 )
 from obdlab.schemas.vocabulary import (
-    FuelSystemStatus,
-    O2FailureMode,
     O2NormalizationMode,
 )
 
@@ -46,7 +44,7 @@ def test_narrowband_zone_midpoints(normalizer, volts, expected_lambda):
     """Each narrowband zone midpoint maps to the correct lambda."""
     dna = _dna_view(O2SensorType.NARROWBAND_0_TO_1V)
     pids = {"pid_oxygen_sensor_volts": volts}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == expected_lambda
     assert mode == O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA
 
@@ -71,7 +69,7 @@ def test_narrowband_zone_boundaries(normalizer, volts, expected_lambda):
     """Zone boundaries map to the correct lambda values."""
     dna = _dna_view(O2SensorType.NARROWBAND_0_TO_1V)
     pids = {"pid_oxygen_sensor_volts": volts}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == expected_lambda
     assert mode == O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA
 
@@ -90,7 +88,7 @@ def test_narrowband_out_of_range_degrade(normalizer, volts, expected_lambda):
     """Voltage outside [0.10, 0.90] returns O2_CHANNEL_FAULT with clamped lambda."""
     dna = _dna_view(O2SensorType.NARROWBAND_0_TO_1V)
     pids = {"pid_oxygen_sensor_volts": volts}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == expected_lambda
     assert mode == O2NormalizationMode.O2_CHANNEL_FAULT
 
@@ -108,7 +106,7 @@ def test_wideband_passthrough(normalizer, ratio):
     """Wideband equivalence ratio passes through unchanged."""
     dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
     pids = {"pid_wideband_equivalence_ratio": ratio}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == ratio
     assert mode == O2NormalizationMode.WIDEBAND_PASSTHROUGH
 
@@ -143,7 +141,7 @@ def test_wideband_boundaries_pass(normalizer, ratio):
     """Boundary values 0.7 and 1.3 are valid and pass through."""
     dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
     pids = {"pid_wideband_equivalence_ratio": ratio}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == ratio
     assert mode == O2NormalizationMode.WIDEBAND_PASSTHROUGH
 
@@ -155,7 +153,7 @@ def test_wideband_boundaries_pass(normalizer, ratio):
 def test_dna_none_defaults_to_narrowband(normalizer):
     """Without DNA, narrowband is assumed and narrowband input is accepted."""
     pids = {"pid_oxygen_sensor_volts": 0.45}
-    result_lambda, mode, failure = normalizer.normalize(pids, None)
+    result_lambda, mode = normalizer.normalize(pids, None)
     assert result_lambda == 1.00
     assert mode == O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA
 
@@ -226,7 +224,7 @@ def test_wb_nb_sim_zone_midpoints(normalizer, volts, expected_lambda):
     """Each zone midpoint maps to correct lambda with WIDEBAND_NB_SIM mode."""
     dna = _dna_view(O2SensorType.WIDEBAND_NB_SIM)
     pids = {"pid_oxygen_sensor_volts": volts}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == expected_lambda
     assert mode == O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA
 
@@ -249,7 +247,7 @@ def test_wb_nb_sim_zone_boundaries(normalizer, volts, expected_lambda):
     """Zone boundaries map to correct lambda with WIDEBAND_NB_SIM mode."""
     dna = _dna_view(O2SensorType.WIDEBAND_NB_SIM)
     pids = {"pid_oxygen_sensor_volts": volts}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == expected_lambda
     assert mode == O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA
 
@@ -262,7 +260,7 @@ def test_wb_nb_sim_mode_is_not_narrowband(normalizer):
     """Returned mode is WIDEBAND_NB_SIM, not NARROWBAND_VOLTAGE_TO_LAMBDA."""
     dna = _dna_view(O2SensorType.WIDEBAND_NB_SIM)
     pids = {"pid_oxygen_sensor_volts": 0.45}
-    _result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    _result_lambda, mode = normalizer.normalize(pids, dna)
     assert mode == O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA
     assert mode != O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA
 
@@ -279,7 +277,7 @@ def test_wb_nb_sim_out_of_range_degrade(normalizer, volts, expected_lambda):
     """Voltage outside [0.10, 0.90] returns O2_CHANNEL_FAULT for WB_NB_SIM."""
     dna = _dna_view(O2SensorType.WIDEBAND_NB_SIM)
     pids = {"pid_oxygen_sensor_volts": volts}
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
+    result_lambda, mode = normalizer.normalize(pids, dna)
     assert result_lambda == expected_lambda
     assert mode == O2NormalizationMode.O2_CHANNEL_FAULT
 
@@ -294,144 +292,3 @@ def test_wb_nb_sim_missing_voltage_raises(normalizer):
     pids = {"engine_rpm": 800}
     with pytest.raises(PIDValidationError, match="pid_oxygen_sensor_volts missing"):
         normalizer.normalize(pids, dna)
-
-
-# ==================================================================
-# T-OBD-WIRE-1 — new O2FailureMode return tests
-# ==================================================================
-
-def test_channel_fault_low_voltage_gives_stuck_lean(normalizer):
-    """O2_CHANNEL_FAULT + clamped lean lambda → STUCK_LEAN (wiki: §6.7)."""
-    dna = _dna_view(O2SensorType.NARROWBAND_0_TO_1V)
-    pids = {"pid_oxygen_sensor_volts": 0.05}
-    _lambda, mode, failure = normalizer.normalize(pids, dna)
-    assert mode == O2NormalizationMode.O2_CHANNEL_FAULT
-    assert failure == O2FailureMode.STUCK_LEAN
-
-
-def test_channel_fault_high_voltage_gives_stuck_rich(normalizer):
-    """O2_CHANNEL_FAULT + clamped rich lambda → STUCK_RICH (wiki: §6.7)."""
-    dna = _dna_view(O2SensorType.NARROWBAND_0_TO_1V)
-    pids = {"pid_oxygen_sensor_volts": 0.95}
-    _lambda, mode, failure = normalizer.normalize(pids, dna)
-    assert mode == O2NormalizationMode.O2_CHANNEL_FAULT
-    assert failure == O2FailureMode.STUCK_RICH
-
-
-def test_healthy_narrowband_gives_no_fault(normalizer):
-    """Healthy narrowband voltage → NO_FAULT (wiki: §6.7)."""
-    dna = _dna_view(O2SensorType.NARROWBAND_0_TO_1V)
-    pids = {"pid_oxygen_sensor_volts": 0.45}
-    _lambda, mode, failure = normalizer.normalize(pids, dna)
-    assert mode == O2NormalizationMode.NARROWBAND_VOLTAGE_TO_LAMBDA
-    assert failure == O2FailureMode.NO_FAULT
-
-
-# ==================================================================
-# T-OBDV2-4 — Wideband Offset Candidate Tests
-# ==================================================================
-
-def test_wideband_offset_candidate_trigger(normalizer):
-    """WIDEBAND_LINEAR + persistent |λ-1| > 0.05 → WIDEBAND_OFFSET_CANDIDATE."""
-    dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
-    pids = {
-        "pid_wideband_equivalence_ratio": 1.08,
-        "coolant_temp_c": 80,
-        "fuel_sys_status": FuelSystemStatus.CL,
-        "throttle_pos": 15,
-        "dfco_active": False,
-    }
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
-    assert result_lambda == 1.08
-    assert mode == O2NormalizationMode.WIDEBAND_PASSTHROUGH
-    assert failure == O2FailureMode.WIDEBAND_OFFSET_CANDIDATE
-
-
-def test_wideband_offset_in_band_gives_no_fault(normalizer):
-    """WIDEBAND_LINEAR + persistent |λ-1| <= 0.05 → NO_FAULT."""
-    dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
-    pids = {
-        "pid_wideband_equivalence_ratio": 1.03,
-        "coolant_temp_c": 80,
-        "fuel_sys_status": FuelSystemStatus.CL,
-        "throttle_pos": 15,
-        "dfco_active": False,
-    }
-    result_lambda, mode, failure = normalizer.normalize(pids, dna)
-    assert result_lambda == 1.03
-    assert mode == O2NormalizationMode.WIDEBAND_PASSTHROUGH
-    assert failure == O2FailureMode.NO_FAULT
-
-
-def test_wideband_offset_transient_cold_gives_no_fault(normalizer):
-    """WIDEBAND_LINEAR + cold engine → NO_FAULT."""
-    dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
-    pids = {
-        "pid_wideband_equivalence_ratio": 1.08,
-        "coolant_temp_c": 60,
-        "fuel_sys_status": FuelSystemStatus.CL,
-        "throttle_pos": 15,
-        "dfco_active": False,
-    }
-    _result_lambda, _mode, failure = normalizer.normalize(pids, dna)
-    assert failure == O2FailureMode.NO_FAULT
-
-
-def test_wideband_offset_transient_open_loop_gives_no_fault(normalizer):
-    """WIDEBAND_LINEAR + Open Loop → NO_FAULT."""
-    dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
-    pids = {
-        "pid_wideband_equivalence_ratio": 1.08,
-        "coolant_temp_c": 80,
-        "fuel_sys_status": FuelSystemStatus.OL,
-        "throttle_pos": 15,
-        "dfco_active": False,
-    }
-    _result_lambda, _mode, failure = normalizer.normalize(pids, dna)
-    assert failure == O2FailureMode.NO_FAULT
-
-
-def test_wideband_offset_transient_wot_gives_no_fault(normalizer):
-    """WIDEBAND_LINEAR + WOT → NO_FAULT."""
-    dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
-    pids = {
-        "pid_wideband_equivalence_ratio": 1.08,
-        "coolant_temp_c": 80,
-        "fuel_sys_status": FuelSystemStatus.CL,
-        "throttle_pos_pct": 95,
-        "dfco_active": False,
-    }
-    _result_lambda, _mode, failure = normalizer.normalize(pids, dna)
-    assert failure == O2FailureMode.NO_FAULT
-
-
-def test_wideband_offset_transient_dfco_gives_no_fault(normalizer):
-    """WIDEBAND_LINEAR + DFCO → NO_FAULT."""
-    dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
-    pids = {
-        "pid_wideband_equivalence_ratio": 1.08,
-        "coolant_temp_c": 80,
-        "fuel_sys_status": FuelSystemStatus.CL,
-        "throttle_pos": 15,
-        "dfco_active": True,
-    }
-    _result_lambda, _mode, failure = normalizer.normalize(pids, dna)
-    assert failure == O2FailureMode.NO_FAULT
-
-
-def test_emitter_discipline_offset(normalizer):
-    """Assertion of emitter discipline: only Candidate returned, no verdict, no gas comparison."""
-    dna = _dna_view(O2SensorType.WIDEBAND_LINEAR)
-    pids = {
-        "pid_wideband_equivalence_ratio": 1.08,
-        "coolant_temp_c": 80,
-        "fuel_sys_status": FuelSystemStatus.CL,
-        "throttle_pos": 15,
-        "dfco_active": False,
-    }
-    _lambda, _mode, failure = normalizer.normalize(pids, dna)
-    # The normalizer must only return WIDEBAND_OFFSET_CANDIDATE, not SENSOR_FAULT
-    assert failure == O2FailureMode.WIDEBAND_OFFSET_CANDIDATE
-    assert failure.value == "WIDEBAND_OFFSET_CANDIDATE"
-    # Verify no SENSOR_FAULT in failure
-    assert "SENSOR_FAULT" not in failure.value

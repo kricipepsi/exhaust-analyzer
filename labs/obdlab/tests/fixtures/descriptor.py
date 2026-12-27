@@ -40,25 +40,6 @@ _BOX_DEFS: list[dict[str, Any]] = [
         "predicate": "<= -5.0",
         "src": "obdlab/core/trim_vector_aggregator.py:17-32",
     },
-    # -- O2 failure-mode boxes (narrowband) --
-    {
-        "sig": "o2_stuck_lean",
-        "dims": {"pid_oxygen_sensor_volts": (0.0, 0.09)},
-        "channel": "o2_failure_mode",
-        "default": "NO_FAULT",
-        "predicate": "== STUCK_LEAN",
-        "src": "obdlab/core/o2_normalizer.py:122-128",
-        "dna": {"upstream_o2_type": "NARROWBAND_0_TO_1V"},
-    },
-    {
-        "sig": "o2_stuck_rich",
-        "dims": {"pid_oxygen_sensor_volts": (0.91, 1.275)},  # J1979 PID max (T-AUD-812)
-        "channel": "o2_failure_mode",
-        "default": "NO_FAULT",
-        "predicate": "== STUCK_RICH",
-        "src": "obdlab/core/o2_normalizer.py:129-135",
-        "dna": {"upstream_o2_type": "NARROWBAND_0_TO_1V"},
-    },
 ]
 
 # ---------------------------------------------------------------------------

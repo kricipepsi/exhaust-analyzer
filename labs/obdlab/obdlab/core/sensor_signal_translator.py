@@ -4,7 +4,7 @@ Wires together the full §3–§12 processing chain:
   [1] PIDIngestionValidator     (§3)  → sanitized PIDs
   [2] State bucketing            (§8.2) → rpm_state_bucket (before semantic check — F-O7 fix)
   [3] SemanticConsistencyChecker (§4)  → thermal gate override
-  [4] O2Normalizer.normalize     (§11) → normalized_obd_lambda, o2_mode, o2_failure_mode
+  [4] O2Normalizer.normalize     (§11) → normalized_obd_lambda, o2_mode
   [5] TrimVectorAggregator       (§12) → total_trim_correction_delta
   [6] AnalyticsPreconditions     (§9)  → trim_analytics_gate
   ASSEMBLE OBDLivePayload        (§5)  → all analytics fields surfaced
@@ -27,7 +27,6 @@ from obdlab.core.trim_vector_aggregator import TrimVectorAggregator
 from obdlab.schemas.dna_view import ObdLabDnaView
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
-    O2FailureMode,
     O2NormalizationMode,
     RpmStateBucket,
 )
@@ -126,9 +125,8 @@ class SensorSignalTranslator:
             # wiki: OBDLab_KG_Wiki.md §4.1 — FREEZE blocks ALL downstream trim, lambda, VE analytics; no made-up λ
             normalized_lambda: float | None = None
             o2_normalization_mode: O2NormalizationMode | None = None
-            o2_failure_mode_result: O2FailureMode = O2FailureMode.NO_FAULT
         else:
-            normalized_lambda, o2_normalization_mode, o2_failure_mode_result = self._o2_normalizer.normalize(
+            normalized_lambda, o2_normalization_mode = self._o2_normalizer.normalize(
                 sanitized, dna_view,
             )
 
@@ -163,7 +161,6 @@ class SensorSignalTranslator:
             normalized_obd_lambda=normalized_lambda,
             o2_normalization_mode=o2_normalization_mode,
             trim_analytics_gate=trim_gate,
-            o2_failure_mode=o2_failure_mode_result,
             fuel_system_status=sanitized["fuel_system_status"],
             freeze_frame_pids=sanitized.get("freeze_frame_pids", {}),
             intake_air_temp_c=sanitized.get("intake_air_temp_c"),

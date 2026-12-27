@@ -23,7 +23,6 @@ from obdlab.schemas.dna_view import (  # noqa: E402
     VinConfidence,
 )
 from obdlab.schemas.payload import OBDLivePayload  # noqa: E402
-from obdlab.schemas.vocabulary import O2FailureMode  # noqa: E402
 
 
 def is_default_shape(payload: OBDLivePayload) -> bool:
@@ -36,8 +35,7 @@ def is_default_shape(payload: OBDLivePayload) -> bool:
     means the O2 channel was computed.
     """
     return (
-        payload.o2_failure_mode == O2FailureMode.NO_FAULT
-        and payload.normalized_obd_lambda is None
+        payload.normalized_obd_lambda is None
         and payload.total_trim_correction_delta == 0.0
     )
 
@@ -223,15 +221,9 @@ def channel_moved_for_box(payload: Any, box_sig: str) -> bool:
 
     Each box signature maps to a specific channel predicate.
     """
-    from obdlab.schemas.vocabulary import O2FailureMode
-
     if box_sig == "trim_positive":
         return bool(payload.total_trim_correction_delta >= 5.0)
     if box_sig == "trim_negative":
         return bool(payload.total_trim_correction_delta <= -5.0)
-    if box_sig == "o2_stuck_lean":
-        return bool(payload.o2_failure_mode == O2FailureMode.STUCK_LEAN)
-    if box_sig == "o2_stuck_rich":
-        return bool(payload.o2_failure_mode == O2FailureMode.STUCK_RICH)
     return False
 

@@ -51,7 +51,7 @@ def test_r1_wideband_out_of_range_raises() -> None:
         assert "0.7" in msg and "1.3" in msg
 
     for good_ratio in (0.7, 1.0, 1.3):
-        lam, mode, _failure = normalizer.normalize(
+        lam, mode = normalizer.normalize(
             {"pid_wideband_equivalence_ratio": good_ratio}, dna
         )
         assert lam == good_ratio

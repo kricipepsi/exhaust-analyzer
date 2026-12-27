@@ -6,7 +6,7 @@ import pytest
 from obdlab.core.exceptions import PIDValidationError, SemanticConsistencyError
 from obdlab.core.sensor_signal_translator import SensorSignalTranslator
 from obdlab.schemas.dna_view import ObdLabDnaView
-from obdlab.schemas.vocabulary import O2FailureMode
+from obdlab.schemas.vocabulary import O2NormalizationMode
 from tests.conftest import is_default_shape
 
 _LOGSET_PATH = Path(__file__).resolve().parent / "logset.json"
@@ -90,14 +90,9 @@ def test_pid_logset_case(case):
             f"total_trim_correction_delta mismatch: expected expression {sig['total_trim_correction_delta']}, got {payload.total_trim_correction_delta}"
         )
 
-        # 4. If o2_channel_fault expected, verify O2 normalizer clamped or flagged failure
+        # 4. If o2_channel_fault expected, verify the normalizer flagged the channel fault
         if sig.get("o2_channel_fault"):
-            # O2 failure mode should be flagged or lambda should be at boundaries (0.7 / 1.3)
-            is_clamped = payload.normalized_obd_lambda in (0.7, 1.3)
-            is_flagged = payload.o2_failure_mode != O2FailureMode.NO_FAULT
-            assert is_clamped or is_flagged, (
-                f"o2_channel_fault expected True but payload was not clamped or flagged: lambda={payload.normalized_obd_lambda}, failure={payload.o2_failure_mode}"
-            )
+            assert payload.o2_normalization_mode == O2NormalizationMode.O2_CHANNEL_FAULT
 
 
 def test_coverage_matrix_and_aggregate_rate():

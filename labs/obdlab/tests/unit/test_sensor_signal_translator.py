@@ -20,7 +20,6 @@ from obdlab.schemas.dna_view import (
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
     FuelSystemStatus,
-    O2FailureMode,
     RpmStateBucket,
     TrimAnalyticsGate,
 )
@@ -83,8 +82,6 @@ def test_warm_idle_high_dna(translator):
     assert payload.longft2 is None
     # Analytics gate should be VALID for healthy warm idle
     assert payload.trim_analytics_gate == TrimAnalyticsGate.VALID
-    # O2 failure should be NO_FAULT for healthy sensor
-    assert payload.o2_failure_mode == O2FailureMode.NO_FAULT
     # Fuel system status should be CL
     assert payload.fuel_system_status == FuelSystemStatus.CL
     # Lambda should be ~stoich (narrowband 0.45 V)
@@ -113,8 +110,6 @@ def test_null_dna_still_emits_payload(translator):
     assert payload.rpm_state_bucket == RpmStateBucket.STABILIZED_IDLE
     # Lambda normalized (narrowband 0.45 V)
     assert payload.normalized_obd_lambda == pytest.approx(1.0)
-    # O2 failure mode is NO_FAULT for healthy narrowband
-    assert payload.o2_failure_mode == O2FailureMode.NO_FAULT
     # Fuel system status should be CL
     assert payload.fuel_system_status == FuelSystemStatus.CL
 
@@ -139,7 +134,6 @@ def test_cold_engine_bucket_override(translator):
     # Analytics frozen
     assert payload.normalized_obd_lambda is None  # wiki: OBDLab §4.1 — frozen analytics emit no lambda
     assert payload.total_trim_correction_delta == 0.0
-    assert payload.o2_failure_mode == O2FailureMode.NO_FAULT
     # Payload still emitted with engine RPM etc.
     assert payload.engine_rpm == 800
     assert payload.coolant_temp_c == 40.0
@@ -394,35 +388,3 @@ def test_ltft_cell_vector_inputs(translator):
     assert not hasattr(payload_valid, "region_localisation")
     assert not hasattr(payload_valid, "localisation")
     assert not hasattr(payload_valid, "fault_family")
-
-
-def test_wideband_offset_via_translator(translator):
-    """Verify wideband offset candidate detection flows correctly through translate()."""
-    dna = ObdLabDnaView(
-        rated_rpm=6500,
-        stress_idle_rpm_target=4000,
-        upstream_o2_type=O2SensorType.WIDEBAND_LINEAR,
-        confidence=VinConfidence.HIGH,
-    )
-    # Prepare input for warm, steady idle but with equivalence ratio indicating offset
-    inp = {
-        "engine_rpm": 800,
-        "coolant_temp_c": 92.0,
-        "calculated_engine_load_pct": 22.0,
-        "mass_airflow_gps": 3.5,
-        "manifold_vacuum_kpa": 30.0,
-        "intake_air_temp_c": 35.0,
-        "shrtft1": -3.0,
-        "longft1": -5.0,
-        "number_of_banks": 1,
-        "fuel_sys_status": "Closed_Loop",
-        "pid_wideband_equivalence_ratio": 1.08,
-        "active_dtcs": [],
-        "drive_cycles_since_clear": 5,
-    }
-    payload = translator.translate(inp, dna)
-    assert payload.normalized_obd_lambda == 1.08
-    assert payload.o2_failure_mode == O2FailureMode.WIDEBAND_OFFSET_CANDIDATE
-
-
-

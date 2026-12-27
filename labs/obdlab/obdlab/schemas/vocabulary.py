@@ -79,15 +79,3 @@ class FuelSystemStatus(StrEnum):
             }
             return mapping.get(value)
         return None
-
-
-class O2FailureMode(StrEnum):
-    """O2 sensor failure taxonomy per OBDLab_KG_Wiki.md §6.7.
-
-    Source: OBDLab_KG_Wiki.md §6.7.
-    """
-    NO_FAULT            = "NO_FAULT"            # design parameter, no wiki source (T-AUD-706) — healthy baseline, no fault detected
-    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.10 V (narrowband; o2_normalizer _ZONE_MIN_VOLTAGE, Denso swing 0.1–0.9 V)
-    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.90 V (narrowband; o2_normalizer _ZONE_MAX_VOLTAGE, Denso swing 0.1–0.9 V)
-    WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
-

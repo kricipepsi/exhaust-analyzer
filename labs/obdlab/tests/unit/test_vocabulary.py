@@ -5,7 +5,6 @@ from pathlib import Path
 import pytest
 
 from obdlab.schemas.vocabulary import (
-    O2FailureMode,
     O2NormalizationMode,
     RpmStateBucket,
     TrimAnalyticsGate,
@@ -14,13 +13,12 @@ from obdlab.schemas.vocabulary import (
 WIKI = Path(__file__).resolve().parents[2] / "wiki" / "OBDLab_KG_Wiki.md"  # v2: wiki/ co-located in lab
 
 # wiki: code-only sentinels added by audit fixes — exempt from wiki-text presence check
-_WIKI_EXEMPT = {"O2_CHANNEL_FAULT", "NO_FAULT", "WIDEBAND_OFFSET_CANDIDATE"}
+_WIKI_EXEMPT = {"O2_CHANNEL_FAULT"}
 
 DRIFT_CASES = [
     (RpmStateBucket,        ["STABILIZED_IDLE", "REGULATORY_HIGH_IDLE", "STRESS_IDLE", "OFF_TEST_POINT", "COLD_OPEN_LOOP_INVALID"]),
     (O2NormalizationMode,   ["NARROWBAND_VOLTAGE_TO_LAMBDA", "WIDEBAND_PASSTHROUGH", "WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA", "O2_CHANNEL_FAULT"]),
     (TrimAnalyticsGate,     ["VALID", "ENGINE_COLD", "OPEN_LOOP", "O2_FAULT_ACTIVE", "CKP_CMP_FAULT_ACTIVE", "CODES_RECENTLY_CLEARED", "WOT_ACTIVE", "DFCO_ACTIVE", "SEMANTIC_ERROR"]),
-    (O2FailureMode,         ["NO_FAULT", "STUCK_LEAN", "STUCK_RICH", "WIDEBAND_OFFSET_CANDIDATE"]),
 ]
 
 

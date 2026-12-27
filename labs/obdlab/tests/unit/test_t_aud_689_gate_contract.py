@@ -7,15 +7,7 @@ from obdlab.core.analytics_preconditions import (
     O2_FAULT_DTCS,
     AnalyticsPreconditions,
 )
-from obdlab.core.o2_normalizer import O2Normalizer
-from obdlab.schemas.dna_view import (
-    O2SensorType,
-    ObdLabDnaView,
-    VinConfidence,
-)
 from obdlab.schemas.vocabulary import (
-    FuelSystemStatus,
-    O2FailureMode,
     TrimAnalyticsGate,
 )
 
@@ -33,15 +25,6 @@ def _base_pids(**overrides: object) -> dict[str, object]:
     return pids
 
 
-def _wideband_dna() -> ObdLabDnaView:
-    return ObdLabDnaView(
-        rated_rpm=6500,
-        stress_idle_rpm_target=4000,
-        upstream_o2_type=O2SensorType.WIDEBAND_LINEAR,
-        confidence=VinConfidence.HIGH,
-    )
-
-
 def test_r1_wot_uses_throttle_pos_pct() -> None:
     """F-C3-4: Gate 6 reads throttle_pos_pct and ignores raw throttle_pos."""
     assert (
@@ -50,36 +33,6 @@ def test_r1_wot_uses_throttle_pos_pct() -> None:
     )
     pids_raw_only = _base_pids(throttle_pos_pct=15.0, throttle_pos=95.0)
     assert AnalyticsPreconditions.evaluate(pids_raw_only) == TrimAnalyticsGate.VALID
-
-
-def test_r1_wideband_offset_uses_throttle_pos_pct() -> None:
-    """F-C3-4: O2Normalizer wideband WOT suppression reads throttle_pos_pct only."""
-    normalizer = O2Normalizer()
-    dna = _wideband_dna()
-
-    _, _, failure_wot = normalizer.normalize(
-        {
-            "pid_wideband_equivalence_ratio": 1.2,
-            "coolant_temp_c": 90.0,
-            "fuel_sys_status": FuelSystemStatus.CL,
-            "throttle_pos_pct": 100.0,
-            "dfco_active": False,
-        },
-        dna,
-    )
-    assert failure_wot == O2FailureMode.NO_FAULT
-
-    _, _, failure_raw_only = normalizer.normalize(
-        {
-            "pid_wideband_equivalence_ratio": 1.2,
-            "coolant_temp_c": 90.0,
-            "fuel_sys_status": FuelSystemStatus.CL,
-            "throttle_pos": 100.0,
-            "dfco_active": False,
-        },
-        dna,
-    )
-    assert failure_raw_only == O2FailureMode.WIDEBAND_OFFSET_CANDIDATE
 
 
 def test_r2_ect_below_75_not_valid() -> None:

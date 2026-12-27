@@ -12,7 +12,6 @@ from pydantic import BaseModel, Field
 
 from obdlab.schemas.vocabulary import (
     FuelSystemStatus,
-    O2FailureMode,
     O2NormalizationMode,
     RpmStateBucket,
     TrimAnalyticsGate,
@@ -71,9 +70,6 @@ class OBDLivePayload(BaseModel):
 
     trim_analytics_gate: TrimAnalyticsGate
     # wiki: §5 / §9 — analytics precondition gate; suppresses trim findings unless VALID
-
-    o2_failure_mode: O2FailureMode
-    # wiki: §5 / §6.7 — O2 sensor failure taxonomy; NO_FAULT when healthy
 
     fuel_system_status: FuelSystemStatus | None = None
     # wiki: §5 — fuel system loop status (CL/OL/OL_DRIVE/OL_FAULT)

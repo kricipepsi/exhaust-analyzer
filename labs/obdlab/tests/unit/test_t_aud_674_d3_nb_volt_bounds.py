@@ -10,7 +10,7 @@ import pytest
 
 from obdlab.core.exceptions import PIDValidationError
 from obdlab.core.o2_normalizer import O2Normalizer
-from obdlab.schemas.vocabulary import O2FailureMode
+from obdlab.schemas.vocabulary import O2NormalizationMode
 
 _N = O2Normalizer()
 
@@ -24,16 +24,14 @@ def test_out_of_pid_range_raises(branch: str, volts: float) -> None:
 
 @pytest.mark.parametrize("branch", ["_narrowband_to_lambda", "_wideband_nb_sim_to_lambda"])
 @pytest.mark.parametrize(
-    ("volts", "mode"),
-    [(0.0, O2FailureMode.STUCK_LEAN), (0.05, O2FailureMode.STUCK_LEAN),
-     (1.0, O2FailureMode.STUCK_RICH), (1.275, O2FailureMode.STUCK_RICH)],
+    ("volts", "expected"),
+    [(0.0, 1.05), (0.05, 1.05), (1.0, 0.95), (1.275, 0.95)],
 )
-def test_in_pid_range_keeps_stuck_clamps(branch: str, volts: float, mode: O2FailureMode) -> None:
-    _, _, failure = getattr(_N, branch)({"pid_oxygen_sensor_volts": volts})
-    assert failure == mode
+def test_in_pid_range_keeps_stuck_clamps(branch: str, volts: float, expected: float) -> None:
+    assert getattr(_N, branch)({"pid_oxygen_sensor_volts": volts}) == (expected, O2NormalizationMode.O2_CHANNEL_FAULT)
 
 
 @pytest.mark.parametrize("branch", ["_narrowband_to_lambda", "_wideband_nb_sim_to_lambda"])
 def test_zone_reading_unchanged(branch: str) -> None:
-    lam, _, failure = getattr(_N, branch)({"pid_oxygen_sensor_volts": 0.45})
-    assert (lam, failure) == (1.00, O2FailureMode.NO_FAULT)
+    lam, _ = getattr(_N, branch)({"pid_oxygen_sensor_volts": 0.45})
+    assert lam == 1.00
