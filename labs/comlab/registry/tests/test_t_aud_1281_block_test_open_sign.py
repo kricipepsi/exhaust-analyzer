@@ -7,8 +7,6 @@ Tags: NEW fails on BASE; PIN passes on BASE and after.
 
 from __future__ import annotations
 
-from types import SimpleNamespace
-
 import pytest
 
 import registry.integration_shim as shim
@@ -140,7 +138,7 @@ def test_ticked_block_test_withholds_nf001_router(router: RegistryV2Router, vin_
     assert len(verdict["display_headline"]) <= 140
     nf_pruned = [p for p in diag["pruned_rules"] if p["rule_id"] == "NF-001"]
     assert len(nf_pruned) == 1
-    assert nf_pruned[0]["prune_reason"] == "family_gate"
+    # T-AUD-1314: NF-001 family_gate prune branch removed; _open_signs suppresses NF-001 inside _score_rule.
 
 
 @pytest.mark.parametrize("vin_confidence", ["PARTIAL", "HIGH"], ids=["part_decode", "full_decode"])
@@ -157,17 +155,7 @@ def test_ticked_block_test_withholds_nf001_aggregator(vin_confidence: str) -> No
     assert len(verdict.display_headline) <= 140
 
 
-def test_block_test_positive_strict_bool_and_object_or_dict() -> None:
-    """NEW: _block_test_positive reads dict key or object attribute and accepts only literal True."""
-    assert shim._block_test_positive({"gas_lab_output": {"block_test_passed": True}}) is True
-    assert shim._block_test_positive({"gas_lab_output": SimpleNamespace(block_test_passed=True)}) is True
-    assert shim._block_test_positive({"gas_lab_output": SimpleNamespace(block_test_passed=False)}) is False
-    assert shim._block_test_positive({"gas_lab_output": SimpleNamespace(block_test_passed=1)}) is False
-    assert shim._block_test_positive({"gas_lab_output": {"block_test_passed": 1}}) is False
-    assert shim._block_test_positive({"gas_lab_output": {"block_test_passed": "true"}}) is False
-    assert shim._block_test_positive({"gas_lab_output": {"block_test_passed": False}}) is False
-    assert shim._block_test_positive({"gas_lab_output": None}) is False
-    assert shim._block_test_positive({}) is False
+# T-AUD-1314: test_block_test_positive_strict_bool_and_object_or_dict deleted with _block_test_positive.
 
 
 @pytest.mark.parametrize("block_test_passed", [None, False, 1, "true"], ids=["absent", "false", "int_1", "str_true"])

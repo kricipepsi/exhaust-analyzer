@@ -248,7 +248,6 @@ _GDI_PRECONDITION: str = "gdi_equipped: true"  # RM-004 (rules/rich_mixture.json
 _GATING_KEY_GDI: str = "precondition:gdi_equipped"
 _GATING_KEY_NO_CATALYST: str = "has_catalyst:false"  # T-AUD-1093
 _GATING_KEY_VPWR: str = "control_module_voltage_v:out_of_band"
-_GATING_KEY_BLOCK_TEST: str = "block_test_passed:true"  # T-AUD-1281
 # T-AUD-1127: OEM running ranges start at 12.5-13.1 V (GM RVC) and 12.6 V (GM, accessories off); 12.0 V is below all
 _SUPPLY_LOW_V: float = 12.0
 # T-AUD-1132: OV-001 DEFINITIVE row in labs/comlab/registry/rules/overheating.json (wiki: OBD_VOCABULARY §23.1)
@@ -348,7 +347,10 @@ class _Observation(BaseModel):
     active_mil: bool | None = None
     dtc_routing_tags: list[DTCRoutingTag] = Field(default_factory=list)
     obd_pids: dict[str, float | None] = Field(default_factory=dict)
-    trims_blocked: bool = False  # consumer: _trims_contradict_health
+    trims_blocked: bool = False  # consumer: _open_signs
+    block_test_passed: bool = False  # consumer: _open_signs (T-AUD-1281)
+    codes_cleared: bool = False  # consumer: _open_signs
+    failed_monitors: list[str] = Field(default_factory=list)  # consumer: _open_signs
     high_idle_co: float | None = None  # consumer: _high_idle_signs (T-AUD-1263)
     high_idle_lambda: float | None = None  # consumer: _high_idle_signs (T-AUD-1263)
 
@@ -734,6 +736,9 @@ def _build_observation(payload: dict[str, Any]) -> _Observation:
         dtc_routing_tags=dtc_routing_tags,
         obd_pids=obd_pids,
         trims_blocked=trims_blocked,
+        block_test_passed=gas.get("block_test_passed") is True,
+        codes_cleared=bool((dtc.get("freeze_frame") or {}).get("ff_codes_cleared_invalidated")),
+        failed_monitors=[mid for mid, m in (dtc.get("mode_06_monitors") or {}).items() if m.get("state") == "CRITICAL_FAIL"],  # T-AUD-1314: dtclab/schemas/vocabulary.py:80
         high_idle_co=high_idle_co,
         high_idle_lambda=high_idle_lambda,
     )
@@ -1187,8 +1192,6 @@ def _trims_contradict_health(obs: _Observation) -> bool:
     trim swings, so it counts only in the total; an absent half gives no total.
     T-AUD-1133: 2500 rpm and load trims reuse the same +/-10 % LTFT and +/-15 % total trim edges.
     """
-    if obs.trims_blocked:
-        return True
     pids = obs.obd_pids
     if any((v := pids.get(pid)) is not None and abs(v) >= 10.0 for pid in ("longft1", "longft2", "ltft_idle_pct", "ltft_2500_pct", "ltft_load_pct")):
         return True
@@ -1240,32 +1243,6 @@ def _high_idle_signs(
     return tuple(signs)
 
 
-def _health_contradicted(
-    obs: _Observation,
-    high_idle_limits: _HighIdleLimits = _NO_HIGH_IDLE_LIMITS,
-) -> bool:
-    """A pending code, the MIL on, a stored, pending or permanent count above zero, a failed monitor (T-AUD-1129),
-    low loaded supply (T-AUD-1127), C3/overheat gates (T-AUD-1132), or a bad 2500 rpm gas sample (T-AUD-1263)."""
-    if obs.pending_dtcs or obs.active_mil is True:
-        return True
-    pids = obs.obd_pids
-    counts = ("stored_dtc_count", "pending_dtc_count", "permanent_dtc_count")
-    if any((n := pids.get(k)) is not None and n > 0 for k in counts):
-        return True
-    margin = pids.get("mode06_min_margin_pct")
-    if margin is not None and margin < 0:
-        return True
-    loaded = pids.get("module_voltage_loaded_v")  # T-AUD-1127: below every running charging range (RESEARCH 413b OP06)
-    if loaded is not None and loaded < _SUPPLY_LOW_V:
-        return True
-    if any(_c3_ef_gates(obs).values()):  # T-AUD-1132: app's own C3 electrical-reference gates
-        return True
-    ect = pids.get("ect_c")
-    if ect is not None and ect > _OVERHEAT_DEFINITIVE_C:
-        return True
-    return bool(_high_idle_signs(obs, high_idle_limits))
-
-
 def _count_text(n: float) -> str:
     """Format an integer count without a trailing ``.0`` (T-AUD-1259)."""
     return str(int(n)) if float(n).is_integer() else f"{n:g}"
@@ -1275,8 +1252,10 @@ def _open_signs(
     obs: _Observation,
     high_idle_limits: _HighIdleLimits = _NO_HIGH_IDLE_LIMITS,
 ) -> tuple[str, ...]:
-    """T-AUD-1259: the open signs of ``_health_contradicted`` (T-AUD-1129, T-AUD-1263), in words, for the no-rule text."""
+    """Every sign that withholds the clean verdict, in words. NF-001, the no-rule text and the healthy banner all read this list."""
     signs: list[str] = []
+    if obs.block_test_passed:
+        signs.append(_BLOCK_TEST_SIGN)
     if obs.pending_dtcs:
         signs.append("pending code " + ", ".join(obs.pending_dtcs))
     if obs.active_mil is True:
@@ -1293,6 +1272,14 @@ def _open_signs(
     margin = pids.get("mode06_min_margin_pct")
     if margin is not None and margin < 0:
         signs.append(f"a failed monitor (Mode $06 margin {_count_text(margin)} %)")
+    if obs.failed_monitors:
+        signs.append("failed Mode $06 test " + ", ".join(obs.failed_monitors))
+    if obs.codes_cleared or pids.get("warmup_cycles_since_clear") == 0 or pids.get("miles_since_clear") == 0:  # T-AUD-1314
+        signs.append("a recently cleared code memory (drive the car and read the codes again)")
+    if obs.trims_blocked:
+        signs.append("fuel trims that cannot be used (open loop, or a fault that blocks them)")
+    elif _trims_contradict_health(obs):
+        signs.append("fuel trims past their limit (10 % long-term, 15 % total)")
     loaded = pids.get("module_voltage_loaded_v")
     if loaded is not None and loaded < _SUPPLY_LOW_V:
         signs.append(f"an ECU supply of {_count_text(loaded)} V under load (check battery and charging)")
@@ -1320,9 +1307,8 @@ def _reads_healthy(
     """T-AUD-1094: healthy gas with no stored code, no MIL and no compensating trim; anything less is unknown."""
     return (
         obs.chemistry_state is ChemistryState.NORMAL_OPERATION
-        and not (obs.dtcs or obs.pending_dtcs or obs.permanent_dtcs or obs.active_mil)
-        and not _trims_contradict_health(obs)
-        and not _health_contradicted(obs, high_idle_limits)
+        and not (obs.dtcs or obs.permanent_dtcs)
+        and not _open_signs(obs, high_idle_limits)
     )
 
 
@@ -1335,9 +1321,7 @@ def _has_signal_evidence(rule: Rule, obs: _Observation) -> bool:
 
 def _score_rule(rule: Rule, obs: _Observation) -> float | None:
     """Return the clamped score for a firing rule, applying C2/C3/C4/C5/C6 overrides if present."""
-    if rule.rule_id == "NF-001" and (
-        _trims_contradict_health(obs) or _health_contradicted(obs, _nf001_high_idle_limits([rule]))
-    ):
+    if rule.rule_id == "NF-001" and _open_signs(obs, _nf001_high_idle_limits([rule])):
         return None
     # T-AUD-1137 / T-AUD-1282: a stored code alone names no located fault without chemistry or OBD signal evidence
     if (
@@ -1883,20 +1867,6 @@ def _rail_out_of_band(payload: dict[str, Any]) -> bool:
         return False
 
 
-def _block_test_positive(payload: dict[str, Any]) -> bool:
-    """True when gas_lab_output.block_test_passed is literally True (T-AUD-1281: mirrors ``_rail_out_of_band``)."""
-    gas = payload.get("gas_lab_output")
-    if gas is None:
-        return False
-    if hasattr(gas, "block_test_passed"):
-        val = getattr(gas, "block_test_passed")
-    elif isinstance(gas, dict):
-        val = gas.get("block_test_passed")
-    else:
-        return False
-    return val is True
-
-
 def _non_starter_gate(payload: dict[str, Any]) -> bool:
     """True when the routing directive marks a will_not_start session (wiki 07 RULE_LAB_SUPPRESSION).
 
@@ -2109,7 +2079,6 @@ class RegistryV2Router:
             return obs_raw if rule.fault_family is FaultFamily.INVALID_INPUT else obs
 
         non_starter_gate = _non_starter_gate(payload)
-        block_test_bad = _block_test_positive(payload)  # T-AUD-1281
         nf001_limits = _nf001_high_idle_limits(self._rules)  # T-AUD-1263
         scored: list[tuple[Rule, float]] = []
         pruned_rules: list[dict[str, str]] = []
@@ -2149,15 +2118,6 @@ class RegistryV2Router:
                         "rule_id": rule.rule_id,
                         "prune_reason": _PRUNE_REASON_FAMILY_GATE,
                         "failed_gating_key": _GATING_KEY_VPWR,
-                    }
-                )
-                continue
-            if block_test_bad and rule.fault_family is FaultFamily.NO_FAULT:  # T-AUD-1281
-                pruned_rules.append(
-                    {
-                        "rule_id": rule.rule_id,
-                        "prune_reason": _PRUNE_REASON_FAMILY_GATE,
-                        "failed_gating_key": _GATING_KEY_BLOCK_TEST,
                     }
                 )
                 continue
@@ -2202,11 +2162,10 @@ class RegistryV2Router:
             reported,
             payload,
             non_starter_gate,
-            _reads_healthy(obs, nf001_limits) and not rail_bad and not block_test_bad,
+            _reads_healthy(obs, nf001_limits) and not rail_bad,
             stored_codes,
             _open_signs(obs, nf001_limits)
-            + ((_RAIL_SIGN,) if rail_bad else ())
-            + ((_BLOCK_TEST_SIGN,) if block_test_bad else ()),
+            + ((_RAIL_SIGN,) if rail_bad else ()),
         )
         return out, diagnostics
 
