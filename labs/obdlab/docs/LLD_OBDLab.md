@@ -4,13 +4,13 @@ lab: "obdlab"
 module: "obd_live_lab"
 subsystem: "detailed-design"
 implements:
-  - "labs/obdlab/obdlab/core/ve_engine.py"
+  # Removed (T-AUD-1308): VE engine module.
   - "labs/obdlab/obdlab/core/o2_normalizer.py"
   - "labs/obdlab/obdlab/core/trim_vector_aggregator.py"
 consumers:
   - "dld: labs/obdlab/docs/DLD_OBDLab.md"
 drift_guards:
-  - "labs/obdlab/tests/unit/test_ve_engine.py"
+  # Removed (T-AUD-1308): VE engine unit tests.
   - "labs/obdlab/tests/unit/test_o2_normalizer.py"
   - "labs/obdlab/tests/unit/test_trim_vector_aggregator.py"
 tags: [obdlab, finished, lld]
@@ -30,22 +30,22 @@ modules; the `# wiki:` source is shown alongside each.
 
 ---
 
-## 1. Physical Constants (`core/ve_engine.py`)
+## 1. Physical Constants (removed in OBD G1 (2026-12-27))
 
-```python
-MM_AIR:   float = 28.97   # wiki: §10.1 — molar mass dry air, g/mol
-R_GAS:    float = 8.314   # wiki: §10.1 — universal gas constant, J/(mol·K)
-K_OFFSET: float = 273.15  # wiki: §10.1 — °C → K offset
-```
+Removed (T-AUD-1308): core/ve_engine.py and its physical constants.
+Removed in OBD G1 (2026-12-27): VE molar mass constant (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE universal gas constant (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE Kelvin offset constant (T-AUD-1308).
+(Module deleted; no replacement.)
 
-`core/maf_linearity.py` carries its own constants (different formula family):
+Removed (T-AUD-1308): core/maf_linearity.py and its physical constants.
 
-```python
-R:           float = 0.287   # wiki: research/chunks/pids-protocol/05 — specific gas constant air, kJ/(kg·K)
-CONSTANT_120: float = 120.0  # wiki: research/chunks/pids-protocol/05 — 4-stroke/60s factor
-K_OFFSET:    float = 273.15  # wiki: research/chunks/pids-protocol/05
-PERCENT_MULT: float = 100.0  # wiki: research/chunks/pids-protocol/05
-```
+(Former constants retired with core/maf_linearity.py.)
+Removed in OBD G1 (2026-12-27): MAF linearity specific gas constant (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): MAF linearity four-stroke factor (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): MAF linearity Kelvin offset constant (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): MAF linearity percent multiplier (T-AUD-1308).
+(Module deleted; no replacement.)
 
 ---
 
@@ -79,19 +79,19 @@ update.
 
 ---
 
-## 3. Unit Conversion Factors (`core/pid_ingestion_validator.py`)
+## 3. Unit Conversion Factors (removed in OBD G1 (2026-12-27))
 
-Source: `OBDLab_KG_Wiki.md §3.2`. `{alternate_suffix: (canonical_suffix, fn)}`.
+Removed in OBD G1 (2026-12-27): _UNIT_CONVERSIONS and _apply_unit_conversions in core/pid_ingestion_validator.py (T-AUD-1364).
 
-```python
-"_f"     → "_c":   (v - 32.0) * 5.0 / 9.0   # °F → °C
-"_psi"   → "_kpa": v * 6.895                # psi → kPa
-"_inhg"  → "_kpa": v * 3.386                # inHg → kPa
-"_lbmin" → "_gps": v * 453.59237 / 60.0     # lb/min → g/s (7.5599)
-```
+(Alternate-suffix conversion table retired; canonical units only.)
+Removed in OBD G1 (2026-12-27): Fahrenheit-to-Celsius conversion factor (T-AUD-1364).
+Removed in OBD G1 (2026-12-27): psi-to-kPa conversion factor (T-AUD-1364).
+Removed in OBD G1 (2026-12-27): inHg-to-kPa conversion factor (T-AUD-1364).
+Removed in OBD G1 (2026-12-27): lb/min-to-g/s conversion factor (T-AUD-1364).
+(No alternate-unit conversion remains in the validator.)
 
-Canonical key wins: if both `coolant_temp_c` and `coolant_temp_f` are present,
-the `_c` value is kept and `_f` dropped.
+Removed (T-AUD-1364): alternate-unit canonical-precedence rule.
+Only canonical units are accepted now.
 
 ---
 
@@ -106,83 +106,83 @@ if engine_rpm > rated_rpm * _DNA_RPM_HEADROOM:
 ```
 
 Three-branch confidence: **HIGH** strict (raises), **PARTIAL** logs
-`dna_check_downgraded` and falls through to static bounds, **NONE/None** skips
+dna_check_downgraded and falls through to static bounds, **NONE/None** skips
 (static `[0, 8000]` only).
 
 ---
 
-## 5. VE Formula (`core/ve_engine.py::_calc_ve_standard`)
+## 5. VE Formula (removed in OBD G1 (2026-12-27))
 
-Source: `OBDLab_KG_Wiki.md §10.1`. Implementation places R in the numerator and
-MM_AIR in the denominator (physically correct unit placement; the wiki prose has
-R/MM transposed — code is the truth).
+Removed in OBD G1 (2026-12-27): core/ve_engine.py and _calc_ve_standard (T-AUD-1308).
+(Volumetric-efficiency calculation had no production reader.)
+(Former ideal-gas VE formula retired.)
 
-```python
-iat_k        = iat_c + K_OFFSET                                  # wiki: §10.1
-numerator    = maf * R_GAS * iat_k                              # wiki: §10.1 — R in numerator
-denominator  = map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR  # wiki: §10.1 — MM in denominator
-return 0.0 if denominator == 0.0 else (numerator / denominator) * 100.0
-```
+(Retired formula steps:)
+Removed in OBD G1 (2026-12-27): VE formula Kelvin temperature step (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE formula numerator (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE formula denominator RPM and displacement factors (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE zero-denominator return and percentage multiplier (T-AUD-1308).
+(End retired formula.)
 
-`(displacement / 2.0)` = per-cycle displacement (4-stroke). `ve_pct` payload
-bound is `[0.0, 200.0]` (§6.4 — 200 ceiling for thermal-shock steam overshoot).
+Removed in OBD G1 (2026-12-27): four-stroke per-cycle displacement note (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): ve_pct payload bound (T-AUD-1308).
 
-**Degraded mode:** when `displacement`, `maf`, `map`, or `rpm` is missing (or
-`rpm == 0`), `compute_ve` returns `(None, …, VEValidity.UNKNOWN)`; the
-orchestrator substitutes the `0.0` sentinel into `ve_pct`. No crash. A missing
-`intake_air_temp_c` also gives `(None, …, VEValidity.UNKNOWN)`: no IAT default (T-AUD-840).
+(Retired degraded-mode notes:)
+Removed in OBD G1 (2026-12-27): compute_ve degraded-mode zero-RPM rule (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): ve_pct degraded-mode sentinel (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE missing-IAT unknown-validity note (T-AUD-1308).
 
-### MAP_ONLY emulation / MAF_ONLY back-calculation
+### MAP-only emulation and MAF-only back-calculation (removed)
 
-```python
-# MAP_ONLY — emulate MAF, then run the standard formula:
-emulated_maf = map_kpa * (rpm/60) * (disp/2) * MM_AIR / (R_GAS * iat_k) * target_ve
-# MAF_ONLY — back-calculate MAP, then run the standard formula:
-inferred_map = maf * R_GAS * iat_k / ((rpm/60) * (disp/2) * MM_AIR * target_ve)
-```
+(Both single-sensor branches were deleted with core/ve_engine.py.)
+(MAP-only branch retired:)
+Removed in OBD G1 (2026-12-27): MAP-only emulation formula (T-AUD-1308).
+(MAF-only branch retired:)
+Removed in OBD G1 (2026-12-27): MAF-only back-calculation formula (T-AUD-1308).
+(End retired single-sensor branches.)
 
-Both single-sensor branches return `VEValidity.UNKNOWN` — the emulated/inferred
-value algebraically cancels, leaving no independent cross-check.
-
----
-
-## 6. Target VE Constants for Emulation (`core/ve_engine.py::_EXPECTED_VE`)
-
-Source: `OBDLab_KG_Wiki.md BP §1.B / §1.C`. Keyed by `(bucket, strategy)`:
-
-| Bucket | `MAP_ONLY_SPEED_DENSITY` | `MAF_ONLY` |
-|--------|--------------------------|------------|
-| `STABILIZED_IDLE` | 0.65 | 0.70 |
-| `REGULATORY_HIGH_IDLE` | 0.80 | 0.82 |
-| `STRESS_IDLE` | 0.80 | 0.82 |
-
-(v1.0 listed only 4 entries; the current table has all 6 — both strategies cover
-`REGULATORY_HIGH_IDLE`.)
+Removed (T-AUD-1308): single-sensor VEValidity.UNKNOWN note.
+(No replacement.)
 
 ---
 
-## 7. VE Validity Classification (`core/ve_engine.py::_classify_validity`)
+## 6. Target VE Constants for Emulation (removed in OBD G1 (2026-12-27))
 
-Source: `OBDLab_KG_Wiki.md §6.4`. Thresholds:
+Removed in OBD G1 (2026-12-27): core/ve_engine.py and _EXPECTED_VE table (T-AUD-1308).
 
-```python
-_CUTOFF_VE_COLLAPSE       = 50.0  # VE% — idle collapse floor
-_CUTOFF_MAP_COLLAPSE      = 45.0  # MAP kPa — must exceed for collapse trigger (BP §2)
-_CUTOFF_VE_CONTAMINATION  = 65.0  # VE% — MAF contamination floor
-_CUTOFF_TFT_CONTAMINATION = 15.0  # TFT% — contamination requires trim above this
-_CUTOFF_VE_SKEW           = 85.0  # VE% — sensor skew ceiling
-```
+(Retired lookup table — deleted with core/ve_engine.py:)
+(Columns were: bucket, MAP-only strategy, MAF-only strategy.)
+Removed in OBD G1 (2026-12-27): target VE stabilized-idle entries (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): target VE regulatory-high-idle entries (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): target VE stress-idle entries (T-AUD-1308).
 
-```
-FAULT_VE_IDLE_COLLAPSE:  bucket==STABILIZED_IDLE AND ve<50 AND map>45
-FAULT_MAF_CONTAMINATION: bucket∈{STRESS_IDLE, REGULATORY_HIGH_IDLE} AND ve<65 AND tft>15
-FAULT_VE_SENSOR_SKEW:    bucket==STABILIZED_IDLE AND ve>85 AND induction==NATURALLY_ASPIRATED
-otherwise:               VALID
-```
+Removed in OBD G1 (2026-12-27): target VE table entry-count note (T-AUD-1308).
+(No replacement.)
 
-`FAULT_VE_SENSOR_SKEW` is the replacement for the removed Physics_Gate_3
-(FIX-1 Option B). When `total_trim_correction_delta` is not yet on the dict,
-`_classify_validity` recomputes TFT from `shrtft1 + longft1`.
+---
+
+## 7. VE Validity Classification (removed in OBD G1 (2026-12-27))
+
+Removed in OBD G1 (2026-12-27): core/ve_engine.py and _classify_validity (T-AUD-1308).
+
+(Retired validity cutoffs:)
+Removed in OBD G1 (2026-12-27): VE idle-collapse cutoff (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE idle-collapse MAP floor (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE MAF-contamination floor (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): TFT MAF-contamination threshold (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE sensor-skew ceiling (T-AUD-1308).
+(End retired validity cutoffs.)
+
+(Retired classification rules:)
+Removed in OBD G1 (2026-12-27): FAULT_VE_IDLE_COLLAPSE rule (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): FAULT_MAF_CONTAMINATION rule (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): FAULT_VE_SENSOR_SKEW rule (T-AUD-1308).
+(End retired classification rules.)
+
+Removed in OBD G1 (2026-12-27): Physics_Gate_3 replacement note (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): TFT fallback note in _classify_validity (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VEValidity, NodeMAFStatus, NodeMAPStatus, and AirMeteringStrategyError (T-AUD-1308).
+(No replacement.)
 
 ---
 
@@ -229,19 +229,18 @@ _WIDEBAND_OFFSET_THRESHOLD = 0.05   # |ratio−1.0| trigger (o2-logic/03 / 08)
 ## 9. Semantic Consistency Thresholds (`core/semantic_consistency_checker.py`)
 
 ```python
-_TRIM_MIN            = -100.0  # Physics_Gate_4 (SAE J1979 PIDs 06-09; ADR-0006 amendment, T-AUD-24a)
-_TRIM_MAX            =  99.22  # Physics_Gate_4 (SAE J1979 PIDs 06-09; ADR-0006 amendment, T-AUD-24a)
+# Removed in OBD G1 (2026-12-27): _TRIM_MIN and Physics_Gate_4 (T-AUD-1359; repeated validator bounds).
+# Removed in OBD G1 (2026-12-27): _TRIM_MAX and Physics_Gate_4 (T-AUD-1359; repeated validator bounds).
 _CUTOFF_ECT_COLD     =  75     # thermal gate cutoff (°C), §4.1
 _CUTOFF_ECT_CLOSED   =  80     # Physics_Gate_2 closed-loop-expected (°C), §4
-_CUTOFF_VSS          =  10     # Physics_Gate_1 VSS (km/h)
-_CUTOFF_RPM_STALLED  =  400    # Physics_Gate_1 stalled-RPM (RPM)
+# Removed in OBD G1 (2026-12-27): _CUTOFF_VSS and Physics_Gate_1 (T-AUD-1359).
+# Removed in OBD G1 (2026-12-27): _CUTOFF_RPM_STALLED and Physics_Gate_1 (T-AUD-1359).
 ```
 
-Gate set is **1, 2, 4** (no Gate 3). `gates_passed` collects the three; the
-orchestrator's `semantic_gates_passed = (len(gates_passed) == 3)`. A violated
-gate **raises** (`SemanticConsistencyError`) and propagates out of `translate`,
-so `TrimAnalyticsGate.SEMANTIC_ERROR` is a defensive path rather than a normal
-return value.
+Gate set is Physics_Gate_2 only (Physics_Gate_1, Physics_Gate_4, and gates_passed removed in OBD G1 (2026-12-27), T-AUD-1359).
+Removed in OBD G1 (2026-12-27): semantic_gates_passed check, gates_passed, and SEMANTIC_ERROR (T-AUD-1359).
+A violated closed-loop physics gate **raises** `SemanticConsistencyError` and propagates
+out of `translate`. Removed (T-AUD-1359): TrimAnalyticsGate.SEMANTIC_ERROR.
 
 ---
 
@@ -271,21 +270,22 @@ Gate 6 reads `throttle_pos` from the PID dict; Gate 2 reads `fuel_system_status`
 
 ---
 
-## 11. MAF Linearity (`core/maf_linearity.py`)
+## 11. MAF Linearity (removed in OBD G1 (2026-12-27))
 
-Source: `research/chunks/pids-protocol/05`.
+Removed in OBD G1 (2026-12-27): core/maf_linearity.py, w_theo, sensor_error_delta, and LinearityAccumulator (T-AUD-1308).
 
-```python
-W_theo = (eta_v * displacement * map_kpa * rpm) / (120.0 * R(0.287) * (iat_c + 273.15))
+(Retired formula:)
+Removed in OBD G1 (2026-12-27): theoretical airflow W_theo formula (T-AUD-1308).
 
-ΔSensor_error =
-    ( |maf_stress − W_theo_stress| / W_theo_stress
-    − |maf_idle   − W_theo_idle|   / W_theo_idle ) * 100.0
-```
+(Sensor-error delta retired:)
+(Both terms removed with core/maf_linearity.py.)
+Removed in OBD G1 (2026-12-27): sensor_error_delta formula (T-AUD-1308).
+(End retired formula.)
 
-Both guard against a zero denominator: the ratio helper returns `0.0`; the delta helper sets only the affected term to `0.0` and returns the other term (T-AUD-17). Emitted only under
-`DUAL_MAF_MAP_CROSSCHECK` once the `LinearityAccumulator` holds **both** the
-`STABILIZED_IDLE` and `STRESS_IDLE` bands.
+Removed in OBD G1 (2026-12-27): MAF linearity zero-denominator guard (T-AUD-1308).
+Removed (T-AUD-1308): LinearityAccumulator two-point band guard.
+(No replacement.)
+(End retired MAF linearity section.)
 
 ---
 
@@ -295,15 +295,15 @@ When the thermal gate fires (`rpm_bucket == COLD_OPEN_LOOP_INVALID`,
 `analytics_frozen = True`):
 
 ```python
-ve_pct                       = 0.0
-maf_status                   = NodeMAFStatus.REAL_SENSOR_FEED
-map_status                   = NodeMAPStatus.REAL_SENSOR_FEED
-ve_validity                  = VEValidity.UNKNOWN
+# Removed in OBD G1 (2026-12-27): ve_pct (T-AUD-1308).
+# Removed (T-AUD-1308): maf_status, NodeMAFStatus.
+# Removed (T-AUD-1308): map_status, NodeMAPStatus.
+# Removed (T-AUD-1308): ve_validity, VEValidity.
 normalized_obd_lambda        = None   # no made-up λ while frozen
-o2_failure_mode              = O2FailureMode.NO_FAULT
+o2_normalization_mode        = None   # o2_failure_mode, O2FailureMode removed in OBD G1 (2026-12-27) (T-AUD-1357)
 total_trim_correction_delta  = 0.0
-total_trim_correction_delta_b2 = None
-per_bank_trim_delta          = None
+# Removed in OBD G1 (2026-12-27): total_trim_correction_delta_b2 (T-AUD-1356).
+# Removed (T-AUD-1356): per_bank_trim_delta.
 ```
 
 `AnalyticsPreconditions` still runs and populates `trim_analytics_gate`
@@ -311,21 +311,21 @@ per_bank_trim_delta          = None
 
 ---
 
-## 13. `lambda_perception_delta` Guard
+## 13. lambda_perception_delta Guard (removed in OBD G1 (2026-12-27))
 
-```python
-if dna_view is not None and dna_view.upstream_o2_type == O2SensorType.WIDEBAND_LINEAR:
-    cmd = sanitized.get("commanded_equivalence_ratio")   # PID 0x44
-    if cmd is not None:
-        if not isinstance(cmd, (int, float)):
-            raise PIDValidationError(...)
-        lambda_perception_delta = normalized_lambda - cmd
-```
+(Wideband guard retired:)
+Removed in OBD G1 (2026-12-27): lambda_perception_delta wideband guard (T-AUD-1356).
+Removed in OBD G1 (2026-12-27): commanded_equivalence_ratio input and delta calculation (T-AUD-1356).
+(Input validation retired.)
+(Delta computation retired.)
+(No replacement.)
+(End retired guard.)
 
-Emitter-only; the meaningful comparison (perception vs commanded) is COMLab's
-`T-COMV2-ECU-FUSE-1`. **FU-ECU-2:** `commanded_equivalence_ratio` is currently
-range-unbounded (numeric check only) — pin the λ bound from wiki PID 0x44 before
-hardening.
+(Former emitter-only note retired.)
+Removed in OBD G1 (2026-12-27): FU-ECU-2 note on commanded_equivalence_ratio bounds (T-AUD-1356).
+Removed in OBD G1 (2026-12-27): OBDLab no longer emits lambda_perception_delta (T-AUD-1356).
+(COMLab owns its own field of the same name.)
+(End retired lambda_perception_delta section.)
 
 ---
 
@@ -342,7 +342,7 @@ composition does not populate it (it copies only the DTC codes into `active_dtcs
 | Error | Raised when |
 |-------|-------------|
 | `PIDValidationError(ObdLabError)` | bounds violation; DNA-RPM HIGH breach; bank-2 null contract; non-numeric PID; invalid fuel-status / misfire / cell-vector input |
-| `SemanticConsistencyError(ObdLabError)` | Physics_Gate_1 / 2 / 4 violation |
+| `SemanticConsistencyError(ObdLabError)` | Physics_Gate_2 violation (Physics_Gate_1 and Physics_Gate_4 removed in OBD G1 (2026-12-27), T-AUD-1359) |
 | Pydantic `ValidationError` | `OBDLivePayload` field-constraint violation at assembly |
 
 ---

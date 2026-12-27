@@ -1211,16 +1211,6 @@
    "name": "AirMeteringStrategyError"
   },
   {
-   "doc": "labs/obdlab/docs/LLD_OBDLab.md",
-   "line": 109,
-   "name": "dna_check_downgraded"
-  },
-  {
-   "doc": "labs/obdlab/docs/LLD_OBDLab.md",
-   "line": 287,
-   "name": "LinearityAccumulator"
-  },
-  {
    "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
    "line": 42,
    "name": "map_idle"

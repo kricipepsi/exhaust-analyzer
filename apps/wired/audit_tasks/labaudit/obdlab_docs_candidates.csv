@@ -247,14 +247,14 @@ C0245,docs/LLD_OBDLab.md,22,0ad2c0e4e6,NON_DOMAIN,**HLD / DLD Reference:** HLD_O
 C0246,docs/LLD_OBDLab.md,23,8f762e7272,,**Version:** 2.0
 C0247,docs/LLD_OBDLab.md,24,44f993fb07,NON_DOMAIN,**Date:** 2026-06-10
 C0248,docs/LLD_OBDLab.md,25,8f02994796,NON_DOMAIN,**Supersedes:** LLD_OBDLab v1.0 (2026-05-22).
-C0250,docs/LLD_OBDLab.md,33,c2850a7e27,NON_DOMAIN,## 1. Physical Constants (`core/ve_engine.py`)
-C0251,docs/LLD_OBDLab.md,36,a038fce75b,,"MM_AIR:   float = 28.97   # wiki: §10.1 — molar mass dry air, g/mol"
-C0252,docs/LLD_OBDLab.md,37,911030d5fc,,"R_GAS:    float = 8.314   # wiki: §10.1 — universal gas constant, J/(mol·K)"
-C0253,docs/LLD_OBDLab.md,38,dd04a53a1d,,K_OFFSET: float = 273.15  # wiki: §10.1 — °C → K offset
-C0254,docs/LLD_OBDLab.md,44,a128fbbc86,,"R:           float = 0.287   # wiki: research/chunks/pids-protocol/05 — specific gas constant air, kJ/(kg·K)"
-C0255,docs/LLD_OBDLab.md,45,f26cb78fe6,,CONSTANT_120: float = 120.0  # wiki: research/chunks/pids-protocol/05 — 4-stroke/60s factor
-C0256,docs/LLD_OBDLab.md,46,62c478e4ba,,K_OFFSET:    float = 273.15  # wiki: research/chunks/pids-protocol/05
-C0257,docs/LLD_OBDLab.md,47,dd254522c9,,PERCENT_MULT: float = 100.0  # wiki: research/chunks/pids-protocol/05
+C0250,docs/LLD_OBDLab.md,33,6f37fa0708,NON_DOMAIN,## 1. Physical Constants (removed in OBD G1 (2026-12-27))
+C0251,docs/LLD_OBDLab.md,36,822e8b1672,,Removed in OBD G1 (2026-12-27): VE molar mass constant (T-AUD-1308).
+C0252,docs/LLD_OBDLab.md,37,5d30158e84,,Removed in OBD G1 (2026-12-27): VE universal gas constant (T-AUD-1308).
+C0253,docs/LLD_OBDLab.md,38,975e574f6a,,Removed in OBD G1 (2026-12-27): VE Kelvin offset constant (T-AUD-1308).
+C0254,docs/LLD_OBDLab.md,44,51d0afe111,,Removed in OBD G1 (2026-12-27): MAF linearity specific gas constant (T-AUD-1308).
+C0255,docs/LLD_OBDLab.md,45,58bf682d91,,Removed in OBD G1 (2026-12-27): MAF linearity four-stroke factor (T-AUD-1308).
+C0256,docs/LLD_OBDLab.md,46,c97ab33206,,Removed in OBD G1 (2026-12-27): MAF linearity Kelvin offset constant (T-AUD-1308).
+C0257,docs/LLD_OBDLab.md,47,4116951d63,,Removed in OBD G1 (2026-12-27): MAF linearity percent multiplier (T-AUD-1308).
 C0258,docs/LLD_OBDLab.md,52,c8557ff9e7,NON_DOMAIN,## 2. Physical Sensor Bounds (`config/physical_sensor_bounds.json`)
 C0259,docs/LLD_OBDLab.md,54,54ee4f9745,,Source: `OBDLab_KG_Wiki.md §3.1`. **12 fields** (was 10 in v1.0 — `intake_air_temp_c`
 C0260,docs/LLD_OBDLab.md,55,dea6aec156,NON_DOMAIN,and `throttle_pos_pct` added in T-OBDV2-7; `control_module_voltage_v` in
@@ -275,47 +275,47 @@ C0274,docs/LLD_OBDLab.md,74,3a015d54e4,,"**Rail-value rationale (ADR-0006 amendm
 C0275,docs/LLD_OBDLab.md,76,5b5c36203e,,**Bank-2 null contract:** `shrtft2`/`longft2` must be `null` (not `0.0`) when
 C0276,docs/LLD_OBDLab.md,77,029b0b4f22,,`number_of_banks == 1`. Emitting `0.0` for an absent bank is a
 C0277,docs/LLD_OBDLab.md,78,b5dd8d0b30,NON_DOMAIN,`SEMANTIC_CONTRACT §4.4` violation.
-C0278,docs/LLD_OBDLab.md,82,57fc1dabea,NON_DOMAIN,## 3. Unit Conversion Factors (`core/pid_ingestion_validator.py`)
-C0279,docs/LLD_OBDLab.md,84,b5eab44d84,NON_DOMAIN,"Source: `OBDLab_KG_Wiki.md §3.2`. `{alternate_suffix: (canonical_suffix, fn)}`."
-C0280,docs/LLD_OBDLab.md,87,fdf1aa4974,,"""_f""     → ""_c"":   (v - 32.0) * 5.0 / 9.0   # °F → °C"
-C0281,docs/LLD_OBDLab.md,88,a6579e95f1,,"""_psi""   → ""_kpa"": v * 6.895                # psi → kPa"
-C0282,docs/LLD_OBDLab.md,89,741b510f62,,"""_inhg""  → ""_kpa"": v * 3.386                # inHg → kPa"
-C0283,docs/LLD_OBDLab.md,90,a2ed7b4f09,,"""_lbmin"" → ""_gps"": v * 453.59237 / 60.0     # lb/min → g/s (7.5599)"
+C0278,docs/LLD_OBDLab.md,82,f2d70023f8,NON_DOMAIN,## 3. Unit Conversion Factors (removed in OBD G1 (2026-12-27))
+C0279,docs/LLD_OBDLab.md,84,af13b0e47c,NON_DOMAIN,Removed in OBD G1 (2026-12-27): _UNIT_CONVERSIONS and _apply_unit_conversions in core/pid_ingestion_validator.py (T-AUD-1364).
+C0280,docs/LLD_OBDLab.md,87,78abff00ff,,Removed in OBD G1 (2026-12-27): Fahrenheit-to-Celsius conversion factor (T-AUD-1364).
+C0281,docs/LLD_OBDLab.md,88,a76bf24668,,Removed in OBD G1 (2026-12-27): psi-to-kPa conversion factor (T-AUD-1364).
+C0282,docs/LLD_OBDLab.md,89,594a75a796,,Removed in OBD G1 (2026-12-27): inHg-to-kPa conversion factor (T-AUD-1364).
+C0283,docs/LLD_OBDLab.md,90,5c55ceccef,,Removed in OBD G1 (2026-12-27): lb/min-to-g/s conversion factor (T-AUD-1364).
 C0284,docs/LLD_OBDLab.md,98,e165cc3166,NON_DOMAIN,## 4. DNA-RPM Gate (`core/pid_ingestion_validator.py`)
 C0285,docs/LLD_OBDLab.md,101,4fbb69b900,,_DNA_RPM_HEADROOM = 1.05  # wiki: §3 — 5% redline overshoot headroom
 C0286,docs/LLD_OBDLab.md,110,ba03d3744d,,"(static `[0, 8000]` only)."
-C0287,docs/LLD_OBDLab.md,114,7f165491a6,NON_DOMAIN,## 5. VE Formula (`core/ve_engine.py::_calc_ve_standard`)
-C0288,docs/LLD_OBDLab.md,116,0bd661b2dd,NON_DOMAIN,Source: `OBDLab_KG_Wiki.md §10.1`. Implementation places R in the numerator and
-C0289,docs/LLD_OBDLab.md,121,ce8bd95f20,NON_DOMAIN,iat_k        = iat_c + K_OFFSET                                  # wiki: §10.1
-C0290,docs/LLD_OBDLab.md,122,433eb5a4ee,NON_DOMAIN,numerator    = maf * R_GAS * iat_k                              # wiki: §10.1 — R in numerator
-C0291,docs/LLD_OBDLab.md,123,b8be407d74,,denominator  = map_kpa * (rpm / 60.0) * (displacement / 2.0) * MM_AIR  # wiki: §10.1 — MM in denominator
-C0292,docs/LLD_OBDLab.md,124,f3cc4eda09,,return 0.0 if denominator == 0.0 else (numerator / denominator) * 100.0
-C0293,docs/LLD_OBDLab.md,127,bea8a86abc,,`(displacement / 2.0)` = per-cycle displacement (4-stroke). `ve_pct` payload
-C0294,docs/LLD_OBDLab.md,128,a1d9ec8305,,"bound is `[0.0, 200.0]` (§6.4 — 200 ceiling for thermal-shock steam overshoot)."
-C0295,docs/LLD_OBDLab.md,131,fe78c3c420,,"`rpm == 0`), `compute_ve` returns `(None, …, VEValidity.UNKNOWN)`; the"
-C0296,docs/LLD_OBDLab.md,132,ed7e5e3fa4,,orchestrator substitutes the `0.0` sentinel into `ve_pct`. No crash. A missing
-C0297,docs/LLD_OBDLab.md,133,0c584b14d0,,"`intake_air_temp_c` also gives `(None, …, VEValidity.UNKNOWN)`: no IAT default (T-AUD-840)."
-C0298,docs/LLD_OBDLab.md,139,8d0d476ff2,,emulated_maf = map_kpa * (rpm/60) * (disp/2) * MM_AIR / (R_GAS * iat_k) * target_ve
-C0299,docs/LLD_OBDLab.md,141,7e46736cfb,,inferred_map = maf * R_GAS * iat_k / ((rpm/60) * (disp/2) * MM_AIR * target_ve)
-C0300,docs/LLD_OBDLab.md,149,494b4363bd,NON_DOMAIN,## 6. Target VE Constants for Emulation (`core/ve_engine.py::_EXPECTED_VE`)
-C0301,docs/LLD_OBDLab.md,151,e7432a224a,NON_DOMAIN,"Source: `OBDLab_KG_Wiki.md BP §1.B / §1.C`. Keyed by `(bucket, strategy)`:"
-C0302,docs/LLD_OBDLab.md,155,487ba45bbc,,| `STABILIZED_IDLE` | 0.65 | 0.70 |
-C0303,docs/LLD_OBDLab.md,156,ec4f8b30dd,,| `REGULATORY_HIGH_IDLE` | 0.80 | 0.82 |
-C0304,docs/LLD_OBDLab.md,157,f35388a849,,| `STRESS_IDLE` | 0.80 | 0.82 |
-C0305,docs/LLD_OBDLab.md,159,af820ea27e,,(v1.0 listed only 4 entries; the current table has all 6 — both strategies cover
-C0306,docs/LLD_OBDLab.md,164,638574340d,NON_DOMAIN,## 7. VE Validity Classification (`core/ve_engine.py::_classify_validity`)
-C0307,docs/LLD_OBDLab.md,166,5f21aa700a,NON_DOMAIN,Source: `OBDLab_KG_Wiki.md §6.4`. Thresholds:
-C0308,docs/LLD_OBDLab.md,169,56f5a31072,,_CUTOFF_VE_COLLAPSE       = 50.0  # VE% — idle collapse floor
-C0309,docs/LLD_OBDLab.md,170,62a5464742,,_CUTOFF_MAP_COLLAPSE      = 45.0  # MAP kPa — must exceed for collapse trigger (BP §2)
-C0310,docs/LLD_OBDLab.md,171,eb9e011a0a,,_CUTOFF_VE_CONTAMINATION  = 65.0  # VE% — MAF contamination floor
-C0311,docs/LLD_OBDLab.md,172,4c7e771c33,,_CUTOFF_TFT_CONTAMINATION = 15.0  # TFT% — contamination requires trim above this
-C0312,docs/LLD_OBDLab.md,173,6f0fa8aa2c,,_CUTOFF_VE_SKEW           = 85.0  # VE% — sensor skew ceiling
-C0313,docs/LLD_OBDLab.md,177,ed9dd4fe7c,,FAULT_VE_IDLE_COLLAPSE:  bucket==STABILIZED_IDLE AND ve<50 AND map>45
-C0314,docs/LLD_OBDLab.md,178,e1f8b511dc,,"FAULT_MAF_CONTAMINATION: bucket∈{STRESS_IDLE, REGULATORY_HIGH_IDLE} AND ve<65 AND tft>15"
-C0315,docs/LLD_OBDLab.md,179,ea6f450a57,,FAULT_VE_SENSOR_SKEW:    bucket==STABILIZED_IDLE AND ve>85 AND induction==NATURALLY_ASPIRATED
-C0316,docs/LLD_OBDLab.md,183,88de13d3b3,,`FAULT_VE_SENSOR_SKEW` is the replacement for the removed Physics_Gate_3
-C0317,docs/LLD_OBDLab.md,184,5922e7a5c9,,"(FIX-1 Option B). When `total_trim_correction_delta` is not yet on the dict,"
-C0318,docs/LLD_OBDLab.md,185,a9b79bb7ed,,`_classify_validity` recomputes TFT from `shrtft1 + longft1`.
+C0287,docs/LLD_OBDLab.md,114,43448a8429,NON_DOMAIN,## 5. VE Formula (removed in OBD G1 (2026-12-27))
+C0288,docs/LLD_OBDLab.md,116,9226088853,NON_DOMAIN,Removed in OBD G1 (2026-12-27): core/ve_engine.py and _calc_ve_standard (T-AUD-1308).
+C0289,docs/LLD_OBDLab.md,121,f9017e3234,NON_DOMAIN,Removed in OBD G1 (2026-12-27): VE formula Kelvin temperature step (T-AUD-1308).
+C0290,docs/LLD_OBDLab.md,122,963bca213c,NON_DOMAIN,Removed in OBD G1 (2026-12-27): VE formula numerator (T-AUD-1308).
+C0291,docs/LLD_OBDLab.md,123,efc4e7e7df,,Removed in OBD G1 (2026-12-27): VE formula denominator RPM and displacement factors (T-AUD-1308).
+C0292,docs/LLD_OBDLab.md,124,161a8b4c16,,Removed in OBD G1 (2026-12-27): VE zero-denominator return and percentage multiplier (T-AUD-1308).
+C0293,docs/LLD_OBDLab.md,127,6c67f8ba39,,Removed in OBD G1 (2026-12-27): four-stroke per-cycle displacement note (T-AUD-1308).
+C0294,docs/LLD_OBDLab.md,128,52bb0b056e,,Removed in OBD G1 (2026-12-27): ve_pct payload bound (T-AUD-1308).
+C0295,docs/LLD_OBDLab.md,131,ee3d4c55fb,,Removed in OBD G1 (2026-12-27): compute_ve degraded-mode zero-RPM rule (T-AUD-1308).
+C0296,docs/LLD_OBDLab.md,132,f30faa8403,,Removed in OBD G1 (2026-12-27): ve_pct degraded-mode sentinel (T-AUD-1308).
+C0297,docs/LLD_OBDLab.md,133,0c0d3d231e,,Removed in OBD G1 (2026-12-27): VE missing-IAT unknown-validity note (T-AUD-1308).
+C0298,docs/LLD_OBDLab.md,139,a870ea8677,,Removed in OBD G1 (2026-12-27): MAP-only emulation formula (T-AUD-1308).
+C0299,docs/LLD_OBDLab.md,141,bea47cd02a,,Removed in OBD G1 (2026-12-27): MAF-only back-calculation formula (T-AUD-1308).
+C0300,docs/LLD_OBDLab.md,149,2d06451238,NON_DOMAIN,## 6. Target VE Constants for Emulation (removed in OBD G1 (2026-12-27))
+C0301,docs/LLD_OBDLab.md,151,ffaafe0614,NON_DOMAIN,Removed in OBD G1 (2026-12-27): core/ve_engine.py and _EXPECTED_VE table (T-AUD-1308).
+C0302,docs/LLD_OBDLab.md,155,e8f134bd61,,Removed in OBD G1 (2026-12-27): target VE stabilized-idle entries (T-AUD-1308).
+C0303,docs/LLD_OBDLab.md,156,2fe552a1fe,,Removed in OBD G1 (2026-12-27): target VE regulatory-high-idle entries (T-AUD-1308).
+C0304,docs/LLD_OBDLab.md,157,68a8fb3af2,,Removed in OBD G1 (2026-12-27): target VE stress-idle entries (T-AUD-1308).
+C0305,docs/LLD_OBDLab.md,159,b548daf40f,,Removed in OBD G1 (2026-12-27): target VE table entry-count note (T-AUD-1308).
+C0306,docs/LLD_OBDLab.md,164,f7f91ef503,NON_DOMAIN,## 7. VE Validity Classification (removed in OBD G1 (2026-12-27))
+C0307,docs/LLD_OBDLab.md,166,3b046d025c,NON_DOMAIN,Removed in OBD G1 (2026-12-27): core/ve_engine.py and _classify_validity (T-AUD-1308).
+C0308,docs/LLD_OBDLab.md,169,bbb54ff849,,Removed in OBD G1 (2026-12-27): VE idle-collapse cutoff (T-AUD-1308).
+C0309,docs/LLD_OBDLab.md,170,459236e5fe,,Removed in OBD G1 (2026-12-27): VE idle-collapse MAP floor (T-AUD-1308).
+C0310,docs/LLD_OBDLab.md,171,b795296b7d,,Removed in OBD G1 (2026-12-27): VE MAF-contamination floor (T-AUD-1308).
+C0311,docs/LLD_OBDLab.md,172,cdf238c922,,Removed in OBD G1 (2026-12-27): TFT MAF-contamination threshold (T-AUD-1308).
+C0312,docs/LLD_OBDLab.md,173,b1ce0acac6,,Removed in OBD G1 (2026-12-27): VE sensor-skew ceiling (T-AUD-1308).
+C0313,docs/LLD_OBDLab.md,177,83af9eacfe,,Removed in OBD G1 (2026-12-27): FAULT_VE_IDLE_COLLAPSE rule (T-AUD-1308).
+C0314,docs/LLD_OBDLab.md,178,0879a705a0,,Removed in OBD G1 (2026-12-27): FAULT_MAF_CONTAMINATION rule (T-AUD-1308).
+C0315,docs/LLD_OBDLab.md,179,24a0b11834,,Removed in OBD G1 (2026-12-27): FAULT_VE_SENSOR_SKEW rule (T-AUD-1308).
+C0316,docs/LLD_OBDLab.md,182,6705a7b18b,,Removed in OBD G1 (2026-12-27): Physics_Gate_3 replacement note (T-AUD-1308).
+C0317,docs/LLD_OBDLab.md,183,ee7835546c,,Removed in OBD G1 (2026-12-27): TFT fallback note in _classify_validity (T-AUD-1308).
+C0318,docs/LLD_OBDLab.md,184,a8d011f412,,"Removed in OBD G1 (2026-12-27): VEValidity, NodeMAFStatus, NodeMAPStatus, and AirMeteringStrategyError (T-AUD-1308)."
 C0319,docs/LLD_OBDLab.md,189,998c6a8fee,,## 8. O2 Normaliser Boundaries (`core/o2_normalizer.py`)
 C0320,docs/LLD_OBDLab.md,191,b9f6557380,NON_DOMAIN,Source: `OBDLab_KG_Wiki.md §11.1`.
 C0321,docs/LLD_OBDLab.md,194,badc42a521,,_ZONE_MIN_VOLTAGE     = 0.10   # min valid narrowband V
@@ -339,48 +339,48 @@ C0338,docs/LLD_OBDLab.md,220,0a1a1fadbc,,"| wideband `ratio < 0.7` | `O2_CHANNEL
 C0339,docs/LLD_OBDLab.md,221,01ca673b97,,"| wideband `ratio > 1.3` | `O2_CHANNEL_FAULT`, clamp 1.3, NO_FAULT |"
 C0340,docs/LLD_OBDLab.md,222,6d3128e0a9,,"| wideband, warm+CL+not WOT+not DFCO, `\|ratio−1.0\| > 0.05` | `WIDEBAND_PASSTHROUGH`, **WIDEBAND_OFFSET_CANDIDATE** |"
 C0341,docs/LLD_OBDLab.md,229,1101059e73,NON_DOMAIN,## 9. Semantic Consistency Thresholds (`core/semantic_consistency_checker.py`)
-C0342,docs/LLD_OBDLab.md,232,c42111911f,,"_TRIM_MIN            = -100.0  # Physics_Gate_4 (SAE J1979 PIDs 06-09; ADR-0006 amendment, T-AUD-24a)"
-C0343,docs/LLD_OBDLab.md,233,bddb29eb1f,,"_TRIM_MAX            =  99.22  # Physics_Gate_4 (SAE J1979 PIDs 06-09; ADR-0006 amendment, T-AUD-24a)"
+C0342,docs/LLD_OBDLab.md,232,fdabd80759,,# Removed in OBD G1 (2026-12-27): _TRIM_MIN and Physics_Gate_4 (T-AUD-1359; repeated validator bounds).
+C0343,docs/LLD_OBDLab.md,233,f4fe9dedee,,# Removed in OBD G1 (2026-12-27): _TRIM_MAX and Physics_Gate_4 (T-AUD-1359; repeated validator bounds).
 C0344,docs/LLD_OBDLab.md,234,84705626e3,,"_CUTOFF_ECT_COLD     =  75     # thermal gate cutoff (°C), §4.1"
 C0345,docs/LLD_OBDLab.md,235,abc2da952e,,"_CUTOFF_ECT_CLOSED   =  80     # Physics_Gate_2 closed-loop-expected (°C), §4"
-C0346,docs/LLD_OBDLab.md,236,747bac4371,,_CUTOFF_VSS          =  10     # Physics_Gate_1 VSS (km/h)
-C0347,docs/LLD_OBDLab.md,237,2ab306bb9c,,_CUTOFF_RPM_STALLED  =  400    # Physics_Gate_1 stalled-RPM (RPM)
-C0348,docs/LLD_OBDLab.md,240,f532d3b3e5,,"Gate set is **1, 2, 4** (no Gate 3). `gates_passed` collects the three; the"
-C0349,docs/LLD_OBDLab.md,241,a6c3ada0c8,,orchestrator's `semantic_gates_passed = (len(gates_passed) == 3)`. A violated
-C0350,docs/LLD_OBDLab.md,248,ea4f3e7741,NON_DOMAIN,## 10. Analytics Preconditions (`core/analytics_preconditions.py`)
-C0351,docs/LLD_OBDLab.md,251,04b2ce07cc,,"ECT_WARM_THRESHOLD     = 70   # Gate 1 — coolant warm (°C), §9"
-C0352,docs/LLD_OBDLab.md,252,9ff1b858fc,,"WOT_THROTTLE_THRESHOLD = 90   # Gate 6 — WOT throttle (%), §9"
-C0353,docs/LLD_OBDLab.md,256,71ba2d4036,,"O2_FAULT_DTCS = frozenset({          # 32 codes, §9"
-C0354,docs/LLD_OBDLab.md,257,005ae18680,,"P0130–P0135,   # B1S1"
-C0355,docs/LLD_OBDLab.md,258,91ab8e86c6,,"P0136–P0141,   # B1S2"
-C0356,docs/LLD_OBDLab.md,259,e93426d431,,"P0142–P0149,   # (continuous range to P0161)"
-C0357,docs/LLD_OBDLab.md,260,d2be269160,,"P0150–P0155,   # B2S1"
-C0358,docs/LLD_OBDLab.md,261,d48b7cc92e,,"P0156–P0161,   # B2S2"
-C0359,docs/LLD_OBDLab.md,263,ddb59f65ab,,"CKP_CMP_FAULT_DTCS = frozenset({""P0335"", ""P0340""})  # CKP / CMP circuit"
-C0360,docs/LLD_OBDLab.md,266,ee928b601b,,(The codeset is the literal contiguous range `P0130`…`P0161` = 32 entries.)
-C0361,docs/LLD_OBDLab.md,269,f5bc0ebed2,,Gate 6 reads `throttle_pos` from the PID dict; Gate 2 reads `fuel_system_status`
-C0362,docs/LLD_OBDLab.md,274,243a8072f4,NON_DOMAIN,## 11. MAF Linearity (`core/maf_linearity.py`)
-C0363,docs/LLD_OBDLab.md,276,0045f51d2d,,Source: `research/chunks/pids-protocol/05`.
-C0364,docs/LLD_OBDLab.md,279,12d45143e3,,W_theo = (eta_v * displacement * map_kpa * rpm) / (120.0 * R(0.287) * (iat_c + 273.15))
-C0365,docs/LLD_OBDLab.md,283,bfd6a9b2b5,,− |maf_idle   − W_theo_idle|   / W_theo_idle ) * 100.0
-C0366,docs/LLD_OBDLab.md,286,2bbf91254a,,Both guard against a zero denominator: the ratio helper returns `0.0`; the delta helper sets only the affected term to `0.0` and returns the other term (T-AUD-17). Emitted only under
+C0346,docs/LLD_OBDLab.md,236,a433ae2bd3,,# Removed in OBD G1 (2026-12-27): _CUTOFF_VSS and Physics_Gate_1 (T-AUD-1359).
+C0347,docs/LLD_OBDLab.md,237,c9242736dc,,# Removed in OBD G1 (2026-12-27): _CUTOFF_RPM_STALLED and Physics_Gate_1 (T-AUD-1359).
+C0348,docs/LLD_OBDLab.md,240,3251e22056,,"Gate set is Physics_Gate_2 only (Physics_Gate_1, Physics_Gate_4, and gates_passed removed in OBD G1 (2026-12-27), T-AUD-1359)."
+C0349,docs/LLD_OBDLab.md,241,109bb26074,,"Removed in OBD G1 (2026-12-27): semantic_gates_passed check, gates_passed, and SEMANTIC_ERROR (T-AUD-1359)."
+C0350,docs/LLD_OBDLab.md,247,ea4f3e7741,NON_DOMAIN,## 10. Analytics Preconditions (`core/analytics_preconditions.py`)
+C0351,docs/LLD_OBDLab.md,250,04b2ce07cc,,"ECT_WARM_THRESHOLD     = 70   # Gate 1 — coolant warm (°C), §9"
+C0352,docs/LLD_OBDLab.md,251,9ff1b858fc,,"WOT_THROTTLE_THRESHOLD = 90   # Gate 6 — WOT throttle (%), §9"
+C0353,docs/LLD_OBDLab.md,255,71ba2d4036,,"O2_FAULT_DTCS = frozenset({          # 32 codes, §9"
+C0354,docs/LLD_OBDLab.md,256,005ae18680,,"P0130–P0135,   # B1S1"
+C0355,docs/LLD_OBDLab.md,257,91ab8e86c6,,"P0136–P0141,   # B1S2"
+C0356,docs/LLD_OBDLab.md,258,e93426d431,,"P0142–P0149,   # (continuous range to P0161)"
+C0357,docs/LLD_OBDLab.md,259,d2be269160,,"P0150–P0155,   # B2S1"
+C0358,docs/LLD_OBDLab.md,260,d48b7cc92e,,"P0156–P0161,   # B2S2"
+C0359,docs/LLD_OBDLab.md,262,ddb59f65ab,,"CKP_CMP_FAULT_DTCS = frozenset({""P0335"", ""P0340""})  # CKP / CMP circuit"
+C0360,docs/LLD_OBDLab.md,265,ee928b601b,,(The codeset is the literal contiguous range `P0130`…`P0161` = 32 entries.)
+C0361,docs/LLD_OBDLab.md,268,f5bc0ebed2,,Gate 6 reads `throttle_pos` from the PID dict; Gate 2 reads `fuel_system_status`
+C0362,docs/LLD_OBDLab.md,273,46ddf94907,NON_DOMAIN,## 11. MAF Linearity (removed in OBD G1 (2026-12-27))
+C0363,docs/LLD_OBDLab.md,275,7b129b0c24,,"Removed in OBD G1 (2026-12-27): core/maf_linearity.py, w_theo, sensor_error_delta, and LinearityAccumulator (T-AUD-1308)."
+C0364,docs/LLD_OBDLab.md,278,92c57fd8cc,,Removed in OBD G1 (2026-12-27): theoretical airflow W_theo formula (T-AUD-1308).
+C0365,docs/LLD_OBDLab.md,282,67aac83d72,,Removed in OBD G1 (2026-12-27): sensor_error_delta formula (T-AUD-1308).
+C0366,docs/LLD_OBDLab.md,285,dff5a27e9c,,Removed in OBD G1 (2026-12-27): MAF linearity zero-denominator guard (T-AUD-1308).
 C0367,docs/LLD_OBDLab.md,292,01f587e0bc,NON_DOMAIN,## 12. Cold-Engine Payload Defaults (`core/sensor_signal_translator.py`)
-C0368,docs/LLD_OBDLab.md,298,7407b79193,,ve_pct                       = 0.0
+C0368,docs/LLD_OBDLab.md,298,03e1b12238,,# Removed in OBD G1 (2026-12-27): ve_pct (T-AUD-1308).
 C0369,docs/LLD_OBDLab.md,302,44efe776be,,normalized_obd_lambda        = None   # no made-up λ while frozen
-C0370,docs/LLD_OBDLab.md,303,9d99778ab7,,o2_failure_mode              = O2FailureMode.NO_FAULT
+C0370,docs/LLD_OBDLab.md,303,51308a642c,,"o2_normalization_mode        = None   # o2_failure_mode, O2FailureMode removed in OBD G1 (2026-12-27) (T-AUD-1357)"
 C0371,docs/LLD_OBDLab.md,304,e8cf773cd8,,total_trim_correction_delta  = 0.0
-C0372,docs/LLD_OBDLab.md,305,a3531d4b83,,total_trim_correction_delta_b2 = None
+C0372,docs/LLD_OBDLab.md,305,4eeb9ac764,,# Removed in OBD G1 (2026-12-27): total_trim_correction_delta_b2 (T-AUD-1356).
 C0373,docs/LLD_OBDLab.md,310,37cfa2eecd,NON_DOMAIN,(it will return `ENGINE_COLD`). Not configurable in v1.
-C0374,docs/LLD_OBDLab.md,314,0f6920556c,NON_DOMAIN,## 13. `lambda_perception_delta` Guard
-C0375,docs/LLD_OBDLab.md,317,e28226d3dc,,if dna_view is not None and dna_view.upstream_o2_type == O2SensorType.WIDEBAND_LINEAR:
-C0376,docs/LLD_OBDLab.md,318,5abdfab8fb,,"cmd = sanitized.get(""commanded_equivalence_ratio"")   # PID 0x44"
-C0377,docs/LLD_OBDLab.md,326,eadc269b1a,,`T-COMV2-ECU-FUSE-1`. **FU-ECU-2:** `commanded_equivalence_ratio` is currently
-C0378,docs/LLD_OBDLab.md,327,fc6f7047a1,,range-unbounded (numeric check only) — pin the λ bound from wiki PID 0x44 before
+C0374,docs/LLD_OBDLab.md,314,1a99cd6f0e,NON_DOMAIN,## 13. lambda_perception_delta Guard (removed in OBD G1 (2026-12-27))
+C0375,docs/LLD_OBDLab.md,317,0a28db0dd8,,Removed in OBD G1 (2026-12-27): lambda_perception_delta wideband guard (T-AUD-1356).
+C0376,docs/LLD_OBDLab.md,318,301aa4b9f9,,Removed in OBD G1 (2026-12-27): commanded_equivalence_ratio input and delta calculation (T-AUD-1356).
+C0377,docs/LLD_OBDLab.md,325,4cbcb559c0,,Removed in OBD G1 (2026-12-27): FU-ECU-2 note on commanded_equivalence_ratio bounds (T-AUD-1356).
+C0378,docs/LLD_OBDLab.md,326,45fff28483,,Removed in OBD G1 (2026-12-27): OBDLab no longer emits lambda_perception_delta (T-AUD-1356).
 C0379,docs/LLD_OBDLab.md,332,55f8185a88,NON_DOMAIN,## 14. `freeze_frame_pids` Forwarding Contract
 C0380,docs/LLD_OBDLab.md,336,7c280855e7,NON_DOMAIN,"composition does not populate it (it copies only the DTC codes into `active_dtcs`, T-AUD-17). OBDLab never reads DTCLab directly (no cross-lab import)."
 C0381,docs/LLD_OBDLab.md,340,9be0b484a4,NON_DOMAIN,## 15. Error Types
 C0382,docs/LLD_OBDLab.md,344,c2a01216ad,,| `PIDValidationError(ObdLabError)` | bounds violation; DNA-RPM HIGH breach; bank-2 null contract; non-numeric PID; invalid fuel-status / misfire / cell-vector input |
-C0383,docs/LLD_OBDLab.md,345,fc706350f7,,| `SemanticConsistencyError(ObdLabError)` | Physics_Gate_1 / 2 / 4 violation |
+C0383,docs/LLD_OBDLab.md,345,15a8bdc250,,"| `SemanticConsistencyError(ObdLabError)` | Physics_Gate_2 violation (Physics_Gate_1 and Physics_Gate_4 removed in OBD G1 (2026-12-27), T-AUD-1359) |"
 C0384,docs/LLD_OBDLab.md,350,373ecefe07,NON_DOMAIN,## 16. Forbidden Patterns (OBDLab-specific)
 C0385,docs/LLD_OBDLab.md,355,6392aaceaa,NON_DOMAIN,"| `HIGH_IDLE_LOAD` anywhere in `obdlab/` | `test_vocabulary.py` scan of `*.py` (the YAML note was reworded, T-AUD-17) |"
 C0386,docs/LLD_OBDLab.md,358,524f555eb6,,| Diesel-specific logic | `PRD_4D_App.md §5` scope exclusion |
