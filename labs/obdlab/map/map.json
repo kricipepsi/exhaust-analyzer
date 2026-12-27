@@ -22,9 +22,7 @@
    "obdlab.core.trim_vector_aggregator:_safe_float"
   ],
   "obdlab.core.exceptions:SemanticConsistencyError": [
-   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
-   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
-   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4"
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2"
   ],
   "obdlab.core.o2_normalizer:O2Normalizer": [
    "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__"
@@ -82,13 +80,7 @@
   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status": [
    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2"
   ],
-  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1": [
-   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate"
-  ],
   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2": [
-   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate"
-  ],
-  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4": [
    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate"
   ],
   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate": [
@@ -139,7 +131,6 @@
    "file": "labs/obdlab/obdlab/config/physical_sensor_bounds.json",
    "loaders": [
     "labs/obdlab/obdlab/core/exceptions.py",
-    "labs/obdlab/obdlab/core/semantic_consistency_checker.py",
     "labs/obdlab/obdlab/core/sensor_signal_translator.py",
     "audit/logic_20261213/probes/T-AUD-674/D11.py",
     "audit/logic_20261213/probes/T-AUD-674/D9.py",
@@ -155,37 +146,37 @@
    "bases": [],
    "cls": null,
    "decorated": false,
-   "end": 107,
+   "end": 97,
    "fields": [],
    "key": "obdlab.core.analytics_preconditions:AnalyticsPreconditions",
    "kind": "class",
    "line": 42,
-   "loc": 66,
+   "loc": 56,
    "module": "obdlab.core.analytics_preconditions",
    "name": "AnalyticsPreconditions",
    "refs_runtime": 3,
-   "refs_tests": 36,
+   "refs_tests": 32,
    "short": "AnalyticsPreconditions",
    "taud": []
   },
   "obdlab.core.analytics_preconditions:AnalyticsPreconditions.evaluate": {
-   "branches": 13,
+   "branches": 11,
    "callees": [
     "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire"
    ],
    "cls": "AnalyticsPreconditions",
    "decorated": true,
-   "end": 107,
+   "end": 97,
    "io": [],
    "key": "obdlab.core.analytics_preconditions:AnalyticsPreconditions.evaluate",
    "kind": "method",
    "line": 50,
-   "loc": 58,
+   "loc": 48,
    "module": "obdlab.core.analytics_preconditions",
    "name": "AnalyticsPreconditions.evaluate",
    "pure": true,
    "refs_runtime": 5,
-   "refs_tests": 58,
+   "refs_tests": 47,
    "short": "evaluate",
    "taud": []
   },
@@ -241,8 +232,8 @@
    "loc": 5,
    "module": "obdlab.core.exceptions",
    "name": "SemanticConsistencyError",
-   "refs_runtime": 5,
-   "refs_tests": 10,
+   "refs_runtime": 3,
+   "refs_tests": 6,
    "short": "SemanticConsistencyError",
    "taud": []
   },
@@ -674,12 +665,12 @@
    "bases": [],
    "cls": null,
    "decorated": false,
-   "end": 162,
+   "end": 104,
    "fields": [],
    "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker",
    "kind": "class",
-   "line": 27,
-   "loc": 136,
+   "line": 21,
+   "loc": 84,
    "module": "obdlab.core.semantic_consistency_checker",
    "name": "SemanticConsistencyChecker",
    "refs_runtime": 5,
@@ -696,11 +687,11 @@
    ],
    "cls": "SemanticConsistencyChecker",
    "decorated": false,
-   "end": 162,
+   "end": 104,
    "io": [],
    "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status",
    "kind": "method",
-   "line": 157,
+   "line": 99,
    "loc": 6,
    "module": "obdlab.core.semantic_consistency_checker",
    "name": "SemanticConsistencyChecker._get_fuel_status",
@@ -708,27 +699,6 @@
    "refs_runtime": 1,
    "refs_tests": 0,
    "short": "_get_fuel_status",
-   "taud": []
-  },
-  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1": {
-   "branches": 4,
-   "callees": [
-    "obdlab.core.exceptions:SemanticConsistencyError"
-   ],
-   "cls": "SemanticConsistencyChecker",
-   "decorated": false,
-   "end": 85,
-   "io": [],
-   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
-   "kind": "method",
-   "line": 69,
-   "loc": 17,
-   "module": "obdlab.core.semantic_consistency_checker",
-   "name": "SemanticConsistencyChecker._physics_gate_1",
-   "pure": true,
-   "refs_runtime": 1,
-   "refs_tests": 0,
-   "short": "_physics_gate_1",
    "taud": []
   },
   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2": {
@@ -739,11 +709,11 @@
    ],
    "cls": "SemanticConsistencyChecker",
    "decorated": false,
-   "end": 108,
+   "end": 70,
    "io": [],
    "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
    "kind": "method",
-   "line": 91,
+   "line": 53,
    "loc": 18,
    "module": "obdlab.core.semantic_consistency_checker",
    "name": "SemanticConsistencyChecker._physics_gate_2",
@@ -753,37 +723,16 @@
    "short": "_physics_gate_2",
    "taud": []
   },
-  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4": {
-   "branches": 4,
-   "callees": [
-    "obdlab.core.exceptions:SemanticConsistencyError"
-   ],
-   "cls": "SemanticConsistencyChecker",
-   "decorated": false,
-   "end": 129,
-   "io": [],
-   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4",
-   "kind": "method",
-   "line": 115,
-   "loc": 15,
-   "module": "obdlab.core.semantic_consistency_checker",
-   "name": "SemanticConsistencyChecker._physics_gate_4",
-   "pure": true,
-   "refs_runtime": 2,
-   "refs_tests": 1,
-   "short": "_physics_gate_4",
-   "taud": []
-  },
   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate": {
    "branches": 2,
    "callees": [],
    "cls": "SemanticConsistencyChecker",
    "decorated": false,
-   "end": 151,
+   "end": 93,
    "io": [],
    "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate",
    "kind": "method",
-   "line": 135,
+   "line": 77,
    "loc": 17,
    "module": "obdlab.core.semantic_consistency_checker",
    "name": "SemanticConsistencyChecker._thermal_gate",
@@ -798,24 +747,22 @@
   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate": {
    "branches": 0,
    "callees": [
-    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
     "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
-    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4",
     "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate"
    ],
    "cls": "SemanticConsistencyChecker",
    "decorated": false,
-   "end": 63,
+   "end": 47,
    "io": [],
    "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate",
    "kind": "method",
-   "line": 34,
-   "loc": 30,
+   "line": 28,
+   "loc": 20,
    "module": "obdlab.core.semantic_consistency_checker",
    "name": "SemanticConsistencyChecker.evaluate",
    "pure": true,
    "refs_runtime": 5,
-   "refs_tests": 58,
+   "refs_tests": 47,
    "short": "evaluate",
    "taud": []
   },
@@ -823,12 +770,12 @@
    "bases": [],
    "cls": null,
    "decorated": false,
-   "end": 165,
+   "end": 154,
    "fields": [],
    "key": "obdlab.core.sensor_signal_translator:SensorSignalTranslator",
    "kind": "class",
    "line": 46,
-   "loc": 120,
+   "loc": 109,
    "module": "obdlab.core.sensor_signal_translator",
    "name": "SensorSignalTranslator",
    "refs_runtime": 12,
@@ -873,12 +820,12 @@
    ],
    "cls": "SensorSignalTranslator",
    "decorated": false,
-   "end": 165,
+   "end": 154,
    "io": [],
    "key": "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate",
    "kind": "method",
    "line": 59,
-   "loc": 107,
+   "loc": 96,
    "module": "obdlab.core.sensor_signal_translator",
    "name": "SensorSignalTranslator.translate",
    "pure": false,
@@ -1152,11 +1099,11 @@
    ],
    "cls": null,
    "decorated": false,
-   "end": 81,
+   "end": 79,
    "fields": [],
    "key": "obdlab.schemas.vocabulary:FuelSystemStatus",
    "kind": "class",
-   "line": 53,
+   "line": 51,
    "loc": 29,
    "module": "obdlab.schemas.vocabulary",
    "name": "FuelSystemStatus",
@@ -1170,11 +1117,11 @@
    "callees": [],
    "cls": "FuelSystemStatus",
    "decorated": true,
-   "end": 81,
+   "end": 79,
    "io": [],
    "key": "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire",
    "kind": "method",
-   "line": 65,
+   "line": 63,
    "loc": 17,
    "module": "obdlab.schemas.vocabulary",
    "name": "FuelSystemStatus.from_wire",
@@ -1230,16 +1177,16 @@
    ],
    "cls": null,
    "decorated": false,
-   "end": 50,
+   "end": 48,
    "fields": [],
    "key": "obdlab.schemas.vocabulary:TrimAnalyticsGate",
    "kind": "class",
    "line": 37,
-   "loc": 14,
+   "loc": 12,
    "module": "obdlab.schemas.vocabulary",
    "name": "TrimAnalyticsGate",
-   "refs_runtime": 22,
-   "refs_tests": 50,
+   "refs_runtime": 20,
+   "refs_tests": 46,
    "short": "TrimAnalyticsGate",
    "taud": [
     "T-AUD-770"
@@ -1252,6 +1199,11 @@
    "doc": "labs/obdlab/docs/ADR_OBDLab.md",
    "line": 170,
    "name": "dead_read"
+  },
+  {
+   "doc": "labs/obdlab/docs/ADR_OBDLab.md",
+   "line": 173,
+   "name": "semantic_gates_passed"
   },
   {
    "doc": "labs/obdlab/docs/ADR_OBDLab.md",
@@ -1599,7 +1551,7 @@
    ],
    "file": "labs/obdlab/obdlab/core/analytics_preconditions.py",
    "kind": "runtime",
-   "loc": 107,
+   "loc": 97,
    "parse_error": false,
    "taud_markers": 2
   },
@@ -1655,17 +1607,15 @@
    "defs": [
     "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker",
     "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate",
-    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
     "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
-    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4",
     "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate",
     "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status"
    ],
    "file": "labs/obdlab/obdlab/core/semantic_consistency_checker.py",
    "kind": "runtime",
-   "loc": 163,
+   "loc": 105,
    "parse_error": false,
-   "taud_markers": 2
+   "taud_markers": 1
   },
   "obdlab.core.sensor_signal_translator": {
    "defs": [
@@ -1675,7 +1625,7 @@
    ],
    "file": "labs/obdlab/obdlab/core/sensor_signal_translator.py",
    "kind": "runtime",
-   "loc": 165,
+   "loc": 154,
    "parse_error": false,
    "taud_markers": 2
   },
@@ -1744,7 +1694,7 @@
    ],
    "file": "labs/obdlab/obdlab/schemas/vocabulary.py",
    "kind": "runtime",
-   "loc": 81,
+   "loc": 79,
    "parse_error": false,
    "taud_markers": 2
   }
@@ -2116,21 +2066,21 @@
      "data_refs": 0,
      "field": "engine_warmed",
      "orphan": false,
-     "reads": 7,
+     "reads": 6,
      "writes": 3
     },
     {
      "data_refs": 0,
      "field": "rpm_state_bucket",
      "orphan": false,
-     "reads": 3,
+     "reads": 1,
      "writes": 6
     },
     {
      "data_refs": 5,
      "field": "engine_rpm",
      "orphan": false,
-     "reads": 12,
+     "reads": 11,
      "writes": 7
     },
     {

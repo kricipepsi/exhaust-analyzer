@@ -3087,8 +3087,8 @@
    "loc": 18,
    "module": "comlab.schemas.vocabulary",
    "name": "TrimAnalyticsGate",
-   "refs_runtime": 22,
-   "refs_tests": 50,
+   "refs_runtime": 20,
+   "refs_tests": 46,
    "short": "TrimAnalyticsGate",
    "taud": [
     "T-AUD-770"
@@ -5954,7 +5954,7 @@
     {
      "known": true,
      "name": "rpm_state_bucket",
-     "reads": 3
+     "reads": 1
     },
     {
      "known": true,
@@ -8926,7 +8926,7 @@
      "data_refs": 0,
      "field": "engine_rpm",
      "orphan": false,
-     "reads": 12,
+     "reads": 11,
      "writes": 7
     },
     {
@@ -9251,7 +9251,7 @@
      "data_refs": 0,
      "field": "engine_warmed",
      "orphan": false,
-     "reads": 7,
+     "reads": 6,
      "writes": 3
     },
     {
@@ -9328,7 +9328,7 @@
      "data_refs": 0,
      "field": "rpm_state_bucket",
      "orphan": false,
-     "reads": 3,
+     "reads": 1,
      "writes": 6
     },
     {
@@ -10329,7 +10329,7 @@
      "data_refs": 116,
      "field": "value",
      "orphan": false,
-     "reads": 407,
+     "reads": 405,
      "writes": 148
     },
     {
