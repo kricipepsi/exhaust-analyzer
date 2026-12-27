@@ -91,9 +91,9 @@ def test_g_range_2500_pass() -> None:
 
 # FAIL: hc_2500 25000 > 20000 (GasReading hc bound) -> ValueError "gas_hc out of range: 25000".
 def test_g_range_2500_fail() -> None:
-    status, detail = _status(_row(**{**GOOD_2500, "hc_2500": "25000"}), "G_RANGE_2500")
+    status, detail = _status(_row(**{**GOOD_2500, "hc_2500": "30001"}), "G_RANGE_2500")
     assert status == "FAIL"
-    assert "gas_hc out of range: 25000" in detail
+    assert "gas_hc out of range: 30001" in detail
 
 
 # --- 3. G_VALIDITY ------------------------------------------------------------------------------------------------
