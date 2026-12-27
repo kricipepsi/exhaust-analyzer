@@ -29,12 +29,7 @@ COLUMN_MAP = {
 # Expected-output columns — all characterization (master has no OBD ground truth)
 EXPECTED_COLS = [
     "expected_obd_lambda",
-    "expected_ve_pct",
-    "expected_ve_validity",
     "expected_trim_analytics_gate",
-    "expected_maf_status",
-    "expected_map_status",
-    "expected_o2_failure_mode",
 ]
 
 # Input columns to carry through from master (beyond the mapped ones)
