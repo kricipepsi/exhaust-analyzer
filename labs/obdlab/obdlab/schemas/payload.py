@@ -1,10 +1,8 @@
 """OBDLivePayload Pydantic model per OBDLab_KG_Wiki.md §5 / SEMANTIC_CONTRACT.md §4.4.
 
-Canonical fields (15 original + 2 analytics fields per T-OBD-WIRE-1 + intake_air_temp_c & throttle_pos_pct per T-OBDV2-7
-+ control_module_voltage_v per T-OBDV2-8 + per_cylinder_misfire_counts per T-OBDV2-9
-+ ltft_cell_vector per T-OBDV2-11).
+Canonical fields, with control_module_voltage_v per T-OBDV2-8.
 All internally-computed analytics are emitted. COMLab's OBDLiveDataPayload mirror has no field named
-calculated_engine_load_pct or engine_rpm (F-C4-10, T-AUD-17); it mirrors the raw bank 1 and
+engine_rpm (F-C4-10, T-AUD-17); it mirrors the raw bank 1 and
 bank 2 trims shrtft1, longft1, shrtft2 and longft2 (T-AUD-569, T-AUD-912).
 """
 
@@ -37,14 +35,8 @@ class OBDLivePayload(BaseModel):
     coolant_temp_c: float = Field(ge=-40, le=140)
     # wiki: §3.1 — −40..140 °C
 
-    calculated_engine_load_pct: float | None = Field(default=None, ge=0, le=100)
-    # wiki: §3.1 — 0..100 %
-
     mass_airflow_gps: float | None = Field(default=None, ge=0, le=655.35)
     # wiki: §3.1 — null when MAP_ONLY routing (§10.2)
-
-    manifold_vacuum_kpa: float | None = Field(default=None, ge=0, le=255)
-    # wiki: §3.1 — null when MAF_ONLY routing (§10.2)
 
     shrtft1: float = Field(ge=-100.0, le=99.22)
     # wiki: §3.1 — SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; a railed trim reads at these limits (T-AUD-24a, amends T-W-6).
@@ -77,17 +69,5 @@ class OBDLivePayload(BaseModel):
     freeze_frame_pids: dict = Field(default_factory=dict)
     # wiki: §5 — cross-ref DTC_VOCABULARY §17; ferried through from DTCLab
 
-    intake_air_temp_c: float | None = Field(default=None, ge=-40, le=140)
-    # wiki: §3.1 / §5 — intake air temperature (-40..140 °C)
-
-    throttle_pos_pct: float | None = Field(default=None, ge=0, le=100)
-    # wiki: §3.1 / §5 — throttle position percentage (0..100 %)
-
     control_module_voltage_v: float | None = Field(default=None, ge=0, le=18)
     # wiki: OBDLab_KG_Wiki.md §3.1 — control module voltage (0..18 V); absent stays None, never a default (T-AUD-836)
-
-    per_cylinder_misfire_counts: dict[int, int] | None = Field(default=None)
-    # wiki: research/chunks/fuel-trim/17 — per-cylinder misfire counts (dict of cyl -> count); None if pre-CAN
-
-    ltft_cell_vector: dict[int, float] | None = Field(default=None)
-    # wiki: research/chunks/fuel-trim/13 — per-cell LTFT (%), indexed by cell; None if cell PIDs unavailable

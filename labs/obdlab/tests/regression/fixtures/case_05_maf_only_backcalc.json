@@ -30,7 +30,6 @@
     "rpm_state_bucket": "STABILIZED_IDLE",
     "engine_rpm": 800,
     "mass_airflow_gps": 3.5,
-    "manifold_vacuum_kpa": null,
     "shrtft2": null,
     "longft2": null,
     "normalized_obd_lambda": 1.0,

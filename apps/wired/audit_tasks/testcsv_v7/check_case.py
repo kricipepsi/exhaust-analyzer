@@ -11,8 +11,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import sys
+from pathlib import Path
 
+import obdlab
 from comlab.core.lab_pipeline_aggregator import _DEFAULT_LAMBDA_TOLERANCE
 from gaslab.brettschneider import lambda_chem
 from gaslab.contracts import GasLabPayload, GasReading, SampleValidity
@@ -47,9 +50,16 @@ def _field_bounds(model: type[BaseModel], field: str) -> tuple[float, float]:
     return float(lo), float(hi)
 
 
+def _sensor_bounds(field: str) -> tuple[float, float]:
+    """The ``min``/``max`` bounds OBDLab holds for an input in its sensor-bounds JSON."""
+    path = Path(obdlab.__file__).parent / "config" / "physical_sensor_bounds.json"
+    bounds = json.loads(path.read_text(encoding="utf-8"))["bounds"][field]
+    return float(bounds["min"]), float(bounds["max"])
+
+
 LAMBDA_MEASURED_RANGE = _field_bounds(GasLabPayload, "lambda_measured")
 
-# CSV column -> OBDLab range (OBDLivePayload field metadata; O2 volts: SAE J1979 PID range in o2_normalizer).
+# CSV column -> OBDLab range (OBDLivePayload field metadata; MAP: sensor-bounds JSON; O2 volts: SAE J1979 PID range in o2_normalizer).
 OBD_RANGES: dict[str, tuple[float, float]] = {
     "rpm": _field_bounds(OBDLivePayload, "engine_rpm"),
     "ect": _field_bounds(OBDLivePayload, "coolant_temp_c"),
@@ -58,7 +68,7 @@ OBD_RANGES: dict[str, tuple[float, float]] = {
     "stft_b2": _field_bounds(OBDLivePayload, "shrtft2"),
     "ltft_b2": _field_bounds(OBDLivePayload, "longft2"),
     "maf": _field_bounds(OBDLivePayload, "mass_airflow_gps"),
-    "map": _field_bounds(OBDLivePayload, "manifold_vacuum_kpa"),
+    "map": _sensor_bounds("manifold_vacuum_kpa"),
     "obd_lambda": _field_bounds(OBDLivePayload, "normalized_obd_lambda"),
     "o2_downstream_voltage": (_PID_MIN_VOLTAGE, _PID_MAX_VOLTAGE),
     "o2_upstream_voltage": (_PID_MIN_VOLTAGE, _PID_MAX_VOLTAGE),  # v7 column

@@ -18,9 +18,7 @@ def _canonical_kwargs(**overrides):
         "rpm_state_bucket": RpmStateBucket.STABILIZED_IDLE,
         "engine_rpm": 800,
         "coolant_temp_c": 92.0,
-        "calculated_engine_load_pct": 22.0,
         "mass_airflow_gps": 3.5,
-        "manifold_vacuum_kpa": 30.0,
         "shrtft1": -3.0,
         "longft1": -5.0,
         "shrtft2": None,
@@ -30,10 +28,7 @@ def _canonical_kwargs(**overrides):
         "trim_analytics_gate": TrimAnalyticsGate.VALID,
         "fuel_system_status": FuelSystemStatus.CL,
         "freeze_frame_pids": {},
-        "intake_air_temp_c": 25.0,
-        "throttle_pos_pct": 15.0,
         "control_module_voltage_v": 14.0,
-        "per_cylinder_misfire_counts": None,
     }
     base.update(overrides)
     return base
@@ -47,16 +42,13 @@ def test_canonical_construction_round_trip():
     dumped = payload.model_dump()
     assert set(dumped.keys()) == {
         "engine_warmed", "rpm_state_bucket", "engine_rpm",
-        "coolant_temp_c", "calculated_engine_load_pct",
-        "mass_airflow_gps", "manifold_vacuum_kpa",
+        "coolant_temp_c", "mass_airflow_gps",
         "shrtft1", "longft1", "shrtft2", "longft2",
         "total_trim_correction_delta",
         "normalized_obd_lambda", "o2_normalization_mode",
         "trim_analytics_gate",
         "fuel_system_status", "freeze_frame_pids",
-        "intake_air_temp_c", "throttle_pos_pct",
-        "control_module_voltage_v", "per_cylinder_misfire_counts",
-        "ltft_cell_vector",
+        "control_module_voltage_v",
     }
 
 
@@ -92,12 +84,6 @@ def test_coolant_temp_c_at_boundary():
     assert OBDLivePayload(**_canonical_kwargs(coolant_temp_c=140)).coolant_temp_c == 140
 
 
-def test_calculated_engine_load_pct_at_boundary():
-    """calculated_engine_load_pct at 0 and 100 accepted."""
-    assert OBDLivePayload(**_canonical_kwargs(calculated_engine_load_pct=0)).calculated_engine_load_pct == 0
-    assert OBDLivePayload(**_canonical_kwargs(calculated_engine_load_pct=100)).calculated_engine_load_pct == 100
-
-
 def test_shrtft1_at_boundary():
     """shrtft1 at min (-100.0) and max (99.22) accepted (SAE J1979 PID 06)."""
     assert OBDLivePayload(**_canonical_kwargs(shrtft1=-100.0)).shrtft1 == -100.0
@@ -114,12 +100,6 @@ def test_mass_airflow_null_accepted():
     """mass_airflow_gps null (None) is accepted (MAP_ONLY routing)."""
     payload = OBDLivePayload(**_canonical_kwargs(mass_airflow_gps=None))
     assert payload.mass_airflow_gps is None
-
-
-def test_manifold_vacuum_null_accepted():
-    """manifold_vacuum_kpa null (None) is accepted (MAF_ONLY routing)."""
-    payload = OBDLivePayload(**_canonical_kwargs(manifold_vacuum_kpa=None))
-    assert payload.manifold_vacuum_kpa is None
 
 
 def test_freeze_frame_pids_defaults_to_empty_dict():
@@ -156,18 +136,6 @@ def test_coolant_temp_c_above_140_rejected():
         OBDLivePayload(**_canonical_kwargs(coolant_temp_c=141))
 
 
-def test_calculated_engine_load_negative_rejected():
-    """calculated_engine_load_pct < 0 raises ValidationError."""
-    with pytest.raises(ValidationError):
-        OBDLivePayload(**_canonical_kwargs(calculated_engine_load_pct=-0.1))
-
-
-def test_calculated_engine_load_above_100_rejected():
-    """calculated_engine_load_pct > 100 raises ValidationError."""
-    with pytest.raises(ValidationError):
-        OBDLivePayload(**_canonical_kwargs(calculated_engine_load_pct=100.1))
-
-
 def test_shrtft1_below_minus_100_rejected():
     """shrtft1 < -100.0 raises ValidationError (SAE J1979 PID 06)."""
     with pytest.raises(ValidationError):
@@ -202,38 +170,6 @@ def test_mass_airflow_negative_rejected():
     """mass_airflow_gps < 0 raises ValidationError."""
     with pytest.raises(ValidationError):
         OBDLivePayload(**_canonical_kwargs(mass_airflow_gps=-0.1))
-
-
-def test_manifold_vacuum_negative_rejected():
-    """manifold_vacuum_kpa < 0 raises ValidationError."""
-    with pytest.raises(ValidationError):
-        OBDLivePayload(**_canonical_kwargs(manifold_vacuum_kpa=-0.1))
-
-
-# ── intake_air_temp_c & throttle_pos_pct boundaries ───────────────────
-
-def test_iat_and_tps_at_boundaries():
-    """intake_air_temp_c and throttle_pos_pct at boundaries are accepted."""
-    assert OBDLivePayload(**_canonical_kwargs(intake_air_temp_c=-40)).intake_air_temp_c == -40
-    assert OBDLivePayload(**_canonical_kwargs(intake_air_temp_c=140)).intake_air_temp_c == 140
-    assert OBDLivePayload(**_canonical_kwargs(throttle_pos_pct=0)).throttle_pos_pct == 0
-    assert OBDLivePayload(**_canonical_kwargs(throttle_pos_pct=100)).throttle_pos_pct == 100
-
-
-def test_iat_out_of_bounds_rejected():
-    """intake_air_temp_c out of bounds raises ValidationError."""
-    with pytest.raises(ValidationError):
-        OBDLivePayload(**_canonical_kwargs(intake_air_temp_c=-41))
-    with pytest.raises(ValidationError):
-        OBDLivePayload(**_canonical_kwargs(intake_air_temp_c=141))
-
-
-def test_tps_out_of_bounds_rejected():
-    """throttle_pos_pct out of bounds raises ValidationError."""
-    with pytest.raises(ValidationError):
-        OBDLivePayload(**_canonical_kwargs(throttle_pos_pct=-0.1))
-    with pytest.raises(ValidationError):
-        OBDLivePayload(**_canonical_kwargs(throttle_pos_pct=100.1))
 
 
 # ── control_module_voltage_v boundaries ────────────────────────────────

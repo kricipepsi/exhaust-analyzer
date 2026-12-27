@@ -31,7 +31,6 @@
     "rpm_state_bucket": "STRESS_IDLE",
     "engine_rpm": 4000,
     "coolant_temp_c": 94.0,
-    "calculated_engine_load_pct": 50.0,
     "shrtft1": -5.0,
     "longft1": -8.0,
     "shrtft2": null,

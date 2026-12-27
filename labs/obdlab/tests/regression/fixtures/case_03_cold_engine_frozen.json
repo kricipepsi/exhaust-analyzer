@@ -21,7 +21,6 @@
     "rpm_state_bucket": "COLD_OPEN_LOOP_INVALID",
     "engine_rpm": 800,
     "coolant_temp_c": 40.0,
-    "calculated_engine_load_pct": 22.0,
     "shrtft2": null,
     "longft2": null,
     "normalized_obd_lambda": null,
