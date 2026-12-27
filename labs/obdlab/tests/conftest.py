@@ -46,8 +46,6 @@ def is_default_shape(payload: OBDLivePayload) -> bool:
         and payload.total_trim_correction_delta_b2 is None
         and payload.per_bank_trim_delta is None
         and payload.lambda_perception_delta is None
-        and payload.w_theo is None
-        and payload.sensor_error_delta is None
     )
 
 

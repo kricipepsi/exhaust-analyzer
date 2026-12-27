@@ -21,14 +21,13 @@ from typing import Any
 
 from obdlab.core.analytics_preconditions import AnalyticsPreconditions
 from obdlab.core.exceptions import PIDValidationError
-from obdlab.core.maf_linearity import calculate_sensor_error_delta, calculate_w_theo
 from obdlab.core.o2_normalizer import O2Normalizer
 from obdlab.core.pid_ingestion_validator import PIDIngestionValidator
 from obdlab.core.semantic_consistency_checker import SemanticConsistencyChecker
 from obdlab.core.state_bucketing import compute_bucket
 from obdlab.core.trim_vector_aggregator import TrimVectorAggregator
 from obdlab.core.ve_engine import VEEngine
-from obdlab.schemas.dna_view import AirMeteringStrategy, O2SensorType, ObdLabDnaView
+from obdlab.schemas.dna_view import O2SensorType, ObdLabDnaView
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
     NodeMAFStatus,
@@ -51,14 +50,6 @@ _BOUNDS_PATH = (
 )
 
 
-class LinearityAccumulator:
-    """Accumulates stabilized and stress idle bands for two-point MAF/MAP linearity checks."""
-
-    def __init__(self) -> None:
-        self.stabilized_idle: tuple[float, float] | None = None
-        self.stress_idle: tuple[float, float] | None = None
-
-
 class SensorSignalTranslator:
     """OBDLab pipeline orchestrator — wires §3–§12 into one OBDLivePayload.
 
@@ -77,7 +68,6 @@ class SensorSignalTranslator:
         self,
         raw_user_inputs: dict[str, Any],
         dna_view: ObdLabDnaView | None = None,
-        accumulator: LinearityAccumulator | None = None,
     ) -> OBDLivePayload:
         """Run the full OBDLab pipeline and return an OBDLivePayload.
 
@@ -98,7 +88,7 @@ class SensorSignalTranslator:
                 VE routing + NARROWBAND O2 + confidence NONE equivalent).
 
         Returns:
-            OBDLivePayload with all 31 canonical fields populated.
+            OBDLivePayload with all canonical fields populated.
 
         Raises:
             PIDValidationError: bounds violation, DNA-RPM exceedance, or
@@ -196,51 +186,6 @@ class SensorSignalTranslator:
                     )
                 lambda_perception_delta = normalized_lambda - cmd_lambda
 
-        # Compute w_theo and sensor_error_delta under the two-point guard
-        w_theo = None
-        sensor_error_delta = None
-
-        strategy = (
-            dna_view.air_metering_strategy if dna_view is not None
-            else AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK
-        )
-        displacement = dna_view.engine_displacement_liters if dna_view is not None else None
-
-        if (
-            not analytics_frozen
-            and strategy == AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK
-            and displacement is not None
-        ):
-            maf_val = sanitized.get("mass_airflow_gps")
-            map_val = sanitized.get("manifold_vacuum_kpa")
-            rpm_val = sanitized.get("engine_rpm")
-            iat_val = sanitized.get("intake_air_temp_c")
-
-            if (
-                maf_val is not None
-                and map_val is not None
-                and rpm_val is not None
-                and rpm_val > 0
-                and iat_val is not None
-            ):
-                eta_v = VEEngine._expected_ve(rpm_bucket, AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY)
-                if eta_v is not None:
-                    curr_w_theo = calculate_w_theo(eta_v, displacement, map_val, rpm_val, iat_val)
-                    if accumulator is not None:
-                        if rpm_bucket == RpmStateBucket.STABILIZED_IDLE:
-                            accumulator.stabilized_idle = (maf_val, curr_w_theo)
-                        elif rpm_bucket == RpmStateBucket.STRESS_IDLE:
-                            accumulator.stress_idle = (maf_val, curr_w_theo)
-
-                        # Only emit if both bands have been captured
-                        if accumulator.stabilized_idle is not None and accumulator.stress_idle is not None:
-                            w_theo = curr_w_theo
-                            maf_idle, w_theo_idle = accumulator.stabilized_idle
-                            maf_stress, w_theo_stress = accumulator.stress_idle
-                            sensor_error_delta = calculate_sensor_error_delta(
-                                maf_stress, w_theo_stress, maf_idle, w_theo_idle
-                            )
-
         # Assemble OBDLivePayload (§5)
         number_of_banks = sanitized.get("number_of_banks", 1)
 
@@ -275,6 +220,4 @@ class SensorSignalTranslator:
             control_module_voltage_v=sanitized.get("control_module_voltage_v"),
             per_cylinder_misfire_counts=sanitized.get("per_cylinder_misfire_counts"),
             ltft_cell_vector=sanitized.get("ltft_cell_vector"),
-            w_theo=w_theo,
-            sensor_error_delta=sensor_error_delta,
         )

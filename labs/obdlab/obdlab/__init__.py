@@ -5,10 +5,7 @@ Public surface: SensorSignalTranslator (orchestrator), OBDLivePayload (output co
 
 __version__ = "0.1.0"
 
-from obdlab.core.sensor_signal_translator import (
-    LinearityAccumulator,
-    SensorSignalTranslator,
-)
+from obdlab.core.sensor_signal_translator import SensorSignalTranslator
 from obdlab.schemas.payload import OBDLivePayload
 
-__all__ = ["OBDLivePayload", "SensorSignalTranslator", "LinearityAccumulator"]
+__all__ = ["OBDLivePayload", "SensorSignalTranslator"]

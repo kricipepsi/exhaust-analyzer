@@ -1,10 +1,10 @@
 """OBDLivePayload Pydantic model per OBDLab_KG_Wiki.md §5 / SEMANTIC_CONTRACT.md §4.4.
 
-31 canonical fields (15 original + total_trim_correction_delta_b2 per T-FX-1
+Canonical fields (15 original + total_trim_correction_delta_b2 per T-FX-1
 + lambda_perception_delta per T-OBDV2-ECU-PERCEPT-1 + per_bank_trim_delta per T-OBDV2-BANK-ASYM-1
 + 6 analytics fields per T-OBD-WIRE-1 + intake_air_temp_c & throttle_pos_pct per T-OBDV2-7
 + control_module_voltage_v per T-OBDV2-8 + per_cylinder_misfire_counts per T-OBDV2-9
-+ w_theo & sensor_error_delta per T-OBDV2-10 + ltft_cell_vector per T-OBDV2-11).
++ ltft_cell_vector per T-OBDV2-11).
 All internally-computed analytics are emitted. COMLab's OBDLiveDataPayload mirror has no field named
 calculated_engine_load_pct, engine_rpm, maf_status or map_status (F-C4-10, T-AUD-17); it mirrors the raw bank 1 and
 bank 2 trims shrtft1, longft1, shrtft2 and longft2 (T-AUD-569, T-AUD-912).
@@ -122,9 +122,3 @@ class OBDLivePayload(BaseModel):
 
     ltft_cell_vector: dict[int, float] | None = Field(default=None)
     # wiki: research/chunks/fuel-trim/13 — per-cell LTFT (%), indexed by cell; None if cell PIDs unavailable
-
-    w_theo: float | None = Field(default=None)
-    # wiki: research/chunks/pids-protocol/05 — speed-density theoretical airflow (g/s)
-
-    sensor_error_delta: float | None = Field(default=None)
-    # wiki: research/chunks/pids-protocol/05 — two-point non-linearity delta (%)

@@ -67,7 +67,7 @@ def test_canonical_construction_round_trip():
         "fuel_system_status", "freeze_frame_pids",
         "intake_air_temp_c", "throttle_pos_pct",
         "control_module_voltage_v", "per_cylinder_misfire_counts",
-        "ltft_cell_vector", "w_theo", "sensor_error_delta",
+        "ltft_cell_vector",
     }
 
 
