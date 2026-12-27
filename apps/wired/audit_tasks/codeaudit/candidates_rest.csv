@@ -2,17 +2,15 @@ cand_id,file,line,sha,auto,text
 K0001,labs/obdlab/obdlab/core/analytics_preconditions.py,36,f5e25ace7e,,ECT_WARM_THRESHOLD = 75  # wiki: OBDLab_KG_Wiki.md §4.1
 K0002,labs/obdlab/obdlab/core/analytics_preconditions.py,39,a7bb9d944f,,"WOT_THROTTLE_THRESHOLD = 90  # design parameter, no wiki source (T-AUD-706)"
 K0003,labs/obdlab/obdlab/core/analytics_preconditions.py,91,edaaeb169b,NON_DOMAIN,if drive_cycles is not None and drive_cycles < 1:
-K0014,labs/obdlab/obdlab/core/o2_normalizer.py,31,a9d165c25c,,_ZONE_LEAN_BOUNDARY   = 0.40   # wiki: §11.1 — upper bound of LEAN_STATE (V)
-K0015,labs/obdlab/obdlab/core/o2_normalizer.py,32,961cdbbd2a,,_ZONE_RICH_BOUNDARY   = 0.60   # wiki: §11.1 — lower bound of RICH_STATE (V); below it λ 1.00 (T-AUD-104)
-K0016,labs/obdlab/obdlab/core/o2_normalizer.py,33,65d852b4dc,,_ZONE_MIN_VOLTAGE     = 0.10   # wiki: §11.1 — minimum valid narrowband voltage
-K0017,labs/obdlab/obdlab/core/o2_normalizer.py,34,90a788f661,,_ZONE_MAX_VOLTAGE     = 0.90   # wiki: §11.1 — maximum valid narrowband voltage
-K0018,labs/obdlab/obdlab/core/o2_normalizer.py,41,57b081d281,,_LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
-K0019,labs/obdlab/obdlab/core/o2_normalizer.py,42,eb432373c2,,_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.59 V
-K0020,labs/obdlab/obdlab/core/o2_normalizer.py,43,c23b2b976e,,_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.60–0.90 V
-K0021,labs/obdlab/obdlab/core/o2_normalizer.py,46,593dda3f70,,_LAMBDA_MIN = 0.7   # wiki: §5
-K0022,labs/obdlab/obdlab/core/o2_normalizer.py,47,bb87c3010e,,_LAMBDA_MAX = 1.3   # wiki: §5
-K0023,labs/obdlab/obdlab/core/o2_normalizer.py,51,cac0394f62,,_LAMBDA_STOICH_TARGET = 1.0  # wiki: o2-logic/03 §BIASED_OFFSET
-K0024,labs/obdlab/obdlab/core/o2_normalizer.py,54,cf5f4a0344,,_WIDEBAND_OFFSET_THRESHOLD = 0.05  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
+K0014,labs/obdlab/obdlab/core/o2_normalizer.py,23,a9d165c25c,,_ZONE_LEAN_BOUNDARY   = 0.40   # wiki: §11.1 — upper bound of LEAN_STATE (V)
+K0015,labs/obdlab/obdlab/core/o2_normalizer.py,24,961cdbbd2a,,_ZONE_RICH_BOUNDARY   = 0.60   # wiki: §11.1 — lower bound of RICH_STATE (V); below it λ 1.00 (T-AUD-104)
+K0016,labs/obdlab/obdlab/core/o2_normalizer.py,25,65d852b4dc,,_ZONE_MIN_VOLTAGE     = 0.10   # wiki: §11.1 — minimum valid narrowband voltage
+K0017,labs/obdlab/obdlab/core/o2_normalizer.py,26,90a788f661,,_ZONE_MAX_VOLTAGE     = 0.90   # wiki: §11.1 — maximum valid narrowband voltage
+K0018,labs/obdlab/obdlab/core/o2_normalizer.py,33,57b081d281,,_LAMBDA_LEAN   = 1.05  # wiki: §11.1 — 0.10–0.40 V
+K0019,labs/obdlab/obdlab/core/o2_normalizer.py,34,eb432373c2,,_LAMBDA_STOICH = 1.00  # wiki: §11.1 — 0.41–0.59 V
+K0020,labs/obdlab/obdlab/core/o2_normalizer.py,35,c23b2b976e,,_LAMBDA_RICH   = 0.95  # wiki: §11.1 — 0.60–0.90 V
+K0021,labs/obdlab/obdlab/core/o2_normalizer.py,38,593dda3f70,,_LAMBDA_MIN = 0.7   # wiki: §5
+K0022,labs/obdlab/obdlab/core/o2_normalizer.py,39,bb87c3010e,,_LAMBDA_MAX = 1.3   # wiki: §5
 K0025,labs/obdlab/obdlab/core/pid_ingestion_validator.py,21,cf22e7eecb,,"""_f"":     (""_c"",   lambda v: (v - 32.0) * 5.0 / 9.0),  # wiki: §3.2 — °F → °C"
 K0026,labs/obdlab/obdlab/core/pid_ingestion_validator.py,22,b129dac01f,,"""_psi"":   (""_kpa"", lambda v: v * 6.895),                 # wiki: §3.2 — psi → kPa"
 K0027,labs/obdlab/obdlab/core/pid_ingestion_validator.py,23,5c2bcb1c62,,"""_inhg"":  (""_kpa"", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa"
@@ -31,30 +29,30 @@ K0039,labs/obdlab/obdlab/core/semantic_consistency_checker.py,21,e385736b42,,_CU
 K0040,labs/obdlab/obdlab/core/semantic_consistency_checker.py,22,5bb35bbc2c,,_CUTOFF_ECT_CLOSED = 80       # wiki: §4 — closed-loop expected threshold (°C)
 K0041,labs/obdlab/obdlab/core/semantic_consistency_checker.py,23,58a809e3da,,_CUTOFF_VSS = 10              # wiki: §4 — VSS km/h for Physics_Gate_1
 K0042,labs/obdlab/obdlab/core/semantic_consistency_checker.py,24,6f5e196437,,_CUTOFF_RPM_STALLED = 400     # wiki: §4 — stalled engine RPM for Physics_Gate_1
-K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,137,97945ed43e,,total_trim = 0.0
-K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,144,f437cc729a,,"semantic_gates_passed=(len(gates_passed) == 3),"
-K0048,labs/obdlab/obdlab/core/sensor_signal_translator.py,148,5c3c7ad2b9,NON_DOMAIN,"number_of_banks = sanitized.get(""number_of_banks"", 1)"
-K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,158,3ef4c0b86f,,"shrtft1=sanitized[""shrtft1""],"
-K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,159,04aef5e3fb,,"longft1=sanitized[""longft1""],"
-K0052,labs/obdlab/obdlab/core/sensor_signal_translator.py,160,d449336baa,NON_DOMAIN,"shrtft2=sanitized.get(""shrtft2"") if number_of_banks == 2 else None,"
-K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,161,e0433bb36c,NON_DOMAIN,"longft2=sanitized.get(""longft2"") if number_of_banks == 2 else None,"
+K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,135,97945ed43e,,total_trim = 0.0
+K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,142,f437cc729a,,"semantic_gates_passed=(len(gates_passed) == 3),"
+K0048,labs/obdlab/obdlab/core/sensor_signal_translator.py,146,5c3c7ad2b9,NON_DOMAIN,"number_of_banks = sanitized.get(""number_of_banks"", 1)"
+K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,156,3ef4c0b86f,,"shrtft1=sanitized[""shrtft1""],"
+K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,157,04aef5e3fb,,"longft1=sanitized[""longft1""],"
+K0052,labs/obdlab/obdlab/core/sensor_signal_translator.py,158,d449336baa,NON_DOMAIN,"shrtft2=sanitized.get(""shrtft2"") if number_of_banks == 2 else None,"
+K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,159,e0433bb36c,NON_DOMAIN,"longft2=sanitized.get(""longft2"") if number_of_banks == 2 else None,"
 K0057,labs/obdlab/obdlab/core/state_bucketing.py,146,5a1d9eb92a,,"tolerance_pct = cond.get(""tolerance_pct"", 10)"
 K0058,labs/obdlab/obdlab/core/state_bucketing.py,147,4d9fe80f10,,margin = value * (tolerance_pct / 100.0)
 K0059,labs/obdlab/obdlab/core/trim_vector_aggregator.py,44,f59576fa16,NON_DOMAIN,"banks = sanitized_pids.get(""number_of_banks"", 1)"
 K0060,labs/obdlab/obdlab/core/trim_vector_aggregator.py,45,a45320775b,NON_DOMAIN,if banks != 2:
-K0089,labs/obdlab/obdlab/schemas/payload.py,35,0534e68e27,,"engine_rpm: int = Field(ge=0, le=8000)"
-K0090,labs/obdlab/obdlab/schemas/payload.py,38,1386fd62ef,,"coolant_temp_c: float = Field(ge=-40, le=140)"
-K0091,labs/obdlab/obdlab/schemas/payload.py,41,b5a6068ae8,,"calculated_engine_load_pct: float | None = Field(default=None, ge=0, le=100)"
-K0092,labs/obdlab/obdlab/schemas/payload.py,44,3618f8acf9,,"mass_airflow_gps: float | None = Field(default=None, ge=0, le=655.35)"
-K0093,labs/obdlab/obdlab/schemas/payload.py,47,f1e127b2d7,,"manifold_vacuum_kpa: float | None = Field(default=None, ge=0, le=255)"
-K0094,labs/obdlab/obdlab/schemas/payload.py,50,b780f445c8,,"shrtft1: float = Field(ge=-100.0, le=99.22)"
-K0095,labs/obdlab/obdlab/schemas/payload.py,54,aa9746090c,,"longft1: float = Field(ge=-100.0, le=99.22)"
-K0096,labs/obdlab/obdlab/schemas/payload.py,57,83763e2a05,,"shrtft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
-K0097,labs/obdlab/obdlab/schemas/payload.py,60,1f2f7ec0ea,,"longft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
-K0098,labs/obdlab/obdlab/schemas/payload.py,66,0f4d81ca06,,"normalized_obd_lambda: float | None = Field(ge=0.7, le=1.3)"
-K0100,labs/obdlab/obdlab/schemas/payload.py,84,47ba8a47f6,,"intake_air_temp_c: float | None = Field(default=None, ge=-40, le=140)"
-K0101,labs/obdlab/obdlab/schemas/payload.py,87,037f58c1cf,,"throttle_pos_pct: float | None = Field(default=None, ge=0, le=100)"
-K0102,labs/obdlab/obdlab/schemas/payload.py,90,17a97a0ecf,,"control_module_voltage_v: float | None = Field(default=None, ge=0, le=18)"
+K0089,labs/obdlab/obdlab/schemas/payload.py,34,0534e68e27,,"engine_rpm: int = Field(ge=0, le=8000)"
+K0090,labs/obdlab/obdlab/schemas/payload.py,37,1386fd62ef,,"coolant_temp_c: float = Field(ge=-40, le=140)"
+K0091,labs/obdlab/obdlab/schemas/payload.py,40,b5a6068ae8,,"calculated_engine_load_pct: float | None = Field(default=None, ge=0, le=100)"
+K0092,labs/obdlab/obdlab/schemas/payload.py,43,3618f8acf9,,"mass_airflow_gps: float | None = Field(default=None, ge=0, le=655.35)"
+K0093,labs/obdlab/obdlab/schemas/payload.py,46,f1e127b2d7,,"manifold_vacuum_kpa: float | None = Field(default=None, ge=0, le=255)"
+K0094,labs/obdlab/obdlab/schemas/payload.py,49,b780f445c8,,"shrtft1: float = Field(ge=-100.0, le=99.22)"
+K0095,labs/obdlab/obdlab/schemas/payload.py,53,aa9746090c,,"longft1: float = Field(ge=-100.0, le=99.22)"
+K0096,labs/obdlab/obdlab/schemas/payload.py,56,83763e2a05,,"shrtft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
+K0097,labs/obdlab/obdlab/schemas/payload.py,59,1f2f7ec0ea,,"longft2: float | None = Field(default=None, ge=-100.0, le=99.22)"
+K0098,labs/obdlab/obdlab/schemas/payload.py,65,0f4d81ca06,,"normalized_obd_lambda: float | None = Field(ge=0.7, le=1.3)"
+K0100,labs/obdlab/obdlab/schemas/payload.py,80,47ba8a47f6,,"intake_air_temp_c: float | None = Field(default=None, ge=-40, le=140)"
+K0101,labs/obdlab/obdlab/schemas/payload.py,83,037f58c1cf,,"throttle_pos_pct: float | None = Field(default=None, ge=0, le=100)"
+K0102,labs/obdlab/obdlab/schemas/payload.py,86,17a97a0ecf,,"control_module_voltage_v: float | None = Field(default=None, ge=0, le=18)"
 K0103,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,66ad7ff9f8,,"""ff_ect_warmup"": record.coolant_temp_c < 60,  # wiki: 02_freeze_frame_validity.md §2.3"
 K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,4c33fc427d,,"< -10,  # wiki: 06_ignition_misfire.md (ignition_advance_deg table)"
 K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,53d8468325,,return load_pct > 70 and rpm < 1500  # wiki: 02_freeze_frame_validity.md §2.2
@@ -729,5 +727,5 @@ K3851,apps/ui/app.py,950,a4bc53f5d6,,if score >= 0.80:  # wiki: §09_calibration
 K3852,apps/ui/app.py,952,3a37ee1e8b,,if score >= 0.50:  # wiki: §09_calibration_confidence CONCEPT_CONF_TIER
 K3853,labs/obdlab/obdlab/core/pid_ingestion_validator.py,28,517a28c549,,_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
 K3854,labs/obdlab/obdlab/core/pid_ingestion_validator.py,29,a20bf65ca9,,_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
-K3858,labs/obdlab/obdlab/core/o2_normalizer.py,37,c93b0d31df,,_PID_MIN_VOLTAGE      = 0.0    # SAE J1979 PID $14 byte A = 0
-K3859,labs/obdlab/obdlab/core/o2_normalizer.py,38,a886acaeed,,_PID_MAX_VOLTAGE      = 1.275  # SAE J1979 PID $14 byte A = 255 × 0.005 V
+K3858,labs/obdlab/obdlab/core/o2_normalizer.py,29,c93b0d31df,,_PID_MIN_VOLTAGE      = 0.0    # SAE J1979 PID $14 byte A = 0
+K3859,labs/obdlab/obdlab/core/o2_normalizer.py,30,a886acaeed,,_PID_MAX_VOLTAGE      = 1.275  # SAE J1979 PID $14 byte A = 255 × 0.005 V
