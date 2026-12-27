@@ -20,129 +20,19 @@ from pydantic import UUID4, BaseModel, Field, field_validator, model_validator
 
 from comlab.schemas.vocabulary import (
     DTC_REGEX,
-    AirMeteringStrategy,
     ChemicalSignature,
     DownstreamTrimRole,
     DTCRoutingTag,
     EngineStateBucket,
-    EuroEmissionCategory,
     FuelDeliveryType,
     FuelSystemStatus,
     HistoricalFaultContext,
     Horizon,
-    InductionType,
     Mode06MonitorState,
-    PrimaryLoadCalculation,
     SampleValidity,
     TrimAnalyticsGate,
-    UpstreamO2Type,
     VinConfidence,
 )
-
-
-class AirMeteringArchitecture(BaseModel):
-    """VIN-driven air metering topology. Consumed by OBDLab VE formula routing.
-
-    Source: lld: §3.2.
-    """
-
-    has_maf_sensor: bool  # lld: §3.2
-    has_map_sensor: bool  # lld: §3.2
-    primary_load_calculation: PrimaryLoadCalculation  # lld: §3.2
-
-
-class EmissionsConfiguration(BaseModel):
-    """VIN-driven emissions equipment inventory.
-
-    Source: lld: §3.2.
-    """
-
-    upstream_o2_type: UpstreamO2Type  # lld: §3.2
-    downstream_o2_present: bool  # lld: §3.2
-    downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772)
-    egr_equipped: bool  # lld: §3.2
-
-    has_catalyst: bool = True  # lld: §3.2 — near-universal
-
-    @model_validator(mode='after')
-    def _downstream_trim_role_implies_sensor(self) -> EmissionsConfiguration:
-        """downstream_trim_role != NONE requires downstream_o2_present=True.
-
-        lld: §10 — ERR-CONTRACT-003
-        """
-        if self.downstream_trim_role != DownstreamTrimRole.NONE and not self.downstream_o2_present:
-            raise ValueError(
-                f"downstream_trim_role={self.downstream_trim_role.value} requires "
-                "downstream_o2_present=True (ERR-CONTRACT-003)"
-            )
-        return self
-
-
-class VinDNA(BaseModel):
-    """VIN-resolved vehicle identity block. Mirror of DNALab output.
-
-    Every field is populated by DNALab; COMLab is a read-only consumer.
-
-    Source: lld: §3.2.
-    """
-
-    vin: str = Field(min_length=17, max_length=17, pattern=r"^[A-HJ-NPR-Z0-9]{17}$")  # lld: §3.2
-    make: str  # lld: §3.2
-    model: str  # lld: §3.2
-    model_year: int = Field(ge=1980, le=2099)  # lld: §3.2
-    engine_displacement_liters: float = Field(gt=0, le=10.0)  # lld: §3.2
-    cylinder_count: int = Field(ge=2, le=12)  # lld: §3.2
-    number_of_banks: int = Field(ge=1, le=2)  # lld: §3.2
-    induction_type: InductionType  # lld: §3.2
-    fuel_delivery_type: FuelDeliveryType  # lld: §3.2
-    air_metering_architecture: AirMeteringArchitecture  # lld: §3.2
-    air_metering_strategy: AirMeteringStrategy  # lld: §3.2
-    emissions: EmissionsConfiguration  # lld: §3.2
-    euro_emission_category: EuroEmissionCategory  # lld: §3.2
-    stress_idle_rpm_target: int = Field(ge=2800, le=5000)  # lld: §3.2; = VINLab stress_rpm STRESS_MIN/STRESS_MAX (T-AUD-127)
-    rated_rpm: int | None = Field(default=None, ge=1500, le=12000)  # lld: §3.2
-    confidence: VinConfidence  # lld: §3.2
-    resolved_horizon: Horizon  # lld: §3.2 — pre-computed by DNALab per NewArchPlan §2
-
-    @model_validator(mode='after')
-    def _air_metering_consistency(self) -> VinDNA:
-        """ERR-CONTRACT-002: air_metering_strategy must be consistent with
-        air_metering_architecture sensor booleans.  # lld: §10
-        """
-        strategy = self.air_metering_strategy
-        arch = self.air_metering_architecture
-        if strategy == AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK:
-            if not arch.has_maf_sensor or not arch.has_map_sensor:
-                raise ValueError(
-                    "air_metering_strategy=DUAL_MAF_MAP_CROSSCHECK requires "
-                    "has_maf_sensor=True and has_map_sensor=True (ERR-CONTRACT-002)"
-                )
-        elif strategy == AirMeteringStrategy.MAF_ONLY:
-            if not arch.has_maf_sensor:
-                raise ValueError(
-                    "air_metering_strategy=MAF_ONLY requires has_maf_sensor=True "
-                    "(ERR-CONTRACT-002)"
-                )
-        elif strategy == AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY:
-            if not arch.has_map_sensor:
-                raise ValueError(
-                    "air_metering_strategy=MAP_ONLY_SPEED_DENSITY requires "
-                    "has_map_sensor=True (ERR-CONTRACT-002)"
-                )
-        return self
-
-
-class VehicleDNA(BaseModel):
-    """Top-level vehicle identity payload. Mirror of DNALab output.
-
-    Source: lld: §3.2.
-    """
-
-    session_id: UUID4  # lld: §3.2
-    timestamp: datetime  # lld: §3.2
-    schema_version: str = Field(pattern=r"^\d+\.\d+$")  # lld: §3.2
-    vin_dna: VinDNA  # lld: §3.2
-    symptom_dna: dict | None = None  # lld: §3.2 — back-compat; new code reads top-level
 
 
 class SessionMetadata(BaseModel):
@@ -484,9 +374,6 @@ class OrchestratorInboundRequest(BaseModel):
     """
 
     metadata: SessionMetadata
-    vehicle_dna: VehicleDNA | None = None
-    # SEMANTIC_CONTRACT §4.3 / HLD §7.1 / LLD §3.2: the binding inbound slice that replaces ``metadata``.
-    # A request may send it instead of ``metadata``; _metadata_from_vehicle_dna derives ``metadata`` from it.
     gas_lab_output: GasLabPayload | None = None  # T-COMA-2: None only for a will_not_start session
     obd_live_data: OBDLiveDataPayload | None = None
     dtc_lab_output: DTCLabPayload | None = None
@@ -494,45 +381,9 @@ class OrchestratorInboundRequest(BaseModel):
     downstream_trim_role: DownstreamTrimRole = Field(default=DownstreamTrimRole.NONE)  # lld: §3.2 — no wiki source (cited O2_MODEL_STRATEGY.md does not exist; T-AUD-772); populated by T-FX-10
     has_catalyst: bool = True  # lld: §3.2 — wiki: 02_lab_input_contract.md (has_catalyst row); populated by T-FX-11
     downstream_o2_present: bool | None = None
-    # T-AUD-1000 — additive; None falls back to vehicle_dna.vin_dna.emissions.downstream_o2_present or False.
+    # T-AUD-1000 — additive; None reads as False.
     # consumer: comlab/core/fault_atlas_router.py:FaultAtlasRouter.route -> PowerLossAnalytics.compute
     user_input_echo_audit: UserInputEchoAudit | None = None  # lld: §3.2 -- pass-through from assembler
-
-    @model_validator(mode="before")
-    @classmethod
-    def _metadata_from_vehicle_dna(cls, data: Any) -> Any:
-        """Derive ``metadata`` from ``vehicle_dna`` (SEMANTIC_CONTRACT §4.3: vehicle_dna replaces metadata).
-
-        One of the two is sent, never both (ERR-CONTRACT-001). The top-level ``symptom_dna``, ``has_catalyst`` and
-        ``downstream_trim_role`` win when the request sets them; otherwise they come from ``vehicle_dna``.
-        """
-        if not isinstance(data, dict) or data.get("vehicle_dna") is None:
-            return data
-        if data.get("metadata") is not None:
-            raise ValueError("send vehicle_dna or metadata, not both (SEMANTIC_CONTRACT §4.3; ERR-CONTRACT-001)")
-        vd = VehicleDNA.model_validate(data["vehicle_dna"])
-        vin = vd.vin_dna
-        out = dict(data)
-        out["vehicle_dna"] = vd
-        out["metadata"] = SessionMetadata(
-            session_id=vd.session_id,
-            vin_dna_string=vin.vin,
-            resolved_horizon=vin.resolved_horizon.value,
-            cylinder_count=vin.cylinder_count,
-            schema_version=vd.schema_version,
-            vin_confidence=vin.confidence,
-            fuel_delivery_type=vin.fuel_delivery_type,  # consumer: registry/integration_shim.py::_hardware_gate
-            # T-AUD-393: a NONE-confidence decode's litres are invented, as composition.py::_build_metadata rules.
-            engine_displacement_liters=vin.engine_displacement_liters if vin.confidence != VinConfidence.NONE else None,
-            # T-AUD-407: VinDNA validates it to [2, 12]; a NONE-confidence decode is unknown (Codex finding 2).
-            cylinder_count_decoded=vin.cylinder_count if vin.confidence != VinConfidence.NONE else None,
-        )
-        if not out.get("symptom_dna") and vd.symptom_dna:
-            out["symptom_dna"] = vd.symptom_dna
-        out.setdefault("has_catalyst", vin.emissions.has_catalyst)
-        out.setdefault("downstream_trim_role", vin.emissions.downstream_trim_role)
-        # consumer: perception_contradiction O2-health verdict qualification (T-FX-9)
-        return out
 
     @model_validator(mode="after")
     def _gas_required_unless_non_starter(self) -> "OrchestratorInboundRequest":
@@ -541,19 +392,4 @@ class OrchestratorInboundRequest(BaseModel):
             env = self.symptom_dna.get("environmental_conditions") or {}
             if env.get("engine_state") != "will_not_start":
                 raise ValueError("gas_lab_output is required unless engine_state is will_not_start")
-        return self
-
-    @model_validator(mode="after")
-    def _downstream_o2_consistent_with_vehicle_dna(self) -> "OrchestratorInboundRequest":
-        """Fail closed when explicit downstream_o2_present contradicts vehicle_dna (T-AUD-1000; ERR-CONTRACT-002)."""
-        if (
-            self.vehicle_dna is not None
-            and self.downstream_o2_present is not None
-            and self.downstream_o2_present != self.vehicle_dna.vin_dna.emissions.downstream_o2_present
-        ):
-            raise ValueError(
-                f"downstream_o2_present={self.downstream_o2_present} conflicts with "
-                f"vehicle_dna.vin_dna.emissions.downstream_o2_present="
-                f"{self.vehicle_dna.vin_dna.emissions.downstream_o2_present} (ERR-CONTRACT-002)"
-            )
         return self

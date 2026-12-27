@@ -19,17 +19,7 @@ import pytest
 from pydantic import ValidationError
 
 from comlab.core.lab_pipeline_aggregator import AggregatorAbort, LabPipelineAggregator
-from comlab.schemas.ingestion import OrchestratorInboundRequest, VinDNA
-from comlab.schemas.vocabulary import (
-    AirMeteringStrategy,
-    EuroEmissionCategory,
-    FuelDeliveryType,
-    Horizon,
-    InductionType,
-    PrimaryLoadCalculation,
-    UpstreamO2Type,
-    VinConfidence,
-)
+from comlab.schemas.ingestion import OrchestratorInboundRequest
 
 
 # ---------------------------------------------------------------------------
@@ -161,94 +151,6 @@ class TestErrContract001:
         agg = LabPipelineAggregator()
         result = agg.validate_payload(payload)
         assert result is not None
-
-
-# ===================================================================
-# ERR-CONTRACT-002 — cross-field consistency
-# ===================================================================
-class TestErrContract002:
-    """Air-metering consistency gate (LLD §10).
-
-    The ``_air_metering_consistency`` model_validator on VinDNA rejects
-    mismatched air_metering_strategy ↔ AirMeteringArchitecture booleans.
-    """
-
-    @staticmethod
-    def _valid_vin_dna_dict() -> dict:
-        """Return a minimal valid VinDNA dict for consistency tests."""
-        return {
-            "vin": "1FA6P8CF0HXXXXXXX",
-            "make": "Ford",
-            "model": "Mustang",
-            "model_year": 2020,
-            "engine_displacement_liters": 5.0,
-            "cylinder_count": 8,
-            "number_of_banks": 2,
-            "induction_type": InductionType.NATURALLY_ASPIRATED,
-            "fuel_delivery_type": FuelDeliveryType.PORT_INJECTION,
-            "air_metering_architecture": {
-                "has_maf_sensor": True,
-                "has_map_sensor": True,
-                "primary_load_calculation": PrimaryLoadCalculation.HYBRID_MAF_MAP,
-            },
-            "air_metering_strategy": AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
-            "emissions": {
-                "upstream_o2_type": UpstreamO2Type.WIDEBAND_AFR,
-                "downstream_o2_present": True,
-                "egr_equipped": True,
-                "has_catalyst": True,
-            },
-            "euro_emission_category": EuroEmissionCategory.EURO_6,
-            "stress_idle_rpm_target": 3500,
-            "confidence": VinConfidence.HIGH,
-            "resolved_horizon": Horizon.MODERN,
-        }
-
-    def test_maf_only_missing_maf_sensor_raises(self) -> None:
-        """ERR-CONTRACT-002: MAF_ONLY strategy with has_maf_sensor=False."""
-        data = self._valid_vin_dna_dict()
-        data["air_metering_strategy"] = AirMeteringStrategy.MAF_ONLY
-        data["air_metering_architecture"]["has_maf_sensor"] = False
-        data["air_metering_architecture"]["has_map_sensor"] = True
-        data["air_metering_architecture"]["primary_load_calculation"] = (
-            PrimaryLoadCalculation.MAF_ONLY
-        )
-
-        with pytest.raises(ValidationError) as exc_info:
-            VinDNA.model_validate(data)
-
-        assert "ERR-CONTRACT-002" in str(exc_info.value)
-
-    def test_map_only_missing_map_sensor_raises(self) -> None:
-        """ERR-CONTRACT-002: MAP_ONLY_SPEED_DENSITY with has_map_sensor=False."""
-        data = self._valid_vin_dna_dict()
-        data["air_metering_strategy"] = AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY
-        data["air_metering_architecture"]["has_maf_sensor"] = True
-        data["air_metering_architecture"]["has_map_sensor"] = False
-        data["air_metering_architecture"]["primary_load_calculation"] = (
-            PrimaryLoadCalculation.MAP_ONLY
-        )
-
-        with pytest.raises(ValidationError) as exc_info:
-            VinDNA.model_validate(data)
-
-        assert "ERR-CONTRACT-002" in str(exc_info.value)
-
-    def test_dual_crosscheck_missing_maf_raises(self) -> None:
-        """ERR-CONTRACT-002: DUAL_MAF_MAP_CROSSCHECK with has_maf_sensor=False."""
-        data = self._valid_vin_dna_dict()
-        data["air_metering_architecture"]["has_maf_sensor"] = False
-
-        with pytest.raises(ValidationError) as exc_info:
-            VinDNA.model_validate(data)
-
-        assert "ERR-CONTRACT-002" in str(exc_info.value)
-
-    def test_consistent_config_accepted(self) -> None:
-        """ERR-CONTRACT-002: valid VinDNA with consistent config accepted."""
-        data = self._valid_vin_dna_dict()
-        result = VinDNA.model_validate(data)
-        assert result.air_metering_strategy == AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK
 
 
 # ===================================================================

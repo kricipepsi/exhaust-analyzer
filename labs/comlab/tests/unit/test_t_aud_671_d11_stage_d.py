@@ -38,18 +38,3 @@ def test_route_reports_stage_d_kinetic_power_loss() -> None:
     assert expected == 19.4
     result = LabPipelineAggregator().process(_request())
     assert result.performance_analytics.kinetic_power_loss_pct == expected
-
-
-def test_vehicle_dna_request_reaches_stage_d() -> None:
-    """The vehicle_dna inbound shape feeds downstream_o2_present to Stage D. Kills: a wrong emissions path raises."""
-    from .test_t_aud_4l_inbound_vehicle_dna import VIN_DNA, _vehicle_dna
-
-    request = OrchestratorInboundRequest.model_validate({
-        "vehicle_dna": _vehicle_dna(vin_dna={**VIN_DNA, "cylinder_count": _CYLINDERS}),
-        "gas_lab_output": {**mock_gas_lab.warm_idle_baseline(), **_GAS},
-        "obd_live_data": mock_obd_lab.warm_idle_baseline(),
-        "dtc_lab_output": mock_dtc_lab.no_codes(),
-    })
-    assert request.vehicle_dna is not None and request.vehicle_dna.vin_dna.emissions.downstream_o2_present
-    result = LabPipelineAggregator().process(request)
-    assert result.performance_analytics.kinetic_power_loss_pct == 19.4
