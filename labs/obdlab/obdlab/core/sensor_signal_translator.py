@@ -14,7 +14,6 @@ but step [6] still runs to populate the trim_analytics_gate.
 """
 
 import logging
-import math
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +24,7 @@ from obdlab.core.pid_ingestion_validator import PIDIngestionValidator
 from obdlab.core.semantic_consistency_checker import SemanticConsistencyChecker
 from obdlab.core.state_bucketing import compute_bucket
 from obdlab.core.trim_vector_aggregator import TrimVectorAggregator
-from obdlab.schemas.dna_view import O2SensorType, ObdLabDnaView
+from obdlab.schemas.dna_view import ObdLabDnaView
 from obdlab.schemas.payload import OBDLivePayload
 from obdlab.schemas.vocabulary import (
     O2FailureMode,
@@ -136,32 +135,14 @@ class SensorSignalTranslator:
         # [5] Trim vector aggregation (§12) — frozen if thermal gate triggered
         if analytics_frozen:
             total_trim = 0.0
-            total_trim_b2 = None  # wiki: §12.1 — frozen, no bank-2 computation
-            per_bank_trim_delta = None
         else:
-            total_trim, total_trim_b2, per_bank_trim_delta = TrimVectorAggregator.aggregate(sanitized)
+            total_trim = TrimVectorAggregator.aggregate(sanitized)
 
         # [6] Analytics preconditions (§9) — always runs
         trim_gate = self._analytics.evaluate(
             sanitized,
             semantic_gates_passed=(len(gates_passed) == 3),
         )
-
-        # Compute lambda_perception_delta under the Q4 guard
-        lambda_perception_delta = None
-        if dna_view is not None and dna_view.upstream_o2_type == O2SensorType.WIDEBAND_LINEAR:
-            cmd_lambda = sanitized.get("commanded_equivalence_ratio")
-            if cmd_lambda is not None and normalized_lambda is not None:
-                # bool is not a measurement; NaN/inf poison the delta (T-AUD-674 D12)
-                if isinstance(cmd_lambda, bool) or not isinstance(cmd_lambda, (int, float)):
-                    raise PIDValidationError(
-                        f"commanded_equivalence_ratio must be numeric, got {type(cmd_lambda).__name__}"
-                    )
-                if isinstance(cmd_lambda, float) and not math.isfinite(cmd_lambda):
-                    raise PIDValidationError(
-                        f"commanded_equivalence_ratio must be finite, got {cmd_lambda}"
-                    )
-                lambda_perception_delta = normalized_lambda - cmd_lambda
 
         # Assemble OBDLivePayload (§5)
         number_of_banks = sanitized.get("number_of_banks", 1)
@@ -179,10 +160,7 @@ class SensorSignalTranslator:
             shrtft2=sanitized.get("shrtft2") if number_of_banks == 2 else None,
             longft2=sanitized.get("longft2") if number_of_banks == 2 else None,
             total_trim_correction_delta=total_trim,
-            total_trim_correction_delta_b2=total_trim_b2,
-            per_bank_trim_delta=per_bank_trim_delta,
             normalized_obd_lambda=normalized_lambda,
-            lambda_perception_delta=lambda_perception_delta,
             o2_normalization_mode=o2_normalization_mode,
             trim_analytics_gate=trim_gate,
             o2_failure_mode=o2_failure_mode_result,

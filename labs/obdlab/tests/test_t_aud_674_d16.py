@@ -12,13 +12,11 @@ from obdlab.core.trim_vector_aggregator import TrimVectorAggregator
 
 
 def test_int_bank2_trims_give_float() -> None:
-    b1, b2, delta = TrimVectorAggregator.aggregate(
+    b1 = TrimVectorAggregator.aggregate(
         {"shrtft1": 1, "longft1": 2, "number_of_banks": 2, "shrtft2": 3, "longft2": 4}
     )
     assert type(b1) is float
-    assert type(b2) is float
-    assert type(delta) is float
-    assert (b1, b2, delta) == (3.0, 7.0, -4.0)
+    assert b1 == 3.0
 
 
 @pytest.mark.parametrize("bad", [True, float("nan")])

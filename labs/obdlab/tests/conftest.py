@@ -39,9 +39,6 @@ def is_default_shape(payload: OBDLivePayload) -> bool:
         payload.o2_failure_mode == O2FailureMode.NO_FAULT
         and payload.normalized_obd_lambda is None
         and payload.total_trim_correction_delta == 0.0
-        and payload.total_trim_correction_delta_b2 is None
-        and payload.per_bank_trim_delta is None
-        and payload.lambda_perception_delta is None
     )
 
 
@@ -88,15 +85,6 @@ def is_signal_bearing(row: dict[str, str]) -> bool:
     # Values inside this zone map to 0.45V (stoich) → no channel moves.
     obd_lambda = _parse_float(row.get("obd_lambda", ""))
     if obd_lambda is not None and (obd_lambda < 0.99 or obd_lambda > 1.01):
-        return True
-
-    # Bank-2 signal: bank-2 trims present on a dual-bank configuration
-    stft2 = _parse_float(row.get("shrtft2", ""))
-    ltft2 = _parse_float(row.get("longft2", ""))
-    n_banks = row.get("number_of_banks", "1").strip()
-    if n_banks == "2" and (
-        (stft2 is not None and stft2 != 0.0) or (ltft2 is not None and ltft2 != 0.0)
-    ):
         return True
 
     return False
@@ -245,17 +233,5 @@ def channel_moved_for_box(payload: Any, box_sig: str) -> bool:
         return bool(payload.o2_failure_mode == O2FailureMode.STUCK_LEAN)
     if box_sig == "o2_stuck_rich":
         return bool(payload.o2_failure_mode == O2FailureMode.STUCK_RICH)
-    if box_sig == "lambda_delta_rich":
-        return bool(
-            payload.lambda_perception_delta is not None
-            and payload.lambda_perception_delta < 0
-        )
-    if box_sig == "lambda_delta_lean":
-        return bool(
-            payload.lambda_perception_delta is not None
-            and payload.lambda_perception_delta > 0
-        )
-    if box_sig == "bank_asym":
-        return bool(payload.per_bank_trim_delta is not None)
     return False
 

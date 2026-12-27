@@ -10,12 +10,10 @@ from obdlab.core.trim_vector_aggregator import TrimVectorAggregator
 # ==================================================================
 
 def test_one_bank_aggregation():
-    """shrtft1 + longft1 with number_of_banks == 1 returns (bank1, None, None)."""
+    """shrtft1 + longft1 with number_of_banks == 1 returns bank1."""
     pids = {"shrtft1": -10.0, "longft1": -25.0, "number_of_banks": 1}
-    bank1, bank2, delta = TrimVectorAggregator.aggregate(pids)
+    bank1 = TrimVectorAggregator.aggregate(pids)
     assert bank1 == -35.0
-    assert bank2 is None
-    assert delta is None
 
 
 # ==================================================================
@@ -23,16 +21,14 @@ def test_one_bank_aggregation():
 # ==================================================================
 
 def test_two_bank_aggregation():
-    """All four trim fields summed per-bank when number_of_banks == 2."""
+    """Only the bank-1 trims are summed when number_of_banks == 2."""
     pids = {
         "shrtft1": -10.0, "longft1": -25.0,
         "shrtft2": 5.0, "longft2": -10.0,
         "number_of_banks": 2,
     }
-    bank1, bank2, delta = TrimVectorAggregator.aggregate(pids)
+    bank1 = TrimVectorAggregator.aggregate(pids)
     assert bank1 == -35.0  # wiki: §12.1 — shrtft1 + longft1
-    assert bank2 == -5.0   # wiki: §12.1 — shrtft2 + longft2
-    assert delta == -30.0   # bank1 (-35.0) - bank2 (-5.0)
 
 
 # ==================================================================
@@ -42,10 +38,8 @@ def test_two_bank_aggregation():
 def test_bank2_none_ignored_when_banks_1():
     """Bank-2 None fields are ignored when number_of_banks == 1."""
     pids = {"shrtft1": 8.5, "longft1": 3.2, "number_of_banks": 1}
-    bank1, bank2, delta = TrimVectorAggregator.aggregate(pids)
+    bank1 = TrimVectorAggregator.aggregate(pids)
     assert bank1 == 11.7
-    assert bank2 is None
-    assert delta is None
 
 
 # ==================================================================

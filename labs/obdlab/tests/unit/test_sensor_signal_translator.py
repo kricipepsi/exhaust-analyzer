@@ -156,12 +156,10 @@ def test_frozen_payload_has_no_lambda(translator):
     inp = _warm_idle_input(
         coolant_temp_c=40.0,
         pid_wideband_equivalence_ratio=1.0,
-        commanded_equivalence_ratio=1.0,
     )
     payload = translator.translate(inp, dna)
     assert payload.rpm_state_bucket == RpmStateBucket.COLD_OPEN_LOOP_INVALID
     assert payload.normalized_obd_lambda is None
-    assert payload.lambda_perception_delta is None
 
 
 def test_cold_engine_ect_74_degrees(translator):
@@ -195,9 +193,8 @@ def test_2_bank_payload(translator):
 
     assert payload.shrtft2 == -8.0
     assert payload.longft2 == -12.0
-    # TFT = bank1 only; bank2 separate per §12.1
+    # TFT = bank1 only per §12.1
     assert payload.total_trim_correction_delta == pytest.approx(-8.0)
-    assert payload.total_trim_correction_delta_b2 == pytest.approx(-20.0)
 
 
 def test_1_bank_bank2_fields_null(translator):

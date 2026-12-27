@@ -34,8 +34,6 @@ _BASELINE: dict[str, Any] = {
 _BOX_META: dict[str, dict[str, Any]] = {
     "o2_stuck_lean": {"upstream_o2_type": "NARROWBAND_0_TO_1V"},
     "o2_stuck_rich": {"upstream_o2_type": "NARROWBAND_0_TO_1V"},
-    "lambda_delta_rich": {"upstream_o2_type": "WIDEBAND_LINEAR"},
-    "lambda_delta_lean": {"upstream_o2_type": "WIDEBAND_LINEAR"},
     "ve_idle_collapse": {"air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK"},
 }
 
@@ -131,8 +129,7 @@ def test_boundary_channel_move_rate() -> None:
     # Gated boxes: well-calibrated, geometric oracle applies.  Must pass ≥95%.
     # Characterization boxes: approximate (VE) or complex (bank_asym) —
     # reported but not gated.
-    _gated = {"trim_positive", "trim_negative", "o2_stuck_lean", "o2_stuck_rich",
-              "lambda_delta_rich", "lambda_delta_lean"}
+    _gated = {"trim_positive", "trim_negative", "o2_stuck_lean", "o2_stuck_rich"}
     gated_interior = sum(per_box[s]["interior"] for s in _gated)
     gated_moved = sum(per_box[s]["moved"] for s in _gated)
     gated_rate = (gated_moved / gated_interior * 100) if gated_interior > 0 else 100.0

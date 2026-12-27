@@ -1,8 +1,6 @@
 """OBDLivePayload Pydantic model per OBDLab_KG_Wiki.md §5 / SEMANTIC_CONTRACT.md §4.4.
 
-Canonical fields (15 original + total_trim_correction_delta_b2 per T-FX-1
-+ lambda_perception_delta per T-OBDV2-ECU-PERCEPT-1 + per_bank_trim_delta per T-OBDV2-BANK-ASYM-1
-+ 2 analytics fields per T-OBD-WIRE-1 + intake_air_temp_c & throttle_pos_pct per T-OBDV2-7
+Canonical fields (15 original + 2 analytics fields per T-OBD-WIRE-1 + intake_air_temp_c & throttle_pos_pct per T-OBDV2-7
 + control_module_voltage_v per T-OBDV2-8 + per_cylinder_misfire_counts per T-OBDV2-9
 + ltft_cell_vector per T-OBDV2-11).
 All internally-computed analytics are emitted. COMLab's OBDLiveDataPayload mirror has no field named
@@ -65,17 +63,8 @@ class OBDLivePayload(BaseModel):
     total_trim_correction_delta: float
     # wiki: §5 / §12 — shrtft1 + longft1 (Bank 1 only)
 
-    total_trim_correction_delta_b2: float | None = None
-    # wiki: §5 / §12 — shrtft2 + longft2 (Bank 2); null when number_of_banks != 2
-
-    per_bank_trim_delta: float | None = None
-    # wiki: §5 / §12.1 — signed total_trim_correction_delta (B1) - total_trim_correction_delta_b2 (B2); null when single-bank
-
     normalized_obd_lambda: float | None = Field(ge=0.7, le=1.3)
     # wiki: §5 / §11 — unified lambda scalar; None when analytics are frozen (§4.1)
-
-    lambda_perception_delta: float | None = None
-    # perception delta = normalized_obd_lambda - commanded_lambda (PID 0x44); null when not wideband/0x44
 
     o2_normalization_mode: O2NormalizationMode | None = None
     # wiki: §6.3 / §11 — O2 normalisation mode; None when analytics are frozen (§4.1)

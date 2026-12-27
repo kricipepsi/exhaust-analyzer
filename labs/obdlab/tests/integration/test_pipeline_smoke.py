@@ -93,7 +93,6 @@ def test_smoke_2_bank_v_engine(translator, dna_high):
     assert payload.shrtft2 == -8.0
     assert payload.longft2 == -12.0
     assert payload.total_trim_correction_delta == pytest.approx(-8.0)
-    assert payload.total_trim_correction_delta_b2 == pytest.approx(-20.0)
 
 
 # ── smoke: STRESS_IDLE with wideband O2 ────────────────────────────────

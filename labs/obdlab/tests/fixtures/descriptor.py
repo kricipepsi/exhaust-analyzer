@@ -59,38 +59,6 @@ _BOX_DEFS: list[dict[str, Any]] = [
         "src": "obdlab/core/o2_normalizer.py:129-135",
         "dna": {"upstream_o2_type": "NARROWBAND_0_TO_1V"},
     },
-    # -- Lambda perception delta boxes (wideband) --
-    {
-        "sig": "lambda_delta_rich",
-        "dims": {"pid_wideband_equivalence_ratio": (0.7, 0.949)},
-        "channel": "lambda_perception_delta",
-        "default": None,
-        "predicate": "< 0",
-        "src": "obdlab/core/sensor_signal_translator.py:172-180",
-        "dna": {"upstream_o2_type": "WIDEBAND_LINEAR"},
-    },
-    {
-        "sig": "lambda_delta_lean",
-        "dims": {"pid_wideband_equivalence_ratio": (1.051, 1.3)},
-        "channel": "lambda_perception_delta",
-        "default": None,
-        "predicate": "> 0",
-        "src": "obdlab/core/sensor_signal_translator.py:172-180",
-        "dna": {"upstream_o2_type": "WIDEBAND_LINEAR"},
-    },
-    # -- Bank asymmetry box --
-    {
-        "sig": "bank_asym",
-        "dims": {
-            "shrtft1": (10.0, 99.22),
-            "shrtft2": (-100.0, -10.0),
-            "number_of_banks": (2, 2),
-        },
-        "channel": "per_bank_trim_delta",
-        "default": None,
-        "predicate": "is not None",
-        "src": "obdlab/core/trim_vector_aggregator.py:44-66",
-    },
 ]
 
 # ---------------------------------------------------------------------------
@@ -213,8 +181,6 @@ def _build_args(row: dict[str, Any]) -> tuple[dict[str, Any], ObdLabDnaView | No
     wb_eq = _coerce_float(row.get("pid_wideband_equivalence_ratio"))
     if wb_eq is not None:
         raw["pid_wideband_equivalence_ratio"] = wb_eq
-        # Set commanded_equivalence_ratio for lambda_perception_delta
-        raw["commanded_equivalence_ratio"] = 1.0
 
     # Supplementary
     raw["fuel_sys_status"] = str(row.get("fuel_sys_status", "CL"))
