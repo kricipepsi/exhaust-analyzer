@@ -310,7 +310,6 @@ _CHEMISTRY_FAMILY_HINTS: dict[ChemistryState, frozenset[FaultFamily]] = {
     ChemistryState.O2_SENSOR_BIASED_LOW: frozenset({FaultFamily.SENSOR_FAULT}),
     ChemistryState.O2_SENSOR_BIASED_HIGH: frozenset({FaultFamily.SENSOR_FAULT}),
     ChemistryState.WORN_ENGINE: frozenset({FaultFamily.MECHANICAL_WEAR}),
-    ChemistryState.FLAT_CAMSHAFT: frozenset({FaultFamily.MECHANICAL_WEAR}),
     ChemistryState.WORN_VALVE_SEALS: frozenset({FaultFamily.MECHANICAL_WEAR}),
     ChemistryState.WORN_PISTON_RINGS: frozenset({FaultFamily.MECHANICAL_WEAR}),
 }
@@ -1541,7 +1540,7 @@ def _zero_trims_alone(rule: Rule, obs: _Observation) -> bool:
 
 # T-AUD-1103: gas states whose bands fit several fault families, so the state names no fault by itself. A state of one
 # family (GDI_HPFP_INTERNAL_SEAL_LEAK, CATALYST_OVERWHELMED) does name it.
-_SHARED_GAS_STATES = frozenset({ChemistryState.TIMING_RETARDED, ChemistryState.POA_SIGNATURE})
+_SHARED_GAS_STATES = frozenset({ChemistryState.POA_SIGNATURE})
 
 
 def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
@@ -1560,7 +1559,7 @@ def _lone_weak_row(rule: Rule, obs: _Observation) -> bool:
 
 
 def _strict_support(rule: Rule, obs: _Observation) -> bool:
-    """F-C1-1 (T-COMA-6): on NORMAL_OPERATION or FLAT_CAMSHAFT chemistry, does the rule have enough support to fire?
+    """F-C1-1 (T-COMA-6): on NORMAL_OPERATION chemistry, does the rule have enough support to fire?
 
     On any other chemistry state only a lone weak row or zero trims alone are too little (T-AUD-1096, T-AUD-1099).
     True for a rule whose rows are all GATING.
@@ -1571,7 +1570,7 @@ def _strict_support(rule: Rule, obs: _Observation) -> bool:
     gas is not evidence against it and a satisfied non-chemistry GATING row plus one satisfied non-GATING row is also
     enough support.
     """
-    if obs.chemistry_state not in (ChemistryState.NORMAL_OPERATION, ChemistryState.FLAT_CAMSHAFT):  # T-AUD-590: FLAT_CAMSHAFT gas is the healthy window
+    if obs.chemistry_state is not ChemistryState.NORMAL_OPERATION:
         return not (_lone_weak_row(rule, obs) or _zero_trims_alone(rule, obs))
     # T-AUD-1110: P0606 (EF-004's GATING row) is the ECU reporting its own internal fault; healthy gas does not contradict it
     if rule.rule_id == "EF-004":

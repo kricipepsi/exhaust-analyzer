@@ -13,7 +13,7 @@ from registry.integration_shim import RegistryV2Router
 _NAME = "The readings match no known fault or healthy pattern"
 
 
-def _verdict(state="TIMING_RETARDED", **dtc):
+def _verdict(state="UNCLASSIFIED", **dtc):
     payload = {
         "gas_lab_output": {"chemical_state": state, "sample_validity": "VALID", "gas_hc": 25.0, "gas_co2": 14.8},
         "dtc_lab_output": dtc,

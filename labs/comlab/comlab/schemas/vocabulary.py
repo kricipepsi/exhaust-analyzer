@@ -244,7 +244,7 @@ class FaultFamily(StrEnum):
 
 
 class ChemicalSignature(StrEnum):
-    """37 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
+    """35 canonical chemical fingerprints emitted by GASLab in ``chemical_state``.
 
     COMLab consumes these as opaque labels and routes through the fault registry
     per the DTC reverse-lookup table in DTC_VOCABULARY.md §13.
@@ -268,11 +268,9 @@ class ChemicalSignature(StrEnum):
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"  # raw fuel hitting cat — misfire upstream
     SAMPLE_INVALID = "SAMPLE_INVALID"  # CO+CO2+O2 not in [14,18]% — probe leak or analyzer fault
     TIMING_OVER_ADVANCED = "TIMING_OVER_ADVANCED"  # excessive spark advance — high NOx, knock risk
-    TIMING_RETARDED = "TIMING_RETARDED"  # insufficient spark advance — high HC, low power
     O2_SENSOR_BIASED_LOW = "O2_SENSOR_BIASED_LOW"  # sensor reads artificially lean — e.g. air-reference-side silicone poisoning
     O2_SENSOR_BIASED_HIGH = "O2_SENSOR_BIASED_HIGH"  # sensor reads artificially rich
     WORN_ENGINE = "WORN_ENGINE"  # rings/bore/valve guide wear — POA + low compression
-    FLAT_CAMSHAFT = "FLAT_CAMSHAFT"  # worn cam lobe — reduced valve lift, misfire under load
     GDI_INTAKE_VALVE_CARBON = "GDI_INTAKE_VALVE_CARBON"  # carbon buildup on intake valves — GDI only
     VACUUM_REGULATOR_DIAPHRAGM_RUPTURE = "VACUUM_REGULATOR_DIAPHRAGM_RUPTURE"  # FPR diaphragm — raw fuel into manifold
     GDI_HPFP_INTERNAL_SEAL_LEAK = "GDI_HPFP_INTERNAL_SEAL_LEAK"  # HPFP seal — fuel in oil, P2196

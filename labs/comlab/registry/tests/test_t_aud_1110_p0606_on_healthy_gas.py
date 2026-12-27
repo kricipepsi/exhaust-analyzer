@@ -22,9 +22,9 @@ def _score(rule, state, dtcs, pending=()):
     )
 
 
-@pytest.mark.parametrize("state", ["NORMAL_OPERATION", "FLAT_CAMSHAFT", "RICH_MIXTURE"])
+@pytest.mark.parametrize("state", ["NORMAL_OPERATION", "RICH_MIXTURE"])
 def test_p0606_fires_alone(rules, state) -> None:
-    """NEW on the two healthy-window states, PIN on any other gas."""
+    """NEW on the healthy-window state, PIN on any other gas."""
     assert _score(rules["EF-004"], state, ["P0606"]) == pytest.approx(0.85)
 
 

@@ -214,15 +214,9 @@
     {
       "rule_id": "EF-004",
       "fault_family": "ecu_fault",
-      "description": "ECU internal fault \u2014 DTC-driven: ECU has logged an internal hardware or software fault (P0600-P0699 range, ECU_INTERNAL_HISTORY). These are processor, memory, or calibration integrity faults detected by the ECU's own self-diagnostics. TIMING_RETARDED chemistry may appear as a secondary symptom when the ECU limits ignition timing in response to the internal fault (~10 ecu_fault cases produce this chemistry in the curated corpus). No OBD gate \u2014 the ECU internal DTC alone gates this rule. This is the only ecu_fault rule that carries a chemistry evidence slot (TIMING_RETARDED SUGGESTIVE), closing the Tier B gap for ecu_fault",
+      "description": "ECU internal fault \u2014 DTC-driven: ECU has logged an internal hardware or software fault (P0600-P0699 range, ECU_INTERNAL_HISTORY). These are processor, memory, or calibration integrity faults detected by the ECU's own self-diagnostics. No OBD gate \u2014 the ECU internal DTC alone gates this rule",
       "display_name": "Engine control unit internal fault",
-      "chemistry_evidence": [
-        {
-          "state": "TIMING_RETARDED",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
+      "chemistry_evidence": [],
       "obd_evidence": [],
       "dtc_evidence": [
         {

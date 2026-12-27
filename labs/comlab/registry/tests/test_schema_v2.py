@@ -21,8 +21,8 @@ from registry.schema_v2 import (
 
 
 def test_chemistry_state_count():
-    """Mirror must have all 36 GASLab ChemicalSignature values."""
-    assert len(ChemistryState) == 37, f"Expected 37, got {len(ChemistryState)}"  # T-AUD-1063
+    """Mirror must have the 35 GASLab ChemicalSignature values that can arrive."""
+    assert len(ChemistryState) == 35, f"Expected 35, got {len(ChemistryState)}"  # T-AUD-1353
 
 
 def test_fault_family_count():
@@ -189,7 +189,7 @@ VALID_RULESET = {
             "fault_family": "lean_condition",
             "description": "Lean mixture from vacuum leak — trims correct at 2500 RPM",
             "chemistry_evidence": [
-                {"state": "TIMING_RETARDED", "tier": "SUGGESTIVE", "wiki_ref": "GAS_VOCABULARY §3"},
+                {"state": "POA_SIGNATURE", "tier": "SUGGESTIVE", "wiki_ref": "GAS_VOCABULARY §3"},
             ],
             "obd_evidence": [
                 {

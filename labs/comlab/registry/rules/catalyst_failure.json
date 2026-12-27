@@ -222,14 +222,9 @@
     {
       "rule_id": "CF-005",
       "fault_family": "catalyst_failure",
-      "description": "TIMING_RETARDED-aware marginal catalyst \u2014 knock-avoidance timing pull masks catalyst degradation; accepts TIMING_RETARDED as suggestive evidence rather than gating hard on CATALYST_OVERWHELMED, closing the Tier B chemistry gap for ~10 catalyst_failure cases",
+      "description": "Marginal catalyst \u2014 knock-avoidance timing pull masks catalyst degradation",
       "display_name": "Catalytic converter weakening, masked by retarded ignition timing",
       "chemistry_evidence": [
-        {
-          "state": "TIMING_RETARDED",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        },
         {
           "state": "CATALYST_OVERWHELMED",
           "tier": "SUGGESTIVE",

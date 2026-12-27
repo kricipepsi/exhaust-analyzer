@@ -176,38 +176,11 @@ REACHED_CASES: list[tuple[str, dict[str, Any], float]] = [
         0.90,
     ),
     (
-        "SF-005",
-        {
-            "gas_lab_output": {
-                "sample_validity": "VALID",
-                "chemical_state": "TIMING_RETARDED",
-            },
-            "dtc_lab_output": {
-                "confirmed_dtcs": [],
-                "freeze_frame": {"manifold_pressure_kpa": 25.0},  # wiki: OBD_VOCABULARY §3 (< 30 kPa)
-            },
-        },
-        0.75,
-    ),
-    (
-        "SF-006",
-        {
-            "gas_lab_output": {
-                "sample_validity": "VALID",
-                "chemical_state": "TIMING_RETARDED",
-            },
-            "obd_live_data": {
-                "coolant_temp_c": 50.0,  # wiki: OBD_VOCABULARY §11.4 (<= 60 degC)
-            },
-        },
-        0.70,
-    ),
-    (
         "SF-007",
         {
             "gas_lab_output": {
                 "sample_validity": "VALID",
-                "chemical_state": "TIMING_RETARDED",
+                "chemical_state": "POA_SIGNATURE",
             },
             "dtc_lab_output": {
                 "confirmed_dtcs": ["P0053"],

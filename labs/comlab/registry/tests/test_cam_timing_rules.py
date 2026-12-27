@@ -80,25 +80,6 @@ def test_ct002_vvt_failure_gating():
             assert found, f"{rule.rule_id}: missing VVT_FAILURE GATING chemistry"
 
 
-def test_ct002_ct006_timing_retarded_suggestive():
-    """CT-006 carries TIMING_RETARDED as SUGGESTIVE evidence; CT-002 does not,
-    because CT-002 gates on VVT_FAILURE and single-state chemistry cannot satisfy both
-    (T-AUD-904 / T-AUD-776 D10)."""
-    rs = _load_ruleset()
-    by_id = {rule.rule_id: rule for rule in rs.rules}
-    ct006_found = any(
-        chem.state == ChemistryState.TIMING_RETARDED
-        and chem.tier == EvidenceTier.SUGGESTIVE
-        for chem in by_id["CT-006"].chemistry_evidence
-    )
-    assert ct006_found, "CT-006: missing TIMING_RETARDED SUGGESTIVE chemistry"
-    ct002_dead = any(
-        chem.state == ChemistryState.TIMING_RETARDED
-        for chem in by_id["CT-002"].chemistry_evidence
-    )
-    assert not ct002_dead, "CT-002: dead TIMING_RETARDED chemistry row is back"
-
-
 def test_ct005_empty_chemistry():
     """CT-005 must have empty chemistry_evidence — DTC-primary rule with no chemistry gate."""
     rs = _load_ruleset()

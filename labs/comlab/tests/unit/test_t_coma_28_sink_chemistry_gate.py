@@ -31,7 +31,7 @@ def _obs(state: str, map_kpa: float = 35.0):
     })
 
 
-@pytest.mark.parametrize("state", ["NORMAL_OPERATION", "CAM_TIMING_ADVANCED", "TIMING_RETARDED"])
+@pytest.mark.parametrize("state", ["NORMAL_OPERATION", "CAM_TIMING_ADVANCED", "POA_SIGNATURE"])
 def test_lc002_does_not_fire_without_its_chemistry(rules, state: str) -> None:
     obs = _obs(state)
     assert _score_rule(rules["LC-002"], obs) is None
@@ -50,4 +50,4 @@ def test_lc002_rejects_misfire_chemistry(rules) -> None:
 
 def test_gating_tiers(rules) -> None:
     lc = {c.state.value: c.tier.value for c in rules["LC-002"].chemistry_evidence}
-    assert lc == {"LEAN_MIXTURE": "GATING"}  # T-AUD-904: dead non-GATING TIMING_RETARDED row removed
+    assert lc == {"LEAN_MIXTURE": "GATING"}  # T-AUD-904: dead non-GATING row removed

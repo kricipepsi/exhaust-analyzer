@@ -51,5 +51,5 @@ def test_running_session_is_not_gated() -> None:
                  ).diagnostic_verdict
     assert v.fault_family is not None
     # T-AUD-814: without EF-004 the winner abstains on the floor; not gated means no non_starter NS-NO-RULE verdict.
-    # T-AUD-1103: on the shared TIMING_RETARDED state alone no running rule fires either.
+    # T-AUD-1103: on a shared gas state alone no running rule fires either.
     assert v.fault_family != "non_starter" and v.fault_code != "NS-NO-RULE"

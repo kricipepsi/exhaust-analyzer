@@ -84,17 +84,6 @@ def test_normal_operation_as_definitive():
     assert found, "No rule has NORMAL_OPERATION as DEFINITIVE — catalyst-masking gap not covered"
 
 
-def test_timing_retarded_as_suggestive():
-    """TIMING_RETARDED must appear as SUGGESTIVE — closes Tier B gap for catalyst_failure."""
-    rs = _load_ruleset()
-    found = False
-    for rule in rs.rules:
-        for chem in rule.chemistry_evidence:
-            if chem.state == ChemistryState.TIMING_RETARDED and chem.tier == EvidenceTier.SUGGESTIVE:
-                found = True
-    assert found, "No rule has TIMING_RETARDED as SUGGESTIVE evidence — gap not closed"
-
-
 def test_catalyst_overwhelmed_as_suggestive():
     """CATALYST_OVERWHELMED as SUGGESTIVE — marginal degradation path via CF-005/CF-007."""
     rs = _load_ruleset()

@@ -60,7 +60,7 @@ def test_real_evidence_on_healthy_gas_still_fires(rule_id, dtcs, pids):
 # T-AUD-798: EXP-N012 left this PIN; its gas is INVALID (CO+CO2+O2 = 10.9 %), so its gas no longer names catalyst_failure.
 @pytest.mark.parametrize("case_id", ["YAML-PDF_4G_05"])
 def test_lone_shared_gas_state_names_no_fault(case_id):
-    """T-AUD-1103: TIMING_RETARDED fits several fault families, so that one row no longer names engine wear (MW-006)."""
+    """T-AUD-1103: a shared gas state fits several fault families, so one such row does not name engine wear (MW-006)."""
     raw = next(r for cid, r, *_ in load_corpus() if cid == case_id)
     v = diagnose(raw).diagnostic_verdict
     assert v.is_fault_detected is False and v.abstained

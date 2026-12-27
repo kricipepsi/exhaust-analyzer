@@ -109,22 +109,6 @@ def test_o2_sensor_biased_low_definitive():
     assert found, "No rule uses O2_SENSOR_BIASED_LOW DEFINITIVE chemistry (FT-8: should be SF-002)"
 
 
-def test_timing_retarded_suggestive_in_at_least_two_rules():
-    """SF-005 and SF-006 use TIMING_RETARDED as SUGGESTIVE evidence."""
-    rs = _load_ruleset()
-    count = 0
-    for rule in rs.rules:
-        for chem in rule.chemistry_evidence:
-            if (
-                chem.state == ChemistryState.TIMING_RETARDED
-                and chem.tier == EvidenceTier.SUGGESTIVE
-            ):
-                count += 1
-    assert count >= 2, (
-        f"Expected >= 2 rules with TIMING_RETARDED SUGGESTIVE, got {count}"
-    )
-
-
 # ---------------------------------------------------------------------------
 # OBD evidence coverage
 # ---------------------------------------------------------------------------

@@ -83,7 +83,7 @@ def test_every_rule_is_gating_tight() -> None:
 def test_clean_no_dtc_payload_routes_to_no_fault() -> None:
     family, winner = _route(
         _payload(
-            chemical_state="TIMING_RETARDED",
+            chemical_state="NORMAL_OPERATION",
             hc=12.0,
             co=0.1,
             co2=15.2,
@@ -115,7 +115,7 @@ def test_no_fault_does_not_shadow_lean_condition() -> None:
 def test_no_fault_does_not_shadow_clean_gas_ecu_sensor_fault() -> None:
     family, winner = _route(
         _payload(
-            chemical_state="TIMING_RETARDED",
+            chemical_state="NORMAL_OPERATION",
             hc=10.0,
             co=0.1,
             co2=15.2,
@@ -124,7 +124,7 @@ def test_no_fault_does_not_shadow_clean_gas_ecu_sensor_fault() -> None:
             dtcs=["P0113"],
         )
     )
-    # T-AUD-1103: MW-006 (engine wear) won this on the shared TIMING_RETARDED state alone; no rule fires now.
+    # T-AUD-1103: a pattern-less code on clean gas; no rule fires.
     assert (family, winner) == ("no_fault", "__NONE__")
 
 

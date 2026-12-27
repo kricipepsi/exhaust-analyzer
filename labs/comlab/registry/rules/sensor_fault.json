@@ -214,15 +214,9 @@
     {
       "rule_id": "SF-005",
       "fault_family": "sensor_fault",
-      "description": "MAP sensor calibration drift: MAP reads incorrect absolute pressure, causing ECU to calculate wrong load, leading to timing and fuel adaptation. TIMING_RETARDED chemistry may appear as a secondary symptom when the ECU retards timing in response to incorrect load. v1 orphan ERR-SF-004 reactivated",
+      "description": "MAP sensor calibration drift: MAP reads incorrect absolute pressure, causing ECU to calculate wrong load, leading to timing and fuel adaptation. v1 orphan ERR-SF-004 reactivated",
       "display_name": "MAP sensor reading drifted",
-      "chemistry_evidence": [
-        {
-          "state": "TIMING_RETARDED",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
+      "chemistry_evidence": [],
       "obd_evidence": [
         {
           "pid": "lambda_perception_delta",
@@ -268,13 +262,7 @@
       "fault_family": "sensor_fault",
       "description": "ECT sensor stuck cold / downstream O2 sensor contaminated: coolant temp sensor reads stuck cold causing permanent enrichment, or downstream O2 sensor signal is contaminated giving false post-cat readings. OBD-primary rule \u2014 chemistry is a secondary signal. v1 orphans ERR-SF-005 and ERR-SF-006 merged into one OBD-driven rule (both share the stuck/wrong sensor reading pattern)",
       "display_name": "Coolant temperature sensor stuck cold, or rear oxygen sensor contaminated",
-      "chemistry_evidence": [
-        {
-          "state": "TIMING_RETARDED",
-          "tier": "SUGGESTIVE",
-          "wiki_ref": "GAS_VOCABULARY \u00a73"
-        }
-      ],
+      "chemistry_evidence": [],
       "obd_evidence": [
         {
           "pid": "lambda_perception_delta",

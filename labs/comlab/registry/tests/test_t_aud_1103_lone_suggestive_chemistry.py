@@ -1,6 +1,6 @@
 """T-AUD-1103: one SUGGESTIVE chemistry row names no fault, like the lone OBD row of T-AUD-1096.
 
-Near-healthy gas (HC 25 ppm, CO 0.08 %, lambda 1.02) reads TIMING_RETARDED and scored MW-006 (engine wear) 0.75.
+Near-healthy gas (HC 25 ppm, CO 0.08 %, lambda 1.02) read a shared gas state and scored MW-006 (engine wear) 0.75.
 Tags: NEW fails on the base, PIN passes on both.
 """
 
@@ -22,16 +22,13 @@ def _score(rule, state, dtcs=(), **pids):
     )
 
 
-@pytest.mark.parametrize("rule_id", ["SF-005", "SF-006", "CF-005", "RM-002"])
-def test_lone_suggestive_chemistry_fires_nothing(rules, rule_id) -> None:
+def test_lone_suggestive_chemistry_fires_nothing(rules) -> None:
     """NEW: the shared chemistry state alone is not enough."""
-    state = "POA_SIGNATURE" if rule_id == "RM-002" else "TIMING_RETARDED"
-    assert _score(rules[rule_id], state, lambda_chem=1.0) is None
+    assert _score(rules["RM-002"], "POA_SIGNATURE", lambda_chem=1.0) is None
 
 
 def test_second_row_still_fires(rules) -> None:
     """PIN: a second satisfied row beside the chemistry state is enough."""
-    assert _score(rules["SF-005"], "TIMING_RETARDED", map_kpa=25.0) == pytest.approx(0.75)
     assert _score(rules["RM-002"], "POA_SIGNATURE", lambda_chem=1.0, longft1=-12.0) == pytest.approx(0.8)
 
 

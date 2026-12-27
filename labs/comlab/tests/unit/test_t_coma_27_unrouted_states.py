@@ -1,8 +1,8 @@
 """T-COMA-27 (F-C1-2): each state T-COMA-27 routed reaches its new rule, not a sink.
 
 Each rule added by T-COMA-27 names `UNIT-COMA27-<STATE>` in `passes_cases`; this file is the case that executes it.
-The family is GASLab's own (`labs/gaslab/gaslab/family_map.py`). FLAT_CAMSHAFT and INCOMPLETE_OXIDATION stay
-unrouted by ruling: their corpus labels do not match the GASLab family. EGR_DILUTION_MISFIRE lost its rule MF-007 in T-AUD-1318.
+The family is GASLab's own (`labs/gaslab/gaslab/family_map.py`). INCOMPLETE_OXIDATION stays
+unrouted by ruling: its corpus labels do not match the GASLab family. EGR_DILUTION_MISFIRE lost its rule MF-007 in T-AUD-1318.
 """
 
 from __future__ import annotations

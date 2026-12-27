@@ -13,22 +13,6 @@ from registry.integration_shim import RegistryV2Router
 
 _REACHED_CASES = [
     pytest.param(
-        "CF-005",
-        0.70,
-        {
-            "gas_lab_output": {
-                "chemical_state": "TIMING_RETARDED",
-                "sample_validity": "VALID",
-                "gas_hc": 80.0,
-                "gas_co": 0.2,
-                "gas_co2": 14.5,
-                "gas_o2": 0.3,
-                "gas_nox": 160.0,
-            }
-        },
-        id="CF-005",
-    ),
-    pytest.param(
         "CS-001",
         0.75,
         {"dtc_lab_output": {"confirmed_dtcs": ["P0562"]}},
@@ -73,24 +57,6 @@ _REACHED_CASES = [
             "dtc_lab_output": {"confirmed_dtcs": ["P0010"]},
         },
         id="CT-005",
-    ),
-    pytest.param(
-        "CT-006",
-        0.75,
-        {
-            "gas_lab_output": {
-                "chemical_state": "TIMING_RETARDED",
-                "sample_validity": "VALID",
-                "gas_hc": 50.0,
-                "gas_co": 0.2,
-                "gas_co2": 14.2,
-                "gas_o2": 0.3,
-                "gas_nox": 20.0,
-            },
-            "obd_live_data": {"shrtft1": 8.0, "longft1": 10.0},
-            "dtc_lab_output": {"confirmed_dtcs": ["P0013"]},
-        },
-        id="CT-006",
     ),
     pytest.param(
         "CT-009",

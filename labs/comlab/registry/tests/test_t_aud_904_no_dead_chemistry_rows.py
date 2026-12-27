@@ -68,7 +68,7 @@ def test_dead_chemistry_row_detector_guard() -> None:
     ungated_rule = {
         "rule_id": "UNGATED",
         "chemistry_evidence": [
-            {"state": "TIMING_RETARDED", "tier": "SUGGESTIVE"},
+            {"state": "POA_SIGNATURE", "tier": "SUGGESTIVE"},
             {"state": "RICH_MIXTURE", "tier": "DEFINITIVE"},
         ],
     }

@@ -13,13 +13,13 @@ from registry.integration_shim import RegistryV2Router
 
 
 def _payload(dtcs: list[str]) -> dict[str, Any]:
-    """The gas of probe audit/logic_20261213/probes/T-AUD-775/D2.py, classified TIMING_RETARDED."""
+    """The gas of probe audit/logic_20261213/probes/T-AUD-775/D2.py, given a shared gas state."""
     return {
         "metadata": {"session_id": "00000000-0000-4000-8000-000000000000"},
         "horizon_ctx": "HORIZON_MODERN",
         "degradation_mode": "FULL_FUSION",
         "gas_lab_output": {
-            "chemical_state": "TIMING_RETARDED",
+            "chemical_state": "POA_SIGNATURE",
             "sample_validity": "VALID",
             "gas_hc": 50.0,
             "gas_co": 0.2,
@@ -37,13 +37,13 @@ def _route(dtcs: list[str]) -> tuple[str, str]:
     return output["diagnostic_verdict"]["fault_family"], str(diagnostics["winner_rule_id"])
 
 
-def test_r2a_timing_retarded_without_dtc_does_not_fire_ef004() -> None:
-    """R2(a): TIMING_RETARDED chemistry with no DTC does not fire EF-004."""
+def test_r2a_shared_state_without_dtc_does_not_fire_ef004() -> None:
+    """R2(a): a shared gas state with no DTC does not fire EF-004."""
     _, winner = _route([])
     assert winner != "EF-004"
 
 
-def test_r2b_timing_retarded_with_p0606_fires_ef004() -> None:
+def test_r2b_shared_state_with_p0606_fires_ef004() -> None:
     """R2(b): the same chemistry with P0606 fires EF-004."""
     family, winner = _route(["P0606"])
     assert (family, winner) == ("ecu_fault", "EF-004")

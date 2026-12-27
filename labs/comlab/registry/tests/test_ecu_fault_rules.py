@@ -192,20 +192,6 @@ def test_ef001_ef002_ef003_empty_chemistry():
             )
 
 
-def test_ef004_timing_retarded_suggestive():
-    """EF-004 must carry TIMING_RETARDED as SUGGESTIVE chemistry evidence —
-    closes the ~10-case Tier B gap for ecu_fault."""
-    rs = _load_ruleset()
-    for rule in rs.rules:
-        if rule.rule_id == "EF-004":
-            found = any(
-                chem.state == ChemistryState.TIMING_RETARDED
-                and chem.tier == EvidenceTier.SUGGESTIVE
-                for chem in rule.chemistry_evidence
-            )
-            assert found, "EF-004: missing TIMING_RETARDED SUGGESTIVE chemistry"
-
-
 # ---------------------------------------------------------------------------
 # Rule contract integrity
 # ---------------------------------------------------------------------------
