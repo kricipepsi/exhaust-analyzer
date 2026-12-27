@@ -21,12 +21,12 @@ K0035,labs/obdlab/obdlab/core/pid_ingestion_validator.py,246,440bc885a2,NON_DOMA
 K0036,labs/obdlab/obdlab/core/pid_ingestion_validator.py,307,7b2d988431,NON_DOMAIN,"if inputs.get(""number_of_banks"", 1) != 1:"
 K0039,labs/obdlab/obdlab/core/semantic_consistency_checker.py,17,e385736b42,,_CUTOFF_ECT_COLD = 75         # wiki: §4.1 — thermal gate cutoff (°C)
 K0040,labs/obdlab/obdlab/core/semantic_consistency_checker.py,18,5bb35bbc2c,,_CUTOFF_ECT_CLOSED = 80       # wiki: §4 — closed-loop expected threshold (°C)
-K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,129,97945ed43e,,total_trim = 0.0
-K0048,labs/obdlab/obdlab/core/sensor_signal_translator.py,137,5c3c7ad2b9,NON_DOMAIN,"number_of_banks = sanitized.get(""number_of_banks"", 1)"
-K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,145,3ef4c0b86f,,"shrtft1=sanitized[""shrtft1""],"
-K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,146,04aef5e3fb,,"longft1=sanitized[""longft1""],"
-K0052,labs/obdlab/obdlab/core/sensor_signal_translator.py,147,d449336baa,NON_DOMAIN,"shrtft2=sanitized.get(""shrtft2"") if number_of_banks == 2 else None,"
-K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,148,e0433bb36c,NON_DOMAIN,"longft2=sanitized.get(""longft2"") if number_of_banks == 2 else None,"
+K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,127,97945ed43e,,total_trim = 0.0
+K0048,labs/obdlab/obdlab/core/sensor_signal_translator.py,135,5c3c7ad2b9,NON_DOMAIN,"number_of_banks = sanitized.get(""number_of_banks"", 1)"
+K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,143,3ef4c0b86f,,"shrtft1=sanitized[""shrtft1""],"
+K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,144,04aef5e3fb,,"longft1=sanitized[""longft1""],"
+K0052,labs/obdlab/obdlab/core/sensor_signal_translator.py,145,d449336baa,NON_DOMAIN,"shrtft2=sanitized.get(""shrtft2"") if number_of_banks == 2 else None,"
+K0053,labs/obdlab/obdlab/core/sensor_signal_translator.py,146,e0433bb36c,NON_DOMAIN,"longft2=sanitized.get(""longft2"") if number_of_banks == 2 else None,"
 K0057,labs/obdlab/obdlab/core/state_bucketing.py,146,5a1d9eb92a,,"tolerance_pct = cond.get(""tolerance_pct"", 10)"
 K0058,labs/obdlab/obdlab/core/state_bucketing.py,147,4d9fe80f10,,margin = value * (tolerance_pct / 100.0)
 K0059,labs/obdlab/obdlab/core/trim_vector_aggregator.py,44,f59576fa16,NON_DOMAIN,"banks = sanitized_pids.get(""number_of_banks"", 1)"

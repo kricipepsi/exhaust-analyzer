@@ -14,9 +14,9 @@ RK0029,K0029,labs/obdlab/obdlab/core/pid_ingestion_validator.py,19,DNA redline R
 RK0030,K0031,labs/obdlab/obdlab/core/pid_ingestion_validator.py,146,long-term fuel trim rail bounds,-100.0 - 99.22,%,LTFT rail check,ANALYSER_SPEC,research/chunks/fuel-trim/13,,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
 RK0033,K0039,labs/obdlab/obdlab/core/semantic_consistency_checker.py,17,thermal gate cold coolant cutoff,75,°C,ECT < 75°C freezes VE/trim analytics,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4.1,,
 RK0034,K0040,labs/obdlab/obdlab/core/semantic_consistency_checker.py,18,closed-loop expected coolant threshold,80,°C,Physics_Gate_2 closed-loop ECT >= 80°C,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4,,
-RK0039,K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,129,zero fallback total trim,,,,NON_DOMAIN,,,
-RK0042,K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,145,required shrtft1 key (no fallback),,,,NON_DOMAIN,,,
-RK0043,K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,146,required longft1 key (no fallback),,,,NON_DOMAIN,,,
+RK0039,K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,127,zero fallback total trim,,,,NON_DOMAIN,,,
+RK0042,K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,143,required shrtft1 key (no fallback),,,,NON_DOMAIN,,,
+RK0043,K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,144,required longft1 key (no fallback),,,,NON_DOMAIN,,,
 RK0047,K0057,labs/obdlab/obdlab/core/state_bucketing.py,146,default bucket edge tolerance,10,%,STRESS_IDLE condition tolerance,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §8.2,,
 RK0048,K0058,labs/obdlab/obdlab/core/state_bucketing.py,147,percentage to fraction divisor,100.0,%,tolerance percentage scaling,PHYSICAL_CONSTANT,,,
 RK0077,K0089,labs/obdlab/obdlab/schemas/payload.py,32,engine_rpm valid range,0 - 8000,rpm,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,W0066,
