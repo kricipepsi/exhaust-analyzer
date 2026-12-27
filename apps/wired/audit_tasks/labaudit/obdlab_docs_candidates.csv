@@ -524,61 +524,61 @@ C0523,docs/BDD_OBDLab.md,26,4ecbe3fa47,,And closed-loop fuel status and a 0.45 V
 C0524,docs/BDD_OBDLab.md,43,770c86fcd1,,Scenario: Coolant below 75 °C overrides the bucket and freezes analytics
 C0525,docs/BDD_OBDLab.md,44,9f82d21ee5,,Given an engine at 40 °C coolant
 C0526,docs/BDD_OBDLab.md,49,c844d39a12,,And total_trim_correction_delta = 0.0
-C0527,docs/BDD_OBDLab.md,50,cb029b389a,,And ve_pct = 0.0 with ve_validity = UNKNOWN
-C0528,docs/BDD_OBDLab.md,64,e21e8d13ac,,Given engine_rpm = 9000 (ceiling is 8000)
-C0529,docs/BDD_OBDLab.md,71,8880aa72e5,,Then the value is converted with (F − 32) × 5/9 before bounds checking
-C0530,docs/BDD_OBDLab.md,89,a8ef60c302,,Given confidence = HIGH and rated_rpm = 6500
-C0531,docs/BDD_OBDLab.md,90,926421ef08,,And engine_rpm exceeds rated_rpm × 1.05
-C0532,docs/BDD_OBDLab.md,97,5172c9e6df,,Then the DNA-RPM check is downgraded and only the static 0–8000 bound applies
-C0533,docs/BDD_OBDLab.md,108,45a219c345,,## Feature: Bank-2 null contract
-C0534,docs/BDD_OBDLab.md,113,02da4503bc,,Scenario: Single-bank engine must leave bank-2 trims null
-C0535,docs/BDD_OBDLab.md,114,cf1c81fa7f,,Given number_of_banks = 1
-C0536,docs/BDD_OBDLab.md,115,005f5a86d8,,And a non-null shrtft2 is supplied
-C0537,docs/BDD_OBDLab.md,120,a6b248bbd1,,"Given number_of_banks = 2 with bank-1 trims (−3, −5) and bank-2 trims (−8, −12)"
-C0538,docs/BDD_OBDLab.md,122,29d2ba2da8,,Then total_trim_correction_delta = −8.0
-C0539,docs/BDD_OBDLab.md,123,90012f568e,,And total_trim_correction_delta_b2 = −20.0
-C0540,docs/BDD_OBDLab.md,124,e5aaaddf13,,And per_bank_trim_delta = 12.0 (B1 − B2)
-C0541,docs/BDD_OBDLab.md,126,3bf013f5b0,,Scenario: Two-bank engine missing a bank-2 value is rejected
-C0542,docs/BDD_OBDLab.md,127,06167561a6,,Given number_of_banks = 2 and longft2 is null
-C0543,docs/BDD_OBDLab.md,131,cb79e6c9db,,"*Maps to:* `integration/test_pipeline_smoke::test_smoke_2_bank_v_engine`,"
-C0544,docs/BDD_OBDLab.md,153,2a2103f297,,Given a naturally-aspirated engine at STABILIZED_IDLE with VE above 85%
-C0545,docs/BDD_OBDLab.md,160,f4e2e9ee4d,,Then ve_pct carries the 0.0 sentinel and ve_validity = UNKNOWN
-C0546,docs/BDD_OBDLab.md,166,8f08e85201,,## Feature: O2 normalisation
-C0547,docs/BDD_OBDLab.md,169,03bb160129,,Feature: O2 sensor input becomes one unified lambda plus a failure mode
-C0548,docs/BDD_OBDLab.md,171,219d801c06,,Scenario Outline: Narrowband voltage maps to a 3-zone lambda
-C0549,docs/BDD_OBDLab.md,172,d4742fa6ea,,Given upstream_o2_type = NARROWBAND_0_TO_1V and pid_oxygen_sensor_volts = <volts>
-C0550,docs/BDD_OBDLab.md,173,2d5a8bc1f7,,When O2 is normalised
-C0551,docs/BDD_OBDLab.md,174,b3f7053c00,,Then normalized_obd_lambda = <lambda> and o2_failure_mode = NO_FAULT
-C0552,docs/BDD_OBDLab.md,178,e9648fe38e,,| 0.30  | 1.05   |
-C0553,docs/BDD_OBDLab.md,179,dff828d32d,,| 0.45  | 1.00   |
-C0554,docs/BDD_OBDLab.md,180,9feb8d4292,,| 0.70  | 0.95   |
-C0555,docs/BDD_OBDLab.md,183,b698678028,,Given pid_oxygen_sensor_volts = 0.05 (below 0.10)
-C0556,docs/BDD_OBDLab.md,184,2d5a8bc1f7,,When O2 is normalised
-C0557,docs/BDD_OBDLab.md,185,4817d18b7f,,Then mode = O2_CHANNEL_FAULT with lambda clamped to 1.05 and o2_failure_mode = STUCK_LEAN
-C0558,docs/BDD_OBDLab.md,188,3867330964,,Given pid_oxygen_sensor_volts = 0.95 (above 0.90)
-C0559,docs/BDD_OBDLab.md,189,2d5a8bc1f7,,When O2 is normalised
-C0560,docs/BDD_OBDLab.md,190,fc00f0fa6a,,Then mode = O2_CHANNEL_FAULT with lambda clamped to 0.95 and o2_failure_mode = STUCK_RICH
-C0561,docs/BDD_OBDLab.md,193,1e8131a5ca,,Given upstream_o2_type = WIDEBAND_LINEAR and pid_wideband_equivalence_ratio = 0.98
-C0562,docs/BDD_OBDLab.md,194,2d5a8bc1f7,,When O2 is normalised
-C0563,docs/BDD_OBDLab.md,195,c150a3db51,,Then normalized_obd_lambda = 0.98 and mode = WIDEBAND_PASSTHROUGH
-C0564,docs/BDD_OBDLab.md,199,454e8f48f5,,And a wideband ratio more than 0.05 away from 1.0
-C0565,docs/BDD_OBDLab.md,200,2d5a8bc1f7,,When O2 is normalised
-C0566,docs/BDD_OBDLab.md,201,b48025a9ea,,"Then o2_failure_mode = WIDEBAND_OFFSET_CANDIDATE (proposal EP-OBD-17, emitter-only)"
-C0567,docs/BDD_OBDLab.md,203,473e17ff6b,,"*Maps to:* `test_o2_normalizer`,"
-C0568,docs/BDD_OBDLab.md,220,942d9d8710,,| coolant_temp_c below 70                     | ENGINE_COLD            |
-C0569,docs/BDD_OBDLab.md,222,f036f0f22c,,| an active DTC in P0130–P0161                | O2_FAULT_ACTIVE        |
-C0570,docs/BDD_OBDLab.md,223,99df9540f5,,| an active P0335 or P0340                    | CKP_CMP_FAULT_ACTIVE   |
-C0571,docs/BDD_OBDLab.md,224,21c7210604,,| fewer than 1 drive cycle since codes cleared| CODES_RECENTLY_CLEARED |
-C0572,docs/BDD_OBDLab.md,225,b69e050a43,,| throttle at or above 90%                    | WOT_ACTIVE             |
-C0573,docs/BDD_OBDLab.md,239,81242a470e,,Given upstream_o2_type = WIDEBAND_LINEAR and commanded_equivalence_ratio (PID 0x44) present
-C0574,docs/BDD_OBDLab.md,242,1ab35f0216,NON_DOMAIN,"And the field is emitted for COMLab T-COMV2-ECU-FUSE-1, not judged here"
-C0575,docs/BDD_OBDLab.md,245,b241593c93,,Given upstream_o2_type = NARROWBAND_0_TO_1V
-C0576,docs/BDD_OBDLab.md,253,3bc5cdf3e8,NON_DOMAIN,Then w_theo and sensor_error_delta are emitted (for COMLab T-COMV2-MAF-LIN-1)
-C0577,docs/BDD_OBDLab.md,266,c5d40ccaf2,,"Scenario: Per-cylinder misfire counts must be 1-indexed, non-negative"
-C0578,docs/BDD_OBDLab.md,267,a0eb342ea8,,Given per_cylinder_misfire_counts with a cylinder index of 0
-C0579,docs/BDD_OBDLab.md,271,06429fa06f,,Scenario: LTFT cell vector values must lie within −100 … +99.22
-C0580,docs/BDD_OBDLab.md,272,77e28589b3,,Given ltft_cell_vector with a cell value of 200
-C0581,docs/BDD_OBDLab.md,313,fafb6e2896,,| O2 normalisation | `test_o2_normalizer` |
+C0527,docs/BDD_OBDLab.md,52,e319242950,,Removed in OBD G1 (2026-12-27): ve_pct and ve_validity (T-AUD-1308).
+C0528,docs/BDD_OBDLab.md,65,e21e8d13ac,,Given engine_rpm = 9000 (ceiling is 8000)
+C0529,docs/BDD_OBDLab.md,69,f41deed7dc,,"Removed in OBD G1 (2026-12-27): alternate-unit conversions coolant_temp_f, manifold_vacuum_psi, manifold_vacuum_inhg, mass_airflow_lbmin, and intake_air_temp_f (T-AUD-1364)."
+C0530,docs/BDD_OBDLab.md,82,a8ef60c302,,Given confidence = HIGH and rated_rpm = 6500
+C0531,docs/BDD_OBDLab.md,83,926421ef08,,And engine_rpm exceeds rated_rpm × 1.05
+C0532,docs/BDD_OBDLab.md,90,5172c9e6df,,Then the DNA-RPM check is downgraded and only the static 0–8000 bound applies
+C0533,docs/BDD_OBDLab.md,101,45a219c345,,## Feature: Bank-2 null contract
+C0534,docs/BDD_OBDLab.md,106,02da4503bc,,Scenario: Single-bank engine must leave bank-2 trims null
+C0535,docs/BDD_OBDLab.md,107,cf1c81fa7f,,Given number_of_banks = 1
+C0536,docs/BDD_OBDLab.md,108,005f5a86d8,,And a non-null shrtft2 is supplied
+C0537,docs/BDD_OBDLab.md,113,a6b248bbd1,,"Given number_of_banks = 2 with bank-1 trims (−3, −5) and bank-2 trims (−8, −12)"
+C0538,docs/BDD_OBDLab.md,115,29d2ba2da8,,Then total_trim_correction_delta = −8.0
+C0539,docs/BDD_OBDLab.md,122,1a880ac06f,,Removed in OBD G1 (2026-12-27): total_trim_correction_delta_b2 and per_bank_trim_delta (T-AUD-1356).
+C0540,docs/BDD_OBDLab.md,122,1a880ac06f,,Removed in OBD G1 (2026-12-27): total_trim_correction_delta_b2 and per_bank_trim_delta (T-AUD-1356).
+C0541,docs/BDD_OBDLab.md,117,3bf013f5b0,,Scenario: Two-bank engine missing a bank-2 value is rejected
+C0542,docs/BDD_OBDLab.md,118,06167561a6,,Given number_of_banks = 2 and longft2 is null
+C0543,docs/BDD_OBDLab.md,124,cb79e6c9db,,"*Maps to:* `integration/test_pipeline_smoke::test_smoke_2_bank_v_engine`,"
+C0544,docs/BDD_OBDLab.md,131,e3fa3a5c91,,"Removed in OBD G1 (2026-12-27): ve_engine, ve_pct, ve_validity, VEValidity, maf_status, map_status, NodeMAFStatus, and NodeMAPStatus (T-AUD-1308); air_metering_strategy and engine_displacement_liters (T-AUD-1355)."
+C0545,docs/BDD_OBDLab.md,131,e3fa3a5c91,,"Removed in OBD G1 (2026-12-27): ve_engine, ve_pct, ve_validity, VEValidity, maf_status, map_status, NodeMAFStatus, and NodeMAPStatus (T-AUD-1308); air_metering_strategy and engine_displacement_liters (T-AUD-1355)."
+C0546,docs/BDD_OBDLab.md,135,8f08e85201,,## Feature: O2 normalisation
+C0547,docs/BDD_OBDLab.md,138,9f9bd2ba45,,Feature: O2 sensor input becomes one unified lambda
+C0548,docs/BDD_OBDLab.md,140,219d801c06,,Scenario Outline: Narrowband voltage maps to a 3-zone lambda
+C0549,docs/BDD_OBDLab.md,141,d4742fa6ea,,Given upstream_o2_type = NARROWBAND_0_TO_1V and pid_oxygen_sensor_volts = <volts>
+C0550,docs/BDD_OBDLab.md,142,2d5a8bc1f7,,When O2 is normalised
+C0551,docs/BDD_OBDLab.md,143,06f8206e94,,Then normalized_obd_lambda = <lambda>
+C0552,docs/BDD_OBDLab.md,147,e9648fe38e,,| 0.30  | 1.05   |
+C0553,docs/BDD_OBDLab.md,148,dff828d32d,,| 0.45  | 1.00   |
+C0554,docs/BDD_OBDLab.md,149,9feb8d4292,,| 0.70  | 0.95   |
+C0555,docs/BDD_OBDLab.md,152,b698678028,,Given pid_oxygen_sensor_volts = 0.05 (below 0.10)
+C0556,docs/BDD_OBDLab.md,153,2d5a8bc1f7,,When O2 is normalised
+C0557,docs/BDD_OBDLab.md,154,01f6885bfc,,Then mode = O2_CHANNEL_FAULT with lambda clamped to 1.05
+C0558,docs/BDD_OBDLab.md,157,3867330964,,Given pid_oxygen_sensor_volts = 0.95 (above 0.90)
+C0559,docs/BDD_OBDLab.md,158,2d5a8bc1f7,,When O2 is normalised
+C0560,docs/BDD_OBDLab.md,159,f5108f3dd3,,Then mode = O2_CHANNEL_FAULT with lambda clamped to 0.95
+C0561,docs/BDD_OBDLab.md,162,1e8131a5ca,,Given upstream_o2_type = WIDEBAND_LINEAR and pid_wideband_equivalence_ratio = 0.98
+C0562,docs/BDD_OBDLab.md,163,2d5a8bc1f7,,When O2 is normalised
+C0563,docs/BDD_OBDLab.md,164,c150a3db51,,Then normalized_obd_lambda = 0.98 and mode = WIDEBAND_PASSTHROUGH
+C0564,docs/BDD_OBDLab.md,166,53c62011d5,,"Removed in OBD G1 (2026-12-27): o2_failure_mode, O2FailureMode, and wideband offset candidate branch (T-AUD-1357)."
+C0565,docs/BDD_OBDLab.md,166,53c62011d5,,"Removed in OBD G1 (2026-12-27): o2_failure_mode, O2FailureMode, and wideband offset candidate branch (T-AUD-1357)."
+C0566,docs/BDD_OBDLab.md,166,53c62011d5,,"Removed in OBD G1 (2026-12-27): o2_failure_mode, O2FailureMode, and wideband offset candidate branch (T-AUD-1357)."
+C0567,docs/BDD_OBDLab.md,168,473e17ff6b,,"*Maps to:* `test_o2_normalizer`,"
+C0568,docs/BDD_OBDLab.md,185,942d9d8710,,| coolant_temp_c below 70                     | ENGINE_COLD            |
+C0569,docs/BDD_OBDLab.md,187,f036f0f22c,,| an active DTC in P0130–P0161                | O2_FAULT_ACTIVE        |
+C0570,docs/BDD_OBDLab.md,188,99df9540f5,,| an active P0335 or P0340                    | CKP_CMP_FAULT_ACTIVE   |
+C0571,docs/BDD_OBDLab.md,189,21c7210604,,| fewer than 1 drive cycle since codes cleared| CODES_RECENTLY_CLEARED |
+C0572,docs/BDD_OBDLab.md,190,b69e050a43,,| throttle at or above 90%                    | WOT_ACTIVE             |
+C0573,docs/BDD_OBDLab.md,201,921873a6cb,,"Removed in OBD G1 (2026-12-27): lambda_perception_delta and commanded_equivalence_ratio (T-AUD-1356); LinearityAccumulator, w_theo, sensor_error_delta, and maf_linearity (T-AUD-1308)."
+C0574,docs/BDD_OBDLab.md,201,921873a6cb,NON_DOMAIN,"Removed in OBD G1 (2026-12-27): lambda_perception_delta and commanded_equivalence_ratio (T-AUD-1356); LinearityAccumulator, w_theo, sensor_error_delta, and maf_linearity (T-AUD-1308)."
+C0575,docs/BDD_OBDLab.md,201,921873a6cb,,"Removed in OBD G1 (2026-12-27): lambda_perception_delta and commanded_equivalence_ratio (T-AUD-1356); LinearityAccumulator, w_theo, sensor_error_delta, and maf_linearity (T-AUD-1308)."
+C0576,docs/BDD_OBDLab.md,201,921873a6cb,NON_DOMAIN,"Removed in OBD G1 (2026-12-27): lambda_perception_delta and commanded_equivalence_ratio (T-AUD-1356); LinearityAccumulator, w_theo, sensor_error_delta, and maf_linearity (T-AUD-1308)."
+C0577,docs/BDD_OBDLab.md,210,c5d40ccaf2,,"Scenario: Per-cylinder misfire counts must be 1-indexed, non-negative"
+C0578,docs/BDD_OBDLab.md,211,a0eb342ea8,,Given per_cylinder_misfire_counts with a cylinder index of 0
+C0579,docs/BDD_OBDLab.md,215,06429fa06f,,Scenario: LTFT cell vector values must lie within −100 … +99.22
+C0580,docs/BDD_OBDLab.md,216,77e28589b3,,Given ltft_cell_vector with a cell value of 200
+C0581,docs/BDD_OBDLab.md,256,fafb6e2896,,| O2 normalisation | `test_o2_normalizer` |
 C0582,docs/ADR_OBDLab.md,1,2ab07eb9af,NON_DOMAIN,# Architecture Decision Records — OBDLab (v2)
 C0583,docs/ADR_OBDLab.md,3,df8e1f1250,,"**Scope:** OBDLab (Stage 2, electronic-perception channel)."
 C0584,docs/ADR_OBDLab.md,5,2380ef96c8,NON_DOMAIN,**Date compiled:** 2026-06-10 — back-filled from the shipped revive-as-emitter
@@ -989,3 +989,5 @@ C0988,docs/ADR_OBDLab.md,188,e1bcecdb18,,"**Superseded in part, OBD G1 (2026-12-
 C0989,docs/ADR_OBDLab.md,263,b87cc9b132,,"**Superseded in part, OBD G1 (2026-12-27):** O2FailureMode deleted by T-AUD-1357; the remaining pruned dead surfaces stay gone."
 C0990,docs/ADR_OBDLab.md,303,4cbbe56a69,,"**Superseded in part, OBD G1 (2026-12-27):** ve_pct, ve_validity, and VEValidity deleted by T-AUD-1308; OBDLab no longer computes volumetric efficiency."
 C0991,docs/ADR_OBDLab.md,340,79da2ab4b1,,"**Superseded in part, OBD G1 (2026-12-27):** total_trim_correction_delta_b2 and per_bank_trim_delta deleted by T-AUD-1356; the bank-2 null contract on raw trims stays."
+C0992,docs/BDD_OBDLab.md,193,dd850e923b,,Removed in OBD G1 (2026-12-27): DFCO_ACTIVE and SEMANTIC_ERROR trim analytics gates (T-AUD-1359).
+C0993,docs/BDD_OBDLab.md,262,c8edc73b51,,"Removed in OBD G1 (2026-12-27): ve_engine and maf_linearity (T-AUD-1308), and ecu_perception_delta (T-AUD-1356) traceability rows."
