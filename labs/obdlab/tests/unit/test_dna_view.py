@@ -13,8 +13,6 @@ from typing import NamedTuple
 import pytest
 
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -55,15 +53,9 @@ class EnumAnchor(NamedTuple):
 
 
 DNA_VIEW_ANCHORS = [
-    EnumAnchor(AirMeteringStrategy,
-               ["DUAL_MAF_MAP_CROSSCHECK", "MAP_ONLY_SPEED_DENSITY", "MAF_ONLY"],
-               OBD_VOCABULARY),
     EnumAnchor(O2SensorType,
                ["NARROWBAND_0_TO_1V", "WIDEBAND_LINEAR", "WIDEBAND_NB_SIM"],
                OBD_VOCABULARY),
-    EnumAnchor(InductionType,
-               ["NATURALLY_ASPIRATED", "TURBOCHARGED"],
-               SEMANTIC_CONTRACT),
     EnumAnchor(VinConfidence,
                ["HIGH", "PARTIAL", "NONE"],
                SEMANTIC_CONTRACT),
@@ -93,10 +85,10 @@ def test_dna_enum_values_in_wiki(anchor):
 
 def test_obd_lab_dna_view_fields():
     expected = {
-        "engine_displacement_liters", "rated_rpm",
+        "rated_rpm",
         "idle_rpm_low", "idle_rpm_high",
-        "stress_idle_rpm_target", "air_metering_strategy", "upstream_o2_type",
-        "induction_type", "confidence",
+        "stress_idle_rpm_target", "upstream_o2_type",
+        "confidence",
     }
     actual = set(ObdLabDnaView.model_fields)
     assert actual == expected, f"ObdLabDnaView fields drifted: got {actual}"
@@ -107,31 +99,22 @@ def test_obd_lab_dna_view_fields():
 
 def test_model_validate_round_trip_high_confidence():
     view = ObdLabDnaView.model_validate({
-        "engine_displacement_liters": 2.0,
         "rated_rpm": 6500,
         "stress_idle_rpm_target": 4000,
-        "air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK",
         "upstream_o2_type": "WIDEBAND_LINEAR",
-        "induction_type": "NATURALLY_ASPIRATED",
         "confidence": "HIGH",
     })
-    assert view.engine_displacement_liters == 2.0
     assert view.rated_rpm == 6500
     assert view.stress_idle_rpm_target == 4000
-    assert view.air_metering_strategy == AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK
     assert view.upstream_o2_type == O2SensorType.WIDEBAND_LINEAR
-    assert view.induction_type == InductionType.NATURALLY_ASPIRATED
     assert view.confidence == VinConfidence.HIGH
 
 
 def test_model_validate_defaults_on_minimal():
     view = ObdLabDnaView.model_validate({
-        "air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK",
         "upstream_o2_type": "NARROWBAND_0_TO_1V",
-        "induction_type": "NATURALLY_ASPIRATED",
         "confidence": "HIGH",
     })
-    assert view.engine_displacement_liters is None
     assert view.rated_rpm is None
     assert view.stress_idle_rpm_target is None
 
@@ -139,9 +122,7 @@ def test_model_validate_defaults_on_minimal():
 
 def test_model_validate_confidence_none():
     view = ObdLabDnaView.model_validate({
-        "air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK",
         "upstream_o2_type": "WIDEBAND_LINEAR",
-        "induction_type": "TURBOCHARGED",
         "confidence": "NONE",
     })
     assert view.confidence == VinConfidence.NONE

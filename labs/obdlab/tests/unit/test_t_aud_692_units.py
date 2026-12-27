@@ -17,8 +17,6 @@ from obdlab.core.exceptions import PIDValidationError
 from obdlab.core.o2_normalizer import O2Normalizer
 from obdlab.core.pid_ingestion_validator import PIDIngestionValidator
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -35,10 +33,7 @@ _BOUNDS_CONFIG = (
 
 def _wideband_dna() -> ObdLabDnaView:
     return ObdLabDnaView(
-        engine_displacement_liters=2.0,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=O2SensorType.WIDEBAND_LINEAR,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
 

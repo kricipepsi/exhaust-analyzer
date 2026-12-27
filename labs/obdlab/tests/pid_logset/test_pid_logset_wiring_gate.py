@@ -106,12 +106,6 @@ def test_coverage_matrix_and_aggregate_rate():
     non_rejections = [c for c in cases if "expected_rejection" not in c]
     rejections = [c for c in cases if "expected_rejection" in c]
 
-    # 1. VE Routing branches (MAF_ONLY, MAP_ONLY_SPEED_DENSITY, DUAL_MAF_MAP_CROSSCHECK)
-    strategies = {c["dna_view"]["air_metering_strategy"] for c in non_rejections}
-    assert "MAF_ONLY" in strategies
-    assert "MAP_ONLY_SPEED_DENSITY" in strategies
-    assert "DUAL_MAF_MAP_CROSSCHECK" in strategies
-
     # 2. Upstream O2 sensor types (NARROWBAND_0_TO_1V, WIDEBAND_LINEAR, WIDEBAND_NB_SIM)
     o2_types = {c["dna_view"]["upstream_o2_type"] for c in non_rejections}
     assert "NARROWBAND_0_TO_1V" in o2_types

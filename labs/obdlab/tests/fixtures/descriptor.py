@@ -12,8 +12,6 @@ from harness.descriptor import FaultBox, FieldRange, ModuleDescriptor
 
 from obdlab.core.sensor_signal_translator import SensorSignalTranslator
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -149,11 +147,8 @@ def _coerce_int(val: Any, default: int = 0) -> int:
 def _build_dna_view(meta: dict[str, Any] | None = None) -> ObdLabDnaView:
     """Build an ObdLabDnaView from optional meta overrides."""
     kwargs: dict[str, Any] = {
-        "air_metering_strategy": AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         "upstream_o2_type": O2SensorType.NARROWBAND_0_TO_1V,
-        "induction_type": InductionType.NATURALLY_ASPIRATED,
         "confidence": VinConfidence.NONE,
-        "engine_displacement_liters": 2.0,
         "rated_rpm": 6500,
         "stress_idle_rpm_target": 4000,
     }
@@ -161,8 +156,6 @@ def _build_dna_view(meta: dict[str, Any] | None = None) -> ObdLabDnaView:
         for key, val in meta.items():
             if key == "upstream_o2_type" and isinstance(val, str):
                 kwargs[key] = O2SensorType(val)
-            elif key == "air_metering_strategy" and isinstance(val, str):
-                kwargs[key] = AirMeteringStrategy(val)
             else:
                 kwargs[key] = val
     return ObdLabDnaView(**kwargs)

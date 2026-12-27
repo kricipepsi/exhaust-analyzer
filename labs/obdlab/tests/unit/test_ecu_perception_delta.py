@@ -5,8 +5,6 @@ import pytest
 from obdlab.core.exceptions import PIDValidationError
 from obdlab.core.sensor_signal_translator import SensorSignalTranslator
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -15,24 +13,18 @@ from obdlab.schemas.dna_view import (
 
 def _dna_narrowband() -> ObdLabDnaView:
     return ObdLabDnaView(
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=O2SensorType.NARROWBAND_0_TO_1V,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
 
 
 def _dna_wideband() -> ObdLabDnaView:
     return ObdLabDnaView(
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=O2SensorType.WIDEBAND_LINEAR,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
 

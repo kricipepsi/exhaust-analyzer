@@ -7,8 +7,6 @@ from obdlab.core.o2_normalizer import (
     O2Normalizer,
 )
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -22,12 +20,9 @@ from obdlab.schemas.vocabulary import (
 
 def _dna_view(sensor_type=O2SensorType.NARROWBAND_0_TO_1V):
     return ObdLabDnaView(
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=sensor_type,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
 

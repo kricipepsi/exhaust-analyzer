@@ -13,8 +13,6 @@ import pytest
 from obdlab.core.exceptions import PIDValidationError
 from obdlab.core.sensor_signal_translator import SensorSignalTranslator
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -32,12 +30,9 @@ from obdlab.schemas.vocabulary import (
 def _dna_high() -> ObdLabDnaView:
     """Return a HIGH-confidence ObdLabDnaView for a typical NA 2.0L."""
     return ObdLabDnaView(
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=O2SensorType.NARROWBAND_0_TO_1V,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
 
@@ -153,12 +148,9 @@ def test_cold_engine_bucket_override(translator):
 def test_frozen_payload_has_no_lambda(translator):
     """Cold wideband run with a commanded ratio: no lambda and no perception delta, no exception."""
     dna = ObdLabDnaView(
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=O2SensorType.WIDEBAND_LINEAR,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
     inp = _warm_idle_input(
@@ -263,12 +255,9 @@ def test_bank2_null_longft2_contract_violation(translator):
 def test_wideband_o2_passthrough(translator):
     """WIDEBAND_LINEAR upstream_o2_type → direct lambda passthrough."""
     dna = ObdLabDnaView(
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=O2SensorType.WIDEBAND_LINEAR,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
     inp = _warm_idle_input(pid_wideband_equivalence_ratio=0.98)
@@ -413,12 +402,9 @@ def test_ltft_cell_vector_inputs(translator):
 def test_wideband_offset_via_translator(translator):
     """Verify wideband offset candidate detection flows correctly through translate()."""
     dna = ObdLabDnaView(
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
-        air_metering_strategy=AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK,
         upstream_o2_type=O2SensorType.WIDEBAND_LINEAR,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.HIGH,
     )
     # Prepare input for warm, steady idle but with equivalence ratio indicating offset

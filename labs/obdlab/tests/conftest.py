@@ -18,8 +18,6 @@ if str(_HARNESS_ROOT) not in sys.path:
     sys.path.insert(0, str(_HARNESS_ROOT))
 
 from obdlab.schemas.dna_view import (  # noqa: E402
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -104,20 +102,6 @@ def is_signal_bearing(row: dict[str, str]) -> bool:
     return False
 
 
-def build_air_metering_strategy(has_maf: str, has_map: str) -> AirMeteringStrategy:
-    """Derive AirMeteringStrategy from has_maf / has_map CSV flags."""
-    maf = has_maf.strip().lower() == "true"
-    map_ = has_map.strip().lower() == "true"
-    if maf and map_:
-        return AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK
-    if maf:
-        return AirMeteringStrategy.MAF_ONLY
-    if map_:
-        return AirMeteringStrategy.MAP_ONLY_SPEED_DENSITY
-    # Neither sensor present — default to DUAL (VE engine will use sentinels)
-    return AirMeteringStrategy.DUAL_MAF_MAP_CROSSCHECK
-
-
 def build_o2_sensor_type(o2_classification: str) -> O2SensorType:
     """Derive O2SensorType from o2_upstream_classification CSV column."""
     val = o2_classification.strip()
@@ -200,14 +184,9 @@ def build_inputs_from_csv_row(
     raw["drive_cycles_since_clear"] = 5
 
     # --- DNA view ---
-    has_maf = row.get("has_maf", "false")
-    has_map = row.get("has_map", "false")
     dna_view = ObdLabDnaView(
-        air_metering_strategy=build_air_metering_strategy(has_maf, has_map),
         upstream_o2_type=o2_sensor_type,
-        induction_type=InductionType.NATURALLY_ASPIRATED,
         confidence=VinConfidence.NONE,
-        engine_displacement_liters=2.0,
         rated_rpm=6500,
         stress_idle_rpm_target=4000,
     )

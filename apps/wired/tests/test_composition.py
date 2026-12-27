@@ -4,7 +4,6 @@ import copy
 
 from comlab.schemas.response import OrchestratorFinalUIOutput
 from comlab.schemas.vocabulary import EngineStateBucket
-from obdlab.schemas.dna_view import InductionType as ObdInductionType
 from obdlab.schemas.dna_view import O2SensorType
 
 from wired import composition
@@ -179,25 +178,6 @@ def test_de_cat_override_reaches_gaslab(monkeypatch) -> None:
     diagnose(raw)
 
     assert seen["gas"].has_catalyst is False
-
-
-def test_supercharged_projects_as_turbocharged() -> None:
-    """OBDLab's InductionType has no SUPERCHARGED; forced induction projects as TURBOCHARGED."""
-    vin_dna = _minimal_vin_dna()
-    vin_dna["induction_type"] = "SUPERCHARGED"
-
-    view = composition._build_obd_dna_view(vin_dna)
-
-    assert view.induction_type == ObdInductionType.TURBOCHARGED
-
-
-def test_turbocharged_projects_unchanged() -> None:
-    vin_dna = _minimal_vin_dna()
-    vin_dna["induction_type"] = "TURBOCHARGED"
-
-    view = composition._build_obd_dna_view(vin_dna)
-
-    assert view.induction_type == ObdInductionType.TURBOCHARGED
 
 
 def test_obd_dna_view_carries_idle_speeds() -> None:

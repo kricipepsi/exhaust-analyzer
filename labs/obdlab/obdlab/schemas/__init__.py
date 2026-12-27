@@ -1,8 +1,6 @@
 """Public OBDLab schema entry points for code-map ingestion."""
 
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy,
-    InductionType,
     O2SensorType,
     ObdLabDnaView,
     VinConfidence,
@@ -17,9 +15,7 @@ from obdlab.schemas.vocabulary import (
 )
 
 __all__ = [
-    "AirMeteringStrategy",
     "FuelSystemStatus",
-    "InductionType",
     "O2FailureMode",
     "O2NormalizationMode",
     "O2SensorType",

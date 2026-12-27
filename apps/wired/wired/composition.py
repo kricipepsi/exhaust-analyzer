@@ -68,12 +68,6 @@ from obdlab.core.o2_normalizer import (
     _PID_MIN_VOLTAGE as _OBD_O2_PID_MIN_VOLTAGE,
 )
 from obdlab.schemas.dna_view import (
-    AirMeteringStrategy as OBDAirMeteringStrategy,
-)
-from obdlab.schemas.dna_view import (
-    InductionType as OBDInductionType,
-)
-from obdlab.schemas.dna_view import (
     O2SensorType,
     ObdLabDnaView,
 )
@@ -809,25 +803,14 @@ def _run_obdlab(obd_inputs: dict[str, Any], vin_dna: dict[str, Any]) -> COMOBDLi
 def _build_obd_dna_view(vin_dna: dict[str, Any]) -> ObdLabDnaView:
     """Project VIN/DNA output into OBDLab's local DNA view."""
     emissions = _as_dict(vin_dna.get("emissions"))
-    induction = str(vin_dna.get("induction_type", "NATURALLY_ASPIRATED"))
-    if induction == "SUPERCHARGED":
-        # OBDLab's InductionType separates NA from forced induction only (its reader is the NA VE
-        # ceiling, obdlab/core/ve_engine.py), so a supercharged engine projects as TURBOCHARGED.
-        induction = "TURBOCHARGED"
     return ObdLabDnaView(
-        engine_displacement_liters=float(vin_dna.get("engine_displacement_liters") or 0.0)
-        or None,
         rated_rpm=vin_dna.get("rated_rpm"),
         idle_rpm_low=vin_dna.get("idle_rpm_low"),
         idle_rpm_high=vin_dna.get("idle_rpm_high"),
         stress_idle_rpm_target=vin_dna.get("stress_idle_rpm_target"),
-        air_metering_strategy=OBDAirMeteringStrategy(
-            vin_dna.get("air_metering_strategy", "MAP_ONLY_SPEED_DENSITY")
-        ),
         upstream_o2_type=O2SensorType(
             _map_o2_sensor_type(str(emissions.get("upstream_o2_type", "NARROWBAND_0_TO_1V")))
         ),
-        induction_type=OBDInductionType(induction),
         confidence=OBDVinConfidence(str(vin_dna.get("confidence", "NONE"))),
     )
 
