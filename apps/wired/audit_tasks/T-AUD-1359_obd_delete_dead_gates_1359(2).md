@@ -49,6 +49,9 @@ the `rows.py 8` log under "Tests to delete or re-pin"); the survey's scripts are
 - **R1b logset** (`labs/obdlab/tests/pid_logset/logset.json`): edit it as text, never re-dump it (the survey's copy shows
   about 2000 changed lines for 2 cases). Delete case 36; re-pin case 30 to expect `VALID` (its `dfco_active` is now ignored;
   Q1 margin ruling, ledger row T-AUD-1308). The diff of this file names only those two cases.
+- **R1c Docstring (T-AUD-1364 review F1).** In `repo/labs/obdlab/obdlab/core/sensor_signal_translator.py:76-77` drop the claim that
+  `raw_user_inputs` "may include alternate-unit fields like coolant_temp_f, manifold_vacuum_psi" (T-AUD-1364 deleted the
+  conversions), and reword "unit normalisation" at lines 69 and 89 to what the step does now. Text only.
 - **R2 Tests.** Delete or re-pin exactly as the `rows.py` log lists for row 8 (regression fixtures are JSON: edit them as text). Name each deleted and re-pinned test in the
   RESULT; never skip a test.
 - **R3 Register.** After the code commit, from `C:/4DApp/repo`: `resync_register.py --register rest-code --base <BASE> --apply
