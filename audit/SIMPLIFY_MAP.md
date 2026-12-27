@@ -58,7 +58,7 @@ than at base `8f9e66cf`.
 | Q3 | OBD G2: no lambda from a narrowband voltage | Q2 | T-AUD-1309 | open |
 | Q4 | OBD G5: rear O2 codes stop blocking trims | Q2 | T-AUD-1310 | open |
 | Q5 | OBD G1 docs after slice 8 | — | T-AUD-1360 | open |
-| Q6 | COM G1: drop the patch branches (closes 1270, 1271, 1276, 1223, 1224); G2 landed (T-AUD-1314), re-cut G1 on it | — | T-AUD-1313 | open |
+| Q6 | COM G1: drop the patch branches (closes 1270, 1271, 1276, 1224). T-AUD-1313 closed no-accept: 3 new green, right family -21 on v7; blocked on Mode 06 margin source | — | T-AUD-1383, T-AUD-1384 | open |
 | Q7 | COM G2: one owner of clear and Mode 06 state | — | T-AUD-1314 | open |
 | Q8 | COM G3: unsourced code-row edges | — | T-AUD-1315 | open |
 | Q9 | COM G4 + DTC G1: one owner of tag meaning (one row) | — | T-AUD-1316 + 1311 | open |
