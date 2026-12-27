@@ -119,13 +119,15 @@ def test_gaslab_descriptor_loads():
     and every box dimension has a (min, max) with min <= max."""
     desc = build_gaslab_descriptor()
     assert desc.name == "GASLab"
-    assert len(desc.fields) == 23  # gas(5) + ctx(4) + dna(14) = 23
+    assert len(desc.fields) == 19  # gas(5) + ctx(4) + dna(10) = 19
 
     # One box per ChemicalSignature member
     assert ChemicalSignature is not None
     # T-AUD-1048: UNCLASSIFIED is the no-match result, not a box
     # T-AUD-1064: CAM_TIMING_DIRECTION_UNKNOWN is derived from two cam boxes (T-AUD-1063), not a box
     enum_sigs = {e.value for e in ChemicalSignature} - {"UNCLASSIFIED", "CAM_TIMING_DIRECTION_UNKNOWN"}
+    # T-AUD-1323: gas names no worn part, so these four signatures have no box
+    enum_sigs -= {"WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"}
     assert set(desc.boxes.keys()) == enum_sigs, (
         f"Mismatch: boxes={set(desc.boxes.keys()) - enum_sigs}, "
         f"enum={enum_sigs - set(desc.boxes.keys())}"

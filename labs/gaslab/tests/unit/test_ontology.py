@@ -16,7 +16,6 @@ from gaslab.contracts import ChemicalSignature
 # derived from the two cam direction boxes on an idle-only reading, T-AUD-1058).
 DERIVED_SIGNATURES = {"UNCLASSIFIED", "CAM_TIMING_DIRECTION_UNKNOWN"}
 NO_BOX_WEAR_SIGNATURES = {"WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"}  # T-AUD-1323: gas names no worn part
-NO_BOX_HEALTHY_COPIES = {"TIMING_RETARDED", "FLAT_CAMSHAFT"}  # T-AUD-1322: both were the healthy box made wider
 from gaslab.ontology_loader import OntologyLoadError, load_ontology
 
 
@@ -52,7 +51,7 @@ def test_29_fault_entries() -> None:
     """Ontology contains exactly 29 fault entries matching ``ChemicalSignature``."""
     ontology = _load_raw()
     fault_keys = list(ontology["faults"].keys())
-    expected = {e.value for e in ChemicalSignature} - DERIVED_SIGNATURES - NO_BOX_WEAR_SIGNATURES - NO_BOX_HEALTHY_COPIES
+    expected = {e.value for e in ChemicalSignature} - DERIVED_SIGNATURES - NO_BOX_WEAR_SIGNATURES
     assert len(fault_keys) == 29, f"expected 29 faults, got {len(fault_keys)}"
     assert set(fault_keys) == expected, (
         f"fault keys must match ChemicalSignature values exactly.\n"

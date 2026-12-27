@@ -118,9 +118,6 @@ DEFERRED_UNREACHABLE: set[str] = {
     "WORN_VALVE_SEALS",
     "WORN_PISTON_RINGS",
     "POA_SIGNATURE",
-    # T-AUD-1322: no ontology box; both were the healthy box made wider.
-    "TIMING_RETARDED",
-    "FLAT_CAMSHAFT",
 }
 
 

@@ -31,7 +31,7 @@ HC_FACTOR: float = 0.0006  # wiki: 02_combustion_foundations.md §2.3 — OIML R
 
 
 class ChemicalSignature(StrEnum):
-    """The 37-value canonical fault label emitted by GASLab.
+    """The 35-value canonical fault label emitted by GASLab.
 
     Mirror of ``OBD_VOCABULARY.md §17``, declared locally so GASLab has no
     cross-lab Python imports.  Source: ``GAS_VOCABULARY §3``.
@@ -50,11 +50,9 @@ class ChemicalSignature(StrEnum):
     CATALYST_OVERWHELMED = "CATALYST_OVERWHELMED"
     SAMPLE_INVALID = "SAMPLE_INVALID"
     TIMING_OVER_ADVANCED = "TIMING_OVER_ADVANCED"
-    TIMING_RETARDED = "TIMING_RETARDED"
     O2_SENSOR_BIASED_LOW = "O2_SENSOR_BIASED_LOW"
     O2_SENSOR_BIASED_HIGH = "O2_SENSOR_BIASED_HIGH"
     WORN_ENGINE = "WORN_ENGINE"
-    FLAT_CAMSHAFT = "FLAT_CAMSHAFT"
     GDI_INTAKE_VALVE_CARBON = "GDI_INTAKE_VALVE_CARBON"
     VACUUM_REGULATOR_DIAPHRAGM_RUPTURE = "VACUUM_REGULATOR_DIAPHRAGM_RUPTURE"
     GDI_HPFP_INTERNAL_SEAL_LEAK = "GDI_HPFP_INTERNAL_SEAL_LEAK"

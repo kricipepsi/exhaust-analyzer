@@ -426,9 +426,9 @@ def test_boundary_gaslab_run():
     gen = BoundaryGenerator(desc)
     report = gen.run()
 
-    # 34 boxes x 5 dims x 6 positions = 1020 cases
-    assert len(report.cases) == 1050, f"Expected 1050 cases, got {len(report.cases)}"
-    assert len(report.verdicts) == 1050
+    # 29 boxes x 5 dims x 6 positions = 870 cases
+    assert len(report.cases) == 870, f"Expected 870 cases, got {len(report.cases)}"
+    assert len(report.verdicts) == 870
 
     # Write report to progress notes
     notes_dir = Path(__file__).resolve().parent.parent / "harness_tasks" / "progress_notes"

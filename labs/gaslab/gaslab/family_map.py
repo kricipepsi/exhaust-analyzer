@@ -39,11 +39,9 @@ SIGNATURE_TO_FAMILY: dict[ChemicalSignature, str] = {
     ChemicalSignature.CATALYST_OVERWHELMED: "catalyst_failure",  # wiki: GAS_WIKI §7.10
     ChemicalSignature.SAMPLE_INVALID: "invalid_input",  # wiki: GAS_WIKI §7.11
     ChemicalSignature.TIMING_OVER_ADVANCED: "ignition_fault",  # wiki: GAS_WIKI §7.12
-    ChemicalSignature.TIMING_RETARDED: "ignition_fault",  # wiki: GAS_WIKI §7.13
     ChemicalSignature.O2_SENSOR_BIASED_LOW: "sensor_fault",  # wiki: GAS_WIKI §7.14
     ChemicalSignature.O2_SENSOR_BIASED_HIGH: "sensor_fault",  # wiki: GAS_WIKI §7.15
     ChemicalSignature.WORN_ENGINE: "mechanical_wear",  # wiki: GAS_WIKI §7.16
-    ChemicalSignature.FLAT_CAMSHAFT: "cam_timing",  # wiki: GAS_WIKI §7.17
     ChemicalSignature.GDI_INTAKE_VALVE_CARBON: "mechanical_wear",  # wiki: GAS_WIKI §7.18
     ChemicalSignature.VACUUM_REGULATOR_DIAPHRAGM_RUPTURE: "rich_mixture",  # wiki: GAS_WIKI §7.19
     ChemicalSignature.GDI_HPFP_INTERNAL_SEAL_LEAK: "rich_mixture",  # wiki: GAS_WIKI §7.20

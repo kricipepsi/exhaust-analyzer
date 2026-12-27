@@ -172,8 +172,6 @@ def test_no_orphan_after_resolution(ontology: dict) -> None:
             continue
         if name.value in ("WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"):  # T-AUD-1323: no box
             continue
-        if name.value in ("TIMING_RETARDED", "FLAT_CAMSHAFT"):  # T-AUD-1322: no box
-            continue
         assert name.value in faults, (
             f"{name.value}: missing from ontology faults — orphaned"
         )

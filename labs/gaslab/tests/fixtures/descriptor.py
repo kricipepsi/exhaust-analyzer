@@ -182,7 +182,7 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
 
     # --- Field ranges ---
     fields = [
-        FieldRange("gas_hc", "int", 0, 20000),
+        FieldRange("gas_hc", "int", 0, 30000),
         FieldRange("gas_co", "float", 0.0, 15.0),
         FieldRange("gas_co2", "float", 0.0, 22.0),
         FieldRange("gas_o2", "float", 0.0, 22.0),

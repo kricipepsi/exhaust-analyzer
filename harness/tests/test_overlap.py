@@ -206,7 +206,7 @@ def test_coverage_gap_seeded_reproducible():
 
 def test_coverage_gap_single_box_covers_all():
     """A single box covering the full envelope gets 100% single-box hits."""
-    dims = _all_5_dims(0, 20000, 0.0, 15.0, 0.0, 22.0, 0.0, 22.0, 0, 5000)
+    dims = _all_5_dims(0, 30000, 0.0, 15.0, 0.0, 22.0, 0.0, 22.0, 0, 5000)
     box = _box("FULL", dims)
     desc = _make_descriptor({"FULL": box})
     est = OverlapAnalyzer(desc).estimate_coverage()
@@ -219,7 +219,7 @@ def test_coverage_gap_single_box_covers_all():
 
 def test_coverage_gap_identical_boxes_both_count():
     """Two identical full-envelope boxes → every point hits both = multi_box."""
-    dims = _all_5_dims(0, 20000, 0.0, 15.0, 0.0, 22.0, 0.0, 22.0, 0, 5000)
+    dims = _all_5_dims(0, 30000, 0.0, 15.0, 0.0, 22.0, 0.0, 22.0, 0, 5000)
     box_a = _box("A", dict(dims))
     box_b = _box("B", dict(dims))
     desc = _make_descriptor({"A": box_a, "B": box_b})
@@ -341,7 +341,7 @@ def test_write_overlap_report_zero_hit_boxes(tmp_path):
 
 @pytest.mark.skipif(not _HAS_GASLAB, reason="gaslab not importable in this environment")
 def test_gaslab_overlap_run():
-    """Run the overlap analyzer against the GASLab descriptor (34 boxes),
+    """Run the overlap analyzer against the GASLab descriptor (29 boxes),
     identify overlapping pairs, estimate the coverage gap, and write the
     report to progress_notes."""
     if build_gaslab_descriptor is None:
@@ -351,9 +351,9 @@ def test_gaslab_overlap_run():
     analyzer = OverlapAnalyzer(desc)
     report = analyzer.run()
 
-    # 35 boxes -> 35*34/2 = 595 unordered pairs
-    assert report.box_count == 35, f"Expected 35 boxes, got {report.box_count}"
-    assert report.total_pairs == 595, f"Expected 595 pairs, got {report.total_pairs}"
+    # 29 boxes -> 29*28/2 = 406 unordered pairs
+    assert report.box_count == 29, f"Expected 29 boxes, got {report.box_count}"
+    assert report.total_pairs == 406, f"Expected 406 pairs, got {report.total_pairs}"
     assert report.overlapping_count >= 0
     assert report.overlapping_count <= report.total_pairs
 

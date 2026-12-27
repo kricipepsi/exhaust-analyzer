@@ -591,12 +591,10 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     dtc_gated = {name for name, entry in ontology["faults"].items() if entry.get("requires_dtc")}
     # T-AUD-1323: gas names no worn-engine part, so these four values have no box and no route.
     wear = {"WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"}
-    # T-AUD-1322: the two boxes that were the healthy box made wider are deleted.
-    healthy_copies = {"TIMING_RETARDED", "FLAT_CAMSHAFT"}
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
-    assert missing == dtc_gated | wear | healthy_copies, (
+    assert missing == dtc_gated | wear, (
         f"Only {len(seen)}/{len(all_values)} ChemicalSignature values seen. "
         f"Missing ({len(missing)}): {sorted(v.value for v in missing)}; DTC-gated: {sorted(dtc_gated)}"
     )

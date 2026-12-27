@@ -23,7 +23,7 @@ from harness.generators.boundary import GAS_DIMS
 # Measurement envelope per-dimension (global plausible range for gas values).
 # Sourced from GAS_VOCABULARY §2.
 _ENVELOPE: dict[str, tuple[float, float]] = {
-    "gas_hc": (0.0, 20000.0),
+    "gas_hc": (0.0, 30000.0),
     "gas_co": (0.0, 15.0),
     "gas_co2": (0.0, 22.0),
     "gas_o2": (0.0, 22.0),
