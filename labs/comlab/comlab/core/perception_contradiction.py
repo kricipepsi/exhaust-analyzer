@@ -15,18 +15,12 @@ from dataclasses import dataclass
 from comlab.schemas.vocabulary import ChemicalSignature
 
 __all__ = [
-    "CompensatedRichResult",
     "PerceptionContradictionResult",
     "QUALIFIER_RAIL_OUT_OF_BAND",
     "detect",
-    "detect_compensated_rich",
     "select_perception_lambda",
 ]
 
-
-# Rich DTC pattern — P0172 (bank 1) and P0175 (bank 2) fuel system too rich
-# wiki: DTC_VOCABULARY §8 — RICH_HISTORY routing tag
-_RICH_DTC_CODES: frozenset[str] = frozenset({"P0172", "P0175"})
 
 # wiki: 02_lab_input_contract.md §2a CONCEPT_OBD_CONSUMER_BANDS;
 # 13_proposals_register.md line 47 (EP-OBD-IN-04)
@@ -39,29 +33,6 @@ _LAMBDA_TRUTH_FILTER_LOW: float = 0.90  # wiki: COMLab_HLD.md §4.1 step 7 — L
 _LAMBDA_TRUTH_FILTER_HIGH: float = 1.10  # wiki: COMLab_HLD.md §4.1 step 7 — Lambda Truth filter
 _ZONE_BIAS_HIGH_MIN_LAMBDA: float = 1.05  # wiki: OBDLab_KG_Wiki.md §11.4
 _ZONE_BIAS_LOW_MAX_LAMBDA: float = 0.97  # wiki: OBDLab_KG_Wiki.md §11.4
-_COMPENSATED_RICH_STOICH_LOW: float = 0.95  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
-_COMPENSATED_RICH_STOICH_HIGH: float = 1.05  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
-_COMPENSATED_RICH_RAILED_TRIM_PCT: float = -15.0  # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
-_COMPENSATED_RICH_BASE_CONFIDENCE: float = 0.75  # wiki: T-P6-6a — 3-gate baseline
-_COMPENSATED_RICH_CONFIRMED_CONFIDENCE: float = 0.90  # wiki: T-P6-6a — perception axis confirms
-
-
-@dataclass
-class CompensatedRichResult:
-    """Output of the compensated-rich detector.
-
-    Identifies cases where near-stoich combustion chemistry co-exists with
-    railed-negative fuel trim and a rich DTC — the ECU is masking a fuel leak
-    by pulling trim to the rail.  GASLab alone would classify this as stoich
-    or lean; the trim + DTC evidence contradicts that classification.
-
-    Attributes:
-        is_compensated_rich: ``True`` when all AND-gate conditions are met.
-        confidence: 0.0–1.0 heuristic confidence in the finding.
-    """
-
-    is_compensated_rich: bool = False
-    confidence: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -237,66 +208,3 @@ def detect(
         guard_suppressed=False,
         qualifiers=tuple(config_qualifiers),
     )
-
-
-def detect_compensated_rich(
-    lambda_chem: float,
-    total_trim_correction_delta: float,
-    obd_lambda: float | None,
-    era_lambda_tolerance: float,
-    rich_dtc_present: bool,
-) -> CompensatedRichResult:
-    """Detect compensated-rich: ECU masks a fuel leak by pulling trim to the rail.
-
-    GASLab sees near-stoich chemistry (the leak is being compensated), but the
-    ECU's railed-negative fuel trim + rich DTC tell a different story.  It does
-    NOT mutate ``chemical_state``; it returns a finding.  No production caller:
-    ADR-0012 retired the Stage C router bypass this finding fed, and T-AUD-886
-    removed the aggregator's call and store.  Kept as a tested pure function.
-
-    AND-gate (all must be true):
-    1. ``lambda_chem`` ∈ [0.95, 1.05] — true stoich window
-       wiki: 05_fault_taxonomy.md ERR-RM-003 row (strongly negative trim); window: no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
-    2. ``total_trim_correction_delta`` < −15 % — railed negative
-       no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
-    3. ``rich_dtc_present`` — P0172 or P0175 confirms ECU perception of rich
-       wiki: DTC_VOCABULARY §8 — RICH_HISTORY
-
-    Confidence is boosted when the OBD lambda also reads richer than chemistry
-    (perception-contradiction axis confirms the direction), but a small OBD
-    delta does NOT suppress the finding — the trim + DTC evidence already
-    carries the signal.
-
-    Returns:
-        ``CompensatedRichResult`` with ``is_compensated_rich`` and a 0.0–1.0
-        confidence score.
-    """
-    # Gate 1 — stoich window (suppresses genuinely lean chemistry like case_013 λ=1.08)
-    # no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-745)
-    if not (_COMPENSATED_RICH_STOICH_LOW <= lambda_chem <= _COMPENSATED_RICH_STOICH_HIGH):
-        return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)
-
-    # Gate 2 — railed-negative trim
-    # threshold −15 %: no wiki source (cited ERR-RM-003_Leaking_Fuel_Injector.md does not exist; T-AUD-772)
-    if total_trim_correction_delta >= _COMPENSATED_RICH_RAILED_TRIM_PCT:
-        return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)
-
-    # Gate 3 — rich DTC confirms ECU perception
-    # wiki: DTC_VOCABULARY §8 — RICH_HISTORY
-    if not rich_dtc_present:
-        return CompensatedRichResult(is_compensated_rich=False, confidence=0.0)
-
-    # All gates passed — base confidence.
-    confidence: float = _COMPENSATED_RICH_BASE_CONFIDENCE
-
-    # Confidence modifier: OBD lambda delta confirms direction
-    # When OBD reads richer than chemistry beyond era tolerance,
-    # the perception-contradiction axis agrees → boost confidence.
-    # When the delta is small or absent, the finding still stands
-    # (CASE-025: Δ=−0.03, within LEGACY tolerance, still a real compensated-rich).
-    if obd_lambda is not None:
-        delta = round(obd_lambda - lambda_chem, _LAMBDA_DELTA_PRECISION_DIGITS)
-        if -delta > era_lambda_tolerance:
-            confidence = _COMPENSATED_RICH_CONFIRMED_CONFIDENCE
-
-    return CompensatedRichResult(is_compensated_rich=True, confidence=confidence)
