@@ -157,44 +157,6 @@ def _signature_matches(signature: dict, values: dict[str, float]) -> bool:
     )
 
 
-def _coc_adjust_normal_bounds(
-    signature: dict,
-    dna: GasLabDnaView,
-) -> dict:
-    """Return NORMAL_OPERATION signature bounds adjusted for per-vehicle CoC targets.
-
-    Both CoC overrides apply only when ``dna.confidence == "HIGH"`` (GAS_VOCABULARY §11; T-GASA-6).
-
-    When ``target_lambda_v112`` is present, the λ window is centered on
-    ``v112 ± 0.005`` (clamped to a sane floor/ceiling). When absent, the
-    generic ±0.005 window is kept.
-
-    When ``co_low_idle`` is present, the CO max uses the per-vehicle CoC
-    limit instead of the Euro-scaled idle ceiling (``_euro_thresholds``), which always replaces the
-    ontology maximum (T-GASA-18).
-
-    Source: ``GAS_VOCABULARY §11``; clamp limits GASWIKI-06A / GASWIKI-05 (F-C2-15).
-    """
-    _LAMBDA_FLOOR = 0.90   # wiki: GASWIKI-06A §FAULT_VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — λ < 0.90 (CO ~3 %) is a gross rich fault (T-GASA-12, T-AUD-629)
-    _LAMBDA_CEILING = 1.15  # wiki: GASWIKI-05 §FAULT_LEAN_MISFIRE — λ > 1.15 is lean misfire (T-GASA-12)
-
-    adjusted = dict(signature)
-    high = dna.confidence == "HIGH"  # vocab: GAS_VOCABULARY §11 — per-vehicle bounds override only at HIGH (T-GASA-6, F-C2-8)
-    if high and dna.target_lambda_v112 is not None:
-        lo = max(dna.target_lambda_v112 - 0.005, _LAMBDA_FLOOR)  # vocab: GAS_VOCABULARY §3
-        hi = min(dna.target_lambda_v112 + 0.005, _LAMBDA_CEILING)  # vocab: GAS_VOCABULARY §3
-        if lo <= hi:  # target outside the clamp inverts the window: keep the generic one (T-AUD-673 D17)
-            adjusted["lambda"] = {"min": lo, "max": hi}
-        # wiki: GAS_WIKI §4.7 — CoC certified window [v112 - 0.005, v112 + 0.005]
-    adjusted["co"] = dict(signature.get("co", {}))
-    adjusted["co"]["max"] = _euro_thresholds(dna).co_idle_ceiling
-    # wiki: GASWIKI-02 §2.8 — Euro-scaled idle CO ceiling
-    if high and dna.co_low_idle is not None:  # vocab: GAS_VOCABULARY §11
-        adjusted["co"]["max"] = dna.co_low_idle
-        # vocab: GAS_VOCABULARY §10.2 normal_with_cat — CO ceiling per CoC limit
-    return adjusted
-
-
 def _calibrate_o2_bias_low_bounds(
     signature: dict,
     dna: GasLabDnaView,
@@ -290,10 +252,6 @@ def _matching_fault_candidates(
 ) -> list[str]:
     """Return ontology fault names whose six-channel signature matches.
 
-    When *dna* carries per-vehicle CoC targets, NORMAL_OPERATION bounds are
-    tightened or loosened before matching so the per-vehicle baseline determines
-    what counts as normal.
-
     Source: ``GAS_WIKI §7``.
     """
     faults = ontology.get("faults", {})
@@ -323,7 +281,7 @@ def _matching_fault_candidates(
         sig = entry["signature"]
         if dna is not None:
             if name == "NORMAL_OPERATION":
-                sig = _coc_adjust_normal_bounds(sig, dna)
+                sig = {**sig, "co": {**sig["co"], "max": _euro_thresholds(dna).co_idle_ceiling}}  # wiki: GASWIKI-02 §2.8
             elif name == "O2_SENSOR_BIASED_LOW":
                 sig = _calibrate_o2_bias_low_bounds(
                     sig, dna, ontology.get("validity_gates", {}).get("exhaust_gas_triangle")

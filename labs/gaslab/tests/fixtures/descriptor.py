@@ -71,11 +71,6 @@ _BOX_DEFS: list[dict[str, Any]] = [
         "sig": "TIMING_OVER_ADVANCED",
         "src": "GAS_WIKI §7.12; GAS_VOCABULARY §10.5 high_combustion_temp (identical gas signature to HCT; unreachable in v1 — audit AF-1)",
     },
-    # --- §7.13 TIMING_RETARDED ---
-    {
-        "sig": "TIMING_RETARDED",
-        "src": "GAS_WIKI §7.13; GAS_VOCABULARY §10.5 misfire_suppression",
-    },
     # --- §7.14 O2_SENSOR_BIASED_LOW ---
     {
         "sig": "O2_SENSOR_BIASED_LOW",
@@ -90,11 +85,6 @@ _BOX_DEFS: list[dict[str, Any]] = [
     {
         "sig": "WORN_ENGINE",
         "src": "GAS_WIKI §7.16; GAS_VOCABULARY §10.1-10.5 (unreachable in v1 — audit AF-3)",
-    },
-    # --- §7.17 FLAT_CAMSHAFT ---
-    {
-        "sig": "FLAT_CAMSHAFT",
-        "src": "GAS_WIKI §7.17; GAS_VOCABULARY §10.1-10.5",
     },
     # --- §7.18 GDI_INTAKE_VALVE_CARBON ---
     {
@@ -211,10 +201,6 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
         FieldRange("dna_secondary_air_equipped", "bool"),
         FieldRange("dna_has_catalyst", "bool"),
         FieldRange("dna_egr_equipped", "bool"),
-        FieldRange("dna_target_lambda_v112", "Optional[float]", 0.5, 2.5),
-        FieldRange("dna_co_low_idle", "Optional[float]", 0.0, 15.0),
-        FieldRange("dna_co_high_idle", "Optional[float]", 0.0, 15.0),
-        FieldRange("dna_confidence", "str"),
     ]
 
     # --- Row parser helpers (mirror gaslab_suite_runner.py) ---
@@ -228,10 +214,6 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
         "upstream_o2_type": "NARROWBAND_0_TO_1V",
         "has_catalyst": True,
         "egr_equipped": False,
-        "target_lambda_v112": None,
-        "co_low_idle": None,
-        "co_high_idle": None,
-        "confidence": "NONE",
     }
 
     # --- Box table ---
@@ -286,10 +268,6 @@ def build_gaslab_descriptor() -> ModuleDescriptor:
             upstream_o2_type=row["dna_upstream_o2_type"],
             has_catalyst=_parse_bool(row["dna_has_catalyst"]),
             egr_equipped=_parse_bool(row["dna_egr_equipped"]),
-            target_lambda_v112=_parse_float(row.get("dna_target_lambda_v112", "")),
-            co_low_idle=_parse_float(row.get("dna_co_low_idle", "")),
-            co_high_idle=_parse_float(row.get("dna_co_high_idle", "")),
-            confidence=row.get("dna_confidence", "").strip() or "NONE",
         )
 
     def build_args(row: dict[str, str]) -> tuple:

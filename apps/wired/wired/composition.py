@@ -618,14 +618,7 @@ def _run_gaslab(
     high_reading = None if _missing(gas_inputs, _GAS_HIGH_IDLE_KEYS) else _gas_reading(gas_inputs, _GAS_HIGH_IDLE_KEYS)
 
     context = GasLabContext(
-        dna=_build_gas_dna_view(
-            vin_dna,
-            coc_target_lambda_v112=gas_inputs.get("coc_target_lambda_v112"),
-            coc_target_lambda_low=gas_inputs.get("coc_target_lambda_low"),
-            coc_target_lambda_high=gas_inputs.get("coc_target_lambda_high"),
-            coc_co_low_idle=gas_inputs.get("coc_co_low_idle"),
-            coc_co_high_idle=gas_inputs.get("coc_co_high_idle"),
-        ),
+        dna=_build_gas_dna_view(vin_dna),
         # T-COMA-3b: a will_not_start sample is a cranking sample, whatever the gas form says
         engine_state=GASEngineStateBucket.CRANKING
         if cranking
@@ -679,24 +672,9 @@ def _run_gaslab(
     )
 
 
-def _build_gas_dna_view(
-    vin_dna: dict[str, Any],
-    *,
-    coc_target_lambda_v112: float | None = None,
-    coc_target_lambda_low: float | None = None,
-    coc_target_lambda_high: float | None = None,
-    coc_co_low_idle: float | None = None,
-    coc_co_high_idle: float | None = None,
-) -> GasLabDnaView:
+def _build_gas_dna_view(vin_dna: dict[str, Any]) -> GasLabDnaView:
     """Project VIN/DNA output into GASLab's local DNA view."""
     emissions = _as_dict(vin_dna.get("emissions"))
-    target_lambda = coc_target_lambda_v112
-    if target_lambda is None:
-        if coc_target_lambda_low is not None and coc_target_lambda_high is not None:
-            target_lambda = (coc_target_lambda_low + coc_target_lambda_high) / 2.0
-            # wiki: GAS_VOCABULARY §3 — CoC lambda target midpoint fallback
-        else:
-            target_lambda = vin_dna.get("target_lambda_v112")
 
     induction = str(vin_dna.get("induction_type", "NATURALLY_ASPIRATED"))
     if induction in {"TURBOCHARGED", "SUPERCHARGED"}:
@@ -721,15 +699,6 @@ def _build_gas_dna_view(
         egr_equipped=bool(emissions.get("egr_equipped", False)),
         air_metering_strategy=air_metering_strategy,
         # consumer: T-AUD-1060 EVAP vs EGR separator (MAF vs MAP)
-        target_lambda_v112=target_lambda,
-        # consumer: GASLab rule_engine._coc_adjust_normal_bounds lambda target window
-        co_low_idle=coc_co_low_idle if coc_co_low_idle is not None else vin_dna.get("co_low_idle"),
-        # consumer: GASLab rule_engine._coc_adjust_normal_bounds low-idle CO max
-        co_high_idle=coc_co_high_idle
-        if coc_co_high_idle is not None
-        else vin_dna.get("co_high_idle"),
-        # consumer: GASLab rule_engine._coc_adjust_normal_bounds high-idle CO max
-        confidence=str(vin_dna.get("confidence", "NONE")),
     )
 
 

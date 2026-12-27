@@ -277,18 +277,6 @@ faults:
       nox: { min: 1000, max: 5000 }  # wiki: GAS_WIKI §7.12 — very high, vocab: GAS_VOCABULARY §10.5 high_combustion_temp
       lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.12 — ≈ 1.0
 
-  # --- §7.13 ---------------------------------------------------------------
-  TIMING_RETARDED:
-    citation: "GAS_WIKI §7.13"
-    operating_state: "STABILIZED_IDLE"
-    signature:
-      hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.13 — slight increase
-      co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.13 — no change / slight increase
-      co2: { min: 11.0, max: 16.0 }  # wiki: GAS_WIKI §7.13 — no change to moderate drop, vocab: GAS_VOCABULARY §10.3 combustion_deficit
-      o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.13 — no change
-      nox: { min: 0,   max: 50 }     # wiki: GAS_WIKI §7.13 — very low, vocab: GAS_VOCABULARY §10.5 misfire_suppression
-      lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.13 — ≈ 1.0
-
   # --- §7.14 ---------------------------------------------------------------
   O2_SENSOR_BIASED_LOW:
     citation: "GAS_WIKI §7.14"
@@ -317,23 +305,6 @@ faults:
       o2:  { min: 1.1, max: 5.5 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.4; T-AUD-979
       nox: { min: 0,   max: 500 }    # wiki: GAS_WIKI §7.15 — slight increase, vocab: GAS_VOCABULARY §10.5 elevated_idle
       lambda: { min: 1.05, max: 1.33 } # wiki: GAS_WIKI §7.15 — > 1.0 (lean); T-AUD-979
-
-  # --- §7.17 ---------------------------------------------------------------
-  FLAT_CAMSHAFT:
-    citation: "GAS_WIKI §7.17"
-    operating_state: "STABILIZED_IDLE"
-    signature:
-      hc:  { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease
-      co:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.17 — slight decrease
-      co2: { min: 13.0, max: 16.0 }  # wiki: GAS_WIKI §7.17 — slight decrease
-      o2:  { min: 0.0, max: 0.5 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease
-      nox: { min: 0,   max: 100 }    # wiki: GAS_WIKI §7.17 — no change / slight decrease
-      lambda: { min: 0.97, max: 1.03 }  # wiki: GAS_WIKI §7.17 — ≈ 1.0
-    differentiator_edges:
-      - type: physical_check
-        key: CYLINDER_CONTRIBUTION_TEST                   # wiki: GAS_WIKI §7.17
-      - type: rpm_differential
-        note: "cam timing degrades across RPM bands; flat at low idle"  # wiki: GAS_WIKI §7.17, §11.2
 
   # --- §7.18 ---------------------------------------------------------------
   GDI_INTAKE_VALVE_CARBON:

@@ -1,6 +1,6 @@
 """Per-signature reachability tests for ``iter_edge_probes()``.
 
-Verifies that each of the three hand-tuned edge probes in
+Verifies that each of the two hand-tuned edge probes in
 ``tests/fixtures/synthetic_grid.py`` classifies to its intended
 ``ChemicalSignature`` under at least one ``(GasLabDnaView,
 EngineStateBucket)`` combination.
@@ -49,7 +49,6 @@ def _dna(**overrides: object) -> GasLabDnaView:
 # Each case: (target_signature, dna_override, note)
 # dna_override = None means "try default (PORT) AND gated (GDI+EGR+catalyst)"
 _HARD_SIGNATURES: list[tuple[str, dict[str, object] | None]] = [
-    ("FLAT_CAMSHAFT", None),                       # wiki: GAS_WIKI §7.17
     ("VACUUM_REGULATOR_DIAPHRAGM_RUPTURE", None),  # wiki: GAS_WIKI §7.19 — needs NON_GDI
     ("INCOMPLETE_COMBUSTION", None),                # wiki: GAS_WIKI §7.31 — compression-loss partial combustion
 ]

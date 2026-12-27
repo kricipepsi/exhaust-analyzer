@@ -7,20 +7,14 @@ Source: ``GAS_WIKI §2.4``.
 
 from __future__ import annotations
 
-from typing import Optional
-
 from pydantic import BaseModel, ConfigDict, Field
 
 
 class GasLabDnaView(BaseModel):
-    """The 14-field DNA slice GASLab consumes.
+    """The 10-field DNA slice GASLab consumes.
 
     GASLab does not consume the full ``VehicleDNA``.  COMLab's projector
     hands it this typed slice.  Source: ``GAS_WIKI §1.4`` table.
-
-    ``target_lambda_v112`` carries the certified CoC λ value.
-    When present, the consumer uses a window of ``[v112 - 0.005, v112 + 0.005]``;
-    absent → generic ±0.005 window (centered on 1.000).
     """
 
     model_config = ConfigDict(frozen=True)
@@ -35,7 +29,3 @@ class GasLabDnaView(BaseModel):
     has_catalyst: bool  # wiki: GAS_WIKI §1.4
     egr_equipped: bool  # wiki: GAS_WIKI §1.4
     air_metering_strategy: str = "UNKNOWN"  # consumer: T-AUD-1060 EVAP vs EGR separator (MAF vs MAP)
-    target_lambda_v112: Optional[float] = Field(default=None, ge=0.5, le=2.5)  # vocab: GAS_VOCABULARY §6
-    co_low_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2
-    co_high_idle: Optional[float] = Field(default=None, ge=0.0, le=15.0)  # vocab: GAS_VOCABULARY §2
-    confidence: str = "NONE"  # wiki: GAS_WIKI §1.4

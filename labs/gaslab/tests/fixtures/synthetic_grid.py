@@ -39,19 +39,15 @@ def boundary_grid() -> Iterator[GasReading]:
 
 
 def iter_edge_probes() -> Iterator[GasReading]:
-    """Hand-tuned probes for three hard-to-reach ChemicalSignature values.
+    """Hand-tuned probes for two hard-to-reach ChemicalSignature values.
 
     Each probe targets a narrow fault-signature corner that the
     boundary-grid step size skips.  Values are tuned to the centre of
     the per-fault box while escaping narrower competitor bounds.
 
-    Sources: ``GAS_WIKI §7.17``, ``§7.19``, ``§7.31``.
+    Sources: ``GAS_WIKI §7.19``, ``§7.31``.
     Closes: T-P5-1d → T-P6-6, T-P8-1.
     """
-    # FLAT_CAMSHAFT — wiki: GAS_WIKI §7.17
-    # Escapes NORMAL_OPERATION (hc > 35) and TIMING_RETARDED (nox > 50).
-    yield GasReading(hc=50, co=0.25, co2=13.75, o2=0.25, nox=75)  # wiki: GAS_WIKI §7.17
-
     # VACUUM_REGULATOR_DIAPHRAGM_RUPTURE — wiki: GAS_WIKI §7.19
     # Escapes RICH_MIXTURE (hc > 500, T-AUD-971).  Disambiguated from
     # GDI_HPFP_INTERNAL_SEAL_LEAK by dna_gate (NON_GDI vs GDI).

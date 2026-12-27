@@ -41,9 +41,9 @@ def probe_ontology(ontology: dict) -> dict:
     return probe
 
 
-@pytest.mark.parametrize(("name", "expected"), [("FLAT_CAMSHAFT", 3.46), ("TIMING_RETARDED", 3.36)])
+@pytest.mark.parametrize(("name", "expected"), [("O2_SENSOR_BIASED_HIGH", 11.1793), ("NORMAL_OPERATION", 2.1388)])
 def test_box_edit_does_not_rescale_unrelated_fault(ontology: dict, probe_ontology: dict, name: str, expected: float) -> None:
-    """Kills: live medians (probe 3.2567 / 3.1567)."""
+    """Kills: live medians (probe 8.2470 / 1.2788)."""
     assert _ranking_specificity(name, ontology["faults"]) == pytest.approx(expected, abs=1e-4)
     assert _ranking_specificity(name, probe_ontology["faults"]) == pytest.approx(expected, abs=1e-4)
 

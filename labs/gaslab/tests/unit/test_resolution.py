@@ -172,10 +172,12 @@ def test_no_orphan_after_resolution(ontology: dict) -> None:
             continue
         if name.value in ("WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"):  # T-AUD-1323: no box
             continue
+        if name.value in ("TIMING_RETARDED", "FLAT_CAMSHAFT"):  # T-AUD-1322: no box
+            continue
         assert name.value in faults, (
             f"{name.value}: missing from ontology faults — orphaned"
         )
-    assert len(faults) == 31, f"expected 31 faults, got {len(faults)}"
+    assert len(faults) == 29, f"expected 29 faults, got {len(faults)}"
 
 
 # ---------------------------------------------------------------------------
@@ -291,55 +293,17 @@ def test_differentiator_physical_check_does_not_filter(ontology: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-P6-4 — specificity-pair differentiator edges (closes T-P5-1c)
+# T-P6-4 — differentiator edges (closes T-P5-1c)
 # ---------------------------------------------------------------------------
 
 
-def test_specificity_pairs_have_differentiators(ontology: dict) -> None:
-    """Both faults of the T-P5-1c specificity pair have non-empty ``differentiator_edges``.
+def test_o2_sensor_biased_low_has_differentiators(ontology: dict) -> None:
+    """The last fault of the T-P5-1c specificity pairs keeps its two informational ``differentiator_edges``.
 
-    Per ``GASLAB_AUDIT_2026-05-19.md §4.4`` FLAT_CAMSHAFT/O2_SENSOR_BIASED_LOW share >= 98%
-    signature-width specificity (the two WORN_PISTON_RINGS pairs went with that box, T-AUD-1323).
+    Its partners went with their boxes: WORN_PISTON_RINGS (T-AUD-1323) and FLAT_CAMSHAFT (T-AUD-1322).
     """
-    required = ("FLAT_CAMSHAFT", "O2_SENSOR_BIASED_LOW")
-    faults = ontology["faults"]
-    missing: list[str] = []
-    for name in required:
-        edges = faults[name].get("differentiator_edges")
-        if not edges:
-            missing.append(name)
-    assert not missing, f"Faults missing differentiator_edges: {missing}"
-
-
-def test_flat_camshaft_vs_o2_sensor_resolves_deterministic(
-    ontology: dict,
-) -> None:
-    """FLAT_CAMSHAFT vs O2_SENSOR_BIASED_LOW overlap is documented with
-    informational edges (physical_check + rpm_differential).
-
-    No DNA-typed edge exists for this pair per GAS_WIKI §7.14/§7.17.
-    apply_differentiators preserves both candidates with
-    informational-only edges.  T-P6-5 will activate rpm_differential
-    when EngineStateBucket plumbing is in place.
-    """
-    candidates = ["FLAT_CAMSHAFT", "O2_SENSOR_BIASED_LOW"]
-    reading = _reading(hc=50, co=0.5, co2=14.5, o2=0.15, nox=50)
-    dna = _dna()
-    result = apply_differentiators(candidates, reading, dna, ontology)
-
-    # Both survive — informational edges only (no dna-typed edge exists).
-    assert set(result) == set(candidates), (
-        f"expected both candidates to survive, got {result}"
-    )
-
-    # Edge shape: each entry carries 2 informational edges.
-    faults = ontology["faults"]
-    for name in candidates:
-        edges = faults[name].get("differentiator_edges", [])
-        edge_types = {e.get("type") for e in edges}
-        assert edge_types == {"physical_check", "rpm_differential"}, (
-            f"{name}: expected physical_check + rpm_differential, got {edge_types}"
-        )
+    edges = ontology["faults"]["O2_SENSOR_BIASED_LOW"].get("differentiator_edges", [])
+    assert {e.get("type") for e in edges} == {"physical_check", "rpm_differential"}
 
 
 # ---------------------------------------------------------------------------
@@ -408,9 +372,8 @@ def test_rpm_differential_passes_when_state_matches() -> None:
 
 
 # ---------------------------------------------------------------------------
-# CHI-1 — co_high_idle never moves the rich-CO lower bound of the
-# CAM_TIMING_RETARDED_MAP rich branch, at any confidence (T-GASA-57).  The
-# bound is always the signature floor _CAM_MAP_CO_FLOOR_2500 = 1.5 %CO at
+# CHI-1 — the rich-CO lower bound of the CAM_TIMING_RETARDED_MAP rich branch
+# (T-GASA-57) is always the signature floor _CAM_MAP_CO_FLOOR_2500 = 1.5 %CO at
 # 2500 RPM (W0704; GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP CO 1.5-4.5 %).
 # ---------------------------------------------------------------------------
 
@@ -441,60 +404,26 @@ def _cam_map_high(co: float) -> GasReading:
     return _reading(hc=200, co=co, co2=12.0, o2=0.2, nox=200)
 
 
-def test_co_high_idle_does_not_move_cam_map_floor(ontology: dict) -> None:
-    """A HIGH-confidence co_high_idle (a CoC 2-speed-idle legal limit, a healthy
-    ceiling) does not replace the CAM_TIMING_RETARDED_MAP rich-CO floor.  The
-    floor stays the 1.5 %CO signature floor (W0704) in both directions
-    (T-GASA-57).
+def test_cam_map_co_floor_at_2500(ontology: dict) -> None:
+    """The CAM_TIMING_RETARDED_MAP rich-CO floor is the 1.5 %CO signature floor (W0704, T-GASA-57).
 
-    co_high_idle=2.0: reading_high.co 1.8 >= 1.5 keeps CAM_TIMING_RETARDED_MAP
-    (an override to 2.0 would drop it).  co_high_idle=0.3: reading_high.co 1.0
-    < 1.5 drops it (an override to 0.3 would keep it).
+    reading_high.co 1.8 >= 1.5 keeps CAM_TIMING_RETARDED_MAP; 1.0 < 1.5 drops it.
     Wiki: GASWIKI-06B §FAULT_CAM_TIMING_RETARDED_MAP (2500) CO 1.5-4.5 %.
     """
-    # Legal limit above the floor -> floor still 1.5, co=1.8 survives.
     result_above = apply_differentiators(
         ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(),
-        _dna(confidence="HIGH", co_high_idle=2.0), ontology,
+        _dna(), ontology,
         reading_high=_cam_map_high(co=1.8),
     )
     assert result_above == ["CAM_TIMING_RETARDED_MAP"], (
-        f"co=1.8 >= floor 1.5, co_high_idle=2.0 ignored → CAM_MAP should survive, got {result_above}"
+        f"co=1.8 >= floor 1.5 → CAM_MAP should survive, got {result_above}"
     )
 
-    # Legal limit below the floor -> floor still 1.5, co=1.0 drops.
     result_below = apply_differentiators(
         ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(),
-        _dna(confidence="HIGH", co_high_idle=0.3), ontology,
+        _dna(), ontology,
         reading_high=_cam_map_high(co=1.0),
     )
     assert result_below == [], (
-        f"co=1.0 < floor 1.5, co_high_idle=0.3 ignored → CAM_MAP should drop, got {result_below}"
-    )
-
-
-def test_co_high_idle_falls_back_to_euro_default(ontology: dict) -> None:
-    """With co_high_idle absent or not HIGH-confidence, the Euro default is used.
-    co=1.8 is above the Euro-4 default and keeps CAM_TIMING_RETARDED_MAP; this
-    is the regression guard against the override leaking into the default path.
-    Wiki: GAS_VOCABULARY §11 (override gate), wikiNEW §2.8 (Euro default).
-    """
-    # Case A: co_high_idle absent -> Euro default.
-    dna_none = _dna(confidence="HIGH", co_high_idle=None)
-    result_none = apply_differentiators(
-        ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(), dna_none, ontology,
-        reading_high=_cam_map_high(co=1.8),
-    )
-    assert result_none == ["CAM_TIMING_RETARDED_MAP"], (
-        f"co_high_idle None -> Euro default active, co=1.8 survives, got {result_none}"
-    )
-
-    # Case B: co_high_idle populated but confidence != HIGH -> Euro default.
-    dna_low_conf = _dna(confidence="MEDIUM", co_high_idle=2.0)
-    result_low_conf = apply_differentiators(
-        ["CAM_TIMING_RETARDED_MAP"], _cam_map_idle(), dna_low_conf, ontology,
-        reading_high=_cam_map_high(co=1.8),
-    )
-    assert result_low_conf == ["CAM_TIMING_RETARDED_MAP"], (
-        f"confidence != HIGH -> Euro default active, co=1.8 survives, got {result_low_conf}"
+        f"co=1.0 < floor 1.5 → CAM_MAP should drop, got {result_below}"
     )

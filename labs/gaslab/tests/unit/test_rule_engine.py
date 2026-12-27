@@ -11,7 +11,7 @@ from gaslab.contracts import ChemicalSignature, EngineStateBucket, GasReading, S
 from gaslab.dna_view import GasLabDnaView
 from gaslab.ontology_loader import load_ontology
 from gaslab.resolution import _euro_thresholds, _resolve_lean_timing_cosurvival, apply_differentiators
-from gaslab.rule_engine import _coc_adjust_normal_bounds, _matching_fault_candidates, classify
+from gaslab.rule_engine import _matching_fault_candidates, classify
 
 
 # ---------------------------------------------------------------------------
@@ -280,7 +280,7 @@ def test_specificity_prefers_narrowest_match(ontology: dict) -> None:
     """When multiple faults match, the narrowest (most specific) wins.
 
     A reading on the edge of NORMAL_OPERATION also matches wider catch-all
-    signatures (FLAT_CAMSHAFT). Specificity tie-breaking
+    signatures. Specificity tie-breaking
     picks NORMAL_OPERATION because its bounds are the tightest.
     """
     reading = _reading(
@@ -392,144 +392,8 @@ def test_coolant_intrusion_rule_boundary(ontology: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-GV2-3 — per-vehicle CoC target consumer tests (reconciled)
+# Euro-scaled idle CO ceiling of NORMAL_OPERATION
 # ---------------------------------------------------------------------------
-
-
-def test_normal_lambda_window_centres_on_v112(ontology: dict) -> None:
-    """With target_lambda_v112 = 1.000, NORMAL matches lambda in [0.995, 1.005] and rejects 0.989/1.011.
-    With v112 = None, the generic window is unchanged.
-    """
-    sig = {"lambda": {"min": 0.995, "max": 1.005}}
-    
-    # 1. target_lambda_v112 = 1.000 -> [0.995, 1.005]
-    dna_1 = _dna(target_lambda_v112=1.000)
-    adjusted_1 = _coc_adjust_normal_bounds(sig, dna_1)
-    assert adjusted_1["lambda"]["min"] == pytest.approx(0.995)
-    assert adjusted_1["lambda"]["max"] == pytest.approx(1.005)
-
-    # Test match logic using candidates
-    # Nominal reading (lambda is ~1.000) matches NORMAL_OPERATION
-    reading_nominal = _reading(hc=15, co=0.2, co2=15.0, o2=0.2, nox=50)
-    candidates_nominal = _matching_fault_candidates(
-        reading_nominal, EngineStateBucket.STABILIZED_IDLE, ontology, dna_1,
-    )
-    assert "NORMAL_OPERATION" in candidates_nominal
-
-    # Rich reading (lambda ~ 0.989) is outside [0.995, 1.005] and rejects NORMAL
-    reading_rich = _reading(hc=15, co=0.45, co2=15.0, o2=0.01, nox=50)
-    candidates_rich = _matching_fault_candidates(
-        reading_rich, EngineStateBucket.STABILIZED_IDLE, ontology, dna_1,
-    )
-    assert "NORMAL_OPERATION" not in candidates_rich
-
-    # Lean reading (lambda ~ 1.011) is outside [0.995, 1.005] and rejects NORMAL
-    reading_lean = _reading(hc=15, co=0.10, co2=14.5, o2=0.45, nox=50)
-    candidates_lean = _matching_fault_candidates(
-        reading_lean, EngineStateBucket.STABILIZED_IDLE, ontology, dna_1,
-    )
-    assert "NORMAL_OPERATION" not in candidates_lean
-
-    # 2. With v112 = None, the generic window is unchanged
-    dna_none = _dna(target_lambda_v112=None)
-    adjusted_none = _coc_adjust_normal_bounds(sig, dna_none)
-    assert adjusted_none["lambda"] == sig["lambda"]
-
-
-def test_co_low_idle_ceiling_unchanged() -> None:
-    """Existing per-vehicle CO behavior preserved (regression guard)."""
-    sig = {"co": {"min": 0.1, "max": 0.45}}
-    dna = _dna(co_low_idle=0.30)
-    adjusted = _coc_adjust_normal_bounds(sig, dna)
-    assert adjusted["co"]["max"] == 0.30
-    assert adjusted["co"]["min"] == 0.1  # unchanged
-
-
-def test_coc_adjust_uses_euro_default_when_targets_none() -> None:
-    """When CoC targets are None, Euro scaling still sets the CO ceiling."""
-    sig = {"co": {"min": 0.1, "max": 0.45}, "lambda": {"min": 0.995, "max": 1.005}}
-    dna = _dna(target_lambda_v112=None, co_low_idle=None)
-    adjusted = _coc_adjust_normal_bounds(sig, dna)
-    assert adjusted["co"]["max"] == 0.3
-    assert adjusted["lambda"] == sig["lambda"]
-
-
-def test_coc_tighter_lambda_shrinks_normal_window(ontology: dict) -> None:
-    """A nominal reading is normal for generic bounds but outside when shifted.
-
-    When target_lambda_v112=0.980, the NORMAL_OPERATION window becomes λ=0.975–0.985.
-    A nominal reading (measured λ near 1.00) falls outside and must NOT match NORMAL_OPERATION.
-    """
-    reading = _reading(hc=15, co=0.2, co2=15.0, o2=0.2, nox=50)
-    dna = _dna(target_lambda_v112=0.980)
-    candidates = _matching_fault_candidates(
-        reading, EngineStateBucket.STABILIZED_IDLE, ontology, dna,
-    )
-    assert "NORMAL_OPERATION" not in candidates, (
-        f"CoC-shifted λ window [0.975,0.985] should reject measured λ near 1.00, got {candidates}"
-    )
-
-
-def test_coc_co_target_blocks_borderline_normal(ontology: dict) -> None:
-    """CO=0.15 is normal at the Euro 4 idle ceiling (0.2) but outside a CoC limit of 0.12 (T-GASA-18 review)."""
-    reading = _reading(hc=15, co=0.15, co2=15.0, o2=0.1, nox=50)  # λ ≈ 0.999, inside the NORMAL window
-    without_coc = _matching_fault_candidates(
-        reading, EngineStateBucket.STABILIZED_IDLE, ontology, _dna(),
-    )
-    assert "NORMAL_OPERATION" in without_coc, without_coc
-    dna = _dna(co_low_idle=0.12)
-    candidates = _matching_fault_candidates(
-        reading, EngineStateBucket.STABILIZED_IDLE, ontology, dna,
-    )
-    assert "NORMAL_OPERATION" not in candidates, (
-        f"CoC CO limit 0.12 should reject CO=0.15, got {candidates}"
-    )
-
-
-def test_coc_classify_changes_verdict_with_tighter_target(ontology: dict) -> None:
-    """Full classify() returns non-NORMAL_OPERATION when CoC target tightens bounds."""
-    reading = _reading(hc=15, co=0.40, co2=15.0, o2=0.2, nox=50)
-    # Euro-2 DNA: CO ≤ 0.50 → NORMAL_OPERATION
-    dna_generic = _dna(euro_emission_category="Euro 2", co_low_idle=None)
-    chem_generic, _ = classify(reading, dna_generic, EngineStateBucket.STABILIZED_IDLE, ontology)
-    assert chem_generic == ChemicalSignature.NORMAL_OPERATION
-    # CoC DNA: CO ≤ 0.30 → NORMAL_OPERATION; CO=0.40 falls outside
-    dna_coc = _dna(co_low_idle=0.30)
-    chem_coc, _ = classify(reading, dna_coc, EngineStateBucket.STABILIZED_IDLE, ontology)
-    assert chem_coc != ChemicalSignature.NORMAL_OPERATION, (
-        f"CoC-tightened CO max should change verdict from NORMAL_OPERATION, got {chem_coc}"
-    )
-
-
-def test_coc_graceful_degradation_when_fields_absent(ontology: dict) -> None:
-    """When CoC fields are None, classify falls back to generic thresholds."""
-    reading = _reading()
-    dna = _dna(target_lambda_v112=None, co_low_idle=None, co_high_idle=None)
-    chem, validity = classify(reading, dna, EngineStateBucket.STABILIZED_IDLE, ontology)
-    assert chem == ChemicalSignature.NORMAL_OPERATION
-    assert validity == SampleValidity.VALID
-
-
-def test_coc_shifted_lambda_admits_otherwise_rejected_lambda(ontology: dict) -> None:
-    """A reading at λ=0.990 is rejected by generic bounds but admitted when target_lambda_v112=0.990."""
-    reading = _reading(hc=15, co=0.40, co2=15.0, o2=0.05, nox=50)
-    # Generic DNA: λ outside [0.995, 1.005] should NOT match NORMAL
-    dna_generic = _dna(target_lambda_v112=None)
-    candidates_gen = _matching_fault_candidates(
-        reading, EngineStateBucket.STABILIZED_IDLE, ontology, dna_generic,
-    )
-    assert "NORMAL_OPERATION" not in candidates_gen, (
-        "generic ±0.005 window should reject λ≈0.990"
-    )
-
-    # With shifted CoC target: λ=0.990 is admitted
-    dna_shifted = _dna(euro_emission_category="Euro 2", target_lambda_v112=0.990)
-    candidates_shifted = _matching_fault_candidates(
-        reading, EngineStateBucket.STABILIZED_IDLE, ontology, dna_shifted,
-    )
-    assert "NORMAL_OPERATION" in candidates_shifted, (
-        f"CoC target 0.990 should admit λ≈0.990, got {candidates_shifted}"
-    )
 
 
 def test_euro2_loosens_co_ceiling(ontology: dict) -> None:
@@ -540,7 +404,7 @@ def test_euro2_loosens_co_ceiling(ontology: dict) -> None:
         reading,
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
-        _dna(euro_emission_category="Euro 4", co_low_idle=None),
+        _dna(euro_emission_category="Euro 4"),
     )
     assert "NORMAL_OPERATION" not in candidates_euro4
 
@@ -548,7 +412,7 @@ def test_euro2_loosens_co_ceiling(ontology: dict) -> None:
         reading,
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
-        _dna(euro_emission_category="Euro 2", co_low_idle=None),
+        _dna(euro_emission_category="Euro 2"),
     )
     assert "NORMAL_OPERATION" in candidates_euro2
 
@@ -561,25 +425,7 @@ def test_euro_default_is_euro4_when_absent(ontology: dict) -> None:
         reading,
         EngineStateBucket.STABILIZED_IDLE,
         ontology,
-        _dna(euro_emission_category="", co_low_idle=None),
-    )
-
-    assert "NORMAL_OPERATION" not in candidates
-
-
-def test_per_vehicle_coc_overrides_euro_default(ontology: dict) -> None:
-    """HIGH-confidence per-vehicle CoC CO limit wins over Euro defaults."""
-    reading = _reading(hc=15, co=0.40, co2=15.0, o2=0.2, nox=50)
-
-    candidates = _matching_fault_candidates(
-        reading,
-        EngineStateBucket.STABILIZED_IDLE,
-        ontology,
-        _dna(
-            euro_emission_category="Euro 2",
-            co_low_idle=0.30,
-            confidence="HIGH",
-        ),
+        _dna(euro_emission_category=""),
     )
 
     assert "NORMAL_OPERATION" not in candidates
@@ -605,21 +451,6 @@ def test_cam_map_hc_window_2500_ignores_euro_class(ontology: dict) -> None:
             reading_high=_reading(hc=800, co=2.2, co2=12.0, o2=0.2, nox=200),
         )
         assert dropped == [], euro
-
-
-def test_coc_lambda_clamped_to_sane_floor_ceiling() -> None:
-    """CoC lambda edges are clamped to floor 0.90 / ceiling 1.15 (T-AUD-629: wiki λ < 0.90)."""
-    sig = {"lambda": {"min": 0.995, "max": 1.005}}
-    
-    # Extreme low v112 (0.80) -> clamped [0.90, 0.805] inverts: the generic window is kept (T-AUD-673 D17)
-    dna_low = _dna(target_lambda_v112=0.80)
-    adjusted_low = _coc_adjust_normal_bounds(sig, dna_low)
-    assert adjusted_low["lambda"] == sig["lambda"]
-
-    # Extreme high v112 (1.20) -> clamped [1.195, 1.15] inverts: the generic window is kept (T-AUD-673 D17)
-    dna_high = _dna(target_lambda_v112=1.20)
-    adjusted_high = _coc_adjust_normal_bounds(sig, dna_high)
-    assert adjusted_high["lambda"] == sig["lambda"]
 
 
 def test_cam_timing_retarded_maf_persists_at_2500(ontology: dict) -> None:
@@ -1272,33 +1103,6 @@ def test_cam_map_fallback_rejects_falling_lambda_on_euro_2(ontology: dict) -> No
         ontology, reading_high=_reading(hc=1150, co=3.0, co2=11.0, o2=0.0, nox=300),
     )
     assert chem != ChemicalSignature.CAM_TIMING_RETARDED_MAP
-
-
-# ---------------------------------------------------------------------------
-# T-GASA-6 — F-C2-8: per-vehicle CoC overrides apply only at HIGH confidence
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize(("confidence", "applied"), [("NONE", False), ("LOW", False), ("HIGH", True)])
-def test_coc_overrides_only_at_high_confidence(ontology: dict, confidence: str, applied: bool) -> None:
-    """GAS_VOCABULARY §11, GASWIKI-02 §2.8: 'When confidence = HIGH the per-vehicle CoC bounds override'."""
-    sig = ontology["faults"]["NORMAL_OPERATION"]["signature"]
-    plain = _coc_adjust_normal_bounds(sig, _dna(confidence=confidence))
-    coc = _coc_adjust_normal_bounds(sig, _dna(confidence=confidence, co_low_idle=0.45, target_lambda_v112=1.02))
-    assert (coc["co"]["max"] == 0.45) is applied
-    assert (coc["lambda"] == {"min": pytest.approx(1.015), "max": pytest.approx(1.025)}) is applied
-    if not applied:
-        assert coc == plain
-
-
-def test_coc_probe_reading_ignores_coc_below_high(ontology: dict) -> None:
-    """F-C2-8 probe: at confidence NONE/LOW a CoC limit does not change the verdict."""
-    reading = _reading(hc=30, co=0.3, co2=15.0, o2=0.2, nox=40)
-    for confidence in ("NONE", "LOW"):
-        with_coc = classify(reading, _dna(confidence=confidence, co_low_idle=0.45),
-                            EngineStateBucket.STABILIZED_IDLE, ontology)
-        without = classify(reading, _dna(confidence=confidence), EngineStateBucket.STABILIZED_IDLE, ontology)
-        assert with_coc == without
 
 
 # ---------------------------------------------------------------------------

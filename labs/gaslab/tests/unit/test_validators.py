@@ -172,8 +172,6 @@ def test_collision_audit_no_unresolved_overlaps(ontology: dict) -> None:
     # cylinder-contribution test, O2 sensor voltage, and RPM-differential.
     # Tracked as T-P5-1b: needs differentiator_edges review.
     KNOWN_NEAR_IDENTICAL: set[tuple[str, str]] = {
-        ("FLAT_CAMSHAFT", "O2_SENSOR_BIASED_LOW"),
-        ("FLAT_CAMSHAFT", "WORN_PISTON_RINGS"),
         ("O2_SENSOR_BIASED_LOW", "WORN_PISTON_RINGS"),
     }
     # DTC-gated faults (requires_dtc: true, today EGR_DILUTION_MISFIRE) cannot collide at
@@ -459,14 +457,14 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     Uses three probe sources:
     1. Boundary-permutation grid (coarse coverage of analyser envelope).
     2. Midpoint + min/max-corner fault probes per ontology signature.
-    3. Hand-tuned edge probes for three hard-to-reach signatures whose
+    3. Hand-tuned edge probes for two hard-to-reach signatures whose
        boxes are near-subsets of narrower competitors (see
        ``iter_edge_probes()`` in ``tests/fixtures/synthetic_grid.py``).
 
     Gaps closed by T-P6-3 (CAM_TIMING_RETARDED_MAF via cam-timing rule),
     T-P6-5 (rpm_differential via engine_state), and T-P6-6 (four
-    edge probes; T-AUD-1323 deleted the two wear ones with their boxes).
-    The only values that must not appear are the DTC-gated ones and the four wear values without a box.
+    edge probes; T-AUD-1323 and T-AUD-1322 deleted three with their boxes).
+    The only values that must not appear are the DTC-gated ones and the six values without a box.
     """
     dna_default = _dna()
     dna_gated = _dna(
@@ -504,11 +502,6 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     #    narrower competitors.  Each reading sits just outside the
     #    narrower competitors' bounds so only the target fault matches.
     _MANUAL_PROBES: dict[str, GasReading] = {
-        # FLAT_CAMSHAFT: escape NORMAL_OPERATION (hc > 35), TIMING_RETARDED
-        # (nox > 50), O2_SENSOR_BIASED_LOW (co < 0.5).  wiki: GAS_WIKI §7.17
-        "FLAT_CAMSHAFT": GasReading(
-            hc=50, co=0.3, co2=13.5, o2=0.2, nox=75,
-        ),
         # VACUUM_REGULATOR_DIAPHRAGM_RUPTURE: escape RICH_MIXTURE (hc > 500, T-AUD-971).
         # hc=600 is above RICH_MIXTURE's max.  wiki: GAS_WIKI §7.19
         "VACUUM_REGULATOR_DIAPHRAGM_RUPTURE": GasReading(
@@ -544,10 +537,10 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     #    (priority 82, GAS_VOCABULARY §14) implemented in T-P6-3.  Added
     #    manual probe above to ensure it appears in the verdict set.
 
-    # 5. Hand-tuned edge probes for three hard-to-reach signatures
-    #    (FLAT_CAMSHAFT, VRDR, INCOMPLETE_COMBUSTION) whose
+    # 5. Hand-tuned edge probes for two hard-to-reach signatures
+    #    (VRDR, INCOMPLETE_COMBUSTION) whose
     #    boxes are near-subsets of narrower competitors.  Closes T-P5-1d
-    #    → T-P6-6.  Each probe is tuned per GAS_WIKI §7.17/§7.19/§7.31.
+    #    → T-P6-6.  Each probe is tuned per GAS_WIKI §7.19/§7.31.
     for reading in iter_edge_probes():
         for dna in (dna_default, dna_gated):
             chem, _ = classify(reading, dna, engine_state, ontology)
@@ -598,10 +591,12 @@ def test_chemical_signature_30_values_emit(ontology: dict) -> None:
     dtc_gated = {name for name, entry in ontology["faults"].items() if entry.get("requires_dtc")}
     # T-AUD-1323: gas names no worn-engine part, so these four values have no box and no route.
     wear = {"WORN_ENGINE", "WORN_VALVE_SEALS", "WORN_PISTON_RINGS", "POA_SIGNATURE"}
+    # T-AUD-1322: the two boxes that were the healthy box made wider are deleted.
+    healthy_copies = {"TIMING_RETARDED", "FLAT_CAMSHAFT"}
     all_values = set(ChemicalSignature.__members__.values())
     missing = all_values - seen
 
-    assert missing == dtc_gated | wear, (
+    assert missing == dtc_gated | wear | healthy_copies, (
         f"Only {len(seen)}/{len(all_values)} ChemicalSignature values seen. "
         f"Missing ({len(missing)}): {sorted(v.value for v in missing)}; DTC-gated: {sorted(dtc_gated)}"
     )
