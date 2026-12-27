@@ -141,14 +141,12 @@ def test_coverage_matrix_and_aggregate_rate():
     assert "CKP_CMP_FAULT_ACTIVE" in gates
     assert "CODES_RECENTLY_CLEARED" in gates
     assert "WOT_ACTIVE" in gates
-    assert "DFCO_ACTIVE" in gates
 
     # 8. Boundary / rejection cases
     rejection_reasons = {c["expected_rejection"]["reason"] for c in rejections}
     assert any("outside bounds" in r for r in rejection_reasons)
     assert any("must be null" in r for r in rejection_reasons)
     assert any("exceeds DNA" in r for r in rejection_reasons)
-    assert any("Physics_Gate_1" in r for r in rejection_reasons)
     assert any("Physics_Gate_2" in r for r in rejection_reasons)
 
     # 9. Fault families

@@ -49,15 +49,13 @@ class AnalyticsPreconditions:
     @staticmethod
     def evaluate(
         sanitized_pids: dict[str, Any],
-        semantic_gates_passed: bool = True,
     ) -> TrimAnalyticsGate:
         """Evaluate preconditions and return TrimAnalyticsGate.
 
         Args:
             sanitized_pids: PID dict with coolant_temp_c, fuel_sys_status,
                 active_dtcs (list[str] or None), drive_cycles_since_clear,
-                throttle_pos_pct, dfco_active.
-            semantic_gates_passed: True if Physics Gates 1–4 all pass (§4).
+                throttle_pos_pct.
 
         Returns:
             TrimAnalyticsGate.VALID if all preconditions pass, otherwise
@@ -95,13 +93,5 @@ class AnalyticsPreconditions:
         throttle = sanitized_pids.get("throttle_pos_pct")
         if throttle is not None and throttle >= WOT_THROTTLE_THRESHOLD:
             return TrimAnalyticsGate.WOT_ACTIVE
-
-        # Gate 7 — wiki: §9 — Not DFCO
-        if sanitized_pids.get("dfco_active") is True:
-            return TrimAnalyticsGate.DFCO_ACTIVE
-
-        # Gate 8 — wiki: §9 — Semantic gates pass
-        if not semantic_gates_passed:
-            return TrimAnalyticsGate.SEMANTIC_ERROR
 
         return TrimAnalyticsGate.VALID

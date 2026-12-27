@@ -215,49 +215,13 @@ def test_gate6_throttle_missing_pass():
 
 
 # ==================================================================
-# Gate 7 — Not DFCO: dfco_active is not True
-# ==================================================================
-
-def test_gate7_not_dfco_pass():
-    """dfco_active is False → gate passes."""
-    pids = _healthy_pids(dfco_active=False)
-    result = AnalyticsPreconditions.evaluate(pids)
-    assert result == TrimAnalyticsGate.VALID
-
-
-def test_gate7_dfco_fails():
-    """dfco_active is True → DFCO_ACTIVE."""
-    pids = _healthy_pids(dfco_active=True)
-    result = AnalyticsPreconditions.evaluate(pids)
-    assert result == TrimAnalyticsGate.DFCO_ACTIVE
-
-
-# ==================================================================
-# Gate 8 — Semantic gates pass
-# ==================================================================
-
-def test_gate8_semantic_pass():
-    """semantic_gates_passed == True → gate passes."""
-    pids = _healthy_pids()
-    result = AnalyticsPreconditions.evaluate(pids, semantic_gates_passed=True)
-    assert result == TrimAnalyticsGate.VALID
-
-
-def test_gate8_semantic_fails():
-    """semantic_gates_passed == False → SEMANTIC_ERROR."""
-    pids = _healthy_pids()
-    result = AnalyticsPreconditions.evaluate(pids, semantic_gates_passed=False)
-    assert result == TrimAnalyticsGate.SEMANTIC_ERROR
-
-
-# ==================================================================
 # All-VALID integration
 # ==================================================================
 
 def test_all_gates_pass_returns_valid():
-    """Healthy PID dict with semantic_gates_passed=True → VALID."""
+    """Healthy PID dict → VALID."""
     pids = _healthy_pids()
-    result = AnalyticsPreconditions.evaluate(pids, semantic_gates_passed=True)
+    result = AnalyticsPreconditions.evaluate(pids)
     assert result == TrimAnalyticsGate.VALID
 
 
@@ -276,7 +240,7 @@ def test_first_failing_gate_wins():
         throttle_pos_pct=95,
         dfco_active=True,
     )
-    result = AnalyticsPreconditions.evaluate(pids, semantic_gates_passed=False)
+    result = AnalyticsPreconditions.evaluate(pids)
     # Gate 1 (ENGINE_COLD) has highest priority
     assert result == TrimAnalyticsGate.ENGINE_COLD
 
