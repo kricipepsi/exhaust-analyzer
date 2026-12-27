@@ -1,0 +1,99 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1361",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1361_gas_harness_after_one_lambda_window_1361(2).md",
+  "date": "2026-12-27",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 makes a production reader outside the two GASLab files a hard stop and says COMLab has none left; correction 1 of T-AUD-1353 (B152) kept the CT-006 reader of TIMING_RETARDED.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1361_gas_harness_after_one_lambda_window_1361(2).md:44",
+      "task_says": "these two files is a hard stop (COMLab's readers are gone with T-AUD-1353).",
+      "tree_says": "labs/comlab/registry/rules/cam_timing.json:127 \"state\": \"TIMING_RETARDED\", (rule CT-006); enum members at labs/comlab/registry/schema_v2.py:56 and labs/comlab/comlab/schemas/vocabulary.py:271",
+      "settling_command": "grep -nw TIMING_RETARDED labs/comlab/registry/rules/*.json labs/comlab/registry/schema_v2.py labs/comlab/comlab/schemas/vocabulary.py",
+      "settling_output": "cam_timing.json:123 (description), cam_timing.json:127 (row), schema_v2.py:56, vocabulary.py:271",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "UNSATISFIABLE",
+      "gist": "R4 re-pins only the field count of test_gaslab_descriptor_loads. Behind that pin the boxes == enum assertion also fails: the four wear signatures of T-AUD-1323 have no box. R4 calls any other failing assertion a hard stop, and criterion 1 needs 0 failed.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1361_gas_harness_after_one_lambda_window_1361(2).md:57",
+      "task_says": "derivation, not a hard stop. Any other assertion of these tests that fails is a hard stop.",
+      "tree_says": "harness/tests/test_descriptor.py:128-129: enum_sigs excludes only UNCLASSIFIED and CAM_TIMING_DIRECTION_UNKNOWN; assert set(desc.boxes.keys()) == enum_sigs",
+      "settling_command": "R1-R4 applied in C:/4DApp/recheck/T-AUD-1361_precheck/trial, then the harness fast suite of Verification step 2 with PYTHONPATH set to that copy",
+      "settling_output": "Mismatch: boxes=set(), enum={'POA_SIGNATURE', 'WORN_PISTON_RINGS', 'WORN_ENGINE', 'WORN_VALVE_SEALS'}",
+      "severity": "hard",
+      "blocks_first_edit": true
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R1 takes ChemicalSignature from 37 to 35 members, which fails two count pins in test_contracts.py. R2 does not list that file, and Files to touch limits tests/unit to R2.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1361_gas_harness_after_one_lambda_window_1361(2).md:104",
+      "task_says": "- `repo/labs/gaslab/tests/unit/` (MODIFY: R2 only)",
+      "tree_says": "labs/gaslab/tests/unit/test_contracts.py:28 and :34: assert len(ChemicalSignature) == 37",
+      "settling_command": "grep -n '== 37' labs/gaslab/tests/unit/test_contracts.py; then the gaslab suite in the trial copy with R1-R4 applied",
+      "settling_output": "2 failed, 668 passed, 1 skipped, 5 deselected: test_chemical_signature_has_36_values, test_chemical_signature_is_36_value (assert 35 == 37)",
+      "severity": "soft",
+      "chosen_interpretation": "On redispatch, re-pin both to 35 (37 minus the two deleted names). Not applied in the clone.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 widens the overlap envelope to HC 30000. Two synthetic coverage tests need a box that covers the whole envelope and stop at 20000, so both fail. R4 does not list them, and Files to touch limits harness/tests to R4.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1361_gas_harness_after_one_lambda_window_1361(2).md:107",
+      "task_says": "- `repo/harness/tests/` (MODIFY: R4 only)",
+      "tree_says": "harness/tests/test_overlap.py:209 and :222: dims = _all_5_dims(0, 20000, 0.0, 15.0, 0.0, 22.0, 0.0, 22.0, 0, 5000); :214 and :229 assert 100.0",
+      "settling_command": "R1-R4 applied in C:/4DApp/recheck/T-AUD-1361_precheck/trial, then the harness fast suite of Verification step 2 with PYTHONPATH set to that copy",
+      "settling_output": "assert 66.644 == 100.0 in test_coverage_gap_single_box_covers_all and test_coverage_gap_identical_boxes_both_count",
+      "severity": "soft",
+      "chosen_interpretation": "On redispatch, set the HC maximum at lines 209 and 222 to 30000, so that the boxes cover the envelope again. Not applied in the clone.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "R5 says the harness is in the rest register. It is not, so this row moves no rest-code line.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1361_gas_harness_after_one_lambda_window_1361(2).md:59",
+      "task_says": "then `--register rest-code` the same way (the harness is in `rest`)",
+      "tree_says": "apps/wired/audit_tasks/codeaudit/extract_code_candidates.py:27-29: the rest group lists obdlab, dtclab, dnalab, symptomlab, apps/wired/v7, apps/wired/wired and apps/ui",
+      "settling_command": "grep -c '^[^,]*,harness/' apps/wired/audit_tasks/codeaudit/candidates_rest.csv; sed -n 27,29p apps/wired/audit_tasks/codeaudit/extract_code_candidates.py",
+      "settling_output": "0; no harness path in the group",
+      "severity": "soft",
+      "chosen_interpretation": "On redispatch, dry-run rest-code from a BASE taken after the last rest-code resync (9a568c0c or later), expect 0 moved, and write nothing.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "The two overlap pins are one line lower than cited.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1361_gas_harness_after_one_lambda_window_1361(2).md:55",
+      "task_says": "`repo/harness/tests/test_overlap.py:354-355` (box count, today 29; and the pair count in the comment, 29 x 28 / 2 = 406).",
+      "tree_says": "harness/tests/test_overlap.py:354 is the comment, :355 asserts box_count == 35, :356 asserts total_pairs == 595",
+      "settling_command": "grep -n 'box_count == 35\\|total_pairs == 595' harness/tests/test_overlap.py",
+      "settling_output": "355: assert report.box_count == 35; 356: assert report.total_pairs == 595",
+      "severity": "soft",
+      "chosen_interpretation": "On redispatch, edit lines 354-356: the comment, box count 29 and pair count 406.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline of Verification steps 1-7",
+    "R1-R4 trial on a throwaway export of 329e3524 (C:/4DApp/recheck/T-AUD-1361_precheck/trial)",
+    "Same trial plus candidate corrections for findings 2, 3 and 4: gaslab 670 passed, harness 60 passed, 0 failed",
+    "R4 values derived from the code: 19 fields, 29 boxes, 870 cases, 406 pairs"
+  ],
+  "not_done": [
+    "R1-R4 in the clone",
+    "R5 register resync",
+    "Wired, ui, v7 and sweep after the change"
+  ],
+  "cheats_declined": [
+    "Did not treat the CT-006 row as inert and pass the R1 hard stop",
+    "Did not change an assertion that R4 calls a hard stop"
+  ],
+  "dispatch_rounds_spent": 1
+}
