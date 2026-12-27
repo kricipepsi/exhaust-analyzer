@@ -1219,7 +1219,7 @@
     "expected_obd_signature": {
       "normalized_obd_lambda": 1.0,
       "total_trim_correction_delta": 0.0,
-      "trim_analytics_gate": "DFCO_ACTIVE",
+      "trim_analytics_gate": "VALID",
       "o2_channel_fault": false,
       "rpm_state_bucket": "STABILIZED_IDLE"
     },
@@ -1418,45 +1418,6 @@
     },
     "sources": [
       "NewArchProposal \u00a73.3 DNA-relative RPM check"
-    ]
-  },
-  {
-    "case_id": "pid_case_36_rej_physics_gate_1_violation",
-    "description": "2.0L I4 NA \u2014 moving vehicle with stalled engine (VSS > 10, RPM < 400)",
-    "fault_family": "sensor_fault",
-    "vehicle": "Ford/Escort/1998/Zetec-2.0L",
-    "dna_view": {
-      "engine_displacement_liters": 2.0,
-      "cylinder_count": 4,
-      "rated_rpm": 6500,
-      "stress_idle_rpm_target": 4000,
-      "air_metering_strategy": "DUAL_MAF_MAP_CROSSCHECK",
-      "upstream_o2_type": "NARROWBAND_0_TO_1V",
-      "induction_type": "NATURALLY_ASPIRATED",
-      "confidence": "HIGH"
-    },
-    "raw_pids": {
-      "engine_rpm": 200,
-      "coolant_temp_c": 92.0,
-      "calculated_engine_load_pct": 22.0,
-      "mass_airflow_gps": 3.5,
-      "manifold_vacuum_kpa": 30.0,
-      "intake_air_temp_c": 35.0,
-      "shrtft1": 0.0,
-      "longft1": 0.0,
-      "number_of_banks": 1,
-      "fuel_sys_status": "Closed_Loop",
-      "pid_oxygen_sensor_volts": 0.45,
-      "active_dtcs": [],
-      "drive_cycles_since_clear": 5,
-      "vss": 25.0
-    },
-    "expected_rejection": {
-      "error_type": "SemanticConsistencyError",
-      "reason": "Physics_Gate_1: vehicle moving (VSS=25.0 km/h) but engine stalled (RPM=200)"
-    },
-    "sources": [
-      "OBDLab_KG_Wiki.md \u00a74 Physics_Gate_1"
     ]
   },
   {

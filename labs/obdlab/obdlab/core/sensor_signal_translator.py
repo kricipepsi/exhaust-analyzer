@@ -64,7 +64,7 @@ class SensorSignalTranslator:
         """Run the full OBDLab pipeline and return an OBDLivePayload.
 
         Pipeline order per §2.1:
-          1. PIDIngestionValidator — bounds check + unit normalisation (§3)
+          1. PIDIngestionValidator — bounds and contract checks (§3)
           2. State bucketing (§8.2) — computed before semantic check so
              Physics Gate 3 can read rpm_state_bucket (F-O7 fix).
           3. SemanticConsistencyChecker — Physics Gates + thermal gate (§4)
@@ -73,8 +73,7 @@ class SensorSignalTranslator:
           6. AnalyticsPreconditions (§9) — always runs
 
         Args:
-            raw_user_inputs: dict of manually-entered PID values (may include
-                alternate-unit fields like coolant_temp_f, manifold_vacuum_psi).
+            raw_user_inputs: dict of manually-entered PID values.
             dna_view: typed DNA view or None (defaults to
                 NARROWBAND O2 + confidence NONE equivalent).
 
@@ -86,7 +85,7 @@ class SensorSignalTranslator:
                 bank-2 null contract breach.
             SemanticConsistencyError: Physics Gate violation.
         """
-        # [1] PID validation + unit normalisation (§3)
+        # [1] PID validation (§3)
         sanitized = self._validator.validate_and_convert(
             raw_user_inputs, dna_view=dna_view,
         )
@@ -99,7 +98,6 @@ class SensorSignalTranslator:
         # [2] State bucketing (§8.2) — compute early so Physics Gate 3
         # can read rpm_state_bucket (F-O7 fix). Thermal gate may override below.
         rpm_bucket = compute_bucket(sanitized, dna_view)
-        sanitized["rpm_state_bucket"] = rpm_bucket.value
 
         # [3] Semantic consistency — Physics Gates + thermal gate (§4)
         # Physics Gate 3 reads rpm_state_bucket from sanitized (now present).
@@ -109,14 +107,10 @@ class SensorSignalTranslator:
             "rpm_state_bucket_override"
         ]
         engine_warmed: bool = semantic_result["engine_warmed"]
-        gates_passed: list[str] = semantic_result["gates_passed"]
 
         # Apply thermal override to bucket if set
         if thermal_override is not None:
             rpm_bucket = thermal_override
-            sanitized["rpm_state_bucket"] = rpm_bucket.value
-
-        sanitized["engine_warmed"] = engine_warmed
 
         analytics_frozen = rpm_bucket == RpmStateBucket.COLD_OPEN_LOOP_INVALID
 
@@ -137,10 +131,7 @@ class SensorSignalTranslator:
             total_trim = TrimVectorAggregator.aggregate(sanitized)
 
         # [6] Analytics preconditions (§9) — always runs
-        trim_gate = self._analytics.evaluate(
-            sanitized,
-            semantic_gates_passed=(len(gates_passed) == 3),
-        )
+        trim_gate = self._analytics.evaluate(sanitized)
 
         # Assemble OBDLivePayload (§5)
         number_of_banks = sanitized.get("number_of_banks", 1)

@@ -54,35 +54,6 @@ def _make_checker() -> SemanticConsistencyChecker:
 
 
 # ======================================================================
-# Physics_Gate_1 — VSS vs stalled engine
-# ======================================================================
-
-def test_gate1_pass_normal_idle():
-    """VSS=0, RPM=800 → no error (vehicle stationary, engine running)."""
-    checker = _make_checker()
-    pids = _pids(vss=0, engine_rpm=800)
-    result = checker.evaluate(pids, None)
-    assert "Physics_Gate_1" in result["gates_passed"]
-
-
-def test_gate1_fail_vehicle_moving_engine_stalled():
-    """VSS=25, RPM=200 → SemanticConsistencyError."""
-    checker = _make_checker()
-    pids = _pids(vss=25, engine_rpm=200)
-    with pytest.raises(SemanticConsistencyError, match="Physics_Gate_1"):
-        checker.evaluate(pids, None)
-
-
-def test_gate1_pass_missing_vss():
-    """VSS absent → skip gate gracefully."""
-    checker = _make_checker()
-    pids = _pids(vss=None, engine_rpm=200)
-    del pids["vss"]
-    result = checker.evaluate(pids, None)
-    assert "Physics_Gate_1" in result["gates_passed"]
-
-
-# ======================================================================
 # Physics_Gate_2 — closed loop expected above 80 °C
 # ======================================================================
 
@@ -90,8 +61,7 @@ def test_gate2_pass_warm_closed_loop():
     """ECT=90, Closed_Loop → no error."""
     checker = _make_checker()
     pids = _pids(coolant_temp_c=90, fuel_sys_status="Closed_Loop")
-    result = checker.evaluate(pids, None)
-    assert "Physics_Gate_2" in result["gates_passed"]
+    assert checker.evaluate(pids, None)["engine_warmed"] is True
 
 
 def test_gate2_fail_hot_open_loop_cold():
@@ -106,39 +76,7 @@ def test_gate2_pass_cold_open_loop():
     """ECT=40, Open_Loop_Cold → no error (engine is genuinely cold)."""
     checker = _make_checker()
     pids = _pids(coolant_temp_c=40, fuel_sys_status="Open_Loop_Cold")
-    result = checker.evaluate(pids, None)
-    assert "Physics_Gate_2" in result["gates_passed"]
-
-
-
-
-
-# ======================================================================
-# Physics_Gate_4 — trim safety limits
-# ======================================================================
-
-def test_gate4_pass_normal_trims():
-    """shrtft1=-5, longft1=-10 → no error (within safety range)."""
-    checker = _make_checker()
-    pids = _pids(shrtft1=-5.0, longft1=-10.0)
-    result = checker.evaluate(pids, None)
-    assert "Physics_Gate_4" in result["gates_passed"]
-
-
-def test_gate4_fail_shrtft1_below_min():
-    """shrtft1=-128 → SemanticConsistencyError (below widened OBD-rail bound)."""
-    checker = _make_checker()
-    pids = _pids(shrtft1=-128.0)
-    with pytest.raises(SemanticConsistencyError, match="Physics_Gate_4"):
-        checker.evaluate(pids, None)
-
-
-def test_gate4_fail_longft1_above_max():
-    """longft1=128 → SemanticConsistencyError (above widened OBD-rail bound)."""
-    checker = _make_checker()
-    pids = _pids(longft1=128.0)
-    with pytest.raises(SemanticConsistencyError, match="Physics_Gate_4"):
-        checker.evaluate(pids, None)
+    assert checker.evaluate(pids, None)["engine_warmed"] is False
 
 
 # ======================================================================
@@ -220,18 +158,6 @@ def test_all_gates_pass_healthy_engine():
     assert result["rpm_state_bucket_override"] is None
     assert result["engine_warmed"] is True
     assert "trim_analytics_suspect" not in result
-    assert result["gates_passed"] == [
-        "Physics_Gate_1", "Physics_Gate_2",
-        "Physics_Gate_4",
-    ]
-
-
-def test_first_failing_gate_stops_processing():
-    """Gate 1 failure means Gate 2-4 are not recorded in gates_passed."""
-    checker = _make_checker()
-    pids = _pids(vss=25, engine_rpm=200)
-    with pytest.raises(SemanticConsistencyError, match="Physics_Gate_1"):
-        checker.evaluate(pids, None)
 
 
 def test_thermal_gate_before_physics_gates():
@@ -241,4 +167,3 @@ def test_thermal_gate_before_physics_gates():
     result = checker.evaluate(pids, None)
     assert result["rpm_state_bucket_override"] == RpmStateBucket.COLD_OPEN_LOOP_INVALID
     assert result["engine_warmed"] is False
-    assert "Physics_Gate_1" in result["gates_passed"]

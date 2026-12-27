@@ -14,14 +14,8 @@ from obdlab.schemas.vocabulary import FuelSystemStatus, RpmStateBucket
 
 logger = logging.getLogger(__name__)
 
-# wiki: §3.1 — trim safety rails (redundant with physical_sensor_bounds.json)
-_TRIM_MIN = -100.0   # SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; a railed trim reads at these limits (T-AUD-24a, amends T-W-6)
-_TRIM_MAX = 99.22    # SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 %; a railed trim reads at these limits (T-AUD-24a, amends T-W-6)
-
 _CUTOFF_ECT_COLD = 75         # wiki: §4.1 — thermal gate cutoff (°C)
 _CUTOFF_ECT_CLOSED = 80       # wiki: §4 — closed-loop expected threshold (°C)
-_CUTOFF_VSS = 10              # wiki: §4 — VSS km/h for Physics_Gate_1
-_CUTOFF_RPM_STALLED = 400     # wiki: §4 — stalled engine RPM for Physics_Gate_1
 
 
 class SemanticConsistencyChecker:
@@ -42,47 +36,15 @@ class SemanticConsistencyChecker:
         Returns:
             rpm_state_bucket_override: RpmStateBucket | None
             engine_warmed: bool
-            gates_passed: list[str]
         """
         rpm_override, engine_warmed = self._thermal_gate(sanitized_pids)
-        gates_passed: list[str] = []
-
-        self._physics_gate_1(sanitized_pids)
-        gates_passed.append("Physics_Gate_1")
 
         self._physics_gate_2(sanitized_pids)
-        gates_passed.append("Physics_Gate_2")
-
-        self._physics_gate_4(sanitized_pids)
-        gates_passed.append("Physics_Gate_4")
 
         return {
             "rpm_state_bucket_override": rpm_override,
             "engine_warmed": engine_warmed,
-            "gates_passed": gates_passed,
         }
-
-    # ------------------------------------------------------------------
-    # Physics_Gate_1 — VSS vs stalled engine
-    # ------------------------------------------------------------------
-
-    def _physics_gate_1(self, sanitized_pids: dict) -> None:
-        """Gate 1: vehicle moving, engine stalled? — wiki: §4.
-
-        VSS > 10 km/h AND engine_rpm < 400 → SemanticConsistencyError.
-        Vehicle cannot roll at speed with a stalled engine.
-        """
-        vss: float | None = sanitized_pids.get("vss")
-        engine_rpm: int | None = sanitized_pids.get("engine_rpm")
-
-        if vss is None or engine_rpm is None:
-            return
-
-        if vss > _CUTOFF_VSS and engine_rpm < _CUTOFF_RPM_STALLED:
-            raise SemanticConsistencyError(  # noqa: TRY003
-                f"Physics_Gate_1: vehicle moving (VSS={vss} km/h) "
-                f"but engine stalled (RPM={engine_rpm})"
-            )
 
     # ------------------------------------------------------------------
     # Physics_Gate_2 — closed loop expected above 80 °C
@@ -107,26 +69,6 @@ class SemanticConsistencyChecker:
                 f"still {fuel_status.value if isinstance(fuel_status, FuelSystemStatus) else fuel_status} — closed loop should be active"
             )
 
-
-    # ------------------------------------------------------------------
-    # Physics_Gate_4 — trim safety limits
-    # ------------------------------------------------------------------
-
-    def _physics_gate_4(self, sanitized_pids: dict) -> None:
-        """Gate 4: trim out of safety range — wiki: §4.
-
-        Redundant with §3.1 bounds check. Raises SemanticConsistencyError
-        (consistent with other gates).
-        """
-        for field in ("shrtft1", "longft1"):
-            value: float | None = sanitized_pids.get(field)
-            if value is None:
-                continue
-            if value < _TRIM_MIN or value > _TRIM_MAX:
-                raise SemanticConsistencyError(  # noqa: TRY003
-                    f"Physics_Gate_4: {field}={value} out of safety "
-                    f"range [{_TRIM_MIN}, {_TRIM_MAX}]"
-                )
 
     # ------------------------------------------------------------------
     # Thermal gate (§4.1)

@@ -46,8 +46,6 @@ class TrimAnalyticsGate(StrEnum):
     CKP_CMP_FAULT_ACTIVE    = "CKP_CMP_FAULT_ACTIVE"    # wiki: §6.5 — active P0335 / P0340
     CODES_RECENTLY_CLEARED  = "CODES_RECENTLY_CLEARED"  # wiki: §6.5 — < 1 drive cycle since codes_cleared
     WOT_ACTIVE              = "WOT_ACTIVE"              # wiki: §6.5 — throttle at wide-open
-    DFCO_ACTIVE             = "DFCO_ACTIVE"             # wiki: §6.5 — decel fuel cut-off
-    SEMANTIC_ERROR          = "SEMANTIC_ERROR"          # wiki: §6.5 — Physics Gate violation (§4)
 
 
 class FuelSystemStatus(StrEnum):

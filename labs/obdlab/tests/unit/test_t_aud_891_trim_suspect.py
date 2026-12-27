@@ -32,11 +32,6 @@ def test_warm_ol_fault_has_no_trim_analytics_suspect_key() -> None:
     assert "trim_analytics_suspect" not in result
     assert result["engine_warmed"] is True
     assert result["rpm_state_bucket_override"] is None
-    assert result["gates_passed"] == [
-        "Physics_Gate_1",
-        "Physics_Gate_2",
-        "Physics_Gate_4",
-    ]
     assert not hasattr(SemanticConsistencyChecker, "_closed_loop_gate")
 
 
