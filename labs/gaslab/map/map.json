@@ -1,0 +1,2895 @@
+{
+ "callers": {
+  "gaslab.audits:_dna_constraints": [
+   "gaslab.audits:_dna_exclusive"
+  ],
+  "gaslab.audits:_dna_exclusive": [
+   "gaslab.audits:_separated"
+  ],
+  "gaslab.audits:_is_catch_all": [
+   "gaslab.audits:find_uncovered_overlaps",
+   "gaslab.resolution:find_overlaps",
+   "gaslab.rule_engine:_candidate_rank",
+   "gaslab.rule_engine:_ranking_specificity"
+  ],
+  "gaslab.audits:_separated": [
+   "gaslab.audits:find_uncovered_overlaps"
+  ],
+  "gaslab.audits:_signatures_overlap": [
+   "gaslab.audits:find_uncovered_overlaps"
+  ],
+  "gaslab.audits:_state_set": [
+   "gaslab.audits:_separated"
+  ],
+  "gaslab.brettschneider:lambda_chem": [
+   "gaslab.brettschneider:lambda_combustion",
+   "gaslab.process:process",
+   "gaslab.resolution:_deposit_misfire_cleared",
+   "gaslab.resolution:_egr_co_band_normalised",
+   "gaslab.resolution:apply_differentiators",
+   "gaslab.rule_engine:_definitive_match",
+   "gaslab.rule_engine:_high_idle_reads_normal",
+   "gaslab.rule_engine:_signature_values"
+  ],
+  "gaslab.brettschneider:lambda_combustion": [
+   "gaslab.process:process"
+  ],
+  "gaslab.contracts:ChemicalSignature": [
+   "gaslab.rule_engine:_definitive_match",
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.contracts:GasLabPayload": [
+   "gaslab.process:process"
+  ],
+  "gaslab.ontology_loader:OntologyLoadError": [
+   "gaslab.ontology_loader:load_ontology"
+  ],
+  "gaslab.ontology_loader:load_ontology": [
+   "gaslab.process:process"
+  ],
+  "gaslab.resolution:_deposit_misfire_cleared": [
+   "gaslab.resolution:apply_differentiators"
+  ],
+  "gaslab.resolution:_egr_co_band_normalised": [
+   "gaslab.resolution:apply_differentiators"
+  ],
+  "gaslab.resolution:_euro_thresholds": [
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.resolution:_prune_low_hc_misfires_when_timing_confirmed": [
+   "gaslab.resolution:apply_differentiators"
+  ],
+  "gaslab.resolution:_ranges_overlap": [
+   "gaslab.resolution:find_overlaps"
+  ],
+  "gaslab.resolution:_resolve_dna_field": [
+   "gaslab.resolution:apply_differentiators"
+  ],
+  "gaslab.resolution:_resolve_egr_rich_misfire_cosurvival": [
+   "gaslab.resolution:apply_differentiators"
+  ],
+  "gaslab.resolution:_resolve_lean_timing_cosurvival": [
+   "gaslab.resolution:apply_differentiators"
+  ],
+  "gaslab.resolution:_value_within_bounds": [
+   "gaslab.resolution:_deposit_misfire_cleared",
+   "gaslab.resolution:_egr_co_band_normalised",
+   "gaslab.resolution:apply_differentiators"
+  ],
+  "gaslab.resolution:apply_differentiators": [
+   "gaslab.rule_engine:_definitive_match",
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_calibrate_o2_bias_high_bounds": [
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.rule_engine:_calibrate_o2_bias_low_bounds": [
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.rule_engine:_cam_direction_unknown": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_candidate_rank": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_cranking_signature": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_cranking_state": [
+   "gaslab.rule_engine:_cranking_signature"
+  ],
+  "gaslab.rule_engine:_definitive_match": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_high_idle_reads_normal": [
+   "gaslab.rule_engine:_is_healthy_without_catalyst",
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.rule_engine:_is_external_o2_suspect_leak": [
+   "gaslab.rule_engine:_definitive_match",
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_is_healthy_without_catalyst": [
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.rule_engine:_is_undiluted_lean_mixture": [
+   "gaslab.rule_engine:_definitive_match"
+  ],
+  "gaslab.rule_engine:_is_upstream_exhaust_air_leak": [
+   "gaslab.rule_engine:_definitive_match"
+  ],
+  "gaslab.rule_engine:_leak_co_floor_waived": [
+   "gaslab.rule_engine:_is_external_o2_suspect_leak",
+   "gaslab.rule_engine:_is_undiluted_lean_mixture",
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.rule_engine:_matching_fault_candidates": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_ranking_specificity": [
+   "gaslab.rule_engine:_candidate_rank"
+  ],
+  "gaslab.rule_engine:_separate_egr_evap_by_maf_trim": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_separate_evap_by_trim_fade": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_separate_o2_bias_high_by_trim": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_separate_o2_bias_low_by_trim": [
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.rule_engine:_signature_matches": [
+   "gaslab.rule_engine:_is_healthy_without_catalyst",
+   "gaslab.rule_engine:_is_undiluted_lean_mixture",
+   "gaslab.rule_engine:_is_upstream_exhaust_air_leak",
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.rule_engine:_signature_values": [
+   "gaslab.rule_engine:_is_healthy_without_catalyst",
+   "gaslab.rule_engine:_is_undiluted_lean_mixture",
+   "gaslab.rule_engine:_is_upstream_exhaust_air_leak",
+   "gaslab.rule_engine:_matching_fault_candidates"
+  ],
+  "gaslab.rule_engine:_specificity": [
+   "gaslab.rule_engine:_ranking_specificity"
+  ],
+  "gaslab.rule_engine:classify": [
+   "gaslab.process:process"
+  ],
+  "gaslab.validity_gates:dilution_gate": [
+   "gaslab.validity_gates:sample_validity"
+  ],
+  "gaslab.validity_gates:sample_validity": [
+   "gaslab.process:process",
+   "gaslab.resolution:_deposit_misfire_cleared",
+   "gaslab.resolution:_egr_co_band_normalised",
+   "gaslab.resolution:apply_differentiators",
+   "gaslab.rule_engine:_definitive_match",
+   "gaslab.rule_engine:_high_idle_reads_normal",
+   "gaslab.rule_engine:classify"
+  ],
+  "gaslab.validity_gates:triangle_gate": [
+   "gaslab.validity_gates:sample_validity"
+  ]
+ },
+ "data_atoms": [
+  {
+   "bytes": 35795,
+   "file": "labs/gaslab/gaslab/data/gas_lab_ontology.yaml",
+   "loaders": [
+    "labs/gaslab/gaslab/audits.py",
+    "labs/gaslab/gaslab/ontology_loader.py",
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py",
+    "audit/logic_20261213/probes/T-AUD-682/source_strength.py",
+    "audit/recheck_20261213/probes_D2/F-D2-23.py",
+    "audit/recheck_20261213/probes_D2/F-D2-27.py"
+   ]
+  }
+ ],
+ "dead": [],
+ "defs": {
+  "gaslab.audits:_dna_constraints": {
+   "branches": 6,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 52,
+   "io": [],
+   "key": "gaslab.audits:_dna_constraints",
+   "kind": "function",
+   "line": 39,
+   "loc": 14,
+   "module": "gaslab.audits",
+   "name": "_dna_constraints",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_dna_constraints",
+   "taud": []
+  },
+  "gaslab.audits:_dna_exclusive": {
+   "branches": 7,
+   "callees": [
+    "gaslab.audits:_dna_constraints"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 65,
+   "io": [],
+   "key": "gaslab.audits:_dna_exclusive",
+   "kind": "function",
+   "line": 55,
+   "loc": 11,
+   "module": "gaslab.audits",
+   "name": "_dna_exclusive",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_dna_exclusive",
+   "taud": []
+  },
+  "gaslab.audits:_is_catch_all": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 36,
+   "io": [],
+   "key": "gaslab.audits:_is_catch_all",
+   "kind": "function",
+   "line": 34,
+   "loc": 3,
+   "module": "gaslab.audits",
+   "name": "_is_catch_all",
+   "pure": true,
+   "refs_runtime": 6,
+   "refs_tests": 1,
+   "short": "_is_catch_all",
+   "taud": []
+  },
+  "gaslab.audits:_separated": {
+   "branches": 2,
+   "callees": [
+    "gaslab.audits:_dna_exclusive",
+    "gaslab.audits:_state_set"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 89,
+   "io": [],
+   "key": "gaslab.audits:_separated",
+   "kind": "function",
+   "line": 78,
+   "loc": 12,
+   "module": "gaslab.audits",
+   "name": "_separated",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 7,
+   "short": "_separated",
+   "taud": [
+    "T-AUD-673",
+    "T-AUD-835"
+   ]
+  },
+  "gaslab.audits:_signatures_overlap": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 31,
+   "io": [],
+   "key": "gaslab.audits:_signatures_overlap",
+   "kind": "function",
+   "line": 22,
+   "loc": 10,
+   "module": "gaslab.audits",
+   "name": "_signatures_overlap",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 1,
+   "short": "_signatures_overlap",
+   "taud": []
+  },
+  "gaslab.audits:_state_set": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 75,
+   "io": [],
+   "key": "gaslab.audits:_state_set",
+   "kind": "function",
+   "line": 68,
+   "loc": 8,
+   "module": "gaslab.audits",
+   "name": "_state_set",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_state_set",
+   "taud": []
+  },
+  "gaslab.audits:find_uncovered_overlaps": {
+   "branches": 10,
+   "callees": [
+    "gaslab.audits:_is_catch_all",
+    "gaslab.audits:_separated",
+    "gaslab.audits:_signatures_overlap"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 133,
+   "io": [],
+   "key": "gaslab.audits:find_uncovered_overlaps",
+   "kind": "function",
+   "line": 92,
+   "loc": 42,
+   "module": "gaslab.audits",
+   "name": "find_uncovered_overlaps",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 5,
+   "short": "find_uncovered_overlaps",
+   "taud": [
+    "T-AUD-835"
+   ]
+  },
+  "gaslab.audits:parse_vocabulary_thresholds": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 184,
+   "io": [
+    ".read_text",
+    ".safe_load"
+   ],
+   "key": "gaslab.audits:parse_vocabulary_thresholds",
+   "kind": "function",
+   "line": 153,
+   "loc": 32,
+   "module": "gaslab.audits",
+   "name": "parse_vocabulary_thresholds",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 1,
+   "short": "parse_vocabulary_thresholds",
+   "taud": []
+  },
+  "gaslab.brettschneider:lambda_chem": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 75,
+   "io": [],
+   "key": "gaslab.brettschneider:lambda_chem",
+   "kind": "function",
+   "line": 14,
+   "loc": 62,
+   "module": "gaslab.brettschneider",
+   "name": "lambda_chem",
+   "pure": true,
+   "refs_runtime": 74,
+   "refs_tests": 180,
+   "short": "lambda_chem",
+   "taud": []
+  },
+  "gaslab.brettschneider:lambda_combustion": {
+   "branches": 0,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 87,
+   "io": [],
+   "key": "gaslab.brettschneider:lambda_combustion",
+   "kind": "function",
+   "line": 78,
+   "loc": 10,
+   "module": "gaslab.brettschneider",
+   "name": "lambda_combustion",
+   "pure": true,
+   "refs_runtime": 8,
+   "refs_tests": 10,
+   "short": "lambda_combustion",
+   "taud": []
+  },
+  "gaslab.contracts:CatalystStatus": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 143,
+   "fields": [],
+   "key": "gaslab.contracts:CatalystStatus",
+   "kind": "class",
+   "line": 131,
+   "loc": 13,
+   "module": "gaslab.contracts",
+   "name": "CatalystStatus",
+   "refs_runtime": 2,
+   "refs_tests": 2,
+   "short": "CatalystStatus",
+   "taud": []
+  },
+  "gaslab.contracts:ChemicalSignature": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 74,
+   "fields": [],
+   "key": "gaslab.contracts:ChemicalSignature",
+   "kind": "class",
+   "line": 33,
+   "loc": 42,
+   "module": "gaslab.contracts",
+   "name": "ChemicalSignature",
+   "refs_runtime": 125,
+   "refs_tests": 309,
+   "short": "ChemicalSignature",
+   "taud": [
+    "T-AUD-1058",
+    "T-AUD-1063",
+    "T-AUD-370"
+   ]
+  },
+  "gaslab.contracts:EngineStateBucket": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 111,
+   "fields": [],
+   "key": "gaslab.contracts:EngineStateBucket",
+   "kind": "class",
+   "line": 104,
+   "loc": 8,
+   "module": "gaslab.contracts",
+   "name": "EngineStateBucket",
+   "refs_runtime": 60,
+   "refs_tests": 196,
+   "short": "EngineStateBucket",
+   "taud": []
+  },
+  "gaslab.contracts:GasBehavior": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 128,
+   "fields": [],
+   "key": "gaslab.contracts:GasBehavior",
+   "kind": "class",
+   "line": 114,
+   "loc": 15,
+   "module": "gaslab.contracts",
+   "name": "GasBehavior",
+   "refs_runtime": 2,
+   "refs_tests": 2,
+   "short": "GasBehavior",
+   "taud": []
+  },
+  "gaslab.contracts:GasLabPayload": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 226,
+   "fields": [
+    "chemical_state",
+    "gas_co",
+    "gas_hc",
+    "gas_co2",
+    "gas_o2",
+    "gas_nox",
+    "lambda_chem",
+    "sample_validity",
+    "lambda_measured",
+    "high_idle_hc",
+    "high_idle_co",
+    "high_idle_co2",
+    "high_idle_o2",
+    "high_idle_nox",
+    "high_idle_lambda",
+    "lambda_combustion"
+   ],
+   "key": "gaslab.contracts:GasLabPayload",
+   "kind": "class",
+   "line": 186,
+   "loc": 41,
+   "module": "gaslab.contracts",
+   "name": "GasLabPayload",
+   "refs_runtime": 13,
+   "refs_tests": 30,
+   "short": "GasLabPayload",
+   "taud": [
+    "T-AUD-1061"
+   ]
+  },
+  "gaslab.contracts:GasReading": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 178,
+   "fields": [
+    "hc",
+    "co",
+    "co2",
+    "o2",
+    "nox"
+   ],
+   "key": "gaslab.contracts:GasReading",
+   "kind": "class",
+   "line": 152,
+   "loc": 27,
+   "module": "gaslab.contracts",
+   "name": "GasReading",
+   "refs_runtime": 87,
+   "refs_tests": 339,
+   "short": "GasReading",
+   "taud": []
+  },
+  "gaslab.contracts:GasReading.__post_init__": {
+   "branches": 5,
+   "callees": [],
+   "cls": "GasReading",
+   "decorated": false,
+   "end": 178,
+   "io": [],
+   "key": "gaslab.contracts:GasReading.__post_init__",
+   "kind": "method",
+   "line": 164,
+   "loc": 15,
+   "module": "gaslab.contracts",
+   "name": "GasReading.__post_init__",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "__post_init__",
+   "taud": []
+  },
+  "gaslab.contracts:LambdaBand": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 92,
+   "fields": [],
+   "key": "gaslab.contracts:LambdaBand",
+   "kind": "class",
+   "line": 77,
+   "loc": 16,
+   "module": "gaslab.contracts",
+   "name": "LambdaBand",
+   "refs_runtime": 2,
+   "refs_tests": 9,
+   "short": "LambdaBand",
+   "taud": []
+  },
+  "gaslab.contracts:SampleValidity": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 101,
+   "fields": [],
+   "key": "gaslab.contracts:SampleValidity",
+   "kind": "class",
+   "line": 95,
+   "loc": 7,
+   "module": "gaslab.contracts",
+   "name": "SampleValidity",
+   "refs_runtime": 41,
+   "refs_tests": 130,
+   "short": "SampleValidity",
+   "taud": []
+  },
+  "gaslab.dna_view:GasLabDnaView": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 31,
+   "fields": [
+    "engine_displacement_liters",
+    "cylinder_count",
+    "number_of_banks",
+    "euro_emission_category",
+    "fuel_delivery_type",
+    "induction_type",
+    "upstream_o2_type",
+    "has_catalyst",
+    "egr_equipped",
+    "air_metering_strategy"
+   ],
+   "key": "gaslab.dna_view:GasLabDnaView",
+   "kind": "class",
+   "line": 13,
+   "loc": 19,
+   "module": "gaslab.dna_view",
+   "name": "GasLabDnaView",
+   "refs_runtime": 35,
+   "refs_tests": 124,
+   "short": "GasLabDnaView",
+   "taud": [
+    "T-AUD-1060"
+   ]
+  },
+  "gaslab.ontology_loader:OntologyLoadError": {
+   "bases": [
+    "RuntimeError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 23,
+   "fields": [],
+   "key": "gaslab.ontology_loader:OntologyLoadError",
+   "kind": "class",
+   "line": 15,
+   "loc": 9,
+   "module": "gaslab.ontology_loader",
+   "name": "OntologyLoadError",
+   "refs_runtime": 4,
+   "refs_tests": 3,
+   "short": "OntologyLoadError",
+   "taud": []
+  },
+  "gaslab.ontology_loader:OntologyLoadError.__init__": {
+   "branches": 1,
+   "callees": [],
+   "cls": "OntologyLoadError",
+   "decorated": false,
+   "end": 23,
+   "io": [],
+   "key": "gaslab.ontology_loader:OntologyLoadError.__init__",
+   "kind": "method",
+   "line": 18,
+   "loc": 6,
+   "module": "gaslab.ontology_loader",
+   "name": "OntologyLoadError.__init__",
+   "pure": true,
+   "refs_runtime": 34,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "gaslab.ontology_loader:load_ontology": {
+   "branches": 6,
+   "callees": [
+    "gaslab.ontology_loader:OntologyLoadError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 61,
+   "io": [
+    ".read_text",
+    ".safe_load"
+   ],
+   "key": "gaslab.ontology_loader:load_ontology",
+   "kind": "function",
+   "line": 26,
+   "loc": 36,
+   "module": "gaslab.ontology_loader",
+   "name": "load_ontology",
+   "pure": false,
+   "refs_runtime": 23,
+   "refs_tests": 99,
+   "short": "load_ontology",
+   "taud": []
+  },
+  "gaslab.process:GasLabContext": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 39,
+   "fields": [
+    "dna",
+    "engine_state",
+    "lambda_measured",
+    "block_test_passed",
+    "reading_high",
+    "fuel_trim",
+    "fuel_trim_high",
+    "closed_loop_proven"
+   ],
+   "key": "gaslab.process:GasLabContext",
+   "kind": "class",
+   "line": 25,
+   "loc": 15,
+   "module": "gaslab.process",
+   "name": "GasLabContext",
+   "refs_runtime": 12,
+   "refs_tests": 25,
+   "short": "GasLabContext",
+   "taud": [
+    "T-AUD-1043",
+    "T-AUD-1144"
+   ]
+  },
+  "gaslab.process:process": {
+   "branches": 5,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem",
+    "gaslab.brettschneider:lambda_combustion",
+    "gaslab.contracts:GasLabPayload",
+    "gaslab.ontology_loader:load_ontology",
+    "gaslab.rule_engine:classify",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 110,
+   "io": [
+    ".warning"
+   ],
+   "key": "gaslab.process:process",
+   "kind": "function",
+   "line": 42,
+   "loc": 69,
+   "module": "gaslab.process",
+   "name": "process",
+   "pure": false,
+   "refs_runtime": 28,
+   "refs_tests": 99,
+   "short": "process",
+   "taud": [
+    "T-AUD-1061",
+    "T-AUD-1121"
+   ]
+  },
+  "gaslab.resolution:EuroThresholds": {
+   "bases": [
+    "NamedTuple"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 35,
+   "fields": [
+    "co_idle_ceiling"
+   ],
+   "key": "gaslab.resolution:EuroThresholds",
+   "kind": "class",
+   "line": 32,
+   "loc": 4,
+   "module": "gaslab.resolution",
+   "name": "EuroThresholds",
+   "refs_runtime": 7,
+   "refs_tests": 0,
+   "short": "EuroThresholds",
+   "taud": []
+  },
+  "gaslab.resolution:_deposit_misfire_cleared": {
+   "branches": 7,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem",
+    "gaslab.resolution:_value_within_bounds",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 170,
+   "io": [],
+   "key": "gaslab.resolution:_deposit_misfire_cleared",
+   "kind": "function",
+   "line": 142,
+   "loc": 29,
+   "module": "gaslab.resolution",
+   "name": "_deposit_misfire_cleared",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_deposit_misfire_cleared",
+   "taud": [
+    "T-AUD-988"
+   ]
+  },
+  "gaslab.resolution:_egr_co_band_normalised": {
+   "branches": 5,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem",
+    "gaslab.resolution:_value_within_bounds",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 197,
+   "io": [],
+   "key": "gaslab.resolution:_egr_co_band_normalised",
+   "kind": "function",
+   "line": 173,
+   "loc": 25,
+   "module": "gaslab.resolution",
+   "name": "_egr_co_band_normalised",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_egr_co_band_normalised",
+   "taud": [
+    "T-AUD-982"
+   ]
+  },
+  "gaslab.resolution:_euro_thresholds": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 55,
+   "io": [],
+   "key": "gaslab.resolution:_euro_thresholds",
+   "kind": "function",
+   "line": 49,
+   "loc": 7,
+   "module": "gaslab.resolution",
+   "name": "_euro_thresholds",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 2,
+   "short": "_euro_thresholds",
+   "taud": []
+  },
+  "gaslab.resolution:_prune_low_hc_misfires_when_timing_confirmed": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 113,
+   "io": [],
+   "key": "gaslab.resolution:_prune_low_hc_misfires_when_timing_confirmed",
+   "kind": "function",
+   "line": 101,
+   "loc": 13,
+   "module": "gaslab.resolution",
+   "name": "_prune_low_hc_misfires_when_timing_confirmed",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_prune_low_hc_misfires_when_timing_confirmed",
+   "taud": []
+  },
+  "gaslab.resolution:_ranges_overlap": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 74,
+   "io": [],
+   "key": "gaslab.resolution:_ranges_overlap",
+   "kind": "function",
+   "line": 72,
+   "loc": 3,
+   "module": "gaslab.resolution",
+   "name": "_ranges_overlap",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_ranges_overlap",
+   "taud": []
+  },
+  "gaslab.resolution:_resolve_dna_field": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 84,
+   "io": [],
+   "key": "gaslab.resolution:_resolve_dna_field",
+   "kind": "function",
+   "line": 77,
+   "loc": 8,
+   "module": "gaslab.resolution",
+   "name": "_resolve_dna_field",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_resolve_dna_field",
+   "taud": []
+  },
+  "gaslab.resolution:_resolve_egr_rich_misfire_cosurvival": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 218,
+   "io": [],
+   "key": "gaslab.resolution:_resolve_egr_rich_misfire_cosurvival",
+   "kind": "function",
+   "line": 200,
+   "loc": 19,
+   "module": "gaslab.resolution",
+   "name": "_resolve_egr_rich_misfire_cosurvival",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_resolve_egr_rich_misfire_cosurvival",
+   "taud": [
+    "T-AUD-982"
+   ]
+  },
+  "gaslab.resolution:_resolve_lean_timing_cosurvival": {
+   "branches": 6,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 139,
+   "io": [],
+   "key": "gaslab.resolution:_resolve_lean_timing_cosurvival",
+   "kind": "function",
+   "line": 116,
+   "loc": 24,
+   "module": "gaslab.resolution",
+   "name": "_resolve_lean_timing_cosurvival",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 3,
+   "short": "_resolve_lean_timing_cosurvival",
+   "taud": []
+  },
+  "gaslab.resolution:_value_within_bounds": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 94,
+   "io": [],
+   "key": "gaslab.resolution:_value_within_bounds",
+   "kind": "function",
+   "line": 87,
+   "loc": 8,
+   "module": "gaslab.resolution",
+   "name": "_value_within_bounds",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_value_within_bounds",
+   "taud": []
+  },
+  "gaslab.resolution:apply_differentiators": {
+   "branches": 66,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem",
+    "gaslab.resolution:_deposit_misfire_cleared",
+    "gaslab.resolution:_egr_co_band_normalised",
+    "gaslab.resolution:_prune_low_hc_misfires_when_timing_confirmed",
+    "gaslab.resolution:_resolve_dna_field",
+    "gaslab.resolution:_resolve_egr_rich_misfire_cosurvival",
+    "gaslab.resolution:_resolve_lean_timing_cosurvival",
+    "gaslab.resolution:_value_within_bounds",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 550,
+   "io": [],
+   "key": "gaslab.resolution:apply_differentiators",
+   "kind": "function",
+   "line": 273,
+   "loc": 278,
+   "module": "gaslab.resolution",
+   "name": "apply_differentiators",
+   "pure": true,
+   "refs_runtime": 6,
+   "refs_tests": 40,
+   "short": "apply_differentiators",
+   "taud": [
+    "T-AUD-541",
+    "T-AUD-978",
+    "T-AUD-982",
+    "T-AUD-988",
+    "T-AUD-996"
+   ]
+  },
+  "gaslab.resolution:find_overlaps": {
+   "branches": 9,
+   "callees": [
+    "gaslab.audits:_is_catch_all",
+    "gaslab.resolution:_ranges_overlap"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 270,
+   "io": [],
+   "key": "gaslab.resolution:find_overlaps",
+   "kind": "function",
+   "line": 226,
+   "loc": 45,
+   "module": "gaslab.resolution",
+   "name": "find_overlaps",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 3,
+   "short": "find_overlaps",
+   "taud": []
+  },
+  "gaslab.resolution:is_resolved": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 555,
+   "io": [],
+   "key": "gaslab.resolution:is_resolved",
+   "kind": "function",
+   "line": 553,
+   "loc": 3,
+   "module": "gaslab.resolution",
+   "name": "is_resolved",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 3,
+   "short": "is_resolved",
+   "taud": []
+  },
+  "gaslab.rule_engine:_calibrate_o2_bias_high_bounds": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 200,
+   "io": [],
+   "key": "gaslab.rule_engine:_calibrate_o2_bias_high_bounds",
+   "kind": "function",
+   "line": 186,
+   "loc": 15,
+   "module": "gaslab.rule_engine",
+   "name": "_calibrate_o2_bias_high_bounds",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_calibrate_o2_bias_high_bounds",
+   "taud": [
+    "T-AUD-549"
+   ]
+  },
+  "gaslab.rule_engine:_calibrate_o2_bias_low_bounds": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 183,
+   "io": [],
+   "key": "gaslab.rule_engine:_calibrate_o2_bias_low_bounds",
+   "kind": "function",
+   "line": 160,
+   "loc": 24,
+   "module": "gaslab.rule_engine",
+   "name": "_calibrate_o2_bias_low_bounds",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 2,
+   "short": "_calibrate_o2_bias_low_bounds",
+   "taud": []
+  },
+  "gaslab.rule_engine:_cam_direction_unknown": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 602,
+   "io": [],
+   "key": "gaslab.rule_engine:_cam_direction_unknown",
+   "kind": "function",
+   "line": 595,
+   "loc": 8,
+   "module": "gaslab.rule_engine",
+   "name": "_cam_direction_unknown",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 1,
+   "short": "_cam_direction_unknown",
+   "taud": [
+    "T-AUD-1058",
+    "T-AUD-990"
+   ]
+  },
+  "gaslab.rule_engine:_candidate_rank": {
+   "branches": 0,
+   "callees": [
+    "gaslab.audits:_is_catch_all",
+    "gaslab.rule_engine:_ranking_specificity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 67,
+   "io": [],
+   "key": "gaslab.rule_engine:_candidate_rank",
+   "kind": "function",
+   "line": 59,
+   "loc": 9,
+   "module": "gaslab.rule_engine",
+   "name": "_candidate_rank",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 4,
+   "short": "_candidate_rank",
+   "taud": []
+  },
+  "gaslab.rule_engine:_cranking_signature": {
+   "branches": 1,
+   "callees": [
+    "gaslab.rule_engine:_cranking_state"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 634,
+   "io": [],
+   "key": "gaslab.rule_engine:_cranking_signature",
+   "kind": "function",
+   "line": 626,
+   "loc": 9,
+   "module": "gaslab.rule_engine",
+   "name": "_cranking_signature",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_cranking_signature",
+   "taud": []
+  },
+  "gaslab.rule_engine:_cranking_state": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 643,
+   "io": [],
+   "key": "gaslab.rule_engine:_cranking_state",
+   "kind": "function",
+   "line": 637,
+   "loc": 7,
+   "module": "gaslab.rule_engine",
+   "name": "_cranking_state",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_cranking_state",
+   "taud": []
+  },
+  "gaslab.rule_engine:_definitive_match": {
+   "branches": 39,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem",
+    "gaslab.contracts:ChemicalSignature",
+    "gaslab.resolution:apply_differentiators",
+    "gaslab.rule_engine:_is_external_o2_suspect_leak",
+    "gaslab.rule_engine:_is_undiluted_lean_mixture",
+    "gaslab.rule_engine:_is_upstream_exhaust_air_leak",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 519,
+   "io": [],
+   "key": "gaslab.rule_engine:_definitive_match",
+   "kind": "function",
+   "line": 342,
+   "loc": 178,
+   "module": "gaslab.rule_engine",
+   "name": "_definitive_match",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 0,
+   "short": "_definitive_match",
+   "taud": [
+    "T-AUD-1323",
+    "T-AUD-555",
+    "T-AUD-629",
+    "T-AUD-829",
+    "T-AUD-830",
+    "T-AUD-971",
+    "T-AUD-974"
+   ]
+  },
+  "gaslab.rule_engine:_high_idle_reads_normal": {
+   "branches": 2,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 213,
+   "io": [],
+   "key": "gaslab.rule_engine:_high_idle_reads_normal",
+   "kind": "function",
+   "line": 203,
+   "loc": 11,
+   "module": "gaslab.rule_engine",
+   "name": "_high_idle_reads_normal",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_high_idle_reads_normal",
+   "taud": [
+    "T-AUD-1071",
+    "T-AUD-1121"
+   ]
+  },
+  "gaslab.rule_engine:_is_external_o2_suspect_leak": {
+   "branches": 2,
+   "callees": [
+    "gaslab.rule_engine:_leak_co_floor_waived"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 131,
+   "io": [],
+   "key": "gaslab.rule_engine:_is_external_o2_suspect_leak",
+   "kind": "function",
+   "line": 109,
+   "loc": 23,
+   "module": "gaslab.rule_engine",
+   "name": "_is_external_o2_suspect_leak",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_is_external_o2_suspect_leak",
+   "taud": [
+    "T-AUD-555",
+    "T-AUD-575"
+   ]
+  },
+  "gaslab.rule_engine:_is_healthy_without_catalyst": {
+   "branches": 6,
+   "callees": [
+    "gaslab.rule_engine:_high_idle_reads_normal",
+    "gaslab.rule_engine:_signature_matches",
+    "gaslab.rule_engine:_signature_values"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 240,
+   "io": [],
+   "key": "gaslab.rule_engine:_is_healthy_without_catalyst",
+   "kind": "function",
+   "line": 216,
+   "loc": 25,
+   "module": "gaslab.rule_engine",
+   "name": "_is_healthy_without_catalyst",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_is_healthy_without_catalyst",
+   "taud": [
+    "T-AUD-1071",
+    "T-AUD-1144"
+   ]
+  },
+  "gaslab.rule_engine:_is_undiluted_lean_mixture": {
+   "branches": 1,
+   "callees": [
+    "gaslab.rule_engine:_leak_co_floor_waived",
+    "gaslab.rule_engine:_signature_matches",
+    "gaslab.rule_engine:_signature_values"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 106,
+   "io": [],
+   "key": "gaslab.rule_engine:_is_undiluted_lean_mixture",
+   "kind": "function",
+   "line": 82,
+   "loc": 25,
+   "module": "gaslab.rule_engine",
+   "name": "_is_undiluted_lean_mixture",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_is_undiluted_lean_mixture",
+   "taud": [
+    "T-AUD-555",
+    "T-AUD-575",
+    "T-AUD-968",
+    "T-AUD-971"
+   ]
+  },
+  "gaslab.rule_engine:_is_upstream_exhaust_air_leak": {
+   "branches": 5,
+   "callees": [
+    "gaslab.rule_engine:_signature_matches",
+    "gaslab.rule_engine:_signature_values"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 339,
+   "io": [],
+   "key": "gaslab.rule_engine:_is_upstream_exhaust_air_leak",
+   "kind": "function",
+   "line": 310,
+   "loc": 30,
+   "module": "gaslab.rule_engine",
+   "name": "_is_upstream_exhaust_air_leak",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_is_upstream_exhaust_air_leak",
+   "taud": []
+  },
+  "gaslab.rule_engine:_leak_co_floor_waived": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 79,
+   "io": [],
+   "key": "gaslab.rule_engine:_leak_co_floor_waived",
+   "kind": "function",
+   "line": 70,
+   "loc": 10,
+   "module": "gaslab.rule_engine",
+   "name": "_leak_co_floor_waived",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_leak_co_floor_waived",
+   "taud": [
+    "T-AUD-528",
+    "T-AUD-575"
+   ]
+  },
+  "gaslab.rule_engine:_matching_fault_candidates": {
+   "branches": 18,
+   "callees": [
+    "gaslab.resolution:_euro_thresholds",
+    "gaslab.rule_engine:_calibrate_o2_bias_high_bounds",
+    "gaslab.rule_engine:_calibrate_o2_bias_low_bounds",
+    "gaslab.rule_engine:_high_idle_reads_normal",
+    "gaslab.rule_engine:_is_healthy_without_catalyst",
+    "gaslab.rule_engine:_leak_co_floor_waived",
+    "gaslab.rule_engine:_signature_matches",
+    "gaslab.rule_engine:_signature_values"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 307,
+   "io": [],
+   "key": "gaslab.rule_engine:_matching_fault_candidates",
+   "kind": "function",
+   "line": 243,
+   "loc": 65,
+   "module": "gaslab.rule_engine",
+   "name": "_matching_fault_candidates",
+   "pure": true,
+   "refs_runtime": 4,
+   "refs_tests": 22,
+   "short": "_matching_fault_candidates",
+   "taud": [
+    "T-AUD-1121",
+    "T-AUD-506",
+    "T-AUD-575",
+    "T-AUD-974"
+   ]
+  },
+  "gaslab.rule_engine:_ranking_specificity": {
+   "branches": 2,
+   "callees": [
+    "gaslab.audits:_is_catch_all",
+    "gaslab.rule_engine:_specificity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 56,
+   "io": [],
+   "key": "gaslab.rule_engine:_ranking_specificity",
+   "kind": "function",
+   "line": 41,
+   "loc": 16,
+   "module": "gaslab.rule_engine",
+   "name": "_ranking_specificity",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 2,
+   "short": "_ranking_specificity",
+   "taud": [
+    "T-AUD-673",
+    "T-AUD-921",
+    "T-AUD-987"
+   ]
+  },
+  "gaslab.rule_engine:_separate_egr_evap_by_maf_trim": {
+   "branches": 7,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 561,
+   "io": [],
+   "key": "gaslab.rule_engine:_separate_egr_evap_by_maf_trim",
+   "kind": "function",
+   "line": 540,
+   "loc": 22,
+   "module": "gaslab.rule_engine",
+   "name": "_separate_egr_evap_by_maf_trim",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_separate_egr_evap_by_maf_trim",
+   "taud": []
+  },
+  "gaslab.rule_engine:_separate_evap_by_trim_fade": {
+   "branches": 7,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 587,
+   "io": [],
+   "key": "gaslab.rule_engine:_separate_evap_by_trim_fade",
+   "kind": "function",
+   "line": 564,
+   "loc": 24,
+   "module": "gaslab.rule_engine",
+   "name": "_separate_evap_by_trim_fade",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_separate_evap_by_trim_fade",
+   "taud": [
+    "T-AUD-1060"
+   ]
+  },
+  "gaslab.rule_engine:_separate_o2_bias_high_by_trim": {
+   "branches": 6,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 537,
+   "io": [],
+   "key": "gaslab.rule_engine:_separate_o2_bias_high_by_trim",
+   "kind": "function",
+   "line": 522,
+   "loc": 16,
+   "module": "gaslab.rule_engine",
+   "name": "_separate_o2_bias_high_by_trim",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_separate_o2_bias_high_by_trim",
+   "taud": [
+    "T-AUD-1161",
+    "T-AUD-969",
+    "T-AUD-979"
+   ]
+  },
+  "gaslab.rule_engine:_separate_o2_bias_low_by_trim": {
+   "branches": 6,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 623,
+   "io": [],
+   "key": "gaslab.rule_engine:_separate_o2_bias_low_by_trim",
+   "kind": "function",
+   "line": 605,
+   "loc": 19,
+   "module": "gaslab.rule_engine",
+   "name": "_separate_o2_bias_low_by_trim",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_separate_o2_bias_low_by_trim",
+   "taud": [
+    "T-AUD-1161",
+    "T-AUD-969",
+    "T-AUD-975"
+   ]
+  },
+  "gaslab.rule_engine:_signature_matches": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 157,
+   "io": [],
+   "key": "gaslab.rule_engine:_signature_matches",
+   "kind": "function",
+   "line": 149,
+   "loc": 9,
+   "module": "gaslab.rule_engine",
+   "name": "_signature_matches",
+   "pure": true,
+   "refs_runtime": 4,
+   "refs_tests": 22,
+   "short": "_signature_matches",
+   "taud": []
+  },
+  "gaslab.rule_engine:_signature_values": {
+   "branches": 0,
+   "callees": [
+    "gaslab.brettschneider:lambda_chem"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 146,
+   "io": [],
+   "key": "gaslab.rule_engine:_signature_values",
+   "kind": "function",
+   "line": 134,
+   "loc": 13,
+   "module": "gaslab.rule_engine",
+   "name": "_signature_values",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 6,
+   "short": "_signature_values",
+   "taud": []
+  },
+  "gaslab.rule_engine:_specificity": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 38,
+   "io": [],
+   "key": "gaslab.rule_engine:_specificity",
+   "kind": "function",
+   "line": 28,
+   "loc": 11,
+   "module": "gaslab.rule_engine",
+   "name": "_specificity",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 6,
+   "short": "_specificity",
+   "taud": []
+  },
+  "gaslab.rule_engine:classify": {
+   "branches": 8,
+   "callees": [
+    "gaslab.contracts:ChemicalSignature",
+    "gaslab.resolution:apply_differentiators",
+    "gaslab.rule_engine:_cam_direction_unknown",
+    "gaslab.rule_engine:_candidate_rank",
+    "gaslab.rule_engine:_cranking_signature",
+    "gaslab.rule_engine:_definitive_match",
+    "gaslab.rule_engine:_is_external_o2_suspect_leak",
+    "gaslab.rule_engine:_matching_fault_candidates",
+    "gaslab.rule_engine:_separate_egr_evap_by_maf_trim",
+    "gaslab.rule_engine:_separate_evap_by_trim_fade",
+    "gaslab.rule_engine:_separate_o2_bias_high_by_trim",
+    "gaslab.rule_engine:_separate_o2_bias_low_by_trim",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 711,
+   "io": [],
+   "key": "gaslab.rule_engine:classify",
+   "kind": "function",
+   "line": 646,
+   "loc": 66,
+   "module": "gaslab.rule_engine",
+   "name": "classify",
+   "pure": true,
+   "refs_runtime": 26,
+   "refs_tests": 195,
+   "short": "classify",
+   "taud": [
+    "T-AUD-1058",
+    "T-AUD-1060",
+    "T-AUD-1068",
+    "T-AUD-20",
+    "T-AUD-374",
+    "T-AUD-555",
+    "T-AUD-975",
+    "T-AUD-979"
+   ]
+  },
+  "gaslab.validity_gates:dilution_gate": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 49,
+   "io": [],
+   "key": "gaslab.validity_gates:dilution_gate",
+   "kind": "function",
+   "line": 37,
+   "loc": 13,
+   "module": "gaslab.validity_gates",
+   "name": "dilution_gate",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 5,
+   "short": "dilution_gate",
+   "taud": []
+  },
+  "gaslab.validity_gates:sample_validity": {
+   "branches": 2,
+   "callees": [
+    "gaslab.validity_gates:dilution_gate",
+    "gaslab.validity_gates:triangle_gate"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 69,
+   "io": [],
+   "key": "gaslab.validity_gates:sample_validity",
+   "kind": "function",
+   "line": 52,
+   "loc": 18,
+   "module": "gaslab.validity_gates",
+   "name": "sample_validity",
+   "pure": true,
+   "refs_runtime": 50,
+   "refs_tests": 174,
+   "short": "sample_validity",
+   "taud": []
+  },
+  "gaslab.validity_gates:triangle_gate": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 34,
+   "io": [],
+   "key": "gaslab.validity_gates:triangle_gate",
+   "kind": "function",
+   "line": 13,
+   "loc": 22,
+   "module": "gaslab.validity_gates",
+   "name": "triangle_gate",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 5,
+   "short": "triangle_gate",
+   "taud": [
+    "T-AUD-528",
+    "T-AUD-555"
+   ]
+  }
+ },
+ "dep_rows": [],
+ "doc_drift": [
+  {
+   "doc": "labs/gaslab/docs/ADR_GASLab.md",
+   "line": 195,
+   "name": "air_metering_type"
+  },
+  {
+   "doc": "labs/gaslab/docs/audits/AUDIT_2026-06-10_gaslab_state.md",
+   "line": 221,
+   "name": "wrong_valve_timing_rule"
+  },
+  {
+   "doc": "labs/gaslab/docs/DLD_GASLab.md",
+   "line": 230,
+   "name": "_is_low_triangle_exhaust_air_leak"
+  },
+  {
+   "doc": "labs/gaslab/docs/DLD_GASLab.md",
+   "line": 238,
+   "name": "_append_rpm_routes"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 65,
+   "name": "afr_chem"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 461,
+   "name": "chemical_efficiency"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 461,
+   "name": "oxygen_usage"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 463,
+   "name": "chemical_efficiency"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 475,
+   "name": "oxygen_usage"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 508,
+   "name": "volumetric_sum.sample_invalid_low"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 569,
+   "name": "lambda_band"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 570,
+   "name": "inferred_misfiring_cylinder_count"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 571,
+   "name": "catalyst_light_off_status"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 593,
+   "name": "rule_sample_invalid"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 594,
+   "name": "rule_external_oxygen_warning"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 595,
+   "name": "rule_ignition_misfire"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 596,
+   "name": "rule_wrong_valve_timing"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 597,
+   "name": "rule_rich_misfire_collision"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 597,
+   "name": "rule_collision_downstream_ingress"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 598,
+   "name": "rule_rich_mixture"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 598,
+   "name": "rule_lean_mixture"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 599,
+   "name": "rule_lean_misfire"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 617,
+   "name": "chemical_efficiency"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 618,
+   "name": "oxygen_usage"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 625,
+   "name": "inferred_misfiring_cylinder_count"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 697,
+   "name": "oilburn_submode"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 697,
+   "name": "pcv_stuck_open_submode"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 697,
+   "name": "turbo_seal_submode"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 697,
+   "name": "head_gasket_oil_breach_submode"
+  },
+  {
+   "doc": "labs/gaslab/docs/GAS_VOCABULARY.md",
+   "line": 709,
+   "name": "oxygen_usage"
+  },
+  {
+   "doc": "labs/gaslab/docs/LLD_GASLab.md",
+   "line": 217,
+   "name": "hc_2500_ceiling"
+  },
+  {
+   "doc": "labs/gaslab/docs/LLD_GASLab.md",
+   "line": 219,
+   "name": "lean_normalises"
+  },
+  {
+   "doc": "labs/gaslab/docs/LLD_GASLab.md",
+   "line": 219,
+   "name": "cam_maf_persists"
+  },
+  {
+   "doc": "labs/gaslab/docs/LLD_GASLab.md",
+   "line": 238,
+   "name": "_append_rpm_routes"
+  },
+  {
+   "doc": "labs/gaslab/docs/LLD_GASLab.md",
+   "line": 238,
+   "name": "route_appears_in_states"
+  },
+  {
+   "doc": "labs/gaslab/docs/LLD_GASLab.md",
+   "line": 255,
+   "name": "ranking._dna_tier"
+  }
+ ],
+ "docs_read": [
+  "labs/gaslab/README.md",
+  "labs/gaslab/docs/ADR_GASLab.md",
+  "labs/gaslab/docs/audits/AUDIT_2026-06-10_gaslab_state.md",
+  "labs/gaslab/docs/BDD_GASLab.md",
+  "labs/gaslab/docs/DLD_GASLab.md",
+  "labs/gaslab/docs/GAS_VOCABULARY.md",
+  "labs/gaslab/docs/HLD_GASLab.md",
+  "labs/gaslab/docs/LLD_GASLab.md",
+  "labs/gaslab/docs/PRD_GASLab.md"
+ ],
+ "isolation_violations": [],
+ "lab": "gaslab",
+ "module_edges": [
+  [
+   "gaslab",
+   "gaslab.contracts"
+  ],
+  [
+   "gaslab",
+   "gaslab.dna_view"
+  ],
+  [
+   "gaslab",
+   "gaslab.process"
+  ],
+  [
+   "gaslab.brettschneider",
+   "gaslab.contracts"
+  ],
+  [
+   "gaslab.family_map",
+   "gaslab.contracts"
+  ],
+  [
+   "gaslab.process",
+   "gaslab.brettschneider"
+  ],
+  [
+   "gaslab.process",
+   "gaslab.contracts"
+  ],
+  [
+   "gaslab.process",
+   "gaslab.dna_view"
+  ],
+  [
+   "gaslab.process",
+   "gaslab.ontology_loader"
+  ],
+  [
+   "gaslab.process",
+   "gaslab.rule_engine"
+  ],
+  [
+   "gaslab.process",
+   "gaslab.validity_gates"
+  ],
+  [
+   "gaslab.resolution",
+   "gaslab.audits"
+  ],
+  [
+   "gaslab.resolution",
+   "gaslab.brettschneider"
+  ],
+  [
+   "gaslab.resolution",
+   "gaslab.contracts"
+  ],
+  [
+   "gaslab.resolution",
+   "gaslab.dna_view"
+  ],
+  [
+   "gaslab.resolution",
+   "gaslab.validity_gates"
+  ],
+  [
+   "gaslab.rule_engine",
+   "gaslab.audits"
+  ],
+  [
+   "gaslab.rule_engine",
+   "gaslab.brettschneider"
+  ],
+  [
+   "gaslab.rule_engine",
+   "gaslab.contracts"
+  ],
+  [
+   "gaslab.rule_engine",
+   "gaslab.dna_view"
+  ],
+  [
+   "gaslab.rule_engine",
+   "gaslab.resolution"
+  ],
+  [
+   "gaslab.rule_engine",
+   "gaslab.validity_gates"
+  ],
+  [
+   "gaslab.validity_gates",
+   "gaslab.contracts"
+  ]
+ ],
+ "modules": {
+  "gaslab": {
+   "defs": [],
+   "file": "labs/gaslab/gaslab/__init__.py",
+   "kind": "runtime",
+   "loc": 39,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "gaslab.audits": {
+   "defs": [
+    "gaslab.audits:_signatures_overlap",
+    "gaslab.audits:_is_catch_all",
+    "gaslab.audits:_dna_constraints",
+    "gaslab.audits:_dna_exclusive",
+    "gaslab.audits:_state_set",
+    "gaslab.audits:_separated",
+    "gaslab.audits:find_uncovered_overlaps",
+    "gaslab.audits:parse_vocabulary_thresholds"
+   ],
+   "file": "labs/gaslab/gaslab/audits.py",
+   "kind": "runtime",
+   "loc": 184,
+   "parse_error": false,
+   "taud_markers": 2
+  },
+  "gaslab.brettschneider": {
+   "defs": [
+    "gaslab.brettschneider:lambda_chem",
+    "gaslab.brettschneider:lambda_combustion"
+   ],
+   "file": "labs/gaslab/gaslab/brettschneider.py",
+   "kind": "runtime",
+   "loc": 87,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "gaslab.contracts": {
+   "defs": [
+    "gaslab.contracts:ChemicalSignature",
+    "gaslab.contracts:LambdaBand",
+    "gaslab.contracts:SampleValidity",
+    "gaslab.contracts:EngineStateBucket",
+    "gaslab.contracts:GasBehavior",
+    "gaslab.contracts:CatalystStatus",
+    "gaslab.contracts:GasReading",
+    "gaslab.contracts:GasReading.__post_init__",
+    "gaslab.contracts:GasLabPayload"
+   ],
+   "file": "labs/gaslab/gaslab/contracts.py",
+   "kind": "runtime",
+   "loc": 226,
+   "parse_error": false,
+   "taud_markers": 5
+  },
+  "gaslab.dna_view": {
+   "defs": [
+    "gaslab.dna_view:GasLabDnaView"
+   ],
+   "file": "labs/gaslab/gaslab/dna_view.py",
+   "kind": "runtime",
+   "loc": 31,
+   "parse_error": false,
+   "taud_markers": 1
+  },
+  "gaslab.family_map": {
+   "defs": [],
+   "file": "labs/gaslab/gaslab/family_map.py",
+   "kind": "runtime",
+   "loc": 66,
+   "parse_error": false,
+   "taud_markers": 1
+  },
+  "gaslab.ontology_loader": {
+   "defs": [
+    "gaslab.ontology_loader:OntologyLoadError",
+    "gaslab.ontology_loader:OntologyLoadError.__init__",
+    "gaslab.ontology_loader:load_ontology"
+   ],
+   "file": "labs/gaslab/gaslab/ontology_loader.py",
+   "kind": "runtime",
+   "loc": 61,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "gaslab.process": {
+   "defs": [
+    "gaslab.process:GasLabContext",
+    "gaslab.process:process"
+   ],
+   "file": "labs/gaslab/gaslab/process.py",
+   "kind": "runtime",
+   "loc": 110,
+   "parse_error": false,
+   "taud_markers": 4
+  },
+  "gaslab.resolution": {
+   "defs": [
+    "gaslab.resolution:EuroThresholds",
+    "gaslab.resolution:_euro_thresholds",
+    "gaslab.resolution:_ranges_overlap",
+    "gaslab.resolution:_resolve_dna_field",
+    "gaslab.resolution:_value_within_bounds",
+    "gaslab.resolution:_prune_low_hc_misfires_when_timing_confirmed",
+    "gaslab.resolution:_resolve_lean_timing_cosurvival",
+    "gaslab.resolution:_deposit_misfire_cleared",
+    "gaslab.resolution:_egr_co_band_normalised",
+    "gaslab.resolution:_resolve_egr_rich_misfire_cosurvival",
+    "gaslab.resolution:find_overlaps",
+    "gaslab.resolution:apply_differentiators",
+    "gaslab.resolution:is_resolved"
+   ],
+   "file": "labs/gaslab/gaslab/resolution.py",
+   "kind": "runtime",
+   "loc": 555,
+   "parse_error": false,
+   "taud_markers": 5
+  },
+  "gaslab.rule_engine": {
+   "defs": [
+    "gaslab.rule_engine:_specificity",
+    "gaslab.rule_engine:_ranking_specificity",
+    "gaslab.rule_engine:_candidate_rank",
+    "gaslab.rule_engine:_leak_co_floor_waived",
+    "gaslab.rule_engine:_is_undiluted_lean_mixture",
+    "gaslab.rule_engine:_is_external_o2_suspect_leak",
+    "gaslab.rule_engine:_signature_values",
+    "gaslab.rule_engine:_signature_matches",
+    "gaslab.rule_engine:_calibrate_o2_bias_low_bounds",
+    "gaslab.rule_engine:_calibrate_o2_bias_high_bounds",
+    "gaslab.rule_engine:_high_idle_reads_normal",
+    "gaslab.rule_engine:_is_healthy_without_catalyst",
+    "gaslab.rule_engine:_matching_fault_candidates",
+    "gaslab.rule_engine:_is_upstream_exhaust_air_leak",
+    "gaslab.rule_engine:_definitive_match",
+    "gaslab.rule_engine:_separate_o2_bias_high_by_trim",
+    "gaslab.rule_engine:_separate_egr_evap_by_maf_trim",
+    "gaslab.rule_engine:_separate_evap_by_trim_fade",
+    "gaslab.rule_engine:_cam_direction_unknown",
+    "gaslab.rule_engine:_separate_o2_bias_low_by_trim",
+    "gaslab.rule_engine:_cranking_signature",
+    "gaslab.rule_engine:_cranking_state",
+    "gaslab.rule_engine:classify"
+   ],
+   "file": "labs/gaslab/gaslab/rule_engine.py",
+   "kind": "runtime",
+   "loc": 711,
+   "parse_error": false,
+   "taud_markers": 28
+  },
+  "gaslab.validity_gates": {
+   "defs": [
+    "gaslab.validity_gates:triangle_gate",
+    "gaslab.validity_gates:dilution_gate",
+    "gaslab.validity_gates:sample_validity"
+   ],
+   "file": "labs/gaslab/gaslab/validity_gates.py",
+   "kind": "runtime",
+   "loc": 69,
+   "parse_error": false,
+   "taud_markers": 2
+  }
+ },
+ "outbound_imports": {
+  "__future__": 9,
+  "dataclasses": 3,
+  "enum": 1,
+  "logging": 1,
+  "math": 1,
+  "pathlib": 2,
+  "pydantic": 2,
+  "re": 1,
+  "typing": 3,
+  "yaml": 2
+ },
+ "packages": [
+  "gaslab"
+ ],
+ "public_surface": {
+  "gaslab.audits:_is_catch_all": {
+   "importers": [
+    "audit/scratch/C2/test_c2_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.audits:_signatures_overlap": {
+   "importers": [
+    "audit/scratch/C2/test_c2_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.audits:find_uncovered_overlaps": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D15.py",
+    "audit/scratch/C2/test_c2_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.brettschneider:lambda_chem": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1061_mw009_combustion_lambda.py",
+    "audit/logic_20261213/probes/T-AUD-673/D2.py",
+    "audit/logic_20261213/probes/T-AUD-673/D4.py",
+    "audit/recheck_20261213/probes_C2_C4/F-C2-14.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/C2/reach_scan.py",
+    "audit/scratch/P4/probes/test_p4_gaslab_probes.py",
+    "v3/p4_classifier_recheck.py"
+   ],
+   "missing": false
+  },
+  "gaslab.brettschneider:lambda_combustion": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1061_mw009_combustion_lambda.py"
+   ],
+   "missing": false
+  },
+  "gaslab.contracts": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-779/D6.py",
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "gaslab.contracts:ChemicalSignature": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D1.py",
+    "audit/logic_20261213/probes/T-AUD-673/D10.py",
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D12.py",
+    "audit/logic_20261213/probes/T-AUD-673/D13.py",
+    "audit/logic_20261213/probes/T-AUD-673/D14.py",
+    "audit/logic_20261213/probes/T-AUD-673/D2.py",
+    "audit/logic_20261213/probes/T-AUD-673/D3.py",
+    "audit/logic_20261213/probes/T-AUD-673/D5.py",
+    "audit/logic_20261213/probes/T-AUD-673/D6.py",
+    "audit/logic_20261213/probes/T-AUD-673/D7.py",
+    "audit/logic_20261213/probes/T-AUD-673/D8.py",
+    "audit/logic_20261213/probes/T-AUD-673/D9.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py",
+    "harness/tests/test_descriptor.py"
+   ],
+   "missing": false
+  },
+  "gaslab.contracts:EngineStateBucket": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-673/D1.py",
+    "audit/logic_20261213/probes/T-AUD-673/D10.py",
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D12.py",
+    "audit/logic_20261213/probes/T-AUD-673/D13.py",
+    "audit/logic_20261213/probes/T-AUD-673/D14.py",
+    "audit/logic_20261213/probes/T-AUD-673/D16.py",
+    "audit/logic_20261213/probes/T-AUD-673/D2.py",
+    "audit/logic_20261213/probes/T-AUD-673/D3.py",
+    "audit/logic_20261213/probes/T-AUD-673/D4.py",
+    "audit/logic_20261213/probes/T-AUD-673/D5.py",
+    "audit/logic_20261213/probes/T-AUD-673/D6.py",
+    "audit/logic_20261213/probes/T-AUD-673/D7.py",
+    "audit/logic_20261213/probes/T-AUD-673/D8.py",
+    "audit/logic_20261213/probes/T-AUD-673/D9.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/C2/order_scan.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py",
+    "audit/scratch/P4/probes/test_p4_gaslab_probes.py",
+    "v3/p4_classifier_recheck.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.contracts:GasLabPayload": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/recheck_20261213/probes_D2/F-D2-27.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.contracts:GasReading": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1061_mw009_combustion_lambda.py",
+    "audit/logic_20261213/probes/T-AUD-673/D1.py",
+    "audit/logic_20261213/probes/T-AUD-673/D10.py",
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D12.py",
+    "audit/logic_20261213/probes/T-AUD-673/D13.py",
+    "audit/logic_20261213/probes/T-AUD-673/D14.py",
+    "audit/logic_20261213/probes/T-AUD-673/D15.py",
+    "audit/logic_20261213/probes/T-AUD-673/D16.py",
+    "audit/logic_20261213/probes/T-AUD-673/D2.py",
+    "audit/logic_20261213/probes/T-AUD-673/D3.py",
+    "audit/logic_20261213/probes/T-AUD-673/D4.py",
+    "audit/logic_20261213/probes/T-AUD-673/D5.py",
+    "audit/logic_20261213/probes/T-AUD-673/D6.py",
+    "audit/logic_20261213/probes/T-AUD-673/D7.py",
+    "audit/logic_20261213/probes/T-AUD-673/D8.py",
+    "audit/logic_20261213/probes/T-AUD-673/D9.py",
+    "audit/recheck_20261213/probes_C2_C4/F-C2-14.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.contracts:SampleValidity": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D10.py",
+    "audit/logic_20261213/probes/T-AUD-673/D4.py",
+    "audit/logic_20261213/probes/T-AUD-673/D5.py"
+   ],
+   "missing": false
+  },
+  "gaslab.dna_view:GasLabDnaView": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-673/D1.py",
+    "audit/logic_20261213/probes/T-AUD-673/D10.py",
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D12.py",
+    "audit/logic_20261213/probes/T-AUD-673/D13.py",
+    "audit/logic_20261213/probes/T-AUD-673/D14.py",
+    "audit/logic_20261213/probes/T-AUD-673/D15.py",
+    "audit/logic_20261213/probes/T-AUD-673/D16.py",
+    "audit/logic_20261213/probes/T-AUD-673/D17.py",
+    "audit/logic_20261213/probes/T-AUD-673/D2.py",
+    "audit/logic_20261213/probes/T-AUD-673/D3.py",
+    "audit/logic_20261213/probes/T-AUD-673/D4.py",
+    "audit/logic_20261213/probes/T-AUD-673/D5.py",
+    "audit/logic_20261213/probes/T-AUD-673/D6.py",
+    "audit/logic_20261213/probes/T-AUD-673/D7.py",
+    "audit/logic_20261213/probes/T-AUD-673/D8.py",
+    "audit/logic_20261213/probes/T-AUD-673/D9.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.ontology_loader:load_ontology": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py",
+    "audit/logic_20261213/probes/T-AUD-673/D1.py",
+    "audit/logic_20261213/probes/T-AUD-673/D10.py",
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D12.py",
+    "audit/logic_20261213/probes/T-AUD-673/D13.py",
+    "audit/logic_20261213/probes/T-AUD-673/D14.py",
+    "audit/logic_20261213/probes/T-AUD-673/D15.py",
+    "audit/logic_20261213/probes/T-AUD-673/D16.py",
+    "audit/logic_20261213/probes/T-AUD-673/D17.py",
+    "audit/logic_20261213/probes/T-AUD-673/D2.py",
+    "audit/logic_20261213/probes/T-AUD-673/D3.py",
+    "audit/logic_20261213/probes/T-AUD-673/D6.py",
+    "audit/logic_20261213/probes/T-AUD-673/D7.py",
+    "audit/logic_20261213/probes/T-AUD-673/D8.py",
+    "audit/logic_20261213/probes/T-AUD-673/D9.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py",
+    "audit/scratch/P4/probes/test_p4_gaslab_probes.py",
+    "v3/p4_classifier_recheck.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.process:GasLabContext": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D4.py",
+    "audit/logic_20261213/probes/T-AUD-673/D5.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.process:process": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D4.py",
+    "audit/logic_20261213/probes/T-AUD-673/D5.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.ranking:MatchType": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D13.py",
+    "audit/logic_20261213/probes/T-AUD-673/D14.py"
+   ],
+   "missing": true
+  },
+  "gaslab.ranking:classify_top3": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D13.py"
+   ],
+   "missing": true
+  },
+  "gaslab.ranking:rank_candidates": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D12.py",
+    "audit/logic_20261213/probes/T-AUD-673/D13.py",
+    "audit/logic_20261213/probes/T-AUD-673/D14.py"
+   ],
+   "missing": true
+  },
+  "gaslab.resolution:apply_differentiators": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D15.py",
+    "audit/scratch/C2/test_c2_probes.py",
+    "audit/scratch/P4/probes/test_p4_gaslab_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.resolution:find_overlaps": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D15.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:ChemicalSignature": {
+   "importers": [
+    "audit/scratch/P4/probes/test_p4_gaslab_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:_calibrate_o2_bias_high_bounds": {
+   "importers": [
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:_calibrate_o2_bias_low_bounds": {
+   "importers": [
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:_coc_adjust_normal_bounds": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D17.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": true
+  },
+  "gaslab.rule_engine:_definitive_match": {
+   "importers": [
+    "v3/p4_classifier_recheck.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:_matching_fault_candidates": {
+   "importers": [
+    "audit/scratch/C2/test_c2_probes.py",
+    "v3/p4_classifier_recheck.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:_resolve_candidates": {
+   "importers": [
+    "v3/p4_classifier_recheck.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": true
+  },
+  "gaslab.rule_engine:_signature_values": {
+   "importers": [
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:_specificity": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D3.py",
+    "audit/scratch/C2/test_c2_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.rule_engine:classify": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D1.py",
+    "audit/logic_20261213/probes/T-AUD-673/D10.py",
+    "audit/logic_20261213/probes/T-AUD-673/D11.py",
+    "audit/logic_20261213/probes/T-AUD-673/D12.py",
+    "audit/logic_20261213/probes/T-AUD-673/D2.py",
+    "audit/logic_20261213/probes/T-AUD-673/D3.py",
+    "audit/logic_20261213/probes/T-AUD-673/D6.py",
+    "audit/logic_20261213/probes/T-AUD-673/D7.py",
+    "audit/logic_20261213/probes/T-AUD-673/D8.py",
+    "audit/logic_20261213/probes/T-AUD-673/D9.py",
+    "audit/scratch/C2/_c2.py",
+    "audit/scratch/D2/test_d2_gaslab_probes.py",
+    "audit/scratch/P4/probes/test_p4_gaslab_probes.py"
+   ],
+   "missing": false
+  },
+  "gaslab.tests.fixtures.descriptor:_BOX_DEFS": {
+   "importers": [
+    "harness/tests/test_descriptor.py"
+   ],
+   "missing": true
+  },
+  "gaslab.tests.fixtures.descriptor:build_gaslab_descriptor": {
+   "importers": [
+    "harness/harness/descriptor.py"
+   ],
+   "missing": true
+  },
+  "gaslab.validity_gates:sample_validity": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D5.py",
+    "audit/scratch/C2/reach_scan.py",
+    "v3/p4_classifier_recheck.py",
+    "v3/producer_gap_split.py"
+   ],
+   "missing": false
+  },
+  "gaslab:ChemicalSignature": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py"
+   ],
+   "missing": false
+  },
+  "gaslab:EngineStateBucket": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py"
+   ],
+   "missing": false
+  },
+  "gaslab:GasLabContext": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1044_gaslab_trims.py",
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py"
+   ],
+   "missing": false
+  },
+  "gaslab:GasLabDnaView": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py"
+   ],
+   "missing": false
+  },
+  "gaslab:GasReading": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1044_gaslab_trims.py",
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py"
+   ],
+   "missing": false
+  },
+  "gaslab:process": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-1019/reach.py"
+   ],
+   "missing": false
+  },
+  "gaslab:resolution": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-673/D16.py"
+   ],
+   "missing": false
+  }
+ },
+ "rules": [],
+ "schemas": [
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "gaslab.contracts:GasLabPayload",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "chemical_state",
+     "orphan": false,
+     "reads": 19,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "gas_co",
+     "orphan": false,
+     "reads": 7,
+     "writes": 12
+    },
+    {
+     "data_refs": 0,
+     "field": "gas_hc",
+     "orphan": false,
+     "reads": 7,
+     "writes": 12
+    },
+    {
+     "data_refs": 0,
+     "field": "gas_co2",
+     "orphan": false,
+     "reads": 4,
+     "writes": 9
+    },
+    {
+     "data_refs": 0,
+     "field": "gas_o2",
+     "orphan": false,
+     "reads": 6,
+     "writes": 11
+    },
+    {
+     "data_refs": 0,
+     "field": "gas_nox",
+     "orphan": false,
+     "reads": 4,
+     "writes": 7
+    },
+    {
+     "data_refs": 2,
+     "field": "lambda_chem",
+     "orphan": false,
+     "reads": 8,
+     "writes": 14
+    },
+    {
+     "data_refs": 1,
+     "field": "sample_validity",
+     "orphan": false,
+     "reads": 18,
+     "writes": 7
+    },
+    {
+     "data_refs": 0,
+     "field": "lambda_measured",
+     "orphan": false,
+     "reads": 6,
+     "writes": 4
+    },
+    {
+     "data_refs": 0,
+     "field": "high_idle_hc",
+     "orphan": false,
+     "reads": 3,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "high_idle_co",
+     "orphan": false,
+     "reads": 2,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "high_idle_co2",
+     "orphan": true,
+     "reads": 0,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "high_idle_o2",
+     "orphan": true,
+     "reads": 0,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "high_idle_nox",
+     "orphan": true,
+     "reads": 0,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "high_idle_lambda",
+     "orphan": false,
+     "reads": 5,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "lambda_combustion",
+     "orphan": false,
+     "reads": 1,
+     "writes": 2
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "gaslab.contracts:GasReading",
+   "fields": [
+    {
+     "data_refs": 30,
+     "field": "hc",
+     "orphan": false,
+     "reads": 66,
+     "writes": 51
+    },
+    {
+     "data_refs": 31,
+     "field": "co",
+     "orphan": false,
+     "reads": 63,
+     "writes": 51
+    },
+    {
+     "data_refs": 30,
+     "field": "co2",
+     "orphan": false,
+     "reads": 39,
+     "writes": 53
+    },
+    {
+     "data_refs": 31,
+     "field": "o2",
+     "orphan": false,
+     "reads": 51,
+     "writes": 51
+    },
+    {
+     "data_refs": 30,
+     "field": "nox",
+     "orphan": false,
+     "reads": 27,
+     "writes": 50
+    }
+   ]
+  },
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "gaslab.dna_view:GasLabDnaView",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "engine_displacement_liters",
+     "orphan": false,
+     "reads": 7,
+     "writes": 26
+    },
+    {
+     "data_refs": 0,
+     "field": "cylinder_count",
+     "orphan": false,
+     "reads": 62,
+     "writes": 32
+    },
+    {
+     "data_refs": 0,
+     "field": "number_of_banks",
+     "orphan": false,
+     "reads": 18,
+     "writes": 23
+    },
+    {
+     "data_refs": 0,
+     "field": "euro_emission_category",
+     "orphan": false,
+     "reads": 13,
+     "writes": 28
+    },
+    {
+     "data_refs": 4,
+     "field": "fuel_delivery_type",
+     "orphan": false,
+     "reads": 15,
+     "writes": 24
+    },
+    {
+     "data_refs": 0,
+     "field": "induction_type",
+     "orphan": false,
+     "reads": 13,
+     "writes": 30
+    },
+    {
+     "data_refs": 0,
+     "field": "upstream_o2_type",
+     "orphan": false,
+     "reads": 26,
+     "writes": 31
+    },
+    {
+     "data_refs": 3,
+     "field": "has_catalyst",
+     "orphan": false,
+     "reads": 16,
+     "writes": 28
+    },
+    {
+     "data_refs": 5,
+     "field": "egr_equipped",
+     "orphan": false,
+     "reads": 11,
+     "writes": 26
+    },
+    {
+     "data_refs": 0,
+     "field": "air_metering_strategy",
+     "orphan": false,
+     "reads": 4,
+     "writes": 12
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "gaslab.process:GasLabContext",
+   "fields": [
+    {
+     "data_refs": 5,
+     "field": "dna",
+     "orphan": false,
+     "reads": 3,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "engine_state",
+     "orphan": false,
+     "reads": 21,
+     "writes": 11
+    },
+    {
+     "data_refs": 0,
+     "field": "lambda_measured",
+     "orphan": false,
+     "reads": 6,
+     "writes": 4
+    },
+    {
+     "data_refs": 0,
+     "field": "block_test_passed",
+     "orphan": false,
+     "reads": 9,
+     "writes": 8
+    },
+    {
+     "data_refs": 0,
+     "field": "reading_high",
+     "orphan": false,
+     "reads": 1,
+     "writes": 18
+    },
+    {
+     "data_refs": 0,
+     "field": "fuel_trim",
+     "orphan": false,
+     "reads": 5,
+     "writes": 10
+    },
+    {
+     "data_refs": 0,
+     "field": "fuel_trim_high",
+     "orphan": false,
+     "reads": 1,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "closed_loop_proven",
+     "orphan": false,
+     "reads": 1,
+     "writes": 3
+    }
+   ]
+  },
+  {
+   "bases": [
+    "NamedTuple"
+   ],
+   "class": "gaslab.resolution:EuroThresholds",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "co_idle_ceiling",
+     "orphan": false,
+     "reads": 1,
+     "writes": 0
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "entries": 15,
+   "line": 23,
+   "module": "gaslab",
+   "name": "__all__"
+  },
+  {
+   "entries": 7,
+   "line": 142,
+   "module": "gaslab.audits",
+   "name": "_SECTION_TO_GAS"
+  },
+  {
+   "entries": 13,
+   "line": 9,
+   "module": "gaslab.family_map",
+   "name": "CANONICAL_FAMILIES"
+  },
+  {
+   "entries": 34,
+   "line": 28,
+   "module": "gaslab.family_map",
+   "name": "SIGNATURE_TO_FAMILY"
+  },
+  {
+   "entries": 6,
+   "line": 28,
+   "module": "gaslab.resolution",
+   "name": "_GAS_KEYS"
+  },
+  {
+   "entries": 5,
+   "line": 40,
+   "module": "gaslab.resolution",
+   "name": "_EURO_THRESHOLDS"
+  },
+  {
+   "entries": 3,
+   "line": 58,
+   "module": "gaslab.resolution",
+   "name": "_CAM_TIMING_SIGNATURES"
+  },
+  {
+   "entries": 5,
+   "line": 63,
+   "module": "gaslab.resolution",
+   "name": "_MISFIRE_FAMILY_SIGNATURES"
+  },
+  {
+   "entries": 6,
+   "line": 20,
+   "module": "gaslab.rule_engine",
+   "name": "_GAS_KEYS"
+  },
+  {
+   "entries": 6,
+   "line": 23,
+   "module": "gaslab.rule_engine",
+   "name": "_RANKING_SCALE_WIDTHS"
+  }
+ ],
+ "test_files": 84,
+ "test_only": [
+  "gaslab.audits:parse_vocabulary_thresholds",
+  "gaslab.resolution:is_resolved"
+ ]
+}

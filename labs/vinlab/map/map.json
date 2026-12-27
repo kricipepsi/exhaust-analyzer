@@ -1,0 +1,7299 @@
+{
+ "callers": {
+  "load_tecdoc:load_table": [
+   "load_tecdoc:main"
+  ],
+  "mysql_bridge:run_query": [
+   "mysql_bridge:Handler.do_POST"
+  ],
+  "setup_tecdoc_db:load_table": [
+   "setup_tecdoc_db:main"
+  ],
+  "tools.backfill_cylinder_count:_calc_coverage": [
+   "tools.backfill_cylinder_count:run"
+  ],
+  "tools.backfill_cylinder_count:build_lookup": [
+   "tools.backfill_cylinder_count:run"
+  ],
+  "tools.backfill_cylinder_count:is_diesel": [
+   "tools.backfill_cylinder_count:run"
+  ],
+  "tools.backfill_cylinder_count:parse_resolved_md": [
+   "tools.backfill_cylinder_count:run"
+  ],
+  "tools.backfill_cylinder_count:run": [
+   "tools.backfill_cylinder_count:main"
+  ],
+  "tools.backfill_cylinder_count:sha256_hex": [
+   "tools.backfill_cylinder_count:run"
+  ],
+  "tools.build_vds_map:_backfill_wmi_brands": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_get_vpic_db": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_is_quarantined": [
+   "tools.build_vds_map:_pass_b_nio_majority_vote",
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_load_current_map_attributes": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_load_old_map_attrs_by_vds": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_load_old_map_rows": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_normalise_code": [
+   "tools.build_vds_map:_load_current_map_attributes",
+   "tools.build_vds_map:_pass_b_nio_majority_vote",
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_pass_a_vpic": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_pass_b_nio_majority_vote": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vds_map:_pass_c_pos8_legacy": [
+   "tools.build_vds_map:build"
+  ],
+  "tools.build_vref_db:_bool_to_int": [
+   "tools.build_vref_db:main"
+  ],
+  "tools.build_vref_db:_derive_era": [
+   "tools.build_vref_db:_extract_tecdoc",
+   "tools.build_vref_db:main"
+  ],
+  "tools.build_vref_db:_enrich_from_csv": [
+   "tools.build_vref_db:main"
+  ],
+  "tools.build_vref_db:_extract_tecdoc": [
+   "tools.build_vref_db:main"
+  ],
+  "tools.build_vref_db:_load_overrides": [
+   "tools.build_vref_db:_load_yaml_entries"
+  ],
+  "tools.build_vref_db:_load_yaml_entries": [
+   "tools.build_vref_db:main"
+  ],
+  "tools.build_vref_db:_merge_tecdoc_into_yaml": [
+   "tools.build_vref_db:main"
+  ],
+  "tools.build_vref_db:_norm_euro_csv": [
+   "tools.build_vref_db:_enrich_from_csv"
+  ],
+  "tools.build_vref_db:_norm_euro_tecdoc": [
+   "tools.build_vref_db:_extract_tecdoc"
+  ],
+  "tools.build_vref_db:_parse_overrides_stdlib": [
+   "tools.build_vref_db:_load_overrides"
+  ],
+  "tools.build_vref_db:_safe_float": [
+   "tools.build_vref_db:_enrich_from_csv",
+   "tools.build_vref_db:_load_yaml_entries"
+  ],
+  "tools.build_vref_db:_safe_int": [
+   "tools.build_vref_db:_load_yaml_entries"
+  ],
+  "tools.build_vref_db:_try_connect_tecdoc": [
+   "tools.build_vref_db:main"
+  ],
+  "tools.build_vref_db:_yaml_scalar": [
+   "tools.build_vref_db:_parse_overrides_stdlib"
+  ],
+  "tools.build_vref_db:ec_for_entry": [
+   "tools.build_vref_db:_merge_tecdoc_into_yaml"
+  ],
+  "tools.build_wmi_map:_extract_era_hints": [
+   "tools.build_wmi_map:build"
+  ],
+  "tools.build_wmi_map:_load_vpic_wmis": [
+   "tools.build_wmi_map:build"
+  ],
+  "tools.build_wmi_map:_pick_vpic_make": [
+   "tools.build_wmi_map:_load_vpic_wmis"
+  ],
+  "tools.build_years_csv:_era_bucket": [
+   "tools.build_years_csv:build"
+  ],
+  "tools.extract_opsi_engine_codes:derive_cylinder_count": [
+   "tools.extract_opsi_engine_codes:extract"
+  ],
+  "tools.extract_opsi_engine_codes:extract": [
+   "tools.extract_opsi_engine_codes:main"
+  ],
+  "tools.extract_opsi_engine_codes:is_diesel": [
+   "tools.extract_opsi_engine_codes:extract"
+  ],
+  "tools.extract_opsi_engine_codes:write_csv": [
+   "tools.extract_opsi_engine_codes:main"
+  ],
+  "tools.extract_tecdoc_1q2019:Report": [
+   "tools.extract_tecdoc_1q2019:extract"
+  ],
+  "tools.extract_tecdoc_1q2019:_code_keys": [
+   "tools.extract_tecdoc_1q2019:extract"
+  ],
+  "tools.extract_tecdoc_1q2019:_engine_fields": [
+   "tools.extract_tecdoc_1q2019:extract"
+  ],
+  "tools.extract_tecdoc_1q2019:_fold_brand": [
+   "tools.extract_tecdoc_1q2019:extract"
+  ],
+  "tools.extract_tecdoc_1q2019:_normalise_code": [
+   "tools.extract_tecdoc_1q2019:_code_keys",
+   "tools.extract_tecdoc_1q2019:_print_report",
+   "tools.extract_tecdoc_1q2019:extract"
+  ],
+  "tools.extract_tecdoc_1q2019:_print_report": [
+   "tools.extract_tecdoc_1q2019:main"
+  ],
+  "tools.extract_tecdoc_1q2019:_read_table": [
+   "tools.extract_tecdoc_1q2019:extract"
+  ],
+  "tools.extract_tecdoc_1q2019:_table_columns": [
+   "tools.extract_tecdoc_1q2019:extract"
+  ],
+  "tools.extract_tecdoc_1q2019:extract": [
+   "tools.extract_tecdoc_1q2019:main"
+  ],
+  "tools.import_vpic:VPICDownloadError": [
+   "tools.import_vpic:_decompress",
+   "tools.import_vpic:_download_gz",
+   "tools.import_vpic:_fetch_sha256",
+   "tools.import_vpic:ensure_vpic_db"
+  ],
+  "tools.import_vpic:_compute_sha256": [
+   "tools.import_vpic:ensure_vpic_db"
+  ],
+  "tools.import_vpic:_decompress": [
+   "tools.import_vpic:ensure_vpic_db"
+  ],
+  "tools.import_vpic:_download_gz": [
+   "tools.import_vpic:ensure_vpic_db"
+  ],
+  "tools.import_vpic:_fetch_sha256": [
+   "tools.import_vpic:ensure_vpic_db"
+  ],
+  "tools.import_vpic:ensure_vpic_db": [
+   "tools.build_wmi_map:build"
+  ],
+  "tools.merge_tecdoc_extract:MergeReport": [
+   "tools.merge_tecdoc_extract:merge"
+  ],
+  "tools.merge_tecdoc_extract:_coalesce": [
+   "tools.merge_tecdoc_extract:select_rows"
+  ],
+  "tools.merge_tecdoc_extract:_columns": [
+   "tools.merge_tecdoc_extract:merge"
+  ],
+  "tools.merge_tecdoc_extract:_flag": [
+   "tools.merge_tecdoc_extract:_new_row"
+  ],
+  "tools.merge_tecdoc_extract:_g1_map_banks": [
+   "tools.merge_tecdoc_extract:_skip_reason"
+  ],
+  "tools.merge_tecdoc_extract:_g2_cylinder_heuristic": [
+   "tools.merge_tecdoc_extract:_skip_reason"
+  ],
+  "tools.merge_tecdoc_extract:_int_or_none": [
+   "tools.merge_tecdoc_extract:_g2_cylinder_heuristic",
+   "tools.merge_tecdoc_extract:_new_row"
+  ],
+  "tools.merge_tecdoc_extract:_map_cylinders_unknown": [
+   "tools.merge_tecdoc_extract:_g2_cylinder_heuristic"
+  ],
+  "tools.merge_tecdoc_extract:_map_liters": [
+   "tools.merge_tecdoc_extract:_g2_cylinder_heuristic"
+  ],
+  "tools.merge_tecdoc_extract:_new_row": [
+   "tools.merge_tecdoc_extract:select_rows"
+  ],
+  "tools.merge_tecdoc_extract:_one_cc_spread": [
+   "tools.merge_tecdoc_extract:_coalesce"
+  ],
+  "tools.merge_tecdoc_extract:_read_csv": [
+   "tools.merge_tecdoc_extract:merge"
+  ],
+  "tools.merge_tecdoc_extract:_rebuild_engine_ref": [
+   "tools.merge_tecdoc_extract:merge"
+  ],
+  "tools.merge_tecdoc_extract:_skip_reason": [
+   "tools.merge_tecdoc_extract:select_rows"
+  ],
+  "tools.merge_tecdoc_extract:_span_gap": [
+   "tools.merge_tecdoc_extract:_skip_reason"
+  ],
+  "tools.merge_tecdoc_extract:_stated_counts": [
+   "tools.merge_tecdoc_extract:merge"
+  ],
+  "tools.merge_tecdoc_extract:_statements": [
+   "tools.merge_tecdoc_extract:_rebuild_engine_ref"
+  ],
+  "tools.merge_tecdoc_extract:_two_bank": [
+   "tools.merge_tecdoc_extract:_g2_cylinder_heuristic"
+  ],
+  "tools.merge_tecdoc_extract:merge": [
+   "tools.merge_tecdoc_extract:main"
+  ],
+  "tools.merge_tecdoc_extract:select_rows": [
+   "tools.merge_tecdoc_extract:merge"
+  ],
+  "tools.repair_brand_spellings:_clean": [
+   "tools.repair_brand_spellings:_repaired"
+  ],
+  "tools.repair_brand_spellings:_repaired": [
+   "tools.repair_brand_spellings:repair_map",
+   "tools.repair_brand_spellings:repair_wmi"
+  ],
+  "tools.repair_brand_spellings:repair_map": [
+   "tools.repair_brand_spellings:main"
+  ],
+  "tools.repair_brand_spellings:repair_wmi": [
+   "tools.repair_brand_spellings:main"
+  ],
+  "tools.tecdoc_cyl_from_attributes:build_cylinder_lookup": [
+   "tools.tecdoc_cyl_from_attributes:main"
+  ],
+  "tools.tecdoc_cyl_from_attributes:build_suffix_lookup": [
+   "tools.tecdoc_cyl_from_attributes:main"
+  ],
+  "tools.tecdoc_cyl_from_attributes:get_connection": [
+   "tools.tecdoc_cyl_from_attributes:build_cylinder_lookup"
+  ],
+  "tools.tecdoc_cyl_from_attributes:is_diesel_code": [
+   "tools.tecdoc_cyl_from_attributes:main"
+  ],
+  "tools.tecdoc_cyl_from_attributes:normalize_code": [
+   "tools.tecdoc_cyl_from_attributes:build_cylinder_lookup",
+   "tools.tecdoc_cyl_from_attributes:build_suffix_lookup",
+   "tools.tecdoc_cyl_from_attributes:main"
+  ],
+  "tools.tecdoc_cyl_from_codes:is_diesel_code": [
+   "tools.tecdoc_cyl_from_codes:main"
+  ],
+  "tools.tecdoc_cylinder_enricher:get_connection": [
+   "tools.tecdoc_cylinder_enricher:query_cylinder_by_displacement",
+   "tools.tecdoc_cylinder_enricher:query_cylinder_by_engine_code",
+   "tools.tecdoc_cylinder_enricher:query_cylinder_by_ktype"
+  ],
+  "tools.tecdoc_cylinder_enricher:is_diesel_code": [
+   "tools.tecdoc_cylinder_enricher:main"
+  ],
+  "tools.tecdoc_cylinder_enricher:load_ktype_bridge": [
+   "tools.tecdoc_cylinder_enricher:main"
+  ],
+  "tools.tecdoc_cylinder_enricher:query_cylinder_by_displacement": [
+   "tools.tecdoc_cylinder_enricher:main"
+  ],
+  "tools.tecdoc_cylinder_enricher:query_cylinder_by_engine_code": [
+   "tools.tecdoc_cylinder_enricher:main"
+  ],
+  "tools.tecdoc_cylinder_enricher:query_cylinder_by_ktype": [
+   "tools.tecdoc_cylinder_enricher:main"
+  ],
+  "tools.tecdoc_engine_enricher:append_to_csv": [
+   "tools.tecdoc_engine_enricher:main"
+  ],
+  "tools.tecdoc_engine_enricher:build_output_row": [
+   "tools.tecdoc_engine_enricher:main"
+  ],
+  "tools.tecdoc_engine_enricher:deduplicate": [
+   "tools.tecdoc_engine_enricher:main"
+  ],
+  "tools.tecdoc_engine_enricher:format_displacement": [
+   "tools.tecdoc_engine_enricher:build_output_row"
+  ],
+  "tools.tecdoc_engine_enricher:get_connection": [
+   "tools.tecdoc_engine_enricher:query_engines"
+  ],
+  "tools.tecdoc_engine_enricher:load_bridge_map": [
+   "tools.tecdoc_engine_enricher:main"
+  ],
+  "tools.tecdoc_engine_enricher:load_existing_vds_keys": [
+   "tools.tecdoc_engine_enricher:main"
+  ],
+  "tools.tecdoc_engine_enricher:query_engines": [
+   "tools.tecdoc_engine_enricher:main"
+  ],
+  "tools.tecdoc_hardware_enricher:detect_vvt": [
+   "tools.tecdoc_hardware_enricher:query_hardware_attributes"
+  ],
+  "tools.tecdoc_hardware_enricher:get_connection": [
+   "tools.tecdoc_hardware_enricher:main"
+  ],
+  "tools.tecdoc_hardware_enricher:get_existing_engine_codes": [
+   "tools.tecdoc_hardware_enricher:main"
+  ],
+  "tools.tecdoc_hardware_enricher:insert_engine_row": [
+   "tools.tecdoc_hardware_enricher:main"
+  ],
+  "tools.tecdoc_hardware_enricher:is_gdi": [
+   "tools.tecdoc_hardware_enricher:query_hardware_attributes"
+  ],
+  "tools.tecdoc_hardware_enricher:is_turbo": [
+   "tools.tecdoc_hardware_enricher:query_hardware_attributes"
+  ],
+  "tools.tecdoc_hardware_enricher:map_valvetrain": [
+   "tools.tecdoc_hardware_enricher:query_hardware_attributes"
+  ],
+  "tools.tecdoc_hardware_enricher:query_hardware_attributes": [
+   "tools.tecdoc_hardware_enricher:main"
+  ],
+  "tools.tecdoc_hardware_enricher:verify_inserted": [
+   "tools.tecdoc_hardware_enricher:main"
+  ],
+  "tools.tecdoc_ktype_bridge:_build_layer_query": [
+   "tools.tecdoc_ktype_bridge:query_tecadoc"
+  ],
+  "tools.tecdoc_ktype_bridge:_connect": [
+   "tools.tecdoc_ktype_bridge:query_tecadoc"
+  ],
+  "tools.tecdoc_ktype_bridge:_displacement_clause": [
+   "tools.tecdoc_ktype_bridge:_build_layer_query"
+  ],
+  "tools.tecdoc_ktype_bridge:_get_cylinder_count": [
+   "tools.tecdoc_ktype_bridge:query_tecadoc"
+  ],
+  "tools.tecdoc_ktype_bridge:_petrol_clause": [
+   "tools.tecdoc_ktype_bridge:_build_layer_query"
+  ],
+  "tools.tecdoc_ktype_bridge:_to_int": [
+   "tools.tecdoc_ktype_bridge:query_tecadoc"
+  ],
+  "tools.tecdoc_ktype_bridge:_year_clause": [
+   "tools.tecdoc_ktype_bridge:_build_layer_query"
+  ],
+  "tools.tecdoc_ktype_bridge:assert_no_diesel": [
+   "tools.tecdoc_ktype_bridge:main"
+  ],
+  "tools.tecdoc_ktype_bridge:extract_uncovered": [
+   "tools.tecdoc_ktype_bridge:main"
+  ],
+  "tools.tecdoc_ktype_bridge:load_covered_vds": [
+   "tools.tecdoc_ktype_bridge:extract_uncovered"
+  ],
+  "tools.tecdoc_ktype_bridge:query_tecadoc": [
+   "tools.tecdoc_ktype_bridge:main"
+  ],
+  "vinlab.db.tecdoc_query:_build_normalised_index": [
+   "vinlab.db.tecdoc_query:lookup_engine_ref"
+  ],
+  "vinlab.db.tecdoc_query:_normalise_code": [
+   "tools.merge_tecdoc_extract:_stated_counts",
+   "tools.merge_tecdoc_extract:merge",
+   "tools.merge_tecdoc_extract:select_rows",
+   "vinlab.db.tecdoc_query:_build_normalised_index",
+   "vinlab.db.tecdoc_query:lookup_engine_ref"
+  ],
+  "vinlab.db.tecdoc_query:lookup_engine_ref": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:ChassisNumberError": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder": [
+   "vinlab:_get_decoder"
+  ],
+  "vinlab.decoder:RobustVINDecoder._apply_vref_techmask": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder._compute_confidence": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder._cylinder_fallback": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder._derive_air_metering": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder._engine_attrs_from_csv": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder._is_non_na_region": [
+   "vinlab.decoder:RobustVINDecoder.validate_vin_checksum"
+  ],
+  "vinlab.decoder:RobustVINDecoder._is_non_nhtsa_wmi": [
+   "vinlab.decoder:RobustVINDecoder.validate_vin_checksum"
+  ],
+  "vinlab.decoder:RobustVINDecoder._resolve_engine": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder._resolve_wmi": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder._resolve_year": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:RobustVINDecoder.validate_vin_checksum": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:VINDecodeError": [
+   "vinlab.decoder:RobustVINDecoder._resolve_wmi",
+   "vinlab.decoder:RobustVINDecoder._resolve_year",
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:YearOutOfScopeError": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:_fold_brand": [
+   "tools.build_wmi_map:_pick_vpic_make",
+   "vinlab.decoder:RobustVINDecoder.__init__",
+   "vinlab.decoder:RobustVINDecoder._resolve_engine"
+  ],
+  "vinlab.decoder:_is_non_petrol": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:_normalise_euro": [
+   "vinlab.decoder:RobustVINDecoder._apply_vref_techmask"
+  ],
+  "vinlab.decoder:_weak_share": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.decoder:pre_clean_vin": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.models:AirMeteringArchitecture": [
+   "vinlab.decoder:RobustVINDecoder._derive_air_metering",
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:AirMeteringStrategy": [
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:DownstreamTrimRole": [
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:Emissions": [
+   "vinlab.decoder:RobustVINDecoder._apply_vref_techmask",
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:EuroEmissionCategory": [
+   "vinlab.decoder:RobustVINDecoder._apply_vref_techmask",
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:FuelDeliveryType": [
+   "vinlab.decoder:RobustVINDecoder._apply_vref_techmask",
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:Horizon": [
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:InductionType": [
+   "vinlab.decoder:RobustVINDecoder._apply_vref_techmask",
+   "vinlab.decoder:RobustVINDecoder._cylinder_fallback",
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:PrimaryLoadCalculation": [
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:UpstreamO2Type": [
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:VinConfidence": [
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.models:VinDNA": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.models:VinDNA.to_json_payload": [
+   "vinlab.models:VinDNA.to_json"
+  ],
+  "vinlab.models:_coerce_enum_values": [
+   "vinlab.models:VinDNA.to_json_payload"
+  ],
+  "vinlab.models:_derive_horizon_from_euro": [
+   "vinlab.models:VinDNA.from_json"
+  ],
+  "vinlab.overlay.air_metering:AirMeteringClassification": [
+   "vinlab.overlay.air_metering:classify_air_metering"
+  ],
+  "vinlab.overlay.air_metering:classify_air_metering": [
+   "vinlab.decoder:RobustVINDecoder._derive_air_metering"
+  ],
+  "vinlab.overlay.cylinder_heuristic:CylinderHint": [
+   "vinlab.overlay.cylinder_heuristic:_displacement_fallback",
+   "vinlab.overlay.cylinder_heuristic:_infer_bmw",
+   "vinlab.overlay.cylinder_heuristic:_infer_honda",
+   "vinlab.overlay.cylinder_heuristic:_infer_hyundai_kia",
+   "vinlab.overlay.cylinder_heuristic:_infer_mazda",
+   "vinlab.overlay.cylinder_heuristic:_infer_mercedes",
+   "vinlab.overlay.cylinder_heuristic:_infer_mitsubishi",
+   "vinlab.overlay.cylinder_heuristic:_infer_nissan",
+   "vinlab.overlay.cylinder_heuristic:_infer_psa",
+   "vinlab.overlay.cylinder_heuristic:_infer_renault",
+   "vinlab.overlay.cylinder_heuristic:_infer_subaru",
+   "vinlab.overlay.cylinder_heuristic:_infer_toyota",
+   "vinlab.overlay.cylinder_heuristic:_infer_volvo",
+   "vinlab.overlay.cylinder_heuristic:_infer_vw_audi",
+   "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction"
+  ],
+  "vinlab.overlay.cylinder_heuristic:_displacement_fallback": [
+   "vinlab.overlay.cylinder_heuristic:_infer_bmw",
+   "vinlab.overlay.cylinder_heuristic:_infer_honda",
+   "vinlab.overlay.cylinder_heuristic:_infer_hyundai_kia",
+   "vinlab.overlay.cylinder_heuristic:_infer_mazda",
+   "vinlab.overlay.cylinder_heuristic:_infer_mercedes",
+   "vinlab.overlay.cylinder_heuristic:_infer_mitsubishi",
+   "vinlab.overlay.cylinder_heuristic:_infer_nissan",
+   "vinlab.overlay.cylinder_heuristic:_infer_psa",
+   "vinlab.overlay.cylinder_heuristic:_infer_renault",
+   "vinlab.overlay.cylinder_heuristic:_infer_subaru",
+   "vinlab.overlay.cylinder_heuristic:_infer_toyota",
+   "vinlab.overlay.cylinder_heuristic:_infer_volvo",
+   "vinlab.overlay.cylinder_heuristic:_infer_vw_audi",
+   "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction",
+   "vinlab.overlay.cylinder_heuristic:infer_cylinder"
+  ],
+  "vinlab.overlay.cylinder_heuristic:_induction": [
+   "vinlab.overlay.cylinder_heuristic:_infer_bmw",
+   "vinlab.overlay.cylinder_heuristic:_infer_vw_audi",
+   "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction"
+  ],
+  "vinlab.overlay.cylinder_heuristic:_is_turbo_bmw": [
+   "vinlab.overlay.cylinder_heuristic:_induction"
+  ],
+  "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction": [
+   "vinlab.overlay.cylinder_heuristic:_infer_bmw"
+  ],
+  "vinlab.overlay.cylinder_heuristic:infer_cylinder": [
+   "tools.merge_tecdoc_extract:_g2_cylinder_heuristic"
+  ],
+  "vinlab.overlay.horizon:_year_to_horizon": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.overlay.horizon:euro_to_horizon": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.overlay.stress_rpm:stress_idle_rpm": [
+   "vinlab.decoder:RobustVINDecoder.decode_vin_payload"
+  ],
+  "vinlab.overlay.switches:derive_upstream_o2_type": [
+   "vinlab.decoder:RobustVINDecoder._apply_vref_techmask"
+  ],
+  "vinlab:_get_decoder": [
+   "vinlab:decode"
+  ]
+ },
+ "data_atoms": [
+  {
+   "bytes": 25612,
+   "file": "labs/vinlab/new_opsi_rows.csv",
+   "loaders": [
+    "labs/vinlab/tools/extract_opsi_engine_codes.py"
+   ]
+  },
+  {
+   "bytes": 875,
+   "file": "labs/vinlab/settings.json",
+   "loaders": [],
+   "top_entries": 9
+  },
+  {
+   "bytes": 138481,
+   "file": "labs/vinlab/tools/data/tecdoc_1q2019_engine_extract.csv",
+   "loaders": [
+    "labs/vinlab/tools/extract_tecdoc_1q2019.py",
+    "labs/vinlab/tools/merge_tecdoc_extract.py"
+   ]
+  },
+  {
+   "bytes": 28009,
+   "file": "labs/vinlab/tools/vref_manual_overrides.yaml",
+   "loaders": [
+    "labs/vinlab/tools/build_vref_db.py"
+   ]
+  },
+  {
+   "bytes": 615663,
+   "file": "labs/vinlab/vinlab/data/vds_engine_map.csv",
+   "loaders": [
+    "labs/vinlab/tools/backfill_cylinder_count.py",
+    "labs/vinlab/tools/build_vds_map.py",
+    "labs/vinlab/tools/extract_opsi_engine_codes.py",
+    "labs/vinlab/tools/extract_tecdoc_1q2019.py",
+    "labs/vinlab/tools/merge_tecdoc_extract.py",
+    "labs/vinlab/tools/repair_brand_spellings.py",
+    "labs/vinlab/tools/tecdoc_cyl_from_attributes.py",
+    "labs/vinlab/tools/tecdoc_cyl_from_codes.py",
+    "labs/vinlab/tools/tecdoc_cylinder_enricher.py",
+    "labs/vinlab/tools/tecdoc_engine_enricher.py",
+    "labs/vinlab/tools/tecdoc_ktype_bridge.py",
+    "labs/vinlab/tools/vin_engine_number_report.py",
+    "labs/vinlab/vinlab/db/tecdoc_query.py",
+    "labs/vinlab/vinlab/decoder.py",
+    "audit/recheck_20261213/probes_C5_C6/F-C6-5.py"
+   ]
+  },
+  {
+   "bytes": 628905,
+   "file": "labs/vinlab/vinlab/data/wmi.csv",
+   "loaders": [
+    "labs/vinlab/tools/build_vds_map.py",
+    "labs/vinlab/tools/build_wmi_map.py",
+    "labs/vinlab/tools/build_years_csv.py",
+    "labs/vinlab/tools/repair_brand_spellings.py",
+    "labs/vinlab/vinlab/decoder.py",
+    "audit/recheck_20261213/probes_C5_C6/F-C6-2.py",
+    "audit/recheck_20261213/probes_C5_C6/F-C6-7.py"
+   ]
+  },
+  {
+   "bytes": 438,
+   "file": "labs/vinlab/vinlab/data/years.csv",
+   "loaders": [
+    "labs/vinlab/tools/build_years_csv.py",
+    "labs/vinlab/vinlab/decoder.py"
+   ]
+  }
+ ],
+ "dead": [
+  "mysql_bridge:Handler.do_GET",
+  "mysql_bridge:Handler.do_POST",
+  "mysql_bridge:Handler.log_message",
+  "setup_tecdoc_db:create_tables",
+  "tools.build_vref_db:_tecdoc_check_part_group",
+  "tools.build_vref_db:_tecdoc_fetch_car_attributes",
+  "tools.build_vref_db:_tecdoc_fetch_engine_attributes",
+  "tools.build_vref_db:_tecdoc_has_product"
+ ],
+ "defs": {
+  "dump_schema:main": {
+   "branches": 7,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 63,
+   "io": [
+    ".connect",
+    ".cursor",
+    ".dump",
+    ".execute",
+    "open",
+    "print"
+   ],
+   "key": "dump_schema:main",
+   "kind": "function",
+   "line": 19,
+   "loc": 45,
+   "module": "dump_schema",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "load_tecdoc:load_table": {
+   "branches": 6,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 102,
+   "io": [
+    ".execute",
+    ".exists",
+    "open",
+    "print"
+   ],
+   "key": "load_tecdoc:load_table",
+   "kind": "function",
+   "line": 69,
+   "loc": 34,
+   "module": "load_tecdoc",
+   "name": "load_table",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "load_table",
+   "taud": []
+  },
+  "load_tecdoc:main": {
+   "branches": 2,
+   "callees": [
+    "load_tecdoc:load_table"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 121,
+   "io": [
+    ".connect",
+    ".cursor",
+    "print"
+   ],
+   "key": "load_tecdoc:main",
+   "kind": "function",
+   "line": 105,
+   "loc": 17,
+   "module": "load_tecdoc",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "mysql_bridge:Handler": {
+   "bases": [
+    "BaseHTTPRequestHandler"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 69,
+   "fields": [],
+   "key": "mysql_bridge:Handler",
+   "kind": "class",
+   "line": 47,
+   "loc": 23,
+   "module": "mysql_bridge",
+   "name": "Handler",
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "Handler",
+   "taud": []
+  },
+  "mysql_bridge:Handler.do_GET": {
+   "branches": 0,
+   "callees": [],
+   "cls": "Handler",
+   "decorated": false,
+   "end": 54,
+   "io": [],
+   "key": "mysql_bridge:Handler.do_GET",
+   "kind": "method",
+   "line": 51,
+   "loc": 4,
+   "module": "mysql_bridge",
+   "name": "Handler.do_GET",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "do_GET",
+   "taud": []
+  },
+  "mysql_bridge:Handler.do_POST": {
+   "branches": 1,
+   "callees": [
+    "mysql_bridge:run_query"
+   ],
+   "cls": "Handler",
+   "decorated": false,
+   "end": 69,
+   "io": [],
+   "key": "mysql_bridge:Handler.do_POST",
+   "kind": "method",
+   "line": 56,
+   "loc": 14,
+   "module": "mysql_bridge",
+   "name": "Handler.do_POST",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "do_POST",
+   "taud": []
+  },
+  "mysql_bridge:Handler.log_message": {
+   "branches": 0,
+   "callees": [],
+   "cls": "Handler",
+   "decorated": false,
+   "end": 49,
+   "io": [
+    "print"
+   ],
+   "key": "mysql_bridge:Handler.log_message",
+   "kind": "method",
+   "line": 48,
+   "loc": 2,
+   "module": "mysql_bridge",
+   "name": "Handler.log_message",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "log_message",
+   "taud": []
+  },
+  "mysql_bridge:run_query": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 44,
+   "io": [
+    ".connect",
+    ".cursor",
+    ".execute"
+   ],
+   "key": "mysql_bridge:run_query",
+   "kind": "function",
+   "line": 27,
+   "loc": 18,
+   "module": "mysql_bridge",
+   "name": "run_query",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "run_query",
+   "taud": []
+  },
+  "setup_tecdoc_db:create_tables": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 81,
+   "io": [
+    ".execute",
+    "print"
+   ],
+   "key": "setup_tecdoc_db:create_tables",
+   "kind": "function",
+   "line": 76,
+   "loc": 6,
+   "module": "setup_tecdoc_db",
+   "name": "create_tables",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "create_tables",
+   "taud": []
+  },
+  "setup_tecdoc_db:load_table": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 114,
+   "io": [
+    ".execute",
+    ".exists",
+    "open",
+    "print"
+   ],
+   "key": "setup_tecdoc_db:load_table",
+   "kind": "function",
+   "line": 84,
+   "loc": 31,
+   "module": "setup_tecdoc_db",
+   "name": "load_table",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "load_table",
+   "taud": []
+  },
+  "setup_tecdoc_db:main": {
+   "branches": 4,
+   "callees": [
+    "setup_tecdoc_db:load_table"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 140,
+   "io": [
+    ".connect",
+    ".cursor",
+    ".execute",
+    "print"
+   ],
+   "key": "setup_tecdoc_db:main",
+   "kind": "function",
+   "line": 117,
+   "loc": 24,
+   "module": "setup_tecdoc_db",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.backfill_cylinder_count:_calc_coverage": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 221,
+   "io": [],
+   "key": "tools.backfill_cylinder_count:_calc_coverage",
+   "kind": "function",
+   "line": 214,
+   "loc": 8,
+   "module": "tools.backfill_cylinder_count",
+   "name": "_calc_coverage",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_calc_coverage",
+   "taud": []
+  },
+  "tools.backfill_cylinder_count:build_lookup": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 108,
+   "io": [],
+   "key": "tools.backfill_cylinder_count:build_lookup",
+   "kind": "function",
+   "line": 100,
+   "loc": 9,
+   "module": "tools.backfill_cylinder_count",
+   "name": "build_lookup",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "build_lookup",
+   "taud": []
+  },
+  "tools.backfill_cylinder_count:is_diesel": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 113,
+   "io": [],
+   "key": "tools.backfill_cylinder_count:is_diesel",
+   "kind": "function",
+   "line": 111,
+   "loc": 3,
+   "module": "tools.backfill_cylinder_count",
+   "name": "is_diesel",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "is_diesel",
+   "taud": []
+  },
+  "tools.backfill_cylinder_count:main": {
+   "branches": 5,
+   "callees": [
+    "tools.backfill_cylinder_count:run"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 242,
+   "io": [
+    "print"
+   ],
+   "key": "tools.backfill_cylinder_count:main",
+   "kind": "function",
+   "line": 224,
+   "loc": 19,
+   "module": "tools.backfill_cylinder_count",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.backfill_cylinder_count:parse_resolved_md": {
+   "branches": 12,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 97,
+   "io": [
+    ".read_text"
+   ],
+   "key": "tools.backfill_cylinder_count:parse_resolved_md",
+   "kind": "function",
+   "line": 42,
+   "loc": 56,
+   "module": "tools.backfill_cylinder_count",
+   "name": "parse_resolved_md",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "parse_resolved_md",
+   "taud": []
+  },
+  "tools.backfill_cylinder_count:run": {
+   "branches": 19,
+   "callees": [
+    "tools.backfill_cylinder_count:_calc_coverage",
+    "tools.backfill_cylinder_count:build_lookup",
+    "tools.backfill_cylinder_count:is_diesel",
+    "tools.backfill_cylinder_count:parse_resolved_md",
+    "tools.backfill_cylinder_count:sha256_hex"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 211,
+   "io": [
+    "print"
+   ],
+   "key": "tools.backfill_cylinder_count:run",
+   "kind": "function",
+   "line": 116,
+   "loc": 96,
+   "module": "tools.backfill_cylinder_count",
+   "name": "run",
+   "pure": false,
+   "refs_runtime": 156,
+   "refs_tests": 167,
+   "short": "run",
+   "taud": []
+  },
+  "tools.backfill_cylinder_count:sha256_hex": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 39,
+   "io": [
+    ".read_bytes"
+   ],
+   "key": "tools.backfill_cylinder_count:sha256_hex",
+   "kind": "function",
+   "line": 37,
+   "loc": 3,
+   "module": "tools.backfill_cylinder_count",
+   "name": "sha256_hex",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "sha256_hex",
+   "taud": []
+  },
+  "tools.build_vds_map:_backfill_wmi_brands": {
+   "branches": 20,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 574,
+   "io": [
+    ".exists",
+    ".mkdir"
+   ],
+   "key": "tools.build_vds_map:_backfill_wmi_brands",
+   "kind": "function",
+   "line": 477,
+   "loc": 98,
+   "module": "tools.build_vds_map",
+   "name": "_backfill_wmi_brands",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_backfill_wmi_brands",
+   "taud": []
+  },
+  "tools.build_vds_map:_get_vpic_db": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 72,
+   "io": [
+    ".exists"
+   ],
+   "key": "tools.build_vds_map:_get_vpic_db",
+   "kind": "function",
+   "line": 67,
+   "loc": 6,
+   "module": "tools.build_vds_map",
+   "name": "_get_vpic_db",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_get_vpic_db",
+   "taud": []
+  },
+  "tools.build_vds_map:_is_quarantined": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 64,
+   "io": [],
+   "key": "tools.build_vds_map:_is_quarantined",
+   "kind": "function",
+   "line": 56,
+   "loc": 9,
+   "module": "tools.build_vds_map",
+   "name": "_is_quarantined",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_is_quarantined",
+   "taud": []
+  },
+  "tools.build_vds_map:_load_current_map_attributes": {
+   "branches": 9,
+   "callees": [
+    "tools.build_vds_map:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 407,
+   "io": [
+    ".exists"
+   ],
+   "key": "tools.build_vds_map:_load_current_map_attributes",
+   "kind": "function",
+   "line": 383,
+   "loc": 25,
+   "module": "tools.build_vds_map",
+   "name": "_load_current_map_attributes",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_current_map_attributes",
+   "taud": []
+  },
+  "tools.build_vds_map:_load_old_map_attrs_by_vds": {
+   "branches": 11,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 436,
+   "io": [
+    ".exists"
+   ],
+   "key": "tools.build_vds_map:_load_old_map_attrs_by_vds",
+   "kind": "function",
+   "line": 410,
+   "loc": 27,
+   "module": "tools.build_vds_map",
+   "name": "_load_old_map_attrs_by_vds",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_old_map_attrs_by_vds",
+   "taud": []
+  },
+  "tools.build_vds_map:_load_old_map_rows": {
+   "branches": 13,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 474,
+   "io": [
+    ".exists",
+    ".glob"
+   ],
+   "key": "tools.build_vds_map:_load_old_map_rows",
+   "kind": "function",
+   "line": 439,
+   "loc": 36,
+   "module": "tools.build_vds_map",
+   "name": "_load_old_map_rows",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_old_map_rows",
+   "taud": []
+  },
+  "tools.build_vds_map:_normalise_code": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 53,
+   "io": [],
+   "key": "tools.build_vds_map:_normalise_code",
+   "kind": "function",
+   "line": 51,
+   "loc": 3,
+   "module": "tools.build_vds_map",
+   "name": "_normalise_code",
+   "pure": true,
+   "refs_runtime": 18,
+   "refs_tests": 2,
+   "short": "_normalise_code",
+   "taud": []
+  },
+  "tools.build_vds_map:_pass_a_vpic": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 132,
+   "io": [
+    ".connect",
+    ".execute"
+   ],
+   "key": "tools.build_vds_map:_pass_a_vpic",
+   "kind": "function",
+   "line": 75,
+   "loc": 58,
+   "module": "tools.build_vds_map",
+   "name": "_pass_a_vpic",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_pass_a_vpic",
+   "taud": []
+  },
+  "tools.build_vds_map:_pass_b_nio_majority_vote": {
+   "branches": 25,
+   "callees": [
+    "tools.build_vds_map:_is_quarantined",
+    "tools.build_vds_map:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 289,
+   "io": [
+    ".exists"
+   ],
+   "key": "tools.build_vds_map:_pass_b_nio_majority_vote",
+   "kind": "function",
+   "line": 135,
+   "loc": 155,
+   "module": "tools.build_vds_map",
+   "name": "_pass_b_nio_majority_vote",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_pass_b_nio_majority_vote",
+   "taud": []
+  },
+  "tools.build_vds_map:_pass_c_pos8_legacy": {
+   "branches": 12,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 380,
+   "io": [
+    ".connect",
+    ".execute",
+    ".exists"
+   ],
+   "key": "tools.build_vds_map:_pass_c_pos8_legacy",
+   "kind": "function",
+   "line": 292,
+   "loc": 89,
+   "module": "tools.build_vds_map",
+   "name": "_pass_c_pos8_legacy",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_pass_c_pos8_legacy",
+   "taud": []
+  },
+  "tools.build_vds_map:build": {
+   "branches": 22,
+   "callees": [
+    "tools.build_vds_map:_backfill_wmi_brands",
+    "tools.build_vds_map:_get_vpic_db",
+    "tools.build_vds_map:_is_quarantined",
+    "tools.build_vds_map:_load_current_map_attributes",
+    "tools.build_vds_map:_load_old_map_attrs_by_vds",
+    "tools.build_vds_map:_load_old_map_rows",
+    "tools.build_vds_map:_normalise_code",
+    "tools.build_vds_map:_pass_a_vpic",
+    "tools.build_vds_map:_pass_b_nio_majority_vote",
+    "tools.build_vds_map:_pass_c_pos8_legacy"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 702,
+   "io": [
+    ".exists",
+    ".mkdir",
+    ".now",
+    "print"
+   ],
+   "key": "tools.build_vds_map:build",
+   "kind": "function",
+   "line": 577,
+   "loc": 126,
+   "module": "tools.build_vds_map",
+   "name": "build",
+   "pure": false,
+   "refs_runtime": 10,
+   "refs_tests": 1,
+   "short": "build",
+   "taud": []
+  },
+  "tools.build_vref_db:_bool_to_int": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 150,
+   "io": [],
+   "key": "tools.build_vref_db:_bool_to_int",
+   "kind": "function",
+   "line": 149,
+   "loc": 2,
+   "module": "tools.build_vref_db",
+   "name": "_bool_to_int",
+   "pure": true,
+   "refs_runtime": 7,
+   "refs_tests": 0,
+   "short": "_bool_to_int",
+   "taud": []
+  },
+  "tools.build_vref_db:_derive_era": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 65,
+   "io": [],
+   "key": "tools.build_vref_db:_derive_era",
+   "kind": "function",
+   "line": 61,
+   "loc": 5,
+   "module": "tools.build_vref_db",
+   "name": "_derive_era",
+   "pure": true,
+   "refs_runtime": 4,
+   "refs_tests": 0,
+   "short": "_derive_era",
+   "taud": []
+  },
+  "tools.build_vref_db:_enrich_from_csv": {
+   "branches": 24,
+   "callees": [
+    "tools.build_vref_db:_norm_euro_csv",
+    "tools.build_vref_db:_safe_float"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 927,
+   "io": [
+    ".exists",
+    "open",
+    "print"
+   ],
+   "key": "tools.build_vref_db:_enrich_from_csv",
+   "kind": "function",
+   "line": 809,
+   "loc": 119,
+   "module": "tools.build_vref_db",
+   "name": "_enrich_from_csv",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_enrich_from_csv",
+   "taud": []
+  },
+  "tools.build_vref_db:_extract_tecdoc": {
+   "branches": 56,
+   "callees": [
+    "tools.build_vref_db:_derive_era",
+    "tools.build_vref_db:_norm_euro_tecdoc"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 630,
+   "io": [
+    ".cursor",
+    ".execute",
+    "print"
+   ],
+   "key": "tools.build_vref_db:_extract_tecdoc",
+   "kind": "function",
+   "line": 389,
+   "loc": 242,
+   "module": "tools.build_vref_db",
+   "name": "_extract_tecdoc",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_extract_tecdoc",
+   "taud": []
+  },
+  "tools.build_vref_db:_load_overrides": {
+   "branches": 2,
+   "callees": [
+    "tools.build_vref_db:_parse_overrides_stdlib"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 192,
+   "io": [
+    ".safe_load",
+    "open"
+   ],
+   "key": "tools.build_vref_db:_load_overrides",
+   "kind": "function",
+   "line": 180,
+   "loc": 13,
+   "module": "tools.build_vref_db",
+   "name": "_load_overrides",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_overrides",
+   "taud": []
+  },
+  "tools.build_vref_db:_load_yaml_entries": {
+   "branches": 6,
+   "callees": [
+    "tools.build_vref_db:_load_overrides",
+    "tools.build_vref_db:_safe_float",
+    "tools.build_vref_db:_safe_int"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 696,
+   "io": [
+    "print"
+   ],
+   "key": "tools.build_vref_db:_load_yaml_entries",
+   "kind": "function",
+   "line": 636,
+   "loc": 61,
+   "module": "tools.build_vref_db",
+   "name": "_load_yaml_entries",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_yaml_entries",
+   "taud": []
+  },
+  "tools.build_vref_db:_merge_tecdoc_into_yaml": {
+   "branches": 13,
+   "callees": [
+    "tools.build_vref_db:ec_for_entry"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 758,
+   "io": [
+    "print"
+   ],
+   "key": "tools.build_vref_db:_merge_tecdoc_into_yaml",
+   "kind": "function",
+   "line": 699,
+   "loc": 60,
+   "module": "tools.build_vref_db",
+   "name": "_merge_tecdoc_into_yaml",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_merge_tecdoc_into_yaml",
+   "taud": []
+  },
+  "tools.build_vref_db:_norm_euro_csv": {
+   "branches": 16,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 806,
+   "io": [],
+   "key": "tools.build_vref_db:_norm_euro_csv",
+   "kind": "function",
+   "line": 771,
+   "loc": 36,
+   "module": "tools.build_vref_db",
+   "name": "_norm_euro_csv",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_norm_euro_csv",
+   "taud": []
+  },
+  "tools.build_vref_db:_norm_euro_tecdoc": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 302,
+   "io": [],
+   "key": "tools.build_vref_db:_norm_euro_tecdoc",
+   "kind": "function",
+   "line": 287,
+   "loc": 16,
+   "module": "tools.build_vref_db",
+   "name": "_norm_euro_tecdoc",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_norm_euro_tecdoc",
+   "taud": []
+  },
+  "tools.build_vref_db:_parse_overrides_stdlib": {
+   "branches": 15,
+   "callees": [
+    "tools.build_vref_db:_yaml_scalar"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 240,
+   "io": [
+    ".read_text"
+   ],
+   "key": "tools.build_vref_db:_parse_overrides_stdlib",
+   "kind": "function",
+   "line": 195,
+   "loc": 46,
+   "module": "tools.build_vref_db",
+   "name": "_parse_overrides_stdlib",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_parse_overrides_stdlib",
+   "taud": []
+  },
+  "tools.build_vref_db:_safe_float": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 162,
+   "io": [],
+   "key": "tools.build_vref_db:_safe_float",
+   "kind": "function",
+   "line": 153,
+   "loc": 10,
+   "module": "tools.build_vref_db",
+   "name": "_safe_float",
+   "pure": true,
+   "refs_runtime": 15,
+   "refs_tests": 0,
+   "short": "_safe_float",
+   "taud": []
+  },
+  "tools.build_vref_db:_safe_int": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 174,
+   "io": [],
+   "key": "tools.build_vref_db:_safe_int",
+   "kind": "function",
+   "line": 165,
+   "loc": 10,
+   "module": "tools.build_vref_db",
+   "name": "_safe_int",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_safe_int",
+   "taud": []
+  },
+  "tools.build_vref_db:_tecdoc_check_part_group": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 373,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.build_vref_db:_tecdoc_check_part_group",
+   "kind": "function",
+   "line": 363,
+   "loc": 11,
+   "module": "tools.build_vref_db",
+   "name": "_tecdoc_check_part_group",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "_tecdoc_check_part_group",
+   "taud": []
+  },
+  "tools.build_vref_db:_tecdoc_fetch_car_attributes": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 360,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.build_vref_db:_tecdoc_fetch_car_attributes",
+   "kind": "function",
+   "line": 346,
+   "loc": 15,
+   "module": "tools.build_vref_db",
+   "name": "_tecdoc_fetch_car_attributes",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "_tecdoc_fetch_car_attributes",
+   "taud": []
+  },
+  "tools.build_vref_db:_tecdoc_fetch_engine_attributes": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 343,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.build_vref_db:_tecdoc_fetch_engine_attributes",
+   "kind": "function",
+   "line": 329,
+   "loc": 15,
+   "module": "tools.build_vref_db",
+   "name": "_tecdoc_fetch_engine_attributes",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "_tecdoc_fetch_engine_attributes",
+   "taud": []
+  },
+  "tools.build_vref_db:_tecdoc_has_product": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 386,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.build_vref_db:_tecdoc_has_product",
+   "kind": "function",
+   "line": 376,
+   "loc": 11,
+   "module": "tools.build_vref_db",
+   "name": "_tecdoc_has_product",
+   "pure": false,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "_tecdoc_has_product",
+   "taud": []
+  },
+  "tools.build_vref_db:_try_connect_tecdoc": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 326,
+   "io": [
+    ".connect",
+    "print"
+   ],
+   "key": "tools.build_vref_db:_try_connect_tecdoc",
+   "kind": "function",
+   "line": 305,
+   "loc": 22,
+   "module": "tools.build_vref_db",
+   "name": "_try_connect_tecdoc",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_try_connect_tecdoc",
+   "taud": []
+  },
+  "tools.build_vref_db:_yaml_scalar": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 257,
+   "io": [],
+   "key": "tools.build_vref_db:_yaml_scalar",
+   "kind": "function",
+   "line": 243,
+   "loc": 15,
+   "module": "tools.build_vref_db",
+   "name": "_yaml_scalar",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_yaml_scalar",
+   "taud": []
+  },
+  "tools.build_vref_db:ec_for_entry": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 762,
+   "io": [],
+   "key": "tools.build_vref_db:ec_for_entry",
+   "kind": "function",
+   "line": 761,
+   "loc": 2,
+   "module": "tools.build_vref_db",
+   "name": "ec_for_entry",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "ec_for_entry",
+   "taud": []
+  },
+  "tools.build_vref_db:main": {
+   "branches": 20,
+   "callees": [
+    "tools.build_vref_db:_bool_to_int",
+    "tools.build_vref_db:_derive_era",
+    "tools.build_vref_db:_enrich_from_csv",
+    "tools.build_vref_db:_extract_tecdoc",
+    "tools.build_vref_db:_load_yaml_entries",
+    "tools.build_vref_db:_merge_tecdoc_into_yaml",
+    "tools.build_vref_db:_try_connect_tecdoc"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 1083,
+   "io": [
+    ".connect",
+    ".execute",
+    ".exists",
+    ".mkdir",
+    ".unlink",
+    "print"
+   ],
+   "key": "tools.build_vref_db:main",
+   "kind": "function",
+   "line": 933,
+   "loc": 151,
+   "module": "tools.build_vref_db",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.build_wmi_map:_extract_era_hints": {
+   "branches": 8,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 136,
+   "io": [],
+   "key": "tools.build_wmi_map:_extract_era_hints",
+   "kind": "function",
+   "line": 111,
+   "loc": 26,
+   "module": "tools.build_wmi_map",
+   "name": "_extract_era_hints",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_extract_era_hints",
+   "taud": []
+  },
+  "tools.build_wmi_map:_load_vpic_wmis": {
+   "branches": 3,
+   "callees": [
+    "tools.build_wmi_map:_pick_vpic_make"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 108,
+   "io": [
+    ".connect",
+    ".execute"
+   ],
+   "key": "tools.build_wmi_map:_load_vpic_wmis",
+   "kind": "function",
+   "line": 77,
+   "loc": 32,
+   "module": "tools.build_wmi_map",
+   "name": "_load_vpic_wmis",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 1,
+   "short": "_load_vpic_wmis",
+   "taud": []
+  },
+  "tools.build_wmi_map:_pick_vpic_make": {
+   "branches": 4,
+   "callees": [
+    "vinlab.decoder:_fold_brand"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 53,
+   "io": [],
+   "key": "tools.build_wmi_map:_pick_vpic_make",
+   "kind": "function",
+   "line": 40,
+   "loc": 14,
+   "module": "tools.build_wmi_map",
+   "name": "_pick_vpic_make",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 3,
+   "short": "_pick_vpic_make",
+   "taud": []
+  },
+  "tools.build_wmi_map:_registry_majority": {
+   "branches": 11,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 74,
+   "io": [],
+   "key": "tools.build_wmi_map:_registry_majority",
+   "kind": "function",
+   "line": 56,
+   "loc": 19,
+   "module": "tools.build_wmi_map",
+   "name": "_registry_majority",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 1,
+   "short": "_registry_majority",
+   "taud": []
+  },
+  "tools.build_wmi_map:build": {
+   "branches": 6,
+   "callees": [
+    "tools.build_wmi_map:_extract_era_hints",
+    "tools.build_wmi_map:_load_vpic_wmis",
+    "tools.import_vpic:ensure_vpic_db"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 193,
+   "io": [
+    ".connect",
+    ".execute",
+    ".exists",
+    ".mkdir"
+   ],
+   "key": "tools.build_wmi_map:build",
+   "kind": "function",
+   "line": 139,
+   "loc": 55,
+   "module": "tools.build_wmi_map",
+   "name": "build",
+   "pure": false,
+   "refs_runtime": 10,
+   "refs_tests": 1,
+   "short": "build",
+   "taud": []
+  },
+  "tools.build_years_csv:_era_bucket": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 48,
+   "io": [],
+   "key": "tools.build_years_csv:_era_bucket",
+   "kind": "function",
+   "line": 43,
+   "loc": 6,
+   "module": "tools.build_years_csv",
+   "name": "_era_bucket",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_era_bucket",
+   "taud": []
+  },
+  "tools.build_years_csv:build": {
+   "branches": 5,
+   "callees": [
+    "tools.build_years_csv:_era_bucket"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 82,
+   "io": [
+    ".mkdir"
+   ],
+   "key": "tools.build_years_csv:build",
+   "kind": "function",
+   "line": 51,
+   "loc": 32,
+   "module": "tools.build_years_csv",
+   "name": "build",
+   "pure": false,
+   "refs_runtime": 10,
+   "refs_tests": 1,
+   "short": "build",
+   "taud": []
+  },
+  "tools.extract_opsi_engine_codes:derive_cylinder_count": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 68,
+   "io": [],
+   "key": "tools.extract_opsi_engine_codes:derive_cylinder_count",
+   "kind": "function",
+   "line": 62,
+   "loc": 7,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "derive_cylinder_count",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "derive_cylinder_count",
+   "taud": []
+  },
+  "tools.extract_opsi_engine_codes:extract": {
+   "branches": 15,
+   "callees": [
+    "tools.extract_opsi_engine_codes:derive_cylinder_count",
+    "tools.extract_opsi_engine_codes:is_diesel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 164,
+   "io": [
+    ".exists",
+    "print"
+   ],
+   "key": "tools.extract_opsi_engine_codes:extract",
+   "kind": "function",
+   "line": 76,
+   "loc": 89,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "extract",
+   "pure": false,
+   "refs_runtime": 3,
+   "refs_tests": 11,
+   "short": "extract",
+   "taud": []
+  },
+  "tools.extract_opsi_engine_codes:is_diesel": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 73,
+   "io": [],
+   "key": "tools.extract_opsi_engine_codes:is_diesel",
+   "kind": "function",
+   "line": 71,
+   "loc": 3,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "is_diesel",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "is_diesel",
+   "taud": []
+  },
+  "tools.extract_opsi_engine_codes:main": {
+   "branches": 1,
+   "callees": [
+    "tools.extract_opsi_engine_codes:extract",
+    "tools.extract_opsi_engine_codes:write_csv"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 193,
+   "io": [
+    "print"
+   ],
+   "key": "tools.extract_opsi_engine_codes:main",
+   "kind": "function",
+   "line": 186,
+   "loc": 8,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.extract_opsi_engine_codes:write_csv": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 183,
+   "io": [],
+   "key": "tools.extract_opsi_engine_codes:write_csv",
+   "kind": "function",
+   "line": 167,
+   "loc": 17,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "write_csv",
+   "pure": true,
+   "refs_runtime": 10,
+   "refs_tests": 0,
+   "short": "write_csv",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:Report": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 93,
+   "fields": [
+    "tables",
+    "population",
+    "map_rows_without_code",
+    "hits",
+    "no_row",
+    "other",
+    "twincharger_rows",
+    "kept_fuel_types"
+   ],
+   "key": "tools.extract_tecdoc_1q2019:Report",
+   "kind": "class",
+   "line": 83,
+   "loc": 11,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "Report",
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "Report",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:_code_keys": {
+   "branches": 3,
+   "callees": [
+    "tools.extract_tecdoc_1q2019:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 142,
+   "io": [],
+   "key": "tools.extract_tecdoc_1q2019:_code_keys",
+   "kind": "function",
+   "line": 127,
+   "loc": 16,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "_code_keys",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_code_keys",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:_engine_fields": {
+   "branches": 13,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 193,
+   "io": [],
+   "key": "tools.extract_tecdoc_1q2019:_engine_fields",
+   "kind": "function",
+   "line": 145,
+   "loc": 49,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "_engine_fields",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_engine_fields",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:_fold_brand": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 100,
+   "io": [],
+   "key": "tools.extract_tecdoc_1q2019:_fold_brand",
+   "kind": "function",
+   "line": 96,
+   "loc": 5,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "_fold_brand",
+   "pure": true,
+   "refs_runtime": 7,
+   "refs_tests": 3,
+   "short": "_fold_brand",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:_normalise_code": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 105,
+   "io": [],
+   "key": "tools.extract_tecdoc_1q2019:_normalise_code",
+   "kind": "function",
+   "line": 103,
+   "loc": 3,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "_normalise_code",
+   "pure": true,
+   "refs_runtime": 18,
+   "refs_tests": 2,
+   "short": "_normalise_code",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:_print_report": {
+   "branches": 14,
+   "callees": [
+    "tools.extract_tecdoc_1q2019:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 337,
+   "io": [
+    "print"
+   ],
+   "key": "tools.extract_tecdoc_1q2019:_print_report",
+   "kind": "function",
+   "line": 308,
+   "loc": 30,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "_print_report",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_print_report",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:_read_table": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 124,
+   "io": [],
+   "key": "tools.extract_tecdoc_1q2019:_read_table",
+   "kind": "function",
+   "line": 116,
+   "loc": 9,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "_read_table",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 0,
+   "short": "_read_table",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:_table_columns": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 113,
+   "io": [],
+   "key": "tools.extract_tecdoc_1q2019:_table_columns",
+   "kind": "function",
+   "line": 108,
+   "loc": 6,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "_table_columns",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_table_columns",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:extract": {
+   "branches": 39,
+   "callees": [
+    "tools.extract_tecdoc_1q2019:Report",
+    "tools.extract_tecdoc_1q2019:_code_keys",
+    "tools.extract_tecdoc_1q2019:_engine_fields",
+    "tools.extract_tecdoc_1q2019:_fold_brand",
+    "tools.extract_tecdoc_1q2019:_normalise_code",
+    "tools.extract_tecdoc_1q2019:_read_table",
+    "tools.extract_tecdoc_1q2019:_table_columns"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 305,
+   "io": [
+    ".read_text"
+   ],
+   "key": "tools.extract_tecdoc_1q2019:extract",
+   "kind": "function",
+   "line": 196,
+   "loc": 110,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "extract",
+   "pure": false,
+   "refs_runtime": 3,
+   "refs_tests": 11,
+   "short": "extract",
+   "taud": []
+  },
+  "tools.extract_tecdoc_1q2019:main": {
+   "branches": 2,
+   "callees": [
+    "tools.extract_tecdoc_1q2019:_print_report",
+    "tools.extract_tecdoc_1q2019:extract"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 361,
+   "io": [
+    ".environ",
+    ".error",
+    ".mkdir"
+   ],
+   "key": "tools.extract_tecdoc_1q2019:main",
+   "kind": "function",
+   "line": 340,
+   "loc": 22,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.import_vpic:VPICDownloadError": {
+   "bases": [
+    "Exception"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 30,
+   "fields": [],
+   "key": "tools.import_vpic:VPICDownloadError",
+   "kind": "class",
+   "line": 29,
+   "loc": 2,
+   "module": "tools.import_vpic",
+   "name": "VPICDownloadError",
+   "refs_runtime": 5,
+   "refs_tests": 0,
+   "short": "VPICDownloadError",
+   "taud": []
+  },
+  "tools.import_vpic:_compute_sha256": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 49,
+   "io": [],
+   "key": "tools.import_vpic:_compute_sha256",
+   "kind": "function",
+   "line": 43,
+   "loc": 7,
+   "module": "tools.import_vpic",
+   "name": "_compute_sha256",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_compute_sha256",
+   "taud": []
+  },
+  "tools.import_vpic:_decompress": {
+   "branches": 1,
+   "callees": [
+    "tools.import_vpic:VPICDownloadError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 123,
+   "io": [
+    ".unlink"
+   ],
+   "key": "tools.import_vpic:_decompress",
+   "kind": "function",
+   "line": 112,
+   "loc": 12,
+   "module": "tools.import_vpic",
+   "name": "_decompress",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_decompress",
+   "taud": []
+  },
+  "tools.import_vpic:_download_gz": {
+   "branches": 3,
+   "callees": [
+    "tools.import_vpic:VPICDownloadError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 109,
+   "io": [
+    ".exists",
+    ".unlink"
+   ],
+   "key": "tools.import_vpic:_download_gz",
+   "kind": "function",
+   "line": 96,
+   "loc": 14,
+   "module": "tools.import_vpic",
+   "name": "_download_gz",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_download_gz",
+   "taud": []
+  },
+  "tools.import_vpic:_fetch_sha256": {
+   "branches": 2,
+   "callees": [
+    "tools.import_vpic:VPICDownloadError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 40,
+   "io": [],
+   "key": "tools.import_vpic:_fetch_sha256",
+   "kind": "function",
+   "line": 33,
+   "loc": 8,
+   "module": "tools.import_vpic",
+   "name": "_fetch_sha256",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_fetch_sha256",
+   "taud": []
+  },
+  "tools.import_vpic:ensure_vpic_db": {
+   "branches": 6,
+   "callees": [
+    "tools.import_vpic:VPICDownloadError",
+    "tools.import_vpic:_compute_sha256",
+    "tools.import_vpic:_decompress",
+    "tools.import_vpic:_download_gz",
+    "tools.import_vpic:_fetch_sha256"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 93,
+   "io": [
+    ".exists",
+    ".mkdir",
+    ".unlink"
+   ],
+   "key": "tools.import_vpic:ensure_vpic_db",
+   "kind": "function",
+   "line": 52,
+   "loc": 42,
+   "module": "tools.import_vpic",
+   "name": "ensure_vpic_db",
+   "pure": false,
+   "refs_runtime": 4,
+   "refs_tests": 0,
+   "short": "ensure_vpic_db",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:MergeReport": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 147,
+   "fields": [
+    "inserted",
+    "skipped",
+    "schema_rebuilt",
+    "rows_after",
+    "backfilled"
+   ],
+   "key": "tools.merge_tecdoc_extract:MergeReport",
+   "kind": "class",
+   "line": 142,
+   "loc": 6,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "MergeReport",
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "MergeReport",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_coalesce": {
+   "branches": 6,
+   "callees": [
+    "tools.merge_tecdoc_extract:_one_cc_spread"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 225,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_coalesce",
+   "kind": "function",
+   "line": 211,
+   "loc": 15,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_coalesce",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_coalesce",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_columns": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 368,
+   "io": [
+    ".execute"
+   ],
+   "key": "tools.merge_tecdoc_extract:_columns",
+   "kind": "function",
+   "line": 367,
+   "loc": 2,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_columns",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_columns",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_flag": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 167,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_flag",
+   "kind": "function",
+   "line": 163,
+   "loc": 5,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_flag",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_flag",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_g1_map_banks": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 235,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_g1_map_banks",
+   "kind": "function",
+   "line": 228,
+   "loc": 8,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_g1_map_banks",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_g1_map_banks",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_g2_cylinder_heuristic": {
+   "branches": 9,
+   "callees": [
+    "tools.merge_tecdoc_extract:_int_or_none",
+    "tools.merge_tecdoc_extract:_map_cylinders_unknown",
+    "tools.merge_tecdoc_extract:_map_liters",
+    "tools.merge_tecdoc_extract:_two_bank",
+    "vinlab.overlay.cylinder_heuristic:infer_cylinder"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 264,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_g2_cylinder_heuristic",
+   "kind": "function",
+   "line": 238,
+   "loc": 27,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_g2_cylinder_heuristic",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_g2_cylinder_heuristic",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_int_or_none": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 160,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_int_or_none",
+   "kind": "function",
+   "line": 159,
+   "loc": 2,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_int_or_none",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_int_or_none",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_load_builder": {
+   "branches": 6,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 87,
+   "io": [
+    ".environ"
+   ],
+   "key": "tools.merge_tecdoc_extract:_load_builder",
+   "kind": "function",
+   "line": 67,
+   "loc": 21,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_load_builder",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_builder",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_map_cylinders_unknown": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 181,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_map_cylinders_unknown",
+   "kind": "function",
+   "line": 176,
+   "loc": 6,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_map_cylinders_unknown",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_map_cylinders_unknown",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_map_liters": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 189,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_map_liters",
+   "kind": "function",
+   "line": 184,
+   "loc": 6,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_map_liters",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_map_liters",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_new_row": {
+   "branches": 7,
+   "callees": [
+    "tools.merge_tecdoc_extract:_flag",
+    "tools.merge_tecdoc_extract:_int_or_none"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 315,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_new_row",
+   "kind": "function",
+   "line": 291,
+   "loc": 25,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_new_row",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_new_row",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_one_cc_spread": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 208,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_one_cc_spread",
+   "kind": "function",
+   "line": 203,
+   "loc": 6,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_one_cc_spread",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_one_cc_spread",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_read_csv": {
+   "branches": 6,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 156,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_read_csv",
+   "kind": "function",
+   "line": 150,
+   "loc": 7,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_read_csv",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 0,
+   "short": "_read_csv",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_rebuild_engine_ref": {
+   "branches": 1,
+   "callees": [
+    "tools.merge_tecdoc_extract:_statements"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 378,
+   "io": [
+    ".execute"
+   ],
+   "key": "tools.merge_tecdoc_extract:_rebuild_engine_ref",
+   "kind": "function",
+   "line": 371,
+   "loc": 8,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_rebuild_engine_ref",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_rebuild_engine_ref",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_skip_reason": {
+   "branches": 9,
+   "callees": [
+    "tools.merge_tecdoc_extract:_g1_map_banks",
+    "tools.merge_tecdoc_extract:_g2_cylinder_heuristic",
+    "tools.merge_tecdoc_extract:_span_gap"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 288,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_skip_reason",
+   "kind": "function",
+   "line": 267,
+   "loc": 22,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_skip_reason",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_skip_reason",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_span_gap": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 200,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_span_gap",
+   "kind": "function",
+   "line": 192,
+   "loc": 9,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_span_gap",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_span_gap",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_stated_counts": {
+   "branches": 3,
+   "callees": [
+    "vinlab.db.tecdoc_query:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 351,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_stated_counts",
+   "kind": "function",
+   "line": 345,
+   "loc": 7,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_stated_counts",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_stated_counts",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_statements": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 364,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_statements",
+   "kind": "function",
+   "line": 354,
+   "loc": 11,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_statements",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_statements",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:_two_bank": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 173,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:_two_bank",
+   "kind": "function",
+   "line": 170,
+   "loc": 4,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "_two_bank",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_two_bank",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:main": {
+   "branches": 2,
+   "callees": [
+    "tools.merge_tecdoc_extract:merge"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 455,
+   "io": [
+    "print"
+   ],
+   "key": "tools.merge_tecdoc_extract:main",
+   "kind": "function",
+   "line": 441,
+   "loc": 15,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:merge": {
+   "branches": 20,
+   "callees": [
+    "tools.merge_tecdoc_extract:MergeReport",
+    "tools.merge_tecdoc_extract:_columns",
+    "tools.merge_tecdoc_extract:_read_csv",
+    "tools.merge_tecdoc_extract:_rebuild_engine_ref",
+    "tools.merge_tecdoc_extract:_stated_counts",
+    "tools.merge_tecdoc_extract:select_rows",
+    "vinlab.db.tecdoc_query:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 438,
+   "io": [
+    ".connect",
+    ".execute",
+    ".is_file"
+   ],
+   "key": "tools.merge_tecdoc_extract:merge",
+   "kind": "function",
+   "line": 381,
+   "loc": 58,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "merge",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 2,
+   "short": "merge",
+   "taud": []
+  },
+  "tools.merge_tecdoc_extract:select_rows": {
+   "branches": 7,
+   "callees": [
+    "tools.merge_tecdoc_extract:_coalesce",
+    "tools.merge_tecdoc_extract:_new_row",
+    "tools.merge_tecdoc_extract:_skip_reason",
+    "vinlab.db.tecdoc_query:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 342,
+   "io": [],
+   "key": "tools.merge_tecdoc_extract:select_rows",
+   "kind": "function",
+   "line": 318,
+   "loc": 25,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "select_rows",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "select_rows",
+   "taud": []
+  },
+  "tools.repair_brand_spellings:_clean": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 29,
+   "io": [],
+   "key": "tools.repair_brand_spellings:_clean",
+   "kind": "function",
+   "line": 28,
+   "loc": 2,
+   "module": "tools.repair_brand_spellings",
+   "name": "_clean",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_clean",
+   "taud": []
+  },
+  "tools.repair_brand_spellings:_repaired": {
+   "branches": 2,
+   "callees": [
+    "tools.repair_brand_spellings:_clean"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 36,
+   "io": [],
+   "key": "tools.repair_brand_spellings:_repaired",
+   "kind": "function",
+   "line": 32,
+   "loc": 5,
+   "module": "tools.repair_brand_spellings",
+   "name": "_repaired",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_repaired",
+   "taud": []
+  },
+  "tools.repair_brand_spellings:main": {
+   "branches": 0,
+   "callees": [
+    "tools.repair_brand_spellings:repair_map",
+    "tools.repair_brand_spellings:repair_wmi"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 89,
+   "io": [
+    "print"
+   ],
+   "key": "tools.repair_brand_spellings:main",
+   "kind": "function",
+   "line": 85,
+   "loc": 5,
+   "module": "tools.repair_brand_spellings",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.repair_brand_spellings:repair_map": {
+   "branches": 11,
+   "callees": [
+    "tools.repair_brand_spellings:_repaired"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 82,
+   "io": [],
+   "key": "tools.repair_brand_spellings:repair_map",
+   "kind": "function",
+   "line": 55,
+   "loc": 28,
+   "module": "tools.repair_brand_spellings",
+   "name": "repair_map",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "repair_map",
+   "taud": []
+  },
+  "tools.repair_brand_spellings:repair_wmi": {
+   "branches": 4,
+   "callees": [
+    "tools.repair_brand_spellings:_repaired"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 52,
+   "io": [],
+   "key": "tools.repair_brand_spellings:repair_wmi",
+   "kind": "function",
+   "line": 39,
+   "loc": 14,
+   "module": "tools.repair_brand_spellings",
+   "name": "repair_wmi",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "repair_wmi",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_attributes:build_cylinder_lookup": {
+   "branches": 5,
+   "callees": [
+    "tools.tecdoc_cyl_from_attributes:get_connection",
+    "tools.tecdoc_cyl_from_attributes:normalize_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 149,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.tecdoc_cyl_from_attributes:build_cylinder_lookup",
+   "kind": "function",
+   "line": 89,
+   "loc": 61,
+   "module": "tools.tecdoc_cyl_from_attributes",
+   "name": "build_cylinder_lookup",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "build_cylinder_lookup",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_attributes:build_suffix_lookup": {
+   "branches": 8,
+   "callees": [
+    "tools.tecdoc_cyl_from_attributes:normalize_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 185,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_attributes:build_suffix_lookup",
+   "kind": "function",
+   "line": 152,
+   "loc": 34,
+   "module": "tools.tecdoc_cyl_from_attributes",
+   "name": "build_suffix_lookup",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "build_suffix_lookup",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_attributes:get_connection": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 59,
+   "io": [
+    ".connect"
+   ],
+   "key": "tools.tecdoc_cyl_from_attributes:get_connection",
+   "kind": "function",
+   "line": 51,
+   "loc": 9,
+   "module": "tools.tecdoc_cyl_from_attributes",
+   "name": "get_connection",
+   "pure": false,
+   "refs_runtime": 6,
+   "refs_tests": 0,
+   "short": "get_connection",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_attributes:is_diesel_code": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 69,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_attributes:is_diesel_code",
+   "kind": "function",
+   "line": 62,
+   "loc": 8,
+   "module": "tools.tecdoc_cyl_from_attributes",
+   "name": "is_diesel_code",
+   "pure": true,
+   "refs_runtime": 6,
+   "refs_tests": 0,
+   "short": "is_diesel_code",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_attributes:main": {
+   "branches": 40,
+   "callees": [
+    "tools.tecdoc_cyl_from_attributes:build_cylinder_lookup",
+    "tools.tecdoc_cyl_from_attributes:build_suffix_lookup",
+    "tools.tecdoc_cyl_from_attributes:is_diesel_code",
+    "tools.tecdoc_cyl_from_attributes:normalize_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 424,
+   "io": [
+    ".exists",
+    "print"
+   ],
+   "key": "tools.tecdoc_cyl_from_attributes:main",
+   "kind": "function",
+   "line": 192,
+   "loc": 233,
+   "module": "tools.tecdoc_cyl_from_attributes",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_attributes:normalize_code": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 86,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_attributes:normalize_code",
+   "kind": "function",
+   "line": 72,
+   "loc": 15,
+   "module": "tools.tecdoc_cyl_from_attributes",
+   "name": "normalize_code",
+   "pure": true,
+   "refs_runtime": 4,
+   "refs_tests": 0,
+   "short": "normalize_code",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_codes:bmw_cyl": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 110,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_codes:bmw_cyl",
+   "kind": "function",
+   "line": 100,
+   "loc": 11,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "bmw_cyl",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "bmw_cyl",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_codes:is_diesel_code": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 155,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_codes:is_diesel_code",
+   "kind": "function",
+   "line": 148,
+   "loc": 8,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "is_diesel_code",
+   "pure": true,
+   "refs_runtime": 6,
+   "refs_tests": 0,
+   "short": "is_diesel_code",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_codes:main": {
+   "branches": 33,
+   "callees": [
+    "tools.tecdoc_cyl_from_codes:is_diesel_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 347,
+   "io": [
+    ".exists",
+    "print"
+   ],
+   "key": "tools.tecdoc_cyl_from_codes:main",
+   "kind": "function",
+   "line": 162,
+   "loc": 186,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_codes:mercedes_cyl": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 89,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_codes:mercedes_cyl",
+   "kind": "function",
+   "line": 84,
+   "loc": 6,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "mercedes_cyl",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "mercedes_cyl",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_codes:peugeot_cyl": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 131,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_codes:peugeot_cyl",
+   "kind": "function",
+   "line": 128,
+   "loc": 4,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "peugeot_cyl",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "peugeot_cyl",
+   "taud": []
+  },
+  "tools.tecdoc_cyl_from_codes:renault_cyl": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 65,
+   "io": [],
+   "key": "tools.tecdoc_cyl_from_codes:renault_cyl",
+   "kind": "function",
+   "line": 54,
+   "loc": 12,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "renault_cyl",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "renault_cyl",
+   "taud": []
+  },
+  "tools.tecdoc_cylinder_enricher:get_connection": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 60,
+   "io": [
+    ".connect"
+   ],
+   "key": "tools.tecdoc_cylinder_enricher:get_connection",
+   "kind": "function",
+   "line": 52,
+   "loc": 9,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "get_connection",
+   "pure": false,
+   "refs_runtime": 6,
+   "refs_tests": 0,
+   "short": "get_connection",
+   "taud": []
+  },
+  "tools.tecdoc_cylinder_enricher:is_diesel_code": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 272,
+   "io": [],
+   "key": "tools.tecdoc_cylinder_enricher:is_diesel_code",
+   "kind": "function",
+   "line": 264,
+   "loc": 9,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "is_diesel_code",
+   "pure": true,
+   "refs_runtime": 6,
+   "refs_tests": 0,
+   "short": "is_diesel_code",
+   "taud": []
+  },
+  "tools.tecdoc_cylinder_enricher:load_ktype_bridge": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 261,
+   "io": [
+    ".exists"
+   ],
+   "key": "tools.tecdoc_cylinder_enricher:load_ktype_bridge",
+   "kind": "function",
+   "line": 248,
+   "loc": 14,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "load_ktype_bridge",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "load_ktype_bridge",
+   "taud": []
+  },
+  "tools.tecdoc_cylinder_enricher:main": {
+   "branches": 40,
+   "callees": [
+    "tools.tecdoc_cylinder_enricher:is_diesel_code",
+    "tools.tecdoc_cylinder_enricher:load_ktype_bridge",
+    "tools.tecdoc_cylinder_enricher:query_cylinder_by_displacement",
+    "tools.tecdoc_cylinder_enricher:query_cylinder_by_engine_code",
+    "tools.tecdoc_cylinder_enricher:query_cylinder_by_ktype"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 488,
+   "io": [
+    ".exists",
+    "print"
+   ],
+   "key": "tools.tecdoc_cylinder_enricher:main",
+   "kind": "function",
+   "line": 279,
+   "loc": 210,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.tecdoc_cylinder_enricher:query_cylinder_by_displacement": {
+   "branches": 9,
+   "callees": [
+    "tools.tecdoc_cylinder_enricher:get_connection"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 184,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.tecdoc_cylinder_enricher:query_cylinder_by_displacement",
+   "kind": "function",
+   "line": 113,
+   "loc": 72,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "query_cylinder_by_displacement",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "query_cylinder_by_displacement",
+   "taud": []
+  },
+  "tools.tecdoc_cylinder_enricher:query_cylinder_by_engine_code": {
+   "branches": 5,
+   "callees": [
+    "tools.tecdoc_cylinder_enricher:get_connection"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 110,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.tecdoc_cylinder_enricher:query_cylinder_by_engine_code",
+   "kind": "function",
+   "line": 63,
+   "loc": 48,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "query_cylinder_by_engine_code",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "query_cylinder_by_engine_code",
+   "taud": []
+  },
+  "tools.tecdoc_cylinder_enricher:query_cylinder_by_ktype": {
+   "branches": 5,
+   "callees": [
+    "tools.tecdoc_cylinder_enricher:get_connection"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 245,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.tecdoc_cylinder_enricher:query_cylinder_by_ktype",
+   "kind": "function",
+   "line": 187,
+   "loc": 59,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "query_cylinder_by_ktype",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "query_cylinder_by_ktype",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:append_to_csv": {
+   "branches": 8,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 284,
+   "io": [
+    ".exists",
+    "open",
+    "print"
+   ],
+   "key": "tools.tecdoc_engine_enricher:append_to_csv",
+   "kind": "function",
+   "line": 238,
+   "loc": 47,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "append_to_csv",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "append_to_csv",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:build_output_row": {
+   "branches": 3,
+   "callees": [
+    "tools.tecdoc_engine_enricher:format_displacement"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 319,
+   "io": [],
+   "key": "tools.tecdoc_engine_enricher:build_output_row",
+   "kind": "function",
+   "line": 299,
+   "loc": 21,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "build_output_row",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "build_output_row",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:deduplicate": {
+   "branches": 9,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 235,
+   "io": [],
+   "key": "tools.tecdoc_engine_enricher:deduplicate",
+   "kind": "function",
+   "line": 195,
+   "loc": 41,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "deduplicate",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "deduplicate",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:format_displacement": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 296,
+   "io": [],
+   "key": "tools.tecdoc_engine_enricher:format_displacement",
+   "kind": "function",
+   "line": 287,
+   "loc": 10,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "format_displacement",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "format_displacement",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:get_connection": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 78,
+   "io": [
+    ".connect"
+   ],
+   "key": "tools.tecdoc_engine_enricher:get_connection",
+   "kind": "function",
+   "line": 70,
+   "loc": 9,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "get_connection",
+   "pure": false,
+   "refs_runtime": 6,
+   "refs_tests": 0,
+   "short": "get_connection",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:load_bridge_map": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 94,
+   "io": [
+    ".exists",
+    "open",
+    "print"
+   ],
+   "key": "tools.tecdoc_engine_enricher:load_bridge_map",
+   "kind": "function",
+   "line": 81,
+   "loc": 14,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "load_bridge_map",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "load_bridge_map",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:load_existing_vds_keys": {
+   "branches": 3,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 109,
+   "io": [
+    ".exists",
+    "open"
+   ],
+   "key": "tools.tecdoc_engine_enricher:load_existing_vds_keys",
+   "kind": "function",
+   "line": 97,
+   "loc": 13,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "load_existing_vds_keys",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "load_existing_vds_keys",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:main": {
+   "branches": 10,
+   "callees": [
+    "tools.tecdoc_engine_enricher:append_to_csv",
+    "tools.tecdoc_engine_enricher:build_output_row",
+    "tools.tecdoc_engine_enricher:deduplicate",
+    "tools.tecdoc_engine_enricher:load_bridge_map",
+    "tools.tecdoc_engine_enricher:load_existing_vds_keys",
+    "tools.tecdoc_engine_enricher:query_engines"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 410,
+   "io": [
+    ".today",
+    "open",
+    "print"
+   ],
+   "key": "tools.tecdoc_engine_enricher:main",
+   "kind": "function",
+   "line": 326,
+   "loc": 85,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.tecdoc_engine_enricher:query_engines": {
+   "branches": 11,
+   "callees": [
+    "tools.tecdoc_engine_enricher:get_connection"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 192,
+   "io": [
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.tecdoc_engine_enricher:query_engines",
+   "kind": "function",
+   "line": 112,
+   "loc": 81,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "query_engines",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "query_engines",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:detect_vvt": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 118,
+   "io": [],
+   "key": "tools.tecdoc_hardware_enricher:detect_vvt",
+   "kind": "function",
+   "line": 116,
+   "loc": 3,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "detect_vvt",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "detect_vvt",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:get_connection": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 63,
+   "io": [
+    ".connect"
+   ],
+   "key": "tools.tecdoc_hardware_enricher:get_connection",
+   "kind": "function",
+   "line": 55,
+   "loc": 9,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "get_connection",
+   "pure": false,
+   "refs_runtime": 6,
+   "refs_tests": 0,
+   "short": "get_connection",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:get_existing_engine_codes": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 137,
+   "io": [
+    ".connect",
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.tecdoc_hardware_enricher:get_existing_engine_codes",
+   "kind": "function",
+   "line": 130,
+   "loc": 8,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "get_existing_engine_codes",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "get_existing_engine_codes",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:insert_engine_row": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 192,
+   "io": [
+    ".connect",
+    ".cursor",
+    ".execute"
+   ],
+   "key": "tools.tecdoc_hardware_enricher:insert_engine_row",
+   "kind": "function",
+   "line": 140,
+   "loc": 53,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "insert_engine_row",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "insert_engine_row",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:is_gdi": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 113,
+   "io": [],
+   "key": "tools.tecdoc_hardware_enricher:is_gdi",
+   "kind": "function",
+   "line": 112,
+   "loc": 2,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "is_gdi",
+   "pure": true,
+   "refs_runtime": 15,
+   "refs_tests": 0,
+   "short": "is_gdi",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:is_turbo": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 109,
+   "io": [],
+   "key": "tools.tecdoc_hardware_enricher:is_turbo",
+   "kind": "function",
+   "line": 108,
+   "loc": 2,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "is_turbo",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "is_turbo",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:main": {
+   "branches": 20,
+   "callees": [
+    "tools.tecdoc_hardware_enricher:get_connection",
+    "tools.tecdoc_hardware_enricher:get_existing_engine_codes",
+    "tools.tecdoc_hardware_enricher:insert_engine_row",
+    "tools.tecdoc_hardware_enricher:query_hardware_attributes",
+    "tools.tecdoc_hardware_enricher:verify_inserted"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 396,
+   "io": [
+    ".connect",
+    ".cursor",
+    ".exists",
+    "open",
+    "print"
+   ],
+   "key": "tools.tecdoc_hardware_enricher:main",
+   "kind": "function",
+   "line": 257,
+   "loc": 140,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:map_valvetrain": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 122,
+   "io": [],
+   "key": "tools.tecdoc_hardware_enricher:map_valvetrain",
+   "kind": "function",
+   "line": 121,
+   "loc": 2,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "map_valvetrain",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "map_valvetrain",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:query_hardware_attributes": {
+   "branches": 5,
+   "callees": [
+    "tools.tecdoc_hardware_enricher:detect_vvt",
+    "tools.tecdoc_hardware_enricher:is_gdi",
+    "tools.tecdoc_hardware_enricher:is_turbo",
+    "tools.tecdoc_hardware_enricher:map_valvetrain"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 240,
+   "io": [
+    ".execute"
+   ],
+   "key": "tools.tecdoc_hardware_enricher:query_hardware_attributes",
+   "kind": "function",
+   "line": 200,
+   "loc": 41,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "query_hardware_attributes",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "query_hardware_attributes",
+   "taud": []
+  },
+  "tools.tecdoc_hardware_enricher:verify_inserted": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 249,
+   "io": [
+    ".execute"
+   ],
+   "key": "tools.tecdoc_hardware_enricher:verify_inserted",
+   "kind": "function",
+   "line": 243,
+   "loc": 7,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "verify_inserted",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "verify_inserted",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:_build_layer_query": {
+   "branches": 1,
+   "callees": [
+    "tools.tecdoc_ktype_bridge:_displacement_clause",
+    "tools.tecdoc_ktype_bridge:_petrol_clause",
+    "tools.tecdoc_ktype_bridge:_year_clause"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 267,
+   "io": [],
+   "key": "tools.tecdoc_ktype_bridge:_build_layer_query",
+   "kind": "function",
+   "line": 226,
+   "loc": 42,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "_build_layer_query",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 2,
+   "short": "_build_layer_query",
+   "taud": [
+    "T-AUD-732"
+   ]
+  },
+  "tools.tecdoc_ktype_bridge:_connect": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 189,
+   "io": [
+    ".connect"
+   ],
+   "key": "tools.tecdoc_ktype_bridge:_connect",
+   "kind": "function",
+   "line": 188,
+   "loc": 2,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "_connect",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_connect",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:_displacement_clause": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 223,
+   "io": [],
+   "key": "tools.tecdoc_ktype_bridge:_displacement_clause",
+   "kind": "function",
+   "line": 216,
+   "loc": 8,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "_displacement_clause",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_displacement_clause",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:_get_cylinder_count": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 288,
+   "io": [
+    ".execute"
+   ],
+   "key": "tools.tecdoc_ktype_bridge:_get_cylinder_count",
+   "kind": "function",
+   "line": 275,
+   "loc": 14,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "_get_cylinder_count",
+   "pure": false,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_get_cylinder_count",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:_petrol_clause": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 195,
+   "io": [],
+   "key": "tools.tecdoc_ktype_bridge:_petrol_clause",
+   "kind": "function",
+   "line": 192,
+   "loc": 4,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "_petrol_clause",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_petrol_clause",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:_to_int": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 272,
+   "io": [],
+   "key": "tools.tecdoc_ktype_bridge:_to_int",
+   "kind": "function",
+   "line": 270,
+   "loc": 3,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "_to_int",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_to_int",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:_year_clause": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 213,
+   "io": [],
+   "key": "tools.tecdoc_ktype_bridge:_year_clause",
+   "kind": "function",
+   "line": 198,
+   "loc": 16,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "_year_clause",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_year_clause",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:assert_no_diesel": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 397,
+   "io": [],
+   "key": "tools.tecdoc_ktype_bridge:assert_no_diesel",
+   "kind": "function",
+   "line": 388,
+   "loc": 10,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "assert_no_diesel",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "assert_no_diesel",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:extract_uncovered": {
+   "branches": 25,
+   "callees": [
+    "tools.tecdoc_ktype_bridge:load_covered_vds"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 181,
+   "io": [
+    ".exists",
+    "print"
+   ],
+   "key": "tools.tecdoc_ktype_bridge:extract_uncovered",
+   "kind": "function",
+   "line": 116,
+   "loc": 66,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "extract_uncovered",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "extract_uncovered",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:load_covered_vds": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 113,
+   "io": [
+    ".exists"
+   ],
+   "key": "tools.tecdoc_ktype_bridge:load_covered_vds",
+   "kind": "function",
+   "line": 104,
+   "loc": 10,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "load_covered_vds",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "load_covered_vds",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:main": {
+   "branches": 10,
+   "callees": [
+    "tools.tecdoc_ktype_bridge:assert_no_diesel",
+    "tools.tecdoc_ktype_bridge:extract_uncovered",
+    "tools.tecdoc_ktype_bridge:query_tecadoc"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 466,
+   "io": [
+    "print"
+   ],
+   "key": "tools.tecdoc_ktype_bridge:main",
+   "kind": "function",
+   "line": 404,
+   "loc": 63,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "main",
+   "pure": false,
+   "refs_runtime": 258,
+   "refs_tests": 14,
+   "short": "main",
+   "taud": []
+  },
+  "tools.tecdoc_ktype_bridge:query_tecadoc": {
+   "branches": 15,
+   "callees": [
+    "tools.tecdoc_ktype_bridge:_build_layer_query",
+    "tools.tecdoc_ktype_bridge:_connect",
+    "tools.tecdoc_ktype_bridge:_get_cylinder_count",
+    "tools.tecdoc_ktype_bridge:_to_int"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 381,
+   "io": [
+    ".cursor",
+    ".execute",
+    "print"
+   ],
+   "key": "tools.tecdoc_ktype_bridge:query_tecadoc",
+   "kind": "function",
+   "line": 291,
+   "loc": 91,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "query_tecadoc",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "query_tecadoc",
+   "taud": []
+  },
+  "tools.vin_engine_number_report:norm": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 21,
+   "io": [],
+   "key": "tools.vin_engine_number_report:norm",
+   "kind": "function",
+   "line": 21,
+   "loc": 1,
+   "module": "tools.vin_engine_number_report",
+   "name": "norm",
+   "pure": true,
+   "refs_runtime": 19,
+   "refs_tests": 0,
+   "short": "norm",
+   "taud": []
+  },
+  "vinlab.db.tecdoc_query:_build_normalised_index": {
+   "branches": 3,
+   "callees": [
+    "vinlab.db.tecdoc_query:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": true,
+   "end": 46,
+   "io": [
+    ".connect",
+    ".execute"
+   ],
+   "key": "vinlab.db.tecdoc_query:_build_normalised_index",
+   "kind": "function",
+   "line": 28,
+   "loc": 19,
+   "module": "vinlab.db.tecdoc_query",
+   "name": "_build_normalised_index",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_build_normalised_index",
+   "taud": []
+  },
+  "vinlab.db.tecdoc_query:_normalise_code": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 24,
+   "io": [],
+   "key": "vinlab.db.tecdoc_query:_normalise_code",
+   "kind": "function",
+   "line": 22,
+   "loc": 3,
+   "module": "vinlab.db.tecdoc_query",
+   "name": "_normalise_code",
+   "pure": true,
+   "refs_runtime": 18,
+   "refs_tests": 2,
+   "short": "_normalise_code",
+   "taud": []
+  },
+  "vinlab.db.tecdoc_query:lookup_engine_ref": {
+   "branches": 4,
+   "callees": [
+    "vinlab.db.tecdoc_query:_build_normalised_index",
+    "vinlab.db.tecdoc_query:_normalise_code"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 90,
+   "io": [
+    ".connect",
+    ".execute"
+   ],
+   "key": "vinlab.db.tecdoc_query:lookup_engine_ref",
+   "kind": "function",
+   "line": 49,
+   "loc": 42,
+   "module": "vinlab.db.tecdoc_query",
+   "name": "lookup_engine_ref",
+   "pure": false,
+   "refs_runtime": 3,
+   "refs_tests": 4,
+   "short": "lookup_engine_ref",
+   "taud": []
+  },
+  "vinlab.db.tecdoc_query:open_vref_readonly": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 100,
+   "io": [
+    ".connect"
+   ],
+   "key": "vinlab.db.tecdoc_query:open_vref_readonly",
+   "kind": "function",
+   "line": 93,
+   "loc": 8,
+   "module": "vinlab.db.tecdoc_query",
+   "name": "open_vref_readonly",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "open_vref_readonly",
+   "taud": []
+  },
+  "vinlab.decoder:ChassisNumberError": {
+   "bases": [
+    "VINDecodeError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 58,
+   "fields": [],
+   "key": "vinlab.decoder:ChassisNumberError",
+   "kind": "class",
+   "line": 52,
+   "loc": 7,
+   "module": "vinlab.decoder",
+   "name": "ChassisNumberError",
+   "refs_runtime": 4,
+   "refs_tests": 4,
+   "short": "ChassisNumberError",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 910,
+   "fields": [],
+   "key": "vinlab.decoder:RobustVINDecoder",
+   "kind": "class",
+   "line": 211,
+   "loc": 700,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder",
+   "refs_runtime": 4,
+   "refs_tests": 18,
+   "short": "RobustVINDecoder",
+   "taud": [
+    "T-AUD-1034",
+    "T-AUD-1300",
+    "T-AUD-1331",
+    "T-AUD-858"
+   ]
+  },
+  "vinlab.decoder:RobustVINDecoder.__init__": {
+   "branches": 10,
+   "callees": [
+    "vinlab.decoder:_fold_brand"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 272,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder.__init__",
+   "kind": "method",
+   "line": 219,
+   "loc": 54,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder.__init__",
+   "pure": true,
+   "refs_runtime": 35,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._apply_vref_techmask": {
+   "branches": 21,
+   "callees": [
+    "vinlab.decoder:_normalise_euro",
+    "vinlab.models:Emissions",
+    "vinlab.models:EuroEmissionCategory",
+    "vinlab.models:FuelDeliveryType",
+    "vinlab.models:InductionType",
+    "vinlab.overlay.switches:derive_upstream_o2_type"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 483,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._apply_vref_techmask",
+   "kind": "method",
+   "line": 322,
+   "loc": 162,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._apply_vref_techmask",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_apply_vref_techmask",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._compute_confidence": {
+   "branches": 3,
+   "callees": [],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 571,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._compute_confidence",
+   "kind": "method",
+   "line": 563,
+   "loc": 9,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._compute_confidence",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 3,
+   "short": "_compute_confidence",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._cylinder_fallback": {
+   "branches": 8,
+   "callees": [
+    "vinlab.models:InductionType"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 520,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._cylinder_fallback",
+   "kind": "method",
+   "line": 485,
+   "loc": 36,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._cylinder_fallback",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_cylinder_fallback",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._derive_air_metering": {
+   "branches": 5,
+   "callees": [
+    "vinlab.models:AirMeteringArchitecture",
+    "vinlab.overlay.air_metering:classify_air_metering"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 561,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._derive_air_metering",
+   "kind": "method",
+   "line": 522,
+   "loc": 40,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._derive_air_metering",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 4,
+   "short": "_derive_air_metering",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._engine_attrs_from_csv": {
+   "branches": 9,
+   "callees": [],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 320,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._engine_attrs_from_csv",
+   "kind": "method",
+   "line": 294,
+   "loc": 27,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._engine_attrs_from_csv",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_engine_attrs_from_csv",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._is_non_na_region": {
+   "branches": 0,
+   "callees": [],
+   "cls": "RobustVINDecoder",
+   "decorated": true,
+   "end": 281,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._is_non_na_region",
+   "kind": "method",
+   "line": 279,
+   "loc": 3,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._is_non_na_region",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_is_non_na_region",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._is_non_nhtsa_wmi": {
+   "branches": 1,
+   "callees": [],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 292,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._is_non_nhtsa_wmi",
+   "kind": "method",
+   "line": 283,
+   "loc": 10,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._is_non_nhtsa_wmi",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_is_non_nhtsa_wmi",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._resolve_engine": {
+   "branches": 9,
+   "callees": [
+    "vinlab.decoder:_fold_brand"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 860,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._resolve_engine",
+   "kind": "method",
+   "line": 815,
+   "loc": 46,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._resolve_engine",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 8,
+   "short": "_resolve_engine",
+   "taud": [
+    "T-AUD-1300"
+   ]
+  },
+  "vinlab.decoder:RobustVINDecoder._resolve_wmi": {
+   "branches": 3,
+   "callees": [
+    "vinlab.decoder:VINDecodeError"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 880,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._resolve_wmi",
+   "kind": "method",
+   "line": 862,
+   "loc": 19,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._resolve_wmi",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 3,
+   "short": "_resolve_wmi",
+   "taud": []
+  },
+  "vinlab.decoder:RobustVINDecoder._resolve_year": {
+   "branches": 9,
+   "callees": [
+    "vinlab.decoder:VINDecodeError"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 910,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder._resolve_year",
+   "kind": "method",
+   "line": 882,
+   "loc": 29,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder._resolve_year",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 6,
+   "short": "_resolve_year",
+   "taud": [
+    "T-AUD-1331"
+   ]
+  },
+  "vinlab.decoder:RobustVINDecoder.decode_vin_payload": {
+   "branches": 25,
+   "callees": [
+    "vinlab.db.tecdoc_query:lookup_engine_ref",
+    "vinlab.decoder:ChassisNumberError",
+    "vinlab.decoder:RobustVINDecoder._apply_vref_techmask",
+    "vinlab.decoder:RobustVINDecoder._compute_confidence",
+    "vinlab.decoder:RobustVINDecoder._cylinder_fallback",
+    "vinlab.decoder:RobustVINDecoder._derive_air_metering",
+    "vinlab.decoder:RobustVINDecoder._engine_attrs_from_csv",
+    "vinlab.decoder:RobustVINDecoder._resolve_engine",
+    "vinlab.decoder:RobustVINDecoder._resolve_wmi",
+    "vinlab.decoder:RobustVINDecoder._resolve_year",
+    "vinlab.decoder:RobustVINDecoder.validate_vin_checksum",
+    "vinlab.decoder:VINDecodeError",
+    "vinlab.decoder:YearOutOfScopeError",
+    "vinlab.decoder:_is_non_petrol",
+    "vinlab.decoder:_weak_share",
+    "vinlab.decoder:pre_clean_vin",
+    "vinlab.models:VinDNA",
+    "vinlab.overlay.horizon:_year_to_horizon",
+    "vinlab.overlay.horizon:euro_to_horizon",
+    "vinlab.overlay.stress_rpm:stress_idle_rpm"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 766,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder.decode_vin_payload",
+   "kind": "method",
+   "line": 577,
+   "loc": 190,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder.decode_vin_payload",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 92,
+   "short": "decode_vin_payload",
+   "taud": [
+    "T-AUD-1034",
+    "T-AUD-1331",
+    "T-AUD-858"
+   ]
+  },
+  "vinlab.decoder:RobustVINDecoder.validate_vin_checksum": {
+   "branches": 7,
+   "callees": [
+    "vinlab.decoder:RobustVINDecoder._is_non_na_region",
+    "vinlab.decoder:RobustVINDecoder._is_non_nhtsa_wmi"
+   ],
+   "cls": "RobustVINDecoder",
+   "decorated": false,
+   "end": 810,
+   "io": [],
+   "key": "vinlab.decoder:RobustVINDecoder.validate_vin_checksum",
+   "kind": "method",
+   "line": 772,
+   "loc": 39,
+   "module": "vinlab.decoder",
+   "name": "RobustVINDecoder.validate_vin_checksum",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 8,
+   "short": "validate_vin_checksum",
+   "taud": []
+  },
+  "vinlab.decoder:VINDecodeError": {
+   "bases": [
+    "ValueError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 41,
+   "fields": [],
+   "key": "vinlab.decoder:VINDecodeError",
+   "kind": "class",
+   "line": 40,
+   "loc": 2,
+   "module": "vinlab.decoder",
+   "name": "VINDecodeError",
+   "refs_runtime": 21,
+   "refs_tests": 36,
+   "short": "VINDecodeError",
+   "taud": []
+  },
+  "vinlab.decoder:YearOutOfScopeError": {
+   "bases": [
+    "VINDecodeError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 49,
+   "fields": [],
+   "key": "vinlab.decoder:YearOutOfScopeError",
+   "kind": "class",
+   "line": 44,
+   "loc": 6,
+   "module": "vinlab.decoder",
+   "name": "YearOutOfScopeError",
+   "refs_runtime": 7,
+   "refs_tests": 21,
+   "short": "YearOutOfScopeError",
+   "taud": [
+    "T-AUD-257"
+   ]
+  },
+  "vinlab.decoder:_fold_brand": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 165,
+   "io": [],
+   "key": "vinlab.decoder:_fold_brand",
+   "kind": "function",
+   "line": 154,
+   "loc": 12,
+   "module": "vinlab.decoder",
+   "name": "_fold_brand",
+   "pure": true,
+   "refs_runtime": 7,
+   "refs_tests": 3,
+   "short": "_fold_brand",
+   "taud": []
+  },
+  "vinlab.decoder:_is_non_petrol": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 190,
+   "io": [],
+   "key": "vinlab.decoder:_is_non_petrol",
+   "kind": "function",
+   "line": 181,
+   "loc": 10,
+   "module": "vinlab.decoder",
+   "name": "_is_non_petrol",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 12,
+   "short": "_is_non_petrol",
+   "taud": []
+  },
+  "vinlab.decoder:_normalise_euro": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 151,
+   "io": [],
+   "key": "vinlab.decoder:_normalise_euro",
+   "kind": "function",
+   "line": 146,
+   "loc": 6,
+   "module": "vinlab.decoder",
+   "name": "_normalise_euro",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_normalise_euro",
+   "taud": []
+  },
+  "vinlab.decoder:_weak_share": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 178,
+   "io": [],
+   "key": "vinlab.decoder:_weak_share",
+   "kind": "function",
+   "line": 173,
+   "loc": 6,
+   "module": "vinlab.decoder",
+   "name": "_weak_share",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 1,
+   "short": "_weak_share",
+   "taud": []
+  },
+  "vinlab.decoder:pre_clean_vin": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 208,
+   "io": [],
+   "key": "vinlab.decoder:pre_clean_vin",
+   "kind": "function",
+   "line": 193,
+   "loc": 16,
+   "module": "vinlab.decoder",
+   "name": "pre_clean_vin",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 4,
+   "short": "pre_clean_vin",
+   "taud": []
+  },
+  "vinlab.models:AirMeteringArchitecture": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 161,
+   "fields": [
+    "has_maf_sensor",
+    "has_map_sensor",
+    "primary_load_calculation"
+   ],
+   "key": "vinlab.models:AirMeteringArchitecture",
+   "kind": "class",
+   "line": 151,
+   "loc": 11,
+   "module": "vinlab.models",
+   "name": "AirMeteringArchitecture",
+   "refs_runtime": 6,
+   "refs_tests": 3,
+   "short": "AirMeteringArchitecture",
+   "taud": []
+  },
+  "vinlab.models:AirMeteringStrategy": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 71,
+   "fields": [],
+   "key": "vinlab.models:AirMeteringStrategy",
+   "kind": "class",
+   "line": 66,
+   "loc": 6,
+   "module": "vinlab.models",
+   "name": "AirMeteringStrategy",
+   "refs_runtime": 21,
+   "refs_tests": 17,
+   "short": "AirMeteringStrategy",
+   "taud": []
+  },
+  "vinlab.models:DownstreamTrimRole": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 125,
+   "fields": [],
+   "key": "vinlab.models:DownstreamTrimRole",
+   "kind": "class",
+   "line": 114,
+   "loc": 12,
+   "module": "vinlab.models",
+   "name": "DownstreamTrimRole",
+   "refs_runtime": 11,
+   "refs_tests": 9,
+   "short": "DownstreamTrimRole",
+   "taud": [
+    "T-AUD-773"
+   ]
+  },
+  "vinlab.models:Emissions": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 174,
+   "fields": [
+    "upstream_o2_type",
+    "downstream_o2_present",
+    "downstream_trim_role",
+    "has_catalyst",
+    "egr_equipped"
+   ],
+   "key": "vinlab.models:Emissions",
+   "kind": "class",
+   "line": 165,
+   "loc": 10,
+   "module": "vinlab.models",
+   "name": "Emissions",
+   "refs_runtime": 9,
+   "refs_tests": 9,
+   "short": "Emissions",
+   "taud": [
+    "T-AUD-773"
+   ]
+  },
+  "vinlab.models:EuroEmissionCategory": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 55,
+   "fields": [],
+   "key": "vinlab.models:EuroEmissionCategory",
+   "kind": "class",
+   "line": 46,
+   "loc": 10,
+   "module": "vinlab.models",
+   "name": "EuroEmissionCategory",
+   "refs_runtime": 24,
+   "refs_tests": 34,
+   "short": "EuroEmissionCategory",
+   "taud": []
+  },
+  "vinlab.models:FuelDeliveryType": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 87,
+   "fields": [],
+   "key": "vinlab.models:FuelDeliveryType",
+   "kind": "class",
+   "line": 82,
+   "loc": 6,
+   "module": "vinlab.models",
+   "name": "FuelDeliveryType",
+   "refs_runtime": 19,
+   "refs_tests": 12,
+   "short": "FuelDeliveryType",
+   "taud": []
+  },
+  "vinlab.models:Horizon": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 43,
+   "fields": [],
+   "key": "vinlab.models:Horizon",
+   "kind": "class",
+   "line": 38,
+   "loc": 6,
+   "module": "vinlab.models",
+   "name": "Horizon",
+   "refs_runtime": 35,
+   "refs_tests": 57,
+   "short": "Horizon",
+   "taud": []
+  },
+  "vinlab.models:InductionType": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 63,
+   "fields": [],
+   "key": "vinlab.models:InductionType",
+   "kind": "class",
+   "line": 58,
+   "loc": 6,
+   "module": "vinlab.models",
+   "name": "InductionType",
+   "refs_runtime": 24,
+   "refs_tests": 18,
+   "short": "InductionType",
+   "taud": []
+  },
+  "vinlab.models:PrimaryLoadCalculation": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 79,
+   "fields": [],
+   "key": "vinlab.models:PrimaryLoadCalculation",
+   "kind": "class",
+   "line": 74,
+   "loc": 6,
+   "module": "vinlab.models",
+   "name": "PrimaryLoadCalculation",
+   "refs_runtime": 10,
+   "refs_tests": 6,
+   "short": "PrimaryLoadCalculation",
+   "taud": []
+  },
+  "vinlab.models:UpstreamO2Type": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 103,
+   "fields": [],
+   "key": "vinlab.models:UpstreamO2Type",
+   "kind": "class",
+   "line": 90,
+   "loc": 14,
+   "module": "vinlab.models",
+   "name": "UpstreamO2Type",
+   "refs_runtime": 13,
+   "refs_tests": 18,
+   "short": "UpstreamO2Type",
+   "taud": []
+  },
+  "vinlab.models:VinConfidence": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 111,
+   "fields": [],
+   "key": "vinlab.models:VinConfidence",
+   "kind": "class",
+   "line": 106,
+   "loc": 6,
+   "module": "vinlab.models",
+   "name": "VinConfidence",
+   "refs_runtime": 34,
+   "refs_tests": 81,
+   "short": "VinConfidence",
+   "taud": []
+  },
+  "vinlab.models:VinDNA": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 319,
+   "fields": [
+    "vin",
+    "make",
+    "model_year",
+    "engine_displacement_liters",
+    "cylinder_count",
+    "number_of_banks",
+    "induction_type",
+    "fuel_delivery_type",
+    "air_metering_architecture",
+    "emissions",
+    "euro_emission_category",
+    "resolved_horizon",
+    "stress_idle_rpm_target",
+    "rated_rpm",
+    "confidence",
+    "air_metering_strategy",
+    "target_lambda_v112",
+    "idle_rpm_high",
+    "idle_rpm_low",
+    "co_low_idle",
+    "co_high_idle",
+    "co_type_approval",
+    "hc_type_approval",
+    "nox_type_approval",
+    "hc_nox_type_approval",
+    "co2_type_approval",
+    "noise_stationary_dba",
+    "noise_rpm",
+    "noise_driving_dba"
+   ],
+   "key": "vinlab.models:VinDNA",
+   "kind": "class",
+   "line": 183,
+   "loc": 137,
+   "module": "vinlab.models",
+   "name": "VinDNA",
+   "refs_runtime": 9,
+   "refs_tests": 45,
+   "short": "VinDNA",
+   "taud": []
+  },
+  "vinlab.models:VinDNA.from_json": {
+   "branches": 2,
+   "callees": [
+    "vinlab.models:AirMeteringArchitecture",
+    "vinlab.models:AirMeteringStrategy",
+    "vinlab.models:DownstreamTrimRole",
+    "vinlab.models:Emissions",
+    "vinlab.models:EuroEmissionCategory",
+    "vinlab.models:FuelDeliveryType",
+    "vinlab.models:Horizon",
+    "vinlab.models:InductionType",
+    "vinlab.models:PrimaryLoadCalculation",
+    "vinlab.models:UpstreamO2Type",
+    "vinlab.models:VinConfidence",
+    "vinlab.models:_derive_horizon_from_euro"
+   ],
+   "cls": "VinDNA",
+   "decorated": true,
+   "end": 319,
+   "io": [],
+   "key": "vinlab.models:VinDNA.from_json",
+   "kind": "method",
+   "line": 259,
+   "loc": 61,
+   "module": "vinlab.models",
+   "name": "VinDNA.from_json",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 41,
+   "short": "from_json",
+   "taud": []
+  },
+  "vinlab.models:VinDNA.to_json": {
+   "branches": 0,
+   "callees": [
+    "vinlab.models:VinDNA.to_json_payload"
+   ],
+   "cls": "VinDNA",
+   "decorated": false,
+   "end": 256,
+   "io": [],
+   "key": "vinlab.models:VinDNA.to_json",
+   "kind": "method",
+   "line": 254,
+   "loc": 3,
+   "module": "vinlab.models",
+   "name": "VinDNA.to_json",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 3,
+   "short": "to_json",
+   "taud": []
+  },
+  "vinlab.models:VinDNA.to_json_payload": {
+   "branches": 0,
+   "callees": [
+    "vinlab.models:_coerce_enum_values"
+   ],
+   "cls": "VinDNA",
+   "decorated": false,
+   "end": 252,
+   "io": [],
+   "key": "vinlab.models:VinDNA.to_json_payload",
+   "kind": "method",
+   "line": 245,
+   "loc": 8,
+   "module": "vinlab.models",
+   "name": "VinDNA.to_json_payload",
+   "pure": true,
+   "refs_runtime": 21,
+   "refs_tests": 48,
+   "short": "to_json_payload",
+   "taud": []
+  },
+  "vinlab.models:_coerce_enum_values": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 330,
+   "io": [],
+   "key": "vinlab.models:_coerce_enum_values",
+   "kind": "function",
+   "line": 322,
+   "loc": 9,
+   "module": "vinlab.models",
+   "name": "_coerce_enum_values",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_coerce_enum_values",
+   "taud": []
+  },
+  "vinlab.models:_derive_horizon_from_euro": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 142,
+   "io": [],
+   "key": "vinlab.models:_derive_horizon_from_euro",
+   "kind": "function",
+   "line": 128,
+   "loc": 15,
+   "module": "vinlab.models",
+   "name": "_derive_horizon_from_euro",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 7,
+   "short": "_derive_horizon_from_euro",
+   "taud": []
+  },
+  "vinlab.overlay.air_metering:AirMeteringClassification": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 26,
+   "fields": [
+    "primary_load_calculation",
+    "strategy_label"
+   ],
+   "key": "vinlab.overlay.air_metering:AirMeteringClassification",
+   "kind": "class",
+   "line": 17,
+   "loc": 10,
+   "module": "vinlab.overlay.air_metering",
+   "name": "AirMeteringClassification",
+   "refs_runtime": 5,
+   "refs_tests": 0,
+   "short": "AirMeteringClassification",
+   "taud": []
+  },
+  "vinlab.overlay.air_metering:classify_air_metering": {
+   "branches": 3,
+   "callees": [
+    "vinlab.overlay.air_metering:AirMeteringClassification"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 51,
+   "io": [],
+   "key": "vinlab.overlay.air_metering:classify_air_metering",
+   "kind": "function",
+   "line": 29,
+   "loc": 23,
+   "module": "vinlab.overlay.air_metering",
+   "name": "classify_air_metering",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 5,
+   "short": "classify_air_metering",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:CylinderHint": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 41,
+   "fields": [
+    "count",
+    "config",
+    "induction",
+    "source"
+   ],
+   "key": "vinlab.overlay.cylinder_heuristic:CylinderHint",
+   "kind": "class",
+   "line": 26,
+   "loc": 16,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "CylinderHint",
+   "refs_runtime": 62,
+   "refs_tests": 0,
+   "short": "CylinderHint",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_displacement_fallback": {
+   "branches": 4,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 60,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_displacement_fallback",
+   "kind": "function",
+   "line": 48,
+   "loc": 13,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_displacement_fallback",
+   "pure": true,
+   "refs_runtime": 16,
+   "refs_tests": 0,
+   "short": "_displacement_fallback",
+   "taud": [
+    "T-AUD-415"
+   ]
+  },
+  "vinlab.overlay.cylinder_heuristic:_induction": {
+   "branches": 5,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:_is_turbo_bmw"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 87,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_induction",
+   "kind": "function",
+   "line": 76,
+   "loc": 12,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_induction",
+   "pure": true,
+   "refs_runtime": 16,
+   "refs_tests": 0,
+   "short": "_induction",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_bmw": {
+   "branches": 16,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback",
+    "vinlab.overlay.cylinder_heuristic:_induction",
+    "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 151,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_bmw",
+   "kind": "function",
+   "line": 108,
+   "loc": 44,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_bmw",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_bmw",
+   "taud": [
+    "T-AUD-214"
+   ]
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_honda": {
+   "branches": 2,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 173,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_honda",
+   "kind": "function",
+   "line": 165,
+   "loc": 9,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_honda",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_honda",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_hyundai_kia": {
+   "branches": 2,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 162,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_hyundai_kia",
+   "kind": "function",
+   "line": 154,
+   "loc": 9,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_hyundai_kia",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_infer_hyundai_kia",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_mazda": {
+   "branches": 3,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 307,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_mazda",
+   "kind": "function",
+   "line": 300,
+   "loc": 8,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_mazda",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_mazda",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_mercedes": {
+   "branches": 2,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 244,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_mercedes",
+   "kind": "function",
+   "line": 236,
+   "loc": 9,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_mercedes",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "_infer_mercedes",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_mitsubishi": {
+   "branches": 4,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 297,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_mitsubishi",
+   "kind": "function",
+   "line": 287,
+   "loc": 11,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_mitsubishi",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_mitsubishi",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_nissan": {
+   "branches": 5,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 284,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_nissan",
+   "kind": "function",
+   "line": 271,
+   "loc": 14,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_nissan",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_nissan",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_psa": {
+   "branches": 3,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 355,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_psa",
+   "kind": "function",
+   "line": 343,
+   "loc": 13,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_psa",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_infer_psa",
+   "taud": [
+    "T-AUD-213"
+   ]
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_renault": {
+   "branches": 3,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 340,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_renault",
+   "kind": "function",
+   "line": 331,
+   "loc": 10,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_renault",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_infer_renault",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_subaru": {
+   "branches": 3,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 324,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_subaru",
+   "kind": "function",
+   "line": 315,
+   "loc": 10,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_subaru",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_subaru",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_toyota": {
+   "branches": 5,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 196,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_toyota",
+   "kind": "function",
+   "line": 183,
+   "loc": 14,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_toyota",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_toyota",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_volvo": {
+   "branches": 6,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 215,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_volvo",
+   "kind": "function",
+   "line": 199,
+   "loc": 17,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_volvo",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_infer_volvo",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_infer_vw_audi": {
+   "branches": 2,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback",
+    "vinlab.overlay.cylinder_heuristic:_induction"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 262,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_infer_vw_audi",
+   "kind": "function",
+   "line": 247,
+   "loc": 16,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_infer_vw_audi",
+   "pure": true,
+   "refs_runtime": 4,
+   "refs_tests": 0,
+   "short": "_infer_vw_audi",
+   "taud": [
+    "T-AUD-415"
+   ]
+  },
+  "vinlab.overlay.cylinder_heuristic:_is_turbo_bmw": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 73,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_is_turbo_bmw",
+   "kind": "function",
+   "line": 67,
+   "loc": 7,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_is_turbo_bmw",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_is_turbo_bmw",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction": {
+   "branches": 1,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback",
+    "vinlab.overlay.cylinder_heuristic:_induction"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 100,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction",
+   "kind": "function",
+   "line": 90,
+   "loc": 11,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_make_disp_hint_with_induction",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_make_disp_hint_with_induction",
+   "taud": []
+  },
+  "vinlab.overlay.cylinder_heuristic:infer_cylinder": {
+   "branches": 4,
+   "callees": [
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 418,
+   "io": [],
+   "key": "vinlab.overlay.cylinder_heuristic:infer_cylinder",
+   "kind": "function",
+   "line": 392,
+   "loc": 27,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "infer_cylinder",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 53,
+   "short": "infer_cylinder",
+   "taud": []
+  },
+  "vinlab.overlay.horizon:_year_to_horizon": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 37,
+   "io": [],
+   "key": "vinlab.overlay.horizon:_year_to_horizon",
+   "kind": "function",
+   "line": 28,
+   "loc": 10,
+   "module": "vinlab.overlay.horizon",
+   "name": "_year_to_horizon",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 9,
+   "short": "_year_to_horizon",
+   "taud": []
+  },
+  "vinlab.overlay.horizon:euro_to_horizon": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 25,
+   "io": [],
+   "key": "vinlab.overlay.horizon:euro_to_horizon",
+   "kind": "function",
+   "line": 10,
+   "loc": 16,
+   "module": "vinlab.overlay.horizon",
+   "name": "euro_to_horizon",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 2,
+   "short": "euro_to_horizon",
+   "taud": []
+  },
+  "vinlab.overlay.stress_rpm:stress_idle_rpm": {
+   "branches": 7,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 39,
+   "io": [],
+   "key": "vinlab.overlay.stress_rpm:stress_idle_rpm",
+   "kind": "function",
+   "line": 17,
+   "loc": 23,
+   "module": "vinlab.overlay.stress_rpm",
+   "name": "stress_idle_rpm",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 6,
+   "short": "stress_idle_rpm",
+   "taud": []
+  },
+  "vinlab.overlay.switches:derive_upstream_o2_type": {
+   "branches": 7,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 34,
+   "io": [],
+   "key": "vinlab.overlay.switches:derive_upstream_o2_type",
+   "kind": "function",
+   "line": 12,
+   "loc": 23,
+   "module": "vinlab.overlay.switches",
+   "name": "derive_upstream_o2_type",
+   "pure": true,
+   "refs_runtime": 4,
+   "refs_tests": 18,
+   "short": "derive_upstream_o2_type",
+   "taud": [
+    "T-AUD-704"
+   ]
+  },
+  "vinlab:_get_decoder": {
+   "branches": 0,
+   "callees": [
+    "vinlab.decoder:RobustVINDecoder"
+   ],
+   "cls": null,
+   "decorated": true,
+   "end": 30,
+   "io": [],
+   "key": "vinlab:_get_decoder",
+   "kind": "function",
+   "line": 28,
+   "loc": 3,
+   "module": "vinlab",
+   "name": "_get_decoder",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 5,
+   "short": "_get_decoder",
+   "taud": []
+  },
+  "vinlab:decode": {
+   "branches": 1,
+   "callees": [
+    "vinlab:_get_decoder"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 37,
+   "io": [],
+   "key": "vinlab:decode",
+   "kind": "function",
+   "line": 33,
+   "loc": 5,
+   "module": "vinlab",
+   "name": "decode",
+   "pure": true,
+   "refs_runtime": 24,
+   "refs_tests": 36,
+   "short": "decode",
+   "taud": []
+  }
+ },
+ "dep_rows": [],
+ "doc_drift": [
+  {
+   "doc": "labs/vinlab/docs/BDD_VINLab.md",
+   "line": 242,
+   "name": "stress_rpm"
+  },
+  {
+   "doc": "labs/vinlab/docs/HLD_VINLab.md",
+   "line": 230,
+   "name": "hc_nox"
+  },
+  {
+   "doc": "labs/vinlab/docs/VIN_VOCABULARY.md",
+   "line": 138,
+   "name": "hc_nox"
+  }
+ ],
+ "docs_read": [
+  "labs/vinlab/README.md",
+  "labs/vinlab/docs/ADR_VINLab.md",
+  "labs/vinlab/docs/BDD_VINLab.md",
+  "labs/vinlab/docs/DLD_VINLab.md",
+  "labs/vinlab/docs/HLD_VINLab.md",
+  "labs/vinlab/docs/LLD_VINLab.md",
+  "labs/vinlab/docs/PRD_VINLab.md",
+  "labs/vinlab/docs/VIN_VOCABULARY.md"
+ ],
+ "isolation_violations": [],
+ "lab": "vinlab",
+ "module_edges": [
+  [
+   "tools.build_wmi_map",
+   "tools.import_vpic"
+  ],
+  [
+   "tools.build_wmi_map",
+   "vinlab.decoder"
+  ],
+  [
+   "tools.merge_tecdoc_extract",
+   "vinlab.db.tecdoc_query"
+  ],
+  [
+   "tools.merge_tecdoc_extract",
+   "vinlab.overlay.cylinder_heuristic"
+  ],
+  [
+   "tools.vin_engine_number_report",
+   "vinlab.decoder"
+  ],
+  [
+   "vinlab",
+   "vinlab.decoder"
+  ],
+  [
+   "vinlab",
+   "vinlab.models"
+  ],
+  [
+   "vinlab.decoder",
+   "vinlab.db.tecdoc_query"
+  ],
+  [
+   "vinlab.decoder",
+   "vinlab.models"
+  ],
+  [
+   "vinlab.decoder",
+   "vinlab.overlay.air_metering"
+  ],
+  [
+   "vinlab.decoder",
+   "vinlab.overlay.cylinder_heuristic"
+  ],
+  [
+   "vinlab.decoder",
+   "vinlab.overlay.horizon"
+  ],
+  [
+   "vinlab.decoder",
+   "vinlab.overlay.stress_rpm"
+  ],
+  [
+   "vinlab.decoder",
+   "vinlab.overlay.switches"
+  ],
+  [
+   "vinlab.overlay.air_metering",
+   "vinlab.models"
+  ],
+  [
+   "vinlab.overlay.horizon",
+   "vinlab.models"
+  ],
+  [
+   "vinlab.overlay.switches",
+   "vinlab.models"
+  ]
+ ],
+ "modules": {
+  "dump_schema": {
+   "defs": [
+    "dump_schema:main"
+   ],
+   "file": "labs/vinlab/dump_schema.py",
+   "kind": "offline",
+   "loc": 66,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "load_tecdoc": {
+   "defs": [
+    "load_tecdoc:load_table",
+    "load_tecdoc:main"
+   ],
+   "file": "labs/vinlab/load_tecdoc.py",
+   "kind": "offline",
+   "loc": 125,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "mysql_bridge": {
+   "defs": [
+    "mysql_bridge:run_query",
+    "mysql_bridge:Handler",
+    "mysql_bridge:Handler.log_message",
+    "mysql_bridge:Handler.do_GET",
+    "mysql_bridge:Handler.do_POST"
+   ],
+   "file": "labs/vinlab/mysql_bridge.py",
+   "kind": "offline",
+   "loc": 79,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "setup_tecdoc_db": {
+   "defs": [
+    "setup_tecdoc_db:create_tables",
+    "setup_tecdoc_db:load_table",
+    "setup_tecdoc_db:main"
+   ],
+   "file": "labs/vinlab/setup_tecdoc_db.py",
+   "kind": "offline",
+   "loc": 144,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.backfill_cylinder_count": {
+   "defs": [
+    "tools.backfill_cylinder_count:sha256_hex",
+    "tools.backfill_cylinder_count:parse_resolved_md",
+    "tools.backfill_cylinder_count:build_lookup",
+    "tools.backfill_cylinder_count:is_diesel",
+    "tools.backfill_cylinder_count:run",
+    "tools.backfill_cylinder_count:_calc_coverage",
+    "tools.backfill_cylinder_count:main"
+   ],
+   "file": "labs/vinlab/tools/backfill_cylinder_count.py",
+   "kind": "offline",
+   "loc": 246,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.build_vds_map": {
+   "defs": [
+    "tools.build_vds_map:_normalise_code",
+    "tools.build_vds_map:_is_quarantined",
+    "tools.build_vds_map:_get_vpic_db",
+    "tools.build_vds_map:_pass_a_vpic",
+    "tools.build_vds_map:_pass_b_nio_majority_vote",
+    "tools.build_vds_map:_pass_c_pos8_legacy",
+    "tools.build_vds_map:_load_current_map_attributes",
+    "tools.build_vds_map:_load_old_map_attrs_by_vds",
+    "tools.build_vds_map:_load_old_map_rows",
+    "tools.build_vds_map:_backfill_wmi_brands",
+    "tools.build_vds_map:build"
+   ],
+   "file": "labs/vinlab/tools/build_vds_map.py",
+   "kind": "offline",
+   "loc": 743,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.build_vref_db": {
+   "defs": [
+    "tools.build_vref_db:_derive_era",
+    "tools.build_vref_db:_bool_to_int",
+    "tools.build_vref_db:_safe_float",
+    "tools.build_vref_db:_safe_int",
+    "tools.build_vref_db:_load_overrides",
+    "tools.build_vref_db:_parse_overrides_stdlib",
+    "tools.build_vref_db:_yaml_scalar",
+    "tools.build_vref_db:_norm_euro_tecdoc",
+    "tools.build_vref_db:_try_connect_tecdoc",
+    "tools.build_vref_db:_tecdoc_fetch_engine_attributes",
+    "tools.build_vref_db:_tecdoc_fetch_car_attributes",
+    "tools.build_vref_db:_tecdoc_check_part_group",
+    "tools.build_vref_db:_tecdoc_has_product",
+    "tools.build_vref_db:_extract_tecdoc",
+    "tools.build_vref_db:_load_yaml_entries",
+    "tools.build_vref_db:_merge_tecdoc_into_yaml",
+    "tools.build_vref_db:ec_for_entry",
+    "tools.build_vref_db:_norm_euro_csv",
+    "tools.build_vref_db:_enrich_from_csv",
+    "tools.build_vref_db:main"
+   ],
+   "file": "labs/vinlab/tools/build_vref_db.py",
+   "kind": "offline",
+   "loc": 1087,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.build_wmi_map": {
+   "defs": [
+    "tools.build_wmi_map:_pick_vpic_make",
+    "tools.build_wmi_map:_registry_majority",
+    "tools.build_wmi_map:_load_vpic_wmis",
+    "tools.build_wmi_map:_extract_era_hints",
+    "tools.build_wmi_map:build"
+   ],
+   "file": "labs/vinlab/tools/build_wmi_map.py",
+   "kind": "offline",
+   "loc": 217,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.build_years_csv": {
+   "defs": [
+    "tools.build_years_csv:_era_bucket",
+    "tools.build_years_csv:build"
+   ],
+   "file": "labs/vinlab/tools/build_years_csv.py",
+   "kind": "offline",
+   "loc": 87,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.extract_opsi_engine_codes": {
+   "defs": [
+    "tools.extract_opsi_engine_codes:derive_cylinder_count",
+    "tools.extract_opsi_engine_codes:is_diesel",
+    "tools.extract_opsi_engine_codes:extract",
+    "tools.extract_opsi_engine_codes:write_csv",
+    "tools.extract_opsi_engine_codes:main"
+   ],
+   "file": "labs/vinlab/tools/extract_opsi_engine_codes.py",
+   "kind": "offline",
+   "loc": 197,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.extract_tecdoc_1q2019": {
+   "defs": [
+    "tools.extract_tecdoc_1q2019:Report",
+    "tools.extract_tecdoc_1q2019:_fold_brand",
+    "tools.extract_tecdoc_1q2019:_normalise_code",
+    "tools.extract_tecdoc_1q2019:_table_columns",
+    "tools.extract_tecdoc_1q2019:_read_table",
+    "tools.extract_tecdoc_1q2019:_code_keys",
+    "tools.extract_tecdoc_1q2019:_engine_fields",
+    "tools.extract_tecdoc_1q2019:extract",
+    "tools.extract_tecdoc_1q2019:_print_report",
+    "tools.extract_tecdoc_1q2019:main"
+   ],
+   "file": "labs/vinlab/tools/extract_tecdoc_1q2019.py",
+   "kind": "offline",
+   "loc": 365,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.import_vpic": {
+   "defs": [
+    "tools.import_vpic:VPICDownloadError",
+    "tools.import_vpic:_fetch_sha256",
+    "tools.import_vpic:_compute_sha256",
+    "tools.import_vpic:ensure_vpic_db",
+    "tools.import_vpic:_download_gz",
+    "tools.import_vpic:_decompress"
+   ],
+   "file": "labs/vinlab/tools/import_vpic.py",
+   "kind": "offline",
+   "loc": 138,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.merge_tecdoc_extract": {
+   "defs": [
+    "tools.merge_tecdoc_extract:_load_builder",
+    "tools.merge_tecdoc_extract:MergeReport",
+    "tools.merge_tecdoc_extract:_read_csv",
+    "tools.merge_tecdoc_extract:_int_or_none",
+    "tools.merge_tecdoc_extract:_flag",
+    "tools.merge_tecdoc_extract:_two_bank",
+    "tools.merge_tecdoc_extract:_map_cylinders_unknown",
+    "tools.merge_tecdoc_extract:_map_liters",
+    "tools.merge_tecdoc_extract:_span_gap",
+    "tools.merge_tecdoc_extract:_one_cc_spread",
+    "tools.merge_tecdoc_extract:_coalesce",
+    "tools.merge_tecdoc_extract:_g1_map_banks",
+    "tools.merge_tecdoc_extract:_g2_cylinder_heuristic",
+    "tools.merge_tecdoc_extract:_skip_reason",
+    "tools.merge_tecdoc_extract:_new_row",
+    "tools.merge_tecdoc_extract:select_rows",
+    "tools.merge_tecdoc_extract:_stated_counts",
+    "tools.merge_tecdoc_extract:_statements",
+    "tools.merge_tecdoc_extract:_columns",
+    "tools.merge_tecdoc_extract:_rebuild_engine_ref",
+    "tools.merge_tecdoc_extract:merge",
+    "tools.merge_tecdoc_extract:main"
+   ],
+   "file": "labs/vinlab/tools/merge_tecdoc_extract.py",
+   "kind": "offline",
+   "loc": 459,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.repair_brand_spellings": {
+   "defs": [
+    "tools.repair_brand_spellings:_clean",
+    "tools.repair_brand_spellings:_repaired",
+    "tools.repair_brand_spellings:repair_wmi",
+    "tools.repair_brand_spellings:repair_map",
+    "tools.repair_brand_spellings:main"
+   ],
+   "file": "labs/vinlab/tools/repair_brand_spellings.py",
+   "kind": "offline",
+   "loc": 93,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.tecdoc_cyl_from_attributes": {
+   "defs": [
+    "tools.tecdoc_cyl_from_attributes:get_connection",
+    "tools.tecdoc_cyl_from_attributes:is_diesel_code",
+    "tools.tecdoc_cyl_from_attributes:normalize_code",
+    "tools.tecdoc_cyl_from_attributes:build_cylinder_lookup",
+    "tools.tecdoc_cyl_from_attributes:build_suffix_lookup",
+    "tools.tecdoc_cyl_from_attributes:main"
+   ],
+   "file": "labs/vinlab/tools/tecdoc_cyl_from_attributes.py",
+   "kind": "offline",
+   "loc": 428,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.tecdoc_cyl_from_codes": {
+   "defs": [
+    "tools.tecdoc_cyl_from_codes:renault_cyl",
+    "tools.tecdoc_cyl_from_codes:mercedes_cyl",
+    "tools.tecdoc_cyl_from_codes:bmw_cyl",
+    "tools.tecdoc_cyl_from_codes:peugeot_cyl",
+    "tools.tecdoc_cyl_from_codes:is_diesel_code",
+    "tools.tecdoc_cyl_from_codes:main"
+   ],
+   "file": "labs/vinlab/tools/tecdoc_cyl_from_codes.py",
+   "kind": "offline",
+   "loc": 351,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.tecdoc_cylinder_enricher": {
+   "defs": [
+    "tools.tecdoc_cylinder_enricher:get_connection",
+    "tools.tecdoc_cylinder_enricher:query_cylinder_by_engine_code",
+    "tools.tecdoc_cylinder_enricher:query_cylinder_by_displacement",
+    "tools.tecdoc_cylinder_enricher:query_cylinder_by_ktype",
+    "tools.tecdoc_cylinder_enricher:load_ktype_bridge",
+    "tools.tecdoc_cylinder_enricher:is_diesel_code",
+    "tools.tecdoc_cylinder_enricher:main"
+   ],
+   "file": "labs/vinlab/tools/tecdoc_cylinder_enricher.py",
+   "kind": "offline",
+   "loc": 492,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.tecdoc_engine_enricher": {
+   "defs": [
+    "tools.tecdoc_engine_enricher:get_connection",
+    "tools.tecdoc_engine_enricher:load_bridge_map",
+    "tools.tecdoc_engine_enricher:load_existing_vds_keys",
+    "tools.tecdoc_engine_enricher:query_engines",
+    "tools.tecdoc_engine_enricher:deduplicate",
+    "tools.tecdoc_engine_enricher:append_to_csv",
+    "tools.tecdoc_engine_enricher:format_displacement",
+    "tools.tecdoc_engine_enricher:build_output_row",
+    "tools.tecdoc_engine_enricher:main"
+   ],
+   "file": "labs/vinlab/tools/tecdoc_engine_enricher.py",
+   "kind": "offline",
+   "loc": 414,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.tecdoc_hardware_enricher": {
+   "defs": [
+    "tools.tecdoc_hardware_enricher:get_connection",
+    "tools.tecdoc_hardware_enricher:is_turbo",
+    "tools.tecdoc_hardware_enricher:is_gdi",
+    "tools.tecdoc_hardware_enricher:detect_vvt",
+    "tools.tecdoc_hardware_enricher:map_valvetrain",
+    "tools.tecdoc_hardware_enricher:get_existing_engine_codes",
+    "tools.tecdoc_hardware_enricher:insert_engine_row",
+    "tools.tecdoc_hardware_enricher:query_hardware_attributes",
+    "tools.tecdoc_hardware_enricher:verify_inserted",
+    "tools.tecdoc_hardware_enricher:main"
+   ],
+   "file": "labs/vinlab/tools/tecdoc_hardware_enricher.py",
+   "kind": "offline",
+   "loc": 400,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "tools.tecdoc_ktype_bridge": {
+   "defs": [
+    "tools.tecdoc_ktype_bridge:load_covered_vds",
+    "tools.tecdoc_ktype_bridge:extract_uncovered",
+    "tools.tecdoc_ktype_bridge:_connect",
+    "tools.tecdoc_ktype_bridge:_petrol_clause",
+    "tools.tecdoc_ktype_bridge:_year_clause",
+    "tools.tecdoc_ktype_bridge:_displacement_clause",
+    "tools.tecdoc_ktype_bridge:_build_layer_query",
+    "tools.tecdoc_ktype_bridge:_to_int",
+    "tools.tecdoc_ktype_bridge:_get_cylinder_count",
+    "tools.tecdoc_ktype_bridge:query_tecadoc",
+    "tools.tecdoc_ktype_bridge:assert_no_diesel",
+    "tools.tecdoc_ktype_bridge:main"
+   ],
+   "file": "labs/vinlab/tools/tecdoc_ktype_bridge.py",
+   "kind": "offline",
+   "loc": 470,
+   "parse_error": false,
+   "taud_markers": 1
+  },
+  "tools.vin_engine_number_report": {
+   "defs": [
+    "tools.vin_engine_number_report:norm"
+   ],
+   "file": "labs/vinlab/tools/vin_engine_number_report.py",
+   "kind": "offline",
+   "loc": 108,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab": {
+   "defs": [
+    "vinlab:_get_decoder",
+    "vinlab:decode"
+   ],
+   "file": "labs/vinlab/vinlab/__init__.py",
+   "kind": "runtime",
+   "loc": 40,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab.db": {
+   "defs": [],
+   "file": "labs/vinlab/vinlab/db/__init__.py",
+   "kind": "runtime",
+   "loc": 3,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab.db.tecdoc_query": {
+   "defs": [
+    "vinlab.db.tecdoc_query:_normalise_code",
+    "vinlab.db.tecdoc_query:_build_normalised_index",
+    "vinlab.db.tecdoc_query:lookup_engine_ref",
+    "vinlab.db.tecdoc_query:open_vref_readonly"
+   ],
+   "file": "labs/vinlab/vinlab/db/tecdoc_query.py",
+   "kind": "runtime",
+   "loc": 100,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab.decoder": {
+   "defs": [
+    "vinlab.decoder:VINDecodeError",
+    "vinlab.decoder:YearOutOfScopeError",
+    "vinlab.decoder:ChassisNumberError",
+    "vinlab.decoder:_normalise_euro",
+    "vinlab.decoder:_fold_brand",
+    "vinlab.decoder:_weak_share",
+    "vinlab.decoder:_is_non_petrol",
+    "vinlab.decoder:pre_clean_vin",
+    "vinlab.decoder:RobustVINDecoder",
+    "vinlab.decoder:RobustVINDecoder.__init__",
+    "vinlab.decoder:RobustVINDecoder._is_non_na_region",
+    "vinlab.decoder:RobustVINDecoder._is_non_nhtsa_wmi",
+    "vinlab.decoder:RobustVINDecoder._engine_attrs_from_csv",
+    "vinlab.decoder:RobustVINDecoder._apply_vref_techmask",
+    "vinlab.decoder:RobustVINDecoder._cylinder_fallback",
+    "vinlab.decoder:RobustVINDecoder._derive_air_metering",
+    "vinlab.decoder:RobustVINDecoder._compute_confidence",
+    "vinlab.decoder:RobustVINDecoder.decode_vin_payload",
+    "vinlab.decoder:RobustVINDecoder.validate_vin_checksum",
+    "vinlab.decoder:RobustVINDecoder._resolve_engine",
+    "vinlab.decoder:RobustVINDecoder._resolve_wmi",
+    "vinlab.decoder:RobustVINDecoder._resolve_year"
+   ],
+   "file": "labs/vinlab/vinlab/decoder.py",
+   "kind": "runtime",
+   "loc": 910,
+   "parse_error": false,
+   "taud_markers": 5
+  },
+  "vinlab.models": {
+   "defs": [
+    "vinlab.models:Horizon",
+    "vinlab.models:EuroEmissionCategory",
+    "vinlab.models:InductionType",
+    "vinlab.models:AirMeteringStrategy",
+    "vinlab.models:PrimaryLoadCalculation",
+    "vinlab.models:FuelDeliveryType",
+    "vinlab.models:UpstreamO2Type",
+    "vinlab.models:VinConfidence",
+    "vinlab.models:DownstreamTrimRole",
+    "vinlab.models:_derive_horizon_from_euro",
+    "vinlab.models:AirMeteringArchitecture",
+    "vinlab.models:Emissions",
+    "vinlab.models:VinDNA",
+    "vinlab.models:VinDNA.to_json_payload",
+    "vinlab.models:VinDNA.to_json",
+    "vinlab.models:VinDNA.from_json",
+    "vinlab.models:_coerce_enum_values"
+   ],
+   "file": "labs/vinlab/vinlab/models.py",
+   "kind": "runtime",
+   "loc": 330,
+   "parse_error": false,
+   "taud_markers": 1
+  },
+  "vinlab.overlay": {
+   "defs": [],
+   "file": "labs/vinlab/vinlab/overlay/__init__.py",
+   "kind": "runtime",
+   "loc": 3,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab.overlay.air_metering": {
+   "defs": [
+    "vinlab.overlay.air_metering:AirMeteringClassification",
+    "vinlab.overlay.air_metering:classify_air_metering"
+   ],
+   "file": "labs/vinlab/vinlab/overlay/air_metering.py",
+   "kind": "runtime",
+   "loc": 51,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab.overlay.cylinder_heuristic": {
+   "defs": [
+    "vinlab.overlay.cylinder_heuristic:CylinderHint",
+    "vinlab.overlay.cylinder_heuristic:_displacement_fallback",
+    "vinlab.overlay.cylinder_heuristic:_is_turbo_bmw",
+    "vinlab.overlay.cylinder_heuristic:_induction",
+    "vinlab.overlay.cylinder_heuristic:_make_disp_hint_with_induction",
+    "vinlab.overlay.cylinder_heuristic:_infer_bmw",
+    "vinlab.overlay.cylinder_heuristic:_infer_hyundai_kia",
+    "vinlab.overlay.cylinder_heuristic:_infer_honda",
+    "vinlab.overlay.cylinder_heuristic:_infer_toyota",
+    "vinlab.overlay.cylinder_heuristic:_infer_volvo",
+    "vinlab.overlay.cylinder_heuristic:_infer_mercedes",
+    "vinlab.overlay.cylinder_heuristic:_infer_vw_audi",
+    "vinlab.overlay.cylinder_heuristic:_infer_nissan",
+    "vinlab.overlay.cylinder_heuristic:_infer_mitsubishi",
+    "vinlab.overlay.cylinder_heuristic:_infer_mazda",
+    "vinlab.overlay.cylinder_heuristic:_infer_subaru",
+    "vinlab.overlay.cylinder_heuristic:_infer_renault",
+    "vinlab.overlay.cylinder_heuristic:_infer_psa",
+    "vinlab.overlay.cylinder_heuristic:infer_cylinder"
+   ],
+   "file": "labs/vinlab/vinlab/overlay/cylinder_heuristic.py",
+   "kind": "runtime",
+   "loc": 418,
+   "parse_error": false,
+   "taud_markers": 3
+  },
+  "vinlab.overlay.horizon": {
+   "defs": [
+    "vinlab.overlay.horizon:euro_to_horizon",
+    "vinlab.overlay.horizon:_year_to_horizon"
+   ],
+   "file": "labs/vinlab/vinlab/overlay/horizon.py",
+   "kind": "runtime",
+   "loc": 37,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab.overlay.stress_rpm": {
+   "defs": [
+    "vinlab.overlay.stress_rpm:stress_idle_rpm"
+   ],
+   "file": "labs/vinlab/vinlab/overlay/stress_rpm.py",
+   "kind": "runtime",
+   "loc": 39,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "vinlab.overlay.switches": {
+   "defs": [
+    "vinlab.overlay.switches:derive_upstream_o2_type"
+   ],
+   "file": "labs/vinlab/vinlab/overlay/switches.py",
+   "kind": "runtime",
+   "loc": 34,
+   "parse_error": false,
+   "taud_markers": 1
+  }
+ },
+ "outbound_imports": {
+  "__future__": 24,
+  "argparse": 10,
+  "collections": 13,
+  "contextlib": 1,
+  "csv": 19,
+  "dataclasses": 5,
+  "datetime": 3,
+  "enum": 1,
+  "functools": 2,
+  "gzip": 1,
+  "hashlib": 2,
+  "http": 1,
+  "importlib": 1,
+  "json": 3,
+  "mysql": 10,
+  "os": 7,
+  "pathlib": 22,
+  "pyngrok": 1,
+  "random": 1,
+  "re": 9,
+  "requests": 1,
+  "shutil": 2,
+  "sqlite3": 8,
+  "statistics": 1,
+  "sys": 14,
+  "types": 1,
+  "typing": 7,
+  "unicodedata": 2,
+  "yaml": 1
+ },
+ "packages": [
+  "vinlab"
+ ],
+ "public_surface": {
+  "vinlab": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_10c_decode_vehicle.py",
+    "audit/logic_20261213/probes/T-AUD-678/D1.py",
+    "audit/logic_20261213/probes/T-AUD-678/D2.py",
+    "audit/logic_20261213/probes/T-AUD-678/D3.py",
+    "audit/logic_20261213/probes/T-AUD-678/D4.py",
+    "audit/logic_20261213/probes/T-AUD-678/D5.py",
+    "audit/scratch/C3/test_c3_probes.py",
+    "audit/scratch/C5/c5_lib.py",
+    "audit/scratch/C5/test_c5_probes.py",
+    "audit/scratch/C6/c6_lib.py",
+    "audit/scratch/C6/era_sweep.py"
+   ],
+   "missing": false
+  },
+  "vinlab.db.tecdoc_query:lookup_engine_ref": {
+   "importers": [
+    "audit/scratch/C6/era_sweep.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "vinlab.decoder:VINDecodeError": {
+   "importers": [
+    "labs/dnalab/tests/unit/test_assembly.py",
+    "labs/dnalab/tests/unit/test_assembly_integration.py"
+   ],
+   "missing": false
+  },
+  "vinlab.decoder:_EUROPEAN_COUNTRIES": {
+   "importers": [
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "vinlab.decoder:_EURO_MAP": {
+   "importers": [
+    "audit/recheck_20261213/probes_C5_C6/F-C6-4.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "vinlab.decoder:_NON_NHTSA_COUNTRIES": {
+   "importers": [
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models": {
+   "importers": [
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:AirMeteringArchitecture": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:AirMeteringStrategy": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:Emissions": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:EuroEmissionCategory": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:FuelDeliveryType": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:Horizon": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:InductionType": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:PrimaryLoadCalculation": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:UpstreamO2Type": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:VinConfidence": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.models:VinDNA": {
+   "importers": [
+    "labs/dnalab/dnalab/models.py",
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "vinlab.overlay.horizon:_year_to_horizon": {
+   "importers": [
+    "audit/scratch/C6/era_sweep.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "vinlab.overlay.switches:derive_upstream_o2_type": {
+   "importers": [
+    "audit/recheck_20261213/probes_C5_C6/F-C6-6.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "vinlab:VINDecodeError": {
+   "importers": [
+    "apps/wired/fl_tasks/capture_upstream_evidence.py",
+    "apps/wired/v7/load_corpus.py",
+    "apps/wired/wired/composition.py",
+    "audit/scratch/C6/c6_lib.py"
+   ],
+   "missing": false
+  },
+  "vinlab:VinDNA": {
+   "importers": [
+    "apps/wired/wired/composition.py"
+   ],
+   "missing": false
+  },
+  "vinlab:YearOutOfScopeError": {
+   "importers": [
+    "apps/wired/wired/composition.py"
+   ],
+   "missing": false
+  },
+  "vinlab:_get_decoder": {
+   "importers": [
+    "audit/scratch/C6/c6_lib.py"
+   ],
+   "missing": false
+  },
+  "vinlab:decode": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/scratch/C6/c6_lib.py",
+    "labs/dnalab/dnalab/assembly.py"
+   ],
+   "missing": false
+  }
+ },
+ "rules": [],
+ "schemas": [
+  {
+   "bases": [],
+   "class": "tools.extract_tecdoc_1q2019:Report",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "tables",
+     "orphan": false,
+     "reads": 3,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "population",
+     "orphan": false,
+     "reads": 2,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "map_rows_without_code",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "hits",
+     "orphan": false,
+     "reads": 4,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "no_row",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 1,
+     "field": "other",
+     "orphan": false,
+     "reads": 2,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "twincharger_rows",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "kept_fuel_types",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "tools.merge_tecdoc_extract:MergeReport",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "inserted",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "skipped",
+     "orphan": false,
+     "reads": 4,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "schema_rebuilt",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "rows_after",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "backfilled",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "vinlab.models:AirMeteringArchitecture",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "has_maf_sensor",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "has_map_sensor",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "primary_load_calculation",
+     "orphan": false,
+     "reads": 2,
+     "writes": 5
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "vinlab.models:Emissions",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "upstream_o2_type",
+     "orphan": false,
+     "reads": 26,
+     "writes": 31
+    },
+    {
+     "data_refs": 0,
+     "field": "downstream_o2_present",
+     "orphan": false,
+     "reads": 10,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "downstream_trim_role",
+     "orphan": false,
+     "reads": 4,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "has_catalyst",
+     "orphan": false,
+     "reads": 16,
+     "writes": 28
+    },
+    {
+     "data_refs": 0,
+     "field": "egr_equipped",
+     "orphan": false,
+     "reads": 11,
+     "writes": 26
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "vinlab.models:VinDNA",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "vin",
+     "orphan": false,
+     "reads": 23,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "make",
+     "orphan": false,
+     "reads": 14,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "model_year",
+     "orphan": false,
+     "reads": 22,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "engine_displacement_liters",
+     "orphan": false,
+     "reads": 7,
+     "writes": 26
+    },
+    {
+     "data_refs": 3,
+     "field": "cylinder_count",
+     "orphan": false,
+     "reads": 62,
+     "writes": 32
+    },
+    {
+     "data_refs": 0,
+     "field": "number_of_banks",
+     "orphan": false,
+     "reads": 18,
+     "writes": 23
+    },
+    {
+     "data_refs": 1,
+     "field": "induction_type",
+     "orphan": false,
+     "reads": 13,
+     "writes": 30
+    },
+    {
+     "data_refs": 1,
+     "field": "fuel_delivery_type",
+     "orphan": false,
+     "reads": 15,
+     "writes": 24
+    },
+    {
+     "data_refs": 0,
+     "field": "air_metering_architecture",
+     "orphan": false,
+     "reads": 6,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "emissions",
+     "orphan": false,
+     "reads": 31,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "euro_emission_category",
+     "orphan": false,
+     "reads": 13,
+     "writes": 28
+    },
+    {
+     "data_refs": 0,
+     "field": "resolved_horizon",
+     "orphan": false,
+     "reads": 23,
+     "writes": 13
+    },
+    {
+     "data_refs": 0,
+     "field": "stress_idle_rpm_target",
+     "orphan": false,
+     "reads": 2,
+     "writes": 3
+    },
+    {
+     "data_refs": 4,
+     "field": "rated_rpm",
+     "orphan": false,
+     "reads": 8,
+     "writes": 4
+    },
+    {
+     "data_refs": 0,
+     "field": "confidence",
+     "orphan": false,
+     "reads": 36,
+     "writes": 35
+    },
+    {
+     "data_refs": 0,
+     "field": "air_metering_strategy",
+     "orphan": false,
+     "reads": 4,
+     "writes": 12
+    },
+    {
+     "data_refs": 74,
+     "field": "target_lambda_v112",
+     "orphan": false,
+     "reads": 4,
+     "writes": 3
+    },
+    {
+     "data_refs": 74,
+     "field": "idle_rpm_high",
+     "orphan": false,
+     "reads": 5,
+     "writes": 3
+    },
+    {
+     "data_refs": 4,
+     "field": "idle_rpm_low",
+     "orphan": false,
+     "reads": 5,
+     "writes": 3
+    },
+    {
+     "data_refs": 4,
+     "field": "co_low_idle",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 4,
+     "field": "co_high_idle",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 4,
+     "field": "co_type_approval",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 4,
+     "field": "hc_type_approval",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 4,
+     "field": "nox_type_approval",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "hc_nox_type_approval",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 4,
+     "field": "co2_type_approval",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "noise_stationary_dba",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "noise_rpm",
+     "orphan": false,
+     "reads": 4,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "noise_driving_dba",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "vinlab.overlay.air_metering:AirMeteringClassification",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "primary_load_calculation",
+     "orphan": false,
+     "reads": 2,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "strategy_label",
+     "orphan": false,
+     "reads": 1,
+     "writes": 3
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "vinlab.overlay.cylinder_heuristic:CylinderHint",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "count",
+     "orphan": false,
+     "reads": 51,
+     "writes": 7
+    },
+    {
+     "data_refs": 0,
+     "field": "config",
+     "orphan": false,
+     "reads": 12,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "induction",
+     "orphan": false,
+     "reads": 7,
+     "writes": 0
+    },
+    {
+     "data_refs": 2,
+     "field": "source",
+     "orphan": false,
+     "reads": 7,
+     "writes": 16
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "entries": 7,
+   "line": 8,
+   "module": "load_tecdoc",
+   "name": "DB_CONFIG"
+  },
+  {
+   "entries": 10,
+   "line": 18,
+   "module": "load_tecdoc",
+   "name": "TABLES"
+  },
+  {
+   "entries": 7,
+   "line": 8,
+   "module": "setup_tecdoc_db",
+   "name": "DB_CONFIG"
+  },
+  {
+   "entries": 10,
+   "line": 14,
+   "module": "setup_tecdoc_db",
+   "name": "TABLES"
+  },
+  {
+   "entries": 7,
+   "line": 26,
+   "module": "tools.backfill_cylinder_count",
+   "name": "DIESEL_MARKERS"
+  },
+  {
+   "entries": 9,
+   "line": 32,
+   "module": "tools.build_vds_map",
+   "name": "FIELD_NAMES"
+  },
+  {
+   "entries": 4,
+   "line": 53,
+   "module": "tools.build_vref_db",
+   "name": "ERA_BUCKETS"
+  },
+  {
+   "entries": 10,
+   "line": 73,
+   "module": "tools.build_vref_db",
+   "name": "TECDOC_PETROL_RUSSIAN"
+  },
+  {
+   "entries": 7,
+   "line": 82,
+   "module": "tools.build_vref_db",
+   "name": "CSV_PETROL_CODES"
+  },
+  {
+   "entries": 5,
+   "line": 264,
+   "module": "tools.build_vref_db",
+   "name": "_ENGINE_CONSTRUCTION_MAP"
+  },
+  {
+   "entries": 5,
+   "line": 271,
+   "module": "tools.build_vref_db",
+   "name": "_CHARGE_TYPE_MAP"
+  },
+  {
+   "entries": 4,
+   "line": 278,
+   "module": "tools.build_vref_db",
+   "name": "_FUEL_MIXTURE_MAP"
+  },
+  {
+   "entries": 41,
+   "line": 24,
+   "module": "tools.build_years_csv",
+   "name": "SAE_J853_CYCLE"
+  },
+  {
+   "entries": 3,
+   "line": 33,
+   "module": "tools.build_years_csv",
+   "name": "ERA_BUCKETS"
+  },
+  {
+   "entries": 3,
+   "line": 28,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "OPSI_FILES"
+  },
+  {
+   "entries": 8,
+   "line": 35,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "TARGET_WMI_PREFIXES"
+  },
+  {
+   "entries": 19,
+   "line": 41,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "DIESEL_CODES"
+  },
+  {
+   "entries": 8,
+   "line": 48,
+   "module": "tools.extract_opsi_engine_codes",
+   "name": "WMI_TO_BRAND"
+  },
+  {
+   "entries": 5,
+   "line": 36,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "TABLES"
+  },
+  {
+   "entries": 4,
+   "line": 40,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "BRAND_ALIASES"
+  },
+  {
+   "entries": 5,
+   "line": 49,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "PORT_INJECTION"
+  },
+  {
+   "entries": 4,
+   "line": 55,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "CARBURETTOR"
+  },
+  {
+   "entries": 5,
+   "line": 58,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "TURBOCHARGED"
+  },
+  {
+   "entries": 5,
+   "line": 63,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "V_ENGINE"
+  },
+  {
+   "entries": 3,
+   "line": 64,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "NOT_V_ENGINE"
+  },
+  {
+   "entries": 4,
+   "line": 65,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "VALVETRAIN"
+  },
+  {
+   "entries": 9,
+   "line": 72,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "FIELDS"
+  },
+  {
+   "entries": 10,
+   "line": 76,
+   "module": "tools.extract_tecdoc_1q2019",
+   "name": "COLUMNS"
+  },
+  {
+   "entries": 9,
+   "line": 95,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "COLLISION_FIELDS"
+  },
+  {
+   "entries": 6,
+   "line": 99,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "EXTRACT_COLUMNS"
+  },
+  {
+   "entries": 5,
+   "line": 100,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "MAP_COLUMNS"
+  },
+  {
+   "entries": 3,
+   "line": 102,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "ALLOWED_STATUSES"
+  },
+  {
+   "entries": 7,
+   "line": 109,
+   "module": "tools.merge_tecdoc_extract",
+   "name": "SKIP_REASONS"
+  },
+  {
+   "entries": 16,
+   "line": 40,
+   "module": "tools.tecdoc_cyl_from_attributes",
+   "name": "DIESEL_CODES"
+  },
+  {
+   "entries": 16,
+   "line": 33,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "DIESEL_CODES"
+  },
+  {
+   "entries": 5,
+   "line": 40,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "TARGET_BRANDS"
+  },
+  {
+   "entries": 22,
+   "line": 71,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "MERC_FAMILIES"
+  },
+  {
+   "entries": 8,
+   "line": 116,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "PEUGEOT_FAMILIES"
+  },
+  {
+   "entries": 5,
+   "line": 139,
+   "module": "tools.tecdoc_cyl_from_codes",
+   "name": "BRAND_RULES"
+  },
+  {
+   "entries": 16,
+   "line": 42,
+   "module": "tools.tecdoc_cylinder_enricher",
+   "name": "DIESEL_CODES"
+  },
+  {
+   "entries": 19,
+   "line": 37,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "DIESEL_CODES"
+  },
+  {
+   "entries": 18,
+   "line": 44,
+   "module": "tools.tecdoc_engine_enricher",
+   "name": "BRAND_MAP"
+  },
+  {
+   "entries": 8,
+   "line": 72,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "TURBO_VALUES"
+  },
+  {
+   "entries": 4,
+   "line": 90,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "VALVETRAIN_MAP"
+  },
+  {
+   "entries": 25,
+   "line": 99,
+   "module": "tools.tecdoc_hardware_enricher",
+   "name": "VVT_KEYWORDS"
+  },
+  {
+   "entries": 3,
+   "line": 26,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "OPSI_FILES"
+  },
+  {
+   "entries": 7,
+   "line": 35,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "MYSQL_CFG"
+  },
+  {
+   "entries": 8,
+   "line": 47,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "TARGET_WMIS"
+  },
+  {
+   "entries": 8,
+   "line": 52,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "WMI_TO_BRAND"
+  },
+  {
+   "entries": 5,
+   "line": 64,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "BRAND_TO_MATCHCODE"
+  },
+  {
+   "entries": 19,
+   "line": 73,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "DIESEL_CODES"
+  },
+  {
+   "entries": 6,
+   "line": 80,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "PETROL_FUEL_VALUES"
+  },
+  {
+   "entries": 9,
+   "line": 93,
+   "module": "tools.tecdoc_ktype_bridge",
+   "name": "OUTPUT_COLUMNS"
+  },
+  {
+   "entries": 4,
+   "line": 23,
+   "module": "tools.vin_engine_number_report",
+   "name": "JUNK_PREFIX"
+  },
+  {
+   "entries": 5,
+   "line": 40,
+   "module": "vinlab",
+   "name": "__all__"
+  },
+  {
+   "entries": 5,
+   "line": 37,
+   "module": "vinlab.decoder",
+   "name": "__all__"
+  },
+  {
+   "entries": 23,
+   "line": 66,
+   "module": "vinlab.decoder",
+   "name": "_TRANSLITERATION"
+  },
+  {
+   "entries": 17,
+   "line": 72,
+   "module": "vinlab.decoder",
+   "name": "_WEIGHTS"
+  },
+  {
+   "entries": 12,
+   "line": 78,
+   "module": "vinlab.decoder",
+   "name": "_NON_PETROL_KEYWORDS"
+  },
+  {
+   "entries": 28,
+   "line": 86,
+   "module": "vinlab.decoder",
+   "name": "_EUROPEAN_COUNTRIES"
+  },
+  {
+   "entries": 3,
+   "line": 97,
+   "module": "vinlab.decoder",
+   "name": "_NON_NHTSA_COUNTRIES"
+  },
+  {
+   "entries": 3,
+   "line": 111,
+   "module": "vinlab.decoder",
+   "name": "_OPSI_CHECKSUM_CORRUPT_PREFIXES"
+  },
+  {
+   "entries": 14,
+   "line": 116,
+   "module": "vinlab.decoder",
+   "name": "_EURO_MAP"
+  },
+  {
+   "entries": 3,
+   "line": 130,
+   "module": "vinlab.decoder",
+   "name": "_YEAR_PASSTHROUGH"
+  },
+  {
+   "entries": 11,
+   "line": 139,
+   "module": "vinlab.decoder",
+   "name": "_TYPE_CODE_WMIS"
+  },
+  {
+   "entries": 12,
+   "line": 17,
+   "module": "vinlab.models",
+   "name": "__all__"
+  },
+  {
+   "entries": 12,
+   "line": 19,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_CONFIG_VOCAB"
+  },
+  {
+   "entries": 6,
+   "line": 177,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_TOYOTA_I4"
+  },
+  {
+   "entries": 3,
+   "line": 179,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_TOYOTA_V6"
+  },
+  {
+   "entries": 13,
+   "line": 219,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_MERCEDES_TABLE"
+  },
+  {
+   "entries": 7,
+   "line": 265,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_NISSAN_I4"
+  },
+  {
+   "entries": 4,
+   "line": 311,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_SUBARU_BOXER_4"
+  },
+  {
+   "entries": 8,
+   "line": 327,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_RENAULT_I4"
+  },
+  {
+   "entries": 21,
+   "line": 362,
+   "module": "vinlab.overlay.cylinder_heuristic",
+   "name": "_BRAND_DISPATCH"
+  },
+  {
+   "entries": 4,
+   "line": 8,
+   "module": "vinlab.overlay.stress_rpm",
+   "name": "__all__"
+  }
+ ],
+ "test_files": 40,
+ "test_only": [
+  "vinlab.models:VinDNA.to_json"
+ ]
+}

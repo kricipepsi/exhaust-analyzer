@@ -1,0 +1,628 @@
+{
+ "callers": {
+  "symptomlab.models:EngineState": [
+   "symptomlab.models:SymptomDNA.from_json",
+   "symptomlab.validator:SymptomValidator.validate"
+  ],
+  "symptomlab.models:EnvironmentalConditions": [
+   "symptomlab.models:SymptomDNA.from_json",
+   "symptomlab.validator:SymptomValidator.validate"
+  ],
+  "symptomlab.models:EnvironmentalConditions.to_json_payload": [
+   "symptomlab.models:EnvironmentalConditions.to_json"
+  ],
+  "symptomlab.models:LoadState": [
+   "symptomlab.models:SymptomDNA.from_json",
+   "symptomlab.validator:SymptomValidator.validate"
+  ],
+  "symptomlab.models:OccursDuring": [
+   "symptomlab.models:SymptomDNA.from_json",
+   "symptomlab.validator:SymptomValidator.validate"
+  ],
+  "symptomlab.models:SymptomDNA": [
+   "symptomlab.validator:SymptomValidator.validate"
+  ],
+  "symptomlab.models:SymptomDNA.to_json_payload": [
+   "symptomlab.models:SymptomDNA.to_json"
+  ],
+  "symptomlab.models:SymptomValidationError": [
+   "symptomlab.models:SymptomDNA.from_json",
+   "symptomlab.validator:SymptomValidator.validate"
+  ],
+  "symptomlab.validator:SymptomValidator": [
+   "symptomlab:_get_validator"
+  ],
+  "symptomlab:_get_validator": [
+   "symptomlab:resolve"
+  ]
+ },
+ "data_atoms": [
+  {
+   "bytes": 1374,
+   "file": "labs/symptomlab/symptomlab/data/allowed_combinations.yaml",
+   "loaders": [
+    "labs/symptomlab/symptomlab/__init__.py",
+    "labs/symptomlab/symptomlab/validator.py"
+   ]
+  }
+ ],
+ "dead": [],
+ "defs": {
+  "symptomlab.models:EngineState": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 23,
+   "fields": [],
+   "key": "symptomlab.models:EngineState",
+   "kind": "class",
+   "line": 20,
+   "loc": 4,
+   "module": "symptomlab.models",
+   "name": "EngineState",
+   "refs_runtime": 3,
+   "refs_tests": 13,
+   "short": "EngineState",
+   "taud": []
+  },
+  "symptomlab.models:EnvironmentalConditions": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 46,
+   "fields": [
+    "occurs_during",
+    "engine_state",
+    "load_state"
+   ],
+   "key": "symptomlab.models:EnvironmentalConditions",
+   "kind": "class",
+   "line": 34,
+   "loc": 13,
+   "module": "symptomlab.models",
+   "name": "EnvironmentalConditions",
+   "refs_runtime": 4,
+   "refs_tests": 8,
+   "short": "EnvironmentalConditions",
+   "taud": []
+  },
+  "symptomlab.models:EnvironmentalConditions.to_json": {
+   "branches": 0,
+   "callees": [
+    "symptomlab.models:EnvironmentalConditions.to_json_payload"
+   ],
+   "cls": "EnvironmentalConditions",
+   "decorated": false,
+   "end": 46,
+   "io": [],
+   "key": "symptomlab.models:EnvironmentalConditions.to_json",
+   "kind": "method",
+   "line": 44,
+   "loc": 3,
+   "module": "symptomlab.models",
+   "name": "EnvironmentalConditions.to_json",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 3,
+   "short": "to_json",
+   "taud": []
+  },
+  "symptomlab.models:EnvironmentalConditions.to_json_payload": {
+   "branches": 0,
+   "callees": [],
+   "cls": "EnvironmentalConditions",
+   "decorated": false,
+   "end": 42,
+   "io": [],
+   "key": "symptomlab.models:EnvironmentalConditions.to_json_payload",
+   "kind": "method",
+   "line": 39,
+   "loc": 4,
+   "module": "symptomlab.models",
+   "name": "EnvironmentalConditions.to_json_payload",
+   "pure": true,
+   "refs_runtime": 21,
+   "refs_tests": 48,
+   "short": "to_json_payload",
+   "taud": []
+  },
+  "symptomlab.models:LoadState": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 30,
+   "fields": [],
+   "key": "symptomlab.models:LoadState",
+   "kind": "class",
+   "line": 26,
+   "loc": 5,
+   "module": "symptomlab.models",
+   "name": "LoadState",
+   "refs_runtime": 4,
+   "refs_tests": 16,
+   "short": "LoadState",
+   "taud": []
+  },
+  "symptomlab.models:OccursDuring": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 17,
+   "fields": [],
+   "key": "symptomlab.models:OccursDuring",
+   "kind": "class",
+   "line": 13,
+   "loc": 5,
+   "module": "symptomlab.models",
+   "name": "OccursDuring",
+   "refs_runtime": 3,
+   "refs_tests": 19,
+   "short": "OccursDuring",
+   "taud": []
+  },
+  "symptomlab.models:SymptomDNA": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 111,
+   "fields": [
+    "tier_1_primary_symptom",
+    "tier_2_subfield_filter",
+    "environmental_conditions",
+    "free_text_notes"
+   ],
+   "key": "symptomlab.models:SymptomDNA",
+   "kind": "class",
+   "line": 50,
+   "loc": 62,
+   "module": "symptomlab.models",
+   "name": "SymptomDNA",
+   "refs_runtime": 7,
+   "refs_tests": 32,
+   "short": "SymptomDNA",
+   "taud": []
+  },
+  "symptomlab.models:SymptomDNA.from_json": {
+   "branches": 3,
+   "callees": [
+    "symptomlab.models:EngineState",
+    "symptomlab.models:EnvironmentalConditions",
+    "symptomlab.models:LoadState",
+    "symptomlab.models:OccursDuring",
+    "symptomlab.models:SymptomValidationError"
+   ],
+   "cls": "SymptomDNA",
+   "decorated": true,
+   "end": 111,
+   "io": [],
+   "key": "symptomlab.models:SymptomDNA.from_json",
+   "kind": "method",
+   "line": 79,
+   "loc": 33,
+   "module": "symptomlab.models",
+   "name": "SymptomDNA.from_json",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 41,
+   "short": "from_json",
+   "taud": []
+  },
+  "symptomlab.models:SymptomDNA.to_json": {
+   "branches": 0,
+   "callees": [
+    "symptomlab.models:SymptomDNA.to_json_payload"
+   ],
+   "cls": "SymptomDNA",
+   "decorated": false,
+   "end": 76,
+   "io": [],
+   "key": "symptomlab.models:SymptomDNA.to_json",
+   "kind": "method",
+   "line": 74,
+   "loc": 3,
+   "module": "symptomlab.models",
+   "name": "SymptomDNA.to_json",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 3,
+   "short": "to_json",
+   "taud": []
+  },
+  "symptomlab.models:SymptomDNA.to_json_payload": {
+   "branches": 0,
+   "callees": [],
+   "cls": "SymptomDNA",
+   "decorated": false,
+   "end": 72,
+   "io": [],
+   "key": "symptomlab.models:SymptomDNA.to_json_payload",
+   "kind": "method",
+   "line": 65,
+   "loc": 8,
+   "module": "symptomlab.models",
+   "name": "SymptomDNA.to_json_payload",
+   "pure": true,
+   "refs_runtime": 20,
+   "refs_tests": 48,
+   "short": "to_json_payload",
+   "taud": []
+  },
+  "symptomlab.models:SymptomValidationError": {
+   "bases": [
+    "ValueError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 10,
+   "fields": [],
+   "key": "symptomlab.models:SymptomValidationError",
+   "kind": "class",
+   "line": 8,
+   "loc": 3,
+   "module": "symptomlab.models",
+   "name": "SymptomValidationError",
+   "refs_runtime": 11,
+   "refs_tests": 28,
+   "short": "SymptomValidationError",
+   "taud": []
+  },
+  "symptomlab.validator:SymptomValidator": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 103,
+   "fields": [],
+   "key": "symptomlab.validator:SymptomValidator",
+   "kind": "class",
+   "line": 16,
+   "loc": 88,
+   "module": "symptomlab.validator",
+   "name": "SymptomValidator",
+   "refs_runtime": 2,
+   "refs_tests": 19,
+   "short": "SymptomValidator",
+   "taud": []
+  },
+  "symptomlab.validator:SymptomValidator.__init__": {
+   "branches": 3,
+   "callees": [],
+   "cls": "SymptomValidator",
+   "decorated": false,
+   "end": 40,
+   "io": [
+    ".safe_load",
+    "open"
+   ],
+   "key": "symptomlab.validator:SymptomValidator.__init__",
+   "kind": "method",
+   "line": 19,
+   "loc": 22,
+   "module": "symptomlab.validator",
+   "name": "SymptomValidator.__init__",
+   "pure": false,
+   "refs_runtime": 35,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "symptomlab.validator:SymptomValidator.validate": {
+   "branches": 7,
+   "callees": [
+    "symptomlab.models:EngineState",
+    "symptomlab.models:EnvironmentalConditions",
+    "symptomlab.models:LoadState",
+    "symptomlab.models:OccursDuring",
+    "symptomlab.models:SymptomDNA",
+    "symptomlab.models:SymptomValidationError"
+   ],
+   "cls": "SymptomValidator",
+   "decorated": false,
+   "end": 103,
+   "io": [],
+   "key": "symptomlab.validator:SymptomValidator.validate",
+   "kind": "method",
+   "line": 42,
+   "loc": 62,
+   "module": "symptomlab.validator",
+   "name": "SymptomValidator.validate",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 16,
+   "short": "validate",
+   "taud": []
+  },
+  "symptomlab:_get_validator": {
+   "branches": 0,
+   "callees": [
+    "symptomlab.validator:SymptomValidator"
+   ],
+   "cls": null,
+   "decorated": true,
+   "end": 15,
+   "io": [],
+   "key": "symptomlab:_get_validator",
+   "kind": "function",
+   "line": 13,
+   "loc": 3,
+   "module": "symptomlab",
+   "name": "_get_validator",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 6,
+   "short": "_get_validator",
+   "taud": []
+  },
+  "symptomlab:resolve": {
+   "branches": 1,
+   "callees": [
+    "symptomlab:_get_validator"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 51,
+   "io": [],
+   "key": "symptomlab:resolve",
+   "kind": "function",
+   "line": 18,
+   "loc": 34,
+   "module": "symptomlab",
+   "name": "resolve",
+   "pure": true,
+   "refs_runtime": 439,
+   "refs_tests": 171,
+   "short": "resolve",
+   "taud": []
+  }
+ },
+ "dep_rows": [],
+ "doc_drift": [],
+ "docs_read": [
+  "labs/symptomlab/README.md",
+  "labs/symptomlab/docs/ADR_SymptomLab.md",
+  "labs/symptomlab/docs/BDD_SymptomLab.md",
+  "labs/symptomlab/docs/DLD_SymptomLab.md",
+  "labs/symptomlab/docs/HLD_SymptomLab.md",
+  "labs/symptomlab/docs/LLD_SymptomLab.md",
+  "labs/symptomlab/docs/PRD_SymptomLab.md",
+  "labs/symptomlab/docs/SYMPTOM_VOCABULARY.md"
+ ],
+ "isolation_violations": [],
+ "lab": "symptomlab",
+ "module_edges": [
+  [
+   "symptomlab",
+   "symptomlab.models"
+  ],
+  [
+   "symptomlab",
+   "symptomlab.validator"
+  ],
+  [
+   "symptomlab.validator",
+   "symptomlab.models"
+  ]
+ ],
+ "modules": {
+  "symptomlab": {
+   "defs": [
+    "symptomlab:_get_validator",
+    "symptomlab:resolve"
+   ],
+   "file": "labs/symptomlab/symptomlab/__init__.py",
+   "kind": "runtime",
+   "loc": 60,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "symptomlab.models": {
+   "defs": [
+    "symptomlab.models:SymptomValidationError",
+    "symptomlab.models:OccursDuring",
+    "symptomlab.models:EngineState",
+    "symptomlab.models:LoadState",
+    "symptomlab.models:EnvironmentalConditions",
+    "symptomlab.models:EnvironmentalConditions.to_json_payload",
+    "symptomlab.models:EnvironmentalConditions.to_json",
+    "symptomlab.models:SymptomDNA",
+    "symptomlab.models:SymptomDNA.to_json_payload",
+    "symptomlab.models:SymptomDNA.to_json",
+    "symptomlab.models:SymptomDNA.from_json"
+   ],
+   "file": "labs/symptomlab/symptomlab/models.py",
+   "kind": "runtime",
+   "loc": 111,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "symptomlab.validator": {
+   "defs": [
+    "symptomlab.validator:SymptomValidator",
+    "symptomlab.validator:SymptomValidator.__init__",
+    "symptomlab.validator:SymptomValidator.validate"
+   ],
+   "file": "labs/symptomlab/symptomlab/validator.py",
+   "kind": "runtime",
+   "loc": 103,
+   "parse_error": false,
+   "taud_markers": 0
+  }
+ },
+ "outbound_imports": {
+  "__future__": 2,
+  "dataclasses": 1,
+  "enum": 1,
+  "functools": 1,
+  "json": 2,
+  "pathlib": 2,
+  "typing": 1,
+  "yaml": 1
+ },
+ "packages": [
+  "symptomlab"
+ ],
+ "public_surface": {
+  "symptomlab.models:EngineState": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py",
+    "labs/dnalab/tests/unit/test_vehicledna_roundtrip.py"
+   ],
+   "missing": false
+  },
+  "symptomlab.models:EnvironmentalConditions": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "symptomlab.models:LoadState": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py",
+    "labs/dnalab/tests/unit/test_models.py",
+    "labs/dnalab/tests/unit/test_vehicledna_roundtrip.py"
+   ],
+   "missing": false
+  },
+  "symptomlab.models:OccursDuring": {
+   "importers": [
+    "labs/dnalab/tests/conftest.py",
+    "labs/dnalab/tests/unit/test_vehicledna_roundtrip.py"
+   ],
+   "missing": false
+  },
+  "symptomlab.models:SymptomDNA": {
+   "importers": [
+    "audit/scratch/C6/test_c6_probes.py",
+    "labs/dnalab/dnalab/models.py",
+    "labs/dnalab/tests/conftest.py"
+   ],
+   "missing": false
+  },
+  "symptomlab.models:SymptomValidationError": {
+   "importers": [
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "symptomlab.validator:SymptomValidationError": {
+   "importers": [
+    "labs/dnalab/dnalab/assembly.py",
+    "labs/dnalab/tests/unit/test_assembly.py",
+    "labs/dnalab/tests/unit/test_assembly_integration.py"
+   ],
+   "missing": false
+  },
+  "symptomlab:SymptomValidationError": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1a_inputs.py",
+    "apps/wired/wired/composition.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "symptomlab:_DEFAULT_ALLOWED_PATH": {
+   "importers": [
+    "audit/recheck_20261213/probes_C5_C6/F-C6-11.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "symptomlab:_get_validator": {
+   "importers": [
+    "audit/recheck_20261213/probes_C5_C6/F-C6-11.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "symptomlab:resolve": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/scratch/C6/test_c6_probes.py",
+    "labs/dnalab/dnalab/assembly.py"
+   ],
+   "missing": false
+  }
+ },
+ "rules": [],
+ "schemas": [
+  {
+   "bases": [],
+   "class": "symptomlab.models:EnvironmentalConditions",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "occurs_during",
+     "orphan": false,
+     "reads": 8,
+     "writes": 4
+    },
+    {
+     "data_refs": 0,
+     "field": "engine_state",
+     "orphan": false,
+     "reads": 21,
+     "writes": 11
+    },
+    {
+     "data_refs": 0,
+     "field": "load_state",
+     "orphan": false,
+     "reads": 4,
+     "writes": 4
+    }
+   ]
+  },
+  {
+   "bases": [],
+   "class": "symptomlab.models:SymptomDNA",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "tier_1_primary_symptom",
+     "orphan": false,
+     "reads": 2,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "tier_2_subfield_filter",
+     "orphan": false,
+     "reads": 2,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "environmental_conditions",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "free_text_notes",
+     "orphan": false,
+     "reads": 2,
+     "writes": 3
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "entries": 5,
+   "line": 54,
+   "module": "symptomlab",
+   "name": "__all__"
+  }
+ ],
+ "test_files": 10,
+ "test_only": [
+  "symptomlab.models:EnvironmentalConditions.to_json",
+  "symptomlab.models:SymptomDNA.to_json"
+ ]
+}

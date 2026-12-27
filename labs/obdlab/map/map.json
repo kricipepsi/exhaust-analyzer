@@ -1,0 +1,2264 @@
+{
+ "callers": {
+  "obdlab.core.analytics_preconditions:AnalyticsPreconditions": [
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__"
+  ],
+  "obdlab.core.exceptions:PIDValidationError": [
+   "obdlab.core.o2_normalizer:O2Normalizer._narrowband_to_lambda",
+   "obdlab.core.o2_normalizer:O2Normalizer._wideband_nb_sim_to_lambda",
+   "obdlab.core.o2_normalizer:O2Normalizer._wideband_passthrough",
+   "obdlab.core.o2_normalizer:O2Normalizer.normalize",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._check_dna_rpm",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._enforce_bank2_contract",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_and_map_fuel_system_status",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_number_of_banks",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts",
+   "obdlab.core.pid_ingestion_validator:_require_finite_number",
+   "obdlab.core.pid_ingestion_validator:_require_integral",
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate",
+   "obdlab.core.trim_vector_aggregator:TrimVectorAggregator.aggregate",
+   "obdlab.core.trim_vector_aggregator:_safe_float"
+  ],
+  "obdlab.core.exceptions:SemanticConsistencyError": [
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4"
+  ],
+  "obdlab.core.o2_normalizer:O2Normalizer": [
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__"
+  ],
+  "obdlab.core.o2_normalizer:O2Normalizer._narrowband_to_lambda": [
+   "obdlab.core.o2_normalizer:O2Normalizer.normalize"
+  ],
+  "obdlab.core.o2_normalizer:O2Normalizer._wideband_nb_sim_to_lambda": [
+   "obdlab.core.o2_normalizer:O2Normalizer.normalize"
+  ],
+  "obdlab.core.o2_normalizer:O2Normalizer._wideband_passthrough": [
+   "obdlab.core.o2_normalizer:O2Normalizer.normalize"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator": [
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._check_dna_rpm": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._enforce_bank2_contract": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_and_map_fuel_system_status": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_number_of_banks": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert"
+  ],
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert"
+  ],
+  "obdlab.core.pid_ingestion_validator:_is_bool": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_number_of_banks",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts"
+  ],
+  "obdlab.core.pid_ingestion_validator:_require_finite_number": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds",
+   "obdlab.core.trim_vector_aggregator:_safe_float"
+  ],
+  "obdlab.core.pid_ingestion_validator:_require_integral": [
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts"
+  ],
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker": [
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__"
+  ],
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status": [
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2"
+  ],
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1": [
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate"
+  ],
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2": [
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate"
+  ],
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4": [
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate"
+  ],
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate": [
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate"
+  ],
+  "obdlab.core.state_bucketing:_condition_matches": [
+   "obdlab.core.state_bucketing:_rule_matches",
+   "obdlab.core.state_bucketing:compute_bucket"
+  ],
+  "obdlab.core.state_bucketing:_load_rules": [
+   "obdlab.core.state_bucketing:compute_bucket"
+  ],
+  "obdlab.core.state_bucketing:_rule_matches": [
+   "obdlab.core.state_bucketing:compute_bucket"
+  ],
+  "obdlab.core.state_bucketing:compute_bucket": [
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate"
+  ],
+  "obdlab.core.trim_vector_aggregator:TrimVectorAggregator.aggregate": [
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate"
+  ],
+  "obdlab.core.trim_vector_aggregator:_safe_float": [
+   "obdlab.core.trim_vector_aggregator:TrimVectorAggregator.aggregate"
+  ],
+  "obdlab.schemas.payload:OBDLivePayload": [
+   "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate"
+  ],
+  "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire": [
+   "obdlab.core.analytics_preconditions:AnalyticsPreconditions.evaluate",
+   "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_and_map_fuel_system_status",
+   "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status"
+  ],
+  "obdlab.schemas.vocabulary:RpmStateBucket": [
+   "obdlab.core.state_bucketing:compute_bucket"
+  ]
+ },
+ "data_atoms": [
+  {
+   "bytes": 1535,
+   "file": "labs/obdlab/obdlab/config/obd_translation_rules.yaml",
+   "loaders": [
+    "labs/obdlab/obdlab/core/sensor_signal_translator.py",
+    "labs/obdlab/obdlab/core/state_bucketing.py"
+   ]
+  },
+  {
+   "bytes": 2259,
+   "file": "labs/obdlab/obdlab/config/physical_sensor_bounds.json",
+   "loaders": [
+    "labs/obdlab/obdlab/core/exceptions.py",
+    "labs/obdlab/obdlab/core/semantic_consistency_checker.py",
+    "labs/obdlab/obdlab/core/sensor_signal_translator.py",
+    "audit/logic_20261213/probes/T-AUD-674/D11.py",
+    "audit/logic_20261213/probes/T-AUD-674/D9.py",
+    "audit/recheck_20261213/probes_D1/F-D1-5.py",
+    "audit/recheck_20261213/probes_D1/F-D1-6.py"
+   ],
+   "top_entries": 3
+  }
+ ],
+ "dead": [],
+ "defs": {
+  "obdlab.core.analytics_preconditions:AnalyticsPreconditions": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 107,
+   "fields": [],
+   "key": "obdlab.core.analytics_preconditions:AnalyticsPreconditions",
+   "kind": "class",
+   "line": 42,
+   "loc": 66,
+   "module": "obdlab.core.analytics_preconditions",
+   "name": "AnalyticsPreconditions",
+   "refs_runtime": 3,
+   "refs_tests": 36,
+   "short": "AnalyticsPreconditions",
+   "taud": []
+  },
+  "obdlab.core.analytics_preconditions:AnalyticsPreconditions.evaluate": {
+   "branches": 13,
+   "callees": [
+    "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire"
+   ],
+   "cls": "AnalyticsPreconditions",
+   "decorated": true,
+   "end": 107,
+   "io": [],
+   "key": "obdlab.core.analytics_preconditions:AnalyticsPreconditions.evaluate",
+   "kind": "method",
+   "line": 50,
+   "loc": 58,
+   "module": "obdlab.core.analytics_preconditions",
+   "name": "AnalyticsPreconditions.evaluate",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 58,
+   "short": "evaluate",
+   "taud": []
+  },
+  "obdlab.core.exceptions:ObdLabError": {
+   "bases": [
+    "Exception"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 5,
+   "fields": [],
+   "key": "obdlab.core.exceptions:ObdLabError",
+   "kind": "class",
+   "line": 4,
+   "loc": 2,
+   "module": "obdlab.core.exceptions",
+   "name": "ObdLabError",
+   "refs_runtime": 3,
+   "refs_tests": 1,
+   "short": "ObdLabError",
+   "taud": []
+  },
+  "obdlab.core.exceptions:PIDValidationError": {
+   "bases": [
+    "ObdLabError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 9,
+   "fields": [],
+   "key": "obdlab.core.exceptions:PIDValidationError",
+   "kind": "class",
+   "line": 8,
+   "loc": 2,
+   "module": "obdlab.core.exceptions",
+   "name": "PIDValidationError",
+   "refs_runtime": 48,
+   "refs_tests": 65,
+   "short": "PIDValidationError",
+   "taud": []
+  },
+  "obdlab.core.exceptions:SemanticConsistencyError": {
+   "bases": [
+    "ObdLabError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 16,
+   "fields": [],
+   "key": "obdlab.core.exceptions:SemanticConsistencyError",
+   "kind": "class",
+   "line": 12,
+   "loc": 5,
+   "module": "obdlab.core.exceptions",
+   "name": "SemanticConsistencyError",
+   "refs_runtime": 5,
+   "refs_tests": 10,
+   "short": "SemanticConsistencyError",
+   "taud": []
+  },
+  "obdlab.core.o2_normalizer:O2Normalizer": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 220,
+   "fields": [],
+   "key": "obdlab.core.o2_normalizer:O2Normalizer",
+   "kind": "class",
+   "line": 42,
+   "loc": 179,
+   "module": "obdlab.core.o2_normalizer",
+   "name": "O2Normalizer",
+   "refs_runtime": 5,
+   "refs_tests": 5,
+   "short": "O2Normalizer",
+   "taud": [
+    "T-AUD-107",
+    "T-AUD-674",
+    "T-AUD-812"
+   ]
+  },
+  "obdlab.core.o2_normalizer:O2Normalizer._narrowband_to_lambda": {
+   "branches": 10,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError"
+   ],
+   "cls": "O2Normalizer",
+   "decorated": false,
+   "end": 137,
+   "io": [
+    ".info"
+   ],
+   "key": "obdlab.core.o2_normalizer:O2Normalizer._narrowband_to_lambda",
+   "kind": "method",
+   "line": 94,
+   "loc": 44,
+   "module": "obdlab.core.o2_normalizer",
+   "name": "O2Normalizer._narrowband_to_lambda",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 3,
+   "short": "_narrowband_to_lambda",
+   "taud": [
+    "T-AUD-107",
+    "T-AUD-674",
+    "T-AUD-812"
+   ]
+  },
+  "obdlab.core.o2_normalizer:O2Normalizer._wideband_nb_sim_to_lambda": {
+   "branches": 10,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError"
+   ],
+   "cls": "O2Normalizer",
+   "decorated": false,
+   "end": 220,
+   "io": [
+    ".info"
+   ],
+   "key": "obdlab.core.o2_normalizer:O2Normalizer._wideband_nb_sim_to_lambda",
+   "kind": "method",
+   "line": 173,
+   "loc": 48,
+   "module": "obdlab.core.o2_normalizer",
+   "name": "O2Normalizer._wideband_nb_sim_to_lambda",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 3,
+   "short": "_wideband_nb_sim_to_lambda",
+   "taud": [
+    "T-AUD-107",
+    "T-AUD-674",
+    "T-AUD-812"
+   ]
+  },
+  "obdlab.core.o2_normalizer:O2Normalizer._wideband_passthrough": {
+   "branches": 6,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError"
+   ],
+   "cls": "O2Normalizer",
+   "decorated": false,
+   "end": 167,
+   "io": [],
+   "key": "obdlab.core.o2_normalizer:O2Normalizer._wideband_passthrough",
+   "kind": "method",
+   "line": 143,
+   "loc": 25,
+   "module": "obdlab.core.o2_normalizer",
+   "name": "O2Normalizer._wideband_passthrough",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_wideband_passthrough",
+   "taud": [
+    "T-AUD-107"
+   ]
+  },
+  "obdlab.core.o2_normalizer:O2Normalizer.normalize": {
+   "branches": 5,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.o2_normalizer:O2Normalizer._narrowband_to_lambda",
+    "obdlab.core.o2_normalizer:O2Normalizer._wideband_nb_sim_to_lambda",
+    "obdlab.core.o2_normalizer:O2Normalizer._wideband_passthrough"
+   ],
+   "cls": "O2Normalizer",
+   "decorated": false,
+   "end": 88,
+   "io": [
+    ".info"
+   ],
+   "key": "obdlab.core.o2_normalizer:O2Normalizer.normalize",
+   "kind": "method",
+   "line": 48,
+   "loc": 41,
+   "module": "obdlab.core.o2_normalizer",
+   "name": "O2Normalizer.normalize",
+   "pure": false,
+   "refs_runtime": 7,
+   "refs_tests": 21,
+   "short": "normalize",
+   "taud": []
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 316,
+   "fields": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator",
+   "kind": "class",
+   "line": 54,
+   "loc": 263,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator",
+   "refs_runtime": 5,
+   "refs_tests": 13,
+   "short": "PIDIngestionValidator",
+   "taud": [
+    "T-AUD-113",
+    "T-AUD-114"
+   ]
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.__init__": {
+   "branches": 0,
+   "callees": [],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 64,
+   "io": [
+    ".load",
+    "open"
+   ],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.__init__",
+   "kind": "method",
+   "line": 61,
+   "loc": 4,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator.__init__",
+   "pure": false,
+   "refs_runtime": 35,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._check_dna_rpm": {
+   "branches": 6,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 295,
+   "io": [
+    ".info"
+   ],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._check_dna_rpm",
+   "kind": "method",
+   "line": 263,
+   "loc": 33,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator._check_dna_rpm",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_check_dna_rpm",
+   "taud": []
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._enforce_bank2_contract": {
+   "branches": 3,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 316,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._enforce_bank2_contract",
+   "kind": "method",
+   "line": 301,
+   "loc": 16,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator._enforce_bank2_contract",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_enforce_bank2_contract",
+   "taud": []
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_and_map_fuel_system_status": {
+   "branches": 4,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 226,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_and_map_fuel_system_status",
+   "kind": "method",
+   "line": 207,
+   "loc": 20,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator._validate_and_map_fuel_system_status",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_validate_and_map_fuel_system_status",
+   "taud": []
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds": {
+   "branches": 7,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.pid_ingestion_validator:_require_finite_number",
+    "obdlab.core.pid_ingestion_validator:_require_integral"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 257,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds",
+   "kind": "method",
+   "line": 232,
+   "loc": 26,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator._validate_bounds",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_validate_bounds",
+   "taud": []
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector": {
+   "branches": 11,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.pid_ingestion_validator:_is_bool",
+    "obdlab.core.pid_ingestion_validator:_require_integral"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 153,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector",
+   "kind": "method",
+   "line": 100,
+   "loc": 54,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator._validate_ltft_cell_vector",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_validate_ltft_cell_vector",
+   "taud": [
+    "T-AUD-113"
+   ]
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_number_of_banks": {
+   "branches": 4,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.pid_ingestion_validator:_is_bool"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 98,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_number_of_banks",
+   "kind": "method",
+   "line": 86,
+   "loc": 13,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator._validate_number_of_banks",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_validate_number_of_banks",
+   "taud": [
+    "T-AUD-114"
+   ]
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts": {
+   "branches": 9,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.pid_ingestion_validator:_is_bool",
+    "obdlab.core.pid_ingestion_validator:_require_integral"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 205,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts",
+   "kind": "method",
+   "line": 155,
+   "loc": 51,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator._validate_per_cylinder_misfire_counts",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_validate_per_cylinder_misfire_counts",
+   "taud": [
+    "T-AUD-113"
+   ]
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert": {
+   "branches": 0,
+   "callees": [
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._check_dna_rpm",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._enforce_bank2_contract",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_and_map_fuel_system_status",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_number_of_banks",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts"
+   ],
+   "cls": "PIDIngestionValidator",
+   "decorated": false,
+   "end": 84,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert",
+   "kind": "method",
+   "line": 66,
+   "loc": 19,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "PIDIngestionValidator.validate_and_convert",
+   "pure": false,
+   "refs_runtime": 4,
+   "refs_tests": 53,
+   "short": "validate_and_convert",
+   "taud": []
+  },
+  "obdlab.core.pid_ingestion_validator:_is_bool": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 29,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:_is_bool",
+   "kind": "function",
+   "line": 23,
+   "loc": 7,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "_is_bool",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 0,
+   "short": "_is_bool",
+   "taud": [
+    "T-AUD-113"
+   ]
+  },
+  "obdlab.core.pid_ingestion_validator:_require_finite_number": {
+   "branches": 4,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 42,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:_require_finite_number",
+   "kind": "function",
+   "line": 32,
+   "loc": 11,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "_require_finite_number",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_require_finite_number",
+   "taud": [
+    "T-AUD-109",
+    "T-AUD-112"
+   ]
+  },
+  "obdlab.core.pid_ingestion_validator:_require_integral": {
+   "branches": 2,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 51,
+   "io": [],
+   "key": "obdlab.core.pid_ingestion_validator:_require_integral",
+   "kind": "function",
+   "line": 45,
+   "loc": 7,
+   "module": "obdlab.core.pid_ingestion_validator",
+   "name": "_require_integral",
+   "pure": true,
+   "refs_runtime": 4,
+   "refs_tests": 0,
+   "short": "_require_integral",
+   "taud": [
+    "T-AUD-674"
+   ]
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 162,
+   "fields": [],
+   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker",
+   "kind": "class",
+   "line": 27,
+   "loc": 136,
+   "module": "obdlab.core.semantic_consistency_checker",
+   "name": "SemanticConsistencyChecker",
+   "refs_runtime": 5,
+   "refs_tests": 8,
+   "short": "SemanticConsistencyChecker",
+   "taud": [
+    "T-AUD-841"
+   ]
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status": {
+   "branches": 1,
+   "callees": [
+    "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire"
+   ],
+   "cls": "SemanticConsistencyChecker",
+   "decorated": false,
+   "end": 162,
+   "io": [],
+   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status",
+   "kind": "method",
+   "line": 157,
+   "loc": 6,
+   "module": "obdlab.core.semantic_consistency_checker",
+   "name": "SemanticConsistencyChecker._get_fuel_status",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_get_fuel_status",
+   "taud": []
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1": {
+   "branches": 4,
+   "callees": [
+    "obdlab.core.exceptions:SemanticConsistencyError"
+   ],
+   "cls": "SemanticConsistencyChecker",
+   "decorated": false,
+   "end": 85,
+   "io": [],
+   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
+   "kind": "method",
+   "line": 69,
+   "loc": 17,
+   "module": "obdlab.core.semantic_consistency_checker",
+   "name": "SemanticConsistencyChecker._physics_gate_1",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_physics_gate_1",
+   "taud": []
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2": {
+   "branches": 5,
+   "callees": [
+    "obdlab.core.exceptions:SemanticConsistencyError",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status"
+   ],
+   "cls": "SemanticConsistencyChecker",
+   "decorated": false,
+   "end": 108,
+   "io": [],
+   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
+   "kind": "method",
+   "line": 91,
+   "loc": 18,
+   "module": "obdlab.core.semantic_consistency_checker",
+   "name": "SemanticConsistencyChecker._physics_gate_2",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_physics_gate_2",
+   "taud": []
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4": {
+   "branches": 4,
+   "callees": [
+    "obdlab.core.exceptions:SemanticConsistencyError"
+   ],
+   "cls": "SemanticConsistencyChecker",
+   "decorated": false,
+   "end": 129,
+   "io": [],
+   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4",
+   "kind": "method",
+   "line": 115,
+   "loc": 15,
+   "module": "obdlab.core.semantic_consistency_checker",
+   "name": "SemanticConsistencyChecker._physics_gate_4",
+   "pure": true,
+   "refs_runtime": 2,
+   "refs_tests": 1,
+   "short": "_physics_gate_4",
+   "taud": []
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate": {
+   "branches": 2,
+   "callees": [],
+   "cls": "SemanticConsistencyChecker",
+   "decorated": false,
+   "end": 151,
+   "io": [],
+   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate",
+   "kind": "method",
+   "line": 135,
+   "loc": 17,
+   "module": "obdlab.core.semantic_consistency_checker",
+   "name": "SemanticConsistencyChecker._thermal_gate",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_thermal_gate",
+   "taud": [
+    "T-AUD-841"
+   ]
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate": {
+   "branches": 0,
+   "callees": [
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate"
+   ],
+   "cls": "SemanticConsistencyChecker",
+   "decorated": false,
+   "end": 63,
+   "io": [],
+   "key": "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate",
+   "kind": "method",
+   "line": 34,
+   "loc": 30,
+   "module": "obdlab.core.semantic_consistency_checker",
+   "name": "SemanticConsistencyChecker.evaluate",
+   "pure": true,
+   "refs_runtime": 5,
+   "refs_tests": 58,
+   "short": "evaluate",
+   "taud": []
+  },
+  "obdlab.core.sensor_signal_translator:SensorSignalTranslator": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 165,
+   "fields": [],
+   "key": "obdlab.core.sensor_signal_translator:SensorSignalTranslator",
+   "kind": "class",
+   "line": 46,
+   "loc": 120,
+   "module": "obdlab.core.sensor_signal_translator",
+   "name": "SensorSignalTranslator",
+   "refs_runtime": 12,
+   "refs_tests": 18,
+   "short": "SensorSignalTranslator",
+   "taud": [
+    "T-AUD-674",
+    "T-AUD-845"
+   ]
+  },
+  "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__": {
+   "branches": 0,
+   "callees": [
+    "obdlab.core.analytics_preconditions:AnalyticsPreconditions",
+    "obdlab.core.o2_normalizer:O2Normalizer",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker"
+   ],
+   "cls": "SensorSignalTranslator",
+   "decorated": false,
+   "end": 57,
+   "io": [],
+   "key": "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__",
+   "kind": "method",
+   "line": 53,
+   "loc": 5,
+   "module": "obdlab.core.sensor_signal_translator",
+   "name": "SensorSignalTranslator.__init__",
+   "pure": true,
+   "refs_runtime": 35,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate": {
+   "branches": 7,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.state_bucketing:compute_bucket",
+    "obdlab.core.trim_vector_aggregator:TrimVectorAggregator.aggregate",
+    "obdlab.schemas.payload:OBDLivePayload"
+   ],
+   "cls": "SensorSignalTranslator",
+   "decorated": false,
+   "end": 165,
+   "io": [],
+   "key": "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate",
+   "kind": "method",
+   "line": 59,
+   "loc": 107,
+   "module": "obdlab.core.sensor_signal_translator",
+   "name": "SensorSignalTranslator.translate",
+   "pure": false,
+   "refs_runtime": 12,
+   "refs_tests": 57,
+   "short": "translate",
+   "taud": [
+    "T-AUD-674",
+    "T-AUD-845"
+   ]
+  },
+  "obdlab.core.state_bucketing:_condition_matches": {
+   "branches": 14,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 154,
+   "io": [
+    ".warning"
+   ],
+   "key": "obdlab.core.state_bucketing:_condition_matches",
+   "kind": "function",
+   "line": 113,
+   "loc": 42,
+   "module": "obdlab.core.state_bucketing",
+   "name": "_condition_matches",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_condition_matches",
+   "taud": []
+  },
+  "obdlab.core.state_bucketing:_load_rules": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 33,
+   "io": [
+    ".safe_load",
+    "global",
+    "open"
+   ],
+   "key": "obdlab.core.state_bucketing:_load_rules",
+   "kind": "function",
+   "line": 28,
+   "loc": 6,
+   "module": "obdlab.core.state_bucketing",
+   "name": "_load_rules",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_rules",
+   "taud": []
+  },
+  "obdlab.core.state_bucketing:_rule_matches": {
+   "branches": 2,
+   "callees": [
+    "obdlab.core.state_bucketing:_condition_matches"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 110,
+   "io": [],
+   "key": "obdlab.core.state_bucketing:_rule_matches",
+   "kind": "function",
+   "line": 101,
+   "loc": 10,
+   "module": "obdlab.core.state_bucketing",
+   "name": "_rule_matches",
+   "pure": false,
+   "refs_runtime": 2,
+   "refs_tests": 0,
+   "short": "_rule_matches",
+   "taud": []
+  },
+  "obdlab.core.state_bucketing:compute_bucket": {
+   "branches": 13,
+   "callees": [
+    "obdlab.core.state_bucketing:_condition_matches",
+    "obdlab.core.state_bucketing:_load_rules",
+    "obdlab.core.state_bucketing:_rule_matches",
+    "obdlab.schemas.vocabulary:RpmStateBucket"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 98,
+   "io": [
+    ".info"
+   ],
+   "key": "obdlab.core.state_bucketing:compute_bucket",
+   "kind": "function",
+   "line": 36,
+   "loc": 63,
+   "module": "obdlab.core.state_bucketing",
+   "name": "compute_bucket",
+   "pure": false,
+   "refs_runtime": 4,
+   "refs_tests": 16,
+   "short": "compute_bucket",
+   "taud": [
+    "T-AUD-841"
+   ]
+  },
+  "obdlab.core.trim_vector_aggregator:TrimVectorAggregator": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 63,
+   "fields": [],
+   "key": "obdlab.core.trim_vector_aggregator:TrimVectorAggregator",
+   "kind": "class",
+   "line": 17,
+   "loc": 47,
+   "module": "obdlab.core.trim_vector_aggregator",
+   "name": "TrimVectorAggregator",
+   "refs_runtime": 4,
+   "refs_tests": 10,
+   "short": "TrimVectorAggregator",
+   "taud": []
+  },
+  "obdlab.core.trim_vector_aggregator:TrimVectorAggregator.aggregate": {
+   "branches": 3,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.trim_vector_aggregator:_safe_float"
+   ],
+   "cls": "TrimVectorAggregator",
+   "decorated": true,
+   "end": 63,
+   "io": [],
+   "key": "obdlab.core.trim_vector_aggregator:TrimVectorAggregator.aggregate",
+   "kind": "method",
+   "line": 24,
+   "loc": 40,
+   "module": "obdlab.core.trim_vector_aggregator",
+   "name": "TrimVectorAggregator.aggregate",
+   "pure": true,
+   "refs_runtime": 12,
+   "refs_tests": 13,
+   "short": "aggregate",
+   "taud": []
+  },
+  "obdlab.core.trim_vector_aggregator:_safe_float": {
+   "branches": 1,
+   "callees": [
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.pid_ingestion_validator:_require_finite_number"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 73,
+   "io": [],
+   "key": "obdlab.core.trim_vector_aggregator:_safe_float",
+   "kind": "function",
+   "line": 66,
+   "loc": 8,
+   "module": "obdlab.core.trim_vector_aggregator",
+   "name": "_safe_float",
+   "pure": true,
+   "refs_runtime": 15,
+   "refs_tests": 0,
+   "short": "_safe_float",
+   "taud": []
+  },
+  "obdlab.schemas.dna_view:O2SensorType": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 21,
+   "fields": [],
+   "key": "obdlab.schemas.dna_view:O2SensorType",
+   "kind": "class",
+   "line": 13,
+   "loc": 9,
+   "module": "obdlab.schemas.dna_view",
+   "name": "O2SensorType",
+   "refs_runtime": 18,
+   "refs_tests": 40,
+   "short": "O2SensorType",
+   "taud": []
+  },
+  "obdlab.schemas.dna_view:ObdLabDnaView": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 50,
+   "fields": [
+    "rated_rpm",
+    "idle_rpm_low",
+    "idle_rpm_high",
+    "stress_idle_rpm_target",
+    "upstream_o2_type",
+    "confidence"
+   ],
+   "key": "obdlab.schemas.dna_view:ObdLabDnaView",
+   "kind": "class",
+   "line": 36,
+   "loc": 15,
+   "module": "obdlab.schemas.dna_view",
+   "name": "ObdLabDnaView",
+   "refs_runtime": 17,
+   "refs_tests": 31,
+   "short": "ObdLabDnaView",
+   "taud": []
+  },
+  "obdlab.schemas.dna_view:VinConfidence": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 33,
+   "fields": [],
+   "key": "obdlab.schemas.dna_view:VinConfidence",
+   "kind": "class",
+   "line": 24,
+   "loc": 10,
+   "module": "obdlab.schemas.dna_view",
+   "name": "VinConfidence",
+   "refs_runtime": 34,
+   "refs_tests": 81,
+   "short": "VinConfidence",
+   "taud": []
+  },
+  "obdlab.schemas.payload:OBDLivePayload": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 72,
+   "fields": [
+    "engine_warmed",
+    "rpm_state_bucket",
+    "engine_rpm",
+    "coolant_temp_c",
+    "mass_airflow_gps",
+    "shrtft1",
+    "longft1",
+    "shrtft2",
+    "longft2",
+    "total_trim_correction_delta",
+    "normalized_obd_lambda",
+    "o2_normalization_mode",
+    "trim_analytics_gate",
+    "fuel_system_status",
+    "freeze_frame_pids",
+    "control_module_voltage_v"
+   ],
+   "key": "obdlab.schemas.payload:OBDLivePayload",
+   "kind": "class",
+   "line": 19,
+   "loc": 54,
+   "module": "obdlab.schemas.payload",
+   "name": "OBDLivePayload",
+   "refs_runtime": 11,
+   "refs_tests": 42,
+   "short": "OBDLivePayload",
+   "taud": [
+    "T-AUD-24"
+   ]
+  },
+  "obdlab.schemas.vocabulary:FuelSystemStatus": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 81,
+   "fields": [],
+   "key": "obdlab.schemas.vocabulary:FuelSystemStatus",
+   "kind": "class",
+   "line": 53,
+   "loc": 29,
+   "module": "obdlab.schemas.vocabulary",
+   "name": "FuelSystemStatus",
+   "refs_runtime": 31,
+   "refs_tests": 83,
+   "short": "FuelSystemStatus",
+   "taud": []
+  },
+  "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire": {
+   "branches": 2,
+   "callees": [],
+   "cls": "FuelSystemStatus",
+   "decorated": true,
+   "end": 81,
+   "io": [],
+   "key": "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire",
+   "kind": "method",
+   "line": 65,
+   "loc": 17,
+   "module": "obdlab.schemas.vocabulary",
+   "name": "FuelSystemStatus.from_wire",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 0,
+   "short": "from_wire",
+   "taud": []
+  },
+  "obdlab.schemas.vocabulary:O2NormalizationMode": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 34,
+   "fields": [],
+   "key": "obdlab.schemas.vocabulary:O2NormalizationMode",
+   "kind": "class",
+   "line": 25,
+   "loc": 10,
+   "module": "obdlab.schemas.vocabulary",
+   "name": "O2NormalizationMode",
+   "refs_runtime": 20,
+   "refs_tests": 15,
+   "short": "O2NormalizationMode",
+   "taud": [
+    "T-AUD-706"
+   ]
+  },
+  "obdlab.schemas.vocabulary:RpmStateBucket": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 20,
+   "fields": [],
+   "key": "obdlab.schemas.vocabulary:RpmStateBucket",
+   "kind": "class",
+   "line": 11,
+   "loc": 10,
+   "module": "obdlab.schemas.vocabulary",
+   "name": "RpmStateBucket",
+   "refs_runtime": 24,
+   "refs_tests": 34,
+   "short": "RpmStateBucket",
+   "taud": []
+  },
+  "obdlab.schemas.vocabulary:TrimAnalyticsGate": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 50,
+   "fields": [],
+   "key": "obdlab.schemas.vocabulary:TrimAnalyticsGate",
+   "kind": "class",
+   "line": 37,
+   "loc": 14,
+   "module": "obdlab.schemas.vocabulary",
+   "name": "TrimAnalyticsGate",
+   "refs_runtime": 22,
+   "refs_tests": 50,
+   "short": "TrimAnalyticsGate",
+   "taud": [
+    "T-AUD-770"
+   ]
+  }
+ },
+ "dep_rows": [],
+ "doc_drift": [
+  {
+   "doc": "labs/obdlab/docs/ADR_OBDLab.md",
+   "line": 170,
+   "name": "dead_read"
+  },
+  {
+   "doc": "labs/obdlab/docs/ADR_OBDLab.md",
+   "line": 203,
+   "name": "AirMeteringStrategyError"
+  },
+  {
+   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
+   "line": 185,
+   "name": "ve_engine"
+  },
+  {
+   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
+   "line": 272,
+   "name": "_expected_ve"
+  },
+  {
+   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
+   "line": 283,
+   "name": "analytics_preconditions"
+  },
+  {
+   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
+   "line": 313,
+   "name": "LinearityAccumulator"
+  },
+  {
+   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
+   "line": 333,
+   "name": "LinearityAccumulator"
+  },
+  {
+   "doc": "labs/obdlab/docs/HLD_OBDLab.md",
+   "line": 132,
+   "name": "_ve_dual"
+  },
+  {
+   "doc": "labs/obdlab/docs/HLD_OBDLab.md",
+   "line": 133,
+   "name": "_ve_map_only"
+  },
+  {
+   "doc": "labs/obdlab/docs/HLD_OBDLab.md",
+   "line": 134,
+   "name": "_ve_maf_only"
+  },
+  {
+   "doc": "labs/obdlab/docs/HLD_OBDLab.md",
+   "line": 141,
+   "name": "_calc_ve_standard"
+  },
+  {
+   "doc": "labs/obdlab/docs/HLD_OBDLab.md",
+   "line": 232,
+   "name": "analytics_preconditions"
+  },
+  {
+   "doc": "labs/obdlab/docs/HLD_OBDLab.md",
+   "line": 232,
+   "name": "semantic_consistency_checker"
+  },
+  {
+   "doc": "labs/obdlab/docs/HLD_OBDLab.md",
+   "line": 233,
+   "name": "ve_engine"
+  },
+  {
+   "doc": "labs/obdlab/docs/LLD_OBDLab.md",
+   "line": 109,
+   "name": "dna_check_downgraded"
+  },
+  {
+   "doc": "labs/obdlab/docs/LLD_OBDLab.md",
+   "line": 287,
+   "name": "LinearityAccumulator"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 42,
+   "name": "map_idle"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 119,
+   "name": "upstream_o2_sensor_type"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 376,
+   "name": "fuel_trim_invalid"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 431,
+   "name": "perception_contradiction"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 528,
+   "name": "absolute_engine_load_pct"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 529,
+   "name": "iac_step"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 529,
+   "name": "iac_counts"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 530,
+   "name": "timing_advance_deg_btdc"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 531,
+   "name": "knock_retard_deg"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 533,
+   "name": "fuel_rail_pressure_kpa"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 534,
+   "name": "o2_sensor_voltage_b1s1"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 558,
+   "name": "timing_advance_deg_btdc"
+  },
+  {
+   "doc": "labs/obdlab/docs/OBD_VOCABULARY.md",
+   "line": 558,
+   "name": "knock_retard_deg"
+  },
+  {
+   "doc": "labs/obdlab/docs/PRD_OBDLab.md",
+   "line": 106,
+   "name": "LinearityAccumulator"
+  },
+  {
+   "doc": "labs/obdlab/docs/PRD_OBDLab.md",
+   "line": 224,
+   "name": "case_01"
+  },
+  {
+   "doc": "labs/obdlab/docs/PRD_OBDLab.md",
+   "line": 224,
+   "name": "case_06"
+  }
+ ],
+ "docs_read": [
+  "labs/obdlab/README.md",
+  "labs/obdlab/docs/ADR_OBDLab.md",
+  "labs/obdlab/docs/BDD_OBDLab.md",
+  "labs/obdlab/docs/DLD_OBDLab.md",
+  "labs/obdlab/docs/HLD_OBDLab.md",
+  "labs/obdlab/docs/LLD_OBDLab.md",
+  "labs/obdlab/docs/OBD_VOCABULARY.md",
+  "labs/obdlab/docs/PRD_OBDLab.md"
+ ],
+ "isolation_violations": [],
+ "lab": "obdlab",
+ "module_edges": [
+  [
+   "obdlab",
+   "obdlab.core.sensor_signal_translator"
+  ],
+  [
+   "obdlab",
+   "obdlab.schemas.payload"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.analytics_preconditions"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.exceptions"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.o2_normalizer"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.pid_ingestion_validator"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.semantic_consistency_checker"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.sensor_signal_translator"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.state_bucketing"
+  ],
+  [
+   "obdlab.core",
+   "obdlab.core.trim_vector_aggregator"
+  ],
+  [
+   "obdlab.core.analytics_preconditions",
+   "obdlab.schemas.vocabulary"
+  ],
+  [
+   "obdlab.core.o2_normalizer",
+   "obdlab.core.exceptions"
+  ],
+  [
+   "obdlab.core.o2_normalizer",
+   "obdlab.schemas.dna_view"
+  ],
+  [
+   "obdlab.core.o2_normalizer",
+   "obdlab.schemas.vocabulary"
+  ],
+  [
+   "obdlab.core.pid_ingestion_validator",
+   "obdlab.core.exceptions"
+  ],
+  [
+   "obdlab.core.pid_ingestion_validator",
+   "obdlab.schemas.dna_view"
+  ],
+  [
+   "obdlab.core.pid_ingestion_validator",
+   "obdlab.schemas.vocabulary"
+  ],
+  [
+   "obdlab.core.semantic_consistency_checker",
+   "obdlab.core.exceptions"
+  ],
+  [
+   "obdlab.core.semantic_consistency_checker",
+   "obdlab.schemas.dna_view"
+  ],
+  [
+   "obdlab.core.semantic_consistency_checker",
+   "obdlab.schemas.vocabulary"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.core.analytics_preconditions"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.core.exceptions"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.core.o2_normalizer"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.core.pid_ingestion_validator"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.core.semantic_consistency_checker"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.core.state_bucketing"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.core.trim_vector_aggregator"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.schemas.dna_view"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.schemas.payload"
+  ],
+  [
+   "obdlab.core.sensor_signal_translator",
+   "obdlab.schemas.vocabulary"
+  ],
+  [
+   "obdlab.core.state_bucketing",
+   "obdlab.schemas.dna_view"
+  ],
+  [
+   "obdlab.core.state_bucketing",
+   "obdlab.schemas.vocabulary"
+  ],
+  [
+   "obdlab.core.trim_vector_aggregator",
+   "obdlab.core.exceptions"
+  ],
+  [
+   "obdlab.core.trim_vector_aggregator",
+   "obdlab.core.pid_ingestion_validator"
+  ],
+  [
+   "obdlab.schemas",
+   "obdlab.schemas.dna_view"
+  ],
+  [
+   "obdlab.schemas",
+   "obdlab.schemas.payload"
+  ],
+  [
+   "obdlab.schemas",
+   "obdlab.schemas.vocabulary"
+  ],
+  [
+   "obdlab.schemas.payload",
+   "obdlab.schemas.vocabulary"
+  ]
+ ],
+ "modules": {
+  "obdlab": {
+   "defs": [],
+   "file": "labs/obdlab/obdlab/__init__.py",
+   "kind": "runtime",
+   "loc": 11,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "obdlab.core": {
+   "defs": [],
+   "file": "labs/obdlab/obdlab/core/__init__.py",
+   "kind": "runtime",
+   "loc": 27,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "obdlab.core.analytics_preconditions": {
+   "defs": [
+    "obdlab.core.analytics_preconditions:AnalyticsPreconditions",
+    "obdlab.core.analytics_preconditions:AnalyticsPreconditions.evaluate"
+   ],
+   "file": "labs/obdlab/obdlab/core/analytics_preconditions.py",
+   "kind": "runtime",
+   "loc": 107,
+   "parse_error": false,
+   "taud_markers": 2
+  },
+  "obdlab.core.exceptions": {
+   "defs": [
+    "obdlab.core.exceptions:ObdLabError",
+    "obdlab.core.exceptions:PIDValidationError",
+    "obdlab.core.exceptions:SemanticConsistencyError"
+   ],
+   "file": "labs/obdlab/obdlab/core/exceptions.py",
+   "kind": "runtime",
+   "loc": 17,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "obdlab.core.o2_normalizer": {
+   "defs": [
+    "obdlab.core.o2_normalizer:O2Normalizer",
+    "obdlab.core.o2_normalizer:O2Normalizer.normalize",
+    "obdlab.core.o2_normalizer:O2Normalizer._narrowband_to_lambda",
+    "obdlab.core.o2_normalizer:O2Normalizer._wideband_passthrough",
+    "obdlab.core.o2_normalizer:O2Normalizer._wideband_nb_sim_to_lambda"
+   ],
+   "file": "labs/obdlab/obdlab/core/o2_normalizer.py",
+   "kind": "runtime",
+   "loc": 220,
+   "parse_error": false,
+   "taud_markers": 4
+  },
+  "obdlab.core.pid_ingestion_validator": {
+   "defs": [
+    "obdlab.core.pid_ingestion_validator:_is_bool",
+    "obdlab.core.pid_ingestion_validator:_require_finite_number",
+    "obdlab.core.pid_ingestion_validator:_require_integral",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.__init__",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator.validate_and_convert",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_number_of_banks",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_ltft_cell_vector",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_per_cylinder_misfire_counts",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_and_map_fuel_system_status",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._validate_bounds",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._check_dna_rpm",
+    "obdlab.core.pid_ingestion_validator:PIDIngestionValidator._enforce_bank2_contract"
+   ],
+   "file": "labs/obdlab/obdlab/core/pid_ingestion_validator.py",
+   "kind": "runtime",
+   "loc": 316,
+   "parse_error": false,
+   "taud_markers": 6
+  },
+  "obdlab.core.semantic_consistency_checker": {
+   "defs": [
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker.evaluate",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_1",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_2",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._physics_gate_4",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._thermal_gate",
+    "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker._get_fuel_status"
+   ],
+   "file": "labs/obdlab/obdlab/core/semantic_consistency_checker.py",
+   "kind": "runtime",
+   "loc": 163,
+   "parse_error": false,
+   "taud_markers": 2
+  },
+  "obdlab.core.sensor_signal_translator": {
+   "defs": [
+    "obdlab.core.sensor_signal_translator:SensorSignalTranslator",
+    "obdlab.core.sensor_signal_translator:SensorSignalTranslator.__init__",
+    "obdlab.core.sensor_signal_translator:SensorSignalTranslator.translate"
+   ],
+   "file": "labs/obdlab/obdlab/core/sensor_signal_translator.py",
+   "kind": "runtime",
+   "loc": 165,
+   "parse_error": false,
+   "taud_markers": 2
+  },
+  "obdlab.core.state_bucketing": {
+   "defs": [
+    "obdlab.core.state_bucketing:_load_rules",
+    "obdlab.core.state_bucketing:compute_bucket",
+    "obdlab.core.state_bucketing:_rule_matches",
+    "obdlab.core.state_bucketing:_condition_matches"
+   ],
+   "file": "labs/obdlab/obdlab/core/state_bucketing.py",
+   "kind": "runtime",
+   "loc": 154,
+   "parse_error": false,
+   "taud_markers": 1
+  },
+  "obdlab.core.trim_vector_aggregator": {
+   "defs": [
+    "obdlab.core.trim_vector_aggregator:TrimVectorAggregator",
+    "obdlab.core.trim_vector_aggregator:TrimVectorAggregator.aggregate",
+    "obdlab.core.trim_vector_aggregator:_safe_float"
+   ],
+   "file": "labs/obdlab/obdlab/core/trim_vector_aggregator.py",
+   "kind": "runtime",
+   "loc": 73,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "obdlab.schemas": {
+   "defs": [],
+   "file": "labs/obdlab/obdlab/schemas/__init__.py",
+   "kind": "runtime",
+   "loc": 25,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "obdlab.schemas.dna_view": {
+   "defs": [
+    "obdlab.schemas.dna_view:O2SensorType",
+    "obdlab.schemas.dna_view:VinConfidence",
+    "obdlab.schemas.dna_view:ObdLabDnaView"
+   ],
+   "file": "labs/obdlab/obdlab/schemas/dna_view.py",
+   "kind": "runtime",
+   "loc": 50,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "obdlab.schemas.payload": {
+   "defs": [
+    "obdlab.schemas.payload:OBDLivePayload"
+   ],
+   "file": "labs/obdlab/obdlab/schemas/payload.py",
+   "kind": "runtime",
+   "loc": 73,
+   "parse_error": false,
+   "taud_markers": 5
+  },
+  "obdlab.schemas.vocabulary": {
+   "defs": [
+    "obdlab.schemas.vocabulary:RpmStateBucket",
+    "obdlab.schemas.vocabulary:O2NormalizationMode",
+    "obdlab.schemas.vocabulary:TrimAnalyticsGate",
+    "obdlab.schemas.vocabulary:FuelSystemStatus",
+    "obdlab.schemas.vocabulary:FuelSystemStatus.from_wire"
+   ],
+   "file": "labs/obdlab/obdlab/schemas/vocabulary.py",
+   "kind": "runtime",
+   "loc": 81,
+   "parse_error": false,
+   "taud_markers": 2
+  }
+ },
+ "outbound_imports": {
+  "enum": 2,
+  "json": 1,
+  "logging": 7,
+  "math": 2,
+  "pathlib": 3,
+  "pydantic": 2,
+  "typing": 7,
+  "yaml": 1
+ },
+ "packages": [
+  "obdlab"
+ ],
+ "public_surface": {
+  "obdlab.core.analytics_preconditions:AnalyticsPreconditions": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D8.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.analytics_preconditions:O2_FAULT_DTCS": {
+   "importers": [
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.exceptions:PIDValidationError": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D10.py",
+    "audit/logic_20261213/probes/T-AUD-674/D11.py",
+    "audit/logic_20261213/probes/T-AUD-674/D12.py",
+    "audit/logic_20261213/probes/T-AUD-674/D13.py",
+    "audit/logic_20261213/probes/T-AUD-674/D16.py",
+    "audit/logic_20261213/probes/T-AUD-674/D3.py",
+    "audit/scratch/C3/test_c3_probes.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.exceptions:SemanticConsistencyError": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D15.py",
+    "audit/scratch/C3/test_c3_probes.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.maf_linearity:calculate_sensor_error_delta": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D14.py"
+   ],
+   "missing": true
+  },
+  "obdlab.core.o2_normalizer:O2Normalizer": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D4.py",
+    "audit/recheck_20261213/probes_D1/F-D1-2.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.o2_normalizer:_LAMBDA_MAX": {
+   "importers": [
+    "apps/ui/tests/test_t_aud_1084_afr_limits.py",
+    "apps/wired/wired/composition.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.o2_normalizer:_LAMBDA_MIN": {
+   "importers": [
+    "apps/ui/tests/test_t_aud_1084_afr_limits.py",
+    "apps/wired/wired/composition.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.o2_normalizer:_PID_MAX_VOLTAGE": {
+   "importers": [
+    "apps/wired/wired/composition.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.o2_normalizer:_PID_MIN_VOLTAGE": {
+   "importers": [
+    "apps/wired/wired/composition.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.pid_ingestion_validator:PIDIngestionValidator": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D11.py",
+    "audit/logic_20261213/probes/T-AUD-674/D9.py",
+    "audit/recheck_20261213/probes_D1/F-D1-5.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.semantic_consistency_checker:SemanticConsistencyChecker": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D15.py",
+    "audit/logic_20261213/probes/T-AUD-674/D8.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.sensor_signal_translator:SensorSignalTranslator": {
+   "importers": [
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.state_bucketing:compute_bucket": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D17.py",
+    "audit/logic_20261213/probes/T-AUD-674/D8.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.trim_vector_aggregator:TrimVectorAggregator": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D16.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core.ve_engine:VEEngine": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/recheck_20261213/probes_D1/F-D1-1.py",
+    "audit/recheck_20261213/probes_D1/F-D1-3.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": true
+  },
+  "obdlab.core:o2_normalizer": {
+   "importers": [
+    "audit/recheck_20261213/probes_D1/F-D1-4.py"
+   ],
+   "missing": false
+  },
+  "obdlab.core:semantic_consistency_checker": {
+   "importers": [
+    "audit/recheck_20261213/probes_D1/F-D1-6.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.dna_view": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-779/D5.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.dna_view:AirMeteringStrategy": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D12.py",
+    "audit/logic_20261213/probes/T-AUD-674/D4.py",
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": true
+  },
+  "obdlab.schemas.dna_view:InductionType": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D12.py",
+    "audit/logic_20261213/probes/T-AUD-674/D4.py",
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": true
+  },
+  "obdlab.schemas.dna_view:O2SensorType": {
+   "importers": [
+    "apps/wired/tests/test_composition.py",
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-674/D12.py",
+    "audit/logic_20261213/probes/T-AUD-674/D4.py",
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.dna_view:ObdLabDnaView": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-674/D12.py",
+    "audit/logic_20261213/probes/T-AUD-674/D4.py",
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.dna_view:VinConfidence": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-674/D12.py",
+    "audit/logic_20261213/probes/T-AUD-674/D4.py",
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.payload": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-779/D3.py",
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.payload:OBDLivePayload": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-779/D1.py",
+    "audit/logic_20261213/probes/T-AUD-779/D2.py",
+    "audit/recheck_20261213/probes_C2_C4/F-C4-8.py",
+    "audit/recheck_20261213/probes_D1/F-D1-5.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.vocabulary": {
+   "importers": [
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.vocabulary:FuelSystemStatus": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D15.py",
+    "audit/logic_20261213/probes/T-AUD-674/D2.py",
+    "audit/logic_20261213/probes/T-AUD-674/D4.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.vocabulary:O2FailureMode": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D4.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": true
+  },
+  "obdlab.schemas.vocabulary:O2NormalizationMode": {
+   "importers": [
+    "apps/wired/wired/composition.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.vocabulary:RpmStateBucket": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D17.py",
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/logic_20261213/probes/T-AUD-674/D8.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.vocabulary:TrimAnalyticsGate": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D15.py",
+    "audit/logic_20261213/probes/T-AUD-674/D2.py",
+    "audit/logic_20261213/probes/T-AUD-674/D8.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "obdlab.schemas.vocabulary:VEValidity": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D5.py",
+    "audit/logic_20261213/probes/T-AUD-674/D6.py",
+    "audit/logic_20261213/probes/T-AUD-674/D7.py",
+    "audit/recheck_20261213/probes_D1/F-D1-1.py",
+    "audit/scratch/D1/test_d1_probes.py"
+   ],
+   "missing": true
+  },
+  "obdlab:OBDLivePayload": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-674/D15.py"
+   ],
+   "missing": false
+  },
+  "obdlab:SensorSignalTranslator": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1a_inputs.py",
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-674/D1.py",
+    "audit/logic_20261213/probes/T-AUD-674/D10.py",
+    "audit/logic_20261213/probes/T-AUD-674/D12.py",
+    "audit/logic_20261213/probes/T-AUD-674/D13.py",
+    "audit/logic_20261213/probes/T-AUD-674/D15.py",
+    "audit/logic_20261213/probes/T-AUD-674/D2.py",
+    "audit/logic_20261213/probes/T-AUD-674/D3.py"
+   ],
+   "missing": false
+  }
+ },
+ "rules": [],
+ "schemas": [
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "obdlab.schemas.dna_view:ObdLabDnaView",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "rated_rpm",
+     "orphan": false,
+     "reads": 8,
+     "writes": 4
+    },
+    {
+     "data_refs": 1,
+     "field": "idle_rpm_low",
+     "orphan": false,
+     "reads": 5,
+     "writes": 3
+    },
+    {
+     "data_refs": 1,
+     "field": "idle_rpm_high",
+     "orphan": false,
+     "reads": 5,
+     "writes": 3
+    },
+    {
+     "data_refs": 1,
+     "field": "stress_idle_rpm_target",
+     "orphan": false,
+     "reads": 2,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "upstream_o2_type",
+     "orphan": false,
+     "reads": 26,
+     "writes": 31
+    },
+    {
+     "data_refs": 0,
+     "field": "confidence",
+     "orphan": false,
+     "reads": 36,
+     "writes": 35
+    }
+   ]
+  },
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "obdlab.schemas.payload:OBDLivePayload",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "engine_warmed",
+     "orphan": false,
+     "reads": 7,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "rpm_state_bucket",
+     "orphan": false,
+     "reads": 3,
+     "writes": 6
+    },
+    {
+     "data_refs": 5,
+     "field": "engine_rpm",
+     "orphan": false,
+     "reads": 12,
+     "writes": 7
+    },
+    {
+     "data_refs": 2,
+     "field": "coolant_temp_c",
+     "orphan": false,
+     "reads": 19,
+     "writes": 5
+    },
+    {
+     "data_refs": 1,
+     "field": "mass_airflow_gps",
+     "orphan": false,
+     "reads": 4,
+     "writes": 2
+    },
+    {
+     "data_refs": 1,
+     "field": "shrtft1",
+     "orphan": false,
+     "reads": 9,
+     "writes": 4
+    },
+    {
+     "data_refs": 1,
+     "field": "longft1",
+     "orphan": false,
+     "reads": 9,
+     "writes": 4
+    },
+    {
+     "data_refs": 2,
+     "field": "shrtft2",
+     "orphan": false,
+     "reads": 6,
+     "writes": 3
+    },
+    {
+     "data_refs": 2,
+     "field": "longft2",
+     "orphan": false,
+     "reads": 6,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "total_trim_correction_delta",
+     "orphan": false,
+     "reads": 1,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "normalized_obd_lambda",
+     "orphan": false,
+     "reads": 9,
+     "writes": 6
+    },
+    {
+     "data_refs": 0,
+     "field": "o2_normalization_mode",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "trim_analytics_gate",
+     "orphan": false,
+     "reads": 9,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "fuel_system_status",
+     "orphan": false,
+     "reads": 19,
+     "writes": 4
+    },
+    {
+     "data_refs": 0,
+     "field": "freeze_frame_pids",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 1,
+     "field": "control_module_voltage_v",
+     "orphan": false,
+     "reads": 7,
+     "writes": 5
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "entries": 10,
+   "line": 16,
+   "module": "obdlab.core",
+   "name": "__all__"
+  },
+  {
+   "entries": 36,
+   "line": 18,
+   "module": "obdlab.core.analytics_preconditions",
+   "name": "O2_FAULT_DTCS"
+  },
+  {
+   "entries": 4,
+   "line": 37,
+   "module": "obdlab.core.sensor_signal_translator",
+   "name": "_REQUIRED_PIDS"
+  },
+  {
+   "entries": 3,
+   "line": 25,
+   "module": "obdlab.core.state_bucketing",
+   "name": "_DNA_FIELDS"
+  },
+  {
+   "entries": 8,
+   "line": 16,
+   "module": "obdlab.schemas",
+   "name": "__all__"
+  }
+ ],
+ "test_files": 39,
+ "test_only": []
+}

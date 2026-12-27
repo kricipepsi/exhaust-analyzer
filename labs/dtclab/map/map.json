@@ -1,0 +1,2021 @@
+{
+ "callers": {
+  "dtclab.core.dtc_ingestion_gate:DTCFormatError": [
+   "dtclab.core.dtc_ingestion_gate:validate_dtc_list"
+  ],
+  "dtclab.core.dtc_ingestion_gate:validate_dtc_list": [
+   "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize"
+  ],
+  "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError": [
+   "dtclab.core.freeze_frame_extractor:extract_freeze_frame"
+  ],
+  "dtclab.core.freeze_frame_extractor:_derive_fuel_spark_cut_at_crank": [
+   "dtclab.core.freeze_frame_extractor:extract_freeze_frame"
+  ],
+  "dtclab.core.freeze_frame_extractor:_derive_iat_ect_bias": [
+   "dtclab.core.freeze_frame_extractor:extract_freeze_frame"
+  ],
+  "dtclab.core.freeze_frame_extractor:_derive_load_high_low_rpm": [
+   "dtclab.core.freeze_frame_extractor:extract_freeze_frame"
+  ],
+  "dtclab.core.freeze_frame_extractor:_derive_open_loop": [
+   "dtclab.core.freeze_frame_extractor:extract_freeze_frame"
+  ],
+  "dtclab.core.freeze_frame_extractor:evaluate_coolant_dtc_context": [
+   "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize"
+  ],
+  "dtclab.core.freeze_frame_extractor:extract_freeze_frame": [
+   "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize"
+  ],
+  "dtclab.core.historical_context_classifier:classify_historical_context": [
+   "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize"
+  ],
+  "dtclab.core.mode06_evaluator:_is_can_portable_monitor_aborted": [
+   "dtclab.core.mode06_evaluator:evaluate_monitor"
+  ],
+  "dtclab.core.mode06_evaluator:_load_dictionary": [
+   "dtclab.core.mode06_evaluator:evaluate_monitor"
+  ],
+  "dtclab.core.mode06_evaluator:_lookup_component": [
+   "dtclab.core.mode06_evaluator:evaluate_monitor"
+  ],
+  "dtclab.core.mode06_evaluator:classify_margin": [
+   "dtclab.core.mode06_evaluator:evaluate_monitor"
+  ],
+  "dtclab.core.mode06_evaluator:evaluate_monitor": [
+   "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize"
+  ],
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper": [
+   "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.__init__"
+  ],
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper._check_high_confidence_gate": [
+   "dtclab.core.routing_tag_mapper:RoutingTagMapper._gate_allows"
+  ],
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper._gate_allows": [
+   "dtclab.core.routing_tag_mapper:RoutingTagMapper.map"
+  ],
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper._load_map": [
+   "dtclab.core.routing_tag_mapper:RoutingTagMapper.__init__"
+  ],
+  "dtclab.core.routing_tag_mapper:_RoutingRule": [
+   "dtclab.core.routing_tag_mapper:RoutingTagMapper._load_map"
+  ],
+  "dtclab.core.routing_tag_mapper:_matches_any": [
+   "dtclab.core.routing_tag_mapper:RoutingTagMapper.map"
+  ],
+  "dtclab.schemas.freeze_frame:FreezeFrameRecord": [
+   "dtclab.core.freeze_frame_extractor:extract_freeze_frame"
+  ],
+  "dtclab.schemas.mode06_result:Mode06MonitorResult": [
+   "dtclab.core.mode06_evaluator:evaluate_monitor"
+  ],
+  "dtclab.schemas.vocabulary:DTCRoutingTag": [
+   "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize",
+   "dtclab.core.routing_tag_mapper:RoutingTagMapper._load_map"
+  ]
+ },
+ "data_atoms": [
+  {
+   "bytes": 2904,
+   "file": "labs/dtclab/dtclab/config/mode_06_hex_dictionary.json",
+   "loaders": [
+    "apps/ui/app.py",
+    "labs/dtclab/dtclab/core/data_fusion_sanitizer.py",
+    "labs/dtclab/dtclab/core/mode06_evaluator.py",
+    "labs/dtclab/dtclab/schemas/mode06_result.py",
+    "audit/scratch/P2/probes/probe_ui_mode06_dict.py"
+   ],
+   "top_entries": 34
+  },
+  {
+   "bytes": 4541,
+   "file": "labs/dtclab/dtclab/config/routing_tag_map.yaml",
+   "loaders": [
+    "labs/dtclab/dtclab/core/data_fusion_sanitizer.py"
+   ]
+  }
+ ],
+ "dead": [],
+ "defs": {
+  "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 164,
+   "fields": [],
+   "key": "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer",
+   "kind": "class",
+   "line": 38,
+   "loc": 127,
+   "module": "dtclab.core.data_fusion_sanitizer",
+   "name": "DataFusionSanitizer",
+   "refs_runtime": 9,
+   "refs_tests": 34,
+   "short": "DataFusionSanitizer",
+   "taud": [
+    "T-AUD-675",
+    "T-AUD-848"
+   ]
+  },
+  "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.__init__": {
+   "branches": 0,
+   "callees": [
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper"
+   ],
+   "cls": "DataFusionSanitizer",
+   "decorated": false,
+   "end": 51,
+   "io": [],
+   "key": "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.__init__",
+   "kind": "method",
+   "line": 49,
+   "loc": 3,
+   "module": "dtclab.core.data_fusion_sanitizer",
+   "name": "DataFusionSanitizer.__init__",
+   "pure": true,
+   "refs_runtime": 35,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize": {
+   "branches": 7,
+   "callees": [
+    "dtclab.core.dtc_ingestion_gate:validate_dtc_list",
+    "dtclab.core.freeze_frame_extractor:evaluate_coolant_dtc_context",
+    "dtclab.core.freeze_frame_extractor:extract_freeze_frame",
+    "dtclab.core.historical_context_classifier:classify_historical_context",
+    "dtclab.core.mode06_evaluator:evaluate_monitor",
+    "dtclab.schemas.vocabulary:DTCRoutingTag"
+   ],
+   "cls": "DataFusionSanitizer",
+   "decorated": false,
+   "end": 164,
+   "io": [
+    ".info"
+   ],
+   "key": "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize",
+   "kind": "method",
+   "line": 57,
+   "loc": 108,
+   "module": "dtclab.core.data_fusion_sanitizer",
+   "name": "DataFusionSanitizer.sanitize",
+   "pure": false,
+   "refs_runtime": 11,
+   "refs_tests": 37,
+   "short": "sanitize",
+   "taud": [
+    "T-AUD-675",
+    "T-AUD-848"
+   ]
+  },
+  "dtclab.core.dtc_ingestion_gate:DTCFormatError": {
+   "bases": [
+    "ValueError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 29,
+   "fields": [],
+   "key": "dtclab.core.dtc_ingestion_gate:DTCFormatError",
+   "kind": "class",
+   "line": 17,
+   "loc": 13,
+   "module": "dtclab.core.dtc_ingestion_gate",
+   "name": "DTCFormatError",
+   "refs_runtime": 1,
+   "refs_tests": 12,
+   "short": "DTCFormatError",
+   "taud": []
+  },
+  "dtclab.core.dtc_ingestion_gate:DTCFormatError.__init__": {
+   "branches": 0,
+   "callees": [],
+   "cls": "DTCFormatError",
+   "decorated": false,
+   "end": 29,
+   "io": [],
+   "key": "dtclab.core.dtc_ingestion_gate:DTCFormatError.__init__",
+   "kind": "method",
+   "line": 24,
+   "loc": 6,
+   "module": "dtclab.core.dtc_ingestion_gate",
+   "name": "DTCFormatError.__init__",
+   "pure": true,
+   "refs_runtime": 34,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "dtclab.core.dtc_ingestion_gate:validate_dtc_list": {
+   "branches": 3,
+   "callees": [
+    "dtclab.core.dtc_ingestion_gate:DTCFormatError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 53,
+   "io": [],
+   "key": "dtclab.core.dtc_ingestion_gate:validate_dtc_list",
+   "kind": "function",
+   "line": 32,
+   "loc": 22,
+   "module": "dtclab.core.dtc_ingestion_gate",
+   "name": "validate_dtc_list",
+   "pure": true,
+   "refs_runtime": 3,
+   "refs_tests": 11,
+   "short": "validate_dtc_list",
+   "taud": []
+  },
+  "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError": {
+   "bases": [
+    "ValueError"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 38,
+   "fields": [],
+   "key": "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError",
+   "kind": "class",
+   "line": 31,
+   "loc": 8,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "FreezeFrameIncompleteError",
+   "refs_runtime": 1,
+   "refs_tests": 8,
+   "short": "FreezeFrameIncompleteError",
+   "taud": []
+  },
+  "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError.__init__": {
+   "branches": 0,
+   "callees": [],
+   "cls": "FreezeFrameIncompleteError",
+   "decorated": false,
+   "end": 38,
+   "io": [],
+   "key": "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError.__init__",
+   "kind": "method",
+   "line": 34,
+   "loc": 5,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "FreezeFrameIncompleteError.__init__",
+   "pure": true,
+   "refs_runtime": 34,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "dtclab.core.freeze_frame_extractor:_derive_fuel_spark_cut_at_crank": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 167,
+   "io": [],
+   "key": "dtclab.core.freeze_frame_extractor:_derive_fuel_spark_cut_at_crank",
+   "kind": "function",
+   "line": 152,
+   "loc": 16,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "_derive_fuel_spark_cut_at_crank",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_derive_fuel_spark_cut_at_crank",
+   "taud": [
+    "T-AUD-601"
+   ]
+  },
+  "dtclab.core.freeze_frame_extractor:_derive_iat_ect_bias": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 149,
+   "io": [],
+   "key": "dtclab.core.freeze_frame_extractor:_derive_iat_ect_bias",
+   "kind": "function",
+   "line": 142,
+   "loc": 8,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "_derive_iat_ect_bias",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_derive_iat_ect_bias",
+   "taud": [
+    "T-AUD-92"
+   ]
+  },
+  "dtclab.core.freeze_frame_extractor:_derive_load_high_low_rpm": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 139,
+   "io": [],
+   "key": "dtclab.core.freeze_frame_extractor:_derive_load_high_low_rpm",
+   "kind": "function",
+   "line": 134,
+   "loc": 6,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "_derive_load_high_low_rpm",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_derive_load_high_low_rpm",
+   "taud": []
+  },
+  "dtclab.core.freeze_frame_extractor:_derive_open_loop": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 131,
+   "io": [],
+   "key": "dtclab.core.freeze_frame_extractor:_derive_open_loop",
+   "kind": "function",
+   "line": 121,
+   "loc": 11,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "_derive_open_loop",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_derive_open_loop",
+   "taud": []
+  },
+  "dtclab.core.freeze_frame_extractor:evaluate_coolant_dtc_context": {
+   "branches": 4,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 205,
+   "io": [
+    ".info",
+    ".warning"
+   ],
+   "key": "dtclab.core.freeze_frame_extractor:evaluate_coolant_dtc_context",
+   "kind": "function",
+   "line": 170,
+   "loc": 36,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "evaluate_coolant_dtc_context",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 5,
+   "short": "evaluate_coolant_dtc_context",
+   "taud": [
+    "T-AUD-694"
+   ]
+  },
+  "dtclab.core.freeze_frame_extractor:extract_freeze_frame": {
+   "branches": 2,
+   "callees": [
+    "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError",
+    "dtclab.core.freeze_frame_extractor:_derive_fuel_spark_cut_at_crank",
+    "dtclab.core.freeze_frame_extractor:_derive_iat_ect_bias",
+    "dtclab.core.freeze_frame_extractor:_derive_load_high_low_rpm",
+    "dtclab.core.freeze_frame_extractor:_derive_open_loop",
+    "dtclab.schemas.freeze_frame:FreezeFrameRecord"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 113,
+   "io": [],
+   "key": "dtclab.core.freeze_frame_extractor:extract_freeze_frame",
+   "kind": "function",
+   "line": 41,
+   "loc": 73,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "extract_freeze_frame",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 64,
+   "short": "extract_freeze_frame",
+   "taud": []
+  },
+  "dtclab.core.historical_context_classifier:classify_historical_context": {
+   "branches": 5,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 36,
+   "io": [],
+   "key": "dtclab.core.historical_context_classifier:classify_historical_context",
+   "kind": "function",
+   "line": 12,
+   "loc": 25,
+   "module": "dtclab.core.historical_context_classifier",
+   "name": "classify_historical_context",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 15,
+   "short": "classify_historical_context",
+   "taud": [
+    "T-AUD-92"
+   ]
+  },
+  "dtclab.core.mode06_evaluator:_is_can_portable_monitor_aborted": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 153,
+   "io": [],
+   "key": "dtclab.core.mode06_evaluator:_is_can_portable_monitor_aborted",
+   "kind": "function",
+   "line": 139,
+   "loc": 15,
+   "module": "dtclab.core.mode06_evaluator",
+   "name": "_is_can_portable_monitor_aborted",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 2,
+   "short": "_is_can_portable_monitor_aborted",
+   "taud": []
+  },
+  "dtclab.core.mode06_evaluator:_load_dictionary": {
+   "branches": 0,
+   "callees": [],
+   "cls": null,
+   "decorated": true,
+   "end": 75,
+   "io": [
+    ".load",
+    "open"
+   ],
+   "key": "dtclab.core.mode06_evaluator:_load_dictionary",
+   "kind": "function",
+   "line": 68,
+   "loc": 8,
+   "module": "dtclab.core.mode06_evaluator",
+   "name": "_load_dictionary",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_dictionary",
+   "taud": []
+  },
+  "dtclab.core.mode06_evaluator:_lookup_component": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 64,
+   "io": [],
+   "key": "dtclab.core.mode06_evaluator:_lookup_component",
+   "kind": "function",
+   "line": 56,
+   "loc": 9,
+   "module": "dtclab.core.mode06_evaluator",
+   "name": "_lookup_component",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_lookup_component",
+   "taud": []
+  },
+  "dtclab.core.mode06_evaluator:classify_margin": {
+   "branches": 2,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 53,
+   "io": [],
+   "key": "dtclab.core.mode06_evaluator:classify_margin",
+   "kind": "function",
+   "line": 34,
+   "loc": 20,
+   "module": "dtclab.core.mode06_evaluator",
+   "name": "classify_margin",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 1,
+   "short": "classify_margin",
+   "taud": []
+  },
+  "dtclab.core.mode06_evaluator:evaluate_monitor": {
+   "branches": 3,
+   "callees": [
+    "dtclab.core.mode06_evaluator:_is_can_portable_monitor_aborted",
+    "dtclab.core.mode06_evaluator:_load_dictionary",
+    "dtclab.core.mode06_evaluator:_lookup_component",
+    "dtclab.core.mode06_evaluator:classify_margin",
+    "dtclab.schemas.mode06_result:Mode06MonitorResult"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 136,
+   "io": [],
+   "key": "dtclab.core.mode06_evaluator:evaluate_monitor",
+   "kind": "function",
+   "line": 78,
+   "loc": 59,
+   "module": "dtclab.core.mode06_evaluator",
+   "name": "evaluate_monitor",
+   "pure": false,
+   "refs_runtime": 5,
+   "refs_tests": 19,
+   "short": "evaluate_monitor",
+   "taud": [
+    "T-AUD-675"
+   ]
+  },
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper": {
+   "bases": [],
+   "cls": null,
+   "decorated": false,
+   "end": 135,
+   "fields": [],
+   "key": "dtclab.core.routing_tag_mapper:RoutingTagMapper",
+   "kind": "class",
+   "line": 35,
+   "loc": 101,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "RoutingTagMapper",
+   "refs_runtime": 1,
+   "refs_tests": 25,
+   "short": "RoutingTagMapper",
+   "taud": []
+  },
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper.__init__": {
+   "branches": 0,
+   "callees": [
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper._load_map"
+   ],
+   "cls": "RoutingTagMapper",
+   "decorated": false,
+   "end": 46,
+   "io": [],
+   "key": "dtclab.core.routing_tag_mapper:RoutingTagMapper.__init__",
+   "kind": "method",
+   "line": 42,
+   "loc": 5,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "RoutingTagMapper.__init__",
+   "pure": false,
+   "refs_runtime": 35,
+   "refs_tests": 1,
+   "short": "__init__",
+   "taud": []
+  },
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper._check_high_confidence_gate": {
+   "branches": 2,
+   "callees": [],
+   "cls": "RoutingTagMapper",
+   "decorated": false,
+   "end": 135,
+   "io": [
+    ".warning"
+   ],
+   "key": "dtclab.core.routing_tag_mapper:RoutingTagMapper._check_high_confidence_gate",
+   "kind": "method",
+   "line": 122,
+   "loc": 14,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "RoutingTagMapper._check_high_confidence_gate",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_check_high_confidence_gate",
+   "taud": []
+  },
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper._gate_allows": {
+   "branches": 4,
+   "callees": [
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper._check_high_confidence_gate"
+   ],
+   "cls": "RoutingTagMapper",
+   "decorated": false,
+   "end": 120,
+   "io": [
+    ".info"
+   ],
+   "key": "dtclab.core.routing_tag_mapper:RoutingTagMapper._gate_allows",
+   "kind": "method",
+   "line": 93,
+   "loc": 28,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "RoutingTagMapper._gate_allows",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_gate_allows",
+   "taud": []
+  },
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper._load_map": {
+   "branches": 2,
+   "callees": [
+    "dtclab.core.routing_tag_mapper:_RoutingRule",
+    "dtclab.schemas.vocabulary:DTCRoutingTag"
+   ],
+   "cls": "RoutingTagMapper",
+   "decorated": false,
+   "end": 87,
+   "io": [
+    ".safe_load",
+    "open"
+   ],
+   "key": "dtclab.core.routing_tag_mapper:RoutingTagMapper._load_map",
+   "kind": "method",
+   "line": 78,
+   "loc": 10,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "RoutingTagMapper._load_map",
+   "pure": false,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_load_map",
+   "taud": []
+  },
+  "dtclab.core.routing_tag_mapper:RoutingTagMapper.map": {
+   "branches": 5,
+   "callees": [
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper._gate_allows",
+    "dtclab.core.routing_tag_mapper:_matches_any"
+   ],
+   "cls": "RoutingTagMapper",
+   "decorated": false,
+   "end": 72,
+   "io": [],
+   "key": "dtclab.core.routing_tag_mapper:RoutingTagMapper.map",
+   "kind": "method",
+   "line": 52,
+   "loc": 21,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "RoutingTagMapper.map",
+   "pure": false,
+   "refs_runtime": 19,
+   "refs_tests": 32,
+   "short": "map",
+   "taud": []
+  },
+  "dtclab.core.routing_tag_mapper:_RoutingRule": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 32,
+   "fields": [
+    "patterns",
+    "tag",
+    "dna_gate"
+   ],
+   "key": "dtclab.core.routing_tag_mapper:_RoutingRule",
+   "kind": "class",
+   "line": 27,
+   "loc": 6,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "_RoutingRule",
+   "refs_runtime": 4,
+   "refs_tests": 0,
+   "short": "_RoutingRule",
+   "taud": []
+  },
+  "dtclab.core.routing_tag_mapper:_matches_any": {
+   "branches": 1,
+   "callees": [],
+   "cls": null,
+   "decorated": false,
+   "end": 145,
+   "io": [],
+   "key": "dtclab.core.routing_tag_mapper:_matches_any",
+   "kind": "function",
+   "line": 143,
+   "loc": 3,
+   "module": "dtclab.core.routing_tag_mapper",
+   "name": "_matches_any",
+   "pure": true,
+   "refs_runtime": 1,
+   "refs_tests": 0,
+   "short": "_matches_any",
+   "taud": []
+  },
+  "dtclab.schemas.dna_view:AirMeteringStrategy": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 43,
+   "fields": [],
+   "key": "dtclab.schemas.dna_view:AirMeteringStrategy",
+   "kind": "class",
+   "line": 35,
+   "loc": 9,
+   "module": "dtclab.schemas.dna_view",
+   "name": "AirMeteringStrategy",
+   "refs_runtime": 21,
+   "refs_tests": 17,
+   "short": "AirMeteringStrategy",
+   "taud": []
+  },
+  "dtclab.schemas.dna_view:DtcEmissionsView": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 81,
+   "fields": [
+    "has_catalyst",
+    "egr_equipped"
+   ],
+   "key": "dtclab.schemas.dna_view:DtcEmissionsView",
+   "kind": "class",
+   "line": 73,
+   "loc": 9,
+   "module": "dtclab.schemas.dna_view",
+   "name": "DtcEmissionsView",
+   "refs_runtime": 4,
+   "refs_tests": 8,
+   "short": "DtcEmissionsView",
+   "taud": []
+  },
+  "dtclab.schemas.dna_view:DtcLabDnaView": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 99,
+   "fields": [
+    "make",
+    "model",
+    "model_year",
+    "euro_emission_category",
+    "air_metering_strategy",
+    "resolved_horizon",
+    "emissions",
+    "confidence"
+   ],
+   "key": "dtclab.schemas.dna_view:DtcLabDnaView",
+   "kind": "class",
+   "line": 84,
+   "loc": 16,
+   "module": "dtclab.schemas.dna_view",
+   "name": "DtcLabDnaView",
+   "refs_runtime": 8,
+   "refs_tests": 18,
+   "short": "DtcLabDnaView",
+   "taud": []
+  },
+  "dtclab.schemas.dna_view:EuroEmissionCategory": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 32,
+   "fields": [],
+   "key": "dtclab.schemas.dna_view:EuroEmissionCategory",
+   "kind": "class",
+   "line": 19,
+   "loc": 14,
+   "module": "dtclab.schemas.dna_view",
+   "name": "EuroEmissionCategory",
+   "refs_runtime": 24,
+   "refs_tests": 34,
+   "short": "EuroEmissionCategory",
+   "taud": []
+  },
+  "dtclab.schemas.dna_view:ResolvedHorizon": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 54,
+   "fields": [],
+   "key": "dtclab.schemas.dna_view:ResolvedHorizon",
+   "kind": "class",
+   "line": 46,
+   "loc": 9,
+   "module": "dtclab.schemas.dna_view",
+   "name": "ResolvedHorizon",
+   "refs_runtime": 4,
+   "refs_tests": 16,
+   "short": "ResolvedHorizon",
+   "taud": []
+  },
+  "dtclab.schemas.dna_view:VinConfidence": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 65,
+   "fields": [],
+   "key": "dtclab.schemas.dna_view:VinConfidence",
+   "kind": "class",
+   "line": 57,
+   "loc": 9,
+   "module": "dtclab.schemas.dna_view",
+   "name": "VinConfidence",
+   "refs_runtime": 34,
+   "refs_tests": 81,
+   "short": "VinConfidence",
+   "taud": []
+  },
+  "dtclab.schemas.freeze_frame:FreezeFrameRecord": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 95,
+   "fields": [
+    "calculated_load_pct",
+    "engine_rpm",
+    "coolant_temp_c",
+    "short_term_ft1",
+    "long_term_ft1",
+    "manifold_pressure_kpa",
+    "vehicle_speed_kmh",
+    "ignition_advance_deg",
+    "intake_air_temp_c",
+    "maf_gps",
+    "throttle_pos_pct",
+    "fuel_system_status",
+    "short_term_ft2",
+    "long_term_ft2",
+    "o2_voltage_b1s1",
+    "barometric_pressure_kpa",
+    "commanded_egr_pct",
+    "run_time_since_start_sec",
+    "fuel_level_pct",
+    "ff_open_loop_at_fault",
+    "ff_load_high_at_low_rpm",
+    "ff_ect_warmup",
+    "ff_iat_ect_biased",
+    "ff_timing_retard_severe",
+    "ff_codes_cleared_invalidated",
+    "ff_fuel_spark_cut_at_crank"
+   ],
+   "key": "dtclab.schemas.freeze_frame:FreezeFrameRecord",
+   "kind": "class",
+   "line": 14,
+   "loc": 82,
+   "module": "dtclab.schemas.freeze_frame",
+   "name": "FreezeFrameRecord",
+   "refs_runtime": 12,
+   "refs_tests": 9,
+   "short": "FreezeFrameRecord",
+   "taud": []
+  },
+  "dtclab.schemas.mode06_result:Mode06MonitorResult": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 29,
+   "fields": [
+    "monitor_id",
+    "state",
+    "margin_pct",
+    "target_component"
+   ],
+   "key": "dtclab.schemas.mode06_result:Mode06MonitorResult",
+   "kind": "class",
+   "line": 14,
+   "loc": 16,
+   "module": "dtclab.schemas.mode06_result",
+   "name": "Mode06MonitorResult",
+   "refs_runtime": 9,
+   "refs_tests": 5,
+   "short": "Mode06MonitorResult",
+   "taud": []
+  },
+  "dtclab.schemas.payload:DTCLabPayload": {
+   "bases": [
+    "BaseModel"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 110,
+   "fields": [
+    "active_mil",
+    "mil_flashing",
+    "confirmed_dtcs",
+    "pending_dtcs",
+    "permanent_dtcs",
+    "routing_tags",
+    "mode_06_monitors",
+    "historical_fault_context",
+    "freeze_frame"
+   ],
+   "key": "dtclab.schemas.payload:DTCLabPayload",
+   "kind": "class",
+   "line": 32,
+   "loc": 79,
+   "module": "dtclab.schemas.payload",
+   "name": "DTCLabPayload",
+   "refs_runtime": 7,
+   "refs_tests": 31,
+   "short": "DTCLabPayload",
+   "taud": []
+  },
+  "dtclab.schemas.payload:DTCLabPayload._validate_dtc_list": {
+   "branches": 2,
+   "callees": [],
+   "cls": "DTCLabPayload",
+   "decorated": true,
+   "end": 81,
+   "io": [],
+   "key": "dtclab.schemas.payload:DTCLabPayload._validate_dtc_list",
+   "kind": "method",
+   "line": 73,
+   "loc": 9,
+   "module": "dtclab.schemas.payload",
+   "name": "DTCLabPayload._validate_dtc_list",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "_validate_dtc_list",
+   "taud": []
+  },
+  "dtclab.schemas.payload:DTCLabPayload._validate_monitor_keys": {
+   "branches": 2,
+   "callees": [],
+   "cls": "DTCLabPayload",
+   "decorated": true,
+   "end": 110,
+   "io": [],
+   "key": "dtclab.schemas.payload:DTCLabPayload._validate_monitor_keys",
+   "kind": "method",
+   "line": 102,
+   "loc": 9,
+   "module": "dtclab.schemas.payload",
+   "name": "DTCLabPayload._validate_monitor_keys",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "_validate_monitor_keys",
+   "taud": []
+  },
+  "dtclab.schemas.payload:DTCLabPayload._validate_routing_tags": {
+   "branches": 4,
+   "callees": [],
+   "cls": "DTCLabPayload",
+   "decorated": true,
+   "end": 98,
+   "io": [],
+   "key": "dtclab.schemas.payload:DTCLabPayload._validate_routing_tags",
+   "kind": "method",
+   "line": 85,
+   "loc": 14,
+   "module": "dtclab.schemas.payload",
+   "name": "DTCLabPayload._validate_routing_tags",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 0,
+   "short": "_validate_routing_tags",
+   "taud": []
+  },
+  "dtclab.schemas.vocabulary:DTCRoutingTag": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 39,
+   "fields": [],
+   "key": "dtclab.schemas.vocabulary:DTCRoutingTag",
+   "kind": "class",
+   "line": 16,
+   "loc": 24,
+   "module": "dtclab.schemas.vocabulary",
+   "name": "DTCRoutingTag",
+   "refs_runtime": 36,
+   "refs_tests": 112,
+   "short": "DTCRoutingTag",
+   "taud": []
+  },
+  "dtclab.schemas.vocabulary:DTCSeverityClass": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 54,
+   "fields": [],
+   "key": "dtclab.schemas.vocabulary:DTCSeverityClass",
+   "kind": "class",
+   "line": 42,
+   "loc": 13,
+   "module": "dtclab.schemas.vocabulary",
+   "name": "DTCSeverityClass",
+   "refs_runtime": 5,
+   "refs_tests": 3,
+   "short": "DTCSeverityClass",
+   "taud": []
+  },
+  "dtclab.schemas.vocabulary:DTCState": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 69,
+   "fields": [],
+   "key": "dtclab.schemas.vocabulary:DTCState",
+   "kind": "class",
+   "line": 57,
+   "loc": 13,
+   "module": "dtclab.schemas.vocabulary",
+   "name": "DTCState",
+   "refs_runtime": 3,
+   "refs_tests": 3,
+   "short": "DTCState",
+   "taud": []
+  },
+  "dtclab.schemas.vocabulary:FuelSystemStatus": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 93,
+   "fields": [],
+   "key": "dtclab.schemas.vocabulary:FuelSystemStatus",
+   "kind": "class",
+   "line": 84,
+   "loc": 10,
+   "module": "dtclab.schemas.vocabulary",
+   "name": "FuelSystemStatus",
+   "refs_runtime": 31,
+   "refs_tests": 83,
+   "short": "FuelSystemStatus",
+   "taud": []
+  },
+  "dtclab.schemas.vocabulary:HistoricalFaultContext": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 105,
+   "fields": [],
+   "key": "dtclab.schemas.vocabulary:HistoricalFaultContext",
+   "kind": "class",
+   "line": 96,
+   "loc": 10,
+   "module": "dtclab.schemas.vocabulary",
+   "name": "HistoricalFaultContext",
+   "refs_runtime": 11,
+   "refs_tests": 25,
+   "short": "HistoricalFaultContext",
+   "taud": []
+  },
+  "dtclab.schemas.vocabulary:Mode06MonitorState": {
+   "bases": [
+    "StrEnum"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 81,
+   "fields": [],
+   "key": "dtclab.schemas.vocabulary:Mode06MonitorState",
+   "kind": "class",
+   "line": 72,
+   "loc": 10,
+   "module": "dtclab.schemas.vocabulary",
+   "name": "Mode06MonitorState",
+   "refs_runtime": 11,
+   "refs_tests": 31,
+   "short": "Mode06MonitorState",
+   "taud": []
+  }
+ },
+ "dep_rows": [],
+ "doc_drift": [
+  {
+   "doc": "labs/dtclab/docs/ADR_DTCLab.md",
+   "line": 183,
+   "name": "LabResult"
+  },
+  {
+   "doc": "labs/dtclab/docs/DLD_DTCLab.md",
+   "line": 343,
+   "name": "dtclab_payload_emitted"
+  },
+  {
+   "doc": "labs/dtclab/docs/DTC_VOCABULARY.md",
+   "line": 325,
+   "name": "freeze_frame_"
+  },
+  {
+   "doc": "labs/dtclab/docs/DTC_VOCABULARY.md",
+   "line": 497,
+   "name": "dna_gate_downgraded"
+  },
+  {
+   "doc": "labs/dtclab/docs/DTC_VOCABULARY.md",
+   "line": 596,
+   "name": "absolute_engine_load_pct"
+  }
+ ],
+ "docs_read": [
+  "labs/dtclab/README.md",
+  "labs/dtclab/docs/ADR_DTCLab.md",
+  "labs/dtclab/docs/audits/AUDIT_2026-06-11_dtclab_state.md",
+  "labs/dtclab/docs/BDD_DTCLab.md",
+  "labs/dtclab/docs/DLD_DTCLab.md",
+  "labs/dtclab/docs/DTC_VOCABULARY.md",
+  "labs/dtclab/docs/HLD_DTCLab.md",
+  "labs/dtclab/docs/LLD_DTCLab.md",
+  "labs/dtclab/docs/PRD_DTCLab.md"
+ ],
+ "isolation_violations": [],
+ "lab": "dtclab",
+ "module_edges": [
+  [
+   "dtclab",
+   "dtclab.core.data_fusion_sanitizer"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.core.dtc_ingestion_gate"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.core.freeze_frame_extractor"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.core.historical_context_classifier"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.core.mode06_evaluator"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.core.routing_tag_mapper"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.schemas.dna_view"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.schemas.payload"
+  ],
+  [
+   "dtclab.core.data_fusion_sanitizer",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.core.dtc_ingestion_gate",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.core.freeze_frame_extractor",
+   "dtclab.schemas.freeze_frame"
+  ],
+  [
+   "dtclab.core.freeze_frame_extractor",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.core.historical_context_classifier",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.core.mode06_evaluator",
+   "dtclab.schemas.dna_view"
+  ],
+  [
+   "dtclab.core.mode06_evaluator",
+   "dtclab.schemas.mode06_result"
+  ],
+  [
+   "dtclab.core.mode06_evaluator",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.core.routing_tag_mapper",
+   "dtclab.schemas.dna_view"
+  ],
+  [
+   "dtclab.core.routing_tag_mapper",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.schemas.freeze_frame",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.schemas.mode06_result",
+   "dtclab.schemas.vocabulary"
+  ],
+  [
+   "dtclab.schemas.payload",
+   "dtclab.schemas.freeze_frame"
+  ],
+  [
+   "dtclab.schemas.payload",
+   "dtclab.schemas.mode06_result"
+  ],
+  [
+   "dtclab.schemas.payload",
+   "dtclab.schemas.vocabulary"
+  ]
+ ],
+ "modules": {
+  "dtclab": {
+   "defs": [],
+   "file": "labs/dtclab/dtclab/__init__.py",
+   "kind": "runtime",
+   "loc": 7,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.core": {
+   "defs": [],
+   "file": "labs/dtclab/dtclab/core/__init__.py",
+   "kind": "runtime",
+   "loc": 1,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.core.data_fusion_sanitizer": {
+   "defs": [
+    "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer",
+    "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.__init__",
+    "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer.sanitize"
+   ],
+   "file": "labs/dtclab/dtclab/core/data_fusion_sanitizer.py",
+   "kind": "runtime",
+   "loc": 164,
+   "parse_error": false,
+   "taud_markers": 2
+  },
+  "dtclab.core.dtc_ingestion_gate": {
+   "defs": [
+    "dtclab.core.dtc_ingestion_gate:DTCFormatError",
+    "dtclab.core.dtc_ingestion_gate:DTCFormatError.__init__",
+    "dtclab.core.dtc_ingestion_gate:validate_dtc_list"
+   ],
+   "file": "labs/dtclab/dtclab/core/dtc_ingestion_gate.py",
+   "kind": "runtime",
+   "loc": 53,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.core.freeze_frame_extractor": {
+   "defs": [
+    "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError",
+    "dtclab.core.freeze_frame_extractor:FreezeFrameIncompleteError.__init__",
+    "dtclab.core.freeze_frame_extractor:extract_freeze_frame",
+    "dtclab.core.freeze_frame_extractor:_derive_open_loop",
+    "dtclab.core.freeze_frame_extractor:_derive_load_high_low_rpm",
+    "dtclab.core.freeze_frame_extractor:_derive_iat_ect_bias",
+    "dtclab.core.freeze_frame_extractor:_derive_fuel_spark_cut_at_crank",
+    "dtclab.core.freeze_frame_extractor:evaluate_coolant_dtc_context"
+   ],
+   "file": "labs/dtclab/dtclab/core/freeze_frame_extractor.py",
+   "kind": "runtime",
+   "loc": 205,
+   "parse_error": false,
+   "taud_markers": 3
+  },
+  "dtclab.core.historical_context_classifier": {
+   "defs": [
+    "dtclab.core.historical_context_classifier:classify_historical_context"
+   ],
+   "file": "labs/dtclab/dtclab/core/historical_context_classifier.py",
+   "kind": "runtime",
+   "loc": 36,
+   "parse_error": false,
+   "taud_markers": 1
+  },
+  "dtclab.core.mode06_evaluator": {
+   "defs": [
+    "dtclab.core.mode06_evaluator:classify_margin",
+    "dtclab.core.mode06_evaluator:_lookup_component",
+    "dtclab.core.mode06_evaluator:_load_dictionary",
+    "dtclab.core.mode06_evaluator:evaluate_monitor",
+    "dtclab.core.mode06_evaluator:_is_can_portable_monitor_aborted"
+   ],
+   "file": "labs/dtclab/dtclab/core/mode06_evaluator.py",
+   "kind": "runtime",
+   "loc": 153,
+   "parse_error": false,
+   "taud_markers": 1
+  },
+  "dtclab.core.routing_tag_mapper": {
+   "defs": [
+    "dtclab.core.routing_tag_mapper:_RoutingRule",
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper",
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper.__init__",
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper.map",
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper._load_map",
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper._gate_allows",
+    "dtclab.core.routing_tag_mapper:RoutingTagMapper._check_high_confidence_gate",
+    "dtclab.core.routing_tag_mapper:_matches_any"
+   ],
+   "file": "labs/dtclab/dtclab/core/routing_tag_mapper.py",
+   "kind": "runtime",
+   "loc": 145,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.schemas": {
+   "defs": [],
+   "file": "labs/dtclab/dtclab/schemas/__init__.py",
+   "kind": "runtime",
+   "loc": 1,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.schemas.dna_view": {
+   "defs": [
+    "dtclab.schemas.dna_view:EuroEmissionCategory",
+    "dtclab.schemas.dna_view:AirMeteringStrategy",
+    "dtclab.schemas.dna_view:ResolvedHorizon",
+    "dtclab.schemas.dna_view:VinConfidence",
+    "dtclab.schemas.dna_view:DtcEmissionsView",
+    "dtclab.schemas.dna_view:DtcLabDnaView"
+   ],
+   "file": "labs/dtclab/dtclab/schemas/dna_view.py",
+   "kind": "runtime",
+   "loc": 99,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.schemas.freeze_frame": {
+   "defs": [
+    "dtclab.schemas.freeze_frame:FreezeFrameRecord"
+   ],
+   "file": "labs/dtclab/dtclab/schemas/freeze_frame.py",
+   "kind": "runtime",
+   "loc": 96,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.schemas.mode06_result": {
+   "defs": [
+    "dtclab.schemas.mode06_result:Mode06MonitorResult"
+   ],
+   "file": "labs/dtclab/dtclab/schemas/mode06_result.py",
+   "kind": "runtime",
+   "loc": 30,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.schemas.payload": {
+   "defs": [
+    "dtclab.schemas.payload:DTCLabPayload",
+    "dtclab.schemas.payload:DTCLabPayload._validate_dtc_list",
+    "dtclab.schemas.payload:DTCLabPayload._validate_routing_tags",
+    "dtclab.schemas.payload:DTCLabPayload._validate_monitor_keys"
+   ],
+   "file": "labs/dtclab/dtclab/schemas/payload.py",
+   "kind": "runtime",
+   "loc": 110,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dtclab.schemas.vocabulary": {
+   "defs": [
+    "dtclab.schemas.vocabulary:DTCRoutingTag",
+    "dtclab.schemas.vocabulary:DTCSeverityClass",
+    "dtclab.schemas.vocabulary:DTCState",
+    "dtclab.schemas.vocabulary:Mode06MonitorState",
+    "dtclab.schemas.vocabulary:FuelSystemStatus",
+    "dtclab.schemas.vocabulary:HistoricalFaultContext"
+   ],
+   "file": "labs/dtclab/dtclab/schemas/vocabulary.py",
+   "kind": "runtime",
+   "loc": 121,
+   "parse_error": false,
+   "taud_markers": 0
+  }
+ },
+ "outbound_imports": {
+  "__future__": 7,
+  "dataclasses": 1,
+  "enum": 2,
+  "functools": 1,
+  "json": 1,
+  "logging": 4,
+  "math": 1,
+  "pathlib": 3,
+  "pydantic": 4,
+  "re": 4,
+  "typing": 5,
+  "yaml": 1
+ },
+ "packages": [
+  "dtclab"
+ ],
+ "public_surface": {
+  "dtclab.core.data_fusion_sanitizer:DataFusionSanitizer": {
+   "importers": [
+    "audit/scratch/C3/test_c3_probes.py",
+    "audit/scratch/P2/probes/probe_mode06_fuzz.py"
+   ],
+   "missing": false
+  },
+  "dtclab.core.data_fusion_sanitizer:_MODE06_DICTIONARY_PATH": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-675/D5.py"
+   ],
+   "missing": false
+  },
+  "dtclab.core.freeze_frame_extractor:_MANDATORY_PIDS": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_1a_inputs.py"
+   ],
+   "missing": false
+  },
+  "dtclab.core.mode06_evaluator:evaluate_monitor": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-675/D5.py"
+   ],
+   "missing": false
+  },
+  "dtclab.core:data_fusion_sanitizer": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-675/D3.py"
+   ],
+   "missing": false
+  },
+  "dtclab.family_map:ROUTING_TAG_TO_FAMILY": {
+   "importers": [
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": true
+  },
+  "dtclab.ranking:classify_top3": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/scratch/C3/edge_sweep.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": true
+  },
+  "dtclab.ranking:rank_candidates": {
+   "importers": [
+    "audit/scratch/C3/edge_sweep.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": true
+  },
+  "dtclab.schemas.dna_view:AirMeteringStrategy": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_4d_dtc_dna_view.py",
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/logic_20261213/probes/T-AUD-675/D3.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.dna_view:DtcEmissionsView": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/logic_20261213/probes/T-AUD-675/D3.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.dna_view:DtcLabDnaView": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/logic_20261213/probes/T-AUD-675/D3.py",
+    "audit/recheck_20261213/probes_D2/F-D2-10.py",
+    "audit/scratch/C3/test_c3_probes.py",
+    "audit/scratch/D2/test_d2_probes.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.dna_view:EuroEmissionCategory": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/logic_20261213/probes/T-AUD-675/D3.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.dna_view:ResolvedHorizon": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_4d_dtc_dna_view.py",
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/logic_20261213/probes/T-AUD-675/D3.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.dna_view:VinConfidence": {
+   "importers": [
+    "apps/wired/tests/test_t_aud_4d_dtc_dna_view.py",
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/logic_20261213/probes/T-AUD-675/D3.py",
+    "audit/scratch/C3/edge_sweep.py",
+    "audit/scratch/C3/test_c3_probes.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.freeze_frame": {
+   "importers": [
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.mode06_result": {
+   "importers": [
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.payload": {
+   "importers": [
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.vocabulary": {
+   "importers": [
+    "audit/scratch/C4/schema_diff.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.vocabulary:DTCRoutingTag": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-775/D8.py",
+    "labs/comlab/registry/tests/test_t_aud_775_d8.py"
+   ],
+   "missing": false
+  },
+  "dtclab.schemas.vocabulary:DTCSeverityClass": {
+   "importers": [
+    "audit/logic_20261213/probes/T-AUD-779/D7.py"
+   ],
+   "missing": false
+  },
+  "dtclab:DataFusionSanitizer": {
+   "importers": [
+    "apps/wired/wired/composition.py",
+    "audit/logic_20261213/probes/T-AUD-675/D2.py",
+    "audit/logic_20261213/probes/T-AUD-675/D3.py"
+   ],
+   "missing": false
+  }
+ },
+ "rules": [],
+ "schemas": [
+  {
+   "bases": [],
+   "class": "dtclab.core.routing_tag_mapper:_RoutingRule",
+   "fields": [
+    {
+     "data_refs": 29,
+     "field": "patterns",
+     "orphan": false,
+     "reads": 2,
+     "writes": 0
+    },
+    {
+     "data_refs": 30,
+     "field": "tag",
+     "orphan": false,
+     "reads": 24,
+     "writes": 0
+    },
+    {
+     "data_refs": 4,
+     "field": "dna_gate",
+     "orphan": false,
+     "reads": 4,
+     "writes": 0
+    }
+   ]
+  },
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "dtclab.schemas.dna_view:DtcEmissionsView",
+   "fields": [
+    {
+     "data_refs": 3,
+     "field": "has_catalyst",
+     "orphan": false,
+     "reads": 16,
+     "writes": 28
+    },
+    {
+     "data_refs": 2,
+     "field": "egr_equipped",
+     "orphan": false,
+     "reads": 11,
+     "writes": 26
+    }
+   ]
+  },
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "dtclab.schemas.dna_view:DtcLabDnaView",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "make",
+     "orphan": false,
+     "reads": 14,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "model",
+     "orphan": false,
+     "reads": 7,
+     "writes": 8
+    },
+    {
+     "data_refs": 0,
+     "field": "model_year",
+     "orphan": false,
+     "reads": 22,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "euro_emission_category",
+     "orphan": false,
+     "reads": 13,
+     "writes": 28
+    },
+    {
+     "data_refs": 0,
+     "field": "air_metering_strategy",
+     "orphan": false,
+     "reads": 4,
+     "writes": 12
+    },
+    {
+     "data_refs": 0,
+     "field": "resolved_horizon",
+     "orphan": false,
+     "reads": 23,
+     "writes": 13
+    },
+    {
+     "data_refs": 0,
+     "field": "emissions",
+     "orphan": false,
+     "reads": 31,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "confidence",
+     "orphan": false,
+     "reads": 36,
+     "writes": 35
+    }
+   ]
+  },
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "dtclab.schemas.freeze_frame:FreezeFrameRecord",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "calculated_load_pct",
+     "orphan": false,
+     "reads": 3,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "engine_rpm",
+     "orphan": false,
+     "reads": 12,
+     "writes": 7
+    },
+    {
+     "data_refs": 0,
+     "field": "coolant_temp_c",
+     "orphan": false,
+     "reads": 19,
+     "writes": 5
+    },
+    {
+     "data_refs": 0,
+     "field": "short_term_ft1",
+     "orphan": false,
+     "reads": 1,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "long_term_ft1",
+     "orphan": false,
+     "reads": 1,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "manifold_pressure_kpa",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "vehicle_speed_kmh",
+     "orphan": false,
+     "reads": 2,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "ignition_advance_deg",
+     "orphan": false,
+     "reads": 2,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "intake_air_temp_c",
+     "orphan": false,
+     "reads": 6,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "maf_gps",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "throttle_pos_pct",
+     "orphan": false,
+     "reads": 4,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "fuel_system_status",
+     "orphan": false,
+     "reads": 19,
+     "writes": 4
+    },
+    {
+     "data_refs": 0,
+     "field": "short_term_ft2",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "long_term_ft2",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "o2_voltage_b1s1",
+     "orphan": false,
+     "reads": 2,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "barometric_pressure_kpa",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "commanded_egr_pct",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "run_time_since_start_sec",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "fuel_level_pct",
+     "orphan": false,
+     "reads": 1,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "ff_open_loop_at_fault",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "ff_load_high_at_low_rpm",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "ff_ect_warmup",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "ff_iat_ect_biased",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "ff_timing_retard_severe",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "ff_codes_cleared_invalidated",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "ff_fuel_spark_cut_at_crank",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    }
+   ]
+  },
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "dtclab.schemas.mode06_result:Mode06MonitorResult",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "monitor_id",
+     "orphan": false,
+     "reads": 3,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "state",
+     "orphan": false,
+     "reads": 25,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "margin_pct",
+     "orphan": false,
+     "reads": 3,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "target_component",
+     "orphan": true,
+     "reads": 0,
+     "writes": 1
+    }
+   ]
+  },
+  {
+   "bases": [
+    "BaseModel"
+   ],
+   "class": "dtclab.schemas.payload:DTCLabPayload",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "active_mil",
+     "orphan": false,
+     "reads": 9,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "mil_flashing",
+     "orphan": false,
+     "reads": 7,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "confirmed_dtcs",
+     "orphan": false,
+     "reads": 3,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "pending_dtcs",
+     "orphan": false,
+     "reads": 8,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "permanent_dtcs",
+     "orphan": false,
+     "reads": 6,
+     "writes": 1
+    },
+    {
+     "data_refs": 0,
+     "field": "routing_tags",
+     "orphan": false,
+     "reads": 9,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "mode_06_monitors",
+     "orphan": true,
+     "reads": 0,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "historical_fault_context",
+     "orphan": false,
+     "reads": 2,
+     "writes": 0
+    },
+    {
+     "data_refs": 0,
+     "field": "freeze_frame",
+     "orphan": false,
+     "reads": 2,
+     "writes": 1
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "entries": 3,
+   "line": 13,
+   "module": "dtclab.core.dtc_ingestion_gate",
+   "name": "_VALID_MODES"
+  },
+  {
+   "entries": 12,
+   "line": 15,
+   "module": "dtclab.core.freeze_frame_extractor",
+   "name": "_MANDATORY_PIDS"
+  },
+  {
+   "entries": 4,
+   "line": 23,
+   "module": "dtclab.core.mode06_evaluator",
+   "name": "_CAN_PORTABLE_EURO_CATEGORIES"
+  },
+  {
+   "entries": 3,
+   "line": 22,
+   "module": "dtclab.schemas.payload",
+   "name": "__all__"
+  },
+  {
+   "entries": 6,
+   "line": 114,
+   "module": "dtclab.schemas.vocabulary",
+   "name": "DTC_CONFIDENCE_WEIGHTS"
+  }
+ ],
+ "test_files": 27,
+ "test_only": []
+}

@@ -6,7 +6,7 @@ Writes candidates_<group>.csv beside this file: one row per source line that hol
   subscript index, a range() argument or round()'s digits gets auto=NON_DOMAIN.
 - data files (.json, .yaml, .csv the code loads): one row per digit-bearing line; a line whose digits sit only in
   ids, dates, versions or section references gets auto=NON_DOMAIN.
-Tests, task packs, graph caches, docs and wikis are not production code and are not listed.
+Tests, task packs, graph caches, lab maps, docs and wikis are not production code and are not listed.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ GROUPS = {
     "vinlab": {"py": ["labs/vinlab/vinlab"], "data": ["labs/vinlab/vinlab/data/years.csv"]},
 }
 SKIP_PARTS = {"tests", "test", "audit_tasks", "tasks", "scratch", "graph", "docs", "wiki", "__pycache__", "research",
-              "fl_tasks", "reports"}
+              "fl_tasks", "reports", "map"}  # map = generated lab maps (audit/LAB_MAP_PIPELINE.md)
 TRIVIAL = {-1, 0, 1, 2}
 DATA_NON_DOMAIN = re.compile("|".join([
     r"\b(?:F|T|R)-[A-Z0-9]+(?:-[A-Za-z0-9]+)*", r"\bADR-\d+\b", r"\b20\d\d-\d\d-\d\d(?:T[\d:.]+Z?)?\b",

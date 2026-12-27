@@ -1,0 +1,286 @@
+{
+ "callers": {
+  "dnalab.models:VehicleDNA.new": [
+   "dnalab.assembly:build_vehicle_dna"
+  ],
+  "dnalab.models:VehicleDNA.to_json_payload": [
+   "dnalab.models:VehicleDNA.to_json"
+  ]
+ },
+ "data_atoms": [],
+ "dead": [],
+ "defs": {
+  "dnalab.assembly:build_vehicle_dna": {
+   "branches": 2,
+   "callees": [
+    "dnalab.models:VehicleDNA.new"
+   ],
+   "cls": null,
+   "decorated": false,
+   "end": 48,
+   "io": [],
+   "key": "dnalab.assembly:build_vehicle_dna",
+   "kind": "function",
+   "line": 14,
+   "loc": 35,
+   "module": "dnalab.assembly",
+   "name": "build_vehicle_dna",
+   "pure": false,
+   "refs_runtime": 9,
+   "refs_tests": 14,
+   "short": "build_vehicle_dna",
+   "taud": []
+  },
+  "dnalab.models:VehicleDNA": {
+   "bases": [],
+   "cls": null,
+   "decorated": true,
+   "end": 108,
+   "fields": [
+    "session_id",
+    "timestamp",
+    "schema_version",
+    "vin_dna",
+    "symptom_dna"
+   ],
+   "key": "dnalab.models:VehicleDNA",
+   "kind": "class",
+   "line": 22,
+   "loc": 87,
+   "module": "dnalab.models",
+   "name": "VehicleDNA",
+   "refs_runtime": 4,
+   "refs_tests": 28,
+   "short": "VehicleDNA",
+   "taud": []
+  },
+  "dnalab.models:VehicleDNA.from_json_payload": {
+   "branches": 1,
+   "callees": [],
+   "cls": "VehicleDNA",
+   "decorated": true,
+   "end": 108,
+   "io": [],
+   "key": "dnalab.models:VehicleDNA.from_json_payload",
+   "kind": "method",
+   "line": 86,
+   "loc": 23,
+   "module": "dnalab.models",
+   "name": "VehicleDNA.from_json_payload",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 9,
+   "short": "from_json_payload",
+   "taud": []
+  },
+  "dnalab.models:VehicleDNA.new": {
+   "branches": 2,
+   "callees": [],
+   "cls": "VehicleDNA",
+   "decorated": true,
+   "end": 62,
+   "io": [
+    ".now"
+   ],
+   "key": "dnalab.models:VehicleDNA.new",
+   "kind": "method",
+   "line": 36,
+   "loc": 27,
+   "module": "dnalab.models",
+   "name": "VehicleDNA.new",
+   "pure": false,
+   "refs_runtime": 27,
+   "refs_tests": 24,
+   "short": "new",
+   "taud": []
+  },
+  "dnalab.models:VehicleDNA.to_json": {
+   "branches": 0,
+   "callees": [
+    "dnalab.models:VehicleDNA.to_json_payload"
+   ],
+   "cls": "VehicleDNA",
+   "decorated": false,
+   "end": 83,
+   "io": [],
+   "key": "dnalab.models:VehicleDNA.to_json",
+   "kind": "method",
+   "line": 78,
+   "loc": 6,
+   "module": "dnalab.models",
+   "name": "VehicleDNA.to_json",
+   "pure": true,
+   "refs_runtime": 0,
+   "refs_tests": 3,
+   "short": "to_json",
+   "taud": []
+  },
+  "dnalab.models:VehicleDNA.to_json_payload": {
+   "branches": 0,
+   "callees": [],
+   "cls": "VehicleDNA",
+   "decorated": false,
+   "end": 76,
+   "io": [],
+   "key": "dnalab.models:VehicleDNA.to_json_payload",
+   "kind": "method",
+   "line": 64,
+   "loc": 13,
+   "module": "dnalab.models",
+   "name": "VehicleDNA.to_json_payload",
+   "pure": true,
+   "refs_runtime": 19,
+   "refs_tests": 48,
+   "short": "to_json_payload",
+   "taud": []
+  }
+ },
+ "dep_rows": [],
+ "doc_drift": [],
+ "docs_read": [
+  "labs/dnalab/README.md",
+  "labs/dnalab/docs/ADR_DNALab.md",
+  "labs/dnalab/docs/BDD_DNALab.md",
+  "labs/dnalab/docs/DLD_DNALab.md",
+  "labs/dnalab/docs/DNA_VOCABULARY.md",
+  "labs/dnalab/docs/HLD_DNALab.md",
+  "labs/dnalab/docs/LLD_DNALab.md",
+  "labs/dnalab/docs/PRD_DNALab.md"
+ ],
+ "isolation_violations": [],
+ "lab": "dnalab",
+ "module_edges": [
+  [
+   "dnalab",
+   "dnalab.assembly"
+  ],
+  [
+   "dnalab",
+   "dnalab.models"
+  ],
+  [
+   "dnalab.assembly",
+   "dnalab.models"
+  ]
+ ],
+ "modules": {
+  "dnalab": {
+   "defs": [],
+   "file": "labs/dnalab/dnalab/__init__.py",
+   "kind": "runtime",
+   "loc": 13,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dnalab.assembly": {
+   "defs": [
+    "dnalab.assembly:build_vehicle_dna"
+   ],
+   "file": "labs/dnalab/dnalab/assembly.py",
+   "kind": "runtime",
+   "loc": 48,
+   "parse_error": false,
+   "taud_markers": 0
+  },
+  "dnalab.models": {
+   "defs": [
+    "dnalab.models:VehicleDNA",
+    "dnalab.models:VehicleDNA.new",
+    "dnalab.models:VehicleDNA.to_json_payload",
+    "dnalab.models:VehicleDNA.to_json",
+    "dnalab.models:VehicleDNA.from_json_payload"
+   ],
+   "file": "labs/dnalab/dnalab/models.py",
+   "kind": "runtime",
+   "loc": 108,
+   "parse_error": false,
+   "taud_markers": 0
+  }
+ },
+ "outbound_imports": {
+  "__future__": 3,
+  "dataclasses": 1,
+  "datetime": 1,
+  "json": 1,
+  "symptomlab": 3,
+  "typing": 2,
+  "uuid": 1,
+  "vinlab": 2
+ },
+ "packages": [
+  "dnalab"
+ ],
+ "public_surface": {
+  "dnalab.assembly": {
+   "importers": [
+    "audit/scratch/C6/era_sweep.py"
+   ],
+   "missing": false
+  },
+  "dnalab.models:VehicleDNA": {
+   "importers": [
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  },
+  "dnalab:build_vehicle_dna": {
+   "importers": [
+    "apps/wired/fl_tasks/capture_upstream_evidence.py",
+    "apps/wired/tests/test_t_aud_1a_inputs.py",
+    "apps/wired/v7/load_corpus.py",
+    "apps/wired/wired/composition.py",
+    "audit/scratch/C6/test_c6_probes.py"
+   ],
+   "missing": false
+  }
+ },
+ "rules": [],
+ "schemas": [
+  {
+   "bases": [],
+   "class": "dnalab.models:VehicleDNA",
+   "fields": [
+    {
+     "data_refs": 0,
+     "field": "session_id",
+     "orphan": false,
+     "reads": 7,
+     "writes": 9
+    },
+    {
+     "data_refs": 0,
+     "field": "timestamp",
+     "orphan": false,
+     "reads": 3,
+     "writes": 2
+    },
+    {
+     "data_refs": 0,
+     "field": "schema_version",
+     "orphan": false,
+     "reads": 4,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "vin_dna",
+     "orphan": false,
+     "reads": 7,
+     "writes": 3
+    },
+    {
+     "data_refs": 0,
+     "field": "symptom_dna",
+     "orphan": false,
+     "reads": 10,
+     "writes": 8
+    }
+   ]
+  }
+ ],
+ "tables": [],
+ "test_files": 8,
+ "test_only": [
+  "dnalab.models:VehicleDNA.to_json"
+ ]
+}
