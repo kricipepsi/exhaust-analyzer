@@ -1,6 +1,6 @@
 """PID ingestion validator per OBDLab_KG_Wiki.md §3.
 
-Source: OBDLab_KG_Wiki.md §3.1 (sensor bounds), §3.2 (unit normalisation).
+Source: OBDLab_KG_Wiki.md §3.1 (sensor bounds).
 DNA-relative RPM check per NewArchProposal §3.3 (three-branch confidence).
 Bank-2 null contract per OBDLab_KG_Wiki.md §3.1.
 """
@@ -16,17 +16,7 @@ from obdlab.schemas.vocabulary import FuelSystemStatus
 
 logger = logging.getLogger(__name__)
 
-# wiki: §3.2 — {alternate_suffix: (canonical_suffix, conversion_fn)}
-_UNIT_CONVERSIONS = {
-    "_f":     ("_c",   lambda v: (v - 32.0) * 5.0 / 9.0),  # wiki: §3.2 — °F → °C
-    "_psi":   ("_kpa", lambda v: v * 6.895),                 # wiki: §3.2 — psi → kPa
-    "_inhg":  ("_kpa", lambda v: v * 3.386),                 # wiki: §3.2 — in Hg → kPa
-    "_lbmin": ("_gps", lambda v: v * 453.59237 / 60.0),      # wiki: §3.2 — lb/min → g/s (1 lb = 453.59237 g exactly; T-AUD-610)
-}
-
 _DNA_RPM_HEADROOM = 1.05  # design parameter, no wiki source (T-AUD-706) — 5% headroom for redline overshoot
-_STANDARD_BARO_KPA = 101.325  # wiki: §3.2 — standard sea-level barometric pressure (kPa); T-AUD-692 P1
-_INHG_TO_KPA = 3.38639        # wiki: §3.2 — 1 inHg = 3.38639 kPa (gauge vacuum → absolute MAP); T-AUD-692 R2
 _INTEGER_FIELDS = frozenset({"engine_rpm"})  # schema: payload.py `engine_rpm: int` (T-AUD-674 D10)
 
 
@@ -64,7 +54,7 @@ def _require_integral(field: str, value: object) -> None:
 class PIDIngestionValidator:
     """Validates manually-entered OBD-II PIDs against physical sensor bounds.
 
-    Source: OBDLab_KG_Wiki.md §3.1, §3.2.
+    Source: OBDLab_KG_Wiki.md §3.1.
     DNA-relative RPM check per NewArchProposal §3.3.
     """
 
@@ -78,12 +68,12 @@ class PIDIngestionValidator:
         raw_user_inputs: dict,
         dna_view: ObdLabDnaView | None = None,
     ) -> dict:
-        """Apply §3.2 unit conversions, validate against §3.1 bounds, return sanitised dict.
+        """Validate against §3.1 bounds, return sanitised dict.
 
         Raises PIDValidationError on bounds violation, DNA-RPM exceedance, or
         bank-2 null contract breach.
         """
-        sanitized = self._apply_unit_conversions(raw_user_inputs)
+        sanitized = dict(raw_user_inputs)
         self._validate_number_of_banks(sanitized)
         self._validate_bounds(sanitized)
         self._check_dna_rpm(sanitized, dna_view)
@@ -234,64 +224,6 @@ class PIDIngestionValidator:
         else:
             sanitized["fuel_system_status"] = None
             sanitized["fuel_sys_status"] = None
-
-    # ------------------------------------------------------------------
-    # §3.2 — unit normalisation
-    # ------------------------------------------------------------------
-
-    def _apply_unit_conversions(self, inputs: dict) -> dict:
-        """Convert alternate-unit fields to canonical form per §3.2.
-
-        When both an alternate and canonical field are present for the same
-        quantity, the canonical value is kept and the alternate is dropped.
-        """
-        result: dict = {}
-        for key, value in inputs.items():
-            if not isinstance(key, str):
-                result[key] = value
-                continue
-
-            if key == "manifold_vacuum_inhg":
-                if inputs.get("manifold_vacuum_kpa") is None and value is not None:
-                    _require_finite_number(key, value)
-                    try:
-                        converted = _STANDARD_BARO_KPA - value * _INHG_TO_KPA
-                    except OverflowError as exc:  # int too large for float (T-AUD-112)
-                        raise PIDValidationError(f"{key}: value too large to convert") from exc
-                    if not math.isfinite(converted):
-                        raise PIDValidationError(f"{key}: value too large to convert")
-                    if converted <= 0:
-                        raise PIDValidationError(
-                            f"{key}={value} converts to non-positive absolute MAP "
-                            f"{converted:.2f} kPa (must be > 0)"
-                        )
-                    result["manifold_vacuum_kpa"] = converted
-                continue
-
-            matched = False
-            for alt_suffix, (canon_suffix, convert_fn) in _UNIT_CONVERSIONS.items():
-                if key.endswith(alt_suffix):
-                    canon_key = key[: -len(alt_suffix)] + canon_suffix
-                    # Only convert if the canonical field is not already present
-                    # None means absent, as on a canonical key (T-AUD-112)
-                    if inputs.get(canon_key) is None and value is not None:
-                        _require_finite_number(key, value)
-                        try:
-                            converted = convert_fn(value)
-                        except OverflowError as exc:  # int too large for float (T-AUD-112)
-                            raise PIDValidationError(f"{key}: value too large to convert") from exc
-                        if not math.isfinite(converted):  # 1e308 * 6.895 is inf (T-AUD-112 review F1)
-                            raise PIDValidationError(f"{key}: value too large to convert")
-                        result[canon_key] = converted
-                    # Drop the alternate — canonical form is the output
-                    matched = True
-                    break
-
-            # A canonical None never overwrites a value converted into it (T-AUD-674 D9)
-            if not matched and key not in result:
-                result[key] = value
-
-        return result
 
     # ------------------------------------------------------------------
     # §3.1 — boundary validation

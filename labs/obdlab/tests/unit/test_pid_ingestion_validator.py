@@ -1,4 +1,4 @@
-"""Tests for PIDIngestionValidator — boundary checks, unit conversions,
+"""Tests for PIDIngestionValidator — boundary checks,
 DNA-RPM three-branch confidence, and bank-2 null contract."""
 
 from pathlib import Path
@@ -119,47 +119,8 @@ def test_bank2_not_validated_when_one_bank():
 
 
 # ======================================================================
-# Unit-conversion tests — §3.2
+# Unknown-field tests
 # ======================================================================
-
-def test_convert_fahrenheit_to_celsius():
-    validator = _make_validator()
-    result = validator.validate_and_convert({"coolant_temp_f": 212})  # 212°F = 100°C
-    assert "coolant_temp_f" not in result
-    assert result["coolant_temp_c"] == pytest.approx(100.0)
-
-
-def test_convert_psi_to_kpa():
-    validator = _make_validator()
-    result = validator.validate_and_convert({"manifold_vacuum_psi": 10.0})
-    assert "manifold_vacuum_psi" not in result
-    assert result["manifold_vacuum_kpa"] == pytest.approx(68.95)
-
-
-def test_convert_inhg_to_kpa():
-    validator = _make_validator()
-    result = validator.validate_and_convert({"manifold_vacuum_inhg": 10.0})
-    assert "manifold_vacuum_inhg" not in result
-    assert result["manifold_vacuum_kpa"] == pytest.approx(101.325 - 10.0 * 3.38639)
-
-
-def test_convert_lbmin_to_gps():
-    validator = _make_validator()
-    result = validator.validate_and_convert({"mass_airflow_lbmin": 1.0})
-    assert "mass_airflow_lbmin" not in result
-    assert result["mass_airflow_gps"] == pytest.approx(453.59237 / 60.0)  # 7.5599 (T-AUD-610)
-
-
-def test_canonical_takes_precedence_over_alternate():
-    """When both canonical and alternate are present, keep canonical, drop alternate."""
-    validator = _make_validator()
-    result = validator.validate_and_convert({
-        "coolant_temp_c": 50.0,
-        "coolant_temp_f": 212,
-    })
-    assert result["coolant_temp_c"] == 50.0
-    assert "coolant_temp_f" not in result
-
 
 def test_unknown_fields_pass_through():
     validator = _make_validator()
@@ -417,32 +378,8 @@ def test_bank2_omitted_defaults_to_one_bank_raises_on_non_null_longft2():
 
 
 # ======================================================================
-# T-AUD-112 — alternate-unit keys are checked before conversion
+# T-AUD-112 — a huge int is out of bounds
 # ======================================================================
-
-ALTERNATE_KEYS = ["coolant_temp_f", "manifold_vacuum_psi", "manifold_vacuum_inhg", "mass_airflow_lbmin"]
-
-
-@pytest.mark.parametrize(
-    "value",
-    [True, False, "12", [1.0], float("nan"), float("inf"), float("-inf"), 10**309, -(10**309), 1e308, -1e308],
-)
-@pytest.mark.parametrize("key", ALTERNATE_KEYS)
-def test_alternate_unit_rejects_non_numeric(key, value):
-    """T-AUD-112: a bool converted to an in-bounds float; str/list raised TypeError, 10**309 OverflowError, 1e308 became inf (review F1)."""
-    validator = _make_validator()
-    with pytest.raises(PIDValidationError, match=key):
-        validator.validate_and_convert({key: value})
-
-
-@pytest.mark.parametrize("key", ALTERNATE_KEYS)
-def test_alternate_unit_none_is_absent(key):
-    """T-AUD-112: None on an alternate key means absent, as None on a canonical key (it raised TypeError)."""
-    validator = _make_validator()
-    result = validator.validate_and_convert({key: None})
-    assert key not in result
-    assert all(result.get(k) is None for k in ("coolant_temp_c", "manifold_vacuum_kpa", "mass_airflow_gps"))
-
 
 def test_bound_huge_int_is_validation_error():
     """T-AUD-112: math.isfinite(10**309) raised OverflowError after T-AUD-109; a huge int is out of bounds."""
