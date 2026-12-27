@@ -25,25 +25,25 @@ RK0033,K0039,labs/obdlab/obdlab/core/semantic_consistency_checker.py,21,thermal 
 RK0034,K0040,labs/obdlab/obdlab/core/semantic_consistency_checker.py,22,closed-loop expected coolant threshold,80,°C,Physics_Gate_2 closed-loop ECT >= 80°C,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4,,
 RK0035,K0041,labs/obdlab/obdlab/core/semantic_consistency_checker.py,23,moving vehicle speed cutoff,10,km/h,Physics_Gate_1 VSS > 10 km/h while RPM < 400,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4,,
 RK0036,K0042,labs/obdlab/obdlab/core/semantic_consistency_checker.py,24,stalled engine RPM cutoff,400,rpm,Physics_Gate_1 RPM < 400 while VSS > 10,DIAGNOSTIC_THRESHOLD,OBDLab_KG_Wiki.md §4,,
-RK0039,K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,138,zero fallback total trim,,,,NON_DOMAIN,,,
-RK0040,K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,147,required count of passed semantic gates,,,,NON_DOMAIN,,,
-RK0042,K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,177,required shrtft1 key (no fallback),,,,NON_DOMAIN,,,
-RK0043,K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,178,required longft1 key (no fallback),,,,NON_DOMAIN,,,
+RK0039,K0045,labs/obdlab/obdlab/core/sensor_signal_translator.py,137,zero fallback total trim,,,,NON_DOMAIN,,,
+RK0040,K0046,labs/obdlab/obdlab/core/sensor_signal_translator.py,144,required count of passed semantic gates,,,,NON_DOMAIN,,,
+RK0042,K0050,labs/obdlab/obdlab/core/sensor_signal_translator.py,158,required shrtft1 key (no fallback),,,,NON_DOMAIN,,,
+RK0043,K0051,labs/obdlab/obdlab/core/sensor_signal_translator.py,159,required longft1 key (no fallback),,,,NON_DOMAIN,,,
 RK0047,K0057,labs/obdlab/obdlab/core/state_bucketing.py,146,default bucket edge tolerance,10,%,STRESS_IDLE condition tolerance,INTERNAL_PARAMETER,OBDLab_KG_Wiki.md §8.2,,
 RK0048,K0058,labs/obdlab/obdlab/core/state_bucketing.py,147,percentage to fraction divisor,100.0,%,tolerance percentage scaling,PHYSICAL_CONSTANT,,,
-RK0077,K0089,labs/obdlab/obdlab/schemas/payload.py,37,engine_rpm valid range,0 - 8000,rpm,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,W0066,
-RK0078,K0090,labs/obdlab/obdlab/schemas/payload.py,40,coolant_temp_c valid range,-40 - 140,°C,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
-RK0079,K0091,labs/obdlab/obdlab/schemas/payload.py,43,calculated_engine_load_pct valid range,0 - 100,%,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
-RK0080,K0092,labs/obdlab/obdlab/schemas/payload.py,46,mass_airflow_gps valid range,0 - 655.35,g/s,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
-RK0081,K0093,labs/obdlab/obdlab/schemas/payload.py,49,manifold_vacuum_kpa valid range,0 - 255,kPa,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
-RK0082,K0094,labs/obdlab/obdlab/schemas/payload.py,52,shrtft1 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0083,K0095,labs/obdlab/obdlab/schemas/payload.py,56,longft1 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0084,K0096,labs/obdlab/obdlab/schemas/payload.py,59,shrtft2 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0085,K0097,labs/obdlab/obdlab/schemas/payload.py,62,longft2 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
-RK0086,K0098,labs/obdlab/obdlab/schemas/payload.py,74,normalized_obd_lambda valid range,0.7 - 1.3,-,schema bounds,TYPICAL_RANGE,OBDLab_KG_Wiki.md §5,,
-RK0088,K0100,labs/obdlab/obdlab/schemas/payload.py,95,intake_air_temp_c schema bounds,-40 - 140,°C,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"OBDLab_KG_Wiki.md §3.1 specifies -40 to 80°C for intake_air_temp_c (cf. CK0186); T-AUD-23c: covered by the T-AUD-23b wide-input-bounds ruling (PARTLY, no fix)"
-RK0089,K0101,labs/obdlab/obdlab/schemas/payload.py,98,throttle_pos_pct valid range,0 - 100,%,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
-RK0091,K0102,labs/obdlab/obdlab/schemas/payload.py,101,control_module_voltage_v valid range,0 - 18,V,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
+RK0077,K0089,labs/obdlab/obdlab/schemas/payload.py,35,engine_rpm valid range,0 - 8000,rpm,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,W0066,
+RK0078,K0090,labs/obdlab/obdlab/schemas/payload.py,38,coolant_temp_c valid range,-40 - 140,°C,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
+RK0079,K0091,labs/obdlab/obdlab/schemas/payload.py,41,calculated_engine_load_pct valid range,0 - 100,%,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
+RK0080,K0092,labs/obdlab/obdlab/schemas/payload.py,44,mass_airflow_gps valid range,0 - 655.35,g/s,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
+RK0081,K0093,labs/obdlab/obdlab/schemas/payload.py,47,manifold_vacuum_kpa valid range,0 - 255,kPa,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
+RK0082,K0094,labs/obdlab/obdlab/schemas/payload.py,50,shrtft1 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0083,K0095,labs/obdlab/obdlab/schemas/payload.py,54,longft1 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0084,K0096,labs/obdlab/obdlab/schemas/payload.py,57,shrtft2 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0085,K0097,labs/obdlab/obdlab/schemas/payload.py,60,longft2 schema bounds,-100.0 - 99.22,%,raw schema range,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,RK0082,"RESOLVED T-AUD-24a (was -127 - 127; SAE J1979 PIDs 06-09 range, T-AUD-23a verdicts CK0181/RK0191/RK0192)"
+RK0086,K0098,labs/obdlab/obdlab/schemas/payload.py,66,normalized_obd_lambda valid range,0.7 - 1.3,-,schema bounds,TYPICAL_RANGE,OBDLab_KG_Wiki.md §5,,
+RK0088,K0100,labs/obdlab/obdlab/schemas/payload.py,84,intake_air_temp_c schema bounds,-40 - 140,°C,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,"OBDLab_KG_Wiki.md §3.1 specifies -40 to 80°C for intake_air_temp_c (cf. CK0186); T-AUD-23c: covered by the T-AUD-23b wide-input-bounds ruling (PARTLY, no fix)"
+RK0089,K0101,labs/obdlab/obdlab/schemas/payload.py,87,throttle_pos_pct valid range,0 - 100,%,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
+RK0091,K0102,labs/obdlab/obdlab/schemas/payload.py,90,control_module_voltage_v valid range,0 - 18,V,schema bounds,ANALYSER_SPEC,OBDLab_KG_Wiki.md §3.1,,
 RK0092,K0103,labs/dtclab/dtclab/core/freeze_frame_extractor.py,98,freeze-frame warmup coolant threshold,< 60,°C,ff_ect_warmup flag,DIAGNOSTIC_THRESHOLD,DTC_WIKI.md §3,,
 RK0093,K0104,labs/dtclab/dtclab/core/freeze_frame_extractor.py,105,extreme cold ambient threshold,< -10,°C,cold ambient freeze-frame flag,DIAGNOSTIC_THRESHOLD,DTC_WIKI.md §8.2,,
 RK0094,K0105,labs/dtclab/dtclab/core/freeze_frame_extractor.py,139,lug/high-load freeze-frame load threshold,> 70,%,with RPM < 1500,DIAGNOSTIC_THRESHOLD,DTC_VOCABULARY.md §12.3,,
