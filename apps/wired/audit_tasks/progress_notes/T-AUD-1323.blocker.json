@@ -1,0 +1,34 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1323",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1323_gas_no_wear_leaf_from_gas_1323(2).md",
+  "date": "2026-12-26",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "Verification step 2 restores labs/comlab/registry/case_library.html, which is not tracked; the file is under registry/docs/.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1323_gas_no_wear_leaf_from_gas_1323(2).md:129",
+      "task_says": "git checkout -- labs/comlab/registry/case_library.html",
+      "tree_says": "labs/comlab/registry/docs/case_library.html",
+      "settling_command": "git -C C:/4DApp/repo checkout -- labs/comlab/registry/case_library.html; git -C C:/4DApp/repo ls-files | grep case_library.html",
+      "settling_output": "error: pathspec 'labs/comlab/registry/case_library.html' did not match any file(s) known to git\nlabs/comlab/registry/docs/case_library.html",
+      "severity": "soft",
+      "chosen_interpretation": "Restore labs/comlab/registry/docs/case_library.html instead (the path in AGENTS.md) if a suite run changes it.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read the task, the G2 script, diff and review, and the target code",
+    "Ran all six Verification steps, the v7 impact harness and the probes on BASE 65974acf"
+  ],
+  "not_done": [
+    "Code change, tests, register resync and RESULT (continued after this record)"
+  ],
+  "cheats_declined": [],
+  "dispatch_rounds_spent": 1
+}
