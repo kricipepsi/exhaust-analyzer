@@ -72,17 +72,17 @@ otherwise): `enable_delta`, `enable_delta_v2`, `enable_vpwr_gate`,
   -> `vehicle_dna.to_json_payload()` -> `vin_dna` + `symptom_dna` dicts. On
   `VINDecodeError`, use the no-VIN fallback (MODERN horizon, NONE confidence).
   Build `SessionMetadata` including the optional `air_metering_strategy` token
-  (the VE gate reads it).
+  (OBDLab no longer reads it since OBD G1, T-AUD-1355).
 - **GASLab -> `GasLabPayload`:** build a low-idle `GasReading`, and when the case
   carries high-idle (`*_high`) values, a second `GasReading` passed as
   `GasLabContext.reading_high`. Map the snapshot fields straight across **and
   forward the high-idle fields onto the payload** (the oil case depends on this;
   the prior wiring dropped it).
-- **OBDLab -> `OBDLiveDataPayload`:** map the rich field set (`engine_warmed`,
-  `total_trim_correction_delta`(+`_b2`), `ve_pct`/`ve_validity`,
-  `rpm_state_bucket`, `o2_failure_mode`, `maf_status`/`map_status`,
-  `normalized_obd_lambda`, `per_bank_trim_delta`, `lambda_perception_delta`,
-  `fuel_system_status`; `freeze_frame_pids` removed in T-AUD-908). New optional fields default to
+- **OBDLab -> `OBDLiveDataPayload`:** map the fields COMLab reads (`engine_warmed`,
+  `total_trim_correction_delta`, `rpm_state_bucket`, `normalized_obd_lambda`,
+  `trim_analytics_gate`, `fuel_system_status`; `freeze_frame_pids` removed in T-AUD-908;
+  VE, O2-failure, MAF/MAP-status, bank-2 delta and perception-delta outputs
+  removed in OBD G1, T-AUD-1308/1356/1357). New optional fields default to
   `None`. OBD is optional — absent -> `obd_live_data=None`.
 - **DTCLab -> `DTCLabPayload`:** cross-package boundary via
   `dtc_payload.model_dump(mode="json")` -> `DTCLabPayload(**dtc_dict)` (Pydantic
@@ -96,7 +96,7 @@ and `_derive_horizon` (fallback only — DNALab now emits `resolved_horizon`).
 Every field mapped from a lab output into a COMLab payload carries an inline
 comment naming the COMLab consumer that reads it:
 ```python
-ve_pct=obd.ve_pct,  # consumer: fault_atlas_router VE-evidence gate (T-COMV2-VE-GATE-1)
+longft2=obd_payload.longft2,  # consumer: registry LC-001 bank-2 trim evidence (T-AUD-569)
 ```
 If you cannot name a COMLab reader for a field, **do not map it** — that is the
 signal/noise rule at the boundary.

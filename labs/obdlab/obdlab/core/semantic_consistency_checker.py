@@ -1,4 +1,4 @@
-"""Semantic consistency checker — 4 Physics Gates per OBDLab_KG_Wiki.md §4.
+"""Semantic consistency checker — Physics Gate 2 and the thermal gate per OBDLab_KG_Wiki.md §4.
 
 Applies after §3 PID validation and before §10-§12 computation.
 Raises SemanticConsistencyError on Physics Gate violations.
@@ -19,10 +19,10 @@ _CUTOFF_ECT_CLOSED = 80       # wiki: §4 — closed-loop expected threshold (°
 
 
 class SemanticConsistencyChecker:
-    """Enforces 4 Physics Gates (§4) and thermal gate (§4.1).
+    """Enforces Physics Gate 2 (§4) and the thermal gate (§4.1).
 
     Run after PIDIngestionValidator.validate_and_convert() and before
-    VEEngine / O2Normalizer / TrimVectorAggregator.
+    O2Normalizer / TrimVectorAggregator.
     """
 
     def evaluate(
@@ -30,7 +30,7 @@ class SemanticConsistencyChecker:
     ) -> dict[str, Any]:
         """Run all consistency gates and return a result dict.
 
-        Physics Gates 1-4 raise on violation. Thermal gate sets internal
+        Physics Gate 2 raises on violation. Thermal gate sets internal
         state only.
 
         Returns:
