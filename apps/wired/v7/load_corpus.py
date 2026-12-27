@@ -141,11 +141,6 @@ def row_to_raw_inputs(row: dict[str, str]) -> dict[str, Any]:
     if val:
         gas["block_test_passed"] = (val.lower() == "true")
 
-    for f in ("coc_target_lambda_v112", "coc_target_lambda_low", "coc_target_lambda_high", "coc_co_low_idle", "coc_co_high_idle"):
-        val = row.get(f, "").strip()
-        if val:
-            gas[f] = float(val)
-
     raw_inputs["gas"] = gas
 
     obd = {}
