@@ -1211,31 +1211,6 @@
    "name": "AirMeteringStrategyError"
   },
   {
-   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
-   "line": 185,
-   "name": "ve_engine"
-  },
-  {
-   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
-   "line": 272,
-   "name": "_expected_ve"
-  },
-  {
-   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
-   "line": 283,
-   "name": "analytics_preconditions"
-  },
-  {
-   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
-   "line": 313,
-   "name": "LinearityAccumulator"
-  },
-  {
-   "doc": "labs/obdlab/docs/DLD_OBDLab.md",
-   "line": 333,
-   "name": "LinearityAccumulator"
-  },
-  {
    "doc": "labs/obdlab/docs/HLD_OBDLab.md",
    "line": 132,
    "name": "_ve_dual"
