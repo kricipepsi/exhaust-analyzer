@@ -135,10 +135,9 @@ Enforced by `semantic_consistency_checker.py`. Run after §3 validation, before 
 
 | Rule ID | Trigger condition | Error raised | Rationale |
 |---|---|---|---|
-| `Physics_Gate_1` | `VSS > 10 km/h AND engine_rpm < 400` | `SemanticConsistencyError: vehicle moving, engine stalled` | Vehicle cannot roll at speed with a stalled engine |
 | `Physics_Gate_2` | `coolant_temp_c ≥ 80 AND fuel_sys_status == "Open_Loop_Cold"` | `SemanticConsistencyError: closed loop should be active at engine temperature` | ECU must enter closed loop by ~70 °C |
-| `Physics_Gate_3` | `calculated_ve > 90% AND induction_type == "NATURALLY_ASPIRATED" AND rpm_state_bucket == "STABILIZED_IDLE"` | `SemanticConsistencyError: VE exceeds physical limit for NA engine at idle` | NA engines cannot exceed 90% VE at idle |
-| `Physics_Gate_4` | `shrtft1 < −100 OR shrtft1 > 99.22` (or same for `longft1`) | `ValueError: input breaks safety limits` | Redundant check — also caught in §3 |
+
+Removed in OBD G1 (2026-12-27): Physics_Gate_1 (former VSS > 10 km/h and engine_rpm < 400 check) and Physics_Gate_4 (former shrtft1/longft1 < −100 or > 99.22 check, redundant with § 3) (T-AUD-1359); Physics_Gate_3 (earlier ADR-0004, former calculated_ve > 90% at idle check; induction_type removed by T-AUD-1355). Only Physics_Gate_2 and the thermal gate remain live.
 
 ### 4.1 Thermal gate
 
@@ -235,16 +234,13 @@ class O2NormalizationMode(StrEnum):
 
 Driven by `VinDNA.upstream_o2_type`. See §11.
 
-### 6.4 VEValidity — OBDLab-internal
+### 6.4 VE validity (removed)
 
-```python
-class VEValidity(StrEnum):
-    VALID                    = "VALID"
-    FAULT_VE_IDLE_COLLAPSE   = "FAULT_VE_IDLE_COLLAPSE"   # VE < 50% at STABILIZED_IDLE
-    FAULT_MAF_CONTAMINATION  = "FAULT_MAF_CONTAMINATION"  # VE < 65% at STRESS_IDLE + positive TFT
-    FAULT_VE_SENSOR_SKEW     = "FAULT_VE_SENSOR_SKEW"     # VE > 85% at idle on NA engine
-    UNKNOWN                  = "UNKNOWN"                  # insufficient inputs to compute
-```
+Removed in OBD G1 (2026-12-27): VEValidity enum (T-AUD-1308). Former VE diagnostic thresholds (domain reference only):
+
+- Idle collapse (exhaust restriction): VE < 50% at STABILIZED_IDLE
+- MAF contamination: VE < 65% at STRESS_IDLE + positive TFT
+- Sensor skew: VE > 85% at idle on NA engine
 
 ### 6.5 TrimAnalyticsGate — OBDLab-internal
 
@@ -257,33 +253,24 @@ class TrimAnalyticsGate(StrEnum):
     CKP_CMP_FAULT_ACTIVE    = "CKP_CMP_FAULT_ACTIVE"    # active P0335 / P0340
     CODES_RECENTLY_CLEARED  = "CODES_RECENTLY_CLEARED"  # < 1 drive cycle since codes_cleared
     WOT_ACTIVE              = "WOT_ACTIVE"              # throttle at wide-open
-    DFCO_ACTIVE             = "DFCO_ACTIVE"             # decel fuel cut-off
-    SEMANTIC_ERROR          = "SEMANTIC_ERROR"          # Physics Gate violation (§4)
 ```
 
-### 6.6 NodeSensorStatus — OBDLab-internal
+Removed in OBD G1 (2026-12-27): DFCO_ACTIVE and SEMANTIC_ERROR (T-AUD-1359).
 
-```python
-class NodeMAFStatus(StrEnum):
-    REAL_SENSOR_FEED   = "REAL_SENSOR_FEED"    # MAF sensor physically present and reading
-    VIRTUAL_EMULATION  = "VIRTUAL_EMULATION"   # MAP_ONLY route — MAF value is computed
+### 6.6 Node sensor status (removed)
 
-class NodeMAPStatus(StrEnum):
-    REAL_SENSOR_FEED   = "REAL_SENSOR_FEED"    # MAP sensor physically present and reading
-    BACK_CALCULATED    = "BACK_CALCULATED"     # MAF_ONLY route — MAP value is inferred
-```
+Removed in OBD G1 (2026-12-27): NodeMAFStatus and NodeMAPStatus (T-AUD-1308).
 
-### 6.7 O2FailureMode — OBDLab-internal
+### 6.7 O2 failure mode (removed)
 
-```python
-class O2FailureMode(StrEnum):
-    STUCK_LEAN          = "STUCK_LEAN"          # pinned < 0.10 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # pinned > 0.90 V (narrowband)
-    SLUGGISH            = "SLUGGISH"            # rise/fall time > 100 ms
-    DEAD                = "DEAD"                # no voltage activity
-    WRONG_CENTERLINE    = "WRONG_CENTERLINE"    # bias drift from 0.45 V stoich centre
-    HEATER_FAULT        = "HEATER_FAULT"        # heater resistance outside 4–14 Ω
-```
+Removed in OBD G1 (2026-12-27): O2FailureMode enum (T-AUD-1357). Narrowband O2 sensor failure signatures (domain reference only):
+
+- Stuck lean: pinned < 0.10 V (narrowband)
+- Stuck rich: pinned > 0.90 V (narrowband)
+- Sluggish: rise/fall time > 100 ms
+- Dead: no voltage activity
+- Wrong centerline: bias drift from 0.45 V stoich centre
+- Heater fault: heater resistance outside 4–14 Ω
 
 ---
 
@@ -308,10 +295,10 @@ Maps names used across source documents to their canonical JSON field in `OBDLiv
 | `current_engine_state_bucket` (old BP name) | `rpm_state_bucket` | SEMANTIC_CONTRACT §8 | — |
 | `HIGH_IDLE_LOAD` (superseded) | `REGULATORY_HIGH_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.1 | — |
 | stress idle / VIN-target second measurement | `STRESS_IDLE` in `RpmStateBucket` | OBD_VOCAB §3.2 | — |
-| `air_metering_strategy` (OBDLab BP) | `air_metering_strategy` (in VinDNA) | OBD_VOCAB §4.2 | — |
 | `upstream_o2_sensor_type` (OBDLab BP) | `upstream_o2_type` (in VinDNA) | SEMANTIC_CONTRACT §6.3 | — |
-| `has_turbocharged_induction` (OBDLab BP) | `induction_type == "TURBOCHARGED"` (in VinDNA) | SEMANTIC_CONTRACT §8 | — |
 | stress idle RPM target | `stress_idle_rpm_target` (in VinDNA) | OBD_VOCAB §4.4 | — |
+
+Removed in OBD G1 (2026-12-27): air_metering_strategy and induction_type from OBDLab's DNA view (T-AUD-1355).
 
 **Disambiguation:** `manifold_vacuum_kpa` is **absolute pressure in kPa**, not negative gauge pressure. Low kPa = high vacuum. Normal warm idle: 25–35 kPa (≈18–22" Hg at sea level).
 
@@ -397,12 +384,14 @@ Before running any fuel-trim, lambda, or catalyst analytics, ALL gates must retu
 | No CKP/CMP fault | No active P0335 / P0340 | `CKP_CMP_FAULT_ACTIVE` |
 | Codes not recently cleared | ≥ 1 drive cycle since `codes_cleared` | `CODES_RECENTLY_CLEARED` |
 | Not WOT | Throttle not at wide-open | `WOT_ACTIVE` |
-| Not DFCO | Decel fuel cut not active | `DFCO_ACTIVE` |
-| Semantic gates pass | §4 Physics Gates 1–4 all pass | `SEMANTIC_ERROR` |
+
+Removed in OBD G1 (2026-12-27): DFCO_ACTIVE and SEMANTIC_ERROR (T-AUD-1359).
 
 ---
 
-## 10. VE computation
+## 10. VE computation (removed from code — domain reference)
+
+Removed in OBD G1 (2026-12-27): ve_engine, ve_pct, ve_validity, VEValidity, NodeMAFStatus, and NodeMAPStatus (T-AUD-1308), and OBDLab DNA view fields engine_displacement_liters, air_metering_strategy, and induction_type (T-AUD-1355). The ideal-gas VE formula and thresholds below are retained as domain reference only.
 
 ### 10.1 Formula (Speed-Density Ideal Gas)
 
@@ -412,59 +401,18 @@ VE (%) = [MAF(g/s) × 8.314 × (IAT(°C) + 273.15)]
          [MAP(kPa) × (RPM/60) × (Displacement(L)/2) × 28.97]
 ```
 
-**Inputs:** `mass_airflow_gps`, `intake_air_temp_c`, `manifold_vacuum_kpa`, `engine_rpm`, `engine_displacement_liters` (from VinDNA).
+**Domain inputs:** `mass_airflow_gps`, `intake_air_temp_c`, `manifold_vacuum_kpa`, `engine_rpm`, and engine displacement in litres.
 
-`calculated_ve` is an **internal sensor cross-check** — it is not emitted. `ve_state_isValid` (bool) carries the result.
-
-### 10.2 Polymorphic routing (by VERoutingMode)
-
-```
-  VinDNA: air_metering_strategy
-                │
-    ┌───────────┼──────────────────────────┐
-    ▼                   ▼                  ▼
-DUAL_MAF_MAP       MAP_ONLY           MAF_ONLY
-CROSSCHECK         SPEED_DENSITY
-    │                   │                  │
-Standard VE        Emulate MAF        Back-calc MAP
-formula (§10.1)    from MAP+RPM+Disp  from MAF+RPM+Disp
-
-MAF status:   REAL_SENSOR_FEED   VIRTUAL_EMULATION   REAL_SENSOR_FEED
-MAP status:   REAL_SENSOR_FEED   REAL_SENSOR_FEED    BACK_CALCULATED
-```
-
-**MAP_ONLY emulation:**
-```
-Emulated_MAF = (MAP × RPM × Displacement) / (2 × R × IAT_K) × (target_VE / 100)
-```
-
-**MAF_ONLY back-calculation:**
-```
-Inferred_MAP = (MAF × R × IAT_K) / (RPM × Displacement / 2)
-```
-
-### 10.3 VE validation triggers
+### 10.2 VE validation triggers (domain reference)
 
 | State | Target VE | Low trigger | High trigger |
 |---|---|---|---|
-| `STABILIZED_IDLE` | 60–75% | `< 50%` → `FAULT_VE_IDLE_COLLAPSE` (structural exhaust restriction) | `> 85%` on NA engine → `FAULT_VE_SENSOR_SKEW` (calibration error) |
-| `STRESS_IDLE` | 75–85% | `< 65%` AND TFT `> +15%` → `FAULT_MAF_CONTAMINATION` | `> 95%` → forced induction suspected |
+| `STABILIZED_IDLE` | 60–75% | `< 50%` → idle collapse (structural exhaust restriction) | `> 85%` on NA engine → sensor skew (calibration error) |
+| `STRESS_IDLE` | 75–85% | `< 65%` AND TFT `> +15%` → MAF contamination | `> 95%` → forced induction suspected |
 
-### 10.4 Sub-module YAML config
+### 10.3 Ideal-gas reference expression
 
 ```yaml
-version: "3.1"
-sub_module_id: "obd_ve_calc_engine"
-dependencies:
-  inputs:
-    - "obd_live_lab:mass_airflow_gps"
-    - "obd_live_lab:manifold_vacuum_kpa"
-    - "obd_live_lab:engine_rpm"
-    - "obd_live_lab:intake_air_temp_c"
-  context:
-    - "vin_dna:engine_displacement_liters"
-    - "vin_dna:induction_type"
-execution_loop:
   formula: "((MAF * 8.314 * (IAT + 273.15)) / (MAP * (RPM / 60) * (Displacement / 2) * 28.97)) * 100"
 ```
 
@@ -541,8 +489,9 @@ Output: (lambda, O2NormalizationMode.WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA)
 
 ```
 total_trim_correction_delta    = shrtft1 + longft1    (Bank 1)
-total_trim_correction_delta_b2 = shrtft2 + longft2    (Bank 2 — V engines only)
 ```
+
+Removed in OBD G1 (2026-12-27): total_trim_correction_delta_b2 (T-AUD-1356).
 
 **Sentinels:**
 - `±10%` total: healthy operating range
@@ -1246,14 +1195,16 @@ Step 3  Healthy:             MAP plunges to ~0" Hg → rebounds 5"+ above idle o
 | < 10 (near 0) | Major vacuum leak — IAC closing to compensate for excess unmetered air |
 | > 50 | IAC above the warm normal (GM about 20–50 counts in park or neutral); near fully open only above about 160 counts |
 
-### EGR strategy divergence (critical for OBDLab VIN DNA routing)
+### EGR strategy divergence (domain reference)
 
-| `air_metering_strategy` | EGR effect on MAP | Trim response |
+Removed in OBD G1 (2026-12-27): air_metering_strategy field on OBDLab's DNA view (T-AUD-1355); the physical EGR/MAP/MAF sign distinction below remains domain reference.
+
+| Air metering strategy | EGR effect on MAP | Trim response |
 |---|---|---|
 | `MAP_ONLY_SPEED_DENSITY` | EGR raises MAP → ECU reads lower load → LTFT **positive** (lean compensation) | Positive trims at idle may be EGR, not vacuum leak |
 | `DUAL_MAF_MAP_CROSSCHECK` | EGR dilutes charge → MAF drops → ECU reads less air → LTFT **negative** (rich compensation) | Negative trims at idle may be EGR stuck open |
 
-**Rule:** Always cross-reference `VinDNA.air_metering_strategy` before assigning trim direction to an EGR fault. The same EGR fault produces opposite trim signs depending on the air metering strategy.
+**Rule:** Always cross-reference the vehicle's air metering strategy before assigning trim direction to an EGR fault. The same EGR fault produces opposite trim signs depending on the air metering strategy.
 
 ---
 
