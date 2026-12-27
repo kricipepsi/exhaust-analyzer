@@ -147,6 +147,8 @@ projection. An import-isolation audit in the test suite enforces this.
 
 ## ADR-0004: Remove Physics Gate 3; fold its intent into `FAULT_VE_SENSOR_SKEW`
 
+**Superseded in part, OBD G1 (2026-12-27):** VEValidity and the VE engine deleted by T-AUD-1308, and Physics_Gate_1, Physics_Gate_4, and gates_passed deleted by T-AUD-1359; semantic checking now runs only Physics_Gate_2 and the thermal gate.
+
 **Status:** Accepted (2026-06-08 — T-OBDV2-FIX-1, Option B)
 
 ### Context
@@ -159,18 +161,18 @@ classification, creating two code paths for one fact — and the gate raised
 ### Decision
 
 Remove Physics Gate 3 from `SemanticConsistencyChecker`. Carry its intent as
-`VEValidity.FAULT_VE_SENSOR_SKEW` in the VE engine (VE > 85 AND
+VEValidity.FAULT_VE_SENSOR_SKEW in the VE engine (VE > 85 AND
 `STABILIZED_IDLE` AND `NATURALLY_ASPIRATED`). The semantic checker now runs gates
-**1, 2, 4** only; `gates_passed` collects three.
+**1, 2, 4** only; gates_passed collects three.
 
 ### Consequences
 
 - **Positive:** one code path for the NA-VE-ceiling condition; it becomes
-  emitted evidence (`ve_validity`) rather than a pipeline-aborting raise.
-- **Positive:** removes a `dead_read` of `calculated_ve` flagged in the audit.
+  emitted evidence (ve_validity) rather than a pipeline-aborting raise.
+- **Positive:** removes a dead_read of `calculated_ve` flagged in the audit.
 - **Negative:** downstream readers must treat `FAULT_VE_SENSOR_SKEW` as a
   validity value, not an exception — a contract change COMLab must honour.
-- **Neutral:** `semantic_gates_passed` is now `len(gates_passed) == 3`.
+- **Neutral:** semantic_gates_passed is now len(gates_passed) == 3.
 
 ### Alternatives Considered
 
@@ -182,6 +184,8 @@ Remove Physics Gate 3 from `SemanticConsistencyChecker`. Carry its intent as
 ---
 
 ## ADR-0005: Unify the exception hierarchy under `ObdLabError`
+
+**Superseded in part, OBD G1 (2026-12-27):** ve_engine.py and AirMeteringStrategyError deleted by T-AUD-1308; the remaining exception hierarchy under ObdLabError stays.
 
 **Status:** Accepted (2026-06-08 — T-OBDV2-FIX-5)
 
@@ -200,7 +204,7 @@ the other gates) rather than a bare `ValueError`.
 
 ### Consequences
 
-- **Positive:** COMLab catches the whole family with one `except ObdLabError` (the unknown-strategy raise in `ve_engine.py` is `AirMeteringStrategyError` since T-AUD-17).
+- **Positive:** COMLab catches the whole family with one `except ObdLabError` (the unknown-strategy raise in ve_engine.py is AirMeteringStrategyError since T-AUD-17).
 - **Positive:** exception semantics match intent (no `AssertionError` for
   validation).
 - **Negative:** any caller that previously caught `ValueError`/`AssertionError`
@@ -256,6 +260,8 @@ sensor-fault signal consumed by COMLab trim-evidence scoring.
 
 ## ADR-0007: Prune the dead standalone classifier and orphan enums/fields
 
+**Superseded in part, OBD G1 (2026-12-27):** O2FailureMode deleted by T-AUD-1357; the remaining pruned dead surfaces stay gone.
+
 **Status:** Accepted (2026-06-08 — T-OBDV2-PURGE-1/2/3, ARCH-1/2)
 
 ### Context
@@ -263,14 +269,14 @@ sensor-fault signal consumed by COMLab trim-evidence scoring.
 Post-revive (ADR-0001), several constructs had no consumer: the standalone
 ranking/classification path (`ranking.py`, `family_map.py`), the
 `VERoutingMode` enum (a duplicate of `AirMeteringStrategy`), several
-`O2FailureMode` members (`SLUGGISH`, `DEAD`, `WRONG_CENTERLINE`, `HEATER_FAULT`),
+O2FailureMode members (`SLUGGISH`, `DEAD`, `WRONG_CENTERLINE`, `HEATER_FAULT`),
 the `ObdLabDnaView` fields `cylinder_count`/`emissions`/`resolved_horizon`, and
 the `EuroEmissionCategory`/`ResolvedHorizon` enums. The signal/noise rule says a
 field read nowhere is an orphan.
 
 ### Decision
 
-Excise all of the above. Keep `O2FailureMode` at four members
+Excise all of the above. Keep O2FailureMode at four members
 (`NO_FAULT`, `STUCK_LEAN`, `STUCK_RICH`, `WIDEBAND_OFFSET_CANDIDATE`) and
 `ObdLabDnaView` at seven fields. COMLab fusion consumes the full payload, not a
 top-3 ranking, so the classifier is genuinely dead.
@@ -294,6 +300,8 @@ top-3 ranking, so the classifier is genuinely dead.
 
 ## ADR-0008: VE is evidence only under the dual-sensor gate; single-sensor → `UNKNOWN`
 
+**Superseded in part, OBD G1 (2026-12-27):** ve_pct, ve_validity, and VEValidity deleted by T-AUD-1308; OBDLab no longer computes volumetric efficiency.
+
 **Status:** Accepted (2026-06-08 — T-OBDV2-2, Q5)
 
 ### Context
@@ -305,9 +313,9 @@ there is no independent corroboration.
 
 ### Decision
 
-Only `DUAL_MAF_MAP_CROSSCHECK` yields a classified `ve_validity` (VALID or one of
+Only `DUAL_MAF_MAP_CROSSCHECK` yields a classified ve_validity (VALID or one of
 the three fault modes). `MAP_ONLY` and `MAF_ONLY` always return
-`VEValidity.UNKNOWN`. COMLab treats VE as evidence **only** when validity is not
+VEValidity.UNKNOWN. COMLab treats VE as evidence **only** when validity is not
 `UNKNOWN`; single-sensor rationality is left to P0068-style checks.
 
 ### Consequences
@@ -322,12 +330,14 @@ the three fault modes). `MAP_ONLY` and `MAF_ONLY` always return
 
 1. **Classify validity in all three branches.** Rejected: would assert
    cross-checks that do not exist.
-2. **Emit no VE for single-sensor configs.** Rejected: `ve_pct` is still useful
+2. **Emit no VE for single-sensor configs.** Rejected: ve_pct is still useful
    context; only its *validity* is unknown.
 
 ---
 
 ## ADR-0009: Bank-2 trims are `null`, never `0.0`, on single-bank engines
+
+**Superseded in part, OBD G1 (2026-12-27):** total_trim_correction_delta_b2 and per_bank_trim_delta deleted by T-AUD-1356; the bank-2 null contract on raw trims stays.
 
 **Status:** Accepted (`OBDLab_KG_Wiki.md §3.1` contract; enforced in validator & aggregator)
 
@@ -335,12 +345,12 @@ the three fault modes). `MAP_ONLY` and `MAF_ONLY` always return
 
 Inline-engine (single-bank) vehicles have no bank-2 trims. Emitting `0.0` for an
 absent bank is indistinguishable from a real zero trim and would corrupt
-bank-asymmetry analytics (`per_bank_trim_delta`).
+bank-asymmetry analytics (per_bank_trim_delta).
 
 ### Decision
 
 When `number_of_banks == 1`, `shrtft2`/`longft2` (and the derived
-`total_trim_correction_delta_b2`, `per_bank_trim_delta`) must be `null`.
+total_trim_correction_delta_b2, per_bank_trim_delta) must be `null`.
 Supplying a non-null bank-2 value on a single-bank engine raises
 `PIDValidationError` (`SEMANTIC_CONTRACT §4.4` violation). The aggregator raises
 if `number_of_banks == 2` but a bank-2 field is `None`.
@@ -357,7 +367,7 @@ if `number_of_banks == 2` but a bank-2 field is `None`.
 ### Alternatives Considered
 
 1. **Default absent banks to `0.0`.** Rejected: conflates absence with a real
-   zero and breaks `per_bank_trim_delta`.
+   zero and breaks per_bank_trim_delta.
 2. **Omit bank-2 fields entirely from single-bank payloads.** Rejected: a
    variable field set complicates the fixed JSON contract; `null` is cleaner.
 

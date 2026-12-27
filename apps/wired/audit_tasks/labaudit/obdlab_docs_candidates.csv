@@ -12,20 +12,20 @@ C0010,docs/PRD_OBDLab.md,37,3f8ac4bbbe,,| 4DApp Engineering Lead | Architecture 
 C0011,docs/PRD_OBDLab.md,41,6f88ce23ac,,## Section 3 — Background
 C0012,docs/PRD_OBDLab.md,43,428f273953,,"**Context.** OBD-II (ISO 15031 / SAE J1979) standardises real-time engine sensor access for all post-1996 petrol vehicles. Fuel trims (`STFT`, `LTFT`), manifold pressure, mass airflow, coolant temperature, intake air temperature, throttle position, and control module voltage together describe how the ECU is managing the engine. These are the ECU's perception signals — they can be correct or wrong, but they are always present."
 C0013,docs/PRD_OBDLab.md,45,bd100690cf,,"**Why now.** The OBD standard is stable. The combination of `pydantic` v2 field validators and the `physical_sensor_bounds.json` drift guard means sensor boundaries can be enforced at ingestion and kept in sync with the wiki automatically. The v2 revive-as-emitter rework added 10 fields to the payload (21→31), widened trim bounds to the SAE J1979 rail (−100 … +99.22 %) to preserve sensor-fault signalling, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, and removed Physics Gate 3 (superseded by `FAULT_VE_SENSOR_SKEW` in the VE validity classifier)."
-C0014,docs/PRD_OBDLab.md,47,ca6184c0b5,,"**What recently became possible.** The 3-branch VE routing (dual MAF+MAP crosscheck, MAP-only speed-density, MAF-only) plus the DNA-first configuration model allows OBDLab to handle any petrol engine metering strategy without embedded lookup tables. MAF linearity monitoring (`w_theo`, `sensor_error_delta`) adds a two-point non-linearity check across idle and stress RPM bands. The guarded-emitters pattern (HLD §3) allows fields like `lambda_perception_delta` and `sensor_error_delta` to ship now with forward-registered COMLab consumers (HLD §7) without blocking on the Stage 4 COMLab rework."
+C0014,docs/PRD_OBDLab.md,47,06dc19d1a8,,"**What recently became possible.** Removed in OBD G1 (2026-12-27): 3-branch VE routing, MAF linearity monitoring (w_theo, sensor_error_delta) (T-AUD-1308), and lambda_perception_delta (T-AUD-1356); the live pipeline emits validated trims, normalized lambda, and analytics gating from the DNA-first configuration model."
 C0015,docs/PRD_OBDLab.md,51,977d78b510,,## Section 4 — Objective
 C0016,docs/PRD_OBDLab.md,59,0d3bff035e,,- **KR1:** OBDLab pipeline processes a warm-idle HIGH-confidence DNA payload in < 50 ms on reference hardware.
 C0017,docs/PRD_OBDLab.md,60,93153149f2,,- **KR2:** `OBDLivePayload` is structurally valid for all regression fixtures.
 C0018,docs/PRD_OBDLab.md,61,c8d5fec01c,,- **KR3:** Zero cross-lab Python imports (import-isolation audit in `test_dna_view.py`).
 C0019,docs/PRD_OBDLab.md,62,58f3b35cea,,- **KR4:** `physical_sensor_bounds.json` 12-field drift guard passes on every CI run (`test_sensor_bounds.py`).
-C0020,docs/PRD_OBDLab.md,63,0efb1025ff,,- **KR5:** `O2FailureMode` taxonomy carries exactly 4 values (NO_FAULT/STUCK_LEAN/STUCK_RICH/WIDEBAND_OFFSET_CANDIDATE); no pruned v1 member survives in code or doc (`test_vocabulary.py`).
+C0020,docs/PRD_OBDLab.md,63,89a3e51d28,,- **KR5:** Removed in OBD G1 (2026-12-27): O2FailureMode taxonomy (T-AUD-1357); no pruned member survives in code or doc (`test_vocabulary.py`).
 C0021,docs/PRD_OBDLab.md,64,e464ef9152,,"- **KR6:** Every payload field has a named consumer (live or forward-registered S4), per signal/noise (HLD §7)."
 C0022,docs/PRD_OBDLab.md,68,0ae3cd0bc2,,## Section 5 — Market Segment
 C0023,docs/PRD_OBDLab.md,70,fd2a1d464c,,"**Advanced workshop technician (OBD-II user):** Professionals who connect an OBD scanner to a petrol vehicle and need the raw PID stream validated, converted to consistent units, and summarised into actionable fuel-trim and VE analytics — without manually computing VE or interpreting raw O2 voltage."
 C0024,docs/PRD_OBDLab.md,74,22c5ad4bc4,,## Section 6 — Value Proposition
 C0025,docs/PRD_OBDLab.md,76,9b9801a837,,"- **Jobs addressed:** PID validation, unit conversion, VE computation, O2 lambda normalisation, fuel-trim aggregation, trim analytics validity gating, O2 failure mode classification, MAF linearity monitoring, per-cylinder misfire counting."
 C0026,docs/PRD_OBDLab.md,78,e6be1c850d,,"- **Pains relieved:** Eliminates manual unit conversion (°F, PSI, inHg, lb/min). Bank-2 null contract enforcement prevents silent downstream errors on single-bank engines. OBD-rail trim bounds (−100 … +99.22 %, SAE J1979; T-AUD-24a amends T-W-6) preserve sensor-fault signalling that narrower nominal bounds would discard."
-C0027,docs/PRD_OBDLab.md,79,18388f2b5f,,"- **Competitive advantage:** 3-branch VE routing handles MAF-only, MAP-only, and dual-sensor strategies. O2 normalisation supports narrowband voltage, wideband linear, and wideband NB-sim sensors in one module. MAF linearity monitoring adds an independent sensor-health channel. The emitter-only stance means OBDLab ships evidence without coupling to COMLab's verdict logic."
+C0027,docs/PRD_OBDLab.md,79,5a46b7c57b,,"- **Competitive advantage:** O2 normalisation supports narrowband voltage, wideband linear, and wideband NB-sim sensors in one module. The emitter-only stance means OBDLab ships evidence without coupling to COMLab's verdict logic. Removed in OBD G1 (2026-12-27): 3-branch VE routing and MAF linearity monitoring (T-AUD-1308)."
 C0028,docs/PRD_OBDLab.md,83,864fc86cf7,,## Section 7 — Solution
 C0029,docs/PRD_OBDLab.md,85,2b0a978629,,### Key Features (all P0)
 C0030,docs/PRD_OBDLab.md,87,a7855ab717,,"- P0: PID ingestion — physical-bounds validation (12 fields per `physical_sensor_bounds.json`, LLD §2) and unit conversion (°F→°C, psi→kPa, inHg→kPa, lb/min→g/s)."
@@ -33,13 +33,13 @@ C0031,docs/PRD_OBDLab.md,88,78704098e1,,"- P0: DNA-RPM gate — three-branch con
 C0032,docs/PRD_OBDLab.md,89,2d2e238669,,- P0: Bank-2 null contract — `number_of_banks == 1` enforces `shrtft2 = longft2 = None`.
 C0033,docs/PRD_OBDLab.md,90,ac55448f62,,"- P0: Semantic consistency — Physics Gates 1/2/4 + thermal gate + closed-loop gate (Physics Gate 3 removed per FIX-1; superseded by `FAULT_VE_SENSOR_SKEW` in the VE classifier, HLD §3)."
 C0034,docs/PRD_OBDLab.md,91,e15345991c,,"- P0: RPM state bucketing — 4 states from `obd_translation_rules.yaml` (STABILIZED_IDLE, REGULATORY_HIGH_IDLE, STRESS_IDLE, COLD_OPEN_LOOP_INVALID); computed before semantics per F-O7 fix (HLD §3 step [2])."
-C0035,docs/PRD_OBDLab.md,92,79a1606cc9,,- P0: VE engine — 3-branch routing by `air_metering_strategy` (DUAL_MAF_MAP_CROSSCHECK / MAP_ONLY_SPEED_DENSITY / MAF_ONLY); only dual yields classified validity (HLD §4).
+C0035,docs/PRD_OBDLab.md,92,4d77ca5b3f,,"- P0: Removed in OBD G1 (2026-12-27): VE engine and 3-branch routing by air_metering_strategy (T-AUD-1308, T-AUD-1355)."
 C0036,docs/PRD_OBDLab.md,93,3ccaea783d,,"- P0: O2 normaliser — 3-branch normalisation (narrowband 3-zone voltage→lambda, wideband passthrough, wideband NB-sim) producing unified `normalized_obd_lambda` ∈ [0.7, 1.3] (HLD §5)."
 C0037,docs/PRD_OBDLab.md,94,39e467d364,,"- P0: O2 failure mode classification — 4-value taxonomy: NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE (HLD §5; pruned SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT per ARCH-2)."
 C0038,docs/PRD_OBDLab.md,95,04487160ab,,"- P0: Fuel system status tracking — CL/OL/OL_DRIVE/OL_FAULT, mirrored from DTC_VOCABULARY §8 (T-OBDV2-6)."
 C0039,docs/PRD_OBDLab.md,96,663a6218c4,,- P0: Trim vector aggregation — bank1 and bank2 totals + per-bank delta.
-C0040,docs/PRD_OBDLab.md,97,3fc37a0910,,"- P0: Trim analytics gate — 8-condition priority gate (ENGINE_COLD → OPEN_LOOP → O2_FAULT_ACTIVE → CKP_CMP_FAULT_ACTIVE → CODES_RECENTLY_CLEARED → WOT_ACTIVE → DFCO_ACTIVE → SEMANTIC_ERROR), HLD §6. SEMANTIC_ERROR is defensive only: a violated gate raises `SemanticConsistencyError`, so `translate` does not return it today (LLD §9, T-AUD-746)."
-C0041,docs/PRD_OBDLab.md,98,f95cd532cd,,"- P0: Guarded emitters — `lambda_perception_delta` (wideband + 0x44 commanded), `w_theo` / `sensor_error_delta` (DUAL strategy + two-point accumulator); emitted only when not frozen and guard satisfied (HLD §3)."
+C0040,docs/PRD_OBDLab.md,97,b347f43723,,"- P0: Trim analytics gate — 6-condition priority gate (ENGINE_COLD → OPEN_LOOP → O2_FAULT_ACTIVE → CKP_CMP_FAULT_ACTIVE → CODES_RECENTLY_CLEARED → WOT_ACTIVE), HLD §6. Removed in OBD G1 (2026-12-27): DFCO_ACTIVE and SEMANTIC_ERROR (T-AUD-1359)."
+C0041,docs/PRD_OBDLab.md,98,bd23b91560,,"- P0: Removed in OBD G1 (2026-12-27): guarded emitters lambda_perception_delta (T-AUD-1356), w_theo, and sensor_error_delta (T-AUD-1308)."
 C0042,docs/PRD_OBDLab.md,99,ba8e1a784f,,- P0: `OBDLivePayload` Pydantic output model (31 canonical fields per DLD §4).
 C0043,docs/PRD_OBDLab.md,103,44e7847761,,- Python ≥ 3.11. Pydantic ≥ 2.5. PyYAML ≥ 6.0. No cross-lab imports.
 C0044,docs/PRD_OBDLab.md,109,a5e965b442,,### Payload fields (31 canonical)
@@ -55,16 +55,16 @@ C0053,docs/PRD_OBDLab.md,121,b80da9dcd6,,"| 9 | `longft1` | `float` | [−100.0,
 C0054,docs/PRD_OBDLab.md,122,f76f2963e8,,"| 10 | `shrtft2` | `float\|None` | [−100.0, 99.22] | SAE J1979 PID 08 (ADR-0006 amendment, T-AUD-24a) — null when single-bank |"
 C0055,docs/PRD_OBDLab.md,123,308ed8ceba,,"| 11 | `longft2` | `float\|None` | [−100.0, 99.22] | SAE J1979 PID 09 (ADR-0006 amendment, T-AUD-24a) — null when single-bank |"
 C0056,docs/PRD_OBDLab.md,124,23c1806125,,| 12 | `total_trim_correction_delta` | `float` | — | §5 / §12 — shrtft1+longft1 |
-C0057,docs/PRD_OBDLab.md,125,66907bf2f1,,| 13 | `total_trim_correction_delta_b2` | `float\|None` | — | §5 / §12 — null when single-bank |
-C0058,docs/PRD_OBDLab.md,126,a3417c088f,,| 14 | `per_bank_trim_delta` | `float\|None` | — | §5 / §12.1 — B1−B2 signed delta |
+C0057,docs/PRD_OBDLab.md,125,97effef6e6,,| 13 | total_trim_correction_delta_b2 | — | — | Removed in OBD G1 (2026-12-27) (T-AUD-1356) |
+C0058,docs/PRD_OBDLab.md,126,4b349d2770,,| 14 | per_bank_trim_delta | — | — | Removed in OBD G1 (2026-12-27) (T-AUD-1356) |
 C0059,docs/PRD_OBDLab.md,127,c1c7caa453,,"| 15 | `normalized_obd_lambda` | `float \| None` | [0.7, 1.3]; `None` while analytics are frozen | §5 / §11 |"
-C0060,docs/PRD_OBDLab.md,128,58bd99a9a2,,| 16 | `lambda_perception_delta` | `float\|None` | — | §5 — null when not wideband/0x44 |
-C0061,docs/PRD_OBDLab.md,129,d5f125a8d8,,"| 17 | `ve_pct` | `float` | [0.0, 200.0] | §6.4 — 200 ceiling for thermal-shock steam overshoot |"
-C0062,docs/PRD_OBDLab.md,130,920dfe8218,,| 18 | `ve_validity` | `VEValidity` | — | §5 / §10 |
+C0060,docs/PRD_OBDLab.md,128,9d9c831c5e,,| 16 | lambda_perception_delta | — | — | Removed in OBD G1 (2026-12-27) (T-AUD-1356) |
+C0061,docs/PRD_OBDLab.md,129,a9860fdfcc,,| 17 | ve_pct | — | — | Removed in OBD G1 (2026-12-27) (T-AUD-1308) |
+C0062,docs/PRD_OBDLab.md,130,821ab583b0,,| 18 | ve_validity | — | — | Removed in OBD G1 (2026-12-27): VEValidity enum deleted (T-AUD-1308) |
 C0063,docs/PRD_OBDLab.md,131,25877ef0f3,,| 19 | `trim_analytics_gate` | `TrimAnalyticsGate` | — | §5 / §9 |
-C0064,docs/PRD_OBDLab.md,132,b4a3c5bf2a,,| 20 | `maf_status` | `NodeMAFStatus` | — | §5 / §10 |
-C0065,docs/PRD_OBDLab.md,133,e4dfc4d78f,,| 21 | `map_status` | `NodeMAPStatus` | — | §5 / §10 |
-C0066,docs/PRD_OBDLab.md,134,3a1058a382,,| 22 | `o2_failure_mode` | `O2FailureMode` | — | §5 / §6.7 |
+C0064,docs/PRD_OBDLab.md,132,4ca83b0c2a,,| 20 | maf_status | — | — | Removed in OBD G1 (2026-12-27): NodeMAFStatus enum deleted (T-AUD-1308) |
+C0065,docs/PRD_OBDLab.md,133,5b32bbcf98,,| 21 | map_status | — | — | Removed in OBD G1 (2026-12-27): NodeMAPStatus enum deleted (T-AUD-1308) |
+C0066,docs/PRD_OBDLab.md,134,6b4d4e9882,,| 22 | o2_failure_mode | — | — | Removed in OBD G1 (2026-12-27): O2FailureMode enum deleted (T-AUD-1357) |
 C0067,docs/PRD_OBDLab.md,135,bbf0db7501,,| 23 | `fuel_system_status` | `FuelSystemStatus` | — | §5 — CL/OL/OL_DRIVE/OL_FAULT |
 C0068,docs/PRD_OBDLab.md,136,b90388832f,,| 24 | `freeze_frame_pids` | `dict` | — | §5 — ferried through from DTCLab |
 C0069,docs/PRD_OBDLab.md,137,7ab0a7dac4,,"| 25 | `intake_air_temp_c` | `float` | [−40, 140] | §3.1 / §5 |"
@@ -72,21 +72,21 @@ C0070,docs/PRD_OBDLab.md,138,0f66db3e9a,,"| 26 | `throttle_pos_pct` | `float` | 
 C0071,docs/PRD_OBDLab.md,139,a20e3f2a1c,,"| 27 | `control_module_voltage_v` | `float` | [0, 18] | §3.1 / §5 — PCM pin supply |"
 C0072,docs/PRD_OBDLab.md,140,402ce51ce9,,"| 28 | `per_cylinder_misfire_counts` | `dict[int,int]\|None` | — | research/chunks/fuel-trim/17 |"
 C0073,docs/PRD_OBDLab.md,141,fdf3b500ea,,"| 29 | `ltft_cell_vector` | `dict[int,float]\|None` | — | research/chunks/fuel-trim/13 |"
-C0074,docs/PRD_OBDLab.md,142,21cb616df9,,| 30 | `w_theo` | `float\|None` | — | research/chunks/pids-protocol/05 — speed-density theoretical airflow (g/s) |
-C0075,docs/PRD_OBDLab.md,143,4f3aed4b71,,| 31 | `sensor_error_delta` | `float\|None` | — | research/chunks/pids-protocol/05 — two-point non-linearity delta (%) |
+C0074,docs/PRD_OBDLab.md,142,547d24b2c6,,| 30 | w_theo | — | — | Removed in OBD G1 (2026-12-27) (T-AUD-1308) |
+C0075,docs/PRD_OBDLab.md,143,5128478146,,| 31 | sensor_error_delta | — | — | Removed in OBD G1 (2026-12-27) (T-AUD-1308) |
 C0076,docs/PRD_OBDLab.md,145,15a312ecfb,,### DNA view fields (9)
-C0077,docs/PRD_OBDLab.md,149,7b91a3a60b,,| 1 | `engine_displacement_liters` | `float\|None` | KG_Wiki §10 — for VE formula |
+C0077,docs/PRD_OBDLab.md,149,288e624bb9,,| 1 | engine_displacement_liters | — | Removed in OBD G1 (2026-12-27) (T-AUD-1355) |
 C0078,docs/PRD_OBDLab.md,150,26d7927c88,,| 2 | `rated_rpm` | `int\|None` | KG_Wiki §3.1 — DNA-relative RPM ceiling |
 C0079,docs/PRD_OBDLab.md,151,257fe03b1d,,| 3 | `stress_idle_rpm_target` | `int\|None` | OBD_VOCABULARY §3.2 — per-vehicle stress RPM |
-C0080,docs/PRD_OBDLab.md,152,dcf16f5abd,,| 4 | `air_metering_strategy` | `AirMeteringStrategy` | KG_Wiki §6.2 — VE routing switch |
+C0080,docs/PRD_OBDLab.md,152,8455722d5f,,| 4 | air_metering_strategy | — | Removed in OBD G1 (2026-12-27): AirMeteringStrategy enum deleted (T-AUD-1355) |
 C0081,docs/PRD_OBDLab.md,153,c05f6b327b,,| 5 | `upstream_o2_type` | `O2SensorType` | KG_Wiki §11 — O2 normalisation switch |
-C0082,docs/PRD_OBDLab.md,154,abd44ced9b,,| 6 | `induction_type` | `InductionType` | KG_Wiki §4 — NA/turbo |
+C0082,docs/PRD_OBDLab.md,154,2b95c2159b,,| 6 | induction_type | — | Removed in OBD G1 (2026-12-27): InductionType enum deleted (T-AUD-1355) |
 C0083,docs/PRD_OBDLab.md,155,f91871492c,,| 7 | `confidence` | `VinConfidence` | NewArchProposal §3.3 — three-branch gate |
 C0084,docs/PRD_OBDLab.md,159,2723f4f59c,,### Vocabulary — 8 StrEnums (DLD §2)
 C0085,docs/PRD_OBDLab.md,164,9516e023a0,,"| `O2NormalizationMode` | NARROWBAND_VOLTAGE_TO_LAMBDA, WIDEBAND_PASSTHROUGH, WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA, O2_CHANNEL_FAULT |"
-C0086,docs/PRD_OBDLab.md,166,528b398501,,"| `TrimAnalyticsGate` | VALID, ENGINE_COLD, OPEN_LOOP, O2_FAULT_ACTIVE, CKP_CMP_FAULT_ACTIVE, CODES_RECENTLY_CLEARED, WOT_ACTIVE, DFCO_ACTIVE, SEMANTIC_ERROR (defensive only: a violated gate raises `SemanticConsistencyError`, so `translate` does not return it today (LLD §9, T-AUD-746)) |"
+C0086,docs/PRD_OBDLab.md,166,4d055b459f,,"| `TrimAnalyticsGate` | VALID, ENGINE_COLD, OPEN_LOOP, O2_FAULT_ACTIVE, CKP_CMP_FAULT_ACTIVE, CODES_RECENTLY_CLEARED, WOT_ACTIVE (DFCO_ACTIVE and SEMANTIC_ERROR removed in OBD G1 (2026-12-27), T-AUD-1359) |"
 C0087,docs/PRD_OBDLab.md,169,282fc001d4,NON_DOMAIN,"| `FuelSystemStatus` | CL, OL, OL_DRIVE, OL_FAULT (mirrored from DTC_VOCABULARY §8) |"
-C0088,docs/PRD_OBDLab.md,170,042f1cbd41,,"| `O2FailureMode` | NO_FAULT, STUCK_LEAN, STUCK_RICH, WIDEBAND_OFFSET_CANDIDATE |"
+C0088,docs/PRD_OBDLab.md,170,a97e2c6c4f,,| O2FailureMode | Removed in OBD G1 (2026-12-27) (T-AUD-1357) |
 C0089,docs/PRD_OBDLab.md,172,5bb8325610,,### Physical sensor bounds — 12 fields (LLD §2)
 C0090,docs/PRD_OBDLab.md,176,26562f3a38,,| `engine_rpm` | 0 | 8000 | RPM | wiki: §3.1 |
 C0091,docs/PRD_OBDLab.md,177,716602ba93,,| `coolant_temp_c` | −40.0 | 140.0 | °C | wiki: §3.1 |
@@ -109,7 +109,7 @@ C0107,docs/PRD_OBDLab.md,198,679e9c05d7,,| R (MAF linearity) | 0.287 | kJ/(kg·K
 C0108,docs/PRD_OBDLab.md,199,960f3e6950,,| CONSTANT_120 | 120.0 | — | research/chunks/pids-protocol/05 — 4-stroke/60s factor |
 C0109,docs/PRD_OBDLab.md,205,c1deaf7ee1,,| `physical_sensor_bounds.json` is the single source of truth for PID bounds (12 fields) | `test_sensor_bounds.py` drift guard vs `OBDLab_KG_Wiki.md §3.1` |
 C0110,docs/PRD_OBDLab.md,207,09b48df809,,| `O2_CHANNEL_FAULT` is a formal 4th member of `O2NormalizationMode` (sentinel for out-of-range O2 input) | Guarded by `test_vocabulary.py` enum-vs-wiki drift check |
-C0111,docs/PRD_OBDLab.md,208,f54454865b,,| `O2FailureMode` carries exactly 4 values (NO_FAULT/STUCK_LEAN/STUCK_RICH/WIDEBAND_OFFSET_CANDIDATE); no pruned v1 member (SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT) survives | `test_vocabulary.py` codebase scan |
+C0111,docs/PRD_OBDLab.md,208,ebd5aa6957,,| O2FailureMode removed in OBD G1 (2026-12-27) (T-AUD-1357); no pruned member survives | `test_vocabulary.py` codebase scan |
 C0112,docs/PRD_OBDLab.md,209,c2d0e76b9d,,"| Cold engine defaults (`lambda=None`, `trim_delta=0.0`) are COMLab-acceptable (T-AUD-17) | COMLab must treat `analytics_frozen=True` as a signal to skip trim analysis |"
 C0113,docs/PRD_OBDLab.md,210,52ac152b1e,,| OBD-rail trim bounds (−100 … +99.22 %) capture sensor-fault signalling that narrower nominal bounds would discard | COMLab trim-evidence scoring consumes railed-trim signal |
 C0114,docs/PRD_OBDLab.md,211,dcc5bcb435,,"| `WIDEBAND_OFFSET_CANDIDATE` is a proposal flag, never a verdict | COMLab `T-COMV2-O2OFFSET-1` (Stage 4) is the named consumer |"
@@ -117,13 +117,13 @@ C0115,docs/PRD_OBDLab.md,215,382c4253a7,,## Section 8 — Release
 C0116,docs/PRD_OBDLab.md,217,28e7ab2db7,NON_DOMAIN,### v2 Scope
 C0117,docs/PRD_OBDLab.md,219,4ff137ac48,,"All P0 features above. The v2 rework (T-OBDV2-0 through T-OBDV2-11) revived OBDLab as a pure emitter, expanded the payload from 21 to 31 fields, replaced the legacy O2 failure taxonomy with a 4-value consumer-backed classification, added FuelSystemStatus tracking, widened trim bounds to the OBD rail, removed Physics Gate 3, added MAF linearity monitoring, and established the guarded-emitters pattern for forward-registered COMLab consumers (HLD §7)."
 C0118,docs/PRD_OBDLab.md,221,d3b50b99ca,,### Explicitly Deferred (v3 / COMLab Stage 4)
-C0119,docs/PRD_OBDLab.md,223,a02d7d0180,,"- `dna_view=None` fallback displacement for VE (currently returns `VEValidity.UNKNOWN`, `ve_pct=0.0`)."
-C0120,docs/PRD_OBDLab.md,224,d84b69d4a4,,- Descriptive names for regression fixtures (currently `case_01`–`case_06`).
-C0121,docs/PRD_OBDLab.md,226,e1ea693ea0,,- PID 0x44 `commanded_equivalence_ratio` λ-range bound (currently numeric check only; FU-ECU-2).
+C0119,docs/PRD_OBDLab.md,223,5d676f2c28,,"- Removed in OBD G1 (2026-12-27): VE fallback displacement (VEValidity, ve_pct deleted in T-AUD-1308)."
+C0120,docs/PRD_OBDLab.md,224,7037e3c78e,,- Descriptive names for regression fixtures (currently case_01–case_06).
+C0121,docs/PRD_OBDLab.md,226,2e13afdd30,,- Removed in OBD G1 (2026-12-27): PID 0x44 commanded_equivalence_ratio bound note (T-AUD-1356).
 C0122,docs/PRD_OBDLab.md,230,443e38e327,,1. KR1–KR6 all pass in CI.
 C0123,docs/PRD_OBDLab.md,231,e5c4e966fe,,2. All regression fixtures produce structurally valid `OBDLivePayload` (31 fields).
 C0124,docs/PRD_OBDLab.md,232,243b5e2771,NON_DOMAIN,3. `HIGH_IDLE_LOAD` scan finds zero occurrences in `obdlab/`.
-C0125,docs/PRD_OBDLab.md,233,cf3f594183,,4. `O2FailureMode` scan finds zero occurrences of SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT in `obdlab/`.
+C0125,docs/PRD_OBDLab.md,233,8cb859828f,,4. Removed in OBD G1 (2026-12-27): O2FailureMode scan (T-AUD-1357).
 C0126,docs/PRD_OBDLab.md,234,5ad75746cd,NON_DOMAIN,5. No cross-lab Python imports (import-isolation audit).
 C0127,docs/PRD_OBDLab.md,235,2986c61a66,,6. `physical_sensor_bounds.json` 12-field drift guard passes.
 C0128,docs/PRD_OBDLab.md,236,d40c86f3b3,,7. Every payload field has a named consumer (live or forward-registered S4) per HLD §7.
@@ -625,64 +625,64 @@ C0624,docs/ADR_OBDLab.md,127,609e5ab35b,NON_DOMAIN,"`DTC_VOCABULARY §8`, with a
 C0625,docs/ADR_OBDLab.md,141,4225252c3f,NON_DOMAIN,1. **Shared `common` package** of cross-lab enums. Rejected: reintroduces the
 C0626,docs/ADR_OBDLab.md,143,e376d3c807,NON_DOMAIN,2. **Direct import from DTCLab** for `FuelSystemStatus`. Rejected: violates the
 C0627,docs/ADR_OBDLab.md,148,6e686854ef,,## ADR-0004: Remove Physics Gate 3; fold its intent into `FAULT_VE_SENSOR_SKEW`
-C0628,docs/ADR_OBDLab.md,150,568457303a,NON_DOMAIN,"**Status:** Accepted (2026-06-08 — T-OBDV2-FIX-1, Option B)"
-C0629,docs/ADR_OBDLab.md,154,26bc3a88df,,"Physics Gate 3 raised on ""VE > 90% on a naturally-aspirated engine at stabilized"
-C0630,docs/ADR_OBDLab.md,161,ef9fddea07,,Remove Physics Gate 3 from `SemanticConsistencyChecker`. Carry its intent as
-C0631,docs/ADR_OBDLab.md,162,4ee52cdcfc,,`VEValidity.FAULT_VE_SENSOR_SKEW` in the VE engine (VE > 85 AND
-C0632,docs/ADR_OBDLab.md,164,4dbf529652,,"**1, 2, 4** only; `gates_passed` collects three."
-C0633,docs/ADR_OBDLab.md,173,a06b4e26d7,,- **Neutral:** `semantic_gates_passed` is now `len(gates_passed) == 3`.
-C0634,docs/ADR_OBDLab.md,177,5a8fbce4ae,,1. **Keep Gate 3 as a raise** (Option A). Rejected: hard-stops on an evidence
-C0635,docs/ADR_OBDLab.md,179,a82c2e2a83,NON_DOMAIN,2. **Keep both** the gate and the validity value. Rejected: two sources of truth
-C0636,docs/ADR_OBDLab.md,184,b7e80f573e,NON_DOMAIN,## ADR-0005: Unify the exception hierarchy under `ObdLabError`
-C0637,docs/ADR_OBDLab.md,186,eef2d7c349,NON_DOMAIN,**Status:** Accepted (2026-06-08 — T-OBDV2-FIX-5)
-C0638,docs/ADR_OBDLab.md,198,4d95590175,,under it. Physics Gate 4 now raises `SemanticConsistencyError` (consistent with
-C0639,docs/ADR_OBDLab.md,203,e556814ab8,NON_DOMAIN,- **Positive:** COMLab catches the whole family with one `except ObdLabError` (the unknown-strategy raise in `ve_engine.py` is `AirMeteringStrategyError` since T-AUD-17).
-C0640,docs/ADR_OBDLab.md,212,e792d48496,NON_DOMAIN,"1. **Leave stdlib bases in place.** Rejected: forces broad, imprecise `except`"
-C0641,docs/ADR_OBDLab.md,214,25b5690c17,NON_DOMAIN,2. **Multiple unrelated roots** (one per module). Rejected: defeats the
-C0642,docs/ADR_OBDLab.md,219,a534c7dbea,,## ADR-0006: Widen fuel-trim bounds to the OBD rail `±127` and treat rails as signal
-C0643,docs/ADR_OBDLab.md,221,f9641fff6a,NON_DOMAIN,"**Status:** Amended (T-AUD-24a, 2026-11-15)"
-C0644,docs/ADR_OBDLab.md,223,1bfefd6c1c,NON_DOMAIN,### Amendment (T-AUD-24a)
-C0645,docs/ADR_OBDLab.md,225,8d420b003e,,"SAE J1979 PIDs `06`–`09` (`shrtft1`, `longft1`, `shrtft2`, `longft2`) encode fuel trim as `(A - 128) * 100 / 128` for raw byte `A` in `0..255`, which spans `-100.0 .. +99.22 %` (`A = 0` → `-100 %`; `A = 255` → `+99.21875 %`). ECUs cannot emit `±127`; a saturated/railed trim reads at `-100` or `+99.22 %` (per-trim bounds `[-100.0, 99.22]`, summed `total_trim_correction_delta` bounds `[-200.0, 198.44]`). The ""railed trim is a signal"" principle stands: COMLab's downstream consumers gate well inside these limits at `|trim| >= 25 %` and `-15 %` (`fault_atlas_router.py:103`, `ecu_hardware_checker.py:14`, `perception_contradiction.py:54`). See `labs/gaslab/audit_tasks/wikiaudit/verdicts.csv` verdicts `CK0181`, `RK0191`, and `RK0192`."
-C0646,docs/ADR_OBDLab.md,229,03c9ec2207,,"The OBD-nominal trim range is roughly `[-100, 99.22]%`. Real ECUs report"
-C0647,docs/ADR_OBDLab.md,230,5d596d6a39,,**railed** values (`±127`) when a trim saturates — and a railed trim is itself a
-C0648,docs/ADR_OBDLab.md,232,a26c6d64ea,,Rejecting `±127` as out-of-bounds would discard that signal.
-C0649,docs/ADR_OBDLab.md,237,834a646890,,"Physics Gate 4 rails) to `[-127, 127]`. Document the rail value as a"
-C0650,docs/ADR_OBDLab.md,244,a6f60a9ebe,,values that happen to fall inside `±127`; semantic plausibility moves
-C0651,docs/ADR_OBDLab.md,246,697dba5b59,,"- **Neutral:** bounds, Physics Gate 4 rails, and the JSON note are kept in sync."
-C0652,docs/ADR_OBDLab.md,250,ed74bf3f67,,1. **Keep nominal bounds and reject `±127`.** Rejected: loses the saturation
-C0653,docs/ADR_OBDLab.md,252,791fd4450a,,2. **Clamp `±127` to nominal.** Rejected: fabricates a value and still loses the
-C0654,docs/ADR_OBDLab.md,257,b7929e559b,NON_DOMAIN,## ADR-0007: Prune the dead standalone classifier and orphan enums/fields
-C0655,docs/ADR_OBDLab.md,259,f7673da7d5,,"**Status:** Accepted (2026-06-08 — T-OBDV2-PURGE-1/2/3, ARCH-1/2)"
-C0656,docs/ADR_OBDLab.md,263,9a030384dd,NON_DOMAIN,"Post-revive (ADR-0001), several constructs had no consumer: the standalone"
-C0657,docs/ADR_OBDLab.md,266,9eb65df9f0,,"`O2FailureMode` members (`SLUGGISH`, `DEAD`, `WRONG_CENTERLINE`, `HEATER_FAULT`),"
-C0658,docs/ADR_OBDLab.md,273,d0dfc24e58,,Excise all of the above. Keep `O2FailureMode` at four members
-C0659,docs/ADR_OBDLab.md,276,94e22d5b93,,"top-3 ranking, so the classifier is genuinely dead."
-C0660,docs/ADR_OBDLab.md,283,f62a559853,,build `ObdLabDnaView` (8 files in PURGE-2) — a one-time cost.
-C0661,docs/ADR_OBDLab.md,285,e0892a115c,NON_DOMAIN,"(ADR-0002), not by un-deleting."
-C0662,docs/ADR_OBDLab.md,289,b4ea8aef21,NON_DOMAIN,"1. **Keep orphans ""for future use"".** Rejected: direct signal/noise breach."
-C0663,docs/ADR_OBDLab.md,290,54cefb6840,NON_DOMAIN,2. **Mark them deprecated but retained.** Rejected: dead surface still has to be
-C0664,docs/ADR_OBDLab.md,295,5c2d9fdb76,NON_DOMAIN,## ADR-0008: VE is evidence only under the dual-sensor gate; single-sensor → `UNKNOWN`
-C0665,docs/ADR_OBDLab.md,297,4fe3e4a754,,"**Status:** Accepted (2026-06-08 — T-OBDV2-2, Q5)"
-C0666,docs/ADR_OBDLab.md,311,17c35e4537,,`UNKNOWN`; single-sensor rationality is left to P0068-style checks.
-C0667,docs/ADR_OBDLab.md,316,8f8ed7eb91,,- **Positive:** the `0.0` sentinel + `UNKNOWN` pair cleanly suppresses VE-based
-C0668,docs/ADR_OBDLab.md,323,113011af06,NON_DOMAIN,1. **Classify validity in all three branches.** Rejected: would assert
-C0669,docs/ADR_OBDLab.md,325,eb8a995055,NON_DOMAIN,2. **Emit no VE for single-sensor configs.** Rejected: `ve_pct` is still useful
-C0670,docs/ADR_OBDLab.md,330,a2aaf60cbd,,"## ADR-0009: Bank-2 trims are `null`, never `0.0`, on single-bank engines"
-C0671,docs/ADR_OBDLab.md,332,6b9f6400e7,NON_DOMAIN,**Status:** Accepted (`OBDLab_KG_Wiki.md §3.1` contract; enforced in validator & aggregator)
-C0672,docs/ADR_OBDLab.md,336,0ce8dad871,,Inline-engine (single-bank) vehicles have no bank-2 trims. Emitting `0.0` for an
-C0673,docs/ADR_OBDLab.md,342,c8d9de3c84,,"When `number_of_banks == 1`, `shrtft2`/`longft2` (and the derived"
-C0674,docs/ADR_OBDLab.md,343,43a4446069,,"`total_trim_correction_delta_b2`, `per_bank_trim_delta`) must be `null`."
-C0675,docs/ADR_OBDLab.md,344,07e3532cac,,Supplying a non-null bank-2 value on a single-bank engine raises
-C0676,docs/ADR_OBDLab.md,345,0000a55f31,NON_DOMAIN,`PIDValidationError` (`SEMANTIC_CONTRACT §4.4` violation). The aggregator raises
-C0677,docs/ADR_OBDLab.md,346,e9f744e094,,if `number_of_banks == 2` but a bank-2 field is `None`.
-C0678,docs/ADR_OBDLab.md,352,1548179902,,- **Negative:** callers must pass `None` (not `0.0`) for absent banks — a
-C0679,docs/ADR_OBDLab.md,354,04718872cb,,- **Neutral:** bank-2 validation in bounds-checking is conditional on
-C0680,docs/ADR_OBDLab.md,355,bc1b28d256,,`number_of_banks == 2`.
-C0681,docs/ADR_OBDLab.md,359,3c5e609d71,,1. **Default absent banks to `0.0`.** Rejected: conflates absence with a real
-C0682,docs/ADR_OBDLab.md,361,2ad8f5ae37,,2. **Omit bank-2 fields entirely from single-bank payloads.** Rejected: a
-C0683,docs/ADR_OBDLab.md,369,61c2ee7310,NON_DOMAIN,"- `tasks/PROGRESS.md` — the OBDLab v2 task ledger (consumers, proposals, FU table)."
-C0684,docs/ADR_OBDLab.md,370,0f7a59dd5b,NON_DOMAIN,- `tasks/T-OBDV2-0_revive_emitter_decision.md` — the scope-gate decision.
-C0685,docs/ADR_OBDLab.md,372,d61d542830,,"- Proposals registry: `EP-OBD-11/12/17`, `EP-OBD-IN-05/07/08`, `EP-DTC-NOSTART-1`."
+C0628,docs/ADR_OBDLab.md,152,568457303a,NON_DOMAIN,"**Status:** Accepted (2026-06-08 — T-OBDV2-FIX-1, Option B)"
+C0629,docs/ADR_OBDLab.md,156,26bc3a88df,,"Physics Gate 3 raised on ""VE > 90% on a naturally-aspirated engine at stabilized"
+C0630,docs/ADR_OBDLab.md,163,ef9fddea07,,Remove Physics Gate 3 from `SemanticConsistencyChecker`. Carry its intent as
+C0631,docs/ADR_OBDLab.md,164,40ebd3f55f,,VEValidity.FAULT_VE_SENSOR_SKEW in the VE engine (VE > 85 AND
+C0632,docs/ADR_OBDLab.md,166,9e0d66c0c7,,"**1, 2, 4** only; gates_passed collects three."
+C0633,docs/ADR_OBDLab.md,175,0cc6f00a06,,- **Neutral:** semantic_gates_passed is now len(gates_passed) == 3.
+C0634,docs/ADR_OBDLab.md,179,5a8fbce4ae,,1. **Keep Gate 3 as a raise** (Option A). Rejected: hard-stops on an evidence
+C0635,docs/ADR_OBDLab.md,181,a82c2e2a83,NON_DOMAIN,2. **Keep both** the gate and the validity value. Rejected: two sources of truth
+C0636,docs/ADR_OBDLab.md,186,b7e80f573e,NON_DOMAIN,## ADR-0005: Unify the exception hierarchy under `ObdLabError`
+C0637,docs/ADR_OBDLab.md,190,eef2d7c349,NON_DOMAIN,**Status:** Accepted (2026-06-08 — T-OBDV2-FIX-5)
+C0638,docs/ADR_OBDLab.md,202,4d95590175,,under it. Physics Gate 4 now raises `SemanticConsistencyError` (consistent with
+C0639,docs/ADR_OBDLab.md,207,d2118abf6d,NON_DOMAIN,- **Positive:** COMLab catches the whole family with one `except ObdLabError` (the unknown-strategy raise in ve_engine.py is AirMeteringStrategyError since T-AUD-17).
+C0640,docs/ADR_OBDLab.md,216,e792d48496,NON_DOMAIN,"1. **Leave stdlib bases in place.** Rejected: forces broad, imprecise `except`"
+C0641,docs/ADR_OBDLab.md,218,25b5690c17,NON_DOMAIN,2. **Multiple unrelated roots** (one per module). Rejected: defeats the
+C0642,docs/ADR_OBDLab.md,223,a534c7dbea,,## ADR-0006: Widen fuel-trim bounds to the OBD rail `±127` and treat rails as signal
+C0643,docs/ADR_OBDLab.md,225,f9641fff6a,NON_DOMAIN,"**Status:** Amended (T-AUD-24a, 2026-11-15)"
+C0644,docs/ADR_OBDLab.md,227,1bfefd6c1c,NON_DOMAIN,### Amendment (T-AUD-24a)
+C0645,docs/ADR_OBDLab.md,229,8d420b003e,,"SAE J1979 PIDs `06`–`09` (`shrtft1`, `longft1`, `shrtft2`, `longft2`) encode fuel trim as `(A - 128) * 100 / 128` for raw byte `A` in `0..255`, which spans `-100.0 .. +99.22 %` (`A = 0` → `-100 %`; `A = 255` → `+99.21875 %`). ECUs cannot emit `±127`; a saturated/railed trim reads at `-100` or `+99.22 %` (per-trim bounds `[-100.0, 99.22]`, summed `total_trim_correction_delta` bounds `[-200.0, 198.44]`). The ""railed trim is a signal"" principle stands: COMLab's downstream consumers gate well inside these limits at `|trim| >= 25 %` and `-15 %` (`fault_atlas_router.py:103`, `ecu_hardware_checker.py:14`, `perception_contradiction.py:54`). See `labs/gaslab/audit_tasks/wikiaudit/verdicts.csv` verdicts `CK0181`, `RK0191`, and `RK0192`."
+C0646,docs/ADR_OBDLab.md,233,03c9ec2207,,"The OBD-nominal trim range is roughly `[-100, 99.22]%`. Real ECUs report"
+C0647,docs/ADR_OBDLab.md,234,5d596d6a39,,**railed** values (`±127`) when a trim saturates — and a railed trim is itself a
+C0648,docs/ADR_OBDLab.md,236,a26c6d64ea,,Rejecting `±127` as out-of-bounds would discard that signal.
+C0649,docs/ADR_OBDLab.md,241,834a646890,,"Physics Gate 4 rails) to `[-127, 127]`. Document the rail value as a"
+C0650,docs/ADR_OBDLab.md,248,a6f60a9ebe,,values that happen to fall inside `±127`; semantic plausibility moves
+C0651,docs/ADR_OBDLab.md,250,697dba5b59,,"- **Neutral:** bounds, Physics Gate 4 rails, and the JSON note are kept in sync."
+C0652,docs/ADR_OBDLab.md,254,ed74bf3f67,,1. **Keep nominal bounds and reject `±127`.** Rejected: loses the saturation
+C0653,docs/ADR_OBDLab.md,256,791fd4450a,,2. **Clamp `±127` to nominal.** Rejected: fabricates a value and still loses the
+C0654,docs/ADR_OBDLab.md,261,b7929e559b,NON_DOMAIN,## ADR-0007: Prune the dead standalone classifier and orphan enums/fields
+C0655,docs/ADR_OBDLab.md,265,f7673da7d5,,"**Status:** Accepted (2026-06-08 — T-OBDV2-PURGE-1/2/3, ARCH-1/2)"
+C0656,docs/ADR_OBDLab.md,269,9a030384dd,NON_DOMAIN,"Post-revive (ADR-0001), several constructs had no consumer: the standalone"
+C0657,docs/ADR_OBDLab.md,272,f83333c791,,"O2FailureMode members (`SLUGGISH`, `DEAD`, `WRONG_CENTERLINE`, `HEATER_FAULT`),"
+C0658,docs/ADR_OBDLab.md,279,55ac580750,,Excise all of the above. Keep O2FailureMode at four members
+C0659,docs/ADR_OBDLab.md,282,94e22d5b93,,"top-3 ranking, so the classifier is genuinely dead."
+C0660,docs/ADR_OBDLab.md,289,f62a559853,,build `ObdLabDnaView` (8 files in PURGE-2) — a one-time cost.
+C0661,docs/ADR_OBDLab.md,291,e0892a115c,NON_DOMAIN,"(ADR-0002), not by un-deleting."
+C0662,docs/ADR_OBDLab.md,295,b4ea8aef21,NON_DOMAIN,"1. **Keep orphans ""for future use"".** Rejected: direct signal/noise breach."
+C0663,docs/ADR_OBDLab.md,296,54cefb6840,NON_DOMAIN,2. **Mark them deprecated but retained.** Rejected: dead surface still has to be
+C0664,docs/ADR_OBDLab.md,301,5c2d9fdb76,NON_DOMAIN,## ADR-0008: VE is evidence only under the dual-sensor gate; single-sensor → `UNKNOWN`
+C0665,docs/ADR_OBDLab.md,305,4fe3e4a754,,"**Status:** Accepted (2026-06-08 — T-OBDV2-2, Q5)"
+C0666,docs/ADR_OBDLab.md,319,17c35e4537,,`UNKNOWN`; single-sensor rationality is left to P0068-style checks.
+C0667,docs/ADR_OBDLab.md,324,8f8ed7eb91,,- **Positive:** the `0.0` sentinel + `UNKNOWN` pair cleanly suppresses VE-based
+C0668,docs/ADR_OBDLab.md,331,113011af06,NON_DOMAIN,1. **Classify validity in all three branches.** Rejected: would assert
+C0669,docs/ADR_OBDLab.md,333,22c0b18eb1,NON_DOMAIN,2. **Emit no VE for single-sensor configs.** Rejected: ve_pct is still useful
+C0670,docs/ADR_OBDLab.md,338,a2aaf60cbd,,"## ADR-0009: Bank-2 trims are `null`, never `0.0`, on single-bank engines"
+C0671,docs/ADR_OBDLab.md,342,6b9f6400e7,NON_DOMAIN,**Status:** Accepted (`OBDLab_KG_Wiki.md §3.1` contract; enforced in validator & aggregator)
+C0672,docs/ADR_OBDLab.md,346,0ce8dad871,,Inline-engine (single-bank) vehicles have no bank-2 trims. Emitting `0.0` for an
+C0673,docs/ADR_OBDLab.md,352,c8d9de3c84,,"When `number_of_banks == 1`, `shrtft2`/`longft2` (and the derived"
+C0674,docs/ADR_OBDLab.md,353,b292be5638,,"total_trim_correction_delta_b2, per_bank_trim_delta) must be `null`."
+C0675,docs/ADR_OBDLab.md,354,07e3532cac,,Supplying a non-null bank-2 value on a single-bank engine raises
+C0676,docs/ADR_OBDLab.md,355,0000a55f31,NON_DOMAIN,`PIDValidationError` (`SEMANTIC_CONTRACT §4.4` violation). The aggregator raises
+C0677,docs/ADR_OBDLab.md,356,e9f744e094,,if `number_of_banks == 2` but a bank-2 field is `None`.
+C0678,docs/ADR_OBDLab.md,362,1548179902,,- **Negative:** callers must pass `None` (not `0.0`) for absent banks — a
+C0679,docs/ADR_OBDLab.md,364,04718872cb,,- **Neutral:** bank-2 validation in bounds-checking is conditional on
+C0680,docs/ADR_OBDLab.md,365,bc1b28d256,,`number_of_banks == 2`.
+C0681,docs/ADR_OBDLab.md,369,3c5e609d71,,1. **Default absent banks to `0.0`.** Rejected: conflates absence with a real
+C0682,docs/ADR_OBDLab.md,371,2ad8f5ae37,,2. **Omit bank-2 fields entirely from single-bank payloads.** Rejected: a
+C0683,docs/ADR_OBDLab.md,379,61c2ee7310,NON_DOMAIN,"- `tasks/PROGRESS.md` — the OBDLab v2 task ledger (consumers, proposals, FU table)."
+C0684,docs/ADR_OBDLab.md,380,0f7a59dd5b,NON_DOMAIN,- `tasks/T-OBDV2-0_revive_emitter_decision.md` — the scope-gate decision.
+C0685,docs/ADR_OBDLab.md,382,d61d542830,,"- Proposals registry: `EP-OBD-11/12/17`, `EP-OBD-IN-05/07/08`, `EP-DTC-NOSTART-1`."
 C0686,docs/OBD_VOCABULARY.md,3,0682737210,,"**Purpose:** the authoritative vocabulary for OBD (On-Board Diagnostics) identifiers used across all 4DLab modules — VINLab, GASLab, OBDLab, DTCLab, COMLab. Every PID name, unit, range, RPM band, and polymorphic switch in the codebase derives from this wiki."
 C0687,docs/OBD_VOCABULARY.md,5,57a499bb4a,NON_DOMAIN,**Status:** v1.2 (2026-06-10). To be updated as the OBDLab BP and COMLab schemas evolve.
 C0688,docs/OBD_VOCABULARY.md,6,bca53d4fd6,NON_DOMAIN,"**Changelog:** v1.1 (2026-05-23) — added EGR_DILUTION_MISFIRE, INCOMPLETE_OXIDATION to ChemicalSignature enum (§17)."
@@ -984,3 +984,8 @@ C0983,docs/HLD_OBDLab.md,202,5197531617,,Gates 5 and 6 are corpus-only: only `ap
 C0984,docs/HLD_OBDLab.md,204,8b105d0d8a,,"(`apps/ui/ui_payload.py` `raw_ff`, near `:1336`); `apps/wired/wired/composition.py` `_run_obdlab` passes only the"
 C0985,docs/HLD_OBDLab.md,205,12a96dc9a7,,"OBD live inputs to `SensorSignalTranslator.translate`, so `AnalyticsPreconditions.evaluate` never sees it. Gate 7"
 C0986,docs/HLD_OBDLab.md,206,2bd29e47a3,,(dfco_active) was removed in OBD G1 (2026-12-27) (T-AUD-1359).
+C0987,docs/ADR_OBDLab.md,150,d7418322aa,,"**Superseded in part, OBD G1 (2026-12-27):** VEValidity and the VE engine deleted by T-AUD-1308, and Physics_Gate_1, Physics_Gate_4, and gates_passed deleted by T-AUD-1359; semantic checking now runs only Physics_Gate_2 and the thermal gate."
+C0988,docs/ADR_OBDLab.md,188,e1bcecdb18,,"**Superseded in part, OBD G1 (2026-12-27):** ve_engine.py and AirMeteringStrategyError deleted by T-AUD-1308; the remaining exception hierarchy under ObdLabError stays."
+C0989,docs/ADR_OBDLab.md,263,b87cc9b132,,"**Superseded in part, OBD G1 (2026-12-27):** O2FailureMode deleted by T-AUD-1357; the remaining pruned dead surfaces stay gone."
+C0990,docs/ADR_OBDLab.md,303,4cbbe56a69,,"**Superseded in part, OBD G1 (2026-12-27):** ve_pct, ve_validity, and VEValidity deleted by T-AUD-1308; OBDLab no longer computes volumetric efficiency."
+C0991,docs/ADR_OBDLab.md,340,79da2ab4b1,,"**Superseded in part, OBD G1 (2026-12-27):** total_trim_correction_delta_b2 and per_bank_trim_delta deleted by T-AUD-1356; the bank-2 null contract on raw trims stays."

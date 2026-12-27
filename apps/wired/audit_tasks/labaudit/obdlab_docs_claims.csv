@@ -16,20 +16,20 @@ OD0014,C0013,docs/PRD_OBDLab.md,45,OBDLivePayload field count,21,count,v1 payloa
 OD0015,C0013,docs/PRD_OBDLab.md,45,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
 OD0016,C0013,docs/PRD_OBDLab.md,45,fuel trim ingestion bound,−100 … +99.22,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
 OD0017,C0013,docs/PRD_OBDLab.md,45,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
-OD0018,C0014,docs/PRD_OBDLab.md,47,VE routing branch count,3,count,air_metering_strategy routing,INTERNAL_PARAMETER,,
+OD0018,C0014,docs/PRD_OBDLab.md,47,VE routing branch count,,count,air_metering_strategy routing,NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): VE routing and MAF linearity removed (T-AUD-1308)
 OD0019,C0015,docs/PRD_OBDLab.md,51,,,,,NON_DOMAIN,,
 OD0020,C0016,docs/PRD_OBDLab.md,59,pipeline latency,< 50,ms,"warm idle, HIGH-confidence DNA, reference hardware",INTERNAL_PARAMETER,,
 OD0021,C0017,docs/PRD_OBDLab.md,60,,,,,NON_DOMAIN,,
 OD0022,C0018,docs/PRD_OBDLab.md,61,,,,,NON_DOMAIN,,
 OD0023,C0019,docs/PRD_OBDLab.md,62,physical_sensor_bounds field count,12,count,drift guard,INTERNAL_PARAMETER,,
-OD0024,C0020,docs/PRD_OBDLab.md,63,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
+OD0024,C0020,docs/PRD_OBDLab.md,63,O2FailureMode value count,,count,v2 taxonomy,NON_DOMAIN,OD0017,RESOLVED OBD G1 (2026-12-27): O2FailureMode removed (T-AUD-1357)
 OD0025,C0021,docs/PRD_OBDLab.md,64,,,,,NON_DOMAIN,,
 OD0026,C0022,docs/PRD_OBDLab.md,68,,,,,NON_DOMAIN,,
 OD0027,C0023,docs/PRD_OBDLab.md,70,,,,,NON_DOMAIN,,
 OD0028,C0024,docs/PRD_OBDLab.md,74,,,,,NON_DOMAIN,,
 OD0029,C0025,docs/PRD_OBDLab.md,76,,,,,NON_DOMAIN,,
 OD0030,C0026,docs/PRD_OBDLab.md,78,fuel trim ingestion bound,−100 … +99.22,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
-OD0031,C0027,docs/PRD_OBDLab.md,79,VE routing branch count,3,count,air_metering_strategy routing,INTERNAL_PARAMETER,OD0018,
+OD0031,C0027,docs/PRD_OBDLab.md,79,VE routing branch count,,count,air_metering_strategy routing,NON_DOMAIN,OD0018,RESOLVED OBD G1 (2026-12-27): VE routing and MAF linearity removed (T-AUD-1308)
 OD0032,C0028,docs/PRD_OBDLab.md,83,,,,,NON_DOMAIN,,
 OD0033,C0029,docs/PRD_OBDLab.md,85,,,,,NON_DOMAIN,,
 OD0034,C0030,docs/PRD_OBDLab.md,87,physical_sensor_bounds field count,12,count,drift guard,INTERNAL_PARAMETER,OD0023,
@@ -37,14 +37,14 @@ OD0035,C0031,docs/PRD_OBDLab.md,88,,,,,NON_DOMAIN,,
 OD0036,C0032,docs/PRD_OBDLab.md,89,single-bank number_of_banks,== 1,count,"bank-2 null contract, shrtft2 = longft2 = None",INTERNAL_PARAMETER,,
 OD0037,C0033,docs/PRD_OBDLab.md,90,,,,,NON_DOMAIN,,
 OD0038,C0034,docs/PRD_OBDLab.md,91,RPM state bucket count,4,count,obd_translation_rules.yaml,INTERNAL_PARAMETER,,
-OD0039,C0035,docs/PRD_OBDLab.md,92,VE routing branch count,3,count,air_metering_strategy routing,INTERNAL_PARAMETER,OD0018,
+OD0039,C0035,docs/PRD_OBDLab.md,92,VE routing branch count,,count,air_metering_strategy routing,NON_DOMAIN,OD0018,"RESOLVED OBD G1 (2026-12-27): VE engine and air_metering_strategy removed (T-AUD-1308, T-AUD-1355)"
 OD0040,C0036,docs/PRD_OBDLab.md,93,O2 normalisation branch count,3,count,O2 normaliser,INTERNAL_PARAMETER,,
 OD0041,C0036,docs/PRD_OBDLab.md,93,narrowband voltage-to-lambda zone count,3,count,narrowband O2 normalisation,INTERNAL_PARAMETER,,
 OD0042,C0036,docs/PRD_OBDLab.md,93,normalized_obd_lambda valid range,"[0.7, 1.3]",-,OBDLivePayload range,INTERNAL_PARAMETER,CW0081,
 OD0043,C0037,docs/PRD_OBDLab.md,94,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0044,C0038,docs/PRD_OBDLab.md,95,,,,,NON_DOMAIN,,
 OD0045,C0039,docs/PRD_OBDLab.md,96,,,,,NON_DOMAIN,,
-OD0046,C0040,docs/PRD_OBDLab.md,97,trim analytics gate condition count,8,count,priority gate,INTERNAL_PARAMETER,,
+OD0046,C0040,docs/PRD_OBDLab.md,97,trim analytics gate condition count,6,count,priority gate,INTERNAL_PARAMETER,,UPDATED OBD G1 (2026-12-27): DFCO_ACTIVE and SEMANTIC_ERROR removed (T-AUD-1359); 6 failing conditions remain
 OD0047,C0041,docs/PRD_OBDLab.md,98,,,,,NON_DOMAIN,,
 OD0048,C0042,docs/PRD_OBDLab.md,99,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
 OD0049,C0043,docs/PRD_OBDLab.md,103,,,,,NON_DOMAIN,,
@@ -65,7 +65,7 @@ OD0063,C0057,docs/PRD_OBDLab.md,125,,,,,NON_DOMAIN,,
 OD0064,C0058,docs/PRD_OBDLab.md,126,,,,,NON_DOMAIN,,
 OD0065,C0059,docs/PRD_OBDLab.md,127,normalized_obd_lambda valid range,"[0.7, 1.3]",-,OBDLivePayload range,INTERNAL_PARAMETER,OD0042,
 OD0066,C0060,docs/PRD_OBDLab.md,128,,,,,NON_DOMAIN,,
-OD0067,C0061,docs/PRD_OBDLab.md,129,ve_pct valid range,"[0.0, 200.0]",%,OBDLivePayload range,INTERNAL_PARAMETER,,"differs from CW0082 (0–100); RESOLVED T-AUD-231: CW0082 re-valued to 0–200, agrees"
+OD0067,C0061,docs/PRD_OBDLab.md,129,ve_pct valid range,,%,OBDLivePayload range,NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): ve_pct removed (T-AUD-1308)
 OD0068,C0062,docs/PRD_OBDLab.md,130,,,,,NON_DOMAIN,,
 OD0069,C0063,docs/PRD_OBDLab.md,131,,,,,NON_DOMAIN,,
 OD0070,C0064,docs/PRD_OBDLab.md,132,,,,,NON_DOMAIN,,
@@ -115,7 +115,7 @@ OD0113,C0107,docs/PRD_OBDLab.md,198,specific gas constant of dry air,0.287,kJ/(k
 OD0114,C0108,docs/PRD_OBDLab.md,199,4-stroke theoretical airflow factor,120.0,-,MAF linearity CONSTANT_120,PHYSICAL_CONSTANT,,
 OD0115,C0109,docs/PRD_OBDLab.md,205,physical_sensor_bounds field count,12,count,drift guard,INTERNAL_PARAMETER,OD0023,
 OD0116,C0110,docs/PRD_OBDLab.md,207,O2NormalizationMode member count,4th,count,O2_CHANNEL_FAULT as 4th member,INTERNAL_PARAMETER,,
-OD0117,C0111,docs/PRD_OBDLab.md,208,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
+OD0117,C0111,docs/PRD_OBDLab.md,208,O2FailureMode value count,,count,v2 taxonomy,NON_DOMAIN,OD0017,RESOLVED OBD G1 (2026-12-27): O2FailureMode removed (T-AUD-1357)
 OD0118,C0112,docs/PRD_OBDLab.md,209,trim delta default,0.0,%,"cold engine, analytics frozen",INTERNAL_PARAMETER,,
 OD0119,C0113,docs/PRD_OBDLab.md,210,fuel trim ingestion bound,−100 … +99.22,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,OD0016,"differs from OW0019 (−100.0–+99.22); RESOLVED doc edit T-AUD-166: now −100 … +99.22, agrees with OW0019 (SAE J1979)"
 OD0120,C0114,docs/PRD_OBDLab.md,211,,,,,NON_DOMAIN,,
@@ -124,7 +124,7 @@ OD0122,C0117,docs/PRD_OBDLab.md,219,OBDLivePayload field count,21,count,v1 paylo
 OD0123,C0117,docs/PRD_OBDLab.md,219,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
 OD0124,C0117,docs/PRD_OBDLab.md,219,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
 OD0125,C0118,docs/PRD_OBDLab.md,221,,,,,NON_DOMAIN,,
-OD0126,C0119,docs/PRD_OBDLab.md,223,ve_pct degraded-mode value,0.0,%,"dna_view=None, VEValidity.UNKNOWN",INTERNAL_PARAMETER,,
+OD0126,C0119,docs/PRD_OBDLab.md,223,ve_pct degraded-mode value,,%,"dna_view=None, VEValidity.UNKNOWN",NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): VEValidity and ve_pct removed (T-AUD-1308)
 OD0127,C0120,docs/PRD_OBDLab.md,224,,,,,NON_DOMAIN,,
 OD0128,C0121,docs/PRD_OBDLab.md,226,,,,,NON_DOMAIN,,
 OD0129,C0122,docs/PRD_OBDLab.md,230,,,,,NON_DOMAIN,,
@@ -583,53 +583,53 @@ OD0587,C0614,docs/ADR_OBDLab.md,95,,,,,NON_DOMAIN,,
 OD0588,C0615,docs/ADR_OBDLab.md,97,,,,,NON_DOMAIN,,
 OD0589,C0622,docs/ADR_OBDLab.md,117,,,,,NON_DOMAIN,,
 OD0590,C0627,docs/ADR_OBDLab.md,148,,,,,NON_DOMAIN,,
-OD0591,C0629,docs/ADR_OBDLab.md,154,Physics_Gate_3 VE physical ceiling,> 90%,%,"naturally aspirated, STABILIZED_IDLE (removed gate)",DIAGNOSTIC_THRESHOLD,OW0037,
-OD0592,C0630,docs/ADR_OBDLab.md,161,,,,,NON_DOMAIN,,
-OD0593,C0631,docs/ADR_OBDLab.md,162,VE sensor skew threshold,> 85,%,"idle, naturally aspirated",DIAGNOSTIC_THRESHOLD,OW0071,
-OD0594,C0632,docs/ADR_OBDLab.md,164,,,,,NON_DOMAIN,,
-OD0595,C0633,docs/ADR_OBDLab.md,173,semantic physics gate count,== 3,count,semantic_gates_passed,INTERNAL_PARAMETER,OD0358,
-OD0596,C0634,docs/ADR_OBDLab.md,177,,,,,NON_DOMAIN,,
-OD0597,C0638,docs/ADR_OBDLab.md,198,,,,,NON_DOMAIN,,
-OD0598,C0642,docs/ADR_OBDLab.md,219,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
-OD0599,C0645,docs/ADR_OBDLab.md,225,SAE J1979 fuel trim decode offset,128,count,"PIDs 06–09, (A-128)*100/128",PHYSICAL_CONSTANT,OD0107,
-OD0600,C0645,docs/ADR_OBDLab.md,225,SAE J1979 fuel trim decode scale,100 / 128,%/count,"PIDs 06–09, (A-128)*100/128",PHYSICAL_CONSTANT,OD0108,
-OD0601,C0645,docs/ADR_OBDLab.md,225,SAE J1979 fuel trim raw byte range,0..255,count,PIDs 06–09 raw byte A,PHYSICAL_CONSTANT,,
-OD0602,C0645,docs/ADR_OBDLab.md,225,fuel trim rail range,-100.0 .. +99.22,%,SAE J1979 PIDs 06–09 trim bounds,INTERNAL_PARAMETER,OW0019,
-OD0603,C0645,docs/ADR_OBDLab.md,225,decoded fuel trim at raw byte minimum,-100,%,A = 0,PHYSICAL_CONSTANT,,
-OD0604,C0645,docs/ADR_OBDLab.md,225,decoded fuel trim at raw byte maximum,+99.21875,%,A = 255,PHYSICAL_CONSTANT,,
-OD0605,C0645,docs/ADR_OBDLab.md,225,"saturated/railed fuel trim reading, lower",-100,%,"trim railed, ECU report",INTERNAL_PARAMETER,,
-OD0606,C0645,docs/ADR_OBDLab.md,225,"saturated/railed fuel trim reading, upper",+99.22,%,"trim railed, ECU report",INTERNAL_PARAMETER,,
-OD0607,C0645,docs/ADR_OBDLab.md,225,total_trim_correction_delta bounds,"[-200.0, 198.44]",%,sum of two per-trim bounds,INTERNAL_PARAMETER,,
-OD0608,C0645,docs/ADR_OBDLab.md,225,COMLab trim saturation gate,>= 25,%,"COMLab downstream consumers, |trim|",DIAGNOSTIC_THRESHOLD,CW0089,
-OD0609,C0645,docs/ADR_OBDLab.md,225,COMLab negative trim gate,-15,%,COMLab downstream consumers,DIAGNOSTIC_THRESHOLD,,
-OD0610,C0646,docs/ADR_OBDLab.md,229,fuel trim rail range,"[-100, 99.22]",%,OBD-nominal trim range,INTERNAL_PARAMETER,OW0019,
-OD0611,C0647,docs/ADR_OBDLab.md,230,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
-OD0612,C0648,docs/ADR_OBDLab.md,232,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
-OD0613,C0649,docs/ADR_OBDLab.md,237,fuel trim ingestion bound,"[-127, 127]",%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
-OD0614,C0650,docs/ADR_OBDLab.md,244,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
-OD0615,C0651,docs/ADR_OBDLab.md,246,,,,,NON_DOMAIN,,
-OD0616,C0652,docs/ADR_OBDLab.md,250,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
-OD0617,C0653,docs/ADR_OBDLab.md,252,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
-OD0618,C0655,docs/ADR_OBDLab.md,259,,,,,NON_DOMAIN,,
-OD0619,C0657,docs/ADR_OBDLab.md,266,,,,,NON_DOMAIN,,
-OD0620,C0658,docs/ADR_OBDLab.md,273,,,,,NON_DOMAIN,,
-OD0621,C0659,docs/ADR_OBDLab.md,276,removed standalone classifier ranking depth,top-3,count,"pre-revive classifier, ADR-0007",INTERNAL_PARAMETER,,
-OD0622,C0660,docs/ADR_OBDLab.md,283,,,,,NON_DOMAIN,,
-OD0623,C0665,docs/ADR_OBDLab.md,297,,,,,NON_DOMAIN,,
-OD0624,C0666,docs/ADR_OBDLab.md,311,,,,,NON_DOMAIN,,
-OD0625,C0667,docs/ADR_OBDLab.md,316,ve_pct frozen value,0.0,%,"ve_validity UNKNOWN, VE suppressed",INTERNAL_PARAMETER,OD0164,
-OD0626,C0670,docs/ADR_OBDLab.md,330,,,,,NON_DOMAIN,,
-OD0627,C0672,docs/ADR_OBDLab.md,336,,,,,NON_DOMAIN,,
-OD0628,C0673,docs/ADR_OBDLab.md,342,single-bank number_of_banks,== 1,count,"bank-2 null contract, shrtft2 = longft2 = None",INTERNAL_PARAMETER,OD0036,
-OD0629,C0674,docs/ADR_OBDLab.md,343,,,,,NON_DOMAIN,,
-OD0630,C0675,docs/ADR_OBDLab.md,344,,,,,NON_DOMAIN,,
-OD0631,C0677,docs/ADR_OBDLab.md,346,dual-bank number_of_banks,== 2,count,bank-2 trims validated,INTERNAL_PARAMETER,OD0267,
-OD0632,C0678,docs/ADR_OBDLab.md,352,,,,,NON_DOMAIN,,
-OD0633,C0679,docs/ADR_OBDLab.md,354,,,,,NON_DOMAIN,,
-OD0634,C0680,docs/ADR_OBDLab.md,355,dual-bank number_of_banks,== 2,count,bank-2 trims validated,INTERNAL_PARAMETER,OD0267,
-OD0635,C0681,docs/ADR_OBDLab.md,359,,,,,NON_DOMAIN,,
-OD0636,C0682,docs/ADR_OBDLab.md,361,,,,,NON_DOMAIN,,
-OD0637,C0685,docs/ADR_OBDLab.md,372,,,,,NON_DOMAIN,,
+OD0591,C0629,docs/ADR_OBDLab.md,156,Physics_Gate_3 VE physical ceiling,> 90%,%,"naturally aspirated, STABILIZED_IDLE (removed gate)",DIAGNOSTIC_THRESHOLD,OW0037,
+OD0592,C0630,docs/ADR_OBDLab.md,163,,,,,NON_DOMAIN,,
+OD0593,C0631,docs/ADR_OBDLab.md,164,VE sensor skew threshold,> 85,%,"idle, naturally aspirated",DIAGNOSTIC_THRESHOLD,OW0071,"Superseded in part, OBD G1 (2026-12-27): VEValidity deleted by T-AUD-1308 (historical ADR text kept)"
+OD0594,C0632,docs/ADR_OBDLab.md,166,,,,,NON_DOMAIN,,
+OD0595,C0633,docs/ADR_OBDLab.md,175,semantic physics gate count,== 3,count,semantic_gates_passed,INTERNAL_PARAMETER,OD0358,"Superseded in part, OBD G1 (2026-12-27): Physics_Gate_1, Physics_Gate_4, and gates_passed deleted by T-AUD-1359 (historical ADR text kept)"
+OD0596,C0634,docs/ADR_OBDLab.md,179,,,,,NON_DOMAIN,,
+OD0597,C0638,docs/ADR_OBDLab.md,202,,,,,NON_DOMAIN,,
+OD0598,C0642,docs/ADR_OBDLab.md,223,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0599,C0645,docs/ADR_OBDLab.md,229,SAE J1979 fuel trim decode offset,128,count,"PIDs 06–09, (A-128)*100/128",PHYSICAL_CONSTANT,OD0107,
+OD0600,C0645,docs/ADR_OBDLab.md,229,SAE J1979 fuel trim decode scale,100 / 128,%/count,"PIDs 06–09, (A-128)*100/128",PHYSICAL_CONSTANT,OD0108,
+OD0601,C0645,docs/ADR_OBDLab.md,229,SAE J1979 fuel trim raw byte range,0..255,count,PIDs 06–09 raw byte A,PHYSICAL_CONSTANT,,
+OD0602,C0645,docs/ADR_OBDLab.md,229,fuel trim rail range,-100.0 .. +99.22,%,SAE J1979 PIDs 06–09 trim bounds,INTERNAL_PARAMETER,OW0019,
+OD0603,C0645,docs/ADR_OBDLab.md,229,decoded fuel trim at raw byte minimum,-100,%,A = 0,PHYSICAL_CONSTANT,,
+OD0604,C0645,docs/ADR_OBDLab.md,229,decoded fuel trim at raw byte maximum,+99.21875,%,A = 255,PHYSICAL_CONSTANT,,
+OD0605,C0645,docs/ADR_OBDLab.md,229,"saturated/railed fuel trim reading, lower",-100,%,"trim railed, ECU report",INTERNAL_PARAMETER,,
+OD0606,C0645,docs/ADR_OBDLab.md,229,"saturated/railed fuel trim reading, upper",+99.22,%,"trim railed, ECU report",INTERNAL_PARAMETER,,
+OD0607,C0645,docs/ADR_OBDLab.md,229,total_trim_correction_delta bounds,"[-200.0, 198.44]",%,sum of two per-trim bounds,INTERNAL_PARAMETER,,
+OD0608,C0645,docs/ADR_OBDLab.md,229,COMLab trim saturation gate,>= 25,%,"COMLab downstream consumers, |trim|",DIAGNOSTIC_THRESHOLD,CW0089,
+OD0609,C0645,docs/ADR_OBDLab.md,229,COMLab negative trim gate,-15,%,COMLab downstream consumers,DIAGNOSTIC_THRESHOLD,,
+OD0610,C0646,docs/ADR_OBDLab.md,233,fuel trim rail range,"[-100, 99.22]",%,OBD-nominal trim range,INTERNAL_PARAMETER,OW0019,
+OD0611,C0647,docs/ADR_OBDLab.md,234,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0612,C0648,docs/ADR_OBDLab.md,236,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0613,C0649,docs/ADR_OBDLab.md,241,fuel trim ingestion bound,"[-127, 127]",%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0614,C0650,docs/ADR_OBDLab.md,248,fuel trim ingestion bound,±127,%,"OBD rail, v2 trim bounds",INTERNAL_PARAMETER,,differs from OW0019 (−100.0–+99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0615,C0651,docs/ADR_OBDLab.md,250,,,,,NON_DOMAIN,,
+OD0616,C0652,docs/ADR_OBDLab.md,254,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0617,C0653,docs/ADR_OBDLab.md,256,saturated/railed fuel trim reading,±127,%,"trim railed, ECU report",INTERNAL_PARAMETER,,differs from RK0031 (-100.0) and RK0032 (99.22); RULED HISTORICAL: ADR-0006 is an immutable decision record; code follows SAE J1979 −100 … +99.22 since T-AUD-24a (T-AUD-166)
+OD0618,C0655,docs/ADR_OBDLab.md,265,,,,,NON_DOMAIN,,
+OD0619,C0657,docs/ADR_OBDLab.md,272,,,,,NON_DOMAIN,,
+OD0620,C0658,docs/ADR_OBDLab.md,279,,,,,NON_DOMAIN,,
+OD0621,C0659,docs/ADR_OBDLab.md,282,removed standalone classifier ranking depth,top-3,count,"pre-revive classifier, ADR-0007",INTERNAL_PARAMETER,,
+OD0622,C0660,docs/ADR_OBDLab.md,289,,,,,NON_DOMAIN,,
+OD0623,C0665,docs/ADR_OBDLab.md,305,,,,,NON_DOMAIN,,
+OD0624,C0666,docs/ADR_OBDLab.md,319,,,,,NON_DOMAIN,,
+OD0625,C0667,docs/ADR_OBDLab.md,324,ve_pct frozen value,0.0,%,"ve_validity UNKNOWN, VE suppressed",INTERNAL_PARAMETER,OD0164,
+OD0626,C0670,docs/ADR_OBDLab.md,338,,,,,NON_DOMAIN,,
+OD0627,C0672,docs/ADR_OBDLab.md,346,,,,,NON_DOMAIN,,
+OD0628,C0673,docs/ADR_OBDLab.md,352,single-bank number_of_banks,== 1,count,"bank-2 null contract, shrtft2 = longft2 = None",INTERNAL_PARAMETER,OD0036,
+OD0629,C0674,docs/ADR_OBDLab.md,353,,,,,NON_DOMAIN,,
+OD0630,C0675,docs/ADR_OBDLab.md,354,,,,,NON_DOMAIN,,
+OD0631,C0677,docs/ADR_OBDLab.md,356,dual-bank number_of_banks,== 2,count,bank-2 trims validated,INTERNAL_PARAMETER,OD0267,
+OD0632,C0678,docs/ADR_OBDLab.md,362,,,,,NON_DOMAIN,,
+OD0633,C0679,docs/ADR_OBDLab.md,364,,,,,NON_DOMAIN,,
+OD0634,C0680,docs/ADR_OBDLab.md,365,dual-bank number_of_banks,== 2,count,bank-2 trims validated,INTERNAL_PARAMETER,OD0267,
+OD0635,C0681,docs/ADR_OBDLab.md,369,,,,,NON_DOMAIN,,
+OD0636,C0682,docs/ADR_OBDLab.md,371,,,,,NON_DOMAIN,,
+OD0637,C0685,docs/ADR_OBDLab.md,382,,,,,NON_DOMAIN,,
 OD0638,C0686,docs/OBD_VOCABULARY.md,3,,,,,NON_DOMAIN,,
 OD0639,C0689,docs/OBD_VOCABULARY.md,7,,,,,NON_DOMAIN,,
 OD0640,C0690,docs/OBD_VOCABULARY.md,9,operating envelope model years,1990-2010,year,"petrol, manually entered data",INTERNAL_PARAMETER,OW0001,"RESOLVED T-AUD-138 (operator 2026-12-08: scope 1990–2010; eras by Euro class, year fallback ≤2000 / 2001–2010 / 2011+)"
@@ -918,3 +918,8 @@ OD0922,C0983,docs/HLD_OBDLab.md,202,,,,,NON_DOMAIN,,
 OD0923,C0984,docs/HLD_OBDLab.md,204,,,,,NON_DOMAIN,,
 OD0924,C0985,docs/HLD_OBDLab.md,205,,,,,NON_DOMAIN,,
 OD0925,C0986,docs/HLD_OBDLab.md,206,,,,,NON_DOMAIN,,
+OD0926,C0987,docs/ADR_OBDLab.md,150,,,,,NON_DOMAIN,,
+OD0927,C0988,docs/ADR_OBDLab.md,188,,,,,NON_DOMAIN,,
+OD0928,C0989,docs/ADR_OBDLab.md,263,,,,,NON_DOMAIN,,
+OD0929,C0990,docs/ADR_OBDLab.md,303,,,,,NON_DOMAIN,,
+OD0930,C0991,docs/ADR_OBDLab.md,340,,,,,NON_DOMAIN,,
