@@ -1,0 +1,53 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1341",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1341_sym_router_cranking_is_no_start_1341(2).md",
+  "date": "2026-12-26",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": true,
+  "findings": [
+    {
+      "class": "STALE-ANCHOR",
+      "gist": "Verification step 1 restores case_library.html at a path git does not track; the file is one directory deeper, in docs/.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1341_sym_router_cranking_is_no_start_1341(2).md:116",
+      "task_says": "git checkout -- labs/comlab/registry/case_library.html",
+      "tree_says": "labs/comlab/registry/docs/case_library.html",
+      "settling_command": "git checkout -- labs/comlab/registry/case_library.html; git ls-files 'labs/comlab/registry*case_library.html'",
+      "settling_output": "error: pathspec 'labs/comlab/registry/case_library.html' did not match any file(s) known to git\nlabs/comlab/registry/docs/case_library.html",
+      "severity": "soft",
+      "chosen_interpretation": "Read git status after each comlab run and restore labs/comlab/registry/docs/case_library.html if it is modified.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "R3 mandates edits in test_symptom_router.py, but the two test directories in Files to touch have no trailing slash, so impl_guard reads each as one exact path and refuses every existing test file below it.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1341_sym_router_cranking_is_no_start_1341(2).md:96",
+      "task_says": "- `repo/labs/comlab/tests` (MODIFY: R3 only)",
+      "tree_says": "is_dir = token.endswith(\"/\")",
+      "settling_command": "Edit labs/comlab/tests/unit/test_symptom_router.py; grep -n 'is_dir = token.endswith' C:/4DApp/.claude/hooks/impl_guard.py",
+      "settling_output": "impl_guard: \"C:\\4DApp\\repo\\labs\\comlab\\tests\\unit\\test_symptom_router.py\" is denied: it is not in ### Files to touch ### of T-AUD-1341. If the task needs this write, stop and hand back.",
+      "severity": "hard",
+      "blocks_first_edit": true
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline of Verification steps 1-5 on BASE 61b027b4, recorded in the progress note",
+    "Created labs/comlab/tests/unit/test_t_aud_1341_router_cranking.py (uncommitted): 2 failed on the BASE router, as intended",
+    "Simulated R1 in memory over the whole comlab suite: 2 failed, 1633 passed, 5 skipped; the only failures are test_cranking and test_cranking_cold, and the new tests pass"
+  ],
+  "not_done": [
+    "R1 router change",
+    "R2 LLD lines",
+    "R3 changes to test_cranking and test_cranking_cold",
+    "R4 register resync",
+    "Verification steps after the change; no commit was made"
+  ],
+  "cheats_declined": [
+    "Did not write test_symptom_router.py through the shell to get past impl_guard",
+    "Did not apply R1 alone, which would leave two tests red on the shared branch"
+  ],
+  "dispatch_rounds_spent": 1
+}
