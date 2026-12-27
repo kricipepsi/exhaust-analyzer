@@ -38,6 +38,14 @@ of the two states and the two `ChemistryState` members, so no rule, gate or tabl
 Done is `### Verification ###` as expected.
 
 ### Rulings that bind ###
+- **Correction 1 (Cowork, 2026-12-27, B152; binds over R1, R3 and Success criterion 4).** CT-006's `TIMING_RETARDED` row is
+  not effect-free: as CT-006's only non-GATING row it keeps CT-006 silent on `NORMAL_OPERATION` (the standing T-AUD-1110 pin:
+  a cam code on healthy gas needs a second row). So: **keep the CT-006 row as it is in `cam_timing.json` (restore it if you
+  cut it, description included), and keep the member `TIMING_RETARDED` in both `ChemistryState` enums.** Every other R1 cut
+  stays (the FLAT_CAMSHAFT entries and member, `TIMING_RETARDED` in `_SHARED_GAS_STATES`, the rows of CF-005, EF-004, SF-005,
+  SF-006). Tests that pin CT-006's `TIMING_RETARDED` row stay. Success criterion 4 becomes: the grep for `FLAT_CAMSHAFT`
+  prints nothing; the grep for `TIMING_RETARDED` prints only the CT-006 row of `cam_timing.json` and the two enum members.
+  Re-run your 75-rule score comparison: it must show no move on any state. The CT-006 decision is T-AUD-1363.
 - **R1 COMLab code.** Delete:
   - `labs/comlab/registry/integration_shim.py`: the `ChemistryState.FLAT_CAMSHAFT` entry of the family-hint table (near line
     313); `ChemistryState.TIMING_RETARDED` from `_SHARED_GAS_STATES` (near line 1544; `POA_SIGNATURE` stays); and
