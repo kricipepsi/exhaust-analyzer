@@ -33,7 +33,8 @@ branch `audit-T-AUD-fixes-20261211`, which already exists. Start only after T-AU
 
 ### Goal ###
 OBDLab simplification G1, slice 5 of the measured split (closes part of T-AUD-1185): delete the unit O2F (`o2_failure_mode`, the enum `O2FailureMode`, and the wideband offset branch of
-`o2_normalizer.py`): no reader (`repo/apps/wired/fl_tasks/capture_upstream_evidence.py:149` asks the COMLab mirror, which has no such field).
+the O2 normalizer): no reader.
+The one other mention, `repo/apps/wired/fl_tasks/capture_upstream_evidence.py:149`, reads `obd_output.o2_failure_mode` from the COMLab mirror, which has no such field.
 The `O2_CHANNEL_FAULT` mode stays. The split, its measurements and the units' exact functions are in
 `C:/4DApp/recheck/scratch/simp_obdlab_20261226/G1_SPLIT.md` (§ 1 row O2F, § 3, § 4 row 5, "Files to touch" row 5,
 the `rows.py 8` log under "Tests to delete or re-pin", and "Notes for the task files" row 5); the survey's scripts are in
