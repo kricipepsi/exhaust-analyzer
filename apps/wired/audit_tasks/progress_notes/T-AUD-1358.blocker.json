@@ -1,0 +1,32 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1358",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1358_obd_delete_payload_echo_fields_1358(2).md",
+  "date": "2026-12-27",
+  "phase": "precheck",
+  "prior_record": null,
+  "reached_first_edit": false,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "The task body stands twice in the file. The second Out of scope section excludes slice 6, which is this row's own work under Goal, R1 and Deliverable 1.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1358_obd_delete_payload_echo_fields_1358(2).md:176",
+      "task_says": "- Slices 6-8 (T-AUD-1358, 1359) and the docs (T-AUD-1360).",
+      "tree_says": "- Slice 7 (UNITS, T-AUD-1364), slice 8 (T-AUD-1359) and the docs (T-AUD-1360).",
+      "settling_command": "grep -nE '^### Out of scope|Slices 6-8|Slice 7 .UNITS' 'apps/wired/audit_tasks/T-AUD-1358_obd_delete_payload_echo_fields_1358(2).md'",
+      "settling_output": "107:### Out of scope ###\n108:- Slice 7 (UNITS, T-AUD-1364), slice 8 (T-AUD-1359) and the docs (T-AUD-1360).\n175:### Out of scope ###\n176:- Slices 6-8 (T-AUD-1358, 1359) and the docs (T-AUD-1360).",
+      "severity": "soft",
+      "chosen_interpretation": "The first copy (line 108) holds: slice 6 is done here, and slices 7 and 8 and the docs are out of scope. The change is local commits, so a git revert undoes it.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Read the task, the split and the slice 6 diff of the survey",
+    "Baseline of all seven Verification steps on e9bcfcf5",
+    "Grep of production readers of the six fields: none outside the listed files and the checker"
+  ],
+  "not_done": [],
+  "dispatch_rounds_spent": 1
+}
