@@ -54,7 +54,7 @@ than at base `8f9e66cf`.
 | # | Question | Blocked by | Owner task | State |
 |---|----------|-----------|------------|-------|
 | Q1 | Do the groups, applied together, keep 0 new false-healthy on v7? (only each group alone was measured) | — | re-measure after each group lands | open |
-| Q2 | Are the two OBD domain claims of `obdlab/astra_review.md` true? | research answer | T-AUD-1350 | open |
+| Q2 | Are the two OBD domain claims of `obdlab/astra_review.md` true? | operator runs prompt `external_research/69.md` | T-AUD-1350 done (prompt); ruling waits on `answers/69.answer.md` | claimed |
 | Q3 | OBD G2: no lambda from a narrowband voltage | Q2 | T-AUD-1309 | open |
 | Q4 | OBD G5: rear O2 codes stop blocking trims | Q2 | T-AUD-1310 | open |
 | Q5 | OBD G1 docs after slice 8 | — | T-AUD-1360 | open |

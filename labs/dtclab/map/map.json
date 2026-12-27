@@ -1551,8 +1551,8 @@
   },
   "dtclab.schemas.vocabulary:DTCRoutingTag": {
    "importers": [
-    "audit/logic_20261213/probes/T-AUD-775/D8.py",
-    "labs/comlab/registry/tests/test_t_aud_775_d8.py"
+    "apps/wired/tests/test_t_aud_775_d8_routing_tags.py",
+    "audit/logic_20261213/probes/T-AUD-775/D8.py"
    ],
    "missing": false
   },

@@ -6442,9 +6442,7 @@
   "labs/comlab/docs/Vocabulary/OBD_VOCABULARY.md",
   "labs/comlab/docs/Vocabulary/SEMANTIC_CONTRACT.md"
  ],
- "isolation_violations": [
-  "labs/comlab/registry/tests/test_t_aud_775_d8.py:5 -> dtclab.schemas.vocabulary"
- ],
+ "isolation_violations": [],
  "lab": "comlab",
  "module_edges": [
   [
@@ -7705,6 +7703,7 @@
   },
   "registry.schema_v2:DTCRoutingTag": {
    "importers": [
+    "apps/wired/tests/test_t_aud_775_d8_routing_tags.py",
     "audit/logic_20261213/probes/T-AUD-775/D8.py"
    ],
    "missing": false
@@ -10805,7 +10804,7 @@
    "name": "PIPELINE_BUG_PHASES"
   }
  ],
- "test_files": 218,
+ "test_files": 217,
  "test_only": [
   "comlab.core.lab_pipeline_aggregator:LabPipelineAggregator.validate_payload",
   "comlab.observability._tracer:_reset_for_tests"
