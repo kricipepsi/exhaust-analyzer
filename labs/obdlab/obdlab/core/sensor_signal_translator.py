@@ -65,8 +65,8 @@ class SensorSignalTranslator:
 
         Pipeline order per §2.1:
           1. PIDIngestionValidator — bounds and contract checks (§3)
-          2. State bucketing (§8.2) — computed before semantic check so
-             Physics Gate 3 can read rpm_state_bucket (F-O7 fix).
+          2. State bucketing (§8.2) — computed before the semantic check;
+             the thermal gate may override it.
           3. SemanticConsistencyChecker — Physics Gates + thermal gate (§4)
           4. O2Normalizer.normalize (§11) — frozen if thermal gate triggered
           5. TrimVectorAggregator (§12) — frozen if thermal gate triggered
@@ -95,12 +95,10 @@ class SensorSignalTranslator:
         if missing:
             raise PIDValidationError(f"required PID(s) absent: {', '.join(missing)}")
 
-        # [2] State bucketing (§8.2) — compute early so Physics Gate 3
-        # can read rpm_state_bucket (F-O7 fix). Thermal gate may override below.
+        # [2] State bucketing (§8.2). The thermal gate may override it below.
         rpm_bucket = compute_bucket(sanitized, dna_view)
 
         # [3] Semantic consistency — Physics Gates + thermal gate (§4)
-        # Physics Gate 3 reads rpm_state_bucket from sanitized (now present).
         # Thermal gate may override the bucket (cold engine → COLD_OPEN_LOOP_INVALID).
         semantic_result = self._semantic.evaluate(sanitized, dna_view)
         thermal_override: RpmStateBucket | None = semantic_result[

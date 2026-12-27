@@ -1187,7 +1187,7 @@
   },
   {
     "case_id": "pid_case_30_gate_dfco_active",
-    "description": "2.0L I4 NA \u2014 DFCO gate active (decel fuel cut-off active)",
+    "description": "2.0L I4 NA \u2014 dfco_active sent; no gate reads it since T-AUD-1359 (gate VALID)",
     "fault_family": "no_fault",
     "vehicle": "Ford/Escort/1998/Zetec-2.0L",
     "dna_view": {
@@ -1224,7 +1224,7 @@
       "rpm_state_bucket": "STABILIZED_IDLE"
     },
     "sources": [
-      "OBDLab_KG_Wiki.md \u00a79 Gate 7 (dfco_active is True -> DFCO_ACTIVE)"
+      "OBDLab_KG_Wiki.md \u00a79 Gate 7 retired by T-AUD-1359 (DFCO deleted: no sender); expected gate VALID"
     ]
   },
   {
