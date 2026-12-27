@@ -686,7 +686,7 @@ C0685,docs/ADR_OBDLab.md,382,d61d542830,,"- Proposals registry: `EP-OBD-11/12/17
 C0686,docs/OBD_VOCABULARY.md,3,0682737210,,"**Purpose:** the authoritative vocabulary for OBD (On-Board Diagnostics) identifiers used across all 4DLab modules — VINLab, GASLab, OBDLab, DTCLab, COMLab. Every PID name, unit, range, RPM band, and polymorphic switch in the codebase derives from this wiki."
 C0687,docs/OBD_VOCABULARY.md,5,57a499bb4a,NON_DOMAIN,**Status:** v1.2 (2026-06-10). To be updated as the OBDLab BP and COMLab schemas evolve.
 C0688,docs/OBD_VOCABULARY.md,6,bca53d4fd6,NON_DOMAIN,"**Changelog:** v1.1 (2026-05-23) — added EGR_DILUTION_MISFIRE, INCOMPLETE_OXIDATION to ChemicalSignature enum (§17)."
-C0689,docs/OBD_VOCABULARY.md,7,895ec5f963,,**Changelog:** v1.2 (2026-06-10) — reconciled §12.4 O2FailureMode (7→4) and §5.2 FuelSystemStatus to shipped obdlab code.
+C0689,docs/OBD_VOCABULARY.md,7,b7e6de0e20,,**Changelog:** v1.2 (2026-06-10) — reconciled §12.4 O2FailureMode (7→4) and §5.2 FuelSystemStatus to shipped obdlab code; O2FailureMode removed in OBD G1 (2026-12-27) (T-AUD-1357).
 C0690,docs/OBD_VOCABULARY.md,9,cc64f9921c,,"**Scope:** petrol vehicles 1990-2010 (Euro 1 through Euro 5), manually entered data — no live CAN/OBD streaming."
 C0691,docs/OBD_VOCABULARY.md,13,e5ac0f4f81,NON_DOMAIN,## 1. Standards anchored
 C0692,docs/OBD_VOCABULARY.md,19,55513bc18c,,"| **ISO 15031-5 (≡ SAE J1979 / J1979DA)** | OBD-II PID definitions, Mode 01 / Mode 02 | Canonical PID identifiers, units, value ranges |"
@@ -704,7 +704,7 @@ C0703,docs/OBD_VOCABULARY.md,36,2c2615595f,,"| `shrtft1` | `0106` | `0106` | Sho
 C0704,docs/OBD_VOCABULARY.md,37,dfa909efca,,"| `longft1` | `0107` | `0107` | Long-term fuel trim, Bank 1 | % | -100 – +99.22 | ISO 15031-5 / J1979 |"
 C0705,docs/OBD_VOCABULARY.md,38,1b1bfdf102,,"| `total_trim_correction_delta` | (derived) | (derived) | STFT + LTFT, virtual node | % | -200 – +198.44 (no payload bound) | OBDLab BP §2 |"
 C0706,docs/OBD_VOCABULARY.md,40,5438142008,,**Bank 2 (V engines):** `shrtft2` and `longft2` map to ISO 15031-5 / SAE J1979 PIDs `0108` and `0109` respectively. Same units and ranges.
-C0707,docs/OBD_VOCABULARY.md,42,f2bdec2bfb,,"**Naming convention rationale:** the short forms (`shrtft1`, `longft1`, `manifold_vacuum_kpa`) come from the OrchestratorLabBP and OBDLab BP, which agreed on a common style. They're descriptive enough that no decoder is needed, short enough to be ergonomic in code. The v6 module's even-shorter names (`stft_idle`, `ltft_idle`, `map_idle`) are retired."
+C0707,docs/OBD_VOCABULARY.md,42,d5d0828024,,"**Naming convention rationale:** the short forms (`shrtft1`, `longft1`, `manifold_vacuum_kpa`) come from the OrchestratorLabBP and OBDLab BP, which agreed on a common style. They're descriptive enough that no decoder is needed, short enough to be ergonomic in code. The v6 module's even-shorter names (stft_idle, ltft_idle, map_idle) are retired."
 C0708,docs/OBD_VOCABULARY.md,46,590a32fe2d,NON_DOMAIN,## 3. Measurement RPM points — both legal and clinical
 C0709,docs/OBD_VOCABULARY.md,48,63f98f5c2b,,"The cases corpus and the OBDLab BP currently use **2500 RPM** as the second measurement point. This is the standard regulatory test point, but for clinical diagnosis a higher RPM exposes load-dependent faults that 2500 RPM hides. The wiki captures both:"
 C0710,docs/OBD_VOCABULARY.md,50,b7e06d2614,NON_DOMAIN,### 3.1 `REGULATORY_HIGH_IDLE` — the legal compliance point
@@ -733,249 +733,249 @@ C0732,docs/OBD_VOCABULARY.md,96,77b43df89e,NON_DOMAIN,"## 4. VIN-driven polymorp
 C0733,docs/OBD_VOCABULARY.md,98,f2ba16f88d,NON_DOMAIN,VINLab emits four switches that propagate into OBDLab and Gas Lab. OBDLab code reads no `euro_emission_category` switch (T-AUD-17). These are the most architecturally important identifiers in the vocabulary.
 C0734,docs/OBD_VOCABULARY.md,100,36919c49f6,NON_DOMAIN,### 4.1 `euro_emission_category`
 C0735,docs/OBD_VOCABULARY.md,103,39863c7cf6,,EURO_1 | EURO_2 | EURO_3 | EURO_4 | EURO_5 | EURO_6 | EURO_7
-C0736,docs/OBD_VOCABULARY.md,108,1295d7c8e2,NON_DOMAIN,"### 4.2 `air_metering_strategy` — solves the ""missing MAP sensor"" problem"
-C0737,docs/OBD_VOCABULARY.md,117,b39e00d2a6,,OBDLab's Volumetric Efficiency calc dynamically routes to the matching formula. Per BP §3.1 (3-Way Polymorphic Math Routing Matrix).
-C0738,docs/OBD_VOCABULARY.md,119,4447824268,,"### 4.3 `upstream_o2_sensor_type` — solves the ""narrowband vs wideband"" problem"
-C0739,docs/OBD_VOCABULARY.md,122,fa13340717,,class O2SensorType(StrEnum):
-C0740,docs/OBD_VOCABULARY.md,123,696a3a19b3,,"NARROWBAND_0_TO_1V = ""NARROWBAND_0_TO_1V""  # voltage swing, switching style"
-C0741,docs/OBD_VOCABULARY.md,129,e2dcdfa844,,WIDEBAND_NB_SIM reads pid_oxygen_sensor_volts and applies the same 3-zone
-C0742,docs/OBD_VOCABULARY.md,131,77703c7bc7,NON_DOMAIN,COMLab TrimAnalyticsGate can apply the correct weight coefficient. Per BP §3.2.
-C0743,docs/OBD_VOCABULARY.md,133,06ece91c06,NON_DOMAIN,### 4.4 `stress_idle_rpm_target` (NEW per user spec 2026-05-16)
-C0744,docs/OBD_VOCABULARY.md,143,ff985214d1,NON_DOMAIN,## 5. Derived / virtual nodes
-C0745,docs/OBD_VOCABULARY.md,149,c0286b5877,,"| `total_trim_correction_delta` | `shrtft1 + longft1` | -200 – +198.44 % | SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 % doubled (T-AUD-24a, amends T-W-6's ±127 % sentinel) |"
-C0746,docs/OBD_VOCABULARY.md,150,16365b84ed,,"| `calculated_ve` | Ideal-gas air-loop equation (payload `ve_pct`) | 0 – 200 % | Volumetric Efficiency, OBDLab BP §1 |"
-C0747,docs/OBD_VOCABULARY.md,151,bc0839a1fb,,| `normalized_obd_lambda` | Per O2 sensor type | 0.7 – 1.3 | Bridges narrowband + wideband |
-C0748,docs/OBD_VOCABULARY.md,152,e4b1a47efb,,| `engine_warmed` | `coolant_temp_c >= 70` | bool | Gates all downstream analytics. ECT gates (T-AUD-17): `analytics_preconditions.py` treats the engine as warm at `coolant_temp_c >= 70` (`TrimAnalyticsGate.ENGINE_COLD` below it); the bucketing rule and the semantic thermal gate use 75 (`COLD_OPEN_LOOP_INVALID` below 75). Unifying them is T-AUD-21. |
-C0749,docs/OBD_VOCABULARY.md,154,18413fa5a8,NON_DOMAIN,### 5.1 GASLab boundary enums (mirrored in COMLab)
-C0750,docs/OBD_VOCABULARY.md,161,bb234c08c1,,"EXTERNAL_O2_SUSPECT = ""EXTERNAL_O2_SUSPECT"""
-C0751,docs/OBD_VOCABULARY.md,164,c29f86edbc,NON_DOMAIN,### 5.2 OBDLab analytics enums (mirrored in COMLab)
-C0752,docs/OBD_VOCABULARY.md,178,dfc90ac73c,,"O2_FAULT_ACTIVE = ""O2_FAULT_ACTIVE"""
-C0753,docs/OBD_VOCABULARY.md,193,a6fb757f09,,class O2NormalizationMode(StrEnum):
-C0754,docs/OBD_VOCABULARY.md,194,0a640521fe,,"""""""O2 sensor normalization routing mode — emitted by OBDLab, consumed by COMLab TrimAnalyticsGate."""""""
-C0755,docs/OBD_VOCABULARY.md,195,6b10a03599,,"NARROWBAND_VOLTAGE_TO_LAMBDA       = ""NARROWBAND_VOLTAGE_TO_LAMBDA""       # wiki: OBD_VOCABULARY §12.1 — 3-zone voltage mapping"
-C0756,docs/OBD_VOCABULARY.md,196,b24404b21c,NON_DOMAIN,"WIDEBAND_PASSTHROUGH               = ""WIDEBAND_PASSTHROUGH""                # wiki: OBD_VOCABULARY §12.2 — direct lambda/AFR passthrough"
-C0757,docs/OBD_VOCABULARY.md,197,ea34fce095,,"WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA  = ""WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA""  # wiki: OBD_VOCABULARY §12.3 — WB sensor in NB-sim mode, 3-zone mapping, mode preserved for COMLab TrimAnalyticsGate branching"
-C0758,docs/OBD_VOCABULARY.md,198,70ec8bdec7,,"O2_CHANNEL_FAULT                   = ""O2_CHANNEL_FAULT""                   # out-of-range input; clamped lambda, payload flagged (T-AUD-17)"
-C0759,docs/OBD_VOCABULARY.md,202,edef1c2dff,NON_DOMAIN,class FuelSystemStatus(StrEnum):   # mirrored in COMLab; sourced from DTC_VOCABULARY §8
-C0760,docs/OBD_VOCABULARY.md,203,df44c770fb,NON_DOMAIN,"CL = ""CL""              # §8 — closed loop; O₂ feedback active"
-C0761,docs/OBD_VOCABULARY.md,204,7006e78ca1,NON_DOMAIN,"OL = ""OL""              # §8 — open loop; base map (cold start)"
-C0762,docs/OBD_VOCABULARY.md,205,06c340cadd,NON_DOMAIN,"OL_DRIVE = ""OL_DRIVE""  # §8 — open loop driving (WOT, decel)"
-C0763,docs/OBD_VOCABULARY.md,206,7098207b7d,NON_DOMAIN,"OL_FAULT = ""OL_FAULT""  # §8 — open loop due to O₂ sensor fault"
-C0764,docs/OBD_VOCABULARY.md,211,81b5ff997a,NON_DOMAIN,### 5.3 OBDLiveDataPayload — canonical output schema (per T-FX-1)
-C0765,docs/OBD_VOCABULARY.md,213,38b981272d,NON_DOMAIN,Replaces the v0.1 stub. Every field has a named consumer in COMLab's fault-atlas router or perception-contradiction detector. Source: `COMLab/comlab/schemas/ingestion.py`.
-C0766,docs/OBD_VOCABULARY.md,218,a7839d0ac4,,| `total_trim_correction_delta` | `float` (−200..+200 %) | Rich/lean differential diagnosis |
-C0767,docs/OBD_VOCABULARY.md,219,2058068ce4,,"| `normalized_obd_lambda` | `float \| None` (0.7–1.3, Optional for no-OBD fallback per T-FX-7) | Perception-contradiction cross-check vs `lambda_chem` |"
-C0768,docs/OBD_VOCABULARY.md,220,f189325d26,,"| `ve_pct` | `float` (0–100 %) | VE fault verdicts (collapse, contamination, skew) |"
-C0769,docs/OBD_VOCABULARY.md,224,b5340d6e69,,| `o2_failure_mode` | `O2FailureMode` | Gates trim-based findings when O2 has failed |
-C0770,docs/OBD_VOCABULARY.md,229,dbdb31485d,,Raw `shrtft1` / `longft1` are **not** emitted — replaced by `total_trim_correction_delta`.
-C0771,docs/OBD_VOCABULARY.md,232,9a8c87f449,NON_DOMAIN,### 5.4 DTCLabPayload — canonical output schema (per T-FX-2)
-C0772,docs/OBD_VOCABULARY.md,234,a284d68bc5,,Full 9-field contract replacing the v0.1 stub (`active_mil` + `confirmed_dtcs` only).
-C0773,docs/OBD_VOCABULARY.md,235,31b72662f5,NON_DOMAIN,Every field is consumed by `fault_atlas_router.py` §4 Stage B or COMLab confidence scoring.
-C0774,docs/OBD_VOCABULARY.md,243,90cc857d42,,| `pending_dtcs` | `list[str]` | Weight 0.5 vs confirmed 1.0 — early warning |
-C0775,docs/OBD_VOCABULARY.md,244,1e588a796a,,| `permanent_dtcs` | `list[str]` | Weight 1.0 — survives scanner clears |
-C0776,docs/OBD_VOCABULARY.md,246,f7e55abf16,,"| `mode_06_monitors` | `dict[MID_TID, Mode06MonitorResult]` | Pre-MIL degradation evidence |"
-C0777,docs/OBD_VOCABULARY.md,248,6d7c20e921,,| `freeze_frame` | `FreezeFrameRecord` | 12 mandatory + 7 optional Mode $02 PIDs at fault moment |
-C0778,docs/OBD_VOCABULARY.md,252,464e8bf9bc,NON_DOMAIN,## 6. Fault families (cross-reference with cases CSV)
-C0779,docs/OBD_VOCABULARY.md,254,be102c2b8a,,Per the `expected_top_fault_family` column in `cases_petrol_master_v5.csv` — these are the **classification labels** COMLab's router emits.
-C0780,docs/OBD_VOCABULARY.md,272,2c29616824,,"Specific fault nodes (the `expected_top_fault` column) are documented per case in the cases corpus — examples: `Mechanical_Lean_Vacuum_Leak`, `Mechanical_Rich_Leaking_Injector`, `Mechanical_Misfire_Spark_Plug`, `ECU_Logic_Inversion_False_Lean`, `Lazy_O2_Sensor_Aging`."
-C0781,docs/OBD_VOCABULARY.md,276,e2e54cb386,NON_DOMAIN,## 7. Architecture horizons
-C0782,docs/OBD_VOCABULARY.md,280,7aa1c0657a,,"LEGACY   = ""HORIZON_LEGACY""    # Euro 1-2, 1990-2000"
-C0783,docs/OBD_VOCABULARY.md,281,b59db8fd33,,"ADAPTIVE = ""HORIZON_ADAPTIVE""  # Euro 3-4, 2001-2010"
-C0784,docs/OBD_VOCABULARY.md,282,b81a1023cd,,"MODERN   = ""HORIZON_MODERN""    # Euro 5-6, 2011+ (year fallback; in scope only as Euro 5 to MY2010)"
-C0785,docs/OBD_VOCABULARY.md,289,e04790f4f8,NON_DOMAIN,## 8. Confidence ratings
-C0786,docs/OBD_VOCABULARY.md,311,951a62123a,NON_DOMAIN,## 9. Degradation modes (COMLab fallback tree)
-C0787,docs/OBD_VOCABULARY.md,324,fa408c2e62,NON_DOMAIN,## 10. Severity levels (UI-facing)
-C0788,docs/OBD_VOCABULARY.md,337,804a5d9e72,NON_DOMAIN,## 11. Domain reference — Fuel trim patterns (from `master_fuel_trim_guide.md`)
-C0789,docs/OBD_VOCABULARY.md,339,91f6cfa43d,,The master fuel trim guide defines the diagnostic interpretation rules for STFT/LTFT that the OBD Lab applies. **Naming alias:** the guide uses `STFT` / `LTFT`; the canonical 4DLab fields are `shrtft1` / `longft1`. Both refer to the same SAE J1979 PIDs (`0106` / `0107`).
-C0790,docs/OBD_VOCABULARY.md,341,dd1497a109,NON_DOMAIN,### 11.1 Normal operating ranges
-C0791,docs/OBD_VOCABULARY.md,345,e9812d07a6,,| Healthy idle | -5% to +5% | -10% to +10% | ±10% |
-C0792,docs/OBD_VOCABULARY.md,346,0170c2b1ed,,| Healthy cruise | -5% to +5% | -10% to +10% | ±10% |
-C0793,docs/OBD_VOCABULARY.md,347,f3fb89e8d8,,| ECU-set DTC trigger | n/a | n/a | ≈ ±25% |
-C0794,docs/OBD_VOCABULARY.md,348,58fd4e159d,,| Register saturation | n/a | n/a | ±127% (magnitude meaningless beyond ±25%) |
-C0795,docs/OBD_VOCABULARY.md,350,00e91ccc23,NON_DOMAIN,### 11.2 RPM-dependence decision tree (THE diagnostic discriminator)
-C0796,docs/OBD_VOCABULARY.md,352,770f910fe1,,"**Three-Speed Test:** measure trims at idle, 2500 RPM, and 3000 RPM. The way trims behave across RPM bands is what distinguishes one fault from another, even when the absolute trim numbers look similar."
-C0797,docs/OBD_VOCABULARY.md,356,191a780fac,,"| LTFT high+ at idle, drops toward normal at 2500-3000 | **Vacuum leak** (constant volume — diluted at high air mass flow) |"
-C0798,docs/OBD_VOCABULARY.md,363,fa75a272b6,NON_DOMAIN,### 11.3 Truth-vs-Perception cross-check
-C0799,docs/OBD_VOCABULARY.md,369,77851be9eb,,| λ < 1 (chemically rich) | LTFT negative (cutting fuel) | Agreement — real rich condition |
-C0800,docs/OBD_VOCABULARY.md,370,2e36c917e2,,| λ < 1 | LTFT positive (adding fuel) | **Contradiction** — suspect O₂ sensor bias or silicone poisoning |
-C0801,docs/OBD_VOCABULARY.md,371,9b75007478,,| λ > 1 (chemically lean) | LTFT positive (adding fuel) | Agreement — real lean condition |
-C0802,docs/OBD_VOCABULARY.md,372,dcfc3bafad,,| λ > 1 | LTFT negative (cutting fuel) | **Contradiction** — suspect O₂ sensor bias |
-C0803,docs/OBD_VOCABULARY.md,374,8d05c98870,NON_DOMAIN,### 11.4 Preconditions for valid trim reading
-C0804,docs/OBD_VOCABULARY.md,376,76c7d47149,NON_DOMAIN,All of the following must hold; otherwise `AnalyticsPreconditions.evaluate` returns the first failing `TrimAnalyticsGate` value (for example `ENGINE_COLD`). There is no `fuel_trim_invalid` marker (T-AUD-17):
-C0805,docs/OBD_VOCABULARY.md,378,a456062d25,,- ECT ≥ 70°C (engine warmed)
-C0806,docs/OBD_VOCABULARY.md,380,b20f21f8bf,,- No active P0130–P0161 (O₂ sensor faults)
-C0807,docs/OBD_VOCABULARY.md,381,85b044939c,,- No active P0335 / P0340 (crank/cam sensor faults)
-C0808,docs/OBD_VOCABULARY.md,382,d54d7791c4,,- ≥ 1 drive cycle since `codes_cleared`
-C0809,docs/OBD_VOCABULARY.md,387,8ef42e1b50,,## 12. Domain reference — O₂ sensor behavior (from `master_o2_sensor_guide.md`)
-C0810,docs/OBD_VOCABULARY.md,389,45dbb445e5,,### 12.1 Narrowband (NARROWBAND_0_TO_1V) sensor numerical thresholds
-C0811,docs/OBD_VOCABULARY.md,393,904a5f69fb,,| Stoichiometric center | ~0.45 V (450 mV) | Drift = bias |
-C0812,docs/OBD_VOCABULARY.md,394,88bcb85d0a,,| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.90 V |
-C0813,docs/OBD_VOCABULARY.md,395,c0818285a1,,| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.10 V |
-C0814,docs/OBD_VOCABULARY.md,396,cd352a28b1,,| Cross-counts @ 2500 RPM | ≥ 8 per 10 s | < 8 = sluggish |
-C0815,docs/OBD_VOCABULARY.md,397,f753e03123,,| Switching frequency (MPI) | 2 – 5 Hz | < 0.5 Hz = slow/dying |
-C0816,docs/OBD_VOCABULARY.md,398,7c41b778a1,,| Switching frequency (TBI) | 2 – 3 Hz | < 0.5 Hz = slow/dying |
-C0817,docs/OBD_VOCABULARY.md,399,df3c7da7c9,,| Rise time | < 100 ms | > 100 ms = sluggish |
-C0818,docs/OBD_VOCABULARY.md,400,016c01a167,,| Heater resistance | 4 – 14 Ω | open or shorted = fault |
-C0819,docs/OBD_VOCABULARY.md,402,21521d0bb1,NON_DOMAIN,### 12.2 Wideband (WIDEBAND_LINEAR) thresholds
-C0820,docs/OBD_VOCABULARY.md,406,a3d6571605,,| Pumping current Ip | -2 to +2 mA |
-C0821,docs/OBD_VOCABULARY.md,407,d6cbaee297,,| Heater resistance | 2.5 – 10 Ω |
-C0822,docs/OBD_VOCABULARY.md,408,303ef002b1,,| Lambda direct read | 0.70 – 1.30 (linear) |
-C0823,docs/OBD_VOCABULARY.md,410,a4b466d2c4,NON_DOMAIN,### 12.3 Sensor position canonical names
-C0824,docs/OBD_VOCABULARY.md,413,09b1b7064b,,"B1S1  = Bank 1 upstream (pre-cat, the primary feedback sensor)"
-C0825,docs/OBD_VOCABULARY.md,414,b7cdbd5b02,,"B1S2  = Bank 1 downstream (post-cat, catalyst monitor)"
-C0826,docs/OBD_VOCABULARY.md,415,11c2887d03,,B2S1  = Bank 2 upstream
-C0827,docs/OBD_VOCABULARY.md,416,63926b1e3f,,B2S2  = Bank 2 downstream
-C0828,docs/OBD_VOCABULARY.md,419,9ff7a0fa3a,NON_DOMAIN,### 12.4 Failure mode taxonomy
-C0829,docs/OBD_VOCABULARY.md,422,086b3b4dd6,,class O2FailureMode(StrEnum):
-C0830,docs/OBD_VOCABULARY.md,423,df05e28604,NON_DOMAIN,"NO_FAULT            = ""NO_FAULT""            # wiki: §6.7 — healthy baseline, no fault detected"
-C0831,docs/OBD_VOCABULARY.md,424,46ebd21bae,,"STUCK_LEAN          = ""STUCK_LEAN""          # wiki: §6.7 — pinned < 0.10 V (narrowband)"
-C0832,docs/OBD_VOCABULARY.md,425,385c76fb2f,,"STUCK_RICH          = ""STUCK_RICH""          # wiki: §6.7 — pinned > 0.90 V (narrowband)"
-C0833,docs/OBD_VOCABULARY.md,426,fe6832a732,,"WIDEBAND_OFFSET_CANDIDATE = ""WIDEBAND_OFFSET_CANDIDATE""  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08"
-C0834,docs/OBD_VOCABULARY.md,429,eca0465579,NON_DOMAIN,### 12.5 Catalyst masking signals (cross-check rules)
-C0835,docs/OBD_VOCABULARY.md,431,5de0046b3e,,- If `|obd_lambda − gas_lab_lambda| ≥ 0.08` → surface `perception_contradiction`
-C0836,docs/OBD_VOCABULARY.md,432,be1373102e,,"- Pre-cat ↔ post-cat switching ratio: if rear cross-count ≥ 0.5 × front → **suspect catalyst**, not the rear sensor (catalyst not storing oxygen, so rear sensor sees front signal)"
-C0837,docs/OBD_VOCABULARY.md,436,7592a455dc,NON_DOMAIN,## 13. Domain reference — Catalyst diagnostics (from `master_catalyst_guide.md`)
-C0838,docs/OBD_VOCABULARY.md,438,eb618fa17e,NON_DOMAIN,### 13.1 Operating envelope
-C0839,docs/OBD_VOCABULARY.md,442,4216c27092,,| Lambda window for conversion | 0.97 – 1.03 |
-C0840,docs/OBD_VOCABULARY.md,443,a42c3dad51,,| Light-off temperature | ~250 – 300 °C |
-C0841,docs/OBD_VOCABULARY.md,444,ce46669661,,| Misfire damage threshold | > 1 % of combustion events |
-C0842,docs/OBD_VOCABULARY.md,446,adb422f4db,NON_DOMAIN,### 13.2 Catalyst monitor enable conditions
-C0843,docs/OBD_VOCABULARY.md,450,f18da260af,,- ECT ≥ 70 °C
-C0844,docs/OBD_VOCABULARY.md,451,cda7d1a8b0,,- Steady 2000 – 3000 RPM
-C0845,docs/OBD_VOCABULARY.md,453,4162a1e0a2,,- No active P0300–P0312 (misfires — would damage cat)
-C0846,docs/OBD_VOCABULARY.md,454,5ee9c640c2,,- No active P0171/P0172/P0174/P0175 (mixture imbalance — confounds reading)
-C0847,docs/OBD_VOCABULARY.md,455,d54d7791c4,,- ≥ 1 drive cycle since `codes_cleared`
-C0848,docs/OBD_VOCABULARY.md,457,f1bea62ab9,NON_DOMAIN,### 13.3 Physical inspection thresholds
-C0849,docs/OBD_VOCABULARY.md,461,c37a33ccdb,,| Idle backpressure | < 1.5 psi | ≥ 1.5 psi |
-C0850,docs/OBD_VOCABULARY.md,462,0577923bfd,,| 2500 RPM backpressure | < 3.0 psi | ≥ 3.0 psi |
-C0851,docs/OBD_VOCABULARY.md,463,018817b8ce,,| Snap-throttle peak | ≤ 5 psi | > 5 psi |
-C0852,docs/OBD_VOCABULARY.md,464,2d222cad5b,,| IR delta (outlet − inlet) | ≥ 20 °C | < 20 °C = not converting |
-C0853,docs/OBD_VOCABULARY.md,466,849edf2be2,NON_DOMAIN,### 13.4 Reference emissions table
-C0854,docs/OBD_VOCABULARY.md,470,6fe1b0c4db,,| CO | ~0.65 % | < 0.10 % | 1.0 – 2.0 % |
-C0855,docs/OBD_VOCABULARY.md,471,fc735a4437,,| HC | ~250 ppm | < 35 ppm | 200 – 400 ppm |
-C0856,docs/OBD_VOCABULARY.md,472,60c8ad3162,,| O₂ | low | low (< 0.5 %) | low |
-C0857,docs/OBD_VOCABULARY.md,473,03bdbe5dc3,,| λ | varies | 0.995 – 1.005 | varies |
-C0858,docs/OBD_VOCABULARY.md,474,c652724712,,| CO₂ | 13 – 14 % | 14.5 – 16 % | ≥ 13 % |
-C0859,docs/OBD_VOCABULARY.md,475,4bf7adb389,,| NO_x | high | < 100 ppm | high |
-C0860,docs/OBD_VOCABULARY.md,479,a9b40a3c4c,NON_DOMAIN,## 14. Domain reference — Historical fault context (from `DTClab.md`)
-C0861,docs/OBD_VOCABULARY.md,495,74136b8f43,,| `HISTORICAL_IDLE_FAULT` | `ff_engine_speed < 1000` AND `ff_calculated_load < 25.0` |
-C0862,docs/OBD_VOCABULARY.md,496,5e4e89b7f2,,| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 45.0` |
-C0863,docs/OBD_VOCABULARY.md,497,992350f7c4,,| `COLD_START_TRANSIT_FAULT` | `ff_coolant_temp < 60` °C |
-C0864,docs/OBD_VOCABULARY.md,501,40268a4080,NON_DOMAIN,## 15. Domain reference — Ideal stoichiometric values (from `Gas Lab Wiki DTC Code Matching`)
-C0865,docs/OBD_VOCABULARY.md,507,87ccbcb786,,| CO | < 0.3 % |
-C0866,docs/OBD_VOCABULARY.md,508,bc8cdfd698,,| HC | < 35 ppm |
-C0867,docs/OBD_VOCABULARY.md,509,18cc3bfa7c,,| O₂ | 0.0 – 0.5 % |
-C0868,docs/OBD_VOCABULARY.md,510,64098d2ae0,,| CO₂ | 14.5 – 16 % |
-C0869,docs/OBD_VOCABULARY.md,511,b5d1462f20,,| NO_x | < 100 ppm |
-C0870,docs/OBD_VOCABULARY.md,512,5653c96d72,,| λ | 0.995 – 1.005 |
-C0871,docs/OBD_VOCABULARY.md,514,6b5a873aa7,,**PCM trim limit:** the PCM sets P0172/P0175 at about −25 % fuel trim; −15 % is a warning level.
-C0872,docs/OBD_VOCABULARY.md,516,7c6205b2c1,,**Misfire signature math:** O₂ rise ≈ 21% atmospheric ÷ N cylinders. Example: one dead cylinder on a 4-cylinder engine produces O₂ ≈ 5.25 %.
-C0873,docs/OBD_VOCABULARY.md,520,5bec268373,,"## 16. Domain reference — extended PIDs and baselines (from `OBD Live PID Diagnostic Profiles.md`, `OBDadd1.md`)"
-C0874,docs/OBD_VOCABULARY.md,522,cf0acc0d10,,### 16.1 Additional PIDs beyond the 8-PID minimalist schema
-C0875,docs/OBD_VOCABULARY.md,524,bec5bd800f,,"The 8-PID core covers mainline diagnostics. These additional PIDs add resolution for ignition timing, idle control, and intake correction — they're optional inputs that COMLab routes through when available."
-C0876,docs/OBD_VOCABULARY.md,526,1a6facebbd,,| 4DLab canonical name | ISO 15031-5 PID | SAE J1979 PID | Description | Unit | Source |
-C0877,docs/OBD_VOCABULARY.md,528,ad3307d41c,,| `absolute_engine_load_pct` | `0143` | `0143` | Absolute load (mass air per intake stroke vs. peak torque %) | % | ISO 15031-5 / J1979 |
-C0878,docs/OBD_VOCABULARY.md,530,95172f8689,,| `timing_advance_deg_btdc` | `010E` | `010E` | Spark advance before TDC | ° | ISO 15031-5 / J1979 |
-C0879,docs/OBD_VOCABULARY.md,532,ce00122e8d,,| `intake_air_temp_c` | `010F` | `010F` | Intake air temperature | °C | ISO 15031-5 / J1979 |
-C0880,docs/OBD_VOCABULARY.md,533,a9d883cfdc,,| `fuel_rail_pressure_kpa` | `0123` | `0123` | GDI/MPI rail pressure | kPa | ISO 15031-5 / J1979 |
-C0881,docs/OBD_VOCABULARY.md,534,9f031983ae,,| `o2_sensor_voltage_b1s1` | `0114` | `0114` | Bank 1 Sensor 1 narrowband voltage | V | ISO 15031-5 / J1979 |
-C0882,docs/OBD_VOCABULARY.md,535,c9f4e7a0dd,,| `fuel_system_status` | `0103` | `0103` | Closed-loop / open-loop / fault | enum | ISO 15031-5 / J1979 |
-C0883,docs/OBD_VOCABULARY.md,537,6441b0b2f2,NON_DOMAIN,### 16.2 Quantitative MAF baselines
-C0884,docs/OBD_VOCABULARY.md,543,314ab36de6,,| Curb idle (~800 RPM) | ~1 g/s per liter |
-C0885,docs/OBD_VOCABULARY.md,544,45a82160f9,,"| Stress idle (VIN target, typically 3750 RPM, no load) | 3 – 5 g/s per liter, ~4× idle MAF |"
-C0886,docs/OBD_VOCABULARY.md,545,56d1b834ec,,| WOT acceleration | up to 8 – 10 g/s per liter |
-C0887,docs/OBD_VOCABULARY.md,547,c266b216e0,,**Double Whammy MAF skew:** MAF that **over-reads at low velocities** and **under-reads at high velocities** is the signature of a contaminated hot-wire sensor. Trims look fine at idle but go significantly positive at 4000 RPM.
-C0888,docs/OBD_VOCABULARY.md,549,95fe53364c,NON_DOMAIN,### 16.3 Timing advance baselines
-C0889,docs/OBD_VOCABULARY.md,553,d507b7e9d6,,| Curb idle | 5 – 15° BTDC |
-C0890,docs/OBD_VOCABULARY.md,554,e113d23860,,| 4000 RPM (no load) | 25 – 40° BTDC |
-C0891,docs/OBD_VOCABULARY.md,555,111a954a8c,,| WOT (premium fuel) | 30 – 35° BTDC |
-C0892,docs/OBD_VOCABULARY.md,556,408d1bb115,,| **Knock retard active** | baseline minus 5 – 15° |
-C0893,docs/OBD_VOCABULARY.md,558,c4939aa1ea,,"Rule: if `timing_advance_deg_btdc` at 4000 RPM is **significantly below baseline** AND `knock_retard_deg` > 0, PCM is reacting to detonation — investigate fuel octane, carbon buildup, or cooling."
-C0894,docs/OBD_VOCABULARY.md,560,46fb242ee6,NON_DOMAIN,### 16.4 Sample validity gate (chemistry)
-C0895,docs/OBD_VOCABULARY.md,562,e5e4f1bc67,,Per `OBDadd1.md` — Validity Step-0:
-C0896,docs/OBD_VOCABULARY.md,564,010231da2e,,"> If `CO + CO₂ + O₂` (volume %) is not between **14 % and 18 %**, mark `SAMPLE_INVALID` and abort downstream evaluation. Air ingress at the probe or analyzer fault."
-C0897,docs/OBD_VOCABULARY.md,570,b1f5b01550,,## 17. Domain reference — Chemical signature enum (35 values; synced to code 2026-12-10)
-C0898,docs/OBD_VOCABULARY.md,589,391fd139c0,,"O2_SENSOR_BIASED_LOW               = ""O2_SENSOR_BIASED_LOW"""
-C0899,docs/OBD_VOCABULARY.md,590,2daf1d9aad,,"O2_SENSOR_BIASED_HIGH              = ""O2_SENSOR_BIASED_HIGH"""
-C0900,docs/OBD_VOCABULARY.md,613,1621e44ac4,,"Note: `POA_SIGNATURE` uses underscores here (the source uses dashes / spaces — normalized for code). FU-2 doc-sync 2026-07-07 (T-SHIP-4): 30→34, mirrors `labs/comlab/comlab/schemas/vocabulary.py::ChemicalSignature` exactly. T-AUD-373: added UNCLASSIFIED (valid gas that no fault box decides; no family), mirroring T-AUD-370."
-C0901,docs/OBD_VOCABULARY.md,617,0360e0aa69,,## 18. Domain reference — Trim Delta rules (from `OBDadd1.md`)
-C0902,docs/OBD_VOCABULARY.md,619,2c5afc03c2,NON_DOMAIN,### 18.1 Opposing-Values Delta rule
-C0903,docs/OBD_VOCABULARY.md,623,77bcd48d5c,,Example: LTFT +12% (learned compensation for past lean condition) but STFT -4% (currently slightly rich) → vacuum leak was repaired but adaptive memory hasn't reset yet.
-C0904,docs/OBD_VOCABULARY.md,625,4a110f6c4e,NON_DOMAIN,### 18.2 Matching-Values Delta rule
-C0905,docs/OBD_VOCABULARY.md,629,108c9833dc,,"Example: STFT +18%, LTFT +22% → real lean condition right now."
-C0906,docs/OBD_VOCABULARY.md,631,bc50a3f3e9,NON_DOMAIN,### 18.3 Cross-bank asymmetry rule
-C0907,docs/OBD_VOCABULARY.md,633,f16f932b8f,,"For V engines with two banks, compare `B1_STFT/B1_LTFT` against `B2_STFT/B2_LTFT`:"
-C0908,docs/OBD_VOCABULARY.md,641,d20ae21e7c,NON_DOMAIN,### 18.4 Ghost Misfire rule
-C0909,docs/OBD_VOCABULARY.md,647,faeb893bca,,## 19. Domain reference — Mode 06 universal MID inventory (from `OBDadd1.md`)
-C0910,docs/OBD_VOCABULARY.md,649,5c0497efed,,Ten universal Mode 06 MIDs (Monitor IDs) covered across most petrol vehicles 2008+. The DTCLab `mode_06_hex_dictionary.json` is seeded from this table.
-C0911,docs/OBD_VOCABULARY.md,653,472cb5ad0f,,| `$A1` – `$A6+` | Misfire per cylinder (one MID per cylinder) | `$0B` = accumulator count |
-C0912,docs/OBD_VOCABULARY.md,654,0225ebab98,,"| `$21` / `$22` | Catalyst Bank 1 / Bank 2 efficiency (OSC) | `$81` = OSC test, `$80` = light-off |"
-C0913,docs/OBD_VOCABULARY.md,655,bceefe4585,,"| `$01` / `$02` | O₂ sensor response time, B1S1 / B1S2 | `$01` rich→lean, `$07` lean→rich, `$08` switch period |"
-C0914,docs/OBD_VOCABULARY.md,656,9cbca79036,,"| `$05` / `$06` | O₂ heater performance, B1 / B2 | `$01` heater current |"
-C0915,docs/OBD_VOCABULARY.md,657,2325555252,,"| `$31` – `$3A` | EVAP leak testing (size-graded: gross → small → very small) | `$83` = 0.040"", `$84` = 0.020"" |"
-C0916,docs/OBD_VOCABULARY.md,658,55ba906554,,| `$3B` / `$3C` | EGR flow / cooler bypass | `$80` flow rate |
-C0917,docs/OBD_VOCABULARY.md,659,ed621bd938,,| `$3D` | VVT phaser accuracy (degree error) | `$84` phase delta |
-C0918,docs/OBD_VOCABULARY.md,660,9e8d593873,,"| `$13` | Fuel system monitor (rail pressure, injector volume) | `$80` rail pressure target |"
-C0919,docs/OBD_VOCABULARY.md,661,7a78f2339f,,| `$71` | Secondary Air Injection | `$80` flow test |
-C0920,docs/OBD_VOCABULARY.md,662,ffa7814a45,,| `$81` / `$82` | Fuel rail pressure sensor (modern GDI) | `$83` HPFP duty cycle |
-C0921,docs/OBD_VOCABULARY.md,663,adfb1d89b0,,| `$E1` | Thermostat / cooling | `$80` warm-up time vs spec |
-C0922,docs/OBD_VOCABULARY.md,665,ea41d1fda6,,"Some sources use CID (Component ID) numbering — `CID $A2-$A9` for misfire, `CID $0C` for catalyst — interchangeable with the MID numbering above on most ECUs."
-C0923,docs/OBD_VOCABULARY.md,669,f8998e6cf2,,## 20. Domain reference — Mode 06 margin math (from `OBDadd1.md`)
-C0924,docs/OBD_VOCABULARY.md,671,4eedf0125d,,"Mode 06 reports raw values bounded by a min and/or max limit. Margin is the safety distance from limit, expressed as percentage. Three formulas depending on which bounds are present:"
-C0925,docs/OBD_VOCABULARY.md,675,4033f94c68,,"| Max-only | `Margin% = (1 − Current/Max) × 100` | Lower is healthier (e.g., misfire count vs cap) |"
-C0926,docs/OBD_VOCABULARY.md,676,5db3632b18,,"| Min-only | `Margin% = ((Current − Min) / Current) × 100` | Higher is healthier (e.g., O2 switching speed) |"
-C0927,docs/OBD_VOCABULARY.md,677,baa904243d,,"| Window | based on window range, normalized to 0-100% | Use for fuel rail pressure, OSC tests |"
-C0928,docs/OBD_VOCABULARY.md,679,1bbf6dc0d4,NON_DOMAIN,### 20.1 Three-tier color classification
-C0929,docs/OBD_VOCABULARY.md,683,8a5055c232,,| ≤ 0 % | RED | `CRITICAL_FAIL` |
-C0930,docs/OBD_VOCABULARY.md,684,b46318f529,,| 1 – 15 % | YELLOW | `PENDING_FAIL_MARGINAL` |
-C0931,docs/OBD_VOCABULARY.md,685,9a5e362927,,| 16 – 100 % | GREEN | `PASSED` |
-C0932,docs/OBD_VOCABULARY.md,687,729630ed90,,(Aligned with §11 Mode 06 status tri-state in `DTC_VOCABULARY.md`.)
-C0933,docs/OBD_VOCABULARY.md,691,feec4479a2,,## 21. Domain reference — Diagnostic decision tree (from `OBDadd1.md`)
-C0934,docs/OBD_VOCABULARY.md,696,de460209d6,,Step 0  Sample validity (CO+CO2+O2 in 14-18%)
-C0935,docs/OBD_VOCABULARY.md,698,a89a992525,,└─ PASS  -> Step 1
-C0936,docs/OBD_VOCABULARY.md,700,aeca6497d7,,Step 1  Trim + lambda branch
-C0937,docs/OBD_VOCABULARY.md,701,39276a8368,,├─ STFT/LTFT positive AND lambda > 1.02   -> LEAN branch (Step 2A)
-C0938,docs/OBD_VOCABULARY.md,702,61d58681e2,,├─ STFT/LTFT negative AND lambda < 0.98   -> RICH branch (Step 2B)
-C0939,docs/OBD_VOCABULARY.md,703,e940ff2666,,├─ Trims neutral AND lambda neutral       -> Misfire branch (Step 2C)
-C0940,docs/OBD_VOCABULARY.md,706,1b8b2ad32f,,Step 2A LEAN branch
-C0941,docs/OBD_VOCABULARY.md,707,50e10af4d4,,├─ Trims drop toward normal at stress idle (~3750 RPM)   -> vacuum leak
-C0942,docs/OBD_VOCABULARY.md,708,7e67fcc4ba,,├─ Trims worsen at stress idle (~3750 RPM)               -> fuel delivery (pump/filter/regulator)
-C0943,docs/OBD_VOCABULARY.md,712,d5c787aff2,,Step 2B RICH branch
-C0944,docs/OBD_VOCABULARY.md,714,03413d8ddc,,├─ LTFT pegged at -25% AND chemistry rich  -> unmetered fuel intrusion (HPFP / regulator)
-C0945,docs/OBD_VOCABULARY.md,715,eeac3842dc,,├─ Stuck-rich post-cat O2                  -> evaporative HC source / canister
-C0946,docs/OBD_VOCABULARY.md,718,594f64114c,,Step 2C Misfire branch
-C0947,docs/OBD_VOCABULARY.md,724,e9038a0cd6,,Step 3  Special cases
-C0948,docs/OBD_VOCABULARY.md,725,2ff99e5368,,"├─ HC normal-high, CO low, lambda ~1      -> POA (oil burning)"
-C0949,docs/OBD_VOCABULARY.md,728,6b88c6fb6f,,"└─ Mode $06 fail + no DTC                  -> early warning, surface to UI"
-C0950,docs/OBD_VOCABULARY.md,733,e38c1b2406,,## 22. What the 4DLab vocabulary explicitly does NOT define
-C0951,docs/OBD_VOCABULARY.md,739,2ee45f7d51,,- Manufacturer-specific Mode 06 hex IDs — owned by DTCLab's `mode_06_hex_dictionary.json`.
-C0952,docs/OBD_VOCABULARY.md,743,68ab672a18,NON_DOMAIN,## 23. Domain reference — ECT operational thresholds (NEW per registry overheating family)
-C0953,docs/OBD_VOCABULARY.md,745,b29ae7181c,,"SAE J1979 PID `0105` defines the coolant temperature range (-40 to 215°C) but not diagnostic thresholds. The operational bands below derive from automotive diagnostic best practice (Brady/Hall, SAE J1667 warm-up diagnostics, and the SAE J1979 coolant-temperature PID rationale). Each threshold is a boundary where the ECU or engine physics change behaviour."
-C0954,docs/OBD_VOCABULARY.md,747,27deb8e597,NON_DOMAIN,### 23.1 ECT diagnostic bands
-C0955,docs/OBD_VOCABULARY.md,751,a2fd3e2488,,"| `COLD_OPEN_LOOP` | < 75°C (bucketing; the trim gate is < 70, T-AUD-17) | Open-loop enrichment active; closed-loop fuel control disabled | Trim analytics frozen — engine not evaluable |"
-C0956,docs/OBD_VOCABULARY.md,752,aa073733df,,| `WARMUP_TRANSITION` | 70 – 88°C | Closed-loop enabled; thermostat still closed | Normal warm-up behaviour — valid but not at equilibrium |
-C0957,docs/OBD_VOCABULARY.md,753,2d84609f2e,,| `NORMAL_OPERATING` | 88 – 95°C | Thermostat open; steady-state coolant temp | Normal operating range — all diagnostics valid |
-C0958,docs/OBD_VOCABULARY.md,754,4c12403f97,,| `FAN_RANGE` | 95 – 105°C | Radiator fan cycles; ECU maintains temp within band | Normal under load or hot ambient — fan-on is expected |
-C0959,docs/OBD_VOCABULARY.md,755,759d68d6ac,,"| `ELEVATED_TEMP` | 105 – 110°C | Fan running continuously; no DTC yet | Thermostat sticking, fan degradation, or coolant loss — still below dash warning |"
-C0960,docs/OBD_VOCABULARY.md,756,d5a1195f77,,"| `OVERHEATING_THRESHOLD` | ≥ 108°C | Sustained at idle is diagnostic for cooling-system fault; ECU may limit timing | Cooling system fault probable — fan failure, stuck-closed thermostat, or coolant loss |"
-C0961,docs/OBD_VOCABULARY.md,757,e7d3517d1c,,| `SEVERE_OVERHEAT` | ≥ 115°C | ECU forces OL_FAULT enrichment to cool catalyst; dash warning light triggers | Active overheating — stop-and-inspect urgency |
-C0962,docs/OBD_VOCABULARY.md,758,4f88951901,,| `CRITICAL_OVERHEAT` | ≥ 120°C | Head-gasket damage risk; coolant boiling risk at ambient pressure | Critical — engine damage imminent per SAE J1979 coolant-range safety margin |
-C0963,docs/OBD_VOCABULARY.md,760,9c46e35bf1,NON_DOMAIN,### 23.2 Idle RPM in overheating context
-C0964,docs/OBD_VOCABULARY.md,762,dcffd803f5,NON_DOMAIN,"The ECU may raise the target idle RPM when overheating is detected, to increase water-pump speed and fan airflow for convective cooling. This is distinct from the normal STABILIZED_IDLE band in §3.3."
-C0965,docs/OBD_VOCABULARY.md,766,b590b32780,,| `NORMAL_HOT_IDLE` | 650 – 900 RPM | Normal warm-engine idle (STABILIZED_IDLE bucket per §3.3) |
-C0966,docs/OBD_VOCABULARY.md,767,7ca0b800bf,,| `ECU_COOLING_IDLE` | 1000 – 1200 RPM | ECU-elevated idle target during detected overheat — drives water pump and fan faster |
-C0967,docs/OBD_VOCABULARY.md,768,f1554b6110,,"| `IDLE_NOT_ELEVATED` | < 1000 RPM | No ECU cooling response — fan failure scenario where ECU has not detected the overheat, or overheat is below ECU intervention threshold |"
-C0968,docs/OBD_VOCABULARY.md,770,8cd66ef9cc,,"The diagnostic discriminator: ECT ≥ 108°C with RPM ≥ 1000 RPM suggests the ECU has detected the overheat and commanded a cooling response. ECT ≥ 105°C with RPM < 1000 RPM suggests the ECU has NOT detected the overheat (fan failure, gradual coolant loss below the sensor threshold, or thermostat sticking without the ECU flagging the temperature as abnormal)."
-C0969,docs/OBD_VOCABULARY.md,772,00a010e3aa,NON_DOMAIN,### 23.3 Combined ECT + RPM diagnostic matrix
-C0970,docs/OBD_VOCABULARY.md,776,b1653d30f1,,"| ≥ 108°C | ≥ 1000 RPM | ECU-detected overheat — thermostat stuck closed, coolant loss, or fan failure with ECT sensor capturing the temperature |"
-C0971,docs/OBD_VOCABULARY.md,777,9a6926583e,,"| ≥ 105°C | < 1000 RPM | Undetected overheat — fan failure where ECT sensor location misses the hot spot, or gradual coolant loss below sensor detection threshold |"
-C0972,docs/OBD_VOCABULARY.md,778,e7d9f2225b,,| 95 – 105°C | any | Normal hot-running — fan cycling; not diagnostic for a fault |
-C0973,docs/OBD_VOCABULARY.md,779,13cdf93f27,,| < 88°C | any | Engine not at operating temperature — cooling-system diagnostics deferred |
-C0974,docs/OBD_VOCABULARY.md,782,c06947ceaa,NON_DOMAIN,## 12. Standards references (sources)
-C0975,docs/OBD_VOCABULARY.md,784,2b6c561e40,,"- SAE J1979 OBD-II PID list — [GitHub OBDb/SAEJ1979](https://github.com/OBDb/SAEJ1979), [Wikipedia OBD-II PIDs](https://en.wikipedia.org/wiki/OBD-II_PIDs), [CSS Electronics PID table](https://www.csselectronics.com/pages/obd2-pid-table-on-board-diagnostics-j1979)"
-C0976,docs/OBD_VOCABULARY.md,785,0c61707091,,"- BAR Two-Speed Idle Test (2500 RPM specification) — [smog-tech-training.com](https://www.smog-tech-training.com/Two-Speed-Smog-Inspection.html), [Bureau of Automotive Repair cutpoints](https://www.bar.ca.gov/industry/tsi-cutpoints-table)"
-C0977,docs/OBD_VOCABULARY.md,786,af9fbd015f,,"- Virginia 9VAC5-91-440 two-speed idle spec (2200-2800 band; a US rule, no longer used for the band) — [law.lis.virginia.gov](https://law.lis.virginia.gov/admincode/title9/agency5/chapter91/section440/)"
-C0978,docs/OBD_VOCABULARY.md,788,684780bd9f,,"- Ignition coil under-load testing rationale — [Standard Motor Products](https://www.standardbrand.com/en/products/ignition/ignition-coils/ignition-coil-breakdown-and-testing), [aa1car.com ignition coils](https://www.aa1car.com/library/ignition_coils.htm)"
+C0736,docs/OBD_VOCABULARY.md,108,afbfb67b2c,NON_DOMAIN,### 4.2 Air metering strategy (removed in OBD G1)
+C0737,docs/OBD_VOCABULARY.md,110,bbedc2034f,,"Removed in OBD G1 (2026-12-27): air_metering_strategy and AirMeteringStrategy (T-AUD-1355), and the VE routing calculation (T-AUD-1308)."
+C0738,docs/OBD_VOCABULARY.md,112,987534b6b3,,"### 4.3 `upstream_o2_type` — solves the ""narrowband vs wideband"" problem"
+C0739,docs/OBD_VOCABULARY.md,115,fa13340717,,class O2SensorType(StrEnum):
+C0740,docs/OBD_VOCABULARY.md,116,696a3a19b3,,"NARROWBAND_0_TO_1V = ""NARROWBAND_0_TO_1V""  # voltage swing, switching style"
+C0741,docs/OBD_VOCABULARY.md,122,e2dcdfa844,,WIDEBAND_NB_SIM reads pid_oxygen_sensor_volts and applies the same 3-zone
+C0742,docs/OBD_VOCABULARY.md,124,77703c7bc7,NON_DOMAIN,COMLab TrimAnalyticsGate can apply the correct weight coefficient. Per BP §3.2.
+C0743,docs/OBD_VOCABULARY.md,126,06ece91c06,NON_DOMAIN,### 4.4 `stress_idle_rpm_target` (NEW per user spec 2026-05-16)
+C0744,docs/OBD_VOCABULARY.md,136,ff985214d1,NON_DOMAIN,## 5. Derived / virtual nodes
+C0745,docs/OBD_VOCABULARY.md,142,c0286b5877,,"| `total_trim_correction_delta` | `shrtft1 + longft1` | -200 – +198.44 % | SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 % doubled (T-AUD-24a, amends T-W-6's ±127 % sentinel) |"
+C0746,docs/OBD_VOCABULARY.md,146,53bef31534,,Removed in OBD G1 (2026-12-27): calculated_ve / ve_pct (T-AUD-1308).
+C0747,docs/OBD_VOCABULARY.md,143,bc0839a1fb,,| `normalized_obd_lambda` | Per O2 sensor type | 0.7 – 1.3 | Bridges narrowband + wideband |
+C0748,docs/OBD_VOCABULARY.md,144,e4b1a47efb,,| `engine_warmed` | `coolant_temp_c >= 70` | bool | Gates all downstream analytics. ECT gates (T-AUD-17): `analytics_preconditions.py` treats the engine as warm at `coolant_temp_c >= 70` (`TrimAnalyticsGate.ENGINE_COLD` below it); the bucketing rule and the semantic thermal gate use 75 (`COLD_OPEN_LOOP_INVALID` below 75). Unifying them is T-AUD-21. |
+C0749,docs/OBD_VOCABULARY.md,148,18413fa5a8,NON_DOMAIN,### 5.1 GASLab boundary enums (mirrored in COMLab)
+C0750,docs/OBD_VOCABULARY.md,155,bb234c08c1,,"EXTERNAL_O2_SUSPECT = ""EXTERNAL_O2_SUSPECT"""
+C0751,docs/OBD_VOCABULARY.md,158,c29f86edbc,NON_DOMAIN,### 5.2 OBDLab analytics enums (mirrored in COMLab)
+C0752,docs/OBD_VOCABULARY.md,165,dfc90ac73c,,"O2_FAULT_ACTIVE = ""O2_FAULT_ACTIVE"""
+C0753,docs/OBD_VOCABULARY.md,170,a6fb757f09,,class O2NormalizationMode(StrEnum):
+C0754,docs/OBD_VOCABULARY.md,171,0a640521fe,,"""""""O2 sensor normalization routing mode — emitted by OBDLab, consumed by COMLab TrimAnalyticsGate."""""""
+C0755,docs/OBD_VOCABULARY.md,172,6b10a03599,,"NARROWBAND_VOLTAGE_TO_LAMBDA       = ""NARROWBAND_VOLTAGE_TO_LAMBDA""       # wiki: OBD_VOCABULARY §12.1 — 3-zone voltage mapping"
+C0756,docs/OBD_VOCABULARY.md,173,b24404b21c,NON_DOMAIN,"WIDEBAND_PASSTHROUGH               = ""WIDEBAND_PASSTHROUGH""                # wiki: OBD_VOCABULARY §12.2 — direct lambda/AFR passthrough"
+C0757,docs/OBD_VOCABULARY.md,174,ea34fce095,,"WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA  = ""WIDEBAND_NB_SIM_VOLTAGE_TO_LAMBDA""  # wiki: OBD_VOCABULARY §12.3 — WB sensor in NB-sim mode, 3-zone mapping, mode preserved for COMLab TrimAnalyticsGate branching"
+C0758,docs/OBD_VOCABULARY.md,175,70ec8bdec7,,"O2_CHANNEL_FAULT                   = ""O2_CHANNEL_FAULT""                   # out-of-range input; clamped lambda, payload flagged (T-AUD-17)"
+C0759,docs/OBD_VOCABULARY.md,179,edef1c2dff,NON_DOMAIN,class FuelSystemStatus(StrEnum):   # mirrored in COMLab; sourced from DTC_VOCABULARY §8
+C0760,docs/OBD_VOCABULARY.md,180,df44c770fb,NON_DOMAIN,"CL = ""CL""              # §8 — closed loop; O₂ feedback active"
+C0761,docs/OBD_VOCABULARY.md,181,7006e78ca1,NON_DOMAIN,"OL = ""OL""              # §8 — open loop; base map (cold start)"
+C0762,docs/OBD_VOCABULARY.md,182,06c340cadd,NON_DOMAIN,"OL_DRIVE = ""OL_DRIVE""  # §8 — open loop driving (WOT, decel)"
+C0763,docs/OBD_VOCABULARY.md,183,7098207b7d,NON_DOMAIN,"OL_FAULT = ""OL_FAULT""  # §8 — open loop due to O₂ sensor fault"
+C0764,docs/OBD_VOCABULARY.md,190,81b5ff997a,NON_DOMAIN,### 5.3 OBDLiveDataPayload — canonical output schema (per T-FX-1)
+C0765,docs/OBD_VOCABULARY.md,192,38b981272d,NON_DOMAIN,Replaces the v0.1 stub. Every field has a named consumer in COMLab's fault-atlas router or perception-contradiction detector. Source: `COMLab/comlab/schemas/ingestion.py`.
+C0766,docs/OBD_VOCABULARY.md,197,a7839d0ac4,,| `total_trim_correction_delta` | `float` (−200..+200 %) | Rich/lean differential diagnosis |
+C0767,docs/OBD_VOCABULARY.md,198,2058068ce4,,"| `normalized_obd_lambda` | `float \| None` (0.7–1.3, Optional for no-OBD fallback per T-FX-7) | Perception-contradiction cross-check vs `lambda_chem` |"
+C0768,docs/OBD_VOCABULARY.md,203,4883150733,,"Removed in OBD G1 (2026-12-27): ve_pct, ve_validity, maf_status, map_status (T-AUD-1308); o2_failure_mode (T-AUD-1357)."
+C0769,docs/OBD_VOCABULARY.md,203,4883150733,,"Removed in OBD G1 (2026-12-27): ve_pct, ve_validity, maf_status, map_status (T-AUD-1308); o2_failure_mode (T-AUD-1357)."
+C0770,docs/OBD_VOCABULARY.md,205,dbdb31485d,,Raw `shrtft1` / `longft1` are **not** emitted — replaced by `total_trim_correction_delta`.
+C0771,docs/OBD_VOCABULARY.md,208,9a8c87f449,NON_DOMAIN,### 5.4 DTCLabPayload — canonical output schema (per T-FX-2)
+C0772,docs/OBD_VOCABULARY.md,210,a284d68bc5,,Full 9-field contract replacing the v0.1 stub (`active_mil` + `confirmed_dtcs` only).
+C0773,docs/OBD_VOCABULARY.md,211,31b72662f5,NON_DOMAIN,Every field is consumed by `fault_atlas_router.py` §4 Stage B or COMLab confidence scoring.
+C0774,docs/OBD_VOCABULARY.md,219,90cc857d42,,| `pending_dtcs` | `list[str]` | Weight 0.5 vs confirmed 1.0 — early warning |
+C0775,docs/OBD_VOCABULARY.md,220,1e588a796a,,| `permanent_dtcs` | `list[str]` | Weight 1.0 — survives scanner clears |
+C0776,docs/OBD_VOCABULARY.md,222,f7e55abf16,,"| `mode_06_monitors` | `dict[MID_TID, Mode06MonitorResult]` | Pre-MIL degradation evidence |"
+C0777,docs/OBD_VOCABULARY.md,224,6d7c20e921,,| `freeze_frame` | `FreezeFrameRecord` | 12 mandatory + 7 optional Mode $02 PIDs at fault moment |
+C0778,docs/OBD_VOCABULARY.md,228,464e8bf9bc,NON_DOMAIN,## 6. Fault families (cross-reference with cases CSV)
+C0779,docs/OBD_VOCABULARY.md,230,be102c2b8a,,Per the `expected_top_fault_family` column in `cases_petrol_master_v5.csv` — these are the **classification labels** COMLab's router emits.
+C0780,docs/OBD_VOCABULARY.md,248,2c29616824,,"Specific fault nodes (the `expected_top_fault` column) are documented per case in the cases corpus — examples: `Mechanical_Lean_Vacuum_Leak`, `Mechanical_Rich_Leaking_Injector`, `Mechanical_Misfire_Spark_Plug`, `ECU_Logic_Inversion_False_Lean`, `Lazy_O2_Sensor_Aging`."
+C0781,docs/OBD_VOCABULARY.md,252,e2e54cb386,NON_DOMAIN,## 7. Architecture horizons
+C0782,docs/OBD_VOCABULARY.md,256,7aa1c0657a,,"LEGACY   = ""HORIZON_LEGACY""    # Euro 1-2, 1990-2000"
+C0783,docs/OBD_VOCABULARY.md,257,b59db8fd33,,"ADAPTIVE = ""HORIZON_ADAPTIVE""  # Euro 3-4, 2001-2010"
+C0784,docs/OBD_VOCABULARY.md,258,b81a1023cd,,"MODERN   = ""HORIZON_MODERN""    # Euro 5-6, 2011+ (year fallback; in scope only as Euro 5 to MY2010)"
+C0785,docs/OBD_VOCABULARY.md,265,e04790f4f8,NON_DOMAIN,## 8. Confidence ratings
+C0786,docs/OBD_VOCABULARY.md,287,951a62123a,NON_DOMAIN,## 9. Degradation modes (COMLab fallback tree)
+C0787,docs/OBD_VOCABULARY.md,300,fa408c2e62,NON_DOMAIN,## 10. Severity levels (UI-facing)
+C0788,docs/OBD_VOCABULARY.md,313,804a5d9e72,NON_DOMAIN,## 11. Domain reference — Fuel trim patterns (from `master_fuel_trim_guide.md`)
+C0789,docs/OBD_VOCABULARY.md,315,91f6cfa43d,,The master fuel trim guide defines the diagnostic interpretation rules for STFT/LTFT that the OBD Lab applies. **Naming alias:** the guide uses `STFT` / `LTFT`; the canonical 4DLab fields are `shrtft1` / `longft1`. Both refer to the same SAE J1979 PIDs (`0106` / `0107`).
+C0790,docs/OBD_VOCABULARY.md,317,dd1497a109,NON_DOMAIN,### 11.1 Normal operating ranges
+C0791,docs/OBD_VOCABULARY.md,321,e9812d07a6,,| Healthy idle | -5% to +5% | -10% to +10% | ±10% |
+C0792,docs/OBD_VOCABULARY.md,322,0170c2b1ed,,| Healthy cruise | -5% to +5% | -10% to +10% | ±10% |
+C0793,docs/OBD_VOCABULARY.md,323,f3fb89e8d8,,| ECU-set DTC trigger | n/a | n/a | ≈ ±25% |
+C0794,docs/OBD_VOCABULARY.md,324,58fd4e159d,,| Register saturation | n/a | n/a | ±127% (magnitude meaningless beyond ±25%) |
+C0795,docs/OBD_VOCABULARY.md,326,00e91ccc23,NON_DOMAIN,### 11.2 RPM-dependence decision tree (THE diagnostic discriminator)
+C0796,docs/OBD_VOCABULARY.md,328,770f910fe1,,"**Three-Speed Test:** measure trims at idle, 2500 RPM, and 3000 RPM. The way trims behave across RPM bands is what distinguishes one fault from another, even when the absolute trim numbers look similar."
+C0797,docs/OBD_VOCABULARY.md,332,191a780fac,,"| LTFT high+ at idle, drops toward normal at 2500-3000 | **Vacuum leak** (constant volume — diluted at high air mass flow) |"
+C0798,docs/OBD_VOCABULARY.md,339,fa75a272b6,NON_DOMAIN,### 11.3 Truth-vs-Perception cross-check
+C0799,docs/OBD_VOCABULARY.md,345,77851be9eb,,| λ < 1 (chemically rich) | LTFT negative (cutting fuel) | Agreement — real rich condition |
+C0800,docs/OBD_VOCABULARY.md,346,2e36c917e2,,| λ < 1 | LTFT positive (adding fuel) | **Contradiction** — suspect O₂ sensor bias or silicone poisoning |
+C0801,docs/OBD_VOCABULARY.md,347,9b75007478,,| λ > 1 (chemically lean) | LTFT positive (adding fuel) | Agreement — real lean condition |
+C0802,docs/OBD_VOCABULARY.md,348,dcfc3bafad,,| λ > 1 | LTFT negative (cutting fuel) | **Contradiction** — suspect O₂ sensor bias |
+C0803,docs/OBD_VOCABULARY.md,350,8d05c98870,NON_DOMAIN,### 11.4 Preconditions for valid trim reading
+C0804,docs/OBD_VOCABULARY.md,352,6b806a8d51,NON_DOMAIN,All of the following must hold; otherwise `AnalyticsPreconditions.evaluate` returns the first failing `TrimAnalyticsGate` value (for example `ENGINE_COLD`). There is no fuel_trim_invalid marker (T-AUD-17):
+C0805,docs/OBD_VOCABULARY.md,354,a456062d25,,- ECT ≥ 70°C (engine warmed)
+C0806,docs/OBD_VOCABULARY.md,356,b20f21f8bf,,- No active P0130–P0161 (O₂ sensor faults)
+C0807,docs/OBD_VOCABULARY.md,357,85b044939c,,- No active P0335 / P0340 (crank/cam sensor faults)
+C0808,docs/OBD_VOCABULARY.md,358,d54d7791c4,,- ≥ 1 drive cycle since `codes_cleared`
+C0809,docs/OBD_VOCABULARY.md,363,8ef42e1b50,,## 12. Domain reference — O₂ sensor behavior (from `master_o2_sensor_guide.md`)
+C0810,docs/OBD_VOCABULARY.md,365,45dbb445e5,,### 12.1 Narrowband (NARROWBAND_0_TO_1V) sensor numerical thresholds
+C0811,docs/OBD_VOCABULARY.md,369,904a5f69fb,,| Stoichiometric center | ~0.45 V (450 mV) | Drift = bias |
+C0812,docs/OBD_VOCABULARY.md,370,88bcb85d0a,,| Rich peak | 0.80 – 0.90 V | Stuck rich if pinned > 0.90 V |
+C0813,docs/OBD_VOCABULARY.md,371,c0818285a1,,| Lean peak | 0.10 – 0.20 V | Stuck lean if pinned < 0.10 V |
+C0814,docs/OBD_VOCABULARY.md,372,cd352a28b1,,| Cross-counts @ 2500 RPM | ≥ 8 per 10 s | < 8 = sluggish |
+C0815,docs/OBD_VOCABULARY.md,373,f753e03123,,| Switching frequency (MPI) | 2 – 5 Hz | < 0.5 Hz = slow/dying |
+C0816,docs/OBD_VOCABULARY.md,374,7c41b778a1,,| Switching frequency (TBI) | 2 – 3 Hz | < 0.5 Hz = slow/dying |
+C0817,docs/OBD_VOCABULARY.md,375,df3c7da7c9,,| Rise time | < 100 ms | > 100 ms = sluggish |
+C0818,docs/OBD_VOCABULARY.md,376,016c01a167,,| Heater resistance | 4 – 14 Ω | open or shorted = fault |
+C0819,docs/OBD_VOCABULARY.md,378,21521d0bb1,NON_DOMAIN,### 12.2 Wideband (WIDEBAND_LINEAR) thresholds
+C0820,docs/OBD_VOCABULARY.md,382,a3d6571605,,| Pumping current Ip | -2 to +2 mA |
+C0821,docs/OBD_VOCABULARY.md,383,d6cbaee297,,| Heater resistance | 2.5 – 10 Ω |
+C0822,docs/OBD_VOCABULARY.md,384,303ef002b1,,| Lambda direct read | 0.70 – 1.30 (linear) |
+C0823,docs/OBD_VOCABULARY.md,386,a4b466d2c4,NON_DOMAIN,### 12.3 Sensor position canonical names
+C0824,docs/OBD_VOCABULARY.md,389,09b1b7064b,,"B1S1  = Bank 1 upstream (pre-cat, the primary feedback sensor)"
+C0825,docs/OBD_VOCABULARY.md,390,b7cdbd5b02,,"B1S2  = Bank 1 downstream (post-cat, catalyst monitor)"
+C0826,docs/OBD_VOCABULARY.md,391,11c2887d03,,B2S1  = Bank 2 upstream
+C0827,docs/OBD_VOCABULARY.md,392,63926b1e3f,,B2S2  = Bank 2 downstream
+C0828,docs/OBD_VOCABULARY.md,395,ea8e4ee2a1,NON_DOMAIN,### 12.4 Failure mode taxonomy (removed in OBD G1)
+C0829,docs/OBD_VOCABULARY.md,397,7dbaf127d2,,Removed in OBD G1 (2026-12-27): O2FailureMode (T-AUD-1357). Narrowband sensor voltage thresholds remain in §12.1.
+C0830,docs/OBD_VOCABULARY.md,397,7dbaf127d2,NON_DOMAIN,Removed in OBD G1 (2026-12-27): O2FailureMode (T-AUD-1357). Narrowband sensor voltage thresholds remain in §12.1.
+C0831,docs/OBD_VOCABULARY.md,397,7dbaf127d2,,Removed in OBD G1 (2026-12-27): O2FailureMode (T-AUD-1357). Narrowband sensor voltage thresholds remain in §12.1.
+C0832,docs/OBD_VOCABULARY.md,397,7dbaf127d2,,Removed in OBD G1 (2026-12-27): O2FailureMode (T-AUD-1357). Narrowband sensor voltage thresholds remain in §12.1.
+C0833,docs/OBD_VOCABULARY.md,397,7dbaf127d2,,Removed in OBD G1 (2026-12-27): O2FailureMode (T-AUD-1357). Narrowband sensor voltage thresholds remain in §12.1.
+C0834,docs/OBD_VOCABULARY.md,399,eca0465579,NON_DOMAIN,### 12.5 Catalyst masking signals (cross-check rules)
+C0835,docs/OBD_VOCABULARY.md,401,577cdc112c,,- If `|obd_lambda − gas_lab_lambda| ≥ 0.08` → surface perception_contradiction (COMLab token)
+C0836,docs/OBD_VOCABULARY.md,402,be1373102e,,"- Pre-cat ↔ post-cat switching ratio: if rear cross-count ≥ 0.5 × front → **suspect catalyst**, not the rear sensor (catalyst not storing oxygen, so rear sensor sees front signal)"
+C0837,docs/OBD_VOCABULARY.md,406,7592a455dc,NON_DOMAIN,## 13. Domain reference — Catalyst diagnostics (from `master_catalyst_guide.md`)
+C0838,docs/OBD_VOCABULARY.md,408,eb618fa17e,NON_DOMAIN,### 13.1 Operating envelope
+C0839,docs/OBD_VOCABULARY.md,412,4216c27092,,| Lambda window for conversion | 0.97 – 1.03 |
+C0840,docs/OBD_VOCABULARY.md,413,a42c3dad51,,| Light-off temperature | ~250 – 300 °C |
+C0841,docs/OBD_VOCABULARY.md,414,ce46669661,,| Misfire damage threshold | > 1 % of combustion events |
+C0842,docs/OBD_VOCABULARY.md,416,adb422f4db,NON_DOMAIN,### 13.2 Catalyst monitor enable conditions
+C0843,docs/OBD_VOCABULARY.md,420,f18da260af,,- ECT ≥ 70 °C
+C0844,docs/OBD_VOCABULARY.md,421,cda7d1a8b0,,- Steady 2000 – 3000 RPM
+C0845,docs/OBD_VOCABULARY.md,423,4162a1e0a2,,- No active P0300–P0312 (misfires — would damage cat)
+C0846,docs/OBD_VOCABULARY.md,424,5ee9c640c2,,- No active P0171/P0172/P0174/P0175 (mixture imbalance — confounds reading)
+C0847,docs/OBD_VOCABULARY.md,425,d54d7791c4,,- ≥ 1 drive cycle since `codes_cleared`
+C0848,docs/OBD_VOCABULARY.md,427,f1bea62ab9,NON_DOMAIN,### 13.3 Physical inspection thresholds
+C0849,docs/OBD_VOCABULARY.md,431,c37a33ccdb,,| Idle backpressure | < 1.5 psi | ≥ 1.5 psi |
+C0850,docs/OBD_VOCABULARY.md,432,0577923bfd,,| 2500 RPM backpressure | < 3.0 psi | ≥ 3.0 psi |
+C0851,docs/OBD_VOCABULARY.md,433,018817b8ce,,| Snap-throttle peak | ≤ 5 psi | > 5 psi |
+C0852,docs/OBD_VOCABULARY.md,434,2d222cad5b,,| IR delta (outlet − inlet) | ≥ 20 °C | < 20 °C = not converting |
+C0853,docs/OBD_VOCABULARY.md,436,849edf2be2,NON_DOMAIN,### 13.4 Reference emissions table
+C0854,docs/OBD_VOCABULARY.md,440,6fe1b0c4db,,| CO | ~0.65 % | < 0.10 % | 1.0 – 2.0 % |
+C0855,docs/OBD_VOCABULARY.md,441,fc735a4437,,| HC | ~250 ppm | < 35 ppm | 200 – 400 ppm |
+C0856,docs/OBD_VOCABULARY.md,442,60c8ad3162,,| O₂ | low | low (< 0.5 %) | low |
+C0857,docs/OBD_VOCABULARY.md,443,03bdbe5dc3,,| λ | varies | 0.995 – 1.005 | varies |
+C0858,docs/OBD_VOCABULARY.md,444,c652724712,,| CO₂ | 13 – 14 % | 14.5 – 16 % | ≥ 13 % |
+C0859,docs/OBD_VOCABULARY.md,445,4bf7adb389,,| NO_x | high | < 100 ppm | high |
+C0860,docs/OBD_VOCABULARY.md,449,a9b40a3c4c,NON_DOMAIN,## 14. Domain reference — Historical fault context (from `DTClab.md`)
+C0861,docs/OBD_VOCABULARY.md,465,74136b8f43,,| `HISTORICAL_IDLE_FAULT` | `ff_engine_speed < 1000` AND `ff_calculated_load < 25.0` |
+C0862,docs/OBD_VOCABULARY.md,466,5e4e89b7f2,,| `HISTORICAL_LOAD_FAULT` | `ff_engine_speed > 2000` AND `ff_calculated_load > 45.0` |
+C0863,docs/OBD_VOCABULARY.md,467,992350f7c4,,| `COLD_START_TRANSIT_FAULT` | `ff_coolant_temp < 60` °C |
+C0864,docs/OBD_VOCABULARY.md,471,40268a4080,NON_DOMAIN,## 15. Domain reference — Ideal stoichiometric values (from `Gas Lab Wiki DTC Code Matching`)
+C0865,docs/OBD_VOCABULARY.md,477,87ccbcb786,,| CO | < 0.3 % |
+C0866,docs/OBD_VOCABULARY.md,478,bc8cdfd698,,| HC | < 35 ppm |
+C0867,docs/OBD_VOCABULARY.md,479,18cc3bfa7c,,| O₂ | 0.0 – 0.5 % |
+C0868,docs/OBD_VOCABULARY.md,480,64098d2ae0,,| CO₂ | 14.5 – 16 % |
+C0869,docs/OBD_VOCABULARY.md,481,b5d1462f20,,| NO_x | < 100 ppm |
+C0870,docs/OBD_VOCABULARY.md,482,5653c96d72,,| λ | 0.995 – 1.005 |
+C0871,docs/OBD_VOCABULARY.md,484,6b5a873aa7,,**PCM trim limit:** the PCM sets P0172/P0175 at about −25 % fuel trim; −15 % is a warning level.
+C0872,docs/OBD_VOCABULARY.md,486,7c6205b2c1,,**Misfire signature math:** O₂ rise ≈ 21% atmospheric ÷ N cylinders. Example: one dead cylinder on a 4-cylinder engine produces O₂ ≈ 5.25 %.
+C0873,docs/OBD_VOCABULARY.md,490,5bec268373,,"## 16. Domain reference — extended PIDs and baselines (from `OBD Live PID Diagnostic Profiles.md`, `OBDadd1.md`)"
+C0874,docs/OBD_VOCABULARY.md,492,cf0acc0d10,,### 16.1 Additional PIDs beyond the 8-PID minimalist schema
+C0875,docs/OBD_VOCABULARY.md,494,bec5bd800f,,"The 8-PID core covers mainline diagnostics. These additional PIDs add resolution for ignition timing, idle control, and intake correction — they're optional inputs that COMLab routes through when available."
+C0876,docs/OBD_VOCABULARY.md,496,1a6facebbd,,| 4DLab canonical name | ISO 15031-5 PID | SAE J1979 PID | Description | Unit | Source |
+C0877,docs/OBD_VOCABULARY.md,498,72d3bee3ca,,| absolute_engine_load_pct | `0143` | `0143` | Absolute load (mass air per intake stroke vs. peak torque %) | % | ISO 15031-5 / J1979 |
+C0878,docs/OBD_VOCABULARY.md,500,0990c196c6,,| timing_advance_deg_btdc | `010E` | `010E` | Spark advance before TDC | ° | ISO 15031-5 / J1979 |
+C0879,docs/OBD_VOCABULARY.md,502,ce00122e8d,,| `intake_air_temp_c` | `010F` | `010F` | Intake air temperature | °C | ISO 15031-5 / J1979 |
+C0880,docs/OBD_VOCABULARY.md,503,84cfaab0fe,,| fuel_rail_pressure_kpa | `0123` | `0123` | GDI/MPI rail pressure | kPa | ISO 15031-5 / J1979 |
+C0881,docs/OBD_VOCABULARY.md,504,0681b43e46,,| o2_sensor_voltage_b1s1 | `0114` | `0114` | Bank 1 Sensor 1 narrowband voltage | V | ISO 15031-5 / J1979 |
+C0882,docs/OBD_VOCABULARY.md,505,c9f4e7a0dd,,| `fuel_system_status` | `0103` | `0103` | Closed-loop / open-loop / fault | enum | ISO 15031-5 / J1979 |
+C0883,docs/OBD_VOCABULARY.md,507,6441b0b2f2,NON_DOMAIN,### 16.2 Quantitative MAF baselines
+C0884,docs/OBD_VOCABULARY.md,513,314ab36de6,,| Curb idle (~800 RPM) | ~1 g/s per liter |
+C0885,docs/OBD_VOCABULARY.md,514,45a82160f9,,"| Stress idle (VIN target, typically 3750 RPM, no load) | 3 – 5 g/s per liter, ~4× idle MAF |"
+C0886,docs/OBD_VOCABULARY.md,515,56d1b834ec,,| WOT acceleration | up to 8 – 10 g/s per liter |
+C0887,docs/OBD_VOCABULARY.md,517,c266b216e0,,**Double Whammy MAF skew:** MAF that **over-reads at low velocities** and **under-reads at high velocities** is the signature of a contaminated hot-wire sensor. Trims look fine at idle but go significantly positive at 4000 RPM.
+C0888,docs/OBD_VOCABULARY.md,519,95fe53364c,NON_DOMAIN,### 16.3 Timing advance baselines
+C0889,docs/OBD_VOCABULARY.md,523,d507b7e9d6,,| Curb idle | 5 – 15° BTDC |
+C0890,docs/OBD_VOCABULARY.md,524,e113d23860,,| 4000 RPM (no load) | 25 – 40° BTDC |
+C0891,docs/OBD_VOCABULARY.md,525,111a954a8c,,| WOT (premium fuel) | 30 – 35° BTDC |
+C0892,docs/OBD_VOCABULARY.md,526,408d1bb115,,| **Knock retard active** | baseline minus 5 – 15° |
+C0893,docs/OBD_VOCABULARY.md,528,bc81aed6a0,,"Rule: if timing_advance_deg_btdc at 4000 RPM is **significantly below baseline** AND knock_retard_deg > 0, PCM is reacting to detonation — investigate fuel octane, carbon buildup, or cooling."
+C0894,docs/OBD_VOCABULARY.md,530,46fb242ee6,NON_DOMAIN,### 16.4 Sample validity gate (chemistry)
+C0895,docs/OBD_VOCABULARY.md,532,e5e4f1bc67,,Per `OBDadd1.md` — Validity Step-0:
+C0896,docs/OBD_VOCABULARY.md,534,010231da2e,,"> If `CO + CO₂ + O₂` (volume %) is not between **14 % and 18 %**, mark `SAMPLE_INVALID` and abort downstream evaluation. Air ingress at the probe or analyzer fault."
+C0897,docs/OBD_VOCABULARY.md,540,b1f5b01550,,## 17. Domain reference — Chemical signature enum (35 values; synced to code 2026-12-10)
+C0898,docs/OBD_VOCABULARY.md,559,391fd139c0,,"O2_SENSOR_BIASED_LOW               = ""O2_SENSOR_BIASED_LOW"""
+C0899,docs/OBD_VOCABULARY.md,560,2daf1d9aad,,"O2_SENSOR_BIASED_HIGH              = ""O2_SENSOR_BIASED_HIGH"""
+C0900,docs/OBD_VOCABULARY.md,583,1621e44ac4,,"Note: `POA_SIGNATURE` uses underscores here (the source uses dashes / spaces — normalized for code). FU-2 doc-sync 2026-07-07 (T-SHIP-4): 30→34, mirrors `labs/comlab/comlab/schemas/vocabulary.py::ChemicalSignature` exactly. T-AUD-373: added UNCLASSIFIED (valid gas that no fault box decides; no family), mirroring T-AUD-370."
+C0901,docs/OBD_VOCABULARY.md,587,0360e0aa69,,## 18. Domain reference — Trim Delta rules (from `OBDadd1.md`)
+C0902,docs/OBD_VOCABULARY.md,589,2c5afc03c2,NON_DOMAIN,### 18.1 Opposing-Values Delta rule
+C0903,docs/OBD_VOCABULARY.md,593,77bcd48d5c,,Example: LTFT +12% (learned compensation for past lean condition) but STFT -4% (currently slightly rich) → vacuum leak was repaired but adaptive memory hasn't reset yet.
+C0904,docs/OBD_VOCABULARY.md,595,4a110f6c4e,NON_DOMAIN,### 18.2 Matching-Values Delta rule
+C0905,docs/OBD_VOCABULARY.md,599,108c9833dc,,"Example: STFT +18%, LTFT +22% → real lean condition right now."
+C0906,docs/OBD_VOCABULARY.md,601,bc50a3f3e9,NON_DOMAIN,### 18.3 Cross-bank asymmetry rule
+C0907,docs/OBD_VOCABULARY.md,603,f16f932b8f,,"For V engines with two banks, compare `B1_STFT/B1_LTFT` against `B2_STFT/B2_LTFT`:"
+C0908,docs/OBD_VOCABULARY.md,611,d20ae21e7c,NON_DOMAIN,### 18.4 Ghost Misfire rule
+C0909,docs/OBD_VOCABULARY.md,617,faeb893bca,,## 19. Domain reference — Mode 06 universal MID inventory (from `OBDadd1.md`)
+C0910,docs/OBD_VOCABULARY.md,619,5c0497efed,,Ten universal Mode 06 MIDs (Monitor IDs) covered across most petrol vehicles 2008+. The DTCLab `mode_06_hex_dictionary.json` is seeded from this table.
+C0911,docs/OBD_VOCABULARY.md,623,472cb5ad0f,,| `$A1` – `$A6+` | Misfire per cylinder (one MID per cylinder) | `$0B` = accumulator count |
+C0912,docs/OBD_VOCABULARY.md,624,0225ebab98,,"| `$21` / `$22` | Catalyst Bank 1 / Bank 2 efficiency (OSC) | `$81` = OSC test, `$80` = light-off |"
+C0913,docs/OBD_VOCABULARY.md,625,bceefe4585,,"| `$01` / `$02` | O₂ sensor response time, B1S1 / B1S2 | `$01` rich→lean, `$07` lean→rich, `$08` switch period |"
+C0914,docs/OBD_VOCABULARY.md,626,9cbca79036,,"| `$05` / `$06` | O₂ heater performance, B1 / B2 | `$01` heater current |"
+C0915,docs/OBD_VOCABULARY.md,627,2325555252,,"| `$31` – `$3A` | EVAP leak testing (size-graded: gross → small → very small) | `$83` = 0.040"", `$84` = 0.020"" |"
+C0916,docs/OBD_VOCABULARY.md,628,55ba906554,,| `$3B` / `$3C` | EGR flow / cooler bypass | `$80` flow rate |
+C0917,docs/OBD_VOCABULARY.md,629,ed621bd938,,| `$3D` | VVT phaser accuracy (degree error) | `$84` phase delta |
+C0918,docs/OBD_VOCABULARY.md,630,9e8d593873,,"| `$13` | Fuel system monitor (rail pressure, injector volume) | `$80` rail pressure target |"
+C0919,docs/OBD_VOCABULARY.md,631,7a78f2339f,,| `$71` | Secondary Air Injection | `$80` flow test |
+C0920,docs/OBD_VOCABULARY.md,632,ffa7814a45,,| `$81` / `$82` | Fuel rail pressure sensor (modern GDI) | `$83` HPFP duty cycle |
+C0921,docs/OBD_VOCABULARY.md,633,adfb1d89b0,,| `$E1` | Thermostat / cooling | `$80` warm-up time vs spec |
+C0922,docs/OBD_VOCABULARY.md,635,ea41d1fda6,,"Some sources use CID (Component ID) numbering — `CID $A2-$A9` for misfire, `CID $0C` for catalyst — interchangeable with the MID numbering above on most ECUs."
+C0923,docs/OBD_VOCABULARY.md,639,f8998e6cf2,,## 20. Domain reference — Mode 06 margin math (from `OBDadd1.md`)
+C0924,docs/OBD_VOCABULARY.md,641,4eedf0125d,,"Mode 06 reports raw values bounded by a min and/or max limit. Margin is the safety distance from limit, expressed as percentage. Three formulas depending on which bounds are present:"
+C0925,docs/OBD_VOCABULARY.md,645,4033f94c68,,"| Max-only | `Margin% = (1 − Current/Max) × 100` | Lower is healthier (e.g., misfire count vs cap) |"
+C0926,docs/OBD_VOCABULARY.md,646,5db3632b18,,"| Min-only | `Margin% = ((Current − Min) / Current) × 100` | Higher is healthier (e.g., O2 switching speed) |"
+C0927,docs/OBD_VOCABULARY.md,647,baa904243d,,"| Window | based on window range, normalized to 0-100% | Use for fuel rail pressure, OSC tests |"
+C0928,docs/OBD_VOCABULARY.md,649,1bbf6dc0d4,NON_DOMAIN,### 20.1 Three-tier color classification
+C0929,docs/OBD_VOCABULARY.md,653,8a5055c232,,| ≤ 0 % | RED | `CRITICAL_FAIL` |
+C0930,docs/OBD_VOCABULARY.md,654,b46318f529,,| 1 – 15 % | YELLOW | `PENDING_FAIL_MARGINAL` |
+C0931,docs/OBD_VOCABULARY.md,655,9a5e362927,,| 16 – 100 % | GREEN | `PASSED` |
+C0932,docs/OBD_VOCABULARY.md,657,729630ed90,,(Aligned with §11 Mode 06 status tri-state in `DTC_VOCABULARY.md`.)
+C0933,docs/OBD_VOCABULARY.md,661,feec4479a2,,## 21. Domain reference — Diagnostic decision tree (from `OBDadd1.md`)
+C0934,docs/OBD_VOCABULARY.md,666,de460209d6,,Step 0  Sample validity (CO+CO2+O2 in 14-18%)
+C0935,docs/OBD_VOCABULARY.md,668,a89a992525,,└─ PASS  -> Step 1
+C0936,docs/OBD_VOCABULARY.md,670,aeca6497d7,,Step 1  Trim + lambda branch
+C0937,docs/OBD_VOCABULARY.md,671,39276a8368,,├─ STFT/LTFT positive AND lambda > 1.02   -> LEAN branch (Step 2A)
+C0938,docs/OBD_VOCABULARY.md,672,61d58681e2,,├─ STFT/LTFT negative AND lambda < 0.98   -> RICH branch (Step 2B)
+C0939,docs/OBD_VOCABULARY.md,673,e940ff2666,,├─ Trims neutral AND lambda neutral       -> Misfire branch (Step 2C)
+C0940,docs/OBD_VOCABULARY.md,676,1b8b2ad32f,,Step 2A LEAN branch
+C0941,docs/OBD_VOCABULARY.md,677,50e10af4d4,,├─ Trims drop toward normal at stress idle (~3750 RPM)   -> vacuum leak
+C0942,docs/OBD_VOCABULARY.md,678,7e67fcc4ba,,├─ Trims worsen at stress idle (~3750 RPM)               -> fuel delivery (pump/filter/regulator)
+C0943,docs/OBD_VOCABULARY.md,682,d5c787aff2,,Step 2B RICH branch
+C0944,docs/OBD_VOCABULARY.md,684,03413d8ddc,,├─ LTFT pegged at -25% AND chemistry rich  -> unmetered fuel intrusion (HPFP / regulator)
+C0945,docs/OBD_VOCABULARY.md,685,eeac3842dc,,├─ Stuck-rich post-cat O2                  -> evaporative HC source / canister
+C0946,docs/OBD_VOCABULARY.md,688,594f64114c,,Step 2C Misfire branch
+C0947,docs/OBD_VOCABULARY.md,694,e9038a0cd6,,Step 3  Special cases
+C0948,docs/OBD_VOCABULARY.md,695,2ff99e5368,,"├─ HC normal-high, CO low, lambda ~1      -> POA (oil burning)"
+C0949,docs/OBD_VOCABULARY.md,698,6b88c6fb6f,,"└─ Mode $06 fail + no DTC                  -> early warning, surface to UI"
+C0950,docs/OBD_VOCABULARY.md,703,e38c1b2406,,## 22. What the 4DLab vocabulary explicitly does NOT define
+C0951,docs/OBD_VOCABULARY.md,709,2ee45f7d51,,- Manufacturer-specific Mode 06 hex IDs — owned by DTCLab's `mode_06_hex_dictionary.json`.
+C0952,docs/OBD_VOCABULARY.md,713,68ab672a18,NON_DOMAIN,## 23. Domain reference — ECT operational thresholds (NEW per registry overheating family)
+C0953,docs/OBD_VOCABULARY.md,715,b29ae7181c,,"SAE J1979 PID `0105` defines the coolant temperature range (-40 to 215°C) but not diagnostic thresholds. The operational bands below derive from automotive diagnostic best practice (Brady/Hall, SAE J1667 warm-up diagnostics, and the SAE J1979 coolant-temperature PID rationale). Each threshold is a boundary where the ECU or engine physics change behaviour."
+C0954,docs/OBD_VOCABULARY.md,717,27deb8e597,NON_DOMAIN,### 23.1 ECT diagnostic bands
+C0955,docs/OBD_VOCABULARY.md,721,a2fd3e2488,,"| `COLD_OPEN_LOOP` | < 75°C (bucketing; the trim gate is < 70, T-AUD-17) | Open-loop enrichment active; closed-loop fuel control disabled | Trim analytics frozen — engine not evaluable |"
+C0956,docs/OBD_VOCABULARY.md,722,aa073733df,,| `WARMUP_TRANSITION` | 70 – 88°C | Closed-loop enabled; thermostat still closed | Normal warm-up behaviour — valid but not at equilibrium |
+C0957,docs/OBD_VOCABULARY.md,723,2d84609f2e,,| `NORMAL_OPERATING` | 88 – 95°C | Thermostat open; steady-state coolant temp | Normal operating range — all diagnostics valid |
+C0958,docs/OBD_VOCABULARY.md,724,4c12403f97,,| `FAN_RANGE` | 95 – 105°C | Radiator fan cycles; ECU maintains temp within band | Normal under load or hot ambient — fan-on is expected |
+C0959,docs/OBD_VOCABULARY.md,725,759d68d6ac,,"| `ELEVATED_TEMP` | 105 – 110°C | Fan running continuously; no DTC yet | Thermostat sticking, fan degradation, or coolant loss — still below dash warning |"
+C0960,docs/OBD_VOCABULARY.md,726,d5a1195f77,,"| `OVERHEATING_THRESHOLD` | ≥ 108°C | Sustained at idle is diagnostic for cooling-system fault; ECU may limit timing | Cooling system fault probable — fan failure, stuck-closed thermostat, or coolant loss |"
+C0961,docs/OBD_VOCABULARY.md,727,e7d3517d1c,,| `SEVERE_OVERHEAT` | ≥ 115°C | ECU forces OL_FAULT enrichment to cool catalyst; dash warning light triggers | Active overheating — stop-and-inspect urgency |
+C0962,docs/OBD_VOCABULARY.md,728,4f88951901,,| `CRITICAL_OVERHEAT` | ≥ 120°C | Head-gasket damage risk; coolant boiling risk at ambient pressure | Critical — engine damage imminent per SAE J1979 coolant-range safety margin |
+C0963,docs/OBD_VOCABULARY.md,730,9c46e35bf1,NON_DOMAIN,### 23.2 Idle RPM in overheating context
+C0964,docs/OBD_VOCABULARY.md,732,dcffd803f5,NON_DOMAIN,"The ECU may raise the target idle RPM when overheating is detected, to increase water-pump speed and fan airflow for convective cooling. This is distinct from the normal STABILIZED_IDLE band in §3.3."
+C0965,docs/OBD_VOCABULARY.md,736,b590b32780,,| `NORMAL_HOT_IDLE` | 650 – 900 RPM | Normal warm-engine idle (STABILIZED_IDLE bucket per §3.3) |
+C0966,docs/OBD_VOCABULARY.md,737,7ca0b800bf,,| `ECU_COOLING_IDLE` | 1000 – 1200 RPM | ECU-elevated idle target during detected overheat — drives water pump and fan faster |
+C0967,docs/OBD_VOCABULARY.md,738,f1554b6110,,"| `IDLE_NOT_ELEVATED` | < 1000 RPM | No ECU cooling response — fan failure scenario where ECU has not detected the overheat, or overheat is below ECU intervention threshold |"
+C0968,docs/OBD_VOCABULARY.md,740,8cd66ef9cc,,"The diagnostic discriminator: ECT ≥ 108°C with RPM ≥ 1000 RPM suggests the ECU has detected the overheat and commanded a cooling response. ECT ≥ 105°C with RPM < 1000 RPM suggests the ECU has NOT detected the overheat (fan failure, gradual coolant loss below the sensor threshold, or thermostat sticking without the ECU flagging the temperature as abnormal)."
+C0969,docs/OBD_VOCABULARY.md,742,00a010e3aa,NON_DOMAIN,### 23.3 Combined ECT + RPM diagnostic matrix
+C0970,docs/OBD_VOCABULARY.md,746,b1653d30f1,,"| ≥ 108°C | ≥ 1000 RPM | ECU-detected overheat — thermostat stuck closed, coolant loss, or fan failure with ECT sensor capturing the temperature |"
+C0971,docs/OBD_VOCABULARY.md,747,9a6926583e,,"| ≥ 105°C | < 1000 RPM | Undetected overheat — fan failure where ECT sensor location misses the hot spot, or gradual coolant loss below sensor detection threshold |"
+C0972,docs/OBD_VOCABULARY.md,748,e7d9f2225b,,| 95 – 105°C | any | Normal hot-running — fan cycling; not diagnostic for a fault |
+C0973,docs/OBD_VOCABULARY.md,749,13cdf93f27,,| < 88°C | any | Engine not at operating temperature — cooling-system diagnostics deferred |
+C0974,docs/OBD_VOCABULARY.md,752,c06947ceaa,NON_DOMAIN,## 12. Standards references (sources)
+C0975,docs/OBD_VOCABULARY.md,754,2b6c561e40,,"- SAE J1979 OBD-II PID list — [GitHub OBDb/SAEJ1979](https://github.com/OBDb/SAEJ1979), [Wikipedia OBD-II PIDs](https://en.wikipedia.org/wiki/OBD-II_PIDs), [CSS Electronics PID table](https://www.csselectronics.com/pages/obd2-pid-table-on-board-diagnostics-j1979)"
+C0976,docs/OBD_VOCABULARY.md,755,0c61707091,,"- BAR Two-Speed Idle Test (2500 RPM specification) — [smog-tech-training.com](https://www.smog-tech-training.com/Two-Speed-Smog-Inspection.html), [Bureau of Automotive Repair cutpoints](https://www.bar.ca.gov/industry/tsi-cutpoints-table)"
+C0977,docs/OBD_VOCABULARY.md,756,af9fbd015f,,"- Virginia 9VAC5-91-440 two-speed idle spec (2200-2800 band; a US rule, no longer used for the band) — [law.lis.virginia.gov](https://law.lis.virginia.gov/admincode/title9/agency5/chapter91/section440/)"
+C0978,docs/OBD_VOCABULARY.md,758,684780bd9f,,"- Ignition coil under-load testing rationale — [Standard Motor Products](https://www.standardbrand.com/en/products/ignition/ignition-coils/ignition-coil-breakdown-and-testing), [aa1car.com ignition coils](https://www.aa1car.com/library/ignition_coils.htm)"
 C0979,docs/PRD_OBDLab.md,156,50c4320b78,,| 8 | `idle_rpm_low` | `int\|None` | VINLab curb idle (OPSI V10) |
 C0980,docs/PRD_OBDLab.md,157,a4573f5be2,,| 9 | `idle_rpm_high` | `int\|None` | VINLab high idle (OPSI V11) |
 C0981,docs/OBD_VOCABULARY.md,90,2efd9cfa53,,| `OFF_TEST_POINT` | outside all three test-point RPM bands | any | Idle- and band-specific analytics abstain; trims and O2 still run |
@@ -991,3 +991,4 @@ C0990,docs/ADR_OBDLab.md,303,4cbbe56a69,,"**Superseded in part, OBD G1 (2026-12-
 C0991,docs/ADR_OBDLab.md,340,79da2ab4b1,,"**Superseded in part, OBD G1 (2026-12-27):** total_trim_correction_delta_b2 and per_bank_trim_delta deleted by T-AUD-1356; the bank-2 null contract on raw trims stays."
 C0992,docs/BDD_OBDLab.md,193,dd850e923b,,Removed in OBD G1 (2026-12-27): DFCO_ACTIVE and SEMANTIC_ERROR trim analytics gates (T-AUD-1359).
 C0993,docs/BDD_OBDLab.md,262,c8edc73b51,,"Removed in OBD G1 (2026-12-27): ve_engine and maf_linearity (T-AUD-1308), and ecu_perception_delta (T-AUD-1356) traceability rows."
+C0994,docs/OBD_VOCABULARY.md,186,20742afd7c,,"Removed in OBD G1 (2026-12-27): VEValidity, NodeMAFStatus, NodeMAPStatus (T-AUD-1308); TrimAnalyticsGate members DFCO_ACTIVE, SEMANTIC_ERROR (T-AUD-1359)."

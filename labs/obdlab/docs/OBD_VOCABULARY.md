@@ -4,7 +4,7 @@
 
 **Status:** v1.2 (2026-06-10). To be updated as the OBDLab BP and COMLab schemas evolve.
 **Changelog:** v1.1 (2026-05-23) — added EGR_DILUTION_MISFIRE, INCOMPLETE_OXIDATION to ChemicalSignature enum (§17).
-**Changelog:** v1.2 (2026-06-10) — reconciled §12.4 O2FailureMode (7→4) and §5.2 FuelSystemStatus to shipped obdlab code.
+**Changelog:** v1.2 (2026-06-10) — reconciled §12.4 O2FailureMode (7→4) and §5.2 FuelSystemStatus to shipped obdlab code; O2FailureMode removed in OBD G1 (2026-12-27) (T-AUD-1357).
 
 **Scope:** petrol vehicles 1990-2010 (Euro 1 through Euro 5), manually entered data — no live CAN/OBD streaming.
 
@@ -39,7 +39,7 @@ The OBDLab BP §2 specifies a "High-Density Node Inventory" of exactly 8 core PI
 
 **Bank 2 (V engines):** `shrtft2` and `longft2` map to ISO 15031-5 / SAE J1979 PIDs `0108` and `0109` respectively. Same units and ranges.
 
-**Naming convention rationale:** the short forms (`shrtft1`, `longft1`, `manifold_vacuum_kpa`) come from the OrchestratorLabBP and OBDLab BP, which agreed on a common style. They're descriptive enough that no decoder is needed, short enough to be ergonomic in code. The v6 module's even-shorter names (`stft_idle`, `ltft_idle`, `map_idle`) are retired.
+**Naming convention rationale:** the short forms (`shrtft1`, `longft1`, `manifold_vacuum_kpa`) come from the OrchestratorLabBP and OBDLab BP, which agreed on a common style. They're descriptive enough that no decoder is needed, short enough to be ergonomic in code. The v6 module's even-shorter names (stft_idle, ltft_idle, map_idle) are retired.
 
 ---
 
@@ -105,18 +105,11 @@ EURO_1 | EURO_2 | EURO_3 | EURO_4 | EURO_5 | EURO_6 | EURO_7
 
 Drives Gas Lab threshold masks (max allowed CO/HC/NO_x per category).
 
-### 4.2 `air_metering_strategy` — solves the "missing MAP sensor" problem
+### 4.2 Air metering strategy (removed in OBD G1)
 
-```python
-class AirMeteringStrategy(StrEnum):
-    DUAL_MAF_MAP_CROSSCHECK = "DUAL_MAF_MAP_CROSSCHECK"  # both sensors present
-    MAP_ONLY_SPEED_DENSITY  = "MAP_ONLY_SPEED_DENSITY"   # no MAF — emulate via MAP
-    MAF_ONLY                = "MAF_ONLY"                 # no MAP — infer via MAF
-```
+Removed in OBD G1 (2026-12-27): air_metering_strategy and AirMeteringStrategy (T-AUD-1355), and the VE routing calculation (T-AUD-1308).
 
-OBDLab's Volumetric Efficiency calc dynamically routes to the matching formula. Per BP §3.1 (3-Way Polymorphic Math Routing Matrix).
-
-### 4.3 `upstream_o2_sensor_type` — solves the "narrowband vs wideband" problem
+### 4.3 `upstream_o2_type` — solves the "narrowband vs wideband" problem
 
 ```python
 class O2SensorType(StrEnum):
@@ -147,9 +140,10 @@ These are not raw PIDs — they're calculated inside OBDLab and exposed to the O
 | Node | Formula | Range | Notes |
 |---|---|---|---|
 | `total_trim_correction_delta` | `shrtft1 + longft1` | -200 – +198.44 % | SAE J1979 PIDs 06-09: (A-128)*100/128 = -100 .. +99.22 % doubled (T-AUD-24a, amends T-W-6's ±127 % sentinel) |
-| `calculated_ve` | Ideal-gas air-loop equation (payload `ve_pct`) | 0 – 200 % | Volumetric Efficiency, OBDLab BP §1 |
 | `normalized_obd_lambda` | Per O2 sensor type | 0.7 – 1.3 | Bridges narrowband + wideband |
 | `engine_warmed` | `coolant_temp_c >= 70` | bool | Gates all downstream analytics. ECT gates (T-AUD-17): `analytics_preconditions.py` treats the engine as warm at `coolant_temp_c >= 70` (`TrimAnalyticsGate.ENGINE_COLD` below it); the bucketing rule and the semantic thermal gate use 75 (`COLD_OPEN_LOOP_INVALID` below 75). Unifying them is T-AUD-21. |
+
+Removed in OBD G1 (2026-12-27): calculated_ve / ve_pct (T-AUD-1308).
 
 ### 5.1 GASLab boundary enums (mirrored in COMLab)
 
@@ -164,13 +158,6 @@ class SampleValidity(StrEnum):
 ### 5.2 OBDLab analytics enums (mirrored in COMLab)
 
 ```python
-class VEValidity(StrEnum):
-    VALID = "VALID"
-    FAULT_VE_IDLE_COLLAPSE = "FAULT_VE_IDLE_COLLAPSE"
-    FAULT_MAF_CONTAMINATION = "FAULT_MAF_CONTAMINATION"
-    FAULT_VE_SENSOR_SKEW = "FAULT_VE_SENSOR_SKEW"
-    UNKNOWN = "UNKNOWN"
-
 class TrimAnalyticsGate(StrEnum):
     VALID = "VALID"
     ENGINE_COLD = "ENGINE_COLD"
@@ -179,16 +166,6 @@ class TrimAnalyticsGate(StrEnum):
     CKP_CMP_FAULT_ACTIVE = "CKP_CMP_FAULT_ACTIVE"
     CODES_RECENTLY_CLEARED = "CODES_RECENTLY_CLEARED"
     WOT_ACTIVE = "WOT_ACTIVE"
-    DFCO_ACTIVE = "DFCO_ACTIVE"
-    SEMANTIC_ERROR = "SEMANTIC_ERROR"  # defensive only: a violated gate raises SemanticConsistencyError, so translate does not return it today (LLD §9, T-AUD-746)
-
-class NodeMAFStatus(StrEnum):
-    REAL_SENSOR_FEED = "REAL_SENSOR_FEED"
-    VIRTUAL_EMULATION = "VIRTUAL_EMULATION"
-
-class NodeMAPStatus(StrEnum):
-    REAL_SENSOR_FEED = "REAL_SENSOR_FEED"
-    BACK_CALCULATED = "BACK_CALCULATED"
 
 class O2NormalizationMode(StrEnum):
     """O2 sensor normalization routing mode — emitted by OBDLab, consumed by COMLab TrimAnalyticsGate."""
@@ -206,6 +183,8 @@ class FuelSystemStatus(StrEnum):   # mirrored in COMLab; sourced from DTC_VOCABU
     OL_FAULT = "OL_FAULT"  # §8 — open loop due to O₂ sensor fault
 ```
 
+Removed in OBD G1 (2026-12-27): VEValidity, NodeMAFStatus, NodeMAPStatus (T-AUD-1308); TrimAnalyticsGate members DFCO_ACTIVE, SEMANTIC_ERROR (T-AUD-1359).
+
 
 
 ### 5.3 OBDLiveDataPayload — canonical output schema (per T-FX-1)
@@ -217,14 +196,11 @@ Replaces the v0.1 stub. Every field has a named consumer in COMLab's fault-atlas
 | `engine_warmed` | `bool` | Closed-loop analytics entry gate |
 | `total_trim_correction_delta` | `float` (−200..+200 %) | Rich/lean differential diagnosis |
 | `normalized_obd_lambda` | `float \| None` (0.7–1.3, Optional for no-OBD fallback per T-FX-7) | Perception-contradiction cross-check vs `lambda_chem` |
-| `ve_pct` | `float` (0–100 %) | VE fault verdicts (collapse, contamination, skew) |
-| `ve_validity` | `VEValidity` | Gates VE-derived findings |
 | `rpm_state_bucket` | `EngineStateBucket` | Evidence weighting per operating regime |
 | `trim_analytics_gate` | `TrimAnalyticsGate` | Suppresses trim findings when blocked (cold, open-loop, WOT) |
-| `o2_failure_mode` | `O2FailureMode` | Gates trim-based findings when O2 has failed |
-| `maf_status` | `NodeMAFStatus` | Provenance flag — real sensor feed vs virtual emulation |
-| `map_status` | `NodeMAPStatus` | Provenance flag — real sensor feed vs back-calculated |
 | `freeze_frame_pids` | `FreezeFramePIDs?` | Freeze-frame snapshot at DTC set time |
+
+Removed in OBD G1 (2026-12-27): ve_pct, ve_validity, maf_status, map_status (T-AUD-1308); o2_failure_mode (T-AUD-1357).
 
 Raw `shrtft1` / `longft1` are **not** emitted — replaced by `total_trim_correction_delta`.
 COMLab does not re-aggregate what OBDLab already owns.
@@ -373,7 +349,7 @@ Compare ECU-reported lambda direction against Gas Lab's chemistry-derived lambda
 
 ### 11.4 Preconditions for valid trim reading
 
-All of the following must hold; otherwise `AnalyticsPreconditions.evaluate` returns the first failing `TrimAnalyticsGate` value (for example `ENGINE_COLD`). There is no `fuel_trim_invalid` marker (T-AUD-17):
+All of the following must hold; otherwise `AnalyticsPreconditions.evaluate` returns the first failing `TrimAnalyticsGate` value (for example `ENGINE_COLD`). There is no fuel_trim_invalid marker (T-AUD-17):
 
 - ECT ≥ 70°C (engine warmed)
 - Fuel system status = closed-loop (CL)
@@ -416,19 +392,13 @@ B2S1  = Bank 2 upstream
 B2S2  = Bank 2 downstream
 ```
 
-### 12.4 Failure mode taxonomy
+### 12.4 Failure mode taxonomy (removed in OBD G1)
 
-```python
-class O2FailureMode(StrEnum):
-    NO_FAULT            = "NO_FAULT"            # wiki: §6.7 — healthy baseline, no fault detected
-    STUCK_LEAN          = "STUCK_LEAN"          # wiki: §6.7 — pinned < 0.10 V (narrowband)
-    STUCK_RICH          = "STUCK_RICH"          # wiki: §6.7 — pinned > 0.90 V (narrowband)
-    WIDEBAND_OFFSET_CANDIDATE = "WIDEBAND_OFFSET_CANDIDATE"  # wiki: o2-logic/03 §BIASED_OFFSET / o2-logic/08
-```
+Removed in OBD G1 (2026-12-27): O2FailureMode (T-AUD-1357). Narrowband sensor voltage thresholds remain in §12.1.
 
 ### 12.5 Catalyst masking signals (cross-check rules)
 
-- If `|obd_lambda − gas_lab_lambda| ≥ 0.08` → surface `perception_contradiction`
+- If `|obd_lambda − gas_lab_lambda| ≥ 0.08` → surface perception_contradiction (COMLab token)
 - Pre-cat ↔ post-cat switching ratio: if rear cross-count ≥ 0.5 × front → **suspect catalyst**, not the rear sensor (catalyst not storing oxygen, so rear sensor sees front signal)
 
 ---
@@ -525,13 +495,13 @@ The 8-PID core covers mainline diagnostics. These additional PIDs add resolution
 
 | 4DLab canonical name | ISO 15031-5 PID | SAE J1979 PID | Description | Unit | Source |
 |---|---|---|---|---|---|
-| `absolute_engine_load_pct` | `0143` | `0143` | Absolute load (mass air per intake stroke vs. peak torque %) | % | ISO 15031-5 / J1979 |
-| `iac_step` / `iac_counts` | (mfg-specific) | (mfg-specific) | Idle air control bypass step/counts | step | manufacturer-specific |
-| `timing_advance_deg_btdc` | `010E` | `010E` | Spark advance before TDC | ° | ISO 15031-5 / J1979 |
-| `knock_retard_deg` | (mfg-specific) | (mfg-specific) | PCM-commanded knock retard | ° | manufacturer-specific |
+| absolute_engine_load_pct | `0143` | `0143` | Absolute load (mass air per intake stroke vs. peak torque %) | % | ISO 15031-5 / J1979 |
+| iac_step / iac_counts | (mfg-specific) | (mfg-specific) | Idle air control bypass step/counts | step | manufacturer-specific |
+| timing_advance_deg_btdc | `010E` | `010E` | Spark advance before TDC | ° | ISO 15031-5 / J1979 |
+| knock_retard_deg | (mfg-specific) | (mfg-specific) | PCM-commanded knock retard | ° | manufacturer-specific |
 | `intake_air_temp_c` | `010F` | `010F` | Intake air temperature | °C | ISO 15031-5 / J1979 |
-| `fuel_rail_pressure_kpa` | `0123` | `0123` | GDI/MPI rail pressure | kPa | ISO 15031-5 / J1979 |
-| `o2_sensor_voltage_b1s1` | `0114` | `0114` | Bank 1 Sensor 1 narrowband voltage | V | ISO 15031-5 / J1979 |
+| fuel_rail_pressure_kpa | `0123` | `0123` | GDI/MPI rail pressure | kPa | ISO 15031-5 / J1979 |
+| o2_sensor_voltage_b1s1 | `0114` | `0114` | Bank 1 Sensor 1 narrowband voltage | V | ISO 15031-5 / J1979 |
 | `fuel_system_status` | `0103` | `0103` | Closed-loop / open-loop / fault | enum | ISO 15031-5 / J1979 |
 
 ### 16.2 Quantitative MAF baselines
@@ -555,7 +525,7 @@ Per `OBD Live PID Diagnostic Profiles.md`:
 | WOT (premium fuel) | 30 – 35° BTDC |
 | **Knock retard active** | baseline minus 5 – 15° |
 
-Rule: if `timing_advance_deg_btdc` at 4000 RPM is **significantly below baseline** AND `knock_retard_deg` > 0, PCM is reacting to detonation — investigate fuel octane, carbon buildup, or cooling.
+Rule: if timing_advance_deg_btdc at 4000 RPM is **significantly below baseline** AND knock_retard_deg > 0, PCM is reacting to detonation — investigate fuel octane, carbon buildup, or cooling.
 
 ### 16.4 Sample validity gate (chemistry)
 
