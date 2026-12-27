@@ -32,8 +32,8 @@ pipeline (the L5 live-PID layer). It validates and transforms a raw OBD-II PID
 dict into a typed `OBDLivePayload` that represents **the ECU's perception** of
 engine state.
 
-OBDLab is an **emitter, not a judge.** It emits its own channels — trims,
-normalized lambda, VE, perception-deltas, sensor provenance — and does **not**
+OBDLab is an **emitter, not a judge.** It emits its own channels — trims and
+normalized lambda (VE and perception-deltas removed; T-AUD-1308, T-AUD-1356) — and does **not**
 produce fault-family verdicts. Cross-referencing OBD perception against GASLab
 chemical truth, and rendering the final root-cause verdict, is COMLab's job
 (see `KGtopic.md` division-of-labor). This emitter role was ratified in
@@ -49,22 +49,22 @@ Brettschneider lambda) is *ground truth*.
 
 ```
 Wired composition (apps/wired/wired/composition.py, T-AUD-17)
-  │  builds ObdLabDnaView from the VIN/DNA record (MAP_ONLY_SPEED_DENSITY when
-  │  the VIN names no strategy; OBDLab alone defaults to DUAL_MAF_MAP_CROSSCHECK)
+  │  builds ObdLabDnaView from the VIN/DNA record (displacement, air-metering
+  │  strategy, and induction fields removed; T-AUD-1355)
   │  copies the user's DTC codes into active_dtcs; freeze_frame_pids stays {}
   ▼
-obdlab.SensorSignalTranslator.translate(raw_user_inputs, dna_view, accumulator?)
+obdlab.SensorSignalTranslator.translate(raw_user_inputs, dna_view)
   │
-  ├─ [1] PIDIngestionValidator        — unit conversion + bounds + DNA-RPM + bank-2 contract
+  ├─ [1] PIDIngestionValidator        — bounds + DNA-RPM + bank-2 contract (unit conversions removed in OBD G1 (2026-12-27), T-AUD-1364)
   ├─ [2] compute_bucket               — RPM state (runs BEFORE semantics — F-O7)
-  ├─ [3] SemanticConsistencyChecker   — Physics Gates 1/2/4 + thermal + closed-loop
-  ├─ [4] VEEngine.compute_ve          — volumetric efficiency (3-branch)
-  ├─ [5] O2Normalizer.normalize       — lambda from O2 (3-branch) + O2 failure mode
-  ├─ [6] TrimVectorAggregator.aggregate — STFT+LTFT totals + per-bank delta
-  ├─ [7] AnalyticsPreconditions.evaluate — trim analytics gate (8 gates)
-  └─ inline: lambda_perception_delta, w_theo, sensor_error_delta (guarded)
+  ├─ [3] SemanticConsistencyChecker   — Physics Gate 2 + thermal (Physics Gates 1 and 4 removed in OBD G1 (2026-12-27), T-AUD-1359)
+  ├─ Removed in OBD G1 (2026-12-27): VEEngine.compute_ve (T-AUD-1308).
+  ├─ [4] O2Normalizer.normalize       — lambda from O2 (3-branch; O2 failure mode removed in OBD G1 (2026-12-27), T-AUD-1357)
+  ├─ [5] TrimVectorAggregator.aggregate — STFT+LTFT Bank 1 total (per-bank delta removed in OBD G1 (2026-12-27), T-AUD-1356)
+  ├─ [6] AnalyticsPreconditions.evaluate — trim analytics gate (6 gates; Gates 7 and 8 removed in OBD G1 (2026-12-27), T-AUD-1359)
+  └─ (inline guarded emitters removed; T-AUD-1356, T-AUD-1308)
   │
-  OBDLivePayload (31 canonical fields)
+  OBDLivePayload (16 canonical fields)
   │
   ▼
 COMLab consumes the payload as a frozen contract surface (see §7). The composition also copies Mode $06 and trim fields (`mode06_catalyst_margin_pct`, `stft_idle_pct`, `ltft_idle_pct`, `stft_2500_pct`, `ltft_2500_pct`, and more) from the raw OBD inputs straight into COMLab's OBD payload, outside `OBDLivePayload` (T-AUD-17).
@@ -76,13 +76,13 @@ is enforced by an import audit in the test suite.
 
 ---
 
-## 3. Internal Pipeline (7 steps + guarded emitters)
+## 3. Internal Pipeline (6 steps)
 
 ```
-raw_user_inputs + ObdLabDnaView (may be None) + LinearityAccumulator (optional)
+raw_user_inputs + ObdLabDnaView (may be None)
        │
   [1]  PIDIngestionValidator.validate_and_convert
-       │  Unit conversions: _f→_c, _psi→_kpa, _inhg→_kpa, _lbmin→_gps
+       │  Unit conversions: removed (T-AUD-1364; canonical units only)
        │  Bounds check:     12 fields vs physical_sensor_bounds.json §3.1
        │  DNA-RPM gate:     HIGH strict / PARTIAL log-fallthrough / NONE static
        │  Bank-2 contract:  number_of_banks==1 → shrtft2/longft2 must be None
@@ -95,67 +95,66 @@ raw_user_inputs + ObdLabDnaView (may be None) + LinearityAccumulator (optional)
        │
   [3]  SemanticConsistencyChecker.evaluate
        │  Thermal gate:    ECT < 75 → override bucket to COLD_OPEN_LOOP_INVALID, engine_warmed=False
-       │  Physics_Gate_1:  VSS > 10 AND RPM < 400 → SemanticConsistencyError
+       │  Physics_Gate_1:  removed in OBD G1 (2026-12-27) (T-AUD-1359)
        │  Physics_Gate_2:  ECT ≥ 80 AND fuel_status == OL → SemanticConsistencyError
-       │  Physics_Gate_4:  trim outside [-100, 99.22] → SemanticConsistencyError
+       │  Physics_Gate_4:  removed in OBD G1 (2026-12-27) (T-AUD-1359; repeated validator bounds)
        │  (Closed-loop gate / trim_analytics_suspect was REMOVED — T-AUD-891; superseded by AnalyticsPreconditions OPEN_LOOP + fuel_system_status)
        │  (Physics_Gate_3 was REMOVED — FIX-1 Option B; superseded by FAULT_VE_SENSOR_SKEW)
        │
   thermal override → analytics_frozen = (bucket == COLD_OPEN_LOOP_INVALID)
        │
-  [4]  VEEngine.compute_ve            (frozen → ve_pct=0.0, ve_validity=UNKNOWN)
-  [5]  O2Normalizer.normalize         (frozen → normalized_obd_lambda=None, NO_FAULT)
-  [6]  TrimVectorAggregator.aggregate (frozen → totals 0.0, bank-2/delta None)
+  [-]  Removed in OBD G1 (2026-12-27): VEEngine.compute_ve (T-AUD-1308)
+  [4]  O2Normalizer.normalize         (frozen → normalized_obd_lambda=None, o2_normalization_mode=None)
+  [5]  TrimVectorAggregator.aggregate (frozen → total_trim_correction_delta=0.0)
        │
-  [7]  AnalyticsPreconditions.evaluate  (ALWAYS runs, even when frozen)
-       │  8 gates in priority order → TrimAnalyticsGate
+  [6]  AnalyticsPreconditions.evaluate  (ALWAYS runs, even when frozen)
+       │  6 gates in priority order → TrimAnalyticsGate
        │
-  guarded emitters (only when not frozen + guard satisfied):
-       │  lambda_perception_delta — WIDEBAND_LINEAR + commanded_equivalence_ratio (PID 0x44)
-       │  w_theo / sensor_error_delta — DUAL strategy + two-point accumulator (idle + stress bands)
+  guarded emitters (removed; see below):
+       │  Removed in OBD G1 (2026-12-27): lambda_perception_delta, commanded_equivalence_ratio (T-AUD-1356); w_theo, sensor_error_delta (T-AUD-1308).
+       │  (no guarded emitters remain.)
        │
-  ASSEMBLE OBDLivePayload (31 fields)
+  ASSEMBLE OBDLivePayload (16 fields)
 ```
 
-The thermal gate at step [3] freezes steps [4]–[6] (analytics frozen) but step
-[7] still runs to populate `trim_analytics_gate`.
+The thermal gate at step [3] freezes steps [4]–[5] (analytics frozen) but step
+[6] still runs to populate `trim_analytics_gate`.
 
 ---
 
-## 4. VE Routing Architecture
+## 4. VE Routing Architecture — Removed in OBD G1 (2026-12-27)
 
-`VEEngine.compute_ve` routes on `ObdLabDnaView.air_metering_strategy`. Three
-branches cover the three real petrol sensor configurations:
+The VE engine and air-metering strategy field were removed (T-AUD-1308, T-AUD-1355).
+The former routing table and formula are retired; no production reader remained.
 
-| Strategy | Sensor config | VE branch | MAF node | MAP node | Validity |
-|----------|--------------|-----------|----------|----------|----------|
-| `DUAL_MAF_MAP_CROSSCHECK` | Both present | `_ve_dual` | REAL_SENSOR_FEED | REAL_SENSOR_FEED | classified (§6.4) |
-| `MAP_ONLY_SPEED_DENSITY` | MAP only | `_ve_map_only` | VIRTUAL_EMULATION | REAL_SENSOR_FEED | UNKNOWN (no independent cross-check) |
-| `MAF_ONLY` | MAF only | `_ve_maf_only` | REAL_SENSOR_FEED | BACK_CALCULATED | UNKNOWN (no independent cross-check) |
+| Strategy (retired) | Former handler (removed; T-AUD-1308) |
+|---|---|
+| DUAL_MAF_MAP_CROSSCHECK | _ve_dual removed |
+| MAP_ONLY_SPEED_DENSITY | _ve_map_only removed |
+| MAF_ONLY | _ve_maf_only removed |
 
-Only `DUAL_MAF_MAP_CROSSCHECK` yields a cross-checkable VE and therefore a
-non-`UNKNOWN` `ve_validity`. In the single-sensor branches the emulated/inferred
-value algebraically cancels, so the validity is deliberately `UNKNOWN` — VE is
-evidence only under the dual gate (T-OBDV2-2, Q5).
+Dual-gate VE validity rationale retired (T-AUD-1308).
+(Single-sensor branches previously returned UNKNOWN validity; all three
+branches and the VEValidity, NodeMAFStatus, and NodeMAPStatus enums are removed.)
+(T-AUD-1308.)
 
-VE formula (speed-density / ideal gas), as implemented in `_calc_ve_standard`:
+Standard VE calculation formula retired (T-AUD-1308).
 
 ```
-VE(%) = [MAF(g/s) × R(8.314) × (IAT_C + 273.15)]
-        / [MAP(kPa) × (RPM/60) × (Disp_L/2) × MM_AIR(28.97)] × 100
+Removed in OBD G1 (2026-12-27): VE formula numerator constants (T-AUD-1308).
+Removed in OBD G1 (2026-12-27): VE formula denominator constants (T-AUD-1308).
 ```
 
-`ve_pct` is bounded `[0.0, 200.0]` (the 200 ceiling accommodates thermal-shock
-steam overshoot). When analytics are frozen or inputs are missing, `ve_pct`
-carries the `0.0` sentinel and `ve_validity == UNKNOWN` suppresses all
-VE-based router decisions downstream.
+Removed in OBD G1 (2026-12-27): ve_pct range (T-AUD-1308).
+
+Removed in OBD G1 (2026-12-27): ve_pct frozen sentinel and ve_validity UNKNOWN suppression (T-AUD-1308).
 
 ---
 
 ## 5. O2 Normalisation Architecture
 
 Three sensor types map to two code paths, producing one unified
-`normalized_obd_lambda` in `[0.7, 1.3]` plus an `O2FailureMode`:
+`normalized_obd_lambda` in `[0.7, 1.3]` (O2FailureMode removed in OBD G1 (2026-12-27), T-AUD-1357):
 
 ```
 NARROWBAND_0_TO_1V   ─┐
@@ -163,27 +162,26 @@ WIDEBAND_NB_SIM      ─┤→ 3-zone voltage→lambda (reads pid_oxygen_sensor_
                        │    0.10–0.40 V → λ 1.05 (LEAN)
                        │    0.41–0.59 V → λ 1.00 (STOICH)
                        │    0.60–0.90 V → λ 0.95 (RICH)
-                       │    < 0.10 V → O2_CHANNEL_FAULT, clamp λ 1.05, STUCK_LEAN
-                       │    > 0.90 V → O2_CHANNEL_FAULT, clamp λ 0.95, STUCK_RICH
+                       │    < 0.10 V → O2_CHANNEL_FAULT, clamp λ 1.05
+                       │    > 0.90 V → O2_CHANNEL_FAULT, clamp λ 0.95
 
 WIDEBAND_LINEAR      ──→ direct passthrough (reads pid_wideband_equivalence_ratio)
                            0.7 ≤ λ ≤ 1.3 → WIDEBAND_PASSTHROUGH
-                           out-of-range → O2_CHANNEL_FAULT, clamp to nearest bound
-                           warm + closed-loop + not WOT + not DFCO + |λ−1.0| > 0.05
-                              → WIDEBAND_OFFSET_CANDIDATE (proposal EP-OBD-17)
+                           out-of-range → raises PIDValidationError (T-AUD-812 / T-AUD-692)
+                           Removed in OBD G1 (2026-12-27): wideband offset-candidate branch (T-AUD-1357).
+                              (formerly WIDEBAND_OFFSET_CANDIDATE; removed in OBD G1 (2026-12-27), T-AUD-1357)
 ```
 
-`O2FailureMode` is now a 4-member taxonomy: `NO_FAULT`, `STUCK_LEAN`,
-`STUCK_RICH`, `WIDEBAND_OFFSET_CANDIDATE`. The legacy members
-`SLUGGISH`/`DEAD`/`WRONG_CENTERLINE`/`HEATER_FAULT` were pruned (ARCH-2) — they
-had no consumer.
+Removed in OBD G1 (2026-12-27): O2FailureMode 4-member taxonomy (T-AUD-1357).
+(No failure-mode enum is emitted; the normalizer returns lambda and mode only.)
+Legacy members SLUGGISH/DEAD/WRONG_CENTERLINE/HEATER_FAULT had already been pruned (ARCH-2).
 
-The wideband branch only flags `WIDEBAND_OFFSET_CANDIDATE`; it never asserts a
-verdict. COMLab `T-COMV2-O2OFFSET-1` (Stage 4) is the named consumer.
+The wideband branch no longer emits an offset candidate; see
+COMLab T-COMV2-O2OFFSET-1 note (removed in OBD G1 (2026-12-27), T-AUD-1357).
 
 ---
 
-## 6. Trim Analytics Gate — 8-Gate Priority Chain
+## 6. Trim Analytics Gate — 6-Gate Priority Chain
 
 `AnalyticsPreconditions.evaluate` returns the first failing gate (priority
 order), else `VALID`:
@@ -195,17 +193,17 @@ Gate 3: active DTC ∈ O2_FAULT_DTCS         → O2_FAULT_ACTIVE
 Gate 4: active DTC ∈ {P0335, P0340}        → CKP_CMP_FAULT_ACTIVE
 Gate 5: drive_cycles_since_clear < 1        → CODES_RECENTLY_CLEARED
 Gate 6: throttle_pos ≥ 90                    → WOT_ACTIVE
-Gate 7: dfco_active is True                  → DFCO_ACTIVE
-Gate 8: semantic gates not all passed        → SEMANTIC_ERROR  # defensive only: a violated gate raises SemanticConsistencyError, so translate does not return it today (LLD §9, T-AUD-746)
+Gate 7: removed in OBD G1 (2026-12-27) — dfco_active and DFCO_ACTIVE (T-AUD-1359)
+Gate 8: removed in OBD G1 (2026-12-27) — SEMANTIC_ERROR (T-AUD-1359; defensive only, violated gate raises SemanticConsistencyError)
 All pass                                      → VALID
 ```
 
-Note (T-AUD-747, F-C3-3): no UI request can fire gates 5, 6 or 7; an absent input is unknown and does not fire.
+Note (T-AUD-747, F-C3-3): no UI request can fire gates 5 or 6; an absent input is unknown and does not fire.
 Gates 5 and 6 are corpus-only: only `apps/wired/v7/load_corpus.py` sends `drive_cycles_since_clear` and a live
 `throttle_pos_pct`. The UI's freeze-frame throttle (`ff_throttle_pos_pct`) goes only into the DTCLab freeze frame
 (`apps/ui/ui_payload.py` `raw_ff`, near `:1336`); `apps/wired/wired/composition.py` `_run_obdlab` passes only the
 OBD live inputs to `SensorSignalTranslator.translate`, so `AnalyticsPreconditions.evaluate` never sees it. Gate 7
-has no producer at all: no code or corpus sets `dfco_active` (it is only read, here and in `o2_normalizer.py`).
+(dfco_active) was removed in OBD G1 (2026-12-27) (T-AUD-1359).
 
 `O2_FAULT_DTCS` = P0130–P0161 (32 codes). `CKP_CMP_FAULT_DTCS` = {P0335, P0340}.
 Both frozensets are maintained locally; keeping them in sync with DTCLab routing
@@ -224,19 +222,19 @@ emit-S2 / consume-S4 pattern, kept honest by the signal/noise rule.
 | `OBDLivePayload` field | COMLab consumer | Status |
 |------------------------|-----------------|--------|
 | `normalized_obd_lambda` | Delta vs GASLab `lambda_chem` (ECU vs chemistry) | live route |
-| `total_trim_correction_delta` (+`_b2`) | delta_Healing trim computation | live route |
-| `per_bank_trim_delta` | `T-COMV2-BANK-FUSE-1` (bank asymmetry) | S4 forward-reg |
-| `lambda_perception_delta` | `T-COMV2-ECU-FUSE-1` (ECU perception fusion) | S4 forward-reg |
-| `ve_pct` / `ve_validity` | `T-COMV2-VE-GATE-1` (VE-as-evidence gate) | S4 forward-reg |
-| `o2_failure_mode` (`WIDEBAND_OFFSET_CANDIDATE`) | `T-COMV2-O2OFFSET-1` | S4 forward-reg |
-| `fuel_system_status` | live `analytics_preconditions` + `semantic_consistency_checker`; `T-COMV2-FUELSYS-GATE-1` | live + S4 |
-| `intake_air_temp_c` | live in `ve_engine`; `T-COMV2-ECU-HW-1` | live + S4 |
-| `throttle_pos_pct` | `T-COMV2-ECU-HW-1` | S4 forward-reg |
+| `total_trim_correction_delta` | delta_Healing trim computation | live route (bank-2 delta removed in OBD G1 (2026-12-27), T-AUD-1356) |
+| per_bank_trim_delta (removed in OBD G1 (2026-12-27)) | T-COMV2-BANK-FUSE-1 | removed (T-AUD-1356) |
+| lambda_perception_delta (removed in OBD G1 (2026-12-27)) | T-COMV2-ECU-FUSE-1 | removed (T-AUD-1356) |
+| ve_pct / ve_validity (removed in OBD G1 (2026-12-27)) | T-COMV2-VE-GATE-1 | removed (T-AUD-1308) |
+| o2_failure_mode (removed in OBD G1 (2026-12-27)) | T-COMV2-O2OFFSET-1 | removed (T-AUD-1357) |
+| `fuel_system_status` | live `AnalyticsPreconditions` + `SemanticConsistencyChecker`; `T-COMV2-FUELSYS-GATE-1` | live + S4 |
+| intake_air_temp_c output field (removed in OBD G1 (2026-12-27)) | ve_engine removed (T-AUD-1308); payload field removed (T-AUD-1358), input still validated | removed |
+| throttle_pos_pct output field (removed in OBD G1 (2026-12-27)) | payload field removed (T-AUD-1358); input still read by Gate 6 | removed |
 | `control_module_voltage_v` | `T-COMV2-VPWR-GATE-1` (electrical pre-check) | S4 forward-reg |
-| `per_cylinder_misfire_counts` | `T-COMV2-MISFIRE-LOC-1` | S4 forward-reg |
-| `ltft_cell_vector` | `T-COMV2-LTFT-CELL-1` | S4 forward-reg |
-| `w_theo` / `sensor_error_delta` | `T-COMV2-MAF-LIN-1` | S4 forward-reg |
-| `maf_status` / `map_status` | COMLab evidence weighting | S4 |
+| per_cylinder_misfire_counts output field (removed in OBD G1 (2026-12-27)) | payload field removed (T-AUD-1358); input still validated | removed |
+| ltft_cell_vector output field (removed in OBD G1 (2026-12-27)) | payload field removed (T-AUD-1358); input still validated | removed |
+| w_theo / sensor_error_delta (removed in OBD G1 (2026-12-27)) | T-COMV2-MAF-LIN-1 | removed (T-AUD-1308) |
+| maf_status / map_status (removed in OBD G1 (2026-12-27)) | COMLab evidence weighting | removed (T-AUD-1308) |
 | `rpm_state_bucket` / `engine_warmed` | fault-routing + analytics-applicability context | S4 |
 | `trim_analytics_gate` | COMLab confidence path (suppress trim findings unless VALID) | S4 |
 | `freeze_frame_pids` | ferried through from DTCLab (populated by COMLab pre-call) | passthrough |
@@ -265,8 +263,8 @@ emit-S2 / consume-S4 pattern, kept honest by the signal/noise rule.
 
 | ID | Description | Status |
 |----|-------------|--------|
-| `dna_view=None` VE | Returns `VEValidity.UNKNOWN`, `ve_pct=0.0`; degraded-mode, no crash | Accepted |
+| dna_view=None VE | Removed in OBD G1 (2026-12-27): VEValidity and ve_pct (T-AUD-1308) | Removed |
 | `dna_view=None` O2 | Defaults to `NARROWBAND_0_TO_1V`; logged | Accepted |
-| FU-ECU-2 | PID 0x44 `commanded_equivalence_ratio` ingested with only a numeric check (no λ-range bound) | Follow-up — bound to be pinned from wiki |
-| Anti-orphan (S4) | VE/O2/bank/perception fields read by no **live** COMLab path yet | Expected — closes when S4 consumer tasks land |
+| FU-ECU-2 | Removed in OBD G1 (2026-12-27): commanded_equivalence_ratio (PID 0x44) removed with lambda perception delta (T-AUD-1356) | Removed |
+| Anti-orphan (S4) | Removed in OBD G1 (2026-12-27): VE/O2-failure/bank-delta/perception fields deleted (T-AUD-1308, T-AUD-1356, T-AUD-1357) | Removed |
 | Doc-bug O2-FU-2 | `SUPPRESS_POST_CAT_TRIM` is not a `TrimAnalyticsGate` value (chunk o2-logic/06) | Logged, not an edge |

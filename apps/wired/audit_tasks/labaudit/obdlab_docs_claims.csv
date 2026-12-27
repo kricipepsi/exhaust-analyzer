@@ -141,13 +141,13 @@ OD0139,C0141,docs/HLD_OBDLab.md,40,NO_FAULT share of v1 results,>95%,%,v1 run on
 OD0140,C0144,docs/HLD_OBDLab.md,58,,,,,NON_DOMAIN,,
 OD0141,C0145,docs/HLD_OBDLab.md,59,,,,,NON_DOMAIN,,
 OD0142,C0146,docs/HLD_OBDLab.md,60,,,,,NON_DOMAIN,,
-OD0143,C0147,docs/HLD_OBDLab.md,61,VE routing branch count,3,count,air_metering_strategy routing,INTERNAL_PARAMETER,OD0018,
+OD0143,C0147,docs/HLD_OBDLab.md,61,VE routing branch count,,count,air_metering_strategy routing,NON_DOMAIN,OD0018,RESOLVED OBD G1 (2026-12-27): VEEngine.compute_ve removed (T-AUD-1308)
 OD0144,C0148,docs/HLD_OBDLab.md,62,O2 normalisation branch count,3,count,O2 normaliser,INTERNAL_PARAMETER,OD0040,
 OD0145,C0149,docs/HLD_OBDLab.md,63,,,,,NON_DOMAIN,,
-OD0146,C0150,docs/HLD_OBDLab.md,64,trim analytics gate condition count,8,count,priority gate,INTERNAL_PARAMETER,OD0046,
-OD0147,C0151,docs/HLD_OBDLab.md,67,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
+OD0146,C0150,docs/HLD_OBDLab.md,64,trim analytics gate condition count,6,count,priority gate,INTERNAL_PARAMETER,OD0046,updated from 8 in OBD G1 (2026-12-27) (T-AUD-1359); same_as OD0046 pending PRD slice
+OD0147,C0151,docs/HLD_OBDLab.md,67,OBDLivePayload field count,16,count,v2 payload,INTERNAL_PARAMETER,OD0005,"updated from 31 in OBD G1 (2026-12-27) (T-AUD-1308, T-AUD-1356, T-AUD-1357, T-AUD-1358); same_as OD0005 pending PRD slice"
 OD0148,C0152,docs/HLD_OBDLab.md,70,,,,,NON_DOMAIN,,
-OD0149,C0154,docs/HLD_OBDLab.md,79,OBDLab pipeline step count,7,count,PID ingestion to analytics gating,INTERNAL_PARAMETER,OD0004,
+OD0149,C0154,docs/HLD_OBDLab.md,79,OBDLab pipeline step count,6,count,PID ingestion to analytics gating,INTERNAL_PARAMETER,OD0004,updated from 7 in OBD G1 (2026-12-27) (T-AUD-1308); same_as OD0004 pending PRD slice
 OD0150,C0155,docs/HLD_OBDLab.md,84,,,,,NON_DOMAIN,,
 OD0151,C0156,docs/HLD_OBDLab.md,86,physical_sensor_bounds field count,12,count,drift guard,INTERNAL_PARAMETER,OD0023,
 OD0152,C0157,docs/HLD_OBDLab.md,88,single-bank number_of_banks,==1,count,"bank-2 null contract, shrtft2 = longft2 = None",INTERNAL_PARAMETER,OD0036,
@@ -155,90 +155,90 @@ OD0153,C0158,docs/HLD_OBDLab.md,91,,,,,NON_DOMAIN,,
 OD0154,C0159,docs/HLD_OBDLab.md,92,COLD_OPEN_LOOP_INVALID ECT ceiling,<75,°C,RPM state bucket rule,DIAGNOSTIC_THRESHOLD,CW0185,
 OD0155,C0161,docs/HLD_OBDLab.md,96,,,,,NON_DOMAIN,,
 OD0156,C0162,docs/HLD_OBDLab.md,97,thermal gate coolant ceiling,< 75,°C,"COLD_OPEN_LOOP_INVALID override, analytics frozen",DIAGNOSTIC_THRESHOLD,CW0185,
-OD0157,C0163,docs/HLD_OBDLab.md,98,Physics_Gate_1 vehicle speed threshold,> 10,km/h,engine stalled check,DIAGNOSTIC_THRESHOLD,OW0033,
-OD0158,C0163,docs/HLD_OBDLab.md,98,Physics_Gate_1 engine speed threshold,< 400,rpm,vehicle moving check,DIAGNOSTIC_THRESHOLD,OW0034,
+OD0157,C0163,docs/HLD_OBDLab.md,98,Physics_Gate_1 vehicle speed threshold,,km/h,engine stalled check,NON_DOMAIN,OW0033,RESOLVED OBD G1 (2026-12-27): Physics_Gate_1 removed (T-AUD-1359)
+OD0158,C0163,docs/HLD_OBDLab.md,98,Physics_Gate_1 engine speed threshold,,rpm,vehicle moving check,NON_DOMAIN,OW0034,RESOLVED OBD G1 (2026-12-27): Physics_Gate_1 removed (T-AUD-1359)
 OD0159,C0164,docs/HLD_OBDLab.md,99,Physics_Gate_2 coolant temp threshold,≥ 80,°C,open-loop fuel status contradiction,DIAGNOSTIC_THRESHOLD,OW0035,
-OD0160,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim lower bound,-100,%,trim safety limit,INTERNAL_PARAMETER,,"differs from OW0038 (< −100); RESOLVED doc edit T-AUD-166: now -100, agrees with OW0038 (SAE J1979)"
-OD0161,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim upper bound,99.22,%,trim safety limit,INTERNAL_PARAMETER,,"differs from OW0039 (> 99.22); RESOLVED doc edit T-AUD-166: now 99.22, agrees with OW0039 (SAE J1979)"
+OD0160,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim lower bound,,%,trim safety limit,NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): Physics_Gate_4 removed (T-AUD-1359; repeated validator bounds)
+OD0161,C0165,docs/HLD_OBDLab.md,100,Physics_Gate_4 trim upper bound,,%,trim safety limit,NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): Physics_Gate_4 removed (T-AUD-1359; repeated validator bounds)
 OD0162,C0166,docs/HLD_OBDLab.md,101,closed-loop sanity gate coolant floor,,,non-closed-loop fault,NON_DOMAIN,CW0185,RESOLVED T-AUD-891 (closed-loop gate retired; the line names no number)
 OD0163,C0167,docs/HLD_OBDLab.md,102,,,,,NON_DOMAIN,,
-OD0164,C0168,docs/HLD_OBDLab.md,106,ve_pct frozen value,0.0,%,"analytics frozen, ve_validity UNKNOWN",INTERNAL_PARAMETER,,
+OD0164,C0168,docs/HLD_OBDLab.md,106,ve_pct frozen value,,%,"analytics frozen, ve_validity UNKNOWN",NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): VEEngine.compute_ve and ve_pct removed (T-AUD-1308)
 OD0165,C0169,docs/HLD_OBDLab.md,107,,,,,NON_DOMAIN,,
 OD0166,C0170,docs/HLD_OBDLab.md,108,trim delta default,0.0,%,"cold engine, analytics frozen",INTERNAL_PARAMETER,OD0118,
 OD0167,C0171,docs/HLD_OBDLab.md,110,,,,,NON_DOMAIN,,
-OD0168,C0172,docs/HLD_OBDLab.md,111,trim analytics gate condition count,8,count,priority gate,INTERNAL_PARAMETER,OD0046,
+OD0168,C0172,docs/HLD_OBDLab.md,111,trim analytics gate condition count,6,count,priority gate,INTERNAL_PARAMETER,OD0046,updated from 8 in OBD G1 (2026-12-27) (T-AUD-1359); same_as OD0046 pending PRD slice
 OD0169,C0173,docs/HLD_OBDLab.md,114,,,,,NON_DOMAIN,,
-OD0170,C0174,docs/HLD_OBDLab.md,117,OBDLivePayload field count,31,count,v2 payload,INTERNAL_PARAMETER,OD0005,
+OD0170,C0174,docs/HLD_OBDLab.md,117,OBDLivePayload field count,16,count,v2 payload,INTERNAL_PARAMETER,OD0005,"updated from 31 in OBD G1 (2026-12-27) (T-AUD-1308, T-AUD-1356, T-AUD-1357, T-AUD-1358); same_as OD0005 pending PRD slice"
 OD0171,C0175,docs/HLD_OBDLab.md,120,,,,,NON_DOMAIN,,
 OD0172,C0176,docs/HLD_OBDLab.md,121,,,,,NON_DOMAIN,,
 OD0173,C0179,docs/HLD_OBDLab.md,139,,,,,NON_DOMAIN,,
-OD0174,C0180,docs/HLD_OBDLab.md,144,universal gas constant R,8.314,J/(mol·K),VE formula constant R_GAS,PHYSICAL_CONSTANT,OD0111,
-OD0175,C0180,docs/HLD_OBDLab.md,144,Celsius to Kelvin offset,273.15,-,VE formula constant K_OFFSET,PHYSICAL_CONSTANT,OD0112,
-OD0176,C0181,docs/HLD_OBDLab.md,145,seconds per minute conversion,60,s/min,VE formula RPM to rev/s,PHYSICAL_CONSTANT,,
-OD0177,C0181,docs/HLD_OBDLab.md,145,4-stroke revolutions per intake cycle,2,rev/cycle,VE formula displacement factor,PHYSICAL_CONSTANT,,
-OD0178,C0181,docs/HLD_OBDLab.md,145,molar mass of dry air,28.97,g/mol,VE formula constant MM_AIR,PHYSICAL_CONSTANT,OD0110,
-OD0179,C0181,docs/HLD_OBDLab.md,145,percentage multiplier,100,%,VE ratio to percent,PHYSICAL_CONSTANT,,
-OD0180,C0182,docs/HLD_OBDLab.md,148,ve_pct valid range,"[0.0, 200.0]",%,OBDLivePayload range,INTERNAL_PARAMETER,OD0067,"differs from CW0082 (0–100); RESOLVED T-AUD-231: CW0082 re-valued to 0–200, agrees"
-OD0181,C0183,docs/HLD_OBDLab.md,150,ve_pct frozen value,0.0,%,"analytics frozen, ve_validity UNKNOWN",INTERNAL_PARAMETER,OD0164,
-OD0182,C0184,docs/HLD_OBDLab.md,155,,,,,NON_DOMAIN,,
-OD0183,C0185,docs/HLD_OBDLab.md,158,normalized_obd_lambda valid range,"[0.7, 1.3]",-,OBDLivePayload range,INTERNAL_PARAMETER,OD0042,
-OD0184,C0186,docs/HLD_OBDLab.md,161,,,,,NON_DOMAIN,,
-OD0185,C0187,docs/HLD_OBDLab.md,162,narrowband voltage-to-lambda zone count,3,count,narrowband O2 normalisation,INTERNAL_PARAMETER,OD0041,
-OD0186,C0188,docs/HLD_OBDLab.md,163,narrowband O2 lean voltage band,0.10–0.40,V,LEAN,ANALYSER_SPEC,OW0134,
-OD0187,C0188,docs/HLD_OBDLab.md,163,narrowband O2 lean mapped lambda,1.05,-,LEAN,INTERNAL_PARAMETER,OW0135,
-OD0188,C0189,docs/HLD_OBDLab.md,164,narrowband O2 stoich voltage band,0.41–0.59,V,STOICH,ANALYSER_SPEC,,"differs from OW0136 (0.41 – 0.49); RULED NOT_SAME: doc edit T-AUD-232 now 0.41–0.59, the code's collapsed λ 1.00 zone; OW0136 is the STOICH_APPROACH sub-zone"
-OD0189,C0189,docs/HLD_OBDLab.md,164,narrowband O2 stoich mapped lambda,1.00,-,STOICH,INTERNAL_PARAMETER,OW0137,
-OD0190,C0190,docs/HLD_OBDLab.md,165,narrowband O2 rich voltage band,0.60–0.90,V,RICH,ANALYSER_SPEC,,"differs from OW0142 (0.60 – 0.90); RESOLVED doc edit T-AUD-232: now 0.60–0.90, agrees with OW0142"
-OD0191,C0190,docs/HLD_OBDLab.md,165,narrowband O2 rich mapped lambda,0.95,-,RICH,INTERNAL_PARAMETER,OW0143,
-OD0192,C0191,docs/HLD_OBDLab.md,166,narrowband O2 stuck lean threshold,< 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0078 (< 0.2); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MIN_VOLTAGE 0.10 → STUCK_LEAN); wiki OW0078 pinned < 0.2 V differs from the code: T-AUD-240
-OD0193,C0191,docs/HLD_OBDLab.md,166,O2 channel fault lean clamp lambda,1.05,-,"below 0.10 V, STUCK_LEAN",INTERNAL_PARAMETER,,
-OD0194,C0192,docs/HLD_OBDLab.md,167,narrowband O2 stuck rich threshold,> 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0079 (> 0.85); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MAX_VOLTAGE 0.90 → STUCK_RICH); wiki OW0079 pinned > 0.85 V differs from the code: T-AUD-240
-OD0195,C0192,docs/HLD_OBDLab.md,167,O2 channel fault rich clamp lambda,0.95,-,"above 0.90 V, STUCK_RICH",INTERNAL_PARAMETER,,
-OD0196,C0193,docs/HLD_OBDLab.md,170,wideband passthrough lambda window,0.7 ≤ λ ≤ 1.3,-,WIDEBAND_PASSTHROUGH,INTERNAL_PARAMETER,,
-OD0197,C0194,docs/HLD_OBDLab.md,171,,,,,NON_DOMAIN,,
-OD0198,C0195,docs/HLD_OBDLab.md,172,wideband offset-candidate lambda deviation,> 0.05,-,"warm, closed-loop, not WOT, not DFCO",DIAGNOSTIC_THRESHOLD,,
-OD0199,C0195,docs/HLD_OBDLab.md,172,stoichiometric lambda reference,1.0,-,wideband offset reference,PHYSICAL_CONSTANT,W0079,
-OD0200,C0196,docs/HLD_OBDLab.md,173,,,,,NON_DOMAIN,,
-OD0201,C0197,docs/HLD_OBDLab.md,176,O2FailureMode value count,4,count,v2 taxonomy,INTERNAL_PARAMETER,OD0017,"differs from CW0084 (7); RESOLVED: CW0084 now 4 (T-AUD-222), agrees"
-OD0202,C0198,docs/HLD_OBDLab.md,178,,,,,NON_DOMAIN,,
-OD0203,C0199,docs/HLD_OBDLab.md,182,,,,,NON_DOMAIN,,
-OD0204,C0200,docs/HLD_OBDLab.md,186,trim analytics gate condition count,8,count,priority gate,INTERNAL_PARAMETER,OD0046,
-OD0205,C0201,docs/HLD_OBDLab.md,192,ENGINE_COLD coolant ceiling,< 70,°C,trim analytics gate,DIAGNOSTIC_THRESHOLD,CW0184,
-OD0206,C0202,docs/HLD_OBDLab.md,193,,,,,NON_DOMAIN,,
-OD0207,C0203,docs/HLD_OBDLab.md,194,,,,,NON_DOMAIN,,
-OD0208,C0204,docs/HLD_OBDLab.md,195,,,,,NON_DOMAIN,,
-OD0209,C0205,docs/HLD_OBDLab.md,196,CODES_RECENTLY_CLEARED drive-cycle gate,< 1,drive cycle,since codes cleared,DIAGNOSTIC_THRESHOLD,TW0171,
-OD0210,C0206,docs/HLD_OBDLab.md,197,WOT throttle gate for trim analytics,≥ 90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,,differs from TW0172 (< 80); RULED NOT_SAME: OBDLab live-trim WOT gate (code 90); TW0172 is DTCLab's freeze-frame trim-validity gate (T-AUD-233)
-OD0211,C0207,docs/HLD_OBDLab.md,198,,,,,NON_DOMAIN,,
-OD0212,C0208,docs/HLD_OBDLab.md,199,,,,,NON_DOMAIN,,
-OD0213,C0209,docs/HLD_OBDLab.md,210,O2_FAULT_DTCS code count,32,count,P0130–P0161,INTERNAL_PARAMETER,,
-OD0214,C0211,docs/HLD_OBDLab.md,219,,,,,NON_DOMAIN,,
-OD0215,C0212,docs/HLD_OBDLab.md,222,,,,,NON_DOMAIN,,
-OD0216,C0213,docs/HLD_OBDLab.md,227,,,,,NON_DOMAIN,,
-OD0217,C0214,docs/HLD_OBDLab.md,228,,,,,NON_DOMAIN,,
-OD0218,C0215,docs/HLD_OBDLab.md,229,,,,,NON_DOMAIN,,
-OD0219,C0216,docs/HLD_OBDLab.md,230,,,,,NON_DOMAIN,,
-OD0220,C0217,docs/HLD_OBDLab.md,231,,,,,NON_DOMAIN,,
-OD0221,C0218,docs/HLD_OBDLab.md,232,,,,,NON_DOMAIN,,
-OD0222,C0219,docs/HLD_OBDLab.md,233,,,,,NON_DOMAIN,,
-OD0223,C0220,docs/HLD_OBDLab.md,234,,,,,NON_DOMAIN,,
-OD0224,C0221,docs/HLD_OBDLab.md,235,,,,,NON_DOMAIN,,
-OD0225,C0222,docs/HLD_OBDLab.md,236,,,,,NON_DOMAIN,,
-OD0226,C0223,docs/HLD_OBDLab.md,237,,,,,NON_DOMAIN,,
-OD0227,C0224,docs/HLD_OBDLab.md,238,,,,,NON_DOMAIN,,
-OD0228,C0225,docs/HLD_OBDLab.md,239,,,,,NON_DOMAIN,,
-OD0229,C0226,docs/HLD_OBDLab.md,240,,,,,NON_DOMAIN,,
-OD0230,C0227,docs/HLD_OBDLab.md,241,,,,,NON_DOMAIN,,
-OD0231,C0228,docs/HLD_OBDLab.md,244,,,,,NON_DOMAIN,,
-OD0232,C0230,docs/HLD_OBDLab.md,255,pipeline latency,< 50,ms,"warm idle, HIGH-confidence DNA, reference hardware",INTERNAL_PARAMETER,OD0020,
-OD0233,C0231,docs/HLD_OBDLab.md,256,sensor bounds drift target,0,count,physical_sensor_bounds.json vs wiki §3.1,INTERNAL_PARAMETER,,
-OD0234,C0232,docs/HLD_OBDLab.md,257,cross-lab Python import target,0,count,import isolation,INTERNAL_PARAMETER,,
-OD0235,C0233,docs/HLD_OBDLab.md,258,HIGH_IDLE_LOAD token occurrence target,0,count,obdlab/ codebase,INTERNAL_PARAMETER,,
-OD0237,C0236,docs/HLD_OBDLab.md,268,ve_pct degraded-mode value,0.0,%,"dna_view=None, VEValidity.UNKNOWN",INTERNAL_PARAMETER,OD0126,
-OD0238,C0237,docs/HLD_OBDLab.md,269,,,,,NON_DOMAIN,,
-OD0239,C0238,docs/HLD_OBDLab.md,270,,,,,NON_DOMAIN,,
-OD0240,C0239,docs/HLD_OBDLab.md,271,,,,,NON_DOMAIN,,
-OD0241,C0240,docs/HLD_OBDLab.md,272,,,,,NON_DOMAIN,,
+OD0174,C0180,docs/HLD_OBDLab.md,144,universal gas constant R,,J/(mol·K),VE formula constant R_GAS,NON_DOMAIN,OD0111,RESOLVED OBD G1 (2026-12-27): VE formula removed with ve_engine (T-AUD-1308)
+OD0175,C0180,docs/HLD_OBDLab.md,144,Celsius to Kelvin offset,,-,VE formula constant K_OFFSET,NON_DOMAIN,OD0112,RESOLVED OBD G1 (2026-12-27): VE formula removed with ve_engine (T-AUD-1308)
+OD0176,C0181,docs/HLD_OBDLab.md,145,seconds per minute conversion,,s/min,VE formula RPM to rev/s,NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): VE formula removed with ve_engine (T-AUD-1308)
+OD0177,C0181,docs/HLD_OBDLab.md,145,4-stroke revolutions per intake cycle,,rev/cycle,VE formula displacement factor,NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): VE formula removed with ve_engine (T-AUD-1308)
+OD0178,C0181,docs/HLD_OBDLab.md,145,molar mass of dry air,,g/mol,VE formula constant MM_AIR,NON_DOMAIN,OD0110,RESOLVED OBD G1 (2026-12-27): VE formula removed with ve_engine (T-AUD-1308)
+OD0179,C0181,docs/HLD_OBDLab.md,145,percentage multiplier,,%,VE ratio to percent,NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): VE formula removed with ve_engine (T-AUD-1308)
+OD0180,C0182,docs/HLD_OBDLab.md,148,ve_pct valid range,,%,OBDLivePayload range,NON_DOMAIN,OD0067,RESOLVED OBD G1 (2026-12-27): ve_pct removed (T-AUD-1308)
+OD0181,C0183,docs/HLD_OBDLab.md,150,ve_pct frozen value,,%,"analytics frozen, ve_validity UNKNOWN",NON_DOMAIN,OD0164,RESOLVED OBD G1 (2026-12-27): ve_pct and ve_validity removed (T-AUD-1308)
+OD0182,C0184,docs/HLD_OBDLab.md,154,,,,,NON_DOMAIN,,
+OD0183,C0185,docs/HLD_OBDLab.md,157,normalized_obd_lambda valid range,"[0.7, 1.3]",-,OBDLivePayload range,INTERNAL_PARAMETER,OD0042,
+OD0184,C0186,docs/HLD_OBDLab.md,160,,,,,NON_DOMAIN,,
+OD0185,C0187,docs/HLD_OBDLab.md,161,narrowband voltage-to-lambda zone count,3,count,narrowband O2 normalisation,INTERNAL_PARAMETER,OD0041,
+OD0186,C0188,docs/HLD_OBDLab.md,162,narrowband O2 lean voltage band,0.10–0.40,V,LEAN,ANALYSER_SPEC,OW0134,
+OD0187,C0188,docs/HLD_OBDLab.md,162,narrowband O2 lean mapped lambda,1.05,-,LEAN,INTERNAL_PARAMETER,OW0135,
+OD0188,C0189,docs/HLD_OBDLab.md,163,narrowband O2 stoich voltage band,0.41–0.59,V,STOICH,ANALYSER_SPEC,,"differs from OW0136 (0.41 – 0.49); RULED NOT_SAME: doc edit T-AUD-232 now 0.41–0.59, the code's collapsed λ 1.00 zone; OW0136 is the STOICH_APPROACH sub-zone"
+OD0189,C0189,docs/HLD_OBDLab.md,163,narrowband O2 stoich mapped lambda,1.00,-,STOICH,INTERNAL_PARAMETER,OW0137,
+OD0190,C0190,docs/HLD_OBDLab.md,164,narrowband O2 rich voltage band,0.60–0.90,V,RICH,ANALYSER_SPEC,,"differs from OW0142 (0.60 – 0.90); RESOLVED doc edit T-AUD-232: now 0.60–0.90, agrees with OW0142"
+OD0191,C0190,docs/HLD_OBDLab.md,164,narrowband O2 rich mapped lambda,0.95,-,RICH,INTERNAL_PARAMETER,OW0143,
+OD0192,C0191,docs/HLD_OBDLab.md,165,narrowband O2 stuck lean threshold,< 0.10,V,"STUCK_LEAN, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0078 (< 0.2); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MIN_VOLTAGE 0.10 → STUCK_LEAN); wiki OW0078 pinned < 0.2 V differs from the code: T-AUD-240
+OD0193,C0191,docs/HLD_OBDLab.md,165,O2 channel fault lean clamp lambda,1.05,-,"below 0.10 V, STUCK_LEAN",INTERNAL_PARAMETER,,
+OD0194,C0192,docs/HLD_OBDLab.md,166,narrowband O2 stuck rich threshold,> 0.90,V,"STUCK_RICH, O2_CHANNEL_FAULT",DIAGNOSTIC_THRESHOLD,,differs from OW0079 (> 0.85); RULED TRIAGED: docs match code (o2_normalizer.py _ZONE_MAX_VOLTAGE 0.90 → STUCK_RICH); wiki OW0079 pinned > 0.85 V differs from the code: T-AUD-240
+OD0195,C0192,docs/HLD_OBDLab.md,166,O2 channel fault rich clamp lambda,0.95,-,"above 0.90 V, STUCK_RICH",INTERNAL_PARAMETER,,
+OD0196,C0193,docs/HLD_OBDLab.md,169,wideband passthrough lambda window,0.7 ≤ λ ≤ 1.3,-,WIDEBAND_PASSTHROUGH,INTERNAL_PARAMETER,,
+OD0197,C0194,docs/HLD_OBDLab.md,170,,,,,NON_DOMAIN,,
+OD0198,C0195,docs/HLD_OBDLab.md,171,wideband offset-candidate lambda deviation,,-,"warm, closed-loop, not WOT, not DFCO",NON_DOMAIN,,RESOLVED OBD G1 (2026-12-27): wideband offset-candidate branch removed (T-AUD-1357)
+OD0199,C0195,docs/HLD_OBDLab.md,171,stoichiometric lambda reference,,-,wideband offset reference,NON_DOMAIN,W0079,RESOLVED OBD G1 (2026-12-27): wideband offset-candidate branch removed (T-AUD-1357)
+OD0200,C0196,docs/HLD_OBDLab.md,172,,,,,NON_DOMAIN,,
+OD0201,C0197,docs/HLD_OBDLab.md,175,O2FailureMode value count,,count,v2 taxonomy,NON_DOMAIN,OD0017,RESOLVED OBD G1 (2026-12-27): O2FailureMode removed (T-AUD-1357)
+OD0202,C0198,docs/HLD_OBDLab.md,177,,,,,NON_DOMAIN,,
+OD0203,C0199,docs/HLD_OBDLab.md,180,,,,,NON_DOMAIN,,
+OD0204,C0200,docs/HLD_OBDLab.md,184,trim analytics gate condition count,6,count,priority gate,INTERNAL_PARAMETER,OD0046,updated from 8 in OBD G1 (2026-12-27) (T-AUD-1359); same_as OD0046 pending PRD slice
+OD0205,C0201,docs/HLD_OBDLab.md,190,ENGINE_COLD coolant ceiling,< 70,°C,trim analytics gate,DIAGNOSTIC_THRESHOLD,CW0184,
+OD0206,C0202,docs/HLD_OBDLab.md,191,,,,,NON_DOMAIN,,
+OD0207,C0203,docs/HLD_OBDLab.md,192,,,,,NON_DOMAIN,,
+OD0208,C0204,docs/HLD_OBDLab.md,193,,,,,NON_DOMAIN,,
+OD0209,C0205,docs/HLD_OBDLab.md,194,CODES_RECENTLY_CLEARED drive-cycle gate,< 1,drive cycle,since codes cleared,DIAGNOSTIC_THRESHOLD,TW0171,
+OD0210,C0206,docs/HLD_OBDLab.md,195,WOT throttle gate for trim analytics,≥ 90,%,"WOT_ACTIVE, throttle_pos",DIAGNOSTIC_THRESHOLD,,differs from TW0172 (< 80); RULED NOT_SAME: OBDLab live-trim WOT gate (code 90); TW0172 is DTCLab's freeze-frame trim-validity gate (T-AUD-233)
+OD0211,C0207,docs/HLD_OBDLab.md,196,,,,,NON_DOMAIN,,
+OD0212,C0208,docs/HLD_OBDLab.md,197,,,,,NON_DOMAIN,,
+OD0213,C0209,docs/HLD_OBDLab.md,208,O2_FAULT_DTCS code count,32,count,P0130–P0161,INTERNAL_PARAMETER,,
+OD0214,C0211,docs/HLD_OBDLab.md,217,,,,,NON_DOMAIN,,
+OD0215,C0212,docs/HLD_OBDLab.md,220,,,,,NON_DOMAIN,,
+OD0216,C0213,docs/HLD_OBDLab.md,225,,,,,NON_DOMAIN,,
+OD0217,C0214,docs/HLD_OBDLab.md,226,,,,,NON_DOMAIN,,
+OD0218,C0215,docs/HLD_OBDLab.md,227,,,,,NON_DOMAIN,,
+OD0219,C0216,docs/HLD_OBDLab.md,228,,,,,NON_DOMAIN,,
+OD0220,C0217,docs/HLD_OBDLab.md,229,,,,,NON_DOMAIN,,
+OD0221,C0218,docs/HLD_OBDLab.md,230,,,,,NON_DOMAIN,,
+OD0222,C0219,docs/HLD_OBDLab.md,231,,,,,NON_DOMAIN,,
+OD0223,C0220,docs/HLD_OBDLab.md,232,,,,,NON_DOMAIN,,
+OD0224,C0221,docs/HLD_OBDLab.md,233,,,,,NON_DOMAIN,,
+OD0225,C0222,docs/HLD_OBDLab.md,234,,,,,NON_DOMAIN,,
+OD0226,C0223,docs/HLD_OBDLab.md,235,,,,,NON_DOMAIN,,
+OD0227,C0224,docs/HLD_OBDLab.md,236,,,,,NON_DOMAIN,,
+OD0228,C0225,docs/HLD_OBDLab.md,237,,,,,NON_DOMAIN,,
+OD0229,C0226,docs/HLD_OBDLab.md,238,,,,,NON_DOMAIN,,
+OD0230,C0227,docs/HLD_OBDLab.md,239,,,,,NON_DOMAIN,,
+OD0231,C0228,docs/HLD_OBDLab.md,242,,,,,NON_DOMAIN,,
+OD0232,C0230,docs/HLD_OBDLab.md,253,pipeline latency,< 50,ms,"warm idle, HIGH-confidence DNA, reference hardware",INTERNAL_PARAMETER,OD0020,
+OD0233,C0231,docs/HLD_OBDLab.md,254,sensor bounds drift target,0,count,physical_sensor_bounds.json vs wiki §3.1,INTERNAL_PARAMETER,,
+OD0234,C0232,docs/HLD_OBDLab.md,255,cross-lab Python import target,0,count,import isolation,INTERNAL_PARAMETER,,
+OD0235,C0233,docs/HLD_OBDLab.md,256,HIGH_IDLE_LOAD token occurrence target,0,count,obdlab/ codebase,INTERNAL_PARAMETER,,
+OD0237,C0236,docs/HLD_OBDLab.md,266,ve_pct degraded-mode value,,%,"dna_view=None, VEValidity.UNKNOWN",NON_DOMAIN,OD0126,RESOLVED OBD G1 (2026-12-27): VEValidity and ve_pct removed (T-AUD-1308)
+OD0238,C0237,docs/HLD_OBDLab.md,267,,,,,NON_DOMAIN,,
+OD0239,C0238,docs/HLD_OBDLab.md,268,,,,,NON_DOMAIN,,
+OD0240,C0239,docs/HLD_OBDLab.md,269,,,,,NON_DOMAIN,,
+OD0241,C0240,docs/HLD_OBDLab.md,270,,,,,NON_DOMAIN,,
 OD0242,C0241,docs/LLD_OBDLab.md,8,,,,,NON_DOMAIN,,
 OD0243,C0242,docs/LLD_OBDLab.md,14,,,,,NON_DOMAIN,,
 OD0244,C0246,docs/LLD_OBDLab.md,23,,,,,NON_DOMAIN,,
@@ -911,10 +911,10 @@ OD0915,C0978,docs/OBD_VOCABULARY.md,788,,,,,NON_DOMAIN,,
 OD0916,C0979,docs/PRD_OBDLab.md,156,,,,,NON_DOMAIN,,
 OD0917,C0980,docs/PRD_OBDLab.md,157,,,,,NON_DOMAIN,,
 OD0918,C0981,docs/OBD_VOCABULARY.md,90,,,,,NON_DOMAIN,,
-OD0919,C0234,docs/HLD_OBDLab.md,259,,,,,NON_DOMAIN,,
+OD0919,C0234,docs/HLD_OBDLab.md,257,,,,,NON_DOMAIN,,
 OD0920,C0297,docs/LLD_OBDLab.md,133,,,,,NON_DOMAIN,,
-OD0921,C0982,docs/HLD_OBDLab.md,203,,,,,NON_DOMAIN,,
-OD0922,C0983,docs/HLD_OBDLab.md,204,,,,,NON_DOMAIN,,
-OD0923,C0984,docs/HLD_OBDLab.md,206,,,,,NON_DOMAIN,,
-OD0924,C0985,docs/HLD_OBDLab.md,207,,,,,NON_DOMAIN,,
-OD0925,C0986,docs/HLD_OBDLab.md,208,,,,,NON_DOMAIN,,
+OD0921,C0982,docs/HLD_OBDLab.md,201,,,,,NON_DOMAIN,,
+OD0922,C0983,docs/HLD_OBDLab.md,202,,,,,NON_DOMAIN,,
+OD0923,C0984,docs/HLD_OBDLab.md,204,,,,,NON_DOMAIN,,
+OD0924,C0985,docs/HLD_OBDLab.md,205,,,,,NON_DOMAIN,,
+OD0925,C0986,docs/HLD_OBDLab.md,206,,,,,NON_DOMAIN,,
