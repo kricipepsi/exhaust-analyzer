@@ -10266,13 +10266,6 @@
      "orphan": false,
      "reads": 0,
      "writes": 0
-    },
-    {
-     "data_refs": 0,
-     "field": "model_config",
-     "orphan": true,
-     "reads": 0,
-     "writes": 0
     }
    ]
   },
@@ -10307,13 +10300,6 @@
      "data_refs": 229,
      "field": "wiki_ref",
      "orphan": false,
-     "reads": 0,
-     "writes": 0
-    },
-    {
-     "data_refs": 0,
-     "field": "model_config",
-     "orphan": true,
      "reads": 0,
      "writes": 0
     }
@@ -10386,13 +10372,6 @@
      "field": "absent_ok",
      "orphan": false,
      "reads": 6,
-     "writes": 0
-    },
-    {
-     "data_refs": 0,
-     "field": "model_config",
-     "orphan": true,
-     "reads": 0,
      "writes": 0
     }
    ]
@@ -10507,13 +10486,6 @@
      "orphan": false,
      "reads": 0,
      "writes": 0
-    },
-    {
-     "data_refs": 0,
-     "field": "model_config",
-     "orphan": true,
-     "reads": 0,
-     "writes": 0
     }
    ]
   },
@@ -10542,13 +10514,6 @@
      "field": "rules",
      "orphan": false,
      "reads": 51,
-     "writes": 0
-    },
-    {
-     "data_refs": 0,
-     "field": "model_config",
-     "orphan": true,
-     "reads": 0,
      "writes": 0
     }
    ]

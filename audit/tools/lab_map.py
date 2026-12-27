@@ -292,7 +292,8 @@ def map_lab(root: Path, lab: str, files: dict[str, FileFacts]) -> dict:
         d["refs_tests"] = test_uses[d["short"]]
     dead, test_only = [], []
     for k, d in sorted(defs.items()):
-        if d["short"].startswith("__") or d["decorated"]:
+        if d["short"].startswith("__") or d["decorated"] or re.fullmatch(r"do_[A-Z]+|log_message", d["short"]):
+            # http.server dispatches do_GET / do_POST / log_message by name
             continue
         if d["refs_runtime"] == 0:
             (test_only if d["refs_tests"] else dead).append(k)
@@ -309,6 +310,8 @@ def map_lab(root: Path, lab: str, files: dict[str, FileFacts]) -> dict:
                     surface[module if plain else f"{module}:{nm}"].add(rel)
     def exists(key: str) -> bool:  # does an imported module:name still resolve inside the lab?
         module, _, nm = key.partition(":")
+        if ".tests" in f".{module}." or module.split(".")[-1].startswith("test"):
+            return True  # a lab test fixture module: tests are not mapped, so do not call it missing
         if not nm:
             return module in mods or any(x.startswith(module + ".") for x in mods)
         if f"{module}.{nm}" in mods or f"{module}:{nm}" in defs:
@@ -323,6 +326,8 @@ def map_lab(root: Path, lab: str, files: dict[str, FileFacts]) -> dict:
             continue
         rows = []
         for fld in d["fields"]:
+            if fld == "model_config":  # Pydantic configuration, not a data field
+                continue
             reads = sum(f.attr_load[fld] + f.str_keys[fld] for f in files.values() if not is_test(Path(f.rel)))
             writes = sum(f.kwargs[fld] + f.attr_store[fld] for f in files.values() if not is_test(Path(f.rel)))
             rows.append({"field": fld, "reads": reads, "writes": writes, "data_refs": data_tokens[fld],

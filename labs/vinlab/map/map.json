@@ -650,9 +650,6 @@
   }
  ],
  "dead": [
-  "mysql_bridge:Handler.do_GET",
-  "mysql_bridge:Handler.do_POST",
-  "mysql_bridge:Handler.log_message",
   "setup_tecdoc_db:create_tables",
   "tools.build_vref_db:_tecdoc_check_part_group",
   "tools.build_vref_db:_tecdoc_fetch_car_attributes",
