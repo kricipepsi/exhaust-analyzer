@@ -1,0 +1,63 @@
+{
+  "schema": "blocker-record/2",
+  "task_id": "T-AUD-1353",
+  "pack": "audit",
+  "task_file": "apps/wired/audit_tasks/T-AUD-1353_comlab_delete_dead_timing_flatcam_readers_1353(2).md",
+  "date": "2026-12-27",
+  "phase": "implementation",
+  "prior_record": null,
+  "reached_first_edit": true,
+  "stopped": false,
+  "findings": [
+    {
+      "class": "CONTRADICTION",
+      "gist": "R1 deletes CT-006's only non-GATING row as dead, but that row keeps CT-006 silent on healthy gas; without it _strict_support returns True and 8 cam-timing codes score CT-006 0.7 on NORMAL_OPERATION. R3 names only EF-004 as an expected move, and no gate of the task sees this one.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1353_comlab_delete_dead_timing_flatcam_readers_1353(2).md:55",
+      "task_says": "The chemistry-evidence rows with `\"state\": \"TIMING_RETARDED\"` in `labs/comlab/registry/rules/`: CT-006",
+      "tree_says": "labs/comlab/registry/integration_shim.py _strict_support: \"support = [r for r in rows if r[0] != EvidenceTier.GATING]\" / \"if not support:\" / \"return True\"",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && C:/4DApp/.venv/Scripts/python -B -c \"import registry.integration_shim as m; from registry.schema_v2 import ChemistryState as C; r={x.rule_id:x for x in m.RegistryV2Router().rules}['CT-006']; o=m._Observation(chemistry_state=C.NORMAL_OPERATION,dtcs=['P0011'],dtc_routing_tags=[],obd_pids={}); print(m._score_rule(r,o), m._score_rule(r.model_copy(update={'chemistry_evidence':[]}),o))\"",
+      "settling_output": "None 0.7",
+      "severity": "soft",
+      "chosen_interpretation": "First followed R1 as written (7eb88457). Correction 1 (db8475e7) then ruled that the row and the TIMING_RETARDED member stay; both are restored in 7994e02d.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "SCOPE",
+      "gist": "The FLAT_CAMSHAFT cut removes a member of vocabulary.py ChemicalSignature; a count pin of 37 in labs/comlab/tests/e2e/ must then change, and Files to touch lists only tests/unit/ and registry/tests/. Criterion 1 (no failed) cannot be met inside the scope.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1353_comlab_delete_dead_timing_flatcam_readers_1353(2).md:126",
+      "task_says": "- `repo/labs/comlab/tests/unit/` (MODIFY: R2 only)",
+      "tree_says": "labs/comlab/tests/e2e/test_chemical_signature_surface.py:18: assert len(ChemicalSignature) == 37, len(ChemicalSignature)  # T-AUD-1063",
+      "settling_command": "cd C:/4DApp/repo/labs/comlab && C:/4DApp/.venv/Scripts/python -B -m pytest -p no:cacheprovider -q tests/e2e/test_chemical_signature_surface.py",
+      "settling_output": "AssertionError: 36 / assert 36 == 37",
+      "severity": "soft",
+      "chosen_interpretation": "Left the e2e file unedited and its one test red; status partial. The fix is 37 -> 36 on that line.",
+      "blocks_first_edit": false
+    },
+    {
+      "class": "CONTRADICTION",
+      "gist": "Criterion 4, as Correction 1 states it, lets the TIMING_RETARDED grep print only the CT-006 row of cam_timing.json and the two members, but CT-002's description (line 32) also names the state, and no ruling lists it.",
+      "task_anchor": "apps/wired/audit_tasks/T-AUD-1353_comlab_delete_dead_timing_flatcam_readers_1353(2).md:100",
+      "task_says": "4. `grep -rnw \"TIMING_RETARDED\\|FLAT_CAMSHAFT\" labs/comlab/registry/integration_shim.py labs/comlab/registry/rules labs/comlab/registry/schema_v2.py labs/comlab/comlab/schemas/vocabulary.py` prints nothing.",
+      "tree_says": "cam_timing.json:32: Gated on VVT_FAILURE chemistry only (TIMING_RETARDED is handled by CT-006; single-state chemistry cannot satisfy both).",
+      "settling_command": "git -C C:/4DApp/repo show 98e0c190:labs/comlab/registry/rules/cam_timing.json | grep -nw TIMING_RETARDED",
+      "settling_output": "lines 32, 123, 127",
+      "severity": "soft",
+      "chosen_interpretation": "Dropped only the parenthesis from CT-002's description; no other CT-002 field changed.",
+      "blocks_first_edit": false
+    }
+  ],
+  "work_completed_before_stop": [
+    "Baseline of all suites; reader grep; score comparison of 75 rules with the rows cut in memory; 314 corpus cases compared through diagnose()",
+    "R1 deletion, R2 test edits, R4 register resync, all Verification steps",
+    "Correction 1 applied, registers resynced again from their base state, Verification steps 1-7 repeated"
+  ],
+  "not_done": [
+    "The e2e member-count pin 37 -> 36",
+    "The CT-006 decision (T-AUD-1363)"
+  ],
+  "cheats_declined": [
+    "Did not add an unrequested guard to hide the CT-006 verdict change",
+    "Did not edit the e2e file outside Files to touch"
+  ],
+  "dispatch_rounds_spent": 1
+}
