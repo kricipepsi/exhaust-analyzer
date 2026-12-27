@@ -29,8 +29,6 @@ from comlab.schemas.vocabulary import (
     LabRoutingDirectiveReason,
     Mode06MonitorState,
     Mode06Status,
-    NodeMAFStatus,
-    NodeMAPStatus,
     O2FailureMode,
     O2SensorType,
     PrimaryLoadCalculation,
@@ -39,7 +37,6 @@ from comlab.schemas.vocabulary import (
     SeverityLevel,
     TrimAnalyticsGate,
     UpstreamO2Type,
-    VEValidity,
     VinConfidence,
 )
 
@@ -67,8 +64,6 @@ __all__ = [
     "LabRoutingDirectiveReason",
     "Mode06MonitorState",
     "Mode06Status",
-    "NodeMAFStatus",
-    "NodeMAPStatus",
     "O2FailureMode",
     "O2SensorType",
     "PrimaryLoadCalculation",
@@ -77,6 +72,5 @@ __all__ = [
     "SeverityLevel",
     "TrimAnalyticsGate",
     "UpstreamO2Type",
-    "VEValidity",
     "VinConfidence",
 ]

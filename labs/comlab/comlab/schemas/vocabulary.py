@@ -53,8 +53,6 @@ __all__ = [
     "Horizon",
     "LabRoutingDirectiveReason",
     "Mode06Status",
-    "NodeMAFStatus",
-    "NodeMAPStatus",
     "O2FailureMode",
     "PrimaryLoadCalculation",
     "O2SensorType",
@@ -62,7 +60,6 @@ __all__ = [
     "SampleValidity",
     "SeverityLevel",
     "TrimAnalyticsGate",
-    "VEValidity",
     "FuelDeliveryType",
     "FuelSystemStatus",
     "InductionType",
@@ -342,23 +339,6 @@ class HistoricalFaultContext(StrEnum):
     UNKNOWN = "UNKNOWN"  # freeze-frame data insufficient for classification
 
 
-class VEValidity(StrEnum):
-    """VE cross-check validity emitted by OBDLab in ``OBDLiveDataPayload.ve_validity``.
-
-    COMLab's fault-atlas router uses this to gate VE-based findings — only
-    ``VALID`` permits full VE evidence weight. Mirrored from OBDLab
-    (JSON-only boundary — no cross-lab import).
-
-    Source: OBD_VOCABULARY.md §5; OBDLab_KG_Wiki.md §6.4.
-    """
-
-    VALID = "VALID"  # VE within expected range for engine configuration
-    FAULT_VE_IDLE_COLLAPSE = "FAULT_VE_IDLE_COLLAPSE"  # VE < 50% at STABILIZED_IDLE — vacuum leak or ring wear
-    FAULT_MAF_CONTAMINATION = "FAULT_MAF_CONTAMINATION"  # VE < 65% at STRESS_IDLE + positive total trim
-    FAULT_VE_SENSOR_SKEW = "FAULT_VE_SENSOR_SKEW"  # VE > 85% at idle on NA engine — sensor over-read
-    UNKNOWN = "UNKNOWN"  # insufficient inputs to compute VE
-
-
 class TrimAnalyticsGate(StrEnum):
     """Analytics precondition gate emitted by OBDLab in ``OBDLiveDataPayload.trim_analytics_gate``.
 
@@ -377,34 +357,6 @@ class TrimAnalyticsGate(StrEnum):
     WOT_ACTIVE = "WOT_ACTIVE"  # throttle at wide-open — open-loop enrichment
     DFCO_ACTIVE = "DFCO_ACTIVE"  # decel fuel cut-off — no fuel delivery
     SEMANTIC_ERROR = "SEMANTIC_ERROR"  # Physics Gate violation — cannot proceed
-
-
-class NodeMAFStatus(StrEnum):
-    """MAF sensor data provenance emitted by OBDLab in ``OBDLiveDataPayload.maf_status``.
-
-    Tells COMLab whether the MAF value is a real sensor reading or a computed
-    emulation, weighting VE evidence accordingly. Mirrored from OBDLab
-    (JSON-only boundary).
-
-    Source: OBD_VOCABULARY.md §5; OBDLab_KG_Wiki.md §6.6.
-    """
-
-    REAL_SENSOR_FEED = "REAL_SENSOR_FEED"  # MAF sensor physically present and reading
-    VIRTUAL_EMULATION = "VIRTUAL_EMULATION"  # MAP_ONLY route — MAF value is computed
-
-
-class NodeMAPStatus(StrEnum):
-    """MAP sensor data provenance emitted by OBDLab in ``OBDLiveDataPayload.map_status``.
-
-    Tells COMLab whether the MAP value is a real sensor reading or back-calculated
-    from MAF, weighting VE evidence accordingly. Mirrored from OBDLab
-    (JSON-only boundary).
-
-    Source: OBD_VOCABULARY.md §5; OBDLab_KG_Wiki.md §6.6.
-    """
-
-    REAL_SENSOR_FEED = "REAL_SENSOR_FEED"  # MAP sensor physically present and reading
-    BACK_CALCULATED = "BACK_CALCULATED"  # MAF_ONLY route — MAP value is inferred
 
 
 # ---------------------------------------------------------------------------
